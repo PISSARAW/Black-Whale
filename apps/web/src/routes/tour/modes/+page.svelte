@@ -1,56 +1,70 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte'
-  import { link, t } from '$lib/i18n'
+  import { link, locale, t } from '$lib/i18n'
   import { breadcrumbSchema } from '$lib/seo/schema'
+  import { TOUR_MODE_PATHS } from '$lib/tour/modePaths'
+  import { GUIDE_PATH, guideLabel } from '$lib/seo/discovery'
 
   const modes = $derived([
     {
       key: 'free',
-      href: '/tour?world=free',
+      href: TOUR_MODE_PATHS.free,
       number: '01',
       accent: '#FFD700',
       copy: $t.tour.modes.free,
     },
     {
       key: 'clash',
-      href: '/fighting',
+      href: TOUR_MODE_PATHS.clash,
       number: '02',
       accent: '#d6ae48',
       copy: $t.tour.modes.clash,
     },
     {
       key: 'morena',
-      href: '/tour/morena',
+      href: TOUR_MODE_PATHS.morena,
       number: '03',
       accent: '#d94f68',
       copy: $t.tour.modes.morena,
     },
     {
       key: 'reconstruction',
-      href: '/reconstruction',
+      href: TOUR_MODE_PATHS.reconstruction,
       number: '04',
       accent: '#79b8ff',
       copy: $t.tour.modes.reconstruction,
     },
     {
       key: 'infiltration',
-      href: '/infiltration',
+      href: TOUR_MODE_PATHS.infiltration,
       number: '05',
       accent: '#6ee7b7',
       copy: $t.tour.modes.infiltration,
     },
-    { key: 'hunt', href: '/hunt', number: '06', accent: '#fb923c', copy: $t.tour.modes.hunt },
-    { key: 'arena', href: '/arena', number: '07', accent: '#ef4444', copy: $t.tour.modes.arena },
+    {
+      key: 'hunt',
+      href: TOUR_MODE_PATHS.hunt,
+      number: '06',
+      accent: '#fb923c',
+      copy: $t.tour.modes.hunt,
+    },
+    {
+      key: 'arena',
+      href: TOUR_MODE_PATHS.arena,
+      number: '07',
+      accent: '#ef4444',
+      copy: $t.tour.modes.arena,
+    },
     {
       key: 'investigation',
-      href: '/investigation',
+      href: TOUR_MODE_PATHS.investigation,
       number: '08',
       accent: '#c4b5fd',
       copy: $t.tour.modes.investigation,
     },
     {
       key: 'strategy',
-      href: '/strategy',
+      href: TOUR_MODE_PATHS.strategy,
       number: '09',
       accent: '#facc15',
       copy: $t.tour.modes.strategy,
@@ -75,6 +89,7 @@
     </nav>
     <h1>{$t.tour.modes.title}</h1>
     <p class="intro">{$t.tour.modes.intro}</p>
+    <a href={$link(GUIDE_PATH + '#tour-modes')}>{guideLabel[$locale]}</a>
   </header>
 
   <section class="mode-grid" aria-label={$t.nav.tourModes}>

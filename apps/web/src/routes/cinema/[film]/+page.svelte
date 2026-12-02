@@ -124,7 +124,7 @@
   {/if}
 
   {#if data.transcript}
-    <details class="cinema-extra">
+    <details id="transcript" class="cinema-extra">
       <summary>{copy.transcript}</summary>
       <a class="cinema-text-link" href="/cinema/subtitles/niveau-zero.en.vtt" download
         >{copy.captions}</a

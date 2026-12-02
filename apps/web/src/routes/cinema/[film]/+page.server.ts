@@ -3,7 +3,7 @@ import { FILMS } from '$lib/cinema/catalog'
 import { cinemaReleases, localTrailerDate } from '$lib/cinema/releases.server'
 import { watchVideo, type WatchVideo } from '$lib/cinema/watch'
 import { durationSeconds } from '$lib/cinema/youtube'
-import { transcript } from '$lib/cinema/transcript.server'
+import { hasEnglishTranscript, transcript } from '$lib/cinema/transcript.server'
 import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async ({ params, url }) => {
@@ -13,15 +13,13 @@ export const load: PageServerLoad = async ({ params, url }) => {
   const releases = await cinemaReleases()
   const release = releases[film.slug] ?? {}
   const primary = watchVideo(release, film, localTrailerDate())
-  const duration = release.film ? durationSeconds(release.film.duration) : 0
-  const isMatchingCut = release.transcript === 'niveau-zero-en' && Math.abs(duration - 1574) <= 2
 
   return {
     film,
     primary,
     trailer: release.trailer ?? null,
     start: startAt(primary, url.searchParams.get('t')),
-    transcript: isMatchingCut ? transcript : null,
+    transcript: hasEnglishTranscript(release) ? transcript : null,
   }
 }
 

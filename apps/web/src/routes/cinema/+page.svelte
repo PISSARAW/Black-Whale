@@ -1,8 +1,9 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { link as localizedLink, locale } from '$lib/i18n'
   import { absoluteUrl } from '$lib/seo/config'
-  import { FILMS, filmPath, filmPoster } from '$lib/cinema/catalog'
+  import { FILMS, filmPath, filmPoster, filmTrailer } from '$lib/cinema/catalog'
   import { chaptersLabel, cinemaCopy } from '$lib/cinema/copy'
   import CinemaCard from '$lib/cinema/CinemaCard.svelte'
   import '$lib/cinema/cinema.css'
@@ -15,6 +16,15 @@
   let featuredAction = $derived(
     status === 'film' ? copy.watchFilm : status === 'trailer' ? copy.watchTrailer : copy.details,
   )
+  let trailerPlayer = $state<HTMLVideoElement>()
+
+  onMount(() => {
+    if (trailerPlayer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      void trailerPlayer.play().catch(() => {
+        // The native controls remain available if the browser blocks autoplay.
+      })
+    }
+  })
 </script>
 
 <Seo title={copy.heading} description={copy.intro} image={absoluteUrl(filmPoster(featured))} />
@@ -28,18 +38,39 @@
 </svelte:head>
 
 <div class="cinema-index">
-  <header class="cinema-hero">
+  <header class="cinema-hero" class:cinema-hero-with-trailer={featured.trailer}>
     <img src={filmPoster(featured)} alt="" width="1200" height="675" fetchpriority="high" />
     <div class="cinema-hero-inner">
-      <h1 class="cinema-kicker">{copy.heading}</h1>
-      <h2>{featured.copy[$locale].title}</h2>
-      <p class="cinema-film-meta">
-        {featured.copy[$locale].genre} · {chaptersLabel(featured, $locale)}
-      </p>
-      <p class="cinema-hero-synopsis">{featured.copy[$locale].synopsis}</p>
-      <a class="cinema-button" href={$localizedLink(filmPath(featured))}>
-        <span aria-hidden="true">▶</span>{featuredAction}
-      </a>
+      <div>
+        <h1 class="cinema-kicker">{copy.heading}</h1>
+        <h2>{featured.copy[$locale].title}</h2>
+        <p class="cinema-film-meta">
+          {featured.copy[$locale].genre} · {chaptersLabel(featured, $locale)}
+        </p>
+        <p class="cinema-hero-synopsis">{featured.copy[$locale].synopsis}</p>
+        <a class="cinema-button" href={$localizedLink(filmPath(featured))}>
+          <span aria-hidden="true">▶</span>{featuredAction}
+        </a>
+      </div>
+
+      {#if featured.trailer}
+        <figure class="cinema-hero-trailer">
+          <figcaption class="cinema-kicker">{copy.trailer}</figcaption>
+          <video
+            class="cinema-player"
+            aria-label={`${featured.copy[$locale].title} — ${copy.trailer}`}
+            bind:this={trailerPlayer}
+            src={filmTrailer(featured)}
+            poster={filmPoster(featured)}
+            width={featured.trailer.width}
+            height={featured.trailer.height}
+            preload="none"
+            muted
+            playsinline
+            controls
+          ></video>
+        </figure>
+      {/if}
     </div>
   </header>
 

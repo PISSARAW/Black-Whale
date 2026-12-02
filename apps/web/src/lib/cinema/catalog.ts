@@ -22,6 +22,7 @@ export const FILMS: readonly Film[] = [
   {
     slug: 'hisoka-vs-chrollo',
     chapters: [351, 357],
+    trailer: { seconds: 99.46, width: 1280, height: 720 },
     cast: [
       { id: 'hisoka', name: 'Hisoka' },
       { id: 'chrollo-lucilfer', name: 'Chrollo Lucilfer' },

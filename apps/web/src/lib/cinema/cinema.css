@@ -56,6 +56,38 @@
   padding-block: 4rem clamp(2.5rem, 8vw, 6rem);
 }
 
+.cinema-hero-with-trailer {
+  align-items: center;
+  min-height: auto;
+}
+
+.cinema-hero-with-trailer::after {
+  background: linear-gradient(90deg, #100e0ef5, #100e0ec2);
+}
+
+.cinema-hero-with-trailer .cinema-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 4rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.cinema-hero-with-trailer h2 {
+  font-size: clamp(2.65rem, 5.2vw, 5.25rem);
+}
+
+.cinema-hero-trailer {
+  min-width: 0;
+  margin: 0;
+}
+
+@media (max-width: 740px) {
+  .cinema-hero-with-trailer .cinema-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .cinema-kicker {
   margin: 0 0 0.65rem;
   color: var(--cinema-gold);

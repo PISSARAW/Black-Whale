@@ -25,6 +25,7 @@ Allow: /
 ${disallowRules}
 
 Sitemap: ${SITE_URL}/sitemap.xml
+Sitemap: ${SITE_URL}/sitemap-video.xml
 `
 
 export const GET: RequestHandler = () =>

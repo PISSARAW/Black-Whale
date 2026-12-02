@@ -2,6 +2,7 @@
   import type { PageData } from './$types'
   import VoyageProgress from '$lib/components/VoyageProgress.svelte'
   import Seo from '$lib/components/Seo.svelte'
+  import Recommendations from '$lib/cinema/Recommendations.svelte'
   import { breadcrumbSchema, collectionSchema, publisherSchema } from '$lib/seo/schema'
   import { link, t } from '$lib/i18n'
 
@@ -326,7 +327,7 @@
               </div>
               <span>{chapter.events.length} {$t.common.events(chapter.events.length)}</span>
             </header>
-
+            {#if chapter.number === 407}<Recommendations slug="morenas-game" />{/if}
             {#if chapter.abilityUses.length > 0}
               <div class="chapter-hatsu">
                 <strong>{$t.timeline.chapterHatsu}</strong>

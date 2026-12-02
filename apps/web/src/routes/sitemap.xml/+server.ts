@@ -3,6 +3,8 @@ import characterCatalogue from '../../../../../data/characters/characters.json'
 import abilityCatalogue from '../../../../../data/abilities/abilities.json'
 import eventCatalogue from '../../../../../data/events/events.json'
 import { SITE_URL } from '$lib/seo/config'
+import { escapeXml } from '$lib/seo/xml'
+import { FILMS, filmPath } from '$lib/cinema/catalog'
 import { LOCALES, LOCALE_TAGS, localizePath } from '$lib/i18n/config'
 import { PUBLIC_FEATURES } from '$lib/config/features'
 
@@ -18,8 +20,15 @@ const CHARACTER_LASTMOD = maxModified(characterCatalogue)
 const ABILITY_LASTMOD = maxModified(abilityCatalogue)
 const EVENT_LASTMOD = maxModified(eventCatalogue)
 const EDITORIAL_LASTMOD = '2026-11-13'
+const CINEMA_LASTMOD = '2026-12-02'
 
 const staticRoutes: SitemapEntry[] = [
+  ...['/cinema', ...FILMS.map(filmPath)].map((path) => ({
+    path,
+    changefreq: 'weekly',
+    priority: '0.7',
+    lastmod: CINEMA_LASTMOD,
+  })),
   { path: '/', changefreq: 'weekly', priority: '1.0', lastmod: EDITORIAL_LASTMOD },
   { path: '/ship', changefreq: 'weekly', priority: '0.9', lastmod: EVENT_LASTMOD },
   { path: '/tour', changefreq: 'monthly', priority: '0.8', lastmod: EDITORIAL_LASTMOD },
@@ -39,14 +48,6 @@ const staticRoutes: SitemapEntry[] = [
   { path: '/simulations', changefreq: 'monthly', priority: '0.5', lastmod: EVENT_LASTMOD },
   { path: '/about', changefreq: 'monthly', priority: '0.6', lastmod: EDITORIAL_LASTMOD },
 ]
-
-const escapeXml = (value: string) =>
-  value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&apos;')
 
 const characterRoutes: SitemapEntry[] = characterCatalogue.map(({ id }) => ({
   path: `/characters/${encodeURIComponent(id)}`,

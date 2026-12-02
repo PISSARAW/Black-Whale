@@ -24,6 +24,10 @@ export const load: LayoutServerLoad = async ({ cookies }) => {
 
   return {
     analyticsWebsiteId: env.UMAMI_WEBSITE_ID || null,
+    siteVerification: {
+      google: env.GOOGLE_SITE_VERIFICATION || null,
+      bing: env.BING_SITE_VERIFICATION || null,
+    },
     spoilerFilter: {
       limit: readSpoilerLimit(cookies) ?? null,
       // Bounds for the chapter field. The catalogue is the only thing that knows

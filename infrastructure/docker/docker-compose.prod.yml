@@ -77,6 +77,12 @@ services:
       CLASH_OLLAMA_TOKEN_P2: ${CLASH_OLLAMA_TOKEN_P2:-}
       INDEXNOW_KEY: ${INDEXNOW_KEY:-}
       UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
+      CINEMA_YOUTUBE_API_KEY: ${CINEMA_YOUTUBE_API_KEY:-}
+      CINEMA_YOUTUBE_CHANNEL_ID: ${CINEMA_YOUTUBE_CHANNEL_ID:-}
+      CINEMA_YOUTUBE_VIDEOS: ${CINEMA_YOUTUBE_VIDEOS:-}
+      CINEMA_TRAILERS_PUBLISHED_AT: ${CINEMA_TRAILERS_PUBLISHED_AT:-}
+      GOOGLE_SITE_VERIFICATION: ${GOOGLE_SITE_VERIFICATION:-}
+      BING_SITE_VERIFICATION: ${BING_SITE_VERIFICATION:-}
     # Ollama runs on the host, not in this stack: this name is how the
     # container reaches it. See infrastructure/hetzner/README.md.
     extra_hosts: ['host.docker.internal:host-gateway']

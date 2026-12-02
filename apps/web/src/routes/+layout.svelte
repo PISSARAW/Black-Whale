@@ -11,7 +11,8 @@
   import AmbientToggle from '$lib/audio/AmbientToggle.svelte'
   import LanguageSwitcher from '$lib/i18n/LanguageSwitcher.svelte'
   import SpoilerFilter from '$lib/components/SpoilerFilter.svelte'
-  import { link, routePath, t } from '$lib/i18n'
+  import { link, locale, routePath, t } from '$lib/i18n'
+  import { cinemaCopy } from '$lib/cinema/copy'
   import { onMount, tick } from 'svelte'
   import { ambientWasEnabled, startAmbient } from '$lib/audio/ambient'
   import type { LayoutData } from './$types'
@@ -54,6 +55,7 @@
     { href: '/characters', label: $t.nav.characters },
     { href: '/tour', label: $t.nav.tour },
     { href: '/fighting', label: $t.nav.clash },
+    { href: '/cinema', label: cinemaCopy[$locale].nav },
     ...(PUBLIC_FEATURES.perspectives ? [{ href: '/perspectives', label: $t.nav.knowledge }] : []),
   ]
 
@@ -116,6 +118,12 @@
 <svelte:head>
   <meta name="theme-color" content="#070a0c" />
   <meta name="color-scheme" content="dark" />
+  {#if $routePath === '/' && data.siteVerification.google}
+    <meta name="google-site-verification" content={data.siteVerification.google} />
+  {/if}
+  {#if $routePath === '/' && data.siteVerification.bing}
+    <meta name="msvalidate.01" content={data.siteVerification.bing} />
+  {/if}
 </svelte:head>
 
 <svelte:window onkeydown={handleKeydown} />

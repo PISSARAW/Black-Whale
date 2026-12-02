@@ -4,7 +4,12 @@ import { DISCOVERY_ROUTES, markdownDiscoveryLinks } from '$lib/seo/discovery'
 
 const indexLinks = markdownDiscoveryLinks(DISCOVERY_ROUTES.indexes, SITE_URL)
 const methodLinks = markdownDiscoveryLinks(
-  [...DISCOVERY_ROUTES.method, DISCOVERY_ROUTES.sitemap],
+  [
+    ...DISCOVERY_ROUTES.method,
+    DISCOVERY_ROUTES.sitemap,
+    { label: 'Video sitemap', path: '/sitemap-video.xml' },
+    { label: 'Cinema RSS', path: '/cinema.rss' },
+  ],
   SITE_URL,
 )
 

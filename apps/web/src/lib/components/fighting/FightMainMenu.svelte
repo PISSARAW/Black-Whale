@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Recommendations from '$lib/cinema/Recommendations.svelte'
   import type { FightSelectionMode } from '$lib/fighting/fightSetupDraft'
   import { link } from '$lib/i18n'
   import { FIGHTING_ROSTER } from '$lib/fighting/roster'
@@ -6,50 +7,14 @@
   import type { FighterId } from '$lib/fighting/types'
   import FightJukebox from './FightJukebox.svelte'
   import FightPortrait from './FightPortrait.svelte'
+  import { fightMainMenuModes } from './fightMainMenuModes'
   export let language: 'fr' | 'en'
   export let player: FighterId
   export let opponent: FighterId
   export let onMode: (mode: FightSelectionMode) => void
   export let onHistorical: () => void = () => {}
   $: fr = language === 'fr'
-  $: modes = [
-    {
-      id: 'versus-ai' as const,
-      number: '01',
-      name: fr ? 'Contre l’IA' : 'Versus AI',
-      tag: fr ? 'SOLO' : 'SOLO',
-      description: fr
-        ? 'Choisis ton rival. Fais parler ton Nen.'
-        : 'Choose your rival. Let your Nen do the talking.',
-    },
-    {
-      id: 'versus-local' as const,
-      number: '02',
-      name: fr ? 'Versus local' : 'Local versus',
-      tag: fr ? '2 JOUEURS' : '2 PLAYERS',
-      description: fr
-        ? 'Un écran. Deux combattants. Aucun détour.'
-        : 'One screen. Two fighters. Settle the score.',
-    },
-    {
-      id: 'versus-rayxie' as const,
-      number: '03',
-      name: fr ? 'Affronter Rayxie' : 'Challenge Rayxie',
-      tag: 'IA / AI',
-      description: fr
-        ? 'Tu joues. Le réseau Rayxie guide ton adversaire. Repli local si indisponible.'
-        : 'You play. The Rayxie network guides your rival. Local fallback when unavailable.',
-    },
-    {
-      id: 'training' as const,
-      number: '04',
-      name: fr ? 'Entraînement' : 'Training',
-      tag: fr ? 'LIBRE' : 'FREE PLAY',
-      description: fr
-        ? 'Travaille tes combos et maîtrise tes techniques.'
-        : 'Practice your combos. Master your techniques.',
-    },
-  ]
+  $: modes = fightMainMenuModes(fr)
 </script>
 
 <section class="clash-menu">
@@ -108,6 +73,7 @@
     >
     <span class="mode-action">{fr ? 'Revivre' : 'Relive'}<span aria-hidden="true">↗</span></span>
   </button>
+  <Recommendations slug="hisoka-vs-chrollo" />
   <FightJukebox {language} />
   <div class="clash-menu-links">
     <a href={$link('/expressions')}

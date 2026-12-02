@@ -5,6 +5,7 @@ export const DISCOVERY_ROUTES = {
     { label: 'Nen abilities', path: '/abilities' },
     { label: 'Canonical timeline', path: '/timeline' },
     { label: 'Ship reconstruction', path: '/ship' },
+    { label: 'Black Whale Cinema', path: '/cinema' },
   ],
   method: [
     { label: 'About and editorial method', path: '/about' },

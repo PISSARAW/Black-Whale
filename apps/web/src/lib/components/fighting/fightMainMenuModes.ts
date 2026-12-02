@@ -1,4 +1,4 @@
-export const fightMainMenuModes = (fr: boolean) => [
+const versusModes = (fr: boolean) => [
   {
     id: 'versus-ai' as const,
     number: '01',
@@ -17,6 +17,10 @@ export const fightMainMenuModes = (fr: boolean) => [
       ? 'Un écran. Deux combattants. Aucun détour.'
       : 'One screen. Two fighters. Settle the score.',
   },
+]
+
+export const fightMainMenuModes = (fr: boolean) => [
+  ...versusModes(fr),
   {
     id: 'versus-rayxie' as const,
     number: '03',

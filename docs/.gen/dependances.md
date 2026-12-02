@@ -2,7 +2,7 @@
 
 # Graphe des dépendances
 
-Nœuds : 26 · Arêtes uniques : 64
+Nœuds : 27 · Arêtes uniques : 65
 
 ## Arêtes
 
@@ -58,6 +58,7 @@ Nœuds : 26 · Arêtes uniques : 64
 | `lib:tour` | `package:@black-whale/domain` | 4 |
 | `lib:tour` | `package:@black-whale/nen-engine` | 36 |
 | `lib:utils` | `lib:state` | 1 |
+| `lib:voyage` | `lib:tour` | 5 |
 | `package:@black-whale/ability-modules` | `package:@black-whale/ability-sdk` | 68 |
 | `package:@black-whale/ability-modules` | `package:@black-whale/nen-engine` | 2 |
 | `package:@black-whale/ability-sdk` | `package:@black-whale/canon-engine` | 3 |

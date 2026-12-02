@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1326
+Fichiers : 1331
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -251,6 +251,10 @@ Fichiers : 1326
 
 - Beyond lineage spoiler gating > shows both claims when the reader has no cap
 
+## `apps/web/src/lib/cinema/releases.server.test.ts`
+
+- cinema YouTube synchronization > uses the verified public releases without an API key
+
 ## `apps/web/src/lib/combat/airMovement.test.ts`
 
 - Arena airborne movement > launches, drifts in the take-off direction and lands deterministically
@@ -311,6 +315,10 @@ Fichiers : 1326
 ## `apps/web/src/lib/combat/ryu.test.ts`
 
 - detailed Ryu distribution > conserves aura while exposing unguarded zones
+
+## `apps/web/src/lib/components/home/bungeeSimulation.test.ts`
+
+- Bungee Gum launch bay > changes the actual course, yaw and wake in the direction of the selected buoy
 
 ## `apps/web/src/lib/components/map/mapViewport.test.ts`
 
@@ -1020,7 +1028,6 @@ Fichiers : 1326
 
 ## `apps/web/src/lib/fighting/fighterMovement.test.ts`
 
-- fighter movement > walks backward slower than forward
 - render interpolation > draws a fighter between its last two simulated positions
 - AI cadence > decides every 16 to 24 simulated frames
 
@@ -4114,6 +4121,10 @@ Fichiers : 1326
 
 - state dining room of Prince Zhang Lei reconstructed from chapter 365 > satisfies the shared blueprint invariants for Room 1003 state dining
 
+## `apps/web/src/lib/voyage/hatsu/baySimulation.test.ts`
+
+- Free targeting in the launch bay > associates every generated profile with a scene and every authored action with an entity
+
 ## `apps/web/src/routes/abilities/[slug]/page.server.test.ts`
 
 - ability detail publication boundary > withholds undated prose, aliases and ownership when opened from capped search
@@ -4129,10 +4140,6 @@ Fichiers : 1326
 ## `apps/web/src/routes/investigation/[caseId]/page.server.test.ts`
 
 - investigation case spoiler boundary > opens a case when the reader reached its required chapter
-
-## `apps/web/src/routes/llms.txt/server.test.ts`
-
-- llms.txt > is a short, cached Markdown guide to the canonical indexes
 
 ## `apps/web/src/routes/search/server.test.ts`
 

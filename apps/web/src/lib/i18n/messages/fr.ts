@@ -3352,6 +3352,8 @@ export const fr: Messages = {
       'Le colossal navire d’expédition en forme de baleine porte le pont royal 1 au-dessus de ses cinq ponts, fendant les houles d’un océan sombre.',
     specsHull: 'Semi-submersible · 41 ponts',
     specsPassengers: '200 000 passagers',
+    play: 'Lire la vidéo',
+    pause: 'Mettre la vidéo en pause',
   },
 
   nen: {

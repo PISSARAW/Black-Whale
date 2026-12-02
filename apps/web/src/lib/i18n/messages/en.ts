@@ -3550,6 +3550,8 @@ export const en = {
       'The colossal whale-shaped expedition vessel carries the Tier 1 royal ship above its five decks while moving through dark ocean swells.',
     specsHull: 'Semi-submersible · 41 decks',
     specsPassengers: '200,000 passengers',
+    play: 'Play video',
+    pause: 'Pause video',
   },
 
   nen: {

@@ -11,6 +11,7 @@ import { addRoyalDeckPatrol } from './royalDeckPatrol'
 import { gangwayLockdownView, type GangwayPresentation } from './gangwayLockdownView'
 
 export const PRINCE_VIEW_SPACE = 'tier-2-port-promenade'
+export const ROYAL_BASIN_DEPTH = 9.5
 
 export interface GangwayView {
   root: Three.Group
@@ -64,13 +65,17 @@ export function clipRoyalDeck(outline: Polygon, hull: Polygon): Polygon {
  * endpoints come from the blueprint. Taper, facade rhythm, basin depth and
  * framing remain estimates. See data/ship/royal-precinct-audit.md.
  */
-export function buildGangwayView(THREE: typeof Three, ship: Ship): GangwayView | null {
+export function buildGangwayView(
+  THREE: typeof Three,
+  ship: Ship,
+  options?: { linerOnly?: boolean },
+): GangwayView | null {
+  const linerOnly = options?.linerOnly
   const sourceTier = ship.tiers.find((candidate) => candidate.id === 'tier-2')
   const royalTier = ship.tiers.find((candidate) => candidate.id === 'tier-1')
   if (!sourceTier || !royalTier) return null
   const tier = sourceTier
   const royal = royalTier
-  const paths = gangwayPaths(ship)
   const royalHull: Polygon = toClockwise([
     [-145, 0],
     [-121, -40],
@@ -92,7 +97,7 @@ export function buildGangwayView(THREE: typeof Three, ship: Ship): GangwayView |
   const routes = ship.links.filter(
     (link) => link.retractable && ship.spaces.get(link.from)?.tierId === tier.id,
   )
-  if (!routes.length) return null
+  if (!linerOnly && !routes.length) return null
   const root = new THREE.Group()
   root.name = 'royal-liner-exterior'
   root.visible = false
@@ -108,7 +113,7 @@ export function buildGangwayView(THREE: typeof Three, ship: Ship): GangwayView |
   const surface = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })
   const ink = new THREE.LineBasicMaterial({ color: 0x34464c, transparent: true, opacity: 0.38 })
   materials.add(surface).add(ink)
-  const hullSurface = gangwayHullMaterial(THREE, surface, paths)
+  const hullSurface = linerOnly ? surface : gangwayHullMaterial(THREE, surface, gangwayPaths(ship))
   materials.add(hullSurface)
   const lightDirection = new THREE.Vector3(-0.35, 0.8, -0.6).normalize()
 
@@ -188,7 +193,7 @@ export function buildGangwayView(THREE: typeof Three, ship: Ship): GangwayView |
   }
 
   // This basin is NOT the ocean's waterline (sea.ts/WATERLINE), far below.
-  const waterY = tier.elevation - 9.5
+  const waterY = tier.elevation - ROYAL_BASIN_DEPTH
   function addBasin() {
     box([1200, 0.35, 700], [0, waterY - 0.175, 0], 0x173b43).name = 'royal-liner-basin'
     const ripples: number[] = []
@@ -210,7 +215,7 @@ export function buildGangwayView(THREE: typeof Three, ship: Ship): GangwayView |
     materials.add(rippleMaterial)
     root.add(new THREE.LineSegments(rippleGeometry, rippleMaterial))
   }
-  addBasin()
+  if (!linerOnly) addBasin()
 
   // The tapered hull meets the actual royal deck instead of drawing a second
   // toy ship below a crossing that floats at an unrelated height.
@@ -319,13 +324,17 @@ export function buildGangwayView(THREE: typeof Three, ship: Ship): GangwayView |
     clip: clipRoyalDeck,
   }
   addRoyalArchitecture(drawing, ship, royalHull)
-  addRoyalQuay(drawing, { outline: royalHull, floor: tier.elevation, water: waterY })
-  const exteriorDeck = ship.spaces.get(TSERRIEDNICH_EXTERIOR)
-  const deckPatrol = exteriorDeck ? addRoyalDeckPatrol(drawing, tier.elevation) : null
-  if (exteriorDeck) {
+  function addQuayAndPatrol() {
+    addRoyalQuay(drawing, { outline: royalHull, floor: tier.elevation, water: waterY })
+    const exteriorDeck = ship.spaces.get(TSERRIEDNICH_EXTERIOR)
+    if (!exteriorDeck) return null
+    const patrol = addRoyalDeckPatrol(drawing, tier.elevation)
     const walkingSurface = plate(exteriorDeck.footprint, royal.elevation + 0.01, 0x34464c)
     walkingSurface.name = 'tserriednich-exterior-walking-surface'
+    if (patrol) batch(patrol, true)
+    return patrol
   }
+  const deckPatrol = linerOnly ? null : addQuayAndPatrol()
 
   function addAccessPier(route: Link, y: number) {
     const end: Vec2 = route.from.endsWith('route-b')
@@ -395,7 +404,7 @@ export function buildGangwayView(THREE: typeof Three, ship: Ship): GangwayView |
 
     return spans
   }
-  const spans = addCrossings()
+  const spans = linerOnly ? [] : addCrossings()
 
   const lookout = new THREE.Group()
   lookout.name = 'prince-view-lookout'
@@ -440,8 +449,7 @@ export function buildGangwayView(THREE: typeof Three, ship: Ship): GangwayView |
     geometries.add(geometry)
     parent.add(new THREE.Mesh(geometry, surface))
   }
-  for (const span of spans) batch(span)
-  if (deckPatrol) batch(deckPatrol, true)
+  spans.forEach((span) => batch(span))
   batch(lookout)
   batch(root)
 

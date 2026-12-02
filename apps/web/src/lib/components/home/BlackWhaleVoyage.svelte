@@ -80,6 +80,7 @@
     type="button"
     class="playback"
     aria-label={paused ? $t.voyageArt.play : $t.voyageArt.pause}
+    data-hatsu-pass
     onclick={toggle}
   >
     <span class:play={paused} class:pause={!paused} aria-hidden="true"></span>

@@ -62,6 +62,7 @@
       </a>
       <button
         class="film-action"
+        data-hatsu-pass
         type="button"
         disabled={!viewer}
         onclick={() => viewer?.show('film')}

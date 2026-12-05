@@ -5,6 +5,7 @@ import { createFight } from '../engine'
 import { fightBodyMotion } from '../fightBodyMotion'
 import { defaultFightComfort } from '../fightComfort'
 import { createVictoryRenderer } from './renderer'
+import { BASHO_DURATION, BASHO_TIMING as T } from './bashoTrack'
 import { selectVictory } from './catalogue'
 import { createBashoFilm } from '../../../../demos/fighting-showcase/bashoFatalityFilm'
 
@@ -42,7 +43,7 @@ it.each(['player', 'opponent'] as const)(
   },
 )
 it.each(['franklin', 'biscuit', 'basho', 'hisoka'] as const)(
-  'keeps Basho’s paper held, pen aligned and fists in real contact and restores every native pose against %s',
+  'lands one punch and restores every native pose against %s',
   (target) => {
     const state = {
       ...createFight('basho', target),
@@ -68,9 +69,34 @@ it.each(['franklin', 'biscuit', 'basho', 'hisoka'] as const)(
       source = JSON.stringify(state)
     const renderer = createVictoryRenderer({ scene, scenery, camera })
     try {
+      expect(selectVictory(state)!.duration).toBe(BASHO_DURATION)
+      const rearFoot = () =>
+        models.player
+          .getObjectByName('knee-right')!
+          .children[1].getWorldPosition(new THREE.Vector3())
+      let planted = new THREE.Vector3()
       for (const age of [
-        0, 30, 60, 90, 120, 144, 174, 198, 216, 240, 276, 300, 330, 360, 384, 408, 432, 468, 486,
-        540, 570, 60, 384,
+        0,
+        120,
+        T.writing,
+        294,
+        448,
+        T.written,
+        T.dodge + 14,
+        T.dodge + 28,
+        T.impact - 1,
+        T.impact,
+        T.fire - 1,
+        T.fire,
+        1010,
+        T.vanished,
+        T.release + 28,
+        T.paperFire + 32,
+        T.paperGone,
+        T.verdict,
+        1499,
+        290,
+        T.impact,
       ]) {
         const restore = renderer.apply({
           state,
@@ -79,17 +105,26 @@ it.each(['franklin', 'biscuit', 'basho', 'hisoka'] as const)(
           frame: { ...selectVictory(state)!, active: true, elapsed: age / 60 },
         })!
         const audit = scene.userData.bashoVictory
-        expect(audit.recognizedPoem).toBe(true)
-        expect(audit.arbitrarySpell).toBe(false)
-        expect(audit.fireBeforeContact).toBe(false)
-        expect(audit.ignitions).toBe([216, 300, 384].filter((at) => age >= at).length)
-        if (age < 216) expect(audit.fireVisible).toBe(false)
-        expect(Math.max(...audit.handErrors), `target ${target}, age ${age}`).toBeLessThan(0.07)
-        if (age < 144) expect(audit.penError, `pen ${target} ${age}`).toBeLessThan(0.07)
-        if ([216, 300, 384].includes(age))
-          expect(audit.hand.distanceTo(audit.contact), `punch ${target} ${age}`).toBeLessThan(0.07)
-        if (age === 570) expect(audit.fall.floor).toBeCloseTo(0.012, 5)
+        expect(audit.beat.impacts).toBe(Number(age >= T.impact))
+        expect(audit.ignitions).toBe(Number(age >= T.fire))
+        if (age === T.dodge + 14) planted = rearFoot()
+        if (age === T.dodge + 28) {
+          expect(rearFoot().distanceTo(planted), `dodge support ${target}`).toBeLessThan(0.035)
+        }
+        if (age < T.fire) expect(audit.fireVisible).toBe(false)
+        if (age === T.impact) {
+          expect(audit.ink.amount).toBe(1)
+          expect(audit.ink.heat).toBe(0)
+          expect(
+            audit.hand.distanceTo(audit.contact),
+            `punch ${target} hand=${audit.hand.toArray()} contact=${audit.contact.toArray()}`,
+          ).toBeLessThan(0.085)
+        }
+        if (age >= T.vanished) expect(models.opponent.visible).toBe(false)
+        if (age === T.paperFire + 32) expect(audit.pageBurn).toBeGreaterThan(0)
+        if (age >= T.paperGone) expect(audit.pageVisible).toBe(false)
         restore()
+        expect(scene.userData.victoryFilmFocus).toBeUndefined()
         expect(snapshot(scene)).toBe(before)
         expect(JSON.stringify(state)).toBe(source)
       }

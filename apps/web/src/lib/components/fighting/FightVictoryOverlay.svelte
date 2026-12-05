@@ -11,7 +11,8 @@
   import { isBeyondCurse } from '$lib/fighting/victory/beyondCurseSelection'
   import FightHinrighVictory from './FightHinrighVictory.svelte'
   import FightSaiyuVictory from './FightSaiyuVictory.svelte'
-  import FightPhinksVerdict from './FightPhinksVerdict.svelte'
+  import FightFilmVerdict from './FightFilmVerdict.svelte'
+  import { hasVictoryFilmLook } from '$lib/fighting/victory/victoryFilmFighters'
   import FightFutureVictory from './FightFutureVictory.svelte'
   import {
     CAMILLA_CONTACT,
@@ -89,8 +90,8 @@
       </p>
     {/if}
     {#if camillaNen}<p class="camilla-nen">{camillaNen}</p>{/if}
-    {#if frame.fighter === 'phinks'}
-      <FightPhinksVerdict elapsed={frame.elapsed} {language} />
+    {#if hasVictoryFilmLook(frame.fighter)}
+      <FightFilmVerdict fighter={frame.fighter} elapsed={frame.elapsed} {language} />
     {:else if frame.variant === 'chrollo-sun-moon' && frame.elapsed >= 2.35}
       <div class="cinematic-verdict">
         <strong>{fr ? 'VICTOIRE' : 'VICTORY'}</strong><b>Sun and Moon</b>
@@ -105,7 +106,7 @@
             : 'Post-mortem Nen'}</span
         >
       </div>
-    {:else if !curse && !twoTruths && (frame.fighter !== 'camilla' || camillaAge >= CAMILLA_VERDICT) && frame.elapsed >= (frame.fighter === 'kurapika' || ['hisoka', 'chrollo', 'leorio', 'halkenburg', 'camilla', 'kalluto', 'machi', 'shizuku', 'bonolenov', 'illumi', 'biscuit', 'saiyu', 'hanzo', 'bill', 'melody', 'hinrigh', 'terebellum', 'voconte', 'longhi', 'furykov', 'theta', 'mizaistom', 'rihan', 'zakuro', 'lynch', 'luini', 'basho', 'sayird'].includes(frame.fighter) ? 8 : 7)}
+    {:else if !curse && !twoTruths && (frame.fighter !== 'camilla' || camillaAge >= CAMILLA_VERDICT) && frame.elapsed >= (frame.fighter === 'kurapika' || ['hisoka', 'chrollo', 'leorio', 'halkenburg', 'camilla', 'kalluto', 'machi', 'shizuku', 'bonolenov', 'illumi', 'biscuit', 'saiyu', 'hanzo', 'bill', 'melody', 'hinrigh', 'terebellum', 'voconte', 'longhi', 'furykov', 'theta', 'mizaistom', 'rihan', 'zakuro', 'luini', 'sayird'].includes(frame.fighter) ? 8 : 7)}
       <div class="cinematic-verdict">
         <strong
           >{frame.fighter === 'melody'

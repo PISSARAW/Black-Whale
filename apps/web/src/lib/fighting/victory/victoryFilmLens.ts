@@ -7,17 +7,42 @@ import {
   Scene,
   ShaderMaterial,
   Vector2,
+  Vector3,
   WebGLRenderTarget,
 } from 'three'
 import type { PerspectiveCamera, WebGLRenderer } from 'three'
+import type { VictoryContext } from './types'
+import { INK_PRINT_GLSL } from './bashoInk'
 
-export interface PhinksFocus {
+export type VictoryInk = { amount: number; heat: number; splash: number; point: Vector2 }
+
+export interface VictoryFilmFocus {
   distance: number
   aperture: number
   age: number
+  ink?: VictoryInk
 }
 
-export function createPhinksLens(renderer: WebGLRenderer) {
+export function focusVictoryFilm(
+  context: VictoryContext,
+  point: Vector3,
+  options: { aperture: number; ink?: VictoryInk },
+) {
+  const { age, camera, scene } = context
+  const forward = camera.getWorldDirection(new Vector3())
+  const previous = scene.userData.victoryFilmFocus
+  scene.userData.victoryFilmFocus = {
+    distance: Math.max(camera.near, point.clone().sub(camera.position).dot(forward)),
+    ...options,
+    age,
+  } satisfies VictoryFilmFocus
+  context.defer(() => {
+    if (previous === undefined) delete scene.userData.victoryFilmFocus
+    else scene.userData.victoryFilmFocus = previous
+  })
+}
+
+export function createVictoryFilmLens(renderer: WebGLRenderer) {
   const target = new WebGLRenderTarget(1, 1, {
     type: HalfFloatType,
     depthTexture: new DepthTexture(1, 1),
@@ -32,6 +57,10 @@ export function createPhinksLens(renderer: WebGLRenderer) {
     focus: { value: 3 },
     aperture: { value: 0 },
     grainTime: { value: 0 },
+    inkAmount: { value: 0 },
+    inkHeat: { value: 0 },
+    inkSplash: { value: 0 },
+    inkOrigin: { value: new Vector2() },
   }
   const material = new ShaderMaterial({
     uniforms,
@@ -52,6 +81,7 @@ export function createPhinksLens(renderer: WebGLRenderer) {
       uniform vec2 resolution;
       uniform float nearClip, farClip, focus, aperture, grainTime;
       #include <packing>
+      ${INK_PRINT_GLSL}
       void main() {
         vec2 uv = plateUv;
         float metres = -perspectiveDepthToViewZ(texture2D(depth, uv).r, nearClip, farClip);
@@ -76,6 +106,7 @@ export function createPhinksLens(renderer: WebGLRenderer) {
         colour *= vec3(1.035, 0.985, 1.015) * (1.0 - vignette * 0.30);
         float seed = fract(sin(dot(gl_FragCoord.xy + grainTime, vec2(12.9898, 78.233))) * 43758.5453);
         colour += (seed - 0.5) * 0.014 * smoothstep(0.01, 0.24, luma);
+        if (inkAmount > 0.0) colour = inkPrint(colour, uv, metres);
         gl_FragColor = vec4(max(colour, 0.0), 1.0);
         #include <colorspace_fragment>
       }
@@ -88,7 +119,7 @@ export function createPhinksLens(renderer: WebGLRenderer) {
   screen.add(quad)
   const screenCamera = new OrthographicCamera(-1, 1, 1, -1, 0, 1)
   return {
-    render(scene: Scene, camera: PerspectiveCamera, lens: PhinksFocus) {
+    render(scene: Scene, camera: PerspectiveCamera, lens: VictoryFilmFocus) {
       renderer.getDrawingBufferSize(size)
       if (size.x !== target.width || size.y !== target.height) target.setSize(size.x, size.y)
       uniforms.nearClip.value = camera.near
@@ -96,6 +127,10 @@ export function createPhinksLens(renderer: WebGLRenderer) {
       uniforms.focus.value = lens.distance
       uniforms.aperture.value = (lens.aperture * size.y) / 1080
       uniforms.grainTime.value = Math.floor(lens.age * 0.5)
+      uniforms.inkAmount.value = lens.ink?.amount ?? 0
+      uniforms.inkHeat.value = lens.ink?.heat ?? 0
+      uniforms.inkSplash.value = lens.ink?.splash ?? 0
+      if (lens.ink) uniforms.inkOrigin.value.copy(lens.ink.point)
       const previous = renderer.getRenderTarget()
       try {
         renderer.setRenderTarget(target)

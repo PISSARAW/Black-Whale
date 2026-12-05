@@ -60,9 +60,9 @@ export function createLynchReply() {
       const answer = pose.beat.index < 6 && delta >= 0 && delta < 54 && context.age < 396
       const t = Math.max(0, Math.min(1, delta / 54))
       bubble.visible = answer
-      bubble.position.copy(pose.contact).add(new T.Vector3(0.22 + t * 0.1, 0.26 + t * 0.2, 0.32))
+      bubble.position.copy(pose.contact).add(new T.Vector3(0.31 + t * 0.14, 0.43 + t * 0.19, 0.32))
       bubble.quaternion.copy(context.camera.quaternion)
-      bubble.scale.setScalar(0.6 + Math.min(1, delta / 5) * 0.4)
+      bubble.scale.setScalar(0.49 + Math.min(1, delta / 5) * 0.31)
       material.opacity = 1 - t * t
       context.add(root)
       return {

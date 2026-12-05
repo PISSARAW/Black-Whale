@@ -5,10 +5,11 @@ import { FIGHTING_ROSTER } from '../roster'
 import { FIGHT_STAGES } from '../stages'
 import type { FightState } from '../types'
 import { selectVictory } from './catalogue'
+import { BASHO_DURATION } from './bashoTrack'
 import { createVictoryPlayback } from './playback'
 
 it.each(['basho'] as const)(
-  'replays %s’s ten-second scene after every eligible win and rematch',
+  'replays %s’s twenty-five-second scene after every eligible win and rematch',
   (winner) => {
     for (const target of FIGHTING_ROSTER)
       for (const side of ['player', 'opponent'] as const)
@@ -47,7 +48,9 @@ it.each(['basho'] as const)(
                 elapsed: 0,
               })
               playback.advance(10)
-              expect(get(playback)).toMatchObject({ active: false, elapsed: 10 })
+              expect(get(playback)).toMatchObject({ active: true, elapsed: 10 })
+              playback.advance(BASHO_DURATION - 10)
+              expect(get(playback)).toMatchObject({ active: false, elapsed: BASHO_DURATION })
               playback.observe(won)
               expect(get(playback)?.active).toBe(false)
             }

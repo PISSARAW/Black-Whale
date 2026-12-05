@@ -71,9 +71,9 @@ function arenaPracticals() {
   return root
 }
 
-export function createPhinksLook() {
+export function createVictoryFilmLook() {
   const root = new Group()
-  root.name = 'phinks-cinematic-lighting'
+  root.name = 'victory-film-lighting'
   const practicals = arenaPracticals()
   const fill = new HemisphereLight(0x9ab9e6, 0x49435f, 1.04)
   const key = new DirectionalLight(0xffd2a0, 2.35)
@@ -122,7 +122,11 @@ export function createPhinksLook() {
   }
 
   return {
-    apply(context: VictoryContext, fist: Vector3, { charge, ko }: { charge: number; ko: boolean }) {
+    apply(
+      context: VictoryContext,
+      light: { position: Vector3; intensity: number },
+      portraitAt: number,
+    ) {
       const { age, scene, hero, victim, scenery, state, centre } = context
       const previousFog = scene.fog
       const previousBackground = scene.background
@@ -139,18 +143,13 @@ export function createPhinksLook() {
       }
       practicals.visible = state.environment.stageId === 'heavens-arena'
       practicals.position.x = centre
-      const portrait = ease((age - PHINKS_REACTION_SHOT) / 60)
+      const portrait = ease((age - portraitAt) / 60)
       key.position.set(centre + 1.4 - 0.7 * portrait, 3.4, -3.2)
       key.target.position.copy(hero.root.position).y += 1.3
       rim.position.set(centre - 2.1, 3.1, 2.85)
       rim.target.position.set(centre + 0.5, 1.05, 0)
-      auraLight.position.copy(fist).z -= 0.08
-      const release = 1 - ease((age - PHINKS_CONTACT) / 85)
-      const focus = Math.max(
-        1 - Math.exp(-charge / 4),
-        ko ? ease((age - PHINKS_WINDUP_END) / 38) : 0,
-      )
-      auraLight.intensity = 2.3 * focus * release
+      auraLight.position.copy(light.position).z -= 0.08
+      auraLight.intensity = light.intensity
       lightActor(hero.root, context)
       lightActor(victim.root, context)
       context.add(root)
@@ -160,5 +159,24 @@ export function createPhinksLook() {
       converted.forEach((material) => material.dispose())
       converted.clear()
     },
+  }
+}
+
+export function createPhinksLook() {
+  const look = createVictoryFilmLook()
+  return {
+    apply(context: VictoryContext, fist: Vector3, { charge, ko }: { charge: number; ko: boolean }) {
+      const release = 1 - ease((context.age - PHINKS_CONTACT) / 85)
+      const focus = Math.max(
+        1 - Math.exp(-charge / 4),
+        ko ? ease((context.age - PHINKS_WINDUP_END) / 38) : 0,
+      )
+      look.apply(
+        context,
+        { position: fist, intensity: 2.3 * focus * release },
+        PHINKS_REACTION_SHOT,
+      )
+    },
+    dispose: look.dispose,
   }
 }

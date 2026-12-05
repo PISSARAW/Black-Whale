@@ -1,38 +1,52 @@
-import { Box3, Vector3 } from 'three'
+import { Box3 } from 'three'
 import type { VictoryContext } from './types'
 import { ease } from './resources'
 import { groundVictoryActor } from './actors'
-import { lowerGuardForProp } from './personalGuardStaging'
 import { bashoBodies } from './bashoBody'
+import {
+  bashoFootPlacement,
+  bashoPlacement,
+  holdDodgeSupport,
+  plantBashoFeet,
+} from './bashoFootwork'
+import { BASHO_TIMING as T } from './bashoTrack'
 
-export function stageBasho(context: VictoryContext) {
-  const { hero, victim, age, centre, gap } = context
-  victim.root.position.x += 0.9 * (1 - ease(age / 144))
-  victim.root.rotation.y = -Math.PI / 2
-  const advance = ease((age - 144) / 54)
-  const destination = centre + gap / 2 - (0.55 + victim.width * 0.18)
-  hero.root.position.x += (destination - hero.root.position.x) * advance
-  hero.root.rotation.y = (Math.PI / 2) * ease((age - 144) / 36) * (1 - ease((age - 450) / 36))
-  const retreat = ease((age - 396) / 30)
-  hero.root.position.x -= retreat * 0.75
-  const step =
-    Math.sin(age * 0.18) * (Math.sin(Math.PI * advance) * 0.2 - Math.sin(Math.PI * retreat) * 0.16)
-  hero.root.getObjectByName('hip-left')!.rotation.x = step
-  hero.root.getObjectByName('hip-right')!.rotation.x = -step
-  groundVictoryActor(hero)
-  groundVictoryActor(victim)
-  if (victim.height > hero.height * 1.3 && age >= 174) lowerGuardForProp(victim, hero.height * 0.74)
-  bashoBodies(context)
-  const bounds = new Box3().setFromObject(victim.root.getObjectByName('torso')!)
-  const contact = bounds.getCenter(new Vector3())
-  contact.x = bounds.min.x - 0.018
-  contact.z += 0.05
-  if (hero.height > victim.height * 1.15 && age >= 174) lowerGuardForProp(hero, contact.y + 0.04)
-  const standing = 1 - ease((age - 420) / 60)
-  for (const side of ['left', 'right']) {
-    hero.root.getObjectByName(`hip-${side}`)!.rotation.x *= standing
-    hero.root.getObjectByName(`knee-${side}`)!.rotation.x *= standing
+function bendKnees(context: VictoryContext, slip: number) {
+  const { age, hero, victim } = context
+  const settle = ease((age - T.approach) / 67) * (1 - ease((age - 885) / 71))
+  const height = Math.max(0, hero.height - victim.height)
+  const flex = 0.16 + 0.26 * slip + (0.12 + Math.min(height, 0.54) * 0.7) * settle
+  for (const side of ['left', 'right'] as const) {
+    hero.root.getObjectByName(`hip-${side}`)!.rotation.x = -flex * 0.52
+    hero.root.getObjectByName(`knee-${side}`)!.rotation.x = flex
   }
   groundVictoryActor(hero)
+  hero.root.position.y -= settle * Math.min(0.12, Math.max(0, height - 0.23) * 0.25)
+}
+
+export function stageBasho(context: VictoryContext) {
+  const { hero, victim, age, gap } = context
+  const slip = ease((age - T.dodge) / 21) * (1 - ease((age - 800) / 33))
+  const reachDown = Math.min(0.15, Math.max(0, hero.height - victim.height - 0.2) * 0.39)
+  const travel = gap - (0.4 + victim.width * 0.08) + reachDown
+  groundVictoryActor(hero)
+  const feet = bashoFootPlacement(hero, age, travel)
+  const placement = bashoPlacement(age, travel)
+  hero.root.rotation.y = placement.yaw
+  hero.root.position.x += placement.x - slip * 0.06
+  hero.root.position.z -= slip * 0.13
+  victim.root.rotation.y = -Math.PI / 2
+  groundVictoryActor(victim)
+  bendKnees(context, slip)
+  plantBashoFeet(feet)
+  const support = ease((age - T.dodge) / 8) * (1 - ease((age - 800) / 12))
+  holdDodgeSupport(hero, feet, support)
+  bashoBodies(context, slip)
+  const torso = new Box3().setFromObject(victim.root.getObjectByName('torso')!)
+  const contact = torso.getCenter(hero.root.position.clone())
+  const shoulder = hero.root.getObjectByName('shoulder-right')!.getWorldPosition(contact.clone())
+  contact.x = torso.min.x - 0.02
+  contact.y = Math.max(torso.min.y + 0.05, Math.min(torso.max.y - 0.045, shoulder.y - 0.16))
+  contact.z -= 0.042
   return contact
 }

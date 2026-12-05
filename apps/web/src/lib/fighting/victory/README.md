@@ -547,5 +547,5 @@ couverte, accélère six contacts puis termine par un coup physique sans répons
 Luini : [La mauvaise porte](./LUINI.md) utilise son aller-retour depuis une
 pièce fermée pour tendre une embuscade derrière sa porte, puis finit au couteau.
 
-Basho : [Le dernier vers](./BASHO.md) écrit la composition de Great Hiker,
-enflamme la cible avec trois poings, puis relit sa feuille devant les braises.
+Basho joue [Le Dernier Haïku](./BASHO.md) en vingt-cinq secondes. Son unique
+coup fait basculer l’image à l’encre et la feuille se consume en vol.

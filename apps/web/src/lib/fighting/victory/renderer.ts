@@ -1,3 +1,5 @@
+import { BASHO_DURATION } from './bashoTrack'
+import { hasVictoryFilmLook } from './victoryFilmFighters'
 import type { Object3D, PerspectiveCamera, Scene } from 'three'
 import { keepHumanFigure } from '$lib/tour/humanConstraints'
 import type { FightState } from '../types'
@@ -151,8 +153,8 @@ function resolveDriver(frame: VictoryFrame, drivers: Map<string, VictoryDriver>)
 function ownsComfortCamera(frame: VictoryFrame) {
   return (
     isBeyondCurse(frame.variant) ||
+    hasVictoryFilmLook(frame.fighter) ||
     [
-      'phinks',
       'tserriednich',
       'kurapika',
       'leorio',
@@ -177,9 +179,7 @@ function ownsComfortCamera(frame: VictoryFrame) {
       'mizaistom',
       'rihan',
       'zakuro',
-      'lynch',
       'luini',
-      'basho',
       'sayird',
     ].includes(frame.fighter)
   )
@@ -192,10 +192,10 @@ export function createVictoryRenderer(options: {
   const drivers = new Map<string, VictoryDriver>(),
     lighting = victoryLighting(),
     futureLighting = victoryLighting(0.57),
-    phinksLighting = victoryLighting(0.12)
+    filmLighting = victoryLighting(0.12)
   let disposed = false
   function lightingForFrame(frame: VictoryFrame) {
-    if (frame.fighter === 'phinks') return phinksLighting
+    if (hasVictoryFilmLook(frame.fighter)) return filmLighting
     if (frame.fighter === 'tserriednich' && !isBeyondCurse(frame.variant)) return futureLighting
     return lighting
   }
@@ -248,7 +248,10 @@ export function createVictoryRenderer(options: {
           ...options,
           state,
           frame,
-          age: Math.min(599, frame.elapsed * 60),
+          age: Math.min(
+            (frame.fighter === 'basho' ? BASHO_DURATION * 60 : 600) - 1,
+            frame.elapsed * 60,
+          ),
           hero,
           victim,
           centre,
@@ -302,7 +305,7 @@ export function createVictoryRenderer(options: {
       drivers.clear()
       lighting.dispose()
       futureLighting.dispose()
-      phinksLighting.dispose()
+      filmLighting.dispose()
       delete options.scene.userData.victory
       delete options.scene.userData.premiumCinematic
     },

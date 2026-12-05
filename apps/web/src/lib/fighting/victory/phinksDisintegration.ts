@@ -1,3 +1,4 @@
+import { createVictoryDustPlume } from './victoryDust'
 import {
   BoxGeometry,
   Color,
@@ -7,7 +8,6 @@ import {
   Mesh,
   MeshLambertMaterial,
   Object3D,
-  PlaneGeometry,
   ShaderMaterial,
   Vector3,
 } from 'three'
@@ -73,44 +73,6 @@ function fractureMaterial(
   return material
 }
 
-function dustPlume() {
-  return new Mesh(
-    new PlaneGeometry(1, 1),
-    new ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      uniforms: { opacity: { value: 0 }, drift: { value: 0 } },
-      vertexShader: `
-      varying vec2 dustUv;
-      void main() {
-        dustUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-      fragmentShader: `
-      varying vec2 dustUv;
-      uniform float opacity, drift;
-      float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
-      float smoke(vec2 p) {
-        vec2 corner = floor(p), offset = fract(p);
-        offset = offset * offset * (3.0 - 2.0 * offset);
-        return mix(mix(hash(corner), hash(corner + vec2(1,0)), offset.x),
-          mix(hash(corner + vec2(0,1)), hash(corner + vec2(1,1)), offset.x), offset.y);
-      }
-      void main() {
-        vec2 point = dustUv * 2.0 - 1.0;
-        float rim = 1.0 - smoothstep(0.18, 1.0, length(point));
-        float cloud = smoke(dustUv * 5.0 + vec2(-drift, 0.0)) * 0.7 +
-          smoke(dustUv * 12.0 + vec2(-drift * 1.4, drift * 0.25)) * 0.3;
-        gl_FragColor = vec4(mix(vec3(0.19,0.24,0.31), vec3(0.45,0.33,0.24), cloud),
-          rim * rim * cloud * opacity);
-        #include <colorspace_fragment>
-      }
-    `,
-    }),
-  )
-}
-
 export function createPhinksDisintegration() {
   const root = new Group()
   root.name = 'phinks-disintegration'
@@ -134,8 +96,8 @@ export function createPhinksDisintegration() {
   const colours = [0xb3a891, 0xc7b391, 0x20304e, 0x464b57, 0x778393]
   for (let i = 0; i < FRAGMENTS; i++)
     fragments.setColorAt(i, new Color(colours[(i * 7) % colours.length]))
-  const clouds = Array.from({ length: 4 }, dustPlume)
-  const groundClouds = Array.from({ length: 3 }, dustPlume)
+  const clouds = Array.from({ length: 4 }, createVictoryDustPlume)
+  const groundClouds = Array.from({ length: 3 }, createVictoryDustPlume)
   root.add(fragments, embers, ...clouds, ...groundClouds)
   const chunk = new Object3D()
   const materials = new Map<Material, Material>()

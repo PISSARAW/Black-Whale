@@ -1,3 +1,4 @@
+import { BASHO_DURATION } from './bashoTrack'
 import type { FightSide, FightState, FighterId } from '../types'
 import { troupeMember } from '../troupeMembership'
 import { rihanPlan } from './rihanPlan'
@@ -78,7 +79,7 @@ export const VICTORY_TITLES: Record<VictoryFighter, readonly [string, string]> =
   zakuro: ['La dernière goutte', 'The last drop'],
   lynch: ['Le dernier aveu', 'The final confession'],
   luini: ['La mauvaise porte', 'The wrong door'],
-  basho: ['Le dernier vers', 'The final verse'],
+  basho: ['Le Dernier Haïku', 'The Last Haiku'],
   sayird: ['Ton angle mort', 'Your blind spot'],
 }
 export function hasVictoryCinematic(id: FighterId): id is VictoryFighter {
@@ -86,6 +87,7 @@ export function hasVictoryCinematic(id: FighterId): id is VictoryFighter {
 }
 const VICTORY_DURATIONS: Partial<Record<VictoryFighter, number>> = {
   phinks: PHINKS_VICTORY_DURATION,
+  basho: BASHO_DURATION,
   shizuku: SHIZUKU_VICTORY_DURATION,
   tserriednich: TSERRIEDNICH_VICTORY_DURATION,
 }

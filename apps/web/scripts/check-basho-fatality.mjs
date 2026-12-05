@@ -72,7 +72,7 @@ try {
       'recognizedPoem',
     ])
       assert.equal(report[key], true, key)
-    for (const age of [60, 120, 174, 216, 300, 384, 432, 486, 570]) {
+    for (const age of [115, 325, 534, 795, 852, 970, 1200, 1298, 1440]) {
       await page.evaluate((age) => window.fightingShowcase.seek(age), age)
       await page.clock.runFor(50)
       assert.equal(
@@ -83,7 +83,7 @@ try {
     }
     if (options.target === 'biscuit') {
       await page.setViewportSize({ width: 390, height: 844 })
-      await page.evaluate(() => window.fightingShowcase.seek(420))
+      await page.evaluate(() => window.fightingShowcase.seek(970))
       await page.clock.runFor(50)
       await page.screenshot({ path: path.join(output, 'mobile-short-target.png') })
       await page.setViewportSize({ width: 1280, height: 800 })

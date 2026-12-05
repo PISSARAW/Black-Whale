@@ -5,7 +5,7 @@ import { humanHandRig } from '$lib/tour/humanHandRig'
 import { groundVictoryActor } from './actors'
 import { createPhinksEffects } from './phinksEffects'
 import { createPhinksDisintegration } from './phinksDisintegration'
-import { createPhinksLook } from './phinksLook'
+import { createPhinksLook } from './victoryFilmLook'
 import { reachVictoryHand, turnVictoryChest } from './pose'
 import { disposeVictoryObject, ease } from './resources'
 import {

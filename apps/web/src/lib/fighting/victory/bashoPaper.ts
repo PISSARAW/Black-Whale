@@ -1,10 +1,13 @@
 import * as T from 'three'
-import { BASHO_POEMS } from '../bashoPoem'
 import type { VictoryContext } from './types'
 import type { BashoPose } from './bashoPose'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject, ease } from './resources'
 import { poetHand } from './bashoHands'
-import { bashoCursor } from './bashoCursor'
+import { BASHO_HAIKU, BASHO_TIMING as TICK } from './bashoTrack'
+
+const INK_FONT = 'italic 57px Georgia'
+const WIDTH = 0.4
+const HEIGHT = 0.47
 
 function paperSurface() {
   if (typeof document === 'undefined') return undefined
@@ -13,21 +16,106 @@ function paperSurface() {
   canvas.height = 900
   return { canvas, pen: canvas.getContext('2d')!, texture: new T.CanvasTexture(canvas) }
 }
-export function createBashoPaper() {
-  const root = new T.Group(),
-    surface = paperSurface()
-  const material = new T.MeshBasicMaterial({
-    color: 0xbfb5ad,
-    map: surface?.texture ?? null,
+
+function paint(p: CanvasRenderingContext2D, chars: number) {
+  p.fillStyle = '#e9ddc0'
+  p.fillRect(0, 0, 768, 900)
+  for (let i = 0; i < 180; i++) {
+    p.strokeStyle = i % 2 ? '#7a614118' : '#fff8dc65'
+    const y = (i * 97.31) % 900
+    const x = (i * 71.9) % 768
+    p.beginPath()
+    p.moveTo(x, y)
+    p.lineTo(x + 28 + (i % 7) * 11, y + Math.sin(i) * 2)
+    p.stroke()
+  }
+  p.fillStyle = '#27211d'
+  p.font = INK_FONT
+  BASHO_HAIKU.fr
+    .slice(0, chars)
+    .split('\n')
+    .forEach((line, i) => {
+      p.fillText(line, 72, 280 + i * 165, 624)
+    })
+  if (chars === BASHO_HAIKU.fr.length) {
+    p.fillStyle = '#a34233'
+    p.fillRect(548, 714, 77, 84)
+    p.fillStyle = '#f0d7b6'
+    p.font = '32px serif'
+    p.fillText('芭', 570, 750)
+    p.fillText('蕉', 570, 787)
+  }
+}
+
+function paperCursor(pose: BashoPose, pen?: CanvasRenderingContext2D) {
+  const lines = BASHO_HAIKU.fr.split('\n')
+  let chars = BASHO_HAIKU.fr.length * pose.writing
+  let row = 0
+  while (row < lines.length - 1 && chars >= lines[row].length + 1) {
+    chars -= lines[row++].length + 1
+  }
+  const glyphs = Math.min(chars, lines[row].length)
+  const printedWidth = pen ? Math.min(624, pen.measureText(lines[row]).width) : 480
+  const x = 72 + (printedWidth * glyphs) / lines[row].length
+  const y = 280 + row * 165
+  const lift = chars > glyphs ? 0.04 * Math.sin((chars - glyphs) * Math.PI) : 0
+  const offset = new T.Vector3((x / 768 - 0.5) * WIDTH, (0.5 - y / 900) * HEIGHT, 0.009 + lift)
+  return pose.page.clone().add(offset.applyQuaternion(pose.pageQ))
+}
+
+function paperMaterial(texture?: T.Texture) {
+  return new T.ShaderMaterial({
     side: T.DoubleSide,
-    toneMapped: false,
+    uniforms: { paper: { value: texture ?? null }, burn: { value: 0 }, time: { value: 0 } },
+    vertexShader: `
+      varying vec2 fibre;
+      uniform float time;
+      void main() {
+        fibre = uv;
+        vec3 p = position;
+        p.z += sin(p.x * 17.0 + time * 8.0) * min(0.026, time * 0.025);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }
+    `,
+    fragmentShader: `
+      varying vec2 fibre;
+      uniform sampler2D paper;
+      uniform float burn;
+      void main() {
+        vec2 p = fibre;
+        float fibres = sin(p.y * 51.0 + sin(p.x * 44.0)) * 0.021
+          + sin(p.y * 117.0 + p.x * 131.0) * 0.007;
+        float edge = p.x * 0.73 + p.y * 0.25 + fibres + 0.035 - burn;
+        if (edge < 0.0) discard;
+        vec3 ink = texture2D(paper, p).rgb;
+        if (edge < 0.067) ink *= 0.27;
+        float glow = (1.0 - smoothstep(0.001, 0.031, edge)) * step(0.01, burn);
+        gl_FragColor = vec4(mix(ink, vec3(1.0, 0.19, 0.022) * 1.65, glow), 1.0);
+        #include <colorspace_fragment>
+      }
+    `,
   })
-  const paper = new T.Mesh(new T.PlaneGeometry(0.36, 0.43), material)
-  const brush = new T.Group(),
-    wood = new T.MeshBasicMaterial({ color: 0x684633 })
-  const stem = new T.Mesh(new T.CylinderGeometry(0.007, 0.009, 0.18, 8), wood)
+}
+
+function sheetInView(age: number) {
+  const held = (age >= 70 && age < TICK.written + 58) || age >= 1105
+  return held && age < TICK.paperGone
+}
+
+export function createBashoPaper() {
+  const root = new T.Group()
+  const surface = paperSurface()
+  const paper = new T.Mesh(
+    new T.PlaneGeometry(WIDTH, HEIGHT, 16, 8),
+    paperMaterial(surface?.texture),
+  )
+  const brush = new T.Group()
+  const stem = new T.Mesh(
+    new T.CylinderGeometry(0.006, 0.008, 0.18, 8),
+    new T.MeshBasicMaterial({ color: 0x805031 }),
+  )
   const nib = new T.Mesh(
-    new T.ConeGeometry(0.011, 0.045, 8),
+    new T.ConeGeometry(0.012, 0.045, 8),
     new T.MeshBasicMaterial({ color: 0x17151b }),
   )
   nib.rotation.z = Math.PI
@@ -38,60 +126,44 @@ export function createBashoPaper() {
   let count = -1
   return {
     sync(context: VictoryContext, pose: BashoPose) {
-      const chars = Math.floor(BASHO_POEMS.fr.length * pose.writing.progress)
+      const { age, hero } = context
+      const chars = Math.floor(BASHO_HAIKU.fr.length * pose.writing)
       if (surface && chars !== count) {
         count = chars
-        const p = surface.pen
-        p.fillStyle = '#f2e5cd'
-        p.fillRect(0, 0, 768, 900)
-        p.strokeStyle = '#a38a65'
-        p.lineWidth = 4
-        p.strokeRect(40, 40, 688, 820)
-        p.fillStyle = '#231d21'
-        p.textAlign = 'center'
-        p.font = 'bold 48px Georgia'
-        p.fillText('GREAT HIKER', 384, 145)
-        p.font = 'bold 50px Georgia'
-        p.textAlign = 'left'
-        BASHO_POEMS.fr
-          .slice(0, chars)
-          .split('\n')
-          .forEach((line, i) => p.fillText(line, 70, 330 + i * 160, 630))
-        if (chars === BASHO_POEMS.fr.length) {
-          p.strokeStyle = '#962d2d'
-          p.strokeRect(535, 745, 100, 75)
-          p.fillStyle = '#962d2d'
-          p.textAlign = 'center'
-          p.font = 'bold 30px Georgia'
-          p.fillText('BASHO', 585, 790)
-        }
+        paint(surface.pen, chars)
         surface.texture.needsUpdate = true
       }
-      if (surface) surface.pen.font = 'bold 50px Georgia'
-      const cursor =
-        context.age < 144 && surface
-          ? bashoCursor(pose, (text) => surface.pen.measureText(text).width)
-          : pose.tip
-      if (context.age < 144) {
-        pose.handErrors[1] = poetHand(context.hero, 'right', cursor.clone().add(pose.penAxis))
-        pose.hand.copy(
-          context.hero.root.getObjectByName('hand-right')!.getWorldPosition(new T.Vector3()),
+      const cursor = paperCursor(pose, surface?.pen)
+      const writingGrip =
+        ease((age - TICK.writing + 25) / 25) * (1 - ease((age - TICK.written) / 30))
+      if (writingGrip > 0) {
+        pose.handErrors[1] = poetHand(
+          hero,
+          'right',
+          pose.hand.clone().lerp(cursor.clone().add(pose.penAxis), writingGrip),
         )
+        pose.hand.copy(hero.root.getObjectByName('hand-right')!.getWorldPosition(new T.Vector3()))
       }
       paper.position.copy(pose.page)
       paper.quaternion.copy(pose.pageQ)
-      paper.visible = context.age < 174 || context.age >= 486
-      brush.visible = context.age < 150
+      paper.visible = sheetInView(age)
+      paper.material.uniforms.time.value = Math.max(0, (age - TICK.release) / 60)
+      paper.material.uniforms.burn.value =
+        1.05 * ease((age - TICK.paperFire) / (TICK.paperGone - TICK.paperFire))
+      brush.visible = (age >= 65 && age < TICK.written + 38) || (age >= 1090 && age < TICK.quote)
       brush.position.copy(pose.hand)
       brush.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), pose.penAxis.clone().normalize())
       context.add(root)
       return {
-        written: pose.writing.progress === 1,
+        written: pose.writing === 1,
         pageVisible: paper.visible,
+        pageBurn: paper.material.uniforms.burn.value,
         penError: brush.localToWorld(new T.Vector3(0, -0.13, 0)).distanceTo(cursor),
-        recognizedPoem: true,
       }
     },
-    dispose: () => disposeVictoryObject(root),
+    dispose() {
+      disposeVictoryObject(root)
+      surface?.texture.dispose()
+    },
   }
 }

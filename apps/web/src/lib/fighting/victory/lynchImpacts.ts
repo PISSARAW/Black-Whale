@@ -1,35 +1,41 @@
-import * as T from 'three'
+import { Group, Mesh, MeshBasicMaterial, OctahedronGeometry, Vector3 } from 'three'
 import type { VictoryContext } from './types'
 import type { LynchPose } from './lynchPose'
-import { disposeVictoryObject } from './resources'
+import { disposeVictoryObject, ease } from './resources'
 import { LYNCH_CONTACTS } from './lynchTiming'
 
 export function createLynchImpacts() {
-  const root = new T.Group()
-  const material = new T.MeshBasicMaterial({
-    color: 0xf5dcb2,
+  const root = new Group()
+  const geometry = new OctahedronGeometry(1)
+  const material = new MeshBasicMaterial({
+    color: 0xffc694,
     transparent: true,
-    opacity: 0.8,
     depthWrite: false,
   })
-  const wave = new T.Mesh(new T.TorusGeometry(0.16, 0.008, 6, 36), material)
-  const rays = Array.from({ length: 12 }, (_, i) => {
-    const ray = new T.Mesh(new T.BoxGeometry(0.005, 0.15, 0.005), material)
-    const a = (i * Math.PI) / 6
-    ray.position.set(Math.sin(a) * 0.24, Math.cos(a) * 0.24, 0)
-    ray.rotation.z = -a
-    return ray
+  const fragments = Array.from({ length: 14 }, (_, i) => {
+    const angle = i * 2.39996
+    const direction = new Vector3(-0.28 + (i % 5) * 0.21, Math.sin(angle), Math.cos(angle))
+    const mesh = new Mesh(geometry, material)
+    root.add(mesh)
+    return { mesh, direction }
   })
   root.name = 'lynch-fist-pressure'
-  root.add(wave, ...rays)
   return {
     sync(context: VictoryContext, pose: LynchPose) {
       const delta = context.age - pose.beat.contact
-      root.visible = delta >= 0 && delta < 12 && context.comfort.flashes
-      root.position.copy(pose.contact)
-      root.quaternion.copy(context.camera.quaternion)
-      root.scale.setScalar((pose.beat.index === 6 ? 1.8 : 1) * (0.4 + Math.max(0, delta) / 9))
-      material.opacity = Math.max(0, 0.9 * (1 - delta / 12))
+      const final = pose.beat.index === 6
+      const life = final ? 18 : 8
+      const t = ease(delta / life)
+      root.visible = delta >= 0 && delta < life && context.comfort.flashes
+      root.position.copy(pose.contact).z += 0.04
+      material.opacity = 0.95 * (1 - t)
+      fragments.forEach(({ mesh, direction }, i) => {
+        const travel = (0.055 + t * (0.24 + (i % 3) * 0.11)) * (final ? 1.6 : 1)
+        mesh.position.copy(direction).multiplyScalar(travel)
+        mesh.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), direction.clone().normalize())
+        mesh.scale.set(0.009, (0.021 + t * 0.07) * (final ? 1.3 : 1), 0.009)
+        mesh.visible = final || i < 8
+      })
       context.add(root)
       return { impacts: LYNCH_CONTACTS.filter((frame) => context.age >= frame).length }
     },

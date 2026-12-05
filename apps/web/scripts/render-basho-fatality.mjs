@@ -83,8 +83,8 @@ try {
   ])
   await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 10000)))
   const report = await page.evaluate(() => window.fightingShowcase.report())
-  assert.equal(report.frameCount, 600)
-  assert.equal(report.duration, 10)
+  assert.equal(report.frameCount, 1500)
+  assert.equal(report.duration, 25)
   assert.equal(report.hero, carrier)
   assert.equal(report.burnKnockout, true)
   assert.equal(report.arbitrarySpell, false)
@@ -102,8 +102,8 @@ try {
   )
   {
     const samples = [
-      0, 30, 60, 90, 120, 144, 174, 198, 216, 240, 276, 300, 330, 360, 384, 408, 432, 468, 486, 540,
-      570,
+      0, 115, 230, 365, 530, 665, 763, 795, 848, 852, 870, 905, 970, 1080, 1150, 1195, 1252, 1340,
+      1440,
     ].map((age) => ({ name: `victory-${age}`, frame: age }))
     const diagnostics = []
     for (const sample of samples) {
@@ -125,7 +125,7 @@ try {
     )
   }
   if (!inspect) {
-    const destination = path.join(output, `${label}-Le-Dernier-Vers-picture.mp4`)
+    const destination = path.join(output, `${label}-Le-Dernier-Haiku-picture.mp4`)
     encoder = spawn(
       'ffmpeg',
       [

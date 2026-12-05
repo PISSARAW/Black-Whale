@@ -3,6 +3,7 @@
   import FightScene from '../../src/lib/components/fighting/FightScene.svelte'
   import FightVictoryOverlay from '../../src/lib/components/fighting/FightVictoryOverlay.svelte'
   import { createBashoFilm } from './bashoFatalityFilm'
+  import { BASHO_DURATION, BASHO_TIMING as T } from '../../src/lib/fighting/victory/bashoTrack'
   import { selectVictory } from '../../src/lib/fighting/victory/catalogue'
   import { FIGHTING_ROSTER } from '../../src/lib/fighting/roster'
   import { FIGHT_STAGES } from '../../src/lib/fighting/stages'
@@ -21,19 +22,17 @@
     failed = false
   $: frame = { ...selected, elapsed: index / 60, active: true }
   $: phase =
-    index < 144
-      ? 'Le dernier vers'
-      : index < 216
-        ? 'La condition est écrite'
-        : index < 300
-          ? 'Tout ce que je frappe'
-          : index < 384
-            ? 'Avec mon poing'
-            : index < 486
-              ? 'Prendra feu'
-              : 'Le silence du poète'
+    index < T.writing
+      ? 'L’inspiration'
+      : index < T.written
+        ? 'Le poème parfait'
+        : index < T.fire
+          ? 'La ponctuation'
+          : index < T.release
+            ? 'L’accomplissement'
+            : 'Le Dernier Haïku'
   export const ready = () => mounted || failed
-  export const count = () => 600
+  export const count = () => BASHO_DURATION * 60
   export const report = () => ({
     ...film.report,
     failed,
@@ -41,7 +40,7 @@
     nativeState: JSON.stringify(state),
   })
   export async function seek(age: number) {
-    index = Math.max(0, Math.min(599, age))
+    index = Math.max(0, Math.min(BASHO_DURATION * 60 - 1, age))
     await tick()
   }
 </script>
@@ -56,7 +55,7 @@
     presentationSeconds={index / 60}
     comfort={{
       camera: query.has('reduced') ? 0 : 1,
-      shake: 0,
+      shake: query.has('reduced') ? 0 : 1,
       flashes: !query.has('reduced'),
       highContrast: false,
     }}

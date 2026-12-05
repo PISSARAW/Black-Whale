@@ -1,20 +1,35 @@
 <script lang="ts">
   import { VICTORY_TITLES } from '$lib/fighting/victory/catalogue'
+  import { BASHO_TIMING } from '$lib/fighting/victory/bashoTrack'
   import { PHINKS_VERDICT } from '$lib/fighting/victory/phinksTiming'
+  import type { VictoryFilmFighter } from '$lib/fighting/victory/victoryFilmFighters'
 
   export let elapsed: number
   export let language: 'fr' | 'en'
+  export let fighter: VictoryFilmFighter
+
+  const verdictAt: Record<VictoryFilmFighter, number> = {
+    phinks: PHINKS_VERDICT / 60,
+    franklin: 7,
+    lynch: 8,
+    basho: BASHO_TIMING.verdict / 60,
+  }
 </script>
 
-{#if elapsed >= PHINKS_VERDICT / 60}
-  <div class="phinks-verdict" data-phinks-verdict>
+{#if elapsed >= verdictAt[fighter]}
+  <div
+    class:haiku={fighter === 'basho'}
+    class="film-verdict"
+    data-phinks-verdict={fighter === 'phinks' ? '' : undefined}
+  >
     <strong>FATALITY</strong>
-    <span>{VICTORY_TITLES.phinks[language === 'fr' ? 0 : 1]}</span>
+    {#if fighter === 'basho'}<b>BASHO WINS</b>{/if}
+    <span>{VICTORY_TITLES[fighter][language === 'fr' ? 0 : 1]}</span>
   </div>
 {/if}
 
 <style>
-  .phinks-verdict {
+  .film-verdict {
     position: absolute;
     top: 42%;
     left: 6%;
@@ -42,8 +57,18 @@
     letter-spacing: 0.24em;
     text-transform: uppercase;
   }
+  .haiku strong {
+    color: #ef593e;
+  }
+  .haiku b {
+    color: #faf4e5;
+    font:
+      800 0.63em/1.1 Arial,
+      sans-serif;
+    letter-spacing: 0.2em;
+  }
   @media (max-width: 600px) {
-    .phinks-verdict {
+    .film-verdict {
       top: auto;
       bottom: 14%;
     }

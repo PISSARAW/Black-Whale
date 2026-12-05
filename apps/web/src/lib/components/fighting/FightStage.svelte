@@ -196,6 +196,7 @@
     <FightVictoryAudio
       frame={$victory}
       settings={audioSettings}
+      {language}
       paused={victoryPaused}
       ducked={descriptionSpeaking}
     />

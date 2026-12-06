@@ -1,11 +1,13 @@
 # Black Whale
 
-**An interactive archive of the Hunter × Hunter Succession War — where every record belongs to a time, a source, and a point of view.**
+**An interactive Hunter × Hunter Succession War archive with a walkable 3D ship, playable Nen duels, and fan films.**
 
-[**exploreblackwhale.com**](https://exploreblackwhale.com) · [Ship map](https://exploreblackwhale.com/ship) · [Virtual tour](https://exploreblackwhale.com/tour) · [Timeline](https://exploreblackwhale.com/timeline) · [Passenger registry](https://exploreblackwhale.com/characters) · [Nen abilities](https://exploreblackwhale.com/abilities)
+[**exploreblackwhale.com**](https://exploreblackwhale.com) · [Guide](https://exploreblackwhale.com/guide) · [Ship map](https://exploreblackwhale.com/ship) · [3D tour](https://exploreblackwhale.com/tour) · [Clash](https://exploreblackwhale.com/fighting) · [Arena](https://exploreblackwhale.com/arena) · [Cinema](https://exploreblackwhale.com/cinema)
+
+**Follow Black Whale** · [TikTok @aetelion](https://www.tiktok.com/@aetelion) · [YouTube @konixx764](https://www.youtube.com/@konixx764) · [X @toucktor](https://x.com/toucktor)
 
 [![CI](https://github.com/PISSARAW/Black-Whale/actions/workflows/ci.yml/badge.svg)](https://github.com/PISSARAW/Black-Whale/actions/workflows/ci.yml)
-![SvelteKit 5](https://img.shields.io/badge/SvelteKit-5-ff3e00)
+![Svelte 5](https://img.shields.io/badge/Svelte-5-ff3e00)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178c6)
 ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-336791)
 
@@ -23,31 +25,63 @@ A canonical event identifies a `StoryCursor`; a pure reducer replays typed event
 
 ---
 
-## What you can do with it
+## Play and watch
 
-### Walk the ship, deck by deck
+### Black Whale Clash
 
-Five tiers, 37 hand-drawn SVG deck and room maps, and every tracked body placed on them at the event you select. Move the cursor along the story and the ship repopulates.
+[Clash](https://exploreblackwhale.com/fighting) is a real-time fighting game with 40 fighters and 33 stages. The 3D fighters move on a 2D plane, and each fighter has their own moves, Hatsu conditions and aura costs.
+
+- Fight the AI, play local versus, or invite a friend to a private online duel. The historical match recreates Hisoka vs Chrollo at Heavens Arena (chapters 351–357).
+- Learn Nen in the Academy, practice combos and inspect frame data in Training, then review exchanges in the replay room.
+- Recent combat work refines grounded lunges and strike timing so fighters close distance and make contact at the right moment. Victory cinematics include Basho’s _The Last Haiku_ and Lynch’s _The Perfect Betrayal_. [Combat documentation](apps/web/src/lib/fighting/README.md) · [Victory cinematics](apps/web/src/lib/fighting/victory/README.md)
+
+[![The Clash mode selection screen](.github/assets/clash.png)](https://exploreblackwhale.com/fighting)
+
+### Black Whale Arena
+
+[Arena](https://exploreblackwhale.com/arena) puts you inside a first-person 3D Nen duel in reconstructed rooms such as the banquet hall, the screening room and the VIP casino. Choose an exhibition match, take on Nen challenges and campaign missions, or open a private online duel.
+
+- Arena brings Clash’s directional moves, throws, combo cancels and Nen techniques into 3D. Lunges advance along your line of attack and stop at fighters and walls. Hitstop preserves a buffered follow-up.
+- Hatsu keep their individual conditions. Parallel Future starts from Zetsu, Jupiter needs three uninterrupted beats, and Blinky can swallow and return the specific object you aim at.
+- Deterministic replays let you revisit an exchange and branch into a new bout. The replay coach flags openings you could have punished. [Arena documentation](apps/web/src/lib/arena/README.md)
+
+[![The Arena mode selection screen](.github/assets/arena.png)](https://exploreblackwhale.com/arena)
+
+### Black Whale Cinema
+
+The [cinema catalogue](https://exploreblackwhale.com/cinema) brings together unofficial fan films, trailers and clips. Each entry gives the premise and, where applicable, the manga chapters it draws from.
+
+[![Black Whale Cinema featuring Hisoka vs Chrollo](.github/assets/cinema.png)](https://exploreblackwhale.com/cinema)
+
+| Title                                                                                   | In the catalogue                         |
+| --------------------------------------------------------------------------------------- | ---------------------------------------- |
+| [Hisoka vs Chrollo](https://exploreblackwhale.com/cinema/hisoka-vs-chrollo)             | Full film and trailer · chapters 351–357 |
+| [Silent Majority: Eleven Seconds](https://exploreblackwhale.com/cinema/silent-majority) | Trailer · chapters 369–370               |
+| [Niveau Zéro — The Game of Morena](https://exploreblackwhale.com/cinema/morenas-game)   | Full film and trailer · chapters 407–410 |
+| [Melody’s Concert](https://exploreblackwhale.com/cinema/melodys-concert)                | Clip · chapter 383                       |
+| [Beyond Netero’s Children](https://exploreblackwhale.com/cinema/beyond-neroes-children) | In development                           |
+
+[Catalogue en français](https://exploreblackwhale.com/fr/cinema) · [Cinema RSS](https://exploreblackwhale.com/cinema.rss) · [YouTube channel](https://www.youtube.com/@konixx764)
+
+### The Crossing and playable modes
+
+Watch _The Crossing_ (_La Traversée_), a 2 min 28 sec film on the [homepage](https://exploreblackwhale.com), with English and French captions. **Use a Hatsu** opens an interactive scene where you can aim a technique at targets and see how they react.
+
+[Tour Modes](https://exploreblackwhale.com/tour/modes) also brings together free exploration, the living reconstruction, Morena’s card game, Infiltration, Hunt, Investigation and Strategy. The [site guide](https://exploreblackwhale.com/guide) covers controls, Hatsu and the available modes.
+
+## Explore the archive
+
+### Follow the ship, deck by deck
+
+Use the [interactive ship map](https://exploreblackwhale.com/ship) to switch decks, open room records and track documented character positions at the selected point in the voyage.
 
 [![The interactive ship map](.github/assets/ship.png)](https://exploreblackwhale.com/ship)
 
 ### Walk it in first person
 
-[`/tour`](https://exploreblackwhale.com/tour) is the same ship as geometry rather than as a drawing: five decks, 387 reconstructed spaces, and a first-person walk through all of them. It carries no passengers and no chapter — it answers _how the ship is built_, where the map answers _who is where_.
+The [3D tour](https://exploreblackwhale.com/tour) reconstructs the ship’s five tiers across eleven floors. Walk into the princes’ apartments, the banquet hall, the burial chamber and other interiors. The source panel distinguishes details shown in the manga from the inferences needed to make the ship walkable. Lighting and acoustics change as you move between cabins, corridors and larger halls.
 
-The deck plans are schematic and the room plans are not, so the tour keeps both rather than distorting either: a deck shows the footprint its plan draws, and a room with an interior of its own — each prince's apartment, the detention block, the Justice Bureau, the hospital, the King's living room, the burial chamber, the courthouse, the Heil-Ly hideout, a lifeboat, thirty-five in all — is entered through its door and walked at full size.
-
-The tour does not decorate — it never invents where a chair stood — but it draws what a drawing puts there, and what a panel makes the room. The prince apartment plan gives each suite its beds, sofas, dining table and kitchen; ch. 371 rings the burial chamber with fourteen coffins; ch. 383 gives the banquet hall its stage and the throne on its dais, and the launch bays their pods; ch. 406 the springs the hull holds the ship on. Each carries its own source, and each is solid, so you walk around it.
-
-Every surface declares what it is worth as evidence. A room a panel shows is lit warm, a room that only appears on the deck cross-section is left plain, and a corridor the reconstruction had to invent to make the deck contiguous is lit cold and badged as such. Doorways are not authored: two rooms that share a stretch of wall open onto each other, so an unreachable room fails the test suite rather than the visit.
-
-What no plan can draw is derived rather than invented, and each derivation is local, small and stated. A seven-thousand-square-metre hall with nothing holding its roof up is a false claim about the ship, so pillars go up on an 11 m grid clear of the walls. A deck is steel plate, so seams run a 1.2 m course laid in the ship's coordinates and carry on through a doorway instead of restarting at every threshold. A partition of no thickness is a claim too, so each of the 368 openings gets a 30 cm frame of cheeks and soffit — thickness is claimed at the one place it can be seen, and nowhere else. The frame is in the same list collision reads, so what stops you is what is drawn.
-
-The ship also models what it already measures: light, air, sound and a pace. Fittings hang on an 8 m ceiling grid and their light is baked into every vertex, so each room is lit by the lamps you can look up at and by nothing else — there is no ambient light aboard a ship and none in the walk, so a corridor with no fitting in view is black rather than dark grey. The ten rooms with both the height and the floor for it — the banquet hall, the screening room, the observation deck, the Cha-R hold, the spring bay among them — hold dust, because a five-thousand-square-metre room with nothing in the middle of it cannot otherwise be felt as large. The haze is scaled to the longest sight line a room offers, rather than one fog setting standing in for both a twelve-square-metre cabin and a five-and-a-half-thousand-square-metre hold. And the walk is audible: footsteps synthesised rather than sampled, run through a convolution reverberation whose impulse response is computed from the room's own volume by Sabine's equation — a cabin and the hold differ by about a factor of six in reverberation time, which the ear reads in a single step. Under all of it is the hull: a 38 Hz engine note and a bed of pink noise, filtered by how much steel stands between the deck you are on and the machinery — full and open in the hold, an eighth of that and dull seventy-two metres up in the King's rooms, so descending a stairwell is something you hear. None of it adds an asset to the page or a field to the blueprint. The pace is the same kind of fact: you walk at 2.1 m/s because that is what the scale of the reconstruction makes a walk, and the length of the banquet hall is something you spend time on rather than something the minimap asserts.
-
-The blueprint's hardest fact is that of 387 spaces, exactly two can see out: the observation deck (ch. 380) and the far end of the King's living room (ch. 382). Both are declared as windows rather than derived, both are drawn as cold light against the filament warmth of every other source on board, and both are sources in the bake — so the two rooms on the ship where the outside exists are the two rooms you can feel it in. The other 385 are lit by what someone switched on.
-
-The reconstruction dossier — the scale factor, the order of authority (manga → `/ship` → tour) and what each derived detail is allowed to assert — is [`data/ship/README.md`](data/ship/README.md).
+See the [reconstruction dossier](data/ship/README.md) for the scale, the evidence behind the plans and how inferred details are documented.
 
 ### Replay the voyage event by event
 
@@ -55,7 +89,7 @@ Every confrontation, alliance and consciousness transfer in story order or in ch
 
 [![The timeline](.github/assets/timeline.png)](https://exploreblackwhale.com/timeline)
 
-### Look up any of the 223 passengers
+### Look up the passengers
 
 Princes, guards, mafia families, Hunters and the Phantom Troupe, grouped by faction, with aliases, affiliations and first recorded appearance.
 
@@ -67,7 +101,7 @@ Princes, guards, mafia families, Hunters and the Phantom Troupe, grouped by fact
 
 ### Read the Nen
 
-83 abilities across 54 users, each with its category, conditions and cost — and each one executable against the archive itself, so you can watch an ability change what the site shows you.
+Browse the [ability archive](https://exploreblackwhale.com/abilities) for Nen users, categories, conditions and documented uses. The [guide to interactive abilities](https://exploreblackwhale.com/guide) explains where you can use Hatsu on the site, on the ship map and in the 3D tour.
 
 [![The Nen ability archive](.github/assets/abilities.png)](https://exploreblackwhale.com/abilities)
 
@@ -127,15 +161,15 @@ black-whale/
     └── hetzner/             # Deploy, backup, restore, and operations runbook
 ```
 
-| Layer         | Tech                                      |
-| ------------- | ----------------------------------------- |
-| Frontend      | SvelteKit 5, Tailwind CSS, TanStack Query |
-| Server        | SvelteKit load functions and form actions |
-| Database      | PostgreSQL 16                             |
-| ORM           | Prisma                                    |
-| Reverse proxy | Caddy with automatic HTTPS                |
-| Deployment    | Docker Compose on Hetzner Cloud           |
-| Monorepo      | pnpm workspaces + Turborepo               |
+| Layer         | Tech                                                |
+| ------------- | --------------------------------------------------- |
+| Frontend      | Svelte 5, SvelteKit 2, Tailwind CSS, TanStack Query |
+| Server        | SvelteKit load functions and form actions           |
+| Database      | PostgreSQL 16                                       |
+| ORM           | Prisma                                              |
+| Reverse proxy | Caddy with automatic HTTPS                          |
+| Deployment    | Docker Compose on Hetzner Cloud                     |
+| Monorepo      | pnpm workspaces + Turborepo                         |
 
 ---
 
@@ -226,4 +260,4 @@ The second one is the important one. If you deploy a fork, the catalogue and the
 
 ## Disclaimer
 
-An unofficial, non-commercial fan project. Hunter × Hunter is created by Yoshihiro Togashi and published by Shueisha; all rights to the work belong to them. Neither licence above grants any right in that underlying work. This archive documents the story, hosts no scans, and reproduces no chapter content.
+An unofficial, non-commercial fan project. Hunter × Hunter is created by Yoshihiro Togashi and published by Shueisha; all rights to the work belong to them. Neither licence above grants any right in that underlying work. The archive documents the story and hosts no manga scans. Black Whale Cinema features unofficial fan adaptations.

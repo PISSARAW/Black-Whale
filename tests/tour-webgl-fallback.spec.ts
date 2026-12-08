@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from 'playwright/test'
+import { disableWebGl } from './helpers/disable-webgl'
 
 const suite = (number: number) => `tier-1-royal-residential-sector-room-${number}`
 async function selectedEventId(page: Page) {
@@ -21,17 +22,7 @@ async function roomIndex(plan: Locator) {
   return index
 }
 
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => {
-    const getContext = HTMLCanvasElement.prototype.getContext
-    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
-      value(this: HTMLCanvasElement, type: string, ...args: unknown[]) {
-        if (type.startsWith('webgl') || type === 'experimental-webgl') return null
-        return Reflect.apply(getContext, this, [type, ...args])
-      },
-    })
-  })
-})
+test.beforeEach(async ({ page }) => disableWebGl(page))
 
 test('FR opens the room plan by keyboard and returns to the newly selected room on the ship map', async ({
   page,

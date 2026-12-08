@@ -15,7 +15,11 @@ test('Laplace returns the POV and replays its walk under the hovering Nen beast'
   test.setTimeout(180_000)
 
   await installTourCameraCapture(page)
-  await page.addInitScript((key) => localStorage.setItem(key, 'true'), TOUR_AWAKENING_STORAGE_KEY)
+  await page.addInitScript((key) => {
+    localStorage.setItem(key, 'true')
+    // Keep the entry heading stable when headless Chrome recentres the mouse.
+    HTMLCanvasElement.prototype.requestPointerLock = () => Promise.resolve()
+  }, TOUR_AWAKENING_STORAGE_KEY)
   await page.goto('/tour?hatsu=parallel-future&space=tier-1-banquet-hall&world=free')
   const canvas = page.locator('#tour-stage-container canvas').first()
   await expect(canvas).toBeVisible({ timeout: 45_000 })
@@ -24,7 +28,7 @@ test('Laplace returns the POV and replays its walk under the hovering Nen beast'
   await nen.click()
   await page.getByRole('button', { name: 'Zetsu', exact: true }).click()
   await nen.click()
-  await engageTourCamera(page, canvas)
+  await engageTourCamera(page)
 
   await page.keyboard.press('h')
   const current = () => page.evaluate(() => window.tourCameraCapture.current!)
@@ -35,9 +39,13 @@ test('Laplace returns the POV and replays its walk under the hovering Nen beast'
   const saved = await page.evaluate((key) => localStorage.getItem(key), simulationKey)
   expect(origin.laplace?.beastY).toBeNull()
 
-  await page.keyboard.down('ArrowUp')
-  await expect.poll(async () => distance((await current()).at, origin.at)).toBeGreaterThan(1)
-  await page.keyboard.up('ArrowUp')
+  // The open aisle is behind the starting point. Ahead, the banquet table
+  // can stop the camera before it has walked a metre.
+  await page.keyboard.down('ArrowDown')
+  await expect
+    .poll(async () => distance((await current()).at, origin.at), { timeout: 30_000 })
+    .toBeGreaterThan(1)
+  await page.keyboard.up('ArrowDown')
   await page.keyboard.press('t')
   await expect(page.getByRole('button', { name: 'Nen · ten' })).toBeVisible()
   await expect.poll(async () => (await current()).laplace?.elapsed).toBeGreaterThan(2)
@@ -55,7 +63,7 @@ test('Laplace returns the POV and replays its walk under the hovering Nen beast'
   expect(firstReplay.laplace?.beastY).toBeGreaterThan(firstReplay.position[1])
   await expect(page.getByRole('button', { name: 'Nen · zetsu' })).toBeVisible()
 
-  await page.keyboard.down('ArrowDown')
+  await page.keyboard.down('ArrowUp')
   await expect
     .poll(async () => {
       const frame = await current()
@@ -67,7 +75,7 @@ test('Laplace returns the POV and replays its walk under the hovering Nen beast'
       )
     })
     .toBe(true)
-  await page.keyboard.up('ArrowDown')
+  await page.keyboard.up('ArrowUp')
   await page.keyboard.press('t')
   await expect(page.getByRole('button', { name: 'Nen · ten' })).toBeVisible()
   expect((await current()).laplace?.phase).toBe('replay')

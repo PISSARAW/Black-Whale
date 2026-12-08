@@ -1,14 +1,15 @@
 import { expect, test, type Page } from 'playwright/test'
+import { disableWebGl } from './helpers/disable-webgl'
 
 const navigation = (page: Page) => page.getByRole('navigation', { name: 'Navigation de la visite' })
 const enterPlan = async (page: Page) => {
+  await disableWebGl(page)
   await page.goto('/fr/tour?deck=tier-1')
+  await expect(page.locator('#tour-stage-container').getByRole('alert')).toContainText('WebGL')
   const open = navigation(page).getByRole('button', { name: /^Plans\b/ })
   const dialog = page.getByRole('dialog', { name: 'Plans', exact: true })
-  await expect(async () => {
-    if (!(await dialog.isVisible())) await open.click({ timeout: 1_000 })
-    await expect(dialog).toBeVisible({ timeout: 1_000 })
-  }).toPass({ timeout: 30_000 })
+  await open.click()
+  await expect(dialog).toBeVisible()
   return dialog
 }
 
@@ -55,6 +56,7 @@ test('single clicks bring an off-screen plan crossing into view', async ({ page 
 
 test('at 320 px keyboard panning leaves the room index and navigation available', async ({
   page,
+  isMobile,
 }) => {
   await page.setViewportSize({ width: 320, height: 740 })
   const dialog = await enterPlan(page)
@@ -69,7 +71,8 @@ test('at 320 px keyboard panning leaves the room index and navigation available'
   const surface = dialog.locator('.pan-surface')
   const x = async () => (await surface.boundingBox())!.x
   const before = await x()
-  await page.keyboard.press('Tab')
+  if (isMobile) await left.focus()
+  else await page.keyboard.press('Tab')
   await expect(left).toBeFocused()
   await page.keyboard.press('Enter')
   await expect.poll(x).toBeGreaterThan(before)

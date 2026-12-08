@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1326
+Fichiers : 1341
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -32,6 +32,10 @@ Fichiers : 1326
 ## `apps/web/build-tools/bundleChunks.test.ts`
 
 - production bundle partitioning > initializes Cross Game and movesets regardless of which shared chunk loads first
+
+## `apps/web/demos/hisoka-chrollo-master/chapter357/powerTiming.test.ts`
+
+- chapter 357 Nen continuity > samples the Clash pump only in its playback window and keeps recovery wounded
 
 ## `apps/web/src/lib/analytics/hatsuTracking.test.ts`
 
@@ -251,6 +255,10 @@ Fichiers : 1326
 
 - Beyond lineage spoiler gating > shows both claims when the reader has no cap
 
+## `apps/web/src/lib/cinema/releases.server.test.ts`
+
+- cinema YouTube synchronization > uses the verified public releases without an API key
+
 ## `apps/web/src/lib/combat/airMovement.test.ts`
 
 - Arena airborne movement > launches, drifts in the take-off direction and lands deterministically
@@ -311,6 +319,10 @@ Fichiers : 1326
 ## `apps/web/src/lib/combat/ryu.test.ts`
 
 - detailed Ryu distribution > conserves aura while exposing unguarded zones
+
+## `apps/web/src/lib/components/home/bungeeSimulation.test.ts`
+
+- Bungee Gum launch bay > changes the actual course, yaw and wake in the direction of the selected buoy
 
 ## `apps/web/src/lib/components/map/mapViewport.test.ts`
 
@@ -1020,7 +1032,6 @@ Fichiers : 1326
 
 ## `apps/web/src/lib/fighting/fighterMovement.test.ts`
 
-- fighter movement > walks backward slower than forward
 - render interpolation > draws a fighter between its last two simulated positions
 - AI cadence > decides every 16 to 24 simulated frames
 
@@ -1917,6 +1928,10 @@ Fichiers : 1326
 ## `apps/web/src/lib/fighting/qwen/runtimeUtilities.test.ts`
 
 - Qwen panel execution through the match runtime > records sequential native panel actions from both seats and replays both changes
+
+## `apps/web/src/lib/fighting/readingLimit.test.ts`
+
+- combat reading limit > keeps early lessons and Arcade encounters while withholding late techniques
 
 ## `apps/web/src/lib/fighting/referenceExchange.test.ts`
 
@@ -2855,6 +2870,14 @@ Fichiers : 1326
 
 - Arena PvP transport registry > creates an invite, joins two authenticated seats and exposes one match
 
+## `apps/web/src/lib/server/canon-editorial.test.ts`
+
+- editorial sources and their bilingual projections > keeps the announcement and the only departure at their published chapters
+
+## `apps/web/src/lib/server/canon-publication.test.ts`
+
+- canon publication guard > allows development and independent service health checks before publication
+
 ## `apps/web/src/lib/server/castQuestion.test.ts`
 
 - routerQuestion > gives the model the typed line and the topics, and nothing about the body
@@ -2881,7 +2904,7 @@ Fichiers : 1326
 
 ## `apps/web/src/lib/server/clashPvpHttp.test.ts`
 
-- Clash PvP HTTP boundary > bounds streamed JSON and handles malformed requests
+- Clash PvP HTTP boundary > keeps rollback offline while serving standard participants and spectators
 
 ## `apps/web/src/lib/server/clashPvpInputs.test.ts`
 
@@ -2972,6 +2995,10 @@ Fichiers : 1326
 ## `apps/web/src/lib/server/reconstruction-v3.test.ts`
 
 - Reconstruction V3 SimulationStore adapter > creates a real rule-compatible branch at the fork
+
+## `apps/web/src/lib/server/simulation-spoilers.test.ts`
+
+- persisted simulation visibility > keeps hidden history out of the store for a capped reader but allows uncapped reads
 
 ## `apps/web/src/lib/server/siteSearch.test.ts`
 
@@ -3331,7 +3358,7 @@ Fichiers : 1326
 
 - comfortDefaults > starts the walk wide and continuous by default
 - readComfort > falls back to the defaults with nothing stored
-- the live system preference > updates the store and reapplies the ceiling when matchMedia changes
+- the live system preference > keeps the requested movement after changing only the night-light under the ceiling
 
 ## `apps/web/src/lib/tour/concertLandscape.test.ts`
 
@@ -3416,6 +3443,10 @@ Fichiers : 1326
 
 - complete expression catalogue > contains every announced family and gesture as a distinct authored pose
 
+## `apps/web/src/lib/tour/expressions/eyeAperture.test.ts`
+
+- expression pupils > limits diagonal gaze to the eye aperture
+
 ## `apps/web/src/lib/tour/firstClassResidentialFidelity.test.ts`
 
 - the published first-class residential plan > keeps six cabins, six WC cells and only the drawn beds and storage
@@ -3452,7 +3483,7 @@ Fichiers : 1326
 
 ## `apps/web/src/lib/tour/gangwayView.test.ts`
 
-- royal liner exterior > joins every retractable crossing to its real endpoints and retracts at the quay
+- royal liner exterior > lets the film mount the same royal liner on the Black Whale hull
 
 ## `apps/web/src/lib/tour/geometry.test.ts`
 
@@ -3586,10 +3617,6 @@ Fichiers : 1326
 ## `apps/web/src/lib/tour/humanFaceMotion.test.ts`
 
 - Tour facial animation > changes the actual face with the pose and restores it without cumulative deformation
-
-## `apps/web/src/lib/tour/humanFigure.test.ts`
-
-- shared human figure > forwards locomotion poses and combat motion to the articulated rig
 
 ## `apps/web/src/lib/tour/humanFootContact.test.ts`
 
@@ -4114,6 +4141,10 @@ Fichiers : 1326
 
 - state dining room of Prince Zhang Lei reconstructed from chapter 365 > satisfies the shared blueprint invariants for Room 1003 state dining
 
+## `apps/web/src/lib/voyage/hatsu/baySimulation.test.ts`
+
+- Free targeting in the launch bay > associates every generated profile with a scene and every authored action with an entity
+
 ## `apps/web/src/routes/abilities/[slug]/page.server.test.ts`
 
 - ability detail publication boundary > withholds undated prose, aliases and ownership when opened from capped search
@@ -4126,13 +4157,13 @@ Fichiers : 1326
 
 - the character registry spoiler boundary > does not serialize characters introduced after the reader cap
 
+## `apps/web/src/routes/compare/page.server.test.ts`
+
+- /compare spoiler projection > distinguishes a ceiling of zero and validates query selections before reading any state
+
 ## `apps/web/src/routes/investigation/[caseId]/page.server.test.ts`
 
 - investigation case spoiler boundary > opens a case when the reader reached its required chapter
-
-## `apps/web/src/routes/llms.txt/server.test.ts`
-
-- llms.txt > is a short, cached Markdown guide to the canonical indexes
 
 ## `apps/web/src/routes/search/server.test.ts`
 
@@ -4275,6 +4306,10 @@ Fichiers : 1326
 
 - picking the presence a catalogue position means > has nothing to pick from an empty history
 
+## `packages/canon-compiler/test/publication.spec.ts`
+
+- canon publication > marks SQL unavailable while the compiler runs and commits readiness under the lock
+
 ## `packages/canon-compiler/test/recent-chapters.spec.ts`
 
 - the 411–420 publication batch > keeps every released chapter in both the catalogue and the event log
@@ -4315,6 +4350,7 @@ Fichiers : 1326
 
 - KnowledgeEngine.getKnowledgeOf > returns what the observer knows at that point
 - KnowledgeEngine.getBeliefsOf > returns a belief that still holds, false or not
+- KnowledgeEngine with a separate revelation horizon > keeps beliefs and acquisitions revealed later out of a capped perspective
 
 ## `packages/canon-engine/test/perspective-engine.spec.ts`
 

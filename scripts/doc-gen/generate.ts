@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, relative, sep } from 'node:path'
+import { join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { generateSymbols } from './symbols.ts'
 import { generateDependencies } from './dependencies.ts'
@@ -102,8 +102,10 @@ export function generateTests(): string {
   return out
 }
 
-writeFileSync(join(DOCS_GEN, 'routes.md'), HEADER + generateRoutes())
-writeFileSync(join(DOCS_GEN, 'tests.md'), HEADER + generateTests())
-writeFileSync(join(DOCS_GEN, 'symboles.md'), HEADER + generateSymbols())
-writeFileSync(join(DOCS_GEN, 'dependances.md'), HEADER + generateDependencies())
-console.log('docs/.gen/{routes,tests,symboles,dependances}.md written')
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  writeFileSync(join(DOCS_GEN, 'routes.md'), HEADER + generateRoutes())
+  writeFileSync(join(DOCS_GEN, 'tests.md'), HEADER + generateTests())
+  writeFileSync(join(DOCS_GEN, 'symboles.md'), HEADER + generateSymbols())
+  writeFileSync(join(DOCS_GEN, 'dependances.md'), HEADER + generateDependencies())
+  console.log('docs/.gen/{routes,tests,symboles,dependances}.md written')
+}

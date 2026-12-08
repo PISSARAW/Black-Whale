@@ -6,7 +6,8 @@
 
 | Route | Fichiers |
 | ----- | -------- |
-| `(root)` | `+error.svelte`, `+layout.server.ts`, `+layout.svelte`, `+page.server.ts`, `+page.svelte` |
+| `(root)` | `+error.svelte`, `+layout.server.ts`, `+layout.svelte`, `+page.server.ts`, `+page.svelte`, `navigation-dialog.css` |
+| `[cinemaAlias=cinemaAlias]` | `+server.ts` |
 | `abilities` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
 | `abilities/[slug]` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
 | `about` | `+page.server.ts`, `+page.svelte` |
@@ -20,7 +21,11 @@
 | `bodies/[id]` | `+page.server.ts`, `+page.svelte` |
 | `characters` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
 | `characters/[slug]` | `+page.server.ts`, `+page.svelte` |
-| `compare` | `+page.server.ts`, `+page.svelte` |
+| `cinema` | `+page.server.ts`, `+page.svelte` |
+| `cinema.rss` | `+server.ts` |
+| `cinema/[film]` | `+page.server.ts`, `+page.svelte` |
+| `cinema/subtitles/niveau-zero.en.vtt` | `+server.ts` |
+| `compare` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts`, `projections.server.ts` |
 | `consciousness/[id]` | `+page.server.ts`, `+page.svelte` |
 | `events/[slug]` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
 | `expressions` | `+page.svelte` |
@@ -40,6 +45,7 @@
 | `fighting/qwen` | `+server.ts` |
 | `fighting/teams` | `+page.svelte` |
 | `fighting/tournament` | `+page.svelte` |
+| `guide` | `+page.server.ts`, `+page.svelte` |
 | `health` | `+server.ts` |
 | `hunt` | `+page.svelte` |
 | `hunt/editor` | `+page.svelte` |
@@ -48,6 +54,7 @@
 | `investigation` | `+page.server.ts`, `+page.svelte` |
 | `investigation/[caseId]` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
 | `knowledge/[character]` | `+page.server.ts`, `+page.svelte` |
+| `llms-full.txt` | `+server.ts` |
 | `llms.txt` | `+server.ts`, `server.test.ts` |
 | `nen-archive` | `+page.svelte`, `archive-details.css`, `archive-layout.css`, `archive-responsive.css` |
 | `perspectives` | `+page.server.ts`, `+page.svelte` |
@@ -62,6 +69,7 @@
 | `search` | `+server.ts`, `server.test.ts` |
 | `ship` | `+layout.server.ts`, `+page.server.ts`, `+page.svelte`, `ship.css`, `shipController.svelte.ts`, `shipData.ts`, `shipDelta.test.ts`, `shipDelta.ts`, `shipPage.server.test.ts`, `shipPage.server.ts`, `shipUrlState.test.ts`, `shipUrlState.ts` |
 | `simulations` | `+page.server.ts`, `+page.svelte`, `morena.server.ts` |
+| `sitemap-video.xml` | `+server.ts` |
 | `sitemap.xml` | `+server.ts`, `server.test.ts` |
 | `spoiler-limit` | `+server.ts`, `spoiler-limit.test.ts` |
 | `strategy` | `+page.server.ts`, `+page.svelte`, `strategy.css` |
@@ -69,7 +77,7 @@
 | `tour` | `+page.server.ts`, `+page.svelte`, `TourPageExperience.svelte`, `TourSectorEntry.svelte`, `touristControls.ts` |
 | `tour/ask` | `+server.ts` |
 | `tour/modes` | `+page.svelte` |
-| `tour/morena` | `+page.svelte` |
+| `tour/morena` | `+page.server.ts`, `+page.svelte` |
 | `tour/search` | `+server.ts` |
 | `tour/sources` | `+page.svelte` |
 

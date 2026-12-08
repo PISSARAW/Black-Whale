@@ -9,6 +9,7 @@ export const DOCUMENTATION_IGNORED_DIRS = new Set([
   'coverage',
   'archive',
   'dist',
+  'output',
 ])
 
 /** A nested checkout owns its documentation and resolves paths against its own root. */

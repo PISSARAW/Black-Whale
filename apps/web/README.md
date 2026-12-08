@@ -75,3 +75,12 @@ Si le modèle est indisponible, une recherche classique reste disponible.
 Tests : `apps/web/src/lib/server/siteSearch.test.ts`,
 `apps/web/src/routes/search/server.test.ts`,
 `apps/web/src/lib/search/SiteSearchState.test.ts` et `tests/site-search.production.spec.ts`.
+
+## Black Whale Cinema
+
+The bilingual catalogue lives at `/cinema` and `/fr/cinema`. The verified public films and trailers use the Explore Black Whale YouTube player. Other trailers play from the site.
+
+- Set `CINEMA_YOUTUBE_API_KEY` to refresh verified video metadata hourly when the catalogue is visited. Set `CINEMA_YOUTUBE_VIDEOS` to add or replace a release by its YouTube link or video ID. The example in `.env.production.example` shows the JSON format. `CINEMA_YOUTUBE_CHANNEL_ID` defaults to the Explore Black Whale channel. For YouTube chapter links, put timestamps in the description starting with `0:00`.
+- Add `"transcript":"niveau-zero-en"` for `morenas-game` only if its film ID identifies the 26 min 14 s English cut of *Niveau Zéro*. That links its English transcription and WebVTT subtitles. YouTube subtitles are managed in YouTube Studio.
+- Set `CINEMA_TRAILERS_PUBLISHED_AT` to the date the bundled trailers first go public. This supplies their publication date to the structured data, sitemap and feed.
+- Set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` to the HTML verification values for the site, then submit `/sitemap.xml` and `/sitemap-video.xml` in Google Search Console and Bing Webmaster Tools. The localized RSS feeds are at `/cinema.rss` and `/fr/cinema.rss`.

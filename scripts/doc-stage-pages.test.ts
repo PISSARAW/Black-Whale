@@ -14,6 +14,8 @@ describe('documentation checkout boundaries', () => {
         'node_modules/pkg/README.md',
         '.claude/worktrees/other/docs/README.md',
         'vendor/repository/README.md',
+        'output/film/.film-tour/docs/README.md',
+        'apps/web/output/film/README.md',
       ]
       for (const file of [...docs, ...excluded]) {
         const path = join(root, file)

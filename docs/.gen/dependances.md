@@ -2,14 +2,14 @@
 
 # Graphe des dépendances
 
-Nœuds : 26 · Arêtes uniques : 64
+Nœuds : 27 · Arêtes uniques : 66
 
 ## Arêtes
 
 | Source | Cible | Occurrences |
 | ------ | ----- | ----------- |
 | `lib:arena` | `lib:combat` | 103 |
-| `lib:arena` | `lib:fighting` | 36 |
+| `lib:arena` | `lib:fighting` | 38 |
 | `lib:arena` | `lib:nen` | 9 |
 | `lib:arena` | `lib:tour` | 37 |
 | `lib:arena` | `package:@black-whale/nen-engine` | 5 |
@@ -24,6 +24,7 @@ Nœuds : 26 · Arêtes uniques : 64
 | `lib:combat` | `package:@black-whale/nen-engine` | 2 |
 | `lib:components` | `package:@black-whale/domain` | 11 |
 | `lib:components` | `package:@black-whale/nen-engine` | 3 |
+| `lib:fighting` | `lib:arena` | 2 |
 | `lib:fighting` | `lib:components` | 2 |
 | `lib:fighting` | `lib:tour` | 87 |
 | `lib:fighting` | `package:@black-whale/domain` | 1 |
@@ -43,12 +44,12 @@ Nœuds : 26 · Arêtes uniques : 64
 | `lib:nen` | `package:@black-whale/nen-engine` | 12 |
 | `lib:reconstruction` | `package:@black-whale/canon-engine` | 1 |
 | `lib:reconstruction` | `package:@black-whale/database` | 1 |
-| `lib:server` | `package:@black-whale/ability-modules` | 3 |
-| `lib:server` | `package:@black-whale/canon-engine` | 7 |
-| `lib:server` | `package:@black-whale/database` | 1 |
-| `lib:server` | `package:@black-whale/domain` | 3 |
-| `lib:server` | `package:@black-whale/nen-engine` | 2 |
-| `lib:server` | `package:@black-whale/simulation-engine` | 2 |
+| `lib:server` | `package:@black-whale/ability-modules` | 4 |
+| `lib:server` | `package:@black-whale/canon-engine` | 11 |
+| `lib:server` | `package:@black-whale/database` | 2 |
+| `lib:server` | `package:@black-whale/domain` | 4 |
+| `lib:server` | `package:@black-whale/nen-engine` | 3 |
+| `lib:server` | `package:@black-whale/simulation-engine` | 3 |
 | `lib:strategy` | `package:@black-whale/ability-modules` | 1 |
 | `lib:strategy` | `package:@black-whale/canon-engine` | 12 |
 | `lib:strategy` | `package:@black-whale/simulation-engine` | 6 |
@@ -58,6 +59,7 @@ Nœuds : 26 · Arêtes uniques : 64
 | `lib:tour` | `package:@black-whale/domain` | 4 |
 | `lib:tour` | `package:@black-whale/nen-engine` | 36 |
 | `lib:utils` | `lib:state` | 1 |
+| `lib:voyage` | `lib:tour` | 2 |
 | `package:@black-whale/ability-modules` | `package:@black-whale/ability-sdk` | 68 |
 | `package:@black-whale/ability-modules` | `package:@black-whale/nen-engine` | 2 |
 | `package:@black-whale/ability-sdk` | `package:@black-whale/canon-engine` | 3 |
@@ -76,4 +78,5 @@ Nœuds : 26 · Arêtes uniques : 64
 ## Cycles
 
 - `lib:tour` → `lib:fighting` → `lib:tour`
+- `lib:arena` → `lib:combat` → `lib:tour` → `lib:fighting` → `lib:arena`
 - `lib:arena` → `lib:combat` → `lib:arena`

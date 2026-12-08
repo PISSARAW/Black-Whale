@@ -1,0 +1,51 @@
+# Audit Design et UX
+
+Revue du 6 décembre 2026 sur la copie de travail. Trois parcours examinés en lecture seule. La revue a combiné code, tests unitaires locaux, reproduction isolée de l’état de confort et inspection des pistes de trois fichiers locaux. Les interactions de navigateur et les annonces du lecteur d’écran restent à observer. [Cartographie](../README.md), [expertise Design](../expertises/design.md).
+
+## Navigation et recherche au clavier
+
+### D1 · Haute · Tiroir et palette ouvrent deux modales indépendantes
+
+**Impact et preuve.** Le tiroir et la palette déclarent `aria-modal` sur des éléments ordinaires et positionnent le focus à l’ouverture. Aucun des deux ne confine la tabulation ou ne rend le fond inerte dans le code examiné. Le raccourci Ctrl/⌘+K ouvre la palette par son propre état, tandis que le bouton de recherche du tiroir ferme celui-ci avant ouverture. Le chemin par raccourci permet donc que les deux modales soient ouvertes ensemble. La fermeture de la palette efface son état sans retour explicite du focus. Un visiteur au clavier peut perdre le point de reprise ou atteindre le fond. Dette déjà observée, avec un chemin de concurrence désormais identifié. [Tiroir et transfert par bouton](../../../apps/web/src/routes/+layout.svelte#L83), [rôle du tiroir](../../../apps/web/src/routes/+layout.svelte#L177), [raccourci et fermeture de la palette](../../../apps/web/src/lib/components/CommandPalette.svelte#L96), [rôle de la palette](../../../apps/web/src/lib/components/CommandPalette.svelte#L148).
+
+**Proposition et réception.** Donner au layout la responsabilité de l’ouverture, de la fermeture et du point de retour. Reprendre le dialogue natif déjà utilisé par Tour. À 320 px et sur bureau, ouvrir le tiroir, déclencher la palette par bouton puis par raccourci et vérifier qu’une seule modale est active. Tab et Maj+Tab restent dans la modale. Escape et le bouton de fermeture rendent le focus à l’élément prévu. Effort moyen, dépend de l’arbitrage sur le retour après un transfert tiroir → palette. Le comportement effectif du navigateur reste à vérifier. [Précédent local](../../../apps/web/src/lib/components/tour/TourWorkspace.svelte#L27).
+
+### D2 · Moyenne · La sélection rapide d’un résultat reste visuelle
+
+**Impact et preuve.** Les flèches déplacent `search.cursor` depuis le champ. Entrée active le résultat ainsi désigné. Le champ conserve le focus et le résultat actif ne se distingue qu’avec `class:current`. La région `role=status` annonce le nombre et le mode de recherche. Le résultat que déclenchera Entrée n’y est pas représenté. Les boutons restent accessibles via Tab. Dette de correspondance entre sélection visuelle et état exposé. [Gestion des flèches et d’Entrée](../../../apps/web/src/lib/components/CommandPalette.svelte#L124), [résultats et statut](../../../apps/web/src/lib/components/SiteSearchResults.svelte#L22).
+
+**Proposition et réception.** Choisir et tester un seul modèle. Déplacer le focus réel sur les boutons, ou relier un champ de type combobox à une liste d’options avec un descendant actif. Après une réponse d’au moins trois résultats, vérifier au clavier et avec un lecteur d’écran que le titre annoncé à chaque flèche correspond à la fiche ouverte par Entrée. Effort faible à moyen, coordonner avec D1. L’absence de lien sémantique est confirmée par le code. L’annonce réelle reste à observer.
+
+## Carte, visite et mouvement
+
+### D3 · Haute · Un réglage de confort écrase des préférences de mouvement
+
+**Impact et preuve.** `watchReducedMotion` expose un profil dérivé du réglage système. `setComfort` fusionne une modification avec ce profil déjà plafonné et la sauvegarde. Reproduction locale avec `matchMedia` et stockage simulés. Partir avec un balancement de `0.6`, marche continue et champ de vision de `84°`. Activer la réduction système, modifier uniquement la veilleuse à `4`, puis désactiver la réduction. Le profil passe durablement à `0`, saut seul et `62°`. Le code est présent dans `HEAD`. Défaut fonctionnel démontré, date d’introduction hors audit. [Chargement et sauvegarde des préférences](../../../apps/web/src/lib/tour/comfort.ts#L322), [plafond de mouvement](../../../apps/web/src/lib/tour/comfort.ts#L241), [tests existants](../../../apps/web/src/lib/tour/comfort.test.ts#L201).
+
+**Proposition et réception.** Maintenir le profil demandé et calculer le profil effectif à la lecture. Appliquer le changement au profil demandé. Ajouter le scénario reproduit comme test unitaire. Le réglage de veilleuse doit rester à `4`, les valeurs de mouvement reviennent à `0.6`, marche continue et `84°` après désactivation du plafond. Effort faible à moyen. Examiner le comportement des profils existants déjà sauvegardés avec des valeurs plafonnées, où l’intention initiale est irrécupérable.
+
+### D4 · Moyenne · Inspection d’une zone du plan agrandi dépendante du glisser
+
+**Impact et preuve.** `filterKey: () => true` exclut les commandes clavier de Panzoom. Les boutons exposent zoom avant, zoom arrière et recentrage à l’origine. Le plan ne présente pas de commande directionnelle équivalente au glisser. La sélection des salles dispose d’un index filtrable et préserve le parcours essentiel vers une destination. L’inspection spatiale d’une zone précise reste le cas à traiter, par exemple pour suivre des connexions entre salles hors champ. [Réglage Panzoom et zoom](../../../apps/web/src/lib/components/tour/TourPlanViewport.svelte#L14), [boutons du plan](../../../apps/web/src/lib/components/tour/TourPlanViewport.svelte#L75), [index des salles](../../../apps/web/src/lib/components/tour/TourPlanDialog.svelte#L140).
+
+**Proposition et réception.** Ajouter un déplacement directionnel activable avec un pointeur simple et au clavier, ou une fonction explicite de centrage sur une salle. Dans le plan en mode zoom, atteindre une connexion hors champ sans glisser, puis continuer à sélectionner une salle dans l’index sans déplacement involontaire. Mesurer la compréhension de l’index à 320 px, où il est initialement replié. Effort moyen, dépend de l’ergonomie tactile et du comportement des overlays. Le manque de commande de déplacement est établi dans le code. L’ampleur du problème pour les tâches de repérage reste exploratoire. [Initialisation de l’index](../../../apps/web/src/lib/components/tour/TourPlanDialog.svelte#L44), [scénarios navigateur existants](../../../tests/tour-navigation.spec.ts#L72).
+
+### D5 · Moyenne · Erreur WebGL sans action de reprise dans la scène
+
+**Impact et preuve.** En cas d’échec WebGL, le composant conserve un canvas focalisable et affiche un libellé générique au-dessus, sans action dans ce bloc. Le cadre externe continue d’exposer le plan et le Finder. Le parcours de repli existe en partie et sa découverte dépend de commandes en dehors du message d’échec. La transition réussie carte → Tour a déjà un scénario E2E à étendre. [Message d’échec et canvas](../../../apps/web/src/lib/components/tour/TourScene.svelte#L5138), [outils externes](../../../apps/web/src/routes/tour/TourPageExperience.svelte#L979), [test de continuité carte et visite](../../../tests/ship-tour.spec.ts#L3).
+
+**Proposition et réception.** Proposer depuis l’état d’échec une action « Ouvrir le plan » qui conserve pont et salle, ainsi qu’un retour vers la carte quand il est pertinent. Rendre l’erreur annoncée et retirer le canvas de la tabulation quand inutilisable. Simuler un contexte WebGL indisponible sur une URL de salle, vérifier l’annonce, l’accès au plan au clavier et le passage à la carte avec le contexte. Effort moyen, dépend du mapping entre espaces 3D et lieux 2D. La pertinence de l’aide et la préservation des sélections restent à observer.
+
+## Cinema et lecture des bandes-annonces
+
+### D6 · Moyenne · Le repli MP4 n’expose aucune piste de sous-titres
+
+**Impact et preuve.** `watchVideo` choisit un film YouTube, une bande-annonce YouTube ou le MP4 local selon la disponibilité des métadonnées. Le lecteur local fournit des contrôles natifs et une seule balise `<source>`, sans `<track>`. Le VTT anglais proposé séparément concerne uniquement le montage long de _Niveau Zéro_. `ffprobe` a vérifié les trois MP4 locaux `hisoka-vs-chrollo`, `silent-majority` et `morenas-game`. Chacun comporte une piste vidéo et une piste audio, sans flux de sous-titres distinct. L’audio significatif et les éventuels sous-titres incrustés restent à inspecter. Constat de structure déjà signalé. [Choix du lecteur](../../../apps/web/src/lib/cinema/watch.ts#L11), [lecteur MP4](../../../apps/web/src/lib/cinema/CinemaPlayer.svelte#L30), [critère de correspondance du transcript](../../../apps/web/src/lib/cinema/transcript.server.ts#L13), [VTT téléchargeable](../../../apps/web/src/routes/cinema/[film]/+page.svelte#L126).
+
+**Proposition et réception.** Inventorier l’audio et les inscriptions visibles de chaque montage pilote. Pour les pistes avec information utile, associer un VTT propre au montage et à sa langue, avec sons pertinents, et l’exposer dans les contrôles natifs. Forcer le repli local et vérifier l’activation au clavier, le début et la fin de la synchronisation, ainsi que l’absence de confusion entre film long et bande-annonce. Effort moyen, surtout éditorial. L’état des sous-titres hébergés dans YouTube et la lecture effective à l’écran sont hors vérification.
+
+## Vérifications et limites
+
+- **Exécuté.** Vitest web ciblé sur `SiteSearchState`, `comfort`, `quality` et les releases Cinema. **47 tests réussis dans quatre fichiers.** Les tests Cinema simulent les réponses externes. Le signal de mise en garde capturé pendant un scénario de panne fait partie du test.
+- **Reproduction ciblée.** L’essai local de D3 a utilisé le code réel du magasin de confort avec un stockage et un changement de préférence simulés. `ffprobe` a inspecté les flux des trois MP4. L’essai ne modifie aucun fichier source.
+- **À observer.** Tabulation, annonces des technologies d’assistance, repli WebGL avec navigation, contenu sonore et remaniement mobile. La suite Playwright locale monte les applications et leurs contrôles de santé. Elle est restée hors exécution de cette passe. Les mesures de confort perçu, compréhension de l’index et lisibilité mobile relèvent d’une session exploratoire. Aucun écart n’a été qualifié de régression datée sans comparaison d’une version antérieure fonctionnelle.

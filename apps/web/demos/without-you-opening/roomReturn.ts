@@ -13,7 +13,7 @@ import { dressJacket } from './station'
 import { touch } from './wormMotion'
 
 const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z)
-const mix = THREE.MathUtils.lerp
+
 const vestibule = FUGETSU_PREFIX + '-entrance'
 const living = FUGETSU_PREFIX + '-living'
 const hallStart = v(-0.03, 0, -5.34)
@@ -116,12 +116,12 @@ function returning(t: number, { fugetsu, seiko, mizai, escort }: Cast) {
       .lerp(hallEnd, leg)
       .add(v(i ? 0.83 : -0.71, 0, i ? -0.81 : -0.7))
     who.root.rotation.y = i ? -0.12 : 0.11
-    const pace = arc(t, [6.73 + i * .13, 7.29 + i * .13, 10.42, 11.10])
-    walk(who, 2.83 * leg + .35 * i + .16, pace)
+    const pace = arc(t, [6.73 + i * 0.13, 7.29 + i * 0.13, 10.42, 11.1])
+    walk(who, 2.83 * leg + 0.35 * i + 0.16, pace)
     const letsHerGo = arc(t, [10.26, 11.05, 12.14, 13.53])
-    who.rig.torso.rotation.y -= .08 * letsHerGo
-    who.head.rotation.y -= .28 * letsHerGo
-    who.head.rotation.x += .065 * pace + .10 * letsHerGo
+    who.rig.torso.rotation.y -= 0.08 * letsHerGo
+    who.head.rotation.y -= 0.28 * letsHerGo
+    who.head.rotation.x += 0.065 * pace + 0.1 * letsHerGo
     groundStride(who)
   }
 }
@@ -134,7 +134,9 @@ function embrace(t: number, { fugetsu, seiko }: Cast) {
     const side = i ? -1 : 1
     const back = fugetsu.root.localToWorld(v(side * 0.135, i ? 1.11 : 1.27, -0.13))
     const stays = fugetsu.rig.arms[0].getWorldPosition(v()).add(v(-0.04, 0.038, 0.02))
-    const facing = i ? v(-side * 0.8, -0.37, 0.36) : v(-0.64 + 1.36 * shoulder, -0.38, 0.34 - 0.45 * shoulder)
+    const facing = i
+      ? v(-side * 0.8, -0.37, 0.36)
+      : v(-0.64 + 1.36 * shoulder, -0.38, 0.34 - 0.45 * shoulder)
     const point = i ? back : back.lerp(stays, shoulder)
     touch(seiko, i, {
       point: point.addScaledVector(facing, -0.04),

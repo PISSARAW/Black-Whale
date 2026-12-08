@@ -103,7 +103,11 @@ function frame(t: number, camera: THREE.PerspectiveCamera, room: Room) {
 
 type ConversationView = (t: number, camera: THREE.PerspectiveCamera, room: Room) => void
 
-export function keeneyConversation(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, view?: ConversationView) {
+export function keeneyConversation(
+  renderer: THREE.WebGLRenderer,
+  camera: THREE.PerspectiveCamera,
+  view?: ConversationView,
+) {
   const stage = banquetPlanStage()
   const keeney = performer({ id: 'keeney', position: entry.toArray(), heading: entersFacing })
   const { scene } = stage

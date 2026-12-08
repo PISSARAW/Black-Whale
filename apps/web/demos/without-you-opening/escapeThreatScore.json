@@ -3,12 +3,28 @@
   "duration": 20,
   "dialogue": [
     { "speaker": "kacho", "at": 2.88, "text": "It worked. We’re almost clear.", "speed": 1.07 },
-    { "speaker": "fugetsu", "at": 6.40, "text": "We can stay together now, Kaa-chin.", "speed": 0.98, "quiet": true },
-    { "speaker": "kacho", "at": 15.07, "text": "Fuu-chin, open a door. Back to the ship!", "speed": 1.20 }
+    {
+      "speaker": "fugetsu",
+      "at": 6.4,
+      "text": "We can stay together now, Kaa-chin.",
+      "speed": 0.98,
+      "quiet": true
+    },
+    {
+      "speaker": "kacho",
+      "at": 15.07,
+      "text": "Fuu-chin, open a door. Back to the ship!",
+      "speed": 1.2
+    }
   ],
   "phrase": [
-    [0.76, 1.95, 77, 0.82], [1.82, 2.91, 79, 0.83], [2.78, 4.20, 81, 0.83],
-    [4.06, 5.11, 77, 0.82], [4.98, 6.33, 74, 0.81], [6.22, 7.26, 77, 0.83],
-    [7.16, 8.24, 76, 0.80], [8.11, 10.03, 74, 0.78]
+    [0.76, 1.95, 77, 0.82],
+    [1.82, 2.91, 79, 0.83],
+    [2.78, 4.2, 81, 0.83],
+    [4.06, 5.11, 77, 0.82],
+    [4.98, 6.33, 74, 0.81],
+    [6.22, 7.26, 77, 0.83],
+    [7.16, 8.24, 76, 0.8],
+    [8.11, 10.03, 74, 0.78]
   ]
 }

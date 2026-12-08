@@ -37,7 +37,7 @@ const server = await createServer({
   logLevel: 'error',
 })
 
-async function processFrames(page, cuts, lossless, { from, until }) {
+async function processFrames(page, cuts, { lossless, from, until }) {
   const target = path.join(destination, 'black-whale-opening-tour.mp4')
   const soundtrack = audio ? ['-i', audio, '-map', '0:v:0', '-map', '1:a:0', '-c:a', 'copy'] : []
   const ffmpeg = spawn(
@@ -168,7 +168,7 @@ try {
       throw new Error('Invalid frame range. Expected fFROM:UNTIL in the selected edition.')
     }
     const lossless = await page.evaluate(() => Boolean(window.successionOpening.png))
-    await processFrames(page, cuts, lossless, { from, until })
+    await processFrames(page, cuts, { lossless, from, until })
   }
   if (errors.length) throw new Error(errors.join('\n'))
 } finally {

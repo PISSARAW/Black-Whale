@@ -2,10 +2,26 @@
   "fps": 24,
   "duration": 20,
   "dialogue": [
-    { "speaker": "melody", "at": 2.91, "text": "When can I go back to my duties?", "speed": 0.98, "quiet": true },
-    { "speaker": "kaiser", "at": 6.62, "text": "That depends on how much you can tell me.", "speed": 0.99 },
-    { "speaker": "kaiser", "at": 10.88, "text": "Several princes have asked to see you since the performance.", "speed": 1.01 },
+    {
+      "speaker": "melody",
+      "at": 2.91,
+      "text": "When can I go back to my duties?",
+      "speed": 0.98,
+      "quiet": true
+    },
+    {
+      "speaker": "kaiser",
+      "at": 6.62,
+      "text": "That depends on how much you can tell me.",
+      "speed": 0.99
+    },
+    {
+      "speaker": "kaiser",
+      "at": 10.88,
+      "text": "Several princes have asked to see you since the performance.",
+      "speed": 1.01
+    },
     { "speaker": "melody", "at": 15.33, "text": "What about Kacho and Fugetsu?", "speed": 0.99 },
-    { "speaker": "kaiser", "at": 17.63, "text": "They’re both in our custody.", "speed": 1.00 }
+    { "speaker": "kaiser", "at": 17.63, "text": "They’re both in our custody.", "speed": 1.0 }
   ]
 }

@@ -22,7 +22,12 @@ export interface ArchitecturePlacement {
   hatchOpening?: boolean
 }
 
-function shellWallPanels({ into, floor, ceilingHeight: height, hatchOpening }: ArchitecturePlacement): void {
+function shellWallPanels({
+  into,
+  floor,
+  ceilingHeight: height,
+  hatchOpening,
+}: ArchitecturePlacement): void {
   const facets = 16
   const radius = 2.54
   const facetWidth = 2 * radius * Math.sin(Math.PI / facets)
@@ -49,7 +54,12 @@ function shellWallPanels({ into, floor, ceilingHeight: height, hatchOpening }: A
   }
 }
 
-function structuralRibs({ into, floor, ceilingHeight: height, hatchOpening }: ArchitecturePlacement): void {
+function structuralRibs({
+  into,
+  floor,
+  ceilingHeight: height,
+  hatchOpening,
+}: ArchitecturePlacement): void {
   const ribsCount = 8
   const radius = 2.46
 

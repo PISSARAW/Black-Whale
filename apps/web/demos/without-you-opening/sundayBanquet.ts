@@ -33,12 +33,22 @@ function printedProgram() {
   ink.fillRect(106, 165, 428, 2)
   ink.font = 'italic 26px Georgia'
   ink.fillText('Concert Program', 320, 219)
-  for (const [i, title] of ['Freestyle Rap', 'Staff Dance', 'Rock Band', 'A Cappella', 'Talk Show'].entries()) {
+  for (const [i, title] of [
+    'Freestyle Rap',
+    'Staff Dance',
+    'Rock Band',
+    'A Cappella',
+    'Talk Show',
+  ].entries()) {
     ink.fillText(title, 320, 272 + i * 39)
   }
   ink.fillRect(115, 458, 410, 2)
   ink.font = 'bold 31px Georgia'
-  for (const [i, title] of ['Keeney  ·  Piano Solo', 'Melody  ·  Flute Solo', 'Kacho and Fugetsu  ·  Glass Harp'].entries()) {
+  for (const [i, title] of [
+    'Keeney  ·  Piano Solo',
+    'Melody  ·  Flute Solo',
+    'Kacho and Fugetsu  ·  Glass Harp',
+  ].entries()) {
     ink.fillText(title, 320, 520 + i * 76)
   }
   const map = new THREE.CanvasTexture(canvas)
@@ -48,16 +58,18 @@ function printedProgram() {
 }
 
 function guestsAtTables() {
-  const tables = theShip().plans.get('tier-1')!.structures.filter(
-    (item) => item.spaceId === hall && item.kind === 'table' && item.at[1] > -13,
+  const tables = theShip()
+    .plans.get('tier-1')!
+    .structures.filter((item) => item.spaceId === hall && item.kind === 'table' && item.at[1] > -13)
+  return tables.flatMap((table, i) =>
+    [0, 1].map((seat) => {
+      const angle = Math.PI / 4 + (((i + seat * 2) % 4) * Math.PI) / 2
+      const radius = table.size[0] / 2 + 0.18
+      const x = table.at[0] + radius * Math.cos(angle)
+      const z = table.at[1] + radius * Math.sin(angle)
+      return banquetListener(`court-guest-${2 * i + seat}`, [x, z], -Math.PI / 2 - angle)
+    }),
   )
-  return tables.flatMap((table, i) => [0, 1].map((seat) => {
-    const angle = Math.PI / 4 + ((i + seat * 2) % 4) * Math.PI / 2
-    const radius = table.size[0] / 2 + .18
-    const x = table.at[0] + radius * Math.cos(angle)
-    const z = table.at[1] + radius * Math.sin(angle)
-    return banquetListener(`court-guest-${2 * i + seat}`, [x, z], -Math.PI / 2 - angle)
-  }))
 }
 
 export function audience(
@@ -68,16 +80,20 @@ export function audience(
   for (const [i, who] of guests.entries()) {
     who.update(t + i * 0.48)
     const heading = Math.atan2(-1 - who.root.position.x, 27.5 - who.root.position.z)
-    const turn = Math.atan2(Math.sin(heading - who.root.rotation.y), Math.cos(heading - who.root.rotation.y))
-    who.rig.torso.rotation.y += THREE.MathUtils.clamp(turn * .21, -.29, .29)
-    who.head.rotation.y += THREE.MathUtils.clamp(turn * .49, -.74, .74) + .09 * Math.sin(i * 1.44 + t * 1.17)
+    const turn = Math.atan2(
+      Math.sin(heading - who.root.rotation.y),
+      Math.cos(heading - who.root.rotation.y),
+    )
+    who.rig.torso.rotation.y += THREE.MathUtils.clamp(turn * 0.21, -0.29, 0.29)
+    who.head.rotation.y +=
+      THREE.MathUtils.clamp(turn * 0.49, -0.74, 0.74) + 0.09 * Math.sin(i * 1.44 + t * 1.17)
     if (i % 3 === 0 && applause > 0) {
       const pulse = 0.5 + 0.5 * Math.sin(t * (16.3 + 0.13 * (i % 9)) + 1.66 * i)
       const elbows = humanJointSlots(who.rig).elbows
       for (const [side, arm] of who.rig.arms.entries()) {
         arm.rotation.x -= 0.67 * applause
-        arm.rotation.z += (side ? 1 : -1) * (0.21 + 0.20 * pulse) * applause
-        elbows[side]!.rotation.x -= (0.60 + 0.13 * pulse) * applause
+        arm.rotation.z += (side ? 1 : -1) * (0.21 + 0.2 * pulse) * applause
+        elbows[side]!.rotation.x -= (0.6 + 0.13 * pulse) * applause
       }
     }
   }
@@ -105,15 +121,18 @@ function poseProgram(t: number, who: Performer, program: THREE.Mesh) {
 function joinHands(t: number, twins: Twins) {
   const closes = ease(16.04, 17.39, t) * (1 - ease(20.53, 22.37, t))
   const squeeze = arc(t, [17.43, 18.13, 18.5, 19.58])
-  const nerves = arc(t, [15.74, 16.4, 17.30, 18.18])
-  const shaking = Math.sin(t * 29) * .014 * nerves
-  const at = meeting.clone().add(v(shaking, .026 * squeeze + shaking * .41, -.019 * squeeze))
-  for (const [index, who] of [[0, twins.kacho], [1, twins.fugetsu]] as const) {
+  const nerves = arc(t, [15.74, 16.4, 17.3, 18.18])
+  const shaking = Math.sin(t * 29) * 0.014 * nerves
+  const at = meeting.clone().add(v(shaking, 0.026 * squeeze + shaking * 0.41, -0.019 * squeeze))
+  for (const [index, who] of [
+    [0, twins.kacho],
+    [1, twins.fugetsu],
+  ] as const) {
     const side = index ? 1 : -1
     touch(who, index, {
       point: at.clone().add(v(-side * (0.038 - 0.004 * squeeze), -side * 0.008, side * 0.025)),
-      amount: index ? closes : Math.max(closes, .88 * nerves),
-      fingers: v(side * 0.30, -0.92, 0.23),
+      amount: index ? closes : Math.max(closes, 0.88 * nerves),
+      fingers: v(side * 0.3, -0.92, 0.23),
       palm: v(side * 0.8, -0.17, -side * 0.59),
       pole: who.root.localToWorld(v(-side * 0.21, 0.98, -0.28)),
       pose: 'book',
@@ -136,9 +155,24 @@ function poseTwins(t: number, { kacho, fugetsu }: Twins, mouthAt: MouthAt) {
   fugetsu.head.rotation.y += 0.51 * asks
   kacho.head.rotation.y -= 0.29 * asks + 0.52 * replies
   kacho.head.rotation.x += 0.066 * replies
-  face(fugetsu, { t, mouth: mouthAt('fugetsu'), look: 0.46 * asks, details: { brow: 0.24 + 0.27 * asks, mouthPress: 0.08 } })
-  face(kacho, { t: t + 1.45, mouth: mouthAt('kacho'), look: -.18 * asks - .39 * replies, smile: .28 * replies,
-    details: { brow: .16 + .27 * asks, mouthPress: .11, browAsymmetry: .17 * replies, sweat: .45 * replies } })
+  face(fugetsu, {
+    t,
+    mouth: mouthAt('fugetsu'),
+    look: 0.46 * asks,
+    details: { brow: 0.24 + 0.27 * asks, mouthPress: 0.08 },
+  })
+  face(kacho, {
+    t: t + 1.45,
+    mouth: mouthAt('kacho'),
+    look: -0.18 * asks - 0.39 * replies,
+    smile: 0.28 * replies,
+    details: {
+      brow: 0.16 + 0.27 * asks,
+      mouthPress: 0.11,
+      browAsymmetry: 0.17 * replies,
+      sweat: 0.45 * replies,
+    },
+  })
 }
 
 function stageLight(scene: THREE.Scene, y: number) {
@@ -153,7 +187,10 @@ function stageLight(scene: THREE.Scene, y: number) {
 
 function hostAt(stageY: number) {
   const who = performer({ id: 'gantai', position: [0.27, stageY, 26.94], heading: Math.PI })
-  const mic = new THREE.Mesh(new THREE.CapsuleGeometry(0.023, 0.108, 6, 10), new THREE.MeshStandardMaterial({ color: 0x34303b }))
+  const mic = new THREE.Mesh(
+    new THREE.CapsuleGeometry(0.023, 0.108, 6, 10),
+    new THREE.MeshStandardMaterial({ color: 0x34303b }),
+  )
   who.root.add(mic)
   return { who, mic }
 }
@@ -204,7 +241,9 @@ function frame(t: number, camera: THREE.PerspectiveCamera, stage: ReturnType<typ
     camera.fov = 52
   } else {
     const down = ease(16.88, 19.34, t)
-    const centre = twins.kacho.head.getWorldPosition(v()).lerp(twins.fugetsu.head.getWorldPosition(v()), 0.5)
+    const centre = twins.kacho.head
+      .getWorldPosition(v())
+      .lerp(twins.fugetsu.head.getWorldPosition(v()), 0.5)
     camera.position.set(7.29 + 0.31 * down, 1.56 - 0.45 * down, -14.97 - 0.06 * down)
     camera.lookAt(centre.add(v(0, -0.12, 0)).lerp(meeting, down))
     camera.fov = 54 - 13 * down
@@ -218,13 +257,30 @@ function setup() {
   scene.add(banquet(true))
   const piano = sundayPiano()
   const host = hostAt(piano.root.position.y)
-  const kacho = performer({ id: 'prince-kacho', position: [8.09, 0, -15.91], heading: -0.10, royalCostume: 'twins-banquet' })
-  const fugetsu = performer({ id: 'prince-fugetsu', position: [7.43, 0, -15.83], heading: 0.12, royalCostume: 'twins-banquet' })
+  const kacho = performer({
+    id: 'prince-kacho',
+    position: [8.09, 0, -15.91],
+    heading: -0.1,
+    royalCostume: 'twins-banquet',
+  })
+  const fugetsu = performer({
+    id: 'prince-fugetsu',
+    position: [7.43, 0, -15.83],
+    heading: 0.12,
+    royalCostume: 'twins-banquet',
+  })
   const guests = guestsAtTables()
   const nasubi = royalThrone(scene)
   const program = printedProgram()
   stageLight(scene, piano.root.position.y)
-  scene.add(piano.root, host.who.root, kacho.root, fugetsu.root, program, ...guests.map(({ root }) => root))
+  scene.add(
+    piano.root,
+    host.who.root,
+    kacho.root,
+    fugetsu.root,
+    program,
+    ...guests.map(({ root }) => root),
+  )
   return { scene, program, guests, nasubi, host, twins: { kacho, fugetsu }, piano }
 }
 

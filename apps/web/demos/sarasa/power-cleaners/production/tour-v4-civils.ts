@@ -1,7 +1,17 @@
 import * as T from 'three'
 import { humanHandRig } from '../../../../src/lib/tour/humanHandRig'
 import { part, reachJoint } from './tour-pose'
-import { contactShadow, cylinder, ease, freshCleaner, grounded, litFloor, orient, sides, v } from './tour-v4-rig'
+import {
+  contactShadow,
+  cylinder,
+  ease,
+  freshCleaner,
+  grounded,
+  litFloor,
+  orient,
+  sides,
+  v,
+} from './tour-v4-rig'
 
 function screenTexture() {
   const panel = document.createElement('canvas')
@@ -52,20 +62,23 @@ export function purpleTerminal(scene: T.Scene) {
   screen.position.set(0, 1.45, 0.73)
   screen.rotation.y = Math.PI
   supervisor.add(screen)
-  const glass = new T.Mesh(new T.PlaneGeometry(0.487, 0.303), new T.MeshBasicMaterial({ map: screenTexture() }))
+  const glass = new T.Mesh(
+    new T.PlaneGeometry(0.487, 0.303),
+    new T.MeshBasicMaterial({ map: screenTexture() }),
+  )
   glass.name = 'ecran-purple'
   glass.position.z = 0.03
   screen.add(glass)
-  const stand = cylinder([v(0, 1.06, 0.73), v(0, 1.30, 0.73)], plastic, 0.052)
+  const stand = cylinder([v(0, 1.06, 0.73), v(0, 1.3, 0.73)], plastic, 0.052)
   station.add(stand)
-  const keyboard = new T.Mesh(new T.BoxGeometry(0.54, 0.032, 0.20), plastic)
+  const keyboard = new T.Mesh(new T.BoxGeometry(0.54, 0.032, 0.2), plastic)
   keyboard.position.set(0, 1.073, 0.388)
   station.add(keyboard)
   const caps = new T.BoxGeometry(0.035, 0.011, 0.038)
   const keys = new T.InstancedMesh(caps, new T.MeshStandardMaterial({ color: 0xd8d1e6 }), 42)
   const cap = new T.Object3D()
   for (let i = 0; i < keys.count; i++) {
-    cap.position.set(-0.239 + i % 14 * 0.037, 1.095, 0.326 + Math.floor(i / 14) * 0.052)
+    cap.position.set(-0.239 + (i % 14) * 0.037, 1.095, 0.326 + Math.floor(i / 14) * 0.052)
     cap.updateMatrix()
     keys.setMatrixAt(i, cap.matrix)
   }
@@ -77,7 +90,7 @@ export function purpleTerminal(scene: T.Scene) {
   const elbow = new T.Vector3()
   return (_: number, time: number) => {
     const read = ease(time, 0.07, 0.34)
-    const finish = ease(time, 1.00, 1.37)
+    const finish = ease(time, 1.0, 1.37)
     rig.rest()
     rig.settle()
     head.rotation.set(0.25 - 0.34 * read + 0.05 * finish, -0.07 * read - 0.26 * finish, -0.035)
@@ -86,7 +99,13 @@ export function purpleTerminal(scene: T.Scene) {
       const side = i === 0 ? -1 : 1
       const clock = time * (i === 0 ? 11 : 13) + i * 0.8
       const tap = Math.max(0, Math.sin(clock)) ** 4
-      station.localToWorld(target.set(side * (0.157 + 0.009 * Math.cos(clock)), 1.133 - tap * 0.014 * (1 - 0.75 * finish), 0.294))
+      station.localToWorld(
+        target.set(
+          side * (0.157 + 0.009 * Math.cos(clock)),
+          1.133 - tap * 0.014 * (1 - 0.75 * finish),
+          0.294,
+        ),
+      )
       station.localToWorld(elbow.set(side * 0.37, 0.93, 0.11))
       arm.aim(target, elbow)
       orient(arm.end, new T.Euler(-1.28 + 0.095 * tap, yaw, side * 0.11, 'YXZ'))
@@ -122,7 +141,10 @@ function setupCleaner(scene: T.Scene, id: string, index: number) {
     tool.add(crate, left, right)
     scene.add(tool)
   } else if (id === 'pink') {
-    const bottle = new T.Mesh(new T.CylinderGeometry(0.048, 0.058, 0.17, 16), new T.MeshStandardMaterial({ color: 0xe59bbd, roughness: 0.52 }))
+    const bottle = new T.Mesh(
+      new T.CylinderGeometry(0.048, 0.058, 0.17, 16),
+      new T.MeshStandardMaterial({ color: 0xe59bbd, roughness: 0.52 }),
+    )
     const sprayer = new T.Mesh(new T.BoxGeometry(0.073, 0.046, 0.112), wood)
     bottle.position.y = 0.078
     sprayer.position.set(0, 0.172, 0.017)
@@ -137,7 +159,7 @@ function setupCleaner(scene: T.Scene, id: string, index: number) {
     brush.position.y = -0.011
     for (let i = 0; i < 10; i++) {
       const fringe = new T.Mesh(new T.CylinderGeometry(0.007, 0.011, 0.073, 5), fibers)
-      fringe.position.set((i - 4.5) * 0.024, -0.047, (i % 3 - 1) * 0.033)
+      fringe.position.set((i - 4.5) * 0.024, -0.047, ((i % 3) - 1) * 0.033)
       fringe.rotation.z = (i - 4.5) * 0.06
       brush.add(fringe)
     }
@@ -152,7 +174,7 @@ function sweep(cleaner: Cleaner, time: number, i: number) {
   const start = 0.09 + i * 0.077
   const move = ease(time, start, start + 0.78)
   const retract = ease(time, start + 0.82, start + 1.76)
-  const regroup = ease(time, 2.19, 2.80)
+  const regroup = ease(time, 2.19, 2.8)
   const swing = move - 0.85 * retract
   const follow = Math.sin(Math.PI * move) * (1 - 0.75 * regroup)
   rig.rest()
@@ -166,17 +188,20 @@ function sweep(cleaner: Cleaner, time: number, i: number) {
   head.rotation.set(0.24 + 0.17 * swing - 0.32 * regroup, -side * 0.24 * swing, 0.032 * side)
   if (id === 'yellow') {
     const lift = ease(time, 0.47, 1.35)
-    tool.position.set(x, 0.82 + 0.19 * lift, z + 0.41 - 0.10 * lift)
+    tool.position.set(x, 0.82 + 0.19 * lift, z + 0.41 - 0.1 * lift)
     tool.rotation.set(0.09 * swing, 0.16 - 0.19 * lift, 0)
     for (const [j, arm] of arms.entries()) {
       const sign = j ? 1 : -1
-      arm.aim(tool.localToWorld(v(sign * 0.19, 0.12, 0.02)), v(x + sign * 0.50, 0.86, z + 0.08))
+      arm.aim(tool.localToWorld(v(sign * 0.19, 0.12, 0.02)), v(x + sign * 0.5, 0.86, z + 0.08))
       orient(arm.end, new T.Euler(-0.67, 0.06, sign * 0.14))
     }
     return
   }
   if (id === 'pink') {
-    arms[1].aim(v(x + 0.24, 1.08 - 0.10 * swing, z + 0.38 + 0.20 * swing), v(x + 0.44, 0.82, z + 0.29))
+    arms[1].aim(
+      v(x + 0.24, 1.08 - 0.1 * swing, z + 0.38 + 0.2 * swing),
+      v(x + 0.44, 0.82, z + 0.29),
+    )
     arms[0].aim(v(x - 0.25, 0.86 + 0.07 * swing, z + 0.19), v(x - 0.46, 0.83, z + 0.02))
     orient(arms[1].end, new T.Euler(-0.55 + 0.34 * regroup, 0.34, -0.14))
     return
@@ -219,9 +244,11 @@ export function civilianCleanup(scene: T.Scene) {
       const lane = team[Math.floor(i / 10)]
       const start = 0.29 + Math.floor(i / 10) * 0.077
       const progress = ease(time, start, start + 0.91 + 0.02 * (i % 8))
-      speck.position.set(lane.base.x + 0.22 * Math.sin(i * 11) - lane.side * 0.28 * progress,
-        0.035 + 0.12 * Math.sin(progress * Math.PI) * (i % 4) / 3,
-        lane.base.z + 0.19 * Math.cos(i * 8) - 0.14 * progress)
+      speck.position.set(
+        lane.base.x + 0.22 * Math.sin(i * 11) - lane.side * 0.28 * progress,
+        0.035 + (0.12 * Math.sin(progress * Math.PI) * (i % 4)) / 3,
+        lane.base.z + 0.19 * Math.cos(i * 8) - 0.14 * progress,
+      )
       speck.scale.setScalar(Math.max(0.001, 1 - progress))
       speck.updateMatrix()
       flakes.setMatrixAt(i, speck.matrix)

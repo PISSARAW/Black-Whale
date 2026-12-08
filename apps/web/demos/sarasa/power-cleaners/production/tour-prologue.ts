@@ -30,11 +30,9 @@ function sky(color: number, horizon: number) {
 
 function palette(
   scene: T.Scene,
-  ambient: number,
-  main: number,
-  rim: number,
-  haze: number,
-  horizon: number,
+  {
+    colors: [ambient, main, rim, haze, horizon],
+  }: { colors: readonly [number, number, number, number, number] },
 ) {
   if (scene.background instanceof T.Texture) scene.background.dispose()
   const texture = sky(haze, horizon)
@@ -80,7 +78,11 @@ function fogTexture() {
   return result
 }
 
-function mist(scene: T.Scene, camera: T.PerspectiveCamera, depth: number, amount: number) {
+function mist(
+  scene: T.Scene,
+  camera: T.PerspectiveCamera,
+  { depth, amount }: { depth: number; amount: number },
+) {
   const map = fogTexture()
   const particles: { sprite: T.Sprite; point: [number, number]; z: number }[] = []
   for (let i = 0; i < 17; i++) {
@@ -112,7 +114,11 @@ function mist(scene: T.Scene, camera: T.PerspectiveCamera, depth: number, amount
   }
 }
 
-function streaks(scene: T.Scene, camera: T.PerspectiveCamera, name: string, count: number) {
+function streaks(
+  scene: T.Scene,
+  camera: T.PerspectiveCamera,
+  { name, count }: { name: string; count: number },
+) {
   const segments = new T.BufferGeometry()
   const coords = new Float32Array(count * 6)
   segments.setAttribute('position', new T.BufferAttribute(coords, 3))
@@ -177,7 +183,11 @@ function waterTrail(scene: T.Scene, camera: T.PerspectiveCamera, depth: number) 
   }
 }
 
-export function openingLayout(scene: T.Scene, id: string, layout: Layout, aspect: number) {
+export function openingLayout(
+  scene: T.Scene,
+  id: string,
+  { layout, aspect }: { layout: Layout; aspect: number },
+) {
   const camera = new T.PerspectiveCamera(layout.fov, aspect, 0.023, 180)
   let eye = new T.Vector3(...layout.eye)
   let target = new T.Vector3(...layout.target)
@@ -185,43 +195,43 @@ export function openingLayout(scene: T.Scene, id: string, layout: Layout, aspect
   const monster = part(scene, 'grafino-empilement-ferraille')
   const vortex = part(scene, 'cyclone-ferraille')
   if (id === 'P2-04' && vortex) {
-    palette(scene, 0x829cc4, 0xcae2fc, 0x7794c9, 0x102943, 0x203653)
+    palette(scene, { colors: [0x829cc4, 0xcae2fc, 0x7794c9, 0x102943, 0x203653] })
   } else if (id === 'P3-05' && monster) {
     const head = part(monster, 'head')!
     head.getWorldPosition(target)
     target.add(RGB.set(-0.41, -0.32, 0.2))
     eye = target.clone().add(RGB.set(-0.88, -0.64, 3.13))
     fov = 41
-    palette(scene, 0x77768a, 0xeec092, 0xfc7745, 0x211c31, 0x3c202b)
+    palette(scene, { colors: [0x77768a, 0xeec092, 0xfc7745, 0x211c31, 0x3c202b] })
     scene.fog = new T.FogExp2(0x30243b, 0.122)
   } else if (id === 'P1-01') {
     eye = new T.Vector3(-0.05, 0.21, 0.64)
     target = new T.Vector3(-0.158, 0.103, 0.09)
     fov = 41
-    palette(scene, 0x8e7796, 0xffa55f, 0xe29b6d, 0x100b1b, 0x441d16)
+    palette(scene, { colors: [0x8e7796, 0xffa55f, 0xe29b6d, 0x100b1b, 0x441d16] })
   } else if (id === 'P3-02') {
-    palette(scene, 0xbc7198, 0xffc06d, 0xee6d66, 0x602557, 0xfc722c)
+    palette(scene, { colors: [0xbc7198, 0xffc06d, 0xee6d66, 0x602557, 0xfc722c] })
   } else if (id === 'P3-04') {
-    palette(scene, 0x749bcc, 0xc3e7ff, 0xd89dd7, 0x153f84, 0x876da7)
+    palette(scene, { colors: [0x749bcc, 0xc3e7ff, 0xd89dd7, 0x153f84, 0x876da7] })
   } else if (id === 'P1-04') {
     eye = new T.Vector3(0.05, 0.98, 3.42)
     target = new T.Vector3(0.03, 0.52, 0.38)
     fov = 38
-    palette(scene, 0xe7b3cf, 0xffdeba, 0xce73a2, 0x4168a5, 0xf6a57d)
+    palette(scene, { colors: [0xe7b3cf, 0xffdeba, 0xce73a2, 0x4168a5, 0xf6a57d] })
   } else if (id === 'P1-05') {
     eye = new T.Vector3(0.24, 1.42, 4.65)
     target = new T.Vector3(-0.1, 0.83, 0.2)
     fov = 46
-    palette(scene, 0xe4a1ba, 0xffd0db, 0xd664a8, 0x2353a2, 0xa96ea3)
+    palette(scene, { colors: [0xe4a1ba, 0xffd0db, 0xd664a8, 0x2353a2, 0xa96ea3] })
   } else {
-    palette(scene, 0xa2b7e5, 0xffd6a5, 0xa1c7ff, 0x326bd2, 0xf6a57d)
+    palette(scene, { colors: [0xa2b7e5, 0xffd6a5, 0xa1c7ff, 0x326bd2, 0xf6a57d] })
   }
   const next = nextLayout(id) ?? groupLayout(id)
   if (next) {
     eye.set(...next.eye)
     target.set(...next.target)
     fov = next.fov
-    palette(scene, ...next.colors)
+    palette(scene, { colors: next.colors })
   }
   camera.fov = fov
   camera.position.copy(eye)
@@ -231,12 +241,14 @@ export function openingLayout(scene: T.Scene, id: string, layout: Layout, aspect
   const effects: PrologueMotion[] = []
   if (id === 'P3-05' && monster) {
     effects.push(stageGrafino(monster))
-    effects.push(mist(scene, camera, depthOf(camera, part(monster, 'head')!), 0.91))
+    effects.push(
+      mist(scene, camera, { depth: depthOf(camera, part(monster, 'head')!), amount: 0.91 }),
+    )
   }
   if (id === 'P3-02') {
     const halo = part(scene, 'fx-energy')
     if (halo) halo.visible = false
-    effects.push(streaks(scene, camera, id, 82))
+    effects.push(streaks(scene, camera, { name: id, count: 82 }))
   }
   if (id === 'P2-04') {
     const waves = animateTank(scene)
@@ -265,8 +277,7 @@ export function openingLayout(scene: T.Scene, id: string, layout: Layout, aspect
 export function openingActors(
   scene: T.Scene,
   id: string,
-  camera: T.PerspectiveCamera,
-  effects: PrologueMotion[],
+  { camera, effects }: { camera: T.PerspectiveCamera; effects: PrologueMotion[] },
 ) {
   if (id === 'P3-01') {
     effects.push(stageRedCivil(scene, camera))

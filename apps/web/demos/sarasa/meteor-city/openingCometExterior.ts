@@ -12,17 +12,14 @@ import { trackCentre } from './dump'
 
 const { smoothstep, lerp } = THREE.MathUtils
 export const cometCut = 6.62
-const vanReveal = 9.10
-const exchangeStart = 11.10
+const vanReveal = 9.1
+const exchangeStart = 11.1
 const exchangeClose = 12.22
 const interiorCut = 13.75
 const departure = 17.08
 const parked = new THREE.Vector3(-0.72, 0.005, -10.64)
 const manMark = new THREE.Vector3(1.19, 0, -9.0)
-const companionMarks = [
-  new THREE.Vector3(1.77, 0, -9.99),
-  new THREE.Vector3(1.38, 0, -10.82),
-]
+const companionMarks = [new THREE.Vector3(1.77, 0, -9.99), new THREE.Vector3(1.38, 0, -10.82)]
 
 function windblownPaper(scene: THREE.Scene) {
   const paper = new THREE.Mesh(
@@ -58,10 +55,18 @@ export function makeTattooedMan() {
     id: 'van-tattooed-man',
     label: 'L’homme au bras tatoué',
     profile: {
-      frame: 'adult', build: 'broad', height: 1.01, face: 'square',
-      hairStyle: 'short', hair: 0x34302b, skin: 0xc49b7e,
-      jacket: 0x706f64, trousers: 0x605a50, clothing: 'civilian',
-      expression: 'severe', signatures: ['tattooed-arms'],
+      frame: 'adult',
+      build: 'broad',
+      height: 1.01,
+      face: 'square',
+      hairStyle: 'short',
+      hair: 0x34302b,
+      skin: 0xc49b7e,
+      jacket: 0x706f64,
+      trousers: 0x605a50,
+      clothing: 'civilian',
+      expression: 'severe',
+      signatures: ['tattooed-arms'],
     },
   })
   const ink = new THREE.MeshBasicMaterial({ color: 0x302d28 })
@@ -70,9 +75,16 @@ export function makeTattooedMan() {
     const points = [0, 1, 2, 3, 4].map((step) => {
       const turn = angle + (step % 2 ? 0.62 : -0.21)
       const radius = 0.065 - step * 0.004
-      return new THREE.Vector3(Math.cos(turn) * radius, -0.039 - step * 0.041, Math.sin(turn) * radius)
+      return new THREE.Vector3(
+        Math.cos(turn) * radius,
+        -0.039 - step * 0.041,
+        Math.sin(turn) * radius,
+      )
     })
-    const line = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 12, 0.007, 5, false), ink)
+    const line = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 12, 0.007, 5, false),
+      ink,
+    )
     line.name = `motif-tatoue-${index}`
     forearm.add(line)
   }
@@ -85,9 +97,16 @@ export function makeCompanions() {
       id: 'van-companion-fair',
       label: 'Homme blond près du fourgon',
       profile: {
-        frame: 'adult', build: 'average', height: 1.03, face: 'narrow',
-        hairStyle: 'bob', hair: 0xa69777, skin: 0xb89176,
-        jacket: 0x7d7662, trousers: 0x5b594e, clothing: 'civilian',
+        frame: 'adult',
+        build: 'average',
+        height: 1.03,
+        face: 'narrow',
+        hairStyle: 'bob',
+        hair: 0xa69777,
+        skin: 0xb89176,
+        jacket: 0x7d7662,
+        trousers: 0x5b594e,
+        clothing: 'civilian',
         expression: 'neutral',
       },
     }),
@@ -95,9 +114,16 @@ export function makeCompanions() {
       id: 'van-companion-dark',
       label: 'Homme brun près du fourgon',
       profile: {
-        frame: 'adult', build: 'broad', height: 1.07, face: 'square',
-        hairStyle: 'short', hair: 0x3f3c35, skin: 0xb08b74,
-        jacket: 0x56605b, trousers: 0x474945, clothing: 'civilian',
+        frame: 'adult',
+        build: 'broad',
+        height: 1.07,
+        face: 'square',
+        hairStyle: 'short',
+        hair: 0x3f3c35,
+        skin: 0xb08b74,
+        jacket: 0x56605b,
+        trousers: 0x474945,
+        clothing: 'civilian',
         expression: 'severe',
       },
     }),
@@ -120,7 +146,7 @@ export function prepareCometExterior() {
   const people = cometOccupants.map(({ id, hood }, index) => {
     const cast = buildSupporting(ensembleSupporting.find((item) => item.id === id)!)
     van.body.add(cast.model.root)
-    shadeCabin(cast, [0.73, 0.78, 0.70][index])
+    shadeCabin(cast, [0.73, 0.78, 0.7][index])
     coverCometOccupant(cast, hood)
     return cast
   })
@@ -158,10 +184,9 @@ function playCompanion(cast: CastModel, t: number, index: number) {
   model.root.visible = t >= exchangeStart && t < interiorCut
   if (!model.root.visible) return
   const mark = companionMarks[index]
-  const notice = smoothstep(t, 11.45, 12.10)
-  const gesture = index === 1
-    ? accent(t, [11.15, 11.43, 11.72, 12.10])
-    : accent(t, [12.67, 12.90, 13.13, 13.54])
+  const notice = smoothstep(t, 11.45, 12.1)
+  const gesture =
+    index === 1 ? accent(t, [11.15, 11.43, 11.72, 12.1]) : accent(t, [12.67, 12.9, 13.13, 13.54])
   model.root.position.copy(mark)
   model.root.rotation.y = Math.atan2(manMark.x - mark.x, manMark.z - mark.z)
   model.animate(t + 220, 'idle', {
@@ -186,7 +211,7 @@ export function playCometExterior(stage: Exterior, t: number) {
   const rolling = Math.max(0, t - departure)
   const acceleration = 0.78
   const ramp = Math.min(rolling, acceleration)
-  const distance = 10.0 * (0.5 * ramp * ramp / acceleration + Math.max(0, rolling - acceleration))
+  const distance = 10.0 * ((0.5 * ramp * ramp) / acceleration + Math.max(0, rolling - acceleration))
   van.root.position.copy(parked)
   van.root.position.z -= distance
   const z = van.root.position.z
@@ -250,7 +275,7 @@ export function cometExteriorCamera(camera: THREE.PerspectiveCamera, t: number) 
     camera.lookAt(parked.x + 0.21, 1.05, parked.z - 0.16)
     return 36
   }
-  camera.position.set(-0.15, 4.65, -2.30)
-  camera.lookAt(-0.10, 0.92, -25)
+  camera.position.set(-0.15, 4.65, -2.3)
+  camera.lookAt(-0.1, 0.92, -25)
   return 30
 }

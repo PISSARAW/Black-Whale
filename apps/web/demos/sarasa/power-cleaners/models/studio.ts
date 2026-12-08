@@ -31,21 +31,21 @@ const roster: Asset[] = cleaners.flatMap((cleaner) =>
 const makeStatic = (
   id: string,
   label: string,
-  category: string,
-  build: () => T.Object3D,
+  { category, build }: { category: string; build: () => T.Object3D },
 ): Asset => ({ id, label, category, build: () => ({ root: build(), clips: [] }) })
 
 const assets: Asset[] = [
   ...roster,
-  makeStatic('grafino', 'Grafino', 'Machines et créatures', grafino),
-  makeStatic('rescue-walker', 'Machine de sauvetage', 'Machines et créatures', rescueVehicle),
-  makeStatic(
-    'clean-yellow-utility-bike',
-    'Moto de Clean Yellow',
-    'Machines et créatures',
-    motorcycle,
-  ),
-  makeStatic('stray-dog', 'Chien du marché', 'Machines et créatures', dog),
+  makeStatic('grafino', 'Grafino', { category: 'Machines et créatures', build: grafino }),
+  makeStatic('rescue-walker', 'Machine de sauvetage', {
+    category: 'Machines et créatures',
+    build: rescueVehicle,
+  }),
+  makeStatic('clean-yellow-utility-bike', 'Moto de Clean Yellow', {
+    category: 'Machines et créatures',
+    build: motorcycle,
+  }),
+  makeStatic('stray-dog', 'Chien du marché', { category: 'Machines et créatures', build: dog }),
   {
     id: 'market-child-a',
     label: 'Enfant du marché A',
@@ -58,19 +58,31 @@ const assets: Asset[] = [
     category: 'Civils',
     build: () => makeWitness('market-child-b', 0x589390, 0x956352),
   },
-  makeStatic('power-flywheel', 'Volant à coupleurs', 'Accessoires', flywheel),
-  makeStatic('wrist-ignition', 'Commande de poignet', 'Accessoires', wristSwitch),
-  makeStatic('clean-pink-shield', 'Bouclier de Clean Pink', 'Accessoires', shield),
-  makeStatic('clean-purple-winch', 'Treuil de Clean Purple', 'Accessoires', winch),
-  makeStatic('coupling-gauntlets', 'Gantelets de couplage', 'Accessoires', gauntlets),
-  makeStatic('market-water-tap', 'Robinet du marché', 'Accessoires', tap),
-  makeStatic('market-play-ball', 'Ballon cousu', 'Accessoires', playBall),
-  makeStatic('dog-water-bowl', 'Gamelle', 'Accessoires', waterBowl),
-  makeStatic('gantry-module', 'Passerelle industrielle', 'Décors', gantry),
-  makeStatic('repair-shop-module', 'Atelier de réparation', 'Décors', repairs),
-  makeStatic('market-module', 'Étal du marché', 'Décors', market),
-  makeStatic('flood-channel-module', 'Canal de décharge', 'Décors', channel),
-  makeStatic('scrap-debris-kit', 'Lot de 12 débris', 'Décors', debris),
+  makeStatic('power-flywheel', 'Volant à coupleurs', { category: 'Accessoires', build: flywheel }),
+  makeStatic('wrist-ignition', 'Commande de poignet', {
+    category: 'Accessoires',
+    build: wristSwitch,
+  }),
+  makeStatic('clean-pink-shield', 'Bouclier de Clean Pink', {
+    category: 'Accessoires',
+    build: shield,
+  }),
+  makeStatic('clean-purple-winch', 'Treuil de Clean Purple', {
+    category: 'Accessoires',
+    build: winch,
+  }),
+  makeStatic('coupling-gauntlets', 'Gantelets de couplage', {
+    category: 'Accessoires',
+    build: gauntlets,
+  }),
+  makeStatic('market-water-tap', 'Robinet du marché', { category: 'Accessoires', build: tap }),
+  makeStatic('market-play-ball', 'Ballon cousu', { category: 'Accessoires', build: playBall }),
+  makeStatic('dog-water-bowl', 'Gamelle', { category: 'Accessoires', build: waterBowl }),
+  makeStatic('gantry-module', 'Passerelle industrielle', { category: 'Décors', build: gantry }),
+  makeStatic('repair-shop-module', 'Atelier de réparation', { category: 'Décors', build: repairs }),
+  makeStatic('market-module', 'Étal du marché', { category: 'Décors', build: market }),
+  makeStatic('flood-channel-module', 'Canal de décharge', { category: 'Décors', build: channel }),
+  makeStatic('scrap-debris-kit', 'Lot de 12 débris', { category: 'Décors', build: debris }),
 ]
 
 const exporter = new GLTFExporter()
@@ -106,7 +118,11 @@ const camera = new T.OrthographicCamera()
 const subject = new T.Group()
 scene.add(subject)
 
-function preview(root: T.Object3D, angle: number, person: boolean, head?: T.Object3D) {
+function preview(
+  root: T.Object3D,
+  angle: number,
+  { person, head }: { person: boolean; head?: T.Object3D },
+) {
   subject.clear()
   const ref = new T.Box3().setFromObject(head ?? root, true)
   const center = ref.getCenter(new T.Vector3())
@@ -172,11 +188,14 @@ async function exportOne(id: string, previews: boolean) {
     throw new Error(`Invalid round trip: ${id}`)
   const person = asset.category === 'Civils' || asset.category === 'Costumes'
   const images = previews
-    ? [preview(result.scene, 0.32, person), preview(result.scene, 2.53, person)]
+    ? [preview(result.scene, 0.32, { person }), preview(result.scene, 2.53, { person })]
     : []
   const head = id.endsWith('-civil') ? result.scene.getObjectByName('head') : undefined
   if (head)
-    images.push(preview(result.scene, 0.08, true, head), preview(result.scene, 0.72, true, head))
+    images.push(
+      preview(result.scene, 0.08, { person: true, head }),
+      preview(result.scene, 0.72, { person: true, head }),
+    )
   if (clips.length) {
     const mixer = new T.AnimationMixer(result.scene)
     for (const clip of result.animations) {

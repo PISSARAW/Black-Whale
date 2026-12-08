@@ -27,7 +27,7 @@ function sky(pane: Structure) {
   paint.fillRect(0, 0, canvas.width, canvas.height)
   for (let i = 0; i < 8; i++) {
     paint.save()
-    paint.translate((i * 137 + 77) % 1024, 161 + 57 * (Math.cos(i * 2.4) ** 2))
+    paint.translate((i * 137 + 77) % 1024, 161 + 57 * Math.cos(i * 2.4) ** 2)
     paint.scale(2.5 + 0.8 * Math.sin(i), 0.15)
     const veil = paint.createRadialGradient(0, 0, 0, 0, 0, 74)
     veil.addColorStop(0, 'rgba(255,249,235,.75)')
@@ -38,7 +38,10 @@ function sky(pane: Structure) {
   }
   const texture = new THREE.CanvasTexture(canvas)
   texture.colorSpace = THREE.SRGBColorSpace
-  const view = new THREE.Mesh(new THREE.PlaneGeometry(pane.size[1], pane.height), new THREE.MeshBasicMaterial({ map: texture }))
+  const view = new THREE.Mesh(
+    new THREE.PlaneGeometry(pane.size[1], pane.height),
+    new THREE.MeshBasicMaterial({ map: texture }),
+  )
   view.rotation.y = Math.PI / 2
   view.position.set(pane.at[0] + pane.size[0] / 2 - 0.003, pane.base + pane.height / 2, pane.at[1])
   return view
@@ -48,7 +51,10 @@ function stage() {
   const ship = theShip()
   const room = ship.spaces.get(OBSERVATION_DECK)!
   const plan = ship.plans.get(tierId)!
-  const view = new TierView(THREE, createDeckMaterials(THREE, qualityProfile({ tier: 'low', coarse: false })))
+  const view = new TierView(
+    THREE,
+    createDeckMaterials(THREE, qualityProfile({ tier: 'low', coarse: false })),
+  )
   const built = view.build({ ship, world: EMPTY_WORLD, tierId, reveal: false, dustScale: 0 })
   for (const part of built.rooms) {
     const visible = part.spaceId === OBSERVATION_DECK
@@ -60,7 +66,9 @@ function stage() {
   }
   if (built.lampAir) built.lampAir.visible = false
   built.root.position.y = -floorOf(room, plan.tier)
-  const pane = plan.structures.find(({ spaceId, kind }) => spaceId === OBSERVATION_DECK && kind === 'window')!
+  const pane = plan.structures.find(
+    ({ spaceId, kind }) => spaceId === OBSERVATION_DECK && kind === 'window',
+  )!
   const stage = new THREE.Group()
   stage.add(built.root, sky(pane))
   return stage
@@ -73,9 +81,14 @@ export function observationDeck(renderer: THREE.WebGLRenderer, camera: THREE.Per
   const window = new THREE.DirectionalLight(0xe3eff9, 1.1)
   window.position.set(-8, 3, 2)
   const confrontation = MANGA_OBSERVATION_DECK_VIEWS[0]
-  const cast = confrontation?.staging?.map(({ characterId, at, heading }) => performer({
-    id: characterId, position: [at[0], 0, at[1]], heading,
-  })) ?? []
+  const cast =
+    confrontation?.staging?.map(({ characterId, at, heading }) =>
+      performer({
+        id: characterId,
+        position: [at[0], 0, at[1]],
+        heading,
+      }),
+    ) ?? []
   scene.add(stage(), light, window, ...cast.map(({ root }) => root))
   return (t: number) => {
     cast.forEach((actor, index) => actor.update(t + 0.7 * index))

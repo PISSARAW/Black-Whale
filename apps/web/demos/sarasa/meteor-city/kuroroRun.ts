@@ -49,7 +49,7 @@ const steps: Step[] = [
   { time: 56.78, support: 0.25, lift: 0.077 },
   { time: 57.12, support: 0.24, lift: 0.082 },
   { time: 57.46, support: 0.24, lift: 0.084 },
-  { time: 57.80, support: 0.24, lift: 0.078 },
+  { time: 57.8, support: 0.24, lift: 0.078 },
   { time: 58.14, support: 0.25, lift: 0.081 },
   { time: 58.48, support: 0.27, lift: 0.077 },
   { time: 58.83, support: 0.33, lift: 0.067 },
@@ -136,7 +136,8 @@ function stepMotion(t: number) {
     : 0
   const swing = Math.cos(Math.PI * (index + phase) - 0.2)
   const armWeight = 0.91 + 0.09 * Math.sin(t * 3.4)
-  const run = smoothstep(t, 46.49, 47.28) * (1 - smoothstep(t, 49.03, 50.05)) +
+  const run =
+    smoothstep(t, 46.49, 47.28) * (1 - smoothstep(t, 49.03, 50.05)) +
     0.8 * smoothstep(t, 55.78, 56.88) * (1 - smoothstep(t, 58.68, 59.49))
   const moving = smoothstep(t, start, 46.95) * (1 - smoothstep(t, 59.38, 59.98))
   // Each aerial beat starts at toe-off and ends on the opposing foot's contact.

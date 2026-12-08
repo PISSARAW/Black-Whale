@@ -22,8 +22,9 @@ export function prepareInvitation() {
   const book = prepareDinoBook(street.sheera.cast)
   const dumpScene = makeDumpSet().scene
   const dump = establishDump(dumpScene)
-  const panoramaTime = (time: number) => 7.80 + 1.67 * (time - dumpCut)
-  const streetTime = (time: number) => 7.75 + (20 - 7.75) * (time - streetArrival) / (20 - streetArrival)
+  const panoramaTime = (time: number) => 7.8 + 1.67 * (time - dumpCut)
+  const streetTime = (time: number) =>
+    7.75 + ((20 - 7.75) * (time - streetArrival)) / (20 - streetArrival)
   return {
     camera(camera: PerspectiveCamera, t: number) {
       const time = t - 180

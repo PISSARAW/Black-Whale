@@ -143,7 +143,7 @@ export function stageRedCivil(scene: T.Scene, camera: T.PerspectiveCamera) {
   const towel = part(scene, 'serviette-et-tissus')
   const child = part(scene, 'enfant-du-quartier-0')
   const childHead = child && part(child, 'head')
-  if (child) placeProjected(child, camera, [0.126, 1.055, 1.03], 1.09)
+  if (child) placeProjected(child, camera, { point: [0.126, 1.055, 1.03], multiply: 1.09 })
   const childRest = childHead?.quaternion.clone()
   const head = part(red, 'head')!
   const restore = preserveRig(red)

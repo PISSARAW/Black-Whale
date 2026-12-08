@@ -38,7 +38,10 @@ export function grounded(actor: T.Object3D, y: number) {
   const poles = ankles.map((point, i) => point.clone().add(v(i ? 0.08 : -0.08, 0.38, 0.43)))
   const toeYaw = actor.rotation.y
   return {
-    actor, rest, ankles, feet,
+    actor,
+    rest,
+    ankles,
+    feet,
     settle(ankleOffsets: T.Vector3[] = []) {
       for (const [i, foot] of feet.entries()) {
         const offset = ankleOffsets[i]
@@ -80,7 +83,11 @@ export function contactShadow(scene: T.Scene) {
   paint.fillRect(0, 0, 64, 64)
   const shadow = new T.Mesh(
     new T.PlaneGeometry(0.77, 0.53),
-    new T.MeshBasicMaterial({ map: new T.CanvasTexture(page), transparent: true, depthWrite: false }),
+    new T.MeshBasicMaterial({
+      map: new T.CanvasTexture(page),
+      transparent: true,
+      depthWrite: false,
+    }),
   )
   shadow.rotation.x = -Math.PI / 2
   scene.add(shadow)

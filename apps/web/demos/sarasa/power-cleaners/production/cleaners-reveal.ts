@@ -26,17 +26,23 @@ function addRevealedCast(parent: T.Group) {
   const head = part(pink, 'head')!
   const arm = reachJoint(pink, 'arm', 'right')
   const prop = aerosol(part(pink, 'hand-right')!, 'bombe de peinture de Pink')
-  prop.scale.setScalar(.43)
-  prop.position.set(.007, -.04, .025)
-  prop.rotation.z = .24
+  prop.scale.setScalar(0.43)
+  prop.position.set(0.007, -0.04, 0.025)
+  prop.rotation.z = 0.24
   for (const side of [-1, 1]) {
-    cable(head, 'virgule de maquillage', [
-      [side * .111, .018, .155], [side * .137, -.006, .139],
-      [side * .129, -.052, .151], [side * .095, -.076, .165],
-    ], .008, 0x785085)
+    cable(head, 'virgule de maquillage', {
+      points: [
+        [side * 0.111, 0.018, 0.155],
+        [side * 0.137, -0.006, 0.139],
+        [side * 0.129, -0.052, 0.151],
+        [side * 0.095, -0.076, 0.165],
+      ],
+      radius: 0.008,
+      color: 0x785085,
+    })
   }
   const light = new T.PointLight(0xe9a4f5, 0, 3.8, 2)
-  light.position.set(1.75, summitY + 1.69, summitZ + .9)
+  light.position.set(1.75, summitY + 1.69, summitZ + 0.9)
   tableau.add(light)
   tableau.visible = false
   return { tableau, mask, pink, head, arm, resetPink: preserveRig(pink), light }
@@ -48,33 +54,35 @@ function puppet(cast: ReturnType<typeof addRevealedCast>, time: number) {
   const shown = smoothstep(time, 14.35, 18.59)
   const held = Math.sin(time * 1.48)
   resetPink()
-  mask.position.set(-1.91 + .18 * enter, summitY + .23, summitZ - .53 + .59 * enter)
-  mask.rotation.set(.043, -.20 + .19 * enter, -.085 - .045 * held)
-  pink.position.set(1.98 - .17 * enter, summitY + .22, summitZ - .57 + .61 * enter)
-  pink.rotation.set(.07, -.15 + .16 * shown, -.04 + .013 * held, 'YXZ')
-  head.rotation.set(.22 - .28 * shown, -.19 + .47 * shown, .07 - .04 * held)
-  arm.aim(new T.Vector3(canyonX + 2.28 - .07 * shown, summitY + 1.46 + .42 * shown, summitZ + .21),
-    new T.Vector3(canyonX + 2.39, summitY + 1.42, summitZ + .04))
-  light.intensity = 2.08 * enter + shown * (.64 + .14 * held)
+  mask.position.set(-1.91 + 0.18 * enter, summitY + 0.23, summitZ - 0.53 + 0.59 * enter)
+  mask.rotation.set(0.043, -0.2 + 0.19 * enter, -0.085 - 0.045 * held)
+  pink.position.set(1.98 - 0.17 * enter, summitY + 0.22, summitZ - 0.57 + 0.61 * enter)
+  pink.rotation.set(0.07, -0.15 + 0.16 * shown, -0.04 + 0.013 * held, 'YXZ')
+  head.rotation.set(0.22 - 0.28 * shown, -0.19 + 0.47 * shown, 0.07 - 0.04 * held)
+  arm.aim(
+    new T.Vector3(canyonX + 2.28 - 0.07 * shown, summitY + 1.46 + 0.42 * shown, summitZ + 0.21),
+    new T.Vector3(canyonX + 2.39, summitY + 1.42, summitZ + 0.04),
+  )
+  light.intensity = 2.08 * enter + shown * (0.64 + 0.14 * held)
 }
 
 type Graffino = Cliff['graffino']
 
 function mouthRig(graffino: Graffino) {
   const opening = part(graffino.head, 'intérieur-bouche')!
-  const teeth = part(graffino.head, 'dentition-grafino')!.children
-    .filter((child) => child.name === 'dent-basse')
+  const teeth = part(graffino.head, 'dentition-grafino')!
+    .children.filter((child) => child.name === 'dent-basse')
     .map((child) => ({ child, height: child.position.y }))
   return (jaw?: number) => {
     if (jaw === undefined) {
-      opening.scale.y = .365
-      opening.position.y = -.259
+      opening.scale.y = 0.365
+      opening.position.y = -0.259
       for (const { child, height } of teeth) child.position.y = height
       return
     }
-    opening.scale.y = .365 * (.86 + .32 * jaw)
-    opening.position.y = -.235 - .041 * jaw
-    for (const { child, height } of teeth) child.position.y = height + .075 - .132 * jaw
+    opening.scale.y = 0.365 * (0.86 + 0.32 * jaw)
+    opening.position.y = -0.235 - 0.041 * jaw
+    for (const { child, height } of teeth) child.position.y = height + 0.075 - 0.132 * jaw
   }
 }
 
@@ -82,25 +90,46 @@ function answer(graffino: Graffino, time: number, jaw: number) {
   const loom = smoothstep(time, closeCut, 3.0)
   const laugh = smoothstep(time, 2.91, 3.52) * (1 - smoothstep(time, 5.67, 6.2))
   const boast = smoothstep(time, 12.22, 14.33)
-  const shrug = laugh * (.26 + .09 * Math.sin(time * 12.7)) + .15 * boast
-  graffino.body.rotation.set(.035 * loom - shrug * .28, -.05 * loom + .08 * boast, -.026 * Math.sin(time * 2))
-  graffino.head.rotation.set(.27 - .23 * loom - .08 * jaw - .21 * shrug, .042 * Math.sin(time * 2.81) + .09 * boast, .038 * jaw)
+  const shrug = laugh * (0.26 + 0.09 * Math.sin(time * 12.7)) + 0.15 * boast
+  graffino.body.rotation.set(
+    0.035 * loom - shrug * 0.28,
+    -0.05 * loom + 0.08 * boast,
+    -0.026 * Math.sin(time * 2),
+  )
+  graffino.head.rotation.set(
+    0.27 - 0.23 * loom - 0.08 * jaw - 0.21 * shrug,
+    0.042 * Math.sin(time * 2.81) + 0.09 * boast,
+    0.038 * jaw,
+  )
   graffino.arms.forEach(({ shoulder, elbow }, index) => {
     const side = index ? 1 : -1
-    shoulder.rotation.set(-.19 - .36 * loom - .19 * laugh, -.12 * side + side * .14 * boast, side * (.33 + shrug))
-    elbow.rotation.x = -.52 - .36 * laugh + .16 * boast
+    shoulder.rotation.set(
+      -0.19 - 0.36 * loom - 0.19 * laugh,
+      -0.12 * side + side * 0.14 * boast,
+      side * (0.33 + shrug),
+    )
+    elbow.rotation.x = -0.52 - 0.36 * laugh + 0.16 * boast
   })
 }
 
 function react(stage: Staging, time: number) {
-  const flinch = smoothstep(time, 8.31, 8.70) * (1 - smoothstep(time, 9.40, 10.71))
+  const flinch = smoothstep(time, 8.31, 8.7) * (1 - smoothstep(time, 9.4, 10.71))
   for (const [index, actor] of [stage.red, stage.green].entries()) {
-    stage.block(actor, { time: 80 + time, at: [canyonX + (index ? -.75 : .53), index ? .24 : -.13],
-      turn: Math.PI - .055 + .19 * index * flinch, gesture: .22 * flinch, jaw: 0, mood: 'challenge' })
-    actor.cast.rig.head.rotation.x -= .46 - .10 * flinch
+    stage.block(actor, {
+      time: 80 + time,
+      at: [canyonX + (index ? -0.75 : 0.53), index ? 0.24 : -0.13],
+      turn: Math.PI - 0.055 + 0.19 * index * flinch,
+      gesture: 0.22 * flinch,
+      jaw: 0,
+      mood: 'challenge',
+    })
+    actor.cast.rig.head.rotation.x -= 0.46 - 0.1 * flinch
     drawExpressionFace(actor.face, {
-      ...EXPRESSION_REST, eye: 1.01 + .16 * flinch, jaw: .05 + .12 * index * flinch,
-      brow: -.43 + .40 * index * flinch, mouthPress: .26 - .17 * index,
+      ...EXPRESSION_REST,
+      eye: 1.01 + 0.16 * flinch,
+      jaw: 0.05 + 0.12 * index * flinch,
+      brow: -0.43 + 0.4 * index * flinch,
+      mouthPress: 0.26 - 0.17 * index,
     })
   }
 }
@@ -108,17 +137,20 @@ function react(stage: Staging, time: number) {
 function monsterCamera(camera: T.PerspectiveCamera, time: number) {
   // The head and the two cans remain on screen together, as on p. 117.
   const approach = smoothstep(time, closeCut, reactionCut)
-  camera.position.set(canyonX + .16 + .08 * approach, summitY + 1.73 + .24 * approach,
-    summitZ + 3.40 - .34 * approach)
-  camera.lookAt(canyonX + .13, summitY + 1.87 + .11 * approach, summitZ + .13)
+  camera.position.set(
+    canyonX + 0.16 + 0.08 * approach,
+    summitY + 1.73 + 0.24 * approach,
+    summitZ + 3.4 - 0.34 * approach,
+  )
+  camera.lookAt(canyonX + 0.13, summitY + 1.87 + 0.11 * approach, summitZ + 0.13)
   camera.fov = 45
   camera.updateProjectionMatrix()
 }
 
 function reactionCamera(camera: T.PerspectiveCamera, time: number) {
   const move = smoothstep(time, reactionCut, tableauCut)
-  camera.position.set(canyonX + 1.47 - .17 * move, 1.38 + .02 * move, -2.02 + .12 * move)
-  camera.lookAt(canyonX + .07, 1.48, .04)
+  camera.position.set(canyonX + 1.47 - 0.17 * move, 1.38 + 0.02 * move, -2.02 + 0.12 * move)
+  camera.lookAt(canyonX + 0.07, 1.48, 0.04)
   camera.fov = 44
   camera.updateProjectionMatrix()
 }
@@ -127,14 +159,18 @@ function revealCamera(camera: T.PerspectiveCamera, head: T.Object3D, time: numbe
   if (time < pinkCut) {
     // The mask sits to the left of the central Graffino, Pink stands on the right.
     const move = smoothstep(time, tableauCut, pinkCut)
-    camera.position.set(canyonX + .29 - .13 * move, summitY + 1.87, summitZ + 4.65 - .57 * move)
-    camera.lookAt(canyonX + .03 + .18 * move, summitY + 1.72, summitZ + .06)
+    camera.position.set(canyonX + 0.29 - 0.13 * move, summitY + 1.87, summitZ + 4.65 - 0.57 * move)
+    camera.lookAt(canyonX + 0.03 + 0.18 * move, summitY + 1.72, summitZ + 0.06)
     camera.fov = 43
   } else {
     const face = head.getWorldPosition(new T.Vector3())
     const move = smoothstep(time, pinkCut, 20)
-    camera.position.set(face.x + lerp(.58, .34, move), face.y - .008 + .022 * move, face.z + lerp(1.20, .79, move))
-    camera.lookAt(face.x, face.y - .077, face.z + .08)
+    camera.position.set(
+      face.x + lerp(0.58, 0.34, move),
+      face.y - 0.008 + 0.022 * move,
+      face.z + lerp(1.2, 0.79, move),
+    )
+    camera.lookAt(face.x, face.y - 0.077, face.z + 0.08)
     camera.fov = 34
   }
   camera.updateProjectionMatrix()

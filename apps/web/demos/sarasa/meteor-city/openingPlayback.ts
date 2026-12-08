@@ -92,7 +92,7 @@ export function playbackCamera(camera: THREE.PerspectiveCamera, stage: Playback,
   }
   if (t < elderCut) {
     const approach = smoothstep(t, priestCut, elderCut)
-    camera.position.set(6.34 + 0.10 * approach, 1.58 + 0.05 * approach, -15.44 + 0.12 * approach)
+    camera.position.set(6.34 + 0.1 * approach, 1.58 + 0.05 * approach, -15.44 + 0.12 * approach)
     camera.lookAt(6.83, 1.63 + 0.05 * approach, -13.93)
     return 41
   }

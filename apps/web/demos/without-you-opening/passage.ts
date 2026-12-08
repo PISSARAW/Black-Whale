@@ -68,35 +68,50 @@ function moveSisters(t: number, { kacho, fugetsu }: Sisters) {
     fp * 5.38 + back * 0.96,
     Math.max(arc(t, [1.79, 2.49, 10.04, 10.66]), ease(19.15, 19.83, t)),
   )
-  const fallsInStep = arc(t, [6.16, 7.74, 9.90, 10.75])
-  kacho.root.position.x -= .18 * fallsInStep
-  fugetsu.root.position.x += .55 * fallsInStep
-  fugetsu.root.position.z -= .13 * fallsInStep
+  const fallsInStep = arc(t, [6.16, 7.74, 9.9, 10.75])
+  kacho.root.position.x -= 0.18 * fallsInStep
+  fugetsu.root.position.x += 0.55 * fallsInStep
+  fugetsu.root.position.z -= 0.13 * fallsInStep
 }
 
 function pact(t: number, { kacho, fugetsu }: Sisters) {
-  const reach = arc(t, [7.55, 8.69, 9.60, 10.61])
-  const answers = arc(t, [8.02, 8.80, 9.53, 10.38])
+  const reach = arc(t, [7.55, 8.69, 9.6, 10.61])
+  const answers = arc(t, [8.02, 8.8, 9.53, 10.38])
   if (reach === 0) return
   const a = kacho.rig.arms[0]!.getWorldPosition(v())
   const b = fugetsu.rig.arms[1]!.getWorldPosition(v())
   const axis = b.clone().sub(a).setY(0).normalize()
   const palm = axis.clone().cross(v(0, 1, 0))
-  const centre = a.clone().lerp(b, .5).add(v(.01, -.31 + .017 * answers, .008))
+  const centre = a
+    .clone()
+    .lerp(b, 0.5)
+    .add(v(0.01, -0.31 + 0.017 * answers, 0.008))
   const squeeze = arc(t, [8.75, 9.11, 9.42, 9.79])
-  for (const [who, index, amount, side] of [[kacho, 0, reach, 1], [fugetsu, 1, answers, -1]] as const) {
+  for (const [who, index, amount, side] of [
+    [kacho, 0, reach, 1],
+    [fugetsu, 1, answers, -1],
+  ] as const) {
     const joint = humanJointSlots(who.rig).hands[index]!
     const rest = joint.quaternion.clone()
     const direction = axis.clone().multiplyScalar(side)
-    const mark = centre.clone().addScaledVector(direction, -.060 + .022 * squeeze).add(v(0, .01 * side, 0))
+    const mark = centre
+      .clone()
+      .addScaledVector(direction, -0.06 + 0.022 * squeeze)
+      .add(v(0, 0.01 * side, 0))
     const fingers = handAt(who, index, {
       at: joint.getWorldPosition(v()).lerp(mark, amount),
-      toward: palm.clone().multiplyScalar(side).add(v(0, -.24, 0)),
-      fingers: direction.clone().add(v(0, -.38, 0)),
-      pole: (side === 1 ? a : b).clone().addScaledVector(direction, -.12).add(v(0, -.44, 0)),
+      toward: palm
+        .clone()
+        .multiplyScalar(side)
+        .add(v(0, -0.24, 0)),
+      fingers: direction.clone().add(v(0, -0.38, 0)),
+      pole: (side === 1 ? a : b)
+        .clone()
+        .addScaledVector(direction, -0.12)
+        .add(v(0, -0.44, 0)),
     })
     joint.quaternion.copy(rest.slerp(joint.quaternion, amount))
-    fingers?.pose('book', amount * (.43 + .24 * squeeze))
+    fingers?.pose('book', amount * (0.43 + 0.24 * squeeze))
   }
   return centre
 }
@@ -118,20 +133,25 @@ function act(t: number, { kacho, fugetsu }: Sisters, mouthAt: MouthAt) {
   kacho.rig.arms[1].rotation.x -= 0.27 * greeting
   humanJointSlots(kacho.rig).elbows[1].rotation.x -= 0.5 * greeting
   fugetsu.head.rotation.x += 0.075 * nod + 0.065 * alarm - 0.16 * glance
-  fugetsu.head.rotation.x += .12 * takesHerHand
+  fugetsu.head.rotation.x += 0.12 * takesHerHand
   fugetsu.head.rotation.y += 0.33 * question + 0.42 * lean - 1.12 * glance
   fugetsu.rig.figure.rotation.z += 0.044 * alarm
   const coverWhisper = arc(t, [5.92, 6.72, 13.68, 15.58])
-  const cheek = kacho.head.localToWorld(v(.095, -.076, .129))
-  const palm = v(-.76, -.05, .65).applyQuaternion(kacho.head.getWorldQuaternion(new THREE.Quaternion()))
+  const cheek = kacho.head.localToWorld(v(0.095, -0.076, 0.129))
+  const palm = v(-0.76, -0.05, 0.65).applyQuaternion(
+    kacho.head.getWorldQuaternion(new THREE.Quaternion()),
+  )
   touch(kacho, 1, {
-    point: cheek, amount: .97 * coverWhisper,
-    fingers: v(-.21, .94, .08), palm,
-    pole: kacho.root.localToWorld(v(.28, .96, .31)), pose: 'relaxed',
+    point: cheek,
+    amount: 0.97 * coverWhisper,
+    fingers: v(-0.21, 0.94, 0.08),
+    palm,
+    pole: kacho.root.localToWorld(v(0.28, 0.96, 0.31)),
+    pose: 'relaxed',
   })
   face(kacho, {
     t: t + 20,
-    smile: .50 + .18 * coverWhisper + .18 * greeting,
+    smile: 0.5 + 0.18 * coverWhisper + 0.18 * greeting,
     mouth: mouthAt('kacho'),
     look: 0.32 - lean * 0.4 + glance * 0.65,
   })
@@ -139,10 +159,14 @@ function act(t: number, { kacho, fugetsu }: Sisters, mouthAt: MouthAt) {
     t: t + 20.34,
     smile: 0.07 + 0.14 * nod - 0.07 * alarm + 0.56 * courtSmile,
     mouth: mouthAt('fugetsu'),
-    look: 0.77 - 0.57 * ease(1.3, 2.3, t) + 0.54 * lean - 0.94 * glance - .29 * takesHerHand,
-    details: { gazeY: -.014 * takesHerHand - .006 * courtSmile,
-      eye: .97 + .20 * alarm - .05 * courtSmile, browAsymmetry: .18 * courtSmile,
-      sweat: .55 * alarm, mouthPress: .15 * courtSmile },
+    look: 0.77 - 0.57 * ease(1.3, 2.3, t) + 0.54 * lean - 0.94 * glance - 0.29 * takesHerHand,
+    details: {
+      gazeY: -0.014 * takesHerHand - 0.006 * courtSmile,
+      eye: 0.97 + 0.2 * alarm - 0.05 * courtSmile,
+      browAsymmetry: 0.18 * courtSmile,
+      sweat: 0.55 * alarm,
+      mouthPress: 0.15 * courtSmile,
+    },
   })
 }
 
@@ -191,12 +215,17 @@ function cameraFor(
   } else if (t >= 6 && t < 14.66) {
     const turn = ease(6.0, 14.66, t)
     const reaction = ease(8.05, 11.25, t)
-    camera.position.copy(center).add(v(.76 + .13 * turn, .07, .90 - .13 * turn))
-    camera.lookAt(center.clone().lerp(f, .28 * reaction).add(v(0, -.065, 0)))
+    camera.position.copy(center).add(v(0.76 + 0.13 * turn, 0.07, 0.9 - 0.13 * turn))
+    camera.lookAt(
+      center
+        .clone()
+        .lerp(f, 0.28 * reaction)
+        .add(v(0, -0.065, 0)),
+    )
     camera.fov = 43
   } else if (joined && t < 15.18) {
-    camera.position.copy(f).add(v(.55, .045, .78))
-    camera.lookAt(f.clone().add(v(0, -.05, 0)))
+    camera.position.copy(f).add(v(0.55, 0.045, 0.78))
+    camera.lookAt(f.clone().add(v(0, -0.05, 0)))
     camera.fov = 37
   } else if (t < 16.5) {
     camera.position.set(k.x + 0.92, 1.76, -16.22)

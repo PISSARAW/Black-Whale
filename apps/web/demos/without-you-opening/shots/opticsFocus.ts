@@ -2,7 +2,7 @@ import * as THREE from 'three'
 
 type Lens = { near: number; far: number; split?: number; aperture?: number; farAperture?: number }
 
-const soften = /* glsl */`
+const soften = /* glsl */ `
   varying vec2 screenUv;
   uniform sampler2D imageMap, depthMap;
   uniform vec2 pixels, clip;
@@ -46,14 +46,19 @@ export function opticsFocus(renderer: THREE.WebGLRenderer, camera: THREE.Perspec
   const target = new THREE.WebGLRenderTarget(pixels.x, pixels.y, { type: THREE.HalfFloatType })
   target.depthTexture = new THREE.DepthTexture(pixels.x, pixels.y, THREE.UnsignedIntType)
   const uniforms = {
-    imageMap: { value: target.texture }, depthMap: { value: target.depthTexture },
-    pixels: { value: pixels }, clip: { value: new THREE.Vector2(camera.near, camera.far) },
+    imageMap: { value: target.texture },
+    depthMap: { value: target.depthTexture },
+    pixels: { value: pixels },
+    clip: { value: new THREE.Vector2(camera.near, camera.far) },
     lens: { value: new THREE.Vector4() },
     farAperture: { value: 0 },
   }
   const material = new THREE.ShaderMaterial({
-    uniforms, vertexShader: `varying vec2 screenUv; void main() { screenUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
-    fragmentShader: soften, depthTest: false, depthWrite: false,
+    uniforms,
+    vertexShader: `varying vec2 screenUv; void main() { screenUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: soften,
+    depthTest: false,
+    depthWrite: false,
   })
   const composite = new THREE.Scene()
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material)
@@ -64,8 +69,8 @@ export function opticsFocus(renderer: THREE.WebGLRenderer, camera: THREE.Perspec
     const previous = renderer.getRenderTarget()
     uniforms.clip.value.set(camera.near, camera.far)
     const aperture = lens.aperture ?? 31
-    uniforms.lens.value.set(lens.near, lens.far, lens.split ?? .5, aperture * pixels.x / 1920)
-    uniforms.farAperture.value = (lens.farAperture ?? aperture) * pixels.x / 1920
+    uniforms.lens.value.set(lens.near, lens.far, lens.split ?? 0.5, (aperture * pixels.x) / 1920)
+    uniforms.farAperture.value = ((lens.farAperture ?? aperture) * pixels.x) / 1920
     renderer.setRenderTarget(target)
     renderer.render(scene, camera)
     renderer.setRenderTarget(previous)

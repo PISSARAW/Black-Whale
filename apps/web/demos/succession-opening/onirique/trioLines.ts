@@ -70,9 +70,7 @@ export function drawGum(
 export function drawSilkHandoff(
   context: CanvasRenderingContext2D,
   frame: number,
-  cut: number,
-  hand?: T.Object3D,
-  camera?: T.Camera,
+  { cut, hand, camera }: { cut: number; hand?: T.Object3D; camera?: T.Camera },
 ) {
   const close = T.MathUtils.smoothstep(frame, cut - 14, cut - 3)
   const after = 1 - T.MathUtils.smoothstep(frame, cut + 1, cut + 9)

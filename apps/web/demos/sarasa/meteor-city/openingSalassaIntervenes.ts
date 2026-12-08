@@ -84,7 +84,13 @@ function addCast(court: Court) {
     buildSupporting({
       ...visitor,
       id: 'guest-at-the-cookie-tray',
-      profile: { ...visitor.profile, shirt: 0x929978, jacket: 0x657a64, hair: 0x382c29, signatures: [] },
+      profile: {
+        ...visitor.profile,
+        shirt: 0x929978,
+        jacket: 0x657a64,
+        hair: 0x382c29,
+        signatures: [],
+      },
     }),
   )
   const paku = addInvitationActor(
@@ -173,11 +179,11 @@ function phinks(actor: Actor, t: number, jaw: number) {
   const { cast } = actor
   const { rig, model } = cast
   if (t >= 10.35) pacePaku(cast, t, { route: phinksRoute, glance: 0, relaxedWalk: true })
-  const caught = accent(t, [4.82, 5.50, 6.11, 6.72])
-  const hesitate = accent(t, [7.12, 8.10, 9.34, 10.22])
+  const caught = accent(t, [4.82, 5.5, 6.11, 6.72])
+  const hesitate = accent(t, [7.12, 8.1, 9.34, 10.22])
   const basketLook = accent(t, [4.28, 4.92, 8.87, 9.24])
   const call = accent(t, [10.99, 11.38, 12.76, 13.29])
-  const swallow = accent(t, [9.87, 10.02, 10.10, 10.25])
+  const swallow = accent(t, [9.87, 10.02, 10.1, 10.25])
   const yieldToRizole = accent(t, [10.14, 10.28, 10.32, 10.56])
   const lookToRizole = accent(t, [9.48, 9.73, 10.08, 10.38])
   const endGesture = 1 - smoothstep(t, 0, 0.64)
@@ -186,7 +192,8 @@ function phinks(actor: Actor, t: number, jaw: number) {
   rig.torso.rotation.x -= 0.055 * swallow
   rig.arms[0].rotation.x -= 0.14 * endGesture + 0.44 * caught
   model.joints.elbows[0].rotation.x -= 0.73 * caught
-  rig.head.rotation.x += 0.22 * caught + 0.11 * hesitate - 0.1 * call - 0.23 * swallow + 0.23 * yieldToRizole
+  rig.head.rotation.x +=
+    0.22 * caught + 0.11 * hesitate - 0.1 * call - 0.23 * swallow + 0.23 * yieldToRizole
   rig.head.rotation.y += 0.53 * basketLook - 0.21 * hesitate - 0.51 * lookToRizole
   express(actor, 20 + t, {
     jaw,
@@ -204,10 +211,15 @@ function witnesses(court: Court, t: number, jaw: number) {
   lisores.cast.rig.torso.rotation.y += 0.24 * insist
   lisores.cast.rig.head.rotation.y += 0.62 * insist
   lisores.cast.rig.head.rotation.x -= 0.14 * insist
-  express(lisores, 20 + t, { eye: 0.91 - 0.18 * insist, gaze: 0.35 * insist, brow: 0.37 * insist, mouthPress: 0.53 * insist })
+  express(lisores, 20 + t, {
+    eye: 0.91 - 0.18 * insist,
+    gaze: 0.35 * insist,
+    brow: 0.37 * insist,
+    mouthPress: 0.53 * insist,
+  })
   const watch = smoothstep(t, 1.35, 2.57)
   const reaction = accent(t, [0.2, 0.44, 0.87, 1.31])
-  const acknowledge = accent(t, [16.90, 17.14, 17.33, 17.69])
+  const acknowledge = accent(t, [16.9, 17.14, 17.33, 17.69])
   const soften = smoothstep(t, 10.64, 12.17)
   const reply = smoothstep(t, 13.4, 14.83)
   uvo.cast.rig.torso.rotation.y += 0.31 * watch - 0.14 * soften
@@ -222,8 +234,9 @@ function witnesses(court: Court, t: number, jaw: number) {
   stillFeet(kuroro.cast, 0.54)
   const free = smoothstep(t, 3.1, 3.94)
   rig.torso.rotation.y -= 0.41 * watch + 0.1 * reply
-  rig.head.rotation.y += 0.31 * reaction - 0.73 * watch - 0.16 * reply + 0.42 * smoothstep(t, 14.09, 14.7)
-  rig.head.rotation.x += 0.2 * watch - 0.32 * reply - 0.079 * reaction + 0.20 * acknowledge
+  rig.head.rotation.y +=
+    0.31 * reaction - 0.73 * watch - 0.16 * reply + 0.42 * smoothstep(t, 14.09, 14.7)
+  rig.head.rotation.x += 0.2 * watch - 0.32 * reply - 0.079 * reaction + 0.2 * acknowledge
   for (const [side, signed] of [-1, 1].entries()) {
     rig.arms[side].rotation.x = lerp(rig.arms[side].rotation.x, -0.14, free)
     rig.arms[side].rotation.z = lerp(rig.arms[side].rotation.z, signed * 0.13, free)
@@ -271,7 +284,7 @@ function gripTray(
     const hinge = model.joints.elbows[side]
     const end = model.joints.hands[side]
     const home = end.getWorldPosition(new THREE.Vector3())
-    const handle = new THREE.Vector3(signed * facing * 0.230, -0.055, -facing * edge)
+    const handle = new THREE.Vector3(signed * facing * 0.23, -0.055, -facing * edge)
     const target = home.lerp(tray.localToWorld(handle), weight)
     target.y -= 0.071 * Math.sin(Math.PI * weight)
     const pole = model.root.localToWorld(new THREE.Vector3(0.37 * signed, 0.62, 0.015))
@@ -294,13 +307,17 @@ function passTray(court: Court, t: number) {
   // The return follows the same path so the bottom also clears his hair on the way down.
   const overHead = smoothstep(overhead, 0.87, 1)
   const serve = smoothstep(t, 12.61, 13.06)
-  const crown = court.phinks.cast.rig.head.localToWorld(new THREE.Vector3(0, .19, 0))
+  const crown = court.phinks.cast.rig.head.localToWorld(new THREE.Vector3(0, 0.19, 0))
   const swap = new THREE.Vector3(-0.782, 0.807, 0.069)
-  const salassaAt = new THREE.Vector3(orange.x - 0.038 - 0.066 * lift, 0.835 + 0.303 * lift, orange.z - 0.347 - 0.107 * lift)
+  const salassaAt = new THREE.Vector3(
+    orange.x - 0.038 - 0.066 * lift,
+    0.835 + 0.303 * lift,
+    orange.z - 0.347 - 0.107 * lift,
+  )
   const phinksAt = new THREE.Vector3(
     phinks.x + 0.067 * serve,
     lerp(0.87 + 0.017 * serve, crown.y + 0.105, overhead),
-    lerp(phinks.z + 0.338, crown.z + .126, overHead),
+    lerp(phinks.z + 0.338, crown.z + 0.126, overHead),
   )
   const point = start.lerp(swap, meet).lerp(salassaAt, fetch).lerp(phinksAt, share)
   tray.position.copy(kuroro.cast.model.root.worldToLocal(point))
@@ -310,14 +327,14 @@ function passTray(court: Court, t: number) {
     yaw - kuroro.cast.model.root.rotation.y,
     0.021 * lift,
   )
-  gripTray(kuroro.cast, { tray, weight: 1 - smoothstep(t, 3.4, 3.82), facing: 1, edge: 0.090 })
+  gripTray(kuroro.cast, { tray, weight: 1 - smoothstep(t, 3.4, 3.82), facing: 1, edge: 0.09 })
   gripTray(court.salassa.cast, {
     tray,
     weight: accent(t, [2.72, 3.43, 10.47, 10.86]),
     facing: -1,
-    edge: 0.090,
+    edge: 0.09,
   })
-  gripTray(court.phinks.cast, { tray, weight: smoothstep(t, 10.17, 10.72), facing: 1, edge: 0.090 })
+  gripTray(court.phinks.cast, { tray, weight: smoothstep(t, 10.17, 10.72), facing: 1, edge: 0.09 })
 }
 
 const entranceRoutes = [
@@ -336,7 +353,7 @@ function throughTheDoor(court: Court, t: number) {
 
 function lateArrivals(cast: Cast, t: number, voice: Voice) {
   pacePaku(cast.guest.cast, t, { route: guestRoute, glance: 0, relaxedWalk: true })
-  const pick = accent(t, [12.70, 13.06, 13.18, 13.47])
+  const pick = accent(t, [12.7, 13.06, 13.18, 13.47])
   const { offered } = cast
   const at = offered.getWorldPosition(new THREE.Vector3())
   const hand = cast.guest.cast.model.joints.hands[1]
@@ -398,7 +415,7 @@ function interventionCamera(camera: THREE.PerspectiveCamera, court: Court, t: nu
   if (t < 6.55) {
     const follow = smoothstep(t, 4.21, 4.96)
     camera.position.set(2.18 - 0.13 * follow, 1.36 + 0.08 * follow, -0.26 - 0.09 * follow)
-    camera.lookAt(0.45 + 0.19 * follow, 1.18 + 0.02 * follow, -0.50 - 0.14 * follow)
+    camera.lookAt(0.45 + 0.19 * follow, 1.18 + 0.02 * follow, -0.5 - 0.14 * follow)
     return 40
   }
   if (t < 9.45) {
@@ -414,7 +431,7 @@ function interventionCamera(camera: THREE.PerspectiveCamera, court: Court, t: nu
     return 30
   }
   const linger = smoothstep(t, 17.67, 20)
-  camera.position.set(0.20 + 0.12 * linger, 1.75 + 0.02 * linger, 2.15 - 0.09 * linger)
+  camera.position.set(0.2 + 0.12 * linger, 1.75 + 0.02 * linger, 2.15 - 0.09 * linger)
   camera.lookAt(-1.13, 1.09, 0.36)
   return 31
 }

@@ -58,7 +58,11 @@ function shoeRig(actor: Actor) {
 
 type Shoe = ReturnType<typeof shoeRig>[number]
 
-function footprint(shoe: Shoe, at: T.Vector3, angle: number, height = 0) {
+function footprint(
+  shoe: Shoe,
+  at: T.Vector3,
+  { angle, height = 0 }: { angle: number; height?: number },
+) {
   const anchor = shoe.offset.clone().applyAxisAngle(up, angle).add(at)
   anchor.y = at.y + shoe.sole + height + soleClearance
   return anchor
@@ -79,7 +83,7 @@ function protectFloor(actor: Actor, shoes: readonly Shoe[], level: number) {
   actor.root.position.y += Math.max(0, level + soleClearance - bottom)
 }
 
-function accent(time: number, start: number, peak: number, end: number) {
+function accent(time: number, start: number, { peak, end }: { peak: number; end: number }) {
   return ease(time, start, peak) * (1 - ease(time, peak, end))
 }
 
@@ -90,22 +94,22 @@ export function casinoBlocking(hisoka: Actor, prince: Actor) {
   function hisokaAction(age: number) {
     const travel = ease(age, 0.23, 0.8)
     const drop = ease(age, 0.57, 1.035)
-    const leap = 0.21 * accent(age, 0.22, 0.45, 0.8)
+    const leap = 0.21 * accent(age, 0.22, { peak: 0.45, end: 0.8 })
     hisoka.root.position.copy(perch).lerp(landing, travel)
     hisoka.root.position.y = mix(perch.y, landing.y, drop) + leap
-    const load = accent(age, 0.95, 1.08, 1.58)
+    const load = accent(age, 0.95, { peak: 1.08, end: 1.58 })
     hisoka.rig.figure.position.y -= 0.05 * load
     hisoka.rig.torso.rotation.x += 0.17 * load
     if (age <= 0.25 || age >= 1.015) {
       const perchContact = age <= 0.25
       const contact = perchContact ? perch : landing
       for (const shoe of hisokaShoes)
-        holdShoe(shoe, footprint(shoe, contact, landingYaw), landingYaw)
+        holdShoe(shoe, footprint(shoe, contact, { angle: landingYaw }), landingYaw)
       protectFloor(hisoka, hisokaShoes, contact.y)
     } else {
       protectFloor(hisoka, hisokaShoes, travel < 0.63 ? perch.y : landing.y)
     }
-    const cut = accent(age, 0.73, 1.02, 1.33)
+    const cut = accent(age, 0.73, { peak: 1.02, end: 1.33 })
     hand(hisoka, 1, {
       to: [mix(-3.33, -3.09, cut), mix(2.84, 3.15, cut), mix(0.9, 1.22, cut)],
       pose: 'book',
@@ -115,7 +119,8 @@ export function casinoBlocking(hisoka: Actor, prince: Actor) {
 
   function princeAction(age: number, escaped: boolean) {
     if (!escaped) {
-      for (const shoe of princeShoes) holdShoe(shoe, footprint(shoe, stand, princeYaw), princeYaw)
+      for (const shoe of princeShoes)
+        holdShoe(shoe, footprint(shoe, stand, { angle: princeYaw }), princeYaw)
       protectFloor(prince, princeShoes, stand.y)
       return
     }
@@ -133,8 +138,8 @@ export function casinoBlocking(hisoka: Actor, prince: Actor) {
       const start = i === 0 ? 0.82 : 1.02
       const finish = i === 0 ? 1.28 : 1.57
       const swing = ease(age, start, finish)
-      const footprintStart = footprint(shoe, stand, princeYaw)
-      const footprintEnd = footprint(shoe, clear, clearYaw)
+      const footprintStart = footprint(shoe, stand, { angle: princeYaw })
+      const footprintEnd = footprint(shoe, clear, { angle: clearYaw })
       const ankle = footprintStart.lerp(footprintEnd, swing)
       ankle.y += 0.11 * Math.sin(swing * Math.PI)
       holdShoe(shoe, ankle, mix(princeYaw, clearYaw, swing))

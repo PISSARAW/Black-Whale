@@ -6,7 +6,12 @@ import { reachHumanLimb } from '../../../src/lib/tour/humanLimbReach'
 import { buildSupporting } from './cast/castModel'
 import { namedSupporting } from './cast/namedSupporting'
 import { churchWalkCamera, playChurchWalk, prepareChurchWalk } from './openingChurchWalk'
-import { cemeteryPanoramaCamera, graveCut, prepareCemeteryPanorama, warningExteriorCamera } from './openingCemeteryPanorama'
+import {
+  cemeteryPanoramaCamera,
+  graveCut,
+  prepareCemeteryPanorama,
+  warningExteriorCamera,
+} from './openingCemeteryPanorama'
 import { box } from './openingSet'
 
 const { smoothstep, lerp } = THREE.MathUtils
@@ -81,9 +86,9 @@ function playPriest(stage: RizoleScene, t: number, jaw: number) {
   } = stage
   const notice = smoothstep(t, 100.93, 101.87)
   const step = beat(t, [101.28, 101.66, 101.84, 102.25])
-  const greet = beat(t, [101.26, 102.10, 104.22, 106.07])
+  const greet = beat(t, [101.26, 102.1, 104.22, 106.07])
   const open = beat(t, [109.16, 110.19, 111.89, 113.15])
-  const caution = beat(t, [112.90, 114.08, 115.56, 116.63])
+  const caution = beat(t, [112.9, 114.08, 115.56, 116.63])
   const hush = smoothstep(t, 115.16, 116.63)
   model.root.position.copy(priestAt)
   model.root.position.x -= 0.057 * notice
@@ -104,7 +109,8 @@ function playPriest(stage: RizoleScene, t: number, jaw: number) {
       model.joints.elbows[0].rotation.x = -0.38 - 0.51 * greet - 0.58 * open - 0.67 * caution
       rig.arms[1].rotation.set(-0.48 - 0.25 * (1 - notice), -0.19, 0.33 + 0.09 * (1 - notice))
       model.joints.elbows[1].rotation.x = -0.78 - 0.39 * (1 - notice)
-      rig.head.rotation.x += 0.43 * (1 - notice) + 0.16 * notice - 0.06 * greet - 0.078 * open + 0.055 * caution
+      rig.head.rotation.x +=
+        0.43 * (1 - notice) + 0.16 * notice - 0.06 * greet - 0.078 * open + 0.055 * caution
       rig.head.rotation.y -= 0.11 * notice - 0.08 * hush
       rig.head.rotation.z += 0.082 * caution - 0.076 * open
     },
@@ -115,7 +121,10 @@ function playPriest(stage: RizoleScene, t: number, jaw: number) {
   const edge = folio
     .getWorldPosition(new THREE.Vector3())
     .add(new THREE.Vector3(-0.13 - 0.074 * rest, 0.08 - 0.032 * rest, -0.105 + 0.103 * rest))
-  reachHumanLimb(right, edge, { weight: 0.62 * (1 - rest), reference: right.root.quaternion.clone() })
+  reachHumanLimb(right, edge, {
+    weight: 0.62 * (1 - rest),
+    reference: right.root.quaternion.clone(),
+  })
   const blink =
     beat(t, [105.73, 105.8, 105.825, 105.98]) + beat(t, [111.92, 111.99, 112.01, 112.13])
   drawExpressionFace(
@@ -141,8 +150,7 @@ export function playRizoleScene(stage: RizoleScene, t: number, voice: Voice) {
   const cue = smoothstep(t, 105.5, 107.1)
   const concern =
     beat(t, [106.81, 107.38, 108.46, 109.26]) + beat(t, [110.05, 113.41, 115.62, 117.8])
-  const question =
-    beat(t, [103.53, 104.45, 105.28, 106.12])
+  const question = beat(t, [103.53, 104.45, 105.28, 106.12])
   const glance = smoothstep(t, 115.84, graveCut)
   playChurchWalk(stage.church, t, {
     turn: cue,
@@ -164,22 +172,14 @@ export function playRizoleScene(stage: RizoleScene, t: number, voice: Voice) {
 function naveTracking(camera: THREE.PerspectiveCamera, stage: RizoleScene, t: number) {
   const at = stage.church.cast.model.root.position
   const reveal = smoothstep(t, 100.58, 105.99)
-  camera.position.set(
-    -0.19 + 0.47 * reveal,
-    1.67 + 0.12 * reveal,
-    at.z + 2.40 + 0.48 * reveal,
-  )
-  camera.lookAt(
-    0.03 + 0.035 * reveal,
-    1.30 + 0.08 * reveal,
-    priestAt.z,
-  )
+  camera.position.set(-0.19 + 0.47 * reveal, 1.67 + 0.12 * reveal, at.z + 2.4 + 0.48 * reveal)
+  camera.lookAt(0.03 + 0.035 * reveal, 1.3 + 0.08 * reveal, priestAt.z)
   return lerp(29, 34, reveal)
 }
 
 function priestClose(camera: THREE.PerspectiveCamera, t: number) {
   const press = smoothstep(t, 111.55, 115.85)
-  camera.position.set(-0.46 + 0.12 * press, 1.42 + 0.19 * press, priestAt.z + 1.54 - 0.10 * press)
+  camera.position.set(-0.46 + 0.12 * press, 1.42 + 0.19 * press, priestAt.z + 1.54 - 0.1 * press)
   camera.lookAt(priestAt.x, 1.64 + 0.13 * press, priestAt.z + 0.05)
   return lerp(46, 51, press)
 }

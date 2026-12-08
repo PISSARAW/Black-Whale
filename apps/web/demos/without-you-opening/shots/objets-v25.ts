@@ -10,7 +10,7 @@ export const failedDoor = {
   duration: 72 / 24,
   build(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera) {
     const take = door(renderer, camera, true)
-    return (t: number) => take((7.73 + 1.31 * t) * doorDuration / 13)
+    return (t: number) => take(((7.73 + 1.31 * t) * doorDuration) / 13)
   },
 }
 
@@ -31,12 +31,12 @@ export const insertEarplug = {
       const time = 12.02 + t * 1.23
       poseIntro(time, stage, () => undefined)
       const ear = stage.plugs.fugetsu[0]!
-      const fitted = ease(.54, 1.2, t)
-      const press = arc(t, [.19, .45, .87, 1.30])
-      const at = fugetsu.head.localToWorld(v(-.66, .05 + .02 * press, .47))
-      const focus = fugetsu.head.localToWorld(v(-.145, -.045, .032))
+      const fitted = ease(0.54, 1.2, t)
+      const press = arc(t, [0.19, 0.45, 0.87, 1.3])
+      const at = fugetsu.head.localToWorld(v(-0.66, 0.05 + 0.02 * press, 0.47))
+      const focus = fugetsu.head.localToWorld(v(-0.145, -0.045, 0.032))
       const checks = ear.getWorldPosition(v())
-      frame(camera, { at, look: focus.lerp(checks, .16 * (1 - fitted)), fov: 34 + 7 * fitted })
+      frame(camera, { at, look: focus.lerp(checks, 0.16 * (1 - fitted)), fov: 34 + 7 * fitted })
       renderer.render(stage.banquet.scene, camera)
     }
   },

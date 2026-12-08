@@ -35,7 +35,12 @@ const params = new URLSearchParams(location.search)
 const width = Number(params.get('width') ?? 1280)
 const height = (width * 9) / 16
 const start = Number(params.get('start'))
-const offset = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 470, 520, 570, 620, 670, 720, 770, 820, 870, 920, 970].includes(start) ? start : 0
+const offset = [
+  20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400,
+  420, 470, 520, 570, 620, 670, 720, 770, 820, 870, 920, 970,
+].includes(start)
+  ? start
+  : 0
 const duration = offset >= 420 ? 50 : 20
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
 renderer.setSize(width, height)
@@ -427,7 +432,9 @@ function render(frame: number) {
   frameCamera(t)
   if (scene.fog instanceof THREE.FogExp2) {
     const landscapeFog = confrontation && t >= panoramaCut && t < engineCut ? 0.016 : 0.028
-    scene.fog.density = establishing ? lerp(0.0075, 0.028, smoothstep(t, 3.6, smokeCut)) : landscapeFog
+    scene.fog.density = establishing
+      ? lerp(0.0075, 0.028, smoothstep(t, 3.6, smokeCut))
+      : landscapeFog
   }
   late?.feed?.(renderer, t)
   renderer.render(sceneAt(t), camera)

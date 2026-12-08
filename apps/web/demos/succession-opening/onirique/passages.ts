@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { box } from '../stage'
 import { eyeJar } from '../scarletCollection'
-import { cast, dream, ease, framed, hand, light, metal, motes, ring, room } from './sets'
+import { cast, dream, ease, framed, hand, metal, motes, ring, room } from './sets'
 
 function glass() {
   const prop = new T.Group()

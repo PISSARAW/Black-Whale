@@ -19,8 +19,8 @@ export function banquetListener(id: string, centre: [number, number], heading: n
 export function concertTableSeats() {
   const into = new BanquetDetailBuilder(THREE)
   const seating = [
-    { id: 'court-guest-72', centre: [5.42, -14.24] as [number, number], heading: -.22 },
-    { id: 'court-guest-73', centre: [6.56, -14.33] as [number, number], heading: -.10 },
+    { id: 'court-guest-72', centre: [5.42, -14.24] as [number, number], heading: -0.22 },
+    { id: 'court-guest-73', centre: [6.56, -14.33] as [number, number], heading: -0.1 },
   ].map(({ id, centre, heading }) => {
     dressBanquetChair({ into, centre, angle: -Math.PI / 2 - heading, floor: 0, frontLegs: true })
     return banquetListener(id, centre, heading)

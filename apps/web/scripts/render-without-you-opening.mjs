@@ -10,7 +10,12 @@ import { createServer } from 'vite'
 const web = fileURLToPath(new URL('..', import.meta.url))
 const root = path.resolve(web, '../..')
 const options = Object.fromEntries(process.argv.slice(2).map((arg) => arg.split('=')))
-const catalog = JSON.parse(await readFile(new URL('../demos/without-you-opening/shots/catalog.json', import.meta.url), 'utf8'))
+const catalog = JSON.parse(
+  await readFile(
+    new URL('../demos/without-you-opening/shots/catalog.json', import.meta.url),
+    'utf8',
+  ),
+)
 const shot = options['--shot']
 if (shot !== undefined && !Object.hasOwn(catalog, shot)) throw Error(`Unknown shot: ${shot}`)
 if (shot && options['--segment']) throw Error('Choose --shot or --segment.')
@@ -77,21 +82,26 @@ if (options['--frames'] && !options['--output']) throw Error('Pass --output for 
 if (!work) throw Error('Pass the English soundtrack directory with --work.')
 const scratch = await mkdtemp(path.join(tmpdir(), 'without-you-opening-'))
 const target = `/demos/without-you-opening/${shot ? 'shots/' : ''}index.html`
-const shotPage = shot && (await readFile(path.join(web, target), 'utf8')).replace('__shot__.ts', `${shot}.ts`)
+const shotPage =
+  shot && (await readFile(path.join(web, target), 'utf8')).replace('__shot__.ts', `${shot}.ts`)
 const server = await createServer({
   configFile: false,
   root: web,
   cacheDir: path.join(scratch, 'vite'),
   resolve: { alias: { $lib: path.join(web, 'src/lib') } },
-  plugins: shot ? [{
-    name: 'without-you-shot-entry',
-    configureServer(vite) {
-      vite.middlewares.use(target, (_request, response) => {
-        response.setHeader('Content-Type', 'text/html; charset=utf-8')
-        response.end(shotPage)
-      })
-    },
-  }] : [],
+  plugins: shot
+    ? [
+        {
+          name: 'without-you-shot-entry',
+          configureServer(vite) {
+            vite.middlewares.use(target, (_request, response) => {
+              response.setHeader('Content-Type', 'text/html; charset=utf-8')
+              response.end(shotPage)
+            })
+          },
+        },
+      ]
+    : [],
   ...(!shot && { optimizeDeps: { entries: [target.slice(1)], holdUntilCrawlEnd: false } }),
   server: { fs: { allow: [root] }, host: '127.0.0.1', port: 0, hmr: false, watch: null },
   logLevel: 'error',
@@ -102,29 +112,58 @@ async function picture(page, destination, timing) {
   const maximum = Math.round(duration * fps)
   const partial = options['--frames']
   const [first, last] = partial ? partial.split(':').map(Number) : [0, maximum]
-  if (!Number.isInteger(first) || !Number.isInteger(last) || first < 0 || last > maximum || first >= last) {
+  if (
+    !Number.isInteger(first) ||
+    !Number.isInteger(last) ||
+    first < 0 ||
+    last > maximum ||
+    first >= last
+  ) {
     throw Error('Expected --frames to be a start:end interval within the selected scene.')
   }
   const subtitleFile = path.join(work, 'en.srt')
-  const hasSubtitles = !partial && Boolean((await readFile(subtitleFile, 'utf8').catch(() => '')).trim())
+  const hasSubtitles =
+    !partial && Boolean((await readFile(subtitleFile, 'utf8').catch(() => '')).trim())
   const sound = partial ? [] : ['-i', path.join(work, 'mix.wav')]
   const streams = partial ? ['-map', '0:v'] : ['-map', '0:v', '-map', '1:a']
   const audio = partial ? [] : ['-c:a', 'aac', '-b:a', '256k', '-metadata:s:a:0', 'language=eng']
   const encoder = spawn(
     'ffmpeg',
     [
-      '-nostdin', '-v', 'error', partial ? '-n' : '-y',
-      '-f', 'image2pipe', '-vcodec', 'mjpeg', '-framerate', String(fps), '-i', 'pipe:0',
+      '-nostdin',
+      '-v',
+      'error',
+      partial ? '-n' : '-y',
+      '-f',
+      'image2pipe',
+      '-vcodec',
+      'mjpeg',
+      '-framerate',
+      String(fps),
+      '-i',
+      'pipe:0',
       ...sound,
       ...(hasSubtitles ? ['-i', subtitleFile] : []),
       ...streams,
       ...(hasSubtitles ? ['-map', '2:s'] : []),
-      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-crf', '17',
+      '-c:v',
+      'libx264',
+      '-pix_fmt',
+      'yuv420p',
+      '-preset',
+      'veryfast',
+      '-crf',
+      '17',
       ...(shot ? ['-threads', '3'] : []),
       ...(partial ? ['-video_track_timescale', '12288'] : []),
-      ...audio, ...(shot && !partial ? ['-af', 'apad', '-t', String((last - first) / fps)] : []),
-      ...(hasSubtitles ? ['-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng', '-disposition:s:0', '0'] : []),
-      '-movflags', '+faststart', destination,
+      ...audio,
+      ...(shot && !partial ? ['-af', 'apad', '-t', String((last - first) / fps)] : []),
+      ...(hasSubtitles
+        ? ['-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng', '-disposition:s:0', '0']
+        : []),
+      '-movflags',
+      '+faststart',
+      destination,
     ],
     { stdio: ['pipe', 'ignore', 'inherit'] },
   )
@@ -138,12 +177,16 @@ async function picture(page, destination, timing) {
       )
       for (const image of images) {
         if (!encoder.stdin.write(Buffer.from(image, 'base64'))) {
-          await Promise.race([once(encoder.stdin, 'drain'), done.then(([status]) => {
-            throw Error('Frame encoder exited with status ' + status)
-          })])
+          await Promise.race([
+            once(encoder.stdin, 'drain'),
+            done.then(([status]) => {
+              throw Error('Frame encoder exited with status ' + status)
+            }),
+          ])
         }
       }
-      if ((frame - first) % (4 * fps) === 0) console.log(`Picture ${(frame - first) / fps} / ${(last - first) / fps} s`)
+      if ((frame - first) % (4 * fps) === 0)
+        console.log(`Picture ${(frame - first) / fps} / ${(last - first) / fps} s`)
     }
     encoder.stdin.end()
     const [status] = await done
@@ -194,8 +237,12 @@ try {
       await writeFile(path.join(work, `shot-${time}.jpg`), Buffer.from(image, 'base64'))
     }
   } else {
-    const name = shot ? `${shot}.mp4` : titles[segment] ?? 'Without You - Opening 20 Seconds - EN - V2.mp4'
-    const file = options['--output'] ? path.resolve(options['--output']) : path.join(root, 'output/without-you-opening', name)
+    const name = shot
+      ? `${shot}.mp4`
+      : (titles[segment] ?? 'Without You - Opening 20 Seconds - EN - V2.mp4')
+    const file = options['--output']
+      ? path.resolve(options['--output'])
+      : path.join(root, 'output/without-you-opening', name)
     await mkdir(path.dirname(file), { recursive: true })
     const pending = shot ? `${file}.${process.pid}.mp4` : file
     try {

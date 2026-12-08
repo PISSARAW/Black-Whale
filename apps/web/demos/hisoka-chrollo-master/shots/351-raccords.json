@@ -1,22 +1,202 @@
 [
-  {"id":"351.01","in":775,"out":805,"extra":17,"zoom":1.29,"from":[0.50,0.57],"to":[0.50,0.60],"note":"Mains de l’arbitre après le signal et avant l’ouverture du livre."},
-  {"id":"351-C01","in":864,"out":891,"extra":12,"zoom":1.53,"from":[0.51,0.63],"to":[0.52,0.69],"note":"Appuis à trois sur les mêmes dalles, sans départ supplémentaire."},
-  {"id":"351.02","in":950,"out":977,"extra":13,"zoom":1.32,"from":[0.52,0.49],"to":[0.56,0.5],"note":"Chrollo approche l’antenne dans l’angle déjà ouvert par l’épaule de l’arbitre."},
-  {"id":"351-C02","in":990,"out":1009,"extra":11,"zoom":1.35,"from":[0.43,0.47],"to":[0.43,0.49],"note":"L’antenne reste sur la nuque, dans le sens du regard suivant."},
-  {"id":"351.03","in":1304,"out":1322,"extra":12,"zoom":1.55,"from":[0.5,0.64],"to":[0.5,0.66],"note":"Le téléphone est isolé au moment de la commande, avec sa main et son inclinaison d’origine."},
-  {"id":"351-C03","in":1323,"out":1341,"extra":8,"zoom":1.33,"from":[0.46,0.52],"to":[0.47,0.54],"note":"Hisoka suit le geste de la main. Son regard ramène au triangle de l’arbitre et de Chrollo."},
-  {"id":"351.04","in":1388,"out":1424,"extra":0,"zoom":1.31,"from":[0.47,0.61],"to":[0.46,0.64],"note":"Le premier élan part dans le sens du plan large et reste calé sur l’annonceur."},
-  {"id":"351-C04","in":1508,"out":1526,"extra":10,"zoom":1.37,"from":[0.47,0.54],"to":[0.49,0.56],"note":"Hisoka garde la seconde antenne dans son regard avant la feinte."},
-  {"id":"351.05","in":1526,"out":1553,"extra":6,"zoom":1.22,"from":[0.49,0.61],"to":[0.49,0.64],"note":"La feinte reste dans le même axe et ne devient pas un échange à part."},
-  {"id":"351-C05","in":1553,"out":1579,"extra":7,"zoom":1.34,"from":[0.45,0.62],"to":[0.47,0.61],"note":"Reprise de l’appui d’Hisoka sur la sortie du geste déjà filmé."},
-  {"id":"351-C06","in":1615,"out":1651,"extra":12,"zoom":1.28,"from":[0.52,0.59],"to":[0.52,0.63],"note":"Le recentrage du triangle reprend l’écart réel des trois personnages."},
-  {"id":"351.06","in":1850,"out":1871,"extra":9,"zoom":1.36,"from":[0.42,0.57],"to":[0.45,0.56],"note":"Le recul et Bungee Gum continuent sur la trajectoire originale du plan haut."},
-  {"id":"351-C07","in":1928,"out":1946,"extra":11,"zoom":1.35,"from":[0.49,0.44],"to":[0.50,0.45],"note":"Regard de Chrollo après la traction, à la place d’un nouvel échange."},
-  {"id":"351.07","in":1971,"out":2005,"extra":12,"zoom":1.33,"from":[0.51,0.59],"to":[0.51,0.62],"note":"Le recadrage révèle le placement qui fait de l’arbitre un écran."},
-  {"id":"351-C08","in":2104,"out":2137,"extra":0,"zoom":1.22,"from":[0.49,0.60],"to":[0.51,0.63],"note":"Bras de l’arbitre et garde d’Hisoka, carte encore au même temps du geste."},
-  {"id":"351.08","in":2150,"out":2187,"extra":0,"zoom":1.34,"from":[0.49,0.63],"to":[0.53,0.66],"note":"La carte reste dans le cadrage pendant la dernière réplique. Le plan large qui suit garde l’élan et le contact."},
-  {"id":"351-C09","in":2243,"out":2254,"extra":0,"zoom":1.08,"from":[0.51,0.54],"to":[0.53,0.54],"note":"L’explosion a lieu une seule fois, au même point que dans la scène source."},
-  {"id":"351.09","in":2293,"out":2340,"extra":17,"zoom":1.25,"from":[0.52,0.54],"to":[0.52,0.55],"note":"Retombée de l’arbitre et poussière dans le surplomb d’origine."},
-  {"id":"351-C10","in":2405,"out":2435,"extra":0,"zoom":1.20,"from":[0.49,0.62],"to":[0.49,0.62],"note":"Les deux paumes restent visibles sous l’explication de Sun and Moon."},
-  {"id":"351.10","in":3201,"out":3245,"extra":0,"zoom":1.43,"from":[0.48,0.57],"to":[0.50,0.62],"note":"Le signet reste dans le livre, dans le plan qui accompagne déjà Double Face."}
+  {
+    "id": "351.01",
+    "in": 775,
+    "out": 805,
+    "extra": 17,
+    "zoom": 1.29,
+    "from": [0.5, 0.57],
+    "to": [0.5, 0.6],
+    "note": "Mains de l’arbitre après le signal et avant l’ouverture du livre."
+  },
+  {
+    "id": "351-C01",
+    "in": 864,
+    "out": 891,
+    "extra": 12,
+    "zoom": 1.53,
+    "from": [0.51, 0.63],
+    "to": [0.52, 0.69],
+    "note": "Appuis à trois sur les mêmes dalles, sans départ supplémentaire."
+  },
+  {
+    "id": "351.02",
+    "in": 950,
+    "out": 977,
+    "extra": 13,
+    "zoom": 1.32,
+    "from": [0.52, 0.49],
+    "to": [0.56, 0.5],
+    "note": "Chrollo approche l’antenne dans l’angle déjà ouvert par l’épaule de l’arbitre."
+  },
+  {
+    "id": "351-C02",
+    "in": 990,
+    "out": 1009,
+    "extra": 11,
+    "zoom": 1.35,
+    "from": [0.43, 0.47],
+    "to": [0.43, 0.49],
+    "note": "L’antenne reste sur la nuque, dans le sens du regard suivant."
+  },
+  {
+    "id": "351.03",
+    "in": 1304,
+    "out": 1322,
+    "extra": 12,
+    "zoom": 1.55,
+    "from": [0.5, 0.64],
+    "to": [0.5, 0.66],
+    "note": "Le téléphone est isolé au moment de la commande, avec sa main et son inclinaison d’origine."
+  },
+  {
+    "id": "351-C03",
+    "in": 1323,
+    "out": 1341,
+    "extra": 8,
+    "zoom": 1.33,
+    "from": [0.46, 0.52],
+    "to": [0.47, 0.54],
+    "note": "Hisoka suit le geste de la main. Son regard ramène au triangle de l’arbitre et de Chrollo."
+  },
+  {
+    "id": "351.04",
+    "in": 1388,
+    "out": 1424,
+    "extra": 0,
+    "zoom": 1.31,
+    "from": [0.47, 0.61],
+    "to": [0.46, 0.64],
+    "note": "Le premier élan part dans le sens du plan large et reste calé sur l’annonceur."
+  },
+  {
+    "id": "351-C04",
+    "in": 1508,
+    "out": 1526,
+    "extra": 10,
+    "zoom": 1.37,
+    "from": [0.47, 0.54],
+    "to": [0.49, 0.56],
+    "note": "Hisoka garde la seconde antenne dans son regard avant la feinte."
+  },
+  {
+    "id": "351.05",
+    "in": 1526,
+    "out": 1553,
+    "extra": 6,
+    "zoom": 1.22,
+    "from": [0.49, 0.61],
+    "to": [0.49, 0.64],
+    "note": "La feinte reste dans le même axe et ne devient pas un échange à part."
+  },
+  {
+    "id": "351-C05",
+    "in": 1553,
+    "out": 1579,
+    "extra": 7,
+    "zoom": 1.34,
+    "from": [0.45, 0.62],
+    "to": [0.47, 0.61],
+    "note": "Reprise de l’appui d’Hisoka sur la sortie du geste déjà filmé."
+  },
+  {
+    "id": "351-C06",
+    "in": 1615,
+    "out": 1651,
+    "extra": 12,
+    "zoom": 1.28,
+    "from": [0.52, 0.59],
+    "to": [0.52, 0.63],
+    "note": "Le recentrage du triangle reprend l’écart réel des trois personnages."
+  },
+  {
+    "id": "351.06",
+    "in": 1850,
+    "out": 1871,
+    "extra": 9,
+    "zoom": 1.36,
+    "from": [0.42, 0.57],
+    "to": [0.45, 0.56],
+    "note": "Le recul et Bungee Gum continuent sur la trajectoire originale du plan haut."
+  },
+  {
+    "id": "351-C07",
+    "in": 1928,
+    "out": 1946,
+    "extra": 11,
+    "zoom": 1.35,
+    "from": [0.49, 0.44],
+    "to": [0.5, 0.45],
+    "note": "Regard de Chrollo après la traction, à la place d’un nouvel échange."
+  },
+  {
+    "id": "351.07",
+    "in": 1971,
+    "out": 2005,
+    "extra": 12,
+    "zoom": 1.33,
+    "from": [0.51, 0.59],
+    "to": [0.51, 0.62],
+    "note": "Le recadrage révèle le placement qui fait de l’arbitre un écran."
+  },
+  {
+    "id": "351-C08",
+    "in": 2104,
+    "out": 2137,
+    "extra": 0,
+    "zoom": 1.22,
+    "from": [0.49, 0.6],
+    "to": [0.51, 0.63],
+    "note": "Bras de l’arbitre et garde d’Hisoka, carte encore au même temps du geste."
+  },
+  {
+    "id": "351.08",
+    "in": 2150,
+    "out": 2187,
+    "extra": 0,
+    "zoom": 1.34,
+    "from": [0.49, 0.63],
+    "to": [0.53, 0.66],
+    "note": "La carte reste dans le cadrage pendant la dernière réplique. Le plan large qui suit garde l’élan et le contact."
+  },
+  {
+    "id": "351-C09",
+    "in": 2243,
+    "out": 2254,
+    "extra": 0,
+    "zoom": 1.08,
+    "from": [0.51, 0.54],
+    "to": [0.53, 0.54],
+    "note": "L’explosion a lieu une seule fois, au même point que dans la scène source."
+  },
+  {
+    "id": "351.09",
+    "in": 2293,
+    "out": 2340,
+    "extra": 17,
+    "zoom": 1.25,
+    "from": [0.52, 0.54],
+    "to": [0.52, 0.55],
+    "note": "Retombée de l’arbitre et poussière dans le surplomb d’origine."
+  },
+  {
+    "id": "351-C10",
+    "in": 2405,
+    "out": 2435,
+    "extra": 0,
+    "zoom": 1.2,
+    "from": [0.49, 0.62],
+    "to": [0.49, 0.62],
+    "note": "Les deux paumes restent visibles sous l’explication de Sun and Moon."
+  },
+  {
+    "id": "351.10",
+    "in": 3201,
+    "out": 3245,
+    "extra": 0,
+    "zoom": 1.43,
+    "from": [0.48, 0.57],
+    "to": [0.5, 0.62],
+    "note": "Le signet reste dans le livre, dans le plan qui accompagne déjà Double Face."
+  }
 ]

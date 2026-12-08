@@ -87,17 +87,21 @@ function kneelOnMattress(who: Performer) {
   const { knees, feet } = humanJointSlots(who.rig)
   const facing = who.root.rotation.y
   const back = v(-Math.sin(facing), 0, -Math.cos(facing))
-  const footPose = new THREE.Quaternion().setFromEuler(new THREE.Euler(.035, facing + Math.PI, 0, 'YXZ'))
+  const footPose = new THREE.Quaternion().setFromEuler(
+    new THREE.Euler(0.035, facing + Math.PI, 0, 'YXZ'),
+  )
   for (const [index, hip] of who.rig.legs.entries()) {
     const knee = knees[index]!
     const foot = feet[index]!
-    const front = hip.getWorldPosition(v()).addScaledVector(back, -.31 - .021 * index)
-    front.y = .906 + .012 * index
+    const front = hip.getWorldPosition(v()).addScaledVector(back, -0.31 - 0.021 * index)
+    front.y = 0.906 + 0.012 * index
     aimDown(hip, knee, { to: front, weight: 1 })
-    const ankle = knee.getWorldPosition(v()).addScaledVector(back, .38)
-    ankle.y = .906 - .007 * index
+    const ankle = knee.getWorldPosition(v()).addScaledVector(back, 0.38)
+    ankle.y = 0.906 - 0.007 * index
     aimDown(knee, foot, { to: ankle, weight: 1 })
-    foot.quaternion.copy(foot.parent!.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(footPose))
+    foot.quaternion.copy(
+      foot.parent!.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(footPose),
+    )
   }
 }
 
@@ -126,7 +130,7 @@ function bedroomFrame(
 ) {
   const { fugetsu, photo } = cast
   if (t < 7) {
-    camera.position.set(-7.33, 2.40, 6.49)
+    camera.position.set(-7.33, 2.4, 6.49)
     camera.lookAt(-4.49, 1.21, 8.5)
     camera.fov = 55
   } else if (t < 11.5) {
@@ -148,34 +152,42 @@ function bedroomFrame(
   camera.updateProjectionMatrix()
 }
 
-function revisedPhoto(t: number, camera: THREE.PerspectiveCamera, cast: { fugetsu: Performer; photo: THREE.Group }) {
+function revisedPhoto(
+  t: number,
+  camera: THREE.PerspectiveCamera,
+  cast: { fugetsu: Performer; photo: THREE.Group },
+) {
   const { fugetsu, photo } = cast
   const listens = arc(t, [7.9, 8.48, 9.28, 10.02])
   const letsGo = ease(9.01, 12.51, t)
-  fugetsu.head.rotation.x -= .28 * listens
-  fugetsu.head.rotation.y += .43 * listens - .17 * letsGo
-  fugetsu.rig.figure.rotation.x += .115 * letsGo
-  photo.position.y -= .105 * letsGo
-  photo.rotation.x -= .42 * letsGo
-  holdPhoto(fugetsu, photo, .21 + .37 * listens)
+  fugetsu.head.rotation.x -= 0.28 * listens
+  fugetsu.head.rotation.y += 0.43 * listens - 0.17 * letsGo
+  fugetsu.rig.figure.rotation.x += 0.115 * letsGo
+  photo.position.y -= 0.105 * letsGo
+  photo.rotation.x -= 0.42 * letsGo
+  holdPhoto(fugetsu, photo, 0.21 + 0.37 * listens)
   const focus = fugetsu.head.getWorldPosition(v())
   if (t < 2.6) {
     const moves = ease(0, 2.9, t)
-    camera.position.set(-7.33 + .13 * moves, 2.40 - .12 * moves, 6.49 + .18 * moves)
-    camera.lookAt(-4.54 - .21 * moves, 1.21 + .12 * moves, 8.5)
+    camera.position.set(-7.33 + 0.13 * moves, 2.4 - 0.12 * moves, 6.49 + 0.18 * moves)
+    camera.lookAt(-4.54 - 0.21 * moves, 1.21 + 0.12 * moves, 8.5)
     camera.fov = 55 - 6 * moves
   } else if (t < 5.12) {
     bedroomFrame(t + 5.1, camera, cast)
   } else {
     const moves = ease(5.1, 12.9, t)
-    camera.position.set(-4.93 + .28 * moves, 1.87 - .16 * moves, 7.64 + .07 * moves)
-    camera.lookAt(focus.lerp(photo.position, .10 + .28 * letsGo))
+    camera.position.set(-4.93 + 0.28 * moves, 1.87 - 0.16 * moves, 7.64 + 0.07 * moves)
+    camera.lookAt(focus.lerp(photo.position, 0.1 + 0.28 * letsGo))
     camera.fov = 38 + 10 * letsGo
   }
   camera.updateProjectionMatrix()
 }
 
-export function quarters(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, openingRevision = false) {
+export function quarters(
+  renderer: THREE.WebGLRenderer,
+  camera: THREE.PerspectiveCamera,
+  openingRevision = false,
+) {
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(0x171b20)
   const room = bedroom()
@@ -235,7 +247,7 @@ export function quarters(renderer: THREE.WebGLRenderer, camera: THREE.Perspectiv
       guard.update(t + 0.57 * i)
       guard.rig.figure.rotation.z += 0.012 * Math.sin(t * 0.89 + i * 1.7)
     }
-    actorWithPhoto(openingRevision ? 5.1 + .84 * t : t, fugetsu, photo)
+    actorWithPhoto(openingRevision ? 5.1 + 0.84 * t : t, fugetsu, photo)
     if (openingRevision) revisedPhoto(t, camera, { fugetsu, photo })
     else bedroomFrame(t, camera, { fugetsu, photo })
     if (!night) {

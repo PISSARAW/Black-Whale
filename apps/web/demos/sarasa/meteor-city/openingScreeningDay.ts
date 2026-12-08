@@ -23,7 +23,12 @@ import {
   takeHandoff,
 } from './openingRecordingRoom'
 import { box, tape } from './openingSet'
-import { cookieTray, dressScreeningRizole, playScreeningCrowd, prepareScreeningCrowd } from './openingScreeningWelcome'
+import {
+  cookieTray,
+  dressScreeningRizole,
+  playScreeningCrowd,
+  prepareScreeningCrowd,
+} from './openingScreeningWelcome'
 import { churchCut, courtyardCamera, friendsArrival } from './openingScreeningCamera'
 
 const { smoothstep } = THREE.MathUtils
@@ -139,7 +144,10 @@ export function prepareCourtyard() {
   )
   const feitan = addInvitationActor(
     scene,
-    buildFounder(foundersMachi.find((it) => it.id === 'feitan-portor')!, 'child'),
+    buildFounder(
+      foundersMachi.find((it) => it.id === 'feitan-portor')!,
+      'child',
+    ),
   )
   const salassa = addInvitationActor(
     scene,
@@ -160,9 +168,10 @@ export function prepareCourtyard() {
     },
   ].map(({ id, route }) => {
     const design = ensembleSupporting.find((it) => it.id === id)!
-    const visitor = id === 'young-auditorium-spectator'
-      ? { ...design, profile: { ...design.profile, signatures: [] } }
-      : design
+    const visitor =
+      id === 'young-auditorium-spectator'
+        ? { ...design, profile: { ...design.profile, signatures: [] } }
+        : design
     return { actor: addInvitationActor(scene, buildSupporting(visitor)), route }
   })
   const tray = cookieTray(true)
@@ -174,7 +183,21 @@ export function prepareCourtyard() {
   const received = cookie.clone()
   visitors[1].actor.cast.model.joints.hands[1].add(received)
   const crowd = prepareScreeningCrowd(scene)
-  return { scene, kuroro, lisores, uvo, phinks, feitan, salassa, visitors, tray, hostTray, cookie, received, crowd }
+  return {
+    scene,
+    kuroro,
+    lisores,
+    uvo,
+    phinks,
+    feitan,
+    salassa,
+    visitors,
+    tray,
+    hostTray,
+    cookie,
+    received,
+    crowd,
+  }
 }
 type Courtyard = ReturnType<typeof prepareCourtyard>
 
@@ -201,12 +224,16 @@ export function reach(
   humanHandRig(end)?.pose('book', weight)
 }
 
-export function stillFeet(cast: CastModel, yaw: number, surface?: number | ((x: number, z: number) => number)) {
+export function stillFeet(
+  cast: CastModel,
+  yaw: number,
+  surface?: number | ((x: number, z: number) => number),
+) {
   cast.model.joints.feet.forEach((_, side) => {
     const point = new THREE.Vector3(side ? 0.088 : -0.088, 0, side ? 0.061 : -0.012)
       .applyAxisAngle(THREE.Object3D.DEFAULT_UP, yaw)
       .add(cast.model.root.position)
-    const level = typeof surface === 'function' ? surface(point.x, point.z) : surface ?? 0
+    const level = typeof surface === 'function' ? surface(point.x, point.z) : (surface ?? 0)
     point.y = level + 0.049
     placeKuroroFoot(cast, { point, yaw, pitch: 0 }, side)
   })
@@ -358,7 +385,8 @@ function challenge(stage: Courtyard, t: number, voice: Voice) {
   cast.rig.torso.rotation.y -= 0.21 * lean
   cast.rig.head.rotation.y -= 0.19 * lean + 0.12 * threat
   cast.rig.head.rotation.x += 0.14 * lean - 0.12 * threat
-  const shoulder = kuroro.cast.rig.arms[1].getWorldPosition(new THREE.Vector3())
+  const shoulder = kuroro.cast.rig.arms[1]
+    .getWorldPosition(new THREE.Vector3())
     .add(new THREE.Vector3(0.067, 0.082, 0.085))
   reach(cast, { side: 0, weight: contact, point: shoulder })
   const hand = cast.model.joints.hands[0]
@@ -367,7 +395,10 @@ function challenge(stage: Courtyard, t: number, voice: Voice) {
   const fingerAxis = new THREE.Vector3(0, -1, 0).applyQuaternion(handWorld)
   const overShoulder = new THREE.Vector3(-0.19, -0.94, 0.29).normalize()
   const swing = new THREE.Quaternion().setFromUnitVectors(fingerAxis, overShoulder)
-  const handLocal = hand.parent!.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(swing.multiply(handWorld))
+  const handLocal = hand
+    .parent!.getWorldQuaternion(new THREE.Quaternion())
+    .invert()
+    .multiply(swing.multiply(handWorld))
   hand.quaternion.slerp(handLocal, contact)
   cast.rig.arms[1].rotation.x -= 0.31 * threat
   cast.model.joints.elbows[1].rotation.x -= 0.76 * threat

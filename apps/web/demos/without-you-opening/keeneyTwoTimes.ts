@@ -18,7 +18,10 @@ function duplicateWatch(watch: Memory['watch']) {
   const root = watch.root.clone(true)
   const hinge = root.children[1]!
   const lid = hinge.children[0]!
-  const photo = lid.children[1] as THREE.Mesh<THREE.CircleGeometry, THREE.MeshBasicMaterial | THREE.ShaderMaterial>
+  const photo = lid.children[1] as THREE.Mesh<
+    THREE.CircleGeometry,
+    THREE.MeshBasicMaterial | THREE.ShaderMaterial
+  >
   return { root, hinge, lid, photo }
 }
 
@@ -44,7 +47,8 @@ function podLeaves(t: number, { bay, start, beam, brass }: Dock) {
   const drops = ease(ocean - 0.09, ocean + 1.54, t)
   bay.hero.root.position.copy(start)
   bay.hero.root.position.x += 19.5 * moving
-  bay.hero.root.position.y += 0.157 * arc(t, [launch, launch + 0.95, ocean, ocean + 0.32]) - 3.31 * drops
+  bay.hero.root.position.y +=
+    0.157 * arc(t, [launch, launch + 0.95, ocean, ocean + 0.32]) - 3.31 * drops
   bay.hero.root.rotation.z = -0.24 * drops
   bay.hero.root.visible = t < ocean + 1.65
   beam.intensity = 17 + 14 * arc(t, [launch - 0.1, launch + 0.68, ocean - 0.42, ocean + 1.24])
@@ -53,14 +57,15 @@ function podLeaves(t: number, { bay, start, beam, brass }: Dock) {
 
 function catchWatch(who: Performer, watch: Watch, t: number) {
   const right = ease(2.76, 4.8, t)
-  const thumb = arc(t, [latch - 0.74, latch - 0.13, latch + 1.45, latch + 2.13])
-    + arc(t, [13.53, 14.17, click + 0.12, 15.56])
+  const thumb =
+    arc(t, [latch - 0.74, latch - 0.13, latch + 1.45, latch + 2.13]) +
+    arc(t, [13.53, 14.17, click + 0.12, 15.56])
   const orientation = watch.root.quaternion
   touch(who, 1, {
     point: watch.root.localToWorld(v(0.066, -0.16, 0.022)),
     amount: 0.993 * right,
-    fingers: v(-0.30, 0.88, 0.21).applyQuaternion(orientation),
-    palm: v(0.30, -0.06, 0.93).applyQuaternion(orientation),
+    fingers: v(-0.3, 0.88, 0.21).applyQuaternion(orientation),
+    palm: v(0.3, -0.06, 0.93).applyQuaternion(orientation),
     pole: who.root.localToWorld(v(0.37, 0.79, 0.27)),
     pose: 'book',
   })
@@ -93,13 +98,22 @@ function dockAct(t: number, { keeney, watch }: Dock) {
     details: {
       brow: 0.23 + 0.13 * swallow - 0.098 * still,
       gazeY: 0.008 - 0.021 * lowers + 0.018 * still,
-      mouthPress: 0.12 + 0.20 * lowers + 0.12 * swallow - 0.135 * still,
+      mouthPress: 0.12 + 0.2 * lowers + 0.12 * swallow - 0.135 * still,
       frown: 0.11 + 0.13 * still,
     },
   })
   const lifts = ease(3.41, latch + 0.06, t)
-  watch.root.position.copy(keeney.root.localToWorld(v(0.072 - 0.068 * lifts, 0.72 + 0.452 * lifts - 0.13 * still, 0.17 + 0.222 * lifts)))
-  watch.root.rotation.set(-0.43 - 0.27 * lowers + 0.28 * opening - 0.18 * closes, 1.21 + 0.09 * opening, 0.14 - 0.09 * opening, 'YXZ')
+  watch.root.position.copy(
+    keeney.root.localToWorld(
+      v(0.072 - 0.068 * lifts, 0.72 + 0.452 * lifts - 0.13 * still, 0.17 + 0.222 * lifts),
+    ),
+  )
+  watch.root.rotation.set(
+    -0.43 - 0.27 * lowers + 0.28 * opening - 0.18 * closes,
+    1.21 + 0.09 * opening,
+    0.14 - 0.09 * opening,
+    'YXZ',
+  )
   watch.hinge.rotation.y = -2.86 * opening * (1 - closes)
   watch.root.visible = t >= 3.31
   catchWatch(keeney, watch, t)
@@ -119,18 +133,31 @@ function dockLens(t: number, camera: THREE.PerspectiveCamera, { watch, keeney }:
   camera.up.set(0, 1, 0)
   const heading = blend(2.68, 0.65, circles)
   const radius = blend(2.78 - 0.14 * deck, 0.89, circles)
-  camera.position.copy(keeney.root.position).add(v(
-    Math.cos(heading) * radius,
-    blend(1.40, eye.y - 0.085, circles),
-    Math.sin(heading) * radius,
-  ))
+  camera.position
+    .copy(keeney.root.position)
+    .add(
+      v(Math.cos(heading) * radius, blend(1.4, eye.y - 0.085, circles), Math.sin(heading) * radius),
+    )
   camera.position.lerp(watchFace.clone().add(v(0.37, 0.29, 0.22)), dips)
   camera.position.lerp(glass.clone().addScaledVector(normal, 0.039), into)
-  camera.position.lerp(eye.clone().add(v(0.87 - 0.25 * out, -0.04 + 0.041 * out, 0.36 - 0.16 * out)), out)
-  const podLine = v(3.87 + 4.1 * deck, 1.41 - 0.25 * deck, -1.87).sub(camera.position).normalize()
-  const eyeLine = eye.clone().add(v(-0.085, -0.11, 0)).sub(camera.position)
-  const target = camera.position.clone().add(podLine.lerp(eyeLine.clone().normalize(), follows)
-    .multiplyScalar(blend(6.7, eyeLine.length(), follows)))
+  camera.position.lerp(
+    eye.clone().add(v(0.87 - 0.25 * out, -0.04 + 0.041 * out, 0.36 - 0.16 * out)),
+    out,
+  )
+  const podLine = v(3.87 + 4.1 * deck, 1.41 - 0.25 * deck, -1.87)
+    .sub(camera.position)
+    .normalize()
+  const eyeLine = eye
+    .clone()
+    .add(v(-0.085, -0.11, 0))
+    .sub(camera.position)
+  const target = camera.position
+    .clone()
+    .add(
+      podLine
+        .lerp(eyeLine.clone().normalize(), follows)
+        .multiplyScalar(blend(6.7, eyeLine.length(), follows)),
+    )
     .lerp(watchFace, dips)
     .lerp(glass, into)
     .lerp(eye.clone().add(v(-0.035, -0.072, -0.015)), out)
@@ -143,25 +170,34 @@ function memoryLens(t: number, camera: THREE.PerspectiveCamera, { watch, keeney,
   const seeHim = ease(5.84, 9.14, t)
   const shares = ease(8.92, 11.26, t)
   const circles = ease(10.23, 12.55, t)
-  const seeHer = ease(11.30, 13.63, t)
+  const seeHer = ease(11.3, 13.63, t)
   const face = keeney.head.localToWorld(v(0, -0.066, 0.08))
   const listener = who.head.localToWorld(v(0, -0.065, 0.06))
   const held = watch.root.position.clone()
-  const memoryClose = face.clone().add(v(-.11, -.11, .015))
+  const memoryClose = face.clone().add(v(-0.11, -0.11, 0.015))
   camera.up.set(0, 1, 0)
-  camera.position.copy(memoryClose.clone().add(v(-.49, .034, .49)))
+  camera.position
+    .copy(memoryClose.clone().add(v(-0.49, 0.034, 0.49)))
     .lerp(v(-4.76, 1.46, 1.07), seeHim)
     .lerp(v(-4.48, 1.55, 1.66), shares)
     .lerp(v(-4.02, 1.47, 1.39), circles)
     .lerp(v(-4.14, 1.46, 0.74), seeHer)
-  camera.lookAt(memoryClose.lerp(face, .86 * seeHim).lerp(held, .10 * shares).lerp(listener, .39 * shares + .59 * seeHer))
+  camera.lookAt(
+    memoryClose
+      .lerp(face, 0.86 * seeHim)
+      .lerp(held, 0.1 * shares)
+      .lerp(listener, 0.39 * shares + 0.59 * seeHer),
+  )
   camera.fov = 42 - 5 * seeHim + 9 * shares - 11 * seeHer
   camera.updateProjectionMatrix()
 }
 
 function glassProjection(renderer: THREE.WebGLRenderer, watch: Watch) {
   const size = renderer.getDrawingBufferSize(new THREE.Vector2())
-  const image = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: 2 })
+  const image = new THREE.WebGLRenderTarget(size.x, size.y, {
+    type: THREE.HalfFloatType,
+    samples: 2,
+  })
   const original = (watch.photo.material as THREE.MeshBasicMaterial).map
   const shader = new THREE.ShaderMaterial({
     uniforms: {
@@ -206,7 +242,10 @@ function glassProjection(renderer: THREE.WebGLRenderer, watch: Watch) {
 
 function deckGrade(renderer: THREE.WebGLRenderer) {
   const size = renderer.getDrawingBufferSize(new THREE.Vector2())
-  const dockImage = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: 2 })
+  const dockImage = new THREE.WebGLRenderTarget(size.x, size.y, {
+    type: THREE.HalfFloatType,
+    samples: 2,
+  })
   const scene = new THREE.Scene()
   const camera = new THREE.Camera()
   const material = new THREE.ShaderMaterial({
@@ -273,23 +312,29 @@ export function keeneyTwoTimes(renderer: THREE.WebGLRenderer, source: THREE.Pers
   }
 }
 
-export function watchDecision(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, closing: boolean) {
+export function watchDecision(
+  renderer: THREE.WebGLRenderer,
+  camera: THREE.PerspectiveCamera,
+  closing: boolean,
+) {
   const memory = keeneyMemoryStage(renderer)
   const dock = dockStage(duplicateWatch(memory.watch))
   return (t: number) => {
-    const time = closing ? 13.76 + 1.31 * t : 5.45 + .40 * t
+    const time = closing ? 13.76 + 1.31 * t : 5.45 + 0.4 * t
     dockAct(time, dock)
     podLeaves(time, dock)
     dock.bay.hero.root.visible = false
-    const after = closing ? ease(.57, 1.02, t) : 0
-    dock.watch.root.position.y -= .21 * after
+    const after = closing ? ease(0.57, 1.02, t) : 0
+    dock.watch.root.position.y -= 0.21 * after
     catchWatch(dock.keeney, dock.watch, time)
-    const dial = dock.watch.root.localToWorld(v(.009, .008, .015))
-    const eyes = dock.keeney.head.localToWorld(v(0, -.048, .095))
-    const lens = dock.watch.root.localToWorld(v(.18, .24, .69)).lerp(eyes.clone().add(v(.64, .02, .38)), after)
+    const dial = dock.watch.root.localToWorld(v(0.009, 0.008, 0.015))
+    const eyes = dock.keeney.head.localToWorld(v(0, -0.048, 0.095))
+    const lens = dock.watch.root
+      .localToWorld(v(0.18, 0.24, 0.69))
+      .lerp(eyes.clone().add(v(0.64, 0.02, 0.38)), after)
     camera.up.set(0, 1, 0)
     camera.position.copy(lens)
-    camera.lookAt(dial.lerp(eyes, .88 * after))
+    camera.lookAt(dial.lerp(eyes, 0.88 * after))
     camera.fov = 34 + 3 * after
     camera.updateProjectionMatrix()
     renderer.render(dock.bay.scene, camera)

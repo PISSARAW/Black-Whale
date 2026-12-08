@@ -1,8 +1,28 @@
 {
-  "le-sourire-a-deux-destinataires": {"offset":10.75,"duration":8.5,"v7":30.75,"speech":"20-40"},
-  "elle-lit-dune-main-parle-de-lautre": {"offset":4.75,"duration":15.25,"v7":169.75,"speech":"180-200"},
-  "la-cuisine-entend-la-decision": {"offset":6.875,"duration":12.75,"v7":191.875},
-  "le-lit-ne-rend-pas-de-visage": {"offset":2.625,"duration":16.75,"v7":251.125,"speech":"280-300"},
-  "le-pont-manquant": {"offset":5.5,"duration":14.25,"v7":274,"speech":"300-320"},
-  "le-coeur-tient-la-mesure": {"offset":4.5,"duration":15.25,"v7":363.458333333,"speech":"440-460"}
+  "le-sourire-a-deux-destinataires": {
+    "offset": 10.75,
+    "duration": 8.5,
+    "v7": 30.75,
+    "speech": "20-40"
+  },
+  "elle-lit-dune-main-parle-de-lautre": {
+    "offset": 4.75,
+    "duration": 15.25,
+    "v7": 169.75,
+    "speech": "180-200"
+  },
+  "la-cuisine-entend-la-decision": { "offset": 6.875, "duration": 12.75, "v7": 191.875 },
+  "le-lit-ne-rend-pas-de-visage": {
+    "offset": 2.625,
+    "duration": 16.75,
+    "v7": 251.125,
+    "speech": "280-300"
+  },
+  "le-pont-manquant": { "offset": 5.5, "duration": 14.25, "v7": 274, "speech": "300-320" },
+  "le-coeur-tient-la-mesure": {
+    "offset": 4.5,
+    "duration": 15.25,
+    "v7": 363.458333333,
+    "speech": "440-460"
+  }
 }

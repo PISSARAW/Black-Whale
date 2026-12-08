@@ -44,16 +44,16 @@ function complaint(t: number, cast: PassageCast, mouthAt: MouthAt) {
     smile: 0.57 * (1 - ease(0.07, 1.95, t)),
     look: 0.32 + 0.23 * emphasis - 0.33 * distaste,
     mouth: mouthAt('kacho'),
-    details: { brow: .17 + .33 * emphasis + .24 * distaste, mouthPress: .20 * distaste },
+    details: { brow: 0.17 + 0.33 * emphasis + 0.24 * distaste, mouthPress: 0.2 * distaste },
   })
   const letsGo = arc(t, [8.44, 8.87, 9.79, 10.36])
   if (letsGo > 0) {
     touch(kacho, 0, {
-      point: kacho.root.localToWorld(v(-.178, .78, .063)),
-      amount: .92 * letsGo,
-      fingers: v(.18, -.95, .03).applyQuaternion(kacho.root.quaternion),
-      palm: v(.70, -.13, .46).applyQuaternion(kacho.root.quaternion),
-      pole: kacho.root.localToWorld(v(-.39, .87, .12)),
+      point: kacho.root.localToWorld(v(-0.178, 0.78, 0.063)),
+      amount: 0.92 * letsGo,
+      fingers: v(0.18, -0.95, 0.03).applyQuaternion(kacho.root.quaternion),
+      palm: v(0.7, -0.13, 0.46).applyQuaternion(kacho.root.quaternion),
+      pole: kacho.root.localToWorld(v(-0.39, 0.87, 0.12)),
       pose: 'book',
     })
   }
@@ -76,9 +76,12 @@ function listen(t: number, melody: Performer) {
   melody.head.rotation.x -= 0.065 * voice + 0.062 * thought - 0.044 * back
   melody.head.rotation.z += 0.045 * thought
   melody.rig.figure.rotation.z += 0.018 * thought
-  melody.rig.torso.position.y -= .012 * thought
-  face(melody, { t: t + 20.71, look: -.75 + .6 * voice + .12 * follow - .51 * back,
-    details: { brow: .20 + .31 * thought, eye: .98 - .21 * thought, gazeY: -.006 * thought } })
+  melody.rig.torso.position.y -= 0.012 * thought
+  face(melody, {
+    t: t + 20.71,
+    look: -0.75 + 0.6 * voice + 0.12 * follow - 0.51 * back,
+    details: { brow: 0.2 + 0.31 * thought, eye: 0.98 - 0.21 * thought, gazeY: -0.006 * thought },
+  })
 }
 
 function threshold(t: number, fugetsu: Performer, guest: Performer) {

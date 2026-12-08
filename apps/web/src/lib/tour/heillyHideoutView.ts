@@ -70,7 +70,14 @@ export function buildHeillyHideoutDetails(options: {
     dressHeillyCommunalArchitecture({ into, floor, ceilingHeight, space, structures })
   } else if (spaceId === HEILLY_OFFICE) {
     dressHeillyOffice(
-      { into, floor, ceilingHeight, space, structures, hideGuestChair: options.hideOfficeGuestChair },
+      {
+        into,
+        floor,
+        ceilingHeight,
+        space,
+        structures,
+        hideGuestChair: options.hideOfficeGuestChair,
+      },
       options.detailMode ?? 'default',
     )
   } else if (spaceId === HEILLY_CORRIDOR) {

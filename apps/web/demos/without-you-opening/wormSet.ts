@@ -19,11 +19,16 @@ function stencil(material: THREE.Material, apertureOnly: boolean) {
 
 export function wormTunnel(clipped = true, cap = true) {
   const root = buildMagicalWormTunnel(THREE, {
-    width: 0.84, height: 1.04, length: 3.7, capped: cap, floorOffset: -0.54,
+    width: 0.84,
+    height: 1.04,
+    length: 3.7,
+    capped: cap,
+    floorOffset: -0.54,
   })
-  if (clipped) root.traverse((item) => {
-    if (item instanceof THREE.Mesh) stencil(item.material, true)
-  })
+  if (clipped)
+    root.traverse((item) => {
+      if (item instanceof THREE.Mesh) stencil(item.material, true)
+    })
   return root
 }
 

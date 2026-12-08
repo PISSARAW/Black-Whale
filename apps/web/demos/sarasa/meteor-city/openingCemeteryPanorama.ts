@@ -13,7 +13,7 @@ function foregroundCrosses() {
   const crosses = new BanquetDetailBuilder(THREE)
   const plots = [
     { x: -1.98, z: 10.37, height: 1.03, yaw: -0.07 },
-    { x: 2.20, z: 10.4, height: 0.81, yaw: 0.12 },
+    { x: 2.2, z: 10.4, height: 0.81, yaw: 0.12 },
     { x: -6.33, z: 7.12, height: 0.56, yaw: 0.05 },
     { x: 4.65, z: 7.22, height: 0.69, yaw: -0.09 },
     { x: -1.78, z: 6.09, height: 0.57, yaw: 0.03 },
@@ -21,12 +21,20 @@ function foregroundCrosses() {
   for (const { x, z, height, yaw } of plots) {
     const colour = 0xa39a83
     crosses.box([height * 0.19, height, 0.12], {
-      at: [x, height / 2 - 0.008, z], rotation: [0, yaw, -yaw * 0.41], colour,
+      at: [x, height / 2 - 0.008, z],
+      rotation: [0, yaw, -yaw * 0.41],
+      colour,
     })
     crosses.box([height * 0.56, height * 0.17, 0.12], {
-      at: [x + 0.005, height * 0.69, z], rotation: [0, yaw, -yaw * 0.41], colour,
+      at: [x + 0.005, height * 0.69, z],
+      rotation: [0, yaw, -yaw * 0.41],
+      colour,
     })
-    crosses.box([height * 0.58, 0.10, 0.27], { at: [x, 0.02, z], rotation: [0, yaw, 0], colour: 0x7d7868 })
+    crosses.box([height * 0.58, 0.1, 0.27], {
+      at: [x, 0.02, z],
+      rotation: [0, yaw, 0],
+      colour: 0x7d7868,
+    })
   }
   return crosses.finish('small-foreground-grave-crosses')
 }
@@ -40,7 +48,8 @@ function woodedVerge() {
     const x = side * (8.5 + ((index * 71) % 173) / 13)
     const z = 5.2 - ((index * 83) % 401) / 9
     into.add(new THREE.IcosahedronGeometry(radius, 1).scale(1.48, 0.73, 1.09), {
-      at: [x, radius * 0.44, z], colour: colours[index % colours.length],
+      at: [x, radius * 0.44, z],
+      colour: colours[index % colours.length],
     })
   }
   return into.finish('cemetery-wooded-verge')

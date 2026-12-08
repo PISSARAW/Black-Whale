@@ -1,17 +1,334 @@
 [
-  {"id":"357.01a","after":"357.01","source":"357.02","added":72,"coverage":{"kind":"windshield","via":[[-1.66,0.47,-3.75],[-0.12,1.5,-3.13]]},"camera":{"from":[-3.41,0.2,-4.26],"to":[0.77,1.6,-3.38],"look":[1.57,1.42,-2.38],"endLook":[-1.89,1.42,-2.28],"fov":47},"fx":["sirens"],"note":"Au ras de la chaussée, le pare-brise reflète la Tour du 351 et son panache. Un gyrophare passe sur la vitre."},
-  {"id":"357.02a","after":"357.02","source":"357.02","added":60,"coverage":{"kind":"newsMonitor","phase":[1,1],"via":[[-2.65,1.53,3.45]]},"camera":{"from":[-3.78,1.61,4.49],"to":[-2.035,1.49,2.966],"look":[-2.15,1.51,2.73],"endLook":[-2.015,1.49,2.822],"fov":38},"fx":["sirens"],"note":"On passe derrière le cadreur vers son écran. Le cadre se remplit avec la première image du 356 avant la détonation."},
-  {"id":"357.04a","after":"357.04","source":"357.04","added":96,"coverage":{"kind":"stairwell","via":[[-2.28,3.2,1.84],[-1.4,1.52,1.54]]},"camera":{"from":[-2.84,4.35,0.67],"to":[-0.99,0.96,2.09],"look":[-1.64,0.59,1.37],"endLook":[0.18,0.87,2.68],"fov":55},"fx":["wheels"],"note":"Descente à travers le vide de l’escalier. La civière et les mêmes secouristes poursuivent vers le palier bas."},
-  {"id":"357.11a","after":"357.11","source":"357.11","added":96,"split":70,"coverage":{"kind":"needle","via":[[0.57,1.66,-0.2],[0.12,1.72,-0.31]],"phase":[0.65,0.93]},"camera":{"from":[0.82,1.64,-0.21],"to":[-0.42,1.59,-0.41],"look":[0.34,1.51,-0.55],"endLook":[0.11,1.34,-0.68],"fov":31},"fx":["thread"],"note":"Au niveau des doigts de Machi, le chas mène au fil de Nen sous tension puis à la gorge."},
-  {"id":"357.13a","after":"357.13","source":"357.13","added":96,"split":28,"coverage":{"kind":"recoil","via":[[-0.84,0.31,1.25],[0.7,0.4,1.29]]},"camera":{"from":[-0.89,0.24,1.2],"to":[1.61,1.49,0.72],"look":[0.51,0.14,-0.36],"endLook":[0.91,1.36,-0.48],"fov":45},"fx":["cloth"],"note":"Le retrait de Machi se poursuit derrière les roues du chariot. Le pied s’arrête, sa paume s’ouvre et le drap prend la lumière de l’aura."},
-  {"id":"357.16a","after":"357.16","source":"357.16","added":72,"split":103,"coverage":{"kind":"puppetGap","via":[[2.47,0.38,2.17],[3.16,0.45,1.18]]},"camera":{"from":[1.47,0.38,2.73],"to":[3.21,0.38,0.59],"look":[3.49,0.3,0.77],"endLook":[3.77,0.23,0.22],"fov":50},"fx":["crowd"],"note":"Au niveau du sol, un pantin ferme la dernière trouée. La main droite d’Hisoka apparaît dans l’espace restant."},
-  {"id":"357.17c","after":"357.17b","source":"357.17","added":48,"coverage":{"kind":"eyeToChest","phase":[0.91,1],"via":[[3.29,0.47,0.69]]},"arenaFrame":252,"camera":{"from":[3.36,0.43,0.16],"to":[3.18,0.7,0.95],"look":[3.76,0.34,-0.12],"endLook":[3.72,0.31,0.02],"fov":33},"fx":["cloth"],"note":"Retour du regard du 352 au regard dans l’arène. La caméra suit la main d’Hisoka vers le sternum."},
-  {"id":"357.21a","after":"357.21","source":"357.21","added":120,"split":54,"coverage":{"kind":"weightTransfer","via":[[-2.25,0.44,1.29],[-2.16,0.93,1.02]]},"camera":{"from":[-1.98,0.25,1.37],"to":[-1.99,1.39,0.94],"look":[-0.7,0.15,0.41],"endLook":[-0.43,1.16,0.21],"fov":42},"fx":["cloth"],"note":"De la chaussure gauche à la paume droite sur le matelas, le transfert de poids se poursuit jusqu’à la station debout."},
-  {"id":"357.25a","after":"357.25","source":"357.25","added":96,"split":46,"coverage":{"kind":"textureOrbit","via":[[-0.3,1.72,1.38],[-0.1,1.69,1.08]]},"camera":{"from":[-1.12,1.8,1.43],"to":[-0.24,1.63,0.69],"look":[-0.93,1.68,0.45],"endLook":[-0.91,1.64,0.44],"fov":32},"fx":["textureOne"],"note":"La lumière rase la gomme qui restitue le relief, puis le nez, la joue et la gorge reprennent leur apparence sous Texture Surprise."},
-  {"id":"357.30a","after":"357.30","source":"357.31","added":96,"coverage":{"kind":"bungeeRise","phase":[0,0.23],"via":[[-1.06,0.63,-2.62],[-0.92,1.13,-2.59]]},"camera":{"from":[-0.99,0.25,-2.62],"to":[-0.92,1.65,-2.65],"look":[-0.27,0.24,-2.19],"endLook":[-0.28,1.63,-2.2],"fov":36},"fx":["bind"],"note":"Des attaches de cheville aux poignets, le cadre suit le mouvement où Machi éprouve la tension du Bungee Gum."},
-  {"id":"357.34b","after":"357.34a","source":"357.35","added":96,"coverage":{"kind":"shipLayers","phase":[0,0],"via":[[3.53,1.68,-0.15],[3.66,1.69,0.46]]},"camera":{"from":[3.56,1.72,0.3],"to":[3.53,1.72,0.82],"look":[2.36,1.63,-1.91],"endLook":[2.78,1.61,0.1],"fov":43},"fx":[],"note":"Les cinq niveaux réels de /ship se déplient depuis la baie. Les coupes se rangent dans le reflet du téléphone de Chrollo."},
-  {"id":"357.35a","after":"357.35","source":"357.36","added":72,"coverage":{"kind":"phoneMatch","phase":[0,0.1],"via":[[-0.55,1.34,0.86],[-1.81,1.39,1.02]]},"camera":{"from":[-0.64,1.36,0.79],"to":[-2.37,1.54,0.42],"look":[-1.15,1.28,0.34],"endLook":[0.72,1.1,-2.69],"fov":38},"fx":["swing"],"note":"Du téléphone de Chrollo à celui de Shalnark. Une chaîne passe devant l’objectif, puis la caméra prend l’axe du pavillon."},
-  {"id":"357.37a","after":"357.37","source":"357.37","added":60,"coverage":{"kind":"pavilionBeam","phase":[0.77,1],"via":[[-1.53,0.27,-0.09],[-1.14,0.31,-0.06]]},"camera":{"from":[-2.0,0.34,0.17],"to":[-1.04,1.6,0.36],"look":[-0.87,0.43,-0.55],"endLook":[1.05,1.18,-2.91],"fov":42},"fx":["vibrate"],"note":"Le siège de la balançoire balaie le premier plan. La lumière du pavillon découpe le sol, puis l’écran du téléphone révèle la direction de la porte."},
-  {"id":"357.42a","after":"357.42","source":"357.42","added":48,"split":19,"coverage":{"kind":"headFlight","via":[[-0.89,0.61,1.1],[0.08,0.77,1.17],[0.66,1.15,0.74]]},"camera":{"from":[-1.42,0.35,0.45],"to":[0.79,1.48,-0.19],"look":[-0.56,0.68,-0.22],"endLook":[-0.39,1.39,-0.63],"fov":47},"fx":[],"note":"Le même lancer se poursuit au ralenti, du téléphone au sol jusqu’à la tête en vol devant Hisoka."},
-  {"id":"357.46a","after":"357.46","source":"357.46","added":84,"coverage":{"kind":"ravenWipe","phase":[1,1],"via":[[-1.33,1.78,0.31],[-1.07,2.04,0.48]]},"camera":{"from":[-1.62,0.96,0.67],"to":[-1.08,1.73,0.98],"look":[-1.06,1.28,-0.34],"endLook":[-1.07,1.78,-0.66],"fov":40},"fx":["wings","swing"],"note":"Le corbeau monte devant l’objectif. L’aile masque le cadre, puis deux trouées entre les chaînes préparent les yeux de l’Araignée."}
+  {
+    "id": "357.01a",
+    "after": "357.01",
+    "source": "357.02",
+    "added": 72,
+    "coverage": {
+      "kind": "windshield",
+      "via": [
+        [-1.66, 0.47, -3.75],
+        [-0.12, 1.5, -3.13]
+      ]
+    },
+    "camera": {
+      "from": [-3.41, 0.2, -4.26],
+      "to": [0.77, 1.6, -3.38],
+      "look": [1.57, 1.42, -2.38],
+      "endLook": [-1.89, 1.42, -2.28],
+      "fov": 47
+    },
+    "fx": ["sirens"],
+    "note": "Au ras de la chaussée, le pare-brise reflète la Tour du 351 et son panache. Un gyrophare passe sur la vitre."
+  },
+  {
+    "id": "357.02a",
+    "after": "357.02",
+    "source": "357.02",
+    "added": 60,
+    "coverage": { "kind": "newsMonitor", "phase": [1, 1], "via": [[-2.65, 1.53, 3.45]] },
+    "camera": {
+      "from": [-3.78, 1.61, 4.49],
+      "to": [-2.035, 1.49, 2.966],
+      "look": [-2.15, 1.51, 2.73],
+      "endLook": [-2.015, 1.49, 2.822],
+      "fov": 38
+    },
+    "fx": ["sirens"],
+    "note": "On passe derrière le cadreur vers son écran. Le cadre se remplit avec la première image du 356 avant la détonation."
+  },
+  {
+    "id": "357.04a",
+    "after": "357.04",
+    "source": "357.04",
+    "added": 96,
+    "coverage": {
+      "kind": "stairwell",
+      "via": [
+        [-2.28, 3.2, 1.84],
+        [-1.4, 1.52, 1.54]
+      ]
+    },
+    "camera": {
+      "from": [-2.84, 4.35, 0.67],
+      "to": [-0.99, 0.96, 2.09],
+      "look": [-1.64, 0.59, 1.37],
+      "endLook": [0.18, 0.87, 2.68],
+      "fov": 55
+    },
+    "fx": ["wheels"],
+    "note": "Descente à travers le vide de l’escalier. La civière et les mêmes secouristes poursuivent vers le palier bas."
+  },
+  {
+    "id": "357.11a",
+    "after": "357.11",
+    "source": "357.11",
+    "added": 96,
+    "split": 70,
+    "coverage": {
+      "kind": "needle",
+      "via": [
+        [0.57, 1.66, -0.2],
+        [0.12, 1.72, -0.31]
+      ],
+      "phase": [0.65, 0.93]
+    },
+    "camera": {
+      "from": [0.82, 1.64, -0.21],
+      "to": [-0.42, 1.59, -0.41],
+      "look": [0.34, 1.51, -0.55],
+      "endLook": [0.11, 1.34, -0.68],
+      "fov": 31
+    },
+    "fx": ["thread"],
+    "note": "Au niveau des doigts de Machi, le chas mène au fil de Nen sous tension puis à la gorge."
+  },
+  {
+    "id": "357.13a",
+    "after": "357.13",
+    "source": "357.13",
+    "added": 96,
+    "split": 28,
+    "coverage": {
+      "kind": "recoil",
+      "via": [
+        [-0.84, 0.31, 1.25],
+        [0.7, 0.4, 1.29]
+      ]
+    },
+    "camera": {
+      "from": [-0.89, 0.24, 1.2],
+      "to": [1.61, 1.49, 0.72],
+      "look": [0.51, 0.14, -0.36],
+      "endLook": [0.91, 1.36, -0.48],
+      "fov": 45
+    },
+    "fx": ["cloth"],
+    "note": "Le retrait de Machi se poursuit derrière les roues du chariot. Le pied s’arrête, sa paume s’ouvre et le drap prend la lumière de l’aura."
+  },
+  {
+    "id": "357.16a",
+    "after": "357.16",
+    "source": "357.16",
+    "added": 72,
+    "split": 103,
+    "coverage": {
+      "kind": "puppetGap",
+      "via": [
+        [2.47, 0.38, 2.17],
+        [3.16, 0.45, 1.18]
+      ]
+    },
+    "camera": {
+      "from": [1.47, 0.38, 2.73],
+      "to": [3.21, 0.38, 0.59],
+      "look": [3.49, 0.3, 0.77],
+      "endLook": [3.77, 0.23, 0.22],
+      "fov": 50
+    },
+    "fx": ["crowd"],
+    "note": "Au niveau du sol, un pantin ferme la dernière trouée. La main droite d’Hisoka apparaît dans l’espace restant."
+  },
+  {
+    "id": "357.17c",
+    "after": "357.17b",
+    "source": "357.17",
+    "added": 48,
+    "coverage": { "kind": "eyeToChest", "phase": [0.91, 1], "via": [[3.29, 0.47, 0.69]] },
+    "arenaFrame": 252,
+    "camera": {
+      "from": [3.36, 0.43, 0.16],
+      "to": [3.18, 0.7, 0.95],
+      "look": [3.76, 0.34, -0.12],
+      "endLook": [3.72, 0.31, 0.02],
+      "fov": 33
+    },
+    "fx": ["cloth"],
+    "note": "Retour du regard du 352 au regard dans l’arène. La caméra suit la main d’Hisoka vers le sternum."
+  },
+  {
+    "id": "357.21a",
+    "after": "357.21",
+    "source": "357.21",
+    "added": 120,
+    "split": 54,
+    "coverage": {
+      "kind": "weightTransfer",
+      "via": [
+        [-2.25, 0.44, 1.29],
+        [-2.16, 0.93, 1.02]
+      ]
+    },
+    "camera": {
+      "from": [-1.98, 0.25, 1.37],
+      "to": [-1.99, 1.39, 0.94],
+      "look": [-0.7, 0.15, 0.41],
+      "endLook": [-0.43, 1.16, 0.21],
+      "fov": 42
+    },
+    "fx": ["cloth"],
+    "note": "De la chaussure gauche à la paume droite sur le matelas, le transfert de poids se poursuit jusqu’à la station debout."
+  },
+  {
+    "id": "357.25a",
+    "after": "357.25",
+    "source": "357.25",
+    "added": 96,
+    "split": 46,
+    "coverage": {
+      "kind": "textureOrbit",
+      "via": [
+        [-0.3, 1.72, 1.38],
+        [-0.1, 1.69, 1.08]
+      ]
+    },
+    "camera": {
+      "from": [-1.12, 1.8, 1.43],
+      "to": [-0.24, 1.63, 0.69],
+      "look": [-0.93, 1.68, 0.45],
+      "endLook": [-0.91, 1.64, 0.44],
+      "fov": 32
+    },
+    "fx": ["textureOne"],
+    "note": "La lumière rase la gomme qui restitue le relief, puis le nez, la joue et la gorge reprennent leur apparence sous Texture Surprise."
+  },
+  {
+    "id": "357.30a",
+    "after": "357.30",
+    "source": "357.31",
+    "added": 96,
+    "coverage": {
+      "kind": "bungeeRise",
+      "phase": [0, 0.23],
+      "via": [
+        [-1.06, 0.63, -2.62],
+        [-0.92, 1.13, -2.59]
+      ]
+    },
+    "camera": {
+      "from": [-0.99, 0.25, -2.62],
+      "to": [-0.92, 1.65, -2.65],
+      "look": [-0.27, 0.24, -2.19],
+      "endLook": [-0.28, 1.63, -2.2],
+      "fov": 36
+    },
+    "fx": ["bind"],
+    "note": "Des attaches de cheville aux poignets, le cadre suit le mouvement où Machi éprouve la tension du Bungee Gum."
+  },
+  {
+    "id": "357.34b",
+    "after": "357.34a",
+    "source": "357.35",
+    "added": 96,
+    "coverage": {
+      "kind": "shipLayers",
+      "phase": [0, 0],
+      "via": [
+        [3.53, 1.68, -0.15],
+        [3.66, 1.69, 0.46]
+      ]
+    },
+    "camera": {
+      "from": [3.56, 1.72, 0.3],
+      "to": [3.53, 1.72, 0.82],
+      "look": [2.36, 1.63, -1.91],
+      "endLook": [2.78, 1.61, 0.1],
+      "fov": 43
+    },
+    "fx": [],
+    "note": "Les cinq niveaux réels de /ship se déplient depuis la baie. Les coupes se rangent dans le reflet du téléphone de Chrollo."
+  },
+  {
+    "id": "357.35a",
+    "after": "357.35",
+    "source": "357.36",
+    "added": 72,
+    "coverage": {
+      "kind": "phoneMatch",
+      "phase": [0, 0.1],
+      "via": [
+        [-0.55, 1.34, 0.86],
+        [-1.81, 1.39, 1.02]
+      ]
+    },
+    "camera": {
+      "from": [-0.64, 1.36, 0.79],
+      "to": [-2.37, 1.54, 0.42],
+      "look": [-1.15, 1.28, 0.34],
+      "endLook": [0.72, 1.1, -2.69],
+      "fov": 38
+    },
+    "fx": ["swing"],
+    "note": "Du téléphone de Chrollo à celui de Shalnark. Une chaîne passe devant l’objectif, puis la caméra prend l’axe du pavillon."
+  },
+  {
+    "id": "357.37a",
+    "after": "357.37",
+    "source": "357.37",
+    "added": 60,
+    "coverage": {
+      "kind": "pavilionBeam",
+      "phase": [0.77, 1],
+      "via": [
+        [-1.53, 0.27, -0.09],
+        [-1.14, 0.31, -0.06]
+      ]
+    },
+    "camera": {
+      "from": [-2.0, 0.34, 0.17],
+      "to": [-1.04, 1.6, 0.36],
+      "look": [-0.87, 0.43, -0.55],
+      "endLook": [1.05, 1.18, -2.91],
+      "fov": 42
+    },
+    "fx": ["vibrate"],
+    "note": "Le siège de la balançoire balaie le premier plan. La lumière du pavillon découpe le sol, puis l’écran du téléphone révèle la direction de la porte."
+  },
+  {
+    "id": "357.42a",
+    "after": "357.42",
+    "source": "357.42",
+    "added": 48,
+    "split": 19,
+    "coverage": {
+      "kind": "headFlight",
+      "via": [
+        [-0.89, 0.61, 1.1],
+        [0.08, 0.77, 1.17],
+        [0.66, 1.15, 0.74]
+      ]
+    },
+    "camera": {
+      "from": [-1.42, 0.35, 0.45],
+      "to": [0.79, 1.48, -0.19],
+      "look": [-0.56, 0.68, -0.22],
+      "endLook": [-0.39, 1.39, -0.63],
+      "fov": 47
+    },
+    "fx": [],
+    "note": "Le même lancer se poursuit au ralenti, du téléphone au sol jusqu’à la tête en vol devant Hisoka."
+  },
+  {
+    "id": "357.46a",
+    "after": "357.46",
+    "source": "357.46",
+    "added": 84,
+    "coverage": {
+      "kind": "ravenWipe",
+      "phase": [1, 1],
+      "via": [
+        [-1.33, 1.78, 0.31],
+        [-1.07, 2.04, 0.48]
+      ]
+    },
+    "camera": {
+      "from": [-1.62, 0.96, 0.67],
+      "to": [-1.08, 1.73, 0.98],
+      "look": [-1.06, 1.28, -0.34],
+      "endLook": [-1.07, 1.78, -0.66],
+      "fov": 40
+    },
+    "fx": ["wings", "swing"],
+    "note": "Le corbeau monte devant l’objectif. L’aile masque le cadre, puis deux trouées entre les chaînes préparent les yeux de l’Araignée."
+  }
 ]

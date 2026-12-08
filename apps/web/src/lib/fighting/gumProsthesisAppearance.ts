@@ -23,6 +23,7 @@ export function rubberVisible(options: GumFigureOptions): boolean {
 export function rubberMaterial(options: GumFigureOptions, material: Material): Material {
   if (material.side === options.THREE.BackSide) return material
   const rubber = material.clone()
-  if ('color' in rubber) (rubber as import('three').MeshBasicMaterial).color.setHex(GUM_PROSTHESIS_COLOUR)
+  if ('color' in rubber)
+    (rubber as import('three').MeshBasicMaterial).color.setHex(GUM_PROSTHESIS_COLOUR)
   return rubber
 }

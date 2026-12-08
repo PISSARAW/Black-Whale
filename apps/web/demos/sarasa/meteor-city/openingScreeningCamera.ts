@@ -56,13 +56,15 @@ export function courtyardCamera(camera: THREE.PerspectiveCamera, court: CourtCas
   }
   if (t < threatCut) {
     camera.position.set(-2.01, 1.37, 1.49)
-    camera.lookAt(-0.60, 1.14, -0.37)
+    camera.lookAt(-0.6, 1.14, -0.37)
     return 36
   }
   if (t < friendsArrival) {
     const head = court.uvo.cast.rig.head.getWorldPosition(new THREE.Vector3())
     const creep = smoothstep(t, threatCut, friendsArrival)
-    camera.position.copy(head).add(new THREE.Vector3(-0.72 + 0.08 * creep, -0.044, 1.25 - 0.13 * creep))
+    camera.position
+      .copy(head)
+      .add(new THREE.Vector3(-0.72 + 0.08 * creep, -0.044, 1.25 - 0.13 * creep))
     camera.lookAt(head.x, head.y + 0.018, head.z)
     return 57
   }
@@ -72,7 +74,7 @@ export function courtyardCamera(camera: THREE.PerspectiveCamera, court: CourtCas
     return 35
   }
   const drift = smoothstep(t, friendsClose, 20)
-  camera.position.set(-0.20 - 0.13 * drift, 1.27 + 0.03 * drift, 0.83 - 0.04 * drift)
+  camera.position.set(-0.2 - 0.13 * drift, 1.27 + 0.03 * drift, 0.83 - 0.04 * drift)
   camera.lookAt(0.73, 1.13, -1.22)
   return 45
 }
@@ -88,14 +90,14 @@ export function cookieCallCamera(
     camera.lookAt(head.x + 0.03, head.y - 0.031, head.z)
     return 57
   }
-  if (t < 10.50) {
+  if (t < 10.5) {
     const head = cast.phinks.cast.rig.head.getWorldPosition(new THREE.Vector3())
     camera.position.copy(head).add(new THREE.Vector3(-0.31, 0.015, 1.04))
     camera.lookAt(head.x + 0.19, head.y - 0.082, head.z)
     return 41
   }
   if (t < 11.55) {
-    const lift = smoothstep(t, 10.50, 11.55)
+    const lift = smoothstep(t, 10.5, 11.55)
     camera.position.set(2.15 + 0.26 * lift, 1.45 + 0.17 * lift, 1.98 - 0.21 * lift)
     camera.lookAt(0.94, 1.11 + 0.18 * lift, -0.21)
     return 35
@@ -106,10 +108,14 @@ export function cookieCallCamera(
   return 29
 }
 
-export function outsideCamera(camera: THREE.PerspectiveCamera, t: number, yard: ReturnType<typeof prepareSalassaIntervention>) {
+export function outsideCamera(
+  camera: THREE.PerspectiveCamera,
+  t: number,
+  yard: ReturnType<typeof prepareSalassaIntervention>,
+) {
   if (t < 0.24) return yard.camera(camera, 300)
   const { paku, kuroro } = yard.actors
-  if (t < 1.90) {
+  if (t < 1.9) {
     camera.position.set(-0.49, 1.43, 1.58)
     camera.lookAt(-1.28, 1.18, 0.04)
     return 43
@@ -117,7 +123,9 @@ export function outsideCamera(camera: THREE.PerspectiveCamera, t: number, yard: 
   if (t >= 2.56 && t < 6.26) {
     const head = paku.cast.rig.head.getWorldPosition(new THREE.Vector3())
     const drift = smoothstep(t, 2.56, 6.26)
-    camera.position.copy(head).add(new THREE.Vector3(0.88 - 0.052 * drift, 0.035, 0.70 - 0.055 * drift))
+    camera.position
+      .copy(head)
+      .add(new THREE.Vector3(0.88 - 0.052 * drift, 0.035, 0.7 - 0.055 * drift))
     camera.lookAt(head.x + 0.035, head.y - 0.027, head.z)
     return 58
   }

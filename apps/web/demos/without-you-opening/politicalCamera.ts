@@ -1,7 +1,7 @@
 import type { PerspectiveCamera, Vector3 } from 'three'
 
 type Anchor = [number, number, number]
-type Composition = { from: Anchor, at: Anchor | Vector3, fov: number }
+type Composition = { from: Anchor; at: Anchor | Vector3; fov: number }
 
 export function lockedShot(camera: PerspectiveCamera, { from, at, fov }: Composition) {
   camera.position.set(...from)

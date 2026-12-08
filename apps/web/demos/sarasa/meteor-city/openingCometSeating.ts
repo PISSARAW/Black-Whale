@@ -12,10 +12,20 @@ export const cometOccupants = [
 
 export function coverCometOccupant(cast: CastModel, colour: number) {
   const shape = [
-    [0, -0.33], [0.19, -0.32], [0.23, -0.24], [0.215, -0.13],
-    [0.228, 0.01], [0.232, 0.14], [0.192, 0.236], [0.119, 0.275], [0, 0.282],
+    [0, -0.33],
+    [0.19, -0.32],
+    [0.23, -0.24],
+    [0.215, -0.13],
+    [0.228, 0.01],
+    [0.232, 0.14],
+    [0.192, 0.236],
+    [0.119, 0.275],
+    [0, 0.282],
   ]
-  const cloth = new THREE.LatheGeometry(shape.map(([radius, y]) => new THREE.Vector2(radius, y)), 40)
+  const cloth = new THREE.LatheGeometry(
+    shape.map(([radius, y]) => new THREE.Vector2(radius, y)),
+    40,
+  )
   const vertices = cloth.getAttribute('position')
   for (let index = 0; index < vertices.count; index++) {
     const x = vertices.getX(index)
@@ -23,10 +33,18 @@ export function coverCometOccupant(cast: CastModel, colour: number) {
     const z = vertices.getZ(index)
     const angle = Math.atan2(z, x)
     const fold = Math.sin(angle * 5 + y * 5) * 0.055 + Math.sin(angle * 9 - y * 8) * 0.042
-    vertices.setXYZ(index, x * (1 + fold) + 0.039 * (y + 0.14), y + 0.018 * Math.sin(angle * 3), z * (1 + fold))
+    vertices.setXYZ(
+      index,
+      x * (1 + fold) + 0.039 * (y + 0.14),
+      y + 0.018 * Math.sin(angle * 3),
+      z * (1 + fold),
+    )
   }
   cloth.computeVertexNormals()
-  const hood = new THREE.Mesh(cloth, new THREE.MeshStandardMaterial({ color: colour, roughness: 0.98 }))
+  const hood = new THREE.Mesh(
+    cloth,
+    new THREE.MeshStandardMaterial({ color: colour, roughness: 0.98 }),
+  )
   hood.name = 'capuche-en-toile'
   hood.receiveShadow = true
   hood.position.z = 0.021
@@ -67,9 +85,13 @@ export function poseCometOccupant(cast: CastModel, t: number, index: number) {
       rig.head.rotation.x = lying ? 0.11 : 0.28 + 0.014 * breath
       rig.head.rotation.z = lying ? -0.11 : 0.09 * (index - 1)
       for (const [side, sign] of [-1, 1].entries()) {
-        rig.legs[side].rotation.set(lying ? -0.49 - 0.22 * side : -2.13 + 0.045 * side, 0, 0.06 * sign)
+        rig.legs[side].rotation.set(
+          lying ? -0.49 - 0.22 * side : -2.13 + 0.045 * side,
+          0,
+          0.06 * sign,
+        )
         rig.knees[side].rotation.x = lying ? 0.43 + 0.67 * side : 1.01 - 0.073 * side
-        rig.arms[side].rotation.set(lying ? -0.43 - 0.38 * side : -0.68, 0.10 * sign, 0.18 * sign)
+        rig.arms[side].rotation.set(lying ? -0.43 - 0.38 * side : -0.68, 0.1 * sign, 0.18 * sign)
         model.joints.elbows[side].rotation.x = lying ? -0.76 - 0.34 * side : -0.95 - 0.36 * side
       }
     },
@@ -88,7 +110,11 @@ export function poseCometOccupant(cast: CastModel, t: number, index: number) {
       point = rig.knees[side].localToWorld(new THREE.Vector3(sign * 0.065, 0.11, 0.07))
     }
     const pole = rig.torso.localToWorld(new THREE.Vector3(sign * 0.42, -0.23, 0.16))
-    reachHumanLimb({ root, hinge, end }, point, { weight: 1, pole, reference: root.quaternion.clone() })
+    reachHumanLimb({ root, hinge, end }, point, {
+      weight: 1,
+      pole,
+      reference: root.quaternion.clone(),
+    })
     humanHandRig(end)?.pose('relaxed', 0.8)
   }
   restOnFloor(cast)

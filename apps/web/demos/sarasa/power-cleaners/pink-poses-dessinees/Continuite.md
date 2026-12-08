@@ -2,22 +2,22 @@
 
 **18 s · 24 i/s · 14 temps.** Le balai apparaît à la fin de l’enroulement du ruban et accompagne Pink pendant le premier tour. Les jeux de pieds et les déplacements restent visibles entre les inserts du costume. Les répliques sont doublées avec une voix de travail synthétique.
 
-| Temps | Entrée | Action |
-| ---: | ---: | --- |
-| 1 | 0,00 s | Pas civil et cri « Clean Change! » en gros plan. |
-| 2 | 1,00 s | Pink enchaîne le pas et dit « Here we go. » |
-| 3 | 2,00 s | Le vent du sol soulève les cheveux pendant qu’elle poursuit le mouvement. |
-| 4 | 3,00 s | La coque du casque apparaît en gros plan. Les yeux restent visibles. |
-| 5 | 3,75 s | Le ruban forme les manches. Insert sur le balai qui naît dans sa main vers 4,67 s. |
-| 6 | 5,00 s | Les bulles sortent du sol autour de ses pieds. |
-| 7 | 5,83 s | Accélération du tour avec le balai, les bulles passent devant et derrière. |
-| 8 | 6,58 s | Arrêt sur la pointe dans la pose de ballerine. |
-| 9 | 7,58 s | Deux contacts au sol et deux bottes formées l’une après l’autre. |
-| 10 | 8,25 s | Le costume monte depuis les bottes et les visières des tibias prennent forme. |
-| 11 | 9,25 s | Le plastron rose se forme en remontant sur le torse. |
-| 12 | 10,13 s | Une coupe serrée sur chaque protection d’épaule. |
-| 13 | 11,13 s | Pas de fête au balai, puis pirouette vers 14,04 s. |
-| 14 | 15,38 s | Fermeture de la visière. Pink dit « Clean Pink for Meteor City. » |
+| Temps |  Entrée | Action                                                                             |
+| ----: | ------: | ---------------------------------------------------------------------------------- |
+|     1 |  0,00 s | Pas civil et cri « Clean Change! » en gros plan.                                   |
+|     2 |  1,00 s | Pink enchaîne le pas et dit « Here we go. »                                        |
+|     3 |  2,00 s | Le vent du sol soulève les cheveux pendant qu’elle poursuit le mouvement.          |
+|     4 |  3,00 s | La coque du casque apparaît en gros plan. Les yeux restent visibles.               |
+|     5 |  3,75 s | Le ruban forme les manches. Insert sur le balai qui naît dans sa main vers 4,67 s. |
+|     6 |  5,00 s | Les bulles sortent du sol autour de ses pieds.                                     |
+|     7 |  5,83 s | Accélération du tour avec le balai, les bulles passent devant et derrière.         |
+|     8 |  6,58 s | Arrêt sur la pointe dans la pose de ballerine.                                     |
+|     9 |  7,58 s | Deux contacts au sol et deux bottes formées l’une après l’autre.                   |
+|    10 |  8,25 s | Le costume monte depuis les bottes et les visières des tibias prennent forme.      |
+|    11 |  9,25 s | Le plastron rose se forme en remontant sur le torse.                               |
+|    12 | 10,13 s | Une coupe serrée sur chaque protection d’épaule.                                   |
+|    13 | 11,13 s | Pas de fête au balai, puis pirouette vers 14,04 s.                                 |
+|    14 | 15,38 s | Fermeture de la visière. Pink dit « Clean Pink for Meteor City. »                  |
 
 [Animation 2D](../clean-change-pink-meteor-city-transformation-continue.mp4)
 

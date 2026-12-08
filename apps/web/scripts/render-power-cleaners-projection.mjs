@@ -27,9 +27,20 @@ function processFor(args) {
 }
 
 async function preparePlates() {
-  const extract = processFor(['-ss', String(insertAt), '-i', source, '-an', '-frames:v', '24',
-    '-q:v', '2', path.join(scratch, '%d.jpg')])
-  if ((await once(extract, 'close'))[0] !== 0) throw new Error('Impossible de préparer les images projetées')
+  const extract = processFor([
+    '-ss',
+    String(insertAt),
+    '-i',
+    source,
+    '-an',
+    '-frames:v',
+    '24',
+    '-q:v',
+    '2',
+    path.join(scratch, '%d.jpg'),
+  ])
+  if ((await once(extract, 'close'))[0] !== 0)
+    throw new Error('Impossible de préparer les images projetées')
 }
 
 const server = await createServer({
@@ -37,33 +48,40 @@ const server = await createServer({
   configFile: false,
   resolve: { alias: { $lib: path.join(web, 'src/lib') } },
   logLevel: 'error',
-  plugins: [{
-    name: 'projection-frames',
-    configureServer(vite) {
-      vite.middlewares.use('/projection-frames', async (request, response) => {
-        const match = /^\/([1-9]|1\d|2[0-4])\.jpg$/.exec(request.url ?? '')
-        if (!match) {
-          response.writeHead(404).end()
-          return
-        }
-        try {
-          const frame = await readFile(path.join(scratch, match[1] + '.jpg'))
-          response.writeHead(200, { 'Content-Type': 'image/jpeg' }).end(frame)
-        } catch {
-          response.writeHead(404).end()
-        }
-      })
+  plugins: [
+    {
+      name: 'projection-frames',
+      configureServer(vite) {
+        vite.middlewares.use('/projection-frames', async (request, response) => {
+          const match = /^\/([1-9]|1\d|2[0-4])\.jpg$/.exec(request.url ?? '')
+          if (!match) {
+            response.writeHead(404).end()
+            return
+          }
+          try {
+            const frame = await readFile(path.join(scratch, match[1] + '.jpg'))
+            response.writeHead(200, { 'Content-Type': 'image/jpeg' }).end(frame)
+          } catch {
+            response.writeHead(404).end()
+          }
+        })
+      },
     },
-  }],
+  ],
   server: { host: '127.0.0.1', watch: null },
 })
 
 async function capture(page, marks) {
-  return (await page.evaluate((sequence) => sequence.map((frame) => window.cleanersCoda.jpeg(frame)), marks))
-    .map((frame) => Buffer.from(frame, 'base64'))
+  return (
+    await page.evaluate(
+      (sequence) => sequence.map((frame) => window.cleanersCoda.jpeg(frame)),
+      marks,
+    )
+  ).map((frame) => Buffer.from(frame, 'base64'))
 }
 
-const motor = 'aevalsrc=0.014*sin(2*PI*86*t)*(0.84+0.16*sin(2*PI*12*t))+0.006*sin(2*PI*172*t):s=48000:d=14'
+const motor =
+  'aevalsrc=0.014*sin(2*PI*86*t)*(0.84+0.16*sin(2*PI*12*t))+0.006*sin(2*PI*172*t):s=48000:d=14'
 const stereo = 'aformat=sample_rates=48000:channel_layouts=stereo'
 const tailAt = Math.round(insertAt * 1000)
 const edit = [
@@ -82,24 +100,67 @@ const edit = [
 
 async function render(page) {
   const encoder = processFor([
-    '-i', source,
-    '-f', 'image2pipe', '-framerate', String(fps), '-vcodec', 'mjpeg', '-i', 'pipe:0',
-    '-f', 'lavfi', '-i', 'anoisesrc=color=pink:seed=165:d=14',
-    '-f', 'lavfi', '-i', motor,
-    ...await lateTrackInputs(scratch, output),
-    '-filter_complex', edit, '-map', '[v]', '-map', '[a]',
-    '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-r', String(fps), '-pix_fmt', 'yuv420p',
-    '-c:a', 'aac', '-b:a', '256k', '-t', String(insertAt + codaFrames / fps),
-    '-metadata', "title=Mighty Sweepin' Power Cleaners", '-metadata:s:a:0', 'language=eng',
-    '-movflags', '+faststart', temporary,
+    '-i',
+    source,
+    '-f',
+    'image2pipe',
+    '-framerate',
+    String(fps),
+    '-vcodec',
+    'mjpeg',
+    '-i',
+    'pipe:0',
+    '-f',
+    'lavfi',
+    '-i',
+    'anoisesrc=color=pink:seed=165:d=14',
+    '-f',
+    'lavfi',
+    '-i',
+    motor,
+    ...(await lateTrackInputs(scratch, output)),
+    '-filter_complex',
+    edit,
+    '-map',
+    '[v]',
+    '-map',
+    '[a]',
+    '-c:v',
+    'libx264',
+    '-preset',
+    'fast',
+    '-crf',
+    '17',
+    '-r',
+    String(fps),
+    '-pix_fmt',
+    'yuv420p',
+    '-c:a',
+    'aac',
+    '-b:a',
+    '256k',
+    '-t',
+    String(insertAt + codaFrames / fps),
+    '-metadata',
+    "title=Mighty Sweepin' Power Cleaners",
+    '-metadata:s:a:0',
+    'language=eng',
+    '-movflags',
+    '+faststart',
+    temporary,
   ])
   const done = once(encoder, 'close')
   try {
     for (let cursor = 0; cursor < codaFrames; cursor += 8) {
-      const frames = await capture(page, Array.from({ length: Math.min(8, codaFrames - cursor) }, (_, offset) => cursor + offset))
+      const frames = await capture(
+        page,
+        Array.from({ length: Math.min(8, codaFrames - cursor) }, (_, offset) => cursor + offset),
+      )
       await new Promise((resolve, reject) =>
-        encoder.stdin.write(Buffer.concat(frames), (error) => error ? reject(error) : resolve()))
-      if (cursor % (2 * fps) === 0) process.stdout.write(`Rendu de la fin à ${(insertAt + cursor / fps).toFixed(3)} s\n`)
+        encoder.stdin.write(Buffer.concat(frames), (error) => (error ? reject(error) : resolve())),
+      )
+      if (cursor % (2 * fps) === 0)
+        process.stdout.write(`Rendu de la fin à ${(insertAt + cursor / fps).toFixed(3)} s\n`)
     }
     encoder.stdin.end()
     if ((await done)[0] !== 0) throw new Error('L’encodage du générique a échoué')
@@ -117,8 +178,11 @@ try {
   await preparePlates()
   await server.listen()
   const browser = await chromium.launch({
-    executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
-      (process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : undefined),
+    executablePath:
+      process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
+      (process.platform === 'darwin'
+        ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+        : undefined),
     args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   })
   try {
@@ -127,10 +191,16 @@ try {
     await page.goto(`http://127.0.0.1:${port}/${entry}`)
     await page.waitForFunction(() => window.cleanersCoda)
     if (preview) {
-      const marks = [0, 31, 51, 53, 64, 74, 84, 89, 106, 119, 122, 123, 128, 144, 151, 182, 217, 231, 236, 250, 262, 268, 274, 278, 282, 287, 296, 327]
+      const marks = [
+        0, 31, 51, 53, 64, 74, 84, 89, 106, 119, 122, 123, 128, 144, 151, 182, 217, 231, 236, 250,
+        262, 268, 274, 278, 282, 287, 296, 327,
+      ]
       const frames = await capture(page, marks)
-      await Promise.all(frames.map((frame, i) =>
-        writeFile(path.join(os.tmpdir(), `power-cleaners-projection-${marks[i]}.jpg`), frame)))
+      await Promise.all(
+        frames.map((frame, i) =>
+          writeFile(path.join(os.tmpdir(), `power-cleaners-projection-${marks[i]}.jpg`), frame),
+        ),
+      )
     } else await render(page)
   } finally {
     await browser.close()

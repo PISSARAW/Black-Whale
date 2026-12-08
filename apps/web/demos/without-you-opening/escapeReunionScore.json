@@ -3,6 +3,6 @@
   "duration": 20,
   "dialogue": [
     { "speaker": "kacho", "at": 3.27, "text": "Go!", "speed": 1.08 },
-    { "speaker": "fugetsu", "at": 9.86, "text": "Kaa-chin?", "speed": 0.90, "quiet": true }
+    { "speaker": "fugetsu", "at": 9.86, "text": "Kaa-chin?", "speed": 0.9, "quiet": true }
   ]
 }

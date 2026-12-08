@@ -17,15 +17,24 @@ const glass = (worn: { ior: number; thickness: number; roughness: number }) =>
 
 describe('shared human figure', () => {
   it.each(['morena-prudo', 'borksen'])('keeps %s’s shoulder anchors when sitting', (identity) => {
-    const figure = (pose: 'idle' | 'seated') => buildHumanFigure({
-      THREE,
-      glow,
-      seen: {
-        id: identity, kind: 'avatar', spaceId: 'office', tierId: 'interior-heilly-hideout',
-        at: [0, 0], y: 0, size: 0.42, colour: 0x45515e, stage: 0, hidden: false,
-        human: { identity, role: 'witness', pose, aura: 'none' },
-      },
-    })
+    const figure = (pose: 'idle' | 'seated') =>
+      buildHumanFigure({
+        THREE,
+        glow,
+        seen: {
+          id: identity,
+          kind: 'avatar',
+          spaceId: 'office',
+          tierId: 'interior-heilly-hideout',
+          at: [0, 0],
+          y: 0,
+          size: 0.42,
+          colour: 0x45515e,
+          stage: 0,
+          hidden: false,
+          human: { identity, role: 'witness', pose, aura: 'none' },
+        },
+      })
     const sitting = figure('seated')
     const standing = figure('idle')
     sitting.animate(1.25, 'seated')

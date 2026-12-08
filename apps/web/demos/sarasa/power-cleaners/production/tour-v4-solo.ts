@@ -1,6 +1,16 @@
 import * as T from 'three'
 import { part, reachJoint } from './tour-pose'
-import { contactShadow, cylinder, ease, freshCleaner, grounded, litFloor, orient, sides, v } from './tour-v4-rig'
+import {
+  contactShadow,
+  cylinder,
+  ease,
+  freshCleaner,
+  grounded,
+  litFloor,
+  orient,
+  sides,
+  v,
+} from './tour-v4-rig'
 
 function removeOriginal(scene: T.Scene, pattern: RegExp) {
   scene.traverse((node) => {
@@ -32,10 +42,11 @@ export function blueWater(scene: T.Scene) {
   scene.add(crate, dirt)
   const origin = new T.Vector3()
   const color = [0x93d9ef, 0xd4f8ff, 0x4fb5e4].map(
-    (color) => new T.MeshBasicMaterial({ color, transparent: true, opacity: 0.74, depthWrite: false }),
+    (color) =>
+      new T.MeshBasicMaterial({ color, transparent: true, opacity: 0.74, depthWrite: false }),
   )
   const drops = Array.from({ length: 68 }, (_, i) => {
-    const mesh = new T.Mesh(new T.SphereGeometry(0.014 + i % 4 * 0.003, 5, 4), color[i % 3])
+    const mesh = new T.Mesh(new T.SphereGeometry(0.014 + (i % 4) * 0.003, 5, 4), color[i % 3])
     scene.add(mesh)
     return mesh
   })
@@ -45,7 +56,7 @@ export function blueWater(scene: T.Scene) {
   return (_: number, time: number) => {
     const step = ease(time, 0.01, 0.35)
     const push = ease(time, 0.35, 0.63)
-    const end = ease(time, 1.12, 1.60)
+    const end = ease(time, 1.12, 1.6)
     const bend = push * (1 - 0.77 * end)
     rig.rest()
     blue.position.x += 0.11 * step + 0.14 * bend
@@ -55,7 +66,13 @@ export function blueWater(scene: T.Scene) {
     blue.rotation.y += 0.12 * bend
     head.rotation.x += 0.23 * bend
     head.rotation.y += 0.23 * push
-    rig.settle([ankle[0], ankle[1].clone().multiplyScalar(step).add(v(0, 0.10 * Math.sin(step * Math.PI), 0))])
+    rig.settle([
+      ankle[0],
+      ankle[1]
+        .clone()
+        .multiplyScalar(step)
+        .add(v(0, 0.1 * Math.sin(step * Math.PI), 0)),
+    ])
     arms[0].aim(palm.clone().add(v(0.41 * bend - 0.11 * end, -0.17 * bend, 0.19 * bend)), pole)
     arms[1].aim(v(-0.82 + 0.23 * step, 0.91 + 0.08 * bend, 0.33 + 0.17 * bend), v(-1.0, 0.87, 0.13))
     orient(arms[0].end, new T.Euler(0.48 + 0.19 * end, 0.97, 0.46))
@@ -92,7 +109,10 @@ export function orangeTool(hand: T.Object3D) {
 export function landingPlatforms(scene: T.Scene) {
   const floor = new T.MeshStandardMaterial({ color: 0x495969, metalness: 0.17, roughness: 0.75 })
   const paint = new T.MeshBasicMaterial({ color: 0xbb8153 })
-  for (const [x, width] of [[-1.42, 1.84], [1.13, 2.42]]) {
+  for (const [x, width] of [
+    [-1.42, 1.84],
+    [1.13, 2.42],
+  ]) {
     const board = new T.Mesh(new T.BoxGeometry(width, 0.215, 1.88), floor)
     board.position.set(x, -0.11, 0.59)
     scene.add(board)
@@ -135,7 +155,7 @@ export function orangeJump(scene: T.Scene) {
     const absorb = Math.sin(Math.PI * ease(time, 1.02, 1.42))
     const catchUp = ease(time, 1.11, 1.36)
     const haul = ease(time, 1.34, 1.71)
-    const advance = 1.40 * p
+    const advance = 1.4 * p
     rig.rest()
     orange.position.x += advance + 0.09 * catchUp
     orange.position.y += height - 0.125 * load - 0.112 * absorb
@@ -150,20 +170,28 @@ export function orangeJump(scene: T.Scene) {
     const tuck = 0.31 * air
     rig.settle([
       v(advance + 0.22 * air, height + tuck * 0.56, 0.12 * air + 0.08 * catchUp),
-      v(advance - 0.30 * air + 0.34 * catchUp, height + tuck, -0.09 * air - 0.06 * catchUp),
+      v(advance - 0.3 * air + 0.34 * catchUp, height + tuck, -0.09 * air - 0.06 * catchUp),
     ])
     arms[0].aim(
-      v(orange.position.x + 0.29 + 0.31 * catchUp, 0.92 + height - 0.39 * catchUp + 0.33 * haul, 1.01),
+      v(
+        orange.position.x + 0.29 + 0.31 * catchUp,
+        0.92 + height - 0.39 * catchUp + 0.33 * haul,
+        1.01,
+      ),
       v(orange.position.x - 0.22, 0.98 + height, 1.21),
     )
     arms[1].aim(
-      v(orange.position.x - 0.36 - 0.15 * load + 0.38 * air + 0.19 * catchUp, 0.92 + height + 0.25 * air, 0.57 - 0.11 * air),
+      v(
+        orange.position.x - 0.36 - 0.15 * load + 0.38 * air + 0.19 * catchUp,
+        0.92 + height + 0.25 * air,
+        0.57 - 0.11 * air,
+      ),
       v(orange.position.x - 0.52, 0.84 + height, 0.42),
     )
     orient(arms[0].end, new T.Euler(-0.23 + 0.31 * catchUp - 0.44 * haul, 0.98, 0.19))
     hook.getWorldPosition(latch)
     latch.y = Math.max(0.07, latch.y - 0.082)
-    scrap.position.copy(where).lerp(latch, ease(time, 1.32, 1.50))
+    scrap.position.copy(where).lerp(latch, ease(time, 1.32, 1.5))
     scrap.rotation.z = -0.24 * haul
   }
 }

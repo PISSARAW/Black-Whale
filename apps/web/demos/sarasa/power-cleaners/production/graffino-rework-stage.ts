@@ -34,23 +34,50 @@ export function cast(parent: T.Object3D, root: T.Group) {
     const handed = side as 'left' | 'right'
     return part(root, 'shoulder-' + handed) ? reachJoint(root, 'arm', handed) : undefined
   })
-  return { root, wrists, reset: preserveRig(root), head: part(root, 'head'),
-    mouth: part(root, 'face-mouth'), feet: joint('foot').filter((v): v is T.Object3D => Boolean(v)),
-    hips: joint('hip'), knees: joint('knee'), arms: joint('shoulder'), elbows: joint('elbow') }
+  return {
+    root,
+    wrists,
+    reset: preserveRig(root),
+    head: part(root, 'head'),
+    mouth: part(root, 'face-mouth'),
+    feet: joint('foot').filter((v): v is T.Object3D => Boolean(v)),
+    hips: joint('hip'),
+    knees: joint('knee'),
+    arms: joint('shoulder'),
+    elbows: joint('elbow'),
+  }
 }
 export type Actor = ReturnType<typeof cast>
 
 export function cleaner(parent: T.Object3D, id: string, armor = false) {
-  return cast(parent, makeCleaner(cleaners.find((item) => item.id === id)!, armor).root)
+  return cast(
+    parent,
+    makeCleaner(
+      cleaners.find((item) => item.id === id)!,
+      armor,
+    ).root,
+  )
 }
 
-export function visitor(parent: T.Object3D, cue: { id: string; color: number; skin: number; scale: number }) {
+export function visitor(
+  parent: T.Object3D,
+  cue: { id: string; color: number; skin: number; scale: number },
+) {
   const unit = makeWitness(cue.id, cue.color, cue.skin).root
   unit.scale.setScalar(cue.scale)
   return cast(parent, unit)
 }
 
-type Pose = { at: Point; yaw: number; t: number; speed?: number; hand?: number; crouch?: number; gaze?: number; jaw?: number }
+type Pose = {
+  at: Point
+  yaw: number
+  t: number
+  speed?: number
+  hand?: number
+  crouch?: number
+  gaze?: number
+  jaw?: number
+}
 
 export function act(person: Actor, pose: Pose) {
   const { at, yaw, t, speed = 0, hand = 0, crouch = 0, gaze = 0, jaw = 0 } = pose
@@ -60,21 +87,26 @@ export function act(person: Actor, pose: Pose) {
   const swing = Math.sin(t * 7.9) * speed
   for (const [i, sign] of [1, -1].entries()) {
     const move = swing * sign
-    const [leg, knee, arm, elbow] = [person.hips[i], person.knees[i], person.arms[i], person.elbows[i]]
-    if (leg) leg.rotation.x += .47 * move - .28 * crouch
-    if (knee) knee.rotation.x += .41 * Math.max(move, 0) + .57 * crouch
+    const [leg, knee, arm, elbow] = [
+      person.hips[i],
+      person.knees[i],
+      person.arms[i],
+      person.elbows[i],
+    ]
+    if (leg) leg.rotation.x += 0.47 * move - 0.28 * crouch
+    if (knee) knee.rotation.x += 0.41 * Math.max(move, 0) + 0.57 * crouch
     if (arm) {
-      arm.rotation.x -= .16 + .34 * move + (i ? .52 : .28) * hand
-      arm.rotation.z += -.11 * sign
+      arm.rotation.x -= 0.16 + 0.34 * move + (i ? 0.52 : 0.28) * hand
+      arm.rotation.z += -0.11 * sign
     }
-    if (elbow) elbow.rotation.x -= .18 + .44 * hand
+    if (elbow) elbow.rotation.x -= 0.18 + 0.44 * hand
   }
   if (person.head) {
     person.head.rotation.y += gaze
-    person.head.rotation.x += .14 * crouch + .021 * Math.sin(t * 3.2)
+    person.head.rotation.x += 0.14 * crouch + 0.021 * Math.sin(t * 3.2)
   }
-  if (person.mouth) person.mouth.scale.y = .79 + 2 * jaw
-  if (person.feet.length) settleOn(person.root, person.feet, at[1] + .006)
+  if (person.mouth) person.mouth.scale.y = 0.79 + 2 * jaw
+  if (person.feet.length) settleOn(person.root, person.feet, at[1] + 0.006)
   else person.root.position.y = at[1]
 }
 
@@ -85,24 +117,32 @@ export function grip(person: Actor, aim: Point, index = 1) {
   const here = shoulder.getWorldPosition(new T.Vector3())
   const target = new T.Vector3(...aim)
   const reach = target.clone().sub(here)
-  if (reach.lengthSq() > .70 * .70) target.copy(here).add(reach.setLength(.70))
-  wrist.aim(target, here.clone().add(new T.Vector3(index ? .25 : -.25, -.40, .20)))
+  if (reach.lengthSq() > 0.7 * 0.7) target.copy(here).add(reach.setLength(0.7))
+  wrist.aim(target, here.clone().add(new T.Vector3(index ? 0.25 : -0.25, -0.4, 0.2)))
 }
 
 export function ticket(parent: T.Object3D, hue = 0xeec976) {
   const prop = group('billet', parent)
-  box(prop, 'carton', [.135, .009, .079], [0, 0, 0], hue)
-  box(prop, 'impression', [.072, .008, .016], [0, .006, .01], 0xa45559)
+  box(prop, 'carton', { size: [0.135, 0.009, 0.079], at: [0, 0, 0], color: hue })
+  box(prop, 'impression', { size: [0.072, 0.008, 0.016], at: [0, 0.006, 0.01], color: 0xa45559 })
   return prop
 }
 
 export function flood(parent: T.Object3D, label: string, count: number) {
   return Array.from({ length: count }, (_, i) =>
-    oval(parent, label, [.07 + (i % 5) * .026, .035 + i % 3 * .012, .094], [0, 0, 0],
-      label.includes('mousse') ? 0xf6e9e9 : i % 3 ? 0xa64aba : 0x7d4594, .18))
+    oval(parent, label, {
+      radii: [0.07 + (i % 5) * 0.026, 0.035 + (i % 3) * 0.012, 0.094],
+      at: [0, 0, 0],
+      color: label.includes('mousse') ? 0xf6e9e9 : i % 3 ? 0xa64aba : 0x7d4594,
+      metal: 0.18,
+    }),
+  )
 }
 
-export function board(parent: T.Object3D, cue: { at: Point; text: string; size: [number, number]; ink?: string }) {
+export function board(
+  parent: T.Object3D,
+  cue: { at: Point; text: string; size: [number, number]; ink?: string },
+) {
   const canvas = document.createElement('canvas')
   canvas.width = 512
   canvas.height = 192

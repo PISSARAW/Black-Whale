@@ -78,14 +78,22 @@ function corridor(scene: THREE.Scene) {
 function classroom() {
   const desks = new BanquetDetailBuilder(THREE)
   const chairs = new BanquetDetailBuilder(THREE)
-  for (const [x, z] of [[-2.37, 1.03], [-2.37, -0.29], [-2.37, -1.64], [-0.89, -0.45],
-    [-0.89, -1.89], [pakuX, -1.86], [1.73, -2.22]]) {
+  for (const [x, z] of [
+    [-2.37, 1.03],
+    [-2.37, -0.29],
+    [-2.37, -1.64],
+    [-0.89, -0.45],
+    [-0.89, -1.89],
+    [pakuX, -1.86],
+    [1.73, -2.22],
+  ]) {
     desks.box([0.98, 0.059, 0.52], { at: [x, 0.687, z], colour: 0x997c5e })
-    desks.box([0.90, 0.129, 0.052], { at: [x, 0.598, z - 0.225], colour: 0x785c48 })
+    desks.box([0.9, 0.129, 0.052], { at: [x, 0.598, z - 0.225], colour: 0x785c48 })
     for (const side of [-1, 1]) {
       for (const depth of [-1, 1]) {
         desks.box([0.053, 0.635, 0.053], {
-          at: [x + 0.417 * side, 0.32, z + 0.203 * depth], colour: 0x5d503e,
+          at: [x + 0.417 * side, 0.32, z + 0.203 * depth],
+          colour: 0x5d503e,
         })
       }
     }
@@ -96,7 +104,10 @@ function classroom() {
     chairs.box([0.38, 0.22, 0.052], { at: [x, 0.62, seatBack], colour: 0x8c6e51 })
     for (const side of [-1, 1]) {
       chairs.box([0.042, 0.72, 0.044], { at: [x + 0.156 * side, 0.36, seatBack], colour: 0x5d503e })
-      chairs.box([0.042, 0.35, 0.044], { at: [x + 0.156 * side, 0.18, seatZ * 2 - seatBack], colour: 0x5d503e })
+      chairs.box([0.042, 0.35, 0.044], {
+        at: [x + 0.156 * side, 0.18, seatZ * 2 - seatBack],
+        colour: 0x5d503e,
+      })
     }
   }
   const furniture = new THREE.Group()
@@ -230,13 +241,13 @@ function playPaku(stage: AvEncounter, t: number, jaw: number) {
   const { model } = cast
   const recognizes = smoothstep(t, 141.59, 142.6)
   const rise = smoothstep(t, 144.07, encounterEnd)
-  const wave = smoothstep(t, 143.15, 143.50) * (1 - smoothstep(t, 143.94, 144.42))
+  const wave = smoothstep(t, 143.15, 143.5) * (1 - smoothstep(t, 143.94, 144.42))
   const sway = Math.sin((t - 143.35) * 13.4) * wave
   model.root.position.set(pakuX, lerp(-0.25, 0.025, rise), pakuSeatZ + 0.19 * rise)
   model.root.rotation.y = -0.57 - 0.24 * recognizes
   model.animate(t, 'idle', {
     motion(rig) {
-      rig.figure.rotation.x += 0.10 * (1 - rise)
+      rig.figure.rotation.x += 0.1 * (1 - rise)
       rig.head.rotation.y -= 0.26 * recognizes
       rig.head.rotation.x -= 0.11 * recognizes
       for (const side of [0, 1]) {
@@ -250,22 +261,32 @@ function playPaku(stage: AvEncounter, t: number, jaw: number) {
     },
   })
   for (const side of [0, 1]) {
-    const point = model.root.localToWorld(new THREE.Vector3(side ? 0.11 : -0.11, 0, 0.27 - 0.12 * rise))
+    const point = model.root.localToWorld(
+      new THREE.Vector3(side ? 0.11 : -0.11, 0, 0.27 - 0.12 * rise),
+    )
     point.y = 0.047
     placeKuroroFoot(cast, { point, yaw: model.root.rotation.y, pitch: 0 }, side)
   }
   humanHandRig(model.joints.hands[0])?.pose('guard', 0.04 * wave)
-  drawExpressionFace(face, {
-    ...EXPRESSION_REST,
-    eye: 0.93 + 0.14 * recognizes,
-    jaw,
-    gaze: -0.44 * recognizes,
-    smile: 0.63 * recognizes,
-    brow: 0.13 - 0.29 * recognizes,
-  }, t)
+  drawExpressionFace(
+    face,
+    {
+      ...EXPRESSION_REST,
+      eye: 0.93 + 0.14 * recognizes,
+      jaw,
+      gaze: -0.44 * recognizes,
+      smile: 0.63 * recognizes,
+      brow: 0.13 - 0.29 * recognizes,
+    },
+    t,
+  )
 }
 
-export function playAvEncounter(stage: AvEncounter, t: number, voice: readonly (number | undefined)[]) {
+export function playAvEncounter(
+  stage: AvEncounter,
+  t: number,
+  voice: readonly (number | undefined)[],
+) {
   const motion = thresholdTime(t)
   stage.door.rotation.y = 1.38 * smoothstep(motion, turnKnob, 138.84)
   playHallKuroro(stage, motion, voice[2] ?? 0)
@@ -275,9 +296,13 @@ export function playAvEncounter(stage: AvEncounter, t: number, voice: readonly (
 export function avEncounterCamera(camera: THREE.PerspectiveCamera, stage: AvEncounter, t: number) {
   const at = stage.kuroro.cast.model.root.position
   const motion = corridorTime(t)
-  if (motion < 136.50) {
-    const follow = smoothstep(motion, corridorStart, 136.50)
-    camera.position.set(at.x + 0.92 - 0.52 * follow, 1.09 + 0.21 * follow, at.z + 1.38 + 0.2 * follow)
+  if (motion < 136.5) {
+    const follow = smoothstep(motion, corridorStart, 136.5)
+    camera.position.set(
+      at.x + 0.92 - 0.52 * follow,
+      1.09 + 0.21 * follow,
+      at.z + 1.38 + 0.2 * follow,
+    )
     camera.lookAt(doorX - 0.1, 1.23, lerp(at.z - 1.08, 3.24, follow))
     return lerp(33, 39, follow)
   }
@@ -294,7 +319,7 @@ export function avEncounterCamera(camera: THREE.PerspectiveCamera, stage: AvEnco
   }
   if (t < greetingCut) {
     camera.position.set(at.x + 0.72, 1.43, at.z - 1.29)
-    camera.lookAt(at.x + 0.02, 1.30, at.z)
+    camera.lookAt(at.x + 0.02, 1.3, at.z)
     return 55
   }
   const paku = stage.paku.cast.model.root.position

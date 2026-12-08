@@ -37,8 +37,13 @@ function makeRecordingTable(scene: THREE.Scene) {
     box([0.158, 0.009, 0.152], [1.495, 1.001, -0.212], dark),
     box([0.11, 0.005, 0.067], [1.495, 1.01, -0.235], 0x807567),
   )
-  for (const z of [-0.249, -0.213, -0.118]) table.add(box([0.056, 0.014, 0.025], [buttonCentre.x, 1.005, z], dark))
-  const button = box([0.052, 0.025, 0.027], [buttonCentre.x, buttonCentre.y, buttonCentre.z], 0xa43d37)
+  for (const z of [-0.249, -0.213, -0.118])
+    table.add(box([0.056, 0.014, 0.025], [buttonCentre.x, 1.005, z], dark))
+  const button = box(
+    [0.052, 0.025, 0.027],
+    [buttonCentre.x, buttonCentre.y, buttonCentre.z],
+    0xa43d37,
+  )
   button.name = 'touche-enregistrement'
   const lamp = box([0.019, 0.009, 0.013], [1.42, 1.001, -0.087], 0x6a2b25)
   const graphite = new THREE.MeshStandardMaterial({ color: dark, roughness: 0.85 })
@@ -49,15 +54,26 @@ function makeRecordingTable(scene: THREE.Scene) {
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.027, 0.019, 0.126, 16), graphite)
   body.position.set(1.229, 1.061, -0.445)
   body.rotation.z = Math.PI / 2.45
-  const grille = new THREE.Mesh(new THREE.SphereGeometry(0.034, 16, 10), new THREE.MeshStandardMaterial({ color: 0x81807b, roughness: 0.78 }))
+  const grille = new THREE.Mesh(
+    new THREE.SphereGeometry(0.034, 16, 10),
+    new THREE.MeshStandardMaterial({ color: 0x81807b, roughness: 0.78 }),
+  )
   grille.position.set(1.17, 1.08, -0.445)
   const cable = new THREE.CatmullRomCurve3([
     new THREE.Vector3(1.29, 1.045, -0.445),
     new THREE.Vector3(1.39, 0.824, -0.451),
-    new THREE.Vector3(1.57, 0.802, -0.40),
+    new THREE.Vector3(1.57, 0.802, -0.4),
     new THREE.Vector3(1.59, 0.89, -0.33),
   ])
-  table.add(button, lamp, pole, foot, body, grille, new THREE.Mesh(new THREE.TubeGeometry(cable, 20, 0.005, 6), graphite))
+  table.add(
+    button,
+    lamp,
+    pole,
+    foot,
+    body,
+    grille,
+    new THREE.Mesh(new THREE.TubeGeometry(cable, 20, 0.005, 6), graphite),
+  )
   scene.add(table)
   return { button, lamp }
 }
@@ -169,10 +185,16 @@ function kuroroAtMicrophone(stage: Room, t: number, jaw: number) {
   const hand = model.joints.hands[1]
   const world = hand.getWorldQuaternion(new THREE.Quaternion())
   const direction = new THREE.Vector3(0, -1, 0).applyQuaternion(world)
-  const aim = stage.button.position.clone().add(new THREE.Vector3(0, 0.013, 0))
-    .sub(hand.getWorldPosition(new THREE.Vector3())).normalize()
+  const aim = stage.button.position
+    .clone()
+    .add(new THREE.Vector3(0, 0.013, 0))
+    .sub(hand.getWorldPosition(new THREE.Vector3()))
+    .normalize()
   const turn = new THREE.Quaternion().setFromUnitVectors(direction, aim)
-  const desired = hand.parent!.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(turn.multiply(world))
+  const desired = hand
+    .parent!.getWorldQuaternion(new THREE.Quaternion())
+    .invert()
+    .multiply(turn.multiply(world))
   hand.quaternion.slerp(desired, switchOn)
   expression(kuroro, t, {
     jaw,
@@ -269,7 +291,12 @@ function salassaWithPages(stage: Room, t: number, jaw: number) {
   const composure = smoothstep(t, 17.04, 18.27)
   const breath = accent(t, [18.18, 18.65, 18.94, 19.56])
   const resolve = smoothstep(t, 18.98, 19.68)
-  const take = accent(t, [takeHandoff + 0.12, takeHandoff + 0.62, takeHandoff + 1.49, takeHandoff + 2.27])
+  const take = accent(t, [
+    takeHandoff + 0.12,
+    takeHandoff + 0.62,
+    takeHandoff + 1.49,
+    takeHandoff + 2.27,
+  ])
   model.root.position.set(0.145, 0, 0.66)
   model.root.rotation.y = 1.58 + 0.23 * check - 0.21 * alarm - 0.16 * brace
   model.animate(t + 240, 'idle', {
@@ -366,11 +393,7 @@ export function playRecordingRoom(stage: Room, t: number, voice: Voice) {
 export function recordingRoomFeed(stage: Room, renderer: THREE.WebGLRenderer, t: number) {
   renderer.localClippingEnabled = true
   if (t < playStart) return
-  updateRangerBroadcast(
-    stage.broadcast,
-    renderer,
-    0.42 + t - playStart,
-  )
+  updateRangerBroadcast(stage.broadcast, renderer, 0.42 + t - playStart)
 }
 
 export function recordingRoomCamera(camera: THREE.PerspectiveCamera, t: number) {

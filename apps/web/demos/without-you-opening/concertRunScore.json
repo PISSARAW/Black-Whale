@@ -2,7 +2,13 @@
   "fps": 24,
   "duration": 20,
   "dialogue": [
-    { "speaker": "melody-thought", "at": 8.56, "text": "Run. As fast as you can.", "speed": 1.03, "quiet": true }
+    {
+      "speaker": "melody-thought",
+      "at": 8.56,
+      "text": "Run. As fast as you can.",
+      "speed": 1.03,
+      "quiet": true
+    }
   ],
   "phrase": [
     [0.86, 1.67, 81, 0.81],

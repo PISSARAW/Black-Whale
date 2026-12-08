@@ -5,7 +5,15 @@ import { humanHandRig } from '../../src/lib/tour/humanHandRig'
 import { ease, face, performer, type Performer } from './cast'
 import { arc, progress, walk, type MouthAt } from './passage'
 import { holdFlute } from './rehearsal'
-import { announce, audience, holdHostMic, joinHands, poseTwins, sundayBanquetFrame, sundayBanquetStage } from './sundayBanquet'
+import {
+  announce,
+  audience,
+  holdHostMic,
+  joinHands,
+  poseTwins,
+  sundayBanquetFrame,
+  sundayBanquetStage,
+} from './sundayBanquet'
 import { poseSundayPiano, stageFloor } from './sundayPiano'
 import { touch } from './wormMotion'
 
@@ -19,9 +27,14 @@ function earpieces(who: Performer) {
     const piece = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), earColour)
     piece.name = side < 0 ? 'concert-earplug-left' : 'concert-earplug-right'
     piece.scale.set(0.87, 0.83, 0.74)
-    const ear = who.head.children.find((child) => child instanceof THREE.Mesh &&
-      child.geometry.type === 'SphereGeometry' && child.position.x * side > 0.12 &&
-      Math.abs(child.position.y + 0.025) < 0.001 && Math.abs(child.position.z) < 0.001)
+    const ear = who.head.children.find(
+      (child) =>
+        child instanceof THREE.Mesh &&
+        child.geometry.type === 'SphereGeometry' &&
+        child.position.x * side > 0.12 &&
+        Math.abs(child.position.y + 0.025) < 0.001 &&
+        Math.abs(child.position.z) < 0.001,
+    )
     piece.position.copy(ear?.position ?? v(side * 0.156, -0.025, 0))
     piece.position.add(v(side * 0.017, 0.002, 0.012))
     piece.userData.earContact = piece.position.clone()
@@ -35,12 +48,12 @@ function fitEarpieces(t: number, who: Performer, pieces: THREE.Mesh[]) {
   for (const [index, piece] of pieces.entries()) {
     const offset = 0.24 * index
     const arrives = 12.36 + offset
-    const press = arc(t, [11.30 + offset, arrives, 12.82 + offset, 13.88 + offset])
+    const press = arc(t, [11.3 + offset, arrives, 12.82 + offset, 13.88 + offset])
     const earContact = piece.userData.earContact as THREE.Vector3
     const side = index ? 1 : -1
     const facing = who.head.getWorldQuaternion(new THREE.Quaternion())
     touch(who, index, {
-      point: who.head.localToWorld(earContact.clone().add(v(side * 0.064, -0.060, 0.037))),
+      point: who.head.localToWorld(earContact.clone().add(v(side * 0.064, -0.06, 0.037))),
       amount: 0.98 * press,
       fingers: v(-side * 0.33, 0.91, -0.21).applyQuaternion(facing),
       palm: v(-side * 0.86, 0.08, 0.41).applyQuaternion(facing),
@@ -53,9 +66,13 @@ function fitEarpieces(t: number, who: Performer, pieces: THREE.Mesh[]) {
       const joint = humanJointSlots(who.rig).hands[index]!
       const hand = humanHandRig(joint)
       const pinch = hand
-        ? hand.thumb.distal.getWorldPosition(v()).lerp(hand.fingers[index ? 3 : 0]!.distal.getWorldPosition(v()), 0.5)
+        ? hand.thumb.distal
+            .getWorldPosition(v())
+            .lerp(hand.fingers[index ? 3 : 0]!.distal.getWorldPosition(v()), 0.5)
         : joint.localToWorld(v(0, -0.048, 0.012))
-      piece.position.copy(who.head.worldToLocal(pinch)).lerp(earContact, ease(arrives - 0.13, arrives, t))
+      piece.position
+        .copy(who.head.worldToLocal(pinch))
+        .lerp(earContact, ease(arrives - 0.13, arrives, t))
     }
   }
 }
@@ -64,7 +81,7 @@ function guardActs(t: number, who: Performer) {
   who.update(t + 3.69)
   const notices = arc(t, [12.57, 13.27, 15.06, 15.97])
   who.head.rotation.y -= 0.71 * notices
-  who.head.rotation.x += 0.10 * notices
+  who.head.rotation.x += 0.1 * notices
   face(who, { t: t + 2.2, look: -0.53 * notices, details: { brow: 0.14 + 0.17 * notices } })
 }
 
@@ -76,7 +93,7 @@ function melodyActs(t: number, melody: Performer, flute: THREE.Object3D) {
   const breath = ease(19.24, 19.87, t)
   melody.update(t + 4.73)
   melody.root.position.set(3.09 - 3.49 * step, stageFloor, 27.02 - 0.23 * turn)
-  melody.root.rotation.y = -Math.PI / 2 - Math.PI / 2 * turn
+  melody.root.rotation.y = -Math.PI / 2 - (Math.PI / 2) * turn
   const pace = arc(t, [2.7, 3.45, 6.15, 6.97])
   walk(melody, 3.5 * step, 0.78 * pace)
   melody.rig.legs.forEach((leg, index) => {
@@ -87,7 +104,15 @@ function melodyActs(t: number, melody: Performer, flute: THREE.Object3D) {
   melody.head.rotation.x += 0.11 + 0.14 * bow - 0.064 * lift
   melody.head.rotation.y -= 0.082 * lift
   melody.rig.torso.position.y += 0.016 * breath
-  face(melody, { t: t + 0.6, look: -0.12, details: { brow: .09 + .24 * lift - .24 * breath, mouthPress: .13 + .19 * lift, eye: 1 - .96 * breath } })
+  face(melody, {
+    t: t + 0.6,
+    look: -0.12,
+    details: {
+      brow: 0.09 + 0.24 * lift - 0.24 * breath,
+      mouthPress: 0.13 + 0.19 * lift,
+      eye: 1 - 0.96 * breath,
+    },
+  })
   holdFlute(melody, flute, { lift, breath })
 }
 
@@ -110,8 +135,8 @@ function frame(t: number, camera: THREE.PerspectiveCamera, stage: ReturnType<typ
     camera.fov = 63
   } else if (t < 16.5) {
     const drift = ease(11.5, 16.5, t)
-    camera.position.set(7.30 + 0.04 * drift, 1.55, -15.13 - 0.05 * drift)
-    camera.lookAt(7.91, 1.53, -15.90)
+    camera.position.set(7.3 + 0.04 * drift, 1.55, -15.13 - 0.05 * drift)
+    camera.lookAt(7.91, 1.53, -15.9)
     camera.fov = 68
   } else {
     const drift = ease(16.5, 20, t)
@@ -136,7 +161,11 @@ function hostActs(t: number, host: Banquet['host'], mouthAt: MouthAt) {
 
 function setup() {
   const banquet = sundayBanquetStage()
-  const melody = performer({ id: 'melody', position: [3.09, stageFloor, 27.02], heading: -Math.PI / 2 })
+  const melody = performer({
+    id: 'melody',
+    position: [3.09, stageFloor, 27.02],
+    heading: -Math.PI / 2,
+  })
   const guard = performer({ id: 'royal-army-guard', position: [8.43, 0, -16.23], heading: 0.21 })
   const flute = melody.root.getObjectByName('signature-flute')!
   const { twins } = banquet

@@ -239,16 +239,19 @@ const cameras: Record<string, (p: number, t: number) => Frame> = {
     48 - 1.4 * p,
     -0.044 * (1 - p),
   ],
-  'P4-05': (p) => [
-    [0.07 * (1 - p), 4.44, 11.55 + 0.61 * p],
-    [0, 4.49, 0],
-    48,
-    0,
-  ],
+  'P4-05': (p) => [[0.07 * (1 - p), 4.44, 11.55 + 0.61 * p], [0, 4.49, 0], 48, 0],
 }
 
-export function codaCamera({ id, camera, phase, time }: {
-  id: string; camera: T.PerspectiveCamera; phase: number; time: number
+export function codaCamera({
+  id,
+  camera,
+  phase,
+  time,
+}: {
+  id: string
+  camera: T.PerspectiveCamera
+  phase: number
+  time: number
 }) {
   const [eye, target, fov, roll] = cameras[id](ease(phase, 0, 1), time)
   camera.position.set(...eye)
@@ -261,7 +264,7 @@ export function codaCamera({ id, camera, phase, time }: {
 export function codaTitle(ctx: CanvasRenderingContext2D, time: number) {
   const enter = ease(time, 0, 0.31)
   const { width, height } = ctx.canvas
-  const scale = width / 1280 * (0.84 + 0.16 * enter)
+  const scale = (width / 1280) * (0.84 + 0.16 * enter)
   ctx.save()
   ctx.translate(width * 0.5, height * 0.49 + 28 * (1 - enter))
   ctx.scale(scale, scale)

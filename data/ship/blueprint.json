@@ -1103,22 +1103,10 @@
       "source": "Ch. 358 — departure ceremony with Nasubi, Beyond and the heirs. Stage dimensions, crowd area and off-panel port scenery are reconstructed.",
       "sourceFr": "Chap. 358 — cérémonie de départ avec Nasubi, Beyond et les héritiers. Dimensions de l’estrade, aire du public et vues du port hors champ reconstituées.",
       "hull": [
-        [
-          -19,
-          -11
-        ],
-        [
-          19,
-          -11
-        ],
-        [
-          19,
-          19
-        ],
-        [
-          -19,
-          19
-        ]
+        [-19, -11],
+        [19, -11],
+        [19, 19],
+        [-19, 19]
       ]
     },
     {
@@ -1135,22 +1123,10 @@
       "source": "Ch. 374 and 383 — a heart-carved door opens on a small tunnel. The scalable inspection model reconstructs the unmeasured length and rib spacing.",
       "sourceFr": "Chap. 374 et 383 — une porte ornée d’un cœur ouvre sur un tunnel étroit. Le parcours d’inspection restitue sa longueur et ses nervures.",
       "hull": [
-        [
-          -1.16,
-          -7.0
-        ],
-        [
-          1.16,
-          -7.0
-        ],
-        [
-          1.16,
-          0.7
-        ],
-        [
-          -1.16,
-          0.7
-        ]
+        [-1.16, -7.0],
+        [1.16, -7.0],
+        [1.16, 0.7],
+        [-1.16, 0.7]
       ]
     }
   ],
@@ -9566,22 +9542,10 @@
       "ceiling": null,
       "envelope": null,
       "footprint": [
-        [
-          -19,
-          -11
-        ],
-        [
-          19,
-          -11
-        ],
-        [
-          19,
-          19
-        ],
-        [
-          -19,
-          19
-        ]
+        [-19, -11],
+        [19, -11],
+        [19, 19],
+        [-19, 19]
       ],
       "openAir": true
     },
@@ -9598,22 +9562,10 @@
       "ceiling": null,
       "envelope": null,
       "footprint": [
-        [
-          -1.16,
-          -7.0
-        ],
-        [
-          1.16,
-          -7.0
-        ],
-        [
-          1.16,
-          0.7
-        ],
-        [
-          -1.16,
-          0.7
-        ]
+        [-1.16, -7.0],
+        [1.16, -7.0],
+        [1.16, 0.7],
+        [-1.16, 0.7]
       ]
     }
   ],
@@ -10146,14 +10098,8 @@
       "to": "kakin-departure-festival",
       "kind": "door",
       "viewOnly": true,
-      "at": [
-        -109,
-        -33
-      ],
-      "atTo": [
-        0,
-        10
-      ],
+      "at": [-109, -33],
+      "atTo": [0, 10],
       "provenance": "inferred",
       "source": "Access from Tour's chapter view; this set depicts the quay before boarding.",
       "sourceFr": "Accès depuis le cadrage du chapitre dans Tour ; la scène se déroule à quai avant l’embarquement."
@@ -10163,14 +10109,8 @@
       "to": "magical-worm-tunnel",
       "kind": "door",
       "viewOnly": true,
-      "at": [
-        54.1,
-        -20
-      ],
-      "atTo": [
-        0,
-        0.2
-      ],
+      "at": [54.1, -20],
+      "atTo": [0, 0.2],
       "provenance": "inferred",
       "source": "Access from the chapter view; Magical Worm's Nen rules govern its in-world travel.",
       "sourceFr": "Accès depuis le cadrage du chapitre ; dans le récit, les déplacements suivent les règles de Nen de Magical Worm."
@@ -10620,10 +10560,7 @@
     {
       "a": "tier-1-royal-residential-corridor-aft",
       "b": "tier-1-route-b-landing",
-      "at": [
-        109,
-        -0.025
-      ],
+      "at": [109, -0.025],
       "width": 2.45,
       "reason": "Ch. 383 — passage on the evacuation route; its precise position on this floor is reconstructed.",
       "reasonFr": "Chap. 383 — passage de l’évasion ; son emplacement précis sur ce plan est reconstitué."
@@ -34249,14 +34186,8 @@
       "kind": "platform",
       "name": "Departure Stage",
       "nameFr": "Estrade du départ",
-      "at": [
-        0,
-        -3.6
-      ],
-      "size": [
-        15.4,
-        5.2
-      ],
+      "at": [0, -3.6],
+      "size": [15.4, 5.2],
       "rotation": 0,
       "base": 0,
       "height": 0.58,
@@ -34431,8 +34362,12 @@
       "kind": "platform",
       "name": "Stage tread",
       "nameFr": "Marche de l’estrade",
-      "at": [0, -0.80], "size": [6.25, 0.4],
-      "rotation": 0, "base": 0, "height": 0.56, "sides": null,
+      "at": [0, -0.8],
+      "size": [6.25, 0.4],
+      "rotation": 0,
+      "base": 0,
+      "height": 0.56,
+      "sides": null,
       "provenance": "inferred",
       "source": "Estimated approach to the ceremonial podium.",
       "sourceFr": "Accès à l’estrade reconstitué."
@@ -34443,8 +34378,12 @@
       "kind": "platform",
       "name": "Stage tread",
       "nameFr": "Marche de l’estrade",
-      "at": [0, -0.40], "size": [6.25, 0.4],
-      "rotation": 0, "base": 0, "height": 0.42, "sides": null,
+      "at": [0, -0.4],
+      "size": [6.25, 0.4],
+      "rotation": 0,
+      "base": 0,
+      "height": 0.42,
+      "sides": null,
       "provenance": "inferred",
       "source": "Stage access reconstructed.",
       "sourceFr": "Accès à l’estrade reconstitué."
@@ -34455,8 +34394,12 @@
       "kind": "platform",
       "name": "Stage tread",
       "nameFr": "Marche de l’estrade",
-      "at": [0, 0.000], "size": [6.25, 0.4],
-      "rotation": 0, "base": 0, "height": 0.28, "sides": null,
+      "at": [0, 0.0],
+      "size": [6.25, 0.4],
+      "rotation": 0,
+      "base": 0,
+      "height": 0.28,
+      "sides": null,
       "provenance": "inferred",
       "source": "Stage access reconstructed.",
       "sourceFr": "Accès à l’estrade reconstitué."
@@ -34467,8 +34410,12 @@
       "kind": "platform",
       "name": "Stage tread",
       "nameFr": "Marche de l’estrade",
-      "at": [0, 0.40], "size": [6.25, 0.4],
-      "rotation": 0, "base": 0, "height": 0.14, "sides": null,
+      "at": [0, 0.4],
+      "size": [6.25, 0.4],
+      "rotation": 0,
+      "base": 0,
+      "height": 0.14,
+      "sides": null,
       "provenance": "inferred",
       "source": "Stage access reconstructed.",
       "sourceFr": "Accès à l’estrade reconstitué."

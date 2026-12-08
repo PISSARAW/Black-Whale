@@ -27,7 +27,7 @@ function aim(t: number, camera: THREE.PerspectiveCamera, who: ReturnType<typeof 
   } else {
     const lowers = ease(17.5, 18.65, t)
     camera.position.set(-8.47, 1.01 - 0.09 * lowers, 6.65)
-    camera.lookAt(DOOR_X - 0.11, 1.00 - 0.29 * lowers, DOOR_Z + 0.41)
+    camera.lookAt(DOOR_X - 0.11, 1.0 - 0.29 * lowers, DOOR_Z + 0.41)
     camera.fov = 65 - 7 * lowers
   }
   camera.updateProjectionMatrix()

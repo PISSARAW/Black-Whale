@@ -227,7 +227,8 @@
                 >{$t.perspectives.factSubject(fact.predicate, fact.subjectId)}</span
               >
               <span class="text-white font-medium">{JSON.stringify(fact.value)}</span>
-              <span class="text-xs text-slate-400">{assertionLabel(fact, $t.compare.rowTypes)}</span>
+              <span class="text-xs text-slate-400">{assertionLabel(fact, $t.compare.rowTypes)}</span
+              >
               <AssertionSources evidence={fact.evidence} />
             </li>
           {/each}
@@ -273,7 +274,8 @@
                 >{$t.perspectives.factSubject(fact.predicate, fact.subjectId)}</span
               >
               <span class="text-white font-medium">{JSON.stringify(fact.value)}</span>
-              <span class="text-xs text-slate-400">{assertionLabel(fact, $t.compare.rowTypes)}</span>
+              <span class="text-xs text-slate-400">{assertionLabel(fact, $t.compare.rowTypes)}</span
+              >
               <AssertionSources evidence={fact.evidence} />
             </li>
           {/each}

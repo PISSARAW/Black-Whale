@@ -3,17 +3,27 @@ import * as THREE from 'three'
 function doorwayMask(aperture: THREE.Mesh) {
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(0x000000)
-  const opening = new THREE.Mesh(aperture.geometry, new THREE.MeshBasicMaterial({
-    color: 0xffffff, side: THREE.DoubleSide,
-  }))
+  const opening = new THREE.Mesh(
+    aperture.geometry,
+    new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      side: THREE.DoubleSide,
+    }),
+  )
   const door = aperture.parent!
   opening.position.copy(door.position)
-  opening.position.z = -.02
+  opening.position.z = -0.02
   opening.scale.copy(door.scale).multiplyScalar(1.004)
   const leaf = door.getObjectByName('magical-worm-door-leaf')!.children[0] as THREE.Mesh
-  const blank = new THREE.Mesh(leaf.geometry, new THREE.MeshBasicMaterial({
-    color: 0x000000, side: THREE.DoubleSide, depthTest: false, depthWrite: false,
-  }))
+  const blank = new THREE.Mesh(
+    leaf.geometry,
+    new THREE.MeshBasicMaterial({
+      color: 0x000000,
+      side: THREE.DoubleSide,
+      depthTest: false,
+      depthWrite: false,
+    }),
+  )
   blank.matrixAutoUpdate = false
   blank.renderOrder = 2
   scene.add(opening, blank)
@@ -29,7 +39,8 @@ function doorwayMask(aperture: THREE.Mesh) {
 
 function renderTargets(renderer: THREE.WebGLRenderer) {
   const { width, height } = renderer.domElement
-  const target = (type: THREE.TextureDataType) => new THREE.WebGLRenderTarget(width, height, { type })
+  const target = (type: THREE.TextureDataType) =>
+    new THREE.WebGLRenderTarget(width, height, { type })
   const withDepth = (type: THREE.TextureDataType) => {
     const pass = target(type)
     pass.depthTexture = new THREE.DepthTexture(width, height, THREE.UnsignedIntType)
@@ -103,7 +114,7 @@ export function horizonComposite(renderer: THREE.WebGLRenderer, aperture: THREE.
       renderer.render(cabin, camera)
     },
     drawDoorway(tunnel: THREE.Scene, camera: THREE.PerspectiveCamera) {
-      const inTunnel = camera.position.z > .04
+      const inTunnel = camera.position.z > 0.04
       material.uniforms.tunnelSide!.value = Number(inTunnel)
       if (!inTunnel) return
       renderer.setRenderTarget(target.tunnel)
@@ -131,23 +142,30 @@ export function skinExposure(root: THREE.Object3D, onSea: boolean) {
     const material = node.material.clone()
     material.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, light)
-      shader.vertexShader = 'varying vec3 inkPosition;\n' + shader.vertexShader.replace(
-        '#include <project_vertex>',
-        '#include <project_vertex>\ninkPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;',
-      )
-      shader.fragmentShader = `
+      shader.vertexShader =
+        'varying vec3 inkPosition;\n' +
+        shader.vertexShader.replace(
+          '#include <project_vertex>',
+          '#include <project_vertex>\ninkPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;',
+        )
+      shader.fragmentShader =
+        `
         varying vec3 inkPosition;
         uniform vec3 keyPoint;
         uniform float keyEnergy;
         uniform vec3 inkTint;
-      ` + shader.fragmentShader.replace('#include <opaque_fragment>', `
+      ` +
+        shader.fragmentShader.replace(
+          '#include <opaque_fragment>',
+          `
         vec3 normal = normalize(cross(dFdx(inkPosition), dFdy(inkPosition)));
         vec3 key = normalize(keyPoint - inkPosition);
         float edge = pow(1.0 - abs(dot(normal, normalize(cameraPosition - inkPosition))), 2.2);
         float lit = max(0.0, dot(normal, key)) * keyEnergy;
         outgoingLight *= inkTint * (0.56 + 0.48 * lit + 0.11 * edge);
         #include <opaque_fragment>
-      `)
+      `,
+        )
     }
     node.material = material
   })
@@ -160,8 +178,15 @@ export function skinExposure(root: THREE.Object3D, onSea: boolean) {
 export function sillReflection(scene: THREE.Scene) {
   const tint = new THREE.Color(0xf4b585)
   const material = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { tint: { value: tint }, water: { value: 0 }, swell: { value: 0 }, opening: { value: 1 } },
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: {
+      tint: { value: tint },
+      water: { value: 0 },
+      swell: { value: 0 },
+      opening: { value: 1 },
+    },
     vertexShader: `
       varying vec2 floorUv;
       void main() {
@@ -187,7 +212,7 @@ export function sillReflection(scene: THREE.Scene) {
   })
   const beam = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 1.58), material)
   beam.rotation.x = -Math.PI / 2
-  beam.position.set(0, 0.001, .813)
+  beam.position.set(0, 0.001, 0.813)
   scene.add(beam)
   return (t: number, swell: number, opening: number) => {
     material.uniforms.water!.value = t * 3.13

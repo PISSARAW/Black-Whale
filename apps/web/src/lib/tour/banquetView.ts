@@ -34,7 +34,13 @@ export function buildBanquetDetails(options: {
   const floor = floorOf(space, plan.tier)
   const structures = plan.structures.filter((structure) => structure.spaceId === spaceId)
   for (const table of structures.filter((structure) => structure.kind === 'table')) {
-    dressBanquetTable({ THREE, into, table, floor, frontLegs: options.detailMode === 'without-you-film' })
+    dressBanquetTable({
+      THREE,
+      into,
+      table,
+      floor,
+      frontLegs: options.detailMode === 'without-you-film',
+    })
   }
   const dais = structures.find((structure) => structure.id === `${BANQUET_SPACE}-throne-dais`)
   if (dais) dressBanquetThrone({ THREE, into, dais, floor })

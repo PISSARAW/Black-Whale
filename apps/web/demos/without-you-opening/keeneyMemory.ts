@@ -11,28 +11,41 @@ const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z)
 function familyFigure(child: boolean) {
   const id = child ? 'keeney-family-daughter' : 'keeney-family-wife'
   const seen: HumanLook = {
-    kind: 'avatar', id, spaceId: 'portrait', tierId: 'tier-1', at: [0, 0], y: 0,
-    size: 0.42, colour: 0xd1b09b, hidden: false, stage: 0,
+    kind: 'avatar',
+    id,
+    spaceId: 'portrait',
+    tierId: 'tier-1',
+    at: [0, 0],
+    y: 0,
+    size: 0.42,
+    colour: 0xd1b09b,
+    hidden: false,
+    stage: 0,
     human: { identity: id, pose: 'idle', role: 'witness', aura: 'none' },
   }
   const profile = {
     ...humanProfile(seen),
-    frame: child ? 'child' as const : 'adult' as const,
+    frame: child ? ('child' as const) : ('adult' as const),
     build: 'slim' as const,
     height: child ? 0.94 : 1.01,
     shoulders: child ? 0.93 : 0.86,
     hair: child ? 0x403530 : 0x47312b,
-    hairStyle: child ? 'ponytail' as const : 'long' as const,
-    clothing: child ? 'civilian' as const : 'gown' as const,
+    hairStyle: child ? ('ponytail' as const) : ('long' as const),
+    clothing: child ? ('civilian' as const) : ('gown' as const),
     jacket: child ? 0x9b7661 : 0x645f54,
-    shirt: 0xe1c8a2, trousers: 0x655854, skin: 0xd3ab8e,
+    shirt: 0xe1c8a2,
+    trousers: 0x655854,
+    skin: 0xd3ab8e,
   }
-  const figure = buildHumanFigure({ THREE, seen, profile, glow: (color, opacity) =>
-    new THREE.MeshBasicMaterial({ color, opacity, transparent: true }),
+  const figure = buildHumanFigure({
+    THREE,
+    seen,
+    profile,
+    glow: (color, opacity) => new THREE.MeshBasicMaterial({ color, opacity, transparent: true }),
   })
   figure.root.position.set(child ? 0.29 : -0.24, 0, child ? 0.18 : 0)
   figure.root.scale.setScalar(child ? 0.84 : 1)
-  figure.root.rotation.y = child ? -0.13 : 0.20
+  figure.root.rotation.y = child ? -0.13 : 0.2
   figure.animate(child ? 1.2 : 0.4)
   figure.lod.far.visible = false
   figure.lod.near.visible = true
@@ -44,7 +57,12 @@ function portrait(renderer: THREE.WebGLRenderer) {
   scene.background = new THREE.Color(0x927f65)
   const key = new THREE.DirectionalLight(0xffdec0, 2)
   key.position.set(-2.33, 4, 3)
-  scene.add(familyFigure(false), familyFigure(true), key, new THREE.HemisphereLight(0xf8e2cb, 0x79746f, 1.4))
+  scene.add(
+    familyFigure(false),
+    familyFigure(true),
+    key,
+    new THREE.HemisphereLight(0xf8e2cb, 0x79746f, 1.4),
+  )
   const camera = new THREE.PerspectiveCamera(33, 1, 0.03, 15)
   camera.position.set(0, 1.35, 2.54)
   camera.lookAt(0.003, 1.28, 0)
@@ -67,8 +85,21 @@ function dialGraphic() {
   ink.textAlign = 'center'
   ink.textBaseline = 'middle'
   ink.fillStyle = '#40363a'
-  for (const [i, text] of ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'].entries()) {
-    const angle = i * Math.PI / 6
+  for (const [i, text] of [
+    'XII',
+    'I',
+    'II',
+    'III',
+    'IV',
+    'V',
+    'VI',
+    'VII',
+    'VIII',
+    'IX',
+    'X',
+    'XI',
+  ].entries()) {
+    const angle = (i * Math.PI) / 6
     ink.fillText(text, 172 * Math.sin(angle), -172 * Math.cos(angle))
   }
   ink.lineCap = 'round'
@@ -89,7 +120,10 @@ function caseDisc(map: THREE.Texture, gold: THREE.MeshStandardMaterial, rear: bo
   const back = new THREE.Mesh(new THREE.CylinderGeometry(0.106, 0.106, 0.018, 40), gold)
   back.rotation.x = Math.PI / 2
   holder.add(back)
-  const face = new THREE.Mesh(new THREE.CircleGeometry(0.091, 48), new THREE.MeshBasicMaterial({ map }))
+  const face = new THREE.Mesh(
+    new THREE.CircleGeometry(0.091, 48),
+    new THREE.MeshBasicMaterial({ map }),
+  )
   face.position.z = rear ? -0.011 : 0.011
   face.rotation.y = rear ? Math.PI : 0
   holder.add(face)
@@ -100,7 +134,7 @@ function pocketWatch(renderer: THREE.WebGLRenderer) {
   const root = new THREE.Group()
   root.scale.setScalar(0.58)
   const hinge = new THREE.Group()
-  const gold = new THREE.MeshStandardMaterial({ color: 0xc1a06e, roughness: 0.30, metalness: 0.50 })
+  const gold = new THREE.MeshStandardMaterial({ color: 0xc1a06e, roughness: 0.3, metalness: 0.5 })
   const body = caseDisc(dialGraphic(), gold, false)
   const lid = caseDisc(portrait(renderer), gold, true)
   const bow = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.0056, 9, 20), gold)
@@ -113,7 +147,7 @@ function pocketWatch(renderer: THREE.WebGLRenderer) {
 }
 
 function holdWatch(t: number, who: Performer, watch: ReturnType<typeof pocketWatch>) {
-  const releases = ease(11.51, 12.20, t) * (1 - ease(25.97, 27.34, t))
+  const releases = ease(11.51, 12.2, t) * (1 - ease(25.97, 27.34, t))
   const gives = ease(12.62, 13.41, t)
   watch.root.position.set(-4.25 - 0.018 * gives, 0.991 + 0.026 * gives, 0.574 + 0.029 * gives)
   watch.root.rotation.set(-0.58 - 0.05 * gives, -0.89 + 0.07 * gives, 0.047, 'YXZ')
@@ -124,7 +158,7 @@ function holdWatch(t: number, who: Performer, watch: ReturnType<typeof pocketWat
     amount: 0.99,
     fingers: v(-0.37, 0.88, 0.215).applyQuaternion(facing),
     palm: v(0.24, 0.16, 0.9).applyQuaternion(facing),
-    pole: who.root.localToWorld(v(0.40, 0.74, -0.035)),
+    pole: who.root.localToWorld(v(0.4, 0.74, -0.035)),
     pose: 'book',
   })
   const opens = arc(t, [11.25, 11.48, 12.18, 12.61]) + arc(t, [25.55, 25.96, 27.36, 27.91])
@@ -146,7 +180,11 @@ export function keeneyMemoryStage(renderer: THREE.WebGLRenderer) {
   return { ...room, keeney, watch }
 }
 
-export function poseKeeneyMemory(t: number, stage: ReturnType<typeof keeneyMemoryStage>, mouthAt: MouthAt) {
+export function poseKeeneyMemory(
+  t: number,
+  stage: ReturnType<typeof keeneyMemoryStage>,
+  mouthAt: MouthAt,
+) {
   const { who, keeney, watch } = stage
   const looksUp = ease(15.56, 17.92, t)
   const takesItIn = ease(17.4, 19.49, t)
@@ -158,20 +196,33 @@ export function poseKeeneyMemory(t: number, stage: ReturnType<typeof keeneyMemor
   face(who, {
     t: t + 18.1,
     look: 0.13 + 0.23 * looksUp,
-    details: { brow: 0.14 + 0.22 * takesItIn, gazeY: -0.009 + 0.013 * looksUp, mouthPress: 0.17 + 0.07 * takesItIn, frown: 0.19 * takesItIn },
+    details: {
+      brow: 0.14 + 0.22 * takesItIn,
+      gazeY: -0.009 + 0.013 * looksUp,
+      mouthPress: 0.17 + 0.07 * takesItIn,
+      frown: 0.19 * takesItIn,
+    },
   })
   keeney.update(t + 12.4)
   keeney.head.rotation.x += 0.135 - 0.076 * looksUp
-  face(keeney, { t: t + 29.06, mouth: mouthAt('keeney'), details: { brow: 0.18, mouthPress: 0.075 } })
+  face(keeney, {
+    t: t + 29.06,
+    mouth: mouthAt('keeney'),
+    details: { brow: 0.18, mouthPress: 0.075 },
+  })
   holdWatch(t, keeney, watch)
 }
 
-export function memoryFrame(t: number, camera: THREE.PerspectiveCamera, { who, watch }: ReturnType<typeof keeneyMemoryStage>) {
+export function memoryFrame(
+  t: number,
+  camera: THREE.PerspectiveCamera,
+  { who, watch }: ReturnType<typeof keeneyMemoryStage>,
+) {
   camera.up.set(0, 1, 0)
   if (t < 15) {
     const opening = ease(11.29, 12.32, t)
     const mark = watch.root.localToWorld(v(-0.09 * opening, 0.002, 0.005))
-    camera.position.copy(mark).add(v(-0.285 + 0.022 * opening, 0.160, 0.181))
+    camera.position.copy(mark).add(v(-0.285 + 0.022 * opening, 0.16, 0.181))
     camera.lookAt(mark.add(v(0, -0.023, 0)))
     camera.fov = 44
   } else {

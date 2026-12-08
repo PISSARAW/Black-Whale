@@ -9,26 +9,10 @@
           "frames": 40,
           "preparation": "civilOffice",
           "camera": {
-            "from": [
-              -1.7,
-              1.17,
-              3.02
-            ],
-            "to": [
-              0.18,
-              1.63,
-              2.67
-            ],
-            "look": [
-              -0.4,
-              1.01,
-              -0.02
-            ],
-            "endLook": [
-              0.48,
-              1.53,
-              -1.65
-            ],
+            "from": [-1.7, 1.17, 3.02],
+            "to": [0.18, 1.63, 2.67],
+            "look": [-0.4, 1.01, -0.02],
+            "endLook": [0.48, 1.53, -1.65],
             "fov": 44
           },
           "note": "À terre, un guichet civil ouvre les inscriptions. Le dossier passe sur le comptoir sous la silhouette officielle du Black Whale."
@@ -38,26 +22,10 @@
           "frames": 36,
           "preparation": "hunterAssignments",
           "camera": {
-            "from": [
-              -1.81,
-              1.41,
-              2.2
-            ],
-            "to": [
-              -1.25,
-              1.57,
-              2.0
-            ],
-            "look": [
-              -0.49,
-              1.22,
-              -0.06
-            ],
-            "endLook": [
-              -0.26,
-              1.35,
-              -0.18
-            ],
+            "from": [-1.81, 1.41, 2.2],
+            "to": [-1.25, 1.57, 2.0],
+            "look": [-0.49, 1.22, -0.06],
+            "endLook": [-0.26, 1.35, -0.18],
             "fov": 43
           },
           "note": "Kurapika et Melody préparent leurs dossiers de gardes en parallèle des inscriptions civiles, en référence au recrutement du chapitre 350."
@@ -73,26 +41,10 @@
           "frames": 32,
           "preparation": "royalTravel",
           "camera": {
-            "from": [
-              -0.91,
-              1.54,
-              2.04
-            ],
-            "to": [
-              -0.49,
-              1.61,
-              1.99
-            ],
-            "look": [
-              0.0,
-              1.35,
-              -0.34
-            ],
-            "endLook": [
-              0.07,
-              1.57,
-              -0.44
-            ],
+            "from": [-0.91, 1.54, 2.04],
+            "to": [-0.49, 1.61, 1.99],
+            "look": [0.0, 1.35, -0.34],
+            "endLook": [0.07, 1.57, -0.44],
             "fov": 41
           },
           "note": "Au palais, Nasubi fait sceller l’itinéraire du voyage royal. Le cachet reste un document de départ."
@@ -102,26 +54,10 @@
           "frames": 32,
           "preparation": "oitoLuggage",
           "camera": {
-            "from": [
-              1.32,
-              1.24,
-              2.2
-            ],
-            "to": [
-              0.96,
-              1.56,
-              1.93
-            ],
-            "look": [
-              0.14,
-              1.13,
-              -0.09
-            ],
-            "endLook": [
-              0.03,
-              1.47,
-              -0.39
-            ],
+            "from": [1.32, 1.24, 2.2],
+            "to": [0.96, 1.56, 1.93],
+            "look": [0.14, 1.13, -0.09],
+            "endLook": [0.03, 1.47, -0.39],
             "fov": 37
           },
           "note": "Dans une pièce à terre, Oito ferme sa mallette de voyage."
@@ -145,37 +81,17 @@
     "fx": [],
     "address": "exploreblackwhale.com/ship",
     "camera": {
-      "from": [
-        3.78,
-        1.62,
-        1.5
-      ],
-      "to": [
-        3.55,
-        1.64,
-        1.29
-      ],
-      "look": [
-        2.76,
-        1.48,
-        -1.64
-      ],
-      "endLook": [
-        2.77,
-        1.5,
-        -1.72
-      ],
+      "from": [3.78, 1.62, 1.5],
+      "to": [3.55, 1.64, 1.29],
+      "look": [2.76, 1.48, -1.64],
+      "endLook": [2.77, 1.5, -1.72],
       "fov": 42
     },
     "actors": [
       {
         "role": "guide",
         "pose": "presentShip",
-        "at": [
-          3.27,
-          0,
-          -1.2
-        ],
+        "at": [3.27, 0, -1.2],
         "turn": -0.21
       }
     ],

@@ -1,6 +1,25 @@
 import * as T from 'three'
-import { basinScrap, blockScrap, pinkLaps, redCableLoad, runningSquad, sameFrameMorph, throwScrap } from './tour-revision-action'
-import { blueJet, bridgeMark, cityPower, courtOrder, greenGrip, orangeHook, purpleRelease, releasePink, rotorCoupling, yellowBody } from './tour-revision-effects'
+import {
+  basinScrap,
+  blockScrap,
+  pinkLaps,
+  redCableLoad,
+  runningSquad,
+  sameFrameMorph,
+  throwScrap,
+} from './tour-revision-action'
+import {
+  blueJet,
+  bridgeMark,
+  cityPower,
+  courtOrder,
+  greenGrip,
+  orangeHook,
+  purpleRelease,
+  releasePink,
+  rotorCoupling,
+  yellowBody,
+} from './tour-revision-effects'
 
 const ease = T.MathUtils.smoothstep
 type Motion = (phase: number, time: number) => void
@@ -28,7 +47,17 @@ const actions: Record<string, (scene: T.Scene) => Motion> = {
   'P4-04': cityPower,
 }
 
-const replaced = new Set(['P2-04', 'P3-05', 'P3-02', 'P1-05', 'P2-02', 'P4-01', 'P2-06', 'P3-04', 'P4-03'])
+const replaced = new Set([
+  'P2-04',
+  'P3-05',
+  'P3-02',
+  'P1-05',
+  'P2-02',
+  'P4-01',
+  'P2-06',
+  'P3-04',
+  'P4-03',
+])
 
 export function revisionActors({ scene, id, effects }: Staging) {
   if (scene.userData.finalCut && replaced.has(id)) return
@@ -50,14 +79,20 @@ const cameras: Record<string, (frame: Shot) => void> = {
     camera.rotateX(0.095 * hit)
   },
   'P3-05': ({ camera, phase }) => {
-    shot(camera, [-1.17 + 0.99 * phase, 0.96 + 0.5 * phase, 3.34 - 0.14 * phase],
-      [-0.12 + 0.21 * phase, 1.66 + 0.14 * phase, 0.28])
+    shot(
+      camera,
+      [-1.17 + 0.99 * phase, 0.96 + 0.5 * phase, 3.34 - 0.14 * phase],
+      [-0.12 + 0.21 * phase, 1.66 + 0.14 * phase, 0.28],
+    )
     camera.fov = 49 - 6 * phase
     camera.rotateZ(-0.1 + 0.08 * phase)
   },
   'P1-04': ({ camera, phase }) => {
-    shot(camera, [0.26 - 0.18 * phase, 0.63 + 0.09 * phase, 2.48 - 0.14 * phase],
-      [-0.09, 0.49 - 0.07 * phase, 0.4])
+    shot(
+      camera,
+      [0.26 - 0.18 * phase, 0.63 + 0.09 * phase, 2.48 - 0.14 * phase],
+      [-0.09, 0.49 - 0.07 * phase, 0.4],
+    )
     camera.fov = 49
   },
   'P3-03': ({ camera, phase }) => {
@@ -71,13 +106,16 @@ const cameras: Record<string, (frame: Shot) => void> = {
     camera.position.x += 0.36 * exit
     camera.position.y += 0.15 * exit
     camera.position.z += 0.26 * exit
-    camera.rotateY(0.10 * exit)
+    camera.rotateY(0.1 * exit)
     camera.rotateZ(-0.08 * exit)
     camera.fov += 3 * exit
   },
   'P3-07': ({ camera, phase }) => {
-    shot(camera, [0.67 + 1.08 * phase, 0.61 + 0.24 * phase, 4.65 + 0.72 * phase],
-      [0.1 + 1.23 * phase, 1.04, 0.35])
+    shot(
+      camera,
+      [0.67 + 1.08 * phase, 0.61 + 0.24 * phase, 4.65 + 0.72 * phase],
+      [0.1 + 1.23 * phase, 1.04, 0.35],
+    )
     camera.rotateZ(0.07 - 0.11 * phase)
     camera.fov = 53
   },
@@ -89,14 +127,20 @@ const cameras: Record<string, (frame: Shot) => void> = {
   },
   'P3-09': ({ camera, time }) => {
     const reveal = ease(time, 0.48, 2.11)
-    shot(camera, [0.16 - 0.42 * reveal, 0.98 - 0.3 * reveal, 4.69 + 0.41 * reveal],
-      [0, 1.07 + 0.08 * reveal, -0.21])
+    shot(
+      camera,
+      [0.16 - 0.42 * reveal, 0.98 - 0.3 * reveal, 4.69 + 0.41 * reveal],
+      [0, 1.07 + 0.08 * reveal, -0.21],
+    )
     camera.fov = 44 - 1.2 * reveal
   },
   'P4-03': ({ camera, time }) => {
     const wide = ease(time, 0.74, 2.18)
-    shot(camera, [0.88 - 0.55 * wide, 3.66 + 0.74 * wide, 5.84 + 4.77 * wide],
-      [0, 4.43 + 0.07 * wide, 0.15])
+    shot(
+      camera,
+      [0.88 - 0.55 * wide, 3.66 + 0.74 * wide, 5.84 + 4.77 * wide],
+      [0, 4.43 + 0.07 * wide, 0.15],
+    )
     camera.fov = 39 + 10 * wide
   },
 }
@@ -107,8 +151,12 @@ export function revisionCamera(frame: Shot) {
 }
 
 export function revisionOverlay(ctx: CanvasRenderingContext2D, id: string, time: number) {
-  const pulse = id === 'P3-09' ? Math.exp(-((time - 0.58) ** 2) / 0.01)
-    : id === 'P4-05' ? 0.7 * Math.exp(-((time - 20 / 24) ** 2) / 0.006) : 0
+  const pulse =
+    id === 'P3-09'
+      ? Math.exp(-((time - 0.58) ** 2) / 0.01)
+      : id === 'P4-05'
+        ? 0.7 * Math.exp(-((time - 20 / 24) ** 2) / 0.006)
+        : 0
   if (pulse < 0.004) return
   const { width, height } = ctx.canvas
   const shine = ctx.createLinearGradient(0, height, width, 0)

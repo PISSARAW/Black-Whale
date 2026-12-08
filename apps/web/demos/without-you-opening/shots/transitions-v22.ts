@@ -64,7 +64,7 @@ export const emptyRoomApproach = {
       kacho.root.rotation.y = -0.69 - 0.26 * searches
       reset(kacho, 38 + t)
       walk(kacho, 0.95 * approaches, arc(t, [0.12, 0.57, 2.06, 2.53]))
-      kacho.rig.figure.rotation.x += .06 * arc(t, [.19, .62, 1.9, 2.45])
+      kacho.rig.figure.rotation.x += 0.06 * arc(t, [0.19, 0.62, 1.9, 2.45])
       groundStride(kacho)
       stage.shadeKacho()
       kacho.head.rotation.y -= 0.27 * searches

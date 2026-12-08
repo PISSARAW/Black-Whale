@@ -22,10 +22,22 @@ function farewell(t: number, { cast }: Bay, mouthAt: MouthAt) {
   keeney.head.rotation.y += 0.072 * goes
   kacho.head.rotation.y += 0.285 * turnsBack - 0.38 * goes
   fugetsu.head.rotation.x += 0.071 * arc(t, [6.19, 6.51, 6.72, 7.51])
-  face(keeney, { t: t + 74.14, smile: .32 * warmth + .62 * goodbye, mouth: mouthAt('keeney'),
-    details: { brow: .21 + .10 * warmth, mouthPress: .10, eye: .92 - .89 * goodbye } })
-  face(kacho, { t: t + 68.87, mouth: mouthAt('kacho'), details: { brow: 0.20 + 0.10 * turnsBack, mouthPress: 0.10 } })
-  face(fugetsu, { t: t + 70.74, mouth: mouthAt('fugetsu'), details: { brow: 0.25, mouthPress: 0.11 } })
+  face(keeney, {
+    t: t + 74.14,
+    smile: 0.32 * warmth + 0.62 * goodbye,
+    mouth: mouthAt('keeney'),
+    details: { brow: 0.21 + 0.1 * warmth, mouthPress: 0.1, eye: 0.92 - 0.89 * goodbye },
+  })
+  face(kacho, {
+    t: t + 68.87,
+    mouth: mouthAt('kacho'),
+    details: { brow: 0.2 + 0.1 * turnsBack, mouthPress: 0.1 },
+  })
+  face(fugetsu, {
+    t: t + 70.74,
+    mouth: mouthAt('fugetsu'),
+    details: { brow: 0.25, mouthPress: 0.11 },
+  })
 }
 
 export function approachHatch(t: number, stage: Bay) {
@@ -51,7 +63,8 @@ export function approachHatch(t: number, stage: Bay) {
   touch(kacho, 0, {
     point: hero.hatch!.root.getWorldPosition(v()).add(v(0.49, -0.25, 0.12)),
     amount: arc(t, [10.13, 10.67, 11.42, 11.76]),
-    fingers: v(-0.32, 0.41, -0.61), palm: v(-0.59, -0.27, -0.56),
+    fingers: v(-0.32, 0.41, -0.61),
+    palm: v(-0.59, -0.27, -0.56),
     pole: kacho.root.localToWorld(v(-0.45, 0.85, 0)),
     pose: 'book',
   })

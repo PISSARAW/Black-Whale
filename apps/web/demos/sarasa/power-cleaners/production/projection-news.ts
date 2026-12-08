@@ -27,11 +27,11 @@ function swings() {
     for (let link = 0; link < 39; link++) {
       const ring = new T.Mesh(chain, steel)
       ring.position.set(x, -0.022 - 0.0435 * link, 0)
-      ring.rotation.y = Math.PI / 2 * (link % 2)
+      ring.rotation.y = (Math.PI / 2) * (link % 2)
       seat.add(ring)
     }
   }
-  seat.add(box([0.54, 0.041, 0.30], [0, -1.72, 0], new T.MeshStandardMaterial({ color: 0x483a38 })))
+  seat.add(box([0.54, 0.041, 0.3], [0, -1.72, 0], new T.MeshStandardMaterial({ color: 0x483a38 })))
   frame.add(seat)
   return { frame, seat }
 }
@@ -41,23 +41,30 @@ function sceneOfPark() {
   const scene = new T.Scene()
   scene.background = new T.Color(0x21242f)
   scene.fog = new T.FogExp2(0x323845, 0.051)
-  scene.add(frame, cityBackdrop([0, 2.39, -10.33], [26, 5.63]),
+  scene.add(
+    frame,
+    cityBackdrop([0, 2.39, -10.33], [26, 5.63]),
     box([13, 0.16, 11], [0, -0.08, -2.02], new T.MeshStandardMaterial({ color: 0x394251 })),
-    box([3.44, 0.009, 2.9], [-1.10, 0.003, -0.57], new T.MeshStandardMaterial({ color: 0x665c56 })),
-    new T.HemisphereLight(0xb9ccea, 0x685e63, 1.32))
+    box([3.44, 0.009, 2.9], [-1.1, 0.003, -0.57], new T.MeshStandardMaterial({ color: 0x665c56 })),
+    new T.HemisphereLight(0xb9ccea, 0x685e63, 1.32),
+  )
   const lamp = new T.DirectionalLight(0xd0dbef, 1.43)
   lamp.position.set(1.7, 4.3, 3.2)
   scene.add(lamp)
   for (const x of [-3.1, 0.66]) {
-    const post = new T.Mesh(new T.CylinderGeometry(0.026, 0.035, 0.91, 10),
-      new T.MeshStandardMaterial({ color: 0x384556 }))
+    const post = new T.Mesh(
+      new T.CylinderGeometry(0.026, 0.035, 0.91, 10),
+      new T.MeshStandardMaterial({ color: 0x384556 }),
+    )
     post.position.set(x, 0.455, 0.76)
     scene.add(post)
   }
   for (let i = 0; i < 24; i++) {
-    const tape = new T.Mesh(new T.PlaneGeometry(0.16, 0.052),
-      new T.MeshBasicMaterial({ color: i % 2 ? 0x5a492b : 0xe9bc59, side: T.DoubleSide }))
-    tape.position.set(-3.12 + i * 0.159, 0.80 - 0.08 * Math.sin(i / 23 * Math.PI), 0.761)
+    const tape = new T.Mesh(
+      new T.PlaneGeometry(0.16, 0.052),
+      new T.MeshBasicMaterial({ color: i % 2 ? 0x5a492b : 0xe9bc59, side: T.DoubleSide }),
+    )
+    tape.position.set(-3.12 + i * 0.159, 0.8 - 0.08 * Math.sin((i / 23) * Math.PI), 0.761)
     scene.add(tape)
   }
   return { seat, scene }

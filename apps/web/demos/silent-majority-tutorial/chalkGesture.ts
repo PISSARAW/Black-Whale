@@ -15,8 +15,8 @@ export function chalkEnd(seconds: number) {
 }
 
 export function chalkWrist(seconds: number) {
-  const lift = 0.20 * MathUtils.smoothstep((seconds - 7.84) / 0.43, 0, 1)
-  const gripWeight = 1 - MathUtils.smoothstep((seconds - 8.10) / 0.52, 0, 1)
+  const lift = 0.2 * MathUtils.smoothstep((seconds - 7.84) / 0.43, 0, 1)
+  const gripWeight = 1 - MathUtils.smoothstep((seconds - 8.1) / 0.52, 0, 1)
   const target = new Vector3(chalkEnd(seconds), 0.092 + lift, LINE_Z)
   return { target, gripWeight }
 }

@@ -120,9 +120,11 @@ function bikeMotion(stage: Stage, t: number) {
   const straighten = beat(t, [65.21, stop, launch, 76.22])
   root.rotation.y = roadHeading * (1 - straighten) + 0.64 * slide
   root.rotation.z =
-    -0.10 * brake - 0.20 * slide + 0.09 * accelerate +
+    -0.1 * brake -
+    0.2 * slide +
+    0.09 * accelerate +
     0.024 * Math.sin(t * 3.2) * (1 - smoothstep(t, 64.8, stop))
-  fork.rotation.y = 0.10 * brake - 0.48 * slide - 0.28 * accelerate
+  fork.rotation.y = 0.1 * brake - 0.48 * slide - 0.28 * accelerate
   const travel = root.position.z - stopZ
   front.rotation.x = travel / 0.275
   const locked = smoothstep(t, 65.08, 65.32) * (1 - smoothstep(t, 65.91, 66.08))
@@ -172,19 +174,20 @@ function phinksPose(stage: Stage, t: number, jaw: number) {
   const pocket = beat(t, [72.47, 73.21, 75.1, 75.79])
   const joke = beat(t, [74.32, 75.02, 75.37, 76.24])
   const composure = beat(t, [65.8, 66.66, 67.32, 69.25])
-  const charm = beat(t, [69.18, 69.85, 70.22, 70.60])
+  const charm = beat(t, [69.18, 69.85, 70.22, 70.6])
   const press = demand(t)
-  const glance = beat(t, [69.7, 70.10, 70.28, 70.53])
+  const glance = beat(t, [69.7, 70.1, 70.28, 70.53])
   const slide = skid(t)
   model.root.position.set(0.047 * wait, 0.213 - 0.068 * wait - 0.025 * nudge, 0.13 - 0.068 * nudge)
   model.root.rotation.y = 0.12 * wait
   model.animate(t, 'idle', {
     motion(rig) {
       rig.figure.rotation.x += 0.12 + 0.23 * nudge - 0.07 * wait - 0.11 * composure + 0.095 * press
-      rig.torso.rotation.y += 0.35 * wait + 0.18 * joke + 0.10 * press
-      rig.torso.rotation.z += 0.10 * slide - 0.1 * composure
+      rig.torso.rotation.y += 0.35 * wait + 0.18 * joke + 0.1 * press
+      rig.torso.rotation.z += 0.1 * slide - 0.1 * composure
       rig.head.rotation.y += 0.88 * wait + 0.14 * joke
-      rig.head.rotation.x += 0.14 * palm + 0.17 * glance - 0.13 * press - 0.075 * joke - 0.13 * composure
+      rig.head.rotation.x +=
+        0.14 * palm + 0.17 * glance - 0.13 * press - 0.075 * joke - 0.13 * composure
       rig.head.rotation.z += 0.11 * composure - 0.1 * joke + 0.09 * charm - 0.055 * press
       rig.arms[0].rotation.set(-0.77, -0.09, -0.19)
       rig.arms[1].rotation.set(-0.77 + 0.52 * pocket, 0.09 - 0.16 * palm, 0.19 + 0.19 * palm)
@@ -217,7 +220,7 @@ function phinksPose(stage: Stage, t: number, jaw: number) {
   face(phinks, t, {
     jaw,
     smile: 0.19 + 0.59 * joke + 0.35 * composure + 0.62 * charm - 0.22 * press,
-    brow: 0.24 * palm - 0.22 * joke - 0.12 * composure - 0.20 * charm + 0.62 * press,
+    brow: 0.24 * palm - 0.22 * joke - 0.12 * composure - 0.2 * charm + 0.62 * press,
     eye: 0.92 + 0.13 * charm - 0.27 * press,
     browAsymmetry: 0.24 * composure + 0.24 * joke + 0.34 * charm - 0.13 * press,
     mouthSkew: 0.45 * composure + 0.38 * joke + 0.31 * charm,
@@ -402,9 +405,9 @@ function approachCamera(camera: THREE.PerspectiveCamera, stage: Stage, t: number
   camera.position.set(
     bike.x - 2.37 - 0.56 * approach,
     0.49 + 0.32 * approach,
-    bike.z + 2.50 - 0.25 * approach,
+    bike.z + 2.5 - 0.25 * approach,
   )
-  camera.lookAt(bike.x + 0.04 + 0.40 * approach, 0.90 + 0.022 * approach, bike.z + 0.03)
+  camera.lookAt(bike.x + 0.04 + 0.4 * approach, 0.9 + 0.022 * approach, bike.z + 0.03)
   return 29
 }
 
@@ -445,8 +448,8 @@ export function bikeArrivalCamera(camera: THREE.PerspectiveCamera, stage: Stage,
   if (t < 64.22) return wheelCamera(camera, stage, t)
   if (t < stop + 0.025) return approachCamera(camera, stage, t)
   if (t < reactionEnd) return stoppedReactionCamera(camera, stage, t)
-  if (t < 71.50) {
-    const push = smoothstep(t, reactionEnd, 71.50)
+  if (t < 71.5) {
+    const push = smoothstep(t, reactionEnd, 71.5)
     const head = stage.phinks.cast.rig.head.getWorldPosition(new THREE.Vector3())
     camera.position.set(stopX + 1.05 - 0.13 * push, head.y + 0.05, stopZ + 1.22 - 0.18 * push)
     camera.lookAt(head.x, head.y + 0.045, head.z)

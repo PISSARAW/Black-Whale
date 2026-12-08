@@ -1,301 +1,1168 @@
 [
-  {"id": "childhood", "start": 2196, "end": 2271, "topic": "Le jeu d’enfance du Ver magique", "title": "The Magic Worm", "layout": "right",
+  {
+    "id": "childhood",
+    "start": 2196,
+    "end": 2271,
+    "topic": "Le jeu d’enfance du Ver magique",
+    "title": "The Magic Worm",
+    "layout": "right",
     "rows": [
-      {"actor": "fugetsu", "title": "A childhood game", "note": "Two sisters and a make-believe tunnel.", "track": ["@fugetsu", "door", "@kacho"]},
-      {"actor": "kacho", "title": "Any destination", "note": "In their game, it could go anywhere.", "track": ["map", "→", "spark"]}
+      {
+        "actor": "fugetsu",
+        "title": "A childhood game",
+        "note": "Two sisters and a make-believe tunnel.",
+        "track": ["@fugetsu", "door", "@kacho"]
+      },
+      {
+        "actor": "kacho",
+        "title": "Any destination",
+        "note": "In their game, it could go anywhere.",
+        "track": ["map", "→", "spark"]
+      }
     ]
   },
-  {"id": "destination", "start": 2499, "end": 2606, "topic": "Le tunnel devient un moyen de rejoindre Kacho", "title": "Could it take her to Kacho?",
+  {
+    "id": "destination",
+    "start": 2499,
+    "end": 2606,
+    "topic": "Le tunnel devient un moyen de rejoindre Kacho",
+    "title": "Could it take her to Kacho?",
     "rows": [
-      {"actor": "fugetsu", "title": "Name a destination", "note": "Fugetsu thinks of her sister.", "track": ["heart", "→", "@kacho"]},
-      {"actor": "kacho", "title": "Through the tunnel", "note": "The game becomes a possible way to her.", "track": ["door", "→", "door"]}
+      {
+        "actor": "fugetsu",
+        "title": "Name a destination",
+        "note": "Fugetsu thinks of her sister.",
+        "track": ["heart", "→", "@kacho"]
+      },
+      {
+        "actor": "kacho",
+        "title": "Through the tunnel",
+        "note": "The game becomes a possible way to her.",
+        "track": ["door", "→", "door"]
+      }
     ]
   },
-  {"id": "hearing", "start": 2966, "end": 3058, "topic": "Melody détecte l’accélération d’un cœur", "title": "Melody hears a change", "layout": "right",
+  {
+    "id": "hearing",
+    "start": 2966,
+    "end": 3058,
+    "topic": "Melody détecte l’accélération d’un cœur",
+    "title": "Melody hears a change",
+    "layout": "right",
     "rows": [
-      {"actor": "melody", "title": "Listen", "note": "She picks out Kacho’s heartbeat.", "track": ["ear", "→", "pulse"]},
-      {"actor": "kacho", "title": "It quickens", "note": "Something has startled the prince.", "track": ["pulse", "→", "alert"]}
+      {
+        "actor": "melody",
+        "title": "Listen",
+        "note": "She picks out Kacho’s heartbeat.",
+        "track": ["ear", "→", "pulse"]
+      },
+      {
+        "actor": "kacho",
+        "title": "It quickens",
+        "note": "Something has startled the prince.",
+        "track": ["pulse", "→", "alert"]
+      }
     ]
   },
-  {"id": "wish", "start": 4010, "end": 4185, "topic": "Le souhait qui ouvre la porte et sa disparition au retour", "title": "A door drawn by a wish",
+  {
+    "id": "wish",
+    "start": 4010,
+    "end": 4185,
+    "topic": "Le souhait qui ouvre la porte et sa disparition au retour",
+    "title": "A door drawn by a wish",
     "rows": [
-      {"actor": "fugetsu", "title": "Think of Kacho", "note": "The wish comes first. Then the door.", "track": ["heart", "→", "door"]},
-      {"actor": "fugetsu", "title": "Come back", "note": "The door vanishes on her return.", "track": ["door", "×", "spark"]}
+      {
+        "actor": "fugetsu",
+        "title": "Think of Kacho",
+        "note": "The wish comes first. Then the door.",
+        "track": ["heart", "→", "door"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "Come back",
+        "note": "The door vanishes on her return.",
+        "track": ["door", "×", "spark"]
+      }
     ]
   },
-  {"id": "tap-test", "start": 4497, "end": 4594, "topic": "Le premier message en frappes et le mot de passe « musique »", "title": "A conversation in taps", "clear": "top",
+  {
+    "id": "tap-test",
+    "start": 4497,
+    "end": 4594,
+    "topic": "Le premier message en frappes et le mot de passe « musique »",
+    "title": "A conversation in taps",
+    "clear": "top",
     "rows": [
-      {"actor": "kacho", "title": "Tap the question", "note": "Can you hear this? Say “music.”", "track": ["tap", "→", "ear"]},
-      {"actor": "melody", "title": "Answer out loud", "note": "One word can confirm she heard it.", "track": ["ear", "→", "flute"]}
+      {
+        "actor": "kacho",
+        "title": "Tap the question",
+        "note": "Can you hear this? Say “music.”",
+        "track": ["tap", "→", "ear"]
+      },
+      {
+        "actor": "melody",
+        "title": "Answer out loud",
+        "note": "One word can confirm she heard it.",
+        "track": ["ear", "→", "flute"]
+      }
     ]
   },
-  {"id": "cupboard", "start": 4705, "end": 4796, "topic": "Le deuxième message et la cache du placard", "title": "A place to look", "clear": "top",
+  {
+    "id": "cupboard",
+    "start": 4705,
+    "end": 4796,
+    "topic": "Le deuxième message et la cache du placard",
+    "title": "A place to look",
+    "clear": "top",
     "rows": [
-      {"actor": "kacho", "title": "Kitchen cupboard", "note": "The next taps point to a hiding place.", "track": ["tap", "→", "shelf"]},
-      {"actor": "melody", "title": "Bottom shelf", "note": "Look in the back-left corner.", "track": ["shelf", "→", "pin"]}
+      {
+        "actor": "kacho",
+        "title": "Kitchen cupboard",
+        "note": "The next taps point to a hiding place.",
+        "track": ["tap", "→", "shelf"]
+      },
+      {
+        "actor": "melody",
+        "title": "Bottom shelf",
+        "note": "Look in the back-left corner.",
+        "track": ["shelf", "→", "pin"]
+      }
     ]
   },
-  {"id": "door-test", "start": 5362, "end": 5556, "topic": "L’essai de fréquence et du sens de la porte", "title": "Testing the door", "status": "WORKING THEORY",
+  {
+    "id": "door-test",
+    "start": 5362,
+    "end": 5556,
+    "topic": "L’essai de fréquence et du sens de la porte",
+    "title": "Testing the door",
+    "status": "WORKING THEORY",
     "rows": [
-      {"actor": "fugetsu", "title": "Once a day?", "note": "One attempt a day is her working theory.", "track": ["clock", "#1", "door"]},
-      {"actor": "fugetsu", "title": "Set the exit here", "note": "Can she come back through the same opening?", "track": ["door", "↔", "door"]}
+      {
+        "actor": "fugetsu",
+        "title": "Once a day?",
+        "note": "One attempt a day is her working theory.",
+        "track": ["clock", "#1", "door"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "Set the exit here",
+        "note": "Can she come back through the same opening?",
+        "track": ["door", "↔", "door"]
+      }
     ]
   },
-  {"id": "programme", "start": 5776, "end": 5952, "topic": "Le programme proposé à leur mère", "title": "The Sunday performance",
+  {
+    "id": "programme",
+    "start": 5776,
+    "end": 5952,
+    "topic": "Le programme proposé à leur mère",
+    "title": "The Sunday performance",
     "rows": [
-      {"actor": "kacho", "title": "A duet for the sisters", "note": "Kacho and Fugetsu propose a glass harp.", "track": ["@kacho", "harp", "@fugetsu"]},
-      {"actor": "melody", "title": "A flute solo", "note": "Melody will also be on the programme.", "track": ["score", "→", "flute"]}
+      {
+        "actor": "kacho",
+        "title": "A duet for the sisters",
+        "note": "Kacho and Fugetsu propose a glass harp.",
+        "track": ["@kacho", "harp", "@fugetsu"]
+      },
+      {
+        "actor": "melody",
+        "title": "A flute solo",
+        "note": "Melody will also be on the programme.",
+        "track": ["score", "→", "flute"]
+      }
     ]
   },
-  {"id": "banquet-code", "start": 6426, "end": 6652, "topic": "Le plan caché du banquet, avec Keeney et les haut-parleurs", "title": "The banquet plan", "clear": "top",
+  {
+    "id": "banquet-code",
+    "start": 6426,
+    "end": 6652,
+    "topic": "Le plan caché du banquet, avec Keeney et les haut-parleurs",
+    "title": "The banquet plan",
+    "clear": "top",
     "rows": [
-      {"actor": "kacho", "title": "Arrange a meeting", "note": "Get a chance to see Fugetsu at the banquet.", "track": ["harp", "→", "@fugetsu"]},
-      {"actor": "keeney", "title": "Stand by", "note": "Melody and Keeney wait for the signal.", "track": ["@melody", "tap", "@keeney"]}
+      {
+        "actor": "kacho",
+        "title": "Arrange a meeting",
+        "note": "Get a chance to see Fugetsu at the banquet.",
+        "track": ["harp", "→", "@fugetsu"]
+      },
+      {
+        "actor": "keeney",
+        "title": "Stand by",
+        "note": "Melody and Keeney wait for the signal.",
+        "track": ["@melody", "tap", "@keeney"]
+      }
     ],
-    "changes": [{"at": 4.91, "title": "Getting the plan in place", "rows": [{"actor": "melody", "title": "Keep the performers nearby", "note": "The passageway is their waiting point.", "track": ["door", "→", "@melody"]}, {"actor": "kacho", "title": "Use the ship’s speakers", "note": "Carry the flute across Tier 1. Check the routes.", "track": ["flute", "→", "speaker"]}]}]
-  },
-  {"id": "en", "start": 6792, "end": 6945, "topic": "Ce que l’En de Keeney détecte près du lit de Kacho", "title": "What Keeney’s En picked up",
-    "rows": [
-      {"actor": "keeney", "title": "Someone at the bed", "note": "A presence emerged as if from a hatch.", "track": ["radar", "→", "bed"]},
-      {"actor": "kacho", "title": "Identity uncertain", "note": "Keeney thinks it may have been Fugetsu.", "track": ["bed", "?", "@fugetsu"]}
+    "changes": [
+      {
+        "at": 4.91,
+        "title": "Getting the plan in place",
+        "rows": [
+          {
+            "actor": "melody",
+            "title": "Keep the performers nearby",
+            "note": "The passageway is their waiting point.",
+            "track": ["door", "→", "@melody"]
+          },
+          {
+            "actor": "kacho",
+            "title": "Use the ship’s speakers",
+            "note": "Carry the flute across Tier 1. Check the routes.",
+            "track": ["flute", "→", "speaker"]
+          }
+        ]
+      }
     ]
   },
-  {"id": "door-secret", "start": 6998, "end": 7196, "topic": "La porte comme issue et le risque si son pouvoir est connu", "title": "An exit worth keeping secret",
+  {
+    "id": "en",
+    "start": 6792,
+    "end": 6945,
+    "topic": "Ce que l’En de Keeney détecte près du lit de Kacho",
+    "title": "What Keeney’s En picked up",
     "rows": [
-      {"actor": "fugetsu", "title": "Possible escape route", "note": "The door could carry both sisters out.", "track": ["door", "→", "ship"]},
-      {"actor": "keeney", "title": "A dangerous secret", "note": "Exposure could make Fugetsu a target.", "track": ["eye", "→", "@fugetsu"]}
+      {
+        "actor": "keeney",
+        "title": "Someone at the bed",
+        "note": "A presence emerged as if from a hatch.",
+        "track": ["radar", "→", "bed"]
+      },
+      {
+        "actor": "kacho",
+        "title": "Identity uncertain",
+        "note": "Keeney thinks it may have been Fugetsu.",
+        "track": ["bed", "?", "@fugetsu"]
+      }
     ]
   },
-  {"id": "tier-three", "start": 7762, "end": 7850, "topic": "Les passages gardés vers le pont 3", "title": "How did she reach Tier 3?", "layout": "right",
+  {
+    "id": "door-secret",
+    "start": 6998,
+    "end": 7196,
+    "topic": "La porte comme issue et le risque si son pouvoir est connu",
+    "title": "An exit worth keeping secret",
     "rows": [
-      {"actor": "mizaistom", "title": "The normal route", "note": "Soldiers watch the passages between decks.", "track": ["deck", "guard", "deck"]},
-      {"actor": "fugetsu", "title": "An unexplained crossing", "note": "Fugetsu was found beyond the checkpoint.", "track": ["@fugetsu", "?", "#T3"]}
+      {
+        "actor": "fugetsu",
+        "title": "Possible escape route",
+        "note": "The door could carry both sisters out.",
+        "track": ["door", "→", "ship"]
+      },
+      {
+        "actor": "keeney",
+        "title": "A dangerous secret",
+        "note": "Exposure could make Fugetsu a target.",
+        "track": ["eye", "→", "@fugetsu"]
+      }
     ]
   },
-  {"id": "orders", "start": 8358, "end": 8575, "topic": "Les consignes officielles transmises par téléphone", "title": "Instructions over the phone",
+  {
+    "id": "tier-three",
+    "start": 7762,
+    "end": 7850,
+    "topic": "Les passages gardés vers le pont 3",
+    "title": "How did she reach Tier 3?",
+    "layout": "right",
     "rows": [
-      {"actor": "mizaistom", "title": "Keeney is in charge", "note": "The others are told to assist him.", "track": ["phone", "→", "@keeney"]},
-      {"actor": "melody", "title": "Watch the sisters", "note": "They are told to watch for an attempt and stop it.", "track": ["eye", "→", "@fugetsu"]}
+      {
+        "actor": "mizaistom",
+        "title": "The normal route",
+        "note": "Soldiers watch the passages between decks.",
+        "track": ["deck", "guard", "deck"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "An unexplained crossing",
+        "note": "Fugetsu was found beyond the checkpoint.",
+        "track": ["@fugetsu", "?", "#T3"]
+      }
     ]
   },
-  {"id": "escort", "start": 9004, "end": 9196, "topic": "L’escorte de 72 heures et le rendez-vous du banquet", "title": "Seventy-two hours under watch",
+  {
+    "id": "orders",
+    "start": 8358,
+    "end": 8575,
+    "topic": "Les consignes officielles transmises par téléphone",
+    "title": "Instructions over the phone",
     "rows": [
-      {"actor": "kaiser", "title": "Escorted for 72 hours", "note": "Fugetsu will be accompanied.", "track": ["#72 h", "→", "guard"]},
-      {"actor": "fugetsu", "title": "Sunday is the exception", "note": "She can attend the banquet and see Kacho there.", "track": ["clock", "→", "harp"]}
+      {
+        "actor": "mizaistom",
+        "title": "Keeney is in charge",
+        "note": "The others are told to assist him.",
+        "track": ["phone", "→", "@keeney"]
+      },
+      {
+        "actor": "melody",
+        "title": "Watch the sisters",
+        "note": "They are told to watch for an attempt and stop it.",
+        "track": ["eye", "→", "@fugetsu"]
+      }
     ]
   },
-  {"id": "round-trip", "start": 9322, "end": 9506, "topic": "Qui choisit l’aller et qui ouvre le retour", "title": "One door, two roles",
+  {
+    "id": "escort",
+    "start": 9004,
+    "end": 9196,
+    "topic": "L’escorte de 72 heures et le rendez-vous du banquet",
+    "title": "Seventy-two hours under watch",
     "rows": [
-      {"actor": "fugetsu", "title": "The way out", "note": "Fugetsu chooses the destination.", "track": ["@fugetsu", "→", "door"]},
-      {"actor": "kacho", "title": "The way back", "note": "Kacho opens the route back.", "track": ["door", "→", "@kacho"]}
+      {
+        "actor": "kaiser",
+        "title": "Escorted for 72 hours",
+        "note": "Fugetsu will be accompanied.",
+        "track": ["#72 h", "→", "guard"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "Sunday is the exception",
+        "note": "She can attend the banquet and see Kacho there.",
+        "track": ["clock", "→", "harp"]
+      }
     ]
   },
-  {"id": "long-watch", "start": 10162, "end": 10359, "topic": "La protection renforcée et ce qu’elle signalerait aux aînés", "title": "A watch others could notice",
+  {
+    "id": "round-trip",
+    "start": 9322,
+    "end": 9506,
+    "topic": "Qui choisit l’aller et qui ouvre le retour",
+    "title": "One door, two roles",
     "rows": [
-      {"actor": "kaiser", "title": "Extend the watch", "note": "Justice could keep Fugetsu protected.", "track": ["shield", "→", "@fugetsu"]},
-      {"actor": "melody", "title": "Stay discreet", "note": "A visible change would draw the older princes’ eyes.", "track": ["guard", "→", "eye"]}
+      {
+        "actor": "fugetsu",
+        "title": "The way out",
+        "note": "Fugetsu chooses the destination.",
+        "track": ["@fugetsu", "→", "door"]
+      },
+      {
+        "actor": "kacho",
+        "title": "The way back",
+        "note": "Kacho opens the route back.",
+        "track": ["door", "→", "@kacho"]
+      }
     ]
   },
-  {"id": "phone-record", "start": 10442, "end": 10655, "topic": "La trace d’un appel et la couverture d’une intervention", "title": "A call leaves a trace",
+  {
+    "id": "long-watch",
+    "start": 10162,
+    "end": 10359,
+    "topic": "La protection renforcée et ce qu’elle signalerait aux aînés",
+    "title": "A watch others could notice",
     "rows": [
-      {"actor": "melody", "title": "A record remains", "note": "The older princes could demand to see it.", "track": ["phone", "→", "file"]},
-      {"actor": "kaiser", "title": "Report a problem", "note": "Justice could respond as a team to watch the prince.", "track": ["alert", "→", "shield"]}
+      {
+        "actor": "kaiser",
+        "title": "Extend the watch",
+        "note": "Justice could keep Fugetsu protected.",
+        "track": ["shield", "→", "@fugetsu"]
+      },
+      {
+        "actor": "melody",
+        "title": "Stay discreet",
+        "note": "A visible change would draw the older princes’ eyes.",
+        "track": ["guard", "→", "eye"]
+      }
     ]
   },
-  {"id": "steady-pulse", "start": 10961, "end": 11037, "topic": "Le rythme de Kaiser anormalement régulier", "title": "His pulse is too steady", "layout": "right", "status": "HYPOTHESIS",
+  {
+    "id": "phone-record",
+    "start": 10442,
+    "end": 10655,
+    "topic": "La trace d’un appel et la couverture d’une intervention",
+    "title": "A call leaves a trace",
     "rows": [
-      {"actor": "melody", "title": "The rhythm stays level", "note": "She hears little change while he speaks.", "track": ["ear", "→", "pulse"]},
-      {"actor": "kaiser", "title": "Could Nen be involved?", "note": "Melody can only wonder.", "track": ["aura", "?", "@kaiser"]}
+      {
+        "actor": "melody",
+        "title": "A record remains",
+        "note": "The older princes could demand to see it.",
+        "track": ["phone", "→", "file"]
+      },
+      {
+        "actor": "kaiser",
+        "title": "Report a problem",
+        "note": "Justice could respond as a team to watch the prince.",
+        "track": ["alert", "→", "shield"]
+      }
     ]
   },
-  {"id": "earplugs", "start": 11890, "end": 12000, "topic": "Les bouchons qui isolent les princesses de la flûte", "title": "Before the first note", "layout": "left",
+  {
+    "id": "steady-pulse",
+    "start": 10961,
+    "end": 11037,
+    "topic": "Le rythme de Kaiser anormalement régulier",
+    "title": "His pulse is too steady",
+    "layout": "right",
+    "status": "HYPOTHESIS",
     "rows": [
-      {"actor": "melody", "title": "The audience hears the flute", "note": "The solo will travel through the speakers.", "track": ["flute", "→", "speaker"]},
-      {"actor": "fugetsu", "title": "The sisters block the sound", "note": "The earplugs let them stay alert.", "track": ["ear", "×", "flute"]}
+      {
+        "actor": "melody",
+        "title": "The rhythm stays level",
+        "note": "She hears little change while he speaks.",
+        "track": ["ear", "→", "pulse"]
+      },
+      {
+        "actor": "kaiser",
+        "title": "Could Nen be involved?",
+        "note": "Melody can only wonder.",
+        "track": ["aura", "?", "@kaiser"]
+      }
     ]
   },
-  {"id": "heading-west", "start": 13233, "end": 13331, "topic": "La fenêtre de deux minutes et le cap à l’ouest", "title": "Two minutes to get clear", "layout": "right",
+  {
+    "id": "earplugs",
+    "start": 11890,
+    "end": 12000,
+    "topic": "Les bouchons qui isolent les princesses de la flûte",
+    "title": "Before the first note",
+    "layout": "left",
     "rows": [
-      {"actor": "keeney", "title": "Launch quickly", "note": "The escape window is two minutes.", "track": ["#2 min", "→", "pod"]},
-      {"actor": "fugetsu", "title": "Head west", "note": "Keep moving once the pod is in the water.", "track": ["pod", "→", "#W"]}
+      {
+        "actor": "melody",
+        "title": "The audience hears the flute",
+        "note": "The solo will travel through the speakers.",
+        "track": ["flute", "→", "speaker"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "The sisters block the sound",
+        "note": "The earplugs let them stay alert.",
+        "track": ["ear", "×", "flute"]
+      }
     ]
   },
-  {"id": "fallback", "start": 13444, "end": 13529, "topic": "La porte gardée en secours et le retour à la chambre", "title": "The fallback route", "layout": "lower-left",
+  {
+    "id": "heading-west",
+    "start": 13233,
+    "end": 13331,
+    "topic": "La fenêtre de deux minutes et le cap à l’ouest",
+    "title": "Two minutes to get clear",
+    "layout": "right",
     "rows": [
-      {"actor": "keeney", "title": "Use the door in an emergency", "note": "Save Magical Worm as the fallback.", "track": ["alert", "→", "door"]},
-      {"actor": "fugetsu", "title": "If Kakin is out of reach", "note": "Return to the sisters’ room.", "track": ["door", "→", "bed"]}
+      {
+        "actor": "keeney",
+        "title": "Launch quickly",
+        "note": "The escape window is two minutes.",
+        "track": ["#2 min", "→", "pod"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "Head west",
+        "note": "Keep moving once the pod is in the water.",
+        "track": ["pod", "→", "#W"]
+      }
     ]
   },
-  {"id": "decode", "start": 14719, "end": 14796, "topic": "Le vrai message derrière les consignes de Mizaistom", "title": "The message underneath", "layout": "left", "clear": "top",
+  {
+    "id": "fallback",
+    "start": 13444,
+    "end": 13529,
+    "topic": "La porte gardée en secours et le retour à la chambre",
+    "title": "The fallback route",
+    "layout": "lower-left",
     "rows": [
-      {"actor": "mizaistom", "title": "What the call says", "note": "Watch for an escape attempt.", "track": ["phone", "→", "eye"]},
-      {"actor": "melody", "title": "What the signal means", "note": "Help the two princes escape.", "track": ["tap", "→", "@fugetsu"]}
+      {
+        "actor": "keeney",
+        "title": "Use the door in an emergency",
+        "note": "Save Magical Worm as the fallback.",
+        "track": ["alert", "→", "door"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "If Kakin is out of reach",
+        "note": "Return to the sisters’ room.",
+        "track": ["door", "→", "bed"]
+      }
     ]
   },
-  {"id": "without-you", "start": 16677, "end": 16788, "topic": "La règle de Without You, après la révélation dans la capsule", "title": "Without You", "layout": "reveal", "clear": "bottom", "tone": "still",
+  {
+    "id": "decode",
+    "start": 14719,
+    "end": 14796,
+    "topic": "Le vrai message derrière les consignes de Mizaistom",
+    "title": "The message underneath",
+    "layout": "left",
+    "clear": "top",
     "rows": [
-      {"actor": "kacho", "title": "Takes her form", "note": "The beast takes the form of the sister who dies.", "track": ["aura", "→", "@kacho"]},
-      {"actor": "fugetsu", "title": "Protects the survivor", "note": "It stays with the other sister.", "track": ["@kacho", "shield", "@fugetsu"]}
+      {
+        "actor": "mizaistom",
+        "title": "What the call says",
+        "note": "Watch for an escape attempt.",
+        "track": ["phone", "→", "eye"]
+      },
+      {
+        "actor": "melody",
+        "title": "What the signal means",
+        "note": "Help the two princes escape.",
+        "track": ["tap", "→", "@fugetsu"]
+      }
     ]
   },
-  {"id": "aura-theory", "start": 17895, "end": 18315, "topic": "Les questions de Kacho sur son retour et l’aura de Fugetsu", "title": "What brought Kacho back?", "status": "KACHO’S THEORY",
+  {
+    "id": "without-you",
+    "start": 16677,
+    "end": 16788,
+    "topic": "La règle de Without You, après la révélation dans la capsule",
+    "title": "Without You",
+    "layout": "reveal",
+    "clear": "bottom",
+    "tone": "still",
     "rows": [
-      {"actor": "kacho", "title": "The beast may explain it", "note": "Kacho thinks she came back to protect her sister.", "track": ["aura", "→", "@kacho"]},
-      {"actor": "fugetsu", "title": "Fugetsu can see her", "note": "Kacho says she is out of the contest.", "track": ["eye", "→", "@kacho"]}
+      {
+        "actor": "kacho",
+        "title": "Takes her form",
+        "note": "The beast takes the form of the sister who dies.",
+        "track": ["aura", "→", "@kacho"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "Protects the survivor",
+        "note": "It stays with the other sister.",
+        "track": ["@kacho", "shield", "@fugetsu"]
+      }
+    ]
+  },
+  {
+    "id": "aura-theory",
+    "start": 17895,
+    "end": 18315,
+    "topic": "Les questions de Kacho sur son retour et l’aura de Fugetsu",
+    "title": "What brought Kacho back?",
+    "status": "KACHO’S THEORY",
+    "rows": [
+      {
+        "actor": "kacho",
+        "title": "The beast may explain it",
+        "note": "Kacho thinks she came back to protect her sister.",
+        "track": ["aura", "→", "@kacho"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "Fugetsu can see her",
+        "note": "Kacho says she is out of the contest.",
+        "track": ["eye", "→", "@kacho"]
+      }
     ],
-    "changes": [{"at": 10.15, "title": "Could the return cost Fugetsu aura?", "rows": [{"actor": "kacho", "title": "A possible cost", "note": "Could Kacho’s presence be draining her?", "track": ["@fugetsu", "?", "aura"]}, {"actor": "fugetsu", "title": "Would the truth help?", "note": "Kacho wonders whether telling her would ease it.", "track": ["letter", "?", "@fugetsu"]}]}]
-  },
-  {"id": "five-princes", "start": 19212, "end": 19491, "topic": "Les deux invitations privées et les trois offres de grâce", "title": "Five requests for Melody",
-    "rows": [
-      {"actor": "kaiser", "title": "Invitations to their quarters", "note": "Zhang Lei and Tserriednich.", "track": ["@zhang", "letter", "@tserriednich"]},
-      {"actor": "melody", "title": "Pardon in exchange for an encore", "note": "Benjamin, Tubeppa and Luzurus.", "track": ["@benjamin", "@tubeppa", "@luzurus"]}
+    "changes": [
+      {
+        "at": 10.15,
+        "title": "Could the return cost Fugetsu aura?",
+        "rows": [
+          {
+            "actor": "kacho",
+            "title": "A possible cost",
+            "note": "Could Kacho’s presence be draining her?",
+            "track": ["@fugetsu", "?", "aura"]
+          },
+          {
+            "actor": "fugetsu",
+            "title": "Would the truth help?",
+            "note": "Kacho wonders whether telling her would ease it.",
+            "track": ["letter", "?", "@fugetsu"]
+          }
+        ]
+      }
     ]
   },
-  {"id": "leverage", "start": 19692, "end": 20072, "topic": "L’accusation possible et la rivalité qui retient les princes", "title": "A pardon comes with leverage",
+  {
+    "id": "five-princes",
+    "start": 19212,
+    "end": 19491,
+    "topic": "Les deux invitations privées et les trois offres de grâce",
+    "title": "Five requests for Melody",
     "rows": [
-      {"actor": "melody", "title": "Suspected accomplice", "note": "They think Melody helped the escape.", "track": ["@melody", "→", "file"]},
-      {"actor": "kaiser", "title": "An accusation could be fatal", "note": "The princes can use it as pressure.", "track": ["file", "→", "scales"]}
+      {
+        "actor": "kaiser",
+        "title": "Invitations to their quarters",
+        "note": "Zhang Lei and Tserriednich.",
+        "track": ["@zhang", "letter", "@tserriednich"]
+      },
+      {
+        "actor": "melody",
+        "title": "Pardon in exchange for an encore",
+        "note": "Benjamin, Tubeppa and Luzurus.",
+        "track": ["@benjamin", "@tubeppa", "@luzurus"]
+      }
+    ]
+  },
+  {
+    "id": "leverage",
+    "start": 19692,
+    "end": 20072,
+    "topic": "L’accusation possible et la rivalité qui retient les princes",
+    "title": "A pardon comes with leverage",
+    "rows": [
+      {
+        "actor": "melody",
+        "title": "Suspected accomplice",
+        "note": "They think Melody helped the escape.",
+        "track": ["@melody", "→", "file"]
+      },
+      {
+        "actor": "kaiser",
+        "title": "An accusation could be fatal",
+        "note": "The princes can use it as pressure.",
+        "track": ["file", "→", "scales"]
+      }
     ],
-    "changes": [{"at": 8.18, "title": "Why the princes hold back", "rows": [{"actor": "kacho", "title": "One rival fewer", "note": "Fugetsu gains if an opponent falls.", "track": ["crown", "×", "crown"]}, {"actor": "kaiser", "title": "Everyone is watching", "note": "Each prince must guess the others’ targets.", "track": ["eye", "↔", "eye"]}]}]
-  },
-  {"id": "sound-leverage", "start": 20171, "end": 20362, "topic": "La protection auditive et le secret qui donne du poids à Melody", "title": "What the princes do not know",
-    "rows": [
-      {"actor": "melody", "title": "Covering the ears works", "note": "The sound must reach the listener.", "track": ["ear", "×", "flute"]},
-      {"actor": "kaiser", "title": "The secret has value", "note": "They want the real performance.", "track": ["lock", "→", "speaker"]}
+    "changes": [
+      {
+        "at": 8.18,
+        "title": "Why the princes hold back",
+        "rows": [
+          {
+            "actor": "kacho",
+            "title": "One rival fewer",
+            "note": "Fugetsu gains if an opponent falls.",
+            "track": ["crown", "×", "crown"]
+          },
+          {
+            "actor": "kaiser",
+            "title": "Everyone is watching",
+            "note": "Each prince must guess the others’ targets.",
+            "track": ["eye", "↔", "eye"]
+          }
+        ]
+      }
     ]
   },
-  {"id": "counterplan", "start": 20466, "end": 20624, "topic": "Les invitations retournées contre les princes de rang supérieur", "title": "Turn the invitations around",
+  {
+    "id": "sound-leverage",
+    "start": 20171,
+    "end": 20362,
+    "topic": "La protection auditive et le secret qui donne du poids à Melody",
+    "title": "What the princes do not know",
     "rows": [
-      {"actor": "kacho", "title": "Put Fugetsu first", "note": "Use the requests to bring the higher princes within reach.", "track": ["letter", "→", "crown"]},
-      {"actor": "fugetsu", "title": "The proposal", "note": "The sisters’ priority is Fugetsu’s survival.", "track": ["shield", "→", "@fugetsu"]}
+      {
+        "actor": "melody",
+        "title": "Covering the ears works",
+        "note": "The sound must reach the listener.",
+        "track": ["ear", "×", "flute"]
+      },
+      {
+        "actor": "kaiser",
+        "title": "The secret has value",
+        "note": "They want the real performance.",
+        "track": ["lock", "→", "speaker"]
+      }
     ]
   },
-  {"id": "self-nen", "start": 21401, "end": 21503, "topic": "L’hypothèse d’un Nen exercé par Kaiser sur lui-même", "title": "Could it be self-directed Nen?", "layout": "right", "status": "HYPOTHESIS",
+  {
+    "id": "counterplan",
+    "start": 20466,
+    "end": 20624,
+    "topic": "Les invitations retournées contre les princes de rang supérieur",
+    "title": "Turn the invitations around",
     "rows": [
-      {"actor": "melody", "title": "A possible explanation", "note": "Could Kaiser be influencing himself?", "track": ["@kaiser", "↔", "aura"]},
-      {"actor": "kaiser", "title": "His motive is unclear", "note": "Melody still has no proof.", "track": ["pulse", "?", "eye"]}
+      {
+        "actor": "kacho",
+        "title": "Put Fugetsu first",
+        "note": "Use the requests to bring the higher princes within reach.",
+        "track": ["letter", "→", "crown"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "The proposal",
+        "note": "The sisters’ priority is Fugetsu’s survival.",
+        "track": ["shield", "→", "@fugetsu"]
+      }
     ]
   },
-  {"id": "gather", "start": 21676, "end": 21874, "topic": "L’objectif de réunir les princes au prochain banquet", "title": "Bring them to the banquet",
+  {
+    "id": "self-nen",
+    "start": 21401,
+    "end": 21503,
+    "topic": "L’hypothèse d’un Nen exercé par Kaiser sur lui-même",
+    "title": "Could it be self-directed Nen?",
+    "layout": "right",
+    "status": "HYPOTHESIS",
     "rows": [
-      {"actor": "kaiser", "title": "Use the meetings", "note": "Invite as many princes as possible to attend.", "track": ["letter", "→", "harp"]},
-      {"actor": "melody", "title": "Some princes never asked", "note": "They still need a reason to come.", "track": ["@melody", "?", "crown"]}
+      {
+        "actor": "melody",
+        "title": "A possible explanation",
+        "note": "Could Kaiser be influencing himself?",
+        "track": ["@kaiser", "↔", "aura"]
+      },
+      {
+        "actor": "kaiser",
+        "title": "His motive is unclear",
+        "note": "Melody still has no proof.",
+        "track": ["pulse", "?", "eye"]
+      }
     ]
   },
-  {"id": "solid-wall", "start": 22181, "end": 22313, "topic": "La limite physique de Without You face aux murs", "title": "Kacho still needs a door", "layout": "right",
+  {
+    "id": "gather",
+    "start": 21676,
+    "end": 21874,
+    "topic": "L’objectif de réunir les princes au prochain banquet",
+    "title": "Bring them to the banquet",
     "rows": [
-      {"actor": "kacho", "title": "A wall stops her", "note": "She cannot pass through solid walls.", "track": ["@kacho", "×", "wall"]},
-      {"actor": "kaiser", "title": "Meet at the entrance", "note": "Use the door of Interrogation Room One.", "track": ["door", "→", "#1"]}
+      {
+        "actor": "kaiser",
+        "title": "Use the meetings",
+        "note": "Invite as many princes as possible to attend.",
+        "track": ["letter", "→", "harp"]
+      },
+      {
+        "actor": "melody",
+        "title": "Some princes never asked",
+        "note": "They still need a reason to come.",
+        "track": ["@melody", "?", "crown"]
+      }
     ]
   },
-  {"id": "emergency", "start": 22732, "end": 22951, "topic": "Le bouton extérieur et le risque de prise de la Justice", "title": "If the army arrives",
+  {
+    "id": "solid-wall",
+    "start": 22181,
+    "end": 22313,
+    "topic": "La limite physique de Without You face aux murs",
+    "title": "Kacho still needs a door",
+    "layout": "right",
     "rows": [
-      {"actor": "kaiser", "title": "Signal from outside", "note": "Only someone outside can press the remote.", "track": ["guard", "→", "switch"]},
-      {"actor": "steiner", "title": "Special martial law", "note": "The army could take the Bureau in minutes.", "track": ["scales", "→", "guard"]}
+      {
+        "actor": "kacho",
+        "title": "A wall stops her",
+        "note": "She cannot pass through solid walls.",
+        "track": ["@kacho", "×", "wall"]
+      },
+      {
+        "actor": "kaiser",
+        "title": "Meet at the entrance",
+        "note": "Use the door of Interrogation Room One.",
+        "track": ["door", "→", "#1"]
+      }
     ]
   },
-  {"id": "door-lingers", "start": 23195, "end": 23303, "topic": "La porte qui aurait dû disparaître et l’hypothèse de la cachette", "title": "Why is the door still there?", "layout": "right", "status": "HYPOTHESIS",
+  {
+    "id": "emergency",
+    "start": 22732,
+    "end": 22951,
+    "topic": "Le bouton extérieur et le risque de prise de la Justice",
+    "title": "If the army arrives",
     "rows": [
-      {"actor": "kacho", "title": "A lone passage", "note": "The entrance should have disappeared.", "track": ["@fugetsu", "→", "door"]},
-      {"actor": "fugetsu", "title": "Could she be inside?", "note": "The open question sends Kacho looking.", "track": ["door", "?", "@fugetsu"]}
+      {
+        "actor": "kaiser",
+        "title": "Signal from outside",
+        "note": "Only someone outside can press the remote.",
+        "track": ["guard", "→", "switch"]
+      },
+      {
+        "actor": "steiner",
+        "title": "Special martial law",
+        "note": "The army could take the Bureau in minutes.",
+        "track": ["scales", "→", "guard"]
+      }
     ]
   },
-  {"id": "repeat-door", "start": 23552, "end": 23676, "topic": "Les ouvertures répétées au lieu d’un essai quotidien", "title": "The limit has changed",
+  {
+    "id": "door-lingers",
+    "start": 23195,
+    "end": 23303,
+    "topic": "La porte qui aurait dû disparaître et l’hypothèse de la cachette",
+    "title": "Why is the door still there?",
+    "layout": "right",
+    "status": "HYPOTHESIS",
     "rows": [
-      {"actor": "fugetsu", "title": "Before", "note": "One attempt in a day.", "track": ["#1", "→", "door"]},
-      {"actor": "fugetsu", "title": "Now", "note": "She says she can open it again and again.", "track": ["door", "↔", "door"]}
+      {
+        "actor": "kacho",
+        "title": "A lone passage",
+        "note": "The entrance should have disappeared.",
+        "track": ["@fugetsu", "→", "door"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "Could she be inside?",
+        "note": "The open question sends Kacho looking.",
+        "track": ["door", "?", "@fugetsu"]
+      }
     ]
   },
-  {"id": "solo-return", "start": 23811, "end": 23910, "topic": "Fugetsu peut aussi ouvrir le trajet de retour", "title": "Fugetsu can open the way back",
+  {
+    "id": "repeat-door",
+    "start": 23552,
+    "end": 23676,
+    "topic": "Les ouvertures répétées au lieu d’un essai quotidien",
+    "title": "The limit has changed",
     "rows": [
-      {"actor": "kacho", "title": "Before", "note": "Kacho handled the return.", "track": ["door", "→", "@kacho"]},
-      {"actor": "fugetsu", "title": "Now", "note": "Fugetsu says she can do it on her own.", "track": ["door", "→", "@fugetsu"]}
+      {
+        "actor": "fugetsu",
+        "title": "Before",
+        "note": "One attempt in a day.",
+        "track": ["#1", "→", "door"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "Now",
+        "note": "She says she can open it again and again.",
+        "track": ["door", "↔", "door"]
+      }
     ]
   },
-  {"id": "feels-better", "start": 24075, "end": 24218, "topic": "Le regain d’énergie que décrit Fugetsu, encore inexpliqué", "title": "Fugetsu feels stronger", "layout": "right", "status": "FUGETSU’S ACCOUNT",
+  {
+    "id": "solo-return",
+    "start": 23811,
+    "end": 23910,
+    "topic": "Fugetsu peut aussi ouvrir le trajet de retour",
+    "title": "Fugetsu can open the way back",
     "rows": [
-      {"actor": "fugetsu", "title": "Each use feels better", "note": "The door seems to give her a lift.", "track": ["door", "→", "pulse"]},
-      {"actor": "kacho", "title": "Only her impression", "note": "The source of the change is unknown.", "track": ["pulse", "?", "aura"]}
+      {
+        "actor": "kacho",
+        "title": "Before",
+        "note": "Kacho handled the return.",
+        "track": ["door", "→", "@kacho"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "Now",
+        "note": "Fugetsu says she can do it on her own.",
+        "track": ["door", "→", "@fugetsu"]
+      }
     ]
   },
-  {"id": "hallway", "start": 25010, "end": 25156, "topic": "Le croisement dans le couloir pour examiner Fugetsu", "title": "A brief crossing in the hall",
+  {
+    "id": "feels-better",
+    "start": 24075,
+    "end": 24218,
+    "topic": "Le regain d’énergie que décrit Fugetsu, encore inexpliqué",
+    "title": "Fugetsu feels stronger",
+    "layout": "right",
+    "status": "FUGETSU’S ACCOUNT",
     "rows": [
-      {"actor": "kaiser", "title": "Time the visits", "note": "Match Melody’s visit with the interview.", "track": ["clock", "→", "file"]},
-      {"actor": "melody", "title": "Look as they pass", "note": "Melody can check Fugetsu without a formal visit.", "track": ["@melody", "→", "@fugetsu"]}
+      {
+        "actor": "fugetsu",
+        "title": "Each use feels better",
+        "note": "The door seems to give her a lift.",
+        "track": ["door", "→", "pulse"]
+      },
+      {
+        "actor": "kacho",
+        "title": "Only her impression",
+        "note": "The source of the change is unknown.",
+        "track": ["pulse", "?", "aura"]
+      }
     ]
   },
-  {"id": "low-aura", "start": 25588, "end": 25673, "topic": "L’aura presque épuisée que Mélody constate", "title": "Fugetsu’s aura is fading", "layout": "right", "tone": "still",
+  {
+    "id": "hallway",
+    "start": 25010,
+    "end": 25156,
+    "topic": "Le croisement dans le couloir pour examiner Fugetsu",
+    "title": "A brief crossing in the hall",
     "rows": [
-      {"actor": "melody", "title": "What she sees", "note": "Fugetsu has almost no aura left.", "track": ["eye", "→", "aura"]},
-      {"actor": "fugetsu", "title": "She needs help now", "note": "The discovery makes her condition urgent.", "track": ["aura", "→", "alert"]}
+      {
+        "actor": "kaiser",
+        "title": "Time the visits",
+        "note": "Match Melody’s visit with the interview.",
+        "track": ["clock", "→", "file"]
+      },
+      {
+        "actor": "melody",
+        "title": "Look as they pass",
+        "note": "Melody can check Fugetsu without a formal visit.",
+        "track": ["@melody", "→", "@fugetsu"]
+      }
     ]
   },
-  {"id": "interview-rules", "start": 25745, "end": 25883, "topic": "Les dix minutes, l’enregistrement et la présence des avocats", "title": "The interview is supervised",
+  {
+    "id": "low-aura",
+    "start": 25588,
+    "end": 25673,
+    "topic": "L’aura presque épuisée que Mélody constate",
+    "title": "Fugetsu’s aura is fading",
+    "layout": "right",
+    "tone": "still",
     "rows": [
-      {"actor": "guard", "title": "Ten minutes", "note": "The conversation will be recorded.", "track": ["#10 min", "→", "record"]},
-      {"actor": "melody", "title": "Attorneys present", "note": "Court-appointed lawyers attend.", "track": ["scales", "→", "eye"]}
+      {
+        "actor": "melody",
+        "title": "What she sees",
+        "note": "Fugetsu has almost no aura left.",
+        "track": ["eye", "→", "aura"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "She needs help now",
+        "note": "The discovery makes her condition urgent.",
+        "track": ["aura", "→", "alert"]
+      }
     ]
   },
-  {"id": "three-suspects", "start": 27007, "end": 27090, "topic": "Les soupçons se resserrent après la réaction de Vantine", "title": "Melody narrows the field", "layout": "right", "status": "MELODY’S ASSESSMENT",
+  {
+    "id": "interview-rules",
+    "start": 25745,
+    "end": 25883,
+    "topic": "Les dix minutes, l’enregistrement et la présence des avocats",
+    "title": "The interview is supervised",
     "rows": [
-      {"actor": "melody", "title": "His confusion seems genuine", "note": "Vantine’s reaction changes her assessment.", "track": ["ear", "→", "eye"]},
-      {"actor": "kaiser", "title": "Three remain", "note": "Her suspicion narrows to three possibilities.", "track": ["eye", "→", "#3"]}
+      {
+        "actor": "guard",
+        "title": "Ten minutes",
+        "note": "The conversation will be recorded.",
+        "track": ["#10 min", "→", "record"]
+      },
+      {
+        "actor": "melody",
+        "title": "Attorneys present",
+        "note": "Court-appointed lawyers attend.",
+        "track": ["scales", "→", "eye"]
+      }
     ]
   },
-  {"id": "release", "start": 27340, "end": 27488, "topic": "La protection juridique de Melody et le risque d’une libération", "title": "Why release is risky",
+  {
+    "id": "three-suspects",
+    "start": 27007,
+    "end": 27090,
+    "topic": "Les soupçons se resserrent après la réaction de Vantine",
+    "title": "Melody narrows the field",
+    "layout": "right",
+    "status": "MELODY’S ASSESSMENT",
     "rows": [
-      {"actor": "kaiser", "title": "Held by Justice", "note": "The Bureau can refuse the princes’ summons.", "track": ["shield", "×", "letter"]},
-      {"actor": "melody", "title": "Once released", "note": "Benjamin’s men are already waiting outside.", "track": ["door", "→", "guard"]}
+      {
+        "actor": "melody",
+        "title": "His confusion seems genuine",
+        "note": "Vantine’s reaction changes her assessment.",
+        "track": ["ear", "→", "eye"]
+      },
+      {
+        "actor": "kaiser",
+        "title": "Three remain",
+        "note": "Her suspicion narrows to three possibilities.",
+        "track": ["eye", "→", "#3"]
+      }
     ]
   },
-  {"id": "mark", "start": 27728, "end": 28042, "topic": "La marque de Nen possible et le lien avec la nouvelle capacité", "title": "The mark appeared after the escape", "status": "HYPOTHESIS",
+  {
+    "id": "release",
+    "start": 27340,
+    "end": 27488,
+    "topic": "La protection juridique de Melody et le risque d’une libération",
+    "title": "Why release is risky",
     "rows": [
-      {"actor": "kacho", "title": "A new mark", "note": "Kacho saw it when Fugetsu changed.", "track": ["eye", "→", "mark"]},
-      {"actor": "melody", "title": "Nen is a theory", "note": "The change in the door may be related.", "track": ["mark", "?", "door"]}
+      {
+        "actor": "kaiser",
+        "title": "Held by Justice",
+        "note": "The Bureau can refuse the princes’ summons.",
+        "track": ["shield", "×", "letter"]
+      },
+      {
+        "actor": "melody",
+        "title": "Once released",
+        "note": "Benjamin’s men are already waiting outside.",
+        "track": ["door", "→", "guard"]
+      }
     ]
   },
-  {"id": "false-door", "start": 28160, "end": 28514, "topic": "La fausse porte possible et la piste Luzurus", "title": "Two doors could mean a trap", "status": "HYPOTHESIS",
+  {
+    "id": "mark",
+    "start": 27728,
+    "end": 28042,
+    "topic": "La marque de Nen possible et le lien avec la nouvelle capacité",
+    "title": "The mark appeared after the escape",
+    "status": "HYPOTHESIS",
     "rows": [
-      {"actor": "melody", "title": "Tell the entrances apart", "note": "One could be a trap if two doors appear.", "track": ["door", "↔", "trap"]},
-      {"actor": "fugetsu", "title": "Check before using it", "note": "She needs to spot the difference first.", "track": ["eye", "→", "door"]}
+      {
+        "actor": "kacho",
+        "title": "A new mark",
+        "note": "Kacho saw it when Fugetsu changed.",
+        "track": ["eye", "→", "mark"]
+      },
+      {
+        "actor": "melody",
+        "title": "Nen is a theory",
+        "note": "The change in the door may be related.",
+        "track": ["mark", "?", "door"]
+      }
+    ]
+  },
+  {
+    "id": "false-door",
+    "start": 28160,
+    "end": 28514,
+    "topic": "La fausse porte possible et la piste Luzurus",
+    "title": "Two doors could mean a trap",
+    "status": "HYPOTHESIS",
+    "rows": [
+      {
+        "actor": "melody",
+        "title": "Tell the entrances apart",
+        "note": "One could be a trap if two doors appear.",
+        "track": ["door", "↔", "trap"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "Check before using it",
+        "note": "She needs to spot the difference first.",
+        "track": ["eye", "→", "door"]
+      }
     ],
-    "changes": [{"at": 7.82, "title": "Could Luzurus’s beast be involved?", "rows": [{"actor": "kacho", "title": "A possible link", "note": "His Guardian Spirit Beast is a suspect.", "track": ["@luzurus", "?", "trap"]}, {"actor": "melody", "title": "He may be unaware", "note": "The idea still needs confirmation.", "track": ["crown", "?", "aura"]}]}]
+    "changes": [
+      {
+        "at": 7.82,
+        "title": "Could Luzurus’s beast be involved?",
+        "rows": [
+          {
+            "actor": "kacho",
+            "title": "A possible link",
+            "note": "His Guardian Spirit Beast is a suspect.",
+            "track": ["@luzurus", "?", "trap"]
+          },
+          {
+            "actor": "melody",
+            "title": "He may be unaware",
+            "note": "The idea still needs confirmation.",
+            "track": ["crown", "?", "aura"]
+          }
+        ]
+      }
+    ]
   },
-  {"id": "reverse-route", "start": 28543, "end": 28861, "topic": "Le trajet vers la capsule, la chambre de Luzurus et les visites", "title": "A route through Luzurus’s room",
+  {
+    "id": "reverse-route",
+    "start": 28543,
+    "end": 28861,
+    "topic": "Le trajet vers la capsule, la chambre de Luzurus et les visites",
+    "title": "A route through Luzurus’s room",
     "rows": [
-      {"actor": "kacho", "title": "The pod is reachable", "note": "Fugetsu already knows how to get there.", "track": ["@fugetsu", "→", "pod"]},
-      {"actor": "melody", "title": "First, reach his bedroom", "note": "A visit provides a new destination.", "track": ["door", "→", "bed"]}
+      {
+        "actor": "kacho",
+        "title": "The pod is reachable",
+        "note": "Fugetsu already knows how to get there.",
+        "track": ["@fugetsu", "→", "pod"]
+      },
+      {
+        "actor": "melody",
+        "title": "First, reach his bedroom",
+        "note": "A visit provides a new destination.",
+        "track": ["door", "→", "bed"]
+      }
     ],
-    "changes": [{"at": 8.91, "title": "Give Fugetsu a reason to visit", "rows": [{"actor": "kaiser", "title": "Visit several princes", "note": "He will escort Fugetsu himself.", "track": ["@kaiser", "→", "@fugetsu"]}, {"actor": "kacho", "title": "A reason to go in person", "note": "Several rooms can be part of the same visit.", "track": ["letter", "→", "door"]}]}]
-  },
-  {"id": "letters", "start": 28952, "end": 29069, "topic": "Les lettres de Kacho justifient les visites en personne", "title": "Kacho’s letters",
-    "rows": [
-      {"actor": "kaiser", "title": "The stated reason", "note": "Kacho left letters for the princes.", "track": ["@kacho", "→", "letter"]},
-      {"actor": "fugetsu", "title": "Deliver them herself", "note": "Fugetsu can enter each room as a visitor.", "track": ["letter", "→", "door"]}
+    "changes": [
+      {
+        "at": 8.91,
+        "title": "Give Fugetsu a reason to visit",
+        "rows": [
+          {
+            "actor": "kaiser",
+            "title": "Visit several princes",
+            "note": "He will escort Fugetsu himself.",
+            "track": ["@kaiser", "→", "@fugetsu"]
+          },
+          {
+            "actor": "kacho",
+            "title": "A reason to go in person",
+            "note": "Several rooms can be part of the same visit.",
+            "track": ["letter", "→", "door"]
+          }
+        ]
+      }
     ]
   },
-  {"id": "musse", "start": 29463, "end": 29552, "topic": "La disparition de Musse ne suffit pas pour la loi martiale", "title": "A missing soldier is not enough", "layout": "right",
+  {
+    "id": "letters",
+    "start": 28952,
+    "end": 29069,
+    "topic": "Les lettres de Kacho justifient les visites en personne",
+    "title": "Kacho’s letters",
     "rows": [
-      {"actor": "benjamin", "title": "Musse is still missing", "note": "The search has not found him.", "track": ["guard", "?", "eye"]},
-      {"actor": "benjamin", "title": "No legal grounds", "note": "His disappearance cannot trigger special martial law.", "track": ["file", "×", "scales"]}
+      {
+        "actor": "kaiser",
+        "title": "The stated reason",
+        "note": "Kacho left letters for the princes.",
+        "track": ["@kacho", "→", "letter"]
+      },
+      {
+        "actor": "fugetsu",
+        "title": "Deliver them herself",
+        "note": "Fugetsu can enter each room as a visitor.",
+        "track": ["letter", "→", "door"]
+      }
     ]
   },
-  {"id": "charm", "start": 30559, "end": 30766, "topic": "La chambre atteinte et le répit offert par Basho", "title": "A destination and a reprieve", "layout": "right",
+  {
+    "id": "musse",
+    "start": 29463,
+    "end": 29552,
+    "topic": "La disparition de Musse ne suffit pas pour la loi martiale",
+    "title": "A missing soldier is not enough",
+    "layout": "right",
     "rows": [
-      {"actor": "kaiser", "title": "The room is now reachable", "note": "Fugetsu has been to Luzurus’s bedroom.", "track": ["bed", "→", "pin"]},
-      {"actor": "basho", "title": "A little more time", "note": "Basho’s charm gives her a chance to rest.", "track": ["charm", "→", "bed"]}
+      {
+        "actor": "benjamin",
+        "title": "Musse is still missing",
+        "note": "The search has not found him.",
+        "track": ["guard", "?", "eye"]
+      },
+      {
+        "actor": "benjamin",
+        "title": "No legal grounds",
+        "note": "His disappearance cannot trigger special martial law.",
+        "track": ["file", "×", "scales"]
+      }
     ]
   },
-  {"id": "public-letter", "start": 31062, "end": 31191, "topic": "La lettre rendue publique pour ralentir les princes", "title": "Let the other princes hear her", "layout": "right", "status": "PROPOSAL",
+  {
+    "id": "charm",
+    "start": 30559,
+    "end": 30766,
+    "topic": "La chambre atteinte et le répit offert par Basho",
+    "title": "A destination and a reprieve",
+    "layout": "right",
     "rows": [
-      {"actor": "kaiser", "title": "Make the letter public", "note": "Kacho’s words could reach the princes.", "track": ["letter", "→", "speaker"]},
-      {"actor": "kacho", "title": "It might slow them down", "note": "That effect is still only a possibility.", "track": ["speaker", "?", "clock"]}
+      {
+        "actor": "kaiser",
+        "title": "The room is now reachable",
+        "note": "Fugetsu has been to Luzurus’s bedroom.",
+        "track": ["bed", "→", "pin"]
+      },
+      {
+        "actor": "basho",
+        "title": "A little more time",
+        "note": "Basho’s charm gives her a chance to rest.",
+        "track": ["charm", "→", "bed"]
+      }
     ]
   },
-  {"id": "after-funeral", "start": 31837, "end": 31943, "topic": "Le plan réévalué après les funérailles de Halkenburg", "title": "After the funeral", "layout": "right", "tone": "still",
+  {
+    "id": "public-letter",
+    "start": 31062,
+    "end": 31191,
+    "topic": "La lettre rendue publique pour ralentir les princes",
+    "title": "Let the other princes hear her",
+    "layout": "right",
+    "status": "PROPOSAL",
     "rows": [
-      {"actor": "kaiser", "title": "Keep preparing", "note": "The preparations continue.", "track": ["file", "→", "clock"]},
-      {"actor": "melody", "title": "Reassess afterward", "note": "See where things stand after Halkenburg’s funeral.", "track": ["bell", "→", "eye"]}
+      {
+        "actor": "kaiser",
+        "title": "Make the letter public",
+        "note": "Kacho’s words could reach the princes.",
+        "track": ["letter", "→", "speaker"]
+      },
+      {
+        "actor": "kacho",
+        "title": "It might slow them down",
+        "note": "That effect is still only a possibility.",
+        "track": ["speaker", "?", "clock"]
+      }
+    ]
+  },
+  {
+    "id": "after-funeral",
+    "start": 31837,
+    "end": 31943,
+    "topic": "Le plan réévalué après les funérailles de Halkenburg",
+    "title": "After the funeral",
+    "layout": "right",
+    "tone": "still",
+    "rows": [
+      {
+        "actor": "kaiser",
+        "title": "Keep preparing",
+        "note": "The preparations continue.",
+        "track": ["file", "→", "clock"]
+      },
+      {
+        "actor": "melody",
+        "title": "Reassess afterward",
+        "note": "See where things stand after Halkenburg’s funeral.",
+        "track": ["bell", "→", "eye"]
+      }
     ]
   }
 ]

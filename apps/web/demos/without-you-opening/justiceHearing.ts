@@ -18,83 +18,99 @@ function melodyAtTable(t: number, who: Performer, mouthAt: MouthAt) {
   const takesItIn = ease(12.75, 15.13, t)
   const twins = arc(t, [15.05, 15.53, 16.72, 17.33])
   const both = ease(17.94, 19.86, t)
-  const breath = .008 * Math.sin(t * 2.81 + .7)
+  const breath = 0.008 * Math.sin(t * 2.81 + 0.7)
   reset(who, t + 87.06)
-  who.rig.figure.rotation.x += .084 + .035 * asks + .052 * twins
-  who.rig.torso.position.y += breath + .009 * both
-  who.head.rotation.x += .032 + .064 * takesItIn - .087 * twins + .039 * both
-  who.head.rotation.y += .080 - .094 * takesItIn
-  who.head.rotation.z -= .046 * both
+  who.rig.figure.rotation.x += 0.084 + 0.035 * asks + 0.052 * twins
+  who.rig.torso.position.y += breath + 0.009 * both
+  who.head.rotation.x += 0.032 + 0.064 * takesItIn - 0.087 * twins + 0.039 * both
+  who.head.rotation.y += 0.08 - 0.094 * takesItIn
+  who.head.rotation.z -= 0.046 * both
   face(who, {
     t: t + 1.92,
-    look: -.08 + .32 * takesItIn,
+    look: -0.08 + 0.32 * takesItIn,
     mouth: mouthAt('melody'),
-    details: { brow: .17 + .17 * takesItIn + .13 * both, frown: .13 + .13 * both, mouthPress: .17 + .10 * takesItIn },
+    details: {
+      brow: 0.17 + 0.17 * takesItIn + 0.13 * both,
+      frown: 0.13 + 0.13 * both,
+      mouthPress: 0.17 + 0.1 * takesItIn,
+    },
   })
   for (const i of [0, 1]) {
     const side = i ? -1 : 1
     touch(who, i, {
-      point: v(.011 + side * (.171 - .034 * both), .805 + .003 * breath, .445 - .021 * i),
-      amount: .98,
-      fingers: v(-.42 * side, -.10, -.81),
-      palm: v(.06 * side, -.98, .095),
-      pole: v(.37 * side, .96, .62),
+      point: v(0.011 + side * (0.171 - 0.034 * both), 0.805 + 0.003 * breath, 0.445 - 0.021 * i),
+      amount: 0.98,
+      fingers: v(-0.42 * side, -0.1, -0.81),
+      palm: v(0.06 * side, -0.98, 0.095),
+      pole: v(0.37 * side, 0.96, 0.62),
       pose: 'relaxed',
     })
   }
 }
 
 function laysThePage(t: number, { kaiser, page }: Hearing) {
-  const thumb = arc(t, [7.79, 8.10, 8.24, 8.63])
+  const thumb = arc(t, [7.79, 8.1, 8.24, 8.63])
   const shift = ease(8.06, 8.49, t)
-  page.position.set(.224 + .026 * shift, .776 + .008 * thumb, -.319 + .012 * shift)
-  page.rotation.set(.029 * thumb, -.045 * shift, .041 * thumb)
+  page.position.set(0.224 + 0.026 * shift, 0.776 + 0.008 * thumb, -0.319 + 0.012 * shift)
+  page.rotation.set(0.029 * thumb, -0.045 * shift, 0.041 * thumb)
   touch(kaiser, 1, {
-    point: page.position.clone().add(v(.084 - .017 * thumb, .015, -.078)),
-    amount: .96,
-    fingers: v(-.50, -.08 - .27 * thumb, .85),
-    palm: v(-.14, -.97, -.034),
-    pole: v(.46, .88, -.72),
+    point: page.position.clone().add(v(0.084 - 0.017 * thumb, 0.015, -0.078)),
+    amount: 0.96,
+    fingers: v(-0.5, -0.08 - 0.27 * thumb, 0.85),
+    palm: v(-0.14, -0.97, -0.034),
+    pole: v(0.46, 0.88, -0.72),
     pose: 'book',
   })
   const opens = arc(t, [10.95, 11.76, 12.34, 13.52])
   touch(kaiser, 0, {
-    point: v(-.212 + .063 * opens, .792 + .037 * opens, -.375 + .066 * opens),
-    amount: .97,
-    fingers: v(.18, -.19 + .075 * opens, .96),
-    palm: v(.06, -.97 + .17 * opens, .095 + .39 * opens),
-    pole: v(-.43, .89, -.68),
+    point: v(-0.212 + 0.063 * opens, 0.792 + 0.037 * opens, -0.375 + 0.066 * opens),
+    amount: 0.97,
+    fingers: v(0.18, -0.19 + 0.075 * opens, 0.96),
+    palm: v(0.06, -0.97 + 0.17 * opens, 0.095 + 0.39 * opens),
+    pole: v(-0.43, 0.89, -0.68),
     pose: 'relaxed',
   })
 }
 
 function kaiserAtTable(t: number, stage: Hearing, mouthAt: MouthAt) {
   const glances = arc(t, [7.68, 8.18, 8.69, 9.36])
-  const takesQuestion = arc(t, [16.23, 16.69, 17.17, 17.80])
-  const speaks = arc(t, [10.61, 11.26, 13.0, 14.10])
+  const takesQuestion = arc(t, [16.23, 16.69, 17.17, 17.8])
+  const speaks = arc(t, [10.61, 11.26, 13.0, 14.1])
   const { kaiser } = stage
   reset(kaiser, t + 43.5)
-  kaiser.rig.figure.rotation.x += .054 + .03 * speaks
-  kaiser.head.rotation.x += .082 + .225 * glances + .045 * takesQuestion
-  kaiser.head.rotation.y += .18 * glances - .042 * speaks
-  kaiser.head.rotation.z -= .035 * takesQuestion
-  face(kaiser, { t: t + 4.9, mouth: mouthAt('kaiser'), look: .28 * glances,
-    details: { brow: .24 + .11 * speaks, gazeY: -.010 - .023 * glances, mouthPress: .068 + .065 * takesQuestion },
+  kaiser.rig.figure.rotation.x += 0.054 + 0.03 * speaks
+  kaiser.head.rotation.x += 0.082 + 0.225 * glances + 0.045 * takesQuestion
+  kaiser.head.rotation.y += 0.18 * glances - 0.042 * speaks
+  kaiser.head.rotation.z -= 0.035 * takesQuestion
+  face(kaiser, {
+    t: t + 4.9,
+    mouth: mouthAt('kaiser'),
+    look: 0.28 * glances,
+    details: {
+      brow: 0.24 + 0.11 * speaks,
+      gazeY: -0.01 - 0.023 * glances,
+      mouthPress: 0.068 + 0.065 * takesQuestion,
+    },
   })
   laysThePage(t, stage)
 }
 
-export function justiceFrame(t: number, camera: THREE.PerspectiveCamera, { melody, kaiser }: Hearing) {
-  const melodyEyes = melody.head.getWorldPosition(v()).add(v(.014, -.073, 0))
-  const kaiserEyes = kaiser.head.getWorldPosition(v()).add(v(.016, -.092, 0))
-  if (t < 2.5) lockedShot(camera, { from: [-2.45, 1.50, .09], at: [.015, .89, -.024], fov: 49 })
-  else if (t < 6.5) lockedShot(camera, { from: [-.62, 1.21, -.46], at: melodyEyes, fov: 33 })
-  else if (t < 7.75) lockedShot(camera, { from: [-.85, 1.36, .51], at: kaiserEyes, fov: 39 })
-  else if (t < 9.30) lockedShot(camera, { from: [-.31, 1.26, .25], at: [.23, .79, -.29], fov: 29 })
-  else if (t < 10.88) lockedShot(camera, { from: [-.85, 1.36, .51], at: kaiserEyes, fov: 39 })
-  else if (t < 14.84) lockedShot(camera, { from: [-.73, 1.24, -1.25], at: melodyEyes, fov: 29 })
-  else if (t < 17.50) lockedShot(camera, { from: [-.54, 1.21, -.37], at: melodyEyes, fov: 29 })
-  else lockedShot(camera, { from: [-1.74, 1.20, -.21], at: [-.014, 1.05, .10], fov: 50 })
+export function justiceFrame(
+  t: number,
+  camera: THREE.PerspectiveCamera,
+  { melody, kaiser }: Hearing,
+) {
+  const melodyEyes = melody.head.getWorldPosition(v()).add(v(0.014, -0.073, 0))
+  const kaiserEyes = kaiser.head.getWorldPosition(v()).add(v(0.016, -0.092, 0))
+  if (t < 2.5) lockedShot(camera, { from: [-2.45, 1.5, 0.09], at: [0.015, 0.89, -0.024], fov: 49 })
+  else if (t < 6.5) lockedShot(camera, { from: [-0.62, 1.21, -0.46], at: melodyEyes, fov: 33 })
+  else if (t < 7.75) lockedShot(camera, { from: [-0.85, 1.36, 0.51], at: kaiserEyes, fov: 39 })
+  else if (t < 9.3)
+    lockedShot(camera, { from: [-0.31, 1.26, 0.25], at: [0.23, 0.79, -0.29], fov: 29 })
+  else if (t < 10.88) lockedShot(camera, { from: [-0.85, 1.36, 0.51], at: kaiserEyes, fov: 39 })
+  else if (t < 14.84) lockedShot(camera, { from: [-0.73, 1.24, -1.25], at: melodyEyes, fov: 29 })
+  else if (t < 17.5) lockedShot(camera, { from: [-0.54, 1.21, -0.37], at: melodyEyes, fov: 29 })
+  else lockedShot(camera, { from: [-1.74, 1.2, -0.21], at: [-0.014, 1.05, 0.1], fov: 50 })
 }
 
 export function poseJusticeHearing(t: number, stage: Hearing, mouthAt: MouthAt) {
@@ -106,7 +122,7 @@ export function justiceHearing(renderer: THREE.WebGLRenderer, camera: THREE.Pers
   const pod = cabinAdrift()
   const trial = justiceInterviewSet()
   return (t: number, mouthAt: MouthAt) => {
-    if (t < .88) {
+    if (t < 0.88) {
       finalKacho(camera, pod, reunionHandoff + t - revealKacho)
       renderer.render(pod.cabin.scene, camera)
       return

@@ -2,8 +2,15 @@ import * as T from 'three'
 import { part, reachJoint } from './tour-pose'
 import { contactShadow, ease, grounded, litFloor, v } from './tour-v4-rig'
 
-function solid(scene: T.Scene, size: T.Vector3Tuple, position: T.Vector3Tuple, color: number) {
-  const mesh = new T.Mesh(new T.BoxGeometry(...size), new T.MeshStandardMaterial({ color, roughness: 0.78 }))
+function solid(
+  scene: T.Scene,
+  size: T.Vector3Tuple,
+  { position, color }: { position: T.Vector3Tuple; color: number },
+) {
+  const mesh = new T.Mesh(
+    new T.BoxGeometry(...size),
+    new T.MeshStandardMaterial({ color, roughness: 0.78 }),
+  )
   mesh.position.set(...position)
   scene.add(mesh)
   return mesh
@@ -11,21 +18,30 @@ function solid(scene: T.Scene, size: T.Vector3Tuple, position: T.Vector3Tuple, c
 
 function windowSet(scene: T.Scene) {
   litFloor(scene, 0x445265)
-  solid(scene, [8, 4, 0.18], [0, 1.65, -0.54], 0x6a677d)
+  solid(scene, [8, 4, 0.18], { position: [0, 1.65, -0.54], color: 0x6a677d })
   for (const [i, x] of [-2.46, 1.47, 2.86].entries()) {
-    solid(scene, [0.09, 2.68, 0.12], [x, 1.32, -0.46], i % 2 ? 0x7d7184 : 0x554f69)
+    solid(scene, [0.09, 2.68, 0.12], {
+      position: [x, 1.32, -0.46],
+      color: i % 2 ? 0x7d7184 : 0x554f69,
+    })
   }
   for (const y of [0.48, 0.84, 2.14, 2.49]) {
-    solid(scene, [8, 0.028, 0.06], [0, y, -0.439], 0x514b64)
+    solid(scene, [8, 0.028, 0.06], { position: [0, y, -0.439], color: 0x514b64 })
   }
-  const frame = solid(scene, [1.32, 0.92, 0.11], [-0.20, 1.54, -0.40], 0x26374a)
-  const glass = solid(scene, [1.17, 0.76, 0.035], [-0.20, 1.54, -0.33], 0x34304a)
+  const frame = solid(scene, [1.32, 0.92, 0.11], { position: [-0.2, 1.54, -0.4], color: 0x26374a })
+  const glass = solid(scene, [1.17, 0.76, 0.035], {
+    position: [-0.2, 1.54, -0.33],
+    color: 0x34304a,
+  })
   glass.material.emissive.setHex(0xffa74d)
-  for (const x of [-0.40, 0, 0.40]) {
-    solid(scene, [0.038, 0.81, 0.055], [frame.position.x + x, 1.54, -0.29], 0x524760)
+  for (const x of [-0.4, 0, 0.4]) {
+    solid(scene, [0.038, 0.81, 0.055], {
+      position: [frame.position.x + x, 1.54, -0.29],
+      color: 0x524760,
+    })
   }
-  solid(scene, [1.17, 0.042, 0.056], [-0.20, 1.54, -0.29], 0x524760)
-  solid(scene, [1.42, 0.08, 0.30], [-0.20, 1.05, -0.33], 0x3e4659)
+  solid(scene, [1.17, 0.042, 0.056], { position: [-0.2, 1.54, -0.29], color: 0x524760 })
+  solid(scene, [1.42, 0.08, 0.3], { position: [-0.2, 1.05, -0.33], color: 0x3e4659 })
   const warm = new T.PointLight(0xffbc75, 0, 4)
   warm.position.set(-0.15, 1.59, 0.06)
   const blue = new T.DirectionalLight(0xadceff, 1.12)
@@ -69,12 +85,20 @@ export function windowWitnesses(scene: T.Scene) {
   return (_: number, time: number) => {
     relight(time)
     const notice = ease(time, 0.04, 0.31)
-    const reassure = ease(time, 0.25, 0.60)
-    childHead.rotation.set(-0.02 - 0.48 * notice, -0.30 + 0.64 * notice - 0.43 * reassure, 0.12 * reassure)
-    motherHead.rotation.set(-0.13 * notice + 0.28 * reassure, 0.16 + 0.29 * reassure, -0.08 * reassure)
+    const reassure = ease(time, 0.25, 0.6)
+    childHead.rotation.set(
+      -0.02 - 0.48 * notice,
+      -0.3 + 0.64 * notice - 0.43 * reassure,
+      0.12 * reassure,
+    )
+    motherHead.rotation.set(
+      -0.13 * notice + 0.28 * reassure,
+      0.16 + 0.29 * reassure,
+      -0.08 * reassure,
+    )
     const target = shoulder.getWorldPosition(v(0, 0, 0)).add(v(0.018, 0.016, 0.056))
     const wrist = v(-0.21, 0.79, 0.59).lerp(target, reassure)
-    near.aim(wrist, v(-0.17, 0.80, 0.81))
+    near.aim(wrist, v(-0.17, 0.8, 0.81))
   }
 }
 
@@ -85,20 +109,24 @@ export function pinkBreaksSpell(scene: T.Scene) {
   const roll = maskedHead.rotation.z
   const head = part(pink, 'head')!
   const arm = reachJoint(pink, 'arm', 'right')
-  const ribbon = new T.Mesh(new T.CylinderGeometry(0.015, 0.044, 1, 10),
-    new T.MeshBasicMaterial({ color: 0xcb65ed, transparent: true, depthWrite: false }))
-  const ward = new T.Mesh(new T.TorusGeometry(0.24, 0.012, 8, 48),
-    new T.MeshBasicMaterial({ color: 0xffc7e4, transparent: true, depthWrite: false }))
+  const ribbon = new T.Mesh(
+    new T.CylinderGeometry(0.015, 0.044, 1, 10),
+    new T.MeshBasicMaterial({ color: 0xcb65ed, transparent: true, depthWrite: false }),
+  )
+  const ward = new T.Mesh(
+    new T.TorusGeometry(0.24, 0.012, 8, 48),
+    new T.MeshBasicMaterial({ color: 0xffc7e4, transparent: true, depthWrite: false }),
+  )
   const source = v(0, 0, 0)
   const target = v(0, 0, 0)
   const direction = v(0, 0, 0)
   const up = v(0, 1, 0)
   scene.add(ribbon, ward)
   return (_: number, time: number) => {
-    const intent = ease(time, 1.20, 1.49)
+    const intent = ease(time, 1.2, 1.49)
     const resist = ease(time, 1.41, 1.62)
     const pulse = ease(time, 1.36, 1.52)
-    maskedHead.rotation.z = roll + 0.20 * resist
+    maskedHead.rotation.z = roll + 0.2 * resist
     mask.getWorldPosition(source).add(v(0.07, 0.02, 0.18))
     head.getWorldPosition(target).add(v(-0.08, -0.01, 0.19))
     direction.copy(target).sub(source)
@@ -107,13 +135,13 @@ export function pinkBreaksSpell(scene: T.Scene) {
     ribbon.quaternion.setFromUnitVectors(up, direction.normalize())
     ribbon.material.opacity = 0.36 * ease(time, 0.05, 0.29) * (1 - resist)
     ribbon.visible = ribbon.material.opacity > 0.01
-    if (time < 1.20) {
+    if (time < 1.2) {
       ward.visible = false
       return
     }
-    arm.aim(v(0.53 - 0.14 * intent, 1.20 + 0.28 * intent, 0.76 + 0.19 * resist), v(0.67, 1.11, 0.68))
+    arm.aim(v(0.53 - 0.14 * intent, 1.2 + 0.28 * intent, 0.76 + 0.19 * resist), v(0.67, 1.11, 0.68))
     arm.end.getWorldPosition(ward.position).add(v(0, 0, 0.045))
-    ward.rotation.set(-0.09, -0.40, 0.28)
+    ward.rotation.set(-0.09, -0.4, 0.28)
     ward.scale.setScalar(0.34 + 0.83 * pulse)
     ward.material.opacity = 0.88 * pulse
     ward.visible = true

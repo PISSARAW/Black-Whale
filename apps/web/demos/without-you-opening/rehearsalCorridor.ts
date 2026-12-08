@@ -108,11 +108,21 @@ function frame(t: number, camera: THREE.PerspectiveCamera, cast: Cast) {
   if (t < 3.25) {
     const drift = progress(t, [0, 3.25, 0.45])
     camera.position.set(0.33 + 1.08 * drift, 1.55, 3.59 + 2.03 * drift)
-    camera.lookAt(m.clone().lerp(k, 0.48).add(v(0, 1.02, -0.19)))
+    camera.lookAt(
+      m
+        .clone()
+        .lerp(k, 0.48)
+        .add(v(0, 1.02, -0.19)),
+    )
     camera.fov = 54
   } else if (t < 7.25) {
-    camera.position.set(k.x + 2.23, 1.60, Math.min(5.78, k.z + 1.03))
-    camera.lookAt(m.clone().lerp(k, 0.46).add(v(0, 1.30, 0)))
+    camera.position.set(k.x + 2.23, 1.6, Math.min(5.78, k.z + 1.03))
+    camera.lookAt(
+      m
+        .clone()
+        .lerp(k, 0.46)
+        .add(v(0, 1.3, 0)),
+    )
     camera.fov = 51
   } else if (t < 11.5) {
     camera.position.set(m.x + 1.23, 1.44, m.z + 0.36)

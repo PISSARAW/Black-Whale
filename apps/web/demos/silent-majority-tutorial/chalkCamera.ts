@@ -12,7 +12,7 @@ export function chalkCamera(seconds: number, chalkX: number) {
   const eye: Point = [
     MathUtils.lerp(-5.49 + follow * 0.45, -5.47, rise),
     MathUtils.lerp(0.61, 1.58, rise),
-    MathUtils.lerp(1.70, 1.92, rise),
+    MathUtils.lerp(1.7, 1.92, rise),
   ]
   const aim: Point = [
     MathUtils.lerp(chalkX - 0.24, -3.68, rise),

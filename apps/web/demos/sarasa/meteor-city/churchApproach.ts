@@ -322,8 +322,8 @@ export function buildChurchApproach(withArch = false): THREE.Group {
   planters(streetFurniture)
   if (withArch) {
     for (let index = 0; index < 19; index++) {
-      const angle = index * Math.PI / 18
-      streetFurniture.box([0.40, 0.39, 0.50], {
+      const angle = (index * Math.PI) / 18
+      streetFurniture.box([0.4, 0.39, 0.5], {
         at: [2.4 * Math.cos(angle), 2.31 + 1.58 * Math.sin(angle), gateZ],
         rotation: [0, 0, Math.atan2(1.58 * Math.cos(angle), -2.4 * Math.sin(angle))],
         colour: index === 9 ? trim : stoneColours[index % stoneColours.length],

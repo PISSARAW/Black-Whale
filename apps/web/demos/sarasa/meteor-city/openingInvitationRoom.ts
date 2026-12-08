@@ -133,7 +133,7 @@ export function invitationRoomCamera(
   if (isKuroroCloseup(seconds)) {
     const head = stage.av.kuroro.cast.rig.head.getWorldPosition(new THREE.Vector3())
     const drift = smoothstep(seconds, 4.77, 6.24)
-    camera.position.set(head.x - 0.87 + 0.05 * drift, head.y + 0.06, head.z - 0.90 + 0.10 * drift)
+    camera.position.set(head.x - 0.87 + 0.05 * drift, head.y + 0.06, head.z - 0.9 + 0.1 * drift)
     camera.lookAt(head.x + 0.005, head.y - 0.015, head.z)
     return lerp(59, 63, drift)
   }

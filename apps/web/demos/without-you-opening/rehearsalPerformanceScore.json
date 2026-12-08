@@ -11,9 +11,24 @@
     { "at": 4.99, "stop": 6.2, "pitch": 74, "keys": [0, 1, 2, 3, 4, 5], "strength": 0.85 }
   ],
   "dialogue": [
-    { "speaker": "kaiser", "at": 6.85, "text": "I didn’t expect Hyle’s Requiem to sound so hopeful.", "speed": 1.07 },
-    { "speaker": "seiko", "at": 10.08, "text": "Beautiful. Would you play it at the banquet?", "speed": 0.99 },
-    { "speaker": "melody", "at": 13.53, "text": "I have a piece better suited to Sunday.", "speed": 0.97 },
+    {
+      "speaker": "kaiser",
+      "at": 6.85,
+      "text": "I didn’t expect Hyle’s Requiem to sound so hopeful.",
+      "speed": 1.07
+    },
+    {
+      "speaker": "seiko",
+      "at": 10.08,
+      "text": "Beautiful. Would you play it at the banquet?",
+      "speed": 0.99
+    },
+    {
+      "speaker": "melody",
+      "at": 13.53,
+      "text": "I have a piece better suited to Sunday.",
+      "speed": 0.97
+    },
     { "speaker": "seiko", "at": 16.95, "text": "I’ll arrange the broadcast.", "speed": 0.97 }
   ]
 }

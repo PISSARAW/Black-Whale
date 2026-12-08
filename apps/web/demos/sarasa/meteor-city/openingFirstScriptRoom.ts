@@ -189,7 +189,11 @@ function kuroroWithScript(stage: Room, t: number, jaw: number) {
     lerp(1.012 + 0.075 * offer + 0.025 * receive, stackAt.y, lower),
     lerp(lerp(0.351, 0.55, offer) + 0.14 * receive, stackAt.z + 0.077, lower),
   )
-  pages.rotation.set((0.16 - 0.35 * receive) * (1 - lower), -0.34 + 0.04 * receive, -0.13 * (1 - lower))
+  pages.rotation.set(
+    (0.16 - 0.35 * receive) * (1 - lower),
+    -0.34 + 0.04 * receive,
+    -0.13 * (1 - lower),
+  )
   handTo(cast, {
     side: 1,
     point: pages.localToWorld(new THREE.Vector3(-0.092, -0.018, 0.046)),
@@ -271,7 +275,12 @@ function sheeraListens(stage: Room, t: number, jaw: number) {
   })
   settleOn(model.root, model.joints.feet)
   holdDinoBook(actor.cast, stage.book, 0)
-  face(actor, t, { jaw, eye: 0.81 + 0.19 * pleased, smile: 0.16 + 0.45 * pleased, gazeY: -0.42 * look })
+  face(actor, t, {
+    jaw,
+    eye: 0.81 + 0.19 * pleased,
+    smile: 0.16 + 0.45 * pleased,
+    gazeY: -0.42 * look,
+  })
 }
 
 function salassaAsks(actor: Actor, t: number, jaw: number) {
@@ -329,7 +338,7 @@ export function firstScriptRoomCamera(camera: THREE.PerspectiveCamera, stage: Ro
     camera.lookAt(at.x + 0.028, at.y, at.z)
     return 43
   }
-  if (t < 13.50 || (t >= 15.26 && t < 16.42)) {
+  if (t < 13.5 || (t >= 15.26 && t < 16.42)) {
     camera.position.set(-0.36, 1.37, -0.36)
     camera.lookAt(0.1, 1.24, 0.96)
     return 48
@@ -341,11 +350,7 @@ export function firstScriptRoomCamera(camera: THREE.PerspectiveCamera, stage: Ro
   }
   if (t < 17.87) {
     const emerge = smoothstep(t, 16.42, 17.65)
-    camera.position.set(
-      -0.68 + 0.18 * emerge,
-      1.31 + 0.12 * emerge,
-      0.86 + 0.14 * emerge,
-    )
+    camera.position.set(-0.68 + 0.18 * emerge, 1.31 + 0.12 * emerge, 0.86 + 0.14 * emerge)
     camera.lookAt(-0.13, 1.13 + 0.11 * emerge, -0.52)
     return lerp(41, 46, emerge)
   }

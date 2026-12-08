@@ -1,135 +1,149 @@
 <!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <title>Silent Majority | La porte</title>
-  <style>
-    body { margin: 24px; background: #161a20; color: #ecedf0;
-           font: 16px system-ui, sans-serif; }
-    canvas { display: block; width: min(100%, 1050px); }
-    button { padding: 8px 14px; margin: 12px 8px 0 0; }
-    [role="status"] { margin-left: 8px; }
-  </style>
-</head>
-<body>
-<canvas id="scene" width="1280" height="720"></canvas>
-<button id="lire">Lire</button>
-
-<button id="exporter">Exporter la vidéo</button>
-<span id="message" role="status"></span>
-<script>
-  const canvas = document.querySelector("#scene");
-  const ctx = canvas.getContext("2d");
-  ctx.scale(2, 2);
-
-  const duree = 5;
-  const attente = 1;
-  const tempsOuverture = 2;
-
-  function dessiner(secondes) {
-    // Le couloir et les toilettes derrière la porte
-    ctx.fillStyle = "#25262e";
-    ctx.fillRect(0, 0, 640, 360);
-    ctx.fillStyle = "#17252b";
-    ctx.fillRect(210, 50, 220, 255);
-    ctx.fillStyle = "#43565c";
-    ctx.fillRect(210, 230, 220, 75);
-
-    // Des joints de carrelage suffisent à suggérer le fond
-    ctx.strokeStyle = "#2e4148";
-    ctx.lineWidth = 1;
-    for (let x = 224; x < 430; x += 35) {
-      ctx.beginPath();
-      ctx.moveTo(x, 50);
-      ctx.lineTo(x, 230);
-      ctx.stroke();
-    }
-
-    // Une silhouette, avec un trait épais pour le corps
-    ctx.strokeStyle = "#20282e";
-    ctx.lineWidth = 20;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(291, 280);
-    ctx.lineTo(374, 263);
-    ctx.stroke();
-    ctx.fillStyle = "#20282e";
-    ctx.beginPath();
-    ctx.arc(393, 260, 10, 0, 2 * Math.PI);
-    ctx.fill();
-
-    // La porte est dessinée en dernier, devant la silhouette
-    const progression = (secondes - attente) / tempsOuverture;
-    const ouverture = Math.min(1, Math.max(0, progression));
-    const largeurPorte = 220 * Math.cos(ouverture * 1.46);
-    ctx.fillStyle = "#63554e";
-    ctx.fillRect(210, 50, largeurPorte, 255);
-    ctx.fillStyle = "#c0a283";
-    ctx.fillRect(210 + largeurPorte * 0.86, 176, 7, 4);
-  }
-
-  function jouer(aLaFin = () => {}) {
-    let debut;
-
-    function image(temps) {
-      debut ??= temps;
-      const secondes = Math.min((temps - debut) / 1000, duree);
-      dessiner(secondes);
-
-      if (secondes < duree) {
-        requestAnimationFrame(image);
-      } else {
-        aLaFin();
+  <head>
+    <meta charset="utf-8" />
+    <title>Silent Majority | La porte</title>
+    <style>
+      body {
+        margin: 24px;
+        background: #161a20;
+        color: #ecedf0;
+        font:
+          16px system-ui,
+          sans-serif;
       }
-    }
+      canvas {
+        display: block;
+        width: min(100%, 1050px);
+      }
+      button {
+        padding: 8px 14px;
+        margin: 12px 8px 0 0;
+      }
+      [role='status'] {
+        margin-left: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene" width="1280" height="720"></canvas>
+    <button id="lire">Lire</button>
 
-    requestAnimationFrame(image);
-  }
+    <button id="exporter">Exporter la vidéo</button>
+    <span id="message" role="status"></span>
+    <script>
+      const canvas = document.querySelector('#scene')
+      const ctx = canvas.getContext('2d')
+      ctx.scale(2, 2)
 
-  const lire = document.querySelector("#lire");
-  const exporter = document.querySelector("#exporter");
-  const message = document.querySelector("#message");
+      const duree = 5
+      const attente = 1
+      const tempsOuverture = 2
 
-  lire.onclick = () => {
-    lire.disabled = true;
-    if (exporter) exporter.disabled = true;
-    jouer(() => {
-      lire.disabled = false;
-      if (exporter) exporter.disabled = false;
-    });
-  };
-  dessiner(0);
+      function dessiner(secondes) {
+        // Le couloir et les toilettes derrière la porte
+        ctx.fillStyle = '#25262e'
+        ctx.fillRect(0, 0, 640, 360)
+        ctx.fillStyle = '#17252b'
+        ctx.fillRect(210, 50, 220, 255)
+        ctx.fillStyle = '#43565c'
+        ctx.fillRect(210, 230, 220, 75)
 
-  exporter.onclick = () => {
-    const typeMp4 = "video/mp4;codecs=avc1";
-    const mp4 = MediaRecorder.isTypeSupported(typeMp4);
-    const mimeType = mp4 ? typeMp4 : "video/webm";
-    const extension = mp4 ? "mp4" : "webm";
+        // Des joints de carrelage suffisent à suggérer le fond
+        ctx.strokeStyle = '#2e4148'
+        ctx.lineWidth = 1
+        for (let x = 224; x < 430; x += 35) {
+          ctx.beginPath()
+          ctx.moveTo(x, 50)
+          ctx.lineTo(x, 230)
+          ctx.stroke()
+        }
 
-    dessiner(0);
-    const flux = canvas.captureStream(30);
-    const enregistreur = new MediaRecorder(flux, { mimeType });
-    const morceaux = [];
-    enregistreur.ondataavailable = (evt) => morceaux.push(evt.data);
+        // Une silhouette, avec un trait épais pour le corps
+        ctx.strokeStyle = '#20282e'
+        ctx.lineWidth = 20
+        ctx.lineCap = 'round'
+        ctx.beginPath()
+        ctx.moveTo(291, 280)
+        ctx.lineTo(374, 263)
+        ctx.stroke()
+        ctx.fillStyle = '#20282e'
+        ctx.beginPath()
+        ctx.arc(393, 260, 10, 0, 2 * Math.PI)
+        ctx.fill()
 
-    enregistreur.onstop = () => {
-      flux.getTracks().forEach((piste) => piste.stop());
-      const fichier = new Blob(morceaux, { type: mimeType });
-      const lien = document.createElement("a");
-      lien.href = URL.createObjectURL(fichier);
-      lien.download = "silent-majority." + extension;
-      lien.click();
-      const url = lien.href;
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      message.textContent = "Téléchargé · " + lien.download;
-      lire.disabled = exporter.disabled = false;
-    };
+        // La porte est dessinée en dernier, devant la silhouette
+        const progression = (secondes - attente) / tempsOuverture
+        const ouverture = Math.min(1, Math.max(0, progression))
+        const largeurPorte = 220 * Math.cos(ouverture * 1.46)
+        ctx.fillStyle = '#63554e'
+        ctx.fillRect(210, 50, largeurPorte, 255)
+        ctx.fillStyle = '#c0a283'
+        ctx.fillRect(210 + largeurPorte * 0.86, 176, 7, 4)
+      }
 
-    lire.disabled = exporter.disabled = true;
-    message.textContent = "Enregistrement en cours…";
-    enregistreur.start();
-    jouer(() => enregistreur.stop());
-  };
-</script>
-</body>
+      function jouer(aLaFin = () => {}) {
+        let debut
+
+        function image(temps) {
+          debut ??= temps
+          const secondes = Math.min((temps - debut) / 1000, duree)
+          dessiner(secondes)
+
+          if (secondes < duree) {
+            requestAnimationFrame(image)
+          } else {
+            aLaFin()
+          }
+        }
+
+        requestAnimationFrame(image)
+      }
+
+      const lire = document.querySelector('#lire')
+      const exporter = document.querySelector('#exporter')
+      const message = document.querySelector('#message')
+
+      lire.onclick = () => {
+        lire.disabled = true
+        if (exporter) exporter.disabled = true
+        jouer(() => {
+          lire.disabled = false
+          if (exporter) exporter.disabled = false
+        })
+      }
+      dessiner(0)
+
+      exporter.onclick = () => {
+        const typeMp4 = 'video/mp4;codecs=avc1'
+        const mp4 = MediaRecorder.isTypeSupported(typeMp4)
+        const mimeType = mp4 ? typeMp4 : 'video/webm'
+        const extension = mp4 ? 'mp4' : 'webm'
+
+        dessiner(0)
+        const flux = canvas.captureStream(30)
+        const enregistreur = new MediaRecorder(flux, { mimeType })
+        const morceaux = []
+        enregistreur.ondataavailable = (evt) => morceaux.push(evt.data)
+
+        enregistreur.onstop = () => {
+          flux.getTracks().forEach((piste) => piste.stop())
+          const fichier = new Blob(morceaux, { type: mimeType })
+          const lien = document.createElement('a')
+          lien.href = URL.createObjectURL(fichier)
+          lien.download = 'silent-majority.' + extension
+          lien.click()
+          const url = lien.href
+          setTimeout(() => URL.revokeObjectURL(url), 1000)
+          message.textContent = 'Téléchargé · ' + lien.download
+          lire.disabled = exporter.disabled = false
+        }
+
+        lire.disabled = exporter.disabled = true
+        message.textContent = 'Enregistrement en cours…'
+        enregistreur.start()
+        jouer(() => enregistreur.stop())
+      }
+    </script>
+  </body>
 </html>

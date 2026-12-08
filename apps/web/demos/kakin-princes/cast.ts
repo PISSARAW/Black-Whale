@@ -255,7 +255,7 @@ export function buildActor(actor: Actor, spaceId: string, floor: number) {
   const dressed = unmasked
     ? {
         ...profile,
-        clothing: actor.outfit === 'training' ? 'civilian' as const : 'suit' as const,
+        clothing: actor.outfit === 'training' ? ('civilian' as const) : ('suit' as const),
         jacket: actor.outfit === 'training' ? 0xe9e3cf : 0x25242b,
         shirt: 0xebdfd1,
       }

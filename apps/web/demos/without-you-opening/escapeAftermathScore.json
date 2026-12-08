@@ -2,7 +2,19 @@
   "fps": 24,
   "duration": 20,
   "dialogue": [
-    { "speaker": "fugetsu", "at": 0.94, "text": "I thought I’d lost you.", "speed": 0.98, "quiet": true },
-    { "speaker": "kacho", "at": 3.63, "text": "We’ll lie low for a while. Then we’ll make a new plan.", "speed": 1.11, "quiet": true }
+    {
+      "speaker": "fugetsu",
+      "at": 0.94,
+      "text": "I thought I’d lost you.",
+      "speed": 0.98,
+      "quiet": true
+    },
+    {
+      "speaker": "kacho",
+      "at": 3.63,
+      "text": "We’ll lie low for a while. Then we’ll make a new plan.",
+      "speed": 1.11,
+      "quiet": true
+    }
   ]
 }

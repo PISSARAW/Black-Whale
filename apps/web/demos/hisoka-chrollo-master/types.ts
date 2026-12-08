@@ -1,11 +1,31 @@
 export type Point = [number, number, number]
 export type Role = 'hisoka' | 'chrollo' | 'referee' | 'puppet' | 'civil' | 'decoy'
 export type Action =
-  | 'idle' | 'guard' | 'punch' | 'kick' | 'step' | 'fall' | 'reach'
-  | 'crouch' | 'toss' | 'swing' | 'pull' | 'jump' | 'hang' | 'lie'
-  | 'stagger' | 'show' | 'stamp' | 'read' | 'command'
+  | 'idle'
+  | 'guard'
+  | 'punch'
+  | 'kick'
+  | 'step'
+  | 'fall'
+  | 'reach'
+  | 'crouch'
+  | 'toss'
+  | 'swing'
+  | 'pull'
+  | 'jump'
+  | 'hang'
+  | 'lie'
+  | 'stagger'
+  | 'show'
+  | 'stamp'
+  | 'read'
+  | 'command'
 export type Aura = 'ten' | 'ren' | 'ken' | 'ryu' | 'ko' | 'gyo' | 'in' | 'zetsu'
-export interface Beat { at: number; action: Action; power?: number }
+export interface Beat {
+  at: number
+  action: Action
+  power?: number
+}
 export interface ActorCue {
   role: Role
   costume?: 'borrowed'
@@ -28,8 +48,21 @@ export interface ActorCue {
   headlessFrom?: number
 }
 export type PropKind =
-  | 'gum' | 'card' | 'phone' | 'book' | 'head' | 'plaque' | 'antenna'
-  | 'stamp' | 'sun' | 'moon' | 'flash' | 'dust' | 'speaker' | 'body' | 'exit'
+  | 'gum'
+  | 'card'
+  | 'phone'
+  | 'book'
+  | 'head'
+  | 'plaque'
+  | 'antenna'
+  | 'stamp'
+  | 'sun'
+  | 'moon'
+  | 'flash'
+  | 'dust'
+  | 'speaker'
+  | 'body'
+  | 'exit'
 export interface PropCue {
   kind: PropKind
   at: Point

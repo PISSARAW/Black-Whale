@@ -97,7 +97,10 @@ function lowerVoiceGesture(cast: CastModel, strength: number) {
 function streetPaku(actor: Actor, t: number, jaw: number) {
   const ready = smoothstep(t, 9.71, 10.36)
   const breath = accent(t, [9.18, 9.64, 10.02, 10.59])
-  const plan = Math.max(accent(t, [9.58, 9.82, 10.77, 11.2]), accent(t, [14.85, 15.32, 17.65, 18.18]))
+  const plan = Math.max(
+    accent(t, [9.58, 9.82, 10.77, 11.2]),
+    accent(t, [14.85, 15.32, 17.65, 18.18]),
+  )
   const lean = accent(t, [17.82, 18.26, 19.48, 19.96])
   const happy = smoothstep(t, 11.04, 13.09)
   const { cast } = actor

@@ -6,7 +6,7 @@ const { smoothstep } = THREE.MathUtils
 export function hallCamera(camera: THREE.PerspectiveCamera, t: number) {
   if (t < 11.61) {
     const glide = smoothstep(t, hallCut, 11.61)
-    camera.position.set(-5.05 + 1.27 * glide, 2.46 - 0.60 * glide, -8.88 + 3.06 * glide)
+    camera.position.set(-5.05 + 1.27 * glide, 2.46 - 0.6 * glide, -8.88 + 3.06 * glide)
     camera.lookAt(-0.28 - 3.12 * glide, 2.18 - 0.72 * glide, 1.98 - 4.17 * glide)
     return 40
   }
@@ -18,8 +18,16 @@ export function hallCamera(camera: THREE.PerspectiveCamera, t: number) {
   }
   if (t < 16.31) {
     const throughLight = smoothstep(t, 13.42, 16.31)
-    camera.position.set(-1.86 + 1.50 * throughLight, 5.19 - 0.96 * throughLight, 13.88 - 6.71 * throughLight)
-    camera.lookAt(-0.32 + 0.37 * throughLight, 3.97 - 0.12 * throughLight, -6.07 - 6.52 * throughLight)
+    camera.position.set(
+      -1.86 + 1.5 * throughLight,
+      5.19 - 0.96 * throughLight,
+      13.88 - 6.71 * throughLight,
+    )
+    camera.lookAt(
+      -0.32 + 0.37 * throughLight,
+      3.97 - 0.12 * throughLight,
+      -6.07 - 6.52 * throughLight,
+    )
     return 35
   }
   if (t < 17.34) {

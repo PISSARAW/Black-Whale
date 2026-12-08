@@ -24,8 +24,8 @@ export const melodyPlays = {
       const head = stage.melody.head.getWorldPosition(v())
       const drift = ease(0, 5, t)
       frame(camera, {
-        at: head.clone().add(v(-.68 + .077 * drift, -.015, -.88)),
-        look: head.add(v(.048, -.126, -.026)),
+        at: head.clone().add(v(-0.68 + 0.077 * drift, -0.015, -0.88)),
+        look: head.add(v(0.048, -0.126, -0.026)),
         fov: 40,
       })
       renderer.render(stage.banquet.scene, camera)
@@ -39,9 +39,13 @@ export const thePush = {
     const boat = cabinAtSea(true)
     const tunnel = reunionTunnel()
     const cool = passageColours(tunnel)
-    const shadows = [0, 1, 2, 3].map((i) => contactShadow(THREE, {
-      radius: i < 2 ? .112 : .148, squash: .75, strength: .47,
-    }))
+    const shadows = [0, 1, 2, 3].map((i) =>
+      contactShadow(THREE, {
+        radius: i < 2 ? 0.112 : 0.148,
+        squash: 0.75,
+        strength: 0.47,
+      }),
+    )
     tunnel.scene.add(...shadows)
     return (t: number, speechAt: (time: number) => MouthAt) => {
       const action = t + 2.042
@@ -50,27 +54,28 @@ export const thePush = {
         const kacho = boat.twins.kacho.head.getWorldPosition(v())
         const fugetsu = boat.twins.fugetsu.head.getWorldPosition(v())
         const follows = ease(2.4, 4.55, action)
-        const look = kacho.lerp(fugetsu, .40 + .18 * follows).add(v(0, -.30, 0))
-        frame(camera, { at: v(.58 + .14 * follows, 1.24, .38), look, fov: 62 })
+        const look = kacho.lerp(fugetsu, 0.4 + 0.18 * follows).add(v(0, -0.3, 0))
+        frame(camera, { at: v(0.58 + 0.14 * follows, 1.24, 0.38), look, fov: 62 })
         renderer.render(boat.cabin.scene, camera)
         return
       }
-      const emerges = 5.65 + (action - 4.56) * .73
+      const emerges = 5.65 + (action - 4.56) * 0.73
       cool(emerges)
       poseTunnelDoor(emerges, tunnel)
-      poseReunion(emerges, tunnel, quiet, true)
+      poseReunion(emerges, tunnel, { mouthAt: quiet, supportedEntry: true })
       const { fugetsu, kacho } = tunnel.twins
-      kacho.root.position.y -= .23 * (1 - ease(6.6, 7.30, emerges))
+      kacho.root.position.y -= 0.23 * (1 - ease(6.6, 7.3, emerges))
       const { hands, knees } = humanJointSlots(fugetsu.rig)
       for (const [i, joint] of [...hands, ...knees].entries()) {
         const part = joint.getWorldPosition(v())
-        shadows[i].visible = part.y < .115
-        shadows[i].position.set(part.x, .009, part.z + (i < 2 ? .045 : 0))
+        shadows[i].visible = part.y < 0.115
+        shadows[i].position.set(part.x, 0.009, part.z + (i < 2 ? 0.045 : 0))
       }
       const follows = ease(5.65, 6.45, emerges)
       frame(camera, {
-        at: v(-.68, .94 + .06 * follows, 2.53 + .22 * follows),
-        look: v(.02, .38, .48 + .18 * follows), fov: 57,
+        at: v(-0.68, 0.94 + 0.06 * follows, 2.53 + 0.22 * follows),
+        look: v(0.02, 0.38, 0.48 + 0.18 * follows),
+        fov: 57,
       })
       renderer.render(tunnel.scene, camera)
     }

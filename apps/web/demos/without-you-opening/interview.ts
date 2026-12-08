@@ -17,18 +17,17 @@ function seatOfficer(t: number, who: Performer) {
   const settles = ease(1.43, 2.48, t)
   const reachBack = arc(t, [1.32, 1.78, 2.09, 2.59])
   who.root.position.copy(standing).lerp(seated, position)
-  who.root.rotation.y = mix(3.51, Math.PI + .016, ease(.34, 1.44, t))
-  walk(who, position * standing.distanceTo(seated), arc(t, [.03, .44, 1.27, 1.65]))
+  who.root.rotation.y = mix(3.51, Math.PI + 0.016, ease(0.34, 1.44, t))
+  walk(who, position * standing.distanceTo(seated), arc(t, [0.03, 0.44, 1.27, 1.65]))
   groundStride(who)
-  who.rig.figure.position.y -= .30 * settles
-  who.rig.torso.rotation.x += .20 * reachBack
-  who.head.rotation.x += .13 * reachBack
+  who.rig.figure.position.y -= 0.3 * settles
+  who.rig.torso.rotation.x += 0.2 * reachBack
+  who.head.rotation.x += 0.13 * reachBack
   who.rig.legs.forEach((leg, i) => {
-    leg.rotation.x -= (1.39 + i * .06) * settles
-    who.rig.knees[i].rotation.x += (1.53 + i * .05) * settles
-    leg.rotation.z += (i ? .066 : -.063) * settles
+    leg.rotation.x -= (1.39 + i * 0.06) * settles
+    who.rig.knees[i].rotation.x += (1.53 + i * 0.05) * settles
+    leg.rotation.z += (i ? 0.066 : -0.063) * settles
   })
-
 }
 
 function tableHands(t: number, who: Performer) {
@@ -40,7 +39,7 @@ function tableHands(t: number, who: Performer) {
     const at = v(
       -5.49 + side * (0.225 + 0.022 * explains),
       0.885 + 0.085 * explains * i + 0.045 * letsGo * (1 - i),
-      -12.98 - 0.055 * settles + 0.062 * explains * i - .022 * letsGo * (1 - i),
+      -12.98 - 0.055 * settles + 0.062 * explains * i - 0.022 * letsGo * (1 - i),
     )
     touch(who, i, {
       point: at,
@@ -61,19 +60,19 @@ function officer(t: number, who: Performer, mouthAt: MouthAt) {
   const reassures = arc(t, [14.15, 14.85, 16.26, 17.42])
   who.update(t + 22.7)
   seatOfficer(t, who)
-  const nod = arc(t, [5.21, 5.57, 5.73, 6.22]) + .58 * arc(t, [13.32, 13.61, 13.89, 14.34])
-  who.rig.figure.rotation.x += .079 * asks + .062 * offers - .036 * yields
-  who.rig.figure.rotation.y += .035 * offers - .022 * pauses
-  who.rig.figure.position.y += .004 * Math.sin(t * 2.45 + .6)
-  who.head.rotation.x += .085 * nod
+  const nod = arc(t, [5.21, 5.57, 5.73, 6.22]) + 0.58 * arc(t, [13.32, 13.61, 13.89, 14.34])
+  who.rig.figure.rotation.x += 0.079 * asks + 0.062 * offers - 0.036 * yields
+  who.rig.figure.rotation.y += 0.035 * offers - 0.022 * pauses
+  who.rig.figure.position.y += 0.004 * Math.sin(t * 2.45 + 0.6)
+  who.head.rotation.x += 0.085 * nod
   who.head.rotation.x += 0.04 + 0.069 * asks - 0.067 * offers + 0.062 * yields
   who.head.rotation.y -= 0.058 * pauses
   who.head.rotation.y += 0.11 * reassures
   const measures = arc(t, [11.7, 12.52, 13.27, 14.38])
   const waits = ease(14.98, 16.32, t)
-  who.rig.figure.rotation.z += .041 * measures - .051 * reassures
-  who.head.rotation.y += .14 * measures - .095 * waits
-  who.rig.figure.rotation.x += .048 * measures - .034 * waits
+  who.rig.figure.rotation.z += 0.041 * measures - 0.051 * reassures
+  who.head.rotation.y += 0.14 * measures - 0.095 * waits
+  who.rig.figure.rotation.x += 0.048 * measures - 0.034 * waits
   face(who, {
     t: t + 20.8,
     mouth: mouthAt('mizaistom'),
@@ -94,15 +93,21 @@ function listener(t: number, who: Performer, mouthAt: MouthAt) {
   const speaks = arc(t, [7.81, 8.44, 9.91, 10.53])
   const still = ease(16.4, 19.0, t)
   const breath = arc(t, [7.7, 8.02, 8.18, 8.48]) + 0.65 * arc(t, [16.87, 17.65, 18.14, 18.99])
-  const decides = arc(t, [7.10, 7.72, 9.90, 10.54])
+  const decides = arc(t, [7.1, 7.72, 9.9, 10.54])
   who.head.rotation.x += 0.084 * follows - 0.041 * speaks + 0.025 * still
   who.head.rotation.y -= 0.062 * speaks + 0.057 * still
-  who.head.rotation.x += .105 * follows - .115 * decides
-  who.head.rotation.y += .147 * follows
+  who.head.rotation.x += 0.105 * follows - 0.115 * decides
+  who.head.rotation.y += 0.147 * follows
   who.rig.torso.position.y += 0.012 * breath
   face(who, {
-    t: t + 20, look: .38 * follows - .29 * decides, mouth: mouthAt('fugetsu'),
-    details: { brow: .35 + .22 * decides, gazeY: -.012 * follows, mouthPress: .13 + .16 * still },
+    t: t + 20,
+    look: 0.38 * follows - 0.29 * decides,
+    mouth: mouthAt('fugetsu'),
+    details: {
+      brow: 0.35 + 0.22 * decides,
+      gazeY: -0.012 * follows,
+      mouthPress: 0.13 + 0.16 * still,
+    },
   })
 }
 

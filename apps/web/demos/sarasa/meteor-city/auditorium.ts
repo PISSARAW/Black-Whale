@@ -102,7 +102,11 @@ function benchRow(b: BanquetDetailBuilder, origin: { y: number; z: number }) {
 function sideStairs(b: BanquetDetailBuilder, origin: { y: number; z: number }) {
   const { y, z } = origin
   const lower = y - rowRise / 2
-  for (const [x, width] of [[-7.58, 1.97], [0, 1.7], [7.58, 1.97]]) {
+  for (const [x, width] of [
+    [-7.58, 1.97],
+    [0, 1.7],
+    [7.58, 1.97],
+  ]) {
     b.box([width, lower, rowDepth / 2], {
       at: [x, lower / 2, z - rowDepth / 4],
       colour: 0x9b866f,

@@ -68,23 +68,30 @@ export function playBackstage(
     const spread = soundCut !== undefined && !booth
     const besideProjector = booth && actor === sheera
     model.root.position.set(
-      besideProjector ? 0.71 : x + (booth ? -0.79 : -4.94) + (spread ? [-0.29, -0.19, 0.32, 0.40][index] : 0),
+      besideProjector
+        ? 0.71
+        : x + (booth ? -0.79 : -4.94) + (spread ? [-0.29, -0.19, 0.32, 0.4][index] : 0),
       booth ? 3.024 : 1.06,
       besideProjector ? 12.94 : z + (booth ? 13.72 : -10.73) + (spread && index === 3 ? 0.33 : 0),
     )
     model.root.rotation.y = besideProjector ? -0.9 : booth ? (index === 0 ? 1.69 : 2.2) : yaw
     model.animate(320 + t, 'idle', {
       motion(rig) {
-        rig.head.rotation.y += booth ? -0.37 - 0.12 * index : (0.3 * glow - 0.67 * hush) * (1 - 0.6 * check) + [0.64, -0.55, 0.50, -0.71][index] * check
+        rig.head.rotation.y += booth
+          ? -0.37 - 0.12 * index
+          : (0.3 * glow - 0.67 * hush) * (1 - 0.6 * check) +
+            [0.64, -0.55, 0.5, -0.71][index] * check
         rig.head.rotation.x += booth ? 0.1 : -0.14 * glow - 0.18 * hush + 0.13 * check
         rig.torso.rotation.x += booth ? 0.04 : 0.13 * glow - 0.15 * hush
-        rig.arms[1].rotation.x -= booth ? 0.13 : 0.55 * glow * (1 - hush) + (index === 3 ? 0.27 : 0.09) * hush * (1 - check)
+        rig.arms[1].rotation.x -= booth
+          ? 0.13
+          : 0.55 * glow * (1 - hush) + (index === 3 ? 0.27 : 0.09) * hush * (1 - check)
         model.joints.elbows[1].rotation.x -= booth ? 0.26 : 0.67 * glow * (1 - hush)
       },
     })
     settleOn(model.root, model.joints.feet, booth ? 3.024 : 1.06)
     express(actor, 60 + t, {
-      jaw: booth ? 0 : (jaw ?? 0) + hush * (0.40 - 0.20 * check),
+      jaw: booth ? 0 : (jaw ?? 0) + hush * (0.4 - 0.2 * check),
       eye: 0.89 + 0.39 * hush,
       brow: 0.62 * hush,
       smile: booth ? 0.05 : 0.2 + 0.46 * glow - 0.54 * hush,

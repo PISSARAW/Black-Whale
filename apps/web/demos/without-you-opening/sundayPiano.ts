@@ -12,8 +12,12 @@ const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z)
 const ship = theShip()
 const tier = ship.plans.get('tier-1')!
 const platform = tier.structures.find((item) => item.id === 'tier-1-banquet-hall-stage')!
-export const stageFloor = floorOf(ship.spaces.get(platform.spaceId)!, tier.tier)
-  - floorOf(ship.spaces.get('tier-1-banquet-hall')!, tier.tier) + platform.base + platform.height + 0.055
+export const stageFloor =
+  floorOf(ship.spaces.get(platform.spaceId)!, tier.tier) -
+  floorOf(ship.spaces.get('tier-1-banquet-hall')!, tier.tier) +
+  platform.base +
+  platform.height +
+  0.055
 type Piano = ReturnType<typeof buildBanquetPiano>
 type Digit = HumanHandRig['fingers'][number]
 
@@ -37,7 +41,9 @@ function keyPoint(key: THREE.Mesh) {
 }
 
 function chordPoint(notes: readonly number[], keys: Piano['keys']) {
-  return notes.reduce((centre, note) => centre.add(keyPoint(keys.get(note)!)), v()).divideScalar(notes.length)
+  return notes
+    .reduce((centre, note) => centre.add(keyPoint(keys.get(note)!)), v())
+    .divideScalar(notes.length)
 }
 
 function pressure(t: number, chord: { at: number; end: number }) {
@@ -58,13 +64,20 @@ function tipMarker(finger: Digit) {
 function pressFinger(finger: Digit, scene: Piano, point: THREE.Vector3) {
   const end = tipMarker(finger)
   const pole = finger.proximal.getWorldPosition(v()).add(v(0, 0.075, 0))
-  reachHumanLimb({ root: finger.proximal, hinge: finger.middle, end }, scene.root.localToWorld(point), { pole })
+  reachHumanLimb(
+    { root: finger.proximal, hinge: finger.middle, end },
+    scene.root.localToWorld(point),
+    { pole },
+  )
 }
 
 function playHand(t: number, stage: ReturnType<typeof sundayPiano>, index: number) {
   const { player, root, keys } = stage
   const phrase = phrases[index]!
-  const slot = Math.max(0, phrase.findLastIndex((chord) => chord.at <= t + 2 / fps))
+  const slot = Math.max(
+    0,
+    phrase.findLastIndex((chord) => chord.at <= t + 2 / fps),
+  )
   const chord = phrase[slot]!
   const old = phrase[Math.max(0, slot - 1)]!
   const lands = ease(chord.at - 2 / fps, chord.at, t)
@@ -112,8 +125,11 @@ export function sundayPiano() {
   const { root, keys } = buildBanquetPiano(THREE, true)
   root.position.set(KEENEY_PIANO.x, stageFloor, KEENEY_PIANO.z - 0.32)
   root.rotation.y = KEENEY_PIANO.heading
-  const player = performer({ id: 'keeney', position: [0, 0.30, -0.955], pose: 'seated' })
-  const lyre = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.59, 0.05), new THREE.MeshStandardMaterial({ color: 0x30262a }))
+  const player = performer({ id: 'keeney', position: [0, 0.3, -0.955], pose: 'seated' })
+  const lyre = new THREE.Mesh(
+    new THREE.BoxGeometry(0.17, 0.59, 0.05),
+    new THREE.MeshStandardMaterial({ color: 0x30262a }),
+  )
   lyre.name = 'keeney-piano-pedal-support'
   lyre.position.set(0, 0.375, -0.109)
   root.add(player.root, lyre)

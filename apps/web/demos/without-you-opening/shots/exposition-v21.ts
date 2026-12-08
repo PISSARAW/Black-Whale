@@ -202,8 +202,8 @@ export const passageRules = {
       const finger = kacho.rig.figure.getObjectByName('hand-left')?.getWorldPosition(v()) ?? grip
       const contact = t < 6.26
       view(camera, {
-        from: contact ? v(.37, .82, -.65) : v(-.46 + .25 * opens, .77, 1.58),
-        at: contact ? finger.clone().lerp(grip, .38) : v(-.06, .57 + .10 * comesThrough, -.025),
+        from: contact ? v(0.37, 0.82, -0.65) : v(-0.46 + 0.25 * opens, 0.77, 1.58),
+        at: contact ? finger.clone().lerp(grip, 0.38) : v(-0.06, 0.57 + 0.1 * comesThrough, -0.025),
         fov: contact ? 43 : 48,
       })
       renderer.render(tunnel.scene, camera)

@@ -11,16 +11,26 @@ const releaseEnd = 56.24
 
 type Fighters = { franklin: CastModel; uvo: CastModel }
 
-function turnSegment(segment: THREE.Object3D, next: THREE.Object3D, aimAt: { mark: THREE.Vector3; weight: number }) {
+function turnSegment(
+  segment: THREE.Object3D,
+  next: THREE.Object3D,
+  aimAt: { mark: THREE.Vector3; weight: number },
+) {
   const parent = segment.parent!
-  const from = parent.worldToLocal(next.getWorldPosition(new THREE.Vector3()))
-    .sub(segment.position).normalize()
+  const from = parent
+    .worldToLocal(next.getWorldPosition(new THREE.Vector3()))
+    .sub(segment.position)
+    .normalize()
   const to = parent.worldToLocal(aimAt.mark.clone()).sub(segment.position).normalize()
   const aim = new THREE.Quaternion().setFromUnitVectors(from, to)
   segment.quaternion.slerp(aim.multiply(segment.quaternion.clone()), aimAt.weight)
 }
 
-function frameArm(cast: CastModel, side: number, marks: { wrist: THREE.Vector3; elbow: THREE.Vector3; weight: number }) {
+function frameArm(
+  cast: CastModel,
+  side: number,
+  marks: { wrist: THREE.Vector3; elbow: THREE.Vector3; weight: number },
+) {
   const { model, rig } = cast
   const root = rig.arms[side]
   const hinge = model.joints.elbows[side]
@@ -35,10 +45,15 @@ function frameArm(cast: CastModel, side: number, marks: { wrist: THREE.Vector3; 
   const along = (upper ** 2 + length ** 2 - lower ** 2) / (2 * length)
   const bend = marks.elbow.clone().sub(shoulder)
   bend.addScaledVector(direction, -bend.dot(direction)).normalize()
-  const elbow = shoulder.clone().addScaledVector(direction, along)
+  const elbow = shoulder
+    .clone()
+    .addScaledVector(direction, along)
     .addScaledVector(bend, Math.sqrt(Math.max(0, upper ** 2 - along ** 2)))
   turnSegment(root, hinge, { mark: elbow, weight: marks.weight })
-  turnSegment(hinge, end, { mark: shoulder.addScaledVector(direction, length), weight: marks.weight })
+  turnSegment(hinge, end, {
+    mark: shoulder.addScaledVector(direction, length),
+    weight: marks.weight,
+  })
 }
 
 export function crossedBlows({ franklin, uvo }: Fighters, t: number) {
@@ -55,17 +70,17 @@ export function crossedBlows({ franklin, uvo }: Fighters, t: number) {
   for (const { cast, x, z, yaw, side, sign } of poses) {
     const { model, rig } = cast
     // Both arms read in silhouette, but their arcs pass at different depths.
-    model.root.position.x = x + sign * (0.18 * (1 - wind) + 0.10 * recoil + 0.27 * stepBack)
+    model.root.position.x = x + sign * (0.18 * (1 - wind) + 0.1 * recoil + 0.27 * stepBack)
     model.root.position.z = z + 0.04 * sign * wind + 0.13 * stepBack
     model.root.rotation.y = yaw + sign * (-0.16 * (1 - wind) + 0.18 * recoil)
     model.animate(t, 'idle', {
       motion() {
-        rig.figure.rotation.x += 0.10 + 0.19 * recoil - 0.20 * stepBack
+        rig.figure.rotation.x += 0.1 + 0.19 * recoil - 0.2 * stepBack
         rig.figure.rotation.z += sign * (0.07 + 0.18 * recoil - 0.11 * stepBack)
         rig.torso.rotation.y += -sign * (0.2 * (1 - wind) - 0.27 * recoil)
         rig.torso.rotation.z += sign * (0.03 + 0.09 * recoil)
         rig.head.rotation.y -= sign * (0.16 + 0.83 * wind - 0.32 * stepBack) + 0.47 * watchKuroro
-        rig.head.rotation.x += sign * (0.10 + 0.20 * recoil)
+        rig.head.rotation.x += sign * (0.1 + 0.2 * recoil)
         rig.head.rotation.z += sign * (0.08 + 0.12 * recoil)
         rig.legs[side].rotation.x -= 0.48 - 0.14 * recoil
         rig.knees[side].rotation.x += 0.63 - 0.19 * recoil
@@ -103,6 +118,6 @@ export function tableauCamera(camera: THREE.PerspectiveCamera, t: number) {
     1.32 + 0.041 * jolt - 0.19 * widen,
     lerp(-3.76, -3.64, move) - 0.58 * widen,
   )
-  camera.lookAt(-1.12, 1.18 - 0.26 * widen, -0.60)
+  camera.lookAt(-1.12, 1.18 - 0.26 * widen, -0.6)
   return lerp(42, 45, move) - 12 * widen
 }

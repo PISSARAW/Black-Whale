@@ -2,7 +2,12 @@
   "fps": 24,
   "duration": 20,
   "dialogue": [
-    { "speaker": "caller", "at": 0.29, "text": "Welcome to our first Sunday evening banquet.", "speed": 0.99 },
+    {
+      "speaker": "caller",
+      "at": 0.29,
+      "text": "Welcome to our first Sunday evening banquet.",
+      "speed": 0.99
+    },
     { "speaker": "fugetsu", "at": 7.57, "text": "They’re keeping the same order?", "speed": 0.98 },
     { "speaker": "fugetsu", "at": 14.48, "text": "Aren’t you nervous, Kaa-chin?", "speed": 0.92 },
     { "speaker": "kacho", "at": 16.92, "text": "Not really.", "speed": 0.94 }

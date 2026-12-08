@@ -2,9 +2,24 @@
   "fps": 24,
   "duration": 20,
   "dialogue": [
-    { "speaker": "kaiser", "at": 0.54, "text": "Five princes have asked to see you.", "speed": 1.00 },
-    { "speaker": "kaiser", "at": 3.30, "text": "Zhang Lei and Tserriednich want you to come to their quarters.", "speed": 1.01 },
-    { "speaker": "kaiser", "at": 7.36, "text": "Benjamin, Tubeppa, and Luzurus are offering you a pardon. They want an encore.", "speed": 1.04 },
+    {
+      "speaker": "kaiser",
+      "at": 0.54,
+      "text": "Five princes have asked to see you.",
+      "speed": 1.0
+    },
+    {
+      "speaker": "kaiser",
+      "at": 3.3,
+      "text": "Zhang Lei and Tserriednich want you to come to their quarters.",
+      "speed": 1.01
+    },
+    {
+      "speaker": "kaiser",
+      "at": 7.36,
+      "text": "Benjamin, Tubeppa, and Luzurus are offering you a pardon. They want an encore.",
+      "speed": 1.04
+    },
     { "speaker": "kacho", "at": 13.06, "text": "A pardon for what?", "speed": 0.98 }
   ]
 }

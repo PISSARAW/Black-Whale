@@ -80,13 +80,18 @@ export function addMelodySuit(build: HumanClothesBuild) {
   addMangaSuit(build)
   const torso = build.figure.getObjectByName('torso')!
   const panels = [
-    'manga-shirt', 'manga-collar--1', 'manga-collar-1',
-    'manga-lapel--1', 'manga-lapel-1', 'manga-tie', 'manga-tie-knot',
+    'manga-shirt',
+    'manga-collar--1',
+    'manga-collar-1',
+    'manga-lapel--1',
+    'manga-lapel-1',
+    'manga-tie',
+    'manga-tie-knot',
   ]
   for (const name of panels) {
     const panel = build.figure.getObjectByName(name) as import('three').Mesh
     torso.attach(panel)
-    panel.position.z += .012
+    panel.position.z += 0.012
     if (name.startsWith('manga-tie')) panel.material = build.materials.dark
   }
 }

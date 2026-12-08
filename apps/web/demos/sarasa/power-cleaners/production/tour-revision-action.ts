@@ -23,7 +23,11 @@ export function runningSquad(scene: T.Scene) {
     const start = hero.position.clone()
     const forward = new T.Vector3(Math.sin(hero.rotation.y), 0, Math.cos(hero.rotation.y))
     return {
-      hero, start, forward, reset: preserveRig(hero), delay: 0.036 * (i % 3),
+      hero,
+      start,
+      forward,
+      reset: preserveRig(hero),
+      delay: 0.036 * (i % 3),
       legs: sides.map((side) => reachJoint(hero, 'leg', side)),
       shoulders: sides.map((side) => part(hero, 'shoulder-' + side)!),
     }
@@ -52,7 +56,11 @@ export function runningSquad(scene: T.Scene) {
         if (j === 0) continue
         for (let k = 0; k < 5; k++) {
           const age = Math.min(1, step * 3)
-          mote.position.set(feet.x - age * (0.12 + k * 0.03), 0.038 + age * 0.14, feet.z - age * k * 0.038)
+          mote.position.set(
+            feet.x - age * (0.12 + k * 0.03),
+            0.038 + age * 0.14,
+            feet.z - age * k * 0.038,
+          )
           mote.scale.setScalar(Math.max(0.001, 1 - age))
           mote.updateMatrix()
           dust.setMatrixAt(i * 5 + k, mote.matrix)
@@ -76,7 +84,9 @@ export function sameFrameMorph(scene: T.Scene) {
       actor.position.set(x, 0.018, z)
       actor.rotation.set(0, (3 - i) * 0.08, 0)
       return {
-        actor, reset: preserveRig(actor), head: part(actor, 'head')!,
+        actor,
+        reset: preserveRig(actor),
+        head: part(actor, 'head')!,
         lifting: part(actor, i % 2 ? 'shoulder-right' : 'shoulder-left')!,
         elbow: part(actor, i % 2 ? 'elbow-right' : 'elbow-left')!,
       }
@@ -84,7 +94,10 @@ export function sameFrameMorph(scene: T.Scene) {
     const ring = new T.Mesh(
       new T.TorusGeometry(0.28, 0.017, 8, 48),
       new T.MeshBasicMaterial({
-        color: profile.color, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+        color: profile.color,
+        transparent: true,
+        depthWrite: false,
+        blending: T.AdditiveBlending,
       }),
     )
     ring.rotation.x = Math.PI / 2
@@ -95,16 +108,16 @@ export function sameFrameMorph(scene: T.Scene) {
     for (const [i, { figures, ring, x, z }] of team.entries()) {
       const delay = Math.abs(i - 3) * 0.067
       const lift = ease(time, 0.03 + delay, 0.45 + delay)
-      const pulse = ease(time, 0.20 + delay, 0.67 + delay)
+      const pulse = ease(time, 0.2 + delay, 0.67 + delay)
       const command = ease(time, 1.43, 1.99)
       const armored = time >= 0.47 + delay
       figures.forEach(({ actor, reset, head, lifting, elbow }, outfit) => {
         reset()
         actor.visible = armored === Boolean(outfit)
-        lifting.rotation.x = -0.11 - lift * (0.52 + i % 3 * 0.31)
-        elbow.rotation.x = -0.15 - lift * (0.49 + i % 2 * 0.37)
+        lifting.rotation.x = -0.11 - lift * (0.52 + (i % 3) * 0.31)
+        elbow.rotation.x = -0.15 - lift * (0.49 + (i % 2) * 0.37)
         lifting.rotation.z += (i % 2 ? -1 : 1) * (0.15 + 0.41 * lift)
-        head.rotation.x -= 0.10 * lift
+        head.rotation.x -= 0.1 * lift
         head.rotation.y += command * (i === 3 ? 0.56 : i === 1 ? -0.37 : 0.14)
         actor.rotation.y += command * (i === 1 ? -0.56 : 0)
       })
@@ -151,7 +164,11 @@ export function throwScrap(scene: T.Scene) {
   return (_: number, time: number) => {
     const p = ease(time, 0.52, 1.16)
     scrap.visible = time >= 0.52
-    scrap.position.set(-0.78 - 1.16 * p, 1.62 + 0.56 * Math.sin(p * Math.PI) + 0.31 * p, 0.76 + 2.85 * p)
+    scrap.position.set(
+      -0.78 - 1.16 * p,
+      1.62 + 0.56 * Math.sin(p * Math.PI) + 0.31 * p,
+      0.76 + 2.85 * p,
+    )
     scrap.rotation.set(time * 9, time * 8, time * 10)
   }
 }
@@ -170,7 +187,12 @@ export function redCableLoad(scene: T.Scene) {
     const lock = ease(phase, 0.25, 0.44)
     if (lock <= 0) return
     grip.end.getWorldPosition(hand)
-    point.copy(wire.position).addScaledVector(cableAxis, Math.max(-half, Math.min(half, hand.clone().sub(wire.position).dot(cableAxis))))
+    point
+      .copy(wire.position)
+      .addScaledVector(
+        cableAxis,
+        Math.max(-half, Math.min(half, hand.clone().sub(wire.position).dot(cableAxis))),
+      )
     const pull = Math.sin(ease(phase, 0.27, 0.55) * Math.PI)
     hero.getWorldPosition(base)
     base.y -= 0.115 * pull
@@ -187,7 +209,7 @@ export function blockScrap(scene: T.Scene) {
     new T.TorusGeometry(0.38, 0.021, 7, 42),
     new T.MeshBasicMaterial({ color: 0xffd0ed, transparent: true, depthWrite: false }),
   )
-  const contact = new T.Vector3(-1.33, 1.40, 1.63)
+  const contact = new T.Vector3(-1.33, 1.4, 1.63)
   arc.position.copy(contact)
   arc.lookAt(-4, 2, 4)
   scene.add(scrap, arc)
@@ -207,10 +229,10 @@ export function blockScrap(scene: T.Scene) {
     arc.scale.setScalar(0.44 + 3.3 * rebound)
     arc.material.opacity = time >= 0.64 ? 0.88 * (1 - ease(rebound, 0, 0.36)) : 0
     shoulder.rotateY(0.19 * hit - 0.27 * ease(time, 0.83, 1.42))
-    const recoil = Math.sin(Math.PI * ease(time, 0.60, 0.96))
+    const recoil = Math.sin(Math.PI * ease(time, 0.6, 0.96))
     mother.rotateZ(-0.096 * recoil)
     childHead.rotateX(0.26 * recoil)
-    childHead.rotateY(0.14 * ease(time, 0.80, 1.24))
+    childHead.rotateY(0.14 * ease(time, 0.8, 1.24))
   }
 }
 
@@ -236,10 +258,10 @@ export function pinkLaps(scene: T.Scene) {
     dog.position.x -= 0.065 * dip
     dog.position.z += 0.07 * dip
     head.rotation.x += 0.22 * dip
-    head.localToWorld(lip.set(0, -0.090, 0.205))
+    head.localToWorld(lip.set(0, -0.09, 0.205))
     water.getWorldPosition(target)
     target.y = 0.058
-    const clock = ((Math.max(0, time - 1.65) * 4.7) % 1)
+    const clock = (Math.max(0, time - 1.65) * 4.7) % 1
     const reach = Math.sin(clock * Math.PI)
     ring.position.copy(target)
     ring.scale.setScalar(0.31 + clock * 0.85)
@@ -253,7 +275,7 @@ export function pinkLaps(scene: T.Scene) {
 
 export function yellowShape(rider: T.Object3D) {
   const chest = part(rider, 'armor-chest')!
-  chest.scale.x *= 1.10
+  chest.scale.x *= 1.1
   chest.scale.z *= 1.22
   const torso = part(rider, 'torso')
   for (const piece of torso?.children ?? []) {

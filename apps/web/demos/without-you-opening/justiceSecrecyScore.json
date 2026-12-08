@@ -2,8 +2,24 @@
   "fps": 24,
   "duration": 20,
   "dialogue": [
-    { "speaker": "kacho", "at": 5.62, "text": "I think I came back to protect Fugetsu. Maybe this is my Guardian Spirit Beast’s ability.", "speed": 1.17 },
-    { "speaker": "kacho", "at": 10.82, "text": "Fugetsu can see me. Either way, I’m out of the contest.", "speed": 1.02 },
-    { "speaker": "kacho", "at": 15.79, "text": "What if I’m using Fugetsu’s aura just to stay here?", "speed": 0.99, "quiet": true }
+    {
+      "speaker": "kacho",
+      "at": 5.62,
+      "text": "I think I came back to protect Fugetsu. Maybe this is my Guardian Spirit Beast’s ability.",
+      "speed": 1.17
+    },
+    {
+      "speaker": "kacho",
+      "at": 10.82,
+      "text": "Fugetsu can see me. Either way, I’m out of the contest.",
+      "speed": 1.02
+    },
+    {
+      "speaker": "kacho",
+      "at": 15.79,
+      "text": "What if I’m using Fugetsu’s aura just to stay here?",
+      "speed": 0.99,
+      "quiet": true
+    }
   ]
 }

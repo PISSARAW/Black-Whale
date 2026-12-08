@@ -17,7 +17,7 @@ export type ExtendedShot = {
 
 export const extendedSeconds = 6
 
-const { clamp, degToRad, smoothstep } = THREE.MathUtils
+const { degToRad, smoothstep } = THREE.MathUtils
 const target = new THREE.Vector3()
 const position = new THREE.Vector3()
 const right = new THREE.Vector3()

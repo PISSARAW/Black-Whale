@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { box, cable, group, oval } from '../models/geometry'
+import { box, group, oval } from '../models/geometry'
 import {
   makeMangaGrafino,
   makeMakuroCourt,
@@ -97,14 +97,12 @@ function ledge(scene: T.Scene): Motion {
   backdrop(scene, ['#17183d', '#5f365f', '#b87065'])
   scene.fog = new T.FogExp2(0x543653, 0.056)
   for (let i = 0; i < 15; i++) {
-    const pillar = box(
-      scene,
-      'paroi-dechiree-makuro',
-      [0.54, 1.45 + (i % 4) * 0.26, 1.85],
-      [-3.6 + i * 0.51, 0.05 + Math.sin(i * 3.2) * 0.1, 0.12 + Math.sin(i) * 0.08],
-      i % 3 === 0 ? 0x5b4b60 : 0x534659,
-      0.074,
-    )
+    const pillar = box(scene, 'paroi-dechiree-makuro', {
+      size: [0.54, 1.45 + (i % 4) * 0.26, 1.85],
+      at: [-3.6 + i * 0.51, 0.05 + Math.sin(i * 3.2) * 0.1, 0.12 + Math.sin(i) * 0.08],
+      color: i % 3 === 0 ? 0x5b4b60 : 0x534659,
+      radius: 0.074,
+    })
     pillar.rotation.z = Math.sin(i * 31) * 0.17
   }
   const ridge = group('crête-makuro', scene, [0, 0.78, -0.47])
@@ -152,8 +150,18 @@ function underInfluence(scene: T.Scene): Motion {
   clearStage(scene, 'P3-06')
   backdrop(scene, ['#201632', '#56334e', '#905169'])
   const stage = group('plateau-de-l-emprise', scene)
-  box(stage, 'fond-makuro', [10, 6, 0.12], [0, 2.1, -0.82], 0x3e2945, 0.057)
-  box(stage, 'plateforme-makuro', [7, 0.14, 4], [0, -0.074, 0.12], 0x51384d, 0.032)
+  box(stage, 'fond-makuro', {
+    size: [10, 6, 0.12],
+    at: [0, 2.1, -0.82],
+    color: 0x3e2945,
+    radius: 0.057,
+  })
+  box(stage, 'plateforme-makuro', {
+    size: [7, 0.14, 4],
+    at: [0, -0.074, 0.12],
+    color: 0x51384d,
+    radius: 0.032,
+  })
   const pink = makePossessedPink()
   const masked = makeMaskedVillain()
   const villains = makeMakuroCourt()
@@ -172,13 +180,11 @@ function underInfluence(scene: T.Scene): Motion {
   const spell = group('halo-maquillage', stage, [0.22, 1.55, 0.42])
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2
-    oval(
-      spell,
-      'particule-emprise',
-      [0.027, 0.023, 0.024],
-      [Math.sin(a) * 0.56, Math.cos(a) * 0.46, 0.2 * Math.sin(a * 2)],
-      0xe095cf,
-    )
+    oval(spell, 'particule-emprise', {
+      radii: [0.027, 0.023, 0.024],
+      at: [Math.sin(a) * 0.56, Math.cos(a) * 0.46, 0.2 * Math.sin(a * 2)],
+      color: 0xe095cf,
+    })
   }
   const grip = new T.Vector3()
   const elbow = new T.Vector3(0.58, 0.9, 0.65)

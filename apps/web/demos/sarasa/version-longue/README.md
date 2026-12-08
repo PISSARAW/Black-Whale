@@ -4,14 +4,14 @@
 
 **Dossier de développement initial · 2 h 10.** Les 39 séquences ci-dessous forment une réserve de scènes. Elles partent du montage de réalisation de 17 min 41,50 s, qui sert de référence pour les décors, les personnages, la direction des voix anglaises et les raccords déjà validés. La sélection sous 40 minutes reprend uniquement les développements utiles au montage actuel.
 
-| Acte | Temps film | Durée | Développement |
-| --- | --- | --- | --- |
-| I · Le paradis des enfants abandonnés | 00:00:00–00:25:00 | 25 min | [Séquences 01 à 06](actes-i-ii.md) |
-| II · Le plus beau spectacle du monde | 00:25:00–00:52:00 | 27 min | [Séquences 07 à 14](actes-i-ii.md) |
-| III · Les derniers jours d’innocence | 00:52:00–01:10:00 | 18 min | [Séquences 15 à 20](actes-iii-iv.md) |
+| Acte                                  | Temps film        | Durée  | Développement                        |
+| ------------------------------------- | ----------------- | ------ | ------------------------------------ |
+| I · Le paradis des enfants abandonnés | 00:00:00–00:25:00 | 25 min | [Séquences 01 à 06](actes-i-ii.md)   |
+| II · Le plus beau spectacle du monde  | 00:25:00–00:52:00 | 27 min | [Séquences 07 à 14](actes-i-ii.md)   |
+| III · Les derniers jours d’innocence  | 00:52:00–01:10:00 | 18 min | [Séquences 15 à 20](actes-iii-iv.md) |
 | IV · Le jour où le monde s’est arrêté | 01:10:00–01:35:00 | 25 min | [Séquences 21 à 28](actes-iii-iv.md) |
-| V · Le deuil de l’innocence | 01:35:00–01:50:00 | 15 min | [Séquences 29 à 33](actes-v-vi.md) |
-| VI · La naissance des Araignées | 01:50:00–02:10:00 | 20 min | [Séquences 34 à 39](actes-v-vi.md) |
+| V · Le deuil de l’innocence           | 01:35:00–01:50:00 | 15 min | [Séquences 29 à 33](actes-v-vi.md)   |
+| VI · La naissance des Araignées       | 01:50:00–02:10:00 | 20 min | [Séquences 34 à 39](actes-v-vi.md)   |
 
 - [Les 39 séquences avec leurs entrées et sorties](decoupage.md)
 - [La conduite des thèmes musicaux et des silences](conduite-musicale.md)
@@ -36,25 +36,25 @@ Pour fabriquer ces plans, relever les seuils, hauteurs et directions de déplace
 
 ## Continuité des gestes et des objets
 
-| Motif | Mise en place | Retour |
-| --- | --- | --- |
-| Pochette en cœur | Salassa la porte pendant une scène de bonheur ordinaire. On la reconnaît à la façon dont elle la ramène contre elle avant de courir. | Kuroro la reconnaît pendant les recherches. À la veillée, il la tient un instant après l’avoir posée. |
-| Cassette | Les enfants se la passent en vérifiant du regard que l’autre a bien pris son poids. En salle, sa bobine donne la mesure du temps. | Uvô dépose une cassette à la veillée. Celle de la coda appartient à la salle et reste sur la table. Chaque présence a son emplacement et son état dans la feuille d’accessoires. |
-| Main tendue | Les biscuits circulent de proche en proche. Après le spectacle, Uvô attend que Kuroro prenne sa main. | Au vote, les mains se lèvent dans l’ordre où chacun comprend la proposition. Dans l’échange avec Renkon, Paku retient un geste de proximité. |
-| Place de Salassa | En répétition, elle se tient à un endroit reconnaissable par le panier au premier plan et un montant de porte. | Le même axe et le même avant-plan révèlent la chaise vide. À la fin, l’absence se lit dans le cercle, puis dans les rangées de la salle. |
-| Écran | Le projecteur relie les enfants à ce qu’ils jouent. La bande sonore appartient à la machine, puis les voix en direct la remplacent. | L’écran reste blanc quand le public apprend l’annulation. Le dernier travelling passe dans l’axe du même écran et rejoint le noir. |
+| Motif            | Mise en place                                                                                                                        | Retour                                                                                                                                                                           |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pochette en cœur | Salassa la porte pendant une scène de bonheur ordinaire. On la reconnaît à la façon dont elle la ramène contre elle avant de courir. | Kuroro la reconnaît pendant les recherches. À la veillée, il la tient un instant après l’avoir posée.                                                                            |
+| Cassette         | Les enfants se la passent en vérifiant du regard que l’autre a bien pris son poids. En salle, sa bobine donne la mesure du temps.    | Uvô dépose une cassette à la veillée. Celle de la coda appartient à la salle et reste sur la table. Chaque présence a son emplacement et son état dans la feuille d’accessoires. |
+| Main tendue      | Les biscuits circulent de proche en proche. Après le spectacle, Uvô attend que Kuroro prenne sa main.                                | Au vote, les mains se lèvent dans l’ordre où chacun comprend la proposition. Dans l’échange avec Renkon, Paku retient un geste de proximité.                                     |
+| Place de Salassa | En répétition, elle se tient à un endroit reconnaissable par le panier au premier plan et un montant de porte.                       | Le même axe et le même avant-plan révèlent la chaise vide. À la fin, l’absence se lit dans le cercle, puis dans les rangées de la salle.                                         |
+| Écran            | Le projecteur relie les enfants à ce qu’ils jouent. La bande sonore appartient à la machine, puis les voix en direct la remplacent.  | L’écran reste blanc quand le public apprend l’annulation. Le dernier travelling passe dans l’axe du même écran et rejoint le noir.                                               |
 
 ## Séquences de référence pour le storyboard
 
-| Séquence | Repère à verrouiller au prochain animatique |
-| --- | --- |
-| 01 · Ouverture | Réunir décharge, hameau et premier groupe d’enfants sur une trajectoire que la profondeur rend lisible. |
-| 11–13 · Projection | Garder les axes écran, projecteur, gradins et micro. Donner des réactions distinctes à plusieurs enfants avant le mouvement de salle. |
-| 14 · Poignée de main | Tenir assez longtemps pour voir l’attente d’Uvô, la réponse volontaire de Kuroro et l’arrivée de leurs amis. |
-| 18–19 · Dernier trajet | Donner un départ ordinaire à Salassa, puis faire grandir l’espace autour d’elle en laissant croire qu’elle va rentrer. |
-| 21–22 · Place vide et annonce | Refaire le cadre de la répétition et montrer l’instant où l’inquiétude se propage de visage en visage. |
-| 25–27 · Forêt et découverte | Garder la révélation du côté de Kuroro et laisser pluie, souffle et voix porter le basculement. |
-| 30–31 · Adieux et objets | Reprendre l’axe du spectacle, faire passer le regard d’une main à l’autre et laisser le groupe attendre ensemble. |
+| Séquence                      | Repère à verrouiller au prochain animatique                                                                                                  |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01 · Ouverture                | Réunir décharge, hameau et premier groupe d’enfants sur une trajectoire que la profondeur rend lisible.                                      |
+| 11–13 · Projection            | Garder les axes écran, projecteur, gradins et micro. Donner des réactions distinctes à plusieurs enfants avant le mouvement de salle.        |
+| 14 · Poignée de main          | Tenir assez longtemps pour voir l’attente d’Uvô, la réponse volontaire de Kuroro et l’arrivée de leurs amis.                                 |
+| 18–19 · Dernier trajet        | Donner un départ ordinaire à Salassa, puis faire grandir l’espace autour d’elle en laissant croire qu’elle va rentrer.                       |
+| 21–22 · Place vide et annonce | Refaire le cadre de la répétition et montrer l’instant où l’inquiétude se propage de visage en visage.                                       |
+| 25–27 · Forêt et découverte   | Garder la révélation du côté de Kuroro et laisser pluie, souffle et voix porter le basculement.                                              |
+| 30–31 · Adieux et objets      | Reprendre l’axe du spectacle, faire passer le regard d’une main à l’autre et laisser le groupe attendre ensemble.                            |
 | 36–39 · Vote, Brigade et coda | Fixer les axes du cercle et ses places. Construire le passage des enfants aux adolescents et le dernier raccord de l’espace vide à la salle. |
 
 Le quotidien développé, le toit, l’ellipse des saisons et la coda sont des choix de mise en scène. L’échange Paku–Renkon prolonge notre montage. L’identification de Paku dans le feuillet de la contrainte demeure une attribution du projet. Les repères du montage de réalisation qualifient des images disponibles. Les nouveaux plans, leur jeu et leurs contacts restent à fabriquer ou à valider sur rushes.

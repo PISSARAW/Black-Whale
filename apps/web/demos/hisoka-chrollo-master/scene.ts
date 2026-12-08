@@ -10,8 +10,8 @@ import { smooth } from './motion'
 import type { Shot } from './types'
 
 const width = Number(new URLSearchParams(location.search).get('w')) || 1920
-const height = Math.round(width * 9 / 16)
-const bars = Math.round(height * .0444)
+const height = Math.round((width * 9) / 16)
+const bars = Math.round(height * 0.0444)
 const sceneHeight = height - 2 * bars
 const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
 renderer.setSize(width, height)
@@ -20,9 +20,9 @@ renderer.outputColorSpace = T.SRGBColorSpace
 document.body.append(renderer.domElement)
 const scene = new T.Scene()
 scene.background = new T.Color(0x222330)
-const fog = new T.FogExp2(0x252633, .006)
+const fog = new T.FogExp2(0x252633, 0.006)
 scene.fog = fog
-const camera = new T.PerspectiveCamera(40, width / sceneHeight, .028, 125)
+const camera = new T.PerspectiveCamera(40, width / sceneHeight, 0.028, 125)
 const filmImage = new T.WebGLRenderTarget(width, sceneHeight, { samples: 4 })
 const grade = makeFilmGrade(filmImage.texture)
 
@@ -49,19 +49,21 @@ function load(authoredShot: Shot) {
   }
   active = shot
   look = lightingAt(shot)
-  if (shot.hundredStart !== undefined) look = { ...look, warmth: 0, gain: .99, edge: .17 }
+  if (shot.hundredStart !== undefined) look = { ...look, warmth: 0, gain: 0.99, edge: 0.17 }
   fog.density = look.haze
   placeArena(set, shot, [look.mat, look.warmth])
   scene.remove(previous)
   previous = new T.Group()
   actors = shot.actors.map((authored, index) => {
-    const refereeCopy = shot.chapter === 352 && shot.sourceFrame < 5730 &&
+    const refereeCopy =
+      shot.chapter === 352 &&
+      shot.sourceFrame < 5730 &&
       (authored.role === 'puppet' || authored.role === 'civil')
     const borrowed = (shot.chapter === 353 || shot.id === '354-C02') && authored.role === 'chrollo'
     const cue = {
       ...authored,
-      role: refereeCopy ? 'referee' as const : authored.role,
-      costume: borrowed ? 'borrowed' as const : authored.costume,
+      role: refereeCopy ? ('referee' as const) : authored.role,
+      costume: borrowed ? ('borrowed' as const) : authored.costume,
       swapFace: shot.id === '352.04',
     }
     const key = `${index}:${cue.role}:${cue.costume ?? ''}:${cue.endRole ?? ''}:${cue.swapFace}`
@@ -71,11 +73,14 @@ function load(authoredShot: Shot) {
     return actor
   })
   props = (shot.props ?? []).map(makeProp)
-  previous.add(...actors.map((actor, i) => {
-    shadows[i] ??= contactShadow()
-    previous.add(shadows[i])
-    return actor.root
-  }), ...props.map((prop) => prop.object))
+  previous.add(
+    ...actors.map((actor, i) => {
+      shadows[i] ??= contactShadow()
+      previous.add(shadows[i])
+      return actor.root
+    }),
+    ...props.map((prop) => prop.object),
+  )
   if (shot.hundredStart !== undefined) {
     hundred ??= buildCombat()
     crowd ??= buildCrowd(83)
@@ -105,7 +110,7 @@ function render(frame: number) {
   cameraTo.set(...mark.to)
   cameraLook.set(...mark.look)
   lookEnd.set(...(mark.endLook ?? mark.look))
-  const motion = .22 * progress + .78 * smooth(progress)
+  const motion = 0.22 * progress + 0.78 * smooth(progress)
   camera.position.lerpVectors(cameraFrom, cameraTo, motion)
   cameraLook.lerp(lookEnd, motion)
   if (active.hundredStart !== undefined) {
@@ -133,8 +138,13 @@ function render(frame: number) {
 }
 
 const config: VideoEncoderConfig = {
-  codec: 'avc1.420028', width, height, framerate: 24, bitrate: 5_500_000,
-  latencyMode: 'realtime', avc: { format: 'annexb' },
+  codec: 'avc1.420028',
+  width,
+  height,
+  framerate: 24,
+  bitrate: 5_500_000,
+  latencyMode: 'realtime',
+  avc: { format: 'annexb' },
 }
 
 async function clip() {
@@ -146,7 +156,9 @@ async function clip() {
       chunk.copyTo(packet)
       packets.push(packet)
     },
-    error(error) { fault = error },
+    error(error) {
+      fault = error
+    },
   })
   encoder.configure(config)
   for (let f = 0; f < active.frames; f++) {
@@ -156,7 +168,7 @@ async function clip() {
     }
     if (fault) throw fault
     render(f)
-    const frame = new VideoFrame(renderer.domElement, { timestamp: Math.round(f * 1e6 / 24) })
+    const frame = new VideoFrame(renderer.domElement, { timestamp: Math.round((f * 1e6) / 24) })
     encoder.encode(frame, { keyFrame: f === 0 })
     frame.close()
   }
@@ -169,17 +181,22 @@ async function clip() {
     offset += packet.length
   })
   let chars = ''
-  for (let i = 0; i < video.length; i += 32_768) chars += String.fromCharCode(...video.subarray(i, i + 32_768))
+  for (let i = 0; i < video.length; i += 32_768)
+    chars += String.fromCharCode(...video.subarray(i, i + 32_768))
   return btoa(chars)
 }
 
 Object.assign(window, {
   master: {
-    load, render, clip,
-    supported: async () => typeof VideoEncoder !== 'undefined' && (await VideoEncoder.isConfigSupported(config)).supported,
+    load,
+    render,
+    clip,
+    supported: async () =>
+      typeof VideoEncoder !== 'undefined' &&
+      (await VideoEncoder.isConfigSupported(config)).supported,
     jpeg: (frame: number) => {
       render(frame)
-      return renderer.domElement.toDataURL('image/jpeg', .91).split(',')[1]
+      return renderer.domElement.toDataURL('image/jpeg', 0.91).split(',')[1]
     },
   },
 })

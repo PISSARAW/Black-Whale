@@ -5,7 +5,10 @@ import { flat } from './set'
 
 type Figure = ReturnType<typeof buildHumanFigure>
 
-function texture([width, height]: [number, number], paint: (context: CanvasRenderingContext2D) => void) {
+function texture(
+  [width, height]: [number, number],
+  paint: (context: CanvasRenderingContext2D) => void,
+) {
   const canvas = document.createElement('canvas')
   canvas.width = width
   canvas.height = height
@@ -26,52 +29,67 @@ function mark(symbol: string, colour: string, position: [number, number, number]
       ctx.textBaseline = 'middle'
       ctx.fillText(symbol, 96, 96)
     })
-    material = new T.MeshBasicMaterial({ map, transparent: true, depthWrite: false, side: T.DoubleSide })
+    material = new T.MeshBasicMaterial({
+      map,
+      transparent: true,
+      depthWrite: false,
+      side: T.DoubleSide,
+    })
     decals.set(symbol, material)
   }
-  const decal = new T.Mesh(new T.PlaneGeometry(.083, .083), material)
+  const decal = new T.Mesh(new T.PlaneGeometry(0.083, 0.083), material)
   decal.position.set(...position)
   return decal
 }
 
 export function dressHisoka(head: T.Group) {
-  const star = mark('★', '#964f91', [-.096, -.058, .170])
-  const tear = mark('♦', '#5589a5', [.095, -.059, .170])
-  star.scale.setScalar(.65)
-  tear.scale.set(.62, .78, .62)
+  const star = mark('★', '#964f91', [-0.096, -0.058, 0.17])
+  const tear = mark('♦', '#5589a5', [0.095, -0.059, 0.17])
+  star.scale.setScalar(0.65)
+  tear.scale.set(0.62, 0.78, 0.62)
   star.name = tear.name = 'film-cheek-mark'
   head.add(star, tear)
 }
 
-const fur = Array.from({ length: 5 }, (_, index) => new T.ConeGeometry(.042, .13 + index * .025, 4))
+const fur = Array.from(
+  { length: 5 },
+  (_, index) => new T.ConeGeometry(0.042, 0.13 + index * 0.025, 4),
+)
 export function dressChrollo(model: Figure, borrowed: boolean) {
   const { head, torso } = humanAnimationRig(model.turns)!
   const band = head.getObjectByName('chrollo-white-headband')
   if (band) band.visible = false
-  const cross = mark('✝', '#211b23', [0, .105, .182])
+  const cross = mark('✝', '#211b23', [0, 0.105, 0.182])
   cross.scale.set(1.03, 1.7, 1)
   head.add(cross)
   if (borrowed) return
   for (let i = 0; i < 22; i++) {
-    const angle = i * Math.PI * 2 / 22
+    const angle = (i * Math.PI * 2) / 22
     const spike = new T.Mesh(fur[i % fur.length], flat(i % 2 ? 0xaeadad : 0xded8cb))
-    spike.position.set(Math.sin(angle) * .235, .23, Math.cos(angle) * .158)
-    spike.rotation.set(Math.cos(angle) * .5, 0, -Math.sin(angle) * .64)
+    spike.position.set(Math.sin(angle) * 0.235, 0.23, Math.cos(angle) * 0.158)
+    spike.rotation.set(Math.cos(angle) * 0.5, 0, -Math.sin(angle) * 0.64)
     torso.add(spike)
   }
 }
 
 const capProfile = [
-  [.170, -.016], [.194, .008], [.205, .058], [.190, .122], [.157, .176], [.089, .213], [0, .228],
+  [0.17, -0.016],
+  [0.194, 0.008],
+  [0.205, 0.058],
+  [0.19, 0.122],
+  [0.157, 0.176],
+  [0.089, 0.213],
+  [0, 0.228],
 ].map(([r, y]) => new T.Vector2(r, y))
-const capBands = capProfile.slice(0, -1).map((_, index) =>
-  new T.LatheGeometry(capProfile.slice(index, index + 2), 36).scale(1, 1, 1.075))
+const capBands = capProfile
+  .slice(0, -1)
+  .map((_, index) => new T.LatheGeometry(capProfile.slice(index, index + 2), 36).scale(1, 1, 1.075))
 
 function stripedCap(head: T.Group) {
   const hair = head.getObjectByName('manga-layered-hair')
   if (hair) hair.visible = false
   const cap = new T.Group()
-  cap.position.set(0, .139, -.012)
+  cap.position.set(0, 0.139, -0.012)
   cap.add(...capBands.map((geometry, i) => new T.Mesh(geometry, flat(i % 2 ? 0x807875 : 0x2c2932))))
   head.add(cap)
 }
@@ -96,30 +114,31 @@ function plaidCloth() {
 }
 
 const plaid = new T.MeshBasicMaterial({ map: plaidCloth() })
-const jacket = new T.CylinderGeometry(.178, .165, .510, 30, 1, true)
-const zipGeometry = new T.BoxGeometry(.013, .467, .021)
+const jacket = new T.CylinderGeometry(0.178, 0.165, 0.51, 30, 1, true)
+const zipGeometry = new T.BoxGeometry(0.013, 0.467, 0.021)
 
 export function dressBorrowed(model: Figure, revealed: boolean) {
   const { head, torso } = humanAnimationRig(model.turns)!
   stripedCap(head)
   model.turns.traverse((node) => {
-    if (/^chrollo-(coat-|long-cross-coat|lower-coat|high-collar)/.test(node.name)) node.visible = false
+    if (/^chrollo-(coat-|long-cross-coat|lower-coat|high-collar)/.test(node.name))
+      node.visible = false
     if (node.name || node.parent !== model.turns || !(node instanceof T.Mesh)) return
     node.geometry.computeBoundingBox()
     const bounds = node.geometry.boundingBox
-    if (bounds && Math.abs(bounds.min.y - .15) < .01 && Math.abs(bounds.max.y - .85) < .015) {
+    if (bounds && Math.abs(bounds.min.y - 0.15) < 0.01 && Math.abs(bounds.max.y - 0.85) < 0.015) {
       node.visible = false
     }
   })
   const front = new T.Mesh(jacket, plaid)
-  front.position.set(0, -.015, .028)
-  front.scale.z = .70
+  front.position.set(0, -0.015, 0.028)
+  front.scale.z = 0.7
   const zip = new T.Mesh(zipGeometry, flat(0x95877f))
-  zip.position.set(0, -.028, .153)
+  zip.position.set(0, -0.028, 0.153)
   if (revealed) {
     front.scale.multiply(new T.Vector3(1.37, 1.06, 1.71))
-    front.position.z += .043
-    zip.position.z += .123
+    front.position.z += 0.043
+    zip.position.z += 0.123
   }
   torso.add(front, zip)
 }

@@ -46,17 +46,20 @@ function deckFurniture(into: BanquetDetailBuilder, item: Structure, floor: numbe
   const [width, depth] = item.size
   const top = floor + item.base + item.height
   if (item.kind === 'counter') {
-    into.box([width + 0.09, 0.10, depth + 0.12], { at: [x, top + 0.018, z], colour: 0x9caaae })
+    into.box([width + 0.09, 0.1, depth + 0.12], { at: [x, top + 0.018, z], colour: 0x9caaae })
     for (const side of [-1, 1]) {
       into.box([0.045, 0.75, depth - 0.19], {
-        at: [x + side * width / 2, top - 0.48, z], colour: 0x536773,
+        at: [x + (side * width) / 2, top - 0.48, z],
+        colour: 0x536773,
       })
     }
   }
   if (item.kind === 'seat') {
-    into.box([width - 0.09, 0.15, depth - 0.10], { at: [x, top + 0.07, z], colour: 0x84979b })
+    into.box([width - 0.09, 0.15, depth - 0.1], { at: [x, top + 0.07, z], colour: 0x84979b })
     into.box([0.38, 0.15, depth - 0.14], {
-      at: [x - width / 2 + 0.27, top + 0.19, z], rotation: [0, 0, -0.15], colour: 0xabb6b5,
+      at: [x - width / 2 + 0.27, top + 0.19, z],
+      rotation: [0, 0, -0.15],
+      colour: 0xabb6b5,
     })
   }
 }

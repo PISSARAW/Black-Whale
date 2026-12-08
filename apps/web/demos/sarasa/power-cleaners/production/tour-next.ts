@@ -162,7 +162,7 @@ function blueTap(scene: T.Scene) {
     if (natural) {
       point.lerp(figure.localToWorld(releasePoint.clone()), 0.83 * release)
       left.aim(point)
-      right.pose(0.045 - 0.10 * release, 0.24 + 0.16 * release, 0.20)
+      right.pose(0.045 - 0.1 * release, 0.24 + 0.16 * release, 0.2)
     } else {
       point.lerp(new T.Vector3(0.29, 1.02, 0.37), release)
       arm.aim(point, pole)

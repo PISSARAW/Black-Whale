@@ -27,11 +27,7 @@ import { portWitness } from './filmWitness'
 import { filmSequences } from './filmSequences'
 import { projectTether } from './hatsuProjection'
 import film from './film.json'
-import {
-  extendedFrame,
-  positionExtendedCamera,
-  type ExtendedShot,
-} from './extendedCamera'
+import { extendedFrame, positionExtendedCamera, type ExtendedShot } from './extendedCamera'
 import {
   filmDuration,
   gangwayShot,
@@ -373,7 +369,8 @@ Object.assign(window, {
     extendedCanvas: image,
     extendedFrame(shot: ExtendedShot, time: number) {
       const panel = panelById.get(shot.panel)
-      if (!panel || panel.set === 'section') throw new RangeError(`Plan 3D introuvable : ${shot.panel}`)
+      if (!panel || panel.set === 'section')
+        throw new RangeError(`Plan 3D introuvable : ${shot.panel}`)
       const original = pilotFrame(panelById, shot.anchor, true)
       const extension = { shot, time }
       renderPilot(extendedFrame(original, panel, extension), extension)

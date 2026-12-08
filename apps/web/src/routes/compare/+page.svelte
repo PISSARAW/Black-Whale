@@ -419,7 +419,9 @@
       id: fact.id,
       type: fact.assessment
         ? assessments[fact.assessment]
-        : fact.epistemicState === 'BELIEVED' ? labels.belief : labels.fact,
+        : fact.epistemicState === 'BELIEVED'
+          ? labels.belief
+          : labels.fact,
       key: fact.predicate,
       value: formatValue(fact.value),
       evidence: fact.evidence,

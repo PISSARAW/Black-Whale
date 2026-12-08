@@ -60,7 +60,7 @@ function holdTears(who: Performer) {
     drop.userData.anchorDepth ??= drop.position.z
     drop.position.z = drop.userData.anchorDepth - 0.006
     drop.position.y = drop.userData.restY + 0.003
-    drop.scale.set(0.93, 0.78, 0.40)
+    drop.scale.set(0.93, 0.78, 0.4)
   }
 }
 

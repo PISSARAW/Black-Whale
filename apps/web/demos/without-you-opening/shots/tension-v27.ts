@@ -22,8 +22,8 @@ function watches(t: number, camera: THREE.PerspectiveCamera, stage: Cabin) {
   const finds = ease(9.12, 10.37, t)
   const head = stage.twins.kacho.head.getWorldPosition(v())
   frame(camera, {
-    at: v(.08 - .12 * finds, 1.50, -.64),
-    look: head.add(v(-.14 - .15 * finds, -.10, 0)),
+    at: v(0.08 - 0.12 * finds, 1.5, -0.64),
+    look: head.add(v(-0.14 - 0.15 * finds, -0.1, 0)),
     fov: 40 - 4 * finds,
   })
 }
@@ -31,8 +31,8 @@ function watches(t: number, camera: THREE.PerspectiveCamera, stage: Cabin) {
 function notices(camera: THREE.PerspectiveCamera, stage: Cabin) {
   const head = stage.twins.fugetsu.head.getWorldPosition(v())
   frame(camera, {
-    at: v(.13, 1.54, -.72),
-    look: head.add(v(-.11, -.09, -.02)),
+    at: v(0.13, 1.54, -0.72),
+    look: head.add(v(-0.11, -0.09, -0.02)),
     fov: 39,
   })
 }
@@ -44,7 +44,7 @@ function threatFrame(t: number, camera: THREE.PerspectiveCamera, stage: Cabin) {
   else if (t < 12.58) notices(camera, stage)
   else if (t < 13.36) lateCabinFrame(t, camera, stage)
   else frightFrame(t, camera, stage)
-  roughWaterCamera(camera, { time: t, amount: .75 * ease(10.27, 13.26, t) })
+  roughWaterCamera(camera, { time: t, amount: 0.75 * ease(10.27, 13.26, t) })
   camera.updateProjectionMatrix()
 }
 
@@ -66,7 +66,7 @@ export const theBody = {
   build(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera) {
     const stage = cabinAdrift()
     return (t: number) => {
-      finalKacho(camera, stage, t + .45)
+      finalKacho(camera, stage, t + 0.45)
       renderer.render(stage.cabin.scene, camera)
     }
   },
@@ -78,20 +78,20 @@ export const atTheClosedDoor = {
     const stage = reunionTunnel()
     const cool = passageColours(stage)
     return (t: number) => {
-      const action = 7.30 + t
+      const action = 7.3 + t
       cool(action)
       poseTunnelDoor(Math.max(7.74, action), stage)
-      poseReunion(action, stage, quiet)
+      poseReunion(action, stage, { mouthAt: quiet })
       stage.twins.kacho.root.visible = false
-      if (t < .83) {
+      if (t < 0.83) {
         const handle = stage.entry.handle.getWorldPosition(v())
-        frame(camera, { at: v(-.40, .78, 1.53), look: handle.add(v(.01, .13, 0)), fov: 34 })
+        frame(camera, { at: v(-0.4, 0.78, 1.53), look: handle.add(v(0.01, 0.13, 0)), fov: 34 })
       } else {
         const head = stage.twins.fugetsu.head.getWorldPosition(v())
-        const turns = ease(.83, 2.17, t)
+        const turns = ease(0.83, 2.17, t)
         frame(camera, {
-          at: v(-.53 + .06 * turns, .94, 1.61 - .12 * turns),
-          look: head.add(v(-.03, -.09, -.12)),
+          at: v(-0.53 + 0.06 * turns, 0.94, 1.61 - 0.12 * turns),
+          look: head.add(v(-0.03, -0.09, -0.12)),
           fov: 41,
         })
       }
@@ -110,28 +110,32 @@ export const nothingOnTheBed = {
     return (t: number) => {
       const roomTime = 39.29 + t
       const enters = progress(roomTime, [38.32, 43.62, 1.14])
-      const searches = ease(.20, 2.45, t)
+      const searches = ease(0.2, 2.45, t)
       reset(kacho, roomTime)
-      kacho.root.position.set(2.89 - 1.60 * enters, 0, -3.62 + 1.67 * enters)
-      kacho.root.rotation.y = -.79
+      kacho.root.position.set(2.89 - 1.6 * enters, 0, -3.62 + 1.67 * enters)
+      kacho.root.rotation.y = -0.79
       walk(kacho, enters * 2.31, arc(roomTime, [38.32, 39.1, 42.8, 43.65]))
-      kacho.head.rotation.y -= .35 * searches
-      kacho.head.rotation.x += .15 * searches
-      face(kacho, { t: roomTime + .46, look: -.36 * searches, details: { brow: .47 + .13 * searches, mouthPress: .12 } })
+      kacho.head.rotation.y -= 0.35 * searches
+      kacho.head.rotation.x += 0.15 * searches
+      face(kacho, {
+        t: roomTime + 0.46,
+        look: -0.36 * searches,
+        details: { brow: 0.47 + 0.13 * searches, mouthPress: 0.12 },
+      })
       groundStride(kacho)
       stage.shadeKacho()
       if (t < 2.42) {
         const head = kacho.head.getWorldPosition(v())
         frame(camera, {
-          at: head.clone().add(v(-.66 -.15 * searches, -.02, .87)),
-          look: head.add(v(-.04, -.04, 0)),
+          at: head.clone().add(v(-0.66 - 0.15 * searches, -0.02, 0.87)),
+          look: head.add(v(-0.04, -0.04, 0)),
           fov: 37,
         })
       } else {
-        const sees = ease(2.42, 3.70, t)
+        const sees = ease(2.42, 3.7, t)
         frame(camera, {
-          at: v(2.0 - .10 * sees, 1.36 - .10 * sees, -1.65 + .13 * sees),
-          look: v(.38, .51, .11),
+          at: v(2.0 - 0.1 * sees, 1.36 - 0.1 * sees, -1.65 + 0.13 * sees),
+          look: v(0.38, 0.51, 0.11),
           fov: 54,
         })
       }
@@ -146,24 +150,29 @@ export const theGuardLooksBack = {
     const { cast, scene } = room()
     const leaveOpen = portal(scene)
     const guard = cast.intro.guard
-    for (const actor of [cast.keeney, ...Object.values(cast.intro.banquet.twins)]) actor.root.visible = false
+    for (const actor of [cast.keeney, ...Object.values(cast.intro.banquet.twins)])
+      actor.root.visible = false
     lamp(scene, { at: v(7.86, 2.72, -15.75), target: doorway, tint: 0xffc48b, power: 12 })
     return (t: number) => {
       guard.root.visible = true
       guard.root.position.set(6.41, 0, -16.76)
-      leaveOpen(.82)
+      leaveOpen(0.82)
       guard.update(65 + t)
-      guard.root.rotation.y = .27
-      const eyes = ease(.15, .66, t)
-      const turns = ease(.35, 1.10, t)
-      guard.head.rotation.y += .76 * turns
-      guard.rig.torso.rotation.y += .13 * turns
-      face(guard, { t: t + 9.6, look: .40 * eyes, details: { brow: .39 + .22 * eyes, mouthPress: .13 } })
+      guard.root.rotation.y = 0.27
+      const eyes = ease(0.15, 0.66, t)
+      const turns = ease(0.35, 1.1, t)
+      guard.head.rotation.y += 0.76 * turns
+      guard.rig.torso.rotation.y += 0.13 * turns
+      face(guard, {
+        t: t + 9.6,
+        look: 0.4 * eyes,
+        details: { brow: 0.39 + 0.22 * eyes, mouthPress: 0.13 },
+      })
       groundStride(guard)
       const head = guard.head.getWorldPosition(v())
       frame(camera, {
-        at: head.clone().add(v(.55 + .06 * turns, .01, 1.04)),
-        look: head.add(v(.17 + .075 * turns, -.12, -.04)),
+        at: head.clone().add(v(0.55 + 0.06 * turns, 0.01, 1.04)),
+        look: head.add(v(0.17 + 0.075 * turns, -0.12, -0.04)),
         fov: 47,
       })
       renderer.render(scene, camera)

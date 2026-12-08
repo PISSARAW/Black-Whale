@@ -12,9 +12,7 @@ import { prepareScreeningBreakdown } from './openingScreeningBreakdown'
 import { express, reach } from './openingScreeningDay'
 import { playStageMicrophone, prepareStageMicrophone } from './openingLiveMicrophone'
 import { box } from './openingSet'
-import {
-  projectFromGallery, walkIn, yellowClose, yellowWide,
-} from './openingLiveProjectionCamera'
+import { projectFromGallery, walkIn, yellowClose, yellowWide } from './openingLiveProjectionCamera'
 
 const { lerp, smoothstep } = THREE.MathUtils
 const crowdCut = 5.13
@@ -57,7 +55,7 @@ type Cassette = ReturnType<typeof audioCassette>
 function showTape(prop: Cassette, struggle: number, t: number) {
   prop.joint.visible = t < crowdCut
   prop.joint.position.set(-0.109, 4.135, 13.669 - 0.032 * struggle)
-  prop.joint.rotation.set(0.10 * struggle, 0.03 + 0.05 * struggle, 0)
+  prop.joint.rotation.set(0.1 * struggle, 0.03 + 0.05 * struggle, 0)
   const samples = prop.tape.geometry.getAttribute('position')
   for (let i = 0; i < samples.count; i++) {
     const u = i / (samples.count - 1)
@@ -141,20 +139,23 @@ function castForScene(room: Room) {
   const ears = room.seats.filter(
     (seat) => seat.level > 0.99 && seat.level < 1.03 && [-1.15, 1.02].includes(seat.x),
   )
-  const speakers = room.seats.filter(({ level, x }) =>
-    level > 0.75 && level < 0.77 && [-2.63, -1.54].includes(x),
-  ).map(({ cast }) => addInvitationActor(room.room, cast))
+  const speakers = room.seats
+    .filter(({ level, x }) => level > 0.75 && level < 0.77 && [-2.63, -1.54].includes(x))
+    .map(({ cast }) => addInvitationActor(room.room, cast))
   return { stageKuroro, uvo, machi, ears, speakers }
 }
 type Cast = ReturnType<typeof castForScene>
 
 function seats(cast: Cast, t: number, voice: Voice) {
-  const warn = accent(t, [12.69, 13.06, 13.51, 13.90])
+  const warn = accent(t, [12.69, 13.06, 13.51, 13.9])
   const bait = accent(t, [9.28, 9.62, 12.75, 13.26])
   const call = accent(t, [9.41, 9.95, 10.88, 11.75])
   const dig = accent(t, [11.18, 11.72, 12.47, 13.02])
   const { uvo, machi } = cast
-  for (const [actor, x, pose] of [[uvo, -2.02, 'idle'], [machi, -0.98, 'seated']] as const) {
+  for (const [actor, x, pose] of [
+    [uvo, -2.02, 'idle'],
+    [machi, -0.98, 'seated'],
+  ] as const) {
     const { model } = actor.cast
     model.root.position.set(x, 5.55, 13.32)
     model.root.rotation.y = Math.PI
@@ -189,7 +190,9 @@ function seats(cast: Cast, t: number, voice: Voice) {
     reach(uvo.cast, {
       side,
       weight: 0.94,
-      point: uvo.cast.rig.torso.localToWorld(new THREE.Vector3(-signed * 0.137, 0.144 - side * 0.085, 0.241)),
+      point: uvo.cast.rig.torso.localToWorld(
+        new THREE.Vector3(-signed * 0.137, 0.144 - side * 0.085, 0.241),
+      ),
     })
   }
   express(uvo, 80 + t, {
@@ -250,10 +253,10 @@ function kuroroOnStage(actor: Actor, t: number, voice: Voice) {
 }
 
 function liveCamera(camera: THREE.PerspectiveCamera, t: number, previous: Previous) {
-  if (t < 0.20) return previous.camera(camera, 340)
-  if (t < 1.50) {
+  if (t < 0.2) return previous.camera(camera, 340)
+  if (t < 1.5) {
     camera.position.set(0.26, 4.55, 13.05)
-    camera.lookAt(-0.09, 4.13, 13.70)
+    camera.lookAt(-0.09, 4.13, 13.7)
     return 36
   }
   if (t < 2.76) {
@@ -279,7 +282,7 @@ function liveCamera(camera: THREE.PerspectiveCamera, t: number, previous: Previo
   }
   if (t < walkIn) {
     camera.position.set(-3.64, 4.64, 12.72)
-    camera.lookAt(-0.77, 4.26, 13.20)
+    camera.lookAt(-0.77, 4.26, 13.2)
     return 39
   }
   if (t < balconyCut) {
@@ -339,7 +342,7 @@ export function prepareLiveDub() {
         rig.torso.rotation.x += 0.11 * chatter * Math.cos(phase * 1.8)
         rig.arms[1].rotation.x -= 0.68 * chatter * Math.max(0, Math.sin(phase + t * 3.2))
       })
-      const atProjector = t < crowdCut || t >= requestCut && t < walkIn
+      const atProjector = t < crowdCut || (t >= requestCut && t < walkIn)
       passage.visible = atProjector
       hall.rearWall.visible = t < yellowWide || t >= yellowClose
       previous.boothKuroro.cast.model.root.visible = atProjector
@@ -347,10 +350,8 @@ export function prepareLiveDub() {
       playBackstage(backstage, t, { booth: true, visible: atProjector, voice })
       if (backstage.kuroro) backstage.kuroro.cast.model.root.visible = false
       seats(cast, t, voice)
-      if (atProjector)
-        booth({ previous, tape }, t, voice)
-      else
-        tape.joint.visible = false
+      if (atProjector) booth({ previous, tape }, t, voice)
+      else tape.joint.visible = false
       kuroroOnStage(cast.stageKuroro, t, voice)
       playStageMicrophone(stageMic, cast.stageKuroro.cast, t)
     },

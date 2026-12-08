@@ -26,7 +26,11 @@ export function v6Portrait(scene: T.Scene, id: string, effects: Motion[]) {
   if (update) effects.push(update(scene))
 }
 
-export function v6Camera({ camera, id, phase }: {
+export function v6Camera({
+  camera,
+  id,
+  phase,
+}: {
   camera: T.PerspectiveCamera
   id: string
   phase: number

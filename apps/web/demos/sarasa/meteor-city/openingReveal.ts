@@ -97,7 +97,10 @@ function setEntryPose(
 export function prepareReveal(scene: THREE.Scene) {
   const design = foundersUvo.find((item) => item.id === 'uvogin')!
   const actor = buildFounder(design, 'child')
-  const machi = buildFounder(foundersMachi.find((item) => item.id === 'machi-komacine')!, 'child')
+  const machi = buildFounder(
+    foundersMachi.find((item) => item.id === 'machi-komacine')!,
+    'child',
+  )
   const { model, rig } = actor
   scene.updateMatrixWorld(true)
   const ridgeHeights = Array.from({ length: ridgeSamples + 1 }, (_, index) => {
@@ -141,7 +144,19 @@ export function prepareReveal(scene: THREE.Scene) {
     skin: actor.profile.skin,
     mouth: rig.head.getObjectByName('face-mouth') as THREE.Mesh | undefined,
   })
-  return { actor, machi, machiGround, rock, brokenMonitor, height, ridgeHeights, face, rear, point, shards }
+  return {
+    actor,
+    machi,
+    machiGround,
+    rock,
+    brokenMonitor,
+    height,
+    ridgeHeights,
+    face,
+    rear,
+    point,
+    shards,
+  }
 }
 
 type Reveal = ReturnType<typeof prepareReveal>

@@ -57,7 +57,7 @@ export async function loadCleanersReel(source: string) {
   await image.decode()
   const tile = document.createElement('canvas')
   tile.width = image.naturalWidth / 12
-  tile.height = tile.width === 240 ? 180 : tile.width * 9 / 16
+  tile.height = tile.width === 240 ? 180 : (tile.width * 9) / 16
   const pixels = tile.getContext('2d')!
   const texture = new THREE.CanvasTexture(tile)
   texture.colorSpace = THREE.SRGBColorSpace
@@ -213,14 +213,27 @@ function broadcastCamera(camera: THREE.PerspectiveCamera, t: number) {
   camera.updateProjectionMatrix()
 }
 
-function playReel(stage: Broadcast, frame: number, { seconds, tracking }: { seconds: number; tracking: number }) {
+function playReel(
+  stage: Broadcast,
+  frame: number,
+  { seconds, tracking }: { seconds: number; tracking: number },
+) {
   if (!sourceReel) return false
   const { image, pixels, texture } = sourceReel
   const { width, height } = pixels.canvas
   frame = THREE.MathUtils.clamp(frame, 0, 12 * (image.height / height) - 1)
   if (frame !== sourceReel.lastFrame) {
-    pixels.drawImage(image, (frame % 12) * width, Math.floor(frame / 12) * height,
-      width, height, 0, 0, width, height)
+    pixels.drawImage(
+      image,
+      (frame % 12) * width,
+      Math.floor(frame / 12) * height,
+      width,
+      height,
+      0,
+      0,
+      width,
+      height,
+    )
     texture.needsUpdate = true
     sourceReel.lastFrame = frame
   }
@@ -231,9 +244,13 @@ function playReel(stage: Broadcast, frame: number, { seconds, tracking }: { seco
 }
 
 export function updateRangerBroadcast(stage: Broadcast, renderer: THREE.WebGLRenderer, t: number) {
-  if (playReel(stage, Math.floor((t - 0.42) * 24), {
-    seconds: t, tracking: 0.82 * (1 - smoothstep(t, 0.42, 0.96)),
-  })) return
+  if (
+    playReel(stage, Math.floor((t - 0.42) * 24), {
+      seconds: t,
+      tracking: 0.82 * (1 - smoothstep(t, 0.42, 0.96)),
+    })
+  )
+    return
   // The cheap VHS stutter belongs to the signal. The room still renders at 24 fps.
   const playing = Math.floor(t * 12) / 12
   stage.actors.forEach((actor, index) => {
@@ -281,9 +298,13 @@ export function updateRangerArgument(
   renderer: THREE.WebGLRenderer,
   { seconds, reelTime }: { seconds: number; reelTime: number },
 ) {
-  if (playReel(stage, Math.floor(reelTime * 24 + 1e-4), {
-    seconds, tracking: 0.11 * smoothstep(seconds, 12.48, 13.38),
-  })) return
+  if (
+    playReel(stage, Math.floor(reelTime * 24 + 1e-4), {
+      seconds,
+      tracking: 0.11 * smoothstep(seconds, 12.48, 13.38),
+    })
+  )
+    return
   const phase = Math.floor(Math.min(seconds, 13.38) * 12) / 12
   const lineup = phase < 2.45
   const monster = phase >= 10.83

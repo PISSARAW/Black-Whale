@@ -1,17 +1,132 @@
 [
-  {"number":122,"chapter":351,"point":60,"frames":36,"titre":"Le direct sur l’écran de rue","broadcast":true,"street":true,"captions":[[0,36,"At Heavens Arena, a Floor Master finally gets the match he’s been waiting for."]]},
-  {"number":123,"chapter":351,"point":621,"frames":30,"titre":"Les règles suivies depuis un salon","broadcast":true,"captions":[[0,30,"Weapons are allowed. Keep the fight fair."]]},
-  {"number":4,"chapter":351,"point":732,"frames":30,"titre":"Un billet sur un siège des gradins","ambience":"stands"},
-  {"number":125,"chapter":351,"point":1065,"frames":64,"titre":"Wing et Zushi dans les gradins","ambience":"stands","cameo":true},
-  {"number":22,"chapter":352,"point":4005,"frames":36,"titre":"La Tour au-dessus des façades","ambience":"outside","city":{"start":7,"crop":"1776:910:56:60"}},
-  {"number":25,"chapter":352,"point":4606,"frames":24,"titre":"Un spectateur retient son souffle","ambience":"stands"},
-  {"number":44,"chapter":353,"point":9189,"frames":30,"titre":"Le public écoute depuis la coursive","ambience":"hall"},
-  {"number":121,"chapter":353,"point":10326,"frames":36,"titre":"Les anneaux de tribunes","ambience":"stands"},
-  {"number":126,"chapter":353,"point":10922,"frames":42,"titre":"Gon et Mito suivent le direct sur l’île de la Baleine","broadcast":true,"cameo":true},
-  {"number":75,"chapter":354,"point":13258,"frames":30,"titre":"L’escalier entre les gradins","ambience":"hall"},
-  {"number":124,"chapter":354,"point":13392,"frames":36,"titre":"La retransmission dans le hall","broadcast":true},
-  {"number":98,"chapter":355,"point":19313,"frames":36,"titre":"Le décompte vu de chez soi","broadcast":true,"captions":[[0,23,"Close to two hundred now!"]]},
-  {"number":102,"chapter":356,"point":20902,"frames":36,"titre":"La place vide du premier rang","ambience":"stands"},
-  {"number":111,"chapter":356,"point":21568,"frames":30,"titre":"La corniche des tribunes","ambience":"hall"},
-  {"number":120,"chapter":356,"point":25931,"frames":42,"titre":"La Tour après le dernier écho","ambience":"outside","city":{"start":3,"crop":"1920:960:0:48"}}
+  {
+    "number": 122,
+    "chapter": 351,
+    "point": 60,
+    "frames": 36,
+    "titre": "Le direct sur l’écran de rue",
+    "broadcast": true,
+    "street": true,
+    "captions": [
+      [0, 36, "At Heavens Arena, a Floor Master finally gets the match he’s been waiting for."]
+    ]
+  },
+  {
+    "number": 123,
+    "chapter": 351,
+    "point": 621,
+    "frames": 30,
+    "titre": "Les règles suivies depuis un salon",
+    "broadcast": true,
+    "captions": [[0, 30, "Weapons are allowed. Keep the fight fair."]]
+  },
+  {
+    "number": 4,
+    "chapter": 351,
+    "point": 732,
+    "frames": 30,
+    "titre": "Un billet sur un siège des gradins",
+    "ambience": "stands"
+  },
+  {
+    "number": 125,
+    "chapter": 351,
+    "point": 1065,
+    "frames": 64,
+    "titre": "Wing et Zushi dans les gradins",
+    "ambience": "stands",
+    "cameo": true
+  },
+  {
+    "number": 22,
+    "chapter": 352,
+    "point": 4005,
+    "frames": 36,
+    "titre": "La Tour au-dessus des façades",
+    "ambience": "outside",
+    "city": { "start": 7, "crop": "1776:910:56:60" }
+  },
+  {
+    "number": 25,
+    "chapter": 352,
+    "point": 4606,
+    "frames": 24,
+    "titre": "Un spectateur retient son souffle",
+    "ambience": "stands"
+  },
+  {
+    "number": 44,
+    "chapter": 353,
+    "point": 9189,
+    "frames": 30,
+    "titre": "Le public écoute depuis la coursive",
+    "ambience": "hall"
+  },
+  {
+    "number": 121,
+    "chapter": 353,
+    "point": 10326,
+    "frames": 36,
+    "titre": "Les anneaux de tribunes",
+    "ambience": "stands"
+  },
+  {
+    "number": 126,
+    "chapter": 353,
+    "point": 10922,
+    "frames": 42,
+    "titre": "Gon et Mito suivent le direct sur l’île de la Baleine",
+    "broadcast": true,
+    "cameo": true
+  },
+  {
+    "number": 75,
+    "chapter": 354,
+    "point": 13258,
+    "frames": 30,
+    "titre": "L’escalier entre les gradins",
+    "ambience": "hall"
+  },
+  {
+    "number": 124,
+    "chapter": 354,
+    "point": 13392,
+    "frames": 36,
+    "titre": "La retransmission dans le hall",
+    "broadcast": true
+  },
+  {
+    "number": 98,
+    "chapter": 355,
+    "point": 19313,
+    "frames": 36,
+    "titre": "Le décompte vu de chez soi",
+    "broadcast": true,
+    "captions": [[0, 23, "Close to two hundred now!"]]
+  },
+  {
+    "number": 102,
+    "chapter": 356,
+    "point": 20902,
+    "frames": 36,
+    "titre": "La place vide du premier rang",
+    "ambience": "stands"
+  },
+  {
+    "number": 111,
+    "chapter": 356,
+    "point": 21568,
+    "frames": 30,
+    "titre": "La corniche des tribunes",
+    "ambience": "hall"
+  },
+  {
+    "number": 120,
+    "chapter": 356,
+    "point": 25931,
+    "frames": 42,
+    "titre": "La Tour après le dernier écho",
+    "ambience": "outside",
+    "city": { "start": 3, "crop": "1920:960:0:48" }
+  }
 ]

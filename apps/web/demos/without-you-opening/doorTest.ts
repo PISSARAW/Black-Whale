@@ -34,7 +34,11 @@ function waitForDoor(t: number, who: Performer) {
   const searching = arc(t, [16.13, 16.72, 17.09, 18.05])
   const eyeArc = arc(t, [6.59, 7.66, 9.41, 10.93])
   const trace = ease(18.73, 19.9, t) * (1 - 0.62 * ease(20.78, 22.46, t))
-  who.root.position.set(DOOR_X + 0.035 - 0.011 * tries, 0.095, DOOR_Z + 0.91 - 0.038 * tries - 0.22 * trace)
+  who.root.position.set(
+    DOOR_X + 0.035 - 0.011 * tries,
+    0.095,
+    DOOR_Z + 0.91 - 0.038 * tries - 0.22 * trace,
+  )
   who.root.rotation.y = Math.PI - 0.046 * breath
   who.update(t + 5.76)
   who.rig.figure.rotation.x += 0.04 + 0.147 * tries - 0.064 * settles
@@ -59,7 +63,7 @@ function waitForDoor(t: number, who: Performer) {
   touch(who, 1, {
     point: v(DOOR_X - 0.18, 0.51 + 0.085 * trace, DOOR_Z + 0.118),
     amount: 0.98 * trace,
-    fingers: v(-0.18, 0.90, -0.05),
+    fingers: v(-0.18, 0.9, -0.05),
     palm: v(0, 0, -1),
     pole: v(DOOR_X - 0.45, 0.59, DOOR_Z + 0.52),
   })

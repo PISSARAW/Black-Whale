@@ -126,10 +126,10 @@ function mizaistomRoute(t: number, who: Performer, path: Path) {
   )
   const entersFacing = ease(9.43, 10.77, t)
   const arrival = arc(t, [11.77, 12.35, 12.89, 13.78])
-  who.rig.figure.rotation.x += .048 * walkOn - .031 * arrival
-  who.rig.figure.rotation.y += .09 * side - .055 * entersFacing * (1 - inside)
-  who.head.rotation.y += .37 * side + .14 * entersFacing * (1 - inside)
-  who.head.rotation.z -= .04 * arrival
+  who.rig.figure.rotation.x += 0.048 * walkOn - 0.031 * arrival
+  who.rig.figure.rotation.y += 0.09 * side - 0.055 * entersFacing * (1 - inside)
+  who.head.rotation.y += 0.37 * side + 0.14 * entersFacing * (1 - inside)
+  who.head.rotation.z -= 0.04 * arrival
   groundStride(who)
 }
 
@@ -138,11 +138,11 @@ function mizaistomActs(t: number, who: Performer, cue: { path: Path; mouthAt: Mo
   who.update(t + 2.7)
   mizaistomRoute(t, who, cue.path)
   who.head.rotation.x += 0.035 + 0.084 * asks
-  const phrasing = arc(t, [12.73, 13.01, 13.24, 13.70])
+  const phrasing = arc(t, [12.73, 13.01, 13.24, 13.7])
   const awaiting = arc(t, [14.9, 15.58, 16.23, 16.8])
-  who.rig.figure.rotation.x += .037 * asks + .009 * Math.sin(t * 2.4)
-  who.head.rotation.x += .047 * phrasing - .03 * awaiting
-  who.head.rotation.y -= .09 * awaiting
+  who.rig.figure.rotation.x += 0.037 * asks + 0.009 * Math.sin(t * 2.4)
+  who.head.rotation.x += 0.047 * phrasing - 0.03 * awaiting
+  who.head.rotation.y -= 0.09 * awaiting
   face(who, {
     t: t + 0.8,
     mouth: cue.mouthAt('mizaistom'),
@@ -262,8 +262,8 @@ export function stationStage(animateChair = false) {
     pose: 'seated',
     royalCostume: 'fugetsu-night',
   })
-  fitShoulders(fugetsu, .074)
-  fitShoulders(mizai, .051)
+  fitShoulders(fugetsu, 0.074)
+  fitShoulders(mizai, 0.051)
   dressJacket(fugetsu)
   const ambient = new THREE.HemisphereLight(0xe5e8ec, 0x748097, 1.12)
   const foyer = new THREE.PointLight(0xcddff6, 33, 22, 1.75)
@@ -277,9 +277,17 @@ export function stationStage(animateChair = false) {
   return { scene, mizai, aide, fugetsu, door, path, shades }
 }
 
-type StationView = (t: number, camera: THREE.PerspectiveCamera, stage: ReturnType<typeof stationStage>) => void
+type StationView = (
+  t: number,
+  camera: THREE.PerspectiveCamera,
+  stage: ReturnType<typeof stationStage>,
+) => void
 
-export function policeStation(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, view?: StationView) {
+export function policeStation(
+  renderer: THREE.WebGLRenderer,
+  camera: THREE.PerspectiveCamera,
+  view?: StationView,
+) {
   const cast = stationStage()
   const { scene, mizai, aide, fugetsu, door, path } = cast
   return (t: number, mouthAt: MouthAt) => {
@@ -314,6 +322,10 @@ export function stationTitle(image: CanvasRenderingContext2D, t: number, border:
   image.fillStyle = '#eee4d3'
   image.textAlign = 'center'
   image.textBaseline = 'middle'
-  image.fillText(onDeck ? 'Tier 3 · Observation Deck' : 'Tier 3 · Central Police Station', width / 2, border * 0.56)
+  image.fillText(
+    onDeck ? 'Tier 3 · Observation Deck' : 'Tier 3 · Central Police Station',
+    width / 2,
+    border * 0.56,
+  )
   image.restore()
 }

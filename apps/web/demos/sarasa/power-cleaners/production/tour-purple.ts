@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { atPoint, depthOf, part, placeWorld, poseMatch, preserveRig, reachJoint } from './tour-pose'
+import { atPoint, depthOf, part, poseMatch, preserveRig, reachJoint } from './tour-pose'
 
 const ease = T.MathUtils.smoothstep
 

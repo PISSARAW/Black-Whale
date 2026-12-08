@@ -1001,7 +1001,10 @@
         initialState: game,
       })
     }
-    const sharedReplay = replayFromUrl(window.location.href, { chapter: data.spoilerFilter.limit, ...data.playable })
+    const sharedReplay = replayFromUrl(window.location.href, {
+      chapter: data.spoilerFilter.limit,
+      ...data.playable,
+    })
     if (sharedReplay) {
       if (sharedReplay.setup.terrain.id !== terrain.id) {
         window.location.replace(replayArenaHref(window.location.href, sharedReplay))

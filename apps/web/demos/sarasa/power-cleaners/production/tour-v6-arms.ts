@@ -74,7 +74,11 @@ export function crateInFront(scene: T.Scene) {
     green.rotation.z *= 0.5
     green.getWorldPosition(origin)
     yaw.setFromAxisAngle(up, green.rotation.y)
-    crate.position.copy(v(0, 0, 0.615 - 0.022 * lift).applyQuaternion(yaw).add(origin))
+    crate.position.copy(
+      v(0, 0, 0.615 - 0.022 * lift)
+        .applyQuaternion(yaw)
+        .add(origin),
+    )
     crate.position.y = 0.944 + 0.208 * lift
     crate.rotation.set(0, green.rotation.y, 0)
     for (const [i, arm] of arms.entries()) {
@@ -95,12 +99,12 @@ export function orangeAtBench(scene: T.Scene) {
   return (_: number, time: number) => {
     const grab = ease(time, 0.04, 0.39)
     const show = ease(time, 0.39, 1.06)
-    const handoff = ease(time, 1.20, 1.68)
-    left.pose(-0.19 - 0.16 * grab - 0.16 * show, 0.37 + 0.50 * show, 0.22 + 0.075 * show)
-    right.pose(-0.08 - 0.17 * grab + 0.13 * handoff, 0.21 + 0.22 * grab - 0.20 * handoff, 0.18)
+    const handoff = ease(time, 1.2, 1.68)
+    left.pose(-0.19 - 0.16 * grab - 0.16 * show, 0.37 + 0.5 * show, 0.22 + 0.075 * show)
+    right.pose(-0.08 - 0.17 * grab + 0.13 * handoff, 0.21 + 0.22 * grab - 0.2 * handoff, 0.18)
     left.hand.localToWorld(hand.set(0.014, -0.052, 0.028))
     tool.position.copy(touchdown).lerp(hand, grab)
-    tool.rotation.set(0.28 - 0.39 * show, -0.37 * show, Math.PI / 2 * (1 - grab) + 0.14 * show)
+    tool.rotation.set(0.28 - 0.39 * show, -0.37 * show, (Math.PI / 2) * (1 - grab) + 0.14 * show)
     head.rotateX(0.09 * grab - 0.15 * show)
   }
 }

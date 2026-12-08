@@ -5,7 +5,9 @@ export function passingSleeve(renderer: THREE.WebGLRenderer) {
   const lens = new THREE.Camera()
   const material = new THREE.ShaderMaterial({
     uniforms: { travel: { value: 0 }, colour: { value: new THREE.Color(0x100f14) } },
-    transparent: true, depthWrite: false, depthTest: false,
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
     vertexShader: `varying vec2 seam;
       void main() { seam = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
     fragmentShader: `uniform float travel; uniform vec3 colour; varying vec2 seam;
@@ -20,7 +22,7 @@ export function passingSleeve(renderer: THREE.WebGLRenderer) {
   layer.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material))
   return (phase: number, direction = 1) => {
     if (phase <= -1 || phase >= 1) return
-    material.uniforms.travel.value = .5 + 1.24 * phase * direction
+    material.uniforms.travel.value = 0.5 + 1.24 * phase * direction
     const clear = renderer.autoClear
     renderer.autoClear = false
     renderer.render(layer, lens)

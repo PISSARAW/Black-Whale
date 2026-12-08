@@ -36,7 +36,7 @@ function cabinJolt(t: number, stage: Cabin, camera: THREE.PerspectiveCamera) {
     pose: 'book',
   })
   const drift = ease(0.27, 2.87, t)
-  const frame = camera.position.clone().lerp(v(0.70, 1.52, -0.24), drift)
+  const frame = camera.position.clone().lerp(v(0.7, 1.52, -0.24), drift)
   frame.add(v(0.022 * sways, 0.019 * Math.cos(t * 7.83) * shock, 0))
   camera.position.copy(frame)
   camera.lookAt(v(-0.005 + 0.37 * drift, 1.475 - 0.13 * drift, -2.505 + 0.53 * drift))
@@ -47,11 +47,15 @@ function cabinJolt(t: number, stage: Cabin, camera: THREE.PerspectiveCamera) {
 function dockStage() {
   const stage = launchBayStage(false, true)
   stage.bay.gate.pose(20)
-  const runner = new THREE.BoxGeometry(14.2, .065, .091)
-  const steel = new THREE.MeshStandardMaterial({ color: 0x717981, roughness: .56, metalness: .42 })
+  const runner = new THREE.BoxGeometry(14.2, 0.065, 0.091)
+  const steel = new THREE.MeshStandardMaterial({
+    color: 0x717981,
+    roughness: 0.56,
+    metalness: 0.42,
+  })
   for (const side of [-1, 1]) {
     const rail = new THREE.Mesh(runner, steel)
-    rail.position.set(4.78, .034, stage.bay.hero.root.position.z + .89 * side)
+    rail.position.set(4.78, 0.034, stage.bay.hero.root.position.z + 0.89 * side)
     stage.bay.scene.add(rail)
   }
   stage.cast.kacho.root.visible = false
@@ -81,12 +85,16 @@ function dockLaunch(t: number, stage: Dock, camera: THREE.PerspectiveCamera) {
   keeney.head.rotation.y -= 0.21 * watches
   keeney.head.rotation.x += 0.05 + 0.18 * watches - 0.09 * stills
   keeney.head.rotation.z -= 0.033 * stills
-  face(keeney, { t: t + 75.66, look: 0.27 * watches, details: { brow: 0.27 - 0.05 * stills, mouthPress: 0.16 + 0.09 * stills } })
+  face(keeney, {
+    t: t + 75.66,
+    look: 0.27 * watches,
+    details: { brow: 0.27 - 0.05 * stills, mouthPress: 0.16 + 0.09 * stills },
+  })
   camera.up.set(0, 1, 0)
   if (t < 7.75) {
     const drift = ease(3.5, 7.75, t)
     camera.position.set(-4.91 + 0.83 * drift, 2.06 + 0.09 * drift, 0.56 - 0.054 * drift)
-    camera.lookAt(4.32 + 3.05 * drift, 1.05 - 0.14 * drift, -2.10)
+    camera.lookAt(4.32 + 3.05 * drift, 1.05 - 0.14 * drift, -2.1)
     camera.fov = 58
   } else {
     const head = keeney.head.getWorldPosition(v())

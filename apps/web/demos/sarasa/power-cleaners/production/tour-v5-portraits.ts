@@ -17,14 +17,22 @@ function redPass(scene: T.Scene): Motion {
   const childStart = child.position.clone()
   return (phase) => {
     const offer = ease(phase, 0.55, 0.93)
-    const catchAt = ease(phase, 0.39, 0.53) * (1 - ease(phase, 0.60, 0.8))
+    const catchAt = ease(phase, 0.39, 0.53) * (1 - ease(phase, 0.6, 0.8))
     ball.getWorldPosition(ballAt)
     catchHand.end.getWorldPosition(initial)
-    glove.copy(ballAt).add(v(0.13, -0.084, 0.034)).lerp(initial, 1 - 0.73 * catchAt)
+    glove
+      .copy(ballAt)
+      .add(v(0.13, -0.084, 0.034))
+      .lerp(initial, 1 - 0.73 * catchAt)
     catchHand.aim(glove, v(0.49, 1.03, 0.43))
-    child.position.copy(childStart).add(v(0.092 * offer, 0.035 * Math.sin(Math.PI * offer), 0.064 * offer))
+    child.position
+      .copy(childStart)
+      .add(v(0.092 * offer, 0.035 * Math.sin(Math.PI * offer), 0.064 * offer))
     childHand.end.getWorldPosition(initial)
-    glove.copy(ballAt).add(v(-0.15, -0.071, 0.027)).lerp(initial, 1 - 0.83 * offer)
+    glove
+      .copy(ballAt)
+      .add(v(-0.15, -0.071, 0.027))
+      .lerp(initial, 1 - 0.83 * offer)
     childHand.aim(glove, v(-0.89, 0.75, 0.39))
     head.rotateZ(0.115 * offer)
     head.rotateX(0.052 * catchAt + 0.091 * offer)
@@ -41,13 +49,14 @@ function pinkWaits(scene: T.Scene): Motion {
   const wrist = new T.Vector3()
   const rest = new T.Vector3()
   return (_, time) => {
-    const offer = ease(time, 1.21, 1.60) * (1 - ease(time, 1.77, 2.19))
+    const offer = ease(time, 1.21, 1.6) * (1 - ease(time, 1.77, 2.19))
     const pleased = ease(time, 1.72, 2.27)
     arm.end.getWorldPosition(rest)
     muzzle.getWorldPosition(wrist)
-    wrist.add(v(-0.22, 0.05, 0.10)).lerp(rest, 1 - 0.54 * offer)
-    if (pleased > 0) wrist.lerp(knee.getWorldPosition(new T.Vector3()).add(v(0.06, 0.105, 0.07)), 0.56 * pleased)
-    arm.aim(wrist, v(-0.30, 0.54, 0.78))
+    wrist.add(v(-0.22, 0.05, 0.1)).lerp(rest, 1 - 0.54 * offer)
+    if (pleased > 0)
+      wrist.lerp(knee.getWorldPosition(new T.Vector3()).add(v(0.06, 0.105, 0.07)), 0.56 * pleased)
+    arm.aim(wrist, v(-0.3, 0.54, 0.78))
     head.rotateX(0.16 * pleased - 0.11 * offer)
     head.rotateZ(-0.09 * pleased)
   }
@@ -69,7 +78,7 @@ function blueOffersCup(scene: T.Scene): Motion {
     cup.getWorldPosition(goal)
     goal.add(v(0.087, 0.035, 0.03)).lerp(rest, 1 - assist * 0.76)
     arm.aim(goal, v(0.43, 0.94, 0.56))
-    head.rotateX(0.10 * nod)
+    head.rotateX(0.1 * nod)
     head.rotateY(-0.14 * assist)
     childHead.rotateX(-0.11 * nod)
   }
@@ -103,7 +112,7 @@ function greenChecksCrate(scene: T.Scene): Motion {
     actor.position.y -= 0.085 * load
     actor.position.z += 0.061 * load
     actor.rotateX(0.133 * load)
-    head.rotateX(0.20 * load)
+    head.rotateX(0.2 * load)
     head.rotateY(-0.28 * react)
     head.rotateZ(0.052 * react)
   }

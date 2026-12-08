@@ -5,18 +5,29 @@ import { lift, moveAt, poseMove, seedPose, smooth } from './motion'
 import type { ActorCue, Aura, Point, Role, Shot } from './types'
 
 const auraColours: Record<Role, number> = {
-  hisoka: 0xe895dc, chrollo: 0xbdbce9, referee: 0xc4b0a2,
-  decoy: 0xbdc7f3, puppet: 0xc9a49e, civil: 0xb5a0a7,
+  hisoka: 0xe895dc,
+  chrollo: 0xbdbce9,
+  referee: 0xc4b0a2,
+  decoy: 0xbdc7f3,
+  puppet: 0xc9a49e,
+  civil: 0xb5a0a7,
 }
 const auraStrength: Record<Aura, number> = {
-  ten: .21, ren: .65, ken: .52, ryu: .45, ko: .71, gyo: .76, in: .055, zetsu: 0,
+  ten: 0.21,
+  ren: 0.65,
+  ken: 0.52,
+  ryu: 0.45,
+  ko: 0.71,
+  gyo: 0.76,
+  in: 0.055,
+  zetsu: 0,
 }
 function auraOutline() {
   const verts = Array.from({ length: 53 }, (_, i) => {
-    const a = i * 2 * Math.PI / 52
-    const flare = 1 + .08 * Math.sin(a * 11) + .07 * Math.sin(a * 27 + 1)
-    const weight = .84 + .16 * Math.cos(a)
-    return new T.Vector3(.5 * Math.cos(a) * flare * weight, .52 * Math.sin(a), 0)
+    const a = (i * 2 * Math.PI) / 52
+    const flare = 1 + 0.08 * Math.sin(a * 11) + 0.07 * Math.sin(a * 27 + 1)
+    const weight = 0.84 + 0.16 * Math.cos(a)
+    return new T.Vector3(0.5 * Math.cos(a) * flare * weight, 0.52 * Math.sin(a), 0)
   })
   return new T.BufferGeometry().setFromPoints(verts)
 }
@@ -24,7 +35,8 @@ const shellShape = auraOutline()
 
 function filmAura(model: ReturnType<typeof makeFilmFigure>, role: Role) {
   if (role !== 'hisoka' && role !== 'chrollo') return undefined
-  const [colour, level] = role === 'hisoka' ? [0xe375d4, 'ren'] as const : [0xe2e7ff, 'ten'] as const
+  const [colour, level] =
+    role === 'hisoka' ? ([0xe375d4, 'ren'] as const) : ([0xe2e7ff, 'ten'] as const)
   const layer = wrapInAura(T, model.turns, { colour, level })
   const material = (layer[0].material as T.ShaderMaterial).clone()
   for (const mesh of layer) mesh.material = material
@@ -37,14 +49,21 @@ export function makePerformer(cue: ActorCue, index: number) {
   const model = makeFilmFigure(cue.role, index, cue.role === 'decoy' || cue.costume === 'borrowed')
   const double = cue.endRole ? makeFilmFigure(cue.endRole, index, cue.role === 'decoy') : undefined
   const alternate = cue.swapFace ? undefined : double
-  const masks = cue.swapFace && double ? attachFaceDouble(model.rig.head, double.rig.head) : undefined
+  const masks =
+    cue.swapFace && double ? attachFaceDouble(model.rig.head, double.rig.head) : undefined
   const skin = filmAura(model, cue.role)
   const alternateSkin = alternate && cue.endRole ? filmAura(alternate, cue.endRole) : undefined
   root.add(model.root)
   if (alternate) root.add(alternate.root)
-  const shell = new T.Line(shellShape, new T.LineBasicMaterial({
-    color: auraColours[cue.role], opacity: 0, transparent: true, depthWrite: false,
-  }))
+  const shell = new T.Line(
+    shellShape,
+    new T.LineBasicMaterial({
+      color: auraColours[cue.role],
+      opacity: 0,
+      transparent: true,
+      depthWrite: false,
+    }),
+  )
   root.add(shell)
   return { root, model, alternate, shell, cue, skin, alternateSkin, masks }
 }
@@ -64,7 +83,7 @@ function where(cue: ActorCue, t: number) {
   const end = new T.Vector3(...(cue.end ?? cue.at))
   if (!cue.via) return p.lerp(end, smooth(t))
   const via = new T.Vector3(...cue.via)
-  return t < .5 ? p.lerp(via, smooth(t * 2)) : via.lerp(end, smooth(t * 2 - 1))
+  return t < 0.5 ? p.lerp(via, smooth(t * 2)) : via.lerp(end, smooth(t * 2 - 1))
 }
 
 function wounds(model: Performer['model'], cue: ActorCue, t: number) {
@@ -80,37 +99,43 @@ function wounds(model: Performer['model'], cue: ActorCue, t: number) {
 function auraAt(actor: Performer, aura: Aura | undefined, t: number) {
   actor.shell.visible = aura === 'gyo' || aura === 'ko' || aura === 'ryu' || aura === 'in'
   if (!aura) return
-  const s = .96 + Math.sin(t * 24) * .025
+  const s = 0.96 + Math.sin(t * 24) * 0.025
   actor.shell.material.opacity = auraStrength[aura]
-  actor.shell.position.set(0, .92, 0)
+  actor.shell.position.set(0, 0.92, 0)
   actor.shell.scale.set(s, 1.95 * s, s)
   if (aura === 'gyo') {
-    actor.shell.position.set(0, 1.59, .075)
-    actor.shell.scale.set(.38, .12, .3)
+    actor.shell.position.set(0, 1.59, 0.075)
+    actor.shell.scale.set(0.38, 0.12, 0.3)
   }
   if (aura === 'ko' || aura === 'ryu') {
-    actor.shell.position.set(.33, aura === 'ko' ? 1.12 : .85 + .46 * Math.sin(t * 6), .2)
-    actor.shell.scale.set(.61, .51, .63)
+    actor.shell.position.set(0.33, aura === 'ko' ? 1.12 : 0.85 + 0.46 * Math.sin(t * 6), 0.2)
+    actor.shell.scale.set(0.61, 0.51, 0.63)
   }
 }
 
 function continuityAura(shot: Shot, role: Role, aura: Aura | undefined) {
   if (aura === 'zetsu') return 0
-  const mode = aura ? { ten: .31, ren: .55, ken: .48, in: .10, ko: .25, gyo: .22, ryu: .35 }[aura] : 0
+  const mode = aura
+    ? { ten: 0.31, ren: 0.55, ken: 0.48, in: 0.1, ko: 0.25, gyo: 0.22, ryu: 0.35 }[aura]
+    : 0
   if (role === 'chrollo') {
-    if (shot.chapter === 353 || shot.id === '354-C02') return mode * .30
-    return Math.max(mode, shot.sourceFrame > 37 * 24 ? .47 : 0)
+    if (shot.chapter === 353 || shot.id === '354-C02') return mode * 0.3
+    return Math.max(mode, shot.sourceFrame > 37 * 24 ? 0.47 : 0)
   }
   if (shot.sourceFrame < 52 * 24) return mode
-  return Math.max(mode, shot.chapter === 354 ? .18 : .28)
+  return Math.max(mode, shot.chapter === 354 ? 0.18 : 0.28)
 }
 
 const point = (p: Point) => new T.Vector3(...p)
-export function placePerformer(actor: Performer, time: { progress: number; seconds: number }, shot: Shot) {
+export function placePerformer(
+  actor: Performer,
+  time: { progress: number; seconds: number },
+  shot: Shot,
+) {
   const { cue, root, model, alternate, skin, alternateSkin, masks } = actor
   const t = time.progress
-  const swapped = t >= (cue.switchAt ?? .52)
-  const picked = swapped ? alternate ?? model : model
+  const swapped = t >= (cue.switchAt ?? 0.52)
+  const picked = swapped ? (alternate ?? model) : model
   model.root.visible = picked === model
   if (alternate) alternate.root.visible = picked === alternate
   if (masks) {
@@ -132,7 +157,7 @@ export function placePerformer(actor: Performer, time: { progress: number; secon
     motion: (rig) => poseMove(Object.assign(rig, { joints: picked.joints }), move),
   })
   wounds(picked, cue, t)
-  const aura = swapped ? cue.endAura ?? cue.aura : cue.aura
+  const aura = swapped ? (cue.endAura ?? cue.aura) : cue.aura
   const activeSkin = picked === alternate ? alternateSkin : skin
   if (activeSkin) {
     const strength = continuityAura(shot, picked === alternate ? cue.endRole! : cue.role, aura)
@@ -144,8 +169,17 @@ export function placePerformer(actor: Performer, time: { progress: number; secon
   root.updateMatrixWorld(true)
 }
 
-export function attachment(actor: Performer, options: { hand?: 'left' | 'right' | 'foot'; progress: number }) {
-  const model = options.progress >= (actor.cue.switchAt ?? .52) ? actor.alternate ?? actor.model : actor.model
-  const joint = options.hand === 'foot' ? model.joints.feet[0] : model.joints.hands[options.hand === 'left' ? 0 : 1]
+export function attachment(
+  actor: Performer,
+  options: { hand?: 'left' | 'right' | 'foot'; progress: number },
+) {
+  const model =
+    options.progress >= (actor.cue.switchAt ?? 0.52)
+      ? (actor.alternate ?? actor.model)
+      : actor.model
+  const joint =
+    options.hand === 'foot'
+      ? model.joints.feet[0]
+      : model.joints.hands[options.hand === 'left' ? 0 : 1]
   return joint.getWorldPosition(new T.Vector3())
 }

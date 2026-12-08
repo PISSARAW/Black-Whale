@@ -43,19 +43,22 @@ export function filmSkin(root: T.Object3D, skin: number) {
 }
 
 function mouthLayer(shape: T.Shape, color: number) {
-  return new T.Mesh(new T.ShapeGeometry(shape, 24), new T.MeshBasicMaterial({ color, side: T.DoubleSide }))
+  return new T.Mesh(
+    new T.ShapeGeometry(shape, 24),
+    new T.MeshBasicMaterial({ color, side: T.DoubleSide }),
+  )
 }
 
 function paintedSmile(head: T.Object3D, origin: T.Vector3) {
   const open = new T.Shape()
   open.moveTo(-0.049, 0.013)
-  open.quadraticCurveTo(0, -0.010, 0.049, 0.014)
-  open.bezierCurveTo(0.037, -0.019, 0.020, -0.026, 0, -0.026)
+  open.quadraticCurveTo(0, -0.01, 0.049, 0.014)
+  open.bezierCurveTo(0.037, -0.019, 0.02, -0.026, 0, -0.026)
   open.bezierCurveTo(-0.025, -0.025, -0.043, -0.012, -0.049, 0.013)
   const teeth = new T.Shape()
   teeth.moveTo(-0.041, 0.009)
-  teeth.quadraticCurveTo(0, -0.010, 0.041, 0.010)
-  teeth.quadraticCurveTo(0.026, -0.009, 0, -0.010)
+  teeth.quadraticCurveTo(0, -0.01, 0.041, 0.01)
+  teeth.quadraticCurveTo(0.026, -0.009, 0, -0.01)
   teeth.quadraticCurveTo(-0.029, -0.009, -0.041, 0.009)
   const grin = mouthLayer(open, 0x4c2634)
   const enamel = mouthLayer(teeth, 0xf6e2ce)
@@ -65,9 +68,23 @@ function paintedSmile(head: T.Object3D, origin: T.Vector3) {
   head.add(grin)
   grin.visible = false
   return {
-    play({ joy, ready, laugh, flutter }: { joy: number; ready: number; laugh: number; flutter: number }) {
+    play({
+      joy,
+      ready,
+      laugh,
+      flutter,
+    }: {
+      joy: number
+      ready: number
+      laugh: number
+      flutter: number
+    }) {
       grin.visible = true
-      grin.scale.set(0.60 + 0.42 * joy, 0.41 + 0.54 * joy + 0.11 * laugh + 0.12 * flutter - 0.25 * ready, 1)
+      grin.scale.set(
+        0.6 + 0.42 * joy,
+        0.41 + 0.54 * joy + 0.11 * laugh + 0.12 * flutter - 0.25 * ready,
+        1,
+      )
     },
     reset() {
       grin.visible = false
@@ -89,17 +106,25 @@ export function childPortrait(child: Actor) {
       const blink = smoothstep(progress, 0.94, 1)
       const ready = smoothstep(progress, 0.55, 0.93)
       const laugh = Math.sin(progress * 21) * (1 - ready) * joy
-      head.rotation.set(-0.11 + 0.16 * joy - 0.081 * ready + 0.036 * laugh + 0.036 * flutter,
-        -0.10 + 0.07 * ready, 0.074 * (1 - ready) + 0.028 * laugh)
-      drawExpressionFace(child.face, {
-        ...EXPRESSION_REST,
-        eye: (natural ? 0.96 - 0.22 * joy + 0.04 * flutter : 1.01 + 0.08 * joy) * (1 - 0.94 * blink),
-        smile: 0.54 + 0.43 * joy,
-        cheekRaise: 0.49 + 0.36 * joy,
-        brow: natural ? 0.075 - 0.095 * joy : 0.08 + 0.14 * joy,
-        eyeAsymmetry: natural ? 0.04 * joy : 0,
-        gazeY: 0.10,
-      }, progress * 2.92)
+      head.rotation.set(
+        -0.11 + 0.16 * joy - 0.081 * ready + 0.036 * laugh + 0.036 * flutter,
+        -0.1 + 0.07 * ready,
+        0.074 * (1 - ready) + 0.028 * laugh,
+      )
+      drawExpressionFace(
+        child.face,
+        {
+          ...EXPRESSION_REST,
+          eye:
+            (natural ? 0.96 - 0.22 * joy + 0.04 * flutter : 1.01 + 0.08 * joy) * (1 - 0.94 * blink),
+          smile: 0.54 + 0.43 * joy,
+          cheekRaise: 0.49 + 0.36 * joy,
+          brow: natural ? 0.075 - 0.095 * joy : 0.08 + 0.14 * joy,
+          eyeAsymmetry: natural ? 0.04 * joy : 0,
+          gazeY: 0.1,
+        },
+        progress * 2.92,
+      )
       rest.visible = false
       if (contours) contours.visible = false
       smile.play({ joy, ready, laugh, flutter })

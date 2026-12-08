@@ -64,7 +64,11 @@ function runCable(stage: StageMic) {
   position.needsUpdate = true
 }
 
-export function playStageMicrophone(stage: StageMic, cast: CastModel, cue: number | { t: number; lowerBy: number }) {
+export function playStageMicrophone(
+  stage: StageMic,
+  cast: CastModel,
+  cue: number | { t: number; lowerBy: number },
+) {
   const { t, lowerBy } = typeof cue === 'number' ? { t: cue, lowerBy: 0 } : cue
   const { model, rig } = cast
   const { smoothstep } = THREE.MathUtils

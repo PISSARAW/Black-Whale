@@ -16,7 +16,7 @@ Le retour prolonge le geste d’Uvô dans la forêt. Kuroro marche auprès de lu
 - **01:27–01:52.** Au débouché du hameau, les marcheurs courbent la ligne pour laisser passer une habitante. Elle les reconnaît, se range contre le mur et retire sa main du battant de sa porte. Kuroro entend la conversation qui s’interrompt derrière lui. Garder son visage de profil, à distance, encore tourné vers l’église.
 - **01:52–02:10.** De l’autre côté du terrain vague, le groupe paraît petit sur la route. Tenir une fois qu’il s’est presque fondu dans la pluie. La porte de l’église occupe ensuite le centre du cadre, sur le même axe que l’ouverture au fond du terrain.
 
-**Son.** Le pas et la pluie suffisent jusqu’à 01:36:27. Un extrait de *Kuroro après la forêt* émerge quand Kuroro perçoit le silence des habitants. Laisser le motif apparaître brièvement, puis l’éteindre à 01:37:06 pour retrouver les pas avant le raccord.
+**Son.** Le pas et la pluie suffisent jusqu’à 01:36:27. Un extrait de _Kuroro après la forêt_ émerge quand Kuroro perçoit le silence des habitants. Laisser le motif apparaître brièvement, puis l’éteindre à 01:37:06 pour retrouver les pas avant le raccord.
 
 **Jeu et physique.** Uvô surveille le prochain appui de Franklin avant de corriger le sien. Sur la pente, trois poses de référence suffisent à régler leur effort commun avant d’animer les pas. Ancrer les mains au tissu à chaque transfert de poids, laisser le portage s’incliner quand un pied hésite et répercuter la correction dans les épaules des deux enfants. Kuroro marche sur leur cadence, la respiration plus courte. Paku regarde d’abord ses pieds pour le rejoindre. En arrière-plan, les habitants reprennent leur souffle ou interrompent un geste chacun à son moment. Le seuil doit garder un enfant absorbé par son jouet avant que les autres ne le fassent regarder.
 
@@ -35,7 +35,7 @@ La géométrie de la salle rappelle ce que les enfants savaient faire ensemble. 
 - **02:34–03:06.** Contrechamp depuis la place où Salassa se tournait vers ses amis pendant le spectacle. Les visages se trouvent aux mêmes hauteurs que dans le souvenir de la projection. Quand Machi dit « She looks like she's sleeping », rester sur Kuroro, puis retrouver Rizole dans le large pour sa réponse sur Renkon.
 - **03:06–03:20.** Rizole laisse la voie libre entre Kuroro et le cercueil. Paku voit Kuroro tâter sa poche et se décale. Raccorder le regard de Paku à la première apparition de la pochette.
 
-**Son.** Les sons de la nef restent à leur niveau réel, avec le bois qui travaille et les vêtements humides. Un fragment de *Les petites tombes* peut tenir entre 01:38:24 et 01:38:38, sur le rapprochement. Revenir au seul son de la pièce bien avant la parole de Machi.
+**Son.** Les sons de la nef restent à leur niveau réel, avec le bois qui travaille et les vêtements humides. Un fragment de _Les petites tombes_ peut tenir entre 01:38:24 et 01:38:38, sur le rapprochement. Revenir au seul son de la pièce bien avant la parole de Machi.
 
 **Jeu et physique.** Machi avance en cherchant un mouvement du visage de Salassa. Lorsqu’elle parle, retarder d’une respiration la réaction de Kuroro. Paku modifie son appui pour se rapprocher et garde de l’espace devant ses bras. Laisser au souffle d’Uvô le temps de faire bouger ses épaules entre ses deux tentatives pour relâcher le poing. Garder les paupières de Salassa jointes et placer les têtes des enfants à leurs hauteurs réelles autour du cercueil. À l’arrière, Rizole déplace un enfant d’un regard et les autres restent occupés à tenir leur place.
 
@@ -53,7 +53,7 @@ Kuroro et Uvô apportent des objets de leur vie commune. Paku voit que chacun es
 - **02:20–03:04.** Plan fixe à l’extrémité du banc. Franklin se décale pour permettre à quelqu’un d’approcher, mais personne n’avance tout de suite. Sheera baisse le menton. Kuroro prend d’abord le silence de chacun pour un signal de départ et fait un pas. Il se rend compte que personne ne le suit encore.
 - **03:04–03:35.** Depuis l’allée, on le voit se retourner vers les autres. Paku soutient son regard le temps qu’il puisse baisser le sien. Machi demeure auprès de Salassa. Lorsque Renko s’éloigne vers l’annexe, Machi quitte à son tour le bord du cercle. Le déplacement fait entrer une bande de lumière dans l’espace qu’elles viennent de quitter.
 
-**Son.** Garder la pochette seule au début. Une phrase courte de *Les petites tombes* entre à 01:41:47, une fois la cassette posée, et s’efface avant 01:42:11. Laisser entendre le froissement réel des manches et la respiration du groupe pendant le reste de l’attente.
+**Son.** Garder la pochette seule au début. Une phrase courte de _Les petites tombes_ entre à 01:41:47, une fois la cassette posée, et s’efface avant 01:42:11. Laisser entendre le froissement réel des manches et la respiration du groupe pendant le reste de l’attente.
 
 **Jeu et physique.** Le geste de Kuroro consiste à poser d’abord la pochette puis la lanière. Poser les doigts sous le volume réel, faire glisser la lanière en suivant un retard sur la paume et garder contact jusqu’à ce que le tissu reprenne le poids. Pour Uvô, conserver les deux mains autour de la cassette jusqu’au moment où le bord touche. Vérifier de profil le passage des doigts et de la manche de Paku près des fleurs. Le regard de Paku descend vers la main d’Uvô après le bruit du boîtier. En arrière-plan, Machi attend le départ de Renko et Franklin surveille la place libre.
 
@@ -89,11 +89,11 @@ Le cercle se défait parce que les enfants repartent chacun à son moment. Paku 
 - **02:07–02:47.** Monter vers la plongée. Les traces autour de la tombe dessinent une courbe interrompue. Deux silhouettes sortent à gauche, une autre hésite et prend le même chemin. Kuroro et Uvô attendent plus loin, séparés par un arbre quand on les voit d’en haut.
 - **02:47–03:25.** Revenir bas sur les dernières fleurs. Leur mouvement donne la mesure du temps. Le dernier pas audible quitte le champ avant le milieu du plan. Tout près de la coupe, le son de deux paires de chaussures sur le chemin annonce le début de l’acte suivant.
 
-**Son.** Une seule reprise de *Les petites tombes* entre à 01:48:04 pendant l’attente de Paku et finit à 01:48:31, avant la plongée. Vent seul sur les fleurs. La transition vers les pas se fait dans le paysage sonore, en gardant la dernière image immobile.
+**Son.** Une seule reprise de _Les petites tombes_ entre à 01:48:04 pendant l’attente de Paku et finit à 01:48:31, avant la plongée. Vent seul sur les fleurs. La transition vers les pas se fait dans le paysage sonore, en gardant la dernière image immobile.
 
 **Jeu et physique.** Kuroro se penche depuis les hanches, un appui restant ferme, et relâche le bouquet avant de se redresser. Paku cherche d’abord ses yeux. Sa tête s’oriente progressivement vers la route après que le regard s’est déplacé. Sheera, Sharl et Franklin ont chacun une direction de départ. Dans la plongée, vérifier les espacements, la durée de la poussée sur le pied d’appui et la continuité d’orientation des têtes entre le large et les sorties.
 
-**Storyboard.** Développer le cercle incomplet et le plan des fleurs qui ouvrent déjà *Three Years*. Dessiner la plongée en parallèle du plan de formation de la Brigade pour conserver l’ouverture du cercle. Animer les sorties à des rythmes distincts et préparer la reprise du geste de Kuroro sur le bouquet.
+**Storyboard.** Développer le cercle incomplet et le plan des fleurs qui ouvrent déjà _Three Years_. Dessiner la plongée en parallèle du plan de formation de la Brigade pour conserver l’ouverture du cercle. Animer les sorties à des rythmes distincts et préparer la reprise du geste de Kuroro sur le bouquet.
 
 ## Acte VI — La naissance des Araignées
 
@@ -115,7 +115,7 @@ Uvô voudrait partir tout de suite. La demande d’attendre trois ans déplace l
 
 **Jeu et physique.** Régler les foulées sur les tailles d’Uvô et de Kuroro. Kuroro accélère sur trois pas pour se mettre à niveau et reprend sa respiration avant de parler. Uvô a cessé de marcher avant que son buste se tourne vers Kuroro. Dans le contrechamp tenu, faire changer son regard après l’interruption d’une inspiration, en gardant les pupilles visibles entre les paupières. L’arrivée de Sharl se joue au second plan, avec un ralentissement quand il comprend que les deux autres se parlent.
 
-**Storyboard.** Garder la marche et la demande de l’animatique *Three Years*, l’interruption d’Uvô et l’arrivée de Sharl. Développer les durées, les appuis et les deux changements d’échelle autour de la vision. Dessiner des images de communication imaginées et discontinues. Adapter les répliques en anglais en gardant leur enjeu moral.
+**Storyboard.** Garder la marche et la demande de l’animatique _Three Years_, l’interruption d’Uvô et l’arrivée de Sharl. Développer les durées, les appuis et les deux changements d’échelle autour de la vision. Dessiner des images de communication imaginées et discontinues. Adapter les répliques en anglais en gardant leur enjeu moral.
 
 ### 35. Sheera — Celle qui ne suit pas le même chemin
 
@@ -132,7 +132,7 @@ Un même plan de 90 secondes laisse voir deux déplacements. Les enfants se rapp
 
 **Jeu et physique.** Sheera regarde d’abord l’espace où elle peut poser son premier pas. Au carrefour, le corps s’arrête sur ses deux pieds et les yeux vont en arrière avant la tête. Laisser une inspiration complète dans l’arrêt. À sa reprise, revenir à sa longueur de pas ordinaire et laisser le sol dicter les appuis. Au premier plan, Sharl regarde successivement deux personnes, Feitan libère un passage et les autres gardent leur centre d’intérêt dans la clairière.
 
-**Storyboard.** Élargir le départ déjà installé dans *Le choix de la troupe*. Garder les deux lignes de marche disponibles sur le même plan de décor et le motif de sa décision ouvert. Animer la pause sans inférer son état par un geste de rupture définitif.
+**Storyboard.** Élargir le départ déjà installé dans _Le choix de la troupe_. Garder les deux lignes de marche disponibles sur le même plan de décor et le motif de sa décision ouvert. Animer la pause sans inférer son état par un geste de rupture définitif.
 
 ### 36. La promesse — Uvô tend la main
 
@@ -146,11 +146,11 @@ Kuroro veut que le groupe comprenne les conséquences de la décision avant de l
 - **02:13–02:55.** La main d’Uvô part vers l’avant comme lors de leur premier accord, puis ralentit quand Kuroro ne tend pas encore la sienne. Laisser voir cet intervalle dans le même cadre que leurs deux visages. Le geste se termine en désignation. Paku et Machi comprennent l’invitation à répondre et attendent une seconde de plus.
 - **02:55–03:20.** Les mains se lèvent une à une dans le large. Kuroro ne sait d’abord pas à qui regarder. Il finit par tenir le regard d’une personne près de lui, puis baisse les yeux. Une main redescend et remplit brièvement le champ. Raccorder sur une main qui s’appuie contre le bois de la nef pendant l’ellipse.
 
-**Son.** Le frottement des vêtements et le vent traversent les respirations. Réserver *Le serment de l’Araignée* à la formation trois ans plus tard. Le vote s’entend par l’absence momentanée des voix et la reprise de quelques pas.
+**Son.** Le frottement des vêtements et le vent traversent les respirations. Réserver _Le serment de l’Araignée_ à la formation trois ans plus tard. Le vote s’entend par l’absence momentanée des voix et la reprise de quelques pas.
 
 **Jeu et physique.** Kuroro mesure son regard pour tenir celui d’Uvô pendant la demande. Les autres entendent le léger accroc de souffle avant son dernier mot. Faire partir la main d’Uvô de l’omoplate et de l’épaule, montrer le coude ralentir et garder son bras à distance du corps de Kuroro. Paku et Machi réagissent d’abord des yeux. Les autres mains gagnent la hauteur par des chemins distincts, depuis une position de repos cohérente avec l’équilibre de chacun.
 
-**Storyboard.** Appuyer la séquence sur *Le choix de la troupe*, *Le premier chef* et le début du *Poids du choix*. Conserver la désignation d’Uvô et la succession des mains. Éviter de refaire la première poignée à l’identique, pour que la parenté des deux gestes se lise avant leur dénouement distinct.
+**Storyboard.** Appuyer la séquence sur _Le choix de la troupe_, _Le premier chef_ et le début du _Poids du choix_. Conserver la désignation d’Uvô et la succession des mains. Éviter de refaire la première poignée à l’identique, pour que la parenté des deux gestes se lise avant leur dénouement distinct.
 
 ### 37. Les trois années qui disparaissent
 
@@ -161,7 +161,7 @@ L’ellipse dure le temps d’un mouvement à travers la nef, le hameau et la li
 - **00:00–00:46.** Depuis une main sur le dossier d’un banc, la caméra reprend l’axe de la salle de projection. Un panneau de bois passe au premier plan et masque un raccord. Derrière lui, une affiche a pâli et l’un des bancs a été réparé. Sharl, plus grand d’un peu, porte du matériel d’une table à l’autre en reconnaissant les places de mémoire.
 - **00:46–01:07.** **Plan de transition**. Sortir par la fenêtre latérale au-dessus du mur du cimetière. L’eau sous le bord du toit accroche un instant la lumière froide. La caméra longe la gouttière et découvre successivement, en dessous, une pierre claire, l’ouverture du muret et le chemin qui redescend vers les maisons. Une tôle pendue au premier plan masque le cadre. Quand elle le dégage, la gouttière a séché et le sentier s’est creusé au même endroit. Le bruit d’eau laisse place au vent et à deux pas éloignés. Finir en plongée oblique sur quelqu’un qui remonte le chemin, avec les tombes encore visibles au fond.
 - **01:07–01:33.** Poursuivre la descente vers les maisons, puis ramener la caméra à hauteur d’épaule à la lisière. Les gestes d’apprentissage restent ordinaires, avec un carnet qu’on tient mal et un outil qu’on confie à la personne d’à côté. Garder le mur bas au fond du regard jusqu’au moment où le couvert des arbres prend la place du hameau.
-- **01:33–02:42.** Dans cette continuité, tenir le déplacement à hauteur de Paku et de Renkon, comme dans *Le poids du choix*. Elles arrivent de deux profondeurs du chemin. Paku parle d’abord de son choix comme d’une chose simple. Elle s’arrête, peut encore sentir le poids de ses bras et dit qu’elle ne pourra plus toucher la personne qui compte le plus pour elle. Tenir les deux dans le même plan. Renkon lui laisse le temps de repartir. Paku ramène ses mains devant elle, les laisse retomber et dit « I'll be all right. » Son regard demeure tourné vers la route ouverte. La personne concernée demeure hors champ, sans nom ni visage.
+- **01:33–02:42.** Dans cette continuité, tenir le déplacement à hauteur de Paku et de Renkon, comme dans _Le poids du choix_. Elles arrivent de deux profondeurs du chemin. Paku parle d’abord de son choix comme d’une chose simple. Elle s’arrête, peut encore sentir le poids de ses bras et dit qu’elle ne pourra plus toucher la personne qui compte le plus pour elle. Tenir les deux dans le même plan. Renkon lui laisse le temps de repartir. Paku ramène ses mains devant elle, les laisse retomber et dit « I'll be all right. » Son regard demeure tourné vers la route ouverte. La personne concernée demeure hors champ, sans nom ni visage.
 - **02:42–03:42.** Un tronc occupe le champ quand les deux reprennent leur marche. Revenir à la lisière au cours d’une autre saison. Des bribes de voix d’enfants restent suspendues dans le son, tandis qu’un manteau et une démarche révèlent des corps plus âgés. Uvô dégage cette fois le passage pour deux personnes plus jeunes, puis reste un moment seul à attendre les autres.
 - **03:42–04:40.** Rejoindre la rue et retrouver le mur de la nef par le côté opposé. Par l’ouverture où passait la lumière, voir brièvement une rangée vide. Au-delà, les bruits de la ville reconduisent la caméra dehors vers les décombres. À la fin du mouvement, les plus anciens sont réunis là où la route vient se fermer.
 
@@ -184,11 +184,11 @@ Ils se placent avec l’aisance de ceux qui ont répété ensemble. Le groupe s�
 - **02:55–03:34.** Monter légèrement au-dessus du groupe pour retrouver l’angle du cimetière. La disposition explique le cercle et l’ouverture, sans imposer sa symétrie. Uvô regarde Kuroro. Paku déplace ses doigts le long de sa propre manche. Kuroro reste face à eux, seul au bout de leur ligne de regard.
 - **03:34–04:00.** Le déplacement se termine au-dessus de l’emplacement où se serait tenue Salassa. Le tenir après que les visages ont quitté la composition. Le rectangle laissé libre entre deux pans de bois reprend la proportion du passage central parmi les bancs. Couper vers une ouverture de même proportion dans le mur arrière de l’auditorium.
 
-**Son.** Faire entrer une citation grave de *Le serment de l’Araignée* à 02:05:46, cinq secondes avant l’annonce. Garder des respirations audibles au premier plan. Laisser le thème s’éteindre à 02:07:14 pour que le cercle puis sa place libre reviennent au vent avant la coupe.
+**Son.** Faire entrer une citation grave de _Le serment de l’Araignée_ à 02:05:46, cinq secondes avant l’annonce. Garder des respirations audibles au premier plan. Laisser le thème s’éteindre à 02:07:14 pour que le cercle puis sa place libre reviennent au vent avant la coupe.
 
 **Jeu et physique.** Installer d’abord les poids sur les décombres, avec un bloc stable ou deux appuis de hauteurs différentes. Franklin transfère son poids avant de libérer la ligne de vue, Paku dispose ses bras dans l’espace qu’elle s’est choisi, Uvô ne réagit à la phrase de Kuroro qu’à son dernier souffle. Garder les directions d’yeux cohérentes pendant le mouvement circulaire et limiter la silhouette enfantine à une pose que permet la même assise des pieds.
 
-**Storyboard.** Garder les décombres, les personnages plus âgés et l’élargissement du *Poids du choix*. Développer les positions du groupe à partir de la première répétition, puis dessiner la trajectoire, les deux furtives silhouettes et la plongée. Choisir les positions vides au sol avant de régler les mouvements de caméra.
+**Storyboard.** Garder les décombres, les personnages plus âgés et l’élargissement du _Poids du choix_. Développer les positions du groupe à partir de la première répétition, puis dessiner la trajectoire, les deux furtives silhouettes et la plongée. Choisir les positions vides au sol avant de régler les mouvements de caméra.
 
 ### 39. Le spectacle qui n’aura jamais lieu
 

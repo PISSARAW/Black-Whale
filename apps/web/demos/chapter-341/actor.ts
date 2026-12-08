@@ -46,11 +46,13 @@ function addScar(root: T.Object3D, head: T.Object3D) {
 function grip(
   hand: T.Object3D,
   palm: HumanHandRig,
-  time: number,
-  raised: number,
-  lunge: number,
-  side: 1 | -1,
-  delay: number,
+  {
+    time,
+    raised,
+    lunge,
+    side,
+    delay,
+  }: { time: number; raised: number; lunge: number; side: 1 | -1; delay: number },
 ) {
   const closing = ease(time, LUNGE + 0.1 + delay, LUNGE + 0.55 + delay)
   const look = new T.Euler(
@@ -200,7 +202,7 @@ export function beyondActor(scene: T.Scene) {
       weight: ease(time, 4.65, 6.7),
       pole: new T.Vector3(-0.49, 1.14, 0.29).lerp(new T.Vector3(-0.64, 1.29, 0.4), lunge),
     })
-    grip(hand, palm, time, raise, wristTurn, 1, 0)
+    grip(hand, palm, { time, raised: raise, lunge: wristTurn, side: 1, delay: 0 })
     function placeRightHand(camera: T.Camera) {
       if (rightLift > 0) {
         hand.getWorldPosition(otherMark)
@@ -224,7 +226,13 @@ export function beyondActor(scene: T.Scene) {
           },
         )
       }
-      grip(otherHand, otherPalm, time, reachRight, wristTurn, -1, 0.11)
+      grip(otherHand, otherPalm, {
+        time,
+        raised: reachRight,
+        lunge: wristTurn,
+        side: -1,
+        delay: 0.11,
+      })
     }
     skin.emissiveIntensity = aura * (0.13 + 0.05 * Math.sin(time * 7.25)) * (1 - 0.84 * lunge)
     return { point: hand.localToWorld(palmCentre.clone()), aura, lunge, placeRightHand }

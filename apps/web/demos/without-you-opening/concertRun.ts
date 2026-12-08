@@ -5,7 +5,12 @@ import { humanJointSlots } from '../../src/lib/tour/humanAnimation'
 import { reachHumanLimb } from '../../src/lib/tour/humanLimbReach'
 import { ease, face, performer, type Performer } from './cast'
 import { concertIntroFrame, earpieces, poseIntro } from './concertIntro'
-import { concertOpeningFrame, concertOpeningStage, playFlute, poseConcertOpening } from './concertOpening'
+import {
+  concertOpeningFrame,
+  concertOpeningStage,
+  playFlute,
+  poseConcertOpening,
+} from './concertOpening'
 import { fps, phrase } from './concertRunScore.json'
 import { concertRunSet, stairMotion, stairRail, stairSurface } from './concertRunSet'
 import { arc, walk, type MouthAt } from './passage'
@@ -15,10 +20,17 @@ const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z)
 const mute: MouthAt = () => undefined
 type Runners = { keeney: Performer; kacho: Performer; fugetsu: Performer }
 const path = new THREE.CatmullRomCurve3([
-  v(-3.88, 0, 10.15), v(-3.27, 0, 8.86), v(-3.14, 0, 5.36),
-  v(-3.18, 0, 1.49), v(-2.45, 0, 0.26), v(-0.06, 0, 0.01),
-  v(2.45, 0, -0.19), v(3.52, 0, -2.39), v(3.58, 0, -5.32),
-  v(3.54, 0, -8.05), v(3.54, 0, -11.44),
+  v(-3.88, 0, 10.15),
+  v(-3.27, 0, 8.86),
+  v(-3.14, 0, 5.36),
+  v(-3.18, 0, 1.49),
+  v(-2.45, 0, 0.26),
+  v(-0.06, 0, 0.01),
+  v(2.45, 0, -0.19),
+  v(3.52, 0, -2.39),
+  v(3.58, 0, -5.32),
+  v(3.54, 0, -8.05),
+  v(3.54, 0, -11.44),
 ])
 const length = path.getLength()
 
@@ -40,7 +52,7 @@ function raisedFeet(who: Performer) {
 
 function travel(t: number, who: Performer, index: number) {
   const catches = index === 2 ? 0.37 * ease(12.2, 15.72, t) : 0
-  const stagger = [0.30, -0.11, -0.58][index]!
+  const stagger = [0.3, -0.11, -0.58][index]!
   const flinch = index === 2 ? 0.26 * arc(t, [4.6, 5.45, 6.02, 7.3]) : 0
   const clock = t + stagger + catches - flinch
   const fraction = THREE.MathUtils.clamp(clock / 20.48, 0.001, 0.999)
@@ -55,16 +67,17 @@ function travel(t: number, who: Performer, index: number) {
   who.update(t + 27.25 + index * 0.44)
   who.root.position.copy(at)
   who.root.rotation.y = Math.atan2(forward.x, forward.z)
-  const rhythm = fraction * length * [1.01, 1.08, 1.15][index]! + landingStep + [0.34, 0.62, 0.78][index]!
-  walk(who, rhythm, [1, .95, .88][index]! * (1 - ease(21.9, 22.74, clock)))
-  who.rig.figure.rotation.x += (0.071 + 0.045 * hurries + 0.04 * (at.y > 0 ? 1 : 0))
-    * (1 - 0.67 * ease(20.47, 22.15, clock))
+  const rhythm =
+    fraction * length * [1.01, 1.08, 1.15][index]! + landingStep + [0.34, 0.62, 0.78][index]!
+  walk(who, rhythm, [1, 0.95, 0.88][index]! * (1 - ease(21.9, 22.74, clock)))
+  who.rig.figure.rotation.x +=
+    (0.071 + 0.045 * hurries + 0.04 * (at.y > 0 ? 1 : 0)) * (1 - 0.67 * ease(20.47, 22.15, clock))
   const climbs = ease(8.35, 9.24, -at.z)
   const followsStep = Math.sin(fraction * length * 12.06 + index * 1.77)
-  who.rig.figure.rotation.x += (.048 + [.051, .022, .017][index]!) * climbs
-  who.rig.figure.rotation.z += .021 * followsStep
-  who.head.rotation.x += .071 * climbs
-  who.head.rotation.z -= .016 * followsStep
+  who.rig.figure.rotation.x += (0.048 + [0.051, 0.022, 0.017][index]!) * climbs
+  who.rig.figure.rotation.z += 0.021 * followsStep
+  who.head.rotation.x += 0.071 * climbs
+  who.head.rotation.z -= 0.016 * followsStep
   raisedFeet(who)
 }
 
@@ -77,7 +90,11 @@ function sisters(t: number, { kacho, fugetsu }: Runners) {
   fugetsu.head.rotation.x += 0.35 * sees
   fugetsu.head.rotation.y += 0.68 * sees
   face(kacho, { t: t + 50.2, look: -0.54 * checks, details: { brow: 0.26, mouthPress: 0.11 } })
-  face(fugetsu, { t: t + 48.2, look: 0.28 * sees, details: { brow: 0.31 + 0.18 * sees, mouthPress: 0.14 } })
+  face(fugetsu, {
+    t: t + 48.2,
+    look: 0.28 * sees,
+    details: { brow: 0.31 + 0.18 * sees, mouthPress: 0.14 },
+  })
   const rail = stairRail(fugetsu.root.position.z - 0.29)
   touch(fugetsu, 0, {
     point: rail.add(v(-0.041, 0.031, 0.046)),
@@ -99,14 +116,14 @@ function putGuard(placement: { x: number; z: number; heading: number; down?: boo
   })
   guard.update(3.2)
   if (down) {
-    guard.rig.figure.rotation.set(.02, .10, 1.51)
-    guard.rig.arms[0].rotation.set(-.32, .08, .11)
-    guard.rig.arms[1].rotation.set(-.53, -.13, -.15)
+    guard.rig.figure.rotation.set(0.02, 0.1, 1.51)
+    guard.rig.arms[0].rotation.set(-0.32, 0.08, 0.11)
+    guard.rig.arms[1].rotation.set(-0.53, -0.13, -0.15)
     const bounds = new THREE.Box3().setFromObject(guard.rig.figure, true)
-    guard.root.position.y += .001 - bounds.min.y
+    guard.root.position.y += 0.001 - bounds.min.y
   } else {
     guard.head.rotation.x += 0.35
-    guard.rig.figure.rotation.z -= 0.10
+    guard.rig.figure.rotation.z -= 0.1
     groundStride(guard)
   }
   face(guard, { t: 3.4, details: { eye: 0.32, brow: 0.11, mouthPress: 0.06 } })
@@ -116,13 +133,25 @@ function putGuard(placement: { x: number; z: number; heading: number; down?: boo
 export function concertStairStage() {
   const route = concertRunSet()
   const { scene } = route
-  const kacho = performer({ id: 'prince-kacho', position: [0, 0, 0], royalCostume: 'twins-banquet' })
-  const fugetsu = performer({ id: 'prince-fugetsu', position: [0, 0, 0], royalCostume: 'twins-banquet' })
+  const kacho = performer({
+    id: 'prince-kacho',
+    position: [0, 0, 0],
+    royalCostume: 'twins-banquet',
+  })
+  const fugetsu = performer({
+    id: 'prince-fugetsu',
+    position: [0, 0, 0],
+    royalCostume: 'twins-banquet',
+  })
   const keeney = performer({ id: 'keeney', position: [0, 0, 0] })
   const fallen = putGuard({ x: -4.25, z: 3.73, heading: 1.38, down: true })
   const contact = new THREE.Box3().setFromObject(fallen.rig.figure, true).getCenter(v())
-  for (const [scale, x, z] of [[.31, .12, -.37], [.29, -.03, .04], [.24, -.09, .43]]) {
-    const shadow = contactShadow(THREE, { radius: scale!, squash: .78, strength: .47 })
+  for (const [scale, x, z] of [
+    [0.31, 0.12, -0.37],
+    [0.29, -0.03, 0.04],
+    [0.24, -0.09, 0.43],
+  ]) {
+    const shadow = contactShadow(THREE, { radius: scale!, squash: 0.78, strength: 0.47 })
     shadow.position.x = contact.x + x!
     shadow.position.z = contact.z + z!
     scene.add(shadow)
@@ -132,13 +161,17 @@ export function concertStairStage() {
     putGuard({ x: 0.62, z: -3.66, heading: 1.62 }),
     putGuard({ x: 6.69, z: -5.27, heading: -0.96 }),
   ]
-  for (const who of [keeney, kacho, fugetsu]) earpieces(who).forEach((piece) => (piece.visible = true))
+  for (const who of [keeney, kacho, fugetsu])
+    earpieces(who).forEach((piece) => (piece.visible = true))
   scene.add(kacho.root, fugetsu.root, keeney.root, ...guards.map(({ root }) => root))
   guards.slice(1).forEach((who) => floorShade(scene, who)())
   return { route, runners: { keeney, kacho, fugetsu } }
 }
 
-export function poseConcertStair(t: number, { route, runners }: ReturnType<typeof concertStairStage>) {
+export function poseConcertStair(
+  t: number,
+  { route, runners }: ReturnType<typeof concertStairStage>,
+) {
   route.openPassage(t)
   const { keeney, kacho, fugetsu } = runners
   travel(t, keeney, 0)
@@ -147,7 +180,11 @@ export function poseConcertStair(t: number, { route, runners }: ReturnType<typeo
   sisters(t, runners)
 }
 
-export function concertStairFrame(t: number, camera: THREE.PerspectiveCamera, { keeney, kacho, fugetsu }: Runners) {
+export function concertStairFrame(
+  t: number,
+  camera: THREE.PerspectiveCamera,
+  { keeney, kacho, fugetsu }: Runners,
+) {
   const front = keeney.root.position
   const centre = kacho.root.position.clone().lerp(fugetsu.root.position, 0.55)
   camera.up.set(0, 1, 0)
@@ -164,18 +201,27 @@ export function concertStairFrame(t: number, camera: THREE.PerspectiveCamera, { 
   } else if (t < 16.25) {
     const drift = ease(11.25, 16.25, t)
     camera.position.set(5.48 - 0.22 * drift, 3.83 - 0.17 * drift, 2.82 - 1.38 * drift)
-    camera.lookAt(centre.clone().add(v(-.15, 0.41, -1.89)))
+    camera.lookAt(centre.clone().add(v(-0.15, 0.41, -1.89)))
     camera.fov = 61
   } else {
     const move = ease(16.25, 20, t)
     camera.position.set(5.44 - 0.31 * move, 1.01 + 0.71 * move, -8.16 - 0.91 * move)
-    camera.lookAt(centre.clone().lerp(front, 0.31).add(v(-0.16, 0.74, -0.34)))
+    camera.lookAt(
+      centre
+        .clone()
+        .lerp(front, 0.31)
+        .add(v(-0.16, 0.74, -0.34)),
+    )
     camera.fov = 61 + 3 * move
   }
   camera.updateProjectionMatrix()
 }
 
-function stageMelody(t: number, camera: THREE.PerspectiveCamera, hall: ReturnType<typeof concertOpeningStage>) {
+function stageMelody(
+  t: number,
+  camera: THREE.PerspectiveCamera,
+  hall: ReturnType<typeof concertOpeningStage>,
+) {
   const { intro } = hall
   poseIntro(t + 40, intro, mute)
   playFlute(t, intro, phrase)

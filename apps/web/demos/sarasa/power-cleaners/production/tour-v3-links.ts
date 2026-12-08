@@ -3,12 +3,17 @@ import { part } from './tour-pose'
 import { bridgeLocks, bridgeStride } from './tour-v9-bridge'
 
 const ease = T.MathUtils.smoothstep
-const metal = (color: number) => new T.MeshStandardMaterial({ color, roughness: 0.46, metalness: 0.52 })
+const metal = (color: number) =>
+  new T.MeshStandardMaterial({ color, roughness: 0.46, metalness: 0.52 })
 
 function stripePiece() {
   const prop = new T.Group()
   prop.add(new T.Mesh(new T.BoxGeometry(0.42, 0.28, 0.16), metal(0x40495b)))
-  const pink = new T.MeshStandardMaterial({ color: 0xff368d, emissive: 0xf32170, emissiveIntensity: 1.24 })
+  const pink = new T.MeshStandardMaterial({
+    color: 0xff368d,
+    emissive: 0xf32170,
+    emissiveIntensity: 1.24,
+  })
   for (const x of [-0.082, 0.077]) {
     const stripe = new T.Mesh(new T.BoxGeometry(0.048, 0.275, 0.169), pink)
     stripe.position.x = x
@@ -30,11 +35,15 @@ export function grafinoShot(scene: T.Scene, close: boolean) {
   const tint = new T.PointLight(0xff6694, 0, 5)
   scene.add(prop, tint)
   return (_: number, time: number) => {
-    const fire = close ? ease(time, 0.015, 0.31) : ease(time, 0.53, 1.10)
+    const fire = close ? ease(time, 0.015, 0.31) : ease(time, 0.53, 1.1)
     can.getWorldPosition(origin)
     if (!nozzle) origin.set(-0.82, 1.65, 0.94)
     prop.visible = close || time > 0.49
-    prop.position.copy(origin).add(new T.Vector3(-0.11 + 0.49 * fire, 0.21 + 0.21 * fire, 0.16 + (close ? 1.32 : 1.91) * fire))
+    prop.position
+      .copy(origin)
+      .add(
+        new T.Vector3(-0.11 + 0.49 * fire, 0.21 + 0.21 * fire, 0.16 + (close ? 1.32 : 1.91) * fire),
+      )
     prop.rotation.set(0.24 + fire * (close ? 0.22 : 1.6), 0.28 + fire * 0.35, -0.25 + 0.75 * fire)
     prop.scale.setScalar(close ? 1.0 + fire * 0.38 : 0.85)
     tint.position.copy(prop.position)
@@ -124,12 +133,18 @@ export function reopenBridge(scene: T.Scene) {
   const revised = Boolean(scene.userData.v9)
   const trench = part(scene, 'pont-fissure-ferraillage')!
   const orange = part(scene, 'clean-orange-armor')!
-  for (const id of ['clean-pink-armor', 'clean-purple-armor', 'clean-pink-shield', 'clean-purple-winch', 'corde-en-charge'])
+  for (const id of [
+    'clean-pink-armor',
+    'clean-purple-armor',
+    'clean-pink-shield',
+    'clean-purple-winch',
+    'corde-en-charge',
+  ])
     part(scene, id)!.visible = false
   trench.position.y += 0.27
   const p = trench.localToWorld(new T.Vector3(0, 2.92, 0))
   const beam = markedBeam(2.42)
-  const deck = new T.Mesh(new T.BoxGeometry(2.40, 0.075, 2.25), metal(0x526576))
+  const deck = new T.Mesh(new T.BoxGeometry(2.4, 0.075, 2.25), metal(0x526576))
   const lamp = new T.PointLight(0xffbf6a, 8, 6)
   lamp.position.copy(p).add(new T.Vector3(0.1, 1.2, 1.4))
   scene.add(beam, deck, lamp)
@@ -145,7 +160,7 @@ export function reopenBridge(scene: T.Scene) {
   }))
   return (_: number, time: number) => {
     const seat = ease(time, 0.025, revised ? 0.29 : 0.36)
-    const run = ease(time, 0.30, 1.02)
+    const run = ease(time, 0.3, 1.02)
     beam.position.copy(p).add(new T.Vector3(0.13, 0.39 - 0.54 * seat, 1.05))
     beam.rotation.z = -0.22 * (1 - seat)
     deck.position.copy(p).add(new T.Vector3(0.12, -0.014 + 0.47 * (1 - seat), -0.06))
@@ -156,7 +171,9 @@ export function reopenBridge(scene: T.Scene) {
       strideAcross(time)
       return
     }
-    orange.position.copy(p).add(new T.Vector3(1.43 - run * 2.60, 0.06 + 0.03 * Math.sin(run * Math.PI * 5) ** 2, 0.17))
+    orange.position
+      .copy(p)
+      .add(new T.Vector3(1.43 - run * 2.6, 0.06 + 0.03 * Math.sin(run * Math.PI * 5) ** 2, 0.17))
     joints.forEach(({ hip, knee, shoulder }, i) => {
       const stride = Math.sin(run * Math.PI * 4 + i * Math.PI)
       hip.rotation.set(0.43 * stride, 0, 0)
@@ -192,8 +209,14 @@ export function releaseAxle(scene: T.Scene) {
   return (_: number, time: number) => {
     const send = ease(time, 1.41, 2.47)
     roller.getWorldPosition(at)
-    module.position.copy(at).add(new T.Vector3(-0.29 - send * 1.15, 0.63 + send * 0.93, 1.23 + send * 0.75))
-    module.rotation.set(0, (scene.userData.v9 ? Math.PI : 0) - 0.28 + 0.28 * send, -0.07 + 0.07 * send)
+    module.position
+      .copy(at)
+      .add(new T.Vector3(-0.29 - send * 1.15, 0.63 + send * 0.93, 1.23 + send * 0.75))
+    module.rotation.set(
+      0,
+      (scene.userData.v9 ? Math.PI : 0) - 0.28 + 0.28 * send,
+      -0.07 + 0.07 * send,
+    )
     module.scale.setScalar(1.42 - 0.42 * send)
     module.visible = time > 1.17
   }

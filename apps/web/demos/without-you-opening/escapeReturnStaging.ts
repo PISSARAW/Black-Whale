@@ -55,10 +55,18 @@ export function heldHands(
   const { kacho, fugetsu } = twins
   const left = fugetsu.rig.arms[1]!.getWorldPosition(v())
   const right = kacho.rig.arms[1]!.getWorldPosition(v())
-  const point = left.lerp(right, .49).add(v(.035, -.24, .13))
+  const point = left.lerp(right, 0.49).add(v(0.035, -0.24, 0.13))
   const release = ease(6.98, 7.47, time)
   const reassures = ease(6.39, 6.69, time)
-  claspHands({ who: fugetsu, hand: 1 }, { who: kacho, hand: 1 }, point, .68 + .29 * reassures - .82 * release, .12 * release)
+  claspHands(
+    { who: fugetsu, hand: 1 },
+    { who: kacho, hand: 1 },
+    {
+      center: point,
+      squeeze: 0.68 + 0.29 * reassures - 0.82 * release,
+      separation: 0.12 * release,
+    },
+  )
   const creep = ease(6.38, 7.46, time)
   frame(camera, {
     at: point.clone().add(v(-0.34 + 0.04 * creep, 0.37, 0.66 - 0.08 * creep)),
@@ -70,7 +78,16 @@ export function heldHands(
 
 type Hand = { who: Performer; hand: number }
 
-export function claspHands(first: Hand, second: Hand, center: THREE.Vector3, squeeze: number, separation = 0, reaches = 1) {
+export function claspHands(
+  first: Hand,
+  second: Hand,
+  {
+    center,
+    squeeze,
+    separation = 0,
+    reaches = 1,
+  }: { center: THREE.Vector3; squeeze: number; separation?: number; reaches?: number },
+) {
   const a = first.who.rig.arms[first.hand]!.getWorldPosition(v())
   const b = second.who.rig.arms[second.hand]!.getWorldPosition(v())
   const axis = b.clone().sub(a).setY(0).normalize()
@@ -79,17 +96,26 @@ export function claspHands(first: Hand, second: Hand, center: THREE.Vector3, squ
     const side = i ? -1 : 1
     const direction = axis.clone().multiplyScalar(side)
     touch(who, hand, {
-      point: center.clone().addScaledVector(direction, -.037 - .027 * (1 - squeeze) - separation).add(v(0, .008 * side, 0)),
-      amount: .99 * reaches,
-      fingers: direction.clone().add(v(0, -.37, 0)),
-      palm: across.clone().multiplyScalar(side).add(v(0, -.31, 0)),
-      pole: (i ? b : a).clone().addScaledVector(direction, -.21).add(v(0, -.29, 0)),
+      point: center
+        .clone()
+        .addScaledVector(direction, -0.037 - 0.027 * (1 - squeeze) - separation)
+        .add(v(0, 0.008 * side, 0)),
+      amount: 0.99 * reaches,
+      fingers: direction.clone().add(v(0, -0.37, 0)),
+      palm: across
+        .clone()
+        .multiplyScalar(side)
+        .add(v(0, -0.31, 0)),
+      pole: (i ? b : a)
+        .clone()
+        .addScaledVector(direction, -0.21)
+        .add(v(0, -0.29, 0)),
       pose: 'relaxed',
     })
     const fingers = humanHandRig(humanJointSlots(who.rig).hands[hand]!)
     for (const [index, digit] of (fingers?.fingers ?? []).entries()) {
-      digit.proximal.rotation.x -= (.10 + index * .06) * squeeze * reaches
-      digit.middle.rotation.x -= .19 * squeeze * reaches
+      digit.proximal.rotation.x -= (0.1 + index * 0.06) * squeeze * reaches
+      digit.middle.rotation.x -= 0.19 * squeeze * reaches
     }
   }
 }

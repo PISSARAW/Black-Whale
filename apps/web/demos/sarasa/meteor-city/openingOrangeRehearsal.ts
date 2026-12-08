@@ -30,7 +30,7 @@ export function playOrangeRehearsal(stage: Room, t: number, voice: Voice) {
   const consider = accent(t, [4.34, 4.67, 5.26, 5.91])
   const pleased = smoothstep(t, 4.51, 5.83)
   const nod = accent(t, [5.1, 5.38, 5.46, 5.83])
-  const inhale = accent(t, [4.30, 4.52, 4.58, 4.7])
+  const inhale = accent(t, [4.3, 4.52, 4.58, 4.7])
   salassa.cast.rig.torso.rotation.x += 0.11 * enthusiasm - 0.096 * pleased
   salassa.cast.rig.torso.rotation.y += 0.26 * enthusiasm - 0.19 * consider
   salassa.cast.rig.head.rotation.x -= 0.22 * enthusiasm - 0.18 * nod
@@ -60,7 +60,7 @@ export function playOrangeRehearsal(stage: Room, t: number, voice: Voice) {
   kuroro.cast.rig.head.rotation.x += 0.155 * assure
   kuroro.cast.rig.head.rotation.y -= 0.15 * warmth
   restKuroroHand(kuroro.cast)
-  const mirror = accent(t, [3.95, 4.50, 5.83, 6.48])
+  const mirror = accent(t, [3.95, 4.5, 5.83, 6.48])
   for (const { cast } of [kuroro, salassa]) {
     for (const [side, arm] of cast.rig.arms.entries()) {
       arm.rotation.x -= 1.16 * mirror
@@ -98,7 +98,7 @@ export function orangeRehearsalCamera(camera: THREE.PerspectiveCamera, t: number
     return lerp(47, 49, answer)
   }
   const quiet = smoothstep(t, 4.13, 6.62)
-  camera.position.set(-1.9 - 0.32 * quiet, 1.46 + 0.10 * quiet, -0.53 - 0.12 * quiet)
+  camera.position.set(-1.9 - 0.32 * quiet, 1.46 + 0.1 * quiet, -0.53 - 0.12 * quiet)
   camera.lookAt(-0.39, 1.15, -0.14)
   return lerp(49, 43, quiet)
 }

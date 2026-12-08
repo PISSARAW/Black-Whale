@@ -55,14 +55,14 @@ describe('humanAnimation', () => {
 
   it('restores the chest transform before applying per-frame motion', () => {
     const human = rig()
-    human.torso.position.set(.03, 1.12, -.04)
-    human.torso.rotation.set(.03, -.14, .02)
+    human.torso.position.set(0.03, 1.12, -0.04)
+    human.torso.rotation.set(0.03, -0.14, 0.02)
     const animate = humanAnimation(human)
     const layer = {
       motion: ({ torso }: AnimatedHuman) => {
-        torso.rotation.x += .13
-        torso.rotation.z += .05
-        torso.position.z += .08
+        torso.rotation.x += 0.13
+        torso.rotation.z += 0.05
+        torso.position.z += 0.08
       },
     }
 
@@ -75,8 +75,8 @@ describe('humanAnimation', () => {
     expect(human.torso.rotation.equals(posedRotation)).toBe(true)
 
     animate(1, 'idle')
-    expect(human.torso.position.z).toBe(-.04)
-    expect(human.torso.rotation.toArray()).toEqual([.03, -.14, .02, 'XYZ'])
+    expect(human.torso.position.z).toBe(-0.04)
+    expect(human.torso.rotation.toArray()).toEqual([0.03, -0.14, 0.02, 'XYZ'])
   })
 
   it('lets a guard set walking drop their arms to how they hung', () => {

@@ -52,8 +52,11 @@ export function dressBanquetChair(options: {
   }
   for (const sign of options.frontLegs ? [-1, 1] : []) {
     into.box([0.025, 0.43, 0.025], {
-      at: [cx - Math.cos(angle) * .12 + sign * perpX, floor + .215,
-        cz - Math.sin(angle) * .12 + sign * perpZ],
+      at: [
+        cx - Math.cos(angle) * 0.12 + sign * perpX,
+        floor + 0.215,
+        cz - Math.sin(angle) * 0.12 + sign * perpZ,
+      ],
       colour: WOOD,
     })
   }

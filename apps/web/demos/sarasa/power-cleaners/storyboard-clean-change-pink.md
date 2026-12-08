@@ -6,16 +6,16 @@
 
 Le minutage est une proposition de montage. Les numéros d’image partent de 0 au premier photogramme de Pink. La case 8 est le premier photogramme du plan de Green.
 
-| Case | Images | Entrée | Cadre et pose clé | Mouvement et son |
-| --- | ---: | ---: | --- | --- |
-| 1 | 00–06 | 0,000 s | Gros plan trois quarts. Paume à la joue, regard vers la droite. | Laisser lire le geste un instant. La main quitte la joue en fin de case. |
-| 2 | 07–10 | 0,292 s | Insert sur les mains. Le ruban se tend entre les deux poings. | Retenir brièvement la tension juste avant le claquement. |
-| 3 | 11–15 | 0,458 s | Plan poitrine trois quarts. Les bras s’écartent et le ruban traverse le cadre en diagonale. | Accélérer la traversée. Placer le claquement à la détente du ruban. |
-| 4 | 16–27 | 0,667 s | Insert torse. Le plastron et l’épaulière apparaissent dans le sillage du ruban. | Ralentir la fin du balayage pour laisser lire le volume de l’armure. |
-| 5 | 28–33 | 1,167 s | Gros plan frontal. La coque est en place et les yeux restent visibles dans la fente. | Maintenir le cadrage et la tête. Le ruban traverse la ligne des yeux. |
-| 6 | 34–39 | 1,417 s | Même axe et même taille. Visière noire fermée, bref éclat au centre. | Caler la première image fermée sur le clic de casque existant. L’image 34 sert de repère de travail. |
-| 7 | 40–53 | 1,667 s | Plan en pied, caméra basse. Pink plante son appui et fouette le sol vers la droite. | Relancer après la pose tenue. La mousse prend la direction du futur appui de Green. |
-| 8 | 54 | 2,250 s | Insert au ras du sol. La semelle de Green et sa raclette prennent appui dans la mousse. | Couper au premier contact de la lame. Garder la mousse du même côté de l’image. |
+| Case | Images |  Entrée | Cadre et pose clé                                                                           | Mouvement et son                                                                                     |
+| ---- | -----: | ------: | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 1    |  00–06 | 0,000 s | Gros plan trois quarts. Paume à la joue, regard vers la droite.                             | Laisser lire le geste un instant. La main quitte la joue en fin de case.                             |
+| 2    |  07–10 | 0,292 s | Insert sur les mains. Le ruban se tend entre les deux poings.                               | Retenir brièvement la tension juste avant le claquement.                                             |
+| 3    |  11–15 | 0,458 s | Plan poitrine trois quarts. Les bras s’écartent et le ruban traverse le cadre en diagonale. | Accélérer la traversée. Placer le claquement à la détente du ruban.                                  |
+| 4    |  16–27 | 0,667 s | Insert torse. Le plastron et l’épaulière apparaissent dans le sillage du ruban.             | Ralentir la fin du balayage pour laisser lire le volume de l’armure.                                 |
+| 5    |  28–33 | 1,167 s | Gros plan frontal. La coque est en place et les yeux restent visibles dans la fente.        | Maintenir le cadrage et la tête. Le ruban traverse la ligne des yeux.                                |
+| 6    |  34–39 | 1,417 s | Même axe et même taille. Visière noire fermée, bref éclat au centre.                        | Caler la première image fermée sur le clic de casque existant. L’image 34 sert de repère de travail. |
+| 7    |  40–53 | 1,667 s | Plan en pied, caméra basse. Pink plante son appui et fouette le sol vers la droite.         | Relancer après la pose tenue. La mousse prend la direction du futur appui de Green.                  |
+| 8    |     54 | 2,250 s | Insert au ras du sol. La semelle de Green et sa raclette prennent appui dans la mousse.     | Couper au premier contact de la lame. Garder la mousse du même côté de l’image.                      |
 
 <details>
 <summary>Prompt de la planche dessinée · ImageGen</summary>

@@ -5,16 +5,25 @@ const { lerp } = T.MathUtils
 type Range = { width: number; gap: number; skew: number; tooth: number }
 
 function ribbon(color: number, innerColor: number) {
-  const mesh = new T.Mesh(new T.PlaneGeometry(1, 1, columns, 2), new T.MeshBasicMaterial({
-    vertexColors: true, side: T.DoubleSide,
-  }))
+  const mesh = new T.Mesh(
+    new T.PlaneGeometry(1, 1, columns, 2),
+    new T.MeshBasicMaterial({
+      vertexColors: true,
+      side: T.DoubleSide,
+    }),
+  )
   const colors: number[] = []
   const top = new T.Color(color)
   const bottom = new T.Color(innerColor)
   for (let i = 0; i < 3; i++) {
     for (let column = 0; column <= columns; column++) {
-      const along = Math.abs(column / columns * 2 - 1)
-      colors.push(...top.clone().lerp(bottom, Math.min(1, i / 2 + along * 0.26)).toArray())
+      const along = Math.abs((column / columns) * 2 - 1)
+      colors.push(
+        ...top
+          .clone()
+          .lerp(bottom, Math.min(1, i / 2 + along * 0.26))
+          .toArray(),
+      )
     }
   }
   mesh.geometry.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
@@ -24,7 +33,9 @@ function ribbon(color: number, innerColor: number) {
 
 function faceSampler(head: T.Object3D) {
   const face = head.getObjectByName('manga-face')!
-  const skin = face.children.find((part) => part instanceof T.Mesh && part.material instanceof T.MeshLambertMaterial)!
+  const skin = face.children.find(
+    (part) => part instanceof T.Mesh && part.material instanceof T.MeshLambertMaterial,
+  )!
   const ray = new T.Raycaster()
   const origin = new T.Vector3()
   const front = new T.Vector3()
@@ -46,12 +57,16 @@ function curves(s: number, range: Range) {
 
 type Sample = ReturnType<typeof faceSampler>
 type Mesh = ReturnType<typeof ribbon>
-function conform(mesh: Mesh, sample: Sample, options: { range: Range; origin: T.Vector3; teeth: boolean }) {
+function conform(
+  mesh: Mesh,
+  sample: Sample,
+  options: { range: Range; origin: T.Vector3; teeth: boolean },
+) {
   const { range, origin, teeth } = options
   const attr = mesh.geometry.getAttribute('position')
   for (let i = 0; i < attr.count; i++) {
     const row = Math.floor(i / (columns + 1)) / 2
-    const across = (i % (columns + 1)) / columns * 2 - 1
+    const across = ((i % (columns + 1)) / columns) * 2 - 1
     const s = across * (teeth ? 0.78 : 1)
     const { top, bottom } = curves(s, range)
     const thickness = range.tooth * (1 - 0.48 * across ** 2)
@@ -73,13 +88,23 @@ export function fittedSmile(head: T.Object3D, origin: T.Vector3) {
   head.add(inner, teeth)
   inner.visible = teeth.visible = false
   return {
-    play({ joy, ready, laugh, flutter }: { joy: number; ready: number; laugh: number; flutter: number }) {
-      const breath = Math.max(0, 0.46 + 0.31 * laugh + 0.30 * flutter)
+    play({
+      joy,
+      ready,
+      laugh,
+      flutter,
+    }: {
+      joy: number
+      ready: number
+      laugh: number
+      flutter: number
+    }) {
+      const breath = Math.max(0, 0.46 + 0.31 * laugh + 0.3 * flutter)
       const range = {
         width: 0.028 + 0.011 * joy - 0.003 * ready,
         gap: 0.002 + 0.015 * joy * (0.28 + 0.91 * breath) * (1 - 0.67 * ready),
         skew: 0.63 + 0.37 * flutter,
-        tooth: 0.0030 * joy * (1 - 0.80 * ready),
+        tooth: 0.003 * joy * (1 - 0.8 * ready),
       }
       inner.visible = true
       teeth.visible = range.gap > 0.008 && range.tooth > 0.0009

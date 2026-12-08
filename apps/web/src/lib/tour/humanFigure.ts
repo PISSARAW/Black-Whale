@@ -365,7 +365,13 @@ export function buildHumanFigure({
   // body somewhere else — a chair, a cushion, the floor — says so itself.
   figure.position.y = lift * unit
   poseHuman({
-    pose, figure, head, arms, legs, elbows, knees,
+    pose,
+    figure,
+    head,
+    arms,
+    legs,
+    elbows,
+    knees,
     keepShoulderAnchors: isMorena(profile) || profile.likeness === 'borksen',
   })
   applyHumanPosture({ figure, head, posture: profile.proportions?.posture })

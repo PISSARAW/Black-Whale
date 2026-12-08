@@ -4,7 +4,12 @@ import { drawExpressionFace } from '../../../src/lib/tour/expressions/faceRig'
 import { EXPRESSION_REST } from '../../../src/lib/tour/expressions/types'
 import { humanHandRig } from '../../../src/lib/tour/humanHandRig'
 import { reachHumanLimb } from '../../../src/lib/tour/humanLimbReach'
-import { avEncounterCamera, encounterEnd, playAvEncounter, prepareAvEncounter } from './openingAvEncounter'
+import {
+  avEncounterCamera,
+  encounterEnd,
+  playAvEncounter,
+  prepareAvEncounter,
+} from './openingAvEncounter'
 import { buildKeptTape } from './openingSecondTape'
 import { placeKuroroFoot } from './kuroroFootPlacement'
 import { box } from './openingSet'
@@ -265,9 +270,12 @@ function playPaku(stage: VideoRoom, t: number, jaw: number) {
   const question = smoothstep(t, 143.71, 144.34) * (1 - smoothstep(t, 145.32, 146.15))
   const look = smoothstep(t, 147.35, 148.51)
   const surprise = smoothstep(t, 150.25, 151.63)
-  const joinsKuroro = smoothstep(t, intro, 143.20)
-  model.root.position.set(0.575 + 0.31 * approach + 0.045 * (1 - joinsKuroro), 0,
-    lerp(-1.09, 0.24, joinsKuroro) - 1.23 * approach)
+  const joinsKuroro = smoothstep(t, intro, 143.2)
+  model.root.position.set(
+    0.575 + 0.31 * approach + 0.045 * (1 - joinsKuroro),
+    0,
+    lerp(-1.09, 0.24, joinsKuroro) - 1.23 * approach,
+  )
   model.root.rotation.y = lerp(-0.77, -1.17, pivot) + 2.58 * approach - 0.66 * surprise
   model.animate(t, 'idle', {
     motion(rig) {
@@ -325,7 +333,11 @@ export function playVideoRoom(stage: VideoRoom, seconds: number, voice: Voice) {
   stage.led.emissiveIntensity = 3.05 * smoothstep(t, 146.79, 147.24)
 }
 
-export function videoRoomCamera(camera: THREE.PerspectiveCamera, stage: VideoRoom, seconds: number) {
+export function videoRoomCamera(
+  camera: THREE.PerspectiveCamera,
+  stage: VideoRoom,
+  seconds: number,
+) {
   if (seconds < encounterEnd) return avEncounterCamera(camera, stage.av, seconds)
   const t = playbackTime(seconds)
   if (t < 143.74) {

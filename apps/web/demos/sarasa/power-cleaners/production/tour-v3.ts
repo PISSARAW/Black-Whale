@@ -3,14 +3,33 @@ import { codaTitle } from './tour-coda'
 import { revisedCues } from './tour-revision-edit'
 import type { PrologueCue } from './prologue-edit'
 import { part } from './tour-pose'
-import { bikeHands, blueFlight, blueValve, carriedCrate, drivenLever, liftMarkedBeam, tetherRed } from './tour-v3-contact'
-import { bridgeBeam, connectAxle, reopenBridge, grafinoShot, releaseAxle, sameScrap, transportBeam } from './tour-v3-links'
+import {
+  bikeHands,
+  blueFlight,
+  blueValve,
+  carriedCrate,
+  drivenLever,
+  liftMarkedBeam,
+  tetherRed,
+} from './tour-v3-contact'
+import {
+  bridgeBeam,
+  connectAxle,
+  reopenBridge,
+  grafinoShot,
+  releaseAxle,
+  sameScrap,
+  transportBeam,
+} from './tour-v3-links'
 
 const insertAt = 214 / 24
 const projectileId = 'V3-01'
 const reopeningId = 'V3-02'
 const projectile: PrologueCue = { id: projectileId, start: insertAt, stop: 222 / 24, move: 'push' }
-export const v3Source = new Map([[projectileId, 'P3-05'], [reopeningId, 'P2-06']])
+export const v3Source = new Map([
+  [projectileId, 'P3-05'],
+  [reopeningId, 'P2-06'],
+])
 export const v3Cues: PrologueCue[] = revisedCues.flatMap((cue) => {
   if (cue.id === 'P3-01') return [{ ...cue, stop: insertAt }, projectile]
   if (cue.id === 'P2-09') return [{ ...cue, id: reopeningId }]
@@ -71,7 +90,10 @@ function rearFormation(scene: T.Scene) {
     new T.TorusGeometry(0.36, 0.047, 9, 40),
     new T.MeshStandardMaterial({ color: 0xffc463, emissive: 0xff9e36, emissiveIntensity: 0.1 }),
   )
-  const column = new T.Mesh(new T.BoxGeometry(0.26, 2.0, 0.23), new T.MeshStandardMaterial({ color: 0x436258 }))
+  const column = new T.Mesh(
+    new T.BoxGeometry(0.26, 2.0, 0.23),
+    new T.MeshStandardMaterial({ color: 0x436258 }),
+  )
   column.position.y = -0.81
   relay.add(core, column)
   relay.position.set(-4.11, 1.4, -4.4)
@@ -137,41 +159,50 @@ const cameras: Record<string, (shot: Shot) => void> = {
     camera.rotateX(-0.085 * guard)
   },
   [projectileId]: ({ camera, phase }) => {
-    frame(camera, [-1.76 + 0.35 * phase, 1.49 + 0.13 * phase, 3.24],
-      [-1.08 + 0.42 * phase, 1.76, 0.51 + 0.33 * phase])
+    frame(
+      camera,
+      [-1.76 + 0.35 * phase, 1.49 + 0.13 * phase, 3.24],
+      [-1.08 + 0.42 * phase, 1.76, 0.51 + 0.33 * phase],
+    )
     camera.fov = 35
     camera.rotateZ(-0.14 + 0.12 * phase)
   },
   'P1-05': ({ camera, time }) => {
     const impact = Math.exp(-((time - 0.58) ** 2) / 0.019)
-    frame(camera, [-0.48 - 0.31 * impact, 1.27 + 0.05 * impact, 4.03],
-      [-0.37 - 0.12 * impact, 0.93 + 0.1 * impact, 0.27])
+    frame(
+      camera,
+      [-0.48 - 0.31 * impact, 1.27 + 0.05 * impact, 4.03],
+      [-0.37 - 0.12 * impact, 0.93 + 0.1 * impact, 0.27],
+    )
     camera.fov = 48
     camera.rotateZ(0.045 * impact)
   },
   'P3-04': ({ camera, phase }) => {
-    frame(camera, [0.27 + 0.57 * phase, 1.24 + 0.13 * phase, 4.12],
-      [-0.18 + 0.48 * phase, 1.46 - 0.20 * phase, 0.25])
+    frame(
+      camera,
+      [0.27 + 0.57 * phase, 1.24 + 0.13 * phase, 4.12],
+      [-0.18 + 0.48 * phase, 1.46 - 0.2 * phase, 0.25],
+    )
     camera.fov = 46
   },
   'P2-06': ({ camera, phase }) => {
-    frame(camera, [1.01 - 0.81 * phase, 1.43 + 0.19 * phase, 4.55],
-      [0.22, 2.12, -0.18])
+    frame(camera, [1.01 - 0.81 * phase, 1.43 + 0.19 * phase, 4.55], [0.22, 2.12, -0.18])
     camera.fov = 52
   },
   'P2-07': ({ camera, phase }) => {
-    frame(camera, [3.58 - 0.56 * phase, 2.20 + 0.19 * phase, 10.96],
-      [-0.55 + 0.37 * phase, 3.0 - 0.32 * phase, 0.41])
+    frame(
+      camera,
+      [3.58 - 0.56 * phase, 2.2 + 0.19 * phase, 10.96],
+      [-0.55 + 0.37 * phase, 3.0 - 0.32 * phase, 0.41],
+    )
     camera.fov = 52
   },
   'P3-08': ({ camera, phase }) => {
-    frame(camera, [0.78 - 1.16 * phase, 1.01 + 0.15 * phase, 4.6],
-      [0, 0.94 + 0.09 * phase, 0.49])
+    frame(camera, [0.78 - 1.16 * phase, 1.01 + 0.15 * phase, 4.6], [0, 0.94 + 0.09 * phase, 0.49])
     camera.fov = 49
   },
   [reopeningId]: ({ camera, phase }) => {
-    frame(camera, [0.81 - 1.19 * phase, 3.19 + 0.48 * phase, 2.07],
-      [0, 3.03 + 0.11 * phase, -2.37])
+    frame(camera, [0.81 - 1.19 * phase, 3.19 + 0.48 * phase, 2.07], [0, 3.03 + 0.11 * phase, -2.37])
     camera.fov = 50
   },
   'P4-02': ({ scene, camera, phase }) => {
@@ -180,7 +211,7 @@ const cameras: Record<string, (shot: Shot) => void> = {
     const point = axle.getWorldPosition(new T.Vector3())
     const aim = new T.Vector3(-0.88, 0.94, 0.72).lerp(point, follow * 0.79)
     camera.position.x += 0.33 * follow
-    camera.position.y += 0.30 * follow
+    camera.position.y += 0.3 * follow
     camera.lookAt(aim)
   },
 }

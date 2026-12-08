@@ -5,14 +5,20 @@ const slices = 22
 
 function ribbon(colour: number) {
   const geo = new THREE.BufferGeometry()
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array((slices + 1) * 6), 3))
+  geo.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(new Float32Array((slices + 1) * 6), 3),
+  )
   const indices = []
   for (let i = 0; i < slices; i++) {
     const j = i * 2
     indices.push(j, j + 1, j + 2, j + 1, j + 3, j + 2)
   }
   geo.setIndex(indices)
-  const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: colour, side: THREE.DoubleSide }))
+  const mesh = new THREE.Mesh(
+    geo,
+    new THREE.MeshBasicMaterial({ color: colour, side: THREE.DoubleSide }),
+  )
   mesh.frustumCulled = false
   return mesh
 }
@@ -35,23 +41,23 @@ export function prepareVillainMouth(face: ExpressionFaceRig) {
     const holdPoint = new THREE.Vector3()
     const from = new THREE.Vector3()
     const direction = new THREE.Vector3(0, 0, -1).transformDirection(head.matrixWorld)
-    const open = .038 + .041 * jaw
+    const open = 0.038 + 0.041 * jaw
     for (const [layer, mesh] of [cavity, teeth].entries()) {
       const positions = mesh.geometry.getAttribute('position') as THREE.BufferAttribute
       for (let i = 0; i <= slices; i++) {
-        const u = i * 2 / slices - 1
-        const x = anchor.x + u * (layer ? .060 : .069)
+        const u = (i * 2) / slices - 1
+        const x = anchor.x + u * (layer ? 0.06 : 0.069)
         const arch = 1 - u * u
-        const lip = anchor.y + .024 + .012 * u * u
-        const top = layer ? lip - .002 : lip
-        const bottom = layer ? lip - (.013 + .004 * jaw) * arch : lip - open * arch
+        const lip = anchor.y + 0.024 + 0.012 * u * u
+        const top = layer ? lip - 0.002 : lip
+        const bottom = layer ? lip - (0.013 + 0.004 * jaw) * arch : lip - open * arch
         for (const [j, y] of [top, bottom].entries()) {
-          from.set(x, y, anchor.z + .85)
+          from.set(x, y, anchor.z + 0.85)
           head.localToWorld(from)
           ray.set(from, direction)
           const surface = skin && ray.intersectObject(skin, true)[0]
-          const z = surface ? head.worldToLocal(holdPoint.copy(surface.point)).z : anchor.z + .019
-          positions.setXYZ(i * 2 + j, x, y, z + .004 + layer * .002)
+          const z = surface ? head.worldToLocal(holdPoint.copy(surface.point)).z : anchor.z + 0.019
+          positions.setXYZ(i * 2 + j, x, y, z + 0.004 + layer * 0.002)
         }
       }
       positions.needsUpdate = true

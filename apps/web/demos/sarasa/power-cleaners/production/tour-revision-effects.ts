@@ -18,7 +18,8 @@ export function releasePink(scene: T.Scene) {
   const pink = part(scene, 'clean-pink-civil')
   const normalEyes: T.Object3D[] = []
   pink?.traverse((node) => {
-    if (/^(eye-pupil|eye-sclera|clash-iris|clash-pupil|face-eye)/.test(node.name)) normalEyes.push(node)
+    if (/^(eye-pupil|eye-sclera|clash-iris|clash-pupil|face-eye)/.test(node.name))
+      normalEyes.push(node)
   })
   const halo = part(scene, 'halo-maquillage')!
   const rest = spirals.map((spiral) => spiral.position.clone())
@@ -60,7 +61,8 @@ export function courtOrder(scene: T.Scene) {
     }
     center.position.x = 0.07 + order * 0.19
     crowd.forEach((actor, i) => {
-      if (actor !== center) actor.rotation.z += 0.12 * Math.sin(ease(time, 0.36 + i * 0.02, 0.68 + i * 0.03) * Math.PI)
+      if (actor !== center)
+        actor.rotation.z += 0.12 * Math.sin(ease(time, 0.36 + i * 0.02, 0.68 + i * 0.03) * Math.PI)
     })
   }
 }
@@ -100,7 +102,7 @@ export function blueJet(scene: T.Scene) {
       const travel = (time * 2.94 + i * 0.618) % 1
       drop.visible = blast > 0.04 && travel < blast && through < 0.98
       drop.position.copy(origin).lerp(target, travel)
-      const spread = travel ** 2 * 0.10
+      const spread = travel ** 2 * 0.1
       drop.position.y += Math.sin(i * 2.1) * spread + 0.12 * Math.sin(travel * Math.PI)
       drop.position.z += Math.cos(i * 2.1) * spread
       drop.scale.setScalar(1 - 0.55 * travel)
@@ -158,7 +160,7 @@ export function rotorCoupling(scene: T.Scene) {
     return { side, shoe }
   })
   const contacts = colors.map((color, i) => {
-    const angle = i * Math.PI * 2 / colors.length
+    const angle = (i * Math.PI * 2) / colors.length
     const light = new T.Mesh(new T.SphereGeometry(0.077, 9, 8), new T.MeshBasicMaterial({ color }))
     light.position.set(Math.sin(angle) * 0.85, Math.cos(angle) * 0.85, 0.12)
     hub.add(light)
@@ -196,7 +198,12 @@ export function cityPower(scene: T.Scene) {
     bands[i].windows.push(copy)
   })
   const sequence = bands.map(({ light, windows }) => {
-    const material = new T.MeshBasicMaterial({ color: 0xffc478, transparent: true, opacity: 0, depthWrite: false })
+    const material = new T.MeshBasicMaterial({
+      color: 0xffc478,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+    })
     if (windows.length) {
       const facade = mergeGeometries(windows)
       for (const window of windows) window.dispose()
@@ -238,7 +245,7 @@ export function greenGrip(scene: T.Scene) {
   const knob = part(lever, 'poignee-levier')!
   const arm = reachJoint(hero, 'arm', 'right')
   const grip = new T.Vector3()
-  const pole = new T.Vector3(-0.07, 0.90, 0.47)
+  const pole = new T.Vector3(-0.07, 0.9, 0.47)
   return (_: number, time: number) => {
     const pull = ease(time, 0.15, 0.58)
     knob.localToWorld(grip.set(-0.004, 0.023, -0.035))
@@ -265,6 +272,6 @@ export function bridgeMark(scene: T.Scene) {
   return (_: number, time: number) => {
     const slip = ease(time, 0.12, 0.65)
     beam.position.set(0.42 + 0.25 * slip, 2.92 - 0.54 * slip, 0.62)
-    beam.rotation.z = -0.14 - 0.30 * slip
+    beam.rotation.z = -0.14 - 0.3 * slip
   }
 }

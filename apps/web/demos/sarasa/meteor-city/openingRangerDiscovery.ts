@@ -131,7 +131,7 @@ function playPaku(stage: Discovery, t: number, jaw: number) {
   const chest = model.root.localToWorld(new THREE.Vector3(0.075, 1.0, 0.16))
   playHand(cast, { side: 1, target: chest, weight: heldAtChest, fingers: 'relaxed' })
   for (const side of [0, 1]) {
-    const lifted = model.root.localToWorld(new THREE.Vector3(side ? 0.20 : -0.22, 1.10, 0.24))
+    const lifted = model.root.localToWorld(new THREE.Vector3(side ? 0.2 : -0.22, 1.1, 0.24))
     playHand(cast, { side, target: lifted, weight: 0.78 * gasp, fingers: 'guard' })
   }
   draw(paku, t, {
@@ -140,7 +140,7 @@ function playPaku(stage: Discovery, t: number, jaw: number) {
       (0.83 + 0.43 * gasp + 0.41 * recognition + 0.24 * singledOut + 0.15 * wantsIt - 0.11 * joy) *
       softenBlink(t, [1.81, 3.71, 6.11, 8.57, 11.83, 13.43, 15.71, 18.97]),
     eyeAsymmetry: 0.15 * lost - 0.1 * joy,
-    brow: 0.50 * gasp + 0.64 * recognition + 0.29 * thrill - 0.45 * lost + 0.53 * singledOut,
+    brow: 0.5 * gasp + 0.64 * recognition + 0.29 * thrill - 0.45 * lost + 0.53 * singledOut,
     browAsymmetry: 0.31 * lost + 0.15 * wantsIt,
     gazeY: 0.22 * recognition - 0.33 * lost - 0.28 * singledOut + 0.21 * joy,
     gaze: 0.32 * backToScreen + 0.16 * toKuroro - 0.48 * gasp,
@@ -185,7 +185,7 @@ function playKuroro(stage: Discovery, t: number, jaw: number) {
   const herAnswer = pulse(t, [14.0, 14.66, 15.25, 16.11])
   const offer = pulse(t, [15.52, 16.29, 17.73, 19.36])
   const writing = pulse(t, [13.54, 14.04, 14.64, 15.14])
-  const lips = pulse(t, [14.94, 15.40, 16.19, 16.82])
+  const lips = pulse(t, [14.94, 15.4, 16.19, 16.82])
   const trust = smoothstep(t, 16.69, 19.12)
   const turn = smoothstep(t, 8.61, 11.11)
   const glance = pulse(t, [3.4, 4.13, 6.51, 7.55])
@@ -214,9 +214,9 @@ function playKuroro(stage: Discovery, t: number, jaw: number) {
   })
   const offerHand = model.root.localToWorld(new THREE.Vector3(-0.24, 0.99, 0.32))
   playHand(cast, { side: 0, target: offerHand, weight: 0.74 * offer, fingers: 'relaxed' })
-  const writingHand = model.root.localToWorld(new THREE.Vector3(
-    0.23 + 0.055 * Math.sin((t - 13.54) * 13.4), 1.01, 0.32,
-  ))
+  const writingHand = model.root.localToWorld(
+    new THREE.Vector3(0.23 + 0.055 * Math.sin((t - 13.54) * 13.4), 1.01, 0.32),
+  )
   playHand(cast, { side: 1, target: writingHand, weight: 0.82 * writing, fingers: 'fist' })
   const mouth = cast.rig.head.localToWorld(new THREE.Vector3(-0.07, -0.14, 0.21))
   playHand(cast, { side: 0, target: mouth, weight: 0.81 * lips, fingers: 'point' })
@@ -229,8 +229,14 @@ function playKuroro(stage: Discovery, t: number, jaw: number) {
     browAsymmetry: 0.21 * hesitation - 0.13 * offer,
     gazeY: -0.51 * hesitation + 0.34 * idea,
     gaze: 0.26 * herDelight - 0.28 * hesitation + 0.18 * idea - 0.43 * satisfied,
-    smile: 0.14 + 0.72 * satisfied + 0.28 * herDelight - 0.2 * hesitation + 0.39 * herAnswer + 0.38 * trust,
-    mouthWidth: 0.30 * satisfied,
+    smile:
+      0.14 +
+      0.72 * satisfied +
+      0.28 * herDelight -
+      0.2 * hesitation +
+      0.39 * herAnswer +
+      0.38 * trust,
+    mouthWidth: 0.3 * satisfied,
     cheekRaise: 0.37 * satisfied + 0.27 * trust + 0.18 * herDelight,
     mouthPress: 0.48 * hesitation * (1 - Math.min(1, jaw * 4)),
     mouthSkew: 0.18 * trust,
@@ -261,14 +267,14 @@ export function discoveryCamera(camera: THREE.PerspectiveCamera, stage: Discover
   if (s < roomCut) return playbackCamera(camera, stage.playback, 159.96 + s * 0.32)
   if (s < 2.18) {
     const pull = smoothstep(s, roomCut, 2.18)
-    camera.position.set(1.74 - 0.40 * pull, 1.192 + 0.168 * pull, -0.49 - 2.22 * pull)
-    camera.lookAt(lerp(2.186, 1.50, pull), lerp(1.163, 1.23, pull), lerp(-0.486, -0.66, pull))
+    camera.position.set(1.74 - 0.4 * pull, 1.192 + 0.168 * pull, -0.49 - 2.22 * pull)
+    camera.lookAt(lerp(2.186, 1.5, pull), lerp(1.163, 1.23, pull), lerp(-0.486, -0.66, pull))
     return lerp(23, 26, pull)
   }
   if (s < 6.92) {
     const orbit = smoothstep(s, 2.18, 6.92)
     camera.position.set(2.25 + 0.085 * orbit, 1.29 + 0.085 * orbit, -1.65 + 0.11 * orbit)
-    camera.lookAt(1.24 + 0.16 * orbit, 1.20 + 0.025 * orbit, -0.46 - 0.055 * orbit)
+    camera.lookAt(1.24 + 0.16 * orbit, 1.2 + 0.025 * orbit, -0.46 - 0.055 * orbit)
     return lerp(34, 36, orbit)
   }
   if (s < 8.18) {
@@ -296,8 +302,8 @@ export function discoveryCamera(camera: THREE.PerspectiveCamera, stage: Discover
   }
   if (s < 16.83) {
     const closer = smoothstep(s, 13.58, 16.83)
-    camera.position.set(0.39 + 0.13 * closer, 1.29 + 0.08 * closer, -0.30 - 0.04 * closer)
-    camera.lookAt(1.52, 1.19 + 0.035 * closer, 0.30)
+    camera.position.set(0.39 + 0.13 * closer, 1.29 + 0.08 * closer, -0.3 - 0.04 * closer)
+    camera.lookAt(1.52, 1.19 + 0.035 * closer, 0.3)
     return lerp(35, 40, closer)
   }
   const offer = smoothstep(s, 15.78, 18.42)

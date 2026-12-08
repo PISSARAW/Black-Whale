@@ -119,7 +119,14 @@ function panel(row: Row, index: number, beat: Beat) {
   pen.strokeStyle = '#fff1e5'
   pen.lineWidth = 2
   pen.stroke()
-  chibi(pen, { actor: row.actor, at: [216, y + 75], time, scale: 1.36, gesture, worried: checked || still })
+  chibi(pen, {
+    actor: row.actor,
+    at: [216, y + 75],
+    time,
+    scale: 1.36,
+    gesture,
+    worried: checked || still,
+  })
   text(pen, { at: [316, y + 51], text: row.title, font: 'bold 35px Arial', width: 655 })
   wrapped(pen, row.note, y + 99)
   diagram(pen, { track: row.track, at: [1137, y + 79], time: lifted, still })

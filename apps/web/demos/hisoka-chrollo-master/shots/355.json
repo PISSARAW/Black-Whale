@@ -1,437 +1,2433 @@
 [
   {
     "id": "355.01",
-    "camera": {"from": [2.64, 1.86, 0.48], "to": [3.07, 1.78, 0.17], "look": [0.04, 1.58, -8.74], "endLook": [-0.35, 2.4, -12.9], "fov": 42},
+    "camera": {
+      "from": [2.64, 1.86, 0.48],
+      "to": [3.07, 1.78, 0.17],
+      "look": [0.04, 1.58, -8.74],
+      "endLook": [-0.35, 2.4, -12.9],
+      "fov": 42
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.69, 0, -1.42], "action": "idle", "face": [0.12, 2.62, -13.12], "aura": "ten"},
-      {"role": "civil", "at": [0.23, -0.7, -6.47], "action": "step", "via": [-0.65, -0.7, -7.64], "end": [-3.75, -0.7, -6.6], "face": [-6.9, 0.95, -6.45], "power": 1.5},
-      {"role": "puppet", "at": [-4.2, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-3.0, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-1.8, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-0.6, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [0.6, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [1.8, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [3.0, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [4.2, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-3.6, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-2.4, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-1.2, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [0.0, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [1.2, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [2.4, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [3.6, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-3.0, 3.55, -14.91], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-1.8, 3.55, -14.91], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-0.6, 3.55, -14.91], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [0.6, 3.55, -14.91], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [1.8, 3.55, -14.91], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [3.0, 3.55, -14.91], "action": "idle", "face": [1.6, 1.4, -1.4]}
+      {
+        "role": "hisoka",
+        "at": [1.69, 0, -1.42],
+        "action": "idle",
+        "face": [0.12, 2.62, -13.12],
+        "aura": "ten"
+      },
+      {
+        "role": "civil",
+        "at": [0.23, -0.7, -6.47],
+        "action": "step",
+        "via": [-0.65, -0.7, -7.64],
+        "end": [-3.75, -0.7, -6.6],
+        "face": [-6.9, 0.95, -6.45],
+        "power": 1.5
+      },
+      { "role": "puppet", "at": [-4.2, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-3.0, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-1.8, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-0.6, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [0.6, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [1.8, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [3.0, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [4.2, 0.15, -9.04], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-3.6, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-2.4, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-1.2, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [0.0, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [1.2, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [2.4, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [3.6, 1.85, -11.93], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-3.0, 3.55, -14.91], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-1.8, 3.55, -14.91], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-0.6, 3.55, -14.91], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [0.6, 3.55, -14.91], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [1.8, 3.55, -14.91], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [3.0, 3.55, -14.91], "action": "idle", "face": [1.6, 1.4, -1.4] }
     ],
     "sound": "hush"
   },
   {
     "id": "355.02",
-    "camera": {"from": [-8.45, 11.72, -17.05], "to": [-9.22, 8.26, -15.02], "look": [-8.51, 11.53, -17.85], "endLook": [-8.4, 3.38, -12.8], "fov": 52},
+    "camera": {
+      "from": [-8.45, 11.72, -17.05],
+      "to": [-9.22, 8.26, -15.02],
+      "look": [-8.51, 11.53, -17.85],
+      "endLook": [-8.4, 3.38, -12.8],
+      "fov": 52
+    },
     "actors": [
-      {"role": "puppet", "at": [-12.41, 1.85, -12.01], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-10.94, 1.85, -12.01], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-9.47, 1.85, -12.01], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-8.0, 1.85, -12.01], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-6.53, 1.85, -12.01], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-5.0600000000000005, 1.85, -12.01], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-3.59, 1.85, -12.01], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-12.35, 2.7, -13.62], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-10.9, 2.7, -13.62], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-9.45, 2.7, -13.62], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-8.0, 2.7, -13.62], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-6.55, 2.7, -13.62], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-5.1, 2.7, -13.62], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-3.6500000000000004, 2.7, -13.62], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-10.8, 1, -10.57], "action": "idle", "face": [1.65, 1.4, -1.4], "endAction": "reach", "switchAt": 0.83, "power": 0.32},
-      {"role": "puppet", "at": [-9.6, 1, -10.57], "action": "idle", "face": [1.65, 1.4, -1.4], "endAction": "reach", "switchAt": 0.83, "power": 0.32},
-      {"role": "puppet", "at": [-8.3, 1, -10.57], "action": "idle", "face": [1.65, 1.4, -1.4], "endAction": "reach", "switchAt": 0.83, "power": 0.32},
-      {"role": "puppet", "at": [-7, 1, -10.57], "action": "idle", "face": [1.65, 1.4, -1.4], "endAction": "reach", "switchAt": 0.83, "power": 0.32}
+      {
+        "role": "puppet",
+        "at": [-12.41, 1.85, -12.01],
+        "action": "idle",
+        "face": [1.6, 1.4, -1.4]
+      },
+      {
+        "role": "puppet",
+        "at": [-10.94, 1.85, -12.01],
+        "action": "idle",
+        "face": [1.6, 1.4, -1.4]
+      },
+      { "role": "puppet", "at": [-9.47, 1.85, -12.01], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-8.0, 1.85, -12.01], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-6.53, 1.85, -12.01], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      {
+        "role": "puppet",
+        "at": [-5.0600000000000005, 1.85, -12.01],
+        "action": "idle",
+        "face": [1.6, 1.4, -1.4]
+      },
+      { "role": "puppet", "at": [-3.59, 1.85, -12.01], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-12.35, 2.7, -13.62], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-10.9, 2.7, -13.62], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-9.45, 2.7, -13.62], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-8.0, 2.7, -13.62], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-6.55, 2.7, -13.62], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-5.1, 2.7, -13.62], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      {
+        "role": "puppet",
+        "at": [-3.6500000000000004, 2.7, -13.62],
+        "action": "idle",
+        "face": [1.6, 1.4, -1.4]
+      },
+      {
+        "role": "puppet",
+        "at": [-10.8, 1, -10.57],
+        "action": "idle",
+        "face": [1.65, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.83,
+        "power": 0.32
+      },
+      {
+        "role": "puppet",
+        "at": [-9.6, 1, -10.57],
+        "action": "idle",
+        "face": [1.65, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.83,
+        "power": 0.32
+      },
+      {
+        "role": "puppet",
+        "at": [-8.3, 1, -10.57],
+        "action": "idle",
+        "face": [1.65, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.83,
+        "power": 0.32
+      },
+      {
+        "role": "puppet",
+        "at": [-7, 1, -10.57],
+        "action": "idle",
+        "face": [1.65, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.83,
+        "power": 0.32
+      }
     ],
     "props": [
-      {"kind": "speaker", "at": [-8.51, 11.53, -17.85]},
-      {"kind": "speaker", "at": [-3.48, 11.53, -17.85]}
+      { "kind": "speaker", "at": [-8.51, 11.53, -17.85] },
+      { "kind": "speaker", "at": [-3.48, 11.53, -17.85] }
     ],
     "sound": "click"
   },
   {
     "id": "355.03",
-    "camera": {"from": [-1.53, 0.77, -7.45], "to": [-0.92, 0.53, -7.65], "look": [-0.83, 0.95, -8.97], "endLook": [-1.06, 0.52, -8.68], "fov": 56},
+    "camera": {
+      "from": [-1.53, 0.77, -7.45],
+      "to": [-0.92, 0.53, -7.65],
+      "look": [-0.83, 0.95, -8.97],
+      "endLook": [-1.06, 0.52, -8.68],
+      "fov": 56
+    },
     "actors": [
-      {"role": "puppet", "at": [-1.12, 0.15, -9.44], "action": "step", "via": [-1.05, 0.44, -8.15], "end": [-0.83, -0.7, -6.37], "face": [1.6, 1.4, -1.38], "beats": [{"at": 0.22, "action": "jump", "power": 1}, {"at": 0.71, "action": "step", "power": 1.24}]},
-      {"role": "puppet", "at": [-2.18, 0.15, -9.18], "action": "step", "via": [-2.18, 0.52, -8.19], "end": [-2.04, -0.7, -6.63], "face": [1.6, 1.4, -1.38], "beats": [{"at": 0.43, "action": "jump", "power": 1}, {"at": 0.82, "action": "step", "power": 1}], "start": 0.19},
-      {"role": "puppet", "at": [0.47, 1, -10.5], "action": "step", "via": [0.05, 0.15, -8.98], "end": [0.03, -0.7, -7.08], "face": [1.6, 1.4, -1.38], "start": 0.16},
-      {"role": "civil", "at": [0.63, 0.15, -9.23], "action": "step", "via": [0.13, -0.15, -8.12], "end": [0.79, -0.7, -6.83], "face": [4.93, 0.51, -6.4], "power": 0.92},
-      {"role": "civil", "at": [1.69, 0.15, -9.18], "action": "step", "via": [0.12, 0.15, -8.83], "end": [0.18, -0.7, -7.1], "face": [4.08, 0.52, -5.8], "start": 0.18},
-      {"role": "puppet", "at": [-3.6, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-2.4, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [-1.2, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [0.0, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [1.2, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [2.4, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4]},
-      {"role": "puppet", "at": [3.6, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4]}
+      {
+        "role": "puppet",
+        "at": [-1.12, 0.15, -9.44],
+        "action": "step",
+        "via": [-1.05, 0.44, -8.15],
+        "end": [-0.83, -0.7, -6.37],
+        "face": [1.6, 1.4, -1.38],
+        "beats": [
+          { "at": 0.22, "action": "jump", "power": 1 },
+          { "at": 0.71, "action": "step", "power": 1.24 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [-2.18, 0.15, -9.18],
+        "action": "step",
+        "via": [-2.18, 0.52, -8.19],
+        "end": [-2.04, -0.7, -6.63],
+        "face": [1.6, 1.4, -1.38],
+        "beats": [
+          { "at": 0.43, "action": "jump", "power": 1 },
+          { "at": 0.82, "action": "step", "power": 1 }
+        ],
+        "start": 0.19
+      },
+      {
+        "role": "puppet",
+        "at": [0.47, 1, -10.5],
+        "action": "step",
+        "via": [0.05, 0.15, -8.98],
+        "end": [0.03, -0.7, -7.08],
+        "face": [1.6, 1.4, -1.38],
+        "start": 0.16
+      },
+      {
+        "role": "civil",
+        "at": [0.63, 0.15, -9.23],
+        "action": "step",
+        "via": [0.13, -0.15, -8.12],
+        "end": [0.79, -0.7, -6.83],
+        "face": [4.93, 0.51, -6.4],
+        "power": 0.92
+      },
+      {
+        "role": "civil",
+        "at": [1.69, 0.15, -9.18],
+        "action": "step",
+        "via": [0.12, 0.15, -8.83],
+        "end": [0.18, -0.7, -7.1],
+        "face": [4.08, 0.52, -5.8],
+        "start": 0.18
+      },
+      { "role": "puppet", "at": [-3.6, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-2.4, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [-1.2, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [0.0, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [1.2, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [2.4, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4] },
+      { "role": "puppet", "at": [3.6, 1.85, -11.82], "action": "idle", "face": [1.6, 1.4, -1.4] }
     ],
     "sound": "crowd"
   },
   {
     "id": "355.04",
-    "camera": {"from": [3.78, 1.69, -0.78], "to": [2.48, 1.74, -3.94], "look": [1.36, 1.16, -1.51], "endLook": [1.57, 1.22, -1.51], "fov": 46},
+    "camera": {
+      "from": [3.78, 1.69, -0.78],
+      "to": [2.48, 1.74, -3.94],
+      "look": [1.36, 1.16, -1.51],
+      "endLook": [1.57, 1.22, -1.51],
+      "fov": 46
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.58, 0, -1.51], "action": "guard", "via": [1.52, 0, -1.38], "end": [1.62, 0, -1.42], "face": [-0.22, 1.45, -2.12], "endFace": [0.38, 1.37, -1.94], "aura": "ren", "endAura": "ken", "switchAt": 0.33, "beats": [{"at": 0.31, "action": "guard", "power": 1.12}, {"at": 0.61, "action": "punch", "power": 0.58}, {"at": 0.87, "action": "guard", "power": 0.63}]},
-      {"role": "puppet", "at": [-0.12, 0, -2.05], "action": "reach", "via": [0.9, 0, -1.76], "end": [0.48, 0, -2.09], "face": [1.62, 1.5, -1.42], "beats": [{"at": 0.49, "action": "stagger", "power": 0.85}]},
-      {"role": "puppet", "at": [1.29, 0, -2.97], "action": "step", "via": [1.31, 0, -2.03], "end": [0.72, 0, -2.42], "face": [1.62, 1.5, -1.42], "start": 0.23, "beats": [{"at": 0.46, "action": "reach", "power": 1}, {"at": 0.71, "action": "stagger", "power": 0.9}]},
-      {"role": "puppet", "at": [-3, -0.7, -5.8], "action": "step", "end": [-2.0500000000000003, 0, -3.25], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-1.5, -0.7, -5.8], "action": "step", "end": [-0.8500000000000002, 0, -3.25], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.12, "power": 1.05},
-      {"role": "puppet", "at": [0.1, -0.7, -5.8], "action": "step", "end": [0.43, 0, -3.25], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.24, "power": 1.05}
+      {
+        "role": "hisoka",
+        "at": [1.58, 0, -1.51],
+        "action": "guard",
+        "via": [1.52, 0, -1.38],
+        "end": [1.62, 0, -1.42],
+        "face": [-0.22, 1.45, -2.12],
+        "endFace": [0.38, 1.37, -1.94],
+        "aura": "ren",
+        "endAura": "ken",
+        "switchAt": 0.33,
+        "beats": [
+          { "at": 0.31, "action": "guard", "power": 1.12 },
+          { "at": 0.61, "action": "punch", "power": 0.58 },
+          { "at": 0.87, "action": "guard", "power": 0.63 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [-0.12, 0, -2.05],
+        "action": "reach",
+        "via": [0.9, 0, -1.76],
+        "end": [0.48, 0, -2.09],
+        "face": [1.62, 1.5, -1.42],
+        "beats": [{ "at": 0.49, "action": "stagger", "power": 0.85 }]
+      },
+      {
+        "role": "puppet",
+        "at": [1.29, 0, -2.97],
+        "action": "step",
+        "via": [1.31, 0, -2.03],
+        "end": [0.72, 0, -2.42],
+        "face": [1.62, 1.5, -1.42],
+        "start": 0.23,
+        "beats": [
+          { "at": 0.46, "action": "reach", "power": 1 },
+          { "at": 0.71, "action": "stagger", "power": 0.9 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [-3, -0.7, -5.8],
+        "action": "step",
+        "end": [-2.0500000000000003, 0, -3.25],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-1.5, -0.7, -5.8],
+        "action": "step",
+        "end": [-0.8500000000000002, 0, -3.25],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.12,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [0.1, -0.7, -5.8],
+        "action": "step",
+        "end": [0.43, 0, -3.25],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.24,
+        "power": 1.05
+      }
     ],
-    "props": [
-      {"kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left"}
-    ],
+    "props": [{ "kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left" }],
     "sound": "hit"
   },
   {
     "id": "355.05",
-    "camera": {"from": [-0.78, 0.26, 1.56], "to": [0.05, 0.32, 0.04], "look": [-0.46, 1.19, -1.54], "endLook": [0.28, 1.25, -1.94], "fov": 57},
+    "camera": {
+      "from": [-0.78, 0.26, 1.56],
+      "to": [0.05, 0.32, 0.04],
+      "look": [-0.46, 1.19, -1.54],
+      "endLook": [0.28, 1.25, -1.94],
+      "fov": 57
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.72, 0, -1.37], "action": "swing", "end": [1.47, 0, -1.52], "face": [-0.1, 1.52, -1.06], "endFace": [-1.1, 1.37, -2.74], "aura": "ken", "power": 1.13},
-      {"role": "puppet", "at": [-4.9, 0, -3.53], "action": "step", "end": [-3.5700000000000003, 0, -2.41], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-3.2, 0, -3.53], "action": "step", "end": [-2.2100000000000004, 0, -2.41], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.05, "power": 1.05},
-      {"role": "puppet", "at": [-1.9, 0, -3.53], "action": "step", "end": [-1.17, 0, -2.41], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.1, "power": 1.05},
-      {"role": "puppet", "at": [-0.6, 0, -3.53], "action": "step", "end": [-0.13, 0, -2.41], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05}
+      {
+        "role": "hisoka",
+        "at": [1.72, 0, -1.37],
+        "action": "swing",
+        "end": [1.47, 0, -1.52],
+        "face": [-0.1, 1.52, -1.06],
+        "endFace": [-1.1, 1.37, -2.74],
+        "aura": "ken",
+        "power": 1.13
+      },
+      {
+        "role": "puppet",
+        "at": [-4.9, 0, -3.53],
+        "action": "step",
+        "end": [-3.5700000000000003, 0, -2.41],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-3.2, 0, -3.53],
+        "action": "step",
+        "end": [-2.2100000000000004, 0, -2.41],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.05,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-1.9, 0, -3.53],
+        "action": "step",
+        "end": [-1.17, 0, -2.41],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.1,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-0.6, 0, -3.53],
+        "action": "step",
+        "end": [-0.13, 0, -2.41],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      }
     ],
     "props": [
-      {"kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left"},
-      {"kind": "gum", "at": [0.54, 0.62, -0.32], "end": [0.12, 0.62, -1.32], "actor": 0, "hand": "left"}, {"kind": "body", "at": [0.54, 0.62, -0.32], "end": [0.12, 0.62, -1.32]},
-      {"kind": "gum", "at": [-0.23, 0.79, 0.03], "end": [-0.68, 0.79, -1.59], "actor": 0, "hand": "left", "from": 0.04}, {"kind": "body", "at": [-0.23, 0.79, 0.03], "end": [-0.68, 0.79, -1.59], "from": 0.04},
-      {"kind": "gum", "at": [-0.23, 0.79, 0.03], "tip": [-0.23, 0.79, 0.03], "actor": 0, "hand": "left", "until": 0.04}, {"kind": "body", "at": [-0.23, 0.79, 0.03], "until": 0.04},
-      {"kind": "gum", "at": [-1.08, 0.96, 0.2], "end": [-1.42, 0.96, -2.05], "actor": 0, "hand": "left", "from": 0.09}, {"kind": "body", "at": [-1.08, 0.96, 0.2], "end": [-1.42, 0.96, -2.05], "from": 0.09},
-      {"kind": "gum", "at": [-1.08, 0.96, 0.2], "tip": [-1.08, 0.96, 0.2], "actor": 0, "hand": "left", "until": 0.09}, {"kind": "body", "at": [-1.08, 0.96, 0.2], "until": 0.09},
-      {"kind": "gum", "at": [-2.0, 1.13, 0.18], "end": [-2.07, 1.13, -2.69], "actor": 0, "hand": "left", "from": 0.13}, {"kind": "body", "at": [-2.0, 1.13, 0.18], "end": [-2.07, 1.13, -2.69], "from": 0.13},
-      {"kind": "gum", "at": [-2.0, 1.13, 0.18], "tip": [-2.0, 1.13, 0.18], "actor": 0, "hand": "left", "until": 0.13}, {"kind": "body", "at": [-2.0, 1.13, 0.18], "until": 0.13},
-      {"kind": "gum", "at": [-2.94, 1.3, -0.05], "end": [-2.61, 1.3, -3.49], "actor": 0, "hand": "left", "from": 0.17}, {"kind": "body", "at": [-2.94, 1.3, -0.05], "end": [-2.61, 1.3, -3.49], "from": 0.17},
-      {"kind": "gum", "at": [-2.94, 1.3, -0.05], "tip": [-2.94, 1.3, -0.05], "actor": 0, "hand": "left", "until": 0.17}, {"kind": "body", "at": [-2.94, 1.3, -0.05], "until": 0.17}
+      { "kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left" },
+      {
+        "kind": "gum",
+        "at": [0.54, 0.62, -0.32],
+        "end": [0.12, 0.62, -1.32],
+        "actor": 0,
+        "hand": "left"
+      },
+      { "kind": "body", "at": [0.54, 0.62, -0.32], "end": [0.12, 0.62, -1.32] },
+      {
+        "kind": "gum",
+        "at": [-0.23, 0.79, 0.03],
+        "end": [-0.68, 0.79, -1.59],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.04
+      },
+      { "kind": "body", "at": [-0.23, 0.79, 0.03], "end": [-0.68, 0.79, -1.59], "from": 0.04 },
+      {
+        "kind": "gum",
+        "at": [-0.23, 0.79, 0.03],
+        "tip": [-0.23, 0.79, 0.03],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.04
+      },
+      { "kind": "body", "at": [-0.23, 0.79, 0.03], "until": 0.04 },
+      {
+        "kind": "gum",
+        "at": [-1.08, 0.96, 0.2],
+        "end": [-1.42, 0.96, -2.05],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.09
+      },
+      { "kind": "body", "at": [-1.08, 0.96, 0.2], "end": [-1.42, 0.96, -2.05], "from": 0.09 },
+      {
+        "kind": "gum",
+        "at": [-1.08, 0.96, 0.2],
+        "tip": [-1.08, 0.96, 0.2],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.09
+      },
+      { "kind": "body", "at": [-1.08, 0.96, 0.2], "until": 0.09 },
+      {
+        "kind": "gum",
+        "at": [-2.0, 1.13, 0.18],
+        "end": [-2.07, 1.13, -2.69],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.13
+      },
+      { "kind": "body", "at": [-2.0, 1.13, 0.18], "end": [-2.07, 1.13, -2.69], "from": 0.13 },
+      {
+        "kind": "gum",
+        "at": [-2.0, 1.13, 0.18],
+        "tip": [-2.0, 1.13, 0.18],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.13
+      },
+      { "kind": "body", "at": [-2.0, 1.13, 0.18], "until": 0.13 },
+      {
+        "kind": "gum",
+        "at": [-2.94, 1.3, -0.05],
+        "end": [-2.61, 1.3, -3.49],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.17
+      },
+      { "kind": "body", "at": [-2.94, 1.3, -0.05], "end": [-2.61, 1.3, -3.49], "from": 0.17 },
+      {
+        "kind": "gum",
+        "at": [-2.94, 1.3, -0.05],
+        "tip": [-2.94, 1.3, -0.05],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.17
+      },
+      { "kind": "body", "at": [-2.94, 1.3, -0.05], "until": 0.17 }
     ],
     "sound": "gum"
   },
   {
     "id": "355.06",
-    "camera": {"from": [0.62, 0.17, 1.4], "to": [3.8, 0.27, 0.24], "look": [1.59, 0.45, -1.8], "endLook": [0.62, 0.8, -2.62], "fov": 54},
+    "camera": {
+      "from": [0.62, 0.17, 1.4],
+      "to": [3.8, 0.27, 0.24],
+      "look": [1.59, 0.45, -1.8],
+      "endLook": [0.62, 0.8, -2.62],
+      "fov": 54
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.48, 0, -1.59], "action": "guard", "via": [1.19, 0, -1.79], "end": [1.57, 0, -1.8], "face": [-0.42, 1.37, -1.74], "endFace": [-0.86, 1.51, -2.47], "aura": "ryu", "switchAt": 0.73, "beats": [{"at": 0.34, "action": "crouch", "power": 0.72}, {"at": 0.63, "action": "swing", "power": 1.18}]},
-      {"role": "puppet", "at": [-0.14, 0, -2.17], "action": "reach", "via": [0.68, 0, -1.81], "end": [-1.11, 0, -1.57], "face": [1.53, 1.31, -1.7], "beats": [{"at": 0.46, "action": "fall", "power": 0.7}]},
-      {"role": "puppet", "at": [-0.65, 0, -3.08], "action": "step", "end": [0.45, 0, -2.46], "face": [1.57, 1.15, -1.8], "start": 0.31},
-      {"role": "puppet", "at": [-4.3, -0.7, -5.8], "action": "step", "end": [-3.09, 0, -3.32], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-2.95, -0.7, -5.8], "action": "step", "end": [-2.0100000000000002, 0, -3.32], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.12, "power": 1.05},
-      {"role": "puppet", "at": [-1.75, -0.7, -5.8], "action": "step", "end": [-1.0500000000000003, 0, -3.32], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.24, "power": 1.05},
-      {"role": "puppet", "at": [0.01, -0.7, -5.8], "action": "step", "end": [0.358, 0, -3.32], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [1.26, -0.7, -5.8], "action": "step", "end": [1.358, 0, -3.32], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.12, "power": 1.05}
+      {
+        "role": "hisoka",
+        "at": [1.48, 0, -1.59],
+        "action": "guard",
+        "via": [1.19, 0, -1.79],
+        "end": [1.57, 0, -1.8],
+        "face": [-0.42, 1.37, -1.74],
+        "endFace": [-0.86, 1.51, -2.47],
+        "aura": "ryu",
+        "switchAt": 0.73,
+        "beats": [
+          { "at": 0.34, "action": "crouch", "power": 0.72 },
+          { "at": 0.63, "action": "swing", "power": 1.18 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [-0.14, 0, -2.17],
+        "action": "reach",
+        "via": [0.68, 0, -1.81],
+        "end": [-1.11, 0, -1.57],
+        "face": [1.53, 1.31, -1.7],
+        "beats": [{ "at": 0.46, "action": "fall", "power": 0.7 }]
+      },
+      {
+        "role": "puppet",
+        "at": [-0.65, 0, -3.08],
+        "action": "step",
+        "end": [0.45, 0, -2.46],
+        "face": [1.57, 1.15, -1.8],
+        "start": 0.31
+      },
+      {
+        "role": "puppet",
+        "at": [-4.3, -0.7, -5.8],
+        "action": "step",
+        "end": [-3.09, 0, -3.32],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-2.95, -0.7, -5.8],
+        "action": "step",
+        "end": [-2.0100000000000002, 0, -3.32],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.12,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-1.75, -0.7, -5.8],
+        "action": "step",
+        "end": [-1.0500000000000003, 0, -3.32],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.24,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [0.01, -0.7, -5.8],
+        "action": "step",
+        "end": [0.358, 0, -3.32],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [1.26, -0.7, -5.8],
+        "action": "step",
+        "end": [1.358, 0, -3.32],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.12,
+        "power": 1.05
+      }
     ],
     "props": [
-      {"kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left"},
-      {"kind": "gum", "at": [0.29, 0.62, -2.04], "end": [0.13, 0.62, -1.22], "actor": 0, "hand": "left"}, {"kind": "body", "at": [0.29, 0.62, -2.04], "end": [0.13, 0.62, -1.22]},
-      {"kind": "gum", "at": [-0.28, 0.79, -2.66], "end": [-0.69, 0.79, -1.43], "actor": 0, "hand": "left", "from": 0.03}, {"kind": "body", "at": [-0.28, 0.79, -2.66], "end": [-0.69, 0.79, -1.43], "from": 0.03},
-      {"kind": "gum", "at": [-0.28, 0.79, -2.66], "tip": [-0.28, 0.79, -2.66], "actor": 0, "hand": "left", "until": 0.03}, {"kind": "body", "at": [-0.28, 0.79, -2.66], "until": 0.03},
-      {"kind": "gum", "at": [-0.7, 0.96, -3.42], "end": [-1.46, 0.96, -1.83], "actor": 0, "hand": "left", "from": 0.06}, {"kind": "body", "at": [-0.7, 0.96, -3.42], "end": [-1.46, 0.96, -1.83], "from": 0.06},
-      {"kind": "gum", "at": [-0.7, 0.96, -3.42], "tip": [-0.7, 0.96, -3.42], "actor": 0, "hand": "left", "until": 0.06}, {"kind": "body", "at": [-0.7, 0.96, -3.42], "until": 0.06},
-      {"kind": "gum", "at": [-0.97, 1.13, -4.3], "end": [-2.16, 1.13, -2.43], "actor": 0, "hand": "left", "from": 0.08}, {"kind": "body", "at": [-0.97, 1.13, -4.3], "end": [-2.16, 1.13, -2.43], "from": 0.08},
-      {"kind": "gum", "at": [-0.97, 1.13, -4.3], "tip": [-0.97, 1.13, -4.3], "actor": 0, "hand": "left", "until": 0.08}, {"kind": "body", "at": [-0.97, 1.13, -4.3], "until": 0.08},
-      {"kind": "gum", "at": [-1.04, 1.3, -5.26], "end": [-2.74, 1.3, -3.19], "actor": 0, "hand": "left", "from": 0.11}, {"kind": "body", "at": [-1.04, 1.3, -5.26], "end": [-2.74, 1.3, -3.19], "from": 0.11},
-      {"kind": "gum", "at": [-1.04, 1.3, -5.26], "tip": [-1.04, 1.3, -5.26], "actor": 0, "hand": "left", "until": 0.11}, {"kind": "body", "at": [-1.04, 1.3, -5.26], "until": 0.11}
+      { "kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left" },
+      {
+        "kind": "gum",
+        "at": [0.29, 0.62, -2.04],
+        "end": [0.13, 0.62, -1.22],
+        "actor": 0,
+        "hand": "left"
+      },
+      { "kind": "body", "at": [0.29, 0.62, -2.04], "end": [0.13, 0.62, -1.22] },
+      {
+        "kind": "gum",
+        "at": [-0.28, 0.79, -2.66],
+        "end": [-0.69, 0.79, -1.43],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.03
+      },
+      { "kind": "body", "at": [-0.28, 0.79, -2.66], "end": [-0.69, 0.79, -1.43], "from": 0.03 },
+      {
+        "kind": "gum",
+        "at": [-0.28, 0.79, -2.66],
+        "tip": [-0.28, 0.79, -2.66],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.03
+      },
+      { "kind": "body", "at": [-0.28, 0.79, -2.66], "until": 0.03 },
+      {
+        "kind": "gum",
+        "at": [-0.7, 0.96, -3.42],
+        "end": [-1.46, 0.96, -1.83],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.06
+      },
+      { "kind": "body", "at": [-0.7, 0.96, -3.42], "end": [-1.46, 0.96, -1.83], "from": 0.06 },
+      {
+        "kind": "gum",
+        "at": [-0.7, 0.96, -3.42],
+        "tip": [-0.7, 0.96, -3.42],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.06
+      },
+      { "kind": "body", "at": [-0.7, 0.96, -3.42], "until": 0.06 },
+      {
+        "kind": "gum",
+        "at": [-0.97, 1.13, -4.3],
+        "end": [-2.16, 1.13, -2.43],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.08
+      },
+      { "kind": "body", "at": [-0.97, 1.13, -4.3], "end": [-2.16, 1.13, -2.43], "from": 0.08 },
+      {
+        "kind": "gum",
+        "at": [-0.97, 1.13, -4.3],
+        "tip": [-0.97, 1.13, -4.3],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.08
+      },
+      { "kind": "body", "at": [-0.97, 1.13, -4.3], "until": 0.08 },
+      {
+        "kind": "gum",
+        "at": [-1.04, 1.3, -5.26],
+        "end": [-2.74, 1.3, -3.19],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.11
+      },
+      { "kind": "body", "at": [-1.04, 1.3, -5.26], "end": [-2.74, 1.3, -3.19], "from": 0.11 },
+      {
+        "kind": "gum",
+        "at": [-1.04, 1.3, -5.26],
+        "tip": [-1.04, 1.3, -5.26],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.11
+      },
+      { "kind": "body", "at": [-1.04, 1.3, -5.26], "until": 0.11 }
     ],
     "sound": "hit"
   },
   {
     "id": "355.07",
-    "camera": {"from": [0.37, 1.3, -0.56], "to": [0.04, 1.2, -0.95], "look": [1.24, 1.05, -1.68], "endLook": [-0.34, 1.01, -1.99], "fov": 46},
+    "camera": {
+      "from": [0.37, 1.3, -0.56],
+      "to": [0.04, 1.2, -0.95],
+      "look": [1.24, 1.05, -1.68],
+      "endLook": [-0.34, 1.01, -1.99],
+      "fov": 46
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.67, 0, -1.75], "action": "swing", "end": [1.58, 0, -1.56], "face": [-0.14, 1.2, -1.77], "endFace": [-0.6, 1.13, -1.08], "aura": "ten", "power": 0.95},
-      {"role": "puppet", "at": [-1.03, 0, -1.84], "action": "reach", "end": [-1.26, 0, -0.93], "face": [1.58, 1.31, -1.56], "beats": [{"at": 0.34, "action": "stagger", "power": 1}, {"at": 0.6, "action": "fall", "power": 1}]}
+      {
+        "role": "hisoka",
+        "at": [1.67, 0, -1.75],
+        "action": "swing",
+        "end": [1.58, 0, -1.56],
+        "face": [-0.14, 1.2, -1.77],
+        "endFace": [-0.6, 1.13, -1.08],
+        "aura": "ten",
+        "power": 0.95
+      },
+      {
+        "role": "puppet",
+        "at": [-1.03, 0, -1.84],
+        "action": "reach",
+        "end": [-1.26, 0, -0.93],
+        "face": [1.58, 1.31, -1.56],
+        "beats": [
+          { "at": 0.34, "action": "stagger", "power": 1 },
+          { "at": 0.6, "action": "fall", "power": 1 }
+        ]
+      }
     ],
     "props": [
-      {"kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left"},
-      {"kind": "gum", "at": [0.14, 0.62, -1.58], "end": [0.13, 0.62, -1.17], "actor": 0, "hand": "left"}, {"kind": "body", "at": [0.14, 0.62, -1.58], "end": [0.13, 0.62, -1.17]},
-      {"kind": "gum", "at": [-0.6, 0.79, -1.98], "end": [-0.69, 0.79, -1.35], "actor": 0, "hand": "left", "from": 0.02}, {"kind": "body", "at": [-0.6, 0.79, -1.98], "end": [-0.69, 0.79, -1.35], "from": 0.02},
-      {"kind": "gum", "at": [-0.6, 0.79, -1.98], "tip": [-0.6, 0.79, -1.98], "actor": 0, "hand": "left", "until": 0.02}, {"kind": "body", "at": [-0.6, 0.79, -1.98], "until": 0.02},
-      {"kind": "gum", "at": [-1.25, 0.96, -2.56], "end": [-1.48, 0.96, -1.73], "actor": 0, "hand": "left", "from": 0.05}, {"kind": "body", "at": [-1.25, 0.96, -2.56], "end": [-1.48, 0.96, -1.73], "from": 0.05},
-      {"kind": "gum", "at": [-1.25, 0.96, -2.56], "tip": [-1.25, 0.96, -2.56], "actor": 0, "hand": "left", "until": 0.05}, {"kind": "body", "at": [-1.25, 0.96, -2.56], "until": 0.05},
-      {"kind": "gum", "at": [-1.79, 1.13, -3.31], "end": [-2.19, 1.13, -2.3], "actor": 0, "hand": "left", "from": 0.07}, {"kind": "body", "at": [-1.79, 1.13, -3.31], "end": [-2.19, 1.13, -2.3], "from": 0.07},
-      {"kind": "gum", "at": [-1.79, 1.13, -3.31], "tip": [-1.79, 1.13, -3.31], "actor": 0, "hand": "left", "until": 0.07}, {"kind": "body", "at": [-1.79, 1.13, -3.31], "until": 0.07},
-      {"kind": "gum", "at": [-2.17, 1.3, -4.19], "end": [-2.81, 1.3, -3.04], "actor": 0, "hand": "left", "from": 0.09, "until": 0.62}, {"kind": "body", "at": [-2.17, 1.3, -4.19], "end": [-2.81, 1.3, -3.04], "from": 0.09, "until": 0.62},
-      {"kind": "gum", "at": [-2.17, 1.3, -4.19], "tip": [-2.17, 1.3, -4.19], "actor": 0, "hand": "left", "until": 0.09}, {"kind": "body", "at": [-2.17, 1.3, -4.19], "until": 0.09},
-      {"kind": "body", "at": [-2.81, 1.3, -3.04], "end": [-3.73, 0.26, -1.7], "from": 0.62}
+      { "kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left" },
+      {
+        "kind": "gum",
+        "at": [0.14, 0.62, -1.58],
+        "end": [0.13, 0.62, -1.17],
+        "actor": 0,
+        "hand": "left"
+      },
+      { "kind": "body", "at": [0.14, 0.62, -1.58], "end": [0.13, 0.62, -1.17] },
+      {
+        "kind": "gum",
+        "at": [-0.6, 0.79, -1.98],
+        "end": [-0.69, 0.79, -1.35],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.02
+      },
+      { "kind": "body", "at": [-0.6, 0.79, -1.98], "end": [-0.69, 0.79, -1.35], "from": 0.02 },
+      {
+        "kind": "gum",
+        "at": [-0.6, 0.79, -1.98],
+        "tip": [-0.6, 0.79, -1.98],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.02
+      },
+      { "kind": "body", "at": [-0.6, 0.79, -1.98], "until": 0.02 },
+      {
+        "kind": "gum",
+        "at": [-1.25, 0.96, -2.56],
+        "end": [-1.48, 0.96, -1.73],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.05
+      },
+      { "kind": "body", "at": [-1.25, 0.96, -2.56], "end": [-1.48, 0.96, -1.73], "from": 0.05 },
+      {
+        "kind": "gum",
+        "at": [-1.25, 0.96, -2.56],
+        "tip": [-1.25, 0.96, -2.56],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.05
+      },
+      { "kind": "body", "at": [-1.25, 0.96, -2.56], "until": 0.05 },
+      {
+        "kind": "gum",
+        "at": [-1.79, 1.13, -3.31],
+        "end": [-2.19, 1.13, -2.3],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.07
+      },
+      { "kind": "body", "at": [-1.79, 1.13, -3.31], "end": [-2.19, 1.13, -2.3], "from": 0.07 },
+      {
+        "kind": "gum",
+        "at": [-1.79, 1.13, -3.31],
+        "tip": [-1.79, 1.13, -3.31],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.07
+      },
+      { "kind": "body", "at": [-1.79, 1.13, -3.31], "until": 0.07 },
+      {
+        "kind": "gum",
+        "at": [-2.17, 1.3, -4.19],
+        "end": [-2.81, 1.3, -3.04],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.09,
+        "until": 0.62
+      },
+      {
+        "kind": "body",
+        "at": [-2.17, 1.3, -4.19],
+        "end": [-2.81, 1.3, -3.04],
+        "from": 0.09,
+        "until": 0.62
+      },
+      {
+        "kind": "gum",
+        "at": [-2.17, 1.3, -4.19],
+        "tip": [-2.17, 1.3, -4.19],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.09
+      },
+      { "kind": "body", "at": [-2.17, 1.3, -4.19], "until": 0.09 },
+      { "kind": "body", "at": [-2.81, 1.3, -3.04], "end": [-3.73, 0.26, -1.7], "from": 0.62 }
     ],
     "sound": "snap"
   },
   {
     "id": "355.08",
-    "camera": {"from": [-8.51, 3.42, -9.67], "to": [-4.05, 2.74, -5.55], "look": [-6.86, 3.14, -11.51], "endLook": [-1.35, 0.68, -4.61], "fov": 51},
+    "camera": {
+      "from": [-8.51, 3.42, -9.67],
+      "to": [-4.05, 2.74, -5.55],
+      "look": [-6.86, 3.14, -11.51],
+      "endLook": [-1.35, 0.68, -4.61],
+      "fov": 51
+    },
     "actors": [
-      {"role": "chrollo", "at": [-6.87, 1.85, -11.489999999999998], "action": "command", "face": [-1.11, 0.85, -4.31], "power": 0.74},
-      {"role": "civil", "at": [-0.21, -0.7, -6.59], "action": "step", "via": [-1.17, -0.7, -5.51], "end": [-2.5, -0.7, -4.73], "face": [-2.89, 0.31, -4.42], "endAction": "crouch", "switchAt": 0.78, "power": 1.22},
-      {"role": "puppet", "at": [-2.91, -0.7, -4.76], "action": "lie", "face": [-4.18, -0.16, -4.6], "headlessFrom": 0},
-      {"role": "puppet", "at": [-4.5, -0.7, -7.04], "action": "step", "end": [-3.25, 0, -3.33], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-3.5, -0.7, -7.04], "action": "step", "end": [-2.45, 0, -3.33], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.1, "power": 1.05},
-      {"role": "puppet", "at": [-2.6, -0.7, -7.04], "action": "step", "end": [-1.73, 0, -3.33], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.19, "power": 1.05},
-      {"role": "puppet", "at": [-1.7, -0.7, -7.04], "action": "step", "end": [-1.0100000000000002, 0, -3.33], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-0.65, -0.7, -7.04], "action": "step", "end": [-0.17000000000000004, 0, -3.33], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.1, "power": 1.05},
-      {"role": "puppet", "at": [0.61, -0.7, -7.04], "action": "step", "end": [0.838, 0, -3.33], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.19, "power": 1.05},
-      {"role": "puppet", "at": [1.63, -0.7, -7.04], "action": "step", "end": [1.654, 0, -3.33], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [2.92, -0.7, -7.04], "action": "step", "end": [2.686, 0, -3.33], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.1, "power": 1.05}
+      {
+        "role": "chrollo",
+        "at": [-6.87, 1.85, -11.489999999999998],
+        "action": "command",
+        "face": [-1.11, 0.85, -4.31],
+        "power": 0.74
+      },
+      {
+        "role": "civil",
+        "at": [-0.21, -0.7, -6.59],
+        "action": "step",
+        "via": [-1.17, -0.7, -5.51],
+        "end": [-2.5, -0.7, -4.73],
+        "face": [-2.89, 0.31, -4.42],
+        "endAction": "crouch",
+        "switchAt": 0.78,
+        "power": 1.22
+      },
+      {
+        "role": "puppet",
+        "at": [-2.91, -0.7, -4.76],
+        "action": "lie",
+        "face": [-4.18, -0.16, -4.6],
+        "headlessFrom": 0
+      },
+      {
+        "role": "puppet",
+        "at": [-4.5, -0.7, -7.04],
+        "action": "step",
+        "end": [-3.25, 0, -3.33],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-3.5, -0.7, -7.04],
+        "action": "step",
+        "end": [-2.45, 0, -3.33],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.1,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-2.6, -0.7, -7.04],
+        "action": "step",
+        "end": [-1.73, 0, -3.33],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.19,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-1.7, -0.7, -7.04],
+        "action": "step",
+        "end": [-1.0100000000000002, 0, -3.33],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-0.65, -0.7, -7.04],
+        "action": "step",
+        "end": [-0.17000000000000004, 0, -3.33],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.1,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [0.61, -0.7, -7.04],
+        "action": "step",
+        "end": [0.838, 0, -3.33],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.19,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [1.63, -0.7, -7.04],
+        "action": "step",
+        "end": [1.654, 0, -3.33],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [2.92, -0.7, -7.04],
+        "action": "step",
+        "end": [2.686, 0, -3.33],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.1,
+        "power": 1.05
+      }
     ],
     "props": [
-      {"kind": "phone", "at": [-6.92, 3.02, -11.45], "actor": 0, "hand": "right", "until": 0.55},
-      {"kind": "antenna", "at": [-0.11, 0.84, -6.66], "end": [-2.56, 0.83, -4.81], "from": 0.61}
+      { "kind": "phone", "at": [-6.92, 3.02, -11.45], "actor": 0, "hand": "right", "until": 0.55 },
+      { "kind": "antenna", "at": [-0.11, 0.84, -6.66], "end": [-2.56, 0.83, -4.81], "from": 0.61 }
     ],
     "sound": "click"
   },
   {
     "id": "355.09",
-    "camera": {"from": [-2.34, -0.32, -5.4], "to": [-3.22, -0.27, -5.14], "look": [-2.71, -0.13, -4.74], "endLook": [-3.02, -0.24, -4.71], "fov": 42},
+    "camera": {
+      "from": [-2.34, -0.32, -5.4],
+      "to": [-3.22, -0.27, -5.14],
+      "look": [-2.71, -0.13, -4.74],
+      "endLook": [-3.02, -0.24, -4.71],
+      "fov": 42
+    },
     "actors": [
-      {"role": "civil", "at": [-2.5, -0.7, -4.73], "action": "crouch", "end": [-2.89, -0.7, -4.67], "face": [-3.14, 0.08, -4.71], "beats": [{"at": 0.43, "action": "reach", "power": 0.56}, {"at": 0.72, "action": "crouch", "power": 0.68}]},
-      {"role": "puppet", "at": [-2.91, -0.7, -4.76], "action": "lie", "face": [-4.18, -0.16, -4.6], "headlessFrom": 0},
-      {"role": "puppet", "at": [-2.4, -0.7, -5.91], "action": "step", "end": [-3.06, -0.7, -4.95], "face": [1.52, 1.38, -1.52], "start": 0.26},
-      {"role": "puppet", "at": [-3.01, -0.7, -5.68], "action": "step", "end": [-2.55, -0.7, -4.59], "face": [1.62, 1.38, -1.54], "start": 0.29},
-      {"role": "puppet", "at": [-4.7, -0.7, -6.65], "action": "step", "end": [-3.41, 0, -3.28], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-1.6, -0.7, -6.65], "action": "step", "end": [-0.9300000000000003, 0, -3.28], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.12, "power": 1.05},
-      {"role": "puppet", "at": [-0.6, -0.7, -6.65], "action": "step", "end": [-0.13, 0, -3.28], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.24, "power": 1.05},
-      {"role": "puppet", "at": [1.3, -0.7, -6.65], "action": "step", "end": [1.3900000000000001, 0, -3.28], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05}
+      {
+        "role": "civil",
+        "at": [-2.5, -0.7, -4.73],
+        "action": "crouch",
+        "end": [-2.89, -0.7, -4.67],
+        "face": [-3.14, 0.08, -4.71],
+        "beats": [
+          { "at": 0.43, "action": "reach", "power": 0.56 },
+          { "at": 0.72, "action": "crouch", "power": 0.68 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [-2.91, -0.7, -4.76],
+        "action": "lie",
+        "face": [-4.18, -0.16, -4.6],
+        "headlessFrom": 0
+      },
+      {
+        "role": "puppet",
+        "at": [-2.4, -0.7, -5.91],
+        "action": "step",
+        "end": [-3.06, -0.7, -4.95],
+        "face": [1.52, 1.38, -1.52],
+        "start": 0.26
+      },
+      {
+        "role": "puppet",
+        "at": [-3.01, -0.7, -5.68],
+        "action": "step",
+        "end": [-2.55, -0.7, -4.59],
+        "face": [1.62, 1.38, -1.54],
+        "start": 0.29
+      },
+      {
+        "role": "puppet",
+        "at": [-4.7, -0.7, -6.65],
+        "action": "step",
+        "end": [-3.41, 0, -3.28],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-1.6, -0.7, -6.65],
+        "action": "step",
+        "end": [-0.9300000000000003, 0, -3.28],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.12,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-0.6, -0.7, -6.65],
+        "action": "step",
+        "end": [-0.13, 0, -3.28],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.24,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [1.3, -0.7, -6.65],
+        "action": "step",
+        "end": [1.3900000000000001, 0, -3.28],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      }
     ],
     "sound": "hush"
   },
   {
     "id": "355.10",
-    "camera": {"from": [0.64, 1.61, -2.07], "to": [0.93, 1.07, -2.09], "look": [1.64, 1.61, -1.61], "endLook": [1.4, 1.02, -1.68], "fov": 32},
+    "camera": {
+      "from": [0.64, 1.61, -2.07],
+      "to": [0.93, 1.07, -2.09],
+      "look": [1.64, 1.61, -1.61],
+      "endLook": [1.4, 1.02, -1.68],
+      "fov": 32
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.63, 0, -1.62], "action": "idle", "end": [1.52, 0, -1.63], "face": [0.82, 1.46, -1.97], "endFace": [0.28, 1.12, -2.14], "aura": "ten", "wound": "hand", "switchAt": 0.71, "beats": [{"at": 0.28, "action": "show", "power": 0.76}, {"at": 0.71, "action": "stagger", "power": 1.05}]},
-      {"role": "puppet", "at": [-0.67, 0, -2.8], "action": "reach", "end": [0.28, 0, -2.49], "face": [1.54, 1.17, -1.67], "start": 0.2}
+      {
+        "role": "hisoka",
+        "at": [1.63, 0, -1.62],
+        "action": "idle",
+        "end": [1.52, 0, -1.63],
+        "face": [0.82, 1.46, -1.97],
+        "endFace": [0.28, 1.12, -2.14],
+        "aura": "ten",
+        "wound": "hand",
+        "switchAt": 0.71,
+        "beats": [
+          { "at": 0.28, "action": "show", "power": 0.76 },
+          { "at": 0.71, "action": "stagger", "power": 1.05 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [-0.67, 0, -2.8],
+        "action": "reach",
+        "end": [0.28, 0, -2.49],
+        "face": [1.54, 1.17, -1.67],
+        "start": 0.2
+      }
     ],
     "props": [
-      {"kind": "head", "at": [0.26, 1.03, -1.8], "end": [1.25, 1.09, -1.8], "until": 0.68},
-      {"kind": "gum", "at": [0.26, 1.03, -1.8], "end": [1.25, 1.09, -1.8], "actor": 0, "hand": "left", "until": 0.68}, {"kind": "flash", "at": [1.22, 1.03, -1.8], "actor": 0, "hand": "left", "from": 0.67, "until": 0.8},
-      {"kind": "dust", "at": [1.24, 0.79, -1.8], "end": [1.91, 0.79, -1.59], "from": 0.69}
+      { "kind": "head", "at": [0.26, 1.03, -1.8], "end": [1.25, 1.09, -1.8], "until": 0.68 },
+      {
+        "kind": "gum",
+        "at": [0.26, 1.03, -1.8],
+        "end": [1.25, 1.09, -1.8],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.68
+      },
+      {
+        "kind": "flash",
+        "at": [1.22, 1.03, -1.8],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.67,
+        "until": 0.8
+      },
+      { "kind": "dust", "at": [1.24, 0.79, -1.8], "end": [1.91, 0.79, -1.59], "from": 0.69 }
     ],
     "sound": "blast"
   },
   {
     "id": "355-C01",
-    "camera": {"from": [-6.9, 2.95, -7.48], "to": [-5.37, 2.6, -5.33], "look": [0.12, 0.64, -4.58], "endLook": [1.07, 0.82, -2.46], "fov": 58},
+    "camera": {
+      "from": [-6.9, 2.95, -7.48],
+      "to": [-5.37, 2.6, -5.33],
+      "look": [0.12, 0.64, -4.58],
+      "endLook": [1.07, 0.82, -2.46],
+      "fov": 58
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.68, 0, -2.08], "action": "guard", "via": [1.25, 0, -2.72], "end": [1.58, 0, -1.51], "face": [0.4, 1.41, -3.13], "endFace": [0.24, 1.33, -2], "aura": "ten", "beats": [{"at": 0.31, "action": "punch", "power": 0.71}, {"at": 0.66, "action": "step", "power": 1.06}]},
-      {"role": "puppet", "at": [-0.83, -0.7, -6.37], "action": "step", "via": [0.42, 0, -3.6], "end": [0.08, 0, -2.16], "face": [1.56, 1.3, -1.52], "beats": [{"at": 0.41, "action": "reach", "power": 1}, {"at": 0.56, "action": "stagger", "power": 1.12}]},
-      {"role": "puppet", "at": [0.03, -0.7, -7.08], "action": "step", "via": [1.55, -0.7, -4.43], "end": [0.61, 0, -2.66], "face": [1.59, 1.31, -1.52], "beats": [{"at": 0.57, "action": "jump", "power": 1}, {"at": 0.75, "action": "stagger", "power": 0.98}]},
-      {"role": "puppet", "at": [-4.15, -0.7, -7.39], "action": "step", "end": [-2.97, 0, -3.36], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-2.7, -0.7, -7.39], "action": "step", "end": [-1.81, 0, -3.36], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.08, "power": 1.05},
-      {"role": "puppet", "at": [-1.9, -0.7, -7.39], "action": "step", "end": [-1.17, 0, -3.36], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.16, "power": 1.05},
-      {"role": "puppet", "at": [0.03, -0.7, -7.39], "action": "step", "end": [0.374, 0, -3.36], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [1.63, -0.7, -7.39], "action": "step", "end": [1.654, 0, -3.36], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.08, "power": 1.05},
-      {"role": "puppet", "at": [3.3, -0.7, -7.39], "action": "step", "end": [2.99, 0, -3.36], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.16, "power": 1.05}
+      {
+        "role": "hisoka",
+        "at": [1.68, 0, -2.08],
+        "action": "guard",
+        "via": [1.25, 0, -2.72],
+        "end": [1.58, 0, -1.51],
+        "face": [0.4, 1.41, -3.13],
+        "endFace": [0.24, 1.33, -2],
+        "aura": "ten",
+        "beats": [
+          { "at": 0.31, "action": "punch", "power": 0.71 },
+          { "at": 0.66, "action": "step", "power": 1.06 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [-0.83, -0.7, -6.37],
+        "action": "step",
+        "via": [0.42, 0, -3.6],
+        "end": [0.08, 0, -2.16],
+        "face": [1.56, 1.3, -1.52],
+        "beats": [
+          { "at": 0.41, "action": "reach", "power": 1 },
+          { "at": 0.56, "action": "stagger", "power": 1.12 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [0.03, -0.7, -7.08],
+        "action": "step",
+        "via": [1.55, -0.7, -4.43],
+        "end": [0.61, 0, -2.66],
+        "face": [1.59, 1.31, -1.52],
+        "beats": [
+          { "at": 0.57, "action": "jump", "power": 1 },
+          { "at": 0.75, "action": "stagger", "power": 0.98 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [-4.15, -0.7, -7.39],
+        "action": "step",
+        "end": [-2.97, 0, -3.36],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-2.7, -0.7, -7.39],
+        "action": "step",
+        "end": [-1.81, 0, -3.36],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.08,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-1.9, -0.7, -7.39],
+        "action": "step",
+        "end": [-1.17, 0, -3.36],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.16,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [0.03, -0.7, -7.39],
+        "action": "step",
+        "end": [0.374, 0, -3.36],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [1.63, -0.7, -7.39],
+        "action": "step",
+        "end": [1.654, 0, -3.36],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.08,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [3.3, -0.7, -7.39],
+        "action": "step",
+        "end": [2.99, 0, -3.36],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.16,
+        "power": 1.05
+      }
     ],
     "sound": "hit"
   },
   {
     "id": "355-C02",
-    "camera": {"from": [2.4, 1.32, 1.63], "to": [2.08, 1.27, 0.87], "look": [1.2, 1.01, -1.68], "endLook": [1.25, 1.03, -1.74], "fov": 43},
+    "camera": {
+      "from": [2.4, 1.32, 1.63],
+      "to": [2.08, 1.27, 0.87],
+      "look": [1.2, 1.01, -1.68],
+      "endLook": [1.25, 1.03, -1.74],
+      "fov": 43
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.62, 0, -1.42], "action": "guard", "via": [1.16, 0, -1.88], "end": [1.72, 0, -1.37], "face": [-0.05, 1.37, -1.67], "endFace": [0.37, 1.3, -1.74], "aura": "ken", "beats": [{"at": 0.18, "action": "punch", "power": 0.76}, {"at": 0.56, "action": "stagger", "power": 0.52}, {"at": 0.77, "action": "guard", "power": 0.84}]},
-      {"role": "puppet", "at": [0.25, 0, -2.06], "action": "step", "via": [0.56, 0, -1.94], "end": [-0.39, 0, -2.34], "face": [1.57, 1.39, -1.37], "beats": [{"at": 0.39, "action": "stagger", "power": 0.84}, {"at": 0.5, "action": "fall", "power": 0.77}]},
-      {"role": "puppet", "at": [0.27, 0, -2.95], "action": "step", "via": [0.48, 0, -2.24], "end": [0.72, 0, -1.85], "face": [1.53, 1.38, -1.46], "start": 0.17, "beats": [{"at": 0.53, "action": "reach", "power": 1.09}]},
-      {"role": "puppet", "at": [-3.4, -0.7, -5.54], "action": "step", "end": [-2.37, 0, -3.31], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-1.78, -0.7, -5.54], "action": "step", "end": [-1.0740000000000003, 0, -3.31], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.07, "power": 1.05},
-      {"role": "puppet", "at": [0.2, -0.7, -5.54], "action": "step", "end": [0.51, 0, -3.31], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.15, "power": 1.05}
+      {
+        "role": "hisoka",
+        "at": [1.62, 0, -1.42],
+        "action": "guard",
+        "via": [1.16, 0, -1.88],
+        "end": [1.72, 0, -1.37],
+        "face": [-0.05, 1.37, -1.67],
+        "endFace": [0.37, 1.3, -1.74],
+        "aura": "ken",
+        "beats": [
+          { "at": 0.18, "action": "punch", "power": 0.76 },
+          { "at": 0.56, "action": "stagger", "power": 0.52 },
+          { "at": 0.77, "action": "guard", "power": 0.84 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [0.25, 0, -2.06],
+        "action": "step",
+        "via": [0.56, 0, -1.94],
+        "end": [-0.39, 0, -2.34],
+        "face": [1.57, 1.39, -1.37],
+        "beats": [
+          { "at": 0.39, "action": "stagger", "power": 0.84 },
+          { "at": 0.5, "action": "fall", "power": 0.77 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [0.27, 0, -2.95],
+        "action": "step",
+        "via": [0.48, 0, -2.24],
+        "end": [0.72, 0, -1.85],
+        "face": [1.53, 1.38, -1.46],
+        "start": 0.17,
+        "beats": [{ "at": 0.53, "action": "reach", "power": 1.09 }]
+      },
+      {
+        "role": "puppet",
+        "at": [-3.4, -0.7, -5.54],
+        "action": "step",
+        "end": [-2.37, 0, -3.31],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-1.78, -0.7, -5.54],
+        "action": "step",
+        "end": [-1.0740000000000003, 0, -3.31],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.07,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [0.2, -0.7, -5.54],
+        "action": "step",
+        "end": [0.51, 0, -3.31],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.15,
+        "power": 1.05
+      }
     ],
-    "props": [
-      {"kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left"}
-    ],
+    "props": [{ "kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left" }],
     "sound": "hit"
   },
   {
     "id": "355-C03",
-    "camera": {"from": [2.63, 0.32, -0.91], "to": [2.57, 0.78, 0.12], "look": [1.24, 0.75, -1.79], "endLook": [0.6, 1.04, -1.91], "fov": 47},
+    "camera": {
+      "from": [2.63, 0.32, -0.91],
+      "to": [2.57, 0.78, 0.12],
+      "look": [1.24, 0.75, -1.79],
+      "endLook": [0.6, 1.04, -1.91],
+      "fov": 47
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.72, 0, -1.37], "action": "guard", "via": [1.86, 0, -1.12], "end": [1.72, 0, -1.37], "face": [0.57, 1.33, -1.87], "endFace": [-0.18, 1.16, -1.11], "aura": "ken", "beats": [{"at": 0.2, "action": "pull", "power": 0.7}, {"at": 0.49, "action": "step", "power": 1.06}, {"at": 0.77, "action": "swing", "power": 0.85}]},
-      {"role": "puppet", "at": [0.69, 0, -1.89], "action": "reach", "via": [1.09, 0, -1.65], "end": [0.27, 0, -1.78], "face": [1.69, 1.34, -1.31], "beats": [{"at": 0.48, "action": "stagger", "power": 0.38}]},
-      {"role": "puppet", "at": [-3.4, 0, -3.56], "action": "step", "end": [-2.37, 0, -2.65], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-2.02, 0, -3.56], "action": "step", "end": [-1.266, 0, -2.65], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.09, "power": 1.05},
-      {"role": "puppet", "at": [-0.8, 0, -3.56], "action": "step", "end": [-0.29000000000000015, 0, -2.65], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.17, "power": 1.05},
-      {"role": "puppet", "at": [0.39, 0, -3.56], "action": "step", "end": [0.662, 0, -2.65], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05}
+      {
+        "role": "hisoka",
+        "at": [1.72, 0, -1.37],
+        "action": "guard",
+        "via": [1.86, 0, -1.12],
+        "end": [1.72, 0, -1.37],
+        "face": [0.57, 1.33, -1.87],
+        "endFace": [-0.18, 1.16, -1.11],
+        "aura": "ken",
+        "beats": [
+          { "at": 0.2, "action": "pull", "power": 0.7 },
+          { "at": 0.49, "action": "step", "power": 1.06 },
+          { "at": 0.77, "action": "swing", "power": 0.85 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [0.69, 0, -1.89],
+        "action": "reach",
+        "via": [1.09, 0, -1.65],
+        "end": [0.27, 0, -1.78],
+        "face": [1.69, 1.34, -1.31],
+        "beats": [{ "at": 0.48, "action": "stagger", "power": 0.38 }]
+      },
+      {
+        "role": "puppet",
+        "at": [-3.4, 0, -3.56],
+        "action": "step",
+        "end": [-2.37, 0, -2.65],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-2.02, 0, -3.56],
+        "action": "step",
+        "end": [-1.266, 0, -2.65],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.09,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-0.8, 0, -3.56],
+        "action": "step",
+        "end": [-0.29000000000000015, 0, -2.65],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.17,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [0.39, 0, -3.56],
+        "action": "step",
+        "end": [0.662, 0, -2.65],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      }
     ],
     "props": [
-      {"kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left"},
-      {"kind": "gum", "at": [0.71, 0.15, -0.17], "end": [0.54, 0.62, -0.32], "actor": 0, "hand": "left"}, {"kind": "body", "at": [0.71, 0.15, -0.17], "end": [0.54, 0.62, -0.32]},
-      {"kind": "gum", "at": [0.01, 0.15, 0.3], "end": [-0.23, 0.79, 0.03], "actor": 0, "hand": "left", "from": 0.06}, {"kind": "body", "at": [0.01, 0.15, 0.3], "end": [-0.23, 0.79, 0.03], "from": 0.06},
-      {"kind": "gum", "at": [0.01, 0.15, 0.3], "tip": [0.01, 0.15, 0.3], "actor": 0, "hand": "left", "until": 0.06}, {"kind": "body", "at": [0.01, 0.15, 0.3], "until": 0.06},
-      {"kind": "gum", "at": [-0.81, 0.15, 0.6], "end": [-1.08, 0.96, 0.2], "actor": 0, "hand": "left", "from": 0.11}, {"kind": "body", "at": [-0.81, 0.15, 0.6], "end": [-1.08, 0.96, 0.2], "from": 0.11},
-      {"kind": "gum", "at": [-0.81, 0.15, 0.6], "tip": [-0.81, 0.15, 0.6], "actor": 0, "hand": "left", "until": 0.11}, {"kind": "body", "at": [-0.81, 0.15, 0.6], "until": 0.11},
-      {"kind": "gum", "at": [-1.72, 0.15, 0.72], "end": [-2.0, 1.13, 0.18], "actor": 0, "hand": "left", "from": 0.17}, {"kind": "body", "at": [-1.72, 0.15, 0.72], "end": [-2.0, 1.13, 0.18], "from": 0.17},
-      {"kind": "gum", "at": [-1.72, 0.15, 0.72], "tip": [-1.72, 0.15, 0.72], "actor": 0, "hand": "left", "until": 0.17}, {"kind": "body", "at": [-1.72, 0.15, 0.72], "until": 0.17},
-      {"kind": "gum", "at": [-2.68, 0.15, 0.64], "end": [-2.94, 1.3, -0.05], "actor": 0, "hand": "left", "from": 0.22}, {"kind": "body", "at": [-2.68, 0.15, 0.64], "end": [-2.94, 1.3, -0.05], "from": 0.22},
-      {"kind": "gum", "at": [-2.68, 0.15, 0.64], "tip": [-2.68, 0.15, 0.64], "actor": 0, "hand": "left", "until": 0.22}, {"kind": "body", "at": [-2.68, 0.15, 0.64], "until": 0.22}
+      { "kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left" },
+      {
+        "kind": "gum",
+        "at": [0.71, 0.15, -0.17],
+        "end": [0.54, 0.62, -0.32],
+        "actor": 0,
+        "hand": "left"
+      },
+      { "kind": "body", "at": [0.71, 0.15, -0.17], "end": [0.54, 0.62, -0.32] },
+      {
+        "kind": "gum",
+        "at": [0.01, 0.15, 0.3],
+        "end": [-0.23, 0.79, 0.03],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.06
+      },
+      { "kind": "body", "at": [0.01, 0.15, 0.3], "end": [-0.23, 0.79, 0.03], "from": 0.06 },
+      {
+        "kind": "gum",
+        "at": [0.01, 0.15, 0.3],
+        "tip": [0.01, 0.15, 0.3],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.06
+      },
+      { "kind": "body", "at": [0.01, 0.15, 0.3], "until": 0.06 },
+      {
+        "kind": "gum",
+        "at": [-0.81, 0.15, 0.6],
+        "end": [-1.08, 0.96, 0.2],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.11
+      },
+      { "kind": "body", "at": [-0.81, 0.15, 0.6], "end": [-1.08, 0.96, 0.2], "from": 0.11 },
+      {
+        "kind": "gum",
+        "at": [-0.81, 0.15, 0.6],
+        "tip": [-0.81, 0.15, 0.6],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.11
+      },
+      { "kind": "body", "at": [-0.81, 0.15, 0.6], "until": 0.11 },
+      {
+        "kind": "gum",
+        "at": [-1.72, 0.15, 0.72],
+        "end": [-2.0, 1.13, 0.18],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.17
+      },
+      { "kind": "body", "at": [-1.72, 0.15, 0.72], "end": [-2.0, 1.13, 0.18], "from": 0.17 },
+      {
+        "kind": "gum",
+        "at": [-1.72, 0.15, 0.72],
+        "tip": [-1.72, 0.15, 0.72],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.17
+      },
+      { "kind": "body", "at": [-1.72, 0.15, 0.72], "until": 0.17 },
+      {
+        "kind": "gum",
+        "at": [-2.68, 0.15, 0.64],
+        "end": [-2.94, 1.3, -0.05],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.22
+      },
+      { "kind": "body", "at": [-2.68, 0.15, 0.64], "end": [-2.94, 1.3, -0.05], "from": 0.22 },
+      {
+        "kind": "gum",
+        "at": [-2.68, 0.15, 0.64],
+        "tip": [-2.68, 0.15, 0.64],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.22
+      },
+      { "kind": "body", "at": [-2.68, 0.15, 0.64], "until": 0.22 }
     ],
     "sound": "gum"
   },
   {
     "id": "355-C04",
-    "camera": {"from": [0.58, 1.38, 4.09], "to": [2.57, 1.28, 3.46], "look": [-0.12, 1.1, -1.78], "endLook": [0.25, 1.16, -2.05], "fov": 50},
+    "camera": {
+      "from": [0.58, 1.38, 4.09],
+      "to": [2.57, 1.28, 3.46],
+      "look": [-0.12, 1.1, -1.78],
+      "endLook": [0.25, 1.16, -2.05],
+      "fov": 50
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.47, 0, -1.52], "action": "swing", "end": [1.48, 0, -1.59], "face": [-0.4, 1.14, -1.85], "endFace": [0.46, 1.39, -2.83], "aura": "ken", "beats": [{"at": 0.54, "action": "guard", "power": 0.9}], "power": 1.14},
-      {"role": "puppet", "at": [-2.62, 0, -2.43], "action": "reach", "via": [-1.43, 0, -2.23], "end": [-2.46, 0, -1.76], "face": [1.5, 1.24, -1.58], "beats": [{"at": 0.36, "action": "fall", "power": 0.93}]},
-      {"role": "puppet", "at": [-3.36, 0, -2.9], "action": "step", "via": [-2.03, 0, -2.61], "end": [-2.73, 0, -2.25], "face": [1.48, 1.3, -1.49], "beats": [{"at": 0.43, "action": "stagger", "power": 1}, {"at": 0.65, "action": "fall", "power": 0.74}]},
-      {"role": "puppet", "at": [0.61, 0, -2.98], "action": "step", "via": [0.66, 0, -2.5], "end": [0.57, 0, -1.99], "face": [1.4, 1.39, -1.62], "beats": [{"at": 0.29, "action": "crouch", "power": 1.06}, {"at": 0.73, "action": "reach", "power": 1.07}]},
-      {"role": "puppet", "at": [-4.65, -0.7, -4.78], "action": "step", "end": [-3.3700000000000006, 0, -3.32], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-1.2, -0.7, -4.78], "action": "step", "end": [-0.61, 0, -3.32], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.09, "power": 1.05},
-      {"role": "puppet", "at": [0.15, -0.7, -4.78], "action": "step", "end": [0.47, 0, -3.32], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.18, "power": 1.05},
-      {"role": "puppet", "at": [2.54, -0.7, -4.78], "action": "step", "end": [2.382, 0, -3.32], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05}
+      {
+        "role": "hisoka",
+        "at": [1.47, 0, -1.52],
+        "action": "swing",
+        "end": [1.48, 0, -1.59],
+        "face": [-0.4, 1.14, -1.85],
+        "endFace": [0.46, 1.39, -2.83],
+        "aura": "ken",
+        "beats": [{ "at": 0.54, "action": "guard", "power": 0.9 }],
+        "power": 1.14
+      },
+      {
+        "role": "puppet",
+        "at": [-2.62, 0, -2.43],
+        "action": "reach",
+        "via": [-1.43, 0, -2.23],
+        "end": [-2.46, 0, -1.76],
+        "face": [1.5, 1.24, -1.58],
+        "beats": [{ "at": 0.36, "action": "fall", "power": 0.93 }]
+      },
+      {
+        "role": "puppet",
+        "at": [-3.36, 0, -2.9],
+        "action": "step",
+        "via": [-2.03, 0, -2.61],
+        "end": [-2.73, 0, -2.25],
+        "face": [1.48, 1.3, -1.49],
+        "beats": [
+          { "at": 0.43, "action": "stagger", "power": 1 },
+          { "at": 0.65, "action": "fall", "power": 0.74 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [0.61, 0, -2.98],
+        "action": "step",
+        "via": [0.66, 0, -2.5],
+        "end": [0.57, 0, -1.99],
+        "face": [1.4, 1.39, -1.62],
+        "beats": [
+          { "at": 0.29, "action": "crouch", "power": 1.06 },
+          { "at": 0.73, "action": "reach", "power": 1.07 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [-4.65, -0.7, -4.78],
+        "action": "step",
+        "end": [-3.3700000000000006, 0, -3.32],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-1.2, -0.7, -4.78],
+        "action": "step",
+        "end": [-0.61, 0, -3.32],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.09,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [0.15, -0.7, -4.78],
+        "action": "step",
+        "end": [0.47, 0, -3.32],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.18,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [2.54, -0.7, -4.78],
+        "action": "step",
+        "end": [2.382, 0, -3.32],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      }
     ],
     "props": [
-      {"kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left"},
-      {"kind": "gum", "at": [0.12, 0.62, -1.32], "end": [0.29, 0.62, -2.04], "actor": 0, "hand": "left"}, {"kind": "body", "at": [0.12, 0.62, -1.32], "end": [0.29, 0.62, -2.04]},
-      {"kind": "gum", "at": [-0.68, 0.79, -1.59], "end": [-0.28, 0.79, -2.66], "actor": 0, "hand": "left", "from": 0.01}, {"kind": "body", "at": [-0.68, 0.79, -1.59], "end": [-0.28, 0.79, -2.66], "from": 0.01},
-      {"kind": "gum", "at": [-0.68, 0.79, -1.59], "tip": [-0.68, 0.79, -1.59], "actor": 0, "hand": "left", "until": 0.01}, {"kind": "body", "at": [-0.68, 0.79, -1.59], "until": 0.01},
-      {"kind": "gum", "at": [-1.42, 0.96, -2.05], "end": [-0.7, 0.96, -3.42], "actor": 0, "hand": "left", "from": 0.02}, {"kind": "body", "at": [-1.42, 0.96, -2.05], "end": [-0.7, 0.96, -3.42], "from": 0.02},
-      {"kind": "gum", "at": [-1.42, 0.96, -2.05], "tip": [-1.42, 0.96, -2.05], "actor": 0, "hand": "left", "until": 0.02}, {"kind": "body", "at": [-1.42, 0.96, -2.05], "until": 0.02},
-      {"kind": "gum", "at": [-2.07, 1.13, -2.69], "end": [-0.97, 1.13, -4.3], "actor": 0, "hand": "left", "from": 0.03}, {"kind": "body", "at": [-2.07, 1.13, -2.69], "end": [-0.97, 1.13, -4.3], "from": 0.03},
-      {"kind": "gum", "at": [-2.07, 1.13, -2.69], "tip": [-2.07, 1.13, -2.69], "actor": 0, "hand": "left", "until": 0.03}, {"kind": "body", "at": [-2.07, 1.13, -2.69], "until": 0.03},
-      {"kind": "gum", "at": [-2.61, 1.3, -3.49], "end": [-1.04, 1.3, -5.26], "actor": 0, "hand": "left", "from": 0.04}, {"kind": "body", "at": [-2.61, 1.3, -3.49], "end": [-1.04, 1.3, -5.26], "from": 0.04},
-      {"kind": "gum", "at": [-2.61, 1.3, -3.49], "tip": [-2.61, 1.3, -3.49], "actor": 0, "hand": "left", "until": 0.04}, {"kind": "body", "at": [-2.61, 1.3, -3.49], "until": 0.04}
+      { "kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left" },
+      {
+        "kind": "gum",
+        "at": [0.12, 0.62, -1.32],
+        "end": [0.29, 0.62, -2.04],
+        "actor": 0,
+        "hand": "left"
+      },
+      { "kind": "body", "at": [0.12, 0.62, -1.32], "end": [0.29, 0.62, -2.04] },
+      {
+        "kind": "gum",
+        "at": [-0.68, 0.79, -1.59],
+        "end": [-0.28, 0.79, -2.66],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.01
+      },
+      { "kind": "body", "at": [-0.68, 0.79, -1.59], "end": [-0.28, 0.79, -2.66], "from": 0.01 },
+      {
+        "kind": "gum",
+        "at": [-0.68, 0.79, -1.59],
+        "tip": [-0.68, 0.79, -1.59],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.01
+      },
+      { "kind": "body", "at": [-0.68, 0.79, -1.59], "until": 0.01 },
+      {
+        "kind": "gum",
+        "at": [-1.42, 0.96, -2.05],
+        "end": [-0.7, 0.96, -3.42],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.02
+      },
+      { "kind": "body", "at": [-1.42, 0.96, -2.05], "end": [-0.7, 0.96, -3.42], "from": 0.02 },
+      {
+        "kind": "gum",
+        "at": [-1.42, 0.96, -2.05],
+        "tip": [-1.42, 0.96, -2.05],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.02
+      },
+      { "kind": "body", "at": [-1.42, 0.96, -2.05], "until": 0.02 },
+      {
+        "kind": "gum",
+        "at": [-2.07, 1.13, -2.69],
+        "end": [-0.97, 1.13, -4.3],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.03
+      },
+      { "kind": "body", "at": [-2.07, 1.13, -2.69], "end": [-0.97, 1.13, -4.3], "from": 0.03 },
+      {
+        "kind": "gum",
+        "at": [-2.07, 1.13, -2.69],
+        "tip": [-2.07, 1.13, -2.69],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.03
+      },
+      { "kind": "body", "at": [-2.07, 1.13, -2.69], "until": 0.03 },
+      {
+        "kind": "gum",
+        "at": [-2.61, 1.3, -3.49],
+        "end": [-1.04, 1.3, -5.26],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.04
+      },
+      { "kind": "body", "at": [-2.61, 1.3, -3.49], "end": [-1.04, 1.3, -5.26], "from": 0.04 },
+      {
+        "kind": "gum",
+        "at": [-2.61, 1.3, -3.49],
+        "tip": [-2.61, 1.3, -3.49],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.04
+      },
+      { "kind": "body", "at": [-2.61, 1.3, -3.49], "until": 0.04 }
     ],
     "sound": "hit"
   },
   {
     "id": "355-C05",
-    "camera": {"from": [5.11, 0.71, -0.23], "to": [4.32, 1.06, -3.62], "look": [1.45, 0.83, -1.89], "endLook": [0.88, 1.01, -2.36], "fov": 51},
+    "camera": {
+      "from": [5.11, 0.71, -0.23],
+      "to": [4.32, 1.06, -3.62],
+      "look": [1.45, 0.83, -1.89],
+      "endLook": [0.88, 1.01, -2.36],
+      "fov": 51
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.57, 0, -1.8], "action": "stagger", "via": [1.48, 0, -1.38], "end": [1.71, 0, -1.98], "face": [0.12, 1.2, -2.1], "endFace": [-0.54, 1.38, -2.27], "aura": "ryu", "beats": [{"at": 0.38, "action": "punch", "power": 0.87}, {"at": 0.67, "action": "step", "power": 0.9}]},
-      {"role": "puppet", "at": [0.48, 0, -1.91], "action": "reach", "via": [0.85, 0, -1.57], "end": [-0.38, 0, -1.81], "face": [1.49, 1.31, -1.64], "beats": [{"at": 0.56, "action": "fall", "power": 0.86}]},
-      {"role": "puppet", "at": [-0.53, 0, -3.54], "action": "step", "via": [-0.34, 0, -2.88], "end": [0.27, 0, -2.18], "face": [1.66, 1.3, -1.99], "start": 0.2},
-      {"role": "puppet", "at": [-2.02, 0, -2.81], "action": "step", "via": [-1.35, 0, -2.5], "end": [0.13, 0, -1.43], "face": [1.62, 1.3, -1.98], "start": 0.31},
-      {"role": "puppet", "at": [-5.05, -0.7, -5.43], "action": "step", "end": [-3.69, 0, -3.35], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-3.62, -0.7, -5.43], "action": "step", "end": [-2.5460000000000003, 0, -3.35], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.12, "power": 1.05},
-      {"role": "puppet", "at": [-2.78, -0.7, -5.43], "action": "step", "end": [-1.8739999999999997, 0, -3.35], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.24, "power": 1.05},
-      {"role": "puppet", "at": [1.68, -0.7, -5.43], "action": "step", "end": [1.694, 0, -3.35], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [2.67, -0.7, -5.43], "action": "step", "end": [2.486, 0, -3.35], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.12, "power": 1.05}
+      {
+        "role": "hisoka",
+        "at": [1.57, 0, -1.8],
+        "action": "stagger",
+        "via": [1.48, 0, -1.38],
+        "end": [1.71, 0, -1.98],
+        "face": [0.12, 1.2, -2.1],
+        "endFace": [-0.54, 1.38, -2.27],
+        "aura": "ryu",
+        "beats": [
+          { "at": 0.38, "action": "punch", "power": 0.87 },
+          { "at": 0.67, "action": "step", "power": 0.9 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [0.48, 0, -1.91],
+        "action": "reach",
+        "via": [0.85, 0, -1.57],
+        "end": [-0.38, 0, -1.81],
+        "face": [1.49, 1.31, -1.64],
+        "beats": [{ "at": 0.56, "action": "fall", "power": 0.86 }]
+      },
+      {
+        "role": "puppet",
+        "at": [-0.53, 0, -3.54],
+        "action": "step",
+        "via": [-0.34, 0, -2.88],
+        "end": [0.27, 0, -2.18],
+        "face": [1.66, 1.3, -1.99],
+        "start": 0.2
+      },
+      {
+        "role": "puppet",
+        "at": [-2.02, 0, -2.81],
+        "action": "step",
+        "via": [-1.35, 0, -2.5],
+        "end": [0.13, 0, -1.43],
+        "face": [1.62, 1.3, -1.98],
+        "start": 0.31
+      },
+      {
+        "role": "puppet",
+        "at": [-5.05, -0.7, -5.43],
+        "action": "step",
+        "end": [-3.69, 0, -3.35],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-3.62, -0.7, -5.43],
+        "action": "step",
+        "end": [-2.5460000000000003, 0, -3.35],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.12,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-2.78, -0.7, -5.43],
+        "action": "step",
+        "end": [-1.8739999999999997, 0, -3.35],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.24,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [1.68, -0.7, -5.43],
+        "action": "step",
+        "end": [1.694, 0, -3.35],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [2.67, -0.7, -5.43],
+        "action": "step",
+        "end": [2.486, 0, -3.35],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.12,
+        "power": 1.05
+      }
     ],
     "props": [
-      {"kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left"},
-      {"kind": "gum", "at": [0.13, 0.62, -1.22], "end": [0.29, 0.62, -0.66], "actor": 0, "hand": "left"}, {"kind": "body", "at": [0.13, 0.62, -1.22], "end": [0.29, 0.62, -0.66]},
-      {"kind": "gum", "at": [-0.69, 0.79, -1.43], "end": [-0.54, 0.79, -0.53], "actor": 0, "hand": "left", "from": 0.04}, {"kind": "body", "at": [-0.69, 0.79, -1.43], "end": [-0.54, 0.79, -0.53], "from": 0.04},
-      {"kind": "gum", "at": [-0.69, 0.79, -1.43], "tip": [-0.69, 0.79, -1.43], "actor": 0, "hand": "left", "until": 0.04}, {"kind": "body", "at": [-0.69, 0.79, -1.43], "until": 0.04},
-      {"kind": "gum", "at": [-1.46, 0.96, -1.83], "end": [-1.41, 0.96, -0.6], "actor": 0, "hand": "left", "from": 0.07}, {"kind": "body", "at": [-1.46, 0.96, -1.83], "end": [-1.41, 0.96, -0.6], "from": 0.07},
-      {"kind": "gum", "at": [-1.46, 0.96, -1.83], "tip": [-1.46, 0.96, -1.83], "actor": 0, "hand": "left", "until": 0.07}, {"kind": "body", "at": [-1.46, 0.96, -1.83], "until": 0.07},
-      {"kind": "gum", "at": [-2.16, 1.13, -2.43], "end": [-2.28, 1.13, -0.87], "actor": 0, "hand": "left", "from": 0.11}, {"kind": "body", "at": [-2.16, 1.13, -2.43], "end": [-2.28, 1.13, -0.87], "from": 0.11},
-      {"kind": "gum", "at": [-2.16, 1.13, -2.43], "tip": [-2.16, 1.13, -2.43], "actor": 0, "hand": "left", "until": 0.11}, {"kind": "body", "at": [-2.16, 1.13, -2.43], "until": 0.11},
-      {"kind": "gum", "at": [-2.74, 1.3, -3.19], "end": [-3.12, 1.3, -1.35], "actor": 0, "hand": "left", "from": 0.14}, {"kind": "body", "at": [-2.74, 1.3, -3.19], "end": [-3.12, 1.3, -1.35], "from": 0.14},
-      {"kind": "gum", "at": [-2.74, 1.3, -3.19], "tip": [-2.74, 1.3, -3.19], "actor": 0, "hand": "left", "until": 0.14}, {"kind": "body", "at": [-2.74, 1.3, -3.19], "until": 0.14}
+      { "kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left" },
+      {
+        "kind": "gum",
+        "at": [0.13, 0.62, -1.22],
+        "end": [0.29, 0.62, -0.66],
+        "actor": 0,
+        "hand": "left"
+      },
+      { "kind": "body", "at": [0.13, 0.62, -1.22], "end": [0.29, 0.62, -0.66] },
+      {
+        "kind": "gum",
+        "at": [-0.69, 0.79, -1.43],
+        "end": [-0.54, 0.79, -0.53],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.04
+      },
+      { "kind": "body", "at": [-0.69, 0.79, -1.43], "end": [-0.54, 0.79, -0.53], "from": 0.04 },
+      {
+        "kind": "gum",
+        "at": [-0.69, 0.79, -1.43],
+        "tip": [-0.69, 0.79, -1.43],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.04
+      },
+      { "kind": "body", "at": [-0.69, 0.79, -1.43], "until": 0.04 },
+      {
+        "kind": "gum",
+        "at": [-1.46, 0.96, -1.83],
+        "end": [-1.41, 0.96, -0.6],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.07
+      },
+      { "kind": "body", "at": [-1.46, 0.96, -1.83], "end": [-1.41, 0.96, -0.6], "from": 0.07 },
+      {
+        "kind": "gum",
+        "at": [-1.46, 0.96, -1.83],
+        "tip": [-1.46, 0.96, -1.83],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.07
+      },
+      { "kind": "body", "at": [-1.46, 0.96, -1.83], "until": 0.07 },
+      {
+        "kind": "gum",
+        "at": [-2.16, 1.13, -2.43],
+        "end": [-2.28, 1.13, -0.87],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.11
+      },
+      { "kind": "body", "at": [-2.16, 1.13, -2.43], "end": [-2.28, 1.13, -0.87], "from": 0.11 },
+      {
+        "kind": "gum",
+        "at": [-2.16, 1.13, -2.43],
+        "tip": [-2.16, 1.13, -2.43],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.11
+      },
+      { "kind": "body", "at": [-2.16, 1.13, -2.43], "until": 0.11 },
+      {
+        "kind": "gum",
+        "at": [-2.74, 1.3, -3.19],
+        "end": [-3.12, 1.3, -1.35],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.14
+      },
+      { "kind": "body", "at": [-2.74, 1.3, -3.19], "end": [-3.12, 1.3, -1.35], "from": 0.14 },
+      {
+        "kind": "gum",
+        "at": [-2.74, 1.3, -3.19],
+        "tip": [-2.74, 1.3, -3.19],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.14
+      },
+      { "kind": "body", "at": [-2.74, 1.3, -3.19], "until": 0.14 }
     ],
     "sound": "foot"
   },
   {
     "id": "355-C06",
-    "camera": {"from": [-1.39, 1.21, 2.94], "to": [-2.86, 1.27, 1.88], "look": [-0.68, 1.04, -2.38], "endLook": [-1.22, 1.08, -1.48], "fov": 52},
+    "camera": {
+      "from": [-1.39, 1.21, 2.94],
+      "to": [-2.86, 1.27, 1.88],
+      "look": [-0.68, 1.04, -2.38],
+      "endLook": [-1.22, 1.08, -1.48],
+      "fov": 52
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.71, 0, -1.98], "action": "swing", "end": [1.67, 0, -1.75], "face": [-0.52, 1.4, -2.41], "endFace": [-0.14, 1.24, -1.8], "aura": "ten"},
-      {"role": "puppet", "at": [-1.88, 0, -2.82], "action": "step", "via": [-1.26, 0, -2.44], "end": [-2.23, 0, -2.38], "face": [1.6, 1.42, -1.79], "beats": [{"at": 0.42, "action": "fall", "power": 1.08}]},
-      {"role": "puppet", "at": [-2.88, 0, -1.99], "action": "step", "via": [-2.37, 0, -1.86], "end": [-1.03, 0, -1.84], "face": [1.65, 1.28, -1.77], "beats": [{"at": 0.67, "action": "guard", "power": 0.78}]},
-      {"role": "puppet", "at": [-4.41, -0.7, -5.1], "action": "step", "end": [-3.1780000000000004, 0, -3.45], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-3.34, -0.7, -5.1], "action": "step", "end": [-2.322, 0, -3.45], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.12, "power": 1.05},
-      {"role": "puppet", "at": [-0.35, -0.7, -5.1], "action": "step", "end": [0.07, 0, -3.45], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.24, "power": 1.05},
-      {"role": "puppet", "at": [0.78, -0.7, -5.1], "action": "step", "end": [0.9740000000000001, 0, -3.45], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05}
+      {
+        "role": "hisoka",
+        "at": [1.71, 0, -1.98],
+        "action": "swing",
+        "end": [1.67, 0, -1.75],
+        "face": [-0.52, 1.4, -2.41],
+        "endFace": [-0.14, 1.24, -1.8],
+        "aura": "ten"
+      },
+      {
+        "role": "puppet",
+        "at": [-1.88, 0, -2.82],
+        "action": "step",
+        "via": [-1.26, 0, -2.44],
+        "end": [-2.23, 0, -2.38],
+        "face": [1.6, 1.42, -1.79],
+        "beats": [{ "at": 0.42, "action": "fall", "power": 1.08 }]
+      },
+      {
+        "role": "puppet",
+        "at": [-2.88, 0, -1.99],
+        "action": "step",
+        "via": [-2.37, 0, -1.86],
+        "end": [-1.03, 0, -1.84],
+        "face": [1.65, 1.28, -1.77],
+        "beats": [{ "at": 0.67, "action": "guard", "power": 0.78 }]
+      },
+      {
+        "role": "puppet",
+        "at": [-4.41, -0.7, -5.1],
+        "action": "step",
+        "end": [-3.1780000000000004, 0, -3.45],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-3.34, -0.7, -5.1],
+        "action": "step",
+        "end": [-2.322, 0, -3.45],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.12,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-0.35, -0.7, -5.1],
+        "action": "step",
+        "end": [0.07, 0, -3.45],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.24,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [0.78, -0.7, -5.1],
+        "action": "step",
+        "end": [0.9740000000000001, 0, -3.45],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      }
     ],
     "props": [
-      {"kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left"},
-      {"kind": "gum", "at": [0.29, 0.62, -0.66], "end": [0.14, 0.62, -1.58], "actor": 0, "hand": "left"}, {"kind": "body", "at": [0.29, 0.62, -0.66], "end": [0.14, 0.62, -1.58]},
-      {"kind": "gum", "at": [-0.54, 0.79, -0.53], "end": [-0.6, 0.79, -1.98], "actor": 0, "hand": "left", "from": 0.04}, {"kind": "body", "at": [-0.54, 0.79, -0.53], "end": [-0.6, 0.79, -1.98], "from": 0.04},
-      {"kind": "gum", "at": [-0.54, 0.79, -0.53], "tip": [-0.54, 0.79, -0.53], "actor": 0, "hand": "left", "until": 0.04}, {"kind": "body", "at": [-0.54, 0.79, -0.53], "until": 0.04},
-      {"kind": "gum", "at": [-1.41, 0.96, -0.6], "end": [-1.25, 0.96, -2.56], "actor": 0, "hand": "left", "from": 0.08}, {"kind": "body", "at": [-1.41, 0.96, -0.6], "end": [-1.25, 0.96, -2.56], "from": 0.08},
-      {"kind": "gum", "at": [-1.41, 0.96, -0.6], "tip": [-1.41, 0.96, -0.6], "actor": 0, "hand": "left", "until": 0.08}, {"kind": "body", "at": [-1.41, 0.96, -0.6], "until": 0.08},
-      {"kind": "gum", "at": [-2.28, 1.13, -0.87], "end": [-1.79, 1.13, -3.31], "actor": 0, "hand": "left", "from": 0.12}, {"kind": "body", "at": [-2.28, 1.13, -0.87], "end": [-1.79, 1.13, -3.31], "from": 0.12},
-      {"kind": "gum", "at": [-2.28, 1.13, -0.87], "tip": [-2.28, 1.13, -0.87], "actor": 0, "hand": "left", "until": 0.12}, {"kind": "body", "at": [-2.28, 1.13, -0.87], "until": 0.12},
-      {"kind": "gum", "at": [-3.12, 1.3, -1.35], "end": [-2.17, 1.3, -4.19], "actor": 0, "hand": "left", "from": 0.16}, {"kind": "body", "at": [-3.12, 1.3, -1.35], "end": [-2.17, 1.3, -4.19], "from": 0.16},
-      {"kind": "gum", "at": [-3.12, 1.3, -1.35], "tip": [-3.12, 1.3, -1.35], "actor": 0, "hand": "left", "until": 0.16}, {"kind": "body", "at": [-3.12, 1.3, -1.35], "until": 0.16}
+      { "kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left" },
+      {
+        "kind": "gum",
+        "at": [0.29, 0.62, -0.66],
+        "end": [0.14, 0.62, -1.58],
+        "actor": 0,
+        "hand": "left"
+      },
+      { "kind": "body", "at": [0.29, 0.62, -0.66], "end": [0.14, 0.62, -1.58] },
+      {
+        "kind": "gum",
+        "at": [-0.54, 0.79, -0.53],
+        "end": [-0.6, 0.79, -1.98],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.04
+      },
+      { "kind": "body", "at": [-0.54, 0.79, -0.53], "end": [-0.6, 0.79, -1.98], "from": 0.04 },
+      {
+        "kind": "gum",
+        "at": [-0.54, 0.79, -0.53],
+        "tip": [-0.54, 0.79, -0.53],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.04
+      },
+      { "kind": "body", "at": [-0.54, 0.79, -0.53], "until": 0.04 },
+      {
+        "kind": "gum",
+        "at": [-1.41, 0.96, -0.6],
+        "end": [-1.25, 0.96, -2.56],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.08
+      },
+      { "kind": "body", "at": [-1.41, 0.96, -0.6], "end": [-1.25, 0.96, -2.56], "from": 0.08 },
+      {
+        "kind": "gum",
+        "at": [-1.41, 0.96, -0.6],
+        "tip": [-1.41, 0.96, -0.6],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.08
+      },
+      { "kind": "body", "at": [-1.41, 0.96, -0.6], "until": 0.08 },
+      {
+        "kind": "gum",
+        "at": [-2.28, 1.13, -0.87],
+        "end": [-1.79, 1.13, -3.31],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.12
+      },
+      { "kind": "body", "at": [-2.28, 1.13, -0.87], "end": [-1.79, 1.13, -3.31], "from": 0.12 },
+      {
+        "kind": "gum",
+        "at": [-2.28, 1.13, -0.87],
+        "tip": [-2.28, 1.13, -0.87],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.12
+      },
+      { "kind": "body", "at": [-2.28, 1.13, -0.87], "until": 0.12 },
+      {
+        "kind": "gum",
+        "at": [-3.12, 1.3, -1.35],
+        "end": [-2.17, 1.3, -4.19],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.16
+      },
+      { "kind": "body", "at": [-3.12, 1.3, -1.35], "end": [-2.17, 1.3, -4.19], "from": 0.16 },
+      {
+        "kind": "gum",
+        "at": [-3.12, 1.3, -1.35],
+        "tip": [-3.12, 1.3, -1.35],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.16
+      },
+      { "kind": "body", "at": [-3.12, 1.3, -1.35], "until": 0.16 }
     ],
     "sound": "hit"
   },
   {
     "id": "355-C07",
-    "camera": {"from": [4.58, 2.19, 3.79], "to": [4.46, 1.74, 2.72], "look": [1.45, 0.94, -1.72], "endLook": [0.2, 1.19, -3.13], "fov": 53},
+    "camera": {
+      "from": [4.58, 2.19, 3.79],
+      "to": [4.46, 1.74, 2.72],
+      "look": [1.45, 0.94, -1.72],
+      "endLook": [0.2, 1.19, -3.13],
+      "fov": 53
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.58, 0, -1.56], "action": "step", "via": [1.93, 0, -1.59], "end": [1.67, 0, -1.68], "face": [-0.14, 1.31, -1.71], "endFace": [0.32, 1.4, -2.39], "aura": "ten", "beats": [{"at": 0.38, "action": "punch", "power": 0.77}, {"at": 0.72, "action": "guard", "power": 0.58}]},
-      {"role": "puppet", "at": [0.34, 0, -2.6], "action": "step", "via": [0.78, 0, -1.87], "end": [0.24, 0, -1.67], "face": [1.58, 1.39, -1.63], "beats": [{"at": 0.55, "action": "stagger", "power": 0.94}]},
-      {"role": "puppet", "at": [-5.43, -0.7, -4.11], "action": "step", "end": [-3.994, 0, -3.15], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-4.2, -0.7, -4.11], "action": "step", "end": [-3.0100000000000002, 0, -3.15], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.13, "power": 1.05},
-      {"role": "puppet", "at": [-3.12, -0.7, -4.11], "action": "step", "end": [-2.1460000000000004, 0, -3.15], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.26, "power": 1.05},
-      {"role": "puppet", "at": [-1.97, -0.7, -4.11], "action": "step", "end": [-1.226, 0, -3.15], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [1.51, -0.7, -4.11], "action": "step", "end": [1.5580000000000003, 0, -3.15], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.13, "power": 1.05},
-      {"role": "puppet", "at": [3.12, -0.7, -4.11], "action": "step", "end": [2.8460000000000005, 0, -3.15], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.26, "power": 1.05}
+      {
+        "role": "hisoka",
+        "at": [1.58, 0, -1.56],
+        "action": "step",
+        "via": [1.93, 0, -1.59],
+        "end": [1.67, 0, -1.68],
+        "face": [-0.14, 1.31, -1.71],
+        "endFace": [0.32, 1.4, -2.39],
+        "aura": "ten",
+        "beats": [
+          { "at": 0.38, "action": "punch", "power": 0.77 },
+          { "at": 0.72, "action": "guard", "power": 0.58 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [0.34, 0, -2.6],
+        "action": "step",
+        "via": [0.78, 0, -1.87],
+        "end": [0.24, 0, -1.67],
+        "face": [1.58, 1.39, -1.63],
+        "beats": [{ "at": 0.55, "action": "stagger", "power": 0.94 }]
+      },
+      {
+        "role": "puppet",
+        "at": [-5.43, -0.7, -4.11],
+        "action": "step",
+        "end": [-3.994, 0, -3.15],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-4.2, -0.7, -4.11],
+        "action": "step",
+        "end": [-3.0100000000000002, 0, -3.15],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.13,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-3.12, -0.7, -4.11],
+        "action": "step",
+        "end": [-2.1460000000000004, 0, -3.15],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.26,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-1.97, -0.7, -4.11],
+        "action": "step",
+        "end": [-1.226, 0, -3.15],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [1.51, -0.7, -4.11],
+        "action": "step",
+        "end": [1.5580000000000003, 0, -3.15],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.13,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [3.12, -0.7, -4.11],
+        "action": "step",
+        "end": [2.8460000000000005, 0, -3.15],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.26,
+        "power": 1.05
+      }
     ],
     "props": [
-      {"kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left"},
-      {"kind": "gum", "at": [0.13, 0.62, -1.17], "end": [0.31, 0.62, -0.63], "actor": 0, "hand": "left"}, {"kind": "body", "at": [0.13, 0.62, -1.17], "end": [0.31, 0.62, -0.63]},
-      {"kind": "gum", "at": [-0.69, 0.79, -1.35], "end": [-0.52, 0.79, -0.49], "actor": 0, "hand": "left"}, {"kind": "body", "at": [-0.69, 0.79, -1.35], "end": [-0.52, 0.79, -0.49]},
-      {"kind": "gum", "at": [-1.48, 0.96, -1.73], "end": [-1.39, 0.96, -0.55], "actor": 0, "hand": "left"}, {"kind": "body", "at": [-1.48, 0.96, -1.73], "end": [-1.39, 0.96, -0.55]},
-      {"kind": "gum", "at": [-2.19, 1.13, -2.3], "end": [-2.27, 1.13, -0.81], "actor": 0, "hand": "left"}, {"kind": "body", "at": [-2.19, 1.13, -2.3], "end": [-2.27, 1.13, -0.81]},
-      {"kind": "body", "at": [-2.81, 1.3, -3.04], "end": [-3.69, 0.25, 0.83]}
+      { "kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left" },
+      {
+        "kind": "gum",
+        "at": [0.13, 0.62, -1.17],
+        "end": [0.31, 0.62, -0.63],
+        "actor": 0,
+        "hand": "left"
+      },
+      { "kind": "body", "at": [0.13, 0.62, -1.17], "end": [0.31, 0.62, -0.63] },
+      {
+        "kind": "gum",
+        "at": [-0.69, 0.79, -1.35],
+        "end": [-0.52, 0.79, -0.49],
+        "actor": 0,
+        "hand": "left"
+      },
+      { "kind": "body", "at": [-0.69, 0.79, -1.35], "end": [-0.52, 0.79, -0.49] },
+      {
+        "kind": "gum",
+        "at": [-1.48, 0.96, -1.73],
+        "end": [-1.39, 0.96, -0.55],
+        "actor": 0,
+        "hand": "left"
+      },
+      { "kind": "body", "at": [-1.48, 0.96, -1.73], "end": [-1.39, 0.96, -0.55] },
+      {
+        "kind": "gum",
+        "at": [-2.19, 1.13, -2.3],
+        "end": [-2.27, 1.13, -0.81],
+        "actor": 0,
+        "hand": "left"
+      },
+      { "kind": "body", "at": [-2.19, 1.13, -2.3], "end": [-2.27, 1.13, -0.81] },
+      { "kind": "body", "at": [-2.81, 1.3, -3.04], "end": [-3.69, 0.25, 0.83] }
     ],
     "sound": "hit"
   },
   {
     "id": "355-C08",
-    "camera": {"from": [-0.73, 0.92, -5.94], "to": [-2.11, -0.07, -5.08], "look": [-1.12, 0.82, -5.46], "endLook": [-2.91, -0.14, -4.73], "fov": 50},
+    "camera": {
+      "from": [-0.73, 0.92, -5.94],
+      "to": [-2.11, -0.07, -5.08],
+      "look": [-1.12, 0.82, -5.46],
+      "endLook": [-2.91, -0.14, -4.73],
+      "fov": 50
+    },
     "actors": [
-      {"role": "civil", "at": [-1.16, -0.7, -5.72], "action": "step", "via": [-1.85, -0.7, -5.06], "end": [-2.5, -0.7, -4.73], "face": [-2.92, 0.19, -4.57], "beats": [{"at": 0.27, "action": "stagger", "power": 0.6}, {"at": 0.49, "action": "step", "power": 1.29}, {"at": 0.69, "action": "crouch", "power": 0.76}]},
-      {"role": "puppet", "at": [-2.24, -0.7, -5.83], "action": "step", "via": [-1.66, -0.7, -5.36], "end": [-0.36, -0.7, -4.06], "face": [1.53, 1.39, -1.73], "start": 0.25},
-      {"role": "puppet", "at": [-1.69, -0.7, -5.74], "action": "step", "via": [-1.66, -0.7, -4.95], "end": [-1.18, -0.7, -4.04], "face": [1.53, 1.39, -1.73], "start": 0.1},
-      {"role": "puppet", "at": [-2.91, -0.7, -4.76], "action": "lie", "face": [-4.18, -0.16, -4.6], "headlessFrom": 0},
-      {"role": "puppet", "at": [-4.7, -0.7, -6.27], "action": "step", "end": [-3.41, 0, -3.28], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-3.27, -0.7, -6.27], "action": "step", "end": [-2.266, 0, -3.28], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.07, "power": 1.05},
-      {"role": "puppet", "at": [-2.6, -0.7, -6.27], "action": "step", "end": [-1.73, 0, -3.28], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.14, "power": 1.05},
-      {"role": "puppet", "at": [0.27, -0.7, -6.27], "action": "step", "end": [0.5660000000000001, 0, -3.28], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [1.54, -0.7, -6.27], "action": "step", "end": [1.5820000000000003, 0, -3.28], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.07, "power": 1.05}
+      {
+        "role": "civil",
+        "at": [-1.16, -0.7, -5.72],
+        "action": "step",
+        "via": [-1.85, -0.7, -5.06],
+        "end": [-2.5, -0.7, -4.73],
+        "face": [-2.92, 0.19, -4.57],
+        "beats": [
+          { "at": 0.27, "action": "stagger", "power": 0.6 },
+          { "at": 0.49, "action": "step", "power": 1.29 },
+          { "at": 0.69, "action": "crouch", "power": 0.76 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [-2.24, -0.7, -5.83],
+        "action": "step",
+        "via": [-1.66, -0.7, -5.36],
+        "end": [-0.36, -0.7, -4.06],
+        "face": [1.53, 1.39, -1.73],
+        "start": 0.25
+      },
+      {
+        "role": "puppet",
+        "at": [-1.69, -0.7, -5.74],
+        "action": "step",
+        "via": [-1.66, -0.7, -4.95],
+        "end": [-1.18, -0.7, -4.04],
+        "face": [1.53, 1.39, -1.73],
+        "start": 0.1
+      },
+      {
+        "role": "puppet",
+        "at": [-2.91, -0.7, -4.76],
+        "action": "lie",
+        "face": [-4.18, -0.16, -4.6],
+        "headlessFrom": 0
+      },
+      {
+        "role": "puppet",
+        "at": [-4.7, -0.7, -6.27],
+        "action": "step",
+        "end": [-3.41, 0, -3.28],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-3.27, -0.7, -6.27],
+        "action": "step",
+        "end": [-2.266, 0, -3.28],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.07,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-2.6, -0.7, -6.27],
+        "action": "step",
+        "end": [-1.73, 0, -3.28],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.14,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [0.27, -0.7, -6.27],
+        "action": "step",
+        "end": [0.5660000000000001, 0, -3.28],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [1.54, -0.7, -6.27],
+        "action": "step",
+        "end": [1.5820000000000003, 0, -3.28],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.07,
+        "power": 1.05
+      }
     ],
     "sound": "foot"
   },
   {
     "id": "355-C09",
-    "camera": {"from": [2.41, 1.31, 0.11], "to": [2.94, 1.52, -0.39], "look": [1.39, 1.03, -1.72], "endLook": [1.35, 1.2, -1.98], "fov": 45},
+    "camera": {
+      "from": [2.41, 1.31, 0.11],
+      "to": [2.94, 1.52, -0.39],
+      "look": [1.39, 1.03, -1.72],
+      "endLook": [1.35, 1.2, -1.98],
+      "fov": 45
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.67, 0, -1.68], "action": "guard", "via": [1.46, 0, -1.75], "end": [1.72, 0, -1.61], "face": [0.27, 1.47, -2.36], "endFace": [0.39, 1.13, -2.08], "aura": "ten", "beats": [{"at": 0.18, "action": "punch", "power": 0.65}, {"at": 0.51, "action": "step", "power": 0.81}, {"at": 0.74, "action": "pull", "power": 0.81}]},
-      {"role": "puppet", "at": [0.43, 0, -2.78], "action": "step", "via": [0.66, 0, -2.11], "end": [-0.01, 0, -2.06], "face": [1.65, 1.36, -1.63], "beats": [{"at": 0.28, "action": "reach", "power": 0.8}, {"at": 0.47, "action": "stagger", "power": 1.01}]},
-      {"role": "puppet", "at": [-3.17, -0.7, -4.3], "action": "step", "end": [-2.186, 0, -3.25], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-2.31, -0.7, -4.3], "action": "step", "end": [-1.4980000000000002, 0, -3.25], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.09, "power": 1.05},
-      {"role": "puppet", "at": [-0.7, -0.7, -4.3], "action": "step", "end": [-0.20999999999999996, 0, -3.25], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.18, "power": 1.05},
-      {"role": "puppet", "at": [1.41, -0.7, -4.3], "action": "step", "end": [1.4779999999999998, 0, -3.25], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [2.85, -0.7, -4.3], "action": "step", "end": [2.6300000000000003, 0, -3.25], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.09, "power": 1.05}
+      {
+        "role": "hisoka",
+        "at": [1.67, 0, -1.68],
+        "action": "guard",
+        "via": [1.46, 0, -1.75],
+        "end": [1.72, 0, -1.61],
+        "face": [0.27, 1.47, -2.36],
+        "endFace": [0.39, 1.13, -2.08],
+        "aura": "ten",
+        "beats": [
+          { "at": 0.18, "action": "punch", "power": 0.65 },
+          { "at": 0.51, "action": "step", "power": 0.81 },
+          { "at": 0.74, "action": "pull", "power": 0.81 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [0.43, 0, -2.78],
+        "action": "step",
+        "via": [0.66, 0, -2.11],
+        "end": [-0.01, 0, -2.06],
+        "face": [1.65, 1.36, -1.63],
+        "beats": [
+          { "at": 0.28, "action": "reach", "power": 0.8 },
+          { "at": 0.47, "action": "stagger", "power": 1.01 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [-3.17, -0.7, -4.3],
+        "action": "step",
+        "end": [-2.186, 0, -3.25],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-2.31, -0.7, -4.3],
+        "action": "step",
+        "end": [-1.4980000000000002, 0, -3.25],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.09,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-0.7, -0.7, -4.3],
+        "action": "step",
+        "end": [-0.20999999999999996, 0, -3.25],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.18,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [1.41, -0.7, -4.3],
+        "action": "step",
+        "end": [1.4779999999999998, 0, -3.25],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [2.85, -0.7, -4.3],
+        "action": "step",
+        "end": [2.6300000000000003, 0, -3.25],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.09,
+        "power": 1.05
+      }
     ],
     "props": [
-      {"kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left"},
-      {"kind": "gum", "at": [0.31, 0.62, -0.63], "end": [0.59, 0.62, -0.27], "actor": 0, "hand": "left"}, {"kind": "body", "at": [0.31, 0.62, -0.63], "end": [0.59, 0.62, -0.27]},
-      {"kind": "gum", "at": [-0.52, 0.79, -0.49], "end": [-0.15, 0.79, 0.12], "actor": 0, "hand": "left", "from": 0.02}, {"kind": "body", "at": [-0.52, 0.79, -0.49], "end": [-0.15, 0.79, 0.12], "from": 0.02},
-      {"kind": "gum", "at": [-0.52, 0.79, -0.49], "tip": [-0.52, 0.79, -0.49], "actor": 0, "hand": "left", "until": 0.02}, {"kind": "body", "at": [-0.52, 0.79, -0.49], "until": 0.02},
-      {"kind": "gum", "at": [-1.39, 0.96, -0.55], "end": [-1.0, 0.96, 0.34], "actor": 0, "hand": "left", "from": 0.03}, {"kind": "body", "at": [-1.39, 0.96, -0.55], "end": [-1.0, 0.96, 0.34], "from": 0.03},
-      {"kind": "gum", "at": [-1.39, 0.96, -0.55], "tip": [-1.39, 0.96, -0.55], "actor": 0, "hand": "left", "until": 0.03}, {"kind": "body", "at": [-1.39, 0.96, -0.55], "until": 0.03},
-      {"kind": "gum", "at": [-2.27, 1.13, -0.81], "end": [-1.91, 1.13, 0.36], "actor": 0, "hand": "left", "from": 0.05}, {"kind": "body", "at": [-2.27, 1.13, -0.81], "end": [-1.91, 1.13, 0.36], "from": 0.05},
-      {"kind": "gum", "at": [-2.27, 1.13, -0.81], "tip": [-2.27, 1.13, -0.81], "actor": 0, "hand": "left", "until": 0.05}, {"kind": "body", "at": [-2.27, 1.13, -0.81], "until": 0.05}
+      { "kind": "head", "at": [1.6, 1.05, -1.35], "actor": 0, "hand": "left" },
+      {
+        "kind": "gum",
+        "at": [0.31, 0.62, -0.63],
+        "end": [0.59, 0.62, -0.27],
+        "actor": 0,
+        "hand": "left"
+      },
+      { "kind": "body", "at": [0.31, 0.62, -0.63], "end": [0.59, 0.62, -0.27] },
+      {
+        "kind": "gum",
+        "at": [-0.52, 0.79, -0.49],
+        "end": [-0.15, 0.79, 0.12],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.02
+      },
+      { "kind": "body", "at": [-0.52, 0.79, -0.49], "end": [-0.15, 0.79, 0.12], "from": 0.02 },
+      {
+        "kind": "gum",
+        "at": [-0.52, 0.79, -0.49],
+        "tip": [-0.52, 0.79, -0.49],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.02
+      },
+      { "kind": "body", "at": [-0.52, 0.79, -0.49], "until": 0.02 },
+      {
+        "kind": "gum",
+        "at": [-1.39, 0.96, -0.55],
+        "end": [-1.0, 0.96, 0.34],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.03
+      },
+      { "kind": "body", "at": [-1.39, 0.96, -0.55], "end": [-1.0, 0.96, 0.34], "from": 0.03 },
+      {
+        "kind": "gum",
+        "at": [-1.39, 0.96, -0.55],
+        "tip": [-1.39, 0.96, -0.55],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.03
+      },
+      { "kind": "body", "at": [-1.39, 0.96, -0.55], "until": 0.03 },
+      {
+        "kind": "gum",
+        "at": [-2.27, 1.13, -0.81],
+        "end": [-1.91, 1.13, 0.36],
+        "actor": 0,
+        "hand": "left",
+        "from": 0.05
+      },
+      { "kind": "body", "at": [-2.27, 1.13, -0.81], "end": [-1.91, 1.13, 0.36], "from": 0.05 },
+      {
+        "kind": "gum",
+        "at": [-2.27, 1.13, -0.81],
+        "tip": [-2.27, 1.13, -0.81],
+        "actor": 0,
+        "hand": "left",
+        "until": 0.05
+      },
+      { "kind": "body", "at": [-2.27, 1.13, -0.81], "until": 0.05 }
     ],
     "sound": "hit"
   },
   {
     "id": "355-C10",
-    "camera": {"from": [3.21, 0.19, -0.9], "to": [2.97, 1.15, -1.76], "look": [1.63, 0.27, -1.68], "endLook": [1.44, 1.27, -1.79], "fov": 43},
+    "camera": {
+      "from": [3.21, 0.19, -0.9],
+      "to": [2.97, 1.15, -1.76],
+      "look": [1.63, 0.27, -1.68],
+      "endLook": [1.44, 1.27, -1.79],
+      "fov": 43
+    },
     "actors": [
-      {"role": "hisoka", "at": [1.72, 0, -1.61], "action": "step", "via": [1.93, 0, -1.8], "end": [1.63, 0, -1.62], "face": [0.35, 1.36, -2.13], "endFace": [0.82, 1.46, -1.97], "aura": "ten", "beats": [{"at": 0.23, "action": "stagger", "power": 0.37}, {"at": 0.5, "action": "show", "power": 0.91}]},
-      {"role": "puppet", "at": [0.44, 0, -2.54], "action": "reach", "via": [0.91, 0, -2.22], "end": [0.57, 0, -2.34], "face": [1.61, 1.33, -1.66], "beats": [{"at": 0.54, "action": "stagger", "power": 0.59}]},
-      {"role": "puppet", "at": [-3.52, -0.7, -4.37], "action": "step", "end": [-2.466, 0, -3.54], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05},
-      {"role": "puppet", "at": [-2.58, -0.7, -4.37], "action": "step", "end": [-1.714, 0, -3.54], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.08, "power": 1.05},
-      {"role": "puppet", "at": [-1.45, -0.7, -4.37], "action": "step", "end": [-0.8099999999999999, 0, -3.54], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.16, "power": 1.05},
-      {"role": "puppet", "at": [0.18, -0.7, -4.37], "action": "step", "end": [0.494, 0, -3.54], "face": [1.6, 1.4, -1.4], "endAction": "reach", "switchAt": 0.72, "start": 0.0, "power": 1.05}
+      {
+        "role": "hisoka",
+        "at": [1.72, 0, -1.61],
+        "action": "step",
+        "via": [1.93, 0, -1.8],
+        "end": [1.63, 0, -1.62],
+        "face": [0.35, 1.36, -2.13],
+        "endFace": [0.82, 1.46, -1.97],
+        "aura": "ten",
+        "beats": [
+          { "at": 0.23, "action": "stagger", "power": 0.37 },
+          { "at": 0.5, "action": "show", "power": 0.91 }
+        ]
+      },
+      {
+        "role": "puppet",
+        "at": [0.44, 0, -2.54],
+        "action": "reach",
+        "via": [0.91, 0, -2.22],
+        "end": [0.57, 0, -2.34],
+        "face": [1.61, 1.33, -1.66],
+        "beats": [{ "at": 0.54, "action": "stagger", "power": 0.59 }]
+      },
+      {
+        "role": "puppet",
+        "at": [-3.52, -0.7, -4.37],
+        "action": "step",
+        "end": [-2.466, 0, -3.54],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-2.58, -0.7, -4.37],
+        "action": "step",
+        "end": [-1.714, 0, -3.54],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.08,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [-1.45, -0.7, -4.37],
+        "action": "step",
+        "end": [-0.8099999999999999, 0, -3.54],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.16,
+        "power": 1.05
+      },
+      {
+        "role": "puppet",
+        "at": [0.18, -0.7, -4.37],
+        "action": "step",
+        "end": [0.494, 0, -3.54],
+        "face": [1.6, 1.4, -1.4],
+        "endAction": "reach",
+        "switchAt": 0.72,
+        "start": 0.0,
+        "power": 1.05
+      }
     ],
     "props": [
-      {"kind": "head", "at": [-0.48, 0.82, -1.89], "end": [0.26, 1.03, -1.8]},
-      {"kind": "gum", "at": [-0.48, 0.82, -1.89], "end": [0.26, 1.03, -1.8], "actor": 0, "hand": "left"}
+      { "kind": "head", "at": [-0.48, 0.82, -1.89], "end": [0.26, 1.03, -1.8] },
+      {
+        "kind": "gum",
+        "at": [-0.48, 0.82, -1.89],
+        "end": [0.26, 1.03, -1.8],
+        "actor": 0,
+        "hand": "left"
+      }
     ],
     "sound": "gum"
   }

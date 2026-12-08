@@ -1,18 +1,54 @@
 [
   {
-    "number": 129, "point": 15110, "frames": 84, "sourceFrames": 84,
-    "titre": "Zushi soupçonne un fil caché à l’In", "room": "hall", "broadcast": true,
+    "number": 129,
+    "point": 15110,
+    "frames": 84,
+    "sourceFrames": 84,
+    "titre": "Zushi soupçonne un fil caché à l’In",
+    "room": "hall",
+    "broadcast": true,
     "speech": [
-      {"speaker": "zushi", "in": 4, "out": 43, "en": "Bungee Gum hidden with In?", "fr": "Son Bungee Gum, caché avec l’In ?"},
-      {"speaker": "wing", "in": 46, "out": 82, "en": "Watch their backs.", "fr": "Regarde leur dos."}
+      {
+        "speaker": "zushi",
+        "in": 4,
+        "out": 43,
+        "en": "Bungee Gum hidden with In?",
+        "fr": "Son Bungee Gum, caché avec l’In ?"
+      },
+      {
+        "speaker": "wing",
+        "in": 46,
+        "out": 82,
+        "en": "Watch their backs.",
+        "fr": "Regarde leur dos."
+      }
     ]
   },
   {
-    "number": 130, "point": 15479, "frames": 168, "sourceFrames": 168,
-    "titre": "Zushi et Wing vérifient la trajectoire du groupe", "room": "hall", "broadcast": true,
+    "number": 130,
+    "point": 15479,
+    "frames": 168,
+    "sourceFrames": 168,
+    "titre": "Zushi et Wing vérifient la trajectoire du groupe",
+    "room": "hall",
+    "broadcast": true,
     "speech": [
-      {"speaker": "zushi", "in": 6, "out": 68, "en": "They all flew together! He made his own opening.", "fr": "Ils ont tous décollé ensemble !\nIl s’est créé une ouverture."},
-      {"speaker": "wing", "in": 72, "out": 164, "en": "The pull fits Bungee Gum. Gyo could show us the line up close.", "spoken": "The pull fits Bungee Gum. Gyoh could show us the line up close.", "caption": "The pull fits Bungee Gum.\nGyo could show us the line up close.", "fr": "Le Bungee Gum expliquerait la traction.\nDe près, le Gyo pourrait révéler le fil."}
+      {
+        "speaker": "zushi",
+        "in": 6,
+        "out": 68,
+        "en": "They all flew together! He made his own opening.",
+        "fr": "Ils ont tous décollé ensemble !\nIl s’est créé une ouverture."
+      },
+      {
+        "speaker": "wing",
+        "in": 72,
+        "out": 164,
+        "en": "The pull fits Bungee Gum. Gyo could show us the line up close.",
+        "spoken": "The pull fits Bungee Gum. Gyoh could show us the line up close.",
+        "caption": "The pull fits Bungee Gum.\nGyo could show us the line up close.",
+        "fr": "Le Bungee Gum expliquerait la traction.\nDe près, le Gyo pourrait révéler le fil."
+      }
     ]
   }
 ]

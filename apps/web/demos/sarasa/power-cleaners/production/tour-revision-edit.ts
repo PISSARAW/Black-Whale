@@ -9,10 +9,14 @@ const changes: Record<string, Partial<PrologueCue>> = {
   'P3-10': { stop: morph },
   'P3-09': { start: morph },
 }
-export const revisedCues = [...mangaCues, ...codaCues].map((cue) => ({ ...cue, ...changes[cue.id] }))
+export const revisedCues = [...mangaCues, ...codaCues].map((cue) => ({
+  ...cue,
+  ...changes[cue.id],
+}))
 
 export function revisedTime(id: string, time: number) {
   // Retain the timing of the final lock while giving the colored shock wave an earlier attack.
-  if (id === 'P2-05' && time > 0.75) return time + 0.16 * Math.sin(Math.PI * Math.min(1, (time - 0.75) / 0.625))
+  if (id === 'P2-05' && time > 0.75)
+    return time + 0.16 * Math.sin(Math.PI * Math.min(1, (time - 0.75) / 0.625))
   return time
 }

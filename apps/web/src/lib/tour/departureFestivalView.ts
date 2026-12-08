@@ -25,12 +25,12 @@ function stageCanopy(into: BanquetDetailBuilder) {
 }
 
 function stageForeground(into: BanquetDetailBuilder) {
-  into.box([15.4, 0.58, 5.2], { at: [0, -0.290, 0], colour: timber })
+  into.box([15.4, 0.58, 5.2], { at: [0, -0.29, 0], colour: timber })
   into.box([15.48, 0.04, 5.24], { at: [0, -0.028, 0], colour: 0xa08970 })
   for (let index = 0; index < 4; index++) {
     const height = 0.14 * (4 - index)
-    into.box([6.25, height, 0.40], {
-      at: [0, -0.58 + height / 2, 2.80 + index * 0.4],
+    into.box([6.25, height, 0.4], {
+      at: [0, -0.58 + height / 2, 2.8 + index * 0.4],
       colour: brick,
     })
   }

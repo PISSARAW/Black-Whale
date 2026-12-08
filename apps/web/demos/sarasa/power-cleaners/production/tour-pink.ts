@@ -2,7 +2,7 @@ import * as T from 'three'
 import { part, placeWorld, preserveRig, reachJoint } from './tour-pose'
 
 const smooth = T.MathUtils.smoothstep
-const mix = T.MathUtils.lerp
+
 const floor = -0.02
 const down = new T.Vector3(0, -6.4, 0)
 const tau = Math.PI * 2
@@ -29,9 +29,11 @@ type Location = [number, number, number]
 function crouch(
   figure: T.Object3D,
   hipHeight: number,
-  feet: [Location, Location],
-  knees: [Location, Location],
-  rearFootPitch = 0,
+  {
+    feet,
+    knees,
+    rearFootPitch = 0,
+  }: { feet: [Location, Location]; knees: [Location, Location]; rearFootPitch?: number },
 ) {
   const handles = [reachJoint(figure, 'leg', 'left'), reachJoint(figure, 'leg', 'right')]
   const hip = part(figure, 'hip-left')!
@@ -95,19 +97,17 @@ export function stagePinkCivil(scene: T.Scene, camera: T.PerspectiveCamera) {
   const head = part(pink, 'head')!
   const skirt = part(pink, 'manga-jupe-mobile')
   const restore = preserveRig(pink)
-  const ground = crouch(
-    pink,
-    0.51,
-    [
+  const ground = crouch(pink, 0.51, {
+    feet: [
       [-0.88, 0.116, 0.12],
       [-0.21, 0.085, 0.53],
     ],
-    [
+    knees: [
       [-0.65, 0.043, 0.38],
       [-0.14, 0.46, 0.83],
     ],
-    0.63,
-  )
+    rearFootPitch: 0.63,
+  })
   const hands = [reachJoint(pink, 'arm', 'left'), reachJoint(pink, 'arm', 'right')]
   const poles = [new T.Vector3(-0.84, 0.42, 0.6), new T.Vector3(-0.04, 0.49, 0.43)]
   const rim = finalCut
@@ -279,42 +279,36 @@ export function stagePinkShield(scene: T.Scene) {
   child.scale.multiplyScalar(0.77)
   const motherPose = preserveRig(mother)
   const pinkPose = preserveRig(pink)
-  const pinkGround = crouch(
-    pink,
-    0.53,
-    [
+  const pinkGround = crouch(pink, 0.53, {
+    feet: [
       [0.23, 0.09, -0.24],
       [0.79, 0.09, 0.63],
     ],
-    [
+    knees: [
       [0.16, 0.085, 0.42],
       [0.73, 0.51, 0.73],
     ],
-  )
-  const motherGround = crouch(
-    mother,
-    0.4,
-    [
+  })
+  const motherGround = crouch(mother, 0.4, {
+    feet: [
       [-1.18, 0.075, -0.12],
       [-0.86, 0.075, 0.36],
     ],
-    [
+    knees: [
       [-1.13, 0.087, 0.58],
       [-0.71, 0.36, 0.48],
     ],
-  )
-  const childGround = crouch(
-    child,
-    0.32,
-    [
+  })
+  const childGround = crouch(child, 0.32, {
+    feet: [
       [-0.84, 0.068, 0.59],
       [-0.59, 0.068, 0.7],
     ],
-    [
+    knees: [
       [-0.83, 0.069, 1.08],
       [-0.55, 0.09, 1.08],
     ],
-  )
+  })
   pinkGround()
   motherGround()
   childGround()

@@ -10,22 +10,22 @@ const chair = 2.71
 const latch = 5.38
 
 function listen(t: number, { nasubi }: Hall) {
-  const chairNoise = arc(t, [chair, chair + .23, chair + .39, chair + .84])
-  const follows = arc(t, [3.30, 3.95, 5.22, 5.76])
-  const looksDown = arc(t, [latch + .19, latch + .78, 7.89, 8.65])
+  const chairNoise = arc(t, [chair, chair + 0.23, chair + 0.39, chair + 0.84])
+  const follows = arc(t, [3.3, 3.95, 5.22, 5.76])
+  const looksDown = arc(t, [latch + 0.19, latch + 0.78, 7.89, 8.65])
   const chooses = ease(8.12, 9.48, t)
-  nasubi.rig.figure.rotation.x += .055 * looksDown - .036 * chooses
-  nasubi.head.rotation.y += .244 * follows - .452 * looksDown
-  nasubi.head.rotation.x += -.042 + .112 * looksDown - .061 * chooses
-  nasubi.head.rotation.z -= .031 * chairNoise + .037 * looksDown
+  nasubi.rig.figure.rotation.x += 0.055 * looksDown - 0.036 * chooses
+  nasubi.head.rotation.y += 0.244 * follows - 0.452 * looksDown
+  nasubi.head.rotation.x += -0.042 + 0.112 * looksDown - 0.061 * chooses
+  nasubi.head.rotation.z -= 0.031 * chairNoise + 0.037 * looksDown
   face(nasubi, {
     t: 26.38 + t,
-    look: .12 + .7 * follows - .83 * looksDown,
+    look: 0.12 + 0.7 * follows - 0.83 * looksDown,
     details: {
-      eye: .76 + .19 * chairNoise - .19 * looksDown + .16 * chooses,
-      gazeY: .005 - .014 * looksDown,
-      brow: .14 + .23 * chairNoise + .23 * follows + .11 * looksDown,
-      mouthPress: .12 + .19 * follows + .11 * looksDown,
+      eye: 0.76 + 0.19 * chairNoise - 0.19 * looksDown + 0.16 * chooses,
+      gazeY: 0.005 - 0.014 * looksDown,
+      brow: 0.14 + 0.23 * chairNoise + 0.23 * follows + 0.11 * looksDown,
+      mouthPress: 0.12 + 0.19 * follows + 0.11 * looksDown,
     },
   })
 }
@@ -35,16 +35,16 @@ function glassAct(t: number, glass: Glass, { nasubi }: Hall) {
   const tremor = Math.sin(ring * 67) * Math.exp(-7.2 * ring)
   const lift = arc(t, [6.02, 6.88, 7.38, 8.39])
   const grip = arc(t, [5.88, 6.63, 8.39, 8.94])
-  glass.root.position.copy(table).add(v(.33 * lift + .0024 * tremor, .25 * lift, -.18 * lift))
-  glass.root.rotation.set(.023 * tremor + .115 * lift, .16 * lift, -.08 * lift + .016 * tremor)
-  glass.fill.rotation.set(.025 * lift, 0, -.033 * lift + .06 * tremor)
+  glass.root.position.copy(table).add(v(0.33 * lift + 0.0024 * tremor, 0.25 * lift, -0.18 * lift))
+  glass.root.rotation.set(0.023 * tremor + 0.115 * lift, 0.16 * lift, -0.08 * lift + 0.016 * tremor)
+  glass.fill.rotation.set(0.025 * lift, 0, -0.033 * lift + 0.06 * tremor)
   const rim = glass.rim.material as THREE.MeshStandardMaterial
   rim.emissive.setHex(0xffc480)
-  rim.emissiveIntensity = .11 + .12 * lift + .045 * Math.abs(tremor)
+  rim.emissiveIntensity = 0.11 + 0.12 * lift + 0.045 * Math.abs(tremor)
   bookHand(nasubi, 0, {
-    at: glass.root.localToWorld(v(.045, .069, .028)),
-    amount: grip * .97,
-    yaw: -.97,
+    at: glass.root.localToWorld(v(0.045, 0.069, 0.028)),
+    amount: grip * 0.97,
+    yaw: -0.97,
   })
 }
 

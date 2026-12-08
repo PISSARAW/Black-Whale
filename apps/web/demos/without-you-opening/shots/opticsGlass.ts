@@ -3,8 +3,13 @@ import { Reflector } from 'three/addons/objects/Reflector.js'
 
 const shader = {
   name: 'SmokedBanquetWindow',
-  uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, silvering: { value: 1 } },
-  vertexShader: /* glsl */`
+  uniforms: {
+    color: { value: null },
+    tDiffuse: { value: null },
+    textureMatrix: { value: null },
+    silvering: { value: 1 },
+  },
+  vertexShader: /* glsl */ `
     uniform mat4 textureMatrix;
     varying vec4 projected;
     varying vec2 surface;
@@ -14,7 +19,7 @@ const shader = {
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
   `,
-  fragmentShader: /* glsl */`
+  fragmentShader: /* glsl */ `
     uniform sampler2D tDiffuse;
     uniform float silvering;
     varying vec4 projected;
@@ -31,14 +36,24 @@ const shader = {
   `,
 }
 
-export function smokedWindow(renderer: THREE.WebGLRenderer, scene: THREE.Scene, mark: {
-  at: THREE.Vector3; yaw: number; width: number; height: number
-}) {
+export function smokedWindow(
+  renderer: THREE.WebGLRenderer,
+  scene: THREE.Scene,
+  mark: {
+    at: THREE.Vector3
+    yaw: number
+    width: number
+    height: number
+  },
+) {
   const { at, yaw, width, height } = mark
   const size = renderer.getDrawingBufferSize(new THREE.Vector2())
   const panel = new Reflector(new THREE.PlaneGeometry(width, height), {
-    shader, textureWidth: Math.round(size.x * .73), textureHeight: Math.round(size.y * .73),
-    clipBias: .002, multisample: 0,
+    shader,
+    textureWidth: Math.round(size.x * 0.73),
+    textureHeight: Math.round(size.y * 0.73),
+    clipBias: 0.002,
+    multisample: 0,
   })
   const material = panel.material as THREE.ShaderMaterial
   material.transparent = true
@@ -47,14 +62,16 @@ export function smokedWindow(renderer: THREE.WebGLRenderer, scene: THREE.Scene, 
   root.position.copy(at)
   root.rotation.y = yaw
   root.add(panel)
-  const metal = new THREE.MeshStandardMaterial({ color: 0x554038, roughness: .5, metalness: .52 })
+  const metal = new THREE.MeshStandardMaterial({ color: 0x554038, roughness: 0.5, metalness: 0.52 })
   for (const edge of [-1, 1]) {
-    const upright = new THREE.Mesh(new THREE.BoxGeometry(.067, height + .116, .088), metal)
-    upright.position.x = edge * (width / 2 + .027)
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(width, .075, .09), metal)
-    rail.position.y = edge * (height / 2 + .033)
+    const upright = new THREE.Mesh(new THREE.BoxGeometry(0.067, height + 0.116, 0.088), metal)
+    upright.position.x = edge * (width / 2 + 0.027)
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(width, 0.075, 0.09), metal)
+    rail.position.y = edge * (height / 2 + 0.033)
     root.add(upright, rail)
   }
   scene.add(root)
-  return (amount: number) => { material.uniforms.silvering!.value = amount }
+  return (amount: number) => {
+    material.uniforms.silvering!.value = amount
+  }
 }

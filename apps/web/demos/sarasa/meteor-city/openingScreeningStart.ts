@@ -2,13 +2,9 @@ import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
 import { addHumanHandRig, humanHandRig } from '../../../src/lib/tour/humanHandRig'
 import { dustInBeam } from './openingProjectionDust'
-import { prepareLapCloth } from './openingAuditoriumClothes'
 import { buildAuditorium } from './auditorium'
-import { buildFounder, buildSupporting } from './cast/castModel'
+import { buildSupporting } from './cast/castModel'
 import { ensembleSupporting } from './cast/ensembleSupporting'
-import { foundersKuroro } from './cast/foundersKuroro'
-import { foundersUvo } from './cast/foundersUvo'
-import { namedSupporting } from './cast/namedSupporting'
 import { placeKuroroFoot } from './kuroroFootPlacement'
 import { prepareDinoBook } from './openingFirstScriptBook'
 import { addInvitationActor } from './openingInvitationStreet'
@@ -20,16 +16,26 @@ import { box } from './openingSet'
 import { hallCut, outsideCamera } from './openingScreeningCamera'
 import { hallCamera } from './openingProjectionCamera'
 import { dressScreeningRizole } from './openingScreeningWelcome'
+import { auditoriumCrowd, child } from './openingScreeningAudience'
+
 export { hallCamera } from './openingProjectionCamera'
 
 const { lerp, smoothstep } = THREE.MathUtils
+
 const switchAt = 13.11
+
 const floorAtProjector = 3.024
+
 const lampAt = new THREE.Vector3(0.54, floorAtProjector + 1.081, 13.247)
+
 const imageAt = new THREE.Vector3(0, 4.2, -13.61)
+
 const imageStarts = 16.3125
+
 const helperDesign = ensembleSupporting.find((item) => item.id === 'market-porter')!
+
 type Voice = readonly (number | undefined)[]
+
 type Route = Parameters<typeof pacePaku>[2]['route']
 
 function projectorBeam() {
@@ -69,64 +75,11 @@ function projectorBeam() {
   return beam
 }
 
-const crowdTypes = [
+export const crowdTypes = [
   'first-auditorium-volunteer',
   'young-auditorium-spectator',
   'older-auditorium-spectator',
 ].map((id) => ensembleSupporting.find((item) => item.id === id)!)
-
-function child(scene: THREE.Scene, name: string) {
-  const founder = [...foundersKuroro, ...foundersUvo].find((item) => item.id === name)
-  const model = founder
-    ? buildFounder(founder, 'child')
-    : buildSupporting(namedSupporting.find((item) => item.id === name)!)
-  return addInvitationActor(scene, model)
-}
-
-function auditoriumCrowd(scene: THREE.Scene) {
-  const rowWidths: readonly (readonly number[])[] = [
-    [-5.0, -3.8, -2.55, -1.75, -1.10, 0.98, 1.60, 2.3, 3.5, 4.9],
-    [-5.7, -4.7, -3.45, -2.2, -1.15, 1.07, 2.05, 2.9, 3.9, 5.4],
-    [-5.3, -3.9, -2.63, -1.54, -1.04, 1.07, 2.1, 3.18, 4.55],
-    [-5.95, -4.8, -3.6, -2.1, -1.15, 1.02, 1.7, 3.05, 4.2],
-    [-5.2, -3.8, -2.4, -1.08, 1.04, 2.13, 3.8, 5.14],
-    ...Array.from({ length: 7 }, (_, row) =>
-      [-5.5, -3.7, -1.48, 1.34, 3.2, 5.65].map((x) => x + (row % 3 - 1) * 0.23),
-    ),
-  ]
-  const principals = ['chrollo-lucilfer', 'pakunoda', 'sarasa', 'sheila'].map((name) =>
-    child(scene, name),
-  )
-  const coats = [0x91857c, 0x7f875b, 0x917775, 0x61828a, 0x916a4f, 0x8881a2]
-  return rowWidths.flatMap((xs, row) =>
-    xs.map((x, index) => {
-      const guest = crowdTypes[(row * 2 + index) % crowdTypes.length]
-      const lead = row === 0 && index >= 2 && index < 6 ? principals[index - 2] : null
-      const cast =
-        lead?.cast ??
-        buildSupporting(
-          {
-            ...guest,
-            id: `audience-${row}-${index}`,
-            profile: { ...guest.profile, jacket: coats[(index * 7 + row * 3) % coats.length] },
-          },
-          'seated',
-        )
-      if (!lead) scene.add(cast.model.root)
-      const z = -5.13 + row * 1.49 + 0.065
-      const level = (row + 1) * 0.252
-      return {
-        x,
-        z,
-        level,
-        cast,
-        lead,
-        cloth: lead && prepareLapCloth(cast),
-        phase: row * 0.52 + index * 0.29,
-      }
-    }),
-  )
-}
 
 function aisleRoute(index: number) {
   const x = index % 2 ? 0.33 : -0.33
@@ -188,11 +141,14 @@ export function prepareHall() {
   room.add(beam, lens)
   const rizole = child(room, 'lisores')
   dressScreeningRizole(rizole.cast)
-  const helper = addInvitationActor(room, buildSupporting({
-    ...helperDesign,
-    id: 'auditorium-projection-assistant',
-    decorate: undefined,
-  }))
+  const helper = addInvitationActor(
+    room,
+    buildSupporting({
+      ...helperDesign,
+      id: 'auditorium-projection-assistant',
+      decorate: undefined,
+    }),
+  )
   const balcony = [-6.6, -4.9, -3, 2.5, 4.65, 6.6].map((x, index) => {
     const guest = buildSupporting(crowdTypes[index % crowdTypes.length])
     room.add(guest.model.root)
@@ -236,6 +192,7 @@ export function prepareHall() {
     book,
   }
 }
+
 type Hall = ReturnType<typeof prepareHall>
 
 function aisleFloor(z: number) {
@@ -267,27 +224,36 @@ function seatAttitude(seat: Hall['seats'][number], t: number) {
   const expect = smoothstep(t - phase * 0.3, 14.06, 16.2)
   const flare = accent(t - phase * 0.22, [14.82, 15.26, 15.46, 16.35])
   const grin = smoothstep(t - phase * 0.24, 17.02, 19.13)
-  const cheer = accent(t - 0.10 * Math.cos(phase), [18.96, 19.40, 20.25, 21.23])
+  const cheer = accent(t - 0.1 * Math.cos(phase), [18.96, 19.4, 20.25, 21.23])
   const surprise = accent(t - 0.07 * Math.cos(phase), [17.02, 17.39, 17.79, 18.42])
   const nudge = accent(t + phase * 0.13, [9.42, 10.36, 11.41, 12.66])
   const angle = Math.atan2(-x, -13.61 - z)
   const eager = accent(t + phase * 0.28, [8.14, 8.67, 10.1, 12.22])
   const reply = Math.sin(phase * 4.2 + t * 1.7)
-  const rise = !lead && Math.cos(phase * 5.2) > 0.49
-    ? 1 - smoothstep(t - phase * 0.09, 8.2, 10.85)
-    : 0
+  const rise =
+    !lead && Math.cos(phase * 5.2) > 0.49 ? 1 - smoothstep(t - phase * 0.09, 8.2, 10.85) : 0
   model.root.position.set(x, level, z)
   model.root.rotation.y = Math.PI
   model.animate(300 + t + phase, 'seated', {
     motion(joints) {
-      joints.figure.rotation.x += 0.075 * expect - surprise * 0.10 + 0.034 * Math.sin(t * 2.15 + phase) + rise * 0.15
+      joints.figure.rotation.x +=
+        0.075 * expect - surprise * 0.1 + 0.034 * Math.sin(t * 2.15 + phase) + rise * 0.15
       joints.head.rotation.x -= 0.12 * expect + 0.132 * flare + 0.075 * surprise
-      joints.head.rotation.y += angle - Math.PI * Math.sign(angle) + 0.29 * nudge * Math.cos(phase) + 0.65 * eager * reply
+      joints.head.rotation.y +=
+        angle - Math.PI * Math.sign(angle) + 0.29 * nudge * Math.cos(phase) + 0.65 * eager * reply
       joints.head.rotation.z += 0.053 * grin * Math.cos(phase * 2)
       for (const [side, signed] of [-1, 1].entries()) {
-        joints.legs[side].rotation.set(lerp(-Math.PI / 2, -0.19, rise) - joints.figure.rotation.x, 0, signed * 0.045)
+        joints.legs[side].rotation.set(
+          lerp(-Math.PI / 2, -0.19, rise) - joints.figure.rotation.x,
+          0,
+          signed * 0.045,
+        )
         joints.knees[side].rotation.set(lerp(Math.PI / 2 - 0.115 * grin, 0.34, rise), 0, 0)
-        joints.arms[side].rotation.set(-0.29 - 0.13 * grin - 0.67 * eager * Math.max(0, signed * reply), 0, signed * (0.1 + 0.22 * eager))
+        joints.arms[side].rotation.set(
+          -0.29 - 0.13 * grin - 0.67 * eager * Math.max(0, signed * reply),
+          0,
+          signed * (0.1 + 0.22 * eager),
+        )
         model.joints.elbows[side].rotation.x = -0.75 - 0.12 * expect
       }
       const side = Math.sin(phase * 3.5) > 0 ? 1 : 0
@@ -341,7 +307,7 @@ function host(stage: Hall, t: number, jaw: number) {
   const address = accent(t, [8.5, 9.02, 10.35, 11.32])
   const press = accent(t, [12.42, switchAt, 13.62, 14.47])
   const button = switchButton.position
-  button.y = 1.182 - 0.014 * accent(t, [13.00, switchAt, 13.30, 13.58])
+  button.y = 1.182 - 0.014 * accent(t, [13.0, switchAt, 13.3, 13.58])
   model.root.position.set(-0.15, floorAtProjector, 13.42)
   model.root.rotation.y = lerp(2.57, 1.72, press)
   model.animate(300 + t, 'idle', {
@@ -384,7 +350,7 @@ function host(stage: Hall, t: number, jaw: number) {
   mechanic.model.animate(300 + t, 'idle', {
     motion(rig) {
       rig.figure.rotation.x += 0.12 + 0.24 * ready
-      rig.head.rotation.x += 0.14 + 0.20 * ready
+      rig.head.rotation.x += 0.14 + 0.2 * ready
       rig.head.rotation.y += 0.24 * (1 - ready)
       rig.knees[0].rotation.x += 0.13 * ready
     },
@@ -393,7 +359,7 @@ function host(stage: Hall, t: number, jaw: number) {
   reach(mechanic, {
     side: 1,
     weight: ready,
-    point: switchButton.parent!.localToWorld(new THREE.Vector3(0.302, 1.202, -0.10)),
+    point: switchButton.parent!.localToWorld(new THREE.Vector3(0.302, 1.202, -0.1)),
   })
   express(helper, 40 + t, { eye: 0.86, brow: 0.14 * ready })
 }
@@ -441,7 +407,7 @@ function playOutside(yard: ReturnType<typeof prepareSalassaIntervention>, t: num
   const connect = smoothstep(t, 0, 0.48)
   const hesitate = accent(t, [1.71, 2.01, 2.19, 2.64])
   const soften = smoothstep(t, 4.65, 6.36)
-  const nod = accent(t, [6.36, 6.67, 6.76, 7.10])
+  const nod = accent(t, [6.36, 6.67, 6.76, 7.1])
   paku.cast.rig.torso.rotation.y += 0.15 * reassure
   paku.cast.rig.head.rotation.y += 0.37 * connect
   paku.cast.rig.head.rotation.x += 0.11 * ask - 0.09 * reassure
@@ -449,7 +415,7 @@ function playOutside(yard: ReturnType<typeof prepareSalassaIntervention>, t: num
   paku.cast.model.joints.elbows[1].rotation.x -= 0.59 * ask
   express(paku, 40 + t, {
     jaw: voice[6] ?? 0,
-    smile: 0.20 + 0.49 * reassure,
+    smile: 0.2 + 0.49 * reassure,
     brow: -0.15 * ask + 0.12 * reassure,
     gazeY: -0.12 * reassure,
   })
@@ -460,9 +426,9 @@ function playOutside(yard: ReturnType<typeof prepareSalassaIntervention>, t: num
   express(kuroro, 40 + t, {
     jaw: voice[2] ?? 0,
     eye: 0.96 + 0.13 * hesitate - 0.19 * soften,
-    smile: 0.10 + 0.69 * soften,
+    smile: 0.1 + 0.69 * soften,
     brow: -0.19 * hesitate,
-    gazeY: -0.30 * hesitate,
+    gazeY: -0.3 * hesitate,
     cheekRaise: 0.46 * soften,
     mouthPress: 0.21 * hesitate,
   })

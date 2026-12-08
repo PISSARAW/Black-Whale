@@ -2,7 +2,17 @@
   "fps": 24,
   "duration": 20,
   "dialogue": [
-    { "speaker": "kaiser", "at": 3.37, "text": "We need to find out what part they played in the escape.", "speed": 1.00 },
-    { "speaker": "kaiser", "at": 15.72, "text": "Tell me what you did on the eighth day. Start at the beginning.", "speed": 1.08 }
+    {
+      "speaker": "kaiser",
+      "at": 3.37,
+      "text": "We need to find out what part they played in the escape.",
+      "speed": 1.0
+    },
+    {
+      "speaker": "kaiser",
+      "at": 15.72,
+      "text": "Tell me what you did on the eighth day. Start at the beginning.",
+      "speed": 1.08
+    }
   ]
 }

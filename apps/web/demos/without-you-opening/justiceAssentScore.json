@@ -2,9 +2,31 @@
   "fps": 24,
   "duration": 20,
   "dialogue": [
-    { "speaker": "kaiser", "at": 2.63, "text": "People think I live for my work. I care more about love than they realize.", "speed": 1.06 },
-    { "speaker": "kaiser", "at": 7.32, "text": "Of course I’d put someone I love first.", "speed": 0.97 },
-    { "speaker": "melody-thought", "at": 11.72, "text": "Could he be using Nen on himself? What does he need us for?", "speed": 0.98, "quiet": true },
-    { "speaker": "melody", "at": 17.07, "text": "I understand. Let’s go ahead.", "speed": 0.91, "quiet": true }
+    {
+      "speaker": "kaiser",
+      "at": 2.63,
+      "text": "People think I live for my work. I care more about love than they realize.",
+      "speed": 1.06
+    },
+    {
+      "speaker": "kaiser",
+      "at": 7.32,
+      "text": "Of course I’d put someone I love first.",
+      "speed": 0.97
+    },
+    {
+      "speaker": "melody-thought",
+      "at": 11.72,
+      "text": "Could he be using Nen on himself? What does he need us for?",
+      "speed": 0.98,
+      "quiet": true
+    },
+    {
+      "speaker": "melody",
+      "at": 17.07,
+      "text": "I understand. Let’s go ahead.",
+      "speed": 0.91,
+      "quiet": true
+    }
   ]
 }

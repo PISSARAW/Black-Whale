@@ -16,10 +16,21 @@ export function litActor(root: THREE.Object3D) {
   root.traverse((mesh) => {
     if (!(mesh instanceof THREE.Mesh) || !(mesh.material instanceof THREE.MeshBasicMaterial)) return
     const basic = mesh.material
-    if (basic.side !== THREE.FrontSide || !basic.vertexColors || !mesh.geometry.hasAttribute('normal')) return
-    const light = mapped.get(basic) ?? new THREE.MeshStandardMaterial({
-      color: basic.color, roughness: .84, vertexColors: true, emissive: basic.color, emissiveIntensity: .24,
-    })
+    if (
+      basic.side !== THREE.FrontSide ||
+      !basic.vertexColors ||
+      !mesh.geometry.hasAttribute('normal')
+    )
+      return
+    const light =
+      mapped.get(basic) ??
+      new THREE.MeshStandardMaterial({
+        color: basic.color,
+        roughness: 0.84,
+        vertexColors: true,
+        emissive: basic.color,
+        emissiveIntensity: 0.24,
+      })
     mesh.material = light
     mapped.set(basic, light)
   })
@@ -37,59 +48,88 @@ function pools(scene: THREE.Scene) {
 }
 
 function directorAtDoor(t: number, keeney: Performer, timing: Timing) {
-  const turn = arc(t, [timing.start - .72, timing.start + .14, timing.stop - .79, timing.stop + .20])
-  const stance = ease(timing.start, timing.start + .92, t)
+  const turn = arc(t, [
+    timing.start - 0.72,
+    timing.start + 0.14,
+    timing.stop - 0.79,
+    timing.stop + 0.2,
+  ])
+  const stance = ease(timing.start, timing.start + 0.92, t)
   keeney.update(18.3 + t)
-  keeney.root.position.set(8.91 + .21 * stance, 0, -15.02 - .05 * stance)
-  keeney.root.rotation.y = -1.41 + .17 * stance
-  keeney.head.rotation.y -= .34 * turn
-  keeney.rig.torso.rotation.y += .15 * turn
-  face(keeney, { t: t + 19.2, look: -.4 * turn, details: { brow: .22, mouthPress: .18 } })
+  keeney.root.position.set(8.91 + 0.21 * stance, 0, -15.02 - 0.05 * stance)
+  keeney.root.rotation.y = -1.41 + 0.17 * stance
+  keeney.head.rotation.y -= 0.34 * turn
+  keeney.rig.torso.rotation.y += 0.15 * turn
+  face(keeney, { t: t + 19.2, look: -0.4 * turn, details: { brow: 0.22, mouthPress: 0.18 } })
 }
 
 function trackSisters(t: number, stage: Hall, timing: Timing) {
   const { kacho, fugetsu } = stage.banquet.twins
   for (const [index, who] of [kacho, fugetsu].entries()) {
-    const begin = timing.start + index * .37
-    const end = timing.stop + index * .28
-    const distance = progress(t, [begin, end, .61])
-    const turn = ease(begin - .49, begin + .7, t)
-    const path = ease(begin - .18, begin + 1.61, t)
-    who.root.position.set((index ? 7.03 : 7.72) + (index ? 5.36 : 5.22) * distance, 0,
-      (index ? -16.23 : -16.07) + (index ? .42 : .55) * path)
-    who.root.rotation.y = .1 + 1.48 * turn
-    walk(who, distance * 5.34 + index * .28, arc(t, [begin, begin + .40, end - .2, end + .10]))
-    who.rig.figure.rotation.x += .075 * arc(t, [begin + .62, begin + 1.55, end - .38, end + .28])
+    const begin = timing.start + index * 0.37
+    const end = timing.stop + index * 0.28
+    const distance = progress(t, [begin, end, 0.61])
+    const turn = ease(begin - 0.49, begin + 0.7, t)
+    const path = ease(begin - 0.18, begin + 1.61, t)
+    who.root.position.set(
+      (index ? 7.03 : 7.72) + (index ? 5.36 : 5.22) * distance,
+      0,
+      (index ? -16.23 : -16.07) + (index ? 0.42 : 0.55) * path,
+    )
+    who.root.rotation.y = 0.1 + 1.48 * turn
+    walk(who, distance * 5.34 + index * 0.28, arc(t, [begin, begin + 0.4, end - 0.2, end + 0.1]))
+    who.rig.figure.rotation.x +=
+      0.075 * arc(t, [begin + 0.62, begin + 1.55, end - 0.38, end + 0.28])
   }
-  const cue = arc(t, [timing.start - .88, timing.start - .54, timing.start - .41, timing.start - .07])
-  kacho.head.rotation.x += .16 * cue
-  kacho.head.rotation.y -= .38 * cue
+  const cue = arc(t, [
+    timing.start - 0.88,
+    timing.start - 0.54,
+    timing.start - 0.41,
+    timing.start - 0.07,
+  ])
+  kacho.head.rotation.x += 0.16 * cue
+  kacho.head.rotation.y -= 0.38 * cue
 }
 
 function listenThroughCloth(t: number, stage: Hall, hearing: NonNullable<Timing['hearing']>) {
   const { kacho, fugetsu } = stage.banquet.twins
   const { seal, contact } = hearing
-  const checks = arc(t, [seal - .84, seal - .2, seal + .16, seal + .86])
-  const looks = arc(t, [contact - 1.1, contact - .37, contact + .26, contact + 1.0])
-  kacho.root.position.x -= .78 * arc(t, [contact - 1.74, contact - .58, contact + .28, contact + 2.18])
-  kacho.root.position.z += .18 * looks
-  kacho.head.rotation.y -= .78 * looks
-  fugetsu.head.rotation.y += .21 * checks + .39 * looks
-  fugetsu.head.rotation.x += .098 * looks - .05 * checks
-  fugetsu.rig.torso.position.y += .012 * Math.sin(t * 5.2) * (1 - .62 * ease(contact, contact + .61, t))
+  const checks = arc(t, [seal - 0.84, seal - 0.2, seal + 0.16, seal + 0.86])
+  const looks = arc(t, [contact - 1.1, contact - 0.37, contact + 0.26, contact + 1.0])
+  kacho.root.position.x -=
+    0.78 * arc(t, [contact - 1.74, contact - 0.58, contact + 0.28, contact + 2.18])
+  kacho.root.position.z += 0.18 * looks
+  kacho.head.rotation.y -= 0.78 * looks
+  fugetsu.head.rotation.y += 0.21 * checks + 0.39 * looks
+  fugetsu.head.rotation.x += 0.098 * looks - 0.05 * checks
+  fugetsu.rig.torso.position.y +=
+    0.012 * Math.sin(t * 5.2) * (1 - 0.62 * ease(contact, contact + 0.61, t))
   for (const mesh of stage.plugs.fugetsu) mesh.visible = mesh.position.x < 0 || t >= seal
-  face(fugetsu, { t: t + 18.27, look: .42 * looks, mouth: [.035 + .042 * checks, .94],
-    details: { brow: .19 + .25 * looks, mouthPress: .24 * (1 - ease(contact, contact + .87, t)) } })
-  const ear = fugetsu.head.localToWorld(v(.196, -.042, .064))
+  face(fugetsu, {
+    t: t + 18.27,
+    look: 0.42 * looks,
+    mouth: [0.035 + 0.042 * checks, 0.94],
+    details: {
+      brow: 0.19 + 0.25 * looks,
+      mouthPress: 0.24 * (1 - ease(contact, contact + 0.87, t)),
+    },
+  })
+  const ear = fugetsu.head.localToWorld(v(0.196, -0.042, 0.064))
   touch(fugetsu, 1, {
-    point: ear, amount: .97 * checks, fingers: v(-.2, .94, -.16), palm: v(-.82, .15, .35),
-    pole: fugetsu.root.localToWorld(v(.55, .98, -.03)), pose: 'book',
+    point: ear,
+    amount: 0.97 * checks,
+    fingers: v(-0.2, 0.94, -0.16),
+    palm: v(-0.82, 0.15, 0.35),
+    pole: fugetsu.root.localToWorld(v(0.55, 0.98, -0.03)),
+    pose: 'book',
   })
   touch(kacho, 1, {
-    point: fugetsu.root.localToWorld(v(-.19, 1.31, .05)),
-    amount: .97 * arc(t, [contact - .3, contact, contact + .27, contact + .93]),
-    fingers: v(-.21, -.77, .41), palm: v(-.17, -.2, .93),
-    pole: kacho.root.localToWorld(v(.38, .88, .07)), pose: 'book',
+    point: fugetsu.root.localToWorld(v(-0.19, 1.31, 0.05)),
+    amount: 0.97 * arc(t, [contact - 0.3, contact, contact + 0.27, contact + 0.93]),
+    fingers: v(-0.21, -0.77, 0.41),
+    palm: v(-0.17, -0.2, 0.93),
+    pole: kacho.root.localToWorld(v(0.38, 0.88, 0.07)),
+    pose: 'book',
   })
 }
 
@@ -101,15 +141,21 @@ export function routeMusicHall() {
   scene.add(keeney.root)
   for (const who of [keeney, twins.kacho, twins.fugetsu, stage.melody]) litActor(who.root)
   const doors = scene.getObjectByName('doors-tier-1-banquet-hall') as DoorGroupWithAnimators
-  const gate = doors.animatedDoors?.find(({ center }) => Math.abs(center[0] - 8.429) < .001)
-  return { stage, scene, pose(t: number, melody: number, timing: Timing) {
-    poseIntro(melody < 0 ? 20 + Math.max(-.58, melody) : 20 + melody, stage, quiet)
-    if (melody >= 0) playFlute(melody, stage)
-    directorAtDoor(t, keeney, timing)
-    trackSisters(t, stage, timing)
-    if (timing.hearing) listenThroughCloth(t, stage, timing.hearing)
-    const open = ease(timing.start - .32, timing.start + 1.42, t)
-    gate?.leaves.forEach((leaf) => (leaf.hingeGroup.rotation.y = leaf.baseRotationY + leaf.maxSwing * open))
-    lights.vestibule.intensity = 5 + 7 * open
-  } }
+  const gate = doors.animatedDoors?.find(({ center }) => Math.abs(center[0] - 8.429) < 0.001)
+  return {
+    stage,
+    scene,
+    pose(t: number, melody: number, timing: Timing) {
+      poseIntro(melody < 0 ? 20 + Math.max(-0.58, melody) : 20 + melody, stage, quiet)
+      if (melody >= 0) playFlute(melody, stage)
+      directorAtDoor(t, keeney, timing)
+      trackSisters(t, stage, timing)
+      if (timing.hearing) listenThroughCloth(t, stage, timing.hearing)
+      const open = ease(timing.start - 0.32, timing.start + 1.42, t)
+      gate?.leaves.forEach(
+        (leaf) => (leaf.hingeGroup.rotation.y = leaf.baseRotationY + leaf.maxSwing * open),
+      )
+      lights.vestibule.intensity = 5 + 7 * open
+    },
+  }
 }

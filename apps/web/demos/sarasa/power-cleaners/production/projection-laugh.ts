@@ -12,7 +12,13 @@ type Actor = ReturnType<typeof addInvitationActor>
 const { smoothstep } = T.MathUtils
 
 export function laughingDuo(scene: T.Scene, child: Actor) {
-  const shalnark = addInvitationActor(scene, buildFounder(foundersKuroro.find(({ id }) => id === 'shalnark')!, 'child'))
+  const shalnark = addInvitationActor(
+    scene,
+    buildFounder(
+      foundersKuroro.find(({ id }) => id === 'shalnark')!,
+      'child',
+    ),
+  )
   const { model, rig } = shalnark.cast
   const portrait = childPortrait(shalnark)
   const pal = new T.Vector3(-3.12, 0.252, -5.41)
@@ -27,7 +33,7 @@ export function laughingDuo(scene: T.Scene, child: Actor) {
     const breath = Math.sin(time * 21) * laugh
     const hop = Math.sin(Math.PI * smoothstep(time, 0.01, 0.36))
     model.root.position.copy(pal)
-    model.root.position.y += 0.10 * hop
+    model.root.position.y += 0.1 * hop
     model.root.rotation.y = Math.PI + 0.13 - 0.69 * laugh
     model.animate(0, 'idle', {
       motion(joints) {
@@ -52,7 +58,7 @@ export function laughingDuo(scene: T.Scene, child: Actor) {
 
 export function twoShot(camera: T.PerspectiveCamera, frame: number) {
   const p = smoothstep(frame, duoAt, closeAt)
-  camera.position.set(-2.60 - 0.06 * p, 1.46 + 0.07 * p, -7.20 + 0.12 * p)
+  camera.position.set(-2.6 - 0.06 * p, 1.46 + 0.07 * p, -7.2 + 0.12 * p)
   camera.lookAt(-2.74 + 0.12 * p, 1.11, -5.37)
   camera.fov = 48
 }

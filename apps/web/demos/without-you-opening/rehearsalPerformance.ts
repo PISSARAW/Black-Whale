@@ -70,14 +70,17 @@ function performanceFrame(t: number, camera: THREE.PerspectiveCamera, stage: Reh
     camera.fov = 55
   } else {
     const drift = ease(16.75, 20, t)
-    camera.position.set(-7.62 + 0.06 * drift, 1.40, 9.26 - 0.02 * drift)
+    camera.position.set(-7.62 + 0.06 * drift, 1.4, 9.26 - 0.02 * drift)
     camera.lookAt(v(-7.98, 1.23, 7.45))
     camera.fov = 55
   }
   camera.updateProjectionMatrix()
 }
 
-export function rehearsalPerformance(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera) {
+export function rehearsalPerformance(
+  renderer: THREE.WebGLRenderer,
+  camera: THREE.PerspectiveCamera,
+) {
   const stage = rehearsalStage()
   return (t: number, mouthAt: MouthAt) => {
     poseRehearsal(t + 20, stage)

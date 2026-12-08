@@ -14,7 +14,7 @@ import { prepareProjectionPassage } from './openingLiveProjectionCamera'
 
 const { smoothstep, lerp } = THREE.MathUtils
 const soundCut = 14
-const footageStops = 17.50
+const footageStops = 17.5
 const imageLost = 17.78
 const boothCut = 18.21
 type Voice = readonly (number | undefined)[]
@@ -37,7 +37,7 @@ function prepareAudience(hall: Hall) {
   slot.cast.model.root.removeFromParent()
   slot.cast = sharl.cast
   slot.lead = sharl
-  const excited = hall.seats.find((seat) => seat.level < 0.26 && seat.x === 1.60)!
+  const excited = hall.seats.find((seat) => seat.level < 0.26 && seat.x === 1.6)!
   const late = hall.seats.find((seat) => seat.level > 0.49 && seat.x === 1.07)!
   const recognized = addInvitationActor(hall.room, excited.cast)
   const restless = addInvitationActor(hall.room, late.cast)
@@ -64,7 +64,7 @@ function audienceWave(hall: Hall, t: number) {
   hall.seats.forEach(({ cast, phase, x }) => {
     const { rig, model } = cast
     const delay = 0.11 * Math.sin(phase * 2.4)
-    const cheer = accent(t + delay, [0.07, 0.51, 1.10, 1.96])
+    const cheer = accent(t + delay, [0.07, 0.51, 1.1, 1.96])
     const laugh = accent(t + delay, [10.89, 11.59, 12.21, 12.87])
     const confusion = accent(t - 0.027 * Math.abs(x) + delay, [14.2, 14.77, 15.74, 17.07])
     const signed = Math.sin(phase * 4.5) < 0 ? -1 : 1
@@ -88,7 +88,7 @@ function enthusiasm(audience: Audience, t: number, voice: Voice) {
     actor.cast.rig.torso.rotation.y += 0.17 * search
     express(actor, 60 + t, {
       jaw: index < 2 ? 0.19 * turn : 0.09 * turn,
-      eye: 0.90 + 0.23 * turn,
+      eye: 0.9 + 0.23 * turn,
       smile: 0.1 + 0.32 * turn,
       brow: 0.36 * (turn + search),
     })
@@ -97,7 +97,7 @@ function enthusiasm(audience: Audience, t: number, voice: Voice) {
   const glance = smoothstep(t, 7.6, 8.57)
   model.root.visible = t < 10
   if (model.root.visible) {
-    model.root.position.set(-6.48, 0.504, -3.90)
+    model.root.position.set(-6.48, 0.504, -3.9)
     model.root.rotation.y = Math.PI - 0.19
     model.animate(320 + t, 'idle', {
       motion() {
@@ -141,7 +141,10 @@ function enthusiasm(audience: Audience, t: number, voice: Voice) {
     brow: 0.23 * engage + 0.35 * worry,
   })
 
-  const search = Math.max(accent(t, [5.87, 6.32, 7.05, 7.44]), accent(t, [15.76, 16.42, 17.51, 17.91]))
+  const search = Math.max(
+    accent(t, [5.87, 6.32, 7.05, 7.44]),
+    accent(t, [15.76, 16.42, 17.51, 17.91]),
+  )
   restless.cast.rig.head.rotation.x -= 0.2 * search
   restless.cast.rig.head.rotation.y -= 0.49 * search
   restless.cast.rig.torso.rotation.x += 0.14 * search
@@ -159,7 +162,7 @@ function frontRow(audience: Audience, t: number) {
     const delay = 0.08 * index
     const listen = accent(t - delay, [13.97, 14.37, 15.95, 16.66])
     const stop = smoothstep(t - delay, 14.16, 14.68)
-    const aside = accent(t - delay, [14.70, 15.31, 16.41, 17.16])
+    const aside = accent(t - delay, [14.7, 15.31, 16.41, 17.16])
     const booth = smoothstep(t - delay, 16.52, 18.06)
     const delight = accent(t, [0.22, 1.03, 11.84, 13.99])
     const signed = index % 2 ? 1 : -1
@@ -227,22 +230,22 @@ function breakdownCamera(camera: THREE.PerspectiveCamera, t: number) {
   if (t < 0.24) return hallCamera(camera, 20)
   if (t < 1.64) {
     camera.position.set(0.13, 2.43 + 0.24 * t, -8.13)
-    camera.lookAt(0, 2.66, 3.60)
+    camera.lookAt(0, 2.66, 3.6)
     return 57
   }
   if (t < 4.79) {
     const glide = smoothstep(t, 1.64, 4.79)
     camera.position.set(0.47 - 0.18 * glide, 3.2 + 0.22 * glide, -5.21 - 0.51 * glide)
-    camera.lookAt(0, 4.10, -13.49)
+    camera.lookAt(0, 4.1, -13.49)
     return 37
   }
   if (t < 6.13) {
     camera.position.set(2.84, 1.55, -7.65)
-    camera.lookAt(1.70, 1.17, -4.98)
+    camera.lookAt(1.7, 1.17, -4.98)
     return 36
   }
   if (t < 7.28) {
-    camera.position.set(0.25, 1.69, -5.80)
+    camera.position.set(0.25, 1.69, -5.8)
     camera.lookAt(1.08, 1.29, -3.63)
     return 38
   }
@@ -263,13 +266,13 @@ function breakdownCamera(camera: THREE.PerspectiveCamera, t: number) {
     return 35
   }
   if (t < 12.17) {
-    camera.position.set(-5.15, 2.58, -11.60)
+    camera.position.set(-5.15, 2.58, -11.6)
     camera.lookAt(0.58, 2.21, -1.74)
     return 58
   }
   if (t < 13.84 || (t >= 15.54 && t < 17.25)) {
     const shock = smoothstep(t, 15.54, 17.25)
-    camera.position.set(-4.95 - 0.04 * shock, 2.38 - 0.10 * shock, -7.39 - 0.15 * shock)
+    camera.position.set(-4.95 - 0.04 * shock, 2.38 - 0.1 * shock, -7.39 - 0.15 * shock)
     camera.lookAt(-4.98, 2.12, -10.53)
     return 46 - 3 * shock
   }
@@ -278,14 +281,14 @@ function breakdownCamera(camera: THREE.PerspectiveCamera, t: number) {
     camera.lookAt(0, 3.86, -13.1)
     return 40
   }
-  if (t < 14.89 || t >= 17.25 && t < imageLost) {
+  if (t < 14.89 || (t >= 17.25 && t < imageLost)) {
     const creep = smoothstep(t, 13.84, 14.89)
     camera.position.set(1.64 - 0.26 * creep, 2.27 + 0.14 * creep, -3.1)
     camera.lookAt(0.03, 3.63 + 0.12 * creep, -13.49)
     return 37
   }
   if (t < 15.54) {
-    camera.position.set(4.23, 2.67, -6.70)
+    camera.position.set(4.23, 2.67, -6.7)
     camera.lookAt(-0.85, 2.26, 0.66)
     return 45
   }
@@ -319,10 +322,15 @@ export function prepareScreeningBreakdown() {
       audienceWave(hall, t)
       enthusiasm(audience, t, voice)
       frontRow(audience, t)
-      const cutaway = t >= 12.17 && t < 13.84 || t >= 15.54 && t < 17.25
+      const cutaway = (t >= 12.17 && t < 13.84) || (t >= 15.54 && t < 17.25)
       const atProjector = t >= boothCut
       passage.visible = atProjector
-      playBackstage(backstage, t, { booth: atProjector, visible: cutaway || atProjector, voice, soundCut })
+      playBackstage(backstage, t, {
+        booth: atProjector,
+        visible: cutaway || atProjector,
+        voice,
+        soundCut,
+      })
       if (atProjector && backstage.kuroro) backstage.kuroro.cast.model.root.visible = false
       for (const actor of audience.leads)
         actor.cast.model.root.visible = !cutaway && (actor !== kuroroInAudience || t < boothCut)

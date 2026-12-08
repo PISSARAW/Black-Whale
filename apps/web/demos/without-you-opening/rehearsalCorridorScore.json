@@ -3,9 +3,29 @@
   "duration": 20,
   "doorLatchAt": 2.37,
   "dialogue": [
-    { "speaker": "kaiser", "at": 3.43, "text": "Justice could extend the watch. Keep her safe until landfall.", "speed": 1.03 },
-    { "speaker": "melody", "at": 7.39, "text": "The older princes would notice. We should keep a low profile.", "speed": 1.11 },
-    { "speaker": "kaiser", "at": 11.67, "text": "Then call me if anything happens. Any time.", "speed": 0.97 },
-    { "speaker": "melody", "at": 15.13, "text": "A call leaves a record. The older princes could ask for it.", "speed": 0.99 }
+    {
+      "speaker": "kaiser",
+      "at": 3.43,
+      "text": "Justice could extend the watch. Keep her safe until landfall.",
+      "speed": 1.03
+    },
+    {
+      "speaker": "melody",
+      "at": 7.39,
+      "text": "The older princes would notice. We should keep a low profile.",
+      "speed": 1.11
+    },
+    {
+      "speaker": "kaiser",
+      "at": 11.67,
+      "text": "Then call me if anything happens. Any time.",
+      "speed": 0.97
+    },
+    {
+      "speaker": "melody",
+      "at": 15.13,
+      "text": "A call leaves a record. The older princes could ask for it.",
+      "speed": 0.99
+    }
   ]
 }

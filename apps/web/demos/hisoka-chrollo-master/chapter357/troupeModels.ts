@@ -15,10 +15,10 @@ const costume: Partial<Record<Troupe357, Partial<HumanProfile>>> = {
   shalnark: {
     likeness: 'shalnark',
     build: 'slim',
-    height: .99,
+    height: 0.99,
     shoulders: 1.03,
     face: 'round',
-    faceFeatures: { eyes: 'round', cheek: .161, jaw: .093, chin: .189, brow: .78 },
+    faceFeatures: { eyes: 'round', cheek: 0.161, jaw: 0.093, chin: 0.189, brow: 0.78 },
     expression: 'neutral',
     skin: 0xf0c59f,
     hair: 0xd49951,
@@ -32,10 +32,10 @@ const costume: Partial<Record<Troupe357, Partial<HumanProfile>>> = {
   kortopi: {
     likeness: 'kortopi',
     build: 'slim',
-    height: .735,
-    shoulders: .94,
+    height: 0.735,
+    shoulders: 0.94,
     face: 'narrow',
-    faceFeatures: { eyes: 'round', cheek: .147, jaw: .071, chin: .201, brow: .67 },
+    faceFeatures: { eyes: 'round', cheek: 0.147, jaw: 0.071, chin: 0.201, brow: 0.67 },
     expression: 'neutral',
     skin: 0xe0c9b0,
     hair: 0x77848b,
@@ -59,8 +59,8 @@ function dyeIris(head: T.Object3D, colour: number) {
     const iris = head.getObjectByName(`face-eye-${side}`)?.getObjectByName('eye-pupil')
     if (!(iris instanceof T.Mesh)) continue
     iris.material = flat(colour)
-    const pupil = new T.Mesh(new T.CircleGeometry(.009, 16), flat(0x242130))
-    pupil.position.set(.001, -.001, .0007)
+    const pupil = new T.Mesh(new T.CircleGeometry(0.009, 16), flat(0x242130))
+    pupil.position.set(0.001, -0.001, 0.0007)
     iris.add(pupil)
   }
 }
@@ -69,7 +69,7 @@ function chestPanel(dress: Dressing, mark: { points: Point3[]; colour: number; n
   const { rig, profile } = dress
   const geometry = kurapikaSurfacePanel(T, {
     points: mark.points,
-    depth: (x, y) => mangaChestSurface(profile, x, y) + .006,
+    depth: (x, y) => mangaChestSurface(profile, x, y) + 0.006,
   }).translate(0, -rig.torso.position.y, 0)
   const material = flat(mark.colour).clone()
   material.side = T.DoubleSide
@@ -92,38 +92,69 @@ function shalnarkVest(dress: Dressing) {
   const { rig, profile } = dress
   for (const side of [-1, 1]) {
     chestPanel(dress, {
-      points: [[side * .023, 1.275, 0], [side * .052, 1.288, 0],
-        [side * .047, 1.054, 0], [side * .02, 1.047, 0]],
-      colour: 0xc7b8d4, name: 'shalnark-vest-pocket-trim',
+      points: [
+        [side * 0.023, 1.275, 0],
+        [side * 0.052, 1.288, 0],
+        [side * 0.047, 1.054, 0],
+        [side * 0.02, 1.047, 0],
+      ],
+      colour: 0xc7b8d4,
+      name: 'shalnark-vest-pocket-trim',
     })
     chestPanel(dress, {
-      points: [[side * .085, 1.431, 0], [side * .102, 1.421, 0],
-        [side * .149, 1.361, 0], [side * .151, 1.322, 0],
-        [side * .130, 1.343, 0], [side * .068, 1.407, 0]],
-      colour: 0xe2e5e7, name: 'shalnark-vest-armhole-bound-edge',
+      points: [
+        [side * 0.085, 1.431, 0],
+        [side * 0.102, 1.421, 0],
+        [side * 0.149, 1.361, 0],
+        [side * 0.151, 1.322, 0],
+        [side * 0.13, 1.343, 0],
+        [side * 0.068, 1.407, 0],
+      ],
+      colour: 0xe2e5e7,
+      name: 'shalnark-vest-armhole-bound-edge',
     })
   }
   chestPanel(dress, {
-    points: [[-.004, 1.398, 0], [.003, 1.398, 0], [.003, .799, 0], [-.004, .799, 0]],
-    colour: 0x463039, name: 'shalnark-vest-zip',
+    points: [
+      [-0.004, 1.398, 0],
+      [0.003, 1.398, 0],
+      [0.003, 0.799, 0],
+      [-0.004, 0.799, 0],
+    ],
+    colour: 0x463039,
+    name: 'shalnark-vest-zip',
   })
-  const pull = new T.Mesh(new T.BoxGeometry(.014, .036, .008), flat(0xb7a6ad))
+  const pull = new T.Mesh(new T.BoxGeometry(0.014, 0.036, 0.008), flat(0xb7a6ad))
   pull.name = 'shalnark-zip-pull'
-  pull.position.set(.002, 1.376 - rig.torso.position.y, mangaChestSurface(profile, 0, 1.376) + .012)
+  pull.position.set(
+    0.002,
+    1.376 - rig.torso.position.y,
+    mangaChestSurface(profile, 0, 1.376) + 0.012,
+  )
   rig.torso.add(pull)
 
-  const collar = new T.Mesh(new T.LatheGeometry([
-    new T.Vector2(.047, -.043), new T.Vector2(.075, -.043), new T.Vector2(.088, -.016),
-    new T.Vector2(.072, .023), new T.Vector2(.054, .034), new T.Vector2(.046, .019),
-    new T.Vector2(.047, -.043),
-  ], 26).scale(1.12, 1, 1.04), flat(0xe4e7e8))
+  const collar = new T.Mesh(
+    new T.LatheGeometry(
+      [
+        new T.Vector2(0.047, -0.043),
+        new T.Vector2(0.075, -0.043),
+        new T.Vector2(0.088, -0.016),
+        new T.Vector2(0.072, 0.023),
+        new T.Vector2(0.054, 0.034),
+        new T.Vector2(0.046, 0.019),
+        new T.Vector2(0.047, -0.043),
+      ],
+      26,
+    ).scale(1.12, 1, 1.04),
+    flat(0xe4e7e8),
+  )
   collar.name = 'shalnark-raised-collar'
-  collar.position.set(0, 1.436 - rig.torso.position.y, .004)
+  collar.position.set(0, 1.436 - rig.torso.position.y, 0.004)
   rig.torso.add(collar)
 
   const skin = flat(profile.skin).clone()
   skin.vertexColors = true
-  rig.arms.forEach(arm => bareArm(arm, skin))
+  rig.arms.forEach((arm) => bareArm(arm, skin))
 }
 
 function shalnark(dress: Dressing) {
@@ -134,23 +165,31 @@ function shalnark(dress: Dressing) {
 
 function pleatedCoat() {
   const points = [
-    [.272, .46], [.248, .553], [.198, .74], [.143, .93], [.127, 1.035],
+    [0.272, 0.46],
+    [0.248, 0.553],
+    [0.198, 0.74],
+    [0.143, 0.93],
+    [0.127, 1.035],
   ]
   const positions: number[] = []
   const indices: number[] = []
   const colours: number[] = []
   const segments = 32
-  const palette = [0x405568, 0x4d6376, 0x53697b, 0x485f73, 0x3b5165]
-    .map(colour => new T.Color(colour))
+  const palette = [0x405568, 0x4d6376, 0x53697b, 0x485f73, 0x3b5165].map(
+    (colour) => new T.Color(colour),
+  )
   points.forEach(([radius, y], row) => {
     for (let column = 0; column <= segments; column++) {
       const t = column / segments
-      const angle = .14 + t * (Math.PI * 2 - .28)
-      const fold = (1 - row / points.length) * Math.sin(angle * 10 - row * .58) * .013
-      const hem = row > 0 ? 0 : Math.sin(angle * 4) * .026
-      positions.push(Math.sin(angle) * (radius + fold), y + hem,
-        Math.cos(angle) * (.72 * radius + fold))
-      const colour = palette[Math.floor((.5 + .499 * Math.cos(angle * 10)) * palette.length)]
+      const angle = 0.14 + t * (Math.PI * 2 - 0.28)
+      const fold = (1 - row / points.length) * Math.sin(angle * 10 - row * 0.58) * 0.013
+      const hem = row > 0 ? 0 : Math.sin(angle * 4) * 0.026
+      positions.push(
+        Math.sin(angle) * (radius + fold),
+        y + hem,
+        Math.cos(angle) * (0.72 * radius + fold),
+      )
+      const colour = palette[Math.floor((0.5 + 0.499 * Math.cos(angle * 10)) * palette.length)]
       colours.push(colour.r, colour.g, colour.b)
       if (row >= points.length - 1 || column >= segments) continue
       const a = row * (segments + 1) + column
@@ -163,7 +202,10 @@ function pleatedCoat() {
   geometry.setAttribute('color', new T.Float32BufferAttribute(colours, 3))
   geometry.setIndex(indices)
   geometry.computeVertexNormals()
-  const hem = new T.Mesh(geometry, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }))
+  const hem = new T.Mesh(
+    geometry,
+    new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }),
+  )
   hem.name = 'kortopi-pleated-coat-hem'
   return hem
 }
@@ -174,17 +216,23 @@ function kortopi(dress: Dressing): HairMotion {
   dyeIris(rig.head, 0x6c717e)
   const coat = pleatedCoat()
   figure.add(coat)
-  const collar = new T.Mesh(new T.CylinderGeometry(.062, .078, .049, 20), flat(0x4c5d70))
+  const collar = new T.Mesh(new T.CylinderGeometry(0.062, 0.078, 0.049, 20), flat(0x4c5d70))
   collar.position.y = 1.454 - rig.torso.position.y
   collar.name = 'kortopi-coat-collar'
   rig.torso.add(collar)
   chestPanel(dress, {
-    points: [[-.018, 1.395, 0], [.029, 1.352, 0], [.004, 1.088, 0], [-.024, 1.076, 0]],
-    colour: 0x384c5e, name: 'kortopi-coat-front-seam',
+    points: [
+      [-0.018, 1.395, 0],
+      [0.029, 1.352, 0],
+      [0.004, 1.088, 0],
+      [-0.024, 1.076, 0],
+    ],
+    colour: 0x384c5e,
+    name: 'kortopi-coat-front-seam',
   })
   return (seconds, walking) => {
     hair(seconds, walking)
-    coat.rotation.z = Math.sin(seconds * (walking ? 5.6 : 2.2)) * (walking ? .015 : .003)
+    coat.rotation.z = Math.sin(seconds * (walking ? 5.6 : 2.2)) * (walking ? 0.015 : 0.003)
   }
 }
 
@@ -193,9 +241,9 @@ function machi(dress: Dressing) {
   machiHair(rig.head)
   dyeIris(rig.head, 0x6c6e95)
   for (const elbow of rig.joints?.elbows ?? []) {
-    const seam = new T.Mesh(new T.TorusGeometry(.051, .0022, 5, 20), flat(0x776480))
+    const seam = new T.Mesh(new T.TorusGeometry(0.051, 0.0022, 5, 20), flat(0x776480))
     seam.rotation.x = Math.PI / 2
-    seam.position.y = -.146
+    seam.position.y = -0.146
     seam.name = 'machi-wrap-stitch'
     elbow.add(seam)
   }
@@ -236,31 +284,41 @@ export function makeTroupeFigure(role: Troupe357) {
 
 export function makeShalnarkHandset() {
   const shape = new T.Shape()
-  shape.moveTo(-.032, -.014)
-  shape.quadraticCurveTo(-.037, -.012, -.037, .002)
-  shape.lineTo(-.037, .078)
-  shape.quadraticCurveTo(-.036, .106, -.023, .106)
-  shape.lineTo(.023, .106)
-  shape.quadraticCurveTo(.037, .105, .037, .078)
-  shape.lineTo(.037, .002)
-  shape.quadraticCurveTo(.037, -.014, .028, -.014)
+  shape.moveTo(-0.032, -0.014)
+  shape.quadraticCurveTo(-0.037, -0.012, -0.037, 0.002)
+  shape.lineTo(-0.037, 0.078)
+  shape.quadraticCurveTo(-0.036, 0.106, -0.023, 0.106)
+  shape.lineTo(0.023, 0.106)
+  shape.quadraticCurveTo(0.037, 0.105, 0.037, 0.078)
+  shape.lineTo(0.037, 0.002)
+  shape.quadraticCurveTo(0.037, -0.014, 0.028, -0.014)
   shape.closePath()
-  const body = new T.Mesh(new T.ExtrudeGeometry(shape, {
-    steps: 1, depth: .009, bevelEnabled: true, bevelSize: .003,
-    bevelThickness: .003, bevelSegments: 2,
-  }), flat(0x2b3448))
+  const body = new T.Mesh(
+    new T.ExtrudeGeometry(shape, {
+      steps: 1,
+      depth: 0.009,
+      bevelEnabled: true,
+      bevelSize: 0.003,
+      bevelThickness: 0.003,
+      bevelSegments: 2,
+    }),
+    flat(0x2b3448),
+  )
   body.name = 'shalnark-handset-case'
-  const screen = new T.Mesh(new T.PlaneGeometry(.053, .033), flat(0x819d9b))
-  screen.position.set(0, .069, .013)
+  const screen = new T.Mesh(new T.PlaneGeometry(0.053, 0.033), flat(0x819d9b))
+  screen.position.set(0, 0.069, 0.013)
   screen.name = 'shalnark-handset-screen'
-  const receiver = new T.Mesh(new T.BoxGeometry(.022, .003, .002), flat(0x101e2c))
-  receiver.position.set(0, .094, .013)
+  const receiver = new T.Mesh(new T.BoxGeometry(0.022, 0.003, 0.002), flat(0x101e2c))
+  receiver.position.set(0, 0.094, 0.013)
   const prop = new T.Group()
   prop.add(body, screen, receiver)
   for (let row = 0; row < 4; row++) {
     for (let column = -1; column <= 1; column++) {
-      const key = new T.Mesh(new T.BoxGeometry(.011, .005, .002), flat(row === 0 ? 0xb78d82 : 0x746f82))
-      key.position.set(column * .015, .038 - row * .012, .013)
+      const key = new T.Mesh(
+        new T.BoxGeometry(0.011, 0.005, 0.002),
+        flat(row === 0 ? 0xb78d82 : 0x746f82),
+      )
+      key.position.set(column * 0.015, 0.038 - row * 0.012, 0.013)
       prop.add(key)
     }
   }

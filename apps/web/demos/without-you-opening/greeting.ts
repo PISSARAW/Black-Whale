@@ -44,13 +44,13 @@ function clasp(
     .clone()
     .add(v(-side * (0.038 - 0.004 * squeeze), -side * 0.008, side * 0.026))
   const palm = v(side * 0.81, -0.17, -side * 0.56 + roll)
-  const fingers = v(side * 0.30, -0.96, -side * 0.05 + roll * 0.2)
+  const fingers = v(side * 0.3, -0.96, -side * 0.05 + roll * 0.2)
   const pole = who.root.localToWorld(v(-side * 0.16, 1.1, -0.42))
   const hand = handAt(who, index, { at: target, toward: palm, fingers, pole })
   if (!hand) return
   hand.pose('book', 0.7 + squeeze * 0.08)
   for (const [i, digit] of hand.fingers.entries()) {
-    const curl = (0.08 + i * 0.030) * squeeze
+    const curl = (0.08 + i * 0.03) * squeeze
     digit.proximal.rotation.x -= curl
     digit.middle.rotation.x -= curl * 0.66
   }

@@ -21,9 +21,7 @@ const renderWidth = 1920
 const renderHeight = 720
 const opening = 336
 const options = new URLSearchParams(location.search)
-const ringClose = options.has('late-ring')
-  ? accentRingClose
-  : earlyRingClose
+const ringClose = options.has('late-ring') ? accentRingClose : earlyRingClose
 const timeline = [
   [opening, momoze],
   [431, coffinCircle],
@@ -166,7 +164,7 @@ function picture(index: number, time: number, progress: number) {
     drawChain(context, stage.hand, { camera, progress })
   }
   if (cut === 2328 || cut === climaxCut)
-    drawSilkHandoff(context, frame, climaxCut, stage.hand, camera)
+    drawSilkHandoff(context, frame, { cut: climaxCut, hand: stage.hand, camera })
   if (cut === 2011) drawGum(context, time, { progress, music: musicMotion[frame] })
   develop(frame)
   frameOutput.drawImage(graphics, 0, 0)

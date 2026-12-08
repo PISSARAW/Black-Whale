@@ -17,7 +17,12 @@
       ["Paku", 13, 16, "Did someone tell you I would be here?"],
       ["Kuroro", 18, 21, "I guessed when Father Rizole said I had company."],
       ["Paku", 23, 27, "He told me you come here to study with the tapes."],
-      ["Kuroro", 29, 34, "Guerma and Janna are so close that I can work out some of one from the other."],
+      [
+        "Kuroro",
+        29,
+        34,
+        "Guerma and Janna are so close that I can work out some of one from the other."
+      ],
       ["Paku", 36, 39, "Then you could tell me what they're saying."],
       ["Kuroro", 42, 46, "The tape seemed blank. I let it run for another ten minutes."],
       ["Paku", 49, 52, "Show me what you found."]
@@ -31,10 +36,20 @@
     "bed": "room",
     "theme": ["On joue dimanche", 26, 3.6, 8, 0.21],
     "lines": [
-      ["Salassa", 13.4, 17.4, "Clean Orange! I'm here. You didn't think I'd leave you behind, did you?"],
+      [
+        "Salassa",
+        13.4,
+        17.4,
+        "Clean Orange! I'm here. You didn't think I'd leave you behind, did you?"
+      ],
       ["Paku", 19.5, 23.5, "That's her. I can tell who it is without looking."],
       ["Sheera", 26.0, 29.8, "Where do I come in? After she turns?"],
-      ["Kuroro", 31.7, 37, "Watch her mouth. Start on the first opening and finish when she closes it."],
+      [
+        "Kuroro",
+        31.7,
+        37,
+        "Watch her mouth. Start on the first opening and finish when she closes it."
+      ],
       ["Salassa", 39.2, 43.5, "We'll get there together. Clean Orange doesn't give up."],
       ["Kuroro", 46.5, 50.2, "Good. Let's listen to it once before we do the next part."],
       ["Paku", 53.0, 55.8, "Keep that one."]

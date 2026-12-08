@@ -151,7 +151,7 @@ export function churchWalkCamera(camera: THREE.PerspectiveCamera, stage: ChurchW
   const at = stage.cast.model.root.position
   if (t < facadeCut) {
     const lead = smoothstep(t, churchCut, facadeCut)
-    camera.position.set(at.x + 2.58 - 0.20 * lead, 1.24 + 0.12 * lead, at.z + 0.76 - 0.28 * lead)
+    camera.position.set(at.x + 2.58 - 0.2 * lead, 1.24 + 0.12 * lead, at.z + 0.76 - 0.28 * lead)
     camera.lookAt(at.x - 0.28 * lead, 0.87, at.z - 0.37)
     return 28
   }

@@ -33,7 +33,7 @@ export function fitShoulders(who: Performer, inset: number) {
     update(time)
     for (const [index, arm] of who.rig.arms.entries()) {
       arm.position.x += index === 0 ? inset : -inset
-      arm.position.y -= .019
+      arm.position.y -= 0.019
     }
   }
 }

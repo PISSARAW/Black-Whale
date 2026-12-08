@@ -31,16 +31,24 @@ export function worker(scene: T.Scene, color: Color, placement = sector[color]) 
 type Worker = ReturnType<typeof worker>
 
 function gait({ p, dist, side }: { p: number; dist: T.Vector3; side: number }) {
-  const drive = side === 0
-    ? 0.58 * ease(p, 0.04, 0.45) + 0.42 * ease(p, 0.57, 0.95)
-    : 0.73 * ease(p, 0.19, 0.68) + 0.27 * ease(p, 0.75, 1)
-  const swing = side === 0
-    ? Math.sin(Math.PI * ease(p, 0.04, 0.45)) + Math.sin(Math.PI * ease(p, 0.57, 0.95))
-    : Math.sin(Math.PI * ease(p, 0.19, 0.68)) + Math.sin(Math.PI * ease(p, 0.75, 1))
-  return dist.clone().multiplyScalar(drive).add(v(0, 0.116 * swing, 0))
+  const drive =
+    side === 0
+      ? 0.58 * ease(p, 0.04, 0.45) + 0.42 * ease(p, 0.57, 0.95)
+      : 0.73 * ease(p, 0.19, 0.68) + 0.27 * ease(p, 0.75, 1)
+  const swing =
+    side === 0
+      ? Math.sin(Math.PI * ease(p, 0.04, 0.45)) + Math.sin(Math.PI * ease(p, 0.57, 0.95))
+      : Math.sin(Math.PI * ease(p, 0.19, 0.68)) + Math.sin(Math.PI * ease(p, 0.75, 1))
+  return dist
+    .clone()
+    .multiplyScalar(drive)
+    .add(v(0, 0.116 * swing, 0))
 }
 
-function move(member: Worker, path: { progress: number; dist: T.Vector3; bend: number; turn: number }) {
+function move(
+  member: Worker,
+  path: { progress: number; dist: T.Vector3; bend: number; turn: number },
+) {
   const { actor, body, head, shadow, yaw } = member
   const p = path.progress
   body.rest()
@@ -48,7 +56,7 @@ function move(member: Worker, path: { progress: number; dist: T.Vector3; bend: n
   actor.position.y -= path.bend * 0.108
   actor.rotation.set(0.07 + path.bend * 0.24, yaw + path.turn, path.bend * 0.04, 'YXZ')
   body.settle([gait({ p, dist: path.dist, side: 0 }), gait({ p, dist: path.dist, side: 1 })])
-  head.rotation.set(0.10 + path.bend * 0.19, path.turn * 0.21, 0.013)
+  head.rotation.set(0.1 + path.bend * 0.19, path.turn * 0.21, 0.013)
   shadow.position.set(actor.position.x, 0.004, actor.position.z + 0.13)
 }
 
@@ -56,9 +64,13 @@ export function skip(scene: T.Scene) {
   const crate = new T.Group()
   const panels = new T.MeshStandardMaterial({ color: 0x536e6c, roughness: 0.69, metalness: 0.43 })
   const edge = new T.MeshStandardMaterial({ color: 0xe7a650, roughness: 0.55, metalness: 0.42 })
-  const size = [[0.63, 0.046, 0.41, 0, -0.13, 0], [0.045, 0.27, 0.42, -0.301, 0, 0],
-    [0.045, 0.27, 0.42, 0.301, 0, 0], [0.63, 0.27, 0.046, 0, 0, 0.191],
-    [0.63, 0.27, 0.046, 0, 0, -0.191]]
+  const size = [
+    [0.63, 0.046, 0.41, 0, -0.13, 0],
+    [0.045, 0.27, 0.42, -0.301, 0, 0],
+    [0.045, 0.27, 0.42, 0.301, 0, 0],
+    [0.63, 0.27, 0.046, 0, 0, 0.191],
+    [0.63, 0.27, 0.046, 0, 0, -0.191],
+  ]
   for (const [w, h, d, x, y, z] of size) {
     const wall = new T.Mesh(new T.BoxGeometry(w, h, d), panels)
     wall.position.set(x, y, z)
@@ -66,7 +78,7 @@ export function skip(scene: T.Scene) {
   }
   for (const sign of [-1, 1]) {
     const x = sign * 0.345
-    crate.add(cylinder([v(x, 0.083, -.09), v(x, .083, .09)], edge, 0.028))
+    crate.add(cylinder([v(x, 0.083, -0.09), v(x, 0.083, 0.09)], edge, 0.028))
   }
   scene.add(crate)
   return crate
@@ -75,15 +87,22 @@ export function skip(scene: T.Scene) {
 function teamingBin(scene: T.Scene, green: Worker, yellow: Worker) {
   const bin = skip(scene)
   const walk = v(1.11, 0, 0.075)
-  const start = v(-0.70, 0.93, 1.04)
+  const start = v(-0.7, 0.93, 1.04)
   const stand = new T.Mesh(
-    new T.BoxGeometry(0.94, 0.080, 0.61),
+    new T.BoxGeometry(0.94, 0.08, 0.61),
     new T.MeshStandardMaterial({ color: 0x4b5567, roughness: 0.64, metalness: 0.42 }),
   )
   stand.position.set(start.x + walk.x, 0.424, start.z + walk.z)
   const mounting = new T.MeshStandardMaterial({ color: 0x323d49, roughness: 0.59 })
   for (const x of [-0.35, 0.35]) {
-    const support = cylinder([v(stand.position.x + x, 0.08, stand.position.z), v(stand.position.x + x, 0.39, stand.position.z)], mounting, 0.036)
+    const support = cylinder(
+      [
+        v(stand.position.x + x, 0.08, stand.position.z),
+        v(stand.position.x + x, 0.39, stand.position.z),
+      ],
+      mounting,
+      0.036,
+    )
     const wheel = new T.Mesh(new T.CylinderGeometry(0.094, 0.094, 0.075, 14), mounting)
     wheel.position.set(stand.position.x + x, 0.095, stand.position.z)
     wheel.rotation.x = Math.PI / 2
@@ -101,12 +120,16 @@ function teamingBin(scene: T.Scene, green: Worker, yellow: Worker) {
       move(yellow, { progress: travel, dist: walk, bend: bend * 0.93, turn: -0.28 * travel })
       bin.position.copy(start).addScaledVector(walk, travel)
       bin.position.y += 0.044 * lift - 0.379 * lower
-      bin.rotation.set(0.053 * Math.sin(Math.PI * travel), 0.06 + 0.08 * travel, -0.026 * Math.sin(travel * Math.PI))
-      const release = ease(time, 1.83, 2.10)
+      bin.rotation.set(
+        0.053 * Math.sin(Math.PI * travel),
+        0.06 + 0.08 * travel,
+        -0.026 * Math.sin(travel * Math.PI),
+      )
+      const release = ease(time, 1.83, 2.1)
       const greenGrip = bin.localToWorld(v(-0.36, 0.07, 0.003))
       const yellowGrip = bin.localToWorld(v(0.36, 0.07, 0.003))
       // Each reaches from the side facing the bin, with the other arm free for balance.
-      green.swing[0].pose(-0.20 + 0.14 * travel, 0.43, 0.18)
+      green.swing[0].pose(-0.2 + 0.14 * travel, 0.43, 0.18)
       yellow.swing[1].pose(-0.23 + 0.18 * travel, 0.38, 0.19)
       green.arms[1].aim(greenGrip.lerp(green.actor.localToWorld(v(0.32, 0.83, 0.28)), release))
       yellow.arms[0].aim(yellowGrip.lerp(yellow.actor.localToWorld(v(-0.32, 0.81, 0.28)), release))
@@ -130,7 +153,11 @@ function longBrush(scene: T.Scene, color: number) {
   return prop
 }
 
-export function sweepLane(scene: T.Scene, member: Worker, config: { start: number; dist: T.Vector3; color: number }) {
+export function sweepLane(
+  scene: T.Scene,
+  member: Worker,
+  config: { start: number; dist: T.Vector3; color: number },
+) {
   const tool = longBrush(scene, config.color)
   const { start, dist } = config
   return (time: number) => {
@@ -138,22 +165,38 @@ export function sweepLane(scene: T.Scene, member: Worker, config: { start: numbe
     const sweep = ease(time, start + 0.28, start + 0.92)
     const release = ease(time, start + 0.96, start + 1.56)
     const drag = sweep * (1 - 0.55 * release)
-    move(member, { progress: p, dist, bend: 0.39 + 0.52 * drag, turn: 0.29 * sweep - 0.26 * release })
+    move(member, {
+      progress: p,
+      dist,
+      bend: 0.39 + 0.52 * drag,
+      turn: 0.29 * sweep - 0.26 * release,
+    })
     const actor = member.actor
-    tool.position.set(actor.position.x - 0.42 + 0.67 * sweep, 0.084, actor.position.z + 0.60 - 0.21 * drag)
+    tool.position.set(
+      actor.position.x - 0.42 + 0.67 * sweep,
+      0.084,
+      actor.position.z + 0.6 - 0.21 * drag,
+    )
     tool.rotation.set(-0.32 - 0.18 * drag, 0.11 - 0.25 * drag, -0.28 + 0.41 * sweep)
     member.arms[0].aim(tool.localToWorld(v(-0.087, 0.69, 0.022)))
     member.arms[1].aim(tool.localToWorld(v(0.087, 0.94, 0.037)))
   }
 }
 
-export function bottleWorker(scene: T.Scene, member: Worker, config: { start: number; dist: T.Vector3; shade: number }) {
+export function bottleWorker(
+  scene: T.Scene,
+  member: Worker,
+  config: { start: number; dist: T.Vector3; shade: number },
+) {
   const nozzle = new T.Group()
   const bottle = new T.Mesh(
     new T.CylinderGeometry(0.051, 0.062, 0.171, 13),
     new T.MeshStandardMaterial({ color: config.shade, roughness: 0.58 }),
   )
-  const cap = new T.Mesh(new T.BoxGeometry(0.048, 0.043, 0.112), new T.MeshStandardMaterial({ color: 0x7d7776 }))
+  const cap = new T.Mesh(
+    new T.BoxGeometry(0.048, 0.043, 0.112),
+    new T.MeshStandardMaterial({ color: 0x7d7776 }),
+  )
   cap.position.set(0, 0.114, 0.035)
   nozzle.add(bottle, cap)
   scene.add(nozzle)
@@ -162,13 +205,20 @@ export function bottleWorker(scene: T.Scene, member: Worker, config: { start: nu
     nozzle,
     move(time: number) {
       const step = ease(time, config.start, config.start + 1.11)
-      const spray = ease(time, config.start + 0.29, config.start + 0.65) * (1 - ease(time, config.start + 1.03, config.start + 1.48))
-      move(member, { progress: step, dist: config.dist, bend: 0.3 + 0.54 * spray, turn: 0.30 * step })
-      member.swing[0].pose(-0.13 + 0.22 * spray, 0.22 + 0.43 * spray, 0.20)
+      const spray =
+        ease(time, config.start + 0.29, config.start + 0.65) *
+        (1 - ease(time, config.start + 1.03, config.start + 1.48))
+      move(member, {
+        progress: step,
+        dist: config.dist,
+        bend: 0.3 + 0.54 * spray,
+        turn: 0.3 * step,
+      })
+      member.swing[0].pose(-0.13 + 0.22 * spray, 0.22 + 0.43 * spray, 0.2)
       member.swing[1].pose(-0.28 - 0.33 * spray, 0.35 + 0.14 * spray, 0.24 + 0.053 * spray)
       member.swing[1].hand.localToWorld(waypoint.set(0.005, -0.061, 0.036))
       nozzle.position.copy(waypoint)
-      nozzle.rotation.set(0.40 + 0.62 * spray, 0.45 + member.yaw, 0.23 * spray)
+      nozzle.rotation.set(0.4 + 0.62 * spray, 0.45 + member.yaw, 0.23 * spray)
     },
   }
 }
@@ -178,17 +228,40 @@ export function sharedCleanup(scene: T.Scene): Motion {
   const green = worker(scene, 'green')
   const yellow = worker(scene, 'yellow')
   const bin = teamingBin(scene, green, yellow)
-  const pink = bottleWorker(scene, worker(scene, 'pink'), { start: 0.02, dist: v(0.36, 0, 0.64), shade: 0xe0a1c0 })
-  const blue = bottleWorker(scene, worker(scene, 'blue'), { start: 0.38, dist: v(0.37, 0, 0.53), shade: 0x7fcde5 })
-  const red = sweepLane(scene, worker(scene, 'red'), { start: 0.54, dist: v(-0.88, 0, -0.20), color: 0xe8c08b })
-  const orange = sweepLane(scene, worker(scene, 'orange'), { start: 0.39, dist: v(-0.18, 0, -0.14), color: 0xf0b77f })
-  const purple = sweepLane(scene, worker(scene, 'purple'), { start: 0.87, dist: v(-0.41, 0, 0.91), color: 0xcbb9dd })
+  const pink = bottleWorker(scene, worker(scene, 'pink'), {
+    start: 0.02,
+    dist: v(0.36, 0, 0.64),
+    shade: 0xe0a1c0,
+  })
+  const blue = bottleWorker(scene, worker(scene, 'blue'), {
+    start: 0.38,
+    dist: v(0.37, 0, 0.53),
+    shade: 0x7fcde5,
+  })
+  const red = sweepLane(scene, worker(scene, 'red'), {
+    start: 0.54,
+    dist: v(-0.88, 0, -0.2),
+    color: 0xe8c08b,
+  })
+  const orange = sweepLane(scene, worker(scene, 'orange'), {
+    start: 0.39,
+    dist: v(-0.18, 0, -0.14),
+    color: 0xf0b77f,
+  })
+  const purple = sweepLane(scene, worker(scene, 'purple'), {
+    start: 0.87,
+    dist: v(-0.41, 0, 0.91),
+    color: 0xcbb9dd,
+  })
   const grit = new T.InstancedMesh(
     new T.DodecahedronGeometry(0.061, 0),
-    new T.MeshStandardMaterial({ color: 0x9b785e, roughness: 0.93 }), 56,
+    new T.MeshStandardMaterial({ color: 0x9b785e, roughness: 0.93 }),
+    56,
   )
   const droplets = new T.InstancedMesh(
-    new T.SphereGeometry(0.019, 6, 5), new T.MeshBasicMaterial({ color: 0x8fe6fb }), 46,
+    new T.SphereGeometry(0.019, 6, 5),
+    new T.MeshBasicMaterial({ color: 0x8fe6fb }),
+    46,
   )
   grit.frustumCulled = false
   droplets.frustumCulled = false
@@ -203,23 +276,33 @@ export function sharedCleanup(scene: T.Scene): Motion {
     purple(time)
     for (let i = 0; i < grit.count; i++) {
       const right = i > 24
-      const clear = ease(time, (right ? 1.57 : 1.32) + (i % 9) * 0.052, (right ? 2.32 : 2.08) + (i % 7) * 0.039)
-      mote.position.set((right ? 1.67 : -1.58) + 0.45 * Math.sin(i * 2.4), 0.034, 0.75 + 0.44 * Math.cos(i * 3.2))
+      const clear = ease(
+        time,
+        (right ? 1.57 : 1.32) + (i % 9) * 0.052,
+        (right ? 2.32 : 2.08) + (i % 7) * 0.039,
+      )
+      mote.position.set(
+        (right ? 1.67 : -1.58) + 0.45 * Math.sin(i * 2.4),
+        0.034,
+        0.75 + 0.44 * Math.cos(i * 3.2),
+      )
       mote.position.lerp(bin.bin.position, clear)
-      mote.position.y += 0.44 * Math.sin(Math.PI * clear) * (0.50 + (i % 5) * 0.09)
+      mote.position.y += 0.44 * Math.sin(Math.PI * clear) * (0.5 + (i % 5) * 0.09)
       mote.rotation.z = 2.52 * clear
-      mote.scale.setScalar(Math.max(0.001, 0.76 + 0.23 * Math.sin(i * 5.2) - 0.91 * ease(clear, 0.81, 1)))
+      mote.scale.setScalar(
+        Math.max(0.001, 0.76 + 0.23 * Math.sin(i * 5.2) - 0.91 * ease(clear, 0.81, 1)),
+      )
       mote.updateMatrix()
       grit.setMatrixAt(i, mote.matrix)
     }
     for (let i = 0; i < droplets.count; i++) {
       const right = i > 22
-      const start = right ? 0.70 : 0.32
+      const start = right ? 0.7 : 0.32
       const flow = ease(time, start, start + 0.21) * (1 - ease(time, start + 0.55, start + 0.82))
       const step = (time * 4.12 + i * 0.618) % 1
       const from = (right ? blue : pink).nozzle.position
       mote.position.copy(from).lerp(v(right ? -0.72 : -1.87, 0.043, right ? 0.14 : 0.66), step)
-      mote.position.y += 0.10 * Math.sin(step * Math.PI)
+      mote.position.y += 0.1 * Math.sin(step * Math.PI)
       mote.scale.setScalar(Math.max(0.001, 0.95 * flow))
       mote.updateMatrix()
       droplets.setMatrixAt(i, mote.matrix)

@@ -6,18 +6,25 @@ const fps = 24
 type SpeechCue = { speaker: string; firstFrame: number; mouth: Mouth[] }
 type Take = {
   duration: number
-  build: (renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera) => (t: number, speechAt: (time: number) => MouthAt) => void
+  build: (
+    renderer: THREE.WebGLRenderer,
+    camera: THREE.PerspectiveCamera,
+  ) => (t: number, speechAt: (time: number) => MouthAt) => void
 }
 
 export function startCapture({ build, duration }: Take) {
   const params = new URLSearchParams(location.search)
   const frames = Math.round(duration * fps)
-  if (frames <= 0 || !Number.isFinite(frames) || Math.abs(frames - duration * fps) > .0001) {
+  if (frames <= 0 || !Number.isFinite(frames) || Math.abs(frames - duration * fps) > 0.0001) {
     throw new Error(`Invalid shot duration: ${duration}`)
   }
   const width = Number(params.get('width') ?? 1920)
-  const height = Math.round(width * 9 / 32) * 2
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, stencil: true })
+  const height = Math.round((width * 9) / 32) * 2
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    preserveDrawingBuffer: true,
+    stencil: true,
+  })
   renderer.setSize(width, height)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.06
@@ -33,8 +40,12 @@ export function startCapture({ build, duration }: Take) {
   const speechAt = (time: number): MouthAt => {
     const index = Math.round(time * fps)
     return (speaker) => {
-      const cue = speech.find((cue) => cue.speaker === speaker &&
-        index >= cue.firstFrame && index < cue.firstFrame + cue.mouth.length)
+      const cue = speech.find(
+        (cue) =>
+          cue.speaker === speaker &&
+          index >= cue.firstFrame &&
+          index < cue.firstFrame + cue.mouth.length,
+      )
       return cue?.mouth[index - cue.firstFrame]
     }
   }
@@ -47,19 +58,24 @@ export function startCapture({ build, duration }: Take) {
     image.fillRect(0, height - border, width, border)
   }
 
-  Object.assign(window, { film: {
-    fps, duration,
-    setSpeech(cues: SpeechCue[]) { speech = cues },
-    jpeg(frame: number) {
-      render(frame)
-      return screen.toDataURL('image/jpeg', 0.96).split(',')[1]
+  Object.assign(window, {
+    film: {
+      fps,
+      duration,
+      setSpeech(cues: SpeechCue[]) {
+        speech = cues
+      },
+      jpeg(frame: number) {
+        render(frame)
+        return screen.toDataURL('image/jpeg', 0.96).split(',')[1]
+      },
     },
-  } })
+  })
 
   if (params.has('capture')) return
   const start = performance.now()
   const animate = (now: number) => {
-    render(Math.floor((now - start) * fps / 1000) % frames)
+    render(Math.floor(((now - start) * fps) / 1000) % frames)
     requestAnimationFrame(animate)
   }
   requestAnimationFrame(animate)

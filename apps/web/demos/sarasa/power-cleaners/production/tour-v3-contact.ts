@@ -5,7 +5,8 @@ import { markedBeam } from './tour-v3-links'
 const ease = T.MathUtils.smoothstep
 const sides = ['left', 'right'] as const
 const up = new T.Vector3(0, 1, 0)
-const alloy = (color: number) => new T.MeshStandardMaterial({ color, metalness: 0.53, roughness: 0.38 })
+const alloy = (color: number) =>
+  new T.MeshStandardMaterial({ color, metalness: 0.53, roughness: 0.38 })
 
 function rod(radius: number, material: T.Material) {
   return new T.Mesh(new T.CylinderGeometry(radius, radius, 1, 10), material)
@@ -24,7 +25,10 @@ export function tetherRed(scene: T.Scene) {
   const hand = part(hero, 'hand-right')!
   const direction = up.clone().applyQuaternion(wire.quaternion)
   const half = wire.geometry.parameters.height / 2
-  const ends = [wire.position.clone().addScaledVector(direction, -half), wire.position.clone().addScaledVector(direction, half)]
+  const ends = [
+    wire.position.clone().addScaledVector(direction, -half),
+    wire.position.clone().addScaledVector(direction, half),
+  ]
   const lines = [rod(0.017, alloy(0x65483c)), rod(0.017, alloy(0x65483c))]
   const trolley = new T.Mesh(new T.TorusGeometry(0.063, 0.019, 8, 24), alloy(0xffb358))
   trolley.rotation.y = Math.PI / 2
@@ -35,7 +39,9 @@ export function tetherRed(scene: T.Scene) {
   return (phase: number) => {
     const lock = ease(phase, 0.17, 0.34)
     hand.localToWorld(palm.set(0, 0.029, 0.038))
-    near.copy(wire.position).addScaledVector(direction, palm.clone().sub(wire.position).dot(direction))
+    near
+      .copy(wire.position)
+      .addScaledVector(direction, palm.clone().sub(wire.position).dot(direction))
     near.lerp(palm, lock)
     span(lines[0], ends[0], near)
     span(lines[1], near, ends[1])
@@ -67,7 +73,11 @@ export function drivenLever(scene: T.Scene) {
     arm.end.localToWorld(end.set(0.003, -0.035, 0.029))
     lever.getWorldPosition(pivot)
     span(bar, pivot, end)
-    span(grip, end.clone().add(new T.Vector3(-0.09, 0, 0)), end.clone().add(new T.Vector3(0.087, 0, 0)))
+    span(
+      grip,
+      end.clone().add(new T.Vector3(-0.09, 0, 0)),
+      end.clone().add(new T.Vector3(0.087, 0, 0)),
+    )
     lamp.position.copy(end).add(new T.Vector3(0.05, 0.16, 0.32))
     lamp.intensity = 0.41 + 4.7 * ease(time, 0.48, 0.77)
   }
@@ -138,13 +148,16 @@ export function blueFlight(scene: T.Scene) {
   const actor = part(scene, 'clean-blue-armor')!
   const bbox = new T.Box3().setFromObject(actor)
   const stature = bbox.getSize(new T.Vector3()).y
-  actor.scale.multiplyScalar(T.MathUtils.clamp(1.78 / stature, 0.50, 1.02))
+  actor.scale.multiplyScalar(T.MathUtils.clamp(1.78 / stature, 0.5, 1.02))
   const rest = preserveRig(actor)
   const shoulders = sides.map((side) => part(actor, 'shoulder-' + side)!)
   const arms = sides.map((side) => reachJoint(actor, 'arm', side))
   const legs = sides.map((side) => reachJoint(actor, 'leg', side))
   const water = Array.from({ length: 42 }, (_, i) => {
-    const drop = new T.Mesh(new T.IcosahedronGeometry(0.025 + i % 4 * 0.006, 0), new T.MeshBasicMaterial({ color: 0xa2e9ff }))
+    const drop = new T.Mesh(
+      new T.IcosahedronGeometry(0.025 + (i % 4) * 0.006, 0),
+      new T.MeshBasicMaterial({ color: 0xa2e9ff }),
+    )
     scene.add(drop)
     return drop
   })
@@ -160,20 +173,30 @@ export function blueFlight(scene: T.Scene) {
     const jet = ease(time, 0.29, 0.63)
     const reaction = ease(time, 0.63, 1.15)
     rest()
-    actor.position.set(-0.81 + flight * 1.18, 0.02 + Math.sin(flight * Math.PI) * 0.47, 0.28 + 0.32 * land)
+    actor.position.set(
+      -0.81 + flight * 1.18,
+      0.02 + Math.sin(flight * Math.PI) * 0.47,
+      0.28 + 0.32 * land,
+    )
     actor.rotation.set(0.12 + 0.19 * land, 0.64 - 0.39 * flight, -0.17 + 0.14 * land)
     for (const [i, arm] of arms.entries()) {
       const side = i === 0 ? -1 : 1
-      actor.localToWorld(palm.set(side * (0.32 + jet * 0.21), 0.98 + (i === 0 ? 0.19 * jet : 0), 0.27))
+      actor.localToWorld(
+        palm.set(side * (0.32 + jet * 0.21), 0.98 + (i === 0 ? 0.19 * jet : 0), 0.27),
+      )
       actor.localToWorld(elbow.set(side * 0.54, 0.87, 0.18))
       arm.aim(palm, elbow)
-      actor.localToWorld(palm.set(side * 0.16, 0.10 + 0.22 * Math.sin(Math.PI * flight), i === 0 ? 0.19 : -0.12))
+      actor.localToWorld(
+        palm.set(side * 0.16, 0.1 + 0.22 * Math.sin(Math.PI * flight), i === 0 ? 0.19 : -0.12),
+      )
       actor.localToWorld(elbow.set(side * 0.29, 0.43, 0.39))
       legs[i].aim(palm, elbow)
       shoulders[i].rotateZ(side * land * 0.08)
     }
     arms[0].end.getWorldPosition(origin)
-    rubble.position.copy(wall).add(new T.Vector3(reaction * 0.86, -(reaction ** 2) * 0.97, reaction * 0.25))
+    rubble.position
+      .copy(wall)
+      .add(new T.Vector3(reaction * 0.86, -(reaction ** 2) * 0.97, reaction * 0.25))
     rubble.rotation.z = reaction * 3.3
     water.forEach((drop, i) => {
       const f = (time * 2.8 + i * 0.618) % 1
@@ -220,7 +243,8 @@ export function liftMarkedBeam(scene: T.Scene) {
         part(hero, 'knee-' + side)!.rotateX(0.3 * (1 - lift))
       }
       for (const [i, { gripper, bar }] of [
-        { gripper: arm, bar: handle }, { gripper: off, bar: lower },
+        { gripper: arm, bar: handle },
+        { gripper: off, bar: lower },
       ].entries()) {
         beam.localToWorld(at.set(sign * (1.21 - i * 0.07), -0.078 + 0.16 * i, 0.08 - i * 0.12))
         palm.copy(at).add(new T.Vector3(sign * 0.15, 0.05, 0.09))

@@ -106,7 +106,12 @@ function kachoActs(t: number, who: Performer, mouthAt: MouthAt) {
     t: t + 2.31,
     mouth: mouthAt('kacho'),
     look: 0.55 * prompt,
-    details: { gazeY: -0.016 + 0.008 * prompt, brow: .24 + .35 * dismiss, mouthPress: .095 + .15 * dismiss, browAsymmetry: .14 * prompt },
+    details: {
+      gazeY: -0.016 + 0.008 * prompt,
+      brow: 0.24 + 0.35 * dismiss,
+      mouthPress: 0.095 + 0.15 * dismiss,
+      browAsymmetry: 0.14 * prompt,
+    },
   })
 }
 
@@ -116,13 +121,15 @@ function seatedAtDesk(who: Performer) {
   for (const [index, hip] of who.rig.legs.entries()) {
     const knee = knees[index]!
     const foot = feet[index]!
-    const mark = hip.getWorldPosition(v()).add(v(index ? .03 : -.03, 0, .38))
-    mark.y = .49
+    const mark = hip.getWorldPosition(v()).add(v(index ? 0.03 : -0.03, 0, 0.38))
+    mark.y = 0.49
     aimDown(hip, knee, { to: mark, weight: 1 })
-    const ankle = knee.getWorldPosition(v()).add(v(0, 0, .018))
-    ankle.y = .074
+    const ankle = knee.getWorldPosition(v()).add(v(0, 0, 0.018))
+    ankle.y = 0.074
     aimDown(knee, foot, { to: ankle, weight: 1 })
-    foot.quaternion.copy(foot.parent!.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(shoeLevel))
+    foot.quaternion.copy(
+      foot.parent!.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(shoeLevel),
+    )
   }
 }
 
@@ -179,7 +186,13 @@ function melodyActs(t: number, who: Performer, mouthAt: MouthAt) {
     t: t + 0.65,
     mouth: mouthAt('melody'),
     look: -0.19 + 0.49 * hears,
-    details: { brow: 0.09 + 0.16 * hears, gazeY: -.008 - .012 * placesSignal + .013 * hears, mouthPress: .08, eye: .97 + .16 * placesSignal, lift: .004 * placesSignal },
+    details: {
+      brow: 0.09 + 0.16 * hears,
+      gazeY: -0.008 - 0.012 * placesSignal + 0.013 * hears,
+      mouthPress: 0.08,
+      eye: 0.97 + 0.16 * placesSignal,
+      lift: 0.004 * placesSignal,
+    },
   })
 }
 
@@ -197,8 +210,8 @@ function cameraMark(t: number, camera: THREE.PerspectiveCamera, cast: Cast) {
   } else if (t < 11.5) {
     const tilt = ease(7.54, 9.81, t)
     const palm = transmitterMark.clone().add(v(0.025, 0.02, 0))
-    camera.position.set(-5.83 - .25 * tilt, 1.01 + .31 * tilt, .79 + .17 * tilt)
-    camera.lookAt(palm.lerp(melody.add(v(0, -.107, 0)), tilt))
+    camera.position.set(-5.83 - 0.25 * tilt, 1.01 + 0.31 * tilt, 0.79 + 0.17 * tilt)
+    camera.lookAt(palm.lerp(melody.add(v(0, -0.107, 0)), tilt))
     camera.fov = mix(27, 32, tilt)
   } else if (t < 15.5) {
     const drift = ease(11.52, 15.47, t)
@@ -214,11 +227,21 @@ function cameraMark(t: number, camera: THREE.PerspectiveCamera, cast: Cast) {
   camera.updateProjectionMatrix()
 }
 
-type StudyView = (t: number, camera: THREE.PerspectiveCamera, subjects: Cast & {
-  book: ReturnType<typeof book>; transmitter: ReturnType<typeof mosquitone>; scene: THREE.Scene
-}) => void
+type StudyView = (
+  t: number,
+  camera: THREE.PerspectiveCamera,
+  subjects: Cast & {
+    book: ReturnType<typeof book>
+    transmitter: ReturnType<typeof mosquitone>
+    scene: THREE.Scene
+  },
+) => void
 
-export function study(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, view?: StudyView) {
+export function study(
+  renderer: THREE.WebGLRenderer,
+  camera: THREE.PerspectiveCamera,
+  view?: StudyView,
+) {
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(0x211c20)
   const kacho = performer({
@@ -228,8 +251,8 @@ export function study(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCa
     pose: 'seated',
   })
   const melody = performer({ id: 'melody', position: [-4.78, 0, 0.84], heading: -2.23 })
-  fitShoulders(kacho, .067)
-  fitShoulders(melody, .045)
+  fitShoulders(kacho, 0.067)
+  fitShoulders(melody, 0.045)
   const openBook = book()
   const device = mosquitone()
   device.root.position.copy(transmitterMark)

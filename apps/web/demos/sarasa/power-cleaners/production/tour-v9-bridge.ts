@@ -3,8 +3,15 @@ import { part } from './tour-pose'
 import { ease, grounded, v } from './tour-v4-rig'
 
 const cycle = [
-  [[0, 0.23, 0.59], [0.41, 0.65, 1.12], [0.86, 1, 0.73]],
-  [[0.18, 0.43, 1.09], [0.63, 0.88, 1.35]],
+  [
+    [0, 0.23, 0.59],
+    [0.41, 0.65, 1.12],
+    [0.86, 1, 0.73],
+  ],
+  [
+    [0.18, 0.43, 1.09],
+    [0.63, 0.88, 1.35],
+  ],
 ]
 
 function bridgeStep(options: { side: number; progress: number; gait: number }) {
@@ -16,7 +23,7 @@ function bridgeStep(options: { side: number; progress: number; gait: number }) {
     forward += length * swing
     lift += 0.16 * Math.sin(swing * Math.PI) * gait
   }
-  return v(T.MathUtils.clamp(forward, 2.44 * progress - 0.30, 2.44 * progress + 0.30), lift, 0)
+  return v(T.MathUtils.clamp(forward, 2.44 * progress - 0.3, 2.44 * progress + 0.3), lift, 0)
 }
 
 export function bridgeStride(orange: T.Object3D, deck: T.Vector3) {
@@ -52,8 +59,17 @@ export function bridgeStride(orange: T.Object3D, deck: T.Vector3) {
 }
 
 export function bridgeLocks(deck: T.Mesh) {
-  const brass = new T.MeshStandardMaterial({ color: 0xe7a542, metalness: 0.58, roughness: 0.38, emissive: 0xb75819 })
-  const timer = new T.MeshStandardMaterial({ color: 0xffc864, emissive: 0xffa049, emissiveIntensity: 0 })
+  const brass = new T.MeshStandardMaterial({
+    color: 0xe7a542,
+    metalness: 0.58,
+    roughness: 0.38,
+    emissive: 0xb75819,
+  })
+  const timer = new T.MeshStandardMaterial({
+    color: 0xffc864,
+    emissive: 0xffa049,
+    emissiveIntensity: 0,
+  })
   const clamp = new T.BoxGeometry(0.19, 0.045, 0.32)
   for (const x of [-1.04, 1.04]) {
     const shoe = new T.Mesh(clamp, brass)

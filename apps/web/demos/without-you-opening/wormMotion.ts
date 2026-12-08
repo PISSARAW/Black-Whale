@@ -136,7 +136,11 @@ function settleKnees(t: number, who: Performer, motion: { amount: number; offset
     const moved = ease(side ? 18.54 : 19.03, side ? 19.07 : 19.72, t)
     const raised = Math.sin(moved * Math.PI) * (side ? 0.082 : 0.058)
     const x = DOOR_X + (side ? -0.169 : 0.164)
-    const z = (side ? 6.36 : 6.48) - (side ? 0.39 : 0.31) * moved - 0.36 * ease(20, 20.78, t) + offset * .62
+    const z =
+      (side ? 6.36 : 6.48) -
+      (side ? 0.39 : 0.31) * moved -
+      0.36 * ease(20, 20.78, t) +
+      offset * 0.62
     const knee = v(x, 0.083 + raised, z)
     aimDown(who.rig.legs[side], knees[side], { to: knee, weight: amount })
     const actual = knees[side].getWorldPosition(v())
@@ -151,14 +155,14 @@ function crawl(t: number, { fugetsu }: Entry) {
   const lean = 1.18 * fold
   rig.figure.rotation.x += lean
   rig.figure.position.y += 0.29 * fold
-  rig.figure.position.z -= 0.36 * fold + 0.37 * ease(18.70, 19.49, t)
+  rig.figure.position.z -= 0.36 * fold + 0.37 * ease(18.7, 19.49, t)
   root.position.z -= 0.42 * forward
   followThrough(t, { fugetsu }, fold)
   rig.head.rotation.x -= 0.95 * fold
   rig.head.rotation.z += 0.075 * fold
   const headDepth = fugetsu.head.getWorldPosition(v()).z
   const release = ease(20.76, 21.48, t)
-  const headPath = DOOR_Z + .59 - .23 * fold - .40 * ease(18.43, 20.72, t)
+  const headPath = DOOR_Z + 0.59 - 0.23 * fold - 0.4 * ease(18.43, 20.72, t)
   const offset = (headPath - headDepth) * ease(17.08, 17.73, t) * (1 - release)
   root.position.z += offset
   settleKnees(t, fugetsu, { amount: fold, offset })
@@ -170,8 +174,12 @@ function crawl(t: number, { fugetsu }: Entry) {
       point: v(
         DOOR_X + (near ? -0.205 : 0.206),
         0.079 + 0.13 * Math.sin(reach * Math.PI),
-        DOOR_Z + (near ? .25 : .42) - (near ? .40 : .56) * ease(18.62, 19.65, t)
-          - .35 * reach - .32 * ease(20, 20.78, t) + offset * .30,
+        DOOR_Z +
+          (near ? 0.25 : 0.42) -
+          (near ? 0.4 : 0.56) * ease(18.62, 19.65, t) -
+          0.35 * reach -
+          0.32 * ease(20, 20.78, t) +
+          offset * 0.3,
       ),
       amount: touchDown,
       fingers: v(near ? -0.03 : 0.04, -0.04, -1),
@@ -195,8 +203,11 @@ function workLatch(t: number, entry: Entry) {
   fugetsu.root.position.x -= 0.57 * clearsLeaf
   fugetsu.root.position.z += 0.12 * clearsLeaf
   fugetsu.root.rotation.y += 0.34 * clearsLeaf
-  walk(fugetsu, 0.59 * ease(15.2, 15.86, t) + 0.57 * ease(17.05, 18.04, t),
-    0.32 * (arc(t, [15.2, 15.40, 15.67, 15.89]) + arc(t, [17.05, 17.26, 17.8, 18.04])))
+  walk(
+    fugetsu,
+    0.59 * ease(15.2, 15.86, t) + 0.57 * ease(17.05, 18.04, t),
+    0.32 * (arc(t, [15.2, 15.4, 15.67, 15.89]) + arc(t, [17.05, 17.26, 17.8, 18.04])),
+  )
   leaf.rotation.y = ease(15.76, 17.3, t) * 1.77
   fugetsu.rig.figure.rotation.x += grip * 0.087
   fugetsu.head.rotation.x += grip * 0.069

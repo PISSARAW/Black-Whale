@@ -3,9 +3,25 @@
   "duration": 20,
   "dialogue": [
     { "speaker": "kaiser", "at": 0.48, "text": "Fugetsu should hear it from you.", "speed": 1.01 },
-    { "speaker": "kaiser", "at": 3.69, "text": "Tell her people think you died. She can see you for herself.", "speed": 1.06 },
-    { "speaker": "melody", "at": 8.50, "text": "You sound awfully calm.", "speed": 0.91, "quiet": true },
-    { "speaker": "kaiser", "at": 11.83, "text": "Kacho’s ready to act. Are you going to help us?", "speed": 0.99 },
+    {
+      "speaker": "kaiser",
+      "at": 3.69,
+      "text": "Tell her people think you died. She can see you for herself.",
+      "speed": 1.06
+    },
+    {
+      "speaker": "melody",
+      "at": 8.5,
+      "text": "You sound awfully calm.",
+      "speed": 0.91,
+      "quiet": true
+    },
+    {
+      "speaker": "kaiser",
+      "at": 11.83,
+      "text": "Kacho’s ready to act. Are you going to help us?",
+      "speed": 0.99
+    },
     { "speaker": "melody", "at": 17.55, "text": "I’m in.", "speed": 0.94, "quiet": true }
   ]
 }

@@ -6,7 +6,7 @@ const haze = new THREE.Color(0x20334b)
 
 function liner() {
   const root = blackWhaleHull()
-  root.scale.setScalar(.73)
+  root.scale.setScalar(0.73)
   root.position.set(-14, 0, -164)
   root.rotation.y = 1.26
   return root
@@ -14,7 +14,8 @@ function liner() {
 
 function sky() {
   const material = new THREE.ShaderMaterial({
-    side: THREE.BackSide, depthWrite: false,
+    side: THREE.BackSide,
+    depthWrite: false,
     uniforms: { haze: { value: haze }, zenith: { value: new THREE.Color(0x10172c) } },
     vertexShader: `
       varying vec3 ray;
@@ -90,36 +91,56 @@ function waterSurface() {
       }`,
   })
   const plane = new THREE.PlaneGeometry(430, 430, 430, 430).rotateX(-Math.PI / 2)
-  return { root: new THREE.Mesh(plane, material), clock, wake, wakeStrength: material.uniforms.wakeStrength! }
+  return {
+    root: new THREE.Mesh(plane, material),
+    clock,
+    wake,
+    wakeStrength: material.uniforms.wakeStrength!,
+  }
 }
 
 export function escapeAtSeaStage(withLiner = true) {
   const scene = new THREE.Scene()
-  scene.fog = new THREE.FogExp2(haze, .0038)
+  scene.fog = new THREE.FogExp2(haze, 0.0038)
   const boat = escapePodAtSea()
   const water = waterSurface()
   const back = new THREE.DirectionalLight(0xb4ccff, 2.1)
   back.position.set(7, 8, -13)
-  const bounce = new THREE.DirectionalLight(0x809bc3, .42)
+  const bounce = new THREE.DirectionalLight(0x809bc3, 0.42)
   bounce.position.set(-6, 4, 6)
   const skyDome = sky()
-  scene.add(skyDome, water.root, boat, back, bounce, new THREE.HemisphereLight(0x8199c2, 0x253049, .73))
+  scene.add(
+    skyDome,
+    water.root,
+    boat,
+    back,
+    bounce,
+    new THREE.HemisphereLight(0x8199c2, 0x253049, 0.73),
+  )
   if (withLiner) scene.add(liner())
   return { scene, boat, water, skyDome }
 }
 
-export function sailAtNight(t: number, camera: THREE.PerspectiveCamera, stage: ReturnType<typeof escapeAtSeaStage>) {
+export function sailAtNight(
+  t: number,
+  camera: THREE.PerspectiveCamera,
+  stage: ReturnType<typeof escapeAtSeaStage>,
+) {
   const x = -1.3 + 1.42 * t
-  const z = .42 + .34 * t
-  const wave = .62 * x + .43 * z - 1.94 * t
-  const cross = -.44 * x + .86 * z - 2.72 * t
+  const z = 0.42 + 0.34 * t
+  const wave = 0.62 * x + 0.43 * z - 1.94 * t
+  const cross = -0.44 * x + 0.86 * z - 2.72 * t
   stage.water.clock.value = t
   stage.water.wake.value.set(x, z)
-  stage.boat.position.set(x, -.63 + .49 * Math.sin(wave) + .23 * Math.sin(cross), z)
-  stage.boat.rotation.set(.057 * Math.cos(cross), -.21 + .014 * t, .16 * Math.cos(wave) - .047 * Math.cos(cross))
+  stage.boat.position.set(x, -0.63 + 0.49 * Math.sin(wave) + 0.23 * Math.sin(cross), z)
+  stage.boat.rotation.set(
+    0.057 * Math.cos(cross),
+    -0.21 + 0.014 * t,
+    0.16 * Math.cos(wave) - 0.047 * Math.cos(cross),
+  )
   camera.up.set(0, 1, 0)
-  camera.position.set(-6.8 + .35 * t, 3.56 + .12 * Math.cos(t * 1.34), 18.3 + .35 * t)
-  camera.lookAt(-1.3 + .39 * t, 2.98, -.14)
+  camera.position.set(-6.8 + 0.35 * t, 3.56 + 0.12 * Math.cos(t * 1.34), 18.3 + 0.35 * t)
+  camera.lookAt(-1.3 + 0.39 * t, 2.98, -0.14)
   camera.fov = 43
   camera.updateProjectionMatrix()
 }

@@ -86,11 +86,21 @@ function guards(t: number, cast: GuardCast, mouthAt: MouthAt) {
     t: t + 0.36,
     look: strained * 0.68 - 0.27,
     mouth: mouthAt('melody'),
-    details: { brow: .25 * strained, eye: 1 + .21 * strained, lift: .008 * strained, frown: .13, mouthPress: .12 },
+    details: {
+      brow: 0.25 * strained,
+      eye: 1 + 0.21 * strained,
+      lift: 0.008 * strained,
+      frown: 0.13,
+      mouthPress: 0.12,
+    },
   })
   const checksMelody = arc(t, [2.78, 3.64, 4.77, 5.85])
-  face(keeney, { t: t + 1.21, look: .19 + .52 * checksMelody, mouth: mouthAt('keeney'),
-    details: { brow: .23 + .20 * checksMelody, mouthPress: .13 } })
+  face(keeney, {
+    t: t + 1.21,
+    look: 0.19 + 0.52 * checksMelody,
+    mouth: mouthAt('keeney'),
+    details: { brow: 0.23 + 0.2 * checksMelody, mouthPress: 0.13 },
+  })
 }
 
 function hiddenSisters(t: number, cast: WaitingCast, mouthAt: MouthAt) {
@@ -109,8 +119,9 @@ function hiddenSisters(t: number, cast: WaitingCast, mouthAt: MouthAt) {
     mouth: mouthAt('kacho'),
     details: {
       tears: 0.44 - 0.31 * barrier,
-      brow: .30 - .18 * steadies + .29 * brittle,
-      sweat: .53 * checks, gazeY: -.008 * checks,
+      brow: 0.3 - 0.18 * steadies + 0.29 * brittle,
+      sweat: 0.53 * checks,
+      gazeY: -0.008 * checks,
       mouthPress: 0.38 * brittle,
     },
   })
@@ -158,7 +169,7 @@ function aim(t: number, camera: THREE.PerspectiveCamera, cast: WaitingCast) {
     camera.fov = 66
   } else if (t >= 16.29 && t < 20) {
     camera.position.set(-8.56, 1.33, 7.83)
-    camera.lookAt(k.clone().add(v(.012, -.10, 0)))
+    camera.lookAt(k.clone().add(v(0.012, -0.1, 0)))
     camera.fov = 32
   } else {
     const drift = ease(16.13, 20, t)

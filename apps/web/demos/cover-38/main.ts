@@ -2,7 +2,7 @@ import * as T from 'three'
 import { gonActor } from './actor'
 import { paintedText } from './lettering'
 import { animatedTitle } from './title'
-import { PUNCH, ease, held } from './timing'
+import { PUNCH, held } from './timing'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#cover')!
 const context = canvas.getContext('2d', { alpha: false })!

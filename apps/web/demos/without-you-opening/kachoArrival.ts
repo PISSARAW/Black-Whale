@@ -155,7 +155,8 @@ export function playKacho(t: number, who: Performer, book: THREE.Group) {
     t: t + 2.34,
     details: {
       brow: 0.27 - 0.53 * catches,
-      lift: .009 * catches, sweat: .67 * catches,
+      lift: 0.009 * catches,
+      sweat: 0.67 * catches,
       eye: 0.91 + 0.29 * catches,
       jaw: 0.1 * catches,
       gazeY: -0.012,
@@ -164,7 +165,9 @@ export function playKacho(t: number, who: Performer, book: THREE.Group) {
     },
   })
   holdAlbum(t, who, book)
-  const at = who.head.localToWorld(v(.052 + .14 * down, -.151 - .26 * down, .163 + .07 * down))
+  const at = who.head.localToWorld(
+    v(0.052 + 0.14 * down, -0.151 - 0.26 * down, 0.163 + 0.07 * down),
+  )
   const that = arc(t, [16.04, 16.72, 19.0, 19.9])
   touch(who, 1, {
     point: at,
@@ -188,18 +191,25 @@ export function playFugetsu(t: number, who: Performer) {
   who.head.rotation.z += 0.037 * Math.sin(t * 1.7) * (1 - still)
   who.root.position.y += 0.31 + 0.665 * shows - 0.064 * hides - who.head.getWorldPosition(v()).y
   who.root.visible = t >= 13.85
-  for (const [index, side] of [[0, -1], [1, 1]] as const) {
+  for (const [index, side] of [
+    [0, -1],
+    [1, 1],
+  ] as const) {
     touch(who, index, {
-      point: v(-9.01 + side * .15, .836, 7.25), amount: .9 * shows * (1 - hides),
-      fingers: v(0, -.71, .71), palm: v(0, -.94, -.34),
-      pole: v(-9.03 + side * .33, .53, 7.04), pose: 'book',
+      point: v(-9.01 + side * 0.15, 0.836, 7.25),
+      amount: 0.9 * shows * (1 - hides),
+      fingers: v(0, -0.71, 0.71),
+      palm: v(0, -0.94, -0.34),
+      pole: v(-9.03 + side * 0.33, 0.53, 7.04),
+      pose: 'book',
     })
   }
   face(who, {
     t: t + 2.05,
     details: {
       eye: 0.9 + 0.14 * shows - 0.13 * still,
-      brow: 0.10 + .19 * still, sweat: .37 * still,
+      brow: 0.1 + 0.19 * still,
+      sweat: 0.37 * still,
       jaw: 0.068 * shows * (1 - still),
       gazeY: 0.012,
       mouthPress: 0.34 * still,
@@ -255,7 +265,7 @@ export function kachoStage(renderer: THREE.WebGLRenderer, includeLiving = false)
     royalCostume: 'fugetsu-night',
   })
   nightwear(kacho)
-  fitShoulders(kacho, .070)
+  fitShoulders(kacho, 0.07)
   const book = album(renderer)
   const cover = quilt()
   const lamp = new THREE.PointLight(0xffcf98, 5.65, 5.5, 1.55)

@@ -128,7 +128,11 @@ function workAtCupboard(t: number, who: Performer, set: { cupboard: Cupboard; pr
   props.paper.root.position.addScaledVector(pinch.sub(edge), ease(11.31, 12.06, t))
 }
 
-function frame(t: number, camera: THREE.PerspectiveCamera, who: Performer, props: Props) {
+function frame(
+  t: number,
+  camera: THREE.PerspectiveCamera,
+  { who, props }: { who: Performer; props: Props },
+) {
   camera.up.set(0, 1, 0)
   if (t < 3.5) {
     camera.position.copy(who.root.position).add(v(-1.55, 1.29, 0.94))
@@ -158,11 +162,22 @@ function frame(t: number, camera: THREE.PerspectiveCamera, who: Performer, props
   camera.updateProjectionMatrix()
 }
 
-type KitchenView = (t: number, camera: THREE.PerspectiveCamera, subjects: {
-  who: Performer; props: Props; cupboard: Cupboard; scene: THREE.Scene
-}) => void
+type KitchenView = (
+  t: number,
+  camera: THREE.PerspectiveCamera,
+  subjects: {
+    who: Performer
+    props: Props
+    cupboard: Cupboard
+    scene: THREE.Scene
+  },
+) => void
 
-export function kitchen(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, view?: KitchenView) {
+export function kitchen(
+  renderer: THREE.WebGLRenderer,
+  camera: THREE.PerspectiveCamera,
+  view?: KitchenView,
+) {
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(0x211c20)
   const who = performer({ id: 'melody', position: [0, 0, 0], heading: 0 })
@@ -189,7 +204,7 @@ export function kitchen(renderer: THREE.WebGLRenderer, camera: THREE.Perspective
     acting(t, who)
     workAtCupboard(t, who, { cupboard, props })
     if (view) view(t, camera, { who, props, cupboard, scene })
-    else frame(t, camera, who, props)
+    else frame(t, camera, { who, props })
     renderer.render(scene, camera)
   }
 }

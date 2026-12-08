@@ -1,7 +1,11 @@
 import * as THREE from 'three'
 import { ease, face, type Performer } from './cast'
 import { arc, progress, walk, type MouthAt } from './passage'
-import { poseCorridor, rehearsalCorridorStage, type RehearsalCorridorStage } from './rehearsalCorridor'
+import {
+  poseCorridor,
+  rehearsalCorridorStage,
+  type RehearsalCorridorStage,
+} from './rehearsalCorridor'
 
 const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z)
 const quiet: MouthAt = () => undefined
@@ -33,14 +37,15 @@ function melodyActs(t: number, who: Performer) {
   const follows = ease(13.39, 16.26, t)
   const listens = ease(14.1, 17.25, t)
   who.head.rotation.y += 0.98 * follows - 0.16 * arc(t, [0.3, 1.0, 12.92, 13.52])
-  who.head.rotation.x += .098 * considers + .087 * listens
-  who.rig.torso.position.y -= .017 * listens
+  who.head.rotation.x += 0.098 * considers + 0.087 * listens
+  who.rig.torso.position.y -= 0.017 * listens
   who.head.rotation.z -= 0.066 * listens
   face(who, {
     t: t + 43.7,
     look: -0.45 + 0.69 * follows,
     details: {
-      brow: .13 + .32 * listens, eye: 1 - .18 * listens,
+      brow: 0.13 + 0.32 * listens,
+      eye: 1 - 0.18 * listens,
       mouthPress: 0.16 + 0.08 * listens,
       gazeY: 0.009 - 0.005 * follows,
       frown: 0.17 * listens,
@@ -48,7 +53,11 @@ function melodyActs(t: number, who: Performer) {
   })
 }
 
-function cameraMarks(t: number, camera: THREE.PerspectiveCamera, cast: RehearsalCorridorStage['cast']) {
+function cameraMarks(
+  t: number,
+  camera: THREE.PerspectiveCamera,
+  cast: RehearsalCorridorStage['cast'],
+) {
   const { melody, kaiser } = cast
   const m = melody.root.position
   const k = kaiser.root.position
@@ -84,9 +93,17 @@ function cameraMarks(t: number, camera: THREE.PerspectiveCamera, cast: Rehearsal
   camera.updateProjectionMatrix()
 }
 
-type HeartbeatView = (t: number, camera: THREE.PerspectiveCamera, stage: RehearsalCorridorStage) => void
+type HeartbeatView = (
+  t: number,
+  camera: THREE.PerspectiveCamera,
+  stage: RehearsalCorridorStage,
+) => void
 
-export function kaiserHeartbeat(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, view?: HeartbeatView) {
+export function kaiserHeartbeat(
+  renderer: THREE.WebGLRenderer,
+  camera: THREE.PerspectiveCamera,
+  view?: HeartbeatView,
+) {
   const stage = rehearsalCorridorStage()
   const { scene, cast } = stage
   return (t: number, mouthAt: MouthAt) => {

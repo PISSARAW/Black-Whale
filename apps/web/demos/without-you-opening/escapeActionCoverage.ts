@@ -15,19 +15,33 @@ export function corridorCoverage(detail: 'grip' | 'stairs'): Coverage {
     const { kacho, fugetsu } = runners
     const between = kacho.root.position.clone().lerp(fugetsu.root.position, 0.52)
     if (detail === 'grip') {
-      const p = kacho.rig.arms[0]!.getWorldPosition(v()).lerp(fugetsu.rig.arms[1]!.getWorldPosition(v()), .49)
-      const takes = ease(21.30, 22.04, t)
+      const p = kacho.rig.arms[0]!.getWorldPosition(v()).lerp(
+        fugetsu.rig.arms[1]!.getWorldPosition(v()),
+        0.49,
+      )
+      const takes = ease(21.3, 22.04, t)
       const lifts = ease(22.08, 22.42, t)
       const releases = ease(23.73, 24.44, t)
-      const point = p.add(v(0, -.32 + .029 * lifts - .036 * releases, .10))
-      claspHands({ who: kacho, hand: 0 }, { who: fugetsu, hand: 1 }, point, .18 + .65 * takes - .67 * releases,
-        .11 * (1 - takes) + .12 * releases)
-      frame(camera, { at: point.clone().add(v(.72, .25 + .035 * releases, -.66)), look: point, fov: 35 + 3 * releases })
+      const point = p.add(v(0, -0.32 + 0.029 * lifts - 0.036 * releases, 0.1))
+      claspHands(
+        { who: kacho, hand: 0 },
+        { who: fugetsu, hand: 1 },
+        {
+          center: point,
+          squeeze: 0.18 + 0.65 * takes - 0.67 * releases,
+          separation: 0.11 * (1 - takes) + 0.12 * releases,
+        },
+      )
+      frame(camera, {
+        at: point.clone().add(v(0.72, 0.25 + 0.035 * releases, -0.66)),
+        look: point,
+        fov: 35 + 3 * releases,
+      })
     } else if (t < 31) {
       concertStairFrame(play, camera, runners)
     } else {
       frame(camera, {
-        at: between.clone().add(v(-.73, .45, 1.24)),
+        at: between.clone().add(v(-0.73, 0.45, 1.24)),
         look: between.clone().add(v(0.21, 0.42, -0.45)),
         fov: 64,
       })

@@ -26,7 +26,7 @@ const paths: Record<string, (p: number, panel: boolean) => Frame> = {
   ],
   'P1-03': (p) => [
     [-0.26 + 1.51 * p, 0.94 + 0.19 * p, 3.68 + 0.14 * p],
-    [-0.68 + 1.20 * p, 0.95 - 0.13 * p, 0.71],
+    [-0.68 + 1.2 * p, 0.95 - 0.13 * p, 0.71],
     48 - 3 * p,
   ],
   'P3-10': (p) => [
@@ -36,7 +36,12 @@ const paths: Record<string, (p: number, panel: boolean) => Frame> = {
   ],
 }
 
-export function v5Camera({ camera, id, phase, panel }: {
+export function v5Camera({
+  camera,
+  id,
+  phase,
+  panel,
+}: {
   camera: T.PerspectiveCamera
   id: string
   phase: number

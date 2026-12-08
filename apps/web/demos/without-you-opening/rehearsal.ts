@@ -112,10 +112,17 @@ function playingPosition(t: number, who: Performer, flute: THREE.Object3D) {
   fluteFingers(t - 20, flute)
 }
 
-export function holdFlute(who: Performer, flute: THREE.Object3D, { lift, breath }: {
-  lift: number
-  breath: number
-}) {
+export function holdFlute(
+  who: Performer,
+  flute: THREE.Object3D,
+  {
+    lift,
+    breath,
+  }: {
+    lift: number
+    breath: number
+  },
+) {
   flute.position.copy(v(-0.13, 0.97, 0.256)).lerp(v(-0.265, 1.58 + 0.01 * breath, 0.16), lift)
   flute.rotation.set(0.24 - 0.18 * lift, 0.075 * lift, 1.22 + 0.35 * lift)
   flute.scale.y = 2.35
@@ -147,7 +154,10 @@ function fluteFingers(t: number, flute: THREE.Object3D) {
     const key = flute.getObjectByName(`signature-flute-key-${index}`)!
     const pressed = flutePhrase.reduce((amount, note) => {
       if (!note.keys.includes(index)) return amount
-      return Math.max(amount, arc(t, [note.at - 0.052, note.at + 0.01, note.stop - 0.08, note.stop]))
+      return Math.max(
+        amount,
+        arc(t, [note.at - 0.052, note.at + 0.01, note.stop - 0.08, note.stop]),
+      )
     }, 0)
     key.position.z = 0.017 - 0.005 * pressed
   }

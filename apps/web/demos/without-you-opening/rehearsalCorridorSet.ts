@@ -21,9 +21,16 @@ export function corridorSet() {
     THREE,
     createDeckMaterials(THREE, qualityProfile({ tier: 'low', coarse: false })),
   )
-  const built = view.build({ ship, world: EMPTY_WORLD, tierId: plan.tier.id, reveal: false, dustScale: 0 })
+  const built = view.build({
+    ship,
+    world: EMPTY_WORLD,
+    tierId: plan.tier.id,
+    reveal: false,
+    dustScale: 0,
+  })
   for (const room of built.rooms) {
-    const visible = room.spaceId === passage || /-(approach|room)-10(08|10|12|14)$/.test(room.spaceId)
+    const visible =
+      room.spaceId === passage || /-(approach|room)-10(08|10|12|14)$/.test(room.spaceId)
     room.mesh.visible = visible
     room.fittings.visible = visible
     room.patterns.visible = visible
@@ -33,8 +40,8 @@ export function corridorSet() {
     if (room.doors?.children[0]) room.doors.children[0].onBeforeRender = () => {}
   }
   const doorTo = (neighbor: string) => {
-    const opening = plan.doorways.find(({ a, b }) =>
-      (a === approach && b === neighbor) || (b === approach && a === neighbor),
+    const opening = plan.doorways.find(
+      ({ a, b }) => (a === approach && b === neighbor) || (b === approach && a === neighbor),
     )
     if (!opening) return undefined
     const { center } = computeDoorPlacement(plan, opening)

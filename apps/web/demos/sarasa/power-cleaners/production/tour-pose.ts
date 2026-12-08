@@ -52,8 +52,7 @@ export function placeWorld(object: T.Object3D, world: T.Vector3) {
 export function placeProjected(
   object: T.Object3D,
   camera: T.PerspectiveCamera,
-  point: Point,
-  multiply = 1,
+  { point, multiply = 1 }: { point: Point; multiply?: number },
 ) {
   const depth = depthOf(camera, object)
   object.scale.multiplyScalar(multiply)
@@ -74,10 +73,7 @@ function twistPart(head: T.Object3D, y: number, x: number) {
 function fitLimb(
   figure: T.Object3D,
   camera: T.PerspectiveCamera,
-  side: Side,
-  arm: boolean,
-  target: Point,
-  pole?: Point,
+  { side, arm, target, pole }: { side: Side; arm: boolean; target: Point; pole?: Point },
 ) {
   const root = part(figure, (arm ? 'shoulder-' : 'hip-') + side)
   const hinge = part(figure, (arm ? 'elbow-' : 'knee-') + side)
@@ -134,7 +130,7 @@ export function poseMatch(figure: T.Object3D, camera: T.PerspectiveCamera, targe
     ['left', false, targets.leftFoot, targets.leftKnee],
     ['right', false, targets.rightFoot, targets.rightKnee],
   ] as const) {
-    if (end) fitLimb(figure, camera, side, arm, end, pole)
+    if (end) fitLimb(figure, camera, { side, arm, target: end, pole })
   }
 }
 

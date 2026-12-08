@@ -18,50 +18,58 @@ export function clearStage(scene: T.Scene, id: string) {
 export function fusionHand(owner: T.Object3D, id: string) {
   const at = group('index-' + id, owner)
   const colors: Record<string, number> = { orange: 0xff9f14, red: 0xe52e27, pink: 0xff71c8 }
-  const color = owner.userData.finalCut ? colors[id] ?? byName(id).color : byName(id).color
-  tube(at, 'manche-tour', [0, 0, -0.83], [0, 0, -0.2], 0.169, 0.145, color, 22)
-  tube(at, 'poignet-tour', [0, 0, -0.28], [0, 0, -0.121], 0.147, 0.121, 0xd1c2ba, 22)
-  oval(at, 'paume-tour', [0.107, 0.046, 0.153], [0, 0.008, -0.064], glove)
-  cable(
-    at,
-    'index-pointant',
-    [
+  const color = owner.userData.finalCut ? (colors[id] ?? byName(id).color) : byName(id).color
+  tube(at, 'manche-tour', {
+    a: [0, 0, -0.83],
+    b: [0, 0, -0.2],
+    ra: 0.169,
+    rb: 0.145,
+    color,
+    sides: 22,
+  })
+  tube(at, 'poignet-tour', {
+    a: [0, 0, -0.28],
+    b: [0, 0, -0.121],
+    ra: 0.147,
+    rb: 0.121,
+    color: 0xd1c2ba,
+    sides: 22,
+  })
+  oval(at, 'paume-tour', { radii: [0.107, 0.046, 0.153], at: [0, 0.008, -0.064], color: glove })
+  cable(at, 'index-pointant', {
+    points: [
       [0.043, 0.01, 0.057],
       [0.054, 0.01, 0.17],
       [0.055, 0.007, 0.28],
       [0.05, 0.007, 0.368],
     ],
-    0.027,
-    glove,
-  )
+    radius: 0.027,
+    color: glove,
+  })
   for (let i = 0; i < 3; i++) {
     const x = -0.072 + i * 0.042
-    cable(
-      at,
-      'doigt-replié',
-      [
+    cable(at, 'doigt-replié', {
+      points: [
         [x, 0, 0.002],
         [x, 0.021, 0.068],
         [x, 0.011, 0.106],
         [x, -0.018, 0.092],
         [x, -0.021, 0.067],
       ],
-      0.023,
-      glove,
-    )
+      radius: 0.023,
+      color: glove,
+    })
   }
-  cable(
-    at,
-    'pouce-replié',
-    [
+  cable(at, 'pouce-replié', {
+    points: [
       [-0.097, 0, -0.129],
       [-0.127, 0.022, -0.048],
       [-0.102, 0.044, 0.026],
       [-0.063, 0.04, 0.026],
     ],
-    0.027,
-    glove,
-  )
+    radius: 0.027,
+    color: glove,
+  })
   return at
 }
 
@@ -72,14 +80,24 @@ export function radialFusion(scene: T.Scene): Motion {
     new T.SphereGeometry(0.072, 22, 17),
     new T.MeshBasicMaterial({ color: 0xfff1de }),
   )
-  const circle = torus(scene, 'onde-de-fusion', 0.44, 0.027, [0, 1.3, 0], 0xffa56f, 0.2, 2.4)
+  const circle = torus(scene, 'onde-de-fusion', {
+    major: 0.44,
+    minor: 0.027,
+    at: [0, 1.3, 0],
+    color: 0xffa56f,
+    metal: 0.2,
+    glow: 2.4,
+  })
   circle.rotation.x = Math.PI / 2
   burst.position.set(0, 1.35, 0)
   scene.add(burst)
   const point = new T.PointLight(0xffc7a6, 7, 5)
   point.position.set(0, 1.61, 0.02)
   scene.add(point)
-  const hands = order.map((id, i) => ({ actor: fusionHand(scene, id), angle: (tau * i) / 7 - 0.32 }))
+  const hands = order.map((id, i) => ({
+    actor: fusionHand(scene, id),
+    angle: (tau * i) / 7 - 0.32,
+  }))
   const rays = new T.InstancedMesh(
     new T.BoxGeometry(0.012, 0.009, 0.46),
     new T.MeshBasicMaterial({ color: 0xffab7b }),
@@ -137,39 +155,65 @@ export function cleanerTool(figure: T.Object3D, id: string) {
   )!
   const handle = group('outil-de-nettoyage-' + id, hand, [0, 0.004, 0.065])
   if (id === 'pink') {
-    oval(handle, 'flacon-de-pink', [0.067, 0.095, 0.044], [0, 0.077, 0], 0xe9a9c2)
-    box(handle, 'gâchette-de-pink', [0.098, 0.041, 0.044], [0.025, 0.165, 0.009], 0xc45180, 0.01)
-    oval(handle, 'emblème-rose', [0.033, 0.03, 0.006], [0, 0.09, 0.044], 0xffd5e0)
+    oval(handle, 'flacon-de-pink', {
+      radii: [0.067, 0.095, 0.044],
+      at: [0, 0.077, 0],
+      color: 0xe9a9c2,
+    })
+    box(handle, 'gâchette-de-pink', {
+      size: [0.098, 0.041, 0.044],
+      at: [0.025, 0.165, 0.009],
+      color: 0xc45180,
+      radius: 0.01,
+    })
+    oval(handle, 'emblème-rose', {
+      radii: [0.033, 0.03, 0.006],
+      at: [0, 0.09, 0.044],
+      color: 0xffd5e0,
+    })
   } else if (id === 'red') {
-    box(handle, 'brosse-rectangulaire-red', [0.39, 0.085, 0.2], [0, 0.2, 0], 0xcc8d54, 0.02)
+    box(handle, 'brosse-rectangulaire-red', {
+      size: [0.39, 0.085, 0.2],
+      at: [0, 0.2, 0],
+      color: 0xcc8d54,
+      radius: 0.02,
+    })
     for (let i = 0; i < 14; i++)
-      tube(
-        handle,
-        'soies-de-la-brosse',
-        [(i - 6.5) * 0.026, 0.155, 0.069],
-        [(i - 6.5) * 0.027, 0.085, 0.075],
-        0.01,
-        0.012,
-        0xf5c380,
-        6,
-      )
-    box(handle, 'poignée-red', [0.13, 0.14, 0.065], [0, 0.101, 0], 0x83574a, 0.019)
+      tube(handle, 'soies-de-la-brosse', {
+        a: [(i - 6.5) * 0.026, 0.155, 0.069],
+        b: [(i - 6.5) * 0.027, 0.085, 0.075],
+        ra: 0.01,
+        rb: 0.012,
+        color: 0xf5c380,
+        sides: 6,
+      })
+    box(handle, 'poignée-red', {
+      size: [0.13, 0.14, 0.065],
+      at: [0, 0.101, 0],
+      color: 0x83574a,
+      radius: 0.019,
+    })
   } else if (id !== 'yellow') {
-    tube(handle, 'manche-a-balai', [0, -0.59, 0], [0, 0.7, 0], 0.024, 0.022, 0xd3a36a, 12)
+    tube(handle, 'manche-a-balai', {
+      a: [0, -0.59, 0],
+      b: [0, 0.7, 0],
+      ra: 0.024,
+      rb: 0.022,
+      color: 0xd3a36a,
+      sides: 12,
+    })
     const mop = id === 'purple' || id === 'orange'
     for (let i = 0; i < 13; i++) {
       const x = (i - 6) * 0.021
-      cable(
-        handle,
-        mop ? 'frange-de-serpillière' : 'faisceau-de-paille',
-        [
+      cable(handle, mop ? 'frange-de-serpillière' : 'faisceau-de-paille', {
+        points: [
           [x * 0.31, -0.58, 0],
           [x * 0.75, -0.73, 0.012],
           [x, -0.88, 0.059 + Math.sin(i) * 0.047],
         ],
-        0.015,
-        mop ? 0xddd4e8 : 0xe8c389,
-      )
+        radius: 0.015,
+        color: mop ? 0xddd4e8 : 0xe8c389,
+      })
     }
   }
   return handle
@@ -262,7 +306,11 @@ export const collectivePoses: PoseCard[] = [
 export function collectiveCleaning(scene: T.Scene, camera: T.PerspectiveCamera): Motion {
   clearStage(scene, 'P3-08')
   scene.background = new T.Color(0x293252)
-  const floor = box(scene, 'dalle-du-nettoyage', [16, 0.15, 9], [0, -0.12, -0.3], 0x504863)
+  const floor = box(scene, 'dalle-du-nettoyage', {
+    size: [16, 0.15, 9],
+    at: [0, -0.12, -0.3],
+    color: 0x504863,
+  })
   floor.material.roughness = 0.8
   const glow = new T.PointLight(0xffbfa7, 7, 9)
   const finalCut = Boolean(scene.userData.finalCut)

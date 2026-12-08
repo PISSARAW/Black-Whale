@@ -13,19 +13,30 @@ const cityCue = v3Cues.find((cue) => cue.id === 'P4-04')!
 const windowStart = 1197 / 24
 const windowStop = 1213 / 24
 
-export const v9Cues = v3Cues.flatMap((cue): PrologueCue[] => cue !== cityCue ? [cue] : [
-  { ...cue, stop: windowStart },
-  { id: witnessId, start: windowStart, stop: windowStop, move: 'push' },
-  { ...cue, start: windowStop },
-])
+export const v9Cues = v3Cues.flatMap((cue): PrologueCue[] =>
+  cue !== cityCue
+    ? [cue]
+    : [
+        { ...cue, stop: windowStart },
+        { id: witnessId, start: windowStart, stop: windowStop, move: 'push' },
+        { ...cue, start: windowStop },
+      ],
+)
 
 export function v9Reference(cue: PrologueCue) {
   return cue.id === cityCue.id ? cityCue : cue
 }
 
 function ring(scene: T.Scene, radius: number, x: number) {
-  const mesh = new T.Mesh(new T.TorusGeometry(radius, 0.024, 8, 64),
-    new T.MeshBasicMaterial({ color: 0xffc087, transparent: true, depthWrite: false, blending: T.AdditiveBlending }))
+  const mesh = new T.Mesh(
+    new T.TorusGeometry(radius, 0.024, 8, 64),
+    new T.MeshBasicMaterial({
+      color: 0xffc087,
+      transparent: true,
+      depthWrite: false,
+      blending: T.AdditiveBlending,
+    }),
+  )
   mesh.position.x = x
   mesh.rotation.x = -Math.PI / 2
   scene.add(mesh)
@@ -85,20 +96,22 @@ const cameras: Record<string, (view: Shot) => void> = {
   },
   'V3-02': ({ scene, camera, phase }) => {
     const bridge = part(scene, 'pont-fissure-ferraillage')!.localToWorld(v(0, 2.92, 0))
-    camera.position.copy(bridge).add(v(0.06 + 0.62 * phase, 2.46 - 0.41 * phase, 2.76 - 0.24 * phase))
+    camera.position
+      .copy(bridge)
+      .add(v(0.06 + 0.62 * phase, 2.46 - 0.41 * phase, 2.76 - 0.24 * phase))
     camera.lookAt(bridge.clone().add(v(-0.32 + 0.77 * phase, 0.84, 0.25)))
     camera.fov = 56
   },
   'P3-06': ({ camera, phase }) => {
-    const unbind = ease(phase, 0.70, 1)
-    camera.position.z += 0.40 * unbind
+    const unbind = ease(phase, 0.7, 1)
+    camera.position.z += 0.4 * unbind
     camera.lookAt(0.18 + 0.13 * unbind, 1.53, 0.38)
   },
   'P3-10': ({ camera, phase, time }) => {
     relayCloseup(camera, phase)
     if (time >= 1.124 && time < 1.999) return
     const reveal = ease(phase, 0.72, 1)
-    camera.position.set(-0.70 + 0.41 * phase, 1.85 + 0.28 * reveal, 5.61 - 0.70 * phase)
+    camera.position.set(-0.7 + 0.41 * phase, 1.85 + 0.28 * reveal, 5.61 - 0.7 * phase)
     camera.lookAt(0.37 + 0.13 * phase, 0.84 + 0.06 * reveal, 0.47)
     camera.fov = 47 - 2 * reveal
   },

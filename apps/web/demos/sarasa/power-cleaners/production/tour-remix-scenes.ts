@@ -5,7 +5,13 @@ import { part, placeWorld, poseMatch, preserveRig, reachJoint } from './tour-pos
 const smooth = T.MathUtils.smoothstep
 const up = new T.Vector3(0, 1, 0)
 type Motion = (phase: number, time: number) => void
-type Staging = { scene: T.Scene; id: string; camera: T.PerspectiveCamera; effects: Motion[]; revision?: boolean }
+type Staging = {
+  scene: T.Scene
+  id: string
+  camera: T.PerspectiveCamera
+  effects: Motion[]
+  revision?: boolean
+}
 type ShotCamera = Omit<Staging, 'effects'> & { phase: number; time: number }
 
 function metal(color: number) {

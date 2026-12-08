@@ -18,51 +18,51 @@ type Actor = ReturnType<typeof addInvitationActor>
 
 function finaleCamera(camera: THREE.PerspectiveCamera, t: number) {
   if (t < 1.59) {
-    camera.position.set(2.88 - .14 * t, 1.55, -7.71)
+    camera.position.set(2.88 - 0.14 * t, 1.55, -7.71)
     camera.lookAt(1.81, 1.18, -5.05)
     return 43
   }
   if (t < 4.23) {
     const creep = smoothstep(t, 1.59, 4.23)
-    camera.position.set(-1.06 + .57 * creep, 3.17 + .32 * creep, -4.25 - .45 * creep)
-    camera.lookAt(-.70 + .57 * creep, 3.73 + .33 * creep, -13.49)
+    camera.position.set(-1.06 + 0.57 * creep, 3.17 + 0.32 * creep, -4.25 - 0.45 * creep)
+    camera.lookAt(-0.7 + 0.57 * creep, 3.73 + 0.33 * creep, -13.49)
     return 37
   }
   if (t < 6.39) {
     const drift = smoothstep(t, 4.23, 6.39)
-    camera.position.set(-2.39 - .30 * drift, 2.19, -7.57 - .31 * drift)
+    camera.position.set(-2.39 - 0.3 * drift, 2.19, -7.57 - 0.31 * drift)
     camera.lookAt(-4.21, 2.12, -10.14)
     return 42
   }
   if (t < charge) {
     camera.position.set(-1.24, 2.88, -1.4)
-    camera.lookAt(-1.90, 3.42, -12.64)
+    camera.lookAt(-1.9, 3.42, -12.64)
     return 34
   }
   if (t < 10.36) {
     const push = smoothstep(t, charge, 10.36)
-    camera.position.set(-.12 + .16 * push, 4.23, -8.0 - .41 * push)
-    camera.lookAt(.06, 4.24, -13.61)
+    camera.position.set(-0.12 + 0.16 * push, 4.23, -8.0 - 0.41 * push)
+    camera.lookAt(0.06, 4.24, -13.61)
     return 32
   }
   if (t < applause) {
-    camera.position.set(.56, 1.94, -4.16)
-    camera.lookAt(.20, 3.55, -13.39)
+    camera.position.set(0.56, 1.94, -4.16)
+    camera.lookAt(0.2, 3.55, -13.39)
     return 34
   }
   if (t < 13.2) {
     camera.position.set(-2.76, 2.72, -12.03)
-    camera.lookAt(.14, 2.77, 3.74)
+    camera.lookAt(0.14, 2.77, 3.74)
     return 26
   }
   if (t < praise) {
-    const glide = smoothstep(t, 13.20, praise)
-    camera.position.set(3.20 - .34 * glide, 1.79, -7.31 - .21 * glide)
-    camera.lookAt(1.57, 1.28 + .07 * glide, -5.04)
+    const glide = smoothstep(t, 13.2, praise)
+    camera.position.set(3.2 - 0.34 * glide, 1.79, -7.31 - 0.21 * glide)
+    camera.lookAt(1.57, 1.28 + 0.07 * glide, -5.04)
     return 42
   }
   const creep = smoothstep(t, praise, 20)
-  camera.position.set(-2.78 - .25 * creep, 2.56, -7.22 - .22 * creep)
+  camera.position.set(-2.78 - 0.25 * creep, 2.56, -7.22 - 0.22 * creep)
   camera.lookAt(-4.65, 2.39, -10.03)
   return 36
 }
@@ -70,66 +70,88 @@ function finaleCamera(camera: THREE.PerspectiveCamera, t: number) {
 function applauseInRows(hall: House, t: number) {
   hall.seats.forEach(({ cast, phase }) => {
     const { rig, model } = cast
-    const delay = phase * .11
+    const delay = phase * 0.11
     const cheer = accent(t - delay, [11.63, 12.22, 14.56, 16.65])
     const clap = Math.cos(13.4 * (t - delay))
     const lean = accent(t - delay, [7.6, 8.43, 10.52, 11.69])
-    rig.figure.rotation.x += .10 * lean + .06 * cheer * clap
-    rig.head.rotation.x -= .12 * lean + .16 * cheer
-    rig.head.rotation.y += .22 * cheer * Math.sin(phase * 2.1 + t * 1.35)
-    if (cheer <= .01) return
-    const sweep = phase % 1.05 < .41 ? .43 : 1
+    rig.figure.rotation.x += 0.1 * lean + 0.06 * cheer * clap
+    rig.head.rotation.x -= 0.12 * lean + 0.16 * cheer
+    rig.head.rotation.y += 0.22 * cheer * Math.sin(phase * 2.1 + t * 1.35)
+    if (cheer <= 0.01) return
+    const sweep = phase % 1.05 < 0.41 ? 0.43 : 1
     for (const [side, signed] of [-1, 1].entries()) {
-      rig.arms[side].rotation.set(-.28 - 1.03 * cheer * sweep, 0,
-        signed * (.1 + cheer * (.20 + .19 * clap) * sweep))
-      model.joints.elbows[side].rotation.x = -.74 - cheer * (.32 - .26 * clap)
+      rig.arms[side].rotation.set(
+        -0.28 - 1.03 * cheer * sweep,
+        0,
+        signed * (0.1 + cheer * (0.2 + 0.19 * clap) * sweep),
+      )
+      model.joints.elbows[side].rotation.x = -0.74 - cheer * (0.32 - 0.26 * clap)
     }
   })
 }
 
 function spectators(group: readonly Actor[], t: number, voice: Voice) {
   group.forEach((child, index) => {
-    const fear = 1 - smoothstep(t, .84, 2.08)
-    const delight = accent(t - index * .07, [11.71, 12.81, 15.62, 16.51])
-    const mimic = accent(t - index * .11, [13.10, 13.60, 14.90, 15.81])
+    const fear = 1 - smoothstep(t, 0.84, 2.08)
+    const delight = accent(t - index * 0.07, [11.71, 12.81, 15.62, 16.51])
+    const mimic = accent(t - index * 0.11, [13.1, 13.6, 14.9, 15.81])
     const { rig, model } = child.cast
     const side = index % 2
     rig.arms[side].rotation.x -= mimic * 1.44
-    rig.arms[side].rotation.z += (side ? 1 : -1) * .29 * mimic
-    model.joints.elbows[side].rotation.x -= .52 * mimic
-    rig.torso.rotation.y += .29 * mimic * Math.sin(index * 2)
-    express(child, 144 + t, { jaw: Math.max(fear * .35, voice[10 + side] ?? 0, delight * .36),
-      eye: .86 + .28 * fear + .20 * delight, brow: .34 * fear + .25 * delight, smile: .14 + .66 * delight,
-      cheekRaise: .15 + .72 * delight })
+    rig.arms[side].rotation.z += (side ? 1 : -1) * 0.29 * mimic
+    model.joints.elbows[side].rotation.x -= 0.52 * mimic
+    rig.torso.rotation.y += 0.29 * mimic * Math.sin(index * 2)
+    express(child, 144 + t, {
+      jaw: Math.max(fear * 0.35, voice[10 + side] ?? 0, delight * 0.36),
+      eye: 0.86 + 0.28 * fear + 0.2 * delight,
+      brow: 0.34 * fear + 0.25 * delight,
+      smile: 0.14 + 0.66 * delight,
+      cheekRaise: 0.15 + 0.72 * delight,
+    })
   })
 }
 
 function congratulate(hall: House, kuroro: Actor, { t, voice }: { t: number; voice: Voice }) {
   const { rizole } = hall
   const { model, rig } = rizole.cast
-  const praiseBeat = accent(t, [16.23, 16.90, 18.06, 18.53])
+  const praiseBeat = accent(t, [16.23, 16.9, 18.06, 18.53])
   const answer = smoothstep(t, 18.24, 18.92)
   model.root.position.set(-3.63, 1.06, -10.09)
   model.root.rotation.y = -1.15
   model.animate(400 + t, 'idle', {
     motion() {
-      rig.head.rotation.x += .31 + .15 * praiseBeat
-      rig.torso.rotation.y -= .18 * praiseBeat
-      rig.arms[0].rotation.x -= .68 * praiseBeat
-      model.joints.elbows[0].rotation.x -= .50 * praiseBeat
+      rig.head.rotation.x += 0.31 + 0.15 * praiseBeat
+      rig.torso.rotation.y -= 0.18 * praiseBeat
+      rig.arms[0].rotation.x -= 0.68 * praiseBeat
+      model.joints.elbows[0].rotation.x -= 0.5 * praiseBeat
     },
   })
   settleOn(model.root, model.joints.feet, 1.06)
-  express(rizole, 145 + t, { jaw: voice[5] ?? 0, smile: .59, cheekRaise: .36, eye: .91, brow: .14 })
-  kuroro.cast.model.root.rotation.y = .62 + .59 * answer
-  kuroro.cast.rig.head.rotation.y += .25 * praiseBeat
-  express(kuroro, 145 + t, { jaw: voice[2] ?? 0, gaze: .25, smile: .41 + .33 * answer,
-    cheekRaise: .43, eye: .96 })
+  express(rizole, 145 + t, {
+    jaw: voice[5] ?? 0,
+    smile: 0.59,
+    cheekRaise: 0.36,
+    eye: 0.91,
+    brow: 0.14,
+  })
+  kuroro.cast.model.root.rotation.y = 0.62 + 0.59 * answer
+  kuroro.cast.rig.head.rotation.y += 0.25 * praiseBeat
+  express(kuroro, 145 + t, {
+    jaw: voice[2] ?? 0,
+    gaze: 0.25,
+    smile: 0.41 + 0.33 * answer,
+    cheekRaise: 0.43,
+    eye: 0.96,
+  })
 }
 
 export function prepareMissionFinale() {
   const previous = prepareMissionLive()
-  const { stage: { hall, stageMic }, cast: { stageKuroro }, closeAudience } = previous
+  const {
+    stage: { hall, stageMic },
+    cast: { stageKuroro },
+    closeAudience,
+  } = previous
   const pakuSeat = hall.seats.find(({ lead }) => lead?.cast.identity === 'pakunoda')!
   const paku = pakuSeat.lead!
   // The live performer is separate from the seated crowd model used by the earlier chapters.
@@ -148,26 +170,32 @@ export function prepareMissionFinale() {
       applauseInRows(hall, t)
       spectators(closeAudience, t, voice)
       const release = smoothstep(t, 11.9, 14.78)
-      const lamp = 1 - .93 * smoothstep(t, 12.54, 15.84)
+      const lamp = 1 - 0.93 * smoothstep(t, 12.54, 15.84)
       hall.image.visible = t < 15.84
       hall.beam.visible = t < 15.84
-      hall.beam.material.uniforms.level.value = .63 * lamp
+      hall.beam.material.uniforms.level.value = 0.63 * lamp
       hall.wash.intensity = 4.2 + 19.8 * lamp
-      hall.fill.intensity += .55 * release
+      hall.fill.intensity += 0.55 * release
       hall.house.intensity += 29.5 * release
       if (t >= praise) {
         congratulate(hall, stageKuroro, { t, voice })
-        playStageMicrophone(stageMic, stageKuroro.cast, { t: 20, lowerBy: .16 * smoothstep(t, praise, 17.14) })
+        playStageMicrophone(stageMic, stageKuroro.cast, {
+          t: 20,
+          lowerBy: 0.16 * smoothstep(t, praise, 17.14),
+        })
       }
       paku.cast.model.root.visible = false
       if (t >= 4.23 && t < 6.39) {
         const { actor } = performers[2]
-        const energy = accent(t, [4.23, 4.70, 5.84, 6.39])
-        actor.cast.rig.torso.rotation.y += .11 * energy
-        actor.cast.rig.head.rotation.y -= .24 * energy
-        reach(actor.cast, { side: 0, weight: energy * .83,
-          point: actor.cast.rig.torso.localToWorld(new THREE.Vector3(-.25, .02, .30)) })
-        express(actor, 144 + t, { jaw: voice[6] ?? 0, smile: .57, eye: 1.02, brow: .25 })
+        const energy = accent(t, [4.23, 4.7, 5.84, 6.39])
+        actor.cast.rig.torso.rotation.y += 0.11 * energy
+        actor.cast.rig.head.rotation.y -= 0.24 * energy
+        reach(actor.cast, {
+          side: 0,
+          weight: energy * 0.83,
+          point: actor.cast.rig.torso.localToWorld(new THREE.Vector3(-0.25, 0.02, 0.3)),
+        })
+        express(actor, 144 + t, { jaw: voice[6] ?? 0, smile: 0.57, eye: 1.02, brow: 0.25 })
       }
     },
   }

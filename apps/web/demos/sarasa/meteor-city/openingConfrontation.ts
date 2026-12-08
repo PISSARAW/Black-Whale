@@ -13,7 +13,7 @@ const { clamp, lerp, smoothstep } = THREE.MathUtils
 export const confrontationLanding = 42.96
 const jump = { windup: 40.62, launch: 41.55, land: confrontationLanding }
 const exchange = { show: 45.38, grip: 46.13, release: 46.34 }
-const fight = { start: 53.40, firstHit: 54.04, reply: 54.88, runCut: 57.03 }
+const fight = { start: 53.4, firstHit: 54.04, reply: 54.88, runCut: 57.03 }
 export const panoramaCut = 58.33
 export const engineCut = 59.7
 const sharlHit = 40.36
@@ -231,24 +231,40 @@ function playScrapFight(stage: Confrontation, t: number, voice: Voice) {
   const { franklin, reveal } = stage
   const uvo = reveal.actor
   const entry = smoothstep(t, fight.start, 53.83)
-  const first = beat(t, [53.73, fight.firstHit, 54.10, 54.29])
+  const first = beat(t, [53.73, fight.firstHit, 54.1, 54.29])
   const reply = beat(t, [54.65, fight.reply, 54.94, 55.16])
-  const clash = beat(t, [55.40, tableauImpact, 55.82, 56.19])
+  const clash = beat(t, [55.4, tableauImpact, 55.82, 56.19])
   const franklinReel = beat(t, [fight.firstHit, 54.14, 54.27, 54.63])
   const uvoReel = beat(t, [fight.reply, 55.01, 55.14, 55.39])
-  const followsKuroro = beat(t, [55.83, 56.10, 56.78, 57.23])
+  const followsKuroro = beat(t, [55.83, 56.1, 56.78, 57.23])
   const boys = [
-    { cast: uvo, face: reveal.face, yaw: 1.01, side: 1, attack: first + clash,
-      reel: uvoReel, stride: first + 0.6 * clash, jaw: voice[3] ?? 0 },
-    { cast: franklin.cast, face: franklin.face, yaw: -2.13, side: 0, attack: reply + clash,
-      reel: franklinReel, stride: reply + 0.55 * clash, jaw: voice[0] ?? 0 },
+    {
+      cast: uvo,
+      face: reveal.face,
+      yaw: 1.01,
+      side: 1,
+      attack: first + clash,
+      reel: uvoReel,
+      stride: first + 0.6 * clash,
+      jaw: voice[3] ?? 0,
+    },
+    {
+      cast: franklin.cast,
+      face: franklin.face,
+      yaw: -2.13,
+      side: 0,
+      attack: reply + clash,
+      reel: franklinReel,
+      stride: reply + 0.55 * clash,
+      jaw: voice[0] ?? 0,
+    },
   ]
   for (const [index, { cast, face, yaw, side, attack, reel, stride, jaw }] of boys.entries()) {
     const { model } = cast
     const sign = 1 - 2 * index
     const step = 0.22 * stride - 0.27 * reel
     model.root.position.x += sign * (step - 0.055 * entry)
-    model.root.position.z += sign * (0.57 * step) + 0.10 * reel
+    model.root.position.z += sign * (0.57 * step) + 0.1 * reel
     model.root.rotation.y = lerp(model.root.rotation.y, yaw, entry)
     model.animate(t, 'idle', {
       motion(rig) {
@@ -276,14 +292,26 @@ function playScrapFight(stage: Confrontation, t: number, voice: Voice) {
     const opponent = boys[1 - index].cast
     const sign = 1 - 2 * index
     opponent.rig.head.getWorldPosition(nearCheek)
-    nearCheek.add(new THREE.Vector3(-0.20 * sign, -0.035 - 0.22 * clash, -0.12 * sign))
+    nearCheek.add(new THREE.Vector3(-0.2 * sign, -0.035 - 0.22 * clash, -0.12 * sign))
     aimHand(boy.cast, nearCheek, { side: boy.side, blend: boy.attack })
   }
   if (t >= tableauStart) {
     crossedBlows({ franklin: franklin.cast, uvo }, t)
     const impact = beat(t, [55.62, tableauImpact, 55.86, 56.16])
-    speak(franklin.face, t, { jaw: voice[0], eye: 0.88 - impact * 0.61, brow: 0.72, mouthPress: 0.62, gaze: -0.57 })
-    speak(reveal.face, t, { jaw: voice[3], eye: 0.86 - impact * 0.58, brow: 0.66, mouthPress: 0.61, gaze: 0.58 })
+    speak(franklin.face, t, {
+      jaw: voice[0],
+      eye: 0.88 - impact * 0.61,
+      brow: 0.72,
+      mouthPress: 0.62,
+      gaze: -0.57,
+    })
+    speak(reveal.face, t, {
+      jaw: voice[3],
+      eye: 0.86 - impact * 0.58,
+      brow: 0.66,
+      mouthPress: 0.61,
+      gaze: 0.58,
+    })
   }
 }
 
@@ -300,7 +328,11 @@ export function playConfrontation(stage: Confrontation, t: number, voice: Voice)
   const flight = smoothstep(t, 40.12, sharlHit)
   stone.visible = t >= 40.12 && t < sharlHit + 0.15
   if (stone.visible) {
-    stone.position.set(lerp(-2.87, -0.56, flight), lerp(1.63, 1.28, flight), lerp(-0.75, -0.50, flight))
+    stone.position.set(
+      lerp(-2.87, -0.56, flight),
+      lerp(1.63, 1.28, flight),
+      lerp(-0.75, -0.5, flight),
+    )
     stone.position.y -= 0.8 * smoothstep(t, sharlHit, sharlHit + 0.15)
     stone.rotation.set(t * 3, 0, t * 5)
   }
@@ -390,7 +422,7 @@ export function confrontationCamera(
   if (t < engineCut) {
     const drift = smoothstep(t, panoramaCut, engineCut)
     camera.position.set(5.2 - 0.88 * drift, 11.6, -7.5 - 0.95 * drift)
-    camera.lookAt(0.90 - 0.47 * drift, 0.85, -20.1)
+    camera.lookAt(0.9 - 0.47 * drift, 0.85, -20.1)
     return 21
   }
   return kuroroListenCamera(camera, at, t)

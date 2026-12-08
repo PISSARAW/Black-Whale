@@ -32,8 +32,11 @@ function label() {
   ctx.fillText('TIER 5  ·  FORWARD CABINS', 26, 100)
   const texture = new T.CanvasTexture(canvas)
   texture.colorSpace = T.SRGBColorSpace
-  const plate = new T.Mesh(new T.PlaneGeometry(1.26, 0.325), new T.MeshBasicMaterial({ map: texture }))
-  plate.position.set(-1.25, 2.10, -2.925)
+  const plate = new T.Mesh(
+    new T.PlaneGeometry(1.26, 0.325),
+    new T.MeshBasicMaterial({ map: texture }),
+  )
+  plate.position.set(-1.25, 2.1, -2.925)
   return plate
 }
 
@@ -44,20 +47,32 @@ export function cabinSet(scene: T.Scene) {
   const { centreX, centreZ } = sourceBoundBoundsOf(space)
   const floor = floorOf(space, plan.tier)
   const ceiling = ceilingOf(space, plan.tier)
-  const installed = buildSourceBoundInteriorDetails({ THREE: T, plan, spaceId: cabinId, reveal: false })!
+  const installed = buildSourceBoundInteriorDetails({
+    THREE: T,
+    plan,
+    spaceId: cabinId,
+    reveal: false,
+  })!
   installed.position.set(-centreX, -floor, -centreZ)
   const wall = paint(style.wall)
   for (const { start, end } of wallSegments(space, plan.doorways)) {
     const length = Math.hypot(end[0] - start[0], end[1] - start[1])
-    const panel = box([length, ceiling, 0.108],
-      [(start[0] + end[0]) / 2 - centreX, ceiling / 2, (start[1] + end[1]) / 2 - centreZ], wall)
+    const panel = box(
+      [length, ceiling, 0.108],
+      [(start[0] + end[0]) / 2 - centreX, ceiling / 2, (start[1] + end[1]) / 2 - centreZ],
+      wall,
+    )
     panel.rotation.y = -Math.atan2(end[1] - start[1], end[0] - start[0])
     scene.add(panel)
   }
   const metal = paint(style.metal)
   const darker = paint(style.ceiling)
-  scene.add(installed, label(), box([0.038, 0.09, 5.94], [-2.937, 2.43, 0], darker),
-    box([5.96, 0.10, 0.10], [0, 2.46, -2.933], metal))
+  scene.add(
+    installed,
+    label(),
+    box([0.038, 0.09, 5.94], [-2.937, 2.43, 0], darker),
+    box([5.96, 0.1, 0.1], [0, 2.46, -2.933], metal),
+  )
   for (const x of [-2.05, 0, 2.07]) {
     scene.add(box([0.032, 2.9, 0.044], [x, 1.48, -2.937], metal))
   }
@@ -69,10 +84,19 @@ export function tvSet(scene: T.Scene, texture: T.Texture) {
   set.rotation.y = -Math.PI / 2 + 0.22
   const dark = paint(0x272b35)
   set.add(box([1.59, 0.97, 0.15], [0, 0, -0.025], dark))
-  const display = new T.Mesh(new T.PlaneGeometry(1.43, 1.43 * 9 / 16),
-    new T.MeshBasicMaterial({ map: texture, toneMapped: false }))
+  const display = new T.Mesh(
+    new T.PlaneGeometry(1.43, (1.43 * 9) / 16),
+    new T.MeshBasicMaterial({ map: texture, toneMapped: false }),
+  )
   display.position.set(0, 0.028, 0.054)
-  set.add(display, box([0.028, 0.014, 0.011], [0.668, -0.414, 0.057], new T.MeshBasicMaterial({ color: 0x649698 })))
+  set.add(
+    display,
+    box(
+      [0.028, 0.014, 0.011],
+      [0.668, -0.414, 0.057],
+      new T.MeshBasicMaterial({ color: 0x649698 }),
+    ),
+  )
   scene.add(set, box([0.31, 0.26, 0.34], [2.83, 1.35, -1.37], dark))
   return display
 }

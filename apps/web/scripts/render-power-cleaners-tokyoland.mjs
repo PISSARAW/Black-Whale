@@ -11,17 +11,54 @@ import { createServer } from 'vite'
 const web = fileURLToPath(new URL('../', import.meta.url))
 const output = path.join(web, '../../output/sarasa')
 const scenes = {
-  opening: { range: '00-20s', title: 'Tokyoland', marks: [10, 70, 105, 166, 218, 283, 317, 374, 422, 475] },
-  trap: { range: '20-40s', title: 'The trap at Tokyoland', marks: [0, 52, 94, 135, 192, 230, 268, 306, 357, 414, 438, 475] },
-  chase: { range: '40-60s', title: 'The road to Graffino’s hideout', marks: [0, 25, 62, 114, 149, 196, 245, 274, 313, 353, 407, 462] },
-  cliff: { range: '60-80s', title: 'At the foot of the cliff', marks: [0, 40, 77, 104, 151, 196, 254, 311, 358, 414, 461] },
-  reveal: { range: '80-100s', title: 'Ganguro’s makeup', marks: [0, 44, 80, 119, 170, 212, 264, 309, 368, 412, 449, 473] },
-  return: { range: '100-120s', title: 'Pink breaks the spell', marks: [0, 43, 82, 124, 152, 187, 241, 284, 340, 378, 405, 441, 470] },
-  assemble: { range: '120-140s', title: 'Ready to combine their Clean Powers', marks: [0, 44, 80, 107, 141, 168, 206, 259, 322, 354, 398, 437, 473] },
-  fusion: { range: '140-160s', title: 'Clean Sweep', marks: [0, 31, 57, 91, 128, 164, 196, 220, 259, 288, 335, 391, 469] },
-  applause: { range: '160-180s', title: 'Applause at the screening', marks: [0, 36, 76, 99, 138, 171, 209, 250, 286, 322, 360, 419, 467] },
+  opening: {
+    range: '00-20s',
+    title: 'Tokyoland',
+    marks: [10, 70, 105, 166, 218, 283, 317, 374, 422, 475],
+  },
+  trap: {
+    range: '20-40s',
+    title: 'The trap at Tokyoland',
+    marks: [0, 52, 94, 135, 192, 230, 268, 306, 357, 414, 438, 475],
+  },
+  chase: {
+    range: '40-60s',
+    title: 'The road to Graffino’s hideout',
+    marks: [0, 25, 62, 114, 149, 196, 245, 274, 313, 353, 407, 462],
+  },
+  cliff: {
+    range: '60-80s',
+    title: 'At the foot of the cliff',
+    marks: [0, 40, 77, 104, 151, 196, 254, 311, 358, 414, 461],
+  },
+  reveal: {
+    range: '80-100s',
+    title: 'Ganguro’s makeup',
+    marks: [0, 44, 80, 119, 170, 212, 264, 309, 368, 412, 449, 473],
+  },
+  return: {
+    range: '100-120s',
+    title: 'Pink breaks the spell',
+    marks: [0, 43, 82, 124, 152, 187, 241, 284, 340, 378, 405, 441, 470],
+  },
+  assemble: {
+    range: '120-140s',
+    title: 'Ready to combine their Clean Powers',
+    marks: [0, 44, 80, 107, 141, 168, 206, 259, 322, 354, 398, 437, 473],
+  },
+  fusion: {
+    range: '140-160s',
+    title: 'Clean Sweep',
+    marks: [0, 31, 57, 91, 128, 164, 196, 220, 259, 288, 335, 391, 469],
+  },
+  applause: {
+    range: '160-180s',
+    title: 'Applause at the screening',
+    marks: [0, 36, 76, 99, 138, 171, 209, 250, 286, 322, 360, 419, 467],
+  },
 }
-const sceneName = Object.keys(scenes).find((name) => process.argv.includes(`--${name}`)) ?? 'opening'
+const sceneName =
+  Object.keys(scenes).find((name) => process.argv.includes(`--${name}`)) ?? 'opening'
 const { range, title, marks } = scenes[sceneName]
 const final = path.join(output, `Power-Cleaners-Tokyoland-${range}-Kokoro-EN.mp4`)
 const scratch = await mkdtemp(path.join(os.tmpdir(), 'cleaners-tokyoland-'))
@@ -49,38 +86,99 @@ async function prepareAudio() {
 }
 
 async function capture(page, marks) {
-  const images = await page.evaluate((sequence) => sequence.map((frame) => window.tokyoland.jpeg(frame)), marks)
+  const images = await page.evaluate(
+    (sequence) => sequence.map((frame) => window.tokyoland.jpeg(frame)),
+    marks,
+  )
   return images.map((frame) => Buffer.from(frame, 'base64'))
 }
 
 async function renderPreview(page) {
   await mkdir(preview, { recursive: true })
   const stills = await capture(page, marks)
-  await Promise.all(stills.map((frame, index) => writeFile(path.join(preview, `frame-${marks[index]}.jpg`), frame)))
+  await Promise.all(
+    stills.map((frame, index) => writeFile(path.join(preview, `frame-${marks[index]}.jpg`), frame)),
+  )
 }
 
 async function renderMovie(page) {
   await mkdir(output, { recursive: true })
-  const encoder = spawn('ffmpeg', [
-    '-hide_banner', '-loglevel', 'error', '-nostdin', '-y',
-    '-f', 'image2pipe', '-framerate', String(fps), '-vcodec', 'mjpeg', '-i', 'pipe:0',
-    '-i', sourceFile('sound.wav'), '-i', sourceFile('captions.srt'),
-    '-map', '0:v:0', '-map', '1:a:0', '-map', '2:s:0', '-t', String(duration),
-    '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p',
-    '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-r', String(fps),
-    '-color_range', 'tv', '-colorspace', 'bt709', '-color_trc', 'bt709', '-color_primaries', 'bt709',
-    '-c:a', 'aac', '-b:a', '192k', '-c:s', 'mov_text',
-    '-metadata', `title=Mighty Sweepin' Power Cleaners – ${title}`,
-    '-metadata:s:a:0', 'language=eng', '-metadata:s:s:0', 'language=eng',
-    '-disposition:s:0', '0', '-movflags', '+faststart', temporary,
-  ], { stdio: ['pipe', 'ignore', 'inherit'] })
+  const encoder = spawn(
+    'ffmpeg',
+    [
+      '-hide_banner',
+      '-loglevel',
+      'error',
+      '-nostdin',
+      '-y',
+      '-f',
+      'image2pipe',
+      '-framerate',
+      String(fps),
+      '-vcodec',
+      'mjpeg',
+      '-i',
+      'pipe:0',
+      '-i',
+      sourceFile('sound.wav'),
+      '-i',
+      sourceFile('captions.srt'),
+      '-map',
+      '0:v:0',
+      '-map',
+      '1:a:0',
+      '-map',
+      '2:s:0',
+      '-t',
+      String(duration),
+      '-vf',
+      'scale=in_range=full:out_range=tv,format=yuv420p',
+      '-c:v',
+      'libx264',
+      '-preset',
+      'fast',
+      '-crf',
+      '17',
+      '-r',
+      String(fps),
+      '-color_range',
+      'tv',
+      '-colorspace',
+      'bt709',
+      '-color_trc',
+      'bt709',
+      '-color_primaries',
+      'bt709',
+      '-c:a',
+      'aac',
+      '-b:a',
+      '192k',
+      '-c:s',
+      'mov_text',
+      '-metadata',
+      `title=Mighty Sweepin' Power Cleaners – ${title}`,
+      '-metadata:s:a:0',
+      'language=eng',
+      '-metadata:s:s:0',
+      'language=eng',
+      '-disposition:s:0',
+      '0',
+      '-movflags',
+      '+faststart',
+      temporary,
+    ],
+    { stdio: ['pipe', 'ignore', 'inherit'] },
+  )
   const done = once(encoder, 'close')
   try {
     for (let cursor = 0; cursor < frames; cursor += 8) {
-      const marks = Array.from({ length: Math.min(8, frames - cursor) }, (_, offset) => cursor + offset)
+      const marks = Array.from(
+        { length: Math.min(8, frames - cursor) },
+        (_, offset) => cursor + offset,
+      )
       const batch = await capture(page, marks)
       await new Promise((resolve, reject) => {
-        encoder.stdin.write(Buffer.concat(batch), (error) => error ? reject(error) : resolve())
+        encoder.stdin.write(Buffer.concat(batch), (error) => (error ? reject(error) : resolve()))
       })
       if ((cursor + batch.length) % (4 * fps) === 0)
         process.stdout.write(`Rendu Tokyoland ${(cursor + batch.length) / fps}/${duration} s\n`)
@@ -108,8 +206,11 @@ const server = await createServer({
 try {
   const [mouths] = await Promise.all([prepareAudio(), server.listen()])
   const browser = await chromium.launch({
-    executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
-      (process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : undefined),
+    executablePath:
+      process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
+      (process.platform === 'darwin'
+        ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+        : undefined),
     args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
   })
   try {

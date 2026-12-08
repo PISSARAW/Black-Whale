@@ -57,7 +57,11 @@ function shacks(into: BanquetDetailBuilder, random: () => number, spread = 1) {
     const yaw = (random() - 0.5) * 0.48
     const wall = wallColours[index % wallColours.length]
     const roof = roofColours[(index + Math.floor(index / 4)) % roofColours.length]
-    into.box([width, height, depth], { at: [x, height / 2, z], rotation: [0, yaw, 0], colour: wall })
+    into.box([width, height, depth], {
+      at: [x, height / 2, z],
+      rotation: [0, yaw, 0],
+      colour: wall,
+    })
     for (const side of [-1, 1]) {
       into.box([width * 0.64, 0.043, depth * 1.21], {
         at: [x + side * width * 0.25, height + 0.12, z],
@@ -67,7 +71,7 @@ function shacks(into: BanquetDetailBuilder, random: () => number, spread = 1) {
     }
     for (let ridge = -2; ridge <= 2; ridge++) {
       into.box([0.025, 0.022, depth * 1.23], {
-        at: [x + ridge * width / 5, height + 0.23 - Math.abs(ridge) * 0.066, z],
+        at: [x + (ridge * width) / 5, height + 0.23 - Math.abs(ridge) * 0.066, z],
         rotation: [0, yaw, 0],
         colour: wall,
       })
@@ -93,11 +97,14 @@ function horizon(scene: THREE.Scene) {
     const x = (random() - 0.5) * 158
     const z = -38 - random() * 51
     const height = 0.8 + random() * 4.7
-    into.add(new THREE.IcosahedronGeometry(1, 0).scale(2.8 + 5.3 * random(), height, 2.8 + 4.2 * random()), {
-      at: [x, -0.35, z],
-      rotation: [0, random() * 6.28, 0],
-      colour: index % 3 === 0 ? 0x7d7462 : 0x706b5a,
-    })
+    into.add(
+      new THREE.IcosahedronGeometry(1, 0).scale(2.8 + 5.3 * random(), height, 2.8 + 4.2 * random()),
+      {
+        at: [x, -0.35, z],
+        rotation: [0, random() * 6.28, 0],
+        colour: index % 3 === 0 ? 0x7d7462 : 0x706b5a,
+      },
+    )
   }
   for (let index = 0; index < 150; index++) {
     const x = (index % 2 ? -1 : 1) * (12 + random() * 44)
@@ -140,11 +147,20 @@ function chimneys(scene: THREE.Scene) {
     { x: 1.3, y: 0.35, z: -20.6, size: 1.16 },
     { x: 12.0, y: 3.8, z: -24.8, size: 1.05 },
   ].map(({ x, y, z, size }, column) => ({
-    x, y, z, size, column,
+    x,
+    y,
+    z,
+    size,
+    column,
     particles: Array.from({ length: 19 }, () => {
-      const particle = new THREE.Sprite(new THREE.SpriteMaterial({
-        map, color: 0x504d43, transparent: true, depthWrite: false,
-      }))
+      const particle = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map,
+          color: 0x504d43,
+          transparent: true,
+          depthWrite: false,
+        }),
+      )
       scene.add(particle)
       return particle
     }),
@@ -186,7 +202,9 @@ function scrapReflections(scene: THREE.Scene) {
         gl_FragColor = vec4(1.0, 0.86, 0.58, core * flash * visibility * 0.86);
       }
     `,
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
   })
   const reflections = new THREE.Points(geometry, material)
   scene.add(reflections)
@@ -242,7 +260,7 @@ export function stageEstablishing(stage: ReturnType<typeof establishDump>, t: nu
     }
   }
   const turn = smoothstep(t, tapeCut, childrenCut)
-  stage.prop.rotation.set(-0.15 + 0.23 * turn, -0.23 + 0.18 * turn, 0.52 - 0.20 * turn)
+  stage.prop.rotation.set(-0.15 + 0.23 * turn, -0.23 + 0.18 * turn, 0.52 - 0.2 * turn)
   stage.prop.position.y = lerp(-0.023, 0.009, turn)
 }
 
@@ -254,7 +272,7 @@ export function establishingCamera(camera: THREE.PerspectiveCamera, t: number) {
     return lerp(22, 29, smoothstep(t, 2.15, tapeCut))
   }
   const close = smoothstep(t, tapeCut, childrenCut)
-  camera.position.set(lerp(0.034, -0.006, close), lerp(0.027, 0.012, close), lerp(0.46, 0.40, close))
+  camera.position.set(lerp(0.034, -0.006, close), lerp(0.027, 0.012, close), lerp(0.46, 0.4, close))
   camera.lookAt(0, -0.005, 0)
   return 43
 }

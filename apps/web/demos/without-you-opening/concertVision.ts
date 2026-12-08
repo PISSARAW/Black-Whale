@@ -9,7 +9,12 @@ function foregroundPetals() {
   outline.bezierCurveTo(0.069, 0.137, 0.089, -0.011, 0, -0.083)
   const petals = new THREE.InstancedMesh(
     new THREE.ShapeGeometry(outline, 8),
-    new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, opacity: 0.8, transparent: true, depthWrite: false }),
+    new THREE.MeshBasicMaterial({
+      side: THREE.DoubleSide,
+      opacity: 0.8,
+      transparent: true,
+      depthWrite: false,
+    }),
     20,
   )
   petals.frustumCulled = false
@@ -23,7 +28,7 @@ function foregroundPetals() {
       pose.position.set(
         ((i * 1.81 + wind) % 9) - 4.5,
         0.81 + ((i * 0.72 + 18 - t * (0.22 + 0.014 * i)) % 2.33),
-        -4.57 + (i * 0.831) % 6,
+        -4.57 + ((i * 0.831) % 6),
       )
       pose.rotation.set(i * 1.82 + t * 1.67, i * 0.85 + t * 0.64, i + 0.6 * t)
       pose.scale.setScalar(0.4 + (i % 5) * 0.105)
@@ -41,26 +46,35 @@ export function concertVision() {
   scene.fog = new THREE.FogExp2(0xd9e6df, 0.0035)
   const spec = { origin: [0, 0] as const, floor: 0, stageRise: 1.1 }
   const landscape = buildConcertLandscape(THREE, spec)
-  const melody = performer({ id: 'melody', position: [0, spec.stageRise + 0.026, 0], heading: Math.PI })
+  const melody = performer({
+    id: 'melody',
+    position: [0, spec.stageRise + 0.026, 0],
+    heading: Math.PI,
+  })
   const flute = melody.root.getObjectByName('signature-flute')!
   const fill = new THREE.HemisphereLight(0xfff9f0, 0x7e8083, 1.26)
   const breeze = foregroundPetals()
   scene.add(landscape, melody.root, fill, breeze.petals)
   let clock = 0
-  const petals = landscape.getObjectByName('concert-airborne-petals') as THREE.InstancedMesh<THREE.BufferGeometry, THREE.ShaderMaterial>
+  const petals = landscape.getObjectByName('concert-airborne-petals') as THREE.InstancedMesh<
+    THREE.BufferGeometry,
+    THREE.ShaderMaterial
+  >
   petals.onBeforeRender = () => {
     petals.material.uniforms.uTime!.value = clock
     petals.material.uniforms.uOpacity!.value = petals.material.opacity
   }
   return {
-    scene, melody, flute,
+    scene,
+    melody,
+    flute,
     frame(t: number, camera: THREE.PerspectiveCamera) {
       clock = t + 0.56
       breeze.move(clock)
       const move = ease(6.5, 10.5, t)
       camera.up.set(0, 1, 0)
       camera.position.set(-0.78 + 0.47 * move, 2.07 - 0.145 * move, -6.23 + 0.67 * move)
-      camera.lookAt(0.02, 2.30 + 0.07 * move, 0.25)
+      camera.lookAt(0.02, 2.3 + 0.07 * move, 0.25)
       camera.fov = 51
       camera.far = 420
       camera.updateProjectionMatrix()
@@ -71,7 +85,9 @@ export function concertVision() {
 // Blend the two camera views in the same color space before the shot cuts back to the hall.
 export function concertDissolve(renderer: THREE.WebGLRenderer) {
   const size = renderer.getDrawingBufferSize(new THREE.Vector2())
-  const buffers = [0, 1].map(() => new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: 2 }))
+  const buffers = [0, 1].map(
+    () => new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: 2 }),
+  )
   const uniforms = {
     uHall: { value: buffers[0]!.texture },
     uVision: { value: buffers[1]!.texture },

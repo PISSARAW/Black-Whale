@@ -15,7 +15,7 @@ type Bay = ReturnType<typeof launchBaySet>
 const marks = [
   { from: -8.73, to: -1.67, z: -0.24, endZ: -0.32, starts: 5.27, stops: 10.84, heading: -1.27 },
   { from: -8.54, to: -2.46, z: 0.57, endZ: -0.45, starts: 5.53, stops: 11.03, heading: 0.96 },
-  { from: -9.39, to: -3.12, z: -0.38, endZ: -0.40, starts: 5.69, stops: 11.11, heading: 1.09 },
+  { from: -9.39, to: -3.12, z: -0.38, endZ: -0.4, starts: 5.69, stops: 11.11, heading: 1.09 },
 ]
 
 function positionCast(t: number, cast: Cast) {
@@ -58,16 +58,32 @@ function podTalk(t: number, { keeney, kacho, fugetsu }: Cast, mouthAt: MouthAt) 
   kacho.head.rotation.x += 0.105 * nod
   keeney.head.rotation.x += 0.09 * ease(10.42, 11.38, t)
   keeney.head.rotation.y += 0.22 * arc(t, [11.86, 12.93, 15.6, 16.25])
-  face(keeney, { t: t + 54.14, mouth: mouthAt('keeney'), details: { brow: 0.26, mouthPress: 0.11 } })
-  face(kacho, { t: t + 48.87, look: -0.31 * checks, details: { brow: 0.20, mouthPress: 0.10 } })
-  face(fugetsu, { t: t + 50.74, look: 0.44 * looksAtPod, details: { brow: 0.26 + 0.17 * checks, mouthPress: 0.12 } })
+  face(keeney, {
+    t: t + 54.14,
+    mouth: mouthAt('keeney'),
+    details: { brow: 0.26, mouthPress: 0.11 },
+  })
+  face(kacho, { t: t + 48.87, look: -0.31 * checks, details: { brow: 0.2, mouthPress: 0.1 } })
+  face(fugetsu, {
+    t: t + 50.74,
+    look: 0.44 * looksAtPod,
+    details: { brow: 0.26 + 0.17 * checks, mouthPress: 0.12 },
+  })
 }
 
 function bayStage(animateHatch = false, launchOpening = false) {
   const bay = launchBaySet(animateHatch, launchOpening)
   const keeney = performer({ id: 'keeney', position: [0, 0, 0] })
-  const kacho = performer({ id: 'prince-kacho', position: [0, 0, 0], royalCostume: 'twins-banquet' })
-  const fugetsu = performer({ id: 'prince-fugetsu', position: [0, 0, 0], royalCostume: 'twins-banquet' })
+  const kacho = performer({
+    id: 'prince-kacho',
+    position: [0, 0, 0],
+    royalCostume: 'twins-banquet',
+  })
+  const fugetsu = performer({
+    id: 'prince-fugetsu',
+    position: [0, 0, 0],
+    royalCostume: 'twins-banquet',
+  })
   const cast = { keeney, kacho, fugetsu }
   for (const who of Object.values(cast)) earpieces(who).forEach((piece) => (piece.visible = true))
   bay.scene.add(keeney.root, kacho.root, fugetsu.root)
@@ -76,7 +92,11 @@ function bayStage(animateHatch = false, launchOpening = false) {
 
 export { bayStage as launchBayStage, frame as launchBayFrame, podTalk, positionCast }
 
-function frame(t: number, camera: THREE.PerspectiveCamera, { bay, cast }: ReturnType<typeof bayStage>) {
+function frame(
+  t: number,
+  camera: THREE.PerspectiveCamera,
+  { bay, cast }: ReturnType<typeof bayStage>,
+) {
   const { keeney, kacho, fugetsu } = cast
   camera.up.set(0, 1, 0)
   if (t < 5.34) {
@@ -91,7 +111,7 @@ function frame(t: number, camera: THREE.PerspectiveCamera, { bay, cast }: Return
     camera.fov = 55
   } else if (t < 11.25) {
     const drifts = ease(7.25, 11.25, t)
-    camera.position.set(-8.05 + 0.38 * drifts, 3.86 - 0.14 * drifts, 2.50 + 0.12 * drifts)
+    camera.position.set(-8.05 + 0.38 * drifts, 3.86 - 0.14 * drifts, 2.5 + 0.12 * drifts)
     camera.lookAt(-2.44, 1.07, -1.05)
     camera.fov = 60
   } else if (t < 16.25) {

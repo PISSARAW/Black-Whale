@@ -158,7 +158,7 @@
     </section>
 
     {#if walkHref}
-      <a href={walkHref} class="walk">
+      <a href={walkHref} class="walk" data-hatsu-pass>
         {$t.mapUi.walkThere} →
       </a>
     {/if}

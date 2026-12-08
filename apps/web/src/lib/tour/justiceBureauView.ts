@@ -14,6 +14,12 @@ import {
   dressReceptionCounter,
   dressInterrogationTable,
 } from './justiceBureauFurniture'
+import {
+  dressJusticePrivateRoom,
+  hasJusticePrivateModel,
+  JUSTICE_HEARING,
+  JUSTICE_WITNESS_SUITE,
+} from './justicePrivateRooms'
 import type { Structure } from './types'
 
 export const JUSTICE_DEPUTY_OFFICE = 'tier-2-ministry-of-justice-deputy-office'
@@ -26,6 +32,8 @@ const JUSTICE_SPACES = new Set([
   JUSTICE_VISITATION,
   JUSTICE_LOBBY,
   JUSTICE_HALL,
+  JUSTICE_HEARING,
+  JUSTICE_WITNESS_SUITE,
 ])
 
 export function isJusticeBureauSpace(spaceId: string): boolean {
@@ -40,7 +48,8 @@ export function hasJusticeBureauModel(structure: Structure): boolean {
     structure.id === 'tier-2-ministry-of-justice-deputy-visitor-chair-01' ||
     structure.id === 'tier-2-ministry-of-justice-deputy-visitor-chair-02' ||
     structure.id === 'tier-2-ministry-of-justice-lobby-desk' ||
-    structure.spaceId === JUSTICE_VISITATION
+    structure.spaceId === JUSTICE_VISITATION ||
+    hasJusticePrivateModel(structure)
   )
 }
 
@@ -104,5 +113,6 @@ export function buildJusticeBureauDetails(options: {
     return into.finish('justice-hall-manga-details')
   }
 
-  return null
+  dressJusticePrivateRoom(archOptions)
+  return into.finish(spaceId + '-manga-details')
 }

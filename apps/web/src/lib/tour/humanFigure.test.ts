@@ -16,6 +16,27 @@ const glass = (worn: { ior: number; thickness: number; roughness: number }) =>
   new MeshPhysicalMaterial({ transmission: 1, ...worn })
 
 describe('shared human figure', () => {
+  it.each(['morena-prudo', 'borksen'])('keeps %s’s shoulder anchors when sitting', (identity) => {
+    const figure = (pose: 'idle' | 'seated') => buildHumanFigure({
+      THREE,
+      glow,
+      seen: {
+        id: identity, kind: 'avatar', spaceId: 'office', tierId: 'interior-heilly-hideout',
+        at: [0, 0], y: 0, size: 0.42, colour: 0x45515e, stage: 0, hidden: false,
+        human: { identity, role: 'witness', pose, aura: 'none' },
+      },
+    })
+    const sitting = figure('seated')
+    const standing = figure('idle')
+    sitting.animate(1.25, 'seated')
+    for (const side of ['left', 'right']) {
+      const name = `shoulder-${side}`
+      const arm = sitting.root.getObjectByName(name)!
+      expect(arm.position.equals(standing.root.getObjectByName(name)!.position)).toBe(true)
+      expect(arm.getObjectByName('attached-upper-sleeve')).toBeDefined()
+    }
+  })
+
   it('forwards locomotion poses and combat motion to the articulated rig', () => {
     const seen: Apparition & { kind: 'combatant' } = {
       id: 'combatant-animation',

@@ -18,6 +18,7 @@ export interface OfficeContext {
   ceilingHeight: number
   space: Space
   structures: Structure[]
+  hideGuestChair?: boolean
 }
 
 const WOOD_INLAY = 0x8b6546
@@ -354,7 +355,7 @@ export function dressHeillyOffice(context: OfficeContext, mode: RoomDetailMode =
   if (dealerChair) morenaChair(into, dealerChair, floor)
   if (layout.audienceSeat === 'sofa') {
     if (couch) centralSofa(into, couch, floor)
-  } else {
+  } else if (!context.hideGuestChair) {
     guestChair(into, floor)
   }
   if (bench) wallBench(into, bench, floor)

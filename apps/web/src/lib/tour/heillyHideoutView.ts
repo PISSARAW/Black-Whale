@@ -49,6 +49,7 @@ export function buildHeillyHideoutDetails(options: {
   spaceId: string
   reveal: boolean
   detailMode?: RoomDetailMode
+  hideOfficeGuestChair?: boolean
 }): Three.Group | null {
   const { THREE, plan, spaceId, reveal } = options
   if (reveal || !HEILLY_SPACES.has(spaceId)) return null
@@ -69,7 +70,7 @@ export function buildHeillyHideoutDetails(options: {
     dressHeillyCommunalArchitecture({ into, floor, ceilingHeight, space, structures })
   } else if (spaceId === HEILLY_OFFICE) {
     dressHeillyOffice(
-      { into, floor, ceilingHeight, space, structures },
+      { into, floor, ceilingHeight, space, structures, hideGuestChair: options.hideOfficeGuestChair },
       options.detailMode ?? 'default',
     )
   } else if (spaceId === HEILLY_CORRIDOR) {

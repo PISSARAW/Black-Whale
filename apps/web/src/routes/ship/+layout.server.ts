@@ -23,6 +23,7 @@ export const load: LayoutServerLoad = localizedLoad(
         orderBy: [{ chapter: { number: 'asc' } }, { sequence: 'asc' }],
         select: {
           id: true,
+          sourceId: true,
           chapterId: true,
           sequence: true,
           ordinal: true,

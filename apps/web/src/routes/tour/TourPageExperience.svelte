@@ -32,6 +32,7 @@
   } from '$lib/tour/abilitySurface'
   import { flashFor, type TourFlash } from '$lib/tour/apparitions'
   import { describeSpace } from '$lib/tour/describe'
+  import { tourFallback } from '$lib/tour/pageFallback'
   import { TourChromeState } from '$lib/tour/pageChrome.svelte'
   import { TourHatsuAudio } from '$lib/tour/pageHatsuAudio.svelte'
   import { placeOf, type Naming } from '$lib/tour/search'
@@ -135,13 +136,20 @@
   let simulation = $state<TourSimulationV1 | null>(null)
   let arenaSector = $state<ArenaSectorSnapshot | null>(null)
   let previousPressure: 'none' | 'ren' | 'on' = 'none'
-  const routeActive = $derived($page.url.searchParams.get('route') === TSERRIEDNICH_ROUTE_ID)
+  const routeActive = $derived(
+    (cast.spoilerLimit ?? Infinity) >= 420 &&
+      $page.url.searchParams.get('route') === TSERRIEDNICH_ROUTE_ID,
+  )
   const routeHref = $derived($link(tserriednichVisitHref($page.url)))
   const diningRouteActive = $derived($page.url.searchParams.get('route') === DINING_VISIT)
   const diningHref = $derived($link(diningVisitHref($page.url)))
   const tierId = $derived(navigation.tierId)
   const diningActors = $derived(diningVisitActors(ship, tierId, tourMode))
   const currentSpace = $derived(navigation.currentSpace)
+  let sceneUnavailable = $state(false)
+  const fallback = $derived(
+    sceneUnavailable ? tourFallback({ ship, navigation, eventId: cast.eventId }) : null,
+  )
   const availableLink = $derived(navigation.availableLink)
   const engaged = $derived(navigation.engaged)
   const touch = $derived(navigation.touch)
@@ -167,8 +175,7 @@
     describeLink({ available: availableLink, ship, nameOf, words })
   const linkPrompt = $derived(promptFor($t.tour))
   const touchUseLabel = $derived(promptFor($t.tour.touch))
-  const goToSpace = navigation.goToSpace
-  const selectTier = navigation.selectTier
+  const { goToSpace, selectTier } = navigation
   const restartTserriednichRoute = () => {
     const start = ship.spaces.get(TSERRIEDNICH_ROUTE_START)
     if (start) navigation.goToSpace(start)
@@ -595,11 +602,6 @@
         })
       : '',
   )
-  // The plan and finder are navigation controls, even while aura is active.
-  // Hatsu targets have their own index in the sidebar; sharing this callback
-  // made every room click cast instead of walking as soon as a technique was
-  // selected, which made the tour appear to stop working.
-  const selectOnPlan = (space: Space) => goToSpace(space)
   const planVerb = $derived($t.tour.goTo)
   const blindWalls = $derived(chrome.reveal ? blindWallReasons(plan, french) : [])
   const handPlacedDoors = $derived(chrome.reveal ? declaredDoorReasons({ plan, ship, french }) : [])
@@ -681,15 +683,12 @@
     return profile ? localizeHatsu(profile, $locale).name : kind
   }
   const bodyWords = $derived<BodyReadoutWords>({
+    ...$t.tour.body,
     refusal: (reason) => $t.tour.body.refusals[reason],
     tell: (tell) => $t.tour.body.tells[tell],
     mark: (mark) => $t.tour.body.marks[mark],
-    held: $t.tour.body.held,
-    worn: $t.tour.body.worn,
     stolen: (name, technique) => $t.tour.body.stolen(name, techniqueName(technique)),
     returned: (name, technique) => $t.tour.body.returned(name, techniqueName(technique)),
-    delivered: $t.tour.body.delivered,
-    consoleOn: $t.tour.body.consoleOn,
   })
   const bodyNameOf = (characterId: string) =>
     cast.members.find((member) => member.characterId === characterId)?.name ?? ''
@@ -722,7 +721,7 @@
     // ADR-004: aim and holds, documented on `Contact.aimedAt` in `cast/sensing`.
     readBodies: () => ({
       aimedAt: readingIsFelt(hatsuSession.nen) ? bodyView.aimedId : null,
-      holds: bodyView.marks,
+      ...bodyView.castHolds,
       // Not a hold: emptied by Steal Chain for as long as the book has it.
       drained: world.book.stolenFrom ? [world.book.stolenFrom] : [],
     }),
@@ -1056,6 +1055,7 @@
   }}
 >
   <TourPageStage
+    bind:unavailable={sceneUnavailable}
     immersive={chrome.immersive}
     {navigation}
     bind:takeScreenshot
@@ -1113,6 +1113,11 @@
       soundLabels: { silence: $t.tour.sound.silence, restore: $t.tour.sound.restore },
       loadingLabel: $t.tour.loading,
       unsupportedLabel: $t.tour.unsupported,
+      fallbackActions: {
+        french,
+        mapHref: $link(fallback?.mapHref ?? '/ship'),
+        onOpenPlan: () => (chrome.planOpen = true),
+      },
       extras: [...castView.apparitions, ...diningActors],
       landingActors: (tierId, spaceId) => [
         ...castView.landingActors(tierId, spaceId),
@@ -1225,10 +1230,10 @@
   bind:dialog={chrome.planDialog}
   bind:finderOpen={chrome.findOpen}
   {ship}
-  {plan}
-  {position}
+  plan={ship.plans.get(fallback?.tierId ?? tierId) ?? plan}
+  position={fallback?.position ?? position}
   {heading}
-  currentSpaceId={currentSpace?.id ?? null}
+  currentSpaceId={fallback?.spaceId ?? currentSpace?.id ?? null}
   {spoken}
   {crossings}
   {crossingLabel}
@@ -1236,7 +1241,7 @@
   selectLabel={planVerb}
   {naming}
   onClosePlan={() => (chrome.planOpen = false)}
-  onSelect={selectOnPlan}
+  onSelect={goToSpace}
   onGo={goToSpace}
 />
 

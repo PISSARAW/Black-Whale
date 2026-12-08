@@ -6,6 +6,7 @@ const WORDS: BodyReadoutWords = {
   refusal: (reason) => `refused:${reason}`,
   tell: (tell) => `tell:${tell}`,
   mark: (mark) => `mark:${mark}`,
+  needleOrder: (name) => `needle order:${name}`,
   held: (name, what) => `${name} — ${what}`,
   worn: (name) => `worn:${name}`,
   stolen: (name, technique) => `stolen:${name}:${technique}`,
@@ -32,6 +33,15 @@ const HELD: Reach = {
 describe('the one line a cast at a body comes back with', () => {
   it('names the body and what is now on it', () => {
     expect(noteFor(HELD, WORDS, nameOf)).toBe('Sakata — mark:bound')
+  })
+
+  it('states the order given to the person held by Needle People', () => {
+    const needled: Reach = {
+      ...HELD,
+      kind: 'needle',
+      hold: { ...HELD.hold, kind: 'needle', mark: 'controlled' },
+    }
+    expect(noteFor(needled, WORDS, nameOf)).toBe('needle order:Sakata')
   })
 
   it('reads out what an asking technique found, in one line', () => {

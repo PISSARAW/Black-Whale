@@ -30,6 +30,8 @@ import { hospitalSurfacePlan } from './hospitalView'
 import { royalArmyConferenceSurfacePlan } from './royalArmyConferenceView'
 import { cineplexSurfacePlan } from './cineplexView'
 import { podCabinSurfacePlan } from './podCabinView'
+import { lifeboatBaySurfacePlan } from './lifeboatBayView'
+import { MAGICAL_WORM_TUNNEL } from './magicalWormTunnelView'
 import { supremeCourtSurfacePlan } from './supremeCourtView'
 import { screeningRoomSurfacePlan } from './screeningRoomView'
 import { hangarEntranceSurfacePlan } from './hangarEntranceView'
@@ -130,5 +132,20 @@ export function deckSurfacePlan(plan: TierPlan, reveal: boolean): TierPlan {
     ),
     reveal,
   )
-  return detailedPlan
+  return chapterSetSurfaces(lifeboatBaySurfacePlan(detailedPlan, reveal), reveal)
+}
+
+function chapterSetSurfaces(plan: TierPlan, reveal: boolean): TierPlan {
+  if (reveal) return plan
+  const isSet = (space: TierPlan['spaces'][number]) =>
+    space.openAir || space.id === MAGICAL_WORM_TUNNEL
+  const sets = new Set(plan.spaces.filter(isSet).map(({ id }) => id))
+  if (!sets.size) return plan
+  return {
+    ...plan,
+    // Both sets supply their own envelope. The unmodified plan still bounds the walk.
+    spaces: plan.spaces.map((space) => (sets.has(space.id) ? { ...space, openAir: true } : space)),
+    walls: plan.walls.filter((wall) => !sets.has(wall.spaceId) || wall.structureId),
+    structures: plan.structures.filter(({ spaceId }) => !sets.has(spaceId)),
+  }
 }

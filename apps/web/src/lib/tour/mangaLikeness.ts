@@ -53,6 +53,7 @@ export interface MangaLikeness {
     | 'luzurus-puffs'
     | 'salesale-wave'
     | 'sarahell-spikes'
+    | 'gon-spikes'
     | 'maor-parted-bowl'
     | 'shimanu-ponytail'
     | 'keni-side-comb'
@@ -63,6 +64,15 @@ export interface MangaLikeness {
 
 // Geometry directions refine the catalogue's faces; no random face is assigned to an id.
 const DIRECTIONS: Record<string, Partial<MangaLikeness>> = {
+  'gon-freecss': {
+    eyes: 'doll',
+    cheek: 0.166,
+    jaw: 0.084,
+    chin: 0.179,
+    nose: 0.85,
+    mouth: 0.07,
+    hair: 'gon-spikes',
+  },
   'morena-prudo': {
     eyes: 'almond',
     cheek: 0.159,

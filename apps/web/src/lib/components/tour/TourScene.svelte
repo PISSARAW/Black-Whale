@@ -1,4 +1,5 @@
 <script lang="ts">
+  import TourSceneFallback from './TourSceneFallback.svelte'
   import TourTouchActions from './TourTouchActions.svelte'
   import { createTourOwlFilm } from './tourOwlFilm'
   import { approachTourFocus } from './tourFocus'
@@ -13,7 +14,7 @@
    *
    * three.js is pulled in on mount so the server never evaluates WebGL to render a page.
    */
-  import { onMount, untrack } from 'svelte'
+  import { onMount, untrack, type ComponentProps } from 'svelte'
   import { touchDisplacement, touchKind, touchTurn } from '$lib/tour/auraTouch'
   import {
     createNenTechniqueState,
@@ -607,6 +608,8 @@
     loadingLabel: string
     /** Shown instead of the walk when the browser cannot give us WebGL. */
     unsupportedLabel: string
+    unavailable?: boolean
+    fallbackActions?: ComponentProps<typeof TourSceneFallback>['actions']
     /** Optional bindable for capturing the pure canvas */
     takeScreenshot?: (() => Promise<Blob | null>) | null
     /** Gyo mode toggle */
@@ -619,6 +622,8 @@
     ship,
     loadingLabel,
     unsupportedLabel,
+    unavailable = $bindable(false),
+    fallbackActions,
     takeScreenshot = $bindable(null),
     tierId = $bindable(),
     currentSpace = $bindable(null),
@@ -777,7 +782,6 @@
   let canvas = $state<HTMLCanvasElement | null>(null)
   let container = $state<HTMLDivElement | null>(null)
   let ready = $state(false)
-  let failure = $state<string | null>(null)
   let gangwayOccupied = $state(false)
 
   /**
@@ -838,7 +842,7 @@
       try {
         THREE = await import('three')
       } catch {
-        failure = 'webgl'
+        unavailable = true
         return
       }
       if (disposed || !canvas || !container) return
@@ -866,7 +870,7 @@
           quality: $comfort.quality,
         })
       } catch {
-        failure = 'webgl'
+        unavailable = true
         return
       }
 
@@ -5064,7 +5068,7 @@
     })().catch((error: unknown) => {
       if (disposed) return
       console.error('Unable to initialise the tour scene.', error)
-      failure = 'webgl'
+      unavailable = true
     })
 
     return () => {
@@ -5138,29 +5142,26 @@
 <div class="relative h-full w-full bg-[#050505]" bind:this={container}>
   <canvas
     bind:this={canvas}
-    tabindex="0"
+    tabindex={unavailable ? -1 : 0}
+    inert={unavailable}
     aria-label={touchLabels.move}
     class="block h-full w-full cursor-crosshair touch-none"
   ></canvas>
 
-  {#if !ready && !failure}
+  {#if !ready && !unavailable}
     <div class="absolute inset-0 grid place-items-center text-sm text-[#FFFFF0]/60">
       {loadingLabel}
     </div>
   {/if}
 
-  {#if failure}
-    <div class="absolute inset-0 grid place-items-center p-8 text-center text-[#FFFFF0]/70">
-      {unsupportedLabel}
-    </div>
-  {/if}
+  <TourSceneFallback {unavailable} label={unsupportedLabel} actions={fallbackActions} />
 
   <!-- The walk has a voice — its footsteps, the room answering them, the theme
        and the techniques — so it needs a way to be quietened, and to be
        balanced, without leaving the page. Top left, because the remote eye's
        feed is inset in the top right and the read-outs are along the bottom.
        See `TourSoundControls`. -->
-  {#if ready && !failure && gangwayPresentation !== 'cutaway'}
+  {#if ready && !unavailable && gangwayPresentation !== 'cutaway'}
     <TourSoundControls labels={soundLabels} />
     {#if availableLink?.link.retractable && !gangwayLockdown}
       <button
@@ -5220,7 +5221,7 @@
   <!-- The touchscreen's keyboard: a stick to walk with, and buttons for the
        actions a phone has no keys for. Everything here is
        what the keys already do, routed through the same functions. -->
-  {#if touch && ready && !failure && gangwayPresentation !== 'cutaway'}
+  {#if touch && ready && !unavailable && gangwayPresentation !== 'cutaway'}
     <!-- Jump-only mode has nothing for the stick to do, so it is not offered. -->
     {#if !$comfort.jumpOnly}
       <div

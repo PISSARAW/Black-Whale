@@ -196,6 +196,7 @@ export interface CastLook {
   aura?: NonNullable<Apparition['human']>['aura']
   nen?: NonNullable<Apparition['human']>['nen']
   alert?: boolean
+  needled?: boolean
   /** A bodily response, deliberately separate from an aura state. */
   reaction?: 'brace'
 }
@@ -257,6 +258,7 @@ function drawnPresence(post: Post, look: CastLook): Partial<NonNullable<Appariti
     ...(look.aura ? { aura: look.aura } : {}),
     ...(look.nen && post.pose !== 'zetsu' ? { nen: look.nen } : {}),
     ...(look.alert ? { alert: look.alert } : {}),
+    ...(look.needled ? { needled: true } : {}),
   }
 }
 

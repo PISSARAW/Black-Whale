@@ -2,6 +2,7 @@ import type { Group } from 'three'
 import type { HumanHeadBuild } from './humanHead'
 import type { MangaHairKit } from './mangaHair'
 import { mangaScalpGeometry } from './mangaScalp'
+import { mangaGonHair } from './mangaGon'
 import { mangaFalseHisokaHair } from './mangaBonolenovDisguise'
 
 function mangaLynchHair(kit: MangaHairKit) {
@@ -136,6 +137,7 @@ function mangaNobunagaHair(kit: MangaHairKit) {
 }
 
 export const BLACK_WHALE_HAIR: Partial<Record<string, (kit: MangaHairKit) => void>> = {
+  'gon-spikes': mangaGonHair,
   'lynch-waves': mangaLynchHair,
   'false-hisoka-fringe': mangaFalseHisokaHair,
   'phinks-combed': mangaPhinksHair,

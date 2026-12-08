@@ -1089,6 +1089,32 @@ describe('manga cast shared by the visit and Fighting', () => {
         .getObjectByName('morena-off-shoulder-sleeve-edge'),
     ).toBeTruthy()
   })
+  it('keeps Morena’s part above the forehead and her scalp covered in close-ups', () => {
+    const model = buildHumanFigure({ THREE, glow, seen: seen('morena-prudo') })
+    const head = model.root.getObjectByName('manga-head:morena-prudo')!
+    const hair = head.getObjectByName('manga-layered-hair')!.children[1]
+    const face = head.getObjectByName('manga-face')!.children[1]
+    model.root.updateMatrixWorld(true)
+
+    const ray = new THREE.Raycaster()
+    const aimAt = (x: number, y: number) => {
+      ray.set(
+        head.localToWorld(new THREE.Vector3(x, y, 1)),
+        new THREE.Vector3(0, 0, -1).transformDirection(head.matrixWorld),
+      )
+    }
+    for (const x of [-0.051, 0, 0.051]) {
+      aimAt(x, 0.187)
+      const scalp = ray.intersectObject(hair)[0]
+      const skin = ray.intersectObject(face)[0]
+      expect(scalp?.distance).toBeLessThan(skin.distance)
+    }
+
+    aimAt(0, 0.144)
+    const skin = ray.intersectObject(face)[0]
+    const behind = ray.intersectObject(hair).filter((hit) => hit.distance < skin.distance)
+    expect(behind).toHaveLength(0)
+  })
   it.each(catalogue.declared.map((entry) => entry.id))(
     'builds and articulates %s without losing facial identity',
     (id) => {

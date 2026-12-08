@@ -95,16 +95,11 @@ export function addMorenaSkirt(
 export function addMorenaSleevesAndBoots(build: HumanLimbsBuild, limbs: HumanLimbs) {
   const { THREE, geometry, materials, glow, profile } = build
   for (let i = 0; i < 2; i++) {
-    const cap = limbs.arms[i].children[2]
-    ;(cap.children[1] as Mesh).material = materials.skin
-    const upper = limbs.arms[i].children[0]
-    upper.scale.y *= 0.72
-    upper.position.y -= 0.044
     const cuff = new THREE.Mesh(
       geometry(
         THREE,
         'manga:morena-off-shoulder-sleeve-edge',
-        () => new THREE.CylinderGeometry(0.043, 0.043, 0.012, 24),
+        () => new THREE.CylinderGeometry(0.0512, 0.0512, 0.009, 24),
       ),
       glow(profile.jacket, 1),
     )

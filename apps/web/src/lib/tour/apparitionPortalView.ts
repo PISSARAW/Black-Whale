@@ -3,7 +3,9 @@ import type { Apparition } from './apparitions'
 import type { BasicApparitionContext } from './apparitionBasicView'
 import { mergeHumanDetails } from './humanDetailGeometry'
 
-type Three = BasicApparitionContext['THREE']
+type PortalContext = Pick<BasicApparitionContext, 'THREE' | 'glow' | 'root'> &
+  Partial<Pick<BasicApparitionContext, 'skin'>>
+type Three = PortalContext['THREE']
 
 function arch(THREE: Three, width: number, height: number) {
   const shape = new THREE.Shape()
@@ -60,7 +62,7 @@ function carving(THREE: Three) {
 }
 
 function doorLeaf(
-  { THREE, glow }: BasicApparitionContext,
+  { THREE, glow }: PortalContext,
   dimensions: { width: number; height: number; closed: boolean },
 ): Group {
   const { width, height, closed } = dimensions
@@ -92,11 +94,7 @@ function doorLeaf(
 }
 
 /** Chapter 374's crawl-through door, with the destination pane kept separate from the leaf. */
-export function buildWormPortal(
-  seen: Apparition,
-  context: BasicApparitionContext,
-  paneMaterial?: Material,
-) {
+export function buildWormPortal(seen: Apparition, context: PortalContext, paneMaterial?: Material) {
   if (seen.kind !== 'portal') return undefined
   const { THREE, glow, root } = context
   const width = seen.size * 0.75

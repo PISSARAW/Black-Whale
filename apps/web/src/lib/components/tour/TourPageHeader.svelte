@@ -7,7 +7,7 @@
     counts: string
     scale: string
     morenaTitle: string
-    morenaHref: string
+    morenaHref: string | null
     modesTitle: string
     modesHref: string
   }
@@ -30,7 +30,8 @@
         <p class="tour-counts">{counts} · {scale}</p>
         <nav aria-label={modesTitle}>
           <a href={modesHref}>{modesTitle} <span aria-hidden="true">→</span></a>
-          <a href={morenaHref}>{morenaTitle} <span aria-hidden="true">→</span></a>
+          {#if morenaHref}<a href={morenaHref}>{morenaTitle} <span aria-hidden="true">→</span></a
+            >{/if}
         </nav>
       </div>
     </details>

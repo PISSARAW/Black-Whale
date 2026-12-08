@@ -160,7 +160,7 @@ interface SafetyChairPlacement {
   heading?: number
 }
 
-function dressSafetyChair(options: SafetyChairPlacement): void {
+export function dressSafetyChair(options: SafetyChairPlacement): void {
   const { into, floor, at, heading = 0 } = options
   const [x, z] = at
   const backZ = z + Math.cos(heading) * 0.3
@@ -195,8 +195,9 @@ function dressSafetyChair(options: SafetyChairPlacement): void {
 export function dressPoliceSafetyOffice(
   into: BanquetDetailBuilder,
   floor: number,
-  ceiling: number,
+  layout: { ceiling: number; omitNearChair?: boolean },
 ): void {
+  const { ceiling, omitNearChair } = layout
   for (const x of [-8.2, -5.5, -2.8]) {
     into.box([1.4, 0.05, 0.65], {
       at: [x, floor + ceiling - 0.04, -13.0],
@@ -226,7 +227,7 @@ export function dressPoliceSafetyOffice(
   into.box([0.025, 0.15, 0.03], { at: [-4.0, floor + 2.2, -15.86], colour: POLICE_METAL })
   into.box([0.12, 0.025, 0.03], { at: [-3.95, floor + 2.15, -15.86], colour: POLICE_METAL })
 
-  dressSafetyChair({ into, floor, at: [-5.5, -12.15], heading: Math.PI })
+  if (!omitNearChair) dressSafetyChair({ into, floor, at: [-5.5, -12.15], heading: Math.PI })
   dressSafetyChair({ into, floor, at: [-5.5, -15.0] })
   dressSafetyChair({ into, floor, at: [-2.3, -13.35], heading: -0.35 })
 

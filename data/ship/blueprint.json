@@ -1088,6 +1088,70 @@
         [56, -25],
         [26, -25]
       ]
+    },
+    {
+      "id": "interior-kakin-departure-festival",
+      "kind": "interior",
+      "parentSpaceId": "tier-1-port-promenade",
+      "parentTierId": null,
+      "locationId": null,
+      "name": "Kakin departure ceremony",
+      "nameFr": "Cérémonie de départ de Kakin",
+      "elevation": 128,
+      "ceiling": 6,
+      "provenance": "panel",
+      "source": "Ch. 358 — departure ceremony with Nasubi, Beyond and the heirs. Stage dimensions, crowd area and off-panel port scenery are reconstructed.",
+      "sourceFr": "Chap. 358 — cérémonie de départ avec Nasubi, Beyond et les héritiers. Dimensions de l’estrade, aire du public et vues du port hors champ reconstituées.",
+      "hull": [
+        [
+          -19,
+          -11
+        ],
+        [
+          19,
+          -11
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          -19,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "interior-magical-worm-tunnel",
+      "kind": "interior",
+      "parentSpaceId": "tier-1-royal-residential-approach-1011",
+      "parentTierId": null,
+      "locationId": null,
+      "name": "Magical Worm",
+      "nameFr": "Magical Worm",
+      "elevation": 128,
+      "ceiling": 2.56,
+      "provenance": "panel",
+      "source": "Ch. 374 and 383 — a heart-carved door opens on a small tunnel. The scalable inspection model reconstructs the unmeasured length and rib spacing.",
+      "sourceFr": "Chap. 374 et 383 — une porte ornée d’un cœur ouvre sur un tunnel étroit. Le parcours d’inspection restitue sa longueur et ses nervures.",
+      "hull": [
+        [
+          -1.16,
+          -7.0
+        ],
+        [
+          1.16,
+          -7.0
+        ],
+        [
+          1.16,
+          0.7
+        ],
+        [
+          -1.16,
+          0.7
+        ]
+      ]
     }
   ],
   "spaces": [
@@ -4855,7 +4919,7 @@
       "category": "evacuation",
       "provenance": "panel",
       "source": "Ch. 383 \u2014 the launch bay: the pods on their cradles and the launch console beside them. Tier 1-C is the reconstruction choice for their deck.",
-      "ceiling": 3.4,
+      "ceiling": 4.48,
       "envelope": null,
       "footprint": [
         [109, -35],
@@ -9245,7 +9309,7 @@
     {
       "category": "corridor",
       "provenance": "inferred",
-      "ceiling": null,
+      "ceiling": 4.35,
       "envelope": null,
       "locationId": null,
       "source": "Reconstructed stern landing for Route B; the access identity follows the three-route schematic, while the footprint is estimated.",
@@ -9487,6 +9551,69 @@
         [-90, -40],
         [-90, -37],
         [-103.5, -37]
+      ]
+    },
+    {
+      "id": "kakin-departure-festival",
+      "tierId": "interior-kakin-departure-festival",
+      "locationId": null,
+      "name": "Kakin quay and stage",
+      "nameFr": "Quai de Kakin et estrade",
+      "category": "public",
+      "provenance": "panel",
+      "source": "Ch. 358 — departure ceremony with Nasubi, Beyond and the heirs. Stage dimensions, crowd area and off-panel port scenery are reconstructed.",
+      "sourceFr": "Chap. 358 — cérémonie de départ avec Nasubi, Beyond et les héritiers. Dimensions de l’estrade, aire du public et vues du port hors champ reconstituées.",
+      "ceiling": null,
+      "envelope": null,
+      "footprint": [
+        [
+          -19,
+          -11
+        ],
+        [
+          19,
+          -11
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          -19,
+          19
+        ]
+      ],
+      "openAir": true
+    },
+    {
+      "id": "magical-worm-tunnel",
+      "tierId": "interior-magical-worm-tunnel",
+      "locationId": null,
+      "name": "Magical Worm tunnel",
+      "nameFr": "Tunnel de Magical Worm",
+      "category": "public",
+      "provenance": "panel",
+      "source": "Ch. 374 and 383 — a heart-carved door opens on a small tunnel. The scalable inspection model reconstructs the unmeasured length and rib spacing.",
+      "sourceFr": "Chap. 374 et 383 — une porte ornée d’un cœur ouvre sur un tunnel étroit. Le parcours d’inspection restitue sa longueur et ses nervures.",
+      "ceiling": null,
+      "envelope": null,
+      "footprint": [
+        [
+          -1.16,
+          -7.0
+        ],
+        [
+          1.16,
+          -7.0
+        ],
+        [
+          1.16,
+          0.7
+        ],
+        [
+          -1.16,
+          0.7
+        ]
       ]
     }
   ],
@@ -10013,6 +10140,40 @@
       "provenance": "inferred",
       "source": "Reconstructed connection from the aft Route B landing to the lifeboat deck.",
       "sourceFr": "Liaison reconstruite entre le palier arri\u00e8re B et le pont des canots."
+    },
+    {
+      "from": "tier-1-port-promenade",
+      "to": "kakin-departure-festival",
+      "kind": "door",
+      "viewOnly": true,
+      "at": [
+        -109,
+        -33
+      ],
+      "atTo": [
+        0,
+        10
+      ],
+      "provenance": "inferred",
+      "source": "Access from Tour's chapter view; this set depicts the quay before boarding.",
+      "sourceFr": "Accès depuis le cadrage du chapitre dans Tour ; la scène se déroule à quai avant l’embarquement."
+    },
+    {
+      "from": "tier-1-royal-residential-approach-1011",
+      "to": "magical-worm-tunnel",
+      "kind": "door",
+      "viewOnly": true,
+      "at": [
+        54.1,
+        -20
+      ],
+      "atTo": [
+        0,
+        0.2
+      ],
+      "provenance": "inferred",
+      "source": "Access from the chapter view; Magical Worm's Nen rules govern its in-world travel.",
+      "sourceFr": "Accès depuis le cadrage du chapitre ; dans le récit, les déplacements suivent les règles de Nen de Magical Worm."
     }
   ],
   "seals": [
@@ -10456,6 +10617,17 @@
     }
   ],
   "doors": [
+    {
+      "a": "tier-1-royal-residential-corridor-aft",
+      "b": "tier-1-route-b-landing",
+      "at": [
+        109,
+        -0.025
+      ],
+      "width": 2.45,
+      "reason": "Ch. 383 — passage on the evacuation route; its precise position on this floor is reconstructed.",
+      "reasonFr": "Chap. 383 — passage de l’évasion ; son emplacement précis sur ce plan est reconstitué."
+    },
     {
       "a": "tier-1-princes-burial-chamber-rotunda",
       "b": "tier-1-burial-passage",
@@ -11987,10 +12159,10 @@
     {
       "a": "tier-1-banquet-hall-vestibule",
       "b": "tier-1-banquet-hall",
-      "at": [8.429, -15.714],
-      "width": 3,
-      "reason": "Inner doors of the banquet hall vestibule.",
-      "reasonFr": "Portes int\u00e9rieures du sas de la salle des f\u00eates."
+      "at": [8.429, -15.715],
+      "width": 1.97,
+      "reason": "Ch. 359 and 383 — guarded inner doors at the short side of the vestibule; exact width estimated.",
+      "reasonFr": "Chap. 359 et 383 — portes intérieures gardées sur le petit côté du sas ; largeur exacte estimée."
     },
     {
       "a": "tier-1-banquet-hall",
@@ -22468,6 +22640,70 @@
       "sourceFr": "Plan du bureau de la Justice ; une institution de cinq \u00e9tages, sch\u00e9matis\u00e9e \u00e0 partir des pi\u00e8ces confirm\u00e9es"
     },
     {
+      "id": "tier-2-ministry-of-justice-interrogation-chair-01",
+      "spaceId": "tier-2-ministry-of-justice-interrogation",
+      "kind": "seat",
+      "name": "Hearing Chair",
+      "nameFr": "Chaise d'audition",
+      "at": [10.5, -8.82],
+      "size": [0.65, 0.55],
+      "rotation": 180,
+      "base": 0,
+      "height": 0.95,
+      "sides": null,
+      "provenance": "panel",
+      "source": "Ch. 386 — witnesses and investigator sit across the table; exact dimensions and the second station are reconstructed.",
+      "sourceFr": "Chap. 386 — les témoins et l'enquêteur se font face autour de la table ; dimensions et second poste reconstitués."
+    },
+    {
+      "id": "tier-2-ministry-of-justice-interrogation-chair-02",
+      "spaceId": "tier-2-ministry-of-justice-interrogation",
+      "kind": "seat",
+      "name": "Hearing Chair",
+      "nameFr": "Chaise d'audition",
+      "at": [10.5, -7.18],
+      "size": [0.65, 0.55],
+      "rotation": 0,
+      "base": 0,
+      "height": 0.95,
+      "sides": null,
+      "provenance": "panel",
+      "source": "Ch. 386 — witnesses and investigator sit across the table; exact dimensions and the second station are reconstructed.",
+      "sourceFr": "Chap. 386 — les témoins et l'enquêteur se font face autour de la table ; dimensions et second poste reconstitués."
+    },
+    {
+      "id": "tier-2-ministry-of-justice-interrogation-chair-03",
+      "spaceId": "tier-2-ministry-of-justice-interrogation",
+      "kind": "seat",
+      "name": "Hearing Chair",
+      "nameFr": "Chaise d'audition",
+      "at": [17.5, -8.82],
+      "size": [0.65, 0.55],
+      "rotation": 180,
+      "base": 0,
+      "height": 0.95,
+      "sides": null,
+      "provenance": "panel",
+      "source": "Ch. 386 — witnesses and investigator sit across the table; exact dimensions and the second station are reconstructed.",
+      "sourceFr": "Chap. 386 — les témoins et l'enquêteur se font face autour de la table ; dimensions et second poste reconstitués."
+    },
+    {
+      "id": "tier-2-ministry-of-justice-interrogation-chair-04",
+      "spaceId": "tier-2-ministry-of-justice-interrogation",
+      "kind": "seat",
+      "name": "Hearing Chair",
+      "nameFr": "Chaise d'audition",
+      "at": [17.5, -7.18],
+      "size": [0.65, 0.55],
+      "rotation": 0,
+      "base": 0,
+      "height": 0.95,
+      "sides": null,
+      "provenance": "panel",
+      "source": "Ch. 386 — witnesses and investigator sit across the table; exact dimensions and the second station are reconstructed.",
+      "sourceFr": "Chap. 386 — les témoins et l'enquêteur se font face autour de la table ; dimensions et second poste reconstitués."
+    },
+    {
       "id": "tier-2-ministry-of-justice-interrogation-table-02",
       "spaceId": "tier-2-ministry-of-justice-interrogation",
       "kind": "table",
@@ -27601,9 +27837,9 @@
       "kind": "seat",
       "name": "Gaming chair",
       "nameFr": "Fauteuil de jeu",
-      "at": [-49, 31.75],
+      "at": [-49, 32.015],
       "size": [0.68, 0.68],
-      "rotation": 0,
+      "rotation": 180,
       "base": 1.78,
       "height": 0.9,
       "sides": null,
@@ -34006,6 +34242,236 @@
       "source": "Ch. 420 \u2014 form visible in the panel; placement and dimensions estimated.",
       "sourceFr": "Chap. 420 \u2014 forme visible dans la case, emplacement et dimensions estim\u00e9s.",
       "colour": 11772814
+    },
+    {
+      "id": "kakin-departure-festival-dais",
+      "spaceId": "kakin-departure-festival",
+      "kind": "platform",
+      "name": "Departure Stage",
+      "nameFr": "Estrade du départ",
+      "at": [
+        0,
+        -3.6
+      ],
+      "size": [
+        15.4,
+        5.2
+      ],
+      "rotation": 0,
+      "base": 0,
+      "height": 0.58,
+      "sides": null,
+      "provenance": "panel",
+      "source": "Ch. 358 — departure ceremony with Nasubi, Beyond and the heirs. Stage dimensions, crowd area and off-panel port scenery are reconstructed.",
+      "sourceFr": "Chap. 358 — cérémonie de départ avec Nasubi, Beyond et les héritiers. Dimensions de l’estrade, aire du public et vues du port hors champ reconstituées."
+    },
+    {
+      "id": "tier-1-route-b-lifeboat-step-01",
+      "spaceId": "tier-1-route-b-landing",
+      "kind": "platform",
+      "name": "Emergency Stair Tread",
+      "nameFr": "Marche de l'escalier de secours",
+      "at": [112.54, -8.8075],
+      "size": [2.1, 0.315],
+      "rotation": 0,
+      "base": 0,
+      "height": 0.172,
+      "sides": null,
+      "provenance": "inferred",
+      "source": "Estimated geometry.",
+      "sourceFr": "Géométrie estimée."
+    },
+    {
+      "id": "tier-1-route-b-lifeboat-step-02",
+      "spaceId": "tier-1-route-b-landing",
+      "kind": "platform",
+      "name": "Emergency Stair Tread",
+      "nameFr": "Marche de l'escalier de secours",
+      "at": [112.54, -9.1225],
+      "size": [2.1, 0.315],
+      "rotation": 0,
+      "base": 0,
+      "height": 0.344,
+      "sides": null,
+      "provenance": "inferred",
+      "source": "Estimated geometry.",
+      "sourceFr": "Géométrie estimée."
+    },
+    {
+      "id": "tier-1-route-b-lifeboat-step-03",
+      "spaceId": "tier-1-route-b-landing",
+      "kind": "platform",
+      "name": "Emergency Stair Tread",
+      "nameFr": "Marche de l'escalier de secours",
+      "at": [112.54, -9.4375],
+      "size": [2.1, 0.315],
+      "rotation": 0,
+      "base": 0,
+      "height": 0.516,
+      "sides": null,
+      "provenance": "inferred",
+      "source": "Estimated geometry.",
+      "sourceFr": "Géométrie estimée."
+    },
+    {
+      "id": "tier-1-route-b-lifeboat-step-04",
+      "spaceId": "tier-1-route-b-landing",
+      "kind": "platform",
+      "name": "Emergency Stair Tread",
+      "nameFr": "Marche de l'escalier de secours",
+      "at": [112.54, -9.7525],
+      "size": [2.1, 0.315],
+      "rotation": 0,
+      "base": 0,
+      "height": 0.688,
+      "sides": null,
+      "provenance": "inferred",
+      "source": "Estimated geometry.",
+      "sourceFr": "Géométrie estimée."
+    },
+    {
+      "id": "tier-1-route-b-lifeboat-step-05",
+      "spaceId": "tier-1-route-b-landing",
+      "kind": "platform",
+      "name": "Emergency Stair Tread",
+      "nameFr": "Marche de l'escalier de secours",
+      "at": [112.54, -10.0675],
+      "size": [2.1, 0.315],
+      "rotation": 0,
+      "base": 0,
+      "height": 0.86,
+      "sides": null,
+      "provenance": "inferred",
+      "source": "Estimated geometry.",
+      "sourceFr": "Géométrie estimée."
+    },
+    {
+      "id": "tier-1-route-b-lifeboat-step-06",
+      "spaceId": "tier-1-route-b-landing",
+      "kind": "platform",
+      "name": "Emergency Stair Tread",
+      "nameFr": "Marche de l'escalier de secours",
+      "at": [112.54, -10.3825],
+      "size": [2.1, 0.315],
+      "rotation": 0,
+      "base": 0,
+      "height": 1.032,
+      "sides": null,
+      "provenance": "inferred",
+      "source": "Estimated geometry.",
+      "sourceFr": "Géométrie estimée."
+    },
+    {
+      "id": "tier-1-route-b-lifeboat-step-07",
+      "spaceId": "tier-1-route-b-landing",
+      "kind": "platform",
+      "name": "Emergency Stair Tread",
+      "nameFr": "Marche de l'escalier de secours",
+      "at": [112.54, -10.6975],
+      "size": [2.1, 0.315],
+      "rotation": 0,
+      "base": 0,
+      "height": 1.204,
+      "sides": null,
+      "provenance": "inferred",
+      "source": "Estimated geometry.",
+      "sourceFr": "Géométrie estimée."
+    },
+    {
+      "id": "tier-1-route-b-lifeboat-step-08",
+      "spaceId": "tier-1-route-b-landing",
+      "kind": "platform",
+      "name": "Emergency Stair Tread",
+      "nameFr": "Marche de l'escalier de secours",
+      "at": [112.54, -11.0125],
+      "size": [2.1, 0.315],
+      "rotation": 0,
+      "base": 0,
+      "height": 1.376,
+      "sides": null,
+      "provenance": "inferred",
+      "source": "Estimated geometry.",
+      "sourceFr": "Géométrie estimée."
+    },
+    {
+      "id": "tier-1-route-b-lifeboat-step-09",
+      "spaceId": "tier-1-route-b-landing",
+      "kind": "platform",
+      "name": "Emergency Stair Tread",
+      "nameFr": "Marche de l'escalier de secours",
+      "at": [112.54, -11.3275],
+      "size": [2.1, 0.315],
+      "rotation": 0,
+      "base": 0,
+      "height": 1.548,
+      "sides": null,
+      "provenance": "inferred",
+      "source": "Estimated geometry.",
+      "sourceFr": "Géométrie estimée."
+    },
+    {
+      "id": "tier-1-route-b-lifeboat-step-10",
+      "spaceId": "tier-1-route-b-landing",
+      "kind": "platform",
+      "name": "Emergency Stair Tread",
+      "nameFr": "Marche de l'escalier de secours",
+      "at": [112.54, -11.6425],
+      "size": [2.1, 0.315],
+      "rotation": 0,
+      "base": 0,
+      "height": 1.72,
+      "sides": null,
+      "provenance": "inferred",
+      "source": "Estimated geometry.",
+      "sourceFr": "Géométrie estimée."
+    },
+    {
+      "id": "kakin-festival-stair-01",
+      "spaceId": "kakin-departure-festival",
+      "kind": "platform",
+      "name": "Stage tread",
+      "nameFr": "Marche de l’estrade",
+      "at": [0, -0.80], "size": [6.25, 0.4],
+      "rotation": 0, "base": 0, "height": 0.56, "sides": null,
+      "provenance": "inferred",
+      "source": "Estimated approach to the ceremonial podium.",
+      "sourceFr": "Accès à l’estrade reconstitué."
+    },
+    {
+      "id": "kakin-festival-stair-02",
+      "spaceId": "kakin-departure-festival",
+      "kind": "platform",
+      "name": "Stage tread",
+      "nameFr": "Marche de l’estrade",
+      "at": [0, -0.40], "size": [6.25, 0.4],
+      "rotation": 0, "base": 0, "height": 0.42, "sides": null,
+      "provenance": "inferred",
+      "source": "Stage access reconstructed.",
+      "sourceFr": "Accès à l’estrade reconstitué."
+    },
+    {
+      "id": "kakin-festival-stair-03",
+      "spaceId": "kakin-departure-festival",
+      "kind": "platform",
+      "name": "Stage tread",
+      "nameFr": "Marche de l’estrade",
+      "at": [0, 0.000], "size": [6.25, 0.4],
+      "rotation": 0, "base": 0, "height": 0.28, "sides": null,
+      "provenance": "inferred",
+      "source": "Stage access reconstructed.",
+      "sourceFr": "Accès à l’estrade reconstitué."
+    },
+    {
+      "id": "kakin-festival-stair-04",
+      "spaceId": "kakin-departure-festival",
+      "kind": "platform",
+      "name": "Stage tread",
+      "nameFr": "Marche de l’estrade",
+      "at": [0, 0.40], "size": [6.25, 0.4],
+      "rotation": 0, "base": 0, "height": 0.14, "sides": null,
+      "provenance": "inferred",
+      "source": "Stage access reconstructed.",
+      "sourceFr": "Accès à l’estrade reconstitué."
     }
   ]
 }

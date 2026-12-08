@@ -1432,9 +1432,8 @@ export function* buildTierMeshSteps(
         { y: base, up: true },
         { colour: floorColour, shade: bake(light.floor), sky: sky.floor },
       )
-      // A lantern replaces this pass with the border-and-panel one below: the
-      // ceiling is cut open over the middle of the room rather than closed.
-      if (space.lantern) continue
+      // A lantern has its own ceiling pass; the quay has open sky.
+      if (space.lantern || space.openAir) continue
       builder.patch(
         [a, b, c],
         // Left whole: see `PATCH` for why a lattice up here buys nothing.
@@ -1528,7 +1527,7 @@ export function* buildTierMeshSteps(
      * a lamp than they draw a pillar — so they belong to the walk, not the
      * doctrine.
      */
-    if (!reveal) {
+    if (!reveal && !space.openAir) {
       // The room's own lamp, not the ship's: a fitting is drawn in the colour and
       // at the strength the bake under it was computed from, so the row of lamps
       // over a Tier 1 corridor is visibly a warmer and closer row than the one

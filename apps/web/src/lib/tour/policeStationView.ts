@@ -49,6 +49,7 @@ export function buildPoliceStationDetails(options: {
   plan: TierPlan
   spaceId: string
   reveal: boolean
+  omitNearChair?: boolean
 }): Three.Group | null {
   const { THREE, plan, spaceId, reveal } = options
   if (reveal || !POLICE_SPACES.has(spaceId)) return null
@@ -70,7 +71,10 @@ export function buildPoliceStationDetails(options: {
 
   if (spaceId === POLICE_SAFETY) {
     dressPoliceSafetyFloor({ into, floor })
-    dressPoliceSafetyOffice(into, floor, space.ceiling ?? plan.tier.ceiling)
+    dressPoliceSafetyOffice(into, floor, {
+      ceiling: space.ceiling ?? plan.tier.ceiling,
+      omitNearChair: options.omitNearChair,
+    })
 
     const safetyDesk = structures.find((s) => s.id.endsWith('-safety-desk'))
     if (safetyDesk) {

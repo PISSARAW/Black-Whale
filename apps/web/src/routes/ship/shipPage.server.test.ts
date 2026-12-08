@@ -197,7 +197,10 @@ describe('the event-specific ship loader', () => {
     expect(serialized).not.toContain('hidden-character')
     expect(serialized).not.toContain('hidden-body')
     expect(mocks.characterFindMany).toHaveBeenCalledWith({
-      where: { firstVisibleEvent: { chapter: { number: { lte: 400 } } } },
+      where: {
+        firstVisibleEvent: { chapter: { number: { lte: 400 } } },
+        slug: { notIn: ['oito-nephew-fake-woble'] },
+      },
       select: { id: true },
     })
   })

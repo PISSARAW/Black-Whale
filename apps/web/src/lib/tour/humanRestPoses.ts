@@ -11,6 +11,7 @@ interface RestingHuman {
   legs: Group[]
   elbows: Group[]
   knees: Group[]
+  keepShoulderAnchors?: boolean
 }
 
 function seated(rig: RestingHuman): void {
@@ -19,7 +20,8 @@ function seated(rig: RestingHuman): void {
   figure.position.y = CANON.shin - CANON.hipY
   arms.forEach((arm, index) => {
     const side = index === 0 ? -1 : 1
-    arm.position.set(side * 0.27, 1.34, 0.02)
+    // Legacy seated rigs were posed for a wider trunk than the fitted costumes.
+    if (!rig.keepShoulderAnchors) arm.position.set(side * 0.27, 1.34, 0.02)
     arm.rotation.set(-0.72, 0, side * -0.12)
     elbows[index].rotation.x = -1.12
   })

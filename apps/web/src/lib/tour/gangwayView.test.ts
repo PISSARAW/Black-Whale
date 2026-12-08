@@ -9,6 +9,22 @@ import { TSERRIEDNICH_EXTERIOR } from './tserriednichRoute'
 const ship = theShip()
 
 describe('royal liner exterior', () => {
+  it('lets the film mount the same royal liner on the Black Whale hull', () => {
+    const tour = buildGangwayView(THREE, ship)!
+    const film = buildGangwayView(THREE, ship, { linerOnly: true })!
+    for (const name of ['royal-liner-hull', 'royal-liner-terrace-4', 'royal-lit-windows']) {
+      const source = tour.root.getObjectByName(name) as THREE.Mesh
+      const mounted = film.root.getObjectByName(name) as THREE.Mesh
+      expect(mounted.geometry.getAttribute('position').array).toEqual(
+        source.geometry.getAttribute('position').array,
+      )
+    }
+    expect(film.root.getObjectByName('royal-liner-basin')).toBeUndefined()
+    expect(film.root.getObjectByName('retractable-gangway:tier-2-tier-1-access')).toBeUndefined()
+    tour.dispose()
+    film.dispose()
+  })
+
   it('joins every retractable crossing to its real endpoints and retracts at the quay', () => {
     const view = buildGangwayView(THREE, ship)!
     view.root.updateMatrixWorld(true)

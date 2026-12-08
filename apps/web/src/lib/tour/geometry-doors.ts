@@ -52,29 +52,43 @@ export const JAMB_DEPTH = 0.3
 /** The key under which a pair of spaces is sealed, order-independent. */
 export const sealKey = (a: string, b: string): string => [a, b].sort().join('|')
 
-/** The longest stretch of wall two footprints hold in common. */
-export function longestSharedWall(
-  a: Polygon,
-  b: Polygon,
-): { from: number; to: number; a1: Vec2; unit: Vec2 } | null {
-  let best: { from: number; to: number; a1: Vec2; unit: Vec2 } | null = null
+type SharedWall = { from: number; to: number; a1: Vec2; unit: Vec2 }
 
+function sharedWalls(a: Polygon, b: Polygon): SharedWall[] {
+  const walls: SharedWall[] = []
   for (const [a1, a2] of iterateEdges(a)) {
     const dir = sub(a2, a1)
     const length = len(dir)
     if (length < EPSILON) continue
     const unit: Vec2 = [dir[0] / length, dir[1] / length]
-
     for (const [b1, b2] of iterateEdges(b)) {
       const overlap = collinearOverlap([a1, a2], [b1, b2])
-      if (!overlap) continue
-      if (!best || overlap.to - overlap.from > best.to - best.from) {
-        best = { ...overlap, a1, unit }
-      }
+      if (overlap) walls.push({ ...overlap, a1, unit })
     }
   }
+  return walls
+}
 
-  return best
+function authoredWall(walls: SharedWall[], override: DoorOverride): SharedWall | undefined {
+  return walls.find(({ from, to, a1, unit }) => {
+    const [dx, dz] = sub(override.at, a1)
+    const distance = Math.abs(dx * unit[1] - dz * unit[0])
+    const at = dx * unit[0] + dz * unit[1]
+    const half = override.width / 2
+    return distance < EPSILON && at - half >= from - EPSILON && at + half <= to + EPSILON
+  })
+}
+
+function longest(walls: SharedWall[]): SharedWall | null {
+  return walls.reduce<SharedWall | null>(
+    (best, wall) => (!best || wall.to - wall.from > best.to - best.from ? wall : best),
+    null,
+  )
+}
+
+/** The longest stretch of wall two footprints hold in common. */
+export function longestSharedWall(a: Polygon, b: Polygon): SharedWall | null {
+  return longest(sharedWalls(a, b))
 }
 
 /**
@@ -116,12 +130,11 @@ export function deriveDoorways(spaces: Space[], rules: DoorwayRules = {}): Doorw
 function pairDoorway(a: Space, b: Space, rules: DoorwayRules): Doorway | null {
   if (a.tierId !== b.tierId || blockedByRules(a, b, rules)) return null
 
-  const wall = longestSharedWall(a.footprint, b.footprint)
-  const span = wall ? wall.to - wall.from : 0
-  if (!wall) return null
-
   const override = rules.overrides?.get(sealKey(a.id, b.id))
-  if (!override && span < MIN_DOOR_WIDTH) return null
+  const walls = sharedWalls(a.footprint, b.footprint)
+  const preferred = override ? authoredWall(walls, override) : undefined
+  const wall = preferred ?? longest(walls)
+  if (!wall || (!override && wall.to - wall.from < MIN_DOOR_WIDTH)) return null
   return openingOn(wall, { a, b, override })
 }
 
@@ -136,7 +149,7 @@ function blockedByRules(a: Space, b: Space, rules: DoorwayRules): boolean {
 
 /** Cuts the opening into `wall`: centred, or pulled towards the declared point. */
 function openingOn(
-  wall: { from: number; to: number; a1: Vec2; unit: Vec2 },
+  wall: SharedWall,
   side: { a: Space; b: Space; override?: DoorOverride },
 ): Doorway {
   const span = wall.to - wall.from

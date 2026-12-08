@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { page } from '$app/stores'
+  import { link, locale } from '$lib/i18n'
+  import { tourFallback } from '$lib/tour/pageFallback'
   import type { ComponentProps, Snippet } from 'svelte'
   import type { TourNavigationState } from '$lib/tour/pageNavigationState.svelte'
   import type { GangwayPresentation } from '$lib/tour/gangwayLockdownView'
@@ -24,9 +27,11 @@
 
   interface Props {
     immersive: boolean
+    unavailable?: boolean
     navigation: TourNavigationState
     scene: Omit<
       SceneProps,
+      | 'unavailable'
       | 'tierId'
       | 'currentSpace'
       | 'availableLink'
@@ -73,6 +78,7 @@
 
   let {
     immersive,
+    unavailable = $bindable(false),
     navigation,
     scene,
     overlay,
@@ -88,6 +94,13 @@
   let routeLockdown = $state(false)
   let gangways = $state<GangwayPresentation>('open')
 
+  const mapReturn = $derived.by(() => {
+    const eventId = $page.url.searchParams.get('eventId')
+    const linkedRoom = $page.url.searchParams.get('space')
+    if (!linkedRoom || !eventId || eventId !== $page.data.cast?.eventId) return null
+    return tourFallback({ ship: scene.ship, navigation, eventId }).mapHref
+  })
+
   function visitRouteStep(step: TserriednichRouteStep) {
     const checkpoint = routeCheckpoint(step)
     const space = scene.ship.spaces.get(checkpoint.spaceId)
@@ -100,6 +113,7 @@
 
 <section id="tour-stage-container" class="tour-stage" class:immersive>
   <TourScene
+    bind:unavailable
     bind:tierId={navigation.tierId}
     bind:currentSpace={navigation.currentSpace}
     bind:availableLink={navigation.availableLink}
@@ -132,14 +146,14 @@
         ? 'Confinement · Rétraction des trois passerelles'
         : 'Lockdown · Retracting the three gangways'}
     </p>
-  {:else}
+  {:else if !unavailable}
     {#if reserve !== undefined}<TourAuraReserve {reserve} french={scene.french ?? false} />{/if}
     <TourSceneOverlay {...overlay} tools={concertPanel} />
     <TourExamineCard {...examine} />
     <TourDialogueCard {...dialogue} />
     <TourAddressCard {...address} />
   {/if}
-  {#if route}
+  {#if route && !unavailable}
     <TourRouteGuide
       {...route}
       heading={navigation.heading}
@@ -159,7 +173,20 @@
   <TourFrameBudget />
 </section>
 
+{#if mapReturn && !unavailable && !immersive}
+  <a class="map-return" data-hatsu-pass href={$link(mapReturn)}>
+    ← {$locale === 'fr' ? 'Revenir à la carte' : 'Back to the ship map'}
+  </a>
+{/if}
+
 <style>
+  .map-return {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent-gold-bright);
+  }
+
   .tour-stage {
     position: relative;
     min-width: 0;

@@ -5,14 +5,22 @@ const BODY = 0xbcbcae,
   METAL = 0x9ca59c,
   DARK = 0x424a44
 
-function doors(surface: ApartmentSurface): void {
+function doors(surface: ApartmentSurface, openBay?: number): void {
   const w = surface.width,
     d = surface.depth,
     h = surface.structure.height
-  surface.box([w, h - 0.06, d], [0, (h + 0.06) / 2, 0], BODY)
   const count = Math.max(1, Math.round(w / 0.72)),
     pitch = (w - 0.05) / count
+  if (openBay === undefined) {
+    surface.box([w, h - 0.06, d], [0, (h + 0.06) / 2, 0], BODY)
+  } else {
+    const left = 0.025 + openBay * pitch
+    const right = w - left - pitch
+    surface.box([left, h - 0.06, d], [(left - w) / 2, (h + 0.06) / 2, 0], BODY)
+    surface.box([right, h - 0.06, d], [(w - right) / 2, (h + 0.06) / 2, 0], BODY)
+  }
   for (let i = 0; i < count; i++) {
+    if (i === openBay) continue
     const x = (i + 0.5) * pitch - (w - 0.05) / 2
     surface.box([pitch - 0.02, h - 0.12, 0.025], [x, h / 2 + 0.02, d / 2 + 0.008], DOOR)
     surface.box([0.13, 0.015, 0.035], [x, h - 0.1, d / 2 + 0.027], METAL)
@@ -76,12 +84,12 @@ function refrigerator(surface: ApartmentSurface): void {
 }
 
 /** Ch. 376 p. 11: left-hand cooker return, rear sink/cupboards, wall units and right refrigerator. */
-export function dressKachoKitchen(surface: ApartmentSurface): void {
+export function dressKachoKitchen(surface: ApartmentSurface, openBay?: number): void {
   if (surface.structure.id.endsWith('-fridge')) {
     refrigerator(surface)
     return
   }
-  doors(surface)
+  doors(surface, openBay)
   if (surface.structure.id.endsWith('-cabinet-15')) return
   const h = surface.structure.height
   surface.box([surface.width, 0.04, surface.depth], [0, h, 0], 0xc5c3b2)

@@ -1,74 +1,133 @@
-import type { BufferGeometry } from 'three'
 import type { MangaHairKit } from './mangaHair'
+import type { HairLock } from './kurapikaGeometry'
 
-function centrePart(scalp: BufferGeometry) {
-  const positions = scalp.getAttribute('position'),
-    source = scalp.index!,
-    triangles: number[] = []
-  for (let i = 0; i < source.count; i += 3) {
-    const ids = [source.getX(i), source.getX(i + 1), source.getX(i + 2)]
-    const forehead = ids.some((id) => {
-      const x = positions.getX(id),
-        y = positions.getY(id)
-      return positions.getZ(id) > 0.025 && y < 0.222 - Math.abs(x) * 0.82
-    })
-    if (!forehead) triangles.push(...ids)
-  }
-  scalp.setIndex(triangles)
-  return scalp
+const CROWN_CENTRE = 0.033
+const CROWN_HEIGHT = 0.21
+const CROWN_SEGMENTS = 96
+const CROWN_ROWS = 24
+
+function smoothEdge(angle: number, start: number, end: number) {
+  const t = Math.max(0, Math.min(1, (angle - start) / (end - start)))
+  return t * t * (3 - 2 * t)
 }
 
-/** Long back fall and layered, upturned collarbone locks from the supplied panels. */
-export function mangaMorenaHair(kit: MangaHairKit) {
-  const { THREE } = kit
-  kit.parts.push(
-    centrePart(
-      new THREE.SphereGeometry(0.177, 40, 24).scale(1, 1.32, 1).translate(0, 0.006, -0.005),
-    ),
-  )
-  kit.parts.push(
-    new THREE.LatheGeometry(
-      [
-        [0.185, -1.13],
-        [0.215, -0.99],
-        [0.205, -0.65],
-        [0.19, -0.3],
-        [0.173, 0.06],
-        [0.154, 0.16],
-      ].map(([r, y]) => new THREE.Vector2(r, y)),
-      36,
-      1.18,
-      Math.PI * 2 - 2.36,
-    ).scale(1, 1, 0.84),
-  )
-  for (const side of [-1, 1]) {
-    for (let i = 0; i < 10; i++) {
-      const z = 0.04 - i * 0.024
-      kit.lock({
-        width: 0.025,
-        depth: 0.008,
-        points: [
-          [side * 0.095, 0.105, z * 0.7],
-          [side * 0.17, -0.04, z - 0.025],
-          [side * 0.205, -0.72, z - 0.035],
-          [side * (0.19 + (i % 3) * 0.008), -1.14 + (i % 3) * 0.019 + side * 0.014, z - 0.02],
-        ],
-      })
+function hairline(angle: number) {
+  const temple = smoothEdge(angle, 0.18, 1.45) * 0.117
+  const nape = smoothEdge(angle, 1.43, 2.47) * 0.084
+  const part = Math.exp(-((angle / 0.115) ** 2)) * 0.011
+  return 0.164 + part - temple - nape
+}
+
+/** Draw the edge itself so the centre part stays smooth between the forehead and temples. */
+function fittedCrown({ THREE }: MangaHairKit) {
+  const positions: number[] = []
+  const uv: number[] = []
+  const triangles: number[] = []
+  const stride = CROWN_SEGMENTS + 1
+  for (let row = 0; row <= CROWN_ROWS; row++) {
+    const proportion = row / CROWN_ROWS
+    for (let column = 0; column <= CROWN_SEGMENTS; column++) {
+      const angle = (column / CROWN_SEGMENTS) * Math.PI * 2
+      const front = Math.cos(angle)
+      const edge = hairline(Math.abs(Math.atan2(Math.sin(angle), front)))
+      const latitude = Math.acos((edge - CROWN_CENTRE) / CROWN_HEIGHT) * proportion
+      const radial = Math.sin(latitude)
+      const radiusZ = 0.177 + Math.max(0, front) * 0.044
+      positions.push(
+        Math.sin(angle) * radial * 0.178,
+        CROWN_CENTRE + Math.cos(latitude) * CROWN_HEIGHT,
+        front * radial * radiusZ - 0.003,
+      )
+      uv.push(column / CROWN_SEGMENTS, proportion)
+      if (row === CROWN_ROWS || column === CROWN_SEGMENTS) continue
+      const start = row * stride + column
+      if (row > 0) triangles.push(start, start + stride, start + 1)
+      triangles.push(start + 1, start + stride, start + stride + 1)
     }
-    for (let i = 0; i < 3; i++) {
-      const length = (side < 0 ? 0.34 : 0.39) + i * 0.105
+  }
+  const crown = new THREE.BufferGeometry()
+  crown.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+  crown.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
+  crown.setIndex(triangles)
+  crown.computeVertexNormals()
+  return crown
+}
+
+export function morenaFrontLocks(): HairLock[] {
+  return [-1, 1].flatMap((side) => {
+    const offset = side < 0 ? 0 : 0.025
+    const shorter: HairLock = {
+      width: 0.028,
+      depth: 0.011,
+      segments: 36,
+      sides: 12,
+      points: [
+        [side * 0.034, 0.208, 0.133],
+        [side * 0.104, 0.163, 0.161],
+        [side * 0.151, 0.071, 0.157],
+        [side * 0.163, -0.119, 0.139],
+        [side * 0.164, -0.271 - offset, 0.167],
+        [side * 0.145, -0.341 - offset, 0.205],
+        [side * 0.113, -0.322 - offset, 0.229],
+        [side * 0.099, -0.281 - offset, 0.236],
+      ],
+    }
+    const longer: HairLock = {
+      width: 0.036,
+      depth: 0.015,
+      segments: 42,
+      sides: 12,
+      points: [
+        [side * 0.071, 0.184, 0.09],
+        [side * 0.138, 0.126, 0.111],
+        [side * 0.177, 0.03, 0.103],
+        [side * 0.189, -0.178, 0.102],
+        [side * 0.209, -0.374 - offset, 0.125],
+        [side * 0.202, -0.457 - offset, 0.164],
+        [side * 0.169, -0.477 - offset, 0.201],
+        [side * 0.138, -0.423 - offset, 0.224],
+      ],
+    }
+    return [longer, shorter]
+  })
+}
+
+function backFall(kit: MangaHairKit) {
+  const { THREE } = kit
+  const profile = [
+    [0.004, -1.131],
+    [0.134, -1.12],
+    [0.184, -1.079],
+    [0.208, -0.983],
+    [0.208, -0.748],
+    [0.196, -0.428],
+    [0.177, -0.147],
+    [0.164, 0.082],
+    [0.143, 0.174],
+  ].map(([r, y]) => new THREE.Vector2(r, y))
+  kit.parts.push(new THREE.LatheGeometry(profile, 64, 1.24, Math.PI * 2 - 2.48).scale(1, 1, 0.87))
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 6; i++) {
+      const depth = 0.085 - i * 0.033
       kit.lock({
-        width: 0.027 + i * 0.002,
-        depth: 0.01,
+        width: 0.031,
+        depth: 0.012,
+        segments: 24,
+        sides: 8,
         points: [
-          [side * (0.018 + i * 0.024), 0.226 - i * 0.012, 0.026 - i * 0.006],
-          [side * (0.145 + i * 0.019), 0.035, 0.155 - i * 0.018],
-          [side * (0.17 + i * 0.036), -length + 0.13, 0.155],
-          [side * (0.17 + i * 0.036), -length, 0.197],
-          [side * (0.107 + i * 0.028), -length + 0.015, 0.223],
-          [side * (0.1 + i * 0.028), -length + 0.065, 0.223],
+          [side * 0.11, 0.145, depth * 0.7],
+          [side * 0.176, 0.005, depth - 0.009],
+          [side * (0.203 - i * 0.003), -0.63, depth - 0.023],
+          [side * (0.148 + i * 0.006), -1.13 + (i % 3) * 0.024, depth - 0.047],
         ],
       })
     }
   }
+}
+
+/** Long central part, continuous back fall and rounded, upturned collarbone locks. */
+export function mangaMorenaHair(kit: MangaHairKit) {
+  kit.parts.push(fittedCrown(kit))
+  backFall(kit)
+  for (const lock of morenaFrontLocks()) kit.lock(lock)
 }

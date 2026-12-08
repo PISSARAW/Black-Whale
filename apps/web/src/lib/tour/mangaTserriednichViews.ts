@@ -1,5 +1,6 @@
 import { mangaView, type MangaCastStaging, type MangaView } from './mangaViewModel'
 import { MANGA_TSERRIEDNICH_APARTMENT_VIEWS } from './mangaTserriednichApartmentViews'
+import { MANGA_LAPLACE_FLASHBACK_VIEWS } from './mangaLaplaceFlashbackViews'
 
 const living = 'tier-1-royal-residential-sector-room-1004-living'
 export const tserriednichTrainingStaging: MangaCastStaging[] = [
@@ -124,5 +125,6 @@ export const MANGA_TSERRIEDNICH_VIEWS: MangaView[] = [
     label: 'Closed vestibule double doors from the salon — reconstructed diary filming angle',
     labelFr: 'Doubles portes du vestibule fermées depuis le salon — reconstitution pour le journal',
   }),
+  ...MANGA_LAPLACE_FLASHBACK_VIEWS,
   ...MANGA_TSERRIEDNICH_APARTMENT_VIEWS,
 ]

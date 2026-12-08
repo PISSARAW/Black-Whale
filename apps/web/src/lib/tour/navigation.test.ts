@@ -211,9 +211,14 @@ describe('crossingsOn', () => {
     expect(fromInside.rise).toBe(0)
   })
 
-  it('accounts for every link, once per level it touches', () => {
+  it('keeps chapter-only doors off the live route into the sets', () => {
     const counted = ship.tiers.flatMap((tier) => crossingsOn(ship, tier.id))
-    expect(counted.length).toBe(ship.links.length * 2)
+    const previews = ship.links.filter(({ viewOnly }) => viewOnly)
+    expect(counted.length).toBe(ship.links.length * 2 - previews.length)
+    for (const link of previews) {
+      expect(linkUnderfoot(ship.links, link.from, link.at)?.to).not.toBe(link.to)
+      expect(linkUnderfoot(ship.links, link.to, link.atTo!)?.to).toBe(link.from)
+    }
   })
 
   it('gives nothing for a level nothing joins', () => {

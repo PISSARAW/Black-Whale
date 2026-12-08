@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Group, Object3D } from 'three'
-import { humanAnimation, poseHuman } from './humanAnimation'
+import { humanAnimation, poseHuman, type AnimatedHuman } from './humanAnimation'
 
 function rig() {
   const arms = [new Group(), new Group()]
@@ -51,6 +51,32 @@ describe('humanAnimation', () => {
     animate(1, 'idle')
     expect(human.figure.rotation.z).toBe(0)
     expect(human.arms[1].rotation.z).toBe(0)
+  })
+
+  it('restores the chest transform before applying per-frame motion', () => {
+    const human = rig()
+    human.torso.position.set(.03, 1.12, -.04)
+    human.torso.rotation.set(.03, -.14, .02)
+    const animate = humanAnimation(human)
+    const layer = {
+      motion: ({ torso }: AnimatedHuman) => {
+        torso.rotation.x += .13
+        torso.rotation.z += .05
+        torso.position.z += .08
+      },
+    }
+
+    animate(1, 'idle', layer)
+    const posedPosition = human.torso.position.clone()
+    const posedRotation = human.torso.rotation.clone()
+    animate(2, 'idle', layer)
+    animate(1, 'idle', layer)
+    expect(human.torso.position.equals(posedPosition)).toBe(true)
+    expect(human.torso.rotation.equals(posedRotation)).toBe(true)
+
+    animate(1, 'idle')
+    expect(human.torso.position.z).toBe(-.04)
+    expect(human.torso.rotation.toArray()).toEqual([.03, -.14, .02, 'XYZ'])
   })
 
   it('lets a guard set walking drop their arms to how they hung', () => {

@@ -12,7 +12,10 @@ test('Laplace returns the POV and replays its walk under the hovering Nen beast'
   isMobile,
 }) => {
   test.skip(isMobile, 'This scenario uses keyboard and drag controls.')
-  test.setTimeout(180_000)
+  // CI renders with a software GPU. Both phases need ten seconds of scene
+  // time, which can take much longer than ten wall-clock seconds.
+  test.setTimeout(300_000)
+  await page.setViewportSize({ width: 900, height: 650 })
 
   await installTourCameraCapture(page)
   await page.addInitScript((key) => {
@@ -52,7 +55,7 @@ test('Laplace returns the POV and replays its walk under the hovering Nen beast'
   expect(await page.evaluate((key) => localStorage.getItem(key), simulationKey)).toBe(saved)
 
   await expect
-    .poll(async () => (await current()).laplace?.phase, { timeout: 65_000 })
+    .poll(async () => (await current()).laplace?.phase, { timeout: 120_000 })
     .toBe('replay')
   const firstReplay = await page.evaluate(() =>
     window.tourCameraCapture.frames.find((frame) => frame.laplace?.phase === 'replay')!,
@@ -65,15 +68,18 @@ test('Laplace returns the POV and replays its walk under the hovering Nen beast'
 
   await page.keyboard.down('ArrowUp')
   await expect
-    .poll(async () => {
-      const frame = await current()
-      return Boolean(
-        frame.laplace?.doubleVisible &&
-        frame.laplace.doubleAt &&
-        distance(frame.at, frame.laplace.doubleAt) > 1 &&
-        distance(frame.at, origin.at) > 0.35,
-      )
-    })
+    .poll(
+      async () => {
+        const frame = await current()
+        return Boolean(
+          frame.laplace?.doubleVisible &&
+          frame.laplace.doubleAt &&
+          distance(frame.at, frame.laplace.doubleAt) > 1 &&
+          distance(frame.at, origin.at) > 0.35,
+        )
+      },
+      { timeout: 30_000 },
+    )
     .toBe(true)
   await page.keyboard.up('ArrowUp')
   await page.keyboard.press('t')
@@ -81,7 +87,7 @@ test('Laplace returns the POV and replays its walk under the hovering Nen beast'
   expect((await current()).laplace?.phase).toBe('replay')
   await page.mouse.up()
 
-  await expect.poll(async () => (await current()).laplace?.phase, { timeout: 65_000 }).toBe('idle')
+  await expect.poll(async () => (await current()).laplace?.phase, { timeout: 120_000 }).toBe('idle')
   expect((await current()).laplace?.beastY).toBeNull()
   expect((await current()).laplace?.doubleAt).toBeNull()
 })

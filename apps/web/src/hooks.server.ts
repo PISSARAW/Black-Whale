@@ -1,10 +1,11 @@
 import { error, type Handle, type HandleServerError } from '@sveltejs/kit'
+import { blocksPlayableRoute } from '$lib/server/playable-route-limit'
+import { readSpoilerLimit } from '$lib/server/spoiler'
 import { rateLimit } from '$lib/server/rateLimit'
 import { cachePolicyFor } from '$lib/server/httpCache'
+import { resolveCanonPublication } from '$lib/server/canon-publication'
 import { describeError, errorReference, log } from '$lib/server/log'
 import { LOCALE_TAGS, parsePathname } from '$lib/i18n/config'
-// Registers the Clash rollback socket's upgrade handler for server.js (see that file).
-import '$lib/server/clashRollbackSocket'
 
 // Simulation branches are created and mutated by unauthenticated visitors and
 // persist rows. These actions used to be throttled by the API; they are served
@@ -55,9 +56,25 @@ export const handle: Handle = async ({ event, resolve }) => {
     }
   }
 
-  const response = await resolve(event, {
-    transformPageChunk: ({ html }) => html.replace('%lang%', LOCALE_TAGS[locale].html),
-  })
+  if (await blocksPlayableRoute(path.replace(/\/$/, ''), readSpoilerLimit(event.cookies))) {
+    return new Response(
+      locale === 'fr'
+        ? 'Expérience indisponible avec votre limite de lecture.'
+        : 'Experience unavailable at your reading limit.',
+      {
+        status: 404,
+        headers: { 'cache-control': 'private, no-store', 'content-language': locale },
+      },
+    )
+  }
+
+  const response = await resolveCanonPublication(
+    { locale, path, method: event.request.method },
+    () =>
+      resolve(event, {
+        transformPageChunk: ({ html }) => html.replace('%lang%', LOCALE_TAGS[locale].html),
+      }),
+  )
   for (const discovery of discoverySources(event.request)) {
     log.info('discovery visit', {
       ...discovery,

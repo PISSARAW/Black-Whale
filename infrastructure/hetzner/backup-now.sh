@@ -11,6 +11,7 @@ set -a
 set +a
 
 docker compose --env-file "$env_file" -f "$compose_file" exec -T postgres \
-  pg_dump --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --no-owner --no-acl | gzip -9 > "$destination"
+  pg_dump --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --no-owner --no-acl \
+    --exclude-table-data='public."AdminSession"' | gzip -9 > "$destination"
 chmod 600 "$destination"
 echo "Backup created: $destination"

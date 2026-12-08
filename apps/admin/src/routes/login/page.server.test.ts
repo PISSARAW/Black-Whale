@@ -1,5 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+vi.mock('$lib/server/session-store', async () =>
+  (await import('$lib/server/session-store.fixture')).sessionStoreFixture(),
+)
+
 const PASSWORD = 'correct horse battery staple'
 
 async function loadLogin() {
@@ -65,6 +69,18 @@ describe('login action', () => {
     const { result } = await runAction(actions.default, event)
 
     expect(result).toMatchObject({ status: 400, data: { invalid: true, throttled: false } })
+    expect(set).not.toHaveBeenCalled()
+  })
+
+  it('issues no cookie when the session cannot be stored', async () => {
+    const { actions } = await loadLogin()
+    const { storeAdminSession } = await import('$lib/server/session-store')
+    const failure = new Error('test session store failure')
+    vi.mocked(storeAdminSession).mockRejectedValueOnce(failure)
+    const { event, set } = submission({ password: PASSWORD })
+    const { thrown } = await runAction(actions.default, event)
+
+    expect(thrown).toBe(failure)
     expect(set).not.toHaveBeenCalled()
   })
 

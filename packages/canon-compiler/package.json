@@ -20,6 +20,8 @@
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "clean": "rimraf dist",
+    "publish:canon": "node dist/cli/publish-canon.js",
+    "publish:canon:dev": "tsx src/cli/publish-canon.ts",
     "compile:map": "node dist/cli/compile-map.js",
     "compile:map:dev": "tsx src/cli/compile-map.ts",
     "compile:timeline": "node dist/cli/compile-timeline.js",

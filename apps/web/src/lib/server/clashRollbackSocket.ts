@@ -18,7 +18,6 @@ type Upgrade = (request: IncomingMessage, socket: Duplex, head: Buffer) => boole
 
 const shared = globalThis as typeof globalThis & {
   __clashRollbackRelay?: ClashRollbackRelay
-  __clashRollbackUpgrade?: Upgrade
 }
 const relay = (shared.__clashRollbackRelay ??= new ClashRollbackRelay({
   authorize: (channel, token) => {
@@ -135,7 +134,3 @@ export const handleClashUpgrade: Upgrade = (request, socket, head) => {
   }
   return true
 }
-
-// Read by apps/web/server.js (production) and the Vite plugin (development), which own the
-// HTTP server; SvelteKit itself exposes no upgrade hook.
-shared.__clashRollbackUpgrade = handleClashUpgrade

@@ -139,16 +139,24 @@ jobs:
       - name: Audit production dependencies
         run: pnpm audit --prod --audit-level high
 
-      # The release adds the rollback transport. Keep its deterministic core a
-      # hard gate even while the forward-looking character matrices are being
-      # reconciled with the newer grounded-combat rules.
-      - name: Test rollback netcode
+      # Gate the standard transport and the deterministic core of the
+      # experimental simulation independently of the broader combat matrices.
+      # Run session.long.test.ts separately with ROLLBACK_LONG=1 for release validation.
+      - name: Test Clash PvP transport and rollback simulation
         run: |
           pnpm --filter "@black-whale/web" exec vitest run \
+            src/lib/server/clashPvpHttp.test.ts \
+            src/lib/server/clashPvpStream.test.ts \
             src/lib/fighting/pvp/rollback/frameInput.test.ts \
             src/lib/fighting/pvp/rollback/session.test.ts \
-            src/lib/fighting/pvp/rollback/session.long.test.ts \
             src/lib/fighting/pvp/rollback/timeSync.test.ts
+
+      - name: Test Clash state recovery
+        run: |
+          pnpm --filter "@black-whale/web" exec vitest run \
+            src/lib/server/clashSeasonFile.test.ts \
+            src/lib/server/competition/persistence.test.ts \
+            src/lib/server/competition/restore.test.ts
 
       # Publish coverage even when the combat matrices report test failures.
       # Rollback netcode and the presence of the web report are hard gates.
@@ -218,6 +226,7 @@ jobs:
       DATABASE_URL: postgresql://bw_user:bw_password@localhost:5432/black_whale_test
       ADMIN_PASSWORD: e2e-password-not-a-secret
       SESSION_SECRET: e2e-session-secret-at-least-32-characters-long
+      CANON_REVISION: e2e-${{ github.sha }}
       # Playwright builds the same web app as production, which needs more
       # than Node 20's observed 2 GB default heap on these runners.
       NODE_OPTIONS: --max-old-space-size=4096
@@ -254,10 +263,7 @@ jobs:
       - name: Apply migrations and compile the catalogue
         run: |
           pnpm --filter "@black-whale/database" migrate:deploy
-          pnpm --filter "@black-whale/canon-compiler" compile:timeline:dev
-          pnpm --filter "@black-whale/canon-compiler" compile:map:dev
-          pnpm --filter "@black-whale/canon-compiler" compile:identities:dev
-          pnpm --filter "@black-whale/canon-compiler" compile:chapters:dev
+          pnpm --filter "@black-whale/canon-compiler" publish:canon
 
       - name: Install Playwright browsers
         # WebKit needs native libraries that are not present on every runner.
@@ -359,6 +365,23 @@ jobs:
             echo "$image: no sources"
             docker image inspect "$image" --format '{{.RepoTags}} {{.Size}} bytes'
           done
+
+      - name: The web Clash volume survives container replacement
+        run: |
+          set -eu
+          volume="$(docker volume create)"
+          trap 'docker volume rm "$volume"' EXIT
+          mount="type=volume,source=$volume,target=/var/lib/black-whale"
+          docker run --rm --network none --mount "$mount" --entrypoint sh black-whale/web:ci -ec '
+            test "$(id -un)" = node
+            umask 077
+            mkdir /var/lib/black-whale/state/clash
+            printf "%s\n" fixture > /var/lib/black-whale/state/clash/seasons.json
+          '
+          docker run --rm --network none --mount "$mount" --entrypoint sh black-whale/web:ci -ec '
+            test "$(cat /var/lib/black-whale/state/clash/seasons.json)" = fixture
+            test -w /var/lib/black-whale/state/clash/seasons.json
+          '
 
       - name: The web image can answer for itself
         run: |

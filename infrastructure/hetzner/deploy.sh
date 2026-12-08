@@ -49,6 +49,47 @@ compose() {
   IMAGE_TAG="$IMAGE_TAG" docker compose --env-file "$env_file" -f "$compose_file" "$@"
 }
 
+check_clash_cutover() (
+  previous_web="$(compose ps -aq web)"
+  [ -n "$previous_web" ] || exit 0
+  mounted="$(docker inspect --format '{{range .Mounts}}{{println .Destination}}{{end}}' "$previous_web")"
+  if printf '%s\n' "$mounted" | grep -Fxq /var/lib/black-whale; then exit 0; fi
+
+  old_data="$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$previous_web" |
+    sed -n 's/^CLASH_DATA_DIR=//p')"
+  working_dir="$(docker inspect --format '{{.Config.WorkingDir}}' "$previous_web")"
+  case "$old_data" in
+    /*) ;;
+    *) old_data="${working_dir:-/app}/${old_data:-.clash-data}" ;;
+  esac
+  umask 077
+  scratch="$(mktemp -d)"
+  trap 'rm -rf "$scratch"' EXIT
+  if ! docker cp "$previous_web:${old_data%/}/." "$scratch" 2>"$scratch/copy-error"; then
+    if grep -Fq 'Could not find the file' "$scratch/copy-error"; then exit 0; fi
+    echo 'Unable to inspect the previous Clash state. The web service was left in place.' >&2
+    exit 1
+  fi
+
+  set --
+  for file in seasons.json competition.json; do
+    if [ -f "$scratch/$file" ]; then set -- "$@" "$file"; fi
+  done
+  [ "$#" -gt 0 ] || exit 0
+  previous_hashes="$(cd "$scratch" && sha256sum "$@")"
+  previous_status="$(docker inspect --format '{{.State.Status}}' "$previous_web")"
+  if [ "$previous_status" = exited ] &&
+    restored_hashes="$(compose run --rm --no-deps -T --entrypoint sh web -ec \
+      'cd "$CLASH_DATA_DIR" && sha256sum "$@"' sh "$@")" &&
+    [ "$previous_hashes" = "$restored_hashes" ]; then
+    exit 0
+  fi
+
+  echo 'Legacy Clash data has not been verified on the new volume. The web service was left in place.' >&2
+  echo 'Follow the first-upgrade procedure in infrastructure/hetzner/README.md before a web replacement.' >&2
+  exit 1
+)
+
 prune_old_release_images() {
   # Failed builds are not in the history, so also retain the tag currently
   # being deployed. A running image cannot be removed by `docker image rm`;
@@ -88,20 +129,21 @@ compose config --quiet
 prune_old_release_images
 reclaim_build_space
 compose build --pull
+check_clash_cutover
 # A full four-image build can fill the host before the migration container gets
 # its first writable layer. The final tagged images are kept; only build cache
 # and dangling intermediates are reclaimed here.
 reclaim_build_space
 
-# The schema and the backfills run here, on their own, before anything that is
-# currently serving is touched. Inside `up` they are a gate: compose stops web
-# and admin to recreate them, then waits for the migration to complete, and a
-# backfill that fails leaves that gate shut for as long as the fix takes — the
-# site answers 502 in the meantime. Failing here costs nothing: the previous
-# containers are still up and still serving the previous release.
+# Retire a pre-publication web before its first guarded backfill. Guarded web
+# images can stay up while building, and return 503 for canon while SQL changes.
+web_container="$(compose ps -q web)"
+if [ -n "$web_container" ] && [ "$(docker inspect --format '{{ index .Config.Labels "org.black-whale.canon-publication" }}' "$web_container")" != 1 ]; then
+  compose stop web
+fi
+
 if ! compose run --rm migrate; then
-  echo "Migration or backfill failed. The running stack was left untouched." >&2
-  echo "Read the output above, fix it, and run this script again." >&2
+  echo "Canon publication failed. Check the compiler output and retry, or republish the last release with rollback.sh." >&2
   exit 1
 fi
 

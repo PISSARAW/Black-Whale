@@ -30,7 +30,7 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/packages ./packages
 COPY --from=builder /app/apps/web/build ./apps/web/build
-# Wraps the build to answer the Clash rollback WebSocket upgrades (see the file).
+# Stable container entry for the SvelteKit adapter-node build.
 COPY --from=builder /app/apps/web/server.js ./apps/web/server.js
 COPY --from=builder /app/apps/web/package.json ./apps/web/package.json
 # pnpm does not hoist: a dependency declared by apps/web resolves through
@@ -48,6 +48,13 @@ COPY --from=builder /app/data ./data
 # through the same pinned Node release that serves the site.
 COPY --from=builder /app/scripts/submit-indexnow.mjs ./scripts/submit-indexnow.mjs
 
+# Docker copies this owned subdirectory into a new volume at /var/lib/black-whale.
+RUN mkdir -p /var/lib/black-whale/state \
+    && chown node:node /var/lib/black-whale/state \
+    && chmod 0700 /var/lib/black-whale/state
+COPY --chmod=755 infrastructure/docker/restore-clash.sh /usr/local/bin/restore-clash
+
+LABEL org.black-whale.canon-publication=1
 ENV NODE_ENV=production
 ENV PORT=3000
 EXPOSE 3000

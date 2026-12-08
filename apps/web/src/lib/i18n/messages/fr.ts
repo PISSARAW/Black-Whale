@@ -3364,8 +3364,6 @@ export const fr: Messages = {
       'Le Black Whale 1, navire d’expédition à cinq niveaux en forme de baleine, porte le paquebot royal à son sommet et fend la houle.',
     specsHull: 'Semi-submersible · 41 ponts',
     specsPassengers: '200 000 passagers',
-    play: 'Lire la vidéo',
-    pause: 'Mettre la vidéo en pause',
   },
 
   nen: {

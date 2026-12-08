@@ -199,11 +199,7 @@ export function projectLaplaceNen(
         name: post.member.name,
         pressure: pressure === 'on' ? 'on' : 'ren',
       })
-  if (timeline.phase === 'vision') {
-    timeline.recordNen(applied.action, $state.snapshot(applied.nen))
-    timeline.gesture()
-    timeline.record(() => playNenTechniqueSound(applied.action))
-  }
+  recordLaplaceNen(timeline, applied)
   const simulation = options.readSimulation()
   if (!simulation) return
   const result = useSystemicNen(
@@ -215,6 +211,13 @@ export function projectLaplaceNen(
   options.writeSimulation(result.state)
   for (const event of result.scheduled)
     options.note({ code: event, spaceId: options.spaceId ?? result.state.player.spaceId })
+}
+
+function recordLaplaceNen(timeline: LaplaceTimeline, applied: AppliedTourNenTransition): void {
+  if (timeline.phase !== 'vision') return
+  timeline.recordNen(applied.action, $state.snapshot(applied.nen))
+  timeline.gesture()
+  timeline.record(() => playNenTechniqueSound(applied.action))
 }
 
 export function playLaplaceReport(timeline: LaplaceTimeline, play: () => void): void {

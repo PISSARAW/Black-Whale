@@ -477,15 +477,9 @@
     if (typeof localStorage !== 'undefined' && simulation && !inVision)
       saveTourSimulation(localStorage, simulation)
   })
-  function cycleDouble() {
-    hatsuSession.turn('guardian')
-  }
-  function cycleEye() {
-    hatsuSession.turn('scout')
-  }
-  function cycleOwl() {
-    hatsuSession.turn('surveillance')
-  }
+  const cycleDouble = () => hatsuSession.turn('guardian')
+  const cycleEye = () => hatsuSession.turn('scout')
+  const cycleOwl = () => hatsuSession.turn('surveillance')
   const turn = hatsuSession.turn
   const release = hatsuSession.release
   onDestroy(() => {

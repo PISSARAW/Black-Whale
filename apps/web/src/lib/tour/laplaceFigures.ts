@@ -69,17 +69,22 @@ export class LaplaceFigures {
         : origin.position
   }
 
-  update({ tierId, camera, reducedMotion, timeline, recoil = 0 }: FigureFrame): void {
+  update(frame: FigureFrame): void {
+    const { tierId, reducedMotion, timeline } = frame
+    this.updateDouble(frame)
+    if (timeline.phase === 'replay' && this.anchor?.tierId === tierId)
+      this.drawBeast(reducedMotion ? 0 : timeline.elapsed)
+    else if (this.beast) this.beast.visible = false
+  }
+
+  private updateDouble({ tierId, camera, timeline, recoil = 0 }: FigureFrame): void {
     const pose = timeline.pose
-    const active = timeline.phase === 'replay'
-    this.doubleAt = pose?.tierId === tierId ? pose.position : null
+    this.doubleAt = null
     if (pose?.tierId === tierId) {
+      this.doubleAt = pose.position
       this.drawDouble(pose, timeline, recoil)
       if (camera) this.double!.root.visible = !overlapsCamera(pose, camera.position)
     } else if (this.double) this.double.root.visible = false
-    if (active && this.anchor?.tierId === tierId)
-      this.drawBeast(reducedMotion ? 0 : timeline.elapsed)
-    else if (this.beast) this.beast.visible = false
   }
 
   private drawDouble(pose: LaplacePose, timeline: LaplaceTimeline, recoil: number): void {

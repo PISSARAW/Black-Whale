@@ -12,7 +12,8 @@
   import { mapState, type ZoomLevel } from '$lib/state/mapState.svelte'
   import {
     activeHatsu,
-    activateHatsu, canActivateHatsu,
+    activateHatsu,
+    canActivateHatsu,
     consumeEmperorTimeHour,
     emperorTimeLifeHours,
     parallelFutureVisible,

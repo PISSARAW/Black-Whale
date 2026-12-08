@@ -214,12 +214,33 @@ export class LaplaceAmbush {
   }
 
   private stepAttack(attack: Attack, timeline: LaplaceTimeline, at: Vec2): void {
-    const { move, figure } = attack
+    const { move } = attack
     const t = timeline.elapsed
-    const active =
-      this.provoked && this.phase !== 'idle' && t >= move.tell && t < move.contact + 0.42
+    const active = this.attackIsActive(move, t)
     if (active && this.phase === 'vision') attack.target ??= [at[0], at[1]]
-    const target = attack.target ?? at
+    this.animateActor(attack, { t, active, target: attack.target ?? at })
+    if (!active || !attack.target) return
+    if (t >= move.contact && !attack.result) this.resolve(attack, timeline, at)
+    this.presentAttack(attack, t)
+  }
+
+  private presentAttack(attack: Attack, t: number): void {
+    const { move } = attack
+    const stage = t < move.fire ? 'aim' : t < move.contact ? 'flight' : 'contact'
+    if (stage !== 'aim' && !attack.announced) this.sound(attack)
+    const progress = (t - move.fire) / (move.contact - move.fire)
+    this.trace.push({ attack: move.id, stage, progress, ...attack.result })
+    this.drawAttack(attack, t)
+  }
+
+  private attackIsActive(move: Move, t: number): boolean {
+    return this.provoked && this.phase !== 'idle' && t >= move.tell && t < move.contact + 0.42
+  }
+
+  private animateActor(
+    { figure, move }: Attack,
+    { t, active, target }: { t: number; active: boolean; target: Vec2 },
+  ): void {
     figure.root.rotation.y = Math.atan2(target[0] - move.at[0], target[1] - move.at[1])
     figure.animate(t, active ? 'attack' : 'idle', {
       motion: (rig) => {
@@ -228,13 +249,6 @@ export class LaplaceAmbush {
         if (move.id === 'franklin') rig.arms[0].rotation.x = -1.4
       },
     })
-    if (!active || !attack.target) return
-    if (t >= move.contact && !attack.result) this.resolve(attack, timeline, at)
-    const stage = t < move.fire ? 'aim' : t < move.contact ? 'flight' : 'contact'
-    if (stage !== 'aim' && !attack.announced) this.sound(attack)
-    const progress = (t - move.fire) / (move.contact - move.fire)
-    this.trace.push({ attack: move.id, stage, progress, ...attack.result })
-    this.drawAttack(attack, t)
   }
 
   private resolve(attack: Attack, timeline: LaplaceTimeline, at: Vec2): void {

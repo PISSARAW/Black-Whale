@@ -209,13 +209,22 @@ function stepDustClouds(
   let hasDust = false
   for (const deck of decks) {
     for (const room of deck?.rooms ?? []) {
-      if (!room.dust || !room.motes || (!replay && !room.motes.visible)) continue
-      hasDust = true
-      if (replay?.stepDust(room, frame)) continue
-      driftDust(room.dust, frame.delta, frame.clock)
-      for (const impulse of frame.impulses) disturbDust(room.dust, impulse)
-      room.motes.geometry.attributes.position.needsUpdate = true
+      if (stepRoomDust(room, frame, replay)) hasDust = true
     }
   }
   return hasDust
+}
+
+function stepRoomDust(
+  room: TierRoomView,
+  frame: DustFrame,
+  replay: LaplaceRoomReplay | null,
+): boolean {
+  const { dust, motes } = room
+  if (!dust || !motes || (!replay && !motes.visible)) return false
+  if (replay?.stepDust(room, frame)) return true
+  driftDust(dust, frame.delta, frame.clock)
+  for (const impulse of frame.impulses) disturbDust(dust, impulse)
+  motes.geometry.attributes.position.needsUpdate = true
+  return true
 }

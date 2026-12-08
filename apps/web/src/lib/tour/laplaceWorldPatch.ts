@@ -102,16 +102,19 @@ export function applyLaplacePatch<T extends object>(
   const fields: Record<string, LaplacePatch> = Object.create(null)
   for (const [key, change] of Object.entries(patch.fields)) {
     const value = (current as Record<string, unknown>)[key]
-    if (entityMaps.has(key) && record(value) && change.kind === 'fields') {
-      const entities = Object.entries(change.fields).filter(([id, delta]) =>
-        compatible(value[id], delta),
-      )
-      if (entities.length) fields[key] = { kind: 'fields', fields: Object.fromEntries(entities) }
-    } else if (compatible(value, change)) {
-      fields[key] = change
-    }
+    const eligible = eligiblePatch(value, change, entityMaps.has(key))
+    if (eligible) fields[key] = eligible
   }
   return Object.keys(fields).length ? (apply(current, { kind: 'fields', fields }) as T) : current
+}
+
+function eligiblePatch(value: unknown, change: LaplacePatch, byEntity: boolean) {
+  if (!byEntity || !record(value) || change.kind !== 'fields')
+    return compatible(value, change) ? change : undefined
+  const entities = Object.entries(change.fields).filter(([id, delta]) =>
+    compatible(value[id], delta),
+  )
+  if (entities.length) return { kind: 'fields' as const, fields: Object.fromEntries(entities) }
 }
 
 interface SolidChange {

@@ -4430,7 +4430,8 @@
           const movement: Vec2 = [velocity[0] * delta, velocity[1] * delta]
           const stepSpace = spaceAt(plan, pointer)
           if (
-            deckTransitions && !casinoSpiral.origin &&
+            deckTransitions &&
+            !casinoSpiral.origin &&
             !gangwayWalk &&
             !seated &&
             linkIsOpen(world, stepSpace?.id ?? null)
@@ -4444,7 +4445,8 @@
               at: pointer,
               movement,
               open:
-                deckTransitions && retractableGangwayOpen &&
+                deckTransitions &&
+                retractableGangwayOpen &&
                 Boolean(gangwayView?.passable) &&
                 linkIsOpen(world, spaceAt(plan, pointer)?.id ?? null),
             })
@@ -4499,7 +4501,10 @@
                 at: pointer,
                 height: surfaces.floor(walked, pointer),
                 enabled:
-                  deckTransitions && !gangwayWalk && !seated && linkIsOpen(world, spaceAt(plan, pointer)?.id ?? null),
+                  deckTransitions &&
+                  !gangwayWalk &&
+                  !seated &&
+                  linkIsOpen(world, spaceAt(plan, pointer)?.id ?? null),
               })
           if (stair) {
             crossStair(stair.spaceId, { ...stair.arrival, facing: yaw, looking: pitch })
@@ -4760,12 +4765,13 @@
         // offers the way out of it, because a seven-room apartment does not mark
         // which room the front door is in and a visitor who jumped straight to
         // the bedroom never passed the vestibule.
-        const link = deckTransitions && linkIsOpen(world, standing?.id ?? null)
-          ? (linkUnderfoot(ship.links, standing?.id ?? null, pointer) ??
-            (standing && offersRouteInteriorExit(guidedRoute, standing.id)
-              ? wayOutOfInterior(ship.links, plan.tier)
-              : null))
-          : null
+        const link =
+          deckTransitions && linkIsOpen(world, standing?.id ?? null)
+            ? (linkUnderfoot(ship.links, standing?.id ?? null, pointer) ??
+              (standing && offersRouteInteriorExit(guidedRoute, standing.id)
+                ? wayOutOfInterior(ship.links, plan.tier)
+                : null))
+            : null
         if (link?.to !== untrack(() => availableLink)?.to) availableLink = link
         const stepped = worth.stepped(pointer)
         const turned = worth.turned(yaw)

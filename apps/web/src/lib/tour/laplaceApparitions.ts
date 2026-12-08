@@ -29,9 +29,8 @@ export class LaplaceApparitions {
   constructor(private readonly timeline: LaplaceTimeline) {}
 
   sync(apparitions: Record<string, SeenApparition | undefined>): void {
-    const { phase, generation, elapsed } = this.timeline
-    if (phase === 'idle' || generation !== this.generation) this.tapes.clear()
-    this.generation = generation
+    this.resetTapes()
+    const { phase, elapsed } = this.timeline
     if (phase === 'idle') return
     for (const [id, seen] of Object.entries(apparitions)) {
       if (!seen || seen.root.userData.carried) continue
@@ -48,5 +47,10 @@ export class LaplaceApparitions {
         seen.root.updateMatrixWorld(true)
       }
     }
+  }
+  private resetTapes(): void {
+    const { phase, generation } = this.timeline
+    if (phase === 'idle' || generation !== this.generation) this.tapes.clear()
+    this.generation = generation
   }
 }

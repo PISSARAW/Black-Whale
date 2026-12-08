@@ -3562,8 +3562,6 @@ export const en = {
       'The Black Whale 1, a five-tier whale-shaped expedition vessel, carries the royal liner at its summit and cuts through the ocean swell.',
     specsHull: 'Semi-submersible · 41 decks',
     specsPassengers: '200,000 passengers',
-    play: 'Play video',
-    pause: 'Pause video',
   },
 
   nen: {

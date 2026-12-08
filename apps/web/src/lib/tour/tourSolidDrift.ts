@@ -32,17 +32,38 @@ export function driftTourSolids(
     : null
   for (const [id, solid] of Object.entries(solids)) {
     if (!solid) continue
-    const hold = world.solids[id]
-    const carried = moving?.get(id)
-    const drift = carried
-      ? [carried[0] - solid.at[0], carried[1] - solid.at[1]]
-      : hold?.alive
-        ? wanderOffset(id, seconds)
-        : [0, 0]
-    const hop = hold?.dancing ? danceOffset(id, seconds) : [0, 0, 0]
-    const adrift = hold?.adrift ? driftOffset(id, seconds) : [0, 0, 0, 0]
-    setSolidOffset(solid, { drift, hop, adrift })
+    const offset = solidOffset(solid.at, {
+      id,
+      seconds,
+      hold: world.solids[id],
+      carried: moving?.get(id),
+    })
+    setSolidOffset(solid, offset)
   }
+}
+
+function solidOffset(
+  original: Vec2,
+  {
+    id,
+    seconds,
+    hold,
+    carried,
+  }: {
+    id: string
+    seconds: number
+    hold: TourWorld['solids'][string] | undefined
+    carried?: Vec2
+  },
+) {
+  const drift = carried
+    ? [carried[0] - original[0], carried[1] - original[1]]
+    : hold?.alive
+      ? wanderOffset(id, seconds)
+      : [0, 0]
+  const hop = hold?.dancing ? danceOffset(id, seconds) : [0, 0, 0]
+  const adrift = hold?.adrift ? driftOffset(id, seconds) : [0, 0, 0, 0]
+  return { drift, hop, adrift }
 }
 
 function setSolidOffset(

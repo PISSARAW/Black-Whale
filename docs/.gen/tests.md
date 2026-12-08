@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1341
+Fichiers : 1347
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -2559,13 +2559,21 @@ Fichiers : 1341
 
 - faction-scoped infiltration knowledge > shares a steward report with ship security but not unrelated Hunters
 
+## `apps/web/src/lib/infiltration/hatsuConsequences.test.ts`
+
+- playable Hatsu consequences > keeps Body and Soul exposure after the pressure gauges are recomputed
+
 ## `apps/web/src/lib/infiltration/hatsuSpatial.test.ts`
 
 - spatial Hatsu consequences > makes Little Eye observable and signal-bound
 
+## `apps/web/src/lib/infiltration/missions/interactions.test.ts`
+
+- mission interactions > gains trust with the default Hatsu and extracts only once both people reach the exit
+
 ## `apps/web/src/lib/infiltration/missions/missions.test.ts`
 
-- infiltration V2 missions > defines three valid missions with three variants each
+- infiltration V2 missions > defines six valid missions with three variants each
 
 ## `apps/web/src/lib/infiltration/missions/reference.test.ts`
 
@@ -2590,8 +2598,7 @@ Fichiers : 1341
 
 ## `apps/web/src/lib/infiltration/persistence.test.ts`
 
-- versioned infiltration saves > round-trips a V2 mission
-- versioned infiltration saves > rejects corrupt saves and migrates V2
+- versioned infiltration saves > round-trips the mission and camera heading
 
 ## `apps/web/src/lib/infiltration/replay.test.ts`
 
@@ -2608,6 +2615,10 @@ Fichiers : 1341
 ## `apps/web/src/lib/infiltration/social/dialogue.test.ts`
 
 - bounded contextual NPC dialogue > offers only claims backed by the current cover
+
+## `apps/web/src/lib/infiltration/social/discipline.test.ts`
+
+- discretion and security response > refuses unavailable dialogue and records a scoped clearance for an accepted answer
 
 ## `apps/web/src/lib/infiltration/sound.test.ts`
 
@@ -3659,6 +3670,14 @@ Fichiers : 1341
 ## `apps/web/src/lib/tour/lampAir.test.ts`
 
 - air made visible around existing lamps > builds nothing for the low palier
+
+## `apps/web/src/lib/tour/laplaceAmbush.test.ts`
+
+- Laplace Devil ambush > lets the visitor sidestep three attacks whose original target is still occupied by the double
+
+## `apps/web/src/lib/tour/laplaceReplay.test.ts`
+
+- Laplace Devil replay > restores the origin before applying events and replays exactly the captured duration
 
 ## `apps/web/src/lib/tour/light.test.ts`
 

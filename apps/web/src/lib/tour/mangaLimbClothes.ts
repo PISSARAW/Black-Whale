@@ -122,7 +122,7 @@ function fitShoulders(build: HumanLimbsBuild, limbs: HumanLimbs) {
     [radius * 0.98, seam],
     [radius, -0.049],
     [radius * 1.04, -0.005],
-    [radius * 0.84, 0.030],
+    [radius * 0.84, 0.03],
     [radius * 0.55, 0.051],
     [0, 0.062],
   ]
@@ -133,7 +133,10 @@ function fitShoulders(build: HumanLimbsBuild, limbs: HumanLimbs) {
   ]
   const sleeveFabric = bare ? glow(profile.jacket, 1) : trunkSurface.material
   const lathe = (rings: number[][]) =>
-    new THREE.LatheGeometry(rings.map(([r, y]) => new THREE.Vector2(r, y)), 24)
+    new THREE.LatheGeometry(
+      rings.map(([r, y]) => new THREE.Vector2(r, y)),
+      24,
+    )
   // The upper arm has a single continuous profile. Its pivot sits inside the
   // chest, so the rounded head stays inside the torso as the elbow points away.
   const sleeve = geometry(THREE, `manga:${profile.likeness}:fitted-sleeve`, () =>
@@ -146,7 +149,13 @@ function fitShoulders(build: HumanLimbsBuild, limbs: HumanLimbs) {
     arm.position.x -= Math.sign(arm.position.x) * (bare ? 0.035 : 0.032)
     upper.visible = false
     cap.visible = false
-    const fitted = outlined({ THREE, geometry: sleeve, material: sleeveFabric, ink: materials.ink, scale: 1 })
+    const fitted = outlined({
+      THREE,
+      geometry: sleeve,
+      material: sleeveFabric,
+      ink: materials.ink,
+      scale: 1,
+    })
     fitted.name = 'attached-upper-sleeve'
     fitted.children[0].visible = false
     arm.add(fitted)
@@ -176,9 +185,8 @@ const REFERENCE_LIMBS: Record<string, (build: HumanLimbsBuild, limbs: HumanLimbs
   cleapatro: addCleapatroSleeveStripes,
 }
 
-export function shapeMangaLimbs(build: HumanLimbsBuild, limbs: HumanLimbs): void {
+function tailorLimbProportions(build: HumanLimbsBuild, limbs: HumanLimbs) {
   const { profile, THREE } = build
-  if (!profile.likeness || profile.likeness === 'kurapika') return
   const slim = profile.build === 'slim'
   for (let i = 0; i < 2; i++) {
     const scale = slim ? 0.84 : 0.96
@@ -189,6 +197,12 @@ export function shapeMangaLimbs(build: HumanLimbsBuild, limbs: HumanLimbs): void
     const cuff = limbs.elbows[i].getObjectByName('sleeve-cuff')!
     cuff.visible = profile.clothing === 'suit' || profile.clothing === 'uniform'
   }
+}
+
+export function shapeMangaLimbs(build: HumanLimbsBuild, limbs: HumanLimbs): void {
+  const { profile } = build
+  if (!profile.likeness || profile.likeness === 'kurapika') return
+  tailorLimbProportions(build, limbs)
   finishShoes(build, limbs)
   kimonoSleeves(build, limbs)
   if (profile.likeness === 'machi-komacine') machi(build, limbs)
@@ -212,7 +226,8 @@ export function shapeMangaLimbs(build: HumanLimbsBuild, limbs: HumanLimbs): void
   addFeitanBoots(build, limbs)
   if (profile.likeness === 'dogman') shapeDogmanLimbs(build, limbs)
   REFERENCE_LIMBS[profile.likeness]?.(build, limbs)
-  if (profile.likeness === 'borksen' || profile.likeness === 'morena-prudo') fitShoulders(build, limbs)
+  if (profile.likeness === 'borksen' || profile.likeness === 'morena-prudo')
+    fitShoulders(build, limbs)
 }
 
 function colourShoes(build: HumanLimbsBuild, limbs: HumanLimbs) {

@@ -65,21 +65,17 @@ export async function walkInfiltration(
       }
 
       function finger(type: 'touchstart' | 'touchmove' | 'touchend', dx = 0, dy = 0) {
-        const point = new Touch({
+        // WebKit does not implement the Touch constructor. The joystick reads
+        // changedTouches from the event, so provide the same data in both engines.
+        const point = {
           identifier: 17,
           target: stick!,
           clientX: rect!.x + rect!.width / 2 + dx,
           clientY: rect!.y + rect!.height / 2 + dy,
-        })
-        const touches = type === 'touchend' ? [] : [point]
-        stick!.dispatchEvent(
-          new TouchEvent(type, {
-            bubbles: true,
-            touches,
-            targetTouches: touches,
-            changedTouches: [point],
-          }),
-        )
+        }
+        const event = new Event(type, { bubbles: true })
+        Object.defineProperty(event, 'changedTouches', { value: [point] })
+        stick!.dispatchEvent(event)
         moving = type !== 'touchend'
       }
 

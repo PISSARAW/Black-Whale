@@ -93,7 +93,7 @@ export function addMorenaSkirt(
 }
 
 export function addMorenaSleevesAndBoots(build: HumanLimbsBuild, limbs: HumanLimbs) {
-  const { THREE, geometry, materials, glow, profile } = build
+  const { THREE, geometry, glow, profile } = build
   for (let i = 0; i < 2; i++) {
     const cuff = new THREE.Mesh(
       geometry(

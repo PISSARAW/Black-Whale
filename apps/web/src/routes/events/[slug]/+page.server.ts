@@ -131,16 +131,7 @@ export const load: PageServerLoad = localizedLoad(
             occurredAtSource: databaseEvent.occurredAtSource,
           }
         : null,
-      mapHref: databaseEvent?.occursOnBlackWhale
-        ? mapHref(
-            databaseEvent.id,
-            location && {
-              ...location,
-              parentLocationId: location.parentLocationId ?? undefined,
-              mapElementId: location.mapElementId ?? undefined,
-            },
-          )
-        : null,
+      mapHref: eventMapHref(databaseEvent, location),
       location: location && { id: location.slug, name: location.name },
       participants: participantCharacters.map((character) => ({
         id: character.slug,
@@ -150,6 +141,21 @@ export const load: PageServerLoad = localizedLoad(
     }
   },
 )
+
+function eventMapHref(
+  event: Awaited<ReturnType<typeof loadDatabaseContext>>['databaseEvent'],
+  location: Awaited<ReturnType<typeof loadDatabaseContext>>['location'],
+) {
+  if (!event?.occursOnBlackWhale) return null
+  return mapHref(
+    event.id,
+    location && {
+      ...location,
+      parentLocationId: location.parentLocationId ?? undefined,
+      mapElementId: location.mapElementId ?? undefined,
+    },
+  )
+}
 
 function mapHref(eventId: string, location: Parameters<typeof resolveTierSlug>[0]) {
   const params = new URLSearchParams({ eventId })

@@ -129,11 +129,7 @@ export class TourHatsuSession {
       )
         parallelFutureVisible.set(false)
       if (!context.hasAura || !this.canUse(context.activeKind)) {
-        if (context.activeKind === 'future' && !this.options.isVision?.())
-          parallelFutureVisible.set(false)
-        const world = untrack(() => this.options.read().world)
-        this.options.updateWorld({ ...EMPTY_WORLD, body: bodyAfterAuraEnds(world.body) })
-        this.options.updateReport(null)
+        this.clearInactiveWorld(context.activeKind)
         return
       }
       this.penalty = null
@@ -149,6 +145,13 @@ export class TourHatsuSession {
       this.options.resetHands()
       this.options.updateWorld(activated)
     })
+  }
+
+  private clearInactiveWorld(kind: HatsuInteractionKind | null) {
+    if (kind === 'future' && !this.options.isVision?.()) parallelFutureVisible.set(false)
+    const world = untrack(() => this.options.read().world)
+    this.options.updateWorld({ ...EMPTY_WORLD, body: bodyAfterAuraEnds(world.body) })
+    this.options.updateReport(null)
   }
 
   watchFuture() {

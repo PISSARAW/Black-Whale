@@ -337,6 +337,16 @@ export function heillyOfficeLayout(mode: RoomDetailMode): HeillyOfficeLayout {
     : { deskItems: true, audienceSeat: 'sofa' }
 }
 
+function placeAudienceSeat(context: OfficeContext, seat: HeillyOfficeLayout['audienceSeat']) {
+  const { into, floor, structures } = context
+  if (seat === 'sofa') {
+    const couch = find(structures, '-office-couch')
+    if (couch) centralSofa(into, couch, floor)
+  } else if (!context.hideGuestChair) {
+    guestChair(into, floor)
+  }
+}
+
 /** The supplied office panel, or the cleared negotiation setup from ch. 407. */
 export function dressHeillyOffice(context: OfficeContext, mode: RoomDetailMode = 'default'): void {
   const { into, floor, structures } = context
@@ -345,7 +355,6 @@ export function dressHeillyOffice(context: OfficeContext, mode: RoomDetailMode =
 
   const desk = find(structures, '-card-table')
   const dealerChair = find(structures, '-dealer-chair')
-  const couch = find(structures, '-office-couch')
   const bench = find(structures, '-wall-bench')
   const television = find(structures, '-console')
   const famicom = find(structures, '-famicom')
@@ -353,11 +362,7 @@ export function dressHeillyOffice(context: OfficeContext, mode: RoomDetailMode =
 
   if (desk) morenaDesk({ into, structure: desk, floor, deskItems: layout.deskItems })
   if (dealerChair) morenaChair(into, dealerChair, floor)
-  if (layout.audienceSeat === 'sofa') {
-    if (couch) centralSofa(into, couch, floor)
-  } else if (!context.hideGuestChair) {
-    guestChair(into, floor)
-  }
+  placeAudienceSeat(context, layout.audienceSeat)
   if (bench) wallBench(into, bench, floor)
   if (television) televisionConsole(into, television, floor)
   if (famicom) retroConsole({ into, structure: famicom, floor, superFamicom: false })

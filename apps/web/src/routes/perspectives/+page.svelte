@@ -3,6 +3,7 @@
   import { goto } from '$app/navigation'
   import type { PageData } from './$types'
   import { displayName } from '$lib/utils/displayNames'
+  import AssertionSources from '$lib/components/perspective/AssertionSources.svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { breadcrumbSchema } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
@@ -46,6 +47,21 @@
 
   function getCharacterName(id: string) {
     return displayName(data.characters.find((c) => c.id === id)?.canonicalName, $locale) || id
+  }
+
+  type Assertion = NonNullable<PageData['leftPerspective']>['knownFacts'][number]
+  type RowLabels = typeof $t.compare.rowTypes
+
+  function assertionLabel(assertion: Assertion, labels: RowLabels) {
+    if (assertion.kind === 'editorial') {
+      return assertion.epistemicState === 'BELIEVED' ? labels.belief : labels.fact
+    }
+    const assessments = {
+      corroborated: labels.corroboratedBelief,
+      contradicted: labels.contestedBelief,
+      unverified: labels.unverifiedBelief,
+    }
+    return assessments[assertion.assessment]
   }
 </script>
 
@@ -211,6 +227,8 @@
                 >{$t.perspectives.factSubject(fact.predicate, fact.subjectId)}</span
               >
               <span class="text-white font-medium">{JSON.stringify(fact.value)}</span>
+              <span class="text-xs text-slate-400">{assertionLabel(fact, $t.compare.rowTypes)}</span>
+              <AssertionSources evidence={fact.evidence} />
             </li>
           {/each}
           {#if data.leftPerspective?.knownFacts?.length === 0}
@@ -255,6 +273,8 @@
                 >{$t.perspectives.factSubject(fact.predicate, fact.subjectId)}</span
               >
               <span class="text-white font-medium">{JSON.stringify(fact.value)}</span>
+              <span class="text-xs text-slate-400">{assertionLabel(fact, $t.compare.rowTypes)}</span>
+              <AssertionSources evidence={fact.evidence} />
             </li>
           {/each}
           {#if data.rightPerspective?.knownFacts?.length === 0}
@@ -278,7 +298,7 @@
           >
             <div class="flex flex-col">
               <span class="text-xs font-mono text-gray-400 mb-1"
-                >{diff.subjectId} — {diff.dimension}</span
+                >{diff.subjectId} · {diff.predicate ?? diff.dimension}</span
               >
               <span class="text-sm text-white font-medium">
                 {#if diff.differenceType === 'LEFT_ONLY'}
@@ -293,6 +313,8 @@
                   )}
                 {:else if diff.differenceType === 'CONTRADICTION'}
                   {$t.perspectives.contradiction}
+                {:else if diff.differenceType === 'CONFIDENCE_GAP'}
+                  {$t.compare.confidenceGap}
                 {/if}
               </span>
             </div>
@@ -375,14 +397,13 @@
                 <span
                   class="inline-block px-2 py-1 bg-gray-800 text-gray-400 rounded text-[10px] uppercase font-bold mb-2"
                 >
-                  {fact.truthStatus === 'CONTESTED'
-                    ? $t.perspectives.contestedBelief
-                    : $t.perspectives.verifiedFact}
+                  {assertionLabel(fact, $t.compare.rowTypes)}
                 </span>
                 <p class="text-white text-sm font-medium">{fact.predicate}</p>
                 <p class="text-gray-500 text-xs mt-1">
                   {$t.perspectives.subjectPrefix} <span class="font-mono">{fact.subjectId}</span>
                 </p>
+                <AssertionSources evidence={fact.evidence} />
               </div>
               <div
                 class="font-mono text-bw-gold bg-bw-dark p-2 rounded text-xs text-right whitespace-pre-wrap max-w-xs overflow-x-auto"

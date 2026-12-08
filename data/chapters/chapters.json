@@ -3,55 +3,14 @@
     "id": "ch-340",
     "number": 340,
     "publicationOrder": 340,
-    "title": "The Black Whale",
-    "date": "2016-04-18",
+    "title": "Special Mission",
     "timeline": [
       {
-        "event": "Departure of the Black Whale from the port of Kakin",
-        "storyDate": "Day 1 · Sunday · 12:00",
-        "charactersInvolved": [
-          "nasubi-hui-guo-rou",
-          "beyond-netero",
-          "kurapika",
-          "leorio-paradinight",
-          "mizaistom-nana",
-          "botobai-gigante",
-          "gel",
-          "cheadle-yorkshire"
-        ],
-        "location": "Port de Kakin / Tier 1"
-      },
-      {
-        "event": "Beyond Netero is imprisoned in Tier 1 VVIP prison",
-        "storyDate": "Day 1 · Sunday",
-        "charactersInvolved": [
-          "beyond-netero",
-          "cheadle-yorkshire",
-          "mizaistom-nana",
-          "botobai-gigante",
-          "gel"
-        ],
-        "location": "Tier 1 - Prison VVIP"
-      },
-      {
-        "event": "Kurapika and Leorio join the Zodiacs on board",
-        "storyDate": "Day 1 · Sunday",
-        "charactersInvolved": [
-          "kurapika",
-          "leorio-paradinight",
-          "cheadle-yorkshire",
-          "mizaistom-nana"
-        ],
-        "location": "Tier 3 - Zodiac Headquarters"
+        "event": "Kakin announces the Dark Continent expedition",
+        "charactersInvolved": ["nasubi-hui-guo-rou", "beyond-netero"]
       }
     ],
-    "location": "Tier 1 / Port de Kakin",
-    "keyEvents": [
-      "Introduction to the Black Whale and its mission",
-      "Beyond Netero is already detained",
-      "Kurapika and Leorio join the Zodiacs team"
-    ],
-    "description": "Introductory chapter presenting the Black Whale ship, its 6-tier structure, and the main players in the arc. The ship leaves the port of Kakin with on board the 14 princes, their factions, and the Zodiacs responsible for monitoring Beyond Netero."
+    "description": "Nasubi appoints Beyond Netero to lead Kakin toward the Dark Continent, and the V5 orders the Zodiacs to capture him."
   },
   {
     "id": "ch-349",
@@ -806,7 +765,7 @@
       "Loberry is the only witness to the masked doll watching the Nen class",
       "Two of the sixteen admit to knowing Nen; the hidden assassin counts four more who say nothing"
     ],
-    "description": "The opening panel puts the Black Whale alone on the water and dates it: second day, eighteen hours since departure — which sets the morning of Day 2, given the noon departure of chapter 340. Kurapika wakes there from about nine hours of black-out, the price of holding Emperor Time past its three-hour ceiling: the penalty is three times the time spent, and Oito, who shared the ability, went down at the same moment. Bill has covered for him by telling the others he was on a mission. A second caption, three hours later, dates the rest: second day, nine in the morning, the guards assembled for the first Nen class outside room 1014. The chapter then goes down the line of envoys prince by prince — the orders are to spy, to recruit, to learn on pain of death — before Kurapika draws his white line and asks who among them already knows Nen. Two hands go up. The doll is already in the room, and only Loberry can see it."
+    "description": "The opening panel puts the Black Whale alone on the water and dates it: second day, eighteen hours since departure — which sets the morning of Day 2, given the noon departure of chapter 359. Kurapika wakes there from about nine hours of black-out, the price of holding Emperor Time past its three-hour ceiling: the penalty is three times the time spent, and Oito, who shared the ability, went down at the same moment. Bill has covered for him by telling the others he was on a mission. A second caption, three hours later, dates the rest: second day, nine in the morning, the guards assembled for the first Nen class outside room 1014. The chapter then goes down the line of envoys prince by prince — the orders are to spy, to recruit, to learn on pain of death — before Kurapika draws his white line and asks who among them already knows Nen. Two hands go up. The doll is already in the room, and only Loberry can see it."
   },
   {
     "id": "ch-370",
@@ -1003,7 +962,7 @@
       "Hanzo, gone into Marayam's quarters, is treated as alive and reachable rather than dead",
       "Fugetsu's beast turns out to open a passage rather than defend her, and its door is the entrance of the Magic Warm ride she played on with Kacho as a child"
     ],
-    "description": "A caption over the water counts 37 h 30 min since departure — 01:30 of the third day against the noon sailing of chapter 340, the small hours after the class that cost Barrigen his life. The chapter spends them quietly: the galley works, Oito holds Woble, and the Woble camp sorts what it knows, reading Hanzo's disappearance inside Marayam's quarters as a defensive act of the thirteenth prince's beast and treating the line to him as the thing to keep open. Fugetsu, woken three minutes earlier by a clock reading TUESDAY 01:27 AM, watches a door rise out of her wall — the entrance of the Magic Warm ride she and Kacho played on as children — and it opens onto her sister's room. The clock and the caption agree to within three minutes, and the weekday is the one the arc never gives anywhere else: counted back, the Black Whale sailed at noon on a Sunday, which is what the banquet hall's Sunday schedule assumes."
+    "description": "A caption over the water counts 37 h 30 min since departure — 01:30 of the third day against the noon sailing of chapter 359, the small hours after the class that cost Barrigen his life. The chapter spends them quietly: the galley works, Oito holds Woble, and the Woble camp sorts what it knows, reading Hanzo's disappearance inside Marayam's quarters as a defensive act of the thirteenth prince's beast and treating the line to him as the thing to keep open. Fugetsu, woken three minutes earlier by a clock reading TUESDAY 01:27 AM, watches a door rise out of her wall — the entrance of the Magic Warm ride she and Kacho played on as children — and it opens onto her sister's room. The clock and the caption agree to within three minutes, and the weekday is the one the arc never gives anywhere else: counted back, the Black Whale sailed at noon on a Sunday, which is what the banquet hall's Sunday schedule assumes."
   },
   {
     "id": "ch-375",
@@ -1385,21 +1344,21 @@
     "timeline": [
       {
         "eventId": "day5-fugetsu-disappearance-review",
-        "event": "Mizaistom reviews Fugetsu's disappearance with Public Security",
+        "event": "Mizaistom questions Fugetsu about her disappearance at Central Police",
         "storyDate": "Day 5 · Thursday · 13:44",
-        "charactersInvolved": ["mizaistom-nana"],
+        "charactersInvolved": ["mizaistom-nana", "prince-fugetsu"],
         "location": "Tier 3 - Central Police Station - Public Security Office",
         "locationId": "tier-3-central-police-station",
-        "note": "Fugetsu and Kacho are discussed but are not in this office."
+        "note": "The Tier 3 location caption precedes Mizaistom’s questions. Fugetsu says she will only speak to Kacho."
       },
       {
         "eventId": "day5-fugetsu-protection-interview",
-        "event": "Fugetsu, Kacho and Melody are questioned under Justice protection",
+        "event": "Kaiser sets the terms of Fugetsu’s 72-hour surveillance",
         "storyDate": "Day 5 · Thursday · 13:44",
         "charactersInvolved": ["prince-fugetsu", "prince-kacho", "melody", "kaiser", "keeney"],
         "location": "Tier 2 - Ministry of Justice - VIP Witness Protection Area",
         "locationId": "tier-2-vip-witness-protection-area",
-        "note": "The visible 1010 marker belongs to the Justice complex, not to Kacho's royal suite on Tier 1."
+        "note": "Kaiser’s later protection arrangements are a separate scene from Mizaistom’s interview at Central Police."
       },
       {
         "eventId": "day5-predator-room-1008",

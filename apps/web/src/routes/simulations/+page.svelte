@@ -245,11 +245,9 @@
       />
 
       <div class="metrics">
-        <span>{data.scene?.markers?.length || 0}<small>{$t.simulations.markers}</small></span>
-        <span
-          >{data.scene?.effectLinks?.length || 0}<small>{$t.simulations.effectLinks}</small></span
-        >
-        <span>{data.scene?.auraLayers?.length || 0}<small>{$t.simulations.auraLayers}</small></span>
+        <span>{data.scene?.markers || 0}<small>{$t.simulations.markers}</small></span>
+        <span>{data.scene?.effectLinks || 0}<small>{$t.simulations.effectLinks}</small></span>
+        <span>{data.scene?.auraLayers || 0}<small>{$t.simulations.auraLayers}</small></span>
       </div>
       {#if effects.length}
         <div class="effects">

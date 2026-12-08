@@ -3,6 +3,7 @@
   import { page } from '$app/stores'
   import { goto } from '$app/navigation'
   import type { PageData } from './$types'
+  import AssertionSources from '$lib/components/perspective/AssertionSources.svelte'
   import PerspectiveDifference from '$lib/components/perspective/PerspectiveDifference.svelte'
   import CompareTierMap from '$lib/components/perspective/CompareTierMap.svelte'
   import Seo from '$lib/components/Seo.svelte'
@@ -265,12 +266,8 @@
     const facts = (perspective.knownFacts || []).filter(
       (fact) => fact.subjectId === marker.subjectId || fact.subjectId === marker.bodyId,
     )
-    const beliefs = (perspective.beliefs || []).filter(
-      (belief) => belief.subjectId === marker.subjectId || belief.subjectId === marker.bodyId,
-    )
-
-    if (facts.length > 0) return marker.name
-    if (beliefs.length > 0) return $t.compare.assumedIdentity
+    if (facts.some((fact) => fact.epistemicState === 'KNOWN')) return marker.name
+    if (facts.length > 0) return $t.compare.assumedIdentity
     return $t.compare.unknownIndividual
   }
 
@@ -412,24 +409,21 @@
     const facts = (perspective?.knownFacts || []).filter(
       (fact) => !selectedSubject || fact.subjectId === selectedSubject,
     )
-    const beliefs = (perspective?.beliefs || []).filter(
-      (belief) => !selectedSubject || belief.subjectId === selectedSubject,
-    )
-    return [
-      ...facts.map((fact) => ({
-        type:
-          fact.truthStatus === 'CONTESTED'
-            ? $t.compare.rowTypes.contestedBelief
-            : $t.compare.rowTypes.fact,
-        key: fact.predicate,
-        value: formatValue(fact.value),
-      })),
-      ...beliefs.map((belief) => ({
-        type: $t.compare.rowTypes.belief,
-        key: belief.predicate,
-        value: formatValue(belief.believedValue),
-      })),
-    ]
+    const labels = $t.compare.rowTypes
+    const assessments = {
+      corroborated: labels.corroboratedBelief,
+      contradicted: labels.contestedBelief,
+      unverified: labels.unverifiedBelief,
+    }
+    return facts.map((fact) => ({
+      id: fact.id,
+      type: fact.assessment
+        ? assessments[fact.assessment]
+        : fact.epistemicState === 'BELIEVED' ? labels.belief : labels.fact,
+      key: fact.predicate,
+      value: formatValue(fact.value),
+      evidence: fact.evidence,
+    }))
   }
 
   let canonicalBlockedBySpoiler = $derived(
@@ -652,10 +646,11 @@
         />
 
         <div class="mt-4 space-y-2">
-          {#each perspectiveRows(data.leftPerspective) as row, rowIndex (rowIndex)}
+          {#each perspectiveRows(data.leftPerspective) as row (row.id)}
             <div class="text-xs border border-slate-700 rounded px-2 py-2">
               <span class="uppercase tracking-wider text-slate-400">{row.type}</span>
               <p class="text-slate-100 mt-1">{row.key}: {row.value}</p>
+              <AssertionSources evidence={row.evidence} />
             </div>
           {/each}
         </div>
@@ -692,10 +687,11 @@
         />
 
         <div class="mt-4 space-y-2">
-          {#each perspectiveRows(data.rightPerspective) as row, rowIndex (rowIndex)}
+          {#each perspectiveRows(data.rightPerspective) as row (row.id)}
             <div class="text-xs border border-slate-700 rounded px-2 py-2">
               <span class="uppercase tracking-wider text-slate-400">{row.type}</span>
               <p class="text-slate-100 mt-1">{row.key}: {row.value}</p>
+              <AssertionSources evidence={row.evidence} />
             </div>
           {/each}
         </div>
@@ -778,7 +774,7 @@
     <div class="grid gap-3">
       {#each filteredDifferences as diff, diffIndex (diffIndex)}
         <PerspectiveDifference
-          title={`${diff.subjectId} · ${diff.dimension}`}
+          title={`${diff.subjectId} · ${diff.predicate ?? diff.dimension}${diff.differenceType === 'CONFIDENCE_GAP' ? ` · ${$t.compare.confidenceGap}` : ''}`}
           leftLabel={getCharacterName(selectedLeft)}
           leftValue={formatValue(diff.leftValue)}
           rightLabel={getCharacterName(selectedRight)}

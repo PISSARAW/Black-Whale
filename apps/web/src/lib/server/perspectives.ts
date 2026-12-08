@@ -34,9 +34,8 @@ export async function perspectiveTargetStatus(
 }
 
 /**
- * Build a character's view of the world at an event. `spoilerLimit` is the
- * reader's own cap, not the character's; omit it to reveal everything the
- * character knows.
+ * Build a character's view at an event using evidence through that chapter.
+ * The reader's cap also limits which event can be selected.
  */
 export async function buildPerspective(
   observerCharacterId: string,
@@ -50,24 +49,4 @@ export async function buildPerspective(
   })
 
   return { observerId: observerCharacterId, eventId, mode: 'character' as const, ...perspective }
-}
-
-/** The points on which two characters' views of the same event diverge.
- *
- * `spoilerLimit` caps both sides like `buildPerspective` does. It used to be
- * accepted from call sites and silently dropped — TypeScript caught the arity,
- * but JavaScript ignored it, so the comparison listed facts and beliefs past
- * the reader's cap while everything else on the page respected it.
- */
-export async function comparePerspectives(input: {
-  leftId: string
-  rightId: string
-  eventId: string
-  spoilerLimit?: number
-}) {
-  const limit = input.spoilerLimit ?? Number.POSITIVE_INFINITY
-  return perspectiveEngine.comparePerspectives(
-    { observerCharacterId: input.leftId, eventId: input.eventId, spoilerLimit: limit },
-    { observerCharacterId: input.rightId, eventId: input.eventId, spoilerLimit: limit },
-  )
 }

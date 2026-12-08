@@ -1,12 +1,19 @@
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
 import { readSpoilerLimit } from '$lib/server/spoiler'
+import { publicCharacterWhere } from '$lib/server/character-visibility'
 import { resolveReconstructionSources } from '$lib/reconstruction/sourceView'
-import { sourceIdsByEvent } from '$lib/reconstruction/eventSources'
+import {
+  attachCatalogEventCitations,
+  sourceIdsByEvent,
+  type CatalogEventCitation,
+} from '$lib/reconstruction/eventSources'
 import {
   capPresenceEnds,
   locationSpoilerWhere,
   presenceSpoilerWhere,
+  sourceSpoilerWhere,
+  visibleSourceIds,
   worldEventSpoilerWhere,
 } from '$lib/reconstruction/serverProjection'
 import { catalogSceneLocation, type CatalogChapterScenes } from '$lib/reconstruction/sceneLocation'
@@ -19,6 +26,7 @@ export const load: PageServerLoad = localizedLoad(
     const maxChapter = readSpoilerLimit(cookies)
 
     try {
+      const characterWhere = await publicCharacterWhere(maxChapter)
       const chapters = await prisma.chapter.findMany({
         where: {
           ...(maxChapter !== undefined ? { number: { lte: maxChapter } } : {}),
@@ -33,8 +41,12 @@ export const load: PageServerLoad = localizedLoad(
         },
       })
 
-      const catalogChapters = await readDataFile<CatalogChapterScenes[]>('chapters/chapters.json')
-      const eventIds = chapters.flatMap((chapter) => chapter.events.map((event) => event.id))
+      const [catalogChapters, catalogEvents] = await Promise.all([
+        readDataFile<CatalogChapterScenes[]>('chapters/chapters.json'),
+        readDataFile<CatalogEventCitation[]>('events/events.json'),
+      ])
+      const events = chapters.flatMap((chapter) => chapter.events)
+      const eventIds = events.map((event) => event.id)
       const [worldEvents, presences, locations, participations, participantCharacters] =
         await Promise.all([
           prisma.worldEventRecord.findMany({
@@ -42,7 +54,7 @@ export const load: PageServerLoad = localizedLoad(
             orderBy: { ordinal: 'asc' },
           }),
           prisma.presence.findMany({
-            where: presenceSpoilerWhere(maxChapter),
+            where: presenceSpoilerWhere(maxChapter, characterWhere),
             select: {
               id: true,
               entityId: true,
@@ -50,6 +62,7 @@ export const load: PageServerLoad = localizedLoad(
               precision: true,
               certainty: true,
               sources: {
+                where: sourceSpoilerWhere(maxChapter),
                 select: { id: true, chapterNumber: true, page: true, description: true },
               },
               body: {
@@ -100,6 +113,7 @@ export const load: PageServerLoad = localizedLoad(
             },
           }),
           prisma.character.findMany({
+            where: characterWhere,
             select: {
               id: true,
               canonicalName: true,
@@ -108,7 +122,12 @@ export const load: PageServerLoad = localizedLoad(
           }),
         ])
 
-      const visiblePresenceRows = capPresenceEnds(presences, maxChapter)
+      const visibleLocationIds = new Set(locations.map(({ id }) => id))
+      const visiblePresenceRows = capPresenceEnds(presences, maxChapter).map((presence) =>
+        presence.locationId && !visibleLocationIds.has(presence.locationId)
+          ? { ...presence, locationId: null }
+          : presence,
+      )
       const referencedSourceIds = [
         ...worldEvents.flatMap((event) => event.sourceIds),
         ...visiblePresenceRows.flatMap((presence) => presence.sources.map((source) => source.id)),
@@ -119,8 +138,23 @@ export const load: PageServerLoad = localizedLoad(
             select: { id: true, chapterNumber: true, page: true, description: true },
           })
         : []
-      const sources = resolveReconstructionSources(referencedSourceIds, sourceRecords)
-      const eventSourceIds = sourceIdsByEvent(chapters, worldEvents, visiblePresenceRows)
+      const sourceIsVisible = visibleSourceIds(sourceRecords, maxChapter)
+      const visibleWorldEvents = worldEvents.map((event) => ({
+        ...event,
+        sourceIds: event.sourceIds.filter(sourceIsVisible),
+      }))
+      const eventSourceIds = sourceIdsByEvent(chapters, visibleWorldEvents, visiblePresenceRows)
+      const citationRecords = attachCatalogEventCitations({
+        catalog: catalogEvents,
+        events,
+        sourceIds: eventSourceIds,
+        records: sourceRecords,
+        maxChapter,
+      })
+      const sources = resolveReconstructionSources(
+        [...referencedSourceIds.filter(sourceIsVisible), ...Object.values(eventSourceIds).flat()],
+        citationRecords,
+      )
 
       const locationSlugs = Object.fromEntries(
         locations.map((location) => [location.id, location.slug]),
@@ -129,7 +163,7 @@ export const load: PageServerLoad = localizedLoad(
       const locatedChapters = chapters.map((chapter) => ({
         ...chapter,
         events: chapter.events.map((event) => {
-          if (event.locationId) return event
+          if (event.locationId && visibleLocationIds.has(event.locationId)) return event
           const slug = catalogSceneLocation({
             chapterNumber: chapter.number,
             eventTitle: event.title,
@@ -188,7 +222,7 @@ export const load: PageServerLoad = localizedLoad(
 
       return {
         chapters: locatedChapters,
-        worldEvents,
+        worldEvents: visibleWorldEvents,
         presences: visiblePresenceRows,
         sceneCharacters,
         locationSlugs,

@@ -945,6 +945,7 @@ export const en = {
         beast: 'Under Gyo: an animal stands with them.',
       },
       held: (name: string, what: string) => `${name} — ${what}`,
+      needleOrder: (name: string) => `Order to ${name}: Raise your hand`,
       worn: (name: string) =>
         `You are wearing ${name}’s face. No aura shows it; only a touch gives it away.`,
       stolen: (name: string, technique: string) => `${name} — ability torn out (${technique})`,
@@ -3405,9 +3406,16 @@ export const en = {
     unknownIndividual: 'Unknown individual',
     unknownLocation: 'Unknown location',
     unknownValue: 'unknown',
+    confidenceGap: 'Difference in certainty',
+    acquisitionSource: 'Acquisition event',
+    evidenceEvent: 'Source event',
+    editorialSources: 'Editorial sources',
+    sourcePage: (page: number) => `p. ${page}`,
     rowTypes: {
       canonicalFact: 'canonical fact',
       actualPosition: 'actual position',
+      corroboratedBelief: 'corroborated belief',
+      unverifiedBelief: 'unverified belief',
       contestedBelief: 'contested belief',
       fact: 'fact',
       belief: 'belief',
@@ -3544,10 +3552,12 @@ export const en = {
 
   voyageArt: {
     vessel: 'Black Whale 1',
+    play: 'Play video',
+    pause: 'Pause video',
     route: 'Kakin → New Continent',
     title: 'Black Whale 1 at sea',
     description:
-      'The colossal whale-shaped expedition vessel carries the Tier 1 royal ship above its five decks while moving through dark ocean swells.',
+      'The Black Whale 1, a five-tier whale-shaped expedition vessel, carries the royal liner at its summit and cuts through the ocean swell.',
     specsHull: 'Semi-submersible · 41 decks',
     specsPassengers: '200,000 passengers',
   },
@@ -4729,7 +4739,9 @@ export const en = {
       lede: 'Black Whale is an unofficial, non-commercial Hunter × Hunter archive maintained by Ginks.',
       scopeTitle: 'What the archive covers',
       scope: (first: number, last: number) =>
-        `The public catalogue currently documents chapters ${first}–${last}, with an emphasis on the succession contest, the voyage and the people aboard the Black Whale.`,
+        `The public catalogue documents a selection from chapters ${first}–${last}, focusing on the succession contest, the voyage and the people aboard the Black Whale.`,
+      scopeReferenced407:
+        'Chapter 407 is cited in the chronology and has no dedicated chapter entry.',
       methodTitle: 'How claims are checked',
       method:
         'Facts are declared in a structured catalogue, checked against the manga and compiled into the timeline, character dossiers and ship reconstruction. Visible chapter citations identify the evidence behind indexable summaries.',

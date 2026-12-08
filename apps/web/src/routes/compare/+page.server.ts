@@ -1,155 +1,145 @@
-import { localizedLoad } from '$lib/server/localized-load'
-import { resolveComparisonSelection } from '$lib/server/compare-selection'
-import { prisma } from '$lib/server/db'
-import { buildPerspective, comparePerspectives } from '$lib/server/perspectives'
-import { readSpoilerProfile } from '$lib/server/spoiler'
-import type { PageServerLoad } from './$types'
-import { filterVisible } from '@black-whale/canon-engine'
-import { buildCanonicalPositions } from '@black-whale/canon-engine'
-import { timeline } from '$lib/server/timeline'
+import { buildCanonicalPositions, comparePerspectiveFacts } from '@black-whale/canon-engine'
 import { error } from '@sveltejs/kit'
 import { PUBLIC_FEATURES } from '$lib/config/features'
+import { resolveAssertionSources } from '$lib/server/assertion-sources'
+import { publicCharacterWhere } from '$lib/server/character-visibility'
+import { resolveComparisonSelection } from '$lib/server/compare-selection'
+import { prisma } from '$lib/server/db'
+import { localizedLoad } from '$lib/server/localized-load'
 import { log, describeError } from '$lib/server/log'
-import { isActiveAt } from '@black-whale/domain'
+import { perspectiveEngine } from '$lib/server/perspectives'
+import { readSpoilerLimit } from '$lib/server/spoiler'
+import type { PageServerLoad } from './$types'
+import {
+  comparisonEventFields,
+  loadComparisonFacts,
+  loadComparisonWorld,
+  projectPerspective,
+  visibleComparisonSubject,
+  type ComparisonMoment,
+} from './projections.server'
 
-export const load: PageServerLoad = localizedLoad(
-  async ({ cookies, url }: Parameters<PageServerLoad>[0]) => {
-    if (!PUBLIC_FEATURES.compare) throw error(404, 'Not found')
+async function comparisonCharacters(maxChapter: number | undefined) {
+  return prisma.character.findMany({
+    where: await publicCharacterWhere(maxChapter),
+    orderBy: { canonicalName: 'asc' },
+    select: { id: true, canonicalName: true },
+  })
+}
 
-    const spoilerProfile = readSpoilerProfile(cookies)
-    const maxChapter = spoilerProfile?.maxChapter
+async function comparisonEvents(maxChapter: number | undefined) {
+  return prisma.narrativeEvent.findMany({
+    where: {
+      occursOnBlackWhale: true,
+      ...(maxChapter !== undefined ? { chapter: { number: { lte: maxChapter } } } : {}),
+    },
+    orderBy: [{ chapter: { number: 'asc' } }, { sequence: 'asc' }],
+    select: comparisonEventFields,
+  })
+}
 
-    let characters = await prisma.character.findMany({
-      orderBy: { canonicalName: 'asc' },
-      include: { firstVisibleEvent: { include: { chapter: true } } },
-    })
+async function loadComparisonPerspectives(
+  selection: { left: string; right: string },
+  moment: ComparisonMoment | null,
+  subjectVisible: Parameters<typeof projectPerspective>[1],
+) {
+  const empty = { leftPerspective: null, rightPerspective: null, comparison: [] }
+  if (!moment || !selection.left || !selection.right) return empty
 
-    if (spoilerProfile) {
-      characters = filterVisible(characters, spoilerProfile)
-    }
-
-    const events = await prisma.narrativeEvent.findMany({
-      where: {
-        occursOnBlackWhale: true,
-        ...(maxChapter !== undefined ? { chapter: { number: { lte: maxChapter } } } : {}),
-      },
-      orderBy: [{ chapter: { number: 'asc' } }, { sequence: 'asc' }],
-      include: { chapter: true },
-    })
-
-    const defaultEvent = events[events.length - 1]
-    const { selectedEventId, selectedLeft, selectedRight, compareCanonical, sync } =
-      resolveComparisonSelection(url.searchParams, { characters, events })
-
-    let leftPerspective: Awaited<ReturnType<typeof buildPerspective>> | null = null
-    let rightPerspective: Awaited<ReturnType<typeof buildPerspective>> | null = null
-    let comparison: Awaited<ReturnType<typeof comparePerspectives>> = []
-
-    if (selectedEventId && selectedLeft && selectedRight) {
-      try {
-        ;[leftPerspective, rightPerspective, comparison] = await Promise.all([
-          buildPerspective(selectedLeft, selectedEventId, maxChapter),
-          buildPerspective(selectedRight, selectedEventId, maxChapter),
-          comparePerspectives({
-            leftId: selectedLeft,
-            rightId: selectedRight,
-            eventId: selectedEventId,
-            spoilerLimit: maxChapter,
+  const request = {
+    eventId: moment.event.id,
+    spoilerLimit: moment.revealedThroughChapter,
+    revealedThroughChapter: moment.revealedThroughChapter,
+  }
+  try {
+    const [left, right] = await Promise.all([
+      perspectiveEngine.buildPerspective({ ...request, observerCharacterId: selection.left }),
+      perspectiveEngine.buildPerspective({ ...request, observerCharacterId: selection.right }),
+    ])
+    const leftView = projectPerspective(left, subjectVisible)
+    const rightView = projectPerspective(right, subjectVisible)
+    const resolveSources = await resolveAssertionSources(
+      [...leftView.knownFacts, ...rightView.knownFacts],
+      moment.revealedThroughChapter,
+    )
+    function withSources(view: typeof leftView) {
+      return {
+        ...view,
+        knownFacts: view.knownFacts.map(
+          ({ acquisitionEventId, evidenceEventId, sourceIds, ...assertion }) => ({
+            ...assertion,
+            evidence: resolveSources({ acquisitionEventId, evidenceEventId, sourceIds }),
           }),
-        ])
-      } catch (error) {
-        log.error('Failed to build perspective comparison', describeError(error))
+        ),
       }
     }
-
-    let worldState:
-      | (Omit<Awaited<ReturnType<typeof timeline.getWorldState>>, 'locations'> & {
-          locations: Awaited<ReturnType<typeof prisma.location.findMany>>
-        })
-      | null = null
-    let selectedEventChapter = defaultEvent?.chapter?.number
-    let canonicalTruth: {
-      facts: Awaited<ReturnType<typeof prisma.fact.findMany>>
-      positions: ReturnType<typeof buildCanonicalPositions>
-      chapter: number | null
-      restrictedBySpoiler: number | null
-    } = {
-      facts: [],
-      positions: {},
-      chapter: selectedEventChapter || null,
-      restrictedBySpoiler: spoilerProfile?.maxChapter ?? null,
-    }
-
-    if (selectedEventId) {
-      // Only an event the reader is allowed to see drives the world payload.
-      // `events` is already capped, so an id past the cap or a fabricated id
-      // finds no row here — and must not reach `getWorldState`, which would
-      // happily build the world at any chapter it is handed.
-      const selectedEvent = events.find((event) => event.id === selectedEventId)
-      if (selectedEvent) {
-        selectedEventChapter = selectedEvent.chapter?.number
-
-        const rawWorld = await timeline.getWorldState({ eventId: selectedEvent.id })
-        const locations = await prisma.location.findMany({
-          where:
-            maxChapter === undefined
-              ? undefined
-              : { firstVisibleEvent: { chapter: { number: { lte: maxChapter } } } },
-        })
-        worldState = {
-          ...rawWorld,
-          locations,
-        }
-
-        if (compareCanonical) {
-          const activeEvent = selectedEvent ?? defaultEvent
-          const revealedThroughChapter =
-            spoilerProfile?.maxChapter ?? activeEvent?.chapter.number ?? Number.POSITIVE_INFINITY
-
-          const rawFacts = await prisma.fact.findMany({
-            where: {
-              fromEvent: { chapter: { number: { lte: revealedThroughChapter } } },
-            },
-            include: {
-              fromEvent: { include: { chapter: true } },
-              untilEvent: { include: { chapter: true } },
-            },
-          })
-
-          const objectiveFacts = rawFacts.filter((fact) =>
-            activeEvent
-              ? isActiveAt(
-                  fact as import('@black-whale/domain').TemporalRecord,
-                  activeEvent as import('@black-whale/domain').OrderedEvent,
-                  revealedThroughChapter,
-                )
-              : false,
-          )
-
-          canonicalTruth = {
-            facts: objectiveFacts,
-            positions: buildCanonicalPositions(rawWorld),
-            chapter: selectedEventChapter || null,
-            restrictedBySpoiler: spoilerProfile?.maxChapter ?? null,
-          }
-        }
-      }
-    }
-
     return {
-      characters,
-      events,
-      selectedEventId,
-      selectedLeft,
-      selectedRight,
-      leftPerspective,
-      rightPerspective,
-      comparison,
-      compareCanonical,
-      canonicalTruth,
-      worldState,
-      sync,
-      spoilerLimit: spoilerProfile?.maxChapter ?? null,
+      leftPerspective: withSources(leftView),
+      rightPerspective: withSources(rightView),
+      comparison: comparePerspectiveFacts(leftView.knownFacts, rightView.knownFacts),
     }
-  },
-)
+  } catch (cause) {
+    log.error('Failed to build perspective comparison', describeError(cause))
+    return empty
+  }
+}
+
+export const load = localizedLoad(async ({ cookies, url }: Parameters<PageServerLoad>[0]) => {
+  if (!PUBLIC_FEATURES.compare) throw error(404, 'Not found')
+
+  const maxChapter = readSpoilerLimit(cookies)
+  const [characters, events] = await Promise.all([
+    comparisonCharacters(maxChapter),
+    comparisonEvents(maxChapter),
+  ])
+  const selection = resolveComparisonSelection(url.searchParams, { characters, events })
+  const event = events.find(({ id }) => id === selection.selectedEventId)
+  const characterIds = new Set(characters.map(({ id }) => id))
+  const left = characterIds.has(selection.selectedLeft) ? selection.selectedLeft : ''
+  const right = characterIds.has(selection.selectedRight) ? selection.selectedRight : ''
+  const moment = event
+    ? { event, revealedThroughChapter: maxChapter ?? event.chapter.number }
+    : null
+
+  const [world, facts] = await Promise.all([
+    moment ? loadComparisonWorld(moment, characterIds) : null,
+    moment && selection.compareCanonical ? loadComparisonFacts(moment) : [],
+  ])
+  const worldState = world?.worldState ?? null
+  const subjectVisible = world
+    ? visibleComparisonSubject(world, characterIds, new Set(events.map(({ id }) => id)))
+    : () => false
+  const perspectives = await loadComparisonPerspectives({ left, right }, moment, subjectVisible)
+  const positions =
+    worldState && selection.compareCanonical ? buildCanonicalPositions(worldState) : {}
+
+  return {
+    characters,
+    events: events.map(({ id, title, chapter }) => ({ id, title, chapter })),
+    selectedEventId: event?.id ?? '',
+    selectedLeft: left,
+    selectedRight: right,
+    ...perspectives,
+    compareCanonical: selection.compareCanonical,
+    canonicalTruth: {
+      facts: facts.filter(subjectVisible),
+      positions,
+      chapter: event?.chapter.number ?? events.at(-1)?.chapter.number ?? null,
+      restrictedBySpoiler: maxChapter ?? null,
+    },
+    worldState,
+    sync: {
+      ...selection.sync,
+      zone: worldState?.locations.some(({ slug }) => slug === selection.sync.zone)
+        ? selection.sync.zone
+        : '',
+      subject: worldState?.bodies.some(
+        ({ id, originalCharacterId }) =>
+          id === selection.sync.subject || originalCharacterId === selection.sync.subject,
+      )
+        ? selection.sync.subject
+        : '',
+    },
+    spoilerLimit: maxChapter ?? null,
+  }
+}) satisfies PageServerLoad

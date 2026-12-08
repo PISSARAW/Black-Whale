@@ -149,6 +149,7 @@ export const characterSchema = z
     description: z.string().nullable().optional(),
     factionId: slug.nullable().optional(),
     firstAppearanceChapterId: chapterRef.nullable().optional(),
+    identityRevealedInChapterId: chapterRef.optional(),
     canonStatus: z.string().optional(),
     modifiedAt,
     sources: z.array(sourceRefSchema).min(1),

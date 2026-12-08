@@ -4,6 +4,8 @@ export interface PerspectiveRequest {
   observerCharacterId: string
   eventId: string
   spoilerLimit: number
+  /** Latest chapter whose evidence may inform the selected moment. */
+  revealedThroughChapter?: number
 }
 
 export interface KnownPosition {
@@ -16,6 +18,7 @@ export interface KnownPosition {
 export interface PerspectiveDifference {
   subjectId: string
   subjectType: string
+  predicate?: string
   dimension:
     | 'EXISTENCE'
     | 'IDENTITY'
@@ -39,12 +42,24 @@ export interface PerspectiveObserver {
   isDissonant?: boolean
 }
 
-/**
- * A fact as this observer holds it. `truthStatus` becomes CONTESTED when the
- * observer believes something the world contradicts, so the value carried here
- * is theirs, not the canonical one.
- */
-export type SubjectiveFact = Fact & { truthStatus: Fact['truthStatus'] | 'CONTESTED' }
+export type BeliefAssessment = 'corroborated' | 'contradicted' | 'unverified'
+
+/** An assertion with the provenance of the record that supplies its value. */
+export type SubjectiveFact =
+  | (Fact & {
+      kind: 'editorial'
+      epistemicState: 'KNOWN' | 'BELIEVED'
+      acquisitionEventId: string
+      assessment?: never
+    })
+  | (Pick<Fact, 'id' | 'subjectId' | 'predicate' | 'value'> & {
+      kind: 'belief'
+      subjectType: string
+      sourceEventId: string
+      fromEventId: string
+      assessment: BeliefAssessment
+      truthStatus?: 'CONTESTED'
+    })
 
 export interface PerspectiveState {
   observer: PerspectiveObserver

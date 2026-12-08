@@ -2,7 +2,7 @@ import { json } from '@sveltejs/kit'
 import { buildPerspective, perspectiveTargetStatus } from '$lib/server/perspectives'
 import type { RequestHandler } from './$types'
 import { log, describeError } from '$lib/server/log'
-import { readSpoilerLimit } from '$lib/server/spoiler'
+import { parseSpoilerChapter, readSpoilerLimit } from '$lib/server/spoiler'
 
 export const GET: RequestHandler = async ({ url, cookies }) => {
   const observer = url.searchParams.get('observer')
@@ -11,8 +11,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
   // `?spoiler=` is exactly how the policy would be bypassed. The parameter is
   // still accepted, but it can only ever *lower* what the cookie allows.
   const cookieCap = readSpoilerLimit(cookies)
-  const asked = Number(url.searchParams.get('spoiler') || NaN)
-  const queryCap = Number.isSafeInteger(asked) && asked >= 0 ? asked : undefined
+  const queryCap = parseSpoilerChapter(url.searchParams.get('spoiler'))
   const spoiler =
     cookieCap === undefined
       ? queryCap

@@ -4,6 +4,12 @@ export const SPOILER_COOKIE = 'userSpoilerLimit'
 /** Older sessions carry the previous cookie name; honour it until they rotate. */
 const LEGACY_SPOILER_COOKIE = 'spoiler_limit'
 
+export function parseSpoilerChapter(raw: string | null | undefined): number | undefined {
+  if (!raw || !/^\d+$/.test(raw)) return undefined
+  const chapter = Number(raw)
+  return Number.isSafeInteger(chapter) ? chapter : undefined
+}
+
 /**
  * The reader's spoiler cap, or undefined when it is unset.
  *
@@ -13,11 +19,10 @@ const LEGACY_SPOILER_COOKIE = 'spoiler_limit'
  * a refusal.
  */
 export function readSpoilerLimit(cookies: Cookies): number | undefined {
-  const raw = cookies.get(SPOILER_COOKIE) ?? cookies.get(LEGACY_SPOILER_COOKIE)
-  if (!raw) return undefined
-
-  const parsed = Number.parseInt(raw, 10)
-  return Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : undefined
+  return (
+    parseSpoilerChapter(cookies.get(SPOILER_COOKIE)) ??
+    parseSpoilerChapter(cookies.get(LEGACY_SPOILER_COOKIE))
+  )
 }
 
 /** The same cap shaped as a spoiler-engine profile, or undefined when unset. */

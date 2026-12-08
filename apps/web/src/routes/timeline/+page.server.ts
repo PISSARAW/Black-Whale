@@ -51,6 +51,7 @@ export const load: PageServerLoad = localizedLoad(
     ])
 
     const abilityNames = new Map(abilities.map((ability) => [ability.id, ability.name]))
+    const curatedById = new Map(curatedEvents.map((event) => [event.id, event]))
     const curatedByTitle = new Map(curatedEvents.map((event) => [event.title, event]))
     const visibleUses = uses
       .filter((use) => use.occursOnBlackWhale)
@@ -60,14 +61,19 @@ export const load: PageServerLoad = localizedLoad(
     const enrichedChapters = chapters.map((chapter) => ({
       ...chapter,
       abilityUses: visibleUses.filter((use) => use.chapter === chapter.number && !use.eventTitle),
-      events: chapter.events.map((event) => ({
-        ...event,
-        publicId: event.sourceId ?? curatedByTitle.get(event.title)?.id ?? null,
-        modifiedAt: curatedByTitle.get(event.title)?.modifiedAt ?? '2026-11-13',
-        abilityUses: visibleUses.filter(
-          (use) => use.chapter === chapter.number && use.eventTitle === event.title,
-        ),
-      })),
+      events: chapter.events.map((event) => {
+        const source = event.sourceId
+          ? curatedById.get(event.sourceId)
+          : curatedByTitle.get(event.title)
+        return {
+          ...event,
+          publicId: event.sourceId ?? source?.id ?? null,
+          modifiedAt: source?.modifiedAt ?? '2026-11-13',
+          abilityUses: visibleUses.filter(
+            (use) => use.chapter === chapter.number && use.eventTitle === event.title,
+          ),
+        }
+      }),
     }))
 
     return {

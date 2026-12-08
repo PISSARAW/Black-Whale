@@ -15,6 +15,16 @@ const FORCED_ZETSU_UNTIL_KEY = 'black-whale:forced-zetsu-until'
 export const EMPEROR_TIME_LIFE_LIMIT_HOURS = 365 * 24
 export const FORCED_ZETSU_DURATION_MS = 5 * 60 * 1000
 
+let readableHatsus: ReadonlySet<string> | null = null
+
+export function setReadableHatsus(ids: readonly string[] | null) {
+  readableHatsus = ids && new Set(ids)
+  const current = get(activeHatsu)
+  if (current && !canActivateHatsu(current.id)) deactivateHatsu()
+}
+
+export const canActivateHatsu = (id: string) => readableHatsus === null || readableHatsus.has(id)
+
 export const activeHatsu = writable<HatsuProfile | null>(null)
 export const hatsuPanelOpen = writable(false)
 export const emperorTimeLifeHours = writable(0)
@@ -100,6 +110,7 @@ export function activateHatsu(
   profile: HatsuProfile,
   source: 'selection' | 'restore' = 'selection',
 ) {
+  if (!canActivateHatsu(profile.id)) return false
   if (refreshForcedZetsu() > Date.now()) {
     if (source !== 'restore')
       trackEvent('hatsu_blocked', { hatsu: profile.id, reason: 'forced-zetsu' })

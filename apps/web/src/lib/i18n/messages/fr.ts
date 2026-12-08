@@ -855,6 +855,7 @@ export const fr: Messages = {
         beast: 'Sous le Gyo : une bête se tient avec lui.',
       },
       held: (name, what) => `${name} — ${what}`,
+      needleOrder: (name) => `Ordre à ${name} : lève la main`,
       worn: (name) =>
         `Vous portez le visage de ${name}. Aucune aura ne le montre ; seul le toucher le trahit.`,
       stolen: (name, technique) => `${name} — capacité arrachée (${technique})`,
@@ -3205,9 +3206,16 @@ export const fr: Messages = {
     unknownIndividual: 'Individu inconnu',
     unknownLocation: 'Lieu inconnu',
     unknownValue: 'inconnue',
+    confidenceGap: 'Écart dans le degré de certitude',
+    acquisitionSource: 'Événement d’acquisition',
+    evidenceEvent: 'Événement source',
+    editorialSources: 'Sources éditoriales',
+    sourcePage: (page: number) => `p. ${page}`,
     rowTypes: {
       canonicalFact: 'fait canonique',
       actualPosition: 'position réelle',
+      corroboratedBelief: 'croyance corroborée',
+      unverifiedBelief: 'croyance non vérifiée',
       contestedBelief: 'croyance contestée',
       fact: 'fait',
       belief: 'croyance',
@@ -3346,10 +3354,12 @@ export const fr: Messages = {
 
   voyageArt: {
     vessel: 'Black Whale 1',
+    play: 'Lire la vidéo',
+    pause: 'Mettre la vidéo en pause',
     route: 'Kakin → Nouveau Continent',
     title: 'Le Black Whale 1 en mer',
     description:
-      'Le colossal navire d’expédition en forme de baleine porte le pont royal 1 au-dessus de ses cinq ponts, fendant les houles d’un océan sombre.',
+      'Le Black Whale 1, navire d’expédition à cinq niveaux en forme de baleine, porte le paquebot royal à son sommet et fend la houle.',
     specsHull: 'Semi-submersible · 41 ponts',
     specsPassengers: '200 000 passagers',
   },
@@ -4511,7 +4521,9 @@ export const fr: Messages = {
       lede: 'Black Whale est une archive Hunter × Hunter non officielle et non commerciale maintenue par Ginks.',
       scopeTitle: 'Ce que couvre l’archive',
       scope: (first: number, last: number) =>
-        `Le catalogue public documente actuellement les chapitres ${first} à ${last}, avec un accent sur la guerre de succession, le voyage et les personnes à bord du Black Whale.`,
+        `Le catalogue public documente une sélection de chapitres entre le ${first} et le ${last}, autour de la guerre de succession, du voyage et des personnes à bord du Black Whale.`,
+      scopeReferenced407:
+        'Le chapitre 407 est cité dans la chronologie. Sa fiche détaillée reste à établir.',
       methodTitle: 'Comment les faits sont vérifiés',
       method:
         'Les faits sont déclarés dans un catalogue structuré, confrontés au manga puis compilés dans la chronologie, les dossiers des personnages et la reconstruction du navire. Des références de chapitre visibles indiquent les preuves utilisées par les résumés indexables.',

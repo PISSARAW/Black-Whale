@@ -211,6 +211,7 @@ const chapterReferencesAreWellFormed: Invariant = ({
   for (const character of characters) {
     const where = `characters#${character.id}`
     check(where, character.firstAppearanceChapterId)
+    check(where, character.identityRevealedInChapterId)
     check(where, character.mapPresenceFromChapterId)
     check(where, character.mapPresenceUntilChapterId)
     for (const leg of character.mapTrajectory ?? []) {

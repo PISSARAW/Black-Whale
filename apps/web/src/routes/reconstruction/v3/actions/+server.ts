@@ -2,6 +2,8 @@ import { json } from '@sveltejs/kit'
 import { prisma } from '$lib/server/db'
 import { nenRuntime, timeline } from '$lib/server/nen'
 import { readSpoilerLimit } from '$lib/server/spoiler'
+import { loadSimulationVisibility, projectSimulationWorld } from '$lib/server/simulation-spoilers'
+import { visibleSimulationActions } from '$lib/server/simulation-presentation'
 import { messagesFor } from '$lib/i18n'
 import { isLocale } from '$lib/i18n/config'
 import type { RequestHandler } from './$types'
@@ -30,6 +32,15 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 
   try {
     const state = await timeline.getKernelState({ eventId })
+    if (spoilerLimit !== undefined) {
+      const visibility = await loadSimulationVisibility(spoilerLimit)
+      const actions = await visibleSimulationActions(
+        projectSimulationWorld(state, visibility),
+        { abilityId, actorId, actionId: null, targetId },
+        visibility,
+      )
+      return json({ actions })
+    }
     const actions = await nenRuntime.actionsInState(
       abilityId,
       {

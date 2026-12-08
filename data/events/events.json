@@ -228,11 +228,11 @@
     "chapterTitle": "Departure",
     "sequence": 4,
     "title": "The inaugural banquet gathers the royal family",
-    "summary": "The Tier 1 banquet hall receives the court for the first dinner of the crossing: Nasubi on his throne, the five highest princes — Benjamin, Camilla, Zhang Lei, Tserriednich and Tubeppa — Halkenburg, Kacho and Fugetsu, Momoze in a corner with Marayam and their mother Sevanti, and Queen Oito with the child the archive later learns is her nephew. The hall holds through chapters 359 to 362 as the princes leave at staggered intervals: Kacho uses hers to propose an alliance to Fugetsu, Halkenburg crosses to the throne to tell his father he withdraws from the contest, Tserriednich and Tubeppa strike their own alliance, and Nasubi lays down the rules the Guardian Spirit Beasts must obey.",
+    "summary": "Nasubi receives the royal family in the Tier 1 banquet hall for the first dinner of the crossing. Queen Oito attends with the child in her care.",
     "legacyTitles": [],
     "occursAfterTitle": "Woody is found dead",
     "id": "ch-359-the-inaugural-banquet-gathers-the-royal-family",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-06",
     "sources": [
       {
         "chapterId": "ch-359"
@@ -244,11 +244,11 @@
     "chapterTitle": "Departure",
     "sequence": 5,
     "title": "Four more guards are found exsanguinated",
-    "summary": "Escorting Oito and the child back from the banquet, Kurapika and his detail come on four more bodyguards dead in a corridor of the royal residential sector, drained of blood exactly as Woody was. Five deaths in an afternoon is what turns an unexplained corpse into the pattern Kurapika reads as parasitic Nen. The four are never named; the next chapter establishes that each of the five was serving a queen other than Oito.",
+    "summary": "Escorting Oito and the child back from the banquet, Kurapika and his detail come on four more bodyguards dead in a corridor of the royal residential sector, drained of blood exactly as Woody was. Five deaths in an afternoon is what turns an unexplained corpse into the pattern Kurapika reads as parasitic Nen.",
     "legacyTitles": [],
     "occursAfterTitle": "The inaugural banquet gathers the royal family",
     "id": "ch-359-four-more-guards-are-found-exsanguinated",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-06",
     "sources": [
       {
         "chapterId": "ch-359"
@@ -851,7 +851,7 @@
     "chapterTitle": "Ability",
     "sequence": 1,
     "title": "Thirty-seven and a half hours out of port",
-    "summary": "A caption over the sea gives the elapsed time since the ship put out: 37 h 30 min. Against the noon departure of chapter 340 that lands at 01:30 on the third day, in the small hours of the night after the first Nen class. The panels around it are quiet: the galley at work, Oito holding Woble in her room, and the Woble camp taking stock — Hanzo's disappearance inside Marayam's quarters is read as a defensive act of the thirteenth prince's Nen beast, keeping a line open to him is called essential, and the results are to be reported back.",
+    "summary": "A caption over the sea gives the elapsed time since the ship put out: 37 h 30 min. Against the noon departure of chapter 359 that lands at 01:30 on the third day, in the small hours of the night after the first Nen class. The panels around it are quiet: the galley at work, Oito holding Woble in her room, and the Woble camp taking stock — Hanzo's disappearance inside Marayam's quarters is read as a defensive act of the thirteenth prince's Nen beast, keeping a line open to him is called essential, and the results are to be reported back.",
     "legacyTitles": [],
     "occurredAtLabel": "Day 3 · Tuesday · 01:27",
     "occurredAt": {
@@ -859,7 +859,7 @@
       "hours": 37.45
     },
     "id": "ch-374-thirty-seven-and-a-half-hours-out-of-port",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-06",
     "sources": [
       {
         "chapterId": "ch-374"

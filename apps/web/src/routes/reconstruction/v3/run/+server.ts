@@ -15,6 +15,7 @@ import { log, describeError } from '$lib/server/log'
 import { rateLimit } from '$lib/server/rateLimit'
 import { reconstructionExecutorPorts } from '$lib/server/reconstruction-v3'
 import { readSpoilerLimit } from '$lib/server/spoiler'
+import { loadSimulationVisibility } from '$lib/server/simulation-spoilers'
 import { messagesFor } from '$lib/i18n'
 import { isLocale, type Locale } from '$lib/i18n/config'
 import type { RequestHandler } from './$types'
@@ -48,14 +49,15 @@ async function runScenario(input: { body: unknown; cookies: Cookies; locale: Loc
   const locale: Locale = isLocale(requestedLocale) ? requestedLocale : input.locale
   const copy = messagesFor(locale).reconstruction.v3
   const scenario = defineReconstructionScenario(parseReconstructionScenarioDraft(draft.scenario))
-  if (!(await visibleFork(scenario.forkEventId, readSpoilerLimit(input.cookies)))) {
+  const spoilerLimit = readSpoilerLimit(input.cookies)
+  if (!(await visibleFork(scenario.forkEventId, spoilerLimit))) {
     return json({ error: copy.errors.unknownFork }, { status: 404 })
   }
 
   const result = await executeReconstructionScenario(
     scenario,
     (state) => knowledgeFromWorldState(state as WorldState),
-    reconstructionExecutorPorts(),
+    reconstructionExecutorPorts(undefined, await loadSimulationVisibility(spoilerLimit)),
   )
   const differences = compareWorldBranches(
     result.initialState as WorldState,

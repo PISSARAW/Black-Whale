@@ -2,6 +2,7 @@ import { publicText } from '$lib/i18n/publicText'
 import { foldSearch } from '$lib/search/text'
 import { SEARCH_CATEGORIES, type SearchCategory, type SearchResult } from '$lib/search/types'
 import { loadAbilityVisibility } from './ability-visibility'
+import { readIdentityRevealChapter } from './character-visibility'
 import {
   readFirstAppearanceChapter,
   type CatalogCharacterRecord,
@@ -70,7 +71,9 @@ function charactersIndex(characters: CatalogCharacterRecord[]): SearchDocument[]
         title: character.canonicalName ?? character.id,
         href: `/characters/${encodeURIComponent(character.id)}`,
         // An undated identity correction can change the public name itself.
-        chapter: character.identity ? null : readFirstAppearanceChapter(character),
+        chapter:
+          readIdentityRevealChapter(character) ??
+          (character.identity ? null : readFirstAppearanceChapter(character)),
       },
       {
         text: [character.description, ...(character.aliases ?? []), character.factionId]

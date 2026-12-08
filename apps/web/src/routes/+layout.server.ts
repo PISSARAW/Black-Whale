@@ -1,6 +1,7 @@
 import { readDataFile } from '$lib/server/data-files'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import type { LayoutServerLoad } from './$types'
+import { playableVisibility } from '$lib/server/playable-visibility'
 import { env } from '$env/dynamic/private'
 
 interface CatalogChapter {
@@ -22,13 +23,21 @@ export const load: LayoutServerLoad = async ({ cookies }) => {
   const chapters = await readDataFile<CatalogChapter[]>('chapters/chapters.json')
   const numbers = chapters.map((chapter) => chapter.number)
 
+  const limit = readSpoilerLimit(cookies)
+  const latest = numbers.length ? Math.max(...numbers) : 0
+
   return {
+    playable: await playableVisibility(limit, latest),
     analyticsWebsiteId: env.UMAMI_WEBSITE_ID || null,
+    siteVerification: {
+      google: env.GOOGLE_SITE_VERIFICATION || null,
+      bing: env.BING_SITE_VERIFICATION || null,
+    },
     spoilerFilter: {
-      limit: readSpoilerLimit(cookies) ?? null,
+      limit: limit ?? null,
       // Bounds for the chapter field. The catalogue is the only thing that knows
       // how far the archive goes, so the control cannot hard-code them.
-      chapters: numbers.length ? { first: Math.min(...numbers), last: Math.max(...numbers) } : null,
+      chapters: numbers.length ? { first: Math.min(...numbers), last: latest } : null,
     },
   }
 }

@@ -1,19 +1,88 @@
-/** Stable public routes shared by machine-readable discovery endpoints. */
+import type { Locale } from '$lib/i18n/config'
+
+export const GUIDE_PATH = '/guide'
+export const guideLabel = { en: 'Black Whale guide', fr: 'Guide de Black Whale' } as const
+
+export const DISCOVERY_PATH = '/llms.txt'
+export const FULL_DISCOVERY_PATH = '/llms-full.txt'
+
+type DiscoveryLink = {
+  path: string
+  en: string
+  fr: string
+}
+
 export const DISCOVERY_ROUTES = {
   indexes: [
-    { label: 'Characters', path: '/characters' },
-    { label: 'Nen abilities', path: '/abilities' },
-    { label: 'Canonical timeline', path: '/timeline' },
-    { label: 'Ship reconstruction', path: '/ship' },
+    {
+      path: '/characters',
+      en: 'Character dossiers and chapter appearances',
+      fr: 'Fiches des personnages et apparitions par chapitre',
+    },
+    {
+      path: '/abilities',
+      en: 'Nen abilities, users and documented uses',
+      fr: 'Capacités de Nen, utilisateurs et usages documentés',
+    },
+    {
+      path: '/timeline',
+      en: 'Chronology and event dossiers',
+      fr: 'Chronologie et fiches des événements',
+    },
+    {
+      path: '/relationships',
+      en: 'Factions and character relationships',
+      fr: 'Factions et relations entre personnages',
+    },
+  ],
+  experiences: [
+    {
+      path: GUIDE_PATH,
+      en: 'Public guide to modes, Nen controls and video releases',
+      fr: 'Guide public des modes, des commandes de Nen et des vidéos',
+    },
+    { path: '/ship', en: 'Interactive map of the ship', fr: 'Carte interactive du navire' },
+    { path: '/tour', en: '3D tour of the Black Whale', fr: 'Visite 3D du Black Whale' },
+    {
+      path: '/tour/modes',
+      en: 'Playable modes and simulations',
+      fr: 'Modes jouables et simulations',
+    },
+    {
+      path: '/cinema',
+      en: 'Black Whale Cinema, fan films and trailers',
+      fr: 'Black Whale Cinema, films et bandes-annonces de fans',
+    },
   ],
   method: [
-    { label: 'About and editorial method', path: '/about' },
-    { label: 'Ship reconstruction sources', path: '/tour/sources' },
+    {
+      path: '/about',
+      en: 'Editorial method, scope and reuse',
+      fr: 'Méthode éditoriale, périmètre et réutilisation',
+    },
+    {
+      path: '/tour/sources',
+      en: 'Evidence behind the ship reconstruction',
+      fr: 'Sources de la reconstitution du navire',
+    },
   ],
-  sitemap: { label: 'XML sitemap', path: '/sitemap.xml' },
-} as const
+  feeds: [
+    { path: '/sitemap.xml', en: 'XML sitemap', fr: 'Sitemap XML' },
+    { path: '/sitemap-video.xml', en: 'Video sitemap', fr: 'Sitemap vidéo' },
+    { path: '/cinema.rss', en: 'Cinema RSS', fr: 'Flux RSS du cinéma' },
+  ],
+} satisfies Record<string, DiscoveryLink[]>
 
-export const markdownDiscoveryLinks = (
-  routes: ReadonlyArray<{ label: string; path: string }>,
-  siteUrl: string,
-) => routes.map(({ label, path }) => `- [${label}](${siteUrl}${path})`).join('\n')
+export function markdownLink(label: string, url: string): string {
+  return `[${label.replace(/[[\]\\]/g, '\\$&')}](${url})`
+}
+
+export function markdownDiscoveryLinks(
+  links: readonly DiscoveryLink[],
+  locale: Locale,
+  urlFor: (path: string) => string,
+): string {
+  return links
+    .map(({ path, ...labels }) => `- ${markdownLink(labels[locale], urlFor(path))}`)
+    .join('\n')
+}

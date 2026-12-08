@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { link, t } from '$lib/i18n'
+  import { link, locale, t } from '$lib/i18n'
+  import { DISCOVERY_PATH, GUIDE_PATH, guideLabel } from '$lib/seo/discovery'
   export let navigation: Array<{ href: string; label: string }>
   const copyrightYear = new Date().getUTCFullYear()
   const REPOSITORY_URL = 'https://github.com/PISSARAW/Black-Whale'
@@ -17,6 +18,12 @@
       {#each navigation as item (item.href)}
         <li><a href={$link(item.href)}>{item.label}</a></li>
       {/each}
+      <li><a href={$link(GUIDE_PATH)}>{guideLabel[$locale]}</a></li>
+      <li>
+        <a href={$link(DISCOVERY_PATH)}
+          >{$locale === 'fr' ? 'Guide du site en texte' : 'Plain-text site guide'}</a
+        >
+      </li>
     </ul>
   </nav>
 

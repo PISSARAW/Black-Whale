@@ -41,6 +41,7 @@
   <section>
     <h2>{$t.discovery.about.scopeTitle}</h2>
     <p>{$t.discovery.about.scope(data.coverage.first, data.coverage.last)}</p>
+    {#if !data.hasChapter407Notice}<p>{$t.discovery.about.scopeReferenced407}</p>{/if}
   </section>
   <section>
     <h2>{$t.discovery.about.methodTitle}</h2>

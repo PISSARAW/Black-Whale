@@ -1,3 +1,4 @@
+import { MORENA_MODE_CHAPTER } from '$lib/tour/modePaths'
 import type { SearchDocument } from './siteSearchRanking'
 
 const PAGES = [
@@ -34,11 +35,10 @@ export function searchPages(): SearchDocument[] {
     titleEn,
     titleFr,
     href,
-    chapter: null,
+    chapter: href === '/tour/morena' ? MORENA_MODE_CHAPTER : null,
     text: `${titleEn} ${titleFr}`,
     excerpt: '',
     category: 'none',
     dated: true,
-    onlyUncapped: href === '/tour/morena',
   }))
 }

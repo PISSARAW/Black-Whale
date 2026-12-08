@@ -1,28 +1,28 @@
 <script lang="ts">
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import { goto } from '$app/navigation'
-  import { tick } from 'svelte'
+  import { onDestroy, tick } from 'svelte'
   import { link, locale, t } from '$lib/i18n'
   import { page } from '$app/stores'
   import { SiteSearchState } from '$lib/search/SiteSearchState.svelte'
   import SiteSearchResults from './SiteSearchResults.svelte'
+  import { searchResultId, searchResultsId } from '$lib/search/resultFocus'
   import { PUBLIC_FEATURES } from '$lib/config/features'
 
-  let { open = $bindable(false) }: { open?: boolean } = $props()
+  let { onClose }: { onClose: (restoreFocus?: boolean) => void } = $props()
   let query = $state('')
-  let input = $state<HTMLInputElement>()
   const search = new SiteSearchState()
   const cap = $derived($page.data.spoilerFilter?.limit ?? null)
   const response = $derived(search.responseFor(query, $locale, cap))
+  const activeResult = $derived(response?.results[search.cursor])
+  const activeResultId = $derived(activeResult ? searchResultId(search.cursor) : undefined)
 
   $effect(() => {
     const scope = `${$locale}:${cap}`
-    if (!open || (search.scope && search.scope !== scope)) search.clear()
+    if (search.scope && search.scope !== scope) search.clear()
   })
 
-  $effect(() => {
-    if (open) void tick().then(() => input?.focus())
-  })
+  onDestroy(() => search.clear())
 
   const submitSearch = () => {
     if (!search.pending) void search.run(query, $locale, cap)
@@ -93,124 +93,87 @@
     ),
   )
 
-  async function show() {
-    open = true
-    query = ''
-    await tick()
-    input?.focus()
-  }
-
-  function close() {
-    search.clear()
-    open = false
-    query = ''
-  }
-
   function navigate(href: string) {
-    close()
-    goto($link(href))
-  }
-
-  function handleGlobalKeydown(event: KeyboardEvent) {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault()
-      if (open) close()
-      else show()
-    } else if (event.key === 'Escape' && open) {
-      close()
-    }
+    onClose(false)
+    void goto($link(href))
   }
 
   function activateInput() {
     if (!query.trim() && results[0]) return navigate(results[0].href)
-    const selected = response?.results[search.cursor]
-    if (selected) navigate(selected.href)
+    if (activeResult) navigate(activeResult.href)
     else submitSearch()
   }
 
   function handleInputKeydown(event: KeyboardEvent) {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    if (event.isComposing) return
+    if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && response?.results.length) {
       event.preventDefault()
-      search.move(event.key === 'ArrowDown' ? 1 : -1, response?.results.length ?? 0)
+      search.move(event.key === 'ArrowDown' ? 1 : -1, response.results.length)
+      const id = searchResultId(search.cursor)
+      void tick().then(() => document.getElementById(id)?.scrollIntoView({ block: 'nearest' }))
     }
     if (event.key !== 'Enter') return
     event.preventDefault()
     activateInput()
   }
-
-  function handleBackdropClick(event: MouseEvent) {
-    if (event.target === event.currentTarget) close()
-  }
 </script>
 
-<svelte:window onkeydown={handleGlobalKeydown} />
-
-{#if open}
-  <div class="command-backdrop" role="presentation" onclick={handleBackdropClick}>
-    <div
-      class="command-dialog"
-      role="dialog"
-      tabindex="-1"
-      aria-modal="true"
-      aria-label={$t.palette.dialogLabel}
+<div class="command-dialog">
+  <div class="command-search">
+    <span aria-hidden="true">⌕</span>
+    <label class="sr-only" for="command-query">{$t.palette.searchLabel}</label>
+    <input
+      id="command-query"
+      data-navigation-initial-focus
+      role="combobox"
+      aria-expanded={Boolean(response?.results.length)}
+      aria-controls={response?.results.length ? searchResultsId : undefined}
+      aria-activedescendant={activeResultId}
+      bind:value={query}
+      onkeydown={handleInputKeydown}
+      oninput={() => search.clear()}
+      maxlength={160}
+      placeholder={$t.palette.placeholder}
+      autocomplete="off"
+    />
+    <button
+      type="button"
+      class="command-close"
+      aria-label={$t.common.close}
+      onclick={() => onClose()}
     >
-      <div class="command-search">
-        <span aria-hidden="true">⌕</span>
-        <label class="sr-only" for="command-query">{$t.palette.searchLabel}</label>
-        <input
-          id="command-query"
-          bind:this={input}
-          bind:value={query}
-          onkeydown={handleInputKeydown}
-          oninput={() => search.clear()}
-          maxlength={160}
-          placeholder={$t.palette.placeholder}
-          autocomplete="off"
-        />
-        <kbd>ESC</kbd>
-      </div>
-
-      <div class="command-results" aria-live="polite">
-        {#if query.trim()}
-          <SiteSearchResults
-            {response}
-            pending={search.pending}
-            error={search.error}
-            cursor={search.cursor}
-            onSearch={submitSearch}
-            onPick={navigate}
-          />
-        {/if}
-        {#if results.length}
-          {#each results as item, index (item.href)}
-            <button type="button" class:featured={index === 0} onclick={() => navigate(item.href)}>
-              <span class="command-code">{item.code}</span>
-              <span><strong>{item.label}</strong><small>{item.group}</small></span>
-              <i aria-hidden="true"><MangaIcon name="arrowUpRight" /></i>
-            </button>
-          {/each}
-        {/if}
-      </div>
-
-      <footer>
-        <span>{$t.palette.enterHint}</span><span>{$t.palette.shortcutHint}</span>
-      </footer>
-    </div>
+      <span aria-hidden="true">×</span>
+    </button>
   </div>
-{/if}
+
+  <div class="command-results">
+    {#if query.trim()}
+      <SiteSearchResults
+        {response}
+        pending={search.pending}
+        error={search.error}
+        cursor={search.cursor}
+        onSearch={submitSearch}
+        onPick={navigate}
+      />
+    {/if}
+    {#if results.length}
+      {#each results as item, index (item.href)}
+        <button type="button" class:featured={index === 0} onclick={() => navigate(item.href)}>
+          <span class="command-code">{item.code}</span>
+          <span><strong>{item.label}</strong><small>{item.group}</small></span>
+          <i aria-hidden="true"><MangaIcon name="arrowUpRight" /></i>
+        </button>
+      {/each}
+    {/if}
+  </div>
+
+  <footer>
+    <span>{$t.palette.enterHint}</span><span>{$t.palette.shortcutHint}</span>
+  </footer>
+</div>
 
 <style>
-  .command-backdrop {
-    position: fixed;
-    z-index: 150;
-    inset: 0;
-    display: grid;
-    place-items: start center;
-    padding: clamp(5rem, 13vh, 8rem) 1rem 1rem;
-    background: rgba(2, 5, 7, 0.72);
-    backdrop-filter: blur(14px);
-    animation: fade 0.18s ease-out;
-  }
   .command-dialog {
     width: min(42rem, 100%);
     overflow: hidden;
@@ -245,15 +208,23 @@
   input::placeholder {
     color: var(--text-faint);
   }
-  kbd {
-    padding: 0.25rem 0.35rem;
-    border: 1px solid var(--line-default);
-    border-radius: 0.25rem;
-    color: var(--text-faint);
-    font: 0.52rem/1 var(--font-mono);
+  input:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 3px;
+  }
+  .command-close {
+    display: grid;
+    min-width: 44px;
+    min-height: 44px;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1.5rem;
   }
   .command-results {
-    max-height: min(28rem, 58vh);
+    max-height: min(28rem, 58dvh);
     overflow-y: auto;
     padding: 0.5rem;
   }
@@ -314,11 +285,6 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  @keyframes fade {
-    from {
-      opacity: 0;
-    }
-  }
   @keyframes enter {
     from {
       opacity: 0;
@@ -326,7 +292,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .command-backdrop,
     .command-dialog {
       animation: none;
     }

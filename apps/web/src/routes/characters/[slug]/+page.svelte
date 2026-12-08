@@ -5,6 +5,7 @@
   import { hatsuById } from '$lib/nen/hatsuRegistry.js'
   import { activeHatsu, activateHatsu } from '$lib/nen/hatsuState.js'
   import Seo from '$lib/components/Seo.svelte'
+  import Recommendations from '$lib/cinema/Recommendations.svelte'
   import ProphecyPoem from '$lib/components/ProphecyPoem.svelte'
   import {
     articleSchema,
@@ -185,7 +186,7 @@
         </div>{/if}
     </dl>
   </header>
-
+  <Recommendations character={character.id} />
   {#if character.sources.length}
     <section class="summary-sources" aria-labelledby="summary-sources-title">
       <h2 id="summary-sources-title">{$t.discovery.sources}</h2>

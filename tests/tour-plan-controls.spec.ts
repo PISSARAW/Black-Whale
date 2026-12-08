@@ -62,13 +62,16 @@ test('at 320 px keyboard panning leaves the room index and navigation available'
   const dialog = await enterPlan(page)
   const levels = dialog.getByRole('combobox', { name: 'Niveau à afficher' })
   await levels.selectOption('tier-2')
+  const surface = dialog.locator('.pan-surface')
+  // Changing decks remounts the viewport. Let its first resize lay out the
+  // unzoomed plan before sending the zoom key.
+  await expect(surface).toHaveCSS('transform', /^matrix\(1, 0, 0, 1, /)
   const zoom = dialog.getByRole('button', { name: 'Agrandir', exact: true })
   await zoom.focus()
   await page.keyboard.press('Enter')
   await expect(dialog.getByRole('button', { name: 'Voir tout le plan' })).toContainText('140%')
   const controls = dialog.getByRole('group', { name: 'Déplacement dans le plan' })
   const left = controls.getByRole('button', { name: 'Déplacer la vue vers la gauche' })
-  const surface = dialog.locator('.pan-surface')
   const x = async () => (await surface.boundingBox())!.x
   const before = await x()
   if (isMobile) await left.focus()

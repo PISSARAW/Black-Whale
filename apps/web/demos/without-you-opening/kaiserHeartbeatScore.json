@@ -1,0 +1,10 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    { "speaker": "kaiser", "at": 0.24, "text": "Say something’s wrong with the prince. We’ll come as a team to watch her.", "speed": 1.06 },
+    { "speaker": "kaiser", "at": 4.96, "text": "I want to help you and the prince.", "speed": 0.97 },
+    { "speaker": "kaiser", "at": 8.15, "text": "Your music showed me people can change. Maybe even the king would reconsider.", "speed": 1.02 },
+    { "speaker": "melody-thought", "at": 16.75, "text": "Too steady. Could someone be controlling him?", "speed": 1.04, "quiet": true }
+  ]
+}

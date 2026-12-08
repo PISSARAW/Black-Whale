@@ -1,0 +1,11 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    { "speaker": "kaiser", "at": 0.52, "text": "They’ve worked out that Melody helped with the escape.", "speed": 1.03 },
+    { "speaker": "kaiser", "at": 3.84, "text": "They could charge you as an accomplice. That could cost you your life.", "speed": 0.99 },
+    { "speaker": "kacho", "at": 8.72, "text": "If one of them falls, Fugetsu has one fewer rival.", "speed": 1.05 },
+    { "speaker": "kaiser", "at": 12.22, "text": "They’re holding back. Each of them has to wonder who the others are targeting.", "speed": 1.08 },
+    { "speaker": "melody", "at": 16.89, "text": "My music was meant to heal.", "speed": 0.94, "quiet": true }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "guard",
+      "at": 3.21,
+      "text": "She had no ID. A few of the soldiers recognized her.",
+      "speed": 1.0,
+      "quiet": true
+    },
+    {
+      "speaker": "mizaistom",
+      "at": 7.79,
+      "text": "Keep this quiet.",
+      "speed": 0.94,
+      "quiet": true
+    },
+    {
+      "speaker": "mizaistom",
+      "at": 11.71,
+      "text": "You’re all right now. Can you help me understand what happened?",
+      "speed": 0.91,
+      "quiet": true
+    }
+  ]
+}

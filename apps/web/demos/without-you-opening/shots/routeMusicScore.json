@@ -1,0 +1,22 @@
+{
+  "la-note-ouvre-l-issue": {
+    "duration": 15,
+    "attack": 0.69,
+    "tables": 4.5,
+    "threshold": 10.125,
+    "muffle": [8.7, 11.6]
+  },
+  "le-monde-derriere-les-bouchons": {
+    "duration": 12.5,
+    "offset": 7.2,
+    "seal": 2.55,
+    "crossing": 7.28,
+    "touch": 9.42
+  },
+  "la-camera-hesite-avec-keeney": {
+    "duration": 12.5,
+    "launch": 0.92,
+    "impact": 4.06,
+    "pan": 5.63
+  }
+}

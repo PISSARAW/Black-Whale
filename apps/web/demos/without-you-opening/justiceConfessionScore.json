@@ -1,0 +1,10 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    { "speaker": "kaiser", "at": 0.91, "text": "If you agree, I’ll make the preparations myself.", "speed": 0.99 },
+    { "speaker": "melody", "at": 4.52, "text": "If it goes wrong, you could die too. Why go that far?", "speed": 0.99, "quiet": true },
+    { "speaker": "kaiser", "at": 8.92, "text": "Because I have feelings for you, Melody.", "speed": 0.92 },
+    { "speaker": "kaiser", "at": 12.68, "text": "At night, I keep thinking about you. And about your music.", "speed": 0.96 }
+  ]
+}

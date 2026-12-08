@@ -1,0 +1,46 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "kacho",
+      "at": 3.04,
+      "text": "Melody. Help me study.",
+      "speed": 0.98
+    },
+    {
+      "speaker": "kacho",
+      "at": 11.67,
+      "text": "What's your best subject?",
+      "speed": 0.98
+    },
+    {
+      "speaker": "melody",
+      "at": 13.2,
+      "text": "Music, I suppose.",
+      "speed": 0.94
+    },
+    {
+      "speaker": "kacho",
+      "at": 15.76,
+      "text": "Forget it. You can go.",
+      "speed": 1.04
+    }
+  ],
+  "signals": [
+    {
+      "start": 6.12,
+      "end": 11.36,
+      "caption": "Can you hear this? If you can, say ‘music.’",
+      "show": [7.36, 11.43],
+      "code": ". . . .   .   . -   . - .       - -   .       . . .   . -   - . - -       - -   . . -   . . .   . .   - . - ."
+    },
+    {
+      "start": 14.55,
+      "end": 19.36,
+      "caption": "Kitchen cupboard. Bottom shelf, back left.",
+      "show": [16.04, 19.83],
+      "code": "- . -   . .   -   - . - .   . . . .   .   - .       - . . .   - - -   -   -   - - -   - -       . - . .   .   . . - .   -       - . . .   . -   - . - .   - . -"
+    }
+  ]
+}

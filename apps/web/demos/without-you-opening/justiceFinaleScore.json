@@ -1,0 +1,305 @@
+{
+  "fps": 24,
+  "duration": 268,
+  "dialogue": [
+    {
+      "at": 0.75,
+      "speaker": "guard",
+      "text": "You have ten minutes. This conversation will be recorded. Court-appointed attorneys will be present.",
+      "speed": 1.07
+    },
+    {
+      "at": 8.5,
+      "speaker": "zhang",
+      "text": "I wanted to pay my respects in person. Your performance was extraordinary. I’d like to hear it again.",
+      "speed": 1.03
+    },
+    {
+      "at": 17.16,
+      "speaker": "zhang",
+      "text": "And I’d like you to have this.",
+      "speed": 1
+    },
+    {
+      "at": 20.1,
+      "speaker": "attorney",
+      "text": "Do you accept the gift?",
+      "speed": 0.99
+    },
+    {
+      "at": 23.15,
+      "speaker": "melody",
+      "text": "I do. Thank you.",
+      "speed": 0.94
+    },
+    {
+      "at": 25.37,
+      "speaker": "zhang",
+      "text": "I made it myself.",
+      "speed": 0.99
+    },
+    {
+      "at": 28.24,
+      "speaker": "vantine",
+      "text": "I’m Vantine. The Fourth Prince sent me to negotiate. He invites you to his quarters.",
+      "speed": 1.02
+    },
+    {
+      "at": 36.31,
+      "speaker": "melody",
+      "text": "I’m honored, but it isn’t mine to decide.",
+      "speed": 0.98
+    },
+    {
+      "at": 40.08,
+      "speaker": "vantine",
+      "text": "Would you play again if it were up to you?",
+      "speed": 1.0
+    },
+    {
+      "at": 43.6,
+      "speaker": "melody",
+      "text": "Under the right circumstances, yes.",
+      "speed": 1.04
+    },
+    {
+      "at": 46.37,
+      "speaker": "melody",
+      "text": "Then we could negotiate right here.",
+      "speed": 0.98
+    },
+    {
+      "at": 49.31,
+      "speaker": "vantine",
+      "text": "I’m sorry. What do you mean?",
+      "speed": 0.98
+    },
+    {
+      "at": 53.31,
+      "speaker": "melody-thought",
+      "text": "He’s genuinely confused. That leaves three.",
+      "speed": 0.99,
+      "quiet": true
+    },
+    {
+      "at": 58.24,
+      "speaker": "melody",
+      "text": "Put the banquet plan on hold. We need to find out what’s happening to Fugetsu. Can you get me released?",
+      "speed": 1.04
+    },
+    {
+      "at": 67.18,
+      "speaker": "kaiser",
+      "text": "If we release you, we can’t refuse the princes’ summons. Benjamin’s men are already waiting outside.",
+      "speed": 1.02
+    },
+    {
+      "at": 75.4,
+      "speaker": "melody",
+      "text": "Then go to Room Ten Fourteen. Tell Kurapika everything. Please hurry.",
+      "speed": 1.01
+    },
+    {
+      "at": 83.36,
+      "speaker": "kacho",
+      "text": "I saw it while she was changing. It wasn’t there before we tried to escape.",
+      "speed": 1.0
+    },
+    {
+      "at": 91.36,
+      "speaker": "melody",
+      "text": "I think she’s been marked by Nen. Think about what she said yesterday.",
+      "speed": 1.0,
+      "quiet": true
+    },
+    {
+      "at": 96.48,
+      "speaker": "fugetsu-thought",
+      "text": "I can open it again and again!",
+      "speed": 1.0,
+      "quiet": true
+    },
+    {
+      "at": 101.38,
+      "speaker": "melody",
+      "text": "If two doors appear, one could be a trap. She needs to see the difference before she uses it again.",
+      "speed": 1.02
+    },
+    {
+      "at": 109.25,
+      "speaker": "kacho",
+      "text": "Luzurus. What if it’s his Guardian Spirit Beast?",
+      "speed": 0.99
+    },
+    {
+      "at": 113.5,
+      "speaker": "melody",
+      "text": "If it is, he might not even know.",
+      "speed": 0.96
+    },
+    {
+      "at": 117.31,
+      "speaker": "kacho",
+      "text": "The lifeboat. Getty can already reach it. We could turn the escape route against him.",
+      "speed": 1.03
+    },
+    {
+      "at": 122.23,
+      "speaker": "melody",
+      "text": "She has to visit his bedroom first.",
+      "speed": 0.98
+    },
+    {
+      "at": 126.24,
+      "speaker": "kaiser",
+      "text": "Then give her a reason to visit several princes. I’ll escort her myself.",
+      "speed": 1.04
+    },
+    {
+      "at": 134.35,
+      "speaker": "kaiser",
+      "text": "Prince Kacho left letters. Her wish was for Fugetsu to deliver them in person.",
+      "speed": 1.01
+    },
+    {
+      "at": 142.35,
+      "speaker": "fugetsu",
+      "text": "Thank you for seeing me, brother. May I come closer?",
+      "speed": 0.97
+    },
+    {
+      "at": 151.27,
+      "speaker": "benjamin",
+      "text": "There’s nothing political in this. Have you found Musse?",
+      "speed": 0.98
+    },
+    {
+      "at": 154.48,
+      "speaker": "kaiser",
+      "text": "Not yet.",
+      "speed": 1.0
+    },
+    {
+      "at": 155.65,
+      "speaker": "benjamin",
+      "text": "His disappearance gives us no grounds for special martial law.",
+      "speed": 1.04
+    },
+    {
+      "at": 166.51,
+      "speaker": "luzurus",
+      "text": "I’m sorry about your sister.",
+      "speed": 0.96
+    },
+    {
+      "at": 169.23,
+      "speaker": "fugetsu",
+      "text": "Thank you.",
+      "speed": 0.91
+    },
+    {
+      "at": 176.33,
+      "speaker": "luzurus",
+      "text": "Did she send the same thing to everyone?",
+      "speed": 0.99
+    },
+    {
+      "at": 179.44,
+      "speaker": "fugetsu",
+      "text": "She didn’t tell me what was in them.",
+      "speed": 0.98
+    },
+    {
+      "at": 182.29,
+      "speaker": "luzurus",
+      "text": "I’ll leave this with Justice.",
+      "speed": 0.99
+    },
+    {
+      "at": 186.22,
+      "speaker": "kaiser",
+      "text": "We can stop if you’re tired.",
+      "speed": 0.99
+    },
+    {
+      "at": 188.67,
+      "speaker": "fugetsu",
+      "text": "I can keep going.",
+      "speed": 1.02
+    },
+    {
+      "at": 190.45,
+      "speaker": "basho",
+      "text": "Prince Fugetsu? I’m Basho. I know Melody.",
+      "speed": 1.01
+    },
+    {
+      "at": 194.26,
+      "speaker": "basho",
+      "text": "Here. Carry this with you for a while.",
+      "speed": 0.99
+    },
+    {
+      "at": 197.96,
+      "speaker": "fugetsu",
+      "text": "That’s very kind. Thank you.",
+      "speed": 0.98
+    },
+    {
+      "at": 201.32,
+      "speaker": "kaiser",
+      "text": "She reached Luzurus’s bedroom. We have what we needed.",
+      "speed": 0.99
+    },
+    {
+      "at": 205.22,
+      "speaker": "melody",
+      "text": "Basho has bought her some time. What she needs now is rest.",
+      "speed": 0.98
+    },
+    {
+      "at": 214.31,
+      "speaker": "kacho",
+      "text": "Then tomorrow night. It can wait until she has her strength back.",
+      "speed": 0.99
+    },
+    {
+      "at": 222.27,
+      "speaker": "kurapika",
+      "text": "We could make your letter public. If the princes hear how Kacho felt, it might slow this down.",
+      "speed": 1.0
+    },
+    {
+      "at": 232.52,
+      "speaker": "kaiser",
+      "text": "How is she?",
+      "speed": 0.98
+    },
+    {
+      "at": 235.08,
+      "speaker": "kacho",
+      "text": "Still asleep.",
+      "speed": 0.91
+    },
+    {
+      "at": 239.48,
+      "speaker": "kacho",
+      "text": "Melody… what if I’m the one draining her?",
+      "speed": 0.91,
+      "quiet": true
+    },
+    {
+      "at": 247.23,
+      "speaker": "melody",
+      "text": "She needs you, Kacho. Stay with her.",
+      "speed": 0.94,
+      "quiet": true
+    },
+    {
+      "at": 254.55,
+      "speaker": "kaiser",
+      "text": "We’ll keep preparing. Then we’ll see where we stand after Halkenburg’s funeral.",
+      "speed": 0.99
+    }
+  ]
+}

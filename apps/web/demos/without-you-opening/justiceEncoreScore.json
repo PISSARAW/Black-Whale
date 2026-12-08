@@ -1,0 +1,11 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    { "speaker": "melody", "at": 0.49, "text": "If they knew covering their ears was enough, would they back off?", "speed": 1.15, "quiet": true },
+    { "speaker": "kaiser", "at": 4.52, "text": "It depends what you tell them. We could make them bid for the real performance.", "speed": 1.15 },
+    { "speaker": "melody", "at": 8.86, "text": "Then they’re asking me to help them kill someone.", "speed": 1.01 },
+    { "speaker": "kaiser", "at": 12.75, "text": "Fugetsu comes first. We can use their invitations against them.", "speed": 1.07 },
+    { "speaker": "kaiser", "at": 16.79, "text": "We take out the higher-ranked princes ourselves.", "speed": 1.00 }
+  ]
+}

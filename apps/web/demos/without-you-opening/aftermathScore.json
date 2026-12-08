@@ -1,0 +1,14 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "kacho",
+      "at": 2.8,
+      "text": "Tell Father to move my seat. That R. G. Foundation man keeps leering.",
+      "speed": 1.15
+    },
+    { "speaker": "guard", "at": 7.56, "text": "Yes, Your Highness." },
+    { "speaker": "melody-thought", "at": 12.74, "text": "Is she putting on an act?", "quiet": true }
+  ]
+}

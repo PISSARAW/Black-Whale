@@ -1,0 +1,11 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    { "speaker": "kacho", "at": 0.38, "text": "Would it ease the strain if Fugetsu knew the truth?", "speed": 1.02, "quiet": true },
+    { "speaker": "melody", "at": 4.58, "text": "What have I done?", "speed": 0.89, "quiet": true },
+    { "speaker": "kacho", "at": 7.65, "text": "Melody. Pull yourself together.", "speed": 1.04 },
+    { "speaker": "kacho", "at": 9.79, "text": "I made my choice. I don’t regret it.", "speed": 1.12, "quiet": true },
+    { "speaker": "kacho", "at": 12.26, "text": "If we can’t escape, we’ll fight. I’ll make Fugetsu king.", "speed": 1.05 }
+  ]
+}

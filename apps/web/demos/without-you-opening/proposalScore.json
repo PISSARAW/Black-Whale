@@ -1,0 +1,30 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "kacho",
+      "at": 0.66,
+      "text": "Mother, could we put on a show at Sunday's banquet?",
+      "speed": 1.0
+    },
+    {
+      "speaker": "kacho",
+      "at": 4.13,
+      "text": "Fugetsu and I could play the glass harp. Melody could play the flute.",
+      "speed": 1.02
+    },
+    {
+      "speaker": "seiko",
+      "at": 8.98,
+      "text": "That's a lovely idea. I'll speak to your father.",
+      "speed": 0.96
+    },
+    {
+      "speaker": "kacho",
+      "at": 12.77,
+      "text": "You don't have to worry about me. I'll face the contest with dignity.",
+      "speed": 0.95
+    }
+  ]
+}

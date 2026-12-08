@@ -1,0 +1,19 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "melody",
+      "at": 2.55,
+      "text": "Mizaistom sent instructions. He put you in charge.",
+      "speed": 1.23,
+      "quiet": true
+    },
+    {
+      "speaker": "kaiser",
+      "at": 15.18,
+      "text": "You’ll have an escort for seventy-two hours. You can still attend Sunday’s banquet.",
+      "speed": 1.08
+    }
+  ]
+}

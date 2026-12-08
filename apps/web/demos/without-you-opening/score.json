@@ -1,0 +1,8 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    { "speaker": "attendant", "at": 13.15, "text": "One at a time, Your Highness." },
+    { "speaker": "kacho", "at": 16.53, "text": "She can walk me to the door." }
+  ]
+}

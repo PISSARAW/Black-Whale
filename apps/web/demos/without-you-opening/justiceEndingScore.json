@@ -1,0 +1,31 @@
+{
+  "fps": 24,
+  "duration": 152,
+  "dialogue": [
+    { "speaker": "kacho-thought", "at": 0.22, "text": "I have to convince Getty. The four eldest princes have to go.", "speed": 1.00, "quiet": true },
+    { "speaker": "kaiser", "at": 4.25, "text": "Head back to Interrogation Room One. I’ll meet you at the door. I can’t walk through walls.", "speed": 1.03 },
+    { "speaker": "kacho", "at": 10.28, "text": "Aren’t you going to interrogate me first?", "speed": 0.98 },
+    { "speaker": "kaiser", "at": 14.28, "text": "I’m worried about your sister. And if you’ve decided to keep quiet, I know better than to press you.", "speed": 1.01 },
+    { "speaker": "kaiser", "at": 20.66, "text": "This wing is the safest place on the ship.", "speed": 1.00 },
+    { "speaker": "kaiser", "at": 24.32, "text": "Steiner, a word.", "speed": 0.96 },
+    { "speaker": "kaiser", "at": 27.18, "text": "If the royal troops come here, press this. It can only be done from outside.", "speed": 1.02 },
+    { "speaker": "kaiser", "at": 32.15, "text": "Under special martial law, the army could take over the Bureau in minutes.", "speed": 1.03 },
+    { "speaker": "steiner", "at": 36.42, "text": "Understood, sir.", "speed": 0.99 },
+    { "speaker": "kacho", "at": 39.13, "text": "Getty?", "speed": 0.91 },
+    { "speaker": "kacho", "at": 43.36, "text": "Getty!", "speed": 0.97 },
+    { "speaker": "kacho-thought", "at": 46.48, "text": "The entrance should’ve disappeared if she went through alone. Could she be hiding in there?", "speed": 1.01, "quiet": true },
+    { "speaker": "fugetsu", "at": 54.70, "text": "Katty?", "speed": 1.02 },
+    { "speaker": "kacho", "at": 56.52, "text": "Thank goodness. Are you all right? What happened?", "speed": 1.03 },
+    { "speaker": "fugetsu", "at": 61.35, "text": "Katty, listen! I used to get one try a day. Now I can open the door again and again!", "speed": 1.08 },
+    { "speaker": "fugetsu", "at": 72.13, "text": "I can open the way back on my own, too. We could find a way out together!", "speed": 1.09 },
+    { "speaker": "kacho", "at": 79.28, "text": "Getty, are you sure you’re all right?", "speed": 0.95 },
+    { "speaker": "fugetsu", "at": 83.13, "text": "I feel better every time I use it. You’ve looked after me our whole lives, Katty. Let me look after you now.", "speed": 1.06 },
+    { "speaker": "kacho", "at": 94.40, "text": "All right. Let’s rest for a while.", "speed": 0.96 },
+    { "speaker": "fugetsu", "at": 97.28, "text": "But I feel fine!", "speed": 1.02 },
+    { "speaker": "kacho", "at": 99.22, "text": "I want you to stay here with me for a while.", "speed": 0.93, "quiet": true },
+    { "speaker": "kacho", "at": 111.54, "text": "She went limp as soon as she lay down. I couldn’t tell what was wrong.", "speed": 1.00 },
+    { "speaker": "melody", "at": 122.12, "text": "Kaiser can time my visits with your interview. I’ll look at her when we pass in the hall.", "speed": 1.07, "quiet": true },
+    { "speaker": "melody-thought", "at": 146.21, "text": "Her aura’s almost gone. She needs help now.", "speed": 1.00, "quiet": true },
+    { "speaker": "guard", "at": 150.04, "text": "This way, please.", "speed": 0.97 }
+  ]
+}

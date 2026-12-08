@@ -1,0 +1,41 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "keeney",
+      "at": 3.03,
+      "text": "Last night, my En picked up someone coming out of Kacho’s bed. Like through a hatch.",
+      "speed": 1.07,
+      "quiet": true
+    },
+    {
+      "speaker": "melody",
+      "at": 7.91,
+      "text": "Did you recognize them?",
+      "speed": 1.13,
+      "quiet": true
+    },
+    {
+      "speaker": "keeney",
+      "at": 9.44,
+      "text": "No. I think it was Fugetsu.",
+      "speed": 1.06,
+      "quiet": true
+    },
+    {
+      "speaker": "keeney",
+      "at": 11.61,
+      "text": "That ability could get them out. If the others find out it’s all her beast can do, she’ll be a target.",
+      "speed": 1.17,
+      "quiet": true
+    },
+    {
+      "speaker": "melody-thought",
+      "at": 17.12,
+      "text": "And we still haven’t seen Kacho’s beast.",
+      "speed": 1.01,
+      "quiet": true
+    }
+  ]
+}

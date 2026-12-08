@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <title>Without You</title>
+  <link rel="icon" href="data:," />
+  <style>
+    body { margin: 0; background: #09090c; }
+    canvas { display: block; width: 100%; height: auto; }
+  </style>
+  <script type="module">
+    import { startCapture } from './capture.ts'
+    import { build, duration } from './__shot__.ts'
+    startCapture({ build, duration })
+  </script>
+</html>

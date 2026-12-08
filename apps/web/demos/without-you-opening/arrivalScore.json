@@ -1,0 +1,13 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "fugetsu-thought",
+      "at": 4.12,
+      "text": "We used to pretend this tunnel could take us anywhere. Maybe it can take me to Kacho.",
+      "quiet": true,
+      "speed": 1.16
+    }
+  ]
+}

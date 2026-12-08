@@ -1,0 +1,28 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    { "speaker": "caller", "at": 0.29, "text": "Welcome to our first Sunday evening banquet.", "speed": 0.99 },
+    { "speaker": "fugetsu", "at": 7.57, "text": "They’re keeping the same order?", "speed": 0.98 },
+    { "speaker": "fugetsu", "at": 14.48, "text": "Aren’t you nervous, Kaa-chin?", "speed": 0.92 },
+    { "speaker": "kacho", "at": 16.92, "text": "Not really.", "speed": 0.94 }
+  ],
+  "piano": [
+    { "at": 10.34, "left": [50], "right": [66], "hold": 0.56 },
+    { "at": 10.78, "left": [], "right": [69], "hold": 0.48 },
+    { "at": 11.18, "left": [45], "right": [73], "hold": 0.66 },
+    { "at": 11.77, "left": [], "right": [71], "hold": 0.53 },
+    { "at": 12.19, "left": [47], "right": [66, 69], "hold": 0.72 },
+    { "at": 12.84, "left": [], "right": [66], "hold": 0.46 },
+    { "at": 13.21, "left": [43], "right": [67], "hold": 0.74 },
+    { "at": 13.84, "left": [], "right": [69], "hold": 0.59 },
+    { "at": 14.31, "left": [50], "right": [74], "hold": 1.03 },
+    { "at": 15.26, "left": [47], "right": [71], "hold": 0.78 },
+    { "at": 16.0, "left": [], "right": [69], "hold": 0.5 },
+    { "at": 16.42, "left": [43], "right": [67], "hold": 0.65 },
+    { "at": 17.0, "left": [], "right": [66], "hold": 0.69 },
+    { "at": 17.58, "left": [45], "right": [64, 67], "hold": 1.12 },
+    { "at": 18.73, "left": [], "right": [73], "hold": 0.7 },
+    { "at": 19.57, "left": [50], "right": [66, 69], "hold": 1.8 }
+  ]
+}

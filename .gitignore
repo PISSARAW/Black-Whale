@@ -26,6 +26,13 @@ apps/*/vite.config.ts.timestamp-*.mjs
 /output/
 /apps/*/output/
 
+# Local audio source and alternate Power Cleaners renders.
+/Boku o kaeru Katsu tame ni.mp3
+/apps/web/demos/sarasa/power-cleaners/clean-change-pink-*.mp4
+!/apps/web/demos/sarasa/power-cleaners/clean-change-pink-14-actions.mp4
+!/apps/web/demos/sarasa/power-cleaners/clean-change-pink-meteor-city.mp4
+!/apps/web/demos/sarasa/power-cleaners/clean-change-pink-meteor-city-transformation-continue.mp4
+
 # Playwright
 test-results/
 playwright-report/
@@ -37,6 +44,8 @@ coverage/
 # reconstruit par `python -m venv .venv`, il contient des binaires compilés
 # pour la machine qui l'a créé, et il n'a rien à faire dans l'historique.
 .venv/
+__pycache__/
+*.pyc
 
 # Written by infrastructure/hetzner/deploy.sh, one line per release. It
 # describes the host it was deployed on, not the code, and deploy.sh refuses a

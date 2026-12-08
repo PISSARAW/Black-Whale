@@ -1,0 +1,10 @@
+{
+  "ruelle": {"frame": 7425, "seconds": 24, "title": "Le chemin des trois", "theme": ["La comète", 15, 3.5, 15, 0.13]},
+  "crt": {"frame": 8201, "seconds": 20, "title": "La lumière du téléviseur"},
+  "seuil-toit": {"frame": 16391, "seconds": 4, "title": "Après les applaudissements"},
+  "toit": {"frame": 16391, "seconds": 24, "title": "Sur le toit", "existing": "direction/Meteor-City-Le-Toit-Au-Couchant.mp4"},
+  "nuit": {"frame": 16391, "seconds": 24, "title": "Une page de plus"},
+  "chaise-occupee": {"frame": 19871, "seconds": 32, "title": "La place de Salassa", "theme": ["On joue dimanche", 17, 3, 10, 0.14]},
+  "chaise-vide": {"frame": 20889, "seconds": 18, "title": "La place vide"},
+  "seuil-nef": {"frame": 28651, "seconds": 24, "title": "Faire de la place"}
+}

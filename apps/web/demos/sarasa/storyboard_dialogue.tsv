@@ -1,0 +1,67 @@
+A01	0.2	2.3	Sh	Ne t’approche pas du garçon qui me plaît !
+A01	2.5	5.85	P	Tu t’intéresses à lui depuis que tu connais ses revenus. Moi, il m’a fallu du temps pour tomber amoureuse !
+A02	1.2	2.5	Extra	On n’entend plus rien !
+A03	0.3	1.6	Extra	L’image aussi s’est arrêtée.
+A03	1.9	3.5	M	Vous avez vu ? Ça doit être une panne.
+A04	0.1	1.3	K	Que se passe-t-il, mon père ?
+A04	1.4	5.0	L	La cassette du doublage est coincée. Il faut couper la bande emmêlée pour la sortir. Ça prendra du temps.
+A04	5.2	6.9	K	Vous pourriez me prêter votre micro ?
+A05	0.0	3.3	U	Allez, Kouroro ! Montre-nous la suite ! À moins que ce soit déjà fini ?
+A05	3.5	4.6	M	Tais-toi !
+A06	0.2	4.4	K	Excusez-moi ! J’ai mangé pendant la pause, et j’ai dû courir aux toilettes.
+A06	4.6	8.8	K	Vous avez arrêté la projection pendant mon absence ? Où en étions-nous ? Clean Blue ?
+A07	0.1	1.9	Extra	C’est la voix de Clean Yellow !
+A07	2.0	5.6	K	Nous partions sauver Clean Pink. Elle est tombée dans le piège du monstre Grafino !
+A07	6.0	8.6	Extra	Il fait aussi la voix de Clean Blue ?
+A07	8.7	11.4	Extra	Et celles de Red, de Green et du monstre !
+A08	0.1	2.8	K	On reprend la mission dans trois secondes ! Vous êtes prêts ?
+A08	3.1	3.8	G	3 !
+A08	4.1	4.8	G	2 !
+A08	5.1	5.9	G	1 !
+A09	0.2	2.2	K	Le repaire est par là. Suis-moi, Green !
+A09	2.35	4.3	K	Attends, Red ! Il faut partir tous ensemble !
+A09	4.55	6.5	Sh	Pink s’est laissé distraire par un beau garçon !
+A09	6.6	8.8	S	Et toi ? Tu lui faisais aussi les yeux doux !
+A10a	0.0	3.8	K	Et bientôt, tous les humains prendront les couleurs des ténèbres !
+A10b	0.25	1.55	Extra	J’ai peur !
+A10c	0.10	1.25	P	On effacera tes impuretés !
+A10c	1.30	2.75	K	Réunissons nos Clean Powers !
+A10c	2.85	3.95	G	Nettoyage !
+B01	0.1	2.55	F	Tu as vu comme tout le monde était content, Kouroro ?
+B01	2.65	5.8	K	C’est grâce à toutes les trois. Sans elles, je n’aurais rien fait.
+B03	0.2	2.2	F	Rien ne t’oblige à aller parler à Uvô.
+B03	2.3	4.8	K	Si. J’ai utilisé sa cassette. Il faut régler ça.
+B04	0.7	4.8	S	Kouroro, tu es incroyable ! Je m’étais complètement trompé sur toi !
+B05	0.4	2.9	S	Je viens de doubler Uvô !
+B06	0.15	2.65	U	Il reste d’autres épisodes sur la cassette ?
+B06	2.85	5.4	K	Oui. Je n’ai pas tout vu, mais il y en a au moins huit.
+B06	5.55	7.8	U	Laisse-moi faire les voix des prochains monstres !
+B07	0.1	1.1	N	Moi, Green !
+B07	1.2	2.25	Fe	Moi, Yellow !
+B07	2.35	3.4	Ph	Moi, Blue !
+B07	3.5	4.45	Extra	Le professeur !
+B07	4.55	5.65	F	Le roi des Makuro !
+B07	5.75	6.95	M	Je ne veux doubler personne.
+B08	0.4	5.7	U	Aujourd’hui, ce que tu m’as mis m’a fait plus d’effet que tous les coups que j’ai reçus.
+C01	0.1	3.35	Sh	Franklin et Nobunaga sont souvent en retard. Mais Salassa arrive toujours à l’heure.
+C01	3.45	4.4	K	Je vais la chercher.
+C01	4.48	5.85	Sh	Je t’accompagne chez sa nourrice.
+C02	1.0	5.6	D	Je ne l’ai pas vue depuis hier. Je pensais qu’elle était avec vous.
+C03	0.2	4.75	PA	La projection va bientôt commencer. Veuillez patienter encore un peu, dans le calme.
+C04	0.1	1.65	Ph	Elle n’est pas rentrée chez sa nourrice.
+C04	1.8	3.7	U	Elle a dû aller chercher d’autres cassettes.
+C04	3.8	4.95	P	Qu’est-ce qu’on fait, Kouroro ?
+C05	1.0	2.0	Extra	Le voilà !
+C05	2.1	3.5	G	Red !
+C06	0.1	3.6	K	Merci d’être venus si nombreux. Nous devons annuler la projection d’aujourd’hui.
+C06	4.0	7.8	K	Salassa, qui joue Clean Orange, a disparu depuis hier.
+C07a	0.0	4.8	K	Il y a eu beaucoup d’enlèvements d’enfants près du quartier de la Comète. J’ai négligé les précautions.
+C07b	0.0	2.9	K	Je l’ai laissée partir seule. J’en suis responsable.
+C07c	0.0	3.9	K	Nous allons la chercher. Nous vous présentons nos excuses.
+C08	0.7	3.35	Extra	Red ! Moi aussi, je vais vous aider à la chercher !
+C08	3.55	6.25	G	Moi aussi ! Moi aussi !
+C09	0.2	2.4	K	Merci. Mais c’est trop dangereux.
+C09	2.6	7.9	U	Regroupez-vous par bloc et prévenez les nourrices ! Demandez aussi de l’aide au patron de l’usine !
+C10a	0.2	3.85	Ph	On va chercher Clean Orange !
+C10b	0.2	3.8	G	Red ! Tous ensemble, on va la retrouver !
+C11	0.4	4.75	Ph	Kouroro, va la chercher avec Uvô ! Je vous prête ma moto !

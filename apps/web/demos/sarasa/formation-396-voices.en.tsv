@@ -1,0 +1,93 @@
+P01	0.2	6.5	L	We have a special screening at today's gathering. Come and watch!
+P02	0.3	3.0	L	Welcome, everyone. Help yourselves to some cookies!
+P02	3.3	6.1	K	Take as many as you like.
+P03	0.2	4.0	U	I see you made good use of my tape. I'll see you after the screening, Chrollo.
+P03	4.1	7.8	Ph	Save some energy for soccer, if Uvogin leaves you any.
+P04	0.4	2.8	Ph	What? You want me to have one?
+P04	3.5	5.9	S	Could you help us hand these out?
+P04	6.1	8.6	Ph	Why does it have to be me?
+P05	0.1	2.9	Ph	Who still hasn't had a cookie?
+P05	3.2	6.9	S	Phinks has a good heart. Leave Uvogin to me, too.
+P06	0.6	3.9	Sh	If Sarasa looks after you, you're everyone's little brother.
+P06	4.0	7.8	P	I know you bring flowers to the church every day. I like you just the way you are.
+P07	0.3	4.6	L	The screening is about to begin. Please wait in your seats.
+A01	0.2	2.1	Extra	It's the Power Cleaners!
+A01	2.3	5.6	Sha	Wait, they're speaking our language. That sounds like Chrollo and Paku!
+A01	6.9	8.8	P	Stay away from the guy I like!
+A01	8.9	10.75	Sh	You only noticed him after you heard how much he makes!
+A02	1.2	2.6	Extra	I can't hear anything.
+A03	0.25	2.0	Extra	Now the picture's gone, too.
+A03	2.15	3.8	G	Did it break?
+A04	0.2	1.5	K	What's wrong, Father?
+A04	1.7	4.7	L	The dubbing tape's tangled. Getting it out will take a while.
+A04	4.95	6.9	K	May I borrow your microphone?
+A05	0.1	3.65	U	Come on, Chrollo! Show us what happens next. Or is that all you've got?
+A05	3.8	4.9	M	Be quiet!
+A06	0.2	4.3	K	I'm sorry! I had too many snacks during the break and had to run to the bathroom.
+A06	4.55	8.7	K	Did you stop the show while I was gone? Where were we? Blue?
+A07	0.15	2.0	Extra	That's Yellow's voice!
+A07	2.1	5.7	K	We were going to rescue Pink from the graffiti monster!
+A07	6.0	8.3	Extra	He does Blue, too?
+A07	8.45	11.5	G	And Red and Green. And the monster!
+A08	0.1	2.8	K	We resume our mission in three seconds. Ready?
+A08	3.05	3.8	G	Three!
+A08	4.05	4.8	G	Two!
+A08	5.05	5.95	G	One!
+A09	0.15	2.23	K	The hideout's this way. Come on, Green!
+A09	2.35	4.3	K	Red, wait for Blue and Yellow!
+A09	4.6	6.65	Sh	Pink let herself get distracted by a handsome guy!
+A09	6.75	8.8	S	You were making eyes at him, too!
+A10a	0.15	3.85	K	Soon all of you will be painted in the colors of darkness!
+A10b	0.35	1.65	Extra	I'm scared!
+A10c	0.1	2.3	K	No matter what you put on her face, you can't stain her heart.
+A10c	2.4	4.4	P	If we join forces, we can clean up anything!
+A10c	4.5	6.9	G	Let's combine our powers!
+B01	0.1	2.5	F	The whole crowd loved it, Chrollo.
+B01	2.65	5.85	K	It was all thanks to the three of them. I couldn't have done it alone.
+B03	0.2	2.4	F	You don't have to go over there.
+B03	2.55	4.9	K	I used Uvogin's tape. I have to face him.
+B04	0.8	4.8	S	Chrollo! You were incredible! I had you all wrong!
+B05	0.5	3.45	S	That was me dubbing Uvogin.
+B06	0.15	2.7	U	Are there any more episodes on that tape?
+B06	2.85	5.45	K	I haven't watched all of it. I've seen eight.
+B06	5.6	7.9	U	Let me voice the next monsters.
+B07	0.1	1.17	N	I'll be Green!
+B07	1.25	2.45	Fe	I want Yellow.
+B07	2.55	3.7	Ph	I'll do Blue!
+B07	3.8	5.0	Sha	I'll play the genius professor!
+B07	5.1	6.48	F	I'll be the king. What about you, Machi?
+B07	6.6	7.95	M	I don't want a role.
+B08	0.4	6.45	U	What you did out there hit me harder than any punch I've ever taken.
+T03	0.3	2.4	M	No. I'll only play a villain.
+T03	2.6	4.55	U	It's the princess. Everyone will love her!
+T03	4.65	6.3	M	Then you play her.
+T03	6.5	9.15	F	The villainous queen is in the next episode.
+T03	9.25	12.85	P	She's Purple's twin. Sheila should play both.
+T04	0.3	3.7	Ph	Orange barely speaks next time. Sarasa could play the princess.
+T04	3.85	7.15	K	Those two characters share a big scene in the episode after that.
+T04	7.32	10.8	Sha	Then let's recruit more people. There aren't enough of us.
+T05	0.1	2.1	F	Wait, what kind of group are we?
+T05	2.25	4.0	U	A company of actors!
+T05	4.1	6.35	N	I see us as a traveling troupe.
+T05	6.45	8.3	P	What about calling it a troupe?
+T05	8.42	10.85	U	Each of us is worth a hundred. We just need another word for the name.
+T06	0.1	2.7	Ph	I wish we could find the rest of the episodes.
+T06	2.85	5.65	N	Chrollo could write a play. People already watch us more than the screen.
+T06	5.8	8.4	Sh	A lot of them are watching you, Chrollo. What do you think?
+T06	8.58	12.85	K	We'd need costumes and more complicated rehearsals. We don't have the time or the materials yet.
+T07	0.1	3.05	K	We still have three episodes left to dub. I'll think it over.
+T07	3.22	7.15	U	After rehearsal, let's all guess what happens next.
+T07	7.3	9.85	S	I've never seen you this excited, Uvogin.
+T08	0.2	4.1	U	I only wanted to try it at first. Now I know what I want to do.
+T08	4.28	6.15	K	What do you want to do?
+T08	6.3	11.7	U	Travel the world with you and our troupe. I want to be the best actor at playing villains.
+E01	0.15	2.0	K	Where did Sarasa go?
+E01	2.15	4.3	Ph	She went home for her sorting shift.
+E01	4.45	5.62	K	By herself?
+E01	5.75	10.85	Sha	She lives close by. Orange barely speaks in this episode, so she swapped shifts to be free next time.
+E02	0.6	4.35	S	If I find the tape with the next episodes, I can surprise everyone!
+E02	4.55	8.65	S	Nobody knows about those tapes in the dump near Uga Forest.
+E02	8.85	12.65	S	I know what the title looks like. I only have to check the labels.
+E03	0.9	4.3	Driver	They're more watchful than they were before.
+E03	4.65	7.65	Driver	We've got enough to make our payment. Time to stop coming here.
+E04	1.0	6.45	Driver	Unless we find one more before we leave.

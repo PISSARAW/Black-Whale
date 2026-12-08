@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meteor City — Personnages</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <a class="back" href="../">Décors de Meteor City</a>
+          <h1>Personnages du flashback</h1>
+        </div>
+        <div class="controls">
+          <label
+            >Personnage
+            <select id="character"></select
+          ></label>
+          <label>
+            Version
+            <select id="variant">
+              <option value="both">Enfant et ellipse</option>
+              <option value="child">Enfant</option>
+              <option value="older">Ellipse</option>
+            </select>
+          </label>
+          <label>
+            Pose
+            <select id="pose">
+              <option value="idle">Debout</option>
+              <option value="walk">Marche</option>
+              <option value="seated">Assis</option>
+            </select>
+          </label>
+        </div>
+      </header>
+      <div id="viewport" aria-label="Personnages en 3D"></div>
+      <footer>
+        <p id="variants"></p>
+        <p>Tome 38 Kana · ch. 395–397</p>
+      </footer>
+    </main>
+    <script type="module" src="./preview.ts"></script>
+  </body>
+</html>

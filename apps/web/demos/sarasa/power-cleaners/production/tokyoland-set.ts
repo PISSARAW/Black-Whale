@@ -1,0 +1,105 @@
+import * as T from 'three'
+import { box, cable, group, mesh, oval, tube } from '../models/geometry'
+
+const cream = 0xffe6bc
+const teal = 0x417c7d
+const rose = 0xbf5356
+
+function lettering(parent: T.Object3D) {
+  const canvas = document.createElement('canvas')
+  canvas.width = 1024
+  canvas.height = 256
+  const ink = canvas.getContext('2d')!
+  ink.fillStyle = '#284558'
+  ink.fillRect(0, 0, canvas.width, canvas.height)
+  ink.strokeStyle = '#ffce86'
+  ink.lineWidth = 9
+  ink.strokeRect(21, 21, 982, 214)
+  ink.fillStyle = '#ffeac5'
+  ink.textAlign = 'center'
+  ink.textBaseline = 'middle'
+  ink.font = '900 127px sans-serif'
+  ink.fillText('TOKYOLAND', 512, 132, 860)
+  const map = new T.CanvasTexture(canvas)
+  map.colorSpace = T.SRGBColorSpace
+  const sign = new T.Mesh(new T.PlaneGeometry(3.35, 0.84), new T.MeshBasicMaterial({ map }))
+  sign.position.set(0, 3.04, 0.16)
+  parent.add(sign)
+}
+
+function entrance(scene: T.Scene) {
+  const gate = group('façade à damier', scene, [0.8, 0, -2.95])
+  box(gate, 'auvent', [6.8, 0.26, 0.96], [0, 2.62, 0], rose)
+  box(gate, 'fronton', [6.5, 0.97, 0.35], [0, 3.05, -0.10], cream)
+  lettering(gate)
+  for (const x of [-3.14, -1.12, 1.12, 3.14]) {
+    box(gate, 'pilier', [0.25, 2.52, 0.45], [x, 1.26, -0.09], teal)
+    box(gate, 'socle', [0.38, 0.18, 0.55], [x, 0.09, -0.09], cream)
+  }
+  for (let column = 0; column < 16; column++) {
+    for (let row = 0; row < 2; row++) {
+      const color = (column + row) % 2 ? 0x293d53 : cream
+      box(gate, 'carreau du damier', [0.40, 0.27, 0.045], [-3 + column * 0.40, 2.37 - row * 0.27, 0.16], color)
+    }
+  }
+  for (const x of [-2.1, 2.12]) {
+    box(gate, 'guichet', [1.50, 1.45, 0.63], [x, 0.72, -0.75], 0xacceba)
+    box(gate, 'vitre du guichet', [1.27, 0.56, 0.035], [x, 1.05, -0.41], 0x426474)
+    box(gate, 'comptoir', [1.55, 0.08, 0.27], [x, 0.72, -0.32], cream)
+  }
+}
+
+function wheel(scene: T.Scene) {
+  const at: [number, number, number] = [-8.35, 4.65, -12.8]
+  const hub = group('grande roue', scene, at)
+  const turning = group('roue', hub)
+  mesh(turning, 'jante', new T.TorusGeometry(3.26, 0.05, 8, 80), cream)
+  mesh(turning, 'jante intérieure', new T.TorusGeometry(3.02, 0.04, 8, 80), rose)
+  for (let i = 0; i < 10; i++) {
+    const angle = i * Math.PI / 5
+    const x = 3.2 * Math.cos(angle)
+    const y = 3.2 * Math.sin(angle)
+    tube(turning, 'rayon', [0, 0, 0], [x, y, 0], 0.024, 0.024, cream, 6)
+    box(turning, 'nacelle', [0.45, 0.32, 0.30], [x, y, 0.10], i % 2 ? rose : teal)
+  }
+  tube(hub, 'jambe de roue', [-1.6, -4.65, 0.04], [0, 0, 0.04], 0.10, 0.06, teal)
+  tube(hub, 'jambe de roue', [1.6, -4.65, 0.04], [0, 0, 0.04], 0.10, 0.06, teal)
+  return turning
+}
+
+function queues(scene: T.Scene) {
+  for (const x of [-3.4, -2.0, 2.64, 4.04]) {
+    for (let i = 0; i < 5; i++) {
+      const z = -2.28 + i * 0.75
+      tube(scene, 'potelet de file', [x, 0.05, z], [x, 0.76, z], 0.023, 0.017, teal, 8)
+      oval(scene, 'bouton du potelet', [0.055, 0.049, 0.055], [x, 0.76, z], cream)
+      if (i < 4)
+        cable(scene, 'cordon de file', [[x, 0.71, z], [x, 0.62, z + 0.375], [x, 0.71, z + 0.75]], 0.017, rose)
+    }
+  }
+}
+
+export function makePark(scene: T.Scene) {
+  scene.background = new T.Color(0xa6c8cb)
+  scene.fog = new T.Fog(0xc3d1c5, 10, 40)
+  const ground = mesh(scene, 'allée du parc', new T.PlaneGeometry(150, 100), 0xcfaa91)
+  ground.rotation.x = -Math.PI / 2
+  for (let i = -10; i <= 10; i++) {
+    box(scene, 'joint du pavage', [0.012, 0.003, 24], [i * 0.89, 0.002, 0], 0xb99c86)
+    box(scene, 'joint du pavage', [24, 0.003, 0.012], [0, 0.002, i * 0.89], 0xb99c86)
+  }
+  entrance(scene)
+  queues(scene)
+  for (const [x, z] of [[-5.8, -3.1], [6.7, -2.8], [-7.3, -6.5], [8, -7.5]]) {
+    tube(scene, 'tronc', [x, 0, z], [x, 2.15, z], 0.15, 0.09, 0x8e6856, 9)
+    oval(scene, 'houppier', [1.18, 1.38, 1.1], [x, 2.55, z], 0x779076)
+    oval(scene, 'feuillage clair', [0.85, 0.75, 0.75], [x - 0.52, 2.54, z + 0.35], 0x8a9e77)
+  }
+  const sun = new T.DirectionalLight(0xffe6c6, 2.6)
+  sun.position.set(-4, 7, 5)
+  const rim = new T.DirectionalLight(0xffdca2, 1.25)
+  rim.position.set(1, 5, -4)
+  scene.add(sun, rim, new T.HemisphereLight(0xe4f6ff, 0x8f6157, 1.7))
+  const turning = wheel(scene)
+  return (time: number) => { turning.rotation.z = -0.13 - time * 0.034 }
+}

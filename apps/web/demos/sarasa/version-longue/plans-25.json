@@ -1,0 +1,109 @@
+{
+  "parvis": {
+    "title": "Le chemin de l’église",
+    "after": "La seconde cassette",
+    "duration": 57,
+    "look": "amber",
+    "bed": "village",
+    "lines": []
+  },
+  "langues": {
+    "title": "La bande et les deux langues",
+    "after": "La première lecture",
+    "duration": 62,
+    "look": "amber",
+    "bed": "room",
+    "lines": [
+      ["Paku", 13, 16, "Did someone tell you I would be here?"],
+      ["Kuroro", 18, 21, "I guessed when Father Rizole said I had company."],
+      ["Paku", 23, 27, "He told me you come here to study with the tapes."],
+      ["Kuroro", 29, 34, "Guerma and Janna are so close that I can work out some of one from the other."],
+      ["Paku", 36, 39, "Then you could tell me what they're saying."],
+      ["Kuroro", 42, 46, "The tape seemed blank. I let it run for another ten minutes."],
+      ["Paku", 49, 52, "Show me what you found."]
+    ]
+  },
+  "doublage": {
+    "title": "Le premier doublage",
+    "after": "Avant le premier enregistrement",
+    "duration": 60,
+    "look": "amber",
+    "bed": "room",
+    "theme": ["On joue dimanche", 26, 3.6, 8, 0.21],
+    "lines": [
+      ["Salassa", 13.4, 17.4, "Clean Orange! I'm here. You didn't think I'd leave you behind, did you?"],
+      ["Paku", 19.5, 23.5, "That's her. I can tell who it is without looking."],
+      ["Sheera", 26.0, 29.8, "Where do I come in? After she turns?"],
+      ["Kuroro", 31.7, 37, "Watch her mouth. Start on the first opening and finish when she closes it."],
+      ["Salassa", 39.2, 43.5, "We'll get there together. Clean Orange doesn't give up."],
+      ["Kuroro", 46.5, 50.2, "Good. Let's listen to it once before we do the next part."],
+      ["Paku", 53.0, 55.8, "Keep that one."]
+    ]
+  },
+  "gradins": {
+    "title": "Les voix reconnues",
+    "after": "L’allumage du projecteur",
+    "duration": 64,
+    "look": "show",
+    "bed": "hall",
+    "theme": ["Power Cleaners", 6, 4.0, 14.0, 0.32],
+    "lines": [
+      ["AudienceChild", 17.5, 20.5, "Hey. How come I can understand what they're saying?"],
+      ["SecondSpectator", 22.0, 25.8, "Someone put new voices on the tape."],
+      ["Sharl", 29.0, 32.8, "Listen to that one. Doesn't it sound like Kuroro?"],
+      ["Franklin", 35.6, 39.4, "And that's Paku. Now I know what they were working on."],
+      ["Phinks", 42.6, 46.8, "Wait. Is he doing more than one voice?"],
+      ["Nobunaga", 52.3, 54.9, "Let me hear the rest."]
+    ]
+  },
+  "repetitions": {
+    "title": "Une troupe en répétition",
+    "after": "Après la projection",
+    "duration": 62,
+    "look": "amber",
+    "bed": "room",
+    "theme": ["On joue dimanche", 33.5, 3.5, 11, 0.26],
+    "lines": [
+      ["Uvô", 11.6, 15.7, "Let me hear the monster again. I want to get the voice right."],
+      ["Kuroro", 17.4, 21.3, "From your entrance, then. Give him time to answer."],
+      ["Nobunaga", 24.7, 28.1, "Clean Green! Come on, Red, we've got to move."],
+      ["Feitan", 30.7, 34.0, "I thought you said to wait for Yellow."],
+      ["Phinks", 36.2, 39.5, "Then who's coming in from the other side?"],
+      ["Paku", 42.3, 47.1, "One at a time. Kuroro was doing all of this by himself last week."],
+      ["Uvô", 53.5, 57, "All right. From the entrance. I'm ready."]
+    ]
+  },
+  "recherche": {
+    "title": "Météor City cherche Salassa",
+    "after": "L’appel aux recherches",
+    "duration": 70,
+    "look": "wet",
+    "bed": "village",
+    "lines": [
+      ["Franklin", 13, 15.4, "Salassa!"],
+      ["Sharl", 21.2, 23.5, "Salassa! Can you hear us?"],
+      ["Paku", 31.2, 35, "Have you seen a girl with a little bag?"],
+      ["Guardian", 37, 39.9, "I haven't seen her. I'll ask the people up the lane."],
+      ["Nobunaga", 45.3, 49.7, "We'll take this side and meet you farther down."],
+      ["Sharl", 59.7, 62.5, "Salassa!"]
+    ]
+  },
+  "retour": {
+    "title": "Le retour sous la pluie",
+    "after": "La découverte",
+    "duration": 70,
+    "look": "wet",
+    "bed": "rain",
+    "theme": ["Kuroro après la forêt", 9.5, 37.5, 22.5, 0.26],
+    "lines": []
+  },
+  "tombe": {
+    "title": "Les fleurs et le silence",
+    "after": "La veillée de Salassa",
+    "duration": 65,
+    "look": "ash",
+    "bed": "forest",
+    "theme": ["Les petites tombes", 16, 25.4, 17, 0.22],
+    "lines": []
+  }
+}

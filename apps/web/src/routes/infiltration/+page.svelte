@@ -25,7 +25,7 @@
   import { buildArena } from '$lib/hunt/arena'
   import { buildNavGraph } from '$lib/hunt/navmesh'
   import { centroid } from '$lib/tour/hatsu'
-  import type { WalkPose } from '$lib/tour/walkPose'
+  import { walkFrameDelta, type WalkPose } from '$lib/tour/walkPose'
   import { missionWalk } from '$lib/infiltration/missionWalk'
   import type { Space, Vec2 } from '$lib/tour/types'
   import {
@@ -333,7 +333,7 @@
 
   function tick(now: number) {
     frame = requestAnimationFrame(tick)
-    const elapsed = last === 0 ? 0 : (now - last) / 1000
+    const elapsed = last === 0 ? 0 : walkFrameDelta(last, now)
     last = now
     if (
       briefing ||

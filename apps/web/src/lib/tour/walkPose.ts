@@ -7,3 +7,8 @@ export interface WalkPose {
   spaceId: string | null
   tierId: string
 }
+
+/** Advance the walker and any corresponding simulation by the same frame interval. */
+export function walkFrameDelta(previous: number, now: number): number {
+  return Math.min(Math.max(0, now - previous), 100) / 1000
+}

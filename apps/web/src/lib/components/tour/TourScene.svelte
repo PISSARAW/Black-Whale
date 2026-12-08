@@ -150,7 +150,7 @@
     type ThirdPersonCamera,
   } from './TourCameraPlacement'
   import { TOUR_CAMERA_TRACE_ATTRIBUTE, traceTourCamera } from './TourCameraTrace'
-  import type { WalkPose } from '$lib/tour/walkPose'
+  import { walkFrameDelta, type WalkPose } from '$lib/tour/walkPose'
   // The roar makes a noise of its own rather than reporting one: it is answered
   // to a keypress, so it does not go through the page's report-to-sound table.
   // The flock's chirp is raised by the page itself, where the arrival happens.
@@ -4132,7 +4132,7 @@
       const tick = (now: number) => {
         const frameStarted = performance.now()
         if (laplace) laplace.ready = true
-        const frameDelta = Math.min((now - previous) / 1000, 0.1)
+        const frameDelta = walkFrameDelta(previous, now)
         previous = now
         const elapsed = laplace?.phase === 'vision' ? laplace.elapsed : null
         stepLaplace(frameDelta, now / 1000)

@@ -16,7 +16,8 @@ test.describe('Report journey', () => {
     page,
     isMobile,
   }) => {
-    test.slow()
+    test.setTimeout(360_000)
+    if (!isMobile) await page.setViewportSize({ width: 440, height: 740 })
     await observeInfiltration(page)
     await page.goto('/fr/infiltration')
     const briefing = page.getByRole('dialog', { name: 'Infiltration' })

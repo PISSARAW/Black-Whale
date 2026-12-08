@@ -47,7 +47,8 @@ async function walkInfiltration(page: Page, points: readonly GroundPoint[]) {
 
     try {
       for (const [index, [x, z]] of route.entries()) {
-        const deadline = performance.now() + 14_000
+        let closest = Infinity
+        let stalledAt = performance.now()
         let previous = capture.current!
         for (;;) {
           if (document.querySelector('#cover-check-title'))
@@ -59,7 +60,13 @@ async function walkInfiltration(page: Page, points: readonly GroundPoint[]) {
           const dz = z - frame.at[1]
           const remaining = Math.hypot(dx, dz)
           if (remaining < 0.23) break
-          if (performance.now() > deadline) {
+          // A software-rendered frame advances only a small step. Time out an
+          // actual stall without imposing the same walking speed on both engines.
+          if (remaining < closest - 0.05) {
+            closest = remaining
+            stalledAt = performance.now()
+          }
+          if (performance.now() - stalledAt > 20_000) {
             throw new Error(`Could not reach ${x},${z} from ${frame.at.join(',')}`)
           }
           if (frame !== previous || !moving) {

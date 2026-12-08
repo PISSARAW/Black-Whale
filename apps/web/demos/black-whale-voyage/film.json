@@ -1,0 +1,38 @@
+{
+  "shots": [
+    { "panel": "342-foule", "seconds": 3.5, "look": "port" },
+    { "panel": "342-ecran", "seconds": 3, "look": "port" },
+    { "panel": "342-port", "seconds": 6.5, "look": "port" },
+    { "panel": "358-dirigeable", "seconds": 5, "look": "port" },
+    { "panel": "359-paquebot", "seconds": 4.5, "look": "liner" },
+    { "panel": "359-elan", "seconds": 6.5, "look": "departure" },
+    { "panel": "359-proue", "seconds": 6.5, "look": "departure" },
+    { "panel": "380-sillage", "seconds": 5.5, "look": "departure" },
+    { "panel": "378-houle", "seconds": 11, "look": "panel" },
+    { "panel": "394-plongee", "seconds": 18, "look": "departure" },
+    { "panel": "369-projecteurs", "seconds": 6, "look": "night" },
+    { "panel": "369-paquebot", "seconds": 6, "look": "night" },
+    { "panel": "383-sortie", "seconds": 5, "look": "rescue" },
+    { "panel": "383-distance", "seconds": 7, "look": "rescue" },
+    { "panel": "384-aube", "seconds": 4, "look": "dawn" },
+    { "panel": "412-proue", "seconds": 5, "look": "alert" },
+    { "panel": "412-flanc", "seconds": 4, "look": "alert" },
+    { "panel": "416-annonce", "seconds": 6, "look": "alert" },
+    { "panel": "419-quai", "seconds": 5, "look": "royal" },
+    { "panel": "419-passerelles", "seconds": 7, "look": "royal" },
+    { "panel": "420-bassin", "seconds": 6.5, "look": "royal" },
+    { "panel": "420-proue", "seconds": 4.5, "look": "dawn" },
+    { "panel": "417-loin", "seconds": 12, "look": "dawn" }
+  ],
+  "cues": {
+    "hornLead": 0.7,
+    "gullPass": 3.15,
+    "bowBreak": 5.1,
+    "fishSplash": 7.6,
+    "hatchRelease": 0.55,
+    "podSplash": 2.7,
+    "fishLanding": 4.12,
+    "resurface": 4.9,
+    "orbitLift": 10.1
+  }
+}

@@ -10,6 +10,7 @@ export interface Actor {
   heading?: number
   pose?: HumanPose
   royalCostume?: TwinCostume
+  outfit?: 'training'
   gesture?: 'toast' | 'floor-lounge' | 'bed-lounge' | 'play' | 'raise' | 'cradle' | 'door-reveal'
 }
 

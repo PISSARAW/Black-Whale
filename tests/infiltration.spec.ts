@@ -17,7 +17,13 @@ test.describe('Report journey', () => {
     isMobile,
   }) => {
     test.setTimeout(360_000)
-    if (!isMobile) await page.setViewportSize({ width: 440, height: 740 })
+    if (!isMobile) {
+      await page.setViewportSize({ width: 440, height: 740 })
+      // Exercise the real 3D walk on software GPUs with a smaller framebuffer.
+      await page.addInitScript(() => {
+        Object.defineProperty(window, 'devicePixelRatio', { value: 0.25 })
+      })
+    }
     await observeInfiltration(page)
     await page.goto('/fr/infiltration')
     const briefing = page.getByRole('dialog', { name: 'Infiltration' })

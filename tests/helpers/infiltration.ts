@@ -109,7 +109,8 @@ export async function answerCoverCheck(page: Page, input: { touch: boolean; fail
   const choice = challenge.getByRole('button', {
     name: preferOrder ? /présenter/i : /vous a envoyé/i,
   })
-  await activate(choice, input.touch)
+  if (input.touch) await activate(choice, true)
+  else await choice.press('Enter', { timeout: 10_000 })
   await expect(challenge).toBeHidden()
 }
 

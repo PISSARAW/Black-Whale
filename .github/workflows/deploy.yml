@@ -24,6 +24,8 @@ jobs:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
+          # Building the production images from scratch can exceed ten minutes.
+          command_timeout: 20m
           script: |
             cd /opt/black-whale
             git fetch origin main

@@ -109,7 +109,8 @@
   }
 
   function selectTrack(current: VictoryFrame, locale: 'fr' | 'en') {
-    const localeChanged = current.fighter === 'basho' && locale !== trackLanguage
+    const localeChanged =
+      (current.fighter === 'basho' || current.fighter === 'lynch') && locale !== trackLanguage
     if (current.token === token && !localeChanged) return
     token = current.token
     trackLanguage = locale

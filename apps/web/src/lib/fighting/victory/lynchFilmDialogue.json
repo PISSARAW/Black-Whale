@@ -1,0 +1,98 @@
+{
+  "hisoka": {
+    "fr": [
+      "Je lui laisse une ouverture.",
+      "Le fil est déjà tendu.",
+      "Je feins de lâcher prise.",
+      "Je la ramène à portée.",
+      "Passe sous le fil avant qu’il se tende."
+    ],
+    "en": [
+      "I give her an opening.",
+      "The thread is already in place.",
+      "I pretend to let go.",
+      "I pull her into range.",
+      "Get beneath the thread before it tightens."
+    ]
+  },
+  "chrollo": {
+    "fr": [
+      "Je lui présente le livre.",
+      "Le marque-page libère ma main.",
+      "Je change de capacité pendant la feinte.",
+      "Elle regarde la mauvaise main.",
+      "Force-moi à fermer le livre."
+    ],
+    "en": [
+      "I show her the book.",
+      "The bookmark frees my hand.",
+      "I switch abilities during the feint.",
+      "She watches the wrong hand.",
+      "Make me close the book."
+    ]
+  },
+  "kurapika": {
+    "fr": [
+      "Je garde la distance.",
+      "Chain Jail est réservée à la Brigade.",
+      "J’utilise une autre chaîne pour lui barrer le passage.",
+      "Je frappe quand elle se découvre.",
+      "Sors de l’arc avant que je le referme."
+    ],
+    "en": [
+      "I keep my distance.",
+      "Chain Jail is reserved for the Troupe.",
+      "I block her path with another chain.",
+      "I strike when she opens up.",
+      "Get outside the arc before I close it."
+    ]
+  },
+  "phinks": {
+    "fr": [
+      "Je lui fais croire que j’attends.",
+      "Chaque tour charge mon poing.",
+      "Je protège mon bras jusqu’au dernier tour.",
+      "Je relâche quand elle avance.",
+      "Entre pendant le dernier tour."
+    ],
+    "en": [
+      "I make her think I’m waiting.",
+      "Every turn charges my fist.",
+      "I protect my arm until the final turn.",
+      "I release when she steps in.",
+      "Step in during the last turn."
+    ]
+  },
+  "bonolenov": {
+    "fr": [
+      "Je la tiens hors de portée.",
+      "Mes pas donnent le rythme.",
+      "La danse prépare la transformation.",
+      "Je termine sur le dernier temps.",
+      "Romps le rythme avant le dernier pas."
+    ],
+    "en": [
+      "I keep her out of reach.",
+      "My steps set the rhythm.",
+      "The dance prepares the transformation.",
+      "I finish on the final beat.",
+      "Break the rhythm before the last step."
+    ]
+  },
+  "default": {
+    "fr": [
+      "Je choisis le moment où elle s’avance.",
+      "Je garde mon Hatsu pour l’ouverture.",
+      "Je lui donne une fausse piste.",
+      "Je frappe au changement d’appui.",
+      "Profite de l’instant où je me prépare."
+    ],
+    "en": [
+      "I choose the moment she steps forward.",
+      "I save my ability for the opening.",
+      "I set up a feint.",
+      "I strike when she shifts her weight.",
+      "Take the opening while I prepare."
+    ]
+  }
+}

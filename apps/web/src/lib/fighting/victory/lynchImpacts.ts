@@ -23,11 +23,12 @@ export function createLynchImpacts() {
   return {
     sync(context: VictoryContext, pose: LynchPose) {
       const delta = context.age - pose.beat.contact
-      const final = pose.beat.index === 6
+      const final = pose.beat.index === LYNCH_CONTACTS.length - 1
       const life = final ? 18 : 8
       const t = ease(delta / life)
-      root.visible = delta >= 0 && delta < life && context.comfort.flashes
-      root.position.copy(pose.contact).z += 0.04
+      root.visible =
+        delta >= 0 && delta < life && pose.scene.kind === 'present' && context.comfort.flashes
+      root.position.copy(pose.pose.contact).z += 0.04
       material.opacity = 0.95 * (1 - t)
       fragments.forEach(({ mesh, direction }, i) => {
         const travel = (0.055 + t * (0.24 + (i % 3) * 0.11)) * (final ? 1.6 : 1)

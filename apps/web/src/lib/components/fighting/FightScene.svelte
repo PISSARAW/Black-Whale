@@ -362,7 +362,7 @@
             camera,
             draw: () => {
               const focus = scene.userData.victoryFilmFocus as VictoryFilmFocus | undefined
-              if (focus && (focus.ink || comfort.graphics !== 'performance')) {
+              if (focus && (focus.ink || focus.grade || comfort.graphics !== 'performance')) {
                 victoryFilmLens ??= createVictoryFilmLens(renderer)
                 victoryFilmLens.render(scene, camera, focus)
               } else if (post) post.render()

@@ -2,6 +2,7 @@ import type { Object3D, Mesh } from 'three'
 import { bodyPartFunctional, type DamagedBodyPart } from './bodyDamage'
 import {
   disguisedRubber,
+  GUM_PROSTHESIS_COLOUR,
   rubberVisible,
   rubberMaterial,
   type GumFigureOptions,
@@ -31,7 +32,7 @@ function surfacePatch(
   const { part, gum, skin } = context
   const patch = new options.THREE.Mesh(
     new options.THREE.PlaneGeometry(part === 'facial-surface' ? 0.16 : 0.1, 0.12),
-    options.glow(gum ? 0xf09ec7 : 0x883e4b, 1),
+    options.glow(gum ? GUM_PROSTHESIS_COLOUR : 0x883e4b, 1),
   )
   patch.name = `gum-surface:${part}`
   patch.position.set(

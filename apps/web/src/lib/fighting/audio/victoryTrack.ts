@@ -14,6 +14,10 @@ function victoryTrackId(frame: VictoryFrame, fallback: boolean, language: 'fr' |
   if (frame.variant) return frame.variant
   if (frame.fighter === 'tserriednich' && frame.finishingShot !== undefined)
     return 'tserriednich-shot'
+  if (frame.fighter === 'lynch') {
+    const opponent = frame.lynchOpponent ? `-${frame.lynchOpponent}` : ''
+    return `lynch${opponent}${language === 'en' ? '-en' : ''}`
+  }
   if (frame.fighter === 'basho' && language === 'en') return 'basho-en'
   return frame.fighter
 }

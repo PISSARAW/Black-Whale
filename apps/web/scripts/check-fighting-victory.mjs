@@ -140,7 +140,7 @@ try {
     const variant = await live.getAttribute('data-variant')
     if (winner === 'kurapika')
       assert.equal(variant, target === 'chrollo' ? 'kurapika-troupe' : 'kurapika-judgment')
-    const soundtrackId = variant || winner
+    const soundtrackId = variant || (winner === 'lynch' ? 'lynch-hisoka' : winner)
     await page.waitForFunction(
       () =>
         Number(document.querySelector('[data-victory-cinematic]')?.getAttribute('data-elapsed')) >

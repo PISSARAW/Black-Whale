@@ -1,6 +1,7 @@
 <script lang="ts">
   import { VICTORY_TITLES } from '$lib/fighting/victory/catalogue'
   import { BASHO_TIMING } from '$lib/fighting/victory/bashoTrack'
+  import { LYNCH_TIMING } from '$lib/fighting/victory/lynchTiming'
   import { PHINKS_VERDICT } from '$lib/fighting/victory/phinksTiming'
   import type { VictoryFilmFighter } from '$lib/fighting/victory/victoryFilmFighters'
 
@@ -11,19 +12,19 @@
   const verdictAt: Record<VictoryFilmFighter, number> = {
     phinks: PHINKS_VERDICT / 60,
     franklin: 7,
-    lynch: 8,
+    lynch: LYNCH_TIMING.verdict / 60,
     basho: BASHO_TIMING.verdict / 60,
   }
 </script>
 
 {#if elapsed >= verdictAt[fighter]}
   <div
-    class:haiku={fighter === 'basho'}
+    class:signature={fighter === 'basho' || fighter === 'lynch'}
     class="film-verdict"
     data-phinks-verdict={fighter === 'phinks' ? '' : undefined}
   >
     <strong>FATALITY</strong>
-    {#if fighter === 'basho'}<b>BASHO WINS</b>{/if}
+    {#if fighter === 'basho'}<b>BASHO WINS</b>{:else if fighter === 'lynch'}<b>LYNCH WINS</b>{/if}
     <span>{VICTORY_TITLES[fighter][language === 'fr' ? 0 : 1]}</span>
   </div>
 {/if}
@@ -57,10 +58,10 @@
     letter-spacing: 0.24em;
     text-transform: uppercase;
   }
-  .haiku strong {
+  .signature strong {
     color: #ef593e;
   }
-  .haiku b {
+  .signature b {
     color: #faf4e5;
     font:
       800 0.63em/1.1 Arial,

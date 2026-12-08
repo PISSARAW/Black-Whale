@@ -1069,15 +1069,12 @@ est Fatality en anglais. Les scripts `check-rihan-fatality.mjs` et
 depuis `apps/web` ; son et assemblage :
 `node apps/web/scripts/compose-zakuro-fatality.mjs` depuis la racine.
 
-## Lynch — Le dernier aveu
+## Lynch — La Trahison parfaite
 
-`lynch-fatality.html` : dix secondes de Body and Soul, bouche couverte,
-six réponses du corps puis un dernier coup physique dans le silence.
-Paramètres `target`, `stage`, `side=opponent`, `reduced`. Preuve continue
-dans `lynchFatalityFilm.ts`, avec réponses privées et K.-O. natif.
-Depuis `apps/web` : `node scripts/render-lynch-fatality.mjs`. Depuis la racine :
-`node apps/web/scripts/compose-lynch-fatality.mjs`. Sortie 1080p30 :
-`output/fighting-lynch-fatality/Lynch-Fatality-10s.mp4`.
+`lynch-fatality.html` joue les trente-neuf secondes de la cinématique de Clash.
+La preuve native valide les réponses privées de Body and Soul et un K.-O.
+physique. Voir [le dossier Lynch](../../src/lib/fighting/victory/LYNCH.md)
+pour les variantes et les paramètres de la démo.
 
 ## Luini — La mauvaise porte
 

@@ -4,7 +4,7 @@ import { premiumImpactPhase } from './premiumCinematicTiming'
 import { disposeVictoryObject, ease } from './resources'
 import type { VictoryContext } from './types'
 import { createVictoryDustPlume } from './victoryDust'
-import { focusVictoryFilm, type VictoryInk } from './victoryFilmLens'
+import { focusVictoryFilm, type VictoryInk, type VictoryFilmGrade } from './victoryFilmLens'
 import { createVictoryFilmLook } from './victoryFilmLook'
 
 export function victoryContactShot(
@@ -67,6 +67,7 @@ export function createVictoryImpactFilm() {
         portraitAt: number
         landing?: Landing
         ink?: VictoryInk
+        grade?: VictoryFilmGrade
         sustainedLight?: number
       },
     ) {
@@ -78,6 +79,7 @@ export function createVictoryImpactFilm() {
       focusVictoryFilm(context, shot.focus, {
         aperture: context.comfort.camera === 0 ? 0 : shot.aperture,
         ink: shot.ink,
+        grade: shot.grade,
       })
       if (shot.landing) landingDust(context, shot.landing)
     },

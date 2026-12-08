@@ -69,7 +69,11 @@
     {#if frame.fighter === 'hisoka'}<FightHisokaFear elapsed={frame.elapsed} />{/if}
     {#if frame.fighter === 'basho'}<FightBashoVictory elapsed={frame.elapsed} {language} />{/if}
     {#if frame.fighter === 'luini'}<FightLuiniVictory elapsed={frame.elapsed} {language} />{/if}
-    {#if frame.fighter === 'lynch'}<FightLynchVictory elapsed={frame.elapsed} {language} />{/if}
+    {#if frame.fighter === 'lynch'}<FightLynchVictory
+        elapsed={frame.elapsed}
+        {language}
+        target={state[frame.loser].id}
+      />{/if}
     {#if frame.fighter === 'rihan'}<FightRihanVictory
         target={state[frame.loser].id}
         elapsed={frame.elapsed}

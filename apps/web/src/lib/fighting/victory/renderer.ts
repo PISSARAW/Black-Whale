@@ -1,3 +1,4 @@
+import { LYNCH_DURATION } from './lynchTiming'
 import { BASHO_DURATION } from './bashoTrack'
 import { hasVictoryFilmLook } from './victoryFilmFighters'
 import type { Object3D, PerspectiveCamera, Scene } from 'three'
@@ -184,6 +185,11 @@ function ownsComfortCamera(frame: VictoryFrame) {
     ].includes(frame.fighter)
   )
 }
+const FILM_FRAME_COUNTS: Partial<Record<VictoryFrame['fighter'], number>> = {
+  basho: BASHO_DURATION * 60,
+  lynch: LYNCH_DURATION * 60,
+}
+
 export function createVictoryRenderer(options: {
   scene: Scene
   camera: PerspectiveCamera
@@ -248,10 +254,7 @@ export function createVictoryRenderer(options: {
           ...options,
           state,
           frame,
-          age: Math.min(
-            (frame.fighter === 'basho' ? BASHO_DURATION * 60 : 600) - 1,
-            frame.elapsed * 60,
-          ),
+          age: Math.min((FILM_FRAME_COUNTS[frame.fighter] ?? 600) - 1, frame.elapsed * 60),
           hero,
           victim,
           centre,

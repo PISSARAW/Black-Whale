@@ -1,3 +1,5 @@
+import { lynchSoundProfile } from './lynchPlan'
+import { LYNCH_DURATION } from './lynchTiming'
 import { BASHO_DURATION } from './bashoTrack'
 import type { FightSide, FightState, FighterId } from '../types'
 import { troupeMember } from '../troupeMembership'
@@ -77,7 +79,7 @@ export const VICTORY_TITLES: Record<VictoryFighter, readonly [string, string]> =
   mizaistom: ['Dernier avertissement', 'Final warning'],
   rihan: ['L’angle mort', 'The blind spot'],
   zakuro: ['La dernière goutte', 'The last drop'],
-  lynch: ['Le dernier aveu', 'The final confession'],
+  lynch: ['La Trahison parfaite', 'The Perfect Betrayal'],
   luini: ['La mauvaise porte', 'The wrong door'],
   basho: ['Le Dernier Haïku', 'The Last Haiku'],
   sayird: ['Ton angle mort', 'Your blind spot'],
@@ -88,6 +90,7 @@ export function hasVictoryCinematic(id: FighterId): id is VictoryFighter {
 const VICTORY_DURATIONS: Partial<Record<VictoryFighter, number>> = {
   phinks: PHINKS_VICTORY_DURATION,
   basho: BASHO_DURATION,
+  lynch: LYNCH_DURATION,
   shizuku: SHIZUKU_VICTORY_DURATION,
   tserriednich: TSERRIEDNICH_VICTORY_DURATION,
 }
@@ -102,6 +105,7 @@ export interface VictorySelection {
     | BeyondCurseVariant
   duration?: number
   finishingShot?: number
+  lynchOpponent?: FighterId
   phinksStrike?: ReturnType<typeof phinksVictoryStrike>
   fighter: VictoryFighter
   winner: FightSide
@@ -142,6 +146,13 @@ function curseAwareDuration(fighter: VictoryFighter, curse: ReturnType<typeof be
   return fighter === 'tserriednich' && curse ? undefined : VICTORY_DURATIONS[fighter]
 }
 
+function victoryWitness(state: FightState, winner: FightSide, loser: FightSide) {
+  const fighter = state[winner].id
+  if (fighter === 'phinks') return { phinksStrike: phinksVictoryStrike(state, winner) }
+  if (fighter === 'lynch') return { lynchOpponent: lynchSoundProfile(state[loser].id) }
+  return {}
+}
+
 export function selectVictory(state: FightState): VictorySelection | null {
   const winner = cinematicWinner(state)
   if (!winner) return null
@@ -166,7 +177,7 @@ export function selectVictory(state: FightState): VictorySelection | null {
     loser,
     ...(duration === undefined ? {} : { duration }),
     ...futureFinishingShot(state, fighter, curse),
-    ...(fighter === 'phinks' ? { phinksStrike: phinksVictoryStrike(state, winner) } : {}),
+    ...victoryWitness(state, winner, loser),
     ...(curse ? { variant: curse } : victoryVariant(fighter, state[loser].id)),
   }
 }

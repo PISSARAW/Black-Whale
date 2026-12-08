@@ -3,6 +3,7 @@
   import FightScene from '../../src/lib/components/fighting/FightScene.svelte'
   import FightVictoryOverlay from '../../src/lib/components/fighting/FightVictoryOverlay.svelte'
   import { createLynchFilm } from './lynchFatalityFilm'
+  import { LYNCH_DURATION, LYNCH_TIMING as T } from '../../src/lib/fighting/victory/lynchTiming'
   import { selectVictory } from '../../src/lib/fighting/victory/catalogue'
   import { FIGHTING_ROSTER } from '../../src/lib/fighting/roster'
   import { FIGHT_STAGES } from '../../src/lib/fighting/stages'
@@ -21,21 +22,15 @@
     failed = false
   $: frame = { ...selected, elapsed: index / 60, active: true }
   $: phase =
-    index < 132
-      ? 'Le mensonge'
-      : index < 246
-        ? 'Le corps répond'
-        : index < 318
-          ? 'Encore'
-          : index < 366
-            ? 'L’aveu'
-            : index < 396
-              ? 'J’ai compris'
-              : index < 480
-                ? 'Le silence'
-                : 'Le dernier aveu'
+    index < T.exchange
+      ? 'Une seule question'
+      : index < T.questions[1]
+        ? 'La fausse victoire'
+        : index < T.down
+          ? 'Le renversement'
+          : 'La question sans réponse'
   export const ready = () => mounted || failed
-  export const count = () => 600
+  export const count = () => LYNCH_DURATION * 60
   export const report = () => ({
     ...film.report,
     failed,
@@ -43,7 +38,7 @@
     nativeState: JSON.stringify(state),
   })
   export async function seek(age: number) {
-    index = Math.max(0, Math.min(599, age))
+    index = Math.max(0, Math.min(LYNCH_DURATION * 60 - 1, age))
     await tick()
   }
 </script>
@@ -58,7 +53,7 @@
     presentationSeconds={index / 60}
     comfort={{
       camera: query.has('reduced') ? 0 : 1,
-      shake: 0,
+      shake: query.has('reduced') ? 0 : 1,
       flashes: !query.has('reduced'),
       highContrast: false,
     }}

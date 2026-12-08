@@ -65,7 +65,7 @@ try {
     assert.equal(report.truthfulIdentity, true)
     assert.equal(report.privateAnswers, true)
     assert.equal(report.noReplyAfterKo, true)
-    for (const age of [96, 132, 246, 318, 354, 396, 420, 486, 570]) {
+    for (const age of [130, 240, 348, 487, 670, 892, 976, 1500, 1724, 2070, 2160, 2300]) {
       await page.evaluate((age) => window.fightingShowcase.seek(age), age)
       await page.clock.runFor(50)
       assert.equal(
@@ -76,7 +76,7 @@ try {
     }
     if (options.target === 'biscuit') {
       await page.setViewportSize({ width: 390, height: 844 })
-      await page.evaluate(() => window.fightingShowcase.seek(420))
+      await page.evaluate(() => window.fightingShowcase.seek(976))
       await page.clock.runFor(50)
       await page.screenshot({ path: path.join(output, 'mobile-short-target.png') })
       await page.setViewportSize({ width: 1280, height: 800 })

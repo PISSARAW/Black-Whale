@@ -541,8 +541,8 @@ ou de Bungee Gum, son propre sceau de 48 heures, puis une fin physique.
 Zakuro : [La dernière goutte](./ZAKURO.md) utilise ses gouttes éclaireuses,
 quatre liens de son propre sang et deux projections, puis rappelle sa réserve.
 
-Lynch : [Le dernier aveu](./LYNCH.md) fait répondre le corps malgré la bouche
-couverte, accélère six contacts puis termine par un coup physique sans réponse.
+Lynch : [La Trahison parfaite](./LYNCH.md) oppose le plan imaginé de l’adversaire
+à la réalité, avec le même cadrage et une chorégraphie qui s’adapte au Hatsu.
 
 Luini : [La mauvaise porte](./LUINI.md) utilise son aller-retour depuis une
 pièce fermée pour tendre une embuscade derrière sa porte, puis finit au couteau.

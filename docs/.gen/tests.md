@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1347
+Fichiers : 1348
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -4127,6 +4127,10 @@ Fichiers : 1347
 ## `apps/web/src/lib/tour/vvipRecreationView.test.ts`
 
 - VVIP recreation hall reconstructed from chapter 419 > satisfies the shared blueprint invariants for VVIP recreation hall and gallery
+
+## `apps/web/src/lib/tour/walkPose.test.ts`
+
+- walk frame time > uses the full frame interval at normal frame rates
 
 ## `apps/web/src/lib/tour/walkPostEffects.test.ts`
 

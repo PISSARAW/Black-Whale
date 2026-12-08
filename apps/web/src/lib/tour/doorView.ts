@@ -12,6 +12,7 @@ import type { Doorway } from './types'
 
 export interface DoorGroupWithAnimators extends Three.Group {
   animatedDoors?: AnimatedDoor[]
+  frameDriven?: () => boolean
 }
 
 /** Resolves ship tier (1 to 5) from space ID or deck tier fallback. */
@@ -23,14 +24,15 @@ export function resolveTier(spaceId: string, tierIdFallback = 'tier-1'): 1 | 2 |
   return 1
 }
 
-function bindSentinel(sentinel: Three.Object3D, animatedDoors: AnimatedDoor[]): void {
+function bindSentinel(sentinel: Three.Object3D, group: DoorGroupWithAnimators): void {
   let lastTime = 0
   sentinel.onBeforeRender = (_renderer, _scene, camera) => {
     const now = performance.now()
     const dt = lastTime > 0 ? Math.min(0.1, (now - lastTime) / 1000) : 0.016
     lastTime = now
+    if (group.frameDriven?.()) return
     const cam = camera as Three.Camera
-    for (const door of animatedDoors) {
+    for (const door of group.animatedDoors ?? []) {
       door.update({ x: cam.position.x, z: cam.position.z, y: cam.position.y }, dt)
     }
   }
@@ -91,7 +93,7 @@ export function buildDoorDetails(options: RoomDetailOptions): DoorGroupWithAnima
   // Bind proximity animation on the sentinel mesh
   const sentinel = rootGroup.children[0]
   if (sentinel) {
-    bindSentinel(sentinel, animatedDoors)
+    bindSentinel(sentinel, rootGroup)
   }
 
   rootGroup.animatedDoors = animatedDoors

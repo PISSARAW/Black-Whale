@@ -21,6 +21,7 @@ import {
 
 interface CastOptions {
   read: () => CastContext
+  isVision?: () => boolean
   updateWorld: (world: TourWorld) => void
   updateReport: (report: TourReport) => void
   updateHands: (hands: Hands) => void
@@ -56,7 +57,7 @@ export class TourCastController {
     })
     if (!cast) return null
     const { result, mark } = cast
-    recordCast(context, hand, result.report.kind)
+    if (!this.options.isVision?.()) recordCast(context, hand, result.report.kind)
     this.finish(result.world, result.report)
     this.options.updateHands(
       advanceCastHand({
@@ -87,7 +88,8 @@ export class TourCastController {
       heading: context.heading,
       rules: vowRulesFor(kind, targetId, this.options.vowRules),
     })
-    trackHatsuUse(get(activeHatsu)?.id ?? kind, kind, result.report.kind)
+    if (!this.options.isVision?.())
+      trackHatsuUse(get(activeHatsu)?.id ?? kind, kind, result.report.kind)
     this.finish(result.world, result.report)
     if (result.travelTo) this.options.goToSpace(context.ship.spaces.get(result.travelTo)!)
   }

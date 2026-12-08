@@ -47,7 +47,7 @@ import { buildDepartureFestivalDetails } from './departureFestivalView'
 import { buildMagicalWormTunnelDetails } from './magicalWormTunnelView'
 import { buildObservationDeckDetails } from './observationDeckView'
 import { buildCorridorWallDetailSteps } from './corridorWallView'
-import { buildDoorDetails } from './doorView'
+import { buildDoorDetails, type DoorGroupWithAnimators } from './doorView'
 import { buildSupremeCourtDetails } from './supremeCourtView'
 import { buildScreeningRoomDetails } from './screeningRoomView'
 import { buildHangarEntranceDetails } from './hangarEntranceView'
@@ -74,7 +74,7 @@ export interface TierRoomView {
   motes: Three.Points | null
   dust: Dust | null
   details: Three.Group | null
-  doors: Three.Group | null
+  doors: DoorGroupWithAnimators | null
 }
 export interface BuiltTierView {
   root: Three.Group

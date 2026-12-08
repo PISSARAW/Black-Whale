@@ -27,6 +27,7 @@ export interface AnimatedDoor {
   openProgress: number
   targetProgress: number
   update(visitor: VisitorPosition, dt?: number): void
+  restore(progress: number, target: number): void
   setOpen(open: boolean): void
   toggle(): void
 }
@@ -98,6 +99,11 @@ export function createAnimatedDoor(config: AnimatedDoorConfig): AnimatedDoor {
       return targetProgress
     },
     update,
+    restore(progress, target) {
+      openProgress = progress
+      targetProgress = target
+      applyLeaves(progress)
+    },
     setOpen,
     toggle,
   }

@@ -21,6 +21,16 @@ describe('causal debrief', () => {
     })
     expect(axes).toEqual({ material: 'complete', information: 'uncertain', cover: 'intact' })
   })
+  it('marks missions without an information objective as not applicable', () => {
+    const state = initialInfiltrationState({
+      playerAt: { position: [0, 0], spaceId: 'a' },
+      objectiveSpaceId: 'b',
+      extractionSpaceId: 'a',
+      witnesses: [],
+      selection: selectMission('compromised-shift', 1),
+    })
+    expect(debriefAxes(state).information).toBe('not-applicable')
+  })
   it('keeps player actions in deterministic causal order', () => {
     let state = initialInfiltrationState({
       playerAt: { position: [0, 0], spaceId: 'a' },
@@ -36,5 +46,25 @@ describe('causal debrief', () => {
       ],
     }
     expect(causalTimeline(state).map((event) => event.detail)).toEqual(['DIVERT', 'ZETSU'])
+  })
+  it('joins a report with its cause and room in one timeline entry', () => {
+    const state = initialInfiltrationState({
+      playerAt: { position: [0, 0], spaceId: 'a' },
+      objectiveSpaceId: 'b',
+      extractionSpaceId: 'a',
+      witnesses: [],
+    })
+    state.reports.push({ at: 2, witnessId: 'guard', certainty: 75 })
+    state.journal.push({
+      id: 'report',
+      at: 2,
+      actor: 'guard',
+      type: 'WITNESS_REPORTED',
+      payload: 'aura',
+      spaceId: 'b',
+    })
+    expect(causalTimeline(state)).toEqual([
+      expect.objectContaining({ detail: 'aura', spaceId: 'b', certainty: 75 }),
+    ])
   })
 })

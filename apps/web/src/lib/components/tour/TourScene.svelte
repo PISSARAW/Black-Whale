@@ -147,6 +147,7 @@
     type ThirdPersonCamera,
   } from './TourCameraPlacement'
   import { TOUR_CAMERA_TRACE_ATTRIBUTE, traceTourCamera } from './TourCameraTrace'
+  import type { WalkPose } from '$lib/tour/walkPose'
   // The roar makes a noise of its own rather than reporting one: it is answered
   // to a keypress, so it does not go through the page's report-to-sound table.
   // The flock's chirp is raised by the page itself, where the arrival happens.
@@ -224,8 +225,8 @@
     tierId: string
     /** The space the visitor currently stands in. */
     currentSpace?: Space | null
-    /** The stairwell within reach, if any. */
     availableLink?: { link: Link; to: string } | null
+    deckTransitions?: boolean
     /** Whether the chapter 419 gangway is currently extended. */
     retractableGangwayOpen?: boolean
     gangwayLockdown?: boolean
@@ -288,6 +289,7 @@
     /** Lets a mode replace the Tour keyboard vocabulary with its own shared control scheme. */
     keyboardNen?: boolean
     modeKeyboard?: boolean
+    onWalkPose?: (pose: WalkPose) => void
     /** Freezes movement and scene shortcuts while a modal owned by the page is open. */
     inputDisabled?: boolean
     movementDisabled?: boolean
@@ -628,6 +630,7 @@
     tierId = $bindable(),
     currentSpace = $bindable(null),
     availableLink = $bindable(null),
+    deckTransitions = true,
     retractableGangwayOpen = $bindable(true),
     gangwayLockdown = false,
     gangwayPresentation = $bindable('open'),
@@ -659,6 +662,7 @@
     showNenControls = true,
     keyboardNen = true,
     modeKeyboard = false,
+    onWalkPose,
     inputDisabled = false,
     movementDisabled = false,
     concert = { mode: null, playing: false },
@@ -3799,7 +3803,7 @@
 
       function takeLink() {
         // Sat at a table, E is not a stairwell: nobody gets up mid-hand.
-        if (seated) return
+        if (seated || !deckTransitions) return
         // Marayam's beast is in the doorway, and E is the door: a visitor shut
         // into a room by it does not get told they cannot leave, they get
         // roared at. The refusal is the pure layer's — `arriveInTour` puts
@@ -4443,13 +4447,12 @@
             shownKey = ''
           }
           const target: Vec2 = [pointer[0] + velocity[0] * delta, pointer[1] + velocity[1] * delta]
-          // Luini walks through the walls rather than around them, so the move
-          // is taken whole and the collision pass is simply not run.
+          // Luini bypasses the collision pass.
           const from = pointer
           const movement: Vec2 = [velocity[0] * delta, velocity[1] * delta]
           const stepSpace = spaceAt(plan, pointer)
           if (
-            !casinoSpiral.origin &&
+            deckTransitions && !casinoSpiral.origin &&
             !gangwayWalk &&
             !seated &&
             linkIsOpen(world, stepSpace?.id ?? null)
@@ -4463,7 +4466,7 @@
               at: pointer,
               movement,
               open:
-                retractableGangwayOpen &&
+                deckTransitions && retractableGangwayOpen &&
                 Boolean(gangwayView?.passable) &&
                 linkIsOpen(world, spaceAt(plan, pointer)?.id ?? null),
             })
@@ -4518,7 +4521,7 @@
                 at: pointer,
                 height: surfaces.floor(walked, pointer),
                 enabled:
-                  !gangwayWalk && !seated && linkIsOpen(world, spaceAt(plan, pointer)?.id ?? null),
+                  deckTransitions && !gangwayWalk && !seated && linkIsOpen(world, spaceAt(plan, pointer)?.id ?? null),
               })
           if (stair) {
             crossStair(stair.spaceId, { ...stair.arrival, facing: yaw, looking: pitch })
@@ -4741,7 +4744,7 @@
         // offers the way out of it, because a seven-room apartment does not mark
         // which room the front door is in and a visitor who jumped straight to
         // the bedroom never passed the vestibule.
-        const link = linkIsOpen(world, standing?.id ?? null)
+        const link = deckTransitions && linkIsOpen(world, standing?.id ?? null)
           ? (linkUnderfoot(ship.links, standing?.id ?? null, pointer) ??
             (standing && offersRouteInteriorExit(guidedRoute, standing.id)
               ? wayOutOfInterior(ship.links, plan.tier)
@@ -4753,18 +4756,17 @@
         const tilted = worth.tilted(pitch)
         if (stepped) position = pointer
         if (turned) heading = yaw
-        // The reverberation belongs to the room, but the first reflection is a
-        // distance: crossing a hall, the near wall goes from arm's length to
-        // fifty metres, and the ear hears the room open around it. That much is
-        // walked geometry and waits for the quarter-metre threshold; turning the
-        // head costs six audio parameters and gets its own, or a visitor could
-        // turn on the spot and hear the ship stay where it was.
+        // The Tour's audio keeps the same throttled listener updates as its minimap.
         if (stepped) listenFrom({ at: pointer, heading: yaw, pitch, space: standing })
         else if (turned || tilted) lookFrom(yaw, pitch)
 
-        // Setting foot in a room is the event the hideout doors and the paper
-        // dolls both wait on. Walking about inside one is not.
         const standingId = standing?.id ?? null
+        onWalkPose?.({
+          position: pointer,
+          heading: yaw,
+          spaceId: standingId,
+          tierId: currentTierId,
+        })
         const auditoryPlan = activePlan ?? plan
         const audioBasisKey = standing
           ? roomAudioBasisKey({

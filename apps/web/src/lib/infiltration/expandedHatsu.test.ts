@@ -22,7 +22,7 @@ const setup: MissionSetup = {
 const cast = (id: InfiltrationHatsuId) => {
   let state = initialInfiltrationState(setup)
   state = infiltrationReducer(state, { type: 'SELECT_HATSU', id })
-  if (['secret-window', 'bloody-mary', 'body-and-soul'].includes(id)) {
+  if (['secret-window', 'bloody-mary', 'body-and-soul', 'dowsing-chain'].includes(id)) {
     state = infiltrationReducer(state, {
       type: 'WALKED',
       position: [1, 0],

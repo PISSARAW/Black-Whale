@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { applySecurityProcedures, securityPolicy } from './security'
 import { initialInfiltrationState, infiltrationReducer, type MissionSetup } from './state'
+import { extractionStatus } from './missions/interactions'
 
 describe('collective security', () => {
   it('changes concrete procedures during lockdown', () => {
@@ -38,8 +39,13 @@ describe('collective security', () => {
         lastSpaceId: 'office',
       },
     }))
-    const assigned = applySecurityProcedures(witnesses, securityPolicy('lockdown', 'entry'))
+    const assigned = applySecurityProcedures(
+      witnesses,
+      securityPolicy('lockdown', 'entry'),
+      (witness) => witness.id !== 'steward',
+    )
     expect(assigned.filter((witness) => witness.investigating === 'office')).toHaveLength(2)
+    expect(assigned.find((witness) => witness.id === 'steward')?.investigating).toBeNull()
   })
 
   it('prevents extraction through an exit closed by lockdown', () => {
@@ -58,6 +64,10 @@ describe('collective security', () => {
       })),
       security: securityPolicy('lockdown', 'entry'),
     }
+    expect(extractionStatus(ready)).toBe('locked')
     expect(infiltrationReducer(ready, { type: 'EXTRACT' }).outcome).toBe('playing')
+    const reopened = { ...ready, security: securityPolicy('search', 'entry') }
+    expect(extractionStatus(reopened)).toBe('available')
+    expect(infiltrationReducer(reopened, { type: 'EXTRACT' }).outcome).toBe('escaped')
   })
 })

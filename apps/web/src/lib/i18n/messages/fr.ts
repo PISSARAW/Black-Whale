@@ -2488,6 +2488,8 @@ export const fr: Messages = {
       theft: 'Capacité empruntée',
     },
     hatsuConditions: {
+      borrowable: 'Choisissez une capacité chez un témoin Nen proche.',
+      anchor: 'Choisissez une porte à portée d’ancrage.',
       ten: 'Ten doit être actif',
       conscious: 'Vous devez être en état d’agir',
       aura: 'Aura insuffisante',

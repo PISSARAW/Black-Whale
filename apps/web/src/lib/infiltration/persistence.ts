@@ -2,18 +2,27 @@ import type { InfiltrationState } from './state'
 import { emptyMemory } from './actors/memory'
 import { securityPolicy } from './security'
 import { emptyFactionKnowledge } from './factions'
+import { NO_CAMPAIGN_PRESSURE } from './campaign'
+import { MISSIONS } from './missions/definitions'
+import { restoreMissionLayout } from './missions/migrate'
 
-export const INFILTRATION_SAVE_VERSION = 3
+export const INFILTRATION_SAVE_VERSION = 4
 export interface InfiltrationSave {
-  version: 3
+  version: 4
   savedAt: string
+  heading: number
   state: InfiltrationState
 }
 
-export function encodeSave(state: InfiltrationState, savedAt = new Date().toISOString()): string {
+export function encodeSave(
+  state: InfiltrationState,
+  savedAt = new Date().toISOString(),
+  heading = 0,
+): string {
   return JSON.stringify({
     version: INFILTRATION_SAVE_VERSION,
     savedAt,
+    heading,
     state,
   } satisfies InfiltrationSave)
 }
@@ -23,15 +32,21 @@ export function decodeSave(raw: string): InfiltrationSave | null {
     const value = JSON.parse(raw) as {
       version?: number
       savedAt?: string
+      heading?: number
       state?: InfiltrationState
     }
     if (
-      (value.version !== 2 && value.version !== 3) ||
+      ![2, 3, 4].includes(value.version ?? 0) ||
       !value.state?.mission ||
+      !Object.hasOwn(MISSIONS, value.state.mission.id) ||
       !Array.isArray(value.state.objectives)
     )
       return null
-    const state = value.state as InfiltrationState
+    const state = value.state
+    if (
+      !MISSIONS[state.mission.id].variants.some((variant) => variant.id === state.mission.variantId)
+    )
+      return null
     if (value.version === 2) {
       state.memories = { steward: emptyMemory(), guard: emptyMemory(), nenGuard: emptyMemory() }
       state.cover = {
@@ -47,6 +62,14 @@ export function decodeSave(raw: string): InfiltrationSave | null {
     }
     // Saves written before walks left the journal carry one entry per frame.
     state.journal = (state.journal ?? []).filter((event) => event.type !== 'WALKED')
+    state.visitedSpaceIds ??= state.player.spaceId ? [state.player.spaceId] : []
+    state.campaignPressure ??= NO_CAMPAIGN_PRESSURE
+    // Older runs used VERIFY for this objective, but retain any trust already earned.
+    if (state.mission.id === 'impossible-witness') {
+      state.objectives = state.objectives.map((objective) =>
+        objective.id === 'gain-trust' ? { ...objective, kind: 'trust' } : objective,
+      )
+    }
     state.hatsu.scout ??= null
     state.hatsu.forgerySurface ??= 'work-order'
     state.hatsu.disguiseIdentity ??= 'maintenance'
@@ -64,7 +87,13 @@ export function decodeSave(raw: string): InfiltrationSave | null {
             ? 'security'
             : 'hunter-association'),
     }))
-    return { version: 3, savedAt: value.savedAt ?? new Date(0).toISOString(), state }
+    return {
+      version: 4,
+      savedAt: value.savedAt ?? new Date(0).toISOString(),
+      heading:
+        typeof value.heading === 'number' && Number.isFinite(value.heading) ? value.heading : 0,
+      state: value.version === INFILTRATION_SAVE_VERSION ? state : restoreMissionLayout(state),
+    }
   } catch {
     return null
   }

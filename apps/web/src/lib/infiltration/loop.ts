@@ -1,21 +1,22 @@
+import { observeControlFocus } from './social/dialogue'
 import type { NavGraph } from '../hunt/navmesh'
 import type { Arena } from '../hunt/arena'
 import { patrolWitness } from './patrol'
 import { hearingStrength } from './sound'
-import { activeDisguise } from './hatsu'
 import { canSee } from './vision'
 import type { InfiltrationState, Witness } from './state'
-import { assessAlert } from './alerts'
+import { assessPressure, publishReports } from './alertTick'
 import { activeTraces } from './traces'
-import { remember } from './actors/memory'
 import { applySecurityProcedures, securityPolicy } from './security'
-import { inspectForgery, recognizesDisguise, type InspectionMethod } from './hatsuSpatial'
+import { inspectForgery, type InspectionMethod } from './hatsuSpatial'
 import type { InfiltrationEnvironment } from './environment'
-import { circulateFactionReport } from './factions'
 import { counterNenManifestation } from './nenCounter'
+import { disguiseFoolsWitness, observeWitnesses, REPORT_THRESHOLD } from './social/perception'
+import { rememberSuspicion } from './social/state'
+import { advanceEscortedWitness } from './missions/escort'
+import { updateFilament } from './hatsuFilament'
 
 export const INFILTRATION_DT = 1 / 30
-const REPORT_THRESHOLD = 72
 export interface InfiltrationWorld {
   dt: number
   graph: NavGraph
@@ -29,122 +30,79 @@ export function updateInfiltration(
 ): InfiltrationState {
   if (state.outcome !== 'playing') return state
   const dt = world.dt
-  const challenged = advanceVerification(expireChallenge(expireHatsuEffect(state), dt), dt)
-  const clock = challenged.clock + dt
-  const diversion = challenged.diversion
-    ? { ...challenged.diversion, left: Math.max(0, challenged.diversion.left - dt) }
-    : null
-  const secured = {
-    ...challenged,
-    witnesses: applySecurityProcedures(challenged.witnesses, challenged.security),
+  const clock = state.clock + dt
+  const prepared = prepareTick({ ...state, clock }, world)
+  const observed = observeWitnesses(discoverTraces(prepared), world)
+  let countered = observed
+  for (const witness of observed.witnesses) {
+    countered = counterNenManifestation(countered, witness.id).state
   }
-  const moved = secured.witnesses.map((witness) => moveWitness(secured, witness, world))
-  const searched = discoverTraces({
-    ...secured,
-    witnesses: moved,
-    traces: activeTraces(challenged.traces, clock),
-  })
-  const observed = searched.witnesses.map((witness) => observe(searched, witness, world))
-  let countered = { ...searched, witnesses: observed }
-  for (const witness of observed) countered = counterNenManifestation(countered, witness.id).state
-  const witnesses = countered.witnesses
-  const reports = witnesses.reduce((all, witness, index) => {
-    if (!witness.belief.reported || challenged.witnesses[index].belief.reported) return all
-    return [...all, { witnessId: witness.id, at: clock, certainty: witness.belief.certainty }]
-  }, searched.reports)
-  const challenge = challengeFor(searched, witnesses, dt)
-  const alert = Math.min(
-    100,
-    witnesses.reduce((sum, witness) => {
-      return sum + (witness.belief.reported ? witness.belief.certainty * 0.45 : 0)
-    }, 0),
-  )
-  const coverIntegrity = Math.max(
-    0,
-    100 -
-      witnesses.reduce((sum, witness) => {
-        return sum + (witness.belief.identity === 'intruder' ? witness.belief.certainty * 0.34 : 0)
-      }, 0),
-  )
-  // A witness who reported and kept watching grows surer: judge on what each
-  // reporter believes now, not on the certainty it had when it first spoke.
-  const standing = witnesses
-    .filter((witness) => witness.belief.reported && witness.belief.identity === 'intruder')
-    .map((witness) => ({ witnessId: witness.id, certainty: witness.belief.certainty }))
-  const alertLevel = assessAlert(
-    [...reports, ...standing],
-    witnesses.filter((witness) => witness.belief.identity === 'intruder').length,
-  ).level
-  const alertChanged = alertLevel !== state.alertLevel
-  let memories = countered.memories
-  let factionKnowledge = countered.factionKnowledge
-  for (const report of reports.slice(searched.reports.length)) {
-    memories = {
-      ...memories,
-      [report.witnessId]: remember(memories[report.witnessId], {
-        id: `report:${report.witnessId}:${report.at.toFixed(3)}`,
-        at: report.at,
-        observerId: report.witnessId,
-        kind: 'report',
-        subject: 'player',
-        value: 'intruder',
-        certainty: report.certainty,
-      }),
-    }
-    const witness = witnesses.find((candidate) => candidate.id === report.witnessId)
-    if (witness) {
-      factionKnowledge = circulateFactionReport(
-        factionKnowledge,
-        {
-          id: `report:${report.witnessId}:${report.at.toFixed(3)}`,
-          witnessId: report.witnessId,
-          spaceId: witness.belief.lastSpaceId,
-          certainty: report.certainty,
-        },
-        witness,
-      )
-    }
-  }
-  const newlyDiscovered = searched.traces.reduce((count, trace, index) => {
-    const before = challenged.traces[index]?.discoveredBy?.length ?? 0
-    return count + Math.max(0, (trace.discoveredBy?.length ?? 0) - before)
-  }, 0)
+  const reported = publishReports(countered, state)
+  const pressure = assessPressure(reported)
+  const alertChanged = pressure.alertLevel !== state.alertLevel
   return {
-    ...countered,
-    clock,
-    diversion: diversion?.left ? diversion : null,
-    witnesses,
-    alert,
-    alertLevel,
-    memories,
-    factionKnowledge,
-    security: securityPolicy(alertLevel, searched.extractionSpaceId),
+    ...reported,
+    ...pressure,
+    security: securityPolicy(pressure.alertLevel, reported.extractionSpaceId),
     journal: alertChanged
-      ? [
-          ...searched.journal,
-          {
-            id: `alert:${clock.toFixed(3)}`,
-            at: clock,
-            type: 'ALERT_CHANGED',
-            actor: 'system',
-            payload: `${state.alertLevel}>${alertLevel}`,
-          },
-        ]
-      : searched.journal,
-    coverIntegrity,
-    challenge,
-    reports,
+      ? appendAlertChange(reported, state.alertLevel, pressure.alertLevel)
+      : reported.journal,
+    challenge: challengeFor(reported, world),
     metrics: {
-      ...searched.metrics,
-      maxAlert: Math.max(searched.metrics.maxAlert, alert),
-      tracesDiscovered: searched.metrics.tracesDiscovered + newlyDiscovered,
+      ...reported.metrics,
+      maxAlert: Math.max(reported.metrics.maxAlert, pressure.alert),
     },
     outcome:
-      alertLevel === 'identified'
+      pressure.alertLevel === 'identified'
         ? 'identified'
-        : clock >= searched.mission.duration
+        : clock >= reported.mission.duration
           ? 'timeUp'
           : state.outcome,
+  }
+}
+
+function appendAlertChange(
+  state: InfiltrationState,
+  before: InfiltrationState['alertLevel'],
+  next: InfiltrationState['alertLevel'],
+): InfiltrationState['journal'] {
+  return [
+    ...state.journal,
+    {
+      id: `alert:${state.clock.toFixed(3)}`,
+      at: state.clock,
+      type: 'ALERT_CHANGED',
+      actor: 'system',
+      payload: `${before}>${next}`,
+    },
+  ]
+}
+
+function prepareTick(state: InfiltrationState, world: InfiltrationWorld): InfiltrationState {
+  const { dt } = world
+  const challenged = advanceVerification(expireChallenge(expireHatsuEffect(state), dt), dt)
+  const escort = advanceEscortedWitness(challenged, dt)
+  const secured = {
+    ...escort,
+    witnesses: applySecurityProcedures(
+      escort.witnesses,
+      escort.security,
+      (witness) => !hasMissionRoute(escort, witness),
+    ),
+  }
+  const patrolled = updateFilament(
+    secured,
+    secured.witnesses.map((witness) => moveWitness(secured, witness, world)),
+  )
+  const progress = courierStop(secured, patrolled)
+  const diversion = patrolled.diversion
+    ? { ...patrolled.diversion, left: Math.max(0, patrolled.diversion.left - dt) }
+    : null
+  return {
+    ...patrolled,
+    missionProgress: progress,
+    diversion: diversion?.left ? diversion : null,
+    traces: activeTraces(patrolled.traces, state.clock),
   }
 }
 
@@ -156,31 +114,69 @@ function expireHatsuEffect(state: InfiltrationState): InfiltrationState {
 
 function discoverTraces(state: InfiltrationState): InfiltrationState {
   let witnesses = state.witnesses
-  const traces = state.traces.map((trace) => {
-    const discoverers = witnesses.filter((witness) => {
-      if (witness.spaceId !== trace.spaceId || trace.discoveredBy?.includes(witness.id))
-        return false
-      return trace.kind !== 'aura' || witness.usesEn
-    })
+  let observations = { ...state.social?.observations }
+  const journal = [...state.journal]
+  let newlyDiscovered = 0
+  const traces = state.traces.map((trace, index) => {
+    const discoverers = witnesses.filter((witness) => canDiscover(trace, witness))
     if (discoverers.length === 0) return trace
     const ids = discoverers.map((witness) => witness.id)
+    if (!trace.discoveredBy?.length) {
+      newlyDiscovered += 1
+      const traceId = trace.id ?? `${trace.kind}:${trace.spaceId}:${trace.at ?? 0}:${index}`
+      journal.push({
+        id: `trace-discovered:${traceId}`,
+        at: state.clock,
+        type: 'TRACE_DISCOVERED',
+        actor: discoverers[0].id,
+        payload: trace.kind,
+        spaceId: trace.spaceId,
+        sourceId: traceId,
+      })
+    }
     witnesses = witnesses.map((witness) => {
       if (!ids.includes(witness.id)) return witness
-      const certainty = Math.min(100, witness.belief.certainty + trace.strength * 0.45)
-      return {
-        ...witness,
-        belief: {
-          ...witness.belief,
-          identity: 'intruder',
-          certainty,
-          lastSpaceId: trace.spaceId,
-          reported: witness.belief.reported || certainty >= REPORT_THRESHOLD,
-        },
-      }
+      observations = { ...observations, [witness.id]: { at: state.clock, reason: 'trace' } }
+      return suspectTrace(witness, trace)
     })
     return { ...trace, discoveredBy: [...(trace.discoveredBy ?? []), ...ids] }
   })
-  return { ...state, traces, witnesses }
+  return {
+    ...state,
+    traces,
+    witnesses,
+    journal,
+    social: { ...state.social, observations },
+    metrics: {
+      ...state.metrics,
+      tracesDiscovered: state.metrics.tracesDiscovered + newlyDiscovered,
+    },
+  }
+}
+
+type Trace = InfiltrationState['traces'][number]
+
+function canDiscover(trace: Trace, witness: Witness): boolean {
+  return (
+    witness.spaceId === trace.spaceId &&
+    !trace.discoveredBy?.includes(witness.id) &&
+    (trace.kind !== 'aura' || witness.usesEn)
+  )
+}
+
+function suspectTrace(witness: Witness, trace: Trace): Witness {
+  const prior = witness.belief.identity === 'intruder' ? witness.belief.certainty : 0
+  const certainty = Math.min(100, prior + trace.strength * 0.45)
+  return {
+    ...witness,
+    belief: {
+      ...witness.belief,
+      identity: 'intruder',
+      certainty,
+      lastSpaceId: trace.spaceId,
+      reported: witness.belief.reported || certainty >= REPORT_THRESHOLD,
+    },
+  }
 }
 
 function advanceVerification(state: InfiltrationState, dt: number): InfiltrationState {
@@ -194,11 +190,15 @@ function advanceVerification(state: InfiltrationState, dt: number): Infiltration
   const method: InspectionMethod =
     witness?.id === 'steward' ? 'visual' : witness?.id === 'guard' ? 'touch' : 'registry'
   const verdict = inspectForgery(method, false)
-  if (verdict === 'accepted') return { ...state, verification: null }
+  if (!witness || verdict === 'accepted') return { ...state, verification: null }
   return {
     ...state,
     verification: null,
     hatsu: { ...state.hatsu, forgedOrder: false },
+    social: {
+      ...state.social,
+      observations: rememberSuspicion(state, witness.id, 'forgery'),
+    },
     witnesses: state.witnesses.map((witness) =>
       witness.id === state.verification?.witnessId
         ? {
@@ -207,6 +207,7 @@ function advanceVerification(state: InfiltrationState, dt: number): Infiltration
               ...witness.belief,
               identity: 'intruder',
               certainty: Math.min(100, witness.belief.certainty + 65),
+              lastSpaceId: witness.spaceId,
               reported: true,
             },
           }
@@ -217,9 +218,26 @@ function advanceVerification(state: InfiltrationState, dt: number): Infiltration
 
 function expireChallenge(state: InfiltrationState, dt: number): InfiltrationState {
   if (!state.challenge || state.challenge.left > dt) return state
+  const { witnessId } = state.challenge
   return {
     ...state,
     challenge: null,
+    social: {
+      ...state.social,
+      feedback: { witnessId, status: 'timeout', reason: 'timeout', at: state.clock },
+      observations: rememberSuspicion(state, witnessId, 'timeout'),
+    },
+    journal: [
+      ...state.journal,
+      {
+        id: `check:${witnessId}:${state.clock.toFixed(3)}`,
+        at: state.clock,
+        type: 'COVER_CHECK',
+        actor: witnessId,
+        payload: 'timeout',
+      },
+    ],
+    metrics: { ...state.metrics, challenges: state.metrics.challenges + 1 },
     witnesses: state.witnesses.map((witness) =>
       witness.id === state.challenge?.witnessId
         ? {
@@ -236,11 +254,23 @@ function expireChallenge(state: InfiltrationState, dt: number): InfiltrationStat
   }
 }
 
+function hasMissionRoute(state: InfiltrationState, witness: Witness): boolean {
+  if (state.mission.id === 'courier') return witness.id === 'steward' || witness.id === 'guard'
+  return state.mission.id === 'impossible-witness' && witness.id === 'steward'
+}
+
 function moveWitness(
   state: InfiltrationState,
   witness: Witness,
   world: InfiltrationWorld,
 ): Witness {
+  const restraint = state.social?.restrained
+  if (
+    witness.id === state.missionProgress?.escortingWitnessId ||
+    (restraint?.witnessId === witness.id && restraint.until > state.clock)
+  )
+    return witness
+  if (hasMissionRoute(state, witness)) return moveMissionWitness(state, witness, world)
   const distracted = state.diversion?.spaceId === witness.spaceId && state.diversion.left > 0
   if (distracted) return { ...witness, investigating: state.diversion!.spaceId }
   const heard =
@@ -252,91 +282,60 @@ function moveWitness(
   return patrolWitness(informed, world)
 }
 
+function moveMissionWitness(
+  state: InfiltrationState,
+  witness: Witness,
+  world: InfiltrationWorld,
+): Witness {
+  const followingRoute = witness.investigating ? { ...witness, investigating: null } : witness
+  const pause =
+    witness.id === 'steward' && (state.missionProgress?.courierPauseUntil ?? 0) > state.clock
+  return pause || witness.route.length === 1 ? followingRoute : patrolWitness(followingRoute, world)
+}
+
+function courierStop(before: InfiltrationState, after: InfiltrationState) {
+  if (after.mission.id !== 'courier') return after.missionProgress
+  const oldRoom = before.witnesses.find((witness) => witness.id === 'steward')?.spaceId
+  const nextRoom = after.witnesses.find((witness) => witness.id === 'steward')?.spaceId
+  if (!oldRoom || !nextRoom || oldRoom === nextRoom) return after.missionProgress
+  return { ...after.missionProgress, courierPauseUntil: after.clock + 2.5 }
+}
+
 function challengeFor(
   state: InfiltrationState,
-  witnesses: Witness[],
-  dt: number,
+  world: InfiltrationWorld,
 ): InfiltrationState['challenge'] {
   if (state.challenge) {
-    return { ...state.challenge, left: state.challenge.left - dt }
+    return { ...state.challenge, left: state.challenge.left - world.dt }
   }
-  const challenger = witnesses.find((witness) => {
+  const challenger = state.witnesses.find((witness) => {
     const checkpoint = state.security.checkpointSpaces.includes(witness.spaceId)
     if (
       (!witness.social && !checkpoint) ||
       witness.challenged ||
+      hasMissionRoute(state, witness) ||
+      witness.id === state.missionProgress?.escortingWitnessId ||
+      state.social?.restrained?.witnessId === witness.id ||
       witness.spaceId !== state.player.spaceId
     )
       return false
-    if (activeDisguise(state)) {
-      const knowsModel =
-        (state.hatsu.disguiseIdentity === 'service' && witness.id === 'steward') ||
-        (state.hatsu.disguiseIdentity === 'security' && witness.id === 'guard') ||
-        (state.hatsu.disguiseIdentity === 'maintenance' && witness.id === 'steward')
-      const mismatch = state.player.spaceId === state.objectiveSpaceId || state.player.speed > 3
-      if (
-        !recognizesDisguise({
-          knowsModel,
-          behaviouralMismatch: mismatch,
-          usesGyo: witness.usesEn,
-          active: true,
-        })
-      )
-        return false
-    }
+    if (disguiseFoolsWitness(state, witness)) return false
+    const distance = Math.hypot(
+      witness.position[0] - state.player.position[0],
+      witness.position[1] - state.player.position[1],
+    )
+    if (distance < 0.5) return true
     return (
-      Math.hypot(
-        witness.position[0] - state.player.position[0],
-        witness.position[1] - state.player.position[1],
-      ) < 3
+      distance < 3 &&
+      canSee(witness, state.player, {
+        walls: world.arena.walls,
+        environment: world.environment?.get(state.player.spaceId ?? ''),
+      })
     )
   })
-  return challenger ? { witnessId: challenger.id, left: 7 } : null
-}
-
-function observe(state: InfiltrationState, witness: Witness, world: InfiltrationWorld): Witness {
-  const dt = world.dt
-  const distracted = state.diversion?.spaceId === witness.spaceId && state.diversion.left > 0
-  if (
-    distracted ||
-    !canSee(witness, state.player, {
-      walls: world.arena.walls,
-      environment: world.environment?.get(state.player.spaceId ?? ''),
-    })
-  )
-    return cool(witness, dt)
-
-  const auraHidden = state.player.nen === 'zetsu'
-  const sociallyWrong =
-    witness.social &&
-    !!state.player.spaceId &&
-    !state.cover.allowedSpaces.includes(state.player.spaceId)
-  const nenWrong = witness.usesEn && !auraHidden
-  const identity = sociallyWrong || nenWrong ? 'intruder' : 'maintenance'
-  // Seeing the visitor behave does not erase a suspicion already formed; it
-  // only stops feeding it.
-  if (identity === 'maintenance' && witness.belief.identity === 'intruder') return cool(witness, dt)
-  const rate = identity === 'intruder' ? 24 : 7
-  const certainty = Math.min(100, witness.belief.certainty + rate * dt)
-  return {
-    ...witness,
-    belief: {
-      identity,
-      certainty,
-      lastSpaceId: state.player.spaceId,
-      // Only a suspicion is reported: being sure the aide is an aide is not news.
-      reported:
-        witness.belief.reported || (identity === 'intruder' && certainty >= REPORT_THRESHOLD),
-    },
-  }
-}
-
-function cool(witness: Witness, dt: number): Witness {
-  if (witness.belief.reported) return witness
-  return {
-    ...witness,
-    belief: { ...witness.belief, certainty: Math.max(0, witness.belief.certainty - 3 * dt) },
-  }
+  return challenger
+    ? { witnessId: challenger.id, left: 7, focus: observeControlFocus(state, challenger) }
+    : null
 }
 
 export function reconstruction(state: InfiltrationState) {

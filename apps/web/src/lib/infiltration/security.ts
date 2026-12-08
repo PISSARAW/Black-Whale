@@ -30,7 +30,11 @@ export function securityPolicy(level: AlertLevel, extractionSpaceId: string): Se
 }
 
 /** Turns declared search and pairing procedures into concrete witness assignments. */
-export function applySecurityProcedures(witnesses: Witness[], policy: SecurityPolicy): Witness[] {
+export function applySecurityProcedures(
+  witnesses: Witness[],
+  policy: SecurityPolicy,
+  canSearch: (witness: Witness) => boolean = () => true,
+): Witness[] {
   if (!policy.searchLastKnown) return witnesses
   const target = [...witnesses]
     .filter((witness) => witness.belief.identity === 'intruder' && witness.belief.lastSpaceId)
@@ -40,7 +44,7 @@ export function applySecurityProcedures(witnesses: Witness[], policy: SecurityPo
   const searchers = policy.pairPatrols ? 2 : 1
   let assigned = 0
   return witnesses.map((witness) => {
-    if (assigned >= searchers || witness.investigating) return witness
+    if (assigned >= searchers || witness.investigating || !canSearch(witness)) return witness
     assigned += 1
     return { ...witness, investigating: target }
   })

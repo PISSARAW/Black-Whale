@@ -1,45 +1,47 @@
 <script lang="ts">
-  import ModeCommand from '$lib/components/game/ModeCommand.svelte'
-  import { modeNumberSlot, modeShortcut, runModeCommand } from '$lib/components/game/modeKeyboard'
-  import ModeHudGauge from '$lib/components/game/ModeHudGauge.svelte'
-  import { onDestroy, onMount, untrack } from 'svelte'
-  import Seo from '$lib/components/Seo.svelte'
-  import TourScene from '$lib/components/tour/TourScene.svelte'
-  import TourModeFullscreen from '$lib/components/tour/TourModeFullscreen.svelte'
-  import GameManualOverlay from '$lib/components/tour/GameManualOverlay.svelte'
-  import { buildArena } from '$lib/hunt/arena'
-  import { ModeNenState } from '$lib/nen/modeState.svelte'
+  import { onMount, untrack } from 'svelte'
   import {
     createNenTechniqueState,
     transitionNen,
     type NenTechniqueAction,
   } from '@black-whale/nen-engine'
-  import { buildNavGraph } from '$lib/hunt/navmesh'
-  import { floorOf, theShip, crossingsOn } from '$lib/tour/blueprint'
-  import { centroid, EMPTY_WORLD } from '$lib/tour/hatsu'
-  import TourMinimapPanel from '$lib/components/tour/TourMinimapPanel.svelte'
-  import { breadcrumbSchema } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
-  import type { Apparition } from '$lib/tour/apparitions'
+  import { breadcrumbSchema } from '$lib/seo/schema'
+  import Seo from '$lib/components/Seo.svelte'
+  import { modeNumberSlot, modeShortcut, runModeCommand } from '$lib/components/game/modeKeyboard'
+  import InfiltrationHelp from '$lib/components/infiltration/InfiltrationHelp.svelte'
+  import InfiltrationBriefing from '$lib/components/infiltration/InfiltrationBriefing.svelte'
+  import InfiltrationCoverCheck from '$lib/components/infiltration/InfiltrationCoverCheck.svelte'
+  import InfiltrationDebrief from '$lib/components/infiltration/InfiltrationDebrief.svelte'
+  import InfiltrationResume from '$lib/components/infiltration/InfiltrationResume.svelte'
+  import { prepareInfiltrationEscape } from '$lib/components/infiltration/escapeHandoff'
+  import InfiltrationHud from '$lib/components/infiltration/InfiltrationHud.svelte'
+  import InfiltrationStage from '$lib/components/infiltration/InfiltrationStage.svelte'
+  import {
+    actionExplanation,
+    objectiveLabel,
+    explainCover,
+  } from '$lib/components/infiltration/missionCopy'
+  import { buildArena } from '$lib/hunt/arena'
+  import { buildNavGraph } from '$lib/hunt/navmesh'
+  import { centroid } from '$lib/tour/hatsu'
+  import type { WalkPose } from '$lib/tour/walkPose'
+  import { missionWalk } from '$lib/infiltration/missionWalk'
   import type { Space, Vec2 } from '$lib/tour/types'
   import {
     infiltrationReducer,
     type InfiltrationAction,
-    type WitnessId,
+    type InfiltrationState,
   } from '$lib/infiltration/state'
-  import { INFILTRATION_DT, reconstruction, updateInfiltration } from '$lib/infiltration/loop'
-  import { INFILTRATION_HATSU, planHatsu, type ForgerySurface } from '$lib/infiltration/hatsu'
-
-  import type { CoverRole } from '$lib/infiltration/social/cover'
-  import { evaluateRun } from '$lib/infiltration/balance'
+  import { INFILTRATION_DT, updateInfiltration } from '$lib/infiltration/loop'
+  import { INFILTRATION_HATSU, borrowableHatsu } from '$lib/infiltration/hatsu'
+  import { filamentTargets } from '$lib/infiltration/hatsuFilament'
   import { MISSIONS } from '$lib/infiltration/missions/definitions'
   import { seedFromText } from '$lib/infiltration/missions/random'
   import type { MissionId } from '$lib/infiltration/missions/types'
   import { createMissionGame } from '$lib/infiltration/missionGame'
-  import {
-    nextObjectiveAction,
-    objectivesPermitExtraction,
-  } from '$lib/infiltration/missions/objectives'
+  import { extractionStatus, planMissionAction } from '$lib/infiltration/missions/interactions'
+  import { objectivesPermitExtraction } from '$lib/infiltration/missions/objectives'
   import {
     clearGame,
     loadCampaign,
@@ -47,170 +49,242 @@
     saveCampaign,
     saveGame,
   } from '$lib/infiltration/storage'
-  import { causalTimeline, debriefAxes } from '$lib/infiltration/debrief'
-  import {
-    applyConsequences,
-    initialCampaign,
-    type CampaignState,
-  } from '$lib/infiltration/campaign'
-  import { infiltrationHatsuManifestations } from '$lib/infiltration/hatsuPresentation'
+  import type { InfiltrationSave } from '$lib/infiltration/persistence'
+  import { initialCampaign, recordCampaignOutcome } from '$lib/infiltration/campaign'
   import { playInfiltrationHatsuSound } from '$lib/audio/infiltrationHatsuSounds'
   import { buildInfiltrationEnvironment } from '$lib/infiltration/environment'
-  import { dialogueOptions } from '$lib/infiltration/social/dialogue'
+  import {
+    coverCheckHint,
+    dialogueOptions,
+    type DialogueOptionId,
+  } from '$lib/infiltration/social/dialogue'
+  import { socialStatus } from '$lib/infiltration/social/state'
   import {
     consumeInfiltrationArenaCheckpoint,
-    infiltrationArenaHandoff,
-    saveInfiltrationArenaCheckpoint,
     type InfiltrationArenaCheckpoint,
   } from '$lib/infiltration/arenaBridge'
-  import {
-    consumeArenaHandoffResult,
-    saveArenaHandoff,
-    type ArenaHandoffResult,
-  } from '$lib/arena/bridge'
+  import { consumeArenaHandoffResult, type ArenaHandoffResult } from '$lib/arena/bridge'
 
-  const modeNen = new ModeNenState()
-  const ship = theShip()
-  const defaultSeed = seedFromText('black-whale-v2')
-  const forgerySurfaces: ForgerySurface[] = ['work-order', 'door-sign', 'register-copy']
-  const disguiseIdentities: CoverRole[] = ['maintenance', 'security', 'service', 'messenger']
   let selectedMission = $state<MissionId>('missing-report')
-  let campaign = $state<CampaignState>(initialCampaign())
-  let arena = $derived(buildArena(MISSIONS[selectedMission].terrain))
-  let graph = $derived(buildNavGraph(arena))
-  let environment = $derived(buildInfiltrationEnvironment(arena))
-  let plan = $derived(ship.plans.get(arena.tierId)!)
-  let extraction = $derived(arena.spaces[0])
-
-  const roomName = (space: Space | undefined | null) =>
-    space ? ($locale === 'fr' ? space.nameFr : space.name) : '—'
-
-  const nameOf = (entity: Space | { name: string; nameFr: string } | undefined) => {
-    if (!entity) return '—'
-    return $locale === 'fr' ? entity.nameFr : entity.name
+  let campaign = $state(initialCampaign())
+  let training = $state(false)
+  const arena = $derived(buildArena(MISSIONS[selectedMission].terrain))
+  const graph = $derived(buildNavGraph(arena))
+  const environment = $derived(buildInfiltrationEnvironment(arena))
+  const extraction = $derived(arena.spaces[0])
+  const firstVariant = untrack(() => MISSIONS[selectedMission].variants[0].id)
+  const initialSeed = seedFromText('black-whale-v2')
+  let selectedVariant = $state(firstVariant)
+  let seed = $state(initialSeed)
+  function freshGame() {
+    return createMissionGame({
+      missionId: selectedMission,
+      variantId: selectedVariant,
+      seed,
+      arena,
+      graph,
+      campaign,
+      training,
+    })
   }
-
-  let tierId = $derived(arena.tierId)
-
-  const crossings = $derived(crossingsOn(ship, tierId))
-  // The mission is played on one deck: the minimap shows it, and offers no
-  // other to jump to.
-  const decks = $derived(
-    ship.decks
-      .filter((tier) => tier.id === arena.tierId)
-      .map((tier) => ({ id: tier.id, label: nameOf(tier), active: true })),
-  )
-
-  const freshGame = () =>
-    createMissionGame({ missionId: selectedMission, seed: defaultSeed, arena, graph, campaign })
 
   let game = $state(freshGame())
+  let tierId = $state(untrack(() => arena.tierId))
   let position = $state<Vec2>(untrack(() => game.player.position))
-  // The scene lands the visitor at the deck's entrance unless told otherwise:
-  // these put them where the mission (or the save) says they stand.
   let jumpTo = $state<string | null>(untrack(() => game.player.spaceId))
   let jumpAt = $state<Vec2 | null>(untrack(() => game.player.position))
+  let jumpHeading = $state<number | null>(0)
   let heading = $state(0)
   let currentSpace = $state<Space | null>(untrack(() => extraction))
-  let engaged = $state(false)
+  let nen = $state(createNenTechniqueState())
   let briefing = $state(true)
+  let pendingSave = $state<InfiltrationSave | null>(null)
+  let saveFailed = $state(false)
   let manualOpen = $state(false)
+  let challengeReady = $state(false)
+  let resultRecorded = false
+  let handoffRequested = false
   let frame = 0
+  let latestPose: WalkPose | null = null
   let owed = 0
   let last = 0
-  let autosave: ReturnType<typeof setInterval> | undefined
 
-  let finished = $derived(game.outcome !== 'playing')
-  let objective = $derived(arena.spaces.find((space) => space.id === game.objectiveSpaceId)!)
-  let missionAction = $derived(
-    currentSpace?.id === objective.id ? nextObjectiveAction(game.objectives) : null,
-  )
-  let canExtract = $derived(
-    currentSpace?.id === extraction.id && objectivesPermitExtraction(game.objectives),
-  )
-  let report = $derived(reconstruction(game))
-  let hatsuPlan = $derived(planHatsu(game))
-  let balance = $derived(evaluateRun(game))
-  let verdict = $derived(debriefAxes(game))
-  let timeline = $derived(causalTimeline(game))
-  let scoutDestinations = $derived(
-    game.hatsu.scout?.active
-      ? (graph.edges.get(game.hatsu.scout.spaceId) ?? [])
-          .map((id) => arena.spaces.find((space) => space.id === id))
-          .filter((space): space is Space => !!space)
-      : [],
-  )
-  let nearbyHatsuTargets = $derived(
-    game.witnesses.filter((witness) => witness.spaceId === currentSpace?.id),
-  )
-  let challengeDialogue = $derived(
-    game.challenge ? dialogueOptions(game, game.challenge.witnessId) : [],
-  )
-  let needsHatsuTarget = $derived(
-    ['secret-window', 'bloody-mary', 'body-and-soul'].includes(game.hatsu.id),
-  )
-  let canFightToEscape = $derived(
+  const finished = $derived(game.outcome !== 'playing')
+  const missionAction = $derived(planMissionAction(game))
+  const exit = $derived(extractionStatus(game))
+  const social = $derived(socialStatus(game))
+  const canFightToEscape = $derived(
     game.outcome === 'identified' && objectivesPermitExtraction(game.objectives),
   )
-
-  const colours: Record<WitnessId, number> = {
-    steward: 0x58a6ff,
-    guard: 0xffb347,
-    nenGuard: 0xff4f64,
-  }
-
-  function witnessNen(witness: (typeof game.witnesses)[number]) {
-    let nen = createNenTechniqueState<'head' | 'torso' | 'hands' | 'feet'>()
-    if (witness.id !== 'nenGuard') {
-      nen.mode = 'zetsu'
-      return nen
-    }
-    if (witness.challenged) nen = transitionNen(nen, { type: 'KEN', on: true }).state
-    if (witness.usesEn) nen = transitionNen(nen, { type: 'EN', radius: 8 }).state
-    return nen
-  }
-
-  let figures = $derived(
-    game.witnesses.map((witness): Apparition => ({
-      id: witness.id,
-      kind: 'avatar',
-      colour: colours[witness.id],
-      size: 0.42,
-      y: floorOf(
-        arena.spaces.find((space) => space.id === witness.spaceId)!,
-        plan.tier,
-      ),
-      at: witness.position,
-      heading: witness.heading,
-      tierId: arena.tierId,
-      spaceId: witness.spaceId,
-      stage: 0,
-      human: {
-        role:
-          witness.id === 'steward' ? 'steward' : witness.id === 'nenGuard' ? 'nen-guard' : 'guard',
-        identity: `infiltration:${witness.id}`,
-        alert: witness.challenged || witness.investigating !== null,
-        pose: witness.investigating ? 'search' : 'walk',
-        aura: witness.usesEn ? 'ten' : 'none',
-        nen: witnessNen(witness),
-      },
-      hidden: false,
+  const scenePaused = $derived(
+    briefing || !!pendingSave || finished || manualOpen || !!game.challenge || jumpTo !== null,
+  )
+  const destination = $derived(
+    arena.spaces.find((space) => space.id === missionAction?.spaceId) ?? extraction,
+  )
+  const options = $derived(game.challenge ? dialogueOptions(game, game.challenge.witnessId) : [])
+  const scoutRooms = $derived(
+    game.hatsu.scout?.active
+      ? arena.spaces.filter((space) =>
+          graph.edges.get(game.hatsu.scout!.spaceId)?.includes(space.id),
+        )
+      : [],
+  )
+  const anchorRooms = $derived(
+    arena.spaces.filter(
+      (space) =>
+        game.hatsu.id === 'bungee-gum' &&
+        filamentTargets(game).some((anchor) => anchor.inReach && anchor.spaceId === space.id),
+    ),
+  )
+  const powerOptions = $derived(
+    borrowableHatsu(game).map((power) => ({
+      id: power.id,
+      name: power.name,
+      select: () => send({ type: 'TARGET_HATSU', abilityId: power.id }),
     })),
   )
-  let hatsuFigures = $derived<Apparition[]>(
-    infiltrationHatsuManifestations(game).map((manifestation) => {
-      const space =
-        arena.spaces.find((candidate) => candidate.id === manifestation.spaceId) ?? extraction
-      return {
-        ...manifestation,
-        y: floorOf(space, plan.tier) + 1.1,
-        heading: 0,
-        tierId: arena.tierId,
-        stage: manifestation.stage ?? 0,
-        hidden: false,
-      }
-    }),
-  )
+  const alertFeedback = $derived(explainCover(game, $locale, $t.infiltration.witnesses))
+  function roomName(space: Space | { name: string; nameFr: string } | null | undefined) {
+    return space ? ($locale === 'fr' ? space.nameFr : space.name) : '—'
+  }
+  function placeScene(facing: number) {
+    latestPose = null
+    currentSpace = arena.spaces.find((space) => space.id === game.player.spaceId) ?? extraction
+    tierId = arena.tierId
+    position = game.player.position
+    jumpTo = currentSpace.id
+    jumpAt = position
+    heading = facing
+    jumpHeading = facing
+    const standard = createNenTechniqueState()
+    nen = game.player.nen === 'zetsu' ? transitionNen(standard, { type: 'ZETSU' }).state : standard
+    challengeReady = false
+    resetClock()
+  }
+
+  function resetClock() {
+    last = 0
+    owed = 0
+  }
+
+  function prepareMission(id: MissionId, variantId: string, missionSeed: number) {
+    selectedMission = id
+    selectedVariant = variantId
+    seed = missionSeed
+    game = freshGame()
+    resultRecorded = false
+    handoffRequested = false
+    placeScene(0)
+  }
+
+  function chooseMission(id: MissionId) {
+    prepareMission(id, MISSIONS[id].variants[0].id, initialSeed)
+  }
+
+  function chooseVariant(variantId: string) {
+    const loadout = game.hatsu
+    prepareMission(selectedMission, variantId, seed)
+    send({ type: 'SELECT_HATSU', id: loadout.id })
+    send({
+      type: 'CONFIGURE_HATSU',
+      forgerySurface: loadout.forgerySurface,
+      disguiseIdentity: loadout.disguiseIdentity,
+    })
+  }
+
+  function restoreMission(state: InfiltrationState, facing = 0) {
+    game = state
+    training = !!state.training
+    selectedMission = state.mission.id
+    selectedVariant = state.mission.variantId
+    seed = state.mission.seed
+    briefing = false
+    resultRecorded = false
+    handoffRequested = false
+    placeScene(facing)
+  }
+
+  function resumeSavedGame() {
+    const saved = pendingSave
+    if (!saved) return
+    pendingSave = null
+    restoreMission(saved.state, saved.heading ?? 0)
+  }
+
+  function showNewMissionBriefing() {
+    pendingSave = null
+    chooseMission('missing-report')
+    briefing = true
+  }
+
+  function persistProgress() {
+    if (!briefing && !pendingSave && game.outcome === 'playing') {
+      saveFailed = !saveGame(game, { heading: latestPose?.heading ?? heading })
+    }
+  }
+
+  function begin() {
+    briefing = false
+    resetClock()
+    persistProgress()
+  }
+
+  function recordResult() {
+    if (resultRecorded || handoffRequested || game.outcome === 'playing') return
+    campaign = recordCampaignOutcome(campaign, game)
+    saveCampaign(campaign)
+    resultRecorded = true
+  }
+
+  function finishMission() {
+    clearGame()
+    if (!canFightToEscape) recordResult()
+  }
+
+  function again() {
+    recordResult()
+    prepareMission(selectedMission, selectedVariant, seed)
+    briefing = true
+  }
+
+  function fightToEscape() {
+    if (!prepareInfiltrationEscape(game, latestPose?.heading ?? heading)) return
+    handoffRequested = true
+    window.location.assign(
+      $link('/arena?opponent=custom&doctrine=binder&difficulty=fighter&format=first-to-three'),
+    )
+  }
+
+  function returnFromArena(
+    checkpoint: InfiltrationArenaCheckpoint<{ selectedMission: MissionId; heading?: number }>,
+    result: ArenaHandoffResult | null,
+  ) {
+    restoreMission(checkpoint.state, checkpoint.context.heading ?? 0)
+    if (result?.handoffId === checkpoint.handoffId) send({ type: 'ARENA_ESCAPE_RESOLVED', result })
+    if (game.outcome !== 'playing') recordResult()
+  }
+
+  function send(action: InfiltrationAction) {
+    const prior = game
+    game = infiltrationReducer(game, action)
+    if (prior === game || action.type === 'WALKED') return
+    if (action.type === 'CAST_HATSU') playInfiltrationHatsuSound(game.hatsu.id)
+    if (action.type === 'ZETSU') {
+      nen = transitionNen(nen, { type: game.player.nen === 'zetsu' ? 'ZETSU' : 'TEN' }).state
+    }
+    if (game.outcome === 'playing') persistProgress()
+    else if (game.outcome !== prior.outcome) finishMission()
+  }
+
+  function answer(optionId: DialogueOptionId) {
+    send({ type: 'ANSWER', optionId })
+  }
+
+  function act() {
+    if (exit === 'available') send({ type: 'EXTRACT' })
+    else if (missionAction?.available) send({ type: missionAction.action })
+  }
 
   function moveScoutTo(space: Space) {
     send({
@@ -221,85 +295,37 @@
     })
   }
 
-  function send(action: InfiltrationAction) {
-    const wasEscaped = game.outcome === 'escaped'
-    const prior = game
-    game = infiltrationReducer(game, action)
-    if (action.type === 'CAST_HATSU' && game !== prior) playInfiltrationHatsuSound(game.hatsu.id)
-    if (!wasEscaped && game.outcome === 'escaped') {
-      campaign = applyConsequences(campaign, {
-        missionId: game.mission.id,
-        discoveredSpaces: [...new Set(game.witnesses.map((witness) => witness.spaceId))],
-        compromisedRole: game.coverIntegrity < 50 ? game.cover.role : undefined,
-        learnedProcedure: game.security.level !== 'normal' ? game.security.level : undefined,
-      })
-      saveCampaign(campaign)
-    }
-  }
-
-  function fightToEscape() {
-    const id = `infiltration-${crypto.randomUUID()}`
-    const handoff = infiltrationArenaHandoff(
-      game,
-      id,
-      `${window.location.pathname}${window.location.search}`,
-    )
-    if (!handoff) return
-    const checkpoint: InfiltrationArenaCheckpoint<{ selectedMission: MissionId }> = {
-      version: 1,
-      handoffId: id,
-      state: game,
-      context: { selectedMission },
-    }
-    saveInfiltrationArenaCheckpoint(sessionStorage, checkpoint)
-    saveArenaHandoff(sessionStorage, handoff)
-    window.location.assign(
-      $link('/arena?opponent=custom&doctrine=binder&difficulty=fighter&format=first-to-three'),
-    )
-  }
-
   function useStandardNen(action: NenTechniqueAction) {
-    modeNen.use(action)
-    if (action.type === 'TEN' && game.player.nen === 'zetsu') send({ type: 'ZETSU' })
-    if (action.type === 'ZETSU' && game.player.nen !== 'zetsu') send({ type: 'ZETSU' })
+    if (scenePaused) return
+    if (
+      (action.type === 'TEN' && game.player.nen === 'zetsu') ||
+      (action.type === 'ZETSU' && game.player.nen !== 'zetsu')
+    )
+      send({ type: 'ZETSU' })
+    else nen = transitionNen(nen, action).state
   }
 
-  function act() {
-    if (missionAction) send({ type: missionAction })
-    else if (canExtract) send({ type: 'EXTRACT' })
-  }
-
-  function missionActionLabel(action: typeof missionAction) {
-    if (action === 'COPY') return $t.infiltration.copy
-    if (action === 'VERIFY') return $t.infiltration.verify
-    const labels =
-      $locale === 'fr'
-        ? {
-            FOLLOW: 'Suivre',
-            PLANT: 'Poser',
-            ESCORT: 'Escorter',
-            PERFORM_DUTY: 'Effectuer la tâche',
-          }
-        : { FOLLOW: 'Follow', PLANT: 'Plant', ESCORT: 'Escort', PERFORM_DUTY: 'Perform duty' }
-    return action ? labels[action as keyof typeof labels] : $t.infiltration.extract
+  function openHelp() {
+    if (document.pointerLockElement) document.exitPointerLock()
+    manualOpen = !manualOpen
+    resetClock()
   }
 
   function onKeyDown(event: KeyboardEvent) {
-    if (finished) return
+    if (finished || pendingSave) return
     const code = modeShortcut(event)
-    if (code === '?' && !briefing) return runModeCommand(event, () => (manualOpen = !manualOpen))
+    if (code === '?' && !briefing && !game.challenge) return runModeCommand(event, openHelp)
     if (!code || manualOpen) return
     const slot = modeNumberSlot(code)
     if (game.challenge) {
-      const option = challengeDialogue[slot]
-      if (option?.available)
-        runModeCommand(event, () => send({ type: 'ANSWER', answer: option.answer }))
+      const option = options[slot]
+      if (option?.available) runModeCommand(event, () => answer(option.id))
       return
     }
     if (briefing) {
       const ability = INFILTRATION_HATSU[slot]
       if (ability) runModeCommand(event, () => send({ type: 'SELECT_HATSU', id: ability.id }))
-      if (code === 'Enter') runModeCommand(event, () => (briefing = false))
+      if (code === 'Enter') runModeCommand(event, begin)
       return
     }
     if (code === 'KeyV') runModeCommand(event, () => send({ type: 'DIVERT' }))
@@ -309,99 +335,60 @@
     frame = requestAnimationFrame(tick)
     const elapsed = last === 0 ? 0 : (now - last) / 1000
     last = now
-    if (briefing || finished || manualOpen) return
-    owed = Math.min(0.25, owed + elapsed)
-    const moved = Math.hypot(
-      position[0] - game.player.position[0],
-      position[1] - game.player.position[1],
+    if (
+      briefing ||
+      pendingSave ||
+      finished ||
+      manualOpen ||
+      jumpTo ||
+      (game.challenge && !challengeReady)
     )
-    send({
-      type: 'WALKED',
-      position,
-      spaceId: currentSpace?.id ?? null,
-      moving: moved > 0.001,
-      speed: elapsed > 0 ? moved / elapsed : 0,
-    })
+      return
+    owed = Math.min(0.25, owed + elapsed)
+    send(missionWalk(game, latestPose ?? { position, spaceId: currentSpace?.id ?? null }, elapsed))
     while (owed >= INFILTRATION_DT && game.outcome === 'playing') {
+      const before = game.challenge
       game = updateInfiltration(game, { dt: INFILTRATION_DT, graph, arena, environment })
       owed -= INFILTRATION_DT
+      if (!before && game.challenge) {
+        challengeReady = false
+        persistProgress()
+        break
+      }
     }
+    if (finished) finishMission()
   }
 
-  function again() {
-    game = freshGame()
-    position = game.player.position
-    jumpTo = game.player.spaceId
-    jumpAt = game.player.position
-    briefing = true
-    owed = 0
-    last = 0
-  }
-
-  function chooseMission(id: MissionId) {
-    selectedMission = id
-    game = freshGame()
-    position = game.player.position
-    jumpTo = game.player.spaceId
-    jumpAt = game.player.position
-    currentSpace = extraction
-    resetClock()
+  function onHide() {
+    persistProgress()
+    if (finished) recordResult()
   }
 
   onMount(() => {
     campaign = loadCampaign() ?? campaign
-    const saved = loadGame()
-    if (saved) {
-      game = saved.state
-      selectedMission = saved.state.mission.id
-      position = saved.state.player.position
-      jumpTo = saved.state.player.spaceId
-      jumpAt = saved.state.player.position
-      currentSpace =
-        arena.spaces.find((space) => space.id === saved.state.player.spaceId) ?? extraction
-    }
-    const checkpoint = consumeInfiltrationArenaCheckpoint<{ selectedMission: MissionId }>(
-      sessionStorage,
-    )
-    if (checkpoint) restoreArenaCheckpoint(checkpoint, consumeArenaHandoffResult(sessionStorage))
-    autosave = setInterval(() => {
-      if (game.outcome === 'playing' && !briefing) saveGame(game)
-    }, 3000)
+    pendingSave = loadGame()
+    const checkpoint = consumeInfiltrationArenaCheckpoint<{
+      selectedMission: MissionId
+      heading?: number
+    }>(sessionStorage)
+    if (checkpoint) {
+      pendingSave = null
+      returnFromArena(checkpoint, consumeArenaHandoffResult(sessionStorage))
+    } else chooseMission(selectedMission)
+
+    const autosave = setInterval(persistProgress, 3000)
     window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('pagehide', onHide)
     document.addEventListener('visibilitychange', resetClock)
     frame = requestAnimationFrame(tick)
-  })
-
-  function restoreArenaCheckpoint(
-    checkpoint: InfiltrationArenaCheckpoint<{ selectedMission: MissionId }>,
-    result: ArenaHandoffResult | null,
-  ) {
-    selectedMission = checkpoint.context.selectedMission
-    game = checkpoint.state
-    position = game.player.position
-    jumpTo = game.player.spaceId
-    jumpAt = game.player.position
-    currentSpace = arena.spaces.find((space) => space.id === game.player.spaceId) ?? extraction
-    briefing = false
-    if (result?.handoffId === checkpoint.handoffId) {
-      send({ type: 'ARENA_ESCAPE_RESOLVED', result })
+    return () => {
+      clearInterval(autosave)
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('pagehide', onHide)
+      document.removeEventListener('visibilitychange', resetClock)
+      cancelAnimationFrame(frame)
+      onHide()
     }
-  }
-  onDestroy(() => {
-    if (autosave) clearInterval(autosave)
-    if (typeof window === 'undefined') return
-    window.removeEventListener('keydown', onKeyDown)
-    document.removeEventListener('visibilitychange', resetClock)
-    cancelAnimationFrame(frame)
-  })
-
-  function resetClock() {
-    last = 0
-    owed = 0
-  }
-
-  $effect(() => {
-    if (finished) clearGame()
   })
 </script>
 
@@ -417,602 +404,90 @@
 <div
   class="relative h-[calc(100dvh-var(--header-height))] w-full overflow-hidden bg-black text-white"
 >
-  <TourModeFullscreen shiftShortcut />
-  <TourMinimapPanel
-    compact
-    {plan}
-    {position}
-    {heading}
-    currentSpaceId={currentSpace?.id ?? null}
-    {decks}
-    {crossings}
-    {nameOf}
-  />
-  <p class="sr-only" aria-live="polite">
-    {$t.infiltration.alert}
-    {Math.round(game.alert)}%. {$t.infiltration.integrity}
-    {Math.round(game.coverIntegrity)}%.
-  </p>
-  <TourScene
-    {ship}
+  <InfiltrationStage
+    {game}
+    {arena}
+    {destination}
+    markerAt={missionAction?.at}
+    objectiveLabel={objectiveLabel(missionAction?.objectiveId ?? 'extract', $locale)}
     bind:tierId
     bind:position
     bind:heading
     bind:currentSpace
-    bind:engaged
     bind:jumpTo
     bind:jumpAt
-    world={EMPTY_WORLD}
-    nen={modeNen.value}
-    showNenControls={true}
-    inputDisabled={briefing || finished || manualOpen || !!game.challenge}
-    modeKeyboard
+    bind:jumpHeading
+    {nen}
+    inputDisabled={scenePaused}
     onNenChange={useStandardNen}
+    onWalkPose={(pose) => {
+      if (!jumpTo && pose.tierId === arena.tierId) latestPose = pose
+    }}
     onPhysicalNenAction={act}
     onHatsu={() => send({ type: 'CAST_HATSU' })}
-    extras={[...figures, ...hatsuFigures]}
-    touchLabels={{ move: $t.tour.touch.move, cast: $t.tour.touch.cast }}
-    soundLabels={{ silence: $t.tour.sound.silence, restore: $t.tour.sound.restore }}
-    loadingLabel={$t.tour.loading}
-    unsupportedLabel={$t.tour.unsupported}
   />
 
-  {#if !briefing && !finished}
-    <section
-      class="mode-hud mode-hud-surface infiltration-readout absolute right-3 top-14 grid gap-2 p-3"
-      data-tone="gold"
-      aria-label={$t.infiltration.cover}
-    >
-      <div class="flex items-start justify-between gap-2">
-        <div class="min-w-0">
-          <h1 class="mode-hud-title">{$t.infiltration.title}</h1>
-          <p class="mt-1 text-xs text-slate-300">{roomName(currentSpace)}</p>
-        </div>
-        <span class="mode-hud-label border border-white/20 px-1.5 py-1">
-          {game.player.nen === 'zetsu' ? 'Zetsu' : 'Ten'}
-        </span>
-      </div>
-      <div class="grid grid-cols-2 gap-3">
-        <ModeHudGauge label={$t.infiltration.integrity} value={game.coverIntegrity} percent />
-        <ModeHudGauge label={$t.infiltration.alert} value={game.alert} percent tone="danger" />
-      </div>
-      <p class="border-t border-white/15 pt-2 text-xs">
-        <span class="mode-hud-label">{$t.infiltration.objective}</span>
-        <strong class={game.documentCopied ? 'text-emerald-300' : 'text-white'}
-          >{game.documentCopied ? $t.infiltration.copied : roomName(objective)}</strong
-        >
-      </p>
-      <p class="mode-hud-label">
-        {game.alertLevel} · {game.mission.variantId} · seed {game.mission.seed}
-      </p>
-      {#if game.security.verifyDocuments}
-        <p class="mt-1 text-xs text-red-300">{$t.infiltration.v3.documentChecks}</p>
-      {/if}
-      {#if game.hatsu.effect}
-        <p class="mt-1 text-xs text-fuchsia-200">
-          {game.hatsu.effect.kind}{game.hatsu.effect.witnessId
-            ? ` · ${$t.infiltration.witnesses[game.hatsu.effect.witnessId]}`
-            : game.hatsu.effect.spaceId
-              ? ` · ${roomName(arena.spaces.find((space) => space.id === game.hatsu.effect?.spaceId))}`
-              : ''}
-        </p>
-      {/if}
-      <p class="mt-1 text-xs text-white/65">
-        Hatsu: <strong
-          >{INFILTRATION_HATSU.find((entry) => entry.id === game.hatsu.id)?.name}</strong
-        >
-        · {game.hatsu.aura} aura · {game.hatsu.uses}
-        {$t.infiltration.uses}
-      </p>
-    </section>
-
-    <div
-      class="mode-hud mode-hud-surface mode-hud-actions infiltration-actions absolute right-3 justify-end overflow-y-auto p-2"
-      data-tone="gold"
-    >
-      {#if needsHatsuTarget}
-        {#each nearbyHatsuTargets as target (target.id)}
-          <button
-            type="button"
-            onclick={() => send({ type: 'TARGET_HATSU', witnessId: target.id })}
-            aria-pressed={game.hatsu.targetWitnessId === target.id}
-            class="mode-hud-button">{$t.infiltration.witnesses[target.id]}</button
-          >
-        {/each}
-      {/if}
-      {#if game.hatsu.scout?.active}
-        {#each scoutDestinations as destination (destination.id)}
-          <button type="button" onclick={() => moveScoutTo(destination)} class="mode-hud-button">
-            Eye → {roomName(destination)}
-          </button>
-        {/each}
-        <button type="button" onclick={() => send({ type: 'SCOUT_RECALL' })} class="mode-hud-button"
-          >{$t.infiltration.hatsuInteractive.recall}</button
-        >
-      {/if}
-      {#if missionAction || canExtract}
-        <ModeCommand label={missionActionLabel(missionAction)} shortcut="F" primary onclick={act} />
-      {/if}
-      <ModeCommand
-        label={game.player.nen === 'zetsu' ? 'Ten' : 'Zetsu'}
-        shortcut={game.player.nen === 'zetsu' ? 'T' : 'X'}
-        onclick={() => useStandardNen({ type: game.player.nen === 'zetsu' ? 'TEN' : 'ZETSU' })}
-      />
-      <ModeCommand
-        label={$t.infiltration.divert}
-        shortcut="V"
-        disabled={!!game.diversion}
-        onclick={() => send({ type: 'DIVERT' })}
-      />
-      <ModeCommand
-        label={$t.infiltration.castHatsu}
-        shortcut="L H"
-        keyLabel="L"
-        disabled={!hatsuPlan.available}
-        title={hatsuPlan.conditions
-          .filter((condition) => !condition.met)
-          .map((condition) => $t.infiltration.hatsuConditions[condition.id])
-          .join(' · ')}
-        onclick={() => send({ type: 'CAST_HATSU' })}
-      />
-    </div>
-
+  {#if pendingSave}
+    <InfiltrationResume
+      save={pendingSave}
+      onResume={resumeSavedGame}
+      onNewMission={showNewMissionBriefing}
+    />
+  {:else if briefing}
+    <InfiltrationBriefing
+      {game}
+      {campaign}
+      onMission={chooseMission}
+      onVariant={chooseVariant}
+      onTraining={(value) => {
+        training = value
+        chooseVariant(selectedVariant)
+      }}
+      {send}
+      onBegin={begin}
+    />
+  {:else if finished}
+    <InfiltrationDebrief
+      {game}
+      onRestart={again}
+      onFightToEscape={canFightToEscape ? fightToEscape : undefined}
+    />
+  {:else}
+    <InfiltrationHud
+      {game}
+      location={roomName(currentSpace)}
+      destination={roomName(destination)}
+      objectiveId={missionAction?.objectiveId}
+      actionBlocked={actionExplanation(missionAction?.reason, $locale)}
+      extraction={exit}
+      lockdownRemaining={social.lockdownRemaining}
+      feedback={alertFeedback}
+      {scoutRooms}
+      {anchorRooms}
+      {powerOptions}
+      {saveFailed}
+      spaceName={(id) => roomName(arena.spaces.find((room) => room.id === id))}
+      {send}
+      moveScout={moveScoutTo}
+      {act}
+      {openHelp}
+    />
     {#if game.challenge}
-      <div
-        class="absolute inset-0 z-[70] grid place-items-center bg-red-950/80 p-6"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="cover-check-title"
-      >
-        <section
-          class="relative w-full max-w-md overflow-hidden rounded-sm border border-red-500/80 bg-slate-950 p-8"
-        >
-          <div class="absolute left-0 top-0 h-1 w-full bg-red-500"></div>
-          <div
-            class="absolute inset-0 pointer-events-none opacity-10 bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,#ef4444_10px,#ef4444_20px)]"
-          ></div>
-          <div class="relative z-10">
-            <p
-              class="flex items-center gap-2 text-xs font-bold uppercase tracking-normal text-red-500 animate-pulse"
-            >
-              <span class="inline-block h-2 w-2 rounded-full bg-red-500"></span>
-              {$t.infiltration.challenge}
-            </p>
-            <h2 id="cover-check-title" class="mt-3 text-3xl font-black tracking-tight text-white">
-              {$t.infiltration.witnesses[game.challenge.witnessId]}
-            </h2>
-            <p class="mt-4 text-sm leading-relaxed text-red-100/80">
-              {$t.infiltration.challengePrompt}
-            </p>
-            <p class="mt-3 text-4xl font-mono font-bold text-red-500">
-              {Math.ceil(game.challenge.left)}<span class="text-lg text-red-500/50">s</span>
-            </p>
-            <div class="mt-8 grid gap-3">
-              {#each challengeDialogue as option, index (option.id)}
-                <button
-                  aria-keyshortcuts={index < 9 ? String(index + 1) : undefined}
-                  disabled={!option.available}
-                  onclick={() => send({ type: 'ANSWER', answer: option.answer })}
-                  class="group relative overflow-hidden rounded-sm border border-red-500/30 bg-red-950/40 px-5 py-4 text-left text-sm font-semibold transition-all enabled:hover:border-red-400 enabled:hover:bg-red-900/60 disabled:cursor-not-allowed disabled:opacity-35"
-                >
-                  <span
-                    class="absolute inset-y-0 left-0 w-1 bg-red-500 opacity-0 transition-opacity group-hover:opacity-100"
-                  ></span>
-                  <span class="text-red-100"
-                    >{#if index < 9}<kbd class="mr-2 text-red-300" aria-hidden="true"
-                        >{index + 1}</kbd
-                      >{/if}{option.label[$locale]}</span
-                  >
-                </button>
-              {/each}
-            </div>
-          </div>
-        </section>
-      </div>
+      <InfiltrationCoverCheck
+        challenge={game.challenge}
+        {options}
+        hint={coverCheckHint(game, $locale)}
+        onAnswer={answer}
+        onReady={() => {
+          challengeReady = true
+          resetClock()
+        }}
+      />
     {/if}
-
-    <div class="sr-only" aria-live="polite">
-      {game.hatsu.effect
-        ? `${game.hatsu.id}: ${game.hatsu.effect.kind}${game.hatsu.effect.payload ? `, ${game.hatsu.effect.payload}` : ''}`
-        : game.hatsu.scout?.active
-          ? `${game.hatsu.id}: ${game.hatsu.scout.spaceId}, signal ${Math.round(game.hatsu.scout.signal)}%`
-          : ''}
-    </div>
   {/if}
 
-  {#if briefing}
-    <div
-      class="absolute inset-0 z-[70] flex items-center justify-center bg-slate-950/95 p-4 sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="mission-title"
-    >
-      <article
-        class="relative max-h-full w-full max-w-4xl overflow-y-auto rounded-sm border border-slate-700 bg-[#0a0f16]"
-      >
-        <div class="sticky top-0 z-10 border-b border-slate-800 bg-[#0a0f16]/95 px-8 py-5">
-          <p
-            class="flex items-center gap-3 text-xs font-bold uppercase tracking-normal text-cyan-500"
-          >
-            <span class="inline-block h-2 w-2 rounded-full bg-cyan-500"></span>
-            {$t.infiltration.briefing}
-          </p>
-          <h1 id="mission-title" class="mt-2 text-4xl font-black tracking-tight text-white">
-            {$t.infiltration.title}
-          </h1>
-        </div>
-
-        <div class="px-8 pb-10 pt-6">
-          <p class="leading-relaxed text-slate-300">{$t.infiltration.intro}</p>
-          <div
-            class="mt-4 inline-flex items-center gap-2 rounded bg-slate-900 px-3 py-1.5 font-mono text-xs text-cyan-400/70 border border-cyan-900/50"
-          >
-            <svg
-              class="h-3 w-3"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg
-            >
-            {$t.infiltration.v3.campaign} · {campaign.completed.length}
-            {$t.infiltration.v3.operations} · {campaign.knownSpaces.length}
-            {$t.infiltration.v3.knownAreas}
-          </div>
-
-          <div class="mt-10 mb-4 flex items-center gap-4">
-            <h2 class="text-xs font-bold uppercase tracking-normal text-amber-400">
-              {$t.infiltration.chooseMission}
-            </h2>
-            <div class="h-px flex-1 bg-gradient-to-r from-amber-400/20 to-transparent"></div>
-          </div>
-
-          <div class="grid gap-3 sm:grid-cols-3">
-            {#each Object.values(MISSIONS) as mission (mission.id)}
-              <button
-                onclick={() => chooseMission(mission.id)}
-                aria-pressed={selectedMission === mission.id}
-                class="group relative overflow-hidden rounded-sm border p-4 text-left text-xs transition-all {selectedMission ===
-                mission.id
-                  ? 'border-amber-400 bg-amber-400/10'
-                  : 'border-slate-800 bg-slate-900/50 hover:border-amber-400/50 hover:bg-slate-800'}"
-              >
-                {#if selectedMission === mission.id}
-                  <div class="absolute left-0 top-0 h-full w-1 bg-amber-400"></div>
-                {/if}
-                <strong
-                  class="block text-sm font-bold text-white transition-colors group-hover:text-amber-300"
-                  >{$t.infiltration.missions[mission.id].name}</strong
-                >
-                <span class="mt-2 block leading-snug text-slate-400"
-                  >{$t.infiltration.missions[mission.id].goal}</span
-                >
-              </button>
-            {/each}
-          </div>
-
-          <div class="mt-6 rounded-sm border border-slate-800 bg-slate-900/50 p-4">
-            <h3 class="mb-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              Mission Objectives
-            </h3>
-            <ul class="space-y-2 text-sm text-slate-300">
-              {#each game.objectives as missionObjective (missionObjective.id)}
-                <li class="flex items-start gap-2">
-                  <span class="mt-1 text-amber-500">◇</span>
-                  {$t.infiltration.objectiveLabels[missionObjective.kind]}
-                </li>
-              {/each}
-            </ul>
-          </div>
-
-          <div class="mt-10 mb-4 flex items-center gap-4">
-            <h2 class="text-xs font-bold uppercase tracking-normal text-fuchsia-400">
-              {$t.infiltration.chooseHatsu}
-            </h2>
-            <div class="h-px flex-1 bg-gradient-to-r from-fuchsia-400/20 to-transparent"></div>
-          </div>
-
-          <div class="grid gap-3 sm:grid-cols-3">
-            {#each INFILTRATION_HATSU as ability, index (ability.id)}
-              <button
-                onclick={() => send({ type: 'SELECT_HATSU', id: ability.id })}
-                aria-pressed={game.hatsu.id === ability.id}
-                aria-keyshortcuts={index < 9 ? String(index + 1) : undefined}
-                class="group relative overflow-hidden rounded-sm border p-4 text-left text-xs transition-all {game
-                  .hatsu.id === ability.id
-                  ? 'border-fuchsia-400 bg-fuchsia-400/10'
-                  : 'border-slate-800 bg-slate-900/50 hover:border-fuchsia-400/50 hover:bg-slate-800'}"
-              >
-                {#if game.hatsu.id === ability.id}
-                  <div class="absolute left-0 top-0 h-full w-1 bg-fuchsia-400"></div>
-                {/if}
-                <strong
-                  class="block text-sm font-bold text-white transition-colors group-hover:text-fuchsia-300"
-                  >{#if index < 9}<kbd class="mr-2 text-fuchsia-300" aria-hidden="true"
-                      >{index + 1}</kbd
-                    >{/if}{ability.name}</strong
-                >
-                <span class="mt-1.5 block font-mono text-[10px] text-fuchsia-300/70 uppercase"
-                  >{$t.infiltration.hatsuRoles[ability.role]}</span
-                >
-                <span class="mt-2 block leading-snug text-slate-400">{ability.rule}</span>
-              </button>
-            {/each}
-          </div>
-
-          {#if game.hatsu.id === 'texture-surprise'}
-            <div class="mt-4 rounded-sm border border-fuchsia-900/50 bg-fuchsia-950/20 p-4">
-              <h3 class="mb-3 text-[10px] font-bold uppercase tracking-wider text-fuchsia-400">
-                Configure Hatsu
-              </h3>
-              <div class="flex flex-wrap gap-2">
-                {#each forgerySurfaces as surface (surface)}
-                  <button
-                    onclick={() => send({ type: 'CONFIGURE_HATSU', forgerySurface: surface })}
-                    aria-pressed={game.hatsu.forgerySurface === surface}
-                    class="rounded-md border border-slate-700 bg-slate-900 px-4 py-2 text-xs transition-all hover:border-fuchsia-500 hover:bg-slate-800 aria-pressed:border-fuchsia-400 aria-pressed:bg-fuchsia-900/40 aria-pressed:text-fuchsia-100"
-                    >{$t.infiltration.hatsuInteractive.surfaces[surface]}</button
-                  >
-                {/each}
-              </div>
-            </div>
-          {:else if game.hatsu.id === 'illumi-needle-people'}
-            <div class="mt-4 rounded-sm border border-fuchsia-900/50 bg-fuchsia-950/20 p-4">
-              <h3 class="mb-3 text-[10px] font-bold uppercase tracking-wider text-fuchsia-400">
-                Configure Hatsu
-              </h3>
-              <div class="flex flex-wrap gap-2">
-                {#each disguiseIdentities as identity (identity)}
-                  <button
-                    onclick={() => send({ type: 'CONFIGURE_HATSU', disguiseIdentity: identity })}
-                    aria-pressed={game.hatsu.disguiseIdentity === identity}
-                    class="rounded-md border border-slate-700 bg-slate-900 px-4 py-2 text-xs transition-all hover:border-fuchsia-500 hover:bg-slate-800 aria-pressed:border-fuchsia-400 aria-pressed:bg-fuchsia-900/40 aria-pressed:text-fuchsia-100"
-                    >{$t.infiltration.hatsuInteractive.identities[identity]}</button
-                  >
-                {/each}
-              </div>
-            </div>
-          {/if}
-
-          <div class="mt-10 flex justify-end">
-            <button
-              onclick={() => (briefing = false)}
-              aria-keyshortcuts="Enter"
-              class="group relative overflow-hidden rounded-sm bg-cyan-500 px-8 py-4 text-sm font-bold tracking-wide text-slate-950 transition-all hover:bg-cyan-400"
-            >
-              <span
-                class="absolute inset-0 bg-white/20 opacity-0 transition-opacity group-hover:opacity-100"
-              ></span>
-              {$t.infiltration.begin} →
-            </button>
-          </div>
-        </div>
-      </article>
-    </div>
-  {/if}
-
-  {#if finished}
-    <div class="absolute inset-0 z-[70] overflow-y-auto bg-slate-950/95 p-6">
-      <article class="mx-auto max-w-4xl py-10">
-        <div class="relative overflow-hidden rounded-sm border border-slate-700 bg-[#0a0f16]">
-          <div class="border-b border-slate-800 bg-[#0a0f16]/95 px-10 py-8">
-            <p
-              class="flex items-center gap-3 text-xs font-bold uppercase tracking-normal text-cyan-500"
-            >
-              <span class="inline-block h-2 w-2 rounded-full bg-cyan-500"></span>
-              {$t.infiltration.debrief}
-              <span class="ml-auto font-mono text-[10px] text-slate-500">OPERATION ENDED</span>
-            </p>
-            <h1
-              class="mt-4 text-5xl font-black tracking-tight {game.outcome === 'escaped'
-                ? 'text-cyan-400'
-                : 'text-red-500 drop-shadow-[0_0_15px_rgba(239,68,68,0.4)]'}"
-            >
-              {$t.infiltration.outcomes[game.outcome]}
-            </h1>
-            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
-              <p class="flex items-center gap-2">
-                <span class="text-xs uppercase tracking-wider text-slate-500"
-                  >{$t.infiltration.score}</span
-                >
-                <strong class="text-lg text-white">{report.score}/100</strong>
-              </p>
-              <p class="flex items-center gap-2">
-                <span class="text-xs uppercase tracking-wider text-slate-500"
-                  >{$t.infiltration.traces}</span
-                >
-                <strong class="text-lg text-white">{report.traces.length}</strong>
-              </p>
-              <div class="h-4 w-px bg-slate-700"></div>
-              <p class="font-mono text-xs">
-                {game.mission.id} · {game.mission.variantId} · seed {game.mission.seed} · {game.alertLevel}
-              </p>
-            </div>
-          </div>
-
-          <div class="px-10 py-8">
-            <div class="grid grid-cols-3 gap-4">
-              <div
-                class="rounded-sm border border-slate-800 bg-slate-900/50 p-5 transition-colors hover:border-cyan-900"
-              >
-                <p class="text-[10px] font-bold uppercase tracking-normal text-slate-500">
-                  {$t.infiltration.v3.objectiveAxis}
-                </p>
-                <p class="mt-2 text-xl font-semibold text-white">{verdict.material}</p>
-              </div>
-              <div
-                class="rounded-sm border border-slate-800 bg-slate-900/50 p-5 transition-colors hover:border-cyan-900"
-              >
-                <p class="text-[10px] font-bold uppercase tracking-normal text-slate-500">
-                  {$t.infiltration.v3.informationAxis}
-                </p>
-                <p class="mt-2 text-xl font-semibold text-white">{verdict.information}</p>
-              </div>
-              <div
-                class="rounded-sm border border-slate-800 bg-slate-900/50 p-5 transition-colors hover:border-cyan-900"
-              >
-                <p class="text-[10px] font-bold uppercase tracking-normal text-slate-500">
-                  {$t.infiltration.v3.coverAxis}
-                </p>
-                <p class="mt-2 text-xl font-semibold text-white">{verdict.cover}</p>
-              </div>
-            </div>
-
-            {#if timeline.length > 0}
-              <div class="mt-8 rounded-sm border border-slate-800 bg-black/40 p-5">
-                <h3 class="mb-4 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  Mission Timeline
-                </h3>
-                <ol
-                  class="max-h-48 space-y-2 overflow-y-auto pr-2 text-sm font-mono text-slate-400"
-                >
-                  {#each timeline as event, index (index)}
-                    <li
-                      class="flex gap-4 border-b border-slate-800/50 pb-2 last:border-0 last:pb-0"
-                    >
-                      <span class="w-16 shrink-0 text-cyan-600">{event.at.toFixed(1)}s</span>
-                      <span class="w-24 shrink-0 text-amber-500/70">{event.actor}</span>
-                      <span class="text-slate-300">{event.detail}</span>
-                    </li>
-                  {/each}
-                </ol>
-              </div>
-            {/if}
-
-            <div class="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm">
-              <p class="flex items-center gap-2">
-                <span class="text-slate-500">{$t.infiltration.reports}:</span>
-                <strong class="text-white">{report.reports.length}</strong>
-              </p>
-              <p class="flex items-center gap-2">
-                <span class="text-slate-500">{$t.infiltration.discoveredTraces}:</span>
-                <strong class="text-white">{report.discoveredTraces}</strong>
-              </p>
-              <p class="flex items-center gap-2">
-                <span class="text-slate-500">{$t.infiltration.runStyle}:</span>
-                <strong class="text-cyan-400">{$t.infiltration.styles[balance.style]}</strong>
-              </p>
-            </div>
-
-            {#if report.witnesses.length > 0}
-              <div class="mt-10">
-                <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Witness Reports
-                </h3>
-                <div class="grid gap-4 sm:grid-cols-3">
-                  {#each report.witnesses as witness (witness.id)}
-                    <section
-                      class="relative overflow-hidden rounded-sm border border-slate-800 bg-slate-900/30 p-5"
-                    >
-                      <div
-                        class="absolute left-0 top-0 h-full w-1 {witness.belief.reported
-                          ? 'bg-red-500'
-                          : 'bg-slate-700'}"
-                      ></div>
-                      <h2 class="font-bold text-white">{$t.infiltration.witnesses[witness.id]}</h2>
-                      <p class="mt-2 text-sm text-slate-400">
-                        <span class="text-amber-400/80"
-                          >{$t.infiltration.beliefs[witness.belief.identity]}</span
-                        >
-                        · {Math.round(witness.belief.certainty)}%
-                      </p>
-                      <p
-                        class="mt-3 inline-flex rounded bg-black/50 px-2 py-1 text-[10px] font-bold uppercase tracking-wider {witness
-                          .belief.reported
-                          ? 'text-red-400'
-                          : 'text-slate-500'}"
-                      >
-                        {witness.belief.reported
-                          ? $t.infiltration.reported
-                          : $t.infiltration.unreported}
-                      </p>
-                    </section>
-                  {/each}
-                </div>
-              </div>
-            {/if}
-
-            <div class="mt-10 flex items-center justify-between border-t border-slate-800 pt-8">
-              <p class="text-sm text-slate-500">
-                {$t.infiltration.truth}:
-                <strong class={game.authorConfirmed ? 'text-cyan-400' : 'text-amber-500/80'}>
-                  {game.authorConfirmed ? $t.infiltration.confirmed : $t.infiltration.uncertain}
-                </strong>
-              </p>
-
-              <button
-                onclick={again}
-                class="group relative overflow-hidden rounded-sm bg-slate-800 px-8 py-3 text-sm font-bold tracking-wide text-white transition-all hover:bg-slate-700"
-              >
-                <span
-                  class="absolute inset-0 bg-white/5 opacity-0 transition-opacity group-hover:opacity-100"
-                ></span>
-                {$t.infiltration.again} ↻
-              </button>
-              {#if canFightToEscape}
-                <button
-                  onclick={fightToEscape}
-                  class="rounded-sm border border-amber-400/60 bg-amber-950/40 px-8 py-3 text-sm font-bold tracking-wide text-amber-200 transition-all hover:bg-amber-900/60"
-                >
-                  {$locale === 'fr' ? 'Combattre pour sortir' : 'Fight your way out'} →
-                </button>
-              {/if}
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  {/if}
-
-  <GameManualOverlay
-    open={manualOpen}
-    title="Infiltration Mode"
-    titleFr="Mode Infiltration"
-    objective="Infiltrate the objective room, bypass security, copy the documents, and extract safely using Nen."
-    objectiveFr="Infiltrez la salle de l'objectif, contournez la sécurité, copiez les documents et extrayez-vous en sécurité avec le Nen."
-    controls={[
-      {
-        keys: ['Click'],
-        description: 'Move to location',
-        descriptionFr: 'Se déplacer vers un lieu',
-      },
-      { keys: ['T', 'X'], description: 'Ten / Zetsu', descriptionFr: 'Ten / Zetsu' },
-      { keys: ['V'], description: 'Create Diversion', descriptionFr: 'Créer une diversion' },
-      { keys: ['L', 'H'], description: 'Cast Hatsu', descriptionFr: 'Lancer Hatsu' },
-      {
-        keys: ['F'],
-        description: 'Interact (Copy / Verify / Extract)',
-        descriptionFr: 'Interagir (Copier / Vérifier / Extraire)',
-      },
-      {
-        keys: ['1–9'],
-        description: 'Pick a numbered option',
-        descriptionFr: 'Choisir une option numérotée',
-      },
-      { keys: ['Shift+V'], description: 'Full screen', descriptionFr: 'Plein écran' },
-    ]}
-    onClose={() => (manualOpen = false)}
-  />
+  {#if manualOpen}<InfiltrationHelp
+      mission={game.mission.id}
+      onClose={() => (manualOpen = false)}
+    />{/if}
 </div>
-
-<style>
-  .infiltration-readout {
-    width: min(23rem, calc(100% - 1.5rem));
-    pointer-events: none;
-  }
-  .infiltration-actions {
-    bottom: max(0.75rem, env(safe-area-inset-bottom));
-    width: max-content;
-    max-width: min(32rem, calc(100% - 1.5rem));
-    max-height: 7.5rem;
-  }
-  @media (max-width: 640px) {
-    .infiltration-readout {
-      max-width: calc(100% - 5.5rem);
-    }
-  }
-  @media (pointer: coarse) {
-    .infiltration-actions {
-      bottom: calc(11.25rem + env(safe-area-inset-bottom));
-    }
-  }
-</style>

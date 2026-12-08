@@ -16,6 +16,7 @@
     heading: number
     currentSpaceId: string | null
     marker?: { at: Vec2; label: string }
+    extraMarkers?: { at: Vec2; label: string }[]
     decks?: DeckOption[]
     crossings?: Crossing[]
     nameOf?: (entity: Space | { name: string; nameFr: string } | undefined) => string
@@ -35,6 +36,7 @@
     heading,
     currentSpaceId,
     marker,
+    extraMarkers,
     decks = [],
     crossings = [],
     nameOf = (entity: Space | { name: string; nameFr: string } | undefined) => {
@@ -80,6 +82,7 @@
       {heading}
       {currentSpaceId}
       {marker}
+      {extraMarkers}
       {label}
       {crossings}
       {nameOf}

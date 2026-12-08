@@ -5,6 +5,12 @@ export interface AlertAssessment {
   cause: 'none' | 'weak-evidence' | 'local-report' | 'corroborated-reports' | 'confirmed-identity'
 }
 
+const ALERT_ORDER = ['normal', 'doubt', 'search', 'lockdown', 'identified'] as const
+
+export function floorAlert(level: AlertLevel, floor: AlertLevel): AlertLevel {
+  return ALERT_ORDER[Math.max(ALERT_ORDER.indexOf(level), ALERT_ORDER.indexOf(floor))]
+}
+
 export function assessAlert(
   reports: { witnessId: string; certainty: number }[],
   compromised: number,

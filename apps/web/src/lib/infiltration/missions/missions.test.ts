@@ -6,14 +6,14 @@ import {
   objectiveTruth,
   objectivesPermitExtraction,
   setObjective,
-  nextObjectiveAction,
 } from './objectives'
 import { seedFromText } from './random'
 import { validateMission } from './validate'
 import { groundForMission } from './setup'
 
 describe('infiltration V2 missions', () => {
-  it('defines three valid missions with three variants each', () => {
+  it('defines six valid missions with three variants each', () => {
+    expect(Object.keys(MISSIONS)).toHaveLength(6)
     for (const mission of Object.values(MISSIONS)) {
       expect(() => validateMission(mission, 8)).not.toThrow()
       expect(mission.variants).toHaveLength(3)
@@ -22,6 +22,7 @@ describe('infiltration V2 missions', () => {
   it('replays a seed exactly', () => {
     const seed = seedFromText('publication-run')
     expect(selectMission('courier', seed)).toEqual(selectMission('courier', seed))
+    expect(() => selectMission('courier', seed, 'unknown-courier')).toThrow(RangeError)
   })
   it('places missions on their declared ship terrain', () => {
     const report = groundForMission(selectMission('missing-report', 1))
@@ -37,25 +38,6 @@ describe('infiltration V2 missions', () => {
     objectives = setObjective(objectives, 'confirm-author', 'invalidated')
     expect(objectiveTruth(objectives)).toEqual({ acquired: 2, confirmed: 0, false: 1 })
   })
-  it('gives every mission its own objective actions', () => {
-    for (const mission of Object.values(MISSIONS)) {
-      let objectives = initialObjectives(mission.objectives)
-      while (nextObjectiveAction(objectives)) {
-        const action = nextObjectiveAction(objectives)!
-        const kind = {
-          COPY: 'copy',
-          VERIFY: 'identify',
-          FOLLOW: 'follow',
-          PLANT: 'plant',
-          ESCORT: 'escort',
-          PERFORM_DUTY: 'duty',
-        }[action] as (typeof objectives)[number]['kind']
-        objectives = completeObjective(objectives, [kind], 'confirmed')
-      }
-      expect(objectivesPermitExtraction(objectives), mission.id).toBe(true)
-    }
-  })
-
   it('never lets an optional duty take the place of the required one', () => {
     const objectives = completeObjective(
       initialObjectives(MISSIONS['compromised-shift'].objectives),

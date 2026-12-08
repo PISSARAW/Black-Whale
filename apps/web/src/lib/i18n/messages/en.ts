@@ -2676,6 +2676,8 @@ export const en = {
       theft: 'Borrowed ability',
     },
     hatsuConditions: {
+      borrowable: 'Choose an ability from a nearby Nen witness.',
+      anchor: 'Choose a doorway within anchoring range.',
       ten: 'Ten must be active',
       conscious: 'You must be able to act',
       aura: 'Not enough aura',

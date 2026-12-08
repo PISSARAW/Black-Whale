@@ -52,7 +52,10 @@ describe('infiltration', () => {
   })
 
   it('keeps witness belief local until it is reported', () => {
-    let state = initialInfiltrationState(setup)
+    let state = initialInfiltrationState({
+      ...setup,
+      witnesses: setup.witnesses.map((item) => ({ ...item, usesEn: true, social: false })),
+    })
     state = infiltrationReducer(state, {
       type: 'WALKED',
       position: [0, 0],

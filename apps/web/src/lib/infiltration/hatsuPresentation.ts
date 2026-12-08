@@ -64,7 +64,8 @@ export function infiltrationHatsuManifestations(state: InfiltrationState): Hatsu
             },
           ]
         : []
-    case 'paper-network':
+    case 'paper-network': {
+      const origin = state.social?.surveillanceOrigin ?? state.player.position
       return [-0.28, 0, 0.28].map((offset, index) => ({
         id: `paper:${index}`,
         kind: 'paper',
@@ -72,8 +73,9 @@ export function infiltrationHatsuManifestations(state: InfiltrationState): Hatsu
         size: 0.16,
         stage: index,
         spaceId,
-        at: [state.player.position[0] + offset, state.player.position[1] + offset],
+        at: [origin[0] + offset, origin[1] + offset],
       }))
+    }
     case 'blood-tracker':
       return witness
         ? [
@@ -113,7 +115,25 @@ export function infiltrationHatsuManifestations(state: InfiltrationState): Hatsu
         }),
       ]
     case 'gum-anchor':
-      return [carried({ id: 'bungee-gum', kind: 'gum', colour: 0xf077b7, size: 0.9 })]
+      return [
+        {
+          ...carried({ id: 'bungee-gum', kind: 'gum', colour: 0xf077b7, size: 0.9 }),
+          at: state.social?.filament?.at ?? state.player.position,
+        },
+      ]
+    case 'gum-restraint':
+      return witness
+        ? [
+            {
+              id: 'bungee-gum:held',
+              kind: 'gum',
+              colour: 0xf077b7,
+              size: 0.7,
+              spaceId: witness.spaceId,
+              at: witness.position,
+            },
+          ]
+        : []
     case 'borrowed-page':
       return [carried({ id: 'skill-hunter', kind: 'book', colour: 0x7d2d42, size: 0.18 })]
     case 'loaned-ability':

@@ -52,16 +52,24 @@ export async function walkInfiltration(
       const capture = window.tourCameraCapture
       let moving = false
 
-      function desktop(forward: boolean) {
-        if (moving === forward) return
-        canvas!.dispatchEvent(
-          new KeyboardEvent(forward ? 'keydown' : 'keyup', {
-            bubbles: true,
-            code: 'ArrowUp',
-            key: 'ArrowUp',
-          }),
-        )
-        moving = forward
+      const movementKeys = new Set<string>()
+
+      function desktop(keys: string[]) {
+        for (const code of new Set([...movementKeys, ...keys])) {
+          const down = keys.includes(code)
+          if (movementKeys.has(code) === down) continue
+          canvas!.dispatchEvent(
+            new KeyboardEvent(down ? 'keydown' : 'keyup', { bubbles: true, code }),
+          )
+          if (down) movementKeys.add(code)
+          else movementKeys.delete(code)
+        }
+      }
+
+      function directionKey(value: number, positive: string, negative: string) {
+        if (value > 0.4) return [positive]
+        if (value < -0.4) return [negative]
+        return []
       }
 
       function finger(type: 'touchstart' | 'touchmove' | 'touchend', dx = 0, dy = 0) {
@@ -92,21 +100,23 @@ export async function walkInfiltration(
         yaw: number
         step: number
       }) {
+        const x = (dx * Math.cos(yaw) - dz * Math.sin(yaw)) / remaining
+        const forward = (-dx * Math.sin(yaw) - dz * Math.cos(yaw)) / remaining
         if (touch) {
           const strength = Math.min(0.92, Math.max(0.27, remaining * 0.7))
-          const x = (dx * Math.cos(yaw) - dz * Math.sin(yaw)) / remaining
-          const forward = (-dx * Math.sin(yaw) - dz * Math.cos(yaw)) / remaining
           finger(moving ? 'touchmove' : 'touchstart', 46 * strength * x, -46 * strength * forward)
           return
         }
-        const target = Math.atan2(-dx, -dz)
-        const error = Math.atan2(Math.sin(target - yaw), Math.cos(target - yaw))
-        if (Math.abs(error) > 0.003) {
-          canvas!.dispatchEvent(
-            new MouseEvent('mousemove', { bubbles: true, movementX: Math.round(-error / 0.0022) }),
-          )
+        // Strafe toward the waypoint using the camera basis. Mouse deltas can
+        // change with pointer lock and the headless browser's display scaling.
+        if (step > Math.max(0.1, remaining / 2.5)) {
+          desktop([])
+          return
         }
-        desktop(Math.abs(error) < 0.18 && step <= Math.max(0.1, remaining / 2.5))
+        desktop([
+          ...directionKey(x, 'KeyD', 'KeyA'),
+          ...directionKey(forward, 'ArrowUp', 'ArrowDown'),
+        ])
       }
 
       try {
@@ -137,7 +147,7 @@ export async function walkInfiltration(
         return { index: points.length, state: 'arrived' as const }
       } finally {
         if (touch && moving) finger('touchend')
-        else if (!touch) desktop(false)
+        else if (!touch) desktop([])
       }
     }, options)
   } finally {

@@ -4,10 +4,13 @@ import {
   initialArcade,
   nextArcade,
   observeArcade,
+  readableEncounters,
   type ArcadeProgress,
 } from './clashArcade'
 import {
   createChallengeFight,
+  CHALLENGE_FIGHTERS,
+  FIGHT_CHALLENGES,
   initialChallengeProgress,
   observeChallenge,
   type ChallengeId,
@@ -15,13 +18,23 @@ import {
 } from './fightChallenges'
 import { EMPTY_INPUT, type FightInput, type FightState, type FighterId } from './types'
 
-export function createClashPractice() {
+import { admitsFighters, fullFightReading } from './readingLimit'
+
+export function createClashPractice(reading = fullFightReading) {
+  const challenges = FIGHT_CHALLENGES.filter(
+    ({ id }) =>
+      admitsFighters(reading.fighters, CHALLENGE_FIGHTERS[id]) &&
+      (id !== 'protect-body' || reading.chapter === null || reading.chapter >= 390),
+  )
+  const encounters = readableEncounters(reading)
   const session = writable<{ challenge: ChallengeProgress | null; arcade: ArcadeProgress | null }>({
     challenge: null,
     arcade: null,
   })
   return {
     subscribe: session.subscribe,
+    challenges,
+    encounters,
     get active() {
       const current = get(session)
       return Boolean(current.challenge || current.arcade)
@@ -38,12 +51,15 @@ export function createClashPractice() {
         session.set({ challenge, arcade })
     },
     challenge(id: ChallengeId): FightState {
+      if (!challenges.some((entry) => entry.id === id)) throw Error('reading-limit')
       const state = createChallengeFight(id)
       session.set({ challenge: initialChallengeProgress(id, state), arcade: null })
       return state
     },
     arcade(fighter: FighterId): FightState {
-      const arcade = initialArcade(fighter)
+      if (!encounters.length || !admitsFighters(reading.fighters, [fighter]))
+        throw Error('reading-limit')
+      const arcade = initialArcade(fighter, undefined, reading)
       session.set({ challenge: null, arcade })
       return arcadeFight(arcade)
     },

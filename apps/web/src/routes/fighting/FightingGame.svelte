@@ -34,6 +34,9 @@
   import FightGameShell from '$lib/components/fighting/FightGameShell.svelte'
   import FightLobby from '$lib/components/fighting/FightLobby.svelte'
   import { page } from '$app/stores'
+  import { readableLessons } from '$lib/fighting/academyReading'
+  import { admitsFightState } from '$lib/fighting/readingLimit'
+  import { readableFighter } from '$lib/fighting/readableRoster'
   import { goto, afterNavigate } from '$app/navigation'
   import { fightScreen } from '$lib/fighting/fightNavigation'
   import {
@@ -59,6 +62,9 @@
   } from '$lib/fighting/types'
   import './fighting.css'
   import './fightingMatch.css'
+  export let visibleFighters: FighterId[] | null = null
+  export let readerChapter: number | null = null
+  const reading = { chapter: readerChapter, fighters: visibleFighters }
   let mounted = false
   $: screen = fightScreen($page.url.pathname)
   $: if (mounted)
@@ -77,8 +83,8 @@
     resetFightInputs()
     if ($replays.playback?.running) replays.toggle()
   })
-  let selectedPlayer: FighterId = 'kurapika'
-  let selectedOpponent: FighterId = 'hisoka'
+  let selectedPlayer: FighterId = readableFighter(visibleFighters, 'kurapika')
+  let selectedOpponent: FighterId = readableFighter(visibleFighters, 'hisoka')
   let environment = createFightEnvironment({ arenaInteractions: true })
   let selectedFormat: FightFormatId = DEFAULT_FIGHT_FORMAT
   let selectedMode: FightSelectionMode = 'versus-ai'
@@ -89,6 +95,7 @@
   /** Presses wait for the next simulated frame instead of landing between two. */
   const match = createFightMatchRuntime(undefined, {
     career: createCareerTracker(clashCareer.record),
+    reading,
   })
   const pausePlan = createFightPausePlan()
   const qwen = match.qwen
@@ -109,8 +116,8 @@
   let paused = false
   let language: 'fr' | 'en'
   let easterEggPreferences = defaultEasterEggPreferences()
-  const lessons = createFightLessons()
-  const practice = createClashPractice()
+  const lessons = createFightLessons(reading)
+  const practice = createClashPractice(reading)
   const school = createCombatSchool()
 
   match.observeFrames((next) => {
@@ -132,6 +139,7 @@
     controls.release()
   }
   function startLesson(id: LessonId) {
+    if (!readableLessons(reading).some((lesson) => lesson.id === id)) return
     pausePlan.clear()
     navigate('battle')
     school.exit()
@@ -300,6 +308,7 @@
     })
   }
   function launchPractice(next: FightState | null) {
+    if (next && !admitsFightState(reading, next)) return
     pausePlan.clear()
     navigate(next ? 'battle' : 'academy')
     lessons.exit()
@@ -396,12 +405,12 @@
   onMount(() => {
     clashCareer.load()
     const draft = readFightSetup()
-    selectedPlayer = draft.player
-    selectedOpponent = draft.opponent
+    selectedPlayer = readableFighter(visibleFighters, draft.player)
+    selectedOpponent = readableFighter(visibleFighters, draft.opponent)
     environment = draft.environment
     selectedFormat = draft.format
     selectedMode = draft.mode
-    kameos = draft.kameos ?? {}
+    kameos = visibleFighters === null ? (draft.kameos ?? {}) : {}
     mounted = true
     if (screen === 'battle' && !state) void goto($link('/fighting/options'), { replaceState: true })
     easterEggPreferences = readEasterEggPreferences()
@@ -444,8 +453,8 @@
       {practice}
       {replays}
       {replayActions}
-      onPlayer={(id) => (selectedPlayer = id)}
-      onOpponent={(id) => (selectedOpponent = id)}
+      onPlayer={(id) => (selectedPlayer = readableFighter(visibleFighters, id))}
+      onOpponent={(id) => (selectedOpponent = readableFighter(visibleFighters, id))}
       onEnvironment={(next) => (environment = next)}
       onFormat={(id) => (selectedFormat = id)}
       onMode={(mode) => (selectedMode = mode)}

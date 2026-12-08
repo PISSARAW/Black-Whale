@@ -34,6 +34,10 @@
       'Fichier de replay invalide ou trop volumineux.',
       'Invalid or oversized replay file.',
     ],
+    'reading-limit': [
+      'Ce replay dépasse ta limite de lecture.',
+      'This replay is beyond your reading limit.',
+    ],
     version: [
       'Ce replay nécessite une autre version du jeu.',
       'This replay requires another game version.',

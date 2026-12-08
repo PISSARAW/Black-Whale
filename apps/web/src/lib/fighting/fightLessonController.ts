@@ -1,5 +1,7 @@
 import { get, writable } from 'svelte/store'
-import { FIGHT_CURRICULUM, type LessonId } from './fightLessons'
+import type { LessonId } from './fightLessons'
+import { readableLessons } from './academyReading'
+import { fullFightReading } from './readingLimit'
 import {
   createLessonFight,
   initialLessonProgress,
@@ -8,7 +10,8 @@ import {
 } from './fightLessonState'
 import type { FightState } from './types'
 
-export function createFightLessons() {
+export function createFightLessons(reading = fullFightReading) {
+  const curriculum = readableLessons(reading)
   const session = writable<LessonProgress | null>(null)
   return {
     subscribe: session.subscribe,
@@ -26,10 +29,7 @@ export function createFightLessons() {
     next(): LessonId | null {
       const current = get(session)
       if (!current?.complete) return null
-      return (
-        FIGHT_CURRICULUM[FIGHT_CURRICULUM.findIndex((lesson) => lesson.id === current.id) + 1]
-          ?.id ?? null
-      )
+      return curriculum[curriculum.findIndex((lesson) => lesson.id === current.id) + 1]?.id ?? null
     },
     exit() {
       session.set(null)

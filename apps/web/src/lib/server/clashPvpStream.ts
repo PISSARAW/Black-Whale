@@ -1,23 +1,27 @@
 import { clashPvpRegistry } from './clashPvp'
-import { clashPvpFailure } from './clashPvpHttp'
+import { clashPvpFailure, clashRollbackUnavailable } from './clashPvpHttpShared'
+import type { FightReadingLimit } from '$lib/fighting/readingLimit'
 import type { PvpView } from '$lib/fighting/pvp/types'
 
 interface StreamOptions {
   id: string
   token: string
   signal: AbortSignal
+  reading?: FightReadingLimit
   /** Injectable clock source for transport tests; the production path uses the registry. */
   peek?: () => PvpView
 }
 /** Authenticated, already redacted snapshots. An outgoing stream is not a heartbeat. */
 export function openClashPvpStream(options: StreamOptions): Response {
-  const peek = options.peek ?? (() => clashPvpRegistry.peek(options.id, options.token))
+  const peek =
+    options.peek ?? (() => clashPvpRegistry.peek(options.id, options.token, options.reading))
   let initial: PvpView
   try {
     initial = peek()
   } catch (error) {
     return clashPvpFailure(error)
   }
+  if (initial.rollback) return clashRollbackUnavailable()
   let timer: ReturnType<typeof setTimeout> | undefined
   let closed = false
   let detach = () => {}

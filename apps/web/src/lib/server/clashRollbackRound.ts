@@ -1,4 +1,3 @@
-import { encodeFightSnapshot } from '$lib/fighting/fightReplaySnapshot'
 import { EXPERIMENTAL_INPUT_DELAY } from '$lib/fighting/pvp/rollback/experimental'
 import { IDLE_SEAT, type PvpSeatFrame } from '$lib/fighting/pvp/rollback/frameInput'
 import type { FrameMessage } from '$lib/fighting/pvp/rollback/session'
@@ -12,7 +11,6 @@ const BUFFER_FRAMES = 64
  * canonical match tick continues across epochs, and only authenticated inputs advance it.
  */
 export class ClashRollbackRound {
-  readonly initial: string
   frame = 0
   private readonly inputs = {
     player: new Map<number, PvpSeatFrame>(),
@@ -22,9 +20,7 @@ export class ClashRollbackRound {
   constructor(
     readonly epoch: number,
     private readonly match: AuthoritativeClashMatch,
-  ) {
-    this.initial = encodeFightSnapshot(match.snapshot())
-  }
+  ) {}
 
   receive(side: FightSide, inputs: FrameMessage[]) {
     const pending = this.inputs[side]

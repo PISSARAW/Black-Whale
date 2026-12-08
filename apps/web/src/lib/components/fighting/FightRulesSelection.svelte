@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/stores'
   import type { FightSelectionMode } from '$lib/fighting/fightSetupDraft'
   import FightKameoPicker from './FightKameoPicker.svelte'
   import type { KameoPicks } from '$lib/fighting/kameos/state'
@@ -53,7 +54,11 @@
   <div class="rules-layout">
     <div class="rules-main">
       <FightFormatPicker selected={format} {language} onSelect={onFormat} />
-      <FightKameoPicker {language} picks={kameos} onPick={onKameo} />
+      {#if $page.data.playable?.fighters == null}<FightKameoPicker
+          {language}
+          picks={kameos}
+          onPick={onKameo}
+        />{/if}
       <div class="arena-option">
         <FightArenaSetup {environment} {language} {onEnvironment} />
         <p>

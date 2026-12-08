@@ -120,7 +120,11 @@
           ? language === 'fr'
             ? 'Invitation de joueur invalide ou expirée.'
             : 'Player invitation is invalid or expired.'
-          : $client.error}
+          : $client.error === 'READING_LIMIT'
+            ? language === 'fr'
+              ? 'Ce duel dépasse ta limite de lecture.'
+              : 'This duel is beyond your reading limit.'
+            : $client.error}
     </p>{/if}
   {#if view?.ranking === 'pending'}<p role="status">
       {language === 'fr'

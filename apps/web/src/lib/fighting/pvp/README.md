@@ -4,6 +4,12 @@ Le contrat utilisateur et l’autorité sont décrits dans [PVP.md](../PVP.md).
 L’[étape 4](../STEP4.md) précise les générations de commandes et les limites de
 la resimulation privée.
 
+Le web propose les duels autoritaires par HTTP/SSE et leurs vues filtrées. Le
+rollback expérimental reste sur les bancs de test. Son initialisation et son
+relais exigent un contrat distinct pour les informations privées des deux
+sièges avant une réouverture. Les requêtes d’anciens clients reçoivent
+`ROLLBACK_UNAVAILABLE` (HTTP 410).
+
 - `client.ts` valide les vues, coordonne transport, génération et présentation.
 - `serverMatch.ts` est le seul arbitre qui avance le moteur et attribue les ticks.
 - `rollback/frameInput.ts` définit l'entrée d'une frame (commandes et contrôles tenus des

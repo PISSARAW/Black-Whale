@@ -1,3 +1,4 @@
+import type { FightReadingLimit } from './readingLimit'
 import { panelReplayCommand } from './fightReplayPanels'
 import { trackEvent } from '$lib/analytics/client'
 import { fightReplayHash } from './fightReplayHash'
@@ -32,9 +33,14 @@ function recordCompletion(before: FightState, after: FightState, practicing: boo
 
 export function createFightMatchRuntime(
   clock: () => number = () => performance.now(),
-  options: { record?: boolean; career?: CareerTracker; qwen?: QwenDuel } = {},
+  options: {
+    record?: boolean
+    career?: CareerTracker
+    qwen?: QwenDuel
+    reading?: FightReadingLimit
+  } = {},
 ) {
-  const replays = createFightReplayController()
+  const replays = createFightReplayController(options.reading)
   const diagnostics = createResponseDiagnostics()
   const career = options.career
   const qwen = options.qwen ?? createQwenDuel({ clock })

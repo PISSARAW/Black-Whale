@@ -1,5 +1,6 @@
 import type { OnlineTicket } from '$lib/fighting/online/types'
 import type { RankedProfile } from '../clashSeasons'
+import { admitsFighters } from '$lib/fighting/readingLimit'
 import { requireCompetition } from './error'
 
 /** A nonce round trip measures server→client→server time; no client clock is trusted. */
@@ -38,8 +39,16 @@ export class CompetitionQueue {
 function compatible(a: OnlineTicket, b: OnlineTicket, now: number) {
   if (now - a.measuredAt > 30_000 || now - b.measuredAt > 30_000) return false
   if (a.profile.id === b.profile.id || a.queue !== b.queue) return false
+  if (!mutuallyReadable(a, b)) return false
   if (a.rtt + b.rtt > Math.min(a.maxRtt, b.maxRtt)) return false
   if (a.queue === 'casual') return true
   const waited = now - Math.min(a.joinedAt, b.joinedAt)
   return Math.abs(a.rating - b.rating) <= Math.min(400, 150 + 25 * Math.floor(waited / 15000))
+}
+
+function mutuallyReadable(a: OnlineTicket, b: OnlineTicket) {
+  return (
+    admitsFighters(a.readerFighters ?? null, [b.fighter]) &&
+    admitsFighters(b.readerFighters ?? null, [a.fighter])
+  )
 }

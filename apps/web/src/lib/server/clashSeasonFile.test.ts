@@ -9,6 +9,8 @@ import { ClashPvpRegistry } from './clashPvp'
 import { PVP_RULESET } from '$lib/fighting/pvp/types'
 import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
 
+const november = () => Date.UTC(2026, 10, 16)
+
 function directory(run: (path: string) => void) {
   const path = mkdtempSync(join(tmpdir(), 'clash-seasons-'))
   try {
@@ -19,11 +21,7 @@ function directory(run: (path: string) => void) {
 }
 function registry(path: string) {
   let id = 0
-  return new ClashSeasons(
-    () => Date.UTC(2026, 10, 16),
-    () => `identity-${++id}`,
-    seasonFile(path),
-  )
+  return new ClashSeasons(november, () => `identity-${++id}`, seasonFile(path))
 }
 describe('durable PvP seasons', () => {
   it('restores identities, ratings and duplicate receipts after a server restart without persisting bearer tokens', () =>
@@ -37,7 +35,7 @@ describe('durable PvP seasons', () => {
       expect(disk).not.toContain(a.token)
       expect(disk).not.toContain(b.token)
       expect(statSync(path).mode & 0o777).toBe(0o600)
-      const restored = new ClashSeasons(undefined, undefined, seasonFile(path))
+      const restored = new ClashSeasons(november, undefined, seasonFile(path))
       expect(restored.status()).toEqual({ persistence: 'disk', available: true })
       expect(restored.identify(a.token)).toEqual({ id: a.id, name: 'A' })
       expect(restored.identify('wrong')).toBeNull()

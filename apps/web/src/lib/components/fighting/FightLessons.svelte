@@ -1,9 +1,7 @@
 <script lang="ts">
-  import {
-    FIGHT_CURRICULUM as FIGHT_LESSONS,
-    fightLesson,
-    type LessonId,
-  } from '$lib/fighting/fightLessons'
+  import { fightLesson, type LessonId } from '$lib/fighting/fightLessons'
+  import { page } from '$app/stores'
+  import { readableLessons } from '$lib/fighting/academyReading'
   import type { FightLessonsController } from '$lib/fighting/fightLessonController'
   import { finisherHint, throwHint, useFightBindings } from '$lib/fighting/fightControlHints'
   import type { ControlCommand } from '$lib/fighting/fightInputBindings'
@@ -24,6 +22,10 @@
     left: 'playerLeft',
     right: 'playerRight',
   }
+  $: available = readableLessons({
+    chapter: $page.data.spoilerFilter?.limit ?? null,
+    fighters: $page.data.playable?.fighters ?? null,
+  })
   $: index = language === 'fr' ? 0 : 1
   $: current = $lessons ? fightLesson($lessons.id) : null
   $: next = $lessons?.complete ? lessons.next() : null
@@ -45,8 +47,8 @@
   <details class="lessons-launcher" open={expanded}>
     <summary
       >{language === 'fr'
-        ? `Apprendre le Nen · ${FIGHT_LESSONS.length} exercices pratiques`
-        : `Learn Nen · ${FIGHT_LESSONS.length} practical exercises`}</summary
+        ? `Apprendre le Nen · ${available.length} exercices pratiques`
+        : `Learn Nen · ${available.length} practical exercises`}</summary
     >
     <p>
       {language === 'fr'
@@ -54,7 +56,7 @@
         : 'Each exercise starts dedicated training. Perform the requested actions to progress.'}
     </p>
     <div class="lesson-list">
-      {#each FIGHT_LESSONS as lesson, i (lesson.id)}
+      {#each available as lesson, i (lesson.id)}
         <button type="button" onclick={() => onStart(lesson.id)}
           >{i + 1}. {lesson.title[index]}</button
         >

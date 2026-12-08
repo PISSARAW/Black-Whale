@@ -4,6 +4,10 @@ import { rateLimit } from './rateLimit'
 import { log, describeError } from './log'
 const headers = { 'cache-control': 'no-store' }
 
+export function clashRollbackUnavailable(): Response {
+  return json({ error: 'ROLLBACK_UNAVAILABLE' }, { status: 410, headers })
+}
+
 export function clashPvpFailure(error: unknown): Response {
   const code = registryErrorCode(error)
   if (!code) {
@@ -12,6 +16,7 @@ export function clashPvpFailure(error: unknown): Response {
   }
   const statuses: Record<string, number> = {
     NOT_FOUND: 404,
+    READING_LIMIT: 403,
     UNAUTHORIZED: 401,
     INVITATION: 401,
     VERSION: 426,

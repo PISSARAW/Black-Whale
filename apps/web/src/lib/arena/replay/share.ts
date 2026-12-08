@@ -1,5 +1,7 @@
 import { parseReplay, serializeReplay } from './codec'
 import type { ArenaReplay } from './types'
+import { arenaReplayIsReadable } from './reading'
+import { fullFightReading } from '../../fighting/readingLimit'
 import { buildCombatTerrain } from '../terrain'
 
 export const MAX_REPLAY_URL_BYTES = 100_000
@@ -20,11 +22,12 @@ export function replayShareUrl(replay: ArenaReplay, currentUrl: string): string 
   return url.href
 }
 
-export function replayFromUrl(value: string): ArenaReplay | null {
+export function replayFromUrl(value: string, reading = fullFightReading): ArenaReplay | null {
   const encoded = new URL(value).hash.match(/^#replay=([A-Za-z0-9_-]+)$/)?.[1]
   if (!encoded) return null
   try {
-    return decodeReplay(encoded)
+    const replay = decodeReplay(encoded)
+    return arenaReplayIsReadable(replay, reading) ? replay : null
   } catch {
     return null
   }

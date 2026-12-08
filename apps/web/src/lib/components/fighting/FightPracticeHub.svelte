@@ -1,7 +1,7 @@
 <script lang="ts">
   import { localizePath } from '$lib/i18n/config'
   import { FIGHT_CHALLENGES } from '$lib/fighting/fightChallenges'
-  import { ARCADE_ENCOUNTERS } from '$lib/fighting/clashArcade'
+  import { arcadeEncounters } from '$lib/fighting/clashArcade'
   import type { ClashPractice } from '$lib/fighting/clashPractice'
   import type { FightState, FighterId } from '$lib/fighting/types'
   export let practice: ClashPractice
@@ -12,7 +12,9 @@
   export let onLaunch: (state: FightState | null) => void
   $: index = language === 'fr' ? 0 : 1
   $: challenge = FIGHT_CHALLENGES.find((entry) => entry.id === $practice.challenge?.id)
-  $: encounter = $practice.arcade ? ARCADE_ENCOUNTERS[$practice.arcade.index] : null
+  $: encounter = $practice.arcade
+    ? arcadeEncounters($practice.arcade)[$practice.arcade.index]
+    : null
   function leave() {
     practice.exit()
     onLaunch(null)
@@ -92,7 +94,7 @@
     >
     <h3>{language === 'fr' ? 'Défis du Nen' : 'Nen challenges'}</h3>
     <div class="actions">
-      {#each FIGHT_CHALLENGES as entry (entry.id)}<button
+      {#each practice.challenges as entry (entry.id)}<button
           type="button"
           onclick={() => onLaunch(practice.challenge(entry.id))}>{entry.title[index]}</button
         >{/each}
@@ -105,7 +107,10 @@
         ? 'Deux manches gagnantes par adversaire. Corps, aura et conditions repartent à neuf entre rencontres.'
         : 'Win two rounds per opponent. Body, aura and conditions reset between encounters.'}
     </p>
-    <button type="button" onclick={() => onLaunch(practice.arcade(state?.player.id ?? fighter))}
+    <button
+      type="button"
+      disabled={!practice.encounters.length}
+      onclick={() => onLaunch(practice.arcade(state?.player.id ?? fighter))}
       >{language === 'fr' ? 'Lancer le parcours avec' : 'Start route with'}
       {state?.player.id ?? fighter}</button
     >

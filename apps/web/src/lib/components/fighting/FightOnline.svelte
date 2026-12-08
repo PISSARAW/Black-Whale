@@ -1,5 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte'
+  import { page } from '$app/stores'
+  import { get } from 'svelte/store'
+  import { readableFighter, readableRoster } from '$lib/fighting/readableRoster'
   import { FIGHTING_ROSTER } from '$lib/fighting/roster'
   import { selectionVoice } from '$lib/fighting/audio/selectionVoice'
   import type { FighterId } from '$lib/fighting/types'
@@ -17,7 +20,7 @@
   export let onPlay: (session: PvpSession) => void
   let credential: RankingCredential | null = null,
     view: OnlineView | null = null
-  let fighter: FighterId = 'kurapika',
+  let fighter: FighterId = readableFighter(get(page).data.playable?.fighters, 'kurapika'),
     queue: OnlineQueue = 'casual',
     maxRtt = 300
   let error = '',
@@ -29,6 +32,7 @@
   let reason: 'conduct' | 'connection' | 'suspected-cheating' = 'conduct'
   let revision = 0
   $: fr = language === 'fr'
+  $: available = readableRoster($page.data.playable?.fighters)
   $: active = view?.series?.status === 'active'
   const fighterName = (id: FighterId) => FIGHTING_ROSTER.find((f) => f.id === id)?.name ?? id
   function setCredential(value: RankingCredential) {
@@ -134,7 +138,17 @@
         ? 'Deux matchs gagnés remportent la série. Chaque match garde ses manches ordinaires. Aucun bonus de progression ne change les pouvoirs.'
         : 'Win two matches to take the series. Each match keeps its normal rounds. Progression bonuses never change powers.'}
     </p>
-    {#if !active && !view?.ticket}<form
+    {#if view?.hiddenSeries}
+      <p role="status">
+        {fr
+          ? 'La série en cours dépasse ta limite de lecture.'
+          : 'The active series is beyond your reading limit.'}
+      </p>
+      <button onclick={() => execute({ kind: 'withdraw' })} disabled={busy}>
+        {fr ? 'Quitter la série' : 'Withdraw from the series'}
+      </button>
+    {/if}
+    {#if !active && !view?.ticket && !view?.hiddenSeries}<form
         onsubmit={(event) => {
           event.preventDefault()
           void search()
@@ -145,8 +159,7 @@
             aria-label={fr ? 'Personnage' : 'Fighter'}
             bind:value={fighter}
             use:selectionVoice={language}
-            >{#each FIGHTING_ROSTER as entry (entry.id)}<option value={entry.id}
-                >{entry.name}</option
+            >{#each available as entry (entry.id)}<option value={entry.id}>{entry.name}</option
               >{/each}</select
           ></label
         >
@@ -164,7 +177,7 @@
               >{/each}</select
           ></label
         >
-        <button disabled={busy || !view}
+        <button disabled={busy || !view || !available.length}
           >{fr ? 'Chercher un adversaire' : 'Find an opponent'}</button
         >
       </form>{/if}

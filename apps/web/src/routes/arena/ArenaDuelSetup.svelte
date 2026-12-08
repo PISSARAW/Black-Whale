@@ -1,6 +1,7 @@
 <script lang="ts">
   import FightPortrait from '$lib/components/fighting/FightPortrait.svelte'
-  import { ARENA_FIGHTERS } from '$lib/arena/fighting'
+  import { page } from '$app/stores'
+  import { readableRoster } from '$lib/fighting/readableRoster'
   import { ARENA_TERRAINS, type ArenaTerrainId } from '$lib/arena/terrain'
   import type { FighterId } from '$lib/fighting/types'
   import { link, locale, t } from '$lib/i18n'
@@ -29,7 +30,7 @@
 </script>
 
 {#snippet fighters()}
-  {#each ARENA_FIGHTERS as fighter (fighter.id)}
+  {#each readableRoster($page.data.playable?.fighters) as fighter (fighter.id)}
     <option value={fighter.id}>{fighter.name}</option>
   {/each}
 {/snippet}

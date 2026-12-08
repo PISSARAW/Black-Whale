@@ -1,3 +1,5 @@
+import { fullFightReading } from './readingLimit'
+import { fightReplayIsReadable } from './replayReading'
 import { get, writable } from 'svelte/store'
 import { createReplayRecorder, type FightReplayRecorder } from './fightReplayRecorder'
 import { createReplayPlayer } from './fightReplayPlayer'
@@ -37,7 +39,7 @@ const initial: ReplayView = {
   practice: null,
   playback: null,
 }
-export function createFightReplayController() {
+export function createFightReplayController(reading = fullFightReading) {
   const view = writable<ReplayView>({ ...initial })
   let recorder: FightReplayRecorder | null = null
   let player: ReturnType<typeof createReplayPlayer> | null = null
@@ -66,6 +68,7 @@ export function createFightReplayController() {
       return null
     }
     const replay = recorder?.snapshot()
+    if (replay && !fightReplayIsReadable(replay, reading)) return null
     if (!replay) {
       status('empty')
       return null
@@ -99,7 +102,9 @@ export function createFightReplayController() {
     },
     async load() {
       try {
-        const entries = await loadFightReplays()
+        const entries = (await loadFightReplays()).filter(({ replay }) =>
+          fightReplayIsReadable(replay, reading),
+        )
         view.update((value) => ({
           ...value,
           library: [
@@ -132,7 +137,7 @@ export function createFightReplayController() {
     save,
     open(id: string, current: FightState | null): FightState | null {
       const entry = get(view).library.find((item) => item.id === id)
-      if (!entry) return current
+      if (!entry || !fightReplayIsReadable(entry.replay, reading)) return current
       let next: ReturnType<typeof createReplayPlayer>
       try {
         next = createReplayPlayer(entry.replay)
@@ -285,7 +290,12 @@ export function createFightReplayController() {
     },
     async import(text: string) {
       try {
-        return await remember(decodeFightReplay(text))
+        const replay = decodeFightReplay(text)
+        if (!fightReplayIsReadable(replay, reading)) {
+          status('reading-limit')
+          return null
+        }
+        return await remember(replay)
       } catch (error) {
         status(error instanceof Error && error.message === 'replay-version' ? 'version' : 'invalid')
         return null

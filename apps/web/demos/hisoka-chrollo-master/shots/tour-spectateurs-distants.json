@@ -1,0 +1,18 @@
+[
+  {"number":133,"point":60,"frames":36,"sourceFrames":36,"titre":"Dogman au milieu du public au pied de la Tour","room":"street","street":true,"broadcast":true,"keepAudio":true},
+  {"number":123,"point":621,"frames":30,"sourceFrames":30,"titre":"Le direct privé dans un salon","room":"home","broadcast":true,"keepAudio":true},
+  {"number":136,"point":1094,"frames":60,"sourceFrames":60,"titre":"Kurapika reconnaît Black Voice à l’hôtel pendant ses préparatifs avec Oito","room":"meeting","broadcast":true,"keepAudio":true},
+  {"number":137,"point":2640,"frames":72,"sourceFrames":72,"titre":"Nobunaga et Franklin observent les marques dans une planque de Meteor City","room":"hideout","broadcast":true,"keepAudio":true},
+  {"number":138,"point":5064,"frames":64,"sourceFrames":64,"titre":"Illumi et Kalluto observent Order Stamp au domaine des Zoldyck","room":"zoldyck","broadcast":true,"keepAudio":true},
+  {"number":146,"point":7269,"frames":64,"sourceFrames":64,"titre":"Abengane suit le direct depuis son logement en ville","room":"apartment","broadcast":true,"keepAudio":true},
+  {"number":139,"point":8034,"frames":64,"sourceFrames":64,"titre":"Biscuit suit la poursuite depuis un salon d’hôtel à Kakin","room":"lounge","broadcast":true,"keepAudio":true},
+  {"number":140,"point":9667,"frames":72,"sourceFrames":72,"titre":"Goreinu voit les pantins changer de cible dans un salon privé","room":"club","broadcast":true,"keepAudio":true},
+  {"number":141,"point":10191,"frames":78,"sourceFrames":78,"titre":"Killua et Alluka suivent le saut d’Hisoka dans leur chambre d’hôtel","room":"travel","broadcast":true,"keepAudio":true},
+  {"number":126,"point":10922,"frames":144,"sourceFrames":144,"titre":"Gon et Mito suivent le direct privé sur l’île de la Baleine","room":"island","broadcast":true,"keepAudio":true,"keepPerformance":true},
+  {"number":142,"point":17826,"frames":72,"sourceFrames":72,"titre":"Leorio suit l’évacuation dans la salle de repos de la faculté","room":"clinic","broadcast":true,"keepAudio":true},
+  {"number":143,"point":18355,"frames":78,"sourceFrames":78,"titre":"Dans le magasin de Meteor City, Phinks et Feitan voient les pantins franchir la barrière","room":"television","broadcast":true,"keepAudio":true},
+  {"number":134,"point":19313,"frames":36,"sourceFrames":36,"titre":"Machi, Shalnark et Kortopi devant un moniteur de la Tour","room":"suite","broadcast":true,"keepAudio":true},
+  {"number":144,"point":20070,"frames":72,"sourceFrames":72,"titre":"Shizuku et Bonolenov suivent Hisoka encerclé depuis l’arrière-boutique","room":"television","broadcast":true,"keepAudio":true},
+  {"number":145,"point":21350,"frames":72,"sourceFrames":72,"titre":"Senritsu écoute la retransmission dans sa chambre à Kakin","room":"guest","broadcast":true,"keepAudio":true},
+  {"number":135,"point":25931,"sourcePoint":19619,"frames":128,"sourceFrames":128,"beforeExisting":true,"titre":"Ken’i Wang analyse l’enregistrement plus tard sur le Black Whale","room":"archive","broadcast":true,"keepAudio":true}
+]

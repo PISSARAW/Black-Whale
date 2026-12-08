@@ -1,0 +1,224 @@
+[
+  {
+    "id": "352.01",
+    "camera": { "from": [-3.5, 0.72, 1.9], "to": [-2.65, 1.35, 1.8], "look": [0.1, 0.65, -0.1], "endLook": [0.45, 1.02, -0.36], "fov": 44 },
+    "actors": [
+      { "role": "civil", "at": [-0.8, 0, 0.38], "face": [-2.3, 0.1, 0.32], "action": "lie" },
+      { "role": "puppet", "at": [0.25, 0, -0.35], "end": [0.85, 0, -0.45], "face": [3, 1.55, -0.3], "action": "crouch", "endAction": "show", "switchAt": 0.38 },
+      { "role": "chrollo", "at": [-0.45, 0, -0.95], "face": [0.25, 1.65, -0.35], "action": "stamp", "start": 0.24, "power": 0.65 }
+    ],
+    "props": [
+      { "kind": "book", "at": [-0.55, 1.12, -0.75], "actor": 2, "hand": "left" },
+      { "kind": "stamp", "at": [0.38, 1.63, -0.28], "end": [0.97, 1.72, -0.38], "from": 0.34 }
+    ],
+    "sound": "click"
+  },
+  {
+    "id": "352.02",
+    "camera": { "from": [0.8, 1.55, 1.92], "to": [2.05, 1.3, 1.55], "look": [1.05, 1.3, -0.27], "endLook": [1.92, 0.98, -0.66], "fov": 47 },
+    "actors": [
+      { "role": "puppet", "at": [0.67, 0, -0.43], "end": [1.63, 0, -0.32], "face": [2.5, 1.4, -0.45], "action": "reach", "start": 0.07, "power": 1.12 },
+      { "role": "hisoka", "at": [2.6, 0, -0.37], "end": [2.43, 0, -0.82], "face": [1.5, 1.43, -0.28], "action": "crouch", "start": 0.26, "aura": "ten" }
+    ],
+    "props": [{ "kind": "stamp", "at": [0.8, 1.71, -0.43], "end": [1.76, 1.71, -0.32] }],
+    "sound": "foot"
+  },
+  {
+    "id": "352.03",
+    "camera": { "from": [1.95, 0.2, 1.72], "to": [3.72, 0.3, 0.38], "look": [2.22, 0.42, -0.25], "endLook": [3.06, 0.3, -0.72], "fov": 48 },
+    "actors": [
+      { "role": "puppet", "at": [2.05, 0, -0.45], "end": [2.85, 0, -0.78], "face": [3.9, 0.8, -1.25], "action": "fall", "headlessFrom": 0, "power": 0.8 },
+      { "role": "hisoka", "at": [3.45, 0, -1.1], "face": [2.85, 0.25, -0.78], "action": "show", "aura": "ten" },
+      { "role": "civil", "at": [-0.8, 0, 0.38], "face": [-2.3, 0.1, 0.32], "action": "lie" }
+    ],
+    "props": [
+      { "kind": "stamp", "at": [2.17, 1.7, -0.43], "end": [2.98, 0.29, -0.71], "until": 0.49 },
+      { "kind": "head", "at": [3.11, 1.19, -0.97], "actor": 1 }
+    ],
+    "sound": "hush"
+  },
+  {
+    "id": "352.04",
+    "camera": { "from": [-0.8, 1.32, 1.95], "to": [0.86, 1.75, 1.52], "look": [0.16, 1.24, -0.18], "endLook": [0.15, 1.15, -0.4], "fov": 39 },
+    "actors": [
+      { "role": "chrollo", "endRole": "hisoka", "at": [-0.6, 0, -0.24], "end": [-0.48, 0, -0.36], "face": [0.75, 1.4, -0.38], "action": "reach", "start": 0.16, "switchAt": 0.47 },
+      { "role": "hisoka", "endRole": "chrollo", "at": [0.82, 0, -0.38], "end": [0.92, 0, -0.31], "face": [-0.55, 1.44, -0.3], "action": "show", "start": 0.23, "switchAt": 0.47 }
+    ],
+    "props": [
+      { "kind": "book", "at": [-0.68, 1.1, -0.15], "actor": 0 },
+      { "kind": "flash", "at": [0.1, 1.33, -0.31], "from": 0.43, "until": 0.51 }
+    ],
+    "sound": "click"
+  },
+  {
+    "id": "352.05",
+    "camera": { "from": [2.85, 1.47, 0.35], "to": [2.48, 1.52, 0.15], "look": [1.36, 1.48, -0.43], "endLook": [1.25, 1.45, -0.49], "fov": 32 },
+    "actors": [
+      { "role": "hisoka", "at": [1.36, 0, -0.43], "end": [1.23, 0, -0.58], "face": [0.18, 1.63, -2.58], "action": "idle", "endAction": "guard", "aura": "zetsu", "endAura": "ten", "switchAt": 0.72, "power": 0.24 },
+      { "role": "chrollo", "at": [0.18, 0, -2.58], "face": [1.36, 1.55, -0.43], "action": "read" }
+    ],
+    "sound": "breath"
+  },
+  {
+    "id": "352.06",
+    "camera": { "from": [1.7, 0.32, -4.58], "to": [1.28, 2.35, -9.25], "look": [0.28, 0.9, -7.45], "endLook": [0.3, 2.05, -10.55], "fov": 52 },
+    "actors": [
+      { "role": "chrollo", "at": [0.05, -0.7, -6.73], "via": [0.03, 0.15, -8.35], "end": [0.18, 1, -10.04], "face": [0.22, 2.6, -12.3], "action": "step", "power": 1.15 },
+      { "role": "hisoka", "at": [0.55, -0.7, -5.75], "via": [0.11, -0.33, -8.05], "end": [0.39, 0.31, -9.28], "face": [0.18, 2.6, -10.04], "action": "step", "start": 0.12, "aura": "ten", "power": 1.08 },
+      { "role": "civil", "at": [-1.6, 0.15, -9.14], "end": [-0.62, 0.15, -8.47], "face": [0.25, 0.75, -7.12], "action": "step", "start": 0.37 },
+      { "role": "civil", "at": [1.47, 1, -10.45], "end": [0.76, 0.15, -9.1], "face": [0.3, 0.85, -8.23], "action": "step", "start": 0.56 },
+      { "role": "civil", "at": [2.25, 1, -10.57], "end": [3.12, 1, -10.57], "face": [4.55, 2.3, -10.66], "action": "step", "start": 0.49 }
+    ],
+    "sound": "crowd"
+  },
+  {
+    "id": "352.07",
+    "camera": { "from": [2.52, 2.32, -9.15], "to": [1.83, 2.05, -9.35], "look": [0.46, 2.16, -10.02], "endLook": [0.19, 1.95, -9.78], "fov": 45 },
+    "actors": [
+      { "role": "hisoka", "at": [0.36, 0.63, -9.46], "end": [0.31, 0.15, -8.8], "face": [0.75, 2.67, -10.46], "endFace": [-0.28, 1.89, -9.01], "action": "guard", "endAction": "step", "aura": "ko", "endAura": "ten", "switchAt": 0.58, "start": 0.13, "power": 0.76 },
+      { "role": "chrollo", "at": [0.7, 1, -10.39], "end": [1.65, 1, -10.54], "face": [0.29, 2.15, -9.45], "endFace": [3.11, 2.22, -10.67], "action": "reach", "endAction": "step", "switchAt": 0.62, "start": 0.23, "power": 0.52 },
+      { "role": "civil", "at": [-0.93, 0.15, -9.04], "end": [-0.31, 0.31, -9.01], "face": [0.31, 1.73, -8.8], "action": "step", "start": 0.67 }
+    ],
+    "sound": "hush"
+  },
+  {
+    "id": "352.08",
+    "camera": { "from": [0.85, 2.29, -8.27], "to": [0.28, 1.86, -8.01], "look": [-0.2, 2.21, -9.41], "endLook": [-1.2, 1.88, -11.87], "fov": 45 },
+    "actors": [
+      { "role": "civil", "at": [-0.34, 0.31, -9.15], "end": [-0.47, 0.15, -8.83], "face": [0.38, 1.93, -8.65], "action": "reach", "start": 0.18 },
+      { "role": "hisoka", "at": [0.39, 0.31, -9.18], "end": [0.42, 0.15, -8.36], "face": [-1.17, 2.56, -11.55], "action": "step", "start": 0.3, "aura": "ten" },
+      { "role": "chrollo", "at": [-1.05, 1.85, -11.65], "end": [-2.71, 1.85, -11.81], "face": [-4, 3.2, -12.25], "action": "step", "start": 0.45 }
+    ],
+    "sound": "foot"
+  },
+  {
+    "id": "352.09",
+    "camera": { "from": [-1.84, 2.05, -8.04], "to": [1.98, 2.27, -8.68], "look": [0.15, 1.32, -9.07], "endLook": [0.05, 1.57, -9.45], "fov": 52 },
+    "actors": [
+      { "role": "hisoka", "at": [0.41, 0.15, -8.61], "via": [0.74, 0.15, -8.96], "end": [0.46, 0.31, -9.21], "face": [-0.4, 1.97, -9.13], "endFace": [-0.05, 2.45, -10.14], "action": "guard", "beats": [{ "at": 0.6, "action": "crouch" }], "start": 0.12, "aura": "ken" },
+      { "role": "civil", "at": [-0.4, 0.31, -9.16], "end": [-0.74, 0.15, -8.64], "face": [0.44, 1.96, -9.13], "action": "reach", "power": 0.91 },
+      { "role": "civil", "at": [0.42, 1, -10.33], "end": [-0.12, 0.63, -9.59], "face": [0.43, 2.04, -9.19], "action": "reach", "start": 0.29, "power": 0.95 }
+    ],
+    "props": [{ "kind": "card", "at": [0.76, 1.48, -9.14], "actor": 0, "from": 0.79 }],
+    "sound": "foot"
+  },
+  {
+    "id": "352.10",
+    "camera": { "from": [0.28, 1.86, -8.01], "to": [0.8, 2.5, -9.42], "look": [-1.2, 1.88, -11.87], "endLook": [-0.3, 3.1, -13.45], "fov": 45 },
+    "actors": [
+      { "role": "hisoka", "at": [0.39, 0.63, -9.54], "end": [0.25, 1, -10.06], "face": [-1.2, 2.57, -11.8], "endFace": [-0.38, 3.04, -13.44], "action": "step", "start": 0.52, "aura": "ten" },
+      { "role": "civil", "at": [-1.4, 1.85, -11.6], "end": [2.25, 1.85, -11.72], "face": [4, 3.1, -11.77], "action": "step" },
+      { "role": "civil", "at": [1.35, 2.7, -13.36], "end": [-2.35, 2.7, -13.58], "face": [-4.2, 3.95, -13.58], "action": "step", "start": 0.21 },
+      { "role": "civil", "at": [-0.55, 1.59, -11.2], "end": [0.57, 2.7, -13.17], "face": [0.71, 4.5, -14.2], "action": "step", "start": 0.44 }
+    ],
+    "sound": "crowd"
+  },
+  {
+    "id": "352-C01",
+    "camera": { "from": [-0.2, 1.16, 3.6], "to": [0.65, 1.44, 3.12], "look": [0.9, 0.98, -0.29], "endLook": [1.28, 1.31, -0.44], "fov": 47 },
+    "actors": [
+      { "role": "puppet", "at": [0.85, 0, -0.45], "end": [1.33, 0, -0.44], "face": [2.55, 1.53, -0.39], "action": "reach", "start": 0.35 },
+      { "role": "civil", "at": [-0.8, 0, 0.38], "face": [-2.3, 0.1, 0.32], "action": "lie" },
+      { "role": "hisoka", "at": [2.46, 0, -0.7], "end": [2.62, 0, -0.34], "face": [1.22, 1.64, -0.45], "action": "step", "aura": "ten", "power": 0.45 },
+      { "role": "chrollo", "at": [-0.49, 0, -1.13], "face": [1.29, 1.42, -0.39], "action": "command", "start": 0.24 }
+    ],
+    "sound": "foot"
+  },
+  {
+    "id": "352-C02",
+    "camera": { "from": [2.05, 1.3, 1.55], "to": [3.84, 1.13, 0.92], "look": [1.92, 0.98, -0.66], "endLook": [2.61, 1.12, -0.76], "fov": 47 },
+    "actors": [
+      { "role": "hisoka", "at": [2.43, 0, -0.82], "via": [2.18, 0, -0.63], "end": [3.26, 0, -1.18], "face": [1.66, 1.35, -0.31], "endFace": [2.3, 1.52, -0.59], "action": "crouch", "beats": [{ "at": 0.22, "action": "punch", "power": 0.64 }, { "at": 0.7, "action": "step" }], "aura": "ryu" },
+      { "role": "puppet", "at": [1.63, 0, -0.32], "via": [1.3, 0, -0.24], "end": [2.27, 0, -0.6], "face": [3.18, 1.45, -1.05], "action": "reach", "beats": [{ "at": 0.36, "action": "stagger", "power": 0.6 }, { "at": 0.6, "action": "reach", "power": 1.12 }] }
+    ],
+    "sound": "hit"
+  },
+  {
+    "id": "352-C03",
+    "camera": { "from": [3.66, 0.92, -5.75], "to": [4.25, 0.87, -4.48], "look": [2.74, 0.98, -0.7], "endLook": [3.02, 0.84, -0.62], "fov": 46 },
+    "actors": [
+      { "role": "puppet", "at": [2.27, 0, -0.6], "via": [2.7, 0, -0.69], "end": [2.08, 0, -0.45], "face": [3.25, 1.44, -1.14], "action": "reach", "endAction": "stagger", "switchAt": 0.67, "headlessFrom": 0.87, "start": 0.07 },
+      { "role": "hisoka", "at": [3.26, 0, -1.18], "via": [3.22, 0, -0.6], "end": [3.45, 0, -1.1], "face": [2.7, 1.48, -0.69], "endFace": [2.15, 1.48, -0.51], "action": "step", "endAction": "swing", "switchAt": 0.36, "power": 0.72, "aura": "ten" }
+    ],
+    "props": [
+      { "kind": "card", "at": [3.01, 1.03, -0.98], "end": [2.79, 1.53, -0.66], "actor": 1, "from": 0.22, "until": 0.83 },
+      { "kind": "head", "at": [3.11, 1.19, -0.97], "actor": 1, "from": 0.87 }
+    ],
+    "sound": "hit"
+  },
+  {
+    "id": "352-C04",
+    "camera": { "from": [2.9, 1.47, -1.28], "to": [3.08, 1.18, -2.21], "look": [0.68, 1.1, -2.39], "endLook": [0.59, 1.22, -2.91], "fov": 49 },
+    "actors": [
+      { "role": "hisoka", "at": [1.23, 0, -0.58], "end": [0.64, 0, -2.4], "face": [0.2, 1.49, -3.0], "action": "reach", "aura": "ten", "start": 0.16, "power": 0.86 },
+      { "role": "chrollo", "at": [0.18, 0, -2.58], "end": [0.12, 0, -3.45], "face": [0.66, 1.44, -2.37], "endFace": [0.03, 1.2, -8.3], "action": "guard", "endAction": "step", "switchAt": 0.67, "start": 0.4, "power": 0.64 }
+    ],
+    "sound": "hit"
+  },
+  {
+    "id": "352-C05",
+    "camera": { "from": [1.18, 1.04, -9.12], "to": [1.63, 2.0, -9.48], "look": [0.22, 1.48, -9.82], "endLook": [0.56, 1.97, -10.39], "fov": 53 },
+    "actors": [
+      { "role": "hisoka", "at": [0.39, 0.31, -9.28], "via": [0.28, 1, -9.75], "end": [0.36, 0.63, -9.46], "face": [0.57, 2.22, -10.22], "action": "reach", "beats": [{ "at": 0.65, "action": "step" }], "start": 0.13, "power": 0.72, "aura": "ten" },
+      { "role": "chrollo", "at": [0.18, 1, -10.04], "end": [0.7, 1, -10.39], "face": [0.39, 2.22, -9.53], "endFace": [1.52, 2.03, -10.45], "action": "guard", "endAction": "step", "switchAt": 0.55, "start": 0.35 },
+      { "role": "civil", "at": [0.91, 1, -10.28], "end": [1.22, 0.15, -9.1], "face": [1.55, 1.22, -8.45], "action": "step", "start": 0.43 }
+    ],
+    "sound": "foot"
+  },
+  {
+    "id": "352-C06",
+    "camera": { "from": [-1.28, 2.22, -8.22], "to": [-1.02, 1.88, -8.18], "look": [-0.02, 1.87, -9.14], "endLook": [0.02, 1.7, -8.91], "fov": 48 },
+    "actors": [
+      { "role": "hisoka", "at": [0.31, 0.15, -8.8], "via": [0.27, 0.31, -9.22], "end": [0.39, 0.31, -9.18], "face": [-0.38, 2.1, -9.26], "endFace": [-1.05, 2.67, -11.65], "action": "guard", "endAction": "stagger", "switchAt": 0.58, "start": 0.15, "aura": "ten" },
+      { "role": "civil", "at": [-0.31, 0.31, -9.01], "via": [-0.43, 0.31, -9.42], "end": [-0.34, 0.31, -9.15], "face": [0.39, 1.82, -8.84], "action": "reach", "beats": [{ "at": 0.28, "action": "stagger", "power": 0.35 }, { "at": 0.55, "action": "reach", "power": 1.12 }], "start": 0.08 },
+      { "role": "chrollo", "at": [-1.05, 1.85, -11.65], "face": [-3.2, 3.13, -11.94], "action": "step", "start": 0.55 }
+    ],
+    "sound": "hit"
+  },
+  {
+    "id": "352-C07",
+    "camera": { "from": [1.95, 2.42, -8.05], "to": [1.62, 2.52, -8.42], "look": [0.03, 1.76, -9.3], "endLook": [0.06, 1.85, -9.67], "fov": 50 },
+    "actors": [
+      { "role": "hisoka", "at": [0.42, 0.15, -8.36], "end": [0.41, 0.15, -8.61], "face": [-0.34, 1.84, -8.96], "endFace": [0.42, 2.45, -10.33], "action": "punch", "endAction": "guard", "switchAt": 0.52, "start": 0.24, "power": 0.53, "aura": "ten" },
+      { "role": "civil", "at": [-0.47, 0.15, -8.83], "end": [-0.4, 0.31, -9.16], "face": [0.4, 1.74, -8.64], "action": "step", "start": 0.02 },
+      { "role": "civil", "at": [0.48, 1.85, -11.4], "end": [0.42, 1, -10.33], "face": [0.41, 1.91, -8.74], "action": "step", "start": 0.43 }
+    ],
+    "sound": "foot"
+  },
+  {
+    "id": "352-C08",
+    "camera": { "from": [1.98, 2.27, -8.68], "to": [2.26, 2.43, -9.55], "look": [0.05, 1.57, -9.45], "endLook": [-0.06, 1.71, -9.23], "fov": 51 },
+    "actors": [
+      { "role": "hisoka", "at": [0.46, 0.31, -9.21], "end": [0.52, 0.31, -9.14], "face": [-0.65, 1.52, -8.69], "endFace": [-0.03, 2.05, -9.36], "action": "pull", "endAction": "show", "switchAt": 0.72, "start": 0.13, "aura": "ken", "power": 0.8 },
+      { "role": "civil", "at": [-0.74, 0.15, -8.64], "end": [-0.13, 0.31, -9.42], "face": [-0.2, 2.32, -10.2], "action": "stagger", "start": 0.25, "power": 0.8 },
+      { "role": "civil", "at": [-0.12, 0.63, -9.59], "end": [-0.2, 0.15, -8.87], "face": [-0.1, 1.92, -9.06], "action": "stagger", "start": 0.42, "power": 0.9 }
+    ],
+    "props": [{ "kind": "card", "at": [0.83, 1.49, -9.1], "actor": 0, "from": 0.76 }],
+    "sound": "hit"
+  },
+  {
+    "id": "352-C09",
+    "camera": { "from": [1.16, 0.84, -9.17], "to": [0.94, 2.17, -9.42], "look": [0.14, 1.0, -9.35], "endLook": [-1.15, 2.74, -11.78], "fov": 46 },
+    "actors": [
+      { "role": "hisoka", "at": [0.52, 0.31, -9.14], "end": [0.39, 0.63, -9.54], "face": [-1.17, 2.75, -11.87], "action": "step", "start": 0.37, "aura": "ten" },
+      { "role": "civil", "at": [-0.13, 0.31, -9.42], "end": [-0.52, 0.31, -9.37], "face": [-1.56, 0.84, -9.52], "action": "fall", "endAction": "lie", "switchAt": 0.68, "start": 0.16 },
+      { "role": "civil", "at": [-0.2, 0.15, -8.87], "end": [-0.4, 0.15, -8.75], "face": [0.39, 2, -9.53], "action": "stagger", "start": 0.05 }
+    ],
+    "props": [{ "kind": "card", "at": [0.72, 1.3, -9.29], "end": [-0.4, 1.4, -9.39], "until": 0.31 }],
+    "sound": "hit"
+  },
+  {
+    "id": "352-C10",
+    "camera": { "from": [1.18, 2.62, -9.47], "to": [0.91, 2.75, -9.74], "look": [0.07, 2.19, -10.36], "endLook": [-0.26, 3.18, -13.5], "fov": 47 },
+    "actors": [
+      { "role": "hisoka", "at": [0.25, 1, -10.06], "end": [0.22, 1, -10.13], "face": [-0.28, 3.5, -12.0], "endFace": [-0.26, 3.18, -13.5], "action": "guard", "endAction": "idle", "switchAt": 0.55, "start": 0.13, "power": 0.42, "aura": "ten" },
+      { "role": "civil", "at": [-0.52, 0.31, -9.37], "face": [-1.56, 0.84, -9.52], "action": "lie" },
+      { "role": "civil", "at": [-0.4, 0.15, -8.75], "face": [0.2, 2.29, -10.06], "action": "idle" },
+      { "role": "civil", "at": [-0.28, 1.91, -12.0], "end": [1.55, 1.85, -11.55], "face": [3.2, 2.7, -11.4], "action": "step", "start": 0.14 },
+      { "role": "puppet", "at": [-1.65, 3.55, -14.85], "face": [0.22, 2.75, -10.13], "action": "idle" },
+      { "role": "puppet", "at": [1.85, 3.55, -14.85], "face": [0.22, 2.75, -10.13], "action": "idle" },
+      { "role": "puppet", "at": [2.55, 3.55, -14.85], "face": [0.22, 2.75, -10.13], "action": "idle" }
+    ],
+    "sound": "hush"
+  }
+]

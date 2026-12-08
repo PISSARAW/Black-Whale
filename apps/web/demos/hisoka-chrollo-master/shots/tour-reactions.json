@@ -1,0 +1,33 @@
+[
+  {
+    "number": 125, "replacesShot": 125, "point": 1065, "frames": 64, "sourceFrames": 64,
+    "titre": "Zushi réagit au contrôle de l’arbitre", "room": "stands",
+    "speech": [
+      {"speaker": "zushi", "in": 5, "out": 58, "en": "He’s moving the referee like a puppet!", "fr": "Il fait bouger l’arbitre comme une marionnette !"}
+    ]
+  },
+  {
+    "number": 127, "replacesShot": 121, "point": 10326, "frames": 100, "sourceFrames": 36,
+    "titre": "Wing et Zushi quittent les gradins", "room": "evacuation",
+    "speech": [
+      {"speaker": "zushi", "in": 5, "out": 38, "en": "They’re coming up here!", "fr": "Ils montent jusqu’ici !"},
+      {"speaker": "wing", "in": 42, "out": 81, "en": "The aisle, Zushi. Now.", "spoken": "The aisle, Zoo-shee. Now.", "fr": "Par l’allée, Zushi. Vite."}
+    ]
+  },
+  {
+    "number": 126, "replacesShot": 126, "point": 10922, "frames": 144, "sourceFrames": 144,
+    "titre": "Gon lit les déplacements de la foule", "room": "island", "broadcast": true,
+    "speech": [
+      {"speaker": "gon", "in": 6, "out": 76, "en": "I can’t see Nen anymore. But watch their feet.", "fr": "Je ne vois plus le Nen. Mais regarde leurs pieds."},
+      {"speaker": "mito", "in": 81, "out": 133, "en": "They’re all running toward him.", "fr": "Ils courent tous vers lui."}
+    ]
+  },
+  {
+    "number": 128, "replacesShot": 124, "point": 13392, "frames": 132, "sourceFrames": 132,
+    "titre": "Wing et Zushi déduisent le rôle de la foule", "room": "hall", "broadcast": true,
+    "speech": [
+      {"speaker": "zushi", "in": 7, "out": 62, "en": "Like Gido’s tops. They’re boxing him in.", "spoken": "Like Gee-doh’s tops. They’re boxing him in.", "fr": "Comme les toupies de Gido. Ils l’encerclent."},
+      {"speaker": "wing", "in": 68, "out": 123, "en": "Watch the gaps. Chrollo only needs one.", "spoken": "Watch the gaps. Crow-low only needs one.", "fr": "Regarde les ouvertures. Il en suffit d’une à Chrollo."}
+    ]
+  }
+]

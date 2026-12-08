@@ -1,0 +1,249 @@
+[
+  {
+    "id": "356.01",
+    "camera": {"from": [-2.82, 1.43, 0.92], "to": [-2.54, 1.58, 0.47], "look": [-1.73, 1.14, -0.07], "endLook": [-1.62, 1.58, -0.11], "fov": 33},
+    "actors": [
+      {"role": "hisoka", "at": [-1.59, 0, -0.12], "end": [-1.53, 0, -0.18], "face": [0.43, 1.14, -0.49], "endFace": [1.58, 1.49, -1.68], "action": "guard", "power": 0.42, "aura": "ten", "wound": "hand", "beats": [{"at": 0.27, "action": "stagger", "power": 0.55}, {"at": 0.64, "action": "guard", "power": 0.3}]},
+      {"role": "puppet", "at": [0.6, 0, -1.46], "end": [0.51, 0, -1.39], "face": [-1.62, 1.15, -0.19], "action": "idle"},
+      {"role": "puppet", "at": [1.37, 0, 1.16], "face": [-1.62, 1.15, -0.19], "action": "idle"}
+    ],
+    "sound": "breath"
+  },
+  {
+    "id": "356-C01",
+    "camera": {"from": [-2.54, 1.58, 0.47], "to": [-3.48, 1.37, 2.67], "look": [-1.62, 1.27, -0.11], "endLook": [-1.09, 0.96, -0.48], "fov": 45},
+    "actors": [
+      {"role": "hisoka", "at": [-1.53, 0, -0.18], "via": [-1.63, 0, -0.48], "end": [-1.23, 0, -0.56], "face": [-0.5, 1.34, -1.19], "endFace": [1.24, 1.0, -1.57], "action": "guard", "power": 0.8, "aura": "ten", "wound": "hand", "beats": [{"at": 0.32, "action": "stagger", "power": 0.53}, {"at": 0.54, "action": "punch", "power": 0.86}, {"at": 0.83, "action": "guard", "power": 0.52}]},
+      {"role": "puppet", "at": [-0.29, 0, -1.67], "via": [-0.72, 0, -0.81], "end": [0.03, 0, -0.69], "face": [-1.48, 1.15, -0.38], "action": "step", "power": 0.67, "beats": [{"at": 0.22, "action": "reach", "power": 0.87}, {"at": 0.58, "action": "stagger", "power": 0.94}]},
+      {"role": "puppet", "at": [1.05, 0, -1.93], "face": [0.67, 1.2, -0.53], "action": "lie", "headlessFrom": 0}
+    ],
+    "sound": "hit"
+  },
+  {
+    "id": "356.02",
+    "camera": {"from": [-1.68, 1.47, 0.24], "to": [0.67, 1.7, -0.34], "look": [-0.64, 0.44, -0.48], "endLook": [1.12, 0.42, -1.91], "fov": 34},
+    "actors": [
+      {"role": "hisoka", "at": [-1.23, 0, -0.56], "face": [1.06, 0.45, -1.84], "action": "crouch", "power": 0.55, "aura": "ten", "wound": "hand"},
+      {"role": "puppet", "at": [1.05, 0, -1.93], "face": [0.67, 1.2, -0.53], "action": "lie", "headlessFrom": 0},
+      {"role": "puppet", "at": [2.66, 0, -2.26], "face": [-1.22, 1.16, -0.56], "action": "idle"}
+    ],
+    "props": [
+      {"kind": "head", "at": [-0.66, 0.42, -0.52]},
+      {"kind": "sun", "at": [1.13, 0.39, -1.83], "from": 0.39}
+    ],
+    "sound": "breath"
+  },
+  {
+    "id": "356-C02",
+    "camera": {"from": [0.67, 1.7, -0.34], "to": [1.88, 1.9, 0.87], "look": [1.11, 0.55, -1.89], "endLook": [-0.65, 1.08, -0.64], "fov": 49},
+    "actors": [
+      {"role": "hisoka", "at": [-1.23, 0, -0.56], "via": [-1.72, 0, -0.12], "end": [-1.46, 0, -0.38], "face": [1.05, 1.1, -2.24], "endFace": [0.72, 1.15, -1.01], "action": "step", "power": 0.66, "aura": "ten", "wound": "hand", "beats": [{"at": 0.27, "action": "pull", "power": 0.94}, {"at": 0.71, "action": "crouch", "power": 0.76}]},
+      {"role": "puppet", "at": [2.66, 0, -2.26], "via": [1.61, 0.29, -1.53], "end": [0.86, 0.09, -1.17], "face": [-1.46, 1.3, -0.38], "action": "stagger", "power": 0.66, "beats": [{"at": 0.36, "action": "fall", "power": -0.7}]},
+      {"role": "puppet", "at": [0.13, 0, 0.95], "via": [0.47, 0, -1.09], "end": [0.83, 0, -0.25], "face": [-1.46, 1.15, -0.38], "action": "reach", "power": 0.81, "beats": [{"at": 0.48, "action": "stagger", "power": 0.7}]},
+      {"role": "puppet", "at": [1.05, 0, -1.93], "face": [0.67, 1.2, -0.53], "action": "lie", "headlessFrom": 0}
+    ],
+    "props": [{"kind": "gum", "actor": 0, "hand": "right", "at": [2.58, 1.02, -2.21], "end": [0.82, 0.93, -1.14], "from": 0.23}],
+    "sound": "gum"
+  },
+  {
+    "id": "356.03",
+    "camera": {"from": [1.19, 1.15, -1.41], "to": [-0.65, 1.05, -1.27], "look": [-1.43, 1.06, -0.37], "endLook": [-1.41, 1.2, -0.83], "fov": 45},
+    "actors": [
+      {"role": "hisoka", "at": [-1.46, 0, -0.38], "end": [-1.38, 0, -0.78], "face": [0.46, 1.14, -1.15], "endFace": [-0.7, 1.22, -1.21], "action": "pull", "power": 0.89, "aura": "ten", "wound": "hand", "beats": [{"at": 0.64, "action": "guard", "power": 0.72}]},
+      {"role": "puppet", "at": [0.86, 0.09, -1.17], "via": [-0.17, 0.15, -1.15], "end": [-0.79, 0, -1.25], "face": [-1.4, 1.1, -0.78], "action": "stagger", "power": 1.1},
+      {"role": "puppet", "at": [0.83, 0, -0.25], "end": [0.66, 0, -0.31], "face": [-1.28, 1.1, -0.61], "action": "guard", "power": 0.45}
+    ],
+    "props": [{"kind": "gum", "actor": 0, "hand": "right", "at": [0.82, 0.93, -1.14], "end": [-0.74, 0.89, -1.2], "until": 0.9}],
+    "sound": "gum"
+  },
+  {
+    "id": "356-C03",
+    "camera": {"from": [-3.48, 1.67, 0.94], "to": [-3.1, 1.28, -2.54], "look": [-1.1, 1.06, -0.99], "endLook": [-0.98, 0.77, -3.01], "fov": 49},
+    "actors": [
+      {"role": "hisoka", "at": [-1.38, 0, -0.78], "via": [-1.79, 0, -1.63], "end": [-0.91, 0, -3.08], "face": [-0.32, 1.09, -1.13], "endFace": [0.11, 2.4, -5.26], "action": "guard", "power": 0.69, "aura": "ten", "wound": "hand", "beats": [{"at": 0.26, "action": "punch", "power": 0.76}, {"at": 0.56, "action": "step", "power": 0.93}, {"at": 0.86, "action": "crouch", "power": 0.59}]},
+      {"role": "puppet", "at": [-0.79, 0, -1.25], "end": [-0.32, 0, -0.47], "face": [-1.34, 1.13, -0.83], "action": "stagger", "power": 0.86, "beats": [{"at": 0.38, "action": "fall", "power": -0.8}]},
+      {"role": "puppet", "at": [0.66, 0, -0.31], "via": [-0.53, 0, -1.45], "end": [0.24, 0, -2.74], "face": [-1.06, 1.1, -2.99], "action": "reach", "power": 0.82},
+      {"role": "puppet", "at": [0.32, -0.7, -4.28], "end": [0.04, 0, -3.39], "face": [-0.99, 1.2, -3.07], "action": "step", "power": 0.85}
+    ],
+    "sound": "hit"
+  },
+  {
+    "id": "356.04",
+    "camera": {"from": [-2.02, 0.53, -2.09], "to": [-5.26, 6.03, -3.79], "look": [-0.92, 0.2, -3.06], "endLook": [-0.06, 5.66, -8.4], "fov": 52},
+    "actors": [
+      {"role": "hisoka", "at": [-0.91, 0, -3.08], "via": [-0.61, 0.31, -3.53], "end": [-0.04, 4.96, -8.4], "face": [0.1, 2.64, -6.2], "endFace": [0.31, 8.02, -10.55], "action": "crouch", "power": 0.82, "aura": "ten", "wound": "hand", "beats": [{"at": 0.38, "action": "jump", "power": 0.96}, {"at": 0.71, "action": "hang", "power": 0.72}]},
+      {"role": "puppet", "at": [0.04, 0, -3.39], "end": [-0.26, -0.65, -4.13], "face": [-0.86, 1.12, -3.08], "action": "reach", "power": 0.98},
+      {"role": "puppet", "at": [0.63, 0.15, -8.9], "end": [0.34, 0.47, -9.23], "face": [0.1, 2.7, -7.6], "action": "step", "power": 0.86}
+    ],
+    "props": [{"kind": "gum", "actor": 0, "hand": "foot", "at": [0.95, 13.46, -1.48], "from": 0.11, "until": 0.67}, {"kind": "gum", "actor": 0, "hand": "right", "at": [0.95, 13.46, -1.48], "from": 0.67}],
+    "sound": "gum"
+  },
+  {
+    "id": "356-C04",
+    "camera": {"from": [-6.84, 6.88, -9.31], "to": [-5.3, 11.36, -16.38], "look": [0.01, 5.65, -8.4], "endLook": [0.36, 10.7, -19.18], "fov": 56},
+    "actors": [
+      {"role": "hisoka", "at": [-0.04, 4.96, -8.4], "via": [-0.15, 8.36, -13.95], "end": [0.36, 10.35, -19.57], "face": [0.34, 6.2, -10.07], "endFace": [0.75, 9.8, -16.7], "action": "hang", "power": 0.84, "aura": "ten", "wound": "hand", "beats": [{"at": 0.28, "action": "punch", "power": 0.82}, {"at": 0.54, "action": "jump", "power": 0.92}, {"at": 0.8, "action": "crouch", "power": 0.67}]},
+      {"role": "puppet", "at": [0.37, 2.39, -11.25], "via": [0.04, 5.36, -11.28], "end": [0.42, 2.73, -12.01], "face": [-0.04, 5.74, -10.27], "action": "jump", "power": 0.88, "beats": [{"at": 0.36, "action": "stagger", "power": 0.76}, {"at": 0.61, "action": "fall", "power": -0.85}]},
+      {"role": "puppet", "at": [0.61, 4.08, -15.98], "via": [-0.01, 8.2, -16.1], "end": [0.75, 7.36, -17.18], "face": [0, 9.96, -17.66], "action": "reach", "power": 0.93}
+    ],
+    "props": [{"kind": "gum", "actor": 0, "hand": "right", "at": [0.95, 13.46, -1.48]}],
+    "sound": "gum"
+  },
+  {
+    "id": "356.05",
+    "camera": {"from": [-1.36, 11.12, -19.83], "to": [-3.32, 13.36, -17.77], "look": [0.4, 10.48, -19.52], "endLook": [0.18, 8.59, -18.11], "fov": 51},
+    "actors": [
+      {"role": "hisoka", "at": [0.36, 10.35, -19.57], "end": [0.37, 10.35, -19.53], "face": [0.4, 8.68, -16.68], "action": "crouch", "power": 0.66, "aura": "ten", "wound": "hand"},
+      {"role": "puppet", "at": [0.24, 8.17, -18.82], "end": [0.34, 9.61, -18.91], "face": [0.37, 11.18, -19.44], "action": "reach", "power": 0.94},
+      {"role": "puppet", "at": [-0.06, 7.12, -18.58], "end": [0.01, 8.28, -18.52], "face": [0.17, 10.23, -19.13], "action": "reach", "power": 0.72},
+      {"role": "puppet", "at": [0.78, 6.36, -17.92], "end": [0.57, 7.57, -18.04], "face": [0.24, 9.07, -18.77], "action": "step", "power": 0.91},
+      {"role": "puppet", "at": [-0.45, 5.26, -16.87], "via": [-0.24, 6.18, -17.54], "end": [-0.18, 6.97, -18.04], "face": [0.42, 8.3, -18.36], "action": "step", "power": 0.86},
+      {"role": "puppet", "at": [1.28, 4.53, -15.12], "end": [0.94, 5.98, -17.1], "face": [0.5, 7.2, -18.3], "action": "step", "power": 0.69},
+      {"role": "puppet", "at": [-1.48, 5.32, -16.81], "end": [-0.74, 6.16, -17.52], "face": [0.39, 8.47, -18.51], "action": "step", "power": 0.74}
+    ],
+    "sound": "foot"
+  },
+  {
+    "id": "356-C05",
+    "camera": {"from": [-3.55, 11.64, -17.9], "to": [-2.08, 10.93, -17.07], "look": [0.21, 10.93, -19.39], "endLook": [0.44, 10.16, -18.89], "fov": 52},
+    "actors": [
+      {"role": "hisoka", "at": [0.37, 10.35, -19.53], "via": [0.42, 10.27, -19.39], "end": [0.52, 9.88, -19.06], "face": [0.3, 10.32, -18.09], "endFace": [0.79, 10.23, -17.87], "action": "guard", "power": 0.74, "aura": "ten", "wound": "hand", "beats": [{"at": 0.21, "action": "punch", "power": 0.8}, {"at": 0.65, "action": "hang", "power": 0.73}]},
+      {"role": "puppet", "at": [0.34, 9.61, -18.91], "via": [0.55, 9.74, -18.48], "end": [0.81, 7.4, -17.05], "face": [0.11, 10.92, -19.13], "action": "reach", "power": 0.78, "beats": [{"at": 0.35, "action": "fall", "power": -1.03}]},
+      {"role": "puppet", "at": [0.01, 8.28, -18.52], "via": [0.15, 9.02, -18.2], "end": [-0.17, 7.37, -17.4], "face": [0.23, 10.6, -19.07], "action": "reach", "power": 0.82, "beats": [{"at": 0.53, "action": "fall", "power": 0.84}]},
+      {"role": "puppet", "at": [0.57, 7.57, -18.04], "via": [-0.29, 8.07, -18.73], "end": [-0.27, 9.18, -19.04], "face": [0.53, 10.67, -19.22], "action": "reach", "power": 0.75},
+      {"role": "puppet", "at": [1.2, 7.91, -17.92], "end": [0.68, 9.38, -18.46], "face": [0.49, 10.54, -19.08], "action": "reach", "power": 0.9}
+    ],
+    "props": [{"kind": "gum", "actor": 0, "hand": "right", "at": [0.95, 13.46, -1.48]}],
+    "sound": "hit"
+  },
+  {
+    "id": "356.06",
+    "camera": {"from": [-2.08, 10.13, -17.07], "to": [-1.79, 10.08, -18.08], "look": [0.49, 10.76, -19.02], "endLook": [0.66, 10.46, -19.26], "fov": 44},
+    "actors": [
+      {"role": "hisoka", "at": [0.52, 9.88, -19.06], "via": [0.54, 10.08, -18.94], "end": [0.68, 10.11, -19.18], "face": [0.69, 10.55, -18.31], "endFace": [1.12, 10.66, -18.72], "action": "hang", "power": 0.78, "aura": "ten", "wound": "hand", "beats": [{"at": 0.29, "action": "guard", "power": 0.91}, {"at": 0.53, "action": "punch", "power": 0.65}, {"at": 0.75, "action": "hang", "power": 0.65}]},
+      {"role": "puppet", "at": [0.68, 9.38, -18.46], "via": [0.72, 9.69, -18.65], "end": [1.42, 8.4, -18.15], "face": [0.53, 10.66, -19.08], "action": "reach", "power": 0.95, "beats": [{"at": 0.53, "action": "fall", "power": -0.84}]},
+      {"role": "puppet", "at": [-0.27, 9.18, -19.04], "end": [0.33, 9.75, -19.21], "face": [0.54, 10.25, -19.18], "action": "reach", "power": 0.82}
+    ],
+    "props": [{"kind": "gum", "actor": 0, "hand": "right", "at": [0.95, 13.46, -1.48]}],
+    "sound": "hit"
+  },
+  {
+    "id": "356-C06",
+    "camera": {"from": [-1.79, 10.55, -17.9], "to": [-0.36, 10.77, -17.62], "look": [0.55, 11.21, -19.26], "endLook": [1.08, 10.57, -19.25], "fov": 47},
+    "actors": [
+      {"role": "hisoka", "at": [0.68, 10.11, -19.18], "via": [0.58, 10.48, -19.32], "end": [1.04, 10.35, -19.49], "face": [1.41, 10.84, -18.09], "endFace": [2.04, 10.54, -18.99], "action": "hang", "power": 0.8, "aura": "ten", "wound": "hand", "beats": [{"at": 0.43, "action": "step", "power": 0.54}, {"at": 0.75, "action": "crouch", "power": 0.39}]},
+      {"role": "puppet", "at": [0.33, 9.75, -19.21], "via": [0.61, 9.72, -19.08], "end": [1.1, 9.71, -19.24], "face": [0.73, 10.34, -19.33], "endFace": [1.05, 10.46, -19.37], "action": "reach", "power": 0.83, "beats": [{"at": 0.72, "action": "show", "power": 0.72}]},
+      {"role": "puppet", "at": [1.42, 8.4, -18.15], "end": [1.46, 7.03, -17.61], "face": [1.5, 10.2, -19.39], "action": "fall", "power": -0.89}
+    ],
+    "props": [{"kind": "gum", "actor": 0, "hand": "right", "at": [0.95, 13.46, -1.48]}, {"kind": "sun", "at": [1.02, 10.45, -19.17], "from": 0.78}, {"kind": "moon", "at": [1.16, 10.39, -19.16], "from": 0.83}],
+    "sound": "breath"
+  },
+  {
+    "id": "356.07",
+    "camera": {"from": [-0.52, 10.14, -17.92], "to": [-0.68, 9.85, -17.73], "look": [1.05, 10.41, -19.38], "endLook": [0.91, 10.57, -18.95], "fov": 42},
+    "actors": [
+      {"role": "hisoka", "at": [1.04, 10.35, -19.49], "via": [1.03, 10.37, -19.4], "end": [0.79, 9.82, -18.89], "face": [2.04, 10.54, -18.99], "endFace": [1.42, 10.72, -16.94], "action": "guard", "power": 0.65, "aura": "ten", "wound": "hand", "beats": [{"at": 0.33, "action": "stagger", "power": 1.1}, {"at": 0.52, "action": "fall", "power": -0.76}]},
+      {"role": "puppet", "at": [1.1, 9.71, -19.24], "via": [1.1, 9.74, -19.16], "end": [1.47, 8.65, -18.34], "face": [1.04, 10.46, -19.37], "action": "show", "power": 0.9, "beats": [{"at": 0.36, "action": "fall", "power": 1.07}]}
+    ],
+    "props": [
+      {"kind": "gum", "actor": 0, "hand": "right", "at": [0.95, 13.46, -1.48]},
+      {"kind": "sun", "at": [1.02, 10.45, -19.17], "end": [1.085, 10.44, -19.16], "until": 0.32},
+      {"kind": "moon", "at": [1.16, 10.39, -19.16], "end": [1.085, 10.44, -19.16], "until": 0.32},
+      {"kind": "flash", "at": [1.09, 10.41, -19.15], "from": 0.32, "until": 0.5},
+      {"kind": "dust", "at": [1.08, 10.31, -19.15], "end": [0.72, 10.19, -18.86], "from": 0.34}
+    ],
+    "sound": "blast"
+  },
+  {
+    "id": "356-C07",
+    "camera": {"from": [-0.68, 9.85, -17.73], "to": [-2.73, 10.68, -16.71], "look": [0.88, 10.62, -18.92], "endLook": [0.55, 10.81, -18.26], "fov": 46},
+    "actors": [
+      {"role": "hisoka", "at": [0.79, 9.82, -18.89], "via": [0.65, 9.76, -19.02], "end": [0.39, 10.17, -18.35], "face": [1.78, 10.75, -18.97], "endFace": [1.8, 11.21, -17.49], "action": "fall", "power": -0.65, "aura": "ten", "wound": "both", "beats": [{"at": 0.24, "action": "guard", "power": 0.6}, {"at": 0.54, "action": "hang", "power": 0.84}]},
+      {"role": "puppet", "at": [-0.09, 8.82, -19.05], "via": [0.13, 9.96, -19.04], "end": [0.31, 10.31, -19.46], "face": [0.51, 10.73, -18.48], "action": "reach", "power": 0.88}
+    ],
+    "props": [{"kind": "gum", "actor": 0, "hand": "right", "at": [0.95, 13.46, -1.48]}, {"kind": "dust", "at": [0.97, 10.18, -18.94], "end": [0.52, 10.29, -18.71], "until": 0.61}],
+    "sound": "gum"
+  },
+  {
+    "id": "356.08",
+    "camera": {"from": [3.48, 11.58, -21.42], "to": [2.71, 11.42, -18.91], "look": [2.46, 11.39, -19.92], "endLook": [1.09, 6.24, -11.19], "fov": 43},
+    "actors": [
+      {"role": "chrollo", "at": [2.59, 10.35, -20.15], "end": [2.47, 10.35, -19.94], "face": [0.39, 10.77, -18.34], "endFace": [1.32, 6.88, -11.91], "action": "read", "power": 0.45, "beats": [{"at": 0.64, "action": "guard", "power": 0.34}]},
+      {"role": "hisoka", "at": [0.39, 10.17, -18.35], "via": [0.14, 9.46, -17.61], "end": [1.38, 6.58, -12.01], "face": [0.95, 11.46, -16.9], "endFace": [3.66, 1.55, 0.45], "action": "hang", "power": 0.78, "aura": "ten", "wound": "both", "beats": [{"at": 0.31, "action": "jump", "power": 0.74}, {"at": 0.57, "action": "fall", "power": -0.86}]},
+      {"role": "puppet", "at": [0.31, 10.31, -19.46], "end": [0.71, 9.67, -18.87], "face": [1.13, 8.48, -14.51], "action": "reach", "power": 0.55}
+    ],
+    "props": [{"kind": "book", "actor": 0, "hand": "right", "at": [2.51, 11.46, -19.98]}, {"kind": "gum", "actor": 1, "hand": "foot", "at": [0.46, 10.46, -18.41], "end": [0.82, 10.36, -17.2], "from": 0.24, "until": 0.57}],
+    "sound": "gum"
+  },
+  {
+    "id": "356-C08",
+    "camera": {"from": [2.71, 11.42, -18.91], "to": [4.63, 5.34, -1.97], "look": [1.09, 6.24, -11.19], "endLook": [4.55, 0.53, 0.64], "fov": 54},
+    "actors": [
+      {"role": "chrollo", "at": [2.47, 10.35, -19.94], "face": [1.32, 6.88, -11.91], "action": "read", "power": 0.39},
+      {"role": "hisoka", "at": [1.38, 6.58, -12.01], "via": [2.57, 4.72, -5.87], "end": [3.6, 0.05, 0.5], "face": [3.12, 0.78, -1.27], "endFace": [5.26, 0.66, 1.96], "action": "fall", "power": -1.0, "aura": "ten", "wound": "both", "beats": [{"at": 0.84, "action": "lie", "power": 0.62}]},
+      {"role": "puppet", "at": [5.15, 0, 2.63], "face": [3.6, 0.25, 0.45], "action": "lie"},
+      {"role": "puppet", "at": [4.24, -0.66, -4.08], "end": [4.56, 0, -3.25], "face": [3.65, 1.2, 0.53], "action": "step", "power": 0.91}
+    ],
+    "props": [{"kind": "book", "actor": 0, "hand": "right", "at": [2.5, 11.47, -19.97], "until": 0.18}, {"kind": "dust", "at": [3.62, 0.08, 0.51], "from": 0.87}],
+    "sound": "foot"
+  },
+  {
+    "id": "356-C09",
+    "camera": {"from": [5.62, 0.51, 3.09], "to": [4.3, 0.83, 2.24], "look": [3.69, 0.64, 0.59], "endLook": [3.9, 0.89, 0.7], "fov": 47},
+    "actors": [
+      {"role": "hisoka", "at": [3.6, 0.05, 0.5], "via": [3.62, 0, 0.62], "end": [3.63, 0.02, 0.61], "face": [4.61, 1.14, 0.56], "endFace": [5.04, 1.57, 1.86], "action": "lie", "power": 0.49, "aura": "ten", "wound": "both", "beats": [{"at": 0.23, "action": "crouch", "power": 0.78}, {"at": 0.49, "action": "punch", "power": 0.58}, {"at": 0.71, "action": "fall", "power": -0.68}]},
+      {"role": "puppet", "at": [5.15, 0, 2.63], "face": [3.6, 0.25, 0.45], "action": "lie"},
+      {"role": "puppet", "at": [4.77, 0, 0.24], "via": [4.3, 0, 0.51], "end": [4.78, 0, 0.45], "face": [3.67, 0.9, 0.49], "action": "reach", "power": 0.8, "beats": [{"at": 0.53, "action": "stagger", "power": 0.9}]},
+      {"role": "puppet", "at": [6.28, 0, 1.85], "via": [6.3, 0, 2.87], "end": [4.9, 0, 2.36], "face": [3.65, 0.87, 0.57], "action": "step", "power": 0.95},
+      {"role": "puppet", "at": [4.56, 0, -3.25], "end": [4.39, 0, -0.95], "face": [3.6, 0.88, 0.56], "action": "step", "power": 0.8}
+    ],
+    "sound": "hit"
+  },
+  {
+    "id": "356.09",
+    "camera": {"from": [4.3, 0.83, 2.24], "to": [3.44, 6.52, 3.43], "look": [3.9, 0.89, 0.7], "endLook": [3.6, 0.09, 0.57], "fov": 55},
+    "actors": [
+      {"role": "hisoka", "at": [3.63, 0.02, 0.61], "end": [3.64, 0, 0.67], "face": [5.1, 1.0, 1.98], "endFace": [4.38, 3.09, 1.22], "action": "crouch", "power": 0.82, "aura": "ten", "wound": "both", "beats": [{"at": 0.73, "action": "guard", "power": 0.57}]},
+      {"role": "puppet", "at": [5.15, 0, 2.63], "face": [3.6, 0.25, 0.45], "action": "lie"},
+      {"role": "puppet", "at": [1.44, 0, -0.38], "face": [2.66, 0.31, 0.29], "action": "lie"},
+      {"role": "puppet", "at": [5.84, 0, 0.84], "end": [4.64, 0, 0.94], "face": [3.57, 0.95, 0.62], "action": "reach", "power": 0.77},
+      {"role": "puppet", "at": [4.9, 0, 2.36], "via": [4.69, 0, 2.05], "end": [4.21, 0, 1.58], "face": [3.56, 0.73, 0.59], "action": "step", "power": 0.96},
+      {"role": "puppet", "at": [4.39, 0, -0.95], "end": [3.99, 0, -0.38], "face": [3.65, 0.95, 0.66], "action": "reach", "start": 0.16, "power": 0.84},
+      {"role": "puppet", "at": [2.98, 0, -1.94], "end": [2.99, 0, -0.31], "face": [3.52, 0.96, 0.72], "action": "step", "start": 0.28, "power": 0.87},
+      {"role": "puppet", "at": [0.77, 0, 0.61], "via": [1.46, 0, 0.73], "end": [2.45, 0, 0.81], "face": [3.57, 0.97, 0.64], "action": "step", "start": 0.41, "power": 0.82},
+      {"role": "puppet", "at": [2.08, 0, 2.84], "end": [2.91, 0, 1.66], "face": [3.54, 0.92, 0.61], "action": "reach", "start": 0.57, "power": 0.8}
+    ],
+    "sound": "foot"
+  },
+  {
+    "id": "356-C10",
+    "camera": {"from": [3.44, 6.52, 3.43], "to": [5.75, 2.51, 3.39], "look": [3.6, 0.09, 0.57], "endLook": [4.4, 0.65, 1.46], "fov": 52},
+    "actors": [
+      {"role": "hisoka", "at": [3.64, 0, 0.67], "via": [3.84, 0, 0.87], "end": [3.77, 0.04, 0.78], "face": [4.97, 1.1, 1.36], "action": "guard", "power": 0.8, "aura": "ten", "wound": "both", "beats": [{"at": 0.27, "action": "punch", "power": 0.7}, {"at": 0.65, "action": "crouch", "power": 0.85}]},
+      {"role": "puppet", "at": [4.64, 0, 0.94], "via": [5.02, 0, 0.78], "end": [4.55, 0, 0.87], "face": [3.74, 0.92, 0.72], "action": "reach", "power": 0.78, "beats": [{"at": 0.31, "action": "stagger", "power": 0.86}]},
+      {"role": "puppet", "at": [4.21, 0, 1.58], "end": [4.09, 0, 1.2], "face": [3.62, 0.93, 0.61], "action": "reach", "power": 0.85},
+      {"role": "puppet", "at": [5.63, 0, 3.13], "via": [4.98, 1.07, 2.48], "end": [4.49, 0, 1.51], "face": [3.72, 0.92, 0.58], "action": "jump", "power": 0.86},
+      {"role": "puppet", "at": [3.99, 0, -0.38], "end": [3.98, 0, -0.19], "face": [3.68, 1.1, 0.64], "action": "show", "power": 0.74},
+      {"role": "puppet", "at": [2.99, 0, -0.31], "end": [3.06, 0, -0.03], "face": [3.68, 1.0, 0.68], "action": "reach", "power": 0.71},
+      {"role": "puppet", "at": [2.45, 0, 0.81], "end": [2.79, 0, 0.77], "face": [3.68, 1.0, 0.68], "action": "reach", "power": 0.78},
+      {"role": "puppet", "at": [2.91, 0, 1.66], "end": [3.06, 0, 1.47], "face": [3.68, 1.0, 0.68], "action": "reach", "power": 0.78},
+      {"role": "puppet", "at": [5.15, 0, 2.63], "face": [3.6, 0.25, 0.45], "action": "lie"}
+    ],
+    "props": [{"kind": "sun", "at": [3.91, 1.04, -0.12], "from": 0.73}, {"kind": "moon", "at": [4.04, 1.01, -0.1], "from": 0.73}],
+    "sound": "breath"
+  },
+  {
+    "id": "356.10",
+    "camera": {"from": [4.99, 1.03, 1.57], "to": [4.09, 0.31, 1.66], "look": [4.2, 0.35, 0.84], "endLook": [3.77, 0.22, 0.78], "fov": 54},
+    "actors": [
+      {"role": "hisoka", "at": [3.77, 0.04, 0.78], "end": [3.78, 0, 0.8], "face": [5.57, 0.36, 2.43], "action": "fall", "power": -0.83, "wound": "both", "beats": [{"at": 0.42, "action": "lie", "power": 0.56}]},
+      {"role": "puppet", "at": [4.55, 0.38, 0.87], "via": [4.52, 0.48, 0.91], "end": [4.41, 0.09, 0.96], "face": [3.66, 0.94, 0.73], "action": "fall", "power": 0.9, "beats": [{"at": 0.65, "action": "lie", "power": 0.78}]},
+      {"role": "puppet", "at": [4.09, 0.38, 1.2], "via": [4.22, 0.59, 1.38], "end": [4.28, 0.12, 1.51], "face": [4.45, 0.63, 0.69], "action": "fall", "power": -0.94, "beats": [{"at": 0.58, "action": "lie", "power": 0.71}]},
+      {"role": "puppet", "at": [4.49, 1.62, 1.51], "via": [4.47, 1.4, 1.54], "end": [4.34, 0.34, 1.26], "face": [4.97, 0.26, 1.25], "action": "fall", "power": 0.93, "beats": [{"at": 0.71, "action": "lie", "power": 0.86}]},
+      {"role": "puppet", "at": [3.98, 0.39, -0.19], "end": [3.79, 0, 0.38], "face": [3.96, 0.84, 1.02], "action": "fall", "power": 0.92},
+      {"role": "puppet", "at": [5.15, 0, 2.63], "face": [3.6, 0.25, 0.45], "action": "lie"}
+    ],
+    "props": [{"kind": "flash", "at": [4.58, 0.66, 1.45], "until": 0.18}, {"kind": "dust", "at": [4.65, 0.28, 1.48], "end": [4.12, 0.3, 1.4], "from": 0.11}, {"kind": "dust", "at": [3.61, 0.35, 0.28], "end": [4.02, 0.25, 0.97], "from": 0.18}],
+    "sound": "breath"
+  }
+]

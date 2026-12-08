@@ -7,6 +7,7 @@ import {
   casinoCanonShots,
   mainDeck,
 } from './room-1004-shots.mjs'
+import { casinoDuelShots } from './casino-duel-shots.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -17,48 +18,56 @@ import { chromium } from 'playwright'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const output = path.join(root, 'output/room-1004')
+const casinoDuel = process.argv.includes('--duel')
+const preview = casinoDuel && process.argv.includes('--preview')
 const dayTwo = process.argv.includes('--day-2')
 const episodeThree = process.argv.includes('--day-3')
 const episodeFive = process.argv.includes('--day-5')
 const casinoCanon = process.argv.includes('--day-4-canon')
 const casinoManga = process.argv.includes('--day-4-manga')
-const episodeFour = casinoCanon || casinoManga || process.argv.includes('--day-4')
-const filename = episodeFive
-  ? 'room-1004-ep-05-one-more-time'
-  : casinoCanon
-    ? 'room-1004-ep-04-laplace-tour'
-    : casinoManga
-      ? 'room-1004-ep-04-tour-scenes'
-      : episodeFour
-        ? 'room-1004-ep-04-swamp-ball'
-        : episodeThree
-          ? 'room-1004-ep-03-route-a'
-          : `room-1004-day-${dayTwo ? '02' : '01'}`
-const destination = path.join(output, `${filename}-tiktok-en.mp4`)
+const episodeFour = casinoDuel || casinoCanon || casinoManga || process.argv.includes('--day-4')
+const filename = casinoDuel
+  ? 'tserriednich-hisoka'
+  : episodeFive
+    ? 'room-1004-ep-05-one-more-time'
+    : casinoCanon
+      ? 'room-1004-ep-04-laplace-tour'
+      : casinoManga
+        ? 'room-1004-ep-04-tour-scenes'
+        : episodeFour
+          ? 'room-1004-ep-04-swamp-ball'
+          : episodeThree
+            ? 'room-1004-ep-03-route-a'
+            : `room-1004-day-${dayTwo ? '02' : '01'}`
+const suffix = casinoDuel ? (preview ? '-animatique-fr' : '-tiktok-fr') : '-tiktok-en'
+const destination = path.join(output, `${filename}${suffix}.mp4`)
 const music = path.join(root, 'Musique/Le dernier jeton.mp3')
 const base = process.env.BLACK_WHALE_TOUR_URL ?? 'http://127.0.0.1:3011'
-const viewport = { width: 1080, height: 1920 }
-const fps = 24
-const shots = episodeFive
-  ? mainDeck
-  : casinoCanon
-    ? casinoCanonShots
-    : casinoManga
-      ? casinoMangaShots
-      : episodeFour
-        ? swampBall
-        : episodeThree
-          ? routeA
-          : dayTwo
-            ? training
-            : arrival
+const viewport = preview ? { width: 540, height: 960 } : { width: 1080, height: 1920 }
+const fps = preview ? 4 : 24
+const shots = casinoDuel
+  ? casinoDuelShots
+  : episodeFive
+    ? mainDeck
+    : casinoCanon
+      ? casinoCanonShots
+      : casinoManga
+        ? casinoMangaShots
+        : episodeFour
+          ? swampBall
+          : episodeThree
+            ? routeA
+            : dayTwo
+              ? training
+              : arrival
 const duration = shots.reduce((total, shot) => total + shot.seconds, 0)
-const laplaceStyle = casinoCanon
-  ? await readFile(
-      new URL('../src/lib/components/fighting/laplace-vision.css', import.meta.url),
-      'utf8',
-    )
-  : ''
+const laplaceStyle =
+  casinoDuel || casinoCanon
+    ? await readFile(
+        new URL('../src/lib/components/fighting/laplace-vision.css', import.meta.url),
+        'utf8',
+      )
+    : ''
 const pictureFilters = [
   episodeFive ? "eq=gamma=1.48:gamma_weight=0.8:enable='lt(t,9)'" : '',
   casinoCanon ? '' : `fade=t=out:st=${duration - 0.4}:d=0.4`,
@@ -72,7 +81,7 @@ async function stageFrame(page, shot) {
     const visual = canvas?.parentElement
     if (!stage || !canvas || !visual) throw new Error('Tour canvas unavailable')
     for (const child of visual.children) if (child !== canvas) child.style.display = 'none'
-    stage.replaceChildren(visual)
+    for (const child of stage.children) if (child !== visual) child.style.display = 'none'
     Object.assign(stage.style, {
       position: 'fixed',
       inset: '0',
@@ -100,7 +109,7 @@ async function stageFrame(page, shot) {
         width: '75%',
         textShadow: '0 2px 8px #080807, 0 0 24px #080807',
         color: '#fff5de',
-        font: title ? 'bold 106px Georgia' : 'italic 58px Georgia',
+        font: title ? 'bold 9.8vw Georgia' : 'italic 5.37vw Georgia',
         lineHeight: '1.05',
         visibility: revealAt === undefined ? 'visible' : 'hidden',
       })
@@ -108,7 +117,7 @@ async function stageFrame(page, shot) {
         const label = document.createElement('div')
         Object.assign(label.style, {
           color: '#ebcf9e',
-          font: '700 28px Arial',
+          font: '700 2.59vw Arial',
           letterSpacing: '.18em',
           marginBottom: '18px',
         })
@@ -122,9 +131,42 @@ async function stageFrame(page, shot) {
   }, shot)
 }
 
+async function waitForShotCamera(page, spaceId) {
+  const canvas = page.locator('#tour-stage-container > div > canvas').first()
+  await canvas.waitFor({ timeout: 120_000 })
+  await canvas.evaluate((element) => {
+    element.addEventListener('tour-camera-frame', ({ detail }) => {
+      window.filmedTourCamera = detail
+    })
+    element.setAttribute('data-observe-tour-camera', '')
+  })
+  const room = await page.waitForFunction(
+    (expected) => {
+      return window.filmedTourCamera?.spaceId === expected
+    },
+    spaceId,
+    { timeout: 120_000 },
+  )
+  await room.dispose()
+}
+
+async function captureTourFrame(cdp) {
+  const { data } = await cdp.send('Page.captureScreenshot', {
+    format: 'jpeg',
+    quality: 94,
+    fromSurface: true,
+  })
+  return Buffer.from(data, 'base64')
+}
+
 async function filmShot(browser, shot, send) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1 })
   try {
+    const viteHost = new URL(base).host
+    await page.routeWebSocket(
+      (url) => url.host === viteHost,
+      (socket) => socket.close(),
+    )
     await page.addInitScript(
       (comfort) => {
         localStorage.setItem('black-whale:tour-comfort', JSON.stringify(comfort))
@@ -135,15 +177,24 @@ async function filmShot(browser, shot, send) {
           ? { exposure: 1.4, restingAura: false }
           : { exposure: 1.4 },
     )
-    const url = new URL('/tour', base)
+    const url = new URL(casinoDuel ? '/fr/tour' : '/tour', base)
     url.searchParams.set('mangaView', shot.view)
     const response = await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 90_000 })
     assert.ok(response?.ok(), `Could not open ${shot.view}`)
-    await page.locator('#tour-stage-container canvas').first().waitFor({ timeout: 60_000 })
-    await page.waitForTimeout(2_500)
+    if (shot.spaceId) await waitForShotCamera(page, shot.spaceId)
+    else {
+      await page.locator('#tour-stage-container canvas').first().waitFor({ timeout: 120_000 })
+      await page.waitForTimeout(2_500)
+    }
     await stageFrame(page, shot)
-    await page.waitForTimeout(900)
+    await page.waitForTimeout(1_000)
     const cdp = await page.context().newCDPSession(page)
+    if (preview) {
+      const still = await captureTourFrame(cdp)
+      for (let frame = 0; frame < shot.seconds * fps; frame++) await send(still)
+      process.stdout.write(`Captured ${shot.view}\n`)
+      return
+    }
     await page.clock.install()
     await page.clock.pauseAt(new Date(Date.now() + 500))
     const [start, end] = (shot.walk ?? [-1, -1]).map((seconds) => Math.round(seconds * fps))
@@ -169,12 +220,7 @@ async function filmShot(browser, shot, send) {
       }
       const step = Math.round(((frame + 1) * 1000) / fps) - Math.round((frame * 1000) / fps)
       await page.clock.runFor(step)
-      const { data } = await cdp.send('Page.captureScreenshot', {
-        format: 'jpeg',
-        quality: 94,
-        fromSurface: true,
-      })
-      await send(Buffer.from(data, 'base64'))
+      await send(await captureTourFrame(cdp))
     }
     process.stdout.write(`Captured ${shot.view}\n`)
   } finally {

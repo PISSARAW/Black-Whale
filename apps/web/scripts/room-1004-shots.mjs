@@ -126,10 +126,10 @@ export const swampBall = [
     line: 'I saw how I would die.',
   },
   {
-    view: 'room-1004-log-casino-return',
+    view: 'casino-420-laplace-divergence',
     seconds: 4,
     kicker: 'BACK IN THE PRESENT',
-    line: 'He was still playing.',
+    line: 'I was already moving.',
   },
   {
     view: 'room-1004-log-casino-exit',
@@ -209,7 +209,7 @@ export const casinoCanonShots = [
     seconds: 2,
     walk: [0.12, 0.42],
     kicker: 'THE PRESENT',
-    line: 'He caught my wrist.',
+    line: 'I had to move.',
   },
   {
     view: 'casino-420-laplace-divergence',

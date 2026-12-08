@@ -1,0 +1,13 @@
+{
+  "pumpStartsAtFrame": 58,
+  "pumpAudioAtFrames": [61, 74, 88, 102],
+  "firstBreath": 0.19,
+  "seal": [0.11, 0.28],
+  "form": [0.39, 0.72],
+  "texture": [0.30, 0.95],
+  "textureFoot": [0.30, 0.43],
+  "textureHand": [0.61, 0.78],
+  "textureNeck": [0.72, 0.87],
+  "textureFace": [0.78, 0.95],
+  "bindCast": 0.15
+}

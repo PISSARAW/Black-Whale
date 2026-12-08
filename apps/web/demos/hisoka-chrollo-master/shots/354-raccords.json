@@ -1,0 +1,22 @@
+[
+  {"id":"354.01","in":283,"out":318,"extra":8,"zoom":1.08,"from":[0.48,0.50],"to":[0.49,0.50],"note":"Du sol, le regard d’Hisoka retrouve la cible au milieu de la foule."},
+  {"id":"354-C01","in":318,"out":387,"extra":14,"zoom":1.08,"from":[0.54,0.55],"to":[0.56,0.58],"note":"La tête au sol et Hisoka restent visibles pendant que la foule se referme."},
+  {"id":"354.02","in":387,"out":421,"extra":0,"zoom":1.13,"from":[0.52,0.54],"to":[0.53,0.55],"note":"Le retour à la couleur accompagne le redressement d’Hisoka et la reprise du fil."},
+  {"id":"354-C02","in":421,"out":449,"extra":0,"zoom":1.10,"from":[0.46,0.46],"to":[0.48,0.46],"note":"La tête attachée entre par la gauche pendant que le livre reste dans le cadre."},
+  {"id":"354-C03","in":627,"out":680,"extra":0,"zoom":1.10,"from":[0.52,0.53],"to":[0.53,0.53],"note":"Le cadre large garde Hisoka, la tête et les pantins sur la même trajectoire."},
+  {"id":"354.03","in":729,"out":780,"extra":0,"zoom":1.07,"from":[0.54,0.48],"to":[0.51,0.48],"note":"Le fil rose rejoint la tête dans sa traversée au premier plan."},
+  {"id":"354.04","in":1284,"out":1346,"extra":21,"zoom":1.11,"from":[0.50,0.55],"to":[0.49,0.55],"note":"Le cachet s’efface sur le front avant la réaction d’Hisoka."},
+  {"id":"354-C04","in":1437,"out":1454,"extra":0,"zoom":1.12,"from":[0.50,0.48],"to":[0.50,0.47],"note":"Le recadrage accompagne le regard d’Hisoka lorsqu’il utilise Gyo."},
+  {"id":"354.05","in":1582,"out":1613,"extra":0,"zoom":1.10,"from":[0.55,0.50],"to":[0.58,0.50],"note":"Le regard d’Hisoka balaie la foule, puis se fixe sur une silhouette."},
+  {"id":"354-C05","in":1704,"out":1737,"extra":0,"zoom":1.12,"from":[0.48,0.47],"to":[0.49,0.47],"note":"Le bonnet rayé traverse le cadre entre deux rangs de spectateurs."},
+  {"id":"354.06","in":1799,"out":1840,"extra":12,"zoom":1.11,"from":[0.49,0.47],"to":[0.52,0.47],"note":"Un spectateur masque brièvement le leurre avant de dégager son bonnet."},
+  {"id":"354-C06","in":1923,"out":1949,"extra":8,"zoom":1.13,"from":[0.47,0.48],"to":[0.47,0.48],"note":"Le leurre avance sur la même rangée, Hisoka apparaît derrière son épaule."},
+  {"id":"354-C07","in":2256,"out":2274,"extra":9,"zoom":1.11,"from":[0.60,0.55],"to":[0.61,0.56],"note":"Le fil rose se détache sur les dos avant le plan large de la projection."},
+  {"id":"354.07","in":2290,"out":2353,"extra":0,"zoom":1.09,"from":[0.53,0.47],"to":[0.54,0.46],"note":"La foule est projetée, dégageant la trajectoire entre Hisoka et le leurre."},
+  {"id":"354.08","in":2736,"out":2765,"extra":0,"zoom":1.09,"from":[0.49,0.54],"to":[0.49,0.54],"note":"La vue de côté relie le mouvement d’Hisoka à la mise en tension du second fil."},
+  {"id":"354-C08","in":2765,"out":2790,"extra":0,"zoom":1.13,"from":[0.51,0.53],"to":[0.50,0.53],"note":"Le fil rose reste visible du point d’attache à la cheville jusqu’au bord du cadre."},
+  {"id":"354-C09","in":3218,"out":3264,"extra":14,"zoom":1.08,"from":[0.46,0.51],"to":[0.51,0.54],"note":"La vue plongeante situe le leurre au sol, Hisoka et le fil dans les gradins."},
+  {"id":"354.09","in":3354,"out":3409,"extra":0,"zoom":1.12,"from":[0.57,0.54],"to":[0.61,0.56],"note":"Le visage du spectateur réapparaît sous le bonnet au moment du démasquage."},
+  {"id":"354.10","in":3611,"out":3657,"extra":0,"zoom":1.09,"from":[0.55,0.55],"to":[0.49,0.54],"note":"La tête lancée plus tôt est encore au sol, dans le champ du regard d’Hisoka."},
+  {"id":"354-C10","in":3697,"out":3722,"extra":18,"zoom":1.04,"from":[0.50,0.48],"to":[0.50,0.48],"note":"Le schéma laisse le temps de voir la copie ordinaire disparaître et la copie marquée rester."}
+]

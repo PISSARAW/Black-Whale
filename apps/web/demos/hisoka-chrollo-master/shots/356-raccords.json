@@ -1,0 +1,22 @@
+[
+  {"id":"356.01","in":144,"out":252,"extra":18,"zoom":1.09,"from":[0.53,0.48],"to":[0.55,0.49],"note":"Le cadre garde le regard d’Hisoka et son poignet gauche blessé dans le même plan."},
+  {"id":"356-C01","in":498,"out":576,"extra":0,"zoom":1.09,"from":[0.47,0.55],"to":[0.47,0.55],"note":"La plongée rapproche la tête du corps auquel Hisoka la rattache."},
+  {"id":"356.02","in":598,"out":652,"extra":0,"zoom":1.11,"from":[0.51,0.58],"to":[0.49,0.57],"note":"Le corps et sa marque restent lisibles pendant la déduction d’Hisoka."},
+  {"id":"356-C02","in":652,"out":810,"extra":0,"zoom":1.05,"from":[0.53,0.50],"to":[0.54,0.49],"note":"Le plan large situe les corps projetés par rapport à Hisoka et au bord du ring."},
+  {"id":"356.03","in":1181,"out":1253,"extra":0,"zoom":1.07,"from":[0.52,0.52],"to":[0.49,0.53],"note":"Le fil et les deux silhouettes restent visibles pendant le rappel du pantin."},
+  {"id":"356-C03","in":1565,"out":1680,"extra":0,"zoom":1.06,"from":[0.51,0.52],"to":[0.53,0.54],"note":"La vue oblique garde Hisoka, les copies et l’espace qu’il cherche à dégager."},
+  {"id":"356.04","in":1726,"out":1777,"extra":0,"zoom":1.12,"from":[0.45,0.56],"to":[0.47,0.54],"note":"Le départ du fil depuis la semelle est lisible avant l’élan vers les gradins."},
+  {"id":"356-C04","in":1824,"out":1937,"extra":0,"zoom":1.06,"from":[0.47,0.53],"to":[0.55,0.48],"note":"Le large relie le départ du ring à l’ascension d’Hisoka le long des gradins."},
+  {"id":"356.05","in":2268,"out":2328,"extra":17,"zoom":1.08,"from":[0.48,0.49],"to":[0.48,0.50],"note":"La colonne de pantins et Hisoka suspendu restent sur le même axe vertical."},
+  {"id":"356-C05","in":2460,"out":2481,"extra":10,"zoom":1.13,"from":[0.48,0.48],"to":[0.48,0.48],"note":"Le signe du Soleil se détache sur la paume avant la coupe vers l’autre marque."},
+  {"id":"356.06","in":2594,"out":2683,"extra":0,"zoom":1.08,"from":[0.46,0.49],"to":[0.49,0.49],"note":"Le plan garde la lisse et la trajectoire du pantin qui rejoint Hisoka."},
+  {"id":"356-C06","in":2752,"out":2888,"extra":0,"zoom":1.07,"from":[0.46,0.51],"to":[0.48,0.49],"note":"La colonne remonte sous Hisoka et la lisse fixe la hauteur des deux silhouettes."},
+  {"id":"356.07","in":2918,"out":2947,"extra":0,"zoom":1.10,"from":[0.49,0.56],"to":[0.49,0.56],"note":"Le contact des deux paumes et le premier éclat se succèdent dans le même cadre."},
+  {"id":"356-C07","in":3060,"out":3111,"extra":15,"zoom":1.06,"from":[0.52,0.46],"to":[0.53,0.46],"note":"La fumée reste dans l’axe de la rambarde après la détonation en hauteur."},
+  {"id":"356.08","in":4138,"out":4206,"extra":21,"zoom":1.035,"from":[0.48,0.50],"to":[0.49,0.487],"note":"Le cadre suit le visage de Chrollo jusqu’au livre et à son signet."},
+  {"id":"356-C08","in":4206,"out":4310,"extra":0,"zoom":1.06,"from":[0.48,0.53],"to":[0.50,0.54],"note":"La rotation du plafond et des gradins accompagne la chute d’Hisoka."},
+  {"id":"356-C09","in":4366,"out":4420,"extra":0,"zoom":1.04,"from":[0.51,0.53],"to":[0.51,0.53],"note":"Le retour au ring situe les corps au sol et les copies qui entrent dans le cercle."},
+  {"id":"356.09","in":4525,"out":4734,"extra":0,"zoom":1.05,"from":[0.49,0.52],"to":[0.50,0.52],"note":"La plongée suit le cercle qui se resserre autour d’Hisoka au sol."},
+  {"id":"356-C10","in":4734,"out":4809,"extra":24,"zoom":1.07,"from":[0.48,0.55],"to":[0.49,0.55],"note":"Le regard d’Hisoka marque un temps avant sa dernière réplique."},
+  {"id":"356.10","in":5013,"out":5063,"extra":0,"zoom":1.05,"from":[0.52,0.49],"to":[0.51,0.50],"note":"Le nuage se déploie au-dessus du même secteur du ring après la dernière explosion."}
+]

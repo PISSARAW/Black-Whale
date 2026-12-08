@@ -187,7 +187,8 @@
   // after the technique id changes: re-selecting Parallel Future while it is
   // already active makes it visible again without changing the id, and used to
   // leave the future overlay on forever.
-  $: if (profile?.kind === 'future' && $parallelFutureVisible && $tourFutureSeconds === null) armFutureVision()
+  $: if (profile?.kind === 'future' && $parallelFutureVisible && $tourFutureSeconds === null)
+    armFutureVision()
 
   function armFutureVision() {
     if (futureTimer) clearTimeout(futureTimer)
@@ -1300,7 +1301,9 @@
     {#if profile.kind === 'future'}
       <div class="future-frame">
         <span>{$t.nen.parallelFuture}</span><strong
-          >{$parallelFutureVisible ? `${Math.max(0, 10 - ($tourFutureSeconds ?? seconds))} s` : $t.nen.ended}</strong
+          >{$parallelFutureVisible
+            ? `${Math.max(0, 10 - ($tourFutureSeconds ?? seconds))} s`
+            : $t.nen.ended}</strong
         >
       </div>
     {/if}

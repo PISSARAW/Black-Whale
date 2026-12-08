@@ -16,11 +16,17 @@
     watchMangaRequest,
   } from '$lib/tour/mangaRequest.svelte'
   import TourWorkspace from '$lib/components/tour/TourWorkspace.svelte'
-  import { activeHatsu, activateHatsu, tourFutureSeconds } from '$lib/nen/hatsuState'
-  import { beginTourVision, endTourVision } from '$lib/tour/pageLaplace.svelte'
+  import { activeHatsu, activateHatsu } from '$lib/nen/hatsuState'
+  import {
+    beginTourVision,
+    endTourVision,
+    projectLaplaceNen,
+    playLaplaceReport,
+    reachLaplaceBody,
+    updateLaplaceWorld,
+    watchLaplaceBeat,
+  } from '$lib/tour/pageLaplace.svelte'
   import { LaplaceTimeline } from '$lib/tour/laplaceTimeline'
-  import { applyLaplacePatch, laplacePatch, laplaceWorldPatch } from '$lib/tour/laplaceWorldPatch'
-  import { trackBodyReach } from '$lib/analytics/client'
   import { HATSU_PROFILES, hatsuById, type HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
   import { localizeHatsu } from '$lib/i18n/hatsu'
   import { link, t } from '$lib/i18n'
@@ -41,12 +47,10 @@
   import { placeOf, type Naming } from '$lib/tour/search'
   import { localizedName, localizedSource, provenanceClass } from '$lib/tour/pagePresentation'
   import { playTourHatsuSound } from '$lib/tour/hatsuSound'
-  import { playNenTechniqueSound } from '$lib/audio/nenSounds'
   import { playTourReachSound } from '$lib/tour/reachSound'
   import { hearTheRoom } from '$lib/tour/cast/hearing'
   import { punchRuns } from '$lib/tour/punch'
   import { daysLeft } from '$lib/tour/decipher'
-  import { keepTheBeat } from '$lib/tour/pageBeat.svelte'
   import { blindWallReasons, declaredDoorReasons } from '$lib/tour/pageTargets'
   import { TourKeyboardController } from '$lib/tour/pageKeyboard'
   import { examine, type Exhibit } from '$lib/tour/exhibit'
@@ -97,9 +101,6 @@
   import { tourWorldMode } from '$lib/tour/simulation/mode'
   import { evolveTourSimulation, type TourSimulationV1 } from '$lib/tour/simulation/state'
   import { loadTourSimulation, saveTourSimulation } from '$lib/tour/simulation/persistence'
-  import { useSystemicNen } from '$lib/tour/simulation/systemicNen'
-  import { advanceDynamicEvents } from '$lib/tour/simulation/events'
-  import { pressureWitnesses, systemicNenWitnesses } from '$lib/tour/simulation/nenWitnesses'
   import { nenSimulationFor } from '$lib/tour/simulation/nenSession'
   import { ensureNenPilotZone } from '$lib/tour/simulation/nenEnvironment'
   import { WAREHOUSE_SPACE } from '$lib/tour/warehouseView'
@@ -332,27 +333,14 @@
   let flashes = 0
   function show(shown: TourReport) {
     const seen = flashFor({ report: shown, from: position, heading }, ship, world)
-    if (seen) flash = { ...seen, seq: ++flashes }
     const source = $activeHatsu
-    playTourHatsuSound(source, shown)
-    if (laplace.phase === 'vision') {
-      laplace.gesture()
-      laplace.record(() => {
-        if (seen) flash = { ...seen, seq: ++flashes }
-        playTourHatsuSound(source, shown)
-      })
-    }
+    playLaplaceReport(laplace, () => {
+      if (seen) flash = { ...seen, seq: ++flashes }
+      playTourHatsuSound(source, shown)
+    })
   }
-  function updateWorld(next: TourWorld) {
-    if (laplace.phase === 'vision') {
-      const patch = untrack(() =>
-        laplaceWorldPatch($state.snapshot(world), $state.snapshot(next)),
-      )
-      if (patch) laplace.record(() => { world = applyLaplacePatch(world, patch) })
-    }
-    world = next
-  }
-
+  const worldAccess = { read: () => world, update: (next: TourWorld) => (world = next) }
+  const updateWorld = (next: TourWorld) => updateLaplaceWorld(laplace, worldAccess, next)
   const ticker = new TourWorldTicker({
     read: () => ({ world, ship, position, standingIn: currentSpace?.id ?? null }),
     updateWorld,
@@ -420,72 +408,24 @@
       return [$t.tour.hatsu.vow.ruleA(subjectName), $t.tour.hatsu.vow.ruleB(subjectName)]
     },
   })
-  type AuraPressure = 'none' | 'ren' | 'on'
-
-  function pressureOf(applied: AppliedTourNenTransition): AuraPressure {
-    if (applied.nen.on) return 'on'
-    return applied.nen.mode === 'ren' ? 'ren' : 'none'
+  const simulationAccess = {
+    readSimulation: () => simulation,
+    writeSimulation: (next: TourSimulationV1) => (simulation = next),
   }
-
-  function noteEnContacts(applied: AppliedTourNenTransition): void {
-    if (applied.action.type === 'EN' && applied.action.radius !== null)
-      for (const post of castView.walking) {
-        const distance = Math.hypot(post.at[0] - position[0], post.at[1] - position[1])
-        if (distance <= applied.action.radius)
-          hatsuSession.note({ code: 'EN_CONTACT', name: post.member.name })
-      }
-  }
-
-  function notePressureWitnesses(rising: boolean, pressure: AuraPressure): void {
-    if (!rising) return
-    for (const post of pressureWitnesses(postsHere(), castView.situation))
-      hatsuSession.note({
-        code: 'PRESSURE_WITNESS',
-        name: post.member.name,
-        pressure: pressure === 'on' ? 'on' : 'ren',
-      })
-  }
-
-  function postsHere() {
-    return castView.walking.filter((post) => post.spaceId === currentSpace?.id)
-  }
-
-  function simulationWitnesses() {
-    return systemicNenWitnesses(postsHere(), castView.situation)
-  }
-
-  function projectNen(applied: AppliedTourNenTransition) {
-    const pressure = pressureOf(applied)
-    const rising = previousPressure === 'none' && pressure !== 'none'
-    previousPressure = pressure
-    noteEnContacts(applied)
-    notePressureWitnesses(rising, pressure)
-    if (laplace.phase === 'vision') {
-      laplace.recordNen(applied.action, $state.snapshot(applied.nen))
-      laplace.gesture()
-      laplace.record(() => playNenTechniqueSound(applied.action))
-    }
-    if (!simulation) return
-    const result = useSystemicNen(
-      simulation,
-      { ...applied, pressureRising: rising },
-      { spaceId: currentSpace?.id, witnesses: simulationWitnesses() },
+  const projectNen = (applied: AppliedTourNenTransition) =>
+    projectLaplaceNen(
+      laplace,
+      {
+        ...simulationAccess,
+        cast: castView,
+        position,
+        spaceId: currentSpace?.id ?? null,
+        previousPressure,
+        writePressure: (next) => (previousPressure = next),
+        note: (cause) => hatsuSession.note(cause),
+      },
+      applied,
     )
-    if (laplace.phase === 'vision') {
-      const { player: _beforePlayer, revision: _beforeRevision, ...before } = $state.snapshot(simulation)
-      const { player: _afterPlayer, revision: _afterRevision, ...after } = $state.snapshot(result.state)
-      const patch = laplacePatch(before, after)
-      if (patch) laplace.record(() => {
-        if (simulation) simulation = applyLaplacePatch(simulation, patch)
-      })
-    }
-    simulation = result.state
-    for (const event of result.scheduled)
-      hatsuSession.note({
-        code: event,
-        spaceId: currentSpace?.id ?? simulation.player.spaceId,
-      })
-  }
   const hatsuSession = new TourHatsuSession({
     isVision: () => inVision,
     readActivation: () => ({
@@ -575,27 +515,38 @@
     if (castReport?.kind === 'foreseen') startLaplace()
   }
   const canStartLaplace = () => laplace.ready && laplace.phase === 'idle'
-
   function startLaplace() {
-    beginTourVision(laplace, { hatsu: hatsuSession, body: bodyView, cast: castView }, {
-      read: () => ({
-        world, simulation, previousPressure, concert, note, exhibit, asking, activeMangaView, nextHand,
-      }),
-      restore: (saved) => {
-        world = { ...saved.world, foreseen: null }
-        simulation = saved.simulation
-        previousPressure = saved.previousPressure
-        concert = saved.concert
-        note = saved.note
-        exhibit = saved.exhibit
-        asking = saved.asking
-        activeMangaView = saved.activeMangaView
-        nextHand = saved.nextHand
-        flash = null
-        report = null
+    beginTourVision(
+      laplace,
+      { hatsu: hatsuSession, body: bodyView, cast: castView },
+      {
+        read: () => ({
+          world,
+          simulation,
+          previousPressure,
+          concert,
+          note,
+          exhibit,
+          asking,
+          activeMangaView,
+          nextHand,
+        }),
+        restore: (saved) => {
+          world = { ...saved.world, foreseen: null }
+          simulation = saved.simulation
+          previousPressure = saved.previousPressure
+          concert = saved.concert
+          note = saved.note
+          exhibit = saved.exhibit
+          asking = saved.asking
+          activeMangaView = saved.activeMangaView
+          nextHand = saved.nextHand
+          flash = null
+          report = null
+        },
+        setVision: (active) => (inVision = active),
       },
-      setVision: (active) => (inVision = active),
-    })
+    )
   }
   const turnTheRibbon = casting.turnRibbon
   function arrived(spaceId: string | null) {
@@ -617,17 +568,7 @@
    * anybody falls straight through and does to the ship what it always did —
    * `reach` returns false for exactly that case, and for nobody being there.
    */
-  function reachBody() {
-    const before = inVision ? $state.snapshot(bodyView.bodies) : null
-    const reached = bodyView.reach(Date.now())
-    if (!inVision) trackBodyReach(reached, technique)
-    if (before && reached) {
-      laplace.gesture()
-      const patch = laplacePatch(before, $state.snapshot(bodyView.bodies))
-      if (patch) laplace.record(() => { bodyView.bodies = applyLaplacePatch(bodyView.bodies, patch) })
-    }
-    return reached
-  }
+  const reachBody = () => reachLaplaceBody(laplace, bodyView, technique)
   const castAt = (
     spaceId: string | null,
     solidId: string | null = null,
@@ -900,41 +841,13 @@
       }
     },
   })
-  // The walk's one clock: what hangs on it, and why, is `pageBeat.svelte.ts`.
-  let walkClock = 0
-  let walkEpoch = 0
-  const beat = [
-    () => castView.step(Math.floor((walkEpoch + walkClock * 1000) / 1000), walkClock),
-    () => bodyView.step(Date.now()),
-    ticker.consoleDay,
-    ticker.scarletSecond,
-    ticker.copyHour,
-    () => hatsuSession.breathe(castView.pressureAtVisitor),
-    () => {
-      if (!simulation) return
-      const before = new Set(simulation.incidents)
-      const knowledgeBefore = new Set(simulation.player.knowledge)
-      simulation = advanceDynamicEvents(simulation, 1)
-      simulation.player.aura = hatsuSession.reserve
-      simulation.player.nen = hatsuSession.nen
-      for (const incident of simulation.incidents)
-        if (!before.has(incident) && incident.startsWith('security-sweep:'))
-          hatsuSession.note({ code: 'SECURITY_SWEEP', spaceId: incident.slice(15) })
-      for (const knowledge of simulation.player.knowledge)
-        if (!knowledgeBefore.has(knowledge) && knowledge.startsWith('rumor:'))
-          hatsuSession.note({ code: 'RUMOR_SPREAD', spaceId: knowledge.slice(6) })
-    },
-  ]
-  function stepWalk(clock: number) {
-    walkClock = clock
-    if (!walkEpoch) walkEpoch = Date.now() - clock * 1000
-    for (const step of beat) step()
-  }
-  keepTheBeat([() => stepWalk(laplace.clock(performance.now() / 1000))], () => laplace.phase === 'idle')
-  laplace.onSecond = (clock, elapsed, phase) => {
-    stepWalk(clock)
-    if (phase === 'vision') tourFutureSeconds.set(elapsed)
-  }
+  watchLaplaceBeat(laplace, {
+    ...simulationAccess,
+    cast: castView,
+    body: bodyView,
+    hatsu: hatsuSession,
+    ticker,
+  })
   /**
    * Everybody is let go of when the aura comes down.
    *
@@ -1216,7 +1129,9 @@
       onPick: (id) => {
         castView.speak(id)
         laplace.gesture()
-        laplace.record(() => { if (castView.voiceAt(id)) castView.speak(id) })
+        laplace.record(() => {
+          if (castView.voiceAt(id)) castView.speak(id)
+        })
       },
       hour,
     }}

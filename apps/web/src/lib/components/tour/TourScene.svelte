@@ -38,9 +38,7 @@
     aimedSolid,
     aimedSpace,
     centroid,
-    danceOffset,
     detachedOn,
-    driftOffset,
     doorExit,
     emptiedOn,
     eyeHeightIn,
@@ -56,7 +54,6 @@
     solidWalls,
     walkedPlan,
     walksThroughWalls,
-    wanderOffset,
     type TourWorld,
   } from '$lib/tour/hatsu'
   import {
@@ -121,9 +118,9 @@
   import { RoomConditionCache } from '$lib/tour/roomCondition'
   import { heardNeighbourOf, roomSoundProfileOf } from '$lib/tour/roomSound'
   import { liveShuTraces, shuTraceOf, type ShuTrace } from '$lib/tour/shuTrace'
-  import { disturbDust, driftDust, type DustImpulse } from '$lib/tour/dust'
   import type { LaplacePose, LaplaceTimeline } from '$lib/tour/laplaceTimeline'
-  import { LaplaceRoomReplay } from '$lib/tour/laplaceRoomReplay'
+  import { LaplaceRoomReplay, TourRoomDust } from '$lib/tour/laplaceRoomReplay'
+  import { driftTourSolids } from '$lib/tour/tourSolidDrift'
   import { LaplaceFigures } from '$lib/tour/laplaceFigures'
   import { AMBUSH_ROOM, LaplaceAmbush } from '$lib/tour/laplaceAmbush'
   import { LaplaceApparitions } from '$lib/tour/laplaceApparitions'
@@ -1764,122 +1761,19 @@
         for (const id of Object.keys(solids)) if (!standing[id]) dropSolid(id)
       }
 
-      /**
-       * Where a solid is this instant, as against where its geometry was baked.
-       *
-       * A solid that wanders and one that is being carried both move every
-       * frame, and neither is worth re-extruding for it: the same few dozen
-       * triangles are drawn at an offset instead. `detachedOn` is the one place
-       * that decides where they are, so the picture cannot drift from what the
-       * collision test reads.
-       */
-      /**
-       * Moves the dust of whichever great void is on screen.
-       *
-       * Only the clouds actually being drawn: `syncVisible` has already switched
-       * the rooms the visitor cannot see off, and a cloud nobody is looking at does
-       * not need to have drifted while they were away — dust has no state anyone
-       * can check. At most a few hundred motes in one room, which is a sine and a
-       * cosine each.
-       */
-      /**
-       * Where the visitor was when the motes were last moved, so the wake can be
-       * a speed rather than a position: dust is displaced by something *going
-       * through* it, and a visitor standing still displaces nothing.
-       */
-      const lastWake = new THREE.Vector3()
-      let wakeKnown = false
+      const roomDust = new TourRoomDust()
 
       function driftMotes(delta: number, seconds: number) {
-        if ($reducedMotion) {
-          wakeKnown = false
-          return
-        }
-        // Camera position from the frame just gone: the eye is not placed until
-        // the end of the tick, and one frame of lag in the wake behind someone
-        // walking at 1.4 m/s is two centimetres.
-        const here = camera.position
-        const travelled = wakeKnown ? here.distanceTo(lastWake) : 0
-        lastWake.copy(here)
-        wakeKnown = true
-
-        // Two shoves, and they are two different claims. The body is a thing
-        // moving through air, so its wake is proportional to how fast it is
-        // going and reaches about as far as an arm. The aura is not: it is out
-        // to its own radius whether the visitor moves or not, and *that* is what
-        // makes it worth drawing — the room registering a presence that has not
-        // touched anything. See `refractionAmount` for what "out" means here.
-        const speed = delta > 0 ? travelled / delta : 0
-        const wake = Math.min(0.22, speed * 0.1)
-        const aura = $reducedMotion ? 0 : refractionAmount(shownNen)
-        const at: [number, number, number] = [here.x, here.y, here.z]
-
-        const impulses: DustImpulse[] = []
-        if (wake > 0.002) impulses.push({ at, radius: 1.9, strength: wake })
-        if (aura > 0) impulses.push({ at, radius: 4.5, strength: aura * 0.3 })
-        const recording = Boolean(laplace && laplace.phase !== 'idle')
-        const decksWithDust = recording ? new Set([visible, eyeDeck, ...portalDecks]) : [visible, eyeDeck]
-        let hasDust = false
-        for (const deck of decksWithDust) {
-          if (!deck) continue
-          for (const room of deck.rooms) {
-            if (!room.dust || !room.motes || (!recording && !room.motes.visible)) continue
-            hasDust = true
-            if (recording && laplaceRooms?.stepDust(room, { delta, clock: seconds, impulses })) continue
-            driftDust(room.dust, delta, seconds)
-            for (const impulse of impulses) disturbDust(room.dust, impulse)
-            room.motes.geometry.attributes.position.needsUpdate = true
-          }
-        }
-        if (!hasDust) wakeKnown = false
-      }
-
-      function driftSolids(seconds: number) {
-        const moving = world.body.passengers.length
-          ? new Map(
-              detachedOn(ship, world, { tierId: currentTierId, seconds, carrier: pointer }).map(
-                (held) => [held.structure.id, held.structure.at],
-              ),
-            )
-          : null
-
-        for (const [id, held] of Object.entries(solids)) {
-          if (!held) continue
-          const carried = moving?.get(id)
-          const drift = carried
-            ? ([carried[0] - held.at[0], carried[1] - held.at[1]] as Vec2)
-            : world.solids[id]?.alive
-              ? wanderOffset(id, seconds)
-              : null
-          // And the lively air on top of whatever else it is doing: a thing
-          // Biohazard woke and Enchanting Music got hold of wanders the room
-          // and hops as it goes. The hop is the only vertical offset any solid
-          // in the walk has, which is what makes it read as dancing.
-          const hop = world.solids[id]?.dancing ? danceOffset(id, seconds) : null
-          // And Camilla's beast on top of everything else: a thing it has hold
-          // of has left its floor, so it climbs, wanders and turns over.
-          //
-          // The turn is the awkward part. These meshes are baked at the
-          // coordinates the room drew them at rather than about their own
-          // centre, so spinning the object would swing it round the ship's
-          // origin — the correction is to put the group where the centre ends
-          // up after the rotation, which is `c - R·c`, and let the geometry
-          // follow. The rotation is about Y only, so the height needs none of it.
-          const adrift = world.solids[id]?.adrift ? driftOffset(id, seconds) : null
-          const spin = adrift ? adrift[3] : 0
-          const sin = Math.sin(spin)
-          const cos = Math.cos(spin)
-          const pivotX = adrift ? held.at[0] - (cos * held.at[0] + sin * held.at[1]) : 0
-          const pivotZ = adrift ? held.at[1] - (-sin * held.at[0] + cos * held.at[1]) : 0
-          held.mesh.rotation.y = spin
-          held.mesh.position.set(
-            (drift ? drift[0] : 0) + (hop ? hop[0] : 0) + (adrift ? adrift[0] : 0) + pivotX,
-            (hop ? hop[1] : 0) + (adrift ? adrift[1] : 0),
-            (drift ? drift[1] : 0) + (hop ? hop[2] : 0) + (adrift ? adrift[2] : 0) + pivotZ,
-          )
-          held.edges.position.copy(held.mesh.position)
-          held.edges.rotation.y = spin
-        }
+        if ($reducedMotion) return roomDust.reset()
+        const recording = laplace && laplace.phase !== 'idle'
+        roomDust.update({
+          cameraAt: camera.position,
+          delta,
+          seconds,
+          aura: refractionAmount(shownNen),
+          decks: recording ? new Set([visible, eyeDeck, ...portalDecks]) : [visible, eyeDeck],
+          replay: recording ? laplaceRooms : null,
+        })
       }
 
       // ── What Nen leaves standing ─────────────────
@@ -1971,7 +1865,12 @@
       const laplaceFigures = laplace ? new LaplaceFigures({ THREE, scene, ship, glow }) : null
       const ambushRoom = laplaceAmbush ? ship.spaces.get(AMBUSH_ROOM) : undefined
       const ambush = ambushRoom
-        ? new LaplaceAmbush({ THREE, scene, glow, floor: floorOf(ambushRoom, ship.plans.get(ambushRoom.tierId)!.tier) })
+        ? new LaplaceAmbush({
+            THREE,
+            scene,
+            glow,
+            floor: floorOf(ambushRoom, ship.plans.get(ambushRoom.tierId)!.tier),
+          })
         : undefined
 
       /**
@@ -2226,9 +2125,10 @@
           }),
           ...extras,
           ...liveShuTraces(shuTraces).map((trace) => trace.apparition),
-        ].filter((seen) =>
-          (!seen.hidden || effectiveNen.gyo) &&
-          !(laplace?.phase === 'replay' && seen.kind === 'tserriednich-second'),
+        ].filter(
+          (seen) =>
+            (!seen.hidden || effectiveNen.gyo) &&
+            !(laplace?.phase === 'replay' && seen.kind === 'tserriednich-second'),
         )
         apparitionView.sync(wanted, {
           idOf: (seen) => seen.id,
@@ -3299,18 +3199,28 @@
           const distance = Math.max(0.001, Math.hypot(dx, dz))
           const force = touchDisplacement(kind, effectiveNen, effectiveNen.shu.includes(target.id))
           const held = world.solids[target.id] ?? {}
-          applyTourSolidChange(() => world.solids, {
-            id: target.id,
-            next: {
-              ...held,
-              at: [target.at[0] + (dx / distance) * force, target.at[1] + (dz / distance) * force],
-              rotation: target.rotation + touchTurn(kind),
+          applyTourSolidChange(
+            () => world.solids,
+            {
+              id: target.id,
+              next: {
+                ...held,
+                at: [
+                  target.at[0] + (dx / distance) * force,
+                  target.at[1] + (dz / distance) * force,
+                ],
+                rotation: target.rotation + touchTurn(kind),
+              },
             },
-          }, laplace)
+            laplace,
+          )
         }
         const contact = {
-          id: target.id, at: target.at, y: ground + target.base,
-          size: target.size, height: target.height,
+          id: target.id,
+          at: target.at,
+          y: ground + target.base,
+          size: target.size,
+          height: target.height,
         }
         const showContact = () => {
           playNenObjectSound(kind)
@@ -4165,8 +4075,15 @@
       const temporal = new WalkTemporalState()
 
       const laplacePose = (eye: number): LaplacePose => ({
-        tierId: currentTierId, position: pointer, yaw, pitch, ground, eye,
-        stride: travelledOnFoot, moving: Math.hypot(...velocity) > 0.08, seated: Boolean(seated),
+        tierId: currentTierId,
+        position: pointer,
+        yaw,
+        pitch,
+        ground,
+        eye,
+        stride: travelledOnFoot,
+        moving: Math.hypot(...velocity) > 0.08,
+        seated: Boolean(seated),
       })
 
       function restoreLaplacePose(origin: LaplacePose) {
@@ -4185,7 +4102,7 @@
         travelledOnFoot = origin.stride
         lastPace = stepsIn(travelledOnFoot)
         velocity = [0, 0]
-        wakeKnown = false
+        roomDust.reset()
         jumpTo = null
         jumpAt = null
         arrivedFrom = null
@@ -4281,7 +4198,13 @@
         syncApparitions(clock)
         syncFlash()
         sweepStale()
-        driftSolids(visualClock)
+        driftTourSolids(solids, {
+          ship,
+          world,
+          tierId: currentTierId,
+          seconds: visualClock,
+          carrier: pointer,
+        })
         driftMotes(delta, visualClock)
         driftApparitions(visualClock, delta)
         laplaceApparitions?.sync(apparitions)
@@ -4299,9 +4222,15 @@
         })
         runLash(delta)
         syncGum(visualClock)
-        if (!laplace) hatsuEffects.updateRewind({
-          clock, position: pointer, yaw, ground, delta, reducedMotion: $reducedMotion,
-        })
+        if (!laplace)
+          hatsuEffects.updateRewind({
+            clock,
+            position: pointer,
+            yaw,
+            ground,
+            delta,
+            reducedMotion: $reducedMotion,
+          })
         // The fish feed on the clock rather than on a threshold: they are drawn
         // now, and a fish that swims through a coffin and leaves it standing is
         // not eating. What they take is still the pure layer's to decide.
@@ -4579,9 +4508,14 @@
         }
 
         if (world.puppet === puppetId && world.puppet && walking) {
-          applyTourSolidChange(() => world.solids, {
-            id: world.puppet, next: { ...world.solids[world.puppet], at: pointer },
-          }, laplace)
+          applyTourSolidChange(
+            () => world.solids,
+            {
+              id: world.puppet,
+              next: { ...world.solids[world.puppet], at: pointer },
+            },
+            laplace,
+          )
         }
 
         const standing = casinoSpiral.origin
@@ -4629,20 +4563,27 @@
           pullback: cameraPullback,
           impulse: ($reducedMotion ? [0, 0] : cameraImpulse) as Vec2,
           roll:
-            bob.roll + attackRoll +
+            bob.roll +
+            attackRoll +
             (staggered && !$reducedMotion ? Math.sin((now / 1_000) * Math.PI * 5) * 0.025 : 0),
         }
         if (thirdPerson) placeThirdPersonCamera({ ...frame, thirdPerson, ground })
         else placeTourCamera(frame)
         if (laplace?.phase === 'vision' && laplace.elapsed > 0) laplace.recordPose(laplacePose(eye))
         if (laplace && laplace.phase !== 'idle') {
-          const decks = new Set([visible, eyeDeck, ...portalDecks].filter((deck): deck is Built => Boolean(deck)))
+          const decks = new Set(
+            [visible, eyeDeck, ...portalDecks].filter((deck): deck is Built => Boolean(deck)),
+          )
           laplaceRooms?.stepDoors(decks, { delta, eye: camera.position })
         }
-        if (laplace) laplaceFigures?.update({
-          tierId: currentTierId, camera, reducedMotion: $reducedMotion, timeline: laplace,
-          recoil: $reducedMotion ? 0 : ambush?.doubleRecoil(laplace),
-        })
+        if (laplace)
+          laplaceFigures?.update({
+            tierId: currentTierId,
+            camera,
+            reducedMotion: $reducedMotion,
+            timeline: laplace,
+            recoil: $reducedMotion ? 0 : ambush?.doubleRecoil(laplace),
+          })
         {
           nenAura.update(effectiveNen, camera, {
             ground,
@@ -4651,19 +4592,21 @@
             hideResting: !$comfort.restingAura,
           })
           nenAura.syncShu(
-            [...new Set([...effectiveNen.shu, ...(laplace?.replayNen?.shu ?? [])])].flatMap((id) => {
-              const solid = solidById(ship, world, id)
-              if (!solid) return []
-              return [
-                {
-                  id,
-                  at: solid.at,
-                  y: ground + solid.base,
-                  size: solid.size,
-                  height: solid.height,
-                },
-              ]
-            }),
+            [...new Set([...effectiveNen.shu, ...(laplace?.replayNen?.shu ?? [])])].flatMap(
+              (id) => {
+                const solid = solidById(ship, world, id)
+                if (!solid) return []
+                return [
+                  {
+                    id,
+                    at: solid.at,
+                    y: ground + solid.base,
+                    size: solid.size,
+                    height: solid.height,
+                  },
+                ]
+              },
+            ),
           )
         }
         // Kurton is worn rather than stood in: the chassis goes where the
@@ -4716,7 +4659,10 @@
             const stepAt = pointer
             const stepTier = currentTierId
             laplace.record(() => {
-              if (stepTier === currentTierId && Math.hypot(stepAt[0] - pointer[0], stepAt[1] - pointer[1]) < 7)
+              if (
+                stepTier === currentTierId &&
+                Math.hypot(stepAt[0] - pointer[0], stepAt[1] - pointer[1]) < 7
+              )
                 footstep(paces, footfall)
             })
           }

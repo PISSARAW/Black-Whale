@@ -169,3 +169,53 @@ export class LaplaceRoomReplay {
     return this.divergedDoors.has(id)
   }
 }
+
+interface RoomDustFrame {
+  cameraAt: Vector3
+  delta: number
+  seconds: number
+  aura: number
+  decks: Iterable<BuiltTierView | null>
+  replay: LaplaceRoomReplay | null
+}
+
+export class TourRoomDust {
+  private last: readonly [number, number, number] | null = null
+
+  reset(): void {
+    this.last = null
+  }
+
+  update({ cameraAt, delta, seconds, aura, decks, replay }: RoomDustFrame): void {
+    const { x, y, z } = cameraAt
+    const at = [x, y, z] as const
+    const travelled = this.last
+      ? Math.hypot(x - this.last[0], y - this.last[1], z - this.last[2])
+      : 0
+    this.last = at
+    const wake = Math.min(0.22, delta > 0 ? (travelled / delta) * 0.1 : 0)
+    const impulses: DustImpulse[] = []
+    if (wake > 0.002) impulses.push({ at, radius: 1.9, strength: wake })
+    if (aura > 0) impulses.push({ at, radius: 4.5, strength: aura * 0.3 })
+    if (!stepDustClouds(decks, { delta, clock: seconds, impulses }, replay)) this.reset()
+  }
+}
+
+function stepDustClouds(
+  decks: Iterable<BuiltTierView | null>,
+  frame: DustFrame,
+  replay: LaplaceRoomReplay | null,
+): boolean {
+  let hasDust = false
+  for (const deck of decks) {
+    for (const room of deck?.rooms ?? []) {
+      if (!room.dust || !room.motes || (!replay && !room.motes.visible)) continue
+      hasDust = true
+      if (replay?.stepDust(room, frame)) continue
+      driftDust(room.dust, frame.delta, frame.clock)
+      for (const impulse of frame.impulses) disturbDust(room.dust, impulse)
+      room.motes.geometry.attributes.position.needsUpdate = true
+    }
+  }
+  return hasDust
+}

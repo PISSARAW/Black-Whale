@@ -1,5 +1,7 @@
 import type { Camera } from 'three'
 import type { Vec2 } from '$lib/tour/types'
+import type { LaplaceTrace } from '$lib/tour/laplaceFigures'
+import type { AmbushTrace } from '$lib/tour/laplaceAmbush'
 
 export const TOUR_CAMERA_TRACE_ATTRIBUTE = 'data-observe-tour-camera'
 export const TOUR_CAMERA_FRAME_EVENT = 'tour-camera-frame'
@@ -9,6 +11,8 @@ interface TourFrameContext {
   spaceId: string | null
   ground: number
   onSpiral: boolean
+  laplace?: LaplaceTrace
+  ambush?: AmbushTrace[]
 }
 
 export interface TourCameraSample extends TourFrameContext {

@@ -3,16 +3,105 @@ import { clashBearer, clashBody, createClashLobby, updateClashLobby } from './cl
 import { clashPvpRegistry } from './clashPvp'
 import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
 import { PVP_RULESET } from '$lib/fighting/pvp/types'
+import { decodePvpView } from '$lib/fighting/pvp/clientView'
+import { GET as readClashLobby } from '../../routes/fighting/pvp/api/matches/[matchId]/+server'
 
 const setup = {
   player: 'hisoka',
   opponent: 'kurapika',
   formatId: 'knockout',
   environment: createFightEnvironment(),
-}
+} as const
 const request = (token = '') =>
   new Request('http://localhost/test', { headers: { authorization: `Bearer ${token}` } })
+function readLobby(matchId: string, token: string, query = '') {
+  const url = new URL(`http://localhost/fighting/pvp/api/matches/${matchId}${query}`)
+  return readClashLobby({
+    params: { matchId },
+    request: new Request(url, { headers: { authorization: `Bearer ${token}` } }),
+    getClientAddress: () => 'localhost',
+    cookies: { get: () => undefined },
+    url,
+  } as unknown as Parameters<typeof readClashLobby>[0])
+}
+
 describe('Clash PvP HTTP boundary', () => {
+  it('keeps rollback offline while serving standard participants and spectators', async () => {
+    const experimental = createClashLobby({ setup, ruleset: PVP_RULESET, rollback: true })
+    expect(experimental.status).toBe(410)
+    expect(experimental.headers.get('cache-control')).toBe('no-store')
+    expect(await experimental.json()).toEqual({ error: 'ROLLBACK_UNAVAILABLE' })
+
+    const created = createClashLobby({ setup, ruleset: PVP_RULESET, rollback: false })
+    expect(created.status).toBe(201)
+    const host = await created.json()
+    const guest = await updateClashLobby(host.matchId, request(), {
+      kind: 'join',
+      ruleset: PVP_RULESET,
+      invitation: host.inviteHref.split('#')[1],
+    }).json()
+
+    const configHash = clashPvpRegistry.view(host.matchId, host.token).configHash
+    for (const token of [host.token, guest.token]) {
+      const confirmed = updateClashLobby(host.matchId, request(token), {
+        kind: 'ready',
+        ruleset: PVP_RULESET,
+        configHash,
+      })
+      expect(confirmed.status).toBe(200)
+    }
+
+    for (const [seat, fighter] of [
+      [host, 'hisoka'],
+      [guest, 'kurapika'],
+    ] as const) {
+      const response = await readLobby(host.matchId, seat.token)
+      expect(response.status).toBe(200)
+      expect(response.headers.get('cache-control')).toBe('no-store')
+      const view = await response.json()
+      expect(view).toMatchObject({ side: seat.side, status: 'playing' })
+      expect(view.rollback).toBeUndefined()
+      expect(decodePvpView(view).player.id).toBe(fighter)
+
+      const oldResume = await readLobby(host.matchId, seat.token, '?rollback=1')
+      expect(oldResume.status).toBe(410)
+      expect(oldResume.headers.get('cache-control')).toBe('no-store')
+      expect(await oldResume.json()).toEqual({ error: 'ROLLBACK_UNAVAILABLE' })
+    }
+    const spectator = await readLobby(host.matchId, host.watchHref.split('#')[1], '?watch')
+    expect(spectator.status).toBe(200)
+    expect(spectator.headers.get('cache-control')).toBe('no-store')
+    expect(await spectator.json()).toMatchObject({
+      status: 'playing',
+      snapshot: expect.any(String),
+    })
+  })
+
+  it('does not convert an existing experimental round to the standard transport', async () => {
+    const host = clashPvpRegistry.create(setup, undefined, true)
+    const guest = clashPvpRegistry.join(host.matchId, PVP_RULESET, {
+      invitation: host.inviteHref.split('#')[1],
+    })
+    const configHash = clashPvpRegistry.view(host.matchId, host.token).configHash
+    for (const token of [host.token, guest.token]) {
+      clashPvpRegistry.ready(host.matchId, { token, ruleset: PVP_RULESET, configHash })
+    }
+    const original = clashPvpRegistry.view(host.matchId, host.token)
+    expect(original.status).toBe('playing')
+    expect(original.rollback?.epoch).toBeGreaterThan(0)
+    for (const token of [host.token, guest.token]) {
+      for (const query of ['', '?stream', `?rollback=${original.rollback!.epoch}`]) {
+        const response = await readLobby(host.matchId, token, query)
+        expect(response.status).toBe(410)
+        expect(response.headers.get('cache-control')).toBe('no-store')
+        expect(await response.json()).toEqual({ error: 'ROLLBACK_UNAVAILABLE' })
+      }
+    }
+    expect(clashPvpRegistry.view(host.matchId, host.token).rollback?.epoch).toBe(
+      original.rollback!.epoch,
+    )
+  })
+
   it('bounds streamed JSON and handles malformed requests', async () => {
     expect(
       await clashBody(new Request('http://localhost', { method: 'POST', body: 'x'.repeat(8193) })),

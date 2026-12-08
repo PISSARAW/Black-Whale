@@ -1,3 +1,8 @@
+import {
+  admitsFightSetup,
+  fullFightReading,
+  type FightReadingLimit,
+} from '$lib/fighting/readingLimit'
 import { beginFight, createFight, nextRound } from '$lib/fighting/engine'
 import { withKameos } from '$lib/fighting/kameos/state'
 import { pvpConfigHash } from '$lib/fighting/pvp/config'
@@ -97,13 +102,14 @@ export class ClashPvpRegistry {
   join(
     id: string,
     ruleset: string,
-    options: { invitation: string; profile?: RankedProfile },
+    options: { invitation: string; profile?: RankedProfile; reading?: FightReadingLimit },
   ): PvpSession {
     if (ruleset !== PVP_RULESET) throw new ClashPvpError('VERSION')
     const lobby = this.lobby(id)
     if (lobby.seats.opponent) throw new ClashPvpError('FULL')
     if (lobby.status !== 'waiting') throw new ClashPvpError('NOT_READY')
     if (options.invitation !== lobby.joinToken) throw new ClashPvpError('INVITATION')
+    this.requireReadable(lobby, options.reading)
     const token = this.randomId()
     lobby.seats.opponent = { token, seenAt: this.now() }
     if (!lobby.experimental) lobby.profiles.opponent = options.profile
@@ -119,10 +125,6 @@ export class ClashPvpRegistry {
     if (!lobby.experimental && epoch === null) return side
     if (lobby.status === 'playing' && lobby.rollback?.epoch === epoch) return side
     throw new ClashPvpError('NOT_PLAYING')
-  }
-  rollbackStart(id: string, token: string, epoch: number) {
-    this.rollbackSeat(id, token, epoch)
-    return { epoch, snapshot: this.lobby(id).rollback!.initial }
   }
   receiveRollback(id: string, epoch: number, input: { side: FightSide; frames: FrameMessage[] }) {
     const lobby = this.lobby(id)
@@ -151,18 +153,26 @@ export class ClashPvpRegistry {
     lobby.seats[side]!.seenAt = this.now()
     lobby.touchedAt = this.now()
   }
-  view(id: string, token: string): PvpView {
+  view(id: string, token: string, reading?: FightReadingLimit): PvpView {
     const { lobby, side } = this.access(id, token)
+    this.requireReadable(lobby, reading)
     this.advance(lobby)
     this.touch(lobby, side)
     this.resume(lobby)
     return this.snapshotView(lobby, side)
   }
   /** Server push never refreshes a player's presence: only incoming requests do. */
-  peek(id: string, token: string): PvpView {
+  peek(id: string, token: string, reading?: FightReadingLimit): PvpView {
     const { lobby, side } = this.access(id, token)
+    this.requireReadable(lobby, reading)
     this.advance(lobby)
     return this.snapshotView(lobby, side)
+  }
+  requireReadableSeat(id: string, token: string, reading: FightReadingLimit) {
+    this.requireReadable(this.access(id, token).lobby, reading)
+  }
+  private requireReadable(lobby: Lobby, reading = fullFightReading) {
+    if (!admitsFightSetup(reading, lobby.setup)) throw new ClashPvpError('READING_LIMIT')
   }
   private snapshotView(lobby: Lobby, side: FightSide): PvpView {
     const state = lobby.match.readState()
@@ -193,9 +203,10 @@ export class ClashPvpRegistry {
       names: { player: lobby.profiles.player?.name, opponent: lobby.profiles.opponent?.name },
     }
   }
-  watch(id: string, token: string) {
+  watch(id: string, token: string, reading?: FightReadingLimit) {
     const lobby = this.lobby(id)
     if (token !== lobby.watchToken) throw new ClashPvpError('UNAUTHORIZED')
+    this.requireReadable(lobby, reading)
     this.advance(lobby)
     return {
       status: lobby.status,

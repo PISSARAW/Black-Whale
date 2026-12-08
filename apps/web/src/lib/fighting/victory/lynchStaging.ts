@@ -1,34 +1,77 @@
 import { Box3, Vector3 } from 'three'
-import type { VictoryContext } from './types'
-import { ease } from './resources'
+import { levelFightFoot } from '../fightFootContact'
+import { reachFightFoot } from '../fightFootReach'
 import { groundVictoryActor } from './actors'
-import { lowerGuardForProp } from './personalGuardStaging'
-import { lynchUpperBodies } from './lynchBody'
+import { ease } from './resources'
+import type { VictoryActor, VictoryContext } from './types'
 
-export function stageLynch(context: VictoryContext) {
-  const { hero, victim, age, centre } = context
-  const approach = ease((age - 48) / 60)
-  const gap = 0.55 + victim.width * 0.18
-  const destination = centre + context.gap / 2 - gap
-  hero.root.position.x += (destination - hero.root.position.x) * approach
-  hero.root.rotation.y = (Math.PI / 2) * (1 - ease((age - 450) / 30))
-  victim.root.rotation.y = -Math.PI / 2
-  hero.root.position.z = 0.05 * Math.sin(Math.PI * approach)
-  const walk = Math.sin((age - 48) * 0.2) * Math.sin(Math.PI * approach) * 0.24
-  for (const side of ['left', 'right']) {
-    hero.root.getObjectByName(`hip-${side}`)!.rotation.x = walk * (side === 'left' ? 1 : -1)
-  }
-  groundVictoryActor(hero)
-  groundVictoryActor(victim)
-  if (victim.height > hero.height * 1.3) lowerGuardForProp(victim, hero.height * 0.74)
-  lynchUpperBodies(context)
-  const torso = victim.root.getObjectByName('torso')!
-  const bounds = new Box3().setFromObject(torso)
+const UP = new Vector3(0, 1, 0)
+const FEET = ['left', 'right'] as const
+const SIDES = [-1, 1] as const
+
+export interface LynchBlocking {
+  x: number
+  z: number
+  yaw: number
+  dip: number
+  motion?: { x: number; z: number; phase: number; lead: number }
+}
+
+export function placeLynchActor(actor: VictoryActor, mark: LynchBlocking) {
+  groundVictoryActor(actor)
+  const anchors = FEET.map((side) => {
+    const root = actor.root.getObjectByName(`hip-${side}`)!
+    const hinge = actor.root.getObjectByName(`knee-${side}`)!
+    const end = hinge.children[1]
+    const ankle = actor.root.worldToLocal(end.getWorldPosition(new Vector3()))
+    // Heel and toe stay on a shared stance line until that foot takes a step.
+    return { root, hinge, end, ankle }
+  })
+  const { motion } = mark
+  const travel = ease(motion?.phase ?? 0)
+  actor.root.rotation.y = mark.yaw
+  actor.root.position.x = mark.x + (motion?.x ?? 0) * travel
+  actor.root.position.z = mark.z + (motion?.z ?? 0) * travel
+  actor.root.position.y -= mark.dip
+  actor.root.updateWorldMatrix(true, true)
+  anchors.forEach(({ root, hinge, end, ankle }, index) => {
+    const phase = Math.max(
+      0,
+      Math.min(1, (motion?.phase ?? 0) * 2 - Number(index !== motion?.lead)),
+    )
+    const stride = ease(phase)
+    ankle.z += SIDES[index] * 0.09
+    ankle
+      .applyAxisAngle(UP, mark.yaw)
+      .add(
+        new Vector3(
+          mark.x + (motion?.x ?? 0) * stride,
+          0.055 * Math.sin(Math.PI * phase),
+          mark.z + (motion?.z ?? 0) * stride,
+        ),
+      )
+    reachFightFoot({ root, hinge, end }, ankle)
+    levelFightFoot(end)
+  })
+}
+
+export function lynchTorsoContact(actor: VictoryActor, direction: number, height?: number) {
+  const bounds = new Box3().setFromObject(actor.root.getObjectByName('torso')!)
   const contact = bounds.getCenter(new Vector3())
-  contact.x = bounds.min.x - 0.018
-  contact.z += 0.055
-  if (hero.height > victim.height * 1.15) lowerGuardForProp(hero, contact.y + 0.04)
-  hero.root.updateWorldMatrix(true, true)
-  victim.root.updateWorldMatrix(true, true)
+  contact.x = direction > 0 ? bounds.min.x - 0.017 : bounds.max.x + 0.017
+  contact.y =
+    height === undefined
+      ? contact.y
+      : Math.max(bounds.min.y + 0.04, Math.min(bounds.max.y - 0.027, height))
+  contact.z += direction * 0.035
   return contact
+}
+
+export function lynchHome(context: VictoryContext) {
+  const { centre, hero, victim } = context
+  const gap =
+    0.41 +
+    victim.width * 0.08 -
+    Math.min(0.14, Math.max(0, hero.height - victim.height - 0.2) * 0.25)
+  return { x: centre + 0.3 - gap, rivalX: centre + 0.3 }
 }

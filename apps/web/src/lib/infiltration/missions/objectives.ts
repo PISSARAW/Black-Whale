@@ -1,11 +1,12 @@
 import type { MissionObjective, ObjectiveState } from './types'
 
 export type MissionObjectiveAction =
-  'COPY' | 'VERIFY' | 'FOLLOW' | 'PLANT' | 'ESCORT' | 'PERFORM_DUTY'
+  'COPY' | 'VERIFY' | 'GAIN_TRUST' | 'FOLLOW' | 'PLANT' | 'ESCORT' | 'PERFORM_DUTY'
 
-const ACTION_BY_KIND: Partial<Record<MissionObjective['kind'], MissionObjectiveAction>> = {
+export const ACTION_BY_KIND: Partial<Record<MissionObjective['kind'], MissionObjectiveAction>> = {
   copy: 'COPY',
   identify: 'VERIFY',
+  trust: 'GAIN_TRUST',
   follow: 'FOLLOW',
   plant: 'PLANT',
   escort: 'ESCORT',
@@ -38,10 +39,18 @@ export function setObjective(
   return objectives.map((objective) => (objective.id === id ? { ...objective, state } : objective))
 }
 
+export function objectiveResolved(objective: MissionObjective): boolean {
+  return (
+    objective.state === 'confirmed' ||
+    objective.state === 'believed' ||
+    (objective.id === 'assess-intelligence' && objective.state === 'invalidated')
+  )
+}
+
 export function objectivesPermitExtraction(objectives: MissionObjective[]): boolean {
   return objectives
     .filter((objective) => objective.required && objective.kind !== 'extract')
-    .every((objective) => objective.state === 'confirmed' || objective.state === 'believed')
+    .every(objectiveResolved)
 }
 
 export function objectiveTruth(objectives: MissionObjective[]) {

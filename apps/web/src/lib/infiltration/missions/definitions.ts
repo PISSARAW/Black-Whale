@@ -1,4 +1,4 @@
-import type { MissionDefinition, MissionId, MissionSelection } from './types'
+import type { MissionDefinition, MissionId, MissionSelection, MissionVariant } from './types'
 import { seededRandom } from './random'
 
 const commonWitnesses: MissionDefinition['witnesses'] = [
@@ -14,11 +14,24 @@ const commonWitnesses: MissionDefinition['witnesses'] = [
   },
 ]
 
-const variants = (prefix: string): MissionDefinition['variants'] => [
-  { id: `${prefix}-a`, routeOffset: 0, objectiveIndex: 7, decoyIndex: 5, authority: 'maintenance' },
-  { id: `${prefix}-b`, routeOffset: 2, objectiveIndex: 6, decoyIndex: 7, authority: 'security' },
-  { id: `${prefix}-c`, routeOffset: 4, objectiveIndex: 5, authority: 'service' },
+type VariantLayout = readonly [
+  objective: number,
+  decoy: number,
+  witnessStarts: NonNullable<MissionVariant['witnessStarts']>,
 ]
+
+function variants(prefix: string, layouts: readonly VariantLayout[]): MissionVariant[] {
+  const letters = ['a', 'b', 'c'] as const
+  const authorities = ['maintenance', 'security', 'service'] as const
+  return layouts.map(([objectiveIndex, decoyIndex, witnessStarts], index) => ({
+    id: prefix + '-' + letters[index],
+    routeOffset: index,
+    objectiveIndex,
+    decoyIndex,
+    authority: authorities[index],
+    witnessStarts,
+  }))
+}
 
 export const MISSIONS: Record<MissionId, MissionDefinition> = {
   'missing-report': {
@@ -32,7 +45,11 @@ export const MISSIONS: Record<MissionId, MissionDefinition> = {
       { id: 'confirm-author', kind: 'identify', required: false },
       { id: 'extract', kind: 'extract', required: true },
     ],
-    variants: variants('report'),
+    variants: variants('report', [
+      [7, 5, [2, 4, 7]],
+      [6, 7, [3, 5, 6]],
+      [5, 6, [4, 7, 3]],
+    ]),
   },
   courier: {
     id: 'courier',
@@ -45,7 +62,11 @@ export const MISSIONS: Record<MissionId, MissionDefinition> = {
       { id: 'identify-recipient', kind: 'identify', required: true },
       { id: 'extract', kind: 'extract', required: true },
     ],
-    variants: variants('courier'),
+    variants: variants('courier', [
+      [4, 2, [2, 5, 6]],
+      [6, 2, [2, 7, 4]],
+      [2, 3, [3, 4, 7]],
+    ]),
   },
   'listening-device': {
     id: 'listening-device',
@@ -58,7 +79,11 @@ export const MISSIONS: Record<MissionId, MissionDefinition> = {
       { id: 'rich-placement', kind: 'identify', required: false, secret: true },
       { id: 'extract', kind: 'extract', required: true },
     ],
-    variants: variants('listening'),
+    variants: variants('listening', [
+      [5, 4, [2, 6, 7]],
+      [4, 3, [5, 2, 7]],
+      [6, 5, [4, 3, 2]],
+    ]),
   },
   'compromised-shift': {
     id: 'compromised-shift',
@@ -71,7 +96,11 @@ export const MISSIONS: Record<MissionId, MissionDefinition> = {
       { id: 'replace-register', kind: 'copy', required: true },
       { id: 'extract', kind: 'extract', required: true },
     ],
-    variants: variants('shift'),
+    variants: variants('shift', [
+      [3, 2, [4, 6, 7]],
+      [2, 1, [5, 3, 4]],
+      [4, 5, [6, 2, 3]],
+    ]),
   },
   'impossible-witness': {
     id: 'impossible-witness',
@@ -80,12 +109,16 @@ export const MISSIONS: Record<MissionId, MissionDefinition> = {
     witnesses: commonWitnesses,
     teaching: ['social', 'vision', 'sound', 'traces'],
     objectives: [
-      { id: 'gain-trust', kind: 'identify', required: true },
+      { id: 'gain-trust', kind: 'trust', required: true },
       { id: 'escort-witness', kind: 'escort', required: true },
       { id: 'false-narrative', kind: 'plant', required: false, secret: true },
       { id: 'extract', kind: 'extract', required: true },
     ],
-    variants: variants('witness'),
+    variants: variants('witness', [
+      [6, 4, [6, 3, 7]],
+      [5, 7, [5, 3, 4]],
+      [7, 2, [7, 4, 6]],
+    ]),
   },
   'three-princes': {
     id: 'three-princes',
@@ -98,16 +131,20 @@ export const MISSIONS: Record<MissionId, MissionDefinition> = {
       { id: 'assess-intelligence', kind: 'identify', required: true },
       { id: 'extract', kind: 'extract', required: true },
     ],
-    variants: variants('princes'),
+    variants: variants('princes', [
+      [6, 3, [2, 4, 7]],
+      [5, 7, [3, 4, 6]],
+      [4, 2, [6, 3, 7]],
+    ]),
   },
 }
 
-export function selectMission(id: MissionId, seed: number): MissionSelection {
+export function selectMission(id: MissionId, seed: number, variantId?: string): MissionSelection {
   const definition = MISSIONS[id]
-  const random = seededRandom(seed)
-  return {
-    definition,
-    variant: definition.variants[random.integer(definition.variants.length)],
-    seed,
-  }
+  const variant =
+    variantId === undefined
+      ? definition.variants[seededRandom(seed).integer(definition.variants.length)]
+      : definition.variants.find((entry) => entry.id === variantId)
+  if (!variant) throw new RangeError(`Unknown infiltration variant ${variantId} for ${id}`)
+  return { definition, variant, seed }
 }

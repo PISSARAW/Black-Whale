@@ -7,6 +7,7 @@ import { deactivateHatsu } from './hatsuState.js'
 import { loadProphecySheets, prophecySheetsReady, prophecySubjectFor } from './prophecySheets.js'
 import type { HatsuInteractionKind, HatsuProfile } from './hatsuRegistry.js'
 import type { HatsuStatusMessages } from '$lib/i18n/hatsuStatus'
+import { risingSunTargets } from './siteRisingSun'
 
 /** Where on the screen a readout is pinned, in client coordinates. */
 export type ScreenPoint = {
@@ -18,6 +19,7 @@ export type ScreenPoint = {
 export type PointDetail = {
   alert?: boolean
   details?: string[]
+  flareRadius?: number
 }
 
 export type Point = ScreenPoint &
@@ -91,6 +93,7 @@ export interface HatsuInteractionContext {
   readonly tribunalCards: string[]
 
   remember: (element: HTMLElement) => HTMLElement
+  restoreElement: (element: HTMLElement) => void
   addPoint: (at: ScreenPoint, label: string, extra?: PointDetail) => void
   targetLabel: (target: HTMLElement) => string
   applyTransform: (element: HTMLElement, transform: string) => void
@@ -2635,40 +2638,23 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
     ctx.addPoint({ x, y }, ctx.m.tokens.packedHits(packed))
     return true
   },
-  'sun-flare': (ctx, { x, y, label }) => {
-    // The sphere rises on damage already taken, so with nothing packed there is
-    // nothing to spend. What it does spend, it spends at once.
+  'sun-flare': (ctx, { target, x, y, label }) => {
     const packed = packedHits()
-    if (packed.length === 0) {
+    if (!packed.length) {
       ctx.status = ctx.m['sun-flare'].nothingPacked(label)
       ctx.addPoint({ x, y }, ctx.m.tokens.nothingPacked, { alert: true })
       return true
     }
     const radius = SUN_FLARE_BASE_RADIUS + packed.length * SUN_FLARE_RADIUS_PER_HIT
-    const caught = Array.from(
-      document.querySelectorAll<HTMLElement>('main p, main li, main a, main h2, main h3, main img'),
-    ).filter((candidate) => {
-      const rect = candidate.getBoundingClientRect()
-      if (!rect.width || !rect.height) return false
-      return Math.hypot(rect.left + rect.width / 2 - x, rect.top + rect.height / 2 - y) < radius
-    })
-    let opened = 0
-    for (const burnt of caught) {
-      ctx.remember(burnt).classList.add('hatsu-carbonised')
-      if (!isRestricted(burnt)) continue
-      liftRestriction(burnt)
-      opened += 1
-    }
-    // The armour is opened wherever it hangs: it is Feitan's own damage, not the
-    // page's, so distance from the click has nothing to say about it.
+    const caught = risingSunTargets(target, { x, y }, radius)
     for (const hit of packed) {
-      ctx.remember(hit).classList.remove(PAIN_PACKER_CLASS)
-      for (const control of controlsOf(hit)) liftRestriction(ctx.remember(control))
-      opened += 1
+      for (const control of controlsOf(hit)) ctx.restoreElement(control)
+      ctx.restoreElement(hit)
     }
-    ctx.status = ctx.m['sun-flare'].risen(label, packed.length, caught.length, opened)
-    ctx.addPoint({ x, y }, ctx.m.tokens.carbonised(caught.length), {
-      alert: caught.length > packed.length,
+    for (const burnt of caught) ctx.remember(burnt).classList.add('hatsu-carbonised')
+    ctx.status = ctx.m['sun-flare'].risen(label, packed.length, caught.size, packed.length)
+    ctx.addPoint({ x, y }, ctx.m.tokens.carbonised(caught.size), {
+      flareRadius: radius,
       details: [ctx.m.tokens.noDiscrimination],
     })
     return true

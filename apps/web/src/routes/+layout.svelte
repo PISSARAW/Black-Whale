@@ -2,12 +2,15 @@
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import Analytics from '$lib/analytics/Analytics.svelte'
   import '../app.css'
+  import './navigation-dialog.css'
   import AppFooter from '$lib/components/AppFooter.svelte'
   import { routeTransitionKey } from '$lib/fighting/fightNavigation'
+  import { beforeNavigate } from '$app/navigation'
   import { page } from '$app/stores'
   import GlobalHatsuController from '$lib/nen/GlobalHatsuController.svelte'
   import GlobalHatsuEffects from '$lib/nen/GlobalHatsuEffects.svelte'
   import CommandPalette from '$lib/components/CommandPalette.svelte'
+  import { cycleNavigationFocus } from '$lib/components/navigationDialog'
   import AmbientToggle from '$lib/audio/AmbientToggle.svelte'
   import LanguageSwitcher from '$lib/i18n/LanguageSwitcher.svelte'
   import SpoilerFilter from '$lib/components/SpoilerFilter.svelte'
@@ -42,10 +45,11 @@
     return teardown
   })
 
-  let menuOpen = false
-  let paletteOpen = false
-  let menuPanel: HTMLElement | undefined
-  let menuButton: HTMLButtonElement | undefined
+  type Overlay = 'menu' | 'palette'
+  let overlay: Overlay | null = null
+  let navigationDialog: HTMLDialogElement
+  let menuButton: HTMLButtonElement
+  let returnFocus: HTMLElement | null = null
 
   // `href` is the unprefixed route; `$link` turns it into the URL for the
   // locale being rendered.
@@ -76,43 +80,47 @@
   // in every language.
   const isActive = (href: string) => $routePath.startsWith(href)
 
-  // The drawer that carries the secondary sections is behind {#if menuOpen},
-  // so nothing links to them in the server-rendered markup — crawlers see the
-  // Ability Archive, Faction Network and Simulations as orphans. The footer is
-  // the one place every route can expose them without any JavaScript.
-  function closeMenu() {
-    menuOpen = false
+  async function openOverlay(next: Overlay, launcher = document.activeElement) {
+    if (!overlay) returnFocus = launcher instanceof HTMLElement ? launcher : null
+    overlay = next
+    await tick()
+    if (overlay !== next) return
+    if (!navigationDialog.open) navigationDialog.showModal()
+    navigationDialog.querySelector<HTMLElement>('[data-navigation-initial-focus]')?.focus()
   }
 
-  async function toggleMenu() {
-    menuOpen = !menuOpen
-    if (menuOpen) {
-      await tick()
-      menuPanel?.focus()
+  function closeOverlay(restoreFocus = true) {
+    if (!overlay) return
+    overlay = null
+    navigationDialog.close()
+    const launcher = returnFocus
+    returnFocus = null
+    if (!restoreFocus) return
+    if (
+      launcher &&
+      launcher !== document.body &&
+      launcher.isConnected &&
+      launcher.getClientRects().length
+    ) {
+      launcher.focus()
     } else {
-      menuButton?.focus()
+      menuButton.focus()
     }
-  }
-
-  function openPalette() {
-    menuOpen = false
-    paletteOpen = true
   }
 
   function handleKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape' && menuOpen) {
-      menuOpen = false
-      menuButton?.focus()
-    }
+    if (event.defaultPrevented || event.repeat || !(event.metaKey || event.ctrlKey)) return
+    if (
+      event.key.toLowerCase() !== 'k' ||
+      document.querySelector('dialog:modal:not(#site-navigation-dialog)')
+    )
+      return
+    event.preventDefault()
+    if (overlay === 'palette') closeOverlay()
+    else void openOverlay('palette')
   }
 
-  // A drawer covering the viewport must not let the page scroll behind it.
-  $: if (typeof document !== 'undefined') {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-  }
-
-  // Any navigation (including browser back) closes the drawer.
-  $: if ($page.url.pathname) menuOpen = false
+  beforeNavigate(() => closeOverlay(false))
 </script>
 
 <svelte:head>
@@ -133,7 +141,7 @@
   <a class="skip-link" href="#main-content">{$t.layout.skipToContent}</a>
 
   <header class="app-header" data-hatsu-pass>
-    <a href={$link('/')} class="brand" aria-label={$t.layout.brandHome} onclick={closeMenu}>
+    <a href={$link('/')} class="brand" aria-label={$t.layout.brandHome}>
       <strong>Black Whale</strong>
     </a>
 
@@ -150,7 +158,13 @@
     </nav>
 
     <div class="header-meta">
-      <button type="button" onclick={openPalette} aria-label={$t.layout.openQuickNavigation}>
+      <button
+        type="button"
+        onclick={(event) => openOverlay('palette', event.currentTarget)}
+        aria-label={$t.layout.openQuickNavigation}
+        aria-haspopup="dialog"
+        aria-controls="site-navigation-dialog"
+      >
         <span>{$t.layout.quickFind}</span><kbd>⌘K</kbd>
       </button>
       <span class="spoiler-slot">
@@ -162,82 +176,104 @@
     <button
       bind:this={menuButton}
       class="menu-toggle"
-      class:open={menuOpen}
       type="button"
-      aria-label={menuOpen ? $t.layout.closeMenu : $t.layout.openMenu}
-      aria-expanded={menuOpen}
-      aria-controls="site-menu"
-      onclick={toggleMenu}
+      aria-label={$t.layout.openMenu}
+      aria-expanded={overlay === 'menu'}
+      aria-haspopup="dialog"
+      aria-controls="site-navigation-dialog"
+      onclick={(event) => openOverlay('menu', event.currentTarget)}
     >
       <span></span>
       <span></span>
     </button>
   </header>
 
-  {#if menuOpen}
-    <div class="menu-backdrop" role="presentation" onclick={closeMenu}></div>
-    <div
-      bind:this={menuPanel}
-      id="site-menu"
-      class="site-menu"
-      role="dialog"
-      aria-modal="true"
-      aria-label={$t.layout.siteNavigation}
-      tabindex="-1"
-      data-hatsu-pass
-    >
-      <div class="menu-scroll">
-        <div class="menu-heading">
-          <p>{$t.layout.menuDossier}</p>
-        </div>
-
-        <nav class="menu-primary" aria-label={$t.layout.mainSections}>
-          {#each primaryNavigation as item (item.href)}
-            <a
-              href={$link(item.href)}
-              class:active={isActive(item.href)}
-              aria-current={isActive(item.href) ? 'page' : undefined}
-              onclick={closeMenu}
+  <dialog
+    bind:this={navigationDialog}
+    id="site-navigation-dialog"
+    class:menu-overlay={overlay === 'menu'}
+    class:palette-overlay={overlay === 'palette'}
+    aria-label={overlay === 'menu' ? $t.layout.siteNavigation : $t.palette.dialogLabel}
+    data-hatsu-pass
+    oncancel={(event) => {
+      event.preventDefault()
+      closeOverlay()
+    }}
+    onclick={(event) => {
+      if (event.target === navigationDialog) closeOverlay()
+    }}
+    onkeydown={(event) => cycleNavigationFocus(event, navigationDialog)}
+  >
+    {#if overlay === 'menu'}
+      <div class="site-menu">
+        <div class="menu-scroll">
+          <div class="menu-heading">
+            <p>{$t.layout.menuDossier}</p>
+            <button
+              type="button"
+              class="menu-close"
+              data-navigation-initial-focus
+              aria-label={$t.layout.closeMenu}
+              onclick={() => closeOverlay()}
             >
-              {item.label}
-            </a>
-          {/each}
-        </nav>
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
 
-        <nav class="menu-sections" aria-label={$t.layout.archiveSections}>
-          {#each secondaryNavigation as item (item.href)}
-            <a href={$link(item.href)} class:active={isActive(item.href)} onclick={closeMenu}>
-              <strong>{item.label}</strong>
-            </a>
-          {/each}
-        </nav>
+          <nav class="menu-primary" aria-label={$t.layout.mainSections}>
+            {#each primaryNavigation as item (item.href)}
+              <a
+                href={$link(item.href)}
+                class:active={isActive(item.href)}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                onclick={() => closeOverlay(false)}
+              >
+                {item.label}
+              </a>
+            {/each}
+          </nav>
 
-        <button class="menu-search" type="button" onclick={openPalette}>
-          <span aria-hidden="true"><MangaIcon name="search" /></span>
-          <span>{$t.layout.quickFind}</span>
-        </button>
+          <nav class="menu-sections" aria-label={$t.layout.archiveSections}>
+            {#each secondaryNavigation as item (item.href)}
+              <a
+                href={$link(item.href)}
+                class:active={isActive(item.href)}
+                onclick={() => closeOverlay(false)}
+              >
+                <strong>{item.label}</strong>
+              </a>
+            {/each}
+          </nav>
 
-        <!-- The spoiler filter rides in the drawer at every width: the header
+          <button class="menu-search" type="button" onclick={() => openOverlay('palette')}>
+            <span aria-hidden="true"><MangaIcon name="search" /></span>
+            <span>{$t.layout.quickFind}</span>
+          </button>
+
+          <!-- The spoiler filter rides in the drawer at every width: the header
              row that carries it drops the chip on narrow desktops and is hidden
              outright on mobile, and the one control that decides what the whole
              archive shows must never be unreachable. -->
-        <div class="menu-spoiler">
-          <SpoilerFilter
-            compact
-            limit={data.spoilerFilter.limit}
-            chapters={data.spoilerFilter.chapters}
-          />
-        </div>
+          <div class="menu-spoiler">
+            <SpoilerFilter
+              compact
+              limit={data.spoilerFilter.limit}
+              chapters={data.spoilerFilter.chapters}
+            />
+          </div>
 
-        <!-- Audio settings live in the menu; the language switcher also stays
+          <!-- Audio settings live in the menu; the language switcher also stays
              reachable here when the compact header is shown. -->
-        <div class="menu-audio">
-          <AmbientToggle />
-          <LanguageSwitcher compact />
+          <div class="menu-audio">
+            <AmbientToggle />
+            <LanguageSwitcher compact />
+          </div>
         </div>
       </div>
-    </div>
-  {/if}
+    {:else if overlay === 'palette'}
+      <CommandPalette onClose={closeOverlay} />
+    {/if}
+  </dialog>
 
   <main id="main-content">
     {#key routeTransitionKey($page.url.pathname)}
@@ -252,7 +288,6 @@
   <!-- The Hatsu layer lives at the root so its state and mechanics survive navigation. -->
   <GlobalHatsuEffects />
   <GlobalHatsuController />
-  <CommandPalette bind:open={paletteOpen} />
 </div>
 
 <style>
@@ -342,31 +377,6 @@
     height: 1px;
     background: currentColor;
   }
-  .menu-toggle.open span:first-child {
-    transform: translateY(0.2rem) rotate(45deg);
-  }
-  .menu-toggle.open span:last-child {
-    transform: translateY(-0.2rem) rotate(-45deg);
-  }
-  .menu-backdrop {
-    position: fixed;
-    z-index: 68;
-    inset: var(--header-height) 0 0;
-    background: rgba(0, 0, 0, 0.55);
-  }
-  .site-menu {
-    position: fixed;
-    z-index: 72;
-    top: var(--header-height);
-    right: 0;
-    bottom: 0;
-    width: min(27rem, 100%);
-    border-left: 1px solid var(--line-default);
-    background: var(--surface-deep);
-  }
-  .site-menu:focus {
-    outline: none;
-  }
   .menu-scroll {
     display: flex;
     height: 100%;
@@ -397,8 +407,7 @@
   .menu-sections a.active {
     color: var(--accent-gold-bright);
   }
-  .menu-primary,
-  .menu-search {
+  .menu-primary {
     display: none;
   }
   .menu-spoiler {
@@ -451,18 +460,6 @@
     }
     .menu-primary a.active {
       color: var(--accent-gold-bright);
-    }
-    .menu-search {
-      display: flex;
-      min-height: 44px;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.6rem 0;
-      border: 0;
-      background: none;
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-size: 0.85rem;
     }
   }
 </style>

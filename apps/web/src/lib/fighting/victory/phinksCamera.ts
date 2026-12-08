@@ -1,6 +1,6 @@
 import { Vector3 } from 'three'
 import { victoryShot } from './camera'
-import type { PhinksFocus } from './phinksLens'
+import { focusVictoryFilm } from './victoryFilmLens'
 import { victimTorso } from './pose'
 import { ease } from './resources'
 import {
@@ -33,7 +33,7 @@ export function phinksCamera(
     ko: boolean
   },
 ) {
-  const { age, hero, victim, gap, comfort, camera, scene } = context
+  const { age, hero, victim, gap, comfort, camera } = context
   const { fist, rearFoot } = pose
   const height = Math.max(hero.height, victim.height)
   const head = hero.head.getWorldPosition(new Vector3())
@@ -178,16 +178,5 @@ export function phinksCamera(
     aperture = 7 + 22 * glide
   }
 
-  const forward = camera.getWorldDirection(new Vector3())
-  const lens: PhinksFocus = {
-    distance: Math.max(camera.near, focusPosition.sub(camera.position).dot(forward)),
-    aperture,
-    age,
-  }
-  const previousLens = scene.userData.phinksFocus
-  scene.userData.phinksFocus = lens
-  context.defer(() => {
-    if (previousLens === undefined) delete scene.userData.phinksFocus
-    else scene.userData.phinksFocus = previousLens
-  })
+  focusVictoryFilm(context, focusPosition, { aperture })
 }

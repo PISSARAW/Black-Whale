@@ -1,0 +1,28 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "melody",
+      "at": 3.28,
+      "text": "If it's my duty to protect you, I'm prepared to risk my life."
+    },
+    {
+      "speaker": "kacho",
+      "at": 8.16,
+      "text": "Have your parents ever ordered you to kill your own siblings?",
+      "speed": 1.04
+    },
+    {
+      "speaker": "kacho",
+      "at": 12.32,
+      "text": "I didn't choose this. How did you know it was for someone else?",
+      "speed": 1.12
+    },
+    {
+      "speaker": "melody",
+      "at": 17.05,
+      "text": "Your Highness, may I tell you about Nen?"
+    }
+  ]
+}

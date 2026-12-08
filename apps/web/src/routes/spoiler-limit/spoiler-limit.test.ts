@@ -76,7 +76,7 @@ describe('POST /spoiler-limit', () => {
   })
 
   it('leaves the cap alone rather than widening it on junk', async () => {
-    for (const chapter of ['not-a-chapter', '-4', 'Infinity']) {
+    for (const chapter of ['not-a-chapter', '-4', 'Infinity', '420spoilers', '4e2', '420.5']) {
       const { cookies } = await post({ chapter, redirectTo: '/' }, { [SPOILER_COOKIE]: '370' })
       expect(readSpoilerLimit(cookies)).toBe(370)
     }

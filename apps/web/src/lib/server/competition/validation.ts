@@ -89,7 +89,21 @@ function tournament(x: unknown): x is OnlineTournament {
     count(x.createdAt) &&
     unique(x.players.map((p) => p.id)) &&
     x.players.some((p) => p.id === x.owner) &&
-    (x.bracket === null || object(x.bracket))
+    (x.bracket === null || object(x.bracket)) &&
+    readerFighters(x.readerFighters, x.players)
+  )
+}
+function readerFighters(value: unknown, players: OnlinePlayer[]) {
+  if (value === undefined) return true
+  return (
+    object(value) &&
+    Object.entries(value).every(
+      ([id, roster]) =>
+        players.some((player) => player.id === id) &&
+        Array.isArray(roster) &&
+        roster.length <= fighters.size &&
+        roster.every((fighter) => typeof fighter === 'string' && fighters.has(fighter)),
+    )
   )
 }
 function tournamentIdentity(x: Record<string, unknown>) {

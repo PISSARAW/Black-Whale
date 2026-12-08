@@ -11,6 +11,8 @@ import {
 } from './hatsu'
 import type { CoverRole } from './social/cover'
 import { answerChallenge } from './social/challenge'
+import type { ControlFocus, DialogueOptionId } from './social/dialogue'
+import type { BorrowableHatsuId, SocialState } from './social/state'
 import type { LittleEyeScout } from './hatsuSpatial'
 import { selectMission } from './missions/definitions'
 import {
@@ -18,7 +20,22 @@ import {
   initialObjectives,
   objectivesPermitExtraction,
 } from './missions/objectives'
-import type { MissionId, MissionObjective, MissionSelection } from './missions/types'
+import type {
+  MissionId,
+  MissionObjective,
+  MissionProgress,
+  MissionSelection,
+} from './missions/types'
+import type { MissionObjectiveAction } from './missions/objectives'
+import {
+  executeMissionAction,
+  extractionStatus,
+  missionObjectiveForEvidence,
+  recordMissionEvidence,
+} from './missions/interactions'
+import { convinceWitness, submitIntelligence, type TrustProof } from './missions/decisions'
+import { trackMissionWalk } from './missions/escort'
+import { NO_CAMPAIGN_PRESSURE, type CampaignPressure } from './campaign'
 import { createTrace } from './traces'
 import { emptyMemory, type ActorMemory } from './actors/memory'
 import type { CoverProfile } from './social/cover'
@@ -60,6 +77,7 @@ export interface Witness {
 export interface Challenge {
   witnessId: WitnessId
   left: number
+  focus?: ControlFocus
 }
 
 export interface Trace {
@@ -106,9 +124,14 @@ export interface InfiltrationState {
   challenge: Challenge | null
   reports: { witnessId: WitnessId; at: number; certainty: number }[]
   claims: CoverClaim[]
+  social?: SocialState
+  visitedSpaceIds: string[]
+  campaignPressure: CampaignPressure
   verification: { witnessId: WitnessId; left: number } | null
   metrics: MissionMetrics
   mission: { id: MissionId; seed: number; variantId: string; duration: number }
+  missionProgress?: MissionProgress
+  training?: boolean
   objectives: MissionObjective[]
   memories: Record<WitnessId, ActorMemory>
   cover: CoverProfile
@@ -146,23 +169,23 @@ export interface MissionSetup {
     'belief' | 'routeIndex' | 'investigating' | 'challenged' | 'faction'
   > & { faction?: InfiltrationFactionId })[]
   selection?: MissionSelection
+  cover?: CoverProfile
+  missionProgress?: MissionProgress
 }
 
 export type InfiltrationAction =
   | { type: 'WALKED'; position: Vec2; spaceId: string | null; moving: boolean; speed?: number }
   | { type: 'ZETSU' }
-  | { type: 'COPY' }
-  | { type: 'VERIFY' }
-  | { type: 'FOLLOW' }
-  | { type: 'PLANT' }
-  | { type: 'ESCORT' }
-  | { type: 'PERFORM_DUTY' }
+  | { type: MissionObjectiveAction }
   | { type: 'DIVERT' }
+  | { type: 'CONVINCE_WITNESS'; proof: TrustProof }
+  | { type: 'SUBMIT_INTELLIGENCE'; spaceId: string }
   | { type: 'ANSWER'; answer: 'workOrder' | 'bluff' }
+  | { type: 'ANSWER'; optionId: DialogueOptionId }
   | { type: 'SELECT_HATSU'; id: InfiltrationHatsuId }
   | { type: 'CAST_HATSU' }
   | { type: 'CONFIGURE_HATSU'; forgerySurface?: ForgerySurface; disguiseIdentity?: CoverRole }
-  | { type: 'TARGET_HATSU'; witnessId?: WitnessId; spaceId?: string }
+  | { type: 'TARGET_HATSU'; witnessId?: WitnessId; spaceId?: string; abilityId?: BorrowableHatsuId }
   | { type: 'SCOUT_MOVE'; position: Vec2; spaceId: string; visibleToGuard: boolean }
   | { type: 'SCOUT_RECALL' }
   | { type: 'EXTRACT' }
@@ -171,8 +194,18 @@ export type InfiltrationAction =
 export interface MissionEvent {
   id: string
   at: number
-  type: InfiltrationAction['type'] | 'ALERT_CHANGED' | 'HATSU_COUNTERED'
+  type:
+    | InfiltrationAction['type']
+    | 'ALERT_CHANGED'
+    | 'HATSU_COUNTERED'
+    | 'COVER_CHECK'
+    | 'WITNESS_SUSPICION'
+    | 'WITNESS_REPORTED'
+    | 'HATSU_EXPOSURE'
+    | 'TRACE_DISCOVERED'
+    | 'FILAMENT_TRIGGERED'
   actor: 'player' | WitnessId | 'system'
+  spaceId?: string
   sourceId?: string
   payload?: string
 }
@@ -210,6 +243,8 @@ export function initialInfiltrationState(setup: MissionSetup): InfiltrationState
     challenge: null,
     reports: [],
     claims: [],
+    visitedSpaceIds: [setup.playerAt.spaceId],
+    campaignPressure: NO_CAMPAIGN_PRESSURE,
     verification: null,
     metrics: {
       distance: 0,
@@ -226,8 +261,9 @@ export function initialInfiltrationState(setup: MissionSetup): InfiltrationState
       duration: selection.definition.duration,
     },
     objectives: initialObjectives(selection.definition.objectives),
+    missionProgress: setup.missionProgress,
     memories: { steward: emptyMemory(), guard: emptyMemory(), nenGuard: emptyMemory() },
-    cover: {
+    cover: setup.cover ?? {
       role: 'maintenance',
       superior: 'deck-operations',
       assignment: 'ventilation-inspection',
@@ -287,46 +323,28 @@ export function infiltrationReducer(
 function reduceAction(state: InfiltrationState, action: InfiltrationAction): InfiltrationState {
   switch (action.type) {
     case 'WALKED':
-      return {
-        ...state,
-        metrics: {
-          ...state.metrics,
-          distance:
-            state.metrics.distance +
-            Math.hypot(
-              action.position[0] - state.player.position[0],
-              action.position[1] - state.player.position[1],
-            ),
-        },
-        player: {
-          ...state.player,
-          position: action.position,
-          spaceId: action.spaceId,
-          moving: action.moving,
-          speed: action.speed ?? (action.moving ? 2.1 : 0),
-        },
-      }
+      return trackMissionWalk(state, action)
     case 'ZETSU':
       return {
         ...state,
         player: { ...state.player, nen: state.player.nen === 'zetsu' ? 'ten' : 'zetsu' },
       }
     case 'COPY':
-      return copyDocument(state)
     case 'VERIFY':
-      return verifyInformation(state)
+    case 'GAIN_TRUST':
     case 'FOLLOW':
-      return performObjective(state, 'follow')
     case 'PLANT':
-      return performObjective(state, 'plant')
     case 'ESCORT':
-      return performObjective(state, 'escort')
     case 'PERFORM_DUTY':
-      return performObjective(state, 'duty')
+      return executeMissionAction(state, action.type)
+    case 'CONVINCE_WITNESS':
+      return convinceWitness(state, action.proof)
+    case 'SUBMIT_INTELLIGENCE':
+      return submitIntelligence(state, action.spaceId)
     case 'DIVERT':
       return divert(state)
     case 'ANSWER':
-      return answerChallenge(state, action.answer)
+      return answerChallenge(state, 'optionId' in action ? action.optionId : action.answer)
     case 'SELECT_HATSU':
       return selectHatsu(state, action.id)
     case 'CAST_HATSU':
@@ -336,6 +354,9 @@ function reduceAction(state: InfiltrationState, action: InfiltrationAction): Inf
     case 'TARGET_HATSU':
       return {
         ...state,
+        social: action.abilityId
+          ? { ...state.social, borrowSelection: action.abilityId }
+          : state.social,
         hatsu: {
           ...state.hatsu,
           targetWitnessId: action.witnessId ?? state.hatsu.targetWitnessId,
@@ -348,9 +369,12 @@ function reduceAction(state: InfiltrationState, action: InfiltrationAction): Inf
         spaceId: action.spaceId,
         visibleToGuard: action.visibleToGuard,
       })
-      return moved.authorConfirmed && !state.authorConfirmed
-        ? { ...moved, objectives: completeObjective(moved.objectives, ['identify'], 'confirmed') }
-        : moved
+      return moved === state || !moved.hatsu.scout?.active
+        ? moved
+        : recordMissionEvidence(
+            { ...moved, authorConfirmed: state.authorConfirmed },
+            missionObjectiveForEvidence(state, { source: state.hatsu.id, spaceId: action.spaceId }),
+          )
     }
     case 'SCOUT_RECALL':
       return recallLittleEye(state)
@@ -385,72 +409,23 @@ export function resolveArenaEscape(
 function useHatsu(state: InfiltrationState): InfiltrationState {
   const cast = castHatsu(state)
   if (cast === state) return state
-  return {
-    ...cast,
-    objectives:
-      cast.authorConfirmed && !state.authorConfirmed
-        ? completeObjective(cast.objectives, ['identify'], 'confirmed')
-        : cast.objectives,
-    metrics: { ...cast.metrics, hatsuCasts: cast.metrics.hatsuCasts + 1 },
-  }
-}
-
-function copyDocument(state: InfiltrationState): InfiltrationState {
-  if (state.player.spaceId !== state.objectiveSpaceId || state.documentCopied) return state
-  return {
-    ...state,
-    documentCopied: true,
-    objectives: completeObjective(state.objectives, ['copy'], 'believed'),
-    traces: [
-      ...state.traces,
-      createTrace({
-        kind: 'document',
-        spaceId: state.objectiveSpaceId,
-        position: state.player.position,
-        at: state.clock,
-        strength: 35,
-        duration: 180,
-        allegedAuthor: 'maintenance',
-      }),
-    ],
-  }
-}
-
-function performObjective(
-  state: InfiltrationState,
-  kind: 'follow' | 'plant' | 'escort' | 'duty',
-): InfiltrationState {
-  if (state.player.spaceId !== state.objectiveSpaceId) return state
-  const objective = state.objectives.find((item) => item.kind === kind && item.state === 'unknown')
-  if (!objective) return state
-  const leavesTrace = kind === 'plant' || kind === 'duty'
-  return {
-    ...state,
-    documentCopied: true,
-    objectives: completeObjective(state.objectives, [kind], 'believed'),
-    traces: leavesTrace
-      ? [
-          ...state.traces,
-          createTrace({
-            kind: kind === 'plant' ? 'document' : 'door',
-            spaceId: state.objectiveSpaceId,
-            position: state.player.position,
-            at: state.clock,
-            strength: kind === 'plant' ? 30 : 12,
-            duration: 180,
-          }),
-        ]
-      : state.traces,
-  }
-}
-
-function verifyInformation(state: InfiltrationState): InfiltrationState {
-  if (!state.documentCopied || state.player.spaceId !== state.objectiveSpaceId) return state
-  return {
-    ...state,
-    authorConfirmed: true,
-    objectives: completeObjective(state.objectives, ['identify'], 'confirmed'),
-  }
+  const source = state.social?.borrowed?.abilityId ?? state.hatsu.id
+  const evidence =
+    ['dowsing-chain', 'body-and-soul'].includes(source) && cast.authorConfirmed
+      ? missionObjectiveForEvidence(state, {
+          source,
+          spaceId: state.player.spaceId ?? undefined,
+          witnessId: cast.hatsu.effect?.witnessId,
+        })
+      : null
+  return recordMissionEvidence(
+    {
+      ...cast,
+      authorConfirmed: state.authorConfirmed,
+      metrics: { ...cast.metrics, hatsuCasts: cast.metrics.hatsuCasts + 1 },
+    },
+    evidence,
+  )
 }
 
 function divert(state: InfiltrationState): InfiltrationState {
@@ -473,13 +448,7 @@ function divert(state: InfiltrationState): InfiltrationState {
 }
 
 function extract(state: InfiltrationState): InfiltrationState {
-  if (
-    state.player.spaceId !== state.extractionSpaceId ||
-    state.security.lockedExits.includes(state.extractionSpaceId) ||
-    !objectivesPermitExtraction(state.objectives)
-  ) {
-    return state
-  }
+  if (extractionStatus(state) !== 'available') return state
   return {
     ...state,
     objectives: completeObjective(state.objectives, ['extract'], 'confirmed'),

@@ -1,0 +1,23 @@
+.back {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  color: #cbc0aa;
+}
+
+#character {
+  min-width: min(15rem, 76vw);
+}
+
+#variants {
+  color: #ece5d9;
+}
+
+#viewport {
+  outline: 1px solid #44473f;
+}
+
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid #e0b374;
+  outline-offset: 3px;
+}

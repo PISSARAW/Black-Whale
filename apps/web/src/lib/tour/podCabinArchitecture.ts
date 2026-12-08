@@ -19,14 +19,16 @@ export interface ArchitecturePlacement {
   into: BanquetDetailBuilder
   floor: number
   ceilingHeight: number
+  hatchOpening?: boolean
 }
 
-function shellWallPanels(into: BanquetDetailBuilder, floor: number, height: number): void {
+function shellWallPanels({ into, floor, ceilingHeight: height, hatchOpening }: ArchitecturePlacement): void {
   const facets = 16
   const radius = 2.54
   const facetWidth = 2 * radius * Math.sin(Math.PI / facets)
 
   for (let i = 0; i < facets; i++) {
+    if (hatchOpening && i === 8) continue
     const angle = (i * Math.PI * 2) / facets
     const px = Math.sin(angle) * radius
     const pz = Math.cos(angle) * radius
@@ -47,11 +49,12 @@ function shellWallPanels(into: BanquetDetailBuilder, floor: number, height: numb
   }
 }
 
-function structuralRibs(into: BanquetDetailBuilder, floor: number, height: number): void {
+function structuralRibs({ into, floor, ceilingHeight: height, hatchOpening }: ArchitecturePlacement): void {
   const ribsCount = 8
   const radius = 2.46
 
   for (let i = 0; i < ribsCount; i++) {
+    if (hatchOpening && i === 4) continue
     const angle = (i * Math.PI * 2) / ribsCount
     const rx = Math.sin(angle) * radius
     const rz = Math.cos(angle) * radius
@@ -112,17 +115,16 @@ function perimeterGrabRails(into: BanquetDetailBuilder, floor: number): void {
 
 /** The ribbed circular hull shell with insulated titanium wall, rib hoops and grab rails. */
 export function dressRibbedShell(placement: ArchitecturePlacement): void {
-  const { into, floor, ceilingHeight } = placement
-
-  shellWallPanels(into, floor, ceilingHeight)
-  structuralRibs(into, floor, ceilingHeight)
+  const { into, floor, hatchOpening } = placement
+  shellWallPanels(placement)
+  structuralRibs(placement)
   perimeterGrabRails(into, floor)
 
   // Intermediate circumferential stiffener belt rings
-  for (const ringY of [floor + 0.8, floor + 1.7]) {
-    into.cylinder(
-      { radius: 2.48, height: 0.05, sides: 16 },
-      { at: [0, ringY, 0], colour: STEEL_GRAPHITE },
+  for (const ringY of hatchOpening ? [] : [floor + 0.8, floor + 1.7]) {
+    into.ring(
+      { radius: 2.47, tube: 0.025 },
+      { at: [0, ringY, 0], colour: STEEL_GRAPHITE, rotation: [Math.PI / 2, 0, 0] },
     )
   }
 }

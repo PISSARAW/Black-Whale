@@ -4,6 +4,7 @@ import { prisma } from '$lib/server/db'
 import type { CatalogCharacter } from '$lib/server/data-files'
 import { buildPerspective } from '$lib/server/perspectives'
 import { readSpoilerProfile } from '$lib/server/spoiler'
+import { publicCharacterWhere } from '$lib/server/character-visibility'
 import { trimWorldStateForMap, type TimelineEvent } from '$lib/server/mapPayload'
 import { timeline } from '$lib/server/timeline'
 import { applySpoilerFilters, type SpoilerFilteredWorld } from '$lib/server/spoilerWorld'
@@ -103,7 +104,7 @@ async function loadWorlds(
 async function allowedCharacterIds(maxChapter: number | undefined) {
   if (maxChapter === undefined) return null
   const rows = await prisma.character.findMany({
-    where: { firstVisibleEvent: { chapter: { number: { lte: maxChapter } } } },
+    where: await publicCharacterWhere(maxChapter),
     select: { id: true },
   })
   return new Set(rows.map(({ id }) => id))

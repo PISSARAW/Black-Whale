@@ -32,22 +32,9 @@ RUN pnpm --filter @black-whale/database generate
 # canon-compiler is now built because it is a dependency, not because someone
 # remembered to come back here.
 RUN pnpm turbo build --filter=@black-whale/canon-compiler
+LABEL org.black-whale.canon-publication=1
 ENV NODE_ENV=production
 USER node
-# `migrate:deploy` only moves the schema. Everything the archive actually shows —
-# locations, characters, presences — lives in data/*.json and reaches the
-# database solely through the compiler, so a deploy that stopped at the schema
-# shipped new code onto an old catalogue: the map would query rooms production
-# did not have. The passes are idempotent and ordered, timeline first because
-# the catalogue anchors its trajectories on the events it declares, and the
-# chapter scenes last because they move bodies the map has just placed.
-#
-# `compile:chapters` is new to the deploy. The two scripts it replaces ran
-# nowhere — not in CI, not here — so a database rebuilt from scratch never had
-# the world state of chapters 415 and 416 at all.
-# canon-lint comes first, and before the schema moves: the compiler reads
-# `data/` and write it into the database, so a catalogue that contradicts
-# itself becomes a database that contradicts itself. Failing here costs
-# nothing — deploy.sh runs this container on its own, and the previous release
-# is still serving.
-CMD ["sh", "-c", "pnpm --filter @black-whale/contracts canon-lint && pnpm --filter @black-whale/database migrate:deploy && pnpm --filter @black-whale/canon-compiler compile:timeline && pnpm --filter @black-whale/canon-compiler compile:map && pnpm --filter @black-whale/canon-compiler compile:identities && pnpm --filter @black-whale/canon-compiler compile:chapters"]
+# Validate the versioned inputs, then project the same immutable release into SQL.
+# The publication marker is advanced only after every compiler pass succeeds.
+CMD ["sh", "-c", "pnpm --filter @black-whale/contracts canon-lint && pnpm --filter @black-whale/database migrate:deploy && pnpm --filter @black-whale/canon-compiler publish:canon"]

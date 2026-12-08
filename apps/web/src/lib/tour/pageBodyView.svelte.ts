@@ -173,6 +173,13 @@ export class TourBodyView {
     Object.fromEntries(this.bodies.holds.map((hold) => [hold.characterId, hold.mark])),
   )
 
+  castHolds = $derived({
+    holds: this.marks,
+    needled: new Set(
+      this.bodies.holds.filter((hold) => hold.kind === 'needle').map((hold) => hold.characterId),
+    ),
+  })
+
   /**
    * Who has a filament of Bungee Gum on them, if anybody.
    *

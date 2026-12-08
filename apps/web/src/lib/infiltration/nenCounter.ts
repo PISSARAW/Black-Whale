@@ -1,4 +1,5 @@
 import type { InfiltrationState, Witness } from './state'
+import { rememberSuspicion } from './social/state'
 
 export interface NenCounterResult {
   state: InfiltrationState
@@ -34,6 +35,10 @@ function applyCounter(
 ): InfiltrationState {
   return {
     ...state,
+    social: {
+      ...state.social,
+      observations: rememberSuspicion(state, witness.id, 'nen-counter'),
+    },
     witnesses: state.witnesses.map((candidate) =>
       candidate.id === witness.id
         ? {

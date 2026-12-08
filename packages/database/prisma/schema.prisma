@@ -7,6 +7,13 @@ generator client {
   provider = "prisma-client-js"
 }
 
+model AdminSession {
+  id        String   @id
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
 enum NarrativeImportance {
   PRIMARY
   SECONDARY
@@ -726,3 +733,9 @@ model WorldEffectRecord {
   @@index([sourceEntityId])
 }
 
+/// Single publication marker for the Git-backed catalogue projected into SQL.
+model CanonPublication {
+  id          String   @id
+  revision    String
+  publishedAt DateTime?
+}

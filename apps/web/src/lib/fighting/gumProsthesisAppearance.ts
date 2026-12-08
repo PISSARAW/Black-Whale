@@ -4,6 +4,7 @@ import type { buildFightFigure } from './fighterFigure'
 import type { ArcadeFighter } from './types'
 
 export type GumFigureOptions = Parameters<typeof buildFightFigure>[0]
+export const GUM_PROSTHESIS_COLOUR = 0xf09ec7
 
 export function disguisedRubber(actor: ArcadeFighter): boolean {
   return (
@@ -22,6 +23,6 @@ export function rubberVisible(options: GumFigureOptions): boolean {
 export function rubberMaterial(options: GumFigureOptions, material: Material): Material {
   if (material.side === options.THREE.BackSide) return material
   const rubber = material.clone()
-  if ('color' in rubber) (rubber as import('three').MeshBasicMaterial).color.setHex(0xf09ec7)
+  if ('color' in rubber) (rubber as import('three').MeshBasicMaterial).color.setHex(GUM_PROSTHESIS_COLOUR)
   return rubber
 }

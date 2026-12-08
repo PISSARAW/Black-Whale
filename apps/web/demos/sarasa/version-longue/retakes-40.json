@@ -1,0 +1,108 @@
+{
+  "nef": {
+    "frame": 3205,
+    "count": 266,
+    "first": 1102,
+    "mode": "feature",
+    "native": "parvis"
+  },
+  "rizole": {
+    "frame": 6143,
+    "count": 91,
+    "first": 343,
+    "mode": "opening",
+    "native": 140
+  },
+  "prise-orange": {
+    "frame": 8477,
+    "count": 1440,
+    "first": 0,
+    "mode": "feature",
+    "native": "doublage"
+  },
+  "panier": {
+    "frame": 10652,
+    "count": 63,
+    "first": 255,
+    "mode": "opening",
+    "native": 280
+  },
+  "gradins": {
+    "frame": 11469,
+    "count": 1536,
+    "first": 0,
+    "mode": "feature",
+    "native": "gradins",
+    "atlas": "breakdown"
+  },
+  "micro": {
+    "frame": 13608,
+    "count": 143,
+    "first": 337,
+    "mode": "opening",
+    "native": 340
+  },
+  "poignee": {
+    "frame": 16243,
+    "count": 148,
+    "first": 1052,
+    "mode": "opening",
+    "native": 420
+  },
+  "col-salassa": {
+    "frame": 20312,
+    "count": 72,
+    "first": 33,
+    "mode": "opening",
+    "native": 570
+  },
+  "cles": {
+    "frame": 22566,
+    "count": 96,
+    "first": 1087,
+    "mode": "opening",
+    "native": 620
+  },
+  "sac": {
+    "frame": 25601,
+    "count": 257,
+    "first": 42,
+    "mode": "opening",
+    "native": 720
+  },
+  "lettre": {
+    "frame": 26315,
+    "count": 33,
+    "first": 756,
+    "mode": "opening",
+    "native": 720
+  },
+  "portage": {
+    "frame": 26971,
+    "count": 1680,
+    "first": 0,
+    "mode": "feature",
+    "native": "retour"
+  },
+  "sachet": {
+    "frame": 31864,
+    "count": 111,
+    "first": 737,
+    "mode": "opening",
+    "native": 820
+  },
+  "langues": {
+    "frame": 4652,
+    "count": 158,
+    "first": 0,
+    "mode": "feature",
+    "native": "langues"
+  },
+  "moto": {
+    "frame": 1583,
+    "count": 91,
+    "first": 143,
+    "mode": "opening",
+    "native": 60
+  }
+}

@@ -34,7 +34,7 @@
 />
 
 <article class="event-dossier" data-event-detail={event.id}>
-  <nav><a href={$link('/timeline')}>← {$t.discovery.event.archive}</a></nav>
+  <nav><a href={$link(`/timeline#event-${event.id}`)}>← {$t.discovery.event.archive}</a></nav>
   <header>
     <p class="chapter">{$t.discovery.chapter(event.chapter)} · {event.chapterTitle}</p>
     <h1>{event.title}</h1>
@@ -97,12 +97,10 @@
     </ul>
   </section>
 
-  <div class="actions">
-    <a href={$link(`/timeline#chapter-${event.chapter}`)}>{$t.discovery.event.openTimeline} →</a>
-    {#if data.chronology}
-      <a href={$link(`/ship?eventId=${data.chronology.databaseId}`)}
-        >{$t.discovery.event.openMap} →</a
-      >
+  <div class="actions" data-hatsu-pass>
+    <a href={$link(`/timeline#event-${event.id}`)}>{$t.discovery.event.openTimeline} →</a>
+    {#if data.mapHref}
+      <a href={$link(data.mapHref)}>{$t.discovery.event.openMap} →</a>
     {/if}
   </div>
   <footer>{$t.discovery.modified(event.modifiedAt)}</footer>

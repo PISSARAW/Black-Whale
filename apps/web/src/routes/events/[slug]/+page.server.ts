@@ -2,6 +2,8 @@ import { error } from '@sveltejs/kit'
 import { localizedLoad } from '$lib/server/localized-load'
 import { readDataFile } from '$lib/server/data-files'
 import { readSpoilerLimit } from '$lib/server/spoiler'
+import { publicCharacterWhere } from '$lib/server/character-visibility'
+import { resolveTierSlug } from '$lib/components/map/projection/tierAnchors'
 import { prisma } from '$lib/server/db'
 import type { PageServerLoad } from './$types'
 
@@ -16,6 +18,7 @@ interface CuratedEvent {
   chapterTitle: string
   sequence: number
   title: string
+  legacyTitles?: string[]
   summary?: string
   occurredAtLabel?: string
   occursOnBlackWhale?: boolean
@@ -39,21 +42,44 @@ interface NamedRecord {
   canonicalName?: string
 }
 
-async function loadDatabaseContext(sourceId: string) {
+interface ChapterScenes {
+  number: number
+  timeline?: { event: string; locationId?: string }[]
+}
+
+async function sceneLocation(event: CuratedEvent) {
+  const chapters = await readDataFile<ChapterScenes[]>('chapters/chapters.json')
+  const titles = new Set([event.title, ...(event.legacyTitles ?? [])])
+  return chapters
+    .find(({ number }) => number === event.chapter)
+    ?.timeline?.find((scene) => titles.has(scene.event))?.locationId
+}
+
+async function loadDatabaseContext(event: CuratedEvent, spoilerLimit?: number) {
   const databaseEvent = await prisma.narrativeEvent.findUnique({
-    where: { sourceId },
+    where: { sourceId: event.id },
     include: { chapter: true, participations: true },
   })
   const participantIds = [
     ...new Set(databaseEvent?.participations.map((entry) => entry.participantId) ?? []),
   ]
+  const locationKey = databaseEvent?.locationId
+    ? { id: databaseEvent.locationId }
+    : { slug: databaseEvent ? await sceneLocation(event) : undefined }
   const [location, participantCharacters] = await Promise.all([
-    databaseEvent?.locationId
-      ? prisma.location.findUnique({ where: { id: databaseEvent.locationId } })
+    locationKey.id || locationKey.slug
+      ? prisma.location.findUnique({
+          where: {
+            ...locationKey,
+            ...(spoilerLimit === undefined
+              ? {}
+              : { firstVisibleEvent: { chapter: { number: { lte: spoilerLimit } } } }),
+          },
+        })
       : null,
     participantIds.length
       ? prisma.character.findMany({
-          where: { id: { in: participantIds } },
+          where: { id: { in: participantIds }, ...(await publicCharacterWhere(spoilerLimit)) },
           select: { slug: true, canonicalName: true },
         })
       : [],
@@ -76,11 +102,18 @@ export const load: PageServerLoad = localizedLoad(
       throw error(404, 'Event not found')
     }
 
-    const { databaseEvent, location, participantCharacters } = await loadDatabaseContext(event.id)
+    const { databaseEvent, location, participantCharacters } = await loadDatabaseContext(
+      event,
+      spoilerLimit,
+    )
     const characterById = new Map(characters.map((character) => [character.id, character]))
     const abilityById = new Map(abilities.map((ability) => [ability.id, ability]))
     const eventUses = uses
-      .filter((use) => use.eventTitle === event.title)
+      .filter(
+        (use) =>
+          use.eventTitle === event.title &&
+          (spoilerLimit === undefined || use.chapter <= spoilerLimit),
+      )
       .map((use) => ({
         ...use,
         abilityName: abilityById.get(use.abilityId)?.name ?? use.abilityId,
@@ -98,6 +131,16 @@ export const load: PageServerLoad = localizedLoad(
             occurredAtSource: databaseEvent.occurredAtSource,
           }
         : null,
+      mapHref: databaseEvent?.occursOnBlackWhale
+        ? mapHref(
+            databaseEvent.id,
+            location && {
+              ...location,
+              parentLocationId: location.parentLocationId ?? undefined,
+              mapElementId: location.mapElementId ?? undefined,
+            },
+          )
+        : null,
       location: location && { id: location.slug, name: location.name },
       participants: participantCharacters.map((character) => ({
         id: character.slug,
@@ -107,3 +150,13 @@ export const load: PageServerLoad = localizedLoad(
     }
   },
 )
+
+function mapHref(eventId: string, location: Parameters<typeof resolveTierSlug>[0]) {
+  const params = new URLSearchParams({ eventId })
+  const tier = resolveTierSlug(location, new Map())
+  if (tier && location) {
+    params.set('tier', tier)
+    if (location.slug !== tier) params.set('location', location.slug)
+  }
+  return `/ship?${params}`
+}

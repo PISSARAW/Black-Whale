@@ -299,7 +299,9 @@ export function walkInput(
 }
 
 function linksAtSpace(link: Link, spaceId: string): boolean {
-  return (link.from === spaceId || link.to === spaceId) && !isCasinoSpiralLink(link)
+  return (
+    ((!link.viewOnly && link.from === spaceId) || link.to === spaceId) && !isCasinoSpiralLink(link)
+  )
 }
 
 function withinLinkReach(link: Link, spaceId: string, point: Vec2): boolean {

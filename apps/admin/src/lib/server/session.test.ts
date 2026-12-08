@@ -1,11 +1,10 @@
+import { createHmac } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-/**
- * The session module reads its secrets through `process.env` at call time, but
- * `passwordBinding()` derives from them, so a test that changes the password has
- * to re-import to be sure nothing is memoised. Importing fresh in each block is
- * cheap and keeps the assertions honest.
- */
+vi.mock('./session-store', async () =>
+  (await import('./session-store.fixture')).sessionStoreFixture(),
+)
+
 async function loadSession() {
   vi.resetModules()
   return import('./session')
@@ -20,6 +19,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  vi.unstubAllEnvs()
   process.env = { ...ORIGINAL_ENV }
   vi.useRealTimers()
 })
@@ -37,63 +37,85 @@ describe('verifyPassword', () => {
 describe('createSession / verifySession', () => {
   it('accepts a token it issued itself', async () => {
     const { createSession, verifySession } = await loadSession()
-    expect(verifySession(createSession())).toBe(true)
+    await expect(verifySession(await createSession())).resolves.toBe(true)
   })
 
   it('issues a distinct token every time', async () => {
     const { createSession } = await loadSession()
-    const tokens = new Set(Array.from({ length: 20 }, () => createSession()))
+    const tokens = new Set(await Promise.all(Array.from({ length: 20 }, () => createSession())))
     expect(tokens.size).toBe(20)
+  })
+
+  it('uses a distinct signature from the previous stateless implementation', async () => {
+    const { createSession, verifySession } = await loadSession()
+    const [expiresAt, nonce, binding, signature] = (await createSession()).split('.')
+    const payload = `${expiresAt}.${nonce}.${binding}`
+    const previousSignature = createHmac('sha256', process.env.SESSION_SECRET!)
+      .update(payload)
+      .digest('base64url')
+
+    expect(signature).not.toBe(previousSignature)
+    await expect(verifySession(`${payload}.${previousSignature}`)).resolves.toBe(false)
   })
 
   it('refuses absent, malformed or truncated values', async () => {
     const { createSession, verifySession } = await loadSession()
-    const token = createSession()
-    expect(verifySession(undefined)).toBe(false)
-    expect(verifySession('')).toBe(false)
-    expect(verifySession('a.b.c')).toBe(false)
-    expect(verifySession('a.b.c.d.e')).toBe(false)
-    expect(verifySession(token.slice(0, -1))).toBe(false)
-    expect(verifySession(`not-a-number.${token.split('.').slice(1).join('.')}`)).toBe(false)
+    const token = await createSession()
+    const values = [undefined, '', 'a.b.c', 'a.b.c.d.e', token.slice(0, -1)]
+    values.push(`not-a-number.${token.split('.').slice(1).join('.')}`)
+    for (const value of values) await expect(verifySession(value)).resolves.toBe(false)
   })
 
   it('refuses a token whose signature was replaced', async () => {
     const { createSession, verifySession } = await loadSession()
-    const [expiresAt, nonce, binding] = createSession().split('.')
-    expect(verifySession(`${expiresAt}.${nonce}.${binding}.forged`)).toBe(false)
+    const [expiresAt, nonce, binding] = (await createSession()).split('.')
+    await expect(verifySession(`${expiresAt}.${nonce}.${binding}.forged`)).resolves.toBe(false)
   })
 
   it('refuses a token whose payload was edited to extend its life', async () => {
     const { createSession, verifySession } = await loadSession()
-    const [expiresAt, nonce, binding, signature] = createSession().split('.')
+    const [expiresAt, nonce, binding, signature] = (await createSession()).split('.')
     const later = String(Number(expiresAt) + 86_400)
-    expect(verifySession(`${later}.${nonce}.${binding}.${signature}`)).toBe(false)
+    await expect(verifySession(`${later}.${nonce}.${binding}.${signature}`)).resolves.toBe(false)
   })
 
   it('refuses a token past its expiry', async () => {
     vi.useFakeTimers()
     const { createSession, verifySession } = await loadSession()
-    const token = createSession()
-    vi.advanceTimersByTime(13 * 60 * 60 * 1000)
-    expect(verifySession(token)).toBe(false)
+    vi.setSystemTime(new Date('2026-12-06T09:30:00Z'))
+    const token = await createSession()
+    vi.advanceTimersByTime(12 * 60 * 60 * 1000 - 1)
+    await expect(verifySession(token)).resolves.toBe(true)
+    vi.advanceTimersByTime(1)
+    await expect(verifySession(token)).resolves.toBe(false)
   })
 
   it('refuses a token issued against the previous password', async () => {
-    const before = await loadSession()
-    const token = before.createSession()
+    const { createSession, verifySession } = await loadSession()
+    const tokens = [await createSession(), await createSession()]
 
     process.env.ADMIN_PASSWORD = 'a completely different password'
-    const after = await loadSession()
-    expect(after.verifySession(token)).toBe(false)
+    for (const token of tokens) await expect(verifySession(token)).resolves.toBe(false)
+    await expect(verifySession(await createSession())).resolves.toBe(true)
   })
 
   it('refuses a token signed with a different secret', async () => {
-    const before = await loadSession()
-    const token = before.createSession()
+    const { createSession, verifySession } = await loadSession()
+    const token = await createSession()
 
     process.env.SESSION_SECRET = 'b'.repeat(48)
-    const after = await loadSession()
-    expect(after.verifySession(token)).toBe(false)
+    await expect(verifySession(token)).resolves.toBe(false)
+  })
+
+  it('keeps revoked sessions ended after restoring the old credentials', async () => {
+    const { createSession, revokeSession, verifySession } = await loadSession()
+    const token = await createSession()
+    await revokeSession(token)
+    vi.stubEnv('ADMIN_PASSWORD', 'a completely different password')
+    vi.stubEnv('SESSION_SECRET', 'b'.repeat(48))
+    await expect(verifySession(token)).resolves.toBe(false)
+    vi.unstubAllEnvs()
+    await expect(verifySession(token)).resolves.toBe(false)
   })
 })
 
@@ -102,16 +124,16 @@ describe('production secrets', () => {
     process.env.NODE_ENV = 'production'
     delete process.env.SESSION_SECRET
     const { createSession } = await loadSession()
-    expect(() => createSession()).toThrow(/SESSION_SECRET is required/)
+    await expect(createSession()).rejects.toThrow(/SESSION_SECRET is required/)
 
     process.env.SESSION_SECRET = 'too-short'
     const short = await loadSession()
-    expect(() => short.createSession()).toThrow(/at least 32 characters/)
+    await expect(short.createSession()).rejects.toThrow(/at least 32 characters/)
 
     process.env.SESSION_SECRET = 'a'.repeat(48)
     process.env.ADMIN_PASSWORD = 'short'
     const weak = await loadSession()
-    expect(() => weak.createSession()).toThrow(/at least 12 characters/)
+    await expect(weak.createSession()).rejects.toThrow(/at least 12 characters/)
   })
 })
 

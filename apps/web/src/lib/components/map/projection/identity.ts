@@ -110,7 +110,10 @@ function knowledgeStanding(
 
   return {
     isObserverBody,
-    hasConfirmedKnowledge: isObserverBody || knowsOwner || relatedFacts.length > 0,
+    hasConfirmedKnowledge:
+      isObserverBody ||
+      knowsOwner ||
+      relatedFacts.some((fact) => fact.kind === 'editorial' && fact.epistemicState === 'KNOWN'),
   }
 }
 
@@ -137,7 +140,9 @@ export function resolveKnowledge(
   return {
     ...records,
     ...standing,
-    hasBeliefOnly: !standing.hasConfirmedKnowledge && records.relatedBeliefs.length > 0,
+    hasBeliefOnly:
+      !standing.hasConfirmedKnowledge &&
+      (records.relatedBeliefs.length > 0 || records.relatedFacts.length > 0),
     ...observerCharacters(world, perspective?.observer ?? null),
   }
 }

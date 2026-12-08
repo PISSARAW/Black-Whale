@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { page } from '$app/stores'
+  import { MORENA_MODE_CHAPTER } from '$lib/tour/modePaths'
   import Seo from '$lib/components/Seo.svelte'
   import TourPageHeader from '$lib/components/tour/TourPageHeader.svelte'
   import { link, locale, t } from '$lib/i18n'
@@ -13,6 +15,7 @@
   }
 
   let { ship, routeHref, diningHref }: Props = $props()
+  const cap = $derived($page.data.spoilerFilter?.limit ?? Infinity)
 </script>
 
 <Seo
@@ -34,7 +37,7 @@
   )}
   scale={$t.tour.scale(shipLength(ship))}
   morenaTitle={$t.tour.morena.title}
-  morenaHref={$link('/tour/morena')}
+  morenaHref={cap >= MORENA_MODE_CHAPTER ? $link('/tour/morena') : null}
   modesTitle={$t.nav.tourModes}
   modesHref={$link('/tour/modes')}
 />
@@ -48,11 +51,11 @@
         : 'Free life · about 10 min · follow the signs and watch the reconstructed routines'}
     </small>
   </a>
-  <a href={routeHref}>
-    {$locale === 'fr'
-      ? 'Refaire le parcours de Tserriednich (chap. 418–420)'
-      : 'Replay Tserriednich’s route (ch. 418–420)'}
-  </a>
+  {#if cap >= 420}<a href={routeHref}>
+      {$locale === 'fr'
+        ? 'Refaire le parcours de Tserriednich (chap. 418–420)'
+        : 'Replay Tserriednich’s route (ch. 418–420)'}
+    </a>{/if}
 </div>
 
 <style>

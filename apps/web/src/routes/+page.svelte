@@ -8,6 +8,7 @@
   import { hunterWorkSchema, publisherSchema, websiteSchema } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
   import { LOCALE_TAGS } from '$lib/i18n/config'
+  import HomeEntrances from '$lib/components/home/HomeEntrances.svelte'
   import { PUBLIC_FEATURES } from '$lib/config/features'
 
   let { data }: { data: PageData } = $props()
@@ -56,10 +57,8 @@
     <h1 id="home-title">{$t.home.titleBrand}</h1>
     <p class="lede">{$t.home.lede}</p>
 
+    <HomeEntrances />
     <div class="hero-actions">
-      <a class="primary-action" href={$link('/ship')}>
-        {$t.home.exploreShip}<MangaIcon name="arrowUpRight" />
-      </a>
       <button
         class="film-action"
         data-hatsu-pass
@@ -85,10 +84,6 @@
 
 <div class="home-page">
   <div class="archive-summary">
-    <nav class="archive-links" aria-label={$t.layout.mainSections}>
-      <a href={$link('/ship')}>{$t.home.exploreShip}<MangaIcon name="arrowUpRight" /></a>
-      <a href={$link('/tour')}>{$t.home.walkTheShip}<MangaIcon name="arrowUpRight" /></a>
-    </nav>
     <p class="scope-copy">{$t.discovery.homeScope(data.coverage.first, data.coverage.last)}</p>
     <div class="records">
       {#if data.latestChapter}
@@ -181,7 +176,7 @@
     gap: 0.65rem;
     margin-top: 1.45rem;
   }
-  .hero-actions :is(a, button) {
+  .hero-actions button {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
@@ -193,18 +188,12 @@
     text-decoration: none;
     cursor: pointer;
   }
-  .hero-actions .primary-action {
-    background: #ead9ac;
-    color: #142028;
-    border-color: #ead9ac;
-    font-weight: 650;
-  }
   .film-action,
   .hatsu-action {
     background: #081015db;
     color: #f7f3e8;
   }
-  .hero-actions :is(a, button):hover {
+  .hero-actions button:hover {
     border-color: #f0dfb1;
     box-shadow: 0 0 0 1px #f0dfb1;
   }
@@ -216,28 +205,14 @@
   .archive-summary {
     margin-block: 0 1.75rem;
   }
-  .archive-links,
   .records {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.8rem 2rem;
   }
-  .archive-links a {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    min-height: 44px;
-    border-top: 1px solid var(--line-default);
-    color: inherit;
-    font-size: 0.9rem;
-    text-decoration: none;
-  }
-  .archive-links a:hover {
-    color: var(--accent-gold-bright);
-  }
   .scope-copy {
     max-width: 38rem;
-    margin: 0.55rem 0 1.2rem;
+    margin: 1.3rem 0 1.2rem;
     color: var(--text-muted);
     font-size: 0.85rem;
     line-height: 1.7;

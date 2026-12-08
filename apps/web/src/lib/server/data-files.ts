@@ -51,6 +51,7 @@ export interface CatalogCharacter {
   description?: string
   factionId?: string | null
   firstAppearanceChapterId?: string | null
+  identityRevealedInChapterId?: string
   canonStatus?: string
   /** Absent once the reader's spoiler cap sits below the chapter that reveals it. */
   beyondLineage?: BeyondLineage

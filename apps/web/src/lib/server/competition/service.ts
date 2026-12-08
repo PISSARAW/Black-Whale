@@ -1,9 +1,11 @@
+import { admitsFighters, type ReadableFighters } from '$lib/fighting/readingLimit'
 import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
 import { PVP_RULESET, type PvpSession } from '$lib/fighting/pvp/types'
 import type {
   OnlinePlayer,
   OnlinePreferences,
   OnlineSeries,
+  OnlineTicket,
   OnlineView,
 } from '$lib/fighting/online/types'
 import { ClashPvpError, type ClashPvpRegistry } from '../clashPvp'
@@ -63,7 +65,12 @@ export class ClashCompetition {
   probe(profile: RankedProfile) {
     return this.queue.probe(profile)
   }
-  enqueue(profile: RankedProfile, options: OnlinePreferences & { nonce: string }) {
+  enqueue(
+    profile: RankedProfile,
+    options: OnlinePreferences & { nonce: string },
+    reading: ReadableFighters = null,
+  ) {
+    requireCompetition(admitsFighters(reading, [options.fighter]), 'READING_LIMIT')
     this.queue.sweep()
     requireCompetition(!this.active(profile.id) && !scheduled(this.store.data, profile.id), 'BUSY')
     requireCompetition(!this.queue.tickets.has(profile.id), 'BUSY')
@@ -72,6 +79,7 @@ export class ClashCompetition {
     requireCompetition(rtt <= options.maxRtt, 'CONNECTION')
     const ticket = {
       ...options,
+      readerFighters: reading,
       profile: { ...profile },
       rtt,
       measuredAt: this.now(),
@@ -86,12 +94,14 @@ export class ClashCompetition {
       this.queue.tickets.delete(profile.id)
       throw error
     }
-    return this.view(profile)
+    return this.view(profile, reading)
   }
-  refreshProbe(profile: RankedProfile, nonce: string) {
+  refreshProbe(profile: RankedProfile, nonce: string, reading: ReadableFighters = null) {
     const rtt = this.queue.measure(profile, nonce),
       ticket = this.queue.tickets.get(profile.id)
     requireCompetition(ticket, 'NOT_FOUND')
+    requireCompetition(admitsFighters(reading, [ticket.fighter]), 'READING_LIMIT')
+    ticket.readerFighters = reading
     requireCompetition(rtt <= ticket.maxRtt, 'CONNECTION')
     ticket.rtt = rtt
     ticket.measuredAt = this.now()
@@ -101,48 +111,56 @@ export class ClashCompetition {
   cancel(profile: RankedProfile) {
     this.queue.tickets.delete(profile.id)
   }
-  view(profile: RankedProfile): OnlineView {
+  view(profile: RankedProfile, reading: ReadableFighters = null): OnlineView {
     this.queue.sweep()
-    const ticket = this.queue.tickets.get(profile.id)
-    if (ticket) {
-      ticket.seenAt = this.now()
-      this.pair(profile.id)
-    }
+    const ticket = this.refreshTicket(profile.id, reading)
     let series = this.active(profile.id)
     if (series?.current) this.poll(series.current)
     series = this.active(profile.id)
     flushCompetitionRanking(this.store, this.options.seasons)
-    const visible = this.active(profile.id) ?? this.latest(profile.id)
+    const visible = readableSeries(series ?? this.latest(profile.id), reading)
     return {
       profile: { ...profile },
-      ticket:
-        ticket && !series
-          ? {
-              queue: ticket.queue,
-              rtt: ticket.rtt,
-              maxRtt: ticket.maxRtt,
-              joinedAt: ticket.joinedAt,
-            }
-          : null,
+      ticket: ticketSummary(ticket, series),
       series: visible ? structuredClone(visible) : null,
+      ...(series && !visible && { hiddenSeries: true }),
       session: this.ownSession(profile.id, visible?.current),
-      history: competitionHistory(this.store.data, profile),
-      statistics: competitionStatistics(this.store.data, profile),
-      tournaments: this.store.data.tournaments
-        .filter((t) => t.players.some((p) => p.id === profile.id))
-        .map((t) => publicTournament(this.store.data, t.id)!),
+      history: competitionHistory(this.store.data, profile, reading),
+      statistics: competitionStatistics(this.store.data, profile, reading),
+      tournaments: this.visibleTournaments(profile.id, reading),
     }
   }
-  continue(profile: RankedProfile) {
+  private refreshTicket(id: string, reading: ReadableFighters) {
+    const ticket = this.queue.tickets.get(id)
+    if (!ticket) return undefined
+    if (!admitsFighters(reading, [ticket.fighter])) {
+      this.queue.tickets.delete(id)
+      return undefined
+    }
+    ticket.readerFighters = reading
+    ticket.seenAt = this.now()
+    this.pair(id)
+    return ticket
+  }
+  private visibleTournaments(id: string, reading: ReadableFighters) {
+    return this.store.data.tournaments
+      .filter((entry) => entry.players.some((player) => player.id === id))
+      .flatMap((entry) => {
+        const visible = publicTournament(this.store.data, entry.id, reading)
+        return visible ? [visible] : []
+      })
+  }
+  continue(profile: RankedProfile, reading: ReadableFighters = null) {
     const series = this.active(profile.id)
     requireCompetition(series, 'NOT_FOUND')
+    requireCompetition(seriesIsReadable(series, reading), 'READING_LIMIT')
     if (series.current) this.poll(series.current)
     const current = this.active(profile.id)
     requireCompetition(current, 'NOT_READY')
     if (!current.current) this.openGame(current)
-    return this.view(profile)
+    return this.view(profile, reading)
   }
-  withdraw(profile: RankedProfile) {
+  withdraw(profile: RankedProfile, reading: ReadableFighters = null) {
     const series = this.active(profile.id)
     requireCompetition(series, 'NOT_FOUND')
     if (!series.current) this.openGame(series)
@@ -150,7 +168,7 @@ export class ClashCompetition {
     const session = this.ownSession(profile.id, current.current)
     requireCompetition(session, 'NOT_READY')
     this.options.registry.leave(session.matchId, session.token)
-    return this.view(profile)
+    return this.view(profile, reading)
   }
   report(
     profile: RankedProfile,
@@ -181,14 +199,16 @@ export class ClashCompetition {
   }
   createTournament(
     profile: RankedProfile,
-    options: { name: string; fighter: OnlinePlayer['fighter'] },
+    options: { name: string; fighter: OnlinePlayer['fighter']; reading?: ReadableFighters },
   ) {
+    requireCompetition(admitsFighters(options.reading ?? null, [options.fighter]), 'READING_LIMIT')
     this.available(profile.id)
     return this.store.transact((data) =>
       addTournament(data, {
         id: this.random(),
         secret: this.random(),
         profile: { ...profile, fighter: options.fighter },
+        reading: options.reading,
         name: options.name,
         now: this.now(),
       }),
@@ -196,14 +216,21 @@ export class ClashCompetition {
   }
   joinTournament(
     profile: RankedProfile,
-    options: { id: string; secret: string; fighter: OnlinePlayer['fighter'] },
+    options: {
+      id: string
+      secret: string
+      fighter: OnlinePlayer['fighter']
+      reading?: ReadableFighters
+    },
   ) {
+    requireCompetition(admitsFighters(options.reading ?? null, [options.fighter]), 'READING_LIMIT')
     this.available(profile.id)
     this.store.transact((data) =>
       joinTournament(data, {
         id: options.id,
         secret: options.secret,
         profile: { ...profile, fighter: options.fighter },
+        reading: options.reading,
       }),
     )
   }
@@ -213,14 +240,21 @@ export class ClashCompetition {
   cancelTournament(profile: RankedProfile, id: string) {
     this.store.transact((data) => cancelTournament(data, profile, id))
   }
-  tournament(id: string) {
-    return publicTournament(this.store.data, id)
+  tournament(id: string, reading: ReadableFighters = null) {
+    return publicTournament(this.store.data, id, reading)
   }
-  playTournament(profile: RankedProfile, id: string) {
+  playTournament(profile: RankedProfile, id: string, reading: ReadableFighters = null) {
     const tournament = this.store.data.tournaments.find((t) => t.id === id)
     requireCompetition(
       tournament && tournament.players.some((p) => p.id === profile.id),
       'UNAUTHORIZED',
+    )
+    requireCompetition(
+      admitsFighters(
+        reading,
+        tournament.players.map((player) => player.fighter),
+      ),
+      'READING_LIMIT',
     )
     const bout = currentBout(tournament, profile.id)
     requireCompetition(bout, 'NOT_READY')
@@ -235,7 +269,7 @@ export class ClashCompetition {
       series = this.newSeries(players, { queue: 'casual', tournament: { id, bout: bout.id } })
     }
     if (!series.current) this.openGame(series)
-    return this.view(profile)
+    return this.view(profile, reading)
   }
   private pair(id: string) {
     const ticket = this.queue.tickets.get(id)
@@ -334,4 +368,21 @@ export class ClashCompetition {
       'BUSY',
     )
   }
+}
+
+function seriesIsReadable(series: OnlineSeries, reading: ReadableFighters) {
+  return admitsFighters(
+    reading,
+    series.players.map((player) => player.fighter),
+  )
+}
+
+function readableSeries(series: OnlineSeries | undefined, reading: ReadableFighters) {
+  return series && seriesIsReadable(series, reading) ? series : null
+}
+
+function ticketSummary(ticket?: OnlineTicket, series?: OnlineSeries): OnlineView['ticket'] {
+  if (!ticket || series) return null
+  const { queue, rtt, maxRtt, joinedAt } = ticket
+  return { queue, rtt, maxRtt, joinedAt }
 }

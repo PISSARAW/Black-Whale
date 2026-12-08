@@ -1,0 +1,73 @@
+html:has(#site-navigation-dialog[open]) {
+  overflow: hidden;
+}
+
+#site-navigation-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+#site-navigation-dialog.menu-overlay::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+#site-navigation-dialog.palette-overlay[open] {
+  display: grid;
+  place-items: start center;
+  padding: clamp(2.5rem, 13dvh, 8rem) 1rem 1rem;
+}
+
+#site-navigation-dialog.palette-overlay::backdrop {
+  background: rgb(2 5 7 / 72%);
+  backdrop-filter: blur(14px);
+}
+
+#site-navigation-dialog .site-menu {
+  position: absolute;
+  inset: var(--header-height) 0 0 auto;
+  width: min(27rem, 100%);
+  border-left: 1px solid var(--line-default);
+  background: var(--surface-deep);
+}
+
+#site-navigation-dialog .menu-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+#site-navigation-dialog .menu-close {
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+#site-navigation-dialog .menu-search {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.85rem;
+}

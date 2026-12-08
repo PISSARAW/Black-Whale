@@ -9,6 +9,7 @@ import {
   buildAffiliations,
   buildCharacterProfile,
   buildRoleHistory,
+  isVisibleAtSpoilerLimit,
   maskUndatedCharacterProfile,
   readFirstAppearanceChapter,
   type AbilityRecord,
@@ -101,11 +102,7 @@ export const load: PageServerLoad = localizedLoad(
     if (!jsonCharacter) throw error(404, 'Character not found')
 
     const firstVisibleChapterNumber = readFirstAppearanceChapter(jsonCharacter)
-    if (
-      spoilerLimit !== null &&
-      firstVisibleChapterNumber !== null &&
-      firstVisibleChapterNumber > spoilerLimit
-    ) {
+    if (!isVisibleAtSpoilerLimit(jsonCharacter, spoilerLimit ?? undefined)) {
       throw error(404, 'Character not found')
     }
 

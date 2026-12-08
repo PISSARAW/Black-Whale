@@ -51,6 +51,7 @@ describe('connection and identity filters', () => {
       for (const profile of f.profiles.slice(0, 2)) {
         if (!f.service.view(profile).ticket) continue
         const { nonce } = f.service.probe(profile)
+        f.advance(25)
         f.service.refreshProbe(profile, nonce)
       }
     }
@@ -69,4 +70,24 @@ describe('connection and identity filters', () => {
     f.service.refreshProbe(f.profiles[0], nonce)
     expect(f.service.view(f.profiles[0]).series).not.toBeNull()
   })
+})
+
+it('matches only rosters compatible with both readers', () => {
+  const f = competitionFixture()
+  function enqueue(
+    index: number,
+    fighter: 'hisoka' | 'kurapika' | 'lynch',
+    reading: ('hisoka' | 'kurapika')[] | null,
+  ) {
+    const profile = f.profiles[index]
+    const { nonce } = f.service.probe(profile)
+    f.advance(25)
+    return f.service.enqueue(profile, { nonce, fighter, queue: 'casual', maxRtt: 300 }, reading)
+  }
+  expect(enqueue(0, 'hisoka', ['hisoka', 'kurapika']).ticket).not.toBeNull()
+  expect(enqueue(1, 'lynch', null).ticket).not.toBeNull()
+  expect(enqueue(2, 'kurapika', null).series?.players.map(({ fighter }) => fighter)).toEqual([
+    'hisoka',
+    'kurapika',
+  ])
 })

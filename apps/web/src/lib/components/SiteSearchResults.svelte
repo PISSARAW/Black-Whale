@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '$lib/i18n'
   import type { SearchResponse } from '$lib/search/types'
+  import { searchResultId, searchResultsId } from '$lib/search/resultFocus'
 
   let {
     response,
@@ -32,12 +33,16 @@
       {#if response.mode === 'fallback'}<p>{$t.palette.site.fallback}</p>{/if}
     {/if}
   </div>
-  {#if response}
-    <ol>
+  {#if response?.results.length}
+    <ol id={searchResultsId} role="listbox" aria-label={$t.palette.site.title}>
       {#each response.results as result, index (result.id)}
-        <li>
+        <li role="presentation">
           <button
             type="button"
+            role="option"
+            id={searchResultId(index)}
+            aria-selected={index === cursor}
+            tabindex="-1"
             class:current={index === cursor}
             onclick={() => onPick(result.href)}
           >

@@ -5,7 +5,6 @@ import { dataChunks } from './build-tools/dataChunks'
 import { manualChunks } from './build-tools/manualChunks'
 import { clientChunks } from './build-tools/clientChunks'
 import { bundleBudget } from './build-tools/bundleBudget'
-import { clashSocket } from './build-tools/clashSocket'
 
 const require = createRequire(import.meta.url)
 const threeSource = require.resolve('three/src/Three.js')
@@ -38,5 +37,5 @@ export default defineConfig(({ isSsrBuild }) => ({
   // html-to-image publishes extensionless ESM imports. Bundle it for SSR so
   // Node never has to resolve those browser-oriented specifiers itself.
   ssr: { noExternal: ['html-to-image'] },
-  plugins: [...dataChunks(), sveltekit(), clientChunks(), bundleBudget(), clashSocket()],
+  plugins: [...dataChunks(), sveltekit(), clientChunks(), bundleBudget()],
 }))

@@ -34,6 +34,8 @@ export const cinemaCopy = {
     rss: 'Subscribe via RSS',
     notice:
       'Unofficial fan adaptations of Hunter × Hunter, created by Yoshihiro Togashi and published by Shueisha.',
+    readerLimit: (chapter: number) => `Films through chapter ${chapter}`,
+    empty: 'No films are available at your current reading limit.',
     recommendation: 'From Black Whale Cinema',
   },
   fr: {
@@ -68,6 +70,8 @@ export const cinemaCopy = {
     rss: 'S’abonner au flux RSS',
     notice:
       'Adaptations non officielles de Hunter × Hunter, créé par Yoshihiro Togashi et publié par Shueisha.',
+    readerLimit: (chapter: number) => `Films jusqu’au chapitre ${chapter}`,
+    empty: 'Aucun film disponible avec votre limite de lecture actuelle.',
     recommendation: 'À voir dans Black Whale Cinéma',
   },
 } as const

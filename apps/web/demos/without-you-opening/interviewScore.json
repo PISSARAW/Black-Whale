@@ -1,0 +1,27 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "mizaistom",
+      "at": 3.43,
+      "text": "The passages are guarded. How did you get to Tier 3?",
+      "speed": 0.94,
+      "quiet": true
+    },
+    {
+      "speaker": "fugetsu",
+      "at": 8.37,
+      "text": "I’ll only talk to Kacho.",
+      "speed": 0.93,
+      "quiet": true
+    },
+    {
+      "speaker": "mizaistom",
+      "at": 10.73,
+      "text": "You can only meet at the banquet. This stays between us. I want to help you both.",
+      "speed": 1.0,
+      "quiet": true
+    }
+  ]
+}

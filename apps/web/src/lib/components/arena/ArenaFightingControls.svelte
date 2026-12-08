@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { ARENA_FIGHTERS, arenaMoveLabels } from '$lib/arena/fighting'
+  import { page } from '$app/stores'
+  import { readableRoster } from '$lib/fighting/readableRoster'
+  import { arenaMoveLabels } from '$lib/arena/fighting'
   import type { ArenaDirection } from '$lib/arena/moveSlot'
   import type { BodyZone } from '$lib/combat/types'
   import type { FighterId, MoveAction } from '$lib/fighting/types'
@@ -59,7 +61,7 @@
           aria-label={french ? 'Personnage incarné' : 'Player fighter'}
           onchange={(event) => onPlayerChange(event.currentTarget.value as FighterId)}
         >
-          {#each ARENA_FIGHTERS as fighter (fighter.id)}
+          {#each readableRoster($page.data.playable?.fighters) as fighter (fighter.id)}
             <option value={fighter.id}>{fighter.name}</option>
           {/each}
         </select>
@@ -72,7 +74,7 @@
           aria-label={french ? 'Personnage adverse' : 'Opponent fighter'}
           onchange={(event) => onOpponentChange(event.currentTarget.value as FighterId)}
         >
-          {#each ARENA_FIGHTERS as fighter (fighter.id)}
+          {#each readableRoster($page.data.playable?.fighters) as fighter (fighter.id)}
             <option value={fighter.id}>{fighter.name}</option>
           {/each}
         </select>

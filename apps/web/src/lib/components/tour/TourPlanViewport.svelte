@@ -7,7 +7,14 @@
   let props: ComponentProps<typeof TourMinimap> = $props()
   let viewport: HTMLDivElement
   let controller: ReturnType<typeof panzoom> | undefined
-  let percent = $state(100)
+  let scale = $state(1)
+  const percent = $derived(Math.round(scale * 100))
+  const directions = [
+    { key: 'ArrowLeft', label: 'panLeft', glyph: '←', x: -1, y: 0 },
+    { key: 'ArrowUp', label: 'panUp', glyph: '↑', x: 0, y: -1 },
+    { key: 'ArrowDown', label: 'panDown', glyph: '↓', x: 0, y: 1 },
+    { key: 'ArrowRight', label: 'panRight', glyph: '→', x: 1, y: 0 },
+  ] as const
   let origin = { x: 0, y: 0 }
   let dragged = false
 
@@ -21,6 +28,20 @@
     controller?.zoomTo(viewport.clientWidth / 2, viewport.clientHeight / 2, factor)
   }
 
+  function pan({ x, y }: (typeof directions)[number]) {
+    if (!controller || controller.getTransform().scale <= 1) return
+    // Move the drawing opposite to the part of the plan the visitor is seeking.
+    controller.moveBy(-x * viewport.clientWidth * 0.35, -y * viewport.clientHeight * 0.35, false)
+  }
+
+  function panWithKey(event: KeyboardEvent) {
+    const direction = directions.find(({ key }) => key === event.key)
+    if (!direction || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    event.stopPropagation()
+    pan(direction)
+  }
+
   function attach(element: HTMLDivElement) {
     const instance = panzoom(element, {
       minZoom: 1,
@@ -29,9 +50,10 @@
       boundsPadding: 1,
       zoomDoubleClickSpeed: 1,
       filterKey: () => true,
+      disableKeyboardInteraction: true,
     })
     controller = instance
-    instance.on('transform', () => (percent = Math.round(instance.getTransform().scale * 100)))
+    instance.on('transform', () => (scale = instance.getTransform().scale))
     const observer = new ResizeObserver(reset)
     // The action mounts before the parent bind:this assignment is flushed.
     observer.observe(element.parentElement ?? element)
@@ -72,32 +94,47 @@
   >
     <div class="pan-surface" use:attach><TourMinimap {...props} fill /></div>
   </div>
-  <div class="zoom-controls" role="group" aria-label={$tourWords.mapControls}>
-    <button
-      type="button"
-      onclick={() => zoom(1 / 1.4)}
-      aria-label={$tourWords.zoomOut}
-      disabled={percent <= 100}>−</button
-    >
-    <button
-      type="button"
-      class="reset"
-      onclick={reset}
-      title={$tourWords.reset}
-      aria-label={$tourWords.reset}>{percent}% <span aria-hidden="true">↺</span></button
-    >
-    <button
-      type="button"
-      onclick={() => zoom(1.4)}
-      aria-label={$tourWords.zoomIn}
-      disabled={percent >= 800}>+</button
-    >
+  <div class="plan-controls">
+    <div class="control-group" role="group" aria-label={$tourWords.mapControls}>
+      <button
+        type="button"
+        onclick={() => zoom(1 / 1.4)}
+        aria-label={$tourWords.zoomOut}
+        disabled={scale <= 1}>−</button
+      >
+      <button
+        type="button"
+        class="reset"
+        onclick={reset}
+        title={$tourWords.reset}
+        aria-label={$tourWords.reset}>{percent}% <span aria-hidden="true">↺</span></button
+      >
+      <button
+        type="button"
+        onclick={() => zoom(1.4)}
+        aria-label={$tourWords.zoomIn}
+        disabled={scale >= 8}>+</button
+      >
+    </div>
+    <div class="control-group" role="group" aria-label={$tourWords.panControls}>
+      {#each directions as direction (direction.key)}
+        <button
+          type="button"
+          aria-label={$tourWords[direction.label]}
+          title={$tourWords[direction.label]}
+          disabled={scale <= 1}
+          onclick={() => pan(direction)}
+          onkeydown={panWithKey}><span aria-hidden="true">{direction.glyph}</span></button
+        >
+      {/each}
+    </div>
   </div>
 </div>
 
 <style>
   .plan-viewport {
-    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
     min-width: 0;
     min-height: 0;
     height: 100%;
@@ -127,18 +164,24 @@
     height: 0;
     padding: 0;
   }
-  .zoom-controls {
-    position: absolute;
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
+  .plan-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem 0.6rem;
+    padding: 0.3rem;
+    background: #101115;
+    border-top: 1px solid var(--line-default);
+  }
+  .control-group {
     display: flex;
     align-items: center;
     border: 1px solid #454136;
     border-radius: 5px;
-    overflow: hidden;
     background: #18191d;
-    box-shadow: 0 6px 24px #0008;
+  }
+  .control-group button + button {
+    border-inline-start: 1px solid var(--line-default);
   }
   button {
     min-width: 44px;
@@ -146,6 +189,9 @@
     padding: 0.5rem;
     color: var(--text-primary);
     font-size: 1.1rem;
+  }
+  button:focus-visible {
+    outline-offset: -3px;
   }
   button:hover {
     background: #2b2a25;
@@ -156,7 +202,6 @@
   }
   .reset {
     min-width: 90px;
-    border-inline: 1px solid var(--line-default);
     font-size: 0.75rem;
   }
   .reset span {

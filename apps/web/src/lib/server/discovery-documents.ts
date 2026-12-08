@@ -23,7 +23,7 @@ const copy = {
   en: {
     summary:
       'Unofficial, non-commercial Hunter × Hunter archive about the Succession Contest, the Black Whale voyage and its passengers.',
-    scope: `The archive spans chapters ${firstChapter}–${latestDiscoveryChapter}, with character dossiers, Nen rules, chapter citations and a chronology of the voyage. The site also offers an interactive ship map, a 3D reconstruction, playable scenarios and fan films. The source register documents the evidence and uncertainty behind the reconstruction. Playable scenarios and films are fan interpretations.`,
+    scope: `The archive documents a selection from chapters ${firstChapter}–${latestDiscoveryChapter}, with character dossiers, Nen rules, chapter citations and a chronology of the voyage. The site also offers an interactive ship map, a 3D reconstruction, playable scenarios and fan films. The source register documents the evidence and uncertainty behind the reconstruction. Playable scenarios and films are fan interpretations.`,
     indexes: 'Reference archives',
     experiences: 'Map, tour and fan projects',
     method: 'Editorial method and sources',
@@ -43,7 +43,7 @@ const copy = {
   fr: {
     summary:
       'Archive non officielle et non commerciale de Hunter × Hunter consacrée à la Guerre de Succession, au voyage du Black Whale et à ses passagers.',
-    scope: `L’archive couvre les chapitres ${firstChapter} à ${latestDiscoveryChapter}. Elle réunit des fiches de personnages, des règles de Nen, des références aux chapitres et une chronologie du voyage. Le site propose aussi une carte interactive, une reconstitution 3D du navire, des scénarios jouables et des films de fans. Le registre de sources documente les éléments établis et les incertitudes de la reconstitution. Les scénarios jouables et les films sont des interprétations de fans.`,
+    scope: `L’archive documente une sélection de chapitres entre le ${firstChapter} et le ${latestDiscoveryChapter}. Elle réunit des fiches de personnages, des règles de Nen, des références aux chapitres et une chronologie du voyage. Le site propose aussi une carte interactive, une reconstitution 3D du navire, des scénarios jouables et des films de fans. Le registre de sources documente les éléments établis et les incertitudes de la reconstitution. Les scénarios jouables et les films sont des interprétations de fans.`,
     indexes: 'Archives de référence',
     experiences: 'Carte, visite et projets de fans',
     method: 'Méthode éditoriale et sources',

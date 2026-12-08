@@ -110,7 +110,6 @@
         {$locale === 'fr' ? 'PvP · Créer un duel privé' : 'PvP · Create a private duel'}
       </a>
     </nav>
-
     <nav class="campaign-picker" aria-label={$locale === 'fr' ? 'Campagne' : 'Campaign'}>
       {#each ARENA_CAMPAIGN as mission (mission.id)}
         {@const status = missionStatus(mission, profile)}

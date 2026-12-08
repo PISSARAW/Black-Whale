@@ -1,0 +1,11 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    { "speaker": "kaiser", "at": 0.32, "text": "All right. I’ll get things ready.", "speed": 0.96 },
+    { "speaker": "kaiser", "at": 3.20, "text": "Use the visits to get as many princes as you can to attend the next banquet.", "speed": 1.03 },
+    { "speaker": "melody-thought", "at": 8.29, "text": "What if it’s a prince who never asked to see me?", "speed": 0.98, "quiet": true },
+    { "speaker": "kacho", "at": 12.24, "text": "I’ll do my part. I’ll need Getty’s help.", "speed": 0.97 },
+    { "speaker": "kacho-thought", "at": 16.19, "text": "First, I’ll have to tell her I’m supposed to be dead.", "speed": 0.96, "quiet": true }
+  ]
+}

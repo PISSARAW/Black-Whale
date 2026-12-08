@@ -1,0 +1,20 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "fugetsu-thought",
+      "at": 7.08,
+      "text": "I wished I could see Kacho, and the door appeared. It vanished when I came back.",
+      "speed": 1.14,
+      "quiet": true
+    },
+    {
+      "speaker": "fugetsu-thought",
+      "at": 11.79,
+      "text": "Please. Open a door to Kacho's room.",
+      "speed": 0.95,
+      "quiet": true
+    }
+  ]
+}

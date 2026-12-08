@@ -1,6 +1,11 @@
 import type { ArcadeFighter } from './types'
 import type { BodyPlan } from './fightPose'
 
+export function gumResuscitationJointAngles(frame: number) {
+  const chest = Math.sin(frame * 0.7) * 0.085
+  return { chest, head: -0.08 - Math.abs(chest) }
+}
+
 /** Pulse the shared chest joint; simulation frames, never render time, drive the pump. */
 export function gumResuscitationBodyPlan(
   body: ArcadeFighter,
@@ -8,12 +13,12 @@ export function gumResuscitationBodyPlan(
 ): BodyPlan | null {
   const frame = body.gumResuscitationFrame
   if (frame === undefined || !ordinary) return ordinary
-  const pump = Math.sin(frame * 0.7) * 0.085
+  const { chest, head } = gumResuscitationJointAngles(frame)
   return {
     ...ordinary,
     key: 'gum-resuscitation',
     blend: 0,
-    pose: { ...ordinary.pose, chest: [pump, 0, 0], head: [-0.08 - Math.abs(pump), 0, 0] },
+    pose: { ...ordinary.pose, chest: [chest, 0, 0], head: [head, 0, 0] },
   }
 }
 export const GUM_RESUSCITATION_STATUS = {

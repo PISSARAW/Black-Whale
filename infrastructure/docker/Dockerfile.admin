@@ -10,6 +10,7 @@ RUN pnpm turbo build --filter=@black-whale/admin
 FROM node:20-alpine AS runner
 RUN apk add --no-cache openssl libc6-compat
 WORKDIR /app
+LABEL org.black-whale.admin-session-registry=1
 
 # See Dockerfile.web: the runtime image carries the built server and what it
 # opens, not the checkout it was built from. This one matters more — the

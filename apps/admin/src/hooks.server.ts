@@ -2,8 +2,6 @@ import type { Handle, HandleServerError } from '@sveltejs/kit'
 import { ADMIN_SESSION_COOKIE, verifySession } from '$lib/server/session'
 import { describeError, errorReference, log } from '$lib/server/log'
 
-const publicPaths = new Set(['/login', '/health'])
-
 function harden(response: Response): Response {
   response.headers.set('x-content-type-options', 'nosniff')
   response.headers.set('x-frame-options', 'DENY')
@@ -19,12 +17,29 @@ function harden(response: Response): Response {
   return response
 }
 
+function unavailable(path: string): Response {
+  const reference = errorReference()
+  log.error('admin session verification unavailable', { reference, path })
+  return harden(new Response('Service unavailable', { status: 503 }))
+}
+
 export const handle: Handle = async ({ event, resolve }) => {
-  const authenticated = verifySession(event.cookies.get(ADMIN_SESSION_COOKIE))
+  const path = event.url.pathname
+  // Logout handles the cookie itself so even an ended session can be cleared.
+  if (path === '/health' || (path === '/logout' && event.request.method === 'POST')) {
+    event.locals.authenticated = false
+    return harden(await resolve(event))
+  }
+  let authenticated: boolean
+  try {
+    authenticated = await verifySession(event.cookies.get(ADMIN_SESSION_COOKIE))
+  } catch {
+    return unavailable(path)
+  }
   event.locals.authenticated = authenticated
 
-  if (!authenticated && !publicPaths.has(event.url.pathname)) {
-    if (event.url.pathname.startsWith('/api/')) {
+  if (!authenticated && path !== '/login') {
+    if (path.startsWith('/api/')) {
       return harden(
         new Response(JSON.stringify({ message: 'Unauthorized' }), {
           status: 401,
@@ -37,7 +52,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     return harden(
       new Response(null, {
         status: 303,
-        headers: { location: `/login?next=${encodeURIComponent(event.url.pathname)}` },
+        headers: { location: `/login?next=${encodeURIComponent(path)}` },
       }),
     )
   }

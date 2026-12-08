@@ -55,7 +55,13 @@ export default defineConfig({
       url: `http://127.0.0.1:${WEB_PORT}/health`,
       reuseExistingServer: !process.env.CI,
       timeout: 300_000,
-      env: { PORT: String(WEB_PORT), HOST: '127.0.0.1', ORIGIN: `http://127.0.0.1:${WEB_PORT}` },
+      env: {
+        PORT: String(WEB_PORT),
+        HOST: '127.0.0.1',
+        ORIGIN: `http://127.0.0.1:${WEB_PORT}`,
+        // Select the local MP4 for the cinema playback tests.
+        CINEMA_YOUTUBE_CHANNEL_ID: 'local-e2e',
+      },
     },
     {
       command: `pnpm --filter @black-whale/admin build && pnpm --filter @black-whale/admin exec node build/index.js`,

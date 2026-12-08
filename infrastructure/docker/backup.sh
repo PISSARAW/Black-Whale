@@ -120,7 +120,7 @@ while true; do
   timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
 
   # The full dump: the safety net, kept on the host's own volume.
-  if dump_to "/backups/${POSTGRES_DB}_${timestamp}.sql.gz"; then
+  if dump_to "/backups/${POSTGRES_DB}_${timestamp}.sql.gz" --exclude-table-data='public."AdminSession"'; then
     # Retention only ever runs behind a dump that succeeded. Rotating after a
     # failed run would spend the retention window deleting good backups and
     # keeping nothing.

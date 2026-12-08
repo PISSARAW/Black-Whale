@@ -1,0 +1,20 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "melody-thought",
+      "at": 12.59,
+      "text": "She's doing everything she can to survive.",
+      "speed": 0.96,
+      "quiet": true
+    },
+    {
+      "speaker": "melody-thought",
+      "at": 16.06,
+      "text": "I'll save her. Whatever it takes.",
+      "speed": 0.94,
+      "quiet": true
+    }
+  ]
+}

@@ -2,7 +2,8 @@ import { humanAnimationRig } from '../../tour/humanAnimation'
 import { applyFightPose, borrowFightRig } from '../fightRig'
 import type { Turn } from '../fightPose'
 import type { VictoryActor, VictoryContext } from './types'
-import { bashoBeat } from './bashoTrack'
+import { bashoBeat, BASHO_TIMING as T } from './bashoTrack'
+import { ease } from './resources'
 
 function chest(context: VictoryContext, actor: VictoryActor, turn: Turn) {
   const human = humanAnimationRig(actor.root.children[0])
@@ -14,10 +15,19 @@ function chest(context: VictoryContext, actor: VictoryActor, turn: Turn) {
   applyFightPose(rig, { chest: turn }, 1)
   actor.root.updateWorldMatrix(true, true)
 }
-export function bashoBodies(context: VictoryContext) {
-  if (context.age >= 420) return
+export function bashoBodies(context: VictoryContext, slip: number) {
   const beat = bashoBeat(context.age)
-  const recoil = Math.max(0, 1 - Math.abs(beat.delta - 6) / 20) * Number(context.age >= 216)
-  chest(context, context.hero, [beat.extension * 0.09, -beat.extension * 0.25, 0])
-  chest(context, context.victim, [recoil * 0.36, recoil * 0.1, 0])
+  const recoil = ease(beat.delta / 5) * (1 - ease(Math.max(0, beat.delta - 5) / 38))
+  const reach = ease((context.age - T.dodge + 13) / 29) * (1 - ease((context.age - 794) / 29))
+  const breath = Math.sin(context.age * 0.052) * 0.016
+  chest(context, context.hero, [
+    breath + beat.extension * 0.12 - slip * 0.14,
+    -beat.extension * 0.23 + slip * 0.08,
+    -slip * 0.17,
+  ])
+  chest(context, context.victim, [
+    recoil * 0.28 - reach * 0.15,
+    reach * 0.27 + recoil * 0.13,
+    recoil * 0.08,
+  ])
 }

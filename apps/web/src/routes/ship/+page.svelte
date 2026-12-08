@@ -44,6 +44,7 @@
       mapState.filters.factions.length +
       Number(mapState.filters.beyondLineage !== 'all'),
   )
+  let eventSourceId = $derived(data.events.find(({ id }) => id === data.selectedEventId)?.sourceId)
   let panelTitle = $derived(panel ? $t.ship.workspace[panel] : '')
   let profiles = $derived($t.ship.tiers as Record<string, { title: string }>)
   let locationName = $derived(
@@ -151,6 +152,11 @@
     <div>
       <h1>Black Whale <em>01</em></h1>
       <p>{$t.ship.workspace.intro}</p>
+      {#if eventSourceId}
+        <a data-hatsu-pass href={$link(`/timeline#event-${eventSourceId}`)}
+          >{$t.discovery.event.openTimeline} →</a
+        >
+      {/if}
     </div>
     <span class="ship-heading-caption">{$t.ship.breadcrumb}</span>
   </header>

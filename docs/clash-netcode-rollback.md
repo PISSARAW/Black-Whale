@@ -15,9 +15,10 @@
 >
 > **Définition de « réussi ».** Voir la section [Critères d'acceptation](#critères-dacceptation).
 
-## Salon privé expérimental
+## Ancien salon privé expérimental
 
-L’option **Rollback expérimental** se trouve sur la page des invitations privées de Clash.
+Le salon expérimental est hors ligne dans l’application web. Cette section
+décrit le fonctionnement de la version expérimentale et de son banc isolé.
 Les deux places confirment la configuration au début de chaque manche. Le relais WebSocket
 transmet les entrées par frame, avec un délai partagé de deux frames et une fenêtre de huit.
 Les appuis ponctuels restent en file pendant une attente, jusqu’à leur affectation à une frame.
@@ -38,9 +39,10 @@ Le profil Performance sert de défaut dans le salon expérimental en l’absence
 graphique enregistré. Le sol du décor principal réutilise son reflet entre deux rafraîchissements
 et suspend le reflet lorsque les deux vues sont actives.
 
-Le parcours réel invitation → reconnexion → deux manches → verdict se vérifie avec
-`pnpm --filter @black-whale/web exec node scripts/check-fighting-private-rollback.mjs`.
-Le script utilise deux instances de Chrome. `CLASH_TEST_URL` permet de viser un serveur déjà lancé.
+Le banc navigateur historique couvre invitation, reconnexion, deux manches et
+verdict. Il utilise deux instances de Chrome et exige que `CLASH_TEST_URL` cible
+un build expérimental isolé. Le web standard ne raccorde plus ce transport.
+Le moteur et le relais restent vérifiables par leurs tests Vitest locaux.
 Avec `CLASH_TEST_RTT_MS=150 CLASH_TEST_FUTURE=1`, le test arme Parallel Future et vise une
 médiane mesurée de 150 ms aller-retour pour chaque navigateur. Un proxy WebSocket local ajuste
 le délai ajouté sur les quatre trajets à partir des pongs mesurés dans Chrome. Le test échoue

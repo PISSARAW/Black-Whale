@@ -24,11 +24,13 @@ const cookiesWith = (cap?: number) =>
     get: (name: string) => (name === SPOILER_COOKIE && cap !== undefined ? String(cap) : undefined),
   }) as unknown as Cookies
 
-const run = (candidate = slug, cap?: number) =>
+const run = (candidate = slug, cap?: number, locale = 'en') =>
   load({
     params: { slug: candidate },
     cookies: cookiesWith(cap),
-    url: new URL(`https://exploreblackwhale.com/events/${candidate}`),
+    url: new URL(
+      `https://exploreblackwhale.com${locale === 'fr' ? '/fr' : ''}/events/${candidate}`,
+    ),
   } as never)
 
 describe('event detail publication boundary', () => {
@@ -66,5 +68,47 @@ describe('event detail publication boundary', () => {
 
   it('uses the same 404 for an unknown slug', async () => {
     await expect(run('missing-event')).rejects.toMatchObject({ status: 404 })
+  })
+
+  it.each(['en', 'fr'])(
+    'keeps the banquet visible without the later revelation in %s',
+    async (locale) => {
+      const banquet = 'ch-359-the-inaugural-banquet-gathers-the-royal-family'
+      const revelation = 'ch-412-oito-reveals-that-the-baby-is-not-woble'
+
+      for (const caps of [
+        [undefined, 359, 0, 412],
+        [0, 412, 359, undefined],
+      ]) {
+        for (const cap of caps) {
+          if (cap === 0) {
+            await expect(run(banquet, cap, locale)).rejects.toMatchObject({ status: 404 })
+          } else {
+            const serialized = JSON.stringify(await run(banquet, cap, locale))
+            expect(serialized).toContain(banquet)
+            expect(serialized).not.toMatch(/nephew|neveu|fake-woble/i)
+            if (locale === 'fr') expect(serialized).toContain('l’enfant dont elle a la charge')
+          }
+          if (cap === undefined || cap === 412) {
+            expect(JSON.stringify(await run(revelation, cap, locale))).toMatch(/nephew/i)
+          } else {
+            await expect(run(revelation, cap, locale)).rejects.toMatchObject({ status: 404 })
+          }
+        }
+      }
+    },
+  )
+
+  it('filters participant identities separately from the event chapter', async () => {
+    findEvent.mockResolvedValueOnce({ participations: [{ participantId: 'body-identity' }] })
+    await run('ch-359-the-inaugural-banquet-gathers-the-royal-family', 359)
+    expect(findCharacters).toHaveBeenCalledWith({
+      where: {
+        id: { in: ['body-identity'] },
+        firstVisibleEvent: { chapter: { number: { lte: 359 } } },
+        slug: { notIn: ['oito-nephew-fake-woble'] },
+      },
+      select: { slug: true, canonicalName: true },
+    })
   })
 })

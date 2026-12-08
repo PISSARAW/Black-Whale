@@ -2,7 +2,10 @@
   import { goto } from '$app/navigation'
   import { onMount } from 'svelte'
   import { link, locale } from '$lib/i18n'
-  import { FIGHTING_ROSTER } from '$lib/fighting/roster'
+  import { get } from 'svelte/store'
+  import { page } from '$app/stores'
+  import { readableFighter, readableRoster } from '$lib/fighting/readableRoster'
+  import { admitsFightFormat, admitsKameo } from '$lib/fighting/readingLimit'
   import { selectionVoice } from '$lib/fighting/audio/selectionVoice'
   import { FIGHT_FORMATS } from '$lib/fighting/formats'
   import { FIGHT_STAGES } from '$lib/fighting/stages'
@@ -18,11 +21,17 @@
   import type { FighterId } from '$lib/fighting/types'
   import type { FightFormatId } from '$lib/fighting/formats'
   import './pvp.css'
+  import { onlineError } from '$lib/fighting/online/client'
   import { rankingToken } from '$lib/fighting/career/ranking'
-  let player: FighterId = 'kurapika',
-    opponent: FighterId = 'hisoka'
+  const permitted = get(page).data.playable?.fighters ?? null
+  let player: FighterId = readableFighter(permitted, 'kurapika'),
+    opponent: FighterId = readableFighter(permitted, 'hisoka')
+  $: fighters = readableRoster($page.data.playable?.fighters)
+  $: cap = $page.data.spoilerFilter?.limit ?? null
+  $: supports = Object.fromEntries(
+    Object.entries($chosenKameos).filter(([, id]) => id && admitsKameo(cap, id)),
+  )
   let formatId: FightFormatId = 'knockout'
-  let rollback = false
   let environment = createFightEnvironment({ arenaInteractions: true })
   let language: 'fr' | 'en'
   let mounted = false
@@ -41,8 +50,7 @@
         headers: { 'content-type': 'application/json', 'x-clash-profile': rankingToken() },
         body: JSON.stringify({
           ruleset: PVP_RULESET,
-          rollback,
-          setup: { player, opponent, formatId, environment, ...kameoSetupField($chosenKameos) },
+          setup: { player, opponent, formatId, environment, ...kameoSetupField(supports) },
         }),
       })
       const value = await response.json()
@@ -53,7 +61,12 @@
         sessionStorage.setItem(`clash:watch:${session.matchId}`, session.watchHref)
       await goto($link(session.inviteHref))
     } catch (failure) {
-      error = failure instanceof Error ? failure.message : 'CREATE_FAILED'
+      error =
+        failure instanceof Error && failure.message === 'READING_LIMIT'
+          ? onlineError(failure, language)
+          : failure instanceof Error
+            ? failure.message
+            : 'CREATE_FAILED'
     } finally {
       creating = false
     }
@@ -72,9 +85,9 @@
   <a href={$link('/fighting/pvp/online')}
     >{language === 'fr' ? 'Chercher un adversaire en ligne' : 'Find an online opponent'}</a
   >
-  <a href={$link('/fighting/profile')}
-    >{language === 'fr' ? 'Profil et saison PvP' : 'Profile and PvP season'}</a
-  >
+  {#if $page.data.playable?.fighters == null}<a href={$link('/fighting/profile')}
+      >{language === 'fr' ? 'Profil et saison PvP' : 'Profile and PvP season'}</a
+    >{/if}
   <p>
     {language === 'fr'
       ? 'Choisis le duel et partage son invitation. Chaque joueur confirme la même configuration avant de commencer.'
@@ -85,8 +98,7 @@
       >{language === 'fr' ? 'Ton personnage · P1' : 'Your fighter · P1'}<select
         bind:value={player}
         use:selectionVoice={{ locale: language, other: opponent }}
-        >{#each FIGHTING_ROSTER as fighter (fighter.id)}<option value={fighter.id}
-            >{fighter.name}</option
+        >{#each fighters as fighter (fighter.id)}<option value={fighter.id}>{fighter.name}</option
           >{/each}</select
       ></label
     >
@@ -94,15 +106,14 @@
       >{language === 'fr' ? 'Personnage invité · P2' : 'Guest fighter · P2'}<select
         bind:value={opponent}
         use:selectionVoice={{ locale: language, other: player }}
-        >{#each FIGHTING_ROSTER as fighter (fighter.id)}<option value={fighter.id}
-            >{fighter.name}</option
+        >{#each fighters as fighter (fighter.id)}<option value={fighter.id}>{fighter.name}</option
           >{/each}</select
       ></label
     >
     <label
       >{language === 'fr' ? 'Règles' : 'Rules'}<select bind:value={formatId}
-        >{#each FIGHT_FORMATS as format (format.id)}<option value={format.id}
-            >{language === 'fr' ? format.titleFr : format.titleEn}</option
+        >{#each FIGHT_FORMATS.filter( ({ id }) => admitsFightFormat(cap, id) ) as format (format.id)}<option
+            value={format.id}>{language === 'fr' ? format.titleFr : format.titleEn}</option
           >{/each}</select
       ></label
     >
@@ -122,7 +133,11 @@
     onChange={(next) => (environment = next)}
   />
   <FightArenaSetup {environment} {language} onEnvironment={(next) => (environment = next)} />
-  <FightLsdfSetup {environment} {language} onChange={(next) => (environment = next)} />
+  {#if cap === null || cap >= 383}<FightLsdfSetup
+      {environment}
+      {language}
+      onChange={(next) => (environment = next)}
+    />{/if}
   <FightIllumiEquipment
     {environment}
     {player}
@@ -131,13 +146,7 @@
     onEnvironment={(next) => (environment = next)}
   />
   <FightKameoPicker {language} />
-  <label>
-    <input type="checkbox" bind:checked={rollback} />
-    {language === 'fr'
-      ? 'Rollback expérimental · duel privé hors classement'
-      : 'Experimental rollback · unranked private duel'}
-  </label>
-  <button type="button" onclick={create} disabled={!mounted || creating}
+  <button type="button" onclick={create} disabled={!mounted || creating || !fighters.length}
     >{language === 'fr' ? 'Créer une invitation' : 'Create invite'}</button
   >
   {#if error}<p role="alert">{error}</p>{/if}

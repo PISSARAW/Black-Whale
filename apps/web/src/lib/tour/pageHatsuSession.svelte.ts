@@ -68,6 +68,7 @@ interface SessionOptions {
   goToSpace: (spaceId: string) => void
   reboundText: () => string
   vowText: (spaceId: string) => string
+  isVision?: () => boolean
   onNenApplied?: (transition: AppliedTourNenTransition) => void
 }
 
@@ -120,10 +121,16 @@ export class TourHatsuSession {
       const context = this.options.readActivation()
       const changedKind = context.activeKind !== this.activationKind
       this.activationKind = context.activeKind
-      if (changedKind && context.activeKind === 'future' && !this.futureArmed)
+      if (
+        changedKind &&
+        context.activeKind === 'future' &&
+        !this.futureArmed &&
+        !this.options.isVision?.()
+      )
         parallelFutureVisible.set(false)
       if (!context.hasAura || !this.canUse(context.activeKind)) {
-        if (context.activeKind === 'future') parallelFutureVisible.set(false)
+        if (context.activeKind === 'future' && !this.options.isVision?.())
+          parallelFutureVisible.set(false)
         const world = untrack(() => this.options.read().world)
         this.options.updateWorld({ ...EMPTY_WORLD, body: bodyAfterAuraEnds(world.body) })
         this.options.updateReport(null)
@@ -234,7 +241,7 @@ export class TourHatsuSession {
       return
     }
     this.nen = result.state
-    saveTourNen(this.nen)
+    if (!this.options.isVision?.()) saveTourNen(this.nen)
     this.note({ code: 'ACTION_ACCEPTED', action: action.type })
     if (action.type === 'SHU' && !action.on)
       this.note({ code: 'SHU_TRACE', objectId: action.objectId })
@@ -244,13 +251,14 @@ export class TourHatsuSession {
   private applyAwakening(action: NenTechniqueAction) {
     if (this.awakened || !awakensWith(action)) return
     this.awakened = true
-    saveAwakened()
+    if (!this.options.isVision?.()) saveAwakened()
   }
 
   private releaseUnavailableHatsu() {
     const context = this.options.read()
     if (this.canUse(context.activeKind)) return
-    if (context.activeKind === 'future') parallelFutureVisible.set(false)
+    if (context.activeKind === 'future' && !this.options.isVision?.())
+      parallelFutureVisible.set(false)
     this.options.updateWorld({ ...EMPTY_WORLD, body: bodyAfterAuraEnds(context.world.body) })
     this.options.updateReport(null)
   }

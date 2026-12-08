@@ -15,10 +15,10 @@
  *
  * Call it during component initialisation: it owns an `$effect`.
  */
-export function keepTheBeat(steps: readonly (() => void)[]) {
+export function keepTheBeat(steps: readonly (() => void)[], wallBeat = () => true) {
   $effect(() => {
     const beat = setInterval(() => {
-      for (const step of steps) step()
+      if (wallBeat()) for (const step of steps) step()
     }, 1000)
     return () => clearInterval(beat)
   })

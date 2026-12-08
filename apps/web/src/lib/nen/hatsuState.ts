@@ -15,11 +15,28 @@ const FORCED_ZETSU_UNTIL_KEY = 'black-whale:forced-zetsu-until'
 export const EMPEROR_TIME_LIFE_LIMIT_HOURS = 365 * 24
 export const FORCED_ZETSU_DURATION_MS = 5 * 60 * 1000
 
+let readableHatsus: ReadonlySet<string> | null = null
+
+export function setReadableHatsus(ids: readonly string[] | null) {
+  readableHatsus = ids && new Set(ids)
+  const current = get(activeHatsu)
+  if (current && !canActivateHatsu(current.id)) deactivateHatsu()
+}
+
+export const canActivateHatsu = (id: string) => readableHatsus === null || readableHatsus.has(id)
+
 export const activeHatsu = writable<HatsuProfile | null>(null)
 export const hatsuPanelOpen = writable(false)
 export const emperorTimeLifeHours = writable(0)
 export const forcedZetsuUntil = writable(0)
 export const parallelFutureVisible = writable(false)
+/** Elapsed vision seconds supplied by the Tour simulation. */
+export const tourFutureSeconds = writable<number | null>(null)
+
+function writableHatsuSession(): Storage | undefined {
+  if (typeof sessionStorage !== 'undefined' && get(tourFutureSeconds) === null)
+    return sessionStorage
+}
 
 /**
  * A room that only admits some techniques.
@@ -85,14 +102,14 @@ export function hydrateHatsuSession() {
   }
 
   forcedZetsuUntil.set(0)
-  if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem(FORCED_ZETSU_UNTIL_KEY)
+  writableHatsuSession()?.removeItem(FORCED_ZETSU_UNTIL_KEY)
 }
 
 export function refreshForcedZetsu() {
   const until = get(forcedZetsuUntil)
   if (!until || until > Date.now()) return until
   forcedZetsuUntil.set(0)
-  if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem(FORCED_ZETSU_UNTIL_KEY)
+  writableHatsuSession()?.removeItem(FORCED_ZETSU_UNTIL_KEY)
   return 0
 }
 
@@ -100,6 +117,7 @@ export function activateHatsu(
   profile: HatsuProfile,
   source: 'selection' | 'restore' = 'selection',
 ) {
+  if (!canActivateHatsu(profile.id)) return false
   if (refreshForcedZetsu() > Date.now()) {
     if (source !== 'restore')
       trackEvent('hatsu_blocked', { hatsu: profile.id, reason: 'forced-zetsu' })
@@ -115,18 +133,19 @@ export function activateHatsu(
       trackEvent('hatsu_blocked', { hatsu: profile.id, reason: 'mode-gate' })
     return false
   }
-  if (source !== 'restore') trackEvent('hatsu_select', { hatsu: profile.id, kind: profile.kind })
+  if (source !== 'restore' && get(tourFutureSeconds) === null)
+    trackEvent('hatsu_select', { hatsu: profile.id, kind: profile.kind })
   parallelFutureVisible.set(profile.id === 'parallel-future')
   activeHatsu.set(profile)
   hatsuPanelOpen.set(false)
-  if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(ACTIVE_HATSU_KEY, profile.id)
+  writableHatsuSession()?.setItem(ACTIVE_HATSU_KEY, profile.id)
   return true
 }
 
 export function deactivateHatsu() {
   activeHatsu.set(null)
   parallelFutureVisible.set(false)
-  if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem(ACTIVE_HATSU_KEY)
+  writableHatsuSession()?.removeItem(ACTIVE_HATSU_KEY)
 }
 
 /**
@@ -146,13 +165,12 @@ export function spendEmperorTimeHours(hours: number) {
   const next = get(emperorTimeLifeHours) + Math.max(0, Math.round(hours))
   if (next < EMPEROR_TIME_LIFE_LIMIT_HOURS) {
     emperorTimeLifeHours.set(next)
-    if (typeof sessionStorage !== 'undefined')
-      sessionStorage.setItem(EMPEROR_TIME_HOURS_KEY, String(next))
+    writableHatsuSession()?.setItem(EMPEROR_TIME_HOURS_KEY, String(next))
     return false
   }
 
   emperorTimeLifeHours.set(0)
-  if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(EMPEROR_TIME_HOURS_KEY, '0')
+  writableHatsuSession()?.setItem(EMPEROR_TIME_HOURS_KEY, '0')
   enterForcedZetsu()
   return true
 }
@@ -161,13 +179,12 @@ export function consumeEmperorTimeHour() {
   const next = get(emperorTimeLifeHours) + 1
   if (next < EMPEROR_TIME_LIFE_LIMIT_HOURS) {
     emperorTimeLifeHours.set(next)
-    if (typeof sessionStorage !== 'undefined')
-      sessionStorage.setItem(EMPEROR_TIME_HOURS_KEY, String(next))
+    writableHatsuSession()?.setItem(EMPEROR_TIME_HOURS_KEY, String(next))
     return false
   }
 
   emperorTimeLifeHours.set(0)
-  if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(EMPEROR_TIME_HOURS_KEY, '0')
+  writableHatsuSession()?.setItem(EMPEROR_TIME_HOURS_KEY, '0')
   enterForcedZetsu()
   return true
 }
@@ -178,7 +195,6 @@ export function enterForcedZetsu() {
   activeHatsu.set(null)
   parallelFutureVisible.set(false)
   hatsuPanelOpen.set(false)
-  if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem(ACTIVE_HATSU_KEY)
-  if (typeof sessionStorage !== 'undefined')
-    sessionStorage.setItem(FORCED_ZETSU_UNTIL_KEY, String(until))
+  writableHatsuSession()?.removeItem(ACTIVE_HATSU_KEY)
+  writableHatsuSession()?.setItem(FORCED_ZETSU_UNTIL_KEY, String(until))
 }

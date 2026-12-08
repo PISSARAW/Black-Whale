@@ -1,0 +1,19 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "flutePhrase": [
+    { "at": 0.025, "stop": 0.91, "pitch": 74, "keys": [0, 1, 2, 3, 4, 5], "strength": 0.91 },
+    { "at": 0.83, "stop": 1.59, "pitch": 78, "keys": [0, 1, 2, 4], "strength": 0.89 },
+    { "at": 1.49, "stop": 2.3, "pitch": 76, "keys": [0, 1, 2, 3, 4], "strength": 0.84 },
+    { "at": 2.51, "stop": 3.77, "pitch": 81, "keys": [0, 1], "strength": 0.96 },
+    { "at": 3.67, "stop": 4.49, "pitch": 79, "keys": [0, 1, 2], "strength": 0.88 },
+    { "at": 4.39, "stop": 5.08, "pitch": 76, "keys": [0, 1, 2, 3, 4], "strength": 0.81 },
+    { "at": 4.99, "stop": 6.2, "pitch": 74, "keys": [0, 1, 2, 3, 4, 5], "strength": 0.85 }
+  ],
+  "dialogue": [
+    { "speaker": "kaiser", "at": 6.85, "text": "I didn’t expect Hyle’s Requiem to sound so hopeful.", "speed": 1.07 },
+    { "speaker": "seiko", "at": 10.08, "text": "Beautiful. Would you play it at the banquet?", "speed": 0.99 },
+    { "speaker": "melody", "at": 13.53, "text": "I have a piece better suited to Sunday.", "speed": 0.97 },
+    { "speaker": "seiko", "at": 16.95, "text": "I’ll arrange the broadcast.", "speed": 0.97 }
+  ]
+}

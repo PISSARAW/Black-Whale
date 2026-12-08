@@ -2,6 +2,10 @@
 
 Ce dépôt utilise une doc **ancrée** ([ADR-006](decision/adr-006-la-doc-ancree.md)) : chaque page déclare les chemins de code qu'elle couvre, et `pnpm doc-lint` interdit qu'elle pointe dans le vide.
 
+## Dossier pour la revue d’architecture
+
+La [cartographie du dépôt au 6 décembre 2026](architecture/README.md) rassemble les flux, les frontières de chaque sous-système, l’index des routes et l’inventaire Git.
+
 ## Comment chercher
 
 1. **Tu connais le territoire** → ouvre une [carte](carte/).

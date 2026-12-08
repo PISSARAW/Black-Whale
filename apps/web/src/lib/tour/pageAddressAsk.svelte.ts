@@ -9,6 +9,8 @@
  * Holds a topic, never a line. The line is the catalogue's, already in the
  * interview the card is showing.
  */
+import { get } from 'svelte/store'
+import { tourFutureSeconds } from '$lib/nen/hatsuState'
 import { matchTopic, readTopic, worthRouting, type AskedTopic } from './cast/askRouting'
 
 export class AddressAsk {
@@ -33,6 +35,10 @@ export class AddressAsk {
     const phrased = matchTopic(text)
     if (phrased) {
       this.topic = phrased
+      return
+    }
+    if (get(tourFutureSeconds) !== null) {
+      this.topic = 'none'
       return
     }
     this.pending = true

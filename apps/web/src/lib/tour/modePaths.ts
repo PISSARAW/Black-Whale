@@ -1,3 +1,6 @@
+// The playable hand includes the resolution of the negotiation.
+export const MORENA_MODE_CHAPTER = 410
+
 export const TOUR_MODE_PATHS = {
   free: '/tour?world=free',
   clash: '/fighting',

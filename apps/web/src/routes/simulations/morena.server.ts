@@ -1,75 +1,38 @@
 import { fail, redirect } from '@sveltejs/kit'
-import { SimulationInputError, parseSimulationActionInput } from '@black-whale/simulation-engine'
+import {
+  SimulationInputError,
+  SimulationNotFoundError,
+  parseSimulationActionInput,
+} from '@black-whale/simulation-engine'
 import {
   ANSWER_CARDS,
   QUESTION_CARDS,
   TABLE_KINDS,
   type AnswerCard,
-  type MorenaGame,
   type QuestionCard,
   type TableKind,
 } from '@black-whale/ability-modules'
 import { describeError, log } from '$lib/server/log'
 import { rateLimit } from '$lib/server/rateLimit'
 import { simulationStore } from '$lib/server/simulations'
+import { readSpoilerLimit } from '$lib/server/spoiler'
+import { morenaState, visibleSimulationActions } from '$lib/server/simulation-presentation'
+import {
+  SIMULATION_BRANCH_UNAVAILABLE,
+  canSeeMorenaGame,
+  canUseMorenaTechnique,
+  loadSimulationVisibility,
+  loadVisibleSimulationBranch,
+  type SimulationVisibility,
+} from '$lib/server/simulation-spoilers'
 import type { Actions } from './$types'
 
 type BranchSnapshot = Awaited<ReturnType<typeof simulationStore.getBranchState>>['snapshot']
-type BranchEffect = BranchSnapshot['effects'][string]
 
 const ACTION_LIMIT = 30
 const RATE_WINDOW_MS = 60_000
+const MORENA_ACTOR = 'morena-prudo'
 const VICTIM_STATUSES = ['ordinary', 'nen-user', 'prince']
-
-function isNetworkEffect(effect: BranchEffect) {
-  return (
-    effect.abilityId === 'contagion' &&
-    effect.attributes['cohortId'] === 'heil-ly-infected' &&
-    Array.isArray(effect.attributes['memberIds'])
-  )
-}
-
-function isGameEffect(effect: BranchEffect) {
-  return effect.abilityId === 'contagion' && Boolean(effect.attributes['game'])
-}
-
-function memberFromEffect(snapshot: BranchSnapshot, effect: BranchEffect) {
-  const memberId = effect.attributes['memberId']
-  if (effect.abilityId !== 'contagion' || typeof memberId !== 'string') return null
-  return {
-    effectId: effect.id,
-    memberId,
-    label: snapshot.entities[memberId]?.label ?? memberId,
-    level: Number(effect.attributes['level'] ?? 0),
-    kills: Number(effect.attributes['kills'] ?? 0),
-  }
-}
-
-function candidateIdOf(effect: BranchEffect | undefined) {
-  const candidateId = effect?.attributes['candidateId']
-  return typeof candidateId === 'string' ? candidateId : null
-}
-
-export function morenaState(snapshot: BranchSnapshot) {
-  const effects = Object.values(snapshot.effects)
-  const network = effects.find(isNetworkEffect)
-  const gameEffect = effects
-    .filter(isGameEffect)
-    .sort((left, right) => right.startedAt.ordinal - left.startedAt.ordinal)[0]
-  return {
-    networkEffectId: network?.id ?? null,
-    gameEffectId: gameEffect?.id ?? null,
-    gameEffectState: gameEffect?.state ?? null,
-    candidateId: candidateIdOf(gameEffect),
-    witnessed: gameEffect?.attributes['witnessedMurder'] === true,
-    game: (gameEffect?.attributes['game'] as MorenaGame | undefined) ?? null,
-    members: effects.flatMap((effect) => {
-      const member = memberFromEffect(snapshot, effect)
-      return member ? [member] : []
-    }),
-    tableKinds: TABLE_KINDS,
-  }
-}
 
 type MorenaState = ReturnType<typeof morenaState>
 
@@ -256,30 +219,64 @@ function branchLocation(branchId: string, targetId: string) {
   return `/simulations?branch=${branchId}&ability=contagion&actor=morena-prudo${target}`
 }
 
-const morenaAction: Actions['morena'] = async ({ request, url, getClientAddress }) => {
+async function prepareVisibleCommand(
+  command: string,
+  context: CommandContext,
+  visibility: SimulationVisibility | null,
+) {
+  assertCommand(canSeeMorenaGame(visibility), 'Unknown or hidden Morena action.')
+  if (command === 'open-game' && context.value) {
+    assertCommand(canUseMorenaTechnique(visibility, context.value), 'Unknown table technique.')
+  }
+  const prepared = prepareCommand(command, context)
+  if (!visibility) return prepared
+
+  const available = await visibleSimulationActions(
+    context.snapshot,
+    {
+      abilityId: 'contagion',
+      actorId: MORENA_ACTOR,
+      actionId: command,
+      targetId: prepared.targets[0] ?? null,
+    },
+    visibility,
+  )
+  assertCommand(
+    available.some(({ id }) => id === command),
+    'Unknown or hidden Morena action.',
+  )
+  return prepared
+}
+
+const morenaAction: Actions['morena'] = async ({ request, url, cookies, getClientAddress }) => {
   const throttle = rateLimit(`sim:action:${getClientAddress()}`, ACTION_LIMIT, RATE_WINDOW_MS)
   if (!throttle.allowed) return fail(429, { message: 'Too many simulation actions.' })
   const data = await request.formData()
   const { branchId, command, targetId, value } = requestFields(data, url)
-  const actorId = 'morena-prudo'
   if (!branchId || !command) return fail(400, { message: 'Missing Morena command.' })
 
+  const cap = readSpoilerLimit(cookies)
   try {
-    const branch = await simulationStore.getBranchState(branchId)
-    const prepared = prepareCommand(command, {
-      data,
-      snapshot: branch.snapshot,
-      state: morenaState(branch.snapshot),
-      targetId,
-      value,
-    })
+    const visibility = await loadSimulationVisibility(cap)
+    const branch = await loadVisibleSimulationBranch(branchId, visibility)
+    const prepared = await prepareVisibleCommand(
+      command,
+      {
+        data,
+        snapshot: branch.snapshot,
+        state: morenaState(branch.snapshot, visibility),
+        targetId,
+        value,
+      },
+      visibility,
+    )
     await simulationStore.applyAction(
       branchId,
       parseSimulationActionInput({
         actionType: 'ACTIVATE_ABILITY',
         payload: {
           abilityId: 'contagion',
-          actorId,
+          actorId: MORENA_ACTOR,
           interaction: command,
           actionId: command,
           targets: prepared.targets,
@@ -288,7 +285,10 @@ const morenaAction: Actions['morena'] = async ({ request, url, getClientAddress 
       }),
     )
   } catch (error) {
-    return commandFailure(error)
+    if (cap === undefined) return commandFailure(error)
+    if (error instanceof SimulationNotFoundError)
+      return fail(404, { message: SIMULATION_BRANCH_UNAVAILABLE })
+    return fail(400, { message: 'Morena action failed.' })
   }
   throw redirect(303, branchLocation(branchId, targetId))
 }

@@ -83,7 +83,7 @@ describe('what is down the reticle', () => {
 
   it('finds the body the visitor is looking at', () => {
     const from: [number, number] = [target.at[0] - 2, target.at[1]]
-    const heading = Math.atan2(target.at[0] - from[0], target.at[1] - from[1])
+    const heading = -Math.PI / 2
     expect(aimedPerson(posts, { from, heading, spaceId: target.spaceId })?.member.characterId).toBe(
       'kurapika',
     )
@@ -91,13 +91,13 @@ describe('what is down the reticle', () => {
 
   it('finds nobody when the visitor is looking the other way', () => {
     const from: [number, number] = [target.at[0] - 2, target.at[1]]
-    const heading = Math.atan2(from[0] - target.at[0], from[1] - target.at[1])
+    const heading = Math.PI / 2
     expect(aimedPerson(posts, { from, heading, spaceId: target.spaceId })).toBe(null)
   })
 
   it('finds nobody in another room, however well aimed', () => {
     const from: [number, number] = [target.at[0] - 2, target.at[1]]
-    const heading = Math.atan2(target.at[0] - from[0], target.at[1] - from[1])
+    const heading = -Math.PI / 2
     expect(aimedPerson(posts, { from, heading, spaceId: 'tier-5-engine-room' })).toBe(null)
     expect(aimedPerson(posts, { from, heading, spaceId: null })).toBe(null)
   })

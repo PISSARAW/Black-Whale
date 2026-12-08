@@ -47,7 +47,7 @@ Generate a different random value for every secret. Use `openssl rand -hex 32` f
 
 The deployment refuses to run on a dirty checkout (the image tag would not describe its contents), validates the configuration, builds images tagged with the commit, runs `prisma migrate deploy` and the data backfills, waits for application healthchecks, and then exposes the stack through Caddy. Caddy obtains and renews TLS certificates automatically.
 
-The migration step runs on its own, before any running container is replaced. If it fails the script stops there and the previous release keeps serving — nothing is torn down, and the failure costs no downtime. Fix what the output reports and run the script again.
+The migration and publication step runs before the candidate starts. A failed publication can leave canon temporarily unavailable. Fix the reported problem and retry, or republish the last compatible release.
 
 The deploy host is kept within a fixed disk budget: build cache and dangling
 images are removed before and after builds, while the three most recent
@@ -56,7 +56,7 @@ successful releases remain available for rollback. Set
 number. The release being deployed and any image still used by a running
 container are never removed.
 
-For upgrades, pull the reviewed commit and run the same command. Check state with:
+For upgrades, pull the reviewed commit and run the same command. If the previous web container still holds Clash data in its writable layer, follow the [first upgrade procedure](clash-backups.md) before deploying. Check state with:
 
 ```sh
 docker compose --env-file .env.production -f infrastructure/docker/docker-compose.prod.yml ps
@@ -65,7 +65,7 @@ docker compose --env-file .env.production -f infrastructure/docker/docker-compos
 
 ## 4. Rolling back
 
-Every image is tagged with the commit it was built from, and `deploy.sh` appends that tag to `.deploy-history` once the stack is up. Going back is therefore a re-`up`, not a rebuild:
+Every image is tagged with the commit it was built from, and `deploy.sh` appends that tag to `.deploy-history` once the stack is up. Recovery republishes the retained release's catalogue before starting its images.
 
 ```sh
 ./infrastructure/hetzner/rollback.sh --list   # tags, dates, and which images are still on disk
@@ -75,13 +75,15 @@ Every image is tagged with the commit it was built from, and `deploy.sh` appends
 
 The script refuses before stopping anything if the target images have been pruned, so a rollback either happens or leaves the current release running.
 
-The **database schema is not reversed**. Prisma migrations here are forward-only, so an older image is expected to tolerate a newer schema. If it does not, the way out is a forward deploy. The deploy script keeps the most recent releases according to the retention setting above and removes older local image tags.
+The database schema stays at its current migration level. Use a retained release with the publication and access safeguards. To recover a catalogue from before those safeguards, include the desired editorial corrections in a new release built with the current code. The compiler can restore corrected values for existing IDs. Review any entries introduced after the target before relying on republication to withdraw them.
+
+The web returns a temporary 503 for canon requests while SQL is being compiled or while its revision differs from the release. Health and standard Clash match requests stay available on an already guarded release. If a compile fails, use `rollback.sh <last-good-tag>` to republish that release, including when it is still the last entry in deployment history. Plan a maintenance window for the first upgrade, when the old web must stop before SQL is republished. Purge any separate shared cache that still serves responses stored under the earlier cache policy. Administrators sign in again on the first release with server-side sessions.
 
 ## 5. Backups and restoration
 
 Every 24 hours the `backup` service writes **two** dumps and keeps 14 days of each.
 
-- **The full dump** (`<db>_<timestamp>.sql.gz`) — the whole database, kept on the server's own volume. It is the fast way back from a mistake, and it is worth nothing if the server itself is lost.
+- **The full dump** (`<db>_<timestamp>.sql.gz`) — the database and its schema, kept on the server's own volume. Active admin sessions are excluded. After a restore, administrators sign in again.
 - **The state dump** (`<db>_state_<timestamp>.sql.gz`) — only the tables git cannot rebuild: `WorldBranch`, `WorldEventRecord`, `WorldProjectionSnapshot`, `WorldEffectRecord`, and the `NarrativeEvent` / `Presence` rows entered through the back-office. Everything else in the database is derived — `data/` is the canon and the compiler replays it on each deployment — so this small file is the only irreplaceable thing the server holds. It is data-only, its inserts name their columns, and it is `ON CONFLICT DO NOTHING`, because it is meant to be laid back _on top_ of a database the migrations and the compiler have already rebuilt.
 
 Create an immediate host-side backup:
@@ -151,6 +153,8 @@ The `Restore drill` GitHub workflow runs the same scripts every Monday against a
      psql --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --set ON_ERROR_STOP=on
    ```
 4. Run `./infrastructure/hetzner/verify-restore.sh` and check the branch counts against what the last drill reported.
+
+See [Clash backups and restoration](clash-backups.md) for rankings, competition history, and the first upgrade to the persistent volume.
 
 ## 6. Existing development databases
 

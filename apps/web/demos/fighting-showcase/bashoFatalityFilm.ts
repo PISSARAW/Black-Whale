@@ -9,7 +9,7 @@ import { composeBashoPoem } from '../../src/lib/fighting/bashoAction'
 import { performAuraAttack } from '../../src/lib/fighting/engine'
 import { hatsuDefenceFactor } from '../../src/lib/fighting/hatsu'
 import { nenDamageFactor } from '../../src/lib/fighting/nen'
-import { BASHO_TIMING } from '../../src/lib/fighting/victory/bashoTrack'
+import { BASHO_DURATION, BASHO_TIMING } from '../../src/lib/fighting/victory/bashoTrack'
 import type { FighterId, FightSide } from '../../src/lib/fighting/types'
 import type { FightStageId } from '../../src/lib/fighting/stages'
 
@@ -60,7 +60,7 @@ export function createBashoFilm(
     stageId,
     gap: 5,
     title: 'BASHO',
-    subtitle: 'Le dernier vers',
+    subtitle: 'Le Dernier Haïku',
     tags: [],
     ren: false,
   })
@@ -98,8 +98,8 @@ export function createBashoFilm(
     state: f.state,
     report: {
       ...f.report(),
-      duration: 10,
-      frameCount: 600,
+      duration: BASHO_DURATION,
+      frameCount: BASHO_DURATION * 60,
       hero: 'basho',
       target,
       stageId,
@@ -116,7 +116,7 @@ export function createBashoFilm(
       ...damage,
       timings: BASHO_TIMING,
       source:
-        'One uninterrupted native fight first weakens the target physically, then completes the attested fire poem while stationary. A real fist contact ignites a still-living target; native periodic heat damage earns the knockout. The after-verdict writing, three impacts, flames and charred collapse dramatize that condition without a new poem, automatic literary score, paralysis or global damage boost.',
+        'One uninterrupted native fight first weakens the target physically, then completes the attested fire poem while stationary. A real fist contact ignites a still-living target; native periodic heat damage earns the knockout. The after-verdict film stages an original haiku, a dodge, one fist contact, and a fire rendered as an ink print. It does not change the native verdict or the attested combat composition.',
     },
   }
 }

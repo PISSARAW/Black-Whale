@@ -1,0 +1,26 @@
+{
+  "duration": 39,
+  "questions": [150, 1358, 1840],
+  "contacts": [264, 440, 590, 730, 1500, 2070],
+  "revealEnds": [412, 566, 705, 835],
+  "exchange": 876,
+  "takeFrames": 79,
+  "answer": 1510,
+  "reversal": 1644,
+  "reversedContact": 1724,
+  "down": 1804,
+  "laugh": 2130,
+  "verdict": 2230,
+  "lines": {
+    "fr": [
+      "Comment comptais-tu me tuer ?",
+      "Qu’est-ce que tu aurais fait à ma place ?",
+      "Et maintenant, comment tu comptes t’en sortir ?"
+    ],
+    "en": [
+      "How were you going to kill me?",
+      "What would you have done in my place?",
+      "And now, how are you going to get out of this?"
+    ]
+  }
+}

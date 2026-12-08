@@ -22,11 +22,31 @@ const bonolenovHisokaProfile: HumanProfile = {
   signatures: [],
 }
 
+const gonFreecssProfile: HumanProfile = {
+  likeness: 'gon-freecss',
+  build: 'average',
+  frame: 'child',
+  height: 0.94,
+  shoulders: 0.98,
+  skin: 0xefbd95,
+  hair: 0x162d25,
+  hairStyle: 'spiked',
+  face: 'round',
+  expression: 'neutral',
+  jacket: 0xf0f6ee,
+  trousers: 0xe9efe5,
+  shirt: 0xe5ede6,
+  accent: 0x24844b,
+  clothing: 'civilian',
+  signatures: [],
+}
+
 export function declaredBlackWhaleProfile(
   identity: string,
   appearance: HumanAppearance | undefined,
   profiles: ReadonlyMap<string, HumanProfile>,
 ): HumanProfile | undefined {
+  if (identity === 'gon-freecss') return gonFreecssProfile
   if (identity === 'bonolenov-ndongo' && appearance?.bonolenovDisguise)
     return appearance.bonolenovDisguise === 'hisoka'
       ? bonolenovHisokaProfile

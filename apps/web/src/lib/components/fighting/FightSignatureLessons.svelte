@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { page } from '$app/stores'
+  import { admitsSignature } from '$lib/fighting/academyReading'
   import type { CombatFighter } from '$lib/fighting/combatRoutes'
   import { ACADEMY_SIGNATURES } from '$lib/fighting/signatureSchool'
   import { signatureRouteText } from '$lib/fighting/signatureLessonText'
@@ -8,7 +10,13 @@
   export let onLaunch: (id: string, demo: boolean) => void
   const bindings = useFightBindings()
   $: index = (language === 'fr' ? 0 : 1) as 0 | 1
-  $: combos = ACADEMY_SIGNATURES.filter((combo) => combo.fighter === fighter)
+  $: reading = {
+    chapter: $page.data.spoilerFilter?.limit ?? null,
+    fighters: $page.data.playable?.fighters ?? null,
+  }
+  $: combos = ACADEMY_SIGNATURES.filter(
+    (combo) => combo.fighter === fighter && admitsSignature(combo, reading),
+  )
 </script>
 
 {#if combos.length}

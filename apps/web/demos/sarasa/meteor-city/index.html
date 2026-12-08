@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meteor City — Décors du flashback</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Meteor City</h1>
+          <p>Décors du flashback · <a href="./cast/">Personnages</a></p>
+        </div>
+        <div class="controls">
+          <label
+            >Décor
+            <select id="location"></select
+          ></label>
+          <label
+            >Cadre
+            <select id="shot"></select
+          ></label>
+        </div>
+      </header>
+      <div id="viewport" aria-label="Prévisualisation 3D"></div>
+      <footer>
+        <p id="reference"></p>
+        <p id="status" role="status"></p>
+      </footer>
+    </main>
+    <script type="module" src="./preview.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+import { FIGHTING_ROSTER } from '$lib/fighting/roster'
+import type { FighterId } from '$lib/fighting/types'
+import { HATSU_PROFILES } from '$lib/nen/hatsuRegistry'
+import { readIdentityRevealChapter } from './character-visibility'
+import { loadAbilityVisibility } from './ability-visibility'
+import { readDataFile } from './data-files'
+
+interface CharacterAppearance {
+  id: string
+  firstAppearanceChapterId?: string
+  identityRevealedInChapterId?: string
+}
+
+const CHARACTER_IDS: Partial<Record<FighterId, string>> = {
+  benjamin: 'prince-benjamin',
+  tserriednich: 'prince-tserriednich',
+  camilla: 'prince-camilla',
+  halkenburg: 'prince-halkenburg',
+  beyond: 'beyond-netero',
+  chrollo: 'chrollo-lucilfer',
+}
+
+export async function playableVisibility(cap: number | undefined, latest: number) {
+  if (cap === undefined || cap >= latest) return { hatsus: null, fighters: null }
+
+  const [abilities, characters] = await Promise.all([
+    loadAbilityVisibility(),
+    readDataFile<CharacterAppearance[]>('characters/characters.json'),
+  ])
+  const chapters = new Map(
+    characters.flatMap((character) => {
+      const match = character.firstAppearanceChapterId?.match(/^ch-(\d+)/)
+      const reveal = readIdentityRevealChapter(character) ?? 0
+      return match ? [[character.id, Math.max(Number(match[1]), reveal)] as const] : []
+    }),
+  )
+
+  return {
+    hatsus: HATSU_PROFILES.filter(({ id }) => abilities.isVisible(id, cap)).map(({ id }) => id),
+    fighters: FIGHTING_ROSTER.filter(({ id, modelId }) => {
+      const chapter = chapters.get(CHARACTER_IDS[id] ?? id) ?? chapters.get(modelId)
+      return chapter !== undefined && chapter <= cap
+    }).map(({ id }) => id),
+  }
+}

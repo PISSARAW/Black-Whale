@@ -38,6 +38,7 @@ export interface OnlineTournament {
   owner: string
   name: string
   joinHash: string
+  readerFighters?: Record<string, readonly FighterId[]>
   players: OnlinePlayer[]
   bracket: ClashTournament | null
   createdAt: number
@@ -56,6 +57,7 @@ export interface OnlineSnapshot {
   reports: OnlineReport[]
 }
 export interface OnlineTicket extends OnlinePreferences {
+  readerFighters?: readonly FighterId[] | null
   measuredAt: number
   joinedAt: number
   seenAt: number
@@ -68,6 +70,7 @@ export interface OnlineView {
   ticket: { queue: OnlineQueue; rtt: number; maxRtt: number; joinedAt: number } | null
   series: OnlineSeries | null
   session: PvpSession | null
+  hiddenSeries?: boolean
   history: OnlineSeries[]
   statistics: {
     fighter: FighterId
@@ -76,5 +79,5 @@ export interface OnlineView {
     losses: number
     forfeits: number
   }[]
-  tournaments: Omit<OnlineTournament, 'joinHash'>[]
+  tournaments: Omit<OnlineTournament, 'joinHash' | 'readerFighters'>[]
 }

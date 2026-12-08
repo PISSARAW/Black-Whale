@@ -9,15 +9,20 @@ const TRACK_GAIN: Readonly<Record<string, number>> = {
   theta: 1.14,
 }
 
-export function victoryTrack(frame: VictoryFrame, fallback = false) {
-  const id =
-    !fallback &&
-    !frame.variant &&
-    frame.fighter === 'tserriednich' &&
-    frame.finishingShot !== undefined
-      ? 'tserriednich-shot'
-      : fallback
-        ? frame.fighter
-        : (frame.variant ?? frame.fighter)
+function victoryTrackId(frame: VictoryFrame, fallback: boolean, language: 'fr' | 'en') {
+  if (fallback) return frame.fighter
+  if (frame.variant) return frame.variant
+  if (frame.fighter === 'tserriednich' && frame.finishingShot !== undefined)
+    return 'tserriednich-shot'
+  if (frame.fighter === 'lynch') {
+    const opponent = frame.lynchOpponent ? `-${frame.lynchOpponent}` : ''
+    return `lynch${opponent}${language === 'en' ? '-en' : ''}`
+  }
+  if (frame.fighter === 'basho' && language === 'en') return 'basho-en'
+  return frame.fighter
+}
+
+export function victoryTrack(frame: VictoryFrame, fallback = false, language: 'fr' | 'en' = 'fr') {
+  const id = victoryTrackId(frame, fallback, language)
   return { url: `/clash-victories/${id}.m4a`, gain: TRACK_GAIN[id] ?? 1 }
 }

@@ -1,10 +1,12 @@
 <script lang="ts">
+  import { page } from '$app/stores'
   import Seo from '$lib/components/Seo.svelte'
   import { link, locale, t } from '$lib/i18n'
   import { breadcrumbSchema } from '$lib/seo/schema'
-  import { TOUR_MODE_PATHS } from '$lib/tour/modePaths'
+  import { MORENA_MODE_CHAPTER, TOUR_MODE_PATHS } from '$lib/tour/modePaths'
   import { GUIDE_PATH, guideLabel } from '$lib/seo/discovery'
 
+  const readerLimit = $derived($page.data.spoilerFilter?.limit ?? null)
   const modes = $derived([
     {
       key: 'free',
@@ -93,7 +95,7 @@
   </header>
 
   <section class="mode-grid" aria-label={$t.nav.tourModes}>
-    {#each modes as mode (mode.key)}
+    {#each modes.filter(({ key }) => key !== 'morena' || readerLimit === null || readerLimit >= MORENA_MODE_CHAPTER) as mode (mode.key)}
       <a class="mode-card" href={$link(mode.href)}>
         <span class="tag">{mode.copy.tag}</span>
         <h2>{mode.copy.title}</h2>

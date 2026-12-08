@@ -365,7 +365,8 @@ function terminalConnection(current: ClientState) {
 function errorConnection(message: string): ClientState['connection'] {
   if (message === 'VERSION') return 'version'
   if (message === 'DIVERGED') return 'diverged'
-  if (['FULL', 'UNAUTHORIZED', 'NOT_FOUND', 'INVITATION'].includes(message)) return 'error'
+  if (['FULL', 'UNAUTHORIZED', 'NOT_FOUND', 'INVITATION', 'READING_LIMIT'].includes(message))
+    return 'error'
   return 'reconnecting'
 }
 export type PvpClient = ReturnType<typeof createPvpClient>

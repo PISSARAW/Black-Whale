@@ -12,6 +12,7 @@ import {
   comfort,
   readComfort,
   reducedMotion,
+  resetComfort,
   setComfort,
   watchReducedMotion,
 } from './comfort'
@@ -198,7 +199,55 @@ describe('readComfort', () => {
   })
 })
 
+function stubComfortBrowser(
+  initial: string | null = JSON.stringify({ fov: 84, headBob: 0.6, jumpOnly: false }),
+) {
+  let saved: string | null = initial
+  let listener = () => {}
+  const query = {
+    matches: false,
+    addEventListener: (_type: string, next: () => void) => (listener = next),
+    removeEventListener: vi.fn(),
+  }
+  vi.stubGlobal('window', { matchMedia: () => query })
+  vi.stubGlobal('localStorage', {
+    getItem: () => saved,
+    setItem: (_key: string, value: string) => (saved = value),
+    removeItem: () => (saved = null),
+  })
+  return {
+    saved: () => saved,
+    setReduced(matches: boolean) {
+      query.matches = matches
+      listener()
+    },
+  }
+}
+
 describe('the live system preference', () => {
+  it('keeps the requested movement after changing only the night-light under the ceiling', () => {
+    const browser = stubComfortBrowser()
+    const stop = watchReducedMotion()
+    expect(get(comfort)).toMatchObject({ fov: 84, headBob: 0.6, jumpOnly: false })
+
+    browser.setReduced(true)
+    setComfort({ nightLight: 4 })
+    expect(get(comfort)).toMatchObject({ fov: 62, headBob: 0, jumpOnly: true, nightLight: 4 })
+    expect(JSON.parse(browser.saved()!)).toMatchObject({
+      fov: 84,
+      headBob: 0.6,
+      jumpOnly: false,
+      nightLight: 4,
+    })
+
+    stop()
+    const stopAfterReload = watchReducedMotion()
+    expect(get(comfort)).toMatchObject({ fov: 62, headBob: 0, jumpOnly: true, nightLight: 4 })
+    browser.setReduced(false)
+    expect(get(comfort)).toMatchObject({ fov: 84, headBob: 0.6, jumpOnly: false, nightLight: 4 })
+    stopAfterReload()
+  })
+
   it('updates the store and reapplies the ceiling when matchMedia changes', () => {
     let listener = () => {}
     const query = {
@@ -223,13 +272,48 @@ describe('the live system preference', () => {
     stop()
   })
 
-  it('does not let a manual setting lift the system ceiling', () => {
-    vi.stubGlobal('window', { matchMedia: () => ({ matches: true }) })
-    vi.stubGlobal('localStorage', { setItem: vi.fn() })
-    comfort.set(comfortDefaults(true))
+  it('keeps explicit changes made under the ceiling for when it is lifted', () => {
+    const browser = stubComfortBrowser(null)
+    const stop = watchReducedMotion()
+    browser.setReduced(true)
 
     setComfort({ snapTurn: false, jumpOnly: false, headBob: HEAD_BOB_RANGE[1] })
 
     expect(get(comfort)).toMatchObject({ snapTurn: true, jumpOnly: true, headBob: 0 })
+    browser.setReduced(false)
+    expect(get(comfort)).toMatchObject({
+      snapTurn: false,
+      jumpOnly: false,
+      headBob: HEAD_BOB_RANGE[1],
+    })
+    stop()
+  })
+
+  it('keeps legacy calm choices and uses system defaults for missing fields', () => {
+    const calm = { fov: 62, headBob: 0, jumpOnly: true }
+    const browser = stubComfortBrowser(JSON.stringify(calm))
+    const stop = watchReducedMotion()
+
+    browser.setReduced(true)
+    setComfort({ nightLight: 4 })
+    expect(JSON.parse(browser.saved()!)).toEqual({ ...calm, nightLight: 4 })
+    browser.setReduced(false)
+    expect(get(comfort)).toEqual({ ...comfortDefaults(false), ...calm, nightLight: 4 })
+    stop()
+  })
+
+  it('retains system defaults for untouched settings after a reset', () => {
+    const browser = stubComfortBrowser()
+    const stop = watchReducedMotion()
+    browser.setReduced(true)
+    resetComfort()
+
+    expect(browser.saved()).toBeNull()
+    expect(get(comfort)).toEqual(comfortDefaults(true))
+    setComfort({ nightLight: 4 })
+    expect(JSON.parse(browser.saved()!)).toEqual({ nightLight: 4 })
+    browser.setReduced(false)
+    expect(get(comfort)).toEqual({ ...comfortDefaults(false), nightLight: 4 })
+    stop()
   })
 })

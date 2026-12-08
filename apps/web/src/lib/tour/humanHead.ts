@@ -198,6 +198,7 @@ export function buildHumanHead(build: HumanHeadBuild): Group {
     geometry(THREE, 'face:jaw-shadow', () => new THREE.PlaneGeometry(0.14, 0.045)),
     glow(INK, 0.18),
   )
+  jawShade.name = 'face-jaw-shadow'
   jawShade.position.set(0, -0.145, 0.135)
   jawShade.rotation.x = -0.5
   head.add(jawShade)

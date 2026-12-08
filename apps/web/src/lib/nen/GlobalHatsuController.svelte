@@ -1,6 +1,7 @@
 <script lang="ts">
   import { iconForHatsu } from '$lib/nen/hatsuIcons'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
+  import { browser } from '$app/environment'
   import { onMount } from 'svelte'
   import { trackEvent } from '$lib/analytics/client'
   import {
@@ -13,6 +14,7 @@
     hatsuPanelOpen,
     hydrateHatsuSession,
     refreshForcedZetsu,
+    setReadableHatsus,
   } from './hatsuState.js'
   import { HATSU_PROFILES, hatsuById } from './hatsuRegistry.js'
   import { locale, t } from '$lib/i18n'
@@ -25,7 +27,12 @@
   let now = Date.now()
 
   // Searching the visitor's own names, not the English ones behind them.
-  $: localizedProfiles = localizeHatsuList(HATSU_PROFILES, $locale)
+  $: readableIds = $page.data.playable?.hatsus ?? null
+  $: if (browser) setReadableHatsus(readableIds)
+  $: readableProfiles = HATSU_PROFILES.filter(
+    ({ id }) => readableIds === null || readableIds.includes(id),
+  )
+  $: localizedProfiles = localizeHatsuList(readableProfiles, $locale)
   $: filtered = localizedProfiles.filter((profile) =>
     `${profile.name} ${profile.owner}`.toLowerCase().includes(query.trim().toLowerCase()),
   )
@@ -48,9 +55,12 @@
   }
 
   onMount(() => {
+    setReadableHatsus(readableIds)
     hydrateHatsuSession()
     const remembered = hatsuById(sessionStorage.getItem('black-whale:hatsu'))
-    if (remembered) activateHatsu(remembered, 'restore')
+    if (remembered && readableIds !== null && !readableIds.includes(remembered.id)) {
+      deactivateHatsu()
+    } else if (remembered) activateHatsu(remembered, 'restore')
     let panelWasOpen = false
     const stopPanel = hatsuPanelOpen.subscribe((open) => {
       if (open && !panelWasOpen) trackEvent('hatsu_panel_open')
@@ -168,7 +178,7 @@
       <footer>
         {$hatsuGate
           ? $t.nen.gateFooter(admitted, $hatsuGate.reason)
-          : $t.nen.pickerFooter(HATSU_PROFILES.length)}
+          : $t.nen.pickerFooter(readableProfiles.length)}
       </footer>
     </section>
   {/if}

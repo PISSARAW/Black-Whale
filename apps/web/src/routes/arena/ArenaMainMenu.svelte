@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { onMount, tick } from 'svelte'
+  import { page } from '$app/stores'
+  import { readableFighter } from '$lib/fighting/readableRoster'
+  import { onMount, tick, untrack } from 'svelte'
   import Seo from '$lib/components/Seo.svelte'
   import FightPortrait from '$lib/components/fighting/FightPortrait.svelte'
   import { DEFAULT_ARENA_FIGHTER, DEFAULT_ARENA_OPPONENT } from '$lib/arena/fighting'
@@ -15,8 +17,12 @@
 
   let panel = $state<Panel | null>(null)
   let panelHeading: HTMLHeadingElement | undefined = $state()
-  let fighterId = $state<FighterId>(DEFAULT_ARENA_FIGHTER)
-  let opponentFighterId = $state<FighterId>(DEFAULT_ARENA_OPPONENT)
+  let fighterId = $state<FighterId>(
+    untrack(() => readableFighter($page.data.playable?.fighters, DEFAULT_ARENA_FIGHTER)),
+  )
+  let opponentFighterId = $state<FighterId>(
+    untrack(() => readableFighter($page.data.playable?.fighters, DEFAULT_ARENA_OPPONENT)),
+  )
   let terrainId = $state<ArenaTerrainId>(BANQUET_HALL_ID)
   let ready = $state(false)
   const fr = $derived($locale === 'fr')
@@ -95,10 +101,10 @@
         <h1>{fr ? 'Entre dans' : 'Enter the'} <span>{fr ? 'l’arène.' : 'arena.'}</span></h1>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="hero-fighter player"><FightPortrait id={DEFAULT_ARENA_FIGHTER} /></div>
+        <div class="hero-fighter player"><FightPortrait id={fighterId} /></div>
         <span class="versus">VS</span>
         <div class="hero-fighter opponent">
-          <FightPortrait id={DEFAULT_ARENA_OPPONENT} reverse />
+          <FightPortrait id={opponentFighterId} reverse />
         </div>
       </div>
     </header>

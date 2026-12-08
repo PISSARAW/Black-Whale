@@ -1,0 +1,21 @@
+{
+  "duration": 20,
+  "shoe": 0.67,
+  "theta": 5.65,
+  "thetaShot": 7.88,
+  "thetaReplay": 8.42,
+  "thetaReplayShot": 9.8,
+  "forecast": 11,
+  "strike": 14.08,
+  "hood": 16.94,
+  "dialogue": [
+    { "start": 5.91, "end": 7.3, "voice": "Samantha", "text": "Keep your eyes closed." },
+    { "start": 11.32, "end": 12.38, "voice": "Daniel", "text": "Who are you?" },
+    {
+      "start": 17.15,
+      "end": 19.83,
+      "voice": "Daniel",
+      "text": "A prince. I thought you might be a Spider."
+    }
+  ]
+}

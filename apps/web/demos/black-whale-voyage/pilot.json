@@ -1,0 +1,14 @@
+{
+  "shots": [
+    { "panel": "342-port", "seconds": 4.75, "look": "port" },
+    { "panel": "359-paquebot", "seconds": 3.5, "look": "liner" },
+    { "panel": "359-elan", "seconds": 8.75, "look": "departure" },
+    { "panel": "378-houle", "seconds": 12, "look": "panel" }
+  ],
+  "cues": {
+    "hornLead": 0.7,
+    "gullPass": 3.15,
+    "bowBreak": 5.1,
+    "fishSplash": 7.6
+  }
+}

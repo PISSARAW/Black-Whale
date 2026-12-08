@@ -1,0 +1,22 @@
+[
+  {"id":"353.01","in":335,"out":393,"extra":15,"zoom":1.20,"from":[0.52,0.47],"to":[0.54,0.47],"note":"Les visages identiques se découvrent dans la même rangée et dans le sens du travelling d’origine."},
+  {"id":"353-C01","in":632,"out":673,"extra":12,"zoom":1.17,"from":[0.47,0.53],"to":[0.48,0.53],"note":"Le profil des copies laisse Hisoka au bord du cadre avant son changement de regard."},
+  {"id":"353.02","in":821,"out":844,"extra":0,"zoom":1.10,"from":[0.47,0.416],"to":[0.50,0.421],"note":"Les cachets apparaissent sur les fronts au moment précis où Hisoka les repère avec Gyo."},
+  {"id":"353-C02","in":1057,"out":1115,"extra":0,"zoom":1.17,"from":[0.49,0.485],"to":[0.49,0.491],"note":"Hisoka compte les copies dans le même espace avant de lever les yeux vers la structure."},
+  {"id":"353.03","in":1150,"out":1194,"extra":0,"zoom":1.15,"from":[0.49,0.44],"to":[0.49,0.44],"note":"Le bras se lève et le fil de Bungee Gum sort dans l’axe du plafond avant la montée."},
+  {"id":"353-C03","in":1213,"out":1249,"extra":12,"zoom":1.12,"from":[0.55,0.51],"to":[0.55,0.51],"note":"Le cadre haut garde la hauteur d’Hisoka, le fil et les gradins sous lui avant la réaction de l’annonceuse."},
+  {"id":"353.04","in":1380,"out":1397,"extra":8,"zoom":1.11,"from":[0.51,0.48],"to":[0.51,0.49],"note":"La colonne de pantins monte sous Hisoka dans le plan large du film."},
+  {"id":"353-C04","in":1536,"out":1578,"extra":0,"zoom":1.17,"from":[0.52,0.56],"to":[0.52,0.55],"note":"Des bras atteignent le niveau de la semelle. Hisoka remonte dans le prolongement du même mouvement."},
+  {"id":"353.05","in":1621,"out":1647,"extra":13,"zoom":1.20,"from":[0.49,0.51],"to":[0.50,0.50],"note":"Chrollo apparaît en bonnet derrière l’épaule d’Hisoka alors que le fil est encore tendu."},
+  {"id":"353-C05","in":1656,"out":1685,"extra":13,"zoom":1.20,"from":[0.47,0.49],"to":[0.47,0.50],"note":"Le profil réunit la main de Chrollo, le livre et l’épaule d’Hisoka juste avant l’embuscade."},
+  {"id":"353.06","in":1828,"out":1897,"extra":0,"zoom":1.11,"from":[0.52,0.54],"to":[0.54,0.56],"note":"La vue plongeante garde dans le même axe le trajet de Chrollo et la descente d’Hisoka vers les copies."},
+  {"id":"353-C06","in":2041,"out":2066,"extra":0,"zoom":1.13,"from":[0.51,0.59],"to":[0.52,0.62],"note":"Le retour au sol garde la trajectoire filmée et le même premier rang de pantins."},
+  {"id":"353.07","in":2066,"out":2120,"extra":14,"zoom":1.15,"from":[0.51,0.54],"to":[0.51,0.56],"note":"Le surplomb donne le temps de lire l’anneau qui se referme autour d’Hisoka au sol."},
+  {"id":"353-C07","in":2161,"out":2187,"extra":0,"zoom":1.18,"from":[0.52,0.51],"to":[0.52,0.52],"note":"Les bras d’Hisoka et ceux des copies restent dans le même mouvement lorsqu’il se redresse dans la foule."},
+  {"id":"353-C08","in":2535,"out":2582,"extra":0,"zoom":1.20,"from":[0.50,0.52],"to":[0.52,0.52],"note":"Le bonnet et le livre situent Chrollo dans l’ouverture que lui laisse la foule, sous la réplique d’Hisoka."},
+  {"id":"353.08","in":2589,"out":2648,"extra":0,"zoom":1.13,"from":[0.52,0.57],"to":[0.55,0.57],"note":"Le déplacement d’Hisoka à l’intérieur du cercle suit le choc montré dans le plan d’origine."},
+  {"id":"353-C09","in":2969,"out":3014,"extra":0,"zoom":1.18,"from":[0.48,0.53],"to":[0.50,0.54],"note":"Hisoka tente de rétablir ses appuis face aux bras des copies sur la réplique de reprise."},
+  {"id":"353.09","in":3076,"out":3108,"extra":14,"zoom":1.13,"from":[0.64,0.43],"to":[0.63,0.44],"note":"Le portrait incliné prolonge la perte d’équilibre déjà montrée avant de rendre la place au plan large."},
+  {"id":"353-C10","in":3624,"out":3639,"extra":0,"zoom":1.12,"from":[0.50,0.61],"to":[0.53,0.60],"note":"Le fil rose passe au ras des semelles pendant l’appel de Bungee Gum, au rythme du geste source."},
+  {"id":"353.10","in":3660,"out":3703,"extra":15,"zoom":1.17,"from":[0.48,0.66],"to":[0.49,0.65],"note":"La tête reste au premier plan et Hisoka au fond, dans le même axe avant le rappel du fil."}
+]

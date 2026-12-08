@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PerspectiveEngine } from '../src/index.js'
+import { comparePerspectiveFacts, KnowledgeEngine, PerspectiveEngine } from '../src/index.js'
 
 const EVENT = { id: 'event-3', sequence: 3, ordinal: 30, chapter: { number: 405 } }
 const EARLIER = { id: 'event-1', sequence: 1, ordinal: 10, chapter: { number: 401 } }
@@ -23,7 +23,30 @@ function fact(id: string, overrides: Record<string, unknown> = {}) {
     subjectId: 'tserriednich',
     predicate: 'location',
     value: 'tier-1',
-    truthStatus: 'TRUE',
+    truthStatus: 'CONFIRMED',
+    firstVisibleEventId: 'event-1',
+    validFromEventId: 'event-1',
+    fromEvent: EARLIER,
+    firstVisibleEvent: EARLIER,
+    untilEvent: null,
+    ...overrides,
+  }
+}
+
+function belief(overrides: Record<string, unknown> = {}) {
+  return {
+    id: 'b1',
+    observerCharacterId: 'kurapika',
+    subjectType: 'CHARACTER',
+    subjectId: 'tserriednich',
+    predicate: 'location',
+    believedValue: 'tier-1',
+    fromEventId: EARLIER.id,
+    sourceEventId: EARLIER.id,
+    confidence: 0.6,
+    fromEvent: EARLIER,
+    sourceEvent: EARLIER,
+    untilEvent: null,
     ...overrides,
   }
 }
@@ -36,6 +59,7 @@ function build(
     knowledge?: unknown[]
     beliefs?: unknown[]
     body?: unknown
+    useKnowledgeEngine?: boolean
   } = {},
 ) {
   const prisma = {
@@ -45,6 +69,9 @@ function build(
     consciousness: { findUnique: async () => null },
     body: { findUnique: async () => (options.body === undefined ? KURAPIKA_BODY : options.body) },
     presence: { findMany: async () => options.presences ?? [] },
+    fact: { findMany: async () => options.trueFacts ?? [] },
+    belief: { findMany: async () => options.beliefs ?? [] },
+    knowledgeState: { findMany: async () => options.knowledge ?? [] },
   } as never
 
   const identityEngine = {
@@ -66,7 +93,11 @@ function build(
     getBeliefsOf: async () => options.beliefs ?? [],
   } as never
 
-  return new PerspectiveEngine(prisma, identityEngine, knowledgeEngine)
+  return new PerspectiveEngine(
+    prisma,
+    identityEngine,
+    options.useKnowledgeEngine ? new KnowledgeEngine(prisma) : knowledgeEngine,
+  )
 }
 
 const request = {
@@ -132,29 +163,92 @@ describe('PerspectiveEngine subjective facts', () => {
     // when the world says otherwise.
     const state = await build({
       trueFacts: [fact('f1', { value: 'tier-4' })],
-      beliefs: [{ subjectId: 'tserriednich', predicate: 'location', believedValue: 'tier-1' }],
+      beliefs: [belief()],
     }).buildPerspective(request)
 
-    expect(state.knownFacts[0]).toMatchObject({ value: 'tier-1', truthStatus: 'CONTESTED' })
+    expect(state.knownFacts[0]).toMatchObject({
+      kind: 'belief',
+      value: 'tier-1',
+      truthStatus: 'CONTESTED',
+      assessment: 'contradicted',
+      id: 'b1',
+      sourceEventId: EARLIER.id,
+    })
+    expect(state.knownFacts[0]).not.toHaveProperty('firstVisibleEventId')
   })
 
   it('lets the belief win even over a fact the observer also knows', async () => {
     const state = await build({
       trueFacts: [fact('f1', { value: 'tier-4' })],
       knowledge: [{ factId: 'f1', epistemicState: 'KNOWN' }],
-      beliefs: [{ subjectId: 'tserriednich', predicate: 'location', believedValue: 'tier-1' }],
+      beliefs: [belief()],
     }).buildPerspective(request)
 
     expect(state.knownFacts[0]).toMatchObject({ truthStatus: 'CONTESTED' })
   })
 
-  it('ignores a belief about a different predicate', async () => {
+  it('keeps beliefs with no public fact comparable without granting knowledge of the subject', async () => {
     const state = await build({
       trueFacts: [fact('f1')],
-      beliefs: [{ subjectId: 'tserriednich', predicate: 'is-alive', believedValue: 'false' }],
+      beliefs: [belief({ predicate: 'is-alive', believedValue: false })],
     }).buildPerspective(request)
 
-    expect(state.knownFacts).toEqual([])
+    expect(state.knownFacts[0]).toMatchObject({ kind: 'belief', assessment: 'unverified' })
+    expect(state.knownCharacters).toEqual(['kurapika'])
+    expect(comparePerspectiveFacts(state.knownFacts, [])).toMatchObject([
+      { predicate: 'is-alive', leftValue: false, differenceType: 'LEFT_ONLY' },
+    ])
+  })
+
+  it('corroborates equivalent values and ignores a different subject type', async () => {
+    const state = await build({
+      trueFacts: [
+        fact('f1', { value: { tier: 1, rooms: ['1014'] } }),
+        fact('f2', { subjectType: 'BODY', value: 'tier-4' }),
+      ],
+      beliefs: [belief({ believedValue: { rooms: ['1014'], tier: 1 } })],
+    }).buildPerspective(request)
+
+    expect(state.knownFacts[0]).toMatchObject({
+      id: 'b1',
+      kind: 'belief',
+      assessment: 'corroborated',
+      sourceEventId: EARLIER.id,
+    })
+    expect(state.knownFacts[0]?.truthStatus).toBeUndefined()
+    const result = comparePerspectiveFacts(state.knownFacts, [
+      { subjectType: 'BODY', subjectId: 'tserriednich', predicate: 'location', value: 'tier-4' },
+    ])
+    expect(result.map(({ differenceType }) => differenceType)).toEqual(['LEFT_ONLY', 'RIGHT_ONLY'])
+  })
+
+  it('uses the reader horizon before judging a belief, and never copies a late fact’s identity', async () => {
+    const late = { id: 'late-evidence', chapter: { number: 412 }, sequence: 1, ordinal: 20 }
+    const engine = build({
+      useKnowledgeEngine: true,
+      trueFacts: [
+        fact('late-fact', {
+          value: 'tier-4',
+          firstVisibleEvent: late,
+          firstVisibleEventId: late.id,
+        }),
+      ],
+      beliefs: [belief()],
+    })
+
+    const low = await engine.buildPerspective({
+      ...request,
+      spoilerLimit: 405,
+      revealedThroughChapter: 412,
+    })
+    const high = await engine.buildPerspective({ ...request, revealedThroughChapter: 412 })
+    expect(low.knownFacts[0]).toMatchObject({ assessment: 'unverified' })
+    expect(JSON.stringify(low)).not.toMatch(/late-evidence|late-fact|tier-4/)
+    expect(high.knownFacts[0]).toMatchObject({ assessment: 'contradicted', id: 'b1' })
+    expect(high.knownFacts[0]).not.toHaveProperty('firstVisibleEventId')
+    expect(comparePerspectiveFacts(low.knownFacts, high.knownFacts)).toMatchObject([
+      { differenceType: 'CONFIDENCE_GAP', leftValue: 'tier-1', rightValue: 'tier-1' },
+    ])
   })
 
   it('always counts the observer among the characters they know', async () => {

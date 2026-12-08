@@ -1,0 +1,22 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    { "speaker": "keeney", "at": 3.61, "text": "You noticed something too?" },
+    { "speaker": "melody", "at": 5.36, "text": "Her heart just started racing.", "speed": 1.04 },
+    { "speaker": "melody", "at": 8.11, "text": "Your Highness? Are you all right?" },
+    { "speaker": "kacho", "at": 11.94, "text": "I'm fine." },
+    {
+      "speaker": "melody",
+      "at": 13.22,
+      "text": "Please let us help. We're here to protect you.",
+      "speed": 1.02
+    },
+    {
+      "speaker": "kacho",
+      "at": 16.44,
+      "text": "It's your job. You don't have to pretend you're worried.",
+      "speed": 1.02
+    }
+  ]
+}

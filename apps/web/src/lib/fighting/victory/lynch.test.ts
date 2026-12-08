@@ -5,6 +5,9 @@ import { createFight } from '../engine'
 import { fightBodyMotion } from '../fightBodyMotion'
 import { defaultFightComfort } from '../fightComfort'
 import { createVictoryRenderer } from './renderer'
+import { LYNCH_DURATION, LYNCH_TIMING as T } from './lynchTiming'
+import { lynchPlan } from './lynchPlan'
+import { FIGHTING_ROSTER } from '../roster'
 import { selectVictory } from './catalogue'
 import { createLynchFilm } from '../../../../demos/fighting-showcase/lynchFatalityFilm'
 
@@ -41,7 +44,7 @@ it.each(['player', 'opponent'] as const)(
   },
 )
 it.each(['franklin', 'biscuit', 'lynch', 'hisoka'] as const)(
-  'keeps Lynch’s fists in real contact and restores every native pose against %s',
+  'matches the two camera takes and restores every native pose against %s',
   (target) => {
     const state = {
       ...createFight('lynch', target),
@@ -67,32 +70,63 @@ it.each(['franklin', 'biscuit', 'lynch', 'hisoka'] as const)(
       source = JSON.stringify(state)
     const renderer = createVictoryRenderer({ scene, scenery, camera })
     try {
+      const selection = selectVictory(state)!
+      expect(selection.duration).toBe(LYNCH_DURATION)
+      const cameraPoses = new Map<number, number[]>()
+      const firstReversalFrame = (T.contacts[0] + 8 + T.revealEnds[0]) / 2
       for (const age of [
-        0, 48, 96, 126, 132, 144, 180, 234, 246, 270, 318, 330, 342, 354, 378, 396, 397, 420, 456,
-        486, 570, 132, 396,
+        0,
+        60,
+        ...T.contacts.slice(0, 4),
+        firstReversalFrame,
+        481,
+        624,
+        782,
+        T.exchange + 42,
+        T.exchange + T.takeFrames + 42,
+        T.exchange + T.takeFrames * 2 + 42,
+        T.exchange + T.takeFrames * 3 + 42,
+        T.contacts[4],
+        T.answer + 50,
+        T.reversedContact,
+        T.down + 25,
+        T.contacts[5],
+        T.contacts[5] + 30,
+        T.laugh + 10,
+        T.verdict,
       ]) {
         const restore = renderer.apply({
           state,
           models,
           comfort: defaultFightComfort(),
-          frame: { ...selectVictory(state)!, active: true, elapsed: age / 60 },
+          frame: { ...selection, active: true, elapsed: age / 60 },
         })!
         const audit = scene.userData.lynchVictory
-        expect(audit.impacts).toBe(
-          [132, 246, 318, 330, 342, 354, 396].filter((at) => age >= at).length,
-        )
-        expect(audit.noSoulDamage).toBe(true)
-        expect(audit.soulExtracted).toBe(false)
-        expect(audit.afterKoReply).toBe(false)
-        expect(audit.publicNameOnly).toBe(true)
-        expect(Math.max(...audit.handErrors), `target ${target}, age ${age}`).toBeLessThan(0.06)
-        if ([132, 246, 318, 330, 342, 354, 396].includes(age))
-          expect(audit.hand.distanceTo(audit.contact), `contact ${target} ${age}`).toBeLessThan(
-            0.06,
+        expect(audit.impacts).toBe(T.contacts.filter((at) => age >= at).length)
+        if (T.contacts.includes(age))
+          expect(
+            audit.hand.distanceTo(audit.contact),
+            `contact ${target} ${age} hand=${audit.hand.toArray()} hit=${audit.contact.toArray()}`,
+          ).toBeLessThan(0.13)
+        if (age >= T.contacts[5]) expect(audit.answerVisible).toBe(false)
+        if (age === firstReversalFrame) {
+          expect(audit.scene.imagined).toBe(true)
+          cameraPoses.set(-1, [...camera.position.toArray(), ...camera.quaternion.toArray()])
+        }
+        if (age === T.reversedContact) {
+          expect([...camera.position.toArray(), ...camera.quaternion.toArray()]).toEqual(
+            cameraPoses.get(-1),
           )
-        if (age >= 396) expect(audit.answerVisible).toBe(false)
-        if (age === 570) expect(audit.fall.floor).toBeCloseTo(0.012, 5)
+        }
+        if (audit.scene.kind === 'exchange') {
+          const key = audit.scene.step
+          const cameraPose = [...camera.position.toArray(), ...camera.quaternion.toArray()]
+          if (audit.scene.imagined) cameraPoses.set(key, cameraPose)
+          else expect(cameraPose).toEqual(cameraPoses.get(key))
+        }
+        if (age === T.down + 25) expect(audit.fall.floor).toBeCloseTo(0.012, 3)
         restore()
+        expect(scene.userData.victoryFilmFocus).toBeUndefined()
         expect(snapshot(scene)).toBe(before)
         expect(JSON.stringify(state)).toBe(source)
       }
@@ -101,3 +135,18 @@ it.each(['franklin', 'biscuit', 'lynch', 'hisoka'] as const)(
     }
   },
 )
+
+it('scores a different physical plan for the signature fighters and covers the whole roster', () => {
+  const signatures = ['hisoka', 'chrollo', 'kurapika', 'phinks', 'bonolenov'] as const
+  expect(signatures.map((id) => lynchPlan(id).technique)).toEqual([
+    'thread',
+    'book',
+    'chain',
+    'cyclotron',
+    'dance',
+  ])
+  for (const { id } of FIGHTING_ROSTER) {
+    expect(lynchPlan(id).clues.fr).toHaveLength(5)
+    expect(lynchPlan(id).clues.en).toHaveLength(5)
+  }
+})

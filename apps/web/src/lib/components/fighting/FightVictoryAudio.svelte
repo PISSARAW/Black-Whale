@@ -8,10 +8,12 @@
 
   export let frame: VictoryFrame | null
   export let settings: FightAudioSettings
+  export let language: 'fr' | 'en' = 'fr'
   export let paused = false
   export let ducked = false
   let element: HTMLAudioElement
   let token = ''
+  let trackLanguage = language
   let fallback = false
   let hidden = false
   let source: MediaElementAudioSourceNode | undefined
@@ -19,7 +21,12 @@
   let waiting = false
 
   $: if (element)
-    synchronize(frame, paused || hidden, { audio: settings, master: $audioLevels.effects, ducked })
+    synchronize(frame, paused || hidden, {
+      audio: settings,
+      master: $audioLevels.effects,
+      ducked,
+      locale: language,
+    })
 
   onMount(() => {
     const visibility = () => {
@@ -37,7 +44,7 @@
 
   function load(current: VictoryFrame) {
     waiting = true
-    element.src = victoryTrack(current, fallback).url
+    element.src = victoryTrack(current, fallback, trackLanguage).url
     element.load()
   }
 
@@ -46,7 +53,7 @@
       !frame?.active ||
       frame.token !== token ||
       fallback ||
-      victoryTrack(frame).url === victoryTrack(frame, true).url
+      victoryTrack(frame, false, trackLanguage).url === victoryTrack(frame, true, trackLanguage).url
     )
       return
     fallback = true
@@ -76,7 +83,7 @@
   function synchronize(
     current: VictoryFrame | null,
     stopped: boolean,
-    levels: { audio: FightAudioSettings; master: number; ducked: boolean },
+    levels: { audio: FightAudioSettings; master: number; ducked: boolean; locale: 'fr' | 'en' },
   ) {
     const { audio, master } = levels
     if (!current?.active) {
@@ -84,14 +91,14 @@
       element.pause()
       return
     }
-    if (current.token !== token) {
-      token = current.token
-      fallback = false
-      load(current)
-    }
+    selectTrack(current, levels.locale)
     connect()
     element.muted = audio.muted
-    level(audio, master, victoryTrack(current, fallback).gain * (levels.ducked ? 0.3 : 1))
+    level(
+      audio,
+      master,
+      victoryTrack(current, fallback, trackLanguage).gain * (levels.ducked ? 0.3 : 1),
+    )
     if (!shouldPlay(current.elapsed, stopped || audio.muted)) {
       element.pause()
       return
@@ -101,13 +108,28 @@
     if (element.paused) void element.play().catch(() => {})
   }
 
+  function selectTrack(current: VictoryFrame, locale: 'fr' | 'en') {
+    const localeChanged =
+      (current.fighter === 'basho' || current.fighter === 'lynch') && locale !== trackLanguage
+    if (current.token === token && !localeChanged) return
+    token = current.token
+    trackLanguage = locale
+    fallback = false
+    load(current)
+  }
+
   function shouldPlay(elapsed: number, stopped: boolean) {
     return !waiting && !stopped && elapsed > 0 && elapsed < element.duration
   }
 
   function loaded() {
     waiting = false
-    synchronize(frame, paused || hidden, { audio: settings, master: $audioLevels.effects, ducked })
+    synchronize(frame, paused || hidden, {
+      audio: settings,
+      master: $audioLevels.effects,
+      ducked,
+      locale: language,
+    })
   }
 </script>
 

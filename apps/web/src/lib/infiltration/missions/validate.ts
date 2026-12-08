@@ -6,13 +6,21 @@ export function validateMission(definition: MissionDefinition, roomCount: number
   const objectiveIds = new Set(definition.objectives.map((objective) => objective.id))
   if (objectiveIds.size !== definition.objectives.length)
     throw new Error(`${definition.id}: duplicate objective`)
+  if (new Set(definition.variants.map((variant) => variant.id)).size !== definition.variants.length)
+    throw new Error(`${definition.id}: duplicate variant`)
   if (!definition.objectives.some((objective) => objective.kind === 'extract')) {
     throw new Error(`${definition.id}: missing extraction objective`)
   }
   for (const variant of definition.variants) {
-    if (variant.objectiveIndex < 0 || variant.objectiveIndex >= roomCount) {
-      throw new Error(`${definition.id}/${variant.id}: objective outside arena`)
-    }
+    const rooms = [
+      variant.objectiveIndex,
+      ...(variant.decoyIndex === undefined ? [] : [variant.decoyIndex]),
+      ...(variant.witnessStarts ?? []),
+    ]
+    if (rooms.some((index) => !Number.isInteger(index) || index < 0 || index >= roomCount))
+      throw new Error(`${definition.id}/${variant.id}: room outside arena`)
+    if (variant.objectiveIndex === variant.decoyIndex)
+      throw new Error(`${definition.id}/${variant.id}: objective and decoy share a room`)
   }
   for (const witness of definition.witnesses) {
     if (witness.spaceIndex < 0 || witness.spaceIndex >= roomCount) {

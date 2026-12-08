@@ -117,7 +117,7 @@ export function dressRoundHatch(placement: EquipmentPlacement): void {
   // Convex circular pressure hatch door leaf
   into.cylinder(
     { radius: 0.52, height: 0.14, sides: 20 },
-    { at: [x, cy, z + 0.06], colour: HATCH_LEAF_STEEL, rotation: [Math.PI / 2, 0, 0] },
+    { at: [x, cy, z + 0.078], colour: HATCH_LEAF_STEEL, rotation: [Math.PI / 2, 0, 0] },
   )
 
   // 6 radial wedge locking dogs / lugs around the perimeter

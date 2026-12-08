@@ -48,8 +48,14 @@ function addTwinEyeDetails(build: HumanHeadBuild, eye: Mesh, side: number): void
   const { THREE, geometry, materials, profile } = build
   const kacho = profile.likeness === 'prince-kacho'
   eye.scale.set(0.9, 1.28, 1)
+  if (kacho) {
+    // Match the cheek plane at the outside corner, including in three-quarter views.
+    eye.position.x = side * 0.058
+    eye.position.z = 0.173
+    eye.rotation.y = side * 0.14
+  }
   const pupil = eye.getObjectByName('eye-pupil')!
-  pupil.scale.set(0.71, 1.12, 1)
+  pupil.scale.set(0.66, 0.84, 1)
   const lashes = new THREE.Mesh(
     geometry(THREE, `manga:twin-upper-lashes:${kacho}`, () => {
       const shape = new THREE.Shape()

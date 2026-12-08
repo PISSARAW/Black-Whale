@@ -1,0 +1,143 @@
+{
+  "opening": [
+    {
+      "start": 0.4,
+      "end": 3.0,
+      "voice": "Daniel",
+      "role": "pa",
+      "text": "Emergency lockdown. Tier One is sealed."
+    },
+    {
+      "start": 3.73,
+      "end": 6.33,
+      "voice": "Reed",
+      "role": "prince",
+      "text": "Slit throats. No spent casings."
+    },
+    {
+      "start": 13.46,
+      "end": 15.95,
+      "voice": "Reed",
+      "role": "prince",
+      "text": "Playing pachinko during martial law?"
+    },
+    {
+      "start": 16.23,
+      "end": 19.87,
+      "voice": "Reed",
+      "role": "prince",
+      "text": "Thirty-six meters. I’m in range. One shot, then I’ll test him."
+    }
+  ],
+  "continuation": [
+    {
+      "start": 5.77,
+      "end": 7.35,
+      "voice": "Samantha",
+      "role": "theta",
+      "text": "Close your eyes. Stay in Zetsu."
+    },
+    {
+      "start": 11.31,
+      "end": 12.54,
+      "voice": "Daniel",
+      "role": "hisoka",
+      "text": "Say... who are you?"
+    },
+    {
+      "start": 14.92,
+      "end": 15.86,
+      "voice": "Daniel",
+      "role": "hisoka",
+      "text": "Oh. What a letdown."
+    },
+    {
+      "start": 15.94,
+      "end": 18.21,
+      "voice": "Daniel",
+      "role": "hisoka",
+      "text": "You were using Zetsu. I took you for a Spider."
+    },
+    {
+      "start": 18.4,
+      "end": 19.33,
+      "voice": "Daniel",
+      "role": "hisoka",
+      "text": "Wait. A prince?"
+    },
+    {
+      "start": 19.48,
+      "end": 20.77,
+      "voice": "Daniel",
+      "role": "hisoka",
+      "text": "What brings you here?"
+    },
+    {
+      "start": 21.01,
+      "end": 22.28,
+      "voice": "Daniel",
+      "role": "hisoka",
+      "text": "Quiet. Just a corpse, then."
+    }
+  ],
+  "benjamin": [
+    {
+      "start": 1.12,
+      "end": 3.29,
+      "voice": "Reed",
+      "role": "prince",
+      "text": "Salkov. When they ask, tell them what you see."
+    },
+    {
+      "start": 5.89,
+      "end": 7.66,
+      "voice": "Rocko",
+      "role": "salkov",
+      "text": "The weight... even the smell."
+    },
+    {
+      "start": 9.72,
+      "end": 12.42,
+      "voice": "Reed",
+      "role": "prince",
+      "text": "I hold Zetsu. They still see my body."
+    }
+  ],
+  "escape": [
+    {
+      "start": 4.04,
+      "end": 5.57,
+      "voice": "Daniel",
+      "role": "hisoka",
+      "text": "Prince slayer. It has a ring to it."
+    },
+    {
+      "start": 5.68,
+      "end": 7.23,
+      "voice": "Reed",
+      "role": "prince",
+      "text": "He saw my Nen beast?"
+    },
+    {
+      "start": 8.98,
+      "end": 10.4,
+      "voice": "Reed",
+      "role": "laugh",
+      "text": "Ha ha! Ha ha ha!"
+    },
+    {
+      "start": 10.58,
+      "end": 12.92,
+      "voice": "Reed",
+      "role": "prince",
+      "text": "What a monster. He's out of my league."
+    },
+    {
+      "start": 14.01,
+      "end": 17.79,
+      "voice": "Reed",
+      "role": "prince",
+      "text": "I'll surpass him. From fighting stance to Zetsu in under a second."
+    }
+  ]
+}

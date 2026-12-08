@@ -1,12 +1,19 @@
 import { calculatePresencePosition } from '$lib/components/map/markerProjection'
 import { describeError, log } from '$lib/server/log'
 import { nenRuntime } from '$lib/server/nen'
-import { simulationStore } from '$lib/server/simulations'
+import {
+  canUseMorenaTechnique,
+  canUseSimulationAbility,
+  canUseSimulationAction,
+  canUseSimulationEntity,
+  type SimulationVisibility,
+} from './simulation-spoilers'
 import { TABLE_KINDS, type MorenaGame } from '@black-whale/ability-modules'
+import type { MapScene, WorldBranch, WorldState } from '@black-whale/canon-engine'
 import type { Location } from '@black-whale/domain'
 import { parseNenActionRequest, type AbilityActionPlan } from '@black-whale/nen-engine'
 
-type BranchSnapshot = Awaited<ReturnType<typeof simulationStore.getBranchState>>['snapshot']
+type BranchSnapshot = WorldState
 
 export interface SimulationSelection {
   abilityId: string
@@ -15,7 +22,7 @@ export interface SimulationSelection {
   targetId: string | null
 }
 
-export function morenaState(snapshot: BranchSnapshot) {
+export function morenaState(snapshot: BranchSnapshot, visibility: SimulationVisibility | null) {
   const effects = Object.values(snapshot.effects)
   const network = effects.find(
     (entry) =>
@@ -34,7 +41,7 @@ export function morenaState(snapshot: BranchSnapshot) {
     ...morenaGameDetails(gameEffect),
     game,
     members,
-    tableKinds: TABLE_KINDS,
+    tableKinds: TABLE_KINDS.filter((kind) => canUseMorenaTechnique(visibility, kind)),
   }
 }
 
@@ -43,7 +50,7 @@ export function morenaState(snapshot: BranchSnapshot) {
  * It is the same call `activate` makes, so what the panel lists is what the
  * branch will receive — the page no longer merely claims that it is.
  */
-export async function planFor(
+async function planFor(
   snapshot: BranchSnapshot,
   selection: SimulationSelection,
 ): Promise<AbilityActionPlan | null> {
@@ -68,7 +75,7 @@ export async function planFor(
 }
 
 /** The actions the selected ability offers in this branch, with their visibility. */
-export async function actionsFor(snapshot: BranchSnapshot, selection: SimulationSelection) {
+async function actionsFor(snapshot: BranchSnapshot, selection: SimulationSelection) {
   if (!selection.actorId) return []
   try {
     return await nenRuntime.actionsInState(
@@ -87,6 +94,69 @@ export async function actionsFor(snapshot: BranchSnapshot, selection: Simulation
   }
 }
 
+export async function visibleSimulationActions(
+  snapshot: BranchSnapshot,
+  selection: SimulationSelection,
+  visibility: SimulationVisibility | null,
+) {
+  if (!canUseSimulationAbility(visibility, selection.abilityId)) return []
+  const refs = [selection.actorId, ...(selection.targetId ? [selection.targetId] : [])]
+  if (!refs.every((ref) => canUseSimulationEntity(snapshot, visibility, ref))) return []
+  return (await actionsFor(snapshot, selection)).filter((action) =>
+    canUseSimulationAction(visibility, action),
+  )
+}
+
+export async function simulationPlan(
+  snapshot: BranchSnapshot,
+  selection: SimulationSelection,
+  visibility: SimulationVisibility | null,
+): Promise<AbilityActionPlan | null> {
+  const plan = await planFor(snapshot, selection)
+  if (!plan) return null
+  return {
+    abilityId: plan.abilityId,
+    actionId: plan.actionId,
+    status: plan.status,
+    conditions: plan.conditions,
+    targetSchema: plan.targetSchema,
+    cost: plan.cost,
+    projectedEffects: plan.projectedEffects.filter(
+      ({ abilityId, targets }) =>
+        canUseSimulationAbility(visibility, abilityId) &&
+        targets.every((id) => canUseSimulationEntity(snapshot, visibility, id)),
+    ),
+  }
+}
+
+/** Keep kernel metadata, knowledge, and effect attributes in the server. */
+export function projectSimulationBranch(branch: WorldBranch, snapshot: BranchSnapshot) {
+  return {
+    branch: {
+      id: branch.id,
+      rulePolicy: branch.rulePolicy,
+      forkCursor: {
+        chapterNumber: branch.forkCursor.chapterNumber,
+        ordinal: branch.forkCursor.ordinal,
+      },
+    },
+    snapshot: {
+      cursor: { ordinal: snapshot.cursor.ordinal },
+      entities: Object.values(snapshot.entities).map(({ id, kind, label }) => ({
+        id,
+        kind,
+        label,
+      })),
+      effects: Object.values(snapshot.effects).map(({ id, abilityId, kind, state }) => ({
+        id,
+        abilityId,
+        kind,
+        state,
+      })),
+    },
+  }
+}
+
 /**
  * The branch drawn on the deck plan rather than counted.
  *
@@ -95,11 +165,7 @@ export async function actionsFor(snapshot: BranchSnapshot, selection: Simulation
  * canonical presence on the ship SVG reads the same fields a branch marker
  * carries, so the branch is placed with it.
  */
-export function sceneMarkers(
-  scene: Awaited<ReturnType<typeof simulationStore.getMapScene>>,
-  snapshot: BranchSnapshot,
-  locations: Location[],
-) {
+export function sceneMarkers(scene: MapScene, snapshot: BranchSnapshot, locations: Location[]) {
   const presences = scene.markers.map((marker) => ({
     id: marker.entity.id,
     entityType: 'BODY' as const,

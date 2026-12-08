@@ -1,12 +1,15 @@
-import { FILMS } from '$lib/cinema/catalog'
+import { readableFilms } from '$lib/cinema/catalog'
 import { cinemaReleases } from '$lib/cinema/releases.server'
+import { readSpoilerLimit } from '$lib/server/spoiler'
 import type { PageServerLoad } from './$types'
 
-export const load: PageServerLoad = async () => {
-  const releases = await cinemaReleases()
+export const load: PageServerLoad = async ({ cookies }) => {
+  const films = readableFilms(readSpoilerLimit(cookies))
+  const releases = films.length ? await cinemaReleases() : {}
   return {
+    films,
     availability: Object.fromEntries(
-      FILMS.map(
+      films.map(
         (film) =>
           [
             film.slug,

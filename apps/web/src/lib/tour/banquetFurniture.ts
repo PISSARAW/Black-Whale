@@ -27,11 +27,12 @@ function dressTableLamp(into: BanquetDetailBuilder, at: Point3): void {
 }
 
 /** A banquet chair with caned backrest panel and curved wooden frame seen in ch. 359. */
-function dressBanquetChair(options: {
+export function dressBanquetChair(options: {
   into: BanquetDetailBuilder
   centre: readonly [number, number]
   angle: number
   floor: number
+  frontLegs?: boolean
 }): void {
   const { into, centre, angle, floor } = options
   const [cx, cz] = centre
@@ -49,6 +50,13 @@ function dressBanquetChair(options: {
       colour: WOOD,
     })
   }
+  for (const sign of options.frontLegs ? [-1, 1] : []) {
+    into.box([0.025, 0.43, 0.025], {
+      at: [cx - Math.cos(angle) * .12 + sign * perpX, floor + .215,
+        cz - Math.sin(angle) * .12 + sign * perpZ],
+      colour: WOOD,
+    })
+  }
   // Caned woven backrest panel with top rail
   into.box([0.25, 0.36, 0.014], {
     at: [backX, floor + 0.66, backZ],
@@ -63,6 +71,7 @@ export function dressBanquetTable(options: {
   into: BanquetDetailBuilder
   table: Structure
   floor: number
+  frontLegs?: boolean
 }): void {
   const { THREE, into, table, floor } = options
   const [x, z] = table.at
@@ -144,6 +153,7 @@ export function dressBanquetTable(options: {
       centre: [x + Math.cos(angle) * (radius + 0.18), z + Math.sin(angle) * (radius + 0.18)],
       angle,
       floor,
+      frontLegs: options.frontLegs,
     })
   }
 }

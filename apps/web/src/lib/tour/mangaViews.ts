@@ -29,6 +29,7 @@ import { MANGA_JUSTICE_BUREAU_VIEWS } from './mangaJusticeBureauViews'
 import { MANGA_CINEPLEX_VIEWS } from './mangaCineplexViews'
 import { CINEPLEX_HALL_SPACES } from './cineplexHallLayout'
 import { MANGA_HEILLY_VIEWS } from './mangaHeillyViews'
+import { MANGA_WITHOUT_YOU_VIEWS } from './mangaWithoutYouViews'
 import { MANGA_POLICE_VIEWS } from './mangaPoliceViews'
 import { MANGA_HOSPITAL_VIEWS } from './mangaHospitalViews'
 import { MANGA_ROYAL_ARMY_CONFERENCE_VIEWS } from './mangaRoyalArmyConferenceViews'
@@ -45,6 +46,7 @@ export type { MangaCastStaging, MangaView } from './mangaViewModel'
  */
 export const MANGA_VIEWS: MangaView[] = [
   ...MANGA_GENERAL_VIEWS,
+  ...MANGA_WITHOUT_YOU_VIEWS,
   ...MANGA_BANQUET_VIEWS,
   ...MANGA_CASINO_VIEWS,
   ...MANGA_PRISON_VIEWS,

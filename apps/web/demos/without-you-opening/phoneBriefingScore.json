@@ -1,0 +1,54 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "caller",
+      "at": 2.95,
+      "text": "Prince Fugetsu was found on Tier 3.",
+      "speed": 0.96,
+      "quiet": true,
+      "telephone": true
+    },
+    {
+      "speaker": "caller",
+      "at": 5.35,
+      "text": "It’s eleven fifty-five. Mizaistom’s instructions follow.",
+      "speed": 1.34,
+      "quiet": true,
+      "telephone": true
+    },
+    {
+      "speaker": "caller",
+      "at": 8.32,
+      "text": "Assist Keeney, your lead.",
+      "speed": 1.03,
+      "quiet": true,
+      "telephone": true
+    },
+    {
+      "speaker": "caller",
+      "at": 9.93,
+      "text": "Princes Kacho and Fugetsu have raised concerns.",
+      "speed": 1.2,
+      "quiet": true,
+      "telephone": true
+    },
+    {
+      "speaker": "caller",
+      "at": 12.73,
+      "text": "Watch for any possible escape attempt.",
+      "speed": 1.1,
+      "quiet": true,
+      "telephone": true
+    },
+    {
+      "speaker": "caller",
+      "at": 15.0,
+      "text": "Take every precaution to fully stop them.",
+      "speed": 1.14,
+      "quiet": true,
+      "telephone": true
+    }
+  ]
+}

@@ -97,7 +97,7 @@ function obstaclesAt(model: WalkModel, height: number): WallSegment[] {
   const solids = model.solids
     .filter(({ structure, bottom, top }) => {
       if (structure.kind === 'platform') {
-        if (/-stair-|-steps/.test(structure.id)) return false
+        if (/-stair-|-steps|-lifeboat-step-/.test(structure.id)) return false
         return top > height + STEP + 0.001 && bottom < height + HEADROOM
       }
       return bottom < height + HEADROOM && top > height + 0.02
@@ -107,7 +107,7 @@ function obstaclesAt(model: WalkModel, height: number): WallSegment[] {
   return [...model.fixed, ...solids, ...rails]
 }
 
-/** The camera eases independently; support remains exact even when sprinting up steps. */
+/** The camera eases; foot support stays exact when sprinting up steps. */
 export class SurfaceWalker {
   private at: Vec2 | null = null
   private height = 0

@@ -1,152 +1,39 @@
-import { hatsuById, type HatsuProfile } from '../nen/hatsuRegistry'
-import type { InfiltrationState } from './state'
+import type { InfiltrationState, Witness } from './state'
 import { createTrace } from './traces'
 import { deployScout, moveScout, type ScoutMove } from './hatsuSpatial'
 import type { CoverRole } from './social/cover'
-import { arenaDefinition } from '../arena/hatsu/contract'
+import { rememberSuspicion, type BorrowableHatsuId } from './social/state'
+import { placeFilament, selectedFilamentTarget } from './hatsuFilament'
+import {
+  INFILTRATION_HATSU,
+  type ForgerySurface,
+  type HatsuPlan,
+  type InfiltrationHatsu,
+  type InfiltrationHatsuId,
+} from './hatsuCatalogue'
 
-export type InfiltrationHatsuId =
-  | 'little-eye'
-  | 'texture-surprise'
-  | 'illumi-needle-people'
-  | 'secret-window'
-  | 'biohazard-hinrigh'
-  | 'surveillance-paper-dolls'
-  | 'bloody-mary'
-  | 'body-and-soul'
-  | 'dowsing-chain'
-  | 'blinky'
-  | 'bungee-gum'
-  | 'skill-hunter'
-  | 'stealth-dolphin'
-export type HatsuRole =
-  | 'scout'
-  | 'forge'
-  | 'disguise'
-  | 'surveillance'
-  | 'tracker'
-  | 'interrogate'
-  | 'analyse'
-  | 'cleanup'
-  | 'mobility'
-  | 'theft'
-export type ForgerySurface = 'work-order' | 'door-sign' | 'register-copy'
-
-export interface InfiltrationHatsu {
-  id: InfiltrationHatsuId
-  name: string
-  actionId: string
-  cost: number
-  uses: number
-  role: HatsuRole
-  rule: string
-  canonicalCost: string
-  activationCondition: string
-  risk: string
-  contractSource: 'ability-module' | 'infiltration-adapter'
-}
-
-export interface HatsuPlan {
-  available: boolean
-  conditions: {
-    id: 'ten' | 'conscious' | 'aura' | 'uses' | 'uninterrupted' | 'target'
-    met: boolean
-  }[]
-  projected: ('knowledge' | 'perception-mask' | 'aura-trace')[]
-}
-
-export const INFILTRATION_HATSU: InfiltrationHatsu[] = [
-  fromProfile(hatsuById('little-eye')!, { actionId: 'film', cost: 18, uses: 2, role: 'scout' }),
-  fromProfile(hatsuById('texture-surprise')!, {
-    actionId: 'forge-document',
-    cost: 22,
-    uses: 1,
-    role: 'forge',
-  }),
-  fromProfile(hatsuById('illumi-needle-people')!, {
-    actionId: 'reshape',
-    cost: 35,
-    uses: 1,
-    role: 'disguise',
-  }),
-  fromProfile(hatsuById('secret-window')!, {
-    actionId: 'attach-owl',
-    cost: 20,
-    uses: 1,
-    role: 'surveillance',
-  }),
-  fromProfile(hatsuById('biohazard-hinrigh')!, {
-    actionId: 'animate-camera',
-    cost: 24,
-    uses: 2,
-    role: 'scout',
-  }),
-  fromProfile(hatsuById('surveillance-paper-dolls')!, {
-    actionId: 'paper-spy',
-    cost: 12,
-    uses: 3,
-    role: 'surveillance',
-  }),
-  fromProfile(hatsuById('bloody-mary')!, {
-    actionId: 'blood-search',
-    cost: 16,
-    uses: 2,
-    role: 'tracker',
-  }),
-  fromProfile(hatsuById('body-and-soul')!, {
-    actionId: 'truth-punch',
-    cost: 28,
-    uses: 1,
-    role: 'interrogate',
-  }),
-  fromProfile(hatsuById('dowsing-chain')!, {
-    actionId: 'dowsing',
-    cost: 14,
-    uses: 2,
-    role: 'analyse',
-  }),
-  fromProfile(hatsuById('blinky')!, { actionId: 'vacuum', cost: 25, uses: 2, role: 'cleanup' }),
-  fromProfile(hatsuById('bungee-gum')!, {
-    actionId: 'attach',
-    cost: 15,
-    uses: 2,
-    role: 'mobility',
-  }),
-  fromProfile(hatsuById('skill-hunter')!, { actionId: 'borrow', cost: 32, uses: 1, role: 'theft' }),
-  fromProfile(hatsuById('stealth-dolphin')!, {
-    actionId: 'loan',
-    cost: 30,
-    uses: 1,
-    role: 'theft',
-  }),
-]
-
-function fromProfile(
-  profile: HatsuProfile,
-  config: Omit<
-    InfiltrationHatsu,
-    'id' | 'name' | 'rule' | 'canonicalCost' | 'activationCondition' | 'risk' | 'contractSource'
-  >,
-): InfiltrationHatsu {
-  const moduleContract = arenaDefinition(profile)
-  return {
-    id: profile.id as InfiltrationHatsuId,
-    name: profile.name,
-    rule: profile.rule,
-    ...config,
-    cost: moduleContract?.cost ?? config.cost,
-    canonicalCost: profile.cost,
-    activationCondition: moduleContract?.condition ?? profile.rule,
-    risk: moduleContract?.risk ?? profile.cost,
-    contractSource: moduleContract ? 'ability-module' : 'infiltration-adapter',
-  }
-}
+export { INFILTRATION_HATSU } from './hatsuCatalogue'
+export type {
+  ForgerySurface,
+  HatsuPlan,
+  HatsuRole,
+  InfiltrationHatsu,
+  InfiltrationHatsuId,
+} from './hatsuCatalogue'
+export type { BorrowableHatsuId } from './social/state'
+export { hatsuIntel } from './hatsuIntel'
 
 export function selectHatsu(state: InfiltrationState, id: InfiltrationHatsuId) {
   const ability = INFILTRATION_HATSU.find((entry) => entry.id === id)
   if (!ability || state.clock > 0) return state
   return {
     ...state,
+    social: {
+      ...state.social,
+      borrowed: undefined,
+      borrowSelection: undefined,
+      filament: undefined,
+    },
     hatsu: {
       id,
       aura: 100,
@@ -165,8 +52,27 @@ export function selectHatsu(state: InfiltrationState, id: InfiltrationHatsuId) {
 }
 
 export function castHatsu(state: InfiltrationState): InfiltrationState {
-  const ability = INFILTRATION_HATSU.find((entry) => entry.id === state.hatsu.id)
-  if (!ability || !planHatsu(state).available) return state
+  const equipped = INFILTRATION_HATSU.find((entry) => entry.id === state.hatsu.id)
+  if (!equipped || !planHatsu(state).available) return state
+  const borrowed = equipped.role === 'theft' ? state.social?.borrowed : undefined
+  if (equipped.role === 'theft' && !borrowed) return acquireHatsu(state, equipped)
+  const ability = borrowed
+    ? INFILTRATION_HATSU.find((entry) => entry.id === borrowed.abilityId)
+    : equipped
+  if (!ability) return state
+  const cast = castAbility(state, ability)
+  if (!borrowed || cast === state) return cast
+  return {
+    ...cast,
+    hatsu: { ...cast.hatsu, uses: state.hatsu.uses },
+    social: {
+      ...cast.social,
+      borrowed: { ...borrowed, remainingUses: borrowed.remainingUses - 1 },
+    },
+  }
+}
+
+function castAbility(state: InfiltrationState, ability: InfiltrationHatsu): InfiltrationState {
   const hatsu = {
     ...state.hatsu,
     aura: state.hatsu.aura - ability.cost,
@@ -247,6 +153,7 @@ export function castHatsu(state: InfiltrationState): InfiltrationState {
   if (ability.id === 'surveillance-paper-dolls')
     return {
       ...state,
+      social: { ...state.social, surveillanceOrigin: state.player.position },
       hatsu: {
         ...hatsu,
         effect: { kind: 'paper-network', spaceId: activeSpaceId, expiresAt: state.clock + 180 },
@@ -284,26 +191,11 @@ export function castHatsu(state: InfiltrationState): InfiltrationState {
         }),
       ],
     }
-  if (ability.id === 'body-and-soul')
-    return {
-      ...state,
-      authorConfirmed: true,
-      coverIntegrity: Math.max(0, state.coverIntegrity - 35),
-      alert: Math.min(100, state.alert + 28),
-      hatsu: {
-        ...hatsu,
-        effect: {
-          kind: 'forced-answer',
-          witnessId: nearest?.id,
-          payload: 'truth',
-          expiresAt: state.clock + 2,
-        },
-      },
-    }
+  if (ability.id === 'body-and-soul' && nearest) return forceAnswer(state, hatsu, nearest)
   if (ability.id === 'dowsing-chain')
     return {
       ...state,
-      authorConfirmed: true,
+      authorConfirmed: state.player.spaceId === state.objectiveSpaceId || state.authorConfirmed,
       hatsu: {
         ...hatsu,
         effect: {
@@ -333,27 +225,7 @@ export function castHatsu(state: InfiltrationState): InfiltrationState {
     }
   }
   if (ability.id === 'bungee-gum')
-    return {
-      ...state,
-      hatsu: {
-        ...hatsu,
-        effect: { kind: 'gum-anchor', spaceId: activeSpaceId, expiresAt: state.clock + 90 },
-      },
-      diversion: { spaceId: activeSpaceId, left: 12 },
-    }
-  if (ability.id === 'skill-hunter' || ability.id === 'stealth-dolphin')
-    return {
-      ...state,
-      authorConfirmed: true,
-      hatsu: {
-        ...hatsu,
-        effect: {
-          kind: ability.id === 'skill-hunter' ? 'borrowed-page' : 'loaned-ability',
-          payload: 'dowsing-chain',
-          expiresAt: state.clock + 15,
-        },
-      },
-    }
+    return selectedFilamentTarget(state) ? placeFilament({ ...state, hatsu }) : state
   return {
     ...state,
     hatsu: {
@@ -377,6 +249,122 @@ export function castHatsu(state: InfiltrationState): InfiltrationState {
         duration: 90,
       }),
     ],
+  }
+}
+
+function forceAnswer(
+  state: InfiltrationState,
+  hatsu: InfiltrationState['hatsu'],
+  witness: Witness,
+): InfiltrationState {
+  const exposure = { alert: 28, integrityLoss: 35, until: state.clock + 30 }
+  return {
+    ...state,
+    authorConfirmed: witness.spaceId === state.objectiveSpaceId || state.authorConfirmed,
+    coverIntegrity: Math.max(0, state.coverIntegrity - exposure.integrityLoss),
+    alert: Math.min(100, state.alert + exposure.alert),
+    social: {
+      ...state.social,
+      exposure,
+      observations: rememberSuspicion(state, witness.id, 'forced-interrogation'),
+    },
+    witnesses: state.witnesses.map((candidate) =>
+      candidate.id === witness.id
+        ? {
+            ...candidate,
+            belief: {
+              ...candidate.belief,
+              identity: 'intruder',
+              certainty: Math.max(
+                50,
+                candidate.belief.identity === 'intruder' ? candidate.belief.certainty : 0,
+              ),
+              lastSpaceId: witness.spaceId,
+            },
+          }
+        : candidate,
+    ),
+    journal: [
+      ...state.journal,
+      {
+        id: `exposure:${witness.id}:${state.clock.toFixed(3)}`,
+        at: state.clock,
+        type: 'HATSU_EXPOSURE',
+        actor: witness.id,
+        payload: 'body-and-soul',
+        spaceId: witness.spaceId,
+      },
+    ],
+    hatsu: {
+      ...hatsu,
+      effect: {
+        kind: 'forced-answer',
+        witnessId: witness.id,
+        payload: 'truth',
+        expiresAt: state.clock + 2,
+      },
+    },
+  }
+}
+
+const GUARD_HATSU: readonly BorrowableHatsuId[] = [
+  'secret-window',
+  'surveillance-paper-dolls',
+  'dowsing-chain',
+]
+
+function targetedWitness(state: InfiltrationState): Witness | undefined {
+  return state.witnesses.find((witness) => witness.id === state.hatsu.targetWitnessId)
+}
+
+function isNear(state: InfiltrationState, witness: Witness): boolean {
+  return (
+    witness.spaceId === state.player.spaceId &&
+    Math.hypot(
+      witness.position[0] - state.player.position[0],
+      witness.position[1] - state.player.position[1],
+    ) <= 3
+  )
+}
+
+type BorrowableHatsu = InfiltrationHatsu & { id: BorrowableHatsuId }
+
+function isBorrowableHatsu(ability: InfiltrationHatsu): ability is BorrowableHatsu {
+  return GUARD_HATSU.some((id) => id === ability.id)
+}
+
+export function borrowableHatsu(state: InfiltrationState): BorrowableHatsu[] {
+  const witness = targetedWitness(state)
+  return witness?.usesEn && isNear(state, witness)
+    ? INFILTRATION_HATSU.filter(isBorrowableHatsu)
+    : []
+}
+
+function acquireHatsu(state: InfiltrationState, equipped: InfiltrationHatsu): InfiltrationState {
+  const witness = targetedWitness(state)
+  const abilityId = state.social?.borrowSelection
+  if (!witness || !abilityId || !borrowableHatsu(state).some((ability) => ability.id === abilityId))
+    return state
+  return {
+    ...state,
+    social: {
+      ...state.social,
+      borrowed: {
+        abilityId,
+        witnessId: witness.id,
+        remainingUses: equipped.id === 'skill-hunter' ? 2 : 1,
+      },
+    },
+    hatsu: {
+      ...state.hatsu,
+      aura: state.hatsu.aura - equipped.cost,
+      uses: state.hatsu.uses - 1,
+      effect: {
+        kind: equipped.id === 'skill-hunter' ? 'borrowed-page' : 'loaned-ability',
+        payload: abilityId,
+        expiresAt: state.clock + 15,
+      },
+    },
   }
 }
 
@@ -405,7 +393,7 @@ export function moveLittleEye(state: InfiltrationState, move: ScoutMove): Infilt
   const scout = moveScout(state.hatsu.scout, move)
   return {
     ...state,
-    authorConfirmed: state.authorConfirmed || spaceId === state.objectiveSpaceId,
+    authorConfirmed: state.authorConfirmed || (scout.active && spaceId === state.objectiveSpaceId),
     hatsu: { ...state.hatsu, scout },
     traces: visibleToGuard
       ? [
@@ -430,17 +418,35 @@ export function recallLittleEye(state: InfiltrationState): InfiltrationState {
 }
 
 export function planHatsu(state: InfiltrationState): HatsuPlan {
-  const ability = INFILTRATION_HATSU.find((entry) => entry.id === state.hatsu.id)!
+  const equipped = INFILTRATION_HATSU.find((entry) => entry.id === state.hatsu.id)!
+  const borrowed = equipped.role === 'theft' ? state.social?.borrowed : undefined
+  const ability = INFILTRATION_HATSU.find((entry) => entry.id === borrowed?.abilityId) ?? equipped
   const needsWitness = ['secret-window', 'bloody-mary', 'body-and-soul'].includes(ability.id)
-  const target = state.witnesses.find((witness) => witness.id === state.hatsu.targetWitnessId)
+  const target = targetedWitness(state)
   const conditions: HatsuPlan['conditions'] = [
     { id: 'ten', met: state.player.nen === 'ten' },
     { id: 'conscious', met: state.outcome === 'playing' },
     { id: 'aura', met: state.hatsu.aura >= ability.cost },
-    { id: 'uses', met: state.hatsu.uses > 0 },
+    { id: 'uses', met: (borrowed?.remainingUses ?? state.hatsu.uses) > 0 },
     { id: 'uninterrupted', met: state.challenge === null },
-    { id: 'target', met: !needsWitness || (!!target && target.spaceId === state.player.spaceId) },
+    {
+      id: 'target',
+      met:
+        ability.id === 'dowsing-chain'
+          ? state.player.spaceId === state.objectiveSpaceId
+          : !needsWitness || (!!target && isNear(state, target)),
+    },
   ]
+  if (ability.role === 'theft')
+    conditions.push({
+      id: 'borrowable',
+      met: borrowableHatsu(state).some((entry) => entry.id === state.social?.borrowSelection),
+    })
+  if (ability.id === 'bungee-gum')
+    conditions.push({
+      id: 'anchor',
+      met: !!selectedFilamentTarget(state) && !state.social?.filament,
+    })
   const projected: HatsuPlan['projected'] =
     ability.role === 'scout'
       ? ['knowledge']

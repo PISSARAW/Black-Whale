@@ -1,12 +1,56 @@
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
-import { buildPerspective, comparePerspectives } from '$lib/server/perspectives'
+import { buildPerspective } from '$lib/server/perspectives'
+import { assertionReferences, resolveAssertionSources } from '$lib/server/assertion-sources'
 import { readSpoilerProfile } from '$lib/server/spoiler'
 import type { PageServerLoad } from './$types'
-import { filterVisible } from '@black-whale/canon-engine'
+import { comparePerspectiveFacts, filterVisible } from '@black-whale/canon-engine'
 import { error } from '@sveltejs/kit'
 import { PUBLIC_FEATURES } from '$lib/config/features'
 import { log, describeError } from '$lib/server/log'
+
+async function loadPerspectives({
+  event,
+  leftId,
+  rightId,
+  maxChapter,
+}: {
+  event?: { id: string; chapter: number }
+  leftId: string | null
+  rightId: string | null
+  maxChapter?: number
+}) {
+  const empty = { leftPerspective: null, rightPerspective: null, comparison: null }
+  if (!event || !leftId) return empty
+
+  try {
+    const [left, right] = await Promise.all([
+      buildPerspective(leftId, event.id, maxChapter),
+      rightId ? buildPerspective(rightId, event.id, maxChapter) : null,
+    ])
+    const resolveSources = await resolveAssertionSources(
+      [...left.knownFacts, ...(right?.knownFacts ?? [])].map(assertionReferences),
+      event.chapter,
+    )
+    function withSources(view: typeof left) {
+      return {
+        ...view,
+        knownFacts: view.knownFacts.map((assertion) => ({
+          ...assertion,
+          evidence: resolveSources(assertionReferences(assertion)),
+        })),
+      }
+    }
+    return {
+      leftPerspective: withSources(left),
+      rightPerspective: right ? withSources(right) : null,
+      comparison: right ? comparePerspectiveFacts(left.knownFacts, right.knownFacts) : null,
+    }
+  } catch (e) {
+    log.error('Failed to build perspective data', describeError(e))
+    return empty
+  }
+}
 
 export const load: PageServerLoad = localizedLoad(
   async ({ cookies, url }: Parameters<PageServerLoad>[0]) => {
@@ -42,27 +86,14 @@ export const load: PageServerLoad = localizedLoad(
     const leftCharacterId = url.searchParams.get('left')
     const rightCharacterId = url.searchParams.get('right')
 
-    let leftPerspective = null
-    let rightPerspective = null
-    let comparison = null
-
-    if (eventId && leftCharacterId) {
-      try {
-        leftPerspective = await buildPerspective(leftCharacterId, eventId, maxChapter)
-
-        if (rightCharacterId) {
-          rightPerspective = await buildPerspective(rightCharacterId, eventId, maxChapter)
-          comparison = await comparePerspectives({
-            leftId: leftCharacterId,
-            rightId: rightCharacterId,
-            eventId,
-            spoilerLimit: maxChapter,
-          })
-        }
-      } catch (e) {
-        log.error('Failed to build perspective data', describeError(e))
-      }
-    }
+    const event = events.find(({ id }) => id === eventId)
+    const selectable = new Set(characters.map(({ id }) => id))
+    const selection = await loadPerspectives({
+      event: event && { id: event.id, chapter: event.chapter.number },
+      leftId: leftCharacterId && selectable.has(leftCharacterId) ? leftCharacterId : null,
+      rightId: rightCharacterId && selectable.has(rightCharacterId) ? rightCharacterId : null,
+      maxChapter,
+    })
 
     return {
       characters,
@@ -70,9 +101,7 @@ export const load: PageServerLoad = localizedLoad(
       eventId,
       leftCharacterId,
       rightCharacterId,
-      leftPerspective,
-      rightPerspective,
-      comparison,
+      ...selection,
     }
   },
 )

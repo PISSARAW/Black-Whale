@@ -287,15 +287,22 @@ const readShipHour = (value: unknown, fallback: ShipHourChoice): ShipHourChoice 
  * browser must not be able to hand the camera a field of view of zero.
  */
 export function readComfort(raw: string | null, reduced = prefersReducedMotion()): Comfort {
-  const defaults = comfortDefaults(reduced)
-  if (!raw) return defaults
-  let stored: Partial<Comfort>
+  return effectiveComfort(storedComfort(raw), reduced)
+}
+
+function storedComfort(raw: string | null): Partial<Comfort> {
+  if (!raw) return {}
   try {
-    stored = JSON.parse(raw) as Partial<Comfort>
+    const stored: unknown = JSON.parse(raw)
+    if (stored && typeof stored === 'object' && !Array.isArray(stored)) return stored
   } catch {
-    return defaults
+    // Invalid settings fall back to the system's defaults.
   }
-  if (!stored || typeof stored !== 'object') return defaults
+  return {}
+}
+
+function effectiveComfort(stored: Partial<Comfort>, reduced: boolean): Comfort {
+  const defaults = comfortDefaults(reduced)
   return enforceReducedMotion(
     {
       fov: readNumber(stored.fov, FOV_RANGE, defaults.fov),
@@ -317,16 +324,20 @@ export function readComfort(raw: string | null, reduced = prefersReducedMotion()
 
 export const comfort = writable<Comfort>(comfortDefaults(false))
 
+// Keep explicit settings only so fields missing from an older profile can
+// still use the current system defaults without being saved as new choices.
+let requested: Partial<Comfort> = {}
 let stopMotionWatch: (() => void) | null = null
 
 export function watchReducedMotion(): () => void {
   stopMotionWatch?.()
   if (typeof window === 'undefined' || !window.matchMedia) return () => {}
   const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(KEY)
+  requested = storedComfort(raw)
   const sync = () => {
     reducedMotion.set(query.matches)
-    const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(KEY)
-    comfort.set(readComfort(raw, query.matches))
+    comfort.set(effectiveComfort(requested, query.matches))
   }
   query.addEventListener?.('change', sync)
   sync()
@@ -343,18 +354,14 @@ export function loadComfort() {
 }
 
 export function setComfort(change: Partial<Comfort>) {
-  comfort.update((current) => {
-    const requested = { ...current, ...change }
-    const next = enforceReducedMotion(requested, prefersReducedMotion())
-    // Store the request, not the capped value, so turning the OS preference off
-    // restores what the visitor chose without requiring another visit here.
-    if (typeof localStorage !== 'undefined') localStorage.setItem(KEY, JSON.stringify(requested))
-    return next
-  })
+  requested = { ...requested, ...change }
+  if (typeof localStorage !== 'undefined') localStorage.setItem(KEY, JSON.stringify(requested))
+  comfort.set(effectiveComfort(requested, prefersReducedMotion()))
 }
 
 /** Back to what this visitor's system asks for, and forget what was stored. */
 export function resetComfort() {
+  requested = {}
   if (typeof localStorage !== 'undefined') localStorage.removeItem(KEY)
   comfort.set(comfortDefaults())
 }

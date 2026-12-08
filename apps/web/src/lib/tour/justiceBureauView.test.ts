@@ -11,6 +11,7 @@ import {
   JUSTICE_LOBBY,
   JUSTICE_VISITATION,
 } from './justiceBureauView'
+import { JUSTICE_HEARING, JUSTICE_WITNESS_SUITE } from './justicePrivateRooms'
 import { MANGA_JUSTICE_BUREAU_VIEWS } from './mangaJusticeBureauViews'
 import { VISITATION_LAYOUT } from './justiceBureauVisitation'
 import {
@@ -114,8 +115,12 @@ describe('the Justice Bureau reconstructed from chapter 400', () => {
   it('suppresses coarse blueprint models in normal walk via justiceSurfacePlan', () => {
     const surfaced = justiceSurfacePlan(plan, false)
     expect(surfaced.structures.some(hasJusticeBureauModel)).toBe(false)
-    // Retains other structures such as witness protection and secondary interrogation
-    expect(surfaced.structures.some((s) => s.spaceId.includes('witness-protection'))).toBe(true)
+    for (const spaceId of [JUSTICE_HEARING, JUSTICE_WITNESS_SUITE]) {
+      expect(surfaced.structures.some((s) => s.spaceId === spaceId)).toBe(false)
+      expect(
+        triangles(buildJusticeBureauDetails({ THREE, plan, spaceId, reveal: false })!),
+      ).toBeGreaterThan(200)
+    }
 
     // In reveal mode, all blueprint structures are preserved
     const revealed = justiceSurfacePlan(plan, true)

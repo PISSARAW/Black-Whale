@@ -1069,15 +1069,12 @@ est Fatality en anglais. Les scripts `check-rihan-fatality.mjs` et
 depuis `apps/web` ; son et assemblage :
 `node apps/web/scripts/compose-zakuro-fatality.mjs` depuis la racine.
 
-## Lynch — Le dernier aveu
+## Lynch — La Trahison parfaite
 
-`lynch-fatality.html` : dix secondes de Body and Soul, bouche couverte,
-six réponses du corps puis un dernier coup physique dans le silence.
-Paramètres `target`, `stage`, `side=opponent`, `reduced`. Preuve continue
-dans `lynchFatalityFilm.ts`, avec réponses privées et K.-O. natif.
-Depuis `apps/web` : `node scripts/render-lynch-fatality.mjs`. Depuis la racine :
-`node apps/web/scripts/compose-lynch-fatality.mjs`. Sortie 1080p30 :
-`output/fighting-lynch-fatality/Lynch-Fatality-10s.mp4`.
+`lynch-fatality.html` joue les trente-neuf secondes de la cinématique de Clash.
+La preuve native valide les réponses privées de Body and Soul et un K.-O.
+physique. Voir [le dossier Lynch](../../src/lib/fighting/victory/LYNCH.md)
+pour les variantes et les paramètres de la démo.
 
 ## Luini — La mauvaise porte
 
@@ -1089,15 +1086,11 @@ Depuis `apps/web` : `node scripts/render-luini-fatality.mjs`. Depuis la racine :
 `node apps/web/scripts/compose-luini-fatality.mjs`. Sortie 1080p30 :
 `output/fighting-luini-fatality/Luini-Fatality-10s.mp4`.
 
-## Basho — Le dernier vers
+## Basho — Le Dernier Haïku
 
-`basho-fatality.html` : dix secondes de Great Hiker, écriture du poème, trois
-contacts du poing, incendie et lecture finale. Paramètres `target`, `stage`,
-`side=opponent`, `reduced`. La preuve native `bashoFatalityFilm.ts` gagne par
-les pulsations de brûlure après un vrai contact, sur une cible encore vivante.
-Depuis `apps/web` : `node scripts/render-basho-fatality.mjs`. Depuis la racine :
-`node apps/web/scripts/compose-basho-fatality.mjs`. Sortie 1080p30 :
-`output/fighting-basho-fatality/Basho-Fatality-10s.mp4`.
+`basho-fatality.html` joue les vingt-cinq secondes de la cinématique de Clash.
+La preuve native gagne par brûlure après une frappe réelle sur une cible encore
+vivante. Les paramètres et les jalons figurent dans [le dossier Basho](../../src/lib/fighting/victory/BASHO.md).
 
 ## Sayird — Ton angle mort
 

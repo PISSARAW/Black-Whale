@@ -1,11 +1,13 @@
 <script lang="ts">
   import {
     COMBAT_FIGHTERS,
-    COMBAT_ROUTES,
     combatLessonsFor,
     combatRoute,
     type CombatFighter,
   } from '$lib/fighting/combatRoutes'
+  import { page } from '$app/stores'
+  import { admitsRoute, admitsSignature } from '$lib/fighting/academyReading'
+  import { admitsFighters } from '$lib/fighting/readingLimit'
   import type { CombatSchool } from '$lib/fighting/combatSchool'
   import { moveForSlot } from '$lib/fighting/movesets'
   import { fighterDefinition } from '$lib/fighting/roster'
@@ -33,7 +35,14 @@
   let catalog: HTMLDetailsElement
   let wakeupSettings: WakeupSettings = { ...DEFAULT_WAKEUP }
   $: index = language === 'fr' ? 0 : 1
-  $: routes = combatLessonsFor(selected)
+  $: reading = {
+    chapter: $page.data.spoilerFilter?.limit ?? null,
+    fighters: $page.data.playable?.fighters ?? null,
+  }
+  $: fighters = COMBAT_FIGHTERS.filter((id) => admitsFighters(reading.fighters, [id]))
+  $: if (fighters[0] && !fighters.includes(selected)) selected = fighters[0]
+  $: routes = combatLessonsFor(selected).filter((route) => admitsRoute(route, reading))
+  $: defense = admitsFighters(reading.fighters, [selected, 'benjamin'])
   $: wakeupRoutes = routes.filter((route) => route.wakeup)
   $: kameoRoutes = routes.filter((route) => route.kameo)
   $: catalogRoutes = [...wakeupRoutes, ...routes.filter((route) => !route.wakeup && !route.kameo)]
@@ -109,6 +118,12 @@
     ],
   } as const
   function launch(id: string, demo = false, settings = wakeupSettings) {
+    const allowed = id.endsWith(':defense')
+      ? defense
+      : isSignatureLesson(id)
+        ? admitsSignature(signatureCombo(id), reading)
+        : admitsRoute(combatRoute(id), reading)
+    if (!allowed) return
     beforeLaunch()
     if (catalog) catalog.open = false
     onLaunch(school.start(id, demo, settings))
@@ -221,8 +236,8 @@
   <details bind:this={catalog} open={expanded}>
     <summary
       >{language === 'fr'
-        ? `École de combat · ${COMBAT_ROUTES.length} routes et défense`
-        : `Combat school · ${COMBAT_ROUTES.length} routes and defense`}</summary
+        ? `École de combat · ${routes.length} routes et défense`
+        : `Combat school · ${routes.length} routes and defense`}</summary
     >
     <label
       >{language === 'fr' ? 'Personnage des exercices' : 'Exercise fighter'}
@@ -230,7 +245,7 @@
         bind:value={selected}
         aria-label={language === 'fr' ? 'Personnage des exercices' : 'Exercise fighter'}
       >
-        {#each COMBAT_FIGHTERS as fighter (fighter)}<option value={fighter}
+        {#each fighters as fighter (fighter)}<option value={fighter}
             >{fighterDefinition(fighter).name}</option
           >{/each}
       </select>
@@ -331,7 +346,7 @@
           </div>
         </li>{/each}
     </ol>
-    <button type="button" onclick={() => launch(`${selected}:defense`)}
+    <button type="button" disabled={!defense} onclick={() => launch(`${selected}:defense`)}
       >{language === 'fr' ? 'Défense · bloquer puis punir' : 'Defense · block and punish'}</button
     >
   </details>

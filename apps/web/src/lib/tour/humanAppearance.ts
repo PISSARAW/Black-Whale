@@ -57,6 +57,8 @@ export interface HumanAppearance {
   bonolenovDisguise?: BonolenovDisguise
   plainSuit?: boolean
   alert?: boolean
+  /** Illumi's pin remains visible until the Tour hold is lifted. */
+  needled?: boolean
   /** Presentation-only facial bearing; combat can change it without changing identity. */
   expression?: HumanExpression
   /** The beat this body walks, when it does not simply stand. See `cast/pace.ts`. */

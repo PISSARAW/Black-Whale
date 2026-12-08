@@ -110,13 +110,15 @@ describe('site-wide spoiler-safe search', () => {
     expect(byName.results.find((doc) => doc.id === 'character:hisoka')?.excerpt).toBe('')
   })
 
-  it('withholds names introduced by undated identity corrections', async () => {
+  it('withholds a later identity before its reveal and makes it searchable afterwards', async () => {
     const search = createSiteSearch({
       catalogue: loadSearchCatalog,
       interpret: vi.fn(async () => null),
     })
     const capped = await search({ ...context, query: "Oito's Nephew", cap: 399, semantic: false })
     expect(JSON.stringify(capped)).not.toContain('oito-nephew-fake-woble')
+    const revealed = await search({ ...context, query: "Oito's Nephew", cap: 412, semantic: false })
+    expect(revealed.results.some((doc) => doc.id === 'character:oito-nephew-fake-woble')).toBe(true)
     const full = await search({ ...context, query: "Oito's Nephew", semantic: false })
     expect(full.results.some((doc) => doc.id === 'character:oito-nephew-fake-woble')).toBe(true)
   })

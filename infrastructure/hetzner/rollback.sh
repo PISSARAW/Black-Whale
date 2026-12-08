@@ -51,17 +51,22 @@ else
   fi
 fi
 
-if [ "$target" = "$current" ]; then
-  echo "$target is already the running release." >&2
-  exit 1
-fi
-
 # Checked before anything is stopped: rolling back onto an image that was
 # pruned would take the site down and leave it down.
 for service in web admin migrate; do
   if ! docker image inspect "black-whale/$service:$target" >/dev/null 2>&1; then
     echo "Image black-whale/$service:$target is not on this host." >&2
     echo "Run '$0 --list' to see what is still available." >&2
+    exit 1
+  fi
+done
+
+for requirement in web:canon-publication admin:admin-session-registry migrate:canon-publication; do
+  service="${requirement%%:*}"
+  label="org.black-whale.${requirement#*:}"
+  if [ "$(docker image inspect --format "{{ index .Config.Labels \"$label\" }}" "black-whale/$service:$target")" != 1 ]; then
+    echo "Release $target predates the publication and access safeguards." >&2
+    echo "Deploy a new release with the previous catalogue and the current safeguards." >&2
     exit 1
   fi
 done
@@ -77,14 +82,14 @@ compose() {
 
 echo "Rolling back from $current to $target"
 
-# Deliberately not re-run: a rollback moves the code back, and the schema does
-# not go with it. Prisma migrations are forward-only here, so an older image is
-# expected to tolerate a newer schema; if it does not, the fix is a forward
-# deploy, not an automatic down-migration this script would have to guess at.
-echo "Note: the database schema is left as it is. Migrations are not reversed."
-
+# Migrations are forward-only. A named target can also republish the current
+# release after an interrupted compile left the site in maintenance mode.
+echo "The database schema is kept. The target's catalogue is recompiled."
+compose run --rm --pull never migrate
 compose up -d --no-build --remove-orphans
 compose ps
 
-printf '%s %s\n' "$target" "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" >>"$history_file"
-echo "Rolled back to $target."
+if [ "$target" != "$current" ]; then
+  printf '%s %s\n' "$target" "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" >>"$history_file"
+fi
+echo "Restored $target."

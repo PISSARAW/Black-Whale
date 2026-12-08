@@ -113,9 +113,8 @@ export function aimedPerson(
     const dz = post.at[1] - aim.from[1]
     const range = Math.hypot(dx, dz)
     if (range > reach || range < 0.01) continue
-    // The scene's own convention: a heading is `atan2(dx, dz)`, and the
-    // difference between two of them is wrapped before it is compared.
-    const bearing = Math.atan2(dx, dz) - aim.heading
+    // The camera looks along (-sin yaw, -cos yaw), just as it does for rooms.
+    const bearing = Math.atan2(-dx, -dz) - aim.heading
     const off = Math.atan2(Math.sin(bearing), Math.cos(bearing))
     if (Math.abs(off) > CONE) continue
     if (range >= nearest) continue

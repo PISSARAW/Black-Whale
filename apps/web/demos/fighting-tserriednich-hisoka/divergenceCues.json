@@ -1,0 +1,15 @@
+{
+  "duration": 20,
+  "benjamin": 1,
+  "shot": 3.44,
+  "witness": 5.57,
+  "jamb": 7.73,
+  "reveal": 8.98,
+  "replay": 13,
+  "voice": {
+    "start": 9.69,
+    "end": 12.42,
+    "actor": "Reed",
+    "text": "They're still watching what I saw."
+  }
+}

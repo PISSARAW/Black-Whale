@@ -1,3 +1,4 @@
+import { addGonTrackJacket } from './mangaGon'
 import { LOWER_DECK_CLOTHES } from './mangaLowerDeckClothes'
 import { addFeitanCoat } from './mangaFeitanClothes'
 import { addQuorolleCoat, addTevelaresJacket } from './mangaHeillyRaidClothes'
@@ -190,6 +191,7 @@ function tracksuit(build: HumanClothesBuild) {
 }
 
 const SPECIAL: Record<string, (build: HumanClothesBuild) => void> = {
+  'gon-freecss': addGonTrackJacket,
   'prince-salesale': addSalesaleRobe,
   'prince-luzurus': addLuzurusVest,
   'morena-prudo': addMorenaBodice,

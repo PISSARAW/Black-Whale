@@ -6,7 +6,7 @@
   import { link, locale, t } from '$lib/i18n'
   import { GUIDE_PATH, guideLabel } from '$lib/seo/discovery'
   import { breadcrumbSchema } from '$lib/seo/schema'
-  import { TOUR_MODE_PATHS } from '$lib/tour/modePaths'
+  import { MORENA_MODE_CHAPTER, TOUR_MODE_PATHS } from '$lib/tour/modePaths'
   import type { PageData } from './$types'
 
   let { data }: { data: PageData } = $props()
@@ -84,7 +84,7 @@
   <section id="tour-modes">
     <h2><a href={$link('/tour/modes')}>{copy.modes}</a></h2>
     <ul class="entries">
-      {#each Object.entries(TOUR_MODE_PATHS) as [mode, path] (mode)}
+      {#each Object.entries(TOUR_MODE_PATHS).filter(([mode]) => mode !== 'morena' || (data.spoilerFilter.limit ?? Infinity) >= MORENA_MODE_CHAPTER) as [mode, path] (mode)}
         {@const modeCopy = $t.tour.modes[mode as keyof typeof TOUR_MODE_PATHS]}
         <li>
           <a href={$link(path)}>{modeCopy.title}</a>

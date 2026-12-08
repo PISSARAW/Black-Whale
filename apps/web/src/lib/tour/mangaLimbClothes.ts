@@ -8,8 +8,9 @@ import { addLuzurusLimbs } from './mangaLuzurusLimbs'
 import { addSalesaleSleevesAndBoots } from './mangaSalesaleLimbs'
 import { addSaiyuLimbs } from './mangaSaiyuLimbs'
 import { addCluckLimbCostume } from './mangaCluckLimbs'
-import type { Group, Mesh } from 'three'
+import type { BufferGeometry, Group, Material, Mesh } from 'three'
 import type { HumanLimbs, HumanLimbsBuild } from './humanLimbs'
+import { CANON } from './humanProportions'
 import { shapeGelShoulders } from './mangaGel'
 import { addMizaistomCowLimbs } from './mangaMizaistomClothes'
 import { addHeillyReferenceLimbs } from './mangaHeillyClothes'
@@ -110,6 +111,53 @@ function finishShoes(build: HumanLimbsBuild, limbs: HumanLimbs) {
   }
 }
 
+function fitShoulders(build: HumanLimbsBuild, limbs: HumanLimbs) {
+  const { THREE, figure, geometry, profile, materials, outlined, glow } = build
+  const bare = profile.likeness === 'morena-prudo'
+  const trunk = figure.getObjectByName('torso')!
+  const trunkSurface = trunk.children[1] as Mesh<BufferGeometry, Material>
+  const radius = bare ? 0.052 : 0.061
+  const seam = -0.086
+  const shoulderRings = [
+    [radius * 0.98, seam],
+    [radius, -0.049],
+    [radius * 1.04, -0.005],
+    [radius * 0.84, 0.030],
+    [radius * 0.55, 0.051],
+    [0, 0.062],
+  ]
+  const sleeveRings = [
+    [0, -CANON.upperArm - 0.023],
+    [radius * 0.76, -CANON.upperArm],
+    [radius * 0.88, -CANON.upperArm * 0.64],
+  ]
+  const sleeveFabric = bare ? glow(profile.jacket, 1) : trunkSurface.material
+  const lathe = (rings: number[][]) =>
+    new THREE.LatheGeometry(rings.map(([r, y]) => new THREE.Vector2(r, y)), 24)
+  // The upper arm has a single continuous profile. Its pivot sits inside the
+  // chest, so the rounded head stays inside the torso as the elbow points away.
+  const sleeve = geometry(THREE, `manga:${profile.likeness}:fitted-sleeve`, () =>
+    lathe(bare ? [...sleeveRings, [radius * 0.98, seam]] : [...sleeveRings, ...shoulderRings]),
+  )
+  const deltoid = bare ? geometry(THREE, 'manga:morena:deltoid', () => lathe(shoulderRings)) : null
+  for (const arm of limbs.arms) {
+    const upper = arm.children[0] as Group
+    const cap = arm.children[2]
+    arm.position.x -= Math.sign(arm.position.x) * (bare ? 0.035 : 0.032)
+    upper.visible = false
+    cap.visible = false
+    const fitted = outlined({ THREE, geometry: sleeve, material: sleeveFabric, ink: materials.ink, scale: 1 })
+    fitted.name = 'attached-upper-sleeve'
+    fitted.children[0].visible = false
+    arm.add(fitted)
+    if (deltoid) {
+      const skin = new THREE.Mesh(deltoid, materials.skin)
+      skin.name = 'morena-connected-shoulder'
+      arm.add(skin)
+    }
+  }
+}
+
 const REFERENCE_LIMBS: Record<string, (build: HumanLimbsBuild, limbs: HumanLimbs) => void> = {
   'prince-salesale': addSalesaleSleevesAndBoots,
   'lynch-fullbokko': shapeLynchLimbs,
@@ -164,6 +212,7 @@ export function shapeMangaLimbs(build: HumanLimbsBuild, limbs: HumanLimbs): void
   addFeitanBoots(build, limbs)
   if (profile.likeness === 'dogman') shapeDogmanLimbs(build, limbs)
   REFERENCE_LIMBS[profile.likeness]?.(build, limbs)
+  if (profile.likeness === 'borksen' || profile.likeness === 'morena-prudo') fitShoulders(build, limbs)
 }
 
 function colourShoes(build: HumanLimbsBuild, limbs: HumanLimbs) {

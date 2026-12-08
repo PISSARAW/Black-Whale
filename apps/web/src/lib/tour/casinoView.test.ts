@@ -26,6 +26,15 @@ import { linkUnderfoot } from './navigation'
 import { mangaViewById } from './mangaViews'
 import { casinoFixtures, casinoLowerFixtures } from '$lib/components/map/projection/casinoPlan'
 import type { Vec2 } from './types'
+import {
+  CASINO_ARCADE_SEAT,
+  CASINO_PERCH,
+  casinoHisokaPerched,
+  casinoHisokaSeated,
+  casinoPrince,
+  casinoPrinceClear,
+} from './casinoEncounterBlocking'
+import { standingSurface } from './standingSurface'
 
 const ship = theShip(),
   plan = ship.plans.get('tier-1-c')!,
@@ -95,7 +104,8 @@ describe('the chapter 420 casino reconstruction', () => {
       if (structure.id.endsWith('-swamp-ball')) dressSwampBall(THREE, model)
       else if (structure.id.includes('-machine-island-')) dressCasinoIsland(THREE, model)
       else if (structure.kind === 'seat') dressCasinoSeat(model)
-      else if (structure.kind === 'cabinet') dressCasinoMachine(THREE, model)
+      else if (structure.kind === 'cabinet')
+        dressCasinoMachine(THREE, model, structure.id === CASINO_PERCH)
       else continue
       const root = into.finish()
       const footprint = structureFootprint(structure)
@@ -281,6 +291,60 @@ describe('the chapter 420 casino reconstruction', () => {
         actor.characterId,
       ).toBe(false)
     }
+  })
+
+  it('aligns Hisoka with the seat and the visible top of his cabinet', () => {
+    const chair = plan.structures.find(({ id }) => id === CASINO_ARCADE_SEAT)!
+    expect(chair.at).toEqual(casinoHisokaSeated.at)
+    expect(chair.rotation).toBe(180)
+    expect(standingSurface(plan, chair.at)).toBeCloseTo(floorOf(space, plan.tier) + chair.base, 3)
+
+    const perch = plan.structures.find(({ id }) => id === CASINO_PERCH)!
+    const into = new BanquetDetailBuilder(THREE)
+    dressCasinoMachine(THREE, new CasinoFixture(THREE, into, { structure: perch, floor: 0 }), true)
+    const mesh = into.finish()
+    const { at, floorOffset } = casinoHisokaPerched
+    expect(at).toEqual(perch.at)
+    const feet = standingSurface(plan, at) - floorOf(space, plan.tier) + floorOffset!
+    expect(new THREE.Box3().setFromObject(mesh).max.y).toBeCloseTo(feet, 3)
+    disposeBanquetDetails(mesh)
+  })
+
+  it('keeps the prince’s lateral escape and the west aisle clear of scenery', () => {
+    const walker = new SurfaceWalker()
+    const before = walker.reset(plan, casinoPrince.at)
+    expect(standingSurface(plan, casinoPrinceClear.at)).toBeCloseTo(before, 3)
+    let from = casinoPrince.at
+    for (const to of [
+      casinoPrinceClear.at,
+      [-51.56, 30.38],
+      [-51.56, 36.85],
+      [-48.5, 37.1],
+      [-48.5, 42.3],
+      [-48.5, 49.1],
+      [-49.94, 49.95],
+    ] satisfies Vec2[]) {
+      const moved = walker.move(plan, { from, to, extras: [], ghost: false })
+      expect(moved[0], to.join(',')).toBeCloseTo(to[0], 3)
+      expect(moved[1], to.join(',')).toBeCloseTo(to[1], 3)
+      from = moved
+    }
+  })
+
+  it.each([
+    ['casino-420-swamp-ball', 'room-1004-log-casino-empty-machine'],
+    ['casino-420-laplace-corpse', 'casino-420-laplace-divergence'],
+    ['laplace-flashback-theta-vision', 'laplace-flashback-theta-present'],
+    ['laplace-flashback-benjamin-witness', 'laplace-flashback-benjamin-reveal'],
+  ])('locks the cut between %s and %s to the same camera', (first, second) => {
+    const { spaceId, at, heading, pitch, eyeHeight } = mangaViewById(first)!
+    expect(mangaViewById(second)).toMatchObject({ spaceId, at, heading, pitch, eyeHeight })
+  })
+
+  it('keeps Hisoka and the predicted corpse at the same marks in both versions', () => {
+    const forecast = mangaViewById('casino-420-laplace-corpse')!.staging!
+    const replay = mangaViewById('casino-420-laplace-divergence')!.staging!
+    expect(replay).toEqual([{ ...forecast[0], projection: true }, forecast[1], casinoPrinceClear])
   })
 })
 

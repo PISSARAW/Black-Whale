@@ -3,143 +3,187 @@ import type { VictoryContext } from './types'
 import type { BashoPose } from './bashoPose'
 import { disposeVictoryObject, ease } from './resources'
 import { BASHO_FLAME_FRAGMENT, BASHO_FLAME_VERTEX } from './bashoFlameShader'
+import { BASHO_TIMING as CLOCK } from './bashoTrack'
 
-const JOINTS = [
-  'torso',
-  'torso',
-  'torso',
-  'hip-left',
-  'hip-right',
-  'shoulder-left',
-  'shoulder-right',
-  'elbow-left',
-  'elbow-right',
-  'hand-left',
-  'hand-right',
-  'knee-left',
-  'knee-right',
-  'torso',
-  'torso',
-  'torso',
-  'shoulder-left',
-  'shoulder-right',
-  'manga-head',
-  'torso',
-  'knee-left',
-  'knee-right',
-]
-type Coloured = T.Material & { color?: T.Color; emissive?: T.Color }
-export function createBashoFire() {
-  const root = new T.Group(),
-    geometry = new T.PlaneGeometry(1, 1)
-  const flames = JOINTS.map(
-    (_, i) =>
-      new T.Mesh(
-        geometry,
-        new T.ShaderMaterial({
-          vertexShader: BASHO_FLAME_VERTEX,
-          fragmentShader: BASHO_FLAME_FRAGMENT,
-          uniforms: { uTime: { value: 0 }, uSeed: { value: i * 2.39 }, uOpacity: { value: 0 } },
-          transparent: true,
-          depthWrite: false,
-          side: T.DoubleSide,
-          toneMapped: false,
-        }),
-      ),
-  )
-  const emberGeometry = new T.SphereGeometry(0.009, 4, 3),
-    emberMaterial = new T.MeshBasicMaterial({ color: 0xffa34a, transparent: true, opacity: 0.8 })
-  const embers = Array.from({ length: 32 }, () => new T.Mesh(emberGeometry, emberMaterial))
-  const scorch = new T.Mesh(
-    new T.CircleGeometry(0.65, 40),
-    new T.MeshBasicMaterial({
-      color: 0x1f1512,
+function fireTongue(seed: number) {
+  return new T.Mesh(
+    new T.PlaneGeometry(1, 1),
+    new T.ShaderMaterial({
+      vertexShader: BASHO_FLAME_VERTEX,
+      fragmentShader: BASHO_FLAME_FRAGMENT,
+      uniforms: { uTime: { value: 0 }, uSeed: { value: seed }, uOpacity: { value: 0 } },
       transparent: true,
-      opacity: 0.65,
       depthWrite: false,
+      side: T.DoubleSide,
+      toneMapped: false,
     }),
   )
-  scorch.rotation.x = -Math.PI / 2
-  root.name = 'basho-contact-triggered-fire'
-  root.add(...flames, ...embers, scorch)
-  const materials = new Map<T.Material, Coloured>()
-  function char(context: VictoryContext, amount: number) {
-    if (amount === 0) return
-    context.victim.root.traverse((node) => {
+}
+
+function burnMaterial(source: T.Material, dissolve: { value: number }) {
+  const material = source.clone()
+  material.customProgramCacheKey = () => 'basho-burn-dissolve'
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.bashoDissolve = dissolve
+    shader.vertexShader = shader.vertexShader.replace(
+      '#include <project_vertex>',
+      `
+      #include <project_vertex>
+      bashoGrain = (modelMatrix * vec4(transformed, 1.0)).xyz;
+    `,
+    )
+    shader.vertexShader = 'varying vec3 bashoGrain;\n' + shader.vertexShader
+    shader.fragmentShader =
+      `uniform float bashoDissolve;
+      varying vec3 bashoGrain;
+      ` +
+      shader.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        `
+      vec3 cell = floor(bashoGrain * 55.0);
+      float noise = fract(sin(dot(cell, vec3(127.1, 311.7, 74.7))) * 43758.5453);
+      float scatter = noise * 0.72 + clamp(bashoGrain.y * 0.15, 0.0, 0.28);
+      if (scatter < bashoDissolve) discard;
+      float cinder = (1.0 - smoothstep(0.025, 0.17, scatter - bashoDissolve)) * step(0.035, bashoDissolve);
+      outgoingLight = mix(outgoingLight * 0.14, vec3(1.3, 0.22, 0.027), cinder);
+      #include <opaque_fragment>
+    `,
+      )
+  }
+  return material
+}
+
+function renderFlames(
+  context: VictoryContext,
+  flames: ReturnType<typeof fireTongue>[],
+  options: { anchor: T.Vector3; elapsed: number; size: number; opacity: number; paper: boolean },
+) {
+  const { anchor, elapsed, size, opacity, paper } = options
+  const growth = ease(elapsed / 0.9)
+  flames.forEach((flame, i) => {
+    flame.visible = !paper || i < 5
+    if (!flame.visible) return
+    const angle = i * 2.39996
+    const width = (0.32 + (i % 5) * 0.08) * size * (0.45 + 0.85 * growth)
+    const height = (0.61 + (i % 7) * 0.11) * size * (0.4 + growth)
+    flame.position
+      .copy(anchor)
+      .add(
+        new T.Vector3(
+          Math.sin(angle) * size * (0.19 + growth * 0.38),
+          height * 0.39,
+          (i < 15 || paper ? -0.51 : 0.25) * size + Math.cos(angle) * size * 0.19,
+        ),
+      )
+    flame.quaternion.copy(context.camera.quaternion)
+    flame.rotateZ(Math.cos(angle) * 0.21)
+    flame.scale.set(width, height, 1)
+    flame.material.uniforms.uTime.value = elapsed
+    flame.material.uniforms.uOpacity.value = opacity * (i % 3 === 0 ? 1 : 0.77)
+  })
+}
+
+export function createBashoFire() {
+  const root = new T.Group()
+  root.name = 'basho-brasier'
+  const flames = Array.from({ length: 19 }, (_, i) => fireTongue(i * 3.21))
+  const emberGeometry = new T.IcosahedronGeometry(1, 0)
+  const embers = new T.InstancedMesh(
+    emberGeometry,
+    new T.MeshBasicMaterial({ color: 0xff4a12 }),
+    112,
+  )
+  embers.frustumCulled = false
+  root.add(...flames, embers)
+  const materialCache = new Map<T.Material, T.Material>()
+  const dissolve = { value: 0 }
+  const particle = new T.Object3D()
+
+  function disappear(context: VictoryContext) {
+    if (context.age >= CLOCK.vanished) {
+      context.save(context.victim.root)
+      context.victim.root.visible = false
+      return
+    }
+    context.victim.root.traverseVisible((node) => {
       if (!(node instanceof T.Mesh)) return
-      const burned = (original: T.Material) => {
-        const source = original as Coloured
-        let clone = materials.get(original)
-        if (!clone) {
-          clone = source.clone() as Coloured
-          materials.set(original, clone)
-        }
-        if (source.color) clone.color?.copy(source.color).lerp(new T.Color(0x211b18), amount)
-        if (source.emissive) clone.emissive?.copy(source.emissive).multiplyScalar(1 - amount)
-        return clone
+      const convert = (source: T.Material) => {
+        if (source instanceof T.ShaderMaterial) return source
+        const held = materialCache.get(source)
+        if (held) return held
+        const burned = burnMaterial(source, dissolve)
+        materialCache.set(source, burned)
+        return burned
       }
       context.material(
         node,
-        Array.isArray(node.material) ? node.material.map(burned) : burned(node.material),
+        Array.isArray(node.material) ? node.material.map(convert) : convert(node.material),
       )
     })
   }
-  return {
-    sync(context: VictoryContext, pose: BashoPose) {
-      const { age, victim } = context,
-        level = pose.beat.impacts
-      const fade = 1 - ease((age - 474) / 24),
-        size = victim.height / 2
-      const count = level === 0 ? 0 : level === 1 ? 3 : level === 2 ? 10 : 22
-      flames.forEach((flame, i) => {
-        const joint =
-          JOINTS[i] === 'manga-head' ? victim.head : victim.root.getObjectByName(JOINTS[i])!
-        flame.position.copy(joint.getWorldPosition(new T.Vector3()))
-        flame.position.add(
+
+  function renderEmbers(age: number, anchor: T.Vector3, height: number) {
+    for (let i = 0; i < embers.count; i++) {
+      const seed = ((i + 1) * 0.61803398875) % 1
+      const angle = i * 2.39996
+      const time = (age - 1.15 * seed) % 2.35
+      const spread = (0.04 + time * (0.17 + seed * 0.3)) * height
+      particle.position
+        .copy(anchor)
+        .add(
           new T.Vector3(
-            Math.sin(i * 2.39) * 0.12 * size,
-            0.15 * size,
-            0.1 + Math.cos(i * 1.71) * 0.12,
+            Math.cos(angle) * spread,
+            (seed * 0.48 + time * 0.56) * height,
+            Math.sin(angle) * spread,
           ),
         )
-        flame.quaternion.copy(context.camera.quaternion)
-        flame.scale.set(size * (0.4 + level * 0.07), size * (0.55 + level * 0.13), 1)
-        flame.visible = i < count && fade > 0
-        flame.material.uniforms.uTime.value = age / 60
-        flame.material.uniforms.uOpacity.value = fade * (context.comfort.flashes ? 0.9 : 0.7)
-      })
-      const smokeFade = 1 - ease((age - 498) / 70)
-      embers.forEach((ember, i) => {
-        const lift = ((age - 216) * 0.012 + i * 0.173) % 1
-        ember.position.set(
-          victim.root.position.x + Math.sin(i * 2.39) * 0.45 * size,
-          Math.max(0, lift) * victim.height + 0.1,
-          victim.root.position.z + 0.2 + Math.cos(i) * 0.2,
-        )
-        ember.visible = level > 0 && smokeFade > 0 && context.comfort.flashes
-      })
-      emberMaterial.opacity = 0.8 * smokeFade
-      scorch.visible = age >= 420
-      scorch.position.set(
-        victim.root.position.x + victim.height * 0.2,
-        0.015,
-        victim.root.position.z,
-      )
-      scorch.scale.set(1 + size * 0.3, ease((age - 420) / 36) * 0.6, 1)
-      char(context, ease((age - 216) / 210) * 0.88)
-      context.add(root)
-      return {
-        ignitions: level,
-        fireVisible: count > 0 && fade > 0,
-        fireBeforeContact: false,
-        arbitrarySpell: false,
-        charred: ease((age - 216) / 210),
-      }
+      const life = time > 0 ? ease(time / 0.16) * (1 - ease(time / 2.35)) : 0
+      particle.scale.set(0.023, 0.045 + seed * 0.03, 0.023).multiplyScalar(life * height)
+      particle.rotation.set(angle + time, angle, time)
+      particle.updateMatrix()
+      embers.setMatrixAt(i, particle.matrix)
+    }
+    embers.instanceMatrix.needsUpdate = true
+  }
+
+  function showFire(context: VictoryContext, pose: BashoPose, paper: boolean) {
+    const { age, victim, comfort } = context
+    const elapsed = (age - (paper ? CLOCK.paperFire : CLOCK.fire)) / 60
+    const edgePosition = new T.Vector3(
+      -0.17 + 0.33 * ease((age - CLOCK.paperFire) / (CLOCK.paperGone - CLOCK.paperFire)),
+      -0.075,
+      0.019,
+    ).applyQuaternion(pose.pageQ)
+    const anchor = paper ? pose.page.clone().add(edgePosition) : victim.root.position
+    const fadeAt = paper ? CLOCK.paperGone - 22 : CLOCK.vanished - 39
+    const opacity = ease(elapsed / 0.34) * (1 - ease((age - fadeAt) / 64))
+    renderFlames(context, flames, {
+      anchor,
+      elapsed,
+      size: paper ? 0.19 : victim.height * 1.16,
+      opacity,
+      paper,
+    })
+    embers.visible = comfort.flashes
+    if (embers.visible) renderEmbers(elapsed, anchor, paper ? 0.47 : victim.height * 0.94)
+    context.add(root)
+  }
+
+  return {
+    sync(context: VictoryContext, pose: BashoPose) {
+      const { age } = context
+      const ignited = age >= CLOCK.fire
+      const bodyFire = ignited && age < CLOCK.release - 13
+      const paperFire = age >= CLOCK.paperFire && age < CLOCK.paperGone
+      dissolve.value = ease((age - CLOCK.dissolve) / (CLOCK.vanished - CLOCK.dissolve))
+      if (ignited) disappear(context)
+      if (bodyFire || paperFire) showFire(context, pose, paperFire)
+      return { ignitions: Number(ignited), fireVisible: bodyFire, dissolved: dissolve.value }
     },
     dispose() {
       disposeVictoryObject(root)
-      materials.forEach((m) => m.dispose())
-      materials.clear()
+      materialCache.forEach((material) => material.dispose())
+      materialCache.clear()
     },
   }
 }

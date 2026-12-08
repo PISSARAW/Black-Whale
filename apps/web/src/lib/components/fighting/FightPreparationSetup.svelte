@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/stores'
   import { createFightState } from '$lib/fighting/fightState'
   import FightInjurySetup from './FightInjurySetup.svelte'
   import FightDoorSetup from './FightDoorSetup.svelte'
@@ -110,7 +111,7 @@
         >
       {/each}
     </fieldset>
-    {#if player === 'halkenburg' || opponent === 'halkenburg'}
+    {#if $page.data.playable?.fighters == null && (player === 'halkenburg' || opponent === 'halkenburg')}
       <label
         ><input
           type="checkbox"

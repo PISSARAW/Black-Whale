@@ -1,4 +1,5 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
+import { storeAdminSession, hasAdminSession, deleteAdminSession } from './session-store'
 
 export const ADMIN_SESSION_COOKIE = 'bw_admin_session'
 const SESSION_TTL_SECONDS = 12 * 60 * 60
@@ -50,23 +51,34 @@ function passwordBinding(): string {
 }
 
 function signature(payload: string): string {
-  return createHmac('sha256', requiredSecret('SESSION_SECRET')).update(payload).digest('base64url')
+  // An older admin process must never accept a token issued with server-side revocation.
+  return createHmac('sha256', requiredSecret('SESSION_SECRET'))
+    .update('admin-session:v2:')
+    .update(payload)
+    .digest('base64url')
 }
 
 export function verifyPassword(password: string): boolean {
   return equal(password, requiredSecret('ADMIN_PASSWORD'))
 }
 
-export function createSession(): string {
-  const expiresAt = String(Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS)
+function sessionHash(value: string): string {
+  return createHash('sha256').update(value).digest('hex')
+}
+
+export async function createSession(): Promise<string> {
+  const now = new Date()
+  const expiresAt = Math.floor(now.getTime() / 1000) + SESSION_TTL_SECONDS
   // The nonce makes every issued token distinct, so a valid cookie can never be
   // derived from a predictable value such as the expiry timestamp alone.
   const nonce = randomBytes(18).toString('base64url')
   const payload = `${expiresAt}.${nonce}.${passwordBinding()}`
-  return `${payload}.${signature(payload)}`
+  const value = `${payload}.${signature(payload)}`
+  await storeAdminSession({ id: sessionHash(value), expiresAt: new Date(expiresAt * 1000) }, now)
+  return value
 }
 
-export function verifySession(value: string | undefined): boolean {
+function validCookie(value: string | undefined): value is string {
   if (!value) return false
   const parts = value.split('.')
   if (parts.length !== 4) return false
@@ -76,6 +88,14 @@ export function verifySession(value: string | undefined): boolean {
   if (Number(expiresAt) <= Math.floor(Date.now() / 1000)) return false
   if (!equal(binding, passwordBinding())) return false
   return equal(suppliedSignature, signature(`${expiresAt}.${nonce}.${binding}`))
+}
+
+export async function verifySession(value: string | undefined): Promise<boolean> {
+  return validCookie(value) && (await hasAdminSession(sessionHash(value), new Date()))
+}
+
+export async function revokeSession(value: string | undefined): Promise<void> {
+  if (validCookie(value)) await deleteAdminSession(sessionHash(value))
 }
 
 export const sessionCookieOptions = {

@@ -1,4 +1,5 @@
 import { eventDetail } from './character-timeline.js'
+import { readIdentityRevealChapter } from './character-visibility'
 
 /**
  * Shaping the character page's view model.
@@ -99,6 +100,7 @@ export interface CatalogCharacterRecord {
   battles?: NamedEncounter[]
   competitions?: NamedEncounter[]
   firstAppearanceChapterId?: string | null
+  identityRevealedInChapterId?: string
   modifiedAt?: string
   sources?: Array<{ chapterId: string; note?: string }>
 }
@@ -277,10 +279,11 @@ export function readFirstAppearanceChapter(jsonCharacter: {
  * 'ch-349', so a direct parse yields NaN and silently reveals everyone.
  */
 export function isVisibleAtSpoilerLimit(
-  jsonCharacter: { firstAppearanceChapterId?: string | null },
+  jsonCharacter: { firstAppearanceChapterId?: string | null; identityRevealedInChapterId?: string },
   spoilerLimit?: number,
 ): boolean {
   if (spoilerLimit === undefined || spoilerLimit === null) return true
-  const firstChapter = readFirstAppearanceChapter(jsonCharacter)
-  return firstChapter === null || firstChapter <= spoilerLimit
+  const firstChapter = readFirstAppearanceChapter(jsonCharacter) ?? 0
+  const identityChapter = readIdentityRevealChapter(jsonCharacter) ?? 0
+  return Math.max(firstChapter, identityChapter) <= spoilerLimit
 }

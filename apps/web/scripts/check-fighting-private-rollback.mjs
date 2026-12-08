@@ -1,7 +1,5 @@
 import assert from 'node:assert/strict'
-import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
-import { createServer } from 'vite'
 import {
   createRollbackNetwork,
   percentile,
@@ -10,18 +8,9 @@ import {
   RTT_TOLERANCE_MS,
 } from './fighting-rollback-network.mjs'
 
-const webRoot = fileURLToPath(new URL('..', import.meta.url))
-const server = process.env.CLASH_TEST_URL
-  ? null
-  : await createServer({
-      root: webRoot,
-      optimizeDeps: {
-        entries: ['src/routes/fighting/pvp/**/*.svelte', 'src/routes/+layout.svelte'],
-      },
-      server: { host: '127.0.0.1', port: 0, hmr: false, watch: null },
-    })
-await server?.listen()
-const base = process.env.CLASH_TEST_URL ?? server.resolvedUrls.local[0]
+const base = process.env.CLASH_TEST_URL
+if (!base)
+  throw new Error('Set CLASH_TEST_URL to an isolated experimental rollback build for this bench.')
 const args = ['--disable-background-timer-throttling', '--disable-renderer-backgrounding']
 const launch = {
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
@@ -138,7 +127,9 @@ try {
   await host.getByLabel('Your fighter').selectOption('theta')
   if (exerciseFuture) await host.getByLabel('Guest fighter').selectOption('tserriednich')
   await host.getByRole('checkbox', { name: /Interactive arena/ }).uncheck()
-  await host.getByRole('checkbox', { name: /Experimental rollback/ }).check()
+  const rollback = host.getByRole('checkbox', { name: /Experimental rollback/ })
+  assert.equal(await rollback.count(), 1, 'This build does not expose experimental rollback')
+  await rollback.check()
   const [created] = await Promise.all([
     host.waitForResponse(
       (response) =>
@@ -272,5 +263,4 @@ try {
 } finally {
   await Promise.all(browsers.map((browser) => browser.close()))
   await networkBench?.close()
-  await server?.close()
 }

@@ -1,0 +1,22 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    { "speaker": "fugetsu", "at": 0.36, "text": "Yes, of course." },
+    { "speaker": "fugetsu", "at": 4.13, "text": "Kacho, about the succession…" },
+    {
+      "speaker": "kacho",
+      "at": 6.62,
+      "text": "Listen. We'll take out the other princes together.",
+      "quiet": true
+    },
+    {
+      "speaker": "kacho",
+      "at": 11.11,
+      "text": "Get your guards to work with mine. I'll ask Dad to spare you. Smile. Cameras.",
+      "quiet": true,
+      "speed": 1.04
+    },
+    { "speaker": "kacho", "at": 16.87, "text": "See you, Fuu!" }
+  ]
+}

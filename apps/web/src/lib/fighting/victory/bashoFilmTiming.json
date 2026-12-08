@@ -1,0 +1,22 @@
+{
+  "duration": 25,
+  "timing": {
+    "writing": 180,
+    "written": 540,
+    "approach": 680,
+    "dodge": 770,
+    "impact": 852,
+    "fire": 878,
+    "dissolve": 946,
+    "vanished": 1146,
+    "release": 1164,
+    "paperFire": 1200,
+    "paperGone": 1306,
+    "quote": 1308,
+    "verdict": 1430
+  },
+  "line": {
+    "fr": "Enfin… un poème dont je suis fier.",
+    "en": "At last… a poem I can be proud of."
+  }
+}

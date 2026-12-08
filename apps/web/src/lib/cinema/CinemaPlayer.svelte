@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { filmTrailer, type Film } from './catalog'
+  import { filmTrailer, filmTrailerCaptions, type Film } from './catalog'
   import type { WatchVideo } from './watch'
   import { youtubeEmbed } from './youtube'
 
@@ -16,6 +16,8 @@
     start?: number
     poster: string
   } = $props()
+
+  const captionLabels = { en: 'English', fr: 'Français' }
 </script>
 
 {#if video.kind === 'youtube'}
@@ -39,5 +41,13 @@
     height={film.trailer.height}
   >
     <source src={filmTrailer(film)} type="video/mp4" />
+    {#each film.trailer.captions ?? [] as locale (locale)}
+      <track
+        kind="captions"
+        src={filmTrailerCaptions(film, locale)}
+        srclang={locale}
+        label={captionLabels[locale]}
+      />
+    {/each}
   </video>
 {/if}

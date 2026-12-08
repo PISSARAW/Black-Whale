@@ -1,0 +1,27 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "fugetsu-thought",
+      "at": 3.63,
+      "text": "Maybe it only opens once a day.",
+      "speed": 0.97,
+      "quiet": true
+    },
+    {
+      "speaker": "fugetsu-thought",
+      "at": 7.1,
+      "text": "I'll put the exit right here. That way I can see if I can go back through it.",
+      "speed": 1.08,
+      "quiet": true
+    },
+    {
+      "speaker": "fugetsu-thought",
+      "at": 16.38,
+      "text": "I'll save Kacho. I'll find a way to use this.",
+      "speed": 0.98,
+      "quiet": true
+    }
+  ]
+}

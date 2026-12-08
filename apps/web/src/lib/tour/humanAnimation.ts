@@ -25,6 +25,7 @@ interface PosedHuman {
   legs: Group[]
   elbows: Group[]
   knees: Group[]
+  keepShoulderAnchors?: boolean
 }
 
 export interface AnimatedHuman {
@@ -251,7 +252,8 @@ export function humanAnimation(
   const feet = joints.feet
   const footBase = feet.map((foot) => foot?.rotation.clone())
   const headBase = rig.head.rotation.clone()
-  const torsoBaseY = rig.torso.position.y
+  const torsoBasePosition = rig.torso.position.clone()
+  const torsoBaseRotation = rig.torso.rotation.clone()
   const pelvisBaseX = rig.pelvis.position.x
   const parts = animatedParts(rig)
   const channels = options.channels ?? []
@@ -389,7 +391,10 @@ export function humanAnimation(
     })
 
     const breath = Math.sin(seconds * 1.7) * 0.008
-    rig.torso.position.y = torsoBaseY + breath
+    // Each take is evaluated at its own time, including renders and timeline seeks.
+    rig.torso.position.copy(torsoBasePosition)
+    rig.torso.position.y += breath
+    rig.torso.rotation.copy(torsoBaseRotation)
     rig.head.rotation.set(headBase.x, headBase.y + Math.sin(seconds * 0.37) * 0.08, headBase.z)
     rig.pelvis.position.x = pelvisBaseX + Math.sin(seconds * 0.8) * 0.012
 

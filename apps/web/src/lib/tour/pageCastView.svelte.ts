@@ -71,6 +71,7 @@ interface BodiesContext {
   aimedAt: string | null
   /** What the walk is currently holding on which body, from `bodies.ts`. */
   holds: Readonly<Record<string, BodyMark>>
+  needled: ReadonlySet<string>
   /** Who Steal Chain has emptied and not given back to. Not a hold: see `nen.ts`. */
   drained: readonly string[]
 }
@@ -110,7 +111,7 @@ export class TourCastView {
    * `requestAnimationFrame`'s, which counts from the same origin, so a body
    * pacing its beat is found within a second of where it is drawn.
    */
-  private clock = $state(0)
+  clock = $state(0)
 
   /** The same posts, each pacing body where its beat has taken it. See `cast/pace.ts`. */
   walking = $derived.by<Post[]>(() => pacedPosts(this.options.ship, this.posts, this.clock))
@@ -215,12 +216,13 @@ export class TourCastView {
     const { world, tierId, mangaView, concert } = this.options.read()
     const cast = this.options.readCast()
     if (concert?.ensemble === 'clash') return castApparitions(this.options.ship, this.posts)
+    const { needled } = this.options.readBodies()
+    const aura = mangaView?.hideCastAura ? null : auraReader(this.situation)
     return [
-      ...castApparitions(
-        this.options.ship,
-        this.posts,
-        mangaView?.hideCastAura ? undefined : auraReader(this.situation),
-      ),
+      ...castApparitions(this.options.ship, this.posts, (post) => ({
+        ...aura?.(post),
+        needled: needled.has(post.member.characterId),
+      })),
       // Aura left where a technique forced a seam: hidden, so only Gyo draws it.
       ...residueApparitions({
         ship: this.options.ship,
@@ -333,8 +335,8 @@ export class TourCastView {
    * has exactly one — and it only ever hands the engine a decision: `castInTour`
    * does the rest, with the same refusals it gives the visitor.
    */
-  step = (tick: number) => {
-    this.clock = performance.now() / 1000
+  step = (tick: number, clock = performance.now() / 1000) => {
+    this.clock = clock
     const { world, visitorIn } = this.options.read()
     const cast = this.options.readCast()
     if (!visitorIn || cast.chapterNumber === null) return

@@ -49,7 +49,7 @@ export const actions: Actions = {
     }
 
     resetRateLimit(clientKey)
-    cookies.set(ADMIN_SESSION_COOKIE, createSession(), sessionCookieOptions)
+    cookies.set(ADMIN_SESSION_COOKIE, await createSession(), sessionCookieOptions)
     throw redirect(303, safeNext(data.get('next')))
   },
 }

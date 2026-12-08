@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { KAMEO_CATALOGUE, KAMEO_IDS } from '$lib/fighting/kameos/catalogue'
+  import { page } from '$app/stores'
+  import { readableKameos } from '$lib/fighting/readingLimit'
+  import { KAMEO_CATALOGUE } from '$lib/fighting/kameos/catalogue'
   import { chosenKameos, kameoPick } from '$lib/fighting/kameos/selection'
   import type { KameoPicks } from '$lib/fighting/kameos/state'
   import type { FightSide } from '$lib/fighting/types'
@@ -20,6 +22,7 @@
     ['player', 'P1'],
     ['opponent', 'P2'],
   ]
+  $: available = readableKameos($page.data.spoilerFilter?.limit ?? null)
   $: lang = language === 'fr' ? 0 : 1
 
   function choose(side: FightSide, value: string) {
@@ -40,11 +43,11 @@
       <label>
         <strong>{seat}</strong>
         <select
-          value={(picks ?? $chosenKameos)[side] ?? ''}
+          value={available.find((id) => id === (picks ?? $chosenKameos)[side]) ?? ''}
           onchange={(event) => choose(side, event.currentTarget.value)}
         >
           <option value="">{language === 'fr' ? 'Aucun' : 'None'}</option>
-          {#each KAMEO_IDS as id (id)}
+          {#each available as id (id)}
             <option value={id}
               >{KAMEO_CATALOGUE[id].name} · {ROLE[KAMEO_CATALOGUE[id].role][lang]}</option
             >

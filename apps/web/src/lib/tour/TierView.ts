@@ -42,8 +42,12 @@ import { buildHospitalDetails } from './hospitalView'
 import { buildRoyalArmyConferenceDetails } from './royalArmyConferenceView'
 import { buildCineplexDetails } from './cineplexView'
 import { buildPodCabinDetails } from './podCabinView'
+import { buildLifeboatBayDetails } from './lifeboatBayView'
+import { buildDepartureFestivalDetails } from './departureFestivalView'
+import { buildMagicalWormTunnelDetails } from './magicalWormTunnelView'
+import { buildObservationDeckDetails } from './observationDeckView'
 import { buildCorridorWallDetailSteps } from './corridorWallView'
-import { buildDoorDetails } from './doorView'
+import { buildDoorDetails, type DoorGroupWithAnimators } from './doorView'
 import { buildSupremeCourtDetails } from './supremeCourtView'
 import { buildScreeningRoomDetails } from './screeningRoomView'
 import { buildHangarEntranceDetails } from './hangarEntranceView'
@@ -70,7 +74,7 @@ export interface TierRoomView {
   motes: Three.Points | null
   dust: Dust | null
   details: Three.Group | null
-  doors: Three.Group | null
+  doors: DoorGroupWithAnimators | null
 }
 export interface BuiltTierView {
   root: Three.Group
@@ -127,7 +131,7 @@ interface DeckContext {
   dustScale: number
 }
 
-export type RoomDetailMode = 'default' | 'morena-game'
+export type RoomDetailMode = 'default' | 'morena-game' | 'without-you-film'
 
 interface GeometrySlice {
   position: Three.BufferAttribute
@@ -190,6 +194,10 @@ const DETAIL_BUILDERS: readonly RoomDetailBuilder[] = [
   buildRoyalArmyConferenceDetails,
   buildCineplexDetails,
   buildPodCabinDetails,
+  buildLifeboatBayDetails,
+  buildDepartureFestivalDetails,
+  buildMagicalWormTunnelDetails,
+  buildObservationDeckDetails,
   buildCorridorWallDetailSteps,
   buildSupremeCourtDetails,
   buildScreeningRoomDetails,

@@ -286,7 +286,7 @@
             <ol class="events">
               {#each chronologicalEvents as { event, chapter } (event.id)}
                 <li>
-                  <a
+                  <a data-hatsu-pass
                     href={event.publicId
                       ? $link(`/events/${event.publicId}`)
                       : $link(`/ship?eventId=${event.id}`)}
@@ -344,8 +344,8 @@
 
             <ol class="events">
               {#each chapter.events as event, eventIndex (event.id)}
-                <li>
-                  <a
+                <li id={event.publicId ? `event-${event.publicId}` : undefined}>
+                  <a data-hatsu-pass
                     href={event.publicId
                       ? $link(`/events/${event.publicId}`)
                       : $link(`/ship?eventId=${event.id}`)}

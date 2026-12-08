@@ -3,7 +3,7 @@ import { askLynchQuestion } from '../../src/lib/fighting/lynchAction'
 import { privateLynchReplies } from '../../src/lib/fighting/lynchInterrogation'
 import { lynchTargetConscious } from '../../src/lib/fighting/lynchRules'
 import { performAuraAttack } from '../../src/lib/fighting/engine'
-import { LYNCH_TIMING } from '../../src/lib/fighting/victory/lynchTiming'
+import { LYNCH_DURATION, LYNCH_TIMING } from '../../src/lib/fighting/victory/lynchTiming'
 import type { FighterId, FightSide } from '../../src/lib/fighting/types'
 import type { FightStageId } from '../../src/lib/fighting/stages'
 
@@ -39,7 +39,7 @@ export function createLynchFilm(
     stageId,
     gap: 5,
     title: 'LYNCH',
-    subtitle: 'Le dernier aveu',
+    subtitle: 'La Trahison parfaite',
     tags: [],
     ren: false,
   })
@@ -60,8 +60,8 @@ export function createLynchFilm(
     state: f.state,
     report: {
       ...f.report(),
-      duration: 10,
-      frameCount: 600,
+      duration: LYNCH_DURATION,
+      frameCount: LYNCH_DURATION * 60,
       hero: 'lynch',
       target,
       stageId,
@@ -76,7 +76,7 @@ export function createLynchFilm(
       futureReading: false,
       timings: LYNCH_TIMING,
       source:
-        'A spoken native identity question precedes six real conscious fist contacts and their private replies. Ordinary heavy punches earn the knockout; the final blow extracts no answer. The post-verdict reenactment shows only the already-public roster name from the listener’s perspective, no private Nen state, soul extraction, defence penalty or predicted action.',
+        'A spoken native identity question precedes six real conscious fist contacts and their private replies. Ordinary heavy punches earn the knockout; the final blow extracts no answer. The post-verdict film is a scripted reconstruction adapted to the opposing fighter; the gameplay interrogation retains its native answer rules.',
     },
   }
 }

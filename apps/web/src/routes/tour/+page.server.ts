@@ -1,6 +1,8 @@
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
 import { readSpoilerLimit, readSpoilerProfile } from '$lib/server/spoiler'
+import { loadAbilityVisibility } from '$lib/server/ability-visibility'
+import { publicCharacterWhere } from '$lib/server/character-visibility'
 import { timeline } from '$lib/server/timeline'
 import { selectEvent } from '@black-whale/canon-engine'
 import { HATSU_PROFILES } from '$lib/nen/hatsuRegistry'
@@ -56,11 +58,12 @@ import {
 const KINDS_BY_ABILITY = new Map(HATSU_PROFILES.map((profile) => [profile.id, profile.kind]))
 const CARRIED = new Set<string>(TOUR_HATSU_KINDS)
 
-const abilities: RosterAbility[] = (
+const abilities: (RosterAbility & { id: string })[] = (
   abilityCatalog as Array<{ id: string; ownerId?: string | null }>
 ).map((ability) => {
   const kind = KINDS_BY_ABILITY.get(ability.id as never)
   return {
+    id: ability.id,
     ownerId: ability.ownerId ?? null,
     // A technique the walk does not carry is carried as `null` rather than
     // dropped: the conduct may only choose from what the tour can perform, and
@@ -81,11 +84,12 @@ const abilities: RosterAbility[] = (
  */
 const PERFORMABLE = new Set<string>([...TOUR_HATSU_KINDS, ...BODY_KINDS])
 
-const dossierAbilities: DossierAbility[] = (
+const dossierAbilities: (DossierAbility & { id: string })[] = (
   abilityCatalog as Array<{ id: string; ownerId?: string | null; name: string }>
 ).map((ability) => {
   const kind = KINDS_BY_ABILITY.get(ability.id as never)
   return {
+    id: ability.id,
     ownerId: ability.ownerId ?? null,
     name: ability.name,
     carried: Boolean(kind && PERFORMABLE.has(kind)),
@@ -160,7 +164,7 @@ function vestigesThrough(selected: { id: string; chapter: { number: number }; se
  */
 function dossiersFor(
   members: readonly CastMember[],
-  timing: { cap: number | null; chapter: number },
+  timing: { cap: number | null; chapter: number; abilities: DossierAbility[] },
 ) {
   const found: Record<string, CastDossier> = {}
   for (const member of members) {
@@ -170,7 +174,7 @@ function dossiersFor(
       cap: timing.cap,
       chapter: timing.chapter,
       factions: factionNames,
-      abilities: dossierAbilities,
+      abilities: timing.abilities,
     })
   }
   return found
@@ -214,7 +218,7 @@ interface Aboard {
 async function metBy(cap: number | null): Promise<Set<string> | null> {
   if (cap === null) return null
   const met = await prisma.character.findMany({
-    where: { firstVisibleEvent: { chapter: { number: { lte: cap } } } },
+    where: await publicCharacterWhere(cap),
     select: { slug: true },
   })
   return new Set(met.map((character) => character.slug))
@@ -240,7 +244,8 @@ const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promis
   if (!event) return { cast: empty(cap), hour: NO_HOUR }
 
   const world = await timeline.getWorldState({ eventId: event.id })
-  const allowed = await metBy(cap)
+  const [allowed, visibility] = await Promise.all([metBy(cap), loadAbilityVisibility()])
+  const abilityIsVisible = ({ id }: { id: string }) => visibility.isVisible(id, cap ?? undefined)
 
   const locations = await prisma.location.findMany({
     select: { id: true, slug: true, parentLocationId: true },
@@ -250,7 +255,7 @@ const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promis
     ...inSlugSpace(world),
     locations,
     catalogue,
-    abilities,
+    abilities: abilities.filter(abilityIsVisible),
     chapterNumber: event.chapter.number,
   })
 
@@ -265,7 +270,11 @@ const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promis
       spoilerLimit: cap,
       members: aboard,
       beasts,
-      dossiers: dossiersFor(aboard, { cap, chapter: event.chapter.number }),
+      dossiers: dossiersFor(aboard, {
+        cap,
+        chapter: event.chapter.number,
+        abilities: dossierAbilities.filter(abilityIsVisible),
+      }),
       dialogue: contextLinesFor(aboard, {
         id: event.id,
         chapter: event.chapter.number,
@@ -274,7 +283,8 @@ const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promis
       }),
       eventHatsu: eventHatsuFor(abilityUseCatalog as EventHatsuUse[], {
         event: { chapter: event.chapter.number, title: event.title },
-        kindFor: (abilityId) => KINDS_BY_ABILITY.get(abilityId as never) ?? null,
+        kindFor: (id) =>
+          abilityIsVisible({ id }) ? (KINDS_BY_ABILITY.get(id as never) ?? null) : null,
         carried: CARRIED,
       }),
       vestiges,

@@ -5,6 +5,7 @@ import { CasinoFixture } from './casinoFixture'
 import { dressCasinoArchitecture } from './casinoArchitecture'
 import { buildCasinoEmergencyDetails } from './casinoEmergencyView'
 import { CASINO_SPACE, hasCasinoModel } from './casinoLayout'
+import { CASINO_ARCADE_SEAT, CASINO_PERCH } from './casinoEncounterBlocking'
 import { casinoSpiralOpening } from './casinoSpiralLayout'
 import { columnWalls, wallSegments } from './geometry'
 import type { WallSegment } from './types'
@@ -12,6 +13,7 @@ import {
   dressCasinoMachine,
   dressCasinoIsland,
   dressCasinoSeat,
+  dressSwampBallSeat,
   dressSwampBall,
   dressCasinoLoungeTable,
 } from './casinoMachines'
@@ -36,7 +38,9 @@ export function buildCasinoDetails(options: {
     const model = new CasinoFixture(THREE, into, { structure, floor })
     if (structure.id.endsWith('-swamp-ball')) dressSwampBall(THREE, model)
     else if (structure.id.includes('-machine-island-')) dressCasinoIsland(THREE, model)
-    else if (structure.id.includes('-gaming-table-')) dressCasinoMachine(THREE, model)
+    else if (structure.id.includes('-gaming-table-'))
+      dressCasinoMachine(THREE, model, structure.id === CASINO_PERCH)
+    else if (structure.id === CASINO_ARCADE_SEAT) dressSwampBallSeat(model)
     else if (structure.kind === 'seat') dressCasinoSeat(model)
     else dressCasinoLoungeTable(model)
   }

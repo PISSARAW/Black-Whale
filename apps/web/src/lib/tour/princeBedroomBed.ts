@@ -94,7 +94,7 @@ function footboard(surface: ApartmentSurface, palette: BedPalette): void {
 }
 
 /** Chs. 366–368: Momoze's bed has four tall posts, a canopy and gathered curtains. */
-function canopy(surface: ApartmentSurface, palette: BedPalette): void {
+export function canopy(surface: ApartmentSurface, palette: BedPalette): void {
   const w = surface.width,
     d = surface.depth,
     top = 2.45

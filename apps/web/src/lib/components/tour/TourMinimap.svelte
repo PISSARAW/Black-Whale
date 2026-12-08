@@ -28,6 +28,7 @@
     heading: number
     currentSpaceId: string | null
     marker?: { at: Vec2; label: string }
+    extraMarkers?: { at: Vec2; label: string }[]
     label: string
     /**
      * The stairs, lifts, bulkheads and interior doors that touch this level,
@@ -61,6 +62,7 @@
     heading,
     currentSpaceId,
     marker,
+    extraMarkers = [],
     label,
     crossings = [],
     nameOf = (space) => {
@@ -284,18 +286,18 @@
       </g>
     {/each}
 
-    {#if marker}
+    {#each [...(marker ? [marker] : []), ...extraMarkers] as point (point.label)}
       <circle
-        cx={marker.at[0]}
-        cy={marker.at[1]}
+        cx={point.at[0]}
+        cy={point.at[1]}
         r={unit * 5}
-        fill="#e5c476"
+        fill={point === marker ? '#e5c476' : '#8ad7e7'}
         role="img"
-        aria-label={marker.label}
+        aria-label={point.label}
       >
-        <title>{marker.label}</title>
+        <title>{point.label}</title>
       </circle>
-    {/if}
+    {/each}
     {#if showPosition}
       <path d={cone} fill="#FFFFF0" opacity="0.55" />
       <circle cx={position[0]} cy={position[1]} r={unit * 5} fill="#FFFFF0" />

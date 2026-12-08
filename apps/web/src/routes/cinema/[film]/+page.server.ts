@@ -1,13 +1,15 @@
 import { error } from '@sveltejs/kit'
-import { FILMS } from '$lib/cinema/catalog'
+import { readableFilms } from '$lib/cinema/catalog'
 import { cinemaReleases, localTrailerDate } from '$lib/cinema/releases.server'
 import { watchVideo, type WatchVideo } from '$lib/cinema/watch'
 import { durationSeconds } from '$lib/cinema/youtube'
 import { hasEnglishTranscript, transcript } from '$lib/cinema/transcript.server'
+import { readSpoilerLimit } from '$lib/server/spoiler'
 import type { PageServerLoad } from './$types'
 
-export const load: PageServerLoad = async ({ params, url }) => {
-  const film = FILMS.find(({ slug }) => slug === params.film)
+export const load: PageServerLoad = async ({ params, url, cookies }) => {
+  const films = readableFilms(readSpoilerLimit(cookies))
+  const film = films.find(({ slug }) => slug === params.film)
   if (!film) error(404, 'Film not found')
 
   const releases = await cinemaReleases()
@@ -16,6 +18,7 @@ export const load: PageServerLoad = async ({ params, url }) => {
 
   return {
     film,
+    related: films.filter((item) => item.slug !== film.slug).slice(0, 3),
     primary,
     trailer: release.trailer ?? null,
     start: startAt(primary, url.searchParams.get('t')),

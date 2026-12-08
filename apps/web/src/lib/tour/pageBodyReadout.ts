@@ -19,6 +19,7 @@ export interface BodyReadoutWords {
   refusal: (reason: ReachRefusal) => string
   tell: (tell: ReachTell) => string
   mark: (mark: BodyMark) => string
+  needleOrder: (name: string) => string
   /** "Sakata — held" */
   held: (name: string, what: string) => string
   /** "You are wearing Machi's face" */
@@ -59,5 +60,6 @@ export function noteFor(
   // Nothing is laid on them either, and they never learn of it: what the line
   // reports is a duration on the visitor's own screen.
   if (reach.outcome === 'reading') return words.consoleOn(nameOf(reach.characterId), reach.days)
+  if (reach.hold.kind === 'needle') return words.needleOrder(nameOf(reach.characterId))
   return words.held(nameOf(reach.characterId), words.mark(reach.hold.mark))
 }

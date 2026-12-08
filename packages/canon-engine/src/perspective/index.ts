@@ -51,10 +51,16 @@ export class PerspectiveEngine implements IPerspectiveEngine {
       )
     }
 
+    const revealedThroughChapter = Math.min(
+      request.revealedThroughChapter ?? targetEvent.chapter.number,
+      request.spoilerLimit,
+    )
+
     // 1. Identify the Observer's location and identity
     const query: KnowledgeQuery = {
       observerId: request.observerCharacterId,
       eventId: request.eventId,
+      revealedThroughChapter,
     }
 
     let currentBody: Body | null = null
@@ -104,43 +110,57 @@ export class PerspectiveEngine implements IPerspectiveEngine {
       // Perspective construction must remain usable for incomplete legacy data.
     }
 
-    // 2. Fetch objective true facts
-    const trueFacts = await this.knowledgeEngine.getTrueFacts(request.eventId)
+    const [trueFacts, knowledge, beliefs] = await Promise.all([
+      this.knowledgeEngine.getTrueFacts(request.eventId, undefined, revealedThroughChapter),
+      this.knowledgeEngine.getKnowledgeOf(query),
+      this.knowledgeEngine.getBeliefsOf(query),
+    ])
 
-    // 3. Fetch knowledge and beliefs
-    const knowledge = await this.knowledgeEngine.getKnowledgeOf(query)
-    const beliefs = await this.knowledgeEngine.getBeliefsOf(query)
-
-    // 4. Construct subjective facts
-    // This involves replacing objective truths with subjective beliefs
-    const subjectiveFacts: SubjectiveFact[] = trueFacts
-      .map((fact): SubjectiveFact | null => {
-        // Is there a known knowledge state for this fact?
-        const kState = knowledge.find((k) => k.factId === fact.id)
-
-        // Is there a direct false belief overriding this?
-        const overridingBelief = beliefs.find(
-          (b) => b.subjectId === fact.subjectId && b.predicate === fact.predicate,
-        )
-
-        if (overridingBelief) {
-          return {
-            ...fact,
-            value: overridingBelief.believedValue,
-            // The observer holds a value the world contradicts.
-            truthStatus: 'CONTESTED',
-          }
-        }
-
-        if (kState && (kState.epistemicState === 'KNOWN' || kState.epistemicState === 'BELIEVED')) {
-          return fact
-        }
-
-        // If the character doesn't know it, we might want to hide it
-        // For now, return a hidden/unknown fact marker or just filter it out
-        return null
+    const beliefsBySubject = new Map<string, SubjectiveFact>()
+    const factsBySubject = new Map<string, typeof trueFacts>()
+    for (const fact of trueFacts) {
+      if (fact.truthStatus !== 'CONFIRMED') continue
+      const key = assertionKey(fact)
+      const matching = factsBySubject.get(key)
+      if (matching) matching.push(fact)
+      else factsBySubject.set(key, [fact])
+    }
+    for (const belief of beliefs) {
+      const key = assertionKey(belief)
+      if (beliefsBySubject.has(key)) continue
+      const facts = factsBySubject.get(key) ?? []
+      const assessment = facts.some((fact) => sameValue(fact.value, belief.believedValue))
+        ? 'corroborated'
+        : facts.length > 0
+          ? 'contradicted'
+          : 'unverified'
+      beliefsBySubject.set(key, {
+        kind: 'belief',
+        id: belief.id,
+        subjectType: belief.subjectType,
+        subjectId: belief.subjectId,
+        predicate: belief.predicate,
+        value: belief.believedValue,
+        assessment,
+        truthStatus: assessment === 'contradicted' ? 'CONTESTED' : undefined,
+        sourceEventId: belief.sourceEventId,
+        fromEventId: belief.fromEventId,
       })
-      .filter((f) => f !== null)
+    }
+
+    const knowledgeByFact = new Map(knowledge.map((state) => [state.factId, state]))
+    const subjectiveFacts: SubjectiveFact[] = [...beliefsBySubject.values()]
+    for (const fact of trueFacts) {
+      if (beliefsBySubject.has(assertionKey(fact))) continue
+      const state = knowledgeByFact.get(fact.id)
+      if (state?.epistemicState !== 'KNOWN' && state?.epistemicState !== 'BELIEVED') continue
+      subjectiveFacts.push({
+        ...fact,
+        kind: 'editorial',
+        epistemicState: state.epistemicState,
+        acquisitionEventId: state.acquisitionEventId,
+      })
+    }
 
     // Direct perception is spatial, not epistemic: an observer sees bodies in
     // the same active location even when no Fact/KnowledgeState rows are seeded.
@@ -152,7 +172,7 @@ export class PerspectiveEngine implements IPerspectiveEngine {
       },
     })
     const activeBodyPresences = allBodyPresences.filter((presence) =>
-      isActiveAt(presence, targetEvent),
+      isActiveAt(presence, targetEvent, revealedThroughChapter),
     )
     const observerPresence = currentBody
       ? activeBodyPresences.find((presence) => presence.entityId === currentBody?.id)
@@ -166,7 +186,12 @@ export class PerspectiveEngine implements IPerspectiveEngine {
         : []
 
     const explicitlyKnownCharacterIds = subjectiveFacts
-      .filter((fact) => fact.subjectType === 'CHARACTER')
+      .filter(
+        (fact) =>
+          fact.subjectType === 'CHARACTER' &&
+          fact.kind === 'editorial' &&
+          fact.epistemicState === 'KNOWN',
+      )
       .map((fact) => fact.subjectId)
     const knownCharacters = [
       ...new Set([request.observerCharacterId, ...explicitlyKnownCharacterIds]),
@@ -204,61 +229,75 @@ export class PerspectiveEngine implements IPerspectiveEngine {
     const leftState = await this.buildPerspective(leftRequest)
     const rightState = await this.buildPerspective(rightRequest)
 
-    const differences: PerspectiveDifference[] = []
-
-    // 1. Compare Facts
-    const allSubjectIds = new Set([
-      ...leftState.knownFacts.map((f) => f.subjectId),
-      ...rightState.knownFacts.map((f) => f.subjectId),
-    ])
-
-    for (const subjectId of allSubjectIds) {
-      const leftFacts = leftState.knownFacts.filter((f) => f.subjectId === subjectId)
-      const rightFacts = rightState.knownFacts.filter((f) => f.subjectId === subjectId)
-
-      // Compare predicates
-      const allPredicates = new Set([
-        ...leftFacts.map((f) => f.predicate),
-        ...rightFacts.map((f) => f.predicate),
-      ])
-
-      for (const predicate of allPredicates) {
-        const leftFact = leftFacts.find((f) => f.predicate === predicate)
-        const rightFact = rightFacts.find((f) => f.predicate === predicate)
-
-        if (leftFact && !rightFact) {
-          differences.push({
-            subjectId,
-            subjectType: leftFact.subjectType,
-            dimension: 'BELIEF',
-            leftValue: leftFact.value,
-            rightValue: null,
-            differenceType: 'LEFT_ONLY',
-          })
-        } else if (!leftFact && rightFact) {
-          differences.push({
-            subjectId,
-            subjectType: rightFact.subjectType,
-            dimension: 'BELIEF',
-            leftValue: null,
-            rightValue: rightFact.value,
-            differenceType: 'RIGHT_ONLY',
-          })
-        } else if (leftFact && rightFact) {
-          if (JSON.stringify(leftFact.value) !== JSON.stringify(rightFact.value)) {
-            differences.push({
-              subjectId,
-              subjectType: leftFact.subjectType,
-              dimension: 'BELIEF',
-              leftValue: leftFact.value,
-              rightValue: rightFact.value,
-              differenceType: 'CONTRADICTION',
-            })
-          }
-        }
-      }
-    }
-
-    return differences
+    return comparePerspectiveFacts(leftState.knownFacts, rightState.knownFacts)
   }
+}
+
+type ComparableFact = Pick<SubjectiveFact, 'subjectId' | 'subjectType' | 'predicate' | 'value'> &
+  Partial<Pick<SubjectiveFact, 'assessment'>>
+
+function assertionKey({ subjectType, subjectId, predicate }: Omit<ComparableFact, 'value'>) {
+  return JSON.stringify([subjectType, subjectId, predicate])
+}
+
+function sameValue(left: unknown, right: unknown): boolean {
+  if (left === right) return true
+  if (Array.isArray(left) || Array.isArray(right)) {
+    return (
+      Array.isArray(left) &&
+      Array.isArray(right) &&
+      left.length === right.length &&
+      left.every((value, index) => sameValue(value, right[index]))
+    )
+  }
+  if (!left || !right || typeof left !== 'object' || typeof right !== 'object') return false
+  const rightFields = right as Record<string, unknown>
+  const fields = Object.entries(left)
+  return (
+    fields.length === Object.keys(right).length &&
+    fields.every(
+      ([key, value]) =>
+        Object.prototype.hasOwnProperty.call(right, key) && sameValue(value, rightFields[key]),
+    )
+  )
+}
+
+export function comparePerspectiveFacts(
+  left: readonly ComparableFact[],
+  right: readonly ComparableFact[],
+): PerspectiveDifference[] {
+  const leftByKey = new Map(left.map((fact) => [assertionKey(fact), fact]))
+  const rightByKey = new Map(right.map((fact) => [assertionKey(fact), fact]))
+  const keys = new Set([...leftByKey.keys(), ...rightByKey.keys()])
+  const differences: PerspectiveDifference[] = []
+
+  for (const key of keys) {
+    const leftFact = leftByKey.get(key)
+    const rightFact = rightByKey.get(key)
+    const fact = leftFact ?? rightFact!
+    if (
+      leftFact &&
+      rightFact &&
+      sameValue(leftFact.value, rightFact.value) &&
+      leftFact.assessment === rightFact.assessment
+    )
+      continue
+
+    differences.push({
+      subjectId: fact.subjectId,
+      subjectType: fact.subjectType,
+      predicate: fact.predicate,
+      dimension: 'BELIEF',
+      leftValue: leftFact ? leftFact.value : null,
+      rightValue: rightFact ? rightFact.value : null,
+      differenceType: !leftFact
+        ? 'RIGHT_ONLY'
+        : !rightFact
+          ? 'LEFT_ONLY'
+          : sameValue(leftFact.value, rightFact.value)
+            ? 'CONFIDENCE_GAP'
+            : 'CONTRADICTION',
+    })
+  }
+  return differences
 }

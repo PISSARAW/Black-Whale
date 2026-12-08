@@ -1,8 +1,9 @@
-import type { Group, Mesh, BufferGeometry } from 'three'
+import type { Group, Mesh } from 'three'
 import type { HumanHeadBuild } from './humanHead'
 import { buildMangaHead } from './mangaHead'
 import { addMorenaMarks } from './mangaMorenaMarks'
 import { mergeHumanDetails } from './humanDetailGeometry'
+import { morenaFrontLocks } from './mangaMorenaHair'
 
 function addEars(build: HumanHeadBuild, head: Group) {
   const { THREE, geometry, materials, glow } = build
@@ -30,37 +31,32 @@ function addEars(build: HumanHeadBuild, head: Group) {
 }
 
 function addHairStrands(build: HumanHeadBuild, head: Group) {
-  const { THREE, geometry, glow } = build
+  const { THREE, geometry, glow, materials } = build
+  const hair = head.getObjectByName('manga-layered-hair')!
   const strands = new THREE.Mesh(
     geometry(THREE, 'manga:morena-hair-strands', () => {
-      const parts: BufferGeometry[] = []
-      for (const side of [-1, 1])
-        for (let i = 0; i < 6; i++) {
-          const length = 0.34 + Math.floor(i / 2) * 0.11
-          const shift = (i % 2) * 0.008
-          const layer = Math.floor(i / 2)
-          const points = [
-            [side * (0.025 + layer * 0.024 + shift), 0.22 - layer * 0.012, 0.056],
-            [side * (0.145 + layer * 0.019 + shift), 0.03, 0.167 - layer * 0.018],
-            [side * (0.17 + layer * 0.036 + shift), -length + 0.13, 0.168],
-            [side * (0.17 + layer * 0.036 + shift), -length + 0.01, 0.209],
-            [side * (0.115 + layer * 0.028), -length + 0.025, 0.234],
-          ]
-          parts.push(
-            new THREE.TubeGeometry(
-              new THREE.CatmullRomCurve3(
-                points.map(([x, y, z]) => new THREE.Vector3((x * 0.159) / 0.155, y, z)),
-              ),
-              40,
-              0.0007,
-              4,
-              false,
-            ),
-          )
-        }
-      return mergeHumanDetails(parts)
+      const surface = new THREE.Mesh((hair.children[1] as Mesh).geometry, materials.hairInk)
+      const ray = new THREE.Raycaster()
+      const direction = new THREE.Vector3(0, 0, -1)
+      const curves = morenaFrontLocks().flatMap((lock, index) => {
+        const guide = new THREE.CatmullRomCurve3(
+          lock.points.map(([x, y, z]) => new THREE.Vector3(x, y, z)),
+        )
+        return Array.from({ length: 2 }, (_, strand) => {
+          const points = Array.from({ length: 34 }, (_, i) => {
+            const t = 0.18 + (i / 33) * (0.71 - strand * 0.08)
+            const sample = guide.getPoint(t)
+            sample.x += (index < 2 ? -1 : 1) * (0.004 + strand * 0.008) * (1 - t * t)
+            ray.set(new THREE.Vector3(sample.x, sample.y, 1), direction)
+            const visible = ray.intersectObject(surface)[0]?.point ?? sample
+            return new THREE.Vector3(visible.x * hair.scale.x, visible.y, visible.z + 0.0011)
+          })
+          return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 54, 0.00062, 4, false)
+        })
+      })
+      return mergeHumanDetails(curves)
     }),
-    glow(0x344864, 1),
+    glow(0x35445a, 1),
   )
   strands.name = 'morena-hair-strands'
   head.add(strands)

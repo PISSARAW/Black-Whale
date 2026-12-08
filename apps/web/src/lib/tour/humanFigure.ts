@@ -41,6 +41,7 @@ import {
   wobleSwaddleProfile,
 } from './wobleSwaddle'
 import { poseSilentMajority } from './silentMajorityPose'
+import { animateHumanNeedle } from './humanNeedle'
 type Three = typeof import('three')
 export type HumanLook = Apparition & { kind: 'avatar' | 'combatant' }
 export interface HumanFigureBuild {
@@ -363,7 +364,10 @@ export function buildHumanFigure({
   // Standing bodies are raised by what their legs gained; a pose that puts the
   // body somewhere else — a chair, a cushion, the floor — says so itself.
   figure.position.y = lift * unit
-  poseHuman({ pose, figure, head, arms, legs, elbows, knees })
+  poseHuman({
+    pose, figure, head, arms, legs, elbows, knees,
+    keepShoulderAnchors: isMorena(profile) || profile.likeness === 'borksen',
+  })
   applyHumanPosture({ figure, head, posture: profile.proportions?.posture })
   if (marionette && pose === 'idle') poseSilentMajority({ head, arms, legs }, 0)
 
@@ -447,6 +451,9 @@ export function buildHumanFigure({
     ],
   })
   const animateAura = animateHumanAura(aura)
+  const animateNeedle = seen.human?.needled
+    ? animateHumanNeedle({ THREE, glow, rig: animationRig })
+    : undefined
   const firstPerson = seen.human?.firstPerson === true
   const animate: ReturnType<typeof humanAnimation> = (seconds, nextPose, layer) => {
     animateHuman(seconds, nextPose, layer)
@@ -454,6 +461,7 @@ export function buildHumanFigure({
       poseSilentMajority({ head, arms, legs }, seconds)
     poseSwaddle?.((nextPose ?? pose) === 'held')
     if (firstPerson) firstPersonArms({ root, arms }, nextPose ?? pose)
+    animateNeedle?.(seconds)
     animateAura(seconds)
   }
   finishHumanModel({ THREE, glow, model: { root }, profile })

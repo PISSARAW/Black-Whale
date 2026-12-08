@@ -112,6 +112,7 @@ export interface MapLocation {
  */
 export interface TimelineEvent {
   id: string
+  sourceId?: string
   chapterId: string
   sequence: number
   ordinal?: number | null
@@ -180,6 +181,7 @@ export function trimEventsForTimeline(events: readonly Row[]): TimelineEvent[] {
     const chapter = event.chapter as { number?: number } | null | undefined
     return {
       id: String(event.id),
+      ...(typeof event.sourceId === 'string' ? { sourceId: event.sourceId } : {}),
       chapterId: String(event.chapterId ?? ''),
       sequence: Number(event.sequence ?? 0),
       ordinal: event.ordinal == null ? null : Number(event.ordinal),

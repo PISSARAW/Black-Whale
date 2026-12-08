@@ -6,7 +6,7 @@
 
 | Route | Fichiers |
 | ----- | -------- |
-| `(root)` | `+error.svelte`, `+layout.server.ts`, `+layout.svelte`, `+page.server.ts`, `+page.svelte` |
+| `(root)` | `+error.svelte`, `+layout.server.ts`, `+layout.svelte`, `+page.server.ts`, `+page.svelte`, `navigation-dialog.css` |
 | `[cinemaAlias=cinemaAlias]` | `+server.ts` |
 | `abilities` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
 | `abilities/[slug]` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
@@ -25,7 +25,7 @@
 | `cinema.rss` | `+server.ts` |
 | `cinema/[film]` | `+page.server.ts`, `+page.svelte` |
 | `cinema/subtitles/niveau-zero.en.vtt` | `+server.ts` |
-| `compare` | `+page.server.ts`, `+page.svelte` |
+| `compare` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts`, `projections.server.ts` |
 | `consciousness/[id]` | `+page.server.ts`, `+page.svelte` |
 | `events/[slug]` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
 | `expressions` | `+page.svelte` |
@@ -77,7 +77,7 @@
 | `tour` | `+page.server.ts`, `+page.svelte`, `TourPageExperience.svelte`, `TourSectorEntry.svelte`, `touristControls.ts` |
 | `tour/ask` | `+server.ts` |
 | `tour/modes` | `+page.svelte` |
-| `tour/morena` | `+page.svelte` |
+| `tour/morena` | `+page.server.ts`, `+page.svelte` |
 | `tour/search` | `+server.ts` |
 | `tour/sources` | `+page.svelte` |
 

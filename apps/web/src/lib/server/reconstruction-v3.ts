@@ -1,8 +1,14 @@
 import type { WorldState } from '@black-whale/canon-engine'
-import type { SimulationActionInput } from '@black-whale/simulation-engine'
+import { SimulationInputError, type SimulationActionInput } from '@black-whale/simulation-engine'
 import type { BranchKnowledgeState } from '$lib/reconstruction/v3/knowledge'
 import type { ReconstructionExecutorPorts } from '$lib/reconstruction/v3/executor'
 import { simulationStore } from './simulations'
+import { visibleSimulationActions } from './simulation-presentation'
+import {
+  canUseSimulationEntity,
+  projectSimulationWorld,
+  type SimulationVisibility,
+} from './simulation-spoilers'
 
 type StoredBranch = Awaited<ReturnType<typeof simulationStore.getBranchState>>
 type Step = Awaited<ReturnType<typeof simulationStore.applyAction>>
@@ -18,21 +24,46 @@ interface ReconstructionSimulationStore {
 
 export function reconstructionExecutorPorts(
   store: ReconstructionSimulationStore = simulationStore,
+  visibility: SimulationVisibility | null = null,
 ): ReconstructionExecutorPorts {
+  const project = (state: WorldState) => projectSimulationWorld(state, visibility)
+  const stateAt = async (id: string) => project((await store.getBranchState(id)).snapshot)
+  const step = (id: string, input: SimulationActionInput) =>
+    apply({ store, branchId: id, project, limited: visibility !== null }, input)
   return {
     async createBranch(forkEventId, mode) {
       const branch = await store.createBranch({ parentEventId: forkEventId, mode })
-      const loaded = await store.getBranchState(branch.id)
-      return { id: branch.id, state: loaded.snapshot }
+      return { id: branch.id, state: await stateAt(branch.id) }
     },
     async move(branchId, entityId, locationId) {
-      return apply(store, branchId, {
+      if (visibility) {
+        const state = await stateAt(branchId)
+        if (
+          !canUseSimulationEntity(state, visibility, entityId) ||
+          !visibility.locationIds.has(locationId)
+        )
+          throw new SimulationInputError('Unknown or hidden movement target.')
+      }
+      return step(branchId, {
         actionType: 'MOVE_ENTITY',
         payload: { entityId, locationId },
       })
     },
     async activateHatsu(branchId, input) {
-      return apply(store, branchId, {
+      if (visibility) {
+        const state = await stateAt(branchId)
+        const available = await visibleSimulationActions(
+          state,
+          { ...input, targetId: input.targetIds[0] ?? null },
+          visibility,
+        )
+        if (
+          !input.targetIds.every((id) => canUseSimulationEntity(state, visibility, id)) ||
+          !available.some(({ id }) => id === input.actionId)
+        )
+          throw new SimulationInputError('Unknown or hidden ability action.')
+      }
+      return step(branchId, {
         actionType: 'ACTIVATE_ABILITY',
         payload: {
           abilityId: input.abilityId,
@@ -62,13 +93,22 @@ export function reconstructionExecutorPorts(
 }
 
 async function apply(
-  store: ReconstructionSimulationStore,
-  branchId: string,
+  options: {
+    store: ReconstructionSimulationStore
+    branchId: string
+    project: (state: WorldState) => WorldState
+    limited: boolean
+  },
   input: SimulationActionInput,
 ) {
-  const result = await store.applyAction(branchId, input)
+  const result = await options.store
+    .applyAction(options.branchId, input)
+    .catch((error: unknown) => {
+      if (options.limited) throw new SimulationInputError('Scenario action failed.')
+      throw error
+    })
   return {
-    state: result.snapshot,
+    state: options.project(result.snapshot),
     eventIds: result.appliedEvents.map((event) => event.id),
   }
 }

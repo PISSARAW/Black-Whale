@@ -66,7 +66,10 @@
   import { arsenalProjectilePresentation } from '$lib/fighting/retrospectivePresentation'
   import { DEFAULT_FIGHT_STAGE, type FightStageId } from '$lib/fighting/stages'
   import { drawFightScene } from '$lib/fighting/drawFightScene'
-  import { createPhinksLens, type PhinksFocus } from '$lib/fighting/victory/phinksLens'
+  import {
+    createVictoryFilmLens,
+    type VictoryFilmFocus,
+  } from '$lib/fighting/victory/victoryFilmLens'
   import type { VictoryFrame } from '$lib/fighting/victory/playback'
   import type { FightState } from '$lib/fighting/types'
   import './FightScene.css'
@@ -345,7 +348,7 @@
           impacts.shake(camera, now)
         }
 
-        let phinksLens: ReturnType<typeof createPhinksLens> | undefined
+        let victoryFilmLens: ReturnType<typeof createVictoryFilmLens> | undefined
         const finishCombatFrame = (now: number) => {
           drawFightScene({
             victory: victoryRenderer,
@@ -358,10 +361,10 @@
             scene,
             camera,
             draw: () => {
-              const focus = scene.userData.phinksFocus as PhinksFocus | undefined
-              if (focus && comfort.graphics !== 'performance') {
-                phinksLens ??= createPhinksLens(renderer)
-                phinksLens.render(scene, camera, focus)
+              const focus = scene.userData.victoryFilmFocus as VictoryFilmFocus | undefined
+              if (focus && (focus.ink || focus.grade || comfort.graphics !== 'performance')) {
+                victoryFilmLens ??= createVictoryFilmLens(renderer)
+                victoryFilmLens.render(scene, camera, focus)
               } else if (post) post.render()
               else renderer.render(scene, camera)
             },
@@ -444,7 +447,7 @@
           cancelAnimationFrame(animationFrame)
           resize?.disconnect()
           inset.dispose()
-          phinksLens?.dispose()
+          victoryFilmLens?.dispose()
           victoryRenderer.dispose()
           trackingSilhouettes.dispose()
           impacts.dispose()

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { tick } from 'svelte'
-  import FightPhinksVerdict from '../../src/lib/components/fighting/FightPhinksVerdict.svelte'
+  import FightFilmVerdict from '../../src/lib/components/fighting/FightFilmVerdict.svelte'
   import FightScene from '../../src/lib/components/fighting/FightScene.svelte'
   import { selectVictory } from '../../src/lib/fighting/victory/catalogue'
   import { PHINKS_VICTORY_FRAMES } from '../../src/lib/fighting/victory/phinksTiming'
@@ -43,7 +43,7 @@
     />
 
     <div class="shade"></div>
-    <FightPhinksVerdict elapsed={age / 60} language="fr" />
+    <FightFilmVerdict fighter="phinks" elapsed={age / 60} language="fr" />
   </section>
   <footer>
     <div>

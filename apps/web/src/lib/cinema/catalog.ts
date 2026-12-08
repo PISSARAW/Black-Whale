@@ -15,14 +15,19 @@ export type Film = {
   cast: Character[]
   format?: 'clip'
   chapters?: readonly [first: number, last: number]
-  trailer?: { seconds: number; width: number; height: number }
+  trailer?: {
+    seconds: number
+    width: number
+    height: number
+    captions?: readonly Locale[]
+  }
 }
 
 export const FILMS: readonly Film[] = [
   {
     slug: 'hisoka-vs-chrollo',
     chapters: [351, 357],
-    trailer: { seconds: 99.46, width: 1280, height: 720 },
+    trailer: { seconds: 99.46, width: 1280, height: 720, captions: ['fr', 'en'] },
     cast: [
       { id: 'hisoka', name: 'Hisoka' },
       { id: 'chrollo-lucilfer', name: 'Chrollo Lucilfer' },
@@ -55,7 +60,7 @@ export const FILMS: readonly Film[] = [
       { id: 'sayird', name: 'Sayird' },
       { id: 'bill', name: 'Bill' },
     ],
-    trailer: { seconds: 109, width: 960, height: 540 },
+    trailer: { seconds: 109, width: 960, height: 540, captions: ['fr', 'en'] },
     copy: {
       en: {
         title: 'Silent Majority: Eleven Seconds',
@@ -82,7 +87,7 @@ export const FILMS: readonly Film[] = [
       { id: 'morena-prudo', name: 'Morena Prudo' },
       { id: 'borksen', name: 'Borksen' },
     ],
-    trailer: { seconds: 90, width: 960, height: 402 },
+    trailer: { seconds: 90, width: 960, height: 402, captions: ['fr', 'en'] },
     copy: {
       en: {
         title: 'The Game of Morena',
@@ -153,6 +158,16 @@ export const FILMS: readonly Film[] = [
   },
 ]
 
+export function filmIsReadable(film: Film, limit: number | null | undefined): boolean {
+  return limit == null || (film.chapters !== undefined && film.chapters[1] <= limit)
+}
+
+export function readableFilms(limit: number | null | undefined) {
+  return FILMS.filter((film) => filmIsReadable(film, limit))
+}
+
 export const filmPath = (film: Film) => `/cinema/${film.slug}`
 export const filmPoster = (film: Film) => `/cinema-media/${film.slug}.jpg`
 export const filmTrailer = (film: Film) => `/cinema-media/${film.slug}.mp4`
+export const filmTrailerCaptions = (film: Film, locale: Locale) =>
+  `/cinema-media/${film.slug}.${locale}.vtt`

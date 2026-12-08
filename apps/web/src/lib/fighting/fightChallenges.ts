@@ -59,14 +59,14 @@ export interface ChallengeProgress {
   complete: boolean
   failed: boolean
 }
+export const CHALLENGE_FIGHTERS: Record<ChallengeId, [FighterId, FighterId]> = {
+  'interrupt-preparation': ['hisoka', 'phinks'],
+  'interrupt-tether': ['kurapika', 'hisoka'],
+  'protect-body': ['hanzo', 'franklin'],
+  'reveal-in': ['kurapika', 'hisoka'],
+}
 export function createChallengeFight(id: ChallengeId): FightState {
-  const pair: Record<ChallengeId, [FighterId, FighterId]> = {
-    'interrupt-preparation': ['hisoka', 'phinks'],
-    'interrupt-tether': ['kurapika', 'hisoka'],
-    'protect-body': ['hanzo', 'franklin'],
-    'reveal-in': ['kurapika', 'hisoka'],
-  }
-  const [player, opponent] = pair[id]
+  const [player, opponent] = CHALLENGE_FIGHTERS[id]
   let state = beginFight(
     createFight(player, opponent, {
       mode: 'training',

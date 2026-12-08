@@ -3,6 +3,8 @@ import type { Structure } from './types'
 import { BanquetDetailBuilder, type Point3 } from './banquetDetailBuilder'
 import { CARVED, CARVED_SHADE, rosette, scroll } from './banquetOrnaments'
 
+export const BANQUET_THRONE_CUSHION = { height: 0.77, radius: 0.15, front: 0.05 } as const
+
 interface ThroneContext {
   THREE: typeof Three
   into: BanquetDetailBuilder
@@ -69,7 +71,8 @@ function seatAndArms({ into, dais, floor }: ThroneContext): void {
   const [x, z] = dais.at
   const y = floor + dais.height
   into.box([2.55, 0.17, 1.3], { at: [x, y + 0.63, z + 0.02], colour: CARVED })
-  into.sphere([1.15, 0.15, 0.61], { at: [x, y + 0.77, z + 0.05], colour: 0x513b40 })
+  const { height, radius, front } = BANQUET_THRONE_CUSHION
+  into.sphere([1.15, radius, 0.61], { at: [x, y + height, z + front], colour: 0x513b40 })
   for (const side of [-1, 1]) {
     for (const depth of [-0.43, 0.47]) {
       into.curve(

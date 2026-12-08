@@ -1,11 +1,20 @@
 import type { Prisma } from '@black-whale/database'
 
-export function presenceSpoilerWhere(maxChapter: number | undefined): Prisma.PresenceWhereInput {
+export function presenceSpoilerWhere(
+  maxChapter: number | undefined,
+  characterWhere: Prisma.CharacterWhereInput = {},
+): Prisma.PresenceWhereInput {
   return {
     entityType: 'BODY',
     ...(maxChapter === undefined
       ? {}
-      : { fromEvent: { chapter: { number: { lte: maxChapter } } } }),
+      : {
+          fromEvent: { chapter: { number: { lte: maxChapter } } },
+          body: {
+            firstVisibleEvent: { chapter: { number: { lte: maxChapter } } },
+            OR: [{ character: null }, { character: characterWhere }],
+          },
+        }),
   }
 }
 
@@ -39,4 +48,20 @@ export function capPresenceEnds<T extends { untilEvent: { chapter: { number: num
       ? { ...row, untilEvent: null }
       : row,
   )
+}
+
+export function sourceSpoilerWhere(maxChapter?: number): Prisma.SourceWhereInput {
+  return maxChapter === undefined ? {} : { chapterNumber: { lte: maxChapter } }
+}
+
+export function visibleSourceIds(
+  sources: readonly { id: string; chapterNumber: number }[],
+  maxChapter?: number,
+): (id: string) => boolean {
+  const hidden = new Set(
+    sources
+      .filter((source) => source.chapterNumber > (maxChapter ?? Infinity))
+      .map((source) => source.id),
+  )
+  return (id) => !hidden.has(id)
 }

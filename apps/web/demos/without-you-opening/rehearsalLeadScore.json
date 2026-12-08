@@ -1,0 +1,32 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "kaiser",
+      "at": 0.58,
+      "text": "It’ll be difficult to see Kacho before then.",
+      "speed": 0.95
+    },
+    {
+      "speaker": "fugetsu",
+      "at": 4.36,
+      "text": "I understand. I’ll practice for the performance.",
+      "speed": 0.95
+    },
+    {
+      "speaker": "fugetsu-thought",
+      "at": 8.45,
+      "text": "It’s like the game we played. I choose where we go.",
+      "speed": 1.03,
+      "quiet": true
+    },
+    {
+      "speaker": "fugetsu-thought",
+      "at": 12.81,
+      "text": "And Kacho is the one who can open the way back.",
+      "speed": 0.98,
+      "quiet": true
+    }
+  ]
+}

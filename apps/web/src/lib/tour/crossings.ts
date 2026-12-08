@@ -32,7 +32,7 @@ export function crossingsOn(ship: Ship, tierId: string): Crossing[] {
     const from = ship.spaces.get(link.from)
     const to = ship.spaces.get(link.to)
     if (!from || !to) continue
-    if (from.tierId === tierId) {
+    if (from.tierId === tierId && !link.viewOnly) {
       crossings.push({ link, at: link.at, to: link.to, rise: elevationOf(to) - elevationOf(from) })
     } else if (to.tierId === tierId) {
       crossings.push({

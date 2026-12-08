@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { FIGHTING_ROSTER, fighterDefinition } from '$lib/fighting/roster'
+  import { page } from '$app/stores'
+  import { readableRoster } from '$lib/fighting/readableRoster'
+  import { fighterDefinition } from '$lib/fighting/roster'
   import { groupedFightingRoster, randomFighter } from '$lib/fighting/rosterSelection'
   import { fightingStyle } from '$lib/fighting/fightStyles'
   import type { FighterId, FightSide } from '$lib/fighting/types'
@@ -18,8 +20,9 @@
   let search = ''
   let group = 'all'
   let voice: FightSelectionVoice
-  const groups = groupedFightingRoster(FIGHTING_ROSTER)
-  const roster = groups.flatMap((entry) =>
+  $: available = readableRoster($page.data.playable?.fighters)
+  $: groups = groupedFightingRoster(available)
+  $: roster = groups.flatMap((entry) =>
     entry.fighters.map((fighter) => ({ ...fighter, group: entry.id })),
   )
   $: fr = language === 'fr'
@@ -58,7 +61,7 @@
           : 'Two styles. One winner. Build your matchup.'}
       </p>
     </div>
-    <span class="roster-total">{FIGHTING_ROSTER.length} {fr ? 'COMBATTANTS' : 'FIGHTERS'}</span>
+    <span class="roster-total">{available.length} {fr ? 'COMBATTANTS' : 'FIGHTERS'}</span>
   </div>
   <div class="character-layout">
     <aside
@@ -116,7 +119,7 @@
         ><button
           class="clash-secondary"
           type="button"
-          onclick={() => choose(randomFighter(FIGHTING_ROSTER, active))}
+          onclick={() => choose(randomFighter(available, active))}
           >↻ {fr ? 'Aléatoire' : 'Random'}</button
         >
       </div>

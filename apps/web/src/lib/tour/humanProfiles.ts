@@ -372,7 +372,7 @@ export function isMorena(profile: HumanProfile): boolean {
 
 /** Whether a likeness was declared for this id — ADR-005's only lookup. */
 export function hasLikeness(identity: string | null | undefined): boolean {
-  return identity !== null && identity !== undefined && LIKENESSES.has(identity)
+  return identity != null && Boolean(declaredBlackWhaleProfile(identity, undefined, LIKENESSES))
 }
 
 /**

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RisingSunFlare from './RisingSunFlare.svelte'
   import { iconForHatsu } from '$lib/nen/hatsuIcons'
   import { trackEvent, trackHatsuUse } from '$lib/analytics/client'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
@@ -11,10 +12,11 @@
   import { mapState, type ZoomLevel } from '$lib/state/mapState.svelte'
   import {
     activeHatsu,
-    activateHatsu,
+    activateHatsu, canActivateHatsu,
     consumeEmperorTimeHour,
     emperorTimeLifeHours,
     parallelFutureVisible,
+    tourFutureSeconds,
   } from './hatsuState.js'
   import { setAmbientMuffled, startBattleMusic, stopBattleMusic } from '$lib/audio/ambient.js'
   import { playSiteHatsuInteraction } from '$lib/audio/siteHatsuAudio'
@@ -41,7 +43,6 @@
   import { requiresCharacterTarget } from './siteHatsuTargets'
 
   const BONOLENOV_KINDS = new Set(['rhythm', 'impact', 'mimicry'])
-
   type CaptureZone = { left: number; top: number; width: number; height: number }
   type RecordedEvent = { x: number; y: number; label: string }
   type PortalAnchor = {
@@ -165,7 +166,8 @@
   $: if (profile?.id !== previousId) {
     const hadActiveHatsu = previousId !== null
     const releasingHatsu = hadActiveHatsu && !profile
-    cleanupTechniqueState(releasingHatsu)
+    if (previousId !== 'pain-packer' || profile?.id !== 'rising-sun')
+      cleanupTechniqueState(releasingHatsu)
     if (profile && !hadActiveHatsu) siteSnapshot = captureSiteState()
     previousId = profile?.id ?? null
     // The sheets are a lazy chunk, fetched while the visitor is still choosing a
@@ -185,7 +187,7 @@
   // after the technique id changes: re-selecting Parallel Future while it is
   // already active makes it visible again without changing the id, and used to
   // leave the future overlay on forever.
-  $: if (profile?.kind === 'future' && $parallelFutureVisible) armFutureVision()
+  $: if (profile?.kind === 'future' && $parallelFutureVisible && $tourFutureSeconds === null) armFutureVision()
 
   function armFutureVision() {
     if (futureTimer) clearTimeout(futureTimer)
@@ -546,7 +548,7 @@
   function profilesFromTarget(target: HTMLElement) {
     const ids = (target.dataset.hatsuList || '').split('|').filter(Boolean)
     return ids.flatMap((id) => {
-      const match = hatsuById(id)
+      const match = canActivateHatsu(id) ? hatsuById(id) : null
       return match ? [match] : []
     })
   }
@@ -1030,6 +1032,7 @@
     },
 
     remember,
+    restoreElement,
     addPoint,
     targetLabel,
     applyTransform,
@@ -1297,7 +1300,7 @@
     {#if profile.kind === 'future'}
       <div class="future-frame">
         <span>{$t.nen.parallelFuture}</span><strong
-          >{$parallelFutureVisible ? `${Math.max(0, 10 - seconds)} s` : $t.nen.ended}</strong
+          >{$parallelFutureVisible ? `${Math.max(0, 10 - ($tourFutureSeconds ?? seconds))} s` : $t.nen.ended}</strong
         >
       </div>
     {/if}
@@ -1368,6 +1371,10 @@
       </svg>
     {/if}
     {#each points as point, i (point.id)}
+      {#if point.flareRadius && i === points.length - 1}<RisingSunFlare
+          center={point}
+          radius={point.flareRadius}
+        />{/if}
       <div
         class="impact"
         class:paired={i % 2 === 1}

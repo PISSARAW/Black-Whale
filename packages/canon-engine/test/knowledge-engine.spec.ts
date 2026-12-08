@@ -4,6 +4,7 @@ import { KnowledgeEngine } from '../src/index.js'
 const EVENT = { id: 'event-3', sequence: 3, ordinal: 30, chapter: { number: 405 } }
 const EARLIER = { id: 'event-1', sequence: 1, ordinal: 10, chapter: { number: 401 } }
 const LATER = { id: 'event-9', sequence: 9, ordinal: 90, chapter: { number: 412 } }
+const REVEALED_LATER = { id: 'reveal', sequence: 1, ordinal: 20, chapter: { number: 412 } }
 
 function knowledgeRow(id: string, overrides: Record<string, unknown> = {}) {
   return {
@@ -17,6 +18,7 @@ function knowledgeRow(id: string, overrides: Record<string, unknown> = {}) {
     acquisitionMethod: 'WITNESSED',
     sourceCharacterId: null,
     acquisitionEventId: 'event-1',
+    acquisitionEvent: EARLIER,
     fromEvent: EARLIER,
     untilEvent: null,
     fact: { id: 'fact-prince-dead', subjectId: 'prince-woble' },
@@ -36,6 +38,7 @@ function beliefRow(id: string, overrides: Record<string, unknown> = {}) {
     untilEventId: null,
     confidence: 0.5,
     sourceEventId: 'event-1',
+    sourceEvent: EARLIER,
     fromEvent: EARLIER,
     untilEvent: null,
     ...overrides,
@@ -139,5 +142,78 @@ describe('KnowledgeEngine.getBeliefsOf', () => {
     const call = (prisma as unknown as { belief: { findMany: { mock: { calls: unknown[][] } } } })
       .belief.findMany.mock.calls[0]?.[0] as { where: Record<string, unknown> }
     expect(call.where).toMatchObject({ observerCharacterId: 'kurapika', subjectId: 'tserriednich' })
+  })
+})
+
+describe('KnowledgeEngine with a separate revelation horizon', () => {
+  const query = { observerId: 'kurapika', eventId: EVENT.id }
+
+  it('keeps beliefs and acquisitions revealed later out of a capped perspective', async () => {
+    const engine = new KnowledgeEngine(
+      fakePrisma({
+        beliefs: [beliefRow('belief', { sourceEvent: REVEALED_LATER })],
+        knowledge: [knowledgeRow('known', { acquisitionEvent: REVEALED_LATER })],
+      }),
+    )
+
+    expect(await engine.getBeliefsOf({ ...query, revealedThroughChapter: 405 })).toEqual([])
+    expect(await engine.getKnowledgeOf({ ...query, revealedThroughChapter: 405 })).toEqual([])
+    expect(await engine.getBeliefsOf({ ...query, revealedThroughChapter: 412 })).toHaveLength(1)
+    expect(await engine.getKnowledgeOf({ ...query, revealedThroughChapter: 412 })).toHaveLength(1)
+  })
+
+  it('omits the identity of a closing event before its chapter is revealed', async () => {
+    const engine = new KnowledgeEngine(
+      fakePrisma({
+        beliefs: [beliefRow('belief', { untilEvent: LATER, untilEventId: LATER.id })],
+        knowledge: [knowledgeRow('known', { untilEvent: LATER, untilEventId: LATER.id })],
+        facts: [
+          {
+            id: 'fact',
+            fromEvent: EARLIER,
+            firstVisibleEvent: EARLIER,
+            untilEvent: LATER,
+            validUntilEventId: LATER.id,
+            sources: [],
+          },
+        ],
+      }),
+    )
+
+    const low = { ...query, revealedThroughChapter: 405 }
+    expect((await engine.getBeliefsOf(low))[0]?.untilEventId).toBeUndefined()
+    expect((await engine.getKnowledgeOf(low))[0]?.untilEventId).toBeUndefined()
+    expect(
+      (await engine.getTrueFacts(EVENT.id, undefined, 405))[0]?.validUntilEventId,
+    ).toBeUndefined()
+
+    const high = { ...query, revealedThroughChapter: 412 }
+    expect((await engine.getBeliefsOf(high))[0]?.untilEventId).toBe(LATER.id)
+    expect((await engine.getKnowledgeOf(high))[0]?.untilEventId).toBe(LATER.id)
+    expect((await engine.getTrueFacts(EVENT.id, undefined, 412))[0]?.validUntilEventId).toBe(
+      LATER.id,
+    )
+  })
+
+  it('evaluates a fact’s first reveal separately from its validity bounds', async () => {
+    const engine = new KnowledgeEngine(
+      fakePrisma({
+        facts: [
+          { id: 'visible', fromEvent: EARLIER, firstVisibleEvent: EARLIER, untilEvent: null },
+          { id: 'revealed-late', fromEvent: EARLIER, firstVisibleEvent: LATER, untilEvent: null },
+          {
+            id: 'ended',
+            fromEvent: EARLIER,
+            firstVisibleEvent: EARLIER,
+            untilEvent: REVEALED_LATER,
+          },
+        ],
+      }),
+    )
+
+    const low = await engine.getTrueFacts(EVENT.id, undefined, 405)
+    const high = await engine.getTrueFacts(EVENT.id, undefined, 412)
+    expect(low.map(({ id }) => id)).toEqual(['visible', 'ended'])
+    expect(high.map(({ id }) => id)).toEqual(['visible', 'revealed-late'])
   })
 })

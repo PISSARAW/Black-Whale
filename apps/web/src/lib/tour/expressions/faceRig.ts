@@ -5,13 +5,13 @@ import { drawCatalogueTeeth, suspendCatalogueTeeth } from './expressionTeeth'
 import { prepareExpressionMouth } from './mouthGeometry'
 import { drawExpressionTeeth } from './toothedMouthGeometry'
 import {
-  captureFacePart,
   captureFaceParts,
   nativeExpressionEyes,
   nativeExpressionMouth,
   drawNativeExpressionMouth,
   type FacePart,
 } from './faceFeatures'
+import { aimExpressionPupil, captureExpressionPupil, type ExpressionPupil } from './eyeAperture'
 import { drawFaceRelief } from './faceRelief'
 import { drawFaceEffects, suspendFaceEffects } from './faceEffects'
 
@@ -19,7 +19,7 @@ export interface ExpressionFaceRig {
   head: Object3D
   eyes: FacePart[]
   brows: FacePart[]
-  pupils: FacePart[]
+  pupils: ExpressionPupil[]
   mouth?: Mesh
   nativeMouth?: FacePart
   THREE: HumanFigureBuild['THREE']
@@ -39,10 +39,7 @@ export function createExpressionFace(options: {
     skin,
     eyes: nativeExpressionEyes(head),
     brows: captureFaceParts(head, 'face-brow'),
-    pupils: captureFaceParts(head, 'face-eye').flatMap((eye) => {
-      const node = eye.node.getObjectByName('eye-pupil')
-      return node ? [captureFacePart(node, eye.side)] : []
-    }),
+    pupils: captureFaceParts(head, 'face-eye').flatMap(captureExpressionPupil),
   }
   if (!mouthPolicy) rig.nativeMouth = nativeExpressionMouth({ THREE, head, mouth })
   if (!mouthPolicy && !rig.nativeMouth && mouth?.visible) {
@@ -61,8 +58,7 @@ export function drawExpressionFace(
   drawEyes(rig, pose)
   drawBrows(rig, pose)
   for (const part of rig.pupils) {
-    part.node.position.x = part.x + pose.gaze
-    part.node.position.y = part.y + pose.gazeY
+    aimExpressionPupil(part, { x: pose.gaze, y: pose.gazeY })
   }
   drawNativeExpressionMouth(rig.nativeMouth, pose)
   drawMouth(rig, pose)

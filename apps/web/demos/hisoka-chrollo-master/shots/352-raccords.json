@@ -1,0 +1,22 @@
+[
+  {"id":"352.01","in":1097,"out":1149,"extra":0,"zoom":1.25,"from":[0.55,0.58],"to":[0.54,0.56],"note":"La copie se redresse après l’ordre. Le corps de l’arbitre reste sur la dalle."},
+  {"id":"352-C01","in":1222,"out":1264,"extra":0,"zoom":1.19,"from":[0.54,0.58],"to":[0.54,0.59],"note":"Sur « Break Hisoka », la copie s’oriente vers le combattant depuis son appui déjà visible."},
+  {"id":"352.02","in":1423,"out":1470,"extra":0,"zoom":1.2,"from":[0.49,0.46],"to":[0.51,0.48],"note":"L’approche de la copie reste dans l’axe d’Hisoka, sous l’explication de Chrollo."},
+  {"id":"352-C02","in":1554,"out":1582,"extra":0,"zoom":1.27,"from":[0.48,0.55],"to":[0.46,0.52],"note":"Le cadrage resserre le premier contact à hauteur des bras et se prolonge sur la prise."},
+  {"id":"352-C03","in":1582,"out":1630,"extra":0,"zoom":1.21,"from":[0.45,0.49],"to":[0.46,0.52],"note":"La séparation reprend le geste filmé, à sa vitesse, et suit la position de la tête."},
+  {"id":"352.03","in":1630,"out":1672,"extra":17,"zoom":1.14,"from":[0.52,0.58],"to":[0.53,0.61],"note":"La tête et le corps restent repérables avant l’explication sur le cachet et Gallery Fake."},
+  {"id":"352.04","in":2164,"out":2231,"extra":0,"zoom":1.10,"from":[0.450,0.451],"to":[0.451,0.452],"note":"L’échange d’apparences reprend la démonstration filmée, avec son cartouche et la réplique associée."},
+  {"id":"352.05","in":3576,"out":3614,"extra":20,"zoom":1.24,"from":[0.49,0.46],"to":[0.5,0.47],"note":"Après sa réponse, Hisoka tient le regard et sa posture avant que Chrollo reprenne la parole."},
+  {"id":"352-C04","in":3724,"out":3758,"extra":14,"zoom":1.40,"from":[0.58,0.54],"to":[0.57,0.55],"note":"Le signet et la page ouverte préparent la réaction d’Hisoka au moment montré dans le film."},
+  {"id":"352.06","in":3960,"out":3994,"extra":14,"zoom":1.25,"from":[0.54,0.60],"to":[0.55,0.59],"note":"La main d’Hisoka amorce la reprise avec Bungee Gum avant que le cadre s’ouvre sur la poursuite."},
+  {"id":"352-C05","in":3994,"out":4038,"extra":14,"zoom":1.20,"from":[0.52,0.61],"to":[0.53,0.63],"note":"Les marches, les deux combattants et les spectateurs gardent leur ordre et leur sens de déplacement."},
+  {"id":"352.07","in":4144,"out":4192,"extra":0,"zoom":1.25,"from":[0.59,0.58],"to":[0.57,0.60],"note":"Le plan haut garde lisible la distance entre Chrollo et Hisoka pendant le commentaire."},
+  {"id":"352-C06","in":4310,"out":4345,"extra":11,"zoom":1.17,"from":[0.53,0.455],"to":[0.54,0.475],"note":"Le premier spectateur occupe toute la ligne de vue d’Hisoka au moment où il s’interpose."},
+  {"id":"352.08","in":4391,"out":4425,"extra":0,"zoom":1.24,"from":[0.53,0.60],"to":[0.51,0.62],"note":"Le pied visible dans l’ouverture accompagne « Chrollo went left » au même instant."},
+  {"id":"352-C07","in":4431,"out":4482,"extra":11,"zoom":1.22,"from":[0.53,0.63],"to":[0.52,0.60],"note":"Le déplacement d’Hisoka reprend les appuis sur les mêmes marches avant la prise."},
+  {"id":"352.09","in":4482,"out":4510,"extra":0,"zoom":1.25,"from":[0.55,0.48],"to":[0.53,0.50],"note":"Le bras du premier spectateur ferme le cadre autour d’Hisoka dans la prise déjà montrée."},
+  {"id":"352-C08","in":4600,"out":4646,"extra":0,"zoom":1.18,"from":[0.61,0.52],"to":[0.60,0.53],"note":"Le deuxième spectateur entre dans le même cadre et la réplique explique les deux antennes."},
+  {"id":"352-C09","in":4649,"out":4667,"extra":0,"zoom":1.26,"from":[0.54,0.66],"to":[0.57,0.56],"note":"La carte reste en vue jusqu’à sa sortie de la main, juste avant le retour au plan large."},
+  {"id":"352.10","in":4746,"out":4798,"extra":22,"zoom":1.14,"from":[0.49,0.6],"to":[0.51,0.59],"note":"Le plan haut garde Hisoka, le spectateur au sol et le passage par lequel Chrollo a disparu."},
+  {"id":"352-C10","in":4908,"out":4942,"extra":9,"zoom":1.08,"from":[0.53,0.501],"to":[0.54,0.501],"note":"Les six étapes de la déduction restent lisibles avant la dernière réplique d’Hisoka."}
+]

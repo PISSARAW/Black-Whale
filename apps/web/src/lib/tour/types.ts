@@ -213,6 +213,7 @@ export interface Space {
   name: string
   nameFr: string
   category: SpaceCategory
+  openAir?: boolean
   provenance: Provenance
   source: string
   sourceFr: string
@@ -344,6 +345,8 @@ export interface Link {
   from: string
   to: string
   kind: LinkKind
+  /** Opens through the chapter view, and returns to the ship through the normal exit. */
+  viewOnly?: boolean
   /** The crossing is a gangway that can be pulled back from the Tier 1 ship deck. */
   retractable?: boolean
   /** Where the link is, in `from`'s coordinates. */

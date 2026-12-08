@@ -4,7 +4,7 @@
   import { absoluteUrl } from '$lib/seo/config'
   import CinemaCard from '$lib/cinema/CinemaCard.svelte'
   import CinemaPlayer from '$lib/cinema/CinemaPlayer.svelte'
-  import { FILMS, filmPath, filmPoster } from '$lib/cinema/catalog'
+  import { filmPath, filmPoster } from '$lib/cinema/catalog'
   import { chaptersLabel, cinemaCopy } from '$lib/cinema/copy'
   import { videoMetadata, videoSchema, type WatchVideo } from '$lib/cinema/watch'
   import { chapterTime, youtubeWatch } from '$lib/cinema/youtube'
@@ -19,7 +19,6 @@
   let full = $derived(primary?.kind === 'youtube' && primary.full)
   let metadata = $derived(primary ? videoMetadata({ film, video: primary, locale: $locale }) : null)
   let structured = $derived(primary ? videoSchema({ film, video: primary, locale: $locale }) : null)
-  let related = $derived(FILMS.filter(({ slug }) => slug !== film.slug).slice(0, 3))
   let trailer = $derived<WatchVideo | null>(
     data.trailer && data.trailer.id !== (primary?.kind === 'youtube' ? primary.video.id : null)
       ? { kind: 'youtube', video: data.trailer, full: false }
@@ -126,7 +125,7 @@
   {#if data.transcript}
     <details id="transcript" class="cinema-extra">
       <summary>{copy.transcript}</summary>
-      <a class="cinema-text-link" href="/cinema/subtitles/niveau-zero.en.vtt" download
+      <a class="cinema-text-link" href={$link('/cinema/subtitles/niveau-zero.en.vtt')} download
         >{copy.captions}</a
       >
       <textarea
@@ -156,11 +155,13 @@
     </section>
   {/if}
 
-  <section class="cinema-extra">
-    <h2>{copy.related}</h2>
-    <div class="cinema-grid">
-      {#each related as item (item.slug)}<CinemaCard film={item} />{/each}
-    </div>
-  </section>
+  {#if data.related.length}
+    <section class="cinema-extra">
+      <h2>{copy.related}</h2>
+      <div class="cinema-grid">
+        {#each data.related as item (item.slug)}<CinemaCard film={item} />{/each}
+      </div>
+    </section>
+  {/if}
   <p class="cinema-notice">{copy.notice}</p>
 </div>

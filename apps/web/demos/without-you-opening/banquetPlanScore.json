@@ -1,0 +1,44 @@
+{
+  "fps": 24,
+  "duration": 20,
+  "dialogue": [
+    {
+      "speaker": "kacho",
+      "at": 3.43,
+      "text": "She makes me sick.",
+      "speed": 1.01
+    },
+    {
+      "speaker": "kaiser",
+      "at": 5.12,
+      "text": "I’m not recording this.",
+      "speed": 0.94
+    },
+    {
+      "speaker": "kacho",
+      "at": 17.32,
+      "text": "Set up a table. Bring the glass harp.",
+      "speed": 1.02
+    }
+  ],
+  "signals": [
+    {
+      "start": 7.53,
+      "end": 12.29,
+      "show": [7.74, 12.44],
+      "caption": "The show looks likely. I’ll arrange to see Fugetsu.\nStand by with Keeney.",
+      "code": ". . .   . . . .   - - -   . - -       . - . .   . .   - . -   .   . - . .   - . - -       - -   .   .   -       . . - .   . . -   . . -       . - -   . -   . .   -       - . -   .   .   - .   .   - . - -",
+      "gain": 0.0069,
+      "pan": -0.17
+    },
+    {
+      "start": 12.6,
+      "end": 17.02,
+      "show": [12.7, 17.18],
+      "caption": "Have the performers wait in the passageway.\nUse the speakers across Tier 1. I’ll check the routes.",
+      "code": ". - - .   . -   . . .   . . .   . -   - - .   .       -   . .   .   . - .       - - -   - .   .       . . .   . - - .   .   . -   - . -   .   . - .   . . .       - . - .   . . . .   .   - . - .   - . -       . - .   - - -   . . -   -   .   . . .",
+      "gain": 0.0047,
+      "pan": 0.19
+    }
+  ]
+}

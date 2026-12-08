@@ -1,8 +1,9 @@
 <script lang="ts">
   import Recommendations from '$lib/cinema/Recommendations.svelte'
   import type { FightSelectionMode } from '$lib/fighting/fightSetupDraft'
-  import { link } from '$lib/i18n'
-  import { FIGHTING_ROSTER } from '$lib/fighting/roster'
+  import FightMainMenuLinks from './FightMainMenuLinks.svelte'
+  import { page } from '$app/stores'
+  import { readableRoster } from '$lib/fighting/readableRoster'
   import { FIGHT_STAGES } from '$lib/fighting/stages'
   import type { FighterId } from '$lib/fighting/types'
   import FightJukebox from './FightJukebox.svelte'
@@ -13,6 +14,13 @@
   export let opponent: FighterId
   export let onMode: (mode: FightSelectionMode) => void
   export let onHistorical: () => void = () => {}
+  $: available = readableRoster($page.data.playable?.fighters)
+  $: capped = $page.data.playable?.fighters != null
+  $: historical =
+    !capped ||
+    (($page.data.spoilerFilter?.limit ?? 0) >= 357 &&
+      available.some(({ id }) => id === 'hisoka') &&
+      available.some(({ id }) => id === 'chrollo'))
   $: fr = language === 'fr'
   $: modes = fightMainMenuModes(fr)
 </script>
@@ -28,7 +36,7 @@
           : 'Your next duel starts here.'}
       </p>
       <div class="menu-stats">
-        <span><b>{FIGHTING_ROSTER.length}</b> {fr ? 'combattants' : 'fighters'}</span><i></i><span
+        <span><b>{available.length}</b> {fr ? 'combattants' : 'fighters'}</span><i></i><span
           ><b>{FIGHT_STAGES.length}</b> {fr ? 'terrains' : 'stages'}</span
         ><i></i><span>{fr ? 'Clavier & manette' : 'Keyboard & controller'}</span>
       </div>
@@ -61,57 +69,25 @@
       </button>
     {/each}
   </div>
-  <button type="button" class="clash-historical" onclick={onHistorical}>
-    <span class="mode-meta"
-      ><span>05 /</span><span>{fr ? 'CHAPITRES 351–357' : 'CHAPTERS 351–357'}</span></span
-    >
-    <strong>{fr ? 'Combat historique' : 'Historical fight'}</strong>
-    <span class="mode-description"
-      >{fr
-        ? 'Hisoka contre Chrollo, à mort, au sommet de la Tour Céleste.'
-        : 'Hisoka versus Chrollo, to the death, atop Heavens Arena.'}</span
-    >
-    <span class="mode-action">{fr ? 'Revivre' : 'Relive'}<span aria-hidden="true">↗</span></span>
-  </button>
+  {#if historical}
+    <button type="button" class="clash-historical" onclick={onHistorical}>
+      <span class="mode-meta"
+        ><span>05 /</span><span>{fr ? 'CHAPITRES 351–357' : 'CHAPTERS 351–357'}</span></span
+      >
+      <strong>{fr ? 'Combat historique' : 'Historical fight'}</strong>
+      <span class="mode-description"
+        >{fr
+          ? 'Hisoka contre Chrollo, à mort, au sommet de la Tour Céleste.'
+          : 'Hisoka versus Chrollo, to the death, atop Heavens Arena.'}</span
+      >
+      <span class="mode-action">{fr ? 'Revivre' : 'Relive'}<span aria-hidden="true">↗</span></span>
+    </button>
+  {/if}
   <Recommendations slug="hisoka-vs-chrollo" />
-  <FightJukebox {language} />
-  <div class="clash-menu-links">
-    <a href={$link('/expressions')}
-      ><span class="menu-link-icon" aria-hidden="true">◉</span><span
-        ><strong>{fr ? 'Expressions des personnages' : 'Character expressions'}</strong><small
-          >{fr ? 'Visages, émotions et combinaisons' : 'Faces, emotions and combinations'}</small
-        ></span
-      ><span aria-hidden="true">→</span></a
-    >
-    <a href={$link('/fighting/profile')}
-      ><span aria-hidden="true">◇</span><span
-        ><strong>{fr ? 'Profil et saisons' : 'Profile and seasons'}</strong><small
-          >{fr ? 'Historique, maîtrise et tournois' : 'History, mastery and tournaments'}</small
-        ></span
-      ><span aria-hidden="true">→</span></a
-    >
-    <a href={$link('/fighting/academy')}
-      ><span class="menu-link-icon" aria-hidden="true">⌁</span><span
-        ><strong>{fr ? 'Académie du Nen' : 'Nen Academy'}</strong><small
-          >{fr ? 'Leçons, combos et défis Arcade' : 'Lessons, combos and Arcade challenges'}</small
-        ></span
-      ><span aria-hidden="true">→</span></a
-    >
-    <a href={$link('/fighting/pvp')}
-      ><span class="menu-link-icon" aria-hidden="true">↔</span><span
-        ><strong>{fr ? 'Duel privé en ligne' : 'Private online duel'}</strong><small
-          >{fr ? 'Invite un ami dans ton salon' : 'Invite a friend to your room'}</small
-        ></span
-      ><span aria-hidden="true">→</span></a
-    >
-    <a href={$link('/fighting/replays')}
-      ><span class="menu-link-icon" aria-hidden="true">▷</span><span
-        ><strong>{fr ? 'Salle des replays' : 'Replay room'}</strong><small
-          >{fr ? 'Revois tes derniers combats' : 'Revisit your latest fights'}</small
-        ></span
-      ><span aria-hidden="true">→</span></a
-    >
-  </div>
+  {#if !capped}
+    <FightJukebox {language} />
+  {/if}
+  <FightMainMenuLinks {fr} {capped} />
 </section>
 
 <style>
@@ -346,50 +322,6 @@
   .mode-action > span {
     font-size: 1.3rem;
   }
-  .clash-menu-links {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin: 1rem 0 0.5rem;
-  }
-  .clash-menu-links a {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    min-height: 75px;
-    padding: 0.75rem 0;
-    color: #bfaed0;
-    text-decoration: none;
-    border-bottom: 1px solid #ffffff16;
-  }
-  .clash-menu-links a:hover {
-    color: #ffb38c;
-  }
-  .menu-link-icon {
-    display: grid;
-    place-items: center;
-    width: 37px;
-    height: 37px;
-    border: 1px solid #675078;
-    font:
-      1.3rem Arial,
-      sans-serif;
-    flex: 0 0 auto;
-  }
-  .clash-menu-links strong {
-    display: block;
-    color: #ede3f4;
-    font-size: 0.75rem;
-  }
-  .clash-menu-links small {
-    display: block;
-    color: #9d8eaa;
-    font-size: 0.65rem;
-    margin-top: 0.35rem;
-  }
-  .clash-menu-links a > span:last-child {
-    margin-left: auto;
-  }
   @media (max-width: 850px) {
     .clash-menu-hero {
       min-height: 310px;
@@ -399,12 +331,6 @@
     }
     .clash-mode-card {
       padding: 1rem;
-    }
-    .clash-menu-links {
-      gap: 0.7rem;
-    }
-    .menu-link-icon {
-      display: none;
     }
   }
   @media (max-width: 600px) {
@@ -451,16 +377,6 @@
       top: 2.7rem;
       padding: 0;
       font-size: 0;
-    }
-    .clash-menu-links {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-    .menu-link-icon {
-      display: grid;
-    }
-    .clash-menu-links a {
-      min-height: 65px;
     }
   }
 </style>

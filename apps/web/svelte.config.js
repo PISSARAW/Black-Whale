@@ -31,6 +31,7 @@ const config = {
         'object-src': ['none'],
         'base-uri': ['self'],
         'form-action': ['self'],
+        'frame-src': ['self', 'https://www.youtube-nocookie.com'],
         'frame-ancestors': ['none'],
       },
     },

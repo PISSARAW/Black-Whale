@@ -5,7 +5,9 @@ test.beforeEach(async ({ page }) => {
   const response = await page.goto('/fr/ship')
   expect(response?.status()).toBe(200)
   await page.waitForLoadState('networkidle')
-  await expect(page.getByRole('heading', { name: 'Black Whale 01' })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Carte interactive du Black Whale' }),
+  ).toBeVisible()
 })
 
 for (const [index, count] of [3, 1, 3, 2, 2].entries()) {
@@ -229,7 +231,7 @@ test('keyboard, playback and adjacent changes drive the timeline', async ({ page
   ).toBeDisabled()
 
   const firstEvent = new URL(page.url()).searchParams.get('eventId')
-  await page.getByRole('heading', { name: 'Black Whale 01' }).click()
+  await page.getByRole('heading', { name: 'Carte interactive du Black Whale' }).click()
   await page.keyboard.press('ArrowRight')
   await expect.poll(() => new URL(page.url()).searchParams.get('eventId')).not.toBe(firstEvent)
   await eventSelect.selectOption('0')

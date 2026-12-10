@@ -3,8 +3,13 @@
   import { link, locale, t } from '$lib/i18n'
 
   const entrances = [
-    { href: '/timeline', icon: 'book', en: 'Follow the story', fr: 'Suivre l’histoire' },
-    { href: '/ship', icon: 'compass', en: 'Explore the ship', fr: 'Explorer le navire' },
+    {
+      href: '/timeline',
+      icon: 'book',
+      en: 'Succession War Timeline',
+      fr: 'Chronologie de la succession',
+    },
+    { href: '/ship', icon: 'compass', en: 'Black Whale Map', fr: 'Carte du Black Whale' },
     { href: '/tour/modes', icon: 'swords', en: 'Play', fr: 'Jouer' },
     { href: '/cinema', icon: 'play', en: 'Watch', fr: 'Regarder' },
   ] as const

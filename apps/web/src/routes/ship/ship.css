@@ -4,9 +4,6 @@
   background: var(--surface-void);
 }
 .ship-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   max-width: 1680px;
   margin: 0 auto 1rem;
 }
@@ -17,21 +14,10 @@
   line-height: 1.1;
   letter-spacing: -0.035em;
 }
-.ship-heading em {
-  color: var(--accent-gold);
-  font: normal 0.65rem var(--font-mono);
-  vertical-align: super;
-}
 .ship-heading p {
   margin: 0.4rem 0 0;
   color: var(--text-muted);
   font-size: 0.8rem;
-}
-.ship-heading-caption {
-  color: var(--text-faint);
-  font: 0.6rem var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
 }
 .ship-workspace {
   display: grid;
@@ -231,9 +217,6 @@
     font-size: 1.35rem;
   }
   .ship-heading p {
-    display: none;
-  }
-  .ship-heading-caption {
     display: none;
   }
   .ship-workspace {

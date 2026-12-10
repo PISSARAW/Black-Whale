@@ -3099,12 +3099,12 @@ export const fr: Messages = {
   },
 
   timeline: {
-    seoTitle: 'Chronologie de la guerre de succession',
+    seoTitle: 'Hunter × Hunter : chronologie de la guerre de succession',
     seoDescription:
-      'Une chronologie interactive, chapitre par chapitre, de l’arc de la guerre de succession : chaque affrontement, chaque alliance et chaque transfert de Nen dans l’ordre canonique.',
+      'Suivez la guerre de succession de Hunter × Hunter chapitre par chapitre. Retrouvez les combats, les alliances et les usages du Nen dans l’ordre du récit ou des événements.',
     breadcrumb: 'Chronologie',
     eyebrow: 'Dossier narratif · Guerre de succession',
-    title: 'Chronologie',
+    title: 'Chronologie de la guerre de succession',
     intro:
       'Suivez les événements du Black Whale chapitre par chapitre, rejouez-les dans l’ordre où ils ont réellement eu lieu et ouvrez la carte à n’importe quel moment du récit.',
     summaryLabel: 'Résumé de la chronologie',
@@ -3585,7 +3585,8 @@ export const fr: Messages = {
   ship: {
     workspace: {
       presences: 'Présences',
-      intro: 'Choisissez un pont. Explorez une salle. Suivez l’histoire.',
+      intro:
+        'Explorez les cinq niveaux du Black Whale et suivez la position des personnages pendant la guerre de succession.',
       level: (level: number) => `Niveau ${level}`,
       decks: 'Ponts',
       chooseDeck: 'Choisissez un niveau ci-dessus ou un pont sur la carte pour l’explorer.',
@@ -3608,9 +3609,10 @@ export const fr: Messages = {
       mapHelp:
         'Sélectionnez une salle pour ouvrir son plan et voir qui s’y trouve. Glissez pour vous déplacer, utilisez + et − pour zoomer et la cible pour recentrer la vue.',
     },
-    seoTitle: 'Carte du Black Whale — Hunter × Hunter',
+    title: 'Carte interactive du Black Whale',
+    seoTitle: 'Carte interactive du Black Whale — Hunter × Hunter',
     seoDescription:
-      'Explorez les cinq ponts du Black Whale pont par pont : les salles, les positions connues des personnages et le point de vue de n’importe quel passager, chapitre par chapitre.',
+      'Explorez les cinq niveaux du Black Whale dans Hunter × Hunter. Consultez les plans des ponts et des salles, et retrouvez les personnages au fil de la guerre de succession.',
     breadcrumb: 'Carte du navire',
     eyebrow: 'Expédition du Continent Noir',
     intro: 'Cartographie tactique des ponts, des présences et des zones d’influence.',

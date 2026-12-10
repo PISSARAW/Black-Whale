@@ -149,16 +149,13 @@
 
 <div class="ship-page">
   <header class="ship-heading">
-    <div>
-      <h1>Black Whale <em>01</em></h1>
-      <p>{$t.ship.workspace.intro}</p>
-      {#if eventSourceId}
-        <a data-hatsu-pass href={$link(`/timeline#event-${eventSourceId}`)}
-          >{$t.discovery.event.openTimeline} →</a
-        >
-      {/if}
-    </div>
-    <span class="ship-heading-caption">{$t.ship.breadcrumb}</span>
+    <h1>{$t.ship.title}</h1>
+    <p>{$t.ship.workspace.intro}</p>
+    <a
+      data-hatsu-pass
+      href={$link(eventSourceId ? `/timeline#event-${eventSourceId}` : '/timeline')}
+      >{$t.timeline.title} →</a
+    >
   </header>
   {#if PUBLIC_FEATURES.perspectives && ship.contextState.hasAnomaly}
     <ConsciousnessTransferTransition

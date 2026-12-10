@@ -6,7 +6,7 @@ const film = '/cinema/morenas-game'
 const languages = {
   en: {
     prefix: '',
-    entrances: ['Follow the story', 'Explore the ship', 'Play', 'Watch'],
+    entrances: ['Succession War Timeline', 'Black Whale Map', 'Play', 'Watch'],
     cinema: 'Films through chapter 359',
     map: 'Open on the ship map',
     walk: 'Walk this room',
@@ -17,7 +17,7 @@ const languages = {
   },
   fr: {
     prefix: '/fr',
-    entrances: ['Suivre l’histoire', 'Explorer le navire', 'Jouer', 'Regarder'],
+    entrances: ['Chronologie de la succession', 'Carte du Black Whale', 'Jouer', 'Regarder'],
     cinema: 'Films jusqu’au chapitre 359',
     map: 'Ouvrir sur la carte du navire',
     walk: 'Y aller à pied',

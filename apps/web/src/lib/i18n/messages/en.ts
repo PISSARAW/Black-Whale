@@ -3297,12 +3297,12 @@ export const en = {
   },
 
   timeline: {
-    seoTitle: 'Succession War Timeline',
+    seoTitle: 'Hunter × Hunter Succession War Timeline',
     seoDescription:
-      'An interactive chapter-by-chapter timeline of the Succession War arc: every confrontation, alliance and Nen transfer in canonical order.',
+      'Follow the Hunter × Hunter Succession War chapter by chapter. Browse battles, alliances and Nen events in story order or in the order they happened.',
     breadcrumb: 'Timeline',
     eyebrow: 'Narrative dossier · Succession War',
-    title: 'Timeline',
+    title: 'Succession War Timeline',
     intro:
       'Follow the Black Whale events chapter by chapter, replay them in the order they actually happened, and open the map at any point in the story.',
     summaryLabel: 'Timeline summary',
@@ -3791,7 +3791,8 @@ export const en = {
   ship: {
     workspace: {
       presences: 'Positions',
-      intro: 'Choose a deck. Explore a room. Follow the story.',
+      intro:
+        'Explore the five tiers of the Black Whale and track where characters are during the Succession War.',
       level: (level: number) => `Tier ${level}`,
       decks: 'Decks',
       chooseDeck: 'Select a tier above or a deck on the map to explore it.',
@@ -3814,9 +3815,10 @@ export const en = {
       mapHelp:
         'Select a room to open its plan and see who is there. Drag to move, use + and − to zoom, and the target to reset the view.',
     },
-    seoTitle: 'Black Whale Map — Hunter × Hunter',
+    title: 'Black Whale Interactive Map',
+    seoTitle: 'Black Whale Interactive Map — Hunter × Hunter',
     seoDescription:
-      'Explore the five tiers of the Black Whale deck by deck: rooms, known character positions and the perspective of anyone aboard, chapter by chapter.',
+      'Explore the Black Whale’s five tiers in Hunter × Hunter. Open deck and room plans and see where characters are at each point in the Succession War.',
     breadcrumb: 'Ship map',
     eyebrow: 'Dark Continent Expedition',
     intro: 'Tactical mapping of decks, presences, and zones of influence.',

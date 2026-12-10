@@ -11,6 +11,7 @@ import {
   limeiro,
   northernCape,
   port,
+  razorLighthouseApproach,
   rockyArea,
   rubicuta,
   shiso,
@@ -110,6 +111,13 @@ const landmarks = {
     placement: 'Emplacement proposé',
     description:
       'Le phare et les étals de poissons rythment le littoral de Soufrabi. La côte précise reste inconnue.',
+  },
+  razor: {
+    ...razorLighthouseApproach,
+    name: 'Phare de Razor',
+    shortName: 'Phare de Razor',
+    placement: 'Emplacement proposé',
+    description: 'Le sentier du quai longe la côte et tourne vers le perron du gymnase fortifié.',
   },
   aiai: {
     ...aiai,

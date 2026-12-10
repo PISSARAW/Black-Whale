@@ -43,6 +43,7 @@ export const sectorByPlace: Partial<Record<PlaceId, string>> = {
   quay: '19',
   dorias: '21',
   soufrabi: '22',
+  razor: '67',
   aiai: '23',
   hisoka: '69',
   bunzen: '20',

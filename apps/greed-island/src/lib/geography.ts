@@ -200,6 +200,8 @@ export const rubicutaDoriasTrail: Point[] = [
 export const aiaiPromenadeGate = mapPoint([212, 831])
 export const aiaiPromenadeArrival = { x: 84.8, y: 496.1 }
 export const soufrabiCoastalArrival = { x: soufrabi.x - 1.65, y: soufrabi.y + 4 * aspect }
+export const razorPromontory = { x: soufrabi.x + 10.1, y: soufrabi.y - 12.7 * aspect }
+export const razorLighthouseApproach = { x: razorPromontory.x, y: razorPromontory.y + 6.5 * aspect }
 const aiaiSouthTrailFork = { x: 122, y: 480 }
 
 export const doriasAiaiTrail: Point[] = [
@@ -290,7 +292,19 @@ export const aiaiHisokaTrail: Point[] = [
   hisokaBank,
 ]
 
+export const soufrabiRazorTrail: Point[] = [
+  soufrabiCoastalArrival,
+  { x: 265, y: 346.5 },
+  { x: 270.3, y: 346.5 },
+  { x: 276.8, y: 346.5 },
+  { x: 278, y: 345 },
+  { x: 278, y: 341.4 },
+  { x: 278, y: 334.5 },
+  razorLighthouseApproach,
+]
+
 export const trailMapPoints = [
+  soufrabiRazorTrail,
   aiaiHisokaTrail,
   trailToSoufrabi,
   doriasAiaiTrail,
@@ -330,6 +344,7 @@ export const cityTrailMapPoints = Object.values(cityTrails).map(({ points }) =>
 
 export const terrainRoutes = [
   trailToSoufrabi,
+  soufrabiRazorTrail,
   ...routes.flatMap((route) => {
     if (route === oldAntokibaAxis)
       return [shisoRubicutaTrail, shisoAntokibaTrail, antokibaMasadoraTrail]

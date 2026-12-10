@@ -15,7 +15,7 @@ import {
   masadora,
   port,
   rockyArea,
-  routes,
+  terrainRoutes,
   rubicuta,
   shiso,
   soufrabi,
@@ -65,7 +65,7 @@ function hill(gap: number, radius: number) {
 
 export function travelDistance(point: Point) {
   let nearest = Infinity
-  for (const route of routes) {
+  for (const route of terrainRoutes) {
     for (let index = 1; index < route.length; index++) {
       const start = route[index - 1]
       const end = route[index]

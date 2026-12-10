@@ -18,6 +18,7 @@ import {
   secondHalt,
   shiso,
   soufrabi,
+  wolfForestCrossing,
   type Point,
 } from './geography'
 import { castleGoal, offset } from './placeLayout'
@@ -61,7 +62,7 @@ export const localLandmarks = [
   landmark(['48', 'Berge d’approche', 'shore'], offset(lakeOverlook, -0.75, -2.65)),
   landmark(['49', 'Lisière de Masadora', 'grove'], offset(masadora, -7.1, 5.95)),
   landmark(['51', 'Parvis à damier', 'field'], offset(masadora, -0.8, 2.45)),
-  landmark(['53', 'Forêt des loups', 'grove'], mapPoint([315, 577])),
+  landmark(['53', 'Forêt des loups', 'grove'], wolfForestCrossing),
   // Chapter 154 gives a position northeast of Masadora. The district is compressed for play.
   landmark(['63', 'Cuvette de la réunion contre Genthru', 'stone'], offset(masadora, 2.4, -1.65)),
   landmark(['55', 'Piliers de Bunzen', 'arch'], offset(bunzen, 0, -1.2)),

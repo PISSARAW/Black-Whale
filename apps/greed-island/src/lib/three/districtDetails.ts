@@ -20,6 +20,7 @@ import { buildHeartBalloon } from './atlasPlaces/aiai'
 import { build as buildFountainSquare } from './atlasPlaces/fontaine-soufrabi'
 import { buildParvisPaving, buildParvisSurroundings } from './atlasPlaces/parvis-masadora'
 import { markAtlasModel } from './atlasPlacement'
+import { addTrailSigns } from './trailSigns'
 import { box, guideSign } from './props'
 import { oceanLevel, seededRandom, worldPoint } from './terrainSurface'
 
@@ -155,6 +156,7 @@ function trailEntrances(scene: THREE.Scene) {
 export function makeDistrictDetails(scene: THREE.Scene) {
   placards(scene)
   trailEntrances(scene)
+  addTrailSigns(scene)
   checkerboard(scene)
   portPier(scene)
   rockyPass(scene)

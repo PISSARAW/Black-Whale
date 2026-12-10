@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { atlasHeight, atlasWidth, cityTrailMapPoints, coastPath, lakePath, mapPercent } from './geography'
+  import { atlasHeight, atlasWidth, cityTrailMapPoints, coastPath, lakePath, mapPercent, trailMapPoints } from './geography'
   import { mapPlaces, placeIds, places, type PlaceId } from './island'
   import SectorPicker from './SectorPicker.svelte'
   import type { Point } from './terrain'
@@ -33,6 +33,9 @@
       <path d={lakePath} class="lake" />
       {#each cityTrailMapPoints as points (points)}
         <polyline {points} class="city-trail" />
+      {/each}
+      {#each trailMapPoints as points (points)}
+        <polyline {points} class="footpath" />
       {/each}
     </svg>
     {#if onTerrain}
@@ -123,7 +126,7 @@
     stroke: #b0bf95;
     stroke-width: 2;
   }
-  .city-trail {
+  .footpath, .city-trail {
     fill: none;
     stroke: #f3d9a8;
     stroke-width: 3;

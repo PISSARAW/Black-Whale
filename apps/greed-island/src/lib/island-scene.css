@@ -86,6 +86,10 @@ button.mouse-control:hover {
   z-index: 3;
 }
 
+.map-panel.city-panel[open] {
+  width: min(19rem, 75vw);
+}
+
 .map-panel > section {
   margin-top: 6px;
 }

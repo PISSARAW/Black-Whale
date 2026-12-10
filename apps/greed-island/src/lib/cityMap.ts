@@ -1,6 +1,8 @@
 import { atlasDistricts, districtGap } from './atlasDistricts'
 import { cityAvenueAt } from './cityAvenues'
-import { cityNetwork, cityOnRoad, districtTown, type CityRoad, type CityStop } from './cityNetwork'
+import {
+  cityAtLandmark, cityNetwork, cityOnRoad, districtTown, type CityRoad, type CityStop,
+} from './cityNetwork'
 import { aspect, type Point } from './geography'
 import { offset } from './placeLayout'
 import { buildings } from './settlementLayout'
@@ -31,13 +33,13 @@ export function cityPlanLabel(name: string) {
 export function cityAt(point: Point) {
   const lot = urbanPlotAt(point, 0.35)
   if (lot) return lot.ward.town
+  const landmark = cityAtLandmark(point)
+  if (landmark) return landmark
   const avenue = cityAvenueAt(point)
   if (avenue) return avenue.town
-  const ward = urbanWardAt(point)
-  if (ward) return ward.town
   const district = atlasDistricts.find((area) => districtGap(area, point) <= 0)
   if (district) return districtTown(district.entry)
-  return cityOnRoad(point)
+  return cityOnRoad(point) ?? urbanWardAt(point)?.town
 }
 
 function townBuildings(town: string, stops: CityStop[]): MapBuilding[] {

@@ -50,6 +50,25 @@ function townStops(id: string): CityStop[] {
   })
 }
 
+const landmarkDoors = Object.entries(landmarks).flatMap(([town, ids]) =>
+  ids.flatMap((id) => {
+    const point = visitDestination(id)
+    return point ? [{ town, point }] : []
+  }),
+)
+
+export function cityAtLandmark(point: Point) {
+  let town: string | undefined
+  let nearest = 2.5
+  for (const landmark of landmarkDoors) {
+    const gap = distance(landmark.point, point)
+    if (gap >= nearest) continue
+    town = landmark.town
+    nearest = gap
+  }
+  return town
+}
+
 function districtStops(town: string): CityStop[] {
   return atlasDistricts.filter(({ entry }) => districtTown(entry) === town).flatMap((area) => {
     const points = area.stops.map((stop) => districtPoint(area, stop))
@@ -63,13 +82,28 @@ function districtStops(town: string): CityStop[] {
 
 function wardGrid(town: string): CityRoad[] {
   return urbanWards.filter((ward) => ward.town === town).flatMap(({ point, width, depth }) => [
-    ...[-depth, 0, depth].map((z) => ({
-      points: [offset(point, -width, z), offset(point, width, z)], width: 3.3, paved: true,
-    })),
-    ...[-width, 0, width].map((x) => ({
-      points: [offset(point, x, -depth), offset(point, x, depth)], width: 3.3, paved: true,
-    })),
+    ...[-depth, 0, depth].flatMap((z) => gridRuns(offset(point, -width, z), offset(point, width, z))),
+    ...[-width, 0, width].flatMap((x) => gridRuns(offset(point, x, -depth), offset(point, x, depth))),
   ])
+}
+
+function gridRuns(from: Point, to: Point): CityRoad[] {
+  const steps = Math.ceil(distance(from, to) / 0.5)
+  const roads: CityRoad[] = []
+  let start: Point | undefined
+  let end = from
+  for (let index = 0; index <= steps; index++) {
+    const point = offset(from, (to.x - from.x) * index / steps, (to.y - from.y) * index / steps / aspect)
+    if (walkable(point, false)) {
+      start ??= point
+      end = point
+      continue
+    }
+    if (start && start !== end) roads.push({ points: [start, end], width: 3.3, paved: true })
+    start = undefined
+  }
+  if (start && start !== end) roads.push({ points: [start, end], width: 3.3, paved: true })
+  return roads
 }
 
 function civicStops(town: string): CityStop[] {
@@ -94,12 +128,27 @@ function pathToDistrict(town: string, roads: CityRoad[], anchors: Point[]) {
     for (const stop of area.stops) {
       const point = districtPoint(area, stop)
       if (!walkable(point, false)) continue
-      const path = origin ? routeTo(origin, point, false) : undefined
-      if (origin && path) roads.push({ points: [origin, ...path], width: 3.1 })
+      if (!origin) {
+        if (!attach(point, roads, anchors)) continue
+        origin = point
+        continue
+      }
+      const path = routeTo(origin, point, false)
+      if (!path) continue
+      roads.push({ points: [origin, ...path], width: 3.1 })
       anchors.push(point)
       origin = point
     }
   }
+}
+
+function attach(point: Point, roads: CityRoad[], anchors: Point[]) {
+  if (anchors.some((anchor) => distance(anchor, point) < 0.03)) return true
+  const road = connect(point, anchors)
+  if (!road) return false
+  roads.push(road)
+  anchors.push(point)
+  return true
 }
 
 function townArrival(town: string) {
@@ -117,7 +166,7 @@ function townArrival(town: string) {
   return { gate, square, roads, stops }
 }
 
-function buildNetwork(town: string) {
+function buildNetwork(town: string): { roads: CityRoad[]; stops: CityStop[] } {
   urbanLots()
   const { gate, square, roads, stops } = townArrival(town)
   const anchors = [square, gate, ...roads.flatMap(({ points }) => points)]
@@ -131,17 +180,13 @@ function buildNetwork(town: string) {
   })
   // Each ward joins the public network from the square or a nearby junction.
   for (const stop of wardStops) {
-    const road = connect(stop.point, anchors)
-    if (road) roads.push(road)
-    anchors.push(stop.point)
+    attach(stop.point, roads, anchors)
   }
   pathToDistrict(town, roads, anchors)
   const destinations = [...districtStops(town), ...townStops(town), ...civicStops(town)]
   for (const stop of destinations) {
     const point = stop.sealed ? places.bridge : stop.point
-    const road = connect(point, anchors)
-    if (road) roads.push(road)
-    anchors.push(point)
+    attach(point, roads, anchors)
   }
   return {
     roads: [...roads, ...wardGrid(town)],
@@ -156,6 +201,7 @@ export function cityNetwork(town: string) {
   if (cached) return cached
   const network = buildNetwork(town)
   networks.set(town, network)
+  indexCityRoads(town, network.roads)
   return network
 }
 
@@ -170,18 +216,40 @@ function segmentGap(point: Point, from: Point, to: Point) {
   return Math.hypot(x - dx * t, z - dz * t)
 }
 
+type RoadSegment = { town: string; from: Point; to: Point; reach: number }
+const roadTiles = new Map<string, RoadSegment[]>()
+const roadTileSize = 8
+
+function indexCityRoads(town: string, roads: CityRoad[]) {
+  for (const { points, width } of roads) {
+    const reach = width / 2 + 0.45
+    for (let index = 1; index < points.length; index++) {
+      const from = points[index - 1]
+      const to = points[index]
+      const x = [Math.min(from.x, to.x) - reach, Math.max(from.x, to.x) + reach]
+      const z = [Math.min(from.y, to.y) / aspect - reach, Math.max(from.y, to.y) / aspect + reach]
+      const segment = { town, from, to, reach }
+      for (let col = Math.floor(x[0] / roadTileSize); col <= Math.floor(x[1] / roadTileSize); col++) {
+        for (let row = Math.floor(z[0] / roadTileSize); row <= Math.floor(z[1] / roadTileSize); row++) {
+          const key = col + ':' + row
+          const list = roadTiles.get(key) ?? []
+          list.push(segment)
+          roadTiles.set(key, list)
+        }
+      }
+    }
+  }
+}
+
 export function cityOnRoad(point: Point) {
   let nearest: string | undefined
   let gap = Infinity
-  for (const [town, { roads }] of networks) {
-    for (const road of roads) {
-      for (let index = 1; index < road.points.length; index++) {
-        const distance = segmentGap(point, road.points[index - 1], road.points[index])
-        if (distance > road.width / 2 + 0.45 || distance >= gap) continue
-        nearest = town
-        gap = distance
-      }
-    }
+  const key = Math.floor(point.x / roadTileSize) + ':' + Math.floor(point.y / aspect / roadTileSize)
+  for (const { town, from, to, reach } of roadTiles.get(key) ?? []) {
+    const distance = segmentGap(point, from, to)
+    if (distance > reach || distance >= gap) continue
+    nearest = town
+    gap = distance
   }
   return nearest
 }

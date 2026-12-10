@@ -39,14 +39,17 @@ export function structureHeight(point: Point) {
   return top
 }
 
+function groundBlocked(point: Point) {
+  return coastDistance(point) < 0.35 || lakeDistance(point) > -0.5 || structureHeight(point) > 0
+}
+
 export function walkable(point: Point, bridgeOpen: boolean) {
   const lookout = grottoLookoutLevel(point)
   if (lookout !== undefined) return lookout !== null
   if (onDock(point) || inCavePassage(point)) return true
   if (hisokaWaterRadius(point) < 1.02 || inDistrictWater(point)) return false
   if (etaLevel(point) !== undefined) return structureHeight(point) === 0
-  if (coastDistance(point) < 0.35 || lakeDistance(point) > -0.5 || structureHeight(point) > 0)
-    return false
+  if (groundBlocked(point)) return false
   if (bridgeOpen) return true
   const beyondSeal = insideBox(point, castleSanctuary)
   const seal = insideBox(point, { center: castleGate, width: 5.4, depth: 1.25 })
@@ -174,10 +177,7 @@ function nextCandidate(queue: Candidate[]) {
   return next
 }
 
-function searchGrid(grid: RouteGrid, { from, to, isClear }: Segment) {
-  const starts = gridEntries(grid, { point: from, isClear }, false)
-  const goals = new Set(gridEntries(grid, { point: to, isClear }, true))
-  if (!starts.length || !goals.size) return null
+function seedGridSearch(grid: RouteGrid, starts: number[], { from, to }: Pick<Segment, 'from' | 'to'>) {
   const previous = new Int32Array(grid.columns * grid.rows)
   const lengths = new Float64Array(previous.length).fill(Infinity)
   const queue: Candidate[] = []
@@ -188,15 +188,24 @@ function searchGrid(grid: RouteGrid, { from, to, isClear }: Segment) {
     lengths[index] = length
     pushCandidate(queue, { index, length, estimate: length + distance(start, to) })
   }
+  return { previous, lengths, queue }
+}
+
+function gridPath(grid: RouteGrid, end: number, previous: Int32Array) {
+  const points: Point[] = []
+  for (let index = end; index !== -1; index = previous[index]) points.push(gridPoint(grid, index))
+  return points.reverse()
+}
+
+function searchGrid(grid: RouteGrid, { from, to, isClear }: Segment) {
+  const starts = gridEntries(grid, { point: from, isClear }, false)
+  const goals = new Set(gridEntries(grid, { point: to, isClear }, true))
+  if (!starts.length || !goals.size) return null
+  const { previous, lengths, queue } = seedGridSearch(grid, starts, { from, to })
   while (queue.length) {
     const current = nextCandidate(queue)
     if (current.length !== lengths[current.index]) continue
-    if (goals.has(current.index)) {
-      const points: Point[] = []
-      for (let index = current.index; index !== -1; index = previous[index])
-        points.push(gridPoint(grid, index))
-      return points.reverse()
-    }
+    if (goals.has(current.index)) return gridPath(grid, current.index, previous)
 
     const here = gridPoint(grid, current.index)
     const x = current.index % grid.columns

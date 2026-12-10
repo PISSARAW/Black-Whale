@@ -11,8 +11,26 @@ export function pressControl(locator) {
   })
 }
 
-const click = (page, name) => pressControl(activities(page).getByRole('button', { name, exact: typeof name === 'string' }))
-const enter = (page, site) => page.evaluate((id) => window.cardAudit.enter(id), site)
+async function openActivities(page) {
+  if (!(await activities(page).isVisible()))
+    await pressControl(page.getByRole('button', { name: 'Activités du lieu', exact: true }))
+}
+
+async function closeActivities(page) {
+  if (await activities(page).isVisible())
+    await pressControl(page.getByRole('button', { name: 'Fermer les actions de terrain' }))
+}
+
+const click = async (page, name) => {
+  await openActivities(page)
+  return pressControl(activities(page).getByRole('button', { name, exact: typeof name === 'string' }))
+}
+
+async function enter(page, site) {
+  await closeActivities(page)
+  await page.evaluate((id) => window.cardAudit.enter(id), site)
+}
+
 const goBack = (page) => page.evaluate(() => window.cardAudit.back())
 const sequence = async (page, labels) => {
   for (const label of labels) await click(page, label)
@@ -49,6 +67,7 @@ async function tide(page) {
   await click(page, 'Rassembler les quinze participants')
   for (let i = 0; i < 3; i++) await sequence(page, ['Tirer', 'Réceptionner le retour'])
   await enter(page, '68')
+  await openActivities(page)
   if (await activities(page).getByRole('button', { name: 'Attendre la marée du matin' }).isVisible())
     await click(page, 'Attendre la marée du matin')
   await click(page, 'Convertir l’entrée · 002')
@@ -61,6 +80,7 @@ async function chooseContest(page, contest) {
 }
 
 async function poker(page) {
+  await openActivities(page)
   await pressControl(activities(page).locator('summary').filter({ hasText: /Poker avec le roi/ }))
   // First five draws of the ordered deck form four twos. The second hand has four threes
   // if the zero roll is kept, so move the dealer’s hand away from that group.
@@ -116,6 +136,7 @@ export async function acquireInBrowser(page, spec, helpers) {
     const [site, play] = quests[spec.id]
     await enter(page, site)
     await play(page)
+    await closeActivities(page)
   } else {
     const prop = (await status(page)).props.find(({ id, station, wild }) =>
       id === spec.id && (station === 'gather' || wild))

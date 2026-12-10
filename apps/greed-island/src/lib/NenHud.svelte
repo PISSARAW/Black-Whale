@@ -37,23 +37,26 @@
     <meter min="0" max="100" aria-label="Réserve d’aura" value={state.aura}></meter>
     <span aria-hidden="true">{Math.floor(state.aura)} %</span>
   </div>
-  <div class="techniques">
-    {#each techniques as technique (technique.id)}
-      <button
-        type="button"
-        aria-pressed={active[technique.id]}
-        title={technique.hint}
-        onclick={() => onToggle(technique.id)}
-      >
-        {technique.label} <kbd>{technique.keys}</kbd>
-      </button>
-    {/each}
-    {#if hatsu}
-      <button class="hatsu" type="button" aria-label={`Hatsu : ${hatsu.name}`} onclick={onHatsu}>
-        {hatsu.name} <kbd>L</kbd>
-      </button>
-    {/if}
-  </div>
+  <details class="nen-options">
+    <summary>Techniques</summary>
+    <div class="techniques">
+      {#each techniques as technique (technique.id)}
+        <button
+          type="button"
+          aria-pressed={active[technique.id]}
+          title={technique.hint}
+          onclick={() => onToggle(technique.id)}
+        >
+          {technique.label} <kbd>{technique.keys}</kbd>
+        </button>
+      {/each}
+      {#if hatsu}
+        <button class="hatsu" type="button" aria-label={`Hatsu : ${hatsu.name}`} onclick={onHatsu}>
+          {hatsu.name} <kbd>L</kbd>
+        </button>
+      {/if}
+    </div>
+  </details>
   <p role="status">{message}</p>
 </section>
 
@@ -98,7 +101,10 @@
     font-variant-numeric: tabular-nums;
   }
 
+  summary { cursor: pointer; color: #e6decb; font-size: .79rem; }
+
   .techniques {
+    margin-top: .5rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;

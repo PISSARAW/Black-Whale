@@ -15,7 +15,6 @@
     character,
     onChoose,
     onLeave,
-    activities,
     bookOpen = false,
     book,
     cardCue,
@@ -27,7 +26,6 @@
     character: TourCharacter
     onChoose: (id: string) => void
     onLeave: () => void
-    activities?: Snippet
     bookOpen?: boolean
     book?: Book
     cardCue?: CardCue
@@ -199,7 +197,7 @@
       <p class="overlay" role="status">La vue 3D est indisponible sur cet appareil.</p>
     {:else}
       <p class="overlay" aria-live="polite">
-        {near ?? 'ZQSD ou flèches · glisse pour orienter la caméra'}
+        {near ?? ''}
       </p>
       <div class="sector-pad" aria-label="Déplacement tactile">
         {#each pad as key (key.direction)}
@@ -216,29 +214,31 @@
     {/if}
   </div>
 
-  <div class="sector-info">
-    <div>
-      {@render activities?.()}
-      <p>{entry.note}</p>
-      <p>{board.note}</p>
-      <a
-        href={`${base}/cartographie/secteurs.html?lieu=${entry.id}`}
-        target="_blank"
-        rel="noreferrer">Ouvrir le plan et ses sources</a
-      >
-      {#if related.length}
-        <details>
-          <summary>Autres repères de ce plan</summary>
-          <ul>
-            {#each related as item (item.id)}
-              <li><button onclick={() => onChoose(item.id)}>{item.name}</button></li>
-            {/each}
-          </ul>
-        </details>
-      {/if}
+  <details class="sector-reference">
+    <summary class="world-button">Repères du secteur</summary>
+    <div class="sector-info">
+      <div>
+        <p>{entry.note}</p>
+        <p>{board.note}</p>
+        <a
+          href={`${base}/cartographie/secteurs.html?lieu=${entry.id}`}
+          target="_blank"
+          rel="noreferrer">Ouvrir le plan et ses sources</a
+        >
+        {#if related.length}
+          <details>
+            <summary>Autres repères de ce plan</summary>
+            <ul>
+              {#each related as item (item.id)}
+                <li><button onclick={() => onChoose(item.id)}>{item.name}</button></li>
+              {/each}
+            </ul>
+          </details>
+        {/if}
+      </div>
+      <SectorPicker current={entry.id} {onChoose} />
     </div>
-    <SectorPicker current={entry.id} {onChoose} />
-  </div>
+  </details>
 </section>
 
 <style>
@@ -298,6 +298,7 @@
     padding: 0.4rem 0.6rem;
     pointer-events: none;
   }
+  .overlay:empty { display: none; }
   .sector-info > div {
     flex: 1 1 24rem;
   }

@@ -6,12 +6,10 @@
     expedition,
     feedback,
     onOpenBook,
-    onRestart,
   }: {
     expedition: Expedition
     feedback: IslandEffect | undefined
     onOpenBook: () => void
-    onRestart: () => void
   } = $props()
   let complete = $derived(expedition.found.length === cards.length)
 </script>
@@ -51,6 +49,5 @@
     <div class="complete" role="status">
       <span aria-hidden="true">✦</span> Collection complète
     </div>
-    <button class="restart" onclick={onRestart}>Rejouer l’expédition</button>
   {/if}
 </aside>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ignoreGameKey, isEditing } from '$lib/gameKeys'
   import SpellEye from './SpellEye.svelte'
   import ObjectInput from './ObjectInput.svelte'
   import MasterTrial from './MasterTrial.svelte'
@@ -31,7 +32,6 @@
     nearby,
     message,
     activities,
-    showActivities = $bindable(false),
     open = $bindable(false),
   }: {
     context: Omit<SpellContext, 'copy' | 'target' | 'detail'>
@@ -40,7 +40,6 @@
     nearby?: FieldProp
     message: string
     activities?: Snippet
-    showActivities?: boolean
     open?: boolean
   } = $props()
 
@@ -143,28 +142,17 @@
     open = true
   }
 
-  function modified(event: KeyboardEvent) {
-    return event.ctrlKey || event.altKey || event.metaKey
+  export function cancelInteraction() {
+    const active = Boolean(aiming || preparing || open)
+    aiming = preparing = undefined
+    closeWorldChoice(book)
+    if (open) close()
+    return active
   }
 
   function keydown(event: KeyboardEvent) {
-    if (
-      event.defaultPrevented ||
-      event.repeat ||
-      modified(event) ||
-      document.querySelector('dialog[open]')
-    )
-      return
-    if (event.key === 'Escape') {
-      aiming = preparing = undefined
-      closeWorldChoice(book)
-      if (open) close()
-    }
-    if (
-      event.target instanceof Element &&
-      event.target.closest('input, textarea, select, [contenteditable]')
-    )
-      return
+    if (ignoreGameKey(event) || document.querySelector('dialog[open]')) return
+    if (isEditing(event.target)) return
     if (event.key.toLowerCase() === 'f') {
       event.preventDefault()
       toggle()
@@ -173,10 +161,6 @@
 
   $effect(() => {
     if (open && box) box.focus({ preventScroll: true })
-  })
-
-  $effect(() => {
-    showActivities = open && mode === 'lieu' && Boolean(activities)
   })
 
   function selectLocalService() {
@@ -215,6 +199,11 @@
           · {book.pending.length} à ranger</span
         >{/if}
     </button>
+    {#if activities && !open && !aiming && !preparing}
+      <button type="button" class="field-toggle field-activities" onclick={() => { mode = 'lieu'; open = true }}>
+        Activités du lieu
+      </button>
+    {/if}
     {#if nearby && !open && !aiming?.input}
       <button type="button" class="field-object" onclick={() => inspect(nearby!)}>
         {aiming || preparing

@@ -7,6 +7,9 @@ import { ongoingSpellProps } from './spellWorldState'
 import { createMaterialWorld } from './materialWorld'
 import { createSpellWorld } from './spellWorld'
 import { disposeMeshes } from './disposeMeshes'
+import { fieldCreatures } from '../bestiary/creatures'
+import { createCreatureModel } from '../bestiary/models'
+import { createCreatureMotion } from '../bestiary/motion'
 
 const durations: Record<CueKind, number> = {
   book: 950,
@@ -147,14 +150,18 @@ function showEncounter(model: THREE.Group, cue: CardCue) {
     figure(model, 0x8e919a)
     return
   }
-  floatingCue(model, cue, 'creature')
-  if (cue.id !== '598') return
-  for (const x of [-1.25, 1.15]) {
-    const wolf = new THREE.Group()
-    floatingCue(wolf, cue, 'creature')
-    wolf.position.set(x, 0, -0.75)
-    wolf.scale.setScalar(0.7)
-    model.add(wolf)
+  const creature = cue.id && fieldCreatures[cue.id]
+  if (!creature) {
+    floatingCue(model, cue, 'creature')
+    return
+  }
+  const specimen = createCreatureModel(creature.id)
+  model.add(specimen)
+  const { react, idle, duration } = createCreatureMotion(specimen, creature.id)
+  const play = react(creature)
+  return (elapsed: number) => {
+    if (elapsed < duration) play(elapsed / duration)
+    else idle(elapsed / 1000)
   }
 }
 
@@ -168,7 +175,6 @@ const cueModels: Partial<Record<CueKind, (model: THREE.Group, cue: CardCue) => v
     floatingCue(model, cue, 'dice')
     dieFace(model, cue.variant)
   },
-  encounter: showEncounter,
   use(model, cue) {
     if (!cue.id) return
     const form = materialForm(cue.id)
@@ -183,6 +189,7 @@ export function createCardManifestation(scene: THREE.Scene) {
   let previous: CardCue | undefined
   let root: THREE.Group | undefined
   let model: THREE.Group
+  let encounterMotion: ReturnType<typeof showEncounter>
   let points: ReturnType<typeof aura>
   let column: THREE.Mesh<THREE.CylinderGeometry, THREE.MeshBasicMaterial>
   const origin = new THREE.Vector3()
@@ -200,6 +207,7 @@ export function createCardManifestation(scene: THREE.Scene) {
     }
     root = undefined
     flights = undefined
+    encounterMotion = undefined
   }
 
   function beam() {
@@ -220,7 +228,8 @@ export function createCardManifestation(scene: THREE.Scene) {
     root = new THREE.Group()
     scene.add(root)
     model = new THREE.Group()
-    cueModels[cue.kind]?.(model, cue)
+    if (cue.kind === 'encounter') encounterMotion = showEncounter(model, cue)
+    else cueModels[cue.kind]?.(model, cue)
     root.add(model)
     points = aura(cue.kind, cue.id)
     root.add(points)
@@ -269,11 +278,10 @@ export function createCardManifestation(scene: THREE.Scene) {
     model.scale.setScalar(Math.min(1.33, p * 11, (1 - p) * 11))
   }
 
-  function animateModel(kind: CueKind, p: number, now: number) {
+  function animateModel(kind: CueKind, p: number) {
     if (kind === 'angel') return healing(p)
     if (kind === 'encounter') {
-      const bounce = model.getObjectByName('bounce')
-      if (bounce) bounce.position.y = 0.43 + Math.abs(Math.sin(now * 0.004)) * 0.45
+      encounterMotion?.(p * durations.encounter)
       return
     }
     model.position.y = (kind === 'dice' ? 0.35 : 0.94) + Math.sin(p * Math.PI) * 0.75
@@ -329,7 +337,7 @@ export function createCardManifestation(scene: THREE.Scene) {
     if (cue.kind === 'flight')
       return flying(p, cue.variant === 'intruder' ? origin : actor, showOrigin)
     orientModel(cue, camera, p)
-    animateModel(cue.kind, p, now)
+    animateModel(cue.kind, p)
   }
   return draw
 }

@@ -278,98 +278,114 @@ const abilities: Record<string, CastDetails['hatsu']> = {
     {
       name: 'Chaînes matérialisées',
       description:
-        'Chaîne de guérison, de divination, de capture et du jugement. Chain Jail est réservée aux membres de la Brigade.',
-      source: 'https://hunterxhunter.fandom.com/wiki/Kurapika#Nen',
+        'Chaque doigt porte une chaîne de forme et de fonction différentes. L’annulaire sert à la divination, le pouce guérit, le majeur immobilise les membres de la Brigade en Zetsu et l’auriculaire impose une règle au moyen d’une lame implantée dans le cœur.',
+      source: 'https://www.ntv.co.jp/hunterhunter/dictionary/index.html',
     },
     {
       name: 'Emperor Time',
       description:
-        'Lorsque ses yeux deviennent écarlates, il atteint son efficacité maximale dans les autres catégories. Le coût exact est révélé plus tard.',
-      source: 'https://hunterxhunter.fandom.com/wiki/Kurapika#Nen',
+        'Les yeux écarlates lui donnent une efficacité de 100 % dans les autres catégories de Nen, dans la limite de ce qu’il a appris. Chaque seconde passée sous Emperor Time lui coûte une heure de vie, un prix révélé après cet arc.',
+      source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-364/chapter/12015',
     },
   ],
   'Leorio Paradinight': [
     {
       name: 'Poing à distance',
-      description: 'Émet un impact de Nen à distance à travers une surface. Montré après cet arc.',
-      source: 'https://hunterxhunter.fandom.com/wiki/Leorio_Paradinight#Nen',
+      description:
+        'Leorio frappe une surface pour y transmettre son aura. Un poing d’aura ressort plus loin et frappe sa cible par-dessous. La technique est montrée après l’arc, lors de son altercation avec Ging.',
+      source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-325/chapter/10506',
     },
   ],
   Melody: [
     {
       name: 'Musique de Nen',
       description:
-        'Joue des passages capables d’apaiser ou de détourner l’attention de ceux qui entendent sa flûte.',
-      source: 'https://hunterxhunter.fandom.com/wiki/Melody#Nen',
+        'Melody transmet son Nen par le son de sa flûte. Le morceau « Un champ au printemps » apaise les personnes qui l’entendent et leur donne l’impression de se trouver dans une prairie fleurie.',
+      source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-77/chapter/5034',
     },
   ],
   'Chrollo Lucilfer': [
     {
       name: 'Skill Hunter',
       description:
-        'Vole et utilise des capacités via un livre soumis à des conditions. Son accès au Nen est scellé durant l’arc.',
-      source: 'https://hunterxhunter.fandom.com/wiki/Chrollo_Lucilfer#Nen',
+        'Pour voler un Hatsu, il doit le voir en action, interroger son utilisateur, obtenir ses réponses et lui faire poser sa paume sur l’empreinte du livre en moins d’une heure. L’aperçu montre Indoor Fish dans une pièce close de Yorknew, le livre ouvert en main droite. Son Nen est scellé durant Greed Island.',
+      source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-99/chapter/5068',
     },
   ],
   'Illumi Zoldyck': [
     {
       name: 'Aiguilles de manipulation',
       description:
-        'Modifie son apparence avec ses aiguilles et peut contrôler des personnes. Needle People est montré plus tard.',
-      source: 'https://hunterxhunter.fandom.com/wiki/Illumi_Zoldyck#Nen',
+        'Needle People prive une victime de son autonomie après l’implantation d’une aiguille chargée d’aura dans son crâne. Elle peut alors exécuter les ordres d’Illumi. La technique est montrée plus tard, pendant l’élection du président.',
+      source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-328/chapter/10509',
+    },
+    {
+      name: 'Remodelage du visage',
+      description:
+        'Illumi se pique le visage pour en modifier physiquement les traits. Il garde ainsi le visage de Gittarackur jusqu’à ce qu’il retire les aiguilles.',
+      source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-35/chapter/4736',
     },
   ],
   'Isaac Netero': [
     {
       name: 'Bodhisattva Guanyin aux cent types',
       description:
-        'Déploie une figure de Nen dont les frappes suivent sa prière. La technique est montrée plus tard.',
-      source: 'https://hunterxhunter.fandom.com/wiki/Isaac_Netero#Nen',
+        'Netero joint les mains en prière et manifeste un bodhisattva doré à plusieurs bras. La Première main frappe du haut vers le bas. La Quatre-vingt-dix-neuvième enchaîne une rafale de frappes. Ces formes sont montrées après Greed Island.',
+      source: 'https://www.ntv.co.jp/hunterhunter/story/126.html',
     },
   ],
   'Neon Nostrade': [
     {
       name: 'Lovely Ghostwriter',
       description:
-        'Écrit automatiquement des quatrains prophétiques pour une autre personne. Neon ne peut plus l’utiliser dans cet arc.',
-      source: 'https://hunterxhunter.fandom.com/wiki/Neon_Nostrade#Nen',
+        'Une créature de Nen dirige la main de Neon et écrit une prédiction en quatrains. La personne qui la consulte inscrit d’abord son nom, sa date de naissance et son groupe sanguin. Neon a perdu l’accès à cette capacité pendant l’arc de Greed Island.',
+      source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-95/chapter/5064',
     },
   ],
   Pakunoda: [
     {
       name: 'Lecture des souvenirs et Memory Bomb',
       description:
-        'Accède aux souvenirs par contact et peut les projeter dans l’esprit d’autrui sous forme de balles.',
-      source: 'https://hunterxhunter.fandom.com/wiki/Pakunoda#Nen',
+        'Lit les souvenirs qui refont surface quand elle touche et interroge quelqu’un. Avec Memory Bomb, elle matérialise des balles de souvenir et les tire dans la tête des destinataires, qui reçoivent le souvenir sans blessure.',
+      source: 'https://www.ntv.co.jp/hunterhunter/story/056.html',
     },
   ],
   'Silva Zoldyck': [
     {
       name: 'Sphères explosives',
-      description: 'Émet de grandes sphères d’aura dont l’impact explose. Nom descriptif.',
-      source: 'https://hunterxhunter.fandom.com/wiki/Silva_Zoldyck#Nen',
+      description:
+        'Silva concentre une sphère d’aura dans chaque main, puis projette les deux vers sa cible. Elles explosent à l’impact. Nom descriptif.',
+      source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-99/chapter/5068',
     },
   ],
   Squala: [
     {
       name: 'Manipulation de chiens',
-      description: 'Stimule et dirige ses chiens par le Nen. Nom descriptif.',
-      source: 'https://hunterxhunter.fandom.com/wiki/Squala#Nen',
+      description:
+        'Donne des ordres par le Nen aux chiens qu’il nourrit et dont il s’occupe. Il les poste notamment autour de la résidence des Nostrade. Nom descriptif.',
+      source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-68/chapter/4871',
     },
   ],
   Uvogin: [
     {
       name: 'Big Bang Impact',
-      description: 'Concentre son aura dans un coup de poing dont l’impact est explosif.',
-      source: 'https://hunterxhunter.fandom.com/wiki/Uvogin#Nen',
+      description:
+        'Charge son poing droit de Nen et frappe directement. Le choc de ce coup de Renforcement creuse un cratère quand il frappe le sol face à Worm.',
+      source: 'https://www.ntv.co.jp/hunterhunter/story/044.html',
     },
   ],
   'Zeno Zoldyck': [
     {
-      name: 'Techniques du dragon de Nen',
+      name: 'Dragon Head et Dragon Lance',
       description:
-        'Donne la forme d’un dragon à son aura et la dirige. Dragon Dive est montré après cet arc.',
-      source: 'https://hunterxhunter.fandom.com/wiki/Zeno_Zoldyck#Nen',
+        'Zeno donne à son aura la forme d’un dragon. Il guide la tête par les mouvements de ses mains et la projette pour plaquer Chrollo contre un mur à Yorknew.',
+      source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-99/chapter/5068',
+    },
+    {
+      name: 'Dragon Dive',
+      description:
+        'Le dragon d’aura se disperse en une pluie de projectiles qui frappe une large zone. Zeno l’utilise plus tard, pendant l’invasion du palais.',
+      source: 'https://www.ntv.co.jp/hunterhunter/story/111.html',
     },
   ],
 }

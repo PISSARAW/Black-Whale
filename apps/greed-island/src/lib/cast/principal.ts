@@ -26,7 +26,7 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Papier et Ciseaux (Jajanken)',
         description:
-          'Les déclinaisons de projection d’aura et de lame prennent leur forme de combat après Greed Island.',
+          'Après la même préparation, Papier projette une boule d’aura et Ciseaux transmute l’aura en lame au bout de deux doigts. Ces variantes sont montrées en combat après Greed Island.',
         source: wiki('Gon_Freecss'),
       },
     ],
@@ -45,7 +45,7 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Paume foudroyante et éclair',
         description:
-          'Transmute son aura en électricité pour une décharge au contact ou un éclair. Il emploie son électricité à Greed Island, puis développe Godspeed dans l’arc suivant.',
+          'Kirua transmute son aura en électricité. Pendant Greed Island, il transmet une décharge au contact de sa paume contre Sub. L’éclair à distance est montré plus tard, pendant l’arc des Fourmis-Chimères.',
         source: wiki('Killua_Zoldyck'),
       },
     ],
@@ -65,8 +65,8 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Magical Esthetician · Cookie',
         description:
-          'Invoque une masseuse de Nen dont les soins accélèrent la récupération. Le pouvoir et sa forme musclée sont deux aspects distincts.',
-        source: wiki('Biscuit_Krueger'),
+          'Invoque Cookie, une masseuse de Nen. Ses massages et sa lotion d’aura soulagent la fatigue. Le Massage piano, montré après Greed Island, permet de récupérer en trente minutes de sommeil autant qu’en huit heures.',
+        source: chapter(171),
       },
     ],
   },
@@ -88,7 +88,7 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Goreinu noir',
         description: 'Un second gorille échange sa place avec une cible choisie par Goreinu.',
-        source: wiki('Goreinu'),
+        source: chapter(163),
       },
     ],
   },
@@ -131,7 +131,7 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Countdown',
         description:
-          'Marque des cibles au contact. L’explication de la technique déclenche le compte à rebours. La victime peut désamorcer sa marque en touchant Genthru et en prononçant la formule requise.',
+          'Genthru touche sa cible en disant « Bomber ». Une fois les deux techniques expliquées, la bombe apparaît et décompte 6 000 battements de cœur. La victime peut l’annuler en touchant Genthru et en disant qu’elle a attrapé le Bomber.',
         source: chapter(143),
       },
       {
@@ -143,7 +143,7 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Release (avec Bara et Sub)',
         description:
-          'Le trio peut interrompre les comptes à rebours en déclenchant simultanément les marques de Countdown.',
+          'Genthru, Bara et Sub joignent leurs pouces droits et prononcent « Release » à l’unisson. Toutes les bombes de Countdown explosent en même temps.',
         source: chapter(144),
       },
     ],
@@ -161,7 +161,7 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Release (technique collective)',
         description:
-          'Participe avec Genthru et Sub au déclenchement simultané des marques de Countdown.',
+          'Bara joint son pouce droit à ceux de Genthru et de Sub. Tous les trois disent « Release » pour faire exploser simultanément les bombes de Countdown.',
         source: chapter(144),
       },
     ],
@@ -178,7 +178,7 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Release (technique collective)',
         description:
-          'Participe avec Genthru et Bara au déclenchement simultané des marques de Countdown.',
+          'Sub joint son pouce droit à ceux de Genthru et de Bara. Tous les trois disent « Release » pour faire exploser simultanément les bombes de Countdown.',
         source: chapter(144),
       },
     ],
@@ -213,8 +213,8 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Silent Worker',
         description:
-          'Un radar de Nen indique la position approximative de ses cibles à grande distance. Kess l’utilise pour suivre les Boomers.',
-        source: chapter(172),
+          'Kess matérialise un radar portatif qui situe à grande distance la position approximative d’une personne ou d’un groupe. Un point à l’écran lui permet de suivre les Boomers.',
+        source: chapter(174),
       },
     ],
   },
@@ -241,7 +241,7 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Exorcisme de Nen',
         description:
-          'Son rituel fait naître une créature qui absorbe une malédiction. Elle reste liée à lui tant que les conditions de levée restent en vigueur.',
+          'Abengane jette une figurine de bois et de feuilles dans un feu rituel. La créature de Nen qui en sort dévore la bombe de son épaule, puis reste accrochée à l’exorciste jusqu’à la levée de la malédiction.',
         source: chapter(147),
       },
     ],
@@ -260,8 +260,8 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Scissor Hands',
         description:
-          'En coupant puis en ingérant des cheveux, il déduit des informations physiques sur leur propriétaire.',
-        source: chapter(137),
+          'Binolt coupe des cheveux avec ses ciseaux et les avale. Il déduit alors l’âge et des détails physiques de leur propriétaire, comme l’état de sa musculature.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-137/chapter/10318',
       },
     ],
   },
@@ -314,8 +314,8 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Poing projeté (nom inconnu)',
         description:
-          'Projette l’aura de ses coups à distance pendant son épreuve contre le boxeur pirate.',
-        source: wiki('Montreux'),
+          'Projette en rafale, par des gestes de boxe, des balles d’aura de la taille de son poing. Ces projectiles traversent le ring et frappent le boxeur pirate.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-157/chapter/10338',
       },
     ],
   },
@@ -352,14 +352,14 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Les 14 diables',
         description:
-          'Émet des joueurs de Nen capables de participer au match et de fusionner pour accroître leur force.',
-        source: chapter(161),
+          'Émet les diables numérotés de 0 à 7 pour le match. Le n° 0 arbitre. Les n° 6 et 7 fusionnent en n° 13, assez fort pour arrêter le ballon d’Hisoka.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-163/chapter/10344',
       },
       {
         name: 'Ballon d’aura (nom inconnu)',
         description:
-          'Projette une masse d’aura et imprime une force considérable à la balle pendant le match.',
-        source: wiki('Razor'),
+          'Condense puis lance une sphère d’aura pure contre Bopobo. Au match, il peut aussi renforcer un ballon physique avec son aura.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-161/chapter/10342',
       },
     ],
   },
@@ -425,7 +425,7 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Poing téléporté (nom inconnu)',
         description:
-          'Fait surgir son poing à un autre endroit du ring. Les inscriptions du ring renforcent sa technique.',
+          'Téléporte son poing à courte distance pour toucher Montreux sans franchir l’espace entre eux. Les inscriptions du ring amplifient la technique.',
         source: chapter(160),
       },
     ],
@@ -453,8 +453,8 @@ export const principalProfiles: Record<string, CastDetails> = {
       {
         name: 'Crazy Slots',
         description:
-          'Le tirage aléatoire impose une arme de Nen jusqu’à son utilisation. La technique est montrée après la sortie du jeu.',
-        source: chapter(194),
+          'La roulette du clown tire un numéro de 1 à 9 et impose de se servir de l’arme obtenue. La faux (2), l’arme d’hast (3) et la carabine (4) sont montrées après la sortie du jeu. L’usage exact du numéro 3 reste inconnu.',
+        source: 'https://www.ntv.co.jp/hunterhunter/story/082.html',
       },
     ],
   },

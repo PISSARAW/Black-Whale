@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { beam, block, orb, paint, ring, solid, word, type EffectBuilder } from './effectParts'
+import { block, paint, solid, type EffectBuilder } from './effectParts'
 
 const pale = 0xffefd8
 const ink = 0x283348
@@ -44,51 +44,6 @@ export function documents(style: 'book' | 'texture' | 'prophecy' | 'memory'): Ef
   }
 }
 
-export const fakeCopy: EffectBuilder = ({ group, colour }) => {
-  const original = booklet(group, 0x89715c)
-  const copy = booklet(group, colour)
-  const flash = ring(group, 0.24, paint(colour, 0.55))
-  return ({ left, right, lift, action }) => {
-    original.visible = lift > 0.16
-    original.position.copy(left).addScaledVector(forward, 0.1)
-    copy.visible = action > 0.16 && lift > 0.18
-    copy.position.copy(original.position).lerp(right, action).addScaledVector(forward, 0.15)
-    flash.visible = action > 0.16 && action < 0.65
-    flash.position.copy(copy.position)
-    flash.scale.setScalar(action * 1.6)
-  }
-}
-
-export const scissors: EffectBuilder = ({ group, colour }) => {
-  const tool = new T.Group()
-  group.add(tool)
-  const edge = paint(colour)
-  const shears = [-1, 1].map((side) => {
-    const piece = new T.Group()
-    tool.add(piece)
-    block(piece, [0.034, 0.21, 0.015], edge).position.y = 0.1
-    ring(piece, 0.038, edge).position.set(side * 0.021, -0.055, 0)
-    return piece
-  })
-  const hair = beam(group, 0.008, paint(0x9f755a))
-  const a = new T.Vector3()
-  const b = new T.Vector3()
-  return ({ right, head, lift, action }) => {
-    tool.visible = lift > 0.2
-    tool.position
-      .copy(right)
-      .addScaledVector(forward, 0.12)
-      .lerp(head, action ** 3 * 0.6)
-    shears.forEach((piece, index) => {
-      piece.rotation.z = (index ? 1 : -1) * (0.32 + Math.sin(action * Math.PI * 5) * 0.24)
-    })
-    a.copy(tool.position).addScaledVector(forward, 0.045)
-    b.copy(a)
-    b.y += 0.14 * lift
-    hair(a, b)
-  }
-}
-
 export function flyingPieces(style: 'paper' | 'needles' | 'vacuum'): EffectBuilder {
   return ({ group, colour }) => {
     const material = paint(colour, 0)
@@ -110,51 +65,5 @@ export function flyingPieces(style: 'paper' | 'needles' | 'vacuum'): EffectBuild
         piece.rotation.set(theta, progress * 5 + index, theta * 0.65)
       })
     }
-  }
-}
-
-export const phone: EffectBuilder = ({ group, colour }) => {
-  const handset = new T.Group()
-  group.add(handset)
-  block(handset, [0.1, 0.2, 0.035], paint(ink))
-  block(handset, [0.071, 0.06, 0.005], paint(colour)).position.set(0, 0.042, 0.02)
-  const response = ring(group, 0.22, paint(colour, 0.6))
-  const aerial = beam(group, 0.015, paint(0xfac86c))
-  const point = new T.Vector3()
-  const tip = new T.Vector3()
-  return ({ left, right, lift, action }) => {
-    handset.visible = lift > 0.25
-    handset.position.copy(left)
-    handset.position.z += 0.1
-    handset.rotation.x = 0.42
-    point.copy(right).addScaledVector(forward, 0.22 + action * 0.53)
-    tip.copy(point)
-    tip.y += 0.17 * lift
-    aerial(point, tip)
-    response.position.copy(point)
-    response.visible = action > 0.25 && action < 0.9
-    response.scale.setScalar(0.35 + action * 0.8)
-  }
-}
-
-export const slots: EffectBuilder = ({ group, colour }) => {
-  const dial = orb(group, 0.15, paint(0xe5cae3))
-  const result = ['3', '2'].map((value) => word(group, value, colour))
-  const staff = beam(group, 0.023, paint(ink))
-  const blade = solid(group, new T.TorusGeometry(0.19, 0.035, 8, 24, 2.35), paint(colour))
-  const endpoint = new T.Vector3()
-  return ({ right, lift, action }) => {
-    dial.position.copy(right).addScaledVector(forward, 0.26)
-    dial.visible = lift > 0.22 && action < 0.5
-    result.forEach((number, n) => {
-      number.position.copy(dial.position).addScaledVector(forward, 0.18)
-      number.visible = dial.visible && (action < 0.14 ? n === 0 : n === 1)
-    })
-    endpoint.copy(right)
-    endpoint.y += action > 0.5 ? 0.72 * lift : 0
-    staff(right, endpoint)
-    blade.position.copy(endpoint)
-    blade.visible = action > 0.5 && lift > 0.1
-    blade.rotation.z = -action * 1.6
   }
 }

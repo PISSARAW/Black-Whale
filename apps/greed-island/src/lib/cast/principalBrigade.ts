@@ -14,10 +14,16 @@ export const brigadeProfiles: Record<string, CastDetails> = {
     reference: wiki('Bonolenov_Ndongo'),
     hatsu: [
       {
-        name: 'Battle Cantabile',
+        name: 'Battle Cantabile · Prologue',
         description:
-          'Ses mouvements produisent une musique qui prend forme par le Nen. Les applications de combat sont montrées après Greed Island.',
-        source: wiki('Bonolenov_Ndongo'),
+          'En dansant, Bonolenov produit une musique grâce aux ouvertures de son corps. Le Prologue matérialise un masque, une tenue de guerrier et une lance dont il se sert pour frapper. Montré après Greed Island.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-225/chapter/10406',
+      },
+      {
+        name: 'Battle Cantabile · Jupiter',
+        description:
+          'Une autre danse matérialise une énorme sphère striée à l’image de Jupiter. Elle poursuit la cible et l’écrase au contact. Montré après Greed Island.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-227/chapter/10408',
       },
     ],
   },
@@ -34,8 +40,8 @@ export const brigadeProfiles: Record<string, CastDetails> = {
       {
         name: 'Pain Packer · Rising Sun',
         description:
-          'La douleur subie nourrit une riposte de Nen. Rising Sun prend la forme d’une source de chaleur intense, révélée après cet arc.',
-        source: wiki('Feitan_Portor'),
+          'Les blessures subies alimentent la riposte. Feitan matérialise une tenue qui le protège de la chaleur et un soleil miniature qui brûle quiconque reste à portée. Révélé après Greed Island.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-229/chapter/10410',
       },
     ],
   },
@@ -52,8 +58,8 @@ export const brigadeProfiles: Record<string, CastDetails> = {
       {
         name: 'Double Machine Gun',
         description:
-          'Émet des rafales d’aura par les doigts, dont il a ôté les extrémités pour renforcer l’attaque.',
-        source: wiki('Franklin_Bordeau'),
+          'Franklin ouvre les extrémités amputées de ses doigts et tire des rafales de projectiles de Nen avec ses deux mains. Il s’est coupé les doigts pour renforcer l’attaque.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-73/chapter/4876',
       },
     ],
   },
@@ -71,14 +77,20 @@ export const brigadeProfiles: Record<string, CastDetails> = {
       {
         name: 'Repérage par le Nen (nom inconnu)',
         description:
-          'Kalluto confirme avoir utilisé sa propre capacité pour repérer l’exorciste. Il n’en explique pas le mécanisme pendant l’arc.',
-        source: chapter(170),
+          'Kalluto confirme avoir utilisé sa propre capacité pour repérer l’exorciste. Le procédé reste hors champ pendant cet arc.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-170/chapter/10351',
       },
       {
-        name: 'Manipulation du papier',
+        name: 'Poupées de surveillance',
         description:
-          'Ses usages du papier deviennent explicites après Greed Island, dont une danse d’attaque aux fragments de papier.',
-        source: wiki('Kalluto_Zoldyck'),
+          'Un fragment de papier est fixé sur la personne suivie. Une poupée de papier à son effigie permet ensuite d’entendre les conversations à proximité de cette personne. Montré après Greed Island.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-225/chapter/10406',
+      },
+      {
+        name: 'Danse de la morsure du serpent',
+        description:
+          'Kalluto disperse des confettis avec son éventail. Les fragments sont ensuite dirigés en un tourbillon tranchant vers le point où l’un d’eux a adhéré. Montré après Greed Island.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-226/chapter/10407',
       },
     ],
   },
@@ -96,8 +108,8 @@ export const brigadeProfiles: Record<string, CastDetails> = {
       {
         name: 'Gallery Fake',
         description:
-          'Duplique l’objet touché. Les copies expirent au bout de 24 heures et peuvent servir de repères au Nen de Kortopi.',
-        source: wiki('Kortopi'),
+          'Kortopi touche l’original de la main gauche et matérialise une réplique identique avec la droite. Une copie de personne reste inerte. Les copies expirent au bout de 24 heures et peuvent servir de repères à son Nen.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-115/chapter/5115',
       },
     ],
   },
@@ -114,8 +126,8 @@ export const brigadeProfiles: Record<string, CastDetails> = {
       {
         name: 'Fils de Nen',
         description:
-          'Transmute son aura en fils qui recousent les blessures, relient des éléments ou servent à suivre et entraver un adversaire.',
-        source: wiki('Machi_Komacine'),
+          'Transforme son aura en fils. Une aiguille permet de recoudre des tissus, jusqu’à reconnecter le bras sectionné de Hisoka. Les fils peuvent aussi pister ou entraver une cible.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-55/chapter/4858',
       },
     ],
   },
@@ -142,8 +154,8 @@ export const brigadeProfiles: Record<string, CastDetails> = {
       {
         name: 'Ripper Cyclotron',
         description:
-          'Accumule de la puissance dans le bras en le faisant tourner avant une frappe. La capacité est montrée après Greed Island.',
-        source: wiki('Phinks_Magcub'),
+          'Fait tourner son bras droit pour concentrer la puissance de ses rotations dans un unique coup de poing. Plus il tourne le bras, plus le coup est fort. Montré après Greed Island.',
+        source: chapter(226),
       },
     ],
   },
@@ -160,8 +172,8 @@ export const brigadeProfiles: Record<string, CastDetails> = {
       {
         name: 'Black Voice',
         description:
-          'Commande une cible par téléphone après implantation d’une antenne. Le mode où il se contrôle lui-même est montré après l’arc.',
-        source: wiki('Shalnark'),
+          'Plante une antenne dans la cible, puis commande ses mouvements par téléphone, comme à Yorknew. L’appareil affiche ce que voit la cible. Le mode automatique sur lui-même est montré après Greed Island.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-98/chapter/5067',
       },
     ],
   },
@@ -179,8 +191,8 @@ export const brigadeProfiles: Record<string, CastDetails> = {
       {
         name: 'Blinky',
         description:
-          'Matérialise un aspirateur de Nen. Il ne peut aspirer ni les êtres vivants ni les objets constitués de Nen.',
-        source: wiki('Shizuku_Murasaki'),
+          'Matérialise un aspirateur qui peut recracher la dernière chose avalée. Il refuse les êtres vivants et les objets de Nen. Après l’arc, Shizuku aspire le sang qui s’écoule de plaies ouvertes.',
+        source: 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-228/chapter/10409',
       },
     ],
   },

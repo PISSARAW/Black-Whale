@@ -14,6 +14,7 @@
   } from '$lib/cast/catalogue'
   import { editionDetails } from '$lib/cast/editionLooks'
   import { hasVisualAppearance, preferredCastEdition } from '$lib/cast/preferredEdition'
+  import { hasCastTen } from '$lib/cast/ten'
   import './cast.css'
 
   let query = $state('')
@@ -147,8 +148,26 @@
     {#key character.id}
       <CastAudio {character} {version} />
     {/key}
-    <section aria-labelledby="hatsu-title">
-      <h2 id="hatsu-title">Hatsu</h2>
+    <section aria-label="Techniques de Nen">
+      {#if hasCastTen(character)}
+        <h2>Nen de base</h2>
+        <ul class="techniques">
+          <li>
+            <h3>Ten</h3>
+            <p>
+              Maintient l’aura autour du corps et protège des coups. C’est l’état de base en mode
+              Clash.
+            </p>
+            <a
+              class="source"
+              href="https://www.ntv.co.jp/hunterhunter/dictionary/"
+              target="_blank"
+              rel="noreferrer">Source de la technique</a
+            >
+          </li>
+        </ul>
+      {/if}
+      <h2>Hatsu</h2>
       {#if character.hatsu?.length}
         <ul class="techniques">
           {#each character.hatsu as ability (ability.name)}

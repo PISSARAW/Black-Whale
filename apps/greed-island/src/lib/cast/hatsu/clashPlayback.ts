@@ -16,6 +16,18 @@ import { buildClashFrames, previewFps } from './clashFrames'
 import { clashCue } from './clashCues'
 import { createClashPreviewActors, type ClashCast } from './clashPreviewActors'
 import type { HatsuShot } from './sequences'
+import { createGonAccent } from './gonAccent'
+import { createMelodyPreview } from './melodyPreview'
+
+const visibleTargets = new Set([
+  'reattach',
+  'needles',
+  'chainJail',
+  'judgmentChain',
+  'music',
+  'search',
+  'paper',
+])
 
 export function createClashPlayback(cast: ClashCast) {
   return {
@@ -26,21 +38,21 @@ export function createClashPlayback(cast: ClashCast) {
 
       const { frames, started } = buildClashFrames(cast.fighter, cue)
       if (started !== cue.actions.length) return undefined
-      return { ...playClashFrames(cast, frames), zoom: cue.zoom }
+      return { ...playClashFrames(cast, frames, shot), zoom: cue.zoom }
     },
   }
 }
 
 export type ClashPlayback = ReturnType<typeof createClashPlayback>
 
-function playClashFrames(cast: ClashCast, frames: FightState[]) {
+function playClashFrames(cast: ClashCast, frames: FightState[], shot: HatsuShot) {
   const stage = new THREE.Scene()
   stage.name = 'cast-clash-hatsu'
   const { root, figure } = cast
   root.add(stage)
   const previous = figure.turns.visible
   figure.turns.visible = false
-  const actors = createClashPreviewActors(stage, cast)
+  const actors = createClashPreviewActors(stage, cast, visibleTargets.has(shot.effect))
   let state = frames[0]
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const comfort = effectiveFightComfort(defaultFightComfort(), reduced)
@@ -60,6 +72,8 @@ function playClashFrames(cast: ClashCast, frames: FightState[]) {
     },
   }
   const effects = createFighterEffectScene(anchors)
+  const gon = String(cast.fighter) === 'gon' ? createGonAccent(stage, shot) : undefined
+  const melody = cast.fighter === 'melody' ? createMelodyPreview(stage, state, reduced) : undefined
   const feitan =
     cast.fighter === 'feitan'
       ? createFeitanScene({
@@ -102,6 +116,11 @@ function playClashFrames(cast: ClashCast, frames: FightState[]) {
       actors.opponent.pose(state, time)
       projectiles.sync(arsenalProjectilePresentation(state), time, state.player)
       feitan?.sync(state, time)
+      gon?.sync(state.player, {
+        hand: actors.player.figure?.root.getObjectByName('hand-right'),
+        frame,
+      })
+      melody?.sync(state, { melody: actors.player.figure, listener: actors.opponent.figure })
       effects.sync(state, time)
       const now = time * 1000
       trails.sync(state, now)
@@ -115,6 +134,8 @@ function playClashFrames(cast: ClashCast, frames: FightState[]) {
     update,
     dispose() {
       feitan?.dispose()
+      gon?.dispose()
+      melody?.dispose()
       effects.dispose()
       projectiles.dispose()
       trails.dispose()

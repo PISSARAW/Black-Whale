@@ -18,17 +18,29 @@ import {
   type FightState,
 } from '../../../../../web/src/lib/fighting/types'
 import type { ClashAction, ClashCue } from './clashCues'
+import {
+  machiReattachment,
+  prepareMachiPatient,
+  reattachMachiArm,
+  reattachmentPreparation,
+  relaxArms,
+} from './machiPreview'
 
 export const previewFps = 60
 const previewOriginX = 50
 
 function trainingFight(fighter: FighterId, cue: ClashCue) {
-  const opponent = fighter === 'chrollo' ? 'hisoka' : 'chrollo'
+  const reattach = cue.actions.includes(machiReattachment)
+  const opponent = fighter === 'chrollo' || reattach ? 'hisoka' : 'chrollo'
   const state = beginFight(
     createFight(fighter, opponent, {
       formatId: 'knockout',
       mode: 'versus-local',
-      environment: { stageId: 'heavens-arena', arenaInteractions: false },
+      environment: {
+        stageId: 'heavens-arena',
+        arenaInteractions: false,
+        preparation: reattach ? reattachmentPreparation : undefined,
+      },
     }),
   )
   const ready: FightState = {
@@ -36,7 +48,8 @@ function trainingFight(fighter: FighterId, cue: ClashCue) {
     player: { ...state.player, x: previewOriginX, aura: 100 },
     opponent: { ...state.opponent, x: previewOriginX + (cue.gap ?? 6), aura: 100 },
   }
-  if (!cue.wounded) return ready
+  if (reattach) return prepareMachiPatient(ready, state.opponent.x)
+  if (!cue.wounded) return cue.prepare?.(ready) ?? ready
   return recordFightInjuries(ready, {
     ...ready,
     player: { ...ready.player, health: ready.player.health - 40 },
@@ -44,6 +57,7 @@ function trainingFight(fighter: FighterId, cue: ClashCue) {
 }
 
 function perform(state: FightState, action: ClashAction) {
+  if (action === machiReattachment) return reattachMachiArm(state)
   if (action === 'emperor-time') return toggleEmperorTime(state, 'player')
   if (action === 'cookie')
     return performArsenalAction(
@@ -70,15 +84,25 @@ function isRecovering(state: FightState) {
   )
 }
 
+function waitingForCyclotron(state: FightState, cue: ClashCue, index: number) {
+  return index > 0 && state.player.hatsuEffects.cyclotronTurns < (cue.cyclotronTurns ?? 0)
+}
+
 export function buildClashFrames(fighter: FighterId, cue: ClashCue) {
   let state = trainingFight(fighter, cue)
   const frames = [state]
   let actionIndex = 0
-  let nextActionAt = 18
+  let nextActionAt = cue.firstActionFrame ?? 18
   const stop = Math.round(previewFps * (cue.seconds ?? 3.15))
+  const opponentInput = cue.actions.includes(machiReattachment) ? relaxArms : EMPTY_INPUT
   for (let frame = 1; frame <= stop; frame += 1) {
     const action = cue.actions[actionIndex]
-    if (action && frame >= nextActionAt && !isRecovering(state)) {
+    if (
+      action &&
+      frame >= nextActionAt &&
+      !isRecovering(state) &&
+      !waitingForCyclotron(state, cue, actionIndex)
+    ) {
       const updated = perform(state, action)
       if (updated !== state) {
         state = updated
@@ -90,7 +114,7 @@ export function buildClashFrames(fighter: FighterId, cue: ClashCue) {
     state = tickFight(state, EMPTY_INPUT, {
       dt: 1 / previewFps,
       ai: false,
-      opponentInput: EMPTY_INPUT,
+      opponentInput,
     })
   }
   return { frames, started: actionIndex }

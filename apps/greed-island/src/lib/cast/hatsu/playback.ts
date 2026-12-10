@@ -6,66 +6,121 @@ import { disposeMeshes } from '../../three/disposeMeshes'
 import type { CastModelOptions } from '../tourModel'
 import { hatsuShots, type EffectKind, type Gesture, type HatsuShot } from './sequences'
 import { windowBetween, type CueFrame, type EffectBuilder } from './effectParts'
+import { blade, field, impact, projectile, strands } from './energyEffects'
+import { countdown, littleFlower, releaseArm, releaseBombs } from './bomberEffects'
+import { silentWorker } from './silentWorker'
+import { abenganeExorcism } from './abenganeExorcism'
+import { documents, flyingPieces } from './propEffects'
+import { crazySlot } from './crazySlotsPreview'
+import { boxingMotion, galleryFake, projectedPunches } from './handHatsuPreviews'
+import { scissors, tasteMotion } from './binoltPreview'
+import { battlePlanet, battleSpear, listeningDoll } from './brigadePreviews'
+import { cookie, emittedFist, vacuum } from './summonEffects'
 import {
-  blade,
-  field,
-  impact,
-  lightning,
-  projectile,
-  spheres,
-  strands,
-  timer,
-} from './energyEffects'
-import { documents, fakeCopy, flyingPieces, phone, scissors, slots } from './propEffects'
-import { cookie, dragon, emittedFist, ghostwriter, guanyin, summon, vacuum } from './summonEffects'
+  memoryBomb,
+  neonGhostwriter,
+  readMemories,
+  readingMotion,
+  writingMotion,
+} from './yorknewMemories'
+import { bigBangImpact, groundPunchMotion, silvaSpheres, squalaDogs } from './yorknewCombat'
+import { guanyin, neteroPrayer } from './neteroPreview'
+import { dragonDive, dragonLance } from './zenoDragons'
+import { blackVoice, blackVoiceMotion } from './blackVoicePreview'
+import { pirateBoxing, razorAuraBall, razorDevils } from './soufrabiPreviews'
+import {
+  electricDischarge,
+  goreinuSwap,
+  goreinuSwapDistance,
+  goreinuSwapMoment,
+} from './greedDuelEffects'
 import type { ClashPlayback } from './clashPlayback'
 
 const effects: Record<EffectKind, EffectBuilder> = {
   impact,
   shot: projectile('aura'),
   blade,
-  lightning,
+  lightning: electricDischarge('palm'),
+  lightningBolt: electricDischarge('bolt'),
   cookie,
-  whiteGorilla: summon('whiteGorilla'),
-  blackGorilla: summon('blackGorilla'),
+  whiteGorilla: goreinuSwap('whiteGorilla'),
+  blackGorilla: goreinuSwap('blackGorilla'),
   gum: strands('gum'),
   texture: documents('texture'),
-  timer: timer(false),
-  grip: field('grip'),
-  release: timer(true),
-  radar: field('radar'),
-  exorcism: summon('exorcismBeast'),
+  timer: countdown,
+  grip: littleFlower,
+  release: releaseBombs,
+  radar: silentWorker,
+  exorcism: abenganeExorcism,
   scissors,
   music: field('music'),
+  battleSpear,
+  battlePlanet,
   sun: field('sun'),
   barrage: strands('barrage'),
-  search: field('radar'),
+  search: listeningDoll,
   paper: flyingPieces('paper'),
-  slots,
-  copy: fakeCopy,
+  slots2: crazySlot(2),
+  slots3: crazySlot(3),
+  slots4: crazySlot(4),
+  projectedPunches,
+  copy: galleryFake,
   thread: strands('thread'),
-  phone,
+  reattach: strands('thread'),
+  phone: blackVoice,
   vacuum,
-  devils: summon('razorDevils'),
-  ball: projectile('ball'),
+  bloodVacuum: vacuum,
+  devils: razorDevils,
+  ball: razorAuraBall,
   portal: emittedFist,
+  boxerPortal: pirateBoxing,
   book: documents('book'),
   needles: flyingPieces('needles'),
-  guanyin,
+  needleDisguise: flyingPieces('needles'),
+  guanyin: guanyin('first'),
+  guanyinRush: guanyin('rush'),
   chain: strands('chain'),
+  chainJail: strands('chain'),
+  holyChain: strands('chain'),
+  judgmentChain: strands('chain'),
   scarlet: field('scarlet'),
-  prophecy: ghostwriter,
-  memory: documents('memory'),
-  memoryShot: projectile('memory'),
-  spheres,
-  dogs: summon('silverDog'),
-  dragon,
+  prophecy: neonGhostwriter,
+  memory: readMemories,
+  memoryShot: memoryBomb,
+  spheres: silvaSpheres,
+  dogs: squalaDogs,
+  groundImpact: bigBangImpact,
+  dragon: dragonLance,
+  dragonDive,
+}
+
+const sceneZoom: Partial<Record<EffectKind, number>> = {
+  timer: 0.79,
+  grip: 0.8,
+  release: 0.61,
+  exorcism: 0.81,
+  guanyin: 0.64,
+  guanyinRush: 0.64,
+  phone: 0.79,
+  devils: 0.64,
+  boxerPortal: 0.78,
+  dragon: 0.76,
+  dragonDive: 0.58,
+  memory: 0.77,
+  memoryShot: 0.71,
+  spheres: 0.72,
+  dogs: 0.75,
+  groundImpact: 0.76,
 }
 
 const basePoses: Record<Gesture, HumanPose> = {
   punch: 'guard',
+  boxing: 'guard',
   throw: 'guard',
   reach: 'guard',
+  taste: 'guard',
+  writing: 'idle',
+  groundPunch: 'guard',
   raise: 'brace',
   pray: 'brace',
   wind: 'guard',
@@ -89,6 +144,13 @@ function prayer(rig: Rig, lift: number, extend: number) {
 function motionLayer(shot: HatsuShot, frame: CueFrame): HumanAnimationLayer {
   const { progress, lift, action } = frame
   const { gesture, effect } = shot
+  if (effect === 'guanyin' || effect === 'guanyinRush') return neteroPrayer(frame)
+  if (gesture === 'taste') return tasteMotion(frame)
+  if (effect === 'phone') return blackVoiceMotion(frame)
+  if (gesture === 'writing') return writingMotion(frame)
+  if (effect === 'memory') return readingMotion(frame)
+  if (gesture === 'groundPunch') return groundPunchMotion(frame)
+  if (gesture === 'boxing') return boxingMotion(frame)
   const extend = Math.sin(Math.PI * action) * lift
   return {
     motion(rig) {
@@ -107,7 +169,8 @@ function motionLayer(shot: HatsuShot, frame: CueFrame): HumanAnimationLayer {
       } else if (gesture !== 'flute' && gesture !== 'listen') {
         reachMotion(rig, { gesture, lift, extend })
       }
-      if (effect === 'whiteGorilla' && action > 0.27) rig.figure.position.x += 0.77
+      if (effect === 'whiteGorilla' && progress >= goreinuSwapMoment)
+        rig.figure.position.x += goreinuSwapDistance
     },
   }
 }
@@ -190,12 +253,19 @@ export function createHatsuPlayback(
         version: options.version,
       })
       root.add(group)
+      const bomberMotion = ['release', 'timer', 'grip'].includes(shot.effect)
+        ? releaseArm(options.character.id === 'genthru-boomer')
+        : undefined
       return {
-        zoom: undefined,
+        zoom: sceneZoom[shot.effect],
         update(seconds: number) {
           const progress = Math.min(seconds / (shot.seconds ?? 3.15), 1)
           const { frame, update } = anchorFrame(progress)
-          figure.animate(seconds, basePoses[shot.gesture], motionLayer(shot, frame))
+          figure.animate(
+            seconds,
+            basePoses[shot.gesture],
+            bomberMotion ? { motion: bomberMotion } : motionLayer(shot, frame),
+          )
           update()
           effect(frame)
           return progress < 1

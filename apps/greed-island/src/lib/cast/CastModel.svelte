@@ -4,6 +4,7 @@
   import type { CastModelMode } from './tourModel'
   import type { CastCharacter } from './types'
   import type { HatsuPlayback } from './hatsu/playback'
+  import { hasCastTen } from './ten'
 
   let { character, version }: { character: CastCharacter; version: number } = $props()
   let mode = $state<CastModelMode>('tour')
@@ -17,6 +18,10 @@
   let hatsu = $state.raw<HatsuPlayback>()
   let activeShot = $state(0)
   let playing = $state(false)
+  let tourTenFor = $state<string>()
+  let tenAvailable = $derived(!creature && hasCastTen(character))
+  let portraitKey = $derived(`${character.id}:${version}`)
+  let tourTen = $derived(tourTenFor === portraitKey)
   let stopShot: (() => void) | undefined
 
   function stopPlayback() {
@@ -25,6 +30,11 @@
     stopShot?.()
     stopShot = undefined
     playing = false
+  }
+
+  function showTen() {
+    if (mode === 'clash') stopPlayback()
+    else tourTenFor = tourTen ? undefined : portraitKey
   }
 
   function startPlayback(index: number, sequence = false) {
@@ -61,7 +71,7 @@
   $effect(() => {
     const target = canvas
     if (!target) return
-    const options = { character, mode, version }
+    const options = { character, mode, version, tourTen: mode === 'tour' && tourTen }
     let active = true
     let current: ReturnType<typeof makeAtlasViewer> | undefined
     status = 'loading'
@@ -118,6 +128,9 @@
     <div class="model-mode" role="group" aria-label="Rendu du modèle">
       <button aria-pressed={mode === 'tour'} onclick={() => (mode = 'tour')}>Tour</button>
       <button aria-pressed={mode === 'clash'} onclick={() => (mode = 'clash')}>Clash</button>
+      {#if status === 'ready' && tenAvailable}
+        <button aria-pressed={mode === 'clash' ? !playing : tourTen} onclick={showTen}>Ten</button>
+      {/if}
     </div>
   {/if}
   {#if status === 'ready'}

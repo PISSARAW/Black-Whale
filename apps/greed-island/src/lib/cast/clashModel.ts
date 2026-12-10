@@ -1,28 +1,23 @@
 import * as THREE from 'three'
 import { buildFightFigure } from '../../../../web/src/lib/fighting/fighterFigure'
 import { createFighter } from '../../../../web/src/lib/fighting/fightState'
-import { FIGHTING_ROSTER, fighterDefinition } from '../../../../web/src/lib/fighting/roster'
-import { KAMEO_CATALOGUE } from '../../../../web/src/lib/fighting/kameos/catalogue'
-import type { ArcadeFighter, FighterId } from '../../../../web/src/lib/fighting/types'
+import { applyAuraContext } from '../../../../web/src/lib/fighting/nen'
+import { EMPTY_INPUT, type ArcadeFighter } from '../../../../web/src/lib/fighting/types'
 import { castHumanLook, castHumanProfile } from './humanLook'
 import { editionDetails } from './editionLooks'
 import { finishCastAppearance, modelPaint, type CastModelOptions } from './tourModel'
-
-const definitions = [...FIGHTING_ROSTER, ...Object.values(KAMEO_CATALOGUE)]
-
-// Some Clash builds register Gon separately from the roster.
-const gon = fighterDefinition('gon' as FighterId)
+import { hasCastTen } from './ten'
+import { castClashDefinition } from './clashIdentity'
 
 export function buildCastClash(options: CastModelOptions) {
   const { character, version } = options
   const seen = castHumanLook(character, 'clash')
-  const identity = seen.human?.identity
-  const definition =
-    definitions.find(({ modelId }) => modelId === identity) ??
-    (identity === 'gon-freecss' && gon.modelId === identity ? gon : undefined)
+  const definition = castClashDefinition(seen.human?.identity)
   if (!definition) return
   const fighter = createFighter({ id: definition.id, x: 0, facing: 1, health: 100 })
-  fighter.nen.mode = 'zetsu'
+  const resting = hasCastTen(character)
+    ? applyAuraContext(fighter, EMPTY_INPUT)
+    : applyAuraContext(fighter, { ...EMPTY_INPUT, zetsuIntent: true })
   const verified = editionDetails(character.id, version)
   const appearance = verified ? castHumanProfile(character, seen, version) : undefined
   function makeFigure(body: ArcadeFighter) {
@@ -31,7 +26,7 @@ export function buildCastClash(options: CastModelOptions) {
     if (appearance) finishCastAppearance(options, { model, paint: glow, profile: appearance })
     return model
   }
-  const model = makeFigure(fighter)
+  const model = makeFigure(resting)
   model.animate(0, 'guard')
   model.root.name = `clash:${character.id}`
   return {

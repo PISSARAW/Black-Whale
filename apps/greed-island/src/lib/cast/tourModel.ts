@@ -32,7 +32,12 @@ import {
 import type { CastCharacter } from './types'
 
 export type CastModelMode = 'tour' | 'clash'
-export type CastModelOptions = { character: CastCharacter; mode: CastModelMode; version: number }
+export type CastModelOptions = {
+  character: CastCharacter
+  mode: CastModelMode
+  version: number
+  tourTen?: boolean
+}
 
 export function modelPaint() {
   const materials = new Map<string, THREE.MeshBasicMaterial>()
@@ -128,7 +133,7 @@ export function finishCastAppearance({ character, version }: CastModelOptions, r
 
 export function buildCastHuman(options: CastModelOptions) {
   const { character, mode, version } = options
-  const seen = castHumanLook(character, mode)
+  const seen = castHumanLook(character, mode, options.tourTen)
   const profile = castHumanProfile(character, seen, version)
   const glow = modelPaint()
   const model = buildHumanFigure({ THREE, glow, seen, profile })

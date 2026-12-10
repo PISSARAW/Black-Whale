@@ -7,6 +7,7 @@ import {
 import type { HumanLook } from '$lib/tour/humanFigure'
 import type { CastCharacter } from './types'
 import { editionDetails } from './editionLooks'
+import { castAuraHex, hasCastTen } from './ten'
 
 const identities: Record<string, string> = {
   'biscuit-krueger-bisky': 'biscuit-krueger',
@@ -35,8 +36,13 @@ const buildBySilhouette = {
   creature: 'broad',
 } as const
 
-export function castHumanLook(character: CastCharacter, mode: 'tour' | 'clash'): HumanLook {
+export function castHumanLook(
+  character: CastCharacter,
+  mode: 'tour' | 'clash',
+  tourTen = false,
+): HumanLook {
   const identity = identities[character.id] ?? character.id
+  const aura = hasCastTen(character) && (mode === 'clash' || tourTen) ? 'ten' : 'none'
   return {
     id: identity,
     kind: mode === 'clash' ? 'combatant' : 'avatar',
@@ -45,10 +51,10 @@ export function castHumanLook(character: CastCharacter, mode: 'tour' | 'clash'):
     at: [0, 0],
     y: 0,
     size: mode === 'clash' ? 1 : 0.42,
-    colour: 0xffffff,
+    colour: aura === 'ten' ? castAuraHex(identity) : 0xffffff,
     stage: 0,
     hidden: false,
-    human: { role: 'hunter', identity, pose: 'idle', aura: 'none' },
+    human: { role: 'hunter', identity, pose: 'idle', aura },
   }
 }
 

@@ -42,6 +42,7 @@ function createActor(options: {
   stage: THREE.Scene
   side: FightSide
   build: (fighter: ArcadeFighter) => HumanFigure
+  visible: boolean
 }) {
   const { stage, side, build } = options
   let actor: HumanFigure | undefined
@@ -59,7 +60,7 @@ function createActor(options: {
         if (actor) releaseFigure(actor)
         key = next
         actor = build(fighter)
-        actor.lod.near.visible = side === 'player'
+        actor.lod.near.visible = options.visible
         stage.add(actor.root)
       }
       const { root } = actor
@@ -95,9 +96,13 @@ function createActor(options: {
   }
 }
 
-export function createClashPreviewActors(stage: THREE.Scene, cast: ClashCast) {
+export function createClashPreviewActors(
+  stage: THREE.Scene,
+  cast: ClashCast,
+  showOpponent = false,
+) {
   return {
-    player: createActor({ stage, side: 'player', build: cast.makeFigure }),
-    opponent: createActor({ stage, side: 'opponent', build: dummyFigure }),
+    player: createActor({ stage, side: 'player', build: cast.makeFigure, visible: true }),
+    opponent: createActor({ stage, side: 'opponent', build: dummyFigure, visible: showOpponent }),
   }
 }

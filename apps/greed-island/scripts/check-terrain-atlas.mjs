@@ -6,6 +6,11 @@ import { auditReferenceCoverage } from './atlas-coverage.mjs'
 import { Box3, Line, Mesh, Scene, Vector3 } from 'three'
 import { createServer } from 'vite'
 
+// The playable district uses different buildings and terrain from the display model.
+const districtReplacementPieces = {
+  '12': 602, '18': 113, '20': 148, '21': 163, '22': 222, '23': 278, '24': 305, '48': 39,
+}
+
 const server = await createServer({
   configFile: false,
   server: { middlewareMode: true, watch: null, hmr: false, ws: false },
@@ -190,13 +195,13 @@ try {
     const model = completeDistricts.get(entry)
     assert(model, `${entry}: quartier complet absent`)
     const source = atlasDistrictSources[entry](true)
-    assert.equal(pieces(model), pieces(source), `${entry}: pièces manquantes`)
-    // Only the standalone base, the cutaway edges and the replaced ground surfaces are omitted.
-    const presentationPieces = entry === '48' ? 9 : 1
+    assert.equal(pieces(model), pieces(source), `${entry}: pièces jouables manquantes`)
+    const comparison = compareAtlasGeometry(source, [model])
+    assert.deepEqual(comparison.unmatched, [], `${entry}: géométrie jouable incomplète`)
     assert.equal(
       pieces(atlasDistrictSources[entry]()) - pieces(model),
-      presentationPieces,
-      `${entry}: la maquette de référence a perdu des éléments`,
+      districtReplacementPieces[entry],
+      `${entry}: écart entre la maquette et le quartier jouable`,
     )
     let from = worldSites.get(entry)
     for (const stop of stops) {
@@ -205,6 +210,10 @@ try {
       from = point
     }
   }
+  for (const name of ['Halle haute', 'Halle aux arcades', 'Tourelle de guet']) {
+    assert(scene.getObjectByName(name)?.visible, `Antokiba: bâtiment jouable absent (${name})`)
+  }
+
   const catalog = JSON.parse(
     await readFile(new URL('../src/lib/assets/sector-models.json', import.meta.url), 'utf8'),
   )
@@ -227,7 +236,9 @@ try {
       continue
     }
     const { build } = await server.ssrLoadModule(`/src/lib/three/atlasPlaces/${source}.ts`)
-    const comparison = compareAtlasGeometry(build(), roots.get(id) ?? [])
+    const sceneModels = roots.get(id)
+    assert(sceneModels?.length, `${id}: maquette jouable absente`)
+    const comparison = compareAtlasGeometry(build(), sceneModels)
     const coverage = auditReferenceCoverage(source, comparison, scene)
     report.push({ id, name, source, ...comparison, ...coverage })
     console.log(`${id}  ${comparison.matchedPieces}/${comparison.referencePieces}  ${name}`)

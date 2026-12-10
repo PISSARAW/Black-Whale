@@ -38,6 +38,7 @@
         {resume ? 'Reprendre l’exploration' : 'Commencer l’exploration'}
         <span aria-hidden="true">→</span>
       </button>
+      <a class="bestiary-link" href={`${base}/bestiaire`}>Bestiaire</a>
     </div>
     <div class="launch-preview"><CharacterPreview {character} /></div>
     <fieldset>
@@ -53,3 +54,12 @@
     </fieldset>
   </form>
 </section>
+
+<style>
+  .bestiary-link {
+    display: inline-flex;
+    margin: 0.6rem 0 0 0.9rem;
+    color: #fee4ae;
+    text-underline-offset: 0.2em;
+  }
+</style>

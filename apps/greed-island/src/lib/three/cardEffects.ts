@@ -11,11 +11,37 @@ import { distance, type Point } from '../terrain'
 import { appearanceParts } from './materialAvatar'
 import { wearableModels } from './materialEquipment'
 import { makeCardModel, part } from './cardModels'
+import { createCreatureModel } from '../bestiary/models'
+import { fieldCreatures, type CreatureMotion } from '../bestiary/creatures'
+import { createCreatureMotion, motionDuration } from '../bestiary/motion'
 
 type ArtifactModel = {
   mesh: THREE.Group
   signature: string
   movement: THREE.Object3D[]
+  react?: (time: number, near: boolean) => void
+}
+
+function wildReaction(model: THREE.Group, motion: CreatureMotion) {
+  const pose = createCreatureMotion(model)
+  let approach: number | undefined
+  let reacting = false
+  return (time: number, near: boolean) => {
+    if (!near) {
+      if (reacting) pose('still', 0)
+      approach = undefined
+      reacting = false
+      return
+    }
+    if (approach === undefined) {
+      approach = time
+      reacting = true
+    }
+    if (!reacting) return
+    const progress = (time - approach) / (motionDuration / 1000)
+    reacting = progress < 1
+    pose(motion, reacting ? progress : 0)
+  }
 }
 
 const animateModel: Record<
@@ -95,7 +121,14 @@ export function fieldProps(scene: THREE.Scene) {
   }
 
   function create(prop: FieldProp, frame: Frame, signature: string) {
-    const mesh = makeCardModel(prop)
+    const creature = prop.wild && prop.id ? fieldCreatures[prop.id] : undefined
+    const mesh = creature ? new THREE.Group() : makeCardModel(prop)
+    let react: ArtifactModel['react']
+    if (creature) {
+      const body = createCreatureModel(creature.id)
+      mesh.add(body)
+      react = wildReaction(body, creature.motion)
+    }
     mesh.position.copy(frame.position(prop.point, prop.placement?.height))
     tie(prop, frame.position, mesh)
     const movement: THREE.Object3D[] = []
@@ -108,10 +141,10 @@ export function fieldProps(scene: THREE.Scene) {
         object.material instanceof THREE.MeshStandardMaterial
       )
         xrayMaterials.add(object.material)
-      if (Object.hasOwn(animateModel, object.name)) movement.push(object)
+      if (Object.hasOwn(animateModel, object.name) && !(creature && object.name === 'bubble')) movement.push(object)
     })
     layer.add(mesh)
-    const model = { mesh, signature, movement }
+    const model = { mesh, signature, movement, react }
     cache.set(prop.key, model)
     return model
   }
@@ -134,6 +167,7 @@ export function fieldProps(scene: THREE.Scene) {
       prop.broken,
       prop.source,
       prop.display,
+      prop.wild,
       prop.inscription,
       prop.link,
     ])
@@ -176,6 +210,7 @@ export function fieldProps(scene: THREE.Scene) {
       entry.mesh.position.copy(locate(prop, frame, at))
       entry.mesh.scale.setScalar(prop.link ? 1 : prop.size)
       for (const object of entry.movement) animateModel[object.name]?.(object, time, camera)
+      entry.react?.(time, nearby?.key === prop.key)
     }
     renderXray(Boolean(xray))
     marker.visible = Boolean(nearby)

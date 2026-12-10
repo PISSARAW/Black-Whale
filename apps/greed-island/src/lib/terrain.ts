@@ -103,6 +103,7 @@ function routeGrid(step: number) {
 
 type RouteGrid = ReturnType<typeof routeGrid>
 const routeGrids = [routeGrid(2), routeGrid(1)]
+const streetGrids = [...routeGrids, routeGrid(0.5)]
 const neighbors = [
   [1, 0],
   [-1, 0],
@@ -232,18 +233,36 @@ export function routeTo(from: Point, to: Point, bridgeOpen: boolean) {
 
 type Route = { from: Point; to: Point; bridgeOpen: boolean; extra?: PointClearance }
 
-export function routeWithClearance({ from, to, bridgeOpen, extra }: Route) {
+export function routeThroughStreets({ from, to, bridgeOpen, extra }: Route) {
+  const detour = 16
+  const left = Math.min(from.x, to.x) - detour
+  const right = Math.max(from.x, to.x) + detour
+  const top = Math.min(from.y, to.y) - detour * aspect
+  const bottom = Math.max(from.y, to.y) + detour * aspect
+  const shoulders = [[0.08, 0], [-0.08, 0], [0, 0.08], [0, -0.08]]
+  const shoulderIsClear: PointClearance = (start, point) => {
+    if (point.x < left || point.x > right || point.y < top || point.y > bottom) return false
+    if (extra && !extra(start, point)) return false
+    // Keep an approach to a doorway or a narrow starting position available.
+    if (distance(point, from) < 0.22 || distance(point, to) < 0.22) return true
+    return shoulders.every(([x, z]) => walkable(offset(point, x, z), bridgeOpen))
+  }
+  return routeWithClearance({ from, to, bridgeOpen, extra: shoulderIsClear }, streetGrids)
+    ?? routeWithClearance({ from, to, bridgeOpen, extra })
+}
+
+export function routeWithClearance({ from, to, bridgeOpen, extra }: Route, grids = routeGrids) {
   const isClear = (start: Point, next: Point) =>
     walkable(next, bridgeOpen) && (extra?.(start, next) ?? true)
   const exit = urbanExitPath(from)
-  const ground = groundRoute({ from: exit?.at(-1) ?? from, to, isClear })
+  const ground = groundRoute({ from: exit?.at(-1) ?? from, to, isClear }, grids)
   return ground && [...(exit ?? []), ...ground]
 }
 
-function groundRoute({ from, to, isClear }: Segment) {
+function groundRoute({ from, to, isClear }: Segment, grids: RouteGrid[]) {
   if (!isClear(to, to)) return null
   if (clearSegment({ from, to, isClear })) return [to]
-  for (const grid of routeGrids) {
+  for (const grid of grids) {
     const path = searchGrid(grid, { from, to, isClear })
     if (path) return simplify(from, [...path, to], isClear)
   }

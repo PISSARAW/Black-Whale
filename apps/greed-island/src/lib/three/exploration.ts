@@ -10,6 +10,7 @@ import type { Hatsu } from '../nenHatsu'
 import {
   distance,
   movementTick,
+  routeThroughStreets,
   routeWithClearance,
   stepToward,
   structureHeight,
@@ -472,7 +473,9 @@ export async function startExploration({
     goTo(destination: Point) {
       const { position, bridgeOpen, book } = readExpedition()
       const extra = propRouteClearance(readArtifacts?.() ?? sceneArtifacts(book))
-      const route = routeWithClearance({ from: position, to: destination, bridgeOpen, extra })
+      const town = cityAt(position)
+      const planRoute = town && town === cityAt(destination) ? routeThroughStreets : routeWithClearance
+      const route = planRoute({ from: position, to: destination, bridgeOpen, extra })
       buttons.clear()
       path = route ?? []
       return Boolean(route)

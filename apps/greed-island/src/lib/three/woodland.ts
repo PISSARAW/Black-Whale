@@ -2,15 +2,17 @@ import * as THREE from 'three'
 import { islandDepth, islandWidth, rockyArea, type Point } from '../geography'
 import { atlasDistricts, districtGap } from '../atlasDistricts'
 import { cityAvenueAt } from '../cityAvenues'
+import { cityNetwork, cityOnRoad } from '../cityNetwork'
 import { distance } from '../terrain'
 import { coastDistance, lakeDistance } from '../terrainField'
 import { belongsTo, inhabitedBuildings } from '../worldBuildings'
 import { urbanPavingAt, urbanPlotAt } from '../urbanLayout'
 import { nickesSection } from '../narrativeInteriors'
+import { townPlans } from '../urbanPlans'
 import { seededRandom, settlementDistance, travelDistance, worldPoint } from './terrainSurface'
 
 function urbanGround(point: Point) {
-  return urbanPavingAt(point) || urbanPlotAt(point, 1.1) || cityAvenueAt(point)
+  return urbanPavingAt(point) || urbanPlotAt(point, 1.1) || cityAvenueAt(point) || cityOnRoad(point)
 }
 
 function plantable(point: Point) {
@@ -98,5 +100,6 @@ function rocks() {
 }
 
 export function makeWoodland() {
+  for (const town of Object.keys(townPlans)) cityNetwork(town)
   return [...forest(), rocks()]
 }

@@ -199,6 +199,8 @@ export const rubicutaDoriasTrail: Point[] = [
 
 export const aiaiPromenadeGate = mapPoint([212, 831])
 export const aiaiPromenadeArrival = { x: 84.8, y: 496.1 }
+export const soufrabiCoastalArrival = { x: soufrabi.x - 1.65, y: soufrabi.y + 4 * aspect }
+const aiaiSouthTrailFork = { x: 122, y: 480 }
 
 export const doriasAiaiTrail: Point[] = [
   doriasTrailArrival,
@@ -206,7 +208,7 @@ export const doriasAiaiTrail: Point[] = [
   { x: 126, y: 471 },
   { x: 124, y: 474.2 },
   { x: 121, y: 478 },
-  { x: 122, y: 480 },
+  aiaiSouthTrailFork,
   { x: 122, y: 486 },
   { x: 124, y: 492 },
   { x: 126, y: 495 },
@@ -226,6 +228,59 @@ export const doriasAiaiTrail: Point[] = [
   aiaiPromenadeArrival,
 ]
 
+export const soufrabiShoreTrail: Point[] = [
+  { x: 269, y: 380 },
+  { x: 274, y: 375 },
+  { x: 275, y: 371.5 },
+  { x: 273, y: 370 },
+  { x: 271, y: 367 },
+  { x: 271, y: 362 },
+  { x: 270, y: 361 },
+  { x: 269.4, y: 357 },
+  { x: 269.3, y: 353.6 },
+  { x: 268, y: 352.5 },
+  { x: 266, y: 351 },
+  { x: 266, y: 349.5 },
+  soufrabiCoastalArrival,
+]
+
+const trailToSoufrabi: Point[] = [
+  aiaiSouthTrailFork,
+  { x: 126, y: 478 },
+  { x: 132, y: 480 },
+  { x: 136, y: 477 },
+  { x: 136, y: 469 },
+  { x: 138, y: 465 },
+  { x: 136, y: 460 },
+  { x: 142, y: 447 },
+  { x: 142, y: 439 },
+  { x: 146, y: 423 },
+  { x: 152, y: 415 },
+  { x: 157, y: 412.5 },
+  { x: 162, y: 409.5 },
+  { x: 168, y: 396 },
+  { x: 172, y: 387 },
+  { x: 174, y: 382 },
+  { x: 174, y: 368 },
+  { x: 185, y: 351 },
+  { x: 197, y: 344 },
+  { x: 209, y: 347 },
+  { x: 220, y: 355 },
+  { x: 227, y: 368 },
+  { x: 236, y: 381 },
+  { x: 240, y: 394 },
+  { x: 248, y: 404 },
+  { x: 254, y: 401 },
+  { x: 257, y: 392 },
+  { x: 261, y: 385 },
+  ...soufrabiShoreTrail,
+]
+
+export const aiaiSoufrabiTrail = [
+  ...doriasAiaiTrail.slice(doriasAiaiTrail.indexOf(aiaiSouthTrailFork)).reverse(),
+  ...trailToSoufrabi.slice(1),
+]
+
 export const aiaiHisokaTrail: Point[] = [
   aiaiPromenadeArrival,
   aiaiPromenadeGate,
@@ -237,6 +292,7 @@ export const aiaiHisokaTrail: Point[] = [
 
 export const trailMapPoints = [
   aiaiHisokaTrail,
+  trailToSoufrabi,
   doriasAiaiTrail,
   rubicutaDoriasTrail,
   shisoRubicutaTrail,
@@ -272,12 +328,15 @@ export const cityTrailMapPoints = Object.values(cityTrails).map(({ points }) =>
   points.map(({ x, y }) => `${x / groundScale},${y / (groundScale * aspect)}`).join(' '),
 )
 
-export const terrainRoutes = routes.flatMap((route) => {
-  if (route === oldAntokibaAxis)
-    return [shisoRubicutaTrail, shisoAntokibaTrail, antokibaMasadoraTrail]
-  if (route === oldDoriasAxis) return [rubicutaDoriasTrail]
-  if (route === oldAiaiAxis) return [doriasAiaiTrail]
-  if (route === oldHisokaAxis) return [aiaiHisokaTrail]
-  if (route === oldPortAxis) return [[masadora, masadoraPortTrail[0]], masadoraPortTrail]
-  return [route]
-})
+export const terrainRoutes = [
+  trailToSoufrabi,
+  ...routes.flatMap((route) => {
+    if (route === oldAntokibaAxis)
+      return [shisoRubicutaTrail, shisoAntokibaTrail, antokibaMasadoraTrail]
+    if (route === oldDoriasAxis) return [rubicutaDoriasTrail]
+    if (route === oldAiaiAxis) return [doriasAiaiTrail]
+    if (route === oldHisokaAxis) return [aiaiHisokaTrail]
+    if (route === oldPortAxis) return [[masadora, masadoraPortTrail[0]], masadoraPortTrail]
+    return [route]
+  }),
+]

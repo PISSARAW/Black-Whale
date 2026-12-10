@@ -28,3 +28,7 @@ Les planches sont comptées dans leur chapitre à partir de la première page il
 ## Raccords à résoudre
 
 Le récit fixe l’enchaînement du rivage, de l’enquête urbaine, du bar, du défi puis du phare. La poissonnerie et la place à fontaine sont repérées dans la version de 2011. Leur distance au bar, le nombre de carrefours, l’axe d’accès au promontoire depuis la ville et la position de Soufrabi sur le contour de l’île restent ouverts. La vue nocturne et le panorama du manga fournissent deux tests de silhouette. Leurs angles de prise de vue restent à raccorder. [Relevé des sites et intérieurs](../greed-island-reperes-canon.md#les-sites-de-scène-et-les-intérieurs)
+
+## Arrivée à pied depuis Aiai
+
+Après la promenade d’Aiai, le sentier traverse l’intérieur de l’île avant de redescendre vers la baie méridionale. La dernière courbe longe les rochers et les barques à hauteur d’œil. Quelques dalles raccordent le chemin aux premières rues. Le tracé par le sud et la position des barques sont des choix de reconstruction.

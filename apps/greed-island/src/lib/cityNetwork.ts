@@ -1,6 +1,6 @@
 import { atlasDistricts, districtPoint } from './atlasDistricts'
 import { cityAvenues } from './cityAvenues'
-import { aiaiPromenadeGate, aspect, type Point } from './geography'
+import { aiaiPromenadeGate, aspect, soufrabiCoastalArrival, type Point } from './geography'
 import { places } from './island'
 import { offset } from './placeLayout'
 import { sectorEntries } from './sectorAtlas'
@@ -37,6 +37,11 @@ export type CityRoad = {
   paved?: boolean
 }
 
+const trailEntrances: Partial<Record<string, CityStop>> = {
+  '22': { id: 'soufrabi-littoral', name: 'Littoral de Soufrabi', point: soufrabiCoastalArrival },
+  '23': { id: 'aiai-promenade', name: 'Promenade d’Aiai', point: aiaiPromenadeGate },
+}
+
 export function districtTown(entry: string) {
   return entry === '48' ? '18' : entry
 }
@@ -48,9 +53,8 @@ function townStops(id: string): CityStop[] {
     const name = key === 'bureau-du-port' ? 'Bureau du port' : (sectorEntries[key]?.name ?? key)
     return [{ id: key, name, point, sealed: key === '85' }]
   })
-  if (id === '23') {
-    stops.push({ id: 'aiai-promenade', name: 'Promenade d’Aiai', point: aiaiPromenadeGate })
-  }
+  const entrance = trailEntrances[id]
+  if (entrance) stops.push(entrance)
   return stops
 }
 
@@ -206,7 +210,7 @@ export function cityNetwork(town: string) {
   return network
 }
 
-function segmentGap(point: Point, from: Point, to: Point) {
+export function segmentGap(point: Point, from: Point, to: Point) {
   const dx = to.x - from.x
   const dz = (to.y - from.y) / aspect
   const x = point.x - from.x

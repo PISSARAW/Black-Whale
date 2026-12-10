@@ -4,6 +4,7 @@ import {
   aiaiHisokaTrail,
   aiaiPromenadeArrival,
   aiaiPromenadeGate,
+  aiaiSoufrabiTrail,
   antokiba,
   antokibaMasadoraTrail,
   dorias,
@@ -20,6 +21,8 @@ import {
   shiso,
   shisoAntokibaTrail,
   shisoRubicutaTrail,
+  soufrabi,
+  soufrabiCoastalArrival,
   wolfForestCrossing,
   type Point,
 } from './geography'
@@ -57,6 +60,10 @@ const regionalTrails = [
     },
   },
   {
+    points: aiaiSoufrabiTrail,
+    stops: { '23': 0, 'aiai-gate': 1, '22': aiaiSoufrabiTrail.length - 1 },
+  },
+  {
     points: aiaiHisokaTrail,
     stops: { '23': 0, 'aiai-gate': 1, '69': aiaiHisokaTrail.length - 1 },
   },
@@ -76,10 +83,11 @@ const trailArrivals: Partial<Record<string, Partial<Record<string, Point>>>> = {
   '11': { Antokiba: shisoAntokibaTrail.at(-1)!, Rubicuta: rubicutaTerraceArrival },
   '13': { Dorias: doriasTrailArrival },
   '21': { Rubicuta: rubicutaTerraceArrival, Aiai: aiaiPromenadeArrival },
-  '23': { Dorias: doriasTrailArrival },
+  '22': { Aiai: aiaiPromenadeArrival },
+  '23': { Dorias: doriasTrailArrival, Soufrabi: soufrabiCoastalArrival },
   '58': { Aiai: aiaiPromenadeArrival },
   '69': { Aiai: aiaiPromenadeArrival },
-  'aiai-gate': { Dorias: doriasTrailArrival },
+  'aiai-gate': { Dorias: doriasTrailArrival, Soufrabi: soufrabiCoastalArrival },
 }
 
 export function walkingPlace(from: Point, { name, x, y }: Point & { name: string }) {
@@ -113,6 +121,7 @@ const trailApproaches = [
   { center: doriasTrailArrival, radius: 2, town: '21' },
   { center: dorias, radius: 6, town: '21' },
   { center: aiai, radius: 6, town: '23' },
+  { center: soufrabi, radius: 8, town: '22' },
 ]
 
 const westernTrails: Partial<Record<string, Point[]>> = {

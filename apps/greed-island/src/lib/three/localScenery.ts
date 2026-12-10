@@ -10,6 +10,7 @@ import { buildAiaiTrailScenery } from './aiaiTrailScenery'
 import { clearInteriorSpace } from './clearInteriorSpace'
 import { buildWolfTrailForest } from './wolfTrailForest'
 import { buildDoriasTrailScenery } from './doriasTrailScenery'
+import { buildSoufrabiCoastScenery } from './soufrabiCoastScenery'
 import { markAtlasModel } from './atlasPlacement'
 import { build as buildVillage } from './atlasPlaces/bourg-abandonne'
 import { build as buildCanyon } from './atlasPlaces/canyon-soufrabi'
@@ -174,6 +175,7 @@ export function makeLocalScenery(scene: THREE.Scene) {
   clearInteriorSpace(wolfTrail, '53')
   group.add(markAtlasModel(wolfTrail, '53'), markAtlasModel(buildDoriasTrailScenery(), '58'))
   group.add(markAtlasModel(buildAiaiTrailScenery(), '23', '73'))
+  group.add(markAtlasModel(buildSoufrabiCoastScenery(), '22'))
   for (const landmark of localLandmarks) {
     if (coastDistance(landmark.point) < 0.2) continue
     if (landmark.feature === 'shelter') shelter({ group, landmark })

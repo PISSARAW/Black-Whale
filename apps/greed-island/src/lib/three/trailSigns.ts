@@ -16,6 +16,18 @@ const markers: Marker[] = [
     inbound: 'Promenade d’Aiai',
   },
   {
+    point: { x: 185, y: 351 },
+    direction: { x: 1, y: 0 },
+    outbound: 'Vers Soufrabi',
+    inbound: 'Vers Aiai',
+  },
+  {
+    point: { x: 269, y: 380 },
+    direction: { x: 1, y: -1 },
+    outbound: 'Rivage de Soufrabi',
+    inbound: 'Sentier d’Aiai',
+  },
+  {
     point: { x: 122, y: 485 },
     direction: { x: 0, y: 1 },
     outbound: 'Vers Aiai',

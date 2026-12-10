@@ -2,15 +2,22 @@ import { inAiaiPromenade } from './aiaiPromenade'
 import { inDoriasVista } from './doriasTrailDetails'
 import { aiaiPromenadeGate, aspect, type Point } from './geography'
 import { onRubicutaRamp } from './rubicutaApproach'
+import { inSoufrabiCoast, soufrabiCoastView } from './soufrabiApproach'
 
 export function trailViewAt(point: Point) {
-  return onRubicutaRamp(point) || inDoriasVista(point) || inAiaiPromenade(point)
+  return onRubicutaRamp(point) || inDoriasVista(point) || inAiaiPromenade(point) || inSoufrabiCoast(point)
 }
 
 export function guidedTrailView(
   point: Point,
   view: { yaw: number; pitch: number; exteriorPitch: number },
 ) {
+  if (inSoufrabiCoast(point) && point.y >= soufrabiCoastView.y - 1) {
+    return {
+      yaw: Math.atan2(270.8 - point.x, (354 - point.y) / aspect),
+      pitch: view.exteriorPitch + 0.04,
+    }
+  }
   if (inAiaiPromenade(point) && point.y > 507) {
     return {
       yaw: Math.atan2(aiaiPromenadeGate.x - point.x, (aiaiPromenadeGate.y - point.y) / aspect),

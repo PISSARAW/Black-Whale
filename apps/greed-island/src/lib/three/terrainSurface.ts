@@ -8,6 +8,7 @@ import {
   caveShore,
   duelPit,
   dorias,
+  doriasWoodsCrossing,
   islandDepth,
   islandLength,
   islandWidth,
@@ -341,6 +342,7 @@ function terrainColor(point: Point, elevation: number, random: () => number) {
     .clone()
     .lerp(forest, patches * 0.62)
     .lerp(litter, (1 - smoothstep(distance(point, wolfWoods), 6, 14)) * 0.52)
+    .lerp(litter, (1 - smoothstep(distance(point, doriasWoodsCrossing), 1.8, 6.8)) * 0.61)
     .lerp(rock, rockiness * 0.86)
     .lerp(track, path * 0.86)
     .lerp(sand, 1 - smoothstep(Math.min(coastDistance(point), -lakeDistance(point)), 0.15, 3.2))

@@ -2,11 +2,15 @@ import { cityAt } from './cityMap'
 import {
   antokiba,
   antokibaMasadoraTrail,
+  dorias,
+  doriasTrailArrival,
+  doriasWoodsCrossing,
   masadora,
   masadoraPortTrail,
   port,
   rubicuta,
   rubicutaTerraceArrival,
+  rubicutaDoriasTrail,
   shiso,
   shisoAntokibaTrail,
   shisoRubicutaTrail,
@@ -16,14 +20,28 @@ import {
 import { distance, routeThroughStreets, routeWithClearance } from './terrain'
 import { cityArrivalByName } from './townRoads'
 import { visitRoomAt } from './worldBuildings'
+import { worldSites } from './worldPassages'
 
 type Walk = Parameters<typeof routeWithClearance>[0]
 
-const wolfTrailStops = {
-  '18': 0,
-  '53': masadoraPortTrail.indexOf(wolfForestCrossing),
-  '19': masadoraPortTrail.length - 1,
-}
+const regionalTrails = [
+  {
+    points: masadoraPortTrail,
+    stops: {
+      '18': 0,
+      '53': masadoraPortTrail.indexOf(wolfForestCrossing),
+      '19': masadoraPortTrail.length - 1,
+    },
+  },
+  {
+    points: rubicutaDoriasTrail,
+    stops: {
+      '13': 0,
+      '58': rubicutaDoriasTrail.indexOf(doriasWoodsCrossing),
+      '21': rubicutaDoriasTrail.length - 1,
+    },
+  },
+] satisfies { points: Point[]; stops: Partial<Record<string, number>> }[]
 
 export function walkingPace(point: Point, travellingByVehicle = false) {
   if (visitRoomAt(point)) return 0.21
@@ -38,13 +56,21 @@ function inShiso(point: Point) {
 export function walkingPlace(from: Point, { name, x, y }: Point & { name: string }) {
   if (name === 'Antokiba' && inShiso(from)) return shisoAntokibaTrail.at(-1)!
   if (name === 'Rubicuta' && inShiso(from)) return rubicutaTerraceArrival
+  const stop = trailStop(from, cityAt(from))
+  if (name === 'Dorias' && stop === '13') return doriasTrailArrival
+  if (name === 'Rubicuta' && stop === '21') return rubicutaTerraceArrival
   return cityArrivalByName(name) ?? { x, y }
 }
 
 function trailStop(point: Point, town: string | undefined) {
   if (distance(point, wolfForestCrossing) < 1) return '53'
+  if (distance(point, doriasWoodsCrossing) < 1) return '58'
+  if (distance(point, doriasTrailArrival) < 1 || distance(point, worldSites.get('57')!) < 1.4)
+    return '21'
   if (inShiso(point)) return '11'
-  return town ?? trailApproaches.find(({ center, radius }) => distance(point, center) < radius)?.town
+  return (
+    town ?? trailApproaches.find(({ center, radius }) => distance(point, center) < radius)?.town
+  )
 }
 
 const trailApproaches = [
@@ -55,13 +81,9 @@ const trailApproaches = [
   { center: masadora, radius: 8, town: '18' },
   { center: masadoraPortTrail.at(-1)!, radius: 2, town: '19' },
   { center: port, radius: 6, town: '19' },
+  { center: doriasTrailArrival, radius: 2, town: '21' },
+  { center: dorias, radius: 6, town: '21' },
 ]
-
-function wolfTrailIndex(stop: string | undefined) {
-  return stop && Object.hasOwn(wolfTrailStops, stop)
-    ? wolfTrailStops[stop as keyof typeof wolfTrailStops]
-    : undefined
-}
 
 const westernTrails: Partial<Record<string, Point[]>> = {
   '11-12': shisoAntokibaTrail,
@@ -79,11 +101,15 @@ function westernTrail(from: string | undefined, to: string | undefined) {
 function trailBetween(from: string | undefined, to: string | undefined) {
   const west = westernTrail(from, to)
   if (west) return west
-  const start = wolfTrailIndex(from)
-  const end = wolfTrailIndex(to)
-  if (start === undefined || end === undefined || start === end) return
-  const trail = masadoraPortTrail.slice(Math.min(start, end), Math.max(start, end) + 1)
-  return start < end ? trail : trail.reverse()
+  if (!from || !to || from === to) return
+  for (const { points, stops } of regionalTrails) {
+    const index: Partial<Record<string, number>> = stops
+    const start = index[from]
+    const end = index[to]
+    if (start === undefined || end === undefined) continue
+    const trail = points.slice(Math.min(start, end), Math.max(start, end) + 1)
+    return start < end ? trail : trail.reverse()
+  }
 }
 
 function followTrail(walk: Walk, waypoints: Point[]) {

@@ -20,3 +20,7 @@ L’édifice domine les toitures de Dorias dans les adaptations animées. Le man
 - **Échelle apparente.** Caler les flèches au-dessus des cimes du manga ou au-dessus des faîtages visibles dans chaque plan animé. Les rangs de baies et les niveaux des maisons donnent une hiérarchie visuelle. Les distances variables à la caméra laissent les cotes, le nombre d’étages hors champ et l’emprise réelle ouverts.
 - **Chemin.** Garder un premier plan de terre irrégulière bordé d’herbes, de racines, de buissons et de grands troncs. La perspective du manga cadre le monument au fond de la trouée. Le contrechamp de 2011 établit la direction du regard vers le terrain ouvert. Le montage laisse la longueur du sentier, sa courbure et sa jonction exacte avec une rue indéterminées.
 - **Raccord avec le casino.** L’OVA fournit la coupe directe vers la machine. En 2011, la visite de la salle précède la vue du monument et le départ sur le chemin. Les deux montages situent les décors dans la même séquence de ville. L’entrée, le plan intérieur du monument et l’identité de l’enveloppe de la salle de jeu restent ouverts.
+
+## Arrivée à pied depuis Rubicuta
+
+Le sentier quitte les terrasses par l’ouest et remonte jusqu’à la lisière au sud de Dorias. La vue se resserre entre les troncs avant que les flèches apparaissent au-dessus du chemin. Une branche rejoint l’allée de Dorias en contournant l’édifice. Le tracé par le sud et la position des virages sont des choix de reconstruction.

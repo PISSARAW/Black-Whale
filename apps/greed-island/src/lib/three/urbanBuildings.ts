@@ -1,4 +1,6 @@
 import * as THREE from 'three'
+import { doriasTurretHall } from '../doriasTrailDetails'
+import { buildDoriasRoofTowers } from './atlasPlaces/tourelles-dorias'
 import { approachStairs } from '../urbanApproach'
 import {
   urbanDoor,
@@ -60,6 +62,10 @@ function roof(build: Build) {
     size: [width + 0.31, 0.17, depth + 0.29],
     color: accents.sill,
   })
+  if (build.lot.name === doriasTurretHall) {
+    put(build, { at: [0, height + 0.09, 0], size: [width + 0.18, 0.18, depth + 0.17], color })
+    return
+  }
   if (style === 'terrace') {
     put(build, { at: [0, height + 0.18, 0], size: [width + 0.21, 0.36, depth + 0.2], color })
     put(build, {
@@ -209,12 +215,21 @@ function drawParts(root: THREE.Group, parts: Part[]) {
   }
 }
 
+function addDoriasRoof(root: THREE.Group, { lot, base }: Build) {
+  if (lot.name !== doriasTurretHall) return
+  const towers = buildDoriasRoofTowers(lot.width, lot.depth)
+  towers.position.set(base.x, base.y + lot.height - 0.1, base.z)
+  towers.rotation.y = lot.angle ?? 0
+  root.add(towers)
+}
+
 export function addUrbanBuildings(root: THREE.Group, lots: UrbanLot[]) {
   const parts: Part[] = []
   for (const lot of lots) {
     const build = { lot, base: worldPoint(lot.center, urbanFloorHeight(lot)), parts }
     for (const piece of urbanShell(lot)) put(build, piece)
     roof(build)
+    addDoriasRoof(root, build)
     facade(build)
     for (const piece of urbanSections(lot)) put(build, piece)
     for (const piece of approachStairs(lot)) put(build, piece)

@@ -5,6 +5,7 @@ import {
   bunzen,
   chaseFork,
   duelPit,
+  doriasWoodsCrossing,
   firstHalt,
   hisokaBank,
   killuaHamlet,
@@ -84,7 +85,7 @@ export const localLandmarks = [
   landmark(['87', 'Aile des trois cartes', 'field'], offset(castleGoal, 0.65, -3.4)),
   landmark(['repere-s', 'Étapes anonymes vers le lac', 'field'], mapPoint([353, 595])),
   landmark(['repere-e', 'Repère oriental anonyme', 'field'], mapPoint([540, 633])),
-  landmark(['58', 'Chemin boisé des tourelles', 'grove'], mapPoint([325, 784])),
+  landmark(['58', 'Chemin boisé des tourelles', 'grove'], doriasWoodsCrossing),
   landmark(['19', 'Quai de sortie', 'shore'], offset(port, -2.4, 1.85)),
   landmark(['24', 'Place de Limeiro', 'field'], offset(limeiro, 1.9, 6.6)),
 ]

@@ -17,7 +17,7 @@
   import { distance, walkable, type Point } from './terrain'
   import type { TourCharacter } from './tourCharacters'
   import { visitRoomAt } from './worldBuildings'
-  import { onRubicutaRamp } from './rubicutaApproach'
+  import { trailViewAt } from './trailView'
   import { cityArrival } from './townRoads'
   import { walkingPlace } from './islandWalk'
   import './island-scene.css'
@@ -90,7 +90,7 @@
   let artifacts = $derived(sceneArtifacts(expedition.book))
   let fallback = $state<IslandMap>()
   let surveying = $state(false)
-  let eyeLevel = $derived(!surveying && Boolean(onRubicutaRamp(expedition.position) || visitRoomAt(expedition.position)))
+  let eyeLevel = $derived(!surveying && Boolean(trailViewAt(expedition.position) || visitRoomAt(expedition.position)))
   let mouse = $state<'available' | 'locked' | 'tracking' | 'drag'>('available')
   let nen = $state.raw(createIslandNen())
   let nenMessage = $state('')

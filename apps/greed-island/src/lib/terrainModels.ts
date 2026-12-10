@@ -13,6 +13,7 @@ import {
 } from './atlasGroundLayout'
 
 import { wolfTrailTrees } from './wolfTrailTrees'
+import { doriasTrailTrees } from './doriasTrailDetails'
 import { shisoMarketPier, shisoMarketPosts } from './shisoTrailEntry'
 
 export const rubicutaScale = 0.72
@@ -89,6 +90,7 @@ function obstruction(
 
 const { galleries, practiceWall, meeting, soufrabiCanyon, goreinu } = continuousModels
 const footprints = [
+  ...doriasTrailTrees.map(({ center, height }) => ({ center, width: 0.42, depth: 0.42, height })),
   ...shisoMarketPosts.map((center) => ({ center, ...shisoMarketPier })),
   ...wolfTrailTrees.map(({ center, radius, height }) => ({
     center,

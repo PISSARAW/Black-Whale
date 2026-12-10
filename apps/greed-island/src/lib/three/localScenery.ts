@@ -8,6 +8,7 @@ import { belongsTo, inhabitedBuildings } from '../worldBuildings'
 import { addAtlasGroundModels } from './atlasGroundModels'
 import { clearInteriorSpace } from './clearInteriorSpace'
 import { buildWolfTrailForest } from './wolfTrailForest'
+import { buildDoriasTrailScenery } from './doriasTrailScenery'
 import { markAtlasModel } from './atlasPlacement'
 import { build as buildVillage } from './atlasPlaces/bourg-abandonne'
 import { build as buildCanyon } from './atlasPlaces/canyon-soufrabi'
@@ -170,7 +171,7 @@ export function makeLocalScenery(scene: THREE.Scene) {
   clearVegetationFromBuildings(group)
   const wolfTrail = buildWolfTrailForest()
   clearInteriorSpace(wolfTrail, '53')
-  group.add(markAtlasModel(wolfTrail, '53'))
+  group.add(markAtlasModel(wolfTrail, '53'), markAtlasModel(buildDoriasTrailScenery(), '58'))
   for (const landmark of localLandmarks) {
     if (coastDistance(landmark.point) < 0.2) continue
     if (landmark.feature === 'shelter') shelter({ group, landmark })

@@ -170,7 +170,35 @@ export const masadoraPortTrail: Point[] = [
   { x: port.x - 2.4, y: port.y + 1.85 * aspect },
 ]
 
+export const doriasWoodsCrossing = mapPoint([325, 784])
+export const doriasTrailArrival = { x: dorias.x - 0.2, y: dorias.y + 4.5 * aspect }
+
+// Leave the terraces by their western end, then enter Dorias through the opening in the woods.
+export const rubicutaDoriasTrail: Point[] = [
+  rubicutaTerraceArrival,
+  { x: 124, y: 432 },
+  { x: 120, y: 432 },
+  { x: 116, y: 438 },
+  { x: 114, y: 438 },
+  { x: 112, y: 443 },
+  { x: 112, y: 450 },
+  { x: 116, y: 452 },
+  { x: 122, y: 456 },
+  { x: 122, y: 465 },
+  { x: 126, y: 471 },
+  { x: 127, y: 474 },
+  { x: 127.8, y: 476.95 },
+  { x: 129.45, y: 479.3 },
+  { x: 130.35, y: 476.5 },
+  { x: 130.55, y: 473.7 },
+  doriasWoodsCrossing,
+  { x: 128.1, y: 469 },
+  { x: 127.9, y: 466.65 },
+  doriasTrailArrival,
+]
+
 export const trailMapPoints = [
+  rubicutaDoriasTrail,
   shisoRubicutaTrail,
   shisoAntokibaTrail,
   antokibaMasadoraTrail,
@@ -180,6 +208,7 @@ export const trailMapPoints = [
 )
 
 const oldAntokibaAxis = [rubicuta, shiso, antokiba, rockyArea, mapPoint([349, 560]), masadora]
+const oldDoriasAxis = [rubicuta, dorias]
 const oldPortAxis = [masadora, mapPoint([318, 560]), mapPoint([303, 590]), port]
 
 export const routes: Point[][] = [
@@ -191,7 +220,7 @@ export const routes: Point[][] = [
   [aiai, { x: 89, y: 502 }, hisokaBank],
   [soufrabi, { x: 278, y: 329 }, caveShore],
   oldAntokibaAxis,
-  [rubicuta, dorias],
+  oldDoriasAxis,
   oldPortAxis,
   [dorias, mapPoint([276, 785]), aiai],
   ...Object.values(cityTrails).map(({ points }) => points),
@@ -204,6 +233,7 @@ export const cityTrailMapPoints = Object.values(cityTrails).map(({ points }) =>
 export const terrainRoutes = routes.flatMap((route) => {
   if (route === oldAntokibaAxis)
     return [shisoRubicutaTrail, shisoAntokibaTrail, antokibaMasadoraTrail]
+  if (route === oldDoriasAxis) return [rubicutaDoriasTrail]
   if (route === oldPortAxis) return [[masadora, masadoraPortTrail[0]], masadoraPortTrail]
   return [route]
 })

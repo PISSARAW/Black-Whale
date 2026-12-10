@@ -228,6 +228,7 @@
 .game-shell .sector-pad { z-index: 2; bottom: 4.3rem; left: var(--hud-gap); right: auto; }
 
 .game-shell .field-controls { bottom: var(--hud-top); left: var(--hud-gap); width: min(29rem, calc(100% - 2 * var(--hud-gap))); }
+.game-shell .field-controls:has(.field-panel) { z-index: 6; }
 .game-shell .field-buttons { width: auto; pointer-events: none; }
 .game-shell .field-buttons > * { pointer-events: auto; }
 .game-shell .field-buttons button { flex: 0 0 auto; max-width: 100%; min-height: 42px; padding: .4rem .68rem; border: 1px solid var(--edge); border-radius: .24rem; background: var(--hud-wall); color: var(--paper); }

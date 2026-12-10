@@ -30,6 +30,7 @@ export type FieldProp = {
   wild?: boolean
   inscription?: string
   source?: string
+  quest?: { id: string; site: string; index: number; option: number }
   motion?: { from: Point; at: number; height: number; duration: number; fall?: boolean }
   link?: [Point, Point]
   name: string

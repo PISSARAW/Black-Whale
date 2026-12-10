@@ -1,6 +1,7 @@
 import { restoreField } from './effects/state'
 import { createBook, freeCapacity, type Book, type Copy } from './book'
 import { cardsByNumber } from './catalogue'
+import { restoreQuests } from './quests/progress'
 
 function record(input: unknown): Record<string, unknown> {
   return input && typeof input === 'object' && !Array.isArray(input)
@@ -118,6 +119,10 @@ export function restoreBook(input: unknown): Book {
   const hex = record(saved.hex)
   const contact = record(saved.contact)
   book.field = restoreField(saved.field)
+  book.field.props = book.field.props.filter(({ quest }) => !quest)
+  book.quests = restoreQuests(record(saved.quests))
+  const purchases = record(saved.shopPurchases)
+  book.shopPurchases = { '39': integer(purchases['39'], 50), '52': integer(purchases['52'], 50) }
   book.jenny = integer(saved.jenny, 450_000)
   book.serial = integer(saved.serial)
   book.visited = strings(saved.visited)

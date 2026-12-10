@@ -37,6 +37,8 @@
   import { tourCharacters, type TourCharacterId } from '$lib/tourCharacters'
   import { roomAt } from '$lib/worldBuildings'
   import { visitDestination, worldSites } from '$lib/worldPassages'
+  import { sectorArrival, sectorEntranceAt } from '$lib/sectorEntrances'
+  import { cityAvenues } from '$lib/cityAvenues'
   import { portOffice } from '$lib/civicInteriors'
   import { recoverExpedition, persistExpedition } from '$lib/expeditionStorage'
   import { ignoreGameKey, isEditing } from '$lib/gameKeys'
@@ -45,7 +47,10 @@
 
   const defaultCharacter = tourCharacters[0]
   const departure = startExpedition().position
-
+  const rubicutaActivities = [
+    ['13', visitDestination('13')!],
+    ['38', visitDestination('38')!],
+  ] as const
   let expedition = $state(startExpedition())
   let selection = $state<TourCharacterId>(defaultCharacter.id)
   let exploring = $state(false)
@@ -69,7 +74,7 @@
   let sectorArtifact = $state.raw<FieldProp>()
   const stage: CardStage = { revision: () => cardCue?.at,
     locate(reach) {
-      if (sector && sectorView) return sectorView.cardPlacement(reach)
+      if (sector) return sectorView?.cardPlacement(reach) ?? { sector: sector.id, point: { x: 0, y: -2 } }
       return islandPlacement(expedition.position, heading, { bridgeOpen: expedition.bridgeOpen, reach })
     },
     emit(kind, id, { from, variant, spell, item } = {}) {
@@ -95,7 +100,8 @@
     if (room) return room.entry
     let closest: string | undefined
     let range = 2.45
-    for (const [id, point] of worldSites) {
+    const citySquares = cityAvenues().map(({ town, yard }) => [town, yard] as const)
+    for (const [id, point] of [...worldSites, ...rubicutaActivities, ...citySquares]) {
       if (id === '85') continue
       const gap = distance(expedition.position, point)
       if (gap >= range) continue
@@ -111,7 +117,7 @@
   )
   let locationName = $derived(sector?.name ?? interior ?? landmark?.label ?? ward?.name ?? place?.name ?? 'En exploration')
   let region = $derived(!sector ? ward?.plan.name : undefined)
-  let waypoint = $derived(destination ?? (cardSite ? worldSites.get(cardSite) : undefined))
+  let waypoint = $derived(destination ?? (cardSite ? visitDestination(cardSite) : undefined))
   let route = $derived(waypoint ? Math.atan2(waypoint.x - expedition.position.x, (expedition.position.y - waypoint.y) / (3 / 2)) : undefined)
   let liveSite = $derived(sector?.id ?? localVisit)
   let spellContext = $derived({
@@ -131,6 +137,8 @@
   let hasProgress = $derived(
     expedition.found.length > 0 ||
       book.serial > 0 ||
+      Object.keys(book.quests).length > 0 ||
+      Object.values(book.shopPurchases).some((purchases) => purchases > 0) ||
       book.outside ||
       expedition.position.x !== departure.x ||
       expedition.position.y !== departure.y,
@@ -142,18 +150,10 @@
   )
   let atClosedBridge = $derived(nearby === 'bridge' && !expedition.bridgeOpen)
   let canOpen = $derived(atClosedBridge && (invited || expedition.found.includes('tidal-key')))
-  let action = $derived(
-    availableCard
-      ? 'Fouiller le lieu'
-      : canOpen
-        ? invited
-          ? 'Présenter l’invitation du souverain'
-          : 'Présenter la carte du Parvis'
-        : atClosedBridge
-          ? 'Examiner le sceau'
-          : '',
-  )
-
+  let entrance = $derived(sectorEntranceAt(expedition.position))
+  let bridgeAction = $derived(invited ? 'Présenter l’invitation du souverain' : 'Présenter la carte du Parvis')
+  let action = $derived(entrance ? `Entrer · ${sectorEntry(entrance.entry)?.name}` : availableCard ? 'Fouiller le lieu' :
+    canOpen ? bridgeAction : atClosedBridge ? 'Examiner le sceau' : '')
   onMount(() => {
     expedition = recoverExpedition()
     cardSite = expedition.book.field.fields['repère-sort']
@@ -209,9 +209,9 @@
     if (sound) sound.playCue(interaction.kind, startVisual)
     else startVisual(performance.now())
   }
-
   function interact() {
-    if (card && availableCard) {
+    if (entrance) visitSector(entrance.entry)
+    else if (card && availableCard) {
       expedition.found.push(card.id)
       notice = `Carte trouvée · ${card.name}`
       showFeedback({ kind: 'card-collected', card: card.id })
@@ -264,7 +264,8 @@
     if (book.field.fields.passage === id) {
       visitSector(id)
       delete book.field.fields.passage
-    } else openSector(id)
+    } else if (sectorArrival(id)) visitSector(id)
+    else openSector(id)
     bookOpen = fieldOpen = false
   }
   function showSite(id: string) {
@@ -399,7 +400,7 @@
 <BookDrawer
   bind:open={bookOpen}
   {book}
-  context={spellContext}
+  context={spellContext} locate={openSector}
   message={cardMessage}
   report={reportCard}
   heal={() => scene?.healPlayer() ?? false}
@@ -407,7 +408,7 @@
 {#snippet siteCardActivities()}
   {#if liveSite}
     <CardActivities {book} site={liveSite} city={activeCity} now={clock} {stage}
-      report={reportCard} {openBook} leave={leaveByCard} />
+      report={reportCard} {openBook} close={() => fieldOpen = false} leave={leaveByCard} />
   {/if}
 {/snippet}
 {#snippet fieldControls()}

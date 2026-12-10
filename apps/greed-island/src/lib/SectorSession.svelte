@@ -7,7 +7,7 @@
   import type { Book } from './cards/book'
   import type { FieldProp } from './cards/effects/state'
   import type { TourCharacter } from './tourCharacters'
-  import { worldSites } from './worldPassages'
+  import { visitDestination } from './worldPassages'
   import type { Control, walkSector } from './three/sectors/walkSector'
 
   let {
@@ -174,7 +174,7 @@
       <h2 id="sector-title">{entry.name}</h2>
       <p>
         {interior ? 'Intérieur reconstitué' : board.title}
-        · {worldSites.has(entry.id) ? 'Échelle du jeu' : 'Position sur l’île indéterminée'}
+        · {visitDestination(entry.id) ? 'Relié à l’île' : 'Position sur l’île indéterminée'}
       </p>
     </div>
     <button onclick={onLeave}>Retour à l’île</button>

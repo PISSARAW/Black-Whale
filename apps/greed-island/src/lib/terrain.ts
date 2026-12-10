@@ -144,7 +144,7 @@ function gridEntries(grid: RouteGrid, { point, isClear }: Endpoint, arriving: bo
       const index = (z + dz) * grid.columns + x + dx
       const node = gridPoint(grid, index)
       const [from, to] = arriving ? [node, point] : [point, node]
-      if (clearSegment({ from, to, isClear })) entries.push(index)
+      if (clearSegment({ from, to, isClear }, waypointSpacing)) entries.push(index)
     }
   }
   return entries

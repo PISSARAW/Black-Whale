@@ -8,7 +8,7 @@ import { aspect, type Point } from '../../geography'
 import { distance, walkable } from '../../terrain'
 import type { FieldProp } from './state'
 import { choiceArtifacts } from './worldChoices'
-import { worldActors } from './worldActors'
+import { exchangeActors, worldActors } from './worldActors'
 import { caveReturn, sectorStations, villageOnIsland } from './worldStations'
 import { seaPassageProps } from './seaPassages'
 
@@ -220,7 +220,7 @@ export function sceneArtifacts(book: Book, sector?: string) {
     .map((prop) => dressArtifact(book, byKey, prop))
     .concat(choiceArtifacts(book, sector))
   return sector
-    ? [...props, ...sectorStations(book, sector)]
+    ? [...props, ...sectorStations(book, sector), ...exchangeActors(book, sector)]
     : [...props, ...seaPassageProps(book), ...caveReturn(book), ...worldActors(book), ...villageOnIsland(book), ...guideArtifact(book)]
 }
 

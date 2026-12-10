@@ -1,9 +1,13 @@
 <script lang="ts">
+  import QuestActivities from './quests/QuestActivities.svelte'
+  import TradeShop from './quests/TradeShop.svelte'
+  import { questSites } from './quests/catalogue'
+  import { tradeRareCards } from './quests/trade'
   import RewardCase from './RewardCase.svelte'
-  import { sealCase, selectedRewards } from './rewardCase'
+  import { hasCleared, sealCase, selectedRewards } from './rewardCase'
   import type { CardStage } from './effects/stage'
   import FieldActivities from './effects/FieldActivities.svelte'
-  import { availableParticipant } from './locations'
+  import { availableParticipant, exchangeOpponent, exchangeSite } from './locations'
   import { acquireSeaCave, convertVillagers, seaCaveOpen, waitForSeaCave } from './effects/challengeRewards'
   import Challenges from './Challenges.svelte'
   import { owned, removeCopy, type Book } from './book'
@@ -16,7 +20,7 @@
     exchangeSpells,
     helpVillage,
     meet,
-    playSlots, changeSlotMachine, slotsBroken,
+    playSlots, changeSlotMachine, slotsBroken, type SlotMachine,
     redeemVoucher,
     reward,
     sellGalgaida,
@@ -33,6 +37,7 @@
     now,
     report,
     openBook,
+    close,
     leave,
     stage,
   }: {
@@ -42,10 +47,11 @@
     now: number
     report: (message: string) => void
     openBook: () => void
+    close: () => void
     leave: () => void
     stage?: CardStage
   } = $props()
-  const challengeSites = new Set(['33', '59', '60', '67', '84'])
+  const challengeSites = new Set(['33', '59', '60', '67'])
   const activitySites = new Set([
     '15',
     '16',
@@ -62,26 +68,37 @@
     '19',
     '65',
     '53',
+    '62',
   ])
   let people = $derived(
     participants.filter(
       ({ id }) =>
-        cityFor(book, id)?.id === city &&
+        (exchangeOpponent(id) && !book.rivalMoves[id] ? site === exchangeSite : cityFor(book, id)?.id === city) &&
         !book.met.includes(id) &&
         availableParticipant(book, id, now),
     ),
   )
   let activeMeal = $derived(book.meal && book.meal.end > now ? book.meal : undefined)
   let ticket = $derived(book.free.find(({ id }) => id === '266'))
-  let isSite = $derived(activitySites.has(site) || challengeSites.has(site))
+  let isSite = $derived(
+    activitySites.has(site) || challengeSites.has(site) ||
+      questSites.has(site) || Object.keys(book.quests).length > 0,
+  )
   let elenaDialog = $state<HTMLDialogElement>()
 
-  function playMachine() {
-    const result = playSlots(book, Date.now())
+  const machines: { id: SlotMachine; name: string }[] = [
+    { id: 'mixed', name: 'Prix du casino' },
+    { id: 'rainbow', name: '079 · Diamant arc-en-ciel' },
+    { id: 'helmet', name: '090 · Casque de mémoire' },
+    { id: 'dice', name: '025 · Dé du risque' },
+  ]
+
+  function playMachine(machine: SlotMachine) {
+    const result = playSlots(book, Date.now(), machine)
     if (result.startsWith('7 ·') || result.startsWith('La machine')) {
       stage?.emit('use', '025', {
         item: { motion: 'machine', phase: 'use', action: 'Jouer à Dorias',
-          result, broken: slotsBroken(book), subject: 'dorias' },
+          result, broken: slotsBroken(book, machine), subject: 'dorias' },
       })
     }
     report(result)
@@ -119,6 +136,7 @@
     {:else if site === '39' || site === '52'}
       <h3>Comptoir d’échange</h3>
       <button onclick={() => report(sellGalgaida(book))}>Vendre un Galgaida · 30 000 J</button>
+      {#key site}<TradeShop {book} {site} {report} />{/key}
     {:else if site === '50'}
       <h3>Boutique de sorts</h3>
       <p>{book.jenny.toLocaleString('fr-FR')} J disponibles. Trois cartes tirées par paquet.</p>
@@ -166,7 +184,7 @@
       </p>
       <button onclick={() => report(buyPassage(book, Date.now()))}>Obtenir le billet 266</button>
       <button disabled={!ticket} onclick={leaveWithTicket}>Présenter ton billet à Elena</button>
-      {#if book.flags.includes('souverain')}
+      {#if hasCleared(book)}
         <button
           disabled={selectedRewards(book).length !== 3}
           onclick={() => elenaDialog?.showModal()}>Faire valider le coffret par Elena</button
@@ -187,14 +205,24 @@
     {:else if site === '57'}
       <h3>Machines à sous de Dorias</h3>
       <p>Trois 7 donnent une carte. Une chance sur 10 000 par partie avant l’effet du dé.</p>
-      {#if slotsBroken(book)}
-        <p>Les rouleaux sont brisés. Cette machine est hors service.</p>
-        <button onclick={() => report(changeSlotMachine(book))}>Passer à une autre machine</button>
-      {:else}
-        <button onclick={playMachine}>Jouer · 50 J</button>
-      {/if}
+      {#each machines as machine (machine.id)}
+        <div>
+          <span>{machine.name}</span>
+          {#if slotsBroken(book, machine.id)}
+            <button onclick={() => report(changeSlotMachine(book, machine.id))}>Passer à une autre machine · {machine.name}</button>
+          {:else}
+            <button onclick={() => playMachine(machine.id)}>{machine.id === 'mixed' ? 'Jouer · 50 J' : `Jouer · ${machine.name} · 50 J`}</button>
+          {/if}
+        </div>
+      {/each}
       <button onclick={() => report(tradePasses(book, Date.now()))}>Échanger un philtre 064 contre un laissez-passer</button>
+      <button onclick={() => report(tradePasses(book, Date.now(), '066'))}>Accepter l’autre offre de Kazsule · 066 contre 064</button>
       {#if book.luck}<p>Le prochain tirage reçoit l’effet du dé.</p>{/if}
+    {:else if site === '62'}
+      <h3>L’offre de Tsezguerra</h3>
+      <p>La Parcelle de forêt, la Grotte de disparition et le Dragon miniature sont proposés en lot. En face, le Jade des ténèbres.</p>
+      <button onclick={() => report(tradeRareCards(book, false, Date.now()))}>Céder le 073 contre 001, 005 et 051</button>
+      <button onclick={() => report(tradeRareCards(book, true, Date.now()))}>Céder 001, 005 et 051 contre le 073</button>
     {:else if site === '68'}
       <h3>Entrée de la grotte sous-marine</h3>
       <p>
@@ -211,10 +239,11 @@
     {:else if site === '85'}
       <h3>Dwun et List</h3>
       <button
-        disabled={!owned(book).some(({ id }) => id === '110')}
+        disabled={!owned(book).some(({ id, original }) => id === '110' && original !== '1020')}
         onclick={() => report(claimRuler(book, Date.now()))}>Présenter ton invitation</button
       >
     {/if}
+    <QuestActivities {book} {site} {now} {stage} {report} {close} />
     <FieldActivities {book} {site} {report} {stage} />
     {#each people as person (person.id)}
       <button onclick={() => report(meet(book, person.id))}>Rencontrer {person.name}</button>

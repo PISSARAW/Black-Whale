@@ -65,6 +65,12 @@ export async function playTerrainAudit() {
     if (distance(expedition.position, point) > 0.0001) throw Error('Arrivée incomplète')
   }
 
+  window.walkFromTrainingWallToGalleries = () => {
+    const wall = localLandmarks.find(({ entry }) => entry === '46').point
+    walkTo(wall)
+    walkTo(worldSites.get('45'))
+  }
+
   window.visitAtlasSite = (id) => {
     if (id === '85' && !expedition.bridgeOpen) {
       walkTo(places.bridge)

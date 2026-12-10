@@ -3,6 +3,7 @@
   import FieldJournal from './effects/FieldJournal.svelte'
   import { presentRival } from './effects/spellManifestations'
   import { gainInScene } from './effects/stage'
+  import QuizCompetition from './QuizCompetition.svelte'
   import CardDetail from './CardDetail.svelte'
   import {
     cashSlots,
@@ -39,6 +40,7 @@
     message,
     report,
     heal,
+    locate,
   }: {
     open: boolean
     book: Book
@@ -46,9 +48,10 @@
     message: string
     report: (message: string) => void
     heal: () => boolean
+    locate: (site: string) => void
   } = $props()
 
-  type Tab = 'specified' | 'free' | 'pending' | 'material' | 'catalogue' | 'players' | 'journal'
+  type Tab = 'specified' | 'free' | 'pending' | 'material' | 'catalogue' | 'players' | 'journal' | 'competition'
   const tabs: { id: Tab; name: string }[] = [
     { id: 'specified', name: 'Poches imposées' },
     { id: 'free', name: 'Poches libres' },
@@ -56,6 +59,7 @@
     { id: 'material', name: 'Objets' },
     { id: 'catalogue', name: 'Catalogue' },
     { id: 'players', name: 'Rencontres' },
+    { id: 'competition', name: 'Compétition' },
     { id: 'journal', name: 'Carnet de terrain' },
   ]
   const blankCopy: Copy = { key: -1, id: '' }
@@ -148,7 +152,10 @@
 <dialog
   class="greed-book"
   bind:this={dialog}
-  onclose={() => (open = false)}
+  oncancel={(event) => {
+    event.preventDefault()
+    open = false
+  }}
   aria-labelledby="book-title"
 >
   <header class="book-header">
@@ -170,6 +177,9 @@
         {item.name}{item.id === 'pending' && book.pending.length ? ` (${book.pending.length})` : ''}
       </button>
     {/each}
+  </div>
+  <div hidden={tab !== 'competition'}>
+    <QuizCompetition {book} {report} />
   </div>
   {#if message}<p class="book-message" role="status">{message}</p>{/if}
   {#if book.hex}
@@ -218,7 +228,11 @@
       {/each}
     </div>
   {:else if tab === 'journal'}
-    <FieldJournal {book} now={context.now} {report} />
+    <FieldJournal {book} now={context.now} {report} locate={(site) => {
+      context.showSite(site)
+      locate(site)
+      open = false
+    }} />
   {:else if tab === 'players'}
     <div class="pending-section">
       {#each participants.filter(({ id }) => book.met.includes(id)) as person (person.id)}
@@ -253,7 +267,7 @@
         <p>Les joueurs rencontrés dans les secteurs s’inscrivent ici.</p>
       {/each}
     </div>
-  {:else}
+  {:else if tab !== 'competition'}
     <div class="book-content">
       <section class="book-index" aria-label="Liste des cartes">
         {#if tab === 'specified'}
@@ -273,7 +287,7 @@
               Le Caveau de Riquewihr, à Antokiba, propose le défi du Galgaida.
             </p>{/if}
           {#if completeSet(book)}<p>
-              Les cartes 001–099 sont réunies. Le quiz est disponible à Shiso.
+              Les cartes 001–099 sont réunies. Ouvre Compétition pour disputer le quiz.
             </p>{/if}
         {:else if tab === 'free'}
           {#if book.jenny}<p>

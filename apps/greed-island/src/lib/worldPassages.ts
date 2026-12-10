@@ -31,6 +31,7 @@ import { shopFixtures } from './shopInteriors'
 import { streetInterior } from './streetInteriors'
 import { harborInterior } from './harborInteriors'
 import { grandInterior, limeiroCastle } from './grandInteriors'
+import { sectorArrival } from './sectorEntrances'
 
 type Building = (typeof buildings)[number]
 
@@ -151,7 +152,7 @@ const officeStop = arrival(officeEntrance)
 export function visitDestination(id: string) {
   if (id === '13') return rubicutaTerraceArrival
   if (id === '38') return rubicutaParapetArrival
-  return id === portOffice.visit ? officeStop : worldSites.get(id)
+  return id === portOffice.visit ? officeStop : sectorArrival(id) ?? worldSites.get(id)
 }
 
 const visitEntrances = [

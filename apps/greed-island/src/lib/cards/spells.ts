@@ -1,3 +1,4 @@
+import { recordPilotJourney } from './quests/progress'
 import { presentSpell } from './effects/spellManifestations'
 import { belowLimit, cardPage, count, owned, removeCopy } from './book'
 import { acceptsRecycle, cardsByNumber, catalogue, imposed, titleOf } from './catalogue'
@@ -145,9 +146,10 @@ export function canCast(context: SpellContext) {
   return !needsDetail.has(id) || validDetail(context)
 }
 
-function moveToSelected({ book, target, travel }: SpellContext) {
+function moveToSelected({ book, copy, city, target, travel }: SpellContext) {
   const destination = cities.find(({ id }) => id === target) ?? cityFor(book, target)
   if (!destination) return unavailable('Aucune destination disponible.')
+  recordPilotJourney(book, copy.id, city, destination.id)
   travel(destination.point)
   return done(`Arrivée · ${destination.name}.`)
 }
@@ -158,6 +160,7 @@ function groupMove(context: SpellContext) {
   if (!destination) return unavailable('Aucune destination disponible.')
   const followers = playerOptions(context, true)
   for (const { id } of followers) context.book.rivalMoves[id] = destination.id
+  recordPilotJourney(context.book, '1039', context.city, destination.id, followers.length)
   context.travel(destination.point)
   return done(
     `Accompagnement · ${destination.name}${followers.length ? ` avec ${followers.map(({ name }) => name).join(', ')}` : ''}.`,

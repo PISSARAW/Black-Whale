@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Book } from './book'
   import { titleOf } from './catalogue'
-  import { eligibleRewards, isRewardGalleryItem, openReward, toggleReward } from './rewardCase'
+  import { eligibleRewards, hasCleared, isRewardGalleryItem, openReward, toggleReward } from './rewardCase'
 
   let { book, report }: { book: Book; report: (message: string) => void } = $props()
   let gallery = $derived([
@@ -38,7 +38,7 @@
   </section>
 {:else if !book.outside}
   <h3>Coffret des trois cartes</h3>
-  {#if book.flags.includes('souverain')}
+  {#if hasCleared(book)}
     <p>Choisis trois cartes imposées. Elena validera le coffret au port.</p>
     <p>{book.exportKeys.length}/3 sélectionnées.</p>
     <div class="reward-picker">
@@ -55,7 +55,7 @@
       {/each}
     </div>
   {:else}
-    <p>Le coffret s’ouvre après la remise de la Bénédiction du souverain.</p>
+    <p>Le coffret s’ouvre quand les 100 cartes authentiques sont rangées dans leurs poches imposées.</p>
   {/if}
 {/if}
 

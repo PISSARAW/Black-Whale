@@ -48,6 +48,7 @@ function questFixture(spec) {
   if (spec.id === '027') book.free.push({ key: ++book.serial, id: '064' })
   if (['075', '163', '263'].includes(spec.id)) prepareVillage(draft)
   if (spec.id === '002') book.flags = book.flags.filter((flag) => flag !== 'razor')
+  if (spec.id === '110') book.flags = book.flags.filter((flag) => flag !== 'quiz-vainqueur')
   if (spec.id === '000') book.flags = book.flags.filter((flag) => flag !== 'souverain')
   return draft
 }
@@ -64,8 +65,22 @@ function prepareVillage({ id, book }) {
 
 async function tide(page) {
   await enter(page, '67')
-  await click(page, 'Rassembler les quinze participants')
-  for (let i = 0; i < 3; i++) await sequence(page, ['Tirer', 'Réceptionner le retour'])
+  await sequence(page, [
+    'Joueurs de Shiso · 6', 'Goreinu et Hisoka · 2', 'Équipe de Tsezguerra · 4',
+    'Défier les pirates', 'Bloquer son bras au corps à corps',
+    'Corriger la trajectoire avec le Nen', 'Stabiliser le ballon avant le tir', 'Dévier sa charge',
+    'Gon', 'Killua', 'Biscuit', 'Goreinu', 'Hisoka', 'Kess', 'Barry', 'Nina',
+  ])
+  await activities(page).getByLabel('Joueur extérieur').selectOption('Nina')
+  await click(page, 'Lancer l’entre-deux')
+  await activities(page).getByLabel('Cible').selectOption('Razor')
+  await sequence(page, ['Jajanken avec Killua', 'Réception à trois'])
+  for (let number = 1; number <= 6; number++) {
+    await activities(page).getByLabel('Cible').selectOption(`Diable nº ${number}`)
+    await sequence(page, ['Tir direct', number % 3 === 2 ? 'Bloquer le tir' : 'Réception à trois'])
+  }
+  await activities(page).getByLabel('Cible').selectOption('Razor')
+  await sequence(page, ['Jajanken avec Killua', 'Renvoyer le rebond avec le Bungee Gum'])
   await enter(page, '68')
   await openActivities(page)
   if (await activities(page).getByRole('button', { name: 'Attendre la marée du matin' }).isVisible())
@@ -77,6 +92,16 @@ async function chooseContest(page, contest) {
   await click(page, contest)
   await click(page, 'Observer avec le Gyô')
   await click(page, /aura repérée/)
+}
+
+async function september(page) {
+  await click(page, /Concours de septembre/)
+  await sequence(page, [
+    'Observer la main', 'Feuille', 'Pierre',
+    'Observer la main', 'Ciseaux', 'Ciseaux',
+    'Observer la main', 'Pierre', 'Feuille',
+    'Recevoir l’Épée de vérité',
+  ])
 }
 
 async function poker(page) {
@@ -109,12 +134,20 @@ const quests = {
   '046': ['60', mansion],
   '053': ['59', (page) => sequence(page, ['Attendre le crépuscule', 'Frapper le tronc et capturer les lucanes'])],
   '075': ['15', cure],
-  '083': ['33', (page) => chooseContest(page, /Concours de septembre/)],
+  '083': ['33', september],
   '084': ['33', (page) => chooseContest(page, /Concours de janvier/)],
   '102': ['50', exchange],
-  '110': ['84', (page) => sequence(page, [
-    'Commencer le quiz', 'Les 40 sorts', 'Réunir 15 joueurs', 'Le Collier du Paladin',
-  ])],
+  '110': ['84', async (page) => {
+    await page.keyboard.press('b')
+    const book = page.getByRole('dialog', { name: 'Classeur' })
+    await pressControl(book.getByRole('button', { name: 'Compétition', exact: true }))
+    await pressControl(book.getByRole('button', { name: 'Disputer le quiz contre les rivaux simulés' }))
+    for (let index = 0; index < 100; index++) {
+      const answer = (index * 7 + Math.floor(index / 5)) % 5
+      await pressControl(book.locator(`[data-quiz-option="${answer}"]`))
+    }
+    await pressControl(book.getByRole('button', { name: 'Fermer le classeur' }))
+  }],
   '163': ['15', async (page) => {
     await click(page, 'Offrir de l’argent et des vêtements · 80 000 J')
     await enter(page, '16')

@@ -12,6 +12,7 @@ import {
 import { mapPlaces, places } from '../island'
 import { offset } from '../placeLayout'
 import { worldTrails } from '../worldPassages'
+import { sectorEntrances } from '../sectorEntrances'
 import { coastDistance } from '../terrainField'
 import { dock } from '../portDock'
 import { fountainCenter } from '../terrainModels'
@@ -138,7 +139,7 @@ function fountain(scene: THREE.Scene) {
 }
 
 function trailEntrances(scene: THREE.Scene) {
-  for (const { entry, point, label } of worldTrails) {
+  for (const { entry, point, label } of [...worldTrails, ...sectorEntrances]) {
     if (entry === '20' || entry === '24') continue
     const sign = guideSign({ label, arrow: '↑', width: 2.25, color: '#624c36' })
     const signPoint =

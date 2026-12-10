@@ -1,5 +1,6 @@
 import { startField, type FieldState } from './effects/state'
 import { cardsByNumber, titleOf } from './catalogue'
+import type { QuestProgress } from './quests/progress'
 import type { Placement } from './effects/stage'
 
 export type Copy = { key: number; id: string; original?: string; corrupt?: boolean }
@@ -14,6 +15,8 @@ export type Material = Copy & {
 }
 export type Book = {
   serial: number
+  quests: Record<string, QuestProgress>
+  shopPurchases: Record<string, number>
   field: FieldState
   specified: Copy[]
   free: Copy[]
@@ -47,6 +50,8 @@ export const storageTime = 60_000
 export function createBook(): Book {
   return {
     serial: 0,
+    quests: {},
+    shopPurchases: {},
     field: startField(),
     specified: [],
     free: [],

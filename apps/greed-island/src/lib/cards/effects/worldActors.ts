@@ -1,6 +1,6 @@
 import type { Book } from '../book'
 import { cardsByNumber, titleOf } from '../catalogue'
-import { cities, participants } from '../locations'
+import { cities, exchangeOpponent, exchangeRivals, exchangeSite, participants } from '../locations'
 import { shiso } from '../../geography'
 import { worldSites } from '../../worldPassages'
 import { offset } from '../../placeLayout'
@@ -29,6 +29,7 @@ function watchedPages(book: Book, id: string) {
 function participantsOnIsland(book: Book): FieldProp[] {
   if (book.field.fields.isolement) return []
   return participants.flatMap((person, index) => {
+    if (exchangeOpponent(person.id) && !book.rivalMoves[person.id]) return []
     const point = participantPosition(book, person.id)
     if (
       !point ||
@@ -110,4 +111,21 @@ function rocksOnIsland(book: Book): FieldProp[] {
 
 export function worldActors(book: Book) {
   return [...participantsOnIsland(book), ...wildCreatures(book), ...rocksOnIsland(book)]
+}
+
+export function exchangeActors(book: Book, sector: string): FieldProp[] {
+  if (sector !== exchangeSite || book.field.fields.isolement) return []
+  return exchangeRivals.flatMap((person, index) => {
+    if (book.rivalMoves[person.id] || book.field.fields[`lien-coupé:${person.id}`]) return []
+    return [{
+      key: -610 - index,
+      id: person.id,
+      actor: person.id,
+      form: 'person',
+      name: person.name,
+      size: 1.04,
+      point: { x: (index - 1.5) * 1.6, y: 1.8 },
+      inscription: watchedPages(book, person.id),
+    }]
+  })
 }

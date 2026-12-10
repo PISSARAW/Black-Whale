@@ -8,6 +8,8 @@
     "build": "vite build",
     "check:cards": "svelte-kit sync && node scripts/check-card-play.mjs",
     "check:cards:browser": "node scripts/run-card-browser.mjs",
+    "check:quests:browser": "node scripts/run-card-browser.mjs quests-all",
+    "check:quests:fresh": "node scripts/run-card-browser.mjs quests-fresh",
     "check:terrain-atlas": "node scripts/check-terrain-atlas.mjs",
     "check:terrain-in-game": "svelte-kit sync && node scripts/check-terrain-in-game.mjs",
     "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",

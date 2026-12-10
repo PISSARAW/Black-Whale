@@ -5,6 +5,7 @@
   import MasterTrial from './MasterTrial.svelte'
   import CardDetail from '../CardDetail.svelte'
   import Conversation from './Conversation.svelte'
+  import { readQuestMarker } from '../quests/progress'
   import { meet } from '../activities'
   import { storePending, type Copy } from '../book'
   import { cardsByNumber, titleOf } from '../catalogue'
@@ -132,6 +133,10 @@
       return
     }
     if (preparing) return castAtActor(artifact)
+    if (artifact.quest) {
+      report(readQuestMarker(book, artifact.quest, context.site, Date.now(), context.stage))
+      return
+    }
     const action = actionForArtifact({ ...context, heal }, artifact, beginAim)
     if (action) {
       report(action.run() ?? '')

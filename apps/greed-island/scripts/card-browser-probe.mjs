@@ -1,5 +1,24 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
+// The fresh-expedition suite only observes state. Every change goes through the game.
+export function installFreshProbe(filename) {
+  const page = readFileSync(filename, 'utf8')
+  const anchor = '  const useArtifact'
+  if (!page.includes(anchor)) throw new Error(`Point d’insertion absent · ${anchor}`)
+  writeFileSync(filename, page.replace(anchor, `  $effect(() => {
+    Object.assign(window, { cardAudit: {
+      status() {
+        return {
+          book: $state.snapshot(book), position: $state.snapshot(expedition.position),
+          notice, message: cardMessage, site: liveSite, sector: sector?.id, entrance: entrance?.entry,
+          props: sceneArtifacts(book, sector?.id).map(({ key }) => ({ key })),
+        }
+      },
+    } })
+  })
+  const useArtifact`))
+}
+
 // Install only in a disposable copy. The probe positions the camera and prepares prerequisites.
 // Card actions run through the tree rendered by the actual game.
 export function installProbe(filename) {
@@ -8,8 +27,9 @@ export function installProbe(filename) {
     if (!page.includes(anchor)) throw new Error(`Point d’insertion absent · ${anchor}`)
     page = page.replace(anchor, next)
   }
-  replace("  import './island.css'", "  import { participantPosition } from '$lib/cards/effects/worldActors'\n  import './island.css'")
-  replace('  let nearArtifact = $derived(', '  let auditFocus = $state<number>()\n  let nearArtifact = $derived(auditFocus !== undefined ? sceneArtifacts(book, sector?.id).find((prop) => prop.key === auditFocus) : ')
+  replace("  import './island.css'", "  import { participantPosition } from '$lib/cards/effects/worldActors'\n  import { cityArrival } from '$lib/townRoads'\n  import './island.css'")
+  replace('  let nearArtifact = $derived(', '  let auditFocus = $state<number>()\n  let auditWaypoint: Point | undefined\n  let nearArtifact = $derived(auditFocus !== undefined ? sceneArtifacts(book, sector?.id).find((prop) => prop.key === auditFocus) : ')
+  replace('      destination = { ...point }', '      auditWaypoint = { ...point }\n      destination = { ...point }')
   replace('  const useArtifact', `  $effect(() => {
     Object.assign(window, { cardAudit: {
       reset(data: { id: string; key: number; book: typeof expedition.book; site?: string }) {
@@ -18,6 +38,7 @@ export function installProbe(filename) {
         sector = undefined
         destination = undefined
         auditFocus = undefined
+        auditWaypoint = undefined
         cardCue = undefined
         cardMessage = ''
         const place = data.id === '102' ? '50' : data.id === '266' ? '54' : undefined
@@ -32,11 +53,19 @@ export function installProbe(filename) {
       setLuck(luck: typeof book.luck) { book.luck = luck },
       focus(key?: number) { auditFocus = key },
       enter(site: string) { visitSector(site) },
+      arriveAtWaypoint() {
+        if (!auditWaypoint) return
+        const point = cityArrival(auditWaypoint) ?? auditWaypoint
+        auditWaypoint = undefined
+        destination = undefined
+        if (scene) scene.relocateWithCard(point)
+        else move(point)
+      },
       back() { sector = undefined; destination = undefined; auditFocus = undefined },
       readyForWater() { book.field.offset += 120_500 },
       status() {
         return {
-          book: $state.snapshot(book), cue: cardCue, message: cardMessage, site: liveSite, sector: sector?.id,
+          book: $state.snapshot(book), position: $state.snapshot(expedition.position), notice, waypoint: auditWaypoint, cue: cardCue, message: cardMessage, site: liveSite, sector: sector?.id, entrance: entrance?.entry,
           props: sceneArtifacts(book, sector?.id).map(({ key, id, materialKey, actor, copyKey, station, choice, wild }) =>
             ({ key, id, materialKey, actor, copyKey, station, choice, wild })),
         }

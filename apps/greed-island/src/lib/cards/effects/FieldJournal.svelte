@@ -1,9 +1,10 @@
 <script lang="ts">
+  import QuestJournal from '../quests/QuestJournal.svelte'
   import { changeBalance, type Book } from '../book'
   import { waitInField } from './play'
   import { day, gameTime, hour, resource, stockNames } from './state'
 
-  let { book, now, report }: { book: Book; now: number; report: (message: string) => void } =
+  let { book, now, report, locate }: { book: Book; now: number; report: (message: string) => void; locate: (site: string) => void } =
     $props()
   let field = $derived(book.field)
   let clock = $derived(gameTime(field, now))
@@ -47,6 +48,7 @@
         >{/if}
     {/if}
   </header>
+  {#if !book.outside}<QuestJournal {book} {locate} />{/if}
   {#if field.jobs.length || Object.keys(field.conditions).length}
     <section>
       <h4>Activités et effets en cours</h4>
@@ -90,7 +92,7 @@
     <section>
       <h4>Objets déployés et compagnons</h4>
       <ul>
-        {#each field.props as prop (prop.key)}<li>Ex. {prop.key} · {prop.name}</li>{/each}
+        {#each field.props.filter(({ quest }) => !quest) as prop (prop.key)}<li>Ex. {prop.key} · {prop.name}</li>{/each}
       </ul>
     </section>
   {/if}

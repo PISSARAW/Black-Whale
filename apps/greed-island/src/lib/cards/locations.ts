@@ -15,6 +15,7 @@ import { offset } from '../placeLayout'
 import { distance, walkable, type Point } from '../terrain'
 import type { Book } from './book'
 import { urbanWardAt } from '../urbanLayout'
+import { quests } from './quests/catalogue'
 
 export const cities = [
   { id: '12', name: 'Antokiba', board: 'antokiba', point: antokiba },
@@ -27,19 +28,33 @@ export const cities = [
   { id: '24', name: 'Limeiro', board: 'limeiro', point: limeiro },
 ]
 
+export const exchangeRivals = [
+  { id: 'tsz', name: 'Tsezguerra', city: '18', inventory: ['065', '080'] },
+  { id: 'barry', name: 'Barry', city: '18', inventory: ['042', '053'] },
+  { id: 'rod', name: 'Rodriot', city: '18', inventory: ['024', '029'] },
+  { id: 'kess', name: 'Kess', city: '18', inventory: ['085', '085'] },
+]
+export const exchangeSite = '62'
+
+export function exchangeOpponent(id: string) {
+  return exchangeRivals.some((rival) => rival.id === id)
+}
+
 export const participants = [
   { id: 'lat', name: 'Latarza', city: '12', inventory: ['1001', '1009', '1027', '21449'] },
   { id: 'mot', name: 'Motaricke', city: '18', inventory: ['1007', '1032', '607', '039'] },
   { id: 'gor', name: 'Goreinu', city: '22', inventory: ['1019', '1039', '1040', '052'] },
   { id: 'his', name: 'Hisoka', city: '23', inventory: ['003', '1217', '1039'] },
+  ...exchangeRivals,
 ]
 
 export const finds: Record<string, string> = {
-  '001': '93',
+  ...Object.fromEntries(quests.map(({ id, steps }) => [id, steps[0].site])),
+  '001': '94',
   '002': '68',
   '004': '96',
   '005': '97',
-  '006': '98',
+  '006': '48',
   '008': '99',
   '009': '100',
   '017': '50',

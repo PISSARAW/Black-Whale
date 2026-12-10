@@ -2,7 +2,7 @@ import { shiso, type Point } from '../geography'
 import { distance } from '../terrain'
 import type { Book, Copy } from './book'
 import { cardsByNumber, catalogue, titleOf } from './catalogue'
-import { availableParticipant, cities, finds, participants, randomLandings } from './locations'
+import { availableParticipant, cities, exchangeOpponent, exchangeSite, finds, participants, randomLandings } from './locations'
 import { randomFrom } from './activities'
 
 export type SpellContext = {
@@ -33,10 +33,11 @@ export function cityFor(book: Book, id: string) {
 }
 
 export function visiblePlayers(
-  context: Pick<SpellContext, 'book' | 'position' | 'city' | 'inSector'>,
+  context: Pick<SpellContext, 'book' | 'position' | 'city' | 'site' | 'inSector'>,
 ) {
   return participants.filter(({ id }) => {
     if (!availableParticipant(context.book, id, Date.now())) return false
+    if (exchangeOpponent(id) && !context.book.rivalMoves[id]) return context.site === exchangeSite
     const city = cityFor(context.book, id)
     return (
       city &&

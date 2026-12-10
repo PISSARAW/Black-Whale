@@ -99,7 +99,7 @@ button.mouse-control:hover {
   left: 12px;
   bottom: 12px;
   display: none;
-  grid-template-areas: '. forward .' 'left back right';
+  grid-template-areas: '. forward run' 'left back right';
   gap: 5px;
 }
 
@@ -126,6 +126,10 @@ button.mouse-control:hover {
 
 .direction-pad .forward {
   grid-area: forward;
+}
+
+.direction-pad .run-forward {
+  grid-area: run;
 }
 
 .direction-pad .back {

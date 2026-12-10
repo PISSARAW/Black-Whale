@@ -145,6 +145,24 @@ function lighting(root: THREE.Group) {
   }
 }
 
+function fitGymShoreline(coastline: THREE.Object3D, origin: THREE.Vector3) {
+  const bounds = new THREE.Box3()
+  for (const object of coastline.children) {
+    if (!(object instanceof THREE.Mesh)) continue
+    object.position.set(object.position.x * 0.65, 0, object.position.z * 0.7)
+    object.scale.multiplyScalar(0.65)
+    bounds.setFromObject(object)
+    const side = Math.sign(object.position.x) || 1
+    const nearWall = side < 0 ? -bounds.max.x : bounds.min.x
+    if (bounds.min.z < gym.depth / 2 && bounds.max.z > -gym.depth / 2) {
+      object.position.x += side * Math.max(0, gym.width / 2 + 0.32 - nearWall)
+    }
+    const { x, z } = object.position
+    const terrain = foundationHeight(groundPoint(origin.x + x, origin.z + z))
+    object.position.y = terrain - origin.y - bounds.min.y + 0.035
+  }
+}
+
 function addRazorReference(root: THREE.Group) {
   const source = buildRazorAtlas()
   const section = (name: string) => source.getObjectByName(name)!
@@ -176,17 +194,7 @@ function addRazorReference(root: THREE.Group) {
   towers.position.set(1, 4.7, -4.22)
 
   const coastline = section('Rochers et chemin du phare')
-  for (const object of coastline.children) {
-    if (!(object instanceof THREE.Mesh)) continue
-    const px = object.position.x * 0.65
-    const pz = object.position.z * 0.7
-    const height =
-      foundationHeight(groundPoint(root.position.x + px, root.position.z + pz)) - root.position.y
-    object.geometry.computeBoundingBox()
-    object.scale.multiplyScalar(0.65)
-    const bottom = object.geometry.boundingBox!.min.y * object.scale.y
-    object.position.set(px, height - bottom + 0.035, pz)
-  }
+  fitGymShoreline(coastline, root.position)
 
   const seaLight = section('Faisceau, reflet et clapot de Razor')
   const [beam, reflection, ...ripples] = seaLight.children

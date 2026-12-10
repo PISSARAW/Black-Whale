@@ -138,20 +138,22 @@ function fountain(scene: THREE.Scene) {
   scene.add(markAtlasModel(root, '66'))
 }
 
+function trailSignPoint(point: Point, entry: string, inCaveauAlley: boolean) {
+  if (entry === '12') return offset(point, 0.48, 3.05)
+  const side = inCaveauAlley ? 0.18 : entry === '14' ? 0.03 : -1.45
+  return offset(point, side, 0.19)
+}
+
 function trailEntrances(scene: THREE.Scene) {
   for (const { entry, point, label } of [...worldTrails, ...sectorEntrances]) {
     if (entry === '20' || entry === '24') continue
-    const sign = guideSign({ label, arrow: '↑', width: 2.25, color: '#624c36' })
-    const signPoint =
-      entry === '12'
-        ? offset(point, 0.48, 3.05)
-        : offset(point, entry === '14' ? 0.03 : -1.45, 0.19)
-    sign.position.copy(worldPoint(signPoint))
-    const markerSpread = entry === '12' ? 0.66 : 1
-    const right = worldPoint(offset(point, markerSpread, 0))
-    const left = worldPoint(offset(point, -markerSpread, 0))
+    const inCaveauAlley = entry === '61' || entry === '101'
+    const sign = guideSign({ label, arrow: '↑', width: inCaveauAlley ? 1.65 : 2.25, color: '#624c36' })
+    sign.position.copy(worldPoint(trailSignPoint(point, entry, inCaveauAlley)))
     scene.add(sign)
-    for (const edge of [right, left]) {
+    const markerSpread = entry === '12' || inCaveauAlley ? 0.66 : 1
+    for (const direction of [-1, 1]) {
+      const edge = worldPoint(offset(point, direction * markerSpread, 0))
       scene.add(box([0.16, 0.69, 0.17], wood, [edge.x, edge.y + 0.29, edge.z]))
     }
   }

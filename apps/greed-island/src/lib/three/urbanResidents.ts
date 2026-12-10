@@ -18,6 +18,19 @@ function personPart(color: THREE.Material, size: [number, number, number], y: nu
   return part
 }
 
+function limb(material: THREE.Material, x: number, arm: boolean) {
+  const pivot = new THREE.Group()
+  const joint = new THREE.Group()
+  const length = arm ? 0.225 : 0.293
+  const width = arm ? 0.106 : 0.128
+  const depth = arm ? 0.11 : 0.146
+  pivot.position.set(x, arm ? 1.18 : 0.62, 0)
+  joint.position.y = -length
+  joint.add(personPart(material, [width, length, depth], -length / 2))
+  pivot.add(personPart(material, [width, length, depth], -length / 2), joint)
+  return { pivot, joint }
+}
+
 function person(color: string, index: number) {
   const root = new THREE.Group()
   const coat = new THREE.MeshStandardMaterial({ color, roughness: 0.92 })
@@ -30,20 +43,25 @@ function person(color: string, index: number) {
   )
   head.position.y = 1.43
   head.scale.set(0.135, 0.165, 0.137)
-  const legs = [-0.111, 0.111].map((x) => {
-    const pivot = new THREE.Group()
-    pivot.position.set(x, 0.62, 0)
-    pivot.add(personPart(shoes, [0.128, 0.59, 0.146], -0.3))
-    return pivot
-  })
-  const shoulders = [-0.235, 0.235].map((x) => {
-    const pivot = new THREE.Group()
-    pivot.position.set(x, 1.18, 0)
-    pivot.add(personPart(coat, [0.106, 0.41, 0.11], -0.19))
-    return pivot
-  })
-  root.add(personPart(coat, [0.39, 0.68, 0.235], 0.96), head, ...legs, ...shoulders)
-  return { root, legs, shoulders }
+  const legs = [-0.111, 0.111].map((x) => limb(shoes, x, false))
+  const arms = [-0.235, 0.235].map((x) => limb(coat, x, true))
+  const body = new THREE.Group()
+  body.add(personPart(coat, [0.39, 0.68, 0.235], 0.96), head)
+  for (const { pivot } of [...legs, ...arms]) body.add(pivot)
+  root.add(body)
+  return { root, body, legs, arms }
+}
+
+function residentStride(actor: ReturnType<typeof person>, phase: number, jog: number) {
+  actor.body.rotation.x = jog * 0.16
+  actor.body.position.y = Math.abs(Math.sin(phase)) * (0.03 + jog * 0.09)
+  for (const side of [0, 1]) {
+    const stride = Math.sin(phase + side * Math.PI)
+    actor.legs[side].pivot.rotation.x = stride * (0.37 + jog * 0.31)
+    actor.legs[side].joint.rotation.x = Math.max(0, -stride) * (0.34 + jog * 0.7)
+    actor.arms[side].pivot.rotation.x = -stride * (0.43 + jog * 0.34)
+    actor.arms[side].joint.rotation.x = -0.21 - jog * (0.68 + stride * 0.21)
+  }
 }
 
 function walks(ward: UrbanWard): Walk[] {
@@ -80,24 +98,26 @@ export function makeUrbanResidents(scene: THREE.Scene) {
         )
         scene.add(actor.root)
         const yaw = Math.atan2(walk.to.x - walk.from.x, (walk.to.y - walk.from.y) / aspect)
-        return { ...actor, walk, yaw, phase: wardIndex * 1.37 + index * 2.85 }
+        return { actor, walk, yaw, phase: wardIndex * 1.37 + index * 2.85, jogger: index === 1 }
       }),
   )
   return (time: number, focus: Point) => {
-    for (const { root, walk, yaw, phase, legs, shoulders } of residents) {
+    for (const { actor, walk, yaw, phase, jogger } of residents) {
+      const { root } = actor
       root.visible = Math.hypot(walk.from.x - focus.x, (walk.from.y - focus.y) / aspect) < 70
       if (!root.visible) continue
-      const lap = (time * 0.86 + phase) / walk.length
+      const clock = time + phase
+      const jog = jogger ? (1 + Math.cos(clock * 0.52)) * 0.5 : 0
+      const progress = jogger ? 1.45 * clock + 1.11 * Math.sin(clock * 0.52) : 0.86 * clock
+      const lap = progress / walk.length
       const t = 1 - Math.abs(1 - (lap % 2))
       const here = {
         x: THREE.MathUtils.lerp(walk.from.x, walk.to.x, t),
         y: THREE.MathUtils.lerp(walk.from.y, walk.to.y, t),
       }
-      const step = Math.sin(time * 7.4 + phase) * 0.34
       root.position.copy(worldPoint(here))
       root.rotation.y = yaw + (lap % 2 > 1 ? Math.PI : 0)
-      legs[0].rotation.x = shoulders[1].rotation.x = step
-      legs[1].rotation.x = shoulders[0].rotation.x = -step
+      residentStride(actor, 7.4 * progress / 0.86, jog)
     }
   }
 }

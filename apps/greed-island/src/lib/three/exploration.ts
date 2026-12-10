@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { planIslandWalk, walkingPace } from '../islandWalk'
+import { planIslandWalk } from '../islandWalk'
 import { bearing, makeDuel, opponent, type DuelView } from '../duel'
 import { groundPoint, aspect } from '../geography'
 import type { Footstep } from '../footsteps'
@@ -36,13 +36,14 @@ import { createCardManifestation } from './cardManifestation'
 import { clashAura } from './clashAura'
 import { disposeMeshes } from './disposeMeshes'
 import { makeDuelScene } from './duelScene'
+import { fieldStride, readFieldControls, stepRelativeToView, type Control } from './fieldMovement'
 import { footSurface, groundHeight, makeLandscape, worldPoint } from './landscape'
 import { makeLandmarks } from './landmarks'
 import { makeNenEffects } from './nenEffects'
 import { makeSurveyCamera } from './surveyCamera'
 import { addTerrainArchitecture } from './terrainArchitecture'
 
-export type Control = 'forward' | 'back' | 'left' | 'right' | 'turn-left' | 'turn-right'
+export type { Control } from './fieldMovement'
 
 type Motion = ReturnType<typeof effectMotion>
 type Config = {
@@ -86,17 +87,6 @@ function cameraClearance(pivot: THREE.Vector3, offset: THREE.Vector3, radius: nu
   return radius
 }
 
-function stepRelativeToView(position: Point, controls: Set<Control>, yaw: number) {
-  const forward = Number(controls.has('forward')) - Number(controls.has('back'))
-  const right = Number(controls.has('right')) - Number(controls.has('left'))
-  const sin = Math.sin(yaw)
-  const cos = Math.cos(yaw)
-  return {
-    x: position.x + sin * forward - cos * right,
-    y: position.y + (cos * forward + sin * right) * mapAspect,
-  }
-}
-
 export async function startExploration({
   canvas,
   character,
@@ -135,7 +125,7 @@ export async function startExploration({
   const flashlight = new THREE.PointLight('#f6ffcf', 0, 15, 1.8)
   scene.add(flashlight)
   const camera = new THREE.PerspectiveCamera(59, 1, 0.12, 1200)
-  const animateWater = makeLandscape(scene)
+  const animateLandscape = makeLandscape(scene)
   const survey = makeSurveyCamera(scene)
   const animateSites = makeLandmarks(scene)
   addTerrainArchitecture(scene)
@@ -228,17 +218,20 @@ export async function startExploration({
     else thirdPersonCamera(elapsed)
     inVisit = visit
   }
+  let running = false
   function advance(position: Point, bridgeOpen: boolean, motion: Motion) {
-    const pressed = new Set(buttons.values())
+    const { pressed, wantsRun } = readFieldControls(buttons.values())
+    running = false
     if (!pressed.size && !path.length) return position
+    const stride = fieldStride(position, motion, wantsRun && !surveying)
+    running = stride.running
     yaw += (Number(pressed.has('turn-left')) - Number(pressed.has('turn-right'))) * step * 2.05
-    const pace = motion.speed * walkingPace(position, Boolean(motion.vehicle))
 
     if (pressed.size) {
       const target = stepRelativeToView(position, pressed, surveying ? Math.PI : yaw)
-      return walk(position, stepToward(position, target, step * pace), bridgeOpen)
+      return walk(position, stepToward(position, target, step * stride.pace), bridgeOpen)
     }
-    return followPath(position, bridgeOpen, pace)
+    return followPath(position, bridgeOpen, stride.pace)
   }
 
   function followPath(position: Point, bridgeOpen: boolean, speed: number) {
@@ -286,6 +279,7 @@ export async function startExploration({
   }
 
   function playFootstep(travelled: number, elapsed: number) {
+    adventurer.setRunning(running)
     const foot = adventurer.animate(time, travelled, elapsed)
     if (!foot) return
     adventurer.sole(foot, contactPoint)
@@ -386,7 +380,7 @@ export async function startExploration({
       intent: pose.attack ? 0.7 : 0.18,
     })
     playFootstep(travelled, elapsed)
-    animateWater(time, adventurer.root.position)
+    animateLandscape(time, adventurer.root.position)
     animateSites({
       time,
       now,
@@ -449,9 +443,10 @@ export async function startExploration({
       return duel.prepareHatsu(hatsu, { position, yaw, bridgeOpen })
     },
     press(source: string, control: Control) {
+      buttons.set(source, control)
+      if (control === 'run') return
       path = []
       onWalkEnd?.()
-      buttons.set(source, control)
     },
     release(source: string) {
       buttons.delete(source)

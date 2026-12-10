@@ -7,6 +7,7 @@
   import NenHud from './NenHud.svelte'
   import LocationMap from './LocationMap.svelte'
   import type { Footstep } from './footsteps'
+  import { explorationKeys, explorationPad } from './explorationControls'
   import { challengeRange, duelCentre, waitingDuel } from './duel'
   import { bridgeIsClear, type IslandEffect } from './interactionEffect'
   import { places, type Expedition, type PlaceId } from './island'
@@ -61,26 +62,6 @@
     nearArtifact?: FieldProp
     onArtifactUse?: (artifact: FieldProp) => void
   } = $props()
-
-  const keys: Record<string, Control> = {
-    arrowup: 'forward',
-    arrowdown: 'back',
-    arrowleft: 'turn-left',
-    arrowright: 'turn-right',
-    z: 'forward',
-    w: 'forward',
-    q: 'left',
-    a: 'left',
-    s: 'back',
-    d: 'right',
-  }
-
-  const pad: { control: Control; symbol: string; label: string }[] = [
-    { control: 'forward', symbol: '↑', label: 'Avancer' },
-    { control: 'left', symbol: '←', label: 'Marcher à gauche' },
-    { control: 'back', symbol: '↓', label: 'Reculer' },
-    { control: 'right', symbol: '→', label: 'Marcher à droite' },
-  ]
 
   let canvas = $state<HTMLCanvasElement>()
   let pointer: { id: number; x: number; y: number; dragged: boolean } | undefined
@@ -197,9 +178,8 @@
   }
 
   function hasModifier(event: KeyboardEvent) {
-    return event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || isMapInput(event)
+    return event.altKey || event.ctrlKey || event.metaKey || (event.shiftKey && !explorationKeys[event.key.toLowerCase()]) || isMapInput(event)
   }
-
   function actionKey(event: KeyboardEvent) {
     if (event.key === 'Escape') releaseMouse()
     if (event.key.toLowerCase() !== 'e' || event.repeat) return
@@ -226,16 +206,18 @@
     if (mode !== 'loading' && nenSession.keydown(event)) return
     if (!controller) return
     if (duelKey(event, controller)) return
+    explorationKey(event, controller)
+  }
+  function explorationKey(event: KeyboardEvent, scene: Exploration) {
     const key = event.key.toLowerCase()
-    const control = keys[key]
+    const control = explorationKeys[key]
     if (!control) {
       actionKey(event)
       return
     }
     event.preventDefault()
-    if (!event.repeat) controller.press(event.code || key, control)
+    if (!event.repeat) scene.press(event.code || key, control)
   }
-
   function keyup(event: KeyboardEvent) {
     nenSession.keyup(event)
     if (event.key === ' ') controller?.guard(false)
@@ -424,7 +406,7 @@
   >
     <canvas
       bind:this={canvas}
-      tabindex="0"
+      tabindex="0" aria-keyshortcuts="Shift+W Shift+Z Shift+ArrowUp"
       aria-label={`Greed Island en 3D, ${eyeLevel ? 'vue à hauteur d’œil' : 'exploration'}, ${character.name}`}
       onpointerdown={turnStart}
       onpointermove={turnMove}
@@ -455,7 +437,7 @@
         onWalk={goTo} onTravel={travelTo} onLocalWalk={walkFromMap} {onSector} />
 
       <div class="direction-pad" role="group" aria-label="Déplacement tactile">
-        {#each pad as button (button.control)}
+        {#each explorationPad as button (button.control)}
           <button
             type="button"
             class={button.control}

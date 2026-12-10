@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { Foot } from '../footsteps'
 import type { TourCharacter } from '../tourCharacters'
+import { adventurerGait } from './adventurerGait'
 
 const paceLength = 4
 const avatarHeight = 1.86
@@ -52,9 +53,11 @@ export async function makeAdventurer(character: TourCharacter) {
 
   const mixer = new THREE.AnimationMixer(body)
   const idleAction = mixer.clipAction(idle).play()
-  const walkAction = mixer.clipAction(walk).play()
+  const walkAction = mixer.clipAction(adventurerGait(walk, body, false)).play()
+  const runAction = mixer.clipAction(adventurerGait(walk, body, true)).play()
   idleAction.paused = true
   walkAction.paused = true
+  runAction.paused = true
   const contacts = { left, right }
   const fightActions = (['guard', 'attack', 'fallen'] as const).flatMap((name) => {
     const clip = THREE.AnimationClip.findByName(animations, name)
@@ -65,18 +68,23 @@ export async function makeAdventurer(character: TourCharacter) {
   })
   let phase = 0.61
   let blend = 0
+  let runBlend = 0
+  let running = false
   let fightPose: FightPose | undefined
   let poseWeight = 0
 
   function animate(time: number, travelled: number, elapsed: number): Foot | undefined {
     const lastPace = Math.floor(phase)
-    phase += travelled / paceLength
+    runBlend = THREE.MathUtils.damp(runBlend, running ? 1 : 0, 14, elapsed)
+    phase += travelled / (paceLength + 0.68 * runBlend)
     blend = THREE.MathUtils.damp(blend, travelled > 0.001 ? 1 : 0, 27, elapsed)
     idleAction.time = time % idleDuration
     // The exported Tour cycle starts on the left contact and plants the right at half a stride.
-    walkAction.time = ((phase % 2) / 2) * walkDuration
+    walkAction.time = runAction.time = ((phase % 2) / 2) * walkDuration
     idleAction.setEffectiveWeight((1 - blend) * (1 - poseWeight))
-    walkAction.setEffectiveWeight(blend * (1 - poseWeight))
+    const movement = blend * (1 - poseWeight)
+    walkAction.setEffectiveWeight(movement * (1 - runBlend))
+    runAction.setEffectiveWeight(movement * runBlend)
     for (const { name, action } of fightActions) {
       action.setEffectiveWeight(fightPose === name ? poseWeight : 0)
     }
@@ -99,6 +107,7 @@ export async function makeAdventurer(character: TourCharacter) {
     root,
     body,
     animate,
+    setRunning(active: boolean) { running = active },
     sole,
     dispose,
     pose(name: FightPose | undefined, weight = 1) {

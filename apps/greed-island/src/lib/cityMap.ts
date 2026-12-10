@@ -1,9 +1,9 @@
 import { atlasDistricts, districtGap } from './atlasDistricts'
 import { cityAvenueAt } from './cityAvenues'
 import {
-  cityAtLandmark, cityNetwork, cityOnRoad, districtTown, type CityRoad, type CityStop,
+  cityAtLandmark, cityNetwork, cityOnRoad, districtTown, segmentGap, type CityRoad, type CityStop,
 } from './cityNetwork'
-import { aspect, doriasTrailArrival, type Point } from './geography'
+import { aiaiSoufrabiTrail, aspect, doriasTrailArrival, soufrabiCoastalArrival, type Point } from './geography'
 import { offset } from './placeLayout'
 import { buildings } from './settlementLayout'
 import { distance } from './terrain'
@@ -55,8 +55,19 @@ export function cityAt(point: Point, preferredTown?: string) {
 
 export function cityPlanAt(point: Point, currentTown?: string) {
   // An isolated building can retain its town's plan but should not open a different plan.
-  if (currentTown && cityAt(point, currentTown) === currentTown) return currentTown
-  return mappedTownAt(point)
+  const town = currentTown && cityAt(point, currentTown) === currentTown
+    ? currentTown
+    : mappedTownAt(point)
+  // The regional trail brushes isolated stretches of Soufrabi before the quayside entrance.
+  if (town === '22' && onSoufrabiApproach(point)) return
+  return town
+}
+
+function onSoufrabiApproach(point: Point) {
+  if (distance(point, soufrabiCoastalArrival) <= 3.5) return false
+  return aiaiSoufrabiTrail.some((end, index) =>
+    index > 0 && segmentGap(point, aiaiSoufrabiTrail[index - 1], end) < 1.6,
+  )
 }
 
 function townBuildings(town: string, stops: CityStop[]): MapBuilding[] {

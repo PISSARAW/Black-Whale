@@ -1,6 +1,6 @@
 import { atlasDistricts, districtPoint } from './atlasDistricts'
 import { cityAvenues, type CityAvenue } from './cityAvenues'
-import type { Point } from './geography'
+import { soufrabiCoastalArrival, type Point } from './geography'
 import { offset } from './placeLayout'
 import { routeTo } from './terrain'
 import { urbanWards, type UrbanWard } from './urbanPlans'
@@ -36,6 +36,7 @@ export function cityArrivalByName(name: string) {
 }
 
 export function cityArrival(point: Point) {
+  if (point.x === soufrabiCoastalArrival.x && point.y === soufrabiCoastalArrival.y) return
   return cityAvenues().find(({ approach }) => approach.x === point.x && approach.y === point.y)
     ?.yard
 }

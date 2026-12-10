@@ -1,4 +1,5 @@
 import coastline from './assets/contour.svg?raw'
+import { cityTrails } from './cityTrails'
 
 export type Storey = { entry: string; floor: number; stair?: true }
 export type Point = { x: number; y: number; storey?: Storey }
@@ -87,4 +88,9 @@ export const routes: Point[][] = [
   [rubicuta, dorias],
   [masadora, mapPoint([318, 560]), mapPoint([303, 590]), port],
   [dorias, mapPoint([276, 785]), aiai],
+  ...Object.values(cityTrails),
 ]
+
+export const cityTrailMapPoints = Object.values(cityTrails).map((points) =>
+  points.map(({ x, y }) => `${x / groundScale},${y / (groundScale * aspect)}`).join(' '),
+)

@@ -45,8 +45,20 @@ export async function loadCastModel(options: CastModelOptions) {
   }
   if (mode === 'clash') {
     const { buildCastClash } = await import('./clashModel')
-    const published = buildCastClash(options)
-    if (published) return published
+    const [{ buildCastHuman }, { createHatsuPlayback }] = await Promise.all([
+      import('./tourModel'),
+      import('./hatsu/playback'),
+    ])
+    const cast = buildCastClash(options)
+    if (cast) {
+      const { createClashPlayback } = await import('./hatsu/clashPlayback')
+      return {
+        ...cast,
+        hatsu: createHatsuPlayback(cast.figure, options, createClashPlayback(cast)),
+      }
+    }
+    const model = buildCastHuman(options)
+    return { ...model, hatsu: createHatsuPlayback(model.figure, options) }
   }
   const { buildCastHuman } = await import('./tourModel')
   return buildCastHuman(options)

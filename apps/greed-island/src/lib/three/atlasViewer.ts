@@ -33,12 +33,19 @@ export function makeAtlasViewer(canvas: HTMLCanvasElement, model: THREE.Group) {
   const vertical = direction.clone().cross(horizontal)
   let frame = 0
   let initial = true
+  let animation: ((seconds: number) => boolean) | undefined
+  let animationStart: number | undefined
 
   function draw() {
     if (frame) return
-    frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame((time) => {
       frame = 0
+      if (animation) {
+        animationStart ??= time
+        if (!animation((time - animationStart) / 1000)) animation = undefined
+      }
       renderer.render(scene, camera)
+      if (animation) draw()
     })
   }
 
@@ -86,6 +93,16 @@ export function makeAtlasViewer(canvas: HTMLCanvasElement, model: THREE.Group) {
   return {
     draw,
     reset,
+    setAnimationZoom(zoom = 1) {
+      camera.zoom = zoom
+      camera.updateProjectionMatrix()
+      draw()
+    },
+    animate(callback?: (seconds: number) => boolean) {
+      animation = callback
+      animationStart = undefined
+      draw()
+    },
     focus(target: THREE.Object3D) {
       const sphere = new THREE.Box3().setFromObject(target).getBoundingSphere(new THREE.Sphere())
       if (sphere.radius <= 0) return

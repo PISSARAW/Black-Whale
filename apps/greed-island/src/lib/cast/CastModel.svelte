@@ -3,6 +3,7 @@
   import { loadCastModel, usesCreatureModel } from './castModel'
   import type { CastModelMode } from './tourModel'
   import type { CastCharacter } from './types'
+  import type { HatsuPlayback } from './hatsu/playback'
 
   let { character, version }: { character: CastCharacter; version: number } = $props()
   let mode = $state<CastModelMode>('tour')
@@ -13,6 +14,49 @@
   let creature = $derived(usesCreatureModel(character.id))
   let faceView = $state<() => void>()
   let focused = $state(false)
+  let hatsu = $state.raw<HatsuPlayback>()
+  let activeShot = $state(0)
+  let playing = $state(false)
+  let stopShot: (() => void) | undefined
+
+  function stopPlayback() {
+    viewer?.animate()
+    viewer?.setAnimationZoom()
+    stopShot?.()
+    stopShot = undefined
+    playing = false
+  }
+
+  function startPlayback(index: number, sequence = false) {
+    const player = hatsu
+    const target = viewer
+    if (!player || !target) return
+    stopPlayback()
+    let shot = player.play(index)
+    if (!shot) return
+    target.setAnimationZoom(shot.zoom)
+    activeShot = index
+    playing = true
+    let offset = 0
+    stopShot = () => shot?.dispose()
+    target.animate((seconds) => {
+      if (shot?.update(seconds - offset)) return true
+      shot?.dispose()
+      stopShot = undefined
+      if (sequence) shot = player.play(++index)
+      else shot = undefined
+      if (!shot) {
+        target.setAnimationZoom()
+        playing = false
+        return false
+      }
+      target.setAnimationZoom(shot.zoom)
+      activeShot = index
+      offset = seconds
+      stopShot = () => shot?.dispose()
+      return true
+    })
+  }
 
   $effect(() => {
     const target = canvas
@@ -28,7 +72,8 @@
       import('../three/atlasViewer'),
       import('../three/disposeMeshes'),
     ])
-      .then(([{ root, origin: source }, { makeAtlasViewer }, { disposeMeshes }]) => {
+      .then(([result, { makeAtlasViewer }, { disposeMeshes }]) => {
+        const { root, origin: source } = result
         if (!active) {
           disposeMeshes(root)
           return
@@ -42,6 +87,11 @@
           faceView = head ? () => current?.focus(head) : undefined
           origin = source
           status = 'ready'
+          hatsu = 'hatsu' in result ? result.hatsu : undefined
+          activeShot = 0
+          if (hatsu && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            startPlayback(0, true)
+          }
         } catch {
           disposeMeshes(root)
           status = 'unavailable'
@@ -53,6 +103,8 @@
 
     return () => {
       active = false
+      stopPlayback()
+      hatsu = undefined
       current?.dispose()
       viewer = undefined
       faceView = undefined
@@ -70,6 +122,33 @@
   {/if}
   {#if status === 'ready'}
     <figcaption>{origin}</figcaption>
+    {#if hatsu}
+      <div
+        class="hatsu-controls"
+        role="group"
+        aria-label="Animation du Hatsu"
+        data-animation-source={hatsu.shots[activeShot]?.source}
+      >
+        {#if hatsu.shots.length > 1}
+          <select
+            aria-label="Technique à animer"
+            value={activeShot}
+            onchange={(event) => startPlayback(Number(event.currentTarget.value))}
+          >
+            {#each hatsu.shots as shot, index (shot.label)}
+              <option value={index}>{shot.label}</option>
+            {/each}
+          </select>
+        {:else}
+          <span>{hatsu.shots[0].label}</span>
+        {/if}
+        {#if playing}
+          <button onclick={stopPlayback}>Arrêter</button>
+        {:else}
+          <button onclick={() => startPlayback(activeShot)}>Jouer</button>
+        {/if}
+      </div>
+    {/if}
     <div class="turn" role="group" aria-label="Tourner le modèle">
       {#if faceView}
         <button
@@ -141,6 +220,27 @@
   .model-mode button[aria-pressed='true'] {
     background: #f1ce8e;
     color: #242e28;
+  }
+  .hatsu-controls {
+    position: absolute;
+    top: 4.1rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    font-size: 0.85rem;
+  }
+  .hatsu-controls button,
+  .hatsu-controls select,
+  .hatsu-controls span {
+    background: #192825;
+    color: #f0dfc1;
+    border: 1px solid #788d84;
+    border-radius: 0.3rem;
+    font: inherit;
+    padding: 0.35rem 0.5rem;
+    max-width: 75%;
   }
   figcaption {
     position: absolute;

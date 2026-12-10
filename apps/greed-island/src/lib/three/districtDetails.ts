@@ -21,6 +21,7 @@ import { build as buildFountainSquare } from './atlasPlaces/fontaine-soufrabi'
 import { buildParvisPaving, buildParvisSurroundings } from './atlasPlaces/parvis-masadora'
 import { markAtlasModel } from './atlasPlacement'
 import { addTrailSigns } from './trailSigns'
+import { buildShisoTrailArrival } from './shisoTrailArrival'
 import { box, guideSign } from './props'
 import { oceanLevel, seededRandom, worldPoint } from './terrainSurface'
 
@@ -157,6 +158,7 @@ export function makeDistrictDetails(scene: THREE.Scene) {
   placards(scene)
   trailEntrances(scene)
   addTrailSigns(scene)
+  scene.add(markAtlasModel(buildShisoTrailArrival(), '12'))
   checkerboard(scene)
   portPier(scene)
   rockyPass(scene)

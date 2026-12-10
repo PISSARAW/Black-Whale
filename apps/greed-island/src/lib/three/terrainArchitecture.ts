@@ -7,6 +7,7 @@ import { buildGate } from './atlasPlaces/entree-bunzen'
 import { build as buildRubicuta } from './atlasPlaces/rubicuta'
 import { clearInteriorSpace } from './clearInteriorSpace'
 import { markAtlasModel } from './atlasPlacement'
+import { buildRubicutaAscent } from './rubicutaAscent'
 import { shelterFloorHeight, worldPoint } from './terrainSurface'
 
 export function addTerrainArchitecture(scene: Scene) {
@@ -15,6 +16,7 @@ export function addTerrainArchitecture(scene: Scene) {
   terrace.position.copy(worldPoint(rubicuta))
   terrace.position.y += 0.052
   clearInteriorSpace(terrace, '13')
+  scene.add(markAtlasModel(buildRubicutaAscent(), '13'))
 
   const gate = buildGate(true)
   gate.scale.setScalar(2.7 / 3.35)

@@ -10,6 +10,8 @@ import {
   port,
   rockyArea,
   rubicuta,
+  rubicutaParapetArrival,
+  rubicutaTerraceArrival,
   shiso,
   soufrabi,
   type Point,
@@ -145,6 +147,8 @@ const officeEntrance = doors.find(({ label }) => label === portOffice.label)!
 const officeStop = arrival(officeEntrance)
 
 export function visitDestination(id: string) {
+  if (id === '13') return rubicutaTerraceArrival
+  if (id === '38') return rubicutaParapetArrival
   return id === portOffice.visit ? officeStop : worldSites.get(id)
 }
 

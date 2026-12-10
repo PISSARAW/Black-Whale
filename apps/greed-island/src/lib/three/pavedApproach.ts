@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import type { Point } from '../geography'
 import { offset } from '../placeLayout'
 import type { Building } from '../worldBuildings'
 import { buildingFoundationHeight, groundHeight } from './terrainSurface'
@@ -15,7 +16,14 @@ export function pavedApproach(
   road: THREE.Curve<THREE.Vector2>,
   palette = pavingColors,
 ) {
-  const base = buildingFoundationHeight(site)
+  return groundPaving({ center: site.center, base: buildingFoundationHeight(site) }, road, palette)
+}
+
+export function groundPaving(
+  { center, base }: { center: Point; base: number },
+  road: THREE.Curve<THREE.Vector2>,
+  palette = pavingColors,
+) {
   const count = Math.ceil(road.getLength() / 0.48)
   const positions: number[] = []
   const indices: number[] = []
@@ -37,7 +45,7 @@ export function pavedApproach(
         const side = column * 0.49 + edge * 0.235
         const px = x + tangent.y * side
         const pz = y - tangent.x * side
-        const height = groundHeight(offset(site.center, px, pz)) - base
+        const height = groundHeight(offset(center, px, pz)) - base
         positions.push(px, height + 0.028, pz)
         colors.push(color.r, color.g, color.b)
       }

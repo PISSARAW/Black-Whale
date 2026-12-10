@@ -5,11 +5,16 @@ import {
   masadora,
   masadoraPortTrail,
   port,
+  rubicuta,
+  rubicutaTerraceArrival,
   shiso,
+  shisoAntokibaTrail,
+  shisoRubicutaTrail,
   wolfForestCrossing,
   type Point,
 } from './geography'
 import { distance, routeThroughStreets, routeWithClearance } from './terrain'
+import { cityArrivalByName } from './townRoads'
 import { visitRoomAt } from './worldBuildings'
 
 type Walk = Parameters<typeof routeWithClearance>[0]
@@ -26,13 +31,31 @@ export function walkingPace(point: Point, travellingByVehicle = false) {
   return travellingByVehicle ? 1 : 0.4
 }
 
+function inShiso(point: Point) {
+  return distance(point, shiso) < 3.25 || visitRoomAt(point) === '32'
+}
+
+export function walkingPlace(from: Point, { name, x, y }: Point & { name: string }) {
+  if (name === 'Antokiba' && inShiso(from)) return shisoAntokibaTrail.at(-1)!
+  if (name === 'Rubicuta' && inShiso(from)) return rubicutaTerraceArrival
+  return cityArrivalByName(name) ?? { x, y }
+}
+
 function trailStop(point: Point, town: string | undefined) {
   if (distance(point, wolfForestCrossing) < 1) return '53'
-  if (town) return town
-  if (distance(point, antokibaMasadoraTrail[0]) < 2 || distance(point, antokiba) < 8) return '12'
-  if (distance(point, masadoraPortTrail[0]) < 2 || distance(point, masadora) < 8) return '18'
-  if (distance(point, masadoraPortTrail.at(-1)!) < 2 || distance(point, port) < 6) return '19'
+  if (inShiso(point)) return '11'
+  return town ?? trailApproaches.find(({ center, radius }) => distance(point, center) < radius)?.town
 }
+
+const trailApproaches = [
+  { center: antokibaMasadoraTrail[0], radius: 2, town: '12' },
+  { center: antokiba, radius: 8, town: '12' },
+  { center: rubicuta, radius: 6, town: '13' },
+  { center: masadoraPortTrail[0], radius: 2, town: '18' },
+  { center: masadora, radius: 8, town: '18' },
+  { center: masadoraPortTrail.at(-1)!, radius: 2, town: '19' },
+  { center: port, radius: 6, town: '19' },
+]
 
 function wolfTrailIndex(stop: string | undefined) {
   return stop && Object.hasOwn(wolfTrailStops, stop)
@@ -40,9 +63,22 @@ function wolfTrailIndex(stop: string | undefined) {
     : undefined
 }
 
+const westernTrails: Partial<Record<string, Point[]>> = {
+  '11-12': shisoAntokibaTrail,
+  '11-13': shisoRubicutaTrail,
+  '12-18': antokibaMasadoraTrail,
+  '11-18': [...shisoAntokibaTrail, ...antokibaMasadoraTrail.slice(1)],
+}
+
+function westernTrail(from: string | undefined, to: string | undefined) {
+  const outbound = westernTrails[`${from}-${to}`]
+  const inbound = westernTrails[`${to}-${from}`]
+  return outbound ?? (inbound && [...inbound].reverse())
+}
+
 function trailBetween(from: string | undefined, to: string | undefined) {
-  if (from === '12' && to === '18') return antokibaMasadoraTrail
-  if (from === '18' && to === '12') return [...antokibaMasadoraTrail].reverse()
+  const west = westernTrail(from, to)
+  if (west) return west
   const start = wolfTrailIndex(from)
   const end = wolfTrailIndex(to)
   if (start === undefined || end === undefined || start === end) return
@@ -66,12 +102,7 @@ function followTrail(walk: Walk, waypoints: Point[]) {
 export function planIslandWalk(walk: Walk) {
   const fromTown = cityAt(walk.from)
   const toTown = cityAt(walk.to)
-  if (fromTown && fromTown === toTown) return routeThroughStreets(walk)
-  const start = trailStop(walk.from, fromTown) ?? departureFromShiso(walk.from)
-  const trail = trailBetween(start, trailStop(walk.to, toTown))
-  return (trail && followTrail(walk, trail)) ?? routeWithClearance(walk)
-}
-
-function departureFromShiso(point: Point) {
-  return distance(point, shiso) < 9 ? '12' : undefined
+  const trail = trailBetween(trailStop(walk.from, fromTown), trailStop(walk.to, toTown))
+  if (trail) return followTrail(walk, trail) ?? routeWithClearance(walk)
+  return fromTown && fromTown === toTown ? routeThroughStreets(walk) : routeWithClearance(walk)
 }

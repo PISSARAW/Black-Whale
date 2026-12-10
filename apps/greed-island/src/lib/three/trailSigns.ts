@@ -3,11 +3,26 @@ import { aspect, type Point } from '../geography'
 import { offset } from '../placeLayout'
 import { atlasKit } from './atlasKit'
 import { guideSign } from './props'
+import { addCityWayfinding } from './cityWayfinding'
 import { worldPoint } from './terrainSurface'
 
 type Marker = { point: Point; outbound: string; inbound: string; direction: Point }
 
 const markers: Marker[] = [
+  {
+    point: { x: 145.1, y: 420 },
+    direction: { x: 1, y: 0 },
+    outbound: 'Vers Rubicuta',
+    inbound: 'Arbre de Shiso',
+  },
+
+  {
+    point: { x: 132.4, y: 421.8 },
+    direction: { x: -1, y: 0 },
+    outbound: 'Prairie · Antokiba',
+    inbound: 'Arbre de Shiso',
+  },
+
   {
     point: { x: 128.1, y: 390 },
     direction: { x: -1, y: 0 },
@@ -63,4 +78,5 @@ function trailMarker({ point, outbound, inbound, direction }: Marker) {
 
 export function addTrailSigns(scene: THREE.Scene) {
   for (const marker of markers) scene.add(trailMarker(marker))
+  addCityWayfinding(scene)
 }

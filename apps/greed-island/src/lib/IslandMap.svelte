@@ -2,11 +2,10 @@
   import { onDestroy } from 'svelte'
   import { SvelteSet } from 'svelte/reactivity'
   import LocationMap from './LocationMap.svelte'
-  import { planIslandWalk, walkingPace } from './islandWalk'
+  import { planIslandWalk, walkingPace, walkingPlace } from './islandWalk'
   import { islandWidth, islandDepth } from './geography'
   import { bridgeIsClear, type IslandEffect } from './interactionEffect'
   import { places, type PlaceId } from './island'
-  import { cityArrivalByName } from './townRoads'
   import { distance, stepToward, walk, walkable, type Point } from './terrain'
 
   let {
@@ -143,8 +142,7 @@
   }
 
   function choosePlace(id: PlaceId) {
-    const { x, y, name } = places[id]
-    walkTo(cityArrivalByName(name) ?? { x, y })
+    walkTo(walkingPlace(position, places[id]))
   }
 
   function travelTo(id: PlaceId) {

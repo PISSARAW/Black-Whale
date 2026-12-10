@@ -76,6 +76,43 @@ export const hisokaBank = { x: 93, y: 508 }
 export const duelPit = { x: 151, y: 296 }
 export const caveShore = { x: 284.2, y: 328 }
 
+export const rubicutaRampFoot = { x: 146.25, y: 427.5 }
+export const rubicutaRampTop = { x: 141.7, y: 433.4 }
+export const rubicutaTerraceArrival = { x: 132, y: 432.45 }
+export const rubicutaParapetArrival = { x: 130.4, y: 433.05 }
+
+export const shisoRubicutaTrail: Point[] = [
+  shiso,
+  { x: 142, y: 420 },
+  { x: 147.8, y: 420 },
+  { x: 149.5, y: 424 },
+  { x: 148, y: 423 },
+  rubicutaRampFoot,
+  { x: 144.15, y: 430.4 },
+  rubicutaRampTop,
+  { x: 138.9, y: 433.4 },
+  { x: 134, y: 433 },
+  rubicutaTerraceArrival,
+]
+
+export const shisoMarketGate = { x: 126.85, y: 410.75 }
+
+// Skirt the open side of the prairie before entering the market streets from the west.
+export const shisoAntokibaTrail: Point[] = [
+  shiso,
+  { x: 135, y: 421 },
+  { x: 132, y: 422 },
+  { x: 129, y: 422 },
+  { x: 126.5, y: 420.5 },
+  { x: 125.8, y: 416 },
+  { x: 125.85, y: 413 },
+  shisoMarketGate,
+  { x: 128, y: 405 },
+  { x: 128, y: 402 },
+  { x: 133.5, y: 400.95 },
+  { x: 134.4, y: 395.475 },
+]
+
 // The footpath follows the western woods, crosses the ridge, then descends towards the lake.
 export const antokibaMasadoraTrail: Point[] = [
   { x: 134.4, y: 395.475 },
@@ -133,7 +170,12 @@ export const masadoraPortTrail: Point[] = [
   { x: port.x - 2.4, y: port.y + 1.85 * aspect },
 ]
 
-export const trailMapPoints = [antokibaMasadoraTrail, masadoraPortTrail].map((trail) =>
+export const trailMapPoints = [
+  shisoRubicutaTrail,
+  shisoAntokibaTrail,
+  antokibaMasadoraTrail,
+  masadoraPortTrail,
+].map((trail) =>
   trail.map(({ x, y }) => `${x / groundScale},${y / (groundScale * aspect)}`).join(' '),
 )
 
@@ -152,16 +194,16 @@ export const routes: Point[][] = [
   [rubicuta, dorias],
   oldPortAxis,
   [dorias, mapPoint([276, 785]), aiai],
-  ...Object.values(cityTrails),
+  ...Object.values(cityTrails).map(({ points }) => points),
 ]
 
-export const cityTrailMapPoints = Object.values(cityTrails).map((points) =>
+export const cityTrailMapPoints = Object.values(cityTrails).map(({ points }) =>
   points.map(({ x, y }) => `${x / groundScale},${y / (groundScale * aspect)}`).join(' '),
 )
 
 export const terrainRoutes = routes.flatMap((route) => {
   if (route === oldAntokibaAxis)
-    return [[rubicuta, shiso, antokiba, antokibaMasadoraTrail[0]], antokibaMasadoraTrail]
+    return [shisoRubicutaTrail, shisoAntokibaTrail, antokibaMasadoraTrail]
   if (route === oldPortAxis) return [[masadora, masadoraPortTrail[0]], masadoraPortTrail]
   return [route]
 })

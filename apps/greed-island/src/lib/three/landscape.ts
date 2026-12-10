@@ -5,6 +5,7 @@ import { stoneSquares } from '../placeLayout'
 import { distance } from '../terrain'
 import { caveRoom, hisokaWater } from '../relativeTerrain'
 import { onDock } from '../portDock'
+import { onRubicutaRamp } from '../rubicutaApproach'
 import { visitRoomAt } from '../worldBuildings'
 import { goreinuRestaurant, nickes } from '../narrativeInteriors'
 import { lakeLevel, oceanLevel, terrainMesh, worldPoint } from './terrainSurface'
@@ -13,6 +14,12 @@ import { urbanPavingAt } from '../urbanLayout'
 
 export { groundHeight, worldPoint } from './terrainSurface'
 
+function stoneGround(point: Point) {
+  return onRubicutaRamp(point) ||
+    urbanPavingAt(point) ||
+    stoneSquares.some((square) => distance(square, point) < 4.1)
+}
+
 export function footSurface(point: Point): FootSurface {
   const room = visitRoomAt(point)
   if (room === '67' || onDock(point)) return 'wood'
@@ -20,9 +27,7 @@ export function footSurface(point: Point): FootSurface {
   if (room === goreinuRestaurant.entry) return 'stone'
   if (room === '32' || room === '34' || room === '50') return 'stone'
   if (room) return 'wood'
-  return urbanPavingAt(point) || stoneSquares.some((square) => distance(square, point) < 4.1)
-    ? 'stone'
-    : 'earth'
+  return stoneGround(point) ? 'stone' : 'earth'
 }
 
 function water(zone: 'ocean' | 'pool' | 'bank') {

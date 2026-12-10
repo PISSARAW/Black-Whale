@@ -18,6 +18,7 @@ import {
   type Point,
 } from '../terrain'
 import { insideTrainingGallery } from '../terrainModels'
+import { onRubicutaRamp } from '../rubicutaApproach'
 import { visitRoomAt } from '../worldBuildings'
 import { isVisitEntrance } from '../worldPassages'
 import type { TourCharacter } from '../tourCharacters'
@@ -209,8 +210,9 @@ export async function startExploration({
     camera.lookAt(cameraPivot)
   }
 
-  function updateVisitLens(visit: boolean) {
+  function updateVisitLens(visit: boolean, position: Point) {
     if (visit === inVisit) return
+    if (visit && path.length && onRubicutaRamp(position)) yaw = facing
     if (!visit) pitch = THREE.MathUtils.clamp(pitch, -0.32, 1.2)
     camera.near = visit ? 0.045 : 0.12
     camera.updateProjectionMatrix()
@@ -218,12 +220,12 @@ export async function startExploration({
 
   function adjustCamera(elapsed: number, position: Point) {
     const underground = !surveying && insideTrainingGallery(position)
-    const visit = !surveying && Boolean(visitRoomAt(position))
+    const visit = !surveying && Boolean(onRubicutaRamp(position) || visitRoomAt(position))
+    updateVisitLens(visit, position)
     if (underground && !inGallery) yaw = Math.cos(facing) < 0 ? Math.PI : 0
-    updateVisitLens(visit)
     inGallery = underground
     adventurer.root.visible = !underground && !visit
-    if (underground || visit) eyeCamera(elapsed, visit)
+    if (!adventurer.root.visible) eyeCamera(elapsed, visit)
     else thirdPersonCamera(elapsed)
     inVisit = visit
   }

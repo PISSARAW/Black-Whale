@@ -165,11 +165,11 @@ function layConnector({
     const b = (index + 1) / steps
     const coreLeft = left * 0.66
     const coreRight = right * 0.66
-    const shade: TileMaterial = { color: color.clone().multiplyScalar(0.94 + 0.055 * Math.cos(index * 2.67)), street: true }
-    const kerb: TileMaterial = { color: color.clone().multiplyScalar(1.28), street: true }
-    addTile(result, [at(a, coreRight), at(a, coreLeft), at(b, coreRight), at(b, coreLeft)], shade)
-    addTile(result, [at(a, coreLeft), at(a, left), at(b, coreLeft), at(b, left)], kerb)
-    addTile(result, [at(a, right), at(a, coreRight), at(b, right), at(b, coreRight)], kerb)
+    const shade = { color: color.clone().multiplyScalar(0.94 + 0.055 * Math.cos(index * 2.67)), street: true } as const
+    const kerb = { color: color.clone().multiplyScalar(1.28), street: true } as const
+    addTile(result, [at(a, coreLeft), at(a, coreRight), at(b, coreLeft), at(b, coreRight)], shade)
+    addTile(result, [at(a, left), at(a, coreLeft), at(b, left), at(b, coreLeft)], kerb)
+    addTile(result, [at(a, coreRight), at(a, right), at(b, coreRight), at(b, right)], kerb)
   }
 }
 

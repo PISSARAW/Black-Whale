@@ -1,0 +1,97 @@
+import { atlasDistricts, districtGap } from './atlasDistricts'
+import { cityAvenueAt } from './cityAvenues'
+import { cityNetwork, cityOnRoad, districtTown, type CityRoad, type CityStop } from './cityNetwork'
+import { aspect, type Point } from './geography'
+import { offset } from './placeLayout'
+import { buildings } from './settlementLayout'
+import { convertedHouse, urbanLots, urbanPlotAt, urbanWardAt } from './urbanLayout'
+import { townPlans } from './urbanPlans'
+import { buildingPassage } from './worldPassages'
+
+type MapBuilding = {
+  center: Point
+  width: number
+  depth: number
+  angle?: number
+  roof: string
+}
+
+type CityMap = {
+  name: string
+  buildings: MapBuilding[]
+  roads: CityRoad[]
+  stops: CityStop[]
+  bounds: { left: number; top: number; width: number; height: number }
+}
+
+export function cityPlanLabel(name: string) {
+  return /^a/i.test(name) ? `Plan d’${name}` : `Plan de ${name}`
+}
+
+export function cityAt(point: Point) {
+  const lot = urbanPlotAt(point, 0.35)
+  if (lot) return lot.ward.town
+  const avenue = cityAvenueAt(point)
+  if (avenue) return avenue.town
+  const ward = urbanWardAt(point)
+  if (ward) return ward.town
+  const district = atlasDistricts.find((area) => districtGap(area, point) <= 0)
+  if (district) return districtTown(district.entry)
+  return cityOnRoad(point)
+}
+
+function townBuildings(town: string, stops: CityStop[]): MapBuilding[] {
+  const localLots = urbanLots().filter(({ ward }) => ward.town === town)
+  const landmarks = new Set(stops.map(({ id }) => id))
+  const civic = buildings.flatMap((site) => {
+    const entrance = buildingPassage(site)
+    if (!entrance || convertedHouse(site)) return []
+    const id = site.label === 'Bureau du port' ? 'bureau-du-port' : entrance.entry
+    if (!landmarks.has(id)) return []
+    const [width, , depth] = site.size
+    return [{ center: site.center, width, depth, roof: townPlans[town].roofs[0] }]
+  })
+  return [...localLots, ...civic]
+}
+
+function footprintCorners(building: MapBuilding) {
+  const angle = building.angle ?? 0
+  const cosine = Math.cos(angle)
+  const sine = Math.sin(angle)
+  return [-0.5, 0.5].flatMap((side) => [-0.5, 0.5].map((end) => {
+    const x = building.width * side
+    const z = building.depth * end
+    return offset(building.center, x * cosine + z * sine, z * cosine - x * sine)
+  }))
+}
+
+function cityBounds(points: Point[]): CityMap['bounds'] {
+  const xs = points.map(({ x }) => x)
+  const zs = points.map(({ y }) => y / aspect)
+  const left = Math.min(...xs) - 5
+  const top = Math.min(...zs) - 5
+  return { left, top, width: Math.max(...xs) + 5 - left, height: Math.max(...zs) + 5 - top }
+}
+
+const maps = new Map<string, CityMap>()
+
+export function cityMap(id: string) {
+  const existing = maps.get(id)
+  if (existing) return existing
+  const plan = townPlans[id]
+  const { roads, stops } = cityNetwork(id)
+  const buildings = townBuildings(id, stops)
+  const map = {
+    name: plan.name,
+    buildings,
+    roads,
+    stops,
+    bounds: cityBounds([
+      ...buildings.flatMap(footprintCorners),
+      ...roads.flatMap(({ points }) => points),
+      ...stops.map(({ point }) => point),
+    ]),
+  }
+  maps.set(id, map)
+  return map
+}

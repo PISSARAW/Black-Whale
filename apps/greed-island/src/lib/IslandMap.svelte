@@ -1,10 +1,12 @@
 <script lang="ts">
   import { onDestroy } from 'svelte'
   import { SvelteSet } from 'svelte/reactivity'
-  import PlayableMap from './PlayableMap.svelte'
+  import LocationMap from './LocationMap.svelte'
+  import { cityAt } from './cityMap'
   import { islandWidth, islandDepth } from './geography'
   import { bridgeIsClear, type IslandEffect } from './interactionEffect'
   import { places, type PlaceId } from './island'
+  import { cityArrivalByName } from './townRoads'
   import { distance, routeTo, stepToward, walk, walkable, type Point } from './terrain'
 
   let {
@@ -53,16 +55,17 @@
 
   function advance(seconds: number, time: number) {
     const bridgeClear = bridgeIsClear(bridgeOpen, effect, time)
+    const pace = cityAt(position) ? seconds * 0.34 : seconds
     const input = direction()
     if (input.x || input.y) {
       const target = { x: position.x + input.x, y: position.y + input.y * (3 / 2) }
-      return walk(position, stepToward(position, target, seconds), bridgeClear)
+      return walk(position, stepToward(position, target, pace), bridgeClear)
     }
 
     const target = path[0]
     if (!target) return position
 
-    const next = stepToward(position, target, seconds)
+    const next = stepToward(position, target, pace)
     if (bridgeOpen && !bridgeClear && !walkable(next, false)) return position
     if (next === target) path.shift()
     return next
@@ -136,8 +139,8 @@
   }
 
   function choosePlace(id: PlaceId) {
-    const { x, y } = places[id]
-    walkTo({ x, y })
+    const { x, y, name } = places[id]
+    walkTo(cityArrivalByName(name) ?? { x, y })
   }
 
   function travelTo(id: PlaceId) {
@@ -153,10 +156,11 @@
 
 <svelte:window onkeydown={keydown} onkeyup={keyup} onblur={stop} />
 
-<PlayableMap
+<LocationMap
   {position}
   {bridgeOpen}
   onWalk={choosePlace}
+  onLocalWalk={walkTo}
   onTravel={travelTo}
   {onSector}
   onTerrain={terrainClick}

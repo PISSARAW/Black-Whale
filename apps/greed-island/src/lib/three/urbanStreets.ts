@@ -2,7 +2,9 @@ import * as THREE from 'three'
 import { atlasDistricts, districtGap } from '../atlasDistricts'
 import { aspect, type Point } from '../geography'
 import { offset } from '../placeLayout'
-import { routeTo, walkable } from '../terrain'
+import { walkable } from '../terrain'
+import { cityNetwork } from '../cityNetwork'
+import { addArrivalStreets } from './arrivalStreets'
 import { coastDistance, lakeDistance } from '../terrainField'
 import {
   inUrbanStreet,
@@ -12,14 +14,13 @@ import {
   urbanPoint,
   type UrbanLot,
 } from '../urbanLayout'
-import { urbanWards, type UrbanWard } from '../urbanPlans'
+import { townPlans, urbanWards, type UrbanWard } from '../urbanPlans'
 import { belongsTo, inhabitedBuildings } from '../worldBuildings'
 import { civicInterior } from '../civicInteriors'
 import { nickesSection } from '../narrativeInteriors'
 import { isExchangeBuilding } from '../exchangeInteriors'
 import { isAntokibaShop } from '../antokibaInteriors'
 import { fishShop, princessHall } from '../streetInteriors'
-import { worldSites } from '../worldPassages'
 import { addUrbanBuildings } from './urbanBuildings'
 import { box, guideSign } from './props'
 import { foundationHeight, groundHeight, worldPoint } from './terrainSurface'
@@ -75,11 +76,12 @@ function reservedThreshold(point: Point) {
   })
 }
 
-function addTile(target: Paving, corners: Point[], color: THREE.Color) {
+function addTile(target: Paving, corners: Point[], color: THREE.Color, street = false) {
   if (corners.some(reservedThreshold)) return
   for (const index of [0, 3, 1, 0, 2, 3]) {
     const point = corners[index]
-    const vertex = worldPoint(point, foundationHeight(point) + 0.065)
+    const height = street ? groundHeight(point) + 0.083 : foundationHeight(point) + 0.065
+    const vertex = worldPoint(point, height)
     target.positions.push(vertex.x, vertex.y, vertex.z)
     target.colors.push(color.r, color.g, color.b)
   }
@@ -134,44 +136,62 @@ function layConnector({
   to,
   result,
   color,
+  width,
 }: {
   from: Point
   to: Point
   result: Paving
   color: THREE.Color
+  width: number
 }) {
   const dx = to.x - from.x
   const dz = (to.y - from.y) / aspect
   const length = Math.hypot(dx, dz)
-  const steps = Math.ceil(length / 0.5)
+  const steps = Math.ceil(length / 0.45)
   if (!steps) return
   const at = (fraction: number, side = 0) =>
     offset(from, fraction * dx - (side * dz) / length, fraction * dz + (side * dx) / length)
   for (let index = 0; index < steps; index++) {
-    const center = at((index + 0.5) / steps)
-    if (
-      !dryGround(center) ||
-      urbanWards.some((ward) => inUrbanStreet(ward, center)) ||
-      atlasDistricts.some((district) => districtGap(district, center) < 0)
-    )
-      continue
+    const middle = (index + 0.5) / steps
+    const center = at(middle)
+    if (!dryGround(center) || urbanWards.some((ward) => inUrbanStreet(ward, center))) continue
+    const left = curbWidth(at, middle, width / 2)
+    const right = curbWidth(at, middle, -width / 2)
     const a = index / steps
     const b = (index + 1) / steps
-    const width = 0.62
-    addTile(result, [at(a, width), at(a, -width), at(b, width), at(b, -width)], color)
+    const coreLeft = left * 0.66
+    const coreRight = right * 0.66
+    const shade = color.clone().multiplyScalar(0.94 + 0.055 * Math.cos(index * 2.67))
+    const kerb = color.clone().multiplyScalar(1.28)
+    addTile(result, [at(a, coreRight), at(a, coreLeft), at(b, coreRight), at(b, coreLeft)], shade, true)
+    addTile(result, [at(a, coreLeft), at(a, left), at(b, coreLeft), at(b, left)], kerb, true)
+    addTile(result, [at(a, right), at(a, coreRight), at(b, right), at(b, coreRight)], kerb, true)
   }
 }
 
-function townRoad(ward: UrbanWard, result: Paving) {
-  const previous = urbanWards.find((other) => other.town === ward.town && other !== ward)
-  const origin = ward.id.endsWith('-1') && previous ? previous.point : worldSites.get(ward.town)!
-  const path = routeTo(origin, ward.point, true)
-  if (!path) return
-  const color = new THREE.Color(ward.plan.paving).multiplyScalar(0.9)
-  let from = origin
-  for (const to of path) {
-    layConnector({ from, to, result, color })
-    from = to
+function curbWidth(at: (fraction: number, side: number) => Point, middle: number, side: number) {
+  for (const fraction of [1, 0.72, 0.46, 0.25]) {
+    const edge = at(middle, side * fraction)
+    if (dryGround(edge) && walkable(edge, false)) return side * fraction
+  }
+  return 0
+}
+
+function addCityRoads(scene: THREE.Scene) {
+  for (const [town, plan] of Object.entries(townPlans)) {
+    const result: Paving = { positions: [], colors: [] }
+    const color = new THREE.Color(plan.paving).multiplyScalar(0.91)
+    for (const { points, width, paved } of cityNetwork(town).roads) {
+      if (paved) continue
+      for (const [index, to] of points.entries()) {
+        const from = points[index - 1]
+        if (from) layConnector({ from, to, result, color, width })
+      }
+    }
+    const mesh = pavingMesh(result)
+    mesh.name = plan.name + ' · Réseau de rues'
+    mesh.userData.cityRoads = town
+    scene.add(mesh)
   }
 }
 
@@ -222,6 +242,8 @@ function squareFurniture(root: THREE.Group, ward: UrbanWard) {
 
 export function addUrbanStreets(scene: THREE.Scene) {
   const lots = urbanLots()
+  addArrivalStreets(scene)
+  addCityRoads(scene)
   for (const ward of urbanWards) {
     const blocks = lots.filter((lot) => lot.ward === ward)
     const root = new THREE.Group()
@@ -229,7 +251,6 @@ export function addUrbanStreets(scene: THREE.Scene) {
     root.userData.urbanWard = ward.id
     const result: Paving = { positions: [], colors: [] }
     wardTiles(ward, result)
-    townRoad(ward, result)
     for (const lot of blocks) doorstepPaving(lot, result)
     root.add(pavingMesh(result))
     addUrbanBuildings(root, blocks)

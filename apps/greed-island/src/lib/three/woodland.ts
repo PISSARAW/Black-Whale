@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { islandDepth, islandWidth, rockyArea, type Point } from '../geography'
 import { atlasDistricts, districtGap } from '../atlasDistricts'
+import { cityAvenueAt } from '../cityAvenues'
 import { distance } from '../terrain'
 import { coastDistance, lakeDistance } from '../terrainField'
 import { belongsTo, inhabitedBuildings } from '../worldBuildings'
@@ -17,6 +18,7 @@ function plantable(point: Point) {
     settlementDistance(point) > 9 &&
     !urbanPavingAt(point) &&
     !urbanPlotAt(point, 1.1) &&
+    !cityAvenueAt(point) &&
     !atlasDistricts.some((district) => districtGap(district, point) < 1.4) &&
     travelDistance(point) > 1.8 &&
     !inhabitedBuildings.some((site) => belongsTo(site, point, 1.6))

@@ -5,7 +5,7 @@
   import DuelHud from './DuelHud.svelte'
   import IslandMap from './IslandMap.svelte'
   import NenHud from './NenHud.svelte'
-  import PlayableMap from './PlayableMap.svelte'
+  import LocationMap from './LocationMap.svelte'
   import type { Footstep } from './footsteps'
   import { challengeRange, duelCentre, waitingDuel } from './duel'
   import { bridgeIsClear, type IslandEffect } from './interactionEffect'
@@ -17,6 +17,7 @@
   import { distance, walkable, type Point } from './terrain'
   import type { TourCharacter } from './tourCharacters'
   import { visitRoomAt } from './worldBuildings'
+  import { cityArrival, cityArrivalByName } from './townRoads'
   import './island-scene.css'
 
   let {
@@ -126,7 +127,7 @@
 
   $effect(() => {
     if (!destination || bookOpen || mode === 'loading' || (mode === 'map' && !fallback)) return
-    const target = destination
+    const target = cityArrival(destination) ?? destination
     untrack(() => {
       if (mode === 'map') fallback?.walkTo(target)
       else walkTo(target)
@@ -344,8 +345,8 @@
   }
 
   function goTo(id: PlaceId) {
-    const { x, y } = places[id]
-    walkTo({ x, y })
+    const { x, y, name } = places[id]
+    walkTo(cityArrivalByName(name) ?? { x, y })
   }
 
   function walkTo(point: Point) {
@@ -443,16 +444,8 @@
       <button class="survey-control" type="button" aria-pressed={surveying} onclick={toggleSurvey}>
         Vue aérienne
       </button>
-      <details class="map-panel" data-map-controls>
-        <summary>Plan jouable</summary>
-        <PlayableMap
-          position={expedition.position}
-          bridgeOpen={expedition.bridgeOpen}
-          onWalk={goTo}
-          onTravel={travelTo}
-          {onSector}
-        />
-      </details>
+      <LocationMap docked position={expedition.position} bridgeOpen={expedition.bridgeOpen}
+        onWalk={goTo} onTravel={travelTo} onLocalWalk={walkTo} {onSector} />
 
       <div class="direction-pad" role="group" aria-label="Déplacement tactile">
         {#each pad as button (button.control)}

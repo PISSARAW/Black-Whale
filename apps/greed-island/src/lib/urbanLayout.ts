@@ -1,5 +1,6 @@
-import { atlasDistricts, districtGap, districtPoint } from './atlasDistricts'
+import { atlasDistricts, districtGap, districtPoint, inDistrictWater } from './atlasDistricts'
 import { atlasHomeSites } from './atlasHomeSites'
+import { fitCityAvenues } from './cityAvenues'
 import { atlasGroundPatches, atlasPatchPoint } from './atlasGroundLayout'
 import { aspect, routes, type Point } from './geography'
 import { localLandmarks } from './localLandmarks'
@@ -418,6 +419,15 @@ function buildLots() {
   placed.push(...districtLots(placed))
   finishSettlementHouses(placed)
   placed.push(...districtLots(placed, true))
+  placed.push(...fitCityAvenues(worldSites, {
+    terrain: (point) => coastDistance(point) > 0.6 && lakeDistance(point) < -0.5 && !inDistrictWater(point) &&
+      terrainModelObstacle(point) === 0,
+    building: (point) => coastDistance(point) > 1.15 && lakeDistance(point) < -1.1 &&
+      !inDistrictWater(point) && !crossesRoute(point) && terrainModelObstacle(point) === 0,
+    reserved: [...placed, ...civicEntrances, ...pedestrianAreas, ...buildings.map(
+      ({ center, size: [width, , depth] }) => ({ center, width, depth }),
+    )],
+  }))
   return placed
 }
 

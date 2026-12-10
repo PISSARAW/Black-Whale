@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { cityAt } from '../cityMap'
 import { bearing, makeDuel, opponent, type DuelView } from '../duel'
 import { groundPoint, aspect } from '../geography'
 import type { Footstep } from '../footsteps'
@@ -231,7 +232,7 @@ export async function startExploration({
     const pressed = new Set(buttons.values())
     if (!pressed.size && !path.length) return position
     yaw += (Number(pressed.has('turn-left')) - Number(pressed.has('turn-right'))) * step * 2.05
-    const pace = visitRoomAt(position) ? speed * 0.21 : speed
+    const pace = speed * (visitRoomAt(position) ? 0.21 : cityAt(position) ? 0.34 : 1)
 
     if (pressed.size) {
       const target = stepRelativeToView(position, pressed, surveying ? Math.PI : yaw)

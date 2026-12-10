@@ -1,6 +1,6 @@
 import { atlasDistricts, districtPoint } from './atlasDistricts'
 import { cityAvenues, type CityAvenue } from './cityAvenues'
-import { aspect, type Point } from './geography'
+import type { Point } from './geography'
 import { offset } from './placeLayout'
 import { routeTo } from './terrain'
 import { urbanWards, type UrbanWard } from './urbanPlans'
@@ -38,26 +38,6 @@ export function cityArrivalByName(name: string) {
 export function cityArrival(point: Point) {
   return cityAvenues().find(({ approach }) => approach.x === point.x && approach.y === point.y)
     ?.yard
-}
-
-function nearConnector(point: Point, from: Point, to: Point) {
-  const dx = to.x - from.x
-  const dz = (to.y - from.y) / aspect
-  const x = point.x - from.x
-  const z = (point.y - from.y) / aspect
-  const span = dx * dx + dz * dz
-  if (!span) return false
-  const along = Math.max(0, Math.min(1, (x * dx + z * dz) / span))
-  return Math.hypot(x - dx * along, z - dz * along) < 1.3
-}
-
-export function cityAlongConnector(point: Point) {
-  for (const [town, roads] of arrivalConnections) {
-    if (roads.some((road) => road.some((to, index) => {
-      const from = road[index - 1]
-      return from ? nearConnector(point, from, to) : false
-    }))) return town
-  }
 }
 
 export function townRoadPoints(ward: UrbanWard) {

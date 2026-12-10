@@ -45,7 +45,7 @@
 
 {#if docked}
   {#key town}
-    <details class="map-panel" open={Boolean(town)} data-map-controls>
+    <details class="map-panel" class:city-panel={showCity} open={Boolean(town)} data-map-controls>
       <summary>{town ? cityPlanLabel(townPlans[town].name) : 'Plan jouable'}</summary>
       <div class="map-content">{@render content()}</div>
     </details>

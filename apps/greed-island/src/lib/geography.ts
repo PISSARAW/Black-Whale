@@ -76,6 +76,70 @@ export const hisokaBank = { x: 93, y: 508 }
 export const duelPit = { x: 151, y: 296 }
 export const caveShore = { x: 284.2, y: 328 }
 
+// The footpath follows the western woods, crosses the ridge, then descends towards the lake.
+export const antokibaMasadoraTrail: Point[] = [
+  { x: 134.4, y: 395.475 },
+  { x: 134.55, y: 391 },
+  { x: 134, y: 390 },
+  { x: 124, y: 390 },
+  { x: 122, y: 372 },
+  { x: 122, y: 369 },
+  { x: 126, y: 369 },
+  { x: 126, y: 372 },
+  { x: 130, y: 369 },
+  { x: 136, y: 369 },
+  { x: 136, y: 364.5 },
+  { x: 139.95, y: 365.775 },
+  { x: 140, y: 369 },
+  { x: 149, y: 369 },
+  { x: 152, y: 363 },
+  { x: 150, y: 360 },
+  { x: 150, y: 353 },
+  { x: 146, y: 348 },
+  secondHalt,
+  { x: 143, y: 349.5 },
+  { x: 141, y: 349.5 },
+  { x: 141, y: 346.5 },
+  { x: 137, y: 343 },
+  { x: 133, y: 334.5 },
+  { x: 132, y: 327 },
+  { x: 134, y: 320 },
+  { x: 129.7, y: 328.35 },
+]
+
+export const wolfForestCrossing = mapPoint([315, 577])
+
+// The descent to the quay keeps the bends well away from the straight coast road.
+export const masadoraPortTrail: Point[] = [
+  antokibaMasadoraTrail[antokibaMasadoraTrail.length - 1],
+  { x: 132, y: 330 },
+  { x: 134, y: 339 },
+  { x: 134, y: 343.5 },
+  { x: 133, y: 345 },
+  { x: 133, y: 349.5 },
+  { x: 131, y: 349.5 },
+  { x: 128, y: 348 },
+  { x: 129, y: 345 },
+  { x: 127, y: 343.5 },
+  wolfForestCrossing,
+  { x: 124, y: 345 },
+  { x: 121, y: 345 },
+  { x: 117, y: 344 },
+  { x: 112, y: 348 },
+  { x: 114, y: 354 },
+  { x: 115, y: 356 },
+  { x: 118, y: 358 },
+  { x: 121, y: 360 },
+  { x: port.x - 2.4, y: port.y + 1.85 * aspect },
+]
+
+export const trailMapPoints = [antokibaMasadoraTrail, masadoraPortTrail].map((trail) =>
+  trail.map(({ x, y }) => `${x / groundScale},${y / (groundScale * aspect)}`).join(' '),
+)
+
+const oldAntokibaAxis = [rubicuta, shiso, antokiba, rockyArea, mapPoint([349, 560]), masadora]
+const oldPortAxis = [masadora, mapPoint([318, 560]), mapPoint([303, 590]), port]
+
 export const routes: Point[][] = [
   [{ x: 138.6, y: 391 }, firstHalt],
   [{ x: 140.6, y: 350 }, secondHalt],
@@ -84,9 +148,9 @@ export const routes: Point[][] = [
   [masadora, biscuitCamp],
   [aiai, { x: 89, y: 502 }, hisokaBank],
   [soufrabi, { x: 278, y: 329 }, caveShore],
-  [rubicuta, shiso, antokiba, rockyArea, mapPoint([349, 560]), masadora],
+  oldAntokibaAxis,
   [rubicuta, dorias],
-  [masadora, mapPoint([318, 560]), mapPoint([303, 590]), port],
+  oldPortAxis,
   [dorias, mapPoint([276, 785]), aiai],
   ...Object.values(cityTrails),
 ]
@@ -94,3 +158,10 @@ export const routes: Point[][] = [
 export const cityTrailMapPoints = Object.values(cityTrails).map((points) =>
   points.map(({ x, y }) => `${x / groundScale},${y / (groundScale * aspect)}`).join(' '),
 )
+
+export const terrainRoutes = routes.flatMap((route) => {
+  if (route === oldAntokibaAxis)
+    return [[rubicuta, shiso, antokiba, antokibaMasadoraTrail[0]], antokibaMasadoraTrail]
+  if (route === oldPortAxis) return [[masadora, masadoraPortTrail[0]], masadoraPortTrail]
+  return [route]
+})

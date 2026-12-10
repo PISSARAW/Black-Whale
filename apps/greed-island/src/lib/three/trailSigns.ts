@@ -1,0 +1,66 @@
+import * as THREE from 'three'
+import { aspect, type Point } from '../geography'
+import { offset } from '../placeLayout'
+import { atlasKit } from './atlasKit'
+import { guideSign } from './props'
+import { worldPoint } from './terrainSurface'
+
+type Marker = { point: Point; outbound: string; inbound: string; direction: Point }
+
+const markers: Marker[] = [
+  {
+    point: { x: 128.1, y: 390 },
+    direction: { x: -1, y: 0 },
+    outbound: 'Lisière · Masadora',
+    inbound: 'Halte · Antokiba',
+  },
+  {
+    point: { x: 133.2, y: 369 },
+    direction: { x: 1, y: 0 },
+    outbound: 'Vers les galeries',
+    inbound: 'Vers la lisière',
+  },
+  {
+    point: { x: 150, y: 356.5 },
+    direction: { x: 0, y: -1 },
+    outbound: 'Halte · Masadora',
+    inbound: 'Crête · Antokiba',
+  },
+  {
+    point: { x: 134, y: 340.9 },
+    direction: { x: 0, y: 1 },
+    outbound: 'Forêt des loups',
+    inbound: 'Masadora',
+  },
+  {
+    point: { x: 122.6, y: 345 },
+    direction: { x: -1, y: 0 },
+    outbound: 'Descente vers le port',
+    inbound: 'Forêt · Masadora',
+  },
+  {
+    point: { x: 114.2, y: 354.3 },
+    direction: { x: 1, y: 1 },
+    outbound: 'Port de sortie',
+    inbound: 'Forêt des loups',
+  },
+]
+
+function trailMarker({ point, outbound, inbound, direction }: Marker) {
+  const edge = offset(point, direction.y * 1.15, -direction.x * 1.15)
+  const kit = atlasKit()
+  kit.root.position.copy(worldPoint(edge))
+  const bearing = Math.atan2(-direction.x, -direction.y * aspect)
+  const forward = guideSign({ label: outbound, arrow: '↑', width: 1.65, color: '#624c36' })
+  forward.rotation.y = bearing
+  const reverse = guideSign({ label: inbound, arrow: '↑', width: 1.65, color: '#624c36' })
+  reverse.rotation.y = bearing + Math.PI
+  reverse.position.set(Math.sin(bearing) * -0.024, 0, Math.cos(bearing) * -0.024)
+  kit.root.add(forward, reverse)
+  kit.ovoid('#746b51', [0.36, 0.21, 0.26], [0.06, 0.15, 0.07], true)
+  return kit.root
+}
+
+export function addTrailSigns(scene: THREE.Scene) {
+  for (const marker of markers) scene.add(trailMarker(marker))
+}

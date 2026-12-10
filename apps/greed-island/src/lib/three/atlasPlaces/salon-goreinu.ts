@@ -40,7 +40,10 @@ function waterfront() {
     { x: 4.62, width: 1.81, height: 1.28, tone: '#383449', lights: amber },
   ] as const
 
-  for (const [index, { x, width, height, tone, lights }] of blocks.entries()) {
+  function addQuayBuilding(
+    { x, width, height, tone, lights }: (typeof blocks)[number],
+    index: number,
+  ) {
     const base = 0.52
     const depth = 1.08
     const z = -2.14
@@ -66,17 +69,21 @@ function waterfront() {
       box(brass, [0.12, 0.065, 0.065], [bay, 0.35, -1.28])
     }
 
-    // Les reflets restent fragmentés par les ondulations du premier plan.
-    for (let strip = 0; strip < 4; strip += 1) {
-      for (let ripple = 0; ripple < 8; ripple += 1) {
-        const shift = Math.sin((strip + 1) * 2.8 + ripple * 1.9 + index) * 0.11
-        const reflectionX = x + ((strip + 0.5) / 4 - 0.5) * width + shift
-        const reflectionZ = -1.02 + ripple * 0.42 + Math.sin(index + strip) * 0.09
-        const tint = reflectionColors[lights][ripple < 3 ? 0 : 1]
-        box(tint, [0.15 + (ripple % 3) * 0.08, 0.008, 0.16], [reflectionX, 0.075, reflectionZ])
+    function addWindowReflections() {
+      // Les reflets restent fragmentés par les ondulations du premier plan.
+      for (let strip = 0; strip < 4; strip += 1) {
+        for (let ripple = 0; ripple < 8; ripple += 1) {
+          const shift = Math.sin((strip + 1) * 2.8 + ripple * 1.9 + index) * 0.11
+          const reflectionX = x + ((strip + 0.5) / 4 - 0.5) * width + shift
+          const reflectionZ = -1.02 + ripple * 0.42 + Math.sin(index + strip) * 0.09
+          const tint = reflectionColors[lights][ripple < 3 ? 0 : 1]
+          box(tint, [0.15 + (ripple % 3) * 0.08, 0.008, 0.16], [reflectionX, 0.075, reflectionZ])
+        }
       }
     }
+    addWindowReflections()
   }
+  blocks.forEach(addQuayBuilding)
 
   for (const [x, y, height] of [
     [-2.24, 2.62, 0.9],
@@ -85,7 +92,14 @@ function waterfront() {
     [1.73, 2.29, 0.89],
   ]) {
     box(detail, [0.24, height * 0.5, 0.25], [x, y, -1.9])
-    tube(roof, 0, 0.22, height, [x, y + height * 0.65, -1.9], 4).rotation.y = Math.PI / 4
+    tube({
+      color: roof,
+      top: 0,
+      bottom: 0.22,
+      height,
+      at: [x, y + height * 0.65, -1.9],
+      sides: 4,
+    }).rotation.y = Math.PI / 4
   }
 
   const towerX = 0.55
@@ -98,8 +112,22 @@ function waterfront() {
   }
 
   const faceZ = -2.06
-  tube(brass, 0.37, 0.37, 0.07, [towerX, 4.68, faceZ], 24).rotation.x = Math.PI / 2
-  const dial = tube('#d0a56d', 0.31, 0.31, 0.04, [towerX, 4.68, faceZ + 0.045], 24)
+  tube({
+    color: brass,
+    top: 0.37,
+    bottom: 0.37,
+    height: 0.07,
+    at: [towerX, 4.68, faceZ],
+    sides: 24,
+  }).rotation.x = Math.PI / 2
+  const dial = tube({
+    color: '#d0a56d',
+    top: 0.31,
+    bottom: 0.31,
+    height: 0.04,
+    at: [towerX, 4.68, faceZ + 0.045],
+    sides: 24,
+  })
   dial.rotation.x = Math.PI / 2
   illuminate(dial)
   for (let hour = 0; hour < 12; hour += 1) {
@@ -164,17 +192,30 @@ function diningRoom() {
   box(gold, [7.6, 0.06, 0.11], [0, 2.98, -1.72])
   const lamp = '#f2be58'
   illuminate(box(lamp, [1.86, 0.08, 0.56], [0, 2.92, -2.33]))
-  for (const x of [-2.9, -1.77, 1.77, 2.9]) {
-    illuminate(tube(lamp, 0.09, 0.09, 0.045, [x, 2.93, -2.27], 12))
-  }
 
-  // Les lisses basses délimitent le passage sans fermer la coupe.
-  for (const z of [-0.69, 0.42, 1.53, 2.64]) {
-    box(trim, [0.1, 0.8, 0.1], [-2.47, 0.49, z])
+  function addLampsAndRails() {
+    for (const x of [-2.9, -1.77, 1.77, 2.9]) {
+      illuminate(
+        tube({
+          color: lamp,
+          top: 0.09,
+          bottom: 0.09,
+          height: 0.045,
+          at: [x, 2.93, -2.27],
+          sides: 12,
+        }),
+      )
+    }
+
+    // Les lisses basses délimitent le passage sans fermer la coupe.
+    for (const z of [-0.69, 0.42, 1.53, 2.64]) {
+      box(trim, [0.1, 0.8, 0.1], [-2.47, 0.49, z])
+    }
+    for (const y of [0.38, 0.64, 0.88]) {
+      box(gold, [0.075, 0.065, 3.43], [-2.47, y, 0.97])
+    }
   }
-  for (const y of [0.38, 0.64, 0.88]) {
-    box(gold, [0.075, 0.065, 3.43], [-2.47, y, 0.97])
-  }
+  addLampsAndRails()
 
   const chair = atlasKit()
   chair.box(pink, [0.57, 0.1, 0.55], [0, 0.57, 0])
@@ -197,31 +238,62 @@ function diningRoom() {
     box(cloth, [2.28 * scale, 0.14, 1.7 * scale], [x, 0.94, z])
     box('#b49794', [2.19 * scale, 0.28, 1.61 * scale], [x, 0.77, z])
     if (main) {
-      tube('#93736d', 0.62, 0.62, 0.047, [x, 1.035, z], 32)
-      tube('#b3958a', 0.56, 0.56, 0.023, [x, 1.064, z], 32)
+      tube({
+        color: '#93736d',
+        top: 0.62,
+        bottom: 0.62,
+        height: 0.047,
+        at: [x, 1.035, z],
+        sides: 32,
+      })
+      tube({
+        color: '#b3958a',
+        top: 0.56,
+        bottom: 0.56,
+        height: 0.023,
+        at: [x, 1.064, z],
+        sides: 32,
+      })
     }
 
-    for (const side of [-1, 1]) {
-      for (const offset of [-0.76, 0.76]) {
-        const plateX = x + offset * scale
-        const plateZ = z + side * 0.56 * scale
-        tube(china, 0.16 * scale, 0.13 * scale, 0.036, [plateX, 1.026, plateZ], 16)
-        tube(cloth, 0.12 * scale, 0.12 * scale, 0.009, [plateX, 1.046, plateZ], 16)
-        tube(
-          '#c9a9a0',
-          0.052,
-          0.041,
-          0.098,
-          [plateX + 0.18 * scale, 1.058, plateZ - side * 0.16 * scale],
-          12,
-        )
-        const seat = chair.root.clone()
-        seat.position.set(plateX, 0, z + side * (main ? 1.22 : 0.79))
-        seat.rotation.y = side === 1 ? 0 : Math.PI
-        if (!main) seat.scale.set(0.82, 1, 0.82)
-        root.add(seat)
+    function setTablePlaces() {
+      for (const side of [-1, 1]) {
+        for (const offset of [-0.76, 0.76]) {
+          const plateX = x + offset * scale
+          const plateZ = z + side * 0.56 * scale
+          tube({
+            color: china,
+            top: 0.16 * scale,
+            bottom: 0.13 * scale,
+            height: 0.036,
+            at: [plateX, 1.026, plateZ],
+            sides: 16,
+          })
+          tube({
+            color: cloth,
+            top: 0.12 * scale,
+            bottom: 0.12 * scale,
+            height: 0.009,
+            at: [plateX, 1.046, plateZ],
+            sides: 16,
+          })
+          tube({
+            color: '#c9a9a0',
+            top: 0.052,
+            bottom: 0.041,
+            height: 0.098,
+            at: [plateX + 0.18 * scale, 1.058, plateZ - side * 0.16 * scale],
+            sides: 12,
+          })
+          const seat = chair.root.clone()
+          seat.position.set(plateX, 0, z + side * (main ? 1.22 : 0.79))
+          seat.rotation.y = side === 1 ? 0 : Math.PI
+          if (!main) seat.scale.set(0.82, 1, 0.82)
+          root.add(seat)
+        }
       }
     }
+    setTablePlaces()
   }
 
   table(-1.32, -1.69)

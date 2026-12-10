@@ -101,10 +101,14 @@
     font-variant-numeric: tabular-nums;
   }
 
-  summary { cursor: pointer; color: #e6decb; font-size: .79rem; }
+  summary {
+    cursor: pointer;
+    color: #e6decb;
+    font-size: 0.79rem;
+  }
 
   .techniques {
-    margin-top: .5rem;
+    margin-top: 0.5rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;

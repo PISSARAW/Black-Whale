@@ -88,30 +88,25 @@ function coastalShelf({ root, box, mesh, ovoid }: Kit) {
       })
       return geometry.rotateX(-Math.PI / 2)
     },
-    '#645b61',
-    [0, 0.13, 0],
+    { color: '#645b61', at: [0, 0.13, 0] },
   )
   mesh(
     'grotte-headland',
     () => new THREE.ShapeGeometry(withStairOpening(headland)).rotateX(-Math.PI / 2),
-    '#8b8172',
-    [0, ground + 0.006, 0],
+    { color: '#8b8172', at: [0, ground + 0.006, 0] },
   )
-  mesh(
-    'grotte-cove',
-    () => new THREE.ShapeGeometry(outline(beach)).rotateX(-Math.PI / 2),
-    '#ab9274',
-    [0, 0.13, 0],
-  )
+  mesh('grotte-cove', () => new THREE.ShapeGeometry(outline(beach)).rotateX(-Math.PI / 2), {
+    color: '#ab9274',
+    at: [0, 0.13, 0],
+  })
 
   const rockStart = root.children.length
   for (const [index, [x, z]] of headland.slice(2, -1).entries()) {
     const color = ['#6b5c5a', '#7b6f6c', '#534c54'][index % 3]
-    ovoid(color, [0.65 + (index % 4) * 0.16, 1.48, 0.77], [x, 1.2, z], true).rotation.set(
-      0.08,
-      index * 0.85,
-      0.13,
-    )
+    ovoid(color, [0.65 + (index % 4) * 0.16, 1.48, 0.77], {
+      at: [x, 1.2, z],
+      angular: true,
+    }).rotation.set(0.08, index * 0.85, 0.13)
   }
   for (const [index, [x, y, z, width]] of [
     [-4.3, 0.45, 4.45, 0.6],
@@ -123,7 +118,8 @@ function coastalShelf({ root, box, mesh, ovoid }: Kit) {
     [6.06, 0.29, -4.71, 0.45],
     [-8.05, 0.37, 5.88, 0.62],
   ].entries()) {
-    ovoid('#796d6b', [width, y, width * 0.63], [x, y * 0.62, z], true).rotation.y = index * 1.7
+    ovoid('#796d6b', [width, y, width * 0.63], { at: [x, y * 0.62, z], angular: true }).rotation.y =
+      index * 1.7
   }
   const rocks = new THREE.Group()
   rocks.name = 'Rochers de l’anse et du promontoire'
@@ -172,8 +168,7 @@ function lookout({ box, mesh, tube }: Kit) {
     'grotte-lookout-floor',
     () =>
       new THREE.ExtrudeGeometry(deck, { depth: 0.16, bevelEnabled: false }).rotateX(-Math.PI / 2),
-    sill,
-    [0, floor - 0.16, 0],
+    { color: sill, at: [0, floor - 0.16, 0] },
   )
   box(stone, [width, 0.81, 0.36], [x, floor + 0.405, front])
   for (let course = 0; course < 4; course++) {
@@ -207,8 +202,14 @@ function lookout({ box, mesh, tube }: Kit) {
   const stairX = -6.55
   const stairZ = -1.34
   box(stone, [2.16, 0.23, 1.96], [stairX, floor - 1.7, stairZ])
-  tube(sill, 0.11, 0.17, 1.65, [stairX, floor - 0.69, stairZ], 10).name =
-    'Pilier de l’escalier du belvédère'
+  tube({
+    color: sill,
+    top: 0.11,
+    bottom: 0.17,
+    height: 1.65,
+    at: [stairX, floor - 0.69, stairZ],
+    sides: 10,
+  }).name = 'Pilier de l’escalier du belvédère'
   for (let step = 0; step < 10; step++) {
     const angle = -1.94 + step * 0.39
     const tread = box(
@@ -227,21 +228,41 @@ function lookout({ box, mesh, tube }: Kit) {
 
   const control = box('#ad8a63', [0.43, 0.32, 0.13], [-4.66, floor + 0.67, front - 0.23])
   control.name = 'Commande du faisceau sous la baie'
-  tube('#33292a', 0.057, 0.073, 0.09, [-4.66, floor + 0.69, front - 0.32], 12).rotation.x =
-    -Math.PI / 2
+  tube({
+    color: '#33292a',
+    top: 0.057,
+    bottom: 0.073,
+    height: 0.09,
+    at: [-4.66, floor + 0.69, front - 0.32],
+    sides: 12,
+  }).rotation.x = -Math.PI / 2
 }
 
 function lightRay({ root, box, tube }: Kit) {
   const lanternStart = root.children.length
   const { x, z } = beacon
-  tube(stone, 0.93, 1.12, 0.44, [x, ground + 0.23, z], 18)
-  tube('#846d66', 0.64, 0.92, 6.25, [x, ground + 3.47, z], 18)
+  tube({
+    color: stone,
+    top: 0.93,
+    bottom: 1.12,
+    height: 0.44,
+    at: [x, ground + 0.23, z],
+    sides: 18,
+  })
+  tube({
+    color: '#846d66',
+    top: 0.64,
+    bottom: 0.92,
+    height: 6.25,
+    at: [x, ground + 3.47, z],
+    sides: 18,
+  })
   for (const y of [5.35, 7.25, 9.18]) {
     const window = box('#352e35', [0.19, 0.48, 0.12], [x + 0.08, y, z + 0.8 - (y - 5.35) * 0.04])
     window.rotation.y = 0.11
   }
-  tube(stone, 0.91, 0.7, 0.2, [x, 9.76, z], 20)
-  tube(sill, 0.94, 0.94, 0.16, [x, 9.92, z], 20)
+  tube({ color: stone, top: 0.91, bottom: 0.7, height: 0.2, at: [x, 9.76, z], sides: 20 })
+  tube({ color: sill, top: 0.94, bottom: 0.94, height: 0.16, at: [x, 9.92, z], sides: 20 })
   const lamp = new THREE.Mesh(
     new THREE.CylinderGeometry(0.5, 0.5, 0.74, 18),
     new THREE.MeshBasicMaterial({ color: cyan }),
@@ -250,18 +271,18 @@ function lightRay({ root, box, tube }: Kit) {
   root.add(lamp)
   for (let strut = 0; strut < 8; strut++) {
     const angle = (strut / 8) * Math.PI * 2
-    tube(
-      stone,
-      0.049,
-      0.049,
-      0.86,
-      [x + Math.cos(angle) * 0.67, beacon.y, z + Math.sin(angle) * 0.67],
-      6,
-    )
+    tube({
+      color: stone,
+      top: 0.049,
+      bottom: 0.049,
+      height: 0.86,
+      at: [x + Math.cos(angle) * 0.67, beacon.y, z + Math.sin(angle) * 0.67],
+      sides: 6,
+    })
   }
-  tube(stone, 0.88, 0.88, 0.14, [x, 10.82, z], 20)
-  tube('#55626f', 0.13, 0.88, 0.53, [x, 11.14, z], 20)
-  tube(sill, 0.043, 0.08, 0.35, [x, 11.54, z], 10)
+  tube({ color: stone, top: 0.88, bottom: 0.88, height: 0.14, at: [x, 10.82, z], sides: 20 })
+  tube({ color: '#55626f', top: 0.13, bottom: 0.88, height: 0.53, at: [x, 11.14, z], sides: 20 })
+  tube({ color: sill, top: 0.043, bottom: 0.08, height: 0.35, at: [x, 11.54, z], sides: 10 })
   const lantern = new THREE.Group()
   lantern.name = 'Fût, fenêtres et lanterne de la grotte'
   lantern.add(...root.children.slice(lanternStart))

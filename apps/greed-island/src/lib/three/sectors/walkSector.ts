@@ -54,9 +54,10 @@ export async function walkSector({
   const flashlight = new THREE.PointLight('#f6ffcf', 0, 15, 1.8)
   scene.add(flashlight)
   const fruit: THREE.Object3D[] = []
-  if (entry.id === '100') map.root.traverse((object) => {
-    if (object.userData.harvestFruit) fruit.push(object)
-  })
+  if (entry.id === '100')
+    map.root.traverse((object) => {
+      if (object.userData.harvestFruit) fruit.push(object)
+    })
   const camera = new THREE.PerspectiveCamera(59, 1, 0.06, 135)
   const buttons = new Map<string, Control>()
   const pivot = new THREE.Vector3()
@@ -181,9 +182,8 @@ export async function walkSector({
       const z = map.spawn.z + (map.focus.z - map.spawn.z) * 0.48
       const footing = model?.move(model.spawn, { x, z })
       const reached = footing?.x === x && footing.z === z
-      const point = reached || !model
-        ? { x: x - map.spawn.x, y: z - map.spawn.z }
-        : { x: -0.65, y: -1.72 }
+      const point =
+        reached || !model ? { x: x - map.spawn.x, y: z - map.spawn.z } : { x: -0.65, y: -1.72 }
       return { ...prop, point, placement: { point, sector: entry.id, height: footing?.y } }
     })
     return anchored
@@ -202,7 +202,11 @@ export async function walkSector({
   }) {
     if (!book || !motion) return
     player.root.position.y += motion.altitude
-    player.root.scale.set(motion.scale * motion.breadth, motion.scale, motion.scale * motion.breadth)
+    player.root.scale.set(
+      motion.scale * motion.breadth,
+      motion.scale,
+      motion.scale * motion.breadth,
+    )
     dress(motion, book.equipped, now / 1000)
     flashlight.position.copy(player.root.position).y += 1.2
     flashlight.intensity = motion.lamp ? 16 : 0
@@ -215,8 +219,15 @@ export async function walkSector({
       nearest = artifact
       onArtifact?.(artifact)
     }
-    for (const piece of fruit) piece.visible = !props.some((prop) => prop.form === 'harvest' && prop.display === 'busy')
-    artifacts.draw(props, { position: localPoint, time: now / 1000, camera, xray: Boolean(book.field.conditions.rayons), nearby: artifact })
+    for (const piece of fruit)
+      piece.visible = !props.some((prop) => prop.form === 'harvest' && prop.display === 'busy')
+    artifacts.draw(props, {
+      position: localPoint,
+      time: now / 1000,
+      camera,
+      xray: Boolean(book.field.conditions.rayons),
+      nearby: artifact,
+    })
   }
 
   function render(now: number) {

@@ -48,7 +48,8 @@ function copies(input: unknown) {
 export function restorePlacement(input: unknown) {
   const { point, sector, height } = record(input)
   const { x, y } = record(point)
-  if (typeof x !== 'number' || typeof y !== 'number' || !Number.isFinite(x) || !Number.isFinite(y)) return
+  if (typeof x !== 'number' || typeof y !== 'number' || !Number.isFinite(x) || !Number.isFinite(y))
+    return
   return {
     point: { x, y },
     sector: typeof sector === 'string' ? sector : undefined,
@@ -70,7 +71,9 @@ function restoreStacks(book: Book, saved: Record<string, unknown>) {
     .flatMap((row) => {
       const copy = copyOf(row)
       const expires = integer(row.expires)
-      return copy && expires ? [{ ...copy, expires, placement: restorePlacement(row.placement) }] : []
+      return copy && expires
+        ? [{ ...copy, expires, placement: restorePlacement(row.placement) }]
+        : []
     })
     .slice(0, freeCapacity)
   book.material = objects(saved.material).flatMap((row) => {
@@ -82,7 +85,8 @@ function restoreStacks(book: Book, saved: Record<string, unknown>) {
             used: row.used === true,
             uses: integer(row.uses),
             started: integer(row.started) || undefined,
-            startedOffset: typeof row.startedOffset === 'number' ? integer(row.startedOffset) : undefined,
+            startedOffset:
+              typeof row.startedOffset === 'number' ? integer(row.startedOffset) : undefined,
             expired: row.expired === true,
             placement: restorePlacement(row.placement),
           },

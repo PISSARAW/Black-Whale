@@ -115,19 +115,29 @@ function boardFace(panel: TrailPanel, height: number, reverse = false) {
 function squareFurnitureAt(point: Point) {
   return cityAvenues().some((avenue) => {
     if (distance(point, avenue.yard) > 5) return false
-    return [-1, 1].some((side) =>
-      distance(point, avenuePoint(avenue, avenue.span - 0.8, side * 2.4)) < 1
-      || distance(point, avenuePoint(avenue, avenue.span + 0.4, side * 2.8)) < 0.7,
+    return [-1, 1].some(
+      (side) =>
+        distance(point, avenuePoint(avenue, avenue.span - 0.8, side * 2.4)) < 1 ||
+        distance(point, avenuePoint(avenue, avenue.span + 0.4, side * 2.8)) < 0.7,
     )
   })
 }
 
 function roadside(point: Point, { x, z }: Direction) {
-  const positions = [[1.82, 0.6], [-1.82, 0.6], [2.4, 1.6], [-2.4, 1.6], [1.32, 1.8], [-1.32, 1.8]]
-  return positions
-    .map(([side, ahead]) => offset(point, z * side + x * ahead, -x * side + z * ahead))
-    .find((candidate) => walkable(candidate, false) && !squareFurnitureAt(candidate))
-    ?? offset(point, x * 1.1, z * 1.1)
+  const positions = [
+    [1.82, 0.6],
+    [-1.82, 0.6],
+    [2.4, 1.6],
+    [-2.4, 1.6],
+    [1.32, 1.8],
+    [-1.32, 1.8],
+  ]
+  return (
+    positions
+      .map(([side, ahead]) => offset(point, z * side + x * ahead, -x * side + z * ahead))
+      .find((candidate) => walkable(candidate, false) && !squareFurnitureAt(candidate)) ??
+    offset(point, x * 1.1, z * 1.1)
+  )
 }
 
 function signpost(
@@ -154,7 +164,14 @@ function signpost(
     backFace.position.y = center
     group.add(backFace)
   }
-  group.userData.trailWayfinding = { junction: node.point, town: node.town, facing, front, back, kind }
+  group.userData.trailWayfinding = {
+    junction: node.point,
+    town: node.town,
+    facing,
+    front,
+    back,
+    kind,
+  }
   return group
 }
 
@@ -162,11 +179,13 @@ function addTownSigns(scene: THREE.Group, node: Junction, town: string) {
   const avenue = cityAvenues().find((avenue) => avenue.town === town)
   const facing = towards(node.point, avenue?.gate ?? townPlans[town].center)
   const heading = townPlans[town].name + ' · Sentiers'
-  scene.add(signpost(node, facing, {
-    kind: 'place',
-    front: { heading, choices: exitsAt(node, facing) },
-    back: { heading, choices: exitsAt(node, opposite(facing)) },
-  }))
+  scene.add(
+    signpost(node, facing, {
+      kind: 'place',
+      front: { heading, choices: exitsAt(node, facing) },
+      back: { heading, choices: exitsAt(node, opposite(facing)) },
+    }),
+  )
 }
 
 function addJunctionSigns(scene: THREE.Group, node: Junction) {
@@ -177,10 +196,12 @@ function addJunctionSigns(scene: THREE.Group, node: Junction) {
     const choices = exitsAt(node, facing, point)
     if (!choices.length) continue
     approaches.push(facing)
-    scene.add(signpost(node, facing, {
-      kind: 'embranchement',
-      front: { heading: 'Sentiers', choices },
-    }))
+    scene.add(
+      signpost(node, facing, {
+        kind: 'embranchement',
+        front: { heading: 'Sentiers', choices },
+      }),
+    )
   }
 }
 
@@ -195,8 +216,7 @@ function cityExit(points: Point[], town: string) {
         x: from.x + (to.x - from.x) * progress,
         y: from.y + (to.y - from.y) * progress,
       }
-      if (cityAt(point, town) !== town)
-        return { point, facing: opposite(towards(from, to)) }
+      if (cityAt(point, town) !== town) return { point, facing: opposite(towards(from, to)) }
     }
   }
 }
@@ -223,11 +243,16 @@ function addExitSigns(group: THREE.Group) {
   }
   for (const { point, facing, town, destinations } of exits) {
     const name = townPlans[town].name
-    group.add(signpost({ point, town }, facing, {
-      kind: 'sortie',
-      front: { heading: name + ' · Sortie', choices: [...destinations].map((town) => ({ town, turn: 0 })) },
-      back: { heading: 'Entrée de ville', choices: [{ town, turn: 0 }] },
-    }))
+    group.add(
+      signpost({ point, town }, facing, {
+        kind: 'sortie',
+        front: {
+          heading: name + ' · Sortie',
+          choices: [...destinations].map((town) => ({ town, turn: 0 })),
+        },
+        back: { heading: 'Entrée de ville', choices: [{ town, turn: 0 }] },
+      }),
+    )
   }
 }
 

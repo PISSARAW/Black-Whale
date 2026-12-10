@@ -10,6 +10,10 @@ export const grottoLookout = {
   stair: { start: -3.74, z: 2.12, width: 1.38, tread: 0.4, count: 10, rise: 0.147 },
 }
 
+function isOverStairwell(x: number, z: number, end: number) {
+  return x < end && z > 1.32 && z < 2.92
+}
+
 export function grottoLookoutLevel(point: Point) {
   const { center, halfDepth, halfWidth, stair } = grottoLookout
   const x = point.x - center.x
@@ -19,8 +23,7 @@ export function grottoLookoutLevel(point: Point) {
     return (Math.floor((x - stair.start) / stair.tread) + 1) * stair.rise
   if (Math.abs(x) > halfDepth || Math.abs(z) > halfWidth) return
   const onWall = Math.abs(x) > halfDepth - 0.21 || z > halfWidth - 0.2
-  const overStairwell = x < end && z > 1.32 && z < 2.92
-  if (onWall || overStairwell) return null
+  if (onWall || isOverStairwell(x, z, end)) return null
   return stair.count * stair.rise
 }
 

@@ -57,7 +57,21 @@ function terrain(kit: Kit) {
   kit.root.add(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ vertexColors: true })))
 }
 
-function windows(kit: Kit, x: number, z: number, radius: number, y: number, count: number) {
+function windows({
+  kit,
+  x,
+  z,
+  radius,
+  y,
+  count,
+}: {
+  kit: Kit
+  x: number
+  z: number
+  radius: number
+  y: number
+  count: number
+}) {
   for (let step = 0; step < count; step += 1) {
     const angle = (step * Math.PI * 2) / count
     const window = kit.mesh(
@@ -72,8 +86,7 @@ function windows(kit: Kit, x: number, z: number, radius: number, y: number, coun
           .closePath()
         return new THREE.ShapeGeometry(arched, 4)
       },
-      shade,
-      [x + radius * Math.sin(angle), y, z + radius * Math.cos(angle)],
+      { color: shade, at: [x + radius * Math.sin(angle), y, z + radius * Math.cos(angle)] },
     )
     window.rotation.y = angle
     const sill = kit.box(
@@ -85,30 +98,85 @@ function windows(kit: Kit, x: number, z: number, radius: number, y: number, coun
   }
 }
 
-function turret(kit: Kit, x: number, z: number, base: number, top: number, radius: number) {
+function turret({
+  kit,
+  x,
+  z,
+  base,
+  top,
+  radius,
+}: {
+  kit: Kit
+  x: number
+  z: number
+  base: number
+  top: number
+  radius: number
+}) {
   const height = top - base
-  kit.tube(stone, radius, radius, height, [x, base + height / 2, z], 16)
-  kit.tube(ashlar, radius * 1.06, radius * 1.06, 0.45, [x, top - 0.43, z], 16)
-  kit.tube(coping, radius * 1.13, radius * 1.13, 0.13, [x, top - 0.08, z], 16)
-  windows(kit, x, z, radius + 0.014, base + height * 0.49, radius > 1 ? 8 : 5)
+  kit.tube({
+    color: stone,
+    top: radius,
+    bottom: radius,
+    height,
+    at: [x, base + height / 2, z],
+    sides: 16,
+  })
+  kit.tube({
+    color: ashlar,
+    top: radius * 1.06,
+    bottom: radius * 1.06,
+    height: 0.45,
+    at: [x, top - 0.43, z],
+    sides: 16,
+  })
+  kit.tube({
+    color: coping,
+    top: radius * 1.13,
+    bottom: radius * 1.13,
+    height: 0.13,
+    at: [x, top - 0.08, z],
+    sides: 16,
+  })
+  windows({ kit, x, z, radius: radius + 0.014, y: base + height * 0.49, count: radius > 1 ? 8 : 5 })
 
   const eaves = radius * 1.24
-  kit.tube(roof, radius * 0.77, eaves, radius * 0.57, [x, top + radius * 0.285, z], 16)
-  kit.tube('#62566c', 0, radius * 0.77, radius * 2.45, [x, top + radius * 1.795, z], 16)
+  kit.tube({
+    color: roof,
+    top: radius * 0.77,
+    bottom: eaves,
+    height: radius * 0.57,
+    at: [x, top + radius * 0.285, z],
+    sides: 16,
+  })
+  kit.tube({
+    color: '#62566c',
+    top: 0,
+    bottom: radius * 0.77,
+    height: radius * 2.45,
+    at: [x, top + radius * 1.795, z],
+    sides: 16,
+  })
   const tip = top + radius * 3.02
-  kit.tube('#6f5b4c', 0.022, 0.022, 0.55, [x, tip + 0.23, z], 6)
+  kit.tube({
+    color: '#6f5b4c',
+    top: 0.022,
+    bottom: 0.022,
+    height: 0.55,
+    at: [x, tip + 0.23, z],
+    sides: 6,
+  })
   return tip
 }
 
-function banner(kit: Kit, x: number, y: number, z: number) {
+function banner({ kit, x, y, z }: { kit: Kit; x: number; y: number; z: number }) {
   const flag = kit.mesh(
     'pennant',
     () => {
       const pennant = new THREE.Shape().moveTo(0, 0).lineTo(0, 0.33).lineTo(0.64, 0.13).closePath()
       return new THREE.ShapeGeometry(pennant)
     },
-    '#b66b4e',
-    [x, y + 0.12, z],
+    { color: '#b66b4e', at: [x, y + 0.12, z] },
   )
   flag.material.side = THREE.DoubleSide
   flag.rotation.y = -0.47
@@ -117,15 +185,15 @@ function banner(kit: Kit, x: number, y: number, z: number) {
 function monument(kit: Kit) {
   const x = -0.8
   const z = -6.9
-  kit.tube(ashlar, 4.52, 4.64, 0.35, [x, 0.43, z], 32)
-  kit.tube(stone, 4.25, 4.25, 4.8, [x, 2.95, z], 32)
+  kit.tube({ color: ashlar, top: 4.52, bottom: 4.64, height: 0.35, at: [x, 0.43, z], sides: 32 })
+  kit.tube({ color: stone, top: 4.25, bottom: 4.25, height: 4.8, at: [x, 2.95, z], sides: 32 })
   for (const y of [0.66, 2.08, 3.53, 5.21]) {
-    kit.tube(coping, 4.33, 4.33, 0.12, [x, y, z], 32)
+    kit.tube({ color: coping, top: 4.33, bottom: 4.33, height: 0.12, at: [x, y, z], sides: 32 })
   }
   for (const y of [1.01, 2.53, 4.06]) {
-    windows(kit, x, z, 4.265, y, 24)
+    windows({ kit, x, z, radius: 4.265, y, count: 24 })
   }
-  kit.tube('#847d79', 4.38, 4.38, 0.31, [x, 5.43, z], 32)
+  kit.tube({ color: '#847d79', top: 4.38, bottom: 4.38, height: 0.31, at: [x, 5.43, z], sides: 32 })
   for (let step = 0; step < 32; step += 1) {
     const angle = (step * Math.PI) / 16
     const merlon = kit.box(
@@ -136,11 +204,11 @@ function monument(kit: Kit) {
     merlon.rotation.y = angle
   }
 
-  kit.tube(coping, 2.33, 2.46, 1.23, [x, 5.85, z], 24)
-  kit.tube(ashlar, 2.4, 2.4, 0.18, [x, 6.48, z], 24)
-  windows(kit, x, z, 2.4, 5.7, 12)
-  const mainTip = turret(kit, x, z, 6.47, 10.1, 1.19)
-  banner(kit, x, mainTip, z)
+  kit.tube({ color: coping, top: 2.33, bottom: 2.46, height: 1.23, at: [x, 5.85, z], sides: 24 })
+  kit.tube({ color: ashlar, top: 2.4, bottom: 2.4, height: 0.18, at: [x, 6.48, z], sides: 24 })
+  windows({ kit, x, z, radius: 2.4, y: 5.7, count: 12 })
+  const mainTip = turret({ kit, x, z, base: 6.47, top: 10.1, radius: 1.19 })
+  banner({ kit, x, y: mainTip, z })
   for (const [tx, tz, top, radius] of [
     [-3.61, -8.13, 7.72, 0.68],
     [-2.46, -9.83, 8.44, 0.62],
@@ -148,10 +216,10 @@ function monument(kit: Kit) {
     [1.92, -6.01, 7.35, 0.71],
     [-3.22, -4.98, 7.16, 0.63],
   ]) {
-    turret(kit, tx, tz, 5.23, top, radius)
+    turret({ kit, x: tx, z: tz, base: 5.23, top, radius })
   }
-  const sideTip = turret(kit, 4.02, -7.3, 0.25, 7.11, 0.83)
-  banner(kit, 4.02, sideTip, -7.3)
+  const sideTip = turret({ kit, x: 4.02, z: -7.3, base: 0.25, top: 7.11, radius: 0.83 })
+  banner({ kit, x: 4.02, y: sideTip, z: -7.3 })
 }
 
 function town(kit: Kit, onTerrain: boolean) {
@@ -209,33 +277,27 @@ function woods(kit: Kit) {
   for (const [index, [x, z, height]] of trees.entries()) {
     const y = terrainHeight(x, z)
     kit.tree([x, y, z], height, folia[index % folia.length])
-    kit.ovoid(
-      folia[(index + 2) % folia.length],
-      [height * 0.21, height * 0.19, height * 0.24],
-      [x + 0.63, y + height * 0.72, z],
-      true,
-    )
+    kit.ovoid(folia[(index + 2) % folia.length], [height * 0.21, height * 0.19, height * 0.24], {
+      at: [x + 0.63, y + height * 0.72, z],
+      angular: true,
+    })
     for (let root = 0; root < 3; root += 1) {
       const angle = (root * Math.PI * 2) / 3 + index
-      const surfaceRoot = kit.ovoid(
-        '#5a4433',
-        [height * 0.15, 0.12, 0.13],
-        [x + 0.28 * Math.cos(angle), y + 0.04, z - 0.28 * Math.sin(angle)],
-      )
+      const surfaceRoot = kit.ovoid('#5a4433', [height * 0.15, 0.12, 0.13], {
+        at: [x + 0.28 * Math.cos(angle), y + 0.04, z - 0.28 * Math.sin(angle)],
+      })
       surfaceRoot.rotation.y = angle
     }
-    kit.ovoid('#4b5233', [0.7, 0.37, 0.64], [x + 0.64, y + 0.21, z + 0.44], true)
+    kit.ovoid('#4b5233', [0.7, 0.37, 0.64], { at: [x + 0.64, y + 0.21, z + 0.44], angular: true })
   }
   for (let index = 0; index < 38; index += 1) {
     const z = 0.3 + ((index * 0.618) % 1) * 13.35
     const edge = trailEdge(z) + 0.25 + 2 * ((index * 0.721) % 1)
     const x = trailCenter(z) + (index % 2 === 0 ? edge : -edge)
-    kit.ovoid(
-      folia[index % folia.length],
-      [0.23, 0.14 + 0.1 * (index % 3), 0.29],
-      [x, terrainHeight(x, z) + 0.07, z],
-      true,
-    )
+    kit.ovoid(folia[index % folia.length], [0.23, 0.14 + 0.1 * (index % 3), 0.29], {
+      at: [x, terrainHeight(x, z) + 0.07, z],
+      angular: true,
+    })
   }
 }
 
@@ -245,8 +307,8 @@ export function build(onTerrain = false): THREE.Group {
   if (!onTerrain) {
     terrain(kit)
   }
-  kit.ovoid('#8c6e5c', [5.4, 1.25, 2.05], [-6.25, 0.35, -11.85], true)
-  kit.ovoid('#a07f65', [5.1, 1.12, 2.25], [5.7, 0.2, -11.7], true)
+  kit.ovoid('#8c6e5c', [5.4, 1.25, 2.05], { at: [-6.25, 0.35, -11.85], angular: true })
+  kit.ovoid('#a07f65', [5.1, 1.12, 2.25], { at: [5.7, 0.2, -11.7], angular: true })
   town(kit, onTerrain)
   if (onTerrain)
     storeAtlasHouse(kit.root, {
@@ -267,9 +329,30 @@ export function build(onTerrain = false): THREE.Group {
 export function buildDoriasRoofTowers(width: number, depth: number) {
   const kit = atlasKit()
   const proportion = Math.min(width, depth)
-  turret(kit, 0, -depth * 0.14, 0, proportion * 0.72, proportion * 0.171)
-  turret(kit, -width * 0.36, depth * 0.27, 0, proportion * 0.39, proportion * 0.105)
-  turret(kit, width * 0.29, depth * 0.31, 0, proportion * 0.53, proportion * 0.112)
+  turret({
+    kit,
+    x: 0,
+    z: -depth * 0.14,
+    base: 0,
+    top: proportion * 0.72,
+    radius: proportion * 0.171,
+  })
+  turret({
+    kit,
+    x: -width * 0.36,
+    z: depth * 0.27,
+    base: 0,
+    top: proportion * 0.39,
+    radius: proportion * 0.105,
+  })
+  turret({
+    kit,
+    x: width * 0.29,
+    z: depth * 0.31,
+    base: 0,
+    top: proportion * 0.53,
+    radius: proportion * 0.112,
+  })
   kit.root.name = 'Tourelles et flèches du chemin boisé'
   return kit.root
 }

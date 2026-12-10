@@ -12,7 +12,6 @@ import {
   movementTick,
   routeThroughStreets,
   stepToward,
-  structureHeight,
   walk,
   walkDirect,
   type Point,
@@ -23,6 +22,7 @@ import { visitRoomAt } from '../worldBuildings'
 import { isVisitEntrance } from '../worldPassages'
 import type { TourCharacter } from '../tourCharacters'
 import { makeAdventurer } from './adventurer'
+import { cameraClearance } from './cameraClearance'
 import {
   canApproachProp,
   effectMotion,
@@ -36,7 +36,7 @@ import { createCardManifestation } from './cardManifestation'
 import { clashAura } from './clashAura'
 import { disposeMeshes } from './disposeMeshes'
 import { makeDuelScene } from './duelScene'
-import { footSurface, groundHeight, makeLandscape, worldPoint } from './landscape'
+import { footSurface, makeLandscape, worldPoint } from './landscape'
 import { makeLandmarks } from './landmarks'
 import { makeNenEffects } from './nenEffects'
 import { makeSurveyCamera } from './surveyCamera'
@@ -75,17 +75,6 @@ function turnToward(current: number, target: number, elapsed: number) {
   return current + change * (1 - Math.exp(-elapsed * 10))
 }
 
-function cameraClearance(pivot: THREE.Vector3, offset: THREE.Vector3, radius: number) {
-  for (let length = 0.5; length <= radius; length += 0.25) {
-    const point = groundPoint(pivot.x + offset.x * length, pivot.z + offset.z * length)
-    const ceiling = groundHeight(point) + structureHeight(point)
-    if (pivot.y + offset.y * length < ceiling + 0.32) {
-      return Math.max(0.5, length - 0.25)
-    }
-  }
-  return radius
-}
-
 function stepRelativeToView(position: Point, controls: Set<Control>, yaw: number) {
   const forward = Number(controls.has('forward')) - Number(controls.has('back'))
   const right = Number(controls.has('right')) - Number(controls.has('left'))
@@ -114,7 +103,10 @@ export async function startExploration({
   onUnavailable,
   runFrames,
 }: Config) {
-  const [adventurer, enemy] = await Promise.all([makeAdventurer(character), makeAdventurer(opponent)])
+  const [adventurer, enemy] = await Promise.all([
+    makeAdventurer(character),
+    makeAdventurer(opponent),
+  ])
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -211,7 +203,8 @@ export async function startExploration({
 
   function updateVisitLens(visit: boolean, position: Point) {
     if (visit === inVisit) return
-    if (visit && path.length && trailViewAt(position)) ({ yaw, pitch } = guidedTrailView(position, { yaw: facing, pitch, exteriorPitch }))
+    if (visit && path.length && trailViewAt(position))
+      ({ yaw, pitch } = guidedTrailView(position, { yaw: facing, pitch, exteriorPitch }))
     if (!visit) pitch = THREE.MathUtils.clamp(pitch, -0.32, 1.2)
     camera.near = visit ? 0.045 : 0.12
     camera.updateProjectionMatrix()
@@ -250,7 +243,7 @@ export async function startExploration({
       const destination = path.at(-1)!
       const extra = propRouteClearance(readArtifacts?.() ?? sceneArtifacts(readExpedition().book))
       path = detourAvailable
-        ? routeThroughStreets({ from: position, to: destination, bridgeOpen, extra }) ?? []
+        ? (routeThroughStreets({ from: position, to: destination, bridgeOpen, extra }) ?? [])
         : []
       detourAvailable = false
       return followPath(position, bridgeOpen, speed)
@@ -333,7 +326,10 @@ export async function startExploration({
     const position = stepFrame(saved.position, bridgeOpen, { motion, props })
     const travelled = distance(saved.position, position)
     if (travelled > 0.001) {
-      facing = Math.atan2(position.x - saved.position.x, (position.y - saved.position.y) / mapAspect)
+      facing = Math.atan2(
+        position.x - saved.position.x,
+        (position.y - saved.position.y) / mapAspect,
+      )
     }
     if (travelled > 0) onMove(position)
     if (walking && !path.length) onWalkEnd?.()

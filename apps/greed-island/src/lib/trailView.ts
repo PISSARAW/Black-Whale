@@ -6,8 +6,13 @@ import { onRubicutaRamp } from './rubicutaApproach'
 import { inSoufrabiCoast, soufrabiCoastView } from './soufrabiApproach'
 
 export function trailViewAt(point: Point) {
-  return onRubicutaRamp(point) || inDoriasVista(point) || inAiaiPromenade(point) ||
-    inSoufrabiCoast(point) || inCavePassage(point)
+  return (
+    onRubicutaRamp(point) ||
+    inDoriasVista(point) ||
+    inAiaiPromenade(point) ||
+    inSoufrabiCoast(point) ||
+    inCavePassage(point)
+  )
 }
 
 export function guidedTrailView(

@@ -98,24 +98,21 @@ function buildThreshold() {
   }
 
   // Le revers du fragment est ouvert pour laisser la coupe visible.
-  mesh('dôme', facadeShell, '#bc346d', [0, 0.035, 0]).material.side = THREE.DoubleSide
-  mesh('bord orange', () => archBand(0.9, 0.646, 0.037), '#d37837', [0, 0.035, 0])
-  mesh('arc jaune', () => archBand(0.845, 0.699, 0.058), '#edbb55', [0, 0.035, 0])
-  mesh(
-    'fond du seuil',
-    () => new THREE.ShapeGeometry(new THREE.Shape(archProfile(0.7))),
-    '#583047',
-    [0, 0.035, 1.49],
-  )
+  mesh('dôme', facadeShell, { color: '#bc346d', at: [0, 0.035, 0] }).material.side =
+    THREE.DoubleSide
+  mesh('bord orange', () => archBand(0.9, 0.646, 0.037), { color: '#d37837', at: [0, 0.035, 0] })
+  mesh('arc jaune', () => archBand(0.845, 0.699, 0.058), { color: '#edbb55', at: [0, 0.035, 0] })
+  mesh('fond du seuil', () => new THREE.ShapeGeometry(new THREE.Shape(archProfile(0.7))), {
+    color: '#583047',
+    at: [0, 0.035, 1.49],
+  })
   box('#d98c6d', [1.32, 0.048, 0.4], [0, 0.056, 1.915])
 
   for (const side of [-1, 1]) {
-    const ring = mesh(
-      'anneau supérieur',
-      () => new THREE.TorusGeometry(0.52, 0.16, 12, 32),
-      '#e2a35d',
-      [side * 1.46, 2.99, 0.76],
-    )
+    const ring = mesh('anneau supérieur', () => new THREE.TorusGeometry(0.52, 0.16, 12, 32), {
+      color: '#e2a35d',
+      at: [side * 1.46, 2.99, 0.76],
+    })
     ring.rotation.set(0.12, side * -0.2, 0)
     const front = new THREE.Vector3(0, 0, 1)
     for (const [x, y, size] of [
@@ -131,17 +128,17 @@ function buildThreshold() {
         y / dome.height ** 2,
         z / dome.depth ** 2,
       )
-      const disc = ovoid('#edb8a5', [size, size, 0.071], [px, y + 0.035, z])
+      const disc = ovoid('#edb8a5', [size, size, 0.071], { at: [px, y + 0.035, z] })
       disc.quaternion.setFromUnitVectors(front, normal.normalize())
     }
-    ovoid('#d97482', [0.22, 0.22, 0.22], [side * 1.38, 0.253, 2.61])
-    ovoid('#d9a14f', [0.16, 0.16, 0.16], [side * 1.75, 0.193, 2.84])
+    ovoid('#d97482', [0.22, 0.22, 0.22], { at: [side * 1.38, 0.253, 2.61] })
+    ovoid('#d9a14f', [0.16, 0.16, 0.16], { at: [side * 1.75, 0.193, 2.84] })
     for (const [x, z, size] of [
       [2.28, 1.62, 0.31],
       [2.47, 1.98, 0.27],
       [2.14, 2.04, 0.24],
     ]) {
-      ovoid('#617951', [size, size * 0.93, size], [side * x, size * 0.72, z], true)
+      ovoid('#617951', [size, size * 0.93, size], { at: [side * x, size * 0.72, z], angular: true })
     }
   }
   return root
@@ -182,8 +179,7 @@ export function buildExchangeMap() {
         new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y))),
       )
     },
-    '#efce83',
-    [0, 0, 0.026],
+    { color: '#efce83', at: [0, 0, 0.026] },
   )
   mesh(
     'contour de la baie',
@@ -195,8 +191,7 @@ export function buildExchangeMap() {
         5,
         false,
       ),
-    '#795839',
-    [0, 0, 0.029],
+    { color: '#795839', at: [0, 0, 0.029] },
   )
   for (const [x, y, angle] of [
     [-0.43, 0.39, 0.22],
@@ -210,12 +205,10 @@ export function buildExchangeMap() {
         angle - side * 0.67
     }
   }
-  mesh(
-    'cercle du port',
-    () => new THREE.TorusGeometry(0.091, 0.015, 8, 24),
-    '#ba322f',
-    [-0.3, -0.006, 0.043],
-  )
+  mesh('cercle du port', () => new THREE.TorusGeometry(0.091, 0.015, 8, 24), {
+    color: '#ba322f',
+    at: [-0.3, -0.006, 0.043],
+  })
   return root
 }
 
@@ -271,7 +264,7 @@ export function buildExchangeBoard() {
   ] as const) {
     box(color, [0.27, 0.22, 0.016], [x, y, 0.147]).rotation.z = tilt
     box('#a58b6a', [0.13, 0.016, 0.011], [x, y + 0.008, 0.157]).rotation.z = tilt
-    ovoid('#815b47', [0.019, 0.019, 0.012], [x, y + 0.081, 0.16])
+    ovoid('#815b47', [0.019, 0.019, 0.012], { at: [x, y + 0.081, 0.16] })
   }
   return root
 }

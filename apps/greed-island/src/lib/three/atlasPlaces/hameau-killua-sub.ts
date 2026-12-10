@@ -109,9 +109,23 @@ function thatchedRoof(kit: Kit) {
     )
   }
   kit.root.add(mesh())
-  kit.tube('#8e7657', 0.104, 0.143, 0.36, [0.115, 6.25, 0], 8)
+  kit.tube({
+    color: '#8e7657',
+    top: 0.104,
+    bottom: 0.143,
+    height: 0.36,
+    at: [0.115, 6.25, 0],
+    sides: 8,
+  })
   for (const y of [6.24, 6.34]) {
-    kit.tube('#5b4938', 0.135, 0.143, 0.053, [0.115, y, 0], 8)
+    kit.tube({
+      color: '#5b4938',
+      top: 0.135,
+      bottom: 0.143,
+      height: 0.053,
+      at: [0.115, y, 0],
+      sides: 8,
+    })
   }
 }
 
@@ -321,12 +335,10 @@ function woods(kit: Kit) {
   ].entries()) {
     const y = relief(x, z) - 0.055
     kit.tree([x, y, z], height, leaves[index % leaves.length])
-    kit.ovoid(
-      leaves[(index + 2) % leaves.length],
-      [height * 0.28, height * 0.2, height * 0.22],
-      [x - height * 0.17, y + height * 0.78, z + height * 0.091],
-      true,
-    )
+    kit.ovoid(leaves[(index + 2) % leaves.length], [height * 0.28, height * 0.2, height * 0.22], {
+      at: [x - height * 0.17, y + height * 0.78, z + height * 0.091],
+      angular: true,
+    })
   }
 }
 

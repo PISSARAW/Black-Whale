@@ -48,6 +48,20 @@ function addBank({ root }: Kit) {
     cut.push(...a, ...b, x, -0.02, z, ...b, nx, -0.02, nz, x, -0.02, z)
   }
 
+  function joinBankMesh(column: number, row: number, edge: { previous: Point; point: Point }) {
+    if (column < columns && row < rows) {
+      const a = column * (rows + 1) + row
+      const b = a + rows + 1
+      faces.push(a, a + 1, b, b, a + 1, b + 1)
+    }
+    const { previous, point } = edge
+    if (row && (column === 0 || column === columns)) side(previous, point)
+    if (column && (row === 0 || row === rows)) {
+      const offset = (column - 1) * (rows + 1) * 3 + row * 3
+      side([vertices[offset], vertices[offset + 1], vertices[offset + 2]], point)
+    }
+  }
+
   for (let column = 0; column <= columns; column++) {
     const x = THREE.MathUtils.lerp(left, right, column / columns)
     let previous: Point = [x, ground(x, back), back]
@@ -61,16 +75,7 @@ function addBank({ root }: Kit) {
       vertices.push(...point)
       colors.push(tint.r, tint.g, tint.b)
 
-      if (column < columns && row < rows) {
-        const a = column * (rows + 1) + row
-        const b = a + rows + 1
-        faces.push(a, a + 1, b, b, a + 1, b + 1)
-      }
-      if (row && (column === 0 || column === columns)) side(previous, point)
-      if (column && (row === 0 || row === rows)) {
-        const offset = (column - 1) * (rows + 1) * 3 + row * 3
-        side([vertices[offset], vertices[offset + 1], vertices[offset + 2]], point)
-      }
+      joinBankMesh(column, row, { previous, point })
       previous = point
     }
   }
@@ -125,13 +130,15 @@ function addShore({ ovoid }: Kit) {
     const x = left + 0.25 + index * 0.69
     const z = shore(x) + 0.14 + 0.12 * Math.cos(index * 3.8)
     const size = 0.48 + 0.29 * (0.5 + 0.5 * Math.sin(index * 2.7))
-    ovoid(rockColors[index % 4], [size, size * 0.68, size * 0.71], [x, 0.24, z], true).rotation.set(
-      0.25 * Math.sin(index),
-      index * 1.7,
-      0.31 * Math.cos(index * 1.8),
-    )
+    ovoid(rockColors[index % 4], [size, size * 0.68, size * 0.71], {
+      at: [x, 0.24, z],
+      angular: true,
+    }).rotation.set(0.25 * Math.sin(index), index * 1.7, 0.31 * Math.cos(index * 1.8))
     if (index % 2 === 0) {
-      ovoid(rockColors[(index + 2) % 4], [0.26, 0.18, 0.21], [x + 0.26, 0.088, z + 0.43], true)
+      ovoid(rockColors[(index + 2) % 4], [0.26, 0.18, 0.21], {
+        at: [x + 0.26, 0.088, z + 0.43],
+        angular: true,
+      })
     }
   }
 }
@@ -146,12 +153,10 @@ function addForest({ tree, ovoid }: Kit) {
       const y = ground(x, z)
       tree([x, y, z], height, crowns[(index + row * 2) % crowns.length])
       if (row === 0) {
-        ovoid(
-          crowns[(index + 3) % crowns.length],
-          [0.59, 0.32, 0.56],
-          [x - 0.42, y + 0.17, z],
-          true,
-        )
+        ovoid(crowns[(index + 3) % crowns.length], [0.59, 0.32, 0.56], {
+          at: [x - 0.42, y + 0.17, z],
+          angular: true,
+        })
       }
     }
   }
@@ -162,12 +167,33 @@ function addLighthouseView({ box, tube, ovoid }: Kit) {
   const x = 14.15
   const z = -5.7
   box('#536f79', [4.4, 0.24, 2.7], [x, -0.12, z])
-  ovoid('#788c8d', [1.73, 0.33, 0.89], [x, 0.06, z], true)
+  ovoid('#788c8d', [1.73, 0.33, 0.89], { at: [x, 0.06, z], angular: true })
   box('#91a1a1', [2.41, 0.33, 1.14], [x - 0.09, 0.43, z])
   box('#a9b5b2', [2.55, 0.09, 1.24], [x - 0.09, 0.63, z])
-  tube('#b2beb9', 0.19, 0.27, 1.37, [x + 0.47, 1.35, z - 0.08], 12)
-  tube('#667f87', 0.25, 0.25, 0.25, [x + 0.47, 2.12, z - 0.08], 12)
-  tube('#98a6a4', 0.045, 0.31, 0.19, [x + 0.47, 2.34, z - 0.08], 12)
+  tube({
+    color: '#b2beb9',
+    top: 0.19,
+    bottom: 0.27,
+    height: 1.37,
+    at: [x + 0.47, 1.35, z - 0.08],
+    sides: 12,
+  })
+  tube({
+    color: '#667f87',
+    top: 0.25,
+    bottom: 0.25,
+    height: 0.25,
+    at: [x + 0.47, 2.12, z - 0.08],
+    sides: 12,
+  })
+  tube({
+    color: '#98a6a4',
+    top: 0.045,
+    bottom: 0.31,
+    height: 0.19,
+    at: [x + 0.47, 2.34, z - 0.08],
+    sides: 12,
+  })
 }
 
 export function buildRiversideLighthouseView() {

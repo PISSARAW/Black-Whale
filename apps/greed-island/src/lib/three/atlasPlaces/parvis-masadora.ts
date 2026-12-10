@@ -81,8 +81,7 @@ function stripedDome(
     const band = mesh(
       `dome-${radius}-${arc}-${index}`,
       () => new THREE.SphereGeometry(radius, 32, 5, 0, Math.PI * 2, index * arc, arc),
-      color,
-      at,
+      { color, at },
     )
     band.scale.y = height / radius
   })
@@ -92,9 +91,30 @@ function roundPavilion(kit: Kit, at: Point, style: { roof: string; wall: string;
   const { tube, box } = kit
   const [x, y, z] = at
   const radius = 2.06
-  tube(limestone, radius + 0.13, radius + 0.13, 0.19, [x, y + 0.095, z], 32)
-  tube(style.wall, radius, radius, 0.88, [x, y + 0.6, z], 32)
-  tube(limestone, radius + 0.09, radius + 0.09, 0.13, [x, y + 1.06, z], 32)
+  tube({
+    color: limestone,
+    top: radius + 0.13,
+    bottom: radius + 0.13,
+    height: 0.19,
+    at: [x, y + 0.095, z],
+    sides: 32,
+  })
+  tube({
+    color: style.wall,
+    top: radius,
+    bottom: radius,
+    height: 0.88,
+    at: [x, y + 0.6, z],
+    sides: 32,
+  })
+  tube({
+    color: limestone,
+    top: radius + 0.09,
+    bottom: radius + 0.09,
+    height: 0.13,
+    at: [x, y + 1.06, z],
+    sides: 32,
+  })
   stripedDome(kit, [x, y + 1.1, z], {
     radius: radius + 0.03,
     height: style.height,
@@ -147,8 +167,7 @@ function entrance(kit: Kit) {
         .rotateX(Math.PI / 2)
         .translate(0, 0.18, 0)
     },
-    limestone,
-    [0, 0, center],
+    { color: limestone, at: [0, 0, center] },
   )
   mesh(
     'pavilion-curved-wall',
@@ -163,8 +182,7 @@ function entrance(kit: Kit) {
         cutoff,
         Math.PI * 2 - 2 * cutoff,
       ),
-    blue,
-    [0, wallHeight / 2 + 0.16, center],
+    { color: blue, at: [0, wallHeight / 2 + 0.16, center] },
   )
   mesh(
     'pavilion-arched-facade',
@@ -174,8 +192,7 @@ function entrance(kit: Kit) {
       shape.lineTo(-halfFacade, wallHeight).lineTo(-halfFacade, 0).closePath()
       return new THREE.ExtrudeGeometry(shape, { depth: 0.33, bevelEnabled: false })
     },
-    blue,
-    [0, 0.16, front - 0.28],
+    { color: blue, at: [0, 0.16, front - 0.28] },
   )
   mesh(
     'pavilion-arch-surround',
@@ -186,35 +203,69 @@ function entrance(kit: Kit) {
       shape.lineTo(-archRadius, 0).closePath()
       return new THREE.ExtrudeGeometry(shape, { depth: 0.42, bevelEnabled: false })
     },
-    limestone,
-    [0, 0.16, front - 0.28],
+    { color: limestone, at: [0, 0.16, front - 0.28] },
   )
   box('#323a53', [3.8, 2.85, 0.11], [0, 1.585, front - 1.1])
 
   for (const side of [-1, 1]) {
     const x = side * 1.77
-    tube(limestone, 0.48, 0.48, 0.14, [x, 1.88, front + 0.08], 24).rotation.x = Math.PI / 2
-    tube(shadow, 0.39, 0.39, 0.14, [x, 1.88, front + 0.15], 24).rotation.x = Math.PI / 2
-    ovoid('#d7a765', [0.18, 0.12, 0.12], [x, 2.66, front + 0.06])
+    tube({
+      color: limestone,
+      top: 0.48,
+      bottom: 0.48,
+      height: 0.14,
+      at: [x, 1.88, front + 0.08],
+      sides: 24,
+    }).rotation.x = Math.PI / 2
+    tube({
+      color: shadow,
+      top: 0.39,
+      bottom: 0.39,
+      height: 0.14,
+      at: [x, 1.88, front + 0.15],
+      sides: 24,
+    }).rotation.x = Math.PI / 2
+    ovoid('#d7a765', [0.18, 0.12, 0.12], { at: [x, 2.66, front + 0.06] })
   }
-  tube(limestone, radius + 0.07, radius + 0.07, 0.18, [0, 3.39, center], 36)
+  tube({
+    color: limestone,
+    top: radius + 0.07,
+    bottom: radius + 0.07,
+    height: 0.18,
+    at: [0, 3.39, center],
+    sides: 36,
+  })
   stripedDome(kit, [0, 3.45, center], {
     radius: radius + 0.1,
     height: 1.69,
     bands: [blue, limestone, blue, limestone, blue, limestone],
   })
-  tube('#c6a062', 0.16, 0.2, 0.46, [0, 5.18, center], 14)
-  ovoid('#edb96a', [0.38, 0.37, 0.38], [0, 5.5, center])
+  tube({ color: '#c6a062', top: 0.16, bottom: 0.2, height: 0.46, at: [0, 5.18, center], sides: 14 })
+  ovoid('#edb96a', [0.38, 0.37, 0.38], { at: [0, 5.5, center] })
 }
 
 function turret(kit: Kit, at: Point, style: { height: number; color: string; cap: string }) {
   const [x, y, z] = at
   const { tube, box, ovoid } = kit
   const { height, color, cap } = style
-  tube(limestone, 0.62, 0.72, 0.23, [x, y + 0.115, z], 20)
-  tube(color, 0.49, 0.57, height, [x, y + height / 2 + 0.16, z], 20)
+  tube({
+    color: limestone,
+    top: 0.62,
+    bottom: 0.72,
+    height: 0.23,
+    at: [x, y + 0.115, z],
+    sides: 20,
+  })
+  tube({ color, top: 0.49, bottom: 0.57, height, at: [x, y + height / 2 + 0.16, z], sides: 20 })
   for (const fraction of [0.29, 0.51, 0.86]) {
-    tube(limestone, 0.59, 0.59, 0.11, [x, y + height * fraction + 0.16, z], 20)
+    tube({
+      color: limestone,
+      top: 0.59,
+      bottom: 0.59,
+      height: 0.11,
+      at: [x, y + height * fraction + 0.16, z],
+      sides: 20,
+    })
   }
   for (const angle of [-0.75, 0, 0.75]) {
     const window = box(
@@ -225,13 +276,13 @@ function turret(kit: Kit, at: Point, style: { height: number; color: string; cap
     window.rotation.y = angle
   }
   const top = y + height + 0.16
-  tube(limestone, 0.63, 0.59, 0.2, [x, top, z], 20)
+  tube({ color: limestone, top: 0.63, bottom: 0.59, height: 0.2, at: [x, top, z], sides: 20 })
   stripedDome(kit, [x, top + 0.08, z], {
     radius: 0.62,
     height: 0.86,
     bands: [cap, limestone, cap],
   })
-  ovoid('#e6b869', [0.15, 0.17, 0.15], [x, top + 0.99, z])
+  ovoid('#e6b869', [0.15, 0.17, 0.15], { at: [x, top + 0.99, z] })
 }
 
 function plantedBorders({ box, ovoid, tree }: Kit) {
@@ -240,10 +291,13 @@ function plantedBorders({ box, ovoid, tree }: Kit) {
     box('#7a8960', [2.85, 0.09, 5.2], [side * 7.24, 0.055, 3.7])
     for (const [index, z] of [1.73, 2.58, 3.43, 4.28, 5.13, 5.98].entries()) {
       const x = side * (6.34 + (index % 2) * 0.31)
-      ovoid(index % 2 ? '#749353' : '#557e59', [0.62, 0.38, 0.55], [x, 0.28, z], true)
+      ovoid(index % 2 ? '#749353' : '#557e59', [0.62, 0.38, 0.55], {
+        at: [x, 0.28, z],
+        angular: true,
+      })
       if (index % 2 === 0) {
-        ovoid('#deb679', [0.11, 0.082, 0.1], [x + side * 0.2, 0.49, z + 0.28])
-        ovoid('#e3abac', [0.11, 0.083, 0.12], [x - side * 0.18, 0.54, z + 0.16])
+        ovoid('#deb679', [0.11, 0.082, 0.1], { at: [x + side * 0.2, 0.49, z + 0.28] })
+        ovoid('#e3abac', [0.11, 0.083, 0.12], { at: [x - side * 0.18, 0.54, z + 0.16] })
       }
     }
     for (const [x, z, height] of [

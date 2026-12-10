@@ -71,7 +71,8 @@ function addTerrain({ root, box, mesh }: Kit) {
     path.setXYZ(i, x, ground(x, z) + 0.028, z)
   }
   ribbon.computeVertexNormals()
-  mesh('sente', () => ribbon, '#c7ab77', [0, 0, 0]).name = 'Sente ocre dans l’axe d’Aiai'
+  mesh('sente', () => ribbon, { color: '#c7ab77', at: [0, 0, 0] }).name =
+    'Sente ocre dans l’axe d’Aiai'
 }
 
 function addWoodland({ mesh, ovoid, tube }: Kit, onTerrain: boolean) {
@@ -84,7 +85,14 @@ function addWoodland({ mesh, ovoid, tube }: Kit, onTerrain: boolean) {
     const end = new THREE.Vector3(...to)
     const middle = start.clone().lerp(end, 0.5)
     const axis = end.sub(start)
-    const limb = tube(bark, radius * 0.58, radius, axis.length(), [middle.x, middle.y, middle.z], 7)
+    const limb = tube({
+      color: bark,
+      top: radius * 0.58,
+      bottom: radius,
+      height: axis.length(),
+      at: [middle.x, middle.y, middle.z],
+      sides: 7,
+    })
     limb.quaternion.setFromUnitVectors(up, axis.normalize())
   }
 
@@ -102,7 +110,10 @@ function addWoodland({ mesh, ovoid, tube }: Kit, onTerrain: boolean) {
     trunk(bark, [fork, spur], height * 0.038)
     const palette = distant ? distantLeaves : leaves
     for (const [layer, at] of [apex, spur].entries()) {
-      const crown = mesh('houppier', () => crowns, palette[(index + layer) % palette.length], at)
+      const crown = mesh('houppier', () => crowns, {
+        color: palette[(index + layer) % palette.length],
+        at,
+      })
       crown.scale.set(height * 0.31, height * 0.21, height * 0.31)
       crown.rotation.y = index * 0.93 + layer * 1.97
     }
@@ -157,12 +168,10 @@ function addWoodland({ mesh, ovoid, tube }: Kit, onTerrain: boolean) {
       const bushX = x + (lobe - 1) * size * 0.62
       const bushZ = z + Math.sin(lobe * 2.1 + index) * size * 0.45
       const y = forestFloor(bushX, bushZ)
-      const bush = ovoid(
-        leaves[(index + lobe) % leaves.length],
-        [size, size * 0.64, size * 0.78],
-        [bushX, y + size * 0.29, bushZ],
-        true,
-      )
+      const bush = ovoid(leaves[(index + lobe) % leaves.length], [size, size * 0.64, size * 0.78], {
+        at: [bushX, y + size * 0.29, bushZ],
+        angular: true,
+      })
       bush.rotation.y = index * 1.77 + lobe
     }
   }
@@ -181,7 +190,7 @@ function addSkyline({ root, box, gable, mesh, tube }: Kit, onTerrain: boolean) {
     [3.3, -14.4, 5.7, 3.1, '#6d8693'],
     [8.7, -13.6, 4.9, 2.8, '#5e7885'],
   ] as const) {
-    const ridge = mesh('collines', () => hill, color, [x, 0, z])
+    const ridge = mesh('collines', () => hill, { color, at: [x, 0, z] })
     ridge.scale.set(width, height, 1.6)
     ridge.name = 'Colline bleutée'
   }
@@ -250,10 +259,16 @@ function addSkyline({ root, box, gable, mesh, tube }: Kit, onTerrain: boolean) {
         bevelSegments: 3,
         curveSegments: 12,
       }).translate(0, 0, -0.12),
-    '#e07b97',
-    [0, 5.25, towerZ],
+    { color: '#e07b97', at: [0, 5.25, towerZ] },
   ).name = 'Ballon en cœur et repère de visée'
-  tube('#b37584', 0.055, 0.025, 0.13, [0, 4.36, towerZ], 6)
+  tube({
+    color: '#b37584',
+    top: 0.055,
+    bottom: 0.025,
+    height: 0.13,
+    at: [0, 4.36, towerZ],
+    sides: 6,
+  })
 }
 
 export function build(onTerrain = false): THREE.Group {

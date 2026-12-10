@@ -93,46 +93,50 @@ function groundAtlasTrees(forest: THREE.Group, candidates: THREE.Object3D[], roo
     set.push(piece)
     trees.set(tree, set)
   }
-  for (const parts of trees.values()) {
-    const trunk = parts[0]
-    const base = trunk.getWorldPosition(new THREE.Vector3())
-    const crown = new THREE.Box3()
-    for (const part of parts) crown.expandByObject(part)
-    const center = crown.getCenter(new THREE.Vector3())
-    const size = crown.getSize(new THREE.Vector3())
-    const radius = Math.max(size.x, size.z) / 2
-    let dx = 0
-    let dz = 0
-    const fits = (x: number, z: number) => {
-      const point = groundPoint(center.x + x, center.z + z)
-      return (
-        coastDistance(point) > 0.8 &&
-        !inhabitedBuildings.some((site) => belongsTo(site, point, radius + 0.2))
-      )
-    }
-    if (!fits(0, 0)) {
-      // Move the entire tree together, including its exposed roots.
-      search: for (const distance of [2.4, 4.8, 7.2, 9.6, 12]) {
-        for (let direction = 0; direction < 12; direction++) {
-          const angle = (direction * Math.PI) / 6
-          const x = Math.cos(angle) * distance
-          const z = Math.sin(angle) * distance
-          if (!fits(x, z)) continue
-          dx = x
-          dz = z
-          break search
+
+  function settleTreeClusters() {
+    for (const parts of trees.values()) {
+      const trunk = parts[0]
+      const base = trunk.getWorldPosition(new THREE.Vector3())
+      const crown = new THREE.Box3()
+      for (const part of parts) crown.expandByObject(part)
+      const center = crown.getCenter(new THREE.Vector3())
+      const size = crown.getSize(new THREE.Vector3())
+      const radius = Math.max(size.x, size.z) / 2
+      let dx = 0
+      let dz = 0
+      const fits = (x: number, z: number) => {
+        const point = groundPoint(center.x + x, center.z + z)
+        return (
+          coastDistance(point) > 0.8 &&
+          !inhabitedBuildings.some((site) => belongsTo(site, point, radius + 0.2))
+        )
+      }
+      if (!fits(0, 0)) {
+        // Move the entire tree together, including its exposed roots.
+        search: for (const distance of [2.4, 4.8, 7.2, 9.6, 12]) {
+          for (let direction = 0; direction < 12; direction++) {
+            const angle = (direction * Math.PI) / 6
+            const x = Math.cos(angle) * distance
+            const z = Math.sin(angle) * distance
+            if (!fits(x, z)) continue
+            dx = x
+            dz = z
+            break search
+          }
         }
       }
-    }
-    const floor = foundationHeight(groundPoint(base.x + dx, base.z + dz))
-    const level = floor - base.y
-    for (const part of parts) {
-      const position = part.getWorldPosition(new THREE.Vector3())
-      position.add(new THREE.Vector3(dx, level, dz))
-      part.position.copy(part.parent!.worldToLocal(position))
-      part.position.y -= rootDepth
+      const floor = foundationHeight(groundPoint(base.x + dx, base.z + dz))
+      const level = floor - base.y
+      for (const part of parts) {
+        const position = part.getWorldPosition(new THREE.Vector3())
+        position.add(new THREE.Vector3(dx, level, dz))
+        part.position.copy(part.parent!.worldToLocal(position))
+        part.position.y -= rootDepth
+      }
     }
   }
+  settleTreeClusters()
 }
 
 function clearVegetationFromBuildings(group: THREE.Group) {

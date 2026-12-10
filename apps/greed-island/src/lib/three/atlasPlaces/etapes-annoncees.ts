@@ -23,9 +23,9 @@ export function build(): THREE.Group {
   const { root, mesh, box, tube } = atlasKit()
   root.name = 'Deux haltes anonymes · schéma de parcours'
 
-  mesh('socle', () => plate(1, 0.76), '#344b47', [0, -0.83, 0])
-  mesh('filet', () => plate(0.985, 0.12), '#997c52', [0, -0.18, 0])
-  mesh('surface', () => plate(0.956, 0.12), '#617768', [0, -0.12, 0])
+  mesh('socle', () => plate(1, 0.76), { color: '#344b47', at: [0, -0.83, 0] })
+  mesh('filet', () => plate(0.985, 0.12), { color: '#997c52', at: [0, -0.18, 0] })
+  mesh('surface', () => plate(0.956, 0.12), { color: '#617768', at: [0, -0.12, 0] })
 
   // Les deux repères ont le même symbole de gîte. Leur espacement relève de la composition.
   const stops = [new THREE.Vector3(-5.3, 0, 0.3), new THREE.Vector3(5, 0, -0.55)]
@@ -45,10 +45,10 @@ export function build(): THREE.Group {
   }
 
   for (const { x, z } of stops) {
-    tube('#465d52', 2.23, 2.32, 0.23, [x, 0.115, z], 48)
-    tube('#92704b', 1.92, 1.89, 0.6, [x, 0.49, z], 48)
-    tube('#d0a967', 2.05, 2, 0.16, [x, 0.83, z], 48)
-    tube('#36524e', 1.89, 1.91, 0.095, [x, 0.926, z], 48)
+    tube({ color: '#465d52', top: 2.23, bottom: 2.32, height: 0.23, at: [x, 0.115, z], sides: 48 })
+    tube({ color: '#92704b', top: 1.92, bottom: 1.89, height: 0.6, at: [x, 0.49, z], sides: 48 })
+    tube({ color: '#d0a967', top: 2.05, bottom: 2, height: 0.16, at: [x, 0.83, z], sides: 48 })
+    tube({ color: '#36524e', top: 1.89, bottom: 1.91, height: 0.095, at: [x, 0.926, z], sides: 48 })
 
     // Pictogramme de couchage gravé en relief sur le médaillon.
     const ivory = '#f2dfb6'

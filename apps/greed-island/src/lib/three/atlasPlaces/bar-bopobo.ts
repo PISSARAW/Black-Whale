@@ -71,20 +71,24 @@ function streetAndFloor({ box }: Kit, roomOnly = false, streetOnly = false) {
   }
   if (streetOnly) return
   box('#3a2925', [10.45, 0.22, 6.83], [-0.08, 0.09, -0.93])
-  const planks = ['#895743', '#724636', '#96624a', '#825240', '#78513c']
-  for (let column = 0; column < 39; column++) {
-    const x = -5.15 + column * 0.267
-    const joints = [-4.3, -2.35 + (column % 4) * 0.25, 0.06 + (column % 3) * 0.31, 2.5]
-    for (let index = 0; index < 3; index++) {
-      const start = joints[index]
-      const end = joints[index + 1]
-      box(
-        planks[(column * 3 + index) % planks.length],
-        [0.257, 0.07, end - start - 0.016],
-        [x, 0.22, (start + end) / 2],
-      )
+
+  function layInteriorPlanks() {
+    const planks = ['#895743', '#724636', '#96624a', '#825240', '#78513c']
+    for (let column = 0; column < 39; column++) {
+      const x = -5.15 + column * 0.267
+      const joints = [-4.3, -2.35 + (column % 4) * 0.25, 0.06 + (column % 3) * 0.31, 2.5]
+      for (let index = 0; index < 3; index++) {
+        const start = joints[index]
+        const end = joints[index + 1]
+        box(
+          planks[(column * 3 + index) % planks.length],
+          [0.257, 0.07, end - start - 0.016],
+          [x, 0.22, (start + end) / 2],
+        )
+      }
     }
   }
+  layInteriorPlanks()
   if (roomOnly) return
   threshold({ box })
 }
@@ -113,8 +117,7 @@ function facade(kit: Kit) {
         .closePath()
       return new THREE.ExtrudeGeometry(shape, { depth: 0.36, bevelEnabled: false })
     },
-    stone,
-    [0, 0, 2.09],
+    { color: stone, at: [0, 0, 2.09] },
   )
 
   for (const x of [-4.68, -1.48]) {
@@ -205,12 +208,14 @@ function archWindow({ box, mesh }: Kit, [x, sill, z]: Point, radius: number) {
       .closePath()
     return new THREE.ExtrudeGeometry(shape, { depth: 0.035, bevelEnabled: false })
   }
-  mesh(`cadre de baie ${radius}`, () => arch(radius + 0.14, -0.91), '#81919a', [x, spring, z])
-  const glass = mesh(`baie cintrée ${radius}`, () => arch(radius, -0.83), '#e29446', [
-    x,
-    spring,
-    z + 0.038,
-  ])
+  mesh(`cadre de baie ${radius}`, () => arch(radius + 0.14, -0.91), {
+    color: '#81919a',
+    at: [x, spring, z],
+  })
+  const glass = mesh(`baie cintrée ${radius}`, () => arch(radius, -0.83), {
+    color: '#e29446',
+    at: [x, spring, z + 0.038],
+  })
   glass.material.emissive.set('#b06126')
   glass.material.emissiveIntensity = 0.46
   box(timber, [0.048, 0.83 + radius, 0.048], [x, spring - (0.83 - radius) / 2, z + 0.08])
@@ -266,17 +271,45 @@ function counter(kit: Kit) {
       bottle(kit, [-0.77 + index * 0.38, y + 0.05, -3.67], index + Math.round(y * 10))
   }
   for (const seat of [-0.57, 0.55, 1.67, 2.79]) {
-    tube(timber, 0.09, 0.14, 0.46, [seat, 0.49, -1.7], 8)
-    tube('#8e6245', 0.22, 0.21, 0.13, [seat, 0.78, -1.7], 10)
+    tube({ color: timber, top: 0.09, bottom: 0.14, height: 0.46, at: [seat, 0.49, -1.7], sides: 8 })
+    tube({
+      color: '#8e6245',
+      top: 0.22,
+      bottom: 0.21,
+      height: 0.13,
+      at: [seat, 0.78, -1.7],
+      sides: 10,
+    })
   }
   bottle(kit, [2.9, 1.455, -2.61], 1)
-  tube('#c1a17f', 0.09, 0.075, 0.15, [2.57, 1.53, -2.46], 8)
+  tube({
+    color: '#c1a17f',
+    top: 0.09,
+    bottom: 0.075,
+    height: 0.15,
+    at: [2.57, 1.53, -2.46],
+    sides: 8,
+  })
 }
 
 function tavernTable(kit: Kit, [x, floor, z]: Point) {
   const { box, tube } = kit
-  tube('#9f6b49', 0.52, 0.52, 0.13, [x, floor + 0.69, z], 12)
-  tube(darkWood, 0.1, 0.18, 0.61, [x, floor + 0.31, z], 8)
+  tube({
+    color: '#9f6b49',
+    top: 0.52,
+    bottom: 0.52,
+    height: 0.13,
+    at: [x, floor + 0.69, z],
+    sides: 12,
+  })
+  tube({
+    color: darkWood,
+    top: 0.1,
+    bottom: 0.18,
+    height: 0.61,
+    at: [x, floor + 0.31, z],
+    sides: 8,
+  })
   for (const side of [-1, 1]) {
     const seat = z + side * 0.78
     box(darkWood, [0.38, 0.1, 0.35], [x, floor + 0.35, seat])
@@ -287,22 +320,43 @@ function tavernTable(kit: Kit, [x, floor, z]: Point) {
     box('#946345', [0.37, 0.15, 0.06], [x, floor + 0.6, seat + side * 0.14])
   }
   bottle(kit, [x - 0.1, floor + 0.755, z + 0.08], 0)
-  tube('#bc9c74', 0.085, 0.073, 0.16, [x + 0.25, floor + 0.835, z - 0.06], 8)
+  tube({
+    color: '#bc9c74',
+    top: 0.085,
+    bottom: 0.073,
+    height: 0.16,
+    at: [x + 0.25, floor + 0.835, z - 0.06],
+    sides: 8,
+  })
 }
 
 function bottle({ box, tube }: Kit, [x, y, z]: Point, variant: number) {
   const color = ['#51674a', '#6d4932', '#436463', '#806842'][variant % 4]
   const height = 0.2 + (variant % 3) * 0.035
-  tube(color, 0.076, 0.084, height, [x, y + height / 2, z], 8)
-  tube(color, 0.036, 0.076, 0.06, [x, y + height + 0.03, z], 8)
-  tube(color, 0.034, 0.034, 0.095, [x, y + height + 0.104, z], 8)
-  tube('#b68b5e', 0.035, 0.035, 0.03, [x, y + height + 0.163, z], 8)
+  tube({ color, top: 0.076, bottom: 0.084, height, at: [x, y + height / 2, z], sides: 8 })
+  tube({ color, top: 0.036, bottom: 0.076, height: 0.06, at: [x, y + height + 0.03, z], sides: 8 })
+  tube({
+    color,
+    top: 0.034,
+    bottom: 0.034,
+    height: 0.095,
+    at: [x, y + height + 0.104, z],
+    sides: 8,
+  })
+  tube({
+    color: '#b68b5e',
+    top: 0.035,
+    bottom: 0.035,
+    height: 0.03,
+    at: [x, y + height + 0.163, z],
+    sides: 8,
+  })
   box('#c1a685', [0.095, 0.07, 0.018], [x, y + 0.095, z + 0.075])
 }
 
 function lantern({ root, box, ovoid }: Kit, [x, y, z]: Point) {
   box(timber, [0.25, 0.071, 0.28], [x, y + 0.26, z - 0.085])
-  const flame = ovoid('#ffbf65', [0.095, 0.167, 0.093], [x, y, z])
+  const flame = ovoid('#ffbf65', [0.095, 0.167, 0.093], { at: [x, y, z] })
   flame.material.emissive.set('#f39742')
   flame.material.emissiveIntensity = 0.83
   for (const side of [-1, 1]) {
@@ -318,12 +372,10 @@ function challengeCircle({ root, mesh, ovoid }: Kit) {
   const centerX = 0.86
   const centerZ = 0.43
   const radius = 1.56
-  const ring = mesh(
-    'cercle de feu',
-    () => new THREE.TorusGeometry(radius, 0.035, 7, 64),
-    '#ff9d38',
-    [centerX, 0.277, centerZ],
-  )
+  const ring = mesh('cercle de feu', () => new THREE.TorusGeometry(radius, 0.035, 7, 64), {
+    color: '#ff9d38',
+    at: [centerX, 0.277, centerZ],
+  })
   ring.rotation.x = -Math.PI / 2
   ring.material.emissive.set('#ff7222')
   ring.material.emissiveIntensity = 1.03
@@ -332,7 +384,10 @@ function challengeCircle({ root, mesh, ovoid }: Kit) {
     const height = 0.038 + ((index * 17) % 13) * 0.006
     const x = centerX + radius * Math.cos(angle)
     const z = centerZ + radius * Math.sin(angle)
-    const flame = ovoid('#ffd26d', [0.039, height, 0.034], [x, 0.283 + height / 2, z], true)
+    const flame = ovoid('#ffd26d', [0.039, height, 0.034], {
+      at: [x, 0.283 + height / 2, z],
+      angular: true,
+    })
     flame.rotation.z = Math.cos(angle) * 0.29
     flame.material.emissive.set('#f88825')
     flame.material.emissiveIntensity = 0.79

@@ -132,14 +132,14 @@ function vegetation(kit: Kit) {
   const foliage = ['#486941', '#5a7b47', '#688949', '#73934d']
   for (const [index, [x, z, height]] of trees.entries()) {
     const y = groundHeight(x, z)
-    const trunk = kit.tube(
-      '#67533d',
-      height * 0.022,
-      height * 0.046,
-      height * 0.78,
-      [x, y + height * 0.37, z],
-      7,
-    )
+    const trunk = kit.tube({
+      color: '#67533d',
+      top: height * 0.022,
+      bottom: height * 0.046,
+      height: height * 0.78,
+      at: [x, y + height * 0.37, z],
+      sides: 7,
+    })
     trunk.rotation.z = Math.sin(index * 2.3) * 0.075
     for (let cluster = 0; cluster < 5; cluster += 1) {
       const angle = (cluster / 5) * turn + index * 1.23
@@ -147,20 +147,21 @@ function vegetation(kit: Kit) {
       const crown = kit.ovoid(
         foliage[(index + cluster) % foliage.length],
         [height * 0.32, height * (0.17 + 0.025 * Math.sin(angle)), height * 0.28],
-        [
-          x + Math.cos(angle) * spread,
-          y + height * (0.79 + 0.07 * Math.cos(angle)),
-          z + Math.sin(angle) * spread,
-        ],
-        true,
+        {
+          at: [
+            x + Math.cos(angle) * spread,
+            y + height * (0.79 + 0.07 * Math.cos(angle)),
+            z + Math.sin(angle) * spread,
+          ],
+          angular: true,
+        },
       )
       crown.rotation.y = angle
     }
     kit.ovoid(
       foliage[(index + 2) % foliage.length],
       [height * 0.32, height * 0.22, height * 0.27],
-      [x, y + height * 0.87, z],
-      true,
+      { at: [x, y + height * 0.87, z], angular: true },
     )
   }
 
@@ -221,8 +222,7 @@ export function build(): THREE.Group {
       const rock = kit.ovoid(
         ochres[(index + stone) % ochres.length],
         [size, size * 0.58, size * 0.78],
-        [x, groundHeight(x, z) + size * 0.21, z],
-        true,
+        { at: [x, groundHeight(x, z) + size * 0.21, z], angular: true },
       )
       rock.rotation.set(0.13, angle, -0.1)
     }

@@ -41,7 +41,16 @@ const glyphs = {
   ] as const,
 }
 
-function stroke({ box }: Kit, color: string, from: Point, to: Point, z: number, width: number) {
+function stroke(
+  { box }: Kit,
+  {
+    color,
+    from,
+    to,
+    z,
+    width,
+  }: { color: string; from: Point; to: Point; z: number; width: number },
+) {
   const [x, y] = from
   const dx = to[0] - x
   const dy = to[1] - y
@@ -59,14 +68,13 @@ function addCaption(kit: Kit, caption: readonly (keyof typeof glyphs)[]) {
     for (let point = 1; point < points.length; point++) {
       const [x1, y1] = points[point - 1]
       const [x2, y2] = points[point]
-      stroke(
-        kit,
-        ivory,
-        [x + x1 * size, -1.43 + y1 * size],
-        [x + x2 * size, -1.43 + y2 * size],
-        0.12,
-        0.026,
-      )
+      stroke(kit, {
+        color: ivory,
+        from: [x + x1 * size, -1.43 + y1 * size],
+        to: [x + x2 * size, -1.43 + y2 * size],
+        z: 0.12,
+        width: 0.026,
+      })
     }
   })
 }
@@ -80,44 +88,78 @@ function addDial(kit: Kit, x: number, inside: boolean) {
   root.rotation.set(-0.15, 0.17, 0)
   kit.root.add(root)
 
-  tube(rim, 1.13, 1.13, 0.19, [0, 0, 0], 64).rotation.x = Math.PI / 2
-  tube(ink, 1.034, 1.034, 0.04, [0, 0, 0.1], 64).rotation.x = Math.PI / 2
+  tube({ color: rim, top: 1.13, bottom: 1.13, height: 0.19, at: [0, 0, 0], sides: 64 }).rotation.x =
+    Math.PI / 2
+  tube({
+    color: ink,
+    top: 1.034,
+    bottom: 1.034,
+    height: 0.04,
+    at: [0, 0, 0.1],
+    sides: 64,
+  }).rotation.x = Math.PI / 2
   if (inside) {
     const start = Math.PI / 3
-    mesh(
-      'secteur d’une heure',
-      () => new THREE.CircleGeometry(0.81, 24, start, Math.PI / 6),
-      violet,
-      [0, 0, 0.125],
-    )
-    stroke(dial, ivory, [0, 0], [0, 0.71], 0.15, 0.035)
-    stroke(dial, amber, [0, 0], [0.39, 0.675], 0.16, 0.055)
-    tube(amber, 0.071, 0.071, 0.054, [0, 0, 0.163], 20).rotation.x = Math.PI / 2
+    mesh('secteur d’une heure', () => new THREE.CircleGeometry(0.81, 24, start, Math.PI / 6), {
+      color: violet,
+      at: [0, 0, 0.125],
+    })
+    stroke(dial, { color: ivory, from: [0, 0], to: [0, 0.71], z: 0.15, width: 0.035 })
+    stroke(dial, { color: amber, from: [0, 0], to: [0.39, 0.675], z: 0.16, width: 0.055 })
+    tube({
+      color: amber,
+      top: 0.071,
+      bottom: 0.071,
+      height: 0.054,
+      at: [0, 0, 0.163],
+      sides: 20,
+    }).rotation.x = Math.PI / 2
   } else {
     // Deux demi-cercles matérialisent le cycle de jour et de nuit.
-    mesh('jour', () => new THREE.RingGeometry(0.64, 0.8, 48, 1, 0, Math.PI), amber, [0, 0, 0.125])
-    mesh(
-      'nuit',
-      () => new THREE.RingGeometry(0.64, 0.8, 48, 1, Math.PI, Math.PI),
-      blue,
-      [0, 0, 0.125],
-    )
-    tube(amber, 0.139, 0.139, 0.023, [-0.22, 0.185, 0.15], 32).rotation.x = Math.PI / 2
+    mesh('jour', () => new THREE.RingGeometry(0.64, 0.8, 48, 1, 0, Math.PI), {
+      color: amber,
+      at: [0, 0, 0.125],
+    })
+    mesh('nuit', () => new THREE.RingGeometry(0.64, 0.8, 48, 1, Math.PI, Math.PI), {
+      color: blue,
+      at: [0, 0, 0.125],
+    })
+    tube({
+      color: amber,
+      top: 0.139,
+      bottom: 0.139,
+      height: 0.023,
+      at: [-0.22, 0.185, 0.15],
+      sides: 32,
+    }).rotation.x = Math.PI / 2
     for (let ray = 0; ray < 8; ray++) {
       const angle = (ray * Math.PI) / 4
       const dx = Math.cos(angle)
       const dy = Math.sin(angle)
-      stroke(
-        dial,
-        amber,
-        [-0.22 + 0.195 * dx, 0.185 + 0.195 * dy],
-        [-0.22 + 0.264 * dx, 0.185 + 0.264 * dy],
-        0.15,
-        0.025,
-      )
+      stroke(dial, {
+        color: amber,
+        from: [-0.22 + 0.195 * dx, 0.185 + 0.195 * dy],
+        to: [-0.22 + 0.264 * dx, 0.185 + 0.264 * dy],
+        z: 0.15,
+        width: 0.025,
+      })
     }
-    tube(blue, 0.217, 0.217, 0.024, [0.23, -0.19, 0.151], 32).rotation.x = Math.PI / 2
-    tube(ink, 0.191, 0.191, 0.024, [0.33, -0.082, 0.168], 32).rotation.x = Math.PI / 2
+    tube({
+      color: blue,
+      top: 0.217,
+      bottom: 0.217,
+      height: 0.024,
+      at: [0.23, -0.19, 0.151],
+      sides: 32,
+    }).rotation.x = Math.PI / 2
+    tube({
+      color: ink,
+      top: 0.191,
+      bottom: 0.191,
+      height: 0.024,
+      at: [0.33, -0.082, 0.168],
+      sides: 32,
+    }).rotation.x = Math.PI / 2
   }
 
   const graduations = inside ? 12 : 24
@@ -162,8 +204,7 @@ export function build(): THREE.Group {
           .lineTo(0.265, 0)
           .closePath(),
       ),
-    amber,
-    [-1.7, 3.15, -0.622],
+    { color: amber, at: [-1.7, 3.15, -0.622] },
   )
 
   for (const x of [-1.7, 1.7]) {

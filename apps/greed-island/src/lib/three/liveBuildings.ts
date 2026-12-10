@@ -247,17 +247,21 @@ export function makeLiveBuilding(site: Building, entrance: Entrance, materials: 
   const ceiling = civic?.ceiling ?? profile?.ceiling ?? roomCeiling(entry)
   const wall = interiorWalls[entry] ?? materials[0]
   root.position.copy(worldPoint(site.center, buildingFoundationHeight(site)))
-  shell(site, root, {
-    wall,
-    trim: interiorTrims[entry] ?? materials[2],
-    ceiling,
-    portalHeight:
-      entry === wigAndPen.entry
-        ? wigAndPen.doorHeight
-        : civic && 'doorHeight' in civic
-          ? civic.doorHeight
-          : profile?.doorHeight,
-  })
+
+  function addInteriorShell() {
+    shell(site, root, {
+      wall,
+      trim: interiorTrims[entry] ?? materials[2],
+      ceiling,
+      portalHeight:
+        entry === wigAndPen.entry
+          ? wigAndPen.doorHeight
+          : civic && 'doorHeight' in civic
+            ? civic.doorHeight
+            : profile?.doorHeight,
+    })
+  }
+  addInteriorShell()
   const floor = new THREE.MeshStandardMaterial({ color: '#9e8467', roughness: 0.94 })
   root.add(box([width, 0.09, depth], floor, [0, 0.024, 0]))
   root.add(
@@ -267,15 +271,19 @@ export function makeLiveBuilding(site: Building, entrance: Entrance, materials: 
       0,
     ]),
   )
-  const furnished = detailedInteriors[entry]?.(site)
-  if (furnished) root.add(markAtlasModel(furnished, entry))
-  else for (const room of interiorRooms(site, entrance)) putFurniture(root, room)
-  if (entry === spellShop.entry) root.add(archOverDoor(site, wall))
-  atlasShopfront(root, entry, [width, depth], doorwayWidth(site))
-  if (!antokibaInterior(entry)) addBuildingSign(root, site, entrance)
-  if (entry === limeiroCastle.entry) addAtlasCastleExterior(root)
-  else root.add(buildingRoof(site, entry, { material: materials[1], ceiling }))
-  if (streetInterior(entry)) root.add(streetApproach(site, entry))
+
+  function addRoomDetails() {
+    const furnished = detailedInteriors[entry]?.(site)
+    if (furnished) root.add(markAtlasModel(furnished, entry))
+    else for (const room of interiorRooms(site, entrance)) putFurniture(root, room)
+    if (entry === spellShop.entry) root.add(archOverDoor(site, wall))
+    atlasShopfront(root, entry, { size: [width, depth], doorWidth: doorwayWidth(site) })
+    if (!antokibaInterior(entry)) addBuildingSign(root, site, entrance)
+    if (entry === limeiroCastle.entry) addAtlasCastleExterior(root)
+    else root.add(buildingRoof(site, entry, { material: materials[1], ceiling }))
+    if (streetInterior(entry)) root.add(streetApproach(site, entry))
+  }
+  addRoomDetails()
   return root
 }
 

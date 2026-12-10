@@ -43,11 +43,11 @@ function curl(kit: Kit, at: Point, roof: Roof) {
     new THREE.Vector3(0.36, 0.5, 0),
   ])
   const curlGeometry = () => new THREE.TubeGeometry(shape, 12, 0.048, 6, false)
-  const first = kit.mesh('manor-curl', curlGeometry, color.gold, at)
+  const first = kit.mesh('manor-curl', curlGeometry, { color: color.gold, at })
   const [x, y, z] = at
   const opposite: Point =
     roof.ridge === 'x' ? [x - roof.length + 0.2, y, z] : [x, y, z - roof.length + 0.2]
-  const second = kit.mesh('manor-curl', curlGeometry, color.gold, opposite)
+  const second = kit.mesh('manor-curl', curlGeometry, { color: color.gold, at: opposite })
   const orientation = roof.ridge === 'x' ? 0 : -Math.PI / 2
   first.rotation.y = orientation
   second.rotation.y = orientation + Math.PI
@@ -94,7 +94,17 @@ function roof(kit: Kit, spec: Roof) {
   if (finials) curl(kit, point(length / 2 - 0.1, rise + 0.09, 0), spec)
 }
 
-function window(kit: Kit, at: Point, size: readonly [number, number], side = 0) {
+function window({
+  kit,
+  at,
+  size,
+  side = 0,
+}: {
+  kit: Kit
+  at: Point
+  size: readonly [number, number]
+  side?: number
+}) {
   const [x, y, z] = at
   const [width, height] = size
   const center = new THREE.Vector3(x, y, z)
@@ -121,7 +131,7 @@ function hall(kit: Kit) {
   kit.box(color.plaster, [18.9, 2.78, 6.75], [0, 1.95, -3.2])
   kit.box(color.plasterShade, [19.06, 0.17, 6.94], [0, 0.67, -3.2])
   for (const x of [-4.56, -3.48, -2.4, -1.32, 1.32, 2.4, 3.48, 4.56]) {
-    window(kit, [x, 2.24, 0.19], [0.68, 0.96])
+    window({ kit, at: [x, 2.24, 0.19], size: [0.68, 0.96] })
   }
   roof(kit, { at: [0, 3.35, -3.2], span: 7.55, length: 19.7, rise: 1.8, ridge: 'x', finials: true })
 
@@ -131,10 +141,15 @@ function hall(kit: Kit) {
     kit.box(color.plaster, [3.95, 3, 6.2], [x, 2.18, -1.55])
     kit.box(color.plasterShade, [4.11, 0.14, 6.36], [x, 0.71, -1.55])
     for (const offset of [-1.17, 0, 1.17]) {
-      window(kit, [x + offset, 2.37, 1.58], [0.72, 1.19])
-      window(kit, [x + sign * 2.01, 2.22, -0.5 + offset], [0.68, 1.08], (sign * Math.PI) / 2)
+      window({ kit, at: [x + offset, 2.37, 1.58], size: [0.72, 1.19] })
+      window({
+        kit,
+        at: [x + sign * 2.01, 2.22, -0.5 + offset],
+        size: [0.68, 1.08],
+        side: (sign * Math.PI) / 2,
+      })
     }
-    window(kit, [x, 4.15, 1.79], [0.59, 0.55])
+    window({ kit, at: [x, 4.15, 1.79], size: [0.59, 0.55] })
     roof(kit, { at: [x, 3.69, -1.49], span: 4.7, length: 6.98, rise: 1.5, ridge: 'z' })
   }
 }
@@ -143,13 +158,13 @@ function tower(kit: Kit) {
   kit.box(color.plaster, [5.5, 2.74, 3.9], [0, 5.02, -3.38])
   kit.box(color.plasterShade, [5.57, 0.15, 3.97], [0, 4.7, -3.38])
   for (const x of [-1.8, -0.6, 0.6, 1.8]) {
-    window(kit, [x, 5.63, -1.4], [0.72, 1.04])
+    window({ kit, at: [x, 5.63, -1.4], size: [0.72, 1.04] })
   }
   roof(kit, { at: [0, 6.37, -3.38], span: 4.55, length: 6.3, rise: 1.19, ridge: 'x' })
 
   kit.box(color.plaster, [3.55, 1.48, 2.76], [0, 7.41, -3.46])
   for (const x of [-1.07, 0, 1.07]) {
-    window(kit, [x, 7.66, -2.05], [0.64, 0.73])
+    window({ kit, at: [x, 7.66, -2.05], size: [0.64, 0.73] })
   }
   roof(kit, {
     at: [0, 8.15, -3.46],
@@ -169,7 +184,7 @@ function screen(kit: Kit, x: number) {
     kit.box(color.timber, [2.78, 0.056, 0.07], [x, y, z + 0.125])
     for (let column = 0; column <= 5; column++) {
       const studX = x - 1.38 + column * 0.552
-      kit.ovoid(color.timber, [0.047, 0.046, 0.024], [studX, y, z + 0.166])
+      kit.ovoid(color.timber, [0.047, 0.046, 0.024], { at: [studX, y, z + 0.166] })
     }
   }
   for (let column = 0; column <= 5; column++) {
@@ -243,12 +258,10 @@ function plantedBorders(kit: Kit) {
     kit.box('#64705a', [1.67, 0.067, 11.97], [x, 0.205, 1.4])
     for (let index = 0; index < 18; index++) {
       const offset = Math.sin(index * 2.4) * 0.42
-      kit.ovoid(
-        index % 3 === 0 ? '#85936a' : '#596e4e',
-        [0.48, 0.29, 0.53],
-        [x + offset, 0.38, index * 0.64 - 4.1],
-        true,
-      )
+      kit.ovoid(index % 3 === 0 ? '#85936a' : '#596e4e', [0.48, 0.29, 0.53], {
+        at: [x + offset, 0.38, index * 0.64 - 4.1],
+        angular: true,
+      })
     }
     kit.tree([x, 0.23, -3.32], 2.9)
     kit.tree([x, 0.23, 2.91], 2.23)
@@ -260,16 +273,44 @@ function sentry(kit: Kit) {
   const z = 6.47
   for (const offset of [-0.105, 0.105]) {
     kit.box(color.timber, [0.146, 0.14, 0.25], [x + offset, 0.49, z + 0.03])
-    kit.tube('#444e58', 0.083, 0.062, 0.47, [x + offset, 0.75, z], 8)
+    kit.tube({
+      color: '#444e58',
+      top: 0.083,
+      bottom: 0.062,
+      height: 0.47,
+      at: [x + offset, 0.75, z],
+      sides: 8,
+    })
   }
-  kit.tube('#536474', 0.22, 0.19, 0.48, [x, 1.18, z], 8)
-  kit.tube(color.timber, 0.197, 0.195, 0.063, [x, 1.01, z], 8)
+  kit.tube({ color: '#536474', top: 0.22, bottom: 0.19, height: 0.48, at: [x, 1.18, z], sides: 8 })
+  kit.tube({
+    color: color.timber,
+    top: 0.197,
+    bottom: 0.195,
+    height: 0.063,
+    at: [x, 1.01, z],
+    sides: 8,
+  })
   for (const sign of [-1, 1]) {
-    const arm = kit.tube('#536474', 0.074, 0.06, 0.41, [x + sign * 0.226, 1.16, z], 8)
+    const arm = kit.tube({
+      color: '#536474',
+      top: 0.074,
+      bottom: 0.06,
+      height: 0.41,
+      at: [x + sign * 0.226, 1.16, z],
+      sides: 8,
+    })
     arm.rotation.z = sign * 0.19
   }
-  kit.ovoid('#c09a79', [0.135, 0.165, 0.119], [x, 1.5, z])
-  kit.tube('#3e4849', 0.118, 0.15, 0.08, [x, 1.626, z], 10)
+  kit.ovoid('#c09a79', [0.135, 0.165, 0.119], { at: [x, 1.5, z] })
+  kit.tube({
+    color: '#3e4849',
+    top: 0.118,
+    bottom: 0.15,
+    height: 0.08,
+    at: [x, 1.626, z],
+    sides: 10,
+  })
 }
 
 function basementDiagram(kit: Kit) {

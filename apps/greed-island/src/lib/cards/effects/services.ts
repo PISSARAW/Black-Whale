@@ -17,9 +17,7 @@ import {
   type Effects,
 } from './play'
 
-const deceased = options('Destinataire', [
-  'Un habitant disparu de l’île',
-])
+const deceased = options('Destinataire', ['Un habitant disparu de l’île'])
 const tales = [
   'Le marchand sans ombre suit les traces d’un animal qui change de forme à chaque croisement.',
   'La navigatrice franchit trois portes : la troisième débouche sur la place d’où elle était partie.',

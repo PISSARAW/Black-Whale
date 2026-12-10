@@ -207,111 +207,121 @@ function shelter(layout: ShelterLayout, site?: ShelterSite) {
   root.add(shell)
 
   const entranceHeight = doorway * height
-  if (!site) {
-    const recess = new THREE.Mesh(
-      new THREE.PlaneGeometry(halfWidth * 2, entranceHeight),
-      new THREE.MeshBasicMaterial({ color: '#231917' }),
-    )
-    recess.position.set(0, entranceHeight / 2, backZ)
-    root.add(recess)
-  }
 
-  const mouthZ = (level: number, atX: number) =>
-    Math.sqrt((section(level) * radius) ** 2 - atX ** 2)
-  const jambPositions: number[] = []
-  function quad(
-    a: readonly number[],
-    b: readonly number[],
-    c: readonly number[],
-    d: readonly number[],
-  ) {
-    jambPositions.push(...a, ...b, ...c, ...a, ...c, ...d)
-  }
-  const sillLevels = levels.filter((level) => level <= doorway)
-  for (let i = 1; i < sillLevels.length; i++) {
-    const low = sillLevels[i - 1]
-    const high = sillLevels[i]
-    for (const side of [-1, 1]) {
-      const edgeX = side * halfWidth
-      const outerLow = [edgeX, low * height, mouthZ(low, edgeX)]
-      const outerHigh = [edgeX, high * height, mouthZ(high, edgeX)]
-      const innerLow = [edgeX, low * height, backZ]
-      const innerHigh = [edgeX, high * height, backZ]
-      if (side > 0) quad(outerLow, outerHigh, innerHigh, innerLow)
-      else quad(innerLow, innerHigh, outerHigh, outerLow)
+  function addEntrance() {
+    if (!site) {
+      const recess = new THREE.Mesh(
+        new THREE.PlaneGeometry(halfWidth * 2, entranceHeight),
+        new THREE.MeshBasicMaterial({ color: '#231917' }),
+      )
+      recess.position.set(0, entranceHeight / 2, backZ)
+      root.add(recess)
     }
-  }
-  for (let i = 0; i < frontSegments; i++) {
-    const frontRadius = section(doorway) * radius
-    const left = THREE.MathUtils.lerp(-atMouth, atMouth, i / frontSegments)
-    const right = THREE.MathUtils.lerp(-atMouth, atMouth, (i + 1) / frontSegments)
-    const leftX = Math.sin(left) * frontRadius
-    const rightX = Math.sin(right) * frontRadius
-    quad(
-      [leftX, entranceHeight, backZ],
-      [rightX, entranceHeight, backZ],
-      [rightX, entranceHeight, Math.cos(right) * frontRadius],
-      [leftX, entranceHeight, Math.cos(left) * frontRadius],
-    )
-  }
-  const reveal = mesh(
-    'seuil',
-    () => {
-      const result = new THREE.BufferGeometry()
-      result.setAttribute('position', new THREE.Float32BufferAttribute(jambPositions, 3))
-      result.computeVertexNormals()
-      return result
-    },
-    '#624536',
-    [0, 0, 0],
-  )
-  reveal.name = 'Tableaux et sous-face du seuil'
 
-  const sillDepth = radius * 0.28
-  box(
-    frame ? '#a9815c' : '#9a7154',
-    [halfWidth * (frame ? 2.6 : 2), 0.085, sillDepth],
-    [0, 0.027, radius + 0.06 - sillDepth / 2],
-  )
-  if (frame) {
-    const trim: number[] = []
-    function strip(x0: number, x1: number, y0: number, y1: number) {
-      const project = (atX: number, level: number) => [
-        atX,
-        level * height,
-        mouthZ(level, atX) + 0.04,
-      ]
-      const a = project(x0, y0)
-      const b = project(x1, y0)
-      const c = project(x1, y1)
-      const d = project(x0, y1)
-      trim.push(...a, ...b, ...c, ...a, ...c, ...d)
+    const mouthZ = (level: number, atX: number) =>
+      Math.sqrt((section(level) * radius) ** 2 - atX ** 2)
+    const jambPositions: number[] = []
+    function quad({
+      a,
+      b,
+      c,
+      d,
+    }: {
+      a: readonly number[]
+      b: readonly number[]
+      c: readonly number[]
+      d: readonly number[]
+    }) {
+      jambPositions.push(...a, ...b, ...c, ...a, ...c, ...d)
     }
-    const outer = halfWidth + 0.13
+    const sillLevels = levels.filter((level) => level <= doorway)
     for (let i = 1; i < sillLevels.length; i++) {
-      strip(-outer, -halfWidth, sillLevels[i - 1], sillLevels[i])
-      strip(halfWidth, outer, sillLevels[i - 1], sillLevels[i])
+      const low = sillLevels[i - 1]
+      const high = sillLevels[i]
+      for (const side of [-1, 1]) {
+        const edgeX = side * halfWidth
+        const outerLow = [edgeX, low * height, mouthZ(low, edgeX)]
+        const outerHigh = [edgeX, high * height, mouthZ(high, edgeX)]
+        const innerLow = [edgeX, low * height, backZ]
+        const innerHigh = [edgeX, high * height, backZ]
+        if (side > 0) quad({ a: outerLow, b: outerHigh, c: innerHigh, d: innerLow })
+        else quad({ a: innerLow, b: innerHigh, c: outerHigh, d: outerLow })
+      }
     }
     for (let i = 0; i < frontSegments; i++) {
-      strip(
-        THREE.MathUtils.lerp(-outer, outer, i / frontSegments),
-        THREE.MathUtils.lerp(-outer, outer, (i + 1) / frontSegments),
-        doorway,
-        doorway + 0.025,
-      )
+      const frontRadius = section(doorway) * radius
+      const left = THREE.MathUtils.lerp(-atMouth, atMouth, i / frontSegments)
+      const right = THREE.MathUtils.lerp(-atMouth, atMouth, (i + 1) / frontSegments)
+      const leftX = Math.sin(left) * frontRadius
+      const rightX = Math.sin(right) * frontRadius
+      quad({
+        a: [leftX, entranceHeight, backZ],
+        b: [rightX, entranceHeight, backZ],
+        c: [rightX, entranceHeight, Math.cos(right) * frontRadius],
+        d: [leftX, entranceHeight, Math.cos(left) * frontRadius],
+      })
     }
-    mesh(
-      'encadrement',
+    const reveal = mesh(
+      'seuil',
       () => {
         const result = new THREE.BufferGeometry()
-        result.setAttribute('position', new THREE.Float32BufferAttribute(trim, 3))
+        result.setAttribute('position', new THREE.Float32BufferAttribute(jambPositions, 3))
         result.computeVertexNormals()
         return result
       },
-      '#bc8a61',
-      [0, 0, 0],
-    ).name = 'Encadrement du seuil'
+      { color: '#624536', at: [0, 0, 0] },
+    )
+    reveal.name = 'Tableaux et sous-face du seuil'
+
+    const sillDepth = radius * 0.28
+    box(
+      frame ? '#a9815c' : '#9a7154',
+      [halfWidth * (frame ? 2.6 : 2), 0.085, sillDepth],
+      [0, 0.027, radius + 0.06 - sillDepth / 2],
+    )
+    function addDoorFrame() {
+      if (frame) {
+        const trim: number[] = []
+        function strip({ x0, x1, y0, y1 }: { x0: number; x1: number; y0: number; y1: number }) {
+          const project = (atX: number, level: number) => [
+            atX,
+            level * height,
+            mouthZ(level, atX) + 0.04,
+          ]
+          const a = project(x0, y0)
+          const b = project(x1, y0)
+          const c = project(x1, y1)
+          const d = project(x0, y1)
+          trim.push(...a, ...b, ...c, ...a, ...c, ...d)
+        }
+        const outer = halfWidth + 0.13
+        for (let i = 1; i < sillLevels.length; i++) {
+          strip({ x0: -outer, x1: -halfWidth, y0: sillLevels[i - 1], y1: sillLevels[i] })
+          strip({ x0: halfWidth, x1: outer, y0: sillLevels[i - 1], y1: sillLevels[i] })
+        }
+        for (let i = 0; i < frontSegments; i++) {
+          strip({
+            x0: THREE.MathUtils.lerp(-outer, outer, i / frontSegments),
+            x1: THREE.MathUtils.lerp(-outer, outer, (i + 1) / frontSegments),
+            y0: doorway,
+            y1: doorway + 0.025,
+          })
+        }
+        mesh(
+          'encadrement',
+          () => {
+            const result = new THREE.BufferGeometry()
+            result.setAttribute('position', new THREE.Float32BufferAttribute(trim, 3))
+            result.computeVertexNormals()
+            return result
+          },
+          { color: '#bc8a61', at: [0, 0, 0] },
+        ).name = 'Encadrement du seuil'
+      }
+    }
+    addDoorFrame()
   }
+  addEntrance()
 
   if (site) furnishShelter({ box, mesh }, site)
 
@@ -345,7 +355,21 @@ function ground() {
   ])
 }
 
-function cliff(x: number, z: number, wide: number, deep: number, tall: number, seed: number) {
+function cliff({
+  x,
+  z,
+  wide,
+  deep,
+  tall,
+  seed,
+}: {
+  x: number
+  z: number
+  wide: number
+  deep: number
+  tall: number
+  seed: number
+}) {
   const positions: number[] = []
   const colors: number[] = []
   const angles = 17
@@ -362,7 +386,17 @@ function cliff(x: number, z: number, wide: number, deep: number, tall: number, s
     }),
   )
 
-  function triangle(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, color: THREE.Color) {
+  function triangle({
+    a,
+    b,
+    c,
+    color,
+  }: {
+    a: THREE.Vector3
+    b: THREE.Vector3
+    c: THREE.Vector3
+    color: THREE.Color
+  }) {
     positions.push(...a, ...b, ...c)
     for (let vertex = 0; vertex < 3; vertex++) colors.push(color.r, color.g, color.b)
   }
@@ -373,14 +407,15 @@ function cliff(x: number, z: number, wide: number, deep: number, tall: number, s
       const next = (i + 1) % angles
       const color = new THREE.Color(cliffProfile[level - 1][2])
       color.multiplyScalar(0.84 + ((i * 3 + seed) % 8) * 0.038)
-      triangle(previous[i], current[i], previous[next], color)
-      triangle(previous[next], current[i], current[next], color)
+      triangle({ a: previous[i], b: current[i], c: previous[next], color })
+      triangle({ a: previous[next], b: current[i], c: current[next], color })
     }
   }
   const top = rings[rings.length - 1]
   const peak = new THREE.Vector3(x - wide * 0.09, tall * 1.018, z - deep * 0.3)
   const cap = new THREE.Color(cliffProfile[cliffProfile.length - 1][2])
-  for (let i = 0; i < top.length; i++) triangle(peak, top[(i + 1) % angles], top[i], cap)
+  for (let i = 0; i < top.length; i++)
+    triangle({ a: peak, b: top[(i + 1) % angles], c: top[i], color: cap })
   const geometry = new THREE.BufferGeometry()
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
@@ -394,12 +429,10 @@ function cliff(x: number, z: number, wide: number, deep: number, tall: number, s
 function furnishShelter(kit: Pick<ReturnType<typeof atlasKit>, 'box' | 'mesh'>, site: ShelterSite) {
   const { box, mesh } = kit
   const { radius, index } = site
-  mesh(
-    'Sol de l’abri',
-    () => new THREE.CylinderGeometry(radius * 0.985, radius * 0.985, 0.1, 36),
-    '#ae835a',
-    [0, -0.055, 0],
-  )
+  mesh('Sol de l’abri', () => new THREE.CylinderGeometry(radius * 0.985, radius * 0.985, 0.1, 36), {
+    color: '#ae835a',
+    at: [0, -0.055, 0],
+  })
   const [bed, chest] = shelterPlanks
   box('#6e4c33', [bed.width, bed.height, bed.depth], [bed.x, bed.height / 2, bed.z])
   box('#d7bb83', [bed.width, 0.09, bed.depth], [bed.x, 0.22, bed.z])
@@ -430,11 +463,11 @@ export function build(onTerrain = false): THREE.Group {
   root.name = 'Abris coniques sur la route de Masadora'
   if (!onTerrain) root.add(ground())
   root.add(
-    cliff(-11.8, -9.5, 4.3, 3.9, 8.5, 2),
-    cliff(-7.3, -11.2, 4.9, 3.4, 10.3, 3),
-    cliff(-0.2, -11.5, 5.9, 3.5, 8.8, 5),
-    cliff(6.6, -11.4, 5.2, 3.1, 10.8, 8),
-    cliff(11.9, -9.8, 3.7, 3.3, 8.15, 13),
+    cliff({ x: -11.8, z: -9.5, wide: 4.3, deep: 3.9, tall: 8.5, seed: 2 }),
+    cliff({ x: -7.3, z: -11.2, wide: 4.9, deep: 3.4, tall: 10.3, seed: 3 }),
+    cliff({ x: -0.2, z: -11.5, wide: 5.9, deep: 3.5, tall: 8.8, seed: 5 }),
+    cliff({ x: 6.6, z: -11.4, wide: 5.2, deep: 3.1, tall: 10.8, seed: 8 }),
+    cliff({ x: 11.9, z: -9.8, wide: 3.7, deep: 3.3, tall: 8.15, seed: 13 }),
   )
 
   if (!onTerrain) for (const layout of shelterLayouts) root.add(shelter(layout))
@@ -444,12 +477,10 @@ export function build(onTerrain = false): THREE.Group {
     const x = -14.8 + ((i * 7.047) % 29.6)
     const z = i < 35 ? -6 + 1.9 * Math.sin(i * 3.1) : 6.25 + 2.05 * Math.sin(i * 5.3)
     const size = 0.08 + ((i * 5) % 11) * 0.039
-    ovoid(
-      stones[i % stones.length],
-      [size, size * 0.53, size * 0.76],
-      [x, size * 0.21, z],
-      true,
-    ).rotation.y = i * 1.74
+    ovoid(stones[i % stones.length], [size, size * 0.53, size * 0.76], {
+      at: [x, size * 0.21, z],
+      angular: true,
+    }).rotation.y = i * 1.74
   }
   for (const [x, z, width, angle] of [
     [-10.1, 7.9, 3.5, -0.16],
@@ -457,7 +488,7 @@ export function build(onTerrain = false): THREE.Group {
     [4.3, 6.45, 3.9, 0.26],
     [11.1, 5.25, 3.35, 0.21],
   ]) {
-    ovoid('#b9926d', [width, 0.017, 0.93], [x, 0.004, z]).rotation.y = angle
+    ovoid('#b9926d', [width, 0.017, 0.93], { at: [x, 0.004, z] }).rotation.y = angle
   }
 
   return root

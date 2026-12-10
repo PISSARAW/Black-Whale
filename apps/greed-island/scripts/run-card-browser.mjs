@@ -19,7 +19,7 @@ function run(args, cwd = app) {
   return new Promise((done, fail) => {
     const child = spawn(process.execPath, args, { cwd, env, stdio: 'inherit' })
     child.once('error', fail)
-    child.once('exit', (code) => code === 0 ? done() : fail(new Error(`Code de sortie ${code}`)))
+    child.once('exit', (code) => (code === 0 ? done() : fail(new Error(`Code de sortie ${code}`))))
   })
 }
 
@@ -29,7 +29,9 @@ async function waitForServer() {
     if (server.exitCode !== null) throw new Error('Vite a quitté avant d’ouvrir le jeu.')
     try {
       if ((await fetch(url, { signal: AbortSignal.timeout(6000) })).ok) return
-    } catch { /* Wait for the first build. */ }
+    } catch {
+      /* Wait for the first build. */
+    }
     await new Promise((done) => setTimeout(done, 300))
   }
   throw new Error('L’aperçu de vérification ne répond pas.')
@@ -38,16 +40,23 @@ async function waitForServer() {
 try {
   for (const name of ['src', 'package.json', 'svelte.config.js', 'tsconfig.json', 'vite.config.ts'])
     cpSync(join(app, name), join(copy, name), { recursive: true })
-  for (const name of ['node_modules', 'static']) symlinkSync(join(app, name), join(copy, name), 'dir')
+  for (const name of ['node_modules', 'static'])
+    symlinkSync(join(app, name), join(copy, name), 'dir')
   for (const name of ['docs', 'packages', 'data', 'node_modules'])
     if (existsSync(join(root, name))) symlinkSync(join(root, name), join(scratch, name), 'dir')
   symlinkSync(join(root, 'apps', 'web'), join(scratch, 'apps', 'web'), 'dir')
   installProbe(join(copy, 'src', 'routes', '+page.svelte'))
   await run(['node_modules/@sveltejs/kit/svelte-kit.js', 'sync'])
   await run(['scripts/check-card-play.mjs'])
-  server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', port, '--strictPort'], {
-    cwd: copy, env, stdio: 'inherit',
-  })
+  server = spawn(
+    process.execPath,
+    ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', port, '--strictPort'],
+    {
+      cwd: copy,
+      env,
+      stdio: 'inherit',
+    },
+  )
   await waitForServer()
   await run(['scripts/check-card-browser.mjs', ...process.argv.slice(2)])
 } finally {

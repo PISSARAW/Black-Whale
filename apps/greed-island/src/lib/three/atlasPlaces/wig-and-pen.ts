@@ -148,22 +148,26 @@ function wigDisplay(box: ReturnType<typeof atlasKit>['box']) {
     box(cream, [6.54, 0.022, 0.018], [-2.05, y, 0.654])
     box(cream, [0.33, 0.022, 0.019], [1.45, y, 0.53]).rotation.y = end.rotation.y
   }
-  for (const [i, glyph] of ['W', 'I', 'G', '&', 'P', 'E', 'N'].entries()) {
-    const x = -3.81 + i * 0.51 + (i > 2 ? 0.12 : 0) + (i > 3 ? 0.12 : 0)
-    for (const stroke of letters[glyph as keyof typeof letters]) {
-      for (let point = 1; point < stroke.length; point++) {
-        const [ax, ay] = stroke[point - 1]
-        const [bx, by] = stroke[point]
-        const dx = (bx - ax) * 0.37
-        const dy = (by - ay) * 0.38
-        box(
-          cream,
-          [Math.hypot(dx, dy) + 0.02, 0.025, 0.015],
-          [x + (ax + bx) * 0.185, 3.65 + (ay + by) * 0.19, 0.665],
-        ).rotation.z = Math.atan2(dy, dx)
+
+  function letterTheDisplay() {
+    for (const [i, glyph] of ['W', 'I', 'G', '&', 'P', 'E', 'N'].entries()) {
+      const x = -3.81 + i * 0.51 + (i > 2 ? 0.12 : 0) + (i > 3 ? 0.12 : 0)
+      for (const stroke of letters[glyph as keyof typeof letters]) {
+        for (let point = 1; point < stroke.length; point++) {
+          const [ax, ay] = stroke[point - 1]
+          const [bx, by] = stroke[point]
+          const dx = (bx - ax) * 0.37
+          const dy = (by - ay) * 0.38
+          box(
+            cream,
+            [Math.hypot(dx, dy) + 0.02, 0.025, 0.015],
+            [x + (ax + bx) * 0.185, 3.65 + (ay + by) * 0.19, 0.665],
+          ).rotation.z = Math.atan2(dy, dx)
+        }
       }
     }
   }
+  letterTheDisplay()
 }
 
 export function buildWigDisplay() {
@@ -220,8 +224,7 @@ function wigAndPenReference() {
         .closePath()
       return new THREE.ExtrudeGeometry(wall, { depth: 0.72, bevelEnabled: false })
     },
-    '#857662',
-    [0, 0, -0.53],
+    { color: '#857662', at: [0, 0, -0.53] },
   )
   box('#4f4940', [2.17, 3.58, 0.22], [archX, 1.79, -0.52])
   for (let row = 0; row < 12; row++)

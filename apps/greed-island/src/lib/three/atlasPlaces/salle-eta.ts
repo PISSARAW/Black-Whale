@@ -63,8 +63,8 @@ function closedRoom(kit: ReturnType<typeof atlasKit>, span: [number, number]) {
       curveSegments: 48,
     }).rotateX(Math.PI / 2)
   }
-  mesh('eta floor slab', slab, porcelain, [0, 0, 0])
-  mesh('eta ceiling slab', slab, '#768481', [0, height + 0.18, 0])
+  mesh('eta floor slab', slab, { color: porcelain, at: [0, 0, 0] })
+  mesh('eta ceiling slab', slab, { color: '#768481', at: [0, height + 0.18, 0] })
   box(graphite, [halfWidth * 2, height - 2.2, 0.37], [0, (height + 2.2) / 2, edge])
   for (const side of [-1, 1]) {
     box(porcelain, [wing, 2.21, 0.37], [side * (halfWidth - wing / 2), 1.105, edge])
@@ -85,22 +85,28 @@ function chamber(floor: number, playable = false) {
   const wallStart = playable ? -Math.PI - edgeAngle : -3.48
   const wallEnd = playable ? edgeAngle : 0.24
   if (playable) closedRoom(kit, [wallStart, wallEnd])
-  else tube(porcelain, radius, radius, 0.34, [0, floor - 0.17, 0], 72)
-  mesh('chamber shell', () => sector([5.55, radius], [wallStart, wallEnd], 3.4), porcelain, [
-    0,
-    floor,
-    0,
-  ])
+  else
+    tube({
+      color: porcelain,
+      top: radius,
+      bottom: radius,
+      height: 0.34,
+      at: [0, floor - 0.17, 0],
+      sides: 72,
+    })
+  mesh('chamber shell', () => sector([5.55, radius], [wallStart, wallEnd], 3.4), {
+    color: porcelain,
+    at: [0, floor, 0],
+  })
   for (const [y, color] of [
     [0.08, graphite],
     [2.93, '#929c98'],
     [3.07, graphite],
   ] as const) {
-    mesh(`wall band ${y}`, () => sector([5.49, 5.59], [wallStart, wallEnd], 0.07), color, [
-      0,
-      floor + y,
-      0,
-    ])
+    mesh(`wall band ${y}`, () => sector([5.49, 5.59], [wallStart, wallEnd], 0.07), {
+      color,
+      at: [0, floor + y, 0],
+    })
   }
   floorRings(mesh, floor, playable)
   decorateWalls(box, { floor, wallStart, wallEnd })
@@ -120,32 +126,28 @@ function floorRings(mesh: ReturnType<typeof atlasKit>['mesh'], floor: number, pl
   const rings = [0.92, 1.55, 2.26, 3.08, 3.98]
   for (const [index, ring] of rings.entries()) {
     const width = index === 4 ? 0.27 : 0.12 + index * 0.018
-    mesh(
-      `floor ring ${ring}`,
-      () => sector([ring - width, ring], [0, Math.PI * 2], 0.014),
-      '#7a8383',
-      [0, floor + 0.007, playable ? etaRoom.console.z / etaRoom.scale : 0],
-    )
+    mesh(`floor ring ${ring}`, () => sector([ring - width, ring], [0, Math.PI * 2], 0.014), {
+      color: '#7a8383',
+      at: [0, floor + 0.007, playable ? etaRoom.console.z / etaRoom.scale : 0],
+    })
   }
 }
 
 function consoleAt(floor: number) {
   const { root, mesh, ovoid, box } = atlasKit()
   // Le pupitre blanc forme un croissant autour d’une assise sombre, sur les anneaux centraux.
-  mesh('console side', () => sector([0.96, 1.31], [0.12, 3.02], 0.39), '#535e64', [
-    0,
-    floor + 0.72,
-    0,
-  ])
-  mesh('console rim', () => sector([0.92, 1.39], [0.12, 3.02], 0.082), porcelain, [
-    0,
-    floor + 1.11,
-    0,
-  ])
-  ovoid('#3d494f', [0.43, 0.73, 0.28], [0, floor + 0.95, -0.46])
-  ovoid('#aeb9b8', [0.49, 0.15, 0.45], [0, floor + 0.5, -0.13])
+  mesh('console side', () => sector([0.96, 1.31], [0.12, 3.02], 0.39), {
+    color: '#535e64',
+    at: [0, floor + 0.72, 0],
+  })
+  mesh('console rim', () => sector([0.92, 1.39], [0.12, 3.02], 0.082), {
+    color: porcelain,
+    at: [0, floor + 1.11, 0],
+  })
+  ovoid('#3d494f', [0.43, 0.73, 0.28], { at: [0, floor + 0.95, -0.46] })
+  ovoid('#aeb9b8', [0.49, 0.15, 0.45], { at: [0, floor + 0.5, -0.13] })
   for (const x of [-1.17, 1.17]) {
-    ovoid(porcelain, [0.19, 0.47, 0.22], [x, floor + 1.22, 0.24])
+    ovoid(porcelain, [0.19, 0.47, 0.22], { at: [x, floor + 1.22, 0.24] })
   }
   const glass = new THREE.MeshStandardMaterial({
     color: '#78d5e0',
@@ -179,9 +181,21 @@ export function buildEtaPassage() {
   const { root, box, tube } = atlasKit()
   for (const [index, x] of [-3.6, 3.6].entries()) {
     for (const z of [-2.4, 2.45]) {
-      tube(index ? '#abaea7' : '#9a9e97', 0.34, 0.46, floor - 0.26, [x, (floor - 0.26) / 2, z])
+      tube({
+        color: index ? '#abaea7' : '#9a9e97',
+        top: 0.34,
+        bottom: 0.46,
+        height: floor - 0.26,
+        at: [x, (floor - 0.26) / 2, z],
+      })
       for (let course = 1; course < 8; course++) {
-        tube('#858b85', 0.373, 0.38, 0.04, [x, course * 0.53, z])
+        tube({
+          color: '#858b85',
+          top: 0.373,
+          bottom: 0.38,
+          height: 0.04,
+          at: [x, course * 0.53, z],
+        })
       }
     }
   }
@@ -217,7 +231,7 @@ export function buildEtaPassage() {
 export function build(): THREE.Group {
   const { root, ovoid } = chamber(floor)
   root.name = 'Salle d’Eta · coupe de l’accueil 2011'
-  ovoid('#738656', [7.6, 0.3, 10.1], [0.6, -0.3, 3])
+  ovoid('#738656', [7.6, 0.3, 10.1], { at: [0.6, -0.3, 3] })
   root.add(buildEtaPassage().root)
   return root
 }

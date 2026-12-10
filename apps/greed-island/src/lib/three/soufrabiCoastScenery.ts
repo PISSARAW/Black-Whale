@@ -32,11 +32,10 @@ function skiff(point: Point, bearing: number, paint: string) {
         bevelThickness: 0.068,
         bevelSegments: 2,
       }),
-    paint,
-    [0, -0.06, 0],
+    { color: paint, at: [0, -0.06, 0] },
   ).rotation.x = -Math.PI / 2
   kit
-    .mesh('fond', () => new THREE.ShapeGeometry(shape), '#5a493e', [0, 0.107, 0])
+    .mesh('fond', () => new THREE.ShapeGeometry(shape), { color: '#5a493e', at: [0, 0.107, 0] })
     .rotateX(-Math.PI / 2)
     .scale.set(0.9, 0.77, 1)
   for (const x of [-0.46, 0.1, 0.58]) {
@@ -57,13 +56,14 @@ function addCoastStones(kit: Kit) {
   ].entries()) {
     if (coastDistance(point) < 0.36) continue
     const base = worldPoint(point)
-    kit.ovoid(
-      index % 2 ? '#796e64' : '#9a8877',
-      [0.46, 0.28, 0.36],
-      [base.x, base.y + 0.04, base.z],
-      true,
-    )
-    kit.ovoid('#aca091', [0.21, 0.13, 0.17], [base.x + 0.38, base.y - 0.02, base.z + 0.24], true)
+    kit.ovoid(index % 2 ? '#796e64' : '#9a8877', [0.46, 0.28, 0.36], {
+      at: [base.x, base.y + 0.04, base.z],
+      angular: true,
+    })
+    kit.ovoid('#aca091', [0.21, 0.13, 0.17], {
+      at: [base.x + 0.38, base.y - 0.02, base.z + 0.24],
+      angular: true,
+    })
   }
 }
 
@@ -84,7 +84,7 @@ function addFoam(kit: Kit) {
         const foam = kit.ovoid(
           row % 3 ? '#bed0c4' : '#dbe1cc',
           [0.046 + (row % 4) * 0.011, 0.004, gap * 0.57],
-          [(edge.x + previous.x) / 2, edge.y, (edge.z + previous.z) / 2],
+          { at: [(edge.x + previous.x) / 2, edge.y, (edge.z + previous.z) / 2] },
         )
         foam.rotation.y = Math.atan2(edge.x - previous.x, edge.z - previous.z)
       }

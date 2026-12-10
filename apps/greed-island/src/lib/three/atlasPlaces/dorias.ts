@@ -11,9 +11,9 @@ export function build(onTerrain = false): THREE.Group {
   const creamStone = '#c9ae8c'
   const trim = '#d9bc96'
 
-  if (!onTerrain) ovoid('#5d644c', [22, 1.6, 25], [0, -0.8, 1])
-  ovoid('#8d7565', [10, 3.2, 5], [-9, 0, -15], true)
-  ovoid('#766d5d', [13, 2.8, 5], [6, 0.1, -18], true)
+  if (!onTerrain) ovoid('#5d644c', [22, 1.6, 25], { at: [0, -0.8, 1] })
+  ovoid('#8d7565', [10, 3.2, 5], { at: [-9, 0, -15], angular: true })
+  ovoid('#766d5d', [13, 2.8, 5], { at: [6, 0.1, -18], angular: true })
   box('#927e69', [23, 0.5, 14], [0, 0.55, -5])
   box('#a58b73', [17, 0.4, 8], [-0.5, 0.95, -9])
 
@@ -26,49 +26,50 @@ export function build(onTerrain = false): THREE.Group {
     .lineTo(1.7, 4)
     .bezierCurveTo(2.4, 10.4, -0.9, 16, 1, 22)
     .closePath()
-  mesh(
-    'dirt approach',
-    () => new THREE.ShapeGeometry(path).rotateX(Math.PI / 2),
-    '#c1a17d',
-    [0, 0.84, 0],
-  ).material.side = THREE.DoubleSide
+  mesh('dirt approach', () => new THREE.ShapeGeometry(path).rotateX(Math.PI / 2), {
+    color: '#c1a17d',
+    at: [0, 0.84, 0],
+  }).material.side = THREE.DoubleSide
 
-  for (const [index, [x, z, width, height]] of [
-    [-7.8, 0, 3.2, 2.6],
-    [-4.3, -1.2, 2.7, 3.2],
-    [4.1, -0.9, 2.9, 2.9],
-    [8, 0.3, 3.6, 3.5],
-    [-9.1, -5, 3.4, 4],
-    [-5.7, -5.5, 2.8, 4.3],
-    [4.3, -5.4, 3.2, 3.6],
-    [8.3, -5.3, 3.1, 4.4],
-    [-9.4, -9.6, 3.1, 4.7],
-    [-5.9, -10.6, 3.2, 3.8],
-    [5.4, -10.7, 3, 5.2],
-    [9.3, -10, 3.2, 4.1],
-  ].entries()) {
-    const level = z < -8 ? 1.13 : 0.8
-    const depth = 3.4
-    if (
-      onTerrain &&
-      storeAtlasHouse(root, {
-        at: [x, z],
-        size: [width, height, depth],
-        wall: plaster[index % plaster.length],
-        roof: roofs[index % roofs.length],
-        floors: height >= 3.6 ? 2 : 1,
-        use: index % 3 === 0 ? 'inn' : 'home',
-      })
-    )
-      continue
-    box(plaster[index % plaster.length], [width, height, depth], [x, level + height / 2, z])
-    gable(roofs[index % roofs.length], [width + 0.32, 1.02, depth + 0.34], [x, level + height, z])
-    for (const offset of [-width * 0.25, width * 0.25]) {
-      for (let floor = 0.9; floor < height - 0.3; floor += 0.93) {
-        box(opening, [0.24, 0.37, 0.04], [x + offset, level + floor, z + depth / 2 + 0.014])
+  function addTerraceHouses() {
+    for (const [index, [x, z, width, height]] of [
+      [-7.8, 0, 3.2, 2.6],
+      [-4.3, -1.2, 2.7, 3.2],
+      [4.1, -0.9, 2.9, 2.9],
+      [8, 0.3, 3.6, 3.5],
+      [-9.1, -5, 3.4, 4],
+      [-5.7, -5.5, 2.8, 4.3],
+      [4.3, -5.4, 3.2, 3.6],
+      [8.3, -5.3, 3.1, 4.4],
+      [-9.4, -9.6, 3.1, 4.7],
+      [-5.9, -10.6, 3.2, 3.8],
+      [5.4, -10.7, 3, 5.2],
+      [9.3, -10, 3.2, 4.1],
+    ].entries()) {
+      const level = z < -8 ? 1.13 : 0.8
+      const depth = 3.4
+      if (
+        onTerrain &&
+        storeAtlasHouse(root, {
+          at: [x, z],
+          size: [width, height, depth],
+          wall: plaster[index % plaster.length],
+          roof: roofs[index % roofs.length],
+          floors: height >= 3.6 ? 2 : 1,
+          use: index % 3 === 0 ? 'inn' : 'home',
+        })
+      )
+        continue
+      box(plaster[index % plaster.length], [width, height, depth], [x, level + height / 2, z])
+      gable(roofs[index % roofs.length], [width + 0.32, 1.02, depth + 0.34], [x, level + height, z])
+      for (const offset of [-width * 0.25, width * 0.25]) {
+        for (let floor = 0.9; floor < height - 0.3; floor += 0.93) {
+          box(opening, [0.24, 0.37, 0.04], [x + offset, level + floor, z + depth / 2 + 0.014])
+        }
       }
     }
   }
+  addTerraceHouses()
 
   if (onTerrain) {
     storeAtlasHouse(root, {
@@ -82,8 +83,8 @@ export function build(onTerrain = false): THREE.Group {
       name: 'Rotonde des tourelles',
     })
   } else {
-    tube(creamStone, 3, 3.2, 5.5, [0, 3.85, -11.2], 24)
-    tube(trim, 3.07, 3.07, 0.28, [0, 6.61, -11.2], 24)
+    tube({ color: creamStone, top: 3, bottom: 3.2, height: 5.5, at: [0, 3.85, -11.2], sides: 24 })
+    tube({ color: trim, top: 3.07, bottom: 3.07, height: 0.28, at: [0, 6.61, -11.2], sides: 24 })
     for (const height of [3.2, 4.67, 5.94]) {
       for (let step = 0; step < 12; step += 1) {
         const bearing = (step * Math.PI) / 6
@@ -104,9 +105,30 @@ export function build(onTerrain = false): THREE.Group {
       [4.25, -13.2, 8.7, 0.71],
     ]) {
       const base = x === 4.25 ? 0.85 : 6.39
-      tube(creamStone, radius * 0.9, radius, top - base, [x, (base + top) / 2, z], 14)
-      tube('#5d515d', radius * 0.94, radius * 0.94, 0.57, [x, top - 0.51, z], 14)
-      tube('#504458', 0, radius * 1.2, radius * 3.3, [x, top + radius * 1.65, z], 14)
+      tube({
+        color: creamStone,
+        top: radius * 0.9,
+        bottom: radius,
+        height: top - base,
+        at: [x, (base + top) / 2, z],
+        sides: 14,
+      })
+      tube({
+        color: '#5d515d',
+        top: radius * 0.94,
+        bottom: radius * 0.94,
+        height: 0.57,
+        at: [x, top - 0.51, z],
+        sides: 14,
+      })
+      tube({
+        color: '#504458',
+        top: 0,
+        bottom: radius * 1.2,
+        height: radius * 3.3,
+        at: [x, top + radius * 1.65, z],
+        sides: 14,
+      })
     }
   }
 
@@ -125,7 +147,7 @@ export function build(onTerrain = false): THREE.Group {
     [12.4, -7, 4.5],
   ].entries()) {
     tree([x, 0.19, z], height, ['#3d513c', '#516345', '#626646'][index % 3])
-    ovoid('#5c6141', [1.43, 0.35, 0.86], [x + 0.66, 0.43, z + 0.4], true)
+    ovoid('#5c6141', [1.43, 0.35, 0.86], { at: [x + 0.66, 0.43, z + 0.4], angular: true })
   }
   return root
 }

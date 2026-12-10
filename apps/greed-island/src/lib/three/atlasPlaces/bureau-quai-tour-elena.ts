@@ -42,29 +42,38 @@ export function buildQuay(onTerrain = false) {
     [-7.55, 5.8],
   ]
   const outline = new THREE.Shape(bank.map(([x, z]) => new THREE.Vector2(x, z)))
-  mesh('quay base', () => extrude(outline, 0.89).rotateX(Math.PI / 2), '#a28f79', [0, -0.015, 0])
-  const rows = 14
-  const columns = 10
-  const tiles = new THREE.InstancedMesh(
-    new THREE.BoxGeometry(1.153, 0.055, 0.793),
-    new THREE.MeshStandardMaterial({ roughness: 0.88 }),
-    rows * columns,
-  )
-  const paving = ['#d3c09e', '#e3d0af', '#ceba97', '#dac5a3'].map((color) => new THREE.Color(color))
-  const position = new THREE.Matrix4()
-  let tileIndex = 0
-  for (let row = 0; row < rows; row++) {
-    const z = -5.36 + row * 0.82
-    for (let column = 0; column < columns; column++) {
-      const x = -6.94 + column * 1.18
-      if (column === columns - 1 && (row < 2 || row > rows - 3)) continue
-      tiles.setMatrixAt(tileIndex, position.makeTranslation(x, 0.012, z))
-      tiles.setColorAt(tileIndex, paving[(row * 3 + column * 7) % paving.length])
-      tileIndex++
+  mesh('quay base', () => extrude(outline, 0.89).rotateX(Math.PI / 2), {
+    color: '#a28f79',
+    at: [0, -0.015, 0],
+  })
+
+  function paveQuay() {
+    const rows = 14
+    const columns = 10
+    const tiles = new THREE.InstancedMesh(
+      new THREE.BoxGeometry(1.153, 0.055, 0.793),
+      new THREE.MeshStandardMaterial({ roughness: 0.88 }),
+      rows * columns,
+    )
+    const paving = ['#d3c09e', '#e3d0af', '#ceba97', '#dac5a3'].map(
+      (color) => new THREE.Color(color),
+    )
+    const position = new THREE.Matrix4()
+    let tileIndex = 0
+    for (let row = 0; row < rows; row++) {
+      const z = -5.36 + row * 0.82
+      for (let column = 0; column < columns; column++) {
+        const x = -6.94 + column * 1.18
+        if (column === columns - 1 && (row < 2 || row > rows - 3)) continue
+        tiles.setMatrixAt(tileIndex, position.makeTranslation(x, 0.012, z))
+        tiles.setColorAt(tileIndex, paving[(row * 3 + column * 7) % paving.length])
+        tileIndex++
+      }
     }
+    tiles.count = tileIndex
+    root.add(tiles)
   }
-  tiles.count = tileIndex
-  root.add(tiles)
+  paveQuay()
   for (let index = 1; index < bank.length - 2; index++) {
     const [x, z] = bank[index]
     const [nextX, nextZ] = bank[index + 1]
@@ -85,17 +94,21 @@ export function buildQuay(onTerrain = false) {
         angle
     }
     for (const portion of [0, 0.5]) {
-      tube(
-        iron,
-        0.064,
-        0.083,
-        0.82,
-        [THREE.MathUtils.lerp(x, nextX, portion), 0.47, THREE.MathUtils.lerp(z, nextZ, portion)],
-        8,
-      )
+      tube({
+        color: iron,
+        top: 0.064,
+        bottom: 0.083,
+        height: 0.82,
+        at: [
+          THREE.MathUtils.lerp(x, nextX, portion),
+          0.47,
+          THREE.MathUtils.lerp(z, nextZ, portion),
+        ],
+        sides: 8,
+      })
     }
   }
-  tube(iron, 0.064, 0.083, 0.82, [4.02, 0.47, 5.8], 8)
+  tube({ color: iron, top: 0.064, bottom: 0.083, height: 0.82, at: [4.02, 0.47, 5.8], sides: 8 })
   if (!onTerrain) root.add(buildElenaRipples())
   return root
 }
@@ -121,16 +134,26 @@ export function pavilion() {
   box(roof, [4.13, 0.16, 2.42], [0, 2.39, -0.1])
   gable(roof, [4.1, 0.83, 2.36], [0, 2.43, -0.1])
   gable(trim, [3.72, 0.64, 0.12], [0, 2.46, 1.11])
-  mesh('portico stone', () => arch(0.65, 1.17, 0.17), trim, [0, 0.15, 0.94])
-  mesh('portico shadow', () => arch(0.48, 1.14, 0.02), '#3b3e45', [0, 0.16, 1.115])
+  mesh('portico stone', () => arch(0.65, 1.17, 0.17), { color: trim, at: [0, 0.15, 0.94] })
+  mesh('portico shadow', () => arch(0.48, 1.14, 0.02), { color: '#3b3e45', at: [0, 0.16, 1.115] })
   for (const x of [-1.22, 1.22]) {
-    mesh('side opening stone', () => arch(0.39, 0.64, 0.09), trim, [x, 0.66, 0.96])
-    mesh('side opening shadow', () => arch(0.29, 0.59, 0.02), '#59646a', [x, 0.72, 1.056])
+    mesh('side opening stone', () => arch(0.39, 0.64, 0.09), { color: trim, at: [x, 0.66, 0.96] })
+    mesh('side opening shadow', () => arch(0.29, 0.59, 0.02), {
+      color: '#59646a',
+      at: [x, 0.72, 1.056],
+    })
     box(iron, [0.045, 0.82, 0.03], [x, 1.14, 1.09])
     box(trim, [0.9, 0.085, 0.17], [x, 0.67, 1.02])
   }
   for (const x of [-1.77, -0.76, 0.76, 1.77]) {
-    tube(limestone, 0.093, 0.126, 2.02, [x, 1.24, 1.16], 12)
+    tube({
+      color: limestone,
+      top: 0.093,
+      bottom: 0.126,
+      height: 2.02,
+      at: [x, 1.24, 1.16],
+      sides: 12,
+    })
     for (const y of [0.22, 2.27]) box(trim, [0.29, 0.11, 0.28], [x, y, 1.16])
   }
   box(trim, [1.43, 0.085, 0.36], [0, 0.08, 1.49])
@@ -142,20 +165,33 @@ export function sailboat() {
   root.name = 'Voilier dans le bassin'
   root.position.set(6.15, -0.52, -2.65)
   root.rotation.y = -0.21
-  ovoid('#6e4a43', [0.54, 0.23, 1.58], [0, 0.104, 0])
-  ovoid('#b58565', [0.51, 0.095, 1.51], [0, 0.288, 0])
+  ovoid('#6e4a43', [0.54, 0.23, 1.58], { at: [0, 0.104, 0] })
+  ovoid('#b58565', [0.51, 0.095, 1.51], { at: [0, 0.288, 0] })
   box('#77604d', [0.06, 2.55, 0.06], [0, 1.55, -0.18])
   const sail = new THREE.Shape()
     .moveTo(0, 0)
     .quadraticCurveTo(0.16, 1.12, 0.08, 2.12)
     .quadraticCurveTo(0.8, 1.14, 1.22, 0.18)
     .closePath()
-  mesh('sail', () => extrude(sail, 0.018).rotateY(-1.04), '#e9d8b8', [0.01, 0.52, -0.16])
+  mesh('sail', () => extrude(sail, 0.018).rotateY(-1.04), {
+    color: '#e9d8b8',
+    at: [0.01, 0.52, -0.16],
+  })
   box('#8d6951', [0.05, 0.05, 1.15], [0, 0.59, 0.35])
   return root
 }
 
-function shellSector(inner: number, outer: number, height: number, playable = false) {
+function shellSector({
+  inner,
+  outer,
+  height,
+  playable = false,
+}: {
+  inner: number
+  outer: number
+  height: number
+  playable?: boolean
+}) {
   const start = playable ? Math.PI / 2 + 0.275 : cutStart
   const end = playable ? Math.PI / 2 + Math.PI * 2 - 0.275 : cutStart + cutSpan
   const shape = new THREE.Shape()
@@ -172,15 +208,38 @@ function terminal(playable = false) {
   root.name = 'Tour d’Elena · coupe du terminal'
   root.position.set(1.05, 0.04, -2.23)
   // La coupe rapproche le quai et le terminal. La hauteur de la salle et le raccord restent ouverts.
-  const base = tube(limestone, 3.04, 3.31, 0.36, [0, 0.18, 0], 48)
+  const base = tube({
+    color: limestone,
+    top: 3.04,
+    bottom: 3.31,
+    height: 0.36,
+    at: [0, 0.18, 0],
+    sides: 48,
+  })
   base.name = 'Soubassement de la tour d’Elena'
-  const slab = tube(graphite, 2.89, 2.89, 0.15, [0, 0.41, 0], 64)
+  const slab = tube({
+    color: graphite,
+    top: 2.89,
+    bottom: 2.89,
+    height: 0.15,
+    at: [0, 0.41, 0],
+    sides: 64,
+  })
   slab.name = 'Dalle du terminal d’Elena'
   const wallsStart = root.children.length
-  mesh('tower walls', () => shellSector(2.83, 3.04, 3.71, playable), limestone, [0, 0.29, 0])
-  mesh('terminal lining', () => shellSector(2.76, 2.86, 3.06, playable), graphite, [0, 0.48, 0])
+  mesh('tower walls', () => shellSector({ inner: 2.83, outer: 3.04, height: 3.71, playable }), {
+    color: limestone,
+    at: [0, 0.29, 0],
+  })
+  mesh('terminal lining', () => shellSector({ inner: 2.76, outer: 2.86, height: 3.06, playable }), {
+    color: graphite,
+    at: [0, 0.48, 0],
+  })
   for (const y of [0.53, 3.01, 3.49]) {
-    mesh('terminal band', () => shellSector(2.7, 2.82, 0.08, playable), silver, [0, y, 0])
+    mesh('terminal band', () => shellSector({ inner: 2.7, outer: 2.82, height: 0.08, playable }), {
+      color: silver,
+      at: [0, y, 0],
+    })
   }
   const walls = new THREE.Group()
   walls.name = 'Mur, parement et trois anneaux du terminal'
@@ -205,11 +264,17 @@ function terminal(playable = false) {
           Math.PI / 2 - cutStart - cutSpan,
           cutSpan,
         ),
-      roof,
-      [0, y, 0],
+      { color: roof, at: [0, y, 0] },
     )
   }
-  tube('#b58c69', 0.027, 0.115, 0.43, [-0.025, 7.01, -0.06], 10)
+  tube({
+    color: '#b58c69',
+    top: 0.027,
+    bottom: 0.115,
+    height: 0.43,
+    at: [-0.025, 7.01, -0.06],
+    sides: 10,
+  })
 
   const towerRoof = new THREE.Group()
   towerRoof.name = 'Toiture de la tour d’Elena'
@@ -217,37 +282,41 @@ function terminal(playable = false) {
   root.add(towerRoof)
 
   const friezeStart = root.children.length
-  for (let column = 0; column < 13; column++) {
-    const angle = cutStart + ((column + 0.5) * cutSpan) / 13
-    const x = 2.746 * Math.cos(angle)
-    const z = 2.746 * Math.sin(angle)
-    const rotation = -angle + Math.PI / 2
-    box('#596a79', [0.63, 0.18, 0.036], [x, 3.24, z]).rotation.y = rotation
-    box(column % 3 ? silver : cyan, [0.335, 0.039, 0.04], [x, 3.24, z]).rotation.y = rotation
-    for (let band = 0; band < 2; band++) {
-      const y = 0.87 + band * 1.13
-      const offset = (column + band) % 2 ? 0.18 : -0.18
-      box(silver, [0.4, 0.052, 0.035], [x, y, z]).rotation.y = rotation
-      box(
-        silver,
-        [0.052, 0.53, 0.035],
-        [x - Math.sin(angle) * offset, y + 0.24, z + Math.cos(angle) * offset],
-      ).rotation.y = rotation
-      box('#708493', [0.23, 0.047, 0.033], [x, y + 0.76, z]).rotation.y = rotation
+
+  function decorateFrieze() {
+    for (let column = 0; column < 13; column++) {
+      const angle = cutStart + ((column + 0.5) * cutSpan) / 13
+      const x = 2.746 * Math.cos(angle)
+      const z = 2.746 * Math.sin(angle)
+      const rotation = -angle + Math.PI / 2
+      box('#596a79', [0.63, 0.18, 0.036], [x, 3.24, z]).rotation.y = rotation
+      box(column % 3 ? silver : cyan, [0.335, 0.039, 0.04], [x, 3.24, z]).rotation.y = rotation
+      for (let band = 0; band < 2; band++) {
+        const y = 0.87 + band * 1.13
+        const offset = (column + band) % 2 ? 0.18 : -0.18
+        box(silver, [0.4, 0.052, 0.035], [x, y, z]).rotation.y = rotation
+        box(
+          silver,
+          [0.052, 0.53, 0.035],
+          [x - Math.sin(angle) * offset, y + 0.24, z + Math.cos(angle) * offset],
+        ).rotation.y = rotation
+        box('#708493', [0.23, 0.047, 0.033], [x, y + 0.76, z]).rotation.y = rotation
+      }
+    }
+    for (let course = 0; course < 4; course++) {
+      const count = 10
+      for (let index = 0; index < count; index++) {
+        const angle = cutStart + ((index + 0.35 + (course % 2) * 0.3) * cutSpan) / count
+        const panel = box(
+          '#ad9985',
+          [0.26, 0.26, 0.038],
+          [3.042 * Math.cos(angle), 0.79 + course * 0.79, 3.042 * Math.sin(angle)],
+        )
+        panel.rotation.set(0, -angle + Math.PI / 2, Math.PI / 4, 'YXZ')
+      }
     }
   }
-  for (let course = 0; course < 4; course++) {
-    const count = 10
-    for (let index = 0; index < count; index++) {
-      const angle = cutStart + ((index + 0.35 + (course % 2) * 0.3) * cutSpan) / count
-      const panel = box(
-        '#ad9985',
-        [0.26, 0.26, 0.038],
-        [3.042 * Math.cos(angle), 0.79 + course * 0.79, 3.042 * Math.sin(angle)],
-      )
-      panel.rotation.set(0, -angle + Math.PI / 2, Math.PI / 4, 'YXZ')
-    }
-  }
+  decorateFrieze()
   const frieze = new THREE.Group()
   frieze.name = 'Frises du terminal et losanges en façade'
   frieze.add(...root.children.slice(friezeStart))
@@ -255,24 +324,38 @@ function terminal(playable = false) {
 
   const floorStart = root.children.length
   const diskZ = 0.32
-  tube('#627383', 0.91, 0.95, 0.096, [0, 0.53, diskZ], 48)
+  tube({
+    color: '#627383',
+    top: 0.91,
+    bottom: 0.95,
+    height: 0.096,
+    at: [0, 0.53, diskZ],
+    sides: 48,
+  })
   const rings = [0.21, 0.48, 0.73, 1.47, 2.13]
-  for (const [index, radius] of rings.entries()) {
-    mesh(
-      `floor ring ${radius}`,
-      () => new THREE.TorusGeometry(radius, index < 3 ? 0.025 : 0.017, 6, 48).rotateX(-Math.PI / 2),
-      index === 0 ? cyan : silver,
-      [0, index < 3 ? 0.58 : 0.49, index < 3 ? diskZ : 0],
-    )
+
+  function inlayFloorDisk() {
+    for (const [index, radius] of rings.entries()) {
+      mesh(
+        `floor ring ${radius}`,
+        () =>
+          new THREE.TorusGeometry(radius, index < 3 ? 0.025 : 0.017, 6, 48).rotateX(-Math.PI / 2),
+        {
+          color: index === 0 ? cyan : silver,
+          at: [0, index < 3 ? 0.58 : 0.49, index < 3 ? diskZ : 0],
+        },
+      )
+    }
+    for (let index = 0; index < 12; index++) {
+      const angle = (index * Math.PI) / 6
+      box(
+        silver,
+        [0.55, 0.012, 0.025],
+        [2.43 * Math.cos(angle), 0.487, 2.43 * Math.sin(angle)],
+      ).rotation.y = -angle
+    }
   }
-  for (let index = 0; index < 12; index++) {
-    const angle = (index * Math.PI) / 6
-    box(
-      silver,
-      [0.55, 0.012, 0.025],
-      [2.43 * Math.cos(angle), 0.487, 2.43 * Math.sin(angle)],
-    ).rotation.y = -angle
-  }
+  inlayFloorDisk()
   const floor = new THREE.Group()
   floor.name = 'Disque et anneaux du sol'
   floor.add(...root.children.slice(floorStart))
@@ -282,28 +365,42 @@ function terminal(playable = false) {
   door.root.name = 'Vantail scellé et marches'
   door.root.position.set(-1.89, 1.01, -1.28)
   door.root.rotation.y = Math.PI / 3.9
-  door.mesh('door surround', () => arch(0.64, 1.06, 0.16), '#b2bdbe', [0, 0, 0])
-  door.mesh('door leaf', () => arch(0.49, 1.03, 0.03), '#3e4c59', [0, 0.045, 0.17])
-  door.mesh(
-    'door seal',
-    () => new THREE.TorusGeometry(0.32, 0.029, 6, 30),
-    silver,
-    [0, 0.86, 0.215],
-  )
+  door.mesh('door surround', () => arch(0.64, 1.06, 0.16), { color: '#b2bdbe', at: [0, 0, 0] })
+  door.mesh('door leaf', () => arch(0.49, 1.03, 0.03), { color: '#3e4c59', at: [0, 0.045, 0.17] })
+  door.mesh('door seal', () => new THREE.TorusGeometry(0.32, 0.029, 6, 30), {
+    color: silver,
+    at: [0, 0.86, 0.215],
+  })
   for (let index = 0; index < 12; index++) {
     const a = (index * Math.PI) / 6
-    door.ovoid(trim, [0.027, 0.027, 0.012], [0.257 * Math.cos(a), 0.86 + 0.257 * Math.sin(a), 0.22])
+    door.ovoid(trim, [0.027, 0.027, 0.012], {
+      at: [0.257 * Math.cos(a), 0.86 + 0.257 * Math.sin(a), 0.22],
+    })
   }
   for (let step = 0; step < 3; step++) {
     const height = 0.54 - step * 0.18
     door.box(silver, [1.31, height, 0.29], [0, height / 2 - 0.53, 0.24 + step * 0.27])
   }
   const consoleStart = root.children.length
-  ovoid('#566773', [0.89, 0.43, 0.52], [0.42, 0.85, -1.07])
-  ovoid('#b0c1c6', [0.94, 0.12, 0.55], [0.42, 1.17, -1.05])
-  tube(cyan, 0.122, 0.148, 0.058, [0.87, 1.281, -0.84], 20)
-  tube('#36525b', 0.064, 0.064, 0.019, [0.87, 1.316, -0.84], 20)
-  ovoid('#748591', [0.27, 0.38, 0.19], [0.41, 0.91, -1.68])
+  ovoid('#566773', [0.89, 0.43, 0.52], { at: [0.42, 0.85, -1.07] })
+  ovoid('#b0c1c6', [0.94, 0.12, 0.55], { at: [0.42, 1.17, -1.05] })
+  tube({
+    color: cyan,
+    top: 0.122,
+    bottom: 0.148,
+    height: 0.058,
+    at: [0.87, 1.281, -0.84],
+    sides: 20,
+  })
+  tube({
+    color: '#36525b',
+    top: 0.064,
+    bottom: 0.064,
+    height: 0.019,
+    at: [0.87, 1.316, -0.84],
+    sides: 20,
+  })
+  ovoid('#748591', [0.27, 0.38, 0.19], { at: [0.41, 0.91, -1.68] })
   const consolePieces = new THREE.Group()
   consolePieces.name = 'Console du terminal'
   consolePieces.add(...root.children.slice(consoleStart))

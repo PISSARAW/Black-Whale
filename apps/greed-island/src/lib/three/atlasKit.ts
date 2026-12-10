@@ -17,7 +17,11 @@ export function atlasKit() {
     return material
   }
 
-  function mesh(key: string, create: () => THREE.BufferGeometry, color: Tint, at: Triple) {
+  function mesh(
+    key: string,
+    create: () => THREE.BufferGeometry,
+    { color, at }: { color: Tint; at: Triple },
+  ) {
     let geometry = geometries.get(key)
     if (!geometry) {
       geometry = create()
@@ -30,24 +34,40 @@ export function atlasKit() {
   }
 
   function box(color: Tint, size: Triple, at: Triple) {
-    return mesh(`box-${size.join(',')}`, () => new THREE.BoxGeometry(...size), color, at)
+    return mesh(`box-${size.join(',')}`, () => new THREE.BoxGeometry(...size), { color, at })
   }
 
-  function tube(color: Tint, top: number, bottom: number, height: number, at: Triple, sides = 10) {
+  function tube({
+    color,
+    top,
+    bottom,
+    height,
+    at,
+    sides = 10,
+  }: {
+    color: Tint
+    top: number
+    bottom: number
+    height: number
+    at: Triple
+    sides?: number
+  }) {
     return mesh(
       `tube-${top},${bottom},${height},${sides}`,
       () => new THREE.CylinderGeometry(top, bottom, height, sides),
-      color,
-      at,
+      { color, at },
     )
   }
 
-  function ovoid(color: Tint, size: Triple, at: Triple, angular = false) {
+  function ovoid(
+    color: Tint,
+    size: Triple,
+    { at, angular = false }: { at: Triple; angular?: boolean },
+  ) {
     const object = mesh(
       angular ? 'angular' : 'round',
       () => (angular ? new THREE.IcosahedronGeometry(1, 0) : new THREE.SphereGeometry(1, 12, 8)),
-      color,
-      at,
+      { color, at },
     )
     object.scale.set(...size)
     return object
@@ -68,26 +88,23 @@ export function atlasKit() {
           -depth / 2,
         )
       },
-      color,
-      at,
+      { color, at },
     )
   }
 
   function tree([x, y, z]: Triple, height: number, foliage = '#4c6642') {
-    const trunk = tube(
-      '#634a36',
-      height * 0.028,
-      height * 0.064,
-      height * 0.74,
-      [x, y + height * 0.37, z],
-      8,
-    )
-    const crown = ovoid(
-      foliage,
-      [height * 0.3, height * 0.27, height * 0.28],
-      [x, y + height * 0.83, z],
-      true,
-    )
+    const trunk = tube({
+      color: '#634a36',
+      top: height * 0.028,
+      bottom: height * 0.064,
+      height: height * 0.74,
+      at: [x, y + height * 0.37, z],
+      sides: 8,
+    })
+    const crown = ovoid(foliage, [height * 0.3, height * 0.27, height * 0.28], {
+      at: [x, y + height * 0.83, z],
+      angular: true,
+    })
     const tree = {}
     trunk.userData.vegetation = tree
     crown.userData.vegetation = tree

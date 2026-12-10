@@ -79,8 +79,10 @@ export function visit(book: Book, city: string | undefined) {
 
 export function closestCity(point: Point) {
   const town = urbanWardAt(point)?.town
-  return cities.find((city) => city.id === town) ??
+  return (
+    cities.find((city) => city.id === town) ??
     cities.find((city) => distance(city.point, point) < 8)
+  )
 }
 
 export function safeArrival(point: Point, bridgeOpen: boolean) {

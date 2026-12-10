@@ -1,56 +1,49 @@
 <script lang="ts">
   import { onMount, tick, untrack } from 'svelte'
-  import RewardCase from '$lib/cards/RewardCase.svelte'
+  import OutsideIsland from '$lib/OutsideIsland.svelte'
   import BookDrawer from '$lib/cards/BookDrawer.svelte'
   import FieldControls from '$lib/cards/effects/FieldControls.svelte'
-  import { islandPlacement, placePendingArtifacts, nearestArtifact, sceneArtifacts, type CardCue, type CardStage } from '$lib/cards/effects/stage'
+  import {
+    islandPlacement,
+    placePendingArtifacts,
+    nearestArtifact,
+    sceneArtifacts,
+    type CardCue,
+  } from '$lib/cards/effects/stage'
   import type { FieldProp } from '$lib/cards/effects/state'
   import CardActivities from '$lib/cards/CardActivities.svelte'
-  import { keepMoving } from '$lib/cards/effects/encounters'
-  import { settleVouchers } from '$lib/cards/activities'
-  import { settleField } from '$lib/cards/effects/play'
-  import { expire, owned } from '$lib/cards/book'
+  import { owned } from '$lib/cards/book'
+  import { makeExpeditionCardStage } from '$lib/expeditionCardStage'
+  import { tickExpeditionCards } from '$lib/expeditionCardClock'
   import { cities, closestCity, safeArrival, visit } from '$lib/cards/locations'
-  import { urbanWardAt } from '$lib/urbanLayout'
   import { presentRival } from '$lib/cards/effects/spellManifestations'
   import { resolveAttack } from '$lib/cards/spellAttacks'
   import { replaceState } from '$app/navigation'
-  import GameMenu from '$lib/GameMenu.svelte'
-  import ExpeditionHeader from '$lib/ExpeditionHeader.svelte'
-  import WorldNotices from '$lib/WorldNotices.svelte'
   import CharacterMenu from '$lib/CharacterMenu.svelte'
-  import ExpeditionCollection from '$lib/ExpeditionCollection.svelte'
   import IslandScene from '$lib/IslandScene.svelte'
-  import IslandSound from '$lib/IslandSound.svelte'
+  import type IslandSound from '$lib/IslandSound.svelte'
+  import ExpeditionChrome from '$lib/ExpeditionChrome.svelte'
   import SectorSession from '$lib/SectorSession.svelte'
   import { sectorEntry, type SectorEntry } from '$lib/sectorAtlas'
   import { type IslandEffect, type IslandInteraction } from '$lib/interactionEffect'
-  import {
-    cards,
-    describePlace,
-    nearbyPlace,
-    places,
-    startExpedition,
-  } from '$lib/island'
-  import { localLandmarks } from '$lib/localLandmarks'
+  import { cards, nearbyPlace, places, startExpedition } from '$lib/island'
   import { distance, type Point } from '$lib/terrain'
   import { tourCharacters, type TourCharacterId } from '$lib/tourCharacters'
   import { roomAt } from '$lib/worldBuildings'
-  import { visitDestination, worldSites } from '$lib/worldPassages'
+  import { visitDestination } from '$lib/worldPassages'
+  import { hasExpeditionProgress, nearbyExpeditionSite } from '$lib/expeditionSite'
   import { portOffice } from '$lib/civicInteriors'
-  import { recoverExpedition, persistExpedition } from '$lib/expeditionStorage'
+  import { recoverExpedition, persistExpedition, trackExpedition } from '$lib/expeditionStorage'
   import { ignoreGameKey, isEditing } from '$lib/gameKeys'
   import './island.css'
   import './interface.css'
-
   const defaultCharacter = tourCharacters[0]
   const departure = startExpedition().position
-
   let expedition = $state(startExpedition())
   let selection = $state<TourCharacterId>(defaultCharacter.id)
-  let exploring = $state(false)
+  let exploring = $state(false),
+    ready = $state(false)
   let sector = $state.raw<SectorEntry>()
-  let ready = $state(false)
   let notice = $state('')
   let heading = $state(0)
   let title = $state<HTMLHeadingElement>()
@@ -59,29 +52,40 @@
   let feedback = $state.raw<IslandEffect>()
   let scene = $state<IslandScene>()
   let destination = $state.raw<Point>()
-  let bookOpen = $state(false)
-  let fieldOpen = $state(false)
+  let bookOpen = $state(false),
+    fieldOpen = $state(false)
   let cardCue = $state.raw<CardCue>()
   let fieldPanel = $state<FieldControls>()
   let paused = $state(false)
   let menuInitial = $state<'pause' | 'atlas'>('pause')
   let sectorView = $state<SectorSession>()
   let sectorArtifact = $state.raw<FieldProp>()
-  const stage: CardStage = { revision: () => cardCue?.at,
-    locate(reach) {
-      if (sector && sectorView) return sectorView.cardPlacement(reach)
-      return islandPlacement(expedition.position, heading, { bridgeOpen: expedition.bridgeOpen, reach })
+  const stage = makeExpeditionCardStage({
+    readCue: () => cardCue,
+    writeCue: (cue) => {
+      cardCue = cue
     },
-    emit(kind, id, { from, variant, spell, item } = {}) {
-      if (id === '049' && item?.action.startsWith('Écouter')) sound?.playCue('mermaid-song', () => {})
-      cardCue = { kind, id, at: performance.now(), wallAt: Date.now(), from: from ?? stage.locate(), variant, spell, item }
-    },
-  }
-  let cardMessage = $state(''), cardSite = $state<string>(), clock = $state(Date.now())
+    locate: (reach) =>
+      sector && sectorView
+        ? sectorView.cardPlacement(reach)
+        : islandPlacement(expedition.position, heading, {
+            bridgeOpen: expedition.bridgeOpen,
+            reach,
+          }),
+    playMermaidSong: () => sound?.playCue('mermaid-song', () => {}),
+  })
+  let cardMessage = $state(''),
+    cardSite = $state<string>(),
+    clock = $state(Date.now())
   let book = $derived(expedition.book)
   let artifacts = $derived(sceneArtifacts(book))
-  let nearArtifact = $derived(sector ? sectorArtifact : nearestArtifact(artifacts, expedition.position, distance))
-  let worldCity = $derived(cities.find(({ board }) => board === sectorEntry(localVisit ?? null)?.board)?.id ?? closestCity(expedition.position)?.id)
+  let nearArtifact = $derived(
+    sector ? sectorArtifact : nearestArtifact(artifacts, expedition.position, distance),
+  )
+  let worldCity = $derived(
+    cities.find(({ board }) => board === sectorEntry(localVisit ?? null)?.board)?.id ??
+      closestCity(expedition.position)?.id,
+  )
   let activeCity = $derived(
     sector ? cities.find(({ board }) => board === sector?.board)?.id : worldCity,
   )
@@ -89,30 +93,7 @@
   let nearby = $derived(nearbyPlace(expedition.position))
   let place = $derived(nearby ? places[nearby] : undefined)
   let room = $derived(roomAt(expedition.position))
-  let ward = $derived(urbanWardAt(expedition.position))
-  let interior = $derived(room?.name)
-  let localVisit = $derived.by(() => {
-    if (room) return room.entry
-    let closest: string | undefined
-    let range = 2.45
-    for (const [id, point] of worldSites) {
-      if (id === '85') continue
-      const gap = distance(expedition.position, point)
-      if (gap >= range) continue
-      closest = id
-      range = gap
-    }
-    return closest
-  })
-  let landmark = $derived(
-    localLandmarks.find(
-      ({ entry, point }) => entry === localVisit && distance(expedition.position, point) < 2.45,
-    ),
-  )
-  let locationName = $derived(sector?.name ?? interior ?? landmark?.label ?? ward?.name ?? place?.name ?? 'En exploration')
-  let region = $derived(!sector ? ward?.plan.name : undefined)
-  let waypoint = $derived(destination ?? (cardSite ? worldSites.get(cardSite) : undefined))
-  let route = $derived(waypoint ? Math.atan2(waypoint.x - expedition.position.x, (expedition.position.y - waypoint.y) / (3 / 2)) : undefined)
+  let localVisit = $derived(room?.entry ?? nearbyExpeditionSite(expedition.position))
   let liveSite = $derived(sector?.id ?? localVisit)
   let spellContext = $derived({
     book,
@@ -128,17 +109,13 @@
     visitSite: enterMaterialPlace,
     leave: () => leaveByCard(true),
   })
-  let hasProgress = $derived(
-    expedition.found.length > 0 ||
-      book.serial > 0 ||
-      book.outside ||
-      expedition.position.x !== departure.x ||
-      expedition.position.y !== departure.y,
-  )
+  let hasProgress = $derived(hasExpeditionProgress(expedition, departure))
   let card = $derived(cards.find(({ id }) => id === place?.card))
   let availableCard = $derived(card && !expedition.found.includes(card.id))
   let invited = $derived(
-    owned(book).some(({ id }) => id === '110') || book.flags.includes('souverain') || Boolean(book.field.fields.badge),
+    owned(book).some(({ id }) => id === '110') ||
+      book.flags.includes('souverain') ||
+      Boolean(book.field.fields.badge),
   )
   let atClosedBridge = $derived(nearby === 'bridge' && !expedition.bridgeOpen)
   let canOpen = $derived(atClosedBridge && (invited || expedition.found.includes('tidal-key')))
@@ -153,7 +130,6 @@
           ? 'Examiner le sceau'
           : '',
   )
-
   onMount(() => {
     expedition = recoverExpedition()
     cardSite = expedition.book.field.fields['repère-sort']
@@ -166,22 +142,10 @@
 
     function updateClock() {
       clock = Date.now()
-      const elapsed = expire(book, clock)
-      if (elapsed) reportCard(elapsed)
-      if (!book.outside) reportCard(settleVouchers(book))
-      const finished = settleField(book, clock, stage)
-      if (finished) reportCard(finished)
-      reportCard(keepMoving(spellContext))
+      tickExpeditionCards(spellContext, reportCard)
       if (book.hex && book.hex.due <= clock) finishCardAttack()
     }
-    updateClock()
-    const timer = window.setInterval(updateClock, 250)
-    const save = () => persistExpedition(JSON.stringify(expedition))
-    window.addEventListener('pagehide', save)
-    return () => {
-      window.clearInterval(timer)
-      window.removeEventListener('pagehide', save)
-    }
+    return trackExpedition(() => expedition, updateClock)
   })
 
   $effect(() => {
@@ -227,7 +191,10 @@
   async function showExploration(active: boolean) {
     exploring = active
     heading = 0
-    if (!active) { feedback = undefined; fieldOpen = paused = false }
+    if (!active) {
+      feedback = undefined
+      fieldOpen = paused = false
+    }
     await tick()
     title?.focus()
   }
@@ -280,7 +247,10 @@
   function toggleMap() {
     if (bookOpen) return
     const plan = playArea?.querySelector<HTMLDetailsElement>('.map-panel')
-    if (!plan) { openMenu('atlas'); return }
+    if (!plan) {
+      openMenu('atlas')
+      return
+    }
     fieldOpen = false
     if (document.pointerLockElement) document.exitPointerLock()
     plan.open = !plan.open
@@ -359,7 +329,14 @@
   function visitSector(id: string) {
     sectorArtifact = undefined
     const next = sectorEntry(id)
-    if (!next || ((id === '85' || id === '87') && !expedition.bridgeOpen && !invited && book.field.fields.passage !== id)) return
+    if (
+      !next ||
+      ((id === '85' || id === '87') &&
+        !expedition.bridgeOpen &&
+        !invited &&
+        book.field.fields.passage !== id)
+    )
+      return
     if (sector?.id !== id) recordVillageDeparture()
     visit(book, cities.find(({ board }) => board === next.board)?.id)
     sector = next
@@ -380,6 +357,12 @@
     title?.focus()
   }
 
+  function returnToShiso() {
+    book.outside = false
+    travel(departure)
+    reportCard('Retour à Shiso.')
+  }
+
   function restart() {
     if (sector) void leaveSector()
     expedition = startExpedition()
@@ -389,10 +372,15 @@
     bookOpen = fieldOpen = false
     cardCue = undefined
     void showExploration(false)
-  }</script>
+  }
+</script>
+
 <svelte:head>
   <title>Explore Greed Island</title>
-  <meta name="description" content="Explore Greed Island en 3D, de la prairie de Shiso au château de Limeiro." />
+  <meta
+    name="description"
+    content="Explore Greed Island en 3D, de la prairie de Shiso au château de Limeiro."
+  />
   <meta name="theme-color" content="#111a1b" />
 </svelte:head>
 <svelte:window onkeydown={shortcuts} />
@@ -406,52 +394,60 @@
 />
 {#snippet siteCardActivities()}
   {#if liveSite}
-    <CardActivities {book} site={liveSite} city={activeCity} now={clock} {stage}
-      report={reportCard} {openBook} leave={leaveByCard} />
+    <CardActivities
+      {book}
+      site={liveSite}
+      city={activeCity}
+      now={clock}
+      {stage}
+      report={reportCard}
+      {openBook}
+      leave={leaveByCard}
+    />
   {/if}
 {/snippet}
 {#snippet fieldControls()}
-  <FieldControls bind:this={fieldPanel} bind:open={fieldOpen}
-    context={spellContext} report={reportCard} nearby={nearArtifact} message={cardMessage}
-    activities={liveSite ? siteCardActivities : undefined} heal={() => scene?.healPlayer() ?? false} />
+  <FieldControls
+    bind:this={fieldPanel}
+    bind:open={fieldOpen}
+    context={spellContext}
+    report={reportCard}
+    nearby={nearArtifact}
+    message={cardMessage}
+    activities={liveSite ? siteCardActivities : undefined}
+    heal={() => scene?.healPlayer() ?? false}
+  />
 {/snippet}
 <main class="game-shell" class:playing={exploring} aria-busy={!ready}>
   {#if exploring}
-    <h1 class="game-title" bind:this={title} tabindex="-1">Greed Island</h1>
-    <ExpeditionHeader location={book.outside ? 'Hors de Greed Island' : locationName} {region}
-      heading={!sector && !book.outside ? Math.PI - heading : undefined} {route} pending={book.pending.length}
-      onPause={() => openMenu()} onMap={toggleMap} onBook={openBook}>
-      {#if !book.outside && !sector}
-        <IslandSound bind:this={sound} position={expedition.position} {heading} {playArea} />
-      {/if}
-    </ExpeditionHeader>
-    <GameMenu bind:open={paused} initial={menuInitial} onCharacter={() => showExploration(false)} onRestart={restart} onBook={openBook} resumeFocus={() => playArea?.querySelector('canvas')?.focus()}>
-      {#snippet journal()}
-        {#if !sector}<p>{describePlace(nearby, expedition)}</p>{/if}
-        <ExpeditionCollection {expedition} {feedback} onOpenBook={() => { paused = false; openBook() }} />
-      {/snippet}
-      {#snippet map()}
-        {#if sector}<a class="world-button" href="./cartographie/secteurs.html?lieu={sector.id}" target="_blank" rel="noreferrer">Plan · {sector.name}</a>{/if}
-      {/snippet}
-    </GameMenu>
-    {#if !fieldOpen}
-      <WorldNotices message={cardMessage} warning={notice} bind:site={cardSite} onClear={() => delete book.field.fields['repère-sort']} />
-    {/if}
+    <ExpeditionChrome
+      {expedition}
+      {heading}
+      {sector}
+      {localVisit}
+      interior={room?.name}
+      placeName={place?.name}
+      {destination}
+      {nearby}
+      {feedback}
+      {menuInitial}
+      {playArea}
+      {fieldOpen}
+      {cardMessage}
+      {notice}
+      bind:title
+      bind:paused
+      bind:sound
+      bind:cardSite
+      {openMenu}
+      {toggleMap}
+      {openBook}
+      {restart}
+      chooseCharacter={() => showExploration(false)}
+    />
   {/if}
   {#if book.outside && exploring && !((cardCue?.spell?.exits || cardCue?.id === '266') && clock < (cardCue?.wallAt ?? 0) + 1450)}
-    <section class="collection outside-screen" aria-label="Hors de Greed Island">
-      <h2>Hors de Greed Island</h2>
-      <p>Ton classeur est sauvegardé. Reviens par la console pour reprendre l’expédition.</p>
-      <RewardCase {book} report={reportCard} />
-      <button
-        class="restart"
-        onclick={() => {
-          book.outside = false
-          travel(departure)
-          reportCard('Retour à Shiso.')
-        }}>Reprendre depuis Shiso</button
-      >
-    </section>
+    <OutsideIsland {book} report={reportCard} onResume={returnToShiso} />
   {:else if exploring && sector}
     {#key sector.id}
       <SectorSession
@@ -494,7 +490,11 @@
     </section>
   {:else}
     <CharacterMenu
-      bind:title bind:selection {character} resume={hasProgress} onStart={() => showExploration(true)}
+      bind:title
+      bind:selection
+      {character}
+      resume={hasProgress}
+      onStart={() => showExploration(true)}
     />
   {/if}
 </main>

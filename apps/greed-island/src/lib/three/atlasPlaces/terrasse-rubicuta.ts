@@ -81,12 +81,10 @@ function buildPavement({ mesh }: Kit) {
     }
   })
   batches.forEach((shapes, index) => {
-    const tile = mesh(
-      `rubicuta-paving-${index}`,
-      () => new THREE.ShapeGeometry(shapes),
-      stone[index],
-      [0, 0.012, 0],
-    )
+    const tile = mesh(`rubicuta-paving-${index}`, () => new THREE.ShapeGeometry(shapes), {
+      color: stone[index],
+      at: [0, 0.012, 0],
+    })
     tile.rotation.x = -Math.PI / 2
   })
 }
@@ -199,30 +197,35 @@ function addParapet({ box }: Kit) {
 function addTree({ tube, ovoid }: Kit, [x, z]: [number, number], scale: number) {
   const bark = '#71513a'
   const leaves = ['#476745', '#557c4c', '#668853', '#72945a']
-  tube(bark, 0.105 * scale, 0.22 * scale, 2.7 * scale, [x, 1.35 * scale, z], 8)
+  tube({
+    color: bark,
+    top: 0.105 * scale,
+    bottom: 0.22 * scale,
+    height: 2.7 * scale,
+    at: [x, 1.35 * scale, z],
+    sides: 8,
+  })
   for (const side of [-1, 1]) {
-    tube(
-      bark,
-      0.052 * scale,
-      0.1 * scale,
-      1.15 * scale,
-      [x + side * 0.29 * scale, 2.38 * scale, z - 0.08 * scale],
-      7,
-    ).rotation.z = -side * 0.48
+    tube({
+      color: bark,
+      top: 0.052 * scale,
+      bottom: 0.1 * scale,
+      height: 1.15 * scale,
+      at: [x + side * 0.29 * scale, 2.38 * scale, z - 0.08 * scale],
+      sides: 7,
+    }).rotation.z = -side * 0.48
   }
   for (let lobe = 0; lobe < 8; lobe++) {
     const angle = lobe * 2.39996
     const reach = 0.62 + (lobe % 3) * 0.1
-    ovoid(
-      leaves[lobe % leaves.length],
-      [0.91 * scale, 0.77 * scale, 0.82 * scale],
-      [
+    ovoid(leaves[lobe % leaves.length], [0.91 * scale, 0.77 * scale, 0.82 * scale], {
+      at: [
         x + Math.cos(angle) * scale * reach,
         (2.91 + Math.sin(angle * 2) * 0.31) * scale,
         z + Math.sin(angle) * scale * reach,
       ],
-      true,
-    ).rotation.y = angle
+      angular: true,
+    }).rotation.y = angle
   }
 }
 
@@ -270,7 +273,10 @@ export function build(onTerrain = false, openHouses = false): THREE.Group {
   for (let shrub = 0; shrub < 12; shrub++) {
     const x = -5.78 + shrub * 1.04
     const height = 0.36 + Math.sin(shrub * 3.7) * 0.09
-    ovoid(shrub % 2 ? '#59754b' : '#496747', [0.67, height, 0.48], [x, height * 0.7, 3.02], true)
+    ovoid(shrub % 2 ? '#59754b' : '#496747', [0.67, height, 0.48], {
+      at: [x, height * 0.7, 3.02],
+      angular: true,
+    })
   }
   return root
 }

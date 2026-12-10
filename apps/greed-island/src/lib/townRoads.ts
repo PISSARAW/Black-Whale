@@ -10,7 +10,17 @@ const connections = new Map<string, Point[]>()
 const arrivalConnections = new Map<string, Point[][]>()
 
 function roadAccess(from: Point, destination: Point, bridgeOpen: boolean) {
-  const exits = [[0, 0], [2, 0], [0, 2], [-2, 0], [0, -2], [4, 0], [0, 4], [-4, 0], [0, -4]]
+  const exits = [
+    [0, 0],
+    [2, 0],
+    [0, 2],
+    [-2, 0],
+    [0, -2],
+    [4, 0],
+    [0, 4],
+    [-4, 0],
+    [0, -4],
+  ]
   for (const [x, z] of exits) {
     const path = routeTo(from, offset(destination, x, z), bridgeOpen)
     if (path) return path

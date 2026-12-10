@@ -23,7 +23,9 @@
         {/if}
       </p>
       {#if item.uses && ['081', '084'].includes(item.id)}
-        {#await import('./RewardDisplay.svelte') then display}<display.default id={item.id} />{/await}
+        {#await import('./RewardDisplay.svelte') then display}<display.default
+            id={item.id}
+          />{/await}
       {/if}
     {/each}
   </section>

@@ -53,22 +53,30 @@ function cabin({ box, tube, ovoid }: Kit) {
     }
   }
 
-  tube(edge, 0.93, 1.02, 0.19, [x, 0.215, -0.06], 36)
-  tube(ink, 0.81, 0.81, 0.032, [x, 0.321, -0.06], 36)
+  tube({ color: edge, top: 0.93, bottom: 1.02, height: 0.19, at: [x, 0.215, -0.06], sides: 36 })
+  tube({ color: ink, top: 0.81, bottom: 0.81, height: 0.032, at: [x, 0.321, -0.06], sides: 36 })
   for (const side of [-1, 1]) {
-    ovoid(scan, [0.125, 0.33, 0.095], [x + side * 0.15, 0.97, -0.58])
-    ovoid(scan, [0.14, 0.06, 0.11], [x + side * 0.15, 0.64, -0.55])
-    ovoid(scan, [0.092, 0.35, 0.083], [x + side * 0.35, 1.86, -0.58]).rotation.z = side * 0.21
+    ovoid(scan, [0.125, 0.33, 0.095], { at: [x + side * 0.15, 0.97, -0.58] })
+    ovoid(scan, [0.14, 0.06, 0.11], { at: [x + side * 0.15, 0.64, -0.55] })
+    ovoid(scan, [0.092, 0.35, 0.083], { at: [x + side * 0.35, 1.86, -0.58] }).rotation.z =
+      side * 0.21
   }
-  ovoid(scan, [0.32, 0.55, 0.115], [x, 1.71, -0.58])
-  ovoid(scan, [0.213, 0.246, 0.105], [x, 2.57, -0.58])
+  ovoid(scan, [0.32, 0.55, 0.115], { at: [x, 1.71, -0.58] })
+  ovoid(scan, [0.213, 0.246, 0.105], { at: [x, 2.57, -0.58] })
   box('#c1f0e2', [1.27, 0.047, 0.032], [x, 1.53, -0.43]).name = 'Bilan du corps entier'
 }
 
 function payment(kit: Kit, x: number) {
   const { box, tube } = kit
   box(inset, [1.63, 0.65, 0.085], [x, 1.08, 0.557]).name = 'Paiement · 500 J'
-  tube(coin, 0.192, 0.192, 0.035, [x - 0.51, 1.08, 0.619], 24).rotation.x = Math.PI / 2
+  tube({
+    color: coin,
+    top: 0.192,
+    bottom: 0.192,
+    height: 0.035,
+    at: [x - 0.51, 1.08, 0.619],
+    sides: 24,
+  }).rotation.x = Math.PI / 2
   box('#795b30', [0.034, 0.217, 0.02], [x - 0.51, 1.08, 0.642]).rotation.z = -0.36
 
   const digits: readonly (readonly Point[])[] = [
@@ -125,7 +133,14 @@ function results(kit: Kit, x: number) {
     [0.43, coin, 'Anomalie détectée'],
   ] as const) {
     box(inset, [0.77, 0.94, 0.035], [x + dx, 2.5, 0.652])
-    const icon = tube(tint, 0.31, 0.31, 0.035, [x + dx, 2.52, 0.689], 32)
+    const icon = tube({
+      color: tint,
+      top: 0.31,
+      bottom: 0.31,
+      height: 0.035,
+      at: [x + dx, 2.52, 0.689],
+      sides: 32,
+    })
     icon.rotation.x = Math.PI / 2
     icon.name = name
   }

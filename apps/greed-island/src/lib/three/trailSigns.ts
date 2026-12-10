@@ -133,7 +133,7 @@ function trailMarker({ point, outbound, inbound, direction }: Marker) {
   reverse.rotation.y = bearing + Math.PI
   reverse.position.set(Math.sin(bearing) * -0.024, 0, Math.cos(bearing) * -0.024)
   kit.root.add(forward, reverse)
-  kit.ovoid('#746b51', [0.36, 0.21, 0.26], [0.06, 0.15, 0.07], true)
+  kit.ovoid('#746b51', [0.36, 0.21, 0.26], { at: [0.06, 0.15, 0.07], angular: true })
   return kit.root
 }
 

@@ -88,7 +88,8 @@ export async function playTerrainAudit() {
     }
     if (id === '70') {
       walkTo(offset(goreinuRestaurant.center, 0, 0.35))
-      if (roomAt(expedition.position)?.entry !== '70') throw Error('Salle du restaurant non atteinte')
+      if (roomAt(expedition.position)?.entry !== '70')
+        throw Error('Salle du restaurant non atteinte')
       walkTo(point)
     }
     if (id === '42') {

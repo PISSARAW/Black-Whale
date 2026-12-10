@@ -42,18 +42,29 @@ function inlaidFloor({ box }: Kit) {
 
 function chandelier(kit: Kit, [x, y, z]: [number, number, number], ceiling: number) {
   const { root, box, mesh, tube } = kit
-  tube('#705338', 0.031, 0.031, ceiling - y, [x, (ceiling + y) / 2, z])
-  const crown = mesh(
-    'couronne du lustre',
-    () => new THREE.TorusGeometry(0.61, 0.036, 8, 40),
-    bronze,
-    [x, y, z],
-  )
+  tube({
+    color: '#705338',
+    top: 0.031,
+    bottom: 0.031,
+    height: ceiling - y,
+    at: [x, (ceiling + y) / 2, z],
+  })
+  const crown = mesh('couronne du lustre', () => new THREE.TorusGeometry(0.61, 0.036, 8, 40), {
+    color: bronze,
+    at: [x, y, z],
+  })
   crown.rotation.x = Math.PI / 2
   for (let index = 0; index < 8; index++) {
     const theta = (index * Math.PI) / 4
     const [cx, cz] = [x + Math.cos(theta) * 0.61, z + Math.sin(theta) * 0.61]
-    tube(bronze, 0.074, 0.053, 0.035, [cx, y + 0.043, cz], 12)
+    tube({
+      color: bronze,
+      top: 0.074,
+      bottom: 0.053,
+      height: 0.035,
+      at: [cx, y + 0.043, cz],
+      sides: 12,
+    })
     const candle = box('#fff0bc', [0.057, 0.15, 0.057], [cx, y + 0.126, cz])
     candle.material.emissive.set('#ffc477')
     candle.material.emissiveIntensity = 0.82
@@ -69,7 +80,7 @@ function picture(kit: Kit, [x, y, z]: [number, number, number], angle = 0) {
   frame.box('#7e6a56', [0.8, 0.963, 0.042], [0, 0, 0.043])
   frame.box('#91a29a', [0.71, 0.52, 0.02], [0, 0.15, 0.07])
   frame.box('#626d56', [0.71, 0.38, 0.024], [0, -0.29, 0.07])
-  frame.ovoid('#dcc294', [0.09, 0.083, 0.01], [0.14, 0.275, 0.085])
+  frame.ovoid('#dcc294', [0.09, 0.083, 0.01], { at: [0.14, 0.275, 0.085] })
   frame.gable('#687871', [0.49, 0.39, 0.018], [-0.11, -0.22, 0.088])
   frame.root.position.set(x, y, z)
   frame.root.rotation.y = angle
@@ -83,8 +94,8 @@ function entranceHall(kit: Kit) {
     for (const z of [-0.68, 4.36]) {
       box(chalk, [0.48, 0.96, 0.59], [x, 0.56, z])
       box(bronze, [0.5, 0.082, 0.63], [x, 1.049, z])
-      tube(cream, 0.15, 0.19, 0.35, [x, 1.265, z], 14)
-      ovoid(cream, [0.16, 0.23, 0.14], [x, 1.53, z])
+      tube({ color: cream, top: 0.15, bottom: 0.19, height: 0.35, at: [x, 1.265, z], sides: 14 })
+      ovoid(cream, [0.16, 0.23, 0.14], { at: [x, 1.53, z] })
     }
     box(green, [0.14, 0.24, 8.53], [side * 2.98, 4.92, 2.14])
     picture(kit, [side * 2.957, 2.86, 4.01], (-side * Math.PI) / 2)
@@ -98,7 +109,7 @@ function entranceHall(kit: Kit) {
 }
 
 function studyFittings(kit: Kit) {
-  const { box, ovoid, tube, root } = kit
+  const { box, root } = kit
   const ceiling = 3.62
   box(green, [6.02, 0.14, 9.11], [-6.14, ceiling, 2.005])
   const source = buildDwunRoom()
@@ -165,12 +176,33 @@ function banquetTable({ box, tube, ovoid }: Kit) {
     box(walnut, [seat.width, 0.43, seat.depth], [seat.x, 0.29, seat.z])
     box(burgundy, [seat.width, 0.068, seat.depth], [seat.x, 0.525, seat.z])
     box(green, [0.076, 0.55, seat.depth], [seat.x + seat.side * 0.175, 0.78, seat.z])
-    tube(cream, 0.138, 0.117, 0.02, [x + seat.side * 0.42, 0.844, seat.z], 20)
-    tube(bronze, 0.041, 0.026, 0.11, [x + seat.side * 0.5, 0.9, seat.z - 0.2], 12)
+    tube({
+      color: cream,
+      top: 0.138,
+      bottom: 0.117,
+      height: 0.02,
+      at: [x + seat.side * 0.42, 0.844, seat.z],
+      sides: 20,
+    })
+    tube({
+      color: bronze,
+      top: 0.041,
+      bottom: 0.026,
+      height: 0.11,
+      at: [x + seat.side * 0.5, 0.9, seat.z - 0.2],
+      sides: 12,
+    })
   }
   for (const dz of [-1.65, 0, 1.65]) {
-    tube(bronze, 0.103, 0.086, 0.15, [x, 0.914, z + dz], 16)
-    ovoid('#d7ba70', [0.125, 0.08, 0.127], [x, 1.02, z + dz])
+    tube({
+      color: bronze,
+      top: 0.103,
+      bottom: 0.086,
+      height: 0.15,
+      at: [x, 0.914, z + dz],
+      sides: 16,
+    })
+    ovoid('#d7ba70', [0.125, 0.08, 0.127], { at: [x, 1.02, z + dz] })
   }
 }
 

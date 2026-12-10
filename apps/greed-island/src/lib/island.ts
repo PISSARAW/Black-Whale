@@ -125,7 +125,8 @@ const landmarks = {
     name: 'Grotte du dieu de la mer',
     shortName: 'Grotte du dieu de la mer',
     placement: 'Emplacement proposé',
-    description: 'Depuis le perron du phare, suis la rive puis descends dans le passage sous-marin.',
+    description:
+      'Depuis le perron du phare, suis la rive puis descends dans le passage sous-marin.',
   },
   aiai: {
     ...aiai,
@@ -140,7 +141,8 @@ const landmarks = {
     name: 'Rive où le groupe retrouve Hisoka',
     shortName: 'Rive de Hisoka',
     placement: 'Emplacement proposé',
-    description: 'Au-delà de la promenade d’Aiai, le sentier longe la lisière et rejoint le plan d’eau.',
+    description:
+      'Au-delà de la promenade d’Aiai, le sentier longe la lisière et rejoint le plan d’eau.',
   },
   bunzen: {
     ...bunzen,
@@ -252,10 +254,14 @@ export function nearbyPlace(position: Point): PlaceId | undefined {
   return nearest
 }
 
+function finiteCoordinate(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value)
+}
+
 function parsePoint(value: unknown): Point | undefined {
   if (!value || typeof value !== 'object' || !('x' in value) || !('y' in value)) return
   const { x, y } = value
-  if (typeof x === 'number' && typeof y === 'number' && Number.isFinite(x) && Number.isFinite(y)) {
+  if (finiteCoordinate(x) && finiteCoordinate(y)) {
     const state = 'storey' in value ? parseStorey(value.storey) : undefined
     if (state) return restoreUrbanPoint({ x, y, storey: state })
     return { x, y }

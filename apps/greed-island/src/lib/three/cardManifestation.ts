@@ -297,7 +297,9 @@ export function createCardManifestation(scene: THREE.Scene) {
   }
 
   function visibleCue(cue: CardCue, { now, sector }: Frame) {
-    return now - cue.at < durations[cue.kind] && (cue.kind === 'flight' || cue.from.sector === sector)
+    return (
+      now - cue.at < durations[cue.kind] && (cue.kind === 'flight' || cue.from.sector === sector)
+    )
   }
 
   function draw(cue: CardCue | undefined, frame: Frame) {

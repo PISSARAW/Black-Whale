@@ -233,19 +233,37 @@
             {/if}
           </div>
           {#if person.id === 'mot' && context.city === '18' && !book.outside}
-            <button onclick={() => report(presentRival(context, { id: '1013', rival: 'mot' }, () => challengeOrigin(book, Date.now())))}
-              >S’entraîner contre Retour au départ</button
+            <button
+              onclick={() =>
+                report(
+                  presentRival(context, { id: '1013', rival: 'mot' }, () =>
+                    challengeOrigin(book, Date.now()),
+                  ),
+                )}>S’entraîner contre Retour au départ</button
             >
-            <button onclick={() => report(presentRival(context, { id: '1022', rival: 'mot' }, () => rehearseCorruption(book)))}
-              >S’entraîner contre Corruption</button
+            <button
+              onclick={() =>
+                report(
+                  presentRival(context, { id: '1022', rival: 'mot' }, () =>
+                    rehearseCorruption(book),
+                  ),
+                )}>S’entraîner contre Corruption</button
             >
           {/if}
           {#if person.id === 'lat' && context.city === '12' && !book.outside}
-            <button onclick={() => report(presentRival(context, { id: '1007', rival: 'lat' }, () => challengeLatarza(book, Date.now())))}
-              >Affronter un Larcin de Latarza</button
+            <button
+              onclick={() =>
+                report(
+                  presentRival(context, { id: '1007', rival: 'lat' }, () =>
+                    challengeLatarza(book, Date.now()),
+                  ),
+                )}>Affronter un Larcin de Latarza</button
             >
-            <button onclick={() => report(presentRival(context, { id: '1002', rival: 'lat' }, () => inspectByRival(book)))}
-              >Éprouver le Rideau contre Radioscopie</button
+            <button
+              onclick={() =>
+                report(
+                  presentRival(context, { id: '1002', rival: 'lat' }, () => inspectByRival(book)),
+                )}>Éprouver le Rideau contre Radioscopie</button
             >
           {/if}
         </div>

@@ -105,21 +105,18 @@ export function build(): THREE.Group {
       new THREE.ExtrudeGeometry(shape(baseEdge), { depth: 0.85, bevelEnabled: false })
         .rotateX(-Math.PI / 2)
         .translate(0, -0.75, 0),
-    '#685c50',
-    origin,
+    { color: '#685c50', at: origin },
   )
-  mesh('tranche du relief', () => band(edge, baseEdge), '#817665', origin)
-  mesh('bord du relief', () => band(terrain, edge), '#817665', origin)
-  mesh('sol minéral', () => band(bank, terrain), '#9f8c71', origin)
-  mesh('berge basse', () => band(waterEdge, bank), '#c1ab89', origin)
-  mesh('liseré immergé', () => band(shallows, waterEdge), '#84c5af', origin)
-  mesh('eau peu profonde', () => band(deepWater, shallows), '#56aea2', origin)
-  mesh(
-    'eau thermale',
-    () => new THREE.ShapeGeometry(shape(deepWater)).rotateX(-Math.PI / 2),
-    '#389a95',
-    [0, waterY, 0],
-  )
+  mesh('tranche du relief', () => band(edge, baseEdge), { color: '#817665', at: origin })
+  mesh('bord du relief', () => band(terrain, edge), { color: '#817665', at: origin })
+  mesh('sol minéral', () => band(bank, terrain), { color: '#9f8c71', at: origin })
+  mesh('berge basse', () => band(waterEdge, bank), { color: '#c1ab89', at: origin })
+  mesh('liseré immergé', () => band(shallows, waterEdge), { color: '#84c5af', at: origin })
+  mesh('eau peu profonde', () => band(deepWater, shallows), { color: '#56aea2', at: origin })
+  mesh('eau thermale', () => new THREE.ShapeGeometry(shape(deepWater)).rotateX(-Math.PI / 2), {
+    color: '#389a95',
+    at: [0, waterY, 0],
+  })
 
   for (const [index, [x, z, width, height, depth]] of [
     [-4.7, -2.35, 1.5, 1.25, 1.1],
@@ -133,8 +130,10 @@ export function build(): THREE.Group {
     [5.01, 1.45, 0.73, 0.39, 0.62],
   ].entries()) {
     const stone = ['#847970', '#9c8a7f', '#aa9683'][index % 3]
-    ovoid(stone, [width, height, depth], [x, 0.27 + height * 0.27, z], true).rotation.y =
-      index * 0.64
+    ovoid(stone, [width, height, depth], {
+      at: [x, 0.27 + height * 0.27, z],
+      angular: true,
+    }).rotation.y = index * 0.64
   }
 
   const ripples = [

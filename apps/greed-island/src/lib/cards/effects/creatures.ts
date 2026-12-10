@@ -174,11 +174,15 @@ export const creatureEffects: Effects = {
       showCompanion(context, 'Colonie d’insectes au service du lucane')
       const now = time(context)
       const dusk = Math.floor(now / day) * day + 18 * hour
-      return queue(context, {
-        label: 'Sortie du lucane au crépuscule',
-        event: `lucane:${context.material.key}`,
-        value: String(now < dusk ? dusk : dusk + day),
-      }, now < dusk ? dusk - now : dusk + day - now)
+      return queue(
+        context,
+        {
+          label: 'Sortie du lucane au crépuscule',
+          event: `lucane:${context.material.key}`,
+          value: String(now < dusk ? dusk : dusk + day),
+        },
+        now < dusk ? dusk - now : dusk + day - now,
+      )
     }),
   ],
   '054': [

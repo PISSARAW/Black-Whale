@@ -91,7 +91,10 @@ function terrain(kit: Kit) {
     cutVertices.push(x, y, z, x, -0.63, z)
     cutIndices.push(current, next, current + 1, next, next + 1, current + 1)
   }
-  kit.mesh('coupe de la clairière', () => geometry(cutVertices, cutIndices), '#594f3b', [0, 0, 0])
+  kit.mesh('coupe de la clairière', () => geometry(cutVertices, cutIndices), {
+    color: '#594f3b',
+    at: [0, 0, 0],
+  })
 }
 
 function groovedWood(
@@ -196,7 +199,14 @@ function limb(
   const target = new THREE.Vector3(...to)
   const offset = target.clone().sub(origin)
   const middle = origin.lerp(target, 0.5)
-  const mesh = kit.tube('#64504a', end, start, offset.length(), [middle.x, middle.y, middle.z], 9)
+  const mesh = kit.tube({
+    color: '#64504a',
+    top: end,
+    bottom: start,
+    height: offset.length(),
+    at: [middle.x, middle.y, middle.z],
+    sides: 9,
+  })
   mesh.quaternion.setFromUnitVectors(up, offset.normalize())
   mesh.name = 'Fourche sous le couvert'
 }
@@ -365,15 +375,16 @@ function forestEdge(kit: Kit) {
     kit.ovoid(
       edgeColors[(index + 2) % edgeColors.length],
       [height * 0.27, height * 0.24, height * 0.26],
-      [x - Math.cos(angle) * 0.35, y + height * 0.69, z - Math.sin(angle) * 0.43],
-      true,
+      {
+        at: [x - Math.cos(angle) * 0.35, y + height * 0.69, z - Math.sin(angle) * 0.43],
+        angular: true,
+      },
     ).rotation.y = angle
     const [sx, sy, sz] = contour(angle + 0.05, 0.66 + noise(index + 44) * 0.13)
     kit.ovoid(
       edgeColors[index % edgeColors.length],
       [0.47 + noise(index + 36) * 0.34, 0.33, 0.48],
-      [sx, sy + 0.19, sz],
-      true,
+      { at: [sx, sy + 0.19, sz], angular: true },
     ).rotation.y = angle
   }
   kit.tree([-6.15, ground(-6.15, 2.2), 2.2], 1.29, '#6d824e')
@@ -415,17 +426,15 @@ function stagBeetle(kit: Kit) {
     return [x, (hit?.point.y ?? ground(x, z)) + offset, z]
   }
   const yaw = 0.83
-  const shell = kit.ovoid('#e8e0ca', [0.085, 0.043, 0.127], onRoot(2.31, 2.12, 0.027))
+  const shell = kit.ovoid('#e8e0ca', [0.085, 0.043, 0.127], { at: onRoot(2.31, 2.12, 0.027) })
   shell.rotation.y = yaw
   shell.name = 'Lucane blanc sur une racine'
-  const head = kit.ovoid('#cfcab3', [0.064, 0.039, 0.062], onRoot(2.4, 2.2, 0.027))
+  const head = kit.ovoid('#cfcab3', [0.064, 0.039, 0.062], { at: onRoot(2.4, 2.2, 0.027) })
   head.rotation.y = yaw
   for (const side of [-1, 1]) {
-    const jaw = kit.ovoid(
-      '#c8c5ac',
-      [0.017, 0.019, 0.057],
-      onRoot(2.45 + side * 0.029, 2.25 - side * 0.029, 0.026),
-    )
+    const jaw = kit.ovoid('#c8c5ac', [0.017, 0.019, 0.057], {
+      at: onRoot(2.45 + side * 0.029, 2.25 - side * 0.029, 0.026),
+    })
     jaw.rotation.y = yaw - side * 0.34
   }
 }

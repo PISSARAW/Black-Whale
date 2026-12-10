@@ -1,7 +1,11 @@
 <script lang="ts">
   import { sectorEntry } from '../../sectorAtlas'
 
-  let { message, site = $bindable(), onClear }: { message: string; site?: string; onClear?: () => void } = $props()
+  let {
+    message,
+    site = $bindable(),
+    onClear,
+  }: { message: string; site?: string; onClear?: () => void } = $props()
   let entry = $derived(sectorEntry(site ?? null))
 </script>
 
@@ -13,6 +17,12 @@
       target="_blank"
       rel="noreferrer">{entry.name}</a
     >
-    <button class="restart" onclick={() => { site = undefined; onClear?.() }}>Effacer</button>
+    <button
+      class="restart"
+      onclick={() => {
+        site = undefined
+        onClear?.()
+      }}>Effacer</button
+    >
   </p>
 {/if}

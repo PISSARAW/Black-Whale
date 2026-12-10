@@ -83,7 +83,7 @@ function terrain({ root, mesh }: Kit) {
   const cut = new THREE.BufferGeometry()
   cut.setAttribute('position', new THREE.Float32BufferAttribute(sides, 3))
   cut.computeVertexNormals()
-  mesh('coupe du terrain', () => cut, '#493a31', [0, 0, 0])
+  mesh('coupe du terrain', () => cut, { color: '#493a31', at: [0, 0, 0] })
 }
 
 function limb(
@@ -95,7 +95,14 @@ function limb(
   const end = new THREE.Vector3(...to)
   const middle = start.clone().lerp(end, 0.5)
   const axis = end.sub(start)
-  const branch = tube(color, tip, base, axis.length(), [middle.x, middle.y, middle.z], 7)
+  const branch = tube({
+    color,
+    top: tip,
+    bottom: base,
+    height: axis.length(),
+    at: [middle.x, middle.y, middle.z],
+    sides: 7,
+  })
   branch.quaternion.setFromUnitVectors(up, axis.normalize())
   return branch
 }
@@ -136,8 +143,7 @@ function tree(
     const crown = kit.ovoid(
       canopy[(index + layer) % canopy.length],
       [spread, spread * 0.52, spread * 0.9],
-      center,
-      true,
+      { at: center, angular: true },
     )
     crown.rotation.y = index * 1.9 + layer
   }
@@ -150,12 +156,10 @@ function understory({ ovoid }: Kit) {
     const angle = Math.PI + index * 0.19
     const [x, y, z] = contour(angle, 0.71 + Math.sin(index * 2.4) * 0.12)
     const size = 0.55 + (index % 4) * 0.11
-    ovoid(
-      canopy[index % canopy.length],
-      [size, size * 0.62, size * 0.7],
-      [x, y + size * 0.37, z],
-      true,
-    ).rotation.y = angle
+    ovoid(canopy[index % canopy.length], [size, size * 0.62, size * 0.7], {
+      at: [x, y + size * 0.37, z],
+      angular: true,
+    }).rotation.y = angle
   }
   for (const [index, [x, z, size]] of [
     [-4.3, 3.6, 1.37],
@@ -167,36 +171,30 @@ function understory({ ovoid }: Kit) {
     [0.35, -3.4, 0.69],
     [2.7, -2.91, 0.48],
   ].entries()) {
-    const block = ovoid(
-      stone[index % stone.length],
-      [size, size * 0.46, size * 0.7],
-      [x, ground(x, z) + size * 0.16, z],
-      true,
-    )
+    const block = ovoid(stone[index % stone.length], [size, size * 0.46, size * 0.7], {
+      at: [x, ground(x, z) + size * 0.16, z],
+      angular: true,
+    })
     block.rotation.set(index * 0.38, index * 1.1, index * 0.23)
   }
   for (let index = 0; index < 70; index++) {
     const angle = index * 2.399963
     const [x, y, z] = contour(angle, 0.29 + ((index * 37) % 70) * 0.0093)
     const size = 0.045 + ((index * 13) % 19) * 0.008
-    ovoid(
-      stone[index % stone.length],
-      [size, size * 0.39, size * 0.72],
-      [x, y, z],
-      true,
-    ).rotation.y = angle
+    ovoid(stone[index % stone.length], [size, size * 0.39, size * 0.72], {
+      at: [x, y, z],
+      angular: true,
+    }).rotation.y = angle
   }
   for (let index = 0; index < 35; index++) {
     const angle = index * 2.399963 + 0.16
     const [x, y, z] = contour(angle, 0.49 + ((index * 19) % 35) * 0.013)
     const height = 0.11 + (index % 5) * 0.03
     for (const blade of [-1, 0, 1]) {
-      const leaf = ovoid(
-        blades[(index + blade + 1) % blades.length],
-        [0.049, height, 0.025],
-        [x + blade * 0.078, y + height * 0.37, z],
-        true,
-      )
+      const leaf = ovoid(blades[(index + blade + 1) % blades.length], [0.049, height, 0.025], {
+        at: [x + blade * 0.078, y + height * 0.37, z],
+        angular: true,
+      })
       leaf.rotation.set(Math.sin(angle) * 0.25, angle, -blade * 0.58)
     }
   }
@@ -205,7 +203,8 @@ function understory({ ovoid }: Kit) {
 function fire(kit: Kit) {
   const { x, z } = hearth
   const y = ground(x, z)
-  kit.ovoid('#302a25', [0.88, 0.06, 0.79], [x, y + 0.034, z], true).name = 'Cendres du foyer'
+  kit.ovoid('#302a25', [0.88, 0.06, 0.79], { at: [x, y + 0.034, z], angular: true }).name =
+    'Cendres du foyer'
   for (let index = 0; index < 8; index++) {
     const angle = (index * fullTurn) / 8 + Math.sin(index * 3) * 0.12
     const reach = 0.86 + Math.cos(index * 2.7) * 0.16

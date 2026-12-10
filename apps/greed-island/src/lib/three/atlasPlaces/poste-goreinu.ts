@@ -38,7 +38,19 @@ function addTerrain({ root, box }: Kit) {
   const slope = new THREE.Color('#716a52')
   const tint = new THREE.Color()
 
-  function addSection(x: number, y: number, z: number, nextX: number, nextZ: number) {
+  function addSection({
+    x,
+    y,
+    z,
+    nextX,
+    nextZ,
+  }: {
+    x: number
+    y: number
+    z: number
+    nextX: number
+    nextZ: number
+  }) {
     const nextY = height(nextX, nextZ)
     skirt.push(x, y, z, x, 0, z, nextX, nextY, nextZ, nextX, nextY, nextZ, x, 0, z, nextX, 0, nextZ)
   }
@@ -58,10 +70,10 @@ function addTerrain({ root, box }: Kit) {
     const column = index % (columns + 1)
     const row = Math.floor(index / (columns + 1))
     if ((row === 0 || row === rows) && column < columns) {
-      addSection(x, y, z, positions.getX(index + 1), z)
+      addSection({ x, y, z, nextX: positions.getX(index + 1), nextZ: z })
     }
     if ((column === 0 || column === columns) && row < rows) {
-      addSection(x, y, z, x, positions.getZ(index + columns + 1))
+      addSection({ x, y, z, nextX: x, nextZ: positions.getZ(index + columns + 1) })
     }
   }
 
@@ -90,7 +102,19 @@ function addTerrain({ root, box }: Kit) {
 function addWall({ box }: Kit) {
   const palette = ['#6c6d62', '#838274', '#76776a', '#8e8a7b']
 
-  function masonry(x: number, z: number, length: number, angle: number, count: number) {
+  function masonry({
+    x,
+    z,
+    length,
+    angle,
+    count,
+  }: {
+    x: number
+    z: number
+    length: number
+    angle: number
+    count: number
+  }) {
     const ground = height(x, z) - 0.055
     const spacing = length / count
     box('#52584e', [length, 0.57, 0.55], [x, ground + 0.285, z]).rotation.y = angle
@@ -125,8 +149,8 @@ function addWall({ box }: Kit) {
     }
   }
 
-  masonry(0, -0.58, 7.2, 0, 11)
-  masonry(-3.33, -1.78, 1.8, Math.PI / 2, 3)
+  masonry({ x: 0, z: -0.58, length: 7.2, angle: 0, count: 11 })
+  masonry({ x: -3.33, z: -1.78, length: 1.8, angle: Math.PI / 2, count: 3 })
 }
 
 function addEquipment({ root, box, tube, ovoid }: Kit, onTerrain = false) {
@@ -140,16 +164,30 @@ function addEquipment({ root, box, tube, ovoid }: Kit, onTerrain = false) {
   const target = new THREE.Vector3(towerX, height(towerX, towerZ) + 7.8 * towerScale, towerZ)
   const direction = target.clone().sub(opticalCenter).normalize()
 
-  function shaft(
-    from: THREE.Vector3,
-    to: THREE.Vector3,
-    tint: string,
-    bottom: number,
-    top: number,
+  function shaft({
+    from,
+    to,
+    tint,
+    bottom,
+    top,
     sides = 10,
-  ) {
+  }: {
+    from: THREE.Vector3
+    to: THREE.Vector3
+    tint: string
+    bottom: number
+    top: number
+    sides?: number
+  }) {
     const center = from.clone().lerp(to, 0.5)
-    const rod = tube(tint, top, bottom, from.distanceTo(to), [center.x, center.y, center.z], sides)
+    const rod = tube({
+      color: tint,
+      top,
+      bottom,
+      height: from.distanceTo(to),
+      at: [center.x, center.y, center.z],
+      sides,
+    })
     rod.quaternion.setFromUnitVectors(yAxis, to.clone().sub(from).normalize())
     return rod
   }
@@ -161,22 +199,84 @@ function addEquipment({ root, box, tube, ovoid }: Kit, onTerrain = false) {
   ]) {
     const foot = new THREE.Vector3(x, height(x, z) + 0.045, z)
     const joint = foot.clone().lerp(pivot, 0.51)
-    shaft(foot, joint, metal, 0.031, 0.043)
-    shaft(joint, pivot, edge, 0.059, 0.066)
-    shaft(foot, foot.clone().lerp(joint, 0.2), darkMetal, 0.055, 0.055)
+    shaft({ from: foot, to: joint, tint: metal, bottom: 0.031, top: 0.043 })
+    shaft({ from: joint, to: pivot, tint: edge, bottom: 0.059, top: 0.066 })
+    shaft({
+      from: foot,
+      to: foot.clone().lerp(joint, 0.2),
+      tint: darkMetal,
+      bottom: 0.055,
+      top: 0.055,
+    })
   }
-  tube(darkMetal, 0.14, 0.19, 0.15, [scopeX, pivot.y + 0.016, scopeZ], 12)
-  tube(edge, 0.08, 0.11, 0.16, [scopeX, pivot.y + 0.115, scopeZ], 12)
+  tube({
+    color: darkMetal,
+    top: 0.14,
+    bottom: 0.19,
+    height: 0.15,
+    at: [scopeX, pivot.y + 0.016, scopeZ],
+    sides: 12,
+  })
+  tube({
+    color: edge,
+    top: 0.08,
+    bottom: 0.11,
+    height: 0.16,
+    at: [scopeX, pivot.y + 0.115, scopeZ],
+    sides: 12,
+  })
 
   const onAxis = (offset: number) => opticalCenter.clone().addScaledVector(direction, offset)
-  const barrel = shaft(onAxis(-0.49), onAxis(0.54), metal, 0.115, 0.158, 16)
+  const barrel = shaft({
+    from: onAxis(-0.49),
+    to: onAxis(0.54),
+    tint: metal,
+    bottom: 0.115,
+    top: 0.158,
+    sides: 16,
+  })
   barrel.name = 'Longue-vue de Goreinu'
-  shaft(onAxis(-0.76), onAxis(-0.49), darkMetal, 0.076, 0.11, 16)
-  shaft(onAxis(-0.53), onAxis(-0.42), edge, 0.119, 0.123, 16)
-  shaft(onAxis(0.3), onAxis(0.39), edge, 0.157, 0.17, 16)
-  shaft(onAxis(0.53), onAxis(0.78), darkMetal, 0.178, 0.192, 16)
-  shaft(onAxis(0.775), onAxis(0.788), '#416c71', 0.144, 0.144, 16)
-  shaft(onAxis(0.784), onAxis(0.791), '#659296', 0.121, 0.12, 16)
+  shaft({
+    from: onAxis(-0.76),
+    to: onAxis(-0.49),
+    tint: darkMetal,
+    bottom: 0.076,
+    top: 0.11,
+    sides: 16,
+  })
+  shaft({
+    from: onAxis(-0.53),
+    to: onAxis(-0.42),
+    tint: edge,
+    bottom: 0.119,
+    top: 0.123,
+    sides: 16,
+  })
+  shaft({ from: onAxis(0.3), to: onAxis(0.39), tint: edge, bottom: 0.157, top: 0.17, sides: 16 })
+  shaft({
+    from: onAxis(0.53),
+    to: onAxis(0.78),
+    tint: darkMetal,
+    bottom: 0.178,
+    top: 0.192,
+    sides: 16,
+  })
+  shaft({
+    from: onAxis(0.775),
+    to: onAxis(0.788),
+    tint: '#416c71',
+    bottom: 0.144,
+    top: 0.144,
+    sides: 16,
+  })
+  shaft({
+    from: onAxis(0.784),
+    to: onAxis(0.791),
+    tint: '#659296',
+    bottom: 0.121,
+    top: 0.12,
+    sides: 16,
+  })
 
   // Le tracé part de l’objectif. La pente, la distance et l’azimut sont interprétés.
   if (!onTerrain) {
@@ -193,19 +293,17 @@ function addEquipment({ root, box, tube, ovoid }: Kit, onTerrain = false) {
   }
 
   const packY = height(2.84, -2.63)
-  ovoid('#b4ab93', [0.54, 0.26, 0.39], [2.84, packY + 0.23, -2.63]).rotation.y = 0.32
-  ovoid('#d0c3a5', [0.41, 0.13, 0.29], [2.82, packY + 0.37, -2.66]).rotation.y = 0.32
+  ovoid('#b4ab93', [0.54, 0.26, 0.39], { at: [2.84, packY + 0.23, -2.63] }).rotation.y = 0.32
+  ovoid('#d0c3a5', [0.41, 0.13, 0.29], { at: [2.82, packY + 0.37, -2.66] }).rotation.y = 0.32
   for (const x of [2.65, 3.01]) {
     box('#7a6e58', [0.045, 0.024, 0.56], [x, packY + 0.46, -2.65]).rotation.y = 0.32
   }
-  ovoid('#c6bc9d', [0.34, 0.21, 0.28], [0.5, height(0.5, -2.62) + 0.16, -2.62])
+  ovoid('#c6bc9d', [0.34, 0.21, 0.28], { at: [0.5, height(0.5, -2.62) + 0.16, -2.62] })
   box('#b2a796', [0.78, 0.12, 0.55], [-0.71, height(-0.71, -0.34) + 0.025, -0.34]).rotation.y = 0.14
-  ovoid(
-    '#74766d',
-    [0.63, 0.46, 0.48],
-    [-1.72, height(-1.72, -2.72) + 0.24, -2.72],
-    true,
-  ).rotation.y = 0.42
+  ovoid('#74766d', [0.63, 0.46, 0.48], {
+    at: [-1.72, height(-1.72, -2.72) + 0.24, -2.72],
+    angular: true,
+  }).rotation.y = 0.42
 }
 
 export function buildLookoutEquipment(azimuth: number) {
@@ -244,23 +342,19 @@ function addBorder({ tree, ovoid }: Kit, onTerrain = false) {
     const x = index < 19 ? -6.32 + (index % 5) * 0.42 : 3.89 + (index % 7) * 0.42
     const z = -4.96 + (index % 13) * 0.45
     const size = 0.28 + (index % 5) * 0.06
-    ovoid(
-      shrubs[index % shrubs.length],
-      [size, size * 0.71, size * 0.88],
-      [x, floor(x, z) + size * 0.33, z],
-      true,
-    ).rotation.y = index * 0.63
+    ovoid(shrubs[index % shrubs.length], [size, size * 0.71, size * 0.88], {
+      at: [x, floor(x, z) + size * 0.33, z],
+      angular: true,
+    }).rotation.y = index * 0.63
   }
   for (let index = 0; index < 14; index += 1) {
     const x = (index - 6.5) * 0.87
     const z = ledge(x) + 0.83 + Math.sin(index * 2.1) * 0.44
     const size = 0.34 + (index % 4) * 0.085
-    ovoid(
-      '#797461',
-      [size * 1.36, size, size * 0.86],
-      [x, floor(x, z) + 0.05, z],
-      true,
-    ).rotation.set(0.29, index * 1.12, 0.2)
+    ovoid('#797461', [size * 1.36, size, size * 0.86], {
+      at: [x, floor(x, z) + 0.05, z],
+      angular: true,
+    }).rotation.set(0.29, index * 1.12, 0.2)
   }
 }
 

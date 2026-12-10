@@ -75,21 +75,31 @@ export function cityAtLandmark(point: Point) {
 }
 
 function districtStops(town: string): CityStop[] {
-  return atlasDistricts.filter(({ entry }) => districtTown(entry) === town).flatMap((area) => {
-    const points = area.stops.map((stop) => districtPoint(area, stop))
-    const preferred = points[1] ?? points[0]
-    const point = walkable(preferred, false) ? preferred : points.find((node) => walkable(node, false))
-    if (!point) return []
-    const name = area.entry === '48' ? 'Quartier du rempart' : 'Centre historique'
-    return [{ id: area.entry + '-centre', name, point, district: true }]
-  })
+  return atlasDistricts
+    .filter(({ entry }) => districtTown(entry) === town)
+    .flatMap((area) => {
+      const points = area.stops.map((stop) => districtPoint(area, stop))
+      const preferred = points[1] ?? points[0]
+      const point = walkable(preferred, false)
+        ? preferred
+        : points.find((node) => walkable(node, false))
+      if (!point) return []
+      const name = area.entry === '48' ? 'Quartier du rempart' : 'Centre historique'
+      return [{ id: area.entry + '-centre', name, point, district: true }]
+    })
 }
 
 function wardGrid(town: string): CityRoad[] {
-  return urbanWards.filter((ward) => ward.town === town).flatMap(({ point, width, depth }) => [
-    ...[-depth, 0, depth].flatMap((z) => gridRuns(offset(point, -width, z), offset(point, width, z))),
-    ...[-width, 0, width].flatMap((x) => gridRuns(offset(point, x, -depth), offset(point, x, depth))),
-  ])
+  return urbanWards
+    .filter((ward) => ward.town === town)
+    .flatMap(({ point, width, depth }) => [
+      ...[-depth, 0, depth].flatMap((z) =>
+        gridRuns(offset(point, -width, z), offset(point, width, z)),
+      ),
+      ...[-width, 0, width].flatMap((x) =>
+        gridRuns(offset(point, x, -depth), offset(point, x, depth)),
+      ),
+    ])
 }
 
 function gridRuns(from: Point, to: Point): CityRoad[] {
@@ -98,7 +108,11 @@ function gridRuns(from: Point, to: Point): CityRoad[] {
   let start: Point | undefined
   let end = from
   for (let index = 0; index <= steps; index++) {
-    const point = offset(from, (to.x - from.x) * index / steps, (to.y - from.y) * index / steps / aspect)
+    const point = offset(
+      from,
+      ((to.x - from.x) * index) / steps,
+      ((to.y - from.y) * index) / steps / aspect,
+    )
     if (walkable(point, false)) {
       start ??= point
       end = point
@@ -112,10 +126,12 @@ function gridRuns(from: Point, to: Point): CityRoad[] {
 }
 
 function civicStops(town: string): CityStop[] {
-  return urbanLots().filter(({ ward, shop }) => ward.town === town && shop).flatMap((lot) => {
-    const point = urbanDoor(lot, 0.52)
-    return walkable(point, false) ? [{ id: lot.entry, name: lot.name, point }] : []
-  })
+  return urbanLots()
+    .filter(({ ward, shop }) => ward.town === town && shop)
+    .flatMap((lot) => {
+      const point = urbanDoor(lot, 0.52)
+      return walkable(point, false) ? [{ id: lot.entry, name: lot.name, point }] : []
+    })
 }
 
 function connect(point: Point, anchors: Point[]): CityRoad | undefined {
@@ -167,7 +183,8 @@ function townArrival(town: string) {
       ]
     : []
   const stops: CityStop[] = [{ id: town, name: avenue?.name ?? 'Entrée de la ville', point: gate }]
-  if (avenue) stops.push({ id: town + '-place', name: avenue.square, point: square, district: true })
+  if (avenue)
+    stops.push({ id: town + '-place', name: avenue.square, point: square, district: true })
   return { gate, square, roads, stops }
 }
 
@@ -240,8 +257,16 @@ function indexCityRoads(town: string, roads: CityRoad[]) {
         Math.max(from.y, to.y) / aspect + indexedReach,
       ]
       const segment = { town, from, to, reach }
-      for (let col = Math.floor(x[0] / roadTileSize); col <= Math.floor(x[1] / roadTileSize); col++) {
-        for (let row = Math.floor(z[0] / roadTileSize); row <= Math.floor(z[1] / roadTileSize); row++) {
+      for (
+        let col = Math.floor(x[0] / roadTileSize);
+        col <= Math.floor(x[1] / roadTileSize);
+        col++
+      ) {
+        for (
+          let row = Math.floor(z[0] / roadTileSize);
+          row <= Math.floor(z[1] / roadTileSize);
+          row++
+        ) {
           const key = col + ':' + row
           const list = roadTiles.get(key) ?? []
           list.push(segment)

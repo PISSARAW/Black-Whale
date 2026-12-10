@@ -129,24 +129,22 @@ function suspension(kit: SceneKit, x: number, index: number) {
   const metal = '#778b87'
 
   function rope(label: string, points: Point[], closed = false) {
-    mesh(
-      `${index}-${label}`,
-      () => ropeGeometry(points, closed ? 0.062 : 0.047, closed),
-      hemp,
-      origin,
-    )
+    mesh(`${index}-${label}`, () => ropeGeometry(points, closed ? 0.062 : 0.047, closed), {
+      color: hemp,
+      at: origin,
+    })
   }
 
   for (const dx of [-0.71, 0.71]) {
-    ovoid('#293d3d', [0.24, 0.25, 0.15], [x + dx, height + 2.08, -0.7])
-    mesh('anneau', () => new THREE.TorusGeometry(0.145, 0.042, 6, 12), metal, [
-      x + dx,
-      height + 2.08,
-      -0.51,
-    ])
+    ovoid('#293d3d', [0.24, 0.25, 0.15], { at: [x + dx, height + 2.08, -0.7] })
+    mesh('anneau', () => new THREE.TorusGeometry(0.145, 0.042, 6, 12), {
+      color: metal,
+      at: [x + dx, height + 2.08, -0.51],
+    })
   }
 
-  ovoid('#222c38', [1.12, 1.16, 0.76], [x, height, z], true).rotation.z = 0.23 - index * 0.36
+  ovoid('#222c38', [1.12, 1.16, 0.76], { at: [x, height, z], angular: true }).rotation.z =
+    0.23 - index * 0.36
 
   rope('tête', [
     [x - 0.71, height + 2.08, -0.5],
@@ -212,7 +210,7 @@ export function build(onTerrain = false): THREE.Group {
   const kit = atlasKit()
   const { root, mesh, ovoid } = kit
   root.name = 'Paroi d’entraînement nocturne'
-  if (!onTerrain) mesh('replat', ground, '#303e4d', origin)
+  if (!onTerrain) mesh('replat', ground, { color: '#303e4d', at: origin })
 
   for (let row = 0; row < layers.length - 1; row++) {
     for (let col = 0; col < layers[row].length - 1; col++) {
@@ -222,7 +220,10 @@ export function build(onTerrain = false): THREE.Group {
         layers[row + 1][col + 1],
         layers[row + 1][col],
       ]
-      mesh(`plaque-${row}-${col}`, () => rockPlate(corners), cliffColors[row][col], origin)
+      mesh(`plaque-${row}-${col}`, () => rockPlate(corners), {
+        color: cliffColors[row][col],
+        at: origin,
+      })
     }
   }
 
@@ -249,7 +250,10 @@ export function build(onTerrain = false): THREE.Group {
   ]
   for (const [index, [x, z, radius]] of rubble.entries()) {
     const tone = ['#485963', '#414f57', '#55666e'][index % 3]
-    const rock = ovoid(tone, [radius, radius * 0.56, radius * 0.76], [x, radius * 0.33, z], true)
+    const rock = ovoid(tone, [radius, radius * 0.56, radius * 0.76], {
+      at: [x, radius * 0.33, z],
+      angular: true,
+    })
     rock.rotation.y = index * 2.4
   }
   return root

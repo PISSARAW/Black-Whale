@@ -65,9 +65,16 @@ function ceiling({ root, box, tube }: Kit) {
     [0, -2.02, 4.06],
     [0, -5.17, 3.26],
   ]) {
-    tube(bronze, 0.04, 0.04, 0.55, [x, y + 0.26, z])
-    tube(bronze, 0.19, 0.31, 0.18, [x, y, z], 24)
-    const glass = tube('#ffdb98', 0.245, 0.245, 0.042, [x, y - 0.08, z], 24)
+    tube({ color: bronze, top: 0.04, bottom: 0.04, height: 0.55, at: [x, y + 0.26, z] })
+    tube({ color: bronze, top: 0.19, bottom: 0.31, height: 0.18, at: [x, y, z], sides: 24 })
+    const glass = tube({
+      color: '#ffdb98',
+      top: 0.245,
+      bottom: 0.245,
+      height: 0.042,
+      at: [x, y - 0.08, z],
+      sides: 24,
+    })
     glass.material.emissive.set('#ffbf68')
     glass.material.emissiveIntensity = 1.28
     const light = new THREE.PointLight('#ffd18c', 13, 7)
@@ -80,15 +87,36 @@ function ceiling({ root, box, tube }: Kit) {
 
 function pokerRoom({ root, box, tube }: Kit) {
   const { x, z, width, depth } = plan.poker
-  tube(walnut, 0.17, 0.28, 0.68, [x, 0.42, z], 14)
-  const rail = tube(bronze, width / 2, width / 2, 0.11, [x, 0.79, z], 32)
+  tube({ color: walnut, top: 0.17, bottom: 0.28, height: 0.68, at: [x, 0.42, z], sides: 14 })
+  const rail = tube({
+    color: bronze,
+    top: width / 2,
+    bottom: width / 2,
+    height: 0.11,
+    at: [x, 0.79, z],
+    sides: 32,
+  })
   rail.scale.z = depth / width
-  const felt = tube('#44614b', width / 2 - 0.08, width / 2 - 0.08, 0.032, [x, 0.853, z], 32)
+  const felt = tube({
+    color: '#44614b',
+    top: width / 2 - 0.08,
+    bottom: width / 2 - 0.08,
+    height: 0.032,
+    at: [x, 0.853, z],
+    sides: 32,
+  })
   felt.scale.z = depth / width
   for (const [index, dx] of [-0.46, 0.06, 0.34].entries()) {
     const card = box('#e6cfa7', [0.085, 0.008, 0.14], [x + dx, 0.875, z + 0.08])
     card.rotation.y = (index - 1) * 0.32
-    tube(wine, 0.037, 0.037, 0.027, [x + dx, 0.887, z - 0.13], 14)
+    tube({
+      color: wine,
+      top: 0.037,
+      bottom: 0.037,
+      height: 0.027,
+      at: [x + dx, 0.887, z - 0.13],
+      sides: 14,
+    })
   }
   const stool = casinoSeat()
   for (const seat of plan.pokerSeats) {

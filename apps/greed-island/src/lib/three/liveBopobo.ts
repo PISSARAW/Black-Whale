@@ -17,7 +17,7 @@ export const barTrim = new THREE.MeshStandardMaterial({ color: '#899aa1', roughn
 
 function lantern(kit: Kit, [x, y, z]: Position) {
   kit.box(oak, [0.24, 0.045, 0.23], [x, y - 0.14, z])
-  kit.tube(oak, 0.09, 0.16, 0.095, [x, y + 0.15, z], 4)
+  kit.tube({ color: oak, top: 0.09, bottom: 0.16, height: 0.095, at: [x, y + 0.15, z], sides: 4 })
   kit.box(amber, [0.15, 0.24, 0.14], [x, y, z]).material.emissive.set('#ad5c25')
   for (const dx of [-0.078, 0.078]) {
     kit.box(oak, [0.018, 0.25, 0.018], [x + dx, y, z + 0.073])
@@ -94,7 +94,10 @@ function sideGable(kit: Kit) {
     slope.castShadow = true
   }
   kit
-    .mesh('attic window', () => new THREE.CircleGeometry(0.26, 24), '#d99253', [x, 5.01, z + 1.026])
+    .mesh('attic window', () => new THREE.CircleGeometry(0.26, 24), {
+      color: '#d99253',
+      at: [x, 5.01, z + 1.026],
+    })
     .material.emissive.set('#865026')
   box(oak, [0.075, 0.53, 0.025], [x, 5.01, z + 1.041])
 }

@@ -174,7 +174,10 @@ function sign({ box, mesh }: Kit) {
     x += width + 0.08
     return shapes
   })
-  mesh('Amandine lettering', () => mergeGeometries(strokes), ivory, [bayX, 3.588, 0.32])
+  mesh('Amandine lettering', () => mergeGeometries(strokes), {
+    color: ivory,
+    at: [bayX, 3.588, 0.32],
+  })
   strokes.forEach((geometry) => geometry.dispose())
 }
 
@@ -204,7 +207,10 @@ function lattice({ box, mesh }: Kit) {
     }
   }
 
-  mesh('Diamond grille', () => mergeGeometries(rails), '#75675f', [bayX, bottom, 0.127])
+  mesh('Diamond grille', () => mergeGeometries(rails), {
+    color: '#75675f',
+    at: [bayX, bottom, 0.127],
+  })
   rails.forEach((geometry) => geometry.dispose())
 }
 
@@ -287,8 +293,7 @@ function connect(
   const branch = mesh(
     `branch-${length}-${top}-${bottom}`,
     () => new THREE.CylinderGeometry(top, bottom, length, 8),
-    '#765747',
-    at,
+    { color: '#765747', at },
   )
   branch.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize())
 }
@@ -340,8 +345,8 @@ function street(kit: Kit) {
     [4.56, 1.85],
     [6.12, 1.62],
   ]) {
-    tube(trim, 0.035, 0.071, 0.67, [x, 0.37, z])
-    tube('#9e8065', 0.38, 0.38, 0.069, [x, 0.71, z], 14)
+    tube({ color: trim, top: 0.035, bottom: 0.071, height: 0.67, at: [x, 0.37, z] })
+    tube({ color: '#9e8065', top: 0.38, bottom: 0.38, height: 0.069, at: [x, 0.71, z], sides: 14 })
     for (const side of [-1, 1]) {
       const cz = z + side * 0.63
       box('#96785d', [0.37, 0.057, 0.32], [x, 0.42, cz])
@@ -385,9 +390,9 @@ function street(kit: Kit) {
     ],
     [0.037, 0.073],
   )
-  ovoid('#676951', [1.01, 0.53, 0.73], [5.3, 4.24, 0.41], true)
-  ovoid('#555741', [0.85, 0.53, 0.78], [6.29, 4.47, 0.2], true)
-  ovoid('#77765a', [0.73, 0.48, 0.61], [5.9, 4.58, 0.74], true)
+  ovoid('#676951', [1.01, 0.53, 0.73], { at: [5.3, 4.24, 0.41], angular: true })
+  ovoid('#555741', [0.85, 0.53, 0.78], { at: [6.29, 4.47, 0.2], angular: true })
+  ovoid('#77765a', [0.73, 0.48, 0.61], { at: [5.9, 4.58, 0.74], angular: true })
   const terrace = new THREE.Group()
   terrace.name = 'Terrasse d’Amandine'
   terrace.add(...kit.root.children.slice(terraceStart))

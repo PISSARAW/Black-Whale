@@ -21,8 +21,7 @@ function play({ mesh }: Kit, size: number, at: Point) {
           .lineTo(-size / 3, size / 2)
           .closePath(),
       ),
-    amber,
-    at,
+    { color: amber, at },
   )
 }
 
@@ -37,13 +36,19 @@ function video(kit: Kit, at: Point, color: string) {
 
 function lock({ box, mesh, tube }: Kit, at: Point) {
   const [x, y, z] = at
-  mesh('anse du cadenas', () => new THREE.TorusGeometry(0.224, 0.046, 8, 24), amber, [
-    x,
-    y + 0.215,
-    z,
-  ])
+  mesh('anse du cadenas', () => new THREE.TorusGeometry(0.224, 0.046, 8, 24), {
+    color: amber,
+    at: [x, y + 0.215, z],
+  })
   box(amber, [0.59, 0.424, 0.095], [x, y, z])
-  tube(ink, 0.056, 0.056, 0.014, [x, y + 0.027, z + 0.052], 14).rotation.x = Math.PI / 2
+  tube({
+    color: ink,
+    top: 0.056,
+    bottom: 0.056,
+    height: 0.014,
+    at: [x, y + 0.027, z + 0.052],
+    sides: 14,
+  }).rotation.x = Math.PI / 2
   box(ink, [0.059, 0.098, 0.014], [x, y - 0.044, z + 0.053])
 }
 
@@ -67,24 +72,22 @@ function addShelves(kit: Kit) {
 function addBorrower({ ovoid }: Kit, at: Point, coat: string) {
   const [x, y, z] = at
   for (const foot of [x - 0.113, x + 0.113]) {
-    ovoid(ink, [0.094, 0.069, 0.153], [foot, y + 0.069, z])
-    ovoid(indigo, [0.079, 0.328, 0.107], [foot, y + 0.395, z])
+    ovoid(ink, [0.094, 0.069, 0.153], { at: [foot, y + 0.069, z] })
+    ovoid(indigo, [0.079, 0.328, 0.107], { at: [foot, y + 0.395, z] })
   }
-  ovoid(coat, [0.263, 0.348, 0.159], [x, y + 0.937, z])
-  ovoid('#c99578', [0.142, 0.172, 0.143], [x, y + 1.413, z])
-  ovoid(ink, [0.152, 0.082, 0.15], [x, y + 1.522, z - 0.025])
+  ovoid(coat, [0.263, 0.348, 0.159], { at: [x, y + 0.937, z] })
+  ovoid('#c99578', [0.142, 0.172, 0.143], { at: [x, y + 1.413, z] })
+  ovoid(ink, [0.152, 0.082, 0.15], { at: [x, y + 1.522, z - 0.025] })
 }
 
 function reach({ ovoid }: Kit, [start, end]: readonly [Point, Point], coat: string) {
   const origin = new THREE.Vector3(...start)
   const direction = new THREE.Vector3(...end).sub(origin)
   const center = origin.addScaledVector(direction, 0.43)
-  ovoid(
-    coat,
-    [0.072, direction.length() * 0.53, 0.076],
-    [center.x, center.y, center.z],
-  ).quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize())
-  ovoid('#c99578', [0.07, 0.06, 0.066], end)
+  ovoid(coat, [0.072, direction.length() * 0.53, 0.076], {
+    at: [center.x, center.y, center.z],
+  }).quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize())
+  ovoid('#c99578', [0.07, 0.06, 0.066], { at: end })
 }
 
 function addCounter(kit: Kit) {

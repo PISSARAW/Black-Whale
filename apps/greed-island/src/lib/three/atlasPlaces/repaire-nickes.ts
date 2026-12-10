@@ -192,8 +192,8 @@ export function build(): THREE.Group {
     return seed / 4294967296
   }
 
-  mesh('base', () => shelf(base, 0.78), '#46443a', [0, -0.26, 0])
-  mesh('salle', () => shelf(chamber, 0.28), '#887754', [0, 0.03, 0])
+  mesh('base', () => shelf(base, 0.78), { color: '#46443a', at: [0, -0.26, 0] })
+  mesh('salle', () => shelf(chamber, 0.28), { color: '#887754', at: [0, 0.03, 0] })
   const stage: Outline = [
     [-0.55, -3.44],
     [-0.2, -2.47],
@@ -206,12 +206,12 @@ export function build(): THREE.Group {
     [2.63, -4.37],
     [0.96, -4.32],
   ]
-  mesh('pied-du-gradin', () => shelf(stage, 0.29), '#796648', [0, 0.24, 0])
+  mesh('pied-du-gradin', () => shelf(stage, 0.29), { color: '#796648', at: [0, 0.24, 0] })
   const ledge = stage.map(([x, z]): [number, number] => [
     1.8 + (x - 1.8) * 0.9,
     -3 + (z + 3) * 0.84,
   ])
-  mesh('gradin', () => shelf(ledge, 0.24), '#9e8059', [0, 0.45, 0])
+  mesh('gradin', () => shelf(ledge, 0.24), { color: '#9e8059', at: [0, 0.45, 0] })
 
   const woods: Outline = [
     [-7.76, 3.9],
@@ -227,7 +227,7 @@ export function build(): THREE.Group {
     [-6.59, -3.63],
     [-7.74, -1.52],
   ]
-  mesh('Bois', () => shelf(woods, 1.98), '#4a5a49', [0, 1.72, 0])
+  mesh('Bois', () => shelf(woods, 1.98), { color: '#4a5a49', at: [0, 1.72, 0] })
   const shoulder: Outline = [
     [-3.5, 1.39],
     [-3.18, 2.6],
@@ -238,7 +238,7 @@ export function build(): THREE.Group {
     [-1.81, 0.47],
     [-2.88, -0.13],
   ]
-  mesh('talus', () => shelf(shoulder, 1.16), '#424e42', [0, 0.91, 0])
+  mesh('talus', () => shelf(shoulder, 1.16), { color: '#424e42', at: [0, 0.91, 0] })
 
   const approach = [
     { x: -4.87, z: 4.86, y: 1.55, width: 1.37, halfDepth: 0.59 },
@@ -259,7 +259,10 @@ export function build(): THREE.Group {
       [-width * 0.8, -halfDepth],
     ]
     const stone = ['#747665', '#60685e', '#68746a', '#575e55', '#484b3e', '#3d4136']
-    mesh(`palier-${index}`, () => shelf(tread, y + 0.27), stone[Math.min(index, 5)], [x, y, z])
+    mesh(`palier-${index}`, () => shelf(tread, y + 0.27), {
+      color: stone[Math.min(index, 5)],
+      at: [x, y, z],
+    })
   }
 
   const facetedStone = new THREE.MeshStandardMaterial({
@@ -286,7 +289,7 @@ export function build(): THREE.Group {
   ]
   for (const [x, y, z, sx, sy, sz] of entranceBoulders) {
     const color = tunnelRock[Math.floor(random() * tunnelRock.length)]
-    ovoid(color, [sx, sy, sz], [x, y, z], true).rotation.set(
+    ovoid(color, [sx, sy, sz], { at: [x, y, z], angular: true }).rotation.set(
       random() * 0.6,
       random() * Math.PI,
       random() * 0.5,
@@ -310,11 +313,21 @@ export function build(): THREE.Group {
     const y = 1.72
     const bark = '#41433a'
     const lean = (random() - 0.5) * 0.15
-    tube(bark, 0.052, 0.106, height, [x, y + height * 0.48, z], 7).rotation.z = lean
+    tube({
+      color: bark,
+      top: 0.052,
+      bottom: 0.106,
+      height,
+      at: [x, y + height * 0.48, z],
+      sides: 7,
+    }).rotation.z = lean
     const crown = leaves[index % leaves.length]
-    ovoid(crown, [0.84, 0.57, 0.72], [x - height * lean * 0.5, y + height, z], true)
-    ovoid(crown, [0.49, 0.43, 0.66], [x + 0.55, y + height * 0.92, z - 0.28], true)
-    ovoid('#465b45', [0.36, 0.13, 0.25], [x + 0.14, y + 0.04, z + 0.12], true)
+    ovoid(crown, [0.84, 0.57, 0.72], {
+      at: [x - height * lean * 0.5, y + height, z],
+      angular: true,
+    })
+    ovoid(crown, [0.49, 0.43, 0.66], { at: [x + 0.55, y + height * 0.92, z - 0.28], angular: true })
+    ovoid('#465b45', [0.36, 0.13, 0.25], { at: [x + 0.14, y + 0.04, z + 0.12], angular: true })
   }
   for (const [x, z, y, spread] of [
     [-6.98, 3.2, 1.72, 0.67],
@@ -326,14 +339,18 @@ export function build(): THREE.Group {
   ]) {
     for (let blade = 0; blade < 7; blade++) {
       const height = 0.17 + random() * 0.32
-      tube(
-        leaves[blade % leaves.length],
-        0,
-        0.04,
+      tube({
+        color: leaves[blade % leaves.length],
+        top: 0,
+        bottom: 0.04,
         height,
-        [x + (random() - 0.5) * spread * 2, y + height * 0.36, z + (random() - 0.5) * spread * 2],
-        3,
-      ).rotation.z = (random() - 0.5) * 0.57
+        at: [
+          x + (random() - 0.5) * spread * 2,
+          y + height * 0.36,
+          z + (random() - 0.5) * spread * 2,
+        ],
+        sides: 3,
+      }).rotation.z = (random() - 0.5) * 0.57
     }
   }
 
@@ -349,20 +366,36 @@ export function build(): THREE.Group {
     for (let i = 0; i < 5; i++) {
       const radius = 0.09 + random() * 0.25
       const color = distantRock[Math.floor(random() * distantRock.length)]
-      ovoid(
-        color,
-        [radius * 1.39, radius * 0.43, radius],
-        [x + (random() - 0.5) * spread * 2, y + radius * 0.33, z + (random() - 0.5) * spread * 2],
-        true,
-      ).rotation.y = random() * Math.PI
+      ovoid(color, [radius * 1.39, radius * 0.43, radius], {
+        at: [
+          x + (random() - 0.5) * spread * 2,
+          y + radius * 0.33,
+          z + (random() - 0.5) * spread * 2,
+        ],
+        angular: true,
+      }).rotation.y = random() * Math.PI
     }
   }
 
   const lampX = 3.96
   const lampZ = -2.75
-  tube('#594537', 0.036, 0.064, 0.86, [lampX, 0.88, lampZ], 6)
-  tube('#66503d', 0.072, 0.24, 0.15, [lampX, 1.4, lampZ], 10)
-  const glass = ovoid('#ffdd91', [0.168, 0.057, 0.168], [lampX, 1.3, lampZ])
+  tube({
+    color: '#594537',
+    top: 0.036,
+    bottom: 0.064,
+    height: 0.86,
+    at: [lampX, 0.88, lampZ],
+    sides: 6,
+  })
+  tube({
+    color: '#66503d',
+    top: 0.072,
+    bottom: 0.24,
+    height: 0.15,
+    at: [lampX, 1.4, lampZ],
+    sides: 10,
+  })
+  const glass = ovoid('#ffdd91', [0.168, 0.057, 0.168], { at: [lampX, 1.3, lampZ] })
   glass.material.emissive.set('#ff9c36')
   glass.material.emissiveIntensity = 0.45
   return root

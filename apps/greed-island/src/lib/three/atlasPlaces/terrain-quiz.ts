@@ -158,18 +158,30 @@ function stones(kit: Kit) {
       const z = centerZ + Math.sin(angle) * distance
       const size = scale * (1 - stone * 0.13)
       kit
-        .ovoid(
-          limestone[(index + stone) % limestone.length],
-          [size, size * 0.58, size * 0.78],
-          [x, groundHeight(x, z) + size * 0.23, z],
-          true,
-        )
+        .ovoid(limestone[(index + stone) % limestone.length], [size, size * 0.58, size * 0.78], {
+          at: [x, groundHeight(x, z) + size * 0.23, z],
+          angular: true,
+        })
         .rotation.set(0.09, angle, -0.16)
     }
   }
 }
 
-function reader(kit: Kit, x: number, z: number, posture: Posture, coat: string, scale: number) {
+function reader({
+  kit,
+  x,
+  z,
+  posture,
+  coat,
+  scale,
+}: {
+  kit: Kit
+  x: number
+  z: number
+  posture: Posture
+  coat: string
+  scale: number
+}) {
   const y = groundHeight(x, z)
   const seat = posture === 'seated' ? 0.19 : posture === 'kneeling' ? 0.37 : 0.67
   const standing = posture === 'standing'
@@ -178,22 +190,20 @@ function reader(kit: Kit, x: number, z: number, posture: Posture, coat: string, 
     const leg = kit.ovoid(
       '#484958',
       [0.085 * scale, (standing ? 0.32 : 0.22) * scale, 0.09 * scale],
-      [x + side * scale * 0.085, y + seat * scale * 0.48, z + (standing ? 0 : 0.1 * scale)],
+      { at: [x + side * scale * 0.085, y + seat * scale * 0.48, z + (standing ? 0 : 0.1 * scale)] },
     )
     leg.rotation.x = standing ? 0 : Math.PI / 3
   }
-  kit.ovoid(coat, [0.2 * scale, 0.29 * scale, 0.135 * scale], [x, y + (seat + 0.18) * scale, z])
-  kit.ovoid(
-    '#b59a79',
-    [0.111 * scale, 0.136 * scale, 0.108 * scale],
-    [x, y + (seat + 0.55) * scale, z + 0.04 * scale],
-  )
+  kit.ovoid(coat, [0.2 * scale, 0.29 * scale, 0.135 * scale], {
+    at: [x, y + (seat + 0.18) * scale, z],
+  })
+  kit.ovoid('#b59a79', [0.111 * scale, 0.136 * scale, 0.108 * scale], {
+    at: [x, y + (seat + 0.55) * scale, z + 0.04 * scale],
+  })
   for (const side of [-1, 1]) {
-    kit.ovoid(
-      coat,
-      [0.061 * scale, 0.075 * scale, 0.136 * scale],
-      [x + side * 0.145 * scale, bookY - 0.034 * scale, z + 0.115 * scale],
-    ).rotation.x = 0.46
+    kit.ovoid(coat, [0.061 * scale, 0.075 * scale, 0.136 * scale], {
+      at: [x + side * 0.145 * scale, bookY - 0.034 * scale, z + 0.115 * scale],
+    }).rotation.x = 0.46
     kit.box(
       '#dfcca1',
       [0.146 * scale, 0.025 * scale, 0.19 * scale],
@@ -213,8 +223,14 @@ export function build(onTerrain = false): THREE.Group {
   const treeZ = -3.1
   const treeY = groundHeight(treeX, treeZ)
   kit.tree([treeX, treeY, treeZ], 2.9, '#50793b')
-  kit.ovoid('#608647', [0.68, 0.54, 0.65], [treeX + 0.52, treeY + 2.26, treeZ], true)
-  kit.ovoid('#466a39', [0.61, 0.54, 0.61], [treeX - 0.45, treeY + 2.23, treeZ + 0.24], true)
+  kit.ovoid('#608647', [0.68, 0.54, 0.65], {
+    at: [treeX + 0.52, treeY + 2.26, treeZ],
+    angular: true,
+  })
+  kit.ovoid('#466a39', [0.61, 0.54, 0.61], {
+    at: [treeX - 0.45, treeY + 2.23, treeZ + 0.24],
+    angular: true,
+  })
   if (!onTerrain) {
     // The common shot fixes the view toward Shiso. Distances and group positions are schematic.
     const tower = buildTower()
@@ -225,17 +241,17 @@ export function build(onTerrain = false): THREE.Group {
     kit.root.add(tower)
   }
 
-  reader(kit, -3.55, 3.45, 'standing', '#648555', 0.91)
-  reader(kit, -2.52, 3.89, 'kneeling', '#61809a', 1)
-  reader(kit, -1.6, 3.27, 'seated', '#a76562', 0.88)
-  reader(kit, -0.62, 3.51, 'standing', '#46546a', 1.09)
+  reader({ kit, x: -3.55, z: 3.45, posture: 'standing', coat: '#648555', scale: 0.91 })
+  reader({ kit, x: -2.52, z: 3.89, posture: 'kneeling', coat: '#61809a', scale: 1 })
+  reader({ kit, x: -1.6, z: 3.27, posture: 'seated', coat: '#a76562', scale: 0.88 })
+  reader({ kit, x: -0.62, z: 3.51, posture: 'standing', coat: '#46546a', scale: 1.09 })
   for (const [x, z] of [
     [-7.1, -2],
     [2.4, -3.15],
     [6.9, 0.2],
   ]) {
-    reader(kit, x - 0.34, z, 'seated', '#827258', 0.76)
-    reader(kit, x + 0.36, z - 0.14, 'kneeling', '#696f8a', 0.79)
+    reader({ kit, x: x - 0.34, z, posture: 'seated', coat: '#827258', scale: 0.76 })
+    reader({ kit, x: x + 0.36, z: z - 0.14, posture: 'kneeling', coat: '#696f8a', scale: 0.79 })
   }
 
   return kit.root

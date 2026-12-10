@@ -60,20 +60,25 @@ function threshold({ mesh, ovoid }: Kit) {
         bevelSize: 0.12,
         bevelSegments: 1,
       }),
-    '#645f58',
-    [0, 0.1, -4.65],
+    { color: '#645f58', at: [0, 0.1, -4.65] },
   ).name = 'Seuil rocheux'
-  mesh('ombre', () => new THREE.ShapeGeometry(opening), '#171c1b', [0, 0, -3.48]).name =
-    'Intérieur dans l’ombre'
+  mesh('ombre', () => new THREE.ShapeGeometry(opening), {
+    color: '#171c1b',
+    at: [0, 0, -3.48],
+  }).name = 'Intérieur dans l’ombre'
 
-  ovoid('#807464', [2.4, 1.01, 1.46], [-1.34, 2.89, -3.64], true).rotation.z = 0.32
-  ovoid('#554f4b', [1.32, 1.93, 1.19], [-2.7, 1.1, -3.1], true).rotation.z = -0.29
-  ovoid('#796d60', [1.18, 1.57, 1.02], [2.56, 1.3, -3.11], true).rotation.z = 0.32
-  ovoid('#837565', [1.11, 0.54, 0.83], [2.48, 0.38, -1.65], true).rotation.y = 0.37
-  ovoid('#746658', [0.85, 0.38, 0.7], [-2.67, 0.24, -1.65], true).rotation.y = -0.28
+  ovoid('#807464', [2.4, 1.01, 1.46], { at: [-1.34, 2.89, -3.64], angular: true }).rotation.z = 0.32
+  ovoid('#554f4b', [1.32, 1.93, 1.19], { at: [-2.7, 1.1, -3.1], angular: true }).rotation.z = -0.29
+  ovoid('#796d60', [1.18, 1.57, 1.02], { at: [2.56, 1.3, -3.11], angular: true }).rotation.z = 0.32
+  ovoid('#837565', [1.11, 0.54, 0.83], { at: [2.48, 0.38, -1.65], angular: true }).rotation.y = 0.37
+  ovoid('#746658', [0.85, 0.38, 0.7], { at: [-2.67, 0.24, -1.65], angular: true }).rotation.y =
+    -0.28
 }
 
-function arrow({ box }: Kit, from: THREE.Vector3, to: THREE.Vector3, color: string) {
+function arrow(
+  { box }: Kit,
+  { from, to, color }: { from: THREE.Vector3; to: THREE.Vector3; color: string },
+) {
   const direction = to.clone().sub(from).normalize()
   const across = new THREE.Vector3(-direction.z, 0, direction.x)
   const shaftLength = from.distanceTo(to)
@@ -98,28 +103,33 @@ function arrow({ box }: Kit, from: THREE.Vector3, to: THREE.Vector3, color: stri
 
 function destination(kit: Kit, x: number, z: number) {
   const { tube } = kit
-  tube('#313e37', 1.76, 1.83, 0.24, [x, 0.12, z], 36)
-  tube('#a08a69', 1.65, 1.69, 0.09, [x, 0.285, z], 36)
-  tube('#736653', 1.52, 1.56, 0.055, [x, 0.35, z], 36)
-  tube('#a18c6c', 1.3, 1.36, 0.05, [x, 0.39, z], 36).name = 'Repère de lieu désert'
+  tube({ color: '#313e37', top: 1.76, bottom: 1.83, height: 0.24, at: [x, 0.12, z], sides: 36 })
+  tube({ color: '#a08a69', top: 1.65, bottom: 1.69, height: 0.09, at: [x, 0.285, z], sides: 36 })
+  tube({ color: '#736653', top: 1.52, bottom: 1.56, height: 0.055, at: [x, 0.35, z], sides: 36 })
+  tube({
+    color: '#a18c6c',
+    top: 1.3,
+    bottom: 1.36,
+    height: 0.05,
+    at: [x, 0.39, z],
+    sides: 36,
+  }).name = 'Repère de lieu désert'
 
   const passage = new THREE.Vector3(Math.sign(x) * 0.55, 0.04, -1.63)
   const center = new THREE.Vector3(x, 0.04, z)
   const direction = center.clone().sub(passage).normalize()
   const across = new THREE.Vector3(-direction.z, 0, direction.x).multiplyScalar(Math.sign(x))
   const rim = center.clone().addScaledVector(direction, -1.98)
-  arrow(
-    kit,
-    passage.clone().addScaledVector(across, 0.29),
-    rim.clone().addScaledVector(across, 0.29),
-    '#e2c283',
-  )
-  arrow(
-    kit,
-    rim.clone().addScaledVector(across, -0.26),
-    passage.clone().addScaledVector(across, -0.26),
-    '#9ccbb5',
-  )
+  arrow(kit, {
+    from: passage.clone().addScaledVector(across, 0.29),
+    to: rim.clone().addScaledVector(across, 0.29),
+    color: '#e2c283',
+  })
+  arrow(kit, {
+    from: rim.clone().addScaledVector(across, -0.26),
+    to: passage.clone().addScaledVector(across, -0.26),
+    color: '#9ccbb5',
+  })
 }
 
 export function build(): THREE.Group {
@@ -127,9 +137,9 @@ export function build(): THREE.Group {
   const { root, mesh } = kit
   root.name = 'Cavité de la disparition · maquette conceptuelle'
 
-  mesh('socle', () => plate(1, 0.57), '#33443f', [0, -0.71, 0])
-  mesh('filet', () => plate(0.987, 0.08), '#9c8058', [0, -0.14, 0])
-  mesh('surface', () => plate(0.976, 0.06), '#49584e', [0, -0.06, 0])
+  mesh('socle', () => plate(1, 0.57), { color: '#33443f', at: [0, -0.71, 0] })
+  mesh('filet', () => plate(0.987, 0.08), { color: '#9c8058', at: [0, -0.14, 0] })
+  mesh('surface', () => plate(0.976, 0.06), { color: '#49584e', at: [0, -0.06, 0] })
   threshold(kit)
 
   // Les médaillons et les flèches figurent des destinations anonymes et le retour possible.

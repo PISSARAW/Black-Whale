@@ -62,7 +62,7 @@ export function addAtlasCastleExterior(root: Group) {
   const entrance = namedRoom(source, 'Portail et jardinières')
   const portal = fitAtlasPiece(entrance, [5.65, 4.65, 0.97], 5.5)
   portal.position.z = depth / 2 + 0.18 - (entrance.position.z + 1.52) * portal.scale.z
-  clearDoorway(root, portal, doorway, doorHeight)
+  clearDoorway({ root, front: portal, doorWidth: doorway, doorHeight })
 
   const grounds = namedRoom(source, 'Arbres et rochers des terrasses')
   const clusters = new Map<object, Object3D[]>()
@@ -123,9 +123,15 @@ const storefronts: Record<string, { build: () => Group; face: number; height: nu
 export function atlasShopfront(
   root: Group,
   entry: string,
-  [width, depth]: [number, number],
-  doorWidth: number,
-  doorHeight = 2.32,
+  {
+    size: [width, depth],
+    doorWidth,
+    doorHeight = 2.32,
+  }: {
+    size: [number, number]
+    doorWidth: number
+    doorHeight?: number
+  },
 ) {
   const storefront = storefronts[entry]
   if (!storefront) return
@@ -134,11 +140,21 @@ export function atlasShopfront(
   const front = fitAtlasPiece(source, [width * 1.04, storefront.height, 0.91], 0)
   front.position.z = depth / 2 + 0.18 - (source.position.z + storefront.face) * front.scale.z
 
-  clearDoorway(root, front, doorWidth, doorHeight)
+  clearDoorway({ root, front, doorWidth, doorHeight })
   root.add(markAtlasModel(front, entry))
 }
 
-function clearDoorway(root: Group, front: Group, doorWidth: number, doorHeight: number) {
+function clearDoorway({
+  root,
+  front,
+  doorWidth,
+  doorHeight,
+}: {
+  root: Group
+  front: Group
+  doorWidth: number
+  doorHeight: number
+}) {
   // Keep the full façade and open the doorway that aligns with the live floor plan.
   const halfDoor = doorWidth / 2 + 0.02
   const opening = [

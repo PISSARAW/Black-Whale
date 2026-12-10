@@ -15,11 +15,29 @@ import { seaPassageProps } from './seaPassages'
 export type Placement = { point: Point; sector?: string; height?: number }
 export type CueKind =
   'book' | 'gain' | 'spell' | 'flight' | 'angel' | 'dice' | 'gem' | 'use' | 'encounter'
-export type CardCue = { kind: CueKind; id?: string; at: number; wallAt?: number; from: Placement; variant?: string; spell?: SpellPresentation; item?: MaterialPresentation }
+export type CardCue = {
+  kind: CueKind
+  id?: string
+  at: number
+  wallAt?: number
+  from: Placement
+  variant?: string
+  spell?: SpellPresentation
+  item?: MaterialPresentation
+}
 export type CardStage = {
   locate: (reach?: number) => Placement
   revision?: () => number | undefined
-  emit: (kind: CueKind, id?: string, presentation?: { from?: Placement; variant?: string; spell?: SpellPresentation; item?: MaterialPresentation }) => void
+  emit: (
+    kind: CueKind,
+    id?: string,
+    presentation?: {
+      from?: Placement
+      variant?: string
+      spell?: SpellPresentation
+      item?: MaterialPresentation
+    },
+  ) => void
 }
 
 export function islandPlacement(
@@ -101,10 +119,7 @@ const forms = [
   ['egg', '037 038 039 040 041 042 043 044 045'],
   ['gem', '073 074 075 076 077 078 079 080 081'],
   ['person', '015 016 026 046 047 048 163 263 10388'],
-  [
-    'creature',
-    '018 022 035 049 050 051 052 053 054 098 099 527 585 598 673 697 711',
-  ],
+  ['creature', '018 022 035 049 050 051 052 053 054 098 099 527 585 598 673 697 711'],
   ['dish', '1217'],
   ['document', '000 010 012 013 023 027 029 031 034 092 093 100 101 102 110 266 607'],
   ['bottle', '032 033 064 065 066 067 068 069 070 071 072 091'],
@@ -169,7 +184,9 @@ function includeFieldObjects(
     sector?: string
   },
 ) {
-  const active = book.field.props.filter(({ name }) => name !== 'Rayon du Bouclier de la foi · 20 m')
+  const active = book.field.props.filter(
+    ({ name }) => name !== 'Rayon du Bouclier de la foi · 20 m',
+  )
   for (const prop of active) {
     if (prop.copyKey) {
       const copy = [...book.specified, ...book.free].find(({ key }) => key === prop.copyKey)
@@ -186,11 +203,13 @@ function includeFieldObjects(
 }
 
 function offstageObjects(book: Book) {
-  return new Set(book.field.jobs.flatMap((job) => {
-    if (job.delivery) return [job.delivery.key]
-    if (job.event === 'repair' && job.key !== Number(job.value)) return [Number(job.value)]
-    return []
-  }))
+  return new Set(
+    book.field.jobs.flatMap((job) => {
+      if (job.delivery) return [job.delivery.key]
+      if (job.event === 'repair' && job.key !== Number(job.value)) return [Number(job.value)]
+      return []
+    }),
+  )
 }
 
 export function sceneArtifacts(book: Book, sector?: string) {
@@ -221,7 +240,14 @@ export function sceneArtifacts(book: Book, sector?: string) {
     .concat(choiceArtifacts(book, sector))
   return sector
     ? [...props, ...sectorStations(book, sector)]
-    : [...props, ...seaPassageProps(book), ...caveReturn(book), ...worldActors(book), ...villageOnIsland(book), ...guideArtifact(book)]
+    : [
+        ...props,
+        ...seaPassageProps(book),
+        ...caveReturn(book),
+        ...worldActors(book),
+        ...villageOnIsland(book),
+        ...guideArtifact(book),
+      ]
 }
 
 function attached(book: Book, byKey: Map<number, FieldProp>, key: number): FieldProp['link'] {
@@ -263,7 +289,8 @@ function dressArtifact(book: Book, byKey: Map<number, FieldProp>, prop: FieldPro
   return {
     ...prop,
     broken: book.field.fields[`repair:${prop.key}`] === 'cassé',
-    display: displayFor[prop.id ?? '']?.(book, prop.key) ?? jobDisplay(book.field, prop.id, prop.key),
+    display:
+      displayFor[prop.id ?? '']?.(book, prop.key) ?? jobDisplay(book.field, prop.id, prop.key),
     inscription: artifactInscription(book, prop),
     link: attached(book, byKey, prop.key),
   }
@@ -272,9 +299,17 @@ function dressArtifact(book: Book, byKey: Map<number, FieldProp>, prop: FieldPro
 function guideArtifact(book: Book): FieldProp[] {
   const site = book.field.fields['repère-sort']
   const point = site ? worldSites.get(site) : undefined
-  return point ? [{
-    key: -1060, form: 'spell-guide', size: 2, point, name: 'Destination indiquée',
-  }] : []
+  return point
+    ? [
+        {
+          key: -1060,
+          form: 'spell-guide',
+          size: 2,
+          point,
+          name: 'Destination indiquée',
+        },
+      ]
+    : []
 }
 
 function oldSectorPoint(point: Point) {

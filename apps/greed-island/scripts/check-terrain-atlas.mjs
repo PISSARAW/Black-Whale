@@ -8,7 +8,14 @@ import { createServer } from 'vite'
 
 // The playable district uses different buildings and terrain from the display model.
 const districtReplacementPieces = {
-  '12': 602, '18': 113, '20': 148, '21': 163, '22': 222, '23': 278, '24': 305, '48': 39,
+  12: 602,
+  18: 113,
+  20: 148,
+  21: 163,
+  22: 222,
+  23: 278,
+  24: 305,
+  48: 39,
 }
 
 const server = await createServer({

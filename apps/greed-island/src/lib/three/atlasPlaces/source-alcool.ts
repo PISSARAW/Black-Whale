@@ -62,18 +62,16 @@ export function build(): THREE.Group {
       })
         .rotateX(-Math.PI / 2)
         .translate(0, -0.57, 0),
-    '#514a3e',
-    origin,
+    { color: '#514a3e', at: origin },
   )
-  mesh('bord du terrain', () => band(meadow, edge), '#6a6b4c', origin)
-  mesh('prairie', () => band(bank, meadow), '#7d865b', origin)
-  mesh('rive humide', () => band(waterEdge, bank), '#9c9076', origin)
-  mesh('eau peu profonde', () => band(innerWater, waterEdge), '#59a9a0', origin)
+  mesh('bord du terrain', () => band(meadow, edge), { color: '#6a6b4c', at: origin })
+  mesh('prairie', () => band(bank, meadow), { color: '#7d865b', at: origin })
+  mesh('rive humide', () => band(waterEdge, bank), { color: '#9c9076', at: origin })
+  mesh('eau peu profonde', () => band(innerWater, waterEdge), { color: '#59a9a0', at: origin })
   mesh(
     'eau de la source',
     () => new THREE.ShapeGeometry(outline(innerWater)).rotateX(-Math.PI / 2),
-    '#347f81',
-    [0, waterY, 0],
+    { color: '#347f81', at: [0, waterY, 0] },
   )
 
   for (const [index, [x, z, width, height, depth]] of [
@@ -87,8 +85,10 @@ export function build(): THREE.Group {
     [-1.07, 1.6, 0.43, 0.17, 0.26],
   ].entries()) {
     const stone = ['#7d7569', '#8e8578', '#aaa090'][index % 3]
-    ovoid(stone, [width, height, depth], [x, 0.25 + height * 0.36, z], true).rotation.y =
-      index * 0.59
+    ovoid(stone, [width, height, depth], {
+      at: [x, 0.25 + height * 0.36, z],
+      angular: true,
+    }).rotation.y = index * 0.59
   }
 
   for (const [radius, thickness] of [
@@ -99,8 +99,7 @@ export function build(): THREE.Group {
     const ripple = mesh(
       `ride-${radius}`,
       () => new THREE.TorusGeometry(radius, thickness, 5, 32, Math.PI * 1.26),
-      '#a2d4c6',
-      [-1.3, waterY + 0.008, -0.91],
+      { color: '#a2d4c6', at: [-1.3, waterY + 0.008, -0.91] },
     )
     ripple.rotation.x = -Math.PI / 2
     ripple.scale.y = 0.66
@@ -120,26 +119,31 @@ export function build(): THREE.Group {
       const x = cx + Math.cos(angle) * (0.12 + stem * 0.04)
       const z = cz + Math.sin(angle) * (0.12 + stem * 0.04)
       const height = 0.35 + stem * 0.11
-      tube('#546445', 0.022, 0.024, height, [x, cy + height / 2, z], 6)
-      const leaf = ovoid('#64784e', [0.12, 0.034, 0.063], [x + 0.08, cy + height * 0.47, z])
+      tube({
+        color: '#546445',
+        top: 0.022,
+        bottom: 0.024,
+        height,
+        at: [x, cy + height / 2, z],
+        sides: 6,
+      })
+      const leaf = ovoid('#64784e', [0.12, 0.034, 0.063], { at: [x + 0.08, cy + height * 0.47, z] })
       leaf.rotation.z = 0.41
       leaf.rotation.y = angle
       const bloomY = cy + height
       for (let petal = 0; petal < 5; petal++) {
         const turn = angle + (petal * Math.PI * 2) / 5
-        const bloom = ovoid(
-          '#c6c6c6',
-          [0.092, 0.033, 0.052],
-          [x + Math.cos(turn) * 0.083, bloomY, z + Math.sin(turn) * 0.083],
-        )
+        const bloom = ovoid('#c6c6c6', [0.092, 0.033, 0.052], {
+          at: [x + Math.cos(turn) * 0.083, bloomY, z + Math.sin(turn) * 0.083],
+        })
         bloom.rotation.y = -turn
       }
-      ovoid('#929292', [0.049, 0.033, 0.049], [x, bloomY + 0.025, z])
+      ovoid('#929292', [0.049, 0.033, 0.049], { at: [x, bloomY + 0.025, z] })
     }
   }
 
   // Une petite coupe ouverte marque le prélèvement au bord de l’eau.
-  ovoid('#867d6e', [0.49, 0.14, 0.34], [0.97, 0.25, 1.39], true)
+  ovoid('#867d6e', [0.49, 0.14, 0.34], { at: [0.97, 0.25, 1.39], angular: true })
   mesh(
     'coupe de prélèvement',
     () =>
@@ -155,8 +159,7 @@ export function build(): THREE.Group {
         ],
         20,
       ),
-    '#b99876',
-    [1, 0.36, 1.39],
+    { color: '#b99876', at: [1, 0.36, 1.39] },
   )
 
   return root

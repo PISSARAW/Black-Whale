@@ -8,7 +8,8 @@ export async function verifyCardRules(load, rig) {
   const { settleField } = await load('effects/play')
   const { day, hour } = await load('effects/state')
   const { challengeLatarza } = await load('spellAttacks')
-  const { playSlots, slotsBroken, changeSlotMachine, lotteryResult, meet } = await load('activities')
+  const { playSlots, slotsBroken, changeSlotMachine, lotteryResult, meet } =
+    await load('activities')
   const { cardsByNumber } = await load('catalogue')
   const { sealCase, openReward } = await load('rewardCase')
 
@@ -20,9 +21,17 @@ export async function verifyCardRules(load, rig) {
     const material = book.material[0]
     const using = { ...context, material, now: Date.now(), target: '', detail: '' }
     return {
-      book, material, context: using, now, cues,
-      use(input = {}) { return useObject({ ...using, ...input }) },
-      effect(index, input = {}) { return effectsOf(id)[index].run({ ...using, ...input }) },
+      book,
+      material,
+      context: using,
+      now,
+      cues,
+      use(input = {}) {
+        return useObject({ ...using, ...input })
+      },
+      effect(index, input = {}) {
+        return effectsOf(id)[index].run({ ...using, ...input })
+      },
     }
   }
 
@@ -67,7 +76,7 @@ export async function verifyCardRules(load, rig) {
       assert.ok(['A', 'S', 'SS'].includes(cardsByNumber.get(reward)?.rank))
       assert.equal(book.luck, undefined)
       for (let i = 0; i < 5; i++) {
-        Math.random = () => i % 2 ? 0.79 : 0.55
+        Math.random = () => (i % 2 ? 0.79 : 0.55)
         assert.match(use(), /Étoile/)
         assert.match(playSlots(book, now), /7 · 7 · 7/)
         assert.equal(book.pending.at(-1)?.id, i % 2 ? '066' : '064')
@@ -80,7 +89,9 @@ export async function verifyCardRules(load, rig) {
       assert.match(use(), /Crâne/)
       assert.equal(book.streak, 0)
       assert.match(playSlots(book, now), /sans trois 7/)
-    } finally { Math.random = random }
+    } finally {
+      Math.random = random
+    }
   }
 
   function expiringStates() {
@@ -155,7 +166,10 @@ export async function verifyCardRules(load, rig) {
   function rewardCase() {
     const { book } = rig()
     book.flags.push('souverain')
-    book.free.push(allocate(book, '081'), allocate(book, '084'), { ...allocate(book, '002'), original: '1039' })
+    book.free.push(allocate(book, '081'), allocate(book, '084'), {
+      ...allocate(book, '002'),
+      original: '1039',
+    })
     book.exportKeys = book.free.map(({ key }) => key)
     assert.ok(sealCase(book))
     book.outside = true
@@ -168,5 +182,6 @@ export async function verifyCardRules(load, rig) {
     assert.match(openReward(book, cover.key), /Kaïto/)
   }
 
-  for (const test of [water, storage, dice, expiringStates, combinations, equipment, rewardCase]) test()
+  for (const test of [water, storage, dice, expiringStates, combinations, equipment, rewardCase])
+    test()
 }

@@ -83,47 +83,47 @@
 </script>
 
 {#if !inScene}<section class="card-detail" aria-label="Fiche de la carte">
-  <div class="card-face" data-category={card.category}>
-    <span>{card.id}</span>
-    <div>
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" />
-        <path
-          d="M32 2 38 26 62 32 38 38 32 62 26 38 2 32 26 26Z"
-          fill="none"
-          stroke="currentColor"
-        />
-        <circle cx="32" cy="32" r="4" fill="currentColor" />
-      </svg>
+    <div class="card-face" data-category={card.category}>
+      <span>{card.id}</span>
+      <div>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" />
+          <path
+            d="M32 2 38 26 62 32 38 38 32 62 26 38 2 32 26 26Z"
+            fill="none"
+            stroke="currentColor"
+          />
+          <circle cx="32" cy="32" r="4" fill="currentColor" />
+        </svg>
+      </div>
+      <span
+        >{card.category === 'master'
+          ? 'Maître'
+          : `${card.rank} · ${Number.isFinite(card.limit) ? card.limit : '∞'}`}</span
+      >
     </div>
-    <span
-      >{card.category === 'master'
-        ? 'Maître'
-        : `${card.rank} · ${Number.isFinite(card.limit) ? card.limit : '∞'}`}</span
-    >
-  </div>
-  <div class="card-copy">
-    <h3>{card.name}</h3>
-    {#if card.aliases}<p class="card-aliases">{card.aliases}</p>{/if}
-    <p>{categories[card.category]}{card.spellClass ? ` · ${card.spellClass}` : ''}</p>
-    {#if copy}<p>Exemplaire nº {copy.key}</p>{/if}
-    {#if copy?.original === '1020'}<p>Contrefaçon · exclue du quiz et de Gain.</p>{/if}
-    {#if card.category === 'specified'}<p>Page {cardPage(card.id)} · Poche {card.id}</p>{/if}
-    {#if context.book.guards.eye && card.category === 'specified' && card.id !== '000'}
-      <p>Œil de Dieu · {count(context.book, card.id)} exemplaire(s) dans cette partie.</p>
-    {/if}
-    <p>{card.effect}</p>
-    {#if card.detail}<p>{card.detail}</p>{/if}
-    {#if location}<p>
-        Lieu repéré · <a
-          href={`${base}/cartographie/secteurs.html?lieu=${location.id}`}
-          target="_blank"
-          rel="noreferrer">{location.name}</a
-        >
-      </p>{/if}
-    <a class="source" href={sourceUrl} target="_blank" rel="noreferrer">Source de la fiche</a>
-  </div>
-</section>{/if}
+    <div class="card-copy">
+      <h3>{card.name}</h3>
+      {#if card.aliases}<p class="card-aliases">{card.aliases}</p>{/if}
+      <p>{categories[card.category]}{card.spellClass ? ` · ${card.spellClass}` : ''}</p>
+      {#if copy}<p>Exemplaire nº {copy.key}</p>{/if}
+      {#if copy?.original === '1020'}<p>Contrefaçon · exclue du quiz et de Gain.</p>{/if}
+      {#if card.category === 'specified'}<p>Page {cardPage(card.id)} · Poche {card.id}</p>{/if}
+      {#if context.book.guards.eye && card.category === 'specified' && card.id !== '000'}
+        <p>Œil de Dieu · {count(context.book, card.id)} exemplaire(s) dans cette partie.</p>
+      {/if}
+      <p>{card.effect}</p>
+      {#if card.detail}<p>{card.detail}</p>{/if}
+      {#if location}<p>
+          Lieu repéré · <a
+            href={`${base}/cartographie/secteurs.html?lieu=${location.id}`}
+            target="_blank"
+            rel="noreferrer">{location.name}</a
+          >
+        </p>{/if}
+      <a class="source" href={sourceUrl} target="_blank" rel="noreferrer">Source de la fiche</a>
+    </div>
+  </section>{/if}
 
 {#if copy && !outside}
   <section class="book-actions" aria-label="Actions sur la carte">
@@ -151,9 +151,7 @@
           </select>
         </label>
       {/if}
-      <button class="primary" disabled={!executable} onclick={launch}
-        >Lancer {card.name}</button
-      >
+      <button class="primary" disabled={!executable} onclick={launch}>Lancer {card.name}</button>
       {#if !targets.length && !executable}
         <p>Il faut une cible ou une situation compatible.</p>
       {/if}

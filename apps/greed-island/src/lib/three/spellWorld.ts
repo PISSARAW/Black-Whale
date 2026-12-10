@@ -6,7 +6,18 @@ import { participants } from '../cards/locations'
 import { makeCardModel, part } from './cardModels'
 import { disposeMeshes } from './disposeMeshes'
 import { spellBook, spellCard } from './spellBookVisual'
-import { at, beam, envelope, facing, lift, lightRing, span, type Cue, type Frame, type Sequence } from './spellAnimation'
+import {
+  at,
+  beam,
+  envelope,
+  facing,
+  lift,
+  lightRing,
+  span,
+  type Cue,
+  type Frame,
+  type Sequence,
+} from './spellAnimation'
 
 const paperGreen = '#2e5447'
 const cyan = 0x9beee8
@@ -360,7 +371,14 @@ function chanceToken(layer: THREE.Group, roll: Cue['spell']['roll']) {
 function transformationObject(form: SpellForm, change: Cue['spell']['changes'][number]) {
   if (form !== 'recycle' && !change.returnsAsObject) return
   const id = change.after ?? change.before
-  return makeCardModel({ key: -1, id, form: materialForm(id), size: 1, point: emptyPoint, name: 'Objet' })
+  return makeCardModel({
+    key: -1,
+    id,
+    form: materialForm(id),
+    size: 1,
+    point: emptyPoint,
+    name: 'Objet',
+  })
 }
 
 function transformation(layer: THREE.Group, cue: Cue): Sequence {

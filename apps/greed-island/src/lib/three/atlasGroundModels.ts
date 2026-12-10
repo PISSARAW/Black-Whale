@@ -58,6 +58,31 @@ const views: Record<string, () => THREE.Group> = {
   '86': () => buildGing(true),
 }
 
+function shapeBeachSurface(mesh: THREE.Mesh, center: THREE.Vector3, scale: number) {
+  const positions = mesh.geometry.attributes.position
+  const aboveWater = new Uint8Array(positions.count)
+  for (let index = 0; index < positions.count; index++) {
+    const x = center.x + positions.getZ(index) * scale
+    const z = center.z - positions.getX(index) * scale
+    const point = groundPoint(x, z)
+    aboveWater[index] = Number(coastDistance(point) > 0.08)
+    positions.setXYZ(index, x, foundationHeight(point) + 0.033, z)
+  }
+  const index = mesh.geometry.index
+  if (index) {
+    const keep = []
+    for (let cursor = 0; cursor < index.count; cursor += 3) {
+      const a = index.getX(cursor),
+        b = index.getX(cursor + 1),
+        c = index.getX(cursor + 2)
+      if (aboveWater[a] && aboveWater[b] && aboveWater[c]) keep.push(a, b, c)
+    }
+    mesh.geometry.setIndex(keep)
+  }
+  positions.needsUpdate = true
+  mesh.geometry.computeVertexNormals()
+}
+
 function addBeach(group: THREE.Group) {
   const beach = buildBeach(true)
   const center = worldPoint(worldSites.get('82')!, 0)
@@ -81,28 +106,7 @@ function addBeach(group: THREE.Group) {
       continue
     }
 
-    const positions = mesh.geometry.attributes.position
-    const aboveWater = new Uint8Array(positions.count)
-    for (let index = 0; index < positions.count; index++) {
-      const x = center.x + positions.getZ(index) * scale
-      const z = center.z - positions.getX(index) * scale
-      const point = groundPoint(x, z)
-      aboveWater[index] = Number(coastDistance(point) > 0.08)
-      positions.setXYZ(index, x, foundationHeight(point) + 0.033, z)
-    }
-    const index = mesh.geometry.index
-    if (index) {
-      const keep = []
-      for (let cursor = 0; cursor < index.count; cursor += 3) {
-        const a = index.getX(cursor),
-          b = index.getX(cursor + 1),
-          c = index.getX(cursor + 2)
-        if (aboveWater[a] && aboveWater[b] && aboveWater[c]) keep.push(a, b, c)
-      }
-      mesh.geometry.setIndex(keep)
-    }
-    positions.needsUpdate = true
-    mesh.geometry.computeVertexNormals()
+    shapeBeachSurface(mesh, center, scale)
   }
   const houses = buildBeachHouses()
   houses.position.copy(worldPoint(offset(worldSites.get('82')!, -1.75, -0.5)))
@@ -157,23 +161,27 @@ function markers(group: THREE.Group) {
   pavers.name = 'Balisage des deux haltes'
   const first = worldPoint(firstHalt, 0)
   const second = worldPoint(secondHalt, 0)
-  for (const part of [...buildHalts().children]) {
-    if (part.name !== 'Pavé du chemin des haltes') continue
-    const along = (part.position.x + 5.3) / 10.3
-    const from = along < 0 ? second : first
-    const to = along < 0 ? first : second
-    const point =
-      along < 0
-        ? groundPoint(from.x + (along + 0.53) * 7.5, from.z + 0.35)
-        : along > 1
-          ? groundPoint(from.x + (along - 1) * 7.5 + 0.4, from.z)
-          : groundPoint(to.x + (from.x - to.x) * along + 2.45, to.z + (from.z - to.z) * along)
-    part.position.copy(worldPoint(point, foundationHeight(point) + 0.01))
-    part.rotation.y =
-      along < 0 || along > 1 ? 0 : -Math.atan2(first.z - second.z, first.x - second.x)
-    pavers.add(part)
+
+  function addHaltPavers() {
+    for (const part of [...buildHalts().children]) {
+      if (part.name !== 'Pavé du chemin des haltes') continue
+      const along = (part.position.x + 5.3) / 10.3
+      const from = along < 0 ? second : first
+      const to = along < 0 ? first : second
+      const point =
+        along < 0
+          ? groundPoint(from.x + (along + 0.53) * 7.5, from.z + 0.35)
+          : along > 1
+            ? groundPoint(from.x + (along - 1) * 7.5 + 0.4, from.z)
+            : groundPoint(to.x + (from.x - to.x) * along + 2.45, to.z + (from.z - to.z) * along)
+      part.position.copy(worldPoint(point, foundationHeight(point) + 0.01))
+      part.rotation.y =
+        along < 0 || along > 1 ? 0 : -Math.atan2(first.z - second.z, first.x - second.x)
+      pavers.add(part)
+    }
+    group.add(markAtlasModel(pavers, '44'))
   }
-  group.add(markAtlasModel(pavers, '44'))
+  addHaltPavers()
 
   for (const { entry, point } of localLandmarks.filter(({ entry }) =>
     entry.startsWith('repere-'),

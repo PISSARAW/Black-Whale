@@ -112,7 +112,14 @@ export function expire(book: Book, now: number) {
   if (!reverted.length) return ''
   const objects = reverted.filter(({ id }) => cardsByNumber.get(id)?.category !== 'spell')
   book.material.push(
-    ...objects.map(({ key, id, expires, placement }) => ({ key, id, started: expires, startedOffset: book.field.offset, expired: true, placement })),
+    ...objects.map(({ key, id, expires, placement }) => ({
+      key,
+      id,
+      started: expires,
+      startedOffset: book.field.offset,
+      expired: true,
+      placement,
+    })),
   )
   book.pending = book.pending.filter((copy) => copy.expires > now)
   const names = reverted.map(({ id }) => titleOf(id)).join(', ')
@@ -181,7 +188,12 @@ export function gain(book: Book, copy: Copy) {
     return 'Gain ne peut pas matérialiser cette carte.'
   }
   removeCopy(book, copy.key)
-  book.material.push({ key: copy.key, id: copy.id, started: Date.now(), startedOffset: book.field.offset })
+  book.material.push({
+    key: copy.key,
+    id: copy.id,
+    started: Date.now(),
+    startedOffset: book.field.offset,
+  })
   return `Gain · ${card.name}. ${card.effect}`
 }
 

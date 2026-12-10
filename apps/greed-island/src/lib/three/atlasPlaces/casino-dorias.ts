@@ -27,7 +27,14 @@ export function slotMachine(display: string, reelOffset: number) {
   box(recess, [0.551, 0.304, 0.022], [0, 1.43, 0.33])
   const symbols = ['#903751', '#62755c', '#9c613e']
   for (const [index, x] of [-0.17, 0, 0.17].entries()) {
-    const drum = tube('#fff0cb', 0.125, 0.125, 0.145, [x, 1.43, 0.243], 20)
+    const drum = tube({
+      color: '#fff0cb',
+      top: 0.125,
+      bottom: 0.125,
+      height: 0.145,
+      at: [x, 1.43, 0.243],
+      sides: 20,
+    })
     drum.rotation.z = Math.PI / 2
     illuminate(drum)
     const ink = symbols[(index + reelOffset) % symbols.length]
@@ -47,14 +54,14 @@ export function slotMachine(display: string, reelOffset: number) {
   box(brass, [0.635, 0.12, 0.355], [0, 1.046, 0.386]).rotation.x = 0.39
   box(recess, [0.597, 0.058, 0.319], [0, 1.092, 0.398]).rotation.x = 0.39
   for (const [index, x] of [-0.18, -0.065, 0.05, 0.22].entries()) {
-    const button = tube(
-      index === 3 ? '#dc8d8a' : '#f7d695',
-      0.033,
-      0.04,
-      0.026,
-      [x, 1.105, 0.453],
-      12,
-    )
+    const button = tube({
+      color: index === 3 ? '#dc8d8a' : '#f7d695',
+      top: 0.033,
+      bottom: 0.04,
+      height: 0.026,
+      at: [x, 1.105, 0.453],
+      sides: 12,
+    })
     button.rotation.x = 0.39
   }
   return root
@@ -112,8 +119,17 @@ function structure({ root, box, tube }: ReturnType<typeof atlasKit>) {
     [-2.7, 0.03],
     [0.4, 0.03],
   ]) {
-    tube(brass, 0.207, 0.17, 0.12, [x, 3.625, z], 16)
-    illuminate(tube('#ffdb91', 0.143, 0.143, 0.028, [x, 3.56, z], 16))
+    tube({ color: brass, top: 0.207, bottom: 0.17, height: 0.12, at: [x, 3.625, z], sides: 16 })
+    illuminate(
+      tube({
+        color: '#ffdb91',
+        top: 0.143,
+        bottom: 0.143,
+        height: 0.028,
+        at: [x, 3.56, z],
+        sides: 16,
+      }),
+    )
     const light = new THREE.PointLight('#ffbf72', 12, 5)
     light.position.set(x, 3.49, z)
     root.add(light)
@@ -123,8 +139,8 @@ function structure({ root, box, tube }: ReturnType<typeof atlasKit>) {
 function seat({ box, tube }: ReturnType<typeof atlasKit>) {
   box('#542934', [0.44, 0.08, 0.42], [0, 0.54, 0])
   box('#a15051', [0.46, 0.08, 0.44], [0, 0.6, 0])
-  tube('#625252', 0.04, 0.053, 0.48, [0, 0.263, 0], 10)
-  tube('#493d44', 0.166, 0.188, 0.047, [0, 0.043, 0], 12)
+  tube({ color: '#625252', top: 0.04, bottom: 0.053, height: 0.48, at: [0, 0.263, 0], sides: 10 })
+  tube({ color: '#493d44', top: 0.166, bottom: 0.188, height: 0.047, at: [0, 0.043, 0], sides: 12 })
 }
 
 export function casinoSeat() {

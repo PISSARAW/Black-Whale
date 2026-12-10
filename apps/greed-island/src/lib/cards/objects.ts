@@ -42,11 +42,15 @@ function arrows(context: ObjectContext) {
   const used = material.uses ?? 0
   if (!book.equipped.includes('086') || used >= 10)
     return 'Il faut équiper l’arc et disposer d’une flèche.'
-  return presentSpell({ ...context, stage: equipmentStage(context), copy: { ...material, id: '1014' } }, ({ leave }) => {
-    material.uses = used + 1
-    leave()
-    return `Sortie · ${9 - used} flèche(s) restante(s).`
-  }, true)
+  return presentSpell(
+    { ...context, stage: equipmentStage(context), copy: { ...material, id: '1014' } },
+    ({ leave }) => {
+      material.uses = used + 1
+      leave()
+      return `Sortie · ${9 - used} flèche(s) restante(s).`
+    },
+    true,
+  )
 }
 
 function toll(context: ObjectContext) {
@@ -54,11 +58,15 @@ function toll(context: ObjectContext) {
   const cost = randomFrom(book.specified)
   if (!book.equipped.includes('089') || !cost)
     return 'Équipe le gantelet et garde au moins une carte en poche imposée.'
-  return presentSpell({ ...context, stage: equipmentStage(context), copy: { ...material, id: '1018' } }, (spell) => {
-    removeCopy(book, cost.key)
-    const result = levy(spell)
-    return `${titleOf(cost.id)} sacrifiée. ${result.message}`
-  }, true)
+  return presentSpell(
+    { ...context, stage: equipmentStage(context), copy: { ...material, id: '1018' } },
+    (spell) => {
+      removeCopy(book, cost.key)
+      const result = levy(spell)
+      return `${titleOf(cost.id)} sacrifiée. ${result.message}`
+    },
+    true,
+  )
 }
 
 function feedSnake(context: ObjectContext) {
@@ -92,8 +100,11 @@ const objectEffects: Record<string, (context: ObjectContext) => string> = {
   '096': feedSnake,
 }
 
-const objectCues: Record<string, (context: ObjectContext, message: string) => 'dice' | 'angel' | undefined> = {
-  '017': ({ material }) => material.used ? 'angel' : undefined,
+const objectCues: Record<
+  string,
+  (context: ObjectContext, message: string) => 'dice' | 'angel' | undefined
+> = {
+  '017': ({ material }) => (material.used ? 'angel' : undefined),
   '025': () => 'dice',
 }
 
@@ -102,8 +113,11 @@ function useMaterialObject(context: ObjectContext) {
   const before = materialSnapshot(context)
   const message = objectEffects[context.material.id](context)
   if (before.state !== materialSnapshot(context).state)
-    emitMaterial(context, { action: objectLabel(context.material.id) ?? '', result: message },
-      { from, before: before.stock })
+    emitMaterial(
+      context,
+      { action: objectLabel(context.material.id) ?? '', result: message },
+      { from, before: before.stock },
+    )
   return message
 }
 
@@ -125,7 +139,11 @@ function reportObjectCue(
 ) {
   const cue = objectCues[context.material.id]?.(context, message)
   if (cue === 'dice' && (previous.luck || !context.book.luck)) return
-  if (cue) context.stage?.emit(cue, context.material.id, { from: previous.from, variant: context.book.luck })
+  if (cue)
+    context.stage?.emit(cue, context.material.id, {
+      from: previous.from,
+      variant: context.book.luck,
+    })
 }
 
 export function dispelWithNecklace(context: SpellContext) {
@@ -135,13 +153,22 @@ export function dispelWithNecklace(context: SpellContext) {
   const selected = book.free.find(({ key }) => key === copy.key)
   if (!selected || !belowLimit(book, copy.original))
     return 'Il faut une poche libre et une place sous le plafond de la carte d’origine.'
-  return presentSpell({ ...context, stage: equipmentStage({ ...context, material: { ...copy, id: '084' }, heal: () => false }), copy: { key: -1, id: '1024' }, target: 'self' }, () => {
-    const previous = copy.id
-    selected.id = copy.original!
-    selected.original = undefined
-    selected.corrupt = undefined
-    return `Le Collier dissipe ${titleOf(previous)}. ${titleOf(selected.id)} réapparaît.`
-  }, true)
+  return presentSpell(
+    {
+      ...context,
+      stage: equipmentStage({ ...context, material: { ...copy, id: '084' }, heal: () => false }),
+      copy: { key: -1, id: '1024' },
+      target: 'self',
+    },
+    () => {
+      const previous = copy.id
+      selected.id = copy.original!
+      selected.original = undefined
+      selected.corrupt = undefined
+      return `Le Collier dissipe ${titleOf(previous)}. ${titleOf(selected.id)} réapparaît.`
+    },
+    true,
+  )
 }
 
 export function objectLabel(id: string) {

@@ -10,7 +10,17 @@
 
   type GuidedArrival = ReturnType<typeof guidedMapArrival>
 
-  let { position, bridgeOpen, onWalk, onTravel, onSector, onLocalWalk, onTerrain, docked = false, guidedArrival }: {
+  let {
+    position,
+    bridgeOpen,
+    onWalk,
+    onTravel,
+    onSector,
+    onLocalWalk,
+    onTerrain,
+    docked = false,
+    guidedArrival,
+  }: {
     position: Point
     bridgeOpen: boolean
     onWalk: (id: PlaceId) => void
@@ -103,7 +113,24 @@
 {/if}
 
 <style>
-  .map-content { margin-top: 6px; border: 1px solid #e8d0a97a; border-radius: .5rem; background: #132120f5; color: #fff1d2; }
-  .map-switch { padding: .45rem .6rem 0; }
-  .map-switch button { font: inherit; font-size: .8rem; color: inherit; background: #293d37; border: 1px solid #818a75; border-radius: .3rem; padding: .3rem .5rem; cursor: pointer; }
+  .map-content {
+    margin-top: 6px;
+    border: 1px solid #e8d0a97a;
+    border-radius: 0.5rem;
+    background: #132120f5;
+    color: #fff1d2;
+  }
+  .map-switch {
+    padding: 0.45rem 0.6rem 0;
+  }
+  .map-switch button {
+    font: inherit;
+    font-size: 0.8rem;
+    color: inherit;
+    background: #293d37;
+    border: 1px solid #818a75;
+    border-radius: 0.3rem;
+    padding: 0.3rem 0.5rem;
+    cursor: pointer;
+  }
 </style>

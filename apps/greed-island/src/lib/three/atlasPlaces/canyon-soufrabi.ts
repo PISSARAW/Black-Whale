@@ -194,7 +194,7 @@ function fractures() {
 export function build(): THREE.Group {
   const { root, mesh, ovoid } = atlasKit()
   root.name = 'Canyon près de Soufrabi'
-  mesh('canyon-floor', floorGeometry, '#d8b073', [0, 0, 0])
+  mesh('canyon-floor', floorGeometry, { color: '#d8b073', at: [0, 0, 0] })
   root.add(cliff(ochreWall, -1), cliff(violetWall, 1), fractures())
 
   const scree = [
@@ -231,12 +231,10 @@ export function build(): THREE.Group {
   const violet = ['#897083', '#755b6f', '#a0818a']
   for (const [index, [x, z, size]] of scree.entries()) {
     const palette = x < 0 ? ochre : violet
-    const stone = ovoid(
-      palette[index % palette.length],
-      [size, size * 0.8, size * 0.69],
-      [x, size * 0.45, z],
-      true,
-    )
+    const stone = ovoid(palette[index % palette.length], [size, size * 0.8, size * 0.69], {
+      at: [x, size * 0.45, z],
+      angular: true,
+    })
     stone.rotation.set(index * 0.29, index * 1.47, 0.12)
   }
   return root

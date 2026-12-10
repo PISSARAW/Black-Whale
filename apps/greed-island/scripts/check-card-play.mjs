@@ -20,10 +20,11 @@ try {
   const { cities, materialPlaces } = await load('locations')
   const { cast } = await load('spells')
   const { gainInScene, sceneArtifacts, exposeInScene } = await load('effects/stage')
-  const { actionForArtifact, aimAt, alternateArtifact, completeAim } = await load('effects/worldActions')
+  const { actionForArtifact, aimAt, alternateArtifact, completeAim } =
+    await load('effects/worldActions')
   const { settleField } = await load('effects/play')
   const { day, hour } = await load('effects/state')
-  const cards = catalogue.filter(({category}) => category === 'specified' || category === 'free')
+  const cards = catalogue.filter(({ category }) => category === 'specified' || category === 'free')
   assert.equal(cards.length, 144)
   const failures = []
   const browserFixtures = []
@@ -34,16 +35,30 @@ try {
     const cues = []
     const now = Date.now()
     const context = {
-      book, city, position, now, heal: () => true,
-      travel(point) { context.position = point },
-      visitSite(site) { context.site = site },
-      showSite(site) { context.shown = site },
-      leave() { book.outside = true },
+      book,
+      city,
+      position,
+      now,
+      heal: () => true,
+      travel(point) {
+        context.position = point
+      },
+      visitSite(site) {
+        context.site = site
+      },
+      showSite(site) {
+        context.shown = site
+      },
+      leave() {
+        book.outside = true
+      },
       stage: {
         locate(reach = 1.4) {
           return { sector: context.sector, point: { x: position.x + reach, y: position.y } }
         },
-        emit(kind, id, presentation) { cues.push({ kind, id, ...presentation }) },
+        emit(kind, id, presentation) {
+          cues.push({ kind, id, ...presentation })
+        },
         revision: () => cues.length,
       },
     }
@@ -67,9 +82,10 @@ try {
   function lottery(ctx, id) {
     const previous = Math.random
     const { book } = ctx
-    const pool = cards.filter(({ id: candidate }) => ![
-      '000', '002', '017', '075', '084', '102', '110', '163', '263', '266',
-    ].includes(candidate))
+    const pool = cards.filter(
+      ({ id: candidate }) =>
+        !['000', '002', '017', '075', '084', '102', '110', '163', '263', '266'].includes(candidate),
+    )
     const index = pool.findIndex((entry) => entry.id === id)
     assert.notEqual(index, -1, 'Acquisition hors loterie à spécifier')
     const copy = inventory.allocate(book, '1032')
@@ -77,7 +93,9 @@ try {
     try {
       Math.random = () => (index + 0.5) / pool.length
       cast({ ...ctx, copy, target: 'self', detail: '' })
-    } finally { Math.random = previous }
+    } finally {
+      Math.random = previous
+    }
     return book.free.find((item) => item.key === copy.key && item.id === id)
   }
 
@@ -95,13 +113,17 @@ try {
         Math.random = () => value
         if (activities.lotteryResult(input) === id) return value
       }
-    } finally { Math.random = previous }
+    } finally {
+      Math.random = previous
+    }
     throw new Error(`Carte absente du tirage préparé · ${id}`)
   }
 
   const obtain = {
     '000': ({ book, now }) => {
-      book.specified = imposed.filter(({ id }) => id !== '000').map(({ id }) => inventory.allocate(book, id))
+      book.specified = imposed
+        .filter(({ id }) => id !== '000')
+        .map(({ id }) => inventory.allocate(book, id))
       challenges.rulerInvitation(book, 3, now)
       const invitation = book.pending.pop()
       assert.equal(invitation?.id, '110')
@@ -130,21 +152,23 @@ try {
     '075': ({ context, now }) => village(context, now),
     '083': ({ book, now }) => contest(book, '083', now),
     '084': ({ book, now }) => contest(book, '084', now),
-    '102': ({ book, now }) => exchangeFor(book, now, true),
-    '110': ({ book, now }) => {
+    102: ({ book, now }) => exchangeFor(book, now, true),
+    110: ({ book, now }) => {
       assert.match(challenges.rulerInvitation(book, 3, now), /incomplet/)
-      book.specified = imposed.filter(({ id }) => id !== '000').map(({ id }) => inventory.allocate(book, id))
+      book.specified = imposed
+        .filter(({ id }) => id !== '000')
+        .map(({ id }) => inventory.allocate(book, id))
       challenges.rulerInvitation(book, 3, now)
     },
-    '163': ({ book, now }) => villagers(book, now),
-    '263': ({ context, now }) => village(context, now),
-    '266': ({ book, now }) => {
+    163: ({ book, now }) => villagers(book, now),
+    263: ({ context, now }) => village(context, now),
+    266: ({ book, now }) => {
       book.jenny = activities.passagePrice
       activities.buyPassage(book, now)
       assert.equal(book.jenny, 0)
     },
-    '10388': ({ book, now }) => challenges.rescueGoldGirl(book, 5, now),
-    '1217': ({ book, now }) => {
+    10388: ({ book, now }) => challenges.rescueGoldGirl(book, 5, now),
+    1217: ({ book, now }) => {
       activities.beginMeal(book, now)
       for (let i = 1; i < 4; i++) activities.takeBite(book, now + i * 1000)
     },
@@ -196,14 +220,23 @@ try {
     if (obtain[id]) {
       obtain[id](test)
       if (id === '263') return inventory.owned(book).find((copy) => copy.id === id)
-      return store(ctx, book.pending.find((copy) => copy.id === id), id)
+      return store(
+        ctx,
+        book.pending.find((copy) => copy.id === id),
+        id,
+      )
     }
-    const natural = sceneArtifacts(book).find((prop) =>
-      prop.id === id && (prop.wild || prop.station === 'gather'))
+    const natural = sceneArtifacts(book).find(
+      (prop) => prop.id === id && (prop.wild || prop.station === 'gather'),
+    )
     if (['21449', '25003', '25008'].includes(id)) assert.equal(natural?.station, 'gather')
     if (natural) {
       actionForArtifact(ctx, natural, () => {}).run()
-      return store(ctx, book.pending.find((copy) => copy.id === id), id)
+      return store(
+        ctx,
+        book.pending.find((copy) => copy.id === id),
+        id,
+      )
     }
     return lottery(ctx, id)
   }
@@ -212,13 +245,17 @@ try {
     const { context: ctx, book } = test
     let aiming
     const entry = spec.alternate ? alternateArtifact : actionForArtifact
-    const interact = entry(ctx, source, (aim) => { aiming = aim })
+    const interact = entry(ctx, source, (aim) => {
+      aiming = aim
+    })
     assert.ok(interact, 'Pas d’action depuis l’objet')
     const result = interact.run()
     if (spec.targetKeys) {
       for (const key of spec.targetKeys) {
         assert.ok(aiming, 'Le ciblage ne s’ouvre pas')
-        const prop = sceneArtifacts(book, ctx.sector).find((item) => item.key === key || item.copyKey === key)
+        const prop = sceneArtifacts(book, ctx.sector).find(
+          (item) => item.key === key || item.copyKey === key,
+        )
         assert.ok(prop, `Cible ${key} absente`)
         const step = aimAt(book, aiming, prop)
         if (step.aim) aiming = step.aim
@@ -227,7 +264,9 @@ try {
     }
     if (aiming?.input)
       return completeAim(ctx, aiming, { target: spec.target ?? '', detail: spec.detail ?? '' })
-    const choice = sceneArtifacts(book, ctx.sector).find((item) => item.choice?.value === spec.target)
+    const choice = sceneArtifacts(book, ctx.sector).find(
+      (item) => item.choice?.value === spec.target,
+    )
     if (choice?.choice) return actionForArtifact(ctx, choice, () => {}).run()
     return result
   }
@@ -241,14 +280,27 @@ try {
       const spec = cardFixture(test, id, { inventory, activities, hour, day })
       if (process.env.GREED_CARD_FIXTURES) {
         const { target, detail, targetKeys, equip, equipOnly, finish } = spec
-        const route = obtain[id] ? 'quest'
-          : monsters.some((c) => c.id === id) || ['21449','25003','25008'].includes(id) ? 'ground' : 'lottery'
+        const route = obtain[id]
+          ? 'quest'
+          : monsters.some((c) => c.id === id) || ['21449', '25003', '25008'].includes(id)
+            ? 'ground'
+            : 'lottery'
         const roll = route === 'lottery' ? browserLotteryRoll(book, id, copy.key) : undefined
         browserFixtures.push({
-          id, key: copy.key, name, book: structuredClone(book),
-          route, roll,
+          id,
+          key: copy.key,
+          name,
+          book: structuredClone(book),
+          route,
+          roll,
           present: spec.present?.map(({ key }) => key),
-          site: materialPlaces[id], target, detail, targetKeys, equip, equipOnly, finish,
+          site: materialPlaces[id],
+          target,
+          detail,
+          targetKeys,
+          equip,
+          equipOnly,
+          finish,
         })
       }
       gainInScene(context, copy)
@@ -259,8 +311,9 @@ try {
       if (id === '003') material.started = now - 121_000
       spec.prepare?.({ book, material, context })
       spec.present?.forEach((shown) => exposeInScene(book, shown, context.stage))
-      let source = sceneArtifacts(book, context.sector).find((item) =>
-        item.key === material.key || item.materialKey === material.key)
+      let source = sceneArtifacts(book, context.sector).find(
+        (item) => item.key === material.key || item.materialKey === material.key,
+      )
       assert.ok(source, 'Objet ou station absent du décor')
       if (spec.equip) {
         execute(test, source, {})
@@ -293,26 +346,37 @@ try {
       }
       const baseline = cues.length
       const message = execute(test, source, spec)
-      assert.ok(cues.length > baseline, `Pas de manifestation après l’action (${message ?? 'sans résultat'})`)
+      assert.ok(
+        cues.length > baseline,
+        `Pas de manifestation après l’action (${message ?? 'sans résultat'})`,
+      )
       verifyOutcome(test, id, material)
       if (spec.finish) {
         settleField(book, now + spec.finish, context.stage)
         spec.after?.(book, material)
       }
       verifyNextStep(test, { id, material }, (next, alternate) => {
-        source = sceneArtifacts(book, context.sector).find((item) =>
-          item.key === material.key || item.materialKey === material.key)
+        source = sceneArtifacts(book, context.sector).find(
+          (item) => item.key === material.key || item.materialKey === material.key,
+        )
         assert.ok(source)
         return execute(test, source, { ...next, alternate })
       })
-      console.log(`${id}\t${name}\t${obtain[id] ? 'quête/échange' : monsters.some((c) => c.id === id) ? 'capture' : ['21449','25003','25008'].includes(id) ? 'terrain' : 'loterie'}\t${message ?? 'dans le décor'}`)
-    } catch (error) { failures.push(`${id} ${name} · ${error.message}`) }
+      console.log(
+        `${id}\t${name}\t${obtain[id] ? 'quête/échange' : monsters.some((c) => c.id === id) ? 'capture' : ['21449', '25003', '25008'].includes(id) ? 'terrain' : 'loterie'}\t${message ?? 'dans le décor'}`,
+      )
+    } catch (error) {
+      failures.push(`${id} ${name} · ${error.message}`)
+    }
   }
 
   if (failures.length) console.error(failures.join('\n'))
   assert.equal(failures.length, 0, 'Parcours incomplets')
   await verifyCardRules(load, rig)
   console.log('Refus, plafonds, échéances et combinaisons vérifiés.')
-  if (process.env.GREED_CARD_FIXTURES) writeFileSync(process.env.GREED_CARD_FIXTURES, JSON.stringify(browserFixtures))
+  if (process.env.GREED_CARD_FIXTURES)
+    writeFileSync(process.env.GREED_CARD_FIXTURES, JSON.stringify(browserFixtures))
   console.log(`${cards.length} parcours acquisition → rangement → Gain → action terrain vérifiés.`)
-} finally { await server.close() }
+} finally {
+  await server.close()
+}

@@ -180,7 +180,11 @@ function nextCandidate(queue: Candidate[]) {
   return next
 }
 
-function seedGridSearch(grid: RouteGrid, starts: number[], { from, to }: Pick<Segment, 'from' | 'to'>) {
+function seedGridSearch(
+  grid: RouteGrid,
+  starts: number[],
+  { from, to }: Pick<Segment, 'from' | 'to'>,
+) {
   const previous = new Int32Array(grid.columns * grid.rows)
   const lengths = new Float64Array(previous.length).fill(Infinity)
   const queue: Candidate[] = []
@@ -251,7 +255,12 @@ export function routeThroughStreets({ from, to, bridgeOpen, extra }: Route) {
   const right = Math.max(from.x, to.x) + detour
   const top = Math.min(from.y, to.y) - detour * aspect
   const bottom = Math.max(from.y, to.y) + detour * aspect
-  const shoulders = [[0.08, 0], [-0.08, 0], [0, 0.08], [0, -0.08]]
+  const shoulders = [
+    [0.08, 0],
+    [-0.08, 0],
+    [0, 0.08],
+    [0, -0.08],
+  ]
   const shoulderIsClear: PointClearance = (start, point) => {
     if (point.x < left || point.x > right || point.y < top || point.y > bottom) return false
     if (extra && !extra(start, point)) return false
@@ -259,8 +268,10 @@ export function routeThroughStreets({ from, to, bridgeOpen, extra }: Route) {
     if (distance(point, from) < 0.22 || distance(point, to) < 0.22) return true
     return shoulders.every(([x, z]) => walkable(offset(point, x, z), bridgeOpen))
   }
-  return routeWithClearance({ from, to, bridgeOpen, extra: shoulderIsClear }, streetGrids)
-    ?? routeWithClearance({ from, to, bridgeOpen, extra })
+  return (
+    routeWithClearance({ from, to, bridgeOpen, extra: shoulderIsClear }, streetGrids) ??
+    routeWithClearance({ from, to, bridgeOpen, extra })
+  )
 }
 
 export function routeWithClearance({ from, to, bridgeOpen, extra }: Route, grids = routeGrids) {

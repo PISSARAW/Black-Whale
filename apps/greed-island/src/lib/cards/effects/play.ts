@@ -105,20 +105,21 @@ function beginBirthCycle(field: ObjectContext['book']['field'], job: Course) {
   })
 }
 
-const specialCourses: Record<string, (field: ObjectContext['book']['field'], job: Course) => void> = {
-  delivery(field, { delivery }) {
-    if (delivery)
-      field.props = field.props.filter(({ key }) => key !== delivery.key).concat(delivery)
-  },
-  repair(field, job) {
-    field.fields[`repair:${job.value}`] = 'prêt'
-  },
-  grossesse: beginBirthCycle,
-  letter(field, job) {
-    resource(field, 'letters', 1)
-    field.fields[`courrier:${job.key}`] = field.fields[`affiche:${job.key}`] = job.value ?? ''
-  },
-}
+const specialCourses: Record<string, (field: ObjectContext['book']['field'], job: Course) => void> =
+  {
+    delivery(field, { delivery }) {
+      if (delivery)
+        field.props = field.props.filter(({ key }) => key !== delivery.key).concat(delivery)
+    },
+    repair(field, job) {
+      field.fields[`repair:${job.value}`] = 'prêt'
+    },
+    grossesse: beginBirthCycle,
+    letter(field, job) {
+      resource(field, 'letters', 1)
+      field.fields[`courrier:${job.key}`] = field.fields[`affiche:${job.key}`] = job.value ?? ''
+    },
+  }
 
 function settleCourse(field: ObjectContext['book']['field'], job: Course) {
   if (job.event.startsWith('stock:')) {

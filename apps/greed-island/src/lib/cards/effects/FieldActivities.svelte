@@ -4,8 +4,12 @@
   import { reward } from '../activities'
   import { catchFish, dealHands, monsters, resolvePoker, sellResource } from './encounters'
 
-  let { book, site, report, stage }: { book: Book; site: string; report: (message: string) => void; stage?: CardStage } =
-    $props()
+  let {
+    book,
+    site,
+    report,
+    stage,
+  }: { book: Book; site: string; report: (message: string) => void; stage?: CardStage } = $props()
   let encounter = $state<(typeof monsters)[number]>()
   let hand = $state<ReturnType<typeof dealHands>>()
   let compared = $state(false)

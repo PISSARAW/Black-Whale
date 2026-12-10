@@ -27,6 +27,7 @@ Le hameau se trouve dans le secteur boisé traversé après Antokiba et avant le
 ## Placement et limites
 
 L’aller donne l’ordre Antokiba, forêt, hameau, lisière puis canyon. Le raccord de la clairière des faux bandits au seuil de la pièce passe par une coupe dans les trois versions. Le tracé des chemins internes, la distance jusqu’au canyon, le nombre total de bâtiments, la distribution derrière la pièce et l’orientation de son entrée restent à établir. Au chapitre 170, la carte 075 est discutée entre équipes après la quête. Ce passage documente son rôle dans le récit. Les vues des chapitres 135 et 153 fournissent les repères architecturaux du hameau. [VIZ, ch. 170](https://www.viz.com/shonenjump/hunter-x-hunter-chapter-170/chapter/10351)
+
 ## Visite dans Greed Island
 
 Le chemin de la clairière rejoint la porte sous l’auvent. Depuis le seuil, les poutres et les baies à grille encadrent le couchage bas et sa couverture quadrillée. Le plancher reste dégagé entre le couchage et la zone de rassemblement des habitants. Le tracé du chemin et la disposition du mobilier secondaire sont des choix de reconstruction.

@@ -43,14 +43,15 @@ function fortune(context: ObjectContext, terms: typeof errant) {
   return recordMoment(context, `${terms.source} · fortune portée au compte de l’expédition.`)
 }
 
-const withdrawFortune = (terms: typeof errant) => action('Prendre 10 000 J sur la fortune', (context) => {
-  const { book, material } = context
-  if (!material.uses || (book.field.stock[terms.bank] ?? 0) < 10_000)
-    return 'Il n’y a plus de coupure disponible pour cette fortune.'
-  if (!changeBalance(book, 10_000)) return 'Libère une poche pour recevoir la coupure.'
-  resource(book.field, terms.bank, -10_000)
-  return recordMoment(context, 'Une coupure de 10 000 J rejoint tes poches libres.')
-})
+const withdrawFortune = (terms: typeof errant) =>
+  action('Prendre 10 000 J sur la fortune', (context) => {
+    const { book, material } = context
+    if (!material.uses || (book.field.stock[terms.bank] ?? 0) < 10_000)
+      return 'Il n’y a plus de coupure disponible pour cette fortune.'
+    if (!changeBalance(book, 10_000)) return 'Libère une poche pour recevoir la coupure.'
+    resource(book.field, terms.bank, -10_000)
+    return recordMoment(context, 'Une coupure de 10 000 J rejoint tes poches libres.')
+  })
 
 function weapons(context: ObjectContext, ids: string[]) {
   const { book } = context
@@ -64,7 +65,11 @@ function weapons(context: ObjectContext, ids: string[]) {
     return 'Le coup est porté. Le Collier du Paladin ou Forteresse neutralise son sort.'
   }
   const id = randomFrom(ids)!
-  return resolveEquipmentSpell({ ...context, stage: equipmentStage(context), copy: { key: context.material.key, id } })
+  return resolveEquipmentSpell({
+    ...context,
+    stage: equipmentStage(context),
+    copy: { key: context.material.key, id },
+  })
 }
 
 export const equipmentEffects: Effects = {
@@ -104,7 +109,10 @@ export const equipmentEffects: Effects = {
       )
     }),
   ],
-  '076': [action('Accepter la fortune et l’errance', (context) => fortune(context, errant)), withdrawFortune(errant)],
+  '076': [
+    action('Accepter la fortune et l’errance', (context) => fortune(context, errant)),
+    withdrawFortune(errant),
+  ],
   '077': [
     action(
       'Recevoir les spécialistes de la beauté',
@@ -125,7 +133,10 @@ export const equipmentEffects: Effects = {
       ],
     ),
   ],
-  '078': [action('Accepter la fortune et la solitude', (context) => fortune(context, lonely)), withdrawFortune(lonely)],
+  '078': [
+    action('Accepter la fortune et la solitude', (context) => fortune(context, lonely)),
+    withdrawFortune(lonely),
+  ],
   '079': [
     action(
       'Offrir le diamant en demandant la main',

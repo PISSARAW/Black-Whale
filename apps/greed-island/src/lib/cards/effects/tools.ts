@@ -74,8 +74,7 @@ export const toolEffects: Effects = {
       'Porter la pierre sans interruption',
       (context) => {
         if (!context.target) return 'Choisis l’une des deux variétés.'
-        if (context.book.field.fields.grossesse)
-          return 'Une grossesse est déjà en cours.'
+        if (context.book.field.fields.grossesse) return 'Une grossesse est déjà en cours.'
         if (context.book.field.jobs.some(({ key }) => key === context.material.key))
           return 'La pierre est déjà portée.'
         return queue(
@@ -125,7 +124,11 @@ export const toolEffects: Effects = {
           : /explorer|carte|masadora/i
         const recommended = values.find((value) => priority.test(value)) ?? randomFrom(values)!
         writeField(context, 'balance', recommended)
-        writeField(context, `plateau:${context.material.key}`, recommended === values[0] ? 'gauche' : 'droite')
+        writeField(
+          context,
+          `plateau:${context.material.key}`,
+          recommended === values[0] ? 'gauche' : 'droite',
+        )
         return recordMoment(context, `La balance penche vers « ${recommended} ».`)
       },
       [{ label: 'Première option' }, { label: 'Deuxième option' }],

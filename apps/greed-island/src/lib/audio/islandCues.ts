@@ -113,7 +113,9 @@ export function makeIslandCuePlayer(context: AudioContext, into: AudioNode, nois
     else if (cue === 'seal-opened') openSeal(context, into, { noise, at })
     else {
       const mermaid = cue === 'mermaid-song'
-      const melody = mermaid ? [659.25, 783.99, 880, 783.99, 698.46, 659.25] : [523.25, 587.33, 659.25, 587.33]
+      const melody = mermaid
+        ? [659.25, 783.99, 880, 783.99, 698.46, 659.25]
+        : [523.25, 587.33, 659.25, 587.33]
       for (const [index, hz] of melody.entries()) {
         tone(context, into, {
           at: at + index * (mermaid ? 0.21 : 0.13),

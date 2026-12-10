@@ -120,13 +120,18 @@ function addTreeLine({ tube, ovoid }: ReturnType<typeof atlasKit>) {
       const z = -4.7 - row * 2.28 + Math.cos(index * 2.4) * 0.58
       const height = 3.65 + 1.4 * (0.5 + 0.5 * Math.sin(index * 2.8 + row))
       const y = ground(x, z)
-      tube(row ? '#647870' : '#46574c', 0.13, 0.25, height, [x, y + height / 2, z], 7)
-      ovoid(
-        crowns[(index + row * 2) % crowns.length],
-        [1.32, 0.89 + height * 0.12, 1.18],
-        [x + 0.16, y + height - 0.13, z],
-        true,
-      )
+      tube({
+        color: row ? '#647870' : '#46574c',
+        top: 0.13,
+        bottom: 0.25,
+        height,
+        at: [x, y + height / 2, z],
+        sides: 7,
+      })
+      ovoid(crowns[(index + row * 2) % crowns.length], [1.32, 0.89 + height * 0.12, 1.18], {
+        at: [x + 0.16, y + height - 0.13, z],
+        angular: true,
+      })
     }
   }
 }
@@ -136,20 +141,32 @@ function addForegroundTree({ tube, ovoid }: ReturnType<typeof atlasKit>) {
   const z = 0.59
   const y = ground(x, z)
   const bark = '#41433a'
-  const foot = tube(bark, 0.63, 1.04, 1.35, [x, y + 0.67, z], 9)
+  const foot = tube({
+    color: bark,
+    top: 0.63,
+    bottom: 1.04,
+    height: 1.35,
+    at: [x, y + 0.67, z],
+    sides: 9,
+  })
   foot.rotation.y = 0.13
-  const trunk = tube(bark, 0.4, 0.65, 5.48, [x + 0.18, y + 4.07, z - 0.17], 9)
+  const trunk = tube({
+    color: bark,
+    top: 0.4,
+    bottom: 0.65,
+    height: 5.48,
+    at: [x + 0.18, y + 4.07, z - 0.17],
+    sides: 9,
+  })
   trunk.rotation.set(-0.06, 0.13, -0.07)
   for (let index = 0; index < 5; index++) {
     const angle = 0.31 + (index * Math.PI * 2) / 5
     const rootX = x + Math.cos(angle) * 0.92
     const rootZ = z + Math.sin(angle) * 0.83
-    const root = ovoid(
-      index % 2 ? '#4a4b3b' : bark,
-      [1.11, 0.28, 0.31],
-      [rootX, ground(rootX, rootZ) + 0.13, rootZ],
-      true,
-    )
+    const root = ovoid(index % 2 ? '#4a4b3b' : bark, [1.11, 0.28, 0.31], {
+      at: [rootX, ground(rootX, rootZ) + 0.13, rootZ],
+      angular: true,
+    })
     root.rotation.y = -angle
   }
   const branches: { start: Point; end: Point }[] = [
@@ -162,11 +179,18 @@ function addForegroundTree({ tube, ovoid }: ReturnType<typeof atlasKit>) {
     const end = new THREE.Vector3(...branch.end)
     const center = start.clone().lerp(end, 0.5)
     const direction = end.clone().sub(start)
-    const limb = tube(bark, 0.13, 0.33, direction.length(), center.toArray(), 7)
+    const limb = tube({
+      color: bark,
+      top: 0.13,
+      bottom: 0.33,
+      height: direction.length(),
+      at: center.toArray(),
+      sides: 7,
+    })
     limb.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize())
-    ovoid('#3c5745', [1.91, 1.08, 1.6], end.toArray(), true)
+    ovoid('#3c5745', [1.91, 1.08, 1.6], { at: end.toArray(), angular: true })
   }
-  ovoid('#4c624b', [2.4, 1.22, 1.96], [x + 0.2, y + 7.16, z - 0.35], true)
+  ovoid('#4c624b', [2.4, 1.22, 1.96], { at: [x + 0.2, y + 7.16, z - 0.35], angular: true })
 }
 
 function addBankGrass({ root }: ReturnType<typeof atlasKit>) {
@@ -292,8 +316,7 @@ export function build(onTerrain = false): THREE.Group {
           bevelEnabled: false,
         }).rotateX(-Math.PI / 2)
       },
-      '#414641',
-      [0, baseY - 0.34, 0],
+      { color: '#414641', at: [0, baseY - 0.34, 0] },
     )
   if (!onTerrain) addTerrain(kit)
   addTreeLine(kit)

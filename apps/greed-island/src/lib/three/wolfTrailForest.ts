@@ -23,7 +23,14 @@ function addRoots(kit: Kit, { center, radius }: Tree, index: number) {
     tip.y -= 0.025
     const mid = start.clone().lerp(tip, 0.52)
     kit
-      .tube(bark, radius * 0.28, 0.023, start.distanceTo(tip), mid.toArray(), 6)
+      .tube({
+        color: bark,
+        top: radius * 0.28,
+        bottom: 0.023,
+        height: start.distanceTo(tip),
+        at: mid.toArray(),
+        sides: 6,
+      })
       .quaternion.setFromUnitVectors(up, start.sub(tip).normalize())
   }
 }
@@ -32,8 +39,22 @@ function forestTree(tree: Tree, index: number) {
   const kit = atlasKit()
   const { center, radius, height } = tree
   kit.root.position.copy(worldPoint(center))
-  kit.tube(bark, radius * 0.73, radius * 1.36, height * 0.18, [0, height * 0.075, 0], 8)
-  const trunk = kit.tube(bark, radius * 0.44, radius * 0.82, height * 0.7, [0, height * 0.47, 0], 8)
+  kit.tube({
+    color: bark,
+    top: radius * 0.73,
+    bottom: radius * 1.36,
+    height: height * 0.18,
+    at: [0, height * 0.075, 0],
+    sides: 8,
+  })
+  const trunk = kit.tube({
+    color: bark,
+    top: radius * 0.44,
+    bottom: radius * 0.82,
+    height: height * 0.7,
+    at: [0, height * 0.47, 0],
+    sides: 8,
+  })
   trunk.rotation.z = Math.sin(index * 2.45) * 0.048
   trunk.castShadow = true
   addRoots(kit, tree, index)
@@ -43,8 +64,10 @@ function forestTree(tree: Tree, index: number) {
     const crown = kit.ovoid(
       leaves[(index + tier) % leaves.length],
       [span, height * 0.145, span * 0.84],
-      [Math.sin(angle) * 0.76, height * (0.68 + tier * 0.11), Math.cos(angle) * 0.72],
-      true,
+      {
+        at: [Math.sin(angle) * 0.76, height * (0.68 + tier * 0.11), Math.cos(angle) * 0.72],
+        angular: true,
+      },
     )
     crown.rotation.y = angle
     crown.castShadow = true

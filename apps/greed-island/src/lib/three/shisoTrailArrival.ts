@@ -74,9 +74,17 @@ function prairieEdges(kit: Kit, base: number) {
       const pz = z + (random() - 0.5) * 0.98
       const y = groundHeight(offset(shisoMarketGate, px, pz)) - base
       const height = 0.16 + random() * 0.28
-      kit.tube('#657749', 0.005, 0.023, height, [px, y + height * 0.43, pz], 4).rotation.z =
-        (random() - 0.5) * 0.29
-      kit.ovoid(tuft % 2 ? '#f0d7a2' : '#cda888', [0.038, 0.022, 0.036], [px, y + height, pz])
+      kit.tube({
+        color: '#657749',
+        top: 0.005,
+        bottom: 0.023,
+        height,
+        at: [px, y + height * 0.43, pz],
+        sides: 4,
+      }).rotation.z = (random() - 0.5) * 0.29
+      kit.ovoid(tuft % 2 ? '#f0d7a2' : '#cda888', [0.038, 0.022, 0.036], {
+        at: [px, y + height, pz],
+      })
     }
   }
 }

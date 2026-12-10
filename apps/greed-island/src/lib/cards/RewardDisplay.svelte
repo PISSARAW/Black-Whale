@@ -14,7 +14,11 @@
     const color = 0xb6856d
     oval(root, { at: [0, 0.18, 0.015], size: [0.46, 0.12, 0.27], color })
     for (const [index, x] of [-0.31, -0.15, 0.025, 0.19].entries()) {
-      const finger = oval(root, { at: [x, 0.22, -0.21], size: [0.073, 0.08, 0.25 - index * 0.024], color })
+      const finger = oval(root, {
+        at: [x, 0.22, -0.21],
+        size: [0.073, 0.08, 0.25 - index * 0.024],
+        color,
+      })
       finger.rotation.x = -0.39
     }
     const thumb = oval(root, { at: [0.36, 0.27, 0.17], size: [0.083, 0.074, 0.19], color })
@@ -25,10 +29,17 @@
     let renderer: THREE.WebGLRenderer
     try {
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
-    } catch { return }
+    } catch {
+      return
+    }
     const scene = new THREE.Scene()
     const model = makeCardModel({
-      key: -1, id, form: materialForm(id), name: titleOf(id), size: 1, point: { x: 0, y: 0 },
+      key: -1,
+      id,
+      form: materialForm(id),
+      name: titleOf(id),
+      size: 1,
+      point: { x: 0, y: 0 },
     })
     scene.add(model, new THREE.HemisphereLight(0xfff0ce, 0x386483, 2.8))
     if (id === '081') palm(model)
@@ -54,5 +65,9 @@
 </div>
 
 <style>
-  canvas { display: block; width: min(100%, 240px); height: auto; }
+  canvas {
+    display: block;
+    width: min(100%, 240px);
+    height: auto;
+  }
 </style>

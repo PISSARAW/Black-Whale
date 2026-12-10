@@ -1,4 +1,5 @@
 <script lang="ts">
+  import DirectionPad from './DirectionPad.svelte'
   import type { FieldProp } from './cards/effects/state'
   import { sceneArtifacts, type CardCue } from './cards/effects/stage'
   import { onMount, untrack, type Snippet } from 'svelte'
@@ -75,13 +76,6 @@
     d: 'right',
   }
 
-  const pad: { control: Control; symbol: string; label: string }[] = [
-    { control: 'forward', symbol: '↑', label: 'Avancer' },
-    { control: 'left', symbol: '←', label: 'Marcher à gauche' },
-    { control: 'back', symbol: '↓', label: 'Reculer' },
-    { control: 'right', symbol: '→', label: 'Marcher à droite' },
-  ]
-
   let canvas = $state<HTMLCanvasElement>()
   let pointer: { id: number; x: number; y: number; dragged: boolean } | undefined
   let trackingPoint: Point | undefined
@@ -91,7 +85,9 @@
   let artifacts = $derived(sceneArtifacts(expedition.book))
   let fallback = $state<IslandMap>()
   let surveying = $state(false)
-  let eyeLevel = $derived(!surveying && Boolean(trailViewAt(expedition.position) || visitRoomAt(expedition.position)))
+  let eyeLevel = $derived(
+    !surveying && Boolean(trailViewAt(expedition.position) || visitRoomAt(expedition.position)),
+  )
   let mouse = $state<'available' | 'locked' | 'tracking' | 'drag'>('available')
   let nen = $state.raw(createIslandNen())
   let nenMessage = $state('')
@@ -289,7 +285,10 @@
     if (event.button !== 0 || pointer) return
     if (mouse === 'locked') {
       const rect = event.currentTarget.getBoundingClientRect()
-      const artifact = controller?.pickArtifact(rect.left + rect.width / 2, rect.top + rect.height / 2)
+      const artifact = controller?.pickArtifact(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2,
+      )
       if (artifact) onArtifactUse?.(artifact)
       return
     }
@@ -401,19 +400,19 @@
 
 {#if mode === 'map'}
   <div class="map-stage">
-  <p class="map-mode" role="status">Choisis une destination sur le plan jouable.</p>
-  <IslandMap
-    bind:this={fallback}
-    position={expedition.position}
-    bridgeOpen={expedition.bridgeOpen}
-    effect={interactionEffect}
-    onMove={moveOnMap}
-    {onInteract}
-    {onBlocked}
-    {onSector}
-  />
-  {#if action}<div class="map-interaction">{@render interactionButton()}</div>{/if}
-  {@render fieldControls?.()}
+    <p class="map-mode" role="status">Choisis une destination sur le plan jouable.</p>
+    <IslandMap
+      bind:this={fallback}
+      position={expedition.position}
+      bridgeOpen={expedition.bridgeOpen}
+      effect={interactionEffect}
+      onMove={moveOnMap}
+      {onInteract}
+      {onBlocked}
+      {onSector}
+    />
+    {#if action}<div class="map-interaction">{@render interactionButton()}</div>{/if}
+    {@render fieldControls?.()}
   </div>
 {:else}
   <div
@@ -451,22 +450,18 @@
       <button class="survey-control" type="button" aria-pressed={surveying} onclick={toggleSurvey}>
         Vue aérienne
       </button>
-      <LocationMap docked position={expedition.position} bridgeOpen={expedition.bridgeOpen} {guidedArrival}
-        onWalk={goTo} onTravel={travelTo} onLocalWalk={walkFromMap} {onSector} />
+      <LocationMap
+        docked
+        position={expedition.position}
+        bridgeOpen={expedition.bridgeOpen}
+        {guidedArrival}
+        onWalk={goTo}
+        onTravel={travelTo}
+        onLocalWalk={walkFromMap}
+        {onSector}
+      />
 
-      <div class="direction-pad" role="group" aria-label="Déplacement tactile">
-        {#each pad as button (button.control)}
-          <button
-            type="button"
-            class={button.control}
-            aria-label={button.label}
-            onpointerdown={(event) => pressPad(event, button.control)}
-            onpointerup={releasePad}
-            onpointercancel={releasePad}
-            onlostpointercapture={releasePad}>{button.symbol}</button
-          >
-        {/each}
-      </div>
+      <DirectionPad press={pressPad} release={releasePad} />
       {#if action}<div class="scene-interaction">{@render interactionButton()}</div>{/if}
     {/if}
   </div>
@@ -496,5 +491,7 @@
 {/if}
 
 <style>
-  .map-stage { position: relative; }
+  .map-stage {
+    position: relative;
+  }
 </style>

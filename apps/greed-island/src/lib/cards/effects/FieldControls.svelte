@@ -5,15 +5,16 @@
   import MasterTrial from './MasterTrial.svelte'
   import CardDetail from '../CardDetail.svelte'
   import Conversation from './Conversation.svelte'
-  import { meet } from '../activities'
+  import FieldClock from './FieldClock.svelte'
   import { storePending, type Copy } from '../book'
   import { cardsByNumber, titleOf } from '../catalogue'
-  import { visiblePlayers, type SpellContext } from '../spellContext'
+  import type { SpellContext } from '../spellContext'
   import { materialPlaces } from '../locations'
   import type { Snippet } from 'svelte'
   import { exposeInScene, gainInScene } from './stage'
   import {
-    actionForArtifact, alternateArtifact,
+    actionForArtifact,
+    alternateArtifact,
     aimAt,
     aimPrompt,
     completeAim,
@@ -23,7 +24,7 @@
   import { closeWorldChoice } from './worldChoices'
   import { settledJob } from './materialPresentation'
   import { waitInField } from './play'
-  import { day, gameTime, hour, remainingTime, stockNames, type FieldProp } from './state'
+  import { remainingTime, type FieldProp } from './state'
 
   let {
     context,
@@ -50,8 +51,12 @@
   let aiming = $state.raw<WorldTarget>()
   let preparing = $state.raw<Copy>()
   let aimed = $state('')
-  let direct = $derived(nearby ? actionForArtifact({ ...context, heal }, nearby, beginAim) : undefined)
-  let alternate = $derived(nearby ? alternateArtifact({ ...context, heal }, nearby, beginAim) : undefined)
+  let direct = $derived(
+    nearby ? actionForArtifact({ ...context, heal }, nearby, beginAim) : undefined,
+  )
+  let alternate = $derived(
+    nearby ? alternateArtifact({ ...context, heal }, nearby, beginAim) : undefined,
+  )
   let box = $state<HTMLElement>()
   let toggleButton = $state<HTMLButtonElement>()
   let book = $derived(context.book)
@@ -63,9 +68,7 @@
   let copy = $derived(pocketItems.find(({ key }) => key === selected))
   let material = $derived(objects.find(({ key }) => key === selected))
   let card = $derived(cardsByNumber.get((material ?? copy)?.id ?? ''))
-  let time = $derived(gameTime(book.field, context.now))
   let next = $derived(book.field.jobs.toSorted((a, b) => a.due - b.due)[0])
-  let players = $derived(visiblePlayers(context))
   let contact = $derived(
     book.contact && book.contact.until > context.now ? book.contact : undefined,
   )
@@ -200,7 +203,14 @@
         >{/if}
     </button>
     {#if activities && !open && !aiming && !preparing}
-      <button type="button" class="field-toggle field-activities" onclick={() => { mode = 'lieu'; open = true }}>
+      <button
+        type="button"
+        class="field-toggle field-activities"
+        onclick={() => {
+          mode = 'lieu'
+          open = true
+        }}
+      >
         Activités du lieu
       </button>
     {/if}
@@ -211,7 +221,11 @@
           : (direct?.label ?? `Interagir · ${nearby.name}`)} <kbd>E</kbd>
       </button>
     {/if}
-    {#if alternate && !open && !aiming && !preparing}<button class="field-object" type="button" onclick={() => report(alternate?.run() ?? '')}>{alternate.label}</button>{/if}
+    {#if alternate && !open && !aiming && !preparing}<button
+        class="field-object"
+        type="button"
+        onclick={() => report(alternate?.run() ?? '')}>{alternate.label}</button
+      >{/if}
     {#if (aiming && !aiming.input) || preparing}
       <p class="aim-instruction" role="status">
         {aiming ? aimPrompt(aiming) : 'Clique sur un joueur à portée dans le décor.'}
@@ -243,7 +257,9 @@
         {#if nearRazor}<button aria-pressed={mode === 'maitre'} onclick={() => (mode = 'maitre')}
             >Maître</button
           >{/if}
-        {#if book.guards.eye}<button aria-pressed={mode === 'oeil'} onclick={() => (mode = 'oeil')}>Œil de Dieu</button>{/if}
+        {#if book.guards.eye}<button aria-pressed={mode === 'oeil'} onclick={() => (mode = 'oeil')}
+            >Œil de Dieu</button
+          >{/if}
         <button class="dismiss" onclick={close} aria-label="Fermer les actions de terrain">×</button
         >
       </header>
@@ -332,23 +348,7 @@
           </div>
         {/if}
       {:else}
-        {#if next}
-          <p>{next.label} · reste {remainingTime(next.due - time)} de jeu.</p>
-          <button onclick={() => wait(next.due - gameTime(book.field, Date.now()))}>
-            Attendre la prochaine échéance
-          </button>
-        {/if}
-        <button onclick={() => wait(hour)}>Attendre 1 h</button>
-        <button onclick={() => wait(day)}>Attendre 1 jour</button>
-        {#each Object.entries(book.field.conditions) as [key, effect] (key)}
-          <p>{effect.name} · {effect.value}</p>
-        {/each}
-        {#each Object.entries(book.field.stock).filter(([, amount]) => amount > 0) as [key, amount] (key)}
-          <p>{stockNames[key] ?? key} · {amount.toLocaleString('fr-FR')}</p>
-        {/each}
-        {#each players as player (player.id)}
-          <button onclick={() => report(meet(book, player.id))}>Aborder {player.name}</button>
-        {/each}
+        <FieldClock {context} {next} {wait} {report} />
       {/if}
     </section>
   {/if}

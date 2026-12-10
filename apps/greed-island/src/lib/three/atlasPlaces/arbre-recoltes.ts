@@ -50,7 +50,14 @@ function limb(
 ) {
   const axis = new THREE.Vector3(...end).sub(new THREE.Vector3(...start))
   const midpoint = new THREE.Vector3(...start).addScaledVector(axis, 0.5)
-  const branch = kit.tube(bark, top, bottom, axis.length(), midpoint.toArray(), 9)
+  const branch = kit.tube({
+    color: bark,
+    top,
+    bottom,
+    height: axis.length(),
+    at: midpoint.toArray(),
+    sides: 9,
+  })
   branch.quaternion.setFromUnitVectors(up, axis.normalize())
   return branch
 }
@@ -60,28 +67,32 @@ function addFruit(
   type: Fruit,
   { position: [x, y, z], size }: { position: Point; size: number },
 ) {
-  const stalk = kit.tube(
-    '#8e683d',
-    size * 0.07,
-    size * 0.1,
-    size * 0.72,
-    [x, y - size * 0.35, z],
-    6,
-  )
+  const stalk = kit.tube({
+    color: '#8e683d',
+    top: size * 0.07,
+    bottom: size * 0.1,
+    height: size * 0.72,
+    at: [x, y - size * 0.35, z],
+    sides: 6,
+  })
   stalk.rotation.z = -0.16
   const centerY = y - size * 1.47
 
   switch (type) {
     case 'apple':
-      kit.ovoid('#c74036', [size, size * 0.78, size * 0.88], [x, centerY, z]).name = 'Pomme'
+      kit.ovoid('#c74036', [size, size * 0.78, size * 0.88], { at: [x, centerY, z] }).name = 'Pomme'
       break
     case 'pear':
-      kit.ovoid('#d6ae47', [size * 0.77, size, size * 0.74], [x, centerY - size * 0.14, z]).name =
-        'Poire'
-      kit.ovoid('#d6ae47', [size * 0.49, size * 0.62, size * 0.46], [x, centerY + size * 0.58, z])
+      kit.ovoid('#d6ae47', [size * 0.77, size, size * 0.74], {
+        at: [x, centerY - size * 0.14, z],
+      }).name = 'Poire'
+      kit.ovoid('#d6ae47', [size * 0.49, size * 0.62, size * 0.46], {
+        at: [x, centerY + size * 0.58, z],
+      })
       break
     case 'citrus':
-      kit.ovoid('#e48132', [size * 0.83, size * 0.86, size * 0.83], [x, centerY, z]).name = 'Agrume'
+      kit.ovoid('#e48132', [size * 0.83, size * 0.86, size * 0.83], { at: [x, centerY, z] }).name =
+        'Agrume'
       break
     case 'berries':
       for (const [dx, dy, dz] of [
@@ -92,20 +103,16 @@ function addFruit(
         [0.31, -0.29, 0.1],
         [0.02, -0.83, 0.08],
       ]) {
-        kit.ovoid(
-          '#674071',
-          [size * 0.46, size * 0.49, size * 0.46],
-          [x + dx * size, centerY + dy * size, z + dz * size],
-        ).name = 'Baie'
+        kit.ovoid('#674071', [size * 0.46, size * 0.49, size * 0.46], {
+          at: [x + dx * size, centerY + dy * size, z + dz * size],
+        }).name = 'Baie'
       }
       break
   }
 
-  const leaf = kit.ovoid(
-    '#a1b05c',
-    [size * 0.55, size * 0.1, size * 0.27],
-    [x + size * 0.36, y - size * 0.35, z],
-  )
+  const leaf = kit.ovoid('#a1b05c', [size * 0.55, size * 0.1, size * 0.27], {
+    at: [x + size * 0.36, y - size * 0.35, z],
+  })
   leaf.rotation.z = 0.42
 }
 
@@ -113,9 +120,23 @@ export function build(): THREE.Group {
   const kit = atlasKit()
   kit.root.name = 'Arbre des récoltes abondantes'
 
-  const soil = kit.tube('#655344', 4.55, 4.29, 0.41, [0, -0.24, 0], 38)
+  const soil = kit.tube({
+    color: '#655344',
+    top: 4.55,
+    bottom: 4.29,
+    height: 0.41,
+    at: [0, -0.24, 0],
+    sides: 38,
+  })
   soil.scale.z = 0.77
-  const turf = kit.tube('#82915c', 4.52, 4.55, 0.085, [0, -0.043, 0], 38)
+  const turf = kit.tube({
+    color: '#82915c',
+    top: 4.52,
+    bottom: 4.55,
+    height: 0.085,
+    at: [0, -0.043, 0],
+    sides: 38,
+  })
   turf.scale.z = 0.77
 
   const middle: Point = [-0.15, 2.08, 0.11]
@@ -137,7 +158,10 @@ export function build(): THREE.Group {
     const bend: Point = [x * 0.57, y - 0.8, z * 0.62]
     limb(kit, [fork, bend], [0.25, 0.14])
     limb(kit, [bend, center], [0.15, 0.063])
-    const foliage = kit.mesh('foliage', () => new THREE.IcosahedronGeometry(1, 1), tint, center)
+    const foliage = kit.mesh('foliage', () => new THREE.IcosahedronGeometry(1, 1), {
+      color: tint,
+      at: center,
+    })
     foliage.scale.set(size[0], size[1], size[2])
     foliage.rotation.set(0.13, index * 0.72, Math.sin(index) * 0.18)
     foliage.name = 'Houppier'

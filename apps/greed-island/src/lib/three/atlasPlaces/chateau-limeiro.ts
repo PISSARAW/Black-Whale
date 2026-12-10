@@ -1,5 +1,8 @@
 import * as THREE from 'three'
 import { atlasKit } from '../atlasKit'
+import { buildCastleStairs } from '../limeiroCastleStairs'
+
+export { buildCastleStairs }
 
 type Point = readonly [number, number]
 type Band = { y: number; scale: number; color: string }
@@ -41,7 +44,7 @@ function slab(outline: readonly Point[], bands: readonly Band[]) {
       geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
       geometry.setIndex(indices)
       geometry.computeVertexNormals()
-      mesh(`slab-${level}`, () => geometry, upper.color, [0, 0, 0])
+      mesh(`slab-${level}`, () => geometry, { color: upper.color, at: [0, 0, 0] })
     }
   }
   return root
@@ -70,7 +73,21 @@ export function buildExterior() {
   terrace.name = 'Terrasses de soutènement'
   root.add(terrace)
 
-  function arch(color: string, width: number, height: number, x: number, sill: number, z: number) {
+  function arch({
+    color,
+    width,
+    height,
+    x,
+    sill,
+    z,
+  }: {
+    color: string
+    width: number
+    height: number
+    x: number
+    sill: number
+    z: number
+  }) {
     return mesh(
       `arch-${width},${height}`,
       () => {
@@ -88,14 +105,20 @@ export function buildExterior() {
           curveSegments: 8,
         })
       },
-      color,
-      [x, sill, z],
+      { color, at: [x, sill, z] },
     )
   }
 
-  function window(x: number, y: number, z: number, lit: boolean) {
-    arch(trim, 0.91, 1.46, x, y, z)
-    arch(lit ? '#dba370' : '#4b4c58', 0.61, 1.21, x, y + 0.09, z + 0.025)
+  function window({ x, y, z, lit }: { x: number; y: number; z: number; lit: boolean }) {
+    arch({ color: trim, width: 0.91, height: 1.46, x, sill: y, z })
+    arch({
+      color: lit ? '#dba370' : '#4b4c58',
+      width: 0.61,
+      height: 1.21,
+      x,
+      sill: y + 0.09,
+      z: z + 0.025,
+    })
     box('#9e7b6f', [1.01, 0.11, 0.3], [x, y + 0.02, z + 0.07])
   }
 
@@ -125,52 +148,84 @@ export function buildExterior() {
   }
 
   const bays = [-5, -3.36, -1.69, 0, 1.69, 3.36, 5]
-  for (const [index, x] of bays.entries()) {
-    window(x, 9.5, 0.86, index % 3 === 1)
-    if (Math.abs(x) > 2) window(x, 6.66, 0.86, index % 4 === 2)
-  }
 
-  box('#c69e91', [7.85, 3.37, 5.75], [0, 12.48, -4.13])
-  box(trim, [8.11, 0.22, 5.99], [0, 14.19, -4.13])
-  const keepRoof = gable(blueRoof, [6.12, 1.65, 8.24], [0, 14.29, -4.13])
-  keepRoof.rotation.y = Math.PI / 2
-  for (const x of [-2.49, -0.83, 0.83, 2.49]) window(x, 12.29, -1.25, x > 0)
-
-  for (const side of [-1, 1]) {
-    const wingX = 6.54 * side
-    box('#c9a095', [2.91, 4.46, 6.92], [wingX, 7.73, -3.1])
-    box(trim, [3.05, 0.19, 7.09], [wingX, 9.98, -3.1])
-    gable(blueRoof, [3.31, 1.44, 7.26], [wingX, 10.08, -3.1])
-    window(wingX, 7.95, 0.37, side > 0)
-    const wingWall = wingX + side * 1.46
-    for (const z of [-5.62, -3.95, -2.29, -0.63]) {
-      box(trim, [0.13, 1.16, 0.67], [wingWall, 8.53, z])
-      box('#4b4c58', [0.12, 0.91, 0.43], [wingWall + side * 0.048, 8.53, z])
+  function finishKeep() {
+    for (const [index, x] of bays.entries()) {
+      window({ x, y: 9.5, z: 0.86, lit: index % 3 === 1 })
+      if (Math.abs(x) > 2) window({ x, y: 6.66, z: 0.86, lit: index % 4 === 2 })
     }
 
-    const turretX = side * 4.72
-    const capY = side > 0 ? 14.72 : 15.26
-    tube(limestone, 0.93, 1.06, capY - 5.5, [turretX, (5.5 + capY) / 2, -6.31], 8)
-    tube(trim, 1.11, 0.96, 0.36, [turretX, capY - 0.09, -6.31], 8)
-    tube(blueRoof, 0.045, 1.19, 2.72, [turretX, capY + 1.4, -6.31], 8)
-    tube(brass, 0.035, 0.035, 0.42, [turretX, capY + 2.86, -6.31], 6)
-    window(turretX, 12.48, -5.42, false)
+    box('#c69e91', [7.85, 3.37, 5.75], [0, 12.48, -4.13])
+    box(trim, [8.11, 0.22, 5.99], [0, 14.19, -4.13])
+    const keepRoof = gable(blueRoof, [6.12, 1.65, 8.24], [0, 14.29, -4.13])
+    keepRoof.rotation.y = Math.PI / 2
+    for (const x of [-2.49, -0.83, 0.83, 2.49]) window({ x, y: 12.29, z: -1.25, lit: x > 0 })
+
+    for (const side of [-1, 1]) {
+      const wingX = 6.54 * side
+      box('#c9a095', [2.91, 4.46, 6.92], [wingX, 7.73, -3.1])
+      box(trim, [3.05, 0.19, 7.09], [wingX, 9.98, -3.1])
+      gable(blueRoof, [3.31, 1.44, 7.26], [wingX, 10.08, -3.1])
+      window({ x: wingX, y: 7.95, z: 0.37, lit: side > 0 })
+      const wingWall = wingX + side * 1.46
+      for (const z of [-5.62, -3.95, -2.29, -0.63]) {
+        box(trim, [0.13, 1.16, 0.67], [wingWall, 8.53, z])
+        box('#4b4c58', [0.12, 0.91, 0.43], [wingWall + side * 0.048, 8.53, z])
+      }
+
+      const turretX = side * 4.72
+      const capY = side > 0 ? 14.72 : 15.26
+      tube({
+        color: limestone,
+        top: 0.93,
+        bottom: 1.06,
+        height: capY - 5.5,
+        at: [turretX, (5.5 + capY) / 2, -6.31],
+        sides: 8,
+      })
+      tube({
+        color: trim,
+        top: 1.11,
+        bottom: 0.96,
+        height: 0.36,
+        at: [turretX, capY - 0.09, -6.31],
+        sides: 8,
+      })
+      tube({
+        color: blueRoof,
+        top: 0.045,
+        bottom: 1.19,
+        height: 2.72,
+        at: [turretX, capY + 1.4, -6.31],
+        sides: 8,
+      })
+      tube({
+        color: brass,
+        top: 0.035,
+        bottom: 0.035,
+        height: 0.42,
+        at: [turretX, capY + 2.86, -6.31],
+        sides: 6,
+      })
+      window({ x: turretX, y: 12.48, z: -5.42, lit: false })
+    }
   }
+  finishKeep()
 
   placeSection(root, keepStart, 'Donjon, ailes et tours')
   const portalStart = root.children.length
   box('#bb9284', [3.12, 3.19, 0.75], [0, 7.13, 1.04])
-  arch(trim, 2.79, 3.34, 0, 5.53, 1.43)
-  arch('#463230', 2.19, 2.93, 0, 5.53, 1.47)
-  arch(warmWood, 1.95, 2.74, 0, 5.59, 1.52)
+  arch({ color: trim, width: 2.79, height: 3.34, x: 0, sill: 5.53, z: 1.43 })
+  arch({ color: '#463230', width: 2.19, height: 2.93, x: 0, sill: 5.53, z: 1.47 })
+  arch({ color: warmWood, width: 1.95, height: 2.74, x: 0, sill: 5.59, z: 1.52 })
   box('#442d2b', [0.045, 2.72, 0.032], [0, 6.96, 1.64])
   for (const x of [-0.62, -0.32, 0.32, 0.62]) box('#53342c', [0.029, 2.19, 0.029], [x, 6.7, 1.63])
-  for (const x of [-0.2, 0.2]) ovoid(brass, [0.065, 0.071, 0.04], [x, 6.65, 1.67])
+  for (const x of [-0.2, 0.2]) ovoid(brass, [0.065, 0.071, 0.04], { at: [x, 6.65, 1.67] })
 
   for (const side of [-1, 1]) {
     const x = side * 2.07
-    tube('#9e6d55', 0.28, 0.19, 0.41, [x, 5.77, 1.94], 8)
-    ovoid(green, [0.28, 0.51, 0.28], [x, 6.18, 1.94], true)
+    tube({ color: '#9e6d55', top: 0.28, bottom: 0.19, height: 0.41, at: [x, 5.77, 1.94], sides: 8 })
+    ovoid(green, [0.28, 0.51, 0.28], { at: [x, 6.18, 1.94], angular: true })
   }
 
   placeSection(root, portalStart, 'Portail et jardinières')
@@ -198,29 +253,9 @@ export function buildExterior() {
   )
   for (const x of [-8.2, -6.8, -5.1, 4.2, 5.7, 7.15]) {
     const z = 2.64 + 0.6 * Math.cos(x * 2)
-    ovoid('#747459', [1.04, 0.58, 0.76], [x, 0.98, z], true)
+    ovoid('#747459', [1.04, 0.58, 0.76], { at: [x, 0.98, z], angular: true })
   }
   placeSection(root, gardensStart, 'Arbres et rochers des terrasses')
-  return root
-}
-
-export function buildCastleStairs() {
-  const { root, box } = atlasKit()
-  root.name = 'Escalier et parapets du château de Limeiro'
-  // Stone steps climb between the retaining wall and a stepped parapet.
-  for (let i = 0; i < 15; i++) {
-    const top = 5.48 - i * 0.303
-    const depth = 0.68
-    const z = 2.44 + (i + 0.5) * depth
-    box(i % 2 === 0 ? '#bcb1a6' : '#aea397', [3.07, top - 0.73, depth], [0, (top + 0.73) / 2, z])
-    for (const side of [-1, 1]) {
-      const x = side * 1.77
-      box('#a88776', [0.48, top - 0.12, depth], [x, (top + 0.73) / 2, z])
-      box(stone, [0.56, 0.12, depth], [x, top + 0.37, z])
-    }
-  }
-  box('#c2b198', [4.25, 0.16, 1.88], [0, 0.83, 13.55])
-
   return root
 }
 
@@ -229,21 +264,25 @@ export function buildReceptionHall() {
   const plaster = '#bd8d69'
   box(stone, [10.4, 0.35, 9.82], [0, 0.9, 0])
   box('#494c55', [10.14, 0.14, 9.58], [0, 1.07, 0])
-  for (let row = 0; row < 7; row++) {
-    for (let col = 0; col < 7; col++) {
-      const x = (col - 3) * 1.42
-      const z = (row - 3) * 1.35
-      const tile = box(
-        col === 3 ? '#c29c77' : (row + col) % 2 === 0 ? '#868786' : '#a1978b',
-        [1.36, 0.055, 1.29],
-        [x, 1.15, z],
-      )
-      if (col === 3 || (row + col) % 3 === 0) {
-        const inlay = box('#57505a', [0.48, 0.022, 0.48], [x, tile.position.y + 0.032, z])
-        inlay.rotation.y = Math.PI / 4
+
+  function layReceptionTiles() {
+    for (let row = 0; row < 7; row++) {
+      for (let col = 0; col < 7; col++) {
+        const x = (col - 3) * 1.42
+        const z = (row - 3) * 1.35
+        const tile = box(
+          col === 3 ? '#c29c77' : (row + col) % 2 === 0 ? '#868786' : '#a1978b',
+          [1.36, 0.055, 1.29],
+          [x, 1.15, z],
+        )
+        if (col === 3 || (row + col) % 3 === 0) {
+          const inlay = box('#57505a', [0.48, 0.022, 0.48], [x, tile.position.y + 0.032, z])
+          inlay.rotation.y = Math.PI / 4
+        }
       }
     }
   }
+  layReceptionTiles()
   box(plaster, [10.22, 4.75, 0.32], [0, 3.45, -4.68])
   box(plaster, [0.31, 3.78, 9.35], [-4.91, 2.97, 0]).name = 'Mur latéral de la galerie'
   for (const x of [-4.38, 0, 4.38]) box(green, [0.25, 4.75, 0.3], [x, 3.45, -4.42])
@@ -254,7 +293,14 @@ export function buildReceptionHall() {
   box(trim, [9.7, 0.13, 0.23], [0, deckY - 0.08, -3.3])
   box(warmWood, [9.7, 0.12, 0.13], [0, deckY + 0.72, -3.31])
   for (let i = 0; i < 22; i++)
-    tube(brass, 0.036, 0.065, 0.68, [-4.65 + i * 0.44, deckY + 0.34, -3.31], 6)
+    tube({
+      color: brass,
+      top: 0.036,
+      bottom: 0.065,
+      height: 0.68,
+      at: [-4.65 + i * 0.44, deckY + 0.34, -3.31],
+      sides: 6,
+    })
 
   for (const side of [-1, 1]) {
     const x = side * 3.53
@@ -263,7 +309,14 @@ export function buildReceptionHall() {
       const z = 0.78 - i * 0.52
       box('#946750', [2.15, top - 1.17, 0.52], [x, (top + 1.17) / 2, z])
       box(trim, [2.2, 0.08, 0.54], [x, top - 0.04, z])
-      tube(brass, 0.039, 0.065, 0.7, [side * 2.51, top + 0.35, z], 6)
+      tube({
+        color: brass,
+        top: 0.039,
+        bottom: 0.065,
+        height: 0.7,
+        at: [side * 2.51, top + 0.35, z],
+        sides: 6,
+      })
     }
     const rail = box(warmWood, [0.115, 0.115, 4.64], [side * 2.51, 3.15, -1.31])
     rail.rotation.x = Math.atan(0.26 / 0.52)
@@ -271,8 +324,15 @@ export function buildReceptionHall() {
     box(brass, [1.48, 1.47, 0.12], [side * 2.17, 4.69, -4.45])
     box(side < 0 ? '#566573' : '#6e4f53', [1.21, 1.19, 0.12], [side * 2.17, 4.69, -4.34])
     box('#b19077', [0.67, 0.99, 0.62], [side * 3.76, 1.66, 3.66])
-    tube('#b2a079', 0.18, 0.15, 0.3, [side * 3.76, 2.28, 3.66], 8)
-    ovoid('#c6b598', [0.23, 0.35, 0.2], [side * 3.76, 2.47, 3.66])
+    tube({
+      color: '#b2a079',
+      top: 0.18,
+      bottom: 0.15,
+      height: 0.3,
+      at: [side * 3.76, 2.28, 3.66],
+      sides: 8,
+    })
+    ovoid('#c6b598', [0.23, 0.35, 0.2], { at: [side * 3.76, 2.47, 3.66] })
   }
 
   box(warmWood, [0.55, 0.47, 1.72], [-4.49, 1.4, 2.19]).name = 'Banc de la galerie'
@@ -293,7 +353,7 @@ export function buildDwunRoom() {
   box('#b3936e', [1.44, 2.75, 0.12], [2.98, 2.56, -3.34])
   box('#4d4438', [1.17, 2.54, 0.13], [2.98, 2.48, -3.27])
   box(shelving, [1.1, 2.45, 0.16], [2.98, 2.43, -3.17])
-  ovoid(brass, [0.06, 0.06, 0.04], [3.34, 2.51, -3.07])
+  ovoid(brass, [0.06, 0.06, 0.04], { at: [3.34, 2.51, -3.07] })
 
   placeSection(root, 0, 'Dallage, lambris et porte du cabinet')
   const shelfStart = root.children.length
@@ -374,13 +434,18 @@ export function buildDwunRoom() {
   ] as const
   bags.forEach(([x, z, size], i) => {
     const start = root.children.length
-    const bag = ovoid(
-      i % 2 === 0 ? '#cfb89e' : '#b5a28c',
-      [size, size * 0.79, size * 0.83],
-      [x, 1.19 + size * 0.63, z],
-    )
+    const bag = ovoid(i % 2 === 0 ? '#cfb89e' : '#b5a28c', [size, size * 0.79, size * 0.83], {
+      at: [x, 1.19 + size * 0.63, z],
+    })
     bag.rotation.z = 0.32 * Math.cos(i * 1.7)
-    tube('#a9947d', size * 0.14, size * 0.11, 0.16, [x, 1.15 + size * 1.41, z], 6)
+    tube({
+      color: '#a9947d',
+      top: size * 0.14,
+      bottom: size * 0.11,
+      height: 0.16,
+      at: [x, 1.15 + size * 1.41, z],
+      sides: 6,
+    })
     placeSection(root, start, `Sac du cabinet ${i + 1}`)
   })
   return root

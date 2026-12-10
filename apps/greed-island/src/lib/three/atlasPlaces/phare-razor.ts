@@ -53,21 +53,19 @@ export function build(): THREE.Group {
       new THREE.ExtrudeGeometry(surface(coast), { depth: ground, bevelEnabled: false }).rotateX(
         -Math.PI / 2,
       ),
-    cliff,
-    [0, -0.03, 0],
+    { color: cliff, at: [0, -0.03, 0] },
   )
-  mesh('cliff-top', () => new THREE.ShapeGeometry(surface(coast)).rotateX(-Math.PI / 2), shore, [
-    0,
-    ground + 0.004,
-    0,
-  ])
+  mesh('cliff-top', () => new THREE.ShapeGeometry(surface(coast)).rotateX(-Math.PI / 2), {
+    color: shore,
+    at: [0, ground + 0.004, 0],
+  })
   const shoreStart = root.children.length
   for (let index = 0; index < coast.length; index += 1) {
     const [x, z] = coast[index]
     const shade = ['#566672', cliff, '#7b8388'][index % 3]
-    const fissure = ovoid(shade, [0.61, 1.13, 0.7], [x, 1.28, z], true)
+    const fissure = ovoid(shade, [0.61, 1.13, 0.7], { at: [x, 1.28, z], angular: true })
     fissure.rotation.y = index * 0.8
-    ovoid('#a5a4a0', [0.28, 0.12, 0.22], [x * 0.91, ground + 0.06, z * 0.93], true)
+    ovoid('#a5a4a0', [0.28, 0.12, 0.22], { at: [x * 0.91, ground + 0.06, z * 0.93], angular: true })
   }
 
   const track: Point[] = [
@@ -92,35 +90,39 @@ export function build(): THREE.Group {
 
   const shoreline = new THREE.Group()
   shoreline.name = 'Rochers et chemin du phare'
+
   shoreline.add(...root.children.slice(shoreStart))
   root.add(shoreline)
   const fortificationStart = root.children.length
-  // Extérieur d’après les panoramas des chapitres 156 et 169.
-  box(frame, [13.7, 0.42, 5], [-0.8, ground + 0.22, 0.85])
-  box(masonry, [13.3, 2.8, 4.6], [-0.8, ground + 1.64, 0.85])
-  box(edge, [14.2, 0.27, 5.23], [-0.8, ground + 3.12, 0.85])
-  for (let index = 0; index < 8; index += 1) {
-    const x = -6.7 + index * 1.66
-    box(frame, [0.14, 2.53, 0.18], [x, ground + 1.68, 3.17])
-    box(shadeFor(index), [1.34, 1.77, 0.05], [x + 0.78, ground + 1.79, 3.17])
+  function addFortifications() {
+    // Extérieur d’après les panoramas des chapitres 156 et 169.
+    box(frame, [13.7, 0.42, 5], [-0.8, ground + 0.22, 0.85])
+    box(masonry, [13.3, 2.8, 4.6], [-0.8, ground + 1.64, 0.85])
+    box(edge, [14.2, 0.27, 5.23], [-0.8, ground + 3.12, 0.85])
+    for (let index = 0; index < 8; index += 1) {
+      const x = -6.7 + index * 1.66
+      box(frame, [0.14, 2.53, 0.18], [x, ground + 1.68, 3.17])
+      box(shadeFor(index), [1.34, 1.77, 0.05], [x + 0.78, ground + 1.79, 3.17])
+    }
+    box('#6e8799', [4.8, 7.35, 4.68], [-3.8, ground + 3.7, -3.2])
+    box(edge, [5.06, 0.2, 4.93], [-3.8, ground + 7.46, -3.2])
+    box(masonry, [2.9, 4.08, 3.5], [-7.15, ground + 2.08, -1.6])
+    box(edge, [3, 0.17, 3.72], [-7.15, ground + 4.18, -1.6])
+    for (const x of [-5.45, -4.55, -3.65, -2.75, -1.85]) {
+      box(edge, [0.08, 5.8, 0.1], [x, ground + 4.44, -0.82])
+      box(opening, [0.2, 0.65, 0.045], [x + 0.3, ground + 5.02, -0.81])
+    }
+    for (let step = 0; step < 11; step += 1) {
+      const height = 0.15 + step * 0.13
+      box(
+        step % 2 ? masonry : edge,
+        [1.49, height, 0.36],
+        [-8, ground + height / 2, 2.04 - step * 0.25],
+      )
+    }
+    box(opening, [1.06, 1.58, 0.055], [-8, ground + 2.36, -0.337])
   }
-  box('#6e8799', [4.8, 7.35, 4.68], [-3.8, ground + 3.7, -3.2])
-  box(edge, [5.06, 0.2, 4.93], [-3.8, ground + 7.46, -3.2])
-  box(masonry, [2.9, 4.08, 3.5], [-7.15, ground + 2.08, -1.6])
-  box(edge, [3, 0.17, 3.72], [-7.15, ground + 4.18, -1.6])
-  for (const x of [-5.45, -4.55, -3.65, -2.75, -1.85]) {
-    box(edge, [0.08, 5.8, 0.1], [x, ground + 4.44, -0.82])
-    box(opening, [0.2, 0.65, 0.045], [x + 0.3, ground + 5.02, -0.81])
-  }
-  for (let step = 0; step < 11; step += 1) {
-    const height = 0.15 + step * 0.13
-    box(
-      step % 2 ? masonry : edge,
-      [1.49, height, 0.36],
-      [-8, ground + height / 2, 2.04 - step * 0.25],
-    )
-  }
-  box(opening, [1.06, 1.58, 0.055], [-8, ground + 2.36, -0.337])
+  addFortifications()
 
   const fortifications = new THREE.Group()
   fortifications.name = 'Façade et ouvrages fortifiés de Razor'
@@ -130,8 +132,22 @@ export function build(): THREE.Group {
   const beaconStart = root.children.length
   const towerX = 1.4
   const towerZ = -2.32
-  tube(frame, 0.91, 1.06, 0.52, [towerX, ground + 3.29, towerZ], 24)
-  tube(masonry, 0.65, 0.89, 8.8, [towerX, ground + 7.9, towerZ], 24)
+  tube({
+    color: frame,
+    top: 0.91,
+    bottom: 1.06,
+    height: 0.52,
+    at: [towerX, ground + 3.29, towerZ],
+    sides: 24,
+  })
+  tube({
+    color: masonry,
+    top: 0.65,
+    bottom: 0.89,
+    height: 8.8,
+    at: [towerX, ground + 7.9, towerZ],
+    sides: 24,
+  })
   for (const [level, x] of [
     [5.5, 1.32],
     [7.5, 1.54],
@@ -140,8 +156,22 @@ export function build(): THREE.Group {
   ]) {
     box(opening, [0.14, 0.63, 0.13], [x, ground + level, towerZ + 0.7])
   }
-  tube(edge, 0.92, 0.83, 0.28, [towerX, ground + 12.35, towerZ], 24)
-  const light = tube(glow, 0.63, 0.63, 1.05, [towerX, ground + 12.98, towerZ], 24)
+  tube({
+    color: edge,
+    top: 0.92,
+    bottom: 0.83,
+    height: 0.28,
+    at: [towerX, ground + 12.35, towerZ],
+    sides: 24,
+  })
+  const light = tube({
+    color: glow,
+    top: 0.63,
+    bottom: 0.63,
+    height: 1.05,
+    at: [towerX, ground + 12.98, towerZ],
+    sides: 24,
+  })
   light.material = new THREE.MeshStandardMaterial({
     color: glow,
     emissive: '#e8a05b',
@@ -149,16 +179,23 @@ export function build(): THREE.Group {
   })
   for (let index = 0; index < 12; index += 1) {
     const angle = (index / 12) * Math.PI * 2
-    tube(
-      frame,
-      0.045,
-      0.045,
-      1.05,
-      [towerX + Math.cos(angle) * 0.69, ground + 12.97, towerZ + Math.sin(angle) * 0.69],
-      6,
-    )
+    tube({
+      color: frame,
+      top: 0.045,
+      bottom: 0.045,
+      height: 1.05,
+      at: [towerX + Math.cos(angle) * 0.69, ground + 12.97, towerZ + Math.sin(angle) * 0.69],
+      sides: 6,
+    })
   }
-  tube(frame, 0.14, 0.92, 0.6, [towerX, ground + 13.77, towerZ], 24)
+  tube({
+    color: frame,
+    top: 0.14,
+    bottom: 0.92,
+    height: 0.6,
+    at: [towerX, ground + 13.77, towerZ],
+    sides: 24,
+  })
   const lantern = new THREE.Group()
   lantern.name = 'Tour et lanterne de Razor'
   lantern.add(...root.children.slice(beaconStart))
@@ -169,8 +206,15 @@ export function build(): THREE.Group {
     [4.54, -2.98, 0.93, 5.05],
     [5.82, -4.47, 0.57, 3.5],
   ]) {
-    tube(masonry, radius, radius, height, [x, ground + height / 2, z], 14)
-    ovoid(frame, [radius + 0.06, radius * 0.48, radius + 0.06], [x, ground + height, z])
+    tube({
+      color: masonry,
+      top: radius,
+      bottom: radius,
+      height,
+      at: [x, ground + height / 2, z],
+      sides: 14,
+    })
+    ovoid(frame, [radius + 0.06, radius * 0.48, radius + 0.06], { at: [x, ground + height, z] })
     box(opening, [0.16, 0.62, 0.11], [x, ground + height - 0.61, z + radius])
   }
 
@@ -196,14 +240,14 @@ export function build(): THREE.Group {
   beam.position.copy(beaconOrigin).lerp(beaconEnd, 0.5)
   beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), beamVector.normalize())
   root.add(beam)
-  const glint: THREE.Mesh = tube(
-    '#f6d79e',
-    0.42,
-    0.42,
-    0.012,
-    [beaconEnd.x, 0.023, beaconEnd.z],
-    24,
-  )
+  const glint: THREE.Mesh = tube({
+    color: '#f6d79e',
+    top: 0.42,
+    bottom: 0.42,
+    height: 0.012,
+    at: [beaconEnd.x, 0.023, beaconEnd.z],
+    sides: 24,
+  })
   glint.material = new THREE.MeshBasicMaterial({
     color: '#ffe4ae',
     transparent: true,
@@ -226,29 +270,33 @@ export function build(): THREE.Group {
   }
   const gymStart = root.children.length
   box(frame, [11.6, 0.58, 9.2], at([0, 0.28, 1.2]))
-  for (let index = 0; index < 21; index += 1) {
-    box(
-      ['#bf9357', '#b18555', '#c19c65'][index % 3],
-      [0.52, 0.1, 8.6],
-      at([-5.23 + index * 0.519, 0.6, 1.2]),
-    )
-  }
-  box('#7f5038', [11.08, 1.21, 0.24], at([0, 1.24, -3.06]))
-  box('#a88866', [11.08, 2.25, 0.24], at([0, 2.96, -3.06]))
-  for (const x of [-5.35, -3.57, -1.76, 0, 1.76, 3.57, 5.35]) {
-    box('#714b37', [0.13, 3.35, 0.13], at([x, 2.3, -2.92]))
-  }
-  for (const x of [-4.47, -2.67, 2.67, 4.47]) {
-    box('#d7ba88', [1.29, 0.68, 0.08], at([x, 3.42, -2.92]))
-    for (let index = 0; index < 4; index += 1) {
-      box('#795e48', [1.04, 0.045, 0.095], at([x, 3.23 + index * 0.13, -2.87]))
+
+  function buildGymHall() {
+    for (let index = 0; index < 21; index += 1) {
+      box(
+        ['#bf9357', '#b18555', '#c19c65'][index % 3],
+        [0.52, 0.1, 8.6],
+        at([-5.23 + index * 0.519, 0.6, 1.2]),
+      )
     }
+    box('#7f5038', [11.08, 1.21, 0.24], at([0, 1.24, -3.06]))
+    box('#a88866', [11.08, 2.25, 0.24], at([0, 2.96, -3.06]))
+    for (const x of [-5.35, -3.57, -1.76, 0, 1.76, 3.57, 5.35]) {
+      box('#714b37', [0.13, 3.35, 0.13], at([x, 2.3, -2.92]))
+    }
+    for (const x of [-4.47, -2.67, 2.67, 4.47]) {
+      box('#d7ba88', [1.29, 0.68, 0.08], at([x, 3.42, -2.92]))
+      for (let index = 0; index < 4; index += 1) {
+        box('#795e48', [1.04, 0.045, 0.095], at([x, 3.23 + index * 0.13, -2.87]))
+      }
+    }
+    for (const x of [-0.51, 0.51]) {
+      box('#7e3c36', [0.98, 1.8, 0.13], at([x, 1.55, -2.91]))
+      box('#68413a', [0.73, 0.58, 0.06], at([x, 1.97, -2.82]))
+    }
+    box('#d2b579', [0.8, 0.57, 0.1], at([0, 3.46, -2.89]))
   }
-  for (const x of [-0.51, 0.51]) {
-    box('#7e3c36', [0.98, 1.8, 0.13], at([x, 1.55, -2.91]))
-    box('#68413a', [0.73, 0.58, 0.06], at([x, 1.97, -2.82]))
-  }
-  box('#d2b579', [0.8, 0.57, 0.1], at([0, 3.46, -2.89]))
+  buildGymHall()
   const hall = new THREE.Group()
   hall.name = 'Plancher, portes et panneau du gymnase'
   hall.add(...root.children.slice(gymStart))
@@ -256,29 +304,33 @@ export function build(): THREE.Group {
   const ringStart = root.children.length
   box('#a66a48', [6.02, 0.43, 5.04], at([0, 0.88, 1.6]))
   box('#b99159', [5.93, 0.06, 4.96], at([0, 1.12, 1.6]))
-  for (const [index, radius] of [0.74, 0.58, 0.44, 0.3, 0.16].entries()) {
-    tube(
-      index % 2 ? '#bd9659' : '#643d36',
-      radius,
-      radius,
-      0.009,
-      at([0, 1.156 + index * 0.008, 1.6]),
-      32,
-    )
-  }
-  for (const x of [-2.78, 2.78]) {
+
+  function furnishGymRing() {
+    for (const [index, radius] of [0.74, 0.58, 0.44, 0.3, 0.16].entries()) {
+      tube({
+        color: index % 2 ? '#bd9659' : '#643d36',
+        top: radius,
+        bottom: radius,
+        height: 0.009,
+        at: at([0, 1.156 + index * 0.008, 1.6]),
+        sides: 32,
+      })
+    }
+    for (const x of [-2.78, 2.78]) {
+      for (const z of [-0.67, 3.87]) {
+        box('#815b45', [0.17, 1.25, 0.17], at([x, 1.72, z]))
+      }
+      for (const y of [1.57, 1.84, 2.11]) {
+        box('#e3d3ab', [0.036, 0.04, 4.54], at([x, y, 1.6]))
+      }
+    }
     for (const z of [-0.67, 3.87]) {
-      box('#815b45', [0.17, 1.25, 0.17], at([x, 1.72, z]))
-    }
-    for (const y of [1.57, 1.84, 2.11]) {
-      box('#e3d3ab', [0.036, 0.04, 4.54], at([x, y, 1.6]))
-    }
-  }
-  for (const z of [-0.67, 3.87]) {
-    for (const y of [1.57, 1.84, 2.11]) {
-      box('#e3d3ab', [5.56, 0.04, 0.036], at([0, y, z]))
+      for (const y of [1.57, 1.84, 2.11]) {
+        box('#e3d3ab', [5.56, 0.04, 0.036], at([0, y, z]))
+      }
     }
   }
+  furnishGymRing()
 
   const ring = new THREE.Group()
   ring.name = 'Ring de balle au prisonnier'

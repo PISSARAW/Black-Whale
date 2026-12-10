@@ -184,9 +184,7 @@ export function completeAim(
     const copy = context.book.free.find(({ key }) => key === Number(input.target))
     return copy ? dispelWithNecklace({ ...at, copy }) : 'Place la carte à purifier en poche libre.'
   }
-  const effect = aim.input
-    ? effectsOf(material.id)[aim.input.option]
-    : effectForTarget(material.id)
+  const effect = aim.input ? effectsOf(material.id)[aim.input.option] : effectForTarget(material.id)
   return effect ? performEffect(at, effect) : ''
 }
 
@@ -361,11 +359,16 @@ function acquireAtArtifact(context: FieldContext, artifact: FieldProp, id: strin
   return result
 }
 
-function immediateArtifactAction(context: FieldContext, artifact: FieldProp): WorldAction | undefined {
+function immediateArtifactAction(
+  context: FieldContext,
+  artifact: FieldProp,
+): WorldAction | undefined {
   const { id } = artifact
-  if (artifact.station === 'gather' && id) return {
-    label: `Convertir · ${artifact.name}`, run: () => acquireAtArtifact(context, artifact, id),
-  }
+  if (artifact.station === 'gather' && id)
+    return {
+      label: `Convertir · ${artifact.name}`,
+      run: () => acquireAtArtifact(context, artifact, id),
+    }
   if (artifact.copyKey)
     return {
       label: `Reprendre · ${artifact.name}`,
@@ -414,10 +417,22 @@ export function actionForArtifact(
   return primaryAction(at, artifact, begin)
 }
 
-
 const secondary: Record<string, number> = {
-  '000': 1, '007': 1, '013': 1, '021': 0, '023': 1, '024': 1, '051': 1, '052': 1,
-  '056': 0, '059': 1, '076': 1, '078': 1, '091': 0, '093': 0, '12458': 0,
+  '000': 1,
+  '007': 1,
+  '013': 1,
+  '021': 0,
+  '023': 1,
+  '024': 1,
+  '051': 1,
+  '052': 1,
+  '056': 0,
+  '059': 1,
+  '076': 1,
+  '078': 1,
+  '091': 0,
+  '093': 0,
+  '12458': 0,
 }
 
 const alternateLabels: Record<string, string> = {
@@ -432,9 +447,13 @@ function secondaryEffect(id: string, option: number) {
   return label && effect ? { ...effect, label } : effect
 }
 
-export function alternateArtifact(context: FieldContext, artifact: FieldProp, begin: (aim: WorldTarget) => void) {
-  const material = context.book.material.find(({ key, used }) =>
-    key === (artifact.materialKey ?? artifact.key) && !used,
+export function alternateArtifact(
+  context: FieldContext,
+  artifact: FieldProp,
+  begin: (aim: WorldTarget) => void,
+) {
+  const material = context.book.material.find(
+    ({ key, used }) => key === (artifact.materialKey ?? artifact.key) && !used,
   )
   if (!material || context.book.outside) return
   const at = materialContext(context, material, artifact)

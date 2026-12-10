@@ -78,7 +78,10 @@
           readBook: () => book,
           readCardCue: () => cardCue,
           readArtifacts: () => artifacts,
-          onArtifact: (artifact) => { nearest = artifact; onArtifact?.(artifact) },
+          onArtifact: (artifact) => {
+            nearest = artifact
+            onArtifact?.(artifact)
+          },
           onNear: (label) => (near = label),
         })
         if (!active) {
@@ -298,7 +301,9 @@
     padding: 0.4rem 0.6rem;
     pointer-events: none;
   }
-  .overlay:empty { display: none; }
+  .overlay:empty {
+    display: none;
+  }
   .sector-info > div {
     flex: 1 1 24rem;
   }

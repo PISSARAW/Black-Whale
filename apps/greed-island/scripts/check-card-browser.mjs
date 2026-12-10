@@ -4,11 +4,18 @@ import { chromium } from 'playwright'
 import { acquireInBrowser, pressControl } from './card-browser-acquisition.mjs'
 import { verifyOutcome } from './card-play-fixtures.mjs'
 
-const fixtures = JSON.parse(readFileSync(process.env.GREED_CARD_FIXTURES ?? '/tmp/greed-browser-cards.json', 'utf8'))
+const fixtures = JSON.parse(
+  readFileSync(process.env.GREED_CARD_FIXTURES ?? '/tmp/greed-browser-cards.json', 'utf8'),
+)
 const base = process.env.GREED_CARD_URL ?? 'http://127.0.0.1:3161'
 const browser = await chromium.launch({
   executablePath: process.env.GREED_CHROMIUM,
-  args: ['--enable-webgl', '--enable-unsafe-swiftshader', '--disable-background-timer-throttling', '--disable-renderer-backgrounding'],
+  args: [
+    '--enable-webgl',
+    '--enable-unsafe-swiftshader',
+    '--disable-background-timer-throttling',
+    '--disable-renderer-backgrounding',
+  ],
 })
 
 async function status(page) {
@@ -20,10 +27,14 @@ async function focus(page, key) {
 }
 
 async function render(page) {
-  await page.waitForFunction(() => {
-    const canvas = document.querySelector('.exploration-view canvas, .sector-view canvas')
-    return canvas?.getContext('webgl2')?.drawingBufferWidth > 0
-  }, undefined, { timeout: 8000 })
+  await page.waitForFunction(
+    () => {
+      const canvas = document.querySelector('.exploration-view canvas, .sector-view canvas')
+      return canvas?.getContext('webgl2')?.drawingBufferWidth > 0
+    },
+    undefined,
+    { timeout: 8000 },
+  )
 }
 
 function panel(page) {
@@ -52,13 +63,18 @@ async function gain(page, spec) {
   await pressControl(panel(page).getByRole('button', { name: /^Gain · Matérialiser/ }))
   await closePanel(page)
   const { book } = await status(page)
-  assert.ok(book.material.some(({ key, id }) => key === spec.key && id === spec.id), 'Gain en interface')
+  assert.ok(
+    book.material.some(({ key, id }) => key === spec.key && id === spec.id),
+    'Gain en interface',
+  )
 }
 
 async function present(page, spec) {
   for (const key of spec.present ?? []) {
     await selectPocket(page, key)
-    await pressControl(panel(page).getByRole('button', { name: /Présenter.*carte|Montrer.*carte/i }))
+    await pressControl(
+      panel(page).getByRole('button', { name: /Présenter.*carte|Montrer.*carte/i }),
+    )
     await closePanel(page)
   }
 }
@@ -103,10 +119,14 @@ async function useMaterial(page, spec) {
   }
   await useNearby(page, object)
   await applyForm(page, spec)
-  if (spec.targetKeys) for (const key of spec.targetKeys) {
-    const live = (await status(page)).props
-    await useNearby(page, live.find((item) => item.key === key || item.copyKey === key))
-  }
+  if (spec.targetKeys)
+    for (const key of spec.targetKeys) {
+      const live = (await status(page)).props
+      await useNearby(
+        page,
+        live.find((item) => item.key === key || item.copyKey === key),
+      )
+    }
   const choice = (await status(page)).props.find((prop) => prop.choice?.value === spec.target)
   if (choice?.choice) await useNearby(page, choice)
 }
@@ -117,13 +137,18 @@ async function verify(page, spec) {
   const item = book.material.find(({ key }) => key === spec.key)
   assert.ok(cue && !['book', 'gain'].includes(cue.kind), `Aucun effet appliqué · ${message}`)
   if (spec.id === '027') assert.equal(site, spec.target, 'La visite débloquée doit s’ouvrir')
-  else if (spec.id === '002') assert.ok(book.field.fields['grotte-mer'], 'La grotte doit changer de configuration')
+  else if (spec.id === '002')
+    assert.ok(book.field.fields['grotte-mer'], 'La grotte doit changer de configuration')
   else verifyOutcome({ book, context: { site }, cues: [cue] }, spec.id, item)
   const firstJob = book.field.jobs.find(({ key }) => key === spec.key)
   if (spec.finish && firstJob) {
     await useNearby(page, materialInScene(live.props, spec))
-    assert.ok(!(await status(page)).book.field.jobs.some(({ key, event }) =>
-      key === firstJob.key && event === firstJob.event), 'Échéance non réglée')
+    assert.ok(
+      !(await status(page)).book.field.jobs.some(
+        ({ key, event }) => key === firstJob.key && event === firstJob.event,
+      ),
+      'Échéance non réglée',
+    )
   }
 }
 
@@ -142,10 +167,14 @@ async function lottery(page, spec) {
   try {
     await pressControl(panel(page).getByRole('button', { name: /Lancer Loterie/ }))
   } finally {
-    await page.evaluate(() => { Math.random = window.cardAudit.random })
+    await page.evaluate(() => {
+      Math.random = window.cardAudit.random
+    })
   }
-  assert.ok((await status(page)).book.free.some(({ key, id }) => key === spec.key && id === spec.id),
-    'La Loterie doit remplacer le sort par la carte')
+  assert.ok(
+    (await status(page)).book.free.some(({ key, id }) => key === spec.key && id === spec.id),
+    'La Loterie doit remplacer le sort par la carte',
+  )
   await page.evaluate((luck) => window.cardAudit.setLuck(luck), spec.book.luck)
 }
 
@@ -180,7 +209,9 @@ try {
     } catch (error) {
       const current = await status(page)
       failures.push(spec.id)
-      console.error(`ÉCHEC\t${spec.id}\t${error.message.split('\n').filter(Boolean).slice(0, 5).join(' ')} · ${current.message} · ${current.sector ?? current.site ?? 'île'}`)
+      console.error(
+        `ÉCHEC\t${spec.id}\t${error.message.split('\n').filter(Boolean).slice(0, 5).join(' ')} · ${current.message} · ${current.sector ?? current.site ?? 'île'}`,
+      )
     }
   }
   assert.deepEqual(failures, [])

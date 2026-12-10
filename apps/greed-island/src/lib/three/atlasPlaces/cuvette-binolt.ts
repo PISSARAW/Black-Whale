@@ -176,7 +176,7 @@ function fractures() {
 export function build(): THREE.Group {
   const { root, mesh, ovoid } = atlasKit()
   root.name = 'Cuvette de Binolt'
-  mesh('fond sec', floor, '#908c95', origin)
+  mesh('fond sec', floor, { color: '#908c95', at: origin })
   root.add(walls(), fractures())
 
   // Les retours encadrent une ouverture vers le fond. Le rebord gauche domine l'aire.
@@ -193,17 +193,16 @@ export function build(): THREE.Group {
   ]
   for (const [index, [x, z, width, height, depth]] of outcrops.entries()) {
     const tone = ['#9b7883', '#ae8a88', '#826a79'][index % 3]
-    ovoid(tone, [width, height, depth], [x, height * 0.44, z], true).rotation.y = index * 1.7
+    ovoid(tone, [width, height, depth], { at: [x, height * 0.44, z], angular: true }).rotation.y =
+      index * 1.7
     for (let stone = 0; stone < 3; stone++) {
       const angle = index * 1.82 + stone * 2.05
       const size = 0.2 + ((index + 2 * stone) % 5) * 0.12
       const distance = width + stone * 0.55
-      ovoid(
-        tone,
-        [size, size * 0.62, size * 0.83],
-        [x + Math.cos(angle) * distance, size * 0.28, z + Math.sin(angle) * distance],
-        true,
-      ).rotation.y = angle
+      ovoid(tone, [size, size * 0.62, size * 0.83], {
+        at: [x + Math.cos(angle) * distance, size * 0.28, z + Math.sin(angle) * distance],
+        angular: true,
+      }).rotation.y = angle
     }
   }
   return root

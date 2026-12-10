@@ -4,7 +4,12 @@
   import type { CardStage } from './effects/stage'
   import FieldActivities from './effects/FieldActivities.svelte'
   import { availableParticipant } from './locations'
-  import { acquireSeaCave, convertVillagers, seaCaveOpen, waitForSeaCave } from './effects/challengeRewards'
+  import {
+    acquireSeaCave,
+    convertVillagers,
+    seaCaveOpen,
+    waitForSeaCave,
+  } from './effects/challengeRewards'
   import Challenges from './Challenges.svelte'
   import { owned, removeCopy, type Book } from './book'
   import {
@@ -16,7 +21,9 @@
     exchangeSpells,
     helpVillage,
     meet,
-    playSlots, changeSlotMachine, slotsBroken,
+    playSlots,
+    changeSlotMachine,
+    slotsBroken,
     redeemVoucher,
     reward,
     sellGalgaida,
@@ -79,8 +86,14 @@
     const result = playSlots(book, Date.now())
     if (result.startsWith('7 ·') || result.startsWith('La machine')) {
       stage?.emit('use', '025', {
-        item: { motion: 'machine', phase: 'use', action: 'Jouer à Dorias',
-          result, broken: slotsBroken(book), subject: 'dorias' },
+        item: {
+          motion: 'machine',
+          phase: 'use',
+          action: 'Jouer à Dorias',
+          result,
+          broken: slotsBroken(book),
+          subject: 'dorias',
+        },
       })
     }
     report(result)
@@ -178,7 +191,9 @@
       {:else}
         <button onclick={playMachine}>Jouer · 50 J</button>
       {/if}
-      <button onclick={() => report(tradePasses(book, Date.now()))}>Échanger un philtre 064 contre un laissez-passer</button>
+      <button onclick={() => report(tradePasses(book, Date.now()))}
+        >Échanger un philtre 064 contre un laissez-passer</button
+      >
       {#if book.luck}<p>Le prochain tirage reçoit l’effet du dé.</p>{/if}
     {:else if site === '68'}
       <h3>Entrée de la grotte sous-marine</h3>
@@ -188,10 +203,14 @@
           : 'Les pirates de Soufrabi gardent le secret du passage.'}
       </p>
       {#if book.flags.includes('razor') && !seaCaveOpen(book, now)}
-        <button onclick={() => report(waitForSeaCave(book, Date.now()))}>Attendre la marée du matin</button>
+        <button onclick={() => report(waitForSeaCave(book, Date.now()))}
+          >Attendre la marée du matin</button
+        >
       {:else}
-        <button disabled={!book.flags.includes('razor')}
-          onclick={() => report(acquireSeaCave(book, Date.now()))}>Convertir l’entrée · 002</button>
+        <button
+          disabled={!book.flags.includes('razor')}
+          onclick={() => report(acquireSeaCave(book, Date.now()))}>Convertir l’entrée · 002</button
+        >
       {/if}
     {:else if site === '85'}
       <h3>Dwun et List</h3>

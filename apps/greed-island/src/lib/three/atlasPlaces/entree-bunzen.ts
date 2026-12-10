@@ -33,8 +33,7 @@ function ground({ mesh, ovoid }: AtlasKit, onTerrain = false) {
         new THREE.ExtrudeGeometry(outline, { depth: 0.3, bevelEnabled: false })
           .rotateX(-Math.PI / 2)
           .translate(0, -0.3, 0),
-      '#70884e',
-      [0, 0, 0],
+      { color: '#70884e', at: [0, 0, 0] },
     )
 
   const track = [
@@ -52,22 +51,21 @@ function ground({ mesh, ovoid }: AtlasKit, onTerrain = false) {
     ...track.map(([z, center, halfWidth]): Point => [center - halfWidth, z]),
     ...track.map(([z, center, halfWidth]): Point => [center + halfWidth, z]).reverse(),
   ])
-  mesh(
-    'dirt path',
-    () => new THREE.ShapeGeometry(path).rotateX(-Math.PI / 2),
-    '#d2b88b',
-    [0, 0.012, 0],
-  )
+  mesh('dirt path', () => new THREE.ShapeGeometry(path).rotateX(-Math.PI / 2), {
+    color: '#d2b88b',
+    at: [0, 0.012, 0],
+  })
 
   for (const [z, center, halfWidth] of track.slice(1, -1)) {
     for (const side of [-1, 1]) {
-      ovoid('#9d9b6d', [0.2, 0.056, 0.105], [center + side * (halfWidth - 0.15), 0.047, z], true)
-      ovoid(
-        '#86994e',
-        [0.36, 0.23, 0.32],
-        [center + side * (halfWidth + 0.22), 0.11, z + 0.28],
-        true,
-      )
+      ovoid('#9d9b6d', [0.2, 0.056, 0.105], {
+        at: [center + side * (halfWidth - 0.15), 0.047, z],
+        angular: true,
+      })
+      ovoid('#86994e', [0.36, 0.23, 0.32], {
+        at: [center + side * (halfWidth + 0.22), 0.11, z + 0.28],
+        angular: true,
+      })
     }
   }
 }
@@ -76,7 +74,7 @@ function entrance({ box, mesh, ovoid }: AtlasKit) {
   function shapeRelief(key: string, color: string, points: readonly Point[]) {
     const shape = new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)))
     const geometry = () => new THREE.ExtrudeGeometry(shape, { depth: 0.07, bevelEnabled: false })
-    mesh(key, geometry, color, [0, 0, gateZ + 0.42])
+    mesh(key, geometry, { color, at: [0, 0, gateZ + 0.42] })
   }
 
   function mark(color: string, [x, y]: Point, [nextX, nextY]: Point) {
@@ -117,10 +115,10 @@ function entrance({ box, mesh, ovoid }: AtlasKit) {
       [maskX + side * 0.84, 4.11],
       [maskX + side * 0.39, 3.92],
     ])
-    ovoid('#4c352b', [0.137, 0.144, 0.05], [maskX + side * 0.19, 4.24, gateZ + 0.56])
-    ovoid('#d7b87d', [0.058, 0.066, 0.043], [maskX + side * 0.19, 4.24, gateZ + 0.588])
+    ovoid('#4c352b', [0.137, 0.144, 0.05], { at: [maskX + side * 0.19, 4.24, gateZ + 0.56] })
+    ovoid('#d7b87d', [0.058, 0.066, 0.043], { at: [maskX + side * 0.19, 4.24, gateZ + 0.588] })
   }
-  ovoid(ivory, [0.412, 0.38, 0.21], [maskX, 4.18, gateZ + 0.35])
+  ovoid(ivory, [0.412, 0.38, 0.21], { at: [maskX, 4.18, gateZ + 0.35] })
   shapeRelief('mask chin', '#c19b64', [
     [-3.54, 4.02],
     [-3.16, 4.02],
@@ -164,12 +162,10 @@ function surroundings({ root, box, ovoid, tree, tube }: AtlasKit, onTerrain = fa
   ] as const
   for (const [index, [x, z, height]] of trunks.entries()) {
     tree([x, 0, z], height, foliage[index % foliage.length])
-    ovoid(
-      foliage[(index + 2) % foliage.length],
-      [0.68, 0.49, 0.5],
-      [x * 0.86, 0.32, z - 0.35],
-      true,
-    )
+    ovoid(foliage[(index + 2) % foliage.length], [0.68, 0.49, 0.5], {
+      at: [x * 0.86, 0.32, z - 0.35],
+      angular: true,
+    })
   }
 
   const fronts = [
@@ -193,8 +189,15 @@ function surroundings({ root, box, ovoid, tree, tube }: AtlasKit, onTerrain = fa
       })
     )
       continue
-    tube(wall, radius, radius, height, [x, height / 2, z], 14)
-    tube(roof, 0.04, radius + 0.18, radius * 1.15, [x, height + radius * 0.535, z], 14)
+    tube({ color: wall, top: radius, bottom: radius, height, at: [x, height / 2, z], sides: 14 })
+    tube({
+      color: roof,
+      top: 0.04,
+      bottom: radius + 0.18,
+      height: radius * 1.15,
+      at: [x, height + radius * 0.535, z],
+      sides: 14,
+    })
     box('#66493a', [0.42, 0.82, 0.08], [x, 0.41, z + radius - 0.012])
   }
 }

@@ -109,23 +109,29 @@ export function build(onTerrain = false): THREE.Group {
     return seed / 4294967296
   }
 
-  function woodBetween(
-    from: THREE.Vector3,
-    to: THREE.Vector3,
-    firstRadius: number,
-    lastRadius: number,
-    color: string,
-  ) {
+  function woodBetween({
+    from,
+    to,
+    firstRadius,
+    lastRadius,
+    color,
+  }: {
+    from: THREE.Vector3
+    to: THREE.Vector3
+    firstRadius: number
+    lastRadius: number
+    color: string
+  }) {
     const center = from.clone().lerp(to, 0.5)
     const axis = to.clone().sub(from)
-    const branch = tube(
+    const branch = tube({
       color,
-      lastRadius,
-      firstRadius,
-      axis.length(),
-      [center.x, center.y, center.z],
-      7,
-    )
+      top: lastRadius,
+      bottom: firstRadius,
+      height: axis.length(),
+      at: [center.x, center.y, center.z],
+      sides: 7,
+    })
     branch.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis.normalize())
   }
 
@@ -136,9 +142,21 @@ export function build(onTerrain = false): THREE.Group {
     const fork = new THREE.Vector3(x + (random() - 0.5) * 0.7, y + height * 0.63, z - 0.22)
     const tip = new THREE.Vector3(fork.x + (random() - 0.5) * 1.7, y + height, z - 0.7)
     const side = new THREE.Vector3(fork.x - 0.9, y + height * 0.86, z + 0.72)
-    woodBetween(foot, fork, radius, radius * 0.57, color)
-    woodBetween(fork, tip, radius * 0.58, radius * 0.15, color)
-    woodBetween(fork, side, radius * 0.39, radius * 0.11, color)
+    woodBetween({ from: foot, to: fork, firstRadius: radius, lastRadius: radius * 0.57, color })
+    woodBetween({
+      from: fork,
+      to: tip,
+      firstRadius: radius * 0.58,
+      lastRadius: radius * 0.15,
+      color,
+    })
+    woodBetween({
+      from: fork,
+      to: side,
+      firstRadius: radius * 0.39,
+      lastRadius: radius * 0.11,
+      color,
+    })
 
     for (let i = 0; i < 5; i++) {
       const angle = (i / 5) * Math.PI * 2 + index * 1.74
@@ -156,23 +174,26 @@ export function build(onTerrain = false): THREE.Group {
       )
       const bend = new THREE.Vector3(bendX, elevation(bendX, bendZ) + radius * 0.13, bendZ)
       const end = new THREE.Vector3(endX, elevation(endX, endZ) - 0.055, endZ)
-      woodBetween(shoulder, bend, radius * 0.32, radius * 0.19, color)
-      woodBetween(bend, end, radius * 0.19, 0.025, color)
+      woodBetween({
+        from: shoulder,
+        to: bend,
+        firstRadius: radius * 0.32,
+        lastRadius: radius * 0.19,
+        color,
+      })
+      woodBetween({ from: bend, to: end, firstRadius: radius * 0.19, lastRadius: 0.025, color })
     }
 
     for (const [crown, point] of [tip, side].entries()) {
       const width = height * (0.23 + random() * 0.055)
-      ovoid(
-        leaves[(index + crown) % leaves.length],
-        [width, width * 0.63, width * 0.93],
-        [point.x, point.y - 0.16, point.z],
-        true,
-      ).rotation.y = random() * Math.PI
+      ovoid(leaves[(index + crown) % leaves.length], [width, width * 0.63, width * 0.93], {
+        at: [point.x, point.y - 0.16, point.z],
+        angular: true,
+      }).rotation.y = random() * Math.PI
       ovoid(
         leaves[(index + crown + 2) % leaves.length],
         [width * 0.79, width * 0.56, width * 0.74],
-        [point.x + width * 0.55, point.y - 0.32, point.z - width * 0.19],
-        true,
+        { at: [point.x + width * 0.55, point.y - 0.32, point.z - width * 0.19], angular: true },
       ).rotation.y = random() * Math.PI
     }
   }
@@ -186,16 +207,17 @@ export function build(onTerrain = false): THREE.Group {
     const y = elevation(x, z)
     const size = 0.08 + random() * 0.21
     if (i % 5 === 0) {
-      ovoid('#747465', [size * 1.7, size * 0.72, size], [x, y + size * 0.22, z], true)
+      ovoid('#747465', [size * 1.7, size * 0.72, size], {
+        at: [x, y + size * 0.22, z],
+        angular: true,
+      })
       continue
     }
     for (let blade = -1; blade <= 1; blade++) {
-      const shoot = ovoid(
-        grass[(i + blade + 1) % grass.length],
-        [size * 0.24, size, size * 0.19],
-        [x + blade * size * 0.31, y + size * 0.59, z],
-        true,
-      )
+      const shoot = ovoid(grass[(i + blade + 1) % grass.length], [size * 0.24, size, size * 0.19], {
+        at: [x + blade * size * 0.31, y + size * 0.59, z],
+        angular: true,
+      })
       shoot.rotation.set(0.13, angle, -blade * 0.57)
     }
   }

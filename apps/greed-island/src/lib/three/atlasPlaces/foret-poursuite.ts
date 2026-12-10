@@ -100,7 +100,7 @@ function terrain({ root, mesh }: Kit) {
     new THREE.Float32BufferAttribute(sides, 3),
   )
   cut.computeVertexNormals()
-  mesh('coupe du terrain', () => cut, '#4d4034', [0, 0, 0])
+  mesh('coupe du terrain', () => cut, { color: '#4d4034', at: [0, 0, 0] })
 }
 
 function taperedWood(points: readonly Point[], [base, tip]: readonly [number, number]) {
@@ -138,12 +138,10 @@ function buttress(kit: Kit, [x, z, , radius]: Tree, [index, number]: readonly [n
     [bendX, ground(bendX, bendZ) + radius * 0.16, bendZ],
     [endX, ground(endX, endZ) - 0.065, endZ],
   ]
-  kit.mesh(
-    `racine-${index}-${number}`,
-    () => taperedWood(points, [radius * 0.38, 0.032]),
-    bark[index % bark.length],
-    [0, 0, 0],
-  )
+  kit.mesh(`racine-${index}-${number}`, () => taperedWood(points, [radius * 0.38, 0.032]), {
+    color: bark[index % bark.length],
+    at: [0, 0, 0],
+  })
 }
 
 function addTree(kit: Kit, tree: Tree, index: number) {
@@ -158,7 +156,10 @@ function addTree(kit: Kit, tree: Tree, index: number) {
     [x + lean * 0.4, y + height * 0.65, z - 0.12],
     crown,
   ]
-  kit.mesh(`fût-${index}`, () => taperedWood(trunk, [radius, radius * 0.17]), wood, [0, 0, 0])
+  kit.mesh(`fût-${index}`, () => taperedWood(trunk, [radius, radius * 0.17]), {
+    color: wood,
+    at: [0, 0, 0],
+  })
   const roots = radius > 0.77 ? 4 : 2
   for (let number = 0; number < roots; number++) buttress(kit, tree, [index, number])
 
@@ -174,21 +175,19 @@ function addTree(kit: Kit, tree: Tree, index: number) {
     const start = new THREE.Vector3(x + lean * 0.43, y + height * 0.68, z)
     const axis = tip.clone().sub(start)
     const middle = start.lerp(tip, 0.5)
-    const limb = kit.tube(
-      wood,
-      radius * 0.085,
-      radius * 0.24,
-      axis.length(),
-      [middle.x, middle.y, middle.z],
-      6,
-    )
+    const limb = kit.tube({
+      color: wood,
+      top: radius * 0.085,
+      bottom: radius * 0.24,
+      height: axis.length(),
+      at: [middle.x, middle.y, middle.z],
+      sides: 6,
+    })
     limb.quaternion.setFromUnitVectors(up, axis.normalize())
-    kit.ovoid(
-      canopy[(index + layer) % canopy.length],
-      [spread, height * 0.14, spread * 0.78],
-      [tip.x, tip.y, tip.z],
-      true,
-    ).rotation.y = angle
+    kit.ovoid(canopy[(index + layer) % canopy.length], [spread, height * 0.14, spread * 0.78], {
+      at: [tip.x, tip.y, tip.z],
+      angular: true,
+    }).rotation.y = angle
   }
 }
 
@@ -218,8 +217,7 @@ function undergrowth({ ovoid }: Kit) {
       ovoid(
         brush[(index + clump) % brush.length],
         [size * 0.76, size * (0.46 + clump * 0.08), size * 0.63],
-        [leafX, ground(leafX, leafZ) + size * 0.22, leafZ],
-        true,
+        { at: [leafX, ground(leafX, leafZ) + size * 0.22, leafZ], angular: true },
       ).rotation.y = angle
     }
   }
@@ -237,12 +235,10 @@ function undergrowth({ ovoid }: Kit) {
     [-7.85, 0.3, 0.6],
   ]
   for (const [index, [x, z, size]] of ledges.entries()) {
-    ovoid(
-      stones[index % stones.length],
-      [size, size * 0.47, size * 0.71],
-      [x, ground(x, z) + size * 0.13, z],
-      true,
-    ).rotation.set(0.19 * Math.sin(index), index * 1.77, -0.15)
+    ovoid(stones[index % stones.length], [size, size * 0.47, size * 0.71], {
+      at: [x, ground(x, z) + size * 0.13, z],
+      angular: true,
+    }).rotation.set(0.19 * Math.sin(index), index * 1.77, -0.15)
   }
 }
 

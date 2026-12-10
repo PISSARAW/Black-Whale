@@ -63,6 +63,15 @@ function addCoast({ root, mesh, box }: Kit) {
     sideFaces.push(offset, offset + 2, offset + 1, offset + 1, offset + 2, offset + 3)
   }
 
+  function joinCoastMesh(column: number, row: number) {
+    const a = column * (rows + 1) + row
+    const b = a + rows + 1
+    if (column < columns && row < rows) faces.push(a, b, a + 1, a + 1, b, b + 1)
+    if (column > 0 && row === rows) addCut(a, a - rows - 1)
+    if (row > 0 && column === 0) addCut(a, a - 1)
+    if (row > 0 && column === columns) addCut(a - 1, a)
+  }
+
   for (let column = 0; column <= columns; column++) {
     const x = lerp(-halfWidth, halfWidth, column / columns)
     const edge = shore(x)
@@ -77,12 +86,7 @@ function addCoast({ root, mesh, box }: Kit) {
       vertices.push(x, ground(x, z), z)
       colors.push(tint.r, tint.g, tint.b)
 
-      const a = column * (rows + 1) + row
-      const b = a + rows + 1
-      if (column < columns && row < rows) faces.push(a, b, a + 1, a + 1, b, b + 1)
-      if (column > 0 && row === rows) addCut(a, a - rows - 1)
-      if (row > 0 && column === 0) addCut(a, a - 1)
-      if (row > 0 && column === columns) addCut(a - 1, a)
+      joinCoastMesh(column, row)
     }
   }
 
@@ -96,7 +100,7 @@ function addCoast({ root, mesh, box }: Kit) {
       new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.97 }),
     ),
   )
-  mesh('coupe du terrain', () => geometry(sides, sideFaces), '#26363a', origin)
+  mesh('coupe du terrain', () => geometry(sides, sideFaces), { color: '#26363a', at: origin })
   box(
     '#223943',
     [halfWidth * 2, 0.36, seaEdge - inlandEdge],
@@ -170,8 +174,7 @@ function addWater({ root, mesh }: Kit) {
   mesh(
     'coupe de la mer',
     () => geometry(skirt, [0, 2, 1, 1, 2, 3, 4, 6, 0, 0, 6, 2, 1, 3, 5, 5, 3, 7]),
-    '#293f52',
-    origin,
+    { color: '#293f52', at: origin },
   )
 
   const foam: number[] = []
@@ -183,7 +186,7 @@ function addWater({ root, mesh }: Kit) {
     const a = column * 2
     if (column < columns) foamFaces.push(a, a + 1, a + 2, a + 1, a + 3, a + 2)
   }
-  mesh('liseré d’écume', () => geometry(foam, foamFaces), '#b2cace', origin)
+  mesh('liseré d’écume', () => geometry(foam, foamFaces), { color: '#b2cace', at: origin })
 
   const ripples: number[] = []
   for (let index = 0; index < 69; index++) {
@@ -212,12 +215,10 @@ function addVegetation({ mesh, ovoid, tree }: Kit) {
       const height = 2.4 + row * 0.4 + 0.68 * Math.sin(index * 2.59 + row * 1.71)
       const y = ground(x, z)
       tree([x, y, z], height, crowns[(index + row) % crowns.length])
-      ovoid(
-        crowns[(index + row + 2) % crowns.length],
-        [0.64, 0.37, 0.52],
-        [x + 0.31, y + 0.21, z + 0.32],
-        true,
-      )
+      ovoid(crowns[(index + row + 2) % crowns.length], [0.64, 0.37, 0.52], {
+        at: [x + 0.31, y + 0.21, z + 0.32],
+        angular: true,
+      })
     }
   }
 
@@ -233,11 +234,10 @@ function addVegetation({ mesh, ovoid, tree }: Kit) {
       index < 37
         ? -3.84 + 0.56 * Math.cos(index * 2.61) + 0.27 * Math.sin(x * 1.28)
         : shore(x) - 0.44 - 0.9 * (0.5 + 0.5 * Math.sin(index * 3.2))
-    const tuft = mesh('touffe', grass, index < 37 ? '#48635a' : '#687568', [
-      x,
-      ground(x, z) - 0.012,
-      z,
-    ])
+    const tuft = mesh('touffe', grass, {
+      color: index < 37 ? '#48635a' : '#687568',
+      at: [x, ground(x, z) - 0.012, z],
+    })
     tuft.material.side = THREE.DoubleSide
     tuft.rotation.y = index * 1.49
     tuft.scale.setScalar(0.53 + 0.43 * (0.5 + 0.5 * Math.cos(index * 2.9)))
@@ -258,7 +258,17 @@ function addBoat(kit: Kit) {
     [0.32, 0.59],
     [-1.12, 0.49],
   ]
-  const hull = (bottom: number, top: number, bottomScale: number, topScale: number) => {
+  const hull = ({
+    bottom,
+    top,
+    bottomScale,
+    topScale,
+  }: {
+    bottom: number
+    top: number
+    bottomScale: number
+    topScale: number
+  }) => {
     const vertices = outline.flatMap(([x, z]) => [
       x * bottomScale,
       bottom,
@@ -275,8 +285,14 @@ function addBoat(kit: Kit) {
     })
     return geometry(vertices, indices)
   }
-  mesh('coque', () => hull(-0.15, 0.33, 0.81, 1), '#26333e', origin)
-  mesh('plat-bord', () => hull(0.33, 0.38, 1, 0.96), '#626b6e', origin)
+  mesh('coque', () => hull({ bottom: -0.15, top: 0.33, bottomScale: 0.81, topScale: 1 }), {
+    color: '#26333e',
+    at: origin,
+  })
+  mesh('plat-bord', () => hull({ bottom: 0.33, top: 0.38, bottomScale: 1, topScale: 0.96 }), {
+    color: '#626b6e',
+    at: origin,
+  })
   box('#59686b', [1.19, 0.54, 0.84], [0.67, 0.65, 0])
   box('#778084', [1.33, 0.08, 0.98], [0.67, 0.94, 0])
   for (const side of [-1, 1]) {
@@ -286,8 +302,15 @@ function addBoat(kit: Kit) {
       window.material.emissiveIntensity = 0.6
     }
   }
-  tube('#536168', 0.035, 0.055, 0.68, [1.02, 1.28, 0], 8)
-  tube('#c6b28a', 0.055, 0.056, 0.093, [1.02, 1.63, 0], 8)
+  tube({ color: '#536168', top: 0.035, bottom: 0.055, height: 0.68, at: [1.02, 1.28, 0], sides: 8 })
+  tube({
+    color: '#c6b28a',
+    top: 0.055,
+    bottom: 0.056,
+    height: 0.093,
+    at: [1.02, 1.63, 0],
+    sides: 8,
+  })
   root.position.set(1.3, 0, 5.85)
   root.rotation.y = 0.31
   kit.root.add(root)

@@ -190,7 +190,14 @@ function princessRoom(kit: Kit) {
   }
   box('#eee0bb', [0.45, 0.024, 0.32], [desk.x - 0.34, 0.925, desk.z + 0.04]).rotation.y = -0.22
   box('#b9996e', [0.34, 0.024, 0.27], [desk.x + 0.09, 0.923, desk.z - 0.1]).rotation.y = 0.1
-  tube('#4f5559', 0.054, 0.07, 0.095, [desk.x + 0.49, 0.958, desk.z + 0.03], 8)
+  tube({
+    color: '#4f5559',
+    top: 0.054,
+    bottom: 0.07,
+    height: 0.095,
+    at: [desk.x + 0.49, 0.958, desk.z + 0.03],
+    sides: 8,
+  })
   box('#7e6256', [bench.width, 0.11, bench.depth], [bench.x, 0.59, bench.z])
   for (const end of [-0.68, 0.68]) {
     box(oak, [0.52, 0.45, 0.16], [bench.x, 0.31, bench.z + end])

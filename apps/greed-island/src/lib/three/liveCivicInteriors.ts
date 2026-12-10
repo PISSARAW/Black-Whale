@@ -22,9 +22,9 @@ export const officeWall = new THREE.MeshStandardMaterial({ color: '#d3c4ac', rou
 export const officeTrim = new THREE.MeshStandardMaterial({ color: trim, roughness: 0.91 })
 
 function lamp(kit: Kit, [x, y, z]: At, intensity: number) {
-  kit.tube(ink, 0.026, 0.026, 0.26, [x, y + 0.25, z], 8)
-  kit.tube(pewter, 0.1, 0.18, 0.12, [x, y + 0.07, z], 8)
-  kit.ovoid('#f4bf79', [0.09, 0.1, 0.09], [x, y - 0.02, z]).material.emissive.set('#aa5d2d')
+  kit.tube({ color: ink, top: 0.026, bottom: 0.026, height: 0.26, at: [x, y + 0.25, z], sides: 8 })
+  kit.tube({ color: pewter, top: 0.1, bottom: 0.18, height: 0.12, at: [x, y + 0.07, z], sides: 8 })
+  kit.ovoid('#f4bf79', [0.09, 0.1, 0.09], { at: [x, y - 0.02, z] }).material.emissive.set('#aa5d2d')
   const light = new THREE.PointLight('#ffd29e', intensity, 7.5, 1.65)
   light.position.set(x, y - 0.16, z)
   kit.root.add(light)
@@ -131,9 +131,30 @@ function houseFurnishings(kit: Kit) {
   kit.box('#bb996c', [0.029, 0.122, 0.156], [x + width / 2 + 0.01, height - 0.06, z])
   kit.box('#6f5344', [2.78, 0.022, 2.38], [-0.55, 0.101, -0.1])
   for (const jar of house.jars) {
-    kit.tube('#8e6752', jar.radius, jar.radius * 0.71, 0.32, [jar.x, 0.24, jar.z], 11)
-    kit.tube('#61463b', jar.radius * 0.77, jar.radius, 0.062, [jar.x, 0.425, jar.z], 12)
-    kit.tube('#876750', jar.radius * 0.78, jar.radius * 0.85, 0.029, [jar.x, 0.471, jar.z], 12)
+    kit.tube({
+      color: '#8e6752',
+      top: jar.radius,
+      bottom: jar.radius * 0.71,
+      height: 0.32,
+      at: [jar.x, 0.24, jar.z],
+      sides: 11,
+    })
+    kit.tube({
+      color: '#61463b',
+      top: jar.radius * 0.77,
+      bottom: jar.radius,
+      height: 0.062,
+      at: [jar.x, 0.425, jar.z],
+      sides: 12,
+    })
+    kit.tube({
+      color: '#876750',
+      top: jar.radius * 0.78,
+      bottom: jar.radius * 0.85,
+      height: 0.029,
+      at: [jar.x, 0.471, jar.z],
+      sides: 12,
+    })
   }
   lamp(kit, [-0.76, 2.82, -0.78], 14)
   lamp(kit, [1.76, 2.82, 1.25], 7)
@@ -160,7 +181,14 @@ function officeFacade(kit: Kit) {
   const { box, gable, tube } = kit
   const z = office.depth / 2
   for (const x of [-2.94, -1.2, 1.2, 2.94]) {
-    tube(stone, 0.099, 0.142, 2.81, [x, 1.51, z + 0.49], 14)
+    tube({
+      color: stone,
+      top: 0.099,
+      bottom: 0.142,
+      height: 2.81,
+      at: [x, 1.51, z + 0.49],
+      sides: 14,
+    })
     for (const y of [0.104, 2.92]) box(trim, [0.33, 0.14, 0.33], [x, y, z + 0.49])
   }
   for (const x of [-2.06, 2.06]) {
@@ -232,7 +260,14 @@ function officeDesk(kit: Kit) {
       [0.27, 0.015, 0.141],
       [x + 0.65 + index * 0.029, height + 0.012 + index * 0.012, z + 0.141],
     ).rotation.y = -0.19 + index * 0.11
-  kit.tube('#607477', 0.075, 0.071, 0.08, [x + 1.04, height + 0.039, z - 0.046], 11)
+  kit.tube({
+    color: '#607477',
+    top: 0.075,
+    bottom: 0.071,
+    height: 0.08,
+    at: [x + 1.04, height + 0.039, z - 0.046],
+    sides: 11,
+  })
   kit.box('#765a40', [0.027, 0.216, 0.022], [x + 1.04, height + 0.158, z - 0.047]).rotation.z = 0.27
 }
 
@@ -251,18 +286,20 @@ function harborChart(kit: Kit) {
     .lineTo(0.67, 0.68)
     .lineTo(-1.27, 0.68)
     .closePath()
-  kit.mesh('bord de la baie', () => new THREE.ShapeGeometry(coast), '#cfbc8f', [0, 2.08, z + 0.077])
+  kit.mesh('bord de la baie', () => new THREE.ShapeGeometry(coast), {
+    color: '#cfbc8f',
+    at: [0, 2.08, z + 0.077],
+  })
   for (const [x, y, angle] of [
     [0.38, 2.01, 0.44],
     [0.66, 2.14, 0.41],
     [0.95, 2.24, 0.28],
   ])
     kit.box('#7a918e', [0.18, 0.021, 0.012], [x, y, z + 0.083]).rotation.z = angle
-  kit.mesh('repère de quai', () => new THREE.TorusGeometry(0.075, 0.011, 5, 22), '#a96f58', [
-    -0.085,
-    2.179,
-    z + 0.09,
-  ])
+  kit.mesh('repère de quai', () => new THREE.TorusGeometry(0.075, 0.011, 5, 22), {
+    color: '#a96f58',
+    at: [-0.085, 2.179, z + 0.09],
+  })
 }
 
 function officeFurnishings(kit: Kit) {

@@ -33,7 +33,14 @@ import { entranceSpace, fitDistrictHouse } from './urbanLotFitting'
 import { urbanWards, type UrbanWard } from './urbanPlans'
 import { buildingPassage, worldSites } from './worldPassages'
 
-export const streetHalfWidth = 1.65
+import { inUrbanStreet, streetHalfWidth } from './urbanStreets'
+export {
+  inUrbanStreet,
+  streetHalfWidth,
+  urbanLocal,
+  urbanPavingAt,
+  urbanWardAt,
+} from './urbanStreets'
 export const urbanFloorRise = 2.38
 const tileSize = 8
 
@@ -43,19 +50,6 @@ type Candidate = {
   row: number
   division: number
   side: number
-}
-
-export function urbanLocal(ward: UrbanWard, point: Point): [number, number] {
-  return [point.x - ward.point.x, (point.y - ward.point.y) / aspect]
-}
-
-export function inUrbanStreet(ward: UrbanWard, point: Point) {
-  const [x, z] = urbanLocal(ward, point)
-  if (Math.abs(x) > ward.width + streetHalfWidth || Math.abs(z) > ward.depth + streetHalfWidth)
-    return false
-  const dx = Math.min(Math.abs(x), Math.abs(Math.abs(x) - ward.width))
-  const dz = Math.min(Math.abs(z), Math.abs(Math.abs(z) - ward.depth))
-  return dx <= streetHalfWidth || dz <= streetHalfWidth || Math.hypot(x, z) < 3.4
 }
 
 const landmarks = [...worldSites.values(), ...localLandmarks.map(({ point }) => point)]
@@ -378,8 +372,13 @@ function settlementUse(site: SettlementBuilding, pavilion: ReturnType<typeof par
   return 'home'
 }
 
-function settlementHouseName(site: SettlementBuilding, pavilion: ReturnType<typeof parvisPavilionSide>) {
-  return site.label ?? (pavilion ? 'Pavillon du parvis' : site.kind === 'turret' ? 'Tourelle' : 'Maison')
+function settlementHouseName(
+  site: SettlementBuilding,
+  pavilion: ReturnType<typeof parvisPavilionSide>,
+) {
+  return (
+    site.label ?? (pavilion ? 'Pavillon du parvis' : site.kind === 'turret' ? 'Tourelle' : 'Maison')
+  )
 }
 
 function fitSettlementHouse(site: SettlementBuilding, reserved: Area[], doors: Area[]) {
@@ -421,15 +420,28 @@ function buildLots() {
   placed.push(...districtLots(placed))
   finishSettlementHouses(placed)
   placed.push(...districtLots(placed, true))
-  placed.push(...fitCityAvenues(worldSites, {
-    terrain: (point) => coastDistance(point) > 0.6 && lakeDistance(point) < -0.5 && !inDistrictWater(point) &&
-      terrainModelObstacle(point) === 0,
-    building: (point) => coastDistance(point) > 1.15 && lakeDistance(point) < -1.1 &&
-      !inDistrictWater(point) && !crossesRoute(point) && terrainModelObstacle(point) === 0,
-    reserved: [...placed, ...civicEntrances, ...pedestrianAreas, ...shelterClearings, ...buildings.map(
-      ({ center, size: [width, , depth] }) => ({ center, width, depth }),
-    )],
-  }))
+  placed.push(
+    ...fitCityAvenues(worldSites, {
+      terrain: (point) =>
+        coastDistance(point) > 0.6 &&
+        lakeDistance(point) < -0.5 &&
+        !inDistrictWater(point) &&
+        terrainModelObstacle(point) === 0,
+      building: (point) =>
+        coastDistance(point) > 1.15 &&
+        lakeDistance(point) < -1.1 &&
+        !inDistrictWater(point) &&
+        !crossesRoute(point) &&
+        terrainModelObstacle(point) === 0,
+      reserved: [
+        ...placed,
+        ...civicEntrances,
+        ...pedestrianAreas,
+        ...shelterClearings,
+        ...buildings.map(({ center, size: [width, , depth] }) => ({ center, width, depth })),
+      ],
+    }),
+  )
   return placed
 }
 
@@ -483,18 +495,4 @@ export function convertedHouse(site: SettlementBuilding) {
 
 export function urbanPlotAt(point: Point, margin = 0) {
   return nearLots(point).find((lot) => insideUrbanLot(lot, point, margin))
-}
-
-export function urbanPavingAt(point: Point) {
-  return urbanWards.some((ward) => inUrbanStreet(ward, point))
-}
-
-export function urbanWardAt(point: Point) {
-  return urbanWards.find((ward) =>
-    insideUrbanLot(
-      { center: ward.point, width: ward.width * 2, depth: ward.depth * 2 },
-      point,
-      streetHalfWidth,
-    ),
-  )
 }

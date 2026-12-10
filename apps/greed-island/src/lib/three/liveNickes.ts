@@ -130,7 +130,7 @@ function bankTrees(kit: ReturnType<typeof atlasKit>, base: number) {
   ]) {
     const y = foundationHeight(offset(nickes.center, x, z)) - base
     kit.tree([x, y, z], height, '#3c594c')
-    kit.ovoid('#4b5143', [0.61, 0.17, 0.35], [x + 0.25, y + 0.025, z + 0.21], true)
+    kit.ovoid('#4b5143', [0.61, 0.17, 0.35], { at: [x + 0.25, y + 0.025, z + 0.21], angular: true })
   }
   for (const [x, y, z, width] of [
     [-1.91, -0.39, 5.28, 0.72],
@@ -138,7 +138,10 @@ function bankTrees(kit: ReturnType<typeof atlasKit>, base: number) {
     [-2.42, 0.13, 4.34, 0.83],
     [1.88, 0.36, 4.45, 0.83],
   ]) {
-    kit.ovoid('#53574f', [width, width * 0.87, width * 0.82], [x, y, z], true).rotation.y = x
+    kit.ovoid('#53574f', [width, width * 0.87, width * 0.82], {
+      at: [x, y, z],
+      angular: true,
+    }).rotation.y = x
   }
   const sign = guideSign({ label: 'Repaire de Nickes', arrow: '↑', width: 1.6, color: '#403a32' })
   sign.position.set(-1.85, foundationHeight(offset(nickes.center, -1.85, 9.52)) - base, 9.52)
@@ -152,7 +155,7 @@ function rockSteps(kit: ReturnType<typeof atlasKit>) {
     [0.03, -0.72, 6.32, 2.28],
     [-0.12, -1.01, 5.37, 2.15],
   ]) {
-    kit.ovoid('#777668', [width / 2, 0.075, 0.24], [x, y, z], true)
+    kit.ovoid('#777668', [width / 2, 0.075, 0.24], { at: [x, y, z], angular: true })
   }
 }
 
@@ -169,23 +172,30 @@ function caveLighting(kit: ReturnType<typeof atlasKit>) {
     [2.93, nickes.floor + 1.64, -6.75],
     [-2.5, nickes.floor + 0.96, -3.48],
   ]) {
-    kit.tube('#4c3a2f', 0.035, 0.067, 0.84, [x, y - 0.48, z], 7)
-    kit.tube('#665041', 0.081, 0.23, 0.16, [x, y, z], 12)
-    const glass = kit.ovoid('#ffd686', [0.167, 0.058, 0.167], [x, y - 0.075, z])
+    kit.tube({
+      color: '#4c3a2f',
+      top: 0.035,
+      bottom: 0.067,
+      height: 0.84,
+      at: [x, y - 0.48, z],
+      sides: 7,
+    })
+    kit.tube({ color: '#665041', top: 0.081, bottom: 0.23, height: 0.16, at: [x, y, z], sides: 12 })
+    const glass = kit.ovoid('#ffd686', [0.167, 0.058, 0.167], { at: [x, y - 0.075, z] })
     glass.material.emissive.set('#ff9c36')
     glass.material.emissiveIntensity = 0.7
   }
 }
 
 function chamberDetails(kit: ReturnType<typeof atlasKit>) {
-  const dais = kit.tube(
-    '#9d805d',
-    1,
-    1.07,
-    nickesDais.height,
-    [nickesDais.x, nickes.floor + nickesDais.height / 2, nickesDais.z],
-    15,
-  )
+  const dais = kit.tube({
+    color: '#9d805d',
+    top: 1,
+    bottom: 1.07,
+    height: nickesDais.height,
+    at: [nickesDais.x, nickes.floor + nickesDais.height / 2, nickesDais.z],
+    sides: 15,
+  })
   dais.scale.set(nickesDais.width, 1, nickesDais.depth)
   const random = seededRandom(14213)
   for (const [x, z] of [
@@ -199,12 +209,14 @@ function chamberDetails(kit: ReturnType<typeof atlasKit>) {
   ]) {
     for (let index = 0; index < 5; index++) {
       const radius = 0.12 + random() * 0.24
-      kit.ovoid(
-        tones[index],
-        [radius * 1.37, radius * 0.54, radius],
-        [x + (random() - 0.5) * 0.67, nickes.floor + radius * 0.23, z + (random() - 0.5) * 0.85],
-        true,
-      ).rotation.y = random() * Math.PI
+      kit.ovoid(tones[index], [radius * 1.37, radius * 0.54, radius], {
+        at: [
+          x + (random() - 0.5) * 0.67,
+          nickes.floor + radius * 0.23,
+          z + (random() - 0.5) * 0.85,
+        ],
+        angular: true,
+      }).rotation.y = random() * Math.PI
     }
   }
 }

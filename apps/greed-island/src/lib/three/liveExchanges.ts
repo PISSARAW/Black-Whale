@@ -104,10 +104,24 @@ function antokibaAisle(kit: Kit) {
   }
   for (const z of [1.86, -1.11]) {
     kit.box('#654a38', [7.35, 0.19, 0.13], [0, ceiling - 0.11, z])
-    kit.tube('#8e704f', 0.028, 0.028, 0.36, [0, ceiling - 0.24, z], 8)
-    kit.tube('#bd9c69', 0.14, 0.245, 0.12, [0, ceiling - 0.45, z], 12)
+    kit.tube({
+      color: '#8e704f',
+      top: 0.028,
+      bottom: 0.028,
+      height: 0.36,
+      at: [0, ceiling - 0.24, z],
+      sides: 8,
+    })
+    kit.tube({
+      color: '#bd9c69',
+      top: 0.14,
+      bottom: 0.245,
+      height: 0.12,
+      at: [0, ceiling - 0.45, z],
+      sides: 12,
+    })
     kit
-      .ovoid('#f6dca3', [0.096, 0.058, 0.096], [0, ceiling - 0.524, z])
+      .ovoid('#f6dca3', [0.096, 0.058, 0.096], { at: [0, ceiling - 0.524, z] })
       .material.emissive.set('#9c6833')
     light(kit, [0, ceiling - 0.65, z], z < 0 ? 13 : 11)
   }
@@ -151,11 +165,21 @@ function masadoraFront(kit: Kit) {
       [2.4, 1.22, 0.135],
       [2.74, 0.82, 0.143],
     ]) {
-      kit.ovoid('#efb99d', [radius, radius, 0.058], [side * x, y, front + 0.268])
+      kit.ovoid('#efb99d', [radius, radius, 0.058], { at: [side * x, y, front + 0.268] })
     }
-    kit.tube('#8c5569', 0.33, 0.25, 0.31, [side * 2.77, 0.2, front + 0.56], 12)
-    kit.ovoid('#617951', [0.42, 0.45, 0.36], [side * 2.77, 0.62, front + 0.56], true)
-    kit.ovoid('#d97482', [0.22, 0.22, 0.22], [side * 2.1, 0.25, front + 0.5])
+    kit.tube({
+      color: '#8c5569',
+      top: 0.33,
+      bottom: 0.25,
+      height: 0.31,
+      at: [side * 2.77, 0.2, front + 0.56],
+      sides: 12,
+    })
+    kit.ovoid('#617951', [0.42, 0.45, 0.36], {
+      at: [side * 2.77, 0.62, front + 0.56],
+      angular: true,
+    })
+    kit.ovoid('#d97482', [0.22, 0.22, 0.22], { at: [side * 2.1, 0.25, front + 0.5] })
   }
 }
 
@@ -164,20 +188,24 @@ export function buildMasadoraExchangeRoof() {
   const roof = kit.mesh(
     'coupole',
     () => new THREE.SphereGeometry(1, 32, 14, 0, Math.PI * 2, 0, Math.PI / 2),
-    pink,
-    [0, masadora.ceiling, 0],
+    { color: pink, at: [0, masadora.ceiling, 0] },
   )
   roof.scale.set(masadora.width / 2 + 0.16, 2.14, masadora.depth / 2 + 0.18)
   roof.castShadow = true
-  const edging = kit.tube('#d27e7f', 1, 1, 0.11, [0, masadora.ceiling + 0.02, 0], 36)
+  const edging = kit.tube({
+    color: '#d27e7f',
+    top: 1,
+    bottom: 1,
+    height: 0.11,
+    at: [0, masadora.ceiling + 0.02, 0],
+    sides: 36,
+  })
   edging.scale.set(masadora.width / 2 + 0.23, 1, masadora.depth / 2 + 0.24)
   for (const side of [-1, 1]) {
-    const ring = kit.mesh(
-      'anneau du dôme',
-      () => new THREE.TorusGeometry(0.62, 0.15, 12, 32),
-      '#e2a35d',
-      [side * 1.52, masadora.ceiling + 1.72, 1.52],
-    )
+    const ring = kit.mesh('anneau du dôme', () => new THREE.TorusGeometry(0.62, 0.15, 12, 32), {
+      color: '#e2a35d',
+      at: [side * 1.52, masadora.ceiling + 1.72, 1.52],
+    })
     ring.rotation.set(0.08, side * -0.17, 0)
     ring.castShadow = true
   }
@@ -216,7 +244,16 @@ function masadoraRoom(kit: Kit) {
   kit.box('#dda98e', [6.09, 0.105, 0.305], [0, 3.39, -3.08])
   for (const x of [-2.85, 2.85]) kit.box('#c18d85', [0.26, 3.32, 0.37], [x, 1.715, -3.0])
   kit.box('#64495d', [3.08, 0.116, 1.1], [0, 2.99, 2.73])
-  kit.tube('#ead0aa', 0.45, 0.52, 0.11, [0, 3.38, -0.45], 22).material.emissive.set('#936441')
+  kit
+    .tube({
+      color: '#ead0aa',
+      top: 0.45,
+      bottom: 0.52,
+      height: 0.11,
+      at: [0, 3.38, -0.45],
+      sides: 22,
+    })
+    .material.emissive.set('#936441')
   light(kit, [0, 3.28, -0.25], 15)
   light(kit, [0.54, 2.55, -1.3], 8.5)
 }

@@ -25,15 +25,13 @@ export function build(): THREE.Group {
   for (const z of [-1.12, 0, 1.12]) {
     const chosen = z === 0
     const color = chosen ? amber : paleSage
-    const ring = mesh(
-      'cercle de repérage',
-      () => new THREE.TorusGeometry(0.31, 0.026, 8, 24),
+    const ring = mesh('cercle de repérage', () => new THREE.TorusGeometry(0.31, 0.026, 8, 24), {
       color,
-      [-2.46, 0.156, z],
-    )
+      at: [-2.46, 0.156, z],
+    })
     ring.rotation.x = -Math.PI / 2
-    tube(color, 0.11, 0.015, 0.21, [-2.46, 0.28, z], 8)
-    ovoid(color, [0.15, 0.19, 0.15], [-2.46, 0.456, z], true)
+    tube({ color, top: 0.11, bottom: 0.015, height: 0.21, at: [-2.46, 0.28, z], sides: 8 })
+    ovoid(color, [0.15, 0.19, 0.15], { at: [-2.46, 0.456, z], angular: true })
   }
 
   // Le tracé relie le choix à la pièce sur le schéma.
@@ -59,18 +57,26 @@ export function build(): THREE.Group {
   refuge.box(sage, [0.18, 0.055, 1.95], [-1.95, 1.8275, -0.605])
 
   // Une silhouette suffit à figurer l’occupation individuelle.
-  refuge.tube('#a9b5a0', 0.51, 0.51, 0.024, [0.15, 0.198, 0.27], 24)
+  refuge.tube({
+    color: '#a9b5a0',
+    top: 0.51,
+    bottom: 0.51,
+    height: 0.024,
+    at: [0.15, 0.198, 0.27],
+    sides: 24,
+  })
   const figure = '#24494a'
   for (const x of [0.055, 0.245]) {
-    refuge.ovoid(figure, [0.075, 0.25, 0.075], [x, 0.487, 0.27])
-    refuge.ovoid(figure, [0.077, 0.05, 0.113], [x, 0.26, 0.304])
+    refuge.ovoid(figure, [0.075, 0.25, 0.075], { at: [x, 0.487, 0.27] })
+    refuge.ovoid(figure, [0.077, 0.05, 0.113], { at: [x, 0.26, 0.304] })
   }
-  refuge.ovoid(figure, [0.235, 0.32, 0.115], [0.15, 0.89, 0.27])
+  refuge.ovoid(figure, [0.235, 0.32, 0.115], { at: [0.15, 0.89, 0.27] })
   for (const side of [-1, 1]) {
-    refuge.ovoid(figure, [0.065, 0.224, 0.07], [0.15 + side * 0.216, 0.84, 0.27]).rotation.z =
-      side * 0.17
+    refuge.ovoid(figure, [0.065, 0.224, 0.07], {
+      at: [0.15 + side * 0.216, 0.84, 0.27],
+    }).rotation.z = side * 0.17
   }
-  refuge.ovoid(figure, [0.138, 0.167, 0.13], [0.15, 1.32, 0.27])
+  refuge.ovoid(figure, [0.138, 0.167, 0.13], { at: [0.15, 1.32, 0.27] })
 
   return root
 }

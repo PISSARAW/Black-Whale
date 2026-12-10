@@ -114,7 +114,9 @@ export function restoreField(input: unknown): FieldState {
     jobs: safeList(
       saved.jobs,
       (job) =>
-        typeof job.label === 'string' && typeof job.event === 'string' && Number.isFinite(job.due) &&
+        typeof job.label === 'string' &&
+        typeof job.event === 'string' &&
+        Number.isFinite(job.due) &&
         (!job.delivery || validProp(job.delivery)),
     ),
     props: safeList(saved.props, validProp),
@@ -124,9 +126,14 @@ export function restoreField(input: unknown): FieldState {
 }
 
 function validProp(prop: FieldProp) {
-  return typeof prop.form === 'string' && typeof prop.name === 'string' &&
-    Number.isFinite(prop.size) && prop.size > 0 &&
-    Number.isFinite(prop.point?.x) && Number.isFinite(prop.point?.y)
+  return (
+    typeof prop.form === 'string' &&
+    typeof prop.name === 'string' &&
+    Number.isFinite(prop.size) &&
+    prop.size > 0 &&
+    Number.isFinite(prop.point?.x) &&
+    Number.isFinite(prop.point?.y)
+  )
 }
 
 function plainValues(input: unknown, type: 'string' | 'number') {

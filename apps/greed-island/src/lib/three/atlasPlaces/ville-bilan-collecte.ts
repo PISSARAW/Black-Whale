@@ -38,14 +38,12 @@ function terrace(kit: Kit, spec: { points: readonly Point[]; bottom: number; top
         depth: top - bottom,
         bevelEnabled: false,
       }).rotateX(-Math.PI / 2),
-    '#756f55',
-    [0, bottom, 0],
+    { color: '#756f55', at: [0, bottom, 0] },
   )
   kit.mesh(
     `terrace-top-${top}`,
     () => new THREE.ShapeGeometry(outline(points)).rotateX(-Math.PI / 2),
-    '#687156',
-    [0, top + 0.008, 0],
+    { color: '#687156', at: [0, top + 0.008, 0] },
   )
 }
 
@@ -99,7 +97,14 @@ function squareTower(kit: Kit) {
   box(beige, [2.4, 5.55, 2.4], [x, 4.23, z])
   box('#d7ba92', [2.58, 0.15, 2.58], [x, 6.84, z])
   box(stone, [2.49, 0.12, 2.49], [x, 5.36, z])
-  const roof = tube(brick, 0.64, 1.94, 0.63, [x, 7.3, z], 4)
+  const roof = tube({
+    color: brick,
+    top: 0.64,
+    bottom: 1.94,
+    height: 0.63,
+    at: [x, 7.3, z],
+    sides: 4,
+  })
   roof.rotation.y = Math.PI / 4
   for (const side of [-1, 1]) {
     for (const offset of [-0.53, 0.53]) {
@@ -116,7 +121,7 @@ function bellTower(kit: Kit) {
   box('#d9c5a1', [1.32, 6.39, 1.32], [x, 4.65, z])
   box(stone, [1.49, 0.13, 1.49], [x, 6.3, z])
   box('#d8bf99', [1.56, 0.18, 1.56], [x, 7.86, z])
-  tube('#6e5751', 0.04, 0.91, 1.73, [x, 8.82, z], 8)
+  tube({ color: '#6e5751', top: 0.04, bottom: 0.91, height: 1.73, at: [x, 8.82, z], sides: 8 })
   for (const side of [-1, 1]) {
     box(opening, [0.44, 0.91, 0.04], [x, 7.08, z + side * 0.66])
     box(opening, [0.04, 0.91, 0.44], [x + side * 0.66, 7.08, z])
@@ -155,8 +160,7 @@ function paving(kit: Kit) {
       new THREE.ExtrudeGeometry(outline(edge), { depth: 0.22, bevelEnabled: false }).rotateX(
         -Math.PI / 2,
       ),
-    '#6e6960',
-    [x, -0.22, z],
+    { color: '#6e6960', at: [x, -0.22, z] },
   )
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < columns; col++) {
@@ -185,12 +189,10 @@ function paving(kit: Kit) {
     }
   }
   for (const [index, pavingShapes] of shapes.entries()) {
-    kit.mesh(
-      `paving-${index}`,
-      () => new THREE.ShapeGeometry(pavingShapes).rotateX(-Math.PI / 2),
-      palette[index],
-      [x, 0.015 + index * 0.006, z],
-    )
+    kit.mesh(`paving-${index}`, () => new THREE.ShapeGeometry(pavingShapes).rotateX(-Math.PI / 2), {
+      color: palette[index],
+      at: [x, 0.015 + index * 0.006, z],
+    })
   }
 }
 
@@ -399,12 +401,10 @@ export function build(): THREE.Group {
   for (const [index, [x, y, z, height]] of trees.entries()) {
     const tint = foliage[index % foliage.length]
     kit.tree([x, y, z], height, tint)
-    kit.ovoid(
-      tint,
-      [height * 0.21, height * 0.24, height * 0.22],
-      [x + 0.28, y + height * 0.66, z + 0.12],
-      true,
-    )
+    kit.ovoid(tint, [height * 0.21, height * 0.24, height * 0.22], {
+      at: [x + 0.28, y + height * 0.66, z + 0.12],
+      angular: true,
+    })
   }
 
   // The paving is a separate fragment because its connection to the panorama is outside the frame.

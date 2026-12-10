@@ -25,17 +25,27 @@ export function build(onTerrain = false): THREE.Group {
 
   const batches = new Map<THREE.BufferGeometry, Map<string, THREE.Matrix4[]>>()
   const transform = new THREE.Object3D()
-  function part(
-    geometry: THREE.BufferGeometry,
-    color: string,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
+  function part({
+    geometry,
+    color,
+    x,
+    y,
+    z,
+    w,
+    h,
+    d,
     rotation = 0,
-  ) {
+  }: {
+    geometry: THREE.BufferGeometry
+    color: string
+    x: number
+    y: number
+    z: number
+    w: number
+    h: number
+    d: number
+    rotation?: number
+  }) {
     let colors = batches.get(geometry)
     if (!colors) {
       colors = new Map()
@@ -52,17 +62,26 @@ export function build(onTerrain = false): THREE.Group {
     transform.updateMatrix()
     matrices.push(transform.matrix.clone())
   }
-  function box(
-    color: string,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
+  function box({
+    color,
+    x,
+    y,
+    z,
+    w,
+    h,
+    d,
     rotation = 0,
-  ) {
-    part(block, color, x, y, z, w, h, d, rotation)
+  }: {
+    color: string
+    x: number
+    y: number
+    z: number
+    w: number
+    h: number
+    d: number
+    rotation?: number
+  }) {
+    part({ geometry: block, color, x, y, z, w, h, d, rotation })
   }
 
   const cream = '#f2d9b8'
@@ -71,31 +90,44 @@ export function build(onTerrain = false): THREE.Group {
   const shade = '#614554'
   const walls = [cream, '#efc3ac', '#d2a7a5', '#e3b891']
   const roofs = ['#a95166', '#8e4457', '#ae6674', '#915d76']
-  if (!onTerrain) box('#71815d', 0, -0.55, 0, 46, 1.1, 44)
-  box('#bf9d82', 0, 0.025, -1.5, 31, 0.05, 29)
-  box('#dbc1a0', 0, 0.026, 17.5, 4.5, 0.05, 9.2)
+  if (!onTerrain) box({ color: '#71815d', x: 0, y: -0.55, z: 0, w: 46, h: 1.1, d: 44 })
+  box({ color: '#bf9d82', x: 0, y: 0.025, z: -1.5, w: 31, h: 0.05, d: 29 })
+  box({ color: '#dbc1a0', x: 0, y: 0.026, z: 17.5, w: 4.5, h: 0.05, d: 9.2 })
 
-  // The axis from the entrance widens onto the open, staggered paving of 2011.
-  const pavers = ['#dcb28e', '#e5bf99', '#d5a78a', '#e8c1a8']
-  box('#ad7e76', 0, 0.085, 1.25, 6, 0.13, 26.5)
-  for (let row = 0; row < 20; row++) {
-    const span = row >= 5 && row < 13 ? 7 : 3
-    for (let col = -span; col <= span; col++) {
-      const x = col * 0.94 + ((row % 2) - 0.5) * 0.46
-      box(
-        pavers[(Math.abs(col * 3) + row) % pavers.length],
-        x,
-        0.168,
-        13.5 - row * 1.29,
-        0.91,
-        0.05,
-        1.24,
-      )
+  function pavePlaza() {
+    // The axis from the entrance widens onto the open, staggered paving of 2011.
+    const pavers = ['#dcb28e', '#e5bf99', '#d5a78a', '#e8c1a8']
+    box({ color: '#ad7e76', x: 0, y: 0.085, z: 1.25, w: 6, h: 0.13, d: 26.5 })
+    for (let row = 0; row < 20; row++) {
+      const span = row >= 5 && row < 13 ? 7 : 3
+      for (let col = -span; col <= span; col++) {
+        const x = col * 0.94 + ((row % 2) - 0.5) * 0.46
+        box({
+          color: pavers[(Math.abs(col * 3) + row) % pavers.length],
+          x,
+          y: 0.168,
+          z: 13.5 - row * 1.29,
+          w: 0.91,
+          h: 0.05,
+          d: 1.24,
+        })
+      }
     }
   }
+  pavePlaza()
 
   // Open arch through the front wall, built as a solid silhouette with carved trim.
-  function gateShape(span: number, top: number, opening: number, shoulder: number) {
+  function gateShape({
+    span,
+    top,
+    opening,
+    shoulder,
+  }: {
+    span: number
+    top: number
+    opening: number
+    shoulder: number
+  }) {
     const shape = new THREE.Shape()
     shape.moveTo(-span, 0)
     shape.lineTo(-opening, 0)
@@ -109,7 +141,7 @@ export function build(onTerrain = false): THREE.Group {
     return shape
   }
   const arch = new THREE.Mesh(
-    new THREE.ExtrudeGeometry(gateShape(3.1, 5.25, 1.66, 2.45), {
+    new THREE.ExtrudeGeometry(gateShape({ span: 3.1, top: 5.25, opening: 1.66, shoulder: 2.45 }), {
       depth: 0.92,
       bevelEnabled: false,
     }),
@@ -119,7 +151,7 @@ export function build(onTerrain = false): THREE.Group {
   arch.userData.walkingOpening = 1.46
   root.add(arch)
   const surround = new THREE.Mesh(
-    new THREE.ExtrudeGeometry(gateShape(2.03, 4.49, 1.66, 2.45), {
+    new THREE.ExtrudeGeometry(gateShape({ span: 2.03, top: 4.49, opening: 1.66, shoulder: 2.45 }), {
       depth: 0.15,
       bevelEnabled: false,
     }),
@@ -128,40 +160,69 @@ export function build(onTerrain = false): THREE.Group {
   surround.position.z = 13.4
   surround.userData.walkingOpening = 1.46
   root.add(surround)
-  box(trim, 0, 5.24, 12.98, 6.28, 0.22, 1.04)
-  for (const side of [-1, 1]) {
-    box(cream, side * 8.8, 1.88, 12.98, 11.45, 3.75, 0.9)
-    box(trim, side * 8.8, 3.82, 12.98, 11.48, 0.17, 1.01)
-    box(sandstone, side * 8.8, 0.15, 13.9, 11.35, 0.3, 0.75)
-    for (let index = 0; index < 5; index++) {
-      const x = side * (4.12 + index * 2.11)
-      box('#ac7b7f', x, 2.32, 13.46, 0.56, 1.12, 0.05)
-      part(unitSphere, '#77905e', x + 0.36, 0.53, 14.13, 1.05, 0.62, 0.58)
-    }
-    if (onTerrain && side < 0) {
-      // The side passage connects the inner doors to the pedestrian street.
-      for (const [start, end] of [
-        [0.45, 1],
-        [3.8, 12.45],
-      ]) {
-        box('#cfaa90', -14.8, 1.65, (start + end) / 2, 0.88, 3.3, end - start)
-      }
-      box('#cfaa90', -14.8, 3.1, 2.4, 0.88, 0.4, 2.8)
-    } else {
-      box('#cfaa90', side * 14.8, 1.65, 6.45, 0.88, 3.3, 12)
-    }
-    box(trim, side * 14.8, 3.36, 6.45, 0.99, 0.16, 12.15)
-  }
+  box({ color: trim, x: 0, y: 5.24, z: 12.98, w: 6.28, h: 0.22, d: 1.04 })
 
-  function house(
-    x: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    index: number,
+  function addGateWalls() {
+    for (const side of [-1, 1]) {
+      box({ color: cream, x: side * 8.8, y: 1.88, z: 12.98, w: 11.45, h: 3.75, d: 0.9 })
+      box({ color: trim, x: side * 8.8, y: 3.82, z: 12.98, w: 11.48, h: 0.17, d: 1.01 })
+      box({ color: sandstone, x: side * 8.8, y: 0.15, z: 13.9, w: 11.35, h: 0.3, d: 0.75 })
+      for (let index = 0; index < 5; index++) {
+        const x = side * (4.12 + index * 2.11)
+        box({ color: '#ac7b7f', x, y: 2.32, z: 13.46, w: 0.56, h: 1.12, d: 0.05 })
+        part({
+          geometry: unitSphere,
+          color: '#77905e',
+          x: x + 0.36,
+          y: 0.53,
+          z: 14.13,
+          w: 1.05,
+          h: 0.62,
+          d: 0.58,
+        })
+      }
+      if (onTerrain && side < 0) {
+        // The side passage connects the inner doors to the pedestrian street.
+        for (const [start, end] of [
+          [0.45, 1],
+          [3.8, 12.45],
+        ]) {
+          box({
+            color: '#cfaa90',
+            x: -14.8,
+            y: 1.65,
+            z: (start + end) / 2,
+            w: 0.88,
+            h: 3.3,
+            d: end - start,
+          })
+        }
+        box({ color: '#cfaa90', x: -14.8, y: 3.1, z: 2.4, w: 0.88, h: 0.4, d: 2.8 })
+      } else {
+        box({ color: '#cfaa90', x: side * 14.8, y: 1.65, z: 6.45, w: 0.88, h: 3.3, d: 12 })
+      }
+      box({ color: trim, x: side * 14.8, y: 3.36, z: 6.45, w: 0.99, h: 0.16, d: 12.15 })
+    }
+  }
+  addGateWalls()
+
+  function house({
+    x,
+    z,
+    w,
+    h,
+    d,
+    index,
     rotation = 0,
-  ) {
+  }: {
+    x: number
+    z: number
+    w: number
+    h: number
+    d: number
+    index: number
+    rotation?: number
+  }) {
     if (
       onTerrain &&
       storeAtlasHouse(root, {
@@ -175,112 +236,153 @@ export function build(onTerrain = false): THREE.Group {
       })
     )
       return
-    box(walls[index % walls.length], x, h / 2, z, w, h, d, rotation)
-    part(gable, roofs[index % roofs.length], x, h, z, w + 0.35, 1.2 + w * 0.1, d + 0.34, rotation)
-    const opening = (dx: number, dy: number, width: number, height: number, color: string) => {
+    box({ color: walls[index % walls.length], x, y: h / 2, z, w, h, d, rotation })
+    part({
+      geometry: gable,
+      color: roofs[index % roofs.length],
+      x,
+      y: h,
+      z,
+      w: w + 0.35,
+      h: 1.2 + w * 0.1,
+      d: d + 0.34,
+      rotation,
+    })
+    const opening = ({
+      dx,
+      dy,
+      width,
+      height,
+      color,
+    }: {
+      dx: number
+      dy: number
+      width: number
+      height: number
+      color: string
+    }) => {
       const extra = d / 2
-      box(
+      box({
         color,
-        x + dx * Math.cos(rotation) + extra * Math.sin(rotation),
-        dy,
-        z - dx * Math.sin(rotation) + extra * Math.cos(rotation),
-        width,
-        height,
-        0.14,
+        x: x + dx * Math.cos(rotation) + extra * Math.sin(rotation),
+        y: dy,
+        z: z - dx * Math.sin(rotation) + extra * Math.cos(rotation),
+        w: width,
+        h: height,
+        d: 0.14,
         rotation,
-      )
+      })
     }
-    opening(0, 0.69, 0.8, 1.38, shade)
+    opening({ dx: 0, dy: 0.69, width: 0.8, height: 1.38, color: shade })
     for (let y = 2.25; y < h - 0.42; y += 1.4) {
       for (const dx of [-w * 0.24, w * 0.24]) {
-        opening(dx, y, 0.48, 0.64, shade)
-        opening(dx, y - 0.38, 0.57, 0.09, sandstone)
+        opening({ dx, dy: y, width: 0.48, height: 0.64, color: shade })
+        opening({ dx, dy: y - 0.38, width: 0.57, height: 0.09, color: sandstone })
       }
     }
   }
 
-  for (const side of [-1, 1]) {
-    // Narrow frontages and a close side street give the approach a denser foreground.
-    for (let index = 0; index < 6; index++) {
-      const inset = index < 2 ? 5.15 : 9.1
-      house(
-        side * inset,
-        9.5 - index * 3.67,
-        3.45,
-        3.4 + (index % 3) * 0.78,
-        4.0,
-        index + (side + 1),
-        (-side * Math.PI) / 2,
-      )
+  function linePlazaWithHouses() {
+    for (const side of [-1, 1]) {
+      // Narrow frontages and a close side street give the approach a denser foreground.
+      for (let index = 0; index < 6; index++) {
+        const inset = index < 2 ? 5.15 : 9.1
+        house({
+          x: side * inset,
+          z: 9.5 - index * 3.67,
+          w: 3.45,
+          h: 3.4 + (index % 3) * 0.78,
+          d: 4.0,
+          index: index + (side + 1),
+          rotation: (-side * Math.PI) / 2,
+        })
+      }
+      for (let index = 0; index < 4; index++) {
+        house({
+          x: side * (10.4 + (index % 2) * 2.7),
+          z: 5 - index * 5.3,
+          w: 2.9,
+          h: 3.45 + index * 0.45,
+          d: 3.8,
+          index: index + 2,
+          rotation: side * 0.06,
+        })
+      }
+      house({ x: side * 7.7, z: -13.1, w: 3.3, h: 5, d: 4.2, index: 1 + (side + 1) })
     }
-    for (let index = 0; index < 4; index++) {
-      house(
-        side * (10.4 + (index % 2) * 2.7),
-        5 - index * 5.3,
-        2.9,
-        3.45 + index * 0.45,
-        3.8,
-        index + 2,
-        side * 0.06,
-      )
-    }
-    house(side * 7.7, -13.1, 3.3, 5, 4.2, 1 + (side + 1))
+    box({ color: '#856675', x: 9.1, y: 0.125, z: 3.2, w: 4.1, h: 0.12, d: 1.5 })
   }
-  box('#856675', 9.1, 0.125, 3.2, 4.1, 0.12, 1.5)
+  linePlazaWithHouses()
 
-  // The steps, large clear volume and towers retain the landmarks from the reference shots.
-  if (onTerrain) {
-    storeAtlasHouse(root, {
-      at: [0, -11.2],
-      size: [7.65, 5.2, 5.1],
-      wall: '#ead2bc',
-      roof: '#ae6278',
-      floors: 2,
-      use: 'hall',
-      name: 'Halle de la place',
-    })
-  } else {
-    for (let index = 0; index < 5; index++) {
-      box(
-        index % 2 ? cream : sandstone,
-        0,
-        0.13 + index * 0.11,
-        -7.1 - index * 0.46,
-        6.5 + index * 0.08,
-        0.26 + index * 0.22,
-        0.48,
-      )
+  function addMarketHall() {
+    // The steps, large clear volume and towers retain the landmarks from the reference shots.
+    if (onTerrain) {
+      storeAtlasHouse(root, {
+        at: [0, -11.2],
+        size: [7.65, 5.2, 5.1],
+        wall: '#ead2bc',
+        roof: '#ae6278',
+        floors: 2,
+        use: 'hall',
+        name: 'Halle de la place',
+      })
+    } else {
+      for (let index = 0; index < 5; index++) {
+        box({
+          color: index % 2 ? cream : sandstone,
+          x: 0,
+          y: 0.13 + index * 0.11,
+          z: -7.1 - index * 0.46,
+          w: 6.5 + index * 0.08,
+          h: 0.26 + index * 0.22,
+          d: 0.48,
+        })
+      }
+      box({ color: '#ead2bc', x: 0, y: 2.6, z: -11.2, w: 7.65, h: 5.2, d: 5.1 })
+      part({ geometry: gable, color: '#ae6278', x: 0, y: 5.1, z: -11.2, w: 7.85, h: 1.65, d: 5.35 })
+      box({ color: shade, x: 0, y: 1.8, z: -8.61, w: 1.54, h: 2.5, d: 0.15 })
+      for (const x of [-3.34, -2.05, 2.05, 3.34])
+        box({ color: sandstone, x, y: 2.35, z: -8.56, w: 0.28, h: 3.5, d: 0.26 })
     }
-    box('#ead2bc', 0, 2.6, -11.2, 7.65, 5.2, 5.1)
-    part(gable, '#ae6278', 0, 5.1, -11.2, 7.85, 1.65, 5.35)
-    box(shade, 0, 1.8, -8.61, 1.54, 2.5, 0.15)
-    for (const x of [-3.34, -2.05, 2.05, 3.34]) box(sandstone, x, 2.35, -8.56, 0.28, 3.5, 0.26)
+    for (const side of [-1, 1]) {
+      house({ x: side * 4.5, z: -12.9, w: 2.65, h: 7.3 + side * 0.52, d: 2.8, index: 3 })
+    }
+    house({ x: 0, z: -14.1, w: 3.3, h: 9.25, d: 2.65, index: 1 })
   }
-  for (const side of [-1, 1]) {
-    house(side * 4.5, -12.9, 2.65, 7.3 + side * 0.52, 2.8, 3)
-  }
-  house(0, -14.1, 3.3, 9.25, 2.65, 1)
+  addMarketHall()
 
-  const trunk = new THREE.CylinderGeometry(0.14, 0.23, 1, 6)
-  for (const side of [-1, 1]) {
-    for (let index = 0; index < 12; index++) {
-      const x = side * (17.3 + ((index * 7) % 5) * 0.68)
-      const z = -18.4 + index * 3.42
-      const size = 1.8 + (index % 4) * 0.33
-      part(trunk, '#715948', x, size / 2, z, 1, size, 1)
-      part(unitSphere, index % 2 ? '#4d6e55' : '#597854', x, size + 0.5, z, size, size * 1.36, size)
-      part(
-        unitSphere,
-        '#6d8860',
-        x + 0.3,
-        size + 1.06,
-        z - 0.31,
-        size * 0.66,
-        size * 0.85,
-        size * 0.72,
-      )
+  function addBorderTrees() {
+    const trunk = new THREE.CylinderGeometry(0.14, 0.23, 1, 6)
+    for (const side of [-1, 1]) {
+      for (let index = 0; index < 12; index++) {
+        const x = side * (17.3 + ((index * 7) % 5) * 0.68)
+        const z = -18.4 + index * 3.42
+        const size = 1.8 + (index % 4) * 0.33
+        part({ geometry: trunk, color: '#715948', x, y: size / 2, z, w: 1, h: size, d: 1 })
+        part({
+          geometry: unitSphere,
+          color: index % 2 ? '#4d6e55' : '#597854',
+          x,
+          y: size + 0.5,
+          z,
+          w: size,
+          h: size * 1.36,
+          d: size,
+        })
+        part({
+          geometry: unitSphere,
+          color: '#6d8860',
+          x: x + 0.3,
+          y: size + 1.06,
+          z: z - 0.31,
+          w: size * 0.66,
+          h: size * 0.85,
+          d: size * 0.72,
+        })
+      }
     }
   }
+  addBorderTrees()
   for (const [geometry, colors] of batches) {
     for (const [color, matrices] of colors) {
       const mesh = new THREE.InstancedMesh(geometry, material(color), matrices.length)

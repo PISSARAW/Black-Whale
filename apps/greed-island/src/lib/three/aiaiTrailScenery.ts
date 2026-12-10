@@ -51,7 +51,10 @@ export function buildAiaiTrailScenery() {
   for (const [index, { center, height }] of aiaiTrailTrees.entries()) {
     const base = worldPoint(center)
     kit.tree([base.x, base.y - 0.025, base.z], height, foliage[index % foliage.length])
-    kit.ovoid('#92816a', [0.34, 0.19, 0.26], [base.x + 0.38, base.y + 0.03, base.z - 0.27], true)
+    kit.ovoid('#92816a', [0.34, 0.19, 0.26], {
+      at: [base.x + 0.38, base.y + 0.03, base.z - 0.27],
+      angular: true,
+    })
   }
   for (const side of [-1, 1]) {
     for (let index = 0; index < 3; index++) {
@@ -59,7 +62,7 @@ export function buildAiaiTrailScenery() {
         x: aiaiPromenadeGate.x + side * 1.65,
         y: 501.9 + index * 0.53 * aspect,
       })
-      kit.ovoid('#967d73', [0.24, 0.17, 0.29], [p.x, p.y + 0.05, p.z], true)
+      kit.ovoid('#967d73', [0.24, 0.17, 0.29], { at: [p.x, p.y + 0.05, p.z], angular: true })
     }
   }
   return kit.root

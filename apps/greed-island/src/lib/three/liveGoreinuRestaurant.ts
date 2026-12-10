@@ -72,9 +72,23 @@ function chair() {
 }
 
 function placeSetting(kit: Kit, [x, y, z]: At, side: number) {
-  kit.tube(pale, 0.134, 0.103, 0.033, [x, y, z], 14)
-  kit.tube('#b99c94', 0.092, 0.092, 0.006, [x, y + 0.018, z], 14)
-  kit.tube('#cfaa92', 0.041, 0.029, 0.106, [x + 0.18, y + 0.054, z - side * 0.105], 10)
+  kit.tube({ color: pale, top: 0.134, bottom: 0.103, height: 0.033, at: [x, y, z], sides: 14 })
+  kit.tube({
+    color: '#b99c94',
+    top: 0.092,
+    bottom: 0.092,
+    height: 0.006,
+    at: [x, y + 0.018, z],
+    sides: 14,
+  })
+  kit.tube({
+    color: '#cfaa92',
+    top: 0.041,
+    bottom: 0.029,
+    height: 0.106,
+    at: [x + 0.18, y + 0.054, z - side * 0.105],
+    sides: 10,
+  })
 }
 
 function table(kit: Kit, place: (typeof restaurant.tables)[number], seat: THREE.Group) {
@@ -95,8 +109,22 @@ function table(kit: Kit, place: (typeof restaurant.tables)[number], seat: THREE.
   kit.box('#a78b89', [width - 0.08, 0.24, depth - 0.08], [x, 0.79, z])
   kit.box(cloth, [width, 0.114, depth], [x, 0.911, z])
   if (main) {
-    kit.tube('#9e8275', 0.55, 0.55, 0.056, [x, 0.99, z], 24)
-    kit.tube('#b29588', 0.51, 0.51, 0.017, [x, 1.023, z], 24)
+    kit.tube({
+      color: '#9e8275',
+      top: 0.55,
+      bottom: 0.55,
+      height: 0.056,
+      at: [x, 0.99, z],
+      sides: 24,
+    })
+    kit.tube({
+      color: '#b29588',
+      top: 0.51,
+      bottom: 0.51,
+      height: 0.017,
+      at: [x, 1.023, z],
+      sides: 24,
+    })
     for (const [dx, dz, angle] of [
       [-0.42, 0.2, 0.34],
       [0.39, -0.13, -0.42],

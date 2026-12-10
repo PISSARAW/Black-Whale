@@ -300,7 +300,10 @@ function applySpell(context: SpellContext) {
 }
 
 export function cast(context: SpellContext) {
-  if (!canCast({ ...context, now: Date.now() }) || !context.book.free.some(({ key }) => key === context.copy.key))
+  if (
+    !canCast({ ...context, now: Date.now() }) ||
+    !context.book.free.some(({ key }) => key === context.copy.key)
+  )
     return 'La cible ou le déclencheur manque.'
   return presentSpell(context, applySpell)
 }

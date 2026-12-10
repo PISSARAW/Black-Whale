@@ -217,7 +217,11 @@ export function makeRazorGym(site: Building) {
   lighting(root)
   const sign = guideSign({ label: 'Phare de Razor', arrow: '↑', width: 2.15, color: '#50413e' })
   sign.position.set(-2.01, 0, gym.depth / 2 + 0.42)
-  atlasShopfront(root, '67', [gym.width, gym.depth], gym.doorWidth, 2.63)
+  atlasShopfront(root, '67', {
+    size: [gym.width, gym.depth],
+    doorWidth: gym.doorWidth,
+    doorHeight: 2.63,
+  })
   root.add(sign)
   return { root: markAtlasModel(root, '67') }
 }

@@ -23,12 +23,17 @@ function beachHeight(x: number, z: number) {
   return beach + bank * smoothstep(inland, 2.1, 5.2)
 }
 
-function ribbon(
-  start: number,
-  end: number,
-  rows: number,
-  point: (z: number, across: number) => Point,
-) {
+function ribbon({
+  start,
+  end,
+  rows,
+  point,
+}: {
+  start: number
+  end: number
+  rows: number
+  point: (z: number, across: number) => Point
+}) {
   const columns = 48
   const vertices: number[] = []
   const indices: number[] = []
@@ -59,9 +64,14 @@ function addCoast({ box, mesh, root }: Kit, onTerrain: boolean) {
   const wetSand = new THREE.Color('#c6ad7a')
   const bankSoil = new THREE.Color('#514d3f')
   const color = new THREE.Color()
-  const beach = ribbon(back, front, 32, (z, across) => {
-    const x = lerp(shore(z), right, across)
-    return [x, beachHeight(x, z), z]
+  const beach = ribbon({
+    start: back,
+    end: front,
+    rows: 32,
+    point: (z, across) => {
+      const x = lerp(shore(z), right, across)
+      return [x, beachHeight(x, z), z]
+    },
   })
   const positions = beach.getAttribute('position')
   const colors: number[] = []
@@ -115,8 +125,7 @@ function addCoast({ box, mesh, root }: Kit, onTerrain: boolean) {
       geometry.computeVertexNormals()
       return geometry
     },
-    '#b7a16f',
-    origin,
+    { color: '#b7a16f', at: origin },
   )
 }
 
@@ -124,7 +133,12 @@ function addWater({ mesh, root }: Kit) {
   const sea = new THREE.Color('#236e9b')
   const shallows = new THREE.Color('#79cfc6')
   const color = new THREE.Color()
-  const water = ribbon(back, front, 16, (z, across) => [lerp(left, shore(z), across), 0.025, z])
+  const water = ribbon({
+    start: back,
+    end: front,
+    rows: 16,
+    point: (z, across) => [lerp(left, shore(z), across), 0.025, z],
+  })
   const positions = water.getAttribute('position')
   const colors: number[] = []
   for (let index = 0; index < positions.count; index++) {
@@ -142,13 +156,17 @@ function addWater({ mesh, root }: Kit) {
   mesh(
     'écume sur le sable',
     () =>
-      ribbon(back, front, 1, (z, across) => {
-        const foam = 0.14 + 0.058 * Math.sin(z * 3.1) + 0.035 * Math.cos(z * 5.3)
-        const x = shore(z) - 0.11 + 0.037 * Math.sin(z * 1.8) + across * foam
-        return [x, 0.056, z]
+      ribbon({
+        start: back,
+        end: front,
+        rows: 1,
+        point: (z, across) => {
+          const foam = 0.14 + 0.058 * Math.sin(z * 3.1) + 0.035 * Math.cos(z * 5.3)
+          const x = shore(z) - 0.11 + 0.037 * Math.sin(z * 1.8) + across * foam
+          return [x, 0.056, z]
+        },
       }),
-    '#fff9e2',
-    origin,
+    { color: '#fff9e2', at: origin },
   )
 
   for (const [index, [start, end]] of [
@@ -159,13 +177,17 @@ function addWater({ mesh, root }: Kit) {
     mesh(
       `déferlement ${index + 1}`,
       () =>
-        ribbon(start, end, 1, (z, across) => {
-          const taper = Math.sin((Math.PI * (z - start)) / (end - start))
-          const x = shore(z) - 1.18 - 0.07 * (z - back) + 0.09 * Math.sin(z * 1.7)
-          return [x + across * (0.04 + 0.1 * taper), 0.046, z]
+        ribbon({
+          start,
+          end,
+          rows: 1,
+          point: (z, across) => {
+            const taper = Math.sin((Math.PI * (z - start)) / (end - start))
+            const x = shore(z) - 1.18 - 0.07 * (z - back) + 0.09 * Math.sin(z * 1.7)
+            return [x + across * (0.04 + 0.1 * taper), 0.046, z]
+          },
         }),
-      '#ceeae1',
-      origin,
+      { color: '#ceeae1', at: origin },
     )
   }
 }
@@ -214,7 +236,7 @@ function addSoufrabi({ root, box, gable, ovoid }: Kit, onTerrain = false) {
     const z = -6.38 - Math.floor(index / 5) * 0.99 + 0.26 * Math.cos(index * 2.2)
     const height = 0.28 + 0.12 * Math.sin(index * 2.65)
     const y = beachHeight(x, z) + height * 0.33
-    ovoid(index % 2 ? '#6d7652' : '#606b47', [0.49, height, 0.42], [x, y, z], true)
+    ovoid(index % 2 ? '#6d7652' : '#606b47', [0.49, height, 0.42], { at: [x, y, z], angular: true })
   }
 }
 
@@ -236,12 +258,10 @@ export function build(onTerrain = false): THREE.Group {
     [9.6, 3.1],
     [10.7, 7.1],
   ].entries()) {
-    const fleck = kit.ovoid(
-      '#c1a671',
-      [0.18 + (index % 3) * 0.06, 0.007, 0.037],
-      [x, beachHeight(x, z) + 0.007, z],
-      true,
-    )
+    const fleck = kit.ovoid('#c1a671', [0.18 + (index % 3) * 0.06, 0.007, 0.037], {
+      at: [x, beachHeight(x, z) + 0.007, z],
+      angular: true,
+    })
     fleck.rotation.y = index * 0.61
   }
 

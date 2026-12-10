@@ -157,21 +157,26 @@ function trees({ tube, ovoid }: Kit) {
     [-4.6, -8.7, 0.92],
   ]) {
     const y = groundHeight(x, z)
-    tube('#5d5847', 0.031, 0.093, height * 0.79, [x, y + height * 0.39, z], 7)
+    tube({
+      color: '#5d5847',
+      top: 0.031,
+      bottom: 0.093,
+      height: height * 0.79,
+      at: [x, y + height * 0.39, z],
+      sides: 7,
+    })
     for (const [offset, rise, color] of [
       [-0.29, 0.75, '#61734b'],
       [0.03, 0.91, '#7b8957'],
       [0.35, 0.73, '#687a4e'],
     ] as const) {
-      ovoid(
-        color,
-        [height * 0.34, height * 0.23, height * 0.29],
-        [x + offset, y + height * rise, z],
-        true,
-      )
+      ovoid(color, [height * 0.34, height * 0.23, height * 0.29], {
+        at: [x + offset, y + height * rise, z],
+        angular: true,
+      })
     }
-    ovoid('#a6988c', [0.43, 0.22, 0.29], [x - 0.48, y + 0.08, z + 0.22], true)
-    ovoid('#8a827d', [0.24, 0.12, 0.24], [x - 0.89, y + 0.01, z + 0.28], true)
+    ovoid('#a6988c', [0.43, 0.22, 0.29], { at: [x - 0.48, y + 0.08, z + 0.22], angular: true })
+    ovoid('#8a827d', [0.24, 0.12, 0.24], { at: [x - 0.89, y + 0.01, z + 0.28], angular: true })
   }
 }
 
@@ -182,13 +187,26 @@ function ging({ tube, ovoid, box }: Kit) {
   const coal = '#33313d'
   for (const side of [-1, 1]) {
     box('#332b30', [0.24, 0.2, 0.38], [x + side * 0.19, y + 0.09, z - 0.11])
-    tube(coal, 0.14, 0.105, 0.65, [x + side * 0.17, y + 0.43, z], 7).rotation.z = side * 0.1
+    tube({
+      color: coal,
+      top: 0.14,
+      bottom: 0.105,
+      height: 0.65,
+      at: [x + side * 0.17, y + 0.43, z],
+      sides: 7,
+    }).rotation.z = side * 0.1
   }
-  ovoid('#454051', [0.37, 0.48, 0.23], [x, y + 0.99, z], true)
-  ovoid('#a98775', [0.16, 0.19, 0.15], [x - 0.045, y + 1.49, z - 0.05], true)
-  ovoid('#3b3442', [0.19, 0.16, 0.17], [x - 0.02, y + 1.56, z - 0.027], true)
-  ovoid('#555263', [0.14, 0.31, 0.13], [x - 0.27, y + 1.11, z - 0.17], true).rotation.x = 0.78
-  ovoid('#c6b5a2', [0.14, 0.26, 0.15], [x - 0.17, y + 1.16, z - 0.29], true).rotation.z = -0.53
+  ovoid('#454051', [0.37, 0.48, 0.23], { at: [x, y + 0.99, z], angular: true })
+  ovoid('#a98775', [0.16, 0.19, 0.15], { at: [x - 0.045, y + 1.49, z - 0.05], angular: true })
+  ovoid('#3b3442', [0.19, 0.16, 0.17], { at: [x - 0.02, y + 1.56, z - 0.027], angular: true })
+  ovoid('#555263', [0.14, 0.31, 0.13], {
+    at: [x - 0.27, y + 1.11, z - 0.17],
+    angular: true,
+  }).rotation.x = 0.78
+  ovoid('#c6b5a2', [0.14, 0.26, 0.15], {
+    at: [x - 0.17, y + 1.16, z - 0.29],
+    angular: true,
+  }).rotation.z = -0.53
 }
 
 export function build(onTerrain = false): THREE.Group {
@@ -199,9 +217,9 @@ export function build(onTerrain = false): THREE.Group {
   root.add(ledge())
   trees(kit)
 
-  ovoid('#b69b8c', [0.91, 0.23, 0.54], [5.6, 4.37, 6.38], true).rotation.y = 0.61
-  ovoid('#aa8c84', [0.6, 0.16, 0.45], [1.42, 4.35, 6.42], true).rotation.y = 2.21
-  ovoid('#cfae98', [0.38, 0.15, 0.33], [7.23, 4.39, 4.12], true)
+  ovoid('#b69b8c', [0.91, 0.23, 0.54], { at: [5.6, 4.37, 6.38], angular: true }).rotation.y = 0.61
+  ovoid('#aa8c84', [0.6, 0.16, 0.45], { at: [1.42, 4.35, 6.42], angular: true }).rotation.y = 2.21
+  ovoid('#cfae98', [0.38, 0.15, 0.33], { at: [7.23, 4.39, 4.12], angular: true })
   ging(kit)
   if (onTerrain) return root
 

@@ -10,7 +10,6 @@ import {
 import {
   barFixtures,
   barPartitions,
-  bopoboBar,
   elenaTower,
   harborInterior,
   harborRoom,
@@ -62,6 +61,15 @@ type Entrance = NonNullable<ReturnType<typeof buildingPassage>>
 const doorWidth = 1.46
 const thickness = 0.23
 
+function roomDoorway(entry: string | undefined) {
+  return (
+    antokibaInterior(entry)?.doorway ??
+    exchangeInterior(entry)?.doorway ??
+    streetInterior(entry)?.doorway ??
+    (entry ? grandInterior(entry)?.doorway : undefined)
+  )
+}
+
 export function doorwayWidth(site: Building) {
   if (site === razorGymSite) return razorGym.doorWidth
   if (site.label === 'Caveau de Riquewihr') return caveau.doorway
@@ -70,10 +78,7 @@ export function doorwayWidth(site: Building) {
   return (
     harborInterior(site.label)?.doorway ??
     civicInterior(site.label)?.doorway ??
-    antokibaInterior(entry)?.doorway ??
-    exchangeInterior(entry)?.doorway ??
-    streetInterior(entry)?.doorway ??
-    (entry ? grandInterior(entry)?.doorway : undefined) ??
+    roomDoorway(entry) ??
     doorWidth
   )
 }
@@ -183,6 +188,19 @@ function harborFixtures(site: Building) {
   if (site.label === 'Bar de Bopobo') return barFixtures
 }
 
+function roomFixtures(site: Building, entrance: Entrance) {
+  return site === razorGymSite
+    ? [razorGym.ring, razorGym.rack]
+    : (harborFixtures(site) ??
+        antokibaFixtures(entrance.entry) ??
+        civicFixtures(site.label) ??
+        exchangeFixtures(entrance.entry) ??
+        streetFixtures(entrance.entry) ??
+        grandFixtures(entrance.entry) ??
+        shopFixtures(entrance.entry) ??
+        interiorRooms(site, entrance).flatMap(fixtures))
+}
+
 function layout(site: Building, entrance: Entrance) {
   const gym = site === razorGymSite
   const sections = site.label === elenaTower.label ? [] : [...shellWalls(site), ...partitions(site)]
@@ -192,16 +210,7 @@ function layout(site: Building, entrance: Entrance) {
     ...wall,
     height: gym ? razorGym.eaves : ceiling,
   }))
-  const furniture = gym
-    ? [razorGym.ring, razorGym.rack]
-    : (harborFixtures(site) ??
-      antokibaFixtures(entrance.entry) ??
-      civicFixtures(site.label) ??
-      exchangeFixtures(entrance.entry) ??
-      streetFixtures(entrance.entry) ??
-      grandFixtures(entrance.entry) ??
-      shopFixtures(entrance.entry) ??
-      interiorRooms(site, entrance).flatMap(fixtures))
+  const furniture = roomFixtures(site, entrance)
   return [...walls, ...furniture].map(({ x, z, width, depth, height }) => ({
     center: offset(site.center, x, z),
     width: width + 0.32,
@@ -252,8 +261,16 @@ function etaObstacle(point: Point) {
   return atConsole ? height : 0
 }
 
-export function buildingObstacleHeight(site: Building, point: Point) {
+function solidBuildingHeight(site: Building, point: Point) {
   const [width, height, depth] = site.size
+  return inside(point, site.center, width + 0.22) &&
+    Math.abs(point.y - site.center.y) < ((depth + 0.22) * aspect) / 2
+    ? height
+    : 0
+}
+
+export function buildingObstacleHeight(site: Building, point: Point) {
+  const [width, , depth] = site.size
   if (
     !inside(point, site.center, width + 0.65) ||
     Math.abs(point.y - site.center.y) > ((depth + 0.65) * aspect) / 2
@@ -267,13 +284,31 @@ export function buildingObstacleHeight(site: Building, point: Point) {
   )
     return elenaTower.ceiling
   const walls = traversable.get(site)
-  if (!walls) {
-    return inside(point, site.center, width + 0.22) &&
-      Math.abs(point.y - site.center.y) < ((depth + 0.22) * aspect) / 2
-      ? height
-      : 0
-  }
+  if (!walls) return solidBuildingHeight(site, point)
   return obstacleHeight(point, walls)
+}
+
+function buildingRoomAt(site: Building, point: Point) {
+  const entrance = buildingPassage(site)!
+  const z = (point.y - site.center.y) / aspect
+  if (entrance.entry === '85') return castleRoom(point.x - site.center.x, z)
+  if (entrance.entry === '57') return casinoRoom(z)
+  return (
+    harborRoom(entrance.label, z) ??
+    antokibaRoom(entrance.entry, z) ??
+    exchangeRoom(entrance.entry, z) ??
+    streetRoom(entrance.entry, z) ?? {
+      entry: entrance.entry,
+      name: entrance.node ?? entrance.label,
+    }
+  )
+}
+
+function grottoRoomAt(point: Point) {
+  if (typeof grottoLookoutLevel(point) === 'number')
+    return { entry: '68', name: 'Belvédère de Soufrabi' }
+  if (point.x >= caveEntrance.x - 0.6 && inCavePassage(point))
+    return { entry: '95', name: 'Grotte du dieu de la mer' }
 }
 
 export function roomAt(point: Point) {
@@ -281,26 +316,12 @@ export function roomAt(point: Point) {
   if (repaire?.name) return { entry: repaire.entry, name: repaire.name }
   const shelter = shelterRoomAt(point)
   if (shelter) return { entry: '42', name: `Abri conique ${shelter.index + 1}` }
-  if (typeof grottoLookoutLevel(point) === 'number')
-    return { entry: '68', name: 'Belvédère de Soufrabi' }
-  if (point.x >= caveEntrance.x - 0.6 && inCavePassage(point))
-    return { entry: '95', name: 'Grotte du dieu de la mer' }
+  const grotto = grottoRoomAt(point)
+  if (grotto) return grotto
   if (etaLevel(point) === etaRoom.floor) return { entry: '32', name: 'Salle d’Eta' }
   for (const site of inhabitedBuildings) {
     if (!belongsTo(site, point)) continue
-    const entrance = buildingPassage(site)!
-    const z = (point.y - site.center.y) / aspect
-    if (entrance.entry === '85') return castleRoom(point.x - site.center.x, z)
-    if (entrance.entry === '57') return casinoRoom(z)
-    return (
-      harborRoom(entrance.label, z) ??
-      antokibaRoom(entrance.entry, z) ??
-      exchangeRoom(entrance.entry, z) ??
-      streetRoom(entrance.entry, z) ?? {
-        entry: entrance.entry,
-        name: entrance.node ?? entrance.label,
-      }
-    )
+    return buildingRoomAt(site, point)
   }
   const urban = urbanRoomAt(point)
   if (urban) return { entry: urban.entry, name: urbanRoomLabel(urban, point) }

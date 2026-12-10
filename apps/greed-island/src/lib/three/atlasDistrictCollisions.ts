@@ -76,6 +76,20 @@ function buildColliders(entry: string, scale: number) {
   return tiles
 }
 
+function overlapsWalker(
+  { min, max }: Box3,
+  { x, z }: { x: number; z: number },
+  [feet, head]: [number, number],
+) {
+  return x > min.x && x < max.x && z > min.z && z < max.z && max.y > feet && min.y < head
+}
+
+function districtFloor(entry: string, x: number, z: number) {
+  if (entry === '24') return limeiroGround(x, z)
+  if (entry === '22') return soufrabiStreetHeight(x, z) ?? 0.06
+  return entry === '21' ? 0.84 : 0
+}
+
 export function atlasDistrictObstacle(point: Point) {
   let top = 0
   for (const district of atlasDistricts) {
@@ -86,20 +100,13 @@ export function atlasDistrictObstacle(point: Point) {
       tiles = buildColliders(district.entry, district.scale)
       districtColliders.set(district.entry, tiles)
     }
-    const floor =
-      district.entry === '24'
-        ? limeiroGround(x, z)
-        : district.entry === '22'
-          ? (soufrabiStreetHeight(x, z) ?? 0.06)
-          : district.entry === '21'
-            ? 0.84
-            : 0
+    const floor = districtFloor(district.entry, x, z)
     const feet = floor + 0.36 / district.scale
     const head = floor + 1.64 / district.scale
     const bucket = tiles.get(tileKey(Math.floor(x / tileSize), Math.floor(z / tileSize)))
-    for (const { min, max } of bucket ?? []) {
-      if (x > min.x && x < max.x && z > min.z && z < max.z && max.y > feet && min.y < head) {
-        top = Math.max(top, (max.y - floor) * district.scale)
+    for (const bounds of bucket ?? []) {
+      if (overlapsWalker(bounds, { x, z }, [feet, head])) {
+        top = Math.max(top, (bounds.max.y - floor) * district.scale)
       }
     }
   }

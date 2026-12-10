@@ -22,7 +22,17 @@ function horizontal(points: THREE.Vector2[], hole?: THREE.Vector2[]) {
   return new THREE.ShapeGeometry(shape).rotateX(-Math.PI / 2)
 }
 
-function ring(inner: THREE.Vector2[], outer: THREE.Vector2[], innerY: number, outerY: number) {
+function ring({
+  inner,
+  outer,
+  innerY,
+  outerY,
+}: {
+  inner: THREE.Vector2[]
+  outer: THREE.Vector2[]
+  innerY: number
+  outerY: number
+}) {
   const positions = inner.flatMap(({ x, y }, index) => [
     x,
     innerY,
@@ -60,14 +70,19 @@ export function build(onTerrain = false): THREE.Group {
           .rotateX(-Math.PI / 2)
           .translate(0, -1.7, 0)
       },
-      '#716449',
-      origin,
+      { color: '#716449', at: origin },
     )
-    mesh('pré', () => horizontal(underlay, bank), grass, origin)
-    mesh('berge', () => ring(shore, bank, -0.24, 0), '#d2bc85', origin)
-    mesh('liseré', () => horizontal(shore, shallows), '#81cdb9', [0, -0.24, 0])
-    mesh('eau peu profonde', () => horizontal(shallows, deepWater), '#51b8b2', [0, -0.24, 0])
-    mesh('eau intérieure', () => horizontal(deepWater), '#31979f', [0, -0.24, 0])
+    mesh('pré', () => horizontal(underlay, bank), { color: grass, at: origin })
+    mesh('berge', () => ring({ inner: shore, outer: bank, innerY: -0.24, outerY: 0 }), {
+      color: '#d2bc85',
+      at: origin,
+    })
+    mesh('liseré', () => horizontal(shore, shallows), { color: '#81cdb9', at: [0, -0.24, 0] })
+    mesh('eau peu profonde', () => horizontal(shallows, deepWater), {
+      color: '#51b8b2',
+      at: [0, -0.24, 0],
+    })
+    mesh('eau intérieure', () => horizontal(deepWater), { color: '#31979f', at: [0, -0.24, 0] })
   }
 
   // Le passage nord-ouest est attesté. La sinuosité et les cotes sont interprétées.
@@ -93,7 +108,7 @@ export function build(onTerrain = false): THREE.Group {
       new THREE.Vector2(trail[index].x + direction.z * 0.92, trail[index].z - direction.x * 0.92),
     )
   }
-  mesh('sentier nord-ouest', () => horizontal(pathShape), '#c9ae76', [0, 0.025, 0])
+  mesh('sentier nord-ouest', () => horizontal(pathShape), { color: '#c9ae76', at: [0, 0.025, 0] })
   for (const [index, [x, z]] of [
     [-22, 14],
     [-21, 8],
@@ -110,8 +125,11 @@ export function build(onTerrain = false): THREE.Group {
     [3, 21],
     [-10, 20],
   ].entries()) {
-    ovoid(index % 3 ? '#5d784a' : '#8c9f63', [1.32, 0.46, 0.85], [x, 0.16, z], true)
-    ovoid('#a99d7e', [0.63, 0.21, 0.38], [x + 0.9, 0.08, z - 0.7], true)
+    ovoid(index % 3 ? '#5d784a' : '#8c9f63', [1.32, 0.46, 0.85], {
+      at: [x, 0.16, z],
+      angular: true,
+    })
+    ovoid('#a99d7e', [0.63, 0.21, 0.38], { at: [x + 0.9, 0.08, z - 0.7], angular: true })
   }
 
   const ripples = [-7, -4, 0, 3, 6, 9].flatMap((z, index) => {

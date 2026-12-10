@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 import { cardGold as gold, part } from './cardMesh'
 export { part } from './cardMesh'
+import { figure } from './cardFigure'
+export { figure } from './cardFigure'
 import { altar, basin, cauldron, fish, harvest, inscription, scale } from './cardStations'
 import type { FieldProp } from '../cards/effects/state'
 
@@ -79,37 +81,6 @@ function gateway(root: THREE.Group, id?: string) {
   if (id === '004' || id === '008') {
     const pool = part(root, cylinder(0.74, 0.7, 0.09), { color: 0x449fa6, at: [0, 0.15, 0.55] })
     pool.scale.z = 0.65
-  }
-}
-
-export function figure(root: THREE.Group, color: number, angel = false) {
-  part(root, new THREE.CapsuleGeometry(0.2, 0.47, 5, 10), { color: color, at: [0, 0.91, 0] })
-  part(root, ball(0.17), { color: angel ? ivory : 0xc98e69, at: [0, 1.51, 0] })
-  const gown = part(root, cylinder(0.19, angel ? 0.39 : 0.21, 0.78), {
-    color: color,
-    at: [0, 0.52, 0],
-  })
-  gown.scale.z = 0.73
-  for (const side of [-1, 1]) {
-    part(root, new THREE.CapsuleGeometry(0.063, 0.31, 4, 9), {
-      color: color,
-      at: [0.26 * side, 1.06, 0.03],
-    }).rotation.z = side * 0.37
-  }
-  if (!angel) return
-  for (const side of [-1, 1]) {
-    const fan = new THREE.Group()
-    fan.name = side === 1 ? 'wing-right' : 'wing-left'
-    fan.position.set(side * 0.13, 1.24, -0.12)
-    root.add(fan)
-    for (let index = 0; index < 7; index++) {
-      const feather = part(fan, ball(0.19), {
-        color: index % 2 ? ivory : 0xffffff,
-        at: [side * (0.32 + index * 0.115), 0.34 - index * 0.072, -index * 0.025],
-      })
-      feather.scale.set(0.72, 2.4 - index * 0.16, 0.31)
-      feather.rotation.z = -side * (0.91 + index * 0.14)
-    }
   }
 }
 
@@ -305,9 +276,17 @@ const stone = (root: THREE.Group) =>
   }).scale.set(1.15, 0.85, 0.9)
 
 function spellGuide(root: THREE.Group) {
-  const halo = part(root, new THREE.TorusGeometry(0.78, 0.019, 6, 42), { color: 0xc4e6a4, at: [0, 0.02, 0], glow: true })
+  const halo = part(root, new THREE.TorusGeometry(0.78, 0.019, 6, 42), {
+    color: 0xc4e6a4,
+    at: [0, 0.02, 0],
+    glow: true,
+  })
   halo.rotation.x = Math.PI / 2
-  part(root, new THREE.OctahedronGeometry(0.17), { color: 0xeeecac, at: [0, 1.45, 0], glow: true }).name = 'gem'
+  part(root, new THREE.OctahedronGeometry(0.17), {
+    color: 0xeeecac,
+    at: [0, 1.45, 0],
+    glow: true,
+  }).name = 'gem'
 }
 
 const villageForms = new Set<string | undefined>(['163', '263'])
@@ -316,7 +295,7 @@ function colony(root: THREE.Group, swarm: boolean) {
   if (swarm) beetle(root)
   else part(root, ball(0.43), { color: 0x806742, at: [0, 0.101, 0] }).scale.y = 0.36
   for (let n = 0; n < 8; n++) {
-    const angle = n * Math.PI / 4
+    const angle = (n * Math.PI) / 4
     const insect = new THREE.Group()
     insect.name = 'worker-insect'
     insect.position.set(Math.sin(angle) * 0.55, 0.09, Math.cos(angle) * 0.55)
@@ -397,7 +376,9 @@ const propModels: Record<string, (root: THREE.Group, prop: FieldProp) => void> =
     }
   },
   egg(root, prop) {
-    const colors = [0xe6b77a, 0xacbdd2, 0xcab191, 0x7ab9a8, 0x80a5c4, 0xb9a7cd, 0xbe8379, 0xe7abc1, 0xa6b486]
+    const colors = [
+      0xe6b77a, 0xacbdd2, 0xcab191, 0x7ab9a8, 0x80a5c4, 0xb9a7cd, 0xbe8379, 0xe7abc1, 0xa6b486,
+    ]
     const color = colors[Number(prop.id) - 37] ?? ivory
     const shell = part(root, ball(0.34), { color, at: [0, 0.45, 0] })
     shell.scale.set(0.81, prop.display === 'hatched' ? 0.37 : 1.29, 0.81)
@@ -406,8 +387,15 @@ const propModels: Record<string, (root: THREE.Group, prop: FieldProp) => void> =
   },
   gem(root, { id }) {
     const colors: Record<string, number> = {
-      '073': 0x284d48, '074': 0x80ccbd, '075': 0x8db267, '076': 0xab424c,
-      '077': 0x449477, '078': 0x575ec1, '079': 0xc3aaec, '080': 0xf1c573, '081': blue,
+      '073': 0x284d48,
+      '074': 0x80ccbd,
+      '075': 0x8db267,
+      '076': 0xab424c,
+      '077': 0x449477,
+      '078': 0x575ec1,
+      '079': 0xc3aaec,
+      '080': 0xf1c573,
+      '081': blue,
     }
     const color = colors[id ?? ''] ?? 0xae7799
     part(root, low(0.38), { color, at: [0, 0.54, 0] }).name = 'gem'
@@ -465,7 +453,16 @@ const propModels: Record<string, (root: THREE.Group, prop: FieldProp) => void> =
   vehicle,
 }
 
-const physicalForms = new Set(['tool', 'gear', 'creature', 'person', 'document', 'bottle', 'rest', 'dish'])
+const physicalForms = new Set([
+  'tool',
+  'gear',
+  'creature',
+  'person',
+  'document',
+  'bottle',
+  'rest',
+  'dish',
+])
 
 function buildPhysical(root: THREE.Group, prop: FieldProp) {
   if (prop.form === 'vehicle') return materialObject(root, prop)

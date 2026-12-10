@@ -135,14 +135,14 @@ function limb(
 ) {
   const direction = new THREE.Vector3().fromArray(to).sub(new THREE.Vector3().fromArray(from))
   const center = new THREE.Vector3().fromArray(from).addScaledVector(direction, 0.5)
-  const wood = kit.tube(
+  const wood = kit.tube({
     color,
-    radius * 0.34,
-    radius,
-    direction.length(),
-    [center.x, center.y, center.z],
-    7,
-  )
+    top: radius * 0.34,
+    bottom: radius,
+    height: direction.length(),
+    at: [center.x, center.y, center.z],
+    sides: 7,
+  })
   wood.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize())
 }
 
@@ -158,7 +158,14 @@ function plantTree(kit: Kit, [x, z, height, radius]: Tree, index: number) {
     ],
     [color, radius],
   )
-  kit.tube(color, radius * 0.89, radius * 1.36, radius * 0.96, [x, y + radius * 0.43, z], 8)
+  kit.tube({
+    color,
+    top: radius * 0.89,
+    bottom: radius * 1.36,
+    height: radius * 0.96,
+    at: [x, y + radius * 0.43, z],
+    sides: 8,
+  })
 
   for (let root = 0; root < 4; root += 1) {
     const angle = root * Math.PI * 0.5 + index * 0.66
@@ -193,17 +200,14 @@ function plantTree(kit: Kit, [x, z, height, radius]: Tree, index: number) {
     const crown = kit.ovoid(
       crowns[(index + branch) % crowns.length],
       [spread * 0.76, height * 0.15, spread * 0.68],
-      [cx, cy + height * 0.075, cz],
-      true,
+      { at: [cx, cy + height * 0.075, cz], angular: true },
     )
     crown.rotation.y = angle
   }
-  kit.ovoid(
-    crowns[(index + 3) % crowns.length],
-    [spread * 0.79, height * 0.17, spread * 0.65],
-    [x + lean, y + height * 0.92, z],
-    true,
-  )
+  kit.ovoid(crowns[(index + 3) % crowns.length], [spread * 0.79, height * 0.17, spread * 0.65], {
+    at: [x + lean, y + height * 0.92, z],
+    angular: true,
+  })
 }
 
 function grassTufts(kit: Kit) {

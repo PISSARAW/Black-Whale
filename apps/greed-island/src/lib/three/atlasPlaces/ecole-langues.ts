@@ -53,15 +53,42 @@ export function build(): THREE.Group {
   box(teal, [1.52, 0.14, 1.13], [timerX, 0.15, -0.53])
   box(ink, [1.04, 0.59, 0.74], [timerX, 0.515, -0.61])
   box(wood, [1.39, 0.12, 0.89], [timerX, 0.87, -0.61])
-  tube(amber, 0.16, 0.16, 0.14, [timerX, 2.25, -0.62], 20)
-  tube(teal, 0.67, 0.67, 0.45, [timerX, dialY, -0.62], 40).rotation.x = Math.PI / 2
-  tube(ink, 0.59, 0.59, 0.065, [timerX, dialY, -0.38], 40).rotation.x = Math.PI / 2
-  tube(paper, 0.53, 0.53, 0.022, [timerX, dialY, -0.337], 40).rotation.x = Math.PI / 2
+  tube({
+    color: amber,
+    top: 0.16,
+    bottom: 0.16,
+    height: 0.14,
+    at: [timerX, 2.25, -0.62],
+    sides: 20,
+  })
+  tube({
+    color: teal,
+    top: 0.67,
+    bottom: 0.67,
+    height: 0.45,
+    at: [timerX, dialY, -0.62],
+    sides: 40,
+  }).rotation.x = Math.PI / 2
+  tube({
+    color: ink,
+    top: 0.59,
+    bottom: 0.59,
+    height: 0.065,
+    at: [timerX, dialY, -0.38],
+    sides: 40,
+  }).rotation.x = Math.PI / 2
+  tube({
+    color: paper,
+    top: 0.53,
+    bottom: 0.53,
+    height: 0.022,
+    at: [timerX, dialY, -0.337],
+    sides: 40,
+  }).rotation.x = Math.PI / 2
   mesh(
     'secteur du minuteur',
     () => new THREE.RingGeometry(0.315, 0.45, 24, 1, Math.PI / 2, Math.PI * 0.66),
-    amber,
-    [timerX, dialY, -0.323],
+    { color: amber, at: [timerX, dialY, -0.323] },
   )
   for (let mark = 0; mark < 12; mark += 1) {
     const angle = (mark * Math.PI) / 6
@@ -72,7 +99,14 @@ export function build(): THREE.Group {
     ).rotation.z = -angle
   }
   box(ink, [0.049, 0.31, 0.028], [timerX - 0.125, dialY - 0.069, -0.307]).rotation.z = -Math.PI / 3
-  tube(ink, 0.067, 0.067, 0.032, [timerX, dialY, -0.296], 18).rotation.x = Math.PI / 2
+  tube({
+    color: ink,
+    top: 0.067,
+    bottom: 0.067,
+    height: 0.032,
+    at: [timerX, dialY, -0.296],
+    sides: 18,
+  }).rotation.x = Math.PI / 2
 
   return root
 }

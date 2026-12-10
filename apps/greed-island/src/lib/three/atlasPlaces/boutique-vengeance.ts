@@ -9,34 +9,39 @@ function interlocutor(coat: string, gesture: Point) {
   const skin = '#cfaa87'
 
   for (const x of [-0.13, 0.13]) {
-    ovoid(shoes, [0.092, 0.064, 0.159], [x, 0.063, 0.045])
-    tube(shoes, 0.105, 0.081, 0.56, [x, 0.346, 0], 10)
+    ovoid(shoes, [0.092, 0.064, 0.159], { at: [x, 0.063, 0.045] })
+    tube({ color: shoes, top: 0.105, bottom: 0.081, height: 0.56, at: [x, 0.346, 0], sides: 10 })
   }
-  const torso = tube(coat, 0.288, 0.228, 0.61, [0, 0.889, 0], 12)
+  const torso = tube({
+    color: coat,
+    top: 0.288,
+    bottom: 0.228,
+    height: 0.61,
+    at: [0, 0.889, 0],
+    sides: 12,
+  })
   torso.scale.z = 0.57
-  ovoid(coat, [0.29, 0.093, 0.166], [0, 1.17, 0])
-  tube(skin, 0.075, 0.079, 0.15, [0, 1.241, 0.014])
-  ovoid(skin, [0.139, 0.179, 0.137], [0, 1.432, 0.031])
+  ovoid(coat, [0.29, 0.093, 0.166], { at: [0, 1.17, 0] })
+  tube({ color: skin, top: 0.075, bottom: 0.079, height: 0.15, at: [0, 1.241, 0.014] })
+  ovoid(skin, [0.139, 0.179, 0.137], { at: [0, 1.432, 0.031] })
 
   function sleeve(from: Point, to: Point) {
     const start = new THREE.Vector3(...from)
     const direction = new THREE.Vector3(...to).sub(start)
     const middle = start.addScaledVector(direction, 0.5)
-    const arm = ovoid(
-      coat,
-      [0.082, direction.length() / 2 + 0.048, 0.084],
-      [middle.x, middle.y, middle.z],
-    )
+    const arm = ovoid(coat, [0.082, direction.length() / 2 + 0.048, 0.084], {
+      at: [middle.x, middle.y, middle.z],
+    })
     arm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize())
   }
 
   const elbow: Point = [0.294, 0.964, 0.169]
   sleeve([0.232, 1.15, 0.021], elbow)
   sleeve(elbow, gesture)
-  ovoid(skin, [0.059, 0.048, 0.082], gesture)
+  ovoid(skin, [0.059, 0.048, 0.082], { at: gesture })
   sleeve([-0.232, 1.15, 0.021], [-0.288, 0.916, 0.037])
   sleeve([-0.288, 0.916, 0.037], [-0.257, 0.743, 0.129])
-  ovoid(skin, [0.054, 0.066, 0.054], [-0.257, 0.743, 0.129])
+  ovoid(skin, [0.054, 0.066, 0.054], { at: [-0.257, 0.743, 0.129] })
 
   return root
 }
@@ -92,9 +97,23 @@ export function build(): THREE.Group {
   for (const z of [trayZ - 0.174, trayZ + 0.174]) {
     exchange.box('#6e634a', [0.505, 0.048, 0.023], [trayX, 1.042, z])
   }
-  exchange.tube('#d9ad61', 0.072, 0.072, 0.023, [0.319, 1.042, 0.182], 16)
+  exchange.tube({
+    color: '#d9ad61',
+    top: 0.072,
+    bottom: 0.072,
+    height: 0.023,
+    at: [0.319, 1.042, 0.182],
+    sides: 16,
+  })
   for (const [index, x] of [0.54, 0.552, 0.545].entries()) {
-    exchange.tube('#d9ad61', 0.072, 0.072, 0.023, [x, 1.042 + index * 0.023, 0.11], 16)
+    exchange.tube({
+      color: '#d9ad61',
+      top: 0.072,
+      bottom: 0.072,
+      height: 0.023,
+      at: [x, 1.042 + index * 0.023, 0.11],
+      sides: 16,
+    })
   }
 
   return root

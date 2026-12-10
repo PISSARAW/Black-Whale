@@ -282,7 +282,7 @@ export function shelterFloorHeight(site: ShelterSite) {
   return Math.max(...samples.map(terrainHeight)) + 0.018
 }
 
-export function groundHeight(point: Point): number {
+function landmarkGroundHeight(point: Point) {
   const section = nickesSection(point)
   if (section && section.gap < 0) return nickesFloor(section) + nickesDaisHeight(section)
   const shelter = shelterRoomAt(point)
@@ -308,6 +308,11 @@ export function groundHeight(point: Point): number {
     (point.y - elenaFoundation.center.y) / aspect,
   )
   if (rise !== undefined) return foundationHeight(elenaFoundation.center) + 0.075 + rise
+}
+
+export function groundHeight(point: Point): number {
+  const landmark = landmarkGroundHeight(point)
+  if (landmark !== undefined) return landmark
   const foundation = inhabitedBuildings.find((site) => belongsTo(site, point))
   if (foundation) return buildingFoundationHeight(foundation) + 0.075
   const urban = urbanRoomAt(point)

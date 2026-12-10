@@ -158,10 +158,14 @@ function butte({ stations, section, front = section?.end, bore = 1 }: Butte) {
   }
 
   face(0, 0, surfaceTone)
-  for (let i = 0; i < last; i++) {
-    const cut = section && i >= section.start && i < section.end
-    span(i, cut ? crown : foot, front !== undefined && i >= front)
+
+  function joinRockSlices() {
+    for (let i = 0; i < last; i++) {
+      const cut = section && i >= section.start && i < section.end
+      span(i, cut ? crown : foot, front !== undefined && i >= front)
+    }
   }
+  joinRockSlices()
   if (section) {
     face(section.start, crown, fractureTone)
     face(section.end, crown, fractureTone)
@@ -201,21 +205,19 @@ function ground() {
 }
 
 function debris({ ovoid }: Kit, [x, y, z]: Point, size: number) {
-  ovoid('#ad8057', [size, size * 0.35, size * 0.8], [x, y + size * 0.13, z], true)
+  ovoid('#ad8057', [size, size * 0.35, size * 0.8], { at: [x, y + size * 0.13, z], angular: true })
   for (let i = 0; i < 36; i++) {
     const angle = i * 2.39996
     const spread = Math.sqrt((i + 1) / 36)
     const chip = size * (0.055 + ((i * 13) % 17) * 0.009)
-    ovoid(
-      earthTone[i % earthTone.length],
-      [chip, chip * 0.68, chip * 0.85],
-      [
+    ovoid(earthTone[i % earthTone.length], [chip, chip * 0.68, chip * 0.85], {
+      at: [
         x + Math.cos(angle) * size * spread,
         y + size * Math.max(0.02, (0.88 - spread) * 0.48) + chip * 0.24,
         z + Math.sin(angle) * size * spread * 0.81,
       ],
-      true,
-    ).rotation.set(i * 0.6, angle, i * 0.47)
+      angular: true,
+    }).rotation.set(i * 0.6, angle, i * 0.47)
   }
 }
 
@@ -245,8 +247,22 @@ function wheelbarrow() {
   root.name = 'Brouette et éclats sous la voûte'
   root.position.set(-4.05, 0, -1.75)
   root.rotation.y = -0.24
-  tube('#392e27', 0.21, 0.21, 0.12, [0, 0.23, -0.47], 14).rotation.z = Math.PI / 2
-  tube('#8e795f', 0.081, 0.081, 0.16, [0, 0.23, -0.47], 10).rotation.z = Math.PI / 2
+  tube({
+    color: '#392e27',
+    top: 0.21,
+    bottom: 0.21,
+    height: 0.12,
+    at: [0, 0.23, -0.47],
+    sides: 14,
+  }).rotation.z = Math.PI / 2
+  tube({
+    color: '#8e795f',
+    top: 0.081,
+    bottom: 0.081,
+    height: 0.16,
+    at: [0, 0.23, -0.47],
+    sides: 10,
+  }).rotation.z = Math.PI / 2
   box('#76594a', [0.42, 0.08, 0.64], [0, 0.43, -0.13])
   for (const side of [-1, 1]) {
     box('#826553', [0.05, 0.22, 0.76], [side * 0.23, 0.53, -0.13]).rotation.z = -side * 0.31
@@ -267,7 +283,7 @@ function shovel() {
   root.rotation.z = -0.25
   root.rotation.x = 0.43
   box('#837e72', [0.235, 0.32, 0.055], [0, 0.12, 0])
-  tube('#7f552e', 0.032, 0.036, 0.99, [0, 0.66, 0], 8)
+  tube({ color: '#7f552e', top: 0.032, bottom: 0.036, height: 0.99, at: [0, 0.66, 0], sides: 8 })
   box('#554331', [0.21, 0.063, 0.068], [0, 1.16, 0])
   return root
 }
@@ -368,12 +384,10 @@ export function build(onTerrain = false): THREE.Group {
     [5.14, 1.07, 0.22],
     [8.92, -4.2, 0.61],
   ].entries()) {
-    ovoid(
-      earthTone[index % 5],
-      [size, size * 0.57, size * 0.73],
-      [x, size * 0.23, z],
-      true,
-    ).rotation.y = index * 1.9
+    ovoid(earthTone[index % 5], [size, size * 0.57, size * 0.73], {
+      at: [x, size * 0.23, z],
+      angular: true,
+    }).rotation.y = index * 1.9
   }
 
   for (const [x, z, size] of [
@@ -382,7 +396,7 @@ export function build(onTerrain = false): THREE.Group {
     [7.58, 5.52, 0.53],
     [9.31, -1.94, 0.56],
   ]) {
-    ovoid('#77704e', [size, size * 0.24, size * 0.57], [x, size * 0.12, z], true)
+    ovoid('#77704e', [size, size * 0.24, size * 0.57], { at: [x, size * 0.12, z], angular: true })
   }
   return root
 }

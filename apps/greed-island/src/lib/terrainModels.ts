@@ -78,14 +78,21 @@ export function insideTrainingGallery(point: Point) {
   return Math.abs(point.x - center.x) < 1.05 && Math.abs(point.y - center.y) < 2.76 * aspect
 }
 
-function obstruction(
-  center: Point,
-  x: number,
-  z: number,
-  width: number,
-  depth: number,
-  height: number,
-) {
+function obstruction({
+  center,
+  x,
+  z,
+  width,
+  depth,
+  height,
+}: {
+  center: Point
+  x: number
+  z: number
+  width: number
+  depth: number
+  height: number
+}) {
   return { center: offset(center, x, z), width, depth, height }
 }
 
@@ -117,22 +124,50 @@ const footprints = [
       : [],
   ),
   ...[-1, 1].flatMap((side) => [
-    obstruction(
-      aiaiGateCenter,
-      side * 5.25 * aiaiGateScale,
-      3.65 * aiaiGateScale,
-      7.7 * aiaiGateScale,
-      0.96 * aiaiGateScale,
-      2.7,
-    ),
-    obstruction(galleries.center, 2.0 * side, 0, 1.65, 4.9, 3.2),
-    obstruction(soufrabiCanyon.center, 4.85 * side, 0.2, 1.8, 11.6, 2.8),
-    obstruction(meeting.center, 1.8 * side, -0.12, 0.47, 3, 1.1),
+    obstruction({
+      center: aiaiGateCenter,
+      x: side * 5.25 * aiaiGateScale,
+      z: 3.65 * aiaiGateScale,
+      width: 7.7 * aiaiGateScale,
+      depth: 0.96 * aiaiGateScale,
+      height: 2.7,
+    }),
+    obstruction({
+      center: galleries.center,
+      x: 2.0 * side,
+      z: 0,
+      width: 1.65,
+      depth: 4.9,
+      height: 3.2,
+    }),
+    obstruction({
+      center: soufrabiCanyon.center,
+      x: 4.85 * side,
+      z: 0.2,
+      width: 1.8,
+      depth: 11.6,
+      height: 2.8,
+    }),
+    obstruction({
+      center: meeting.center,
+      x: 1.8 * side,
+      z: -0.12,
+      width: 0.47,
+      depth: 3,
+      height: 1.1,
+    }),
   ]),
-  obstruction(practiceWall.center, 0, -0.5, 6.35, 0.7, 3),
-  obstruction(galleries.center, -9.75, -1.75, 4.65, 6.6, 3.2),
-  obstruction(galleries.center, 8.3, 2.45, 1.2, 2.45, 1.9),
-  obstruction(goreinu.center, 0, 0, 0.62, 0.62, 1.4),
+  obstruction({ center: practiceWall.center, x: 0, z: -0.5, width: 6.35, depth: 0.7, height: 3 }),
+  obstruction({
+    center: galleries.center,
+    x: -9.75,
+    z: -1.75,
+    width: 4.65,
+    depth: 6.6,
+    height: 3.2,
+  }),
+  obstruction({ center: galleries.center, x: 8.3, z: 2.45, width: 1.2, depth: 2.45, height: 1.9 }),
+  obstruction({ center: goreinu.center, x: 0, z: 0, width: 0.62, depth: 0.62, height: 1.4 }),
   ...[-2.7, 2.7].map((x) => ({
     center: offset(bunzenGateCenter, x, 0),
     width: 0.86,

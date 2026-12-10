@@ -22,6 +22,8 @@ export function rubicutaRampCut(point: Point) {
 
 export function onRubicutaRamp(point: Point) {
   return (
-    point.x >= rubicutaRampTop.x - 1.55 && point.x <= rubicutaRampFoot.x && distanceFromRamp(point) < 0.72
+    point.x >= rubicutaRampTop.x - 1.55 &&
+    point.x <= rubicutaRampFoot.x &&
+    distanceFromRamp(point) < 0.72
   )
 }

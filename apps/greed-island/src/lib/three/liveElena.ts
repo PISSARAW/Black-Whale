@@ -32,8 +32,7 @@ function octagon(kit: Kit, [scale, height, y]: [number, number, number], color: 
       new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false }).rotateX(
         -Math.PI / 2,
       ),
-    color,
-    [0, y, 0],
+    { color, at: [0, y, 0] },
   )
 }
 
@@ -129,18 +128,15 @@ function threshold(kit: Kit, building: Building) {
     leaf.add(box('#627786', [0.55, 1.75, 0.095], [-side * 0.345, 1.42, 0.02]))
     leaf.add(box('#c3a87c', [0.07, 0.17, 0.11], [-side * 0.59, 1.38, 0.045]))
   }
-  kit.mesh('medallion rim', () => new THREE.TorusGeometry(0.22, 0.025, 6, 32), '#a5805d', [
-    0,
-    3.23,
-    z + 0.13,
-  ])
+  kit.mesh('medallion rim', () => new THREE.TorusGeometry(0.22, 0.025, 6, 32), {
+    color: '#a5805d',
+    at: [0, 3.23, z + 0.13],
+  })
   for (let index = 0; index < 12; index++) {
     const angle = (index * Math.PI) / 6
-    ovoid(
-      silver,
-      [0.018, 0.018, 0.014],
-      [Math.cos(angle) * 0.159, 3.23 + Math.sin(angle) * 0.159, z + 0.15],
-    )
+    ovoid(silver, [0.018, 0.018, 0.014], {
+      at: [Math.cos(angle) * 0.159, 3.23 + Math.sin(angle) * 0.159, z + 0.15],
+    })
   }
   for (const { x, z, width, depth, height } of towerStairRails) {
     box(iron, [width, height, depth], [x, height / 2 + floor, z])
@@ -252,7 +248,9 @@ function terminal(kit: Kit, source: THREE.Group) {
   hatch.rotation.y = Math.PI / 4
   hatch.scale.setScalar(0.85)
   root.add(frieze, markings, console, display, hatch)
-  kit.tube('#c3dcdf', 0.61, 0.58, 0.12, [0, 4.18, 0], 24).material.emissive.set('#6e858c')
+  kit
+    .tube({ color: '#c3dcdf', top: 0.61, bottom: 0.58, height: 0.12, at: [0, 4.18, 0], sides: 24 })
+    .material.emissive.set('#6e858c')
   const overhead = new THREE.PointLight('#d1f6ff', 27, 7.2, 1.65)
   overhead.position.set(0, 3.75, 0.54)
   const consoleLight = new THREE.PointLight('#8adfed', 4.8, 3.2)

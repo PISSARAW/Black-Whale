@@ -68,14 +68,14 @@ function addCanopy({ mesh, ovoid, tube, tree }: Kit) {
 
   function limb(start: Point, end: Point, radius: number) {
     limbAxis.set(end[0] - start[0], end[1] - start[1], end[2] - start[2])
-    const branch = tube(
-      bark,
-      0.36,
-      1,
-      1,
-      [(start[0] + end[0]) / 2, (start[1] + end[1]) / 2, (start[2] + end[2]) / 2],
-      7,
-    )
+    const branch = tube({
+      color: bark,
+      top: 0.36,
+      bottom: 1,
+      height: 1,
+      at: [(start[0] + end[0]) / 2, (start[1] + end[1]) / 2, (start[2] + end[2]) / 2],
+      sides: 7,
+    })
     branch.scale.set(radius, limbAxis.length(), radius)
     branch.quaternion.setFromUnitVectors(up, limbAxis.normalize())
   }
@@ -110,7 +110,10 @@ function addCanopy({ mesh, ovoid, tube, tree }: Kit) {
     ].entries()) {
       const tip: Point = [x + dx * height * spread, y + dy * height, z + dz * height]
       limb(fork, tip, height * 0.043)
-      const leaves = mesh('houppier', () => crown, foliage[(index + layer) % foliage.length], tip)
+      const leaves = mesh('houppier', () => crown, {
+        color: foliage[(index + layer) % foliage.length],
+        at: tip,
+      })
       leaves.scale.set(height * 0.29, height * 0.16, height * 0.28)
       leaves.rotation.y = index * 0.91 + layer * 1.37
       leaves.name = 'Houppier de lisière'
@@ -125,12 +128,10 @@ function addCanopy({ mesh, ovoid, tube, tree }: Kit) {
       if (row < 3 && Math.abs(x - trailCenter(z)) < (row === 0 ? 5.2 : 3.3)) continue
       const height = 3.35 + (index % 4) * 0.56 + row * 0.52
       tree([x, ground(x, z), z], height, foliage[index % foliage.length])
-      ovoid(
-        foliage[(index + 2) % foliage.length],
-        [height * 0.19, height * 0.16, height * 0.22],
-        [x + Math.cos(index) * 0.8, ground(x, z) + height * 0.73, z + 0.85],
-        true,
-      )
+      ovoid(foliage[(index + 2) % foliage.length], [height * 0.19, height * 0.16, height * 0.22], {
+        at: [x + Math.cos(index) * 0.8, ground(x, z) + height * 0.73, z + 0.85],
+        angular: true,
+      })
     }
   }
 }
@@ -142,14 +143,23 @@ function addUnderstory({ ovoid }: Kit) {
     const x = trailCenter(z) + side * (trailWidth(z) + 0.48 + ((index * 7) % 13) * 0.47)
     const y = ground(x, z)
     const size = 0.38 + (index % 5) * 0.09
-    ovoid('#586352', [size * 0.84, size * 0.43, size * 0.66], [x, y + size * 0.13, z], true)
+    ovoid('#586352', [size * 0.84, size * 0.43, size * 0.66], {
+      at: [x, y + size * 0.13, z],
+      angular: true,
+    })
     for (let leaf = 0; leaf < 5; leaf++) {
       const angle = leaf * Math.PI * 0.4 + index
       const frond = ovoid(
         foliage[(index + leaf) % foliage.length],
         [size * 0.14, size * 0.1, size * 0.82],
-        [x + Math.sin(angle) * size * 0.39, y + size * 0.3, z + Math.cos(angle) * size * 0.39],
-        true,
+        {
+          at: [
+            x + Math.sin(angle) * size * 0.39,
+            y + size * 0.3,
+            z + Math.cos(angle) * size * 0.39,
+          ],
+          angular: true,
+        },
       )
       frond.rotation.order = 'YXZ'
       frond.rotation.set(-0.49, angle, 0)
@@ -164,26 +174,20 @@ function addFauna({ ovoid }: Kit) {
     [-1.4, 5.24, 0.81, '#856f58'],
   ] as const) {
     const y = ground(x, z)
-    const body = ovoid(
-      coat,
-      [0.31 * scale, 0.25 * scale, 0.43 * scale],
-      [x, y + 0.24 * scale, z],
-      true,
-    )
+    const body = ovoid(coat, [0.31 * scale, 0.25 * scale, 0.43 * scale], {
+      at: [x, y + 0.24 * scale, z],
+      angular: true,
+    })
     body.name = 'Silhouette animale du sous-bois'
-    ovoid(
-      coat,
-      [0.19 * scale, 0.19 * scale, 0.21 * scale],
-      [x, y + 0.44 * scale, z + 0.26 * scale],
-      true,
-    )
+    ovoid(coat, [0.19 * scale, 0.19 * scale, 0.21 * scale], {
+      at: [x, y + 0.44 * scale, z + 0.26 * scale],
+      angular: true,
+    })
     for (const side of [-1, 1]) {
-      const ear = ovoid(
-        '#c3a382',
-        [0.072 * scale, 0.16 * scale, 0.067 * scale],
-        [x + side * 0.106 * scale, y + 0.65 * scale, z + 0.24 * scale],
-        true,
-      )
+      const ear = ovoid('#c3a382', [0.072 * scale, 0.16 * scale, 0.067 * scale], {
+        at: [x + side * 0.106 * scale, y + 0.65 * scale, z + 0.24 * scale],
+        angular: true,
+      })
       ear.rotation.z = side * -0.3
     }
   }
@@ -193,9 +197,13 @@ function addFauna({ ovoid }: Kit) {
     [2.4, 3.8],
   ]) {
     const y = ground(x, z) + 1.25
-    ovoid('#503e44', [0.07, 0.075, 0.21], [x, y, z], true).name = 'Silhouette ailée'
+    ovoid('#503e44', [0.07, 0.075, 0.21], { at: [x, y, z], angular: true }).name =
+      'Silhouette ailée'
     for (const side of [-1, 1]) {
-      const wing = ovoid('#8ab4ac', [0.34, 0.065, 0.22], [x + side * 0.24, y + 0.11, z], true)
+      const wing = ovoid('#8ab4ac', [0.34, 0.065, 0.22], {
+        at: [x + side * 0.24, y + 0.11, z],
+        angular: true,
+      })
       wing.rotation.z = side * 0.46
     }
   }

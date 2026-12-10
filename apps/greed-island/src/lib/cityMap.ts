@@ -1,9 +1,21 @@
 import { atlasDistricts, districtGap } from './atlasDistricts'
 import { cityAvenueAt } from './cityAvenues'
 import {
-  cityAtLandmark, cityNetwork, cityOnRoad, districtTown, segmentGap, type CityRoad, type CityStop,
+  cityAtLandmark,
+  cityNetwork,
+  cityOnRoad,
+  districtTown,
+  segmentGap,
+  type CityRoad,
+  type CityStop,
 } from './cityNetwork'
-import { aiaiSoufrabiTrail, aspect, doriasTrailArrival, soufrabiCoastalArrival, type Point } from './geography'
+import {
+  aiaiSoufrabiTrail,
+  aspect,
+  doriasTrailArrival,
+  soufrabiCoastalArrival,
+  type Point,
+} from './geography'
 import { offset } from './placeLayout'
 import { buildings } from './settlementLayout'
 import { distance } from './terrain'
@@ -38,8 +50,13 @@ function districtTownAt(point: Point) {
 
 function mappedTownAt(point: Point) {
   if (atDoriasTrailArrival(point)) return '21'
-  return cityAtLandmark(point) ?? cityAvenueAt(point)?.town ?? districtTownAt(point) ??
-    cityOnRoad(point) ?? urbanWardAt(point)?.town
+  return (
+    cityAtLandmark(point) ??
+    cityAvenueAt(point)?.town ??
+    districtTownAt(point) ??
+    cityOnRoad(point) ??
+    urbanWardAt(point)?.town
+  )
 }
 
 function atDoriasTrailArrival(point: Point) {
@@ -55,9 +72,8 @@ export function cityAt(point: Point, preferredTown?: string) {
 
 export function cityPlanAt(point: Point, currentTown?: string) {
   // An isolated building can retain its town's plan but should not open a different plan.
-  const town = currentTown && cityAt(point, currentTown) === currentTown
-    ? currentTown
-    : mappedTownAt(point)
+  const town =
+    currentTown && cityAt(point, currentTown) === currentTown ? currentTown : mappedTownAt(point)
   // The regional trail brushes isolated stretches of Soufrabi before the quayside entrance.
   if (town === '22' && onSoufrabiApproach(point)) return
   return town
@@ -65,8 +81,8 @@ export function cityPlanAt(point: Point, currentTown?: string) {
 
 function onSoufrabiApproach(point: Point) {
   if (distance(point, soufrabiCoastalArrival) <= 3.5) return false
-  return aiaiSoufrabiTrail.some((end, index) =>
-    index > 0 && segmentGap(point, aiaiSoufrabiTrail[index - 1], end) < 1.6,
+  return aiaiSoufrabiTrail.some(
+    (end, index) => index > 0 && segmentGap(point, aiaiSoufrabiTrail[index - 1], end) < 1.6,
   )
 }
 
@@ -88,11 +104,13 @@ function footprintCorners(building: MapBuilding) {
   const angle = building.angle ?? 0
   const cosine = Math.cos(angle)
   const sine = Math.sin(angle)
-  return [-0.5, 0.5].flatMap((side) => [-0.5, 0.5].map((end) => {
-    const x = building.width * side
-    const z = building.depth * end
-    return offset(building.center, x * cosine + z * sine, z * cosine - x * sine)
-  }))
+  return [-0.5, 0.5].flatMap((side) =>
+    [-0.5, 0.5].map((end) => {
+      const x = building.width * side
+      const z = building.depth * end
+      return offset(building.center, x * cosine + z * sine, z * cosine - x * sine)
+    }),
+  )
 }
 
 function cityBounds(points: Point[]): CityMap['bounds'] {

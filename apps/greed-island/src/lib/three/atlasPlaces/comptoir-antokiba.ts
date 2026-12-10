@@ -20,24 +20,28 @@ export function build(): THREE.Group {
   box('#6e5c4c', [10.8, 0.28, 7.24], [0, -0.15, 0.27])
   box('#88775f', [10.7, 0.08, 5.66], [0, -0.035, -0.48])
   const tiles = ['#c5b496', '#d2c2a5', '#d9c9ae', '#cbbb9e']
-  for (let row = 0; row < 7; row++) {
-    for (let col = 0; col < 13; col++) {
-      box(
-        tiles[(col + row * 3) % tiles.length],
-        [0.8, 0.045, 0.78],
-        [(col - 6) * 0.819, 0.012, (row - 3) * 0.8 - 0.48],
-      )
+
+  function layExchangeTiles() {
+    for (let row = 0; row < 7; row++) {
+      for (let col = 0; col < 13; col++) {
+        box(
+          tiles[(col + row * 3) % tiles.length],
+          [0.8, 0.045, 0.78],
+          [(col - 6) * 0.819, 0.012, (row - 3) * 0.8 - 0.48],
+        )
+      }
+    }
+    for (let row = 0; row < 3; row++) {
+      for (let col = 0; col < 15; col++) {
+        box(
+          tiles[(col * 3 + row + 1) % tiles.length],
+          [0.675, 0.065, 0.47],
+          [(col - 7) * 0.69 + (row === 1 ? 0.14 : -0.14), -0.005, 2.62 + row * 0.485],
+        )
+      }
     }
   }
-  for (let row = 0; row < 3; row++) {
-    for (let col = 0; col < 15; col++) {
-      box(
-        tiles[(col * 3 + row + 1) % tiles.length],
-        [0.675, 0.065, 0.47],
-        [(col - 7) * 0.69 + (row === 1 ? 0.14 : -0.14), -0.005, 2.62 + row * 0.485],
-      )
-    }
-  }
+  layExchangeTiles()
 
   // La coupe ouvre la façade à droite de la travée conservée et retire la toiture.
   box(plaster, [10.66, 3.78, 0.28], [0, 1.91, -3.22])
@@ -59,8 +63,7 @@ export function build(): THREE.Group {
       shape.lineTo(-1.16, spring).lineTo(-1.16, 3.78).lineTo(-5.33, 3.78).closePath()
       return new THREE.ExtrudeGeometry(shape, { depth: 0.54, bevelEnabled: false })
     },
-    plaster,
-    [0, 0, facadeZ],
+    { color: plaster, at: [0, 0, facadeZ] },
   )
   box(plaster, [0.37, 2.12, 0.54], [-1.345, 1.06, 2.32])
   box(plaster, [0.22, 2.12, 0.54], [-5.22, 1.06, 2.32])
@@ -134,32 +137,34 @@ export function buildAntokibaExchangeFittings() {
     roughness: 0.25,
   })
 
-  // Les deux vitrines encadrent une allée dans l’axe du seuil.
-  for (const x of [-3.82, -1.15]) {
-    box(timber, [1.12, 0.68, 2.05], [x, 0.37, -0.32])
-    box(darkWood, [1.18, 0.09, 2.11], [x, 0.12, -0.32])
-    box(limestone, [1.19, 0.08, 2.12], [x, 0.75, -0.32])
-    for (const z of [-0.96, -0.31, 0.34]) {
-      box('#767962', [0.77, 0.025, 0.48], [x, 0.802, z])
-      box(paper, [0.69, 0.025, 0.4], [x, 0.826, z])
-      mesh('contour de carte', mapOutline, '#8a9b70', [x - 0.07, 0.843, z]).rotation.set(
-        -Math.PI / 2,
-        0,
-        z * 0.45,
-      )
-      box(brass, [0.115, 0.013, 0.065], [x + 0.21, 0.846, z + 0.095])
+  function installDisplayCases() {
+    // Les deux vitrines encadrent une allée dans l’axe du seuil.
+    for (const x of [-3.82, -1.15]) {
+      box(timber, [1.12, 0.68, 2.05], [x, 0.37, -0.32])
+      box(darkWood, [1.18, 0.09, 2.11], [x, 0.12, -0.32])
+      box(limestone, [1.19, 0.08, 2.12], [x, 0.75, -0.32])
+      for (const z of [-0.96, -0.31, 0.34]) {
+        box('#767962', [0.77, 0.025, 0.48], [x, 0.802, z])
+        box(paper, [0.69, 0.025, 0.4], [x, 0.826, z])
+        mesh('contour de carte', mapOutline, {
+          color: '#8a9b70',
+          at: [x - 0.07, 0.843, z],
+        }).rotation.set(-Math.PI / 2, 0, z * 0.45)
+        box(brass, [0.115, 0.013, 0.065], [x + 0.21, 0.846, z + 0.095])
+      }
+      for (const z of [-1.34, 0.7]) {
+        box(brass, [1.11, 0.037, 0.037], [x, 1.015, z])
+        box('#b8d5ca', [1.08, 0.215, 0.018], [x, 0.908, z]).material = glass
+        for (const dx of [-0.55, 0.55]) box(brass, [0.035, 0.235, 0.035], [x + dx, 0.906, z])
+      }
+      for (const dx of [-0.55, 0.55]) {
+        box(brass, [0.035, 0.037, 2.04], [x + dx, 1.015, -0.32])
+        box('#b8d5ca', [0.018, 0.215, 2.02], [x + dx, 0.908, -0.32]).material = glass
+      }
+      box('#b8d5ca', [1.085, 0.023, 2.02], [x, 1.016, -0.32]).material = glass
     }
-    for (const z of [-1.34, 0.7]) {
-      box(brass, [1.11, 0.037, 0.037], [x, 1.015, z])
-      box('#b8d5ca', [1.08, 0.215, 0.018], [x, 0.908, z]).material = glass
-      for (const dx of [-0.55, 0.55]) box(brass, [0.035, 0.235, 0.035], [x + dx, 0.906, z])
-    }
-    for (const dx of [-0.55, 0.55]) {
-      box(brass, [0.035, 0.037, 2.04], [x + dx, 1.015, -0.32])
-      box('#b8d5ca', [0.018, 0.215, 2.02], [x + dx, 0.908, -0.32]).material = glass
-    }
-    box('#b8d5ca', [1.085, 0.023, 2.02], [x, 1.016, -0.32]).material = glass
   }
+  installDisplayCases()
 
   const cases = new THREE.Group()
   cases.add(...root.children)
@@ -169,8 +174,10 @@ export function buildAntokibaExchangeFittings() {
     for (let col = 0; col < 5; col++) {
       const x = -4.4 + col * 0.78
       box(paper, [0.66, 0.53, 0.035], [x, y, -2.84])
-      mesh('contour de carte', mapOutline, '#a2a27a', [x - 0.035, y + 0.045, -2.818]).rotation.z =
-        col % 2 ? 0.23 : -0.14
+      mesh('contour de carte', mapOutline, {
+        color: '#a2a27a',
+        at: [x - 0.035, y + 0.045, -2.818],
+      }).rotation.z = col % 2 ? 0.23 : -0.14
       box('#987459', [0.19, 0.028, 0.014], [x + 0.12, y - 0.16, -2.814])
       for (const dx of [-0.29, 0.29]) {
         for (const dy of [-0.216, 0.216])

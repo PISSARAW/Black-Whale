@@ -8,9 +8,17 @@ export function installProbe(filename) {
     if (!page.includes(anchor)) throw new Error(`Point d’insertion absent · ${anchor}`)
     page = page.replace(anchor, next)
   }
-  replace("  import './island.css'", "  import { participantPosition } from '$lib/cards/effects/worldActors'\n  import './island.css'")
-  replace('  let nearArtifact = $derived(', '  let auditFocus = $state<number>()\n  let nearArtifact = $derived(auditFocus !== undefined ? sceneArtifacts(book, sector?.id).find((prop) => prop.key === auditFocus) : ')
-  replace('  const useArtifact', `  $effect(() => {
+  replace(
+    "  import './island.css'",
+    "  import { participantPosition } from '$lib/cards/effects/worldActors'\n  import './island.css'",
+  )
+  replace(
+    '  let nearArtifact = $derived(',
+    '  let auditFocus = $state<number>()\n  let nearArtifact = $derived(auditFocus !== undefined ? sceneArtifacts(book, sector?.id).find((prop) => prop.key === auditFocus) : ',
+  )
+  replace(
+    '  const useArtifact',
+    `  $effect(() => {
     Object.assign(window, { cardAudit: {
       reset(data: { id: string; key: number; book: typeof expedition.book; site?: string }) {
         window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
@@ -43,6 +51,7 @@ export function installProbe(filename) {
       },
     } })
   })
-  const useArtifact`)
+  const useArtifact`,
+  )
   writeFileSync(filename, page)
 }

@@ -15,9 +15,11 @@ import { urbanPavingAt } from '../urbanLayout'
 export { groundHeight, worldPoint } from './terrainSurface'
 
 function stoneGround(point: Point) {
-  return onRubicutaRamp(point) ||
+  return (
+    onRubicutaRamp(point) ||
     urbanPavingAt(point) ||
     stoneSquares.some((square) => distance(square, point) < 4.1)
+  )
 }
 
 export function footSurface(point: Point): FootSurface {

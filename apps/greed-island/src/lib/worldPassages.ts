@@ -110,10 +110,8 @@ const doors = buildings.flatMap((site) => {
 })
 const castle = buildings.find((site) => site.label === 'Château de Limeiro')!
 
-function arrival(entrance: LocalEntrance) {
-  const civic = civicInterior(entrance.label)
-  if (civic) return offset(entrance.point, 0, civic.arrival)
-  if (
+function hasFurnishedInterior(entrance: LocalEntrance) {
+  return (
     harborInterior(entrance.label) ||
     antokibaInterior(entrance.entry) ||
     exchangeInterior(entrance.entry) ||
@@ -121,7 +119,12 @@ function arrival(entrance: LocalEntrance) {
     shopFixtures(entrance.entry) ||
     grandInterior(entrance.entry)
   )
-    return offset(entrance.point, 0, 0.65)
+}
+
+function arrival(entrance: LocalEntrance) {
+  const civic = civicInterior(entrance.label)
+  if (civic) return offset(entrance.point, 0, civic.arrival)
+  if (hasFurnishedInterior(entrance)) return offset(entrance.point, 0, 0.65)
   if (entrance.entry === '67') return offset(entrance.point, 0, -0.65)
   const entersRoom = atlasRoomEntries.has(entrance.entry)
   const reach = entrance.entry === '32' ? 2.5 : entersRoom ? -0.73 : 1.15

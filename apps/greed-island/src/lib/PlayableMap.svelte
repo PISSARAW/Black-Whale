@@ -1,5 +1,13 @@
 <script lang="ts">
-  import { atlasHeight, atlasWidth, cityTrailMapPoints, coastPath, lakePath, mapPercent, trailMapPoints } from './geography'
+  import {
+    atlasHeight,
+    atlasWidth,
+    cityTrailMapPoints,
+    coastPath,
+    lakePath,
+    mapPercent,
+    trailMapPoints,
+  } from './geography'
   import { mapPlaces, placeIds, places, type PlaceId } from './island'
   import SectorPicker from './SectorPicker.svelte'
   import type { Point } from './terrain'
@@ -126,7 +134,8 @@
     stroke: #b0bf95;
     stroke-width: 2;
   }
-  .footpath, .city-trail {
+  .footpath,
+  .city-trail {
     fill: none;
     stroke: #f3d9a8;
     stroke-width: 3;

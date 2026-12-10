@@ -194,10 +194,17 @@
   })
 </script>
 
-<button type="button" class="sound-toggle" disabled={!available} onclick={toggle}
-  aria-label={available ? (enabled ? 'Couper le son' : 'Activer le son') : 'Son indisponible'}>
+<button
+  type="button"
+  class="sound-toggle"
+  disabled={!available}
+  onclick={toggle}
+  aria-label={available ? (enabled ? 'Couper le son' : 'Activer le son') : 'Son indisponible'}
+>
   <span class="sound-icon" aria-hidden="true">{enabled ? '♪' : '♪̸'}</span>
-  <span class="sound-label" aria-hidden="true">{available ? (enabled ? 'Couper le son' : 'Activer le son') : 'Son indisponible'}</span>
+  <span class="sound-label" aria-hidden="true"
+    >{available ? (enabled ? 'Couper le son' : 'Activer le son') : 'Son indisponible'}</span
+  >
 </button>
 
 <style>

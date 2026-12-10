@@ -28,14 +28,21 @@ function pool(kit: Kit, at: At, intensity: number) {
   kit.root.add(light)
 }
 
-function mountPavement(
-  pavement: THREE.Group,
-  site: Building,
-  offsetX: number,
-  scaleX: number,
-  offsetZ: number,
-  scaleZ: number,
-) {
+function mountPavement({
+  pavement,
+  site,
+  offsetX,
+  scaleX,
+  offsetZ,
+  scaleZ,
+}: {
+  pavement: THREE.Group
+  site: Building
+  offsetX: number
+  scaleX: number
+  offsetZ: number
+  scaleZ: number
+}) {
   const foundation = buildingFoundationHeight(site)
   for (const tile of pavement.children) {
     const x = (tile.position.x - offsetX) * scaleX
@@ -49,7 +56,14 @@ function mountPavement(
 function wigFront({ root }: Kit, site: Building) {
   const front = wigAndPen.depth / 2
   const { pavement, display, entrance, window, cornice } = buildWigAndPenFront()
-  mountPavement(pavement, site, 0.22, 0.54, front + 0.17, 0.71)
+  mountPavement({
+    pavement,
+    site,
+    offsetX: 0.22,
+    scaleX: 0.54,
+    offsetZ: front + 0.17,
+    scaleZ: 0.71,
+  })
   display.scale.set(0.3, 0.68, 0.56)
   display.position.set(-1.36, 0.082, front + 0.18)
   entrance.scale.set(0.86, 0.77, 0.41)
@@ -127,7 +141,14 @@ function wigFurniture(kit: Kit) {
     kit.box(ink, [0.095, 0.73, 0.56], [table.x + dx, 0.44, table.z])
   }
   kit.box('#ddca9e', [0.38, 0.035, 0.29], [table.x - 0.21, 0.905, table.z]).rotation.y = -0.12
-  kit.tube('#3e4843', 0.055, 0.068, 0.085, [table.x + 0.36, 0.93, table.z - 0.09], 9)
+  kit.tube({
+    color: '#3e4843',
+    top: 0.055,
+    bottom: 0.068,
+    height: 0.085,
+    at: [table.x + 0.36, 0.93, table.z - 0.09],
+    sides: 9,
+  })
   kit.box('#cbbb92', [0.041, 0.224, 0.021], [table.x + 0.38, 1.044, table.z - 0.09]).rotation.z =
     -0.43
   kit.box(oak, [cabinet.width, 1.07, cabinet.depth], [cabinet.x, 0.62, cabinet.z])
@@ -139,9 +160,18 @@ function wigFurniture(kit: Kit) {
     }
   }
   for (const z of [-1.42, 0.65]) {
-    kit.tube(ink, 0.025, 0.025, 0.32, [0.08, 3.12, z], 8)
-    kit.tube('#d2ae6d', 0.095, 0.187, 0.12, [0.08, 2.9, z], 10)
-    kit.ovoid(cream, [0.065, 0.069, 0.065], [0.08, 2.827, z]).material.emissive.set('#cc9853')
+    kit.tube({ color: ink, top: 0.025, bottom: 0.025, height: 0.32, at: [0.08, 3.12, z], sides: 8 })
+    kit.tube({
+      color: '#d2ae6d',
+      top: 0.095,
+      bottom: 0.187,
+      height: 0.12,
+      at: [0.08, 2.9, z],
+      sides: 10,
+    })
+    kit
+      .ovoid(cream, [0.065, 0.069, 0.065], { at: [0.08, 2.827, z] })
+      .material.emissive.set('#cc9853')
     pool(kit, [0.08, 2.75, z], z < 0 ? 9 : 5.2)
   }
 }
@@ -158,7 +188,14 @@ export function buildLiveWigAndPen(site: Building) {
 function amandineFront({ root }: Kit, site: Building) {
   const front = amandine.depth / 2
   const { wall, bay, porch, pavement, neighbor, terrace } = buildAmandineFront()
-  mountPavement(pavement, site, 0.38, 0.62, front - 0.05, 0.68)
+  mountPavement({
+    pavement,
+    site,
+    offsetX: 0.38,
+    scaleX: 0.62,
+    offsetZ: front - 0.05,
+    scaleZ: 0.68,
+  })
 
   wall.scale.set(0.43, 0.79, 0.18)
   wall.position.set(-0.88, 0.075, front + 0.18)
@@ -245,8 +282,15 @@ function amandineDisplay(kit: Kit) {
       [display.x - 0.08, 0.9 + index * 0.043, display.z + 0.26],
     )
   }
-  kit.ovoid('#c0ac91', [0.119, 0.133, 0.119], [display.x + 0.07, 1.0, display.z - 0.38])
-  kit.tube('#ac987e', 0.075, 0.059, 0.107, [display.x + 0.07, 1.14, display.z - 0.38], 12)
+  kit.ovoid('#c0ac91', [0.119, 0.133, 0.119], { at: [display.x + 0.07, 1.0, display.z - 0.38] })
+  kit.tube({
+    color: '#ac987e',
+    top: 0.075,
+    bottom: 0.059,
+    height: 0.107,
+    at: [display.x + 0.07, 1.14, display.z - 0.38],
+    sides: 12,
+  })
   kit.box(cream, [0.4, 0.038, 0.21], [counter.x + 0.19, 0.969, counter.z - 0.01])
   kit.box('#80665c', [0.58, 0.29, 0.31], [cabinet.x + 0.61, 1.537, cabinet.z])
   kit.box('#bb9c78', [0.61, 0.063, 0.34], [cabinet.x + 0.61, 1.697, cabinet.z])
@@ -261,8 +305,22 @@ function amandineLight(kit: Kit) {
     }
     kit.box('#b59b88', [0.93, 0.085, 0.24], [x, 1.86, -3.12])
   }
-  kit.tube(violet, 0.021, 0.021, 0.37, [-0.55, 3.29, -1.02], 8)
-  kit.tube('#9a7766', 0.104, 0.26, 0.16, [-0.55, 3.02, -1.02], 10)
+  kit.tube({
+    color: violet,
+    top: 0.021,
+    bottom: 0.021,
+    height: 0.37,
+    at: [-0.55, 3.29, -1.02],
+    sides: 8,
+  })
+  kit.tube({
+    color: '#9a7766',
+    top: 0.104,
+    bottom: 0.26,
+    height: 0.16,
+    at: [-0.55, 3.02, -1.02],
+    sides: 10,
+  })
   pool(kit, [-0.55, 2.94, -1.02], 9.5)
   pool(kit, [1.02, 2.72, -2.64], 5.6)
 }

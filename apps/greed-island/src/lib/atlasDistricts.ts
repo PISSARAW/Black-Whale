@@ -185,6 +185,10 @@ export function approachShoreX(z: number) {
   return -3.2 + 5.7 * Math.exp(-((z + 2.8) ** 2) / 57) + 0.4 * Math.sin(z * 0.47)
 }
 
+function onQuaySpur(x: number, z: number) {
+  return x > 11.1 && x < 20.8 && z > -3.1 && z < 5.9
+}
+
 export function soufrabiStreetHeight(x: number, z: number) {
   const levels = [
     { top: 3.25, next: 1.82, back: -13.1, front: -8.7, minX: -16.5, maxX: 9.5 },
@@ -197,7 +201,7 @@ export function soufrabiStreetHeight(x: number, z: number) {
     const stairs = [-10.2, -0.95, 7.7].some((axis) => Math.abs(x - axis) < 0.78)
     if (stairs && z < front + 1.93) return top + (next - top) * ((z - front) / 1.93)
   }
-  if (x > 11.1 && x < 20.8 && z > -3.1 && z < 5.9) return 1.3
+  if (onQuaySpur(x, z)) return 1.3
   return undefined
 }
 

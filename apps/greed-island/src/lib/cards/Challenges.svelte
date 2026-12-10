@@ -1,6 +1,14 @@
 <script lang="ts">
   import { completeSet, owned, type Book } from './book'
-  import { captureBeetles, rescueGoldGirl, revealSeaCave, rulerAnswers, rulerInvitation, waitForBeetles, winContest } from './effects/challengeRewards'
+  import {
+    captureBeetles,
+    rescueGoldGirl,
+    revealSeaCave,
+    rulerAnswers,
+    rulerInvitation,
+    waitForBeetles,
+    winContest,
+  } from './effects/challengeRewards'
   import { randomFrom, usableObject } from './activities'
 
   let { book, site, report }: { book: Book; site: string; report: (message: string) => void } =
@@ -50,7 +58,14 @@
       report('Aucune aura sur cette borne.')
       return
     }
-    report(winContest(book, contest, { inspected: searched, mark: aura, chosen: marker, now: Date.now() }))
+    report(
+      winContest(book, contest, {
+        inspected: searched,
+        mark: aura,
+        chosen: marker,
+        now: Date.now(),
+      }),
+    )
     contest = undefined
   }
 

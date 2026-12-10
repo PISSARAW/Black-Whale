@@ -3,20 +3,24 @@ import { day, gameTime, hour } from './state'
 import { waitInField } from './play'
 import { completeSet, type Book } from '../book'
 
-export const rulerAnswers = [
-  'Les 40 sorts',
-  'Réunir 15 joueurs',
-  'Le Collier du Paladin',
-] as const
+export const rulerAnswers = ['Les 40 sorts', 'Réunir 15 joueurs', 'Le Collier du Paladin'] as const
 
 export function rulerInvitation(book: Book, score: number, now: number) {
-  if (!completeSet(book) || score !== rulerAnswers.length) return 'Le quiz du souverain est incomplet.'
+  if (!completeSet(book) || score !== rulerAnswers.length)
+    return 'Le quiz du souverain est incomplet.'
   return reward(book, '110', now)
 }
 
-export function winContest(book: Book, id: '083' | '084', progress: {
-  inspected: boolean; mark: number; chosen: number; now: number
-}) {
+export function winContest(
+  book: Book,
+  id: '083' | '084',
+  progress: {
+    inspected: boolean
+    mark: number
+    chosen: number
+    now: number
+  },
+) {
   if (!progress.inspected || progress.mark !== progress.chosen)
     return 'Aucune aura sur cette borne.'
   return reward(book, id, progress.now)
@@ -64,12 +68,13 @@ export function seaCaveOpen(book: Book, now: number) {
 export function waitForSeaCave(book: Book, now: number) {
   if (seaCaveOpen(book, now)) return 'La marée du matin dégage l’entrée.'
   const phase = gameTime(book.field, now) % day
-  const wait = (morningTide - phase + day) % day + 1000
+  const wait = ((morningTide - phase + day) % day) + 1000
   return waitInField(book, wait)
 }
 
 export function acquireSeaCave(book: Book, now: number) {
-  if (!book.flags.includes('razor')) return 'Bats les pirates de Soufrabi avant de convertir l’entrée.'
+  if (!book.flags.includes('razor'))
+    return 'Bats les pirates de Soufrabi avant de convertir l’entrée.'
   if (!seaCaveOpen(book, now)) return 'La marée du matin doit dégager l’entrée.'
   return reward(book, '002', now)
 }

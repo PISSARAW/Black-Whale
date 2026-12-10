@@ -129,7 +129,19 @@ function addOak(kit: Kit) {
   const oakY = ground(oakX, oakZ)
   const atOak = ([x, y, z]: Point): Point => [x + oakX, y + oakY, z + oakZ]
 
-  function wood(name: string, tint: string, points: readonly Point[], from: number, to: number) {
+  function wood({
+    name,
+    tint,
+    points,
+    from,
+    to,
+  }: {
+    name: string
+    tint: string
+    points: readonly Point[]
+    from: number
+    to: number
+  }) {
     const curve = new THREE.CatmullRomCurve3(points.map((point) => new THREE.Vector3(...point)))
     mesh(
       name,
@@ -156,8 +168,7 @@ function addOak(kit: Kit) {
         geometry.computeVertexNormals()
         return geometry
       },
-      tint,
-      [0, 0, 0],
+      { color: tint, at: [0, 0, 0] },
     )
   }
 
@@ -219,7 +230,9 @@ function addOak(kit: Kit) {
       0.05,
     ],
   ]
-  boughs.forEach(([name, tint, points, from, to]) => wood(name, tint, points.map(atOak), from, to))
+  boughs.forEach(([name, tint, points, from, to]) =>
+    wood({ name, tint, points: points.map(atOak), from, to }),
+  )
 
   const roots = [
     [2.67, 1.32, 0.62],
@@ -234,18 +247,18 @@ function addOak(kit: Kit) {
     const middleZ = oakZ + z * 0.42 + x * 0.075
     const nearX = oakX + x * 0.73
     const nearZ = oakZ + z * 0.73
-    wood(
-      `oak-root-${index}`,
-      index % 2 ? bark : exposedBark,
-      [
+    wood({
+      name: `oak-root-${index}`,
+      tint: index % 2 ? bark : exposedBark,
+      points: [
         [oakX + x * 0.12, oakY + 1.12, oakZ + z * 0.12],
         [middleX, ground(middleX, middleZ) + radius * 0.5, middleZ],
         [nearX, ground(nearX, nearZ) + radius * 0.22, nearZ],
         [oakX + x, ground(oakX + x, oakZ + z) - 0.025, oakZ + z],
       ],
-      radius,
-      0.035,
-    )
+      from: radius,
+      to: 0.035,
+    })
   })
 
   const crown: readonly [Point, Point, string][] = [
@@ -258,7 +271,7 @@ function addOak(kit: Kit) {
     [[-0.47, 9.15, -1.01], [1.77, 0.89, 1.6], '#5d784b'],
   ]
   crown.forEach(([point, size, tint], index) => {
-    ovoid(tint, size, atOak(point), true).rotation.y = index * 0.71
+    ovoid(tint, size, { at: atOak(point), angular: true }).rotation.y = index * 0.71
   })
 }
 
@@ -292,17 +305,25 @@ function addWoodland({ tube, ovoid }: Kit) {
     const y = ground(x, z)
     const width = index % 3 === 0 ? 0.34 : 0.26
     const bark = index % 3 === 0 ? '#58483a' : '#4b4c3f'
-    const trunk = tube(bark, width * 0.55, width, height, [x, y + height * 0.48, z], 8)
+    const trunk = tube({
+      color: bark,
+      top: width * 0.55,
+      bottom: width,
+      height,
+      at: [x, y + height * 0.48, z],
+      sides: 8,
+    })
     trunk.rotation.z = Math.sin(index * 2.6) * 0.07
-    ovoid(bark, [width * 1.6, width * 0.62, width * 1.4], [x, y + 0.08, z], true)
+    ovoid(bark, [width * 1.6, width * 0.62, width * 1.4], { at: [x, y + 0.08, z], angular: true })
     const crown = foliage[index % foliage.length]
-    ovoid(crown, [height * 0.32, height * 0.21, height * 0.31], [x, y + height * 0.92, z], true)
-    ovoid(
-      crown,
-      [height * 0.25, height * 0.16, height * 0.23],
-      [x + 0.65 * Math.cos(index), y + height * 1.01, z + 0.61 * Math.sin(index)],
-      true,
-    ).rotation.y = index * 0.81
+    ovoid(crown, [height * 0.32, height * 0.21, height * 0.31], {
+      at: [x, y + height * 0.92, z],
+      angular: true,
+    })
+    ovoid(crown, [height * 0.25, height * 0.16, height * 0.23], {
+      at: [x + 0.65 * Math.cos(index), y + height * 1.01, z + 0.61 * Math.sin(index)],
+      angular: true,
+    }).rotation.y = index * 0.81
   })
 }
 
@@ -340,8 +361,7 @@ function addValley({ mesh, ovoid }: Kit) {
         geometry.computeVertexNormals()
         return geometry
       },
-      tint,
-      [x, -1.33, z],
+      { color: tint, at: [x, -1.33, z] },
     )
   })
 
@@ -353,8 +373,7 @@ function addValley({ mesh, ovoid }: Kit) {
       ovoid(
         foliage[(index + row * 3) % foliage.length],
         [0.98, 0.55 + 0.15 * Math.sin(index), 0.76],
-        [x, ground(x, z) + 0.46 + row * 0.13, z],
-        true,
+        { at: [x, ground(x, z) + 0.46 + row * 0.13, z], angular: true },
       ).rotation.y = index * 0.4
     }
   }
@@ -381,18 +400,14 @@ function addUnderstory({ root, ovoid }: Kit) {
   const leaves = ['#567041', '#69804c', '#4b633f']
   banks.forEach(([x, z, width], index) => {
     const y = ground(x, z)
-    ovoid(
-      leaves[index % leaves.length],
-      [width, width * 0.39, width * 0.74],
-      [x, y + 0.12, z],
-      true,
-    )
-    ovoid(
-      leaves[(index + 1) % leaves.length],
-      [width * 0.66, width * 0.3, width * 0.68],
-      [x - 0.63, ground(x - 0.63, z + 0.27) + 0.09, z + 0.27],
-      true,
-    )
+    ovoid(leaves[index % leaves.length], [width, width * 0.39, width * 0.74], {
+      at: [x, y + 0.12, z],
+      angular: true,
+    })
+    ovoid(leaves[(index + 1) % leaves.length], [width * 0.66, width * 0.3, width * 0.68], {
+      at: [x - 0.63, ground(x - 0.63, z + 0.27) + 0.09, z + 0.27],
+      angular: true,
+    })
   })
 
   let seed = 170

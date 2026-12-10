@@ -265,7 +265,9 @@ export const placeEffects: Effects = {
         if (field.jobs.some(({ key }) => key === context.material.key))
           return 'Une livraison est déjà en cours.'
         const prop = field.props.find(
-          ({ key, name }) => key === Number(context.target) || name.toLowerCase() === context.target.toLowerCase().trim(),
+          ({ key, name }) =>
+            key === Number(context.target) ||
+            name.toLowerCase() === context.target.toLowerCase().trim(),
         )
         if (!prop) return 'Décris un objet effectivement déposé dans le monde.'
         const since = Number(field.fields[`dépot:${prop.key}`] ?? time(context))
@@ -278,7 +280,12 @@ export const placeEffects: Effects = {
           {
             label: `Livraison de ${prop.name}`,
             event: 'delivery',
-            delivery: { ...prop, placement, point: placement?.point ?? prop.point, motion: undefined },
+            delivery: {
+              ...prop,
+              placement,
+              point: placement?.point ?? prop.point,
+              motion: undefined,
+            },
           },
           day,
         )

@@ -117,19 +117,25 @@ export function roomFitting(lot: UrbanLot) {
   }
 }
 
+function intersectsFitting(x: number, z: number, lot: UrbanLot) {
+  const fitting = roomFitting(lot)
+  return Math.abs(z) < fitting.depth / 2 + 0.05 && x > fitting.x - fitting.width / 2 - 0.09
+}
+
+function intersectsSideOrBackWall(x: number, z: number, lot: UrbanLot) {
+  const width = urbanWall(lot)
+  return Math.abs(x) > lot.width / 2 - width || z < -lot.depth / 2 + width
+}
+
 export function urbanObstacleHeight(point: Point) {
   const lot = urbanPlotAt(point, 0.13)
   if (!lot) return 0
   const { x, z } = urbanCoordinates(lot, point)
   const state = stateAt(lot, point)
-  if (Math.abs(x) > lot.width / 2 - urbanWall(lot)) return lot.height
-  if (z < -lot.depth / 2 + urbanWall(lot)) return lot.height
+  if (intersectsSideOrBackWall(x, z, lot)) return lot.height
   if (z > lot.depth / 2 - urbanWall(lot) && (state || !inDoor(lot, point))) return lot.height
   if (occupiesFlight(lot, point)) return state?.stair ? 0 : urbanFloorRise
-  const fitting = roomFitting(lot)
-  return Math.abs(z) < fitting.depth / 2 + 0.05 && x > fitting.x - fitting.width / 2 - 0.09
-    ? 0.73
-    : 0
+  return intersectsFitting(x, z, lot) ? 0.73 : 0
 }
 
 export function urbanInteriorRise(lot: UrbanLot, point: Point) {

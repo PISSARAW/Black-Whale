@@ -59,7 +59,8 @@ function reservedThreshold(point: Point) {
 
 function streetEntrance(site: (typeof streetBuildings)[number], point: Point) {
   const { label, size } = site
-  if (isExchangeBuilding(label)) return withinEntrance(site, point, { depth: size[2], reach: 1.02, halfWidth: 2.28 })
+  if (isExchangeBuilding(label))
+    return withinEntrance(site, point, { depth: size[2], reach: 1.02, halfWidth: 2.28 })
   if (isAntokibaShop(label) || civicInterior(label))
     return withinEntrance(site, point, { depth: size[2], reach: 0.6, halfWidth: 1.56 })
   if (label === 'Marché aux poissons')
@@ -167,7 +168,10 @@ function layConnector({
     const b = (index + 1) / steps
     const coreLeft = left * 0.66
     const coreRight = right * 0.66
-    const shade = { color: color.clone().multiplyScalar(0.94 + 0.055 * Math.cos(index * 2.67)), street: true } as const
+    const shade = {
+      color: color.clone().multiplyScalar(0.94 + 0.055 * Math.cos(index * 2.67)),
+      street: true,
+    } as const
     const kerb = { color: color.clone().multiplyScalar(1.28), street: true } as const
     addTile(result, [at(a, coreLeft), at(a, coreRight), at(b, coreLeft), at(b, coreRight)], shade)
     addTile(result, [at(a, left), at(a, coreLeft), at(b, left), at(b, coreLeft)], kerb)

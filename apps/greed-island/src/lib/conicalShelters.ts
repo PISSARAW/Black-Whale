@@ -38,7 +38,7 @@ export const shelterClearings = shelterSites.map(({ center, radius, turn }) => {
   const approach = 0.94
   const side = radius + 0.08
   return {
-    center: offset(center, Math.sin(turn) * approach / 2, Math.cos(turn) * approach / 2),
+    center: offset(center, (Math.sin(turn) * approach) / 2, (Math.cos(turn) * approach) / 2),
     width: side * 2,
     depth: side * 2 + approach,
     angle: turn,

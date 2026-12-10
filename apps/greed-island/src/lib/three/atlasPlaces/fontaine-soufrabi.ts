@@ -41,8 +41,7 @@ function layStoneBand(kit: Kit, band: Band) {
           bevelEnabled: false,
           curveSegments: 3,
         }).rotateX(-Math.PI / 2),
-      colors[(i * 3 + Math.floor(i / 5)) % colors.length],
-      [0, bottom, fountainZ],
+      { color: colors[(i * 3 + Math.floor(i / 5)) % colors.length], at: [0, bottom, fountainZ] },
     )
     block.rotation.y = (i + offset) * pitch
   }
@@ -50,7 +49,14 @@ function layStoneBand(kit: Kit, band: Band) {
 
 function buildBasin(kit: Kit) {
   const { tube } = kit
-  tube('#525f71', pavementRadius, pavementRadius, 0.055, [0, 0.01, fountainZ], 96)
+  tube({
+    color: '#525f71',
+    top: pavementRadius,
+    bottom: pavementRadius,
+    height: 0.055,
+    at: [0, 0.01, fountainZ],
+    sides: 96,
+  })
   for (const [inner, outer, offset] of [
     [basinRadius, 4.12, 0.5],
     [4.15, pavementRadius, 0],
@@ -67,7 +73,14 @@ function buildBasin(kit: Kit) {
     })
   }
 
-  tube('#48596b', 2.965, 2.965, 0.42, [0, 0.23, fountainZ], 96)
+  tube({
+    color: '#48596b',
+    top: 2.965,
+    bottom: 2.965,
+    height: 0.42,
+    at: [0, 0.23, fountainZ],
+    sides: 96,
+  })
   for (const bottom of [0.07, 0.24]) {
     layStoneBand(kit, {
       inner: 2.76,
@@ -90,11 +103,32 @@ function buildBasin(kit: Kit) {
     offset: 0.3,
     colors: ['#909eac', '#8a99a9', '#8494a3'],
   })
-  tube('#315976', waterRadius + 0.01, waterRadius + 0.01, 0.026, [0, 0.48, fountainZ], 96)
+  tube({
+    color: '#315976',
+    top: waterRadius + 0.01,
+    bottom: waterRadius + 0.01,
+    height: 0.026,
+    at: [0, 0.48, fountainZ],
+    sides: 96,
+  })
 
   const drumRadius = waterRadius / 3
-  tube('#66798e', drumRadius, drumRadius, 0.3, [0, 0.59, fountainZ], 48)
-  tube('#8a9db0', drumRadius, drumRadius, 0.055, [0, 0.7675, fountainZ], 48)
+  tube({
+    color: '#66798e',
+    top: drumRadius,
+    bottom: drumRadius,
+    height: 0.3,
+    at: [0, 0.59, fountainZ],
+    sides: 48,
+  })
+  tube({
+    color: '#8a9db0',
+    top: drumRadius,
+    bottom: drumRadius,
+    height: 0.055,
+    at: [0, 0.7675, fountainZ],
+    sides: 48,
+  })
 }
 
 const facades = [

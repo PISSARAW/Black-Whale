@@ -253,16 +253,14 @@ function woods({ tree, ovoid }: Kit) {
     tree([position.x, position.y, position.z], height, foliage[index % foliage.length])
     for (const turn of [-1.4, 0.85]) {
       const heading = angle + turn + index * 0.27
-      ovoid(
-        '#6f5842',
-        [0.94 + height * 0.065, 0.24, 0.3],
-        [
+      ovoid('#6f5842', [0.94 + height * 0.065, 0.24, 0.3], {
+        at: [
           position.x + Math.cos(heading) * 0.54,
           position.y + 0.11,
           position.z - Math.sin(heading) * 0.54,
         ],
-        true,
-      ).rotation.y = heading
+        angular: true,
+      }).rotation.y = heading
     }
   }
 
@@ -271,12 +269,10 @@ function woods({ tree, ovoid }: Kit) {
     const radius = 12.78 + Math.sin(index * 3.1 + 1) * 1.18
     const point = radial(angle, radius, relief(angle, radius))
     const size = 0.48 + ((index * 7) % 10) * 0.07
-    ovoid(
-      foliage[(index + 2) % foliage.length],
-      [size * 1.5, size * 0.58, size],
-      [point.x, point.y + size * 0.27, point.z],
-      true,
-    ).rotation.y = index * 2.4
+    ovoid(foliage[(index + 2) % foliage.length], [size * 1.5, size * 0.58, size], {
+      at: [point.x, point.y + size * 0.27, point.z],
+      angular: true,
+    }).rotation.y = index * 2.4
   }
 }
 
@@ -287,12 +283,10 @@ function stones({ ovoid }: Kit) {
   ].entries()) {
     const point = wall(angle, -12.56 + ((index * 7) % 9) * 0.48)
     const size = 0.52 + ((index * 5) % 7) * 0.073
-    ovoid(
-      tones[index % tones.length],
-      [size, size * 0.8, size * 0.5],
-      [point.x, point.y, point.z],
-      true,
-    ).rotation.set(0.13, -angle, index * 0.72)
+    ovoid(tones[index % tones.length], [size, size * 0.8, size * 0.5], {
+      at: [point.x, point.y, point.z],
+      angular: true,
+    }).rotation.set(0.13, -angle, index * 0.72)
   }
 
   for (let index = 0; index < 40; index++) {
@@ -300,12 +294,10 @@ function stones({ ovoid }: Kit) {
     const radius = Math.sqrt((index + 1) / 40) * 5.7
     const size = 0.17 + ((index * 13) % 17) * 0.036
     const point = radial(angle, radius, layers[0])
-    ovoid(
-      tones[index % tones.length],
-      [size, size * 0.67, size * 0.84],
-      [point.x, point.y + size * 0.27, point.z],
-      true,
-    ).rotation.set(index * 0.5, angle, index * 1.14)
+    ovoid(tones[index % tones.length], [size, size * 0.67, size * 0.84], {
+      at: [point.x, point.y + size * 0.27, point.z],
+      angular: true,
+    }).rotation.set(index * 0.5, angle, index * 1.14)
   }
 
   for (let index = 0; index < 27; index++) {
@@ -313,12 +305,10 @@ function stones({ ovoid }: Kit) {
     const radius = 7.45 + ((index * 5) % 11) * 0.47
     const size = 0.14 + ((index * 11) % 9) * 0.066
     const point = radial(angle, radius, relief(angle, radius))
-    ovoid(
-      ['#8d8874', '#a39581', '#777a70'][index % 3],
-      [size * 1.3, size * 0.62, size],
-      [point.x, point.y + size * 0.25, point.z],
-      true,
-    ).rotation.y = index * 2.4
+    ovoid(['#8d8874', '#a39581', '#777a70'][index % 3], [size * 1.3, size * 0.62, size], {
+      at: [point.x, point.y + size * 0.25, point.z],
+      angular: true,
+    }).rotation.y = index * 2.4
   }
 }
 

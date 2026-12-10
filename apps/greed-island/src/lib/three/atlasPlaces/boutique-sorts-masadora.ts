@@ -168,11 +168,11 @@ function buildFacade() {
   box('#baa38f', [1.95, 0.085, 0.56], [0, 0.045, 2.62])
 
   // Fragment d’enveloppe. Le revers ouvert montre que la profondeur de l’édifice est inconnue.
-  const shell = mesh('enveloppe bombée', facadeShell, shellColor, [0, 0.008, 0])
+  const shell = mesh('enveloppe bombée', facadeShell, { color: shellColor, at: [0, 0.008, 0] })
   shell.material.side = THREE.DoubleSide
-  mesh('ébrasement', () => archBand([0.98, 0.91], 0.016, true), shadow, [0, 0, 0])
-  mesh('bordure de baie', () => archBand([1.13, 0.97], 0.025), bronze, [0, 0, 0])
-  mesh('filet de baie', () => archBand([1.08, 1.045], 0.034), '#efcca0', [0, 0, 0])
+  mesh('ébrasement', () => archBand([0.98, 0.91], 0.016, true), { color: shadow, at: [0, 0, 0] })
+  mesh('bordure de baie', () => archBand([1.13, 0.97], 0.025), { color: bronze, at: [0, 0, 0] })
+  mesh('filet de baie', () => archBand([1.08, 1.045], 0.034), { color: '#efcca0', at: [0, 0, 0] })
 
   for (const [index, [x, y, width, height, tilt]] of [
     [-2.49, 0.94, 0.47, 0.51, 0.36],
@@ -184,7 +184,10 @@ function buildFacade() {
     [2.4, 1.47, 0.49, 0.54, 0.32],
     [1.59, 0.56, 0.32, 0.29, -0.19],
   ].entries()) {
-    mesh(`tache ${index}`, () => facadeMark([x, y, width, height, tilt]), shadow, [0, 0.008, 0])
+    mesh(`tache ${index}`, () => facadeMark([x, y, width, height, tilt]), {
+      color: shadow,
+      at: [0, 0.008, 0],
+    })
   }
   const stripes = [shellColor, shadow].map(
     (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.88 }),
@@ -284,12 +287,25 @@ function upperBay({ box, mesh, tube }: Kit) {
         curveSegments: 22,
       })
     },
-    bone,
-    [0, 0, backZ - 0.12],
+    { color: bone, at: [0, 0, backZ - 0.12] },
   )
   for (const x of [-1.47, 0, 1.47]) {
-    tube('#bd9465', 0.135, 0.135, 0.09, [x, x === 0 ? 3.145 : 3.015, backZ], 16)
-    tube('#fff0c1', 0.105, 0.105, 0.047, [x, x === 0 ? 3.095 : 2.965, backZ], 16)
+    tube({
+      color: '#bd9465',
+      top: 0.135,
+      bottom: 0.135,
+      height: 0.09,
+      at: [x, x === 0 ? 3.145 : 3.015, backZ],
+      sides: 16,
+    })
+    tube({
+      color: '#fff0c1',
+      top: 0.105,
+      bottom: 0.105,
+      height: 0.047,
+      at: [x, x === 0 ? 3.095 : 2.965, backZ],
+      sides: 16,
+    })
   }
 }
 

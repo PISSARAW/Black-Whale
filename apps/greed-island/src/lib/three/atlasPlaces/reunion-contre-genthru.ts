@@ -74,7 +74,17 @@ function ridge(stations: readonly Station[], side: -1 | 1) {
 
   const positions: number[] = []
   const colors: number[] = []
-  function triangle(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, tone: THREE.Color) {
+  function triangle({
+    a,
+    b,
+    c,
+    tone,
+  }: {
+    a: THREE.Vector3
+    b: THREE.Vector3
+    c: THREE.Vector3
+    tone: THREE.Color
+  }) {
     positions.push(...a, ...b, ...c)
     for (let vertex = 0; vertex < 3; vertex++) colors.push(tone.r, tone.g, tone.b)
   }
@@ -90,11 +100,11 @@ function ridge(stations: readonly Station[], side: -1 | 1) {
       const c = next[index]
       const d = next[index + 1]
       if (side === 1) {
-        triangle(a, b, c, tone)
-        triangle(b, d, c, tone)
+        triangle({ a, b, c, tone })
+        triangle({ a: b, b: d, c, tone })
       } else {
-        triangle(b, a, c, tone)
-        triangle(d, b, c, tone)
+        triangle({ a: b, b: a, c, tone })
+        triangle({ a: d, b, c, tone })
       }
     }
   }
@@ -104,8 +114,8 @@ function ridge(stations: readonly Station[], side: -1 | 1) {
     const profile = vertices.map((row) => row[end])
     const outline = profile.map(({ x, y }) => new THREE.Vector2(x, y))
     for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(outline, [])) {
-      if (end === 0) triangle(profile[c], profile[b], profile[a], cutTone)
-      else triangle(profile[a], profile[b], profile[c], cutTone)
+      if (end === 0) triangle({ a: profile[c], b: profile[b], c: profile[a], tone: cutTone })
+      else triangle({ a: profile[a], b: profile[b], c: profile[c], tone: cutTone })
     }
   }
 
@@ -252,12 +262,10 @@ export function build(): THREE.Group {
   ]
   const stoneColors = ['#43586a', '#536c79', '#3d5365']
   for (const [index, [x, z, size]] of debris.entries()) {
-    const stone = ovoid(
-      stoneColors[index % stoneColors.length],
-      [size, size * 0.46, size * 0.7],
-      [x, size * 0.29, z],
-      true,
-    )
+    const stone = ovoid(stoneColors[index % stoneColors.length], [size, size * 0.46, size * 0.7], {
+      at: [x, size * 0.29, z],
+      angular: true,
+    })
     stone.rotation.y = index * 1.85
   }
   return root

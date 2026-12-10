@@ -32,7 +32,6 @@ const stone = new THREE.MeshStandardMaterial({
 })
 const pale = new THREE.MeshStandardMaterial({ color: '#e2c6a5', roughness: 0.87 })
 const wood = new THREE.MeshStandardMaterial({ color: '#84614b', roughness: 0.91 })
-const dark = new THREE.MeshStandardMaterial({ color: '#61544d', roughness: 1 })
 
 function origin(scene: THREE.Scene, point: Point) {
   const root = new THREE.Group()

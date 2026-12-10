@@ -199,4 +199,6 @@ progress::-moz-progress-bar {
   cursor: pointer;
 }
 
-.card-notice a { color: inherit; }
+.card-notice a {
+  color: inherit;
+}

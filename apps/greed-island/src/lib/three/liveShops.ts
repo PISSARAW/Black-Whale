@@ -13,9 +13,30 @@ const brass = '#a06d45'
 
 function plate(kit: Kit, [x, y, z]: [number, number, number]) {
   const { tube, mesh, box } = kit
-  tube('#e8d1a2', 0.188, 0.155, 0.026, [x, y + 0.014, z], 24)
-  tube('#725c46', 0.145, 0.145, 0.009, [x, y + 0.031, z], 24)
-  tube('#dfb16b', 0.112, 0.128, 0.032, [x, y + 0.047, z], 24)
+  tube({
+    color: '#e8d1a2',
+    top: 0.188,
+    bottom: 0.155,
+    height: 0.026,
+    at: [x, y + 0.014, z],
+    sides: 24,
+  })
+  tube({
+    color: '#725c46',
+    top: 0.145,
+    bottom: 0.145,
+    height: 0.009,
+    at: [x, y + 0.031, z],
+    sides: 24,
+  })
+  tube({
+    color: '#dfb16b',
+    top: 0.112,
+    bottom: 0.128,
+    height: 0.032,
+    at: [x, y + 0.047, z],
+    sides: 24,
+  })
   const noodles = () => {
     const points = Array.from({ length: 60 }, (_, i) => {
       const angle = i * 0.45
@@ -28,9 +49,16 @@ function plate(kit: Kit, [x, y, z]: [number, number, number]) {
     })
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 64, 0.008, 5)
   }
-  mesh('pâtes', noodles, '#ebbc69', [x, y + 0.069, z])
+  mesh('pâtes', noodles, { color: '#ebbc69', at: [x, y + 0.069, z] })
   box('#c1b6a0', [0.018, 0.006, 0.199], [x + 0.218, y + 0.006, z])
-  tube('#abbdb4', 0.038, 0.031, 0.105, [x - 0.075, y + 0.052, z - 0.224], 12)
+  tube({
+    color: '#abbdb4',
+    top: 0.038,
+    bottom: 0.031,
+    height: 0.105,
+    at: [x - 0.075, y + 0.052, z - 0.224],
+    sides: 12,
+  })
 }
 
 function dining(kit: Kit) {
@@ -63,10 +91,24 @@ function service({ box, tube }: Kit) {
   box(timber, [width - 0.06, height - 0.12, depth - 0.04], [x, height / 2, z])
   box('#a27958', [width, 0.095, depth], [x, height - 0.048, z])
   box('#627277', [0.37, 0.037, 0.45], [x, height + 0.011, z + 0.43])
-  tube('#a9a599', 0.027, 0.034, 0.24, [x + 0.19, height + 0.12, z + 0.43], 12)
+  tube({
+    color: '#a9a599',
+    top: 0.027,
+    bottom: 0.034,
+    height: 0.24,
+    at: [x + 0.19, height + 0.12, z + 0.43],
+    sides: 12,
+  })
   box('#a9a599', [0.2, 0.027, 0.033], [x + 0.101, height + 0.23, z + 0.43])
   for (let index = 0; index < 6; index++)
-    tube(cream, 0.143, 0.129, 0.021, [x, height + 0.014 + index * 0.024, z - 0.35], 16)
+    tube({
+      color: cream,
+      top: 0.143,
+      bottom: 0.129,
+      height: 0.021,
+      at: [x, height + 0.014 + index * 0.024, z - 0.35],
+      sides: 16,
+    })
 }
 
 function diningWall({ box }: Kit) {
@@ -118,9 +160,30 @@ function adjoiningCaveauSpaces(root: THREE.Group) {
 
 function pendant(kit: Kit, [x, z]: [number, number], ceiling: number) {
   const { root, tube } = kit
-  tube(timber, 0.014, 0.014, 0.36, [x, ceiling - 0.16, z], 6)
-  tube(brass, 0.095, 0.205, 0.19, [x, ceiling - 0.43, z], 18)
-  const bulb = tube('#ffe0a6', 0.12, 0.13, 0.032, [x, ceiling - 0.53, z], 16)
+  tube({
+    color: timber,
+    top: 0.014,
+    bottom: 0.014,
+    height: 0.36,
+    at: [x, ceiling - 0.16, z],
+    sides: 6,
+  })
+  tube({
+    color: brass,
+    top: 0.095,
+    bottom: 0.205,
+    height: 0.19,
+    at: [x, ceiling - 0.43, z],
+    sides: 18,
+  })
+  const bulb = tube({
+    color: '#ffe0a6',
+    top: 0.12,
+    bottom: 0.13,
+    height: 0.032,
+    at: [x, ceiling - 0.53, z],
+    sides: 16,
+  })
   bulb.material.emissive.set('#ffca8a')
   bulb.material.emissiveIntensity = 1.3
   const light = new THREE.PointLight('#ffd29a', 8, 5)
@@ -157,7 +220,7 @@ export function buildLiveSpellShop() {
   interior.position.y = 0.05
   root.add(interior)
   for (const z of [-1.45, 0.4, 2.3]) {
-    mesh('arc de la boutique', arcade, '#f3e7d0', [0, 2.58, z])
+    mesh('arc de la boutique', arcade, { color: '#f3e7d0', at: [0, 2.58, z] })
     for (const x of [-2.5, 2.5]) box('#4d6652', [0.22, 2.62, 0.2], [x, 1.34, z + 0.065])
   }
   for (const x of [-1.16, 1.16]) {

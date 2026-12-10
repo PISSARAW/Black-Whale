@@ -82,7 +82,11 @@ export function auditReferenceCoverage(source, comparison, scene) {
   const adapted = adaptedFixtures[source]
   const replaced = worldReplacementPieces[source]
   const summary = {
-    identiques: comparison.matchedPieces, adaptees: 0, reconstruites: 0, terrain: 0, annotations: 0,
+    identiques: comparison.matchedPieces,
+    adaptees: 0,
+    reconstruites: 0,
+    terrain: 0,
+    annotations: 0,
   }
   const pieces = comparison.unmatched.map((piece) => {
     const annotation = source === 'poste-goreinu' && piece.name === 'Ligne de vue vers Shiso'
@@ -96,7 +100,11 @@ export function auditReferenceCoverage(source, comparison, scene) {
     }
     if (replaced !== undefined) {
       summary.reconstruites += piece.instances
-      return { ...piece, statut: 'reconstruite', monde: 'Éléments réintégrés dans le monde jouable' }
+      return {
+        ...piece,
+        statut: 'reconstruite',
+        monde: 'Éléments réintégrés dans le monde jouable',
+      }
     }
     summary.terrain += piece.instances
     return {

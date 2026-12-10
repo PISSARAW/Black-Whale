@@ -84,10 +84,14 @@ function runEffect(context: ObjectContext, effect: Action) {
   const changed = previous.state !== materialSnapshot(context).state
   showResult(context, message, changed)
   if (cueBefore === stage.revision?.() && (changed || visualReading(context, message))) {
-    emitMaterial(context, { action: effect.label, result: message, subject: context.target }, {
-      from,
-      before: previous.stock,
-    })
+    emitMaterial(
+      context,
+      { action: effect.label, result: message, subject: context.target },
+      {
+        from,
+        before: previous.stock,
+      },
+    )
   }
   return message
 }

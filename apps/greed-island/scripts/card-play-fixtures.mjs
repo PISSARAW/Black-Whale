@@ -1,50 +1,119 @@
 import assert from 'node:assert/strict'
 
 const values = {
-  '007': ['Fille'], '010': ['Stratège'], '011': ['Explorer Masadora', 'Rester à Shiso'],
-  '020': ['Midi · calme'], '024': ['Acheter un paquet'], '026': ['Récolter'], '027': ['18'],
-  '028': ['lat/mot/confiance/7'], '029': ['Paquet de sorts de Masadora'],
-  '031': ['Un habitant disparu de l’île', 'Une question'], '032': ['Voix de Latarza'], '033': ['Féminine'],
-  '034': ['lat', 'Combien de cartes ai-je ?'], '055': ['lat', 'Une carte a disparu'],
-  '058': ['lat'], '059': ['français'], '062': ['Ouvrir la salle'], '063': ['Ragoût'],
-  '069': ['Mains nues'], '070': ['Épaules larges'], '072': ['Portrait'], '077': ['Tenue de cérémonie'],
-  '091': ['Automobile'], '099': ['Cuisiner'], '10388': ['Maison'], '13596': ['18'],
+  '007': ['Fille'],
+  '010': ['Stratège'],
+  '011': ['Explorer Masadora', 'Rester à Shiso'],
+  '020': ['Midi · calme'],
+  '024': ['Acheter un paquet'],
+  '026': ['Récolter'],
+  '027': ['18'],
+  '028': ['lat/mot/confiance/7'],
+  '029': ['Paquet de sorts de Masadora'],
+  '031': ['Un habitant disparu de l’île', 'Une question'],
+  '032': ['Voix de Latarza'],
+  '033': ['Féminine'],
+  '034': ['lat', 'Combien de cartes ai-je ?'],
+  '055': ['lat', 'Une carte a disparu'],
+  '058': ['lat'],
+  '059': ['français'],
+  '062': ['Ouvrir la salle'],
+  '063': ['Ragoût'],
+  '069': ['Mains nues'],
+  '070': ['Épaules larges'],
+  '072': ['Portrait'],
+  '077': ['Tenue de cérémonie'],
+  '091': ['Automobile'],
+  '099': ['Cuisiner'],
+  10388: ['Maison'],
+  13596: ['18'],
 }
 
 const affected = {
   '007': ['jobs', 'grossesse'],
-  '011': ['fields', 'balance'], '012': ['jobs', 'mot-doré'],
-  '013': ['stock', 'chance'], '014': ['fields', 'lien-coupé:lat'],
-  '018': ['conditions', 'humeur'], '019': ['conditions', 'astral'], '020': ['fields', 'mood'],
-  '021': ['conditions', 'rayons'], '024': ['jobs', 'documentaire:'],
-  '026': ['jobs', 'stock:fruit'], '027': ['fields', 'passage'],
-  '028': ['conditions', 'sentiment:lat:mot'], '031': ['jobs', 'letter'],
-  '032': ['conditions', 'voix'], '033': ['conditions', 'sexe'], '035': ['props', 'Chat caméléon'],
-  '036': ['jobs', 'repair'], '046': ['stock', 'gold'], '047': ['conditions', 'repos'],
-  '048': ['conditions', 'parfum'], '049': ['stock', 'water'],
-  '050': ['jobs', 'compagnon:'], '051': ['fields', 'compagnon:'],
-  '052': ['stock', 'pearl'], '053': ['jobs', 'lucane:'], '054': ['fields', 'famille'],
-  '055': ['conditions', 'grief:lat'], '056': ['stock', 'photos'], '057': ['props', 'Pièce secrète'],
-  '059': ['jobs', 'stock:langue:'], '060': ['jobs', 'delivery'], '063': ['stock', 'meals'],
-  '064': ['conditions', 'attachement:lat'], '068': ['conditions', 'vigueur'],
-  '069': ['fields', 'mains'], '070': ['jobs', 'musculature'], '071': ['conditions', 'attire'],
-  '073': ['conditions', 'jade'], '074': ['fields', 'amitie:gor'], '077': ['fields', 'style'], '079': ['fields', 'alliance'],
-  '080': ['conditions', 'levitation'], '081': ['props', 'Planète bleue'],
-  '085': ['fields', 'armure:'], '091': ['props', 'Automobile'], '092': ['conditions', 'identité'],
-  '097': ['props', 'Reproduction'], '098': ['stock', 'silver'], '099': ['jobs', 'stock:food'],
-  '100': ['fields', 'carte'], '101': ['fields', 'carte'], '110': ['fields', 'badge'],
-  '1217': ['conditions', 'satiete'], '10388': ['props', 'Gardien en faction'],
-  '14170': ['stock', 'fuel'], '12322': ['conditions', 'lampe'], '12458': ['fields', 'chrono:'],
-  '13221': ['props', 'Terre déblayée'], '13332': ['fields', 'liaison:'],
-  '15979': ['fields', 'récipient:'], '15980': ['fields', 'récipient:'],
-  '16445': ['fields', 'brouette:'], '18790': ['conditions', 'masque'],
+  '011': ['fields', 'balance'],
+  '012': ['jobs', 'mot-doré'],
+  '013': ['stock', 'chance'],
+  '014': ['fields', 'lien-coupé:lat'],
+  '018': ['conditions', 'humeur'],
+  '019': ['conditions', 'astral'],
+  '020': ['fields', 'mood'],
+  '021': ['conditions', 'rayons'],
+  '024': ['jobs', 'documentaire:'],
+  '026': ['jobs', 'stock:fruit'],
+  '027': ['fields', 'passage'],
+  '028': ['conditions', 'sentiment:lat:mot'],
+  '031': ['jobs', 'letter'],
+  '032': ['conditions', 'voix'],
+  '033': ['conditions', 'sexe'],
+  '035': ['props', 'Chat caméléon'],
+  '036': ['jobs', 'repair'],
+  '046': ['stock', 'gold'],
+  '047': ['conditions', 'repos'],
+  '048': ['conditions', 'parfum'],
+  '049': ['stock', 'water'],
+  '050': ['jobs', 'compagnon:'],
+  '051': ['fields', 'compagnon:'],
+  '052': ['stock', 'pearl'],
+  '053': ['jobs', 'lucane:'],
+  '054': ['fields', 'famille'],
+  '055': ['conditions', 'grief:lat'],
+  '056': ['stock', 'photos'],
+  '057': ['props', 'Pièce secrète'],
+  '059': ['jobs', 'stock:langue:'],
+  '060': ['jobs', 'delivery'],
+  '063': ['stock', 'meals'],
+  '064': ['conditions', 'attachement:lat'],
+  '068': ['conditions', 'vigueur'],
+  '069': ['fields', 'mains'],
+  '070': ['jobs', 'musculature'],
+  '071': ['conditions', 'attire'],
+  '073': ['conditions', 'jade'],
+  '074': ['fields', 'amitie:gor'],
+  '077': ['fields', 'style'],
+  '079': ['fields', 'alliance'],
+  '080': ['conditions', 'levitation'],
+  '081': ['props', 'Planète bleue'],
+  '085': ['fields', 'armure:'],
+  '091': ['props', 'Automobile'],
+  '092': ['conditions', 'identité'],
+  '097': ['props', 'Reproduction'],
+  '098': ['stock', 'silver'],
+  '099': ['jobs', 'stock:food'],
+  100: ['fields', 'carte'],
+  101: ['fields', 'carte'],
+  110: ['fields', 'badge'],
+  1217: ['conditions', 'satiete'],
+  10388: ['props', 'Gardien en faction'],
+  14170: ['stock', 'fuel'],
+  12322: ['conditions', 'lampe'],
+  12458: ['fields', 'chrono:'],
+  13221: ['props', 'Terre déblayée'],
+  13332: ['fields', 'liaison:'],
+  15979: ['fields', 'récipient:'],
+  15980: ['fields', 'récipient:'],
+  16445: ['fields', 'brouette:'],
+  18790: ['conditions', 'masque'],
 }
 
-const actors = new Set(['030','064','074','079','082','088','092','094'])
-const equip = new Set(['084','085','086','087','089','090','095'])
+const actors = new Set(['030', '064', '074', '079', '082', '088', '092', '094'])
+const equip = new Set(['084', '085', '086', '087', '089', '090', '095'])
 const clockJobs = new Map([
-  ['004', 1], ['006', 8], ['008', 2], ['009', 2], ['012', 2], ['024', 2], ['026', 1],
-  ['031', 2], ['036', 2], ['050', 2], ['053', 2], ['059', 1], ['060', 2], ['070', 8], ['099', 1],
+  ['004', 1],
+  ['006', 8],
+  ['008', 2],
+  ['009', 2],
+  ['012', 2],
+  ['024', 2],
+  ['026', 1],
+  ['031', 2],
+  ['036', 2],
+  ['050', 2],
+  ['053', 2],
+  ['059', 1],
+  ['060', 2],
+  ['070', 8],
+  ['099', 1],
 ])
 
 export function cardFixture(test, id, { inventory, activities, hour, day }) {
@@ -54,14 +123,21 @@ export function cardFixture(test, id, { inventory, activities, hour, day }) {
   if (Number(id) >= 37 && Number(id) <= 45) {
     spec.target = 'Intense · 1 an'
     spec.finish = 366 * day
-    spec.after = (after) => assert.equal(
-      Object.keys(after.field.fields).filter((key) => key.startsWith('talent:')).length, 1)
+    spec.after = (after) =>
+      assert.equal(
+        Object.keys(after.field.fields).filter((key) => key.startsWith('talent:')).length,
+        1,
+      )
   }
-  if (clockJobs.has(id)) spec.finish = (clockJobs.get(id) + (id === '053' ? book.field.offset / day : 0)) * day
+  if (clockJobs.has(id))
+    spec.finish = (clockJobs.get(id) + (id === '053' ? book.field.offset / day : 0)) * day
   if (id === '007') spec.finish = 38 * day
-  if (id === '004') spec.after = (after) => assert.equal(after.field.fields.peau, 'Lisse et soignée')
-  if (id === '060') spec.after = (after) => assert.ok(after.field.props.some(({ name }) => name === 'Bloc déposé'))
-  if (id === '036') spec.after = (after) => assert.equal(after.field.fields[`repair:${spec.targetKeys[0]}`], 'prêt')
+  if (id === '004')
+    spec.after = (after) => assert.equal(after.field.fields.peau, 'Lisse et soignée')
+  if (id === '060')
+    spec.after = (after) => assert.ok(after.field.props.some(({ name }) => name === 'Bloc déposé'))
+  if (id === '036')
+    spec.after = (after) => assert.equal(after.field.fields[`repair:${spec.targetKeys[0]}`], 'prêt')
   if (id === '102') {
     book.rivals.mot = []
     context.site = '50'
@@ -87,7 +163,7 @@ export function cardFixture(test, id, { inventory, activities, hour, day }) {
     spec.targetKeys = [-522]
   }
   if (id === '014') spec.target = 'lat'
-  if (['083','084','096'].includes(id)) {
+  if (['083', '084', '096'].includes(id)) {
     const card = inventory.allocate(book, '046')
     if (id === '084') {
       card.original = '047'
@@ -97,11 +173,18 @@ export function cardFixture(test, id, { inventory, activities, hour, day }) {
     spec.present = [card]
     spec.targetKeys = [card.key]
   }
-  if (['036','060','097','13332','711'].includes(id)) {
+  if (['036', '060', '097', '13332', '711'].includes(id)) {
     const props = ['Bloc déposé', 'Deuxième bloc'].map((name) => {
       const item = { ...inventory.allocate(book, '25003'), placement: context.stage.locate(2) }
       book.material.push(item)
-      book.field.props.push({ key: item.key, name, form: 'rock', size: 1, ...item.placement, placement: item.placement })
+      book.field.props.push({
+        key: item.key,
+        name,
+        form: 'rock',
+        size: 1,
+        ...item.placement,
+        placement: item.placement,
+      })
       book.field.fields[`dépot:${item.key}`] = String(now - 31 * day)
       return item
     })
@@ -113,14 +196,19 @@ export function cardFixture(test, id, { inventory, activities, hour, day }) {
 
 export function verifyOutcome({ book, context, cues }, id, material) {
   const result = cues.at(-1)
-  assert.ok(result.item || ['gem','angel','dice','spell'].includes(result.kind), 'Retour générique au lieu d’un effet')
+  assert.ok(
+    result.item || ['gem', 'angel', 'dice', 'spell'].includes(result.kind),
+    'Retour générique au lieu d’un effet',
+  )
   const rule = affected[id]
   if (rule) {
     const [where, key] = rule
     const entries = book.field[where]
     const observed = Array.isArray(entries)
       ? entries.some((value) => (value.event ?? value.name).startsWith(key))
-      : Object.keys(entries).some((entry) => entry === key || (key.endsWith(':') && entry.startsWith(key)))
+      : Object.keys(entries).some(
+          (entry) => entry === key || (key.endsWith(':') && entry.startsWith(key)),
+        )
     assert.ok(observed, `L’effet attendu ${where}/${key} manque`)
   }
   if (id === '002') assert.equal(context.site, '95')
@@ -133,12 +221,12 @@ export function verifyOutcome({ book, context, cues }, id, material) {
   if (id === '083') assert.equal(book.field.fields[`repair:${material.key}`], 'cassé')
   if (id === '086') assert.equal(material.uses, 1)
   if (id === '089') assert.equal(book.specified.length, 0)
-  if (id === '097') assert.equal(book.field.props.find(({ name }) => name.startsWith('Reproduction')).size, 2)
+  if (id === '097')
+    assert.equal(book.field.props.find(({ name }) => name.startsWith('Reproduction')).size, 2)
   if (id === '098') assert.equal(book.field.stock.silver, 1000)
   if (id === '096') assert.ok(book.pending.some((copy) => copy.id === '1015' && copy.placement))
   if (id === '266') assert.ok(book.outside)
 }
-
 
 export function verifyNextStep({ book, now }, { id, material }, run) {
   switch (id) {

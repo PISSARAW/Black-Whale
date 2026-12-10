@@ -9,13 +9,15 @@ const groups = {
   growth: '009 007 050 21229 21244 21673',
   paper: '010 012 013 023 031 034 093 100 101 102 607',
   machine: '011 020 024 028 036 055 056 058 059 060 061 062 12354 12458',
-  apparition: '015 016 017 018 019 022 030 035 047 049 051 053 054 092 163 263 527 585 598 673 697 711 10388',
+  apparition:
+    '015 016 017 018 019 022 030 035 047 049 051 053 054 092 163 263 527 585 598 673 697 711 10388',
   dose: '032 033 048 064 065 066 067 068 069 070 071 072 077 18232',
   egg: '037 038 039 040 041 042 043 044 045',
   harvest: '046 052 098',
   meal: '063 099 1217 21983 21987',
   jewel: '021 025 073 074 075 076 078 079 080 081 12322 13596',
-  impact: '014 082 083 084 085 086 087 088 089 090 094 095 21449 25003 25008 13221 13332 13669 16445 18790 21132 23665 23669 23670',
+  impact:
+    '014 082 083 084 085 086 087 088 089 090 094 095 21449 25003 25008 13221 13332 13669 16445 18790 21132 23665 23669 23670',
   construct: '091 097',
   rest: '026 17421 17423',
   snake: '096',
@@ -58,27 +60,34 @@ function socialDestination({ book, target, stage }: ObjectContext) {
 
 function destination(context: ObjectContext) {
   const { book, target, detail, material } = context
-  if (['028', '030', '064', '074', '079', '092'].includes(material.id)) return socialDestination(context)
+  if (['028', '030', '064', '074', '079', '092'].includes(material.id))
+    return socialDestination(context)
   const prop = book.field.props.findLast(
     ({ key }) => key === Number(detail || target) || key === -2_000 - material.key,
   )
   const card = book.pending.findLast(({ id, placement }) => id === '1015' && placement)
   if (material.id === '096') return card?.placement
-  if (material.id === '091') return book.field.props.find(({ key }) => key === material.key)?.placement
+  if (material.id === '091')
+    return book.field.props.find(({ key }) => key === material.key)?.placement
   return prop?.placement
 }
 
 export function emitMaterial(
   context: ObjectContext,
-  event: { action: string; result?: string; phase?: MaterialPresentation['phase']; subject?: string },
+  event: {
+    action: string
+    result?: string
+    phase?: MaterialPresentation['phase']
+    subject?: string
+  },
   where: { from?: Placement; before?: Record<string, number> } = {},
 ) {
   const { book, material, stage } = context
   const motion = materialMotions.get(material.id)
   if (!stage || !motion) return
-  const output = where.before && Object.entries(book.field.stock).find(
-    ([key, amount]) => amount > (where.before?.[key] ?? 0),
-  )
+  const output =
+    where.before &&
+    Object.entries(book.field.stock).find(([key, amount]) => amount > (where.before?.[key] ?? 0))
   const { phase = 'use' } = event
   stage.emit('use', material.id, {
     from: where.from,
@@ -102,7 +111,10 @@ export function equipmentStage({ stage, material }: ObjectContext): CardStage | 
       stage.emit(kind, id, {
         ...presentation,
         item: {
-          card: material.id, motion: 'impact', phase: 'use', action: material.id,
+          card: material.id,
+          motion: 'impact',
+          phase: 'use',
+          action: material.id,
           to: presentation?.spell?.target,
         },
       })
@@ -110,8 +122,17 @@ export function equipmentStage({ stage, material }: ObjectContext): CardStage | 
   }
 }
 
-const eggTalents = ['athlétisme', 'arts', 'politique', 'musique', 'pilotage', 'écriture',
-  'jeu', 'interprétation', 'gestion']
+const eggTalents = [
+  'athlétisme',
+  'arts',
+  'politique',
+  'musique',
+  'pilotage',
+  'écriture',
+  'jeu',
+  'interprétation',
+  'gestion',
+]
 
 function eggDisplay(field: FieldState, id: string, busy: boolean) {
   const talent = eggTalents[Number(id) - 37]
@@ -143,10 +164,17 @@ export function settledJob({ book, stage }: Pick<ObjectContext, 'book' | 'stage'
   const material = book.material.find(({ key }) => key === job.key)
   const motion = material && materialMotions.get(material.id)
   if (!stage || !motion) return
-  const from = job.delivery?.placement ?? book.field.props.find(({ key }) => key === job.key)?.placement ?? material.placement
+  const from =
+    job.delivery?.placement ??
+    book.field.props.find(({ key }) => key === job.key)?.placement ??
+    material.placement
   stage.emit('use', material.id, {
     from,
-    item: { motion, phase: 'finish', action: job.label, subject: job.value,
+    item: {
+      motion,
+      phase: 'finish',
+      action: job.label,
+      subject: job.value,
       output: job.event.startsWith('stock:') ? [job.event.slice(6), job.amount ?? 1] : undefined,
     },
   })

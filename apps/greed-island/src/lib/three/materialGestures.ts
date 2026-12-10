@@ -17,8 +17,7 @@ export type GestureFrame = {
 type DrawGesture = (progress: number, frame: GestureFrame) => void
 
 function destination({ root, event }: Gesture, frame: GestureFrame) {
-  if (!event.to || event.to.sector !== frame.sector)
-    return frame.actor.clone().sub(root.position)
+  if (!event.to || event.to.sector !== frame.sector) return frame.actor.clone().sub(root.position)
   const target = frame.project(event.to.point).sub(root.position)
   // Long-distance travel occurs separately. The hand-off ends in reach of the giver.
   return target.clampLength(0, 3.2)
@@ -53,9 +52,17 @@ function favorSeat(gesture: Gesture): DrawGesture {
   const sitter = new THREE.Group()
   root.add(chair, sitter)
   const chairLegs = [-0.25, 0.25]
-  for (const x of chairLegs) for (const z of chairLegs) {
-    rod(chair, { ends: [[x, 0.07, z], [x, 0.44, z]], radius: 0.033, color: 0x815b46 })
-  }
+  for (const x of chairLegs)
+    for (const z of chairLegs) {
+      rod(chair, {
+        ends: [
+          [x, 0.07, z],
+          [x, 0.44, z],
+        ],
+        radius: 0.033,
+        color: 0x815b46,
+      })
+    }
   cuboid(chair, { at: [0, 0.43, 0], size: [0.66, 0.13, 0.65], color: 0xa9778a })
   figure(sitter, 0x887b66)
   return (p, frame) => {
@@ -73,7 +80,7 @@ function handGem(gesture: Gesture, colors: readonly number[]): DrawGesture {
   const stone = new THREE.Group()
   root.add(stone)
   for (const [index, color] of colors.entries()) {
-    const a = index * Math.PI * 2 / colors.length
+    const a = (index * Math.PI * 2) / colors.length
     faceted(stone, { at: [Math.cos(a) * 0.09, 0, Math.sin(a) * 0.09], size: 0.14, color })
   }
   const seal = loop(root, { at: [0, 0.94, 0], radius: 0.28, color: cardGold })
@@ -107,7 +114,11 @@ function bookPage({ root, event }: Gesture): DrawGesture {
   root.add(book)
   cardBook(book, false)
   const page = cuboid(book, { at: [0.28, 0, 0.081], size: [0.46, 0.76, 0.014], color: ivory })
-  const accent = cuboid(book, { at: [0.52, 0.08, 0.097], size: [0.052, 0.43, 0.012], color: cardGold })
+  const accent = cuboid(book, {
+    at: [0.52, 0.08, 0.097],
+    size: [0.052, 0.43, 0.012],
+    color: cardGold,
+  })
   book.position.y = 1.07
   return (p) => {
     page.rotation.y = THREE.MathUtils.smoothstep(p, 0.14, 0.7) * Math.PI
@@ -118,10 +129,18 @@ function bookPage({ root, event }: Gesture): DrawGesture {
 }
 
 function remotePulse(gesture: Gesture): DrawGesture {
-  const lamp = oval(gesture.root, { at: [0, 0.62, 0.14], size: [0.06, 0.06, 0.04], color: 0xd7805e })
-  const pulses = [0, 1, 2].map((degree) => loop(gesture.root, {
-    at: [0, 0.64, 0.12], radius: 0.14 + degree * 0.09, color: 0xc98d78,
-  }))
+  const lamp = oval(gesture.root, {
+    at: [0, 0.62, 0.14],
+    size: [0.06, 0.06, 0.04],
+    color: 0xd7805e,
+  })
+  const pulses = [0, 1, 2].map((degree) =>
+    loop(gesture.root, {
+      at: [0, 0.64, 0.12],
+      radius: 0.14 + degree * 0.09,
+      color: 0xc98d78,
+    }),
+  )
   return (p, frame) => {
     const shift = destination(gesture, frame)
     pulses.forEach((pulse, index) => {
@@ -137,7 +156,11 @@ function remotePulse(gesture: Gesture): DrawGesture {
 function cutPortrait({ root }: Gesture): DrawGesture {
   const sheets = [-1, 1].map((side) => {
     const half = ticketHalf(root, side)
-    const portrait = oval(half, { at: [side * 0.076, 0.037, 0.025], size: [0.066, 0.083, 0.012], color: 0x9c8178 })
+    const portrait = oval(half, {
+      at: [side * 0.076, 0.037, 0.025],
+      size: [0.066, 0.083, 0.012],
+      color: 0x9c8178,
+    })
     portrait.scale.x = 0.057
     return half
   })
@@ -152,7 +175,9 @@ function cutPortrait({ root }: Gesture): DrawGesture {
 }
 
 function openPocket({ root, event }: Gesture): DrawGesture {
-  const contents = Array.from({ length: event.count ?? 2 }, (_, index) => ticketHalf(root, index ? 1 : -1))
+  const contents = Array.from({ length: event.count ?? 2 }, (_, index) =>
+    ticketHalf(root, index ? 1 : -1),
+  )
   return (p) => {
     contents.forEach((item, index) => {
       const reveal = THREE.MathUtils.smoothstep(p, index * 0.16, 0.72)
@@ -164,9 +189,13 @@ function openPocket({ root, event }: Gesture): DrawGesture {
 }
 
 function wishOffer({ root }: Gesture): DrawGesture {
-  const offers = [0x9ac4b2, 0xd5a36d, 0xd8b2bc].map((color) => faceted(root, {
-    at: [0, 0, 0], size: 0.16, color,
-  }))
+  const offers = [0x9ac4b2, 0xd5a36d, 0xd8b2bc].map((color) =>
+    faceted(root, {
+      at: [0, 0, 0],
+      size: 0.16,
+      color,
+    }),
+  )
   return (p) => {
     offers.forEach((item, index) => {
       const reveal = THREE.MathUtils.smoothstep(p, index * 0.18, 0.76)
@@ -179,7 +208,11 @@ function wishOffer({ root }: Gesture): DrawGesture {
 
 function wink({ root }: Gesture): DrawGesture {
   const eye = oval(root, { at: [-0.077, 1.02, 0.112], size: [0.054, 0.036, 0.02], color: ivory })
-  const pupil = oval(root, { at: [-0.077, 1.02, 0.134], size: [0.022, 0.024, 0.008], color: 0x51384b })
+  const pupil = oval(root, {
+    at: [-0.077, 1.02, 0.134],
+    size: [0.022, 0.024, 0.008],
+    color: 0x51384b,
+  })
   return (p) => {
     const closure = 1 - Math.sin(Math.PI * THREE.MathUtils.smoothstep(p, 0.12, 0.78)) * 0.95
     eye.scale.y = 0.036 * closure
@@ -203,7 +236,11 @@ function passDose(gesture: Gesture): DrawGesture {
 function surgery({ root, event }: Gesture): DrawGesture {
   const photo = ticketHalf(root, 1)
   const repaired = event.result?.startsWith('Le visage est remodelé.')
-  const beam = loop(root, { at: [0, 0.65, 0.05], radius: 0.35, color: repaired ? 0x85caba : 0xcc866d })
+  const beam = loop(root, {
+    at: [0, 0.65, 0.05],
+    radius: 0.35,
+    color: repaired ? 0x85caba : 0xcc866d,
+  })
   return (p, frame) => {
     photo.position.set(0.23 * (1 - p), 0.35 + (1 - p) * 0.41, 0.38 - p * 0.56)
     photo.visible = p < 0.46
@@ -244,7 +281,11 @@ function makeReel(root: THREE.Group, x: number) {
   root.add(reel)
   cuboid(reel, { at: [0, 0, 0], size: [0.23, 0.31, 0.25], color: ivory })
   cuboid(reel, { at: [0, 0.1, 0.134], size: [0.151, 0.035, 0.01], color: 0xb44f54 })
-  cuboid(reel, { at: [0.012, 0.009, 0.134], size: [0.031, 0.178, 0.01], color: 0xb44f54 }).rotation.z = -0.48
+  cuboid(reel, {
+    at: [0.012, 0.009, 0.134],
+    size: [0.031, 0.178, 0.01],
+    color: 0xb44f54,
+  }).rotation.z = -0.48
   oval(reel, { at: [0, 0, -0.134], size: [0.055, 0.053, 0.012], color: 0x976842 })
   return reel
 }

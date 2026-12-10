@@ -3,5 +3,8 @@ export function ignoreGameKey(event: KeyboardEvent) {
 }
 
 export function isEditing(target: EventTarget | null) {
-  return target instanceof Element && Boolean(target.closest('input, select, textarea, [contenteditable]'))
+  return (
+    target instanceof Element &&
+    Boolean(target.closest('input, select, textarea, [contenteditable]'))
+  )
 }

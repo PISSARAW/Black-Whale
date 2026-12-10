@@ -10,38 +10,77 @@
   --font-size-base: 1rem;
   background: var(--background);
   color: var(--foreground);
-  font: 1rem / 1.5 system-ui, sans-serif;
+  font:
+    1rem / 1.5 system-ui,
+    sans-serif;
 }
 
-body { margin: 0; }
-main { max-width: 62rem; margin-inline: auto; padding: 1rem clamp(.8rem, 3vw, 2rem) 2rem; }
-h1, h2 { font-family: Georgia, serif; font-weight: normal; }
-h1 { margin: 0 0 .4rem; font-size: clamp(1.65rem, 4vw, 2.25rem); }
-h2 { font-size: 1.4rem; }
-p { margin: 0; }
-a { color: var(--orange); }
-nav { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
+body {
+  margin: 0;
+}
+main {
+  max-width: 62rem;
+  margin-inline: auto;
+  padding: 1rem clamp(0.8rem, 3vw, 2rem) 2rem;
+}
+h1,
+h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+}
+h2 {
+  font-size: 1.4rem;
+}
+p {
+  margin: 0;
+}
+a {
+  color: var(--orange);
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
 nav a {
-  padding: .5rem .8rem;
+  padding: 0.5rem 0.8rem;
   border: 1px solid #576658;
-  border-radius: .4rem;
+  border-radius: 0.4rem;
   text-decoration: none;
 }
-nav a[aria-current] { color: var(--background); background: var(--orange); border-color: var(--orange); }
-.text-small { font-size: .85rem; }
-.text-muted { color: var(--muted-foreground); }
-.form-label { font-weight: 600; }
+nav a[aria-current] {
+  color: var(--background);
+  background: var(--orange);
+  border-color: var(--orange);
+}
+.text-small {
+  font-size: 0.85rem;
+}
+.text-muted {
+  color: var(--muted-foreground);
+}
+.form-label {
+  font-weight: 600;
+}
 .form-select {
   width: 100%;
   min-width: 0;
-  padding: .6rem;
+  padding: 0.6rem;
   border: 1px solid #576658;
-  border-radius: .35rem;
+  border-radius: 0.35rem;
   background: var(--muted);
   color: var(--foreground);
   font: inherit;
 }
-:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
 .sr-only {
   position: absolute;
   width: 1px;

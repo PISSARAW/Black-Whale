@@ -1,6 +1,7 @@
 import { atlasDistricts, districtGap, districtPoint, inDistrictWater } from './atlasDistricts'
 import { atlasHomeSites } from './atlasHomeSites'
 import { fitCityAvenues } from './cityAvenues'
+import { shelterClearings } from './conicalShelters'
 import { atlasGroundPatches, atlasPatchPoint } from './atlasGroundLayout'
 import { aspect, routes, type Point } from './geography'
 import { localLandmarks } from './localLandmarks'
@@ -282,7 +283,6 @@ const pedestrianAreas: Area[] = [
     depth: nickesModelPad.halfDepth * 2,
     footpath: true,
   },
-
   ...landmarks.map((center) => ({ center, width: 1.2, depth: 1.2, footpath: true as const })),
   ...atlasDistricts.flatMap((district) =>
     [...district.stops, ...(district.approach ?? [])].map((stop) => ({
@@ -426,7 +426,7 @@ function buildLots() {
       terrainModelObstacle(point) === 0,
     building: (point) => coastDistance(point) > 1.15 && lakeDistance(point) < -1.1 &&
       !inDistrictWater(point) && !crossesRoute(point) && terrainModelObstacle(point) === 0,
-    reserved: [...placed, ...civicEntrances, ...pedestrianAreas, ...buildings.map(
+    reserved: [...placed, ...civicEntrances, ...pedestrianAreas, ...shelterClearings, ...buildings.map(
       ({ center, size: [width, , depth] }) => ({ center, width, depth }),
     )],
   }))

@@ -1,5 +1,7 @@
 <script lang="ts">
   import { onMount, tick, untrack } from 'svelte'
+  import { storyObjective } from '$lib/mainStory'
+  import { competitionMember } from '$lib/cards/roomMembership'
   import RewardCase from '$lib/cards/RewardCase.svelte'
   import BookDrawer from '$lib/cards/BookDrawer.svelte'
   import FieldControls from '$lib/cards/effects/FieldControls.svelte'
@@ -64,12 +66,14 @@
   let feedback = $state.raw<IslandEffect>()
   let scene = $state<IslandScene>()
   let destination = $state.raw<Point>()
+  let drawer = $state<BookDrawer>()
+  let worldQuiz = $state(false)
   let bookOpen = $state(false)
   let fieldOpen = $state(false)
   let cardCue = $state.raw<CardCue>()
   let fieldPanel = $state<FieldControls>()
   let paused = $state(false)
-  let menuInitial = $state<'pause' | 'atlas'>('pause')
+  let menuInitial = $state<'pause' | 'atlas' | 'journal'>('pause')
   let sectorView = $state<SectorSession>()
   let sectorArtifact = $state.raw<FieldProp>()
   const stage: CardStage = { revision: () => cardCue?.at,
@@ -117,7 +121,13 @@
   )
   let locationName = $derived(sector?.name ?? interior ?? landmark?.label ?? ward?.name ?? place?.name ?? 'En exploration')
   let region = $derived(!sector ? ward?.plan.name : undefined)
-  let waypoint = $derived(destination ?? (cardSite ? visitDestination(cardSite) : undefined))
+  let story = $derived(storyObjective(book, Boolean($competitionMember), worldQuiz, selection))
+  let storyWaypoint = $derived(
+    story.site === '85' && !expedition.bridgeOpen ? places.bridge :
+      story.site ? visitDestination(story.site) : undefined,
+  )
+  let waypoint = $derived(destination ?? (cardSite ? visitDestination(cardSite) : undefined) ??
+    (!book.outside && story.site !== localVisit ? storyWaypoint : undefined))
   let route = $derived(waypoint ? Math.atan2(waypoint.x - expedition.position.x, (expedition.position.y - waypoint.y) / (3 / 2)) : undefined)
   let liveSite = $derived(sector?.id ?? localVisit)
   let spellContext = $derived({
@@ -139,6 +149,7 @@
       book.serial > 0 ||
       Object.keys(book.quests).length > 0 ||
       Object.values(book.shopPurchases).some((purchases) => purchases > 0) ||
+      book.flags.some((flag) => flag.startsWith('histoire:')) ||
       book.outside ||
       expedition.position.x !== departure.x ||
       expedition.position.y !== departure.y,
@@ -156,6 +167,7 @@
     canOpen ? bridgeAction : atClosedBridge ? 'Examiner le sceau' : '')
   onMount(() => {
     expedition = recoverExpedition()
+    selection = expedition.character ?? defaultCharacter.id
     cardSite = expedition.book.field.fields['repère-sort']
     ready = true
     const requested = new URL(window.location.href).searchParams.get('secteur')
@@ -176,7 +188,7 @@
     }
     updateClock()
     const timer = window.setInterval(updateClock, 250)
-    const save = () => persistExpedition(JSON.stringify(expedition))
+    const save = () => persistExpedition(JSON.stringify({ ...expedition, character: selection }))
     window.addEventListener('pagehide', save)
     return () => {
       window.clearInterval(timer)
@@ -187,7 +199,7 @@
   $effect(() => {
     if (!ready) return
 
-    const snapshot = JSON.stringify(expedition)
+    const snapshot = JSON.stringify({ ...expedition, character: selection })
     const timeout = setTimeout(() => persistExpedition(snapshot), 250)
     return () => clearTimeout(timeout)
   })
@@ -271,8 +283,13 @@
   function showSite(id: string) {
     cardSite = id
   }
+  function openCompetition() {
+    paused = false
+    openBook()
+    drawer?.showCompetition()
+  }
 
-  function openMenu(page: 'pause' | 'atlas' = 'pause') {
+  function openMenu(page: 'pause' | 'atlas' | 'journal' = 'pause') {
     menuInitial = page
     fieldOpen = false
     paused = true
@@ -398,7 +415,9 @@
 </svelte:head>
 <svelte:window onkeydown={shortcuts} />
 <BookDrawer
+  bind:this={drawer}
   bind:open={bookOpen}
+  bind:worldQuiz
   {book}
   context={spellContext} locate={openSector}
   message={cardMessage}
@@ -407,7 +426,7 @@
 />
 {#snippet siteCardActivities()}
   {#if liveSite}
-    <CardActivities {book} site={liveSite} city={activeCity} now={clock} {stage}
+    <CardActivities {book} character={selection} site={liveSite} city={activeCity} now={clock} {stage}
       report={reportCard} {openBook} close={() => fieldOpen = false} leave={leaveByCard} />
   {/if}
 {/snippet}
@@ -421,13 +440,22 @@
     <h1 class="game-title" bind:this={title} tabindex="-1">Greed Island</h1>
     <ExpeditionHeader location={book.outside ? 'Hors de Greed Island' : locationName} {region}
       heading={!sector && !book.outside ? Math.PI - heading : undefined} {route} pending={book.pending.length}
-      onPause={() => openMenu()} onMap={toggleMap} onBook={openBook}>
+      onPause={() => openMenu()} onMap={toggleMap} onBook={openBook} onStory={() => openMenu('journal')}>
       {#if !book.outside && !sector}
         <IslandSound bind:this={sound} position={expedition.position} {heading} {playArea} />
       {/if}
     </ExpeditionHeader>
     <GameMenu bind:open={paused} initial={menuInitial} onCharacter={() => showExploration(false)} onRestart={restart} onBook={openBook} resumeFocus={() => playArea?.querySelector('canvas')?.focus()}>
       {#snippet journal()}
+        <section class="story-objective" aria-label="Histoire principale">
+          <h3>{story.title}</h3>
+          <p>{story.instruction}</p>
+          {#if story.competition}
+            <button class="world-button" onclick={openCompetition}>Ouvrir Compétition</button>
+          {:else if storyWaypoint && !book.outside && story.site !== liveSite && !sector && !destination && !cardSite}
+            <p>La boussole indique le lieu de cette étape.</p>
+          {/if}
+        </section>
         {#if !sector}<p>{describePlace(nearby, expedition)}</p>{/if}
         <ExpeditionCollection {expedition} {feedback} onOpenBook={() => { paused = false; openBook() }} />
       {/snippet}

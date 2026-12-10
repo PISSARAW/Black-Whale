@@ -1,3 +1,4 @@
+import { recordStory } from '../../mainStory'
 import { reward } from '../activities'
 import { day, gameTime, hour } from './state'
 import { waitInField } from './play'
@@ -74,7 +75,10 @@ export function waitForSeaCave(book: Book, now: number) {
 export function acquireSeaCave(book: Book, now: number) {
   if (!book.flags.includes('razor')) return 'Bats les pirates de Soufrabi avant de convertir l’entrée.'
   if (!seaCaveOpen(book, now)) return 'La marée du matin doit dégager l’entrée.'
-  return reward(book, '002', now)
+  const previous = book.pending.length
+  const result = reward(book, '002', now)
+  if (book.pending.length > previous) recordStory(book, 'littoral')
+  return result
 }
 
 export function convertVillagers(book: Book, now: number) {

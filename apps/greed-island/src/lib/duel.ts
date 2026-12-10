@@ -7,7 +7,7 @@ import { practiceField, practiceOpponent } from './placeLayout'
 
 export const duelCentre = practiceField
 export const opponentHome = practiceOpponent
-export const opponent = { id: 'hanzo', name: 'Hanzo', model: 'hanzo-tour.glb' }
+export { opponent } from './tourCharacters'
 export const challengeRange = 7
 const retreatRange = 13
 

@@ -35,6 +35,7 @@
 
   let {
     open = $bindable(),
+    worldQuiz = $bindable(false),
     book,
     context,
     message,
@@ -43,6 +44,7 @@
     locate,
   }: {
     open: boolean
+    worldQuiz?: boolean
     book: Book
     context: Omit<SpellContext, 'copy' | 'target' | 'detail'>
     message: string
@@ -116,6 +118,10 @@
     serial = key
   }
 
+  export function showCompetition() {
+    showTab('competition')
+  }
+
   function showTab(next: Tab) {
     tab = next
     if (next === 'free' && book.free.length) select(book.free[0].id, book.free[0].key)
@@ -179,7 +185,7 @@
     {/each}
   </div>
   <div hidden={tab !== 'competition'}>
-    <QuizCompetition {book} {report} />
+    <QuizCompetition {book} {report} bind:worldQuiz />
   </div>
   {#if message}<p class="book-message" role="status">{message}</p>{/if}
   {#if book.hex}

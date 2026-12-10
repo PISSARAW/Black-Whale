@@ -11,6 +11,7 @@ import {
 import { cardsByNumber, catalogue, spells, titleOf } from './catalogue'
 import { gameTime, moment } from './effects/state'
 import { participants } from './locations'
+import { recordStory } from '../mainStory'
 import { recordQuestPrize } from './quests/progress'
 
 export const packPrice = 10_000
@@ -45,6 +46,7 @@ export function buyPack(book: Book, now: number) {
   if (!changeBalance(book, -packPrice))
     return 'Les poches libres ne peuvent pas recevoir la monnaie rendue.'
   for (const id of selected) convert(book, id, now)
+  recordStory(book, 'pack')
   return `Paquet ouvert · ${selected.map(titleOf).join(', ')}.`
 }
 
@@ -97,6 +99,7 @@ export function sellGalgaida(book: Book) {
   if (!changeBalance(book, galgaidaPrice, -1))
     return 'Libère des poches pour recevoir les trois billets.'
   removeCopy(book, galgaida.key)
+  recordStory(book, 'sale')
   return 'Galgaida vendu · +30 000 J.'
 }
 

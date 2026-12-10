@@ -1,3 +1,4 @@
+import { tourCharacters, type TourCharacterId } from './tourCharacters'
 import { createBook, type Book } from './cards/book'
 import { restoreBook } from './cards/restore'
 import {
@@ -226,7 +227,7 @@ export const cards: { id: CardId; name: string; hint: string; detail: string; sy
   },
 ]
 
-export type Expedition = { position: Point; found: CardId[]; bridgeOpen: boolean; book: Book }
+export type Expedition = { position: Point; found: CardId[]; bridgeOpen: boolean; book: Book; character?: TourCharacterId }
 
 export function describePlace(id: PlaceId | undefined, expedition: Expedition) {
   if (!id) return 'Suis les panneaux et franchis les passages balisés pour explorer les secteurs.'
@@ -291,9 +292,11 @@ export function restoreExpedition(raw: string | null, legacy: boolean): Expediti
     saved.bridgeOpen === true &&
     (found.includes('tidal-key') || book.flags.includes('chateau-ouvert'))
   const position = legacy ? undefined : parsePoint(saved.position)
+  const character = tourCharacters.find(({ id }) => id === saved.character)?.id
 
   return {
     position: resumePosition(position, bridgeOpen),
+    character,
     found: bridgeOpen ? found : found.filter((id) => id !== 'echo'),
     bridgeOpen,
     book,

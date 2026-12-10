@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { playStoryScene, storyScenesAt } from '../mainStory'
+  import BiscuitTraining from '../BiscuitTraining.svelte'
+  import { lessonProgress, nextBiscuitLesson, playBiscuitTrial } from '../biscuitTraining'
+  import type { TourCharacterId } from '../tourCharacters'
   import QuestActivities from './quests/QuestActivities.svelte'
   import TradeShop from './quests/TradeShop.svelte'
   import { questSites } from './quests/catalogue'
@@ -32,6 +36,7 @@
 
   let {
     book,
+    character,
     site,
     city,
     now,
@@ -42,6 +47,7 @@
     stage,
   }: {
     book: Book
+    character: TourCharacterId
     site: string
     city?: string
     now: number
@@ -80,8 +86,14 @@
   )
   let activeMeal = $derived(book.meal && book.meal.end > now ? book.meal : undefined)
   let ticket = $derived(book.free.find(({ id }) => id === '266'))
+  let storyScenes = $derived(storyScenesAt(book, site))
+  let nextTraining = $derived(nextBiscuitLesson(book, character))
+  let training = $derived(nextTraining?.site === site ? nextTraining : undefined)
+  let capture = $derived(training?.kind === 'capture'
+    ? { id: training.creatures[lessonProgress(book, training)], onCapture: recordTrainingCapture }
+    : undefined)
   let isSite = $derived(
-    activitySites.has(site) || challengeSites.has(site) ||
+    training || storyScenes.some(({ available }) => available) || activitySites.has(site) || challengeSites.has(site) ||
       questSites.has(site) || Object.keys(book.quests).length > 0,
   )
   let elenaDialog = $state<HTMLDialogElement>()
@@ -92,6 +104,12 @@
     { id: 'helmet', name: '090 · Casque de mémoire' },
     { id: 'dice', name: '025 · Dé du risque' },
   ]
+
+  function recordTrainingCapture(creature: string) {
+    return training?.kind === 'capture'
+      ? playBiscuitTrial(book, character, site, training.id, { creature })
+      : ''
+  }
 
   function playMachine(machine: SlotMachine) {
     const result = playSlots(book, Date.now(), machine)
@@ -243,8 +261,23 @@
         onclick={() => report(claimRuler(book, Date.now()))}>Présenter ton invitation</button
       >
     {/if}
+    {#each storyScenes as scene (scene.id)}
+      {#if scene.available}
+        <h3>{scene.title}</h3>
+        <p>{scene.done ? scene.result : scene.prompt}</p>
+        {#if !scene.done}
+          <button onclick={() => report(playStoryScene(book, scene.id, site, true))}>{scene.action}</button>
+          {#if scene.wrong}
+            <button onclick={() => report(playStoryScene(book, scene.id, site, false))}>{scene.wrong[0]}</button>
+          {/if}
+        {/if}
+      {/if}
+    {/each}
+    {#if training}
+      {#key training.id}<BiscuitTraining {book} {character} lesson={training} {report} />{/key}
+    {/if}
     <QuestActivities {book} {site} {now} {stage} {report} {close} />
-    <FieldActivities {book} {site} {report} {stage} />
+    <FieldActivities {book} {site} {report} {stage} {capture} />
     {#each people as person (person.id)}
       <button onclick={() => report(meet(book, person.id))}>Rencontrer {person.name}</button>
     {/each}

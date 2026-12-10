@@ -8,8 +8,8 @@
   import { availableParticipant, participants } from './locations'
   import { collectionCount, newEntry, questionDuration, quizQuestion, quizSize, recordAnswer } from './quiz'
 
-  let { book, report }: {
-    book: Book; report: (message: string) => void
+  let { book, report, worldQuiz = $bindable(false) }: {
+    book: Book; report: (message: string) => void; worldQuiz?: boolean
   } = $props()
   const rivalKnowledge = [67, 57, 78, 70]
   let name = $state('')
@@ -33,6 +33,7 @@
   let announced = 0
 
   $effect(() => {
+    worldQuiz = Boolean(member && room?.endsAt !== undefined && room.now < room.endsAt)
   })
 
   onMount(() => {

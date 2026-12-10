@@ -4,7 +4,7 @@
 
   let { open = $bindable(false), initial = 'pause', onCharacter, onRestart, onBook, journal, map, resumeFocus }: {
     open: boolean
-    initial?: 'pause' | 'atlas'
+    initial?: 'pause' | 'atlas' | 'journal'
     onCharacter: () => void
     onRestart: () => void
     onBook: () => void

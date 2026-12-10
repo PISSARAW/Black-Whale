@@ -2,8 +2,7 @@
 import { writeFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
-import { tourCharacters, type TourCharacter } from '../src/lib/tourCharacters'
-import { opponent } from '../src/lib/duel'
+import { opponent, tourCharacters, type TourCharacter } from '../src/lib/tourCharacters'
 import { buildHumanFigure } from '../../web/src/lib/tour/humanFigure'
 import { WALK_STRIDE_SECONDS } from '../../web/src/lib/tour/humanWalk'
 
@@ -164,4 +163,8 @@ async function exportCharacter(character: TourCharacter) {
   await writeFile(new URL(`../static/${character.model}`, import.meta.url), new Uint8Array(asset))
 }
 
-for (const character of [...tourCharacters, opponent]) await exportCharacter(character)
+const characters = [...tourCharacters, opponent]
+const selected = process.argv[2]
+const exports = selected ? characters.filter(({ id }) => id === selected) : characters
+if (!exports.length) throw new Error(`Unknown Tour character: ${selected}`)
+for (const character of exports) await exportCharacter(character)

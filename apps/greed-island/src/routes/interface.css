@@ -154,7 +154,7 @@
 .world-location { grid-column: 1; grid-row: 1; min-width: 0; text-shadow: 0 2px 6px #000; }
 .world-location strong { display: block; font: 400 clamp(1.5rem, 3vw, 2.9rem) / 1.04 var(--display); overflow-wrap: anywhere; }
 .world-location span { display: block; margin-bottom: .28rem; color: #ffe1ba; font-size: .7rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
-.world-nav { grid-column: 3; grid-row: 1; display: flex; align-items: flex-start; justify-content: flex-end; gap: .3rem; pointer-events: auto; justify-self: end; }
+.world-nav { grid-column: 3; grid-row: 1; display: flex; align-items: flex-start; justify-content: flex-end; flex-wrap: wrap; gap: .3rem; pointer-events: auto; justify-self: end; }
 .world-nav button, .world-button, .game-shell button.mouse-control, .game-shell button.survey-control, .game-shell .map-panel summary {
   display: inline-flex;
   align-items: center;

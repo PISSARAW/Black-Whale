@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { recordStory } from '../mainStory'
   import { owned, type Book } from './book'
   import { captureBeetles, rescueGoldGirl, waitForBeetles, winContest } from './effects/challengeRewards'
   import { competitionMember } from './roomMembership'
@@ -23,6 +24,7 @@
   }
 
   function startContest(id: '083' | '084') {
+    if (id === '083') recordStory(book, 'contest')
     contest = id
     searched = false
     aura = randomFrom([1, 2, 3]) ?? 1

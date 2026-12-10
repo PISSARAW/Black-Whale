@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
 
-  let { location, region, heading, pending, route, onPause, onBook, onMap, children }: {
+  let { location, region, heading, pending, route, onPause, onBook, onMap, onStory, children }: {
     location: string
     region?: string
     heading?: number
@@ -10,6 +10,7 @@
     onPause: () => void
     onBook: () => void
     onMap: () => void
+    onStory: () => void
     children?: Snippet
   } = $props()
 
@@ -43,6 +44,7 @@
   <nav class="world-nav" aria-label="Interface de jeu">
     <button onclick={onMap}>Carte <kbd>M</kbd></button>
     <button onclick={onBook}>Classeur{#if pending}<span class="world-count">{pending}</span>{/if} <kbd>B</kbd></button>
+    <button onclick={onStory} aria-label="Histoire principale">Histoire</button>
     <button onclick={onPause}>Pause <kbd>Échap</kbd></button>
     {@render children?.()}
   </nav>

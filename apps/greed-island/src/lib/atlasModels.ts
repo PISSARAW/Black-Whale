@@ -1,0 +1,157 @@
+import type { Group } from 'three'
+
+export const atlasCategories = [
+  'Secteurs de l’île',
+  'Décors et intérieurs',
+  'Cartes et quiz',
+] as const
+
+export const atlasPlaces = [
+  { id: 'shiso', name: 'Prairie de départ et arbre de Shiso', category: 0 },
+  { id: 'antokiba', name: 'Antokiba', category: 0 },
+  { id: 'rubicuta', name: 'Rubicuta', category: 0 },
+  {
+    id: 'foret-antokiba-masadora',
+    name: 'Forêt et relief entre Antokiba et Masadora',
+    category: 0,
+  },
+  { id: 'village-des-faux-bandits', name: 'Village des faux bandits', category: 0 },
+  { id: 'zone-rocheuse', name: 'Zone rocheuse', category: 0 },
+  { id: 'lac-de-masadora', name: 'Lac près de Masadora', category: 0 },
+  { id: 'masadora', name: 'Masadora', category: 0 },
+  { id: 'port-de-sortie', name: 'Port de sortie de Greed Island', category: 0 },
+  { id: 'bunzen', name: 'Bunzen', category: 0 },
+  { id: 'dorias', name: 'Dorias', category: 0 },
+  { id: 'soufrabi', name: 'Soufrabi', category: 0 },
+  { id: 'aiai', name: 'Aiai', category: 0 },
+  { id: 'limeiro', name: 'Limeiro', category: 0 },
+  { id: 'salle-eta', name: 'Salle d’accueil d’Eta, corridor et escalier', category: 1 },
+  { id: 'place-concours-antokiba', name: 'Place, escaliers et panneaux de concours', category: 1 },
+  { id: 'caveau-riquewihr', name: 'Caveau de Riquewihr', category: 1 },
+  { id: 'wig-and-pen', name: 'Wig & Pen', category: 1 },
+  { id: 'amandine', name: 'Amandine', category: 1 },
+  {
+    id: 'chemin-refus-alliance',
+    name: 'Chemin bordé d’arbres du refus de l’alliance',
+    category: 1,
+  },
+  { id: 'terrasse-rubicuta', name: 'Rue pavée et terrasse de Rubicuta', category: 1 },
+  { id: 'comptoir-antokiba', name: 'Comptoir d’échange d’Antokiba', category: 1 },
+  { id: 'repaire-nickes', name: 'Repaire de l’alliance de Nickes', category: 1 },
+  { id: 'cuvette-binolt', name: 'Cuvette et secteur d’entraînement de Binolt', category: 1 },
+  { id: 'abris-coniques', name: 'Cabanes ou campements déserts', category: 1 },
+  { id: 'bourg-abandonne', name: 'Bourg abandonné', category: 1 },
+  { id: 'etapes-annoncees', name: 'Deux petites étapes annoncées', category: 1 },
+  { id: 'galerie-entrainement', name: 'Galeries d’entraînement creusées à la pelle', category: 1 },
+  { id: 'paroi-entrainement', name: 'Paroi d’entraînement nocturne', category: 1 },
+  { id: 'campement-biscuit', name: 'Campement de Biscuit près de Masadora', category: 1 },
+  { id: 'berge-masadora', name: 'Berge de l’approche de Masadora', category: 1 },
+  { id: 'lisiere-masadora', name: 'Lisière d’entraînement aux abords de Masadora', category: 1 },
+  { id: 'boutique-sorts-masadora', name: 'Boutique de cartes de sort de Masadora', category: 1 },
+  { id: 'parvis-masadora', name: 'Parvis à damier de Masadora', category: 1 },
+  { id: 'comptoir-masadora', name: 'Comptoir d’échange de Masadora', category: 1 },
+  { id: 'foret-loups', name: 'Forêt des loups sur le trajet vers le port', category: 1 },
+  {
+    id: 'bureau-quai-tour-elena',
+    name: 'Bureau du responsable du port, quai et tour d’Elena',
+    category: 1,
+  },
+  { id: 'entree-bunzen', name: 'Entrée de Bunzen', category: 1 },
+  { id: 'clairiere-abengane', name: 'Lisière et clairière du rituel', category: 1 },
+  { id: 'casino-dorias', name: 'Casino et salle des machines à sous', category: 1 },
+  { id: 'tourelles-dorias', name: 'Édifice à tourelles et chemin boisé de Dorias', category: 1 },
+  { id: 'arbre-lucane-blanc', name: 'Grand arbre du lucane blanc', category: 1 },
+  { id: 'manoir-poudre-d-or', name: 'Manoir de la Fille à la poudre d’or', category: 1 },
+  { id: 'ville-bilan-collecte', name: 'Ville du bilan de collecte', category: 1 },
+  {
+    id: 'plaine-echange-tsezguerra',
+    name: 'Plaine de l’échange entre Tsezguerra et les Bombers',
+    category: 1,
+  },
+  {
+    id: 'reunion-contre-genthru',
+    name: 'Site de réunion de l’alliance contre Genthru',
+    category: 1,
+  },
+  { id: 'bar-bopobo', name: 'Rues de l’enquête et bar de Bopobo', category: 1 },
+  { id: 'poissonnerie-soufrabi', name: 'Commerce de poisson de Soufrabi', category: 1 },
+  { id: 'fontaine-soufrabi', name: 'Place à fontaine de Soufrabi', category: 1 },
+  {
+    id: 'phare-razor',
+    name: 'Phare fortifié, gymnase et salle de balle au prisonnier',
+    category: 1,
+  },
+  { id: 'grotte-dieu-mer', name: 'Entrée de la Grotte du dieu de la mer', category: 1 },
+  { id: 'rive-hisoka', name: 'Plan d’eau où le groupe retrouve Hisoka', category: 1 },
+  { id: 'salon-goreinu', name: 'Restaurant du recrutement et front d’eau nocturne', category: 1 },
+  { id: 'rive-tsezguerra', name: 'Rive du rendez-vous avec Tsezguerra', category: 1 },
+  {
+    id: 'approche-aiai',
+    name: 'Approche d’Aiai et bâtiment de la quête de la princesse',
+    category: 1,
+  },
+  { id: 'rivage-brigade', name: 'Rivage abordé par la Brigade fantôme', category: 1 },
+  {
+    id: 'foret-hisoka-brigade',
+    name: 'Forêt du rendez-vous d’Hisoka et de la Brigade',
+    category: 1,
+  },
+  { id: 'poste-goreinu', name: 'Poste d’observation de Goreinu', category: 1 },
+  {
+    id: 'canyon-soufrabi',
+    name: 'Canyon de préparation et de confrontation près de Soufrabi',
+    category: 1,
+  },
+  { id: 'foret-poursuite', name: 'Forêt de la poursuite et bifurcation', category: 1 },
+  { id: 'sites-des-duels', name: 'Terrains des duels et piège souterrain de Gon', category: 1 },
+  { id: 'lisiere-aiai', name: 'Chemin de lisière et clairière aux abords d’Aiai', category: 1 },
+  { id: 'plage-biscuit-bara', name: 'Plage du duel de Biscuit et Bara', category: 1 },
+  { id: 'hameau-killua-sub', name: 'Hameau sur pilotis du duel de Killua et Sub', category: 1 },
+  { id: 'terrain-quiz', name: 'Terrain herbeux du quiz', category: 1 },
+  { id: 'chateau-limeiro', name: 'Château et salle de Dwun et List', category: 1 },
+  { id: 'piece-choix-cartes', name: 'Pièce où sont choisies les trois cartes', category: 1 },
+  { id: 'promontoire-ging', name: 'Promontoire du souvenir de Ging', category: 1 },
+  { id: 'jardin-dieu-montagne', name: 'Jardin du dieu de la montagne', category: 2 },
+  { id: 'village-de-l-ancien', name: 'Village de l’ancien', category: 2 },
+  { id: 'source-thermale', name: 'Source thermale pour la peau', category: 2 },
+  { id: 'cavite-disparition', name: 'Cavité de la disparition', category: 2 },
+  { id: 'source-alcool', name: 'Source qui produit de l’alcool', category: 2 },
+  { id: 'etang-mysterieux', name: 'Étang mystérieux', category: 2 },
+  { id: 'arbre-recoltes', name: 'Arbre des récoltes abondantes', category: 2 },
+  { id: 'boutique-vengeance', name: 'Boutique de la vengeance', category: 2 },
+  { id: 'studio-photo', name: 'Studio photo des souvenirs', category: 2 },
+  { id: 'agence-refuges', name: 'Agence des refuges', category: 2 },
+  { id: 'videoclub-secrets', name: 'Vidéoclub des secrets', category: 2 },
+  { id: 'ecole-langues', name: 'École de langues express', category: 2 },
+  { id: 'cabine-medicale', name: 'Cabine de bilan médical', category: 2 },
+  { id: 'club-roi', name: 'Club du roi', category: 2 },
+  { id: 'restaurant-virtuel', name: 'Restaurant virtuel', category: 2 },
+] as const
+
+export type AtlasPlaceId = (typeof atlasPlaces)[number]['id']
+const models = import.meta.glob<{ build: () => Group }>('./three/atlasPlaces/*.ts')
+
+export function hasAtlasModel(id: AtlasPlaceId) {
+  return Object.hasOwn(models, `./three/atlasPlaces/${id}.ts`)
+}
+
+export function loadAtlasModel(id: AtlasPlaceId) {
+  return models[`./three/atlasPlaces/${id}.ts`]?.()
+}
+
+export const atlasModelForLandmark: Readonly<Record<string, AtlasPlaceId>> = {
+  shiso: 'shiso',
+  lookout: 'antokiba',
+  rubicuta: 'rubicuta',
+  rock: 'zone-rocheuse',
+  pool: 'masadora',
+  lake: 'lac-de-masadora',
+  quay: 'port-de-sortie',
+  dorias: 'dorias',
+  soufrabi: 'soufrabi',
+  aiai: 'aiai',
+  bunzen: 'bunzen',
+  limeiro: 'limeiro',
+  bridge: 'chateau-limeiro',
+  shrine: 'chateau-limeiro',
+}

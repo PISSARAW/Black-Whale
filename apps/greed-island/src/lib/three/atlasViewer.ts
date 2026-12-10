@@ -1,0 +1,108 @@
+import * as THREE from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { disposeMeshes } from './disposeMeshes'
+
+export function makeAtlasViewer(canvas: HTMLCanvasElement, model: THREE.Group) {
+  const bounds = new THREE.Box3().setFromObject(model)
+  if (bounds.isEmpty()) throw new Error('Empty atlas scene')
+  const sphere = bounds.getBoundingSphere(new THREE.Sphere())
+  const radius = Math.max(sphere.radius, 0.1)
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false })
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+  renderer.setClearColor('#162322')
+  renderer.outputColorSpace = THREE.SRGBColorSpace
+  const scene = new THREE.Scene()
+  scene.add(model, new THREE.HemisphereLight('#fff0d9', '#63746e', 2.2))
+  const key = new THREE.DirectionalLight('#fff3dd', 2.1)
+  key.position.set(-5, 8, 6)
+  const fill = new THREE.DirectionalLight('#accdd6', 0.55)
+  fill.position.set(6, 4, -5)
+  scene.add(key, fill)
+
+  const camera = new THREE.PerspectiveCamera(42, 1, radius / 300, radius * 30)
+  camera.position.copy(sphere.center).addScaledVector(new THREE.Vector3(1, 0.72, 1.4), radius * 2)
+  const controls = new OrbitControls(camera, canvas)
+  controls.target.copy(sphere.center)
+  controls.enablePan = false
+  controls.minPolarAngle = Math.PI / 12
+  controls.maxPolarAngle = Math.PI * 0.49
+  controls.minDistance = radius * 0.8
+  controls.maxDistance = radius * 18
+  const direction = new THREE.Vector3(1, 0.72, 1.4).normalize()
+  const horizontal = new THREE.Vector3(0, 1, 0).cross(direction).normalize()
+  const vertical = direction.clone().cross(horizontal)
+  let frame = 0
+  let initial = true
+
+  function draw() {
+    if (frame) return
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      renderer.render(scene, camera)
+    })
+  }
+
+  function reset() {
+    const verticalLimit = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.84
+    const horizontalLimit = verticalLimit * camera.aspect
+    let distance = radius * 1.25
+    for (const x of [bounds.min.x, bounds.max.x]) {
+      for (const y of [bounds.min.y, bounds.max.y]) {
+        for (const z of [bounds.min.z, bounds.max.z]) {
+          const point = new THREE.Vector3(x, y, z).sub(sphere.center)
+          distance = Math.max(
+            distance,
+            point.dot(direction) +
+              Math.max(
+                Math.abs(point.dot(horizontal)) / horizontalLimit,
+                Math.abs(point.dot(vertical)) / verticalLimit,
+              ),
+          )
+        }
+      }
+    }
+    camera.position.copy(sphere.center).addScaledVector(direction, distance)
+    controls.update()
+    draw()
+  }
+
+  const observer = new ResizeObserver(([entry]) => {
+    const { width, height } = entry.contentRect
+    if (width < 1 || height < 1) return
+    camera.aspect = width / height
+    camera.updateProjectionMatrix()
+    renderer.setSize(width, height, false)
+    if (initial) {
+      initial = false
+      reset()
+    }
+    draw()
+  })
+  controls.addEventListener('change', draw)
+  observer.observe(canvas)
+
+  return {
+    reset,
+    turn(amount: number) {
+      const offset = camera.position.clone().sub(controls.target)
+      offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), amount)
+      camera.position.copy(controls.target).add(offset)
+      controls.update()
+    },
+    zoom(factor: number) {
+      const offset = camera.position.clone().sub(controls.target)
+      offset.setLength(
+        THREE.MathUtils.clamp(offset.length() * factor, controls.minDistance, controls.maxDistance),
+      )
+      camera.position.copy(controls.target).add(offset)
+      controls.update()
+    },
+    dispose() {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      controls.dispose()
+      disposeMeshes(scene)
+      renderer.dispose()
+    },
+  }
+}

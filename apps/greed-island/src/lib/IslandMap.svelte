@@ -1,0 +1,163 @@
+<script lang="ts">
+  import { onDestroy } from 'svelte'
+  import { SvelteSet } from 'svelte/reactivity'
+  import PlayableMap from './PlayableMap.svelte'
+  import { islandWidth, islandDepth } from './geography'
+  import { bridgeIsClear, type IslandEffect } from './interactionEffect'
+  import { places, type PlaceId } from './island'
+  import { distance, routeTo, stepToward, walk, walkable, type Point } from './terrain'
+
+  let {
+    position,
+    bridgeOpen,
+    effect,
+    onMove,
+    onInteract,
+    onBlocked,
+    onSector,
+  }: {
+    position: Point
+    bridgeOpen: boolean
+    effect: IslandEffect | undefined
+    onMove: (point: Point) => void
+    onInteract: () => void
+    onBlocked: (message: string) => void
+    onSector: (id: string) => void
+  } = $props()
+
+  const directions: Record<string, Point> = {
+    ArrowLeft: { x: -1, y: 0 },
+    ArrowRight: { x: 1, y: 0 },
+    ArrowUp: { x: 0, y: -1 },
+    ArrowDown: { x: 0, y: 1 },
+    KeyA: { x: -1, y: 0 },
+    KeyD: { x: 1, y: 0 },
+    KeyW: { x: 0, y: -1 },
+    KeyS: { x: 0, y: 1 },
+  }
+
+  const heldKeys = new SvelteSet<string>()
+  let path: Point[] = []
+  let frame = 0
+  let previousTime: number | undefined
+
+  function direction() {
+    let x = 0
+    let y = 0
+    for (const key of heldKeys) {
+      x += directions[key].x
+      y += directions[key].y
+    }
+    return { x: Math.sign(x), y: Math.sign(y) }
+  }
+
+  function advance(seconds: number, time: number) {
+    const bridgeClear = bridgeIsClear(bridgeOpen, effect, time)
+    const input = direction()
+    if (input.x || input.y) {
+      const target = { x: position.x + input.x, y: position.y + input.y * (3 / 2) }
+      return walk(position, stepToward(position, target, seconds), bridgeClear)
+    }
+
+    const target = path[0]
+    if (!target) return position
+
+    const next = stepToward(position, target, seconds)
+    if (bridgeOpen && !bridgeClear && !walkable(next, false)) return position
+    if (next === target) path.shift()
+    return next
+  }
+
+  function tick(time: number) {
+    frame = 0
+    const elapsed = Math.min((time - (previousTime ?? time)) / 1000, 0.04)
+    const next = advance(elapsed, time)
+    if (distance(position, next) > 0.001) onMove(next)
+
+    if (heldKeys.size || path.length) {
+      previousTime = time
+      wake()
+    } else {
+      previousTime = undefined
+    }
+  }
+
+  function wake() {
+    if (!frame) frame = requestAnimationFrame(tick)
+  }
+
+  function stop() {
+    if (frame) cancelAnimationFrame(frame)
+    frame = 0
+    previousTime = undefined
+    heldKeys.clear()
+    path = []
+  }
+
+  onDestroy(stop)
+
+  function isMapInput(event: KeyboardEvent) {
+    return event.target instanceof Element && Boolean(event.target.closest('[data-map-controls]'))
+  }
+
+  function keydown(event: KeyboardEvent) {
+    if (isMapInput(event)) return
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (event.key.toLowerCase() === 'e' && !event.repeat) onInteract()
+    if (!Object.hasOwn(directions, event.code)) return
+
+    event.preventDefault()
+    if (!event.repeat) {
+      path = []
+      heldKeys.add(event.code)
+      wake()
+    }
+  }
+
+  function keyup(event: KeyboardEvent) {
+    heldKeys.delete(event.code)
+  }
+
+  export function walkTo(point: Point) {
+    const route = routeTo(position, point, bridgeIsClear(bridgeOpen, effect, performance.now()))
+    heldKeys.clear()
+    path = route ?? []
+    if (route) wake()
+    else onBlocked('Ce terrain est impraticable.')
+  }
+
+  function terrainClick(event: MouseEvent & { currentTarget: HTMLButtonElement }) {
+    if (event.detail === 0) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    walkTo({
+      x: ((event.clientX - rect.left) / rect.width) * islandWidth,
+      y: ((event.clientY - rect.top) / rect.height) * islandDepth,
+    })
+  }
+
+  function choosePlace(id: PlaceId) {
+    const { x, y } = places[id]
+    walkTo({ x, y })
+  }
+
+  function travelTo(id: PlaceId) {
+    const { x, y } = places[id]
+    if (!walkable({ x, y }, bridgeIsClear(bridgeOpen, effect, performance.now()))) {
+      onBlocked('La destination est inaccessible.')
+      return
+    }
+    stop()
+    onMove({ x, y })
+  }
+</script>
+
+<svelte:window onkeydown={keydown} onkeyup={keyup} onblur={stop} />
+
+<PlayableMap
+  {position}
+  {bridgeOpen}
+  onWalk={choosePlace}
+  onTravel={travelTo}
+  {onSector}
+  onTerrain={terrainClick}
+/>

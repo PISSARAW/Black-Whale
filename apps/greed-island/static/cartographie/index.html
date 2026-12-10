@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte générale · Explore Greed Island</title>
+  <link rel="stylesheet" href="./atlas.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Vues de l’atlas">
+      <a href="./index.html" aria-current="page">Carte générale</a>
+      <a href="./secteurs.html">Plans des secteurs</a>
+      <a href="../lieux">Lieux en 3D</a>
+    </nav>
+<div id="greed-atlas">
+  <h1>Greed Island</h1>
+  <div class="atlas-layout">
+    <div class="atlas-map" aria-label="Carte de Greed Island, nord en haut">
+      <svg viewBox="0 0 760 1060" preserveAspectRatio="none" role="img" aria-labelledby="gi-title gi-description">
+        <title id="gi-title">Contour de Greed Island au chapitre 134</title>
+        <desc id="gi-description">Le contour du manga entoure une concentration de repères au centre-sud. Les tirets signalent les localisations approximatives. Le sélecteur donne accès aux repères et à leurs sources.</desc>
+        <defs>
+          <pattern id="gi-grid" width="95" height="95" patternUnits="userSpaceOnUse"><path d="M95 0H0V95" fill="none" stroke="var(--foreground)" stroke-opacity=".14" stroke-width="1"/></pattern>
+          <pattern id="gi-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V10" stroke="var(--orange)" stroke-opacity=".33" stroke-width="2"/></pattern>
+        </defs>
+        <rect width="760" height="1060" class="gi-sea"/>
+        <rect width="760" height="1060" fill="url(#gi-grid)"/>
+        <use href="./contour.svg#gi-coast" class="gi-land"/>
+        <g transform="translate(-160 -142)">
+          <path class="gi-relief" d="M466 809l7-10 7 9m2 1 7-11 8 10m-3 5 7-10 7 9m0 1 8-11 8 9m0 0 7-9 7 8m1 1 7-10 7 8m1 0 7-6 7 7m-100 10 7-11 7 9m2 3 6-10 8 7m-16 13 7-9 6 8m-19 9 6-9 8 8"/>
+          <path class="gi-lake" d="M511 666l10-6 13 1 7 7-6 9 5 3 5-6 4 11-2 8-12 9-14-4-10-12-2-10z"/>
+          <path id="gi-route" class="gi-uncertain" d="M496 859 500 839 498 821C510 798 539 754 532 716Q517 688 490 676"/>
+          <path id="gi-port-direction" class="gi-uncertain" d="M486 674H398m0 0 11-8m-11 8 11 8"/>
+          <ellipse id="gi-port-zone" class="gi-zone" cx="424" cy="752" rx="26" ry="32"/>
+          <path id="gi-dorias-direction" class="gi-uncertain" d="M500 865Q500 887 508 908m0 0-13-7m13 7 3-13"/>
+          <g id="gi-markers"></g>
+        </g>
+        <path d="M38 102V61m-9 13 9-13 9 13" class="gi-instrument"/>
+        <path d="M620 987v-10m0 5h113m0 5v-10m-56.5 10v-10" class="gi-instrument"/>
+      </svg>
+      <span class="gi-north" aria-hidden="true">N</span>
+      <span class="gi-scale" aria-hidden="true">60 km</span>
+      <div id="gi-callouts"></div>
+    </div>
+    <div class="atlas-notes">
+      <label class="form-label" for="gi-location">Lieu ou secteur</label>
+      <select class="form-select" id="gi-location"></select>
+      <div class="gi-detail" aria-live="polite">
+        <p id="gi-certainty" class="text-small"></p>
+        <p id="gi-detail"></p>
+        <a id="gi-source" target="_blank" rel="noreferrer"></a>
+        <a id="gi-model" hidden>Ouvrir la maquette 3D</a>
+      </div>
+      <ul class="gi-legend text-small" aria-label="Légende">
+        <li><i class="gi-known"></i> Position lue sur la carte</li>
+        <li><i class="gi-estimate"></i> Direction, secteur ou report approximatif</li>
+        <li><i class="gi-unknown"></i> Repère dessiné, identité incertaine</li>
+      </ul>
+      <p class="text-small text-muted">Tome 14, ch. 134, p. 106–107, 110 et 117.</p>
+    </div>
+  </div>
+</div>
+<style>
+  #greed-atlas .atlas-layout {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:calc(var(--font-size-base) * 1.15);margin-top:calc(var(--font-size-base) * .55);align-items:start}
+  #greed-atlas .atlas-map {position:relative;min-width:0;aspect-ratio:760/1060}
+  #greed-atlas .atlas-map svg {display:block;width:100%;height:100%}
+  #greed-atlas .atlas-notes {display:grid;gap:calc(var(--font-size-base) * .62)}
+  #greed-atlas .gi-detail {display:grid;gap:calc(var(--font-size-base) * .42);min-height:8em;align-content:start}
+  #greed-atlas #gi-certainty {font-weight:500; color:var(--muted-foreground)}
+  #greed-atlas #gi-source {justify-self:start}
+  #greed-atlas .gi-sea {fill:color-mix(in srgb,var(--blue) 9%,var(--background))}
+  #greed-atlas .gi-land {fill:color-mix(in srgb,var(--green) 18%,var(--background));stroke:color-mix(in srgb,var(--green) 52%,var(--foreground));stroke-width:1.75;stroke-linejoin:round}
+  #greed-atlas .gi-relief {fill:none;stroke:var(--muted-foreground);stroke-width:1.7;stroke-linejoin:round}
+  #greed-atlas .gi-lake {fill:color-mix(in srgb,var(--blue) 34%,var(--background));stroke:var(--blue);stroke-width:1.7}
+  #greed-atlas .gi-uncertain {fill:none;stroke:var(--orange);stroke-width:2.4;stroke-dasharray:6 6}
+  #greed-atlas .gi-zone {fill:url(#gi-hatch);stroke:var(--orange);stroke-width:2;stroke-dasharray:5 4}
+  #greed-atlas .gi-instrument {fill:none;stroke:var(--foreground);stroke-width:2}
+  #greed-atlas .gi-mark {stroke:var(--background);stroke-width:2.7;fill:var(--foreground)}
+  #greed-atlas .gi-mark.estimate {fill:var(--background);stroke:var(--orange);stroke-width:3}
+  #greed-atlas .gi-mark.unknown {fill:var(--muted-foreground)}
+  #greed-atlas .gi-focus {stroke:var(--orange);stroke-width:3;fill:none}
+  #greed-atlas .gi-north, #greed-atlas .gi-scale, #greed-atlas .gi-caption {position:absolute;color:var(--foreground);pointer-events:none}
+  #greed-atlas .gi-north {top:1.1%;left:5%;transform:translateX(-50%)}
+  #greed-atlas .gi-scale {bottom:2.2%;right:3.55%}
+  #greed-atlas .gi-caption {transform:translateY(-50%);white-space:nowrap;line-height:1;text-shadow:0 0 3px var(--background),0 0 4px var(--background),0 0 5px var(--background)}
+  #greed-atlas .gi-caption.left {transform:translate(-100%,-50%)}
+  #greed-atlas button.gi-caption {pointer-events:auto;background:none;border:0;padding:0;cursor:pointer}
+  #greed-atlas button.gi-caption:hover {text-decoration:underline}
+  #greed-atlas .gi-mark {cursor:pointer}
+  #greed-atlas .gi-legend {display:grid;gap:.45em;padding:0;margin:0;list-style:none}
+  #greed-atlas .gi-legend li {display:flex;align-items:center;gap:.5em}
+  #greed-atlas .gi-legend i {width:.7em;height:.7em;flex:none;box-sizing:border-box}
+  #greed-atlas .gi-known {background:var(--foreground);border-radius:50%}
+  #greed-atlas .gi-estimate {border:1px dashed var(--orange);border-radius:50%}
+  #greed-atlas .gi-unknown {background:var(--muted-foreground);transform:rotate(45deg)}
+  @media(max-width:600px) {#greed-atlas .atlas-layout {grid-template-columns:1fr} #greed-atlas .gi-detail {min-height:0}}
+  @media(max-width:390px) {#greed-atlas .gi-caption.supplementary {display:none}}
+</style>
+<script>
+  (() => {
+    const root = document.getElementById('greed-atlas');
+    const select = root.querySelector('#gi-location');
+    const markers = root.querySelector('#gi-markers');
+    const callouts = root.querySelector('#gi-callouts');
+    const certainty = root.querySelector('#gi-certainty');
+    const detail = root.querySelector('#gi-detail');
+    const source = root.querySelector('#gi-source');
+    const model = root.querySelector('#gi-model');
+    const modelForPlace = {
+      'Antokiba': 'antokiba', 'Arbre de Shiso': 'shiso', 'Rubicuta': 'rubicuta',
+      'Masadora': 'masadora', 'Lac de l’itinéraire': 'lac-de-masadora', 'Port de sortie': 'port-de-sortie',
+      'Forêt, relief et zone rocheuse': 'zone-rocheuse', 'Dorias': 'dorias', 'Soufrabi': 'soufrabi',
+      'Plage de Soufrabi': 'plage-biscuit-bara', 'Hameau sur pilotis de Killua et Sub': 'hameau-killua-sub',
+      'Rive du rendez-vous avec Tsezguerra': 'rive-tsezguerra', 'Canyon près de Soufrabi': 'canyon-soufrabi',
+      'Forêt des loups vers le port': 'foret-loups', 'Galeries de la zone rocheuse': 'galerie-entrainement',
+      'Parvis de Masadora': 'parvis-masadora', 'Lisière de Masadora': 'lisiere-masadora', 'Berge avant Masadora': 'berge-masadora',
+      'Tourelles et chemin de Dorias': 'tourelles-dorias', 'Ville du bilan de collecte': 'ville-bilan-collecte',
+      'Restaurant du recrutement': 'salon-goreinu', 'Bunzen': 'bunzen', 'Aiai': 'aiai', 'Limeiro': 'limeiro',
+    };
+    const manga134 = 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-134/chapter/10315';
+    const manga = n => `https://www.viz.com/shonenjump/hunter-x-hunter-chapter-${n}/chapter/${10181 + n}`;
+    const states = {known:'Position lue sur la carte',estimate:'Position approximative',unknown:'Identité incertaine',relative:'Rattachement local',unplaced:'Position indéterminée'};
+    const places = [
+      {name:'Antokiba', point:[498,822], tag:[522,817], status:'known', details:'Le nom et le symbole figurent sur la carte générale. La ville est au nord immédiat de Shiso.', ref:'Ch. 134, p. 106', url:manga134},
+      {name:'Arbre de Shiso', point:[500,839], tag:[523,846], status:'known', details:'Point de départ, au pied de la zone de relief. Le losange figure sur la carte générale et sur le détail de Rubicuta. Le plan de Ging avec Gon bébé montre le bâtiment depuis un promontoire rocheux, probablement dans les environs (2011, ép. 76, 00:08). Goreinu a aussi un poste en hauteur avec vue sur la tour (ch. 174).', ref:'Ch. 134, p. 106 et 110', url:manga134},
+      {name:'Rubicuta', point:[490,860], tag:[476,878], side:'left', status:'known', details:'La ville est nommée sur le cadrage de Shalnark, au sud-sud-ouest de l’arbre. Le report sur le grand contour est approximatif. La Brigade se retrouve dans un quartier pavé. L’OVA montre un grand bâtiment illuminé près de la balustrade.', ref:'Ch. 134, p. 110 et OVA 76, 15:36', url:manga134},
+      {name:'Masadora', point:[489,676], tag:[472,647], side:'left', status:'estimate', details:'Le marchand donne environ 80 km plein nord après le relief, puis un contournement du lac par le nord-ouest. Le point rouge de l’épisode 62 confirme que Masadora est à l’ouest du petit lac. Le report reste approximatif.', ref:'Ch. 134, p. 107 et 117', url:manga134},
+      {name:'Lac de l’itinéraire', point:[530,681], tag:[549,686], short:'Lac sans nom', status:'estimate', details:'Le petit plan d’eau figure sur la p. 117. Son report sur le grand contour dépend du raccord entre les deux cadrages.', ref:'Ch. 134, p. 107 et 117', url:manga134},
+      {name:'Port de sortie', area:[424,752], tag:[411,780], short:'Port ?', status:'estimate', details:'Le manga indique environ 50 km vers l’ouest. La version 2011 entoure un point sur la rive intérieure de la baie occidentale. La zone hachurée reporte ce secteur sur le contour du manga. Le manga montre un passage boisé entre Masadora et le quai.', ref:'2011, ép. 65 vers 06:24', url:'https://www.ntv.co.jp/hunterhunter/story/065.html'},
+      {name:'Forêt, relief et zone rocheuse', area:[515,789], status:'estimate', details:'Le groupe franchit le relief, rencontre les villageois malades puis les monstres du canyon. Le tracé pointillé exprime la succession. Les haltes et les galeries percées ne sont pas fixées.', ref:'Ch. 134–136, route vers Masadora', url:manga(135)},
+      {name:'Dorias', area:[508,908], status:'estimate', details:'Biscuit emmène Gon et Killua au sud à partir du point de départ. La flèche indique la direction du trajet. À Dorias, une silhouette à tourelles domine le chemin boisé. Le casino et les tourelles restent sans position sur le contour.', ref:'Ch. 150–151, trajet puis casino', url:manga(150)},
+      {name:'Deux repères entre Antokiba et le lac', point:[510,740], extra:[515,775], status:'unknown', details:'Deux petits lieux sont dessinés entre le lac et le relief. Le dialogue annonce aussi deux haltes, mais leur correspondance reste ouverte.', ref:'Ch. 134, p. 107 et 117', url:manga134},
+      {name:'Repère oriental anonyme', point:[700,776], tag:[714,758], short:'?', status:'unknown', details:'Un petit symbole figure à l’est sur le détail. Son nom et sa fonction demandent une lecture plus nette.', ref:'Ch. 134, p. 117', url:manga134},
+      {name:'Soufrabi', status:'unplaced', details:'La ville est sur le littoral, avec le phare et la grotte du dieu de la mer. Killua situe le canyon de préparation à proximité. Le secteur de côte reste indéterminé.', ref:'Ch. 155–156, 169, 174 et 177', url:manga(155)},
+      {name:'Plage de Soufrabi', status:'relative', details:'Biscuit emmène Bara à Soufrabi. En 2011, un même plan montre la plage, la courbe du rivage et la ville. La plage est visible à l’échelle de Soufrabi.', ref:'Ch. 177, p. 28–29 et 2011, ép. 73', url:manga(177)},
+      {name:'Hameau sur pilotis de Killua et Sub', status:'unplaced', details:'Des huttes à toits coniques, montées sur pilotis, bordent le terrain du duel. Le hameau apparaît dans le manga et les deux animés. Son nom reste inconnu.', ref:'Ch. 178, p. 39 · OVA 89, 13:04 · 2011, ép. 73, 17:13', url:manga(178)},
+      {name:'Rive du rendez-vous avec Tsezguerra', status:'relative', details:'Le manga montre la négociation au bord de l’eau, puis cadre le phare au-delà de la lisière. La rive se rattache à Soufrabi par cette ligne de vue.', ref:'Ch. 160, p. 130–131 et OVA 83, 17:19', url:manga(160)},
+      {name:'Canyon près de Soufrabi', status:'relative', details:'Killua situe son groupe près de Soufrabi. Les Bombers les rejoignent dans le canyon. La distance, la direction et le lien avec le canyon de Binolt restent ouverts.', ref:'Ch. 174, p. 174 et ch. 175', url:manga(174)},
+      {name:'Forêt des loups vers le port', status:'relative', details:'Le trio traverse ce bois après avoir demandé son chemin à Masadora. Le bois appartient à l’itinéraire du port, à une distance inconnue des deux lieux.', ref:'Ch. 146, p. 108–112', url:manga(146)},
+      {name:'Galeries de la zone rocheuse', status:'relative', details:'Le manga cadre des passages dans deux masses distinctes. Les 5 km annoncés décrivent l’avancée de la journée. Les emplacements précis des galeries restent ouverts.', ref:'Ch. 141, p. 23 · OVA 79, 08:53 · 2011, ép. 64, 07:04', url:manga(141)},
+      {name:'Parvis de Masadora', status:'relative', details:'La place à damier mène à la boutique de sorts. Elle est bordée de pavillons ronds, de tours et de figures suspendues.', ref:'Ch. 151, p. 194–197', url:manga(151)},
+      {name:'Lisière de Masadora', status:'relative', details:'Depuis la clairière d’entraînement, le manga montre les tours de Masadora derrière la forêt. Le chapitre situe le décor aux abords de la ville.', ref:'Ch. 147, p. 129', url:manga(147)},
+      {name:'Berge avant Masadora', status:'relative', details:'La série 2011 montre cette berge peu avant les tours de Masadora. Son identité avec le lac de la carte reste à établir.', ref:'2011, ép. 63, 18:52–18:58', url:'https://www.ntv.co.jp/hunterhunter/story/063.html'},
+      {name:'Tourelles et chemin de Dorias', status:'relative', details:'Le manga cadre les tourelles derrière le chemin boisé. En OVA, la façade à tourelles précède le plan des machines à sous. La fonction de l’édifice reste ouverte.', ref:'Ch. 151, p. 191 et OVA 81, 18:47–18:53', url:manga(151)},
+      {name:'Ville du bilan de collecte', status:'unplaced', details:'Une vue urbaine introduit la discussion sur la suite de la collecte, dans le manga et l’OVA. Le nom de la ville reste ouvert.', ref:'Ch. 152, p. 9 et OVA 82, 03:19–03:28', url:manga(152)},
+      {name:'Restaurant du recrutement', status:'unplaced', details:'Le manga et l’OVA ouvrent sur un front d’eau nocturne avec une tour à horloge, puis montrent le groupe autour d’une table. Le nom de la ville reste ouvert.', ref:'Ch. 158, p. 97 et OVA 83, 07:53–08:05', url:manga(158)},
+      {name:'Bunzen', status:'unplaced', details:'Abengane arrive sur le chemin entre deux piliers avant de gagner la forêt. L’entrée et le lieu du rituel sont liés à Bunzen. La position de la ville reste ouverte.', ref:'Ch. 147', url:manga(147)},
+      {name:'Aiai', status:'unplaced', details:'La visite vient après la rencontre d’Hisoka au bord de l’eau. Le chemin sous le ballon en cœur et la lisière où passe Tsezguerra décrivent les abords de la ville. Sa position sur l’île reste ouverte.', ref:'Ch. 158–159', url:manga(159)},
+      {name:'Limeiro', status:'unplaced', details:'Le château domine la ville. Killua atteint ses abords par un sort de déplacement. Après le banquet, le choix des trois cartes se fait dans une pièce distincte à l’intérieur.', ref:'Ch. 183–184', url:manga(183)},
+      {name:'Autres sites et lieux de cartes', status:'unplaced', details:'Le relevé inclut le manoir de la Fille à la poudre d’or, les sites naturels et les locaux décrits par les cartes de service, dont le studio photo, le vidéoclub, le club et le restaurant virtuel.', ref:'Catalogue Nippon TV', url:'https://www.ntv.co.jp/hunterhunter/dictionary/gi.html'},
+    ];
+    const svgNS = 'http://www.w3.org/2000/svg';
+    function choose(place, index) {
+      select.value = String(index);
+      show(place);
+    }
+    function mark(place, point, index) {
+      const unknown = place.status === 'unknown';
+      const item = document.createElementNS(svgNS, unknown ? 'rect' : 'circle');
+      const [x,y] = point;
+      if (unknown) {
+        item.setAttribute('x', String(x - 5));item.setAttribute('y', String(y - 5));
+        item.setAttribute('width','10');item.setAttribute('height','10');
+        item.setAttribute('transform',`rotate(45 ${x} ${y})`);
+      } else {
+        item.setAttribute('cx',String(x));item.setAttribute('cy',String(y));item.setAttribute('r','6.5');
+      }
+      item.setAttribute('class', `gi-mark ${place.status}`);
+      item.addEventListener('click', () => choose(place, index));
+      markers.append(item);
+    }
+    places.forEach((place, index) => {
+      select.add(new Option(place.name, String(index)));
+      if (place.point) mark(place,place.point,index);
+      if (place.extra) mark(place,place.extra,index);
+      if (place.tag) {
+        const label = document.createElement('button');
+        label.type = 'button';
+        label.setAttribute('aria-label', place.name);
+        const supplementary = place.status === 'unknown' || place.name === 'Lac de l’itinéraire';
+        label.className = `gi-caption text-small ${place.side || ''} ${supplementary ? 'supplementary' : ''}`;
+        label.style.left = `${(place.tag[0] - 160) / 760 * 100}%`;
+        label.style.top = `${(place.tag[1] - 142) / 1060 * 100}%`;
+        label.textContent = place.short || place.name;
+        label.addEventListener('click', () => choose(place, index));
+        callouts.append(label);
+      }
+    });
+    const focus = document.createElementNS(svgNS,'circle');
+    focus.setAttribute('class','gi-focus'); focus.setAttribute('r','13'); markers.append(focus);
+    function show(place) {
+      const modelId = modelForPlace[place.name];
+      model.hidden = !modelId;
+      if (modelId) model.href = '../lieux?lieu=' + encodeURIComponent(modelId);
+      certainty.textContent=states[place.status];
+      detail.textContent=place.details;
+      source.textContent=place.ref;
+      source.href=place.url;
+      const position=place.point || place.area;
+      focus.style.display=position ? '' : 'none';
+      if (position) {
+        focus.setAttribute('cx',String(position[0]));focus.setAttribute('cy',String(position[1]));
+      }
+    }
+    select.value = '0';
+    show(places[0]);
+    select.addEventListener('change', () => show(places[Number(select.value)]));
+  })();
+</script>
+
+  </main>
+</body>
+</html>

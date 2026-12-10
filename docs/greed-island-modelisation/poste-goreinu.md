@@ -1,0 +1,23 @@
+# Poste d’observation de Goreinu
+
+Goreinu surveille le groupe de Genthru au pied de la tour de Shiso. Son point d’observation domine visuellement la prairie. La tour, ses pilotis et son toit secondaire servent de repères communs pour aligner les vues. La distance, l’altitude et l’azimut du poste restent ouverts. [Relevé cartographique](../greed-island-reperes-canon.md) · [Dossier de Shiso](shiso.md)
+
+## Vues vérifiées
+
+| Source                                   | Repères visibles                                                                                                                                                                                                                                                                                   |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Manga, ch. 174, p. 169                   | La vue circulaire cadre le bâtiment entier avec les silhouettes au pied des pilotis. Le contrechamp montre une longue-vue à trépied, Goreinu assis en retrait d’une portion de muret appareillé et de la végétation de bordure. Le champ pris derrière son épaule place la prairie au-delà du mur. |
+| Manga, ch. 174, p. 173                   | La plongée cadre Goreinu assis, le trépied et son aire de travail entre le relief ou le feuillage du premier plan et un retour de maçonnerie. Le dernier cadre circulaire retrouve la tour et le départ du groupe.                                                                                 |
+| OVA, ép. 88, 07:34 et 07:42              | Gros plan de la longue-vue sombre, puis plongée sur Goreinu installé au bord de l’herbe. Un bloc gris et un sac clair occupent le premier plan près de lui.                                                                                                                                        |
+| OVA, ép. 88, 07:50 et 08:07              | Contre-plongée avec frondaisons en bas du champ et ciel bleu. À 08:07, le contrechamp large aligne les sacs, le sol herbeux et la murette sombre au premier plan, puis la prairie et l’horizon dégagé. Un élément clair dallé est visible près de la bordure.                                      |
+| Série 2011, ép. 73, 02:22–02:26 et 02:40 | La vue circulaire cadre Shiso sur l’herbe avec un horizon lointain. Le contrechamp montre Goreinu et sa longue-vue dorée contre un grand tronc vertical, dans une lumière filtrée par les feuilles.                                                                                                |
+| Série 2011, ép. 73, 04:23–04:30          | Nouveau plan de la tour dans la longue-vue. Goreinu se redresse parmi les frondaisons et regarde en direction de la prairie. Un bord sombre entre en bas du dernier champ, dont l’étendue et le matériau restent ouverts.                                                                          |
+
+[VIZ, ch. 174](https://www.viz.com/shonenjump/hunter-x-hunter-chapter-174/chapter/10355) · [Nippon Animation, fiche de l’OVA](https://www.nippon-animation.co.jp/work/1803/) · [Copies OVA utilisées pour les minutages](https://archive.org/details/hunter-x-hunter-ova-greed-island-77) · [Nippon TV, ép. 73](https://www.ntv.co.jp/hunterhunter/story/073.html)
+
+## Implantation et limites
+
+- Prévoir une aire de veille avec assez de recul pour qu’un adulte puisse s’asseoir derrière la longue-vue à trépied, puis se relever. Les jambes du trépied et le muret dessiné à hauteur du corps assis fournissent un gabarit relatif pour la variante manga.
+- Garder le dégagement vers la prairie du côté du muret et ménager une végétation de bordure. À hauteur de l’objectif, le dégagement laisse voir le toit, le corps du bâtiment, les pilotis et le pied de la tour. La plongée du manga et le contrechamp de l’OVA aident à caler ce rapport de hauteur sans donner le profil intermédiaire.
+- Pour l’OVA, relever le gazon vert vif, les sacs clairs, le bloc gris et l’appareil sombre de la bordure. Dans la série de 2011, la variante repose sur le tronc, les feuilles serrées et les taches de soleil autour de Goreinu. Les plans rapprochés de 2011 laissent le raccord à la maçonnerie indéterminé.
+- L’accès arrière, la longueur de la bordure, la nature du relief entre le poste et la prairie et l’éloignement du bâtiment restent ouverts. Le grossissement et le recadrage des vues circulaires laissent la distance réelle indéterminée.

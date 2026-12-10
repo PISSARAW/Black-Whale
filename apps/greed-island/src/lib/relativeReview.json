@@ -1,0 +1,366 @@
+{
+  "37": {
+    "decision": "atlas",
+    "anchor": "Antokiba (manga et 2011)",
+    "reason": "Dans l’OVA, le chemin de la berge et la ville apparaissent dans deux plans successifs au coucher du soleil. Le trajet entre les deux reste hors champ. Le manga et la série de 2011 situent la conversation dans les rues d’Antokiba.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 131, 6e et 8e planches, cases avec les façades", "observation": "Gon et Killua discutent dans une rue. Les façades restent visibles dans les plans larges.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-131/chapter/10312"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 75, 15:25–15:43, 17:47–19:08 puis 19:09–19:25", "observation": "Le chemin arboré reste à l’image jusqu’à 19:08. À 19:09, une coupe quitte Biscuit et retrouve Gon et Killua seuls sur une place, où ils s’entraînent au pierre-feuille-ciseaux. L’approche de la ville reste hors champ.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20-%2075.mp4#t=925"},
+      {"source": "Série de 2011", "reference": "Ép. 61, 19:55–20:59", "observation": "Gon et Killua sont cadrés devant des façades et sur les pavés. L’adaptation situe la conversation en ville.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/061.html"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 75, 18:40–19:20", "observation": "Le plan large du chemin au coucher du soleil précède une coupe. Gon et Killua sont ensuite cadrés parmi les façades, sans plan de leur arrivée depuis le chemin.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20-%2075.mp4#t=1120"},
+      {"source": "Série de 2011", "reference": "Ép. 61, 19:52–20:29", "observation": "Une vue générale des toits précède le dialogue sous les arcades et sur les pavés. Elle situe la conversation en ville dans cette adaptation.", "scope": "scene", "url": "https://archive.org/download/hxh11/061.ia.mp4#t=1192"}
+    ]
+  },
+  "40": {
+    "decision": "atlas",
+    "anchor": "Rassemblement d’Antokiba",
+    "reason": "Le rassemblement et le souterrain de Nickes sont deux décors. Le départ d’Abengane vers Bunzen situe le rituel, sans situer le repaire.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 142, 10e planche, quatre cases", "observation": "La forêt, une ouverture, le tunnel et la salle de l’alliance se succèdent. Aucun nom de lieu ne figure dans les cases.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-142/chapter/10323"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 79, 20:05–20:24", "observation": "Le canyon cède la place au sous-bois à 20:05. L’ouverture apparaît dans un fondu vers 20:11. Vers 20:15–20:16, un second fondu superpose l’ouverture et la salle de Nickes. Ce raccord associe les deux décors et laisse le sous-bois sans position sur l’île.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2079.mp4#t=1205"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 80, 01:10–01:47", "observation": "La scène reprend dans le repaire, autour de l’annonce de Genthru. La sortie du souterrain n’établit aucun itinéraire vers une ville.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2080.mp4#t=70"},
+      {"source": "Série de 2011", "reference": "Ép. 62, 04:15–04:43", "observation": "Biscuit quitte le cadre dans la rue. Le plan de 04:23 introduit un autre groupe dans le sous-bois, devant une ouverture vers 04:35. La salle apparaît à 04:36. La coupe depuis la rue change à la fois de lieu et de groupe.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/062.html"},
+      {"source": "Série de 2011", "reference": "Ép. 64, 13:03–14:28", "observation": "Le retour à la réunion alterne forêt et parois rocheuses. Il ne donne aucun point de départ localisable.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/064.html"},
+      {"source": "Série de 2011", "reference": "Ép. 62, 04:07–04:56", "observation": "Le plan en ville suit Gon et Killua. Le raccord vers le sous-bois retrouve Genthru et d’autres joueurs. Le passage ne donne ni rue de départ ni direction jusqu’au repaire.", "scope": "scene", "url": "https://archive.org/download/hxh11/062.ia.mp4#t=247"}
+    ]
+  },
+  "44": {
+    "decision": "world",
+    "anchor": "Trajet d’Antokiba vers Masadora",
+    "reason": "Le marchand annonce deux haltes sur cet itinéraire. Le jeu place deux haltes anonymes à titre indicatif. Leur identification aux deux symboles de la carte, au bourg vide ou aux abris reste ouverte.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 134, p. 107, deuxième bande, case du marchand", "observation": "Le marchand annonce deux petites localités où dormir sur le trajet d’Antokiba vers Masadora. Le plan de la 15e planche ne leur donne aucun nom.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-134/chapter/10315"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 76, 13:46–13:52", "observation": "Le marchand indique deux petites villes où se reposer en chemin. Les étapes sont nommées par leur fonction, sans enseigne ou point distinct sur la carte à l’écran.", "scope": "scene"},
+      {"source": "Série de 2011", "reference": "Ép. 62, 06:47–07:37", "observation": "Le marchand indique la direction du lac puis de Masadora et avertit de la présence des bandits et des monstres. Le passage ne donne pas les deux hébergements décrits au chapitre 134.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/062.html"}
+    ]
+  },
+  "47": {
+    "decision": "world",
+    "anchor": "Abords de Masadora",
+    "reason": "Biscuit annonce un bivouac près de Masadora. Le campement jouable matérialise cette indication. Sa forme et sa position précise sont proposées.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 146, p. 113, case en haut à gauche", "observation": "Biscuit dit à Gon qu’ils camperont près de Masadora. La case ne donne pas de distance ni de vue du campement.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-146/chapter/10327"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 80, 11:34–12:27 puis 14:02–14:33", "observation": "Coupe vers Gon et Biscuit en forêt puis reprise à Masadora. Les plans n’identifient aucun abri comme le bivouac annoncé dans le manga.", "scope": "control"},
+      {"source": "Série de 2011", "reference": "Ép. 65, 08:43–09:15", "observation": "Coupe sur Gon et Biscuit dans le sous-bois à 08:43. L’arrivée d’Abengane est précédée d’un effet de sort vers 09:02. Ce passage laisse le bivouac hors champ.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/065.html"}
+    ]
+  },
+  "59": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "Les trois versions identifient le tronc et sa clairière. Le départ vers Dorias au sud de Shiso intervient plus loin au chapitre 150 et ne situe pas l’arbre.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 150, 5e planche, dernière case, puis p. 172, première grande case", "observation": "Le tronc et la clairière sont visibles. Le guide identifie le lucane et indique comment le faire sortir. Le lieu de collecte reste anonyme.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-150/chapter/10331"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 81, 12:57–13:59 puis 14:37–14:50", "observation": "Le guide montre l’arbre. Le scarabée est recueilli dans la clairière, hors de tout repère nommé.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2081.mp4#t=777"},
+      {"source": "Série de 2011", "reference": "Ép. 66, 11:17–11:45", "observation": "Tronc, vue d’ensemble à 11:29 et récolte. L’horizon ne permet pas de reporter l’arbre sur la carte générale.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/066.html"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 81, 14:22–15:35", "observation": "Le grand tronc se dresse en lisière d’une clairière. Un panorama ouvre la vue sur le terrain voisin et ne montre aucun bâtiment ni carrefour identifiable.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2081.mp4#t=862"}
+    ]
+  },
+  "60": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "Le gardien, l’entrée et la pièce au quatrième sous-sol appartiennent au même manoir. Le raccord entre la façade et la pièce laisse le trajet intérieur et l’adresse du manoir ouverts.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 150, 11e planche, façade en haut et case du retour de Killua au milieu", "observation": "La façade et le gardien identifient le manoir. Killua précise qu’il a trouvé la jeune fille dans une pièce secrète au quatrième sous-sol. Le chemin entre les étages est élidé.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-150/chapter/10331"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 81, 15:46–16:43 puis 16:43–17:29", "observation": "Deux plans encadrés comme des cartes passent de la clairière au manoir. Killua revient avec la jeune fille à 16:19. Une autre transition par carte ramène le récit sur un chemin boisé à 16:45. Le dialogue de la séquence suivante cite Antokiba et Dorias dans l’itinéraire à venir. Le trajet depuis le portail reste hors champ.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2081.mp4#t=946"},
+      {"source": "Série de 2011", "reference": "Ép. 66, 11:52–12:14", "observation": "Façade, gardien, corridor et jeune fille. Le sous-sol appartient au manoir. L’adresse de celui-ci reste ouverte.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/066.html"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 81, 16:20–17:02", "observation": "La façade du manoir revient après la sortie de Killua. Une carte plein écran interrompt la scène. Dans la séquence boisée suivante, une autre silhouette aux tours pointues apparaît à travers les arbres, sans trajet continu depuis le portail.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2081.mp4#t=980"}
+    ]
+  },
+  "61": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "Le manga et l’OVA cadrent les toits de la ville lors du bilan de collecte. En 2011, le bilan suit un échange à un comptoir et montre des bâtiments en arrière-plan d’un chemin. Les plans du bilan laissent l’identité de la ville indéterminée.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 152, p. 9, première case", "observation": "La vue des toits accompagne le bilan des cartes. Les bulles ne nomment pas la ville.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-152/chapter/10333"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 82, 03:19–03:56", "observation": "Vue des toits à 03:19 puis bilan du Livre. Vers 03:53, le dialogue évoque le départ vers une autre ville. Le panorama et la destination restent sans nom dans cette séquence.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2082.mp4#t=199"},
+      {"source": "Série de 2011", "reference": "Ép. 66, 12:39–13:00 puis 13:00–13:24", "observation": "L’échange au comptoir précède une coupe à 13:00 vers un chemin arboré, où le trio fait le bilan. Des toits et une tour sont visibles derrière les arbres. Aucun passage filmé ne relie le comptoir au chemin.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/066.html"},
+      {"source": "Série de 2011", "reference": "Ép. 66, 12:29–13:52", "observation": "Le comptoir donne sur une rue. Après la coupe, le bilan utilise un chemin arboré, des toits en arrière-plan et des cartes incrustées. Le montage ne relie pas le chemin à une enseigne ou à une entrée connue.", "scope": "scene", "url": "https://archive.org/download/hxh11/066.ia.mp4#t=749"}
+    ]
+  },
+  "62": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "La plaine et ses reliefs sont visibles. La succession avec la réunion nocturne laisse sa distance et sa direction ouvertes.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 153, p. 24, grande case en haut", "observation": "La vue plongeante montre les groupes et la plaine ouverte. Les personnages discutent de l’échange sans nommer le lieu.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-153/chapter/10334"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 82, 04:02–04:44", "observation": "Présentation des deux groupes, puis plongée sur la plaine à 04:38. Aucun repère nommé ne fixe le lieu de l’échange.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2082.mp4#t=242"},
+      {"source": "Série de 2011", "reference": "Ép. 67, 01:52–02:58", "observation": "Les joueurs se font face sur une plaine. Les arbres épars et les reliefs ne suffisent pas à reconnaître une région.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/067.html"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 82, 03:04–04:52", "observation": "Le bilan en ville précède un plan de ciel, puis une coupe révèle la plaine et ses groupes déjà en place. Aucun déplacement en partance de cette ville ne situe la plaine.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2082.mp4#t=184"}
+    ]
+  },
+  "63": {
+    "decision": "world",
+    "anchor": "À deux kilomètres au nord-est de Masadora",
+    "reason": "Kazzsule donne la direction et une distance de deux kilomètres. La position jouable comprime cette distance à l’échelle de l’île.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 154, p. 40, case de gauche sous la grande bande centrale, puis p. 41, ouverture", "observation": "Kazzsule place le rendez-vous à deux kilomètres au nord-est de Masadora. La planche suivante montre la cuvette rocheuse.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-154/chapter/10335"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 82, 10:03–10:08 puis 10:13–10:31", "observation": "Kazzsule indique deux kilomètres au nord-est de Masadora. Après un plan de ciel, la coupe de 10:13 révèle la cuvette nocturne où l’alliance se réunit.", "scope": "scene"},
+      {"source": "Série de 2011", "reference": "Ép. 67, 11:03–11:33 puis 19:19–19:40", "observation": "Le plan d’ensemble de 11:23 situe les participants au fond de la cuvette. Après la réunion, le montage passe à Soufrabi. L’adresse du rendez-vous est donnée par le dialogue dans le manga et l’OVA.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/067.html"}
+    ]
+  },
+  "68": {
+    "decision": "world",
+    "anchor": "Phare de Razor à Soufrabi",
+    "reason": "Le faisceau du phare désigne à la surface l’entrée immergée. Le jeu place le point au large et propose une descente continue. La distance et le tracé de cette approche sont indicatifs.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 169, 7e planche, grande case centrale et case sous le rayon", "observation": "Le trait relie le phare à un point sur l’eau. Le dialogue précise que la grotte se trouve sous ce point.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-169/chapter/10350"},
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 002 · Une parcelle de littoral", "observation": "La carte désigne l’accès à une grotte sous-marine.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 86, 17:27–17:39", "observation": "Le faisceau touche la surface, puis le groupe est montré sur le belvédère d’où part le repérage.", "scope": "scene"},
+      {"source": "Série de 2011", "reference": "Ép. 71, 12:25–12:40", "observation": "Le bouton précède la vue du phare et de son faisceau sur l’eau, à 12:29.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/071.html"}
+    ]
+  },
+  "69": {
+    "decision": "world",
+    "anchor": "Approche pédestre d’Aiai",
+    "reason": "Le manga reprend la conversation de la rive pendant la marche jusqu’à Aiai. La version 2011 montre également la marche et l’arrivée. Le type du plan d’eau, sa distance et son orientation sont indéterminés. La berge jouable est une reconstruction.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 158, p. 111, dernière case", "observation": "Le groupe est encore sur la rive lorsque Biscuit commence à expliquer la situation à Hisoka.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-158/chapter/10339"},
+      {"source": "Manga", "reference": "Ch. 159, 1re case, puis 2e à 4e planches, jusqu’à la dernière case de la 4e", "observation": "La conversation reprend pendant la marche en forêt. Hisoka annonce Aiai quand la ville apparaît devant eux.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-159/chapter/10340"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 83, 09:14–09:33 puis 17:11–17:31", "observation": "La rencontre est cadrée au bord de l’eau. Plus tard, un effet de sort à 17:15 précède la coupe vers le rendez-vous avec Tsezguerra. Cette version ne montre pas la marche jusqu’à Aiai.", "scope": "control"},
+      {"source": "Série de 2011", "reference": "Ép. 68, 12:14–13:05 puis 15:19–17:04", "observation": "Après la rencontre dans la brume, le groupe est montré au bord de l’eau vers 15:23 et poursuit à pied dans les bois. À 16:52, la caméra descend du ciel vers le ballon en cœur et la ville. Le montage passe à la porte vers 16:57, puis aux rues vers 17:00. Les coupes laissent la longueur et le tracé du trajet ouverts.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/068.html"}
+    ]
+  },
+  "70": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "Les quais, la tour à horloge et le restaurant forment un ensemble local au montage. Aucun indice n’identifie ce front d’eau à une ville connue.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 158, p. 97, première et deuxième bandes", "observation": "La ville nocturne et sa tour précèdent une salle de restaurant. La page n’identifie pas la ville.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-158/chapter/10339"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 83, 07:18–07:52 puis 07:53–08:05", "observation": "Le phare apparaît vers 07:22. Dehors, Goreinu propose de recruter d’autres joueurs vers 07:37–07:46. Le quai apparaît à 07:53, puis le restaurant à 07:57, où la discussion porte sur les candidats. L’équipe ne nomme pas la ville dans ce passage.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2083.mp4#t=438"},
+      {"source": "Série de 2011", "reference": "Ép. 68, 08:50–11:53", "observation": "Le passage équivalent reste en extérieur, avec les joueurs et leurs Livres. Aucun plan de la tour ou du restaurant ne fournit une adresse.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/068.html"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 83, 07:06–08:22", "observation": "Le premier plan nocturne montre la silhouette du bâtiment où l’équipe vient de jouer. Une autre vue présente ensuite un front d’eau illuminé, suivie de la salle. Les deux vues sont séparées par une conversation en extérieur.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2083.mp4#t=426"}
+    ]
+  },
+  "74": {
+    "decision": "atlas",
+    "anchor": "Un rivage de l’île",
+    "reason": "Razor intercepte les intrus arrivés par la mer. Sa présence et le décor côtier ne suffisent pas à rattacher le débarquement à Soufrabi.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 144, 13e planche, deux cases du haut", "observation": "La ligne montagneuse et le bateau cadrent l’approche de la Brigade.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-144/chapter/10325"},
+      {"source": "Manga", "reference": "Ch. 145, 6e planche, dernière case, puis 7e planche", "observation": "Les intrus se demandent où ils sont après avoir débarqué. Razor les arrête sur le même terrain. Aucune ville n’est nommée.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-145/chapter/10326"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 79, 17:42–19:50", "observation": "Approche en bateau, sortie sur le rivage, interception par Razor. Aucun phare ou port identifiable n’apparaît.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2079.mp4#t=1062"},
+      {"source": "Série de 2011", "reference": "Ép. 64, 21:39–21:49", "observation": "Le bateau longe une côte sombre, sans ville à l’image.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/064.html"},
+      {"source": "Série de 2011", "reference": "Ép. 65, 00:15–01:41", "observation": "La confrontation et l’expulsion se déroulent sur le rivage. La présence de Razor ne situe pas la plage à Soufrabi.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/065.html"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 79, 17:37–20:01", "observation": "Le bateau et les traces au sol conduisent visuellement à l’interception. La séquence s’achève sur le bateau au large et coupe vers l’entraînement de Gon. Le rivage reste anonyme.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2079.mp4#t=1057"}
+    ]
+  },
+  "75": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "La rencontre a lieu en forêt. La scène ne donne aucun raccord avec un massif nommé ou un trajet repérable.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 170, 9e planche, p. 111, grande case du haut", "observation": "Hisoka rejoint la Brigade dans une clairière boisée. La coupe suit un effet de déplacement et aucun lieu connu ne cadre le rendez-vous.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-170/chapter/10351"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 87, 07:52–08:38", "observation": "Lisière puis clairière de la Brigade avec Hisoka. La forêt n’est ni nommée ni reliée par un trajet montré à une ville.", "scope": "scene", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2087.mp4#t=472"},
+      {"source": "Série de 2011", "reference": "Ép. 72, 02:02–02:47", "observation": "Rencontre autour d’un tronc en lisière. Aucun nom de massif n’est affiché.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/072.html"},
+      {"source": "Série de 2011", "reference": "Ép. 72, 01:59–02:37", "observation": "La vue à la jumelle précède le plan au pied d’un arbre. On distingue une vallée au loin, sans rive, enseigne ni silhouette urbaine qui fixe l’observatoire.", "scope": "scene", "url": "https://archive.org/download/hxh11/072.ia.mp4#t=119"}
+    ]
+  },
+  "79": {
+    "decision": "world",
+    "anchor": "Bois aux abords de Masadora",
+    "reason": "Après le retour par sort à Masadora, les Bombers surveillent la boutique de sorts. La course se poursuit du bois vers la bifurcation. Le jeu reprend ce raccord local avec un sentier indicatif.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 175, 8e planche, première case et case du damier en bas, puis 10e et 13e planches", "observation": "Les tours de Masadora se détachent derrière les arbres. Les Bombers vérifient la boutique, puis la course et la séparation sont dessinées dans les bois.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-175/chapter/10356"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 88, 16:52–17:31, 17:57–18:46 puis 19:34–20:15", "observation": "Les tours de Masadora précèdent l’entrée dans le bois. La course continue entre les arbres et se divise.", "scope": "scene"},
+      {"source": "Série de 2011", "reference": "Ép. 73, 09:20–09:42 puis 10:15–10:46", "observation": "Buissons, bâtiment de Masadora, course en forêt et séparation.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/073.html"}
+    ]
+  },
+  "80": {
+    "decision": "world",
+    "anchor": "Branche suivie par Gon depuis la bifurcation de Masadora",
+    "reason": "La branche de Gon se poursuit jusqu’au piège pendant le duel. Ce rattachement régional est déduit de la poursuite. La fosse jouable est distincte des galeries d’entraînement dont l’identité avec le piège reste ouverte.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 175, 14e–15e planches, dernières cases", "observation": "Après le départ des autres, Gon reste face à Genthru dans le bois.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-175/chapter/10356"},
+      {"source": "Manga", "reference": "Ch. 181, p. 93, grande case verticale, puis planche suivante, première case", "observation": "La paroi haute encadre la fosse. Gon est visible dans l’ouverture latérale. La position du piège est déduite de la continuité du duel.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-181/chapter/10362"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 88, 20:11–20:29", "observation": "Le départ des autres laisse Gon avec Genthru dans les bois.", "scope": "scene"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 91, 04:19–05:32", "observation": "Le fond est montré à 04:19, le trou en plongée à 05:05 et l’ouverture latérale à 05:31.", "scope": "scene"},
+      {"source": "Série de 2011", "reference": "Ép. 73, 10:38–11:42", "observation": "Gon et Genthru restent dans le bois après la séparation.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/073.html"},
+      {"source": "Série de 2011", "reference": "Ép. 74, 12:25–12:55", "observation": "Le sol s’effondre puis le montage montre la fosse et son ouverture latérale.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/074.html"}
+    ]
+  },
+  "83": {
+    "decision": "world",
+    "anchor": "Branche de Killua et Sub depuis les bois de Masadora",
+    "reason": "La séparation dans le bois et la reprise de la même poursuite à pied entre les huttes permettent un rattachement probable à la branche de Killua. La coupe laisse indéterminées la direction, la distance et l’identité du hameau.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 175, 13e planche, première case", "observation": "Killua entraîne Sub dans sa branche de la poursuite en forêt.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-175/chapter/10356"},
+      {"source": "Manga", "reference": "Ch. 178, p. 39, première grande case", "observation": "Killua et Sub courent déjà entre les huttes. Sub parle encore de la séparation. La coupe laisse inconnue la distance entre le bois et le hameau.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-178/chapter/10359"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 88, 19:33–19:43", "observation": "Killua démarre vers 19:33. À 19:36–19:38, un plan en plongée montre Sub derrière lui dans les bois.", "scope": "scene"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 89, 13:04–13:13", "observation": "Une coupe depuis le duel de Biscuit cadre les huttes à 13:04, Killua en mouvement, puis Sub au premier plan vers 13:08. Aucun repère ne mesure la distance parcourue depuis le bois.", "scope": "scene"},
+      {"source": "Série de 2011", "reference": "Ép. 73, 10:15–10:24 puis 17:14–17:29", "observation": "Les personnages se séparent dans les bois. Après une coupe depuis la plage de Biscuit, les premières huttes apparaissent à 17:14. À 17:23, Killua court devant la rangée sur pilotis. La coupe laisse la distance ouverte.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/073.html"}
+    ]
+  },
+  "93": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "La carte 001 désigne l’accès à une forêt. Son rapport avec les bois d’Antokiba et sa position sur l’île demeurent inconnus.",
+    "evidence": [
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 001 · Une parcelle de forêt", "observation": "La carte désigne l’entrée de la forêt du dieu de la montagne. Aucun point de départ sur l’île n’est donné.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "Manga", "reference": "Ch. 183, p. 122, première grande case du quiz", "observation": "La première question mentionne un ancien qui donne un indice pour la carte 001. Elle ne situe pas l’entrée de la forêt.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-183/chapter/10364"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 92, 01:12–01:24", "observation": "La première question mentionne la carte 001. Elle demande un indice de quête et ne montre pas l’entrée de la forêt.", "scope": "mention", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2092.mp4#t=72"},
+      {"source": "Série de 2011", "reference": "Ép. 75, 03:02–03:13", "observation": "Le quiz évoque la parcelle de forêt et énumère les noms proposés. Les images montrent les joueurs et leurs Livres, sans localiser l’entrée.", "scope": "mention", "url": "https://www.ntv.co.jp/hunterhunter/story/075.html"}
+    ]
+  },
+  "94": {
+    "decision": "atlas",
+    "anchor": "Quête du Jardin du dieu de la montagne",
+    "reason": "La première question du quiz atteste l’existence d’un ancien qui donne un indice sur la carte 001. Elle laisse indéterminés son village et le trajet vers le Jardin.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 183, p. 122, première grande case du quiz", "observation": "La question porte sur le nom de l’ancien du village. Son adresse et un itinéraire jusqu’à la forêt ne sont pas donnés.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-183/chapter/10364"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 92, 01:12–01:24", "observation": "La première question porte sur l’indice de la carte 001. Eta demande le nom de l’ancien. L’image passe de son terminal aux candidats qui répondent dans la prairie.", "scope": "mention", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2092.mp4#t=72"},
+      {"source": "Série de 2011", "reference": "Ép. 75, 03:02–03:13", "observation": "Les noms proposés en réponse sont lus pendant le quiz. La séquence ne montre ni village identifiable ni trajet vers la forêt.", "scope": "mention", "url": "https://www.ntv.co.jp/hunterhunter/story/075.html"}
+    ]
+  },
+  "95": {
+    "decision": "world",
+    "anchor": "Sous le point indiqué par le phare de Razor",
+    "reason": "La carte 002 décrit l’accès à une seule grotte sous-marine, sous le point révélé par le phare. Les chambres changent à chaque visite. La chambre jouable est une reconstruction.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 169, 9e planche, carte en gros plan dans la bande supérieure", "observation": "La carte 002 décrit une entrée et un parcours intérieur changeant. La 7e planche identifie le point en mer sans montrer une chambre.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-169/chapter/10350"},
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 002 · Une parcelle de littoral", "observation": "La description précise que l’intérieur change à chaque entrée.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 86, 17:27–17:39", "observation": "Le faisceau marque la surface au-dessus de la grotte, sans vue des chambres.", "scope": "scene"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 86, 18:50–18:57", "observation": "La carte 002 apparaît en gros plan au phare vers 18:53. Son illustration montre le littoral. La scène laisse les chambres hors champ.", "scope": "mention"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 87, 05:05–05:10", "observation": "Les exemplaires de la carte 002 réapparaissent au partage, sans accès filmé à l’intérieur.", "scope": "mention"},
+      {"source": "Série de 2011", "reference": "Ép. 71, 12:29–12:40 puis 13:42–13:46", "observation": "Faisceau sur la mer, puis matérialisation des cartes au phare à 13:42–13:46. Le récit poursuit sur le belvédère et laisse l’intérieur hors champ.", "scope": "scene", "url": "https://www.ntv.co.jp/hunterhunter/story/071.html"}
+    ]
+  },
+  "96": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "La carte décrit la source et son effet. Elle ne donne aucun accès géographique.",
+    "evidence": [
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 004 · Source thermale", "observation": "La description précise le bénéfice du bain de trente minutes. Aucun lieu d’accès ou voisinage n’est indiqué.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 91, 17:09–17:24", "observation": "Le Livre et ses cases sont montrés pendant le bilan des cartes manquantes. La séquence ne situe pas la source thermale.", "scope": "control", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2091.mp4#t=1029"},
+      {"source": "Série de 2011", "reference": "Ép. 74, 19:26–20:33", "observation": "Le bilan et les échanges après le duel sont cadrés dans la prairie. La séquence ne montre pas de trajet jusqu’à la source thermale.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/074.html"}
+    ]
+  },
+  "97": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "La carte décrit la sortie aléatoire et le retour. Ces déplacements ne localisent pas l’entrée de la cavité.",
+    "evidence": [
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 005 · Cavité de disparition", "observation": "L’issue mène à un endroit désert dans le pays et le retour reste possible. L’endroit où l’on entre n’est jamais désigné dans la description.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 91, 17:09–17:24", "observation": "Le Livre et ses cases sont montrés pendant le bilan des cartes manquantes. La séquence ne situe pas la cavité de disparition.", "scope": "control", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2091.mp4#t=1029"},
+      {"source": "Série de 2011", "reference": "Ép. 74, 19:26–20:33", "observation": "Le bilan et les échanges après le duel sont cadrés dans la prairie. La séquence ne montre pas de trajet jusqu’à la cavité de disparition.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/074.html"}
+    ]
+  },
+  "98": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "Les propriétés de la source et l’indice floral ne donnent pas de localisation.",
+    "evidence": [
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 006 · Source qui produit de l’alcool", "observation": "Le texte décrit l’eau qui se transforme après une semaine, sans indication d’accès.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "Manga", "reference": "Ch. 183, p. 122, case des questions suivantes au milieu de la planche", "observation": "Le quiz demande la couleur d’une fleur qui pousse autour de la source. Il ne dit pas où la chercher.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-183/chapter/10364"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 92, 01:32–01:40", "observation": "La deuxième question demande la couleur de la fleur qui pousse autour de la source. Le montage alterne des tours, des arbres et les joueurs qui répondent. Aucun cadre n’identifie l’accès à la source.", "scope": "mention", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2092.mp4#t=92"},
+      {"source": "Série de 2011", "reference": "Ép. 75, 03:02–03:19", "observation": "Le montage passe de la question sur la carte 001 à celle sur la carte 017. Le passage sur la fleur de la carte 006 entendu dans l’OVA ne figure pas entre les deux.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/075.html"}
+    ]
+  },
+  "99": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "La carte décrit les poissons de l’étang. Aucun repère ne le relie au lac de Masadora.",
+    "evidence": [
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 008 · Étang mystérieux", "observation": "La notice décrit la multiplication des poissons et leur cohabitation. Elle ne donne aucun nom de lac ou de région.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 91, 17:09–17:24", "observation": "Le Livre et ses cases sont montrés pendant le bilan des cartes manquantes. La séquence ne situe pas l’étang mystérieux.", "scope": "control", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2091.mp4#t=1029"},
+      {"source": "Série de 2011", "reference": "Ép. 74, 19:26–20:33", "observation": "Le bilan et les échanges après le duel sont cadrés dans la prairie. La séquence ne montre pas de trajet jusqu’à l’étang mystérieux.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/074.html"}
+    ]
+  },
+  "100": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "Les récoltes caractérisent l’arbre. Son identification à un autre arbre nommé demeure ouverte.",
+    "evidence": [
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 009 · Arbre des récoltes", "observation": "La notice décrit les fruits qui repoussent et la variation des récoltes. Aucun trajet ni arbre voisin n’est mentionné.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 91, 17:09–17:24", "observation": "Le Livre et ses cases sont montrés pendant le bilan des cartes manquantes. La séquence ne situe pas l’arbre des récoltes.", "scope": "control", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2091.mp4#t=1029"},
+      {"source": "Série de 2011", "reference": "Ép. 74, 19:26–20:33", "observation": "Le bilan et les échanges après le duel sont cadrés dans la prairie. La séquence ne montre pas de trajet jusqu’à l’arbre des récoltes.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/074.html"}
+    ]
+  },
+  "101": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "La carte identifie une boutique de service, sans ville ni devanture localisable.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 152, p. 8, inventaire, entrée 055", "observation": "Le tableau donne le nom de la carte. Il ne montre aucun décor associé.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-152/chapter/10333"},
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 055 · Boutique de vengeance", "observation": "La notice donne le rôle du commerçant et le supplément de prix. Elle ne nomme pas la ville.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 82, 03:19–03:56", "observation": "Le passage de bilan parallèle à l’inventaire du manga montre des toits et le groupe qui consulte son Livre. Aucun plan n’identifie une devanture de la boutique de vengeance.", "scope": "control", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2082.mp4#t=199"},
+      {"source": "Série de 2011", "reference": "Ép. 66, 13:00–13:17", "observation": "Le bilan est condensé en vues de la ville et en quelques cartes superposées. Aucun plan n’identifie le local de la boutique de vengeance.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/066.html"}
+    ]
+  },
+  "102": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "Le service et le studio sont décrits. L’adresse demeure inconnue.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 152, p. 8, inventaire, entrée 056", "observation": "Le tableau donne le nom de la carte. Il ne montre aucun décor associé.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-152/chapter/10333"},
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 056 · Studio photo des souvenirs", "observation": "La date et l’heure servent à sélectionner le souvenir. Ces données ne localisent pas le studio.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 82, 03:19–03:56", "observation": "Le passage de bilan parallèle à l’inventaire du manga montre des toits et le groupe qui consulte son Livre. Aucun plan n’identifie une devanture du studio photo.", "scope": "control", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2082.mp4#t=199"},
+      {"source": "Série de 2011", "reference": "Ép. 66, 13:00–13:17", "observation": "Le bilan est condensé en vues de la ville et en quelques cartes superposées. Aucun plan n’identifie le local du studio photo.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/066.html"}
+    ]
+  },
+  "103": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "L’agence est décrite. Le refuge peut être créé à l’endroit choisi par le client et ne situe pas l’agence.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 152, p. 8, inventaire, entrée 057", "observation": "Le tableau donne le nom de la carte. Il ne montre aucun décor associé.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-152/chapter/10333"},
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 057 · Agence des refuges", "observation": "Le client choisit l’emplacement de sa pièce secrète. Ce choix ne donne pas l’adresse de l’agence.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 82, 03:19–03:56", "observation": "Le passage de bilan parallèle à l’inventaire du manga montre des toits et le groupe qui consulte son Livre. Aucun plan n’identifie une devanture de l’agence des refuges.", "scope": "control", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2082.mp4#t=199"},
+      {"source": "Série de 2011", "reference": "Ép. 66, 13:00–13:17", "observation": "Le bilan est condensé en vues de la ville et en quelques cartes superposées. Aucun plan n’identifie le local de l’agence des refuges.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/066.html"}
+    ]
+  },
+  "104": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "La location de vidéos implique un local. La carte ne l’attribue à aucune ville.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 152, p. 8, inventaire, entrée 058", "observation": "Le tableau donne le nom de la carte. Il ne montre aucun décor associé.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-152/chapter/10333"},
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 058 · Vidéoclub des secrets", "observation": "Les conditions de location portent sur la confidentialité. Elles ne donnent pas l’adresse du magasin.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 82, 03:19–03:56", "observation": "Le passage de bilan parallèle à l’inventaire du manga montre des toits et le groupe qui consulte son Livre. Aucun plan n’identifie une devanture du vidéoclub.", "scope": "control", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2082.mp4#t=199"},
+      {"source": "Série de 2011", "reference": "Ép. 66, 13:00–13:17", "observation": "Le bilan est condensé en vues de la ville et en quelques cartes superposées. Aucun plan n’identifie le local du vidéoclub.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/066.html"}
+    ]
+  },
+  "105": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "L’école et la durée du service sont décrites. L’adresse reste inconnue.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 152, p. 8, inventaire, entrée 059", "observation": "Le tableau donne le nom de la carte. Il ne montre aucun décor associé.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-152/chapter/10333"},
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 059 · École de langues instantanée", "observation": "L’école est associée à un minuteur linguistique. Aucune ville n’est citée.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 82, 03:19–03:56", "observation": "Le passage de bilan parallèle à l’inventaire du manga montre des toits et le groupe qui consulte son Livre. Aucun plan n’identifie une devanture de l’école de langues.", "scope": "control", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2082.mp4#t=199"},
+      {"source": "Série de 2011", "reference": "Ép. 66, 13:00–13:17", "observation": "Le bilan est condensé en vues de la ville et en quelques cartes superposées. Aucun plan n’identifie le local de l’école de langues.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/066.html"}
+    ]
+  },
+  "106": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "La carte décrit une installation payante. Ni son adresse ni le nombre de cabines ne sont connus.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 152, p. 8, inventaire, entrée 061", "observation": "Le tableau donne le nom de la carte. Il ne montre aucun décor associé.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-152/chapter/10333"},
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 061 · Cabine médicale", "observation": "La description indique le tarif et les deux réponses du diagnostic. Elle ne désigne aucune installation sur l’île.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 82, 03:19–03:56", "observation": "Le passage de bilan parallèle à l’inventaire du manga montre des toits et le groupe qui consulte son Livre. Aucun plan n’identifie une devanture de la cabine médicale.", "scope": "control", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2082.mp4#t=199"},
+      {"source": "Série de 2011", "reference": "Ép. 66, 13:00–13:17", "observation": "Le bilan est condensé en vues de la ville et en quelques cartes superposées. Aucun plan n’identifie le local de la cabine médicale.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/066.html"}
+    ]
+  },
+  "107": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "La description distingue l’intérieur du club et le temps écoulé dehors. La ville n’est pas donnée.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 152, p. 8, inventaire, entrée 062", "observation": "Le tableau donne le nom de la carte. Il ne montre aucun décor associé.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-152/chapter/10333"},
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 062 · Club du roi", "observation": "La notice compare le temps à l’intérieur et à l’extérieur du club. Elle ne donne ni rue ni ville.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 82, 03:19–03:56", "observation": "Le passage de bilan parallèle à l’inventaire du manga montre des toits et le groupe qui consulte son Livre. Aucun plan n’identifie une devanture du Club du roi.", "scope": "control", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2082.mp4#t=199"},
+      {"source": "Série de 2011", "reference": "Ép. 66, 13:00–13:17", "observation": "Le bilan est condensé en vues de la ville et en quelques cartes superposées. Aucun plan n’identifie le local du Club du roi.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/066.html"}
+    ]
+  },
+  "108": {
+    "decision": "atlas",
+    "anchor": "",
+    "reason": "Le repas simulé identifie le service. Rien ne rattache l’établissement au restaurant du recrutement ni à une ville connue.",
+    "evidence": [
+      {"source": "Manga", "reference": "Ch. 152, p. 8, inventaire, entrée 063", "observation": "Le tableau donne le nom de la carte. Il ne montre aucun décor associé.", "url": "https://www.viz.com/shonenjump/hunter-x-hunter-chapter-152/chapter/10333"},
+      {"source": "Catalogue officiel de Nippon TV", "reference": "Carte 063 · Restaurant virtuel", "observation": "Le repas donne une impression de satiété et se termine par un supplément nutritif. La notice ne situe pas le restaurant.", "url": "https://www.ntv.co.jp/hunterhunter/dictionary/gi.html#shitei"},
+      {"source": "OVA 2003–2004", "reference": "Ép. 82, 03:19–03:56", "observation": "Le passage de bilan parallèle à l’inventaire du manga montre des toits et le groupe qui consulte son Livre. Aucun plan n’identifie une devanture du restaurant virtuel.", "scope": "control", "url": "https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2082.mp4#t=199"},
+      {"source": "Série de 2011", "reference": "Ép. 66, 13:00–13:17", "observation": "Le bilan est condensé en vues de la ville et en quelques cartes superposées. Aucun plan n’identifie le local du restaurant virtuel.", "scope": "control", "url": "https://www.ntv.co.jp/hunterhunter/story/066.html"}
+    ]
+  }
+}

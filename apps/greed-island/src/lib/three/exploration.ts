@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { cityAt } from '../cityMap'
+import { planIslandWalk, walkingPace } from '../islandWalk'
 import { bearing, makeDuel, opponent, type DuelView } from '../duel'
 import { groundPoint, aspect } from '../geography'
 import type { Footstep } from '../footsteps'
@@ -11,7 +11,6 @@ import {
   distance,
   movementTick,
   routeThroughStreets,
-  routeWithClearance,
   stepToward,
   structureHeight,
   walk,
@@ -44,6 +43,7 @@ import { addTerrainArchitecture } from './terrainArchitecture'
 
 export type Control = 'forward' | 'back' | 'left' | 'right' | 'turn-left' | 'turn-right'
 
+type Motion = ReturnType<typeof effectMotion>
 type Config = {
   canvas: HTMLCanvasElement
   character: TourCharacter
@@ -227,11 +227,11 @@ export async function startExploration({
     else thirdPersonCamera(elapsed)
     inVisit = visit
   }
-  function advance(position: Point, bridgeOpen: boolean, speed: number) {
+  function advance(position: Point, bridgeOpen: boolean, motion: Motion) {
     const pressed = new Set(buttons.values())
     if (!pressed.size && !path.length) return position
     yaw += (Number(pressed.has('turn-left')) - Number(pressed.has('turn-right'))) * step * 2.05
-    const pace = speed * (visitRoomAt(position) ? 0.21 : cityAt(position) ? 0.34 : 1)
+    const pace = motion.speed * walkingPace(position, Boolean(motion.vehicle))
 
     if (pressed.size) {
       const target = stepRelativeToView(position, pressed, surveying ? Math.PI : yaw)
@@ -274,10 +274,10 @@ export async function startExploration({
   function stepFrame(
     position: Point,
     bridgeOpen: boolean,
-    { speed, props }: { speed: number; props: FieldProp[] },
+    { motion, props }: { motion: Motion; props: FieldProp[] },
   ) {
     while (accumulator >= step) {
-      const next = advance(position, bridgeOpen, speed)
+      const next = advance(position, bridgeOpen, motion)
       if (canApproachProp(props, { from: position, next })) position = next
       accumulator -= step
     }
@@ -328,7 +328,7 @@ export async function startExploration({
     const bridgeOpen = bridgeIsClear(saved.bridgeOpen, effect, now)
     const motion = effectMotion(saved.book.field)
     const props = readArtifacts?.() ?? sceneArtifacts(saved.book)
-    const position = stepFrame(saved.position, bridgeOpen, { speed: motion.speed, props })
+    const position = stepFrame(saved.position, bridgeOpen, { motion, props })
     const travelled = distance(saved.position, position)
     if (travelled > 0.001) {
       facing = Math.atan2(
@@ -475,9 +475,7 @@ export async function startExploration({
     goTo(destination: Point) {
       const { position, bridgeOpen, book } = readExpedition()
       const extra = propRouteClearance(readArtifacts?.() ?? sceneArtifacts(book))
-      const town = cityAt(position)
-      const planRoute = town && town === cityAt(destination) ? routeThroughStreets : routeWithClearance
-      const route = planRoute({ from: position, to: destination, bridgeOpen, extra })
+      const route = planIslandWalk({ from: position, to: destination, bridgeOpen, extra })
       buttons.clear()
       path = route ?? []
       detourAvailable = true

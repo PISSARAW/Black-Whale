@@ -2,12 +2,12 @@
   import { onDestroy } from 'svelte'
   import { SvelteSet } from 'svelte/reactivity'
   import LocationMap from './LocationMap.svelte'
-  import { cityAt } from './cityMap'
+  import { planIslandWalk, walkingPace } from './islandWalk'
   import { islandWidth, islandDepth } from './geography'
   import { bridgeIsClear, type IslandEffect } from './interactionEffect'
   import { places, type PlaceId } from './island'
   import { cityArrivalByName } from './townRoads'
-  import { distance, routeTo, stepToward, walk, walkable, type Point } from './terrain'
+  import { distance, stepToward, walk, walkable, type Point } from './terrain'
 
   let {
     position,
@@ -55,7 +55,7 @@
 
   function advance(seconds: number, time: number) {
     const bridgeClear = bridgeIsClear(bridgeOpen, effect, time)
-    const pace = cityAt(position) ? seconds * 0.34 : seconds
+    const pace = seconds * walkingPace(position)
     const input = direction()
     if (input.x || input.y) {
       const target = { x: position.x + input.x, y: position.y + input.y * (3 / 2) }
@@ -122,7 +122,11 @@
   }
 
   export function walkTo(point: Point) {
-    const route = routeTo(position, point, bridgeIsClear(bridgeOpen, effect, performance.now()))
+    const route = planIslandWalk({
+      from: position,
+      to: point,
+      bridgeOpen: bridgeIsClear(bridgeOpen, effect, performance.now()),
+    })
     heldKeys.clear()
     path = route ?? []
     if (route) wake()

@@ -1,6 +1,7 @@
 import { cityAt } from './cityMap'
 import {
   aiai,
+  aiaiHisokaTrail,
   aiaiPromenadeArrival,
   aiaiPromenadeGate,
   antokiba,
@@ -9,6 +10,7 @@ import {
   doriasAiaiTrail,
   doriasTrailArrival,
   doriasWoodsCrossing,
+  hisokaBank,
   masadora,
   masadoraPortTrail,
   port,
@@ -54,6 +56,10 @@ const regionalTrails = [
       '23': doriasAiaiTrail.length - 1,
     },
   },
+  {
+    points: aiaiHisokaTrail,
+    stops: { '23': 0, 'aiai-gate': 1, '69': aiaiHisokaTrail.length - 1 },
+  },
 ] satisfies { points: Point[]; stops: Partial<Record<string, number>> }[]
 
 export function walkingPace(point: Point, travellingByVehicle = false) {
@@ -72,6 +78,7 @@ const trailArrivals: Partial<Record<string, Partial<Record<string, Point>>>> = {
   '21': { Rubicuta: rubicutaTerraceArrival, Aiai: aiaiPromenadeArrival },
   '23': { Dorias: doriasTrailArrival },
   '58': { Aiai: aiaiPromenadeArrival },
+  '69': { Aiai: aiaiPromenadeArrival },
   'aiai-gate': { Dorias: doriasTrailArrival },
 }
 
@@ -84,6 +91,7 @@ export function walkingPlace(from: Point, { name, x, y }: Point & { name: string
 
 function trailStop(point: Point, town: string | undefined) {
   if (distance(point, wolfForestCrossing) < 1) return '53'
+  if (distance(point, hisokaBank) < 1.4) return '69'
   if (distance(point, doriasWoodsCrossing) < 1) return '58'
   if (distance(point, aiaiPromenadeGate) < 0.25) return 'aiai-gate'
   if (distance(point, doriasTrailArrival) < 1 || distance(point, worldSites.get('57')!) < 1.4)

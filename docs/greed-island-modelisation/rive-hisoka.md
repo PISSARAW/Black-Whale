@@ -24,3 +24,7 @@ La scène se joue entre un plan d’eau où se tient Hisoka et une rive dégagé
 ## Raccords géographiques
 
 Le manga et l’épisode 68 enchaînent la rive et la visite d’Aiai. L’OVA 83 enchaîne la rive et le recrutement suivant. L’ordre du montage ne fournit ni cap, ni distance, ni itinéraire continu. Le dialogue et les vues examinées laissent ouvertes l’identité du plan d’eau, sa relation au lac de Masadora et sa position sur la carte de l’île. [Dossier d’Aiai](aiai.md) · [Dossier du lac près de Masadora](lac-de-masadora.md) · [Relevé cartographique](../greed-island-reperes-canon.md)
+
+## Sentier jouable depuis Aiai
+
+Depuis la promenade, le sentier franchit l’arc, contourne les dernières maisons par la lisière et débouche sur la berge herbeuse. Le tracé et l’emplacement du panneau sont des choix de reconstruction.

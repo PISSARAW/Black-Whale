@@ -1,8 +1,12 @@
 import { cityAt } from './cityMap'
 import {
+  aiai,
+  aiaiPromenadeArrival,
+  aiaiPromenadeGate,
   antokiba,
   antokibaMasadoraTrail,
   dorias,
+  doriasAiaiTrail,
   doriasTrailArrival,
   doriasWoodsCrossing,
   masadora,
@@ -41,6 +45,15 @@ const regionalTrails = [
       '21': rubicutaDoriasTrail.length - 1,
     },
   },
+  {
+    points: doriasAiaiTrail,
+    stops: {
+      '21': 0,
+      '58': 1,
+      'aiai-gate': doriasAiaiTrail.length - 2,
+      '23': doriasAiaiTrail.length - 1,
+    },
+  },
 ] satisfies { points: Point[]; stops: Partial<Record<string, number>> }[]
 
 export function walkingPace(point: Point, travellingByVehicle = false) {
@@ -53,18 +66,26 @@ function inShiso(point: Point) {
   return distance(point, shiso) < 3.25 || visitRoomAt(point) === '32'
 }
 
+const trailArrivals: Partial<Record<string, Partial<Record<string, Point>>>> = {
+  '11': { Antokiba: shisoAntokibaTrail.at(-1)!, Rubicuta: rubicutaTerraceArrival },
+  '13': { Dorias: doriasTrailArrival },
+  '21': { Rubicuta: rubicutaTerraceArrival, Aiai: aiaiPromenadeArrival },
+  '23': { Dorias: doriasTrailArrival },
+  '58': { Aiai: aiaiPromenadeArrival },
+  'aiai-gate': { Dorias: doriasTrailArrival },
+}
+
 export function walkingPlace(from: Point, { name, x, y }: Point & { name: string }) {
-  if (name === 'Antokiba' && inShiso(from)) return shisoAntokibaTrail.at(-1)!
-  if (name === 'Rubicuta' && inShiso(from)) return rubicutaTerraceArrival
   const stop = trailStop(from, cityAt(from))
-  if (name === 'Dorias' && stop === '13') return doriasTrailArrival
-  if (name === 'Rubicuta' && stop === '21') return rubicutaTerraceArrival
+  const arrivals = stop ? trailArrivals[stop] : undefined
+  if (arrivals && Object.hasOwn(arrivals, name)) return arrivals[name]!
   return cityArrivalByName(name) ?? { x, y }
 }
 
 function trailStop(point: Point, town: string | undefined) {
   if (distance(point, wolfForestCrossing) < 1) return '53'
   if (distance(point, doriasWoodsCrossing) < 1) return '58'
+  if (distance(point, aiaiPromenadeGate) < 0.25) return 'aiai-gate'
   if (distance(point, doriasTrailArrival) < 1 || distance(point, worldSites.get('57')!) < 1.4)
     return '21'
   if (inShiso(point)) return '11'
@@ -83,6 +104,7 @@ const trailApproaches = [
   { center: port, radius: 6, town: '19' },
   { center: doriasTrailArrival, radius: 2, town: '21' },
   { center: dorias, radius: 6, town: '21' },
+  { center: aiai, radius: 6, town: '23' },
 ]
 
 const westernTrails: Partial<Record<string, Point[]>> = {

@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { onAiaiApproach } from '../aiaiPromenade'
 import { atlasDistricts, districtGap } from '../atlasDistricts'
 import { aspect, type Point } from '../geography'
 import { offset } from '../placeLayout'
@@ -50,6 +51,7 @@ const streetBuildings = inhabitedBuildings.filter(
 const stairDepth = princessHall.stairs.tread * princessHall.stairs.count
 
 function reservedThreshold(point: Point) {
+  if (onAiaiApproach(point)) return true
   const cave = nickesSection(point, 1.4)
   if (cave && cave.gap < 1.6) return true
   return streetBuildings.some((site) => belongsTo(site, point) || streetEntrance(site, point))

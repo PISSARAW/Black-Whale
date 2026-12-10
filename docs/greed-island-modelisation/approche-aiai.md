@@ -25,3 +25,5 @@ La silhouette d’arrivée permet un rapprochement entre le manga et l’anime. 
 ## Visite dans Greed Island
 
 Une allée dallée rejoint les marches de l’édifice. Le seuil rectangulaire ouvre sur un vestibule bas, puis un passage légèrement décalé mène à une salle plus haute. Les dalles, le pupitre et les feuillets éclairés au fond donnent des repères à hauteur d’œil. Le tracé de l’allée, le nombre de marches, le plan intérieur et son mobilier sont des choix de reconstruction.
+
+Depuis Dorias, le sentier contourne les quartiers par les hauteurs au sud d’Aiai. Le dernier virage ouvre la vue entre les talus, puis la terre cède la place aux dalles de la promenade. La marche guidée franchit l’arc et se termine dans la rue. Le contournement et le raccord entre le sentier et la promenade sont des choix de reconstruction.

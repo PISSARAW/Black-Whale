@@ -6,6 +6,7 @@ import { coastDistance } from '../terrainField'
 import { continuousModels } from '../terrainModels'
 import { belongsTo, inhabitedBuildings } from '../worldBuildings'
 import { addAtlasGroundModels } from './atlasGroundModels'
+import { buildAiaiTrailScenery } from './aiaiTrailScenery'
 import { clearInteriorSpace } from './clearInteriorSpace'
 import { buildWolfTrailForest } from './wolfTrailForest'
 import { buildDoriasTrailScenery } from './doriasTrailScenery'
@@ -172,6 +173,7 @@ export function makeLocalScenery(scene: THREE.Scene) {
   const wolfTrail = buildWolfTrailForest()
   clearInteriorSpace(wolfTrail, '53')
   group.add(markAtlasModel(wolfTrail, '53'), markAtlasModel(buildDoriasTrailScenery(), '58'))
+  group.add(markAtlasModel(buildAiaiTrailScenery(), '23', '73'))
   for (const landmark of localLandmarks) {
     if (coastDistance(landmark.point) < 0.2) continue
     if (landmark.feature === 'shelter') shelter({ group, landmark })

@@ -372,17 +372,21 @@ function finishSettlementHouses(placed: UrbanLot[]) {
   }
 }
 
+function settlementUse(site: SettlementBuilding, pavilion: ReturnType<typeof parvisPavilionSide>) {
+  if (pavilion !== undefined || site.label?.includes('Bureau')) return 'workshop'
+  if (site.label?.includes('Maison commune') || site.kind === 'turret') return 'hall'
+  return 'home'
+}
+
+function settlementHouseName(site: SettlementBuilding, pavilion: ReturnType<typeof parvisPavilionSide>) {
+  return site.label ?? (pavilion ? 'Pavillon du parvis' : site.kind === 'turret' ? 'Tourelle' : 'Maison')
+}
+
 function fitSettlementHouse(site: SettlementBuilding, reserved: Area[], doors: Area[]) {
   const ward = nearestWard(site.center)
   const [width, height, depth] = site.size
   const floors = Math.max(1, Math.round(height / urbanFloorRise))
   const pavilion = parvisPavilionSide(site)
-  const use =
-    pavilion !== undefined || site.label?.includes('Bureau')
-      ? 'workshop'
-      : site.label?.includes('Maison commune') || site.kind === 'turret'
-        ? 'hall'
-        : 'home'
   const color = pavilion ? (pavilion < 0 ? '#e1e9e6' : '#e4a0b0') : ward.plan.walls[0]
   const roof = pavilion ? (pavilion < 0 ? '#6aaec8' : '#df7d9e') : ward.plan.roofs[0]
   return fitDistrictHouse(
@@ -395,14 +399,12 @@ function fitSettlementHouse(site: SettlementBuilding, reserved: Area[], doors: A
       ward,
       facing: 1,
       entry: 'urban-existing-' + site.center.x + '-' + site.center.y,
-      name:
-        site.label ??
-        (pavilion ? 'Pavillon du parvis' : site.kind === 'turret' ? 'Tourelle' : 'Maison'),
-      use,
+      name: settlementHouseName(site, pavilion),
+      use: settlementUse(site, pavilion),
       shell: site.kind === 'dome' ? 'dome' : site.kind === 'turret' ? 'hip' : 'gable',
-      historic: true,
       color,
       roof,
+      historic: true,
     },
     reserved,
     doors,

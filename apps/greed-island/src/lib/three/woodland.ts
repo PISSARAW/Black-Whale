@@ -9,6 +9,10 @@ import { urbanPavingAt, urbanPlotAt } from '../urbanLayout'
 import { nickesSection } from '../narrativeInteriors'
 import { seededRandom, settlementDistance, travelDistance, worldPoint } from './terrainSurface'
 
+function urbanGround(point: Point) {
+  return urbanPavingAt(point) || urbanPlotAt(point, 1.1) || cityAvenueAt(point)
+}
+
 function plantable(point: Point) {
   const cave = nickesSection(point, 1.4)
   return (
@@ -16,9 +20,7 @@ function plantable(point: Point) {
     coastDistance(point) > 2.8 &&
     lakeDistance(point) < -2.6 &&
     settlementDistance(point) > 9 &&
-    !urbanPavingAt(point) &&
-    !urbanPlotAt(point, 1.1) &&
-    !cityAvenueAt(point) &&
+    !urbanGround(point) &&
     !atlasDistricts.some((district) => districtGap(district, point) < 1.4) &&
     travelDistance(point) > 1.8 &&
     !inhabitedBuildings.some((site) => belongsTo(site, point, 1.6))

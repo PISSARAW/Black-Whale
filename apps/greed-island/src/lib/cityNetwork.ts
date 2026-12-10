@@ -102,8 +102,7 @@ function pathToDistrict(town: string, roads: CityRoad[], anchors: Point[]) {
   }
 }
 
-function buildNetwork(town: string) {
-  urbanLots()
+function townArrival(town: string) {
   const avenue = cityAvenues().find((candidate) => candidate.town === town)
   const gate = avenue?.gate ?? worldSites.get(town) ?? townPlans[town].center
   const square = avenue?.yard ?? gate
@@ -113,9 +112,17 @@ function buildNetwork(town: string) {
         ...cityArrivalRoads(avenue).map((points) => ({ points, width: 3.3 })),
       ]
     : []
+  const stops: CityStop[] = [{ id: town, name: avenue?.name ?? 'Entrée de la ville', point: gate }]
+  if (avenue) stops.push({ id: town + '-place', name: avenue.square, point: square, district: true })
+  return { gate, square, roads, stops }
+}
+
+function buildNetwork(town: string) {
+  urbanLots()
+  const { gate, square, roads, stops } = townArrival(town)
   const anchors = [square, gate, ...roads.flatMap(({ points }) => points)]
   const wards = urbanWards.filter((ward) => ward.town === town)
-  const wardStops = wards.flatMap((ward) => {
+  const wardStops = wards.flatMap<CityStop>((ward) => {
     const points = townRoadPoints(ward)
     const point = points.at(-1)
     if (!point) return []
@@ -138,12 +145,7 @@ function buildNetwork(town: string) {
   }
   return {
     roads: [...roads, ...wardGrid(town)],
-    stops: [
-      { id: town, name: avenue?.name ?? 'Entrée de la ville', point: gate },
-      ...(avenue ? [{ id: town + '-place', name: avenue.square, point: square, district: true }] : []),
-      ...wardStops,
-      ...destinations,
-    ] as CityStop[],
+    stops: [...stops, ...wardStops, ...destinations],
   }
 }
 

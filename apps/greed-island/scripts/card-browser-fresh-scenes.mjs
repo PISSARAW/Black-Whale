@@ -23,7 +23,7 @@ async function selectWalkingDestination(page, site) {
   if ((await panel.getAttribute('open')) !== null) await press(toggle)
 }
 
-async function walkToSite(page, site, target) {
+export async function walkToSite(page, site, target) {
   await closeActivities(page)
   const before = await state(page)
   assert.equal(before.sector, undefined, 'Le trajet doit partir de l’île.')

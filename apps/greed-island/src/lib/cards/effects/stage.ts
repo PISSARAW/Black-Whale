@@ -12,6 +12,8 @@ import { exchangeActors, worldActors } from './worldActors'
 import { caveReturn, sectorStations, villageOnIsland } from './worldStations'
 import { seaPassageProps } from './seaPassages'
 
+export { rivalSceneProps } from '../rivalWalking'
+
 export type Placement = { point: Point; sector?: string; height?: number }
 export type CueKind =
   'book' | 'gain' | 'spell' | 'flight' | 'angel' | 'dice' | 'gem' | 'use' | 'encounter'

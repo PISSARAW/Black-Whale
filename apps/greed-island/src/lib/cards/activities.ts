@@ -33,6 +33,16 @@ export function reward(book: Book, id: string, now: number) {
 export function buyPack(book: Book, now: number) {
   if (book.jenny < packPrice) return 'Il faut 10 000 J pour acheter un paquet.'
   if (book.pending.length > 42) return 'Range les cartes déjà en main avant d’ouvrir un paquet.'
+  const selected = drawSpellPack(book)
+  if (!selected) return 'Les stocks de sorts sont insuffisants.'
+  if (!changeBalance(book, -packPrice))
+    return 'Les poches libres ne peuvent pas recevoir la monnaie rendue.'
+  for (const id of selected) convert(book, id, now)
+  recordStory(book, 'pack')
+  return `Paquet ouvert · ${selected.map(titleOf).join(', ')}.`
+}
+
+export function drawSpellPack(book: Book) {
   const selected: string[] = []
   while (selected.length < 3) {
     const next = randomFrom(
@@ -40,14 +50,10 @@ export function buyPack(book: Book, now: number) {
         ({ id, limit }) => count(book, id) + selected.filter((item) => item === id).length < limit,
       ),
     )
-    if (!next) return 'Les stocks de sorts sont insuffisants.'
+    if (!next) return
     selected.push(next.id)
   }
-  if (!changeBalance(book, -packPrice))
-    return 'Les poches libres ne peuvent pas recevoir la monnaie rendue.'
-  for (const id of selected) convert(book, id, now)
-  recordStory(book, 'pack')
-  return `Paquet ouvert · ${selected.map(titleOf).join(', ')}.`
+  return selected
 }
 
 export function exchangeSpells(book: Book, now: number) {
@@ -248,15 +254,22 @@ export function lotteryResult(book: Book) {
   return randomFrom(eligible)?.id
 }
 
+type Participant = (typeof participants)[number]
+
+export function seedRivalInventory(book: Book, { id, inventory }: Participant) {
+  if (Object.hasOwn(book.rivals, id)) return
+  book.rivals[id] = []
+  for (const card of inventory) {
+    if (belowLimit(book, card)) book.rivals[id].push(allocate(book, card))
+  }
+}
+
 export function meet(book: Book, id: string) {
   const participant = participants.find((person) => person.id === id)
   if (!participant) return ''
   if (book.met.includes(id)) return `${participant.name} figure déjà dans le registre.`
   book.met.push(id)
-  book.rivals[id] = []
-  for (const card of participant.inventory) {
-    if (belowLimit(book, card)) book.rivals[id].push(allocate(book, card))
-  }
+  seedRivalInventory(book, participant)
   const label = `${participant.name} est maintenant dans ton registre de rencontres.`
   moment(
     book.field,

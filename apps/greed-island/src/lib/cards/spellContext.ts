@@ -5,6 +5,8 @@ import { cardsByNumber, catalogue, titleOf } from './catalogue'
 import { availableParticipant, cities, exchangeOpponent, exchangeSite, finds, participants, randomLandings } from './locations'
 import { randomFrom } from './activities'
 import { rivalCity } from './rivalAgenda'
+import { rivalStops } from './rivalCircuit'
+import { nextStop, rivalWalkPose } from './rivalWalking'
 
 export type SpellContext = {
   character?: import('../tourCharacters').TourCharacterId
@@ -30,8 +32,13 @@ export type Choice = { id: string; name: string }
 export function cityFor(book: Book, id: string) {
   const person = participants.find((item) => item.id === id)
   const city = rivalCity(book, id, person?.city)
-  if (city === 'start') return { id: 'start', name: 'Shiso', point: shiso }
-  return cities.find((item) => item.id === city)
+  const place = city === 'start' ? { id: 'start', name: 'Shiso', point: shiso } : cities.find((item) => item.id === city)
+  const life = book.rivalLife
+  if (place && life?.phase === 'walk') {
+    const walking = rivalWalkPose(book, id)
+    if (walking) return { ...place, name: `En route vers ${rivalStops[nextStop(life.stop)].name}`, point: walking.point }
+  }
+  return place
 }
 
 export function visiblePlayers(
@@ -41,6 +48,8 @@ export function visiblePlayers(
     if (!availableParticipant(context.book, id, Date.now())) return false
     if (exchangeOpponent(id) && !context.book.rivalMoves[id]) return context.site === exchangeSite
     const city = cityFor(context.book, id)
+    if (context.book.rivalLife?.phase === 'walk' && rivalWalkPose(context.book, id))
+      return Boolean(city && distance(context.position, city.point) <= 20)
     return (
       city &&
       (context.inSector ? context.city === city.id : distance(context.position, city.point) <= 20)

@@ -11,15 +11,19 @@ export function rankNumber(id: string) {
   return ranks.indexOf(cardsByNumber.get(id)?.rank ?? '')
 }
 
+export function rivalTheftCandidates(stack: Copy[], id: string) {
+  const specified = id === '1007' || id === '1029'
+  return stack.filter((item) => isRivalImposed(item) === specified)
+}
+
 export function destroyOrSteal(context: SpellContext): SpellResult {
   const { book, target, detail, copy } = context
   const pool = book.rivals[target] ?? []
   const id = copy.id
-  const specified = id === '1007' || id === '1029'
   const chosen =
     id === '1021'
       ? pool.find(({ key }) => key === Number(detail))
-      : randomFrom(pool.filter((item) => isRivalImposed(item) === specified))
+      : randomFrom(rivalTheftCandidates(pool, id))
   if (!chosen) return { message: 'Aucune carte dans les poches ciblées.' }
   book.rivals[target] = pool.filter(({ key }) => key !== chosen.key)
   const destroy = id === '1028' || id === '1029'
@@ -95,7 +99,7 @@ export function compromise({ book, target, detail }: SpellContext): SpellResult 
 
 function reflectTheft(book: Book, { rival, id }: NonNullable<Book['hex']>) {
   const stack = book.rivals[rival] ?? []
-  const selected = randomFrom(stack.filter((card) => isRivalImposed(card) === (id !== '1006')))
+  const selected = randomFrom(rivalTheftCandidates(stack, id))
   if (selected && book.pending.length < 45) {
     book.rivals[rival] = stack.filter(({ key }) => key !== selected.key)
     book.pending.push({ ...selected, expires: Date.now() + storageTime })

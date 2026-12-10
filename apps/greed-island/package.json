@@ -12,6 +12,7 @@
     "check:quests:fresh": "node scripts/run-card-browser.mjs quests-fresh",
     "check:scenes:browser": "node scripts/run-card-browser.mjs 711 island-scenes",
     "check:scenes:fresh": "node scripts/run-card-browser.mjs scenes-fresh",
+    "check:rivals:fresh": "node scripts/run-card-browser.mjs rivals-fresh",
     "check:terrain-atlas": "node scripts/check-terrain-atlas.mjs",
     "check:terrain-in-game": "svelte-kit sync && node scripts/check-terrain-in-game.mjs",
     "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",

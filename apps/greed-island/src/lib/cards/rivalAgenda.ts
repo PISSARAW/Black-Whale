@@ -1,5 +1,6 @@
 import type { Point } from '../geography'
 import type { Book } from './book'
+import { rivalStops, roamingRival } from './rivalCircuit'
 
 export const ambushField = 'antokiba:sorts'
 export const motarickeAgenda = 'motaricke:trajet'
@@ -21,7 +22,9 @@ function motarickeOnWatch(book: Book) {
 
 export function rivalCity(book: Book, id: string, initial?: string) {
   if (id === 'mot' && motarickeOnWatch(book)) return '12'
-  return book.rivalMoves[id] ?? initial
+  const stop = book.rivalLife?.stop
+  const roaming = stop !== undefined && roamingRival(id) ? rivalStops[stop].id : undefined
+  return book.rivalMoves[id] ?? roaming ?? initial
 }
 
 export function agendaPoint(book: Book, id: string): Point | undefined {

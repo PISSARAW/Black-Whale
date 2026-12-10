@@ -17,6 +17,7 @@ import type { Book } from './book'
 import { urbanWardAt } from '../urbanLayout'
 import { advanceRivalAgenda, streetThief, visibleRivalAgenda } from './rivalAgenda'
 import { quests } from './quests/catalogue'
+import { roamingRivals } from './rivalCircuit'
 
 export const cities = [
   { id: '12', name: 'Antokiba', board: 'antokiba', point: antokiba },
@@ -48,6 +49,7 @@ export const participants = [
   { id: 'his', name: 'Hisoka', city: '23', inventory: ['003', '1217', '1039'] },
   { id: streetThief, name: 'Concurrent d’Antokiba', city: '12', inventory: ['1006'] },
   ...exchangeRivals,
+  ...roamingRivals,
 ]
 
 export const finds: Record<string, string> = {

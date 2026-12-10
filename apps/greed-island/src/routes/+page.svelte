@@ -5,12 +5,12 @@
   import RewardCase from '$lib/cards/RewardCase.svelte'
   import BookDrawer from '$lib/cards/BookDrawer.svelte'
   import FieldControls from '$lib/cards/effects/FieldControls.svelte'
-  import { islandPlacement, placePendingArtifacts, nearestArtifact, sceneArtifacts, type CardCue, type CardStage } from '$lib/cards/effects/stage'
+  import { islandPlacement, placePendingArtifacts, nearestArtifact, sceneArtifacts, rivalSceneProps, type CardCue, type CardStage } from '$lib/cards/effects/stage'
   import type { FieldProp } from '$lib/cards/effects/state'
   import CardActivities from '$lib/cards/CardActivities.svelte'
   import { keepMoving } from '$lib/cards/effects/encounters'
   import { settleVouchers } from '$lib/cards/activities'
-  import { settleField } from '$lib/cards/effects/play'
+  import { settleExpedition } from '$lib/cards/settleExpedition'
   import { expire, owned } from '$lib/cards/book'
   import { cities, closestCity, safeArrival, visit } from '$lib/cards/locations'
   import { urbanWardAt } from '$lib/urbanLayout'
@@ -89,7 +89,7 @@
   let cardMessage = $state(''), cardSite = $state<string>(), clock = $state(Date.now())
   let book = $derived(expedition.book)
   let artifacts = $derived(sceneArtifacts(book))
-  let nearArtifact = $derived(sector ? sectorArtifact : nearestArtifact(artifacts, expedition.position, distance))
+  let nearArtifact = $derived(sector ? sectorArtifact : nearestArtifact(rivalSceneProps(artifacts, book, clock), expedition.position, distance))
   let worldCity = $derived(cities.find(({ board }) => board === sectorEntry(localVisit ?? null)?.board)?.id ?? closestCity(expedition.position)?.id)
   let activeCity = $derived(
     sector ? cities.find(({ board }) => board === sector?.board)?.id : worldCity,
@@ -181,7 +181,7 @@
       const elapsed = expire(book, clock)
       if (elapsed) reportCard(elapsed)
       if (!book.outside) reportCard(settleVouchers(book))
-      const finished = settleField(book, clock, stage)
+      const finished = settleExpedition({ book, now: clock, stage, exploring })
       if (finished) reportCard(finished)
       reportCard(keepMoving(spellContext))
       if (book.hex && book.hex.due <= clock) finishCardAttack()

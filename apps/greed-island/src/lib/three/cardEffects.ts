@@ -112,9 +112,11 @@ export function fieldProps(scene: THREE.Scene) {
     const between = a.clone().lerp(b, 0.5)
     between.y -= Math.min(0.35, a.distanceTo(b) * 0.09)
     const curve = new THREE.QuadraticBezierCurve3(a, between, b)
+    const colors: Record<string, number> = { 'rat-armure': 0x9fe5ca, 'rivaux:duel': 0xe9a375, 'rivaux:trade': 0x9ad8ef }
+    const color = colors[prop.source ?? '']
     part(group, new THREE.TubeGeometry(curve, 18, 0.028, 6), {
-      color: prop.source === 'rat-armure' ? 0x9fe5ca : 0xc49b64, at: [0, 0, 0],
-      glow: prop.source === 'rat-armure',
+      color: color ?? 0xc49b64, at: [0, 0, 0],
+      glow: Boolean(color),
     })
   }
 

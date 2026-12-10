@@ -2,6 +2,7 @@ import { restoreField } from './effects/state'
 import { createBook, freeCapacity, type Book, type Copy } from './book'
 import { cardsByNumber } from './catalogue'
 import { restoreQuests } from './quests/progress'
+import { restoreRivalLife, roamingRival } from './rivalCircuit'
 
 function record(input: unknown): Record<string, unknown> {
   return input && typeof input === 'object' && !Array.isArray(input)
@@ -94,7 +95,7 @@ function restoreStacks(book: Book, saved: Record<string, unknown>) {
   })
   book.rivals = Object.fromEntries(
     Object.entries(record(saved.rivals))
-      .filter(([id]) => book.met.includes(id))
+      .filter(([id]) => book.met.includes(id) || roamingRival(id))
       .map(([id, stack]) => [id, copies(stack)]),
   )
 
@@ -121,6 +122,7 @@ export function restoreBook(input: unknown): Book {
   const hex = record(saved.hex)
   const contact = record(saved.contact)
   book.field = restoreField(saved.field)
+  book.rivalLife = restoreRivalLife(saved.rivalLife)
   delete book.field.fields['genthru:combat']
   book.field.props = book.field.props.filter(({ quest }) => !quest)
   book.quests = restoreQuests(record(saved.quests))

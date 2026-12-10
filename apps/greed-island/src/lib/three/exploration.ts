@@ -32,7 +32,7 @@ import {
   fieldProps,
   propRouteClearance,
 } from './cardEffects'
-import { nearestArtifact, sceneArtifacts, type CardCue } from '../cards/effects/stage'
+import { nearestArtifact, sceneArtifacts, rivalSceneProps, type CardCue } from '../cards/effects/stage'
 import type { FieldProp } from '../cards/effects/state'
 import { createCardManifestation } from './cardManifestation'
 import { clashAura } from './clashAura'
@@ -325,7 +325,7 @@ export async function startExploration({
     const effect = readEffect()
     const bridgeOpen = bridgeIsClear(saved.bridgeOpen, effect, now)
     const motion = effectMotion(saved.book.field)
-    const props = readArtifacts?.() ?? sceneArtifacts(saved.book)
+    const props = rivalSceneProps(readArtifacts?.() ?? sceneArtifacts(saved.book), saved.book)
     const walking = path.length > 0
     const position = stepFrame(saved.position, bridgeOpen, { motion, props })
     const travelled = distance(saved.position, position)
@@ -422,7 +422,7 @@ export async function startExploration({
     pickArtifact(clientX: number, clientY: number) {
       if (surveying) return
       const { book, position } = readExpedition()
-      const props = readArtifacts?.() ?? sceneArtifacts(book)
+      const props = rivalSceneProps(readArtifacts?.() ?? sceneArtifacts(book), book)
       const key = artifacts.pick(canvas, camera, { x: clientX, y: clientY })
       const prop = props.find((item) => item.key === key)
       return prop && nearestArtifact([prop], position, distance)

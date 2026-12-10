@@ -1,3 +1,4 @@
+import { verifyRivalCircuit } from './check-rival-circuit.mjs'
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
 import { createServer } from 'vite'
@@ -405,6 +406,7 @@ try {
 
   if (failures.length) console.error(failures.join('\n'))
   assert.equal(failures.length, 0, 'Parcours incomplets')
+  await verifyRivalCircuit(load)
   await verifyCardQuests(load, server)
   await verifyCardRules(load, rig)
   console.log('Refus, plafonds, échéances et combinaisons vérifiés.')

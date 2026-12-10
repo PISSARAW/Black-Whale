@@ -19,11 +19,15 @@ export function opponentOf(match: Tournament) {
   return rivals[match.rival]
 }
 
+export function compareSigns(move: Sign, other: Sign) {
+  return (signs.indexOf(move) - signs.indexOf(other) + 3) % 3
+}
+
 export function playSeptemberRound(match: Tournament, move: Sign) {
   const rival = opponentOf(match)
   if (match.won || match.lost || !rival) return ''
   const shown = rival.opening[match.turn % rival.opening.length]!
-  const score = (signs.indexOf(move) - signs.indexOf(shown) + 3) % 3
+  const score = compareSigns(move, shown)
   match.turn++
   if (score === 0) return `${rival.name} joue ${shown}. Égalité.`
   if (score === 1) match.player++

@@ -5,13 +5,14 @@ export function installFreshProbe(filename) {
   const page = readFileSync(filename, 'utf8')
   const anchor = '  const useArtifact'
   if (!page.includes(anchor)) throw new Error(`Point d’insertion absent · ${anchor}`)
-  writeFileSync(filename, page.replace(anchor, `  $effect(() => {
+  const withImport = page.replace('<script lang="ts">', '<script lang="ts">\n  import { sceneArtifacts as auditSceneArtifacts } from "$lib/cards/effects/stage"')
+  writeFileSync(filename, withImport.replace(anchor, `  $effect(() => {
     Object.assign(window, { cardAudit: {
       status() {
         return {
           book: $state.snapshot(book), position: $state.snapshot(expedition.position),
           notice, message: cardMessage, site: liveSite, sector: sector?.id, entrance: entrance?.entry,
-          props: sceneArtifacts(book, sector?.id).map(({ key, actor, source, point }) => ({ key, actor, source, point })),
+          props: auditSceneArtifacts(book, sector?.id).map(({ key, actor, source, point }) => ({ key, actor, source, point })),
         }
       },
     } })
@@ -28,7 +29,8 @@ export function installProbe(filename) {
     page = page.replace(anchor, next)
   }
   replace("  import './island.css'", "  import { participantPosition } from '$lib/cards/effects/worldActors'\n  import { cityArrival } from '$lib/townRoads'\n  import './island.css'")
-  replace('  let nearArtifact = $derived(', '  let auditFocus = $state<number>()\n  let auditWaypoint: Point | undefined\n  let nearArtifact = $derived(auditFocus !== undefined ? sceneArtifacts(book, sector?.id).find((prop) => prop.key === auditFocus) : ')
+  replace('<script lang="ts">', '<script lang="ts">\n  import { sceneArtifacts as auditSceneArtifacts } from "$lib/cards/effects/stage"')
+  replace('  let nearArtifact = $derived(', '  let auditFocus = $state<number>()\n  let auditWaypoint: Point | undefined\n  let nearArtifact = $derived(auditFocus !== undefined ? auditSceneArtifacts(book, sector?.id).find((prop) => prop.key === auditFocus) : ')
   replace('      destination = { ...point }', '      auditWaypoint = { ...point }\n      destination = { ...point }')
   replace('  const useArtifact', `  $effect(() => {
     Object.assign(window, { cardAudit: {
@@ -67,7 +69,7 @@ export function installProbe(filename) {
       status() {
         return {
           book: $state.snapshot(book), position: $state.snapshot(expedition.position), notice, waypoint: auditWaypoint, cue: cardCue, message: cardMessage, site: liveSite, sector: sector?.id, entrance: entrance?.entry,
-          props: sceneArtifacts(book, sector?.id).map(({ key, id, materialKey, actor, copyKey, station, choice, wild, source, point }) =>
+          props: auditSceneArtifacts(book, sector?.id).map(({ key, id, materialKey, actor, copyKey, station, choice, wild, source, point }) =>
             ({ key, id, materialKey, actor, copyKey, station, choice, wild, source, point })),
         }
       },

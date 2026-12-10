@@ -9,6 +9,8 @@ import { offset } from '../../placeLayout'
 import { walkable, type Point } from '../../terrain'
 import { monsters } from './encounters'
 import { radioRatActors } from './radioRat'
+import { rivalEncounterProps } from '../rivalLife'
+import { rivalWalkPose } from '../rivalWalking'
 import { genthruField } from '../../genthruField'
 import type { FieldProp } from './state'
 
@@ -19,6 +21,8 @@ function actorPoint(point: Point) {
 
 export function participantPosition(book: Book, id: string) {
   if (book.rivalMoves[id] === 'start') return actorPoint(shiso)
+  const walking = rivalWalkPose(book, id)
+  if (walking) return walking.point
   const fixed = agendaPoint(book, id)
   if (fixed) return fixed
   const person = participants.find((candidate) => candidate.id === id)
@@ -111,7 +115,7 @@ function rocksOnIsland(book: Book): FieldProp[] {
 }
 
 export function worldActors(book: Book) {
-  return [...participantsOnIsland(book), ...wildCreatures(book), ...radioRatActors(book), ...rocksOnIsland(book), ...genthruField(book)]
+  return [...participantsOnIsland(book), ...wildCreatures(book), ...radioRatActors(book), ...rocksOnIsland(book), ...genthruField(book), ...rivalEncounterProps(book)]
 }
 
 export function exchangeActors(book: Book, sector: string): FieldProp[] {

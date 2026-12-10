@@ -7,6 +7,8 @@ import { ongoingSpellProps } from './spellWorldState'
 import { createMaterialWorld } from './materialWorld'
 import { createSpellWorld } from './spellWorld'
 import { disposeMeshes } from './disposeMeshes'
+import { fieldCreatures } from '../bestiary/creatures'
+import { createCreatureModel } from '../bestiary/models'
 
 const durations: Record<CueKind, number> = {
   book: 950,
@@ -147,15 +149,9 @@ function showEncounter(model: THREE.Group, cue: CardCue) {
     figure(model, 0x8e919a)
     return
   }
-  floatingCue(model, cue, 'creature')
-  if (cue.id !== '598') return
-  for (const x of [-1.25, 1.15]) {
-    const wolf = new THREE.Group()
-    floatingCue(wolf, cue, 'creature')
-    wolf.position.set(x, 0, -0.75)
-    wolf.scale.setScalar(0.7)
-    model.add(wolf)
-  }
+  const creature = cue.id && fieldCreatures[cue.id]
+  if (creature) model.add(createCreatureModel(creature.id))
+  else floatingCue(model, cue, 'creature')
 }
 
 const cueModels: Partial<Record<CueKind, (model: THREE.Group, cue: CardCue) => void>> = {

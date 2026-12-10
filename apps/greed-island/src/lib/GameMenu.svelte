@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths'
   import type { Snippet } from 'svelte'
   import Cartography from './Cartography.svelte'
 
@@ -51,6 +52,7 @@
       <div class="game-menu-actions">
         <button class="world-button primary" onclick={() => (open = false)}>Reprendre l’exploration <span aria-hidden="true">→</span></button>
         <button class="world-button" onclick={() => leave(onBook)}>Ouvrir le classeur</button>
+        <a class="world-button" href={`${base}/bestiaire`}>Ouvrir le bestiaire</a>
         <button class="world-button" onclick={() => leave(onCharacter)}>Changer de personnage</button>
         {#if confirm}
           <p>Recommencer efface la progression de cette expédition.</p>

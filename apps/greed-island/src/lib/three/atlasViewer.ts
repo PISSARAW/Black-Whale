@@ -82,6 +82,7 @@ export function makeAtlasViewer(canvas: HTMLCanvasElement, model: THREE.Group) {
   observer.observe(canvas)
 
   return {
+    draw,
     reset,
     turn(amount: number) {
       const offset = camera.position.clone().sub(controls.target)

@@ -8,15 +8,15 @@ export const monsters = [
   {
     id: '527',
     name: 'Géant cyclope',
-    clue: 'Ils défendent leur territoire en groupe. Le cyclope désigne son unique œil.',
+    clue: 'Les cyclopes défendent leur territoire en groupe. Le corps résiste aux coups ordinaires, mais l’œil reste vulnérable.',
     response: 'Viser son œil',
     alternatives: ['Viser ses pieds', 'Crier pour le faire fuir'],
   },
   {
     id: '585',
     name: 'Cheval à bulles',
-    clue: 'Il brouille ta perception avec ses bulles blanches et rouges.',
-    response: 'Attendre que les bulles éclatent',
+    clue: 'Ses bulles blanches éclatent au contact de l’aura et les rouges au contact de ce qui en est dépourvu.',
+    response: 'Alterner Ten et Zetsu selon la couleur',
     alternatives: ['Suivre le bruit sans regarder', 'Frapper les premières bulles'],
   },
   {
@@ -43,8 +43,8 @@ export const monsters = [
   {
     id: '711',
     name: 'Rat télécommande',
-    clue: 'Il tente de détourner ton attention avec le Nen, mais s’évanouit facilement de peur.',
-    response: 'Le surprendre en ignorant le leurre',
+    clue: 'Un fil d’aura relie l’armure au rat caché. Surpris, le véritable rat perd connaissance.',
+    response: 'Suivre le fil au Gyô et surprendre le rat',
     alternatives: ['Poursuivre le leurre', 'Attendre qu’il t’attaque'],
   },
 ]

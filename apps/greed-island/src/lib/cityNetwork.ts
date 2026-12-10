@@ -1,6 +1,6 @@
 import { atlasDistricts, districtPoint } from './atlasDistricts'
 import { cityAvenues } from './cityAvenues'
-import { aiaiPromenadeGate, aspect, soufrabiCoastalArrival, type Point } from './geography'
+import { aiaiPromenadeGate, aspect, bunzenGateArrival, limeiroLowerTownArrival, soufrabiCoastalArrival, type Point } from './geography'
 import { places } from './island'
 import { offset } from './placeLayout'
 import { sectorEntries } from './sectorAtlas'
@@ -38,8 +38,10 @@ export type CityRoad = {
 }
 
 const trailEntrances: Partial<Record<string, CityStop>> = {
+  '20': { id: 'bunzen-porte', name: 'Passage des piliers', point: bunzenGateArrival },
   '22': { id: 'soufrabi-littoral', name: 'Littoral de Soufrabi', point: soufrabiCoastalArrival },
   '23': { id: 'aiai-promenade', name: 'Promenade d’Aiai', point: aiaiPromenadeGate },
+  '24': { id: 'limeiro-ville-basse', name: 'Ville basse de Limeiro', point: limeiroLowerTownArrival },
 }
 
 export function districtTown(entry: string) {

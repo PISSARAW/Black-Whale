@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { avenuePoint, cityAvenues } from '../cityAvenues'
 import { cityAt } from '../cityMap'
 import { cityTrails } from '../cityTrails'
-import { aspect, type Point } from '../geography'
+import { aspect, bunzenGateCenter, type Point } from '../geography'
 import { offset } from '../placeLayout'
 import { trailJunctions } from '../trailJunctions'
 import { distance, walkable } from '../terrain'
@@ -170,6 +170,7 @@ function addTownSigns(scene: THREE.Group, node: Junction, town: string) {
 }
 
 function addJunctionSigns(scene: THREE.Group, node: Junction) {
+  if (distance(node.point, bunzenGateCenter) < 4.2) return
   const approaches: Direction[] = []
   for (const { point } of node.edges.values()) {
     const facing = towards(node.point, point)

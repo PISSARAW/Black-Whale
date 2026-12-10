@@ -4,6 +4,27 @@ function trail(from: string, to: string, coordinates: readonly (readonly [number
   return { from, to, points: coordinates.map(([x, y]): Point => ({ x, y })) }
 }
 
+export const bunzenLimeiroWaypoints: Point[] = [
+  { x: 102, y: 234 },
+  { x: 111, y: 225 },
+  { x: 120, y: 216 },
+  { x: 127, y: 207 },
+  { x: 124, y: 192 },
+  { x: 126, y: 178 },
+  { x: 132, y: 170 },
+  { x: 142, y: 168 },
+  { x: 152, y: 171 },
+  { x: 158, y: 180 },
+  { x: 160, y: 184.5 },
+  { x: 164, y: 184.5 },
+  { x: 166, y: 184.5 },
+  { x: 172, y: 186 },
+  { x: 178, y: 186 },
+  { x: 182, y: 184 },
+  { x: 184, y: 179.6 },
+  { x: 186, y: 178.4 },
+]
+
 export const cityTrails = {
   rubicutaAntokiba: trail('13', '12', [
     [152.468, 441.93],

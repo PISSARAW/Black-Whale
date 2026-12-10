@@ -10,6 +10,9 @@ import { buildAiaiTrailScenery } from './aiaiTrailScenery'
 import { clearInteriorSpace } from './clearInteriorSpace'
 import { buildWolfTrailForest } from './wolfTrailForest'
 import { buildDoriasTrailScenery } from './doriasTrailScenery'
+import { buildBunzenTrailScenery } from './bunzenTrailScenery'
+import { buildLimeiroTrailScenery, buildLimeiroWestTrailScenery } from './limeiroTrailScenery'
+import { buildMasadoraTrailScenery } from './masadoraTrailScenery'
 import { buildSoufrabiCoastScenery } from './soufrabiCoastScenery'
 import { markAtlasModel } from './atlasPlacement'
 import { build as buildVillage } from './atlasPlaces/bourg-abandonne'
@@ -161,6 +164,7 @@ function clearVegetationFromBuildings(group: THREE.Group) {
 function landmarkSignPoint({ entry, point }: LocalLandmark) {
   if (point === firstHalt) return offset(firstHaltRestArea, 0, 0.65)
   if (entry === '48') return offset(point, 5.48, 0.76)
+  if (entry === '55') return offset(point, 4.1, 1.35)
   return offset(point, 1.22, 0.9)
 }
 
@@ -176,6 +180,10 @@ export function makeLocalScenery(scene: THREE.Scene) {
   group.add(markAtlasModel(wolfTrail, '53'), markAtlasModel(buildDoriasTrailScenery(), '58'))
   group.add(markAtlasModel(buildAiaiTrailScenery(), '23', '73'))
   group.add(markAtlasModel(buildSoufrabiCoastScenery(), '22'))
+  group.add(markAtlasModel(buildLimeiroTrailScenery(), '24'))
+  group.add(markAtlasModel(buildLimeiroWestTrailScenery(), '24'))
+  group.add(markAtlasModel(buildMasadoraTrailScenery(), '18', '51'))
+  group.add(markAtlasModel(buildBunzenTrailScenery(), '20', '55'))
   for (const landmark of localLandmarks) {
     if (coastDistance(landmark.point) < 0.2) continue
     if (landmark.feature === 'shelter') shelter({ group, landmark })

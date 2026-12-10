@@ -21,3 +21,11 @@ Limeiro (リーメイロ, aussi Rimeiro) occupe le pied d’une hauteur boisée 
 4. Conserver par version la couleur des toits et la relation entre les volumes intermédiaires et le château. L’OVA donne un cadrage monumental où un grand toit bleu ferme le premier plan bâti. La série de 2011 montre une succession de petites toitures polychromes au pied d’une hauteur boisée.
 
 Les vues donnent des étalons relatifs par les personnages, les portes et les étages. Orientation au compas, cotes métriques, emprise du bourg, plan de voirie, limites de ville et raccord vers le port restent indéterminés.
+
+## Arrivée à pied depuis Soufrabi
+
+Le sentier quitte le littoral et suit les hauteurs à l’est. À l’approche de Limeiro, la piste claire s’infléchit vers la ville basse. Un chariot, des pierres et une rangée de pieux marquent le bord du chemin. Le tracé par les hauteurs et le raccord avec les rues sont des choix de reconstruction.
+
+## Arrivée à pied depuis Bunzen
+
+Depuis Bunzen, le sentier remonte vers les replats au nord avant de rejoindre le versant ouest de Limeiro. À hauteur d’œil, le muret bas borde la montée entre les premières maisons. Le dernier virage redescend vers la place de la ville basse. Le détour par les replats et ce raccord au bourg sont des choix de reconstruction.

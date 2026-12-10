@@ -43,6 +43,7 @@ function origin(scene: THREE.Scene, point: Point) {
 
 function placards(scene: THREE.Scene) {
   for (const id of mapPlaces) {
+    if (id === 'bunzen') continue
     const place = places[id]
     const point = offset(place, -1.66, 1.66)
     if (coastDistance(point) < 0.8) continue
@@ -138,6 +139,7 @@ function fountain(scene: THREE.Scene) {
 
 function trailEntrances(scene: THREE.Scene) {
   for (const { entry, point, label } of worldTrails) {
+    if (entry === '20' || entry === '24') continue
     const sign = guideSign({ label, arrow: '↑', width: 2.25, color: '#624c36' })
     const signPoint =
       entry === '12'

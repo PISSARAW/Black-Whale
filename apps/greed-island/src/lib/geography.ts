@@ -1,5 +1,5 @@
 import coastline from './assets/contour.svg?raw'
-import { cityTrails } from './cityTrails'
+import { bunzenLimeiroWaypoints, cityTrails } from './cityTrails'
 
 export type Storey = { entry: string; floor: number; stair?: true }
 export type Point = { x: number; y: number; storey?: Storey }
@@ -303,6 +303,103 @@ export const soufrabiRazorTrail: Point[] = [
   razorLighthouseApproach,
 ]
 
+export const limeiroLowerTownArrival = { x: limeiro.x + 1.9, y: limeiro.y + 6.6 * aspect }
+export const masadoraCheckeredSquare = { x: masadora.x - 0.8, y: masadora.y + 2.45 * aspect }
+export const bunzenGateCenter = { x: bunzen.x, y: bunzen.y - 1.5 * aspect }
+export const bunzenGateArrival = { x: bunzen.x, y: bunzenGateCenter.y - 1.5 * aspect }
+
+export const bunzenLimeiroTrail = [bunzenGateArrival, ...bunzenLimeiroWaypoints, limeiroLowerTownArrival]
+
+export const masadoraBunzenTrail: Point[] = [
+  masadoraCheckeredSquare,
+  { x: 132, y: 321 },
+  { x: 130, y: 318 },
+  { x: 124, y: 318 },
+  { x: 124, y: 321 },
+  { x: 121, y: 323 },
+  { x: 116, y: 318 },
+  { x: 112, y: 318 },
+  { x: 110, y: 315 },
+  { x: 111, y: 312 },
+  { x: 108, y: 305 },
+  { x: 103, y: 302 },
+  { x: 102, y: 294 },
+  { x: 108, y: 287 },
+  { x: 110, y: 277 },
+  { x: 105, y: 271 },
+  { x: 96, y: 270 },
+  { x: 91, y: 264 },
+  { x: 91, y: 254 },
+  { x: 90, y: 249 },
+  { x: 92, y: 249 },
+  { x: 94.8, y: 244 },
+  { x: 96, y: 241 },
+  { x: 96, y: 238 },
+  bunzenGateCenter,
+  bunzenGateArrival,
+]
+
+export const limeiroMasadoraTrail: Point[] = [
+  limeiroLowerTownArrival,
+  { x: 184, y: 179.6 },
+  { x: 179, y: 185 },
+  { x: 172, y: 186 },
+  { x: 170, y: 190 },
+  { x: 168, y: 198 },
+  { x: 162, y: 199 },
+  { x: 161, y: 212 },
+  { x: 165, y: 227 },
+  { x: 158, y: 237 },
+  { x: 143, y: 239 },
+  { x: 134, y: 248 },
+  { x: 128, y: 261 },
+  { x: 134, y: 273 },
+  { x: 134, y: 282 },
+  { x: 138, y: 282 },
+  { x: 132, y: 288 },
+  { x: 131, y: 294 },
+  { x: 124, y: 302 },
+  { x: 122, y: 309 },
+  { x: 120, y: 315 },
+  { x: 121, y: 322 },
+  { x: 123.35, y: 327 },
+  { x: 125.5, y: 325.7 },
+  { x: 126.8, y: 325 },
+  { x: 128.5, y: 325 },
+  masadoraCheckeredSquare,
+]
+
+export const soufrabiLimeiroTrail: Point[] = [
+  soufrabiCoastalArrival,
+  { x: 265, y: 343.5 },
+  { x: 264, y: 342 },
+  { x: 260, y: 342 },
+  { x: 258, y: 343.5 },
+  { x: 250, y: 333 },
+  { x: 252, y: 321 },
+  { x: 257, y: 321 },
+  { x: 264, y: 312 },
+  { x: 267, y: 299 },
+  { x: 260, y: 287 },
+  { x: 250, y: 284 },
+  { x: 243, y: 276 },
+  { x: 237, y: 263 },
+  { x: 226, y: 256 },
+  { x: 213, y: 249 },
+  { x: 215, y: 234 },
+  { x: 207, y: 223 },
+  { x: 199, y: 220 },
+  { x: 192, y: 213 },
+  { x: 188, y: 206 },
+  { x: 189, y: 198 },
+  { x: 184.5, y: 191.75 },
+  { x: 183.4, y: 188 },
+  { x: 183.65, y: 183.5 },
+  { x: 184.7, y: 179.3 },
+  { x: 186, y: 178.4 },
+  limeiroLowerTownArrival,
+]
+
 export const razorCaveShoreTrail: Point[] = [
   razorLighthouseApproach,
   { x: 279, y: 333.4 },
@@ -312,6 +409,10 @@ export const razorCaveShoreTrail: Point[] = [
 ]
 
 export const trailMapPoints = [
+  bunzenLimeiroTrail,
+  masadoraBunzenTrail,
+  limeiroMasadoraTrail,
+  soufrabiLimeiroTrail,
   razorCaveShoreTrail,
   soufrabiRazorTrail,
   aiaiHisokaTrail,
@@ -348,9 +449,11 @@ export const routes: Point[][] = [
   ...Object.values(cityTrails).map(({ points }) => points),
 ]
 
-export const cityTrailMapPoints = Object.values(cityTrails).map(({ points }) =>
-  points.map(({ x, y }) => `${x / groundScale},${y / (groundScale * aspect)}`).join(' '),
-)
+export const cityTrailMapPoints = Object.values(cityTrails)
+  .filter((trail) => ![cityTrails.soufrabiLimeiro, cityTrails.limeiroMasadora, cityTrails.bunzenMasadora, cityTrails.bunzenLimeiro].includes(trail))
+  .map(({ points }) =>
+    points.map(({ x, y }) => `${x / groundScale},${y / (groundScale * aspect)}`).join(' '),
+  )
 
 export const terrainRoutes = [
   trailToSoufrabi,
@@ -363,6 +466,10 @@ export const terrainRoutes = [
     if (route === oldHisokaAxis) return [aiaiHisokaTrail]
     if (route === oldCaveAxis) return [razorCaveShoreTrail]
     if (route === oldPortAxis) return [[masadora, masadoraPortTrail[0]], masadoraPortTrail]
+    if (route === cityTrails.soufrabiLimeiro.points) return [soufrabiLimeiroTrail]
+    if (route === cityTrails.limeiroMasadora.points) return [limeiroMasadoraTrail]
+    if (route === cityTrails.bunzenMasadora.points) return [masadoraBunzenTrail]
+    if (route === cityTrails.bunzenLimeiro.points) return [bunzenLimeiroTrail]
     return [route]
   }),
 ]

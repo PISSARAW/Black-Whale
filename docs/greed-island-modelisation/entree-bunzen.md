@@ -22,3 +22,7 @@ Deux montants encadrent le chemin où arrive Abengane. Le chemin relie le premie
 - Dans le plan 2011 à 11:41,2, le vide entre les bords intérieurs vaut à l’image environ six largeurs apparentes de fût au niveau des bases. Abengane donne un deuxième repère de taille dans le passage. Ce rapport projeté dépend de la perspective et sert à retrouver le cadrage.
 - Prévoir deux faces distinctes dans l’OVA. Le panneau ocre marqué et la figure claire du montant opposé se reconnaissent dans le champ frontal. Le manga documente surtout le fût inscrit et son couronnement. La version 2011 privilégie les fûts clairs et l’inscription visible côté bourg.
 - La hauteur totale des montants animés, leur section exacte, leurs faces cachées, la limite du bois et l’orientation cardinale restent indéterminées. Les teintes et le grain éclairent le rendu de surface, tandis que la matière exacte des fûts pâles reste ouverte.
+
+## Arrivée à pied depuis Masadora
+
+Le sentier longe la rive, traverse les replats à l’ouest et tourne vers le bourg entre des bandes de végétation. L’arrivée guidée se fait à hauteur d’œil. Les deux montants cadrent les premières façades, puis le chemin se poursuit au-delà des piliers. Le contournement par l’ouest et le raccord avec les rues sont des choix de reconstruction.

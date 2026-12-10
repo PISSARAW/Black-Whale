@@ -27,3 +27,7 @@ Minutages vérifiés sur les plans du corpus cartographique. Le lecteur OVA peut
 ## Emplacement et limites
 
 Le lac cadre l’approche et place le secteur à l’ouest en 2011. Le dialogue du ch. 146 donne environ 50 km vers l’ouest de Masadora pour rejoindre le port. Ces deux éléments contraignent le placement sur l’île. Les vues de ville renseignent quelques profils et points d’entrée, avec une orientation des rues, un périmètre, un réseau intérieur et des dimensions absolues encore ouverts. Conserver le plan du parvis, la façade du dôme et le paysage d’approche comme trois vues de contrôle indépendantes tant qu’aucun raccord spatial supplémentaire ne les relie. [Carte et mesures du relevé](../greed-island-reperes-canon.md#les-mesures-et-le-contour-à-reprendre)
+
+## Arrivée à pied depuis Limeiro
+
+Le sentier quitte la ville basse par l’ouest et franchit une crête avant de descendre vers la lisière de Masadora. Dans la dernière trouée, les formes colorées de la ville se détachent au-dessus du sentier. Les premières dalles reprennent le rythme du parvis à damier. Le tracé par la crête et le raccord avec le parvis sont des choix de reconstruction.

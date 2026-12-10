@@ -1,10 +1,13 @@
-import { antokiba, aspect, bunzen, masadora, rubicuta, soufrabi, type Point } from './geography'
+import { antokiba, aspect, bunzenGateCenter, masadora, rubicuta, soufrabi, type Point } from './geography'
 import { atlasDistrictObstacle } from './three/atlasDistrictCollisions'
 import { shelterObstacle } from './conicalShelters'
 export { shelterSites } from './conicalShelters'
 import { offset } from './placeLayout'
 import { nickes } from './narrativeInteriors'
 import { localLandmarks } from './localLandmarks'
+import { bunzenVergeTrees } from './bunzenApproach'
+import { limeiroTrailCart } from './limeiroApproach'
+import { masadoraTrailTrees } from './masadoraApproach'
 import {
   aiaiGateCenter,
   aiaiGateScale,
@@ -21,7 +24,7 @@ export const rubicutaScale = 0.72
 export const antokibaTowerScale = 0.72
 export const antokibaTowerCenter = offset(antokiba, 10.1, -8.5)
 export const fountainCenter = offset(soufrabi, -1.4, -2.4)
-export const bunzenGateCenter = offset(bunzen, 0, -1.5)
+export { bunzenGateCenter }
 
 function landmarkPoint(entry: string) {
   return localLandmarks.find((landmark) => landmark.entry === entry)!.point
@@ -91,7 +94,8 @@ function obstruction(
 
 const { galleries, practiceWall, meeting, soufrabiCanyon, goreinu } = continuousModels
 const footprints = [
-  ...[...doriasTrailTrees, ...aiaiTrailTrees].map(({ center, height }) => ({
+  limeiroTrailCart,
+  ...[...doriasTrailTrees, ...aiaiTrailTrees, ...masadoraTrailTrees, ...bunzenVergeTrees].map(({ center, height }) => ({
     center,
     width: 0.42,
     depth: 0.42,

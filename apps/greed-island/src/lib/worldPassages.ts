@@ -1,11 +1,11 @@
 import {
   aiaiPromenadeGate,
   antokiba,
-  bunzen,
+  bunzenGateCenter,
   caveShore,
   doriasTrailArrival,
   lakeOverlook,
-  limeiro,
+  limeiroLowerTownArrival,
   mapPoint,
   masadora,
   port,
@@ -96,12 +96,12 @@ export const worldTrails = [
   trail('17', 'Berge du petit lac', offset(lakeOverlook, -3.2, 1.35)),
   trail('18', 'Abords de Masadora', offset(masadora, -1.9, 5.3)),
   trail('19', 'Baie du port', offset(port, -1.1, 3.1)),
-  trail('20', 'Entrée de Bunzen', offset(bunzen, 0, -1.5)),
+  trail('20', 'Entrée de Bunzen', bunzenGateCenter),
   trail('21', 'Allée de Dorias', doriasTrailArrival),
   trail('22', 'Littoral de Soufrabi', soufrabiCoastalArrival),
   trail('71', 'Rive boisée près du phare', offset(soufrabi, -2.2, 8.15)),
   trail('23', 'Promenade d’Aiai', aiaiPromenadeGate),
-  trail('24', 'Ville basse de Limeiro', offset(limeiro, 2.4, 4.7)),
+  trail('24', 'Ville basse de Limeiro', limeiroLowerTownArrival),
 ]
 
 const doors = buildings.flatMap((site) => {

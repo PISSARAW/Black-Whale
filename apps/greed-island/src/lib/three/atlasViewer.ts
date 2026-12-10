@@ -43,6 +43,8 @@ export function makeAtlasViewer(canvas: HTMLCanvasElement, model: THREE.Group) {
   }
 
   function reset() {
+    controls.target.copy(sphere.center)
+    controls.minDistance = radius * 0.8
     const verticalLimit = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.84
     const horizontalLimit = verticalLimit * camera.aspect
     let distance = radius * 1.25
@@ -84,6 +86,19 @@ export function makeAtlasViewer(canvas: HTMLCanvasElement, model: THREE.Group) {
   return {
     draw,
     reset,
+    focus(target: THREE.Object3D) {
+      const sphere = new THREE.Box3().setFromObject(target).getBoundingSphere(new THREE.Sphere())
+      if (sphere.radius <= 0) return
+      controls.target.copy(sphere.center)
+      controls.minDistance = sphere.radius * 1.2
+      const field = THREE.MathUtils.degToRad(camera.fov / 2) * Math.min(camera.aspect, 1)
+      camera.position.copy(sphere.center).addScaledVector(
+        new THREE.Vector3(0.18, 0.03, 1).normalize(),
+        sphere.radius / Math.tan(field) * 1.25,
+      )
+      controls.update()
+      draw()
+    },
     turn(amount: number) {
       const offset = camera.position.clone().sub(controls.target)
       offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), amount)

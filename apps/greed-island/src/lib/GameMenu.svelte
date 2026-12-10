@@ -54,6 +54,7 @@
         <button class="world-button" onclick={() => leave(onBook)}>Ouvrir le classeur</button>
         <a class="world-button" href={`${base}/bestiaire`}>Ouvrir le bestiaire</a>
         <button class="world-button" onclick={() => leave(onCharacter)}>Changer de personnage</button>
+        <a class="world-button" href={`${base}/personnages`}>Registre des personnages</a>
         {#if confirm}
           <p>Recommencer efface la progression de cette expédition.</p>
           <div class="game-menu-confirm">

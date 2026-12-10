@@ -1,0 +1,327 @@
+{
+  "ange-invoque-par-la-carte-de-soin": {
+    "line": "Apparaît à l’activation du Souffle de l’ange, demande à qui vient en aide la carte et disparaît après le soin.",
+    "start": 331.94,
+    "end": 335.5856
+  },
+  "commercant-d-antokiba": {
+    "line": "Achète leurs cartes à Gon et Kirua puis leur indique, contre paiement, la route de Masadora et ses dangers.",
+    "start": 336.0356,
+    "end": 340.0509
+  },
+  "cheval-a-bulles": {
+    "line": "Libère des bulles rouges et blanches dont l’éclatement bruyant lui permet de prendre la fuite.",
+    "start": 340.5009,
+    "end": 343.005
+  },
+  "roi-du-casino": {
+    "line": "Affronte Kirua au poker à Dorias. La victoire de Kirua lui fait gagner la carte liée au défi.",
+    "start": 343.455,
+    "end": 347.4524
+  },
+  "pnj-du-cat-diner": {
+    "line": "Échange avec Kirua au Cat Diner d’Antokiba et répond à sa demande de renseignements.",
+    "start": 347.9024,
+    "end": 350.4863
+  },
+  "cyclopes": {
+    "line": "Attaquent en groupe sur la route de Masadora. Kirua découvre qu’un coup à l’œil les fait tomber.",
+    "start": 350.9363,
+    "end": 355.251
+  },
+  "fille-a-la-poussiere-d-or": {
+    "line": "Attend enfermée dans une pièce cachée du manoir piégé. Lorsqu’elle est ramenée dehors, elle devient la carte correspondante.",
+    "start": 355.701,
+    "end": 359.8828
+  },
+  "garde-de-la-fille-a-la-poussiere-d-or": {
+    "line": "Refuse de laisser entrer Gon et Biscuit, attaque Kirua au retour de la jeune fille et se fait neutraliser.",
+    "start": 360.3328,
+    "end": 363.7538
+  },
+  "gorilles-de-nen-de-goreinu": {
+    "line": "Jouent comme partenaires et servent aux substitutions de position de Goreinu.",
+    "start": 364.2038,
+    "end": 367.0112
+  },
+  "responsable-du-port": {
+    "line": "Fait obstacle à Kirua lorsqu’il cherche à quitter l’île pour passer l’examen Hunter. Le jeune joueur le bat rapidement.",
+    "start": 367.4611,
+    "end": 373.1938
+  },
+  "boule-de-poils-ultra-rapide": {
+    "line": "Échappe aux jeunes joueurs durant l’entraînement sur les voies de Masadora avant qu’ils ne parviennent à la capturer.",
+    "start": 373.6438,
+    "end": 377.1667
+  },
+  "lucane-royal-blanc": {
+    "line": "Attire d’autres insectes par des phéromones. Gon en fait tomber plusieurs en frappant leur arbre.",
+    "start": 377.6167,
+    "end": 382.2747
+  },
+  "commercant-de-masadora": {
+    "line": "Gon, Kirua et Biscuit se renseignent notamment sur les moyens de quitter Greed Island.",
+    "start": 382.7247,
+    "end": 385.4725
+  },
+  "lezard-a-melanine": {
+    "line": "Pourchasse et plaque ses proies avec son corps. Biscuit apprend aux garçons à observer quelle tache il protège.",
+    "start": 385.9225,
+    "end": 390.1559
+  },
+  "hibou-du-quiz": {
+    "line": "Remet au gagnant du quiz l’invitation du dirigeant de Greed Island.",
+    "start": 390.6059,
+    "end": 393.0711
+  },
+  "femme-de-la-quete-de-la-plage": {
+    "line": "Informe les joueurs à Soufrabi, les guide jusqu’au phare après leur victoire et devient la carte de la plage à l’aube.",
+    "start": 393.5211,
+    "end": 397.7238
+  },
+  "rat-radio": {
+    "line": "Reste caché pendant qu’il anime une armure à distance. Lorsqu’il est repéré, il s’évanouit et devient une carte.",
+    "start": 398.1738,
+    "end": 401.8871
+  },
+  "diables-de-nen-de-razor": {
+    "line": "Complètent le camp de Razor à la balle au prisonnier. Certains se combinent ou aident à renvoyer la balle.",
+    "start": 402.3371,
+    "end": 408.2733
+  },
+  "villageois-malades": {
+    "line": "Apparaissent déguisés en bandits, demandent de quoi payer leur traitement, puis récompensent le groupe après la levée de leur malédiction.",
+    "start": 408.7233,
+    "end": 412.8137
+  },
+  "vendeur-de-cartes-de-sort": {
+    "line": "Vend des lots de cartes à Masadora. Son annonce concernant le stock aide Gon et Biscuit à déduire le sort de l’alliance.",
+    "start": 413.2637,
+    "end": 421.403
+  },
+  "monstre-borgne-anonyme": {
+    "line": "Flotte rapidement et embarrasse Gon et Kirua pendant leur trajet. Sa méthode de capture reste inconnue.",
+    "start": 421.853,
+    "end": 429.3206
+  },
+  "monstre-visqueux-anonyme": {
+    "line": "Reste en place alors que les joueurs cherchent comment le neutraliser.",
+    "start": 429.7706,
+    "end": 431.8723
+  },
+  "monstre-ver-anonyme": {
+    "line": "Se déplace dans les galeries sur ses nombreuses petites pattes. Gon et Kirua ne savent pas encore comment le vaincre.",
+    "start": 432.3223,
+    "end": 438.3328
+  },
+  "meute-de-loups-et-son-chef": {
+    "line": "Tendent une embuscade sur le trajet de Masadora et reviennent tant que le chef n’est pas vaincu.",
+    "start": 438.7828,
+    "end": 442.3608
+  },
+  "examinateur-de-la-premiere-epreuve": {
+    "line": "Explique l’épreuve, puis constate que Kirua a mis les autres candidats hors course.",
+    "start": 442.8107,
+    "end": 446.3224
+  },
+  "amori": {
+    "line": "Repasse l’examen avec Imori et Umori, puis subit l’assaut de Kirua.",
+    "start": 446.7723,
+    "end": 449.8434
+  },
+  "commissaire-priseur": {
+    "line": "Annonce le lot et relance les enchères jusqu’à l’adjudication.",
+    "start": 450.2933,
+    "end": 452.675
+  },
+  "battera": {
+    "line": "Il rachète les copies de Greed Island et engage des Hunters pour obtenir une carte de soin. Il met fin au contrat après la mort de sa compagne.",
+    "start": 453.125,
+    "end": 458.6029
+  },
+  "compagne-de-battera": {
+    "line": "Son état pousse Battera à chercher la carte de soin. Elle apparaît dans un portrait ou un souvenir selon la version.",
+    "start": 459.0529,
+    "end": 462.5572
+  },
+  "reine-des-fourmis-chimeres": {
+    "line": "Sa silhouette annonce le prochain arc du manga.",
+    "start": 463.0072,
+    "end": 464.9735
+  },
+  "eliza": {
+    "line": "Apparaît en flashback auprès de l’entourage de Neon dans la version 2011.",
+    "start": 465.4235,
+    "end": 468.7377
+  },
+  "fumi": {
+    "line": "Apparaît au début des OAV, à Yorknew.",
+    "start": 469.1877,
+    "end": 472.9308
+  },
+  "gotoh": {
+    "line": "Son nom est évoqué par Kirua. Il n’intervient pas sur l’île.",
+    "start": 473.3808,
+    "end": 477.8851
+  },
+  "imori": {
+    "line": "Se présente au nouvel examen et tombe face à Kirua.",
+    "start": 478.3351,
+    "end": 480.1195
+  },
+  "isaac-netero": {
+    "line": "Préside l’Association et reconnaît la réussite hors norme de Kirua à l’examen.",
+    "start": 480.5695,
+    "end": 483.8532
+  },
+  "izunavi": {
+    "line": "Kurapika évoque son maître de Nen dans le manga.",
+    "start": 484.3032,
+    "end": 486.0913
+  },
+  "jeitsari-reportage-sur-le-jeu": {
+    "line": "Est identifié par le reportage consacré aux dangers de Greed Island.",
+    "start": 486.5413,
+    "end": 488.802
+  },
+  "jitonoda": {
+    "line": "Son nom est mentionné au chapitre 129.",
+    "start": 489.252,
+    "end": 491.04
+  },
+  "kenmi": {
+    "line": "Compte parmi les candidats mis hors course par Kirua dans les versions où il est identifié.",
+    "start": 491.49,
+    "end": 494.3167
+  },
+  "kikyo-zoldyck": {
+    "line": "Figure dans un souvenir familial des OAV.",
+    "start": 494.7667,
+    "end": 496.7515
+  },
+  "kiriko-famille": {
+    "line": "Guident Kirua vers l’examen. Leur métamorphose relève de leur nature de bêtes magiques.",
+    "start": 497.2015,
+    "end": 500.9266
+  },
+  "kyu": {
+    "line": "Fait partie des candidats affrontés par Kirua.",
+    "start": 501.3766,
+    "end": 504.0046
+  },
+  "light-nostrade": {
+    "line": "S’inquiète des conséquences de la perte du pouvoir de prédiction de Neon.",
+    "start": 504.4546,
+    "end": 506.4385
+  },
+  "maha-zoldyck": {
+    "line": "Est brièvement montré dans un souvenir familial des OAV.",
+    "start": 506.8884,
+    "end": 509.3195
+  },
+  "masta": {
+    "line": "Silhouette relevée dans la version 2011 au recrutement. Son rôle connu est celui de juge à l’examen précédent.",
+    "start": 509.7694,
+    "end": 514.0743
+  },
+  "michael": {
+    "line": "Fait partie des candidats du 288ᵉ examen.",
+    "start": 514.5243,
+    "end": 517.3385
+  },
+  "milluki-zoldyck": {
+    "line": "Surveille les enchères, perd face à Battera et finit par rentrer chez lui.",
+    "start": 517.7885,
+    "end": 520.2756
+  },
+  "mito-freecss": {
+    "line": "Est évoquée par les souvenirs et les scènes de conclusion des OAV.",
+    "start": 520.7255,
+    "end": 522.8574
+  },
+  "mizuken": {
+    "line": "Est évoqué lors de la partie de Yorknew dans la version 2011.",
+    "start": 523.3074,
+    "end": 527.1449
+  },
+  "neon-nostrade": {
+    "line": "A perdu l’accès à sa capacité de prédiction au moment de la scène avec Light.",
+    "start": 527.5949,
+    "end": 529.9578
+  },
+  "pakunoda": {
+    "line": "Apparaît rétrospectivement dans l’arc. Sa tombe est montrée en 2011.",
+    "start": 530.4078,
+    "end": 536.0089
+  },
+  "ponzu": {
+    "line": "Retente l’examen. Ses abeilles sont un moyen de survie et de signalement qui ne constitue pas un Hatsu établi.",
+    "start": 536.4589,
+    "end": 540.6186
+  },
+  "sabazushi": {
+    "line": "Reste sur place pour expliquer l’annulation du contrat à Tsezguerra.",
+    "start": 541.0686,
+    "end": 543.2187
+  },
+  "silva-zoldyck": {
+    "line": "Apparaît dans le souvenir où Kirua repense à son éducation.",
+    "start": 543.6687,
+    "end": 546.1176
+  },
+  "sommy": {
+    "line": "Participe au nouvel examen dans le manga et les OAV.",
+    "start": 546.5676,
+    "end": 548.9532
+  },
+  "squala": {
+    "line": "Est seulement évoqué aux enchères dans les adaptations.",
+    "start": 549.4032,
+    "end": 551.4284
+  },
+  "todo": {
+    "line": "Est mis hors course au 288ᵉ examen par Kirua.",
+    "start": 551.8784,
+    "end": 554.2198
+  },
+  "yoshihiro-togashi-cameo": {
+    "line": "Visible sur une affiche des OAV et signalé comme caméo en 2011.",
+    "start": 554.6698,
+    "end": 557.4985
+  },
+  "tonpa": {
+    "line": "Revient pour une nouvelle tentative et rencontre un Kirua trop rapide pour lui.",
+    "start": 557.9484,
+    "end": 560.6051
+  },
+  "umori": {
+    "line": "Participe avec eux à l’examen que Kirua remporte.",
+    "start": 561.0551,
+    "end": 562.6991
+  },
+  "uvogin": {
+    "line": "Son image ou son souvenir est lié à la Brigade. Il ne revient pas comme joueur.",
+    "start": 563.1491,
+    "end": 567.6607
+  },
+  "wing": {
+    "line": "Ses conseils sur les bases du Nen orientent l’entraînement de Gon avant l’île.",
+    "start": 568.1107,
+    "end": 570.7586
+  },
+  "zeno-zoldyck": {
+    "line": "Figure dans un souvenir familial des OAV.",
+    "start": 571.2086,
+    "end": 573.8196
+  },
+  "zepile": {
+    "line": "Aide Gon à récupérer sa licence et tente l’examen Hunter pour des raisons financières.",
+    "start": 574.2696,
+    "end": 577.587
+  },
+  "zushi": {
+    "line": "Accompagne Wing dans les scènes précédant l’entrée dans le jeu.",
+    "start": 578.037,
+    "end": 580.1151
+  }
+}

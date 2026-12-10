@@ -22,7 +22,8 @@
       <button class="launch-start" type="submit">
         {resume ? 'Reprendre l’exploration' : 'Commencer l’exploration'} <span aria-hidden="true">→</span>
       </button>
-      <a class="bestiary-link" href={`${base}/bestiaire`}>Bestiaire</a>
+      <a class="launch-link" href={`${base}/bestiaire`}>Bestiaire</a>
+      <a class="launch-link" href={`${base}/personnages`}>Registre des personnages</a>
     </div>
     <div class="launch-preview"><CharacterPreview {character} /></div>
     <fieldset>
@@ -40,7 +41,7 @@
 </section>
 
 <style>
-  .bestiary-link {
+  .launch-link {
     display: inline-flex;
     margin: 0.6rem 0 0 0.9rem;
     color: #fee4ae;

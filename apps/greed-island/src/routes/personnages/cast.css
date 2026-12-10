@@ -1,0 +1,200 @@
+body:has(.cast-page) {
+  margin: 0;
+  background: #101b1a;
+}
+.cast-page {
+  --ink: #f2e9d8;
+  --soft: #bccec5;
+  --border: #415952;
+  --gold: #f1ce8e;
+  --display: Georgia, serif;
+  max-width: 76rem;
+  margin: auto;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  color: var(--ink);
+  color-scheme: dark;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
+.cast-page nav,
+.cast-page .actions,
+.cast-page .versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.cast-page nav {
+  gap: 1.15rem;
+}
+.cast-page a {
+  color: var(--gold);
+  text-underline-offset: 0.2em;
+}
+.cast-page h1,
+.cast-page h2,
+.cast-page h3,
+.cast-page p {
+  margin: 0;
+}
+.cast-page h1 {
+  font: 400 clamp(2.4rem, 6vw, 4.5rem)/1 var(--display);
+  text-wrap: balance;
+}
+.cast-page h2 {
+  font: 400 clamp(1.45rem, 3vw, 2.1rem)/1.16 var(--display);
+}
+.cast-page h3 {
+  font-size: 1rem;
+}
+.cast-page .masthead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 2rem 0 1.4rem;
+}
+.cast-page .region {
+  margin-bottom: 0.35rem;
+  color: var(--gold);
+  font-size: 0.79rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cast-page .pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.cast-page label {
+  display: grid;
+  gap: 0.22rem;
+  flex: 1;
+  color: var(--soft);
+  font-size: 0.88rem;
+}
+.cast-page input,
+.cast-page select,
+.cast-page button {
+  min-height: 44px;
+  padding: 0.5rem 0.72rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  background: #1b2c28;
+  color: var(--ink);
+  font: inherit;
+}
+.cast-page select {
+  max-width: min(22rem, 80vw);
+}
+.cast-page button {
+  cursor: pointer;
+}
+.cast-page button:hover {
+  border-color: var(--gold);
+}
+.cast-page :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.cast-page button[aria-pressed='true'],
+.cast-page .primary {
+  background: var(--gold);
+  color: #242e28;
+  border-color: var(--gold);
+}
+.cast-page .dossier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: #192825;
+}
+.cast-page .portrait {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+}
+.cast-page .visual-note {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--border);
+}
+.cast-page .identity {
+  padding: clamp(1rem, 3vw, 1.7rem);
+}
+.cast-page .versions {
+  margin-top: 1rem;
+}
+.cast-page .versions button {
+  font-size: 0.86rem;
+}
+.cast-page .appearance,
+.cast-page .response p,
+.cast-page .techniques p {
+  margin-top: 0.55rem;
+}
+.cast-page dl {
+  margin: 1rem 0;
+}
+.cast-page dt {
+  margin-top: 0.65rem;
+  font-weight: 650;
+}
+.cast-page dd {
+  margin: 0.15rem 0 0;
+}
+.cast-page dd,
+.cast-page .visual-note,
+.cast-page .subtle,
+.cast-page .appearance,
+.cast-page .techniques p {
+  color: var(--soft);
+}
+.cast-page .study {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.cast-page .study > section {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+}
+.cast-page .study h2 {
+  margin-bottom: 0.7rem;
+}
+.cast-page .line {
+  color: var(--gold);
+}
+.cast-page .source,
+.cast-page .subtle {
+  font-size: 0.87rem;
+}
+.cast-page .techniques {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cast-page .techniques li + li {
+  border-top: 1px solid var(--border);
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+}
+@media (max-width: 700px) {
+  .cast-page .dossier,
+  .cast-page .study {
+    grid-template-columns: 1fr;
+  }
+  .cast-page .pickers {
+    width: 100%;
+  }
+  .cast-page .pickers input,
+  .cast-page .pickers select {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+  }
+}

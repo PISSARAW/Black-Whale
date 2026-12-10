@@ -71,6 +71,8 @@ export function buildFightFigure(options: {
   /** Reference captures can compare the unchanged shared model. */
   readability?: boolean
   palette?: Palette
+  /** Edition-specific costume and likeness for an external model preview. */
+  appearance?: ReturnType<typeof humanProfile>
 }) {
   const { THREE, glow, fighter } = options
   // Kameos are ship characters outside the forty: they wear their visit likeness.
@@ -94,11 +96,7 @@ export function buildFightFigure(options: {
       nen: { ...fighter.nen, en: null },
     },
   }
-  const declared = humanProfile(seen)
-  const profile = illumiFaceProfile(
-    fighter.id === 'franklin' ? franklinFightProfile(declared) : declared,
-    fighter,
-  )
+  const profile = fightFaceProfile(options, seen)
   const trueForm = isBiscuitTrueForm(fighter)
   // Texture Surprise changes only a flat cloth panel's appearance.
   const dressed = figureClothing(profile, fighter)
@@ -140,6 +138,15 @@ export function buildFightFigure(options: {
     }
   }
   return model
+}
+
+function fightFaceProfile(options: Parameters<typeof buildFightFigure>[0], seen: HumanLook) {
+  const { fighter, appearance } = options
+  const declared = appearance ?? humanProfile(seen)
+  return illumiFaceProfile(
+    fighter.id === 'franklin' ? franklinFightProfile(declared) : declared,
+    fighter,
+  )
 }
 
 function observerSight(observer?: ArcadeFighter): 'gyo' | 'sight' {

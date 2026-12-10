@@ -2,7 +2,7 @@
   import { untrack } from 'svelte'
   import CityMap from './CityMap.svelte'
   import PlayableMap from './PlayableMap.svelte'
-  import { cityAt, cityPlanLabel } from './cityMap'
+  import { cityAt, cityPlanAt, cityPlanLabel } from './cityMap'
   import { townPlans } from './urbanPlans'
   import type { PlaceId } from './island'
   import { distance, type Point } from './terrain'
@@ -31,8 +31,8 @@
   })
 
   function updateTown(point: Point) {
-    const next = cityAt(point, town)
     const arrived = !lastPosition || distance(lastPosition, point) > 3
+    const next = arrived ? cityAt(point, town) : cityPlanAt(point, town)
     lastPosition = point
     if (next === town) {
       crossing = undefined

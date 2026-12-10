@@ -56,6 +56,7 @@ type Config = {
   onDuel: (view: DuelView) => void
   onHatsuInterrupted: () => void
   onMove: (position: Point) => void
+  onWalkEnd?: () => void
   onHeading: (heading: number) => void
   onFootstep: (contact: Footstep) => void
   onUnavailable: () => void
@@ -107,15 +108,13 @@ export async function startExploration({
   onDuel,
   onHatsuInterrupted,
   onMove,
+  onWalkEnd,
   onHeading,
   onFootstep,
   onUnavailable,
   runFrames,
 }: Config) {
-  const [adventurer, enemy] = await Promise.all([
-    makeAdventurer(character),
-    makeAdventurer(opponent),
-  ])
+  const [adventurer, enemy] = await Promise.all([makeAdventurer(character), makeAdventurer(opponent)])
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -330,15 +329,14 @@ export async function startExploration({
     const bridgeOpen = bridgeIsClear(saved.bridgeOpen, effect, now)
     const motion = effectMotion(saved.book.field)
     const props = readArtifacts?.() ?? sceneArtifacts(saved.book)
+    const walking = path.length > 0
     const position = stepFrame(saved.position, bridgeOpen, { motion, props })
     const travelled = distance(saved.position, position)
     if (travelled > 0.001) {
-      facing = Math.atan2(
-        position.x - saved.position.x,
-        (position.y - saved.position.y) / mapAspect,
-      )
+      facing = Math.atan2(position.x - saved.position.x, (position.y - saved.position.y) / mapAspect)
     }
     if (travelled > 0) onMove(position)
+    if (walking && !path.length) onWalkEnd?.()
     return { elapsed, saved, effect, bridgeOpen, motion, props, position, travelled }
   }
 
@@ -410,6 +408,7 @@ export async function startExploration({
   function pause() {
     buttons.clear()
     path = []
+    onWalkEnd?.()
     duel.guard(false)
   }
 
@@ -451,6 +450,7 @@ export async function startExploration({
     },
     press(source: string, control: Control) {
       path = []
+      onWalkEnd?.()
       buttons.set(source, control)
     },
     release(source: string) {

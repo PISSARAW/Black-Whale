@@ -97,6 +97,12 @@ export function walkingPlace(from: Point, { name, x, y }: Point & { name: string
   return cityArrivalByName(name) ?? { x, y }
 }
 
+export function guidedMapArrival(from: Point, to: Point) {
+  if (distance(to, soufrabiCoastalArrival) > 0.001) return
+  const stop = trailStop(from, cityAt(from))
+  if (stop === '23' || stop === 'aiai-gate') return { point: to, town: '22' }
+}
+
 function trailStop(point: Point, town: string | undefined) {
   if (distance(point, wolfForestCrossing) < 1) return '53'
   if (distance(point, hisokaBank) < 1.4) return '69'

@@ -4,7 +4,7 @@
   import type { CastModelMode } from './tourModel'
   import type { CastCharacter } from './types'
   import type { HatsuPlayback } from './hatsu/playback'
-  import { hasCastTen } from './ten'
+  import { castNenMode, castNenTechniques, hasCastTen, type CastNenMode } from './ten'
 
   let { character, version }: { character: CastCharacter; version: number } = $props()
   let mode = $state<CastModelMode>('tour')
@@ -18,29 +18,42 @@
   let hatsu = $state.raw<HatsuPlayback>()
   let activeShot = $state(0)
   let playing = $state(false)
-  let tourTenFor = $state<string>()
-  let tenAvailable = $derived(!creature && hasCastTen(character))
-  let portraitKey = $derived(`${character.id}:${version}`)
-  let tourTen = $derived(tourTenFor === portraitKey)
+  let nenSelection = $state<{ key: string; mode: CastNenMode }>()
+  let nenAvailable = $derived(!creature && hasCastTen(character))
+  let portraitKey = $derived(`${character.id}:${version}:${mode}`)
+  let selectedNen = $derived(nenSelection?.key === portraitKey ? nenSelection.mode : undefined)
+  let nenMode = $derived(castNenMode(character, mode, selectedNen))
   let stopShot: (() => void) | undefined
+  let idleAura: ((seconds: number) => boolean) | undefined
 
-  function stopPlayback() {
-    viewer?.animate()
+  function stopPlayback(resumeAura = false) {
+    viewer?.animate(resumeAura ? idleAura : undefined)
     viewer?.setAnimationZoom()
     stopShot?.()
     stopShot = undefined
     playing = false
   }
 
-  function showTen() {
-    if (mode === 'clash') stopPlayback()
-    else tourTenFor = tourTen ? undefined : portraitKey
+  function showNen(next: CastNenMode) {
+    stopPlayback(true)
+    if (next === nenMode) nenSelection = undefined
+    else nenSelection = { key: portraitKey, mode: next }
+  }
+
+  function animateRen(result: Awaited<ReturnType<typeof loadCastModel>>, reduced: boolean) {
+    if (reduced || nenMode !== 'ren' || !('figure' in result)) return
+    const pose = mode === 'clash' ? 'guard' : 'idle'
+    idleAura = (seconds) => {
+      result.figure.animate(seconds, pose)
+      return true
+    }
+    viewer?.animate(idleAura)
   }
 
   function startPlayback(index: number, sequence = false) {
     const player = hatsu
     const target = viewer
-    if (!player || !target) return
+    if (!player || !target || nenMode === 'zetsu') return
     stopPlayback()
     let shot = player.play(index)
     if (!shot) return
@@ -58,6 +71,10 @@
       if (!shot) {
         target.setAnimationZoom()
         playing = false
+        if (idleAura) {
+          target.animate(idleAura)
+          return true
+        }
         return false
       }
       target.setAnimationZoom(shot.zoom)
@@ -71,7 +88,7 @@
   $effect(() => {
     const target = canvas
     if (!target) return
-    const options = { character, mode, version, tourTen: mode === 'tour' && tourTen }
+    const options = { character, mode, version, nenMode: selectedNen }
     let active = true
     let current: ReturnType<typeof makeAtlasViewer> | undefined
     status = 'loading'
@@ -99,7 +116,9 @@
           status = 'ready'
           hatsu = 'hatsu' in result ? result.hatsu : undefined
           activeShot = 0
-          if (hatsu && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          animateRen(result, reduced)
+          if (hatsu && !reduced && !options.nenMode) {
             startPlayback(0, true)
           }
         } catch {
@@ -114,6 +133,7 @@
     return () => {
       active = false
       stopPlayback()
+      idleAura = undefined
       hatsu = undefined
       current?.dispose()
       viewer = undefined
@@ -125,11 +145,21 @@
 <figure aria-busy={status === 'loading'}>
   <canvas bind:this={canvas} aria-label={`Modèle 3D de ${character.name}`}></canvas>
   {#if !creature}
-    <div class="model-mode" role="group" aria-label="Rendu du modèle">
-      <button aria-pressed={mode === 'tour'} onclick={() => (mode = 'tour')}>Tour</button>
-      <button aria-pressed={mode === 'clash'} onclick={() => (mode = 'clash')}>Clash</button>
-      {#if status === 'ready' && tenAvailable}
-        <button aria-pressed={mode === 'clash' ? !playing : tourTen} onclick={showTen}>Ten</button>
+    <div class="model-mode">
+      <div role="group" aria-label="Rendu du modèle">
+        <button aria-pressed={mode === 'tour'} onclick={() => (mode = 'tour')}>Tour</button>
+        <button aria-pressed={mode === 'clash'} onclick={() => (mode = 'clash')}>Clash</button>
+      </div>
+      {#if nenAvailable}
+        <div role="group" aria-label="État de Nen">
+          {#each castNenTechniques as technique (technique.mode)}
+            <button
+              disabled={status !== 'ready'}
+              aria-pressed={!playing && nenMode === technique.mode}
+              onclick={() => showNen(technique.mode)}>{technique.label}</button
+            >
+          {/each}
+        </div>
       {/if}
     </div>
   {/if}
@@ -145,6 +175,7 @@
         {#if hatsu.shots.length > 1}
           <select
             aria-label="Technique à animer"
+            disabled={nenMode === 'zetsu'}
             value={activeShot}
             onchange={(event) => startPlayback(Number(event.currentTarget.value))}
           >
@@ -155,8 +186,10 @@
         {:else}
           <span>{hatsu.shots[0].label}</span>
         {/if}
-        {#if playing}
-          <button onclick={stopPlayback}>Arrêter</button>
+        {#if nenMode === 'zetsu'}
+          <span>Hatsu bloqué par le Zetsu</span>
+        {:else if playing}
+          <button onclick={() => stopPlayback(true)}>Arrêter</button>
         {:else}
           <button onclick={() => startPlayback(activeShot)}>Jouer</button>
         {/if}
@@ -224,7 +257,11 @@
     top: 0.75rem;
     left: 0.75rem;
     display: flex;
-    gap: 0.35rem;
+    gap: 0.6rem;
+  }
+  .model-mode > div {
+    display: flex;
+    gap: 0.25rem;
   }
   .model-mode button {
     font-size: 0.9rem;
@@ -271,6 +308,9 @@
   @media (max-width: 620px) {
     figure {
       min-height: 16rem;
+    }
+    .model-mode button {
+      padding-inline: 0.35rem;
     }
   }
 </style>

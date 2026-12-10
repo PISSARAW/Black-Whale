@@ -5,6 +5,35 @@ import {
   type NenCategory,
 } from '../../../../web/src/lib/fighting/auraColours'
 import { castClashDefinition } from './clashIdentity'
+import type { CastModelMode } from './tourModel'
+
+export const castNenTechniques = [
+  {
+    mode: 'ten',
+    label: 'Ten',
+    description:
+      'Maintient l’aura autour du corps et protège des coups. C’est l’état de base en mode Clash.',
+  },
+  {
+    mode: 'ren',
+    label: 'Ren',
+    description:
+      'Amplifie l’aura et renforce les attaques de Nen. Le maintien du Ren consomme la réserve d’aura.',
+  },
+  {
+    mode: 'zetsu',
+    label: 'Zetsu',
+    description:
+      'Coupe l’aura et accélère sa récupération. Tant que le Zetsu est actif, le personnage perd sa protection de Nen et ne peut pas lancer son Hatsu.',
+  },
+] as const
+
+export type CastNenMode = (typeof castNenTechniques)[number]['mode']
+
+export function castNenMode(character: CastCharacter, mode: CastModelMode, selected?: CastNenMode) {
+  if (!hasCastTen(character)) return undefined
+  return selected ?? (mode === 'clash' ? 'ten' : undefined)
+}
 
 // Categories for characters outside the Clash roster. See the manga's water divination
 // and the Nen chart published in the official Togashi Yoshihiro -PUZZLE- catalogue.

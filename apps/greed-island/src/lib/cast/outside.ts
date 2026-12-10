@@ -34,7 +34,7 @@ const people = {
   'Chrollo Lucilfer': [
     'Calme, analytique et attaché à la Brigade.',
     'Cherche à faire lever la chaîne de Kurapika. Dans le registre du jeu, son nom est utilisé par Hisoka.',
-    'Veste sombre et frange noire.',
+    'Haut sombre à col ouvert, cheveux plaqués en arrière, croix au front et boucles rondes.',
     'Bas, posé, mesuré.',
   ],
   Eliza: [

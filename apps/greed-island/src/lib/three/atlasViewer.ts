@@ -8,6 +8,8 @@ export function makeAtlasViewer(canvas: HTMLCanvasElement, model: THREE.Group) {
   const sphere = bounds.getBoundingSphere(new THREE.Sphere())
   const radius = Math.max(sphere.radius, 0.1)
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false })
+  // The portrait reuses its WebGL context when switching versions or Nen states.
+  renderer.resetState()
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
   renderer.setClearColor('#162322')
   renderer.outputColorSpace = THREE.SRGBColorSpace

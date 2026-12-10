@@ -5,6 +5,7 @@ const troupe = (name: string) =>
   `https://www.ntv.co.jp/hunterhunter/character/images/genei_${name}.jpg`
 const nostrade = 'https://www.ntv.co.jp/hunterhunter/character/other_04.html'
 const wiki = (title: string) => `https://hunterxhunter.fandom.com/wiki/${title}`
+const chrolloChapter = 'https://www.viz.com/shonenjump/hunter-x-hunter-chapter-149/chapter/10330'
 
 export const brigadeLooks = {
   'hisoka-morow': {
@@ -259,21 +260,48 @@ export const brigadeLooks = {
     anime: { hair: 0x352941, jacket: 0xc8d3d4, trousers: 0x2b4d71, shirt: 0x314d64 },
   },
   'chrollo-lucilfer': {
-    source: wiki('Chapter_149'),
+    source: chrolloChapter,
     common: {
+      likeness: 'greed-chrollo',
       build: 'slim',
       expression: 'neutral',
       face: 'narrow',
       faceFeatures: { eyes: 'almond', cheek: 0.147, jaw: 0.091, brow: 0.74 },
-      hairStyle: 'slicked-back',
-      hair: 0x211d25,
-      jacket: 0x282235,
-      trousers: 0x30293b,
-      shirt: 0x433449,
-      accent: 0x9593a2,
-      clothing: 'ritual',
-      signatures: ['forehead-cross', 'earrings', 'fur-collar'],
+      hairStyle: 'shaved',
+      clothing: 'civilian',
+      signatures: [],
     },
+    manga: {
+      hair: 0x1c1c1c,
+      skin: 0xe5e5e5,
+      jacket: 0x242424,
+      trousers: 0x1d1d1d,
+      shirt: 0x242424,
+      accent: 0x292929,
+    },
+    ova: {
+      hair: 0x24232a,
+      skin: 0xc3a88f,
+      jacket: 0x343546,
+      trousers: 0x242634,
+      shirt: 0x343546,
+      accent: 0x38647b,
+    },
+    anime: {
+      hair: 0x1d1e23,
+      skin: 0xd9c7af,
+      jacket: 0x232433,
+      trousers: 0x232124,
+      shirt: 0x232433,
+      accent: 0x155945,
+    },
+    sources: [chrolloChapter, wiki('Episode_77_(1999)'), story('066')],
+    iris: [0x444444, 0x554847, 0x53504a],
+    notes: [
+      'Chapitre 149. Haut noir à col ouvert, cheveux plaqués en arrière, croix et boucles sombres. Rendu en niveaux de gris.',
+      'OAV 77. Haut ardoise à large encolure, pantalon sombre et boucles bleues.',
+      'Épisode 66. Haut bleu nuit à col ouvert, croix violette et boucles vertes.',
+    ],
   },
   kurapika: {
     source: wiki('Chapter_124'),

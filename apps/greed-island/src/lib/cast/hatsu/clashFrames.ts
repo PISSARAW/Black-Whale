@@ -12,6 +12,7 @@ import {
 import { performArsenalAction } from '../../../../../web/src/lib/fighting/arsenalExecution'
 import { toggleEmperorTime } from '../../../../../web/src/lib/fighting/kurapikaActions'
 import { recordFightInjuries } from '../../../../../web/src/lib/fighting/feitanPain'
+import { applyAuraContext } from '../../../../../web/src/lib/fighting/nen'
 import {
   EMPTY_INPUT,
   type FighterId,
@@ -88,8 +89,19 @@ function waitingForCyclotron(state: FightState, cue: ClashCue, index: number) {
   return index > 0 && state.player.hatsuEffects.cyclotronTurns < (cue.cyclotronTurns ?? 0)
 }
 
-export function buildClashFrames(fighter: FighterId, cue: ClashCue) {
-  let state = trainingFight(fighter, cue)
+function canPerform(state: FightState, cue: ClashCue, index: number) {
+  return !isRecovering(state) && !waitingForCyclotron(state, cue, index)
+}
+
+function startPreview(state: FightState, holdRen: boolean) {
+  const input = holdRen ? { ...EMPTY_INPUT, aura: true } : EMPTY_INPUT
+  const opening = holdRen ? { ...state, player: applyAuraContext(state.player, input) } : state
+  return { input, opening }
+}
+
+export function buildClashFrames(fighter: FighterId, cue: ClashCue, holdRen = false) {
+  const { input, opening } = startPreview(trainingFight(fighter, cue), holdRen)
+  let state = opening
   const frames = [state]
   let actionIndex = 0
   let nextActionAt = cue.firstActionFrame ?? 18
@@ -97,12 +109,7 @@ export function buildClashFrames(fighter: FighterId, cue: ClashCue) {
   const opponentInput = cue.actions.includes(machiReattachment) ? relaxArms : EMPTY_INPUT
   for (let frame = 1; frame <= stop; frame += 1) {
     const action = cue.actions[actionIndex]
-    if (
-      action &&
-      frame >= nextActionAt &&
-      !isRecovering(state) &&
-      !waitingForCyclotron(state, cue, actionIndex)
-    ) {
+    if (action && frame >= nextActionAt && canPerform(state, cue, actionIndex)) {
       const updated = perform(state, action)
       if (updated !== state) {
         state = updated
@@ -111,7 +118,7 @@ export function buildClashFrames(fighter: FighterId, cue: ClashCue) {
       }
     }
     frames.push(state)
-    state = tickFight(state, EMPTY_INPUT, {
+    state = tickFight(state, input, {
       dt: 1 / previewFps,
       ai: false,
       opponentInput,

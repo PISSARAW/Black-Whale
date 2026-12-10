@@ -54,7 +54,11 @@ export async function loadCastModel(options: CastModelOptions) {
       const { createClashPlayback } = await import('./hatsu/clashPlayback')
       return {
         ...cast,
-        hatsu: createHatsuPlayback(cast.figure, options, createClashPlayback(cast)),
+        hatsu: createHatsuPlayback(
+          cast.figure,
+          options,
+          createClashPlayback(cast, options.nenMode === 'ren'),
+        ),
       }
     }
     const model = buildCastHuman(options)

@@ -240,6 +240,7 @@ export function createHatsuPlayback(
   return {
     shots,
     play(index: number) {
+      if (options.nenMode === 'zetsu') return undefined
       const shot = shots[index]
       if (!shot) return undefined
       const native = clash?.play(shot)

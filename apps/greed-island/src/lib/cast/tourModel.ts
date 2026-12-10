@@ -19,6 +19,7 @@ import type { HumanProfile } from '$lib/tour/humanProfiles'
 import { frogHat, hagakushiHelmet, portHeadwear, sabazushiBeret } from './stageHeadwear'
 import { addGoreinuVest } from './goreinuVest'
 import { addKortopiCostume } from './kortopiCostume'
+import { addChrolloCostume } from './chrolloCostume'
 import { addOvaTwinCostume } from './ovaTwinCostumes'
 import {
   addBellamVest,
@@ -30,13 +31,14 @@ import {
   styleFlightSuit,
 } from './ovaCostumePieces'
 import type { CastCharacter } from './types'
+import type { CastNenMode } from './ten'
 
 export type CastModelMode = 'tour' | 'clash'
 export type CastModelOptions = {
   character: CastCharacter
   mode: CastModelMode
   version: number
-  tourTen?: boolean
+  nenMode?: CastNenMode
 }
 
 export function modelPaint() {
@@ -92,6 +94,7 @@ const costumePieces: Record<string, (rig: EditionRig, version: number) => void> 
   'gashta-bellam': addBellamVest,
   'zetsk-bellam': addBellamVest,
   kortopi: addKortopiCostume,
+  'chrollo-lucilfer': addChrolloCostume,
   asta: exposeOvaArms,
   amana: exposeOvaArms,
   montreux: addMontreuxGloves,
@@ -133,10 +136,10 @@ export function finishCastAppearance({ character, version }: CastModelOptions, r
 
 export function buildCastHuman(options: CastModelOptions) {
   const { character, mode, version } = options
-  const seen = castHumanLook(character, mode, options.tourTen)
+  const seen = castHumanLook(character, mode, options.nenMode)
   const profile = castHumanProfile(character, seen, version)
   const glow = modelPaint()
-  const model = buildHumanFigure({ THREE, glow, seen, profile })
+  const model = buildHumanFigure({ THREE, glow, seen, profile, auraStyle: 'visitor' })
   if (mode === 'clash') {
     addFightJointVolumes({ THREE, model, profile })?.sync()
     improveFightBodyReadability(model.root)

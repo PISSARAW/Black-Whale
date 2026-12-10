@@ -29,14 +29,14 @@ const visibleTargets = new Set([
   'paper',
 ])
 
-export function createClashPlayback(cast: ClashCast) {
+export function createClashPlayback(cast: ClashCast, holdRen = false) {
   return {
     supports: (shot: HatsuShot) => Boolean(clashCue(cast.fighter, shot)),
     play(shot: HatsuShot) {
       const cue = clashCue(cast.fighter, shot)
       if (!cue) return undefined
 
-      const { frames, started } = buildClashFrames(cast.fighter, cue)
+      const { frames, started } = buildClashFrames(cast.fighter, cue, holdRen)
       if (started !== cue.actions.length) return undefined
       return { ...playClashFrames(cast, frames, shot), zoom: cue.zoom }
     },

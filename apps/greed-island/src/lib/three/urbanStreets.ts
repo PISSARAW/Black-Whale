@@ -52,31 +52,35 @@ const stairDepth = princessHall.stairs.tread * princessHall.stairs.count
 function reservedThreshold(point: Point) {
   const cave = nickesSection(point, 1.4)
   if (cave && cave.gap < 1.6) return true
-  return streetBuildings.some((site) => {
-    if (belongsTo(site, point)) return true
-    if (isExchangeBuilding(site.label)) {
-      const z = (point.y - site.center.y) / aspect - site.size[2] / 2
-      return z > 0 && z < 1.02 && Math.abs(point.x - site.center.x) < 2.28
-    }
-    if (isAntokibaShop(site.label) || civicInterior(site.label)) {
-      const z = (point.y - site.center.y) / aspect - site.size[2] / 2
-      return z > 0 && z < 0.6 && Math.abs(point.x - site.center.x) < 1.56
-    }
+  return streetBuildings.some((site) => belongsTo(site, point) || streetEntrance(site, point))
+}
 
-    if (site.label === 'Marché aux poissons') {
-      const z = (point.y - site.center.y) / aspect - fishShop.depth / 2
-      return z > 0 && z < 0.89 && Math.abs(point.x - site.center.x) < 2.64
-    }
-    const z = (point.y - site.center.y) / aspect - princessHall.depth / 2
-    return (
-      z > 0 &&
-      z < stairDepth + 1.4 &&
-      Math.abs(point.x - site.center.x) < princessHall.stairs.width / 2 + 0.8
-    )
+function streetEntrance(site: (typeof streetBuildings)[number], point: Point) {
+  const { label, size } = site
+  if (isExchangeBuilding(label)) return withinEntrance(site, point, { depth: size[2], reach: 1.02, halfWidth: 2.28 })
+  if (isAntokibaShop(label) || civicInterior(label))
+    return withinEntrance(site, point, { depth: size[2], reach: 0.6, halfWidth: 1.56 })
+  if (label === 'Marché aux poissons')
+    return withinEntrance(site, point, { depth: fishShop.depth, reach: 0.89, halfWidth: 2.64 })
+  return withinEntrance(site, point, {
+    depth: princessHall.depth,
+    reach: stairDepth + 1.4,
+    halfWidth: princessHall.stairs.width / 2 + 0.8,
   })
 }
 
-function addTile(target: Paving, corners: Point[], color: THREE.Color, street = false) {
+function withinEntrance(
+  site: (typeof streetBuildings)[number],
+  point: Point,
+  { depth, reach, halfWidth }: { depth: number; reach: number; halfWidth: number },
+) {
+  const z = (point.y - site.center.y) / aspect - depth / 2
+  return z > 0 && z < reach && Math.abs(point.x - site.center.x) < halfWidth
+}
+
+type TileMaterial = { color: THREE.Color; street?: true }
+
+function addTile(target: Paving, corners: Point[], { color, street }: TileMaterial) {
   if (corners.some(reservedThreshold)) return
   for (const index of [0, 3, 1, 0, 2, 3]) {
     const point = corners[index]
@@ -126,7 +130,7 @@ function wardTiles(ward: UrbanWard, result: Paving) {
       const sidewalk = Math.min(edgeX, edgeZ) > 1.13
       const variation = 0.96 + 0.08 * Math.sin(x * 13 + z * 17)
       const color = baseColor.clone().multiplyScalar(variation * (sidewalk ? 1.15 : 0.98))
-      addTile(result, corners, color)
+      addTile(result, corners, { color })
     }
   }
 }
@@ -161,11 +165,11 @@ function layConnector({
     const b = (index + 1) / steps
     const coreLeft = left * 0.66
     const coreRight = right * 0.66
-    const shade = color.clone().multiplyScalar(0.94 + 0.055 * Math.cos(index * 2.67))
-    const kerb = color.clone().multiplyScalar(1.28)
-    addTile(result, [at(a, coreRight), at(a, coreLeft), at(b, coreRight), at(b, coreLeft)], shade, true)
-    addTile(result, [at(a, coreLeft), at(a, left), at(b, coreLeft), at(b, left)], kerb, true)
-    addTile(result, [at(a, right), at(a, coreRight), at(b, right), at(b, coreRight)], kerb, true)
+    const shade: TileMaterial = { color: color.clone().multiplyScalar(0.94 + 0.055 * Math.cos(index * 2.67)), street: true }
+    const kerb: TileMaterial = { color: color.clone().multiplyScalar(1.28), street: true }
+    addTile(result, [at(a, coreRight), at(a, coreLeft), at(b, coreRight), at(b, coreLeft)], shade)
+    addTile(result, [at(a, coreLeft), at(a, left), at(b, coreLeft), at(b, left)], kerb)
+    addTile(result, [at(a, right), at(a, coreRight), at(b, right), at(b, coreRight)], kerb)
   }
 }
 
@@ -208,7 +212,7 @@ function doorstepPaving(lot: UrbanLot, result: Paving) {
       urbanPoint(lot, -side, front + 0.62),
       urbanPoint(lot, side, front + 0.62),
     ],
-    color,
+    { color },
   )
 }
 

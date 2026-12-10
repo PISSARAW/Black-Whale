@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plans des secteurs · Explore Greed Island</title>
+  <link rel="stylesheet" href="./atlas.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Vues de l’atlas">
+      <a href="./index.html">Carte générale</a>
+      <a href="./secteurs.html" aria-current="page">Plans des secteurs</a>
+      <a href="../lieux">Lieux en 3D</a>
+    </nav>
+<section id="gi-local-atlas" aria-labelledby="gia-title">
+  <h1 id="gia-title">Atlas local de Greed Island</h1>
+  <div class="gia-picker">
+    <label class="form-label" for="gia-place">Lieu ou secteur</label>
+    <select class="form-select" id="gia-place"></select>
+  </div>
+  <div class="gia-title" aria-live="polite">
+    <h2 id="gia-current"></h2>
+    <p class="text-small text-muted" id="gia-context"></p>
+    <a id="gia-model" hidden>Ouvrir la maquette 3D</a>
+    <p id="gia-raccord" hidden></p>
+    <a id="gia-voir-preuves" href="#gia-preuve" hidden>Voir les sources examinées</a>
+    <a id="gia-play" target="_top" href="../?secteur=23">Explorer ce secteur en 3D</a>
+  </div>
+  <div class="gia-map" role="img" aria-labelledby="gia-current" aria-describedby="gia-description">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="gia-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+          <path d="M10 0H0V10" class="gia-grid-line"/>
+        </pattern>
+        <pattern id="gia-hatch" width="2.8" height="2.8" patternUnits="userSpaceOnUse" patternTransform="rotate(39)">
+          <path d="M0 0V2.8" class="gia-hatch-line"/>
+        </pattern>
+      </defs>
+      <rect width="100" height="100" class="gia-grid"/>
+      <g id="gia-terrain"></g>
+      <g id="gia-lines"></g>
+    </svg>
+    <div id="gia-labels" aria-hidden="true"></div>
+  </div>
+  <p class="sr-only" id="gia-description"></p>
+  <ul class="gia-legend text-small" aria-label="Légende">
+    <li><i class="gia-swatch focus"></i>Lieu sélectionné</li>
+    <li><i class="gia-swatch solid"></i>Liaison attestée</li>
+    <li><i class="gia-swatch dash"></i>Rapprochement incertain</li>
+    <li><i class="gia-swatch cut"></i>Montage, sort ou ligne de vue</li>
+  </ul>
+  <div class="gia-evidence" aria-live="polite">
+    <p id="gia-note"></p>
+    <p class="text-small text-muted" id="gia-board-note"></p>
+    <section id="gia-preuve" aria-labelledby="gia-preuve-titre" hidden>
+      <h3 id="gia-preuve-titre">Sources examinées</h3>
+      <ul id="gia-preuves" class="text-small"></ul>
+      <p class="text-small text-muted">Minutages approximatifs depuis le début de l’épisode, générique compris. Les OVA suivent la numérotation continue. Un contrôle de séquence indique ce que montre le passage examiné quand aucun plan ne permet d’identifier le lieu.</p>
+    </section>
+    <ul class="gia-sources text-small" aria-label="Sources du lieu" id="gia-sources"></ul>
+  </div>
+</section>
+<style>
+  #gi-local-atlas {--gia-green:var(--green,var(--viz-series-2));--gia-water:var(--blue,var(--viz-series-1));--gia-focus:var(--orange,var(--viz-series-3));--gia-gap:calc(var(--font-size-base) * .75);display:grid;gap:var(--gia-gap);min-width:0}
+  #gi-local-atlas .gia-picker {width:min(100%,36em);display:grid;gap:calc(var(--font-size-base) * .25)}
+  #gi-local-atlas h1,#gi-local-atlas h2,#gi-local-atlas p {margin:0}
+  #gi-local-atlas .gia-title,#gi-local-atlas .gia-evidence {display:grid;gap:calc(var(--font-size-base) * .25)}
+  #gi-local-atlas #gia-preuve h3 {margin:.5em 0}
+  #gi-local-atlas #gia-preuves {display:grid;gap:.45em;padding-inline-start:1.25em;margin:0 0 .5em}
+  #gi-local-atlas .gia-map {position:relative;min-height:290px;height:clamp(290px,49cqw,430px);width:100%;isolation:isolate;overflow:hidden;background:color-mix(in srgb,var(--gia-green) 10%,var(--background))}
+  #gi-local-atlas .gia-map.single {min-height:140px;height:140px;background:var(--muted)}
+  #gi-local-atlas .gia-map.single .gia-grid,#gi-local-atlas .gia-legend.single li:not(:first-child) {display:none}
+  #gi-local-atlas {container-type:inline-size}
+  #gi-local-atlas .gia-map>svg,#gi-local-atlas #gia-labels {position:absolute;inset:0;width:100%;height:100%}
+  #gi-local-atlas .gia-grid {fill:url(#gia-grid)}
+  #gi-local-atlas .gia-grid-line {fill:none;stroke:color-mix(in srgb,var(--foreground) 12%,transparent);stroke-width:1;vector-effect:non-scaling-stroke}
+  #gi-local-atlas .gia-hatch-line {stroke:color-mix(in srgb,var(--foreground) 27%,transparent);stroke-width:1;vector-effect:non-scaling-stroke}
+  #gi-local-atlas path {vector-effect:non-scaling-stroke}
+  #gi-local-atlas .gia-land {fill:color-mix(in srgb,var(--gia-green) 15%,transparent);stroke:color-mix(in srgb,var(--gia-green) 45%,transparent);stroke-width:1}
+  #gi-local-atlas .gia-shape-water {fill:color-mix(in srgb,var(--gia-water) 24%,var(--background));stroke:color-mix(in srgb,var(--gia-water) 70%,var(--background));stroke-width:1.2}
+  #gi-local-atlas .gia-shape-rock {fill:url(#gia-hatch);stroke:color-mix(in srgb,var(--foreground) 33%,transparent);stroke-width:1.1}
+  #gi-local-atlas .gia-contour {fill:none;stroke:color-mix(in srgb,var(--foreground) 18%,transparent);stroke-width:1}
+  #gi-local-atlas .gia-wave {fill:none;stroke:color-mix(in srgb,var(--gia-water) 55%,var(--background));stroke-width:1}
+  #gi-local-atlas .gia-route {fill:none;stroke:color-mix(in srgb,var(--foreground) 69%,var(--background));stroke-width:1.8}
+  #gi-local-atlas .gia-route.dash {stroke-dasharray:6 4}
+  #gi-local-atlas .gia-route.cut,#gi-local-atlas .gia-route.sight {stroke:color-mix(in srgb,var(--gia-water) 70%,var(--foreground));stroke-dasharray:1.2 4.2;stroke-linecap:round}
+  #gi-local-atlas .gia-plot-node {position:absolute;width:0;height:0;pointer-events:none}
+  #gi-local-atlas .gia-dot {position:absolute;display:block;width:12px;height:12px;box-sizing:border-box;transform:translate(-50%,-50%);background:var(--background);border:2px solid var(--foreground);border-radius:50%}
+  #gi-local-atlas .gia-dot.building,#gi-local-atlas .gia-dot.tower,#gi-local-atlas .gia-dot.gate,#gi-local-atlas .gia-dot.room {border-radius:2px}
+  #gi-local-atlas .gia-dot.unknown {border-radius:0;transform:translate(-50%,-50%) rotate(45deg);border-style:dashed}
+  #gi-local-atlas .gia-dot.water,#gi-local-atlas .gia-dot.shore {border-color:color-mix(in srgb,var(--gia-water) 65%,var(--foreground))}
+  #gi-local-atlas .gia-dot.selected {background:var(--gia-focus);border-color:var(--foreground);outline:2px solid var(--background);outline-offset:1px}
+  #gi-local-atlas .gia-plot-label {position:absolute;max-width:min(38cqw,12em);width:max-content;padding:.15em .38em;box-sizing:border-box;color:var(--foreground);background:color-mix(in srgb,var(--background) 94%,transparent);border-radius:3px;text-align:center;overflow-wrap:break-word}
+  #gi-local-atlas .gia-plot-label.selected {font-weight:500;box-shadow:inset 0 -2px var(--gia-focus)}
+  #gi-local-atlas .gia-legend,#gi-local-atlas .gia-sources {list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.45em 1.15em}
+  #gi-local-atlas .gia-legend li {display:flex;align-items:center;gap:.45em}
+  #gi-local-atlas .gia-swatch {display:inline-block;width:1em;border-top:2px solid var(--foreground)}
+  #gi-local-atlas .gia-swatch.focus {width:.7em;height:.7em;border:1px solid var(--foreground);border-radius:50%;background:var(--gia-focus)}
+  #gi-local-atlas .gia-swatch.dash {border-top-style:dashed}
+  #gi-local-atlas .gia-swatch.cut {border-top-style:dotted;border-color:color-mix(in srgb,var(--gia-water) 70%,var(--foreground))}
+</style>
+<script type="module">
+(async () => {
+  const response = await fetch('./secteurs.json');
+  if (!response.ok) throw new Error('Atlas indisponible');
+  const atlas = await response.json();
+  const root = document.getElementById('gi-local-atlas');
+  const select = root.querySelector('#gia-place');
+  const model = root.querySelector('#gia-model');
+  const play = root.querySelector('#gia-play');
+  const raccord = root.querySelector('#gia-raccord');
+  const evidence = root.querySelector('#gia-preuve');
+  const evidenceLink = root.querySelector('#gia-voir-preuves');
+  const proofList = root.querySelector('#gia-preuves');
+  const world = new Set(atlas.world);
+  const modelForEntry = {"11":"shiso","12":"antokiba","13":"rubicuta","14":"foret-antokiba-masadora","15":"village-des-faux-bandits","16":"zone-rocheuse","17":"lac-de-masadora","18":"masadora","19":"port-de-sortie","20":"bunzen","21":"dorias","22":"soufrabi","23":"aiai","24":"limeiro","32":"salle-eta","33":"place-concours-antokiba","34":"caveau-riquewihr","35":"wig-and-pen","36":"amandine","37":"chemin-refus-alliance","38":"terrasse-rubicuta","39":"comptoir-antokiba","40":"repaire-nickes","41":"cuvette-binolt","42":"abris-coniques","43":"bourg-abandonne","44":"etapes-annoncees","45":"galerie-entrainement","46":"paroi-entrainement","47":"campement-biscuit","48":"berge-masadora","49":"lisiere-masadora","50":"boutique-sorts-masadora","51":"parvis-masadora","52":"comptoir-masadora","53":"foret-loups","54":"bureau-quai-tour-elena","55":"entree-bunzen","56":"clairiere-abengane","57":"casino-dorias","58":"tourelles-dorias","59":"arbre-lucane-blanc","60":"manoir-poudre-d-or","61":"ville-bilan-collecte","62":"plaine-echange-tsezguerra","63":"reunion-contre-genthru","64":"bar-bopobo","65":"poissonnerie-soufrabi","66":"fontaine-soufrabi","67":"phare-razor","68":"grotte-dieu-mer","69":"rive-hisoka","70":"salon-goreinu","71":"rive-tsezguerra","72":"aiai","73":"approche-aiai","74":"rivage-brigade","75":"foret-hisoka-brigade","76":"shiso","77":"poste-goreinu","78":"canyon-soufrabi","79":"foret-poursuite","80":"sites-des-duels","81":"lisiere-aiai","82":"plage-biscuit-bara","83":"hameau-killua-sub","84":"terrain-quiz","85":"chateau-limeiro","86":"promontoire-ging","87":"piece-choix-cartes","93":"jardin-dieu-montagne","94":"village-de-l-ancien","95":"grotte-dieu-mer","96":"source-thermale","97":"cavite-disparition","98":"source-alcool","99":"etang-mysterieux","100":"arbre-recoltes","101":"boutique-vengeance","102":"studio-photo","103":"agence-refuges","104":"videoclub-secrets","105":"ecole-langues","106":"cabine-medicale","107":"club-roi","108":"restaurant-virtuel"};
+  const map = root.querySelector('.gia-map');
+  const legend = root.querySelector('.gia-legend');
+  const layer = root.querySelector('#gia-labels');
+  const ink = root.querySelector('#gia-terrain');
+  const lines = root.querySelector('#gia-lines');
+  const sources = root.querySelector('#gia-sources');
+  const title = root.querySelector('#gia-current');
+  const context = root.querySelector('#gia-context');
+  const note = root.querySelector('#gia-note');
+  const boardNote = root.querySelector('#gia-board-note');
+  const description = root.querySelector('#gia-description');
+  const groups = [
+    ['Shiso et villes','shiso antokiba berge-ova rubicuta masadora bunzen dorias aiai hisoka limeiro'],
+    ['Routes, forêt et zone rocheuse','route bandits roc tunnels lake etapes negociation poursuite fosse hameau port'],
+    ['Soufrabi et ses abords','soufrabi enquete phare ts-rive'],
+    ['Autres scènes et lieux de quête','alliance lucane manoir bilan echange restaurant intrus foret-hisoka'],
+    ['Lieux décrits par les cartes','jardin 96 97 98 99 100 101 102 103 104 105 106 107 108'],
+  ];
+  const terrain = {
+    plain: [
+      ['gia-land','M0 45Q23 33 45 39T100 35V91Q78 83 63 89T0 91Z'],
+      ['gia-contour','M0 50Q27 39 45 44T100 40M0 78Q22 73 43 79T100 76'],
+    ],
+    town: [
+      ['gia-land','M0 26Q25 12 38 18T68 7Q94 5 100 14V89Q78 95 59 89T23 94L0 89Z'],
+      ['gia-contour','M0 24Q18 14 29 18M72 10Q89 4 100 13M0 86Q14 91 23 89M72 88Q91 91 100 85'],
+    ],
+    river: [
+      ['gia-shape-water','M0 0H29Q13 23 28 44T26 73Q20 87 30 100H0Z'],
+      ['gia-wave','M1 22Q7 19 13 22T21 22M0 59Q10 55 18 59M2 85Q10 81 20 85'],
+      ['gia-land','M43 0H100V37Q81 28 72 37T42 37Q37 23 43 0Z'],
+    ],
+    coast: [
+      ['gia-shape-water','M0 0H38Q32 17 42 27Q49 38 35 49Q26 57 37 74Q42 83 30 100H0Z'],
+      ['gia-wave','M1 17Q9 13 16 17T28 17M3 42Q12 38 20 42T29 42M0 71Q7 67 15 71T24 71M1 89Q10 85 17 89T25 89'],
+      ['gia-contour','M42 0Q35 18 46 27Q53 37 40 49Q31 57 41 74Q46 83 34 100'],
+    ],
+    woods: [
+      ['gia-land','M0 0H39Q36 23 23 24T9 50Q13 67 0 77ZM100 0H75Q64 13 77 19T84 43Q84 57 100 55ZM100 77Q86 68 70 82T48 100H100Z'],
+      ['gia-contour','M1 17Q13 2 24 11M5 26Q15 16 25 21M77 88Q87 76 100 82'],
+    ],
+    ridge: [
+      ['gia-shape-rock','M0 0H31Q32 12 23 21L23 38 11 46 8 68 0 71ZM100 100H59L63 88 77 86 82 66 93 60 100 67Z'],
+      ['gia-contour','M4 5H23L21 18 14 32 15 41 4 56M96 78 90 72 85 86 70 93 67 100'],
+    ],
+    tunnel: [
+      ['gia-shape-rock','M0 0H33L39 17 36 37 40 55 33 79 15 81 0 91ZM100 0H72L63 19 66 38 61 54 68 74 84 80 100 96Z'],
+      ['gia-contour','M8 16 27 24 24 35M71 17 86 25 94 18M73 63 81 72 93 75'],
+    ],
+    lake: [
+      ['gia-shape-water','M64 16Q70 12 76 17L80 25 77 35 70 41 63 36 60 29 61 23Z'],
+      ['gia-wave','M64 23Q68 21 73 23T77 23M65 32Q69 30 75 32'],
+    ],
+    section: [
+      ['gia-shape-rock','M0 38H37L45 44 55 44 64 50 68 67 76 76 100 76V100H0Z'],
+      ['gia-contour','M0 48H32L39 55 54 56 60 72 70 84H100M0 76Q30 74 37 80L56 83 65 93H100'],
+    ],
+    water: [['gia-shape-water','M33 53Q31 38 47 36T65 42Q77 50 68 64T43 67Q32 65 33 53Z'],['gia-wave','M40 43Q47 41 52 43T61 43M40 63Q47 61 52 63T61 63']],
+    single: [],
+  };
+  const names = Object.values(atlas.entries);
+  for (const [label,keys] of groups) {
+    const group = document.createElement('optgroup');
+    group.label = label;
+    const ids = keys.split(' ');
+    const rows = names.filter(entry => ids.includes(entry.board));
+    rows.sort((a,b) => ids.indexOf(a.board) - ids.indexOf(b.board));
+    for (const row of rows) group.append(new Option(row.name,row.id));
+    if (group.children.length) select.append(group);
+  }
+  function drawPath(parent, cls, shape) {
+    const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('class',cls);
+    p.setAttribute('d',shape);
+    parent.append(p);
+  }
+  let labels = [];
+  function placeLabels() {
+    const width = map.clientWidth;
+    const height = map.clientHeight;
+    if (!width || !height) return;
+    const occupied = labels.map(({x,y})=>({x:x*width/100-7,y:y*height/100-7,w:14,h:14}));
+    for (const {x,y,el,anchor} of labels) {
+      const w=el.offsetWidth,h=el.offsetHeight, xx=x*width/100,yy=y*height/100;
+      const polarity=anchor === 'up' ? -1 : 1;
+      const offsets=Array.from({length:6},(_,i)=>i*9);
+      let best;
+      for (const dy of offsets) {
+        for (const side of [polarity,-polarity]) {
+          for (const dx of [0,-14,14,-28,28,-42,42]) {
+            const left=Math.max(3,Math.min(width-w-3,xx-w/2+dx));
+            const rawTop=side<0 ? yy-h-9-dy : yy+9+dy;
+            const top=Math.max(3,Math.min(height-h-3,rawTop));
+            const overlap=occupied.reduce((sum,r)=>sum+Math.max(0,Math.min(left+w+3,r.x+r.w)-Math.max(left-3,r.x))*Math.max(0,Math.min(top+h+3,r.y+r.h)-Math.max(top-3,r.y)),0);
+            const score=overlap*50+Math.abs(dx)+dy*1.1+(side===polarity?0:12)+Math.abs(top-rawTop)*4;
+            if (!best || score<best.score) best={x:left,y:top,w,h,score};
+          }
+        }
+      }
+      el.style.left=best.x+'px';
+      el.style.top=best.y+'px';
+      occupied.push(best);
+    }
+  }
+  const videoScopes = {
+    scene: 'Plan du lieu ou du trajet',
+    mention: 'Mention ou carte à l’écran',
+    control: 'Contrôle de séquence',
+  };
+  function renderEvidence(proofs) {
+    proofList.replaceChildren();
+    for (const {source, reference, observation, url, scope} of proofs) {
+      const row = document.createElement('li');
+      const label = document.createElement(url ? 'a' : 'strong');
+      label.textContent = source + ' · ' + reference;
+      if (url) {
+        label.href = url;
+        label.target = '_blank';
+        label.rel = 'noopener noreferrer';
+      }
+      row.append(label);
+      if (videoScopes[scope]) {
+        const status = document.createElement('span');
+        status.className = 'text-muted';
+        status.textContent = ' · ' + videoScopes[scope];
+        row.append(status);
+      }
+      row.append(document.createTextNode('. ' + observation));
+      proofList.append(row);
+    }
+  }
+  function render(entry) {
+    const plan=atlas.boards[entry.board];
+    const modelId = modelForEntry[entry.id];
+    model.hidden = !modelId;
+    if (modelId) model.href = '../lieux?lieu=' + encodeURIComponent(modelId);
+    play.href = '../?secteur=' + encodeURIComponent(entry.id);
+    const review = atlas.review[entry.id];
+    const linked = world.has(entry.id);
+    play.textContent = linked ? 'Rejoindre dans le monde continu' : 'Explorer ce secteur en 3D';
+    raccord.hidden = evidence.hidden = evidenceLink.hidden = !review;
+    if (review) {
+      const inferred = linked && review.decision === 'atlas';
+      const status = inferred ? 'Monde continu · implantation proposée' : linked ? 'Monde continu' : 'Atlas · position indéterminée';
+      const location = linked && !inferred && review.anchor ? ' · ' + review.anchor : '';
+      raccord.textContent = status + location + '. ' + review.reason;
+      renderEvidence(review.evidence);
+    }
+    title.textContent=entry.name;
+    map.classList.toggle('single',plan.terrain==='single');
+    legend.classList.toggle('single',plan.terrain==='single');
+    const qualified=Number(entry.id)>=93 && Number(entry.id)!==95;
+    context.textContent=[plan.title===entry.name ? '' : plan.title,qualified?'Lieu décrit par une carte':entry.board==='lake'?'Nord en haut · Schéma sans échelle':'Schéma sans échelle ni orientation fixée'].filter(Boolean).join(' · ');
+    note.textContent=entry.note;
+    boardNote.textContent=plan.note;
+    description.textContent=plan.note+' Repères visibles. '+plan.nodes.map(node=>node[0]).join(', ')+'.';
+    ink.replaceChildren();
+    lines.replaceChildren();
+    layer.replaceChildren();
+    sources.replaceChildren();
+    labels=[];
+    for (const [cls,shape] of terrain[plan.terrain]) drawPath(ink,cls,shape);
+    for (const [a,b,style] of plan.edges) {
+      const [,x,y]=plan.nodes[a], [,xx,yy]=plan.nodes[b];
+      drawPath(lines,'gia-route '+style,'M'+x+' '+y+' L'+xx+' '+yy);
+    }
+    for (const [name,x,y,kind,ids,anchor] of plan.nodes) {
+      const mark=document.createElement('div'), dot=document.createElement('span'), el=document.createElement('span');
+      const selected=ids.includes(entry.id);
+      mark.className='gia-plot-node';
+      mark.style.left=x+'%';
+      mark.style.top=y+'%';
+      dot.className='gia-dot '+kind+(selected?' selected':'');
+      el.className='gia-plot-label text-small'+(selected?' selected':'');
+      el.textContent=name;
+      mark.append(dot);
+      layer.append(mark,el);
+      labels.push({x,y,el,anchor,selected});
+    }
+    labels.sort((a,b)=>Number(b.selected)-Number(a.selected));
+    placeLabels();
+    for (const [name,url] of entry.links) {
+      const item=document.createElement('li'), a=document.createElement('a');
+      a.textContent=name;
+      a.href=url;
+      a.rel='noopener noreferrer';
+      a.target='_blank';
+      item.append(a);
+      sources.append(item);
+    }
+  }
+  const requestedModel = new URLSearchParams(location.search).get('lieu');
+  select.value = atlas.entries[requestedModel] ? requestedModel : Object.keys(modelForEntry).find(id => modelForEntry[id] === requestedModel) || '23';
+  render(atlas.entries[select.value]);
+  const resize = new ResizeObserver(placeLabels);
+  resize.observe(map);
+  select.addEventListener('change', () => render(atlas.entries[select.value]));
+})();
+</script>
+
+  </main>
+</body>
+</html>

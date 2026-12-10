@@ -1,0 +1,39 @@
+<script lang="ts">
+  import { base } from '$app/paths'
+  import Cartography from './Cartography.svelte'
+  import CharacterPreview from './CharacterPreview.svelte'
+  import { tourCharacters, type TourCharacter, type TourCharacterId } from './tourCharacters'
+
+  let { selection = $bindable(), character, resume, onStart, title = $bindable() }: {
+    selection: TourCharacterId
+    character: TourCharacter
+    resume: boolean
+    onStart: () => void
+    title?: HTMLHeadingElement
+  } = $props()
+</script>
+
+<section class="launch" aria-label="Accueil" style:--island-cover={'url(' + base + '/ile-des-brumes.webp)'}>
+  <div class="launch-atlas"><Cartography /></div>
+  <form onsubmit={(event) => { event.preventDefault(); onStart() }}>
+    <div class="launch-copy">
+      <h1 bind:this={title} tabindex="-1">Greed <em>Island</em></h1>
+      <p>Explore l’île et réunis les 100 cartes du classeur.</p>
+      <button class="launch-start" type="submit">
+        {resume ? 'Reprendre l’exploration' : 'Commencer l’exploration'} <span aria-hidden="true">→</span>
+      </button>
+    </div>
+    <div class="launch-preview"><CharacterPreview {character} /></div>
+    <fieldset>
+      <legend>Personnage</legend>
+      <div class="launch-roster">
+        {#each tourCharacters as member (member.id)}
+          <label>
+            <input type="radio" name="character" value={member.id} bind:group={selection} />
+            <span>{member.name}</span>
+          </label>
+        {/each}
+      </div>
+    </fieldset>
+  </form>
+</section>

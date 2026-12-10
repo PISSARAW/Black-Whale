@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 import { planIslandWalk } from '../islandWalk'
 import { bearing, makeDuel, opponent, type DuelView } from '../duel'
+import { genthruImpact } from '../genthruDuel'
+import { genthruArena } from '../genthruField'
 import { groundPoint, aspect } from '../geography'
 import type { Footstep } from '../footsteps'
 import { bridgeIsClear, type IslandEffect } from '../interactionEffect'
@@ -21,7 +23,7 @@ import { insideTrainingGallery } from '../terrainModels'
 import { guidedTrailView, trailViewAt } from '../trailView'
 import { visitRoomAt } from '../worldBuildings'
 import { isVisitEntrance } from '../worldPassages'
-import type { TourCharacter } from '../tourCharacters'
+import { genthruOpponent, type TourCharacter } from '../tourCharacters'
 import { makeAdventurer } from './adventurer'
 import {
   canApproachProp,
@@ -104,7 +106,7 @@ export async function startExploration({
   onUnavailable,
   runFrames,
 }: Config) {
-  const [adventurer, enemy] = await Promise.all([makeAdventurer(character), makeAdventurer(opponent)])
+  const [adventurer, enemy, genthru] = await Promise.all([character, opponent, genthruOpponent].map(makeAdventurer))
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -132,9 +134,10 @@ export async function startExploration({
   const animateNen = makeNenEffects(scene, character.id)
   const drawAura = clashAura(adventurer.root, adventurer.body, character.id)
   const duel = makeDuel(onDuel, onHatsuInterrupted)
-  const drawDuel = makeDuelScene(scene, { enemy, player: adventurer })
+  const forestArena = { ...genthruArena,
+    impact: (started: number) => genthruImpact(readExpedition().book, Date.now(), started) }
+  const drawDuel = makeDuelScene(scene, { enemy, genthru, player: adventurer })
   scene.add(adventurer.root)
-
   const buttons = new Map<string, Control>()
   const cameraAnchor = new THREE.Vector3()
   const cameraPivot = new THREE.Vector3()
@@ -415,7 +418,6 @@ export async function startExploration({
   window.addEventListener('blur', pause)
   if (runFrames) runFrames(render, scene)
   else renderer.setAnimationLoop((now) => render(now))
-
   return {
     pickArtifact(clientX: number, clientY: number) {
       if (surveying) return
@@ -427,10 +429,9 @@ export async function startExploration({
     },
     startDuel() {
       const { position } = readExpedition()
-      duel.start(position)
-      const { view, enemy: target } = duel.pose()
-      if (view.phase === 'active') yaw = facing = bearing(position, target)
+      if (duel.start(position)) yaw = facing = bearing(position, duel.pose().enemy)
     },
+    startGenthru: () => duel.start(readExpedition().position, forestArena),
     leaveDuel: duel.leave,
     healPlayer: duel.heal,
     pause,
@@ -485,6 +486,7 @@ export async function startExploration({
       canvas.removeEventListener('webglcontextlost', contextLost)
       adventurer.dispose()
       enemy.dispose()
+      genthru.dispose()
       disposeMeshes(scene)
       renderer.dispose()
       renderer.forceContextLoss()

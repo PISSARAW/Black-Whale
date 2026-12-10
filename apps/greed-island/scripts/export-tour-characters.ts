@@ -2,7 +2,9 @@
 import { writeFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
-import { opponent, tourCharacters, type TourCharacter } from '../src/lib/tourCharacters'
+import { genthruOpponent, opponent, tourCharacters, type TourCharacter } from '../src/lib/tourCharacters'
+import { castById } from '../src/lib/cast/catalogue'
+import { buildCastHuman } from '../src/lib/cast/tourModel'
 import { buildHumanFigure } from '../../web/src/lib/tour/humanFigure'
 import { WALK_STRIDE_SECONDS } from '../../web/src/lib/tour/humanWalk'
 
@@ -79,7 +81,8 @@ function portableOutlines(root: THREE.Object3D) {
 }
 
 async function exportCharacter(character: TourCharacter) {
-  const model = buildHumanFigure({
+  const cast = character.id === genthruOpponent.id ? castById.get(character.id) : undefined
+  const model = cast ? buildCastHuman({ character: cast, mode: 'tour', version: 2 }).figure : buildHumanFigure({
     THREE,
     glow,
     seen: {
@@ -163,7 +166,7 @@ async function exportCharacter(character: TourCharacter) {
   await writeFile(new URL(`../static/${character.model}`, import.meta.url), new Uint8Array(asset))
 }
 
-const characters = [...tourCharacters, opponent]
+const characters = [...tourCharacters, opponent, genthruOpponent]
 const selected = process.argv[2]
 const exports = selected ? characters.filter(({ id }) => id === selected) : characters
 if (!exports.length) throw new Error(`Unknown Tour character: ${selected}`)

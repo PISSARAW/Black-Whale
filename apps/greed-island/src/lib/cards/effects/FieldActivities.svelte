@@ -14,7 +14,7 @@
   let compared = $state(false)
   let creatures = $derived(
     site === '16'
-      ? monsters.filter(({ id }) => id !== '598')
+      ? monsters.filter(({ id }) => id !== '598' && id !== '711')
       : monsters.filter(({ id }) => site === '53' && id === '598'),
   )
 

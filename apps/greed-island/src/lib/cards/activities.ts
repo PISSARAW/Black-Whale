@@ -253,10 +253,9 @@ export function meet(book: Book, id: string) {
   if (!participant) return ''
   if (book.met.includes(id)) return `${participant.name} figure déjà dans le registre.`
   book.met.push(id)
-  const inventory: Book['free'] = []
-  book.rivals[id] = inventory
+  book.rivals[id] = []
   for (const card of participant.inventory) {
-    if (belowLimit(book, card)) inventory.push(allocate(book, card))
+    if (belowLimit(book, card)) book.rivals[id].push(allocate(book, card))
   }
   const label = `${participant.name} est maintenant dans ton registre de rencontres.`
   moment(

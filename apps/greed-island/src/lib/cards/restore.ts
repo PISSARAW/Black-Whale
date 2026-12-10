@@ -36,7 +36,9 @@ function copyOf(row: Record<string, unknown>): Copy | undefined {
   const key = integer(row.key)
   if (!key || typeof id !== 'string' || !cardsByNumber.has(id)) return
   const source = typeof original === 'string' && cardsByNumber.has(original) ? original : undefined
-  return { key, id, original: source, corrupt: corrupt === true || undefined }
+  const pocket = row.rivalPocket
+  return { key, id, original: source, corrupt: corrupt === true || undefined,
+    rivalPocket: pocket === 'specified' || pocket === 'free' ? pocket : undefined }
 }
 
 function copies(input: unknown) {
@@ -119,6 +121,7 @@ export function restoreBook(input: unknown): Book {
   const hex = record(saved.hex)
   const contact = record(saved.contact)
   book.field = restoreField(saved.field)
+  delete book.field.fields['genthru:combat']
   book.field.props = book.field.props.filter(({ quest }) => !quest)
   book.quests = restoreQuests(record(saved.quests))
   const purchases = record(saved.shopPurchases)

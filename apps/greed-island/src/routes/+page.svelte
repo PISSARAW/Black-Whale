@@ -132,7 +132,7 @@
   let liveSite = $derived(sector?.id ?? localVisit)
   let spellContext = $derived({
     book,
-    now: clock,
+    now: clock, character: character.id,
     stage,
     city: activeCity,
     site: liveSite,
@@ -426,8 +426,8 @@
 />
 {#snippet siteCardActivities()}
   {#if liveSite}
-    <CardActivities {book} character={selection} site={liveSite} city={activeCity} now={clock} {stage}
-      report={reportCard} {openBook} close={() => fieldOpen = false} leave={leaveByCard} />
+    <CardActivities {book} character={selection} site={liveSite} position={expedition.position} city={activeCity} now={clock} {stage}
+      report={reportCard} {openBook} close={() => fieldOpen = false} leave={leaveByCard} startGenthru={() => scene?.startGenthru() ?? 'Rejoins la clairière en 3D.'} />
   {/if}
 {/snippet}
 {#snippet fieldControls()}

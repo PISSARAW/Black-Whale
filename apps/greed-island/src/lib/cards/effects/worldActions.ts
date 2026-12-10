@@ -1,5 +1,7 @@
 import { meet, reward } from '../activities'
 import { monsters } from './encounters'
+import { radioRatAction } from './radioRat'
+import { genthruRockAction } from './genthruRock'
 import { storePending, type Book, type Material } from '../book'
 import { cardsByNumber } from '../catalogue'
 import { materialPlaces } from '../locations'
@@ -346,6 +348,7 @@ function actorAction(context: FieldContext, artifact: FieldProp): WorldAction | 
       run: () => meet(context.book, artifact.actor!),
     }
   if (!artifact.wild) return
+  if (artifact.id === '711') return radioRatAction(context, artifact)
   const creature = monsters.find(({ id }) => id === artifact.id)
   if (!creature) return
   return { label: creature.response, run: () => acquireAtArtifact(context, artifact, creature.id) }
@@ -363,6 +366,8 @@ function acquireAtArtifact(context: FieldContext, artifact: FieldProp, id: strin
 
 function immediateArtifactAction(context: FieldContext, artifact: FieldProp): WorldAction | undefined {
   const { id } = artifact
+  if (artifact.source === 'genthru:corde')
+    return { label: 'Actionner la corde · Faire tomber le gros rocher', run: () => genthruRockAction(context) }
   if (artifact.station === 'gather' && id) return {
     label: `Convertir · ${artifact.name}`, run: () => acquireAtArtifact(context, artifact, id),
   }

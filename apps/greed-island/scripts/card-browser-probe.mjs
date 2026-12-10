@@ -11,7 +11,7 @@ export function installFreshProbe(filename) {
         return {
           book: $state.snapshot(book), position: $state.snapshot(expedition.position),
           notice, message: cardMessage, site: liveSite, sector: sector?.id, entrance: entrance?.entry,
-          props: sceneArtifacts(book, sector?.id).map(({ key }) => ({ key })),
+          props: sceneArtifacts(book, sector?.id).map(({ key, actor, source, point }) => ({ key, actor, source, point })),
         }
       },
     } })
@@ -41,7 +41,7 @@ export function installProbe(filename) {
         auditWaypoint = undefined
         cardCue = undefined
         cardMessage = ''
-        const place = data.id === '102' ? '50' : data.id === '266' ? '54' : undefined
+        const place = data.site ?? ({ '102': '50', '266': '54', '711': '16' } as Record<string, string>)[data.id]
         const base = place ? worldSites.get(place) : participantPosition(data.book, data.id === '074' ? 'gor' : 'lat')
         expedition = { ...startExpedition(), book: data.book, bridgeOpen: true,
           position: { ...(base ?? departure) } }
@@ -52,6 +52,7 @@ export function installProbe(filename) {
       openVoucherSlot() { book.rivals.mot = [] },
       setLuck(luck: typeof book.luck) { book.luck = luck },
       focus(key?: number) { auditFocus = key },
+      walk(point: Point) { destination = point },
       enter(site: string) { visitSector(site) },
       arriveAtWaypoint() {
         if (!auditWaypoint) return
@@ -66,8 +67,8 @@ export function installProbe(filename) {
       status() {
         return {
           book: $state.snapshot(book), position: $state.snapshot(expedition.position), notice, waypoint: auditWaypoint, cue: cardCue, message: cardMessage, site: liveSite, sector: sector?.id, entrance: entrance?.entry,
-          props: sceneArtifacts(book, sector?.id).map(({ key, id, materialKey, actor, copyKey, station, choice, wild }) =>
-            ({ key, id, materialKey, actor, copyKey, station, choice, wild })),
+          props: sceneArtifacts(book, sector?.id).map(({ key, id, materialKey, actor, copyKey, station, choice, wild, source, point }) =>
+            ({ key, id, materialKey, actor, copyKey, station, choice, wild, source, point })),
         }
       },
     } })

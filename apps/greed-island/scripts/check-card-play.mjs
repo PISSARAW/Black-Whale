@@ -17,6 +17,7 @@ try {
   const inventory = await load('book')
   const activities = await load('activities')
   const { quests } = await load('quests/catalogue')
+  const { observeRadioRat, radioRatActors } = await load('effects/radioRat')
   const challenges = await load('effects/challengeRewards')
   const { resolvePoker, monsters } = await load('effects/encounters')
   const { cities, materialPlaces } = await load('locations')
@@ -268,6 +269,24 @@ try {
 
   function acquire(test, id) {
     const { context: ctx, book } = test
+    if (id === '711') {
+      const position = ctx.position
+      const [armor] = radioRatActors(book)
+      observeRadioRat(book, armor.point, false)
+      assert.equal(radioRatActors(book).length, 1)
+      observeRadioRat(book, armor.point, true)
+      const [, rat] = radioRatActors(book)
+      ctx.position = armor.point
+      actionForArtifact(ctx, rat, () => {}).run()
+      assert.equal(book.pending.length, 0)
+      ctx.position = rat.point
+      actionForArtifact(ctx, rat, () => {}).run()
+      actionForArtifact(ctx, rat, () => {}).run()
+      assert.equal(book.pending.length, 1)
+      assert.equal(book.field.fields['biscuit:repere-gyo'], '1')
+      ctx.position = position
+      return store(ctx, book.pending[0], id)
+    }
     if (obtain[id]) {
       obtain[id](test)
       if (id === '263') return inventory.owned(book).find((copy) => copy.id === id)
@@ -394,6 +413,7 @@ try {
     const { sectorEntrances } = await server.ssrLoadModule('/src/lib/sectorEntrances.ts')
     const { cityArrival } = await server.ssrLoadModule('/src/lib/townRoads.ts')
     const sites = new Set(quests.flatMap(({ steps }) => steps.map(({ site }) => site)))
+    for (const site of ['16', '32', '33', '34', '39', '50', '57', '67', '68', '80']) sites.add(site)
     const points = Object.fromEntries([...sites].map((site) => {
       const point = visitDestination(site)
       return [site, point && (cityArrival(point) ?? point)]

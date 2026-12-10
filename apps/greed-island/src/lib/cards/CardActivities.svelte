@@ -1,4 +1,6 @@
 <script lang="ts">
+  import RivalEvents from './RivalEvents.svelte'
+  import type { Point } from '../terrain'
   import { playStoryScene, storyScenesAt } from '../mainStory'
   import BiscuitTraining from '../BiscuitTraining.svelte'
   import { lessonProgress, nextBiscuitLesson, playBiscuitTrial } from '../biscuitTraining'
@@ -37,18 +39,18 @@
   let {
     book,
     character,
-    site,
+    site, position,
     city,
     now,
     report,
     openBook,
     close,
     leave,
-    stage,
+    stage, startGenthru,
   }: {
     book: Book
     character: TourCharacterId
-    site: string
+    site: string; position: Point
     city?: string
     now: number
     report: (message: string) => void
@@ -56,6 +58,7 @@
     close: () => void
     leave: () => void
     stage?: CardStage
+    startGenthru: () => string
   } = $props()
   const challengeSites = new Set(['33', '59', '60', '67'])
   const activitySites = new Set([
@@ -109,6 +112,12 @@
     return training?.kind === 'capture'
       ? playBiscuitTrial(book, character, site, training.id, { creature })
       : ''
+  }
+
+  function confrontGenthru() {
+    const message = startGenthru()
+    if (message) report(message)
+    else close()
   }
 
   function playMachine(machine: SlotMachine) {
@@ -265,7 +274,9 @@
       {#if scene.available}
         <h3>{scene.title}</h3>
         <p>{scene.done ? scene.result : scene.prompt}</p>
-        {#if !scene.done}
+        {#if !scene.done && scene.id === 'genthru'}
+          <button onclick={confrontGenthru}>Affronter Genthru dans la clairière</button>
+        {:else if !scene.done}
           <button onclick={() => report(playStoryScene(book, scene.id, site, true))}>{scene.action}</button>
           {#if scene.wrong}
             <button onclick={() => report(playStoryScene(book, scene.id, site, false))}>{scene.wrong[0]}</button>
@@ -277,6 +288,7 @@
       {#key training.id}<BiscuitTraining {book} {character} lesson={training} {report} />{/key}
     {/if}
     <QuestActivities {book} {site} {now} {stage} {report} {close} />
+    <RivalEvents {book} {site} {position} {stage} {report} {close} />
     <FieldActivities {book} {site} {report} {stage} {capture} />
     {#each people as person (person.id)}
       <button onclick={() => report(meet(book, person.id))}>Rencontrer {person.name}</button>

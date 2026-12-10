@@ -3,7 +3,7 @@ import { cardsByNumber, titleOf } from './catalogue'
 import type { QuestProgress } from './quests/progress'
 import type { Placement } from './effects/stage'
 
-export type Copy = { key: number; id: string; original?: string; corrupt?: boolean }
+export type Copy = { key: number; id: string; original?: string; corrupt?: boolean; rivalPocket?: 'specified' | 'free' }
 export type Pending = Copy & { expires: number; placement?: Placement }
 export type Material = Copy & {
   expired?: boolean

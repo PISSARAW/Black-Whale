@@ -37,6 +37,7 @@ export function projectObject(
     form: string
     name: string
     size?: number
+    source?: string
   },
 ) {
   const from = context.stage?.locate()
@@ -44,6 +45,7 @@ export function projectObject(
   return setProp(context, flight.form, {
     name: flight.name,
     size: flight.size,
+    source: flight.source,
     placement: to,
     motion:
       from && to

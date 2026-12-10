@@ -112,7 +112,10 @@ export function fieldProps(scene: THREE.Scene) {
     const between = a.clone().lerp(b, 0.5)
     between.y -= Math.min(0.35, a.distanceTo(b) * 0.09)
     const curve = new THREE.QuadraticBezierCurve3(a, between, b)
-    part(group, new THREE.TubeGeometry(curve, 18, 0.028, 6), { color: 0xc49b64, at: [0, 0, 0] })
+    part(group, new THREE.TubeGeometry(curve, 18, 0.028, 6), {
+      color: prop.source === 'rat-armure' ? 0x9fe5ca : 0xc49b64, at: [0, 0, 0],
+      glow: prop.source === 'rat-armure',
+    })
   }
 
   function create(prop: FieldProp, frame: Frame, signature: string) {
@@ -121,6 +124,9 @@ export function fieldProps(scene: THREE.Scene) {
     let react: ArtifactModel['react']
     if (creature) {
       const body = createCreatureModel(creature.id)
+      const hidden = prop.source === 'rat-armure' ? 'rat' : prop.source === 'rat-cachette' ? 'decoy' : undefined
+      const concealed = hidden && body.getObjectByName(hidden)
+      if (concealed) concealed.visible = false
       mesh.add(body)
       react = wildReaction(body, creature.id, creature)
     }

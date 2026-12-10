@@ -29,7 +29,7 @@
     inspectByRival,
     rehearseCorruption,
   } from './spellAttacks'
-  import { cityFor, isImposed, showCopies, type SpellContext } from './spellContext'
+  import { cityFor, isImposed, isRivalImposed, showCopies, type SpellContext } from './spellContext'
   import { participants } from './locations'
   import './book.css'
 
@@ -192,7 +192,7 @@
     <p class="book-message danger" role="status">
       {book.hex.id === '1013'
         ? 'Retour au départ · Pont-levis'
-        : 'Larcin · Mur défensif ou Réflexion'}.
+        : `${titleOf(book.hex.id)} · Mur défensif ou Réflexion`}.
       {Math.max(0, Math.ceil((book.hex.due - context.now) / 1000))} s pour répondre dans tes poches libres.
     </p>
   {/if}
@@ -249,10 +249,10 @@
                 Pistage · {cityFor(book, person.id)?.name ?? 'hors du jeu'}
               </p>{/if}
             {#if book.watched.includes(person.id) && cityFor(book, person.id)}
-              <p>Surveillance · {showCopies((book.rivals[person.id] ?? []).filter(isImposed))}</p>
+              <p>Surveillance · {showCopies((book.rivals[person.id] ?? []).filter(isRivalImposed))}</p>
             {/if}
           </div>
-          {#if person.id === 'mot' && context.city === '18' && !book.outside}
+          {#if person.id === 'mot' && context.city === cityFor(book, 'mot')?.id && context.city && !book.outside}
             <button onclick={() => report(presentRival(context, { id: '1013', rival: 'mot' }, () => challengeOrigin(book, Date.now())))}
               >S’entraîner contre Retour au départ</button
             >

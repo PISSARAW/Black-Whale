@@ -15,6 +15,7 @@ import { offset } from '../placeLayout'
 import { distance, walkable, type Point } from '../terrain'
 import type { Book } from './book'
 import { urbanWardAt } from '../urbanLayout'
+import { advanceRivalAgenda, streetThief, visibleRivalAgenda } from './rivalAgenda'
 import { quests } from './quests/catalogue'
 
 export const cities = [
@@ -45,6 +46,7 @@ export const participants = [
   { id: 'mot', name: 'Motaricke', city: '18', inventory: ['1007', '1032', '607', '039'] },
   { id: 'gor', name: 'Goreinu', city: '22', inventory: ['1019', '1039', '1040', '052'] },
   { id: 'his', name: 'Hisoka', city: '23', inventory: ['003', '1217', '1039'] },
+  { id: streetThief, name: 'Concurrent d’Antokiba', city: '12', inventory: ['1006'] },
   ...exchangeRivals,
 ]
 
@@ -81,7 +83,9 @@ export const finds: Record<string, string> = {
 }
 
 export function visit(book: Book, city: string | undefined) {
-  if (!city || book.visited.includes(city)) return
+  if (!city) return
+  advanceRivalAgenda(book, city)
+  if (book.visited.includes(city)) return
   book.visited.push(city)
   const place = cities.find(({ id }) => id === city)
   if (place)
@@ -135,6 +139,7 @@ export const materialPlaces: Record<string, string> = {
 
 export function availableParticipant(book: Book, id: string, now: number) {
   return (
+    visibleRivalAgenda(book, id) &&
     !book.field.fields[`lien-coupé:${id}`] &&
     !activeCondition(book.field, `grief:${id}`, gameTime(book.field, now)) &&
     !book.field.fields.isolement

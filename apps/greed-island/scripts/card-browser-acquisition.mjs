@@ -125,6 +125,26 @@ const mansion = (page) => sequence(page, [
 ])
 const cure = (page) => click(page, 'Dissiper la malédiction avec le collier')
 const exchange = (page) => click(page, 'Échanger un exemplaire des 40 sorts')
+async function catchRadioRat(page, status) {
+  const find = (props) => props.find(({ source }) => source === 'rat-cachette')
+  assert.ok(!find((await status(page)).props), 'Le rat doit rester caché avant le Gyô.')
+  await page.locator('.exploration-view[aria-busy="false"]').waitFor({ timeout: 35_000 })
+  await pressControl(page.locator('.nen-options summary'))
+  const gyo = page.getByRole('button', { name: /^Gyo / })
+  await pressControl(gyo)
+  await page.waitForFunction(() => window.cardAudit.status().book.field.fields['rat:fil'] === 'Oui', undefined, { polling: 150 })
+  await pressControl(gyo)
+  const rat = find((await status(page)).props)
+  await page.evaluate((point) => window.cardAudit.walk(point), rat.point)
+  await page.waitForFunction(({ x, y }) => {
+    const position = window.cardAudit.status().position
+    return Math.hypot(position.x - x, (position.y - y) / 1.5) < 0.6
+  }, rat.point, { timeout: 35_000 })
+  await pressControl(page.getByRole('button', { name: /Surprendre le Rat télécommande/ }))
+  const { book } = await status(page)
+  assert.equal(book.pending.filter(({ id }) => id === '711').length, 1)
+  assert.equal(book.field.fields['biscuit:repere-gyo'], '1')
+}
 const quests = {
   '000': ['85', (page) => click(page, 'Présenter ton invitation')],
   '002': ['67', tide],
@@ -170,6 +190,8 @@ export async function acquireInBrowser(page, spec, helpers) {
     await enter(page, site)
     await play(page)
     await closeActivities(page)
+  } else if (spec.id === '711') {
+    await catchRadioRat(page, status)
   } else {
     const prop = (await status(page)).props.find(({ id, station, wild }) =>
       id === spec.id && (station === 'gather' || wild))

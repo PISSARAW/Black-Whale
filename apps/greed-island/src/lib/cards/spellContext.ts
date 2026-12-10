@@ -4,8 +4,10 @@ import type { Book, Copy } from './book'
 import { cardsByNumber, catalogue, titleOf } from './catalogue'
 import { availableParticipant, cities, exchangeOpponent, exchangeSite, finds, participants, randomLandings } from './locations'
 import { randomFrom } from './activities'
+import { rivalCity } from './rivalAgenda'
 
 export type SpellContext = {
+  character?: import('../tourCharacters').TourCharacterId
   book: Book
   stage?: import('./effects/stage').CardStage
   position: Point
@@ -27,7 +29,7 @@ export type Choice = { id: string; name: string }
 
 export function cityFor(book: Book, id: string) {
   const person = participants.find((item) => item.id === id)
-  const city = book.rivalMoves[id] ?? person?.city
+  const city = rivalCity(book, id, person?.city)
   if (city === 'start') return { id: 'start', name: 'Shiso', point: shiso }
   return cities.find((item) => item.id === city)
 }
@@ -57,6 +59,10 @@ export function showCopies(copies: Copy[]) {
 
 export function isImposed(copy: Copy) {
   return cardsByNumber.get(copy.id)?.category === 'specified'
+}
+
+export function isRivalImposed(copy: Copy) {
+  return copy.rivalPocket ? copy.rivalPocket === 'specified' : isImposed(copy)
 }
 
 export function listOfCards(itemsOnly = false) {

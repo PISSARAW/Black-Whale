@@ -143,7 +143,7 @@ export function buildCastHuman(options: CastModelOptions) {
   const origin = editionDetails(character.id, version)
     ? 'Apparence Greed Island'
     : previewOrigin(seen.human?.identity)
-  return { root: model.root, origin }
+  return { root: model.root, origin, figure: model }
 }
 
 function previewOrigin(identity?: string | null) {

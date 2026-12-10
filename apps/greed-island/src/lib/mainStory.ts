@@ -74,7 +74,8 @@ function sceneAvailable(book: Book, id: StorySceneId) {
 export function playStoryScene(book: Book, id: StorySceneId, site: string, correct: boolean) {
   const scene: StoryScene = scenes[id]
   if (scene.site !== site || sceneDone(book, id) || !sceneAvailable(book, id)) return ''
-  if (!correct) return scene.wrong?.[1] ?? ''
+  if (id === 'genthru') return 'La confrontation se joue dans la clairière.'
+  if (!correct) return (scene as StoryScene).wrong?.[1] ?? ''
   recordStory(book, id)
   return scene.result
 }

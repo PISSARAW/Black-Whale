@@ -17,7 +17,7 @@ import {
   cityFor,
   defaultMove,
   faithStopsSpell,
-  isImposed,
+  isRivalImposed,
   listOfCards,
   playerOptions,
   revealPlace,
@@ -127,7 +127,7 @@ export function secondaryOptions(context: SpellContext): Choice[] {
 }
 
 const needsDetail = new Set(['1010', '1021', '1022', '1023'])
-const reactions: Record<string, string> = { '1003': '1007', '1004': '1007', '1019': '1013' }
+const reactions: Record<string, string[]> = { '1003': ['1006', '1007'], '1004': ['1006', '1007'], '1019': ['1013'] }
 
 function validDetail(context: SpellContext) {
   const id = context.copy.id
@@ -140,7 +140,7 @@ export function canCast(context: SpellContext) {
   const id = context.copy.id
   const incoming = context.book.hex
   if (reactions[id])
-    return Boolean(incoming && incoming.id === reactions[id] && incoming.due > context.now)
+    return Boolean(incoming && reactions[id].includes(incoming.id) && incoming.due > context.now)
   if (noTarget.has(id)) return true
   if (!targetOptions(context).some(({ id }) => id === context.target)) return false
   return !needsDetail.has(id) || validDetail(context)
@@ -172,9 +172,9 @@ function inventory(context: SpellContext) {
   const id = context.copy.id
   const visible =
     id === '1001'
-      ? pool.filter((copy) => !isImposed(copy))
+      ? pool.filter((copy) => !isRivalImposed(copy))
       : id === '1002'
-        ? pool.filter(isImposed)
+        ? pool.filter(isRivalImposed)
         : pool
   return done(`Classeur · ${showCopies(visible)}.`)
 }
@@ -262,7 +262,7 @@ const handlers: Record<string, Spell> = {
   '1033': ({ book, target }) => {
     if (!book.watched.includes(target)) book.watched.push(target)
     return done(
-      `Surveillance active · ${showCopies((book.rivals[target] ?? []).filter(isImposed))}.`,
+      `Surveillance active · ${showCopies((book.rivals[target] ?? []).filter(isRivalImposed))}.`,
     )
   },
   '1035': ({ book, target }) => {
@@ -298,7 +298,10 @@ function applySpell(context: SpellContext) {
     const field = book.field
     field.fields.mefaits = String(Number(field.fields.mefaits ?? 0) + 1)
   }
-  if (result.replacement) book.free.push(result.replacement)
+  if (result.replacement) {
+    const { key, id, original, corrupt } = result.replacement
+    book.free.push({ key, id, original, corrupt })
+  }
   return result.message
 }
 

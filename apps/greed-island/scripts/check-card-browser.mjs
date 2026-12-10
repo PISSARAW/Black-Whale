@@ -4,6 +4,8 @@ import { chromium } from 'playwright'
 import { acquireInBrowser, pressControl } from './card-browser-acquisition.mjs'
 import { verifyFreshQuestExpedition, verifyQuestsInBrowser } from './card-browser-quests.mjs'
 import { verifyRazorRoom } from './card-browser-razor-room.mjs'
+import { verifyFreshScenes } from './card-browser-fresh-scenes.mjs'
+import { verifyIslandScenes } from './card-browser-island-scenes.mjs'
 import { verifyOutcome } from './card-play-fixtures.mjs'
 
 const fixtures = JSON.parse(readFileSync(process.env.GREED_CARD_FIXTURES ?? '/tmp/greed-browser-cards.json', 'utf8'))
@@ -225,6 +227,7 @@ async function verifyQuestSites(page) {
 }
 
 const selected = new Set(process.argv.slice(2))
+const islandScenes = ['island-scenes', 'antokiba-spells', 'motaricke-agenda', 'genthru-duel'].some((tag) => selected.has(tag))
 try {
   if (!selected.size || selected.has('110')) await verifySalon()
   if (!selected.size || selected.has('002') || selected.has('razor-room'))
@@ -233,7 +236,7 @@ try {
     const storageState = selected.has('quests-fresh') ? process.env.GREED_QUEST_SAVE : undefined
     const page = await browser.newPage({ viewport: { width: 900, height: 660 }, storageState })
     // Preserve real WebGL frames while limiting software-rendering load in headless CI.
-    if (!selected.has('quests-fresh')) await page.addInitScript(() => {
+    if (!selected.has('quests-fresh') && !selected.has('scenes-fresh') && !islandScenes) await page.addInitScript(() => {
       window.requestAnimationFrame = (callback) => setTimeout(() => callback(performance.now()), 125)
       window.cancelAnimationFrame = (frame) => clearTimeout(frame)
     })
@@ -242,7 +245,12 @@ try {
     await page.goto(base, { timeout: 35_000, waitUntil: 'domcontentloaded' })
     await page.waitForFunction(() => Boolean(window.cardAudit), undefined, { polling: 250, timeout: 75_000 })
     if (!selected.size || selected.has('quests')) await verifyQuestSites(page)
-    if (selected.has('quests-fresh')) await verifyFreshQuestExpedition(page)
+    if (selected.has('scenes-fresh')) await verifyFreshScenes(page)
+    else if (selected.has('quests-fresh')) await verifyFreshQuestExpedition(page)
+    else if (islandScenes) {
+      if (selected.has('711')) await verifyCards(page, new Set(['711']))
+      await verifyIslandScenes(page, JSON.parse(readFileSync(process.env.GREED_QUEST_FIXTURES, 'utf8')), selected)
+    }
     else if (selected.has('quests-all')) await verifyQuestsInBrowser(page, selected)
     else await verifyCards(page, selected)
   }

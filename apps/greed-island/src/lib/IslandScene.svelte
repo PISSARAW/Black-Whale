@@ -13,6 +13,9 @@
   import { places, type Expedition, type PlaceId } from './island'
   import { createIslandNen, gyoRange } from './islandNen'
   import { readNenTrace } from './nenHatsu'
+  import { observeRadioRat, radioRatTrace } from './cards/effects/radioRat'
+  import { prepareGenthru, registerGenthruView } from './genthruDuel'
+  import { genthruArena } from './genthruField'
   import { makeNenSession } from './nenSession'
   import type { Control, Exploration } from './three/exploration'
   import { distance, walkable, type Point } from './terrain'
@@ -62,7 +65,6 @@
     nearArtifact?: FieldProp
     onArtifactUse?: (artifact: FieldProp) => void
   } = $props()
-
   let canvas = $state<HTMLCanvasElement>()
   let pointer: { id: number; x: number; y: number; dragged: boolean } | undefined
   let trackingPoint: Point | undefined
@@ -78,12 +80,10 @@
   let nenMessage = $state('')
   let duelView = $state.raw(waitingDuel)
   let nearDuel = $derived(distance(expedition.position, duelCentre) <= challengeRange)
-  let gyoMessage = $derived(
-    nen.technique.gyo
-      ? (readNenTrace(expedition.position, expedition, gyoRange) ??
-          'Aucune trace dissimulée à proximité.')
-      : '',
-  )
+  let nearGenthru = $derived(Boolean(duelView.opponent === 'Genthru' && distance(expedition.position, genthruArena.centre) <= challengeRange))
+  let gyoMessage = $derived(nen.technique.gyo ? radioRatTrace(expedition.book, expedition.position) ??
+    readNenTrace(expedition.position, expedition, gyoRange) ?? 'Aucune trace dissimulée à proximité.' : '')
+  $effect(() => observeRadioRat(expedition.book, expedition.position, nen.technique.gyo))
   const nenSession = makeNenSession({
     readCharacter: () => character.id,
     readExpedition: () => expedition,
@@ -144,7 +144,7 @@
           readCardCue: () => cardCue,
           readArtifacts: () => artifacts,
           readNen: () => nen,
-          onDuel: (state) => (duelView = state),
+          onDuel: (state) => { duelView = state; registerGenthruView(expedition.book, state) },
           onHatsuInterrupted: nenSession.interruptHatsu,
           onMove,
           onWalkEnd: () => (guidedArrival = undefined),
@@ -187,7 +187,11 @@
     else if (nearArtifact && onArtifactUse) onArtifactUse(nearArtifact)
     else if (nearDuel && duelView.phase !== 'active') controller?.startDuel()
   }
-
+  export function startGenthru() {
+    const problem = prepareGenthru(expedition.book)
+    if (problem) return problem
+    return controller?.startGenthru() ? '' : 'Approche-toi de la fosse dans la vue 3D.'
+  }
   function duelKey(event: KeyboardEvent, scene: Exploration) {
     if (duelView.phase !== 'active') return false
     const key = event.key.toLowerCase()
@@ -455,19 +459,17 @@
 {/if}
 
 {#if mode !== 'loading'}
-  {#if mode === 'three'}
-    <DuelHud
-      view={duelView}
-      character={character.name}
-      near={nearDuel}
-      onStart={() => controller?.startDuel()}
-      onLeave={() => controller?.leaveDuel()}
-      onStrike={(kind) => controller?.strike(kind)}
-      onGuard={(active) => controller?.guard(active)}
-      onHatsu={nenSession.useHatsu}
-      readsGuard={duelView.hiddenAura && nen.technique.gyo}
-    />
-  {/if}
+  {#if mode === 'three'}<DuelHud
+    view={nearDuel && duelView.opponent === 'Genthru' ? waitingDuel : duelView}
+    character={character.name}
+    near={(nearDuel || nearGenthru) && !bookOpen}
+    onStart={() => nearDuel ? controller?.startDuel() : onBlocked(startGenthru())}
+    onLeave={() => controller?.leaveDuel()}
+    onStrike={(kind) => controller?.strike(kind)}
+    onGuard={(active) => controller?.guard(active)}
+    onHatsu={nenSession.useHatsu}
+    readsGuard={duelView.hiddenAura && nen.technique.gyo}
+  />{/if}
   <NenHud
     state={nen}
     character={character.id}

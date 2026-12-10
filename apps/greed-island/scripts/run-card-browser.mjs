@@ -43,7 +43,8 @@ try {
   for (const name of ['docs', 'packages', 'data', 'node_modules'])
     if (existsSync(join(root, name))) symlinkSync(join(root, name), join(scratch, name), 'dir')
   symlinkSync(join(root, 'apps', 'web'), join(scratch, 'apps', 'web'), 'dir')
-  const install = process.argv.includes('quests-fresh') ? installFreshProbe : installProbe
+  const fresh = process.argv.some((arg) => arg === 'quests-fresh' || arg === 'scenes-fresh')
+  const install = fresh ? installFreshProbe : installProbe
   install(join(copy, 'src', 'routes', '+page.svelte'))
   await run(['node_modules/@sveltejs/kit/svelte-kit.js', 'sync'])
   await run(['scripts/check-card-play.mjs'])

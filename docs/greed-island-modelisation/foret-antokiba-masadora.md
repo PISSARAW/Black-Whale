@@ -24,3 +24,7 @@ Les planches portent la pagination imprimée du tome. Les minutages corresponden
 - Construire le passage à hauteur des personnages avec des troncs de tailles variées, des racines en surface, des pierres irrégulières et du bois mort. Les plans rapprochés soutiennent un parcours au sol dans le couvert. Sa largeur, son tracé et le nombre d’obstacles restent ouverts.
 - Ménager une ouverture à l’emplacement du hameau et un seuil plus loin où le couvert cède au rebord rocheux. La ligne des cimes disparaît et le champ s’ouvre sur le canyon en contrebas. La continuité spatiale entre ces deux seuils dépend du montage. La distance parcourue, le dénivelé et le profil intermédiaire restent inconnus.
 - Traiter le manga comme référence de silhouettes et de relief. L’OVA donne un départ orangé puis un bois gris-vert et un canyon ocre-violet. La version 2011 passe du sous-bois brun éclairé au bleu nocturne, puis à l’ouverture rocheuse froide. Les teintes décrivent les scènes éclairées, avec les couleurs propres aux matériaux hors éclairage laissées ouvertes.
+
+## Sentier jouable
+
+Le guidage à pied entre Antokiba et Masadora suit la lisière ouest, rejoint les galeries, franchit la crête et redescend vers les abords du lac. Les jalons du sentier le rendent lisible à la marche et sur la carte de l’île. Les positions des villes et les distances locales des intérieurs gardent leur échelle. Le tracé détaillé entre les repères relève de la reconstruction jouable.

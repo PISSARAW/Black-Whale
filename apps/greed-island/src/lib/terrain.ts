@@ -82,9 +82,12 @@ export function walkDirect(from: Point, next: Point, bridgeOpen: boolean) {
 type PointClearance = (from: Point, next: Point) => boolean
 type Segment = { from: Point; to: Point; isClear: PointClearance }
 
-function clearSegment({ from, to, isClear }: Segment) {
+const gridSpacing = (walkingSpeed * movementTick) / 2
+// Long segments can graze an obstacle corner even when their grid nodes are clear.
+const waypointSpacing = gridSpacing / 10
+
+function clearSegment({ from, to, isClear }: Segment, spacing = gridSpacing) {
   const length = distance(from, to)
-  const spacing = (walkingSpeed * movementTick) / 2
   for (let travelled = spacing; travelled < length; travelled += spacing) {
     const fraction = travelled / length
     const point = {
@@ -229,7 +232,7 @@ function simplify(from: Point, path: Point[], isClear: PointClearance) {
   const waypoints: Point[] = []
   let origin = from
   for (let index = 1; index < path.length; index++) {
-    if (clearSegment({ from: origin, to: path[index], isClear })) continue
+    if (clearSegment({ from: origin, to: path[index], isClear }, waypointSpacing)) continue
     origin = path[index - 1]
     waypoints.push(origin)
   }
@@ -270,7 +273,7 @@ export function routeWithClearance({ from, to, bridgeOpen, extra }: Route, grids
 
 function groundRoute({ from, to, isClear }: Segment, grids: RouteGrid[]) {
   if (!isClear(to, to)) return null
-  if (clearSegment({ from, to, isClear })) return [to]
+  if (clearSegment({ from, to, isClear }, waypointSpacing)) return [to]
   for (const grid of grids) {
     const path = searchGrid(grid, { from, to, isClear })
     if (path) return simplify(from, [...path, to], isClear)

@@ -24,3 +24,7 @@ Planches et photogrammes vérifiés dans le corpus de travail du relevé. Les te
 - **Volumes bâtis.** Relever séparément le module de pignon aigu et de bandeaux triangulaires du manga, puis le module fenêtres à petits carreaux, enduit crème, bois brun et toiture chaude de 2011. La scène donne des comparaisons entre baies, passants et étages. Une cote métrique demanderait un étalon indépendant. Nombre total de travées, arrière des bâtiments, intérieurs et accès hors champ restent ouverts.
 - **Variante OVA.** Les garde-corps, le tablier, les arcs et l’horizon festif appartiennent à cette mise en scène nocturne. Les plans n’établissent ni le tracé du parcours ni la nature du terrain ou de l’eau sous le tablier. Le cadrage 2011 et le décor de l’OVA offrent deux lectures distinctes du même passage narratif.
 - **Raccord à la carte.** Conserver la marque au sud-sud-ouest de Shiso. Les vues rapprochées ne permettent pas d’orienter les façades au compas, de tracer une route jusqu’à Shiso ou de déterminer si une rive touche la ville. Le versant, l’emprise urbaine, la silhouette générale en 2011 et les transitions au-delà de l’espace du trio restent à documenter.
+
+## Montée depuis Shiso
+
+Le sentier contourne la tour de Shiso par l’est, puis rejoint la terrasse par une rampe pavée bordée de blocs bas. Le dernier virage débouche sur la promenade, entre les façades et le parapet. Le tracé par l’est, la pente et le raccord avec les pavés relèvent de la reconstruction jouable.

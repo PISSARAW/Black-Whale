@@ -23,6 +23,7 @@ import {
 } from '../geography'
 import { banquetGalleryLevel, castleStairLevel, castleStairs } from '../grandInteriors'
 import { civicInterior } from '../civicInteriors'
+import { rubicutaRampCut } from '../rubicutaApproach'
 import { nickesDaisHeight, nickesGrade, nickesSection } from '../narrativeInteriors'
 import { isExchangeBuilding } from '../exchangeInteriors'
 import { isAntokibaShop } from '../antokibaInteriors'
@@ -136,7 +137,7 @@ function terrainHeight(point: Point) {
     (1 - smoothstep(point.x, 301, 304)) *
     (1 - smoothstep(Math.abs(point.y - caveShore.y) / aspect, 2.5, 3.8))
   const height = lerp(districtHeight(point, paddedHeight(point, local)) - 2.25 * pit, -4.5, cave)
-  return castleTerrain(point, height)
+  return castleTerrain(point, height) - rubicutaRampCut(point)
 }
 
 function atHisokaBank(point: Point, height: number) {
@@ -328,6 +329,8 @@ const track = new THREE.Color('#c0a57b')
 const sand = new THREE.Color('#d3bc8b')
 const rock = new THREE.Color('#9c8472')
 const deep = new THREE.Color('#47756b')
+const litter = new THREE.Color('#58563e')
+const wolfWoods = { x: 123.6, y: 347.1 }
 
 function terrainColor(point: Point, elevation: number, random: () => number) {
   const patches = 0.5 + 0.5 * (Math.sin(point.x * 0.19) * Math.cos(point.y * 0.13))
@@ -337,6 +340,7 @@ function terrainColor(point: Point, elevation: number, random: () => number) {
   return grass
     .clone()
     .lerp(forest, patches * 0.62)
+    .lerp(litter, (1 - smoothstep(distance(point, wolfWoods), 6, 14)) * 0.52)
     .lerp(rock, rockiness * 0.86)
     .lerp(track, path * 0.86)
     .lerp(sand, 1 - smoothstep(Math.min(coastDistance(point), -lakeDistance(point)), 0.15, 3.2))

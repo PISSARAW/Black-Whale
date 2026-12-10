@@ -28,3 +28,7 @@ Les planches et les photogrammes cités dans le tableau ont été revus dans le 
 ## Points laissés ouverts
 
 Aucun plan continu ne relie le panorama, la bannière, les commerces, la place et l’enceinte du concours. Axes précis des rues, distances locales, orientation des tours, nombre total d’îlots et éventuelle limite bâtie demandent encore des choix. Le repaire de l’alliance possède un accès boisé et un intérieur souterrain dans l’épisode 62. Son rapport à la place du recrutement reste à établir. Pour la couleur et les matériaux, conserver une référence par adaptation. Le manga documente surtout les formes, le dessin des façades et les rapports d’échelle.
+
+## Arrivée à pied depuis Shiso
+
+Le sentier traverse le bord ouvert de la prairie et rejoint la rue commerçante par l’ouest. Des pavés précèdent un portique à bannière qui cadre les premières devantures. Le tracé par l’ouest et l’implantation du portique relèvent de la reconstruction jouable.

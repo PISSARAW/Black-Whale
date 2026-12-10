@@ -12,6 +12,9 @@ import {
   atlasPatchPoint,
 } from './atlasGroundLayout'
 
+import { wolfTrailTrees } from './wolfTrailTrees'
+import { shisoMarketPier, shisoMarketPosts } from './shisoTrailEntry'
+
 export const rubicutaScale = 0.72
 export const antokibaTowerScale = 0.72
 export const antokibaTowerCenter = offset(antokiba, 10.1, -8.5)
@@ -86,6 +89,13 @@ function obstruction(
 
 const { galleries, practiceWall, meeting, soufrabiCanyon, goreinu } = continuousModels
 const footprints = [
+  ...shisoMarketPosts.map((center) => ({ center, ...shisoMarketPier })),
+  ...wolfTrailTrees.map(({ center, radius, height }) => ({
+    center,
+    width: radius * 2,
+    depth: radius * 2,
+    height,
+  })),
   ...atlasGroundPatches.flatMap((patch) =>
     'solid' in patch && patch.solid
       ? [

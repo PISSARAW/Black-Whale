@@ -17,7 +17,9 @@
   import { distance, walkable, type Point } from './terrain'
   import type { TourCharacter } from './tourCharacters'
   import { visitRoomAt } from './worldBuildings'
-  import { cityArrival, cityArrivalByName } from './townRoads'
+  import { onRubicutaRamp } from './rubicutaApproach'
+  import { cityArrival } from './townRoads'
+  import { walkingPlace } from './islandWalk'
   import './island-scene.css'
 
   let {
@@ -88,7 +90,7 @@
   let artifacts = $derived(sceneArtifacts(expedition.book))
   let fallback = $state<IslandMap>()
   let surveying = $state(false)
-  let eyeLevel = $derived(!surveying && Boolean(visitRoomAt(expedition.position)))
+  let eyeLevel = $derived(!surveying && Boolean(onRubicutaRamp(expedition.position) || visitRoomAt(expedition.position)))
   let mouse = $state<'available' | 'locked' | 'tracking' | 'drag'>('available')
   let nen = $state.raw(createIslandNen())
   let nenMessage = $state('')
@@ -345,8 +347,7 @@
   }
 
   function goTo(id: PlaceId) {
-    const { x, y, name } = places[id]
-    walkFromMap(cityArrivalByName(name) ?? { x, y })
+    walkFromMap(walkingPlace(expedition.position, places[id]))
   }
 
   function walkTo(point: Point) {

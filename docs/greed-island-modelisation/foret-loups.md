@@ -21,3 +21,7 @@ Le chapitre 146 place la rencontre avec la meute après le départ de Masadora e
 - Faire passer le cheminement par des intervalles ouverts entre les racines. Conserver des ruptures de niveau courtes et irrégulières, des surfaces claires entre les arbres et des lisières de végétation basse. Les cases ne donnent aucun revêtement identifiable ni pente continue mesurable.
 - Reproduire la profondeur par des plans de troncs successifs et la fermeture du ciel latéralement, d’après les deux cadrages complémentaires de la p. 110. Le manga établit les contrastes de valeurs. La couleur, la saison et la direction du soleil restent ouvertes.
 - Garder séparés sur la carte le dernier cadre avec Masadora, le passage sous couvert et l’arrivée au port. Les coupes laissent ouverts les seuils de la forêt, la durée de la traversée et le raccord avec les autres bois proches de Masadora.
+
+## Sentier jouable
+
+Depuis Masadora, le chemin gagne le haut de la lisière et tourne sous les troncs avant d’atteindre le repère de la forêt. Il descend ensuite entre les racines vers le littoral et rejoint le quai. Les jalons permettent de suivre le même sentier dans les deux sens. La durée du trajet, le tracé des virages et la répartition des arbres sont des choix de reconstruction.

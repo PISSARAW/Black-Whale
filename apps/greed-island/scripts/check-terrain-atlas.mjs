@@ -17,7 +17,21 @@ const server = await createServer({
 })
 // Only the label textures require a canvas. Geometry and routing use the
 // actual scene builders and movement functions.
-const drawing = { fillRect() {}, strokeRect() {}, fillText() {} }
+const drawing = {
+  fillRect() {},
+  strokeRect() {},
+  fillText() {},
+  beginPath() {},
+  closePath() {},
+  moveTo() {},
+  lineTo() {},
+  stroke() {},
+  fill() {},
+  save() {},
+  restore() {},
+  translate() {},
+  rotate() {},
+}
 globalThis.document = { createElement: () => ({ getContext: () => drawing }) }
 globalThis.window = { matchMedia: () => ({ matches: true }) }
 

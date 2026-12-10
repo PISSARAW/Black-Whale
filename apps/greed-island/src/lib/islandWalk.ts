@@ -7,6 +7,7 @@ import {
   aiaiSoufrabiTrail,
   antokiba,
   antokibaMasadoraTrail,
+  caveShore,
   dorias,
   doriasAiaiTrail,
   doriasTrailArrival,
@@ -15,6 +16,7 @@ import {
   masadora,
   masadoraPortTrail,
   port,
+  razorCaveShoreTrail,
   razorLighthouseApproach,
   rubicuta,
   rubicutaTerraceArrival,
@@ -28,6 +30,7 @@ import {
   wolfForestCrossing,
   type Point,
 } from './geography'
+import { caveEntrance, caveRoom } from './relativeTerrain'
 import { distance, routeThroughStreets, routeWithClearance } from './terrain'
 import { cityArrivalByName } from './townRoads'
 import { visitRoomAt } from './worldBuildings'
@@ -73,6 +76,10 @@ const regionalTrails = [
     points: soufrabiRazorTrail,
     stops: { '22': 0, '67': soufrabiRazorTrail.length - 1 },
   },
+  {
+    points: [...razorCaveShoreTrail, caveEntrance, caveRoom],
+    stops: { '67': 0, '68': razorCaveShoreTrail.length - 1, '95': razorCaveShoreTrail.length + 1 },
+  },
 ] satisfies { points: Point[]; stops: Partial<Record<string, number>> }[]
 
 export function walkingPace(point: Point, travellingByVehicle = false) {
@@ -112,6 +119,8 @@ export function guidedMapArrival(from: Point, to: Point) {
 
 const trailLandmarks = [
   { center: razorLighthouseApproach, radius: 1.6, id: '67' },
+  { center: caveShore, radius: 0.9, id: '68' },
+  { center: caveRoom, radius: 1.6, id: '95' },
   { center: wolfForestCrossing, radius: 1, id: '53' },
   { center: hisokaBank, radius: 1.4, id: '69' },
   { center: doriasWoodsCrossing, radius: 1, id: '58' },

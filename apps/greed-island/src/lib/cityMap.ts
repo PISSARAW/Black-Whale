@@ -30,7 +30,9 @@ export function cityPlanLabel(name: string) {
   return /^a/i.test(name) ? `Plan d’${name}` : `Plan de ${name}`
 }
 
-export function cityAt(point: Point) {
+export function cityAt(point: Point, preferredTown?: string) {
+  // Nearby towns can share a stretch of road. Keep the current plan on that stretch.
+  if (preferredTown && cityOnRoad(point, preferredTown) === preferredTown) return preferredTown
   const lot = urbanPlotAt(point, 0.35)
   if (lot) return lot.ward.town
   const landmark = cityAtLandmark(point)

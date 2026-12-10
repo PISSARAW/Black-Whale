@@ -219,15 +219,21 @@ function segmentGap(point: Point, from: Point, to: Point) {
 type RoadSegment = { town: string; from: Point; to: Point; reach: number }
 const roadTiles = new Map<string, RoadSegment[]>()
 const roadTileSize = 8
+// The return to the island uses a wider boundary than the entrance.
+const exitStreetMargin = 1.8
 
 function indexCityRoads(town: string, roads: CityRoad[]) {
   for (const { points, width } of roads) {
     const reach = width / 2 + 0.45
+    const indexedReach = reach + exitStreetMargin
     for (let index = 1; index < points.length; index++) {
       const from = points[index - 1]
       const to = points[index]
-      const x = [Math.min(from.x, to.x) - reach, Math.max(from.x, to.x) + reach]
-      const z = [Math.min(from.y, to.y) / aspect - reach, Math.max(from.y, to.y) / aspect + reach]
+      const x = [Math.min(from.x, to.x) - indexedReach, Math.max(from.x, to.x) + indexedReach]
+      const z = [
+        Math.min(from.y, to.y) / aspect - indexedReach,
+        Math.max(from.y, to.y) / aspect + indexedReach,
+      ]
       const segment = { town, from, to, reach }
       for (let col = Math.floor(x[0] / roadTileSize); col <= Math.floor(x[1] / roadTileSize); col++) {
         for (let row = Math.floor(z[0] / roadTileSize); row <= Math.floor(z[1] / roadTileSize); row++) {
@@ -241,12 +247,13 @@ function indexCityRoads(town: string, roads: CityRoad[]) {
   }
 }
 
-export function cityOnRoad(point: Point) {
+export function cityOnRoad(point: Point, preferredTown?: string) {
   let nearest: string | undefined
   let gap = Infinity
   const key = Math.floor(point.x / roadTileSize) + ':' + Math.floor(point.y / aspect / roadTileSize)
   for (const { town, from, to, reach } of roadTiles.get(key) ?? []) {
     const distance = segmentGap(point, from, to)
+    if (town === preferredTown && distance <= reach + exitStreetMargin) return town
     if (distance > reach || distance >= gap) continue
     nearest = town
     gap = distance

@@ -1,10 +1,11 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
   import CityMap from './CityMap.svelte'
   import PlayableMap from './PlayableMap.svelte'
   import { cityAt, cityPlanLabel } from './cityMap'
   import { townPlans } from './urbanPlans'
   import type { PlaceId } from './island'
-  import type { Point } from './terrain'
+  import { distance, type Point } from './terrain'
 
   let { position, bridgeOpen, onWalk, onTravel, onSector, onLocalWalk, onTerrain, docked = false }: {
     position: Point
@@ -17,13 +18,36 @@
     docked?: boolean
   } = $props()
 
-  let town = $derived(cityAt(position))
+  let town = $state<string>()
+  let panelOpen = $state(false)
   let globalFor = $state<string>()
   let showCity = $derived(Boolean(town && globalFor !== town))
+  let lastPosition: Point | undefined
+  let crossing: { town: string | undefined; point: Point } | undefined
 
   $effect(() => {
-    if (globalFor && globalFor !== town) globalFor = undefined
+    const point = position
+    untrack(() => updateTown(point))
   })
+
+  function updateTown(point: Point) {
+    const next = cityAt(point, town)
+    const arrived = !lastPosition || distance(lastPosition, point) > 3
+    lastPosition = point
+    if (next === town) {
+      crossing = undefined
+      return
+    }
+
+    // Keep the map steady while rounding a corner at the edge of town.
+    if (!crossing || crossing.town !== next) crossing = { town: next, point }
+    const crossingDistance = next ? 0.65 : 1.2
+    if (!arrived && distance(crossing.point, point) < crossingDistance) return
+    crossing = undefined
+    town = next
+    globalFor = undefined
+    panelOpen = true
+  }
 </script>
 
 {#snippet content()}
@@ -44,12 +68,10 @@
 {/snippet}
 
 {#if docked}
-  {#key town}
-    <details class="map-panel" class:city-panel={showCity} open={Boolean(town)} data-map-controls>
-      <summary>{town ? cityPlanLabel(townPlans[town].name) : 'Plan jouable'}</summary>
-      <div class="map-content">{@render content()}</div>
-    </details>
-  {/key}
+  <details class="map-panel" class:city-panel={showCity} bind:open={panelOpen} data-map-controls>
+    <summary>{town ? cityPlanLabel(townPlans[town].name) : 'Carte de l’île'}</summary>
+    <div class="map-content">{@render content()}</div>
+  </details>
 {:else}
   <div class="map-content" data-map-controls>{@render content()}</div>
 {/if}

@@ -2,7 +2,7 @@
   import { onDestroy } from 'svelte'
   import { SvelteSet } from 'svelte/reactivity'
   import LocationMap from './LocationMap.svelte'
-  import { planIslandWalk, walkingPace, walkingPlace } from './islandWalk'
+  import { guidedMapArrival, planIslandWalk, walkingPace, walkingPlace } from './islandWalk'
   import { islandWidth, islandDepth } from './geography'
   import { bridgeIsClear, type IslandEffect } from './interactionEffect'
   import { places, type PlaceId } from './island'
@@ -39,6 +39,7 @@
 
   const heldKeys = new SvelteSet<string>()
   let path: Point[] = []
+  let guidedArrival = $state.raw<ReturnType<typeof guidedMapArrival>>()
   let frame = 0
   let previousTime: number | undefined
 
@@ -81,6 +82,7 @@
       wake()
     } else {
       previousTime = undefined
+      guidedArrival = undefined
     }
   }
 
@@ -94,6 +96,7 @@
     previousTime = undefined
     heldKeys.clear()
     path = []
+    guidedArrival = undefined
   }
 
   onDestroy(stop)
@@ -111,6 +114,7 @@
     event.preventDefault()
     if (!event.repeat) {
       path = []
+      guidedArrival = undefined
       heldKeys.add(event.code)
       wake()
     }
@@ -128,6 +132,7 @@
     })
     heldKeys.clear()
     path = route ?? []
+    guidedArrival = route ? guidedMapArrival(position, point) : undefined
     if (route) wake()
     else onBlocked('Ce terrain est impraticable.')
   }
@@ -161,6 +166,7 @@
 <LocationMap
   {position}
   {bridgeOpen}
+  {guidedArrival}
   onWalk={choosePlace}
   onLocalWalk={walkTo}
   onTravel={travelTo}

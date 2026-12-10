@@ -19,7 +19,7 @@
   import { visitRoomAt } from './worldBuildings'
   import { trailViewAt } from './trailView'
   import { cityArrival } from './townRoads'
-  import { walkingPlace } from './islandWalk'
+  import { guidedMapArrival, walkingPlace } from './islandWalk'
   import './island-scene.css'
 
   let {
@@ -86,6 +86,7 @@
   let pointer: { id: number; x: number; y: number; dragged: boolean } | undefined
   let trackingPoint: Point | undefined
   let controller: Exploration | undefined
+  let guidedArrival = $state.raw<ReturnType<typeof guidedMapArrival>>()
   let mode = $state<'loading' | 'three' | 'map'>('loading')
   let artifacts = $derived(sceneArtifacts(expedition.book))
   let fallback = $state<IslandMap>()
@@ -165,6 +166,7 @@
           onDuel: (state) => (duelView = state),
           onHatsuInterrupted: nenSession.interruptHatsu,
           onMove,
+          onWalkEnd: () => (guidedArrival = undefined),
           onHeading: (next) => (heading = next),
           onFootstep,
           onUnavailable: unavailable,
@@ -345,17 +347,16 @@
   function releasePad(event: PointerEvent) {
     controller?.release(`pointer:${event.pointerId}`)
   }
-
   function goTo(id: PlaceId) {
     walkFromMap(walkingPlace(expedition.position, places[id]))
   }
 
   function walkTo(point: Point) {
     const accepted = controller?.goTo(point)
+    guidedArrival = accepted ? guidedMapArrival(expedition.position, point) : undefined
     if (accepted === false) onBlocked('Aucun trajet à pied jusqu’à ce repère.')
     return accepted
   }
-
   function walkFromMap(point: Point) {
     if (walkTo(point)) canvas?.focus({ preventScroll: true })
   }
@@ -450,7 +451,7 @@
       <button class="survey-control" type="button" aria-pressed={surveying} onclick={toggleSurvey}>
         Vue aérienne
       </button>
-      <LocationMap docked position={expedition.position} bridgeOpen={expedition.bridgeOpen}
+      <LocationMap docked position={expedition.position} bridgeOpen={expedition.bridgeOpen} {guidedArrival}
         onWalk={goTo} onTravel={travelTo} onLocalWalk={walkFromMap} {onSector} />
 
       <div class="direction-pad" role="group" aria-label="Déplacement tactile">

@@ -3,11 +3,14 @@
   import CityMap from './CityMap.svelte'
   import PlayableMap from './PlayableMap.svelte'
   import { cityAt, cityPlanAt, cityPlanLabel } from './cityMap'
+  import type { guidedMapArrival } from './islandWalk'
   import { townPlans } from './urbanPlans'
   import type { PlaceId } from './island'
   import { distance, type Point } from './terrain'
 
-  let { position, bridgeOpen, onWalk, onTravel, onSector, onLocalWalk, onTerrain, docked = false }: {
+  type GuidedArrival = ReturnType<typeof guidedMapArrival>
+
+  let { position, bridgeOpen, onWalk, onTravel, onSector, onLocalWalk, onTerrain, docked = false, guidedArrival }: {
     position: Point
     bridgeOpen: boolean
     onWalk: (id: PlaceId) => void
@@ -16,6 +19,7 @@
     onLocalWalk: (point: Point) => void
     onTerrain?: (event: MouseEvent & { currentTarget: HTMLButtonElement }) => void
     docked?: boolean
+    guidedArrival?: GuidedArrival
   } = $props()
 
   let town = $state<string>()
@@ -23,17 +27,42 @@
   let globalFor = $state<string>()
   let showCity = $derived(Boolean(town && globalFor !== town))
   let lastPosition: Point | undefined
+  let previousArrival: GuidedArrival
   let crossing: { town: string | undefined; point: Point } | undefined
 
   $effect(() => {
     const point = position
-    untrack(() => updateTown(point))
+    const arrival = guidedArrival
+    untrack(() => updateTown(point, arrival))
   })
 
-  function updateTown(point: Point) {
-    const arrived = !lastPosition || distance(lastPosition, point) > 3
-    const next = arrived ? cityAt(point, town) : cityPlanAt(point, town)
+  function showTown(next: string | undefined) {
+    crossing = undefined
+    if (next === town) return
+    town = next
+    globalFor = undefined
+    panelOpen = true
+  }
+
+  function updateTown(point: Point, arrival: GuidedArrival) {
+    const previous = previousArrival
+    previousArrival = arrival
+    const reset = Boolean(previous) || !lastPosition || distance(lastPosition, point) > 3
     lastPosition = point
+    const destination = arrival ?? previous
+    if (destination && distance(destination.point, point) <= 0.06) {
+      showTown(destination.town)
+      return
+    }
+    if (arrival) {
+      showTown(undefined)
+      return
+    }
+    updateTownFromPosition(point, reset)
+  }
+
+  function updateTownFromPosition(point: Point, reset: boolean) {
+    const next = reset ? cityAt(point, town) : cityPlanAt(point, town)
     if (next === town) {
       crossing = undefined
       return
@@ -42,11 +71,8 @@
     // Keep the map steady while rounding a corner at the edge of town.
     if (!crossing || crossing.town !== next) crossing = { town: next, point }
     const crossingDistance = next ? 0.65 : 1.2
-    if (!arrived && distance(crossing.point, point) < crossingDistance) return
-    crossing = undefined
-    town = next
-    globalFor = undefined
-    panelOpen = true
+    if (!reset && distance(crossing.point, point) < crossingDistance) return
+    showTown(next)
   }
 </script>
 

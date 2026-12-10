@@ -20,6 +20,7 @@ import {
 import { antokibaCard, castleGate, castleGoal, masadoraCard, offset } from './placeLayout'
 import { shopFixtures } from './shopInteriors'
 import { grandInterior } from './grandInteriors'
+import { caveRoom } from './relativeTerrain'
 import { distance, walkable, type Point } from './terrain'
 import { visitRoomAt } from './worldBuildings'
 import { restoreUrbanPoint } from './urbanInterior'
@@ -118,6 +119,13 @@ const landmarks = {
     shortName: 'Phare de Razor',
     placement: 'Emplacement proposé',
     description: 'Le sentier du quai longe la côte et tourne vers le perron du gymnase fortifié.',
+  },
+  seaCave: {
+    ...caveRoom,
+    name: 'Grotte du dieu de la mer',
+    shortName: 'Grotte du dieu de la mer',
+    placement: 'Emplacement proposé',
+    description: 'Depuis le perron du phare, suis la rive puis descends dans le passage sous-marin.',
   },
   aiai: {
     ...aiai,

@@ -1,11 +1,13 @@
 import { inAiaiPromenade } from './aiaiPromenade'
 import { inDoriasVista } from './doriasTrailDetails'
 import { aiaiPromenadeGate, aspect, type Point } from './geography'
+import { inCavePassage } from './relativeTerrain'
 import { onRubicutaRamp } from './rubicutaApproach'
 import { inSoufrabiCoast, soufrabiCoastView } from './soufrabiApproach'
 
 export function trailViewAt(point: Point) {
-  return onRubicutaRamp(point) || inDoriasVista(point) || inAiaiPromenade(point) || inSoufrabiCoast(point)
+  return onRubicutaRamp(point) || inDoriasVista(point) || inAiaiPromenade(point) ||
+    inSoufrabiCoast(point) || inCavePassage(point)
 }
 
 export function guidedTrailView(

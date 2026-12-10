@@ -303,7 +303,16 @@ export const soufrabiRazorTrail: Point[] = [
   razorLighthouseApproach,
 ]
 
+export const razorCaveShoreTrail: Point[] = [
+  razorLighthouseApproach,
+  { x: 279, y: 333.4 },
+  { x: 282, y: 333.1 },
+  { x: 283.5, y: 330.25 },
+  caveShore,
+]
+
 export const trailMapPoints = [
+  razorCaveShoreTrail,
   soufrabiRazorTrail,
   aiaiHisokaTrail,
   trailToSoufrabi,
@@ -321,6 +330,7 @@ const oldAntokibaAxis = [rubicuta, shiso, antokiba, rockyArea, mapPoint([349, 56
 const oldDoriasAxis = [rubicuta, dorias]
 const oldAiaiAxis = [dorias, mapPoint([276, 785]), aiai]
 const oldHisokaAxis = [aiai, { x: 89, y: 502 }, hisokaBank]
+const oldCaveAxis = [soufrabi, { x: 278, y: 329 }, caveShore]
 const oldPortAxis = [masadora, mapPoint([318, 560]), mapPoint([303, 590]), port]
 
 export const routes: Point[][] = [
@@ -330,7 +340,7 @@ export const routes: Point[][] = [
   [chaseFork, { x: 147, y: 306 }, killuaHamlet],
   [masadora, biscuitCamp],
   oldHisokaAxis,
-  [soufrabi, { x: 278, y: 329 }, caveShore],
+  oldCaveAxis,
   oldAntokibaAxis,
   oldDoriasAxis,
   oldPortAxis,
@@ -351,6 +361,7 @@ export const terrainRoutes = [
     if (route === oldDoriasAxis) return [rubicutaDoriasTrail]
     if (route === oldAiaiAxis) return [doriasAiaiTrail]
     if (route === oldHisokaAxis) return [aiaiHisokaTrail]
+    if (route === oldCaveAxis) return [razorCaveShoreTrail]
     if (route === oldPortAxis) return [[masadora, masadoraPortTrail[0]], masadoraPortTrail]
     return [route]
   }),

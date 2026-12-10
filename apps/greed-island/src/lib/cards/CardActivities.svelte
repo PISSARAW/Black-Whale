@@ -1,6 +1,6 @@
 <script lang="ts">
   import RewardCase from './RewardCase.svelte'
-  import { sealCase } from './rewardCase'
+  import { sealCase, selectedRewards } from './rewardCase'
   import type { CardStage } from './effects/stage'
   import FieldActivities from './effects/FieldActivities.svelte'
   import { availableParticipant } from './locations'
@@ -74,6 +74,7 @@
   let activeMeal = $derived(book.meal && book.meal.end > now ? book.meal : undefined)
   let ticket = $derived(book.free.find(({ id }) => id === '266'))
   let isSite = $derived(activitySites.has(site) || challengeSites.has(site))
+  let elenaDialog = $state<HTMLDialogElement>()
 
   function playMachine() {
     const result = playSlots(book, Date.now())
@@ -91,6 +92,12 @@
     removeCopy(book, ticket.key)
     leave()
     report('Elena valide le billet. Tu quittes Greed Island.')
+  }
+
+  function leaveWithCoffret() {
+    if (!sealCase(book)) return
+    elenaDialog?.close()
+    leave()
   }
 </script>
 
@@ -161,13 +168,21 @@
       <button disabled={!ticket} onclick={leaveWithTicket}>Présenter ton billet à Elena</button>
       {#if book.flags.includes('souverain')}
         <button
-          disabled={book.exportKeys.length !== 3}
-          onclick={() => {
-            if (!sealCase(book)) return
-            leave()
-            report('Elena valide les trois cartes du coffret.')
-          }}>Faire valider le coffret par Elena</button
+          disabled={selectedRewards(book).length !== 3}
+          onclick={() => elenaDialog?.showModal()}>Faire valider le coffret par Elena</button
         >
+        <dialog
+          class="elena-dialog"
+          bind:this={elenaDialog}
+          aria-labelledby="elena-title"
+          aria-describedby="elena-confirmation"
+          oncancel={(event) => event.preventDefault()}
+          onkeydown={(event) => event.stopPropagation()}
+        >
+          <h3 id="elena-title">Elena</h3>
+          <p id="elena-confirmation">Elena valide les trois cartes du coffret.</p>
+          <button onclick={leaveWithCoffret}>Quitter Greed Island</button>
+        </dialog>
       {/if}
     {:else if site === '57'}
       <h3>Machines à sous de Dorias</h3>
@@ -213,6 +228,18 @@
 {/if}
 
 <style>
+  .elena-dialog {
+    width: min(28rem, calc(100% - 2rem));
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    background: var(--panel);
+    color: #f2ecdb;
+  }
+
+  .elena-dialog::backdrop {
+    background: rgb(0 0 0 / 70%);
+  }
   section {
     background: #e9e3ce;
     color: #23332b;

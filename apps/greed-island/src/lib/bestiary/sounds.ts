@@ -1,6 +1,12 @@
 import { base } from '$app/paths'
 import { envelope } from '../audio/envelope'
-import type { CreatureId, CreatureMotion } from './creatures'
+import type { CreatureCue, CreatureId, CreatureMotion } from './creatures'
+import { reactionBeats, type BeatKind } from './motionTiming'
+
+type PlaybackOptions = Pick<CreatureCue, 'action' | 'pops'> & {
+  durationMs?: number
+  onStart?: (startsAt: number) => void
+}
 
 type NotePattern = {
   wave: OscillatorType
@@ -86,7 +92,14 @@ function noiseBuffer(context: AudioContext) {
   return buffer
 }
 
-function texture(graph: AudioGraph, at: number, cutoff: number, duration: number, hit: number) {
+function texture(
+  graph: AudioGraph,
+  at: number,
+  cutoff: number,
+  duration: number,
+  hit: number,
+  attack = 0.018,
+) {
   const { context, output, noise } = graph
   const source = context.createBufferSource()
   source.buffer = noise
@@ -95,9 +108,9 @@ function texture(graph: AudioGraph, at: number, cutoff: number, duration: number
   filter.Q.value = 0.85
   filter.frequency.setValueAtTime(cutoff, at)
   filter.frequency.exponentialRampToValueAtTime(cutoff * 0.58, at + duration)
-  const level = envelope(context, at, { hit, attack: 0.018, release: duration })
+  const level = envelope(context, at, { hit, attack, release: duration })
   source.connect(filter).connect(level).connect(output)
-  source.start(at, Math.random() * 0.8, duration + 0.02)
+  source.start(at, Math.random() * 0.8, duration + attack)
   source.onended = () => {
     source.disconnect()
     filter.disconnect()
@@ -127,11 +140,76 @@ const accents = {
   { glide: number; attack: number; release: number; texture: number }
 >
 
-function playPattern(graph: AudioGraph, id: CreatureId, motion: CreatureMotion, speech: boolean) {
+type AccentSound = Pick<Tone, 'frequency' | 'glide' | 'hit' | 'wave' | 'release'> & {
+  cutoff: number
+  noise: number
+}
+
+const reactionSounds = {
+  impact: {
+    frequency: 95,
+    glide: 0.48,
+    hit: 0.15,
+    wave: 'triangle',
+    release: 0.19,
+    cutoff: 560,
+    noise: 0.21,
+  },
+  step: { frequency: 115, glide: 0.58, hit: 0.1, release: 0.13, cutoff: 910, noise: 0.18 },
+  wing: { frequency: 245, glide: 0.78, hit: 0.032, release: 0.11, cutoff: 2100, noise: 0.17 },
+  bubble: { frequency: 570, glide: 0.48, hit: 0.15, release: 0.082, cutoff: 1200, noise: 0.15 },
+  armor: {
+    frequency: 1090,
+    glide: 0.91,
+    hit: 0.105,
+    wave: 'triangle',
+    release: 0.23,
+    cutoff: 2700,
+    noise: 0.2,
+  },
+  surge: {
+    frequency: 390,
+    glide: 0.4,
+    hit: 0.1,
+    wave: 'triangle',
+    release: 0.23,
+    cutoff: 1170,
+    noise: 0.17,
+  },
+  pulse: { frequency: 365, glide: 1.22, hit: 0.064, release: 0.185, cutoff: 1460, noise: 0.07 },
+} satisfies Record<BeatKind, AccentSound>
+
+const whiteBubble: AccentSound = {
+  frequency: 1570,
+  glide: 0.38,
+  hit: 0.125,
+  release: 0.095,
+  cutoff: 3600,
+  noise: 0.17,
+}
+const ricochet: AccentSound = {
+  frequency: 495,
+  glide: 1.63,
+  hit: 0.11,
+  release: 0.098,
+  cutoff: 2300,
+  noise: 0.16,
+}
+
+function playPattern(
+  graph: AudioGraph,
+  id: CreatureId,
+  motion: CreatureMotion,
+  speech: boolean,
+  at: number,
+  { durationMs, pops, action }: PlaybackOptions,
+) {
   const profile = profiles[id]
   const accent = accents[motion]
-  const level = speech ? 0.35 : 1
-  const at = graph.context.currentTime + 0.02
+  const beats = reactionBeats(motion, action, pops)
+  const duration = (durationMs ?? 1800) / 1000
+  const level = speech ? 0.28 : beats.length ? 0.52 : 1
+  let end = (profile.intervals.length - 1) * profile.pace + accent.attack + accent.release
   for (const [index, step] of profile.intervals.entries()) {
     const when = at + index * profile.pace
     const frequency = profile.pitch * 2 ** (step / 12)
@@ -144,42 +222,28 @@ function playPattern(graph: AudioGraph, id: CreatureId, motion: CreatureMotion, 
     })
     texture(graph, when, profile.cutoff, Math.min(0.27, accent.release), accent.texture * level)
   }
-  if (motion === 'bubbles') {
-    for (const [index, frequency] of [420, 862, 1210, 677].entries()) {
+  for (const [index, { phase, kind }] of beats.entries()) {
+    let sound: AccentSound = reactionSounds[kind]
+    if (kind === 'bubble' && pops === 'white') sound = whiteBubble
+    if (kind === 'impact' && id === 'puffball') sound = ricochet
+
+    const when = at + phase * duration
+    const frequency = sound.frequency * (index % 2 ? 0.87 : 1)
+    const volume = speech ? 0.42 : 1
+    const attack = kind === 'wing' || kind === 'pulse' ? 0.025 : 0.004
+    tone(graph, { ...sound, at: when, frequency, attack, hit: sound.hit * volume })
+    texture(graph, when, sound.cutoff, sound.release, sound.noise * volume, attack)
+    if (kind === 'armor') {
       tone(graph, {
-        at: at + 0.12 + index * 0.1,
-        frequency,
-        glide: 0.31,
-        hit: 0.09 * level,
+        at: when + 0.008,
+        frequency: frequency * 2.53,
+        glide: 0.93,
+        hit: 0.047 * volume,
         attack: 0.004,
-        release: 0.12,
+        release: 0.16,
       })
     }
-  }
-  if (motion === 'decoy') {
-    for (const [index, frequency] of [1123, 1844, 2881].entries()) {
-      tone(graph, {
-        at: at + 0.05 + index * 0.043,
-        frequency,
-        glide: 0.86,
-        hit: 0.052 * level,
-        attack: 0.004,
-        release: 0.21,
-      })
-    }
-  }
-  if (motion === 'pack') {
-    for (const [index, frequency] of [204, 274, 239].entries()) {
-      tone(graph, {
-        at: at + index * 0.17,
-        frequency,
-        glide: 1.24,
-        wave: 'triangle',
-        hit: 0.074 * level,
-        attack: 0.11,
-        release: 0.32,
-      })
-    }
+    end = Math.max(end, phase * duration + attack + sound.release)
   }
   if (motion === 'sing' || motion === 'heal') {
     tone(graph, {
@@ -190,11 +254,19 @@ function playPattern(graph: AudioGraph, id: CreatureId, motion: CreatureMotion, 
       attack: 0.18,
       release: 0.86,
     })
+    end = Math.max(end, 1.13)
   }
-  return Math.max(
-    (profile.intervals.length - 1) * profile.pace + accent.attack + accent.release,
-    motion === 'sing' || motion === 'heal' ? 1.13 : 0.6,
-  )
+  return Math.max(end, durationMs ? duration : 0.6)
+}
+
+function audibleTime(context: AudioContext, at: number) {
+  const now = performance.now()
+  const stamp = context.getOutputTimestamp?.()
+  if (stamp?.performanceTime && stamp.contextTime !== undefined) {
+    return Math.max(now, stamp.performanceTime + (at - stamp.contextTime) * 1000)
+  }
+  const latency = context.outputLatency ?? context.baseLatency ?? 0
+  return now + (at - context.currentTime + latency) * 1000
 }
 
 function voiceHash(text: string) {
@@ -226,7 +298,12 @@ export function createCreatureAudio() {
   }
 
   return {
-    async play(id: CreatureId, motion: CreatureMotion = 'still', voice?: string) {
+    async play(
+      id: CreatureId,
+      motion: CreatureMotion = 'still',
+      voice?: string,
+      options: PlaybackOptions = {},
+    ) {
       stop()
       let interrupt: () => void = () => undefined
       let timeout: number | undefined
@@ -244,14 +321,23 @@ export function createCreatureAudio() {
           active = audio.createGain()
           active.gain.value = 0.74
           active.connect(audio.destination)
+          const at = audio.currentTime + 0.028
           const duration = playPattern(
             { context: audio, output: active, noise },
             id,
             motion,
             Boolean(voice),
+            at,
+            options,
           )
+          const startsAt = audibleTime(audio, at)
+          options.onStart?.(startsAt)
+          if (cancelPlayback !== interrupt) return
           return new Promise<void>((resolve) => {
-            timeout = window.setTimeout(resolve, (duration + 0.04) * 1000)
+            timeout = window.setTimeout(
+              resolve,
+              startsAt - performance.now() + (duration + 0.04) * 1000,
+            )
           })
         })
         const spoken =

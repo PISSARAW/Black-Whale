@@ -12,8 +12,8 @@ import { appearanceParts } from './materialAvatar'
 import { wearableModels } from './materialEquipment'
 import { makeCardModel, part } from './cardModels'
 import { createCreatureModel } from '../bestiary/models'
-import { fieldCreatures, type CreatureMotion } from '../bestiary/creatures'
-import { createCreatureMotion, motionDuration } from '../bestiary/motion'
+import { fieldCreatures, type CreatureCue, type CreatureId } from '../bestiary/creatures'
+import { createCreatureMotion } from '../bestiary/motion'
 
 type ArtifactModel = {
   mesh: THREE.Group
@@ -22,25 +22,20 @@ type ArtifactModel = {
   react?: (time: number, near: boolean) => void
 }
 
-function wildReaction(model: THREE.Group, motion: CreatureMotion) {
-  const pose = createCreatureMotion(model)
+function wildReaction(model: THREE.Group, id: CreatureId, cue: Pick<CreatureCue, 'motion' | 'action'>) {
+  const { idle, react, duration } = createCreatureMotion(model, id)
+  const play = react(cue)
   let approach: number | undefined
-  let reacting = false
   return (time: number, near: boolean) => {
     if (!near) {
-      if (reacting) pose('still', 0)
       approach = undefined
-      reacting = false
-      return
+      idle(time)
+    } else {
+      approach ??= time
+      const progress = (time - approach) / (duration / 1000)
+      if (progress < 1) play(progress)
+      else idle(time)
     }
-    if (approach === undefined) {
-      approach = time
-      reacting = true
-    }
-    if (!reacting) return
-    const progress = (time - approach) / (motionDuration / 1000)
-    reacting = progress < 1
-    pose(motion, reacting ? progress : 0)
   }
 }
 
@@ -127,7 +122,7 @@ export function fieldProps(scene: THREE.Scene) {
     if (creature) {
       const body = createCreatureModel(creature.id)
       mesh.add(body)
-      react = wildReaction(body, creature.motion)
+      react = wildReaction(body, creature.id, creature)
     }
     mesh.position.copy(frame.position(prop.point, prop.placement?.height))
     tie(prop, frame.position, mesh)
@@ -141,7 +136,7 @@ export function fieldProps(scene: THREE.Scene) {
         object.material instanceof THREE.MeshStandardMaterial
       )
         xrayMaterials.add(object.material)
-      if (Object.hasOwn(animateModel, object.name) && !(creature && object.name === 'bubble')) movement.push(object)
+      if (!creature && Object.hasOwn(animateModel, object.name)) movement.push(object)
     })
     layer.add(mesh)
     const model = { mesh, signature, movement, react }

@@ -1,7 +1,12 @@
 <script lang="ts">
   import { base } from '$app/paths'
   import { onMount } from 'svelte'
-  import { creatures, type CreatureCue, type CreatureId } from '$lib/bestiary/creatures'
+  import {
+    creatureMovement,
+    creatures,
+    type CreatureCue,
+    type CreatureId,
+  } from '$lib/bestiary/creatures'
   import type { createCreatureAudio } from '$lib/bestiary/sounds'
   import type { makeAtlasViewer } from '$lib/three/atlasViewer'
 
@@ -16,10 +21,19 @@
   let category = $state<Category>('île')
   let selected = $state<CreatureId>('cyclops')
   let creature = $derived(creatures.find(({ id }) => id === selected) ?? creatures[0]!)
+  let movement = $derived(creatureMovement[creature.id])
   let visible = $derived(creatures.filter((entry) => entry.category === category))
   let canvas = $state<HTMLCanvasElement>()
   let viewer = $state.raw<View>()
-  let animate: ((cue: CreatureCue) => void) | undefined
+  let preview:
+    | {
+        play(cue: CreatureCue, start?: number): void
+        locomote(): void
+        setIdle(enabled: boolean): void
+      }
+    | undefined
+  let idleEnabled = $state(false)
+  let reducedMotion = $state(false)
   let audio: ReturnType<typeof createCreatureAudio> | undefined
   let loadAudio: Promise<typeof import('$lib/bestiary/sounds')> | undefined
   let audioActive = $state(false)
@@ -44,6 +58,7 @@
     let active = true
     let frame = 0
     let current: View | undefined
+    const lifetime = new AbortController()
     status = 'loading'
 
     void Promise.all([
@@ -55,7 +70,7 @@
       .then(
         ([
           { createCreatureModel },
-          { createCreatureMotion, motionDuration },
+          { createCreatureMotion },
           { makeAtlasViewer },
           { disposeMeshes },
         ]) => {
@@ -69,23 +84,51 @@
           }
           viewer = current
           status = 'ready'
-          const pose = createCreatureMotion(model)
-          animate = ({ motion, pops }) => {
-            cancelAnimationFrame(frame)
-            pose('still', 0)
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-              current?.draw()
-              return
-            }
-            const start = performance.now()
-            const update = (now: number) => {
-              const progress = Math.min(1, (now - start) / motionDuration)
-              pose(motion, progress === 1 ? 0 : progress, pops)
-              current?.draw()
-              if (progress < 1) frame = requestAnimationFrame(update)
-            }
-            frame = requestAnimationFrame(update)
+          const rig = createCreatureMotion(model, id)
+          const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+          let idle = false
+          let job: { pose: (phase: number) => void; start: number } | undefined
+
+          function draw(now: number) {
+            frame = 0
+            if (!active || document.hidden) return
+            if (preference.matches) job = undefined
+            if (job) {
+              const phase = Math.max(0, (now - job.start) / rig.duration)
+              job.pose(phase)
+              if (phase >= 1) job = undefined
+            } else if (idle && !preference.matches) rig.idle(now / 1000)
+            else rig.reset()
+            current?.draw()
+            if (job || (idle && !preference.matches)) requestDraw()
           }
+
+          function requestDraw() {
+            if (!frame) frame = requestAnimationFrame(draw)
+          }
+
+          function play(pose: (phase: number) => void, start = performance.now()) {
+            job = { pose, start }
+            requestDraw()
+          }
+
+          preview = {
+            play: (cue, start) => play(rig.react(cue), start),
+            locomote: () => play(rig.locomote),
+            setIdle(enabled) {
+              idle = enabled
+              requestDraw()
+            },
+          }
+          function syncPreference() {
+            reducedMotion = preference.matches
+            requestDraw()
+          }
+
+          preview.setIdle(idleEnabled)
+          syncPreference()
+          document.addEventListener('visibilitychange', requestDraw, { signal: lifetime.signal })
+          preference.addEventListener('change', syncPreference, { signal: lifetime.signal })
         },
       )
       .catch(() => {
@@ -95,7 +138,8 @@
     return () => {
       active = false
       cancelAnimationFrame(frame)
-      animate = undefined
+      lifetime.abort()
+      preview = undefined
       viewer = undefined
       current?.dispose()
     }
@@ -131,7 +175,16 @@
       const library = await (loadAudio ?? import('$lib/bestiary/sounds'))
       if (token !== playToken) return
       audio ??= library.createCreatureAudio()
-      await audio.play(id, cue?.motion, cue?.voice)
+      await audio.play(id, cue?.motion, cue?.voice, {
+        durationMs: cue ? creatureMovement[id].cueDuration : undefined,
+        pops: cue?.pops,
+        action: cue?.action,
+        onStart: cue
+          ? (startsAt) => {
+              if (token === playToken) preview?.play(cue, startsAt)
+            }
+          : undefined,
+      })
     } catch {
       if (token === playToken) audioError = true
     } finally {
@@ -141,8 +194,13 @@
 
   function demonstrate(cue: CreatureCue) {
     result = cue
-    animate?.(cue)
+    preview?.play(cue)
     if (audioActive) stopAudio()
+  }
+
+  function toggleIdle() {
+    idleEnabled = !idleEnabled
+    preview?.setIdle(idleEnabled)
   }
 </script>
 
@@ -244,6 +302,16 @@
           </p>
         {/if}
       </div>
+      {#if status === 'ready' && !reducedMotion}
+        <div class="movement-controls" role="group" aria-label="Animations du modèle 3D">
+          {#if movement.locomotion !== 'still'}
+            <button type="button" onclick={() => preview?.locomote()}>Voir le déplacement</button>
+          {/if}
+          <button type="button" aria-pressed={idleEnabled} onclick={toggleIdle}
+            >Animer au repos</button
+          >
+        </div>
+      {/if}
     </section>
 
     <section class="field-notes" aria-label="Caractère et comportement">
@@ -251,6 +319,8 @@
       <p>{creature.canon}</p>
       <h3>Personnalité imaginée</h3>
       <p>{creature.personality}</p>
+      <h3>Mouvement {movement.evidence}</h3>
+      <p>{movement.notes}</p>
       <h3>Déclencher une réaction</h3>
       <div class="cues">
         {#each creature.cues as cue (cue.label)}
@@ -421,6 +491,13 @@
   .camera button {
     width: 2.75rem;
     padding: 0;
+  }
+  .movement-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    border-top: 1px solid #3b4c43;
+    padding: 0.6rem 1rem;
   }
   .actions {
     align-items: center;

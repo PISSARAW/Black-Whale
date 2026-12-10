@@ -4,6 +4,7 @@
   import Seo from '$lib/components/Seo.svelte'
   import { breadcrumbSchema, collectionSchema } from '$lib/seo/schema'
   import { link, t } from '$lib/i18n'
+  import { passengerPhoto } from '$lib/photos'
   import type { BeyondLineageStatus } from '$lib/beyondLineage'
 
   let { data }: { data: PageData } = $props()
@@ -169,7 +170,19 @@
 
           <div class="character-grid">
             {#each characters as character (character.id)}
+              {@const portrait = passengerPhoto(character.id)}
               <a href={$link(`/characters/${character.id}`)} class="character-card">
+                {#if portrait}
+                  <img
+                    class="card-photo"
+                    src={portrait}
+                    width="60"
+                    height="72"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                {/if}
                 <div class="card-copy">
                   <h3>{character.canonicalName}</h3>
                   {#if character.beyondLineage}
@@ -341,12 +354,24 @@
     column-gap: 2rem;
   }
   .character-card {
-    display: block;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
     min-width: 0;
     padding: 1.25rem 0;
     border-bottom: 1px solid var(--line-subtle);
     color: inherit;
     text-decoration: none;
+  }
+  .card-photo {
+    flex: none;
+    border: 1px solid var(--line-subtle);
+    border-radius: 2px;
+    background: #a6a7a3;
+  }
+  .card-copy {
+    min-width: 0;
+    flex: 1;
   }
   .character-card:hover h3 {
     color: var(--accent-gold-bright);

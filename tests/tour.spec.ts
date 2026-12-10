@@ -1,5 +1,7 @@
 import { expect, test } from 'playwright/test'
+import { TOUR_CAMERA_TRACE_ATTRIBUTE } from '../apps/web/src/lib/components/tour/TourCameraTrace'
 import { BUDGETS } from '../apps/web/src/lib/tour/frameBudget'
+import { installTourCameraCapture } from './helpers/tour-camera'
 
 /**
  * The walk, exercised on both projects.
@@ -59,6 +61,53 @@ test.describe('the walk', () => {
     // The location read-out is written from the blueprint, so a deck that
     // reached the screen is a deck that named itself.
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  })
+
+  test('shows room photos in the plans after the 3D walk has started', async ({ page }) => {
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    await installTourCameraCapture(page)
+    await page.goto('/fr/tour?space=tier-1-banquet-hall')
+
+    const canvas = page.locator('#tour-stage-container canvas').first()
+    await expect(canvas).toBeVisible({ timeout: 30_000 })
+    await canvas.scrollIntoViewIfNeeded()
+    await canvas.evaluate(
+      (node, attribute) => node.setAttribute(attribute, ''),
+      TOUR_CAMERA_TRACE_ATTRIBUTE,
+    )
+    await page.waitForFunction(
+      () => window.tourCameraCapture.current?.spaceId === 'tier-1-banquet-hall',
+      undefined,
+      { timeout: 30_000 },
+    )
+
+    await page.getByRole('button', { name: /^Plans\b/ }).click()
+    const plan = page.getByRole('dialog', { name: 'Plans' })
+    await expect(plan).toBeVisible()
+    const rooms = plan.locator('.room-index')
+    if ((await rooms.getAttribute('open')) === null) await rooms.locator('summary').click()
+    await rooms.getByRole('searchbox').fill('Salle du banquet')
+    const currentRoom = rooms.locator('button[aria-current="location"]')
+    const photo = currentRoom.locator('img')
+    await expect(photo).toHaveAttribute('src', /\/photos\/rooms\/tier-1-banquet-hall\.webp$/)
+    await expect(photo).toBeVisible()
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(640)
+
+    const servicePhoto = rooms.locator('img[src$="/tier-1-banquet-hall-service-end.webp"]')
+    await expect(servicePhoto).toBeVisible()
+    await expect
+      .poll(() => servicePhoto.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBe(640)
+    await servicePhoto.click()
+    await expect(plan).toBeHidden()
+    await canvas.scrollIntoViewIfNeeded()
+    await page.waitForFunction(
+      () => window.tourCameraCapture.current?.spaceId === 'tier-1-banquet-hall-service-end',
+      undefined,
+      { timeout: 15_000 },
+    )
+    expect(errors).toEqual([])
   })
 
   test('hands over the evidence for what is in front of you', async ({ page, isMobile }) => {

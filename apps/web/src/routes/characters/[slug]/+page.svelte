@@ -15,6 +15,7 @@
   } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
   import { LOCALE_TAGS } from '$lib/i18n/config'
+  import { isApproximatePortrait, passengerPhoto } from '$lib/photos'
 
   let { data }: { data: PageData } = $props()
   let character = $derived(data.character)
@@ -26,6 +27,7 @@
     (character.mangaAppearances || []).filter((appearance) => appearance.status !== 'absent'),
   )
   let displayName = $derived(toDisplayName(character.canonicalName, $locale))
+  let portrait = $derived(passengerPhoto(character.id))
   let factionName = $derived(
     character.factionId
       ? character.factionId
@@ -145,21 +147,38 @@
   </nav>
 
   <header class="dossier-hero">
-    <div class="hero-copy">
-      <h1>{displayName}</h1>
-      {#if character.aliases?.length}<p class="aliases">
-          {$t.characterDetail.alsoKnownAs} · {character.aliases
-            .map((alias: string) => aliasLabel(alias, $locale))
-            .join(' / ')}
-        </p>{/if}
-      <div class="primary-role">
-        <span>{$t.characterDetail.roleAboard}</span>
-        <strong>{character.shipLocation?.role || $t.characterDetail.noConfirmedRole}</strong>
+    <div class="hero-main" class:with-portrait={portrait}>
+      <div class="hero-copy">
+        <h1>{displayName}</h1>
+        {#if character.aliases?.length}<p class="aliases">
+            {$t.characterDetail.alsoKnownAs} · {character.aliases
+              .map((alias: string) => aliasLabel(alias, $locale))
+              .join(' / ')}
+          </p>{/if}
+        <div class="primary-role">
+          <span>{$t.characterDetail.roleAboard}</span>
+          <strong>{character.shipLocation?.role || $t.characterDetail.noConfirmedRole}</strong>
+        </div>
+        <div class="hero-links">
+          <a href={$link('/ship')}>{$t.characterDetail.locateOnShip} <span>⌖</span></a>
+        </div>
+        {#if character.description}<p class="answer-summary">{character.description}</p>{/if}
       </div>
-      <div class="hero-links">
-        <a href={$link('/ship')}>{$t.characterDetail.locateOnShip} <span>⌖</span></a>
-      </div>
-      {#if character.description}<p class="answer-summary">{character.description}</p>{/if}
+      {#if portrait}
+        <figure class="passport">
+          <img
+            src={portrait}
+            alt={$locale === 'fr' ? `Portrait de ${displayName}` : `Portrait of ${displayName}`}
+            width="300"
+            height="360"
+          />
+          {#if isApproximatePortrait(character.id)}
+            <figcaption>
+              {$locale === 'fr' ? 'Apparence indicative' : 'Approximate likeness'}
+            </figcaption>
+          {/if}
+        </figure>
+      {/if}
     </div>
 
     <dl class="record-stats">
@@ -529,6 +548,29 @@
   }
   .dossier-hero {
     margin-bottom: 2rem;
+  }
+  .hero-main.with-portrait {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(6rem, 18vw, 11rem);
+    align-items: start;
+    gap: clamp(0.75rem, 3vw, 2rem);
+  }
+  .passport {
+    margin: 0;
+  }
+  .passport img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line-subtle);
+    border-radius: 2px;
+    background: #a6a7a3;
+  }
+  .passport figcaption {
+    margin-top: 0.4rem;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    line-height: 1.4;
   }
   h1 {
     margin: 0;

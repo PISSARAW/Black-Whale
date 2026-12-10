@@ -133,24 +133,29 @@ export class TourHatsuSession {
         return
       }
       this.penalty = null
-      const world = untrack(() => this.options.read().world)
-      const activated = activateTourWorld({
-        world,
-        kind: context.activeKind,
-        ship: context.ship,
-        position: context.position,
-        spaceId: context.spaceId,
+      untrack(() => {
+        const activated = activateTourWorld({
+          world: this.options.read().world,
+          kind: context.activeKind,
+          ship: context.ship,
+          position: context.position,
+          spaceId: context.spaceId,
+        })
+        if (!activated) return
+        this.options.resetHands()
+        this.options.updateWorld(activated)
       })
-      if (!activated) return
-      this.options.resetHands()
-      this.options.updateWorld(activated)
     })
   }
 
   private clearInactiveWorld(kind: HatsuInteractionKind | null) {
     if (kind === 'future' && !this.options.isVision?.()) parallelFutureVisible.set(false)
-    const world = untrack(() => this.options.read().world)
-    this.options.updateWorld({ ...EMPTY_WORLD, body: bodyAfterAuraEnds(world.body) })
+    // Updating the world reads its previous state. Keep that transaction
+    // outside the activation effect's dependencies to avoid a feedback loop.
+    untrack(() => {
+      const { world } = this.options.read()
+      this.options.updateWorld({ ...EMPTY_WORLD, body: bodyAfterAuraEnds(world.body) })
+    })
     this.options.updateReport(null)
   }
 

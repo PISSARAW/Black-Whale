@@ -1,0 +1,31 @@
+# Salle d’accueil d’Eta, corridor et escalier
+
+La salle d’Eta se trouve au point de départ de Greed Island. Gon y apprend les règles devant son pupitre, rejoint un escalier et gagne la prairie sous le corps principal du bâtiment. Les scènes du quiz ramènent au même dispositif d’accueil. [Relevé cartographique](../greed-island-reperes-canon.md#les-sites-de-scène-et-les-intérieurs) · [Extérieur, prairie et pilotis de Shiso](shiso.md)
+
+## Vues vérifiées
+
+Les planches renvoient à leur rang dans le corpus du relevé. Les minutages correspondent aux copies examinées.
+
+| Source                                                 | Vue et repères pour la maquette                                                                                                                                                                                                                                                                    |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Manga, ch. 127, p. 184 et 7e planche                   | Vues latérales entre l’avatar d’Eta et Gon. De grands panneaux sombres portent un motif blanc à angles droits, par endroits composé de montants et de travées. Le pupitre arrondi d’Eta reprend ce motif sur son enveloppe et relève ses deux extrémités.                                          |
+| Manga, ch. 127, 11e–12e planches                       | Eta désigne l’accès descendant. En contre-plongée, des marches séparées s’échelonnent à côté d’une grande paroi courbe. Plus bas, lumière de la prairie, piliers à surface de moellons et marches pleines donnent le raccord avec l’extérieur.                                                     |
+| Manga, ch. 183, p. 122                                 | La présentation du quiz cadre Eta devant le même décor à angles droits. La partie haute montre une bande courbe divisée en anneaux et rayons.                                                                                                                                                      |
+| OVA, ép. 74 en numérotation continue, 01:19–02:30      | Salle sombre à réseau bleu et cyan. Gon se tient devant un petit emmarchement rectiligne, sous un panneau rectangulaire à quatre champs de motifs. Un champ plus large à 02:01 réunit le pupitre flottant et Gon. Le clavier et l’interface ronde présentent des accents jaunes, orange et rouges. |
+| OVA, ép. 74, 06:48 puis 07:01–07:15                    | Dernier champ du pupitre, puis dernières marches à plat entre une paroi grise et un pilier en pierres. À 07:03, le bord franc et l’épaisseur d’une marche isolée apparaissent au ras du sol. Le passage sombre ouvre directement sur l’herbe éclairée.                                             |
+| OVA, ép. 92, 01:09 et 02:08                            | Deux vues du pupitre pendant le quiz. L’une montre l’interface ronde et sa commande au premier plan. L’autre montre de dos les bandes rouges du siège et le décor cyan sombre.                                                                                                                     |
+| Série de 2011, ép. 60, 17:21–17:42 puis 18:33 et 19:31 | Paroi enveloppante claire à grands motifs gris anthracite, quelques accents verts, sol blanc à anneaux gris autour d’Eta. Gon et le pupitre se lisent de part et d’autre de l’axe d’accueil. Les plongées aident à retrouver le centre et l’ordre des volumes.                                     |
+| Série de 2011, ép. 60, 21:07–21:34                     | Emmarchement au fond de la salle claire, puis profil de marches dans un passage très sombre. La lumière se découpe au bord de l’ouverture avant le raccord sur les pilotis et la prairie.                                                                                                          |
+| Série de 2011, ép. 75, 02:46–02:52                     | Coupe du toit de Shiso vers une vue large d’Eta. Le pupitre se lit au milieu des anneaux du sol devant le réseau graphique de la paroi. Ce raccord lie la salle au bâtiment à l’échelle de la scène.                                                                                               |
+
+[Chapitres de Hunter × Hunter, VIZ](https://www.viz.com/shonenjump/chapters/hunter-x-hunter) · [Nippon TV, ép. 60](https://www.ntv.co.jp/hunterhunter/story/060.html) · [Nippon TV, ép. 75](https://www.ntv.co.jp/hunterhunter/story/075.html) · [Copies OVA utilisées pour les minutages](https://archive.org/details/hunter-x-hunter-ova-greed-island-77)
+
+## Volumes, matières et circulation
+
+- Dégager l’espace autour du pupitre et conserver un axe de dialogue lisible avec Gon. Les deux silhouettes donnent des étalons relatifs pour le pupitre, son assise apparente et l’emmarchement. En 2011, les anneaux du sol et le retour courbe de la paroi donnent des repères communs aux plongées et aux contrechamps.
+- Distinguer le pupitre, l’interface circulaire, les commandes et les tracés de la paroi. Le manga recherche un contraste noir et blanc. L’OVA dessine des lignes cyan sur un fond sombre et donne au pupitre des accents rouges et jaunes. La série de 2011 privilégie de grands motifs gris sur des surfaces blanches et des affichages translucides cyan.
+- Prévoir la descente depuis la salle, la transition vers une volée sombre, puis la sortie lumineuse entre les supports de Shiso. Le manga et l’OVA offrent des repères de coupe pour les dalles débordantes et leur rapport aux piliers. La série de 2011 se lit surtout par les arêtes claires dans l’ombre et la lumière extérieure.
+
+## Points ouverts
+
+Les vues fixent les relations entre le pupitre, le joueur, l’accès et le seuil bas. Le diamètre de la salle, la hauteur libre, l’implantation en plan du passage, le nombre total de marches et la coupe complète à l’intérieur de la tour restent indéterminés. Les couleurs décrivent l’apparence de chaque version à l’écran. La nature du revêtement dans la salle d’accueil reste ouverte.

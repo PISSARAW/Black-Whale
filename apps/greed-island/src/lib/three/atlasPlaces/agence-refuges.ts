@@ -1,0 +1,76 @@
+import * as THREE from 'three'
+import { atlasKit } from '../atlasKit'
+
+export function build(): THREE.Group {
+  const { root, box, mesh, ovoid, tube } = atlasKit()
+  root.name = 'Agence des refuges · maquette conceptuelle'
+
+  const slate = '#344747'
+  const sage = '#708781'
+  const paleSage = '#a0b7a9'
+  const amber = '#e9b56b'
+
+  box('#273537', [7.2, 0.26, 4.12], [0, -0.13, 0])
+  box('#526862', [7.2, 0.08, 4.12], [0, 0.04, 0])
+
+  // Trois repères abstraits figurent le choix du lieu.
+  box(slate, [1.71, 0.045, 3.64], [-2.46, 0.1025, 0])
+  for (const x of [-3.02, -2.46, -1.9]) {
+    box(sage, [0.012, 0.008, 3.46], [x, 0.13, 0])
+  }
+  for (const z of [-1.68, -1.12, -0.56, 0, 0.56, 1.12, 1.68]) {
+    box(sage, [1.53, 0.008, 0.012], [-2.46, 0.13, z])
+  }
+
+  for (const z of [-1.12, 0, 1.12]) {
+    const chosen = z === 0
+    const color = chosen ? amber : paleSage
+    const ring = mesh(
+      'cercle de repérage',
+      () => new THREE.TorusGeometry(0.31, 0.026, 8, 24),
+      color,
+      [-2.46, 0.156, z],
+    )
+    ring.rotation.x = -Math.PI / 2
+    tube(color, 0.11, 0.015, 0.21, [-2.46, 0.28, z], 8)
+    ovoid(color, [0.15, 0.19, 0.15], [-2.46, 0.456, z], true)
+  }
+
+  // Le tracé relie le choix à la pièce sur le schéma.
+  for (const [x, y] of [
+    [-1.98, 0.14],
+    [-1.72, 0.14],
+    [-1.43, 0.086],
+    [-1.16, 0.086],
+    [-0.89, 0.086],
+  ]) {
+    box(amber, [0.16, 0.012, 0.045], [x, y, 0])
+  }
+
+  const refuge = atlasKit()
+  refuge.root.name = 'Pièce secrète · coupe schématique'
+  refuge.root.position.set(1.37, 0.08, 0)
+  root.add(refuge.root)
+  refuge.box('#405854', [4.08, 0.16, 3.52], [0, 0.08, 0])
+  refuge.box('#83958a', [3.8, 0.036, 3.28], [0, 0.166, 0])
+  refuge.box(slate, [4.08, 1.64, 0.18], [0, 0.98, -1.67])
+  refuge.box(slate, [0.18, 1.64, 1.95], [-1.95, 0.98, -0.605])
+  refuge.box(sage, [4.08, 0.055, 0.18], [0, 1.8275, -1.67])
+  refuge.box(sage, [0.18, 0.055, 1.95], [-1.95, 1.8275, -0.605])
+
+  // Une silhouette suffit à figurer l’occupation individuelle.
+  refuge.tube('#a9b5a0', 0.51, 0.51, 0.024, [0.15, 0.198, 0.27], 24)
+  const figure = '#24494a'
+  for (const x of [0.055, 0.245]) {
+    refuge.ovoid(figure, [0.075, 0.25, 0.075], [x, 0.487, 0.27])
+    refuge.ovoid(figure, [0.077, 0.05, 0.113], [x, 0.26, 0.304])
+  }
+  refuge.ovoid(figure, [0.235, 0.32, 0.115], [0.15, 0.89, 0.27])
+  for (const side of [-1, 1]) {
+    refuge.ovoid(figure, [0.065, 0.224, 0.07], [0.15 + side * 0.216, 0.84, 0.27]).rotation.z =
+      side * 0.17
+  }
+  refuge.ovoid(figure, [0.138, 0.167, 0.13], [0.15, 1.32, 0.27])
+
+  return root
+}

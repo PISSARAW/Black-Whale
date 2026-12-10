@@ -1,0 +1,251 @@
+import { inDistrictWater } from './atlasDistricts'
+import { aspect, islandLength, islandWidth, type Point } from './geography'
+import { castleGate, castleGoal, offset } from './placeLayout'
+import { onDock } from './portDock'
+import { grottoLookoutLevel, hisokaWaterRadius, inCavePassage } from './relativeTerrain'
+import { buildings } from './settlementLayout'
+import { limeiroCastle } from './grandInteriors'
+import { nickesObstacle } from './narrativeInteriors'
+import { coastDistance, lakeDistance } from './terrainField'
+import { buildingObstacleHeight, etaLevel } from './worldBuildings'
+import { terrainModelObstacle } from './terrainModels'
+import { urbanExitPath, urbanObstacleHeight, urbanStep } from './urbanInterior'
+
+export type { Point } from './geography'
+export const movementTick = 1 / 120
+const castleSanctuary = {
+  center: offset(castleGoal, 0, -7.3),
+  width: limeiroCastle.width + 0.7,
+  depth: limeiroCastle.depth + 15.1,
+}
+const walkingSpeed = 15
+
+export function distance(from: Point, to: Point) {
+  return Math.hypot(to.x - from.x, (to.y - from.y) / aspect)
+}
+
+function insideBox(point: Point, box: { center: Point; width: number; depth: number }) {
+  return (
+    Math.abs(point.x - box.center.x) < box.width / 2 &&
+    Math.abs(point.y - box.center.y) < (box.depth * aspect) / 2
+  )
+}
+
+export function structureHeight(point: Point) {
+  let top = Math.max(terrainModelObstacle(point), urbanObstacleHeight(point), nickesObstacle(point))
+  for (const site of buildings) {
+    top = Math.max(top, buildingObstacleHeight(site, point))
+  }
+  return top
+}
+
+export function walkable(point: Point, bridgeOpen: boolean) {
+  const lookout = grottoLookoutLevel(point)
+  if (lookout !== undefined) return lookout !== null
+  if (onDock(point) || inCavePassage(point)) return true
+  if (hisokaWaterRadius(point) < 1.02 || inDistrictWater(point)) return false
+  if (etaLevel(point) !== undefined) return structureHeight(point) === 0
+  if (coastDistance(point) < 0.35 || lakeDistance(point) > -0.5 || structureHeight(point) > 0)
+    return false
+  if (bridgeOpen) return true
+  const beyondSeal = insideBox(point, castleSanctuary)
+  const seal = insideBox(point, { center: castleGate, width: 5.4, depth: 1.25 })
+  return !beyondSeal && !seal
+}
+
+export function stepToward(from: Point, target: Point, seconds: number): Point {
+  const length = distance(from, target)
+  const step = walkingSpeed * seconds
+  if (length <= step) return target
+  const fraction = step / length
+  return { x: from.x + (target.x - from.x) * fraction, y: from.y + (target.y - from.y) * fraction }
+}
+
+export function walk(from: Point, next: Point, bridgeOpen: boolean) {
+  const forward = walkDirect(from, next, bridgeOpen)
+  if (forward) return forward
+  const horizontal = { x: next.x, y: from.y }
+  const side = horizontal.x === from.x ? undefined : walkDirect(from, horizontal, bridgeOpen)
+  if (side) return side
+  const vertical = { x: from.x, y: next.y }
+  return walkDirect(from, vertical, bridgeOpen) ?? from
+}
+
+export function walkDirect(from: Point, next: Point, bridgeOpen: boolean) {
+  const position = urbanStep(from, next)
+  return position && walkable(position, bridgeOpen) ? position : undefined
+}
+
+type PointClearance = (from: Point, next: Point) => boolean
+type Segment = { from: Point; to: Point; isClear: PointClearance }
+
+function clearSegment({ from, to, isClear }: Segment) {
+  const length = distance(from, to)
+  const spacing = (walkingSpeed * movementTick) / 2
+  for (let travelled = spacing; travelled < length; travelled += spacing) {
+    const fraction = travelled / length
+    const point = {
+      x: from.x + (to.x - from.x) * fraction,
+      y: from.y + (to.y - from.y) * fraction,
+    }
+    if (!isClear(from, point)) return false
+  }
+  return isClear(from, to)
+}
+
+function routeGrid(step: number) {
+  return {
+    step,
+    columns: Math.floor(islandWidth / step) + 1,
+    rows: Math.floor(islandLength / step) + 1,
+  }
+}
+
+type RouteGrid = ReturnType<typeof routeGrid>
+const routeGrids = [routeGrid(2), routeGrid(1)]
+const neighbors = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+  [1, 1],
+  [1, -1],
+  [-1, 1],
+  [-1, -1],
+]
+
+function gridPoint(grid: RouteGrid, index: number): Point {
+  return {
+    x: (index % grid.columns) * grid.step,
+    y: Math.floor(index / grid.columns) * grid.step * aspect,
+  }
+}
+
+function valid(grid: RouteGrid, x: number, z: number) {
+  return x >= 0 && x < grid.columns && z >= 0 && z < grid.rows
+}
+
+type Endpoint = { point: Point; isClear: PointClearance }
+
+function gridEntries(grid: RouteGrid, { point, isClear }: Endpoint, arriving: boolean) {
+  const x = Math.round(point.x / grid.step)
+  const z = Math.round(point.y / (grid.step * aspect))
+  const entries = []
+  for (let dz = -2; dz <= 2; dz++) {
+    for (let dx = -2; dx <= 2; dx++) {
+      if (!valid(grid, x + dx, z + dz)) continue
+      const index = (z + dz) * grid.columns + x + dx
+      const node = gridPoint(grid, index)
+      const [from, to] = arriving ? [node, point] : [point, node]
+      if (clearSegment({ from, to, isClear })) entries.push(index)
+    }
+  }
+  return entries
+}
+
+type Candidate = { index: number; length: number; estimate: number }
+
+function pushCandidate(queue: Candidate[], candidate: Candidate) {
+  let index = queue.length
+  queue.push(candidate)
+  while (index) {
+    const parent = Math.floor((index - 1) / 2)
+    if (queue[parent].estimate <= candidate.estimate) break
+    queue[index] = queue[parent]
+    index = parent
+  }
+  queue[index] = candidate
+}
+
+function nextCandidate(queue: Candidate[]) {
+  const next = queue[0]
+  const last = queue.pop()!
+  if (!queue.length) return next
+  let index = 0
+  while (index * 2 + 1 < queue.length) {
+    let child = index * 2 + 1
+    if (child + 1 < queue.length && queue[child + 1].estimate < queue[child].estimate) child++
+    if (last.estimate <= queue[child].estimate) break
+    queue[index] = queue[child]
+    index = child
+  }
+  queue[index] = last
+  return next
+}
+
+function searchGrid(grid: RouteGrid, { from, to, isClear }: Segment) {
+  const starts = gridEntries(grid, { point: from, isClear }, false)
+  const goals = new Set(gridEntries(grid, { point: to, isClear }, true))
+  if (!starts.length || !goals.size) return null
+  const previous = new Int32Array(grid.columns * grid.rows)
+  const lengths = new Float64Array(previous.length).fill(Infinity)
+  const queue: Candidate[] = []
+  for (const index of starts) {
+    const start = gridPoint(grid, index)
+    const length = distance(from, start)
+    previous[index] = -1
+    lengths[index] = length
+    pushCandidate(queue, { index, length, estimate: length + distance(start, to) })
+  }
+  while (queue.length) {
+    const current = nextCandidate(queue)
+    if (current.length !== lengths[current.index]) continue
+    if (goals.has(current.index)) {
+      const points: Point[] = []
+      for (let index = current.index; index !== -1; index = previous[index])
+        points.push(gridPoint(grid, index))
+      return points.reverse()
+    }
+
+    const here = gridPoint(grid, current.index)
+    const x = current.index % grid.columns
+    const z = Math.floor(current.index / grid.columns)
+    for (const [dx, dz] of neighbors) {
+      if (!valid(grid, x + dx, z + dz)) continue
+      const index = (z + dz) * grid.columns + x + dx
+      const length = current.length + grid.step * Math.hypot(dx, dz)
+      if (length >= lengths[index]) continue
+      const node = gridPoint(grid, index)
+      if (!clearSegment({ from: here, to: node, isClear })) continue
+      lengths[index] = length
+      previous[index] = current.index
+      pushCandidate(queue, { index, length, estimate: length + distance(node, to) })
+    }
+  }
+  return null
+}
+
+function simplify(from: Point, path: Point[], isClear: PointClearance) {
+  const waypoints: Point[] = []
+  let origin = from
+  for (let index = 1; index < path.length; index++) {
+    if (clearSegment({ from: origin, to: path[index], isClear })) continue
+    origin = path[index - 1]
+    waypoints.push(origin)
+  }
+  return [...waypoints, path[path.length - 1]]
+}
+
+export function routeTo(from: Point, to: Point, bridgeOpen: boolean) {
+  return routeWithClearance({ from, to, bridgeOpen })
+}
+
+type Route = { from: Point; to: Point; bridgeOpen: boolean; extra?: PointClearance }
+
+export function routeWithClearance({ from, to, bridgeOpen, extra }: Route) {
+  const isClear = (start: Point, next: Point) =>
+    walkable(next, bridgeOpen) && (extra?.(start, next) ?? true)
+  const exit = urbanExitPath(from)
+  const ground = groundRoute({ from: exit?.at(-1) ?? from, to, isClear })
+  return ground && [...(exit ?? []), ...ground]
+}
+
+function groundRoute({ from, to, isClear }: Segment) {
+  if (!isClear(to, to)) return null
+  if (clearSegment({ from, to, isClear })) return [to]
+  for (const grid of routeGrids) {
+    const path = searchGrid(grid, { from, to, isClear })
+    if (path) return simplify(from, [...path, to], isClear)
+  }
+  return null
+}

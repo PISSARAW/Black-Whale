@@ -1,0 +1,280 @@
+.greed-book {
+  box-sizing: border-box;
+  width: min(940px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: min(760px, calc(100dvh - 2rem));
+  padding: 0;
+  color: #24281f;
+  border: 1px solid #b19d69;
+  border-radius: 0.85rem;
+  background: #f2ecda;
+  box-shadow: 0 1.5rem 5rem #0008;
+}
+.greed-book::backdrop {
+  background: #0c1516c9;
+}
+.greed-book button,
+.card-activity button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.greed-book button,
+.card-activity button,
+.greed-book input,
+.greed-book select {
+  border: 1px solid #a69e81;
+  border-radius: 0.35rem;
+  background: #fffaf0;
+  padding: 0.45rem 0.65rem;
+}
+.greed-book button:disabled,
+.card-activity button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.greed-book button:hover:not(:disabled),
+.card-activity button:hover:not(:disabled) {
+  background: #e6debf;
+}
+.greed-book button:focus-visible,
+.card-activity button:focus-visible {
+  outline: 2px solid #187259;
+  outline-offset: 2px;
+}
+.greed-book .book-header {
+  color: #f9edd4;
+  background: #263d36;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  padding: 1rem 1.3rem;
+}
+.greed-book h2,
+.card-activity h3 {
+  margin: 0;
+  font-family: var(--display, Georgia), serif;
+}
+.greed-book p,
+.card-activity p {
+  margin: 0.45rem 0;
+}
+.greed-book .book-close {
+  color: #f9edd4;
+  border-color: #9caa93;
+  background: #354d43;
+  white-space: nowrap;
+}
+.greed-book .book-close:hover:not(:disabled) {
+  background: #496258;
+}
+.book-tabs,
+.book-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.75rem 1.3rem;
+  border-bottom: 1px solid #c8bea0;
+}
+.book-footer {
+  border-top: 1px solid #c8bea0;
+  border-bottom: none;
+  font-size: 0.83rem;
+}
+.book-footer span {
+  margin-right: 0.75rem;
+}
+.greed-book [aria-pressed='true'],
+.greed-book .primary {
+  background: #315445;
+  color: #fffbed;
+  border-color: #315445;
+}
+.greed-book [aria-pressed='true']:hover:not(:disabled),
+.greed-book .primary:hover:not(:disabled) {
+  background: #224236;
+}
+.greed-book .book-message {
+  margin: 0;
+  padding: 0.65rem 1.3rem;
+  background: #e1e7d4;
+  overflow-wrap: anywhere;
+}
+.greed-book .book-message.danger {
+  background: #f1dace;
+}
+.book-content {
+  display: grid;
+  grid-template-columns: minmax(248px, 42%) minmax(0, 1fr);
+  min-height: 360px;
+}
+.book-index {
+  border-right: 1px solid #c8bea0;
+}
+.book-index,
+.book-sheet,
+.pending-section {
+  min-width: 0;
+  padding: 1rem 1.3rem;
+}
+.book-index,
+.book-sheet {
+  max-height: 57dvh;
+  overflow-y: auto;
+}
+.pocket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+  gap: 0.35rem;
+}
+.greed-book .pocket-grid button {
+  padding: 0.45rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.greed-book .pocket-grid button.filled:not([aria-pressed='true']) {
+  background: #cedabd;
+  border-color: #718267;
+}
+.book-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.book-list li + li {
+  margin-top: 0.35rem;
+}
+.book-list button {
+  display: flex;
+  width: 100%;
+  gap: 0.6rem;
+  text-align: left;
+}
+.book-list button span {
+  min-width: 2.6rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.book-filters {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.greed-book label {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+.greed-book :is(input, select) {
+  box-sizing: border-box;
+  max-width: 100%;
+  color: #24281f;
+}
+.card-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.card-detail h3 {
+  margin: 0;
+  font:
+    1.45rem var(--display, Georgia),
+    serif;
+}
+.card-copy {
+  min-width: 0;
+}
+.card-copy a {
+  color: #215745;
+}
+.card-copy .source,
+.card-aliases {
+  font-size: 0.8rem;
+  color: #4a5441;
+}
+.card-face {
+  display: grid;
+  gap: 0.2rem;
+  width: 72px;
+  flex: 0 0 72px;
+  text-align: center;
+  font:
+    700 0.7rem system-ui,
+    sans-serif;
+  color: #6b331e;
+  background: #f9e9cc;
+  border: 2px solid currentColor;
+  border-radius: 0.5rem;
+  padding: 0.4rem;
+}
+.card-face div {
+  color: inherit;
+}
+.card-face[data-category='spell'] {
+  color: #274c68;
+  background: #e3eaf0;
+}
+.card-face[data-category='free'] {
+  color: #786322;
+  background: #f5ecc7;
+}
+.card-face[data-category='master'] {
+  color: #f5e3b2;
+  background: #34372d;
+}
+.card-face svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.book-actions {
+  display: grid;
+  justify-items: start;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+.book-actions label {
+  width: 100%;
+}
+.pending-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0;
+}
+.pending-row + .pending-row {
+  border-top: 1px solid #bfb596;
+}
+.pending-row > div {
+  margin-right: auto;
+}
+.pending-row p {
+  font-size: 0.86rem;
+}
+@media (max-width: 680px) {
+  .greed-book {
+    width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+  }
+  .book-content {
+    grid-template-columns: 1fr;
+  }
+  .book-index {
+    max-height: 28dvh;
+    border-right: none;
+    border-bottom: 1px solid #c8bea0;
+  }
+  .book-sheet {
+    max-height: none;
+    overflow: visible;
+  }
+  .book-index,
+  .book-sheet,
+  .pending-section,
+  .book-tabs,
+  .greed-book .book-header {
+    padding: 0.7rem;
+  }
+}

@@ -1,0 +1,239 @@
+import * as THREE from 'three'
+import { atlasDistricts, districtGap } from '../atlasDistricts'
+import { aspect, type Point } from '../geography'
+import { offset } from '../placeLayout'
+import { routeTo, walkable } from '../terrain'
+import { coastDistance, lakeDistance } from '../terrainField'
+import {
+  inUrbanStreet,
+  streetHalfWidth,
+  urbanLocal,
+  urbanLots,
+  urbanPoint,
+  type UrbanLot,
+} from '../urbanLayout'
+import { urbanWards, type UrbanWard } from '../urbanPlans'
+import { belongsTo, inhabitedBuildings } from '../worldBuildings'
+import { civicInterior } from '../civicInteriors'
+import { nickesSection } from '../narrativeInteriors'
+import { isExchangeBuilding } from '../exchangeInteriors'
+import { isAntokibaShop } from '../antokibaInteriors'
+import { fishShop, princessHall } from '../streetInteriors'
+import { worldSites } from '../worldPassages'
+import { addUrbanBuildings } from './urbanBuildings'
+import { box, guideSign } from './props'
+import { foundationHeight, groundHeight, worldPoint } from './terrainSurface'
+
+type Paving = { positions: number[]; colors: number[] }
+
+const paving = new THREE.MeshStandardMaterial({
+  roughness: 0.96,
+  side: THREE.DoubleSide,
+  vertexColors: true,
+})
+const metal = new THREE.MeshStandardMaterial({ color: '#475351', roughness: 0.68 })
+const lamp = new THREE.MeshStandardMaterial({
+  color: '#f5da99',
+  emissive: '#dca459',
+  emissiveIntensity: 0.55,
+})
+
+const streetBuildings = inhabitedBuildings.filter(
+  ({ label }) =>
+    isAntokibaShop(label) ||
+    isExchangeBuilding(label) ||
+    civicInterior(label) !== undefined ||
+    label === 'Marché aux poissons' ||
+    label === 'Édifice de la princesse',
+)
+const stairDepth = princessHall.stairs.tread * princessHall.stairs.count
+
+function reservedThreshold(point: Point) {
+  const cave = nickesSection(point, 1.4)
+  if (cave && cave.gap < 1.6) return true
+  return streetBuildings.some((site) => {
+    if (belongsTo(site, point)) return true
+    if (isExchangeBuilding(site.label)) {
+      const z = (point.y - site.center.y) / aspect - site.size[2] / 2
+      return z > 0 && z < 1.02 && Math.abs(point.x - site.center.x) < 2.28
+    }
+    if (isAntokibaShop(site.label) || civicInterior(site.label)) {
+      const z = (point.y - site.center.y) / aspect - site.size[2] / 2
+      return z > 0 && z < 0.6 && Math.abs(point.x - site.center.x) < 1.56
+    }
+
+    if (site.label === 'Marché aux poissons') {
+      const z = (point.y - site.center.y) / aspect - fishShop.depth / 2
+      return z > 0 && z < 0.89 && Math.abs(point.x - site.center.x) < 2.64
+    }
+    const z = (point.y - site.center.y) / aspect - princessHall.depth / 2
+    return (
+      z > 0 &&
+      z < stairDepth + 1.4 &&
+      Math.abs(point.x - site.center.x) < princessHall.stairs.width / 2 + 0.8
+    )
+  })
+}
+
+function addTile(target: Paving, corners: Point[], color: THREE.Color) {
+  if (corners.some(reservedThreshold)) return
+  for (const index of [0, 3, 1, 0, 2, 3]) {
+    const point = corners[index]
+    const vertex = worldPoint(point, foundationHeight(point) + 0.065)
+    target.positions.push(vertex.x, vertex.y, vertex.z)
+    target.colors.push(color.r, color.g, color.b)
+  }
+}
+
+function pavingMesh({ positions, colors }: Paving) {
+  const shape = new THREE.BufferGeometry()
+  shape.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+  shape.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
+  shape.computeVertexNormals()
+  const mesh = new THREE.Mesh(shape, paving.clone())
+  mesh.receiveShadow = true
+  return mesh
+}
+
+function dryGround(point: Point) {
+  return coastDistance(point) > 0.49 && lakeDistance(point) < -0.5
+}
+
+function wardTiles(ward: UrbanWard, result: Paving) {
+  const step = 0.55
+  const baseColor = new THREE.Color(ward.plan.paving)
+  for (let x = -ward.width - streetHalfWidth; x < ward.width + streetHalfWidth; x += step) {
+    for (let z = -ward.depth - streetHalfWidth; z < ward.depth + streetHalfWidth; z += step) {
+      const t = ((Math.round((z + 30) / step) % 2) * step) / 2
+      const center = offset(ward.point, x + step / 2 + t, z + step / 2)
+      if (
+        !inUrbanStreet(ward, center) ||
+        !dryGround(center) ||
+        atlasDistricts.some((district) => districtGap(district, center) < 0.05)
+      )
+        continue
+      const corners = [
+        offset(center, -step * 0.49, -step * 0.49),
+        offset(center, step * 0.49, -step * 0.49),
+        offset(center, -step * 0.49, step * 0.49),
+        offset(center, step * 0.49, step * 0.49),
+      ]
+      const [u, v] = urbanLocal(ward, center)
+      const edgeX = Math.min(Math.abs(u), Math.abs(Math.abs(u) - ward.width))
+      const edgeZ = Math.min(Math.abs(v), Math.abs(Math.abs(v) - ward.depth))
+      const sidewalk = Math.min(edgeX, edgeZ) > 1.13
+      const variation = 0.96 + 0.08 * Math.sin(x * 13 + z * 17)
+      const color = baseColor.clone().multiplyScalar(variation * (sidewalk ? 1.15 : 0.98))
+      addTile(result, corners, color)
+    }
+  }
+}
+
+function layConnector({
+  from,
+  to,
+  result,
+  color,
+}: {
+  from: Point
+  to: Point
+  result: Paving
+  color: THREE.Color
+}) {
+  const dx = to.x - from.x
+  const dz = (to.y - from.y) / aspect
+  const length = Math.hypot(dx, dz)
+  const steps = Math.ceil(length / 0.5)
+  if (!steps) return
+  const at = (fraction: number, side = 0) =>
+    offset(from, fraction * dx - (side * dz) / length, fraction * dz + (side * dx) / length)
+  for (let index = 0; index < steps; index++) {
+    const center = at((index + 0.5) / steps)
+    if (
+      !dryGround(center) ||
+      urbanWards.some((ward) => inUrbanStreet(ward, center)) ||
+      atlasDistricts.some((district) => districtGap(district, center) < 0)
+    )
+      continue
+    const a = index / steps
+    const b = (index + 1) / steps
+    const width = 0.62
+    addTile(result, [at(a, width), at(a, -width), at(b, width), at(b, -width)], color)
+  }
+}
+
+function townRoad(ward: UrbanWard, result: Paving) {
+  const previous = urbanWards.find((other) => other.town === ward.town && other !== ward)
+  const origin = ward.id.endsWith('-1') && previous ? previous.point : worldSites.get(ward.town)!
+  const path = routeTo(origin, ward.point, true)
+  if (!path) return
+  const color = new THREE.Color(ward.plan.paving).multiplyScalar(0.9)
+  let from = origin
+  for (const to of path) {
+    layConnector({ from, to, result, color })
+    from = to
+  }
+}
+
+function doorstepPaving(lot: UrbanLot, result: Paving) {
+  if (lot.entryRise) return
+  const side = lot.width / 2
+  const front = lot.depth / 2
+  const color = new THREE.Color(lot.ward.plan.paving).multiplyScalar(1.13)
+  addTile(
+    result,
+    [
+      urbanPoint(lot, -side, front),
+      urbanPoint(lot, side, front),
+      urbanPoint(lot, -side, front + 0.62),
+      urbanPoint(lot, side, front + 0.62),
+    ],
+    color,
+  )
+}
+
+function streetLamp(point: Point) {
+  const root = new THREE.Group()
+  root.position.copy(worldPoint(point, groundHeight(point)))
+  root.add(
+    box([0.29, 0.19, 0.29], metal, [0, 0.08, 0]),
+    box([0.08, 2.24, 0.08], metal, [0, 1.18, 0]),
+    box([0.31, 0.29, 0.31], lamp, [0, 2.28, 0]),
+    box([0.39, 0.095, 0.39], metal, [0, 2.47, 0]),
+  )
+  return root
+}
+
+function squareFurniture(root: THREE.Group, ward: UrbanWard) {
+  for (const side of [-1, 1]) {
+    const position = offset(ward.point, side * 2.2, -2.02)
+    if (!reservedThreshold(position) && walkable(position, true)) root.add(streetLamp(position))
+  }
+  const position = offset(ward.point, -2.05, 2.23)
+  if (reservedThreshold(position) || !walkable(position, true)) return
+  const sign = guideSign({ label: ward.name, arrow: '↑', width: 2.45, color: '#514d42' })
+  const reverse = sign.children.at(-1)!.clone()
+  reverse.position.z *= -1
+  reverse.rotation.y = Math.PI
+  sign.add(reverse)
+  sign.position.copy(worldPoint(position))
+  root.add(sign)
+}
+
+export function addUrbanStreets(scene: THREE.Scene) {
+  const lots = urbanLots()
+  for (const ward of urbanWards) {
+    const blocks = lots.filter((lot) => lot.ward === ward)
+    const root = new THREE.Group()
+    root.name = ward.plan.name + ' · ' + ward.name
+    root.userData.urbanWard = ward.id
+    const result: Paving = { positions: [], colors: [] }
+    wardTiles(ward, result)
+    townRoad(ward, result)
+    for (const lot of blocks) doorstepPaving(lot, result)
+    root.add(pavingMesh(result))
+    addUrbanBuildings(root, blocks)
+    squareFurniture(root, ward)
+    scene.add(root)
+  }
+}

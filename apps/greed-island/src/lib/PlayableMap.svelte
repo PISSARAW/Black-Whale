@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { atlasHeight, atlasWidth, coastPath, lakePath, mapPercent } from './geography'
+  import { atlasHeight, atlasWidth, cityTrailMapPoints, coastPath, lakePath, mapPercent } from './geography'
   import { mapPlaces, placeIds, places, type PlaceId } from './island'
   import SectorPicker from './SectorPicker.svelte'
   import type { Point } from './terrain'
@@ -31,6 +31,9 @@
     <svg viewBox={`0 0 ${atlasWidth} ${atlasHeight}`} aria-hidden="true">
       <path d={coastPath} class="coast" />
       <path d={lakePath} class="lake" />
+      {#each cityTrailMapPoints as points (points)}
+        <polyline {points} class="city-trail" />
+      {/each}
     </svg>
     {#if onTerrain}
       <button
@@ -119,6 +122,13 @@
     fill: #2a687c;
     stroke: #b0bf95;
     stroke-width: 2;
+  }
+  .city-trail {
+    fill: none;
+    stroke: #f3d9a8;
+    stroke-width: 3;
+    stroke-dasharray: 6 4;
+    stroke-linejoin: round;
   }
   .north {
     position: absolute;

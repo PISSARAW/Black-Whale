@@ -6,6 +6,7 @@ import {
   dorias,
   easternIslet,
   eastMarker,
+  hisokaBank,
   lakeOverlook,
   limeiro,
   northernCape,
@@ -117,6 +118,13 @@ const landmarks = {
     placement: 'Emplacement proposé',
     description:
       'Le ballon en cœur indique l’entrée de la ville de l’amour. Le manga ne situe pas Aiai sur la carte.',
+  },
+  hisoka: {
+    ...hisokaBank,
+    name: 'Rive où le groupe retrouve Hisoka',
+    shortName: 'Rive de Hisoka',
+    placement: 'Emplacement proposé',
+    description: 'Au-delà de la promenade d’Aiai, le sentier longe la lisière et rejoint le plan d’eau.',
   },
   bunzen: {
     ...bunzen,

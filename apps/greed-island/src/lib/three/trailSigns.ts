@@ -10,6 +10,12 @@ type Marker = { point: Point; outbound: string; inbound: string; direction: Poin
 
 const markers: Marker[] = [
   {
+    point: { x: 84.4, y: 505.2 },
+    direction: { x: 0.32, y: 0.94 },
+    outbound: 'Rive de Hisoka',
+    inbound: 'Promenade d’Aiai',
+  },
+  {
     point: { x: 122, y: 485 },
     direction: { x: 0, y: 1 },
     outbound: 'Vers Aiai',

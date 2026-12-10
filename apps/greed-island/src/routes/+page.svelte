@@ -15,8 +15,9 @@
   import { presentRival } from '$lib/cards/effects/spellManifestations'
   import { resolveAttack } from '$lib/cards/spellAttacks'
   import { replaceState } from '$app/navigation'
+  import GameMenu from '$lib/GameMenu.svelte'
   import ExpeditionHeader from '$lib/ExpeditionHeader.svelte'
-  import FieldNotice from '$lib/cards/effects/FieldNotice.svelte'
+  import WorldNotices from '$lib/WorldNotices.svelte'
   import CharacterMenu from '$lib/CharacterMenu.svelte'
   import ExpeditionCollection from '$lib/ExpeditionCollection.svelte'
   import IslandScene from '$lib/IslandScene.svelte'
@@ -38,7 +39,9 @@
   import { visitDestination, worldSites } from '$lib/worldPassages'
   import { portOffice } from '$lib/civicInteriors'
   import { recoverExpedition, persistExpedition } from '$lib/expeditionStorage'
+  import { ignoreGameKey, isEditing } from '$lib/gameKeys'
   import './island.css'
+  import './interface.css'
 
   const defaultCharacter = tourCharacters[0]
   const departure = startExpedition().position
@@ -60,7 +63,8 @@
   let fieldOpen = $state(false)
   let cardCue = $state.raw<CardCue>()
   let fieldPanel = $state<FieldControls>()
-  let fieldAtSite = $state(false)
+  let paused = $state(false)
+  let menuInitial = $state<'pause' | 'atlas'>('pause')
   let sectorView = $state<SectorSession>()
   let sectorArtifact = $state.raw<FieldProp>()
   const stage: CardStage = { revision: () => cardCue?.at,
@@ -105,6 +109,10 @@
       ({ entry, point }) => entry === localVisit && distance(expedition.position, point) < 2.45,
     ),
   )
+  let locationName = $derived(sector?.name ?? interior ?? landmark?.label ?? ward?.name ?? place?.name ?? 'En exploration')
+  let region = $derived(!sector ? ward?.plan.name : undefined)
+  let waypoint = $derived(destination ?? (cardSite ? worldSites.get(cardSite) : undefined))
+  let route = $derived(waypoint ? Math.atan2(waypoint.x - expedition.position.x, (expedition.position.y - waypoint.y) / (3 / 2)) : undefined)
   let liveSite = $derived(sector?.id ?? localVisit)
   let spellContext = $derived({
     book,
@@ -219,7 +227,7 @@
   async function showExploration(active: boolean) {
     exploring = active
     heading = 0
-    if (!active) { feedback = undefined; fieldOpen = false }
+    if (!active) { feedback = undefined; fieldOpen = paused = false }
     await tick()
     title?.focus()
   }
@@ -247,7 +255,7 @@
   const useArtifact = (artifact: FieldProp) => fieldPanel?.inspect(artifact)
 
   function openBook() {
-    fieldOpen = fieldAtSite = false
+    fieldOpen = false
     bookOpen = true
     if (!book.outside) stage.emit('book')
   }
@@ -257,23 +265,54 @@
       visitSector(id)
       delete book.field.fields.passage
     } else openSector(id)
-    bookOpen = fieldOpen = fieldAtSite = false
+    bookOpen = fieldOpen = false
   }
   function showSite(id: string) {
     cardSite = id
   }
 
-  function toggleBook(event: KeyboardEvent) {
-    if (!exploring || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return
-    if (event.key.toLowerCase() !== 'b') return
-    if (event.target instanceof Element && event.target.closest('input, select, textarea')) return
+  function openMenu(page: 'pause' | 'atlas' = 'pause') {
+    menuInitial = page
+    fieldOpen = false
+    paused = true
+  }
+
+  function toggleMap() {
+    if (bookOpen) return
+    const plan = playArea?.querySelector<HTMLDetailsElement>('.map-panel')
+    if (!plan) { openMenu('atlas'); return }
+    fieldOpen = false
+    if (document.pointerLockElement) document.exitPointerLock()
+    plan.open = !plan.open
+    if (plan.open) plan.querySelector('summary')?.focus()
+    else playArea?.querySelector('canvas')?.focus()
+  }
+
+  function escapePlay(event: KeyboardEvent) {
+    if (document.querySelector('dialog[open]') || document.pointerLockElement) return
     event.preventDefault()
-    if (bookOpen) bookOpen = false
-    else openBook()
+    if (fieldPanel?.cancelInteraction()) return
+    if (playArea?.querySelector('.map-panel[open]')) toggleMap()
+    else openMenu()
+  }
+
+  function shortcuts(event: KeyboardEvent) {
+    if (!exploring || ignoreGameKey(event)) return
+    const key = event.key.toLowerCase()
+    if (key === 'escape') return escapePlay(event)
+    if (isEditing(event.target) || (!bookOpen && document.querySelector('dialog[open]'))) return
+    if (key === 'b') {
+      event.preventDefault()
+      if (bookOpen) bookOpen = false
+      else openBook()
+    } else if (key === 'm') {
+      event.preventDefault()
+      toggleMap()
+    }
   }
 
   function travel(destination: Point) {
-    fieldOpen = fieldAtSite = false
+    fieldOpen = false
     if (sector) void leaveSector()
     const target = safeArrival(destination, expedition.bridgeOpen)
     if (scene) scene.relocateWithCard(target)
@@ -342,6 +381,7 @@
   }
 
   function restart() {
+    if (sector) void leaveSector()
     expedition = startExpedition()
     selection = defaultCharacter.id
     notice = ''
@@ -349,19 +389,13 @@
     bookOpen = fieldOpen = false
     cardCue = undefined
     void showExploration(false)
-  }
-</script>
-
+  }</script>
 <svelte:head>
   <title>Explore Greed Island</title>
-  <meta
-    name="description"
-    content="Explore Greed Island en 3D, de la prairie de Shiso au château de Limeiro."
-  />
+  <meta name="description" content="Explore Greed Island en 3D, de la prairie de Shiso au château de Limeiro." />
   <meta name="theme-color" content="#111a1b" />
 </svelte:head>
-<svelte:window onkeydown={toggleBook} />
-
+<svelte:window onkeydown={shortcuts} />
 <BookDrawer
   bind:open={bookOpen}
   {book}
@@ -370,7 +404,6 @@
   report={reportCard}
   heal={() => scene?.healPlayer() ?? false}
 />
-
 {#snippet siteCardActivities()}
   {#if liveSite}
     <CardActivities {book} site={liveSite} city={activeCity} now={clock} {stage}
@@ -378,38 +411,35 @@
   {/if}
 {/snippet}
 {#snippet fieldControls()}
-  <FieldControls bind:this={fieldPanel} bind:open={fieldOpen} bind:showActivities={fieldAtSite}
+  <FieldControls bind:this={fieldPanel} bind:open={fieldOpen}
     context={spellContext} report={reportCard} nearby={nearArtifact} message={cardMessage}
     activities={liveSite ? siteCardActivities : undefined} heal={() => scene?.healPlayer() ?? false} />
 {/snippet}
-
-<ExpeditionHeader {exploring} {book} {openBook}>
-  {#if exploring && !book.outside}
-    <IslandSound bind:this={sound} position={expedition.position} {heading} {playArea} />
-  {/if}
-</ExpeditionHeader>
-
-<main class="shell" aria-busy={!ready}>
-  <div class="intro">
-    <div>
-      <h1 bind:this={title} tabindex="-1">Greed <em>Island</em></h1>
-      <p>Pars de Shiso et découvre les villes de Greed Island.</p>
-    </div>
-    {#if exploring && !book.outside}
-      <p class="controls">
-        <kbd>Z</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> Se déplacer
-        <span aria-hidden="true">·</span> Souris pour regarder
-        <span aria-hidden="true">·</span> <kbd>E</kbd> Interagir <span aria-hidden="true">·</span>
-        <kbd>F</kbd> Cartes en main · <kbd>B</kbd> Book
-      </p>
-      <p class="pointer-controls">Glisse sur la vue pour orienter la caméra.</p>
+<main class="game-shell" class:playing={exploring} aria-busy={!ready}>
+  {#if exploring}
+    <h1 class="game-title" bind:this={title} tabindex="-1">Greed Island</h1>
+    <ExpeditionHeader location={book.outside ? 'Hors de Greed Island' : locationName} {region}
+      heading={!sector && !book.outside ? Math.PI - heading : undefined} {route} pending={book.pending.length}
+      onPause={() => openMenu()} onMap={toggleMap} onBook={openBook}>
+      {#if !book.outside && !sector}
+        <IslandSound bind:this={sound} position={expedition.position} {heading} {playArea} />
+      {/if}
+    </ExpeditionHeader>
+    <GameMenu bind:open={paused} initial={menuInitial} onCharacter={() => showExploration(false)} onRestart={restart} onBook={openBook} resumeFocus={() => playArea?.querySelector('canvas')?.focus()}>
+      {#snippet journal()}
+        {#if !sector}<p>{describePlace(nearby, expedition)}</p>{/if}
+        <ExpeditionCollection {expedition} {feedback} onOpenBook={() => { paused = false; openBook() }} />
+      {/snippet}
+      {#snippet map()}
+        {#if sector}<a class="world-button" href="./cartographie/secteurs.html?lieu={sector.id}" target="_blank" rel="noreferrer">Plan · {sector.name}</a>{/if}
+      {/snippet}
+    </GameMenu>
+    {#if !fieldOpen}
+      <WorldNotices message={cardMessage} warning={notice} bind:site={cardSite} onClear={() => delete book.field.fields['repère-sort']} />
     {/if}
-  </div>
-
-  {#if exploring}<FieldNotice message={fieldOpen ? '' : cardMessage} bind:site={cardSite} onClear={() => delete book.field.fields['repère-sort']} />{/if}
-
+  {/if}
   {#if book.outside && exploring && !((cardCue?.spell?.exits || cardCue?.id === '266') && clock < (cardCue?.wallAt ?? 0) + 1450)}
-    <section class="collection" aria-label="Hors de Greed Island">
+    <section class="collection outside-screen" aria-label="Hors de Greed Island">
       <h2>Hors de Greed Island</h2>
       <p>Ton classeur est sauvegardé. Reviens par la console pour reprendre l’expédition.</p>
       <RewardCase {book} report={reportCard} />
@@ -422,13 +452,13 @@
         }}>Reprendre depuis Shiso</button
       >
     </section>
-  {:else if sector}
+  {:else if exploring && sector}
     {#key sector.id}
       <SectorSession
         bind:this={sectorView}
         entry={sector}
         {character}
-        bookOpen={bookOpen || fieldOpen || book.outside}
+        bookOpen={bookOpen || fieldOpen || paused || book.outside}
         {fieldControls}
         {cardCue}
         {book}
@@ -436,65 +466,35 @@
         onArtifact={(artifact) => (sectorArtifact = artifact)}
         onChoose={openSector}
         onLeave={leaveSector}
-      >
-        {#snippet activities()}
-          {#if !fieldAtSite}{@render siteCardActivities()}{/if}
-        {/snippet}
-      </SectorSession>
+      />
     {/key}
   {:else if exploring}
-    <div class="layout">
-      <section class="island-panel" aria-label="Exploration de l’île" bind:this={playArea}>
-        <IslandScene
-          bind:this={scene}
-          bookOpen={bookOpen || fieldOpen || book.outside}
-          {fieldControls}
-          {cardCue}
-          {nearArtifact}
-          onArtifactUse={useArtifact}
-          {character}
-          {expedition}
-          {destination}
-          onDestinationRead={() => (destination = undefined)}
-          {action}
-          effect={feedback}
-          bind:heading
-          onFootstep={(contact) => sound?.footstep(contact)}
-          onNenSong={() => sound?.playCue('nen-song', () => {})}
-          onMove={move}
-          onInteract={interact}
-          onBlocked={(message) => (notice = message)}
-          onSector={openSector}
-        />
-        <div class="location">
-          <div class="location-copy" aria-live="polite">
-            <h2>{interior ?? landmark?.label ?? ward?.name ?? place?.name ?? 'En exploration'}</h2>
-            {#if place}<p class="placement">{place.placement}</p>{/if}
-            <p>{ward && !landmark ? ward.plan.name : describePlace(nearby, expedition)}</p>
-            {#if notice}<p class="notice">{notice}</p>{/if}
-          </div>
-          <div class="location-actions">
-            <button type="button" class="restart" onclick={() => showExploration(false)}>
-              Changer de personnage
-            </button>
-          </div>
-        </div>
-        {#if !fieldAtSite}{@render siteCardActivities()}{/if}
-      </section>
-
-      <ExpeditionCollection
+    <section class="island-panel" aria-label="Exploration de l’île" bind:this={playArea}>
+      <IslandScene
+        bind:this={scene}
+        bookOpen={bookOpen || fieldOpen || paused || book.outside}
+        {fieldControls}
+        {cardCue}
+        {nearArtifact}
+        onArtifactUse={useArtifact}
+        {character}
         {expedition}
-        {feedback}
-        onOpenBook={openBook}
-        onRestart={restart}
+        {destination}
+        onDestinationRead={() => (destination = undefined)}
+        {action}
+        effect={feedback}
+        bind:heading
+        onFootstep={(contact) => sound?.footstep(contact)}
+        onNenSong={() => sound?.playCue('nen-song', () => {})}
+        onMove={move}
+        onInteract={interact}
+        onBlocked={(message) => (notice = message)}
+        onSector={openSector}
       />
-    </div>
+    </section>
   {:else}
     <CharacterMenu
-      bind:selection
-      {character}
-      resume={hasProgress}
-      onStart={() => showExploration(true)}
+      bind:title bind:selection {character} resume={hasProgress} onStart={() => showExploration(true)}
     />
   {/if}
 </main>

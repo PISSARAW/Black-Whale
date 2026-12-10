@@ -1,17 +1,19 @@
 .greed-book {
   box-sizing: border-box;
-  width: min(940px, calc(100vw - 2rem));
+  width: min(1080px, calc(100vw - 1.4rem));
   max-width: none;
-  max-height: min(760px, calc(100dvh - 2rem));
+  max-height: min(850px, calc(100dvh - 1.4rem));
   padding: 0;
   color: #24281f;
   border: 1px solid #b19d69;
-  border-radius: 0.85rem;
-  background: #f2ecda;
+  border-radius: .35rem;
+  color-scheme: light;
+  background: #f0eddd;
   box-shadow: 0 1.5rem 5rem #0008;
 }
 .greed-book::backdrop {
-  background: #0c1516c9;
+  background: #101710b8;
+  backdrop-filter: blur(7px);
 }
 .greed-book button,
 .card-activity button {
@@ -44,7 +46,7 @@
 }
 .greed-book .book-header {
   color: #f9edd4;
-  background: #263d36;
+  background: #1b261e;
   display: flex;
   justify-content: space-between;
   align-items: start;
@@ -56,6 +58,8 @@
   margin: 0;
   font-family: var(--display, Georgia), serif;
 }
+.greed-book .book-header h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 400; line-height: 1; }
+.greed-book .book-header p { color: #e9c79d; font-size: .82rem; }
 .greed-book p,
 .card-activity p {
   margin: 0.45rem 0;
@@ -74,9 +78,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  padding: 0.75rem 1.3rem;
+  padding: 0.65rem 1.3rem;
   border-bottom: 1px solid #c8bea0;
 }
+.book-tabs { background: #e7e1ca; }
+.greed-book .book-tabs button { border-color: transparent; background: transparent; }
+.greed-book .book-tabs button[aria-pressed='true'] { background: #304638; color: #fffbed; }
 .book-footer {
   border-top: 1px solid #c8bea0;
   border-bottom: none;

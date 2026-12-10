@@ -14,7 +14,7 @@ export function installProbe(filename) {
     Object.assign(window, { cardAudit: {
       reset(data: { id: string; key: number; book: typeof expedition.book; site?: string }) {
         window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
-        fieldOpen = bookOpen = false
+        fieldOpen = bookOpen = paused = false
         sector = undefined
         destination = undefined
         auditFocus = undefined

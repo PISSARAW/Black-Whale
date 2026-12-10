@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { NEN_PRESENTATION } from '../../../../../packages/nen-engine/src/presentation'
 import { renFragmentShader, renVertexShader } from '../../../../web/src/lib/tour/auraShaders'
 import { wrapInAura } from '../../../../web/src/lib/tour/humanAuraSkin'
+import { castAuraColour } from '../cast/ten'
 
 // The shared factory constructs its meshes using the caller's Three.js module.
 const wrapIslandAura = wrapInAura as unknown as (
@@ -10,21 +11,10 @@ const wrapIslandAura = wrapInAura as unknown as (
   options: Parameters<typeof wrapInAura>[2],
 ) => THREE.Mesh[]
 
-// The island roster uses the same character colours as Clash's auraColours.ts.
-const colours: Readonly<Record<string, string>> = {
-  'biscuit-krueger': '#a855f7',
-  'leorio-paradinight': '#facc15',
-  hanzo: '#a855f7',
-  kurapika: '#e8d44d',
-  melody: '#facc15',
-}
-
-export function clashColour(id: string) {
-  return colours[id] ?? '#fffff0'
-}
+export { castAuraColour as clashColour }
 
 export function clashAura(root: THREE.Group, body: THREE.Group, character: string) {
-  const colour = clashColour(character)
+  const colour = castAuraColour(character)
   const rim = wrapIslandAura(THREE, body, {
     colour: Number.parseInt(colour.slice(1), 16),
     level: 'ten',

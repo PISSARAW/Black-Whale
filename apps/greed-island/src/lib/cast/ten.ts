@@ -1,7 +1,7 @@
 import type { CastCharacter } from './types'
 import {
   CATEGORY_AURA_COLOURS,
-  fighterAuraHex,
+  fighterAuraColour,
   type NenCategory,
 } from '../../../../web/src/lib/fighting/auraColours'
 import { castClashDefinition } from './clashIdentity'
@@ -29,11 +29,14 @@ const islandCategories: Readonly<Partial<Record<string, NenCategory>>> = {
   pakunoda: 'specialist',
 }
 
-export function castAuraHex(identity: string) {
+export function castAuraColour(identity: string) {
   const definition = castClashDefinition(identity)
-  if (definition) return fighterAuraHex(definition.id)
-  const colour = CATEGORY_AURA_COLOURS[islandCategories[identity] ?? 'unknown']
-  return Number.parseInt(colour.slice(1), 16)
+  if (definition) return fighterAuraColour(definition.id)
+  return CATEGORY_AURA_COLOURS[islandCategories[identity] ?? 'unknown']
+}
+
+export function castAuraHex(identity: string) {
+  return Number.parseInt(castAuraColour(identity).slice(1), 16)
 }
 
 const usersOutsideTheGame = new Set([

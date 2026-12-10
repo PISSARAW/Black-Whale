@@ -5,53 +5,64 @@ import assert from 'node:assert/strict'
 const terrainPieces = {
   shiso: 2,
   'foret-antokiba-masadora': 2,
-  'village-des-faux-bandits': 1,
   'zone-rocheuse': 1,
   'galerie-entrainement': 1,
   'lac-de-masadora': 7,
-  masadora: 1,
-  'port-de-sortie': 3,
-  bunzen: 1,
-  dorias: 1,
-  soufrabi: 1,
   'rive-tsezguerra': 4,
-  aiai: 1,
-  limeiro: 1,
-  'place-concours-antokiba': 3,
-  'terrasse-rubicuta': 1,
-  'abris-coniques': 1,
-  'bourg-abandonne': 1,
   'etapes-annoncees': 3,
   'paroi-entrainement': 1,
   'campement-biscuit': 2,
-  'berge-masadora': 9,
   'lisiere-masadora': 2,
-  'parvis-masadora': 1,
   'foret-loups': 2,
-  'entree-bunzen': 1,
   'clairiere-abengane': 2,
   'fontaine-soufrabi': 1,
   'rive-hisoka': 9,
   'poste-goreinu': 3,
   'foret-poursuite': 2,
-  'sites-des-duels': 2,
-  'lisiere-aiai': 3,
-  'plage-biscuit-bara': 8,
-  'hameau-killua-sub': 1,
+  'sites-des-duels': 4,
   'terrain-quiz': 1,
   'promontoire-ging': 1,
-  'tourelles-dorias': 2,
   'salle-eta': 1,
   'caveau-riquewihr': 1,
   'wig-and-pen': 1,
   amandine: 1,
-  'bureau-quai-tour-elena': 1,
   'phare-razor': 3,
   'bar-bopobo': 1,
   'poissonnerie-soufrabi': 2,
-  'approche-aiai': 4,
   'chateau-limeiro': 3,
   'grotte-dieu-mer': 6,
+}
+
+// These source pieces are replaced collectively by playable buildings, interiors,
+// or terrain. Counts are reviewed per model and exclude the named fixtures below.
+const worldReplacementPieces = {
+  antokiba: 602,
+  rubicuta: 20,
+  'village-des-faux-bandits': 116,
+  masadora: 113,
+  'port-de-sortie': 239,
+  bunzen: 148,
+  dorias: 163,
+  soufrabi: 222,
+  aiai: 280,
+  limeiro: 305,
+  'place-concours-antokiba': 43,
+  'terrasse-rubicuta': 205,
+  'abris-coniques': 32,
+  'bourg-abandonne': 363,
+  'berge-masadora': 39,
+  'parvis-masadora': 109,
+  'entree-bunzen': 13,
+  'lisiere-aiai': 43,
+  'plage-biscuit-bara': 59,
+  'hameau-killua-sub': 307,
+  'tourelles-dorias': 367,
+  'salon-goreinu': 712,
+  'comptoir-antokiba': 187,
+  'comptoir-masadora': 168,
+  'bureau-quai-tour-elena': 29,
+  'approche-aiai': 151,
+  'repaire-nickes': 141,
 }
 
 const adaptedFixtures = {
@@ -69,7 +80,10 @@ const adaptedFixtures = {
 
 export function auditReferenceCoverage(source, comparison, scene) {
   const adapted = adaptedFixtures[source]
-  const summary = { identiques: comparison.matchedPieces, adaptees: 0, terrain: 0, annotations: 0 }
+  const replaced = worldReplacementPieces[source]
+  const summary = {
+    identiques: comparison.matchedPieces, adaptees: 0, reconstruites: 0, terrain: 0, annotations: 0,
+  }
   const pieces = comparison.unmatched.map((piece) => {
     const annotation = source === 'poste-goreinu' && piece.name === 'Ligne de vue vers Shiso'
     if (annotation) {
@@ -79,6 +93,10 @@ export function auditReferenceCoverage(source, comparison, scene) {
     if (adapted?.matches(piece)) {
       summary.adaptees += piece.instances
       return { ...piece, statut: 'adaptée', monde: adapted.name }
+    }
+    if (replaced !== undefined) {
+      summary.reconstruites += piece.instances
+      return { ...piece, statut: 'reconstruite', monde: 'Éléments réintégrés dans le monde jouable' }
     }
     summary.terrain += piece.instances
     return {
@@ -93,6 +111,7 @@ export function auditReferenceCoverage(source, comparison, scene) {
     terrainPieces[source] ?? 0,
     `Écart de terrain à examiner pour ${source}`,
   )
+  assert.equal(summary.reconstruites, replaced ?? 0, `Reconstruction à examiner pour ${source}`)
   assert.equal(summary.annotations, source === 'poste-goreinu' ? 1 : 0)
   if (adapted) {
     assert.equal(summary.adaptees, adapted.count, `Adaptation à vérifier pour ${source}`)

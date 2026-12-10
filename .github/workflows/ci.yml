@@ -351,14 +351,33 @@ jobs:
           cache-from: type=gha,scope=migrate
           cache-to: type=gha,scope=migrate,mode=max
 
+      - name: Build Greed Island image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infrastructure/docker/Dockerfile.greed-island
+          push: false
+          load: true
+          tags: black-whale/greed-island:ci
+          cache-from: type=gha,scope=greed-island
+          cache-to: type=gha,scope=greed-island,mode=max
+
+      - name: Smoke-test Greed Island
+        run: |
+          set -eu
+          docker run -d --name greed-island-smoke -p 127.0.0.1:3004:3004 black-whale/greed-island:ci
+          trap 'docker logs greed-island-smoke; docker rm -f greed-island-smoke' EXIT
+          curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:3004/ -o greed-island.html
+          grep -q '<title>Explore Greed Island</title>' greed-island.html
+
       # The images were slimmed by listing what the runtime opens rather than
       # copying the checkout. That is only true for as long as nobody adds a
       # `COPY . .` back, so it is asserted rather than trusted.
       - name: The runtime images carry no sources
         run: |
           set -eu
-          for image in black-whale/web:ci black-whale/admin:ci; do
-            if docker run --rm --entrypoint sh "$image" -c 'ls apps/*/src' >/dev/null 2>&1; then
+          for image in black-whale/web:ci black-whale/admin:ci black-whale/greed-island:ci; do
+            if docker run --rm --entrypoint sh "$image" -c 'test -d ./src || ls -d apps/*/src' >/dev/null 2>&1; then
               echo "$image still ships application sources" >&2
               exit 1
             fi

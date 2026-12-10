@@ -82,3 +82,9 @@ admin.{$DOMAIN} {
 		import client_ip
 	}
 }
+
+greed-island.{$DOMAIN} {
+	import security_headers
+	encode zstd gzip
+	reverse_proxy greed-island:3004
+}

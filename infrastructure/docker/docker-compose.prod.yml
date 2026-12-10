@@ -134,6 +134,21 @@ services:
     depends_on:
       migrate: { condition: service_completed_successfully }
 
+  greed-island:
+    <<: *app
+    image: black-whale/greed-island:${IMAGE_TAG:-dev}
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.greed-island
+    environment:
+      ORIGIN: https://greed-island.${DOMAIN:?Set DOMAIN in .env.production}
+    expose: ['3004']
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:3004/]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
   backup:
     restart: unless-stopped
     image: black-whale/backup:${IMAGE_TAG:-dev}

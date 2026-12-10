@@ -1,0 +1,28 @@
+FROM node:20-alpine AS workspace
+RUN corepack enable
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json ./
+COPY apps/greed-island/package.json ./apps/greed-island/
+
+FROM workspace AS builder
+RUN pnpm --filter @black-whale/greed-island install --frozen-lockfile
+COPY apps/greed-island ./apps/greed-island
+COPY apps/web/src/lib/tour/humanAuraSkin.ts apps/web/src/lib/tour/auraShaders.ts ./apps/web/src/lib/tour/
+COPY packages/nen-engine ./packages/nen-engine
+COPY docs/greed-island-cartes ./docs/greed-island-cartes
+RUN pnpm --filter @black-whale/greed-island build
+
+FROM workspace AS dependencies
+RUN pnpm --filter @black-whale/greed-island install --frozen-lockfile --prod --ignore-scripts
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+COPY --from=dependencies /app/node_modules ./node_modules
+COPY --from=dependencies /app/apps/greed-island/node_modules ./apps/greed-island/node_modules
+COPY --from=builder /app/apps/greed-island/build ./apps/greed-island/build
+COPY --from=workspace /app/apps/greed-island/package.json ./apps/greed-island/package.json
+
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3004
+EXPOSE 3004
+USER node
+CMD ["node", "apps/greed-island/build"]

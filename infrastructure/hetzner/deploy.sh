@@ -100,7 +100,7 @@ prune_old_release_images() {
     keep_tags="$keep_tags $history_tags"
   fi
 
-  for repository in web admin migrate backup; do
+  for repository in web admin migrate backup greed-island; do
     docker image ls "black-whale/$repository" --format '{{.Repository}}:{{.Tag}}' |
       while IFS= read -r image; do
         [ -n "$image" ] || continue

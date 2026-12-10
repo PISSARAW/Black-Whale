@@ -20,12 +20,13 @@ This deployment targets a Debian 12 or Ubuntu 24.04 Hetzner Cloud server with Do
 
 ## 1. Server and DNS
 
-Create a server with at least 2 vCPU, 4 GB RAM, and 40 GB disk. Attach an SSH key and enable Hetzner backups or snapshots. In the Hetzner Cloud Firewall, allow inbound TCP 22 from trusted administrator IPs, TCP 80 and TCP/UDP 443 from anywhere. Do not expose ports 3000-3002, 5432, or 6379.
+Create a server with at least 2 vCPU, 4 GB RAM, and 40 GB disk. Attach an SSH key and enable Hetzner backups or snapshots. In the Hetzner Cloud Firewall, allow inbound TCP 22 from trusted administrator IPs, TCP 80 and TCP/UDP 443 from anywhere. Do not expose ports 3000-3002, 3004, 5432, or 6379.
 
 Point these DNS records to the server before starting Caddy:
 
 - `example.com`
 - `admin.example.com`
+- `greed-island.example.com`
 
 Install Docker Engine and its Compose plugin from Docker's official Debian/Ubuntu repository. Add the deployment user to the `docker` group, clone the repository, and keep the checkout under a dedicated directory such as `/opt/black-whale`.
 

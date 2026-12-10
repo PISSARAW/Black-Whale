@@ -33,3 +33,7 @@ Les positions dans le manga comptent les planches depuis le début de chaque cha
 Les OVA montrent des parois de gymnase blondes à orangées, des panneaux hauts plus clairs, un plafond sombre et des luminaires en rangées. En 2011, le bois du sol est ambré, avec reflets allongés et joints parallèles, puis le jeu est cadré sous des cônes de lumière. Le contraste de l’embrasure chaude, de la maçonnerie bleue et de l’horizon progressant vers l’aube vient de la séquence de la lanterne. La pierre irrégulière de la falaise et les surfaces appareillées du fort se distinguent à la silhouette et au rythme des joints.
 
 Les vues permettent de comparer la hauteur de la lanterne au volume arrière, le débord de la toiture au rythme des travées et les équipements à la taille des personnages. Les dimensions absolues, les faces arrière, le nombre exact de salles et l’orientation du complexe au compas restent indéterminés. Le lever du soleil donne un repère de mise en scène local autour du belvédère et de la mer.
+
+## Sentier jouable depuis Soufrabi
+
+Depuis le quai, le sentier longe la baie puis tourne au pied du promontoire pour rejoindre le perron. L’entrée du gymnase se poursuit à pied depuis ce palier. Le tracé détaillé et la position des panneaux sont des choix de reconstruction.

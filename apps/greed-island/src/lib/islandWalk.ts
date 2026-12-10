@@ -15,6 +15,7 @@ import {
   masadora,
   masadoraPortTrail,
   port,
+  razorLighthouseApproach,
   rubicuta,
   rubicutaTerraceArrival,
   rubicutaDoriasTrail,
@@ -23,6 +24,7 @@ import {
   shisoRubicutaTrail,
   soufrabi,
   soufrabiCoastalArrival,
+  soufrabiRazorTrail,
   wolfForestCrossing,
   type Point,
 } from './geography'
@@ -67,6 +69,10 @@ const regionalTrails = [
     points: aiaiHisokaTrail,
     stops: { '23': 0, 'aiai-gate': 1, '69': aiaiHisokaTrail.length - 1 },
   },
+  {
+    points: soufrabiRazorTrail,
+    stops: { '22': 0, '67': soufrabiRazorTrail.length - 1 },
+  },
 ] satisfies { points: Point[]; stops: Partial<Record<string, number>> }[]
 
 export function walkingPace(point: Point, travellingByVehicle = false) {
@@ -86,6 +92,7 @@ const trailArrivals: Partial<Record<string, Partial<Record<string, Point>>>> = {
   '22': { Aiai: aiaiPromenadeArrival },
   '23': { Dorias: doriasTrailArrival, Soufrabi: soufrabiCoastalArrival },
   '58': { Aiai: aiaiPromenadeArrival },
+  '67': { Soufrabi: soufrabiCoastalArrival },
   '69': { Aiai: aiaiPromenadeArrival },
   'aiai-gate': { Dorias: doriasTrailArrival, Soufrabi: soufrabiCoastalArrival },
 }
@@ -103,11 +110,17 @@ export function guidedMapArrival(from: Point, to: Point) {
   if (stop === '23' || stop === 'aiai-gate') return { point: to, town: '22' }
 }
 
+const trailLandmarks = [
+  { center: razorLighthouseApproach, radius: 1.6, id: '67' },
+  { center: wolfForestCrossing, radius: 1, id: '53' },
+  { center: hisokaBank, radius: 1.4, id: '69' },
+  { center: doriasWoodsCrossing, radius: 1, id: '58' },
+  { center: aiaiPromenadeGate, radius: 0.25, id: 'aiai-gate' },
+]
+
 function trailStop(point: Point, town: string | undefined) {
-  if (distance(point, wolfForestCrossing) < 1) return '53'
-  if (distance(point, hisokaBank) < 1.4) return '69'
-  if (distance(point, doriasWoodsCrossing) < 1) return '58'
-  if (distance(point, aiaiPromenadeGate) < 0.25) return 'aiai-gate'
+  const landmark = trailLandmarks.find(({ center, radius }) => distance(point, center) < radius)
+  if (landmark) return landmark.id
   if (distance(point, doriasTrailArrival) < 1 || distance(point, worldSites.get('57')!) < 1.4)
     return '21'
   if (inShiso(point)) return '11'

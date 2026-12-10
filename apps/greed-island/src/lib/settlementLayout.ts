@@ -7,6 +7,7 @@ import {
   masadora,
   mapPoint,
   port,
+  razorPromontory,
   soufrabi,
   type Point,
 } from './geography'
@@ -51,7 +52,7 @@ function district(center: Point, style: Building['style'], blocks: Block[]): Bui
 }
 
 export const razorGymSite: Building = {
-  center: offset(soufrabi, 10.1, -12.7),
+  center: razorPromontory,
   size: [razorGym.width, razorGym.towerHeight, razorGym.depth],
   kind: 'lighthouse',
   style: 'sea',

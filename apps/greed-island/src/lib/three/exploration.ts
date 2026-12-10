@@ -151,6 +151,7 @@ export async function startExploration({
   const cameraOffset = new THREE.Vector3()
   const contactPoint = new THREE.Vector3()
   let path: Point[] = []
+  let detourAvailable = true
   let inGallery = false
   let inVisit = false
   let eyeY = 0
@@ -163,7 +164,6 @@ export async function startExploration({
   let time = 0
   let accumulator = 0
   let currentBridge = readExpedition().bridgeOpen
-
   function resize() {
     const { clientWidth, clientHeight } = canvas
     if (!clientWidth || !clientHeight) return
@@ -172,7 +172,6 @@ export async function startExploration({
     survey.resize(camera.aspect)
     renderer.setSize(clientWidth, clientHeight, false)
   }
-
   function eyeCamera(elapsed: number, visit: boolean) {
     const foot = adventurer.root.position
     const target = foot.y + (visit ? eyeHeight : 1.53)
@@ -228,7 +227,6 @@ export async function startExploration({
     else thirdPersonCamera(elapsed)
     inVisit = visit
   }
-
   function advance(position: Point, bridgeOpen: boolean, speed: number) {
     const pressed = new Set(buttons.values())
     if (!pressed.size && !path.length) return position
@@ -239,17 +237,23 @@ export async function startExploration({
       const target = stepRelativeToView(position, pressed, surveying ? Math.PI : yaw)
       return walk(position, stepToward(position, target, step * pace), bridgeOpen)
     }
-
     return followPath(position, bridgeOpen, pace)
   }
 
   function followPath(position: Point, bridgeOpen: boolean, speed: number) {
     const target = path[0]
     if (!target) return position
-
     const stepTarget = stepToward(position, target, step * speed)
     const next = walkDirect(position, stepTarget, bridgeOpen)
-    if (!next) return position
+    if (!next) {
+      const destination = path.at(-1)!
+      const extra = propRouteClearance(readArtifacts?.() ?? sceneArtifacts(readExpedition().book))
+      path = detourAvailable
+        ? routeThroughStreets({ from: position, to: destination, bridgeOpen, extra }) ?? []
+        : []
+      detourAvailable = false
+      return followPath(position, bridgeOpen, speed)
+    }
     if (stepTarget === target) {
       path.shift()
       if (!path.length && isVisitEntrance(target)) {
@@ -259,7 +263,6 @@ export async function startExploration({
     }
     return next
   }
-
   function drawScene(bridgeOpen: boolean) {
     if (currentBridge !== bridgeOpen) {
       currentBridge = bridgeOpen
@@ -268,7 +271,6 @@ export async function startExploration({
     if (surveying) survey.render(renderer, adventurer.root.position)
     else renderer.render(scene, camera)
   }
-
   function stepFrame(
     position: Point,
     bridgeOpen: boolean,
@@ -478,6 +480,7 @@ export async function startExploration({
       const route = planRoute({ from: position, to: destination, bridgeOpen, extra })
       buttons.clear()
       path = route ?? []
+      detourAvailable = true
       return Boolean(route)
     },
     dispose() {

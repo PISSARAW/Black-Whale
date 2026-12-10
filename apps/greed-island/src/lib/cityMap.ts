@@ -3,9 +3,10 @@ import { cityAvenueAt } from './cityAvenues'
 import {
   cityAtLandmark, cityNetwork, cityOnRoad, districtTown, type CityRoad, type CityStop,
 } from './cityNetwork'
-import { aspect, type Point } from './geography'
+import { aspect, doriasTrailArrival, type Point } from './geography'
 import { offset } from './placeLayout'
 import { buildings } from './settlementLayout'
+import { distance } from './terrain'
 import { convertedHouse, urbanLots, urbanPlotAt, urbanWardAt } from './urbanLayout'
 import { townPlans } from './urbanPlans'
 import { buildingPassage } from './worldPassages'
@@ -36,11 +37,17 @@ function districtTownAt(point: Point) {
 }
 
 function mappedTownAt(point: Point) {
+  if (atDoriasTrailArrival(point)) return '21'
   return cityAtLandmark(point) ?? cityAvenueAt(point)?.town ?? districtTownAt(point) ??
     cityOnRoad(point) ?? urbanWardAt(point)?.town
 }
 
+function atDoriasTrailArrival(point: Point) {
+  return distance(point, doriasTrailArrival) < 1.6
+}
+
 export function cityAt(point: Point, preferredTown?: string) {
+  if (atDoriasTrailArrival(point)) return '21'
   // Nearby towns can share a stretch of road. Keep the current plan on that stretch.
   if (preferredTown && cityOnRoad(point, preferredTown) === preferredTown) return preferredTown
   return urbanPlotAt(point, 0.35)?.ward.town ?? mappedTownAt(point)

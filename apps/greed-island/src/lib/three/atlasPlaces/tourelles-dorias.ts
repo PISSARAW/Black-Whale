@@ -1,4 +1,5 @@
 import { storeAtlasHouse } from '../atlasHouseRegistry'
+import { doriasTurretHall } from '../../doriasTrailDetails'
 import * as THREE from 'three'
 import { atlasKit } from '../atlasKit'
 
@@ -256,9 +257,19 @@ export function build(onTerrain = false): THREE.Group {
       floors: 3,
       use: 'hall',
       shell: 'hip',
-      name: 'Édifice du chemin boisé',
+      name: doriasTurretHall,
     })
   else monument(kit)
   woods(kit)
+  return kit.root
+}
+
+export function buildDoriasRoofTowers(width: number, depth: number) {
+  const kit = atlasKit()
+  const proportion = Math.min(width, depth)
+  turret(kit, 0, -depth * 0.14, 0, proportion * 0.72, proportion * 0.171)
+  turret(kit, -width * 0.36, depth * 0.27, 0, proportion * 0.39, proportion * 0.105)
+  turret(kit, width * 0.29, depth * 0.31, 0, proportion * 0.53, proportion * 0.112)
+  kit.root.name = 'Tourelles et flèches du chemin boisé'
   return kit.root
 }

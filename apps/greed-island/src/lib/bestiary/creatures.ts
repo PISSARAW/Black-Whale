@@ -49,12 +49,51 @@ export type CreatureMotion =
   | 'stun'
   | 'sing'
 
+export type CreatureAction =
+  | 'serve-dish'
+  | 'swing-club'
+  | 'eye-hit'
+  | 'guard-mole'
+  | 'press-mole'
+  | 'ricochet'
+  | 'catch-ricochet'
+  | 'bubble-crossing'
+  | 'aura-thread'
+  | 'decoy-collapse'
+  | 'box-dart'
+  | 'elastic-impact'
+  | 'burrow'
+  | 'flank'
+  | 'chief-falls'
+  | 'drop-from-tree'
+  | 'deliver-letter'
+  | 'healing-breath'
+  | 'wink'
+  | 'generation-shift'
+  | 'exorcise'
+  | 'teleport-self'
+  | 'teleport-target'
+  | 'dodgeball-throw'
+  | 'fuse-devils'
+  | 'massage'
+
+export type CreatureMovement = {
+  evidence: 'observé' | 'décrit' | 'interprété'
+  notes: string
+  idle: CreatureMotion
+  locomotion: CreatureMotion
+  cadence: number
+  amplitude: number
+  cueDuration: number
+}
+
 export type CreatureCue = {
   label: string
   result: string
   motion: CreatureMotion
   voice?: string
   pops?: 'white' | 'red'
+  action?: CreatureAction
 }
 
 type Reference = { label: string; url: string }
@@ -71,13 +110,247 @@ export type Creature = {
   cues: CreatureCue[]
 }
 
-export const fieldCreatures: Partial<Record<string, { id: CreatureId; motion: CreatureMotion }>> = {
-  '527': { id: 'cyclops', motion: 'lunge' },
+export const fieldCreatures: Partial<
+  Record<string, { id: CreatureId; motion: CreatureMotion; action?: CreatureAction }>
+> = {
+  '527': { id: 'cyclops', motion: 'lunge', action: 'swing-club' },
   '585': { id: 'horse', motion: 'bubbles' },
-  '598': { id: 'wolfPack', motion: 'pack' },
-  '673': { id: 'puffball', motion: 'hop' },
-  '697': { id: 'lizard', motion: 'lunge' },
+  '598': { id: 'wolfPack', motion: 'pack', action: 'flank' },
+  '673': { id: 'puffball', motion: 'hop', action: 'ricochet' },
+  '697': { id: 'lizard', motion: 'lunge', action: 'guard-mole' },
   '711': { id: 'rat', motion: 'decoy' },
+}
+
+function movement(
+  evidence: CreatureMovement['evidence'],
+  notes: string,
+  idle: CreatureMotion,
+  locomotion: CreatureMotion,
+  timing: Pick<CreatureMovement, 'cadence' | 'amplitude' | 'cueDuration'>,
+): CreatureMovement {
+  return { evidence, notes, idle, locomotion, ...timing }
+}
+
+// Cadence in cycles per second, amplitude as a multiplier, cue duration in milliseconds.
+// The evidence applies to the movement described in notes. All numeric values are authored.
+export const creatureMovement: Record<CreatureId, CreatureMovement> = {
+  cook: movement(
+    'observé',
+    'Le cuisinier parle et présente son défi. Les gestes de service sont interprétés.',
+    'gesture',
+    'gesture',
+    { cadence: 0.85, amplitude: 0.65, cueDuration: 1700 },
+  ),
+  cyclops: movement(
+    'observé',
+    'Il arme lentement sa massue, frappe de tout son poids et cède à un coup dans l’œil.',
+    'still',
+    'lunge',
+    { cadence: 0.67, amplitude: 1.18, cueDuration: 1850 },
+  ),
+  lizard: movement(
+    'observé',
+    'Il longe le sol, protège son point faible et s’affaisse d’un coup quand on le presse.',
+    'still',
+    'lunge',
+    { cadence: 1.68, amplitude: 0.98, cueDuration: 1450 },
+  ),
+  puffball: movement(
+    'observé',
+    'Ses rebonds rapides changent brusquement de direction. Intercepté, il s’arrête net.',
+    'still',
+    'hop',
+    { cadence: 4.2, amplitude: 1.28, cueDuration: 1150 },
+  ),
+  horse: movement(
+    'observé',
+    'Il souffle des bulles, profite du bruit des éclatements et s’éloigne.',
+    'still',
+    'hide',
+    { cadence: 1.65, amplitude: 0.88, cueDuration: 1750 },
+  ),
+  rat: movement(
+    'observé',
+    'Il reste caché pendant que l’armure bouge. Surpris, il tombe et le leurre s’immobilise.',
+    'hide',
+    'decoy',
+    { cadence: 2.45, amplitude: 1.02, cueDuration: 1650 },
+  ),
+  oneEye: movement(
+    'observé',
+    'Il flotte et file rapidement. Les pauses entre les écarts sont interprétées.',
+    'hover',
+    'hover',
+    { cadence: 2.7, amplitude: 1.1, cueDuration: 1050 },
+  ),
+  slime: movement(
+    'observé',
+    'La masse reste sur place malgré les chocs. Sa brève déformation est interprétée.',
+    'still',
+    'still',
+    { cadence: 0.65, amplitude: 0.68, cueDuration: 1050 },
+  ),
+  worm: movement(
+    'observé',
+    'Il file dans les galeries sur ses nombreuses petites pattes. L’ondulation des segments est interprétée.',
+    'still',
+    'lunge',
+    { cadence: 2.9, amplitude: 1.19, cueDuration: 1450 },
+  ),
+  swarm: movement(
+    'observé',
+    'Le manga et l’anime 2011 montrent le groupe. L’alternance des mouvements individuels est interprétée.',
+    'swarm',
+    'swarm',
+    { cadence: 3.65, amplitude: 0.75, cueDuration: 1450 },
+  ),
+  wolfPack: movement(
+    'observé',
+    'Le manga montre une attaque en groupe et des loups qui combattent debout. Les départs décalés sont interprétés.',
+    'still',
+    'pack',
+    { cadence: 2.35, amplitude: 1.12, cueDuration: 1575 },
+  ),
+  wolfChief: movement(
+    'observé',
+    'Il tient la meute jusqu’à sa défaite. Son appui lourd et sa chute sont interprétés.',
+    'still',
+    'lunge',
+    { cadence: 1.05, amplitude: 1.15, cueDuration: 1750 },
+  ),
+  beetle: movement(
+    'observé',
+    'Le choc contre l’arbre le déloge. Le détail de sa chute et de ses battements est interprété.',
+    'still',
+    'flap',
+    { cadence: 3.8, amplitude: 0.73, cueDuration: 1250 },
+  ),
+  owl: movement(
+    'observé',
+    'Il arrive en vol et remet son pli. La cadence des battements est interprétée.',
+    'still',
+    'flap',
+    { cadence: 1.7, amplitude: 1, cueDuration: 2000 },
+  ),
+  angel: movement(
+    'observé',
+    'L’Archange se manifeste pour souffler sur la personne désignée, puis disparaît.',
+    'hover',
+    'hover',
+    { cadence: 0.48, amplitude: 0.84, cueDuration: 2000 },
+  ),
+  galgaida: movement(
+    'interprété',
+    'La nage et le battement de la queue extrapolent sa morphologie de poisson. Le récit met en scène sa carte.',
+    'swim',
+    'swim',
+    { cadence: 1.7, amplitude: 0.83, cueDuration: 1450 },
+  ),
+  genie: movement(
+    'interprété',
+    'Les gestes expansifs de refus et de sélection traduisent la règle des mille vœux.',
+    'hover',
+    'hover',
+    { cadence: 0.76, amplitude: 1.14, cueDuration: 2050 },
+  ),
+  fairyKing: movement(
+    'interprété',
+    'La suspension légère et la main levée illustrent l’apparition décrite sur la carte.',
+    'hover',
+    'hover',
+    { cadence: 1.1, amplitude: 0.63, cueDuration: 2200 },
+  ),
+  imp: movement(
+    'décrit',
+    'La carte décrit son clin d’œil. L’inclinaison de la tête qui l’accompagne est interprétée.',
+    'hover',
+    'hop',
+    { cadence: 2.1, amplitude: 0.72, cueDuration: 950 },
+  ),
+  mermaid: movement(
+    'décrit',
+    'La carte décrit le chant dans un milieu favorable. La nage au repos et les mouvements de bouche sont interprétés.',
+    'swim',
+    'swim',
+    { cadence: 0.83, amplitude: 0.75, cueDuration: 2150 },
+  ),
+  dino: movement(
+    'décrit',
+    'La carte décrit une morphologie différente à la génération suivante. Les pas et le mouvement de transition sont interprétés.',
+    'still',
+    'hop',
+    { cadence: 1.55, amplitude: 0.8, cueDuration: 1700 },
+  ),
+  dragon: movement(
+    'décrit',
+    'La carte décrit l’apprentissage des ordres et de la parole. Le vol court et la posture d’écoute sont interprétés.',
+    'still',
+    'flap',
+    { cadence: 2.75, amplitude: 0.95, cueDuration: 1550 },
+  ),
+  locust: movement(
+    'interprété',
+    'Le saut compressé et la détente des pattes reprennent une locomotion de criquet. La carte décrit sa perle et les pullulations.',
+    'still',
+    'hop',
+    { cadence: 3.5, amplitude: 1.05, cueDuration: 1050 },
+  ),
+  butterfly: movement(
+    'interprété',
+    'Les battements d’ailes et les zigzags reprennent une locomotion de papillon. La carte précise l’effet de sa capture.',
+    'flap',
+    'flap',
+    { cadence: 4.9, amplitude: 0.89, cueDuration: 1450 },
+  ),
+  silverDog: movement(
+    'interprété',
+    'Les mouvements de queue, le trot et l’inclinaison vers la ration reprennent des gestes canins.',
+    'gesture',
+    'hop',
+    { cadence: 1.9, amplitude: 0.56, cueDuration: 1500 },
+  ),
+  panda: movement(
+    'décrit',
+    'La carte décrit ses tâches domestiques. Les gestes brefs des bras et sa démarche sont interprétés.',
+    'still',
+    'gesture',
+    { cadence: 0.81, amplitude: 0.64, cueDuration: 1800 },
+  ),
+  exorcismBeast: movement(
+    'observé',
+    'Elle surgit du foyer, avale la bombe de Nen et s’enroule autour d’Abengane.',
+    'still',
+    'lunge',
+    { cadence: 1.44, amplitude: 1.15, cueDuration: 2050 },
+  ),
+  whiteGorilla: movement(
+    'observé',
+    'Il prend part au match, puis échange sa place avec Goreinu. L’échange est instantané.',
+    'still',
+    'lunge',
+    { cadence: 1.35, amplitude: 0.98, cueDuration: 975 },
+  ),
+  blackGorilla: movement(
+    'observé',
+    'Il prend part au match, puis échange instantanément sa place avec une autre cible.',
+    'still',
+    'lunge',
+    { cadence: 0.94, amplitude: 0.85, cueDuration: 1125 },
+  ),
+  razorDevils: movement(
+    'observé',
+    'Ils interceptent et relancent la balle. Les diables 6 et 7 fusionnent pour former le 13.',
+    'still',
+    'pack',
+    { cadence: 1.75, amplitude: 1.13, cueDuration: 1800 },
+  ),
+  cookie: movement(
+    'observé',
+    'Cookie effectue un massage en utilisant sa lotion. Le rythme détaillé des mains est interprété.',
+    'still',
+    'gesture',
+    { cadence: 0.98, amplitude: 0.65, cueDuration: 2100 },
+  ),
 }
 
 const hunterpedia = 'https://hunterxhunter.fandom.com/wiki/'
@@ -103,6 +376,10 @@ const dodgeball = [chapter(161), ref('OAV 85', 'Episode_85_(1999)'), officialEpi
 const cue = (label: string, result: string, motion: CreatureMotion, voice?: string): CreatureCue =>
   voice ? { label, result, motion, voice } : { label, result, motion }
 
+function actionCue(action: CreatureAction, ...details: Parameters<typeof cue>): CreatureCue {
+  return { ...cue(...details), action }
+}
+
 export const creatures: Creature[] = [
   {
     id: 'cook',
@@ -114,7 +391,8 @@ export const creatures: Creature[] = [
       'Le cuisinier propose un défi chronométré à Antokiba. Terminer ses spaghettis dans le délai rapporte un Galgaida.',
     references: [ref('Cuisinier d’Antokiba · Ch. 129, OAV 74, ép. 61', 'Cat_Diner_NPC')],
     cues: [
-      cue(
+      actionCue(
+        'serve-dish',
         'Commander les spaghettis',
         'Le cuisinier lance le défi de trente minutes. La carte Galgaida est la récompense.',
         'gesture',
@@ -133,9 +411,14 @@ export const creatures: Creature[] = [
       'Les cyclopes défendent leur territoire en groupe. Le corps résiste aux coups ordinaires et l’œil est vulnérable. La réplique Bandai porte le nº 527, certains relevés indiquent 572.',
     references: [ref('Cyclope · Ch. 135', 'Cyclops'), ...routeToMasadora],
     cues: [
-      cue('Entrer sur son territoire', 'Le cyclope s’avance et lance une attaque lourde.', 'lunge'),
+      actionCue(
+        'swing-club',
+        'Entrer sur son territoire',
+        'Le cyclope s’avance et lance une attaque lourde.',
+        'lunge',
+      ),
       cue('Frapper le corps', 'Le cyclope encaisse le coup sans céder.', 'still'),
-      cue('Viser l’œil', 'L’œil touché, le géant se change en carte.', 'stun'),
+      actionCue('eye-hit', 'Viser l’œil', 'L’œil touché, le géant se change en carte.', 'stun'),
     ],
   },
   {
@@ -149,8 +432,18 @@ export const creatures: Creature[] = [
       'Le lézard poursuit les intrus. Un grain de beauté hypersensible se dissimule parmi ses taches et le fait perdre connaissance lorsqu’on appuie dessus.',
     references: [ref('Lézard mélanine · Ch. 135–136', 'Melanin_Lizard'), ...routeToMasadora],
     cues: [
-      cue('Le laisser approcher', 'Le lézard se jette en avant pour écraser sa cible.', 'lunge'),
-      cue('Presser le grain de beauté', 'Le lézard s’effondre et devient une carte.', 'faint'),
+      actionCue(
+        'guard-mole',
+        'Le laisser approcher',
+        'Le lézard se jette en avant pour écraser sa cible.',
+        'lunge',
+      ),
+      actionCue(
+        'press-mole',
+        'Presser le grain de beauté',
+        'Le lézard s’effondre et devient une carte.',
+        'faint',
+      ),
     ],
   },
   {
@@ -164,8 +457,9 @@ export const creatures: Creature[] = [
       'Ce petit monstre file à grande vitesse et ricoche entre les parois. Biscuit suggère de viser l’endroit où il va passer.',
     references: [ref('Marimotchi · Ch. 136', 'Hyper_Puffball'), ...routeToMasadora],
     cues: [
-      cue('Lui courir après', 'Il accélère et bondit hors de portée.', 'hop'),
-      cue(
+      actionCue('ricochet', 'Lui courir après', 'Il accélère et bondit hors de portée.', 'hop'),
+      actionCue(
+        'catch-ricochet',
         'Anticiper le prochain rebond',
         'Tu l’interceptes sur sa trajectoire. Il devient une carte.',
         'stun',
@@ -195,7 +489,8 @@ export const creatures: Creature[] = [
         ...cue('Approcher sous Zetsu', 'Les bulles rouges éclatent à ton contact.', 'bubbles'),
         pops: 'red',
       },
-      cue(
+      actionCue(
+        'bubble-crossing',
         'Alterner Ten et Zetsu selon la couleur',
         'Tu passes les blanches sous Zetsu et les rouges sous Ten. Saisi, le cheval devient une carte.',
         'stun',
@@ -214,7 +509,14 @@ export const creatures: Creature[] = [
     references: [ref('Rat télécommande · Carte 711', 'Radio_Rat_(G.I_card)'), ...routeToMasadora],
     cues: [
       cue('Approcher l’armure', 'L’armure s’anime et détourne ton attention du rat.', 'decoy'),
-      cue(
+      actionCue(
+        'aura-thread',
+        'Examiner l’armure avec le Gyo',
+        'Le Gyo révèle le fil de Nen qui relie l’armure au rat caché.',
+        'decoy',
+      ),
+      actionCue(
+        'decoy-collapse',
         'Suivre le fil d’aura avec le Gyo',
         'Tu contournes l’armure et surprends le rat. Il s’évanouit et devient une carte.',
         'faint',
@@ -231,7 +533,8 @@ export const creatures: Creature[] = [
       'Cette petite créature anonyme en forme de boîte flotte et se déplace rapidement. Gon et Kirua la croisent pendant la traversée.',
     references: [ref('Monstre flottant · Ch. 136, OAV 77, ép. 62', 'Unnamed_One-eyed_Monster')],
     cues: [
-      cue(
+      actionCue(
+        'box-dart',
         'Entrer dans son champ de vision',
         'Le monstre flotte et se déplace rapidement.',
         'hover',
@@ -247,7 +550,14 @@ export const creatures: Creature[] = [
     canon:
       'Cette masse pourvue d’yeux et d’une bouche reste en place. Son corps résiste aux assauts.',
     references: [ref('Monstre gélatineux · Ch. 136, OAV 77, ép. 62', 'Unnamed_Slime_Monster')],
-    cues: [cue('Éprouver sa résistance', 'La masse absorbe le choc et reste sur place.', 'still')],
+    cues: [
+      actionCue(
+        'elastic-impact',
+        'Éprouver sa résistance',
+        'La masse absorbe le choc et reste sur place.',
+        'still',
+      ),
+    ],
   },
   {
     id: 'worm',
@@ -258,7 +568,7 @@ export const creatures: Creature[] = [
     canon:
       'Le ver anonyme, dépourvu d’yeux et doté d’une large gueule dentée, se déplace vite dans les galeries sur ses nombreuses petites pattes.',
     references: [ref('Ver souterrain · Ch. 136, OAV 77, ép. 62', 'Unnamed_Worm_Monster')],
-    cues: [cue('Observer une galerie', 'Le ver file dans le tunnel.', 'lunge')],
+    cues: [actionCue('burrow', 'Observer une galerie', 'Le ver file dans le tunnel.', 'lunge')],
   },
   {
     id: 'swarm',
@@ -285,7 +595,7 @@ export const creatures: Creature[] = [
       'Dans le manga, ces loups capables de se battre debout tendent une embuscade. Les membres de la meute reviennent tant que le chef tient.',
     references: [chapter(146), ref('Meute de loups · Manga', 'Wolf_Pack')],
     cues: [
-      cue('Traverser le bois', 'La meute surgit de plusieurs directions.', 'pack'),
+      actionCue('flank', 'Traverser le bois', 'La meute surgit de plusieurs directions.', 'pack'),
       cue(
         'Repousser quelques loups',
         'D’autres loups prennent leur place tant que le chef tient.',
@@ -309,7 +619,8 @@ export const creatures: Creature[] = [
         'Leurs manières de combattre se distinguent au milieu de l’embuscade.',
         'pack',
       ),
-      cue(
+      actionCue(
+        'chief-falls',
         'Neutraliser le chef',
         'Le chef devient une carte et les loups cessent de revenir.',
         'stun',
@@ -327,7 +638,8 @@ export const creatures: Creature[] = [
       'Ce coléoptère attire d’autres insectes par ses phéromones et quitte sa colonie une fois par jour au soir. Gon frappe l’arbre et déloge trois spécimens.',
     references: [ref('Grand lucane blanc · Ch. 150, OAV 81, ép. 66', 'King_White_Stag_Beetle')],
     cues: [
-      cue(
+      actionCue(
+        'drop-from-tree',
         'Frapper le tronc',
         'Le choc déloge un lucane et permet de l’obtenir sous forme de carte.',
         'flap',
@@ -343,7 +655,14 @@ export const creatures: Creature[] = [
     personality: 'Solennel, pressé de remettre son pli et de reprendre sa route.',
     canon: 'Le hibou apporte à Gon l’invitation du souverain après sa victoire au quiz final.',
     references: [ref('Hibou messager · Ch. 183, OAV 92, ép. 75', 'Owl_NPC')],
-    cues: [cue('Remporter le quiz', 'Le hibou arrive et remet l’invitation du souverain.', 'flap')],
+    cues: [
+      actionCue(
+        'deliver-letter',
+        'Remporter le quiz',
+        'Le hibou arrive et remet l’invitation du souverain.',
+        'flap',
+      ),
+    ],
   },
   {
     id: 'angel',
@@ -356,7 +675,8 @@ export const creatures: Creature[] = [
       'Chaque carte permet à l’Archange d’apparaître une fois pour rendre la santé à une personne. La carte est utilisée après le combat contre Genthru.',
     references: [chapter(182), ref('OAV 91', 'Episode_91_(1999)'), officialEpisode(74), ...cards],
     cues: [
-      cue(
+      actionCue(
+        'healing-breath',
         'Désigner une personne blessée',
         'Le souffle de l’Archange soigne ses blessures et disparaît.',
         'heal',
@@ -433,7 +753,8 @@ export const creatures: Creature[] = [
       'Le clin d’œil du diablotin provoque une euphorie extrême. L’effet est décrit comme susceptible de créer une dépendance.',
     references: cards,
     cues: [
-      cue(
+      actionCue(
+        'wink',
         'Croiser son regard',
         'Le diablotin fait un clin d’œil qui déclenche l’euphorie.',
         'gesture',
@@ -465,7 +786,8 @@ export const creatures: Creature[] = [
       'Ce dinosaure tient dans la main. Des espèces différentes apparaissent d’une génération à l’autre.',
     references: cards,
     cues: [
-      cue(
+      actionCue(
+        'generation-shift',
         'Observer une nouvelle génération',
         'Le nouveau dinosaure présente une morphologie différente.',
         'hop',
@@ -575,7 +897,12 @@ export const creatures: Creature[] = [
       'Créée lors du rituel d’Abengane, elle avale la bombe de Nen et s’accroche à lui jusqu’à ce qu’il remplisse la condition qui annule la technique.',
     references: [chapter(147), ref('OAV 80', 'Episode_80_(1999)'), officialEpisode(65)],
     cues: [
-      cue('Observer le rituel', 'La bête surgit et dévore la bombe de Nen.', 'lunge'),
+      actionCue(
+        'exorcise',
+        'Observer le rituel',
+        'La bête surgit et dévore la bombe de Nen.',
+        'lunge',
+      ),
       cue('Suivre Abengane après l’exorcisme', 'La bête reste agrippée à lui.', 'still'),
     ],
   },
@@ -589,7 +916,8 @@ export const creatures: Creature[] = [
       'White Goreinu permet à Goreinu d’échanger sa propre position avec celle du gorille blanc.',
     references: [ref('Techniques de Goreinu', 'Goreinu'), ...dodgeball],
     cues: [
-      cue(
+      actionCue(
+        'teleport-self',
         'Déclencher l’échange de Goreinu',
         'Goreinu et son gorille blanc échangent leurs positions.',
         'hide',
@@ -606,7 +934,8 @@ export const creatures: Creature[] = [
       'Black Goreinu permet à Goreinu d’échanger la position d’une autre cible avec celle du gorille noir.',
     references: [ref('Techniques de Goreinu', 'Goreinu'), ...dodgeball],
     cues: [
-      cue(
+      actionCue(
+        'teleport-target',
         'Désigner une autre cible',
         'La cible et le gorille noir échangent leurs positions.',
         'hide',
@@ -623,12 +952,14 @@ export const creatures: Creature[] = [
       'Razor émet des silhouettes numérotées pour le match. Elles jouent en équipe et peuvent fusionner pour gagner en puissance.',
     references: [...dodgeball, chapter(163)],
     cues: [
-      cue(
+      actionCue(
+        'dodgeball-throw',
         'Lancer la balle dans leur zone',
         'Les diables se placent pour intercepter la balle.',
         'pack',
       ),
-      cue(
+      actionCue(
+        'fuse-devils',
         'Observer une fusion',
         'Les diables 6 et 7 fusionnent pour former le 13 et retenir la balle.',
         'gesture',
@@ -645,7 +976,8 @@ export const creatures: Creature[] = [
       'Biscuit invoque cette masseuse. Ses massages et sa lotion de Nen réduisent la fatigue et accélèrent la récupération.',
     references: [chapter(171), ref('OAV 87', 'Episode_87_(1999)'), officialEpisode(72)],
     cues: [
-      cue(
+      actionCue(
+        'massage',
         'Demander une séance de récupération',
         'Cookie commence un massage qui allège la fatigue.',
         'heal',

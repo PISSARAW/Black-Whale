@@ -1,6 +1,6 @@
 import { atlasDistricts, districtPoint } from './atlasDistricts'
 import { cityAvenues } from './cityAvenues'
-import { aspect, type Point } from './geography'
+import { aiaiPromenadeGate, aspect, type Point } from './geography'
 import { places } from './island'
 import { offset } from './placeLayout'
 import { sectorEntries } from './sectorAtlas'
@@ -42,19 +42,20 @@ export function districtTown(entry: string) {
 }
 
 function townStops(id: string): CityStop[] {
-  return landmarks[id].flatMap((key) => {
+  const stops = landmarks[id].flatMap<CityStop>((key) => {
     const point = visitDestination(key)
     if (!point) return []
     const name = key === 'bureau-du-port' ? 'Bureau du port' : (sectorEntries[key]?.name ?? key)
     return [{ id: key, name, point, sealed: key === '85' }]
   })
+  if (id === '23') {
+    stops.push({ id: 'aiai-promenade', name: 'Promenade d’Aiai', point: aiaiPromenadeGate })
+  }
+  return stops
 }
 
-const landmarkDoors = Object.entries(landmarks).flatMap(([town, ids]) =>
-  ids.flatMap((id) => {
-    const point = visitDestination(id)
-    return point ? [{ town, point }] : []
-  }),
+const landmarkDoors = Object.keys(landmarks).flatMap((town) =>
+  townStops(town).map(({ point }) => ({ town, point })),
 )
 
 export function cityAtLandmark(point: Point) {

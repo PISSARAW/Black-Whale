@@ -1,4 +1,5 @@
 import {
+  aiaiPromenadeGate,
   antokiba,
   bunzen,
   caveShore,
@@ -98,7 +99,7 @@ export const worldTrails = [
   trail('21', 'Allée de Dorias', doriasTrailArrival),
   trail('22', 'Littoral de Soufrabi', offset(soufrabi, -1.65, 4.0)),
   trail('71', 'Rive boisée près du phare', offset(soufrabi, -2.2, 8.15)),
-  trail('23', 'Promenade d’Aiai', mapPoint([212, 831])),
+  trail('23', 'Promenade d’Aiai', aiaiPromenadeGate),
   trail('24', 'Ville basse de Limeiro', offset(limeiro, 2.4, 4.7)),
 ]
 

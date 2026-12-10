@@ -1,7 +1,9 @@
 import * as THREE from 'three'
+import { promenadeGrade } from '../aiaiPromenade'
 import { shelterRoomAt, type ShelterSite } from '../conicalShelters'
 import {
   aiai,
+  aiaiPromenadeGate,
   antokiba,
   aspect,
   bunzen,
@@ -139,6 +141,10 @@ function terrainHeight(point: Point) {
     (1 - smoothstep(Math.abs(point.y - caveShore.y) / aspect, 2.5, 3.8))
   const height = lerp(districtHeight(point, paddedHeight(point, local)) - 2.25 * pit, -4.5, cave)
   return castleTerrain(point, height) - rubicutaRampCut(point)
+}
+
+function promenadeTerrain(point: Point, height: number) {
+  return promenadeGrade(point, height, () => terrainHeight(aiaiPromenadeGate))
 }
 
 function atHisokaBank(point: Point, height: number) {
@@ -310,7 +316,7 @@ export function groundHeight(point: Point): number {
     const tread = approachTread(lot, point)
     if (tread !== undefined) return Math.max(tread + urbanFloorHeight(lot), terrainHeight(point))
   }
-  const height = districtWalkingSurface(point) ?? terrainHeight(point)
+  const height = districtWalkingSurface(point) ?? promenadeTerrain(point, terrainHeight(point))
   return onDock(point) ? Math.max(height, dock().height) : height
 }
 
@@ -385,7 +391,7 @@ function meshHeight(point: Point) {
   if (foundation) return buildingFoundationHeight(foundation) - 0.085
   const urban = urbanRoomAt(point)
   if (urban) return urbanFloorHeight(urban) - 0.12
-  const height = terrainHeight(point)
+  const height = promenadeTerrain(point, terrainHeight(point))
   return princessStepTerrain(point, height)
 }
 

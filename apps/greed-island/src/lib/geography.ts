@@ -197,7 +197,37 @@ export const rubicutaDoriasTrail: Point[] = [
   doriasTrailArrival,
 ]
 
+export const aiaiPromenadeGate = mapPoint([212, 831])
+export const aiaiPromenadeArrival = { x: 84.8, y: 496.1 }
+
+export const doriasAiaiTrail: Point[] = [
+  doriasTrailArrival,
+  { x: 128, y: 471 },
+  { x: 126, y: 471 },
+  { x: 124, y: 474.2 },
+  { x: 121, y: 478 },
+  { x: 122, y: 480 },
+  { x: 122, y: 486 },
+  { x: 124, y: 492 },
+  { x: 126, y: 495 },
+  { x: 128, y: 501 },
+  { x: 128, y: 507 },
+  { x: 124, y: 513 },
+  { x: 119, y: 516.3 },
+  { x: 112, y: 516 },
+  { x: 105, y: 515 },
+  { x: 97, y: 515 },
+  { x: 92, y: 515 },
+  { x: 90, y: 516 },
+  { x: 86.8, y: 513.3 },
+  { x: 84.8, y: 509.6 },
+  { x: 84.8, y: 505.65 },
+  aiaiPromenadeGate,
+  aiaiPromenadeArrival,
+]
+
 export const trailMapPoints = [
+  doriasAiaiTrail,
   rubicutaDoriasTrail,
   shisoRubicutaTrail,
   shisoAntokibaTrail,
@@ -209,6 +239,7 @@ export const trailMapPoints = [
 
 const oldAntokibaAxis = [rubicuta, shiso, antokiba, rockyArea, mapPoint([349, 560]), masadora]
 const oldDoriasAxis = [rubicuta, dorias]
+const oldAiaiAxis = [dorias, mapPoint([276, 785]), aiai]
 const oldPortAxis = [masadora, mapPoint([318, 560]), mapPoint([303, 590]), port]
 
 export const routes: Point[][] = [
@@ -222,7 +253,7 @@ export const routes: Point[][] = [
   oldAntokibaAxis,
   oldDoriasAxis,
   oldPortAxis,
-  [dorias, mapPoint([276, 785]), aiai],
+  oldAiaiAxis,
   ...Object.values(cityTrails).map(({ points }) => points),
 ]
 
@@ -234,6 +265,7 @@ export const terrainRoutes = routes.flatMap((route) => {
   if (route === oldAntokibaAxis)
     return [shisoRubicutaTrail, shisoAntokibaTrail, antokibaMasadoraTrail]
   if (route === oldDoriasAxis) return [rubicutaDoriasTrail]
+  if (route === oldAiaiAxis) return [doriasAiaiTrail]
   if (route === oldPortAxis) return [[masadora, masadoraPortTrail[0]], masadoraPortTrail]
   return [route]
 })

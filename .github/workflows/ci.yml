@@ -180,7 +180,8 @@ jobs:
 
   e2e:
     name: End to end (${{ matrix.project }}, ${{ matrix.shard }})
-    runs-on: ubuntu-latest
+    # Pin the runner for Playwright's native browser dependencies during image rollouts.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:

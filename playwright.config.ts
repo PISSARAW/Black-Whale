@@ -8,7 +8,8 @@ import { defineConfig, devices } from 'playwright/test'
 const RUN_ID = process.env.BLACK_WHALE_E2E_RUN_ID ?? String(process.pid)
 process.env.BLACK_WHALE_E2E_RUN_ID = RUN_ID
 const PORT_OFFSET = Number(RUN_ID) % 1_000
-const WEB_PORT = 4_200 + PORT_OFFSET * 2
+// Keep the entire range clear of the browser-restricted ports 5060 and 5061.
+const WEB_PORT = 17_000 + PORT_OFFSET * 2
 const ADMIN_PORT = WEB_PORT + 1
 process.env.BLACK_WHALE_E2E_ADMIN_URL = `http://127.0.0.1:${ADMIN_PORT}`
 const WEB_OUTPUT = `build-e2e-${RUN_ID}`

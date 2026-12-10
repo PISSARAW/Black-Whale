@@ -30,18 +30,26 @@ export function cityPlanLabel(name: string) {
   return /^a/i.test(name) ? `Plan d’${name}` : `Plan de ${name}`
 }
 
+function districtTownAt(point: Point) {
+  const district = atlasDistricts.find((area) => districtGap(area, point) <= 0)
+  return district && districtTown(district.entry)
+}
+
+function mappedTownAt(point: Point) {
+  return cityAtLandmark(point) ?? cityAvenueAt(point)?.town ?? districtTownAt(point) ??
+    cityOnRoad(point) ?? urbanWardAt(point)?.town
+}
+
 export function cityAt(point: Point, preferredTown?: string) {
   // Nearby towns can share a stretch of road. Keep the current plan on that stretch.
   if (preferredTown && cityOnRoad(point, preferredTown) === preferredTown) return preferredTown
-  const lot = urbanPlotAt(point, 0.35)
-  if (lot) return lot.ward.town
-  const landmark = cityAtLandmark(point)
-  if (landmark) return landmark
-  const avenue = cityAvenueAt(point)
-  if (avenue) return avenue.town
-  const district = atlasDistricts.find((area) => districtGap(area, point) <= 0)
-  if (district) return districtTown(district.entry)
-  return cityOnRoad(point) ?? urbanWardAt(point)?.town
+  return urbanPlotAt(point, 0.35)?.ward.town ?? mappedTownAt(point)
+}
+
+export function cityPlanAt(point: Point, currentTown?: string) {
+  // An isolated building can retain its town's plan but should not open a different plan.
+  if (currentTown && cityAt(point, currentTown) === currentTown) return currentTown
+  return mappedTownAt(point)
 }
 
 function townBuildings(town: string, stops: CityStop[]): MapBuilding[] {

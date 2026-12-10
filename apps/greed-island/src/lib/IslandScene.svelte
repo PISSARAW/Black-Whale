@@ -346,13 +346,18 @@
 
   function goTo(id: PlaceId) {
     const { x, y, name } = places[id]
-    walkTo(cityArrivalByName(name) ?? { x, y })
+    walkFromMap(cityArrivalByName(name) ?? { x, y })
   }
 
   function walkTo(point: Point) {
-    if (controller && !controller.goTo(point)) onBlocked('Aucun trajet à pied jusqu’à ce repère.')
+    const accepted = controller?.goTo(point)
+    if (accepted === false) onBlocked('Aucun trajet à pied jusqu’à ce repère.')
+    return accepted
   }
 
+  function walkFromMap(point: Point) {
+    if (walkTo(point)) canvas?.focus({ preventScroll: true })
+  }
   function toggleSurvey() {
     releaseMouse()
     surveying = !surveying
@@ -445,7 +450,7 @@
         Vue aérienne
       </button>
       <LocationMap docked position={expedition.position} bridgeOpen={expedition.bridgeOpen}
-        onWalk={goTo} onTravel={travelTo} onLocalWalk={walkTo} {onSector} />
+        onWalk={goTo} onTravel={travelTo} onLocalWalk={walkFromMap} {onSector} />
 
       <div class="direction-pad" role="group" aria-label="Déplacement tactile">
         {#each pad as button (button.control)}

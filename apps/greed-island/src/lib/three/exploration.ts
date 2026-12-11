@@ -43,6 +43,7 @@ import { fieldStride, readFieldControls, stepRelativeToView, type Control } from
 import { footSurface, groundHeight, makeLandscape, worldPoint } from './landscape'
 import { makeLandmarks } from './landmarks'
 import { makeNenEffects } from './nenEffects'
+import type { DuoView } from '../cards/duo'
 import { makeSurveyCamera } from './surveyCamera'
 import { addTerrainArchitecture } from './terrainArchitecture'
 
@@ -52,6 +53,7 @@ type Motion = ReturnType<typeof effectMotion>
 type Config = {
   canvas: HTMLCanvasElement
   character: TourCharacter
+  peer?: { character: TourCharacter; read: () => DuoView['peer'] }
   readExpedition: () => Expedition
   readEffect: () => IslandEffect | undefined
   readCardCue?: () => CardCue | undefined
@@ -93,6 +95,7 @@ function cameraClearance(pivot: THREE.Vector3, offset: THREE.Vector3, radius: nu
 export async function startExploration({
   canvas,
   character,
+  peer,
   readExpedition,
   readEffect,
   readCardCue,
@@ -108,7 +111,10 @@ export async function startExploration({
   runFrames,
 }: Config) {
   const readWardrobe = () => wardrobeEdition(readExpedition().book.field)
-  const [adventurer, enemy, genthru] = await Promise.all([character, opponent, genthruOpponent].map((actor) => makeAdventurer(actor, readWardrobe)))
+  const [adventurer, enemy, genthru, companion] = await Promise.all([
+    makeAdventurer(character, readWardrobe), makeAdventurer(opponent, readWardrobe),
+    makeAdventurer(genthruOpponent, readWardrobe), peer && makeAdventurer(peer.character, readWardrobe).catch(() => undefined),
+  ])
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -140,6 +146,34 @@ export async function startExploration({
     impact: (started: number) => genthruImpact(readExpedition().book, Date.now(), started) }
   const drawDuel = makeDuelScene(scene, { enemy, genthru, player: adventurer })
   scene.add(adventurer.root)
+  if (companion) {
+    companion.root.visible = false
+    scene.add(companion.root)
+  }
+  const peerTarget = new THREE.Vector3()
+  const peerPrevious = new THREE.Vector3()
+
+  function drawCompanion(elapsed: number) {
+    if (!companion) return
+    const remote = peer?.read()
+    if (!remote?.online) {
+      companion.root.visible = false
+      return
+    }
+    const root = companion.root
+    peerTarget.copy(worldPoint(remote.position))
+    if (peerTarget.distanceTo(adventurer.root.position) < 0.46) peerTarget.x += 0.55
+    if (!root.visible) root.position.copy(peerTarget)
+    root.visible = true
+    peerPrevious.copy(root.position)
+    root.position.lerp(peerTarget, 1 - Math.exp(-7 * elapsed))
+    const speed = root.position.distanceTo(peerPrevious)
+    const facing = speed > 0.003
+      ? Math.atan2(root.position.x - peerPrevious.x, root.position.z - peerPrevious.z)
+      : remote.heading
+    root.rotation.y = turnToward(root.rotation.y, facing, elapsed)
+    companion.animate(time, speed, elapsed)
+  }
   const buttons = new Map<string, Control>()
   const cameraAnchor = new THREE.Vector3()
   const cameraPivot = new THREE.Vector3()
@@ -376,6 +410,7 @@ export async function startExploration({
     })
     onHeading(yaw)
 
+    drawCompanion(elapsed)
     drawDuel(pose, nen)
     drawAura({
       time,
@@ -489,6 +524,7 @@ export async function startExploration({
       adventurer.dispose()
       enemy.dispose()
       genthru.dispose()
+      companion?.dispose()
       disposeMeshes(scene)
       renderer.dispose()
       renderer.forceContextLoss()

@@ -17,6 +17,7 @@
   import { prepareGenthru, registerGenthruView } from './genthruDuel'
   import { genthruArena } from './genthruField'
   import { makeNenSession } from './nenSession'
+  import type { DuoView } from './cards/duo'
   import type { Control, Exploration } from './three/exploration'
   import { distance, walkable, type Point } from './terrain'
   import type { TourCharacter } from './tourCharacters'
@@ -44,7 +45,7 @@
     fieldControls,
     cardCue,
     nearArtifact,
-    onArtifactUse,
+    onArtifactUse, sharedPeer, peerCharacter,
   }: {
     character: TourCharacter
     expedition: Expedition
@@ -64,6 +65,8 @@
     cardCue?: CardCue
     nearArtifact?: FieldProp
     onArtifactUse?: (artifact: FieldProp) => void
+    sharedPeer?: DuoView['peer']
+    peerCharacter?: TourCharacter
   } = $props()
   let canvas = $state<HTMLCanvasElement>()
   let pointer: { id: number; x: number; y: number; dragged: boolean } | undefined
@@ -79,7 +82,7 @@
   let nen = $state.raw(createIslandNen())
   let nenMessage = $state('')
   let duelView = $state.raw(waitingDuel)
-  let nearDuel = $derived(distance(expedition.position, duelCentre) <= challengeRange)
+  let nearDuel = $derived(!peerCharacter && distance(expedition.position, duelCentre) <= challengeRange)
   let nearGenthru = $derived(Boolean(duelView.opponent === 'Genthru' && distance(expedition.position, genthruArena.centre) <= challengeRange))
   let gyoMessage = $derived(nen.technique.gyo ? radioRatTrace(expedition.book, expedition.position) ??
     readNenTrace(expedition.position, expedition, gyoRange) ?? 'Aucune trace dissimulée à proximité.' : '')
@@ -139,6 +142,7 @@
         const scene = await startExploration({
           canvas,
           character,
+          peer: peerCharacter && { character: peerCharacter, read: () => sharedPeer },
           readExpedition: () => expedition,
           readEffect: () => interactionEffect,
           readCardCue: () => cardCue,
@@ -397,7 +401,9 @@
     onMove={moveOnMap}
     {onInteract}
     {onBlocked}
-    {onSector}
+    onSector={peerCharacter ? undefined : onSector}
+    walkingOnly={Boolean(peerCharacter)}
+    paused={Boolean(peerCharacter) && bookOpen}
   />
   {#if action}<div class="map-interaction">{@render interactionButton()}</div>{/if}
   {@render fieldControls?.()}
@@ -439,7 +445,8 @@
         Vue aérienne
       </button>
       <LocationMap docked position={expedition.position} bridgeOpen={expedition.bridgeOpen} {guidedArrival}
-        onWalk={goTo} onTravel={travelTo} onLocalWalk={walkFromMap} {onSector} />
+        onWalk={goTo} onTravel={peerCharacter ? undefined : travelTo} onLocalWalk={walkFromMap}
+        onSector={peerCharacter ? undefined : onSector} />
 
       <div class="direction-pad" role="group" aria-label="Déplacement tactile">
         {#each explorationPad as button (button.control)}

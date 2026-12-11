@@ -15,8 +15,8 @@
     position: Point
     bridgeOpen: boolean
     onWalk: (id: PlaceId) => void
-    onTravel: (id: PlaceId) => void
-    onSector: (id: string) => void
+    onTravel?: (id: PlaceId) => void
+    onSector?: (id: string) => void
     onTerrain?: (event: MouseEvent & { currentTarget: HTMLButtonElement }) => void
   } = $props()
 
@@ -81,15 +81,19 @@
   <p>{location.placement}</p>
   <div class="actions">
     <button type="button" disabled={disallowed} onclick={() => onWalk(selected)}>Marcher</button>
-    <button type="button" disabled={disallowed} onclick={() => onTravel(selected)}
-      >Déplacement rapide</button
-    >
+    {#if onTravel}
+      <button type="button" disabled={disallowed} onclick={() => onTravel?.(selected)}
+        >Déplacement rapide</button
+      >
+    {/if}
   </div>
   {#if disallowed}<p>Le sceau de la porte bloque la cour.</p>{/if}
-  <details class="sector-list">
-    <summary>Lieux de l’atlas</summary>
-    <SectorPicker onChoose={onSector} />
-  </details>
+  {#if onSector}
+    <details class="sector-list">
+      <summary>Lieux de l’atlas</summary>
+      <SectorPicker onChoose={onSector} />
+    </details>
+  {/if}
 </section>
 
 <style>

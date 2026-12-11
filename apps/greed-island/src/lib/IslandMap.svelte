@@ -11,11 +11,13 @@
   let {
     position,
     bridgeOpen,
-    effect,
+    effect: interactionEffect,
     onMove,
     onInteract,
     onBlocked,
     onSector,
+    walkingOnly = false,
+    paused = false,
   }: {
     position: Point
     bridgeOpen: boolean
@@ -23,7 +25,9 @@
     onMove: (point: Point) => void
     onInteract: () => void
     onBlocked: (message: string) => void
-    onSector: (id: string) => void
+    walkingOnly?: boolean
+    paused?: boolean
+    onSector?: (id: string) => void
   } = $props()
 
   const directions: Record<string, Point> = {
@@ -54,7 +58,7 @@
   }
 
   function advance(seconds: number, time: number) {
-    const bridgeClear = bridgeIsClear(bridgeOpen, effect, time)
+    const bridgeClear = bridgeIsClear(bridgeOpen, interactionEffect, time)
     const pace = seconds * walkingPace(position)
     const input = direction()
     if (input.x || input.y) {
@@ -99,6 +103,7 @@
     guidedArrival = undefined
   }
 
+  $effect(() => { if (paused) stop() })
   onDestroy(stop)
 
   function isMapInput(event: KeyboardEvent) {
@@ -106,7 +111,7 @@
   }
 
   function keydown(event: KeyboardEvent) {
-    if (isMapInput(event)) return
+    if (paused || isMapInput(event)) return
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
     if (event.key.toLowerCase() === 'e' && !event.repeat) onInteract()
     if (!Object.hasOwn(directions, event.code)) return
@@ -125,10 +130,11 @@
   }
 
   export function walkTo(point: Point) {
+    if (paused) return false
     const route = planIslandWalk({
       from: position,
       to: point,
-      bridgeOpen: bridgeIsClear(bridgeOpen, effect, performance.now()),
+      bridgeOpen: bridgeIsClear(bridgeOpen, interactionEffect, performance.now()),
     })
     heldKeys.clear()
     path = route ?? []
@@ -152,7 +158,7 @@
 
   function travelTo(id: PlaceId) {
     const { x, y } = places[id]
-    if (!walkable({ x, y }, bridgeIsClear(bridgeOpen, effect, performance.now()))) {
+    if (!walkable({ x, y }, bridgeIsClear(bridgeOpen, interactionEffect, performance.now()))) {
       onBlocked('La destination est inaccessible.')
       return
     }
@@ -169,7 +175,7 @@
   {guidedArrival}
   onWalk={choosePlace}
   onLocalWalk={walkTo}
-  onTravel={travelTo}
+  onTravel={walkingOnly ? undefined : travelTo}
   {onSector}
   onTerrain={terrainClick}
 />

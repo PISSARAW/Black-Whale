@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick, untrack } from 'svelte'
+  import { base } from '$app/paths'
   import { storyObjective } from '$lib/mainStory'
   import { competitionMember } from '$lib/cards/roomMembership'
   import RewardCase from '$lib/cards/RewardCase.svelte'
@@ -441,6 +442,7 @@
     <ExpeditionHeader location={book.outside ? 'Hors de Greed Island' : locationName} {region}
       heading={!sector && !book.outside ? Math.PI - heading : undefined} {route} pending={book.pending.length}
       onPause={() => openMenu()} onMap={toggleMap} onBook={openBook} onStory={() => openMenu('journal')}>
+      <a class="expedition-duo-link" href={`${base}/duo`}>À deux</a>
       {#if !book.outside && !sector}
         <IslandSound bind:this={sound} position={expedition.position} {heading} {playArea} />
       {/if}
@@ -522,8 +524,16 @@
       />
     </section>
   {:else}
+    <a class="expedition-duo-link" href={`${base}/duo`}>Expédition à deux</a>
     <CharacterMenu
       bind:title bind:selection {character} field={expedition.book.field} resume={hasProgress} onStart={() => showExploration(true)}
     />
   {/if}
 </main>
+
+<style>
+  .expedition-duo-link {
+    display: inline-block; margin: .35rem; padding: .48rem .7rem; border-radius: .25rem;
+    color: #fff0cc; background: #192b23; border: 1px solid #8a8b70; text-decoration: none;
+  }
+</style>

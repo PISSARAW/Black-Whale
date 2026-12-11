@@ -14,8 +14,8 @@
     position: Point
     bridgeOpen: boolean
     onWalk: (id: PlaceId) => void
-    onTravel: (id: PlaceId) => void
-    onSector: (id: string) => void
+    onTravel?: (id: PlaceId) => void
+    onSector?: (id: string) => void
     onLocalWalk: (point: Point) => void
     onTerrain?: (event: MouseEvent & { currentTarget: HTMLButtonElement }) => void
     docked?: boolean

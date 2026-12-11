@@ -91,7 +91,11 @@
     readReady = false
     const activeLesson = lesson
     const previous = lessonProgress(book, activeLesson)
-    const result = playBiscuitTrial(book, character, activeLesson.site, activeLesson.id, input)
+    const result = playBiscuitTrial(book, character, {
+      site: activeLesson.site,
+      id: activeLesson.id,
+      ...input,
+    })
     feedback = result
     const success = lessonProgress(book, activeLesson) > previous
     if (result) reaction = { at: performance.now(), success }
@@ -145,7 +149,7 @@
       <p>{beat.cue}</p>
       {#if moves}
         <div class="lesson-actions" aria-label="Mouvement">
-          {#each moves as move}
+          {#each moves as move (move)}
             <button aria-pressed={selected === move} onclick={() => (selected = move)}
               >{choiceLabels[move]}</button
             >

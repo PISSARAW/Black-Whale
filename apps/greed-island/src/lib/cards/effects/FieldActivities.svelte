@@ -41,17 +41,19 @@
       encounter = undefined
       return
     }
-    const count = book.pending.length
-    const result = reward(book, encounter.id, Date.now())
-    const won = book.pending.length > count
-    stage?.emit(won ? 'gain' : 'use', encounter.id)
-    const alreadyCaptured = [...owned(book), ...book.pending].some(({ id }) => id === encounter?.id)
-    const lesson =
-      observed && capture?.id === encounter.id && (won || alreadyCaptured)
-        ? capture.onCapture(encounter.id)
-        : ''
-    report(lesson ? `${result} ${lesson}` : result)
+    report(captureCreature(encounter.id))
     encounter = undefined
+  }
+
+  function captureCreature(id: string) {
+    const count = book.pending.length
+    const result = reward(book, id, Date.now())
+    const won = book.pending.length > count
+    stage?.emit(won ? 'gain' : 'use', id)
+    if (!observed || capture?.id !== id) return result
+    const alreadyCaptured = [...owned(book), ...book.pending].some((card) => card.id === id)
+    const lesson = won || alreadyCaptured ? capture.onCapture(id) : ''
+    return lesson ? `${result} ${lesson}` : result
   }
 
   function compare() {

@@ -25,7 +25,7 @@ import { isVisitEntrance } from '../worldPassages'
 import { genthru as genthruCharacter, type TourCharacter } from '../tourCharacters'
 import { wardrobeEdition } from '../expeditionWardrobe'
 import { makeAdventurer } from './adventurer'
-import { cameraClearance } from './cameraClearance'
+import { aimFlightCamera, aimThirdPersonCamera } from './explorationCamera'
 import {
   canApproachProp,
   effectMotion,
@@ -42,6 +42,7 @@ import { makeDuelScene } from './duelScene'
 import { footSurface, makeLandscape, worldPoint } from './landscape'
 import { makeLandmarks } from './landmarks'
 import { makeNenEffects } from './nenEffects'
+import { stepRelativeToView, turnToward } from './explorationMovement'
 import { makeSurveyCamera } from './surveyCamera'
 import { addTerrainArchitecture } from './terrainArchitecture'
 
@@ -72,22 +73,6 @@ const step = movementTick
 const mapAspect = aspect
 const eyeHeight = 1.63
 const exteriorPitch = 0.22
-
-function turnToward(current: number, target: number, elapsed: number) {
-  const change = Math.atan2(Math.sin(target - current), Math.cos(target - current))
-  return current + change * (1 - Math.exp(-elapsed * 10))
-}
-
-function stepRelativeToView(position: Point, controls: Set<Control>, yaw: number) {
-  const forward = Number(controls.has('forward')) - Number(controls.has('back'))
-  const right = Number(controls.has('right')) - Number(controls.has('left'))
-  const sin = Math.sin(yaw)
-  const cos = Math.cos(yaw)
-  return {
-    x: position.x + sin * forward - cos * right,
-    y: position.y + (cos * forward + sin * right) * mapAspect,
-  }
-}
 
 export async function startExploration({
   canvas,
@@ -185,35 +170,14 @@ export async function startExploration({
     cameraAnchor.copy(foot)
   }
 
-  function thirdPersonCamera(elapsed: number) {
-    const forwardX = Math.sin(yaw)
-    const forwardZ = Math.cos(yaw)
-    const horizontal = Math.cos(pitch)
-    const radius = camera.aspect < 0.9 ? 8.5 : 7.8
-    const ease = lastTime === undefined ? 1 : 1 - Math.exp(-elapsed * 18)
-    const lift = Math.max(0, -pitch * 3.75)
-    cameraAnchor.lerp(adventurer.root.position, ease)
-    cameraPivot.set(
-      cameraAnchor.x + forwardX * 0.85 + forwardZ * shoulder,
-      cameraAnchor.y + 1.65 + lift + shoulder * 0.15,
-      cameraAnchor.z + forwardZ * 0.85 - forwardX * shoulder,
-    )
-    cameraOffset
-      .set(
-        -forwardX * horizontal + forwardZ * shoulder * 0.14,
-        Math.sin(pitch) + shoulder * 0.045,
-        -forwardZ * horizontal - forwardX * shoulder * 0.14,
-      )
-      .normalize()
-    const clearance = cameraClearance(cameraPivot, cameraOffset, radius)
-    camera.position.copy(cameraPivot).addScaledVector(cameraOffset, clearance)
-    camera.lookAt(cameraPivot)
-  }
-
   function updateVisitLens(visit: boolean, position: Point) {
     if (visit === inVisit) return
     if (visit && path.length && trailViewAt(position))
-      ({ yaw, pitch } = guidedTrailView(position, { yaw: facing, pitch, exteriorPitch }))
+      ({ yaw, pitch } = guidedTrailView(position, {
+        yaw: facing,
+        pitch,
+        exteriorPitch,
+      }))
     if (!visit) pitch = THREE.MathUtils.clamp(pitch, -0.32, 1.2)
     camera.near = visit ? 0.045 : 0.12
     camera.updateProjectionMatrix()
@@ -227,7 +191,18 @@ export async function startExploration({
     inGallery = underground
     adventurer.root.visible = !underground && !visit
     if (!adventurer.root.visible) eyeCamera(elapsed, visit)
-    else thirdPersonCamera(elapsed)
+    else
+      aimThirdPersonCamera(
+        camera,
+        { anchor: cameraAnchor, pivot: cameraPivot, offset: cameraOffset },
+        {
+          target: adventurer.root.position,
+          yaw,
+          pitch,
+          shoulder,
+          ease: lastTime === undefined ? 1 : 1 - Math.exp(-elapsed * 18),
+        },
+      )
     inVisit = visit
   }
   function advance(position: Point, bridgeOpen: boolean, motion: Motion) {
@@ -252,7 +227,12 @@ export async function startExploration({
       const destination = path.at(-1)!
       const extra = propRouteClearance(readArtifacts?.() ?? sceneArtifacts(readExpedition().book))
       path = detourAvailable
-        ? (routeThroughStreets({ from: position, to: destination, bridgeOpen, extra }) ?? [])
+        ? (routeThroughStreets({
+            from: position,
+            to: destination,
+            bridgeOpen,
+            extra,
+          }) ?? [])
         : []
       detourAvailable = false
       return followPath(position, bridgeOpen, speed)
@@ -307,21 +287,6 @@ export async function startExploration({
     flashlight.intensity = motion.lamp ? 16 : 0
   }
 
-  function flightCamera(cue: CardCue | undefined, now: number, position: Point) {
-    if (
-      surveying ||
-      !(cue?.kind === 'flight' || cue?.spell?.castersFly) ||
-      cue.from.sector ||
-      now - cue.at >= 520 ||
-      distance(cue.from.point, position) <= 8
-    )
-      return
-    const start = worldPoint(cue.from.point)
-    const rise = Math.max(0, now - cue.at) / 440
-    camera.position.copy(start).add(cameraOffset.set(-4.3, 2.8 + rise * 2.4, 5.4))
-    camera.lookAt(start.x, start.y + 1.1 + rise * 5, start.z)
-  }
-
   function advanceSimulation(now: number) {
     const elapsed = Math.min((now - (lastTime ?? now)) / 1000, 0.05)
     time += elapsed
@@ -342,7 +307,16 @@ export async function startExploration({
     }
     if (travelled > 0) onMove(position)
     if (walking && !path.length) onWalkEnd?.()
-    return { elapsed, saved, effect, bridgeOpen, motion, props, position, travelled }
+    return {
+      elapsed,
+      saved,
+      effect,
+      bridgeOpen,
+      motion,
+      props,
+      position,
+      travelled,
+    }
   }
 
   function render(now: number, draw = true) {
@@ -372,7 +346,7 @@ export async function startExploration({
     adventurer.root.rotation.y = turnToward(adventurer.root.rotation.y, facing, elapsed || 1)
     adjustCamera(elapsed, position)
     const cue = readCardCue?.()
-    flightCamera(cue, now, position)
+    if (!surveying) aimFlightCamera(camera, cameraOffset, { cue, now, position })
     drawManifestation(cue, {
       now,
       actor: adventurer.root.position,
@@ -401,7 +375,12 @@ export async function startExploration({
       bridgeOpen: saved.bridgeOpen,
       effect,
     })
-    animateNen({ nen, expedition: saved, time, adventurer: adventurer.root.position })
+    animateNen({
+      nen,
+      expedition: saved,
+      time,
+      adventurer: adventurer.root.position,
+    })
     drawScene(saved.bridgeOpen)
     lastTime = now
   }
@@ -488,7 +467,12 @@ export async function startExploration({
     goTo(destination: Point) {
       const { position, bridgeOpen, book } = readExpedition()
       const extra = propRouteClearance(readArtifacts?.() ?? sceneArtifacts(book))
-      const route = planIslandWalk({ from: position, to: destination, bridgeOpen, extra })
+      const route = planIslandWalk({
+        from: position,
+        to: destination,
+        bridgeOpen,
+        extra,
+      })
       buttons.clear()
       path = route ?? []
       detourAvailable = true

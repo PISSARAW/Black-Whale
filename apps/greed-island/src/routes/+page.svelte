@@ -1,4 +1,9 @@
 <script lang="ts">
+  import {
+    clearIslandEffects,
+    recordVillageDeparture,
+    blocksSectorVisit,
+  } from '$lib/expeditionProgress'
   import { onMount, tick, untrack } from 'svelte'
   import OutsideIsland from '$lib/OutsideIsland.svelte'
   import BookDrawer from '$lib/cards/BookDrawer.svelte'
@@ -160,7 +165,7 @@
     if (nearbyPlace(position) !== nearby) notice = ''
     const previous = localVisit
     expedition.position = position
-    if (previous !== localVisit) recordVillageDeparture(previous)
+    if (previous !== localVisit) recordVillageDeparture(book, previous ?? sector?.id)
     visit(book, worldCity)
   }
 
@@ -290,22 +295,8 @@
     visit(book, closestCity(destination)?.id)
   }
   function leaveByCard(preserveSector = false) {
-    book.outside = true
-    book.contact = undefined
-    book.guards.eye = false
-    book.hex = undefined
-    book.luck = undefined
+    clearIslandEffects(book)
     if (sector && !preserveSector) void leaveSector()
-  }
-
-  function recordVillageDeparture(id = sector?.id) {
-    if (
-      id === '15' &&
-      book.flags.includes('aide-village') &&
-      !book.flags.includes('retour-village')
-    ) {
-      book.flags.push('retour-village')
-    }
   }
 
   function openSector(id: string) {
@@ -331,13 +322,14 @@
     const next = sectorEntry(id)
     if (
       !next ||
-      ((id === '85' || id === '87') &&
-        !expedition.bridgeOpen &&
-        !invited &&
-        book.field.fields.passage !== id)
+      blocksSectorVisit(id, {
+        bridgeOpen: expedition.bridgeOpen,
+        invited,
+        passage: book.field.fields.passage,
+      })
     )
       return
-    if (sector?.id !== id) recordVillageDeparture()
+    if (sector?.id !== id) recordVillageDeparture(book, sector?.id)
     visit(book, cities.find(({ board }) => board === next.board)?.id)
     sector = next
     destination = undefined
@@ -346,7 +338,7 @@
 
   async function leaveSector() {
     sectorArtifact = undefined
-    recordVillageDeparture()
+    recordVillageDeparture(book, sector?.id)
     sector = undefined
     const url = new URL(window.location.href)
     if (url.searchParams.has('secteur')) {

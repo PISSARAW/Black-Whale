@@ -7,6 +7,7 @@ import type { TourCharacterId } from '../tourCharacters'
 import type { buildHumanFigure } from '$lib/tour/humanFigure'
 import type { HumanPose, HumanMotion } from '$lib/tour/humanAnimation'
 import { disposeMeshes } from './disposeMeshes'
+import { sceneFrame, sceneTiming, type SceneFrame } from './nenEncounterTiming'
 
 export type EncounterReaction = {
   at: number
@@ -22,7 +23,11 @@ export type EncounterFrame = {
   reaction?: EncounterReaction
 }
 
-export type Encounter = { character: TourCharacterId; kind: 'training'; lesson: BiscuitLesson }
+export type Encounter = {
+  character: TourCharacterId
+  kind: 'training'
+  lesson: BiscuitLesson
+}
 
 const biscuitId = 'biscuit-krueger-bisky'
 
@@ -66,8 +71,14 @@ function landscape(scene: THREE.Scene) {
   floor.position.y = 0.006
   scene.add(floor)
   const bark = new THREE.MeshStandardMaterial({ color: 0x5b4635 })
-  const stone = new THREE.MeshStandardMaterial({ color: 0x77705a, flatShading: true })
-  const leaves = new THREE.MeshStandardMaterial({ color: 0x536d44, flatShading: true })
+  const stone = new THREE.MeshStandardMaterial({
+    color: 0x77705a,
+    flatShading: true,
+  })
+  const leaves = new THREE.MeshStandardMaterial({
+    color: 0x536d44,
+    flatShading: true,
+  })
   const crag = new THREE.IcosahedronGeometry(1, 0)
   const trunk = new THREE.CylinderGeometry(0.13, 0.25, 4)
   const crown = new THREE.IcosahedronGeometry(1.6, 1)
@@ -103,7 +114,11 @@ function energy(colour: number) {
     loop.rotation.set(angle, index * 0.86, 0)
     root.add(loop)
   }
-  const draw = (point: THREE.Vector3, x: number, y: number, intensity: number, time: number) => {
+  const draw = (
+    point: THREE.Vector3,
+    [x, y]: readonly [number, number],
+    { intensity, time }: { intensity: number; time: number },
+  ) => {
     root.visible = intensity > 0.02
     root.position.copy(point)
     root.rotation.y = time * 1.8
@@ -313,109 +328,134 @@ export function startNenEncounter(
   const partnerHead = partner.turns.getObjectByName('manga-head:biscuit-krueger')
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  function draw(view: EncounterFrame, now: number) {
-    const time = reduced ? 0 : now * 0.001
-    const age = view.reaction ? (now - view.reaction.at) / 1000 : Infinity
-    const active = view.started !== undefined
-    const reacting = age < 1.15
-    const impact = reacting ? (reduced ? 0.85 : Math.sin(Math.PI * Math.min(1, age / 1.15))) : 0
-    const ready = active && !reacting
-    const move = lesson
-    const landed = reacting && view.reaction?.success
-    const punching =
-      move === 'ko' || move === 'jajanken' || move === 'renforcement' || move === 'shu'
-    const tracking = lesson === 'repere-gyo' || lesson === 'creatures'
-    const spell = tracking || move === 'gyo' || move === 'transformation'
-    const reading = lesson === 'gyo' && view.number !== undefined
-    const inv = lesson === 'emission' && (active || reacting)
-    const opening = reacting ? impact : ready ? 0.38 : 0
-    const plainer = lesson === 'rope' || inv || lesson === 'binolt'
-    const shin = move === 'ken' ? 1 : move === 'ryu' ? 1 - view.share / 100 : 0
-    const fist = move === 'ko' ? 1 : move === 'ryu' ? view.share / 100 : punching ? 0.82 : 0
+  function playerReactionPose(view: EncounterFrame, punching: boolean, ready: boolean): HumanPose {
+    if (quarry) return view.choice === 'attaque' ? 'attack' : 'guard'
+    if (punching) return 'attack'
+    if (['ken', 'ryu'].includes(lesson)) return 'brace'
+    return ready ? 'guard' : 'idle'
+  }
 
-    let playerPose: HumanPose = ready ? 'guard' : 'idle'
-    let partnerPose: HumanPose = 'idle'
-    let playerMotion: HumanMotion | undefined
-    let partnerMotion: HumanMotion | undefined
-    if (ready && !spell && !plainer && move !== 'jajanken') partnerPose = 'attack'
-    if (ready && move === 'jajanken') partnerMotion = palm
-    if ((move === 'ken' || move === 'ryu') && reacting) {
-      playerPose = 'brace'
-      partnerPose = 'attack'
-    }
-    if (punching && reacting) {
-      playerPose = 'attack'
-      playerMotion = strike
-    }
-    if (quarry && reacting) playerPose = view.choice === 'attaque' ? 'attack' : 'guard'
-    if (move === 'shu' && reacting) playerMotion = swing
-    if (ready && (move === 'shu' || move === 'emission')) partnerMotion = palm
-    if (spell && (active || view.segments)) partnerMotion = palm
-    if (inv) {
-      playerPose = 'idle'
-      playerMotion = handstand
-    }
-    const hop = lesson === 'rope' && reacting && landed ? impact * 0.45 : 0
+  function playerGesture(view: EncounterFrame, { ready, reacting, inv, punching }: SceneFrame) {
+    if (inv) return { pose: 'idle' as const, motion: handstand }
+    const waitingPose = ready ? ('guard' as const) : ('idle' as const)
+    if (!reacting) return { pose: waitingPose, motion: undefined }
+    const motion: HumanMotion | undefined = lesson === 'shu' ? swing : punching ? strike : undefined
+    return { pose: playerReactionPose(view, punching, ready), motion }
+  }
+
+  function partnerPose({ ready, reacting, spell, plainer }: SceneFrame): HumanPose {
+    const readyAttack = ready && !spell && !plainer && lesson !== 'jajanken'
+    const counter = ['ken', 'ryu'].includes(lesson) && reacting
+    return readyAttack || counter ? 'attack' : 'idle'
+  }
+
+  function partnerMotion(view: EncounterFrame, { ready, spell, active }: SceneFrame) {
+    const guard = ready && ['jajanken', 'shu', 'emission'].includes(lesson)
+    const followsSpell = spell && (active || view.segments)
+    return guard || followsSpell ? palm : undefined
+  }
+
+  function animateQuarry(view: EncounterFrame, { reacting, time }: SceneFrame) {
+    if (!quarry) return
+    const feint = reacting && view.choice === 'feinte'
+    quarry.binolt.root.rotation.y = feint ? 0.72 : -0.4
+    quarry.binolt.animate(time, reacting && view.reaction?.success ? 'held' : 'guard')
+    quarry.killua.animate(time, feint ? 'attack' : 'guard')
+  }
+
+  function positionCombatants(view: EncounterFrame, frame: SceneFrame) {
+    const { inv, reacting, impact, opening } = frame
+    const hop = lesson === 'rope' && reacting && view.reaction?.success ? impact * 0.45 : 0
     const gap = ['ken', 'ryu'].includes(lesson) ? opening * 0.54 : 0
     player.root.position.set(-0.91 + gap, inv ? 1.7 + opening * 0.09 : hop, 0.19)
     player.root.rotation.z = inv ? Math.PI : 0
-    const partnerX = quarry ? 1.76 : lesson === 'jajanken' ? 1.34 : 0.91 - gap
-    partner.root.position.set(partnerX, 0, quarry ? -0.92 : -0.11)
-    player.animate(time, playerPose, {
-      motion: playerMotion,
-      transitionSeconds: reduced ? 0 : 0.08,
+    if (quarry) partner.root.position.set(1.76, 0, -0.92)
+    else partner.root.position.set(lesson === 'jajanken' ? 1.34 : 0.91 - gap, 0, -0.11)
+  }
+
+  function animateCombatants(view: EncounterFrame, frame: SceneFrame) {
+    positionCombatants(view, frame)
+    const { time } = frame
+    const movement = playerGesture(view, frame)
+    const response = partnerPose(frame)
+    const transitionSeconds = reduced ? 0 : 0.08
+    player.animate(time, movement.pose, {
+      motion: movement.motion,
+      transitionSeconds,
     })
-    partner.animate(time, partnerPose, {
-      motion: partnerMotion,
-      transitionSeconds: reduced ? 0 : 0.08,
+    partner.animate(time, response, {
+      motion: partnerMotion(view, frame),
+      transitionSeconds,
     })
-    if (quarry) {
-      quarry.binolt.root.rotation.y = reacting && view.choice === 'feinte' ? 0.72 : -0.4
-      quarry.binolt.animate(time, reacting && landed ? 'held' : 'guard')
-      quarry.killua.animate(time, reacting && view.choice === 'feinte' ? 'attack' : 'guard')
-    }
+    animateQuarry(view, frame)
     player.joints.hands[1].getWorldPosition(hand)
     partner.joints.hands[1].getWorldPosition(otherHand)
-    focus.set(player.root.position.x, 0.82, player.root.position.z)
+    return response
+  }
 
+  function drawProp({ impact, ready }: SceneFrame) {
     prop.visible = prop.children.length > 0
     if (lesson === 'rope') prop.position.set(-0.36, Math.max(0.24, 1.65 - impact * 1.27), 0.04)
     else prop.position.copy(lesson === 'shu' && ready ? otherHand : hand)
     prop.rotation.z = lesson === 'shu' ? -0.65 - impact : 0
+  }
 
+  function drawJajanken(view: EncounterFrame, { reacting, age, impact }: SceneFrame) {
+    const jajanken = lesson === 'jajanken' && reacting
+    paper.visible = jajanken && view.choice === 'papier'
+    scissors.visible = jajanken && view.choice === 'ciseaux'
+    if (paper.visible) paper.position.copy(hand).lerp(practicePoint, Math.min(1, age * 1.52))
+    if (scissors.visible) {
+      scissors.position.copy(hand)
+      scissors.scale.y = 0.44 + impact * 0.9
+    }
+  }
+
+  function drawPlayerAura(
+    view: EncounterFrame,
+    { opening, spell, inv, punching, time }: SceneFrame,
+  ) {
+    const shin = lesson === 'ken' ? 1 : lesson === 'ryu' ? 1 - view.share / 100 : 0
+    const fist = lesson === 'ko' ? 1 : lesson === 'ryu' ? view.share / 100 : punching ? 0.82 : 0
+    const handSize = 0.09 + 0.13 * fist
+    const intensity = paper.visible || scissors.visible ? 0 : spell || inv ? 0.85 : fist
+    playerAura.draw(hand, [handSize, handSize], {
+      intensity: opening * intensity,
+      time,
+    })
+    focus.set(player.root.position.x, 0.84, player.root.position.z)
+    bodyAura.draw(focus, [0.44, 0.83], { intensity: opening * shin, time })
+  }
+
+  function drawPartnerAura({ tracking, opening, ready, time }: SceneFrame, pose: HumanPose) {
+    const size = tracking ? 0.105 : 0.2
+    const intensity = tracking || (lesson === 'shu' && ready) || pose === 'attack' ? 0.85 : 0
+    partnerAura.draw(partnerFocus, [size, size], {
+      intensity: opening * intensity,
+      time,
+    })
+  }
+
+  function aimHands(tracking: boolean) {
     partnerFocus.copy(otherHand)
     if (lesson === 'gyo' || tracking) {
       playerHead?.getWorldPosition(hand).add(eyeOffset)
       if (tracking) partnerHead?.getWorldPosition(partnerFocus).add(eyeOffset)
     }
-    const jajanken = move === 'jajanken' && reacting
-    paper.visible = jajanken && view.choice === 'papier'
-    scissors.visible = jajanken && view.choice === 'ciseaux'
-    if (paper.visible) {
-      paper.position.copy(hand).lerp(practicePoint, Math.min(1, age * 1.52))
-    }
-    if (scissors.visible) {
-      scissors.position.copy(hand)
-      scissors.scale.y = 0.44 + impact * 0.9
-    }
-    const handSize = 0.09 + 0.13 * fist
-    playerAura.draw(
-      hand,
-      handSize,
-      handSize,
-      opening * (paper.visible || scissors.visible ? 0 : spell || inv ? 0.85 : fist),
-      time,
-    )
-    focus.set(player.root.position.x, 0.84, player.root.position.z)
-    bodyAura.draw(focus, 0.44, 0.83, opening * shin, time)
-    const partnerSize = tracking ? 0.105 : 0.2
-    const partnerIntensity =
-      tracking || (lesson === 'shu' && ready) || partnerPose === 'attack' ? 0.85 : 0
-    partnerAura.draw(partnerFocus, partnerSize, partnerSize, opening * partnerIntensity, time)
-    mist.root.position.copy(reading ? otherHand : hand)
+  }
+
+  function draw(view: EncounterFrame, now: number) {
+    const frame = sceneFrame(view, sceneTiming(view, now, reduced), lesson)
+    const pose = animateCombatants(view, frame)
+    drawProp(frame)
+    aimHands(frame.tracking)
+    drawJajanken(view, frame)
+    drawPlayerAura(view, frame)
+    drawPartnerAura(frame, pose)
+    mist.root.position.copy(frame.reading ? otherHand : hand)
     mist.root.position.y += 0.39
     mist.root.quaternion.copy(camera.quaternion)
-    mist.draw(reading ? (digits[view.number!] ?? '') : (view.segments ?? ''))
+    mist.draw(frame.reading ? (digits[view.number!] ?? '') : (view.segments ?? ''))
     renderer.render(scene, camera)
   }
 

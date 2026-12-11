@@ -1,60 +1,13 @@
 import { base } from '$app/paths'
 import { envelope } from '../audio/envelope'
 import type { CreatureCue, CreatureId, CreatureMotion } from './creatures'
+import { profiles } from './soundProfiles'
 import { reactionBeats, type BeatKind } from './motionTiming'
 
 type PlaybackOptions = Pick<CreatureCue, 'action' | 'pops'> & {
   durationMs?: number
   onStart?: (startsAt: number) => void
 }
-
-type NotePattern = {
-  wave: OscillatorType
-  pitch: number
-  intervals: readonly number[]
-  pace: number
-  cutoff: number
-}
-
-const profiles = {
-  cook: { wave: 'triangle', pitch: 265, intervals: [0, 7, 3], pace: 0.13, cutoff: 2700 },
-  cyclops: { wave: 'triangle', pitch: 63, intervals: [0, -4, -7], pace: 0.19, cutoff: 420 },
-  lizard: { wave: 'triangle', pitch: 88, intervals: [0, -3, -8], pace: 0.19, cutoff: 980 },
-  puffball: { wave: 'sine', pitch: 480, intervals: [0, 10, 5, 12], pace: 0.07, cutoff: 3600 },
-  horse: { wave: 'triangle', pitch: 234, intervals: [0, 4, 12, 7], pace: 0.11, cutoff: 2400 },
-  rat: { wave: 'sine', pitch: 740, intervals: [0, 5, -2], pace: 0.085, cutoff: 3100 },
-  oneEye: { wave: 'triangle', pitch: 171, intervals: [0, 1, 6], pace: 0.15, cutoff: 540 },
-  slime: { wave: 'sine', pitch: 134, intervals: [0, -6, 3], pace: 0.14, cutoff: 730 },
-  worm: { wave: 'triangle', pitch: 48, intervals: [0, 3, -7], pace: 0.23, cutoff: 360 },
-  swarm: { wave: 'triangle', pitch: 375, intervals: [0, 2, -1, 3, 0], pace: 0.07, cutoff: 1600 },
-  wolfPack: { wave: 'triangle', pitch: 168, intervals: [0, 7, 10, 3], pace: 0.14, cutoff: 1200 },
-  wolfChief: { wave: 'triangle', pitch: 112, intervals: [0, 4, 9, -5], pace: 0.19, cutoff: 920 },
-  beetle: { wave: 'square', pitch: 286, intervals: [0, -1, 2], pace: 0.075, cutoff: 3200 },
-  owl: { wave: 'sine', pitch: 312, intervals: [0, -5], pace: 0.24, cutoff: 950 },
-  angel: { wave: 'sine', pitch: 440, intervals: [0, 7, 12, 16], pace: 0.18, cutoff: 3800 },
-  galgaida: { wave: 'sine', pitch: 117, intervals: [0, 5, -4, 3], pace: 0.11, cutoff: 800 },
-  genie: { wave: 'triangle', pitch: 207, intervals: [0, 1, 6, 12], pace: 0.14, cutoff: 1150 },
-  fairyKing: { wave: 'sine', pitch: 494, intervals: [0, 5, 9, 12], pace: 0.16, cutoff: 3800 },
-  imp: { wave: 'square', pitch: 293, intervals: [0, 6, 1, 8], pace: 0.085, cutoff: 1800 },
-  mermaid: { wave: 'sine', pitch: 392, intervals: [0, 4, 7, 11, 9, 4], pace: 0.19, cutoff: 1700 },
-  dino: { wave: 'triangle', pitch: 249, intervals: [0, -5, 3], pace: 0.16, cutoff: 850 },
-  dragon: { wave: 'triangle', pitch: 221, intervals: [0, 2, 7, 5], pace: 0.13, cutoff: 1400 },
-  locust: { wave: 'square', pitch: 540, intervals: [0, 0, 4, 0, -2], pace: 0.061, cutoff: 4100 },
-  butterfly: { wave: 'sine', pitch: 698, intervals: [0, 3, 8], pace: 0.18, cutoff: 5200 },
-  silverDog: { wave: 'triangle', pitch: 196, intervals: [0, 5, -3], pace: 0.11, cutoff: 1800 },
-  panda: { wave: 'triangle', pitch: 155, intervals: [0, 5, 0, 3], pace: 0.17, cutoff: 2200 },
-  exorcismBeast: {
-    wave: 'sawtooth',
-    pitch: 52,
-    intervals: [0, 6, -2, -7],
-    pace: 0.21,
-    cutoff: 580,
-  },
-  whiteGorilla: { wave: 'triangle', pitch: 104, intervals: [0, 7, 12], pace: 0.12, cutoff: 1350 },
-  blackGorilla: { wave: 'triangle', pitch: 79, intervals: [0, -5, -12], pace: 0.14, cutoff: 960 },
-  razorDevils: { wave: 'square', pitch: 93, intervals: [0, 6, 0, 6, -2], pace: 0.1, cutoff: 770 },
-  cookie: { wave: 'sine', pitch: 349, intervals: [0, 4, 9, 7, 4], pace: 0.14, cutoff: 2000 },
-} satisfies Record<CreatureId, NotePattern>
 
 type Tone = {
   at: number
@@ -66,7 +19,11 @@ type Tone = {
   release: number
 }
 
-type AudioGraph = { context: AudioContext; output: AudioNode; noise: AudioBuffer }
+type AudioGraph = {
+  context: AudioContext
+  output: AudioNode
+  noise: AudioBuffer
+}
 
 function tone({ context, output }: AudioGraph, shape: Tone) {
   const { at, frequency, glide, attack, release, wave = 'sine' } = shape
@@ -95,10 +52,12 @@ function noiseBuffer(context: AudioContext) {
 function texture(
   graph: AudioGraph,
   at: number,
-  cutoff: number,
-  duration: number,
-  hit: number,
-  attack = 0.018,
+  {
+    cutoff,
+    duration,
+    hit,
+    attack = 0.018,
+  }: { cutoff: number; duration: number; hit: number; attack?: number },
 ) {
   const { context, output, noise } = graph
   const source = context.createBufferSource()
@@ -155,9 +114,30 @@ const reactionSounds = {
     cutoff: 560,
     noise: 0.21,
   },
-  step: { frequency: 115, glide: 0.58, hit: 0.1, release: 0.13, cutoff: 910, noise: 0.18 },
-  wing: { frequency: 245, glide: 0.78, hit: 0.032, release: 0.11, cutoff: 2100, noise: 0.17 },
-  bubble: { frequency: 570, glide: 0.48, hit: 0.15, release: 0.082, cutoff: 1200, noise: 0.15 },
+  step: {
+    frequency: 115,
+    glide: 0.58,
+    hit: 0.1,
+    release: 0.13,
+    cutoff: 910,
+    noise: 0.18,
+  },
+  wing: {
+    frequency: 245,
+    glide: 0.78,
+    hit: 0.032,
+    release: 0.11,
+    cutoff: 2100,
+    noise: 0.17,
+  },
+  bubble: {
+    frequency: 570,
+    glide: 0.48,
+    hit: 0.15,
+    release: 0.082,
+    cutoff: 1200,
+    noise: 0.15,
+  },
   armor: {
     frequency: 1090,
     glide: 0.91,
@@ -176,7 +156,14 @@ const reactionSounds = {
     cutoff: 1170,
     noise: 0.17,
   },
-  pulse: { frequency: 365, glide: 1.22, hit: 0.064, release: 0.185, cutoff: 1460, noise: 0.07 },
+  pulse: {
+    frequency: 365,
+    glide: 1.22,
+    hit: 0.064,
+    release: 0.185,
+    cutoff: 1460,
+    noise: 0.07,
+  },
 } satisfies Record<BeatKind, AccentSound>
 
 const whiteBubble: AccentSound = {
@@ -196,20 +183,62 @@ const ricochet: AccentSound = {
   noise: 0.16,
 }
 
-function playPattern(
+function playBeat(
   graph: AudioGraph,
-  id: CreatureId,
-  motion: CreatureMotion,
-  speech: boolean,
-  at: number,
-  { durationMs, pops, action }: PlaybackOptions,
+  { phase, kind, index }: { phase: number; kind: BeatKind; index: number },
+  {
+    at,
+    duration,
+    speech,
+    pops,
+    id,
+  }: {
+    at: number
+    duration: number
+    speech: boolean
+    pops: PlaybackOptions['pops']
+    id: CreatureId
+  },
 ) {
-  const profile = profiles[id]
-  const accent = accents[motion]
-  const beats = reactionBeats(motion, action, pops)
-  const duration = (durationMs ?? 1800) / 1000
-  const level = speech ? 0.28 : beats.length ? 0.52 : 1
-  let end = (profile.intervals.length - 1) * profile.pace + accent.attack + accent.release
+  let sound: AccentSound = reactionSounds[kind]
+  if (kind === 'bubble' && pops === 'white') sound = whiteBubble
+  if (kind === 'impact' && id === 'puffball') sound = ricochet
+
+  const when = at + phase * duration
+  const frequency = sound.frequency * (index % 2 ? 0.87 : 1)
+  const volume = speech ? 0.42 : 1
+  const attack = kind === 'wing' || kind === 'pulse' ? 0.025 : 0.004
+  tone(graph, {
+    ...sound,
+    at: when,
+    frequency,
+    attack,
+    hit: sound.hit * volume,
+  })
+  texture(graph, when, {
+    cutoff: sound.cutoff,
+    duration: sound.release,
+    hit: sound.noise * volume,
+    attack: attack,
+  })
+  if (kind === 'armor') {
+    tone(graph, {
+      at: when + 0.008,
+      frequency: frequency * 2.53,
+      glide: 0.93,
+      hit: 0.047 * volume,
+      attack: 0.004,
+      release: 0.16,
+    })
+  }
+  return phase * duration + attack + sound.release
+}
+
+function playMotif(
+  graph: AudioGraph,
+  profile: (typeof profiles)[CreatureId],
+  { at, accent, level }: { at: number; accent: (typeof accents)[CreatureMotion]; level: number },
+) {
   for (const [index, step] of profile.intervals.entries()) {
     const when = at + index * profile.pace
     const frequency = profile.pitch * 2 ** (step / 12)
@@ -220,30 +249,33 @@ function playPattern(
       wave: profile.wave,
       hit: (profile.wave === 'square' || profile.wave === 'sawtooth' ? 0.039 : 0.105) * level,
     })
-    texture(graph, when, profile.cutoff, Math.min(0.27, accent.release), accent.texture * level)
+    texture(graph, when, {
+      cutoff: profile.cutoff,
+      duration: Math.min(0.27, accent.release),
+      hit: accent.texture * level,
+    })
   }
-  for (const [index, { phase, kind }] of beats.entries()) {
-    let sound: AccentSound = reactionSounds[kind]
-    if (kind === 'bubble' && pops === 'white') sound = whiteBubble
-    if (kind === 'impact' && id === 'puffball') sound = ricochet
+}
 
-    const when = at + phase * duration
-    const frequency = sound.frequency * (index % 2 ? 0.87 : 1)
-    const volume = speech ? 0.42 : 1
-    const attack = kind === 'wing' || kind === 'pulse' ? 0.025 : 0.004
-    tone(graph, { ...sound, at: when, frequency, attack, hit: sound.hit * volume })
-    texture(graph, when, sound.cutoff, sound.release, sound.noise * volume, attack)
-    if (kind === 'armor') {
-      tone(graph, {
-        at: when + 0.008,
-        frequency: frequency * 2.53,
-        glide: 0.93,
-        hit: 0.047 * volume,
-        attack: 0.004,
-        release: 0.16,
-      })
-    }
-    end = Math.max(end, phase * duration + attack + sound.release)
+function playPattern(
+  graph: AudioGraph,
+  {
+    id,
+    motion,
+    speech,
+    at,
+  }: { id: CreatureId; motion: CreatureMotion; speech: boolean; at: number },
+  { durationMs, pops, action }: PlaybackOptions,
+) {
+  const profile = profiles[id]
+  const accent = accents[motion]
+  const beats = reactionBeats(motion, action, pops)
+  const duration = (durationMs ?? 1800) / 1000
+  const level = speech ? 0.28 : beats.length ? 0.52 : 1
+  let end = (profile.intervals.length - 1) * profile.pace + accent.attack + accent.release
+  playMotif(graph, profile, { at, accent, level })
+  for (const [index, beat] of beats.entries()) {
+    end = Math.max(end, playBeat(graph, { ...beat, index }, { at, duration, speech, pops, id }))
   }
   if (motion === 'sing' || motion === 'heal') {
     tone(graph, {
@@ -301,9 +333,9 @@ export function createCreatureAudio() {
     async play(
       id: CreatureId,
       motion: CreatureMotion = 'still',
-      voice?: string,
-      options: PlaybackOptions = {},
+      options: PlaybackOptions & { voice?: string } = {},
     ) {
+      const { voice } = options
       stop()
       let interrupt: () => void = () => undefined
       let timeout: number | undefined
@@ -324,10 +356,7 @@ export function createCreatureAudio() {
           const at = audio.currentTime + 0.028
           const duration = playPattern(
             { context: audio, output: active, noise },
-            id,
-            motion,
-            Boolean(voice),
-            at,
+            { id, motion, speech: Boolean(voice), at },
             options,
           )
           const startsAt = audibleTime(audio, at)

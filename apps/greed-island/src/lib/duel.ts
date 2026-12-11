@@ -12,7 +12,13 @@ export const challengeRange = 7
 const retreatRange = 13
 
 type AttackKind = 'light' | 'heavy' | 'chain' | 'strike' | 'song'
-type Attack = { kind: AttackKind; started: number; yaw: number; target: Point; resolved: boolean }
+type Attack = {
+  kind: AttackKind
+  started: number
+  yaw: number
+  target: Point
+  resolved: boolean
+}
 type Phase = 'waiting' | 'active' | 'won' | 'lost' | 'retreated'
 type Stance = 'approach' | 'guard' | 'windup' | 'strike' | 'recover' | 'calmed'
 export type DuelView = {
@@ -50,14 +56,23 @@ export function bearing(from: Point, to: Point) {
 }
 
 export function ahead(origin: Point, yaw: number, length: number) {
-  return { x: origin.x + Math.sin(yaw) * length, y: origin.y + Math.cos(yaw) * length * 1.5 }
+  return {
+    x: origin.x + Math.sin(yaw) * length,
+    y: origin.y + Math.cos(yaw) * length * 1.5,
+  }
 }
 
 function inFront(from: Point, to: Point, yaw: number) {
   return distance(from, to) < 0.3 || Math.cos(bearing(from, to) - yaw) > 0.34
 }
 
-type Frame = { time: number; elapsed: number; position: Point; nen: IslandNen; bridgeOpen: boolean }
+type Frame = {
+  time: number
+  elapsed: number
+  position: Point
+  nen: IslandNen
+  bridgeOpen: boolean
+}
 
 function hatsuTarget(
   kind: 'chain' | 'strike' | 'song',
@@ -79,7 +94,11 @@ type Arena = {
   impact?: (started: number) => boolean
 }
 
-const practiceArena: Arena = { name: 'Hanzo', centre: duelCentre, home: opponentHome }
+const practiceArena: Arena = {
+  name: 'Hanzo',
+  centre: duelCentre,
+  home: opponentHome,
+}
 
 export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () => void) {
   let arena = practiceArena
@@ -134,7 +153,13 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
 
   function queue(kind: AttackKind, frame: { yaw: number; target?: Point }) {
     if (view.phase !== 'active' || attack || view.guarding) return false
-    attack = { kind, started: time, yaw: frame.yaw, target: frame.target ?? enemy, resolved: false }
+    attack = {
+      kind,
+      started: time,
+      yaw: frame.yaw,
+      target: frame.target ?? enemy,
+      resolved: false,
+    }
     return true
   }
 
@@ -158,7 +183,13 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
     if (kind === 'strike' && !walkable(endpoint, bridgeOpen))
       return { message: 'Vise un point au sol à portée du poing.' }
     queue(kind, { yaw, target: endpoint })
-    const cast: NenCast = { hatsu, origin: at, target: endpoint, elapsed: 0, combat: true }
+    const cast: NenCast = {
+      hatsu,
+      origin: at,
+      target: endpoint,
+      elapsed: 0,
+      combat: true,
+    }
     return {
       cast,
       message: `${hatsu.name} · ${kind === 'song' ? 'reste immobile' : 'attaque lancée'}.`,
@@ -224,6 +255,10 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
       interruptHatsu()
     }
     change({ health: Math.max(0, view.health - damage) })
+    reportEnemyStrike(littleFlower)
+  }
+
+  function reportEnemyStrike(littleFlower: boolean) {
     if (!view.health)
       finish(
         'lost',
@@ -270,8 +305,16 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
       return
     }
     const reactions = {
-      strike: { delay: 0.27, next: 'recover', message: `${arena.name} se rétablit.` },
-      guard: { delay: 0.95, next: 'windup', message: `${arena.name} prépare un coup.` },
+      strike: {
+        delay: 0.27,
+        next: 'recover',
+        message: `${arena.name} se rétablit.`,
+      },
+      guard: {
+        delay: 0.95,
+        next: 'windup',
+        message: `${arena.name} prépare un coup.`,
+      },
       recover: { delay: 0.7, next: 'approach', message: '' },
     } as const
     const { delay, next, message } = reactions[view.stance]
@@ -306,7 +349,10 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
     },
     heal() {
       if (view.phase !== 'active' || view.health >= 100) return false
-      change({ health: 100, message: 'Le Souffle de l’Archange a guéri tes blessures.' })
+      change({
+        health: 100,
+        message: 'Le Souffle de l’Archange a guéri tes blessures.',
+      })
       return true
     },
     leave() {

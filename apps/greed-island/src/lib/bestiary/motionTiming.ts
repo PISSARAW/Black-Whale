@@ -55,3 +55,12 @@ export function reactionBeats(
   }
   return (action && actionBeats[action]) || motionBeats[motion] || []
 }
+
+export function smooth(from: number, to: number, value: number) {
+  const t = Math.max(0, Math.min(1, (value - from) / (to - from)))
+  return t * t * (3 - 2 * t)
+}
+
+export function pulse(phase: number, [rise, peak, release]: readonly [number, number, number]) {
+  return smooth(rise, peak, phase) * (1 - smooth(peak, release, phase))
+}

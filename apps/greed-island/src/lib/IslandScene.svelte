@@ -16,6 +16,7 @@
   import { createIslandNen, gyoRange } from './islandNen'
   import { readNenTrace } from './nenHatsu'
   import { makeNenSession } from './nenSession'
+  import { explorationKeys as keys, hasModifier } from './explorationInput'
   import type { Control, Exploration } from './three/exploration'
   import { distance, walkable, type Point } from './terrain'
   import type { TourCharacter } from './tourCharacters'
@@ -64,19 +65,6 @@
     nearArtifact?: FieldProp
     onArtifactUse?: (artifact: FieldProp) => void
   } = $props()
-
-  const keys: Record<string, Control> = {
-    arrowup: 'forward',
-    arrowdown: 'back',
-    arrowleft: 'turn-left',
-    arrowright: 'turn-right',
-    z: 'forward',
-    w: 'forward',
-    q: 'left',
-    a: 'left',
-    s: 'back',
-    d: 'right',
-  }
 
   let canvas = $state<HTMLCanvasElement>()
   let pointer: { id: number; x: number; y: number; dragged: boolean } | undefined
@@ -202,14 +190,6 @@
       controller?.dispose()
     }
   })
-
-  function isMapInput(event: KeyboardEvent) {
-    return event.target instanceof Element && Boolean(event.target.closest('[data-map-controls]'))
-  }
-
-  function hasModifier(event: KeyboardEvent) {
-    return event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || isMapInput(event)
-  }
 
   function actionKey(event: KeyboardEvent) {
     if (event.key === 'Escape') releaseMouse()

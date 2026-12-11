@@ -7,8 +7,9 @@ COPY apps/greed-island/package.json ./apps/greed-island/
 FROM workspace AS builder
 RUN pnpm --filter @black-whale/greed-island install --frozen-lockfile
 COPY apps/greed-island ./apps/greed-island
-COPY apps/web/src/lib/tour/humanAuraSkin.ts apps/web/src/lib/tour/auraShaders.ts ./apps/web/src/lib/tour/
-COPY packages/nen-engine ./packages/nen-engine
+COPY apps/web/src/lib ./apps/web/src/lib
+COPY packages ./packages
+COPY data ./data
 COPY docs/greed-island-cartes ./docs/greed-island-cartes
 RUN pnpm --filter @black-whale/greed-island build
 

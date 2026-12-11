@@ -39,6 +39,7 @@
         <span aria-hidden="true">→</span>
       </button>
       <a class="bestiary-link" href={`${base}/bestiaire`}>Bestiaire</a>
+      <a class="bestiary-link" href={`${base}/personnages`}>Registre des personnages</a>
     </div>
     <div class="launch-preview"><CharacterPreview {character} /></div>
     <fieldset>

@@ -1,0 +1,417 @@
+{
+  "gon-freecss": {
+    "line": "Il suit les indices laissés par Ging, accepte l’entraînement de Biscuit et insiste pour terminer le jeu avec Kirua. Il choisit aussi de soigner ses adversaires vaincus.",
+    "start": 0.0,
+    "end": 10.6867
+  },
+  "kirua-zoldyck-killua": {
+    "line": "Il examine les règles du jeu, anticipe les pièges et prépare la séparation des Boomers. Chez Razor, il tient la balle malgré ses blessures aux mains.",
+    "start": 17.796,
+    "end": 27.3633
+  },
+  "biscuit-krueger-bisky": {
+    "line": "Allez, on commence par l’échauffement.",
+    "start": 34.8173,
+    "end": 36.6765
+  },
+  "goreinu": {
+    "line": "Il rejoint les équipes de Gon et de Tsezguerra selon leurs objectifs, contribue au match contre Razor, puis reverse une part égale du dédommagement aux trois jeunes alliés.",
+    "start": 46.5072,
+    "end": 56.7251
+  },
+  "hisoka-morow": {
+    "line": "Voyons si tu sais me surprendre.",
+    "start": 66.0085,
+    "end": 68.0838
+  },
+  "genthru-boomer": {
+    "line": "Il infiltre l’alliance de Nickes, transforme sa confiance en moyen de chantage, puis cherche à prendre les cartes de Gon en isolant son groupe.",
+    "start": 75.3564,
+    "end": 84.0751
+  },
+  "bara": {
+    "line": "Il participe à l’activation commune des bombes, puis poursuit Biscuit et sous-estime sa force réelle.",
+    "start": 93.1444,
+    "end": 98.6151
+  },
+  "sub": {
+    "line": "Il reste auprès de Genthru et Bara jusqu’au combat où Kirua l’isole. Après la défaite, il détourne les soins vers ses coéquipiers plus gravement blessés.",
+    "start": 99.0651,
+    "end": 108.1764
+  },
+  "tsezguerra-tsezugera": {
+    "line": "Il sélectionne les candidats de Battera, négocie avec Gon, puis mise sur les déplacements et les cartes pour tenir les Boomers à distance.",
+    "start": 108.6264,
+    "end": 116.3584
+  },
+  "barry": {
+    "line": "Il remporte son combat contre le boxeur de Soufrabi et reste ensuite au bord du terrain pour assister son équipe.",
+    "start": 120.8417,
+    "end": 127.6477
+  },
+  "kess": {
+    "line": "Il participe au défi de Soufrabi et applique le plan de Tsezguerra durant la poursuite des Boomers.",
+    "start": 128.0977,
+    "end": 134.2964
+  },
+  "rodriot": {
+    "line": "Il choisit le bowling à Soufrabi et participe à la manœuvre de diversion contre les Boomers.",
+    "start": 134.7464,
+    "end": 141.3944
+  },
+  "abengane": {
+    "line": "Il mémorise les conditions de Countdown, prévient Gon et Biscuit, puis se libère seul de la bombe. Il évalue l’offre de la Brigade avec prudence.",
+    "start": 141.8444,
+    "end": 152.173
+  },
+  "amana": {
+    "line": "Apaise avec Manheim le désaccord entre Asta et Kirua, puis emploie une carte de guidage pour localiser la plage à Soufrabi.",
+    "start": 158.323,
+    "end": 166.517
+  },
+  "arka": {
+    "line": "Essaie de prendre une carte au hasard après Motaricke, obtient un rocher et prend la fuite.",
+    "start": 166.967,
+    "end": 172.049
+  },
+  "assam": {
+    "line": "Lors du recrutement, expose comment les plafonds de conversion favorisent les vols et les attaques entre joueurs.",
+    "start": 172.499,
+    "end": 178.601
+  },
+  "asta": {
+    "line": "Elle explique des astuces pour inspecter les cartes. Après le premier affrontement à Soufrabi, elle recommande de dissoudre l’alliance.",
+    "start": 179.051,
+    "end": 186.6363
+  },
+  "binolt": {
+    "line": "Biscuit le transforme en adversaire d’entraînement. Après sa défaite, il annonce qu’il ira se livrer.",
+    "start": 187.0863,
+    "end": 193.5323
+  },
+  "bonolenov-ndongo": {
+    "line": "Que le premier pas donne le rythme.",
+    "start": 193.9823,
+    "end": 196.211
+  },
+  "contarch": {
+    "line": "Recrute plusieurs joueurs pour l’alliance de Nickes, puis leur explique le fonctionnement des sorts au repaire.",
+    "start": 196.661,
+    "end": 202.305
+  },
+  "cuzco": {
+    "line": "Rejoint les recrues de Nickes et survit à la destruction de l’alliance, comme Abengane.",
+    "start": 202.755,
+    "end": 207.7329
+  },
+  "degiro": {
+    "line": "Examine le classeur de Kirua, tente de le dépouiller et se voit subtiliser son sort avant de pouvoir l’utiliser.",
+    "start": 208.1829,
+    "end": 214.7529
+  },
+  "doster": {
+    "line": "Entre dans le jeu pour Battera. Le point gris dans le classeur ne permet pas de trancher entre un départ et un décès.",
+    "start": 215.2029,
+    "end": 221.3989
+  },
+  "erbier-mano": {
+    "line": "Fait partie des joueurs attirés par l’Épée de la vérité à Antokiba et réapparaît lors du rassemblement du quiz final.",
+    "start": 221.8489,
+    "end": 228.6562
+  },
+  "feitan-portor": {
+    "line": "Moins de paroles. Plus de coups.",
+    "start": 229.1062,
+    "end": 230.9975
+  },
+  "franklin-bordeau": {
+    "line": "Laisse-moi dégager le passage.",
+    "start": 231.4475,
+    "end": 233.2175
+  },
+  "gashta-bellam": {
+    "line": "Repère les observateurs près de l’arbre de départ et choisit de les ignorer. Plus tard, il appuie Zetsk face au groupe de Gon.",
+    "start": 233.6675,
+    "end": 242.1202
+  },
+  "hagakushi": {
+    "line": "Les Boomers surveillent son équipe et prennent en compte le délai avant la fin de l’effet de ses dés.",
+    "start": 242.5702,
+    "end": 248.5608
+  },
+  "hanse": {
+    "line": "Dirige Wong Li et Zeho et s’alarme quand il comprend que Genthru lui a posé une bombe.",
+    "start": 249.0108,
+    "end": 254.9548
+  },
+  "isaac-de-l-alliance-de-nickes": {
+    "line": "Participe au recrutement de Gon et Kirua et au rassemblement de Nickes. Son nom figure ensuite au classeur.",
+    "start": 255.4048,
+    "end": 262.1495
+  },
+  "ivona-kawski": {
+    "line": "Se présente à Masadora parmi les joueurs disposés à céder une carte rare pour obtenir une carte de sortie.",
+    "start": 262.5995,
+    "end": 269.1094
+  },
+  "jeet": {
+    "line": "S’empresse de passer l’épreuve de Ren de Tsezguerra. Dans Antokiba, il est mortellement atteint par une explosion.",
+    "start": 269.5594,
+    "end": 276.0227
+  },
+  "jikono": {
+    "line": "Se joint aux joueurs qui convoitent la première carte numérotée de Gon et Kirua à Antokiba.",
+    "start": 276.4727,
+    "end": 281.6914
+  },
+  "jispa": {
+    "line": "Guide les nouvelles recrues vers le repaire, explique les cartes de déplacement et tente d’intervenir quand Genthru se révèle.",
+    "start": 282.1414,
+    "end": 289.8547
+  },
+  "kalluto-zoldyck": {
+    "line": "Je ferai attention à ne rien froisser.",
+    "start": 290.3047,
+    "end": 292.4727
+  },
+  "kazsule": {
+    "line": "Il recrute des joueurs pour empêcher les Boomers de finir la partie et propose de prendre le contrôle d’une carte indispensable.",
+    "start": 292.9227,
+    "end": 300.9574
+  },
+  "kaito-kite-apres-la-sortie-du-jeu": {
+    "line": "Gon et Kirua le retrouvent après avoir quitté Greed Island. Kaito révèle ensuite avoir lui aussi déjà visité le jeu.",
+    "start": 301.4074,
+    "end": 309.6967
+  },
+  "kortopi": {
+    "line": "Il teste la copie d’objets liés aux cartes avec Shalnark et Shizuku pour comprendre les limites du monde de Greed Island.",
+    "start": 310.1467,
+    "end": 318.5954
+  },
+  "kosofftro": {
+    "line": "Attend près du repaire de Nickes et rappelle aux recrues d’apprendre son nom pour pouvoir le rejoindre par carte.",
+    "start": 319.0454,
+    "end": 325.17
+  },
+  "latarza": {
+    "line": "Inspecte puis piste Kirua par carte au point de départ. Se replie vers Masadora devant sa réaction.",
+    "start": 325.62,
+    "end": 332.1627
+  },
+  "linn": {
+    "line": "Convoite l’Épée de la vérité à Antokiba et reparaît au rassemblement du quiz final.",
+    "start": 332.6127,
+    "end": 337.746
+  },
+  "luciart": {
+    "line": "Se présente à Antokiba lorsque les vétérans doivent décider qui tentera de prendre l’Épée de la vérité.",
+    "start": 338.196,
+    "end": 344.5027
+  },
+  "machi-komacine": {
+    "line": "Si tu tiens à ta peau, tiens-toi tranquille.",
+    "start": 344.9527,
+    "end": 347.3954
+  },
+  "manheim": {
+    "line": "Aide Amana à désamorcer le conflit entre l’équipe d’Asta et celle de Gon avant l’expédition à Soufrabi.",
+    "start": 347.8454,
+    "end": 354.088
+  },
+  "michiro": {
+    "line": "Est utilisé comme leurre lors du faux échange précipité par Genthru et ses complices.",
+    "start": 354.538,
+    "end": 359.99
+  },
+  "mikli": {
+    "line": "Rejointe par l’alliance de Nickes après la sélection, elle remarque que les comptes à rebours chutent à des vitesses différentes.",
+    "start": 360.44,
+    "end": 367.0854
+  },
+  "montreux": {
+    "line": "Il accepte le défi de boxe de Soufrabi et cherche à imposer la distance avec son Nen.",
+    "start": 367.5354,
+    "end": 373.0727
+  },
+  "motaricke": {
+    "line": "Tente maladroitement de prendre la première carte rare de Gon et Kirua. Plus tard, les Boomers le contraignent à lancer le Dé du risque.",
+    "start": 373.5227,
+    "end": 382.2614
+  },
+  "mukanaki": {
+    "line": "Fait partie des vétérans attirés par l’Épée de la vérité. Gon et Kirua se retrouvent face à une concurrence de groupe.",
+    "start": 382.7114,
+    "end": 389.5274
+  },
+  "nick-cue": {
+    "line": "Épaule Kazsule et Souheil lors du troc puis explique certaines possibilités de sorts pendant la réunion.",
+    "start": 389.9774,
+    "end": 396.6467
+  },
+  "nickes": {
+    "line": "Il recrute pour centraliser les cartes et cherche à répondre au chantage de Genthru en gardant son groupe uni.",
+    "start": 397.0967,
+    "end": 404.0647
+  },
+  "nobunaga-hazama": {
+    "line": "Il presse Hisoka de traiter avec l’exorciste et présente Kalluto comme son remplaçant dans le groupe.",
+    "start": 404.5147,
+    "end": 410.564
+  },
+  "nomdieu": {
+    "line": "Assiste à la présentation des mécanismes du jeu aux recrues avec Nickes, Assam et Isaac.",
+    "start": 411.014,
+    "end": 416.422
+  },
+  "phinks-magcub": {
+    "line": "Attends que j’aie fini de m’échauffer.",
+    "start": 416.872,
+    "end": 418.7374
+  },
+  "pisac": {
+    "line": "Rejoint l’alliance de Nickes et écoute la consigne de réunir des cartes de sort à Masadora.",
+    "start": 419.1874,
+    "end": 424.6747
+  },
+  "pongo": {
+    "line": "Se présente avec les joueurs voulant prendre l’Épée de la vérité. Son marqueur demeure actif dans le classeur.",
+    "start": 425.1247,
+    "end": 431.568
+  },
+  "puhat": {
+    "line": "Il rejoint Nickes puis essaie de négocier avec les Boomers pour obtenir le temps de faire soigner Jispa.",
+    "start": 432.018,
+    "end": 438.1174
+  },
+  "redwood": {
+    "line": "Arrive avec les derniers joueurs recrutés par Contarch et suit Jispa jusqu’au repaire de Nickes.",
+    "start": 438.5674,
+    "end": 443.9454
+  },
+  "richard-hackett": {
+    "line": "Échange une carte rare contre un moyen de quitter le jeu auprès de Biscuit à Masadora.",
+    "start": 444.3954,
+    "end": 449.338
+  },
+  "sakisuke-njiji": {
+    "line": "Réussit le recrutement de Battera. Plus tard, son point allumé confirme qu’il joue encore.",
+    "start": 449.788,
+    "end": 454.7907
+  },
+  "shalnark": {
+    "line": "Il compare les effets des cartes, observe les limites des PNJ et déduit que le jeu est un espace réel gouverné par le Nen.",
+    "start": 455.2407,
+    "end": 463.392
+  },
+  "shihael": {
+    "line": "Suit le groupe de Jispa et reçoit les consignes pour réunir des cartes de sort à Masadora.",
+    "start": 463.842,
+    "end": 469.4773
+  },
+  "shizuku-murasaki": {
+    "line": "Il fallait retenir ton nom ?",
+    "start": 469.9273,
+    "end": 471.616
+  },
+  "soffman": {
+    "line": "Cherche la carte rare à Antokiba et est de nouveau identifiable au rassemblement final.",
+    "start": 472.066,
+    "end": 477.2633
+  },
+  "souheil": {
+    "line": "Épaule Kazsule pendant le troc et soutient la présence de Gon lors de la réunion.",
+    "start": 477.7133,
+    "end": 482.548
+  },
+  "tokharone": {
+    "line": "Les Boomers le comptent parmi les joueurs à surveiller. Sa présence est évoquée à propos du Dé du risque.",
+    "start": 482.998,
+    "end": 489.0233
+  },
+  "vice": {
+    "line": "Convoite l’Épée de la vérité à Antokiba. Son point actif réapparaît plus tard dans le classeur.",
+    "start": 489.4733,
+    "end": 495.5766
+  },
+  "wong-ho": {
+    "line": "Négocie une carte de sortie avec Gon près du magasin de sorts de Masadora.",
+    "start": 496.0266,
+    "end": 500.644
+  },
+  "wong-li": {
+    "line": "Participe à la réunion et à l’épreuve de Soufrabi avec Hanse et Zeho.",
+    "start": 501.094,
+    "end": 505.3326
+  },
+  "yabibi": {
+    "line": "Refuse de miser sur la force tant que le Nen de Genthru est mal connu et préfère vérifier avec une carte de liste.",
+    "start": 505.7826,
+    "end": 513.9053
+  },
+  "zeho": {
+    "line": "Devance son groupe face à Bopobo et est rapidement dominé. Gon intervient pour lui porter secours.",
+    "start": 514.3552,
+    "end": 520.1785
+  },
+  "zenju": {
+    "line": "Passe la sélection de Battera et demeure signalé comme actif quand Gon consulte son classeur.",
+    "start": 520.6285,
+    "end": 525.9425
+  },
+  "zetsk-bellam": {
+    "line": "Attend son frère au point de départ et repère les joueurs cachés. Lors du quiz, il cherche l’affrontement avec le groupe de Gon.",
+    "start": 526.3925,
+    "end": 533.6552
+  },
+  "ging-freecss": {
+    "line": "Il conçoit Greed Island avec ses amis, enregistre un message pour Gon et demande à Razor de jouer sérieusement contre lui.",
+    "start": 534.1052,
+    "end": 541.7772
+  },
+  "razor": {
+    "line": "Il fait respecter les accès à l’île et joue le rôle du capitaine à Soufrabi. Face à Gon, il lance à pleine puissance puis reconnaît la victoire de l’autre équipe.",
+    "start": 542.2272,
+    "end": 551.3672
+  },
+  "eta": {
+    "line": "Elle accueille les nouveaux joueurs sur le seuil du jeu et expose les commandes, les cartes et la condition de victoire.",
+    "start": 559.8519,
+    "end": 566.4245
+  },
+  "elena": {
+    "line": "Elle gère le passage hors du jeu et applique le trajet préparé par Ging après la victoire de Gon.",
+    "start": 571.7312,
+    "end": 578.0265
+  },
+  "dwun": {
+    "line": "Il reçoit Gon à Limeiro après le quiz, explique les récompenses et raconte les circonstances du nom de Greed Island.",
+    "start": 583.1639,
+    "end": 590.7932
+  },
+  "list": {
+    "line": "Il reçoit Gon après le quiz et l’accompagne jusqu’à la remise des récompenses.",
+    "start": 591.2432,
+    "end": 596.0879
+  },
+  "bopobo": {
+    "line": "Il défie les visiteurs à la taverne de Soufrabi. En tentant de soulever les pirates, il enfreint un interdit du jeu et Razor le tue.",
+    "start": 596.5379,
+    "end": 604.4419
+  },
+  "pirate-boxeur": {
+    "line": "Il attire Montreux dans l’échange avant de l’assommer, puis doit affronter Barry, qui réduit la distance.",
+    "start": 608.7432,
+    "end": 614.7912
+  },
+  "pirate-footballeur": {
+    "line": "Il explique le concours de jonglage à Biscuit et cherche à lui faire perdre la maîtrise du ballon.",
+    "start": 615.2412,
+    "end": 621.0499
+  },
+  "autres-pirates-de-soufrabi": {
+    "line": "Jouent les pirates à Soufrabi pour l’épreuve du phare. Plusieurs se rallient à la contestation de Bopobo.",
+    "start": 621.4999,
+    "end": 627.2265
+  }
+}

@@ -76,26 +76,35 @@ function drawPlayer(player: Actor, pose: DuelPose) {
   player.pose(undefined)
 }
 
-export function makeDuelScene(scene: THREE.Scene, models: { enemy: Actor; player: Actor }) {
-  const { enemy, player } = models
-  const paintAura = clashAura(enemy.root, enemy.body, 'hanzo')
+export function makeDuelScene(
+  scene: THREE.Scene,
+  models: { enemy: Actor; genthru: Actor; player: Actor },
+) {
+  const { enemy, genthru, player } = models
+  const hanzoAura = clashAura(enemy.root, enemy.body, 'hanzo')
+  const genthruAura = clashAura(genthru.root, genthru.body, 'genthru')
   const playerImpact = contact(scene, '#ffc8a7')
   const enemyImpact = contact(scene, '#fff0bd')
-  scene.add(enemy.root)
+  scene.add(enemy.root, genthru.root)
   practiceGround(scene)
   let lastTime: number | undefined
 
   function drawEnemy(pose: DuelPose, gyo: boolean) {
     const { view, time, enemyYaw } = pose
+    const bomber = view.opponent === 'Genthru'
+    genthru.root.visible = bomber && (view.phase === 'active' || view.phase === 'won')
+    const actor = bomber ? genthru : enemy
+    const paintAura = bomber ? genthruAura : hanzoAura
     const target = worldPoint(pose.enemy)
+    if (view.trapped) target.y -= 0.9
     const elapsed = lastTime === undefined ? 0 : time - lastTime
-    const travel = enemy.root.position.distanceTo(target)
-    enemy.root.position.copy(target)
-    enemy.root.rotation.y = enemyYaw
+    const travel = actor.root.position.distanceTo(target)
+    actor.root.position.copy(target)
+    actor.root.rotation.y = enemyYaw
     const fallen = view.phase === 'won'
     const fighting = view.phase === 'active'
-    enemy.pose(enemyPose(view))
-    enemy.animate(time, elapsed && travel < 1 ? travel : 0, elapsed)
+    actor.pose(view.trapped ? 'fallen' : enemyPose(view))
+    actor.animate(time, elapsed && travel < 1 ? travel : 0, elapsed)
     paintAura({
       time,
       mode: fallen ? 'zetsu' : fighting ? 'ren' : 'ten',
@@ -104,12 +113,13 @@ export function makeDuelScene(scene: THREE.Scene, models: { enemy: Actor; player
       intent: view.stance === 'windup' ? 0.8 : 0.27,
     })
     lastTime = time
+    return actor
   }
 
   return (pose: DuelPose, nen: IslandNen) => {
-    drawEnemy(pose, nen.technique.gyo)
+    const actor = drawEnemy(pose, nen.technique.gyo)
     drawPlayer(player, pose)
     playerImpact(player.root.position, pose.time - pose.playerHitAt, player.root.rotation.y)
-    enemyImpact(enemy.root.position, pose.time - pose.enemyHitAt, pose.enemyYaw)
+    enemyImpact(actor.root.position, pose.time - pose.enemyHitAt, pose.enemyYaw)
   }
 }

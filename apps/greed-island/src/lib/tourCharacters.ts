@@ -14,4 +14,6 @@ export const tourCharacters = [
 
 export type TourCharacterId = (typeof tourCharacters)[number]['id']
 
+export const genthru = { id: 'genthru-boomer', name: 'Genthru', model: 'genthru-tour.glb' }
+
 export const opponent = { id: 'hanzo', name: 'Hanzo', model: 'hanzo-tour.glb' }

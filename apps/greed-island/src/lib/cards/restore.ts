@@ -1,3 +1,4 @@
+import { genthruPhase } from '../genthruField'
 import { restoreField } from './effects/state'
 import { createBook, freeCapacity, type Book, type Copy } from './book'
 import { cardsByNumber } from './catalogue'
@@ -122,6 +123,7 @@ export function restoreBook(input: unknown): Book {
   const hex = record(saved.hex)
   const contact = record(saved.contact)
   book.field = restoreField(saved.field)
+  delete book.field.fields[genthruPhase]
   book.jenny = integer(saved.jenny, 450_000)
   book.serial = integer(saved.serial)
   book.visited = strings(saved.visited)

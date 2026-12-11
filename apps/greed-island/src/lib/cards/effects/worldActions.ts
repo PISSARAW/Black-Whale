@@ -1,4 +1,5 @@
 import { meet, reward } from '../activities'
+import { genthruRockAction } from './genthruRock'
 import { monsters } from './encounters'
 import { storePending, type Book, type Material } from '../book'
 import { cardsByNumber } from '../catalogue'
@@ -364,6 +365,12 @@ function immediateArtifactAction(
   artifact: FieldProp,
 ): WorldAction | undefined {
   const { id } = artifact
+  if (artifact.source === 'genthru:corde') {
+    return {
+      label: 'Actionner la corde · Faire tomber le gros rocher',
+      run: () => genthruRockAction(context),
+    }
+  }
   if (artifact.station === 'gather' && id)
     return {
       label: `Convertir · ${artifact.name}`,

@@ -1,4 +1,12 @@
 <script lang="ts">
+  import BiscuitTraining from '../BiscuitTraining.svelte'
+  import {
+    lessonProgress,
+    nextBiscuitLesson,
+    playBiscuitTrial,
+    type BiscuitLesson,
+  } from '../biscuitTraining'
+  import type { TourCharacterId } from '../tourCharacters'
   import RewardCase from './RewardCase.svelte'
   import { sealCase } from './rewardCase'
   import type { CardStage } from './effects/stage'
@@ -42,6 +50,8 @@
     openBook,
     leave,
     stage,
+    character,
+    startGenthru,
   }: {
     book: Book
     site: string
@@ -51,6 +61,8 @@
     openBook: () => void
     leave: () => void
     stage?: CardStage
+    character: TourCharacterId
+    startGenthru: () => void
   } = $props()
   const challengeSites = new Set(['33', '59', '60', '67', '84'])
   const activitySites = new Set([
@@ -80,7 +92,37 @@
   )
   let activeMeal = $derived(book.meal && book.meal.end > now ? book.meal : undefined)
   let ticket = $derived(book.free.find(({ id }) => id === '266'))
-  let isSite = $derived(activitySites.has(site) || challengeSites.has(site))
+  let nextTraining = $derived(nextBiscuitLesson(book, character))
+  let training = $derived(nextTraining?.site === site ? nextTraining : undefined)
+  let finishingTraining = $state<BiscuitLesson>()
+  let trainingTimer: ReturnType<typeof setTimeout> | undefined
+  let shownTraining = $derived(finishingTraining?.site === site ? finishingTraining : training)
+  let capture = $derived(
+    training?.kind === 'capture'
+      ? { id: training.creatures[lessonProgress(book, training)], onCapture: recordTrainingCapture }
+      : undefined,
+  )
+  let isSite = $derived(
+    shownTraining || site === '80' || activitySites.has(site) || challengeSites.has(site),
+  )
+  $effect(() => () => clearTimeout(trainingTimer))
+
+  function finishTraining(lesson: BiscuitLesson, result: string) {
+    if (lesson.kind === 'timing' || lesson.kind === 'read' || lesson.kind === 'shape') {
+      clearTimeout(trainingTimer)
+      finishingTraining = lesson
+      trainingTimer = setTimeout(() => {
+        finishingTraining = undefined
+      }, 1150)
+    }
+    report(result)
+  }
+
+  function recordTrainingCapture(creature: string) {
+    return training?.kind === 'capture'
+      ? playBiscuitTrial(book, character, site, training.id, { creature })
+      : ''
+  }
 
   function playMachine() {
     const result = playSlots(book, Date.now())
@@ -219,7 +261,21 @@
         onclick={() => report(claimRuler(book, Date.now()))}>Présenter ton invitation</button
       >
     {/if}
-    <FieldActivities {book} {site} {report} {stage} />
+    {#if site === '80'}
+      <h3>La fosse de Genthru</h3>
+      {#if book.flags.includes('histoire:genthru')}
+        <p>Genthru est vaincu.</p>
+      {:else}
+        <p>Attire Genthru au-dessus de la fosse, puis fais tomber le gros rocher.</p>
+        <button onclick={startGenthru}>Affronter Genthru dans la clairière</button>
+      {/if}
+    {/if}
+    {#if shownTraining}
+      {#key shownTraining.id}
+        <BiscuitTraining {book} {character} lesson={shownTraining} report={finishTraining} />
+      {/key}
+    {/if}
+    <FieldActivities {book} {site} {report} {stage} {capture} />
     {#each people as person (person.id)}
       <button onclick={() => report(meet(book, person.id))}>Rencontrer {person.name}</button>
     {/each}

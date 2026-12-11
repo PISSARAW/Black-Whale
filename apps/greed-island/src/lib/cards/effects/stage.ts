@@ -4,6 +4,7 @@ import { materialPlaces } from '../locations'
 import { worldSites } from '../../worldPassages'
 import { jobDisplay, type MaterialPresentation } from './materialPresentation'
 import type { SpellPresentation } from './spellManifestations'
+import { genthruField } from '../../genthruField'
 import { aspect, type Point } from '../../geography'
 import { distance, walkable } from '../../terrain'
 import type { FieldProp } from './state'
@@ -242,6 +243,7 @@ export function sceneArtifacts(book: Book, sector?: string) {
     ? [...props, ...sectorStations(book, sector)]
     : [
         ...props,
+        ...genthruField(book),
         ...seaPassageProps(book),
         ...caveReturn(book),
         ...worldActors(book),

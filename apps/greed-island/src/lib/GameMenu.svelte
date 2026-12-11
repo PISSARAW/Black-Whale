@@ -90,6 +90,7 @@
         >
         <button class="world-button" onclick={() => leave(onBook)}>Ouvrir le classeur</button>
         <a class="world-button" href={`${base}/bestiaire`}>Ouvrir le bestiaire</a>
+        <a class="world-button" href={`${base}/personnages`}>Registre des personnages</a>
         <button class="world-button" onclick={() => leave(onCharacter)}
           >Changer de personnage</button
         >

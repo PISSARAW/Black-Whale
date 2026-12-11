@@ -21,7 +21,8 @@
     let active = true
     void import('./three/characterPreview')
       .then(({ startCharacterPreview }) => {
-        if (active) viewer = startCharacterPreview(canvas, unavailable, () => wardrobeEdition(field))
+        if (active)
+          viewer = startCharacterPreview(canvas, unavailable, () => wardrobeEdition(field))
       })
       .catch(() => {
         if (active) unavailable()

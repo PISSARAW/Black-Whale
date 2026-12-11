@@ -120,7 +120,7 @@
 
   function recordTrainingCapture(creature: string) {
     return training?.kind === 'capture'
-      ? playBiscuitTrial(book, character, site, training.id, { creature })
+      ? playBiscuitTrial(book, character, { site, id: training.id, creature })
       : ''
   }
 

@@ -52,8 +52,7 @@ export const choiceLabels: Record<Choice, string> = {
 const timing = (
   cue: string,
   duration: number,
-  window: Beat['window'],
-  extra?: Pick<Beat, 'choice' | 'share'>,
+  { window, extra }: { window: Beat['window']; extra?: Pick<Beat, 'choice' | 'share'> },
 ): Beat => ({ cue, duration, window, ...extra })
 
 // Manga ch. 137–146. The second Emission session comes after Soufrabi (ch. 171).
@@ -79,23 +78,25 @@ const lessons: readonly Lesson[] = [
     control: 'Reprendre position',
     action: 'Exécuter le mouvement',
     beats: [
-      timing(
-        'Il te fait face. Une feinte donnera une ouverture à ton partenaire.',
-        2600,
-        [48, 78],
-        { choice: 'feinte' },
-      ),
-      timing('Il se tourne vers ton partenaire. Profite de l’ouverture.', 2350, [45, 72], {
-        choice: 'attaque',
+      timing('Il te fait face. Une feinte donnera une ouverture à ton partenaire.', 2600, {
+        window: [48, 78],
+        extra: { choice: 'feinte' },
       }),
-      timing(
-        'Les ciseaux repassent devant toi. Attire-les avant la dernière attaque.',
-        2200,
-        [52, 79],
-        { choice: 'feinte' },
-      ),
-      timing('Sa garde s’ouvre. Coordonne l’attaque finale.', 2050, [49, 74], {
-        choice: 'attaque',
+      timing('Il se tourne vers ton partenaire. Profite de l’ouverture.', 2350, {
+        window: [45, 72],
+        extra: {
+          choice: 'attaque',
+        },
+      }),
+      timing('Les ciseaux repassent devant toi. Attire-les avant la dernière attaque.', 2200, {
+        window: [52, 79],
+        extra: { choice: 'feinte' },
+      }),
+      timing('Sa garde s’ouvre. Coordonne l’attaque finale.', 2050, {
+        window: [49, 74],
+        extra: {
+          choice: 'attaque',
+        },
       }),
     ],
     result: 'Binolt se rend. Reprends la route de Masadora avec Biscuit.',
@@ -119,9 +120,13 @@ const lessons: readonly Lesson[] = [
     control: 'Envelopper la pelle',
     action: 'Creuser',
     beats: [
-      timing('Ouvre une entaille.', 2700, [40, 76]),
-      timing('Élargis la galerie sans émousser la pelle.', 2450, [44, 75]),
-      timing('Traverse la dernière couche de roche.', 2250, [49, 76]),
+      timing('Ouvre une entaille.', 2700, { window: [40, 76] }),
+      timing('Élargis la galerie sans émousser la pelle.', 2450, {
+        window: [44, 75],
+      }),
+      timing('Traverse la dernière couche de roche.', 2250, {
+        window: [49, 76],
+      }),
     ],
     result: 'Grâce au Shû, la pelle tient jusqu’au débouché de la galerie.',
   },
@@ -135,8 +140,8 @@ const lessons: readonly Lesson[] = [
     control: 'Prendre la corde',
     action: 'Bondir',
     beats: [
-      timing('Le premier bloc tient encore.', 2800, [64, 87]),
-      timing('La seconde corde cède plus tôt.', 2100, [47, 74]),
+      timing('Le premier bloc tient encore.', 2800, { window: [64, 87] }),
+      timing('La seconde corde cède plus tôt.', 2100, { window: [47, 74] }),
     ],
     result: 'Tu réagis au relâchement des cordes. Suis Biscuit jusqu’au parvis de Masadora.',
   },
@@ -170,13 +175,19 @@ const lessons: readonly Lesson[] = [
     control: 'Concentrer l’aura',
     action: 'Frapper la cible',
     beats: [
-      timing('Concentre toute l’aura dans le poing, puis frappe.', 2900, [51, 84], {
-        choice: 'poing',
-        share: 100,
+      timing('Concentre toute l’aura dans le poing, puis frappe.', 2900, {
+        window: [51, 84],
+        extra: {
+          choice: 'poing',
+          share: 100,
+        },
       }),
-      timing('Recommence lorsque la concentration atteint son maximum.', 2400, [52, 80], {
-        choice: 'poing',
-        share: 100,
+      timing('Recommence lorsque la concentration atteint son maximum.', 2400, {
+        window: [52, 80],
+        extra: {
+          choice: 'poing',
+          share: 100,
+        },
       }),
     ],
     result: 'Tu concentres ton aura en un point. Biscuit va maintenant éprouver ta garde.',
@@ -191,9 +202,15 @@ const lessons: readonly Lesson[] = [
     control: 'Maintenir le Ken',
     action: 'Encaisser le Kô',
     beats: [
-      timing('Tiens ta garde pendant que Biscuit prépare son premier coup.', 3100, [69, 92]),
-      timing('Maintiens la couverture malgré une préparation plus longue.', 4300, [74, 94]),
-      timing('Reste couvert jusqu’au dernier coup.', 3500, [71, 92]),
+      timing('Tiens ta garde pendant que Biscuit prépare son premier coup.', 3100, {
+        window: [69, 92],
+      }),
+      timing('Maintiens la couverture malgré une préparation plus longue.', 4300, {
+        window: [74, 94],
+      }),
+      timing('Reste couvert jusqu’au dernier coup.', 3500, {
+        window: [71, 92],
+      }),
     ],
     result:
       'Tu as maintenu le Ken sur les trois impacts. Passe aux échanges avec répartition de l’aura.',
@@ -208,9 +225,18 @@ const lessons: readonly Lesson[] = [
     control: 'Se mettre en garde',
     action: 'Jouer l’échange',
     beats: [
-      timing('Attaque de base · moitié au poing, moitié au corps.', 3800, [45, 86], { share: 50 }),
-      timing('Ouverture · envoie 70 % de ton aura au poing.', 3500, [47, 85], { share: 70 }),
-      timing('Contre de Biscuit · garde 80 % sur le corps.', 3300, [43, 82], { share: 20 }),
+      timing('Attaque de base · moitié au poing, moitié au corps.', 3800, {
+        window: [45, 86],
+        extra: { share: 50 },
+      }),
+      timing('Ouverture · envoie 70 % de ton aura au poing.', 3500, {
+        window: [47, 85],
+        extra: { share: 70 },
+      }),
+      timing('Contre de Biscuit · garde 80 % sur le corps.', 3300, {
+        window: [43, 82],
+        extra: { share: 20 },
+      }),
     ],
     result: 'Tu changes la répartition de l’aura entre l’attaque et la défense.',
   },
@@ -235,9 +261,15 @@ const lessons: readonly Lesson[] = [
     control: 'Renforcer la pierre tenue',
     action: 'Frapper la pierre cible',
     beats: [
-      timing('Brise la première pierre sans casser celle que tu tiens.', 2300, [46, 79]),
-      timing('Reviens à la bonne concentration avant le deuxième impact.', 2150, [47, 78]),
-      timing('Termine la série sur la dernière pierre.', 2000, [49, 78]),
+      timing('Brise la première pierre sans casser celle que tu tiens.', 2300, {
+        window: [46, 79],
+      }),
+      timing('Reviens à la bonne concentration avant le deuxième impact.', 2150, {
+        window: [47, 78],
+      }),
+      timing('Termine la série sur la dernière pierre.', 2000, {
+        window: [49, 78],
+      }),
     ],
     result:
       'La pierre tenue résiste à chaque impact. Biscuit te fait reprendre les chiffres au Gyô entre les séries.',
@@ -253,18 +285,22 @@ const lessons: readonly Lesson[] = [
     control: 'Charger le Jajanken',
     action: 'Libérer l’aura',
     beats: [
-      timing('Un bloc à bout portant · concentre le Renforcement dans le poing.', 3100, [56, 87], {
-        choice: 'pierre',
+      timing('Un bloc à bout portant · concentre le Renforcement dans le poing.', 3100, {
+        window: [56, 87],
+        extra: {
+          choice: 'pierre',
+        },
       }),
-      timing('Une cible éloignée · projette l’aura en Émission.', 3200, [57, 86], {
-        choice: 'papier',
+      timing('Une cible éloignée · projette l’aura en Émission.', 3200, {
+        window: [57, 86],
+        extra: {
+          choice: 'papier',
+        },
       }),
-      timing(
-        'Une cible à couper · donne une arête à l’aura par la Transformation.',
-        3200,
-        [58, 88],
-        { choice: 'ciseaux' },
-      ),
+      timing('Une cible à couper · donne une arête à l’aura par la Transformation.', 3200, {
+        window: [58, 88],
+        extra: { choice: 'ciseaux' },
+      }),
     ],
     result:
       'Gon a travaillé Pierre, Feuille et Ciseaux. L’Émission nécessitera encore de la pratique.',
@@ -292,9 +328,13 @@ const advancedEmission: Lesson = {
   control: 'Prendre appui',
   action: 'Stabiliser la poussée',
   beats: [
-    timing('Décolle la paume du sol.', 3300, [64, 89]),
-    timing('Garde l’équilibre plus longtemps pour tenir la poussée.', 4100, [72, 93]),
-    timing('Relâche l’aura en une impulsion nette.', 3000, [62, 89]),
+    timing('Décolle la paume du sol.', 3300, { window: [64, 89] }),
+    timing('Garde l’équilibre plus longtemps pour tenir la poussée.', 4100, {
+      window: [72, 93],
+    }),
+    timing('Relâche l’aura en une impulsion nette.', 3000, {
+      window: [62, 89],
+    }),
   ],
   result: 'Gon contrôle la poussée d’aura. Rejoins le terrain préparé pour Genthru.',
 }
@@ -349,21 +389,54 @@ export type TrialInput = {
   creature?: string
 }
 
-function validatesTiming(lesson: Lesson & { kind: 'timing' }, beat: Beat, input: TrialInput) {
-  const { elapsed, choice, share } = input
+function validatesRyu(
+  state: ReturnType<typeof createNenTechniqueState>,
+  beat: Beat,
+  share?: number,
+) {
+  return (
+    share !== undefined &&
+    Number.isFinite(share) &&
+    share >= 0 &&
+    share <= 100 &&
+    Math.abs(share - (beat.share ?? 0)) <= 5 &&
+    transitionNen(state, {
+      type: 'RYU',
+      distribution: { rightArm: share, torso: 100 - share },
+    }).accepted
+  )
+}
+
+function withinBeat(beat: Beat, input: TrialInput) {
+  const { elapsed, choice } = input
   if (elapsed === undefined || !Number.isFinite(elapsed)) return false
   const phase = (elapsed * 100) / beat.duration
-  if (phase < beat.window[0] || phase > beat.window[1] || (beat.choice && beat.choice !== choice))
-    return false
+  return (
+    phase >= beat.window[0] && phase <= beat.window[1] && (!beat.choice || beat.choice === choice)
+  )
+}
+
+function validatesTiming(lesson: Lesson & { kind: 'timing' }, beat: Beat, input: TrialInput) {
+  if (!withinBeat(beat, input)) return false
+  const { share } = input
   const state = createNenTechniqueState()
   switch (lesson.id) {
     case 'shu':
-      return transitionNen(state, { type: 'SHU', objectId: 'pelle', on: true }).state.shu.includes(
-        'pelle',
-      )
+      return transitionNen(state, {
+        type: 'SHU',
+        objectId: 'pelle',
+        on: true,
+      }).state.shu.includes('pelle')
     case 'renforcement': {
-      const wrapped = transitionNen(state, { type: 'SHU', objectId: 'pierre', on: true }).state
-      const strike = transitionNen(wrapped, { type: 'KO', zone: 'rightArm' }).state
+      const wrapped = transitionNen(state, {
+        type: 'SHU',
+        objectId: 'pierre',
+        on: true,
+      }).state
+      const strike = transitionNen(wrapped, {
+        type: 'KO',
+        zone: 'rightArm',
+      }).state
       return strike.ko === 'rightArm' && strike.shu.includes('pierre')
     }
     case 'ko':
@@ -371,17 +444,7 @@ function validatesTiming(lesson: Lesson & { kind: 'timing' }, beat: Beat, input:
     case 'ken':
       return transitionNen(state, { type: 'KEN', on: true }).state.ken
     case 'ryu':
-      return (
-        share !== undefined &&
-        Number.isFinite(share) &&
-        share >= 0 &&
-        share <= 100 &&
-        Math.abs(share - (beat.share ?? 0)) <= 5 &&
-        transitionNen(state, {
-          type: 'RYU',
-          distribution: { rightArm: share, torso: 100 - share },
-        }).accepted
-      )
+      return validatesRyu(state, beat, share)
     default:
       return true
   }
@@ -390,9 +453,7 @@ function validatesTiming(lesson: Lesson & { kind: 'timing' }, beat: Beat, input:
 export function playBiscuitTrial(
   book: Book,
   character: TourCharacterId,
-  site: string,
-  id: string,
-  input: TrialInput,
+  { site, id, ...input }: TrialInput & { site: string; id: string },
 ) {
   const lesson = nextBiscuitLesson(book, character)
   if (!lesson || lesson.id !== id || lesson.site !== site) return ''

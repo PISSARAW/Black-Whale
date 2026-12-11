@@ -22,7 +22,11 @@ type ArtifactModel = {
   react?: (time: number, near: boolean) => void
 }
 
-function wildReaction(model: THREE.Group, id: CreatureId, cue: Pick<CreatureCue, 'motion' | 'action'>) {
+function wildReaction(
+  model: THREE.Group,
+  id: CreatureId,
+  cue: Pick<CreatureCue, 'motion' | 'action'>,
+) {
   const { idle, react, duration } = createCreatureMotion(model, id)
   const play = react(cue)
   let approach: number | undefined
@@ -112,7 +116,10 @@ export function fieldProps(scene: THREE.Scene) {
     const between = a.clone().lerp(b, 0.5)
     between.y -= Math.min(0.35, a.distanceTo(b) * 0.09)
     const curve = new THREE.QuadraticBezierCurve3(a, between, b)
-    part(group, new THREE.TubeGeometry(curve, 18, 0.028, 6), { color: 0xc49b64, at: [0, 0, 0] })
+    part(group, new THREE.TubeGeometry(curve, 18, 0.028, 6), {
+      color: 0xc49b64,
+      at: [0, 0, 0],
+    })
   }
 
   function create(prop: FieldProp, frame: Frame, signature: string) {
@@ -208,6 +215,10 @@ export function fieldProps(scene: THREE.Scene) {
       entry.react?.(time, nearby?.key === prop.key)
     }
     renderXray(Boolean(xray))
+    drawMarker(nearby, position, time)
+  }
+
+  function drawMarker(nearby: Frame['nearby'], position: Frame['position'], time: number) {
     marker.visible = Boolean(nearby)
     if (nearby) {
       marker.position.copy(position(nearby.point, nearby.placement?.height)).y += 0.085
@@ -302,7 +313,13 @@ export function fieldAvatar(root: THREE.Object3D) {
   const dress = wearableModels(group)
   const appearance = appearanceParts(group)
   const vehicles = ['Automobile', 'Motocyclette', 'Petit bateau'].map((name) => {
-    const model = makeCardModel({ key: -1, form: 'vehicle', name, size: 1, point: { x: 0, y: 0 } })
+    const model = makeCardModel({
+      key: -1,
+      form: 'vehicle',
+      name,
+      size: 1,
+      point: { x: 0, y: 0 },
+    })
     model.position.set(0, -0.24, 0.04)
     model.scale.set(1.3, 0.9, 1.6)
     group.add(model)

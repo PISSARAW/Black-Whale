@@ -402,6 +402,12 @@
       {stage}
       report={reportCard}
       {openBook}
+      character={character.id}
+      startGenthru={() => {
+        const problem = scene?.startGenthru() ?? 'Rejoins la clairière en 3D.'
+        if (problem) reportCard(problem)
+        else fieldOpen = false
+      }}
       leave={leaveByCard}
     />
   {/if}

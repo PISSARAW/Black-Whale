@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { CardStage } from './stage'
-  import type { Book } from '../book'
+  import { owned, type Book } from '../book'
   import { reward } from '../activities'
   import { catchFish, dealHands, monsters, resolvePoker, sellResource } from './encounters'
 
@@ -9,7 +9,15 @@
     site,
     report,
     stage,
-  }: { book: Book; site: string; report: (message: string) => void; stage?: CardStage } = $props()
+    capture,
+  }: {
+    book: Book
+    site: string
+    report: (message: string) => void
+    stage?: CardStage
+    capture?: { id: string | undefined; onCapture: (id: string) => string }
+  } = $props()
+  let observed = $state(false)
   let encounter = $state<(typeof monsters)[number]>()
   let hand = $state<ReturnType<typeof dealHands>>()
   let compared = $state(false)
@@ -21,11 +29,12 @@
 
   function approach(monster: (typeof monsters)[number]) {
     encounter = monster
+    observed = false
     stage?.emit('encounter', monster.id)
   }
 
   function confront(response: string) {
-    if (!encounter) return
+    if (!encounter || (capture?.id === encounter.id && !observed)) return
     if (response !== encounter.response) {
       stage?.emit('use', encounter.id)
       report('La créature s’échappe. Observe son comportement avant de réessayer.')
@@ -34,8 +43,14 @@
     }
     const count = book.pending.length
     const result = reward(book, encounter.id, Date.now())
-    stage?.emit(book.pending.length > count ? 'gain' : 'use', encounter.id)
-    report(result)
+    const won = book.pending.length > count
+    stage?.emit(won ? 'gain' : 'use', encounter.id)
+    const alreadyCaptured = [...owned(book), ...book.pending].some(({ id }) => id === encounter?.id)
+    const lesson =
+      observed && capture?.id === encounter.id && (won || alreadyCaptured)
+        ? capture.onCapture(encounter.id)
+        : ''
+    report(lesson ? `${result} ${lesson}` : result)
     encounter = undefined
   }
 
@@ -47,13 +62,17 @@
 </script>
 
 {#if creatures.length}
-  <details>
+  <details open={Boolean(capture)}>
     <summary>Créatures de la zone rocheuse</summary>
     {#if encounter}
-      <p>{encounter.clue}</p>
-      {#each [encounter.response, ...encounter.alternatives].sort() as response (response)}
-        <button onclick={() => confront(response)}>{response}</button>
-      {/each}
+      {#if capture?.id === encounter.id && !observed}
+        <button onclick={() => (observed = true)}>Observer la créature avec le Gyô</button>
+      {:else}
+        <p>{encounter.clue}</p>
+        {#each [encounter.response, ...encounter.alternatives].sort() as response (response)}
+          <button onclick={() => confront(response)}>{response}</button>
+        {/each}
+      {/if}
     {:else}
       {#each creatures as monster (monster.id)}
         <button onclick={() => approach(monster)}>Approcher · {monster.name}</button>

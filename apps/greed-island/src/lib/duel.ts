@@ -5,10 +5,9 @@ import { distance, stepToward, walk, walkable, type Point } from './terrain'
 
 import { practiceField, practiceOpponent } from './placeLayout'
 
-export { opponent } from './tourCharacters'
-
 export const duelCentre = practiceField
 export const opponentHome = practiceOpponent
+export { opponent } from './tourCharacters'
 export const challengeRange = 7
 const retreatRange = 13
 
@@ -24,6 +23,8 @@ export type DuelView = {
   guarding: boolean
   hiddenAura: boolean
   message: string
+  opponent?: string
+  trapped?: boolean
 }
 
 const attacks: Record<AttackKind, { hit: number; end: number; range: number; damage: number }> = {
@@ -70,9 +71,20 @@ function hatsuTarget(
   return ahead(position, yaw, reach)
 }
 
+type Arena = {
+  name: string
+  centre: Point
+  home: Point
+  pit?: Point
+  impact?: (started: number) => boolean
+}
+
+const practiceArena: Arena = { name: 'Hanzo', centre: duelCentre, home: opponentHome }
+
 export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () => void) {
+  let arena = practiceArena
   let view = waitingDuel
-  let enemy = opponentHome
+  let enemy = arena.home
   let enemyYaw = -0.5
   let attack: Attack | undefined
   let time = 0
@@ -81,6 +93,7 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
   let surprisedUntil = 0
   let playerHitAt = -10
   let enemyHitAt = -10
+  let started = 0
 
   function change(update: Partial<DuelView>) {
     view = { ...view, ...update }
@@ -98,9 +111,11 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
     change({ phase, guarding: false, hiddenAura: false, message })
   }
 
-  function start(position: Point) {
-    if (view.phase === 'active' || distance(position, duelCentre) > challengeRange) return
-    enemy = opponentHome
+  function start(position: Point, next: Arena = practiceArena) {
+    if (view.phase === 'active' || distance(position, next.centre) > challengeRange) return false
+    arena = next
+    enemy = arena.home
+    started = Date.now()
     enemyYaw = bearing(enemy, position)
     attack = undefined
     phaseStarted = time
@@ -109,8 +124,12 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
     change({
       ...waitingDuel,
       phase: 'active',
-      message: 'Hanzo s’avance. Oriente-toi vers lui pour frapper.',
+      opponent: arena.name,
+      message: arena.pit
+        ? 'Genthru s’avance. Attire-le de l’autre côté de la fosse.'
+        : `${arena.name} s’avance. Oriente-toi vers lui pour frapper.`,
     })
+    return true
   }
 
   function queue(kind: AttackKind, frame: { yaw: number; target?: Point }) {
@@ -131,7 +150,7 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
     if (hatsu.kind === 'rest')
       return {
         cast: { hatsu, origin: at, target: at, elapsed: 0, combat: true },
-        message: 'Cookie restaure ton aura. Un coup de Hanzo interrompt le soin.',
+        message: `Cookie restaure ton aura. Un coup de ${arena.name} interrompt le soin.`,
       }
 
     const kind = hatsu.kind === 'seek' ? 'chain' : hatsu.kind
@@ -159,13 +178,14 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
     const damage = Math.round(attacks[move.kind].damage * ren * (blocked ? 0.32 : 1))
     enemyHitAt = time
     change({
-      opponentHealth: Math.max(0, view.opponentHealth - damage),
-      message: blocked ? 'Hanzo bloque.' : 'Hanzo est touché.',
+      opponentHealth: Math.max(arena.pit ? 1 : 0, view.opponentHealth - damage),
+      message: blocked ? `${arena.name} bloque.` : `${arena.name} est touché.`,
     })
-    if (!view.opponentHealth) finish('won', 'Victoire. Hanzo te laisse reprendre l’exploration.')
+    if (!view.opponentHealth)
+      finish('won', `Victoire. ${arena.name} te laisse reprendre l’exploration.`)
     else if (!blocked && move.kind !== 'light') {
       enemy = walk(enemy, ahead(enemy, bearing(frame.position, enemy), 0.38), frame.bridgeOpen)
-      stance('recover', 'Hanzo recule sous l’impact.')
+      stance('recover', `${arena.name} recule sous l’impact.`)
     }
   }
 
@@ -175,7 +195,7 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
       return change({ message: 'Hors de portée ou hors de l’axe.' })
     if (move.kind !== 'song') return damageOpponent(move, frame)
     surprisedUntil = time + 2.35
-    stance('calmed', 'Hanzo est apaisé par la sonate.')
+    stance('calmed', `${arena.name} est apaisé par la sonate.`)
   }
 
   function advanceAttack(frame: Frame) {
@@ -189,10 +209,15 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
   }
 
   function enemyStrike(frame: Frame) {
-    if (distance(enemy, frame.position) > 2.7 || !inFront(enemy, frame.position, enemyYaw))
-      return stance('strike', 'Tu as évité l’attaque de Hanzo.')
+    const littleFlower = arena.name === 'Genthru' && exchange % 3 === 1
+    if (
+      distance(enemy, frame.position) > (littleFlower ? 2.25 : 2.7) ||
+      !inFront(enemy, frame.position, enemyYaw)
+    )
+      return stance('strike', `Tu as évité l’attaque de ${arena.name}.`)
     const protection = nenDefenceFactor(frame.nen.technique)
-    const damage = Math.round(19 * (1 - protection * 0.32) * (view.guarding ? 0.32 : 1))
+    const strength = littleFlower ? 34 : arena.pit ? 24 : 19
+    const damage = Math.round(strength * (1 - protection * 0.32) * (view.guarding ? 0.32 : 1))
     playerHitAt = time
     if (!view.guarding) {
       attack = undefined
@@ -200,8 +225,19 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
     }
     change({ health: Math.max(0, view.health - damage) })
     if (!view.health)
-      finish('lost', 'Hanzo remporte le duel. Tu peux reprendre l’exploration ou réessayer.')
-    else stance('strike', view.guarding ? 'Coup bloqué.' : 'Hanzo te touche.')
+      finish(
+        'lost',
+        `${arena.name} remporte le duel. Tu peux reprendre l’exploration ou réessayer.`,
+      )
+    else
+      stance(
+        'strike',
+        view.guarding
+          ? 'Coup bloqué.'
+          : littleFlower
+            ? 'Petite Fleur te touche.'
+            : `${arena.name} te touche.`,
+      )
   }
 
   function approach(frame: Frame) {
@@ -216,8 +252,10 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
       return
     }
     exchange++
-    if (exchange % 3 === 2) stance('guard', 'Hanzo prend sa garde.', true)
-    else stance('windup', 'Hanzo prépare un coup. Écarte-toi ou garde.')
+    if (exchange % 3 === 2) stance('guard', `${arena.name} prend sa garde.`, true)
+    else if (arena.name === 'Genthru' && exchange % 3 === 1)
+      stance('windup', 'Genthru tend la main pour saisir sa cible. Garde tes distances.')
+    else stance('windup', `${arena.name} prépare un coup. Écarte-toi ou garde.`)
   }
 
   function advanceOpponent(frame: Frame) {
@@ -228,16 +266,34 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
       return
     }
     if (view.stance === 'calmed') {
-      if (time >= surprisedUntil) stance('approach', 'Hanzo reprend ses esprits.')
+      if (time >= surprisedUntil) stance('approach', `${arena.name} reprend ses esprits.`)
       return
     }
     const reactions = {
-      strike: { delay: 0.27, next: 'recover', message: 'Hanzo se rétablit.' },
-      guard: { delay: 0.95, next: 'windup', message: 'Hanzo prépare un coup.' },
+      strike: { delay: 0.27, next: 'recover', message: `${arena.name} se rétablit.` },
+      guard: { delay: 0.95, next: 'windup', message: `${arena.name} prépare un coup.` },
       recover: { delay: 0.7, next: 'approach', message: '' },
     } as const
     const { delay, next, message } = reactions[view.stance]
     if (age >= delay) stance(next, message)
+  }
+
+  function advanceTrap() {
+    if (!arena.pit || distance(enemy, arena.pit) > 0.9) return false
+    if (!view.trapped) {
+      attack = undefined
+      change({
+        trapped: true,
+        guarding: false,
+        hiddenAura: false,
+        message: 'Genthru tombe dans la fosse. Actionne la corde au bord du piège.',
+      })
+    }
+    if (arena.impact?.(started)) {
+      change({ opponentHealth: 0 })
+      finish('won', 'Le rocher tombe dans la fosse. Genthru est vaincu.')
+    }
+    return true
   }
 
   return {
@@ -259,8 +315,9 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
     tick(frame: Frame) {
       time = frame.time
       if (view.phase !== 'active') return
-      if (distance(frame.position, duelCentre) > retreatRange)
+      if (distance(frame.position, arena.centre) > retreatRange)
         return finish('retreated', 'Tu as quitté la zone du duel.')
+      if (advanceTrap()) return
       advanceAttack(frame)
       if (view.phase === 'active') advanceOpponent(frame)
     },

@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 import { planIslandWalk, walkingPace } from '../islandWalk'
 import { bearing, makeDuel, opponent, type DuelView } from '../duel'
+import { genthruImpact } from '../genthruDuel'
+import { genthruArena } from '../genthruField'
 import { groundPoint, aspect } from '../geography'
 import type { Footstep } from '../footsteps'
 import { bridgeIsClear, type IslandEffect } from '../interactionEffect'
@@ -20,7 +22,7 @@ import { insideTrainingGallery } from '../terrainModels'
 import { guidedTrailView, trailViewAt } from '../trailView'
 import { visitRoomAt } from '../worldBuildings'
 import { isVisitEntrance } from '../worldPassages'
-import type { TourCharacter } from '../tourCharacters'
+import { genthru as genthruCharacter, type TourCharacter } from '../tourCharacters'
 import { wardrobeEdition } from '../expeditionWardrobe'
 import { makeAdventurer } from './adventurer'
 import { cameraClearance } from './cameraClearance'
@@ -105,9 +107,10 @@ export async function startExploration({
   runFrames,
 }: Config) {
   const readWardrobe = () => wardrobeEdition(readExpedition().book.field)
-  const [adventurer, enemy] = await Promise.all([
+  const [adventurer, enemy, genthru] = await Promise.all([
     makeAdventurer(character, readWardrobe),
     makeAdventurer(opponent, readWardrobe),
+    makeAdventurer(genthruCharacter, readWardrobe),
   ])
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -136,7 +139,11 @@ export async function startExploration({
   const animateNen = makeNenEffects(scene, character.id)
   const drawAura = clashAura(adventurer.root, adventurer.body, character.id)
   const duel = makeDuel(onDuel, onHatsuInterrupted)
-  const drawDuel = makeDuelScene(scene, { enemy, player: adventurer })
+  const forestArena = {
+    ...genthruArena,
+    impact: (started: number) => genthruImpact(readExpedition().book, Date.now(), started),
+  }
+  const drawDuel = makeDuelScene(scene, { enemy, genthru, player: adventurer })
   scene.add(adventurer.root)
 
   const buttons = new Map<string, Control>()
@@ -435,6 +442,12 @@ export async function startExploration({
       const { view, enemy: target } = duel.pose()
       if (view.phase === 'active') yaw = facing = bearing(position, target)
     },
+    startGenthru() {
+      const { position } = readExpedition()
+      if (!duel.start(position, forestArena)) return false
+      yaw = facing = bearing(position, duel.pose().enemy)
+      return true
+    },
     leaveDuel: duel.leave,
     healPlayer: duel.heal,
     pause,
@@ -482,12 +495,14 @@ export async function startExploration({
       return Boolean(route)
     },
     dispose() {
+      duel.leave()
       renderer.setAnimationLoop(null)
       sizing.disconnect()
       window.removeEventListener('blur', pause)
       canvas.removeEventListener('webglcontextlost', contextLost)
       adventurer.dispose()
       enemy.dispose()
+      genthru.dispose()
       disposeMeshes(scene)
       renderer.dispose()
       renderer.forceContextLoss()

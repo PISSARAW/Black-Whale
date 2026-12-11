@@ -3,6 +3,8 @@
   import type { FieldProp } from './cards/effects/state'
   import { sceneArtifacts, type CardCue } from './cards/effects/stage'
   import { onMount, untrack, type Snippet } from 'svelte'
+  import { genthruArena } from './genthruField'
+  import { prepareGenthru, registerGenthruView } from './genthruDuel'
   import DuelHud from './DuelHud.svelte'
   import IslandMap from './IslandMap.svelte'
   import NenHud from './NenHud.svelte'
@@ -93,6 +95,10 @@
   let nenMessage = $state('')
   let duelView = $state.raw(waitingDuel)
   let nearDuel = $derived(distance(expedition.position, duelCentre) <= challengeRange)
+  let nearGenthru = $derived(
+    duelView.opponent === 'Genthru' &&
+      distance(expedition.position, genthruArena.centre) <= challengeRange,
+  )
   let gyoMessage = $derived(
     nen.technique.gyo
       ? (readNenTrace(expedition.position, expedition, gyoRange) ??
@@ -108,6 +114,12 @@
     onSong: () => onNenSong(),
     prepareDuelHatsu: (hatsu) => controller?.prepareDuelHatsu(hatsu),
   })
+
+  export function startGenthru() {
+    const problem = prepareGenthru(expedition.book)
+    if (problem) return problem
+    return controller?.startGenthru() ? '' : 'Approche-toi de la fosse dans la vue 3D.'
+  }
 
   export function healPlayer() {
     return controller?.healPlayer() ?? false
@@ -159,7 +171,10 @@
           readCardCue: () => cardCue,
           readArtifacts: () => artifacts,
           readNen: () => nen,
-          onDuel: (state) => (duelView = state),
+          onDuel: (state) => {
+            duelView = state
+            registerGenthruView(expedition.book, state)
+          },
           onHatsuInterrupted: nenSession.interruptHatsu,
           onMove,
           onWalkEnd: () => (guidedArrival = undefined),
@@ -470,10 +485,16 @@
 {#if mode !== 'loading'}
   {#if mode === 'three'}
     <DuelHud
-      view={duelView}
+      view={nearDuel && duelView.opponent === 'Genthru' ? waitingDuel : duelView}
       character={character.name}
-      near={nearDuel}
-      onStart={() => controller?.startDuel()}
+      near={nearDuel || nearGenthru}
+      onStart={() => {
+        if (nearDuel) controller?.startDuel()
+        else {
+          const message = startGenthru()
+          if (message) onBlocked(message)
+        }
+      }}
       onLeave={() => controller?.leaveDuel()}
       onStrike={(kind) => controller?.strike(kind)}
       onGuard={(active) => controller?.guard(active)}

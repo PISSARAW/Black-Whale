@@ -25,7 +25,7 @@
 </script>
 
 {#if near || view.phase === 'active'}
-  <section class="duel" aria-label="Duel contre Hanzo">
+  <section class="duel" aria-label={`Duel contre ${view.opponent ?? 'Hanzo'}`}>
     {#if view.phase === 'active'}
       <div class="health">
         <div>
@@ -33,12 +33,14 @@
           <meter id="player-health" min="0" max="100" value={view.health}></meter>
         </div>
         <div>
-          <label for="hanzo-health">Hanzo</label>
+          <label for="hanzo-health">{view.opponent ?? 'Hanzo'}</label>
           <meter id="hanzo-health" min="0" max="100" value={view.opponentHealth}></meter>
         </div>
       </div>
       <p role="status">
-        {readsGuard ? 'Le Gyo révèle le In de Hanzo. Tu peux viser une ouverture.' : view.message}
+        {readsGuard
+          ? `Le Gyô révèle le In de ${view.opponent ?? 'Hanzo'}. Tu peux viser une ouverture.`
+          : view.message}
       </p>
       <div class="commands">
         <button type="button" onclick={() => onStrike('light')}>Coup léger <kbd>J</kbd></button>
@@ -52,12 +54,15 @@
     {:else}
       <div class="challenge">
         <div>
-          <h2>Hanzo</h2>
+          <h2>{view.opponent ?? 'Hanzo'}</h2>
           <p role="status">{view.message || 'Duel d’entraînement dans la prairie de Shiso.'}</p>
         </div>
-        <button type="button" onclick={onStart}>
-          {view.phase === 'waiting' ? 'Défier Hanzo' : 'Rejouer le duel'} <kbd>E</kbd>
-        </button>
+        {#if view.opponent !== 'Genthru' || view.phase !== 'won'}
+          <button type="button" onclick={onStart}>
+            {view.phase === 'waiting' ? 'Défier Hanzo' : 'Rejouer le duel'}
+            {#if view.opponent !== 'Genthru'}<kbd>E</kbd>{/if}
+          </button>
+        {/if}
       </div>
     {/if}
   </section>

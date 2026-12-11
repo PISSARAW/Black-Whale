@@ -1,17 +1,19 @@
 import type { EditionLook } from './editionLookTypes'
 
 const wiki = 'https://hunterxhunter.fandom.com/wiki/'
-const reference = (page: string, image: string) => [
-  `${wiki}${page}`,
-  `${wiki}File:${encodeURIComponent(image.replaceAll(' ', '_'))}`,
-  `${wiki}${page}`,
-] as const
+const reference = (page: string, image: string) =>
+  [
+    `${wiki}${page}`,
+    `${wiki}File:${encodeURIComponent(image.replaceAll(' ', '_'))}`,
+    `${wiki}${page}`,
+  ] as const
 
-const animeReference = (page: string, image: string) => [
-  `${wiki}${page}`,
-  `${wiki}${page}`,
-  `${wiki}File:${encodeURIComponent(image.replaceAll(' ', '_'))}`,
-] as const
+const animeReference = (page: string, image: string) =>
+  [
+    `${wiki}${page}`,
+    `${wiki}${page}`,
+    `${wiki}File:${encodeURIComponent(image.replaceAll(' ', '_'))}`,
+  ] as const
 
 /** Color values estimated from the cited frames, independently of the scene lighting. */
 export const ovaSupportingWardrobe: Record<string, EditionLook> = {
@@ -39,8 +41,12 @@ export const ovaSupportingWardrobe: Record<string, EditionLook> = {
     sources: reference('Kosofftro', 'Kozufutoro.png'),
     common: {},
     ova: {
-      jacket: 0x928483, shirt: 0x928483, trousers: 0x777073,
-      accent: 0x46534f, hair: 0x413732, skin: 0xab896d,
+      jacket: 0x928483,
+      shirt: 0x928483,
+      trousers: 0x777073,
+      accent: 0x46534f,
+      hair: 0x413732,
+      skin: 0xab896d,
     },
   },
   mikli: {
@@ -54,15 +60,26 @@ export const ovaSupportingWardrobe: Record<string, EditionLook> = {
     sources: reference('Pisac', 'Pisaku.png'),
     common: {},
     ova: {
-      hairStyle: 'curly', hair: 0x697984, skin: 0xbca491, jacket: 0x944e5a, shirt: 0x944e5a,
-      signatures: ['earrings'], accent: 0xbca274,
+      hairStyle: 'curly',
+      hair: 0x697984,
+      skin: 0xbca491,
+      jacket: 0x944e5a,
+      shirt: 0x944e5a,
+      signatures: ['earrings'],
+      accent: 0xbca274,
     },
   },
   redwood: {
     source: `${wiki}Redwood#Appearance`,
     sources: reference('Redwood', 'Redwood HXH 99 EP75.png'),
     common: {},
-    ova: { clothing: 'changshan', jacket: 0x585479, shirt: 0x585479, trousers: 0x4f4f73, accent: 0xa9a59a },
+    ova: {
+      clothing: 'changshan',
+      jacket: 0x585479,
+      shirt: 0x585479,
+      trousers: 0x4f4f73,
+      accent: 0xa9a59a,
+    },
   },
   shihael: {
     source: `${wiki}Shihael#Appearance`,
@@ -86,13 +103,25 @@ export const ovaSupportingWardrobe: Record<string, EditionLook> = {
     source: `${wiki}Degiro#Appearance`,
     sources: reference('Degiro', 'Degiro HXH 99 EP76.png'),
     common: {},
-    ova: { hairStyle: 'short', hair: 0x985e41, jacket: 0xaa863d, shirt: 0xaa863d, accent: 0x634d25 },
+    ova: {
+      hairStyle: 'short',
+      hair: 0x985e41,
+      jacket: 0xaa863d,
+      shirt: 0xaa863d,
+      accent: 0x634d25,
+    },
   },
   arka: {
     source: `${wiki}Arka#Appearance`,
     sources: reference('Arka', 'Arka HXH 99 EP76.png'),
     common: {},
-    ova: { hairStyle: 'military', hair: 0x6e5f67, jacket: 0x4b645e, shirt: 0xc8c0c6, accent: 0xc8c0c6 },
+    ova: {
+      hairStyle: 'military',
+      hair: 0x6e5f67,
+      jacket: 0x4b645e,
+      shirt: 0xc8c0c6,
+      accent: 0xc8c0c6,
+    },
   },
   'vendeur-de-cartes-de-sort': {
     source: `${wiki}Spell_Card_Shop_NPC#Appearance`,
@@ -102,7 +131,13 @@ export const ovaSupportingWardrobe: Record<string, EditionLook> = {
       `${wiki}File:Epis_65_(2011)_-_Spell_Card_Shop_NPC_-18.18-.png`,
     ],
     common: {},
-    ova: { hair: 0x844729, jacket: 0xcf689e, shirt: 0xf1e8e4, trousers: 0xcf689e, accent: 0xe2c05b },
+    ova: {
+      hair: 0x844729,
+      jacket: 0xcf689e,
+      shirt: 0xf1e8e4,
+      trousers: 0xcf689e,
+      accent: 0xe2c05b,
+    },
     notes: [
       'Chapeau à motif de grenouille et robe avec bijou en croix.',
       'Chapeau de grenouille rose, cheveux auburn et robe rose à manches blanches.',
@@ -111,40 +146,63 @@ export const ovaSupportingWardrobe: Record<string, EditionLook> = {
   },
   'commercant-de-masadora': {
     source: `${wiki}Masadora_Trade_Shop_NPC#Appearance`,
-    sources: animeReference('Masadora_Trade_Shop_NPC', 'Epis 65 (2011) - Masadora Trade Shop NPC -06.18-.png'),
+    sources: animeReference(
+      'Masadora_Trade_Shop_NPC',
+      'Epis 65 (2011) - Masadora Trade Shop NPC -06.18-.png',
+    ),
     common: {},
     anime: {
-      hair: 0x8e7950, jacket: 0x27323a, shirt: 0x903e34, accent: 0x903e34,
-      skin: 0xd1ad8c, signatures: ['moustache'],
+      hair: 0x8e7950,
+      jacket: 0x27323a,
+      shirt: 0x903e34,
+      accent: 0x903e34,
+      skin: 0xd1ad8c,
+      signatures: ['moustache'],
     },
   },
   'ivona-kawski': {
     source: `${wiki}Episode_67_(2011)`,
     sources: animeReference('Chapter_151', 'Epis 67 (2011) - Ivona Kawski portrait -07.52-.png'),
     common: {
-      build: 'slim', face: 'narrow', hairStyle: 'ponytail', clothing: 'civilian',
+      build: 'slim',
+      face: 'narrow',
+      hairStyle: 'ponytail',
+      clothing: 'civilian',
       faceFeatures: { nose: 1.48, jaw: 0.073, cheek: 0.139, brow: 0.8 },
       signatures: ['glasses-round'],
     },
     anime: { hair: 0xa38b52, jacket: 0x293737, shirt: 0x697773, skin: 0xd6c09e, accent: 0x6d495e },
-    notes: ['', '', 'Cheveux blonds attachés, lunettes rondes et épaisse veste sombre à manches grises.'],
+    notes: [
+      '',
+      '',
+      'Cheveux blonds attachés, lunettes rondes et épaisse veste sombre à manches grises.',
+    ],
   },
   michiro: {
     source: `${wiki}Episode_67_(2011)`,
     sources: animeReference('Chapter_153', 'Michirou (2011).png'),
     common: {
-      clothing: 'civilian', hairStyle: 'swept',
+      clothing: 'civilian',
+      hairStyle: 'swept',
       faceFeatures: { eyes: 'round', cheek: 0.157, jaw: 0.079, nose: 1.26, brow: 0.78 },
     },
     anime: {
-      face: 'narrow', expression: 'anxious', hair: 0x2d2626,
-      jacket: 0x5d364f, shirt: 0xa19286, skin: 0xaa806c, clothing: 'civilian',
+      face: 'narrow',
+      expression: 'anxious',
+      hair: 0x2d2626,
+      jacket: 0x5d364f,
+      shirt: 0xa19286,
+      skin: 0xaa806c,
+      clothing: 'civilian',
     },
   },
   mukanaki: {
     source: 'https://daddyjim.com/hunter-x-hunter/character/Mukanaki',
     common: {
-      hairStyle: 'swept', hair: 0x252326, signatures: ['mutton-chops'], clothing: 'civilian',
+      hairStyle: 'swept',
+      hair: 0x252326,
+      signatures: ['mutton-chops'],
+      clothing: 'civilian',
     },
     notes: [
       'Cheveux noirs coiffés avec soin, favoris épais et bande verticale sur chaque manche.',
@@ -181,7 +239,13 @@ export const ovaSupportingWardrobe: Record<string, EditionLook> = {
     sources: animeReference('Hanse', 'Hanse 2011.png'),
     common: {},
     ova: { skin: 0x926048, hair: 0x2c2524 },
-    anime: { hairStyle: 'military', hair: 0xb4a557, skin: 0xc7a586, jacket: 0xc9d1c5, shirt: 0xc9d1c5 },
+    anime: {
+      hairStyle: 'military',
+      hair: 0xb4a557,
+      skin: 0xc7a586,
+      jacket: 0xc9d1c5,
+      shirt: 0xc9d1c5,
+    },
   },
   'zetsk-bellam': {
     source: 'https://daddyjim.com/hunter-x-hunter/character/Zetsk-Bellam',

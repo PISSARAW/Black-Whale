@@ -132,7 +132,9 @@ const sequenceByTechnique: Readonly<Record<string, readonly Shot[]>> = {
   'Poing téléporté (nom inconnu)': [['boxerPortal', 'punch', 0xbc9275]],
   'Skill Hunter': [['book', 'reach', 0xff888e, 'Skill Hunter · Indoor Fish']],
   'Aiguilles de manipulation': [['needles', 'reach', 0xf1d36f, 'Needle People']],
-  'Remodelage du visage': [['needleDisguise', 'reach', 0xf1d36f, 'Aiguilles · Visage de Gittarackur']],
+  'Remodelage du visage': [
+    ['needleDisguise', 'reach', 0xf1d36f, 'Aiguilles · Visage de Gittarackur'],
+  ],
   'Bodhisattva Guanyin aux cent types': [
     ['guanyin', 'pray', 0xffdc83, 'Guanyin · Première main', 4.4],
     ['guanyinRush', 'pray', 0xffdc83, 'Guanyin · Quatre-vingt-dix-neuvième main', 4.7],

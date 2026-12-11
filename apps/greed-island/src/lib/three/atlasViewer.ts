@@ -111,10 +111,12 @@ export function makeAtlasViewer(canvas: HTMLCanvasElement, model: THREE.Group) {
       controls.target.copy(sphere.center)
       controls.minDistance = sphere.radius * 1.2
       const field = THREE.MathUtils.degToRad(camera.fov / 2) * Math.min(camera.aspect, 1)
-      camera.position.copy(sphere.center).addScaledVector(
-        new THREE.Vector3(0.18, 0.03, 1).normalize(),
-        sphere.radius / Math.tan(field) * 1.25,
-      )
+      camera.position
+        .copy(sphere.center)
+        .addScaledVector(
+          new THREE.Vector3(0.18, 0.03, 1).normalize(),
+          (sphere.radius / Math.tan(field)) * 1.25,
+        )
       controls.update()
       draw()
     },

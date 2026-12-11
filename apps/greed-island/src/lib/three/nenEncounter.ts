@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { digits, type BiscuitLesson, type TrialInput } from '../biscuitTraining'
-import { castById } from '../cast/catalogue'
+import { expeditionCastAppearance } from '../cast/expeditionLook'
+import type { WardrobeEdition } from '../expeditionWardrobe'
 import { buildCastHuman, modelPaint } from '../cast/tourModel'
 import type { ForestMove } from '../cards/quests/sorenForest'
 import type { TourCharacterId } from '../tourCharacters'
@@ -47,9 +48,10 @@ const buildSceneFigure = buildHumanFigure as unknown as (
   },
 ) => SceneFigure
 
-function castFigure(id: string) {
-  const version = id === biscuitId ? 1 : id === 'gon-freecss' || id === 'kirua-zoldyck-killua' ? 2 : 0
-  return buildCastHuman({ character: castById.get(id)!, mode: 'tour', version }).figure as unknown as SceneFigure
+function castFigure(id: string, edition: WardrobeEdition) {
+  const appearance = expeditionCastAppearance(id, edition)
+  if (!appearance) throw new Error(`Tenue de l’expédition introuvable pour ${id}`)
+  return buildCastHuman(appearance).figure as unknown as SceneFigure
 }
 
 function sorenFigure() {
@@ -229,7 +231,7 @@ function auraDigit() {
   } }
 }
 
-export function startNenEncounter(canvas: HTMLCanvasElement, encounter: Encounter) {
+export function startNenEncounter(canvas: HTMLCanvasElement, encounter: Encounter, edition: WardrobeEdition) {
   const scene = new THREE.Scene()
   const isDuel = encounter.kind === 'duel'
   const lesson = encounter.kind === 'training' ? encounter.lesson.id : ''
@@ -237,9 +239,9 @@ export function startNenEncounter(canvas: HTMLCanvasElement, encounter: Encounte
   const playerId = encounter.character === 'biscuit-krueger'
     ? isDuel ? biscuitId : 'gon-freecss'
     : encounter.character
-  const player = castFigure(playerId)
-  const partner = isDuel ? sorenFigure() : castFigure(biscuitId)
-  const quarry = lesson === 'binolt' ? { binolt: castFigure('binolt'), killua: castFigure('kirua-zoldyck-killua') } : undefined
+  const player = castFigure(playerId, edition)
+  const partner = isDuel ? sorenFigure() : castFigure(biscuitId, edition)
+  const quarry = lesson === 'binolt' ? { binolt: castFigure('binolt', edition), killua: castFigure('kirua-zoldyck-killua', edition) } : undefined
   if (quarry) {
     quarry.binolt.root.position.set(0, 0, -1.12)
     quarry.killua.root.position.set(0.94, 0, -0.07)
@@ -267,6 +269,7 @@ export function startNenEncounter(canvas: HTMLCanvasElement, encounter: Encounte
   partner.root.rotation.y = -0.91
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' })
+  renderer.resetState()
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
   renderer.outputColorSpace = THREE.SRGBColorSpace
   const camera = new THREE.PerspectiveCamera(29, 1, 0.1, 90)

@@ -1,12 +1,14 @@
 <script lang="ts">
   import { base } from '$app/paths'
+  import type { FieldState } from './cards/effects/state'
   import Cartography from './Cartography.svelte'
   import CharacterPreview from './CharacterPreview.svelte'
   import { tourCharacters, type TourCharacter, type TourCharacterId } from './tourCharacters'
 
-  let { selection = $bindable(), character, resume, onStart, title = $bindable() }: {
+  let { selection = $bindable(), character, field, resume, onStart, title = $bindable() }: {
     selection: TourCharacterId
     character: TourCharacter
+    field: FieldState
     resume: boolean
     onStart: () => void
     title?: HTMLHeadingElement
@@ -25,7 +27,7 @@
       <a class="launch-link" href={`${base}/bestiaire`}>Bestiaire</a>
       <a class="launch-link" href={`${base}/personnages`}>Registre des personnages</a>
     </div>
-    <div class="launch-preview"><CharacterPreview {character} /></div>
+    <div class="launch-preview"><CharacterPreview {character} {field} /></div>
     <fieldset>
       <legend>Personnage</legend>
       <div class="launch-roster">

@@ -1,8 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte'
+  import type { FieldState } from './cards/effects/state'
+  import { wardrobeEdition, type WardrobeEdition } from './expeditionWardrobe'
   import type { Encounter, EncounterFrame, startNenEncounter } from './three/nenEncounter'
 
-  let { encounter, frame, label }: { encounter: Encounter; frame: EncounterFrame; label: string } = $props()
+  let { encounter, frame, label, field }: { encounter: Encounter; frame: EncounterFrame; label: string; field: FieldState } = $props()
   let canvas: HTMLCanvasElement
   let status = $state<'loading' | 'ready' | 'unavailable'>('loading')
 
@@ -10,6 +12,8 @@
     let alive = true
     let token = 0
     let view: ReturnType<typeof startNenEncounter> | undefined
+    let create: typeof startNenEncounter | undefined
+    let edition: WardrobeEdition | undefined
     function end() {
       cancelAnimationFrame(token)
       view?.dispose()
@@ -20,14 +24,28 @@
       end()
       status = 'unavailable'
     }
+    function updateWardrobe() {
+      const current = wardrobeEdition(field)
+      if (!create || current === edition) return
+      view?.dispose()
+      view = undefined
+      view = create(canvas, encounter, current)
+      edition = current
+    }
     function render(now: number) {
-      view?.draw(frame, now)
-      token = requestAnimationFrame(render)
+      try {
+        updateWardrobe()
+        view?.draw(frame, now)
+        token = requestAnimationFrame(render)
+      } catch {
+        unavailable()
+      }
     }
     canvas.addEventListener('webglcontextlost', unavailable)
     void import('./three/nenEncounter').then(({ startNenEncounter }) => {
       if (!alive) return
-      view = startNenEncounter(canvas, encounter)
+      create = startNenEncounter
+      updateWardrobe()
       status = 'ready'
       token = requestAnimationFrame(render)
     }).catch(() => { if (alive) unavailable() })

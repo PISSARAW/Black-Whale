@@ -24,6 +24,7 @@ import { guidedTrailView, trailViewAt } from '../trailView'
 import { visitRoomAt } from '../worldBuildings'
 import { isVisitEntrance } from '../worldPassages'
 import { genthruOpponent, type TourCharacter } from '../tourCharacters'
+import { wardrobeEdition } from '../expeditionWardrobe'
 import { makeAdventurer } from './adventurer'
 import {
   canApproachProp,
@@ -106,7 +107,8 @@ export async function startExploration({
   onUnavailable,
   runFrames,
 }: Config) {
-  const [adventurer, enemy, genthru] = await Promise.all([character, opponent, genthruOpponent].map(makeAdventurer))
+  const readWardrobe = () => wardrobeEdition(readExpedition().book.field)
+  const [adventurer, enemy, genthru] = await Promise.all([character, opponent, genthruOpponent].map((actor) => makeAdventurer(actor, readWardrobe)))
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,

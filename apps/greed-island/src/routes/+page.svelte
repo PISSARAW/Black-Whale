@@ -523,7 +523,7 @@
     </section>
   {:else}
     <CharacterMenu
-      bind:title bind:selection {character} resume={hasProgress} onStart={() => showExploration(true)}
+      bind:title bind:selection {character} field={expedition.book.field} resume={hasProgress} onStart={() => showExploration(true)}
     />
   {/if}
 </main>

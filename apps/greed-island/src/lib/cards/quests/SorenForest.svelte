@@ -33,7 +33,7 @@
 <section class="forest-encounter" class:with-nen-scene={Boolean(duel || reaction)} aria-label="Soren au Jardin du dieu de la montagne">
   <h4>Soren et la Parcelle de forêt</h4>
   {#if duel || reaction}
-    <NenEncounter encounter={{ kind: 'duel', character }}
+    <NenEncounter field={book.field} encounter={{ kind: 'duel', character }}
       frame={{ share, reaction, won: duel?.exchange === sorenExchanges.length }}
       label="Vue 3D · Duel contre Soren" />
   {/if}

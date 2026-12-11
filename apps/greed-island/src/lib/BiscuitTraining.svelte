@@ -96,7 +96,7 @@
 <section class="biscuit-lesson" class:with-nen-scene={animated} aria-label={lesson.title}>
   <h3>{lesson.title}</h3>
   {#if animated}
-    <NenEncounter encounter={{ kind: 'training', character, lesson }}
+    <NenEncounter field={book.field} encounter={{ kind: 'training', character, lesson }}
       frame={{ started, share, choice: selected, reaction,
         number: lesson.kind === 'read' && reading ? lesson.digits[step] : undefined,
         segments: drawn }}

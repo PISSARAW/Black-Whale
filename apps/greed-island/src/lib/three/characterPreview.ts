@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import type { WardrobeEdition } from '../expeditionWardrobe'
 import type { TourCharacter } from '../tourCharacters'
 import { makeAdventurer } from './adventurer'
 import { disposeMeshes } from './disposeMeshes'
@@ -16,7 +17,11 @@ function pedestal() {
   return group
 }
 
-export function startCharacterPreview(canvas: HTMLCanvasElement, onUnavailable: () => void) {
+export function startCharacterPreview(
+  canvas: HTMLCanvasElement,
+  onUnavailable: () => void,
+  readWardrobe: () => WardrobeEdition,
+) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -75,7 +80,7 @@ export function startCharacterPreview(canvas: HTMLCanvasElement, onUnavailable: 
     stand.visible = false
     updateMotion()
 
-    const next = await makeAdventurer(character)
+    const next = await makeAdventurer(character, readWardrobe)
     if (request !== generation) {
       disposeActor(next)
       return

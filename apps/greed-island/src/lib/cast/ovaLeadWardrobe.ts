@@ -15,6 +15,24 @@ const teamOva = file('Bodomu.png')
 const teamAnime = file('Tsezguerra%27s_group_%26_the_Bombers.png')
 
 export const ovaLeadWardrobe: Record<string, EditionLook> = {
+  'biscuit-krueger-bisky': {
+    source:
+      'https://archive.org/download/hunter-x-hunter-ova-greed-island-77/Hunter%20x%20Hunter%20-%20Ova%20Greed%20Island%20Final%20-%2092.mp4#t=186',
+    common: {},
+    ova: {
+      hair: 0xb77840,
+      jacket: 0x7d263b,
+      trousers: 0xa55368,
+      shirt: 0xe9cadb,
+      accent: 0xe9cadb,
+      signatures: [],
+    },
+    notes: [
+      '',
+      'Cape courte à col et volant blancs, corsage rose lacé de vert et surjupe rouge sur un jupon rose plissé. Gants et socquettes clairs, souliers à bride et queue haute nouée de vert.',
+      '',
+    ],
+  },
   'tsezguerra-tsezugera': {
     source: wiki('Tsezguerra#Appearance'),
     sources: [

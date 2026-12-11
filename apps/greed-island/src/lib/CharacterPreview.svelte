@@ -1,9 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import type { startCharacterPreview } from './three/characterPreview'
+  import type { FieldState } from './cards/effects/state'
+  import { wardrobeEdition } from './expeditionWardrobe'
   import type { TourCharacter } from './tourCharacters'
 
-  let { character }: { character: TourCharacter } = $props()
+  let { character, field }: { character: TourCharacter; field: FieldState } = $props()
   let canvas: HTMLCanvasElement
   let viewer = $state.raw<ReturnType<typeof startCharacterPreview>>()
   let status = $state<'loading' | 'ready' | 'unavailable'>('loading')
@@ -19,7 +21,7 @@
     let active = true
     void import('./three/characterPreview')
       .then(({ startCharacterPreview }) => {
-        if (active) viewer = startCharacterPreview(canvas, unavailable)
+        if (active) viewer = startCharacterPreview(canvas, unavailable, () => wardrobeEdition(field))
       })
       .catch(() => {
         if (active) unavailable()

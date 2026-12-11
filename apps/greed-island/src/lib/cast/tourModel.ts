@@ -20,6 +20,7 @@ import { frogHat, hagakushiHelmet, portHeadwear, sabazushiBeret } from './stageH
 import { addGoreinuVest } from './goreinuVest'
 import { addKortopiCostume } from './kortopiCostume'
 import { addChrolloCostume } from './chrolloCostume'
+import { addBiscuitCostume } from './biscuitCostume'
 import { addOvaTwinCostume } from './ovaTwinCostumes'
 import {
   addBellamVest,
@@ -95,6 +96,7 @@ const costumePieces: Record<string, (rig: EditionRig, version: number) => void> 
   'zetsk-bellam': addBellamVest,
   kortopi: addKortopiCostume,
   'chrollo-lucilfer': addChrolloCostume,
+  'biscuit-krueger-bisky': addBiscuitCostume,
   asta: exposeOvaArms,
   amana: exposeOvaArms,
   montreux: addMontreuxGloves,

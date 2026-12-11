@@ -7,6 +7,7 @@ import { nearestArtifact, type CardCue } from '../../cards/effects/stage'
 import type { Point } from '../../geography'
 import { canApproachProp, effectMotion, fieldAvatar, fieldProps } from '../cardEffects'
 import { createCardManifestation } from '../cardManifestation'
+import { wardrobeEdition } from '../../expeditionWardrobe'
 import { makeAdventurer } from '../adventurer'
 import { disposeMeshes } from '../disposeMeshes'
 import { buildModelSector } from './modelSector'
@@ -62,9 +63,10 @@ export async function walkSector({
   const buttons = new Map<string, Control>()
   const pivot = new THREE.Vector3()
   const cameraDirection = new THREE.Vector3()
+  const readWardrobe = () => wardrobeEdition(readBook?.()?.field)
   let player: Awaited<ReturnType<typeof makeAdventurer>>
   try {
-    player = await makeAdventurer(character)
+    player = await makeAdventurer(character, readWardrobe)
   } catch (error) {
     renderer.dispose()
     disposeMeshes(map.root)

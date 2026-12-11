@@ -41,6 +41,7 @@ export type Moment = { date: number; label: string; city?: string }
 export type Condition = { name: string; value: string; until?: number }
 export type FieldState = {
   offset: number
+  wardrobeDay?: number
   fields: Record<string, string>
   stock: Record<string, number>
   conditions: Record<string, Condition>
@@ -71,6 +72,7 @@ export const stockNames: Record<string, string> = {
 export function startField(): FieldState {
   return {
     offset: 0,
+    wardrobeDay: Math.floor(Date.now() / day),
     fields: { age: '20', weight: '60', height: '165', hair: '0', mood: 'Calme' },
     stock: {},
     conditions: {},
@@ -106,8 +108,14 @@ export function restoreField(input: unknown): FieldState {
   const empty = startField()
   if (!input || typeof input !== 'object') return empty
   const saved = input as Partial<FieldState>
+  const offset = Number.isSafeInteger(saved.offset) && saved.offset! >= 0 ? saved.offset! : 0
+  const currentDay = Math.floor((Date.now() + offset) / day)
   return {
-    offset: Number.isSafeInteger(saved.offset) && saved.offset! >= 0 ? saved.offset! : 0,
+    offset,
+    wardrobeDay:
+      typeof saved.wardrobeDay === 'number' && Number.isSafeInteger(saved.wardrobeDay)
+        ? saved.wardrobeDay
+        : currentDay,
     fields: { ...empty.fields, ...plainValues(saved.fields, 'string') },
     stock: plainValues(saved.stock, 'number') as FieldState['stock'],
     conditions: validConditions(saved.conditions),

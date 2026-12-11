@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { wardrobeEdition } from '../../expeditionWardrobe'
   import { changeBalance, type Book } from '../book'
   import { waitInField } from './play'
   import { day, gameTime, hour, resource, stockNames } from './state'
@@ -39,6 +40,7 @@
   <header>
     <h3>Carnet de terrain</h3>
     <p>Temps de l’île · <time>{dates.format(clock)}</time></p>
+    <p>Tenues du jour · {wardrobeEdition(field, now) === 1 ? 'OAV de 1999' : 'Anime de 2011'}</p>
     {#if !book.outside}
       <button onclick={() => wait(hour)}>Attendre 1 h</button>
       <button onclick={() => wait(day)}>Attendre 1 jour</button>

@@ -1,0 +1,121 @@
+{
+  "gon-freecss": {
+    "address": {
+      "line": "Si on part maintenant, on peut encore tenter l’épreuve nous-mêmes.",
+      "start": 11.1367,
+      "end": 14.502
+    },
+    "test": {
+      "line": "D’accord ! Qu’est-ce qu’on doit réussir pour gagner ?",
+      "start": 14.952,
+      "end": 17.346
+    }
+  },
+  "kirua-zoldyck-killua": {
+    "address": {
+      "line": "Dis-moi ce que tu as vu. Après, je déciderai ce que ça vaut.",
+      "start": 27.8133,
+      "end": 31.384
+    },
+    "test": {
+      "line": "Attends. Je veux d’abord voir comment tu comptes jouer.",
+      "start": 31.834,
+      "end": 34.3672
+    }
+  },
+  "biscuit-krueger-bisky": {
+    "address": {
+      "line": "Montre-moi ton Gyo. On parlera de cartes quand tu verras ce qui t’entoure.",
+      "start": 37.1265,
+      "end": 41.2858
+    },
+    "test": {
+      "line": "Recommence en gardant ton aura stable, et cette fois regarde bien mes mains.",
+      "start": 41.7358,
+      "end": 46.0572
+    }
+  },
+  "goreinu": {
+    "address": {
+      "line": "On peut s’entraider. Mettons-nous d’accord sur le partage avant de partir.",
+      "start": 57.1751,
+      "end": 61.4511
+    },
+    "test": {
+      "line": "Choisis bien où tu te places. J’ai deux partenaires avec moi.",
+      "start": 61.9011,
+      "end": 65.5585
+    }
+  },
+  "hisoka-morow": {
+    "address": {
+      "line": "Ça dépend. Quel intérêt j’aurais à te raconter ça ?",
+      "start": 68.5338,
+      "end": 71.6118
+    },
+    "test": {
+      "line": "Voyons d’abord si tu peux encore me surprendre.",
+      "start": 72.0618,
+      "end": 74.9064
+    }
+  },
+  "genthru-boomer": {
+    "address": {
+      "line": "Tu peux me dire combien de cartes il vous reste à trouver ? Je connais du monde.",
+      "start": 84.5251,
+      "end": 88.9971
+    },
+    "test": {
+      "line": "Donne-moi la carte et je te laisse reprendre ta route.",
+      "start": 89.4471,
+      "end": 92.6944
+    }
+  },
+  "tsezguerra-tsezugera": {
+    "address": {
+      "line": "Avant de parler d’une alliance, montre-moi sur quoi je peux compter.",
+      "start": 116.8084,
+      "end": 120.3917
+    }
+  },
+  "abengane": {
+    "address": {
+      "line": "Garde tes distances. Je vais t’expliquer ce qui se passe si tu le laisses approcher.",
+      "start": 152.623,
+      "end": 157.873
+    }
+  },
+  "razor": {
+    "address": {
+      "line": "Pour jouer, réunis ton équipe. Ensuite je vous expliquerai les règles.",
+      "start": 551.8172,
+      "end": 555.8259
+    },
+    "test": {
+      "line": "En place. Le match commence dès que tout le monde est prêt.",
+      "start": 556.2759,
+      "end": 559.4019
+    }
+  },
+  "eta": {
+    "address": {
+      "line": "Ton anneau est enregistré. Appelle ton classeur pour consulter tes cartes.",
+      "start": 566.8745,
+      "end": 571.2812
+    }
+  },
+  "elena": {
+    "address": {
+      "line": "Si tu souhaites quitter l’île, indique-moi d’abord ton port de destination.",
+      "start": 578.4765,
+      "end": 582.7139
+    }
+  },
+  "bopobo": {
+    "test": {
+      "line": "Fais-moi franchir le cercle. Sinon tu n’iras pas plus loin.",
+      "start": 604.8919,
+      "end": 608.2932
+    }
+  }
+}

@@ -1,25 +1,49 @@
-"""Render the Greed Island cast previews using Clash's French Piper voice bank."""
+"""Generate the French Kokoro audio bank for the Greed Island character register."""
 
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import tempfile
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
-import onnxruntime
-from piper import PiperVoice, SynthesisConfig
-from piper.config import PiperConfig
+import onnxruntime as ort
+from kokoro_onnx import Kokoro
 
 
 APP = Path(__file__).resolve().parents[1]
 ROOT = APP.parents[1]
-CLASH_VOICES = APP.parent / "web/static/audio/clash-voices/selection"
-OUTPUT = APP / "static/audio/island-cast/previews.mp3"
-INDEX_FOLDER = APP / "src/lib/cast"
-SILENCE_SECONDS = 0.45
+ASSETS = APP / "static/audio/island-cast"
+INDEX = APP / "src/lib/cast"
+RATE = 24_000
+GAP = bytes(round(RATE * 0.45) * 2)
+CLASH_QUOTES = {
+    "biscuit", "bonolenov", "chrollo", "feitan", "franklin", "hisoka",
+    "illumi", "kalluto", "kurapika", "leorio", "machi", "melody", "phinks", "shizuku",
+}
+# Every style speaks from French phonemes. Blends vary the register while keeping
+# the same voice for the character across narration and dialogue.
+STYLES = {
+    "french": {"ff_siwis": 1.0},
+    "light": {"ff_siwis": 0.68, "af_bella": 0.32},
+    "young": {"ff_siwis": 0.56, "am_puck": 0.44},
+    "calm": {"ff_siwis": 0.34, "am_michael": 0.66},
+    "deep": {"ff_siwis": 0.27, "am_adam": 0.73},
+}
+CASTING = {
+    "gon-freecss": "young", "kirua-zoldyck-killua": "young",
+    "biscuit-krueger-bisky": "light", "eta": "light", "elena": "french",
+    "hisoka-morow": "calm", "chrollo-lucilfer": "calm",
+    "genthru-boomer": "calm", "abengane": "calm", "goreinu": "deep",
+    "tsezguerra-tsezugera": "deep", "razor": "deep", "bopobo": "deep",
+    "machi-komacine": "french", "shizuku-murasaki": "light",
+    "melody": "french", "palm-siberia": "french",
+}
+PRONUNCIATIONS = {"Nen": "Nèn", "Hatsu": "Hatsou", "Gyo": "Guio", "Ten": "Tèn"}
 
 
 def load_catalogue():
@@ -27,102 +51,165 @@ def load_catalogue():
         [
             "pnpm", "exec", "tsx", "--eval",
             'import { islandCast } from "./apps/greed-island/src/lib/cast/catalogue.ts";'
-            'console.log(JSON.stringify(islandCast))',
+            'import { reactTo } from "./apps/greed-island/src/lib/cast/encounter.ts";'
+            'console.log(JSON.stringify(islandCast.map(character => ({...character,'
+            'address: reactTo(character, "address").line, test: reactTo(character, "test").line'
+            '}))));',
         ],
         cwd=ROOT, check=True, text=True, capture_output=True,
     )
     return json.loads(result.stdout)
 
 
-def has_clash_clip(name):
-    word = re.split(r"[\s(]", name.lower(), maxsplit=1)[0]
-    key = unicodedata.normalize("NFKD", word).encode("ascii", "ignore").decode("ascii")
-    return (CLASH_VOICES / f"fr-{key}.mp3").is_file()
+def preview_text(character, quotes):
+    normalized = unicodedata.normalize("NFD", character["name"].lower())
+    key = re.split(r"[\s(]", "".join(c for c in normalized if not unicodedata.combining(c)))[0]
+    return quotes[key][0] if key in CLASH_QUOTES else character["behavior"]
 
 
-def load_voice(model):
-    settings = onnxruntime.SessionOptions()
-    settings.intra_op_num_threads = 2
-    config = PiperConfig.from_dict(json.loads(model.with_suffix(".onnx.json").read_text()))
-    session = onnxruntime.InferenceSession(
-        str(model), sess_options=settings, providers=["CPUExecutionProvider"],
-    )
-    return PiperVoice(session=session, config=config)
+def load_voice(model, bank):
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = 1
+    options.log_severity_level = 3
+    session = ort.InferenceSession(str(model), sess_options=options, providers=["CPUExecutionProvider"])
+    return Kokoro.from_session(session, str(bank))
 
 
-def pacing(delivery):
+def style_for(character):
+    fallback = {"small": "light", "lean": "calm", "average": "french", "broad": "deep"}
+    return CASTING.get(character["id"], fallback.get(character.get("silhouette"), "french"))
+
+
+def pace_for(delivery):
     if re.search(r"lent|posé|pesé|étiré", delivery, re.I):
-        return 0.57
+        return 0.92
     if re.search(r"vite|rapide|pressé|précipité", delivery, re.I):
-        return 0.47
-    return 0.51
+        return 1.03
+    return 0.98
 
 
-def render(voice, character, speaker):
-    settings = SynthesisConfig(
-        speaker_id=speaker, length_scale=pacing(character["delivery"]),
-        noise_scale=0.3, noise_w_scale=0.24,
-    )
-    chunks = voice.synthesize(character["behavior"], syn_config=settings)
-    silence = bytes(round(voice.config.sample_rate * 0.065) * 2)
-    pcm = silence.join(chunk.audio_int16_bytes for chunk in chunks)
-    samples = np.frombuffer(pcm, dtype="<i2").astype(np.float32)
+def phonemize(kokoro, text):
+    spoken = re.sub(r"\b(?:Nen|Hatsu|Gyo|Ten)\b", lambda word: PRONUNCIATIONS[word[0]], text)
+    return kokoro.tokenizer.phonemize(spoken, lang="fr-fr")
+
+
+def render(kokoro, request):
+    _, _, _, _, text, voice, speed, phonemes = request
+    samples, rate = kokoro.create(phonemes, voice, speed=speed, is_phonemes=True)
+    if rate != RATE or not samples.size or not np.isfinite(samples).all():
+        raise ValueError(f"Signal Kokoro invalide pour {text!r}")
     peak = float(np.max(np.abs(samples)))
-    audible = np.flatnonzero(np.abs(samples) >= max(100, peak * 0.035))
-    if audible.size == 0:
-        raise ValueError(f'Aperçu inaudible pour {character["name"]}')
-    samples = samples[max(0, audible[0] - 140):audible[-1] + 440]
-    fade = min(160, len(samples) // 2)
-    samples[:fade] *= np.linspace(0, 1, fade)
-    samples[-fade:] *= np.linspace(1, 0, fade)
+    if peak < 0.01:
+        raise ValueError(f"Aperçu inaudible pour {text!r}")
     rms = np.sqrt(np.mean(samples ** 2))
-    return (samples * min(27_000 / peak, 3_900 / rms)).astype("<i2").tobytes()
+    samples = samples * min(0.84 / peak, 0.125 / rms)
+    fade = min(round(rate * 0.006), len(samples) // 2)
+    if fade:
+        samples[:fade] *= np.linspace(0, 1, fade)
+        samples[-fade:] *= np.linspace(1, 0, fade)
+    pcm = (samples * 32_767).astype("<i2").tobytes()
+    return pcm
 
 
-def build(voice, roster, directory):
-    encoded = directory / "previews.mp3"
-    sample_rate = voice.config.sample_rate
-    silence_samples = round(sample_rate * SILENCE_SECONDS)
-    silence = bytes(silence_samples * 2)
-    indexes = {"OnIsland": {}, "Other": {}}
+def requests(kokoro, roster):
+    quotes = json.loads((APP.parent / "web/src/lib/fighting/audio/selectionLines.json").read_text())
+    styles = {
+        style: sum(weight * kokoro.get_voice_style(key) for key, weight in blend.items())
+        for style, blend in STYLES.items()
+    }
+    for number, character in enumerate(roster, 1):
+        voice = styles[style_for(character)]
+        speed = pace_for(character["delivery"])
+        shard = "OnIsland" if character["group"] in ("players", "masters") else "Other"
+        texts = [(f"voicePreviews{shard}", "preview", preview_text(character, quotes))]
+        texts += [("voiceInteractions", action, character[action])
+                  for action in ("address", "test") if character.get(action)]
+        for index, action, text in texts:
+            yield number, index, character["id"], action, text, voice, speed, phonemize(kokoro, text)
+
+
+def encode(clips, folder):
+    indexes = {"voicePreviewsOnIsland": {}, "voicePreviewsOther": {}, "voiceInteractions": {}}
     offset = 0
     command = [
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-f", "s16le", "-ar", str(sample_rate), "-ac", "1", "-i", "pipe:0",
-        "-codec:a", "libmp3lame", "-b:a", "32k", str(encoded),
+        "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "pipe:0",
+        "-codec:a", "libmp3lame", "-b:a", "48k", str(folder / "kokoro-fr.mp3"),
     ]
     with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
-        for number, character in enumerate(roster):
-            speaker = (11 + number * 53) % voice.config.num_speakers
-            pcm = render(voice, character, speaker)
+        for number, index, ident, action, text, pcm in clips:
             end = offset + len(pcm) // 2
-            shard = "OnIsland" if character["group"] in ("players", "masters") else "Other"
-            indexes[shard][character["id"]] = {
-                "line": character["behavior"],
-                "start": round(offset / sample_rate, 4),
-                "end": round(end / sample_rate, 4),
-            }
-            encoder.stdin.write(pcm + silence)
-            offset = end + silence_samples
+            segment = {"line": text, "start": round(offset / RATE, 4), "end": round(end / RATE, 4)}
+            if action == "preview":
+                indexes[index][ident] = segment
+                if number % 20 == 0:
+                    print(f"{number} personnages", flush=True)
+            else:
+                indexes[index].setdefault(ident, {})[action] = segment
+            encoder.stdin.write(pcm + GAP)
+            offset = end + len(GAP) // 2
         encoder.stdin.close()
         if encoder.wait() != 0:
-            raise RuntimeError("Échec de l’encodage des aperçus vocaux")
-    for shard, index in indexes.items():
-        (INDEX_FOLDER / f"voicePreviews{shard}.json").write_text(
-            json.dumps(index, ensure_ascii=False, indent=2) + "\n",
-        )
-    encoded.replace(OUTPUT)
-    print(f"{len(roster)} aperçus français, {offset / sample_rate:.0f} secondes.")
+            raise RuntimeError("Échec de l’encodage de la banque Kokoro")
+
+    for name, entries in indexes.items():
+        (folder / f"{name}.json").write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n")
+    lines = sum(len(character) for character in indexes["voiceInteractions"].values())
+    print(f"{lines} répliques, {offset / RATE:.0f} secondes.")
+
+
+def synthesize(kokoro, entries):
+    with ThreadPoolExecutor(max_workers=4) as worker:
+        pending = {
+            worker.submit(render, kokoro, entry): path
+            for entry, path in entries
+        }
+        failures = []
+        for number, future in enumerate(as_completed(pending), 1):
+            path = pending[future]
+            try:
+                path.write_bytes(future.result())
+            except Exception as error:
+                path.unlink(missing_ok=True)
+                failures.append(path)
+                print(f"{path.stem}: {error}", flush=True)
+            if number % 20 == 0:
+                print(f"{number}/{len(pending)} extraits traités", flush=True)
+
+    for entry, path in entries:
+        if path in failures:
+            path.write_bytes(render(kokoro, entry))
+
+
+def build(kokoro, roster, folder):
+    with tempfile.TemporaryDirectory(prefix="kokoro-pcm-", dir=folder) as working:
+        entries = [
+            (entry, Path(working) / f"{index}-{entry[2]}-{entry[3]}.pcm")
+            for index, entry in enumerate(requests(kokoro, roster))
+        ]
+        synthesize(kokoro, entries)
+        encode(((*entry[:5], path.read_bytes()) for entry, path in entries), folder)
+    print(f"{len(roster)} aperçus.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", type=Path, help="French MLS Piper .onnx path")
+    parser.add_argument("model", type=Path, help="Kokoro v1.0 ONNX model")
+    parser.add_argument("voices", type=Path, help="Kokoro voices-v1.0.bin")
+    parser.add_argument("--output-dir", type=Path, help="Write the audio and indexes to this folder")
     args = parser.parse_args()
-    roster = [character for character in load_catalogue() if not has_clash_clip(character["name"])]
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".cast-voices-", dir=APP) as working:
-        build(load_voice(args.model), roster, Path(working))
+    roster = load_catalogue()
+    kokoro = load_voice(args.model, args.voices)
+    if args.output_dir:
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        build(kokoro, roster, args.output_dir)
+        return
+    with tempfile.TemporaryDirectory(prefix="gi-cast-voices-") as working:
+        folder = Path(working)
+        build(kokoro, roster, folder)
+        shutil.copyfile(folder / "kokoro-fr.mp3", ASSETS / "kokoro-fr.mp3")
+        for index in folder.glob("*.json"):
+            shutil.copyfile(index, INDEX / index.name)
 
 
 if __name__ == "__main__":

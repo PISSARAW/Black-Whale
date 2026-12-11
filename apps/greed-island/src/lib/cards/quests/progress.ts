@@ -5,6 +5,7 @@ import type { CardStage } from '../effects/stage'
 import { gameTime, type FieldProp } from '../effects/state'
 import { questsById } from './catalogue'
 import { runExercise } from './exercises'
+import { forestCard, forestChallengeAt, forestLead } from './sorenForest'
 import type { PilotLeg, Quest } from './steps'
 
 export type QuestProgress = { index: number; due?: number; rewardKey?: number; journeys?: PilotLeg[] }
@@ -89,6 +90,8 @@ export function solveQuestChoice(book: Book, quest: Quest, site: string, index: 
 export function doQuestAction(book: Book, quest: Quest, site: string, index: number, now: number, stage?: CardStage) {
   const { progress, step } = questProgress(book, quest)
   if (book.outside || progress?.index !== index || step?.site !== site || step.kind !== 'action') return ''
+  if (quest.id === forestCard && forestChallengeAt(book, site))
+    return 'Soren a trouvé le seuil avant toi. Retrouve-le pour voir son exemplaire.'
   const proof = step.proof
   if (proof && 'journey' in proof && !progress.journeys?.includes(proof.journey))
     return 'Le trajet demandé ne figure pas encore au manifeste.'
@@ -97,7 +100,9 @@ export function doQuestAction(book: Book, quest: Quest, site: string, index: num
     return `Matérialise ${titleOf(proof.id)} avec Gain${proof.form === 'equipped' ? ', puis équipe cet objet' : ''}.`
   }
   if (step.cost && !changeBalance(book, -step.cost)) return `Il faut ${step.cost} J et assez de poches pour la monnaie rendue.`
-  return completeStep(book, quest, step, now, stage)
+  const followsSoren = quest.id === forestCard && index === 0 && forestLead(book) === site
+  const result = completeStep(book, quest, step, now, stage)
+  return followsSoren ? `${result} L’ancien t’apprend que Soren lui a demandé le même indice.` : result
 }
 
 function checkDeadline(book: Book, progress: QuestProgress, step: Quest['steps'][number], now: number) {

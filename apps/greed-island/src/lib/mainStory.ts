@@ -3,6 +3,7 @@ import { owned, type Book } from './cards/book'
 import { spells } from './cards/catalogue'
 import { collectionCount } from './cards/quiz'
 import { hasCleared, selectedRewards } from './cards/rewardCase'
+import { forestChallengeAt, forestLead } from './cards/quests/sorenForest'
 import { nextBiscuitLesson } from './biscuitTraining'
 import type { TourCharacterId } from './tourCharacters'
 
@@ -138,6 +139,16 @@ export function storyObjective(book: Book, inRoom: boolean, worldQuiz = false, c
   if (coast && !sceneDone(book, 'genthru')) return sceneObjective('genthru', 'Rejoins la fosse du duel afin de jouer la confrontation avec Genthru.')
   if (book.flags.includes('razor') && !coast) return {
     title: 'La Parcelle de littoral', instruction: 'Depuis le phare, rejoins la grotte et attends la marée du matin pour convertir l’entrée en carte 002.', site: '68',
+  }
+  const forestSite = forestLead(book)
+  if (forestSite) return {
+    title: 'Soren et la Parcelle de forêt',
+    instruction: forestSite === '94'
+      ? 'Une rumeur dit qu’un ancien connaît la piste de la 001. Va l’écouter au village.'
+      : forestChallengeAt(book, forestSite)
+        ? 'Soren a suivi la même piste jusqu’au seuil. Va lui parler de la carte 001.'
+        : 'À la lisière du Jardin du dieu de la montagne, retrouve l’empreinte décrite par l’ancien.',
+    site: forestSite,
   }
   if (!book.flags.includes(flag('pack')) && !spells.some(({ id }) => hasEncounteredCard(book, id))) return {
     title: 'La boutique de sorts', instruction: 'Achète un premier paquet à Masadora. Un Galgaida vendu rapporte 30 000 J si tu as besoin de financer l’achat.', site: '50',

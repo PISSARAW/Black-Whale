@@ -2,13 +2,15 @@
   import { choiceLabels, digits, lessonLength, lessonProgress, playBiscuitTrial, type BiscuitLesson, type TrialInput } from './biscuitTraining'
   import type { Book } from './cards/book'
   import { monsters } from './cards/effects/encounters'
+  import NenEncounter from './NenEncounter.svelte'
+  import type { EncounterReaction } from './three/nenEncounter'
   import type { TourCharacterId } from './tourCharacters'
 
   let { book, character, lesson, report }: {
     book: Book
     character: TourCharacterId
     lesson: BiscuitLesson
-    report: (message: string) => void
+    report: (lesson: BiscuitLesson, message: string) => void
   } = $props()
 
   const segments = [
@@ -21,6 +23,7 @@
     binolt: ['feinte', 'attaque'], ko: ['poing', 'garde'], jajanken: ['pierre', 'papier', 'ciseaux'],
   } as const
 
+  let animated = $derived(lesson.kind !== 'visit')
   let step = $derived(lessonProgress(book, lesson))
   let total = $derived(lessonLength(lesson))
   let beat = $derived(lesson.kind === 'timing' ? lesson.beats[step] : undefined)
@@ -29,6 +32,7 @@
   let reading = $state(false)
   let readReady = $state(false)
   let feedback = $state('')
+  let reaction = $state<EncounterReaction>()
   let selected = $state<TrialInput['choice']>()
   let share = $state(50)
   let drawn = $state('')
@@ -56,6 +60,7 @@
   })
 
   function start(read = false) {
+    reaction = undefined
     feedback = ''
     elapsed = 0
     reading = read
@@ -66,12 +71,15 @@
   function submit(input: TrialInput) {
     started = undefined
     readReady = false
-    const previous = step
-    const result = playBiscuitTrial(book, character, lesson.site, lesson.id, input)
+    const activeLesson = lesson
+    const previous = lessonProgress(book, activeLesson)
+    const result = playBiscuitTrial(book, character, activeLesson.site, activeLesson.id, input)
     feedback = result
-    if (lessonProgress(book, lesson) > previous) {
+    const success = lessonProgress(book, activeLesson) > previous
+    if (result) reaction = { at: performance.now(), success }
+    if (success) {
       drawn = ''
-      if (previous + 1 === total) report(result)
+      if (previous + 1 === lessonLength(activeLesson)) report(activeLesson, result)
     }
   }
 
@@ -85,67 +93,77 @@
   }
 </script>
 
-<section class="biscuit-lesson" aria-label={lesson.title}>
+<section class="biscuit-lesson" class:with-nen-scene={animated} aria-label={lesson.title}>
   <h3>{lesson.title}</h3>
-  <p>{lesson.instruction}</p>
-  {#if lesson.kind !== 'visit'}
-    <progress max={total} value={step} aria-label="Essais réussis"></progress>
-    <p class="lesson-count">{step} / {total} réussis</p>
+  {#if animated}
+    <NenEncounter encounter={{ kind: 'training', character, lesson }}
+      frame={{ started, share, choice: selected, reaction,
+        number: lesson.kind === 'read' && reading ? lesson.digits[step] : undefined,
+        segments: drawn }}
+      label={`Vue 3D · ${lesson.title}`} />
   {/if}
-  {#if lesson.kind === 'visit'}
-    <button onclick={() => submit({})}>Continuer avec Biscuit</button>
-  {:else if lesson.kind === 'capture'}
-    {@const next = monsters.find(({ id }) => id === lesson.creatures[step])}
-    {#if next}<p>Prochaine créature · {next.name}. Ouvre les rencontres ci-dessous.</p>{/if}
-  {:else if lesson.kind === 'timing' && beat}
-    {@const moves = choices[lesson.id as keyof typeof choices]}
-    <p>{beat.cue}</p>
-    {#if moves}
-      <div class="lesson-actions" aria-label="Mouvement">
-        {#each moves as move}
-          <button aria-pressed={selected === move} onclick={() => (selected = move)}>{choiceLabels[move]}</button>
-        {/each}
-      </div>
+  <div>
+    <p>{lesson.instruction}</p>
+    {#if lesson.kind !== 'visit'}
+      <progress max={total} value={step} aria-label="Essais réussis"></progress>
+      <p class="lesson-count">{step} / {total} réussis</p>
     {/if}
-    {#if beat.share !== undefined}
-      <label class="aura-share">
-        Aura au poing · {share} % · corps · {100 - share} %
-        <input type="range" min="0" max="100" step="5" bind:value={share} />
-      </label>
-    {/if}
-    <div class="timing-track" aria-hidden="true">
-      <span class="timing-window" style:left={beat.window[0] + '%'} style:width={beat.window[1] - beat.window[0] + '%'}></span>
-      <span class="timing-cursor" style:left={phase + '%'}></span>
-    </div>
-    <div class="lesson-actions">
-      <button onclick={() => start()} disabled={started !== undefined}>{lesson.control}</button>
-      <button onclick={strike} disabled={started === undefined}>{lesson.action}</button>
-    </div>
-  {:else if lesson.kind === 'read'}
-    <button onclick={() => start(true)} disabled={reading}>Activer le Gyô</button>
-    <p class="aura-number" aria-live="polite">{reading ? lesson.digits[step] : readReady ? 'Quel chiffre as-tu vu ?' : 'Observe la main de Biscuit.'}</p>
-    <div class="lesson-actions">
-      {#each digits as _, digit (digit)}
-        <button disabled={!readReady} onclick={() => submit({ digit })}>{digit}</button>
-      {/each}
-    </div>
-  {:else if lesson.kind === 'shape'}
-    <p>Chiffre à former · <strong>{lesson.digits[step]}</strong></p>
-    <div class="shape-workshop">
-      <div class="aura-digit" aria-hidden="true">
-        {#each segments as segment (segment.id)}
-          <span class={segment.id} class:lit={drawn.includes(segment.id)}></span>
-        {/each}
+    {#if lesson.kind === 'visit'}
+      <button onclick={() => submit({})}>Continuer avec Biscuit</button>
+    {:else if lesson.kind === 'capture'}
+      {@const next = monsters.find(({ id }) => id === lesson.creatures[step])}
+      {#if next}<p>Prochaine créature · {next.name}. Ouvre les rencontres ci-dessous.</p>{/if}
+      <button onclick={() => start(true)} disabled={reading}>Observer le Gyô de Biscuit</button>
+    {:else if lesson.kind === 'timing' && beat}
+      {@const moves = choices[lesson.id as keyof typeof choices]}
+      <p>{beat.cue}</p>
+      {#if moves}
+        <div class="lesson-actions" aria-label="Mouvement">
+          {#each moves as move}
+            <button aria-pressed={selected === move} onclick={() => (selected = move)}>{choiceLabels[move]}</button>
+          {/each}
+        </div>
+      {/if}
+      {#if beat.share !== undefined}
+        <label class="aura-share">
+          Aura au poing · {share} % · corps · {100 - share} %
+          <input type="range" min="0" max="100" step="5" bind:value={share} />
+        </label>
+      {/if}
+      <div class="timing-track" aria-hidden="true">
+        <span class="timing-window" style:left={beat.window[0] + '%'} style:width={beat.window[1] - beat.window[0] + '%'}></span>
+        <span class="timing-cursor" style:left={phase + '%'}></span>
       </div>
       <div class="lesson-actions">
-        {#each segments as segment (segment.id)}
-          <button aria-pressed={drawn.includes(segment.id)} onclick={() => toggleSegment(segment.id)}>{segment.label}</button>
+        <button onclick={() => start()} disabled={started !== undefined}>{lesson.control}</button>
+        <button onclick={strike} disabled={started === undefined}>{lesson.action}</button>
+      </div>
+    {:else if lesson.kind === 'read'}
+      <button onclick={() => start(true)} disabled={reading}>Activer le Gyô</button>
+      <p class="aura-number" aria-live="polite">{reading ? lesson.digits[step] : readReady ? 'Quel chiffre as-tu vu ?' : 'Observe la main de Biscuit.'}</p>
+      <div class="lesson-actions">
+        {#each digits as _, digit (digit)}
+          <button disabled={!readReady} onclick={() => submit({ digit })}>{digit}</button>
         {/each}
       </div>
-    </div>
-    <button onclick={() => submit({ segments: drawn })}>Valider la forme</button>
-  {/if}
-  {#if feedback}<p role="status">{feedback}</p>{/if}
+    {:else if lesson.kind === 'shape'}
+      <p>Chiffre à former · <strong>{lesson.digits[step]}</strong></p>
+      <div class="shape-workshop">
+        <div class="aura-digit" aria-hidden="true">
+          {#each segments as segment (segment.id)}
+            <span class={segment.id} class:lit={drawn.includes(segment.id)}></span>
+          {/each}
+        </div>
+        <div class="lesson-actions">
+          {#each segments as segment (segment.id)}
+            <button aria-pressed={drawn.includes(segment.id)} onclick={() => toggleSegment(segment.id)}>{segment.label}</button>
+          {/each}
+        </div>
+      </div>
+      <button onclick={() => submit({ segments: drawn })}>Valider la forme</button>
+    {/if}
+    {#if feedback}<p role="status">{feedback}</p>{/if}
+  </div>
 </section>
 
 <style>

@@ -7,7 +7,7 @@
   import type { Point } from '../terrain'
   import { playStoryScene, storyScenesAt } from '../mainStory'
   import BiscuitTraining from '../BiscuitTraining.svelte'
-  import { lessonProgress, nextBiscuitLesson, playBiscuitTrial } from '../biscuitTraining'
+  import { lessonProgress, nextBiscuitLesson, playBiscuitTrial, type BiscuitLesson } from '../biscuitTraining'
   import type { TourCharacterId } from '../tourCharacters'
   import QuestActivities from './quests/QuestActivities.svelte'
   import TradeShop from './quests/TradeShop.svelte'
@@ -96,11 +96,16 @@
   let storyScenes = $derived(storyScenesAt(book, site))
   let nextTraining = $derived(nextBiscuitLesson(book, character))
   let training = $derived(nextTraining?.site === site ? nextTraining : undefined)
+  let finishingTraining = $state<BiscuitLesson>()
+  let trainingTimer: ReturnType<typeof setTimeout> | undefined
+  let shownTraining = $derived(finishingTraining?.site === site ? finishingTraining : training)
+  $effect(() => () => clearTimeout(trainingTimer))
+
   let capture = $derived(training?.kind === 'capture'
     ? { id: training.creatures[lessonProgress(book, training)], onCapture: recordTrainingCapture }
     : undefined)
   let isSite = $derived(
-    training || besideRoadRival(book, 'nara', { position, now }) || besideRoadRival(book, 'soren', { position, now }) || storyScenes.some(({ available }) => available) || activitySites.has(site) || challengeSites.has(site) ||
+    shownTraining || besideRoadRival(book, 'nara', { position, now }) || besideRoadRival(book, 'soren', { position, now }) || storyScenes.some(({ available }) => available) || activitySites.has(site) || challengeSites.has(site) ||
       questSites.has(site) || bomberSites.includes(site) || Object.keys(book.quests).length > 0,
   )
   let elenaDialog = $state<HTMLDialogElement>()
@@ -111,6 +116,15 @@
     { id: 'helmet', name: '090 · Casque de mémoire' },
     { id: 'dice', name: '025 · Dé du risque' },
   ]
+
+  function finishTraining(lesson: BiscuitLesson, result: string) {
+    if (lesson.kind === 'timing' || lesson.kind === 'read' || lesson.kind === 'shape') {
+      clearTimeout(trainingTimer)
+      finishingTraining = lesson
+      trainingTimer = setTimeout(() => { finishingTraining = undefined }, 1150)
+    }
+    report(result)
+  }
 
   function recordTrainingCapture(creature: string) {
     return training?.kind === 'capture'
@@ -288,10 +302,12 @@
         {/if}
       {/if}
     {/each}
-    {#if training}
-      {#key training.id}<BiscuitTraining {book} {character} lesson={training} {report} />{/key}
+    {#if shownTraining}
+      {#key shownTraining.id}
+        <BiscuitTraining {book} {character} lesson={shownTraining} report={finishTraining} />
+      {/key}
     {/if}
-    <QuestActivities {book} {site} {now} {stage} {report} {close} />
+    <QuestActivities {book} {site} {now} {stage} {report} {close} {character} />
     <BomberStory {book} {site} {now} {report} />
     <RivalParley {book} {position} {report} {now} />
     <RivalEvents {book} {site} {position} {stage} {report} {close} />

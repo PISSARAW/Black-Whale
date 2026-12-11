@@ -7,12 +7,15 @@
   import { waitInField } from '../effects/play'
   import { exerciseDelay } from './exercises'
   import { quests } from './catalogue'
+  import type { TourCharacterId } from '../../tourCharacters'
+  import SorenForest from './SorenForest.svelte'
+  import { forestCard, forestChallengeAt, forestLead } from './sorenForest'
   import { beginQuest, claimQuest, doQuestAction, placeQuestMarkers, questAt, questProgress,
     solveQuestChoice, waitForQuest } from './progress'
 
-  let { book, site, now, report, stage, close }: {
+  let { book, site, now, report, stage, close, character }: {
     book: Book; site: string; now: number; report: (message: string) => void;
-    stage?: CardStage; close: () => void
+    stage?: CardStage; close: () => void; character: TourCharacterId
   } = $props()
   let local = $derived(quests.filter((quest) => questAt(book, quest, site) &&
     !['slots', 'contest'].includes(questProgress(book, quest).step?.kind ?? '')))
@@ -27,11 +30,14 @@
     <h3>Quêtes du lieu</h3>
     {#each local as quest (quest.id)}
       {@const { progress, step } = questProgress(book, quest)}
-      <details>
+      {@const dispute = quest.id === forestCard && forestChallengeAt(book, site)}
+      <details open={quest.id === forestCard && forestLead(book) === site}>
         <summary>{quest.id} · {titleOf(quest.id)}</summary>
         {#if !progress}
           <p>{step?.clue}</p>
           <button onclick={() => report(beginQuest(book, quest, site))}>Commencer</button>
+        {:else if dispute}
+          <SorenForest {book} {site} {report} {character} />
         {:else if step}
           <p>Étape {progress.index + 1}/{quest.steps.length}</p>
           <p>{step.clue}</p>

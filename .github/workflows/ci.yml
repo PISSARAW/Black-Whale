@@ -82,6 +82,11 @@ jobs:
           git diff
           exit 1
 
+      # Greed Island reads shared source outside its package graph. Compile
+      # the workspace declarations before running its Svelte type check.
+      - name: Build packages
+        run: pnpm build --filter "./packages/*"
+
       - name: Type check
         run: pnpm typecheck
 
@@ -97,9 +102,6 @@ jobs:
       # production are what this exists to make impossible.
       - name: Canon lint
         run: pnpm canon-lint
-
-      - name: Build packages
-        run: pnpm build --filter "./packages/*"
 
       # The web hatsu registry is compiled from `data/` and the modules' `site`
       # blocks, the arena's contract table from their `arena` blocks, and both

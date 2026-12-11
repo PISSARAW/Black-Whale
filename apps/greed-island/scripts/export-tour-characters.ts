@@ -2,7 +2,7 @@
 import { writeFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
-import { genthru, opponent, tourCharacters, type TourCharacter } from '../src/lib/tourCharacters'
+import { opponent, tourCharacters, type TourCharacter } from '../src/lib/tourCharacters'
 import { expeditionCastAppearance } from '../src/lib/cast/expeditionLook'
 import { expeditionModels } from '../src/lib/expeditionModels'
 import type { WardrobeEdition } from '../src/lib/expeditionWardrobe'
@@ -171,7 +171,7 @@ async function exportCharacter(character: TourCharacter, edition: WardrobeEditio
   await writeFile(new URL(`../static/${character.model}`, import.meta.url), new Uint8Array(asset))
 }
 
-const characters = [...tourCharacters, opponent, genthru]
+const characters = [...tourCharacters, opponent]
 const selected = process.argv[2]
 const exports = selected ? characters.filter(({ id }) => id === selected) : characters
 if (!exports.length) throw new Error(`Unknown Tour character: ${selected}`)

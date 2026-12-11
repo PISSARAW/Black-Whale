@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process'
-import { cpSync, existsSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -39,11 +39,13 @@ async function waitForServer() {
 try {
   for (const name of ['src', 'package.json', 'svelte.config.js', 'tsconfig.json', 'vite.config.ts'])
     cpSync(join(app, name), join(copy, name), { recursive: true })
+  const config = join(copy, 'vite.config.ts')
+  writeFileSync(config, readFileSync(config, 'utf8').replace('defineConfig({', 'defineConfig({\n  cacheDir: ".vite",'))
   for (const name of ['node_modules', 'static']) symlinkSync(join(app, name), join(copy, name), 'dir')
   for (const name of ['docs', 'packages', 'data', 'node_modules'])
     if (existsSync(join(root, name))) symlinkSync(join(root, name), join(scratch, name), 'dir')
   symlinkSync(join(root, 'apps', 'web'), join(scratch, 'apps', 'web'), 'dir')
-  const fresh = process.argv.some((arg) => ['quests-fresh', 'scenes-fresh', 'rivals-fresh'].includes(arg))
+  const fresh = process.argv.some((arg) => ['quests-fresh', 'scenes-fresh', 'rivals-fresh', 'expansion-fresh'].includes(arg))
   const install = fresh ? installFreshProbe : installProbe
   install(join(copy, 'src', 'routes', '+page.svelte'))
   await run(['node_modules/@sveltejs/kit/svelte-kit.js', 'sync'])

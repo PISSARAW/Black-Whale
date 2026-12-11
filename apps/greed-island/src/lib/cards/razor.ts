@@ -33,7 +33,7 @@ export type Match = {
   winner?: Side
 }
 export type Shot = 'direct' | 'bank' | 'charged'
-export type Defense = 'catch' | 'dodge' | 'together'
+export type Defense = 'catch' | 'dodge' | 'together' | 'miss'
 const display = (match: Match, player: string) => match.names?.[player] ?? player
 const opposite = (side: Side): Side => side === 'pirates' ? 'challengers' : 'pirates'
 

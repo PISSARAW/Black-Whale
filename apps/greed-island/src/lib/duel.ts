@@ -201,10 +201,12 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
   }
 
   function enemyStrike(frame: Frame) {
-    if (distance(enemy, frame.position) > 2.7 || !inFront(enemy, frame.position, enemyYaw))
+    const littleFlower = arena.name === 'Genthru' && exchange % 3 === 1
+    if (distance(enemy, frame.position) > (littleFlower ? 2.25 : 2.7) || !inFront(enemy, frame.position, enemyYaw))
       return stance('strike', `Tu as évité l’attaque de ${arena.name}.`)
     const protection = nenDefenceFactor(frame.nen.technique)
-    const damage = Math.round((arena.pit ? 24 : 19) * (1 - protection * 0.32) * (view.guarding ? 0.32 : 1))
+    const strength = littleFlower ? 34 : arena.pit ? 24 : 19
+    const damage = Math.round(strength * (1 - protection * 0.32) * (view.guarding ? 0.32 : 1))
     playerHitAt = time
     if (!view.guarding) {
       attack = undefined
@@ -213,7 +215,7 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
     change({ health: Math.max(0, view.health - damage) })
     if (!view.health)
       finish('lost', `${arena.name} remporte le duel. Tu peux reprendre l’exploration ou réessayer.`)
-    else stance('strike', view.guarding ? 'Coup bloqué.' : `${arena.name} te touche.`)
+    else stance('strike', view.guarding ? 'Coup bloqué.' : littleFlower ? 'Petite Fleur te touche.' : `${arena.name} te touche.`)
   }
 
   function approach(frame: Frame) {
@@ -229,6 +231,8 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
     }
     exchange++
     if (exchange % 3 === 2) stance('guard', `${arena.name} prend sa garde.`, true)
+    else if (arena.name === 'Genthru' && exchange % 3 === 1)
+      stance('windup', 'Genthru tend la main pour saisir sa cible. Garde tes distances.')
     else stance('windup', `${arena.name} prépare un coup. Écarte-toi ou garde.`)
   }
 

@@ -33,8 +33,10 @@ function pathFor(stop: number, actor: number) {
   if (!paths.has(key)) {
     const from = stopPoint(stop, actor)
     const to = stopPoint(nextStop(stop), actor)
-    const route = planIslandWalk({ from, to, bridgeOpen: false })
-    const points = route && [from, ...route]
+    const detour = stop === 0 && actor === 1 ? stopPoint(3, actor) : undefined
+    const first = planIslandWalk({ from, to: detour ?? to, bridgeOpen: false })
+    const last = detour ? planIslandWalk({ from: detour, to, bridgeOpen: false }) : []
+    const points = first && last && [from, ...first, ...last]
     const length = points?.slice(1).reduce((sum, point, index) => sum + distance(points[index], point), 0)
     paths.set(key, points && length ? { points, length } : null)
   }

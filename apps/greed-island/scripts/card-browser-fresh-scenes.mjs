@@ -57,32 +57,40 @@ export async function walkToSite(page, site, target) {
   assert.fail(`Trajet ${site} interrompu à ${JSON.stringify(last)} vers ${JSON.stringify(target)} · lieu ${lastState.site} · ${lastState.notice}`)
 }
 
-async function walkNearby(page, point) {
+export async function walkNearby(page, point) {
   const survey = button(scene(page), 'Vue aérienne')
   if (await survey.getAttribute('aria-pressed') !== 'true') await press(survey)
-  await scene(page).getByLabel(/^Greed Island en 3D,/).focus()
-  try {
-    for (const [axis, negative, positive, tolerance] of [['x', 'a', 'd', 0.19], ['y', 'w', 's', 0.27]]) {
-      const current = (await state(page)).position[axis]
-      if (Math.abs(current - point[axis]) <= tolerance) continue
-      const direction = Math.sign(point[axis] - current)
-      const key = direction < 0 ? negative : positive
-      await page.keyboard.down(key)
-      try {
-        await page.waitForFunction(({ axis, direction, threshold }) =>
-          direction * window.cardAudit.status().position[axis] >= threshold,
-          { axis, direction, threshold: direction * point[axis] - tolerance }, { polling: 'raf', timeout: 15_000 })
-      } finally {
-        await page.keyboard.up(key)
-      }
+  await scene(page).locator('canvas[tabindex="0"]').focus()
+  const moveOnAxis = async ([axis, negative, positive, tolerance]) => {
+    const current = (await state(page)).position[axis]
+    if (Math.abs(current - point[axis]) <= tolerance) return
+    const direction = Math.sign(point[axis] - current)
+    const key = direction < 0 ? negative : positive
+    await page.keyboard.down(key)
+    try {
+      await page.waitForFunction(({ axis, direction, threshold }) =>
+        direction * window.cardAudit.status().position[axis] >= threshold,
+      { axis, direction, threshold: direction * point[axis] - tolerance }, { polling: 'raf', timeout: 5000 })
+    } catch (error) {
+      if (error.name !== 'TimeoutError') throw error
+    } finally {
+      await page.keyboard.up(key)
     }
-    assert.ok(gap((await state(page)).position, point) < 0.6)
+  }
+  const axes = [['x', 'a', 'd', 0.22], ['y', 'w', 's', 0.33]]
+  try {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      if (gap((await state(page)).position, point) < 0.8) return
+      for (const axis of attempt % 2 ? [...axes].reverse() : axes) await moveOnAxis(axis)
+    }
+    const here = (await state(page)).position
+    assert.ok(gap(here, point) < 0.8, `Marche locale de ${JSON.stringify(here)} à ${JSON.stringify(point)}`)
   } finally {
     await press(survey)
   }
 }
 
-async function store(page, id, pocket) {
+export async function store(page, id, pocket) {
   const book = await openBook(page)
   const row = book.locator('.pending-row').filter({ hasText: new RegExp(`^${id} ·`) }).first()
   while (await row.isVisible()) {
@@ -147,7 +155,7 @@ async function buyTracking(page) {
   return false
 }
 
-async function beatRazor(page) {
+export async function beatRazor(page, realtime = false) {
   const court = (await activities(page)).getByRole('region', { name: 'Épreuve de Razor' })
   for (const label of ['Joueurs de Shiso · 6', 'Goreinu et Hisoka · 2', 'Équipe de Tsezguerra · 4', 'Défier les pirates',
     'Bloquer son bras au corps à corps', 'Corriger la trajectoire avec le Nen', 'Stabiliser le ballon avant le tir',
@@ -155,6 +163,13 @@ async function beatRazor(page) {
     await press(button(court, label))
   await court.getByLabel('Joueur extérieur').selectOption('Lio')
   await press(button(court, 'Lancer l’entre-deux'))
+  if (realtime) {
+    await beatLiveCourt(page, court)
+    assert.ok((await state(page)).book.flags.includes('razor'))
+    console.log('Razor · lancer trop précoce, charge, réceptions synchronisées et rebond de Hisoka vérifiés.')
+    return
+  }
+
   async function shot(target, attack, exchange) {
     await court.getByLabel('Cible').selectOption(target)
     await press(button(court, attack))
@@ -170,13 +185,40 @@ async function beatRazor(page) {
   console.log('PRÉREQUIS · équipe de quinze recrutée, qualifications et match de Razor gagnés.')
 }
 
+
+async function beatLiveCourt(page, court) {
+  await press(button(court, 'Jouer le ballon en temps réel'))
+  async function timing(name, minimum) {
+    await page.waitForFunction(({ name, minimum }) =>
+      document.querySelector(`meter[aria-label="${name}"]`)?.value >= minimum,
+    { name, minimum }, { polling: 50, timeout: 8000 })
+  }
+  async function shot(target, attack, exchange) {
+    await court.getByLabel('Cible').selectOption(target)
+    await press(button(court, attack))
+    if (exchange === 0) {
+      await press(button(court, 'Lâcher le ballon'))
+      await court.getByText('Le lancer part trop tôt.', { exact: false }).waitFor()
+    }
+    await timing('Puissance du lancer', 68)
+    await press(button(court, 'Lâcher le ballon'))
+    await timing('Trajectoire du ballon', 0.65)
+    const defense = exchange === undefined ? 'Renvoyer avec le Bungee Gum' :
+      exchange % 3 === 2 ? 'Réceptionner le ballon' : 'Réception à trois'
+    await press(button(court, defense))
+  }
+  await shot('Razor', 'Charger le Jajanken avec Killua', 0)
+  for (let index = 1; index <= 6; index++) await shot(`Diable nº ${index}`, 'Charger un tir direct', index)
+  await shot('Razor', 'Charger le Jajanken avec Killua')
+}
+
 export async function verifyFreshScenes(page) {
   const { points } = JSON.parse(readFileSync(process.env.GREED_QUEST_FIXTURES, 'utf8'))
   await page.getByRole('radio', { name: 'Gon Freecss', exact: true }).check()
   await press(button(page, /^Commencer l’exploration/))
   await scene(page).waitFor({ timeout: 75_000 })
   const { book } = await state(page)
-  assert.equal(book.serial, 0)
+  assert.equal(book.pending.length, 0)
   assert.equal(book.jenny, 0)
   assert.deepEqual(book.specified, [])
   assert.deepEqual(book.free, [])

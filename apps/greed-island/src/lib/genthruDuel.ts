@@ -4,6 +4,7 @@ import { distance } from './terrain'
 import type { DuelView } from './duel'
 import { owned, type Book } from './cards/book'
 import { genthruDrop, genthruPhase, genthruRock } from './genthruField'
+import { bomberSideDuelsDone, bomberStage } from './cards/bomberStory'
 
 export function genthruRockAvailable(book: Book) {
   return book.free.some(({ id }) => id === genthruRock) ||
@@ -16,6 +17,8 @@ export function prepareGenthru(book: Book) {
       .some(({ id, original }) => id === '002' && original !== '1020')
   if (!coast) return 'Remporte la Parcelle de littoral avant de confronter Genthru.'
   if (book.flags.includes('histoire:genthru')) return 'Genthru a déjà été vaincu.'
+  if (bomberStage(book) && !bomberSideDuelsDone(book))
+    return 'Suis la piste de Goreinu et joue les duels contre Bara et Sub avant de rejoindre la fosse.'
   if (genthruRockAvailable(book)) return ''
   if (book.pending.some(({ id }) => id === genthruRock)) return 'Range le gros rocher dans les poches libres.'
   return 'Emporte le gros rocher 25008 de la zone rocheuse, puis reviens ici.'

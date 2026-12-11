@@ -39,6 +39,22 @@ function wildReaction(model: THREE.Group, id: CreatureId, cue: Pick<CreatureCue,
   }
 }
 
+function horseBubbles(prop: FieldProp) {
+  const mesh = new THREE.Group()
+  mesh.name = prop.name
+  const color = prop.source === 'horse-white' ? 0xf6fdff : 0xec493e
+  for (let index = 0; index < 5; index++) {
+    const bubble = part(mesh, new THREE.SphereGeometry(0.19, 16, 10), {
+      color, at: [(index - 2) * 0.39, 0.28 + (index % 2) * 0.19, 0], glow: true,
+    })
+    bubble.material.transparent = true
+    bubble.material.opacity = 0.62
+    bubble.material.depthWrite = false
+    bubble.name = 'bubble'
+  }
+  return mesh
+}
+
 const animateModel: Record<
   string,
   (model: THREE.Object3D, time: number, facing?: THREE.Camera) => void
@@ -122,7 +138,8 @@ export function fieldProps(scene: THREE.Scene) {
 
   function create(prop: FieldProp, frame: Frame, signature: string) {
     const creature = prop.wild && prop.id ? fieldCreatures[prop.id] : undefined
-    const mesh = creature ? new THREE.Group() : makeCardModel(prop)
+    const bubbles = prop.source === 'horse-white' || prop.source === 'horse-red'
+    const mesh = creature ? new THREE.Group() : bubbles ? horseBubbles(prop) : makeCardModel(prop)
     let react: ArtifactModel['react']
     if (creature) {
       const body = createCreatureModel(creature.id)

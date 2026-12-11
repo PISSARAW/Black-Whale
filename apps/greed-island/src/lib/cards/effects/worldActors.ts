@@ -8,6 +8,7 @@ import { worldSites } from '../../worldPassages'
 import { offset } from '../../placeLayout'
 import { walkable, type Point } from '../../terrain'
 import { monsters } from './encounters'
+import { creatureTrialAnchor, creatureTrialProps } from './creatureTrials'
 import { radioRatActors } from './radioRat'
 import { rivalEncounterProps } from '../rivalLife'
 import { rivalWalkPose } from '../rivalWalking'
@@ -72,7 +73,7 @@ function wildCreatures(book: Book): FieldProp[] {
         name: monster.name,
         form: 'creature',
         size: monster.id === '527' ? 1.56 : 1,
-        point: walkable(point, true) ? point : anchor,
+        point: creatureTrialAnchor(monster.id, anchor) ?? (walkable(point, true) ? point : anchor),
       },
     ]
   })
@@ -115,7 +116,8 @@ function rocksOnIsland(book: Book): FieldProp[] {
 }
 
 export function worldActors(book: Book) {
-  return [...participantsOnIsland(book), ...wildCreatures(book), ...radioRatActors(book), ...rocksOnIsland(book), ...genthruField(book), ...rivalEncounterProps(book)]
+  const creatures = wildCreatures(book)
+  return [...participantsOnIsland(book), ...creatures, ...creatureTrialProps(book, creatures), ...radioRatActors(book), ...rocksOnIsland(book), ...genthruField(book), ...rivalEncounterProps(book)]
 }
 
 export function exchangeActors(book: Book, sector: string): FieldProp[] {

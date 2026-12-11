@@ -1,3 +1,4 @@
+import { bomberCanScout, bomberStage, sideDuelProgress } from './cards/bomberStory'
 import { owned, type Book } from './cards/book'
 import { spells } from './cards/catalogue'
 import { collectionCount } from './cards/quiz'
@@ -84,6 +85,23 @@ function sceneObjective(id: StorySceneId, instruction: string): StoryObjective {
   return { title: scenes[id].title, instruction, site: scenes[id].site }
 }
 
+function bomberObjective(book: Book): StoryObjective | undefined {
+  const phase = bomberStage(book)
+  if (phase === 'alliance' || phase === 'compte') return {
+    title: 'L’alliance de Nickes', instruction: 'Retourne au repaire de Nickes pour suivre le sort de son alliance.', site: '40',
+  }
+  if (phase === 'trahison' && bomberCanScout(book)) return {
+    title: 'La surveillance de Goreinu', instruction: 'Utilise la longue-vue au poste d’observation près de Shiso.', site: '77',
+  }
+  if (phase !== 'poursuite') return
+  if (sideDuelProgress(book, '82') < 2) return {
+    title: 'Biscuit contre Bara', instruction: 'Rejoins la plage de Soufrabi pour affronter Bara.', site: '82',
+  }
+  if (sideDuelProgress(book, '83') < 2) return {
+    title: 'Killua contre Sub', instruction: 'Retrouve Sub au hameau sur pilotis.', site: '83',
+  }
+}
+
 export function storyObjective(book: Book, inRoom: boolean, worldQuiz = false, character: TourCharacterId = 'biscuit-krueger'): StoryObjective {
   if (book.carry.length === 3) return {
     title: 'Greed Island terminé', instruction: 'Elena a validé ton coffret. Tu peux matérialiser les récompenses hors de l’île.',
@@ -113,6 +131,8 @@ export function storyObjective(book: Book, inRoom: boolean, worldQuiz = false, c
   if (!book.flags.includes(flag('contest')) && !hasEncounteredCard(book, '083')) return {
     title: 'Antokiba · Le concours de septembre', instruction: 'Consulte le tableau des concours et inscris-toi au tournoi de pierre-feuille-ciseaux. L’Épée de vérité est en jeu.', site: '33',
   }
+  const bombers = bomberObjective(book)
+  if (bombers) return bombers
   const training = nextBiscuitLesson(book, character)
   if (training) return { title: training.title, instruction: training.instruction, site: training.site }
   if (coast && !sceneDone(book, 'genthru')) return sceneObjective('genthru', 'Rejoins la fosse du duel afin de jouer la confrontation avec Genthru.')

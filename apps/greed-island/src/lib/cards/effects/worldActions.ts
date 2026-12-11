@@ -1,6 +1,7 @@
 import { meet, reward } from '../activities'
 import { monsters } from './encounters'
 import { radioRatAction } from './radioRat'
+import { creatureTrial } from './creatureTrials'
 import { genthruRockAction } from './genthruRock'
 import { storePending, type Book, type Material } from '../book'
 import { cardsByNumber } from '../catalogue'
@@ -391,6 +392,8 @@ export function actionForArtifact(
   begin: (aim: WorldTarget) => void,
 ) {
   if (context.book.outside) return
+  const trial = creatureTrial(context, artifact, () => acquireAtArtifact(context, artifact, artifact.id!))
+  if (trial) return trial
   if (artifact.actor || artifact.wild) return actorAction(context, artifact)
   const immediate = immediateArtifactAction(context, artifact)
   if (immediate) return immediate

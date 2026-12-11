@@ -187,6 +187,7 @@
     else if (nearArtifact && onArtifactUse) onArtifactUse(nearArtifact)
     else if (nearDuel && duelView.phase !== 'active') controller?.startDuel()
   }
+  export function fieldNen() { return nen.technique }
   export function startGenthru() {
     const problem = prepareGenthru(expedition.book)
     if (problem) return problem

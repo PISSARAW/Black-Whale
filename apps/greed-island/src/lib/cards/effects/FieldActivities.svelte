@@ -2,6 +2,7 @@
   import type { CardStage } from './stage'
   import type { Book } from '../book'
   import { reward } from '../activities'
+  import { fieldTrialCreature } from './creatureTrials'
   import { catchFish, dealHands, monsters, resolvePoker, sellResource } from './encounters'
 
   let { book, site, report, stage, capture }: {
@@ -14,7 +15,7 @@
   let compared = $state(false)
   let creatures = $derived(
     site === '16'
-      ? monsters.filter(({ id }) => id !== '598' && id !== '711')
+      ? monsters.filter(({ id }) => id !== '598' && id !== '711' && !fieldTrialCreature(id))
       : monsters.filter(({ id }) => site === '53' && id === '598'),
   )
 

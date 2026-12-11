@@ -1,15 +1,9 @@
 import assert from 'node:assert/strict'
+import { catchFieldCreature } from './card-browser-creatures.mjs'
 
 const activities = (page) => page.getByRole('region', { name: 'Activités liées aux cartes' })
-export function pressControl(locator) {
-  return locator.evaluate((element) => {
-    if (!(element instanceof HTMLElement) || !element.getClientRects().length)
-      throw new Error('Contrôle absent du décor')
-    if (element instanceof HTMLButtonElement && element.disabled)
-      throw new Error(`Action indisponible · ${element.textContent}`)
-    element.click()
-  })
-}
+import { pressControl } from './card-browser-controls.mjs'
+export { pressControl } from './card-browser-controls.mjs'
 
 async function openActivities(page) {
   if (!(await activities(page).isVisible()))
@@ -183,6 +177,7 @@ const quests = {
 export async function acquireInBrowser(page, spec, helpers) {
   const { status, render, useNearby } = helpers
   const draft = questFixture(spec)
+  if (['585', '697'].includes(spec.id)) draft.site = '16'
   await page.evaluate((fixture) => window.cardAudit.reset(fixture), draft)
   await render(page)
   if (spec.route === 'quest') {
@@ -192,6 +187,8 @@ export async function acquireInBrowser(page, spec, helpers) {
     await closeActivities(page)
   } else if (spec.id === '711') {
     await catchRadioRat(page, status)
+  } else if (['585', '697'].includes(spec.id)) {
+    await catchFieldCreature(page, spec.id)
   } else {
     const prop = (await status(page)).props.find(({ id, station, wild }) =>
       id === spec.id && (station === 'gather' || wild))

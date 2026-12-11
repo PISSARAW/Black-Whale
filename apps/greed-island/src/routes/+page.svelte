@@ -10,7 +10,7 @@
   import CardActivities from '$lib/cards/CardActivities.svelte'
   import { keepMoving } from '$lib/cards/effects/encounters'
   import { settleVouchers } from '$lib/cards/activities'
-  import { settleExpedition } from '$lib/cards/settleExpedition'
+  import { hasRoadOffers, settleExpedition } from '$lib/cards/settleExpedition'
   import { expire, owned } from '$lib/cards/book'
   import { cities, closestCity, safeArrival, visit } from '$lib/cards/locations'
   import { urbanWardAt } from '$lib/urbanLayout'
@@ -132,7 +132,7 @@
   let liveSite = $derived(sector?.id ?? localVisit)
   let spellContext = $derived({
     book,
-    now: clock, character: character.id,
+    now: clock, character: character.id, readNen: () => scene?.fieldNen(),
     stage,
     city: activeCity,
     site: liveSite,
@@ -181,7 +181,7 @@
       const elapsed = expire(book, clock)
       if (elapsed) reportCard(elapsed)
       if (!book.outside) reportCard(settleVouchers(book))
-      const finished = settleExpedition({ book, now: clock, stage, exploring })
+      const finished = settleExpedition({ book, now: clock, stage, exploring, road: !sector && !room ? expedition.position : undefined })
       if (finished) reportCard(finished)
       reportCard(keepMoving(spellContext))
       if (book.hex && book.hex.due <= clock) finishCardAttack()
@@ -425,15 +425,15 @@
   heal={() => scene?.healPlayer() ?? false}
 />
 {#snippet siteCardActivities()}
-  {#if liveSite}
-    <CardActivities {book} character={selection} site={liveSite} position={expedition.position} city={activeCity} now={clock} {stage}
+  {#if liveSite || (!sector && !room && hasRoadOffers(book, expedition.position, clock))}
+    <CardActivities {book} character={selection} site={liveSite ?? 'route'} position={expedition.position} city={activeCity} now={clock} {stage}
       report={reportCard} {openBook} close={() => fieldOpen = false} leave={leaveByCard} startGenthru={() => scene?.startGenthru() ?? 'Rejoins la clairière en 3D.'} />
   {/if}
 {/snippet}
 {#snippet fieldControls()}
   <FieldControls bind:this={fieldPanel} bind:open={fieldOpen}
     context={spellContext} report={reportCard} nearby={nearArtifact} message={cardMessage}
-    activities={liveSite ? siteCardActivities : undefined} heal={() => scene?.healPlayer() ?? false} />
+    activities={liveSite || (!sector && !room && hasRoadOffers(book, expedition.position, clock)) ? siteCardActivities : undefined} heal={() => scene?.healPlayer() ?? false} />
 {/snippet}
 <main class="game-shell" class:playing={exploring} aria-busy={!ready}>
   {#if exploring}

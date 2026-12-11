@@ -30,7 +30,10 @@ function arrive(book: Book, life: RivalLife, time: number) {
   const next = { phase: 'trade' as const, stop, round: life.round, since: time, until: time + phaseTime.trade }
   if (!present) return next
   record(book, next, `${names} arrivent à ${town.name}.`)
-  if (town.id === '18') for (const { id } of roamingRivals) shopForRival(book, id)
+  if (town.id === '18') {
+    const spells = shopForRival(book, 'nara')
+    if (spells) record(book, next, `Nara dépense un billet à Masadora. Son paquet contient ${spells}.`)
+  }
   const action = exchangeBetweenRivals(book)
   record(book, next, action)
   return { ...next, action }
@@ -50,7 +53,7 @@ export function settleRivalLife(book: Book, now: number) {
   const life = book.rivalLife
   if (!life) {
     for (const rival of roamingRivals) seedRivalInventory(book, rival)
-    book.rivalLife = { phase: 'rest', stop: 0, round: 0, since: time, until: time + 6_000 }
+    book.rivalLife = { phase: 'rest', stop: 0, round: 0, since: time, until: time + phaseTime.rest }
     return
   }
   if (time < life.until) return

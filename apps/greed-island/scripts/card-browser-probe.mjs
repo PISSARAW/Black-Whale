@@ -12,7 +12,7 @@ export function installFreshProbe(filename) {
         return {
           book: $state.snapshot(book), position: $state.snapshot(expedition.position),
           notice, message: cardMessage, site: liveSite, sector: sector?.id, entrance: entrance?.entry,
-          props: auditSceneArtifacts(book, sector?.id).map(({ key, actor, source, point }) => ({ key, actor, source, point })),
+          props: auditSceneArtifacts(book, sector?.id).map(({ key, id, actor, source, point, wild }) => ({ key, id, actor, source, point, wild })),
         }
       },
     } })

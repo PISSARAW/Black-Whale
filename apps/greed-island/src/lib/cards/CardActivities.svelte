@@ -1,5 +1,9 @@
 <script lang="ts">
   import RivalEvents from './RivalEvents.svelte'
+  import RivalParley from './RivalParley.svelte'
+  import { besideRoadRival } from './rivalRoad'
+  import BomberStory from './BomberStory.svelte'
+  import { bomberSites } from './bomberStory'
   import type { Point } from '../terrain'
   import { playStoryScene, storyScenesAt } from '../mainStory'
   import BiscuitTraining from '../BiscuitTraining.svelte'
@@ -96,8 +100,8 @@
     ? { id: training.creatures[lessonProgress(book, training)], onCapture: recordTrainingCapture }
     : undefined)
   let isSite = $derived(
-    training || storyScenes.some(({ available }) => available) || activitySites.has(site) || challengeSites.has(site) ||
-      questSites.has(site) || Object.keys(book.quests).length > 0,
+    training || besideRoadRival(book, 'nara', { position, now }) || besideRoadRival(book, 'soren', { position, now }) || storyScenes.some(({ available }) => available) || activitySites.has(site) || challengeSites.has(site) ||
+      questSites.has(site) || bomberSites.includes(site) || Object.keys(book.quests).length > 0,
   )
   let elenaDialog = $state<HTMLDialogElement>()
 
@@ -288,6 +292,8 @@
       {#key training.id}<BiscuitTraining {book} {character} lesson={training} {report} />{/key}
     {/if}
     <QuestActivities {book} {site} {now} {stage} {report} {close} />
+    <BomberStory {book} {site} {now} {report} />
+    <RivalParley {book} {position} {report} {now} />
     <RivalEvents {book} {site} {position} {stage} {report} {close} />
     <FieldActivities {book} {site} {report} {stage} {capture} />
     {#each people as person (person.id)}

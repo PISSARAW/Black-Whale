@@ -10,6 +10,7 @@ import { nextStop, rivalWalkPose } from './rivalWalking'
 
 export type SpellContext = {
   character?: import('../tourCharacters').TourCharacterId
+  readNen?: () => import('../islandNen').IslandNen['technique'] | undefined
   book: Book
   stage?: import('./effects/stage').CardStage
   position: Point

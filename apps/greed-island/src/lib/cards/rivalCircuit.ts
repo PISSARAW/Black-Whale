@@ -1,7 +1,7 @@
 import { aiai, antokiba, dorias, masadora, rubicuta, shiso } from '../geography'
 
 export const roamingRivals = [
-  { id: 'nara', name: 'Nara', city: 'start', inventory: ['1006', '1006', '1003', '607', '15979', '21987', '23665'] },
+  { id: 'nara', name: 'Nara', city: 'start', inventory: ['1006', '1006', '1003', '1027', '607', '15979', '21987', '23665'] },
   { id: 'soren', name: 'Soren', city: 'start', inventory: ['1006', '1006', '607', '15980', '21983', '23670'] },
 ]
 

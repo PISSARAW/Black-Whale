@@ -1,4 +1,5 @@
-import { verifyRivalCircuit } from './check-rival-circuit.mjs'
+import { verifyBomberChapter } from './check-bomber-chapter.mjs'
+import { verifyRivalCircuit, verifyRoadParley } from './check-rival-circuit.mjs'
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
 import { createServer } from 'vite'
@@ -288,6 +289,28 @@ try {
       ctx.position = position
       return store(ctx, book.pending[0], id)
     }
+    if (id === '585' || id === '697') {
+      const field = (source, mode = 'ten') => {
+        const prop = sceneArtifacts(book).find(source)
+        assert.ok(prop)
+        const context = { ...ctx, position: prop.point, readNen: () => ({ mode }) }
+        return actionForArtifact(context, prop, () => {}).run()
+      }
+      const locate = (source) => (prop) => prop.source === source
+      const beast = (prop) => prop.id === id && prop.wild
+      if (id === '585') {
+        field(locate('horse-white'))
+        assert.ok(!book.field.fields['créature:585'])
+        field(locate('horse-white'), 'zetsu')
+        field(locate('horse-red'))
+        field(beast)
+      } else {
+        field(beast)
+        field(locate('lizard-mole'))
+      }
+      assert.equal(book.pending.filter((copy) => copy.id === id).length, 1)
+      return store(ctx, book.pending.find((copy) => copy.id === id), id)
+    }
     if (obtain[id]) {
       obtain[id](test)
       if (id === '263') return inventory.owned(book).find((copy) => copy.id === id)
@@ -407,6 +430,8 @@ try {
   if (failures.length) console.error(failures.join('\n'))
   assert.equal(failures.length, 0, 'Parcours incomplets')
   await verifyRivalCircuit(load)
+  await verifyRoadParley(load)
+  await verifyBomberChapter(load)
   await verifyCardQuests(load, server)
   await verifyCardRules(load, rig)
   console.log('Refus, plafonds, échéances et combinaisons vérifiés.')
@@ -415,7 +440,7 @@ try {
     const { sectorEntrances } = await server.ssrLoadModule('/src/lib/sectorEntrances.ts')
     const { cityArrival } = await server.ssrLoadModule('/src/lib/townRoads.ts')
     const sites = new Set(quests.flatMap(({ steps }) => steps.map(({ site }) => site)))
-    for (const site of ['16', '32', '33', '34', '39', '50', '57', '67', '68', '80']) sites.add(site)
+    for (const site of ['16', '32', '33', '34', '39', '40', '50', '57', '67', '68', '77', '80', '82', '83']) sites.add(site)
     const points = Object.fromEntries([...sites].map((site) => {
       const point = visitDestination(site)
       return [site, point && (cityArrival(point) ?? point)]

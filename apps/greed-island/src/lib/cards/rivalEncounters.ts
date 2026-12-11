@@ -69,5 +69,7 @@ export function shopForRival(book: Book, id: string) {
   const note = stack.find((card) => card.id === '607')
   if (!note || stack.length > 42) return
   const pack = drawSpellPack(book)
-  if (pack) book.rivals[id] = stack.filter(({ key }) => key !== note.key).concat(pack.map((card) => allocate(book, card)))
+  if (!pack) return
+  book.rivals[id] = stack.filter(({ key }) => key !== note.key).concat(pack.map((card) => allocate(book, card)))
+  return pack.map(titleOf).join(', ')
 }

@@ -22,6 +22,7 @@
 
 <script lang="ts">
   import { revealSeaCave } from './effects/challengeRewards'
+  import RazorCourt from './RazorCourt.svelte'
   import {
     attackPirates, callBack, defendThrow, pirateThrow, qualifiers, resolveRebound, squads,
     startDodgeball, type Defense, type Shot,
@@ -33,6 +34,7 @@
   let group = $derived([...core, ...squads.filter(({ id }) =>
     progress.recruits.includes(id)).flatMap(({ members }) => [...members])])
   let match = $derived(progress.match)
+  let realtime = $state(false)
   let score = $derived(match?.winner === 'challengers' ? progress.wins + 8 : progress.wins)
 
   function recruit(id: SquadId) {
@@ -129,11 +131,10 @@
           <button onclick={() => match && callBack(match, 'challengers', name)}>Back · {name}</button>
         {/each}
       {/if}
-      {#if match.rebound}
-        <button disabled={!match.challengers.inside.includes('Hisoka')}
-          onclick={() => { if (match) resolveRebound(match, true); settle() }}>Renvoyer le rebond avec le Bungee Gum</button>
-        <button onclick={() => { if (match) resolveRebound(match, false); settle() }}>Laisser retomber la balle</button>
-      {:else if match.ball === 'challengers'}
+      <button aria-pressed={realtime} onclick={() => realtime = !realtime}>
+        {realtime ? 'Revenir aux commandes tactiques' : 'Jouer le ballon en temps réel'}
+      </button>
+      {#if match.ball === 'challengers' && !match.rebound}
         <label>Lanceur
           <select bind:value={progress.thrower}>
             {#each [...match.challengers.inside, ...match.challengers.outside] as name (name)}
@@ -147,6 +148,14 @@
             {#each match.pirates.inside as name (name)}<option value={name}>{name}</option>{/each}
           </select>
         </label>
+      {/if}
+      {#if realtime}
+        <RazorCourt {match} thrower={progress.thrower} target={progress.target} onResult={settle} />
+      {:else if match.rebound}
+        <button disabled={!match.challengers.inside.includes('Hisoka')}
+          onclick={() => { if (match) resolveRebound(match, true); settle() }}>Renvoyer le rebond avec le Bungee Gum</button>
+        <button onclick={() => { if (match) resolveRebound(match, false); settle() }}>Laisser retomber la balle</button>
+      {:else if match.ball === 'challengers'}
         <button disabled={!match.pirates.inside.includes(progress.target)} onclick={() => throwBall('direct')}>Tir direct</button>
         <button disabled={!match.pirates.inside.includes(progress.target)} onclick={() => throwBall('bank')}>Tirer depuis un angle</button>
         <button disabled={!match.pirates.inside.includes(progress.target) || progress.thrower !== 'Gon' || !match.challengers.inside.includes('Killua') ||

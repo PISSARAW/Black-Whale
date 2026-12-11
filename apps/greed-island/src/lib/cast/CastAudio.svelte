@@ -2,7 +2,7 @@
   import { onDestroy } from 'svelte'
   import { reactTo, canMeet } from './encounter'
   import type { CastCharacter } from './types'
-  import { castLibraryLine, playCastAudio, stopCastAudio } from './voice'
+  import { castPreviewLine, playCastAudio, stopCastAudio } from './voice'
 
   let { character, version }: { character: CastCharacter; version: number } = $props()
   let activity = $state('')
@@ -11,9 +11,7 @@
   let request = 0
 
   const resultLabels = {
-    library: 'Extrait de la bibliothèque de voix.',
-    narration: 'Notice lue par une voix de synthèse française.',
-    speech: 'Voix de synthèse française.',
+    kokoro: 'Voix française Kokoro.',
     ambience: 'Ambiance sonore.',
     unavailable: 'Lecture audio indisponible sur cet appareil.',
     stopped: '',
@@ -31,16 +29,14 @@
     const navigation = character
     const scene = action === 'preview' ? undefined : reactTo(navigation, action)
     activity = scene?.direction ?? ''
-    line = scene?.line ?? (scene ? undefined : castLibraryLine(navigation.name))
+    line = scene?.line ?? (scene ? undefined : castPreviewLine(navigation.id))
     audioStatus = 'Lecture audio…'
     void playCastAudio({
+      id: navigation.id,
       name: navigation.name,
+      action,
       group: navigation.group,
       silhouette: navigation.silhouette,
-      delivery: navigation.delivery,
-      line: scene?.line ?? navigation.behavior,
-      preferSpeech: Boolean(scene),
-      nonverbal: Boolean(scene && !scene.line),
     })
       .then((result) => {
         if (current === request) audioStatus = resultLabels[result]
@@ -77,7 +73,7 @@
   <div class="response" aria-live="polite">
     {#if activity}<p>{activity}</p>{/if}
     {#if line}<p class="line">
-        {activity || audioStatus === resultLabels.library ? `« ${line} »` : line}
+        {activity || line !== character.behavior ? `« ${line} »` : line}
       </p>{/if}
     {#if audioStatus}<p class="subtle">{audioStatus}</p>{/if}
   </div>

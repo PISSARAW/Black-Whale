@@ -2,8 +2,11 @@
 import { writeFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
-import { tourCharacters, type TourCharacter } from '../src/lib/tourCharacters'
-import { opponent } from '../src/lib/duel'
+import { opponent, tourCharacters, type TourCharacter } from '../src/lib/tourCharacters'
+import { expeditionCastAppearance } from '../src/lib/cast/expeditionLook'
+import { expeditionModels } from '../src/lib/expeditionModels'
+import type { WardrobeEdition } from '../src/lib/expeditionWardrobe'
+import { buildCastHuman } from '../src/lib/cast/tourModel'
 import { buildHumanFigure } from '../../web/src/lib/tour/humanFigure'
 import { WALK_STRIDE_SECONDS } from '../../web/src/lib/tour/humanWalk'
 
@@ -79,24 +82,27 @@ function portableOutlines(root: THREE.Object3D) {
   })
 }
 
-async function exportCharacter(character: TourCharacter) {
-  const model = buildHumanFigure({
-    THREE,
-    glow,
-    seen: {
-      id: character.id,
-      kind: 'avatar',
-      spaceId: 'export',
-      tierId: 'export',
-      at: [0, 0],
-      y: 0,
-      size: 0.42,
-      colour: 0xffffff,
-      stage: 0,
-      hidden: false,
-      human: { role: 'hunter', identity: character.id, pose: 'idle', aura: 'none' },
-    },
-  })
+async function exportCharacter(character: TourCharacter, edition: WardrobeEdition) {
+  const cast = expeditionCastAppearance(character.id, edition)
+  const model = cast
+    ? buildCastHuman(cast).figure
+    : buildHumanFigure({
+        THREE,
+        glow,
+        seen: {
+          id: character.id,
+          kind: 'avatar',
+          spaceId: 'export',
+          tierId: 'export',
+          at: [0, 0],
+          y: 0,
+          size: 0.42,
+          colour: 0xffffff,
+          stage: 0,
+          hidden: false,
+          human: { role: 'hunter', identity: character.id, pose: 'idle', aura: 'none' },
+        },
+      })
   model.turns.name = character.name
 
   const soles = ['left', 'right'].map((side) => {
@@ -159,9 +165,20 @@ async function exportCharacter(character: TourCharacter) {
   ]
   poseAt('idle', 0)
   portableOutlines(model.turns)
+  if (cast) model.turns.userData.wardrobeEdition = cast.version
   const asset = await new GLTFExporter().parseAsync(model.turns, { binary: true, animations })
   if (!(asset instanceof ArrayBuffer)) throw new Error('Expected a binary glTF asset')
   await writeFile(new URL(`../static/${character.model}`, import.meta.url), new Uint8Array(asset))
 }
 
-for (const character of [...tourCharacters, opponent]) await exportCharacter(character)
+const genthru = { id: 'genthru-boomer', name: 'Genthru', model: 'genthru-tour.glb' }
+const characters = [...tourCharacters, opponent, genthru]
+const selected = process.argv[2]
+const exports = selected ? characters.filter(({ id }) => id === selected) : characters
+if (!exports.length) throw new Error(`Unknown Tour character: ${selected}`)
+for (const character of exports) {
+  if (!selected && !expeditionCastAppearance(character.id)) continue
+  await exportCharacter(character, 1)
+  const { alternate } = expeditionModels(character)
+  if (alternate) await exportCharacter({ ...character, model: alternate }, 2)
+}

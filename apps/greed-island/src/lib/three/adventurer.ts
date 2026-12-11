@@ -2,6 +2,8 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { Foot } from '../footsteps'
 import type { TourCharacter } from '../tourCharacters'
+import { expeditionModels } from '../expeditionModels'
+import type { WardrobeEdition } from '../expeditionWardrobe'
 
 const paceLength = 4
 const avatarHeight = 1.86
@@ -29,17 +31,14 @@ function contactShadow() {
   return shadow
 }
 
-export async function makeAdventurer(character: TourCharacter) {
-  const { scene: body, animations } = await new GLTFLoader().loadAsync('/' + character.model)
+async function loadRig(file: string) {
+  const { scene: body, animations } = await new GLTFLoader().loadAsync('/' + file)
   const idle = THREE.AnimationClip.findByName(animations, 'idle')
   const walk = THREE.AnimationClip.findByName(animations, 'walk')
   const left = body.getObjectByName('ground-contact-left')
   const right = body.getObjectByName('ground-contact-right')
-  if (!idle || !walk || !left || !right) throw new Error(`Incomplete Tour rig: ${character.id}`)
-  const idleDuration = idle.duration
-  const walkDuration = walk.duration
+  if (!idle || !walk || !left || !right) throw new Error(`Incomplete Tour rig: ${file}`)
 
-  const root = new THREE.Group()
   const floor = Math.min(
     left.getWorldPosition(new THREE.Vector3()).y,
     right.getWorldPosition(new THREE.Vector3()).y,
@@ -48,7 +47,6 @@ export async function makeAdventurer(character: TourCharacter) {
   const scale = avatarHeight / (bounds.max.y - floor)
   body.scale.setScalar(scale)
   body.position.y = -floor * scale
-  root.add(body, contactShadow())
 
   const mixer = new THREE.AnimationMixer(body)
   const idleAction = mixer.clipAction(idle).play()
@@ -63,36 +61,66 @@ export async function makeAdventurer(character: TourCharacter) {
     action.paused = true
     return [{ name, action }]
   })
+  return { body, mixer, idle, walk, idleAction, walkAction, contacts, fightActions }
+}
+
+export async function makeAdventurer(
+  character: TourCharacter,
+  readWardrobe: () => WardrobeEdition = () => 1,
+) {
+  const files = expeditionModels(character)
+  const [primary, alternate] = await Promise.all([
+    loadRig(files.primary),
+    files.alternate ? loadRig(files.alternate) : undefined,
+  ])
+  const root = new THREE.Group()
+  const body = new THREE.Group()
+  body.add(primary.body)
+  if (alternate) body.add(alternate.body)
+  root.add(body, contactShadow())
+
+  let rig = primary
+  function setWardrobe(next: WardrobeEdition) {
+    rig = next === 2 ? (alternate ?? primary) : primary
+    primary.body.visible = rig === primary
+    if (alternate) alternate.body.visible = rig === alternate
+  }
+  setWardrobe(readWardrobe())
+
   let phase = 0.61
   let blend = 0
   let fightPose: FightPose | undefined
   let poseWeight = 0
 
   function animate(time: number, travelled: number, elapsed: number): Foot | undefined {
+    setWardrobe(readWardrobe())
     const lastPace = Math.floor(phase)
     phase += travelled / paceLength
     blend = THREE.MathUtils.damp(blend, travelled > 0.001 ? 1 : 0, 27, elapsed)
-    idleAction.time = time % idleDuration
+    const { idleAction, walkAction } = rig
+    idleAction.time = time % rig.idle.duration
     // The exported Tour cycle starts on the left contact and plants the right at half a stride.
-    walkAction.time = ((phase % 2) / 2) * walkDuration
+    walkAction.time = ((phase % 2) / 2) * rig.walk.duration
     idleAction.setEffectiveWeight((1 - blend) * (1 - poseWeight))
     walkAction.setEffectiveWeight(blend * (1 - poseWeight))
-    for (const { name, action } of fightActions) {
+    for (const { name, action } of rig.fightActions) {
       action.setEffectiveWeight(fightPose === name ? poseWeight : 0)
     }
-    mixer.update(0)
+    rig.mixer.update(0)
 
     const pace = Math.floor(phase)
     if (pace !== lastPace) return pace % 2 === 0 ? 'left' : 'right'
   }
 
   function sole(foot: Foot, target: THREE.Vector3) {
-    return contacts[foot].getWorldPosition(target)
+    return rig.contacts[foot].getWorldPosition(target)
   }
 
   function dispose() {
-    mixer.stopAllAction()
-    mixer.uncacheRoot(body)
+    for (const variant of [primary, alternate]) {
+      variant?.mixer.stopAllAction()
+      if (variant) variant.mixer.uncacheRoot(variant.body)
+    }
   }
 
   return {

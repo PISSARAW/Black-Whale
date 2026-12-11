@@ -493,6 +493,7 @@
       bind:title
       bind:selection
       {character}
+      field={expedition.book.field}
       resume={hasProgress}
       onStart={() => showExploration(true)}
     />

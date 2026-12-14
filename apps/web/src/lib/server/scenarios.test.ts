@@ -1,6 +1,9 @@
 import { expect, it, vi } from 'vitest'
 import { scenarios } from './scenarios'
 import { load } from '../../routes/scenarios/+page.server'
+import * as files from './data-files'
+import { log } from './log'
+import { load as layout } from '../../routes/+layout.server'
 import * as bounds from './effectiveLimit'
 
 const run = (chapter: number, query = '') => scenarios(chapter, 'fr', new URLSearchParams(query))
@@ -34,7 +37,15 @@ it('keeps control directional and avoids projecting an unavailable actor', async
   expect((await run(380, 'source=prince-fugetsu')).rows.map((a) => a.id)).toEqual([
     'prince-fugetsu',
   ])
-  expect((await run(380, 'source=justice-bureau')).rows).toHaveLength(2)
+  const forward = await run(380, 'source=justice-bureau&steps=2')
+  expect(forward.rows.find((row) => row.id === 'justice-bureau')).toMatchObject({
+    values: [100, 100, 100],
+    baseline: [100, 100, 100],
+  })
+  expect(forward.rows.find((row) => row.id === 'prince-fugetsu')).toMatchObject({
+    values: [0, 75, 94],
+    baseline: [0, 50, 75],
+  })
   expect((await run(347)).actors).toEqual([])
 })
 const request = () =>
@@ -59,5 +70,32 @@ it('returns no scenario without a validated catalogue', async () => {
     expect(await request()).toEqual({ panel: null })
   } finally {
     spy.mockRestore()
+  }
+})
+it.each(
+  [new Error('missing'), new SyntaxError('invalid JSON'), {}, [], [{}]].map((failure) => ({
+    failure,
+  })),
+)('keeps scenarios available on character data failure %#', async ({ failure }) => {
+  const read = files.readDataFile
+  const spy = vi.spyOn(files, 'readDataFile').mockImplementation(async (path) => {
+    if (path !== 'characters/characters.json') return read(path)
+    if (failure instanceof Error) throw failure
+    return failure
+  })
+  const report = vi.spyOn(log, 'error').mockImplementation(() => {})
+  try {
+    expect(await request()).toEqual({ panel: null })
+    expect(report).toHaveBeenCalledWith(
+      'Scenario character catalogue unavailable',
+      expect.any(Object),
+    )
+    const root = await layout({ cookies: { get: () => '370' } } as unknown as Parameters<
+      typeof layout
+    >[0])
+    expect(root).toMatchObject({ playable: { hatsus: [], fighters: [] } })
+  } finally {
+    spy.mockRestore()
+    report.mockRestore()
   }
 })

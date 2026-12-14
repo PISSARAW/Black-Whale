@@ -38,14 +38,14 @@ it('scopes suggestions as well as cited results to the requested chapter', async
     semantic: false,
   })
   expect(results.results.length).toBeGreaterThan(0)
-  expect(results.results.every((r) => r.chapter === null || r.chapter <= 360)).toBe(true)
+  expect(results.results.every((r) => r.chapter === 360)).toBe(true)
   expect(results.spoilerLimit).toBe(410)
 })
 it('distinguishes statements and observations and links back to their sources', async () => {
   const result = await answer(parseQuestion('Que sait Borksen au chapitre 409 ?'), 'fr')
   expect(result?.citations.length).toBeGreaterThan(0)
   for (const row of result?.citations ?? []) {
-    expect(row.chapter).toBeLessThanOrEqual(409)
+    expect(row.chapter).toBe(409)
     expect(row.text).toContain('Borksen')
     expect(row.href).toMatch(/^\/(timeline|events)/)
   }
@@ -144,3 +144,38 @@ it('keeps external resources across sections and pages', async () => {
     })
   }
 })
+it('does not cite earlier relations for a single explicit chapter', async () => {
+  const query = 'Who are Benjamin’s rivals?'
+  expect((await answer(parseQuestion(query + ' ch. 348'), 'en'))?.citations.length).toBeGreaterThan(
+    0,
+  )
+  expect((await answer(parseQuestion(query + ' ch. 349'), 'en'))?.citations).toEqual([])
+})
+it.each(['ch. 12-13', 'chapitres 12–13', 'from ch. 12 to chapter 13'])(
+  'lists termless windows with short bounds for %s',
+  async (query) => {
+    expect(parseQuestion(query)).toMatchObject({ since: 12, requested: 13, cap: 13, terms: [] })
+    const { documents } = await loadSearchCatalog()
+    const example = documents.find((d) => d.kind === 'event')!
+    const catalogue = async () => ({
+      latestChapter: 14,
+      documents: [11, 12, 13, 14].map((chapter) => ({
+        ...example,
+        id: String(chapter),
+        chapter,
+        titleEn: 'Item',
+        titleFr: 'Entrée',
+        text: '',
+      })),
+    })
+    const search = createSiteSearch({ catalogue, interpret: async () => null })
+    const input = { query, locale: 'fr', semantic: false, cap: undefined } as const
+    const page = await search(input)
+    expect(page.total).toBe(2)
+    expect(page.results.map((r) => r.chapter)).toEqual([12, 13])
+    expect((await search({ ...input, cap: 12 })).results.map((r) => r.chapter)).toEqual([12])
+    expect((await search({ ...input, query: 'ch. 13' })).results.map((r) => r.chapter)).toEqual([
+      13,
+    ])
+  },
+)

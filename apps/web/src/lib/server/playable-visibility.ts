@@ -1,12 +1,12 @@
 import { FIGHTING_ROSTER } from '$lib/fighting/roster'
 import type { FighterId } from '$lib/fighting/types'
 import { HATSU_PROFILES } from '$lib/nen/hatsuRegistry'
-import { readIdentityRevealChapter } from './character-visibility'
+import { readIdentityRevealChapter, readCharacterCatalogue } from './character-visibility'
 import { loadAbilityVisibility } from './ability-visibility'
-import { readDataFile } from './data-files'
 
 interface CharacterAppearance {
   id: string
+  canonicalName: string
   firstAppearanceChapterId?: string
   identityRevealedInChapterId?: string
 }
@@ -25,7 +25,7 @@ export async function playableVisibility(cap: number | undefined, latest: number
 
   const [abilities, characters] = await Promise.all([
     loadAbilityVisibility(),
-    readDataFile<CharacterAppearance[]>('characters/characters.json'),
+    readCharacterCatalogue<CharacterAppearance>(),
   ])
   const chapters = new Map(
     characters.flatMap((character) => {

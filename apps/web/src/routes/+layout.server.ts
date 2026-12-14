@@ -1,6 +1,7 @@
 import { readChapterBounds } from '$lib/server/effectiveLimit'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import type { LayoutServerLoad } from './$types'
+import { log } from '$lib/server/log'
 import { playableVisibility } from '$lib/server/playable-visibility'
 import { env } from '$env/dynamic/private'
 
@@ -24,7 +25,12 @@ export const load: LayoutServerLoad = async ({ cookies }) => {
     playable:
       !bounds && limit !== undefined
         ? { hatsus: [], fighters: [] }
-        : await playableVisibility(limit, bounds?.last ?? 0),
+        : await playableVisibility(limit, bounds?.last ?? 0).catch((error: unknown) => {
+            log.error('Playable catalogue unavailable', {
+              reason: error instanceof Error ? error.name : 'unknown',
+            })
+            return { hatsus: [], fighters: [] }
+          }),
     analyticsWebsiteId: env.UMAMI_WEBSITE_ID || null,
     siteVerification: {
       google: env.GOOGLE_SITE_VERIFICATION || null,

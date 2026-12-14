@@ -2,7 +2,7 @@ import { foldSearch } from '$lib/search/text'
 
 const chapterPattern = /\b(?:chapitres?|chapters?|ch)\s*(\d{1,5})\b/
 const rangePattern =
-  /\b(?:(?:entre|from|between|du) )?(?:(?:les? |the )?(?:chapitres?|chapters?|ch) *)?(\d{3}) (?:a|et|and|to|au|through) (?:(?:le |the )?(?:chapitre|chapter|ch) *)?(\d{3})\b/
+  /\b(?:(?:entre|from|between|du) )?(?:(?:les? |the )?(?:chapitres?|chapters?|ch) *)?(\d{1,5}) (?:a|et|and|to|au|through) (?:(?:le |the )?(?:chapitre|chapter|ch) *)?(\d{1,5})\b/
 const intents = [
   [
     'position',
@@ -37,6 +37,6 @@ export function parseQuestion(query: string, limit?: number) {
     .split(' ')
     .filter((term) => term && !filler.has(term))
   const aboutFact = /^(qui sait|who knows)\b/.test(text)
-  return { kind, aboutFact, terms, requested, cap, since: span ? Number(span[1]) : undefined }
+  return { kind, aboutFact, terms, requested, cap, since: span ? Number(span[1]) : requested }
 }
 export type Question = ReturnType<typeof parseQuestion>

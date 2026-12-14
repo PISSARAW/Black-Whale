@@ -45,8 +45,6 @@ function resolvedIntent(
     return { ...resolved, terms: [], kind: 'all' as const }
   if (intent || !question.kind) return resolved
   if (question.terms.length) resolved.terms = question.terms.slice(0, 4)
-  else if (question.kind === 'event' && question.requested)
-    resolved.terms = [String(question.requested)]
   if (resolved.kind === 'event' && question.kind !== 'event') resolved.kind = 'all'
   return resolved
 }

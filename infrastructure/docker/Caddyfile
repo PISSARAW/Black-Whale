@@ -78,6 +78,10 @@ admin.{$DOMAIN} {
 		Cache-Control "no-store, private"
 	}
 	encode zstd gzip
+	@smallAdminRequests not path /theory-inbox
+	request_body @smallAdminRequests {
+		max_size 512KB
+	}
 	reverse_proxy admin:3002 {
 		import client_ip
 	}

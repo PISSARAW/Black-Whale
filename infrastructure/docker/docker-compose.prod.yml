@@ -117,9 +117,14 @@ services:
       # would see only the Caddy container and bucket every attacker together.
       ADDRESS_HEADER: X-Forwarded-For
       XFF_DEPTH: '1'
-      BODY_SIZE_LIMIT: '512K'
+      BODY_SIZE_LIMIT: '25M'
       DATABASE_URL: postgresql://${POSTGRES_USER:-bw_user}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-black_whale}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env.production}
+      THEORY_CONTEXT_ORIGIN: https://${DOMAIN}
+      THEORY_YOUTUBE_OAUTH_TOKEN: "${THEORY_YOUTUBE_OAUTH_TOKEN:-}"
+      THEORY_WHISPER_URL: "${THEORY_WHISPER_URL:-}"
+      THEORY_WHISPER_TOKEN: "${THEORY_WHISPER_TOKEN:-}"
+      THEORY_WHISPER_MODEL: "${THEORY_WHISPER_MODEL:-}"
       THEORY_DISCOVERY: "${THEORY_DISCOVERY:-}"
       THEORY_OLLAMA_URL: "${THEORY_OLLAMA_URL:-}"
       THEORY_OLLAMA_MODEL: "${THEORY_OLLAMA_MODEL:-}"

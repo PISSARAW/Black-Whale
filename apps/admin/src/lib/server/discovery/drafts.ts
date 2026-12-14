@@ -1,3 +1,5 @@
+import { fullReview } from './longAnalysis'
+import { enqueue, progress } from './jobs'
 import { createHash } from 'node:crypto'
 import { fail } from '@sveltejs/kit'
 import type { TheoryCandidate } from '@black-whale/database'
@@ -14,7 +16,14 @@ function version(row: TheoryCandidate) {
 }
 export function present(row: TheoryCandidate, cap: number) {
   const { analysis, ...item } = row
-  return { ...item, version: version(row), draft: review(analysis, cap) }
+  const report = fullReview(analysis, cap)
+  return {
+    ...item,
+    version: version(row),
+    report,
+    job: progress(row.key),
+    draft: report ? null : review(analysis, cap),
+  }
 }
 
 async function save(row: TheoryCandidate, analysis: string | null) {
@@ -37,16 +46,24 @@ function validInput(text: string, chapter: number, cap: number) {
   )
 }
 
+function matches(row: TheoryCandidate, form: FormData) {
+  return row.state === form.get('from') && version(row) === form.get('version')
+}
+
 export async function editDraft(form: FormData, cap: number) {
   const key = String(form.get('key'))
   const db = await getPrisma()
   const row = await db.theoryCandidate.findUnique({ where: { key } })
-  if (!row || row.state !== form.get('from') || version(row) !== form.get('version'))
-    return fail(409, { stale: true })
+  if (!row || !matches(row, form)) return fail(409, { stale: true })
   if (form.get('draft') === 'erase') {
     // A non-null empty marker keeps the next automatic pass from recreating an erased draft.
     if (!(await save(row, ''))) return fail(409, { stale: true })
     return { ok: true }
+  }
+  if (form.get('draft') === 'full') {
+    const chapter = Number(form.get('chapter'))
+    if (chapter > cap) return fail(400, { key, issue: 'Chapitre au-delà de votre limite.' })
+    return enqueue({ row, chapter, form }, save)
   }
   return generateDraft(form, cap, row)
 }

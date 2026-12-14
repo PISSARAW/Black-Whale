@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FullSource from './FullSource.svelte'
   import Draft from './Draft.svelte'
   import type { PageData, ActionData } from './$types'
   let { data, form }: { data: PageData; form: ActionData } = $props()
@@ -70,6 +71,7 @@
             2,
           )}</pre>
       </details>
+      <FullSource {item} {data} />
       <Draft {item} {form} enabled={data.ai} cap={data.cap} />
       <form method="POST" class="flex gap-4">
         <input type="hidden" name="key" value={item.key} /><input

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import FollowProject from '$lib/components/FollowProject.svelte'
   import { onMount } from 'svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { link as localizedLink, locale } from '$lib/i18n'
@@ -108,14 +107,9 @@
         <h2 id="cinema-catalogue">{copy.collection}</h2>
         <p>{copy.intro}</p>
       </div>
+      <a class="cinema-text-link" href={$localizedLink('/shorts')}>YouTube Shorts →</a>
       <a class="cinema-text-link" href={$localizedLink('/cinema.rss')}>{copy.rss} ↗</a>
     </header>
-    <div class="cinema-grid">
-      {#each collection as film (film.slug)}
-        <CinemaCard {film} status={data.availability[film.slug]} />
-      {/each}
-    </div>
-    {#if featured}<FollowProject placement="catalogue" />{/if}
     {#if sections.length > 1}
       <nav class="cinema-jump" aria-label={copy.collection}>
         {#each sections as section (section.id)}

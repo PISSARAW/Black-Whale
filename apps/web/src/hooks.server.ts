@@ -62,6 +62,10 @@ export function discoverySources(request: Request): Array<{
   return sources
 }
 
+function framePolicy(route: string | null) {
+  return route === '/tiktok/profile' ? 'SAMEORIGIN' : 'DENY'
+}
+
 export const handle: Handle = async ({ event, resolve }) => {
   // The locale prefix is not part of the route, so the budget has to be keyed
   // on the stripped path — otherwise `/fr/simulations` would sidestep it.
@@ -116,7 +120,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   // Set here as well as at the proxy, so the guarantees still hold in a
   // deployment that terminates TLS somewhere other than the bundled Caddy.
   response.headers.set('x-content-type-options', 'nosniff')
-  response.headers.set('x-frame-options', 'DENY')
+  response.headers.set('x-frame-options', framePolicy(event.route.id))
   response.headers.set('referrer-policy', 'strict-origin-when-cross-origin')
   response.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()')
   if (process.env.NODE_ENV === 'production') {

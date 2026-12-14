@@ -24,6 +24,7 @@ export interface WorldMoment {
 }
 
 export interface WorldTimeline {
+  revealedThroughChapter: number
   target: WorldMoment
   moments: readonly WorldMoment[]
 }
@@ -73,5 +74,5 @@ export function buildWorldTimeline(
   })
   const target = moments.find((moment) => moment.eventId === context.targetEventId)
   if (!target) throw new RangeError('Target unavailable')
-  return { target, moments }
+  return { target, moments, revealedThroughChapter: limit }
 }

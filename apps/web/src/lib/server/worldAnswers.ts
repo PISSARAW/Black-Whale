@@ -1,3 +1,4 @@
+import { stateAnswer } from './stateQuestion'
 import { assessAlibi, encounterAt, type PositionResult } from '@black-whale/world-model'
 import { foldSearch } from '$lib/search/text'
 import { visiblePeople, movements, type WindowFilters } from './warPeople'
@@ -219,6 +220,7 @@ export async function worldAnswers(
   if (question.kind === 'access') return access(scope, question)
   const people = await subjects(question.text, scope.chapter)
   if (!valid(question, people.length)) return []
+  if (question.kind === 'state') return stateAnswer(scope, people[0].id, question.stateKind)
   if (question.kind === 'trajectory') return trajectory(scope, people[0])
   if (question.rooms.some((n) => !roomNumber(royalRoom(n)))) return []
   const scenes = await worldScenes(

@@ -1,5 +1,7 @@
+import type { StateKind } from '@black-whale/world-model'
 export interface WorldQuestion {
-  kind: 'encounter' | 'alibi' | 'trajectory' | 'access' | 'theory' | 'position'
+  kind: 'encounter' | 'alibi' | 'trajectory' | 'access' | 'theory' | 'position' | 'state'
+  stateKind?: StateKind
   text: string
   rooms: string[]
 }
@@ -45,7 +47,44 @@ function worldIntent(text: string, count: number): WorldQuestion['kind'] | undef
   return undefined
 }
 
+const statePatterns: [StateKind, RegExp][] = [
+  ['health', /\b(?:sante|health|blesse[e]?|injured|infected|infecte[e]?)\b/],
+  ['life', /\b(?:en vie|vivante?|morte?|decede[e]?|alive|dead|life status)\b/],
+  [
+    'consciousness',
+    /\b(?:conscience|conscient[e]?|inconscient[e]?|consciousness|unconscious|conscious)\b/,
+  ],
+  ['possession', /\b(?:possessions?|possede|carrying|inventory|inventaire)\b/],
+  ['mission', /\b(?:missions?|assignment)\b/],
+  ['authority', /\b(?:autorite|authority)\b/],
+  ['intention', /\b(?:intentions?|intent)\b/],
+  ['communication', /\b(?:communications?|communique|communicates?)\b/],
+  ['identity', /\b(?:deguisement|apparence|disguise|appearance|identite|identity)\b/],
+  ['access', /\b(?:droits? d acces|access rights?|autorisation d acces)\b/],
+  ['alliance', /\b(?:appartenance|affiliation|etat des alliances|alliance status)\b/],
+  ['nen', /\b(?:etat du nen|nen status|nen state|utilisation du nen)\b/],
+  ['knowledge', /\b(?:connaissances|knowledge)\b/],
+]
+function stateIntent(text: string) {
+  if (
+    /^(?:qui est|who is|qui sait|who knows|que sait|que savait|what (?:does|did) .* know|que se passe|what happened|qui etait|who was|ou est|where is)\b/.test(
+      text,
+    )
+  )
+    return
+  const stateKind = statePatterns.find(([, pattern]) => pattern.test(text))?.[0]
+  if (
+    stateKind ||
+    /^(?:(?:quel est )?(?:l )?etat |(?:character )?(?:state|status) of |what is the (?:state|status) of )/.test(
+      text,
+    )
+  )
+    return { kind: 'state' as const, stateKind }
+}
+
 export function parseWorldQuestion(text: string, rooms: string[]): WorldQuestion | undefined {
   const kind = worldIntent(text, rooms.length)
-  return kind ? { kind, text, rooms } : undefined
+  if (kind) return { kind, text, rooms }
+  const state = stateIntent(text)
+  return state ? { ...state, text, rooms } : undefined
 }

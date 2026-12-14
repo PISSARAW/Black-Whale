@@ -2,7 +2,18 @@
   import type { CaseSession } from '$lib/investigation/caseSession.svelte'
   import type { caseUi } from '$lib/investigation/caseLabels'
 
-  let { session, ui }: { session: CaseSession; ui: ReturnType<typeof caseUi> } = $props()
+  import StatePanel from '$lib/components/ship/StatePanel.svelte'
+  import type { StateRow } from '$lib/worldStates'
+  import { locale } from '$lib/i18n'
+  let {
+    session,
+    ui,
+    characterStates = [],
+  }: {
+    characterStates?: StateRow[]
+    session: CaseSession
+    ui: ReturnType<typeof caseUi>
+  } = $props()
 
   const investigation = $derived(session.investigation)
 </script>
@@ -92,6 +103,16 @@
         </section>
 
         <aside class="space-y-6">
+          {#if characterStates.length}
+            <section>
+              <p class="text-sm text-sky-200">
+                {$locale === 'fr'
+                  ? 'Point de vue du lecteur · Ch. 370'
+                  : 'Reader perspective · Ch. 370'}
+              </p>
+              <StatePanel rows={characterStates} />
+            </section>
+          {/if}
           <section
             class="rounded-xl border-l-4 border-red-400 bg-red-950/20 p-5 shadow-[0_0_15px_rgba(248,113,113,0.1)]"
           >

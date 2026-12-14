@@ -52,6 +52,7 @@ export function parseQuestion(query: string, limit?: number) {
     kind,
     world,
     aboutFact,
+    range: Boolean(span),
     terms,
     requested,
     cap,

@@ -28,7 +28,7 @@ export function roomNumber(id: string | null) {
   return id?.match(/^tier-1-royal-residential-sector-room-(10(?:0[1-9]|1[0-4]))$/)?.[1]
 }
 
-async function sourceData(scope: SceneScope, people: string[]) {
+export async function sourceData(scope: SceneScope, people: string[]) {
   const [all, chapters, characters, abilities] = await Promise.all([
     readDataFile<WorldTimeEvent[]>('events/events.json'),
     readDataFile<SceneChapter[]>('chapters/chapters.json'),

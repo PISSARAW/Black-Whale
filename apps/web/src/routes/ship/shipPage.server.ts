@@ -278,7 +278,7 @@ export async function loadShipPage(event: Parameters<PageServerLoad>[0]) {
           locations: catalog.locations,
           maxChapter: maxChapter ?? Math.max(...events.map((e) => e.chapter.number)),
         })
-      : { worldPositions: [], routeWindows: {}, nenNotes: [] }),
+      : { characterStates: [], worldPositions: [], routeWindows: {}, nenNotes: [] }),
     worldState: currentPayload(present, characters),
     nextEventDelta: buildShipEventDelta(present, nextEvent),
     nextChapterState: futurePayload(nextChapterWorld, chapter.number, maxChapter),

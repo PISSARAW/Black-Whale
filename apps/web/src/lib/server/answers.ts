@@ -170,13 +170,18 @@ async function evidence(scope: Scope, q: Question): Promise<Citation[]> {
   }
 }
 
+// A snapshot can cite earlier evidence. An explicit range constrains the sources too.
+function sourceFloor(q: Question) {
+  return q.world?.kind === 'state' && !q.range ? 0 : (q.since ?? 0)
+}
+
 export async function answer(q: Question, locale: Locale) {
   if (!q.kind) return null
   const { latestChapter } = await loadSearchCatalog()
   const chapter = Math.min(latestChapter, q.cap ?? latestChapter)
   const scope = {
     chapter,
-    since: q.since ?? 0,
+    since: sourceFloor(q),
     query: q.terms.join(' '),
     actor: '',
     room: '',
@@ -189,5 +194,11 @@ export async function answer(q: Question, locale: Locale) {
       : (await evidence(scope, q)).filter(
           (row) => row.chapter >= scope.since && row.chapter <= chapter,
         )
-  return { kind: q.kind, chapter, blocked, citations: rows.slice(0, 5), total: rows.length }
+  return {
+    kind: q.kind,
+    chapter,
+    blocked,
+    citations: q.world?.kind === 'state' ? rows : rows.slice(0, 5),
+    total: rows.length,
+  }
 }

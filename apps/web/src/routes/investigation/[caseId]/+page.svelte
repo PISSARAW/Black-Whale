@@ -5,4 +5,4 @@
   let { data }: { data: PageData } = $props()
 </script>
 
-<InvestigationCaseView caseId={data.caseId} />
+<InvestigationCaseView caseId={data.caseId} characterStates={data.characterStates} />

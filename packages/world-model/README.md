@@ -139,3 +139,40 @@ révélation. Une correction tardive ne modifie pas une lecture antérieure.
 Un destinataire explicite reçoit un témoignage, une occasion d’écouter
 reste une possibilité. Un fait réservé au lecteur ou attribué à un groupe
 ne se propage jamais automatiquement aux individus.
+
+## P4 — États des personnages
+
+Pour lire un état dans la recherche, demander « État de Borksen au chapitre 410 »,
+« Mission de Furykov au chapitre 369 » ou « Sandra est-elle morte au chapitre 369 ? ».
+La recherche examine la dernière scène du voyage publiée au plus tard au chapitre
+demandé. Les liens indiquent le chapitre de la preuve, parfois antérieur.
+Une plage explicite restreint aussi les sources affichées.
+
+Sur la carte, le panneau des filtres donne les états du point de vue du lecteur
+à la scène sélectionnée. Le filtre de position conserve son propre calcul.
+Dans le rapport final de l’enquête des onze secondes, le volet du lecteur
+est fixé au chapitre 370. Il ne débloque aucun indice du joueur.
+
+### Persistance
+
+| État                                      | Traitement après la scène                                                                                |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Position                                  | Utiliser `positionAt` avec les observations et l’horloge du voyage.                                      |
+| Santé, conscience, possession, Nen        | Garder la dernière observation comme historique.                                                         |
+| Vie                                       | Maintenir un décès attesté. Une observation de vie ultérieure sans correction explicite crée un conflit. |
+| Mission, alliance, autorité, connaissance | Présumer le maintien de chaque fait indépendant, en indiquant son origine.                               |
+| Identité                                  | Distinguer identité durable et apparence momentanée.                                                     |
+| Intention, accès, communication           | Conserver la déclaration, l’autorisation ou le contact dans son contexte historique.                     |
+
+`statesAt` regroupe les preuves par sujet, type et clé. Une borne de fin connue
+est exclusive. Une rupture interrompt la projection. Une révision recalcule les
+résultats à partir des sources restantes. Les états contradictoires conservent
+leurs références sans choisir une valeur. Une conclusion dérivée ne peut pas
+servir d’observation pour les scènes suivantes.
+
+Les adaptateurs corporels et sociaux utilisent des scènes sélectionnées et
+vérifiées. La couverture reste partielle. Les connaissances utilisent les
+attributions des guides de lecture. Un témoignage reste attribué à sa source.
+La mort du corps d’origine de Halkenburg ne permet pas de déduire la disparition
+de sa conscience. De même, une capacité post mortem ne rétablit pas la vie de
+son propriétaire.

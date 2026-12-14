@@ -858,6 +858,9 @@ Entrées analysées : 13
 | `RouteQuery` | `packages/world-model/src/routes.ts:16` |
 | `RouteResult` | `packages/world-model/src/routes.ts:22` |
 | `ShipPlan` | `packages/world-model/src/topology.ts:26` |
+| `StateEvidence` | `packages/world-model/src/states.ts:23` |
+| `StateKind` | `packages/world-model/src/states.ts:21` |
+| `StateResult` | `packages/world-model/src/states.ts:37` |
 | `TopologyScope` | `packages/world-model/src/topology.ts:33` |
 | `TravelWindow` | `packages/world-model/src/journey.ts:4` |
 | `WorldAssertion` | `packages/world-model/src/contracts.ts:128` |
@@ -885,6 +888,8 @@ Entrées analysées : 13
 | `resolveBodyIdentities` | `packages/world-model/src/identity.ts:142` |
 | `resolveObservations` | `packages/world-model/src/conflicts.ts:39` |
 | `routeBetween` | `packages/world-model/src/routes.ts:156` |
+| `statePolicies` | `packages/world-model/src/states.ts:4` |
+| `statesAt` | `packages/world-model/src/states.ts:126` |
 | `transmissionRecords` | `packages/world-model/src/information.ts:47` |
 | `travelWindows` | `packages/world-model/src/journey.ts:14` |
 | `worldCacheKey` | `packages/world-model/src/temporal.ts:37` |

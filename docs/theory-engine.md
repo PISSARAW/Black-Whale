@@ -191,3 +191,57 @@ et ne certifie ni la paternité de l’idée ni sa véracité.
 Au déploiement, appliquer la migration Prisma
 `20261214000100_theory_community` avec `prisma migrate deploy` depuis
 `packages/database` et régénérer le client pour les deux applications.
+
+## P6 — Collecte et revue privée
+
+La page administrateur `/theory-inbox` rassemble des pistes à vérifier. Le
+collecteur cherche des publications récentes sur la succession. Il ne transcrit
+aucune vidéo et ne déduit aucune prédiction du seul titre. Les requêtes sont
+définies dans `apps/admin/src/lib/server/discovery/sources.ts`.
+
+### Activation sur le serveur
+
+1. Appliquer la migration `20261214000200_theory_discovery` avec
+   `prisma migrate deploy` depuis `packages/database`. Régénérer le client Prisma
+   et reconstruire l’administration avec le catalogue à jour.
+2. Configurer uniquement les sources autorisées dans l’environnement de
+   l’administration. Garder les secrets hors du dépôt. Vérifier les quotas et
+   les frais du compte avant activation.
+3. Définir `THEORY_DISCOVERY=true` et recréer le service admin. Le mode
+   développement et la compilation ne lancent aucune collecte. Vérifier les
+   plateformes configurées et le bilan du dernier passage dans la file.
+
+| Source                                                                                         | Variables                                                                                  | Périmètre par passage                                                                                                                                           |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [YouTube](https://developers.google.com/youtube/v3/docs/search/list)                           | `THEORY_YOUTUBE_KEY`                                                                       | 25 vidéos récentes                                                                                                                                              |
+| [Reddit](https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki) | `THEORY_REDDIT_ID`, `THEORY_REDDIT_SECRET`, `THEORY_REDDIT_REFRESH`, `THEORY_REDDIT_AGENT` | Client OAuth confidentiel, jeton de renouvellement avec lecture et User-Agent identifiable. 25 posts de r/HunterXHunter                                         |
+| [X](https://docs.x.com/x-api/posts/search-recent-posts)                                        | `THEORY_X_TOKEN`                                                                           | Jeton Bearer de recherche récente, 25 résultats hors republications                                                                                             |
+| [Discord](https://docs.discord.com/developers/resources/message)                               | `THEORY_DISCORD_TOKEN`, `THEORY_DISCORD_CHANNEL`                                           | Bot avec accès au contenu et à l’historique d’un salon de dépôt dédié. Seuls les messages humains commençant par `!theory ` parmi les 100 derniers sont retenus |
+
+Les jetons X et Discord sont fournis sans préfixe. Informer les membres du
+salon du traitement avant de l’activer. Un dépôt Discord propose une lecture
+à la rédaction. Demander séparément l’autorisation de publier.
+
+### Fonctionnement et limites
+
+Le serveur vérifie au démarrage puis toutes les quinze minutes si un nouveau
+créneau de six heures UTC a commencé. Une clé unique en base réserve chaque
+créneau à une seule instance. Une panne de plateforme laisse les autres sources
+fonctionner. Le prochain essai a lieu au créneau suivant. Un bilan bloqué sur
+`running` peut signaler une interruption. La première page de résultats seule
+est examinée, sans rattrapage des créneaux manqués.
+
+Les identifiants de publication évitent les doublons et excluent les sources
+connues de toutes les versions du registre embarqué. Vérifier manuellement les
+reprises entre plateformes. La file conserve lien, auteur, date et titre quand
+disponible, sans texte des messages X ou Discord. Les pistes de plus de 28 jours
+à la découverte sont ignorées, avec une limite de 24 h sur Reddit. Les mêmes
+durées s’appliquent après insertion, dans tous les états, jusqu’au prochain
+nettoyage. Les bilans expirent après 30 jours. Désactiver `THEORY_DISCOVERY`
+et recréer le service arrête les appels externes. Le nettoyage local continue
+tant que le serveur fonctionne.
+
+Classer chaque piste dans « À rédiger » ou « Écartées ». Pour la publier,
+vérifier le lien et l’attribution, reprendre la référence fournie par la file,
+puis suivre la procédure du registre éditorial. Seule une fiche intégrée au
+catalogue après revue peut apparaître dans les profils et le moteur de scores.

@@ -75,3 +75,10 @@ export const handleError: HandleServerError = ({ error: thrown, event, status, m
 
   return { message, reference }
 }
+
+// No outbound requests while building or without explicit activation.
+export async function init() {
+  if (import.meta.env.DEV) return
+  const { building } = await import('$app/environment')
+  if (!building) (await import('$lib/server/discovery/queue')).startDiscovery()
+}

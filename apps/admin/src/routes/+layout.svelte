@@ -28,6 +28,7 @@
       <a href="/" class="hover:text-bw-gold">Dashboard</a>
       <a href="/analytics" class="hover:text-bw-gold">Fréquentation et usages</a>
       <a href="/theory-claims" class="hover:text-bw-gold">Revendications</a>
+      <a href="/theory-inbox" class="hover:text-bw-gold">Collecte de théories</a>
       <a href="/chapters" class="hover:text-bw-gold">Chapters</a>
       <a href="/characters" class="hover:text-bw-gold">Characters</a>
       <a href="/events" class="hover:text-bw-gold">Events</a>

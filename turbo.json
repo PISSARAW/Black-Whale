@@ -12,6 +12,16 @@
       "inputs": ["$TURBO_DEFAULT$", ".env*", "$TURBO_ROOT$/data/**/*.json"],
       "outputs": [".svelte-kit/**", "build/**"]
     },
+    "@black-whale/admin#build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*",
+        "$TURBO_ROOT$/apps/web/src/lib/server/theories/**/*.ts",
+        "$TURBO_ROOT$/apps/web/src/lib/search/text.ts"
+      ],
+      "outputs": [".svelte-kit/**", "build/**"]
+    },
     "dev": {
       "cache": false,
       "persistent": true

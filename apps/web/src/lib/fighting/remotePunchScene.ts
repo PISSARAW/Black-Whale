@@ -1,8 +1,7 @@
 import { createVisitHatsuModel, type VisitHatsuModel } from './visitHatsuModel'
 import {
   REMOTE_PUNCH_HEIGHT,
-  REMOTE_PUNCH_RISE_FRAMES,
-  REMOTE_PUNCH_VISIBLE_FRAMES,
+  remotePunchRise,
 } from './remotePunchTiming'
 import type { ProjectileSceneOptions } from './projectileScene'
 import type { FightProjectile } from './types'
@@ -103,8 +102,7 @@ function posePunch(
   )
   visual.root.userData.stage = emerging < 0 ? 'transmission' : 'emergence'
   visual.fist.visible = emerging >= 0
-  const retract = Math.max(0, (emerging - 8) / (REMOTE_PUNCH_VISIBLE_FRAMES - 8))
-  const rise = Math.min(1, Math.max(0, emerging / REMOTE_PUNCH_RISE_FRAMES)) * (1 - retract)
+  const rise = remotePunchRise(emerging)
   visual.fist.position.set(target, 0.04 + options.worldY(REMOTE_PUNCH_HEIGHT) * rise, 0.12)
   visual.fist.scale.set(1, Math.max(0.05, rise), 1)
 }

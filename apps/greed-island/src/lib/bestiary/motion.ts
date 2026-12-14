@@ -157,6 +157,20 @@ export function createCreatureMotion(model: Group, id: CreatureId) {
     articulation(motion, angle, strength, grounds)
   }
 
+  function fieldStride({ stride, speed, alert }: { stride: number; speed: number; alert: boolean }) {
+    reset()
+    const angle = stride * 9.5
+    const gait = Math.min(1, speed / 1.3)
+    const running = Math.max(0, Math.min(1, (speed - 1.5) / 1.35))
+    const lift = id === 'puffball' ? 0.31 + running * 0.15 : 0.055 + running * 0.075
+    poseBody({ y: Math.abs(Math.sin(angle)) * gait * lift, pitch: running * 0.15 })
+    articulation(alert ? 'lunge' : profile.locomotion, angle, gait * (0.68 + running * 0.48), true)
+    for (const { object } of joints) {
+      if (object.name === 'bubble') object.visible = false
+      if (alert && object.name === 'jaw') object.rotation.x += 0.34
+    }
+  }
+
   function react({ motion, action, pops }: Cue) {
     const beats = reactionBeats(motion, action, pops)
     const impacts = beats.filter(({ kind }) => kind === 'impact' || kind === 'surge')
@@ -277,5 +291,5 @@ export function createCreatureMotion(model: Group, id: CreatureId) {
     }
   }
 
-  return { reset, idle, locomote, react, duration: profile.cueDuration }
+  return { reset, idle, locomote, react, fieldStride, duration: profile.cueDuration }
 }

@@ -1,6 +1,6 @@
 import { runRosterHatsu } from '../dolphinLoan'
 import { settleDolphinLoans } from '../dolphinLoanFrame'
-import type { FighterHatsu } from './contract'
+import { unchangedFrame, unchangedImpact, unchangedTrigger, type FighterHatsu } from './contract'
 import { beyondHatsu } from './beyond'
 import { fightResolutionPending } from '../fightOutcome'
 import { yokotaniHatsu } from './yokotani'
@@ -57,8 +57,17 @@ import { zakuroHatsu } from './zakuro'
 import { zhangleiHatsu } from './zhanglei'
 import type { FightState, FighterId } from '../types'
 
+// Jajanken resolves through the ordinary hit and projectile systems.
+const gonHatsu: FighterHatsu = {
+  id: 'gon',
+  onTrigger: unchangedTrigger,
+  onImpact: unchangedImpact,
+  onFrame: unchangedFrame,
+}
+
 // Resolve hooks lazily: several Hatsu import shared combat helpers that read this registry.
 const HATSU_REGISTRY: Record<FighterId, () => FighterHatsu> = {
+  gon: () => gonHatsu,
   kurapika: () => kurapikaHatsu,
   hisoka: () => hisokaHatsu,
   chrollo: () => chrolloHatsu,

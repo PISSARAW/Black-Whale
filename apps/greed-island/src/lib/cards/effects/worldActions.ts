@@ -3,7 +3,7 @@ import { monsters } from './encounters'
 import { radioRatAction } from './radioRat'
 import { creatureTrial } from './creatureTrials'
 import { genthruRockAction } from './genthruRock'
-import { storePending, type Book, type Material } from '../book'
+import { type Book, type Material } from '../book'
 import { cardsByNumber } from '../catalogue'
 import { materialPlaces } from '../locations'
 import {
@@ -16,11 +16,13 @@ import {
   type ObjectContext,
 } from '../objects'
 import { sectorEntry } from '../../sectorAtlas'
+import { residentAction } from '../../townResidents'
 import { followSeaPassage } from './places'
 import { effectsOf } from './registry'
 import { closeWorldChoice, openWorldChoice, spatialOptions } from './worldChoices'
 import { needsLocal, performEffect } from './perform'
 import { remainingTime, type FieldProp } from './state'
+import { storeInScene } from './stage'
 import { settledJob } from './materialPresentation'
 import { waitInField, type Action, type Input } from './play'
 
@@ -147,13 +149,13 @@ function contextualIndex({ book, material }: ObjectContext) {
   return test ? Number(test(book, material.key)) : (preferred[material.id] ?? 0)
 }
 
-function collect(book: Book, artifact: FieldProp): WorldAction {
+function collect(context: FieldContext, artifact: FieldProp): WorldAction {
   const id = artifact.id!
   const imposed = cardsByNumber.get(id)?.category === 'specified'
-  const storage = imposed && !book.specified.some((item) => item.id === id) ? 'specified' : 'free'
+  const storage = imposed && !context.book.specified.some((item) => item.id === id) ? 'specified' : 'free'
   return {
     label: `Ramasser · ${artifact.name}`,
-    run: () => storePending(book, artifact.key, storage),
+    run: () => storeInScene(context, artifact, storage),
   }
 }
 
@@ -383,7 +385,7 @@ function immediateArtifactAction(context: FieldContext, artifact: FieldProp): Wo
       },
     }
   const pending = context.book.pending.find(({ key }) => key === artifact.key)
-  if (pending) return collect(context.book, artifact)
+  if (pending) return collect(context, artifact)
 }
 
 export function actionForArtifact(
@@ -392,8 +394,9 @@ export function actionForArtifact(
   begin: (aim: WorldTarget) => void,
 ) {
   if (context.book.outside) return
-  const trial = creatureTrial(context, artifact, () => acquireAtArtifact(context, artifact, artifact.id!))
-  if (trial) return trial
+  const encounter = residentAction(context.book, artifact, context.position) ??
+    creatureTrial(context, artifact, () => acquireAtArtifact(context, artifact, artifact.id!))
+  if (encounter) return encounter
   if (artifact.actor || artifact.wild) return actorAction(context, artifact)
   const immediate = immediateArtifactAction(context, artifact)
   if (immediate) return immediate

@@ -19,6 +19,7 @@ const site = ([id, x, labelFr, labelEn]: SiteRow): DoorSite => ({ id, x, labelFr
  * it never draws a portal on an arbitrary surface. `inner-*` keep the historic 30/70 pair.
  */
 const DOOR_SITES: Record<FightStageKind, readonly DoorSite[]> = {
+  prairie: [],
   hold: [
     site(['port-hatch', 10, 'Écoutille bâbord', 'Port hatch']),
     site(['inner-left', 30, 'Cloison de cale', 'Hold bulkhead']),

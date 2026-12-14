@@ -22,12 +22,12 @@ function addCapeLayer(rig: CostumeRig, geometry: T.BufferGeometry, colour: numbe
   rig.model.turns.add(new T.Mesh(geometry, material))
 }
 
-function addCape(rig: CostumeRig) {
+function addCape(rig: CostumeRig, colour: number) {
   const { neck } = mangaBodyShape(rig.profile)
   const openAngle = (angle: number) => 0.198 + angle * 0.937
   const mantle = dressSurface((angle, drop) => capePoint(openAngle(angle), drop, neck), 92, 12)
   mantle.translate(0, 0, 0.012)
-  addCapeLayer(rig, mantle, burgundy)
+  addCapeLayer(rig, mantle, colour)
   const ruffle = dressSurface(
     (angle, depth) => {
       const [x, y, z] = capePoint(openAngle(angle), 0.99, neck)
@@ -56,15 +56,15 @@ function addCollar(rig: CostumeRig) {
   addCapeLayer(rig, collar, linen)
 }
 
-function cord(rig: CostumeRig, points: Point[], thickness = 0.009) {
+function cord(rig: CostumeRig, points: Point[], style: { colour: number; thickness: number }) {
   const vectors = points.map((point) => new T.Vector3(...point))
   const path = new T.CatmullRomCurve3(vectors)
   rig.model.turns.add(
-    new T.Mesh(new T.TubeGeometry(path, 16, thickness, 7, false), rig.paint(ribbon, 1)),
+    new T.Mesh(new T.TubeGeometry(path, 16, style.thickness, 7, false), rig.paint(style.colour, 1)),
   )
 }
 
-function addLaces(rig: CostumeRig) {
+function addLaces(rig: CostumeRig, colour: number) {
   const { neck } = mangaBodyShape(rig.profile)
   for (const drop of [0.27, 0.41, 0.55, 0.69, 0.83]) {
     for (const side of [-1, 1]) {
@@ -76,7 +76,7 @@ function addLaces(rig: CostumeRig) {
           [x, y, z + 0.03],
           [u, v, w + 0.03],
         ],
-        0.007,
+        { colour, thickness: 0.007 },
       )
     }
   }
@@ -90,7 +90,7 @@ function addLaces(rig: CostumeRig) {
         [side * 0.035, y + 0.048, z + 0.04],
         [0, y, z + 0.023],
       ],
-      0.008,
+      { colour, thickness: 0.008 },
     )
     cord(
       rig,
@@ -99,7 +99,7 @@ function addLaces(rig: CostumeRig) {
         [side * 0.023, y - 0.06, z + 0.016],
         [side * 0.041, y - 0.127, z - 0.01],
       ],
-      0.008,
+      { colour, thickness: 0.008 },
     )
   }
 }
@@ -115,8 +115,8 @@ function paintFabric(part: T.Object3D | undefined, material: T.MeshBasicMaterial
   })
 }
 
-function addBodice(rig: CostumeRig) {
-  const top = rig.paint(rose, 1)
+function addBodice(rig: CostumeRig, palette: { pink: number; trim: number }) {
+  const top = rig.paint(palette.pink, 1)
   paintFabric(rig.model.turns.getObjectByName('torso'), top)
   const { neck } = mangaBodyShape(rig.profile)
   // The pink centre lies behind the edges of the cape and supports its cross lacing.
@@ -128,19 +128,19 @@ function addBodice(rig: CostumeRig) {
     12,
     12,
   )
-  addCapeLayer(rig, placket, rose)
-  addLaces(rig)
+  addCapeLayer(rig, placket, palette.pink)
+  addLaces(rig, palette.trim)
 }
 
-function addRibbon({ model, paint }: CostumeRig) {
+function addRibbon({ model, paint }: CostumeRig, colour: number, upright: boolean) {
   const head = model.turns.getObjectByName('manga-head:biscuit-krueger')
   if (!head) return
-  const material = paint(ribbon, 1)
+  const material = paint(colour, 1)
   for (const side of [-1, 1]) {
     const loop = new T.Mesh(new T.SphereGeometry(0.057, 14, 8), material)
     loop.scale.set(1, 0.38, 0.64)
-    loop.rotation.z = side * 0.42
-    loop.position.set(side * 0.04, 0.24, -0.07)
+    loop.rotation.z = side * (upright ? 1.04 : 0.42)
+    loop.position.set(side * 0.04, upright ? 0.27 : 0.24, -0.07)
     head.add(loop)
   }
 }
@@ -200,17 +200,20 @@ function standInDress({ model }: CostumeRig) {
 }
 
 export function addBiscuitCostume(rig: CostumeRig, version: number) {
-  if (version !== 1) return
+  const anime2011 = version === 2
+  const pink = anime2011 ? 0xedb1c9 : rose
+  const red = anime2011 ? 0x7d1e4b : burgundy
+  const trim = anime2011 ? 0x361b32 : ribbon
   for (const name of ['court-gown', 'biscuit-lace-bib', 'biscuit-ribbon']) {
     const part = rig.model.turns.getObjectByName(name)
     if (part) part.visible = false
   }
   exposeArms(rig)
-  addBiscuitSkirt(rig, { pink: rose, red: burgundy })
-  addCape(rig)
+  addBiscuitSkirt(rig, { pink, red, under: anime2011 ? linen : pink })
+  addCape(rig, red)
   addCollar(rig)
-  addBodice(rig)
-  addRibbon(rig)
+  addBodice(rig, { pink, trim })
+  addRibbon(rig, anime2011 ? red : ribbon, anime2011)
   addGloves(rig)
   addSocksAndShoes(rig)
   standInDress(rig)

@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { usesTouchLayout } from '../../touchLayout'
 import type { SectorEntry } from '../../sectorAtlas'
 import type { TourCharacter } from '../../tourCharacters'
 import type { Book } from '../../cards/book'
@@ -7,10 +8,12 @@ import { nearestArtifact, type CardCue } from '../../cards/effects/stage'
 import type { Point } from '../../geography'
 import { canApproachProp, effectMotion, fieldAvatar, fieldProps } from '../cardEffects'
 import { createCardManifestation } from '../cardManifestation'
-import { wardrobeEdition } from '../../expeditionWardrobe'
 import { makeAdventurer } from '../adventurer'
+import { wardrobeEdition } from '../../expeditionWardrobe'
 import { disposeMeshes } from '../disposeMeshes'
 import { buildModelSector } from './modelSector'
+import { exchangeTraffic } from './exchangeTraffic'
+import type { IslandActorPose } from '../islandActors'
 import type { Footing } from './modelGround'
 import { buildSector } from './sectorScene'
 
@@ -44,13 +47,15 @@ export async function walkSector({
   const model = await buildModelSector(entry)
   const schematic = model ? undefined : buildSector(entry)
   const map = model ?? schematic!
+  const touch = usesTouchLayout()
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: true,
+    antialias: !touch,
     powerPreference: 'high-performance',
   })
   const scene = new THREE.Scene()
-  const artifacts = fieldProps(scene)
+  const readWardrobe = () => wardrobeEdition(readBook?.()?.field)
+  const artifacts = fieldProps(scene, readWardrobe)
   const drawManifestation = createCardManifestation(scene)
   const flashlight = new THREE.PointLight('#f6ffcf', 0, 15, 1.8)
   scene.add(flashlight)
@@ -62,7 +67,6 @@ export async function walkSector({
   const buttons = new Map<string, Control>()
   const pivot = new THREE.Vector3()
   const cameraDirection = new THREE.Vector3()
-  const readWardrobe = () => wardrobeEdition(readBook?.()?.field)
   let player: Awaited<ReturnType<typeof makeAdventurer>>
   try {
     player = await makeAdventurer(character, readWardrobe)
@@ -82,7 +86,7 @@ export async function walkSector({
   let leaving = false
   const pace = eyeLevel ? 3.15 : 5.9
   const gap = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.55))
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, touch ? 1 : 1.55))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.17
   scene.background = new THREE.Color('#a9c1bc')
@@ -96,6 +100,15 @@ export async function walkSector({
   function localPoint(point: Point, height = model?.spawn.y ?? 0) {
     return new THREE.Vector3(map.spawn.x + point.x, height, map.spawn.z + point.y)
   }
+
+  const moveRivals = exchangeTraffic(entry.id, (from, to) => {
+    const start = localPoint(from)
+    const target = localPoint(to)
+    if (!model) return schematic!.free(target)
+    const result = model.move({ x: start.x, y: start.y, z: start.z }, target)
+    return result.x === target.x && result.z === target.z
+  })
+  let displayedProps: FieldProp[] | undefined
 
   function resize() {
     const { clientWidth, clientHeight } = canvas
@@ -196,11 +209,13 @@ export async function walkSector({
     motion,
     props,
     now,
+    actors,
   }: {
     book: Book | undefined
     motion: ReturnType<typeof effectMotion> | undefined
     props: FieldProp[]
     now: number
+    actors: ReadonlyMap<number, IslandActorPose>
   }) {
     if (!book || !motion) return
     player.root.position.y += motion.altitude
@@ -218,7 +233,7 @@ export async function walkSector({
       onArtifact?.(artifact)
     }
     for (const piece of fruit) piece.visible = !props.some((prop) => prop.form === 'harvest' && prop.display === 'busy')
-    artifacts.draw(props, { position: localPoint, time: now / 1000, camera, xray: Boolean(book.field.conditions.rayons), nearby: artifact })
+    artifacts.draw(props, { position: localPoint, time: now / 1000, camera, xray: Boolean(book.field.conditions.rayons), nearby: artifact, actors })
   }
 
   function render(now: number) {
@@ -230,7 +245,10 @@ export async function walkSector({
     const distance = movement(dt, motion?.speed ?? 1, props)
     updateLabel()
     player.root.position.set(position.x, position.y + 0.035, position.z)
-    displayField({ book, motion, props, now })
+    const focus = { x: position.x - map.spawn.x, y: position.z - map.spawn.z }
+    const active = moveRivals(props, focus, dt)
+    displayedProps = active.props
+    displayField({ book, motion, props: active.props, now, actors: active.poses })
     const turn = Math.atan2(
       Math.sin(facing - player.root.rotation.y),
       Math.cos(facing - player.root.rotation.y),
@@ -244,6 +262,7 @@ export async function walkSector({
       now,
       book,
       actor: player.root.position,
+      avatar: player.body,
       camera,
       sector: entry.id,
       project: (point) => localPoint(point, cue?.from.height),
@@ -278,7 +297,7 @@ export async function walkSector({
     pause: () => buttons.clear(),
     pickArtifact(clientX: number, clientY: number) {
       const key = artifacts.pick(canvas, camera, { x: clientX, y: clientY })
-      const prop = locateProps().find((item) => item.key === key)
+      const prop = (displayedProps ?? locateProps()).find((item) => item.key === key)
       return (
         prop &&
         nearestArtifact([prop], { x: position.x - map.spawn.x, y: position.z - map.spawn.z }, gap)

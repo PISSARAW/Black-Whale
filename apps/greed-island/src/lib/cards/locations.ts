@@ -3,8 +3,10 @@ import {
   aiai,
   bunzen,
   dorias,
+  lakeOverlook,
   limeiro,
   masadora,
+  port,
   rockyArea,
   rubicuta,
   shiso,
@@ -15,9 +17,17 @@ import { offset } from '../placeLayout'
 import { distance, walkable, type Point } from '../terrain'
 import type { Book } from './book'
 import { urbanWardAt } from '../urbanLayout'
+import { outerGroundAt } from '../outerCityWorld'
 import { advanceRivalAgenda, streetThief, visibleRivalAgenda } from './rivalAgenda'
 import { quests } from './quests/catalogue'
 import { roamingRivals } from './rivalCircuit'
+import { banditRivalAnchor } from '../banditTraffic'
+import { rockyRivalAnchor } from '../rockyCamp'
+
+export const portTown = { id: '19', name: 'Port de sortie', point: port }
+export const banditVillage = { id: '15', name: 'Village des faux bandits', point: banditRivalAnchor }
+export const rockyCamp = { id: '16', name: 'Traversée rocheuse', point: rockyRivalAnchor }
+export const smallLake = { id: '17', name: 'Petit lac de Masadora', point: lakeOverlook }
 
 export const cities = [
   { id: '12', name: 'Antokiba', board: 'antokiba', point: antokiba },
@@ -50,6 +60,13 @@ export const participants = [
   { id: streetThief, name: 'Concurrent d’Antokiba', city: '12', inventory: ['1006'] },
   ...exchangeRivals,
   ...roamingRivals,
+  { id: 'mael', name: 'Maël', city: '20', inventory: ['1006', '1007', '21449'] },
+  { id: 'alix', name: 'Alix', city: '24', inventory: ['1006', '1003', '15979'] },
+  { id: 'noe', name: 'Noé', city: portTown.id, inventory: ['1006', '1007', '15980'] },
+  { id: 'lise', name: 'Lise', city: banditVillage.id, inventory: ['1003', '1007', '21449'] },
+  { id: 'nils', name: 'Nils', city: rockyCamp.id, inventory: ['1003', '1007', '21449'] },
+  { id: 'iris', name: 'Iris', city: smallLake.id, inventory: ['1006', '1007', '15979'] },
+  { id: 'remi', name: 'Rémi', city: smallLake.id, inventory: ['1003', '1009', '21449'] },
 ]
 
 export const finds: Record<string, string> = {
@@ -99,7 +116,7 @@ export function visit(book: Book, city: string | undefined) {
 }
 
 export function closestCity(point: Point) {
-  const town = urbanWardAt(point)?.town
+  const town = outerGroundAt(point)?.city.town ?? urbanWardAt(point)?.town
   return cities.find((city) => city.id === town) ??
     cities.find((city) => distance(city.point, point) < 8)
 }

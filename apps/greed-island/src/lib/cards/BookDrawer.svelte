@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { tick } from 'svelte'
+  import { usesTouchLayout } from '../touchLayout'
   import Conversation from './effects/Conversation.svelte'
   import FieldJournal from './effects/FieldJournal.svelte'
   import { presentRival } from './effects/spellManifestations'
@@ -116,6 +118,13 @@
   function select(id: string, key = -1) {
     chosen = id
     serial = key
+  }
+
+  async function selectFromList(id: string, key = -1) {
+    select(id, key)
+    if (!usesTouchLayout()) return
+    await tick()
+    dialog?.querySelector('.book-sheet')?.scrollIntoView({ block: 'start' })
   }
 
   export function showCompetition() {
@@ -285,7 +294,7 @@
                 aria-pressed={chosen === item.id}
                 aria-label={`${item.id} · ${item.name}${filled ? '' : ' · poche vide'}`}
                 title={item.name}
-                onclick={() => select(item.id)}>{item.id}</button
+                onclick={() => selectFromList(item.id)}>{item.id}</button
               >
             {/each}
           </div>
@@ -302,7 +311,7 @@
           <ul class="book-list">
             {#each book.free as item (item.key)}
               <li>
-                <button aria-pressed={serial === item.key} onclick={() => select(item.id, item.key)}
+                <button aria-pressed={serial === item.key} onclick={() => selectFromList(item.id, item.key)}
                   ><span>{item.id}</span>{titleOf(item.id)}</button
                 >
               </li>
@@ -312,7 +321,7 @@
           <ul class="book-list">
             {#each book.material as item (item.key)}
               <li>
-                <button aria-pressed={serial === item.key} onclick={() => select(item.id, item.key)}
+                <button aria-pressed={serial === item.key} onclick={() => selectFromList(item.id, item.key)}
                   ><span>{item.id}</span>{titleOf(item.id)}{item.used ? ' · épuisé' : ''}</button
                 >
               </li>
@@ -342,7 +351,7 @@
           <ul class="book-list">
             {#each filtered as item (item.id)}
               <li>
-                <button aria-pressed={chosen === item.id} onclick={() => select(item.id)}
+                <button aria-pressed={chosen === item.id} onclick={() => selectFromList(item.id)}
                   ><span>{item.id}</span>{item.name}</button
                 >
               </li>

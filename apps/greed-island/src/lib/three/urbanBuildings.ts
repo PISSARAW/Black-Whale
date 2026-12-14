@@ -233,7 +233,9 @@ export function addUrbanBuildings(root: THREE.Group, lots: UrbanLot[]) {
     facade(build)
     for (const piece of urbanSections(lot)) put(build, piece)
     for (const piece of approachStairs(lot)) put(build, piece)
-    if (lot.shop || (lot.historic && (lot.use === 'hall' || lot.use === 'inn'))) root.add(sign(lot))
+    if (lot.shop || (lot.streetFront && lot.use !== 'home') || (lot.historic && (lot.use === 'hall' || lot.use === 'inn'))) {
+      root.add(sign(lot))
+    }
   }
   drawParts(root, parts)
 }

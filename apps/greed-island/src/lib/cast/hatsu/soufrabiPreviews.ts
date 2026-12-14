@@ -30,7 +30,7 @@ function addNumber(parent: T.Group, number: number, material: T.Material) {
   })
 }
 
-function makeDevil(group: T.Group, number: number, ova: boolean) {
+export function makeDevil(group: T.Group, number: number, ova: boolean) {
   const devil = new T.Group()
   devil.name = `razor-devil-${number}`
   group.add(devil)

@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { usesTouchLayout } from '../touchLayout'
 import type { WardrobeEdition } from '../expeditionWardrobe'
 import type { TourCharacter } from '../tourCharacters'
 import { makeAdventurer } from './adventurer'
@@ -22,8 +23,9 @@ export function startCharacterPreview(
   onUnavailable: () => void,
   readWardrobe: () => WardrobeEdition,
 ) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65))
+  const touch = usesTouchLayout()
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !touch, alpha: true })
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, touch ? 1 : 1.65))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.12
 

@@ -45,7 +45,7 @@ try {
   for (const name of ['docs', 'packages', 'data', 'node_modules'])
     if (existsSync(join(root, name))) symlinkSync(join(root, name), join(scratch, name), 'dir')
   symlinkSync(join(root, 'apps', 'web'), join(scratch, 'apps', 'web'), 'dir')
-  const fresh = process.argv.some((arg) => ['quests-fresh', 'scenes-fresh', 'rivals-fresh', 'expansion-fresh'].includes(arg))
+  const fresh = process.argv.some((arg) => ['quests-fresh', 'scenes-fresh', 'rivals-fresh', 'expansion-fresh', 'razor-gym-fresh'].includes(arg))
   const install = fresh ? installFreshProbe : installProbe
   install(join(copy, 'src', 'routes', '+page.svelte'))
   await run(['node_modules/@sveltejs/kit/svelte-kit.js', 'sync'])

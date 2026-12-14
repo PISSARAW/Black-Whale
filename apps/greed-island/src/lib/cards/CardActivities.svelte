@@ -20,6 +20,7 @@
   import { availableParticipant, exchangeOpponent, exchangeSite } from './locations'
   import { acquireSeaCave, convertVillagers, seaCaveOpen, waitForSeaCave } from './effects/challengeRewards'
   import Challenges from './Challenges.svelte'
+  import type { RazorStart } from './razorWorldSession'
   import { owned, removeCopy, type Book } from './book'
   import {
     beginMeal,
@@ -50,7 +51,7 @@
     openBook,
     close,
     leave,
-    stage, startGenthru,
+    stage, startGenthru, startRazor,
   }: {
     book: Book
     character: TourCharacterId
@@ -63,6 +64,7 @@
     leave: () => void
     stage?: CardStage
     startGenthru: () => string
+    startRazor: (request: RazorStart) => boolean
   } = $props()
   const challengeSites = new Set(['33', '59', '60', '67'])
   const activitySites = new Set([
@@ -166,7 +168,7 @@
 {#if (isSite || people.length) && !book.outside}
   <section class="card-activity" aria-label="Activités liées aux cartes">
     {#if challengeSites.has(site)}
-      {#key site}<Challenges {book} {site} {report} />{/key}
+      {#key site}<Challenges {book} {site} {report} {startRazor} />{/key}
     {:else if site === '34'}
       <h3>Le défi du Galgaida</h3>
       <p>Termine le plat en moins de 30 minutes pour recevoir la carte 1217.</p>

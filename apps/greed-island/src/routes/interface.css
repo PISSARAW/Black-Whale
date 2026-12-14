@@ -224,7 +224,6 @@
 .game-shell .action { border-color: var(--edge); background: var(--hud-wall); color: var(--paper); }
 .game-shell .action:hover { border-color: var(--accent); color: var(--accent); }
 .game-shell .scene-loading { inset: auto auto calc(50% - 1rem) 50%; transform: translateX(-50%); white-space: nowrap; }
-.game-shell .direction-pad,
 .game-shell .sector-pad { z-index: 2; bottom: 4.3rem; left: var(--hud-gap); right: auto; }
 
 .game-shell .field-controls { bottom: var(--hud-top); left: var(--hud-gap); width: min(29rem, calc(100% - 2 * var(--hud-gap))); }
@@ -336,4 +335,107 @@
 @media (max-width: 760px) {
   .game-shell .nen .reserve { grid-template-columns: auto 1fr auto; gap: .32rem; }
   .game-shell .nen .reserve output { display: none; }
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  .game-shell {
+    --hud-gap: max(.55rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    --hud-top: max(.45rem, env(safe-area-inset-top));
+    --touch-bottom: max(.65rem, env(safe-area-inset-bottom));
+    --touch-stick-size: clamp(86px, 26vw, 108px);
+    --touch-dock-width: calc(var(--touch-stick-size) + 3.35rem);
+  }
+  .game-shell:has(.exploration-view, .sector-view) { height: 100dvh; overflow: hidden; }
+  .game-shell .exploration-view, .game-shell .sector-view { min-height: 0; }
+  .world-hud { grid-template-columns: minmax(0, 1fr) min(108px, 31vw); gap: .35rem; }
+  .world-nav {
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: stretch;
+    justify-content: flex-start;
+    max-width: none;
+    gap: .25rem;
+  }
+  .world-nav button, .world-nav .expedition-duo-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .3rem .42rem;
+    font-size: .73rem;
+  }
+  .world-nav .expedition-duo-link { margin: 0; }
+  .world-nav .sound-icon { display: inline; }
+  .world-nav .sound-label, .world-nav kbd { display: none; }
+  .world-location { grid-area: 2 / 1 / 3 / 2; }
+  .world-location strong { font-size: clamp(1.15rem, 5vw, 1.65rem); }
+  .world-compass { grid-area: 2 / 2 / 3 / 3; width: 100%; }
+  .game-shell .map-panel[open] {
+    inset: auto var(--hud-gap) var(--touch-bottom);
+    width: auto;
+    max-height: min(74dvh, calc(100dvh - var(--hud-top) - 7rem - var(--touch-bottom)));
+    overscroll-behavior: contain;
+    touch-action: manipulation;
+  }
+  .game-shell .map-panel > summary { position: sticky; top: 0; width: 100%; z-index: 2; justify-content: space-between; }
+  .game-shell .map-close-hint { display: inline; font-weight: normal; }
+  .game-shell .map-panel button:not(.marker), .game-shell .map-panel select { min-height: 44px; }
+  .game-shell .map-tools button { min-width: 44px; }
+  .game-shell .map-panel select, .game-shell .field-panel select, .game-shell .field-panel input { font-size: 16px; }
+  .game-shell .map-panel[open] ~ .touch-movement { visibility: hidden; }
+  .game-shell .exploration-view:has(.map-panel[open]) .field-controls { visibility: hidden; }
+  .game-shell .field-controls {
+    left: auto;
+    right: var(--hud-gap);
+    bottom: var(--touch-bottom);
+    width: calc(100% - var(--touch-dock-width) - 2 * var(--hud-gap) - .45rem);
+  }
+  .game-shell .field-buttons { display: grid; width: 100%; }
+  .game-shell .field-buttons button { min-height: 44px; }
+  .game-shell .field-buttons kbd { display: none; }
+  .game-shell .field-controls:has(.field-panel) { left: var(--hud-gap); width: auto; }
+  .game-shell .field-controls:has(.field-panel) .field-buttons { display: flex; }
+  .game-shell .field-panel { max-height: min(60dvh, calc(100dvh - var(--hud-top) - 7rem)); overscroll-behavior: contain; }
+  .game-shell .nen {
+    bottom: calc(var(--touch-bottom) + var(--touch-stick-size) + .5rem);
+    left: var(--hud-gap);
+    right: auto;
+    width: min(9.25rem, 43vw);
+    padding: .35rem .5rem;
+    gap: .25rem;
+  }
+  .game-shell .nen:has(details[open]) { z-index: 5; width: min(16rem, calc(100% - 2 * var(--hud-gap))); }
+  .game-shell .nen summary { min-height: 36px; line-height: 36px; }
+  .game-shell .nen kbd { display: none; }
+  .game-shell .survey-control {
+    left: var(--hud-gap);
+    bottom: calc(var(--touch-bottom) + var(--touch-stick-size) + 5.55rem);
+    min-height: 44px;
+  }
+  .game-shell .mouse-control { display: none; }
+  .game-shell .scene-interaction, .game-shell .sector-view .overlay {
+    bottom: calc(var(--touch-bottom) + 8.75rem);
+  }
+  .game-shell .sector-pad { bottom: var(--touch-bottom); }
+  .game-shell .sector-session > header { top: calc(var(--hud-top) + 7.3rem); }
+  .game-shell .sector-reference { top: calc(var(--hud-top) + 10rem); }
+  .game-shell .world-notices { top: calc(var(--hud-top) + 7rem); }
+  .game-menu { overscroll-behavior: contain; }
+  .game-menu button { min-height: 44px; }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 480px) {
+  .game-shell { --touch-stick-size: 88px; }
+  .world-hud { grid-template-columns: minmax(0, 1fr) auto; }
+  .world-nav { grid-area: 1 / 2 / 2 / 3; }
+  .world-location { grid-area: 1 / 1 / 2 / 2; }
+  .world-compass { grid-area: 2 / 1 / 3 / 2; max-width: 8rem; justify-self: start; }
+  .game-shell .field-controls { width: min(13.5rem, calc(100% - 2 * var(--hud-gap))); }
+  .game-shell .field-controls:has(.field-panel) { left: auto; width: min(24rem, calc(100% - 2 * var(--hud-gap))); }
+  .game-shell .world-notices { top: calc(var(--hud-top) + 5.2rem); }
+  .game-shell .sector-session > header { top: calc(var(--hud-top) + 3rem); }
+  .game-shell .sector-reference { top: calc(var(--hud-top) + 5.9rem); }
+  .game-shell .map-panel[open] { max-height: calc(100dvh - var(--hud-top) - 4.55rem); }
+  .game-shell .city-map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, .55fr); column-gap: .7rem; }
+  .game-shell .city-map .map-tools { grid-column: 1 / -1; }
+  .game-shell .city-map .map-frame { grid-row: span 2; }
+  .game-shell .city-map .map-viewport { max-height: 32dvh; }
 }

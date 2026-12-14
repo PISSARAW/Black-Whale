@@ -31,6 +31,7 @@ export const CATEGORY_AURA_COLOURS: Readonly<Record<NenCategory, string>> = {
  * `unknown` here: the category is the catalogue's call, not this file's.
  */
 export const FIGHTER_NEN_CATEGORIES: Readonly<Record<FighterId, NenCategory>> = {
+  gon: 'enhancer',
   kurapika: 'conjurer',
   hisoka: 'transmuter',
   chrollo: 'specialist',

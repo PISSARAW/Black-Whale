@@ -6,9 +6,10 @@
   import SeptemberContest from './quests/SeptemberContest.svelte'
   import RoomRazorChallenge from './RoomRazorChallenge.svelte'
   import RazorChallenge from './RazorChallenge.svelte'
+  import type { RazorStart } from './razorWorldSession'
   import { randomFrom, usableObject } from './activities'
 
-  let { book, site, report }: { book: Book; site: string; report: (message: string) => void } =
+  let { book, site, report, startRazor }: { book: Book; site: string; report: (message: string) => void; startRazor: (request: RazorStart) => boolean } =
     $props()
   let contest = $state<'083' | '084'>()
   let searched = $state(false)
@@ -110,6 +111,6 @@
     {/key}
   {:else}
     <p>Pour jouer à Soufrabi avec d’autres personnes, rejoins leur salon dans Classeur → Compétition.</p>
-    <RazorChallenge {book} {report} />
+    <RazorChallenge {book} {report} {startRazor} />
   {/if}
 {/if}

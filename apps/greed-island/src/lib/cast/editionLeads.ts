@@ -135,7 +135,7 @@ export const leadLooks = {
       accent: 0xe4dfd6,
     },
     ova: { hair: 0xa5663b, jacket: 0x8c344c, trousers: 0xa44359, accent: 0xdbcec0 },
-    anime: { hair: 0xe4bc59, jacket: 0xaa244d, trousers: 0xbc4666, accent: 0xf4ebda },
+    anime: { hair: 0xe4bc59, jacket: 0xaa244d, trousers: 0xbc4666, accent: 0xf4ebda, signatures: [] },
     iris: [0x57595a, 0x364b74, 0xad577a],
     notes: [
       'Robe évasée à volants et traits de poupée. Queue de cheval de l’entraînement après la coupe de Binolt.',

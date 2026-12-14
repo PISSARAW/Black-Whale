@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import type { HumanFigure } from '$lib/tour/humanFigure'
 import type { HumanProfile } from '$lib/tour/humanProfiles'
 import { sculptGenthruHead } from './genthruHead'
+import { addGenthruCoat } from './genthruCoat'
 
 type Vector = readonly [number, number, number]
 type Paint = (color: number, opacity: number) => THREE.MeshBasicMaterial
@@ -89,57 +90,13 @@ function genthruScarf({ model, paint, version }: Pieces) {
   model.turns.add(wrap, knot, tails)
 }
 
-function genthruCoat({ model, paint, profile, version }: Pieces) {
-  const coat = paint(profile.jacket, 1),
-    trim = paint(profile.accent, 1)
-  const skirt = mesh(
-    new THREE.LatheGeometry(
-      [
-        new THREE.Vector2(0.228, 0.555),
-        new THREE.Vector2(0.219, 0.8),
-        new THREE.Vector2(0.197, 1.05),
-      ],
-      28,
-    ),
-    coat,
-    [0, 0, 0],
-  )
-  skirt.scale.z = 0.73
-  const hem = mesh(
-    new THREE.LatheGeometry([new THREE.Vector2(0.23, 0.55), new THREE.Vector2(0.228, 0.582)], 28),
-    trim,
-    [0, 0, 0],
-  )
-  hem.scale.z = 0.733
-  model.turns.add(skirt, hem)
-  for (const [x, y, z] of [
-    [-0.091, 0.88, 0.152],
-    [0.096, 0.725, 0.158],
-  ]) {
-    model.turns.add(mesh(new THREE.BoxGeometry(0.035, 0.27, 0.012), trim, [x, y, z]))
-    model.turns.add(mesh(new THREE.BoxGeometry(0.144, 0.034, 0.012), trim, [x, y + 0.014, z]))
-  }
-  const sleeve = model.turns.getObjectByName('shoulder-right')
-  const panel = version === 1 ? sleeve : sleeve?.children[2]
-  panel?.traverse((node) => {
-    if (
-      node instanceof THREE.Mesh &&
-      node.material instanceof THREE.MeshBasicMaterial &&
-      node.material.color.getHex() === profile.jacket &&
-      node.material.side !== THREE.BackSide
-    ) {
-      node.material = trim
-    }
-  })
-}
-
 export function addGenthruPieces(options: Pieces) {
   const head = options.model.turns.getObjectByName(`manga-head:${options.profile.likeness}`)
   if (head) {
     sculptGenthruHead({ head, ...options })
     genthruGlasses(head, options)
   }
-  genthruCoat(options)
+  addGenthruCoat(options)
   genthruScarf(options)
 }
 

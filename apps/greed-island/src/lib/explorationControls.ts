@@ -13,11 +13,3 @@ export const explorationKeys: Record<string, Control> = {
   d: 'right',
   shift: 'run',
 }
-
-export const explorationPad: { control: Control; symbol: string; label: string }[] = [
-  { control: 'forward', symbol: '↑', label: 'Avancer' },
-  { control: 'run-forward', symbol: '↑↑', label: 'Courir en avant' },
-  { control: 'left', symbol: '←', label: 'Marcher à gauche' },
-  { control: 'back', symbol: '↓', label: 'Reculer' },
-  { control: 'right', symbol: '→', label: 'Marcher à droite' },
-]

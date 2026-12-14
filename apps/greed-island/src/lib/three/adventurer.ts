@@ -5,9 +5,16 @@ import type { TourCharacter } from '../tourCharacters'
 import { adventurerGait } from './adventurerGait'
 import { expeditionModels } from '../expeditionModels'
 import type { WardrobeEdition } from '../expeditionWardrobe'
+import { restoreTourReach } from './tourReach'
 
 const paceLength = 4
 const avatarHeight = 1.86
+const tourHeights: Readonly<Record<string, number>> = {
+  'genthru-boomer': 2.12,
+  'gon-freecss': 1.59,
+  'kirua-zoldyck-killua': 1.62,
+  'biscuit-krueger': 1.58,
+}
 export type FightPose = 'guard' | 'attack' | 'fallen'
 
 function contactShadow() {
@@ -32,7 +39,7 @@ function contactShadow() {
   return shadow
 }
 
-async function loadRig(file: string) {
+async function loadRig(file: string, height: number) {
   const { scene: body, animations } = await new GLTFLoader().loadAsync('/' + file)
   const idle = THREE.AnimationClip.findByName(animations, 'idle')
   const walk = THREE.AnimationClip.findByName(animations, 'walk')
@@ -45,7 +52,7 @@ async function loadRig(file: string) {
     right.getWorldPosition(new THREE.Vector3()).y,
   )
   const bounds = new THREE.Box3().setFromObject(body, true)
-  const scale = avatarHeight / (bounds.max.y - floor)
+  const scale = height / (bounds.max.y - floor)
   body.scale.setScalar(scale)
   body.position.y = -floor * scale
 
@@ -72,9 +79,10 @@ export async function makeAdventurer(
   readWardrobe: () => WardrobeEdition = () => 1,
 ) {
   const files = expeditionModels(character)
+  const height = tourHeights[character.id] ?? avatarHeight
   const [primary, alternate] = await Promise.all([
-    loadRig(files.primary),
-    files.alternate ? loadRig(files.alternate) : undefined,
+    loadRig(files.primary, height),
+    files.alternate ? loadRig(files.alternate, height) : undefined,
   ])
   const root = new THREE.Group()
   const body = new THREE.Group()
@@ -99,6 +107,7 @@ export async function makeAdventurer(
 
   function animate(time: number, travelled: number, elapsed: number): Foot | undefined {
     setWardrobe(readWardrobe())
+    restoreTourReach(rig.body)
     const lastPace = Math.floor(phase)
     runBlend = THREE.MathUtils.damp(runBlend, running ? 1 : 0, 14, elapsed)
     phase += travelled / (paceLength + 0.68 * runBlend)

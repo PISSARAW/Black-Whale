@@ -1,6 +1,7 @@
 import * as THREE from 'three'
+import { usesTouchLayout } from '../touchLayout'
 import { planIslandWalk } from '../islandWalk'
-import { bearing, makeDuel, opponent, type DuelView } from '../duel'
+import { makeDuel, opponent, type DuelView } from '../duel'
 import { genthruImpact } from '../genthruDuel'
 import { genthruArena } from '../genthruField'
 import { groundPoint, aspect } from '../geography'
@@ -24,6 +25,7 @@ import { guidedTrailView, trailViewAt } from '../trailView'
 import { visitRoomAt } from '../worldBuildings'
 import { isVisitEntrance } from '../worldPassages'
 import { genthruOpponent, type TourCharacter } from '../tourCharacters'
+import { makeWorldRazor } from './razorGymMatchScene'
 import { wardrobeEdition } from '../expeditionWardrobe'
 import { makeAdventurer } from './adventurer'
 import {
@@ -33,7 +35,7 @@ import {
   fieldProps,
   propRouteClearance,
 } from './cardEffects'
-import { nearestArtifact, sceneArtifacts, rivalSceneProps, type CardCue } from '../cards/effects/stage'
+import { nearestArtifact, sceneArtifacts, type CardCue } from '../cards/effects/stage'
 import type { FieldProp } from '../cards/effects/state'
 import { createCardManifestation } from './cardManifestation'
 import { clashAura } from './clashAura'
@@ -42,7 +44,8 @@ import { makeDuelScene } from './duelScene'
 import { fieldStride, readFieldControls, stepRelativeToView, type Control } from './fieldMovement'
 import { footSurface, groundHeight, makeLandscape, worldPoint } from './landscape'
 import { makeLandmarks } from './landmarks'
-import { makeNenEffects } from './nenEffects'
+import { islandActors } from './islandActors'
+import { makeFieldNen } from './fieldNen'
 import type { DuoView } from '../cards/duo'
 import { makeSurveyCamera } from './surveyCamera'
 import { addTerrainArchitecture } from './terrainArchitecture'
@@ -61,8 +64,10 @@ type Config = {
   readNen: () => IslandNen
   onDuel: (view: DuelView) => void
   onHatsuInterrupted: () => void
+  onHatsuImpact?: (message: string) => void
   onMove: (position: Point) => void
   onWalkEnd?: () => void
+  onArtifact?: (artifact: FieldProp | undefined) => void
   onHeading: (heading: number) => void
   onFootstep: (contact: Footstep) => void
   onUnavailable: () => void
@@ -75,7 +80,6 @@ const step = movementTick
 const mapAspect = aspect
 const eyeHeight = 1.63
 const exteriorPitch = 0.22
-
 function turnToward(current: number, target: number, elapsed: number) {
   const change = Math.atan2(Math.sin(target - current), Math.cos(target - current))
   return current + change * (1 - Math.exp(-elapsed * 10))
@@ -102,9 +106,9 @@ export async function startExploration({
   readArtifacts,
   readNen,
   onDuel,
-  onHatsuInterrupted,
+  onHatsuInterrupted, onHatsuImpact,
   onMove,
-  onWalkEnd,
+  onWalkEnd, onArtifact,
   onHeading,
   onFootstep,
   onUnavailable,
@@ -115,35 +119,34 @@ export async function startExploration({
     makeAdventurer(character, readWardrobe), makeAdventurer(opponent, readWardrobe),
     makeAdventurer(genthruOpponent, readWardrobe), peer && makeAdventurer(peer.character, readWardrobe).catch(() => undefined),
   ])
+  const touch = usesTouchLayout()
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: true,
+    antialias: !touch,
     powerPreference: 'high-performance',
   })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.55))
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, touch ? 1 : 1.55))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.13
   renderer.localClippingEnabled = true
-  renderer.shadowMap.enabled = true
+  renderer.shadowMap.enabled = !touch
   renderer.shadowMap.autoUpdate = false
   renderer.shadowMap.needsUpdate = true
-
-  const scene = new THREE.Scene()
-  const artifacts = fieldProps(scene)
+  const scene = new THREE.Scene(), razor = makeWorldRazor(scene, canvas, adventurer.root)
+  const artifacts = fieldProps(scene, readWardrobe), actors = islandActors()
   const drawManifestation = createCardManifestation(scene)
   const dress = fieldAvatar(adventurer.root)
   const flashlight = new THREE.PointLight('#f6ffcf', 0, 15, 1.8)
   scene.add(flashlight)
-  const camera = new THREE.PerspectiveCamera(59, 1, 0.12, 1200)
+  const camera = new THREE.PerspectiveCamera(touch ? 64 : 59, 1, 0.12, 1200)
   const animateLandscape = makeLandscape(scene)
   const survey = makeSurveyCamera(scene)
-  const animateSites = makeLandmarks(scene)
+  const animateSites = makeLandmarks(scene, () => readExpedition().book.flags.includes('alexandrite'))
   addTerrainArchitecture(scene)
-  const animateNen = makeNenEffects(scene, character.id)
+  const fieldNen = makeFieldNen(scene, character.id, onHatsuImpact)
   const drawAura = clashAura(adventurer.root, adventurer.body, character.id)
-  const duel = makeDuel(onDuel, onHatsuInterrupted)
-  const forestArena = { ...genthruArena,
-    impact: (started: number) => genthruImpact(readExpedition().book, Date.now(), started) }
+  const duel = makeDuel(onDuel, onHatsuInterrupted, { ...genthruArena,
+    impact: (started) => genthruImpact(readExpedition().book, Date.now(), started) })
   const drawDuel = makeDuelScene(scene, { enemy, genthru, player: adventurer })
   scene.add(adventurer.root)
   if (companion) {
@@ -361,7 +364,7 @@ export async function startExploration({
     const effect = readEffect()
     const bridgeOpen = bridgeIsClear(saved.bridgeOpen, effect, now)
     const motion = effectMotion(saved.book.field)
-    const props = rivalSceneProps(readArtifacts?.() ?? sceneArtifacts(saved.book), saved.book)
+    const props = readArtifacts?.() ?? sceneArtifacts(saved.book)
     const walking = path.length > 0
     const position = stepFrame(saved.position, bridgeOpen, { motion, props })
     const travelled = distance(saved.position, position)
@@ -372,8 +375,8 @@ export async function startExploration({
     if (walking && !path.length) onWalkEnd?.()
     return { elapsed, saved, effect, bridgeOpen, motion, props, position, travelled }
   }
-
   function render(now: number, draw = true) {
+    if (razor.frame(renderer, now, draw)) { lastTime = now; return }
     const { elapsed, saved, effect, bridgeOpen, motion, props, position, travelled } =
       advanceSimulation(now)
     if (!draw) {
@@ -387,13 +390,17 @@ export async function startExploration({
     shoulder = THREE.MathUtils.damp(shoulder, pose.view.phase === 'active' ? 1 : 0, 7, elapsed)
 
     placeAvatar(position, motion)
-    const inView = props.filter((prop) => distance(prop.point, position) < 38 + prop.size)
+    const active = actors.advance(props, { book: saved.book, position, elapsed })
+    const inView = fieldNen.advance({ nen, props: active.props, time, expedition: saved })
+      .filter((prop) => distance(prop.point, position) < 38 + prop.size)
+    const nearby = nearestArtifact(inView, position, distance)
+    onArtifact?.(nearby)
     artifacts.draw(inView, {
       position: worldPoint,
       time,
       camera,
       xray: Boolean(saved.book.field.conditions.rayons),
-      nearby: nearestArtifact(inView, position, distance),
+      nearby, actors: active.poses, recoil: fieldNen.recoil,
     })
     dress(motion, saved.book.equipped, time)
     if (pose.attack) facing = pose.attack.yaw
@@ -401,13 +408,6 @@ export async function startExploration({
     adjustCamera(elapsed, position)
     const cue = readCardCue?.()
     flightCamera(cue, now, position)
-    drawManifestation(cue, {
-      now,
-      actor: adventurer.root.position,
-      camera,
-      project: worldPoint,
-      book: saved.book,
-    })
     onHeading(yaw)
 
     drawCompanion(elapsed)
@@ -420,6 +420,13 @@ export async function startExploration({
       intent: pose.attack ? 0.7 : 0.18,
     })
     playFootstep(travelled, elapsed)
+    drawManifestation(cue, {
+      now,
+      actor: adventurer.root.position, avatar: adventurer.body,
+      camera,
+      project: worldPoint,
+      book: saved.book,
+    })
     animateLandscape(time, adventurer.root.position)
     animateSites({
       time,
@@ -430,7 +437,7 @@ export async function startExploration({
       bridgeOpen: saved.bridgeOpen,
       effect,
     })
-    animateNen({ nen, expedition: saved, time, adventurer: adventurer.root.position })
+    fieldNen.draw({ nen, expedition: saved, time, adventurer: adventurer.root.position })
     drawScene(saved.bridgeOpen)
     lastTime = now
   }
@@ -438,7 +445,6 @@ export async function startExploration({
   const sizing = new ResizeObserver(resize)
   sizing.observe(canvas)
   resize()
-
   function pause() {
     buttons.clear()
     path = []
@@ -450,7 +456,6 @@ export async function startExploration({
     event.preventDefault()
     onUnavailable()
   }
-
   canvas.addEventListener('webglcontextlost', contextLost)
   window.addEventListener('blur', pause)
   if (runFrames) runFrames(render, scene)
@@ -459,26 +464,22 @@ export async function startExploration({
     pickArtifact(clientX: number, clientY: number) {
       if (surveying) return
       const { book, position } = readExpedition()
-      const props = rivalSceneProps(readArtifacts?.() ?? sceneArtifacts(book), book)
+      const props = readArtifacts?.() ?? sceneArtifacts(book)
       const key = artifacts.pick(canvas, camera, { x: clientX, y: clientY })
       const prop = props.find((item) => item.key === key)
-      return prop && nearestArtifact([prop], position, distance)
+      return prop && nearestArtifact([fieldNen.pointFor(actors.pointFor(prop))], position, distance)
     },
-    startDuel() {
-      const { position } = readExpedition()
-      if (duel.start(position)) yaw = facing = bearing(position, duel.pose().enemy)
-    },
-    startGenthru: () => duel.start(readExpedition().position, forestArena),
-    leaveDuel: duel.leave,
+    razor, leaveDuel: duel.leave, startGenthru: () => duel.start(readExpedition().position),
     healPlayer: duel.heal,
     pause,
     guard: duel.guard,
     strike(kind: 'light' | 'heavy') {
       duel.queue(kind, { yaw })
     },
-    prepareDuelHatsu(hatsu: Hatsu) {
-      const { position, bridgeOpen } = readExpedition()
-      return duel.prepareHatsu(hatsu, { position, yaw, bridgeOpen })
+    prepareHatsu(hatsu: Hatsu) {
+      const expedition = readExpedition()
+      return duel.prepareHatsu(hatsu, { position: expedition.position, yaw, bridgeOpen: expedition.bridgeOpen }) ??
+        fieldNen.prepare({ hatsu, expedition, yaw })
     },
     press(source: string, control: Control) {
       buttons.set(source, control)
@@ -517,6 +518,7 @@ export async function startExploration({
       return Boolean(route)
     },
     dispose() {
+      razor.stop()
       renderer.setAnimationLoop(null)
       sizing.disconnect()
       window.removeEventListener('blur', pause)
@@ -525,6 +527,7 @@ export async function startExploration({
       enemy.dispose()
       genthru.dispose()
       companion?.dispose()
+      actors.clear()
       disposeMeshes(scene)
       renderer.dispose()
       renderer.forceContextLoss()

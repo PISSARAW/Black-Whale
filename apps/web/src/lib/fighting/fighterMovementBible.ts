@@ -12,6 +12,16 @@ export type {
 
 /** One explicit movement sentence for every selectable Clash fighter. */
 export const FIGHTER_MOVEMENT_BIBLE = {
+  gon: movement({
+    guard: 'mid',
+    centre: 'forward',
+    step: 'skip',
+    tempo: 'explosive',
+    recovery: 'elastic',
+    numbers: [1.08, 1.13, 1.08, 1.04, 0.94, 1.1],
+    freeHand: 'lead hand stays loose until the punch',
+    secondary: 'weight settles behind the fist during the charge',
+  }),
   kurapika: movement({
     guard: 'extended',
     centre: 'upright',

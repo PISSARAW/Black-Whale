@@ -1,12 +1,13 @@
 import { base } from '$app/paths'
 import { envelope } from '../audio/envelope'
 import type { CastGroup, CastSilhouette } from './types'
+import elevenIndex from './voiceElevenV3.json'
 import interactionIndex from './voiceInteractions.json'
 import islandPreviewIndex from './voicePreviewsOnIsland.json'
 import otherPreviewIndex from './voicePreviewsOther.json'
 
 type VoiceAction = 'preview' | 'address' | 'test'
-type PlaybackSource = 'kokoro' | 'ambience' | 'unavailable' | 'stopped'
+type PlaybackSource = 'eleven-v3' | 'kokoro' | 'ambience' | 'unavailable' | 'stopped'
 
 type CastAudioOptions = {
   id: string
@@ -41,6 +42,8 @@ const voicePreviews: Partial<Record<string, VoiceClip>> = {
 }
 const voiceInteractions: Partial<Record<string, { address?: VoiceClip; test?: VoiceClip }>> =
   interactionIndex
+type ElevenClip = { file: string; line?: string }
+const elevenClips: Partial<Record<string, Partial<Record<VoiceAction, ElevenClip>>>> = elevenIndex
 
 let activeSound: ActiveSound | undefined
 let audioContext: AudioContext | undefined
@@ -50,7 +53,11 @@ function voiceClip(id: string, action: VoiceAction) {
 }
 
 export function castPreviewLine(id: string) {
-  return voicePreviews[id]?.line
+  return elevenClips[id]?.preview?.line ?? voicePreviews[id]?.line
+}
+
+export function castInteractionLine(id: string, action: 'address' | 'test') {
+  return elevenClips[id]?.[action]?.line
 }
 
 function nameSeed(name: string) {
@@ -126,6 +133,16 @@ function startClip(segment: VoiceClip, sound: ActiveSound) {
   )
 }
 
+function startElevenClip({ file }: ElevenClip, sound: ActiveSound) {
+  const clip = new Audio(`${base}/audio/island-cast/eleven-v3/${file}`)
+  clip.volume = 0.8
+  sound.clip = clip
+  return clip.play().then(
+    () => true,
+    () => false,
+  )
+}
+
 export function stopCastAudio() {
   const sound = activeSound
   activeSound = undefined
@@ -141,6 +158,12 @@ export async function playCastAudio(options: CastAudioOptions): Promise<Playback
   stopCastAudio()
   const sound: ActiveSound = {}
   activeSound = sound
+  const eleven = elevenClips[options.id]?.[options.action]
+  if (eleven) {
+    const started = await startElevenClip(eleven, sound)
+    if (activeSound !== sound) return 'stopped'
+    if (started) return 'eleven-v3'
+  }
   const recorded = voiceClip(options.id, options.action)
   if (recorded) {
     const started = await startClip(recorded, sound)

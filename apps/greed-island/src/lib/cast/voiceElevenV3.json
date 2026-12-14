@@ -1,0 +1,1190 @@
+{
+  "gon-freecss": {
+    "address": {
+      "file": "gon-freecss-address.mp3"
+    },
+    "test": {
+      "file": "gon-freecss-test.mp3"
+    }
+  },
+  "kirua-zoldyck-killua": {
+    "address": {
+      "file": "kirua-zoldyck-killua-address.mp3"
+    },
+    "test": {
+      "file": "kirua-zoldyck-killua-test.mp3"
+    }
+  },
+  "biscuit-krueger-bisky": {
+    "address": {
+      "file": "biscuit-krueger-bisky-address.mp3"
+    },
+    "test": {
+      "file": "biscuit-krueger-bisky-test.mp3"
+    }
+  },
+  "hisoka-morow": {
+    "address": {
+      "file": "hisoka-morow-address.mp3"
+    },
+    "test": {
+      "file": "hisoka-morow-test.mp3"
+    }
+  },
+  "genthru-boomer": {
+    "address": {
+      "file": "genthru-boomer-address.mp3"
+    },
+    "test": {
+      "file": "genthru-boomer-test.mp3"
+    }
+  },
+  "razor": {
+    "address": {
+      "file": "razor-address.mp3"
+    },
+    "test": {
+      "file": "razor-test.mp3"
+    }
+  },
+  "goreinu": {
+    "address": {
+      "file": "goreinu-address.mp3",
+      "line": "On peut s’entraider. Mettons-nous d’accord sur le partage avant de partir."
+    },
+    "test": {
+      "file": "goreinu-test.mp3",
+      "line": "Choisis bien où tu te places. J’ai deux partenaires avec moi."
+    }
+  },
+  "tsezguerra-tsezugera": {
+    "address": {
+      "file": "tsezguerra-tsezugera-address.mp3",
+      "line": "Avant de parler d’une alliance, montre-moi sur quoi je peux compter."
+    },
+    "test": {
+      "file": "tsezguerra-tsezugera-test.mp3",
+      "line": "Fais-moi voir ton Ren."
+    }
+  },
+  "barry": {
+    "address": {
+      "file": "barry-address.mp3",
+      "line": "Je prends le boxeur."
+    },
+    "test": {
+      "file": "barry-test.mp3",
+      "line": "Essaie de me tenir à distance."
+    }
+  },
+  "kess": {
+    "address": {
+      "file": "kess-address.mp3",
+      "line": "Je suis le plan de Tsezguerra."
+    },
+    "test": {
+      "file": "kess-test.mp3",
+      "line": "Tiens la position jusqu’à mon signal."
+    }
+  },
+  "rodriot": {
+    "address": {
+      "file": "rodriot-address.mp3",
+      "line": "Au bowling, je peux prendre le relais."
+    },
+    "test": {
+      "file": "rodriot-test.mp3",
+      "line": "Une boule chacun. À toi de jouer."
+    }
+  },
+  "manheim": {
+    "address": {
+      "file": "manheim-address.mp3",
+      "line": "Calmons-nous. On a tous besoin de cette carte."
+    },
+    "test": {
+      "file": "manheim-test.mp3",
+      "line": "Essayons d’abord de jouer ensemble."
+    }
+  },
+  "puhat": {
+    "address": {
+      "file": "puhat-address.mp3",
+      "line": "Laisse-moi du temps pour faire soigner Jispa."
+    },
+    "test": {
+      "file": "puhat-test.mp3",
+      "line": "Avant de te battre, écoute mon offre."
+    }
+  },
+  "nickes": {
+    "address": {
+      "file": "nickes-address.mp3",
+      "line": "Ensemble, on peut réunir toutes les cartes."
+    },
+    "test": {
+      "file": "nickes-test.mp3",
+      "line": "Voyons ce que tu apportes au groupe."
+    }
+  },
+  "bopobo": {
+    "address": {
+      "file": "bopobo-address.mp3",
+      "line": "À la taverne, c’est moi qui fixe les règles."
+    },
+    "test": {
+      "file": "bopobo-test.mp3",
+      "line": "Fais-moi franchir le cercle. Sinon tu n’iras pas plus loin."
+    }
+  },
+  "pirate-boxeur": {
+    "address": {
+      "file": "pirate-boxeur-address.mp3",
+      "line": "Entre dans le ring."
+    },
+    "test": {
+      "file": "pirate-boxeur-test.mp3",
+      "line": "Allez, approche à portée de mes gants."
+    }
+  },
+  "pirate-footballeur": {
+    "address": {
+      "file": "pirate-footballeur-address.mp3",
+      "line": "On règle ça au ballon."
+    },
+    "test": {
+      "file": "pirate-footballeur-test.mp3",
+      "line": "Fais mieux que moi, sans les mains."
+    }
+  },
+  "autres-pirates-de-soufrabi": {
+    "address": {
+      "file": "autres-pirates-de-soufrabi-address.mp3",
+      "line": "On t’attend au phare."
+    },
+    "test": {
+      "file": "autres-pirates-de-soufrabi-test.mp3",
+      "line": "Montre-nous ce que vaut ton équipe."
+    }
+  },
+  "responsable-du-port": {
+    "address": {
+      "file": "responsable-du-port-address.mp3",
+      "line": "Tu veux quitter l’île ?"
+    },
+    "test": {
+      "file": "responsable-du-port-test.mp3",
+      "line": "Passe-moi d’abord si tu veux embarquer."
+    }
+  },
+  "garde-de-la-fille-a-la-poussiere-d-or": {
+    "address": {
+      "file": "garde-de-la-fille-a-la-poussiere-d-or-address.mp3",
+      "line": "Cette porte reste fermée."
+    },
+    "test": {
+      "file": "garde-de-la-fille-a-la-poussiere-d-or-test.mp3",
+      "line": "Recule ou je te fais sortir."
+    }
+  },
+  "roi-du-casino": {
+    "address": {
+      "file": "roi-du-casino-address.mp3",
+      "line": "Bienvenue à ma table."
+    },
+    "test": {
+      "file": "roi-du-casino-test.mp3",
+      "line": "Une dernière main. Tu suis ?"
+    }
+  },
+  "kalluto-zoldyck": {
+    "address": {
+      "file": "kalluto-zoldyck-address.mp3",
+      "line": "J’ai trouvé Abengane."
+    },
+    "test": {
+      "file": "kalluto-zoldyck-test.mp3",
+      "line": "Essaie de me suivre."
+    }
+  },
+  "machi-komacine": {
+    "address": {
+      "file": "machi-komacine-address.mp3",
+      "line": "Dis-moi où il est."
+    },
+    "test": {
+      "file": "machi-komacine-test.mp3",
+      "line": "Fais un pas de plus."
+    }
+  },
+  "shizuku-murasaki": {
+    "address": {
+      "file": "shizuku-murasaki-address.mp3",
+      "line": "Je vais essayer de l’aspirer."
+    },
+    "test": {
+      "file": "shizuku-murasaki-test.mp3",
+      "line": "Voyons ce que ça donne."
+    }
+  },
+  "asta": {
+    "address": {
+      "file": "asta-address.mp3",
+      "line": "Examine bien cette carte."
+    },
+    "test": {
+      "file": "asta-test.mp3",
+      "line": "Montre ton équipe."
+    }
+  },
+  "amana": {
+    "address": {
+      "file": "amana-address.mp3",
+      "line": "On peut encore s’entendre."
+    },
+    "test": {
+      "file": "amana-test.mp3",
+      "line": "Localise la plage avec moi."
+    }
+  },
+  "mikli": {
+    "address": {
+      "file": "mikli-address.mp3",
+      "line": "Les compteurs sont différents."
+    },
+    "test": {
+      "file": "mikli-test.mp3",
+      "line": "Regarde lequel descend plus vite."
+    }
+  },
+  "ivona-kawski": {
+    "address": {
+      "file": "ivona-kawski-address.mp3",
+      "line": "Je cherche une carte de sortie."
+    },
+    "test": {
+      "file": "ivona-kawski-test.mp3",
+      "line": "Que proposes-tu en échange ?"
+    }
+  },
+  "feitan-portor": {
+    "address": {
+      "file": "feitan-portor-address.mp3",
+      "line": "Je cherche le chef."
+    },
+    "test": {
+      "file": "feitan-portor-test.mp3",
+      "line": "Bouge, je t’attends."
+    }
+  },
+  "franklin-bordeau": {
+    "address": {
+      "file": "franklin-bordeau-address.mp3",
+      "line": "La Brigade passe avant tout."
+    },
+    "test": {
+      "file": "franklin-bordeau-test.mp3",
+      "line": "Même seul, viens."
+    }
+  },
+  "bonolenov-ndongo": {
+    "address": {
+      "file": "bonolenov-ndongo-address.mp3",
+      "line": "Je suis avec la Brigade."
+    },
+    "test": {
+      "file": "bonolenov-ndongo-test.mp3",
+      "line": "Écoute le rythme."
+    }
+  },
+  "phinks-magcub": {
+    "address": {
+      "file": "phinks-magcub-address.mp3",
+      "line": "Tu sais où est l’exorciste ?"
+    },
+    "test": {
+      "file": "phinks-magcub-test.mp3",
+      "line": "Je te laisse le premier coup."
+    }
+  },
+  "shalnark": {
+    "address": {
+      "file": "shalnark-address.mp3",
+      "line": "Ce monde est bien réel."
+    },
+    "test": {
+      "file": "shalnark-test.mp3",
+      "line": "Voyons si cette carte marche."
+    }
+  },
+  "kortopi": {
+    "address": {
+      "file": "kortopi-address.mp3",
+      "line": "Je peux copier cet objet."
+    },
+    "test": {
+      "file": "kortopi-test.mp3",
+      "line": "Retrouve l’original."
+    }
+  },
+  "nobunaga-hazama": {
+    "address": {
+      "file": "nobunaga-hazama-address.mp3",
+      "line": "Parle-moi de l’exorciste."
+    },
+    "test": {
+      "file": "nobunaga-hazama-test.mp3",
+      "line": "Entre dans mon cercle."
+    }
+  },
+  "contarch": {
+    "address": {
+      "file": "contarch-address.mp3",
+      "line": "Nickes cherche du monde."
+    },
+    "test": {
+      "file": "contarch-test.mp3",
+      "line": "Essaie ce sort."
+    }
+  },
+  "cuzco": {
+    "address": {
+      "file": "cuzco-address.mp3",
+      "line": "J’étais avec les recrues de Nickes."
+    },
+    "test": {
+      "file": "cuzco-test.mp3",
+      "line": "Prouve qu’on peut te suivre."
+    }
+  },
+  "assam": {
+    "address": {
+      "file": "assam-address.mp3",
+      "line": "Chaque carte a sa limite."
+    },
+    "test": {
+      "file": "assam-test.mp3",
+      "line": "Vérifie ton stock."
+    }
+  },
+  "jispa": {
+    "address": {
+      "file": "jispa-address.mp3",
+      "line": "Je te mène au repaire."
+    },
+    "test": {
+      "file": "jispa-test.mp3",
+      "line": "Rejoins-moi avec un sort."
+    }
+  },
+  "isaac-de-l-alliance-de-nickes": {
+    "address": {
+      "file": "isaac-de-l-alliance-de-nickes-address.mp3",
+      "line": "Nickes peut te recevoir."
+    },
+    "test": {
+      "file": "isaac-de-l-alliance-de-nickes-test.mp3",
+      "line": "Suis-moi jusqu’au repaire."
+    }
+  },
+  "nomdieu": {
+    "address": {
+      "file": "nomdieu-address.mp3",
+      "line": "Assam va t’expliquer les règles."
+    },
+    "test": {
+      "file": "nomdieu-test.mp3",
+      "line": "Parle-nous de ton plan."
+    }
+  },
+  "pisac": {
+    "address": {
+      "file": "pisac-address.mp3",
+      "line": "Je vais à Masadora."
+    },
+    "test": {
+      "file": "pisac-test.mp3",
+      "line": "Trouve un sort utile."
+    }
+  },
+  "redwood": {
+    "address": {
+      "file": "redwood-address.mp3",
+      "line": "Contarch m’a recruté."
+    },
+    "test": {
+      "file": "redwood-test.mp3",
+      "line": "Rattrape-nous si tu peux."
+    }
+  },
+  "shihael": {
+    "address": {
+      "file": "shihael-address.mp3",
+      "line": "J’attends les consignes."
+    },
+    "test": {
+      "file": "shihael-test.mp3",
+      "line": "Montre ton sort."
+    }
+  },
+  "eta": {
+    "address": {
+      "file": "eta-address.mp3",
+      "line": "Ton anneau est enregistré. Appelle ton classeur pour consulter tes cartes."
+    },
+    "test": {
+      "file": "eta-test.mp3",
+      "line": "Fais apparaître ton classeur."
+    }
+  },
+  "elena": {
+    "address": {
+      "file": "elena-address.mp3",
+      "line": "Si tu souhaites quitter l’île, indique-moi d’abord ton port de destination."
+    },
+    "test": {
+      "file": "elena-test.mp3",
+      "line": "Vérifie ton trajet."
+    }
+  },
+  "ange-invoque-par-la-carte-de-soin": {
+    "address": {
+      "file": "ange-invoque-par-la-carte-de-soin-address.mp3",
+      "line": "Qui dois-je soigner ?"
+    },
+    "test": {
+      "file": "ange-invoque-par-la-carte-de-soin-test.mp3",
+      "line": "Montre-moi la blessure."
+    }
+  },
+  "fille-a-la-poussiere-d-or": {
+    "address": {
+      "file": "fille-a-la-poussiere-d-or-address.mp3",
+      "line": "Tu as trouvé ma chambre."
+    },
+    "test": {
+      "file": "fille-a-la-poussiere-d-or-test.mp3",
+      "line": "Peux-tu me conduire dehors ?"
+    }
+  },
+  "femme-de-la-quete-de-la-plage": {
+    "address": {
+      "file": "femme-de-la-quete-de-la-plage-address.mp3",
+      "line": "Retrouve-moi au phare à l’aube."
+    },
+    "test": {
+      "file": "femme-de-la-quete-de-la-plage-test.mp3",
+      "line": "Aide-nous à libérer la plage."
+    }
+  },
+  "bara": {
+    "address": {
+      "file": "bara-address.mp3",
+      "line": "Genthru compte sur moi."
+    },
+    "test": {
+      "file": "bara-test.mp3",
+      "line": "Tu crois pouvoir me semer ?"
+    }
+  },
+  "sub": {
+    "address": {
+      "file": "sub-address.mp3",
+      "line": "Je garde un œil sur Bara."
+    },
+    "test": {
+      "file": "sub-test.mp3",
+      "line": "Viens, on règle ça seuls."
+    }
+  },
+  "binolt": {
+    "address": {
+      "file": "binolt-address.mp3",
+      "line": "Approche un peu."
+    },
+    "test": {
+      "file": "binolt-test.mp3",
+      "line": "Voyons ce que valent mes ciseaux."
+    }
+  },
+  "degiro": {
+    "address": {
+      "file": "degiro-address.mp3",
+      "line": "Montre ton classeur."
+    },
+    "test": {
+      "file": "degiro-test.mp3",
+      "line": "Voyons ce que tu caches."
+    }
+  },
+  "latarza": {
+    "address": {
+      "file": "latarza-address.mp3",
+      "line": "Je t’ai vu près de l’arbre."
+    },
+    "test": {
+      "file": "latarza-test.mp3",
+      "line": "Essaie de me semer."
+    }
+  },
+  "motaricke": {
+    "address": {
+      "file": "motaricke-address.mp3",
+      "line": "Tu as vraiment tiré cette carte ?"
+    },
+    "test": {
+      "file": "motaricke-test.mp3",
+      "line": "Je tente ma chance."
+    }
+  },
+  "arka": {
+    "address": {
+      "file": "arka-address.mp3",
+      "line": "Je veux une carte au hasard."
+    },
+    "test": {
+      "file": "arka-test.mp3",
+      "line": "Laisse-moi en choisir une."
+    }
+  },
+  "zeho": {
+    "address": {
+      "file": "zeho-address.mp3",
+      "line": "Laisse-moi passer devant."
+    },
+    "test": {
+      "file": "zeho-test.mp3",
+      "line": "Je peux te faire sortir du cercle."
+    }
+  },
+  "zetsk-bellam": {
+    "address": {
+      "file": "zetsk-bellam-address.mp3",
+      "line": "J’attends mon frère."
+    },
+    "test": {
+      "file": "zetsk-bellam-test.mp3",
+      "line": "Si tu veux te battre, approche."
+    }
+  },
+  "gashta-bellam": {
+    "address": {
+      "file": "gashta-bellam-address.mp3",
+      "line": "Quelqu’un nous observe."
+    },
+    "test": {
+      "file": "gashta-bellam-test.mp3",
+      "line": "Montre-toi si tu oses."
+    }
+  },
+  "erbier-mano": {
+    "address": {
+      "file": "erbier-mano-address.mp3",
+      "line": "Je viens pour l’Épée de la vérité."
+    },
+    "test": {
+      "file": "erbier-mano-test.mp3",
+      "line": "On se revoit au quiz."
+    }
+  },
+  "jikono": {
+    "address": {
+      "file": "jikono-address.mp3",
+      "line": "Alors, c’est toi qui as la première carte ?"
+    },
+    "test": {
+      "file": "jikono-test.mp3",
+      "line": "Je veux tenter de la reprendre."
+    }
+  },
+  "linn": {
+    "address": {
+      "file": "linn-address.mp3",
+      "line": "Tout le monde veut cette épée."
+    },
+    "test": {
+      "file": "linn-test.mp3",
+      "line": "On se départage à l’épreuve."
+    }
+  },
+  "luciart": {
+    "address": {
+      "file": "luciart-address.mp3",
+      "line": "Il faut choisir qui s’y risque."
+    },
+    "test": {
+      "file": "luciart-test.mp3",
+      "line": "Qui de nous part en premier ?"
+    }
+  },
+  "mukanaki": {
+    "address": {
+      "file": "mukanaki-address.mp3",
+      "line": "Les vétérans sont déjà là."
+    },
+    "test": {
+      "file": "mukanaki-test.mp3",
+      "line": "Défends ta place."
+    }
+  },
+  "pongo": {
+    "address": {
+      "file": "pongo-address.mp3",
+      "line": "Je joue encore."
+    },
+    "test": {
+      "file": "pongo-test.mp3",
+      "line": "Ta carte contre la mienne."
+    }
+  },
+  "soffman": {
+    "address": {
+      "file": "soffman-address.mp3",
+      "line": "Je serai au rassemblement final."
+    },
+    "test": {
+      "file": "soffman-test.mp3",
+      "line": "Voyons ce que tu as appris."
+    }
+  },
+  "vice": {
+    "address": {
+      "file": "vice-address.mp3",
+      "line": "Je cherche la carte d’Antokiba."
+    },
+    "test": {
+      "file": "vice-test.mp3",
+      "line": "Essaie de me devancer."
+    }
+  },
+  "kosofftro": {
+    "address": {
+      "file": "kosofftro-address.mp3",
+      "line": "Retiens mon nom."
+    },
+    "test": {
+      "file": "kosofftro-test.mp3",
+      "line": "Utilise ta carte pour me rejoindre."
+    }
+  },
+  "michiro": {
+    "address": {
+      "file": "michiro-address.mp3",
+      "line": "On m’a demandé de venir pour l’échange."
+    },
+    "test": {
+      "file": "michiro-test.mp3",
+      "line": "Vérifie toi-même le rendez-vous."
+    }
+  },
+  "sakisuke-njiji": {
+    "address": {
+      "file": "sakisuke-njiji-address.mp3",
+      "line": "Mon point est toujours actif."
+    },
+    "test": {
+      "file": "sakisuke-njiji-test.mp3",
+      "line": "Fais-moi voir ton aura."
+    }
+  },
+  "richard-hackett": {
+    "address": {
+      "file": "richard-hackett-address.mp3",
+      "line": "Je t’offre une carte rare."
+    },
+    "test": {
+      "file": "richard-hackett-test.mp3",
+      "line": "Trouve-moi un moyen de sortir."
+    }
+  },
+  "wong-ho": {
+    "address": {
+      "file": "wong-ho-address.mp3",
+      "line": "Il me faut une carte de sortie."
+    },
+    "test": {
+      "file": "wong-ho-test.mp3",
+      "line": "Que veux-tu en échange ?"
+    }
+  },
+  "dwun": {
+    "address": {
+      "file": "dwun-address.mp3",
+      "line": "Félicitations pour le quiz."
+    },
+    "test": {
+      "file": "dwun-test.mp3",
+      "line": "Choisis tes trois cartes."
+    }
+  },
+  "list": {
+    "address": {
+      "file": "list-address.mp3",
+      "line": "Je vais t’accompagner."
+    },
+    "test": {
+      "file": "list-test.mp3",
+      "line": "Viens chercher ta récompense."
+    }
+  },
+  "commercant-d-antokiba": {
+    "address": {
+      "file": "commercant-d-antokiba-address.mp3",
+      "line": "Je rachète tes cartes."
+    },
+    "test": {
+      "file": "commercant-d-antokiba-test.mp3",
+      "line": "Que proposes-tu ?"
+    }
+  },
+  "pnj-du-cat-diner": {
+    "address": {
+      "file": "pnj-du-cat-diner-address.mp3",
+      "line": "Bienvenue au Cat Diner."
+    },
+    "test": {
+      "file": "pnj-du-cat-diner-test.mp3",
+      "line": "As-tu trouvé le mot de passe ?"
+    }
+  },
+  "commercant-de-masadora": {
+    "address": {
+      "file": "commercant-de-masadora-address.mp3",
+      "line": "Tu cherches une sortie ?"
+    },
+    "test": {
+      "file": "commercant-de-masadora-test.mp3",
+      "line": "Dis-moi ce que tu as à échanger."
+    }
+  },
+  "villageois-malades": {
+    "address": {
+      "file": "villageois-malades-address.mp3",
+      "line": "Nous avons besoin de ce remède."
+    },
+    "test": {
+      "file": "villageois-malades-test.mp3",
+      "line": "Peux-tu aider le village ?"
+    }
+  },
+  "vendeur-de-cartes-de-sort": {
+    "address": {
+      "file": "vendeur-de-cartes-de-sort-address.mp3",
+      "line": "Les sorts se vendent par lots."
+    },
+    "test": {
+      "file": "vendeur-de-cartes-de-sort-test.mp3",
+      "line": "Quel lot veux-tu essayer ?"
+    }
+  },
+  "abengane": {
+    "address": {
+      "file": "abengane-address.mp3",
+      "line": "Garde tes distances. Je vais t’expliquer ce qui se passe si tu le laisses approcher."
+    },
+    "test": {
+      "file": "abengane-test.mp3",
+      "line": "Écoute les conditions avant d’agir."
+    }
+  },
+  "doster": {
+    "address": {
+      "file": "doster-address.mp3",
+      "line": "Battera m’a recruté."
+    },
+    "test": {
+      "file": "doster-test.mp3",
+      "line": "Voyons ton Ren."
+    }
+  },
+  "jeet": {
+    "address": {
+      "file": "jeet-address.mp3",
+      "line": "Je passe le premier."
+    },
+    "test": {
+      "file": "jeet-test.mp3",
+      "line": "Regarde bien mon aura."
+    }
+  },
+  "kazsule": {
+    "address": {
+      "file": "kazsule-address.mp3",
+      "line": "Il leur manque encore une carte."
+    },
+    "test": {
+      "file": "kazsule-test.mp3",
+      "line": "Aide-moi à bloquer leur avance."
+    }
+  },
+  "nick-cue": {
+    "address": {
+      "file": "nick-cue-address.mp3",
+      "line": "On peut accélérer le troc."
+    },
+    "test": {
+      "file": "nick-cue-test.mp3",
+      "line": "Voyons quel sort tu proposes."
+    }
+  },
+  "souheil": {
+    "address": {
+      "file": "souheil-address.mp3",
+      "line": "Écoutons ce que Gon a à dire."
+    },
+    "test": {
+      "file": "souheil-test.mp3",
+      "line": "Défends ta place à la réunion."
+    }
+  },
+  "hanse": {
+    "address": {
+      "file": "hanse-address.mp3",
+      "line": "Wong Li et Zeho sont avec moi."
+    },
+    "test": {
+      "file": "hanse-test.mp3",
+      "line": "Suis mes consignes."
+    }
+  },
+  "wong-li": {
+    "address": {
+      "file": "wong-li-address.mp3",
+      "line": "Hanse mène notre équipe."
+    },
+    "test": {
+      "file": "wong-li-test.mp3",
+      "line": "On joue tous ensemble."
+    }
+  },
+  "yabibi": {
+    "address": {
+      "file": "yabibi-address.mp3",
+      "line": "Il faut savoir quel Nen il utilise."
+    },
+    "test": {
+      "file": "yabibi-test.mp3",
+      "line": "Commence par vérifier la liste."
+    }
+  },
+  "montreux": {
+    "address": {
+      "file": "montreux-address.mp3",
+      "line": "Je garde mes distances."
+    },
+    "test": {
+      "file": "montreux-test.mp3",
+      "line": "Fais un pas dans le ring."
+    }
+  },
+  "zenju": {
+    "address": {
+      "file": "zenju-address.mp3",
+      "line": "Je suis toujours dans la partie."
+    },
+    "test": {
+      "file": "zenju-test.mp3",
+      "line": "Montre ton Ren."
+    }
+  },
+  "ging-freecss": {
+    "preview": {
+      "file": "ging-freecss-preview.mp3",
+      "line": "Je t’attends, Gon."
+    }
+  },
+  "kaito-kite-apres-la-sortie-du-jeu": {
+    "preview": {
+      "file": "kaito-kite-apres-la-sortie-du-jeu-preview.mp3",
+      "line": "J’ai déjà visité cette île."
+    }
+  },
+  "hagakushi": {
+    "preview": {
+      "file": "hagakushi-preview.mp3",
+      "line": "Le dé a décidé."
+    }
+  },
+  "tokharone": {
+    "preview": {
+      "file": "tokharone-preview.mp3",
+      "line": "Je connais le risque."
+    }
+  },
+  "chrollo-lucilfer": {
+    "preview": {
+      "file": "chrollo-lucilfer-preview.mp3",
+      "line": "Je cherche un exorciste."
+    }
+  },
+  "kurapika": {
+    "preview": {
+      "file": "kurapika-preview.mp3",
+      "line": "Ma chaîne tient toujours."
+    }
+  },
+  "leorio-paradinight": {
+    "preview": {
+      "file": "leorio-paradinight-preview.mp3",
+      "line": "Je passe mon examen de médecine."
+    }
+  },
+  "milluki-zoldyck": {
+    "preview": {
+      "file": "milluki-zoldyck-preview.mp3",
+      "line": "Battera a surenchéri !"
+    }
+  },
+  "illumi-zoldyck": {
+    "preview": {
+      "file": "illumi-zoldyck-preview.mp3",
+      "line": "Rappelle-toi ton entraînement."
+    }
+  },
+  "wing": {
+    "preview": {
+      "file": "wing-preview.mp3",
+      "line": "Maîtrise d’abord ton aura."
+    }
+  },
+  "zushi": {
+    "preview": {
+      "file": "zushi-preview.mp3",
+      "line": "Je vais encore m’entraîner !"
+    }
+  },
+  "zepile": {
+    "preview": {
+      "file": "zepile-preview.mp3",
+      "line": "Reprenons ta licence."
+    }
+  },
+  "sabazushi": {
+    "preview": {
+      "file": "sabazushi-preview.mp3",
+      "line": "Le contrat est annulé."
+    }
+  },
+  "compagne-de-battera": {
+    "preview": {
+      "file": "compagne-de-battera-preview.mp3",
+      "line": "Reste un instant."
+    }
+  },
+  "eliza": {
+    "preview": {
+      "file": "eliza-preview.mp3",
+      "line": "Neon, on vous attend."
+    }
+  },
+  "fumi": {
+    "preview": {
+      "file": "fumi-preview.mp3",
+      "line": "Entrez donc."
+    }
+  },
+  "kikyo-zoldyck": {
+    "preview": {
+      "file": "kikyo-zoldyck-preview.mp3",
+      "line": "Kirua, reviens ici."
+    }
+  },
+  "melody": {
+    "preview": {
+      "file": "melody-preview.mp3",
+      "line": "Ton cœur s’emballe."
+    }
+  },
+  "mito-freecss": {
+    "preview": {
+      "file": "mito-freecss-preview.mp3",
+      "line": "Prends soin de toi, Gon."
+    }
+  },
+  "neon-nostrade": {
+    "preview": {
+      "file": "neon-nostrade-preview.mp3",
+      "line": "Les mots ne viennent plus."
+    }
+  },
+  "pakunoda": {
+    "preview": {
+      "file": "pakunoda-preview.mp3",
+      "line": "Garde ce souvenir."
+    }
+  },
+  "ponzu": {
+    "preview": {
+      "file": "ponzu-preview.mp3",
+      "line": "Mes abeilles nous guideront."
+    }
+  },
+  "reine-des-fourmis-chimeres": {
+    "preview": {
+      "file": "reine-des-fourmis-chimeres-preview.mp3",
+      "line": "Il faut nourrir la colonie."
+    }
+  },
+  "kiriko-famille": {
+    "preview": {
+      "file": "kiriko-famille-preview.mp3",
+      "line": "Je te conduis à l’examen."
+    }
+  },
+  "examinateur-de-la-premiere-epreuve": {
+    "preview": {
+      "file": "examinateur-de-la-premiere-epreuve-preview.mp3",
+      "line": "Que l’épreuve commence."
+    }
+  },
+  "amori": {
+    "preview": {
+      "file": "amori-preview.mp3",
+      "line": "On y retourne."
+    }
+  },
+  "imori": {
+    "preview": {
+      "file": "imori-preview.mp3",
+      "line": "On reste ensemble."
+    }
+  },
+  "umori": {
+    "preview": {
+      "file": "umori-preview.mp3",
+      "line": "J’arrive, les frères."
+    }
+  },
+  "kenmi": {
+    "preview": {
+      "file": "kenmi-preview.mp3",
+      "line": "Je repasse l’examen."
+    }
+  },
+  "kyu": {
+    "preview": {
+      "file": "kyu-preview.mp3",
+      "line": "J’attends le signal."
+    }
+  },
+  "michael": {
+    "preview": {
+      "file": "michael-preview.mp3",
+      "line": "Je suis prêt."
+    }
+  },
+  "sommy": {
+    "preview": {
+      "file": "sommy-preview.mp3",
+      "line": "Je tente ma chance."
+    }
+  },
+  "todo": {
+    "preview": {
+      "file": "todo-preview.mp3",
+      "line": "Place à l’épreuve."
+    }
+  },
+  "tonpa": {
+    "preview": {
+      "file": "tonpa-preview.mp3",
+      "line": "Tiens, bois un coup."
+    }
+  },
+  "masta": {
+    "preview": {
+      "file": "masta-preview.mp3",
+      "line": "Je jugerai l’épreuve."
+    }
+  },
+  "commissaire-priseur": {
+    "preview": {
+      "file": "commissaire-priseur-preview.mp3",
+      "line": "Adjugé au plus offrant !"
+    }
+  },
+  "jeitsari-reportage-sur-le-jeu": {
+    "preview": {
+      "file": "jeitsari-reportage-sur-le-jeu-preview.mp3",
+      "line": "Ce jeu est dangereux."
+    }
+  },
+  "battera": {
+    "preview": {
+      "file": "battera-preview.mp3",
+      "line": "La carte de soin."
+    }
+  },
+  "isaac-netero": {
+    "preview": {
+      "file": "isaac-netero-preview.mp3",
+      "line": "Examen réussi."
+    }
+  },
+  "izunavi": {
+    "preview": {
+      "file": "izunavi-preview.mp3",
+      "line": "Travaille ton Nen."
+    }
+  },
+  "gotoh": {
+    "preview": {
+      "file": "gotoh-preview.mp3",
+      "line": "On vous attend."
+    }
+  },
+  "jitonoda": {
+    "preview": {
+      "file": "jitonoda-preview.mp3",
+      "line": "À vous."
+    }
+  },
+  "light-nostrade": {
+    "preview": {
+      "file": "light-nostrade-preview.mp3",
+      "line": "Et tes visions ?"
+    }
+  },
+  "maha-zoldyck": {
+    "preview": {
+      "file": "maha-zoldyck-preview.mp3",
+      "line": "Observe."
+    }
+  },
+  "mizuken": {
+    "preview": {
+      "file": "mizuken-preview.mp3",
+      "line": "En route."
+    }
+  },
+  "silva-zoldyck": {
+    "preview": {
+      "file": "silva-zoldyck-preview.mp3",
+      "line": "Ta promesse."
+    }
+  },
+  "squala": {
+    "preview": {
+      "file": "squala-preview.mp3",
+      "line": "Mes chiens."
+    }
+  },
+  "uvogin": {
+    "preview": {
+      "file": "uvogin-preview.mp3",
+      "line": "Pour la Brigade."
+    }
+  },
+  "zeno-zoldyck": {
+    "preview": {
+      "file": "zeno-zoldyck-preview.mp3",
+      "line": "Ton aura."
+    }
+  },
+  "yoshihiro-togashi-cameo": {
+    "preview": {
+      "file": "yoshihiro-togashi-cameo-preview.mp3",
+      "line": "Caméo de Togashi."
+    }
+  }
+}

@@ -6,7 +6,7 @@
     const progress = $state({
       recruits: [] as SquadId[], qualified: 0, wins: 0, started: false,
       lineup: [] as string[], outside: '', match: undefined as Match | undefined,
-      target: '', thrower: '',
+      target: '', thrower: '', onCourt: false,
     })
     return progress
   }
@@ -23,12 +23,13 @@
 <script lang="ts">
   import { revealSeaCave } from './effects/challengeRewards'
   import RazorCourt from './RazorCourt.svelte'
+  import type { RazorStart } from './razorWorldSession'
   import {
     attackPirates, callBack, defendThrow, pirateThrow, qualifiers, resolveRebound, squads,
     startDodgeball, type Defense, type Shot,
   } from './razor'
 
-  let { book, report }: { book: Book; report: (message: string) => void } = $props()
+  let { book, report, startRazor }: { book: Book; report: (message: string) => void; startRazor: (request: RazorStart) => boolean } = $props()
   const core = ['Gon', 'Killua', 'Biscuit']
   let progress = $derived(getProgress(book))
   let group = $derived([...core, ...squads.filter(({ id }) =>
@@ -53,10 +54,11 @@
     } else if (progress.lineup.length < 8) progress.lineup.push(name)
   }
 
-  function begin() {
+  function begin(onParquet: boolean) {
     progress.match = startDodgeball(progress.lineup, progress.outside)
     progress.thrower = progress.lineup.find((name) => name !== progress.outside) ?? ''
     progress.target = ''
+    if (onParquet) enterGym()
   }
 
   function throwBall(shot: Shot) {
@@ -73,11 +75,24 @@
     if (match?.winner === 'challengers' && score >= 8) report(revealSeaCave(book, group.length, match))
   }
 
+  function enterGym() {
+    if (!match) return
+    const activeMatch = match, activeBook = book, teamSize = group.length, send = report
+    if (startRazor({
+      match: activeMatch,
+      onResult: () => {
+        if (activeMatch.winner === 'challengers') send(revealSeaCave(activeBook, teamSize, activeMatch))
+      },
+    })) progress.onCourt = true
+    else report('Entre dans le gymnase de Soufrabi avec la vue 3D active.')
+  }
+
   function retry() {
     progress.started = false
     progress.qualified = progress.wins = 0
     progress.lineup = []
     progress.outside = ''
+    progress.onCourt = false
     progress.match = undefined
   }
 </script>
@@ -115,14 +130,20 @@
         {#each progress.lineup as name (name)}<option value={name}>{name}</option>{/each}
       </select>
     </label>
-    <button class="primary" disabled={progress.lineup.length !== 8 || !progress.outside} onclick={begin}>Lancer l’entre-deux</button>
+    <button class="primary" disabled={progress.lineup.length !== 8 || !progress.outside} onclick={() => begin(true)}>Lancer l’entre-deux</button>
+    <button disabled={progress.lineup.length !== 8 || !progress.outside} onclick={() => begin(false)}>Commandes tactiques</button>
   {:else}
     <p>Challengers {score} · Pirates {progress.qualified - progress.wins + (match.winner === 'pirates' ? 8 : 0)}</p>
     <p role="status">{match.message}</p>
     {#if match.winner}
       <p>Les pirates remportent l’épreuve.</p>
       <button onclick={retry}>Reconstituer l’équipe</button>
+    {:else if progress.onCourt}
+      <button onclick={enterGym}>Reprendre le match sur le parquet</button>
     {:else}
+      {#if !match.rebound}
+        <button onclick={enterGym}>Entrer sur le terrain 3D</button>
+      {/if}
       <p>Terrain · {match.challengers.inside.join(', ')}</p>
       <p>Extérieur · {match.challengers.outside.join(', ')}</p>
       <p>Pirates en jeu · {match.pirates.inside.join(', ')}</p>

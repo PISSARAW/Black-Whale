@@ -7,11 +7,12 @@ import { presentRival } from './effects/spellManifestations'
 import { startRivalTheft } from './spellAttacks'
 import type { CardStage } from './effects/stage'
 import { meet } from './activities'
+import { currentActorPosition } from './effects/actorPositions'
 
 export function besideRoadRival(book: Book, id: string, presence: { position: Point; now?: number }) {
   const { position, now = Date.now() } = presence
   const rival = rivalWalkPose(book, id, now)?.point
-  return Boolean(!book.outside && rival && availableParticipant(book, id, now) && distance(position, rival) < 3)
+  return Boolean(!book.outside && rival && availableParticipant(book, id, now) && distance(position, currentActorPosition(book, id, rival)) < 3)
 }
 
 export function sellToNara(book: Book, position: Point, key: number) {

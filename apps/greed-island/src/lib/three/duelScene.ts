@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { duelCentre, type Duel } from '../duel'
+import { duelCentre, opponentHome, type Duel } from '../duel'
 import { offset } from '../placeLayout'
 import type { IslandNen } from '../islandNen'
 import { type FightPose, type makeAdventurer } from './adventurer'
@@ -89,10 +89,11 @@ export function makeDuelScene(scene: THREE.Scene, models: { enemy: Actor; genthr
   function drawEnemy(pose: DuelPose, gyo: boolean) {
     const { view, time, enemyYaw } = pose
     const bomber = view.opponent === 'Genthru'
+    enemy.root.visible = !bomber
     genthru.root.visible = bomber && (view.phase === 'active' || view.phase === 'won')
     const actor = bomber ? genthru : enemy
     const paintAura = bomber ? genthruAura : hanzoAura
-    const target = worldPoint(pose.enemy)
+    const target = worldPoint(bomber ? pose.enemy : opponentHome)
     if (view.trapped) target.y -= 0.9
     const elapsed = lastTime === undefined ? 0 : time - lastTime
     const travel = actor.root.position.distanceTo(target)

@@ -2,12 +2,7 @@
 import { writeFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
-import {
-  genthruOpponent,
-  opponent,
-  tourCharacters,
-  type TourCharacter,
-} from '../src/lib/tourCharacters'
+import { opponent, tourCharacters, type TourCharacter } from '../src/lib/tourCharacters'
 import { expeditionCastAppearance } from '../src/lib/cast/expeditionLook'
 import { expeditionModels } from '../src/lib/expeditionModels'
 import type { WardrobeEdition } from '../src/lib/expeditionWardrobe'
@@ -126,6 +121,9 @@ async function exportCharacter(character: TourCharacter, edition: WardrobeEditio
 
   const nodes: THREE.Object3D[] = []
   model.turns.traverseVisible((node) => nodes.push(node))
+  const restingEyes = nodes
+    .filter(({ name }) => name === 'face-eye-left' || name === 'face-eye-right')
+    .map((node) => ({ node, height: node.scale.y }))
   const properties = ['position', 'quaternion', 'scale'] as const
   const tuple = (node: THREE.Object3D, property: (typeof properties)[number]) =>
     node[property].toArray()
@@ -169,6 +167,8 @@ async function exportCharacter(character: TourCharacter, edition: WardrobeEditio
     sampleClip('fallen', 0.1),
   ]
   poseAt('idle', 0)
+  // Idle wardrobe poses can leave the expression from the last sampled fallen clip intact.
+  for (const { node, height } of restingEyes) node.scale.y = height
   portableOutlines(model.turns)
   if (cast) model.turns.userData.wardrobeEdition = cast.version
   const asset = await new GLTFExporter().parseAsync(model.turns, { binary: true, animations })
@@ -176,7 +176,7 @@ async function exportCharacter(character: TourCharacter, edition: WardrobeEditio
   await writeFile(new URL(`../static/${character.model}`, import.meta.url), new Uint8Array(asset))
 }
 
-const characters = [...tourCharacters, opponent, genthruOpponent]
+const characters = [...tourCharacters, opponent]
 const selected = process.argv[2]
 const exports = selected ? characters.filter(({ id }) => id === selected) : characters
 if (!exports.length) throw new Error(`Unknown Tour character: ${selected}`)

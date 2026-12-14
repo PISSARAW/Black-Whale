@@ -1,11 +1,10 @@
 import { planIslandWalk } from '../islandWalk'
-import { bearing as actorHeading } from '../duel'
-import { islandShelter } from '../islandShelter'
+import { nearbyActorGround, actorHeading, openGround } from '../localPatrol'
 import { offset } from '../placeLayout'
 import { distance, walkable, type Point } from '../terrain'
 import type { Book } from './book'
 import { rivalStops, roamingRivals, type RivalLife } from './rivalCircuit'
-import { gameTime, type FieldProp } from './effects/state'
+import { gameTime } from './effects/state'
 
 const paths = new Map<string, { points: Point[]; length: number } | null>()
 const pace = 2.4
@@ -15,17 +14,8 @@ export const nextStop = (stop: number) => (stop + 1) % rivalStops.length
 
 function stopPoint(stop: number, actor: number) {
   const { id, point } = rivalStops[stop]
-  const origin = offset(point, actor === 0 ? -1.6 : 1.6, 0.9)
-  const stand = (candidate: Point) => walkable(candidate, false) && (id !== '23' || !islandShelter(candidate))
-  if (stand(origin)) return origin
-  for (const radius of [0.6, 1.25, 2, 3.2, 4.5]) {
-    for (let direction = 0; direction < 12; direction++) {
-      const angle = direction * Math.PI / 6
-      const candidate = offset(origin, Math.cos(angle) * radius, Math.sin(angle) * radius)
-      if (stand(candidate)) return candidate
-    }
-  }
-  return point
+  const stand = id === '23' ? openGround : (candidate: Point) => walkable(candidate, false)
+  return nearbyActorGround(offset(point, actor === 0 ? -1.6 : 1.6, 0.9), stand) ?? point
 }
 
 function pathFor(stop: number, actor: number) {
@@ -85,12 +75,4 @@ export function rivalWalkPose(book: Book, id: string, now = Date.now()) {
     point,
     pose: { yaw: actorHeading(point, stopPoint(life.stop, 1 - actor)), stride: 0, speed: 0, alert: false },
   }
-}
-
-export function rivalSceneProps(props: FieldProp[], book: Book, now = Date.now()) {
-  if (!book.rivalLife) return props
-  return props.map((prop) => {
-    const walking = prop.actor && rivalWalkPose(book, prop.actor, now)
-    return walking ? { ...prop, point: walking.point } : prop
-  })
 }

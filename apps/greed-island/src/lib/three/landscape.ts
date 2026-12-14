@@ -15,11 +15,14 @@ import { islandWeather } from '../islandWeather'
 import { islandShelter } from '../islandShelter'
 import { makeIslandSky } from './islandSky'
 import { makeIslandPrecipitation } from './islandPrecipitation'
+import { outerGroundAt } from '../outerCityWorld'
+import { addOuterCityLinks } from './outerCityLinks'
 
 export { groundHeight, worldPoint } from './terrainSurface'
 
 function stoneGround(point: Point) {
   return onRubicutaRamp(point) ||
+    Boolean(outerGroundAt(point)) ||
     urbanPavingAt(point) ||
     stoneSquares.some((square) => distance(square, point) < 4.1)
 }
@@ -42,7 +45,7 @@ function water(zone: 'ocean' | 'pool' | 'bank') {
       return new THREE.Vector2(point.x, -point.z)
     }),
   )
-  const geometry = ocean ? new THREE.PlaneGeometry(950, 950) : pondGeometry(zone, outline)
+  const geometry = ocean ? new THREE.PlaneGeometry(2800, 1700) : pondGeometry(zone, outline)
   geometry.rotateX(-Math.PI / 2)
   const cutaway = worldPoint({ x: (caveShore.x + caveRoom.x) / 2, y: caveShore.y }, 0)
   const material = new THREE.ShaderMaterial({
@@ -111,6 +114,7 @@ export function makeLandscape(scene: THREE.Scene) {
   const terrain = terrainMesh()
   const waters = [ocean, lagoon, bank]
   scene.add(terrain, ...waters, ...makeWoodland())
+  addOuterCityLinks(scene)
   const sun = new THREE.DirectionalLight('#ffe3b5', 2.25)
   sun.position.set(-38, 63, -32)
   sun.castShadow = true

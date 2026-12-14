@@ -1,5 +1,6 @@
 import * as THREE from 'three'
-import { islandLength, islandWidth } from '../geography'
+import { groundPoint, islandLength, islandWidth } from '../geography'
+import { outerGroundAt } from '../outerCityWorld'
 
 export function makeSurveyCamera(scene: THREE.Scene) {
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 1000)
@@ -15,18 +16,31 @@ export function makeSurveyCamera(scene: THREE.Scene) {
   marker.renderOrder = 20
   scene.add(marker)
 
-  function resize(aspect: number) {
-    const radius = Math.max(islandLength * 0.53, (islandWidth * 0.53) / aspect)
-    camera.left = -radius * aspect
-    camera.right = radius * aspect
+  let ratio = 1
+  let following = false
+
+  function frame() {
+    const radius = following ? Math.max(78, 105 / ratio) : Math.max(islandLength * 0.53, (islandWidth * 0.53) / ratio)
+    camera.left = -radius * ratio
+    camera.right = radius * ratio
     camera.top = radius
     camera.bottom = -radius
     camera.updateProjectionMatrix()
   }
 
   return {
-    resize,
+    resize(aspect: number) {
+      ratio = aspect
+      frame()
+    },
     render(renderer: THREE.WebGLRenderer, focus: THREE.Vector3) {
+      const local = Boolean(outerGroundAt(groundPoint(focus.x, focus.z)))
+      if (local !== following) {
+        following = local
+        frame()
+      }
+      camera.position.x = following ? focus.x : 0
+      camera.position.z = following ? focus.z : 0
       marker.position.copy(focus)
       marker.position.y += 0.5
       marker.visible = true

@@ -60,14 +60,16 @@
     type FighterId,
     type MoveAction,
   } from '$lib/fighting/types'
+  import { createIslandFight, islandDuelReturn, type IslandDuel } from '$lib/fighting/islandDuel'
   import './fighting.css'
   import './fightingMatch.css'
   export let visibleFighters: FighterId[] | null = null
   export let readerChapter: number | null = null
+  export let islandDuel: IslandDuel | null = null
   const reading = { chapter: readerChapter, fighters: visibleFighters }
   let mounted = false
-  $: screen = fightScreen($page.url.pathname)
-  $: if (mounted)
+  $: screen = islandDuel ? 'battle' : fightScreen($page.url.pathname)
+  $: if (mounted && !islandDuel)
     saveFightSetup({
       player: selectedPlayer,
       opponent: selectedOpponent,
@@ -94,7 +96,8 @@
   let opponentInput: FightInput = { ...EMPTY_INPUT }
   /** Presses wait for the next simulated frame instead of landing between two. */
   const match = createFightMatchRuntime(undefined, {
-    career: createCareerTracker(clashCareer.record),
+    record: !islandDuel,
+    career: islandDuel ? undefined : createCareerTracker(clashCareer.record),
     reading,
   })
   const pausePlan = createFightPausePlan()
@@ -157,31 +160,33 @@
   function prepareFight() {
     pausePlan.clear()
     lessons.exit()
-    navigate('battle')
+    if (!islandDuel) navigate('battle')
     school.exit()
     practice.exit()
-    state = applyRematchVow(
-      applyCareerMorale(
-        withKameos(
-          createFight(selectedPlayer, selectedOpponent, {
-            formatId: selectedFormat,
-            mode: selectedMode === 'versus-rayxie' ? 'versus-local' : selectedMode,
-            environment,
-            controls: controls.schemesFor(
-              selectedMode === 'versus-rayxie' ? 'versus-ai' : selectedMode,
-              coarsePointer(),
+    state = islandDuel
+      ? createIslandFight(islandDuel, controls)
+      : applyRematchVow(
+          applyCareerMorale(
+            withKameos(
+              createFight(selectedPlayer, selectedOpponent, {
+                formatId: selectedFormat,
+                mode: selectedMode === 'versus-rayxie' ? 'versus-local' : selectedMode,
+                environment,
+                controls: controls.schemesFor(
+                  selectedMode === 'versus-rayxie' ? 'versus-ai' : selectedMode,
+                  coarsePointer(),
+                ),
+              }),
+              kameos,
             ),
-          }),
-          kameos,
-        ),
-        $clashCareer,
-      ),
-      $clashCareer,
-    )
+            $clashCareer,
+          ),
+          $clashCareer,
+        )
     resetFightInputs()
     match.begin(state)
-    if (selectedMode === 'versus-rayxie') qwen.setEnabled(true, 'opponent')
-    if (state.mode !== 'training' && $clashCareer.appearance.intro === 'full') {
+    if (!islandDuel && selectedMode === 'versus-rayxie') qwen.setEnabled(true, 'opponent')
+    if (!islandDuel && state.mode !== 'training' && $clashCareer.appearance.intro === 'full') {
       const dialogue = introDialogue(state)
       if (dialogue) primeIntroSpeech(dialogue, language)
     }
@@ -204,7 +209,10 @@
     resetFightInputs()
   }
   const chooseAgain = () => leaveFight('characters')
-  const quitFight = () => leaveFight('')
+  const quitFight = () => {
+    if (islandDuel) window.location.replace(islandDuelReturn(islandDuel, state))
+    else leaveFight('')
+  }
   function leaveFight(destination: string) {
     pausePlan.clear()
     lessons.exit()
@@ -412,10 +420,12 @@
     selectedMode = draft.mode
     kameos = visibleFighters === null ? (draft.kameos ?? {}) : {}
     mounted = true
-    if (screen === 'battle' && !state) void goto($link('/fighting/options'), { replaceState: true })
     easterEggPreferences = readEasterEggPreferences()
     controls.load()
-    void replays.load()
+    if (islandDuel) prepareFight()
+    else if (screen === 'battle' && !state)
+      void goto($link('/fighting/options'), { replaceState: true })
+    if (!islandDuel) void replays.load()
     const stopPage = mountFightingPage({
       controls,
       school,
@@ -434,7 +444,7 @@
   })
 </script>
 
-<FightGameSeo {language} />
+{#if !islandDuel}<FightGameSeo {language} />{/if}
 <FightGameShell {language} {screen} playing={screen === 'battle' && Boolean(state)}>
   {#if screen !== 'battle' || !state}
     <FightLobby
@@ -479,6 +489,7 @@
       {practice}
       {replayActions}
       {audioSeek}
+      islandDuel={Boolean(islandDuel)}
       bind:easterEggPreferences
     />
   {/if}

@@ -73,10 +73,8 @@ function hatsuTarget(
 
 type Arena = { name: string; centre: Point; home: Point; pit?: Point; impact?: (started: number) => boolean }
 
-const practiceArena: Arena = { name: 'Hanzo', centre: duelCentre, home: opponentHome }
-
-export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () => void) {
-  let arena = practiceArena
+export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () => void,
+  arena: Arena = { name: 'Hanzo', centre: duelCentre, home: opponentHome }) {
   let view = waitingDuel
   let enemy = arena.home
   let enemyYaw = -0.5
@@ -105,9 +103,8 @@ export function makeDuel(onView: (state: DuelView) => void, interruptHatsu: () =
     change({ phase, guarding: false, hiddenAura: false, message })
   }
 
-  function start(position: Point, next: Arena = practiceArena) {
-    if (view.phase === 'active' || distance(position, next.centre) > challengeRange) return false
-    arena = next
+  function start(position: Point) {
+    if (view.phase === 'active' || distance(position, arena.centre) > challengeRange) return false
     enemy = arena.home
     started = Date.now()
     enemyYaw = bearing(enemy, position)

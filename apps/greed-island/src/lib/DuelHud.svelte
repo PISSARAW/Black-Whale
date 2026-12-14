@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { DuelView } from './duel'
+  import type { TourCharacter } from './tourCharacters'
 
   let {
     view,
@@ -11,9 +12,10 @@
     onGuard,
     onHatsu,
     readsGuard,
+    result = '',
   }: {
     view: DuelView
-    character: string
+    character: TourCharacter
     near: boolean
     onStart: () => void
     onLeave: () => void
@@ -21,6 +23,7 @@
     onGuard: (active: boolean) => void
     onHatsu: () => void
     readsGuard: boolean
+    result?: string
   } = $props()
 </script>
 
@@ -29,7 +32,7 @@
     {#if view.phase === 'active'}
       <div class="health">
         <div>
-          <label for="player-health">{character}</label>
+          <label for="player-health">{character.name}</label>
           <meter id="player-health" min="0" max="100" value={view.health}></meter>
         </div>
         <div>
@@ -53,12 +56,12 @@
       <div class="challenge">
         <div>
           <h2>{view.opponent ?? 'Hanzo'}</h2>
-          <p role="status">{view.message || 'Duel d’entraînement dans la prairie de Shiso.'}</p>
+          <p role="status">{view.message || result || 'Une manche de Clash dans la prairie de Shiso.'}</p>
         </div>
         {#if view.opponent !== 'Genthru' || view.phase !== 'won'}<button type="button" onclick={onStart}>
           {view.opponent === 'Genthru' ? 'Reprendre le duel contre Genthru' :
-            view.phase === 'waiting' ? 'Défier Hanzo' : 'Rejouer le duel'}
-          {#if view.opponent !== 'Genthru'}<kbd>E</kbd>{/if}
+            view.phase === 'waiting' && !result ? 'Défier Hanzo dans Clash' : 'Rejouer le duel dans Clash'}
+          {#if !view.opponent}<kbd>E</kbd>{/if}
         </button>{/if}
       </div>
     {/if}

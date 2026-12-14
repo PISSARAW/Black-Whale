@@ -3,6 +3,7 @@ import { offset } from './placeLayout'
 import type { UrbanWard } from './urbanPlans'
 
 const gap = 0.18
+export const urbanFloorRise = 2.38
 
 export type Area = { center: Point; width: number; depth: number; angle?: number; footpath?: true }
 export type UrbanLot = Area & {
@@ -18,6 +19,7 @@ export type UrbanLot = Area & {
   shell?: UrbanWard['plan']['roof']
   use?: 'home' | 'shop' | 'inn' | 'hall' | 'workshop'
   historic?: true
+  streetFront?: true
   entryRise?: number
 }
 

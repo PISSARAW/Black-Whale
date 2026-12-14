@@ -4,10 +4,14 @@ import { readFileSync, writeFileSync } from 'node:fs'
 export function installFreshProbe(filename) {
   const page = readFileSync(filename, 'utf8')
   const anchor = '  const useArtifact'
-  if (!page.includes(anchor)) throw new Error(`Point d’insertion absent · ${anchor}`)
+  const movement = '  function move(position: Point) {'
+  if (!page.includes(anchor) || !page.includes(movement)) throw new Error('Insertion de la sonde de terrain impossible.')
   const withImport = page.replace('<script lang="ts">', '<script lang="ts">\n  import { sceneArtifacts as auditSceneArtifacts } from "$lib/cards/effects/stage"')
-  writeFileSync(filename, withImport.replace(anchor, `  $effect(() => {
+  const withTrail = withImport.replace(movement, movement + '\n    auditTrail.push({ ...position })')
+  writeFileSync(filename, withTrail.replace(anchor, `  const auditTrail: Point[] = []
+  $effect(() => {
     Object.assign(window, { cardAudit: {
+      walked(start?: number) { return start === undefined ? auditTrail.length : auditTrail.slice(start) },
       status() {
         return {
           book: $state.snapshot(book), position: $state.snapshot(expedition.position),

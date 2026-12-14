@@ -27,28 +27,29 @@ export async function walkToSite(page, site, target) {
   await closeActivities(page)
   const before = await state(page)
   assert.equal(before.sector, undefined, 'Le trajet doit partir de l’île.')
+  const traceStart = await page.evaluate(() => window.cardAudit.walked())
   await selectWalkingDestination(page, site)
   const started = Date.now()
   let movedAt = started
   let last = before.position
-  let steps = 0
   while (Date.now() - started < 480_000 && Date.now() - movedAt < 25_000) {
     const current = await state(page)
     assert.equal(current.sector, undefined, 'Le repère a ouvert un secteur à distance.')
     const step = gap(last, current.position)
-    assert.ok(step < 14, `Saut de position de ${step.toFixed(2)} pendant la marche vers ${site}.`)
     if (step > 0.001) {
-      steps++
       movedAt = Date.now()
       last = current.position
     }
     if (gap(last, target) <= 0.4 && (current.site === site || current.entrance === site)) {
-      if (gap(before.position, target) > 4) assert.ok(steps > 2, 'Le trajet doit parcourir des positions intermédiaires.')
+      const trace = await page.evaluate((offset) => window.cardAudit.walked(offset), traceStart)
+      assert.ok(trace.every((point, index) => gap(point, trace[index - 1] ?? before.position) < 3),
+        `Déplacement brusque dans la trace de marche vers ${site}.`)
+      if (gap(before.position, target) > 4) assert.ok(trace.length > 10, 'Le trajet doit parcourir des positions intermédiaires.')
       if (current.entrance === site && current.site !== site) {
         await press(button(scene(page), /^Entrer ·/))
         assert.equal((await state(page)).sector, site)
       }
-      console.log(`À PIED · ${before.site ?? 'île'} → ${site} · ${steps} positions observées.`)
+      console.log(`À PIED · ${before.site ?? 'île'} → ${site} · ${trace.length} mises à jour de position, aucun saut.`)
       return
     }
     await delay(250)
@@ -155,14 +156,19 @@ async function buyTracking(page) {
   return false
 }
 
-export async function beatRazor(page, realtime = false) {
+export async function prepareRazor(page) {
   const court = (await activities(page)).getByRole('region', { name: 'Épreuve de Razor' })
   for (const label of ['Joueurs de Shiso · 6', 'Goreinu et Hisoka · 2', 'Équipe de Tsezguerra · 4', 'Défier les pirates',
     'Bloquer son bras au corps à corps', 'Corriger la trajectoire avec le Nen', 'Stabiliser le ballon avant le tir',
     'Dévier sa charge', 'Gon', 'Killua', 'Biscuit', 'Hisoka', 'Goreinu', 'Tsezguerra', 'Nina', 'Lio'])
     await press(button(court, label))
   await court.getByLabel('Joueur extérieur').selectOption('Lio')
-  await press(button(court, 'Lancer l’entre-deux'))
+  return court
+}
+
+export async function beatRazor(page, realtime = false) {
+  const court = await prepareRazor(page)
+  await press(button(court, 'Commandes tactiques'))
   if (realtime) {
     await beatLiveCourt(page, court)
     assert.ok((await state(page)).book.flags.includes('razor'))

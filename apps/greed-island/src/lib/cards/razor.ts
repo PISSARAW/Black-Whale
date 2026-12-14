@@ -75,6 +75,13 @@ function hit(match: Match, side: Side, player: string, message: string) {
   }
 }
 
+export function groundRazorHit(match: Match, side: Side, player: string) {
+  if (match.winner || !match[side].inside.includes(player)) return false
+  if (match[side].inside.length === 1) match[side].back = false
+  hit(match, side, player, `${display(match, player)} est touché. La balle tombe et ${display(match, player)} sort.`)
+  return true
+}
+
 export function attackPirates(match: Match, thrower: string, target: string, shot: Shot) {
   if (match.winner || match.rebound || match.ball !== 'challengers' ||
       ![...match.challengers.inside, ...match.challengers.outside].includes(thrower) ||

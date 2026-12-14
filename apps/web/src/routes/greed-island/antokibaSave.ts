@@ -8,6 +8,7 @@ import {
   type Gesture,
   type PlayableContest,
 } from './course'
+import { cityAccess, restoreCityPose, type CityPose } from './cityMap'
 import { restoreCardList, type CardListReading } from './cardList'
 import { restoreContact, type ContactSession } from './contact'
 import type { CheckpointData } from './contestCheckpoint'
@@ -31,6 +32,7 @@ export type AntokibaStage = (typeof storyStages)[number] | CalendarContest
 export type AntokibaSave = DiscoveryProgress & {
   stage: AntokibaStage
   distance: number
+  city: CityPose | null
   bookOpen: boolean
   practicedGain: boolean
   rewards: Record<CalendarContest, boolean>
@@ -52,8 +54,8 @@ export const emptyContestRewards = Object.fromEntries(
 ) as Record<CalendarContest, boolean>
 
 const storageKey = 'black-whale:greed-island'
-const version = 14
-const saveVersions = new Set<unknown>([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, version])
+const version = 16
+const saveVersions = new Set<unknown>([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, version])
 
 function isRecord(value: unknown): value is CheckpointData {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -109,10 +111,13 @@ export function readAntokibaSave(): AntokibaSave | null {
     const spells = restoreSpells(saved.spells)
     const rewards = restoreRewards(saved.rewards)
     const monthlyContest = isCalendarContest(saved.stage)
+    const distance = restoreDistance(saved.stage, saved.distance)
+    const city = restoreCityPose(saved.city)
     const watched = saved.stage === 'tournament' && saved.watched === true
     return {
       stage: saved.stage,
-      distance: restoreDistance(saved.stage, saved.distance),
+      distance,
+      city: city?.city === cityAccess(saved.stage, distance)?.city ? city : null,
       bookOpen: !monthlyContest && saved.bookOpen === true,
       practicedGain: saved.practicedGain === true,
       rewards,

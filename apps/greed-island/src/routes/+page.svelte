@@ -6,7 +6,7 @@
   import RewardCase from '$lib/cards/RewardCase.svelte'
   import BookDrawer from '$lib/cards/BookDrawer.svelte'
   import FieldControls from '$lib/cards/effects/FieldControls.svelte'
-  import { islandPlacement, placePendingArtifacts, nearestArtifact, sceneArtifacts, rivalSceneProps, type CardCue, type CardStage } from '$lib/cards/effects/stage'
+  import { islandPlacement, placePendingArtifacts, type CardCue, type CardStage } from '$lib/cards/effects/stage'
   import type { FieldProp } from '$lib/cards/effects/state'
   import CardActivities from '$lib/cards/CardActivities.svelte'
   import { keepMoving } from '$lib/cards/effects/encounters'
@@ -44,6 +44,9 @@
   import { cityAvenues } from '$lib/cityAvenues'
   import { portOffice } from '$lib/civicInteriors'
   import { recoverExpedition, persistExpedition } from '$lib/expeditionStorage'
+  import { outerCity } from '$lib/outerCities'
+  import { outerDistrictAt, outerGroundAt } from '$lib/outerCityWorld'
+  import { takeHanzoReturn } from '$lib/hanzoClash'
   import { ignoreGameKey, isEditing } from '$lib/gameKeys'
   import './island.css'
   import './interface.css'
@@ -60,6 +63,7 @@
   let sector = $state.raw<SectorEntry>()
   let ready = $state(false)
   let notice = $state('')
+  let duelMessage = $state('')
   let heading = $state(0)
   let title = $state<HTMLHeadingElement>()
   let playArea = $state<HTMLElement>()
@@ -89,8 +93,9 @@
   }
   let cardMessage = $state(''), cardSite = $state<string>(), clock = $state(Date.now())
   let book = $derived(expedition.book)
-  let artifacts = $derived(sceneArtifacts(book))
-  let nearArtifact = $derived(sector ? sectorArtifact : nearestArtifact(rivalSceneProps(artifacts, book, clock), expedition.position, distance))
+  let islandArtifact = $state.raw<FieldProp>()
+  let nearArtifact = $derived(sector ? sectorArtifact : islandArtifact)
+  let outer = $derived(outerGroundAt(expedition.position))
   let worldCity = $derived(cities.find(({ board }) => board === sectorEntry(localVisit ?? null)?.board)?.id ?? closestCity(expedition.position)?.id)
   let activeCity = $derived(
     sector ? cities.find(({ board }) => board === sector?.board)?.id : worldCity,
@@ -120,8 +125,9 @@
       ({ entry, point }) => entry === localVisit && distance(expedition.position, point) < 2.45,
     ),
   )
-  let locationName = $derived(sector?.name ?? interior ?? landmark?.label ?? ward?.name ?? place?.name ?? 'En exploration')
-  let region = $derived(!sector ? ward?.plan.name : undefined)
+  let outerName = $derived(outer && (outerDistrictAt(outer)?.name ?? outer.city.name))
+  let locationName = $derived(sector?.name ?? interior ?? outerName ?? landmark?.label ?? ward?.name ?? place?.name ?? 'En exploration')
+  let region = $derived(!sector ? (outer ? cities.find(({ id }) => id === outer?.city.town)?.name : ward?.plan.name) : undefined)
   let story = $derived(storyObjective(book, Boolean($competitionMember), worldQuiz, selection))
   let storyWaypoint = $derived(
     story.site === '85' && !expedition.bridgeOpen ? places.bridge :
@@ -167,16 +173,26 @@
   let action = $derived(entrance ? `Entrer · ${sectorEntry(entrance.entry)?.name}` : availableCard ? 'Fouiller le lieu' :
     canOpen ? bridgeAction : atClosedBridge ? 'Examiner le sceau' : '')
   onMount(() => {
-    expedition = recoverExpedition()
+    const url = new URL(window.location.href)
+    const duelReturn = takeHanzoReturn(url)
+    expedition = duelReturn?.expedition ?? recoverExpedition()
+    if (duelReturn) {
+      exploring = true
+      duelMessage = duelReturn.message
+    }
+    if (url.searchParams.has('hanzo-duel')) {
+      url.searchParams.delete('hanzo-duel')
+      url.searchParams.delete('clash-result')
+      void tick().then(() => replaceState(url, {}))
+    }
     selection = expedition.character ?? defaultCharacter.id
     cardSite = expedition.book.field.fields['repère-sort']
     ready = true
-    const requested = new URL(window.location.href).searchParams.get('secteur')
-    if (requested && (requested === portOffice.visit || sectorEntry(requested))) {
+    const requested = url.searchParams.get('secteur')
+    if (requested && (requested === portOffice.visit || sectorEntry(requested) || outerCity(requested))) {
       openSector(requested)
       exploring = true
     }
-
     function updateClock() {
       clock = Date.now()
       const elapsed = expire(book, clock)
@@ -240,7 +256,7 @@
   async function showExploration(active: boolean) {
     exploring = active
     heading = 0
-    if (!active) { feedback = undefined; fieldOpen = paused = false }
+    if (!active) { feedback = undefined; fieldOpen = paused = false; duelMessage = '' }
     await tick()
     title?.focus()
   }
@@ -358,14 +374,15 @@
   }
 
   function openSector(id: string) {
-    if (id !== portOffice.visit && !sectorEntry(id)) return
+    const city = outerCity(id)
+    if (id !== portOffice.visit && !sectorEntry(id) && !city) return
     if ((id === '85' || id === '87') && !expedition.bridgeOpen) {
       if (sector) void leaveSector()
       destination = { ...places.bridge }
       notice = 'Le passage vers le château est scellé.'
       return
     }
-    const point = visitDestination(id)
+    const point = city?.gate ?? visitDestination(id)
     if (point) {
       if (sector) void leaveSector()
       destination = { ...point }
@@ -428,7 +445,7 @@
 {#snippet siteCardActivities()}
   {#if liveSite || (!sector && !room && hasRoadOffers(book, expedition.position, clock))}
     <CardActivities {book} character={selection} site={liveSite ?? 'route'} position={expedition.position} city={activeCity} now={clock} {stage}
-      report={reportCard} {openBook} close={() => fieldOpen = false} leave={leaveByCard} startGenthru={() => scene?.startGenthru() ?? 'Rejoins la clairière en 3D.'} />
+      report={reportCard} {openBook} close={() => fieldOpen = false} leave={leaveByCard} startGenthru={() => scene?.startGenthru() ?? 'Rejoins la clairière en 3D.'} startRazor={(request) => scene?.startRazor(request, () => fieldOpen = false) ?? false} />
   {/if}
 {/snippet}
 {#snippet fieldControls()}
@@ -501,12 +518,12 @@
     {/key}
   {:else if exploring}
     <section class="island-panel" aria-label="Exploration de l’île" bind:this={playArea}>
-      <IslandScene
+      <IslandScene {duelMessage}
         bind:this={scene}
         bookOpen={bookOpen || fieldOpen || paused || book.outside}
         {fieldControls}
         {cardCue}
-        {nearArtifact}
+        bind:nearArtifact={islandArtifact}
         onArtifactUse={useArtifact}
         {character}
         {expedition}

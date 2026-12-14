@@ -2,7 +2,8 @@ import { shiso, type Point } from '../geography'
 import { distance } from '../terrain'
 import type { Book, Copy } from './book'
 import { cardsByNumber, catalogue, titleOf } from './catalogue'
-import { availableParticipant, cities, exchangeOpponent, exchangeSite, finds, participants, randomLandings } from './locations'
+import { availableParticipant, banditVillage, cities, exchangeOpponent, exchangeSite, finds, participants, portTown, randomLandings, rockyCamp, smallLake } from './locations'
+import { lakeRivalAnchor } from '../lakeTraffic'
 import { randomFrom } from './activities'
 import { rivalCity } from './rivalAgenda'
 import { rivalStops } from './rivalCircuit'
@@ -33,7 +34,10 @@ export type Choice = { id: string; name: string }
 export function cityFor(book: Book, id: string) {
   const person = participants.find((item) => item.id === id)
   const city = rivalCity(book, id, person?.city)
-  const place = city === 'start' ? { id: 'start', name: 'Shiso', point: shiso } : cities.find((item) => item.id === city)
+  const place = city === 'start'
+    ? { id: 'start', name: 'Shiso', point: shiso }
+    : [portTown, banditVillage, rockyCamp, smallLake, ...cities].find((item) => item.id === city)
+  if (place?.id === smallLake.id) return { ...place, point: lakeRivalAnchor(id) }
   const life = book.rivalLife
   if (place && life?.phase === 'walk') {
     const walking = rivalWalkPose(book, id)

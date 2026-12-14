@@ -1,16 +1,22 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { usesTouchLayout } from '../touchLayout'
 import { disposeMeshes } from './disposeMeshes'
 
-export function makeAtlasViewer(canvas: HTMLCanvasElement, model: THREE.Group) {
+export function makeAtlasViewer(
+  canvas: HTMLCanvasElement,
+  model: THREE.Group,
+  viewpoint: readonly [number, number, number] = [1, 0.72, 1.4],
+) {
   const bounds = new THREE.Box3().setFromObject(model)
   if (bounds.isEmpty()) throw new Error('Empty atlas scene')
   const sphere = bounds.getBoundingSphere(new THREE.Sphere())
   const radius = Math.max(sphere.radius, 0.1)
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false })
+  const touch = usesTouchLayout()
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !touch, alpha: false })
   // The portrait reuses its WebGL context when switching versions or Nen states.
   renderer.resetState()
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, touch ? 1 : 2))
   renderer.setClearColor('#162322')
   renderer.outputColorSpace = THREE.SRGBColorSpace
   const scene = new THREE.Scene()
@@ -22,15 +28,16 @@ export function makeAtlasViewer(canvas: HTMLCanvasElement, model: THREE.Group) {
   scene.add(key, fill)
 
   const camera = new THREE.PerspectiveCamera(42, 1, radius / 300, radius * 30)
-  camera.position.copy(sphere.center).addScaledVector(new THREE.Vector3(1, 0.72, 1.4), radius * 2)
+  const direction = new THREE.Vector3(...viewpoint).normalize()
+  camera.position.copy(sphere.center).addScaledVector(direction, radius * 2)
   const controls = new OrbitControls(camera, canvas)
+  if (touch) canvas.style.touchAction = 'pan-y'
   controls.target.copy(sphere.center)
   controls.enablePan = false
   controls.minPolarAngle = Math.PI / 12
   controls.maxPolarAngle = Math.PI * 0.49
   controls.minDistance = radius * 0.8
   controls.maxDistance = radius * 18
-  const direction = new THREE.Vector3(1, 0.72, 1.4).normalize()
   const horizontal = new THREE.Vector3(0, 1, 0).cross(direction).normalize()
   const vertical = direction.clone().cross(horizontal)
   let frame = 0

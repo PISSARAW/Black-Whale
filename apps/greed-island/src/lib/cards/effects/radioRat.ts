@@ -4,6 +4,7 @@ import { reward } from '../activities'
 import type { Book } from '../book'
 import type { SpellContext } from '../spellContext'
 import type { FieldProp } from './state'
+import { currentActorPosition } from './actorPositions'
 
 const armor: Point = { x: 140.4, y: 374.85 }
 const hidingPlace: Point = { x: 139.4, y: 371 }
@@ -15,12 +16,12 @@ function ratPending(book: Book) {
 }
 
 export function observeRadioRat(book: Book, position: Point, gyo: boolean) {
-  if (!gyo || book.outside || ratPending(book) || distance(position, armor) > 2.4) return
+  if (!gyo || book.outside || ratPending(book) || distance(position, currentActorPosition(book, 'rat-armure', armor)) > 2.4) return
   book.field.fields[revealed] = 'Oui'
 }
 
 export function radioRatTrace(book: Book, position: Point) {
-  if (book.field.fields[revealed] && !ratPending(book) && distance(position, armor) < 7) return label
+  if (book.field.fields[revealed] && !ratPending(book) && distance(position, currentActorPosition(book, 'rat-armure', armor)) < 7) return label
 }
 
 export function radioRatActors(book: Book): FieldProp[] {

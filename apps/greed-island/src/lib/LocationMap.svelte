@@ -7,10 +7,11 @@
   import { townPlans } from './urbanPlans'
   import type { PlaceId } from './island'
   import { distance, type Point } from './terrain'
+  import { usesTouchLayout } from './touchLayout'
 
   type GuidedArrival = ReturnType<typeof guidedMapArrival>
 
-  let { position, bridgeOpen, onWalk, onTravel, onSector, onLocalWalk, onTerrain, docked = false, guidedArrival }: {
+  let { position, bridgeOpen, onWalk, onTravel, onSector, onLocalWalk, onTerrain, docked = false, guidedArrival, panelOpen = $bindable(false) }: {
     position: Point
     bridgeOpen: boolean
     onWalk: (id: PlaceId) => void
@@ -20,10 +21,10 @@
     onTerrain?: (event: MouseEvent & { currentTarget: HTMLButtonElement }) => void
     docked?: boolean
     guidedArrival?: GuidedArrival
+    panelOpen?: boolean
   } = $props()
 
   let town = $state<string>()
-  let panelOpen = $state(false)
   let globalFor = $state<string>()
   let showCity = $derived(Boolean(town && globalFor !== town))
   let lastPosition: Point | undefined
@@ -41,7 +42,12 @@
     if (next === town) return
     town = next
     globalFor = undefined
-    panelOpen = true
+    if (!docked || !usesTouchLayout()) panelOpen = true
+  }
+
+  function chooseDestination<T>(action: ((destination: T) => void) | undefined, destination: T) {
+    if (docked && usesTouchLayout()) panelOpen = false
+    action?.(destination)
   }
 
   function updateTown(point: Point, arrival: GuidedArrival) {
@@ -86,16 +92,23 @@
   {/if}
   {#if town && showCity}
     {#key town}
-      <CityMap {town} {position} {bridgeOpen} onWalk={onLocalWalk} />
+      <CityMap {town} {position} {bridgeOpen} onWalk={(point) => chooseDestination(onLocalWalk, point)} />
     {/key}
   {:else}
-    <PlayableMap {position} {bridgeOpen} {onWalk} {onTravel} {onSector} {onTerrain} />
+    <PlayableMap {position} {bridgeOpen}
+      onWalk={(id) => chooseDestination(onWalk, id)}
+      onTravel={onTravel && ((id) => chooseDestination(onTravel, id))}
+      onSector={onSector && ((id) => chooseDestination(onSector, id))}
+      {onTerrain} />
   {/if}
 {/snippet}
 
 {#if docked}
   <details class="map-panel" class:city-panel={showCity} bind:open={panelOpen} data-map-controls>
-    <summary>{town ? cityPlanLabel(townPlans[town].name) : 'Carte de l’île'}</summary>
+    <summary>
+      {town ? cityPlanLabel(townPlans[town].name) : 'Carte de l’île'}
+      <span class="map-close-hint" aria-hidden="true">Fermer</span>
+    </summary>
     <div class="map-content">{@render content()}</div>
   </details>
 {:else}
@@ -103,6 +116,7 @@
 {/if}
 
 <style>
+  .map-close-hint { display: none; }
   .map-content { margin-top: 6px; border: 1px solid #e8d0a97a; border-radius: .5rem; background: #132120f5; color: #fff1d2; }
   .map-switch { padding: .45rem .6rem 0; }
   .map-switch button { font: inherit; font-size: .8rem; color: inherit; background: #293d37; border: 1px solid #818a75; border-radius: .3rem; padding: .3rem .5rem; cursor: pointer; }

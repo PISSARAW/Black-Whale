@@ -27,6 +27,7 @@ export type { FightInput } from './fightInputTypes'
 export { EMPTY_INPUT } from './fightInputTypes'
 
 export type FighterId =
+  | 'gon'
   | 'kurapika'
   | 'hisoka'
   | 'chrollo'

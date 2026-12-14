@@ -1,4 +1,5 @@
 import { verifyBomberChapter } from './check-bomber-chapter.mjs'
+import { verifyRemotePunch } from './check-remote-punch.mjs'
 import { verifyRivalCircuit, verifyRoadParley } from './check-rival-circuit.mjs'
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
@@ -432,6 +433,7 @@ try {
   await verifyRivalCircuit(load)
   await verifyRoadParley(load)
   await verifyBomberChapter(load)
+  await verifyRemotePunch(load)
   await verifyCardQuests(load, server)
   await verifyCardRules(load, rig)
   console.log('Refus, plafonds, échéances et combinaisons vérifiés.')

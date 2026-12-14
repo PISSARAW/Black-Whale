@@ -1,14 +1,17 @@
 import type { Book } from '../book'
 import { titleOf } from '../catalogue'
-import { availableParticipant, cities, exchangeOpponent, exchangeRivals, exchangeSite, participants } from '../locations'
+import { availableParticipant, banditVillage, cities, exchangeOpponent, exchangeRivals, exchangeSite, participants, portTown, rockyCamp, smallLake } from '../locations'
+import { lakeRivalAnchor } from '../../lakeTraffic'
 import { agendaPoint, rivalCity } from '../rivalAgenda'
 import { isRivalImposed } from '../spellContext'
 import { shiso } from '../../geography'
 import { worldSites } from '../../worldPassages'
 import { offset } from '../../placeLayout'
+import { portRivalAnchor } from '../../portTraffic'
 import { walkable, type Point } from '../../terrain'
 import { monsters } from './encounters'
 import { creatureTrialAnchor, creatureTrialProps } from './creatureTrials'
+import { currentActorPosition } from './actorPositions'
 import { radioRatActors } from './radioRat'
 import { rivalEncounterProps } from '../rivalLife'
 import { rivalWalkPose } from '../rivalWalking'
@@ -20,15 +23,25 @@ function actorPoint(point: Point) {
   return walkable(preferred, true) ? preferred : point
 }
 
-export function participantPosition(book: Book, id: string) {
+function participantAnchor(book: Book, id: string) {
   if (book.rivalMoves[id] === 'start') return actorPoint(shiso)
   const walking = rivalWalkPose(book, id)
   if (walking) return walking.point
   const fixed = agendaPoint(book, id)
   if (fixed) return fixed
   const person = participants.find((candidate) => candidate.id === id)
-  const city = cities.find((candidate) => candidate.id === rivalCity(book, id, person?.city))
+  const cityId = rivalCity(book, id, person?.city)
+  if (cityId === portTown.id) return portRivalAnchor
+  if (cityId === smallLake.id) return lakeRivalAnchor(id)
+  const local = [banditVillage, rockyCamp].find(({ id }) => id === cityId)
+  if (local) return local.point
+  const city = cities.find((candidate) => candidate.id === cityId)
   return city && actorPoint(worldSites.get(city.id) ?? city.point)
+}
+
+export function participantPosition(book: Book, id: string) {
+  const anchor = participantAnchor(book, id)
+  return anchor && currentActorPosition(book, id, anchor)
 }
 
 function watchedPages(book: Book, id: string) {
@@ -41,7 +54,7 @@ function participantsOnIsland(book: Book): FieldProp[] {
   if (book.field.fields.isolement) return []
   return participants.flatMap((person, index) => {
     if (exchangeOpponent(person.id) && !book.rivalMoves[person.id]) return []
-    const point = participantPosition(book, person.id)
+    const point = participantAnchor(book, person.id)
     if (!point || !availableParticipant(book, person.id, Date.now())) return []
     return [
       {

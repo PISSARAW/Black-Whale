@@ -5,7 +5,6 @@ import {
   lakeOverlook,
   limeiro,
   masadora,
-  rockyArea,
   shiso,
   type Point,
 } from '../geography'
@@ -13,6 +12,7 @@ import { mapPlaces, places } from '../island'
 import { offset } from '../placeLayout'
 import { worldTrails } from '../worldPassages'
 import { sectorEntrances } from '../sectorEntrances'
+import { rockyOutcrops } from '../rockyOutcrops'
 import { coastDistance } from '../terrainField'
 import { dock } from '../portDock'
 import { fountainCenter } from '../terrainModels'
@@ -24,7 +24,7 @@ import { markAtlasModel } from './atlasPlacement'
 import { addTrailSigns } from './trailSigns'
 import { buildShisoTrailArrival } from './shisoTrailArrival'
 import { box, guideSign } from './props'
-import { oceanLevel, seededRandom, worldPoint } from './terrainSurface'
+import { oceanLevel, worldPoint } from './terrainSurface'
 
 const stone = new THREE.MeshStandardMaterial({
   color: '#988776',
@@ -94,21 +94,15 @@ function heartBalloon(scene: THREE.Scene) {
 }
 
 function rockyPass(scene: THREE.Scene) {
-  const random = seededRandom(841)
   const geometry = new THREE.DodecahedronGeometry(1, 0)
-  for (const side of [-1, 1]) {
-    for (let index = 0; index < 17; index++) {
-      const at = offset(rockyArea, side * (3.3 + random() * 5), (index - 8) * 1.05)
-      if (coastDistance(at) < 1) continue
-      const peak = new THREE.Mesh(geometry, stone)
-      const height = 1.6 + random() * 4.3
-      peak.position.copy(worldPoint(at))
-      peak.position.y += height * 0.41
-      peak.scale.set(1 + random() * 1.8, height, 1 + random() * 2.1)
-      peak.rotation.y = random() * Math.PI
-      peak.castShadow = true
-      scene.add(peak)
-    }
+  for (const { point, width, height, depth, yaw } of rockyOutcrops()) {
+    const peak = new THREE.Mesh(geometry, stone)
+    peak.position.copy(worldPoint(point))
+    peak.position.y += height * 0.41
+    peak.scale.set(width, height, depth)
+    peak.rotation.y = yaw
+    peak.castShadow = true
+    scene.add(peak)
   }
 }
 

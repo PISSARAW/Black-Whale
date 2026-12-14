@@ -1,0 +1,54 @@
+import { error, fail, type Actions, type ServerLoad } from '@sveltejs/kit'
+import { directory, privateHeaders, reader } from '$lib/server/community/reader'
+import { claim, follow, profileState, vote } from '$lib/server/community/store'
+import { rateLimit } from '$lib/server/rateLimit'
+
+async function lookup(url: URL, cookies: Parameters<typeof reader>[0], slug?: string) {
+  const { chapter, profiles } = await directory(url, cookies)
+  const profile = profiles.find((p) => p.slug === slug)
+  if (!profile) error(404, 'Profile unavailable')
+  return { chapter, profile }
+}
+
+export const load = (async ({ url, params, cookies, setHeaders }) => {
+  setHeaders(privateHeaders)
+  const { chapter, profile } = await lookup(url, cookies, params.slug)
+  const state = await profileState(profile, reader(cookies)).catch(() => null)
+  return { chapter, profile, state }
+}) satisfies ServerLoad
+
+const operations = new Set([
+  'yes',
+  'no',
+  'clear',
+  'start',
+  'submit',
+  'cancel',
+  'follow',
+  'unfollow',
+  'subscribe',
+  'unsubscribe',
+])
+
+export const actions = {
+  default: async ({ url, params, cookies, request, getClientAddress }) => {
+    if (!rateLimit('theory-write:' + getClientAddress(), 30, 60000).allowed)
+      return fail(429, { busy: true })
+    const form = await request.formData()
+    const op = String(form.get('op'))
+    if (!operations.has(op)) error(400, 'Unknown operation')
+    const { profile } = await lookup(url, cookies, params.slug)
+    const visitor = reader(cookies, true)!
+    if (op === 'subscribe' || op === 'unsubscribe') {
+      await follow(visitor, 'creator/' + profile.slug, op === 'subscribe')
+      return { ok: true }
+    }
+    const item = profile.items.find((row) => row.edition === form.get('edition'))
+    if (!item) error(404, 'Theory unavailable')
+    if (op === 'follow' || op === 'unfollow')
+      await follow(visitor, 'theory/' + item.id, op === 'follow')
+    else if (['yes', 'no', 'clear'].includes(op)) await vote(visitor, item.edition, op)
+    else await claim(visitor, item, op)
+    return { ok: true }
+  },
+} satisfies Actions

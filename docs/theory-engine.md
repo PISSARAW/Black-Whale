@@ -157,3 +157,37 @@ Ces annotations doivent être revues pour chaque nouvelle version.
 
 Les autres liens proviennent des conditions nécessaires du P3, des personnages
 et des thèmes du registre. Leur présence ne change pas la plausibilité.
+
+## P5 — Communauté
+
+Le répertoire `/theories/community` regroupe les fiches visibles au chapitre
+choisi par plateforme et nom de la première source. Les profils publics
+`/theories/creators/[slug]` conservent les crédits des reprises. Deux comptes
+homonymes sur la même plateforme peuvent être regroupés. Vérifier les crédits
+avant publication et créer une nouvelle version en cas de changement de source.
+
+Le classement exige trois fiches tranchées par profil et divise le nombre
+de confirmations par le total des confirmations et réfutations. Une seule
+version par fiche est comptée au chapitre consulté. Le classement mesure les
+résultats du corpus recensé, y compris les reprises. Les votes du public
+ne modifient ni la plausibilité ni le classement.
+
+Au premier envoi, le navigateur reçoit un cookie aléatoire HttpOnly
+`theoryVisitor` valable un an. Sa seule empreinte identifie les choix en base.
+Chaque vote porte sur une version et peut être modifié ou retiré. Le suivi
+d’une fiche couvre aussi ses futures versions. Suivre un profil ajoute ses
+fiches au même fil, sans doublons ni envoi de courriel. Effacer le cookie
+fait perdre l’accès à ces choix sans effacer les lignes en base. Ce dispositif
+ne garantit pas un vote unique par personne.
+
+Pour revendiquer une version, générer un code sur sa fiche, le publier depuis
+le compte source puis demander une vérification. Dans l’administration
+`/theory-claims`, ouvrir la source et vérifier que le code exact figure sur
+la publication ou le profil du compte crédité. Refuser un code déposé par
+un autre compte en commentaire. L’approbation, révocable, atteste du contrôle
+du compte source pour cette version. Elle ne confère aucun droit d’édition
+et ne certifie ni la paternité de l’idée ni sa véracité.
+
+Au déploiement, appliquer la migration Prisma
+`20261214000100_theory_community` avec `prisma migrate deploy` depuis
+`packages/database` et régénérer le client pour les deux applications.

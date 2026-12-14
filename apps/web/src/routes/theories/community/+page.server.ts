@@ -1,0 +1,22 @@
+import type { ServerLoad } from '@sveltejs/kit'
+import { directory, privateHeaders, reader } from '$lib/server/community/reader'
+import { follows } from '$lib/server/community/store'
+
+export const load = (async ({ url, cookies, setHeaders }) => {
+  setHeaders(privateHeaders)
+  const { chapter, profiles } = await directory(url, cookies)
+  const targets = await follows(reader(cookies)).catch(() => null)
+  const creators = profiles.map(({ items, ...person }) => ({
+    ...person,
+    count: items.length,
+    following: targets?.includes('creator/' + person.slug) ?? false,
+  }))
+  const feed = profiles
+    .flatMap((p) =>
+      p.items.filter(
+        (item) => targets?.includes('creator/' + p.slug) || targets?.includes('theory/' + item.id),
+      ),
+    )
+    .sort((a, b) => b.changed - a.changed)
+  return { chapter, creators, feed, offline: targets === null }
+}) satisfies ServerLoad

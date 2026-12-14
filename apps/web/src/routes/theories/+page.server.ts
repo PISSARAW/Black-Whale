@@ -1,3 +1,4 @@
+import { creatorSlug } from '$lib/server/community/profiles'
 import { theoryArchive } from '$lib/server/theories/archive'
 import { historyAt } from '$lib/server/theories/history'
 import { error, type ServerLoad } from '@sveltejs/kit'
@@ -18,6 +19,9 @@ export const load = (async ({ cookies, url, setHeaders }) => {
   const query = (url.searchParams.get('q') ?? '').trim().slice(0, 100)
   const visible = registryAt(theories, chapter, query)
   const archive = await theoryArchive()
-  const entries = visible.map((entry) => historyAt(archive, entry, chapter))
+  const entries = visible.map((entry) => ({
+    ...historyAt(archive, entry, chapter),
+    creator: creatorSlug(entry.current.sources[0]),
+  }))
   return { max, chapter, query, entries }
 }) satisfies ServerLoad

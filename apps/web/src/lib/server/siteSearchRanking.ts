@@ -48,7 +48,6 @@ function relevance(doc: SearchDocument, query: string, terms: string[]): number 
   const text = foldSearch(doc.text)
   const prefix = titleScore(doc, query)
   if (prefix) return prefix
-  if (!terms.length) return 1
   const hits = terms.map((term) => (title.includes(term) ? 8 : Number(text.includes(term))))
   const matched = hits.filter(Boolean).length
   if (!matched) return 0
@@ -75,7 +74,12 @@ export function rankSearchDocuments(
     )
     .filter((doc) => options.intent.kind === 'all' || doc.kind === options.intent.kind)
     .filter((doc) => options.intent.category === 'none' || doc.category === options.intent.category)
-    .map((doc) => ({ doc, score: relevance(doc, options.query, terms) }))
+    .map((doc) => ({
+      doc,
+      score: terms.length
+        ? relevance(doc, options.query, terms)
+        : titleScore(doc, options.query) || 1,
+    }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title))
   return {

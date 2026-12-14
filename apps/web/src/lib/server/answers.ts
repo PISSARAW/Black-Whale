@@ -166,7 +166,7 @@ export async function answer(q: Question, locale: Locale) {
   const chapter = Math.min(latestChapter, q.cap ?? latestChapter)
   const scope = {
     chapter,
-    since: q.since ?? (q.kind === 'event' ? q.requested : undefined) ?? 0,
+    since: q.since ?? 0,
     query: q.terms.join(' '),
     actor: '',
     room: '',

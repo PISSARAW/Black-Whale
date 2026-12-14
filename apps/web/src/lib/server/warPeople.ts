@@ -1,5 +1,5 @@
 import { readDataFile } from './data-files'
-import { readIdentityRevealChapter } from './character-visibility'
+import { readIdentityRevealChapter, readCharacterCatalogue } from './character-visibility'
 import { relations } from './warRelations'
 import { foldSearch } from '$lib/search/text'
 import type { Locale } from '$lib/i18n/config'
@@ -33,10 +33,9 @@ function chapterNumber(id?: string) {
 }
 
 export async function visiblePeople(chapter: number) {
-  const people = await readDataFile<Person[]>('characters/characters.json')
+  const people = await readCharacterCatalogue<Person>()
   return people.filter(
     (person) =>
-      person.canonicalName &&
       chapterNumber(person.firstAppearanceChapterId) <= chapter &&
       (readIdentityRevealChapter(person) ?? 0) <= chapter,
   )

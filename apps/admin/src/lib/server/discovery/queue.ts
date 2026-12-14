@@ -1,3 +1,4 @@
+import { automatic } from './drafts'
 import { theories } from '../../../../../web/src/lib/server/theories/catalog'
 import { getPrisma } from '../db'
 import { log } from '../log'
@@ -51,6 +52,8 @@ export async function scan(env: Config, now = Date.now()) {
   if (!lock.count) return false
   await cleanup(now)
   const reports = await Promise.all(jobs.map(ingest))
+  const ai = await automatic(env).catch(() => 'IA (échec)')
+  if (ai) reports.push(ai)
   const report = reports.join(' · ') || 'Aucune source configurée'
   await db.theoryScan.update({ where: { slot }, data: { report } })
   log.info('Theory discovery', { report })

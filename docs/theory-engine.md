@@ -245,3 +245,52 @@ Classer chaque piste dans « À rédiger » ou « Écartées ». Pour la publier
 vérifier le lien et l’attribution, reprendre la référence fournie par la file,
 puis suivre la procédure du registre éditorial. Seule une fiche intégrée au
 catalogue après revue peut apparaître dans les profils et le moteur de scores.
+
+## P7 — Brouillons IA dans la file de revue
+
+L’administration peut préparer un brouillon privé par piste dans
+`/theory-inbox`. L’extrait vient du titre ou du texte saisi par la rédaction.
+Relire la publication originale avant toute attribution. Le service ne
+télécharge ni vidéo ni fil de discussion.
+
+### Mise en service
+
+1. Appliquer la migration `20261214000300_theory_analysis` depuis
+   `packages/database` avec `prisma migrate deploy`, puis régénérer Prisma
+   et reconstruire l’administration avec le catalogue du voyage.
+2. Configurer `THEORY_OLLAMA_URL` avec l’adresse de base du serveur privé
+   accessible depuis le conteneur admin, puis `THEORY_OLLAMA_MODEL`. Si le
+   serveur exige un jeton, renseigner `THEORY_OLLAMA_TOKEN` sans préfixe.
+   Les paramètres des autres applications restent indépendants.
+3. Recréer le service et tester une piste à la demande. Fournir un résumé
+   autorisé de 3 000 caractères maximum, sans données privées. Choisir
+   un chapitre du voyage dans la limite de lecture de l’administration.
+4. Activer éventuellement `THEORY_AI_AUTO=true` avec `THEORY_DISCOVERY=true`.
+   À chaque passage du P6, cinq titres YouTube ou Reddit en attente au maximum
+   sont analysés au dernier chapitre disponible, en commençant par les plus
+   récents. Pour X et Discord, saisir un résumé autorisé à la demande.
+
+### Interprétation et contrôle
+
+La recherche par mots sélectionne au plus dix scènes sourcées du catalogue
+et douze personnages mentionnés dont l’identité est déjà révélée. Les titres
+et résumés des scènes sont en anglais. Des traductions ou des pseudonymes
+peuvent empêcher une correspondance. Les textes de fans peuvent eux-mêmes
+contenir des spoilers. La limite de chapitre filtre les archives et masque
+les brouillons préparés au-delà de cette limite.
+
+Ollama reçoit le texte et cette sélection. Il propose au plus trois hypothèses,
+un moyen de les vérifier et jusqu’à quatre scènes par hypothèse. Les extraits
+doivent se retrouver dans le texte fourni. Le serveur vérifie les identifiants
+et recalcule la plausibilité avec le barème du registre. Seuls les indices
+favorables et les objections comptent. Le contexte seul laisse le score vide.
+Une même scène ne compte qu’une fois et le modèle ne peut ni confirmer ni
+réfuter définitivement une théorie. Vérifier la pertinence des rapprochements
+et les positions avant de préparer la fiche bilingue.
+
+Un échec du modèle ou une réponse invalide conserve le brouillon précédent.
+Si une scène citée change, relancer l’analyse pour obtenir un nouveau brouillon.
+Effacer le brouillon empêche sa recréation automatique. La rédaction peut
+toujours le régénérer à la demande sur une piste active. Les extraits et
+interprétations expirent avec la piste. Aucune analyse ne modifie les scores
+publics, les profils ou le classement.

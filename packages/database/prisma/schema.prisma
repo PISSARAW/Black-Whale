@@ -773,6 +773,7 @@ model TheoryClaim {
 }
 
 model TheoryCandidate {
+  analysis  String?
   key       String   @id
   platform  String
   url       String

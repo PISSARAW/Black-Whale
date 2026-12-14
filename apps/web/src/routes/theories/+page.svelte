@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FollowProject from '$lib/components/FollowProject.svelte'
   import EvidenceLinks from './EvidenceLinks.svelte'
   import { locale, link } from '$lib/i18n'
   import type { PageData } from './$types'
@@ -273,6 +274,7 @@
         : 'No entries match this search at this chapter.'}
     </p>
   {/each}
+  <FollowProject placement="theories" />
 </section>
 
 <style>

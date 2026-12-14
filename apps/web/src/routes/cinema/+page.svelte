@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FollowProject from '$lib/components/FollowProject.svelte'
   import { onMount } from 'svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { link as localizedLink, locale } from '$lib/i18n'
@@ -105,6 +106,7 @@
         <CinemaCard {film} status={data.availability[film.slug]} />
       {/each}
     </div>
+    {#if featured}<FollowProject placement="catalogue" />{/if}
     <p class="cinema-notice">{copy.notice}</p>
   </section>
 </div>

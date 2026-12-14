@@ -1,3 +1,4 @@
+import { journeyDocuments } from './journeys'
 import { directoryChapter, nameVariants, translatedQueries } from './readingGuide'
 import { questionDocuments } from './voyageQuestions'
 import { voyageNotes, voyagePath } from './voyageNotes'
@@ -175,6 +176,7 @@ async function buildSearchCatalog() {
     documents: [
       ...searchPages(),
       ...questionDocuments(),
+      ...journeyDocuments(),
       ...caseEntries.map(({ titleFr, ...entry }) =>
         document({ ...entry, kind: 'page' }, { titleFr, dated: true }),
       ),

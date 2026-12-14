@@ -1,3 +1,5 @@
+import { readableEvent } from '$lib/server/eventReveals'
+import { forkEvent } from '$lib/server/forkEvent'
 import { localizedLoad } from '$lib/server/localized-load'
 import { fail, redirect } from '@sveltejs/kit'
 import { listCanonicalEvents, projectMapScene } from '@black-whale/canon-engine'
@@ -67,26 +69,26 @@ function simulationActionFailure(error: unknown, cap: number | undefined, fallba
 /** Whether the event exists on the whale and sits within the reader's cap. */
 async function visibleFork(eventId: string, spoilerLimit: number | undefined): Promise<boolean> {
   if (!eventId) return false
-  return Boolean(
-    await prisma.narrativeEvent.findFirst({
-      where: {
-        id: eventId,
-        occursOnBlackWhale: true,
-        ...(spoilerLimit === undefined ? {} : { chapter: { number: { lte: spoilerLimit } } }),
-      },
-      select: { id: true },
-    }),
-  )
+  const row = await prisma.narrativeEvent.findFirst({
+    where: {
+      id: eventId,
+      occursOnBlackWhale: true,
+      ...(spoilerLimit === undefined ? {} : { chapter: { number: { lte: spoilerLimit } } }),
+    },
+    select: { sourceId: true },
+  })
+  return row !== null && readableEvent(row.sourceId, spoilerLimit)
 }
 
 export const load: PageServerLoad = localizedLoad(
   async ({ url, cookies }: Parameters<PageServerLoad>[0]) => {
     const cap = readSpoilerLimit(cookies)
-    const [events, locationRows, visibility] = await Promise.all([
+    const [canonicalEvents, locationRows, visibility] = await Promise.all([
       listCanonicalEvents(prisma, cap),
       prisma.location.findMany({ where: locationSpoilerWhere(cap), orderBy: { name: 'asc' } }),
       loadSimulationVisibility(cap),
     ])
+    const events = canonicalEvents.filter((event) => readableEvent(event.sourceId, cap))
     const locations = locationRows as unknown as Location[]
     const abilities = nenRuntime
       .listRunnableAbilities()
@@ -110,6 +112,7 @@ export const load: PageServerLoad = localizedLoad(
       targetId: null,
     }
     const base = {
+      selectedForkId: forkEvent(events, url.searchParams, cap),
       events: events.map(({ id, title, sequence, chapter }) => ({
         id,
         title,

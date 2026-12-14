@@ -113,7 +113,9 @@
           <span class="record-label">{$t.home.latestChapter}</span>
           <span class="record-body">
             <strong>{data.latestChapter.number} · {data.latestChapter.title}</strong>
-            <small>{$t.home.published(formatDate(data.latestChapter.date))}</small>
+            {#if data.latestChapter.date}
+              <small>{$t.home.published(formatDate(data.latestChapter.date))}</small>
+            {/if}
           </span>
         </a>
       {/if}

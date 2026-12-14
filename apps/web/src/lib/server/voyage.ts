@@ -111,7 +111,7 @@ function otherCredits(people: Character[], number: number, excluded: Set<string>
   return credits
 }
 
-async function visibleRecords(reader: Reader, only?: number) {
+export async function visibleRecords(reader: Reader, only?: number) {
   const [chapters, people] = await Promise.all([
     readDataFile<Chapter[]>('chapters/chapters.json'),
     readDataFile<Character[]>('characters/characters.json'),

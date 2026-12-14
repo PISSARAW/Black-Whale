@@ -10,6 +10,7 @@ function jar(initial: Record<string, string>) {
   const store = new Map(Object.entries(initial))
   const cookies = {
     get: (name: string) => store.get(name),
+    getAll: () => Array.from(store, ([name, value]) => ({ name, value })),
     set: (name: string, value: string) => void store.set(name, value),
     delete: (name: string) => void store.delete(name),
   } as unknown as Cookies
@@ -43,7 +44,7 @@ async function post(fields: Record<string, string>, initial: Record<string, stri
 describe('POST /spoiler-limit', () => {
   it('stores the cap the reader submitted', async () => {
     const { cookies, store } = await post({ chapter: '370', redirectTo: '/timeline' })
-    expect(store.get(SPOILER_COOKIE)).toBe('370')
+    expect([...store.values()]).toEqual(['370'])
     expect(readSpoilerLimit(cookies)).toBe(370)
   })
 
@@ -85,6 +86,60 @@ describe('POST /spoiler-limit', () => {
   it('retires the legacy cookie when a new cap is set', async () => {
     const { store } = await post({ chapter: '380', redirectTo: '/' }, { [LEGACY_COOKIE]: '350' })
     expect(store.has(LEGACY_COOKIE)).toBe(false)
-    expect(store.get(SPOILER_COOKIE)).toBe('380')
+    expect([...store.values()]).toEqual(['380'])
   })
+})
+
+describe('overlapping spoiler choices', () => {
+  it.each([
+    ['419', '368', 368],
+    ['', '359', 359],
+    ['369', '', undefined],
+    ['0', '400', 400],
+  ] as const)(
+    'keeps the later choice when %s arrives after %s',
+    async (first, second, expected) => {
+      const prior = Object.fromEntries((await post({ chapter: '360' })).store)
+      const [older, newer] = await Promise.all([
+        post({ chapter: first }, prior),
+        post({ chapter: second }, prior),
+      ])
+      // Both POSTs sent the same prior cookies. Replay their Set-Cookie headers in either order.
+      for (const [a, b] of [
+        [older, newer],
+        [newer, older],
+      ]) {
+        const replay = Object.fromEntries([...a.store, ...b.store])
+        expect(readSpoilerLimit(jar(replay).cookies)).toBe(expected)
+        const next = await post({ chapter: '371' }, replay)
+        expect(readSpoilerLimit(next.cookies)).toBe(371)
+        expect(next.store.size).toBe(1)
+      }
+    },
+  )
+})
+
+it('assigns the revision before a slow form body is decoded', async () => {
+  const older = jar({})
+  let finish!: (value: FormData) => void
+  const body = new Promise<FormData>((resolve) => {
+    finish = resolve
+  })
+  const pending = POST({ cookies: older.cookies, request: { formData: () => body } } as never)
+  const newer = await post({ chapter: '365' })
+  const form = new FormData()
+  form.set('chapter', '420')
+  finish(form)
+  await expect(pending).rejects.toMatchObject({ status: 303 })
+  const combined = Object.fromEntries([...newer.store, ...older.store])
+  expect(readSpoilerLimit(jar(combined).cookies)).toBe(365)
+})
+
+it('ignores malformed revisions and limits without widening an existing cap', () => {
+  const { cookies } = jar({
+    [SPOILER_COOKIE]: '360',
+    [SPOILER_COOKIE + '_bad']: 'clear',
+    [SPOILER_COOKIE + '_1900000000000000']: 'Infinity',
+  })
+  expect(readSpoilerLimit(cookies)).toBe(360)
 })

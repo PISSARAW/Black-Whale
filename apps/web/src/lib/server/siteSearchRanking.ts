@@ -40,7 +40,7 @@ function searchFields(doc: SearchDocument) {
   const cached = searchable.get(doc)
   if (cached) return cached
   const titles = [doc.titleEn, doc.titleFr, ...(doc.aliases ?? [])].map(foldSearch)
-  const fields = { titles, title: titles.slice(0, 2).join(' '), text: foldSearch(doc.text) }
+  const fields = { titles, title: titles.join(' '), text: foldSearch(doc.text) }
   searchable.set(doc, fields)
   return fields
 }
@@ -49,10 +49,18 @@ export function exactTitle(doc: SearchDocument, normalized: string) {
   return searchFields(doc).titles.includes(normalized)
 }
 
+// A model may translate the terms or infer a different filter. Keep literal
+// matches for fragments of translated questions and alternate spellings.
+export function partialAlias(doc: SearchDocument, normalized: string) {
+  if (!doc.aliases?.length || normalized.length < 2) return false
+  if (doc.kind !== 'character' && !doc.id.startsWith('chapter:')) return false
+  return searchFields(doc).titles.some((title, index) => index >= 2 && title.includes(normalized))
+}
+
 function titleScore(doc: SearchDocument, exact: string) {
   const { titles } = searchFields(doc)
   if (exact && titles.includes(exact)) return 1000
-  if (exact && (titles[0].startsWith(exact) || titles[1].startsWith(exact))) {
+  if (exact && titles.some((title) => title.startsWith(exact))) {
     if (doc.kind === 'character') return 500
     if (doc.id.startsWith('chapter:') || doc.id.startsWith('film:')) return 400
     return 200

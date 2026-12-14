@@ -32,6 +32,11 @@
           >{$locale === 'fr' ? 'Le Black Whale en 12 langues' : 'Black Whale in 12 languages'}</a
         >
       </li>
+      <li>
+        <a href={$link('/cite')}
+          >{$locale === 'fr' ? 'Citer le Black Whale' : 'Citing the Black Whale'}</a
+        >
+      </li>
       <li><a href={$link(GUIDE_PATH)}>{guideLabel[$locale]}</a></li>
       <li>
         <a href={$link(DISCOVERY_PATH)}

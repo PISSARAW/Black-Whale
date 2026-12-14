@@ -1,0 +1,195 @@
+.greed-island {
+  --island-ink: #f8edda;
+  --island-muted: #d3c8b7;
+  --island-accent: #ecc685;
+  margin: 0 auto;
+  max-width: 77rem;
+  padding: clamp(0.65rem, 3vw, 2rem);
+  color: var(--island-ink);
+}
+
+.greed-island h1,
+.greed-island h2 {
+  margin: 0;
+  color: inherit;
+  font-family: Georgia, serif;
+  font-weight: normal;
+  line-height: 1.08;
+}
+
+.greed-island h1 {
+  font-size: clamp(2rem, 6vw, 4.1rem);
+}
+.greed-island h2 {
+  font-size: clamp(1.35rem, 3vw, 2.25rem);
+}
+.greed-island h1 em,
+.island-marker {
+  color: var(--island-accent);
+}
+
+.island-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.greed-island p {
+  margin: 0.5rem 0;
+  max-width: 47ch;
+  color: var(--island-muted);
+}
+
+.island-stage {
+  display: flex;
+  align-items: end;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(29rem, 65svh, 43rem);
+  border: 1px solid #ffffff36;
+  border-radius: 0.85rem;
+  padding: clamp(0.65rem, 2vw, 1.25rem);
+}
+
+.island-hud {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: grid;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #ffffff40;
+  border-radius: 0.4rem;
+  background: #17191f;
+  font-size: 0.82rem;
+}
+
+.island-hud progress {
+  width: 7rem;
+  height: 0.4rem;
+  accent-color: var(--island-accent);
+}
+
+.island-panel {
+  z-index: 1;
+  width: min(100%, 30rem);
+  padding: clamp(0.8rem, 2vw, 1.25rem);
+  border: 1px solid #ffffff40;
+  border-radius: 0.65rem;
+  background: #181b23f5;
+}
+
+.island-walk-panel {
+  width: fit-content;
+}
+.island-panel:focus {
+  outline: none;
+}
+.island-marker {
+  display: inline-block;
+  font-size: 0.82rem;
+  margin-bottom: 0.3rem;
+}
+
+.island-primary,
+.island-quiet {
+  min-height: 2.75rem;
+  margin-top: 0.3rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--island-accent);
+  border-radius: 0.4rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+.island-primary {
+  background: var(--island-accent);
+  color: #242025;
+}
+.island-quiet {
+  background: #252633;
+  color: var(--island-accent);
+}
+.greed-island button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.greed-island button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.island-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.island-tell {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3rem;
+}
+.island-hand {
+  font-size: 1.8rem;
+}
+.island-slot {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.65rem 0;
+  border: 1px dashed #aa947c;
+  border-radius: 0.45rem;
+  padding: 0.75rem;
+  background: #252633;
+}
+.island-slot span {
+  font-size: 0.8rem;
+  color: var(--island-muted);
+}
+.island-slot.island-owned {
+  border-style: solid;
+  border-color: var(--island-accent);
+  background: #3b302b;
+}
+.island-owned strong,
+.greed-island .island-gain {
+  color: var(--island-accent);
+}
+.island-sources {
+  margin-top: 1rem;
+  color: var(--island-muted);
+}
+.island-sources summary {
+  width: fit-content;
+  cursor: pointer;
+}
+.island-sources ul {
+  padding-inline-start: 1.2rem;
+}
+.island-sources a {
+  color: var(--island-accent);
+}
+
+@media (max-width: 37rem) {
+  .island-stage {
+    min-height: 29rem;
+  }
+  .island-walk-panel {
+    width: 100%;
+  }
+}
+
+.island-select {
+  display: block;
+  max-width: 100%;
+  margin: 0.3rem 0;
+  padding: 0.5rem;
+  color: inherit;
+  background: #252633;
+  border: 1px solid var(--island-muted);
+  border-radius: 0.4rem;
+  font: inherit;
+}

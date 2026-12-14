@@ -1,3 +1,7 @@
+import { FILMS, filmPath } from '$lib/cinema/catalog'
+import { warPages } from '$lib/war/pages'
+import { TOUR_MODE_PATHS } from '$lib/tour/modePaths'
+import guide from '../../routes/guide/+page.svelte?raw'
 import { describe, it, expect, vi } from 'vitest'
 import { foldSearch } from '$lib/search/text'
 import { SITE_URL } from '$lib/seo/config'
@@ -18,6 +22,19 @@ import { readDataFile } from './data-files'
 import { discoveryGuides, fullDiscoveryDocument } from './discovery-documents'
 import { GET as sitemap } from '../../routes/sitemap.xml/+server'
 import { load as topicLoad } from '../../routes/questions/[slug]/+page.server'
+
+const pages = new Set(
+  Object.keys(import.meta.glob('../../routes/**/+page.svelte')).map((file) =>
+    file.slice('../../routes'.length, -'/+page.svelte'.length),
+  ),
+)
+const resources = new Set([...pages].filter((path) => !path.includes('[')))
+if (pages.has('/war')) for (const { path } of Object.values(warPages)) resources.add(path)
+if (pages.has('/cinema/[film]')) for (const film of FILMS) resources.add(filmPath(film))
+if (pages.has('/tour')) resources.add(TOUR_MODE_PATHS.free)
+if (pages.has('/guide')) {
+  for (const [, id] of guide.matchAll(/<section id="([^"]+)"/g)) resources.add('/guide#' + id)
+}
 
 describe('Black Whale search targets', () => {
   it('maps every question to an existing voyage source or a site feature', async () => {
@@ -40,7 +57,7 @@ describe('Black Whale search targets', () => {
           targets.add(key)
         }
         if (q.resource) {
-          expect(q.resource.path).toMatch(/^\/[a-z]/)
+          expect(resources.has(q.resource.path), q.resource.path).toBe(true)
           expect(q.resource.path).not.toMatch(/greed-island|hisoka-vs-chrollo/)
           continue
         }
@@ -76,8 +93,11 @@ describe('Black Whale search targets', () => {
           expect(card?.question).toBe(q.question[locale])
           const before = questionTopic(topic.slug, locale, gate - 1)
           expect(before?.cards.find((c) => c.id === q.id)).toBeUndefined()
-          if (q.sources)
+          if (q.sources) {
+            expect(gate).toBe(Math.max(...q.sources.map((ref) => ref.chapter)))
+            expect(chapterQuestions(gate - 1, locale).some((c) => c.href === href)).toBe(false)
             expect(chapterQuestions(gate, locale).some((c) => c.href === href)).toBe(true)
+          }
         }
       }
     }

@@ -37,6 +37,7 @@
     <a href={$link('/')}>← Explore Black Whale</a><a href={$link('/questions')}
       >{fr ? 'Questions par thème' : 'Questions by topic'}</a
     ><a href={$link('/timeline')}>{fr ? 'Chronologie' : 'Timeline'}</a>
+    <a data-sveltekit-reload href={$link('/black-whale')}>{fr ? '12 langues' : '12 languages'}</a>
   </nav>
   <header>
     <small>Hunter × Hunter · Black Whale 01</small>

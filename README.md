@@ -77,6 +77,12 @@ Watch _The Crossing_ (_La Traversée_), a 2 min 28 sec film on the [homepage](ht
 
 ## Explore the archive
 
+### Read the Black Whale arc in 12 languages
+
+The [voyage guide](https://exploreblackwhale.com/black-whale) covers chapters 359–420 with chapter highlights, ten questions linked to their sources and a character name index. Choose English, French, Japanese, Spanish, Brazilian Portuguese, Arabic, Indonesian, Italian, German, Traditional Chinese, Korean or Russian. Your spoiler limit follows you between editions and applies to the [plain text guide](https://exploreblackwhale.com/black-whale.txt) too.
+
+For scene credits and Nen abilities, open the chapter dossiers in [English](https://exploreblackwhale.com/chapters) or [French](https://exploreblackwhale.com/fr/chapters). The [topic index](https://exploreblackwhale.com/questions) collects 250 questions about the voyage.
+
 ### Follow the ship, deck by deck
 
 Use the [interactive ship map](https://exploreblackwhale.com/ship) to switch decks, open room records and track documented character positions at the selected point in the voyage.

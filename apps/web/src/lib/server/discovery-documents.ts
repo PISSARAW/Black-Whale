@@ -1,3 +1,4 @@
+import { editions } from './readingGuide'
 import { questionTopic, topics } from './voyageQuestions'
 import { voyageNotes } from './voyageNotes'
 import { FILMS, filmPath } from '$lib/cinema/catalog'
@@ -88,6 +89,7 @@ ${labels.attribution}
 ## ${labels.indexes}
 
 ${links(DISCOVERY_ROUTES.indexes)}
+- ${markdownLink(locale === 'fr' ? '12 langues' : '12 languages', localizedUrl('/black-whale', locale))}
 ${links(DISCOVERY_ROUTES.analyses)}
 
 ## ${labels.experiences}
@@ -231,6 +233,15 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
   const document =
     [
       discoveryGuides[locale].trimEnd(),
+      editions
+        .map(
+          ({ copy, path }) =>
+            '- ' +
+            markdownLink(copy.label, absoluteUrl(path)) +
+            ' · ' +
+            markdownLink(copy.text, absoluteUrl(path + '.txt')),
+        )
+        .join('\n'),
       voyageSection(locale, limit),
       questionSection(locale),
       dossierSection(labels.characters, characterDossiers, locale),

@@ -1,0 +1,28 @@
+{
+  "code": "en",
+  "label": "English",
+  "title": "The Succession War aboard the Black Whale",
+  "description": "An unofficial chapter guide to the Kakin princes, Nen and the Phantom Troupe. Includes spoilers up to your reading limit.",
+  "questionsLabel": "Questions",
+  "chapter": "Chapter",
+  "namesLabel": "Names and spellings",
+  "limit": "Read through chapter",
+  "apply": "Apply",
+  "empty": "Your reading limit is before the voyage.",
+  "text": "Plain text",
+  "reference": "VIZ · Vol. 36",
+  "url": "https://www.viz.com/manga-books/manga/hunter-x-hunter-volume-36/product/5990",
+  "questions": {
+    "359": "Where was Woody found?",
+    "369": "How many attended the first Nen class?",
+    "374": "How does Fugetsu reach Kacho?",
+    "378": "Where does Morena gather the Heil-Ly?",
+    "383": "How much time does Melody give the sisters?",
+    "387": "How far ahead can the fourth prince see?",
+    "394": "What happens at the door of room 3101?",
+    "404": "Whose body does Halkenburg control?",
+    "409": "What does Borksen get for the kiss?",
+    "420": "Where does Tserriednich find Hisoka?"
+  },
+  "clear": "Show all"
+}

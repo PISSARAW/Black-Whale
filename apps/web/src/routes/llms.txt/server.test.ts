@@ -1,6 +1,6 @@
 import { voyageNotes } from '$lib/server/voyageNotes'
 import { fullDiscoveryDocument } from '$lib/server/discovery-documents'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { SITE_URL } from '$lib/seo/config'
 import { SPOILER_COOKIE } from '$lib/server/spoiler'
 import { GET as getFull } from '../llms-full.txt/+server'
@@ -68,7 +68,33 @@ describe('llms-full.txt', () => {
   )
 
   it.each(['en', 'fr'] as const)(
-    'isolates full and partial summaries for %s in both request orders',
+    'serves a partial document first on a cold %s cache',
+    async (locale) => {
+      vi.resetModules()
+      const { GET: coldGet } = await import('../llms-full.txt/+server')
+      const url = new URL(locale === 'fr' ? '/fr/llms-full.txt' : '/llms-full.txt', SITE_URL)
+      const fetchDocument = (cap?: string) =>
+        coldGet({
+          url,
+          cookies: { get: (name: string) => (name === SPOILER_COOKIE ? cap : undefined) },
+        } as never)
+      const first = await fetchDocument('359')
+      expect(first.status).toBe(200)
+      expect(first.headers.get('cache-control')).toBe('private, no-store')
+      const partial = await first.text()
+      expect(partial).toContain(voyageNotes.get(359)![locale])
+      expect(partial).not.toContain(voyageNotes.get(360)![locale])
+      const second = await fetchDocument()
+      expect(second.status).toBe(200)
+      const complete = await second.text()
+      expect(complete).toContain(voyageNotes.get(420)![locale])
+      expect(complete).toContain('/characters/kurapika')
+      expect(complete).toEqual(fullDiscoveryDocument(locale))
+    },
+  )
+
+  it.each(['en', 'fr'] as const)(
+    'keeps the warmed %s document intact across partial requests',
     async (locale) => {
       const path = (locale === 'fr' ? '/fr' : '') + '/llms-full.txt'
       const complete = await (await request(path)).text()

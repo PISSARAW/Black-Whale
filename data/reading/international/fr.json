@@ -1,0 +1,28 @@
+{
+  "code": "fr",
+  "label": "Français",
+  "title": "La guerre de succession à bord du Black Whale",
+  "description": "Un guide non officiel des princes de Kakin, du Nen et de la Brigade fantôme. Révélations jusqu’à votre limite de lecture.",
+  "questionsLabel": "Questions",
+  "chapter": "Chapitre",
+  "namesLabel": "Noms et variantes",
+  "limit": "Lire jusqu’au chapitre",
+  "apply": "Appliquer",
+  "empty": "Votre limite de lecture précède le départ.",
+  "text": "Texte brut",
+  "reference": "Kana · Tome 36",
+  "url": "https://www.kana.fr/produit/hunter-x-hunter-t36/",
+  "questions": {
+    "359": "Où a-t-on retrouvé Woody ?",
+    "369": "Combien de personnes assistent au premier cours de Nen ?",
+    "374": "Comment Fugetsu rejoint-elle Kacho ?",
+    "378": "Où Morena réunit-elle les Heil-Ly ?",
+    "383": "Combien de temps Melody fait-elle gagner aux sœurs ?",
+    "387": "Jusqu’où le quatrième prince voit-il dans le futur ?",
+    "394": "Que se passe-t-il au seuil de la chambre 3101 ?",
+    "404": "Quel corps Halkenburg contrôle-t-il ?",
+    "409": "Qu’obtient Borksen en échange du baiser ?",
+    "420": "Où Tserriednich retrouve-t-il Hisoka ?"
+  },
+  "clear": "Tout afficher"
+}

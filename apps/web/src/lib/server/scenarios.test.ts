@@ -90,9 +90,10 @@ it.each(
       'Scenario character catalogue unavailable',
       expect.any(Object),
     )
-    const root = await layout({ cookies: { get: () => '370' } } as unknown as Parameters<
-      typeof layout
-    >[0])
+    const root = await layout({
+      url: new URL('https://example.test/fr/scenarios'),
+      cookies: { get: () => '370' },
+    } as unknown as Parameters<typeof layout>[0])
     expect(root).toMatchObject({ playable: { hatsus: [], fighters: [] } })
   } finally {
     spy.mockRestore()

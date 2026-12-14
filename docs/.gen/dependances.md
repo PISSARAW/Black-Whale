@@ -46,7 +46,7 @@ Nœuds : 28 · Arêtes uniques : 70
 | `lib:reconstruction` | `package:@black-whale/canon-engine` | 1 |
 | `lib:reconstruction` | `package:@black-whale/database` | 1 |
 | `lib:server` | `package:@black-whale/ability-modules` | 4 |
-| `lib:server` | `package:@black-whale/canon-engine` | 11 |
+| `lib:server` | `package:@black-whale/canon-engine` | 12 |
 | `lib:server` | `package:@black-whale/contracts` | 1 |
 | `lib:server` | `package:@black-whale/database` | 2 |
 | `lib:server` | `package:@black-whale/domain` | 4 |

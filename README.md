@@ -87,6 +87,8 @@ For scene credits and Nen abilities, open the chapter dossiers in [English](http
 
 The [English](https://exploreblackwhale.com/cite) and [French](https://exploreblackwhale.com/fr/cite) research briefs link each argument to the questions and chapters behind it. Chapter dossiers, individual questions and briefs offer plain text, Markdown and MediaWiki references. Cite Yoshihiro Togashi’s manga for the original story and the archive for its organization or analysis.
 
+Follow [Black Whale journeys](https://exploreblackwhale.com/journeys) in [French](https://exploreblackwhale.com/fr/journeys) or English. Each starts from a chapter and connects its evidence to a ship location, related fan work where available, and a hypothetical simulation. Opening the lab selects the event without creating a branch. Reader limits also apply to related journeys, search and the full text guide.
+
 The [scene index](https://exploreblackwhale.com/cite/scenes.csv) respects your spoiler limit. Each CSV row points to a numbered scene within the corresponding chapter dossier. Scene numbers follow the archive’s order. The character column includes mentions, so it cannot establish that two people met. See [catalogue attribution](LICENSE-DATA) for reuse.
 
 ### Follow the ship, deck by deck

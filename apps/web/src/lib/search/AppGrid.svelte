@@ -4,6 +4,7 @@
   let { close }: { close: () => void } = $props()
   const apps = [
     ['/', 'search', 'Search', 'Recherche'],
+    ['/journeys', 'compass', 'Journeys', 'Parcours'],
     ['/ship', 'compass', 'Map', 'Carte'],
     ['/tour', 'whale', 'Tour', 'Visite'],
     ['/characters', 'book', 'Characters', 'Personnages'],

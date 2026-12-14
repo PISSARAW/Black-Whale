@@ -1,3 +1,4 @@
+import { journeyContext } from '$lib/server/journeys'
 import { readChapterBounds } from '$lib/server/effectiveLimit'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import type { LayoutServerLoad } from './$types'
@@ -16,12 +17,13 @@ import { env } from '$env/dynamic/private'
  * that name, and layout data merged with page data would silently intersect the
  * two into a non-nullable number.
  */
-export const load: LayoutServerLoad = async ({ cookies }) => {
+export const load: LayoutServerLoad = async ({ cookies, url }) => {
   const bounds = await readChapterBounds()
 
   const limit = readSpoilerLimit(cookies)
 
   return {
+    journeyLinks: journeyContext(url, limit),
     playable:
       !bounds && limit !== undefined
         ? { hatsus: [], fighters: [] }

@@ -34,7 +34,8 @@
    * Seventeen hundred lines of it were one file, which is a dossier nobody can
    * open either.
    */
-  let { caseId }: { caseId: string } = $props()
+  import type { StateRow } from '$lib/worldStates'
+  let { caseId, characterStates = [] }: { caseId: string; characterStates?: StateRow[] } = $props()
 
   const ship = theShip()
   const modeNen = new ModeNenState()
@@ -336,7 +337,7 @@
 
   <CaseSubjectPanel {session} {ui} />
   <CaseBinder {session} {ui} />
-  <CaseReportPanel {session} {ui} />
+  <CaseReportPanel {session} {ui} {characterStates} />
   <CaseBriefing {session} {ui} />
 
   <GameManualOverlay

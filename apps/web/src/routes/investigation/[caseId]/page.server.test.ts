@@ -14,15 +14,15 @@ function run(cap?: number) {
 }
 
 describe('investigation case spoiler boundary', () => {
-  it('opens a case when the reader reached its required chapter', () => {
-    expect(run(370)).toMatchObject({ caseId: 'eleven-seconds' })
+  it('opens a case when the reader reached its required chapter', async () => {
+    expect(await run(370)).toMatchObject({ caseId: 'eleven-seconds' })
   })
 
-  it('answers as missing before the required chapter', () => {
-    expect(() => run(369)).toThrowError(expect.objectContaining({ status: 404 }))
+  it('answers as missing before the required chapter', async () => {
+    await expect(run(369)).rejects.toMatchObject({ status: 404 })
   })
 
-  it('opens the case when no spoiler cap is configured', () => {
-    expect(run()).toMatchObject({ spoilerLimit: null })
+  it('opens the case when no spoiler cap is configured', async () => {
+    expect(await run()).toMatchObject({ spoilerLimit: null })
   })
 })

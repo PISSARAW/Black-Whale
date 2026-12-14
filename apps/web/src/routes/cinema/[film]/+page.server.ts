@@ -18,7 +18,13 @@ export const load: PageServerLoad = async ({ params, url, cookies }) => {
 
   return {
     film,
-    related: films.filter((item) => item.slug !== film.slug).slice(0, 3),
+    related: films
+      .filter((item) => item.slug !== film.slug)
+      .sort(
+        (a, b) =>
+          Number(b.collection === film.collection) - Number(a.collection === film.collection),
+      )
+      .slice(0, 3),
     primary,
     trailer: release.trailer ?? null,
     start: startAt(primary, url.searchParams.get('t')),

@@ -6,7 +6,7 @@ export const cinemaCopy = {
     nav: 'Cinema',
     heading: 'Black Whale Cinema',
     intro:
-      'Independent Hunter × Hunter fan films. From the ring at Heavens Arena to the sealed rooms of the Black Whale.',
+      'Explore Hunter × Hunter through fan films, animated shorts, Nen demonstrations and games aboard the Black Whale and on Greed Island.',
     collection: 'The catalogue',
     trailer: 'Trailer',
     watchTrailer: 'Watch the trailer',
@@ -42,7 +42,7 @@ export const cinemaCopy = {
     nav: 'Cinéma',
     heading: 'Black Whale Cinéma',
     intro:
-      'Des adaptations indépendantes de Hunter × Hunter, du ring de la Tour Céleste aux salles closes du Black Whale.',
+      'Explorez Hunter × Hunter à travers des films de fans, des courts métrages, des démonstrations de Nen et des jeux à bord du Black Whale et sur Greed Island.',
     collection: 'Le catalogue',
     trailer: 'Bande-annonce',
     watchTrailer: 'Voir la bande-annonce',

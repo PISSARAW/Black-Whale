@@ -4,14 +4,23 @@
   import Seo from '$lib/components/Seo.svelte'
   import { link as localizedLink, locale } from '$lib/i18n'
   import { absoluteUrl } from '$lib/seo/config'
-  import { filmPath, filmPoster, filmTrailer } from '$lib/cinema/catalog'
+  import { collections, filmPath, filmPoster, filmTrailer } from '$lib/cinema/catalog'
   import { chaptersLabel, cinemaCopy } from '$lib/cinema/copy'
   import CinemaCard from '$lib/cinema/CinemaCard.svelte'
   import '$lib/cinema/cinema.css'
   import type { PageData } from './$types'
 
   let { data }: { data: PageData } = $props()
-  let [featured, ...collection] = $derived(data.films)
+  let featured = $derived(data.films[0])
+  let sections = $derived(
+    Object.entries(collections)
+      .map(([id, label]) => ({
+        id,
+        label: label[$locale],
+        films: data.films.filter((film) => film.collection === id),
+      }))
+      .filter((group) => group.films.length),
+  )
   let limit = $derived(data.spoilerFilter.limit)
   let copy = $derived(cinemaCopy[$locale])
   let status = $derived(featured && data.availability[featured.slug])
@@ -107,6 +116,37 @@
       {/each}
     </div>
     {#if featured}<FollowProject placement="catalogue" />{/if}
+    {#if sections.length > 1}
+      <nav class="cinema-jump" aria-label={copy.collection}>
+        {#each sections as section (section.id)}
+          <a href={'#collection-' + section.id}>{section.label}</a>
+        {/each}
+      </nav>
+    {/if}
+    {#each sections as section (section.id)}
+      <section
+        class="cinema-shelf"
+        id={'collection-' + section.id}
+        aria-labelledby={'title-' + section.id}
+      >
+        <h2 id={'title-' + section.id}>{section.label}</h2>
+        <div class="cinema-grid">
+          {#each section.films as film (film.slug)}
+            <div class="cinema-entry">
+              <CinemaCard {film} status={data.availability[film.slug]} />
+              {#if data.trailers.includes(film.slug)}
+                <a
+                  class="cinema-text-link"
+                  href={$localizedLink(filmPath(film)) + '#trailer'}
+                  aria-label={copy.watchTrailer + ' — ' + film.copy[$locale].title}
+                  >{copy.watchTrailer} ↗</a
+                >
+              {/if}
+            </div>
+          {/each}
+        </div>
+      </section>
+    {/each}
     <p class="cinema-notice">{copy.notice}</p>
   </section>
 </div>

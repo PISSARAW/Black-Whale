@@ -8,6 +8,9 @@ export const load: PageServerLoad = async ({ cookies }) => {
   const releases = films.length ? await cinemaReleases() : {}
   return {
     films,
+    trailers: films
+      .filter(({ slug }) => releases[slug]?.film && releases[slug]?.trailer)
+      .map(({ slug }) => slug),
     availability: Object.fromEntries(
       films.map(
         (film) =>

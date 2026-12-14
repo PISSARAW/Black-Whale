@@ -18,7 +18,12 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
   if (typeof body?.query !== 'string' || !body.query.trim() || body.query.length > 160) {
     return json({ error: 'rejected' }, { status: 400, headers })
   }
-  const verdict = rateLimit(`site:search:${getClientAddress()}`, 20, 60_000)
+  const literal = body.semantic === false
+  const verdict = rateLimit(
+    `site:${literal ? 'suggest' : 'search'}:${getClientAddress()}`,
+    literal ? 90 : 20,
+    60_000,
+  )
   if (!verdict.allowed) {
     return json(
       { error: 'busy' },

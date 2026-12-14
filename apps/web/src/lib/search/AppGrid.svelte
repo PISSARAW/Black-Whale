@@ -1,0 +1,60 @@
+<script lang="ts">
+  import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
+  import { link, locale } from '$lib/i18n'
+  let { close }: { close: () => void } = $props()
+  const apps = [
+    ['/', 'search', 'Search', 'Recherche'],
+    ['/ship', 'compass', 'Map', 'Carte'],
+    ['/tour', 'whale', 'Tour', 'Visite'],
+    ['/characters', 'book', 'Characters', 'Personnages'],
+    ['/timeline', 'pendulum', 'Timeline', 'Chronologie'],
+    ['/relationships', 'factions', 'Factions', 'Factions'],
+    ['/nen-archive', 'aura', 'NenDex', 'NenDex'],
+    ['/recap', 'scroll', 'Recap', 'Résumé'],
+    ['/knowledge', 'eye', 'Who knows?', 'Qui sait quoi ?'],
+    ['/cinema', 'play', 'Cinema', 'Cinéma'],
+    ['/tour/modes', 'swords', 'Play', 'Jouer'],
+    ['/simulations', 'flask', 'Lab', 'Labo'],
+  ] as const
+</script>
+
+<nav aria-label="Applications">
+  {#each apps as app (app[0])}
+    <a href={$link(app[0])} onclick={close}
+      ><MangaIcon name={app[1]} size="1.65rem" />{app[$locale === 'fr' ? 3 : 2]}</a
+    >
+  {/each}
+</nav>
+
+<style>
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.55rem;
+    padding: 0.85rem 0;
+    border-radius: 0.75rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.81rem;
+    overflow-wrap: anywhere;
+  }
+  a:is(:hover, :focus-visible) {
+    background: #ffffff12;
+  }
+  a :global(svg) {
+    color: #efc785;
+  }
+  a:nth-child(3n + 2) :global(svg) {
+    color: #8fced8;
+  }
+  a:nth-child(3n) :global(svg) {
+    color: #c3b9eb;
+  }
+</style>

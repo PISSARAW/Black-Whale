@@ -2,6 +2,7 @@ import type { Locale } from '$lib/i18n/config'
 import type { SearchResponse } from './types'
 
 export class SiteSearchState {
+  constructor(private readonly semantic = true) {}
   pending = $state(false)
   error = $state(false)
   cursor = $state(0)
@@ -42,7 +43,7 @@ export class SiteSearchState {
       const response = await fetch('/search', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ query: this.query, locale }),
+        body: JSON.stringify({ query: this.query, locale, semantic: this.semantic }),
         signal: request.signal,
       })
       if (!response.ok) throw new Error('Search unavailable')

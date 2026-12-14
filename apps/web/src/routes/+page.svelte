@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SearchBox from '$lib/search/SearchBox.svelte'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import type { PageData } from './$types'
   import BlackWhaleVoyage from '$lib/components/home/BlackWhaleVoyage.svelte'
@@ -64,12 +65,15 @@
 <section class="hero" aria-labelledby="home-title">
   <BlackWhaleVoyage blocked={dialogueOpen} />
   <div class="hero-copy">
-    <p class="archive-label">{$t.voyageArt.route}</p>
-    <h1 id="home-title">{$t.home.titleBrand}</h1>
-    <p class="lede">{$t.home.lede}</p>
-
-    <HomeEntrances />
+    <p class="archive-label">
+      Black Whale 01 · {$locale === 'fr' ? 'Guerre de succession' : 'Succession War'}
+    </p>
+    <h1 id="home-title">Explore Black Whale</h1>
+    <SearchBox />
     <div class="hero-actions">
+      <a class="surprise" href={$link('/discover')} data-sveltekit-preload-data="off"
+        >{$locale === 'fr' ? 'Surprenez-moi' : 'Surprise me'}</a
+      >
       <button
         class="film-action"
         data-hatsu-pass
@@ -94,6 +98,7 @@
 <VoyageDialog bind:this={viewer} bind:open={dialogueOpen} />
 
 <div class="home-page">
+  <HomeEntrances />
   <div class="archive-summary">
     <p class="scope-copy">{$t.discovery.homeScope(data.coverage.first, data.coverage.last)}</p>
     <div class="records">
@@ -219,14 +224,16 @@
     isolation: isolate;
     display: flex;
     min-height: min(56rem, calc(96svh - var(--header-height)));
-    align-items: end;
+    align-items: center;
+    text-align: center;
     background: #081015;
   }
   .hero-copy {
     width: 100%;
     max-width: 1440px;
     margin-inline: auto;
-    padding: clamp(7rem, 31svh, 20rem) max(var(--page-gutter), 6.5vw) clamp(4.4rem, 9svh, 6rem);
+    padding: 3rem var(--page-gutter);
+    background: linear-gradient(transparent, #030a11ab 30%, #030a1199 65%, transparent);
     color: #f7f3e8;
   }
   .archive-label {
@@ -238,27 +245,27 @@
     text-transform: uppercase;
   }
   h1 {
-    margin: 0;
+    margin: 0 0 1.65rem;
     font:
-      400 clamp(3.55rem, 8.5vw, 8.1rem)/0.88 Georgia,
+      400 clamp(2.1rem, 7.5vw, 6rem)/1.08 Georgia,
       var(--font-display),
       serif;
     letter-spacing: -0.06em;
   }
-  .lede {
-    max-width: 24rem;
-    margin: 1.35rem 0 0;
-    color: #e9e9e3;
-    font-size: 1rem;
-    line-height: 1.55;
-  }
   .hero-actions {
+    justify-content: center;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.65rem;
     margin-top: 1.45rem;
   }
+  .surprise {
+    background: #081015db;
+    color: #fff;
+    text-decoration: none;
+  }
+  .surprise,
   .hero-actions button {
     display: inline-flex;
     min-height: 44px;

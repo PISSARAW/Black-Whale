@@ -1,3 +1,5 @@
+import { parallelLanes, recapPath, storylines } from '$lib/reading/storylines'
+import { FILMS, filmPath } from '$lib/cinema/catalog'
 import { publicText } from '$lib/i18n/publicText'
 import { foldSearch } from '$lib/search/text'
 import { SEARCH_CATEGORIES, type SearchCategory, type SearchResult } from '$lib/search/types'
@@ -164,7 +166,7 @@ async function buildSearchCatalog() {
       readDataFile<EventRecord[]>('events/events.json'),
       readDataFile<CatalogFaction[]>('factions/factions.json'),
       readDataFile<{ spaces: SpaceRecord[] }>('ship/blueprint.json'),
-      readDataFile<Array<{ number: number }>>('chapters/chapters.json'),
+      readDataFile<Array<{ number: number; title: string }>>('chapters/chapters.json'),
       loadAbilityVisibility(),
     ])
   const names = new Map(characters.map((person) => [person.id, person.canonicalName ?? person.id]))
@@ -172,6 +174,56 @@ async function buildSearchCatalog() {
     latestChapter: Math.max(...chapters.map((chapter) => chapter.number)),
     documents: [
       ...searchPages(),
+      ...parallelLanes.map((id) =>
+        document(
+          {
+            id: 'story:' + id,
+            kind: 'page',
+            title: storylines[id].en,
+            href: recapPath(id, storylines[id].first),
+            chapter: storylines[id].first,
+          },
+          { titleFr: storylines[id].fr, dated: true },
+        ),
+      ),
+      ...chapters.map(({ number, title }) =>
+        document(
+          {
+            id: 'chapter:' + number,
+            kind: 'page',
+            title: 'Chapter ' + number + ' · ' + title,
+            href: '/timeline#chapter-' + number,
+            chapter: number,
+          },
+          {
+            titleFr: 'Chapitre ' + number + ' · ' + publicText(title, 'fr', contentTexts.fr),
+            dated: true,
+          },
+        ),
+      ),
+      ...FILMS.map((film) => ({
+        ...document(
+          {
+            id: 'film:' + film.slug,
+            kind: 'page',
+            title: film.copy.en.title,
+            href: filmPath(film),
+            chapter: film.chapters?.[1] ?? null,
+          },
+          {
+            titleFr: film.copy.fr.title,
+            text: [
+              'cinema film',
+              film.copy.en.genre,
+              film.copy.fr.genre,
+              ...film.cast.map((person) => person.name),
+            ].join(' '),
+            excerpt: film.copy.en.genre,
+            dated: true,
+          },
+        ),
+        onlyUncapped: !film.chapters,
+      })),
       ...charactersIndex(characters),
       ...abilitiesIndex(abilities, { firstChapter: visibility.firstVisibleChapter, names }),
       ...eventsIndex(events),

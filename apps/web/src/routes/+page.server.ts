@@ -38,17 +38,18 @@ export const load: PageServerLoad = localizedLoad(
       (location) => location.zoneType !== 'ship' && location.zoneType !== 'tier',
     )
 
-    const latestChapter = chapters.reduce<CatalogChapter | null>(
-      (latest, chapter) => (latest === null || chapter.number > latest.number ? chapter : latest),
-      null,
-    )
+    const cap = readSpoilerLimit(cookies)
+    const latestChapter = chapters
+      .filter((c) => cap === undefined || c.number <= cap)
+      .reduce<CatalogChapter | null>(
+        (latest, chapter) => (latest === null || chapter.number > latest.number ? chapter : latest),
+        null,
+      )
     const chapterNumbers = chapters.map((chapter) => chapter.number)
 
     // A cap at or past the latest chapter hides nothing, and reading it as no cap
     // lets the deaths the catalogue never dates count for that reader too.
-    const cap = readSpoilerLimit(cookies)
-    const livingCap =
-      cap !== undefined && latestChapter && cap < latestChapter.number ? cap : undefined
+    const livingCap = cap !== undefined && cap < Math.max(...chapterNumbers) ? cap : undefined
 
     return {
       living: { ...countLiving(characters, livingCap), asOfChapter: livingCap ?? null },

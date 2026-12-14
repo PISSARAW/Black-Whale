@@ -1,5 +1,6 @@
 <script lang="ts">
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
+  import AppGrid from '$lib/search/AppGrid.svelte'
   import Analytics from '$lib/analytics/Analytics.svelte'
   import '../app.css'
   import './navigation-dialog.css'
@@ -140,7 +141,7 @@
 <div class="app-shell">
   <a class="skip-link" href="#main-content">{$t.layout.skipToContent}</a>
 
-  <header class="app-header" data-hatsu-pass>
+  <header class="app-header" class:landing={$routePath === '/'} data-hatsu-pass>
     <a href={$link('/')} class="brand" aria-label={$t.layout.brandHome}>
       <strong>Black Whale</strong>
     </a>
@@ -183,8 +184,14 @@
       aria-controls="site-navigation-dialog"
       onclick={(event) => openOverlay('menu', event.currentTarget)}
     >
-      <span></span>
-      <span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"
+        >{#each [4, 12, 20] as x (x)}{#each [4, 12, 20] as y (y)}<circle
+              cx={x}
+              cy={y}
+              r="2"
+              fill="currentColor"
+            />{/each}{/each}</svg
+      >
     </button>
   </header>
 
@@ -220,6 +227,7 @@
             </button>
           </div>
 
+          <AppGrid close={() => closeOverlay(false)} />
           <nav class="menu-primary" aria-label={$t.layout.mainSections}>
             {#each primaryNavigation as item (item.href)}
               <a
@@ -305,6 +313,12 @@
     border-bottom: 1px solid var(--line-subtle);
     background: var(--surface-void);
   }
+  .landing .primary-nav {
+    display: none;
+  }
+  .landing .header-meta {
+    grid-column: 2/4;
+  }
   .brand {
     display: flex;
     align-items: center;
@@ -370,12 +384,6 @@
     background: none;
     color: var(--text-primary);
     cursor: pointer;
-  }
-  .menu-toggle span {
-    display: block;
-    width: 1.1rem;
-    height: 1px;
-    background: currentColor;
   }
   .menu-scroll {
     display: flex;

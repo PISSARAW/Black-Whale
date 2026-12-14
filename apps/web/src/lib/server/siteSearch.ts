@@ -1,3 +1,4 @@
+import type { Section } from '$lib/search/sections'
 import type { Locale } from '$lib/i18n/config'
 import { foldSearch, searchWords } from '$lib/search/text'
 import type { SearchIntent, SearchResponse } from '$lib/search/types'
@@ -13,6 +14,23 @@ export interface SearchContext {
   locale: Locale
   cap: number | undefined
   semantic: boolean
+  section?: Section
+  offset?: number
+}
+
+function resultIntent(context: SearchContext, intent: SearchIntent | null) {
+  const fallback: SearchIntent = {
+    kind: 'all',
+    category: 'none',
+    terms: searchWords(context.query).slice(0, 4),
+  }
+  const intentForResults = normalizeSearchIntent(context.query, intent ?? fallback)
+  if (context.section && context.section !== 'all') intentForResults.kind = 'all'
+  if (/^chap(itre|ter)?[. ]*\d+$/i.test(context.query)) {
+    intentForResults.kind = 'all'
+    intentForResults.terms = context.query.match(/\d+/g) ?? []
+  }
+  return intentForResults
 }
 
 export function createSiteSearch(ports: {
@@ -22,7 +40,9 @@ export function createSiteSearch(ports: {
   return async (context: SearchContext): Promise<SearchResponse> => {
     const { documents, latestChapter } = await ports.catalogue()
     const cap = context.cap !== undefined && context.cap < latestChapter ? context.cap : undefined
-    const visible = visibleSearchDocuments(documents, cap)
+    const visible = visibleSearchDocuments(documents, cap).filter(
+      (doc) => context.cap === undefined || !doc.onlyUncapped,
+    )
     const exact = visible.some((doc) =>
       [doc.titleEn, doc.titleFr].some((title) => foldSearch(title) === foldSearch(context.query)),
     )
@@ -30,16 +50,13 @@ export function createSiteSearch(ports: {
     if (context.semantic && !exact) {
       intent = await ports.interpret(context.query, context.locale)
     }
-    const fallback: SearchIntent = {
-      kind: 'all',
-      category: 'none',
-      terms: searchWords(context.query).slice(0, 4),
-    }
     return {
       ...rankSearchDocuments(visible, {
         query: context.query,
         locale: context.locale,
-        intent: normalizeSearchIntent(context.query, intent ?? fallback),
+        intent: resultIntent(context, intent),
+        section: context.section,
+        offset: context.offset,
       }),
       mode: intent ? 'ai' : context.semantic && !exact ? 'fallback' : 'literal',
       spoilerLimit: context.cap ?? null,

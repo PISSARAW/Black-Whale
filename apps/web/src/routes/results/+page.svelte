@@ -1,0 +1,105 @@
+<script lang="ts">
+  import SearchBox from '$lib/search/SearchBox.svelte'
+  import { sectionOf, sections, tabs, type Section } from '$lib/search/sections'
+  import { link, locale, t } from '$lib/i18n'
+  import type { PageData } from './$types'
+  let { data }: { data: PageData } = $props()
+  const fr = $derived($locale === 'fr')
+  const label = (tab: Section) => sections[tab][fr ? 1 : 0]
+  function href(tab: Section, p = 1) {
+    return $link('/results?' + new URLSearchParams({ q: data.query, tab, p: String(p) }))
+  }
+</script>
+
+<svelte:head
+  ><title>{fr ? 'Recherche' : 'Search'} · Explore Black Whale</title><meta
+    name="robots"
+    content="noindex"
+  /></svelte:head
+>
+<div class="results" data-hatsu-pass>
+  <SearchBox initial={data.query} />
+  <nav aria-label={fr ? 'Catégories' : 'Categories'}>
+    {#each tabs as tab (tab)}
+      <a href={href(tab)} aria-current={data.section === tab ? 'page' : undefined}>{label(tab)}</a>
+    {/each}
+  </nav>
+  {#if data.response}
+    <h1>{data.query}</h1>
+    <p>
+      {data.response.total ? $t.palette.site.count(data.response.total) : $t.palette.site.empty}
+      {#if data.response.spoilerLimit !== null}
+        · {fr ? 'Lecture limitée au chapitre' : 'Through chapter'} {data.response.spoilerLimit}{/if}
+    </p>
+    {#each data.response.results as item (item.id)}
+      <article>
+        <small
+          >{label(sectionOf(item))}{#if item.chapter !== null}
+            · Ch. {item.chapter}{/if}</small
+        >
+        <h2><a href={$link(item.href)}>{item.title}</a></h2>
+        {#if item.excerpt}<p>{item.excerpt}</p>{/if}
+      </article>
+    {/each}
+    <nav aria-label="Pagination">
+      {#if data.current > 1}<a href={href(data.section, data.current - 1)}
+          >← {fr ? 'Précédent' : 'Previous'}</a
+        >{/if}
+      {#if data.current * 20 < data.response.total}<a href={href(data.section, data.current + 1)}
+          >{fr ? 'Suivant' : 'Next'} →</a
+        >{/if}
+    </nav>
+  {:else}<h1>{fr ? 'Rechercher à bord' : 'Search aboard the Black Whale'}</h1>{/if}
+</div>
+
+<style>
+  .results {
+    max-width: 54rem;
+    margin: auto;
+    padding: clamp(1.5rem, 5vw, 4rem) var(--page-gutter);
+    overflow-wrap: anywhere;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    margin: 1.5rem 0;
+  }
+  a {
+    text-decoration: none;
+    color: var(--text-primary);
+  }
+  nav a {
+    font-size: 0.875rem;
+    padding: 0.65rem 0;
+    border-bottom: 2px solid transparent;
+  }
+  a:hover,
+  a[aria-current] {
+    color: var(--accent-gold-bright);
+    border-color: currentColor;
+  }
+  article {
+    border-top: 1px solid var(--line-default);
+    padding: 1.25rem 0;
+  }
+  h1 {
+    font:
+      2rem Georgia,
+      serif;
+    margin: 0;
+  }
+  h2 {
+    font-size: 1.17rem;
+    margin: 0.35rem 0;
+  }
+  p {
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0.25rem 0 1rem;
+  }
+  small {
+    color: var(--accent-gold-bright);
+  }
+</style>

@@ -234,3 +234,21 @@ issues in `theory-seo.json`. Check catalogue and deployment consistency first if
 the run stops before checking any pages. A failing audit does not block the
 existing campaign job. Changes to the generated HTML or XML format may require
 updating the checks.
+
+## Citing a theory or creator
+
+Start at `/theories/sources.md` or `/fr/theories/sources.md`. Both versions
+of llms.txt link to this index. The JSON catalogue also includes a `markdown`
+URL for the index, each creator and each theory. The corresponding HTML
+pages advertise their Markdown representation with an alternate link.
+
+Append `/source.md` to a theory or creator path before the query string.
+The reading cookie and `?chapter=` apply to every document, including the
+index. Links on historical documents carry the reading limit. An unavailable
+profile or theory returns 404. The Markdown response points to the HTML page
+for citation and carries the same private cache policy as the JSON export.
+
+Use the publication link and date for attribution. A creator may be discussing
+someone else's hypothesis. Preserve source caveats, including missing
+transcripts. Related chapters are reading references, not proof of a claim.
+The documents omit popularity, plausibility scores and verdicts.

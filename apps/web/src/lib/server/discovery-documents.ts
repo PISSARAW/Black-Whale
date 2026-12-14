@@ -29,11 +29,11 @@ const copy = {
       'Unofficial, non-commercial Hunter × Hunter archive of the Succession War (Succession Contest).',
     scope: `Chapters ${firstChapter}–${latestDiscoveryChapter}. Manga sources, estimated 3D layouts, fan games and films.`,
     island:
-      '[Explore Greed Island](https://greed-island.exploreblackwhale.com/) is a standalone 3D fan game with card collecting, spells and challenges.',
-    indexes: 'Reference archives',
+      '[Explore Greed Island](https://greed-island.exploreblackwhale.com/) is a standalone 3D fan game.',
+    indexes: 'Archives',
     experiences: 'Map, tour and fan projects',
     method: 'Editorial method and sources',
-    feeds: 'Discovery and updates',
+    feeds: 'Feeds',
     full: 'Catalogue (spoilers)',
     other: 'Guide en français',
     attribution:
@@ -92,7 +92,8 @@ ${labels.attribution}
 ${links(DISCOVERY_ROUTES.indexes)}
 - ${markdownLink(locale === 'fr' ? '12 langues' : '12 languages', localizedUrl('/black-whale', locale))}
 ${links(DISCOVERY_ROUTES.analyses)}
-- ${markdownLink(locale === 'fr' ? 'Théories de fans et auteurs (JSON)' : 'Fan theories and creators (JSON)', localizedUrl('/theories/catalog.json', locale))}
+- ${markdownLink(locale === 'fr' ? 'Fiches de fans (Markdown)' : 'Fan theories and creators (Markdown)', localizedUrl('/theories/sources.md', locale))}
+- ${markdownLink(locale === 'fr' ? 'Catalogue (JSON)' : 'Fan theories (JSON)', localizedUrl('/theories/catalog.json', locale))}
 - ${markdownLink(locale === 'fr' ? 'Théories (RSS)' : 'Theories (RSS)', localizedUrl('/theories/feed.xml', locale))}
 
 ## ${labels.experiences}

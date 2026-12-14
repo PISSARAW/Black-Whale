@@ -8,12 +8,20 @@ import { registryAt } from './registry'
 import { theoryLimit } from './readingLimit'
 import type { Cookies } from '@sveltejs/kit'
 
-export async function publications(url: URL, cookies: Cookies) {
+export async function publicationContext(url: URL, cookies: Cookies) {
   const { chapter, latest } = await theoryLimit(url, cookies)
   const { locale } = parsePathname(url.pathname)
   const suffix = chapter < latest ? '?chapter=' + chapter : ''
   const link = (path: string) => absoluteUrl(localizePath(path, locale) + suffix)
-  const creators = new Map<string, { slug: string; name: string; platform: string; url: string }>()
+  return { chapter, locale, link }
+}
+
+export async function publications(url: URL, cookies: Cookies) {
+  const { chapter, locale, link } = await publicationContext(url, cookies)
+  const creators = new Map<
+    string,
+    { slug: string; name: string; platform: string; url: string; markdown: string }
+  >()
   const items = registryAt(theories, chapter).map(({ id, current, previous }) => {
     const source = current.sources[0]
     const slug = creatorSlug(source)
@@ -22,6 +30,7 @@ export async function publications(url: URL, cookies: Cookies) {
       name: source.author,
       platform: source.platform,
       url: link('/theories/creators/' + slug),
+      markdown: link('/theories/creators/' + slug + '/source.md'),
     })
     return {
       id,
@@ -29,6 +38,7 @@ export async function publications(url: URL, cookies: Cookies) {
       chapter: current.chapter,
       creator: slug,
       url: link(theoryPath(id)),
+      markdown: link(theoryPath(id) + '/source.md'),
       title: current.title[locale],
       summary: current.summary[locale],
       sources: current.sources.map(
@@ -48,6 +58,7 @@ export async function publications(url: URL, cookies: Cookies) {
     chapter,
     kind: 'fan-theories',
     url: link('/theories'),
+    markdown: link('/theories/sources.md'),
     creators: [...creators.values()],
     items,
   }

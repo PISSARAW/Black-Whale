@@ -52,6 +52,10 @@
   )
 </script>
 
+<svelte:head>
+  <link rel="alternate" type="text/markdown" href={$link(data.path + '/source.md' + suffix)} />
+</svelte:head>
+
 <Seo
   image={kit.card}
   imageAlt={kit.alt}

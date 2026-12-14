@@ -1,3 +1,4 @@
+import { lastChapter } from '$lib/server/voyageFixture'
 import { voyageNotes } from '$lib/server/voyageNotes'
 import { fullDiscoveryDocument } from '$lib/server/discovery-documents'
 import { describe, expect, it, vi } from 'vitest'
@@ -87,7 +88,7 @@ describe('llms-full.txt', () => {
       const second = await fetchDocument()
       expect(second.status).toBe(200)
       const complete = await second.text()
-      expect(complete).toContain(voyageNotes.get(420)![locale])
+      expect(complete).toContain(voyageNotes.get(lastChapter)![locale])
       expect(complete).toContain('/characters/kurapika')
       expect(complete).toEqual(fullDiscoveryDocument(locale))
     },
@@ -115,7 +116,7 @@ describe('llms-full.txt', () => {
         }
       }
       expect(fullDiscoveryDocument(locale, 0)).not.toContain('/chapters/')
-      expect(await (await request(path, '420')).text()).toEqual(complete)
+      expect(await (await request(path, String(lastChapter))).text()).toEqual(complete)
       expect(await (await request(path)).text()).toEqual(complete)
     },
   )

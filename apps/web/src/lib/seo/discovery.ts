@@ -18,6 +18,7 @@ type DiscoveryLink = {
 
 export const DISCOVERY_ROUTES = {
   indexes: [
+    { path: '/chapters', en: 'Black Whale chapter guide', fr: 'Chapitres du Black Whale' },
     {
       path: '/characters',
       en: 'Character dossiers and chapter appearances',

@@ -1,3 +1,4 @@
+import { voyageNotes } from '$lib/server/voyageNotes'
 import type { RequestHandler } from '@sveltejs/kit'
 import characterCatalogue from '../../../../../data/characters/characters.json'
 import abilityCatalogue from '../../../../../data/abilities/abilities.json'
@@ -24,6 +25,12 @@ const EDITORIAL_LASTMOD = '2026-11-13'
 const CINEMA_LASTMOD = '2026-12-02'
 
 const staticRoutes: SitemapEntry[] = [
+  { path: '/chapters', changefreq: 'weekly', priority: '0.9' },
+  ...Array.from(voyageNotes.keys(), (number) => ({
+    path: '/chapters/' + number,
+    changefreq: 'monthly',
+    priority: '0.8',
+  })),
   ...['/cinema', ...FILMS.map(filmPath)].map((path) => ({
     path,
     changefreq: 'weekly',

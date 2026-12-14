@@ -1,3 +1,4 @@
+import { voyageNotes, voyagePath } from './voyageNotes'
 import { chapterBounds } from './effectiveLimit'
 import { caseEntries } from './warCases'
 import { parallelLanes, recapPath, storylines } from '$lib/reading/storylines'
@@ -191,21 +192,29 @@ async function buildSearchCatalog() {
           { titleFr: storylines[id].fr, dated: true },
         ),
       ),
-      ...chapters.map(({ number, title }) =>
-        document(
+      ...chapters.map(({ number, title }) => {
+        const note = voyageNotes.get(number)
+        const entry = document(
           {
             id: 'chapter:' + number,
             kind: 'page',
             title: 'Chapter ' + number + ' · ' + title,
-            href: '/timeline#chapter-' + number,
+            href: voyagePath(number) ?? '/timeline#chapter-' + number,
             chapter: number,
           },
           {
-            titleFr: 'Chapitre ' + number + ' · ' + publicText(title, 'fr', contentTexts.fr),
+            titleFr:
+              'Chapitre ' +
+              number +
+              ' · ' +
+              (note?.titleFr ?? publicText(title, 'fr', contentTexts.fr)),
+            text: note ? note.en + ' ' + note.fr : '',
+            excerpt: note?.en,
             dated: true,
           },
-        ),
-      ),
+        )
+        return { ...entry, excerptFr: note?.fr }
+      }),
       ...FILMS.map((film) => ({
         ...document(
           {

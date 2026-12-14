@@ -36,6 +36,15 @@
 
 <article class="event-dossier" data-event-detail={event.id}>
   <nav><a href={$link(`/timeline#event-${event.id}`)}>← {$t.discovery.event.archive}</a></nav>
+  {#if data.chapterHref}
+    <nav>
+      <a href={$link(data.chapterHref)}
+        >{$t.discovery.chapter(event.chapter)} · {$locale === 'fr'
+          ? 'Guide de lecture'
+          : 'Reading guide'}</a
+      >
+    </nav>
+  {/if}
   {#if data.recapHref}
     <nav><a href={$link(data.recapHref)}>{readingCopy[$locale].title}</a></nav>
   {/if}

@@ -14,6 +14,9 @@
 <div class="coverage" data-hatsu-pass>
   <a href={$link('/')}>← Explore Black Whale</a>
   <h1>{heading}</h1>
+  <a href={$link('/chapters')}
+    >{fr ? 'Le Black Whale chapitre par chapitre' : 'Black Whale chapter guide'} →</a
+  >
   {#if report.expected}
     <p>Black Whale 01 · Ch. {report.first} – {report.last}</p>
     {#each [{ label: fr ? 'Fiches de chapitre' : 'Chapter records', value: report.represented, total: report.expected }, { label: fr ? 'Événements avec référence au chapitre correspondant' : 'Events citing their chapter', value: report.linked, total: report.events }] as metric (metric.label)}

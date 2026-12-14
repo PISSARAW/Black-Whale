@@ -1,3 +1,4 @@
+import { readableEvent } from '$lib/server/eventReveals'
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
 import { readDataFile } from '$lib/server/data-files'
@@ -85,19 +86,23 @@ export const load: PageServerLoad = localizedLoad(
       abilityUses: story
         ? []
         : visibleUses.filter((use) => use.chapter === chapter.number && !use.eventTitle),
-      events: chapter.events.map((event) => {
-        const source = event.sourceId
-          ? curatedById.get(event.sourceId)
-          : curatedByTitle.get(event.title)
-        return {
-          ...event,
-          publicId: event.sourceId ?? source?.id ?? null,
-          modifiedAt: source?.modifiedAt ?? '2026-11-13',
-          abilityUses: visibleUses.filter(
-            (use) => use.chapter === chapter.number && use.eventTitle === event.title,
-          ),
-        }
-      }),
+      events: chapter.events
+        .filter((event) =>
+          readableEvent(event.sourceId ?? curatedByTitle.get(event.title)?.id, maxChapter),
+        )
+        .map((event) => {
+          const source = event.sourceId
+            ? curatedById.get(event.sourceId)
+            : curatedByTitle.get(event.title)
+          return {
+            ...event,
+            publicId: event.sourceId ?? source?.id ?? null,
+            modifiedAt: source?.modifiedAt ?? '2026-11-13',
+            abilityUses: visibleUses.filter(
+              (use) => use.chapter === chapter.number && use.eventTitle === event.title,
+            ),
+          }
+        }),
     }))
 
     return {

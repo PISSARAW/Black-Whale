@@ -1,0 +1,47 @@
+.voyage {
+  max-width: 56rem;
+  margin: auto;
+  padding: clamp(1.2rem, 4vw, 3rem) var(--page-gutter) 6rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.voyage nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-block: 1rem 2.5rem;
+}
+.voyage a,
+.voyage small {
+  color: var(--accent-gold-bright);
+  text-underline-offset: 0.22em;
+}
+.voyage small {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.voyage h1,
+.voyage h2 {
+  font-family: Georgia, serif;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.voyage h1 {
+  margin: 0.5rem 0 1.25rem;
+  font-size: clamp(2.25rem, 6vw, 4.2rem);
+}
+.voyage h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  margin-block: 2rem 1rem;
+}
+.voyage header p {
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  max-width: 62ch;
+}
+.voyage li,
+.voyage footer {
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}

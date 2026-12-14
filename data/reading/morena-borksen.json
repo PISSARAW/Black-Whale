@@ -1,0 +1,118 @@
+{
+  "title": { "en": "Morena and Borksen", "fr": "Morena et Borksen" },
+  "actors": {
+    "morena-prudo": "Morena Prudo",
+    "borksen": "Borksen",
+    "mafia-heilly": "Heil-Ly"
+  },
+  "chapters": [
+    {
+      "event": "ch-407-morena-begins-her-negotiation-game-with-borksen",
+      "title": { "en": "The offer", "fr": "La proposition" },
+      "recap": {
+        "en": "Morena asks Borksen to join Heil-Ly. The card game lets Borksen ask questions and narrows her possible answers as cards are removed.",
+        "fr": "Morena propose à Borksen de rejoindre les Heil-Ly. Le jeu de cartes permet à Borksen de poser des questions. À mesure que les cartes sont écartées, ses réponses possibles se réduisent."
+      },
+      "knowledge": [
+        {
+          "actor": "borksen",
+          "state": "reported",
+          "fact": {
+            "en": "Morena wants Borksen to join Heil-Ly and explains how she can answer.",
+            "fr": "Morena veut recruter Borksen pour les Heil-Ly et lui explique comment elle pourra répondre."
+          }
+        }
+      ],
+      "relation": {
+        "from": "morena-prudo",
+        "to": "borksen",
+        "label": { "en": "Recruitment offer", "fr": "Proposition de recrutement" }
+      }
+    },
+    {
+      "event": "ch-408-morena-reveals-her-goal-and-origins",
+      "title": { "en": "What Morena reveals", "fr": "Ce que Morena révèle" },
+      "recap": {
+        "en": "Morena explains Contagion and describes her past. She says she wants to destroy Kakin and the wider world. Borksen learns why her Specialist affinity makes her valuable.",
+        "fr": "Morena explique Contagion et revient sur son passé. Elle dit vouloir détruire Kakin et le reste du monde. Borksen apprend pourquoi son affinité pour la Spécialisation intéresse les Heil-Ly."
+      },
+      "knowledge": [
+        {
+          "actor": "borksen",
+          "state": "reported",
+          "fact": {
+            "en": "Morena tells her about Contagion, the group's objective and her value as a Specialist.",
+            "fr": "Morena lui parle de Contagion, des objectifs du groupe et de l’intérêt de sa Spécialisation."
+          }
+        }
+      ]
+    },
+    {
+      "event": "ch-409-borksen-fulfills-a-condition-of-contagion",
+      "title": { "en": "A card in exchange for a kiss", "fr": "Une carte en échange d’un baiser" },
+      "recap": {
+        "en": "Borksen works out that the hideout lies between Tiers 2 and 3. She recovers a response card in exchange for a kiss. The kiss meets one of Contagion’s conditions.",
+        "fr": "Borksen déduit que la planque se trouve entre les ponts 2 et 3. Elle récupère une carte de réponse en échange d’un baiser. Ce baiser remplit une des conditions de Contagion."
+      },
+      "knowledge": [
+        {
+          "actor": "borksen",
+          "state": "inferred",
+          "factId": "heil-ly-hideout-location",
+          "source": {
+            "scene": "Borksen locates the Heil-Ly hideout between Tiers 2 and 3",
+            "label": {
+              "en": "Borksen locates the Heil-Ly hideout",
+              "fr": "Borksen situe la planque des Heil-Ly"
+            }
+          },
+          "fact": {
+            "en": "The announcements and the sound of the central gate place the hideout between Tiers 2 and 3.",
+            "fr": "Les annonces et le bruit de la porte centrale situent la planque entre les ponts 2 et 3."
+          }
+        },
+        {
+          "actor": "morena-prudo",
+          "state": "observed",
+          "fact": {
+            "en": "Borksen agrees to the kiss and recovers a response card.",
+            "fr": "Borksen accepte le baiser et récupère une carte de réponse."
+          }
+        },
+        {
+          "actor": null,
+          "state": "reader",
+          "fact": {
+            "en": "The kiss meets one condition of Contagion. Borksen does not know this when she agrees to it.",
+            "fr": "Le baiser remplit une condition de Contagion. Borksen l’ignore au moment de l’accepter."
+          }
+        }
+      ]
+    },
+    {
+      "event": "ch-410-borksen-accepts-morena-s-offer",
+      "title": { "en": "Borksen chooses Yes", "fr": "Borksen choisit « Oui »" },
+      "recap": {
+        "en": "Borksen keeps Yes and joins Heil-Ly. She remains at level zero pending the final condition of Contagion.",
+        "fr": "Borksen conserve la carte « Oui » et rejoint les Heil-Ly. Elle reste au niveau zéro en attendant que la dernière condition de Contagion soit remplie."
+      },
+      "knowledge": [
+        {
+          "actor": "morena-prudo",
+          "state": "observed",
+          "fact": {
+            "en": "Borksen keeps Yes as her final answer.",
+            "fr": "Borksen conserve « Oui » comme réponse finale."
+          }
+        }
+      ],
+      "relation": {
+        "from": "borksen",
+        "to": "mafia-heilly",
+        "label": { "en": "Joins Heil-Ly", "fr": "Rejoint les Heil-Ly" }
+      },
+      "intersection": "ch-410-three-soldiers-vanish-in-room-3101",
+      "parallelStory": "mafia-war"
+    }
+  ]
+}

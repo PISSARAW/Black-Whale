@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit'
 import { localizedLoad } from '$lib/server/localized-load'
 import { readDataFile } from '$lib/server/data-files'
+import { readingBacklink } from '$lib/server/reading'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import { publicCharacterWhere } from '$lib/server/character-visibility'
 import { resolveTierSlug } from '$lib/components/map/projection/tierAnchors'
@@ -96,16 +97,17 @@ export const load: PageServerLoad = localizedLoad(
       readDataFile<NamedRecord[]>('abilities/abilities.json'),
       readDataFile<NamedRecord[]>('characters/characters.json'),
     ])
-    const event = events.find((candidate) => candidate.id === params.slug)
     const spoilerLimit = readSpoilerLimit(cookies)
-    if (!event || (spoilerLimit !== undefined && event.chapter > spoilerLimit)) {
-      throw error(404, 'Event not found')
-    }
-
-    const { databaseEvent, location, participantCharacters } = await loadDatabaseContext(
-      event,
-      spoilerLimit,
+    const event = events.find(
+      (candidate) =>
+        candidate.id === params.slug && candidate.chapter <= (spoilerLimit ?? Infinity),
     )
+    if (!event) throw error(404, 'Event not found')
+
+    const [{ databaseEvent, location, participantCharacters }, recapHref] = await Promise.all([
+      loadDatabaseContext(event, spoilerLimit),
+      readingBacklink(event.id, event.chapter),
+    ])
     const characterById = new Map(characters.map((character) => [character.id, character]))
     const abilityById = new Map(abilities.map((ability) => [ability.id, ability]))
     const eventUses = uses
@@ -122,6 +124,7 @@ export const load: PageServerLoad = localizedLoad(
 
     return {
       event,
+      recapHref,
       chronology: databaseEvent
         ? {
             databaseId: databaseEvent.id,

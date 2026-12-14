@@ -1,6 +1,9 @@
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
 import { readDataFile } from '$lib/server/data-files'
+import { parsePathname } from '$lib/i18n/config'
+import { parseStoryline } from '$lib/reading/storylines'
+import { readingWindow, visibleReadingTimeline } from '$lib/server/reading'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import type { PageServerLoad } from './$types'
 
@@ -26,21 +29,40 @@ interface CuratedEventRow {
   modifiedAt: string
 }
 
+async function loadTimelineStory(url: URL, cap: number | undefined) {
+  const id = parseStoryline(url.searchParams.get('story'))
+  if (!id) return null
+
+  const { chapter } = await readingWindow(id, url.searchParams.get('chapter'), cap)
+  const { title, eventIds } = await visibleReadingTimeline(
+    id,
+    chapter,
+    parsePathname(url.pathname).locale,
+  )
+  return { context: { id, chapter, title } as const, eventIds }
+}
+
 export const load: PageServerLoad = localizedLoad(
-  async ({ cookies }: Parameters<PageServerLoad>[0]) => {
-    const maxChapter = readSpoilerLimit(cookies)
+  async ({ cookies, url }: Parameters<PageServerLoad>[0]) => {
+    const cap = readSpoilerLimit(cookies)
+    const story = await loadTimelineStory(url, cap)
+    const maxChapter = story?.context.chapter ?? cap
+    const eventFilter = {
+      occursOnBlackWhale: true,
+      ...(story ? { sourceId: { in: story.eventIds } } : {}),
+    }
 
     // Fetch all chapters with their events, filtered by spoiler limit
     const [chapters, uses, abilities, curatedEvents] = await Promise.all([
       prisma.chapter.findMany({
         where: {
           ...(maxChapter !== undefined ? { number: { lte: maxChapter } } : {}),
-          events: { some: { occursOnBlackWhale: true } },
+          events: { some: eventFilter },
         },
         orderBy: { number: 'asc' },
         include: {
           events: {
-            where: { occursOnBlackWhale: true },
+            where: eventFilter,
             orderBy: { sequence: 'asc' },
           },
         },
@@ -60,7 +82,9 @@ export const load: PageServerLoad = localizedLoad(
 
     const enrichedChapters = chapters.map((chapter) => ({
       ...chapter,
-      abilityUses: visibleUses.filter((use) => use.chapter === chapter.number && !use.eventTitle),
+      abilityUses: story
+        ? []
+        : visibleUses.filter((use) => use.chapter === chapter.number && !use.eventTitle),
       events: chapter.events.map((event) => {
         const source = event.sourceId
           ? curatedById.get(event.sourceId)
@@ -78,7 +102,8 @@ export const load: PageServerLoad = localizedLoad(
 
     return {
       chapters: enrichedChapters,
-      spoilerLimit: maxChapter,
+      spoilerLimit: cap,
+      storyline: story?.context ?? null,
       modifiedAt: enrichedChapters
         .flatMap((chapter) => chapter.events)
         .reduce(

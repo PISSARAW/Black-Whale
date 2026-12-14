@@ -2,7 +2,10 @@
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import { link, locale, t } from '$lib/i18n'
 
+  import { readingCopy } from '$lib/reading/copy'
+
   const entrances = [
+    { href: '/recap', icon: 'book', en: readingCopy.en.title, fr: readingCopy.fr.title },
     { href: '/timeline', icon: 'book', en: 'Follow the story', fr: 'Suivre l’histoire' },
     { href: '/ship', icon: 'compass', en: 'Explore the ship', fr: 'Explorer le navire' },
     { href: '/tour/modes', icon: 'swords', en: 'Play', fr: 'Jouer' },
@@ -29,7 +32,7 @@
 <style>
   nav {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     width: min(100%, 55rem);
     margin-block: 1.35rem 0;
     background: #081015db;
@@ -54,7 +57,7 @@
     background: var(--surface-void);
   }
 
-  @media (max-width: 700px) {
+  @media (max-width: 850px) {
     nav {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

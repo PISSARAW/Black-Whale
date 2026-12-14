@@ -1,5 +1,6 @@
 <script lang="ts">
   import { palette, type CharacterRecord } from '$lib/relationships/presentation'
+  import NetworkReadingNotice from '$lib/reading/NetworkReadingNotice.svelte'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import RelationshipGlyph from '$lib/components/RelationshipGlyph.svelte'
   import type { PageData } from './$types'
@@ -92,12 +93,7 @@
     </dl>
   </header>
 
-  {#if data.spoilerLimit}
-    <div class="spoiler-notice">
-      <span>◉</span>
-      {$t.factions.spoilerNotice(data.spoilerLimit)}
-    </div>
-  {/if}
+  <NetworkReadingNotice cap={data.spoilerLimit} />
 
   <main class="network-workspace">
     <aside class="faction-index" aria-label={$t.factions.indexLabel}>
@@ -280,22 +276,6 @@
     margin: 0.45rem 0 0;
     color: var(--text-primary);
     font: 500 1rem/1.5 var(--font-sans);
-  }
-  .spoiler-notice {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    max-width: var(--container-wide);
-    margin: 0 auto 1rem;
-    padding: 0.7rem 1rem;
-    border: 1px solid rgba(230, 182, 97, 0.25);
-    color: var(--state-suspected);
-    background: rgba(230, 182, 97, 0.06);
-    font: 0.58rem/1.4 var(--font-mono);
-    letter-spacing: 0.04em;
-  }
-  .spoiler-notice span {
-    font-size: 0.5rem;
   }
   .network-workspace {
     display: grid;

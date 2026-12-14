@@ -3,6 +3,7 @@
   import Seo from '$lib/components/Seo.svelte'
   import { articleSchema, breadcrumbSchema, publisherSchema } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
+  import { readingCopy } from '$lib/reading/copy'
   import { LOCALE_TAGS } from '$lib/i18n/config'
 
   let { data }: { data: PageData } = $props()
@@ -35,6 +36,9 @@
 
 <article class="event-dossier" data-event-detail={event.id}>
   <nav><a href={$link(`/timeline#event-${event.id}`)}>← {$t.discovery.event.archive}</a></nav>
+  {#if data.recapHref}
+    <nav><a href={$link(data.recapHref)}>{readingCopy[$locale].title}</a></nav>
+  {/if}
   <header>
     <p class="chapter">{$t.discovery.chapter(event.chapter)} · {event.chapterTitle}</p>
     <h1>{event.title}</h1>

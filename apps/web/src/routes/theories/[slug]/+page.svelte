@@ -1,4 +1,6 @@
 <script lang="ts">
+  import CitableAnswers from '$lib/components/CitableAnswers.svelte'
+  import { theoryAnswers, questionSchema } from '$lib/seo/theoryAnswers'
   import ShareKit from '$lib/components/ShareKit.svelte'
   import { shareKit } from '$lib/seo/share'
   import Seo from '$lib/components/Seo.svelte'
@@ -50,6 +52,7 @@
       $locale,
     ),
   )
+  const answers = $derived(theoryAnswers(row, $locale, kit.url))
 </script>
 
 <svelte:head>
@@ -64,7 +67,7 @@
   canonicalPath={data.path}
   title={meta.title}
   description={meta.description}
-  jsonLd={meta.jsonLd}
+  jsonLd={{ ...meta.jsonLd, hasPart: questionSchema(answers) }}
 />
 
 <article>
@@ -79,8 +82,7 @@
     <h1>{row.title[$locale]}</h1>
     <a href={$link(authorPath)}><bdi>{source.author}</bdi></a> · {source.platform} ·
     <time datetime={source.published}>{date.format(new Date(source.published))}</time>
-    {#if source.credit}<p>{source.credit[$locale]}</p>{/if}
-    <p class="lead">{row.summary[$locale]}</p>
+    <CitableAnswers {answers} />
     {#each data.mysteries as mystery (mystery.path)}
       <p>
         <a href={$link(mystery.path + (data.historical ? chapter : ''))}
@@ -269,10 +271,6 @@
   p,
   nav span {
     color: var(--text-secondary);
-  }
-  .lead {
-    font-size: 1.15rem;
-    color: var(--text-primary);
   }
   .references {
     display: flex;

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import CitableAnswers from '$lib/components/CitableAnswers.svelte'
+  import { creatorAnswers, questionSchema } from '$lib/seo/theoryAnswers'
   import { locale, link } from '$lib/i18n'
   import ShareKit from '$lib/components/ShareKit.svelte'
   import { shareKit } from '$lib/seo/share'
@@ -31,6 +33,7 @@
       $locale,
     ),
   )
+  const answers = $derived(creatorAnswers(profile.items, $locale, kit.url))
 </script>
 
 <svelte:head>
@@ -41,14 +44,21 @@
   />
 </svelte:head>
 
-<Seo image={kit.card} imageAlt={kit.alt} {...meta} translateJsonLd={false} />
+<Seo
+  image={kit.card}
+  imageAlt={kit.alt}
+  title={meta.title}
+  description={meta.description}
+  jsonLd={{ ...meta.jsonLd, hasPart: questionSchema(answers) }}
+  translateJsonLd={false}
+/>
 <section class="community">
   <a href={$link('/theories/community' + data.suffix)}
     >← {fr ? 'Créateurs et abonnements' : 'Creators and subscriptions'}</a
   >
   <h1>{profile.author}</h1>
   <small>{profile.platform} · Ch. {data.chapter}</small>
-  <p>{meta.description}</p>
+  <CitableAnswers {answers} />
   <small>{profile.topics.map((topic) => topic[$locale]).join(' · ')}</small>
   <p>
     <time datetime={profile.first}>{profile.first}</time>

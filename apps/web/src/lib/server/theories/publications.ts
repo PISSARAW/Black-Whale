@@ -59,6 +59,7 @@ export async function publications(url: URL, cookies: Cookies) {
     kind: 'fan-theories',
     url: link('/theories'),
     markdown: link('/theories/sources.md'),
+    answers: link('/theories/answers.json'),
     creators: [...creators.values()],
     items,
   }

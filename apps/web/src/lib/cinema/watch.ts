@@ -1,8 +1,15 @@
 import { localizePath, type Locale } from '$lib/i18n/config'
-import { absoluteUrl } from '$lib/seo/config'
+import { PUBLISHER_ID } from '$lib/seo/schema'
+import { SITE_NAME, absoluteUrl } from '$lib/seo/config'
 import { filmPath, trailerPath, filmPoster, filmTrailer, type Film } from './catalog'
 import { cinemaCopy } from './copy'
-import { youtubeEmbed, durationSeconds, type YouTubeRelease, type YouTubeVideo } from './youtube'
+import {
+  youtubeWatch,
+  youtubeEmbed,
+  durationSeconds,
+  type YouTubeRelease,
+  type YouTubeVideo,
+} from './youtube'
 
 export type WatchVideo =
   | { kind: 'youtube'; video: YouTubeVideo; full: boolean }
@@ -72,20 +79,23 @@ function playbackMetadata(film: Film, video: WatchVideo) {
       embedUrl: youtubeEmbed(video.video.id),
       contentUrl: undefined,
     }
+  if (!film.trailer) throw new Error('Local trailer metadata missing')
   return {
     thumbnail: absoluteUrl(filmPoster(film)),
     publishedAt: video.publishedAt,
-    duration: `PT${film.trailer?.seconds}S`,
+    duration: `PT${Math.round(film.trailer.seconds)}S`,
     language: 'en',
     embedUrl: undefined,
     contentUrl: absoluteUrl(filmTrailer(film)),
   }
 }
 
-export function videoMetadata({ film, video, locale }: VideoDescription) {
+export function videoMetadata({ film, video, locale, path }: VideoDescription) {
   const copy = film.copy[locale]
   const full = video.kind === 'youtube' && video.full
   return {
+    url: absoluteUrl(localizePath(path ?? filmPath(film), locale)),
+    source: video.kind === 'youtube' ? youtubeWatch(video.video.id) : undefined,
     name: full ? copy.title : `${copy.title} — ${cinemaCopy[locale].trailer}`,
     description: full ? copy.synopsis : (previews[film.slug]?.[locale] ?? copy.synopsis),
     ...playbackMetadata(film, video),
@@ -97,12 +107,18 @@ export function videoSchema(options: VideoDescription) {
   if (!metadata.publishedAt) return null
 
   const { film, video, locale } = options
-  const path = absoluteUrl(localizePath(options.path ?? filmPath(film), locale))
+  const path = metadata.url
   const chapters = video.kind === 'youtube' ? video.video.chapters[locale] : []
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
+    '@id': path + '#video',
     url: path,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': path, inLanguage: locale },
+    publisher: { '@type': 'Organization', '@id': PUBLISHER_ID, name: SITE_NAME },
+    sameAs: metadata.source,
+    genre: film.copy[locale].genre,
+    isPartOf: { '@type': 'CollectionPage', url: absoluteUrl(localizePath('/cinema', locale)) },
     name: metadata.name,
     description: metadata.description,
     thumbnailUrl: [metadata.thumbnail],
@@ -120,5 +136,36 @@ export function videoSchema(options: VideoDescription) {
           url: `${path}?t=${start}#watch`,
         }))
       : undefined,
+  }
+}
+
+export function collectionSchema(
+  films: readonly Film[],
+  trailers: readonly string[],
+  locale: Locale,
+) {
+  const items = films.flatMap((film) => {
+    const title = film.copy[locale].title
+    const entries = [{ name: title, path: filmPath(film) }]
+    if (trailers.includes(film.slug))
+      entries.push({ name: title + ' — ' + cinemaCopy[locale].trailer, path: trailerPath(film) })
+    return entries
+  })
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    url: absoluteUrl(localizePath('/cinema', locale)),
+    name: cinemaCopy[locale].heading,
+    inLanguage: locale,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items.map(({ name, path }, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name,
+        url: absoluteUrl(localizePath(path, locale)),
+      })),
+    },
   }
 }

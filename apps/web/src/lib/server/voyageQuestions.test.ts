@@ -120,7 +120,7 @@ describe('Black Whale search targets', () => {
   )
 
   it('links each localized topic exactly once and keeps future previews out of partial exports', async () => {
-    const xml = await (sitemap({} as never) as Response).text()
+    const xml = await (await sitemap({} as never)).text()
     const locs = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1])
     for (const locale of ['en', 'fr'] as const) {
       const base = SITE_URL + (locale === 'fr' ? '/fr' : '') + '/questions'

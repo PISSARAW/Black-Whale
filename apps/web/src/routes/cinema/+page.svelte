@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { collectionSchema } from '$lib/cinema/watch'
+  import FollowProject from '$lib/components/FollowProject.svelte'
   import { onMount } from 'svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { link as localizedLink, locale } from '$lib/i18n'
@@ -42,6 +44,14 @@
 </script>
 
 <Seo
+  jsonLd={featured
+    ? collectionSchema(
+        sections.flatMap((section) => section.films),
+        data.trailers,
+        $locale,
+      )
+    : null}
+  translateJsonLd={false}
   title={copy.heading}
   description={copy.intro}
   image={featured ? absoluteUrl(filmPoster(featured)) : undefined}
@@ -141,6 +151,7 @@
         </div>
       </section>
     {/each}
+    {#if featured}<FollowProject placement="catalogue" />{/if}
     <p class="cinema-notice">{copy.notice}</p>
   </section>
 </div>

@@ -13,9 +13,7 @@ import eventCatalogue from '../../../../../data/events/events.json'
 import { SITE_URL } from '$lib/seo/config'
 import { DISCOVERY_ROUTES, GUIDE_PATH } from '$lib/seo/discovery'
 import { escapeXml } from '$lib/seo/xml'
-import { PUBLISHED_RELEASES } from '$lib/cinema/published.server'
-import { secondaryTrailer } from '$lib/cinema/watch'
-import { FILMS, filmPath, trailerPath } from '$lib/cinema/catalog'
+import { cinemaPaths } from '$lib/cinema/discovery.server'
 import { LOCALES, LOCALE_TAGS, localizePath } from '$lib/i18n/config'
 import { PUBLIC_FEATURES } from '$lib/config/features'
 
@@ -32,10 +30,6 @@ const ABILITY_LASTMOD = maxModified(abilityCatalogue)
 const EVENT_LASTMOD = maxModified(eventCatalogue)
 const EDITORIAL_LASTMOD = '2026-11-13'
 const CINEMA_LASTMOD = '2026-12-15'
-const trailerRoutes = FILMS.filter((film) =>
-  secondaryTrailer(film, PUBLISHED_RELEASES[film.slug] ?? {}),
-).map(trailerPath)
-
 const international = new Set([...theoryRoutes(), ...profileRoutes()])
 
 const staticRoutes: SitemapEntry[] = [
@@ -130,10 +124,22 @@ const guideUrls = guideLanguages
   .map(({ path }) => `  <url>\n    <loc>${SITE_URL}${path}</loc>\n${guideLinks}\n  </url>`)
   .join('\n')
 
-export const GET: RequestHandler = () => {
+export const GET: RequestHandler = async () => {
+  const cinemaRoutes = (await cinemaPaths()).map((path) => ({
+    path,
+    changefreq: 'weekly',
+    priority: '0.7',
+    lastmod: CINEMA_LASTMOD,
+  }))
   // Every route exists once per locale, and each entry lists all of its
   // translations so a crawler that finds one finds the others.
-  const urls = [...staticRoutes, ...characterRoutes, ...abilityRoutes, ...eventRoutes]
+  const urls = [
+    ...staticRoutes,
+    ...cinemaRoutes,
+    ...characterRoutes,
+    ...abilityRoutes,
+    ...eventRoutes,
+  ]
     .flatMap(({ path, changefreq, priority, lastmod }) => {
       const translated = international.has(path)
       const pages = translated

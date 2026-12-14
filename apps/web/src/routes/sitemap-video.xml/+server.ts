@@ -1,9 +1,8 @@
-import { FILMS } from '$lib/cinema/catalog'
-import { LOCALES, localizePath, type Locale } from '$lib/i18n/config'
-import { cinemaReleases, localTrailerDate } from '$lib/cinema/releases.server'
-import { videoMetadata, watchPages } from '$lib/cinema/watch'
+import { publishedPages } from '$lib/cinema/discovery.server'
+import { LOCALES, type Locale } from '$lib/i18n/config'
+import { videoMetadata, type watchPages } from '$lib/cinema/watch'
 import { durationSeconds } from '$lib/cinema/youtube'
-import { absoluteUrl } from '$lib/seo/config'
+import { SITE_NAME } from '$lib/seo/config'
 import { escapeXml } from '$lib/seo/xml'
 import type { RequestHandler } from './$types'
 
@@ -11,13 +10,13 @@ function videoEntry(
   { film, video, path }: ReturnType<typeof watchPages>[number],
   locale: Locale,
 ): string {
-  const { name, description, thumbnail, embedUrl, contentUrl, publishedAt, duration } =
-    videoMetadata({ film, video, locale })
+  const { url, name, description, thumbnail, embedUrl, contentUrl, publishedAt, duration } =
+    videoMetadata({ film, video, path, locale })
   const media = embedUrl ?? contentUrl!
   const mediaTag = embedUrl ? 'player_loc' : 'content_loc'
   const seconds = durationSeconds(duration)
   return `  <url>
-    <loc>${escapeXml(absoluteUrl(localizePath(path, locale)))}</loc>
+    <loc>${escapeXml(url)}</loc>
     <video:video>
       <video:thumbnail_loc>${escapeXml(thumbnail)}</video:thumbnail_loc>
       <video:title>${escapeXml(name)}</video:title>
@@ -29,16 +28,16 @@ function videoEntry(
           ? `\n      <video:publication_date>${escapeXml(publishedAt)}</video:publication_date>`
           : ''
       }
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader>${escapeXml(SITE_NAME)}</video:uploader>
     </video:video>
   </url>`
 }
 
 export const GET: RequestHandler = async () => {
-  const releases = await cinemaReleases()
-  const date = localTrailerDate()
-  const entries = FILMS.flatMap((film) =>
-    watchPages(film, releases[film.slug] ?? {}, date),
-  ).flatMap((page) => LOCALES.map((locale) => videoEntry(page, locale)))
+  const entries = (await publishedPages()).flatMap((page) =>
+    LOCALES.map((locale) => videoEntry(page, locale)),
+  )
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">

@@ -114,7 +114,7 @@ export type TourReport =
   /** The eyes let go, and the hours it cost — never given back. */
   | { kind: 'eyes-out'; hours: number }
   /** One more second held: the hour it took, and the hours still to the year. */
-  | { kind: 'eyes-held'; hours: number; until: number }
+  | { kind: 'eyes-held'; hours: number }
   /** The year gone, and the five minutes without Nen that ch. 380 pairs with it. */
   | { kind: 'zetsu-forced'; seconds: number }
   /** A cast attempted during those five minutes. Nothing goes out, including this. */
@@ -133,6 +133,9 @@ export type TourReport =
   | { kind: 'ordered'; spaceId: string; puppets: number }
   | { kind: 'no-lock'; stamped: number }
   | { kind: 'copied'; solidId: string; hours: number }
+  | { kind: 'copy-out-of-reach' }
+  | { kind: 'copy-needs-bookmark' }
+  | { kind: 'copy-no-space' }
   /** Copies whose day was up. Nothing is left behind: a fake that left something
    * behind would have left something real. */
   | { kind: 'copies-faded'; solids: number }
@@ -301,7 +304,7 @@ export type TourReport =
   | { kind: 'body-disturbed'; spaceId: string }
   | { kind: 'reshaped'; metres: number }
   | { kind: 'rested'; hours: number }
-  | { kind: 'mended'; spaceId: string | null; solids: number }
+  | { kind: 'mended'; spaceId: string | null; solids: number; healed?: number; solidId?: string }
   | { kind: 'dance-played'; bars: number }
   | { kind: 'dance-needed' }
   | { kind: 'mimicked'; solidId: string }
@@ -367,6 +370,7 @@ export type TourReport =
   | { kind: 'inherited'; spaceId: string; technique: HatsuInteractionKind }
   | { kind: 'drained'; spaceId: string; technique: HatsuInteractionKind }
   | { kind: 'needs-emperor-time' }
+  | { kind: 'dolphin-loaded' }
   | { kind: 'nothing-to-lend' }
   | { kind: 'lent'; technique: HatsuInteractionKind }
   | { kind: 'page-spent'; technique: HatsuInteractionKind }

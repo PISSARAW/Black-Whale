@@ -33,8 +33,8 @@ export const emperorTime = defineAbility({
   site: {
     kind: 'scarlet',
     instruction:
-      'Sweep a whole section at 100% efficiency in every category at once; each activation bills three more hours of session life.',
-    rule: 'Scarlet eyes grant 100% efficiency in every Nen category, but one year consumed forces five minutes of Zetsu.',
+      'Activate the Scarlet Eyes to reach full efficiency in each Nen category at the level already mastered. Each active second costs one hour of life.',
+    rule: 'While Stealth Dolphin holds a loaded ability, Emperor Time stays active and keeps consuming lifespan.',
     cost: '1 second = 1 hour of life',
     color: '#ef3340',
     action: 'Operate at full efficiency',
@@ -93,8 +93,8 @@ export const emperorTime = defineAbility({
       label: 'Maintenir',
       evidence: shown({
         kind: 'chapter',
-        chapter: 380,
-        label: 'ch. 380 — Emperor Time tenu pendant tout le pont 1',
+        chapter: 364,
+        label: 'ch. 364 — une heure de vie par seconde',
       }),
       conditions: [effectIsLive('effectId', 'Emperor Time est actif')],
       effects: [
@@ -116,20 +116,6 @@ export const emperorTime = defineAbility({
       hint: 'Requiert Emperor Time actif',
     },
 
-    'forced-zetsu': {
-      label: 'Subir le Zetsu forcé',
-      // The price the price charges: an accumulated year costs five minutes of
-      // Zetsu, during which nothing else can be cast.
-      evidence: shown({
-        kind: 'chapter',
-        chapter: 380,
-        label: 'ch. 380 — cinq minutes de Zetsu après une année consommée',
-      }),
-      conditions: [effectIsLive('effectId', 'Emperor Time a été maintenu')],
-      effects: [setEffectState({ state: 'ENDED', attributes: { forcedZetsuMinutes: 5 } })],
-      cost: { label: 'Cinq minutes sans aucun Nen', amount: 5, unit: 'minutes' },
-    },
-
     'lend-to-others': {
       label: 'Prêter l’efficacité à un tiers',
       refusal: 'Emperor Time ne multiplie que les chaînes de Kurapika, jamais le Nen d’autrui',
@@ -140,8 +126,8 @@ export const emperorTime = defineAbility({
       label: 'Désactiver',
       evidence: shown({
         kind: 'chapter',
-        chapter: 381,
-        label: 'ch. 381 — Kurapika coupe pour cesser de payer',
+        chapter: 369,
+        label: 'ch. 369 — Emperor Time peut cesser après utilisation du pouvoir chargé',
       }),
       conditions: [effectIsLive('effectId', 'Emperor Time est actif')],
       effects: [setEffectState({ state: 'ENDED' })],

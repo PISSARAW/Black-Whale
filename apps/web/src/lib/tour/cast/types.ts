@@ -351,6 +351,8 @@ export interface TourCastInput {
    * would be the walk making somebody else's price the visitor's.
    */
   caster?: string | null
+  /** Clock supplied by interactive casts, in milliseconds. */
+  now?: number
   /**
    * Which of The Sun and Moon's two hands is casting.
    *
@@ -383,4 +385,6 @@ export interface TourCastResult {
   report: TourReport
   /** A space the visitor is moved to, if the technique moves them. */
   travelTo?: string
+  /** When set, travel returns to this point in the destination rather than its arrival point. */
+  landing?: Vec2
 }

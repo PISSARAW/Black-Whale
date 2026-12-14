@@ -1959,8 +1959,21 @@ export function flashFor(cast: Cast, ship: Ship, world: TourWorld): TourFlash | 
   // standing in the room — it is on the visitor's hand — and what this hands
   // over is where the ball has to reach and back. Read after the blow, so the
   // point is where the thing was knocked to, which is where the ball ended up.
-  if (report.kind === 'lashed') {
-    const struck = solidById(ship, world, report.solidId)
+  if (report.kind === 'mended' && report.healed && !report.solidId) {
+    const space = ship.spaces.get(world.cameFrom ?? report.spaceId ?? '')
+    const measured = space && room(ship, space)
+    if (space && measured) {
+      const yaw = cast.heading ?? 0
+      return {
+        kind: 'lash', tierId: space.tierId,
+        at: [from[0] - Math.sin(yaw) * 0.56 - Math.cos(yaw) * 0.15,
+          from[1] - Math.cos(yaw) * 0.56 + Math.sin(yaw) * 0.15],
+        y: measured.floor + 1.34, from, colour: 0x66e8ad,
+      }
+    }
+  }
+  if (report.kind === 'lashed' || (report.kind === 'mended' && report.solidId)) {
+    const struck = solidById(ship, world, report.solidId ?? null)
     const space = struck ? ship.spaces.get(struck.spaceId) : null
     const measured = space ? room(ship, space) : null
     if (!struck || !space || !measured) return null

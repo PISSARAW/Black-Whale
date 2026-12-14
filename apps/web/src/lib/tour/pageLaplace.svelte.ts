@@ -1,5 +1,6 @@
 import { untrack } from 'svelte'
 import { trackBodyReach } from '$lib/analytics/client'
+import type { HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
 import type { TourWorld } from './hatsu'
 import { get } from 'svelte/store'
 import {
@@ -248,11 +249,11 @@ export function updateLaplaceWorld(
 export function reachLaplaceBody(
   timeline: LaplaceTimeline,
   body: TourBodyView,
-  technique: Parameters<typeof trackBodyReach>[1],
+  options: { technique: Parameters<typeof trackBodyReach>[1]; kind?: HatsuInteractionKind },
 ): boolean {
   const before = timeline.phase === 'vision' ? $state.snapshot(body.bodies) : null
-  const reached = body.reach(Date.now())
-  if (!before) return trackBodyReach(reached, technique)
+  const reached = body.reach(Date.now(), options.kind)
+  if (!before) return trackBodyReach(reached, options.technique)
   if (reached) {
     timeline.gesture()
     const patch = laplacePatch(before, $state.snapshot(body.bodies))

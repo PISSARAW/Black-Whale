@@ -1,5 +1,5 @@
 import type { Ship } from '$lib/tour/blueprint'
-import { HOURS_IN_A_YEAR } from '$lib/tour/emperor'
+import { HOURS_IN_A_YEAR, isTheVisitors } from '$lib/tour/emperor'
 import { wormExit, type TourReport, type TourWorld } from '$lib/tour/hatsu'
 import {
   stepBeast,
@@ -16,21 +16,13 @@ import {
 } from '$lib/tour/pageWorldSteps'
 import type { Vec2 } from '$lib/tour/types'
 
-/**
- * Emperor Time over the scene, deepening with what it has spent.
- *
- * The walk's own ledger rather than the global store `/nen` keeps: the hours
- * are counted in `TourWorld` on the page's own beat — see `emperor.ts` — and a
- * wash driven by anything else would be the picture and the panel quoting two
- * different years.
- */
 export function scarletWashOf(
-  scarlet: TourWorld['scarlet'],
+  world: TourWorld,
   label: (hours: number) => string,
 ): { share: number; label: string } | null {
-  return scarlet
-    ? { share: Math.min(1, scarlet.hours / HOURS_IN_A_YEAR), label: label(scarlet.hours) }
-    : null
+  if (!isTheVisitors(world.scarlet)) return null
+  const spent = world.emperorLifeHours ?? world.scarlet?.hours ?? 0
+  return { share: Math.min(1, spent / HOURS_IN_A_YEAR), label: label(Math.floor(spent)) }
 }
 
 interface TickerContext {
@@ -106,30 +98,8 @@ export class TourWorldTicker {
     this.apply(stepCopies(this.options.read().world), true)
   }
 
-  /**
-   * One second of Emperor Time, and the hour of life it costs.
-   *
-   * The hour is spent every second and said nowhere: the ledger is already on
-   * the panel, counted against the year, for as long as the eyes are red. Put
-   * on the read-out as well it did something much worse than repeat itself —
-   * the walk has one line for what just happened, and a technique that rewrites
-   * it every second wipes the answer of every other cast made under it. Emperor
-   * Time is the one ability meant to be *held while you work*, so it was the
-   * one ability that made everything cast under it look like it had done
-   * nothing at all.
-   *
-   * The three that are not a tick still speak: the year running out, the five
-   * minutes counting down, and the Nen coming back are events, and an event is
-   * exactly what that line is for.
-   */
   scarletSecond = () => {
-    const step = stepScarlet(this.options.read().world)
-    if (!step) return
-    const report = step.report
-    // Emperor Time is held, not ticked: its own renewal stays silent, while
-    // anything a step left behind still speaks.
-    const renewsItself = !Array.isArray(report) && report?.kind === 'eyes-held'
-    this.apply(renewsItself ? { ...step, report: null } : step)
+    this.apply(stepScarlet(this.options.read().world, Date.now()))
   }
 
   crossWorm = (spaceId: string | null, arrivedFrom: string | null) => {

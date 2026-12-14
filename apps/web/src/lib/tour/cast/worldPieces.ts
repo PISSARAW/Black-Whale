@@ -45,6 +45,7 @@ export interface TourBook {
    * cast at the same person into the return rather than a refusal.
    */
   stolenFrom: string | null
+  stolenTechnique?: HatsuInteractionKind | null
   /** The page the dolphin has lent out, which the next cast consumes. */
   loan: HatsuInteractionKind | null
 }
@@ -93,6 +94,8 @@ export interface TourBody {
    * and nowhere in `bodies`.
    */
   masked?: string | null
+  /** Convert Hands exchanges the visitor's appearance with this person. */
+  convertedWith?: string | null
   /**
    * The air currently coming out of the flute, or `null` while it is down.
    *
@@ -309,6 +312,7 @@ export const EMPTY_WORLD: TourWorld = {
   laidOpen: false,
   isolated: null,
   scarlet: null,
+  emperorLifeHours: 0,
   forcedZetsu: 0,
   doors: [],
   emptied: [],

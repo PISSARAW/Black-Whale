@@ -2,6 +2,7 @@ import type { HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
 import type { Ship } from './blueprint'
 import { castInTour, otherHand, spendPage, TWO_HANDED_KINDS, type TourWorld } from './hatsu'
 import type { Vec2 } from './types'
+import { twoPages } from './hatsuBook'
 
 export type CastHand = 'first' | 'second' | 'third'
 export type NenHand = 'sun' | 'moon'
@@ -19,6 +20,7 @@ interface CastOptions {
   standingIn: string | null
   at: Vec2
   heading: number
+  now?: number
   /** The two rules spoken aloud by Judgment Chain, when that is what is cast. */
   rules?: string[]
 }
@@ -42,10 +44,11 @@ export function performTourCast(options: CastOptions) {
   const result = castInTour(options.world, kind, {
     ship: options.ship,
     targetId: options.targetId,
-    targetSolidId: options.targetSolidId,
+    targetSolidId: options.pages && kind === 'puppet' ? null : options.targetSolidId,
     standingIn: options.standingIn,
     at: options.at,
     heading: options.heading,
+    now: options.now,
     mark,
     tune: kind === 'melody' ? AIR_KEYS[options.hand] : undefined,
     rules: options.rules,
@@ -72,17 +75,24 @@ export function performPageCast(options: {
   standingIn: string | null
   at: Vec2
   heading: number
+  now?: number
   /** The two rules spoken aloud by Judgment Chain, when that is what is cast. */
   rules?: string[]
 }) {
   const result = castInTour(options.world, options.kind, {
     ship: options.ship,
     targetId: options.targetId,
-    targetSolidId: options.targetSolidId,
+    targetSolidId:
+      options.kind === 'puppet' && twoPages(options.world.book)?.includes('puppet')
+        ? null
+        : options.targetSolidId,
     standingIn: options.standingIn,
     at: options.at,
     heading: options.heading,
+    now: options.now,
     rules: options.rules,
   })
+  if (options.kind === 'clone' && result.report.kind !== 'copied') return result
+  if (options.world.book.stolenFrom && result.world === options.world) return result
   return { ...result, world: spendPage(result.world, options.kind) }
 }

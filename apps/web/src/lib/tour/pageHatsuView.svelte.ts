@@ -61,7 +61,7 @@ export class TourHatsuView {
   get selfCastable() {
     const profile = this.technique
     if (!profile || !worksOnTheBody(profile)) return false
-    return aimsAtSolids(profile) || profile.kind === 'heart-vow'
+    return aimsAtSolids(profile) || profile.kind === 'heart-vow' || profile.kind === 'healing'
   }
 
   private pageName(kind: HatsuInteractionKind) {

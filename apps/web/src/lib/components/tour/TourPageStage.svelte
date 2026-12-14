@@ -53,6 +53,7 @@
       | 'aimedAt'
       | 'aimedSolidAt'
       | 'aimedDetailAt'
+      | 'fireGrimmel'
     > & {
       /** The visitor's aura reserve, drawn here because the scene does not own it. */
       reserve?: number
@@ -71,6 +72,7 @@
      */
     address: AddressProps
     takeScreenshot?: (() => Promise<Blob | null>) | null
+    fireGrimmel?: (() => void) | null
     gyoMode?: boolean
     concertPanel?: Snippet
     route?: RouteProps | null
@@ -86,6 +88,7 @@
     dialogue,
     address,
     takeScreenshot = $bindable(null),
+    fireGrimmel = $bindable(null),
     gyoMode = false,
     concertPanel,
     route = null,
@@ -133,6 +136,7 @@
     bind:aimedSolidAt={navigation.aimedSolidAt}
     bind:aimedDetailAt={navigation.aimedDetailAt}
     bind:takeScreenshot
+    bind:fireGrimmel
     {gyoMode}
     {...sceneProps}
     retractableGangwayOpen={!route || !routeLockdown}

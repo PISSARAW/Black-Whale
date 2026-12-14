@@ -8,7 +8,7 @@
 import type { Messages } from '$lib/i18n'
 import type { HatsuProfile } from '$lib/nen/hatsuRegistry'
 import { daysLeft, daysNeeded, isBuilt, isDeciphered } from './decipher'
-import { HOURS_IN_A_YEAR } from './emperor'
+import { dolphinKeepsEmperorTime, isTheVisitors } from './emperor'
 import {
   lockedPuppets,
   STAMP_LIMIT,
@@ -114,20 +114,20 @@ function scarletGuide(context: GuideContext): HatsuTechniqueGuide {
       detail: copy.zetsuDetail,
     })
   }
-  if (!world.scarlet) {
+  if (!isTheVisitors(world.scarlet)) {
     return guide({
       title: copy.title,
       badge: copy.clock,
       status: copy.start(control),
-      detail: copy.threshold,
+      detail: copy.efficiency,
     })
   }
   return guide({
     title: copy.title,
     badge: copy.clock,
-    status: copy.active(world.scarlet.hours, HOURS_IN_A_YEAR),
-    detail: copy.stop(control),
-    warning: copy.threshold,
+    status: copy.active(Math.floor(world.emperorLifeHours ?? world.scarlet?.hours ?? 0)),
+    detail: dolphinKeepsEmperorTime(world) ? hatsu.reports.dolphinLoaded : copy.stop(control),
+    note: copy.efficiency,
   })
 }
 
@@ -189,7 +189,7 @@ function abilityLoanGuide(context: GuideContext): HatsuTechniqueGuide {
   const abilityKind = world.book.open ?? world.book.pages[0] ?? null
   if (!abilityKind) return guide({ title: copy.title, status: copy.dolphinNeedsTheft })
   const ability = pageName(abilityKind)
-  if (!world.laidOpen) return guide({ title: copy.title, status: copy.dolphinNeedsEyes })
+  if (!isTheVisitors(world.scarlet)) return guide({ title: copy.title, status: copy.dolphinNeedsEyes })
   if (!world.book.loan) {
     return guide({ title: copy.title, status: copy.dolphinLoad(ability, control) })
   }

@@ -349,7 +349,7 @@ export const bodyIsRested = (body: TourBody): boolean =>
   BODY_REST_PREDICATES.every((pred) => pred(body))
 
 const WORLD_QUIET_PREDICATES: ((world: TourWorld) => boolean)[] = [
-  (w) => !w.laidOpen,
+  (w) => !w.laidOpen && !w.scarlet,
   (w) => !w.isolated,
   (w) => !w.doors.length,
   (w) => !w.emptied.length,

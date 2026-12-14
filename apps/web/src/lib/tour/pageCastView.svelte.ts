@@ -6,6 +6,7 @@ import {
 } from '$lib/audio/hatsuSounds'
 import type { Ship } from '$lib/tour/blueprint'
 import type { Apparition } from '$lib/tour/apparitions'
+import { convertedAppearance } from '$lib/tour/convertHands'
 import { solidById, type TourWorld } from '$lib/tour/hatsu'
 import type { MangaView } from '$lib/tour/mangaViews'
 import {
@@ -222,7 +223,7 @@ export class TourCastView {
       ...castApparitions(this.options.ship, this.posts, (post) => ({
         ...aura?.(post),
         needled: needled.has(post.member.characterId),
-      })),
+      })).map((actor) => convertedAppearance(actor, world.body.convertedWith)),
       // Aura left where a technique forced a seam: hidden, so only Gyo draws it.
       ...residueApparitions({
         ship: this.options.ship,
@@ -248,12 +249,14 @@ export class TourCastView {
   })
 
   landingActors = (tierId: string, spaceId: string): Apparition[] => {
-    const { mangaView, concert } = this.options.read()
+    const { mangaView, concert, world } = this.options.read()
     const look =
       mangaView?.hideCastAura || concert?.ensemble === 'clash'
         ? undefined
         : auraReader({ ...this.situation, visitorIn: spaceId, sensedBy: {}, sweptBy: [] })
-    return castApparitions(this.options.ship, this.postsOn(tierId), look)
+    return castApparitions(this.options.ship, this.postsOn(tierId), look).map((actor) =>
+      convertedAppearance(actor, world.body.convertedWith),
+    )
   }
 
   /** Hostile raised aura sharing the visitor's room, for pre-awakening pressure. */

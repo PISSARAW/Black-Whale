@@ -1,6 +1,7 @@
 import type { Object3D } from 'three'
 import { BOOKMARK_RIBBON, type Apparition } from './apparitions'
 import type { BasicApparitionContext } from './apparitionBasicView'
+import { chainMetal } from './chainMetal'
 import { chainLinkGeometry } from './chainTipKit'
 import { buildChainTip } from './chainTips'
 import { buildDealer } from './dealer'
@@ -11,7 +12,7 @@ import { BONE, INK, modelKit } from './nenModelPrimitives'
 
 type Builder = (seen: Apparition, context: BasicApparitionContext) => Object3D | null
 
-const CHAIN_LINKS = 18
+export const CHAIN_LINKS = 176
 
 function gum(seen: Apparition, { THREE, root, skin }: BasicApparitionContext) {
   const strand = new THREE.Mesh(
@@ -91,10 +92,13 @@ function puppet(seen: Apparition, { THREE, glow, root }: BasicApparitionContext)
 }
 
 function chain(seen: Apparition, { THREE, glow, root }: BasicApparitionContext) {
-  const steel = glow(seen.colour, 1)
+  const steel = chainMetal(THREE)
   root.add(buildChainTip(seen.stage, { THREE, steel, glow, size: seen.size }))
-  const link = chainLinkGeometry(THREE, seen.size)
-  for (let index = 0; index < CHAIN_LINKS; index++) root.add(new THREE.Mesh(link, steel))
+  const links = new THREE.InstancedMesh(chainLinkGeometry(THREE, seen.size), steel, CHAIN_LINKS)
+  links.count = 0
+  links.frustumCulled = false
+  links.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
+  root.add(links)
   return null
 }
 

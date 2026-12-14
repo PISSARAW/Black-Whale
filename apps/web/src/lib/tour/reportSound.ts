@@ -150,6 +150,7 @@ const STATIC_SOUND: Partial<Record<TourReport['kind'], () => void>> = {
   reshaped: grindThroughSpace,
   rested: skipThroughTime,
   returned: skipThroughTime,
+  'body-disturbed': skipThroughTime,
   'dance-played': playDance,
   mimicked: foldPaper,
   unmimicked: foldPaper,
@@ -174,6 +175,7 @@ const STATIC_SOUND: Partial<Record<TourReport['kind'], () => void>> = {
   'hold-full': decline,
   'console-locked': decline,
   'needs-emperor-time': decline,
+  'dolphin-loaded': decline,
   'needs-two-pages': decline,
   'nothing-to-deduce': decline,
   'nothing-to-lend': decline,
@@ -276,7 +278,6 @@ const STATIC_SOUND: Partial<Record<TourReport['kind'], () => void>> = {
   // Refusals and limits without a dedicated gesture.
   inert: decline,
   expelled: decline,
-  'body-disturbed': skipThroughTime,
   bored: grindThroughSpace,
   'limb-human': landAPunch,
   'dance-needed': decline,

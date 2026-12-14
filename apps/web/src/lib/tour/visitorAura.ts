@@ -31,6 +31,8 @@ export function visitorAuraMaterial(THREE: Three, technique: VisitorAuraTechniqu
             u_renPressure: { value: 0.65 },
             u_renStability: { value: 0.75 },
             u_renIntent: { value: 0.15 },
+            u_povFalloff: { value: 0 },
+            u_whiteCore: { value: 1 },
           }),
       ...(on ? { u_intensityMultiplier: { value: 1 } } : {}),
     },

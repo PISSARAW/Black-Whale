@@ -17,13 +17,11 @@
  * orientation to keep in step. The flat of a flat tip faces ±Y.
  */
 import type { Group } from 'three'
+import { chainMetal } from './chainMetal'
 import {
   CHAIN_DEEP,
   CHAIN_GLASS,
-  CHAIN_GLINT,
-  CHAIN_NAVY,
   CHAIN_SHADE,
-  CHAIN_SILVER,
   tipKit,
   type TipContext,
   type TipKit,
@@ -39,9 +37,8 @@ export type { TipContext } from './chainTipKit'
 function pendulum(context: TipContext): Group {
   const kit = tipKit(context)
   kit.loop(0.1)
-  kit.ball(1, [0, 0, 1.18], context.glow(CHAIN_NAVY, 1))
-  // The one highlight the plate gives it, high on the shoulder of the ball.
-  kit.ball(0.24, [0.34, 0.74, 0.8], context.glow(CHAIN_GLINT, 1)).scale.set(1, 0.6, 1.5)
+  kit.ball(0.75, [0, 0, 0.94], chainMetal(context.THREE, 'pendulum'))
+  kit.ball(0.765, [0, 0, 0.94], chainMetal(context.THREE, 'pendulum-outline'))
   return kit.group
 }
 
@@ -58,10 +55,22 @@ function syringe(context: TipContext): Group {
   kit.rod({ from: 0.56, to: 2, radius: 0.3, material: glow(CHAIN_GLASS, 0.4) })
   kit.rod({ from: 0.56, to: 0.64, radius: 0.33, material: steel })
   kit.rod({ from: 1.93, to: 2, radius: 0.33, material: steel })
-  kit.ball(0.1, [0, 0, 1.1], steel)
-  for (const lean of [-0.65, 0.65]) {
-    kit.box([0.055, 0.055, 0.5], [0, 0, 1.32], steel).rotation.y = lean
-  }
+  const seal = glow(0x415766, 1)
+  kit.box([0.37, 0.02, 0.046], [0, 0.302, 1.26], seal)
+  kit.box([0.046, 0.02, 0.44], [0, 0.304, 1.26], seal)
+  const dolphin = kit.flat((shape) => {
+    shape.moveTo(-0.2, 1.60)
+    shape.quadraticCurveTo(-0.24, 1.29, -0.02, 1.16)
+    shape.quadraticCurveTo(0.06, 1.02, 0.20, 1.04)
+    shape.lineTo(0.13, 1.12)
+    shape.lineTo(0.26, 1.12)
+    shape.quadraticCurveTo(0.16, 1.25, 0.08, 1.22)
+    shape.quadraticCurveTo(-0.07, 1.32, -0.04, 1.45)
+    shape.lineTo(0.09, 1.52)
+    shape.lineTo(-0.01, 1.51)
+    shape.quadraticCurveTo(-0.08, 1.61, -0.2, 1.60)
+  }, 0.025, seal)
+  dolphin.position.y = context.size * 0.32
   kit.rod({ from: 2, to: 2.2, radius: [0.3, 0.07], material: steel })
   kit.rod({ from: 2.2, to: 3.25, radius: 0.03, material: steel })
   kit.rod({ from: 3.25, to: 3.5, radius: [0.03, 0], material: steel })
@@ -80,15 +89,15 @@ function claw(context: TipContext): Group {
   kit.loop(0.08)
   kit.flat(
     (shape) => {
-      shape.moveTo(-0.3, 0.5)
-      shape.quadraticCurveTo(-0.78, 1.9, 0.72, 2.5)
-      shape.quadraticCurveTo(-0.05, 1.6, 0.3, 0.5)
+      shape.moveTo(-0.28, 0.48)
+      shape.bezierCurveTo(-0.52, 1.18, -0.48, 2.18, 0.47, 2.51)
+      shape.bezierCurveTo(0.05, 2.03, -0.05, 1.23, 0.19, 0.56)
       shape.closePath()
     },
     0.14,
-    glow(CHAIN_SILVER, 1),
+    chainMetal(context.THREE),
   )
-  kit.box([0.66, 0.24, 0.4], [0, 0, 0.44], glow(CHAIN_DEEP, 1)).rotation.y = 0.08
+  kit.rod({ from: 0.27, to: 0.67, radius: [0.23, 0.29], material: chainMetal(context.THREE, 'fitting') })
   kit.stud(0.07, 0.44, glow(CHAIN_SHADE, 1))
   return kit.group
 }
@@ -103,7 +112,7 @@ function crossArm(hub: TipKit, { angle, length }: CrossArm, context: TipContext)
   const arm = hub.spoke(angle, 0)
   arm.rod({ from: 0.12, to: length, radius: [0.11, 0.17], material: context.steel })
   arm.box([0.04, 0.27, length * 0.4], [0, 0, length * 0.55], context.glow(CHAIN_SHADE, 1))
-  arm.ball(0.19, [0, 0, length], context.glow(CHAIN_DEEP, 1)).scale.set(1, 1, 0.7)
+  arm.ball(0.17, [0, 0, length], chainMetal(context.THREE, 'fitting')).scale.set(1, 1, 0.72)
 }
 
 /**
@@ -114,10 +123,10 @@ function crossArm(hub: TipKit, { angle, length }: CrossArm, context: TipContext)
 function cross(context: TipContext): Group {
   const kit = tipKit(context)
   kit.loop(0.1)
-  const hub = kit.spoke(0, 1.02)
+  const hub = kit.spoke(0, 0.96)
   const arms: CrossArm[] = [
-    { angle: 0, length: 1 },
-    { angle: Math.PI, length: 0.72 },
+    { angle: 0, length: 0.91 },
+    { angle: Math.PI, length: 0.69 },
     { angle: Math.PI / 2, length: 0.72 },
     { angle: -Math.PI / 2, length: 0.72 },
   ]
@@ -129,7 +138,7 @@ function cross(context: TipContext): Group {
 
 /** One arm of the dagger's guard: a flared blue bar ending in two lobes. */
 function guardArm(hub: TipKit, { angle, length }: CrossArm, context: TipContext) {
-  const deep = context.glow(CHAIN_DEEP, 1)
+  const deep = chainMetal(context.THREE, 'fitting')
   const arm = hub.spoke(angle, 0)
   arm.rod({ from: 0.08, to: length, radius: [0.08, 0.15], material: deep })
   for (const side of [-1, 1]) arm.ball(0.11, [side * 0.1, 0, length], deep)
@@ -143,7 +152,7 @@ function guardArm(hub: TipKit, { angle, length }: CrossArm, context: TipContext)
  */
 function blade(context: TipContext): Group {
   const { steel, glow } = context
-  const deep = glow(CHAIN_DEEP, 1)
+  const deep = chainMetal(context.THREE, 'fitting')
   const shade = glow(CHAIN_SHADE, 1)
   const kit = tipKit(context)
   kit.loop(0.08)
@@ -172,9 +181,15 @@ function blade(context: TipContext): Group {
       shape.closePath()
     },
     0.1,
-    glow(CHAIN_SILVER, 1),
+    chainMetal(context.THREE),
   )
-  kit.box([0.03, 0.12, 1.25], [0, 0, 2.25], shade)
+  const ridge = kit.flat((shape) => {
+    shape.moveTo(0, 3.08)
+    shape.lineTo(-0.11, 1.65)
+    shape.lineTo(0.13, 1.57)
+    shape.closePath()
+  }, 0.015, shade)
+  ridge.position.y = context.size * 0.064
   kit.group.scale.setScalar(0.82)
   return kit.group
 }

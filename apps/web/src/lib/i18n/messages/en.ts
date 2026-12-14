@@ -974,6 +974,7 @@ export const en = {
         suicide:
           'The fifth rite is the death of whoever performs it. The walk will not: it shows you the preparation and stops there.',
         unhurt: 'The chain closes what is open, and the walk wounds nobody.',
+        'emperor-time': 'Judgment Chain requires Emperor Time.',
         'thumb-occupied': 'The thumb is already holding an ability.',
         'no-target-ability': 'They have no ability to steal.',
         'objects-only':
@@ -1026,6 +1027,7 @@ export const en = {
           cast: 'Cast on the room you are facing',
           castSolid: 'Cast on the solid you are facing',
           castSelf: 'Cast on yourself, wherever you are aiming',
+          dowsingSweep: 'Sweep for a destination with the pendulum',
           castOnSelfInstead: 'Cast on yourself rather than on what is in front of you',
           sun: 'Put the sun on it',
           moon: 'Put the moon on it',
@@ -1152,10 +1154,10 @@ export const en = {
           title: 'How to use Emperor Time',
           clock: '1 second = 1 hour of life',
           start: (control: string) => `Use ${control} to turn the scarlet eyes on.`,
-          active: (hours: number, total: number) => `Scarlet eyes: ${hours}/${total} hours spent`,
+          active: (hours: number) => `Scarlet eyes active · ${hours} h of life spent`,
           stop: (control: string) =>
             `Use ${control} again to stop. Hours already spent are never returned.`,
-          threshold: 'At one full year, Emperor Time ends and forces five minutes of Zetsu.',
+          efficiency: '100% efficiency at the level you have mastered in each category.',
           zetsu: (seconds: number) =>
             `Forced Zetsu: ${seconds} second${seconds === 1 ? '' : 's'} left`,
           zetsuDetail: 'No Hatsu can be used until this countdown reaches zero.',
@@ -1205,7 +1207,7 @@ export const en = {
           dolphinLoad: (ability: string, control: string) =>
             `3. ${ability} is ready. Use ${control} to load it into the Dolphin.`,
           dolphinReady: (ability: string) =>
-            `4. ${ability} is loaned. Use its button in the book; the loan is spent after that single cast.`,
+            `4. ${ability} is loaded. Press H to use it once and return it.`,
         },
         book: {
           title: 'Book and cards',
@@ -1321,14 +1323,13 @@ export const en = {
           who
             ? `${who}’s eyes go scarlet · under the emotion of the moment, and at their own cost`
             : 'Your eyes go scarlet · every category at 100%, and an hour of life a second',
-        eyesHeld: (hours: number, until: number) =>
-          `${hours} h of life spent · ${until} h before the year is gone`,
+        eyesHeld: (hours: number | string) => `${hours} h of life spent`,
         eyesOut: (hours: number) =>
           hours
-            ? `The scarlet goes out · ${hours} h of life spent, and none of it comes back`
-            : 'The Nen comes back',
+            ? `The scarlet goes out · ${Math.floor(hours)} h of life spent`
+            : 'Scarlet eyes off',
         zetsuForced: (seconds: number) =>
-          `The year is gone · ${seconds / 60} minutes with no Nen at all, which is what it cost`,
+          `Forced Zetsu · ${seconds} s`,
         inForcedZetsu: (left: number) =>
           `Nothing goes out · ${left} s of forced Zetsu, Emperor Time included`,
         emptied: (room: string, structures: number) =>
@@ -1366,7 +1367,9 @@ export const en = {
           `${room} was killed by ${technique}, and that is what it hands over`,
         drained: (room: string, technique: string) =>
           `${technique} pulled out of ${room} · nothing reaches that room until the book returns it`,
-        needsEmperorTime: 'The dolphin exists during Emperor Time and not otherwise',
+        needsEmperorTime: 'Requires Emperor Time',
+        dolphinLoaded: 'Emperor Time stays active until the loaded ability is used.',
+        bodyMended: (healed: number) => `Holy Chain restores your body · ${healed}`,
         nothingToLend: 'The book is empty · there is nothing to explain and nothing to lend',
         lent: (technique: string) =>
           `${technique} explained and opened · the next cast consumes the loan`,
@@ -1620,6 +1623,9 @@ export const en = {
           stamped
             ? `None of the ${stamped} puppets is locked · the order is spoken to nobody`
             : `Nothing is stamped · the order is spoken to nobody`,
+        copyOutOfReach: 'Get close enough to touch the original with your left hand.',
+        copyNeedsBookmark: 'Bookmark Gallery Fake to free both hands.',
+        copyNoSpace: 'There is no room for the copy to your right.',
         copied: (solid: string, hours: number) =>
           `A copy of ${solid} stands beside it · ${hours} h before it goes, and it is drawn cold because no page supports it`,
         crushed: (solid: string) => `${solid} is flat under the weight`,
@@ -1745,7 +1751,9 @@ export const en = {
         // second page live beside the open one — so the panel offers two things
         // rather than one, and says which key plays each.
         bothLive: 'The book is open at two',
-        bothHint: 'F casts the open page · R casts the one under the ribbon',
+        bothHint: 'H casts the open page · Shift + H casts the bookmarked page',
+        reopen: 'Reopen Skill Hunter',
+        pin: 'Place the bookmark',
         turn: 'Move the ribbon',
       },
       holds: {

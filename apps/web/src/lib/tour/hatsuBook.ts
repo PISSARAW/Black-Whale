@@ -12,6 +12,20 @@ import { CLOSED_BOOK, type TourBook, type TourWorld } from './cast/types'
 /** What a page costs to use. */
 export function spendPage(world: TourWorld, kind: HatsuInteractionKind): TourWorld {
   const book = world.book
+  if (book.stolenFrom && (book.stolenTechnique ?? book.open) === kind) {
+    return {
+      ...world,
+      book: {
+        ...book,
+        pages: book.pages.filter((page) => page !== kind),
+        open: book.open === kind ? null : book.open,
+        bookmark: book.bookmark === kind ? null : book.bookmark,
+        loan: book.loan === kind ? null : book.loan,
+        stolenFrom: null,
+        stolenTechnique: null,
+      },
+    }
+  }
   if (book.loan === kind) return { ...world, book: { ...book, loan: null } }
   const card = book.cards.indexOf(kind)
   if (card < 0) return world
@@ -53,12 +67,41 @@ export const DOUBLE_FACE_PAGES: readonly HatsuInteractionKind[] = [
   'clone',
 ]
 
+const DOUBLE_FACE_PAIRS = {
+  'fish-teleport': ['teleport', 'devour'],
+  'hands-sun-moon': ['polarity', 'identity-swap'],
+  'gallery-autopilot': ['clone', 'puppet'],
+  'cloth-dial': ['divination', 'pocket'],
+  'ghostwriter-cloth': ['pocket', 'prophecy'],
+} as const satisfies Record<string, readonly [HatsuInteractionKind, HatsuInteractionKind]>
+
+/** The page pair a Tour link asks to start with, in open, bookmarked order. */
+export function doubleFacePair(key: string | null) {
+  if (!key || !Object.hasOwn(DOUBLE_FACE_PAIRS, key)) return null
+  return DOUBLE_FACE_PAIRS[key as keyof typeof DOUBLE_FACE_PAIRS]
+}
+
+export function bookWithPages([open, bookmark]: readonly [
+  HatsuInteractionKind,
+  HatsuInteractionKind,
+]): TourBook {
+  return { ...CLOSED_BOOK, pages: [open, bookmark], open, bookmark }
+}
+
 /** A book with two distinct pages, one open and one under the bookmark. */
 export function openTheBook(random: () => number = Math.random): TourBook {
   const left = DOUBLE_FACE_PAGES[Math.floor(random() * DOUBLE_FACE_PAGES.length)]
   const rest = DOUBLE_FACE_PAGES.filter((page) => page !== left)
   const right = rest[Math.floor(random() * rest.length)]
-  return { ...CLOSED_BOOK, pages: [left, right], open: left, bookmark: right }
+  return bookWithPages([left, right])
+}
+
+/** Pin the page last opened by Skill Hunter and open a different one. */
+export function pinOpenPage(book: TourBook): TourBook {
+  const bookmark = book.open
+  if (!bookmark) return book
+  const open = book.pages.find((page) => page !== bookmark)
+  return open ? { ...book, open, bookmark } : book
 }
 
 /** The open page and the bookmarked one, in the order the two keys play them. */
@@ -88,6 +131,7 @@ export type HatsuKeyAction =
   | 'castSolid'
   | 'castSelf'
   | 'castOnSelfInstead'
+  | 'dowsingSweep'
   | 'sun'
   | 'moon'
   | 'alternate'
@@ -151,10 +195,11 @@ function primaryAction(profile: HatsuProfile): HatsuKeyAction {
 }
 
 function secondaryKey(profile: HatsuProfile): HatsuKey | null {
+  if (profile.kind === 'dowsing') return { key: 'H 2', action: 'dowsingSweep', click: false }
   if (TAKES_ORDERS.has(profile.kind)) {
     return { key: 'H 2', action: orderedAction(profile.kind), click: false }
   }
-  if (worksOnTheBody(profile) && (aimsAtSolids(profile) || profile.kind === 'heart-vow')) {
+  if (worksOnTheBody(profile) && (aimsAtSolids(profile) || profile.kind === 'heart-vow' || profile.kind === 'healing')) {
     return { key: 'H 2', action: 'castOnSelfInstead', click: false }
   }
   return null

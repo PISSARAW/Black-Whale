@@ -52,6 +52,7 @@ interface BodyContext {
   nen: NenTechniqueState
   /** Whether the visitor's nodes are open. See `awakening.ts`. */
   awakened: boolean
+  emperorTime?: boolean
   /** The technique they are holding, or null. */
   activeKind: HatsuInteractionKind | null
   /** The beast standing with each body, resolved by the cast view. */
@@ -59,7 +60,7 @@ interface BodyContext {
   /** The aura each body is carrying, as the conduct decided it. */
   auraFor: (post: Post) => 'ten' | 'ren' | 'zetsu' | null
   /** The visitor's book, for checking if a stolen ability is held. */
-  book: { open: string | null; pages: string[]; stolenFrom?: string | null } | null
+  book: { open: string | null; pages: string[]; stolenFrom?: string | null; stolenTechnique?: string | null } | null
   /**
    * Whether continuous matter joins the visitor to a point on this deck.
    *
@@ -95,6 +96,8 @@ interface BodyViewOptions {
    * is written about the person the face was copied from.
    */
   wear: (characterId: string) => void
+  exchangeHands: (reach: Extract<Reach, { outcome: 'held' }>) => void
+  sendChain: (characterId: string, kind: HatsuInteractionKind) => void
   /**
    * Persist a stolen technique to the visitor's book.
    */
@@ -173,6 +176,8 @@ export class TourBodyView {
     Object.fromEntries(this.bodies.holds.map((hold) => [hold.characterId, hold.mark])),
   )
 
+  jailedId = $derived(this.bodies.holds.find((hold) => hold.kind === 'chain-bind')?.characterId ?? null)
+
   castHolds = $derived({
     holds: this.marks,
     needled: new Set(
@@ -203,12 +208,13 @@ export class TourBodyView {
    * real cast below consumes the exact same answer, so preview and execution
    * cannot drift into two rule sets.
    */
-  preview = (now: number): Reach => {
+  preview = (now: number, pageKind?: HatsuInteractionKind): Reach => {
     const context = this.options.read()
     const person = this.aimed
     return reachBody({
-      kind: context.activeKind,
+      kind: pageKind ?? context.activeKind,
       target: person,
+      emperorTime: context.emperorTime,
       dossier: this.dossier,
       aura: person ? context.auraFor(person) : null,
       book: context.book,
@@ -226,11 +232,32 @@ export class TourBodyView {
    * fall back to casting at the room — a technique that reaches nobody should
    * still do to the ship what it has always done.
    */
-  reach = (now: number): boolean => {
+  reach = (now: number, pageKind?: HatsuInteractionKind): boolean => {
     const person = this.aimed
     if (!person) return false
-    const result = this.preview(now)
+    const result = this.preview(now, pageKind)
     if (result.outcome === 'refused' && result.reason === 'not-a-body') return false
+    if (result.outcome === 'held' && result.kind === 'identity-swap') {
+      this.options.exchangeHands(result)
+      return true
+    }
+    if (result.outcome === 'stolen' ||
+      (result.outcome === 'held' && (result.kind === 'chain-bind' || result.kind === 'heart-vow'))) {
+      this.options.sendChain(result.characterId, result.kind)
+      return true
+    }
+    this.settle(result, person)
+    this.options.report(result)
+    return true
+  }
+
+  landChain(characterId: string, now: number) {
+    const person = this.aimed
+    if (!person || person.member.characterId !== characterId) return false
+    const result = this.preview(now)
+    if (result.outcome !== 'stolen' &&
+      !(result.outcome === 'held' && (result.kind === 'chain-bind' || result.kind === 'heart-vow')))
+      return false
     this.settle(result, person)
     this.options.report(result)
     return true
@@ -259,6 +286,11 @@ export class TourBodyView {
     if (result.outcome === 'worn') this.options.wear(result.characterId)
     if (result.outcome === 'reading') this.options.startReading(result.characterId)
     if (result.outcome === 'told' && result.tells.includes('unsealed')) this.unsealAt(person)
+  }
+
+  releaseDrainedBody(characterId: string) {
+    if (holdOn(this.bodies, characterId)?.mark === 'drained')
+      this.bodies = letGoOf(this.bodies, characterId)
   }
 
   /** Open the exchange with the body in front of you. */

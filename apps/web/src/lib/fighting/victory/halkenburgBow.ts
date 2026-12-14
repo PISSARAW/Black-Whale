@@ -63,7 +63,10 @@ export function createHalkenburgBow() {
     up = new THREE.Vector3(0, 1, 0)
   return {
     root,
-    sync(context: VictoryContext, pose: HalkenburgPose) {
+    sync(
+      context: Pick<VictoryContext, 'age' | 'camera'>,
+      pose: Pick<HalkenburgPose, 'grip' | 'direction' | 'nock' | 'target'>,
+    ) {
       const { age } = context,
         { grip, direction, nock, target } = pose
       bow.visible = age >= 66

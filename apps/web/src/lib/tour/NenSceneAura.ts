@@ -34,6 +34,7 @@ export interface NenAuraFrame {
    * owes them the answer. See `Comfort.restingAura`.
    */
   hideResting?: boolean
+  autopilot?: { at: readonly [number, number]; seconds: number; calm: boolean; pov: boolean }
 }
 
 export class NenSceneAura {
@@ -47,6 +48,7 @@ export class NenSceneAura {
 
   readonly #ten: Three.Mesh
   readonly #ren: Three.Mesh
+  readonly #autopilot: Three.Mesh<Three.CylinderGeometry, Three.ShaderMaterial>
   readonly #on: Three.Mesh
   readonly #zetsu: Three.Mesh
   readonly #flux: Three.Mesh
@@ -87,6 +89,16 @@ export class NenSceneAura {
     // REN / ON: the same shaders and blending as Fighting 2D.
     this.#ren = new THREE.Mesh(this.#auraGeom, visitorAuraMaterial(THREE, 'ren'))
     this.#ren.position.y = -1.2
+    const autopilotMaterial = visitorAuraMaterial(THREE, 'ren')
+    autopilotMaterial.uniforms.u_colorCore.value.set(0xff7907)
+    autopilotMaterial.uniforms.u_colorEdge.value.set(0xffcb24)
+    autopilotMaterial.uniforms.u_renPressure.value = 0.92
+    autopilotMaterial.uniforms.u_renStability.value = 0.89
+    autopilotMaterial.uniforms.u_renIntent.value = 0.22
+    autopilotMaterial.uniforms.u_whiteCore.value = 0.07
+    this.#autopilot = new THREE.Mesh(this.#auraGeom, autopilotMaterial)
+    this.#autopilot.visible = false
+    this.#world.add(this.#autopilot)
     this.#on = new THREE.Mesh(this.#auraGeom, visitorAuraMaterial(THREE, 'on'))
     this.#on.position.y = -1.2
 
@@ -199,6 +211,10 @@ export class NenSceneAura {
     }
   }
 
+  get autopilotVisible() {
+    return this.#autopilot.visible
+  }
+
   interact(object: NenObjectExtent, kind: NenObjectInteraction) {
     const root = buildInteractionMarker(this.#THREE, {
       object,
@@ -210,7 +226,7 @@ export class NenSceneAura {
   }
 
   update(state: NenTechniqueState, camera: Three.PerspectiveCamera, frame: NenAuraFrame) {
-    const { ground, seconds, depthTexture } = frame
+    const { ground, seconds, depthTexture, autopilot } = frame
     this.#seconds = seconds
     this.#root.position.copy(camera.position)
     this.#root.rotation.set(0, camera.rotation.y, 0)
@@ -222,6 +238,17 @@ export class NenSceneAura {
     this.#zetsu.visible = false
     this.#flux.visible = false
     this.#en.visible = false
+    this.#autopilot.visible = Boolean(autopilot)
+    if (autopilot) {
+      const { at, seconds: age, calm, pov } = autopilot
+      this.#autopilot.position.set(at[0], ground + 0.04, at[1])
+      const surge = calm ? 0 : Math.exp(-age * 3.8) * Math.min(1, age * 18)
+      this.#autopilot.scale.set(0.9 + surge * 0.4, 0.9 + surge * 0.15, 0.9 + surge * 0.4)
+      const uniforms = this.#autopilot.material.uniforms
+      uniforms.u_time.value = calm ? 0 : age
+      uniforms.u_opacity.value = 0.23 + surge * 0.31
+      uniforms.u_povFalloff.value = pov ? camera.projectionMatrix.elements[0] : 0
+    }
 
     const active = state.mode !== 'zetsu'
     // The resting skin, put away at the visitor's request. Only the last branch
@@ -231,16 +258,16 @@ export class NenSceneAura {
     const isFlux =
       active && (state.ko !== null || Object.values(state.ryu).some((v) => (v || 0) > 0))
 
-    if (!active) {
+    if (!active && !autopilot) {
       this.#zetsu.visible = true
       // minor wobble
       const mat = this.#zetsu.material as Three.MeshPhysicalMaterial
       mat.ior = 1.02 + Math.sin(seconds * 2.0) * 0.02
-    } else if (state.on) {
+    } else if (state.on && !autopilot) {
       this.#on.visible = true
       ;(this.#on.material as Three.ShaderMaterial).uniforms.u_time.value = seconds
       ;(this.#on.material as Three.ShaderMaterial).uniforms.u_opacity.value = 0.8
-    } else if (isFlux) {
+    } else if (isFlux && !autopilot) {
       this.#flux.visible = true
       this.#fluxUniforms.u_time.value = seconds
 
@@ -290,7 +317,7 @@ export class NenSceneAura {
 
       this.#fluxUniforms.u_nodes.value = nodes
       this.#fluxUniforms.u_intensities.value = ints
-    } else if (state.mode === 'ren' && !state.ken) {
+    } else if (state.mode === 'ren' && !state.ken && !autopilot) {
       // Ren holds for as long as it is held, and it looks like Ren the whole
       // time. It used to fade into a Ten-coloured shell over thirty seconds,
       // which was the presentation deciding on its own that an aura the visitor
@@ -301,7 +328,7 @@ export class NenSceneAura {
       this.#ren.visible = true
       ;(this.#ren.material as Three.ShaderMaterial).uniforms.u_time.value = seconds
       ;(this.#ren.material as Three.ShaderMaterial).uniforms.u_opacity.value = 0.8
-    } else if (!restingHidden) {
+    } else if (!restingHidden && !autopilot) {
       this.#ten.visible = true
       ;(this.#ten.material as Three.ShaderMaterial).uniforms.u_time.value = seconds
       // Ken can just be a slightly scaled Ten for now

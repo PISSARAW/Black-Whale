@@ -72,6 +72,7 @@ const VISITOR_FIELDS = new Set([
   'cameFrom',
   'foreseen',
   'forcedZetsu',
+  'emperorLifeHours',
   'gum',
   'holding',
   'pairing',

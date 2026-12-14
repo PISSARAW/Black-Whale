@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ghostwriterVerse } from '$lib/tour/ghostwriterVerse'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   /**
    * What the technique is doing to the ship, said in words.
@@ -27,7 +28,6 @@
     type TourWorld,
   } from '$lib/tour/hatsu'
   import { gumStretch, gumTension } from '$lib/tour/gum'
-  import { HOURS_IN_A_YEAR } from '$lib/tour/emperor'
   import { RIPPER_ANT_TURNS } from '$lib/tour/ripper'
   import { hatsuTechniqueGuide } from '$lib/tour/hatsuTechniqueGuide'
   import type { Heard } from '$lib/tour/cast/hearing'
@@ -110,7 +110,8 @@
      */
     onCastHand: (hand: 'first' | 'second' | 'third') => void
     /** Moves Double Face's ribbon to the other page, which swaps the two keys. */
-    onTurnTheBook: () => void
+    bookAction: 'reopen' | 'pin' | 'turn' | null
+    onBookAction: () => void
     onSelfInjury: (severity: 'light' | 'medium' | 'severe') => void
   }
 
@@ -136,7 +137,8 @@
     onCycleEye,
     onCastPage,
     onCastHand,
-    onTurnTheBook,
+    bookAction,
+    onBookAction,
     onSelfInjury,
   }: Props = $props()
 
@@ -240,12 +242,7 @@
   const written = $derived(
     world.verses.map((verse) => ({
       room: roomName(verse.spaceId),
-      lines: [
-        $t.tour.hatsu.verse.provenance[verse.lines[0]],
-        $t.tour.hatsu.verse.ways[verse.lines[1]],
-        $t.tour.hatsu.verse.standing[verse.lines[2]],
-        $t.tour.hatsu.verse.level[verse.lines[3]],
-      ],
+      lines: ghostwriterVerse(verse.lines, $t.tour.hatsu.verse),
     })),
   )
 
@@ -326,7 +323,7 @@
       case 'eyes-turned':
         return say.eyesTurned(report.by ? personName(report.by) : null)
       case 'eyes-held':
-        return say.eyesHeld(report.hours, report.until)
+        return say.eyesHeld(report.hours)
       case 'eyes-out':
         return say.eyesOut(report.hours)
       case 'zetsu-forced':
@@ -404,6 +401,12 @@
         return say.noLock(report.stamped)
       case 'copied':
         return say.copied(solidName(report.solidId), report.hours)
+      case 'copy-out-of-reach':
+        return say.copyOutOfReach
+      case 'copy-needs-bookmark':
+        return say.copyNeedsBookmark
+      case 'copy-no-space':
+        return say.copyNoSpace
       case 'crushed':
         return say.crushed(solidName(report.solidId))
       case 'volley':
@@ -562,6 +565,7 @@
       case 'rested':
         return say.rested(report.hours)
       case 'mended':
+        if (report.healed) return say.bodyMended(report.healed)
         return say.mended(report.spaceId ? roomName(report.spaceId) : '', report.solids)
       case 'dance-played':
         return say.dancePlayed(report.bars)
@@ -703,6 +707,8 @@
         return say.drained(roomName(report.spaceId), pageName(report.technique))
       case 'needs-emperor-time':
         return say.needsEmperorTime
+      case 'dolphin-loaded':
+        return say.dolphinLoaded
       case 'nothing-to-lend':
         return say.nothingToLend
       case 'lent':
@@ -838,7 +844,7 @@
     if (world.scarlet) {
       rows.push({
         label: held.scarlet,
-        value: `${world.scarlet.hours} h / ${HOURS_IN_A_YEAR} h${
+        value: `${Math.floor(world.scarlet.by ? world.scarlet.hours : world.emperorLifeHours ?? world.scarlet.hours)} h${
           world.scarlet.by ? ` · ${personName(world.scarlet.by)}` : ''
         }`,
       })
@@ -1228,13 +1234,25 @@
     </div>
   {/if}
 
+  {#if bookAction && bookAction !== 'turn'}
+    <button
+      type="button"
+      onclick={onBookAction}
+      aria-keyshortcuts="B"
+      class="mt-2 rounded border border-[#FFD700]/50 px-1.5 py-0.5 text-[11px] text-[#FFFFF0]/80 transition-colors hover:border-[#FFD700]"
+    >
+      <kbd class="font-mono text-[#FFFFF0]/50">B</kbd>
+      {$t.tour.hatsu.book[bookAction]}
+    </button>
+  {/if}
+
   {#if bothPages}
     <p class="mt-3 text-[10px] uppercase tracking-widest text-[#FFFFF0]/45">
       {$t.tour.hatsu.book.bothLive}
     </p>
     <p class="text-[10px] leading-snug text-[#FFFFF0]/35">{$t.tour.hatsu.book.bothHint}</p>
     <div class="mt-1 flex flex-wrap gap-1">
-      {#each [{ key: 'H', hand: 'first' as const, page: bothPages[0], ribbon: false }, { key: 'H 2', hand: 'second' as const, page: bothPages[1], ribbon: true }] as live (live.key)}
+      {#each [{ key: 'H', hand: 'first' as const, page: bothPages[0], ribbon: false }, { key: 'Shift + H', hand: 'second' as const, page: bothPages[1], ribbon: true }] as live (live.key)}
         <button
           type="button"
           onclick={() => onCastHand(live.hand)}
@@ -1249,7 +1267,8 @@
       {/each}
       <button
         type="button"
-        onclick={onTurnTheBook}
+        onclick={onBookAction}
+        aria-keyshortcuts="B"
         class="rounded border border-[#444] px-1.5 py-0.5 text-[11px] text-[#FFFFF0]/60 transition-colors hover:border-[#FFD700]/60 hover:text-[#FFFFF0]"
       >
         {$t.tour.hatsu.book.turn}

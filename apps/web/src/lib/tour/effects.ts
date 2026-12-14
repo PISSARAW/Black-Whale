@@ -176,8 +176,14 @@ function processSun(
     ]
     return pointInPolygon(to, room.footprint) ? to : from
   }
-  ctx.solids[sunId] = { ...ctx.solids[sunId], at: walk(sun.base, 1) }
-  ctx.solids[nearest.id] = { ...ctx.solids[nearest.id], at: walk(nearest.base, -1) }
+  const sunAt = walk(sun.base, 1)
+  const moonAt = walk(nearest.base, -1)
+  if (sunAt[0] !== sun.base[0] || sunAt[1] !== sun.base[1]) {
+    ctx.solids[sunId] = { ...ctx.solids[sunId], at: sunAt }
+  }
+  if (moonAt[0] !== nearest.base[0] || moonAt[1] !== nearest.base[1]) {
+    ctx.solids[nearest.id] = { ...ctx.solids[nearest.id], at: moonAt }
+  }
 }
 
 export function polarityStep(
@@ -212,5 +218,7 @@ export function polarityStep(
     processSun(sunId, ctx)
   }
 
-  return { world: { ...world, solids: ctx.solids }, report: ctx.report }
+  return [...suns, ...moons].some((id) => solids[id] !== world.solids[id])
+    ? { world: { ...world, solids }, report: ctx.report }
+    : null
 }

@@ -12,14 +12,18 @@ import { activeHatsu, enterForcedZetsu, parallelFutureVisible } from '$lib/nen/h
 import type { Ship } from '$lib/tour/blueprint'
 import {
   arriveInTour,
-  EMPTY_WORLD,
   selfInflictTourInjury,
   type TourInjurySeverity,
   type TourReport,
   type TourWorld,
 } from '$lib/tour/hatsu'
-import { activateTourWorld, cycleTourMode, releaseTourWorld } from '$lib/tour/pageWorldCommands'
-import { bodyAfterAuraEnds } from '$lib/tour/cast/pain'
+import {
+  activateTourWorld,
+  cycleTourMode,
+  endTourAura,
+  releaseTourWorld,
+} from '$lib/tour/pageWorldCommands'
+import { accrueEmperorTime, dolphinKeepsEmperorTime, isTheVisitors } from '$lib/tour/emperor'
 import { canUseTourHatsu } from '$lib/tour/hatsuMode'
 import {
   breathe,
@@ -46,6 +50,7 @@ interface ActivationContext {
   hasAura: boolean
   position: Vec2
   spaceId: string | null
+  bookPair?: readonly [HatsuInteractionKind, HatsuInteractionKind] | null
 }
 
 interface SessionContext extends ActivationContext {
@@ -121,14 +126,11 @@ export class TourHatsuSession {
       const context = this.options.readActivation()
       const changedKind = context.activeKind !== this.activationKind
       this.activationKind = context.activeKind
-      if (
-        changedKind &&
-        context.activeKind === 'future' &&
-        !this.futureArmed &&
-        !this.options.isVision?.()
-      )
+      const canActivate = context.hasAura && this.canUse(context.activeKind)
+      const hideFuture = !canActivate || (changedKind && !this.futureArmed)
+      if (context.activeKind === 'future' && hideFuture && !this.options.isVision?.())
         parallelFutureVisible.set(false)
-      if (!context.hasAura || !this.canUse(context.activeKind)) {
+      if (!canActivate) {
         this.clearInactiveWorld(context.activeKind)
         return
       }
@@ -140,6 +142,7 @@ export class TourHatsuSession {
           ship: context.ship,
           position: context.position,
           spaceId: context.spaceId,
+          bookPair: context.bookPair,
         })
         if (!activated) return
         this.options.resetHands()
@@ -154,7 +157,7 @@ export class TourHatsuSession {
     // outside the activation effect's dependencies to avoid a feedback loop.
     untrack(() => {
       const { world } = this.options.read()
-      this.options.updateWorld({ ...EMPTY_WORLD, body: bodyAfterAuraEnds(world.body) })
+      this.options.updateWorld(endTourAura(world, Date.now()))
     })
     this.options.updateReport(null)
   }
@@ -208,8 +211,19 @@ export class TourHatsuSession {
     this.options.show(changed.report)
   }
 
+  private keepEmperorTime(world: TourWorld): boolean {
+    if (!dolphinKeepsEmperorTime(world)) return false
+    this.options.updateWorld(accrueEmperorTime(world, Date.now()))
+    const report: TourReport = { kind: 'dolphin-loaded' }
+    this.options.updateReport(report)
+    this.options.show(report)
+    return true
+  }
+
   release = () => {
-    const released = releaseTourWorld(this.options.read().world)
+    const { world } = this.options.read()
+    if (this.keepEmperorTime(world)) return
+    const released = releaseTourWorld(world, this.options.readActivation().bookPair, Date.now())
     this.options.updateWorld(released.world)
     this.options.updateReport(null)
     if (released.rebound) this.punish(this.options.reboundText())
@@ -267,11 +281,14 @@ export class TourHatsuSession {
     if (this.canUse(context.activeKind)) return
     if (context.activeKind === 'future' && !this.options.isVision?.())
       parallelFutureVisible.set(false)
-    this.options.updateWorld({ ...EMPTY_WORLD, body: bodyAfterAuraEnds(context.world.body) })
+    this.options.updateWorld(endTourAura(context.world, Date.now()))
     this.options.updateReport(null)
   }
 
   useNen = (action: NenTechniqueAction): NenTransition => {
+    const { world } = this.options.read()
+    if (action.type === 'ZETSU' && this.keepEmperorTime(world))
+      return { state: this.nen, accepted: false }
     const refusal = this.refusalFor(action)
     if (refusal) {
       this.note({ code: 'ACTION_REFUSED', action: action.type, reason: refusal })
@@ -280,6 +297,10 @@ export class TourHatsuSession {
     const result = transitionNen(this.nen, action)
     this.recordTransition(action, result)
     this.applyAwakening(action)
+    if (result.accepted && action.type === 'ZETSU' && isTheVisitors(world.scarlet)) {
+      const accounted = accrueEmperorTime(world, Date.now())
+      this.options.updateWorld({ ...accounted, scarlet: null })
+    }
     this.releaseUnavailableHatsu()
     return result
   }

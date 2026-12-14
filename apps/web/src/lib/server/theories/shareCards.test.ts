@@ -1,10 +1,11 @@
+import { cardArt } from './cardArt'
 import { describe, it, expect } from 'vitest'
 import { GET } from '../../../routes/share/[kind]/[slug]/[asset]/+server'
 import { shareKit } from '../../seo/share'
 import { profilesAt } from '../community/profiles'
 import { theoryArchive } from './archive'
 import { theoryPath } from './paths'
-import { theoryCard, creatorCard, badgeSvg, cardSvg } from './shareCards'
+import { theoryCard, creatorCard, badgeSvg, cardSvg, headline } from './shareCards'
 
 function request(slug: string, chapter: string, kind = 'theory') {
   return {
@@ -16,6 +17,17 @@ function request(slug: string, chapter: string, kind = 'theory') {
 describe('public share assets', () => {
   it('renders every public revision and creator in both locales', async () => {
     const profiles = profilesAt(420, await theoryArchive())
+    const art = await cardArt()
+    expect(art.startsWith('iVBOR')).toBe(true)
+    expect(profiles.map((p) => p.author)).toEqual(
+      expect.arrayContaining([
+        'Gouste',
+        'Nrick21',
+        'The Hunter Society',
+        'NewWorldReview',
+        'Yollix',
+      ]),
+    )
     for (const locale of ['en', 'fr'] as const) {
       for (const profile of profiles) {
         const cards = [
@@ -23,7 +35,14 @@ describe('public share assets', () => {
           ...profile.items.map((item) => theoryCard(item, locale)),
         ]
         for (const card of cards) {
-          const svg = cardSvg(card, 420)
+          const svg = cardSvg(card, 420, 'fixture')
+          expect(svg).toContain('data:image/png;base64,fixture')
+          expect(svg).toContain('BLACK WHALE')
+          expect(svg).toContain('#ffcf70')
+          const { rows, size } = headline(card.title)
+          expect(rows.join(' ')).toBe(card.title)
+          expect(rows.length).toBeLessThanOrEqual(3)
+          expect(size, card.title).toBeGreaterThanOrEqual(29)
           expect(svg).toContain('width="1200" height="630"')
           expect(svg).toContain('Ch. 420')
           expect(svg).not.toMatch(/undefined|NaN|Infinity|<script/)
@@ -69,6 +88,8 @@ describe('public share assets', () => {
     expect(kit.signature).toContain(kit.url)
     expect(kit.markdown).toContain(kit.badge)
     expect(kit.card).toContain('/fr/share/theory/')
+    expect(kit.card).toContain('?chapter=401&v=gold1')
+    expect(kit.html).toContain('chapter=401&amp;v=gold1')
     expect(shareKit({ ...doc, historical: false }, 'en').url).not.toContain('?')
     const card = {
       label: 'Test',
@@ -78,7 +99,7 @@ describe('public share assets', () => {
       action: 'Read',
       badge: author,
     }
-    for (const svg of [cardSvg(card, 401), badgeSvg(card, 401)])
+    for (const svg of [cardSvg(card, 401, 'fixture'), badgeSvg(card, 401)])
       expect(svg).not.toContain('<script>')
   })
 })

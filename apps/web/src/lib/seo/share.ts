@@ -18,8 +18,8 @@ export function shareKit(doc: Document, locale: Locale) {
   const base = '/share/' + doc.kind + '/' + slug + '/'
   const chapter = '?chapter=' + doc.chapter
   const url = absoluteUrl(localizePath(doc.path, locale) + (doc.historical ? chapter : ''))
-  const card = absoluteUrl(localizePath(base + 'card.png', locale) + chapter)
-  const badge = absoluteUrl(localizePath(base + 'badge.svg', locale) + chapter)
+  const card = absoluteUrl(localizePath(base + 'card.png', locale) + chapter + '&v=gold1')
+  const badge = absoluteUrl(localizePath(base + 'badge.svg', locale) + chapter + '&v=gold1')
   const credit = doc.author + ' · ' + doc.platform
   const heading = doc.kind === 'creator' ? (fr ? 'Théories de fans' : 'Fan theories') : doc.title
   const title = heading + ' — ' + credit

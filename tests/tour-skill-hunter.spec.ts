@@ -96,14 +96,12 @@ test('Double Face reopens in POV and teleports while Indoor Fish remains active'
     await page.evaluate(
       ({ target, sensitivity }) => {
         const yaw = window.tourCameraCapture.current!.yaw
-        document
-          .querySelector('#tour-stage-container canvas')!
-          .dispatchEvent(
-            new MouseEvent('mousemove', {
-              bubbles: true,
-              movementX: Math.round((yaw - target) / sensitivity),
-            }),
-          )
+        document.querySelector('#tour-stage-container canvas')!.dispatchEvent(
+          new MouseEvent('mousemove', {
+            bubbles: true,
+            movementX: Math.round((yaw - target) / sensitivity),
+          }),
+        )
       },
       { target, sensitivity: LOOK_SENSITIVITY },
     )
@@ -179,14 +177,12 @@ test('Gallery Fake waits for the left-hand contact before creating a copy', asyn
       ({ target, sensitivity }) => {
         const { yaw } = window.tourCameraCapture.current!
         const delta = Math.atan2(Math.sin(target - yaw), Math.cos(target - yaw))
-        document
-          .querySelector('#tour-stage-container canvas')!
-          .dispatchEvent(
-            new MouseEvent('mousemove', {
-              bubbles: true,
-              movementX: Math.round(-delta / sensitivity),
-            }),
-          )
+        document.querySelector('#tour-stage-container canvas')!.dispatchEvent(
+          new MouseEvent('mousemove', {
+            bubbles: true,
+            movementX: Math.round(-delta / sensitivity),
+          }),
+        )
       },
       { target, sensitivity: LOOK_SENSITIVITY },
     )
@@ -391,14 +387,12 @@ test('Lovely Ghostwriter writes all four lines from the bookmarked page in POV',
   await page.evaluate(
     ({ target, sensitivity }) => {
       const yaw = window.tourCameraCapture.current!.yaw
-      document
-        .querySelector('#tour-stage-container canvas')!
-        .dispatchEvent(
-          new MouseEvent('mousemove', {
-            bubbles: true,
-            movementX: Math.round((yaw - target) / sensitivity),
-          }),
-        )
+      document.querySelector('#tour-stage-container canvas')!.dispatchEvent(
+        new MouseEvent('mousemove', {
+          bubbles: true,
+          movementX: Math.round((yaw - target) / sensitivity),
+        }),
+      )
     },
     { target: 0.313, sensitivity: LOOK_SENSITIVITY },
   )

@@ -31,6 +31,7 @@
 | `expressions` | `+page.svelte` |
 | `fighting` | `+layout.svelte`, `+page.server.ts`, `+page.svelte`, `FightingGame.svelte`, `battleCallbacks.ts`, `directFightKeyboard.ts`, `fighting.css`, `fightingControls.ts`, `fightingCopy.ts`, `fightingEvents.ts`, `fightingKeyboard.ts`, `fightingKeys.ts`, `fightingLifecycle.test.ts`, `fightingLifecycle.ts`, `fightingMatch.css`, `fightingPageHelpers.ts`, `fightingQueuedActions.ts` |
 | `fighting/[screen]` | `+page.svelte`, `+page.ts` |
+| `fighting/island-duel` | `+page.server.ts`, `+page.svelte` |
 | `fighting/profile` | `+page.svelte` |
 | `fighting/profile/api` | `+server.ts` |
 | `fighting/profile/solo` | `+page.svelte` |
@@ -45,6 +46,7 @@
 | `fighting/qwen` | `+server.ts` |
 | `fighting/teams` | `+page.svelte` |
 | `fighting/tournament` | `+page.svelte` |
+| `greed-island` | `+page.svelte`, `AnalysisPanel.svelte`, `AntokibaBookSlots.svelte`, `AntokibaCalendar.svelte`, `AntokibaNotice.svelte`, `AprilKankeri.svelte`, `AugustSwim.svelte`, `CardListPanel.svelte`, `CityExplorer.svelte`, `ContactPanel.svelte`, `DecemberSled.svelte`, `DemoPlayerPicker.svelte`, `EtaWelcome.svelte`, `FebruarySnow.svelte`, `GuidePanel.svelte`, `IslandBook.svelte`, `IslandHeader.svelte`, `IslandHud.svelte`, `IslandSources.svelte`, `IslandWalk.svelte`, `IslandWalkPanel.svelte`, `JanuaryTug.svelte`, `JulySuikawari.svelte`, `JuneStilts.svelte`, `MagneticPanel.svelte`, `MarchBeans.svelte`, `MasadoraShop.svelte`, `MayBaseball.svelte`, `MonthlyContest.svelte`, `NovemberSoroban.svelte`, `OctoberKendama.svelte`, `PrizeCardPicker.svelte`, `SeptemberPrize.svelte`, `SeptemberRound.svelte`, `SpellBookSlots.svelte`, `TracePanel.svelte`, `VisionPanel.svelte`, `analysisSpell.ts`, `antokibaContests.ts`, `antokibaSave.ts`, `cardList.ts`, `cityInterior.ts`, `cityMap.ts`, `cityPlaces.ts`, `cityScenery.ts`, `contact.ts`, `contestCheckpoint.ts`, `course.ts`, `demoPlayers.ts`, `discoveryProgress.ts`, `greed-island.css`, `islandGame.svelte.ts`, `lottery.ts`, `masadora.ts`, `masadoraScenery.ts`, `prizeCards.ts`, `scenery.ts`, `teleport.ts`, `traceSpell.ts` |
 | `guide` | `+page.server.ts`, `+page.svelte` |
 | `health` | `+server.ts` |
 | `hunt` | `+page.svelte` |
@@ -53,12 +55,14 @@
 | `infiltration` | `+page.svelte` |
 | `investigation` | `+page.server.ts`, `+page.svelte` |
 | `investigation/[caseId]` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
+| `knowledge` | `+page.server.ts`, `+page.svelte` |
 | `knowledge/[character]` | `+page.server.ts`, `+page.svelte` |
 | `llms-full.txt` | `+server.ts` |
 | `llms.txt` | `+server.ts`, `server.test.ts` |
 | `nen-archive` | `+page.svelte`, `archive-details.css`, `archive-layout.css`, `archive-responsive.css` |
 | `perspectives` | `+page.server.ts`, `+page.svelte` |
 | `perspectives/[character]` | `+page.server.ts`, `+page.svelte` |
+| `recap` | `+page.server.ts`, `+page.svelte` |
 | `reconstruction` | `+page.server.ts`, `+page.svelte` |
 | `reconstruction/perspective` | `+server.ts` |
 | `reconstruction/v3` | `+page.server.ts`, `+page.svelte` |
@@ -74,6 +78,7 @@
 | `spoiler-limit` | `+server.ts`, `spoiler-limit.test.ts` |
 | `strategy` | `+page.server.ts`, `+page.svelte`, `strategy.css` |
 | `timeline` | `+page.server.ts`, `+page.svelte` |
+| `timeline/parallel` | `+page.server.ts`, `+page.svelte` |
 | `tour` | `+page.server.ts`, `+page.svelte`, `TourPageExperience.svelte`, `TourSectorEntry.svelte`, `touristControls.ts` |
 | `tour/ask` | `+server.ts` |
 | `tour/modes` | `+page.svelte` |

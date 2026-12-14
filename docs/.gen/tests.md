@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1348
+Fichiers : 1356
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -1353,6 +1353,10 @@ Fichiers : 1348
 
 - In and Bungee Gum > conceals a charged Hisoka Hatsu at an added aura and startup cost
 
+## `apps/web/src/lib/fighting/islandDuel.test.ts`
+
+- the Shiso duel > only returns to the local island or the configured island origin
+
 ## `apps/web/src/lib/fighting/judgmentClauses.test.ts`
 
 - Judgment Chain declares immutable independent clauses before heart contact > allows a communication-only clause without imposing Zetsu or blocking voluntary Nen
@@ -2327,7 +2331,7 @@ Fichiers : 1348
 - the gauges the hunt leaves — T4.2 > opens the duel with the reservoirs the hunt ended on, not with a fixed hundred
 - an entrave waiting in the room — T4.1 > finds the ones set in the contact room and no others
 - the hold running down > counts towards zero and stops there
-- what the junction leaves on the floor > springs one entrave, not every one in the room — a hold does not stack
+- what the junction leaves on the floor > leaves an entrave outside the radius in the room
 
 ## `apps/web/src/lib/hunt/duel/recover.test.ts`
 
@@ -2456,6 +2460,10 @@ Fichiers : 1348
 ## `apps/web/src/lib/hunt/replay.test.ts`
 
 - Hunt V3 replay > records typed commands and round-trips a share payload
+
+## `apps/web/src/lib/hunt/royalCrossing.test.ts`
+
+- Tubeppa’s royal patrol > guards the exit until the player reaches the back of the kitchen with a clear way out
 
 ## `apps/web/src/lib/hunt/session.test.ts`
 
@@ -3003,6 +3011,14 @@ Fichiers : 1348
 
 - ability module registry > registers exactly the abilities whose moduleKey is filled in
 
+## `apps/web/src/lib/server/reading-knowledge.test.ts`
+
+- common reading knowledge graph > only exposes observers and scenes through the cookie-capped reading chapter
+
+## `apps/web/src/lib/server/reading.test.ts`
+
+- parallel timeline > aligns the Nen and mafia events by chapter without declaring a causal crossing
+
 ## `apps/web/src/lib/server/reconstruction-v3.test.ts`
 
 - Reconstruction V3 SimulationStore adapter > creates a real rule-compatible branch at the fork
@@ -3103,6 +3119,10 @@ Fichiers : 1348
 
 - prepared apparitions > keeps a prepared actor out of the scene until its matching appearance is used
 
+## `apps/web/src/lib/tour/HanzoContactScene.test.ts`
+
+- Hanzo’s room 1013 exercise > only recalls the double once Biscuit reaches the sleeping body
+
 ## `apps/web/src/lib/tour/LaplaceDevilEffect.test.ts`
 
 - Laplace Devil in the Tour > returns the visitor to the activation instant and removes the dream from world time
@@ -3194,6 +3214,10 @@ Fichiers : 1348
 ## `apps/web/src/lib/tour/benjaminRoomView.test.ts`
 
 - the room of Prince Benjamin reconstructed from chapters 363 and 366 > satisfies the shared blueprint invariants for Benjamin’s room
+
+## `apps/web/src/lib/tour/blackVoice.test.ts`
+
+- Black Voice self-cast > lets the antenna reach the arm before the automatic walk starts
 
 ## `apps/web/src/lib/tour/blackWhaleAppearances.test.ts`
 
@@ -3383,6 +3407,10 @@ Fichiers : 1348
 
 - the live Contagion surface > opens the encounter outside the table and asks the next live question at it
 
+## `apps/web/src/lib/tour/convertHands.test.ts`
+
+- Convert Hands on a character > exchanges the player and character appearances while keeping the latter in place
+
 ## `apps/web/src/lib/tour/corridorWallArchitecture.test.ts`
 
 - corridorWallLayout > correctly identifies tier from space id or fallback
@@ -3438,9 +3466,7 @@ Fichiers : 1348
 
 ## `apps/web/src/lib/tour/emperor.test.ts`
 
-- the ledger, which is the ability > starts at nothing and spends the canon’s own rate
-- what a hundred per cent in every category finds > finds what In is hiding without being aimed at it
-- the second, which is where the price is actually paid > does nothing at all while the eyes are their own colour
+- Emperor Time in Tour > charges actual elapsed time and keeps it across reactivation
 
 ## `apps/web/src/lib/tour/exhibit.test.ts`
 
@@ -3542,7 +3568,7 @@ Fichiers : 1348
 - the isolated room > is cast from anywhere and leaves you inside it, with the beast in the doorway
 - Air Blow > strips every hold another technique put on the room, and moves nothing
 - the senses > seals sight, then hearing, then speech, and the fourth releases
-- what the aura draws through the hull > lights every room in the ship under Emperor Time
+- what the aura draws through the hull > starts Emperor Time without revealing the ship or concealed aura
 - planWithout > takes both the solid and the faces the visitor would have walked around
 - aiming down the reticle > reaches past the room underfoot to the one being faced
 - aiming at a solid > routes the solid techniques to a solid and leaves the rest on the rooms

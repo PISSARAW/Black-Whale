@@ -29,10 +29,10 @@ Nœuds : 27 · Arêtes uniques : 66
 | `lib:fighting` | `lib:tour` | 87 |
 | `lib:fighting` | `package:@black-whale/domain` | 1 |
 | `lib:fighting` | `package:@black-whale/nen-engine` | 28 |
-| `lib:hunt` | `lib:arena` | 3 |
+| `lib:hunt` | `lib:arena` | 5 |
 | `lib:hunt` | `lib:combat` | 1 |
 | `lib:hunt` | `lib:nen` | 1 |
-| `lib:hunt` | `lib:tour` | 28 |
+| `lib:hunt` | `lib:tour` | 41 |
 | `lib:hunt` | `package:@black-whale/ability-modules` | 3 |
 | `lib:hunt` | `package:@black-whale/nen-engine` | 3 |
 | `lib:infiltration` | `lib:arena` | 5 |

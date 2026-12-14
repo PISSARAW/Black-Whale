@@ -1,0 +1,199 @@
+{
+  "slug": "map",
+  "title": {
+    "fr": "Carte interactive et visite 3D du Black Whale",
+    "en": "Black Whale interactive map and 3D tour"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Où trouver une carte interactive du Black Whale ?",
+        "en": "Where can I find an interactive Black Whale map?"
+      },
+      "query": {
+        "fr": "carte interactive Black Whale HxH",
+        "en": "HxH interactive Black Whale map"
+      },
+      "resource": {
+        "path": "/ship",
+        "after": 359,
+        "answer": {
+          "fr": "Dans Ship, choisissez un pont puis zoomez sur le plan pour ouvrir une pièce ou sélectionner un passager.",
+          "en": "Open Ship, pick a deck and zoom into the plan to open a room or select a passenger."
+        }
+      }
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Comment retrouver la chambre 1014 sur le plan ?",
+        "en": "How can I find suite 1014 on the map?"
+      },
+      "query": {
+        "fr": "plan cabine 1014 Kurapika",
+        "en": "Kurapika room 1014 map"
+      },
+      "resource": {
+        "path": "/ship",
+        "after": 359,
+        "answer": {
+          "fr": "Sélectionnez le niveau 1 et repérez la suite 1014. Le chapitre 359 situe la découverte de Woody dans sa salle de bains.",
+          "en": "On Tier 1, look for suite 1014. Chapter 359 places the discovery of Woody in its bathroom."
+        }
+      }
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Comment afficher les passagers par faction ?",
+        "en": "How can I show passengers by faction?"
+      },
+      "query": {
+        "fr": "carte personnages Black Whale faction",
+        "en": "Black Whale faction map filter"
+      },
+      "resource": {
+        "path": "/ship",
+        "after": 359,
+        "answer": {
+          "fr": "Utilisez le filtre de faction de Ship pour réduire les marqueurs sur le pont sélectionné.",
+          "en": "Use the faction filter in Ship to narrow down markers on the selected deck."
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Comment suivre les déplacements d’un passager ?",
+        "en": "Where can I trace a passenger’s movements?"
+      },
+      "query": {
+        "fr": "suivi positions passagers Black Whale",
+        "en": "track Black Whale passenger locations"
+      },
+      "resource": {
+        "path": "/war/movements",
+        "after": 359,
+        "answer": {
+          "fr": "Dans Déplacements, cherchez un nom ou une chambre. Vérifiez le chapitre et la distinction entre position documentée et position probable.",
+          "en": "In Movements, look up a name or room. Check the chapter and whether each position is documented or probable."
+        }
+      }
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Comment visiter le Black Whale à la première personne ?",
+        "en": "Where can I walk inside the Black Whale in first person?"
+      },
+      "query": {
+        "fr": "visite 3D Black Whale",
+        "en": "Black Whale 3D walkthrough"
+      },
+      "resource": {
+        "path": "/tour",
+        "after": 359,
+        "answer": {
+          "fr": "Ouvrez Tour et choisissez une pièce dans l’index pour commencer la visite dans la reconstitution.",
+          "en": "Open Tour and choose a room in the index to start walking through the reconstruction."
+        }
+      }
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Comment changer de pont pendant la visite ?",
+        "en": "How do I switch decks during the tour?"
+      },
+      "query": {
+        "fr": "changer étage visite Black Whale",
+        "en": "Black Whale tour change floors"
+      },
+      "resource": {
+        "path": "/tour",
+        "after": 359,
+        "answer": {
+          "fr": "Choisissez un pont dans l’index ou empruntez les passages entre les espaces modélisés.",
+          "en": "Pick a deck from the index or use the passages between the reconstructed spaces."
+        }
+      }
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Comment distinguer une pièce du manga d’une reconstitution ?",
+        "en": "How can I tell a manga location from a reconstructed room?"
+      },
+      "query": {
+        "fr": "Black Whale sources plans manga",
+        "en": "Black Whale manga floor plan sources"
+      },
+      "resource": {
+        "path": "/tour/sources",
+        "after": 359,
+        "answer": {
+          "fr": "Consultez les sources du Tour pour vérifier les vues tirées du manga. Les parties déduites du décor restent des propositions de reconstitution.",
+          "en": "Check Tour sources for views grounded in manga panels. Inferred parts of the layout are reconstruction choices."
+        }
+      }
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Comment photographier le navire sans les commandes à l’écran ?",
+        "en": "How can I photograph the ship without on-screen controls?"
+      },
+      "query": {
+        "fr": "mode photo Black Whale sans interface",
+        "en": "Black Whale hide UI photo mode"
+      },
+      "resource": {
+        "path": "/tour",
+        "after": 359,
+        "answer": {
+          "fr": "Dans le mode photo de la visite, choisissez la capture sans interface pour ne garder que le décor.",
+          "en": "In Tour’s photo mode, choose capture without the interface to show just the scene."
+        }
+      }
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Comment explorer le bateau sans mission ?",
+        "en": "How can I explore the ship without a mission?"
+      },
+      "query": {
+        "fr": "exploration libre Black Whale",
+        "en": "Black Whale free roam"
+      },
+      "resource": {
+        "path": "/tour?world=free",
+        "after": 359,
+        "answer": {
+          "fr": "Lancez la visite libre pour vous déplacer à votre rythme et choisir vos propres escales.",
+          "en": "Start the free tour to walk at your own pace and choose your stops."
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Peut-on utiliser un Hatsu sur la carte du navire ?",
+        "en": "Can I use a Hatsu on the ship map?"
+      },
+      "query": {
+        "fr": "Hatsu carte navire Black Whale",
+        "en": "Black Whale ship map Hatsu"
+      },
+      "resource": {
+        "path": "/guide#ship",
+        "after": 359,
+        "answer": {
+          "fr": "Le bouton NEN permet d’appliquer un Hatsu aux marqueurs et éléments compatibles de Ship. Le guide décrit les cibles disponibles.",
+          "en": "The NEN button applies a Hatsu to compatible markers and elements in Ship. The guide lists eligible targets."
+        }
+      }
+    }
+  ]
+}

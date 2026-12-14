@@ -1,0 +1,182 @@
+{
+  "slug": "hisoka",
+  "title": {
+    "fr": "Les Xi-Yu à la recherche d’Hisoka",
+    "en": "The Xi-Yu search for Hisoka"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Qui interroge les suspects pendant que Hinrigh couvre les restaurants ?",
+        "en": "Who questions suspects while Hinrigh covers the food court?"
+      },
+      "query": {
+        "fr": "Hinrigh interrogatoire restaurants",
+        "en": "Hinrigh food court questioning"
+      },
+      "sources": [
+        {
+          "chapter": 390,
+          "scene": "Rinchi questions suspects while Zakuro and Hinrigh cover the food court"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "En quoi Hinrigh transforme-t-il les menottes ?",
+        "en": "What does Hinrigh turn the restraints into?"
+      },
+      "query": {
+        "fr": "Hinrigh transformation menottes",
+        "en": "Hinrigh handcuff transformation"
+      },
+      "sources": [
+        {
+          "chapter": 390,
+          "scene": "Heil-Ly attackers open fire and Hinrigh converts restraints into snakes"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Pourquoi Lynch et Zakuro ne sont-ils pas avec Hinrigh face au groupe de Padaille ?",
+        "en": "Where are Lynch and Zakuro when Hinrigh faces Padaille’s group?"
+      },
+      "query": {
+        "fr": "Lynch Zakuro Padaille séparation",
+        "en": "Lynch Zakuro Padaille split"
+      },
+      "sources": [
+        {
+          "chapter": 391
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Quel suspect Lynch écarte-t-elle avant sa rencontre avec un homme ressemblant à Hisoka ?",
+        "en": "Which suspect does Lynch rule out before encountering a man who looks like Hisoka?"
+      },
+      "query": {
+        "fr": "Lynch premier suspect Hisoka",
+        "en": "Lynch first Hisoka suspect"
+      },
+      "sources": [
+        {
+          "chapter": 392,
+          "scene": "Lynch tests Hanal and rules him out as Hisoka"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Où attend l’homme qui ressemble à Hisoka après sa rencontre avec Lynch ?",
+        "en": "Where does the man resembling Hisoka wait after meeting Lynch?"
+      },
+      "query": {
+        "fr": "Hisoka attente cinéma",
+        "en": "Hisoka cinema wait"
+      },
+      "sources": [
+        {
+          "chapter": 392,
+          "scene": "Lynch strikes Bonolenov disguised as Hisoka and exposes the imposture"
+        },
+        {
+          "chapter": 393,
+          "scene": "Bonolenov waits through a film in one unidentified cineplex auditorium"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Où le véritable Hisoka joue-t-il ?",
+        "en": "Where is the real Hisoka gambling?"
+      },
+      "query": {
+        "fr": "vrai Hisoka emplacement",
+        "en": "real Hisoka location"
+      },
+      "sources": [
+        {
+          "chapter": 405,
+          "scene": "The real Hisoka gambles at the Tier 1 casino"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Qui a pris l’apparence d’Hisoka au casino ?",
+        "en": "Who is disguised as Hisoka at the casino?"
+      },
+      "query": {
+        "fr": "identité faux Hisoka",
+        "en": "fake Hisoka identity"
+      },
+      "sources": [
+        {
+          "chapter": 405,
+          "scene": "Bonolenov, wearing Hisoka, meets the real one"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Qui tue Lynch Fullbokko ?",
+        "en": "Who kills Lynch Fullbokko?"
+      },
+      "query": {
+        "fr": "meurtrier Lynch Fullbokko",
+        "en": "Lynch Fullbokko killer"
+      },
+      "sources": [
+        {
+          "chapter": 405,
+          "scene": "Bonolenov kills Lynch Fullbokko and works Zakuro upward through the tiers"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Dans quel état les Xi-Yu retrouvent-ils Lynch ?",
+        "en": "How do the Xi-Yu find Lynch’s body?"
+      },
+      "query": {
+        "fr": "découverte corps Lynch",
+        "en": "Lynch body discovery"
+      },
+      "sources": [
+        {
+          "chapter": 406,
+          "scene": "The Xi-Yu find Lynch Fullbokko with a broken neck"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Quel prince rencontre Hisoka dans le casino VIP ?",
+        "en": "Which prince meets Hisoka at the VIP casino?"
+      },
+      "query": {
+        "fr": "Hisoka rencontre prince casino",
+        "en": "Hisoka prince casino encounter"
+      },
+      "sources": [
+        {
+          "chapter": 420,
+          "scene": "Tserriednich encounters Hisoka in the VIP casino"
+        }
+      ]
+    }
+  ]
+}

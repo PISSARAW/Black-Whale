@@ -1,0 +1,203 @@
+{
+  "slug": "special-orders",
+  "title": {
+    "fr": "Benjamin et la crise politique",
+    "en": "Benjamin and the political crisis"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Quel incident précède l’arrivée de Benjamin au Bureau de la Justice ?",
+        "en": "What incident precedes Benjamin’s arrival at the Justice Bureau?"
+      },
+      "query": {
+        "fr": "Benjamin Justice disparition soldats",
+        "en": "Benjamin Justice missing soldiers"
+      },
+      "sources": [
+        {
+          "chapter": 410,
+          "scene": "Three soldiers vanish in room 3101"
+        },
+        {
+          "chapter": 410,
+          "scene": "Benjamin reaches the Justice Bureau"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Les soldats se déploient-ils avant ou après la proclamation ?",
+        "en": "Do soldiers deploy before or after the declaration?"
+      },
+      "query": {
+        "fr": "déploiement avant loi martiale",
+        "en": "deployment before martial law"
+      },
+      "sources": [
+        {
+          "chapter": 413,
+          "scene": "Benjamin's soldiers take their pre-martial-law posts"
+        },
+        {
+          "chapter": 413,
+          "scene": "Benjamin proclaims special martial law at 14:15"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Qui maîtrise Kanjidol après l’attaque des gardes de Luzurus ?",
+        "en": "Who subdues Kanjidol after the attack on Luzurus’s guards?"
+      },
+      "query": {
+        "fr": "Kanjidol gardes Luzurus attaque",
+        "en": "Kanjidol Luzurus guard attack"
+      },
+      "sources": [
+        {
+          "chapter": 414,
+          "scene": "Kanjidol attacks Luzurus's guards in the break room"
+        },
+        {
+          "chapter": 415,
+          "scene": "Ridge subdues Kanjidol during martial law"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Qui avertit Luzurus de l’imminence de la loi martiale ?",
+        "en": "Who warns Luzurus about impending martial law?"
+      },
+      "query": {
+        "fr": "alerte Luzurus loi martiale",
+        "en": "Luzurus martial law warning"
+      },
+      "sources": [
+        {
+          "chapter": 414,
+          "scene": "Rice warns Luzurus that martial law is imminent"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Comment la fuite de Zhang Lei s’explique-t-elle ?",
+        "en": "What explains Zhang Lei’s escape?"
+      },
+      "query": {
+        "fr": "fuite Zhang Lei passage",
+        "en": "Zhang Lei escape bridge"
+      },
+      "sources": [
+        {
+          "chapter": 415,
+          "scene": "Coventoba waits without Zhang Lei in room 1003"
+        },
+        {
+          "chapter": 417,
+          "scene": "Onior's private bridge explains Zhang Lei's escape"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Quelle destination Rihan impose-t-il à Tubeppa ?",
+        "en": "Where does Rihan order Tubeppa to go?"
+      },
+      "query": {
+        "fr": "Tubeppa ordre Rihan",
+        "en": "Tubeppa Rihan order"
+      },
+      "sources": [
+        {
+          "chapter": 415,
+          "scene": "Rihan orders Tubeppa to room 1001"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Quelles suites Tyson et Seiko quittent-elles ?",
+        "en": "Which suites do Tyson and Seiko leave?"
+      },
+      "query": {
+        "fr": "départ Tyson Seiko suites",
+        "en": "Tyson Seiko suite departures"
+      },
+      "sources": [
+        {
+          "chapter": 415,
+          "scene": "Tyson leaves room 1006 under escort"
+        },
+        {
+          "chapter": 415,
+          "scene": "Seiko leaves room 1011 for the VVIP quarters"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Quels princes Benjamin affronte-t-il au chapitre 416 ?",
+        "en": "Which princes does Benjamin confront in chapter 416?"
+      },
+      "query": {
+        "fr": "Benjamin princes 416",
+        "en": "Benjamin targets 416"
+      },
+      "sources": [
+        {
+          "chapter": 416,
+          "scene": "Benjamin confronts Camilla under special martial law"
+        },
+        {
+          "chapter": 416,
+          "scene": "Benjamin breaches room 1004 and shoots Tserriednich"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Quels princes Benjamin infecte-t-il avec le TSK-17 ?",
+        "en": "Which princes does Benjamin infect with TSK-17?"
+      },
+      "query": {
+        "fr": "princes contaminés TSK-17",
+        "en": "TSK-17 infected princes"
+      },
+      "sources": [
+        {
+          "chapter": 417,
+          "scene": "Benjamin infects Tubeppa and Tyson with TSK-17"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Quelle institution Benjamin occupe-t-il en invoquant l’état d’urgence ?",
+        "en": "Which institution does Benjamin seize under emergency law?"
+      },
+      "query": {
+        "fr": "Benjamin état urgence Justice",
+        "en": "Benjamin emergency law Justice"
+      },
+      "sources": [
+        {
+          "chapter": 417,
+          "scene": "Benjamin seizes the Justice Bureau and invokes emergency law"
+        }
+      ]
+    }
+  ]
+}

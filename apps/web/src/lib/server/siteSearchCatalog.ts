@@ -1,3 +1,4 @@
+import { questionDocuments } from './voyageQuestions'
 import { voyageNotes, voyagePath } from './voyageNotes'
 import { chapterBounds } from './effectiveLimit'
 import { caseEntries } from './warCases'
@@ -177,6 +178,7 @@ async function buildSearchCatalog() {
     latestChapter: chapterBounds(chapters)?.last ?? 0,
     documents: [
       ...searchPages(),
+      ...questionDocuments(),
       ...caseEntries.map(({ titleFr, ...entry }) =>
         document({ ...entry, kind: 'page' }, { titleFr, dated: true }),
       ),

@@ -110,6 +110,12 @@
         <a href={$link('/events/' + event.id)}>{event.title}</a>
       </p>{/each}
   {/if}
+  {#if data.questions.length}
+    <h2>{fr ? 'Questions sur ce chapitre' : 'Questions about this chapter'}</h2>
+    {#each data.questions as item (item.href)}<p>
+        <a href={$link(item.href)}>{item.question}</a>
+      </p>{/each}
+  {/if}
   <footer>
     <p>
       {fr ? 'Source du récit' : 'Story source'} · Yoshihiro Togashi, <cite>Hunter × Hunter</cite>, {chapter}

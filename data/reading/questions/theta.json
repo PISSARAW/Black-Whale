@@ -1,0 +1,186 @@
+{
+  "slug": "theta",
+  "title": {
+    "fr": "Theta et l’apprentissage de Tserriednich",
+    "en": "Theta and Tserriednich’s training"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Qui essaie de ralentir les progrès de Tserriednich ?",
+        "en": "Who tries to slow Tserriednich’s progress?"
+      },
+      "query": {
+        "fr": "entraînement Tserriednich freiné",
+        "en": "Tserriednich training delay"
+      },
+      "sources": [
+        {
+          "chapter": 362,
+          "scene": "Theta and Salkov limit Tserriednich's Nen training"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Quelle question Tserriednich pose-t-il sur la durée de sa formation ?",
+        "en": "What does Tserriednich ask about the length of his training?"
+      },
+      "query": {
+        "fr": "Tserriednich durée apprentissage",
+        "en": "Tserriednich training duration"
+      },
+      "sources": [
+        {
+          "chapter": 368,
+          "scene": "Tserriednich asks Theta how long learning Nen takes"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Que vérifie Theta avant de commencer le Zetsu ?",
+        "en": "What does Theta test before teaching Zetsu?"
+      },
+      "query": {
+        "fr": "Theta contrôle aura",
+        "en": "Theta aura control"
+      },
+      "sources": [
+        {
+          "chapter": 384,
+          "scene": "Theta tests Tserriednich's aura control and begins Zetsu instruction"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "À quel moment Theta tire-t-elle sur le quatrième prince ?",
+        "en": "When does Theta shoot at the fourth prince?"
+      },
+      "query": {
+        "fr": "Theta tir Zetsu",
+        "en": "Theta Zetsu shot"
+      },
+      "sources": [
+        {
+          "chapter": 385,
+          "scene": "Theta starts Tserriednich's Zetsu drill"
+        },
+        {
+          "chapter": 385,
+          "scene": "Theta fires at Tserriednich while he is in Zetsu"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Qui entre dans la pièce après le coup de feu ?",
+        "en": "Who enters the fourth prince’s room after the shot?"
+      },
+      "query": {
+        "fr": "témoins tir Theta",
+        "en": "Theta shooting witnesses"
+      },
+      "sources": [
+        {
+          "chapter": 385,
+          "scene": "Salkov and the private guards enter after the gunshot"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Quelle blessure les gardes examinent-ils sur Theta ?",
+        "en": "Which injury do the guards examine on Theta?"
+      },
+      "query": {
+        "fr": "blessure Theta bête Nen",
+        "en": "Theta beast wound"
+      },
+      "sources": [
+        {
+          "chapter": 385,
+          "scene": "The guards remove Theta from the salon and examine her Nen-beast wound"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Que font Theta, Salkov et Danjin après l’incident ?",
+        "en": "What do Theta, Salkov and Danjin do after the incident?"
+      },
+      "query": {
+        "fr": "Theta Salkov Danjin après tir",
+        "en": "Theta Salkov Danjin aftermath"
+      },
+      "sources": [
+        {
+          "chapter": 386,
+          "scene": "Theta reconstructs the shot while resting under guard"
+        },
+        {
+          "chapter": 386,
+          "scene": "Salkov and Danjin compare Tserriednich's progress and Theta's condition"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Combien de secondes Tserriednich voit-il à l’avance ?",
+        "en": "How many seconds ahead can Tserriednich see?"
+      },
+      "query": {
+        "fr": "Tserriednich secondes avenir",
+        "en": "Tserriednich future seconds"
+      },
+      "sources": [
+        {
+          "chapter": 387,
+          "scene": "Tserriednich sees Theta's shot ten seconds ahead and changes his real movement"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Pourquoi le tir de Theta est-il montré une deuxième fois ?",
+        "en": "Why is Theta’s shot shown a second time?"
+      },
+      "query": {
+        "fr": "tir Theta autre point de vue",
+        "en": "Theta shot second perspective"
+      },
+      "sources": [
+        {
+          "chapter": 387
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "L’entraînement de Tserriednich se déroule-t-il pendant le piège de la 3101 ?",
+        "en": "Does Tserriednich’s training happen during the 3101 trap?"
+      },
+      "query": {
+        "fr": "entraînement Tserriednich flashback 394",
+        "en": "Tserriednich training flashback 394"
+      },
+      "sources": [
+        {
+          "chapter": 394,
+          "scene": "Tserriednich's Nen training is recalled rather than occurring in the trap sequence"
+        }
+      ]
+    }
+  ]
+}

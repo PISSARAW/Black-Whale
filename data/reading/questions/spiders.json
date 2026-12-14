@@ -1,0 +1,187 @@
+{
+  "slug": "spiders",
+  "title": {
+    "fr": "La Brigade fantôme à bord",
+    "en": "The Phantom Troupe aboard the ship"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Quel groupe la Brigade maîtrise-t-elle au début de sa mission ?",
+        "en": "Which group do the Spiders subdue early in their mission?"
+      },
+      "query": {
+        "fr": "Brigade hommes Buor",
+        "en": "Troupe Buor men"
+      },
+      "sources": [
+        {
+          "chapter": 371,
+          "scene": "The Phantom Troupe subdues the Buor men"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Qui accompagne Chrollo lorsque la Brigade se sépare ?",
+        "en": "Who accompanies Chrollo when the Troupe splits up?"
+      },
+      "query": {
+        "fr": "groupe Chrollo recherche Hisoka",
+        "en": "Chrollo team Hisoka hunt"
+      },
+      "sources": [
+        {
+          "chapter": 377,
+          "scene": "The Phantom Troupe divides the search for Hisoka"
+        },
+        {
+          "chapter": 377,
+          "scene": "Chrollo leaves the dining hall with Shizuku and Bonolenov"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Quel passage le groupe de Chrollo fouille-t-il ?",
+        "en": "Which passage does Chrollo’s group search?"
+      },
+      "query": {
+        "fr": "Chrollo passage fouillé",
+        "en": "Chrollo passage search"
+      },
+      "sources": [
+        {
+          "chapter": 380,
+          "scene": "Chrollo, Bonolenov and Shizuku search the central passage"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Quelle entrée Feitan surveille-t-il ?",
+        "en": "Which entrance does Feitan watch?"
+      },
+      "query": {
+        "fr": "Feitan entrée hangar",
+        "en": "Feitan hangar watch"
+      },
+      "sources": [
+        {
+          "chapter": 380,
+          "scene": "Feitan watches the hangar entrance"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Quelle classe de cabines Machi fouille-t-elle ?",
+        "en": "Which class of cabins does Machi search?"
+      },
+      "query": {
+        "fr": "Machi cabines étage",
+        "en": "Machi cabin class"
+      },
+      "sources": [
+        {
+          "chapter": 380,
+          "scene": "Machi searches the ordinary fifth-class cabins"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Où Franklin décide-t-il d’attendre ?",
+        "en": "Where does Franklin wait on the ship?"
+      },
+      "query": {
+        "fr": "Franklin position navire",
+        "en": "Franklin location ship"
+      },
+      "sources": [
+        {
+          "chapter": 380,
+          "scene": "Franklin waits in the central dining hall"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Comment se termine la rencontre de Luini avec la Brigade ?",
+        "en": "How does Luini’s meeting with the Spiders end?"
+      },
+      "query": {
+        "fr": "Luini rencontre Brigade",
+        "en": "Luini Troupe encounter"
+      },
+      "sources": [
+        {
+          "chapter": 392,
+          "scene": "Nobunaga and Phinks receive Luini inside the Cha-R office"
+        },
+        {
+          "chapter": 393,
+          "scene": "Nobunaga kills Luini inside the Cha-R office"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Quels membres de la Brigade inspectent les cabines avec Hinrigh ?",
+        "en": "Which Spiders inspect the cabins with Hinrigh?"
+      },
+      "query": {
+        "fr": "Brigade Hinrigh inspection cabines",
+        "en": "Spiders Hinrigh cabin inspection"
+      },
+      "sources": [
+        {
+          "chapter": 395,
+          "scene": "Nobunaga, Phinks, Feitan and Hinrigh probe room 3101 and adjacent cabins"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Qui guide la Brigade dans les étages inférieurs ?",
+        "en": "Who guides the Spiders through the lower decks?"
+      },
+      "query": {
+        "fr": "guide Brigade étages inférieurs",
+        "en": "Troupe lower decks guide"
+      },
+      "sources": [
+        {
+          "chapter": 406,
+          "scene": "Tajao guides the Spiders through the lower decks"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Que veut voler Chrollo à Kakin ?",
+        "en": "What does Chrollo want to steal from Kakin?"
+      },
+      "query": {
+        "fr": "Chrollo trésors Kakin",
+        "en": "Chrollo Kakin treasures"
+      },
+      "sources": [
+        {
+          "chapter": 406,
+          "scene": "Chrollo names the three Kakin regalia as his target"
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import contentTexts from './public-content.json'
 
 export interface SearchDocument extends SearchResult {
   onlyUncapped?: boolean
+  aliases?: string[]
   excerptFr?: string
   titleEn: string
   titleFr: string
@@ -31,13 +32,27 @@ export function visibleSearchDocuments(
     )
 }
 
-function titleScore(doc: SearchDocument, query: string) {
-  const exact = foldSearch(query)
-  if (exact && (foldSearch(doc.titleEn) === exact || foldSearch(doc.titleFr) === exact)) return 1000
-  if (
-    exact &&
-    (foldSearch(doc.titleEn).startsWith(exact) || foldSearch(doc.titleFr).startsWith(exact))
-  ) {
+// Key by the filtered object, never by its id. A capped projection must not
+// reuse the full catalogue's search text.
+const searchable = new WeakMap<SearchDocument, { titles: string[]; text: string; title: string }>()
+
+function searchFields(doc: SearchDocument) {
+  const cached = searchable.get(doc)
+  if (cached) return cached
+  const titles = [doc.titleEn, doc.titleFr, ...(doc.aliases ?? [])].map(foldSearch)
+  const fields = { titles, title: titles.slice(0, 2).join(' '), text: foldSearch(doc.text) }
+  searchable.set(doc, fields)
+  return fields
+}
+
+export function exactTitle(doc: SearchDocument, normalized: string) {
+  return searchFields(doc).titles.includes(normalized)
+}
+
+function titleScore(doc: SearchDocument, exact: string) {
+  const { titles } = searchFields(doc)
+  if (exact && titles.includes(exact)) return 1000
+  if (exact && (titles[0].startsWith(exact) || titles[1].startsWith(exact))) {
     if (doc.kind === 'character') return 500
     if (doc.id.startsWith('chapter:') || doc.id.startsWith('film:')) return 400
     return 200
@@ -46,8 +61,7 @@ function titleScore(doc: SearchDocument, query: string) {
 }
 
 function relevance(doc: SearchDocument, query: string, terms: string[]): number {
-  const title = foldSearch(`${doc.titleEn} ${doc.titleFr}`)
-  const text = foldSearch(doc.text)
+  const { title, text } = searchFields(doc)
   const prefix = titleScore(doc, query)
   if (prefix) return prefix
   const hits = terms.map((term) => (title.includes(term) ? 8 : Number(text.includes(term))))
@@ -67,6 +81,7 @@ export function rankSearchDocuments(
     locale: Locale
   },
 ) {
+  const normalized = foldSearch(options.query)
   const terms = options.intent.terms.flatMap(searchWords)
   const hasFilter = options.intent.kind !== 'all' || options.intent.category !== 'none'
   if (!terms.length && !hasFilter && !options.chapterRange) return { results: [], total: 0 }
@@ -78,9 +93,7 @@ export function rankSearchDocuments(
     .filter((doc) => options.intent.category === 'none' || doc.category === options.intent.category)
     .map((doc) => ({
       doc,
-      score: terms.length
-        ? relevance(doc, options.query, terms)
-        : titleScore(doc, options.query) || 1,
+      score: terms.length ? relevance(doc, normalized, terms) : titleScore(doc, normalized) || 1,
     }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title))

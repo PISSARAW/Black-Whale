@@ -1,0 +1,199 @@
+{
+  "slug": "reading",
+  "title": {
+    "fr": "Lire la guerre de succession sans se perdre",
+    "en": "Following the Succession War"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Par quel chapitre commencer la traversée du Black Whale ?",
+        "en": "Which chapter starts the Black Whale voyage?"
+      },
+      "query": {
+        "fr": "premier chapitre traversée Black Whale",
+        "en": "Black Whale voyage starting chapter"
+      },
+      "resource": {
+        "path": "/chapters",
+        "after": 359,
+        "answer": {
+          "fr": "Commencez au chapitre 359, où le navire quitte le port de Kakin. Le guide suit la traversée à partir de ce départ.",
+          "en": "Start with chapter 359, when the ship leaves Kakin. The chapter guide follows the voyage from that departure."
+        }
+      }
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Comment éviter les révélations des chapitres suivants ?",
+        "en": "How can I avoid spoilers for later chapters?"
+      },
+      "query": {
+        "fr": "guide Black Whale sans spoiler",
+        "en": "Black Whale spoiler free guide"
+      },
+      "resource": {
+        "path": "/chapters",
+        "after": 359,
+        "answer": {
+          "fr": "Réglez la limite de lecture sur le dernier chapitre terminé. Le guide masque les fiches suivantes ainsi que leurs liens de navigation.",
+          "en": "Set the spoiler limit to the last chapter you finished. The guide hides later dossiers and their navigation links."
+        }
+      }
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Comment retrouver les chapitres où un garde est cité ?",
+        "en": "How can I find chapters that reference a specific guard?"
+      },
+      "query": {
+        "fr": "Black Whale apparitions gardes par chapitre",
+        "en": "Black Whale guard appearances by chapter"
+      },
+      "resource": {
+        "path": "/chapters",
+        "after": 359,
+        "answer": {
+          "fr": "Dans le guide, choisissez le garde dans la liste des personnages. Ouvrez ensuite la fiche pour distinguer une apparition d’une mention.",
+          "en": "Pick the guard in the chapter guide’s character list. Open a result to distinguish an appearance from a mention."
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Comment reprendre plusieurs intrigues de la guerre de succession ?",
+        "en": "Where can I catch up on parallel Succession War storylines?"
+      },
+      "query": {
+        "fr": "résumé guerre succession intrigues parallèles",
+        "en": "Succession War parallel storylines recap"
+      },
+      "resource": {
+        "path": "/war",
+        "after": 359,
+        "answer": {
+          "fr": "Ouvrez le récapitulatif de la guerre de succession et choisissez votre chapitre pour rapprocher les intrigues qui se croisent.",
+          "en": "Open the Succession War recap and select your chapter to compare intersecting storylines."
+        }
+      }
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Où comparer les quatorze princes de Kakin ?",
+        "en": "Where can I compare the fourteen princes of Kakin?"
+      },
+      "query": {
+        "fr": "tableau quatorze princes Kakin",
+        "en": "fourteen Kakin princes chart"
+      },
+      "resource": {
+        "path": "/war/kakin-princes",
+        "after": 359,
+        "answer": {
+          "fr": "Le conseil royal rassemble les princes par rang avec les liens politiques et les références aux bêtes gardiennes.",
+          "en": "The royal council lists the princes by rank alongside political ties and references to their Guardian Spirit Beasts."
+        }
+      }
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Comment vérifier les alliances entre princes et factions ?",
+        "en": "How can I check alliances between princes and factions?"
+      },
+      "query": {
+        "fr": "réseau alliances princes Kakin",
+        "en": "Kakin princes alliance network"
+      },
+      "resource": {
+        "path": "/war/alliances",
+        "after": 359,
+        "answer": {
+          "fr": "Ouvrez le réseau des alliances au chapitre étudié pour suivre les liens politiques et les rivalités.",
+          "en": "Open the alliances view at your chosen chapter to follow political ties and rivalries."
+        }
+      }
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Comment distinguer ce qu’un personnage sait de ce que sait le lecteur ?",
+        "en": "How can I separate a character’s knowledge from the reader’s knowledge?"
+      },
+      "query": {
+        "fr": "Black Whale qui sait quoi",
+        "en": "Black Whale who knows what"
+      },
+      "resource": {
+        "path": "/war/who-knows-what",
+        "after": 359,
+        "answer": {
+          "fr": "La vue des connaissances distingue ce que le personnage a vu, entendu ou déduit à une date du récit.",
+          "en": "The knowledge view distinguishes what a character has seen, heard or inferred by a given point in the story."
+        }
+      }
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Où confronter une hypothèse aux indices du manga ?",
+        "en": "Where can I check a hypothesis against manga clues?"
+      },
+      "query": {
+        "fr": "mystères guerre succession indices",
+        "en": "Succession War mysteries evidence"
+      },
+      "resource": {
+        "path": "/war/mysteries",
+        "after": 359,
+        "answer": {
+          "fr": "Choisissez un mystère et vérifiez les indices disponibles à votre chapitre. Les liens permettent de revenir aux événements concernés.",
+          "en": "Choose a mystery and review the clues available at your chapter. Follow the links back to the events behind them."
+        }
+      }
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Comment retrouver la source d’un événement du voyage ?",
+        "en": "How can I trace a voyage event to its source?"
+      },
+      "query": {
+        "fr": "chronologie Black Whale références manga",
+        "en": "Black Whale timeline manga sources"
+      },
+      "resource": {
+        "path": "/timeline",
+        "after": 359,
+        "answer": {
+          "fr": "Dans la chronologie, ouvrez la fiche de l’événement puis consultez ses références au manga.",
+          "en": "Open an event dossier from the timeline and check its manga references."
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Comment vérifier les lacunes de l’archive ?",
+        "en": "How can I check the archive for gaps?"
+      },
+      "query": {
+        "fr": "couverture documentaire Black Whale",
+        "en": "Black Whale archive coverage"
+      },
+      "resource": {
+        "path": "/archive-coverage",
+        "after": 359,
+        "answer": {
+          "fr": "Le rapport de couverture compte les fiches et les références visibles à votre limite. Un chapitre référencé peut encore contenir des scènes à documenter.",
+          "en": "The coverage report counts records and references within your reading limit. A referenced chapter may still have undocumented scenes."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "slug": "heil-ly",
+  "title": {
+    "fr": "Sur la piste de la cachette des Heil-Ly",
+    "en": "Tracking the Heil-Ly hideout"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Quel lieu Hinrigh inspecte-t-il avant le piège de la 3101 ?",
+        "en": "Which premises does Hinrigh inspect before the 3101 trap?"
+      },
+      "query": {
+        "fr": "Hinrigh adresse Heil-Ly",
+        "en": "Hinrigh Heil-Ly address"
+      },
+      "sources": [
+        {
+          "chapter": 393,
+          "scene": "Hinrigh inspects the registered Heil-Ly premises"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Qu’arrive-t-il à Tassi lorsqu’il passe le seuil de la 3101 ?",
+        "en": "What happens when Tassi crosses the threshold of 3101?"
+      },
+      "query": {
+        "fr": "piège 3101 Tassi",
+        "en": "room 3101 Tassi trap"
+      },
+      "sources": [
+        {
+          "chapter": 394,
+          "scene": "Tassi crosses the entrance threshold into room 3101"
+        },
+        {
+          "chapter": 394,
+          "scene": "Tassi is transferred into the Heil-Ly processing room and killed"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Qui atteint le niveau 21 grâce à la mort de Tassi ?",
+        "en": "Who reaches level 21 through Tassi’s death?"
+      },
+      "query": {
+        "fr": "Tassi niveau 21",
+        "en": "Tassi level 21 death"
+      },
+      "sources": [
+        {
+          "chapter": 394
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Par quelle brèche Hinrigh et Nobunaga entrent-ils dans la 3101 ?",
+        "en": "Which breach do Hinrigh and Nobunaga use to reach 3101?"
+      },
+      "query": {
+        "fr": "entrée 3101 brèche",
+        "en": "3101 entry breach"
+      },
+      "sources": [
+        {
+          "chapter": 398,
+          "scene": "Hinrigh and Nobunaga reach room 3101 through the bathroom-side breach"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Qui reste dans le couloir devant la 3101 ?",
+        "en": "Who stays in the corridor outside 3101?"
+      },
+      "query": {
+        "fr": "surveillance couloir 3101",
+        "en": "3101 hallway watch"
+      },
+      "sources": [
+        {
+          "chapter": 398,
+          "scene": "Phinks and Ken'i hold the corridor outside room 3101"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Comment l’émetteur arrive-t-il dans la cachette ?",
+        "en": "How does the transmitter get inside the hideout?"
+      },
+      "query": {
+        "fr": "émetteur Hinrigh cachette",
+        "en": "Hinrigh hideout transmitter"
+      },
+      "sources": [
+        {
+          "chapter": 398,
+          "scene": "Hinrigh crosses room 3101's transfer boundary and plants the transmitter in the hideout"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Combien de portes compte la salle surveillée par les Heil-Ly ?",
+        "en": "How many doors are in the room monitored by the Heil-Ly?"
+      },
+      "query": {
+        "fr": "salle portes Heil-Ly",
+        "en": "Heil-Ly door count"
+      },
+      "sources": [
+        {
+          "chapter": 398,
+          "scene": "Morena's members monitor the seven-door processing room"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Quelles pièces les intrus traversent-ils avant leur expulsion par Yokotani ?",
+        "en": "Which rooms do the intruders cross before Yokotani expels them?"
+      },
+      "query": {
+        "fr": "Yokotani expulsion itinéraire",
+        "en": "Yokotani expulsion route"
+      },
+      "sources": [
+        {
+          "chapter": 399,
+          "scene": "Hinrigh and Nobunaga move through the Heil-Ly laundry and communal rooms"
+        },
+        {
+          "chapter": 399,
+          "scene": "Yokotani's ability expels Hinrigh and Nobunaga from the hideout"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "D’où la Brigade tente-t-elle de localiser l’émetteur ?",
+        "en": "Where do the Spiders triangulate the transmitter from?"
+      },
+      "query": {
+        "fr": "triangulation Brigade niveau",
+        "en": "Spiders triangulation tier"
+      },
+      "sources": [
+        {
+          "chapter": 400,
+          "scene": "Nobunaga, Phinks and Feitan triangulate Hinrigh's transmitter from a Tier 3 public passage"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Où Borksen situe-t-elle la cachette de Morena ?",
+        "en": "Where does Borksen place Morena’s hideout?"
+      },
+      "query": {
+        "fr": "localisation cachette Morena",
+        "en": "Morena hideout location"
+      },
+      "sources": [
+        {
+          "chapter": 409,
+          "scene": "Borksen locates the Heil-Ly hideout between Tiers 2 and 3"
+        }
+      ]
+    }
+  ]
+}

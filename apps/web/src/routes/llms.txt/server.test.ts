@@ -1,3 +1,5 @@
+import { voyageNotes } from '$lib/server/voyageNotes'
+import { fullDiscoveryDocument } from '$lib/server/discovery-documents'
 import { describe, expect, it } from 'vitest'
 import { SITE_URL } from '$lib/seo/config'
 import { SPOILER_COOKIE } from '$lib/server/spoiler'
@@ -62,6 +64,33 @@ describe('llms-full.txt', () => {
       )
       expect(body).toContain(`(${SITE_URL}${prefix}/cinema/hisoka-vs-chrollo)`)
       expect(body).toContain(`(${SITE_URL}${prefix}/greed-island)`)
+    },
+  )
+
+  it.each(['en', 'fr'] as const)(
+    'isolates full and partial summaries for %s in both request orders',
+    async (locale) => {
+      const path = (locale === 'fr' ? '/fr' : '') + '/llms-full.txt'
+      const complete = await (await request(path)).text()
+      const hidden = voyageNotes.get(412)![locale]
+      expect(complete).toContain(hidden)
+      for (const cookie of [SPOILER_COOKIE, 'spoiler_limit']) {
+        for (const cap of [411, 359, 419]) {
+          const response = await request(path, String(cap), cookie)
+          expect(response.status).toBe(200)
+          expect(response.headers.get('cache-control')).toBe('private, no-store')
+          expect(response.headers.get('vary')).toBe('Cookie')
+          const text = await response.text()
+          expect(text).toContain(voyageNotes.get(cap)![locale])
+          expect(text).not.toContain(voyageNotes.get(cap + 1)![locale])
+          expect(text).not.toContain('/chapters/' + (cap + 1))
+          expect(text).not.toMatch(/\/(events|cinema|characters|abilities)\//)
+          expect(text).toEqual(fullDiscoveryDocument(locale, cap))
+        }
+      }
+      expect(fullDiscoveryDocument(locale, 0)).not.toContain('/chapters/')
+      expect(await (await request(path, '420')).text()).toEqual(complete)
+      expect(await (await request(path)).text()).toEqual(complete)
     },
   )
 

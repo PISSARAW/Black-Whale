@@ -1,0 +1,177 @@
+{
+  "slug": "kurapika",
+  "title": {
+    "fr": "Kurapika et ses pouvoirs à bord",
+    "en": "Kurapika’s abilities aboard the ship"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "À qui Kurapika vole-t-il un pouvoir après l’attaque de la 1014 ?",
+        "en": "Whose ability does Kurapika steal after the attack on 1014?"
+      },
+      "query": {
+        "fr": "Kurapika vol pouvoir 1014",
+        "en": "Kurapika stolen ability 1014"
+      },
+      "sources": [
+        {
+          "chapter": 361,
+          "scene": "Kurapika steals Sayird's ability"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Pourquoi Kurapika a-t-il besoin d’Emperor Time après Steal Chain ?",
+        "en": "Why does Kurapika need Emperor Time after using Steal Chain?"
+      },
+      "query": {
+        "fr": "Steal Chain condition activation",
+        "en": "Steal Chain activation requirement"
+      },
+      "sources": [
+        {
+          "chapter": 361
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Qu’explique Kurapika aux gardes rivaux ?",
+        "en": "What does Kurapika explain to the rival guards?"
+      },
+      "query": {
+        "fr": "explication Nen Kurapika gardes",
+        "en": "Kurapika Nen briefing guards"
+      },
+      "sources": [
+        {
+          "chapter": 367,
+          "scene": "Kurapika explains the Guardian Spirit Beasts"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Que cherchent Oito et Bill pour utiliser Little Eye ?",
+        "en": "What do Oito and Bill need for Little Eye?"
+      },
+      "query": {
+        "fr": "Little Eye Oito insecte",
+        "en": "Little Eye Oito insect"
+      },
+      "sources": [
+        {
+          "chapter": 367,
+          "scene": "Oito and Bill search for an insect for Little Eye"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Dans quelle chambre Oito observe-t-elle Momoze à distance ?",
+        "en": "Which room does Oito observe through Little Eye?"
+      },
+      "query": {
+        "fr": "Little Eye chambre Momoze",
+        "en": "Little Eye Momoze room"
+      },
+      "sources": [
+        {
+          "chapter": 368,
+          "scene": "Oito watches room 1012 through Little Eye as Momoze is strangled"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Au bout de combien de temps Kurapika s’effondre-t-il ?",
+        "en": "How long does Kurapika last before collapsing?"
+      },
+      "query": {
+        "fr": "Kurapika durée avant malaise",
+        "en": "Kurapika collapse duration"
+      },
+      "sources": [
+        {
+          "chapter": 368,
+          "scene": "Emperor Time collapses Kurapika after nearly three hours"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Combien de temps Kurapika reste-t-il inconscient et qui s’effondre avec lui ?",
+        "en": "How long is Kurapika unconscious and who collapses with him?"
+      },
+      "query": {
+        "fr": "Kurapika Oito perte conscience",
+        "en": "Kurapika Oito blackout"
+      },
+      "sources": [
+        {
+          "chapter": 369,
+          "scene": "Kurapika wakes after about nine hours unconscious, Oito having gone down with him"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Quel contrecoup suit un usage prolongé d’Emperor Time ?",
+        "en": "What happens when Emperor Time runs too long?"
+      },
+      "query": {
+        "fr": "limite Emperor Time contrecoup",
+        "en": "Emperor Time blackout limit"
+      },
+      "sources": [
+        {
+          "chapter": 369,
+          "scene": "Continuous Emperor Time is capped at three hours, and going past it costs a black-out three times as long"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Pourquoi Bill prête-t-il son pouvoir à Kurapika ?",
+        "en": "Why does Bill lend Kurapika his ability?"
+      },
+      "query": {
+        "fr": "pouvoir Bill démonstration",
+        "en": "Bill ability demonstration"
+      },
+      "sources": [
+        {
+          "chapter": 388
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "À qui Kurapika demande-t-il de l’aide pour protéger Woble ?",
+        "en": "Who does Kurapika turn to for help protecting Woble?"
+      },
+      "query": {
+        "fr": "Kurapika amis protection Woble",
+        "en": "Kurapika friends protect Woble"
+      },
+      "sources": [
+        {
+          "chapter": 414,
+          "scene": "Kurapika seeks his friends' help to protect Woble"
+        }
+      ]
+    }
+  ]
+}

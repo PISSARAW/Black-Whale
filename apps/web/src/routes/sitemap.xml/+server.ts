@@ -1,3 +1,4 @@
+import { topics, topicPath } from '$lib/server/voyageQuestions'
 import { voyageNotes } from '$lib/server/voyageNotes'
 import type { RequestHandler } from '@sveltejs/kit'
 import characterCatalogue from '../../../../../data/characters/characters.json'
@@ -25,6 +26,11 @@ const EDITORIAL_LASTMOD = '2026-11-13'
 const CINEMA_LASTMOD = '2026-12-02'
 
 const staticRoutes: SitemapEntry[] = [
+  ...['/questions', ...topics.map((t) => topicPath(t.slug))].map((path) => ({
+    path,
+    priority: '0.8',
+    changefreq: 'weekly',
+  })),
   { path: '/chapters', changefreq: 'weekly', priority: '0.9' },
   ...Array.from(voyageNotes.keys(), (number) => ({
     path: '/chapters/' + number,

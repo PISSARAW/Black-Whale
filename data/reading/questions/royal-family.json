@@ -1,0 +1,187 @@
+{
+  "slug": "royal-family",
+  "title": {
+    "fr": "Longhi et les secrets de filiation",
+    "en": "Longhi and hidden family ties"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Quel lien Longhi révèle-t-elle et que reste-t-il à établir ?",
+        "en": "What connection does Longhi reveal and what remains unknown?"
+      },
+      "query": {
+        "fr": "Longhi Beyond enfant mystère",
+        "en": "Longhi Beyond mystery child"
+      },
+      "sources": [
+        {
+          "chapter": 401
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Quelle révélation familiale figure dans la lettre de Kacho ?",
+        "en": "Which family revelation appears in Kacho’s letter?"
+      },
+      "query": {
+        "fr": "lettre Kacho révélation famille",
+        "en": "Kacho letter family secret"
+      },
+      "sources": [
+        {
+          "chapter": 402,
+          "scene": "Kacho's posthumous letters are distributed"
+        },
+        {
+          "chapter": 403
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Où Oito et le bébé restent-ils pendant le second cours ?",
+        "en": "Where do Oito and the baby stay during the second class?"
+      },
+      "query": {
+        "fr": "Oito bébé deuxième cours",
+        "en": "Oito baby second class"
+      },
+      "sources": [
+        {
+          "chapter": 411,
+          "scene": "Oito and the child remain in room 1014's bedroom"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Que révèle Oito sur le bébé de la 1014 ?",
+        "en": "What does Oito reveal about the baby in 1014?"
+      },
+      "query": {
+        "fr": "identité bébé 1014",
+        "en": "baby 1014 identity"
+      },
+      "sources": [
+        {
+          "chapter": 412,
+          "scene": "Oito reveals that the baby is not Woble"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Quel juge rencontre Beyond ?",
+        "en": "Which judge meets Beyond?"
+      },
+      "query": {
+        "fr": "Beyond entretien juge",
+        "en": "Beyond judge meeting"
+      },
+      "sources": [
+        {
+          "chapter": 412,
+          "scene": "Beyond meets Judge Cleapatro"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Jusqu’à quel membre de sa famille Benjamin remonte-t-il en enquêtant sur sa contamination ?",
+        "en": "Which relative does Benjamin trace his infection back to?"
+      },
+      "query": {
+        "fr": "Benjamin origine contamination",
+        "en": "Benjamin infection source"
+      },
+      "sources": [
+        {
+          "chapter": 413,
+          "scene": "Benjamin finds he carries TSK-17 and traces it back to his own mother"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Comment Kurapika compte-t-il joindre des alliés à terre pour protéger Woble ?",
+        "en": "How does Kurapika plan to reach allies ashore to protect Woble?"
+      },
+      "query": {
+        "fr": "Woble alliés continent message",
+        "en": "Woble mainland allies message"
+      },
+      "sources": [
+        {
+          "chapter": 414,
+          "scene": "Kurapika seeks his friends' help to protect Woble"
+        },
+        {
+          "chapter": 415,
+          "scene": "Kurapika and Oito prepare a message for the mainland"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "À qui Kurapika remet-il les cartes postales ?",
+        "en": "Who receives the postcards from Kurapika?"
+      },
+      "query": {
+        "fr": "cartes postales Kurapika",
+        "en": "Kurapika postcards recipient"
+      },
+      "sources": [
+        {
+          "chapter": 415,
+          "scene": "Kurapika gives the postcards to Babimyna for dispatch"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Où Oito est-elle confinée sous la loi martiale ?",
+        "en": "Where is Oito confined under martial law?"
+      },
+      "query": {
+        "fr": "confinement Oito loi martiale",
+        "en": "Oito confinement martial law"
+      },
+      "sources": [
+        {
+          "chapter": 415,
+          "scene": "Oito is confined to room 1014's bedroom"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Quel message est préparé après la révélation d’Oito ?",
+        "en": "What message is prepared after Oito’s revelation?"
+      },
+      "query": {
+        "fr": "Oito cours cartes postales",
+        "en": "Oito class postcards"
+      },
+      "sources": [
+        {
+          "chapter": 412
+        },
+        {
+          "chapter": 415
+        }
+      ]
+    }
+  ]
+}

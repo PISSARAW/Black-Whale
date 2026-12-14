@@ -1,0 +1,183 @@
+{
+  "slug": "nen-lessons",
+  "title": {
+    "fr": "Les cours de Nen de Kurapika",
+    "en": "Kurapika’s Nen classes"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Combien de délégués viennent au premier cours de Nen ?",
+        "en": "How many delegates attend the first Nen lesson?"
+      },
+      "query": {
+        "fr": "effectif premier cours Nen",
+        "en": "first Nen class attendance"
+      },
+      "sources": [
+        {
+          "chapter": 369,
+          "scene": "The sixteen envoys assemble for the first Nen class"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "À quoi sert la ligne blanche de Kurapika ?",
+        "en": "What rule does Kurapika set for the white line?"
+      },
+      "query": {
+        "fr": "règle ligne blanche Kurapika",
+        "en": "Kurapika white line rule"
+      },
+      "sources": [
+        {
+          "chapter": 369,
+          "scene": "Kurapika sets the rules: a white line nobody crosses, force without warning, exclusion for anyone who breaks it"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Qui déclare déjà connaître le Nen ?",
+        "en": "Who admits to already knowing Nen?"
+      },
+      "query": {
+        "fr": "élèves maîtrisant déjà Nen",
+        "en": "students already know Nen"
+      },
+      "sources": [
+        {
+          "chapter": 369,
+          "scene": "Asked who already knows Nen, only Furykov and Belerainte raise a hand"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Que fait Kurapika pour évaluer son groupe après l’attaque ?",
+        "en": "What does Kurapika assess after the classroom attack?"
+      },
+      "query": {
+        "fr": "évaluation élèves Kurapika",
+        "en": "Kurapika class assessment"
+      },
+      "sources": [
+        {
+          "chapter": 371,
+          "scene": "Kurapika sorts the class and reads the beasts"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Que recensent les élèves au chapitre 375 ?",
+        "en": "What does the class catalogue in chapter 375?"
+      },
+      "query": {
+        "fr": "cours Kurapika chapitre 375",
+        "en": "Kurapika class chapter 375"
+      },
+      "sources": [
+        {
+          "chapter": 375,
+          "scene": "The class catalogues the princes' Guardian Spirit Beasts"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Quelle intervention réclament les élèves après la mort de Myuhan ?",
+        "en": "Who do the students want called after Myuhan dies?"
+      },
+      "query": {
+        "fr": "réaction élèves mort Myuhan",
+        "en": "class response Myuhan death"
+      },
+      "sources": [
+        {
+          "chapter": 376,
+          "scene": "The class demands the Royal Army be called and calls the Nen lesson a fabrication"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Avec qui Kurapika négocie-t-il les tests de Nen ?",
+        "en": "Who negotiates the Nen tests with Kurapika?"
+      },
+      "query": {
+        "fr": "négociation tests Nen gardes",
+        "en": "Nen test negotiations guards"
+      },
+      "sources": [
+        {
+          "chapter": 386,
+          "scene": "Kurapika negotiates the Nen tests with the assembled prince guards"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Qui ressent le Nen du cours depuis la 1007 ?",
+        "en": "Who senses the class’s aura from room 1007?"
+      },
+      "query": {
+        "fr": "aura cours Nen 1007",
+        "en": "Nen class aura 1007"
+      },
+      "sources": [
+        {
+          "chapter": 388,
+          "scene": "Kurapika's class produces a large aura response"
+        },
+        {
+          "chapter": 389,
+          "scene": "Basho and the room 1007 detail sense the aura from Kurapika's class"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Quand Kurapika ouvre-t-il son deuxième cours ?",
+        "en": "When does Kurapika open his second class?"
+      },
+      "query": {
+        "fr": "début deuxième cours Kurapika",
+        "en": "second Kurapika class start"
+      },
+      "sources": [
+        {
+          "chapter": 411,
+          "scene": "Kurapika opens the second Nen class"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Que devient le deuxième cours au chapitre 412 ?",
+        "en": "What happens to the second class in chapter 412?"
+      },
+      "query": {
+        "fr": "report cours Nen 412",
+        "en": "Nen lesson postponed 412"
+      },
+      "sources": [
+        {
+          "chapter": 412,
+          "scene": "Kurapika postpones the second Nen class"
+        }
+      ]
+    }
+  ]
+}

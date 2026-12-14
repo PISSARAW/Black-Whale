@@ -1,3 +1,4 @@
+import { chapterQuestions } from '$lib/server/voyageQuestions'
 import { error } from '@sveltejs/kit'
 import { parsePathname } from '$lib/i18n/config'
 import { readSpoilerLimit } from '$lib/server/spoiler'
@@ -11,5 +12,8 @@ export const load: PageServerLoad = async ({ params, cookies, url, setHeaders })
     limit: readSpoilerLimit(cookies),
   })
   if (!chapter) error(404)
-  return chapter
+  return {
+    ...chapter,
+    questions: chapterQuestions(chapter.number, parsePathname(url.pathname).locale),
+  }
 }

@@ -18,6 +18,15 @@
       {#each navigation as item (item.href)}
         <li><a href={$link(item.href)}>{item.label}</a></li>
       {/each}
+      <li>
+        <a href={$link('/chapters')}>{$locale === 'fr' ? 'Guide des chapitres' : 'Chapter guide'}</a
+        >
+      </li>
+      <li>
+        <a href={$link('/questions')}
+          >{$locale === 'fr' ? 'Questions sur le Black Whale' : 'Black Whale questions'}</a
+        >
+      </li>
       <li><a href={$link(GUIDE_PATH)}>{guideLabel[$locale]}</a></li>
       <li>
         <a href={$link(DISCOVERY_PATH)}

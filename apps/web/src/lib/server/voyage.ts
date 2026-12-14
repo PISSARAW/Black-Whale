@@ -68,7 +68,7 @@ function castAtChapter(people: CatalogCharacter[], number: number) {
   )
 }
 
-function sceneLabel(scene: Scene, locale: Locale) {
+export function sceneLabel(scene: Pick<Scene, 'event'>, locale: Locale) {
   if (locale === 'fr') return translations[scene.event] ?? scene.event
   return asPublished.get(scene.event) ?? scene.event.replace(/\bRinchi\b/g, 'Lynch')
 }

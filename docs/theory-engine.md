@@ -466,3 +466,32 @@ Le lot `420-p11.json` ajoute les premières prévisions de `bw-005`, `bw-068`
 et `bw-075`. Les 30 prévisions antérieures restent intactes, y compris
 celle de `bw-071` enregistrée à 60 et désormais réévaluée à 70. Il reste
 52 versions sans score, 33 ouvertes et une réfutée.
+
+## P12 — Tester un texte libre
+
+Depuis `/fr/theories/lab` ou `/theories/lab`, le lecteur soumet un texte
+par POST (1 200 caractères, huit affirmations maximum). Le serveur applique
+la limite de lecture du cookie et celle du formulaire. Le texte reste hors
+de l’URL, du catalogue, des classements et des prévisions enregistrées.
+
+Exemple à la limite du chapitre 416
+
+> Belerainte et Loberry étaient dans la même chambre au chapitre 370.
+> Camilla a activé Cat’s Name au chapitre 416.
+
+La première scène appuie la présence commune. La seconde documente un
+déclenchement évité. Le résultat est 50 sur 100. Avec une limite à 415,
+la seconde affirmation reste sans indice et le total est suspendu.
+
+Les règles bilingues de `language.ts` décomposent les phrases simples.
+Répéter le nom et le chapitre pour chaque point daté. Les contrôles portent
+sur les chambres royales, la présence commune, l’activation ou le maintien
+du Nen et certains états et événements (exposition, infection, décès,
+adhésion aux Heil-Ly, proclamation de la loi martiale). Les négations datées
+nécessitent une observation. L’analyse vérifie les propositions séparément.
+Elle ne démontre ni causalité, ni intentions, ni parenté.
+
+`lab.ts` retient un indice par point et le barème déduplique les scènes.
+Un nom ambigu, une condition non reconnue, des observations divergentes
+ou une objection sans date suspendent le total. La date de publication
+d’une révélation reste distincte de celle de la scène.

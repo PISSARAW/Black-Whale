@@ -1,0 +1,232 @@
+<script lang="ts">
+  import { link, locale } from '$lib/i18n'
+  import type { PageProps } from './$types'
+  import EvidenceLinks from '../EvidenceLinks.svelte'
+  let { data, form }: PageProps = $props()
+  const fr = $derived($locale === 'fr')
+  const title = $derived(fr ? 'Tester ma théorie' : 'Test my theory')
+  const result = $derived(form?.result)
+  const chapter = $derived(result?.chapter ?? data.chapter)
+  const index = $derived(fr ? 0 : 1)
+  const reasons = {
+    undated: [
+      'Une scène différente ne suffit pas à écarter cette possibilité. Précise le chapitre.',
+      'A different scene cannot exclude this possibility. Specify a chapter.',
+    ],
+    unparsed: [
+      'Formulation ou nom non reconnu à cette limite de lecture.',
+      'Wording or name not recognized at this reading limit.',
+    ],
+    missing: ['Aucune observation suffisante.', 'Insufficient observations.'],
+    mixed: [
+      'Les scènes donnent des indices opposés. Précise le chapitre.',
+      'Scenes point in different directions. Specify a chapter.',
+    ],
+  }
+  const kinds = {
+    room: ['Chambre', 'Room'],
+    pair: ['Présence commune', 'Co-presence'],
+    nen: ['Nen', 'Nen'],
+    state: ['État ou action', 'State or action'],
+  }
+  const example = $derived(
+    fr
+      ? 'Kurapika était dans la chambre 1014 au chapitre 370. Belerainte et Loberry étaient dans la même chambre au chapitre 370.'
+      : 'Kurapika was in room 1014 in chapter 370. Belerainte and Loberry were in the same room in chapter 370.',
+  )
+</script>
+
+<svelte:head><title>{title} · Black Whale</title></svelte:head>
+<section>
+  <a href={$link('/theories?chapter=' + chapter)}>← {fr ? 'Théories de fans' : 'Fan theories'}</a>
+  <h1>{title}</h1>
+  {#if data.max < 359}
+    <p>{fr ? 'Disponible à partir du chapitre 359.' : 'Available from chapter 359.'}</p>
+  {:else}
+    <p>
+      {fr
+        ? 'Écris jusqu’à huit affirmations. Sépare-les par des points et répète les noms et les dates. Le texte reste hors du catalogue public.'
+        : 'Write up to eight statements. Separate them with periods and repeat names and dates. Your text stays out of the public catalogue.'}
+    </p>
+    <form method="POST">
+      <label for="theory">{fr ? 'Ta théorie' : 'Your theory'}</label>
+      <textarea
+        id="theory"
+        name="theory"
+        required
+        maxlength="1200"
+        rows="5"
+        placeholder={chapter >= 370 ? example : ''}
+        value={form?.text ?? ''}
+      ></textarea>
+      <div class="controls">
+        <label
+          >{fr ? 'Lire jusqu’au chapitre' : 'Read through chapter'}
+          <input
+            name="chapter"
+            type="number"
+            min="359"
+            max={data.max}
+            required
+            value={Math.max(359, chapter)}
+          /></label
+        >
+        <button>{fr ? 'Vérifier les indices' : 'Check evidence'}</button>
+      </div>
+    </form>
+    {#if form?.issue}
+      <p role="alert">
+        {form.issue === 'busy'
+          ? fr
+            ? 'Réessaie dans une minute.'
+            : 'Try again in a minute.'
+          : fr
+            ? 'Saisis entre une et huit affirmations, dans la limite de 1 200 caractères.'
+            : 'Enter one to eight statements within 1,200 characters.'}
+      </p>
+    {/if}
+    <details>
+      <summary
+        >{fr ? 'Quelles phrases sont comprises ?' : 'Which statements are supported?'}</summary
+      >
+      <p>
+        {fr
+          ? 'Le moteur reconnaît des formulations simples en français et en anglais. Ajoute « au chapitre 370 » pour cibler les scènes de ce chapitre. Sans date, il recherche les observations disponibles jusqu’à ta limite. Il vérifie chaque affirmation séparément, sans établir de lien de cause à effet.'
+          : 'The engine recognizes simple French and English patterns. Add “in chapter 370” to select scenes from that chapter. Otherwise it searches observations up to your limit. It checks each statement independently and cannot establish causation.'}
+      </p>
+      <ul>
+        <li>
+          {fr
+            ? 'A est dans la chambre 1014. A et B sont dans des chambres différentes.'
+            : 'A is in room 1014. A and B are in different rooms.'}
+        </li>
+        <li>
+          {fr
+            ? 'A a activé X. A maintient X. Utilise le nom du pouvoir dans le catalogue.'
+            : 'A activated X. A maintains X. Use the catalogue name for the ability.'}
+        </li>
+        <li>
+          {fr
+            ? 'A est infecté. A est mort. A a proclamé la loi martiale.'
+            : 'A is infected. A died. A declared martial law.'}
+        </li>
+      </ul>
+    </details>
+    {#if result}
+      <h2>{fr ? 'Analyse' : 'Analysis'} · Ch. {result.chapter}</h2>
+      <p>
+        {result.covered} / {result.points.length}
+        {fr ? 'avec indice orienté' : 'with directional evidence'}
+      </p>
+      <strong
+        >{result.score === null
+          ? fr
+            ? 'Score suspendu'
+            : 'Score withheld'
+          : (fr ? 'Plausibilité' : 'Plausibility') + ' · ' + result.score + ' / 100'}</strong
+      >
+      <p>
+        {fr
+          ? 'Le score part de 50. Chaque scène distincte retenue ajoute ou retire 10 points. Une phrase non résolue suspend le total. Ce repère ne mesure pas une probabilité.'
+          : 'The score starts at 50. Each distinct retained scene adds or subtracts 10 points. An unresolved statement suspends the total. This is not a probability.'}
+      </p>
+      {#each result.points as point, i}
+        <article>
+          <small>{i + 1} {point.kind ? kinds[point.kind][index] : ''}</small>
+          <h3>{point.text}</h3>
+          {#if point.reason}<p>{reasons[point.reason][index]}</p>{/if}
+          {#each point.examples as item}
+            <strong
+              >{item.effect === 'support'
+                ? fr
+                  ? 'Indice favorable'
+                  : 'Supporting clue'
+                : fr
+                  ? 'Objection'
+                  : 'Objection'}</strong
+            >
+            <p>{item.reason[$locale]}</p>
+            <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>
+            <EvidenceLinks links={item.links} />
+          {/each}
+        </article>
+      {/each}
+    {/if}
+  {/if}
+</section>
+
+<style>
+  section {
+    max-width: 48rem;
+    margin: auto;
+    padding: 3rem 1.25rem 6rem;
+    color: var(--text-primary);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.18;
+  }
+  h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    margin: 1rem 0;
+  }
+  h2 {
+    margin-top: 2rem;
+  }
+  h3 {
+    margin: 0.5rem 0 1rem;
+  }
+  a,
+  small,
+  strong {
+    color: var(--accent-gold-bright);
+  }
+  p,
+  details {
+    color: var(--text-secondary);
+  }
+  form,
+  article {
+    margin: 1rem 0;
+    padding: 1.2rem;
+    border: 1px solid var(--line-subtle);
+    border-radius: 0.7rem;
+  }
+  input,
+  textarea,
+  button {
+    box-sizing: border-box;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    padding: 0.65rem;
+    border: 1px solid currentColor;
+    border-radius: 0.4rem;
+  }
+  textarea {
+    display: block;
+    width: 100%;
+    margin: 0.6rem 0 1rem;
+    resize: vertical;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  button {
+    background: var(--accent-gold-bright);
+    color: #171410;
+    font-weight: 700;
+  }
+</style>

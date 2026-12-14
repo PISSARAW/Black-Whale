@@ -121,6 +121,7 @@ export async function editionPage(url: URL, cookies: Cookies) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
 <link rel="alternate" type="text/markdown" href="${esc(link(path + '/source.md'))}">
+<link rel="alternate" type="application/ld+json" href="${esc(link('/theories/graph.jsonld'))}">
 <link rel="alternate" type="application/json" href="${esc(link('/theories/answers.json'))}">
 <link rel="canonical" href="${esc(canonical)}">
 ${alternates}

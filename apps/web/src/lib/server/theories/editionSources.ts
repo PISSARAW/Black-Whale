@@ -91,6 +91,7 @@ export async function editionSources(url: URL, cookies: Cookies) {
     copy.attribution,
     ...(index ? [] : [link(copy.label, ctx.link('/theories/sources.md'))]),
     link('JSON', ctx.link('/theories/answers.json')),
+    link('JSON-LD', ctx.link('/theories/graph.jsonld')),
     languages.join(' · '),
     ...content,
   ]

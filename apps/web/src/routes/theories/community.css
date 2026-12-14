@@ -72,6 +72,25 @@
   & form {
     margin: 1rem 0;
   }
+  & input[type='search'] {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0.4rem 0 1rem;
+    padding: 0.75rem;
+    font: inherit;
+    color: inherit;
+    background: var(--surface-void);
+    border: 1px solid var(--text-muted);
+    border-radius: 0.5rem;
+  }
+  .accounts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
   .directory {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));

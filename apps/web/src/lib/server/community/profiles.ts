@@ -1,3 +1,4 @@
+import { accountsFor } from './identity'
 import { createHash } from 'node:crypto'
 import { theoryPath } from '../theories/paths'
 import { theories } from '../theories/catalog'
@@ -39,6 +40,8 @@ export function profilesAt(chapter: number, archive: Archive) {
       version,
       slug,
       source,
+      topic: entry.current.topic ?? entry.current.title,
+      focus: entry.current.hypotheses[0].test,
       title: entry.current.title,
       summary: entry.current.summary,
       score: assessment.score,
@@ -56,6 +59,14 @@ export function profilesAt(chapter: number, archive: Archive) {
   return [...groups]
     .map(([slug, items]) => {
       const { author, platform } = items[0].source
+      const accounts = [
+        ...new Map(
+          items
+            .flatMap((item) => accountsFor(item.source))
+            .map((account) => [account.url, account]),
+        ).values(),
+      ]
+      const topics = [...new Map(items.map((item) => [item.topic.en, item.topic])).values()]
       const confirmed = items.filter((c) => c.verdict === 'confirmed').length
       const refuted = items.filter((c) => c.verdict === 'refuted').length
       return {
@@ -63,6 +74,14 @@ export function profilesAt(chapter: number, archive: Archive) {
         author,
         platform,
         items,
+        topics,
+        accounts,
+        aliases: [
+          ...new Set(accounts.flatMap((account) => (account.alias ? [account.alias] : []))),
+        ],
+        publications: new Set(items.map((item) => item.source.url)).size,
+        first: items[items.length - 1].source.published,
+        last: items[0].source.published,
         confirmed,
         refuted,
         rankScore: accuracy(confirmed, refuted),

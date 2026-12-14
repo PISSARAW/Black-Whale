@@ -1,3 +1,4 @@
+import { accountsFor } from '../community/identity'
 import { foldSearch } from '../../search/text'
 
 type Copy = { en: string; fr: string }
@@ -101,7 +102,12 @@ function searchable(version: Revision) {
       ...Object.values(version.title),
       ...Object.values(version.topic ?? {}),
       ...Object.values(version.summary),
-      ...version.sources.flatMap((s) => [s.platform, s.author, s.originalTitle]),
+      ...version.sources.flatMap((s) => [
+        s.platform,
+        s.author,
+        s.originalTitle,
+        ...accountsFor(s).map((account) => account.alias),
+      ]),
       ...version.hypotheses.flatMap((h) => [...h.actors, ...Object.values(h.claim)]),
     ].join(' '),
   )

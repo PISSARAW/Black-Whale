@@ -4,17 +4,17 @@ import { claim, follow, profileState, vote } from '$lib/server/community/store'
 import { rateLimit } from '$lib/server/rateLimit'
 
 async function lookup(url: URL, cookies: Parameters<typeof reader>[0], slug?: string) {
-  const { chapter, profiles } = await directory(url, cookies)
+  const { chapter, suffix, profiles } = await directory(url, cookies)
   const profile = profiles.find((p) => p.slug === slug)
   if (!profile) error(404, 'Profile unavailable')
-  return { chapter, profile }
+  return { chapter, suffix, profile }
 }
 
 export const load = (async ({ url, params, cookies, setHeaders }) => {
   setHeaders(privateHeaders)
-  const { chapter, profile } = await lookup(url, cookies, params.slug)
+  const { chapter, suffix, profile } = await lookup(url, cookies, params.slug)
   const state = await profileState(profile, reader(cookies)).catch(() => null)
-  return { chapter, profile, state }
+  return { chapter, suffix, profile, state }
 }) satisfies ServerLoad
 
 const operations = new Set([

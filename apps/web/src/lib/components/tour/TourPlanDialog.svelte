@@ -4,6 +4,7 @@
   import { crossingsOn, type Crossing, type Ship, type TierPlan } from '$lib/tour/blueprint'
   import type { Space, Tier, Vec2 } from '$lib/tour/types'
   import TourPlanViewport from './TourPlanViewport.svelte'
+  import { roomPhoto } from '$lib/photos'
   import { tourWords } from '$lib/tour/workspaceWords'
   import { matchesTerms, searchTerms } from '$lib/tour/search'
 
@@ -145,6 +146,7 @@
         </label>
         <ul>
           {#each rooms as room (room.id)}
+            {@const photo = roomPhoto(room.id)}
             <li>
               <button
                 type="button"
@@ -152,7 +154,10 @@
                 aria-label={selectLabel(nameOf(room))}
                 aria-current={room.id === currentSpaceId ? 'location' : undefined}
               >
-                <span>{nameOf(room)}</span><span aria-hidden="true"
+                {#if photo}
+                  <img src={photo} alt="" width="72" height="41" loading="lazy" decoding="async" />
+                {/if}
+                <span class="room-name">{nameOf(room)}</span><span aria-hidden="true"
                   >{room.id === currentSpaceId ? '●' : '→'}</span
                 >
               </button>
@@ -301,12 +306,22 @@
   li button {
     display: flex;
     width: 100%;
-    justify-content: space-between;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.65rem;
     border: 0;
     background: transparent;
     text-align: left;
     line-height: 1.5;
+  }
+  li img {
+    flex: none;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+  .room-name {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
   }
   li button[aria-current] {
     color: var(--accent-gold-bright);

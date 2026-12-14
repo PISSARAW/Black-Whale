@@ -4,6 +4,7 @@
   import { mapState } from '$lib/state/mapState.svelte'
   import { displayName } from '$lib/utils/displayNames'
   import { link, locale, t } from '$lib/i18n'
+  import { roomPhoto } from '$lib/photos'
   import { resolveRegionLocationSlug } from '$lib/map/mapAssetRegistry'
 
   interface MapLocation {
@@ -99,13 +100,16 @@
    * id so default selections and legacy sequence links also keep their cast
    * and voyage hour when the visitor leaves the map.
    */
-  let walkHref = $derived.by(() => {
+  let walkTarget = $derived.by(() => {
     const slug = resolveRegionLocationSlug(mapState.selectedLocationId)
     // The loader answers this: reading it here would have meant the whole
     // blueprint in the browser for one id. See `lib/tour/walkTargets.ts`.
-    const space = slug ? ($page.data.walkTargets?.[slug] ?? null) : null
-    if (!space) return null
-    const params = new SvelteURLSearchParams({ space })
+    return slug ? ($page.data.walkTargets?.[slug] ?? null) : null
+  })
+  let photo = $derived(roomPhoto(walkTarget))
+  let walkHref = $derived.by(() => {
+    if (!walkTarget) return null
+    const params = new SvelteURLSearchParams({ space: walkTarget })
     if ($page.data.selectedEventId) params.set('eventId', $page.data.selectedEventId)
     return `${$link('/tour')}?${params}`
   })
@@ -132,6 +136,17 @@
     <p class="context">
       {locationDetails.tier}{locationDetails.parent ? ` · ${locationDetails.parent}` : ''}
     </p>
+
+    {#if photo}
+      <img
+        class="location-photo"
+        src={photo}
+        alt={locationDetails.name}
+        width="640"
+        height="360"
+        decoding="async"
+      />
+    {/if}
 
     <section>
       <h3>
@@ -217,6 +232,13 @@
     margin: 0 0 1.5rem;
     color: var(--text-muted);
     font-size: 0.78rem;
+  }
+  .location-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.25rem;
+    border-radius: 3px;
   }
   h3 {
     margin: 0 0 0.5rem;

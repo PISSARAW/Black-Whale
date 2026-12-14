@@ -8,6 +8,7 @@
   import { hunterWorkSchema, publisherSchema, websiteSchema } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
   import { LOCALE_TAGS } from '$lib/i18n/config'
+  import { roomPhoto } from '$lib/photos'
   import HomeEntrances from '$lib/components/home/HomeEntrances.svelte'
   import { PUBLIC_FEATURES } from '$lib/config/features'
 
@@ -27,6 +28,16 @@
     }),
   )
   let formatDate = $derived((value: string) => dateFormatter.format(new Date(value)))
+
+  const featuredRooms = [
+    { id: 'tier-1-banquet-hall', en: 'Banquet Hall', fr: 'Salle du banquet' },
+    { id: 'tier-3-observation-deck', en: 'Observation Deck', fr: 'Pont d’observation' },
+    {
+      id: 'tier-1-vvip-recreation-hall',
+      en: 'VVIP Recreation Hall',
+      fr: 'Grande salle de loisirs VVIP',
+    },
+  ]
 
   let dossiers = $derived([
     { href: '/characters', title: $t.nav.characters, copy: $t.registry.note },
@@ -112,6 +123,26 @@
     </div>
   </div>
 
+  <section class="rooms" aria-labelledby="home-rooms-title">
+    <header>
+      <h2 id="home-rooms-title">{$t.nav.virtualTour}</h2>
+      <a href={`${$link('/tour/sources')}#rooms`}
+        >{$locale === 'fr' ? 'Toutes les vues' : 'All room photos'}</a
+      >
+    </header>
+    <div class="room-gallery">
+      {#each featuredRooms as room (room.id)}
+        {@const photo = roomPhoto(room.id)}
+        {#if photo}
+          <a href={`${$link('/tour')}?space=${room.id}`}>
+            <img src={photo} alt="" width="640" height="360" loading="lazy" decoding="async" />
+            <span>{room[$locale]} <MangaIcon name="arrowUpRight" /></span>
+          </a>
+        {/if}
+      {/each}
+    </div>
+  </section>
+
   <section class="manifest" aria-label={$t.layout.archiveSections}>
     <div class="dossier-grid">
       {#each dossiers as dossier (dossier.href)}
@@ -130,6 +161,58 @@
     max-width: 1280px;
     margin: auto;
     padding: 0 var(--page-gutter) 4rem;
+  }
+  .rooms {
+    margin-bottom: 2rem;
+  }
+  .rooms header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.85rem;
+  }
+  .rooms header a {
+    color: var(--accent-gold-bright);
+    font-size: 0.82rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .rooms h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.25rem;
+  }
+  .room-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+  }
+  .room-gallery a {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--line-subtle);
+    border-radius: 4px;
+    color: var(--text-primary);
+    background: var(--surface-panel);
+    text-decoration: none;
+  }
+  .room-gallery a:is(:hover, :focus-visible) {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold-bright);
+  }
+  .room-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .room-gallery span {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 0.85rem;
   }
   .hero {
     position: relative;

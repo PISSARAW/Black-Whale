@@ -13,6 +13,7 @@
    * sources to keep in step, because a second list would drift.
    */
   import Seo from '$lib/components/Seo.svelte'
+  import { roomPhoto } from '$lib/photos'
   import { breadcrumbSchema } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
   import { deckOf, theShip } from '$lib/tour/blueprint'
@@ -144,13 +145,17 @@
   const furnished = new Set(ship.structures.map((solid) => solid.spaceId))
 
   const unfurnished = $derived.by(() => {
-    const collected: Record<string, { label: string; provenance: Provenance; spaces: Space[] }> = {}
+    const collected: Record<
+      string,
+      { key: string; label: string; provenance: Provenance; spaces: Space[] }
+    > = {}
     for (const space of ship.blueprint.spaces) {
       if (space.provenance === 'inferred' || furnished.has(space.id)) continue
       const existing = collected[space.source]
       if (existing) existing.spaces.push(space)
       else {
         collected[space.source] = {
+          key: space.source,
           label: sourceOf(space),
           provenance: space.provenance,
           spaces: [space],
@@ -259,7 +264,8 @@
   const solids = $derived.by(() => {
     const collected: Record<
       string,
-      { label: string; provenance: Provenance; rooms: Set<string>; count: number } | undefined
+      | { key: string; label: string; provenance: Provenance; rooms: Set<string>; count: number }
+      | undefined
     > = {}
 
     for (const structure of ship.structures) {
@@ -271,6 +277,7 @@
         continue
       }
       collected[structure.source] = {
+        key: structure.source,
         label: sourceOf(structure),
         provenance: structure.provenance,
         rooms: new Set(room ? [nameOf(room)] : []),
@@ -289,11 +296,11 @@
 
   /** Seals and hand-placed doors say the same thing many times over. */
   function byReason(entries: Array<{ reason: string; reasonFr: string }>) {
-    const counted: Record<string, { label: string; count: number } | undefined> = {}
+    const counted: Record<string, { key: string; label: string; count: number } | undefined> = {}
     for (const entry of entries) {
       const existing = counted[entry.reason]
       if (existing) existing.count += 1
-      else counted[entry.reason] = { label: reasonOf(entry), count: 1 }
+      else counted[entry.reason] = { key: entry.reason, label: reasonOf(entry), count: 1 }
     }
     return Object.values(counted)
       .filter((entry) => entry !== undefined)
@@ -541,11 +548,31 @@
 
           <ul class="divide-y divide-[#222]">
             {#each group.spaces as space (space.id)}
-              <li>
+              {@const photo = roomPhoto(space.id)}
+              <li class="flex items-center gap-2">
+                {#if photo}
+                  <a
+                    class="ml-3 shrink-0"
+                    href={photo}
+                    aria-label={french
+                      ? `Voir la photo · ${nameOf(space)}`
+                      : `View photo · ${nameOf(space)}`}
+                  >
+                    <img
+                      class="rounded-sm"
+                      src={photo}
+                      width="80"
+                      height="45"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                {/if}
                 <a
                   href={spaceUrl(space)}
                   title={$t.tourSources.walkThere(nameOf(space))}
-                  class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-3 py-2 text-xs transition-colors hover:bg-[#FFD700]/10"
+                  class="flex min-h-[3.5rem] min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-3 py-2 text-xs transition-colors hover:bg-[#FFD700]/10"
                 >
                   <span class="font-medium text-[#FFFFF0]/90">{nameOf(space)}</span>
                   {#if grouping === 'source'}
@@ -616,7 +643,7 @@
         {$t.tourSources.structures.help}
       </p>
       <ul class="mt-3 divide-y divide-[#222] rounded-sm border border-[#333]">
-        {#each solids as entry (entry.label)}
+        {#each solids as entry (entry.key)}
           <li class="flex flex-wrap items-baseline gap-x-3 gap-y-1 p-3 text-xs">
             <span
               class="shrink-0 rounded border px-1.5 py-0.5 text-[10px] uppercase tracking-wider {provenanceClass(
@@ -646,7 +673,7 @@
       {$t.tourSources.unfurnished.help(unfurnishedCount)}
     </p>
     <ul class="mt-3 space-y-3">
-      {#each unfurnished as entry (entry.label)}
+      {#each unfurnished as entry (entry.key)}
         <li class="overflow-hidden rounded-sm border border-[#333]">
           <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-[#333] p-3">
             <span
@@ -716,7 +743,7 @@
       </h2>
       <p class="mt-2 text-sm leading-relaxed text-[#FFFFF0]/60">{$t.tourSources.seals.help}</p>
       <ul class="mt-3 space-y-2">
-        {#each sealReasons as reason (reason.label)}
+        {#each sealReasons as reason (reason.key)}
           <li class="rounded border border-[#333] p-3 text-xs text-[#FFFFF0]/80">
             <p>{reason.label}</p>
             <p class="mt-1 text-[#FFFFF0]/45">{$t.tourSources.doors.walls(reason.count)}</p>
@@ -731,7 +758,7 @@
       </h2>
       <p class="mt-2 text-sm leading-relaxed text-[#FFFFF0]/60">{$t.tourSources.doors.help}</p>
       <ul class="mt-3 space-y-2">
-        {#each doorReasons as reason (reason.label)}
+        {#each doorReasons as reason (reason.key)}
           <li class="rounded border border-[#333] p-3 text-xs text-[#FFFFF0]/80">
             <p>{reason.label}</p>
             <p class="mt-1 text-[#FFFFF0]/45">{$t.tourSources.doors.walls(reason.count)}</p>

@@ -15,12 +15,12 @@
     onclick={() => (session.activeSubjectId = null)}
   ></button>
   <div
-    class="absolute bottom-2 left-1/2 z-50 max-h-[calc(100vh-1rem)] w-[calc(100%-1rem)] max-w-3xl -translate-x-1/2 overflow-y-auto border border-white/20 bg-[#0b1012]/95 p-4 shadow-2xl backdrop-blur-md sm:bottom-5 sm:w-[calc(100%-2rem)] sm:p-7"
+    class="absolute bottom-2 left-1/2 z-50 max-h-[calc(100%-1rem)] w-[calc(100%-1rem)] max-w-3xl -translate-x-1/2 overflow-y-auto overscroll-contain border border-white/20 bg-[#0b1012]/95 p-4 shadow-2xl backdrop-blur-md sm:bottom-5 sm:max-h-[calc(100%-2.5rem)] sm:w-[calc(100%-2rem)] sm:p-7"
     role="dialog"
     aria-modal="true"
     aria-labelledby="subject-name"
   >
-    <div class="flex items-start justify-between gap-5">
+    <div class="sticky top-0 z-10 flex items-start justify-between gap-5 bg-[#0b1012]">
       <div>
         <p class="text-[9px] font-bold uppercase tracking-[0.24em] text-[#d6b35a]">
           {session.activeSubject.role}
@@ -31,7 +31,8 @@
         <p class="mt-1 text-xs text-white/45">{session.activeSubject.status}</p>
       </div>
       <button
-        class="px-2 text-2xl text-white/45 hover:text-white"
+        type="button"
+        class="min-h-11 min-w-11 shrink-0 text-2xl text-white/45 hover:text-white"
         onclick={() => (session.activeSubjectId = null)}
         aria-label={ui.close}>×</button
       >

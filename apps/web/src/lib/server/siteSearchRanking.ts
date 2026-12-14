@@ -1,3 +1,4 @@
+import { readableEvent } from './eventReveals'
 import { sectionOf, type Section } from '$lib/search/sections'
 import { foldSearch, searchWords } from '$lib/search/text'
 import type { Locale } from '$lib/i18n/config'
@@ -23,6 +24,7 @@ export function visibleSearchDocuments(
   if (cap === undefined) return documents
   return documents
     .filter((doc) => !doc.onlyUncapped)
+    .filter((doc) => doc.kind !== 'event' || readableEvent(doc.id.slice('event:'.length), cap))
     .filter((doc) => (doc.chapter === null ? doc.kind === 'page' : doc.chapter <= cap))
     .map((doc) =>
       doc.dated ? doc : { ...doc, text: '', excerpt: '', excerptFr: undefined, category: 'none' },

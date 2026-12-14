@@ -1,3 +1,5 @@
+import { voyagePath } from '$lib/server/voyageNotes'
+import { readableEvent } from '$lib/server/eventReveals'
 import { error } from '@sveltejs/kit'
 import { localizedLoad } from '$lib/server/localized-load'
 import { readDataFile } from '$lib/server/data-files'
@@ -102,7 +104,7 @@ export const load: PageServerLoad = localizedLoad(
       (candidate) =>
         candidate.id === params.slug && candidate.chapter <= (spoilerLimit ?? Infinity),
     )
-    if (!event) throw error(404, 'Event not found')
+    if (!event || !readableEvent(event.id, spoilerLimit)) throw error(404, 'Event not found')
 
     const [{ databaseEvent, location, participantCharacters }, recapHref] = await Promise.all([
       loadDatabaseContext(event, spoilerLimit),
@@ -125,6 +127,7 @@ export const load: PageServerLoad = localizedLoad(
     return {
       event,
       recapHref,
+      chapterHref: voyagePath(event.chapter),
       chronology: databaseEvent
         ? {
             databaseId: databaseEvent.id,

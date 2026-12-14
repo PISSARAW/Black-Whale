@@ -21,10 +21,10 @@ it('filters films and playable scenes before returning titles or counts', async 
     ).toBe(true)
   }
 })
-it('links chapter searches to a readable timeline anchor', async () => {
+it('links chapter searches to a readable chapter dossier', async () => {
   const input = { ...options, query: 'chapitre 410', section: 'chapter' } as const
   expect((await search(input)).total).toBe(0)
-  expect((await search({ ...input, cap: 410 })).results[0]?.href).toBe('/timeline#chapter-410')
+  expect((await search({ ...input, cap: 410 })).results[0]?.href).toBe('/chapters/410')
 })
 it('paginates within the selected category', async () => {
   const input = { ...options, query: 'chapter', section: 'chapter', locale: 'en' } as const

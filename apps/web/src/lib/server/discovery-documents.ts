@@ -1,3 +1,4 @@
+import { voyageNotes } from './voyageNotes'
 import { FILMS, filmPath } from '$lib/cinema/catalog'
 import { localizePath, type Locale } from '$lib/i18n/config'
 import { publicText } from '$lib/i18n/publicText'
@@ -170,6 +171,20 @@ function dossierSection(title: string, dossiers: Dossier[], locale: Locale): str
   return `## ${title} (${dossiers.length})\n\n${entries.join('\n')}`
 }
 
+function voyageSection(locale: Locale) {
+  const title = locale === 'fr' ? 'Chapitres du Black Whale' : 'Black Whale chapter guide'
+  const label = locale === 'fr' ? 'Chapitre ' : 'Chapter '
+  const entries = Array.from(
+    voyageNotes,
+    ([number, note]) =>
+      '- ' +
+      markdownLink(label + number, localizedUrl('/chapters/' + number, locale)) +
+      ' — ' +
+      note[locale],
+  )
+  return ['## ' + title, '', ...entries].join('\n')
+}
+
 function filmSection(locale: Locale): string {
   const entries = FILMS.map((film) => {
     const { title, synopsis } = film.copy[locale]
@@ -191,6 +206,7 @@ export function fullDiscoveryDocument(locale: Locale): string {
   const document =
     [
       discoveryGuides[locale].trimEnd(),
+      voyageSection(locale),
       dossierSection(labels.characters, characterDossiers, locale),
       dossierSection(labels.abilities, abilityDossiers, locale),
       dossierSection(labels.events, eventDossiers, locale),

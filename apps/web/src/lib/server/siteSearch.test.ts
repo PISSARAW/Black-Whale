@@ -38,7 +38,7 @@ describe('site-wide spoiler-safe search', () => {
     expect(find(407)).toMatchObject({
       titleEn: 'Chapter 407 · Negotiation',
       titleFr: 'Chapitre 407 · Négociation',
-      href: '/timeline#chapter-407',
+      href: '/chapters/407',
     })
   })
 

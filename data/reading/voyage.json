@@ -1,0 +1,379 @@
+{
+  "359": {
+    "titleFr": "Départ",
+    "en": "Woody is found in the bathroom of suite 1014. The four bodies in the corridor are a second discovery on the day of the opening banquet.",
+    "fr": "Woody est retrouvé dans la salle de bains de la suite 1014. Le jour du banquet inaugural, quatre autres corps sont découverts dans le couloir.",
+    "nen": []
+  },
+  "360": {
+    "titleFr": "Parasite",
+    "en": "Kurapika questions the survivors in suite 1014. Sayird turns on two of his own colleagues, killing Kurton before attacking Kurapika.",
+    "fr": "Kurapika interroge les survivants de la suite 1014. Sayird s’en prend à deux de ses collègues, tuant Kurton avant d’attaquer Kurapika.",
+    "nen": []
+  },
+  "361": {
+    "titleFr": "Retrait",
+    "en": "Taking Sayird’s ability and using it are separate steps. Kurapika can seize it with Steal Chain, but needs Emperor Time to control it.",
+    "fr": "Voler le pouvoir de Sayird et s’en servir sont deux étapes distinctes. Kurapika s’en empare avec Steal Chain et doit activer Emperor Time pour le contrôler.",
+    "nen": ["steal-chain", "emperor-time", "stealth-dolphin"]
+  },
+  "362": {
+    "titleFr": "Résolution",
+    "en": "Tyson needs Izunavi to describe her own Guardian Spirit Beast. In the fourth prince’s quarters, Theta and Salkov try to slow down their pupil.",
+    "fr": "Tyson demande à Izunavi de lui décrire sa propre bête de Nen. Chez le quatrième prince, Theta et Salkov cherchent à freiner les progrès de leur élève.",
+    "nen": []
+  },
+  "363": {
+    "titleFr": "Bêtes de Nen",
+    "en": "Balsamilco persuades Benjamin to gather intelligence through his soldiers. At the door of suite 1014, Sandra is the first to face Vincent.",
+    "fr": "Balsamilco convainc Benjamin de recueillir des renseignements par l’intermédiaire de ses soldats. À l’entrée de la suite 1014, Sandra est la première à faire face à Vincent.",
+    "nen": []
+  },
+  "364": {
+    "titleFr": "Spéculation",
+    "en": "Benjamin follows Vincent’s intervention by phone. When Vincent dies, Babimyna inherits the assignment to watch suite 1014.",
+    "fr": "Benjamin suit l’intervention de Vincent par téléphone. À la mort de Vincent, Babimyna prend le relais pour surveiller la suite 1014.",
+    "nen": ["air-blow"]
+  },
+  "365": {
+    "titleFr": "Choix",
+    "en": "The calls to suite 1014 put Kurapika under pressure. Tubeppa proposes a truce while Zhang Lei receives Oito’s delegation in person.",
+    "fr": "Les appels à la suite 1014 mettent Kurapika sous pression. Tubeppa propose une trêve tandis que Zhang Lei reçoit en personne la délégation d’Oito.",
+    "nen": []
+  },
+  "366": {
+    "titleFr": "À chacun sa voie",
+    "en": "Watch who stays outside the royal suites. While Camilla dines with Duazul, Musse keeps watch from the passage and Balsamilco holds the phone in Benjamin’s quarters.",
+    "fr": "Qui reste dans le couloir des appartements royaux ? Pendant que Camilla dîne avec Duazul, Musse la surveille depuis le passage. Chez Benjamin, Balsamilco tient le poste téléphonique.",
+    "nen": []
+  },
+  "367": {
+    "titleFr": "Synchronisation",
+    "en": "Oito and Bill need an insect for Little Eye. Their search runs alongside Kurapika’s explanation of parasitic Nen to the other guards.",
+    "fr": "Oito et Bill cherchent un insecte pour utiliser Little Eye. Pendant ce temps, Kurapika explique le Nen parasitaire aux autres gardes.",
+    "nen": ["little-eye"]
+  },
+  "368": {
+    "titleFr": "Jeu déloyal",
+    "en": "Oito witnesses the attack on Momoze remotely. Hanzo and Biscuit follow a different lead by asking which guards were off duty.",
+    "fr": "Oito assiste à distance à l’agression de Momoze. Hanzo et Biscuit suivent une autre piste en examinant les tours de repos des gardes.",
+    "nen": ["little-eye", "emperor-time"]
+  },
+  "369": {
+    "titleFr": "Limites",
+    "en": "Sixteen delegates attend the first Nen lesson. Furykov and Belerainte are the only two to raise their hands when Kurapika asks who already knows Nen.",
+    "fr": "Seize délégués assistent au premier cours de Nen. Quand Kurapika demande qui maîtrise déjà le Nen, seuls Furykov et Belerainte lèvent la main.",
+    "nen": ["silent-majority", "emperor-time"]
+  },
+  "370": {
+    "titleFr": "Observation",
+    "en": "Loberry can see the masked doll. Barrigen is the one who loses his blood. Keeping witness and victim separate is essential to reconstructing the lesson.",
+    "fr": "Loberry voit la poupée masquée. C’est Barrigen qui se vide de son sang. Distinguer le témoin de la victime permet de reconstituer le déroulement du cours.",
+    "nen": ["silent-majority"]
+  },
+  "371": {
+    "titleFr": "Mission",
+    "en": "Three groups act in different parts of the ship. Kurapika studies his class, the Spiders confront the Buor men below and Momoze is taken to the royal burial chamber.",
+    "fr": "Kurapika observe ses élèves tandis que la Brigade affronte les hommes de Buor dans les étages inférieurs. La dépouille de Momoze rejoint la chambre funéraire des princes.",
+    "nen": []
+  },
+  "372": {
+    "titleFr": "Disparition",
+    "en": "The investigation into Momoze’s death reaches the detention cells. Hanzo uses his double to reach Tuffdy and obtain a confession.",
+    "fr": "L’enquête sur la mort de Momoze mène aux cellules de détention. Hanzo utilise son double pour rejoindre Tuffdy et obtenir ses aveux.",
+    "nen": ["hanzo-skill-4"]
+  },
+  "373": {
+    "titleFr": "Héritage",
+    "en": "Musse’s apparent victory triggers Camilla’s post-mortem ability. The order of their deaths explains how she can still confront Benjamin.",
+    "fr": "La victoire apparente de Musse déclenche le Nen post mortem de Camilla. L’ordre des deux décès explique comment elle peut ensuite affronter Benjamin.",
+    "nen": ["cats-name"]
+  },
+  "374": {
+    "titleFr": "Pouvoir",
+    "en": "Fugetsu’s bedside clock reads Tuesday, 1:27 a.m. Her passage to Kacho’s room gives the sisters a new way to meet away from the corridor.",
+    "fr": "Le réveil de Fugetsu indique mardi, 1 h 27. Le passage vers la chambre de Kacho offre aux sœurs un moyen de se retrouver à l’écart du couloir.",
+    "nen": ["magical-worm"]
+  },
+  "375": {
+    "titleFr": "Persuasion",
+    "en": "The danger at suite 1013 lies in leaving. Once outside, a guard cannot simply walk back into the space sheltering Marayam.",
+    "fr": "Le danger de la suite 1013 apparaît au moment de la quitter. Un garde qui en sort ne peut plus rejoindre Marayam en repassant simplement la porte.",
+    "nen": ["marayam-guardian-isolation", "tyson-guardian-eye-wogs"]
+  },
+  "376": {
+    "titleFr": "Détermination",
+    "en": "Cleapatro restricts Benjamin and Camilla to the VIP area. Elsewhere, Myuhan’s death outside the classroom forces Kurapika to reconsider how the attacker picks victims.",
+    "fr": "Cleapatro confine Benjamin et Camilla à la zone VIP. La mort de Myuhan hors de la salle de cours pousse Kurapika à réexaminer le choix des victimes.",
+    "nen": ["silent-majority"]
+  },
+  "377": {
+    "titleFr": "Stratagème",
+    "en": "Kacho and Fugetsu plan to use the concert as cover. On Tier 5 the Spiders split up, with Shizuku and Bonolenov leaving the dining hall alongside Chrollo.",
+    "fr": "Kacho et Fugetsu comptent profiter du concert pour fuir. Au niveau 5, la Brigade se sépare. Shizuku et Bonolenov quittent le réfectoire avec Chrollo.",
+    "nen": []
+  },
+  "378": {
+    "titleFr": "Équilibre",
+    "en": "Morena gathers the twenty-three surviving Heil-Ly members in room 302. Luini’s actions at the Tier 5 warehouse show how far the group can reach.",
+    "fr": "Morena réunit les vingt-trois survivants des Heil-Ly dans la chambre 302. L’intervention de Luini à l’entrepôt du niveau 5 montre jusqu’où le groupe peut agir.",
+    "nen": ["contagion", "luini-spatial-teleportation"]
+  },
+  "379": {
+    "titleFr": "Collaboration",
+    "en": "Two separate obstacles slow the investigation. Luini vanishes from the warehouse on Tier 5 while Cashew mixes facts and lies in her account to Mizaistom on Tier 3.",
+    "fr": "Deux obstacles ralentissent l’enquête. Luini disparaît de l’entrepôt au niveau 5. Au niveau 3, Cashew mêle le vrai au faux dans son témoignage à Mizaistom.",
+    "nen": ["luini-spatial-teleportation"]
+  },
+  "380": {
+    "titleFr": "Alerte",
+    "en": "Fugetsu turns up alone on Tier 3. Mizaistom’s encounter with her and the two Zoldycks connects the royal family’s movements to the police operation below.",
+    "fr": "Fugetsu réapparaît seule au niveau 3. Sa rencontre avec Mizaistom et les deux Zoldyck relie les déplacements de la famille royale à l’opération de police des étages inférieurs.",
+    "nen": ["magical-worm"]
+  },
+  "381": {
+    "titleFr": "Prédation",
+    "en": "Kaiser sets a 72-hour watch over Fugetsu. In a separate operation, Rihan studies the eighth prince’s beast closely enough for Predator to consume it.",
+    "fr": "Kaiser fixe à 72 heures la surveillance de Fugetsu. Ailleurs, Rihan comprend assez bien la bête du huitième prince pour que Predator puisse la dévorer.",
+    "nen": ["rihan-predator", "stand-by-me"]
+  },
+  "382": {
+    "titleFr": "Éveil",
+    "en": "Follow Sumidori through the confrontation with Shikaku. The sudden surge of aura reaches even Kurapika and Oito in suite 1014.",
+    "fr": "Il faut suivre Sumidori pour comprendre ce qui arrive à Shikaku. La poussée d’aura est perceptible jusque dans la suite 1014, où se trouvent Kurapika et Oito.",
+    "nen": ["grimmel-the-dissonance", "stand-by-me"]
+  },
+  "383": {
+    "titleFr": "Évasion",
+    "en": "Melody buys the sisters three minutes with her flute. Keeney gets their evacuation pod away from the ship, but crossing the boundary changes who can return.",
+    "fr": "Melody offre trois minutes aux sœurs grâce à sa flûte. Keeney les aide à quitter le navire en capsule, mais le franchissement de la limite bouleverse leur retour.",
+    "nen": ["melody-enchanting-music", "magical-worm", "without-you"]
+  },
+  "384": {
+    "titleFr": "Guerre",
+    "en": "Ken’i Wang explains the mafia territories to Nobunaga and Phinks. Brocco Li’s order to find Morena shows which missing person matters to the Cha-R leadership.",
+    "fr": "Ken’i Wang décrit les territoires mafieux à Nobunaga et Phinks. L’ordre de retrouver Morena vient de Brocco Li, à la tête des Cha-R.",
+    "nen": []
+  },
+  "385": {
+    "titleFr": "Avertissement",
+    "en": "Theta chooses the Zetsu exercise for her attempt on Tserriednich. Salkov enters after the shot, a crucial limit on what he can testify to.",
+    "fr": "Theta choisit l’exercice de Zetsu pour agir contre Tserriednich. Salkov entre après le coup de feu, un détail qui limite ce dont il peut témoigner.",
+    "nen": ["tserriednich-guardian-lie-marks"]
+  },
+  "386": {
+    "titleFr": "Hypothèse",
+    "en": "Shikaku’s body leaves suite 1009 and reaches the door of 1007. Basho and Luzurus sense the aura from inside, giving a second vantage point on the incident.",
+    "fr": "Le corps de Shikaku quitte la suite 1009 et arrive devant la 1007. À l’intérieur, Basho et Luzurus perçoivent l’aura et donnent un autre point de vue sur l’incident.",
+    "nen": ["grimmel-the-dissonance"]
+  },
+  "387": {
+    "titleFr": "Reconstitution",
+    "en": "The same shot is shown from Tserriednich’s perspective. His ten seconds of foresight explain why Theta and the prince experience the drill differently.",
+    "fr": "Le même coup de feu est raconté du point de vue de Tserriednich. Les dix secondes qu’il voit d’avance expliquent l’écart entre son expérience et celle de Theta.",
+    "nen": ["parallel-future"]
+  },
+  "388": {
+    "titleFr": "Réflexion",
+    "en": "Bill lends his ability for Kurapika’s demonstration. The students see a test, while the guards outside the lesson can detect the resulting burst of aura.",
+    "fr": "Bill prête son pouvoir à Kurapika pour la démonstration. Les élèves assistent à un test dont la poussée d’aura est perceptible au-delà de la salle de cours.",
+    "nen": ["steal-chain", "erigeron"]
+  },
+  "389": {
+    "titleFr": "Malédiction",
+    "en": "Camilla’s guards compare the princes assigned to them as curse targets. In Zhang Lei’s quarters, a change to a single coin draws attention.",
+    "fr": "Les gardes de Camilla comparent les princes que chacun doit maudire. Dans les appartements de Zhang Lei, une pièce de monnaie qui a changé attire l’attention.",
+    "nen": ["yomotsu-hegui", "zhanglei-guardian-coins"]
+  },
+  "390": {
+    "titleFr": "Affrontement 1",
+    "en": "Coventoba and Tenftory study the coin while Zhang Lei goes to see Onior. The Xi-Yu send Hinrigh, Lynch and Zakuro to search Tier 3.",
+    "fr": "Coventoba et Tenftory étudient la pièce pendant que Zhang Lei rejoint Onior. Les Xi-Yu envoient Hinrigh, Lynch et Zakuro fouiller le niveau 3.",
+    "nen": ["zhanglei-guardian-coins", "biohazard-hinrigh"]
+  },
+  "391": {
+    "titleFr": "Affrontement 2",
+    "en": "Padaille’s group confronts Hinrigh in a public passage. Lynch and Zakuro are already looking for Hisoka elsewhere on the same tier.",
+    "fr": "Le groupe de Padaille affronte Hinrigh dans un passage public. Lynch et Zakuro cherchent déjà Hisoka dans une autre partie du même niveau.",
+    "nen": ["biohazard-hinrigh", "padaille-weapon-transformation"]
+  },
+  "392": {
+    "titleFr": "Information",
+    "en": "Lynch rules out Hanal before approaching a man who looks like Hisoka. In the Cha-R office, Luini makes contact with Nobunaga and Phinks.",
+    "fr": "Lynch écarte Hanal avant d’aborder un homme qui ressemble à Hisoka. Dans le bureau des Cha-R, Luini prend contact avec Nobunaga et Phinks.",
+    "nen": ["body-and-soul"]
+  },
+  "393": {
+    "titleFr": "Requête",
+    "en": "Luini’s visit to the Cha-R ends in front of Nobunaga. Hinrigh follows a separate trail to the address officially registered to the Heil-Ly.",
+    "fr": "La visite de Luini aux Cha-R prend fin face à Nobunaga. Hinrigh suit une autre piste en se rendant à l’adresse officielle des Heil-Ly.",
+    "nen": ["luini-spatial-teleportation"]
+  },
+  "394": {
+    "titleFr": "Hypothèse",
+    "en": "Crossing the threshold of 3101 sends Tassi into another room. His death there allows Bille to reach level 21 under Morena’s rules.",
+    "fr": "En franchissant le seuil de la 3101, Tassi est transféré dans une autre pièce. Sa mort permet à Bille d’atteindre le niveau 21 selon les règles de Morena.",
+    "nen": ["contagion"]
+  },
+  "395": {
+    "titleFr": "Fondation 1",
+    "en": "The search around room 3101 pauses for a memory of the Spiders’ childhood. The last confirmed ship location is the block of cabins under investigation.",
+    "fr": "L’enquête autour de la chambre 3101 s’interrompt pour un souvenir d’enfance de la Brigade. À bord, les dernières positions connues restent les cabines examinées.",
+    "nen": []
+  },
+  "396": {
+    "titleFr": "Fondation 2",
+    "en": "The performance the future Spiders put on together belongs to their childhood. The search for the Heil-Ly aboard the Black Whale remains on hold.",
+    "fr": "Le spectacle monté par les futurs membres de la Brigade appartient à leur enfance. L’enquête sur les Heil-Ly à bord du Black Whale reste en suspens.",
+    "nen": []
+  },
+  "397": {
+    "titleFr": "Fondation 3",
+    "en": "The loss of Sarasa explains Chrollo’s plans for the group. This memory gives context to the Spiders’ bond during the voyage and adds no new ship position.",
+    "fr": "La perte de Sarasa éclaire les projets de Chrollo et les liens qui unissent la Brigade pendant la traversée. Ce souvenir ne donne aucune nouvelle position à bord.",
+    "nen": []
+  },
+  "398": {
+    "titleFr": "Recherche",
+    "en": "Phinks and Ken’i stay on the corridor side of 3101. Hinrigh carries the transmitter through the transfer point, giving the team outside a signal to trace.",
+    "fr": "Phinks et Ken’i restent dans le couloir de la 3101. Hinrigh fait franchir le point de transfert à l’émetteur, donnant au groupe resté dehors un signal à suivre.",
+    "nen": ["biohazard-hinrigh"]
+  },
+  "399": {
+    "titleFr": "Expulsion",
+    "en": "Hinrigh and Nobunaga reach the laundry and shared rooms of the hideout. Yokotani’s intervention separates the intruders from the transmitter left behind.",
+    "fr": "Hinrigh et Nobunaga atteignent la laverie et les pièces communes de la cachette. L’intervention de Yokotani sépare les intrus de l’émetteur laissé sur place.",
+    "nen": ["lsdf", "damage-sweet-home"]
+  },
+  "400": {
+    "titleFr": "Secret",
+    "en": "The Spiders use Hinrigh’s signal to narrow down the hideout’s location. Under judicial protection, Fugetsu tests her passage again and approaches suite 1014.",
+    "fr": "La Brigade se sert du signal de Hinrigh pour situer la cachette. Sous protection judiciaire, Fugetsu teste à nouveau son passage et s’approche de la suite 1014.",
+    "nen": ["magical-worm", "without-you"]
+  },
+  "401": {
+    "titleFr": "Clair de lune",
+    "en": "Longhi discloses her connection to Beyond and offers Kurapika a contract. The identity of the royal child she is looking for remains an open question.",
+    "fr": "Longhi révèle son lien avec Beyond et propose un contrat à Kurapika. L’identité de l’enfant qu’elle cherche parmi les princes reste une question ouverte.",
+    "nen": ["moonlight-act", "beyond-sacrificial-curse"]
+  },
+  "402": {
+    "titleFr": "Lettre",
+    "en": "Kacho prepared the letters. Fugetsu delivers them under Justice Ministry escort, gaining access to the other princes’ households along the way.",
+    "fr": "Kacho a préparé les lettres. Fugetsu les distribue sous escorte du ministère de la Justice, ce qui lui ouvre les portes des autres maisons princières.",
+    "nen": ["without-you"]
+  },
+  "403": {
+    "titleFr": "Résultats",
+    "en": "Balsamilco counts on Halkenburg’s questioning to get close to him. Kacho’s letter meanwhile identifies Unma as Halkenburg’s mother.",
+    "fr": "Balsamilco compte sur l’interrogatoire de Halkenburg pour l’approcher. La lettre de Kacho révèle quant à elle qu’Unma est la mère de Halkenburg.",
+    "nen": []
+  },
+  "404": {
+    "titleFr": "Spéculation",
+    "en": "Halkenburg takes control of Balsamilco’s body. From this point, identifying the speaker requires following both the body and its occupant.",
+    "fr": "Halkenburg prend le contrôle du corps de Balsamilco. Pour identifier celui qui parle, il faut désormais suivre à la fois le corps et son occupant.",
+    "nen": ["grimmel-the-dissonance", "zhanglei-guardian-coins"]
+  },
+  "405": {
+    "titleFr": "Représentation",
+    "en": "The casino scene separates Hisoka from Bonolenov. The account of Lynch’s encounter on Tier 3 can now be read again with the disguise in mind.",
+    "fr": "La scène du casino permet de distinguer Hisoka de Bonolenov. La révélation du déguisement change la lecture de la rencontre de Lynch au niveau 3.",
+    "nen": ["battle-cantabile-metamorphosen"]
+  },
+  "406": {
+    "titleFr": "Insignes royaux",
+    "en": "Tajao guides the Spiders through the lower decks as the Xi-Yu discover Lynch’s body. Chrollo identifies the three royal treasures he wants to steal.",
+    "fr": "Tajao guide la Brigade dans les étages inférieurs tandis que les Xi-Yu découvrent le corps de Lynch. Chrollo désigne les trois trésors royaux qu’il convoite.",
+    "nen": ["skill-hunter"]
+  },
+  "407": {
+    "titleFr": "Négociation",
+    "en": "Morena wants Borksen to join the Heil-Ly. Each card played changes what Borksen can learn and which answers she can still give.",
+    "fr": "Morena veut recruter Borksen au sein des Heil-Ly. Chaque carte jouée change ce que Borksen peut apprendre et les réponses qui lui restent.",
+    "nen": ["contagion"]
+  },
+  "408": {
+    "titleFr": "Négociation 2",
+    "en": "The game gives Borksen a way to question Morena about Contagion. Morena’s account of her childhood in Kakin explains the scale of her ambition.",
+    "fr": "Le jeu permet à Borksen d’interroger Morena sur Contagion. Le récit de son enfance à Kakin éclaire l’ampleur de ce que Morena veut détruire.",
+    "nen": ["contagion"]
+  },
+  "409": {
+    "titleFr": "Négociation 3",
+    "en": "Borksen trades a kiss for a response card. The same exchange satisfies a condition of Contagion, giving the move a second consequence beyond the table.",
+    "fr": "Borksen échange un baiser contre une carte de réponse. Le même geste remplit une condition de Contagion et engage Borksen au-delà de la partie.",
+    "nen": ["contagion", "voconte-hideout-doors"]
+  },
+  "410": {
+    "titleFr": "Négociation 4",
+    "en": "Borksen’s Yes makes her a member of the Heil-Ly at level zero. The disappearance of three soldiers in 3101 gives Benjamin grounds to press the Justice Bureau.",
+    "fr": "Le oui de Borksen la fait entrer chez les Heil-Ly au niveau zéro. La disparition de trois soldats dans la 3101 permet à Benjamin de faire pression sur la Justice.",
+    "nen": ["contagion", "voconte-hideout-doors"]
+  },
+  "411": {
+    "titleFr": "Annonce",
+    "en": "Benjamin receives a call from Halkenburg using Balsamilco’s body. At suite 1014, Sarahell prepares to enter as Kurapika begins his second class.",
+    "fr": "Benjamin reçoit un appel de Halkenburg depuis le corps de Balsamilco. À la suite 1014, Sarahell se prépare à entrer au moment où Kurapika ouvre son deuxième cours.",
+    "nen": ["grimmel-the-dissonance", "culdcept", "without-you"]
+  },
+  "412": {
+    "titleFr": "Question",
+    "en": "Kurapika postpones the lesson. Oito reveals the baby’s identity in private while Judge Cleapatro meets Beyond in a separate interview.",
+    "fr": "Kurapika reporte le cours. Oito révèle en privé l’identité du bébé, tandis que le juge Cleapatro rencontre Beyond lors d’un entretien distinct.",
+    "nen": []
+  },
+  "413": {
+    "titleFr": "Loyauté",
+    "en": "Furykov explains the mark beneath his tongue. Benjamin’s men take up positions before the declaration of special martial law at 2:15 p.m.",
+    "fr": "Furykov explique la marque sous sa langue. Les hommes de Benjamin prennent position avant la proclamation de la loi martiale spéciale à 14 h 15.",
+    "nen": ["grimmel-the-dissonance", "combo-master", "beyond-sacrificial-curse"]
+  },
+  "414": {
+    "titleFr": "Amis",
+    "en": "Rice and Bharate warn Luzurus about the deployment outside 1009. Ridge catches Kanjidol attacking guards in the break room of 1007.",
+    "fr": "Rice et Bharate préviennent Luzurus du déploiement devant la 1009. Ridge surprend Kanjidol en train d’attaquer des gardes dans la salle de repos de la 1007.",
+    "nen": ["stand-by-me"]
+  },
+  "415": {
+    "titleFr": "Vérité ou mensonge",
+    "en": "Babimyna receives the postcards Kurapika wants sent ashore. As other households move under escort, Marayam’s group refuses to leave its protected space.",
+    "fr": "Babimyna reçoit les cartes postales que Kurapika veut envoyer à terre. Alors que plusieurs princes partent sous escorte, le groupe de Marayam refuse de quitter son espace protégé.",
+    "nen": [
+      "parallel-future",
+      "marayam-guardian-isolation",
+      "combo-master",
+      "beyond-sacrificial-curse"
+    ]
+  },
+  "416": {
+    "titleFr": "Proclamation",
+    "en": "Benjamin avoids triggering Camilla’s ability. Moswana has her own condition to fulfil, and her sacrifice places a curse on him.",
+    "fr": "Benjamin évite de déclencher le pouvoir de Camilla. Moswana a sa propre condition à remplir et son sacrifice fait peser une malédiction sur lui.",
+    "nen": ["cats-name", "yomotsu-hegui", "parallel-future"]
+  },
+  "417": {
+    "titleFr": "Urgence",
+    "en": "The soldiers find Balsamilco unconscious in suite 1009. His detention with Coventoba and the discovery of Onior’s bridge give separate clues to two missing princes.",
+    "fr": "Les soldats trouvent Balsamilco inconscient dans la suite 1009. Sa détention avec Coventoba et la découverte du passage d’Onior éclairent deux disparitions princières.",
+    "nen": ["parallel-future", "grimmel-the-dissonance", "bohemian-rhapsody", "benjamin-baton"]
+  },
+  "418": {
+    "titleFr": "Hypothèse",
+    "en": "Salkov reads the will at the wake in suite 1004. The chapter follows Tserriednich’s actual movements alongside the scene the witnesses believe they saw.",
+    "fr": "Salkov lit le testament lors de la veillée dans la suite 1004. Le chapitre suit les déplacements réels de Tserriednich en parallèle de la scène vécue par les témoins.",
+    "nen": ["parallel-future"]
+  },
+  "419": {
+    "titleFr": "Mise en œuvre",
+    "en": "Tserriednich estimates the range of Laplace’s Devil at about 36 metres. When the army retracts the bridges, he has to look for another exit through the VIP casino.",
+    "fr": "Tserriednich estime la portée du Diable de Laplace à environ 36 mètres. L’armée relève les passerelles, ce qui l’oblige à chercher une autre sortie par le casino VIP.",
+    "nen": ["parallel-future"]
+  },
+  "420": {
+    "titleFr": "Rencontre",
+    "en": "Hisoka is at a machine in the VIP casino when Tserriednich finds him. After the encounter the prince takes the spiral emergency staircase to the exterior deck.",
+    "fr": "Hisoka est devant une machine du casino VIP lorsque Tserriednich le découvre. Après leur rencontre, le prince emprunte l’escalier de secours en colimaçon jusqu’au pont extérieur.",
+    "nen": ["parallel-future"]
+  }
+}

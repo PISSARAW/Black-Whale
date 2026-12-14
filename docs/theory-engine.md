@@ -294,3 +294,62 @@ Effacer le brouillon empêche sa recréation automatique. La rédaction peut
 toujours le régénérer à la demande sur une piste active. Les extraits et
 interprétations expirent avec la piste. Aucune analyse ne modifie les scores
 publics, les profils ou le classement.
+
+## P8 — Analyse du contenu intégral
+
+Dans `/theory-inbox`, ouvrir « Analyser le contenu intégral » sur une piste
+active. Choisir le chapitre, vérifier le droit de traiter le contenu, puis
+lancer l’analyse. Cette action est manuelle. Le passage programmé du P7 reste
+limité aux titres. L’analyse intégrale utilise le même champ privé que le P7
+et ne requiert aucune migration supplémentaire.
+
+### Entrées et configuration
+
+- Coller un texte ou importer un TXT, SRT ou VTT en UTF-8 de 1 Mo maximum.
+  Le fichier est prioritaire sur le texte. Les repères des sous-titres sont
+  retirés et le rapport identifie les passages par leur numéro.
+- Pour une vidéo YouTube dont le compte peut modifier les sous-titres,
+  définir `THEORY_YOUTUBE_OAUTH_TOKEN` avec un jeton OAuth valide autorisant
+  [le téléchargement des pistes](https://developers.google.com/youtube/v3/docs/captions/download).
+  Le bouton dédié lit la piste française disponible, puis anglaise, puis
+  la première autre piste accessible. Renouveler le jeton à son expiration.
+  La clé de recherche du P6 seule ne donne pas cet accès.
+- Pour un média autorisé, définir `THEORY_WHISPER_URL` avec l’URL complète
+  du point de transcription compatible avec `/v1/audio/transcriptions`,
+  `THEORY_WHISPER_MODEL` (par défaut `whisper-1`) et si nécessaire
+  `THEORY_WHISPER_TOKEN`. Le serveur envoie le fichier par formulaire
+  multipart et attend une réponse JSON avec un champ `text`. Le modèle
+  choisi doit accepter le format fourni. Taille maximale de 24 Mo en MP3,
+  MP4, M4A, WAV, FLAC, OGG ou WebM. Délai maximal de trois minutes.
+- Configurer Ollama comme au P7 et reconstruire l’administration avec le
+  catalogue à jour. Recharger aussi Caddy pour les limites de dépôt. Le
+  déploiement Compose déduit `THEORY_CONTEXT_ORIGIN` du domaine public.
+  Le service admin doit pouvoir joindre `/theories/context` à cette origine.
+
+### Traitement et limites
+
+Après normalisation, un texte de plus de 60 000 caractères est refusé.
+Le serveur couvre tout le texte par passages de 3 000 caractères maximum,
+avec 200 caractères communs pour limiter les coupures. Chaque passage fournit
+jusqu’à trois hypothèses. Ollama doit citer les arguments dans le passage
+et rattacher ses comparaisons aux références des personnages concernés.
+Les extraits identiques avec le même argument sont regroupés. Les formulations
+différentes d’une même idée peuvent subsister.
+
+Le dossier du Black Whale reçoit uniquement les identifiants des personnages
+et le chapitre. Les positions correspondent à la dernière scène datée à
+cette limite. Une position historique ne garantit aucune présence actuelle.
+Les connaissances restent associées à leur observateur. Sous une limite
+antérieure au dernier chapitre, seuls les usages datés de Nen sont retenus.
+Au dernier chapitre, le catalogue ajoute les techniques attribuées et
+leurs descriptions. Les comparaisons IA restent à vérifier et ne donnent
+aucun point supplémentaire. Le score du P7 compte chaque scène une seule fois.
+
+Une analyse intégrale à la fois peut tourner par processus admin. Utiliser
+« Actualiser » pour suivre les passages. Le traitement en mémoire ne survit
+pas au redémarrage du processus. Relancer en cas d’interruption. Si la piste
+change ou expire ou si un passage échoue, aucun résultat partiel ne remplace
+le brouillon précédent. Le fichier et la transcription intégrale ne sont pas
+archivés par le site. Les extraits, références et commentaires retenus restent
+dans le brouillon privé et expirent avec la piste. Vérifier la politique de
+conservation des services configurés avant d’envoyer un contenu.

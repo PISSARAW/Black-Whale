@@ -6,7 +6,7 @@
     enabled,
     cap,
   }: { item: PageData['items'][number]; form: ActionData; enabled: boolean; cap: number } = $props()
-  const draft = $derived(item.draft)
+  const draft = $derived(item.report ?? item.draft)
   const labels = {
     support: 'Indice favorable',
     objection: 'Objection',
@@ -29,12 +29,19 @@
           .length} hypothèse(s) avec indices
       </p>
       <small>Interprétations à vérifier. Le score ne mesure pas une probabilité statistique.</small>
-      {#each draft.claims as claim}
+      {#if item.report}<p>
+          {item.report.source} · {item.report.count} passage(s) analysé(s). Les comparaisons ci-dessous
+          ne modifient pas le score des scènes.
+        </p>{/if}
+      {#each draft.claims as claim, i}
+        {@const detail = item.report?.claims[i]}
         <div class="space-y-1">
           <small
-            >{item.title.includes(claim.excerpt)
-              ? 'Extrait du titre'
-              : 'Extrait du texte saisi par la rédaction'}</small
+            >{detail
+              ? 'Passage ' + detail.passage
+              : item.title.includes(claim.excerpt)
+                ? 'Extrait du titre'
+                : 'Extrait du texte saisi par la rédaction'}</small
           >
           <blockquote>« {claim.excerpt} »</blockquote>
           <p>
@@ -44,6 +51,35 @@
               : claim.score + '/100'}
           </p>
           <p>À vérifier · {claim.test}</p>
+          {#if detail}
+            {#if detail.quote}<p>Argument · « {detail.quote} »</p>{/if}
+            <details>
+              <summary
+                >Confrontation au chapitre {draft.chapter} · {detail.references.length} référence(s)</summary
+              >
+              {#each detail.references as ref}
+                <div class="my-2 border-l border-gray-500 pl-2">
+                  <strong>{ref.actor} · {ref.kind} · Ch. {ref.chapter}</strong>
+                  <p>{ref.detail}</p>
+                  {#if ref.comment}<p class="text-bw-gold">Lecture IA · {ref.comment}</p>{/if}
+                  {#each ref.citations as citation}
+                    <a
+                      class="underline block break-all"
+                      target="_blank"
+                      rel="noreferrer"
+                      href={'https://exploreblackwhale.com/' +
+                        (ref.kind === 'Nen' ? 'abilities/' : 'events/') +
+                        encodeURIComponent(citation)}>{citation} ↗</a
+                    >
+                  {/each}
+                </div>
+              {:else}<p>Aucune donnée exploitable pour les personnages identifiés.</p>{/each}
+              <small
+                >Une donnée absente ne permet pas de trancher. LAST_KNOWN indique une position
+                historique.</small
+              >
+            </details>
+          {/if}
           {#each claim.evidence as proof}
             <details>
               <summary>{labels[proof.effect]} · Ch. {proof.chapter} · {proof.scene.title}</summary>

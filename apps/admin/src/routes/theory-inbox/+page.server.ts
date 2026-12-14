@@ -32,6 +32,8 @@ export const load = (async ({ locals, url, cookies }) => {
     more: items.length > 30,
     items: items.slice(0, 30).map((row) => present(row, cap)),
     cap,
+    captions: !!process.env.THEORY_YOUTUBE_OAUTH_TOKEN,
+    audio: !!process.env.THEORY_WHISPER_URL,
     ai: !!analysisConfig(process.env),
     auto: process.env.THEORY_AI_AUTO === 'true',
     last,
@@ -44,7 +46,7 @@ export const actions = {
   default: async ({ locals, request, cookies }) => {
     authorize(locals)
     const form = await request.formData()
-    if (form.get('draft') === 'analyze' || form.get('draft') === 'erase')
+    if (['analyze', 'erase', 'full'].includes(String(form.get('draft'))))
       return editDraft(form, horizon(cookies.get('adminSpoilerLimit')))
     const key = String(form.get('key')),
       state = String(form.get('state')),

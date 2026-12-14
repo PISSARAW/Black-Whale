@@ -53,8 +53,8 @@ export const withoutYou = defineAbility({
       label: 'Faire apparaître la jumelle',
       evidence: shown({
         kind: 'chapter',
-        chapter: 398,
-        label: 'ch. 398 — à la mort de Kacho, la jumelle apparaît',
+        chapter: 383,
+        label: 'ch. 383 — à la mort de Kacho, la jumelle apparaît',
       }),
       effects: [
         spawnNenEntity({
@@ -102,8 +102,8 @@ export const withoutYou = defineAbility({
       label: 'Demander à la jumelle de nous suivre',
       evidence: shown({
         kind: 'chapter',
-        chapter: 398,
-        label: 'ch. 398 et 411 — la jumelle reste auprès de Fugetsu',
+        chapter: 383,
+        label: 'ch. 383 — la jumelle rejoint Fugetsu',
       }),
       effects: [
         effect({
@@ -146,8 +146,8 @@ export const withoutYou = defineAbility({
       label: 'Traverser une cloison',
       evidence: shown({
         kind: 'chapter',
-        chapter: 398,
-        label: 'ch. 398 — la jumelle passe où les vivants ne passent pas',
+        chapter: 400,
+        label: 'ch. 400 — le double traverse une bibliothèque',
       }),
       conditions: [requiresParameter('locationId', 'Une pièce est traversée')],
       effects: [
@@ -169,8 +169,8 @@ export const withoutYou = defineAbility({
       refusal: 'La jumelle est visible de tous comme vivante : aucun regard ne la démasque',
       evidence: shown({
         kind: 'chapter',
-        chapter: 398,
-        label: 'ch. 398 — l’équipage continue de la croire vivante',
+        chapter: 383,
+        label: 'ch. 383 — Fugetsu reconnaît sa sœur dans le double',
       }),
     },
 
@@ -179,8 +179,8 @@ export const withoutYou = defineAbility({
       refusal: 'La capacité n’existe qu’à la mort de la première jumelle',
       evidence: shown({
         kind: 'chapter',
-        chapter: 398,
-        label: 'ch. 398 — c’est la mort qui la déclenche',
+        chapter: 383,
+        label: 'ch. 383 — c’est la mort qui la déclenche',
       }),
     },
 

@@ -7,11 +7,11 @@
     "category": "transmuter",
     "secondaryCategories": ["emitter", "manipulator"],
     "abilityType": "elastic-adhesive-aura",
-    "description": "Hisoka gives his aura the combined properties of rubber and gum: it is elastic, adhesive, resistant and capable of contracting on command with increasing force depending on its stretch. He can emit it from his hands or feet, fix it by contact or from a distance, attract a target, reflect projectiles, propel himself, run on walls, immobilize an opponent or close a wound. Separated from its body, it breaks beyond ten meters. Concealed with In, it forms almost imperceptible traps. After her death, Hisoka programmed it to compress his heart and lungs, then uses it as a prosthesis to replace his lost limbs.",
+    "description": "Hisoka gives his aura the elasticity of rubber and the adhesive properties of gum. He can attach it by touch or at a distance, conceal it with In and make it contract. A strand detached from his body breaks when stretched beyond ten metres. Before dying, Hisoka instructs Bungee Gum to contract around his heart and lungs after death. Once revived, he uses it to replace missing parts of his body.",
     "canonStatus": "canon",
     "moduleKey": "bungee-gum",
     "firstVisibleChapterId": "ch-39",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-39"
@@ -198,12 +198,12 @@
     "alternateNames": ["裏窓", "Ritoru Ai", "Rear Window", "Roach"],
     "category": "emitter",
     "secondaryCategories": ["manipulator"],
-    "description": "Sayird projects a sphere of aura onto an insect or other small living being in order to capture it and take control of it. The largest creature that can be handled is the size of a hamster. It perceives everything the animal sees and hears, while retaining the ability to distinguish the aura. Fast-moving animals are difficult to reach and insects can die from their many predators. Little Eye does not work on living beings materialized by aura, consumes very little aura and remains active if the user loses consciousness. The ability was stolen by Kurapika, passed on to Queen Oito, and then made available to Sayird after she used it.",
+    "description": "Sayird projects a sphere of aura onto an insect or other small living being in order to capture it and take control of it. The largest creature that can be handled is the size of a hamster. It perceives everything the animal sees and hears, while retaining the ability to distinguish the aura. Fast-moving animals are difficult to reach and insects can die from their many predators. Little Eye does not work on living beings materialized by aura, consumes very little aura and remains active if the user loses consciousness. The ability was stolen by Kurapika, passed on to Queen Oito, and returned to Sayird after Oito used it.",
     "canonStatus": "canon",
     "moduleKey": "little-eye",
     "userIds": ["queen-oito"],
     "firstVisibleChapterId": "ch-369",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-369"
@@ -239,11 +239,11 @@
         "effect": "Expulsion from court"
       }
     ],
-    "description": "Mizaistom uses three cards to restrict a person's actions. The blue card admits her into the court, the yellow card places her under his control and the red card expels her. With the yellow card, he first shows the card and issues a warning. If the target ignores it, he turns the card over and announces “Restraint”: a rectangular parallelepiped confines him and prevents him from moving, without preventing him from speaking. The effect is brief, but can be reapplied as many times as necessary and used against multiple targets simultaneously.",
+    "description": "Mizaistom uses three cards. Blue signals admission to the court, yellow restraint and red expulsion. After an ignored warning, Mizaistom turns the yellow card over. The person caught inside the rectangular enclosure can still speak but cannot move.",
     "canonStatus": "canon",
     "moduleKey": "cross-game",
     "firstVisibleChapterId": "ch-343",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-343"
@@ -263,12 +263,15 @@
       "note": "Chapter 415 explains the sacrificial curse without naming its natural Nen category."
     },
     "abilityType": "curse",
-    "description": "Beyond placed a powerful curse on many of his children. His mark is only visible with Gyo. She awakens children to Nen from birth and transforms them into cursed sacrifices of varying power. When a sacrifice dies, the curse kills the target chosen when it was placed. According to Longhi, it would be powerful enough to kill a prince despite its guardian Spirit Beast, even at great distances. One exorcist called Longhi's mark the most powerful curse he had ever observed. According to Queen Unma, Beyond can cause the death of her children at any time in order to trigger the curse.",
+    "description": "Longhi tells Kurapika that Beyond placed curses on his own children. She believes their deaths would trigger curses against designated targets, potentially even princes protected by Guardian Spirit Beasts. Her account does not identify every target.",
     "canonStatus": "canon",
     "moduleKey": "beyond-sacrificial-curse",
-    "firstVisibleChapterId": "ch-415",
-    "modifiedAt": "2026-11-13",
+    "firstVisibleChapterId": "ch-401",
+    "modifiedAt": "2026-12-14",
     "sources": [
+      {
+        "chapterId": "ch-401"
+      },
       {
         "chapterId": "ch-415"
       }
@@ -511,20 +514,26 @@
     "alternateNames": ["２人セゾン", "キミガイナイ", "Kimi ga Inai", "Season of Two"],
     "category": "unknown",
     "categoryAudit": {
-      "reviewedAt": "2026-11-13",
+      "reviewedAt": "2026-12-14",
       "conclusion": "canon-unrevealed",
-      "sourceChapterId": "ch-398",
-      "note": "Chapter 398 establishes the post-mortem double without explicitly naming the ability's natural category."
+      "sourceChapterId": "ch-383",
+      "note": "Chapter 383 shows the double appearing after Kacho’s death without naming a Nen category."
     },
     "abilityType": "symbiotic-post-mortem",
-    "description": "Symbiotic and initially formless Guardian Beast, activated by the death of the first of the twins Kacho and Fugetsu. She takes on the deceased's appearance, personality, memories, and apparent consciousness, then stays with the survivor to protect her until she dies. In Kacho's form, she is visible to all, indistinguishable from the original, capable of interacting with Magical Worm and crossing material obstacles. The host being dead, its existence is supported by post-mortem Nen.",
+    "description": "When one of the twins dies, Kacho’s Guardian Spirit Beast takes the dead twin’s form to protect the survivor. After the escape attempt, the figure beside Fugetsu looks like Kacho. The manga shows Kacho’s body still in the lifeboat.",
     "canonStatus": "canon",
     "moduleKey": "without-you",
-    "firstVisibleChapterId": "ch-398",
-    "modifiedAt": "2026-11-13",
+    "firstVisibleChapterId": "ch-383",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
-        "chapterId": "ch-398"
+        "chapterId": "ch-383"
+      },
+      {
+        "chapterId": "ch-400"
+      },
+      {
+        "chapterId": "ch-411"
       }
     ]
   },
@@ -605,11 +614,11 @@
       "note": "Chapter 387 demonstrates the post-mortem counterattack without explicitly naming its natural category."
     },
     "abilityType": "counteractive-post-mortem",
-    "description": "Counterattack ability that activates after Camilla's death. An immense feline Nen Beast appears behind his murderer, crushes him between its paws and absorbs his life energy, destroying his body. The energy is concentrated into the glowing tip of its tail and then poured into Camilla's mouth, fully healing her wounds and resurrecting her. Post-mortem Nen makes the ability extremely powerful, but it does not protect Camilla from non-lethal injury and remains useless if the opponent refuses to kill her directly. It could work against several murderers. It is unknown whether Camilla must die in Zetsu or if she is only using it to facilitate her own death.",
+    "description": "When Musse kills Camilla, a feline Nen beast appears, takes his life and uses it to revive her. The scene does not establish whether Zetsu is required or whether the ability can affect several killers at once.",
     "canonStatus": "canon",
     "moduleKey": "cats-name",
     "firstVisibleChapterId": "ch-387",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-387"
@@ -832,11 +841,11 @@
     "category": "specialist",
     "abilityType": "former-stolen-ability",
     "inheritedFrom": "Neon Nostrade",
-    "description": "Ancient ability stolen from Neon Nostrade, capable of predicting in the form of poems the events of the coming weeks based on a person's name, date of birth and blood type. The user cannot predict his own future. She disappeared from Skill Hunter before the Black Whale's journey, suggesting Neon's death.",
+    "description": "Chrollo stole this ability from Neon Nostrade. It produces a personal fortune in verse from information including a name, birth date and blood type. The writer cannot predict their own future. The ability disappeared from Skill Hunter before the voyage. The disappearance alone does not confirm Neon’s fate.",
     "canonStatus": "canon",
     "moduleKey": "lovely-ghostwriter",
     "firstVisibleChapterId": "ch-143",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-143"
@@ -968,11 +977,11 @@
     ],
     "category": "conjurer",
     "abilityType": "musical-transformation",
-    "description": "Bonolenov can take on the appearance of a person with whom he has spoken. It maintains this form for a period of up to the time spent with the model; staying near an unconscious target also seems to count. The transformation has no known size limit, although a large difference in size could reduce its duration. On the Black Whale, he successively imitates Hisoka, Zakuro, Lynch and Owl with enough precision to fool those close to him.",
+    "description": "Bonolenov can take on the appearance of a person with whom he has spoken. He maintains this form for a period of up to the time spent with the model; staying near an unconscious target also seems to count. The transformation has no known size limit, although a large difference in size could reduce its duration. On the Black Whale, he successively imitates Hisoka, Zakuro, Lynch and Owl with enough precision to fool those close to him.",
     "canonStatus": "canon",
     "moduleKey": "battle-cantabile-metamorphosen",
     "firstVisibleChapterId": "ch-388",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-388"
@@ -1124,11 +1133,11 @@
     "category": "transmuter",
     "secondaryCategories": ["emitter", "enhancer"],
     "abilityType": "aura-threads",
-    "description": "Machi transforms her aura into versatile wires that she can mask with In. They are used to control a target's movements like a puppet, track what they touch, set traps, capture, strangle or cut up an opponent. Short, they are extremely resistant and can lift a ton; their strength decreases with their length and when they no longer remain connected to his fingers. Machi also uses them as surgical sutures capable of closing a wound or quickly reattaching a severed limb by reconnecting the tissues with such precision that mobility returns immediately.",
+    "description": "Machi transforms her aura into versatile wires that she can mask with In. They are used to control a target's movements like a puppet, track what they touch, set traps, capture, strangle or cut up an opponent. Short, they are extremely resistant and can lift a ton; their strength decreases with their length and when they no longer remain connected to her fingers. Machi also uses them as surgical sutures capable of closing a wound or quickly reattaching a severed limb by reconnecting the tissues with such precision that mobility returns immediately.",
     "canonStatus": "canon",
     "moduleKey": "nen-stitches",
     "firstVisibleChapterId": "ch-71",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-71"
@@ -1152,11 +1161,11 @@
     },
     "secondaryCategories": ["emitter"],
     "abilityType": "weak-emitted-projectile",
-    "description": "Theta uses her Hatsu to emit a weak projectile of aura towards Tserriednich during her Zetsu exercise. The attack serves to test his ability to maintain complete closure of the aura nodes under pressure and does not appear designed to inflict significant damage. Theta's natural type remains unknown, but the effect likely uses Emission.",
+    "description": "Theta uses her Hatsu to emit a weak projectile of aura towards Tserriednich while the prince practises Zetsu. The attack serves to test his ability to maintain complete closure of the aura nodes under pressure and does not appear designed to inflict significant damage. Theta's natural type remains unknown, but the effect likely uses Emission.",
     "canonStatus": "canon",
     "moduleKey": "theta-aura-projectile",
     "firstVisibleChapterId": "ch-391",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-391"

@@ -1,61 +1,57 @@
 import { localizedLoad } from '$lib/server/localized-load'
 import { loadAbilityVisibility } from '$lib/server/ability-visibility'
-import { nenRuntime } from '$lib/server/nen'
+import { maskAbilityDetail, type AbilityDetailRecord } from '$lib/server/ability-detail-safety'
+import { effectiveLimit, readChapterBounds } from '$lib/server/effectiveLimit'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import { readDataFile } from '$lib/server/data-files'
 import type { PageServerLoad } from './$types'
 import abilityUses from '../../../../../data/abilities/uses.json'
 import { ABILITY_PRESENTATIONS } from '$lib/nen/abilityPresentations.gen'
 
+function sourceChapters(ability: AbilityDetailRecord, cap?: number) {
+  const chapters = new Set<number>()
+  for (const { chapterId } of ability.sources) {
+    const chapter = Number(chapterId.match(/^ch-(\d+)/)?.[1])
+    if (Number.isSafeInteger(chapter)) chapters.add(chapter)
+  }
+  for (const use of abilityUses) {
+    if (use.abilityId === ability.id && (cap === undefined || use.chapter <= cap))
+      chapters.add(use.chapter)
+  }
+  return [...chapters].sort((a, b) => a - b)
+}
+
+// The index and the linked dossier must withhold the same undated facts.
+function preview(record: AbilityDetailRecord, cap?: number) {
+  const ability = cap === undefined ? record : maskAbilityDetail(record, cap)
+  return {
+    id: ability.id,
+    name: ability.name,
+    owner: ability.ownerId,
+    category: ability.category,
+    description: ability.description,
+    canonStatus: ability.canonStatus,
+    sources: sourceChapters(ability, cap),
+  }
+}
+
 export const load: PageServerLoad = localizedLoad(
   async ({ cookies }: Parameters<PageServerLoad>[0]) => {
-    // The catalogue is bundled data, not a query: nothing can fail here, so the
-    // hand-written three-ability fallback this route used to carry is gone. In
-    // production the API host it called never existed, so that stale list was
-    // the only thing the page had ever shown.
-    const spoilerLimit = readSpoilerLimit(cookies)
-    const visibility = await loadAbilityVisibility()
-    const catalogue = await readDataFile<Array<{ id: string; modifiedAt: string }>>(
-      'abilities/abilities.json',
-    )
-
-    // Applied here rather than in the page: the page enumerated the client-side
-    // registry, so every technique in the archive reached the browser whatever
-    // the reader's cap said. The catalogue is the list now.
-    const abilities = nenRuntime
-      .listAbilities()
-      .filter((ability) => visibility.isVisible(ability.id, spoilerLimit))
-      .map((ability) => ({
-        ...ability,
-        sources: [
-          ...new Set(
-            abilityUses
-              .filter(
-                (use) =>
-                  use.abilityId === ability.id &&
-                  (spoilerLimit === undefined || use.chapter <= spoilerLimit),
-              )
-              .map((use) => use.chapter),
-          ),
-        ].sort((left, right) => left - right),
-      }))
-    const visibleIds = new Set(abilities.map(({ id }) => id))
-    const presentations = ABILITY_PRESENTATIONS.filter(({ abilityId }) =>
-      visibleIds.has(abilityId),
-    ).map((presentation) => ({
-      ...presentation,
-      actions: presentation.actions.filter(({ entry }) => {
-        const source = entry.source
-        return (
-          spoilerLimit === undefined || source?.kind !== 'chapter' || source.chapter <= spoilerLimit
-        )
-      }),
-    }))
-
+    const [visibility, catalogue, bounds] = await Promise.all([
+      loadAbilityVisibility(),
+      readDataFile<AbilityDetailRecord[]>('abilities/abilities.json'),
+      readChapterBounds(),
+    ])
+    const cap = effectiveLimit(readSpoilerLimit(cookies), bounds?.last ?? 0)
+    const abilities = catalogue
+      .filter((ability) => visibility.isVisible(ability.id, cap))
+      .map((ability) => preview(ability, cap))
+    // The interactive profiles contain undated owner identities and current Hatsu rules.
+    const presentations = cap === undefined ? ABILITY_PRESENTATIONS : []
     return {
       abilities,
       presentations,
-      spoilerLimit: spoilerLimit ?? null,
+      spoilerLimit: cap ?? null,
       modifiedAt: catalogue.reduce(
         (latest, ability) => (ability.modifiedAt > latest ? ability.modifiedAt : latest),
         '1970-01-01',

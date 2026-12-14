@@ -53,6 +53,13 @@ describe('llms-full.txt', () => {
         `(${SITE_URL}${prefix}/events/ch-345-tserriednich-is-revealed-as-a-serial-killer)`,
       )
       expect(body).toContain(`${source} — 345`)
+      expect(body).not.toContain(`${source} — unknown`)
+      expect(body).toContain('Jump Ryu! vol. 21')
+      expect(body).toContain(locale === 'fr' ? 'Avant de mourir, Hisoka' : 'Before dying, Hisoka')
+      expect(body).not.toMatch(/autopsie Nen|After her death, Hisoka|Au-delà des abandons/i)
+      expect(body).toContain(
+        locale === 'fr' ? 'Beyond se livre aux Zodiaques' : 'Beyond surrenders to the Zodiacs',
+      )
       expect(body).toContain(`(${SITE_URL}${prefix}/cinema/hisoka-vs-chrollo)`)
       expect(body).toContain(`(${SITE_URL}${prefix}/greed-island)`)
     },

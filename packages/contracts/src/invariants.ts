@@ -1,3 +1,4 @@
+import { chapterIndex, editorialCitations } from './editorial.js'
 import { INHABITANT_INVARIANTS } from './inhabitants.js'
 import { LIKENESS_INVARIANTS } from './likeness.js'
 import type { Blueprint } from './schemas.js'
@@ -175,8 +176,7 @@ const referencesResolve: Invariant = (catalogue) => {
 /**
  * Chapter references name a chapter of this arc.
  *
- * `chapters/chapters.json` holds the chapters the archive *details*, not every
- * chapter that exists, so membership in it proves nothing. The form is the
+ * Earlier arcs may be cited without an entry in the voyage index. The form is the
  * schema's business now; what is left to check is the span — a reference past
  * the end of the arc is a typo the compiler would turn into an invented
  * chapter, because `ensureEvent` creates whatever number it is handed.
@@ -471,6 +471,8 @@ const abilityUsesResolve: Invariant = ({
 
 export const INVARIANTS: ReadonlyArray<{ name: string; run: Invariant }> = [
   { name: 'unique-ids', run: uniqueIds },
+  { name: 'chapter-index', run: chapterIndex },
+  { name: 'editorial-citations', run: editorialCitations },
   { name: 'references-resolve', run: referencesResolve },
   { name: 'chapter-references-are-well-formed', run: chapterReferencesAreWellFormed },
   { name: 'nen-conduct-is-coherent', run: nenConductIsCoherent },

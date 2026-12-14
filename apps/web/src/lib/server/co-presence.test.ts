@@ -11,10 +11,17 @@ describe('canon co-presence', () => {
   })
 
   it('does not turn a discussed target into a physical participant', () => {
-    const meetingsInVolumes3436 = sharedCanonEvents(chapters, 'hisoka', 'chrollo-lucilfer').filter(
-      ({ chapter }) => chapter >= 351 && chapter <= 380,
+    const meetings = sharedCanonEvents(chapters, 'hisoka', 'chrollo-lucilfer')
+    expect(meetings.some(({ chapter }) => chapter === 351)).toBe(true)
+    expect(meetings.filter(({ chapter }) => chapter >= 357 && chapter <= 380)).toEqual([])
+  })
+
+  it('separates the royal ritual, phone calls and the actual negotiation', () => {
+    const princes = sharedCanonEvents(chapters, 'prince-tserriednich', 'prince-benjamin')
+    expect(princes.filter(({ chapter }) => chapter === 348 || chapter === 349)).toEqual([])
+    expect(sharedCanonEvents(chapters, 'morena-prudo', 'borksen')).toContainEqual(
+      expect.objectContaining({ chapter: 407 }),
     )
-    expect(meetingsInVolumes3436).toEqual([])
   })
 
   it('does not merge simultaneous rooms in the chapter 380 cutaway', () => {

@@ -34,10 +34,10 @@
     "chapterTitle": "Worm Toxin",
     "sequence": 1,
     "title": "The fourteen princes enter the Succession Contest",
-    "summary": "The royal heirs gather for the urn ceremony and receive the eggs that will awaken their Guardian Spirit Beasts.",
+    "summary": "The succession ritual is shown through Tserriednich. He offers blood to the Seed Urn and receives an egg from which a Guardian Spirit Beast will emerge.",
     "legacyTitles": ["Appearance of Benjamin Hui Guo Rou"],
     "id": "ch-349-the-fourteen-princes-enter-the-succession-contest",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-349"
@@ -52,7 +52,7 @@
     "summary": "Only the children of the king's eight legal wives take part. The contest opens when the Black Whale sounds its departure horn, thirty-five days later, and if any potential heir dies before that first blast the contest is called off. The ritual is presented as the work of the first king of Kakin, modelled on an old poisonous magic — hence the chapter's worm-jar title.",
     "legacyTitles": [],
     "id": "ch-349-the-rules-of-the-succession-contest-are-read-out",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-349"
@@ -67,7 +67,7 @@
     "summary": "Reviewing the footage of Beyond's interrogation, the two read his claim that his goal lies past the Dark Continent and his certainty that the Zodiacs will end up freeing him. They settle on Saiyu — whose Three Monkeys takes sight, hearing and speech — as Pariston's man inside, and plan to take him just before landfall without letting Beyond know.",
     "legacyTitles": [],
     "id": "ch-349-kurapika-and-mizaistom-trace-beyond-s-escape-plan-to-saiyu",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-349"
@@ -82,7 +82,7 @@
     "summary": "At Heaven's Arena, Chrollo reveals a prepared combination of stolen abilities and promises Hisoka certain death.",
     "legacyTitles": [],
     "id": "ch-351-hisoka-and-chrollo-begin-their-death-match",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-351"
@@ -109,10 +109,10 @@
     "chapterTitle": "Unfortunate: Part 2",
     "sequence": 1,
     "title": "Hisoka resurrects and changes the hunt",
-    "summary": "Post-mortem Bungee Gum restarts Hisoka's heart and lungs; he then kills Kortopi and Shalnark and vows to hunt every Spider.",
+    "summary": "Hisoka’s post-mortem Nen restarts his heart and lungs. He tells Machi that he will hunt the Spiders, then kills Kortopi and Shalnark.",
     "legacyTitles": [],
     "id": "ch-357-hisoka-resurrects-and-changes-the-hunt",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-357"
@@ -601,7 +601,7 @@
     },
     "occurredAtLabel": "Day 2 · Monday · 09:00",
     "id": "ch-369-silent-majority-possesses-loberry",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-369"
@@ -623,7 +623,7 @@
     },
     "occurredAtLabel": "Day 2 · Monday · 09:00",
     "id": "ch-369-kurapika-asks-who-already-knows-nen",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-369"
@@ -645,7 +645,7 @@
       "hours": 21
     },
     "id": "ch-370-silent-majority-kills-barrigen",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-370"
@@ -931,7 +931,7 @@
     },
     "occurredAtLabel": "Day 5 · Thursday · 20:00",
     "id": "ch-381-predator-devours-sale-sale-s-guardian-spirit-beast",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-381"
@@ -1316,7 +1316,7 @@
     },
     "occurredAtLabel": "Day 12 · Thursday",
     "id": "ch-407-morena-begins-her-negotiation-game-with-borksen",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-407"
@@ -1445,7 +1445,7 @@
     },
     "occurredAtLabel": "≈ Day 12 · 14:00",
     "id": "ch-413-benjamin-s-soldiers-take-their-pre-martial-law-posts",
-    "modifiedAt": "2026-11-25",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-413"
@@ -1537,7 +1537,7 @@
     "summary": "The Zodiacs learn about the Five Threats before Beyond voluntarily places himself in their custody.",
     "legacyTitles": [],
     "id": "ch-341-beyond-surrenders-to-the-zodiacs",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-341"
@@ -1552,7 +1552,7 @@
     "summary": "Beyond challenges the Zodiacs, while the international powers decide to support Kakin and make the Hunters escort him.",
     "legacyTitles": [],
     "id": "ch-342-the-v5-brings-kakin-into-the-v6",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-342"
@@ -1567,7 +1567,7 @@
     "summary": "Cheadle recruits Leorio for the expedition, and his recommendation brings Kurapika back into contact with the Association.",
     "legacyTitles": [],
     "id": "ch-343-leorio-and-kurapika-are-recruited-as-zodiacs",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-343"
@@ -1582,7 +1582,7 @@
     "summary": "Mizaistom reveals that Tserriednich owns the remaining Scarlet Eyes, giving Kurapika a route into the expedition.",
     "legacyTitles": [],
     "id": "ch-344-kurapika-identifies-tserriednich-as-his-target",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-344"
@@ -1597,7 +1597,7 @@
     "summary": "Kurapika concludes that Beyond prepared allies inside the Hunter Association, and the Zodiacs organize their expedition roles.",
     "legacyTitles": [],
     "id": "ch-346-kurapika-exposes-the-risk-of-a-zodiac-mole",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-346"
@@ -1612,7 +1612,7 @@
     "summary": "Ging defeats Muherr's staged ambush by copying and extending the remote-punch technique that Leorio once used on him.",
     "legacyTitles": [],
     "id": "ch-347-ging-reproduces-leorio-s-nen-technique",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-347"
@@ -1627,7 +1627,7 @@
     "summary": "Kurapika brings Biscuit, Basho, Izunavi, Hanzo and Melody into the royal bodyguard selection to reach Tserriednich.",
     "legacyTitles": [],
     "id": "ch-350-kurapika-recruits-guards-for-the-younger-princes",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-350"
@@ -1657,7 +1657,7 @@
     "summary": "Dozens of controlled spectators attack Hisoka while Chrollo repeatedly strikes from within the crowd.",
     "legacyTitles": [],
     "id": "ch-353-chrollo-overwhelms-hisoka-with-puppets",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-353"
@@ -1687,7 +1687,7 @@
     "summary": "Post-mortem Sun and Moon marks preserve copied puppets, allowing Chrollo to assemble an explosive swarm.",
     "legacyTitles": [],
     "id": "ch-355-chrollo-prepares-the-explosive-final-assault",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-355"
@@ -2157,7 +2157,7 @@
     },
     "occurredAtLabel": "Day 10 · Tuesday · 11:45",
     "id": "ch-401-longhi-offers-kurapika-a-binding-alliance",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-401"
@@ -2178,7 +2178,7 @@
     },
     "occurredAtLabel": "Day 11 · Wednesday · 06:45",
     "id": "ch-403-balsamilco-begins-the-tsk-17-assassination-plan",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-403"
@@ -2493,7 +2493,7 @@
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-416-benjamin-confronts-camilla-under-special-martial-law",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-416"
@@ -2513,7 +2513,7 @@
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-416-moswana-sacrifices-herself-and-curses-benjamin",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-416"
@@ -2533,7 +2533,7 @@
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-416-tserriednich-prepares-salkov-to-witness-his-false-death",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-416"
@@ -2553,7 +2553,7 @@
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-416-benjamin-breaches-room-1004-and-shoots-tserriednich",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-416"

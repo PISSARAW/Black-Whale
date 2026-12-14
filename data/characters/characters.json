@@ -473,7 +473,7 @@
     "id": "hisoka",
     "canonicalName": "Hisoka Morrow",
     "aliases": ["The Magician", "Grim Reaper", "Hisoka Morow"],
-    "description": "Magician, Floor Master and elite Transmuter returned from the dead. The real Hisoka is in the Tier 1 casino, while Bonolenov usurps his appearance to fool the mafias.",
+    "description": "Hisoka is a magician, a Floor Master at Heavens Arena and a Transmuter. He returns to life after his duel with Chrollo. During the voyage Bonolenov impersonates him while Hisoka is in the Tier 1 casino.",
     "factionId": null,
     "firstAppearanceChapterId": "ch-340",
     "canonStatus": "canon",
@@ -952,10 +952,16 @@
         "note": "Chapter 420 confirms that the real Hisoka remained in the casino and killed the royal patrols before confronting Tserriednich."
       }
     ],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-340"
+      },
+      {
+        "chapterId": "ch-351"
+      },
+      {
+        "chapterId": "ch-357"
       },
       {
         "chapterId": "ch-392"
@@ -6402,7 +6408,7 @@
     "id": "prince-kacho",
     "canonicalName": "Kacho Hui Guo Rou",
     "aliases": ["10th Princess"],
-    "description": "Tenth Princess of Kakin and daughter of Seiko. Died during her escape, she remains with Fugetsu in the form of his post-mortem Guardian Beast Without You.",
+    "description": "Kacho, the tenth prince of Kakin and Seiko’s daughter, dies during the escape attempt. Her Guardian Spirit Beast, Without You, takes her form to protect Fugetsu.",
     "factionId": "prince-kacho",
     "firstAppearanceChapterId": "ch-349",
     "canonStatus": "canon",
@@ -6854,10 +6860,13 @@
         "note": "Without You in Kacho's form"
       }
     ],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-349"
+      },
+      {
+        "chapterId": "ch-383"
       },
       {
         "chapterId": "ch-402"
@@ -8350,7 +8359,7 @@
     "id": "prince-woble",
     "canonicalName": "Woble Hui Guo Rou",
     "aliases": ["14th Princess"],
-    "description": "True Fourteenth Princess of Kakin. Oito secretly exchanged his identity with that of his nephew; its location and situation remain unknown.",
+    "description": "Woble is Kakin’s fourteenth prince. The archive distinguishes her from the nephew whom Oito presents as Woble in room 1014. Woble’s whereabouts remain unknown.",
     "factionId": "prince-woble",
     "firstAppearanceChapterId": "ch-358",
     "canonStatus": "canon",
@@ -8392,7 +8401,7 @@
         "status": "mentioned"
       }
     ],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-358"
@@ -13848,7 +13857,7 @@
     "id": "theta",
     "canonicalName": "Theta",
     "aliases": ["Instructrice de Nen de Tserriednich"],
-    "description": "Tserriednich's personal guard, Hunter and Nen instructor. Marked by her Guardian Beast after attempting to kill the prince to prevent his power from growing.",
+    "description": "Theta is Tserriednich’s bodyguard and Nen instructor. The prince’s Guardian Spirit Beast marks her when she tries to stop his progress.",
     "factionId": "prince-tserriednich",
     "firstAppearanceChapterId": "ch-348",
     "canonStatus": "canon",
@@ -14277,10 +14286,13 @@
         "fromChapterId": "ch-358"
       }
     ],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-348"
+      },
+      {
+        "chapterId": "ch-385"
       },
       {
         "chapterId": "ch-386"
@@ -26680,7 +26692,7 @@
     "id": "borksen",
     "canonicalName": "Borksen",
     "aliases": ["Bork", "Private First Class Borksen"],
-    "description": "Private, Temporary Hunter and Specialist wanted by Morena. Removed from the secret cache between Tiers 2 and 3, she is forced to accept Contagion at level 0.",
+    "description": "Borksen is a soldier in the Kakin army and a childhood friend of Tserriednich. Morena seeks to recruit her as a Specialist. Their card game ends with Borksen agreeing to join the Heil-Ly under duress.",
     "factionId": "kakin-royal-army",
     "firstAppearanceChapterId": "ch-394",
     "canonStatus": "canon",
@@ -27114,7 +27126,7 @@
         "fromChapterId": "ch-407"
       }
     ],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-394"
@@ -27623,11 +27635,11 @@
         "fromChapterId": "ch-358"
       }
     ],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-unknown",
-        "note": "No manga chapter is catalogued; the archive records this entry as undated."
+        "note": "Character listed in Togashi’s supplementary material. No manga chapter is assigned."
       }
     ]
   },
@@ -29328,11 +29340,11 @@
         "fromChapterId": "ch-358"
       }
     ],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-unknown",
-        "note": "No manga chapter is catalogued; the archive records this entry as undated."
+        "note": "Character listed in Togashi’s supplementary material. No manga chapter is assigned."
       }
     ]
   },
@@ -30241,11 +30253,11 @@
         "fromChapterId": "ch-358"
       }
     ],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-unknown",
-        "note": "No manga chapter is catalogued; the archive records this entry as undated."
+        "note": "Character listed in Togashi’s supplementary material. No manga chapter is assigned."
       }
     ]
   },
@@ -43957,7 +43969,7 @@
     "id": "machi-komacine",
     "canonicalName": "Machi Komacine",
     "aliases": ["Machi", "Member No. 3 of the Brigade"],
-    "description": "Founding member of the Phantom and Transmuter Brigade. She searches for Hisoka from a standard cabin in Tier 5 after witnessing his resurrection.",
+    "description": "Machi is a founding member of the Phantom Troupe and a Transmuter. She witnesses Hisoka’s revival and later searches for him aboard the Black Whale.",
     "factionId": "phantom-troupe",
     "firstAppearanceChapterId": "ch-357",
     "canonStatus": "canon",
@@ -44377,7 +44389,7 @@
         "note": "Exploration du Pont 5 en solo"
       }
     ],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-357"
@@ -45954,7 +45966,7 @@
     "id": "kitokattamu",
     "canonicalName": "Kitokattamu",
     "aliases": [],
-    "description": "Royal Bodyguard for Prince Tubeppa. Kakin Empire ; Tubeppa Hui Guo Rou. Révélé dans les fiches de Togashi (Jump Ryu! Vol. 21), sans apparition dans le manga.",
+    "description": "Royal bodyguard serving Prince Tubeppa.",
     "factionId": "prince-tubeppa",
     "firstAppearanceChapterId": null,
     "canonStatus": "canon",
@@ -45974,11 +45986,11 @@
         "fromChapterId": "ch-358"
       }
     ],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-unknown",
-        "note": "No manga chapter is catalogued; the archive records this entry as undated."
+        "note": "Yoshihiro Togashi, Jump Ryu! vol. 21, character notes. No manga chapter is assigned."
       }
     ]
   },
@@ -46271,7 +46283,7 @@
     "id": "longhi",
     "canonicalName": "Longhi",
     "aliases": [],
-    "description": "Royal Bodyguard for Prince Tubeppa. Kakin Empire ; Tubeppa Hui Guo Rou.",
+    "description": "Longhi serves Prince Tubeppa. She tells Kurapika she is Beyond Netero’s daughter and proposes an alliance through Moonlight Act. She suspects that one of the princes is also Beyond’s child.",
     "factionId": "prince-tubeppa",
     "firstAppearanceChapterId": "ch-369",
     "canonStatus": "canon",
@@ -46290,10 +46302,13 @@
       }
     ],
     "mangaAppearances": [],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-369"
+      },
+      {
+        "chapterId": "ch-401"
       }
     ]
   },
@@ -46691,7 +46706,7 @@
     "id": "nadaasu",
     "canonicalName": "Nadaasu",
     "aliases": [],
-    "description": "Servant for Prince Tubeppa. Kakin Empire ; Tubeppa Hui Guo Rou. Révélé dans les fiches de Togashi (Jump Ryu! Vol. 21), sans apparition dans le manga.",
+    "description": "Member of Prince Tubeppa’s household staff.",
     "factionId": "prince-tubeppa",
     "firstAppearanceChapterId": null,
     "canonStatus": "canon",
@@ -46711,11 +46726,11 @@
         "fromChapterId": "ch-358"
       }
     ],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-14",
     "sources": [
       {
         "chapterId": "ch-unknown",
-        "note": "No manga chapter is catalogued; the archive records this entry as undated."
+        "note": "Yoshihiro Togashi, Jump Ryu! vol. 21, character notes. No manga chapter is assigned."
       }
     ]
   },

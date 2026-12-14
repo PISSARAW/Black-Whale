@@ -4748,9 +4748,7 @@ export const en = {
       lede: 'Explore Black Whale is an unofficial, non-commercial Hunter × Hunter archive maintained by Ginks.',
       scopeTitle: 'What the archive covers',
       scope: (first: number, last: number) =>
-        `The public catalogue documents a selection from chapters ${first}–${last}, focusing on the succession contest, the voyage and the people aboard the Black Whale.`,
-      scopeReferenced407:
-        'Chapter 407 is cited in the chronology and has no dedicated chapter entry.',
+        `The public catalogue documents selected events from chapters ${first}–${last}, focusing on the succession contest, the voyage and the people aboard the Black Whale.`,
       methodTitle: 'How claims are checked',
       method:
         'Facts are declared in a structured catalogue, checked against the manga and compiled into the timeline, character dossiers and ship reconstruction. Visible chapter citations identify the evidence behind indexable summaries.',

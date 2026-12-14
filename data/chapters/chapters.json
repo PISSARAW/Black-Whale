@@ -305,6 +305,7 @@
       },
       {
         "event": "Woody is found exsanguinated on the bathroom floor of room 1014",
+        "worldEventId": "ch-359-woody-is-found-dead",
         "storyDate": "Day 1 · Sunday · 12:15-12:30",
         "charactersInvolved": ["woody", "kurapika", "bill", "kurton", "sayird"],
         "location": "Tier 1 - Room 1014 - Bathroom",
@@ -342,6 +343,7 @@
       },
       {
         "event": "Four more bodyguards are found drained of blood in a corridor",
+        "worldEventId": "ch-359-four-more-guards-are-found-exsanguinated",
         "storyDate": "Day 1 · Sunday · after the banquet",
         "charactersInvolved": ["kurapika", "queen-oito", "oito-nephew-fake-woble", "bill"],
         "location": "Tier 1 - Royal Residential Sector - Corridor",
@@ -365,6 +367,7 @@
     "timeline": [
       {
         "event": "Kurapika interrogates the surviving room 1014 detail",
+        "worldEventId": "ch-360-kurapika-interrogates-the-detail",
         "storyDate": "Day 1 · Sunday · after the inaugural banquet",
         "charactersInvolved": [
           "kurapika",
@@ -383,6 +386,7 @@
       },
       {
         "event": "Sayird kills Kurton and attacks Kurapika",
+        "worldEventId": "ch-360-sayird-is-manipulated",
         "storyDate": "Day 1 · Sunday · after the inaugural banquet",
         "charactersInvolved": ["sayird", "kurton", "kurapika", "bill"],
         "location": "Tier 1 - Room 1014 - Salon",
@@ -449,6 +453,7 @@
       },
       {
         "event": "Halkenburg finds his bodyguards unconscious",
+        "worldEventId": "ch-362-halkenburg-s-eleven-bodyguards-collapse",
         "charactersInvolved": [
           "prince-halkenburg",
           "anesuto",
@@ -498,6 +503,7 @@
       },
       {
         "event": "Balsamilco talks Benjamin down",
+        "worldEventId": "ch-363-balsamilco-talks-benjamin-down-in-room-1001",
         "storyDate": "Day 1 · Sunday",
         "charactersInvolved": ["prince-benjamin", "balsamilco-might"],
         "location": "Tier 1 - Room 1001",
@@ -505,6 +511,7 @@
       },
       {
         "event": "Benjamin's soldiers take their monitoring posts",
+        "worldEventId": "ch-363-benjamin-deploys-his-soldiers-among-the-princes",
         "storyDate": "Day 1 · Sunday",
         "charactersInvolved": ["prince-benjamin", "balsamilco-might"],
         "location": "Tier 1 - Room 1001",
@@ -513,6 +520,7 @@
       },
       {
         "event": "Vincent stabs Sandra at the entrance of room 1014",
+        "worldEventId": "ch-363-vincent-stabs-a-servant-in-room-1014",
         "storyDate": "Day 1 · Sunday",
         "charactersInvolved": [
           "vincent",
@@ -549,6 +557,7 @@
       },
       {
         "event": "Benjamin hears Vincent die and sends Babimyna",
+        "worldEventId": "ch-364-benjamin-hears-his-man-out-and-replaces-him",
         "charactersInvolved": ["prince-benjamin", "balsamilco-might", "babimyna"],
         "location": "Tier 1 - Room 1001",
         "locationId": "tier-1-royal-residential-sector-room-1001",
@@ -839,6 +848,7 @@
       },
       {
         "event": "The sixteen envoys assemble for the first Nen class",
+        "worldEventId": "ch-369-the-princes-send-their-guards-to-the-first-nen-class",
         "storyDate": "Day 2 · Monday · 09:00",
         "charactersInvolved": [
           "satobi",
@@ -1018,6 +1028,7 @@
     "timeline": [
       {
         "event": "Hanzo obtains Tuffdy's confession",
+        "worldEventId": "ch-372-hanzo-avenges-momoze",
         "charactersInvolved": ["hanzo", "tuffdy"],
         "location": "Tier 1 - VIP Jail",
         "locationId": "tier-1-vip-jail"
@@ -1047,6 +1058,7 @@
       },
       {
         "event": "Camilla's post-mortem beast kills Musse and resurrects her",
+        "worldEventId": "ch-373-camilla-resurrects-after-musse-kills-her",
         "charactersInvolved": ["prince-camilla", "musse"],
         "location": "Tier 1 - Corridor outside Room 1001",
         "locationId": "tier-1-royal-residential-sector"
@@ -1138,6 +1150,7 @@
       },
       {
         "event": "Marayam's room is isolated from the corridor",
+        "worldEventId": "ch-375-marayam-s-room-is-isolated",
         "storyDate": "Day 3 · Tuesday",
         "charactersInvolved": [
           "prince-marayam",
@@ -1172,6 +1185,7 @@
       },
       {
         "event": "Camilla's camp pleads self-defence and demands Musse be handed over, charging Benjamin with ordering the killing",
+        "worldEventId": "ch-376-the-two-camps-plead-before-the-supreme-court",
         "storyDate": "Day 3 · Tuesday · 10:05",
         "charactersInvolved": ["cleapatro"],
         "location": "Tier 1 - Supreme Court",
@@ -1187,6 +1201,7 @@
       },
       {
         "event": "Cleapatro confines both princes to the VIP zone under escort and has the Royal Army search every residence",
+        "worldEventId": "ch-376-cleapatro-confines-both-princes-and-orders-every-residence-searched",
         "storyDate": "Day 3 · Tuesday · 10:05",
         "charactersInvolved": ["cleapatro"],
         "location": "Tier 1 - Supreme Court",
@@ -1194,6 +1209,7 @@
       },
       {
         "event": "Myuhan is attacked the moment he enters the toilets and is dry ten seconds later",
+        "worldEventId": "ch-376-silent-majority-kills-myuhan",
         "storyDate": "Day 3 · Tuesday",
         "charactersInvolved": ["myuhan"],
         "location": "Tier 1 - Room 1014 - Bathroom",
@@ -1283,6 +1299,7 @@
     "timeline": [
       {
         "event": "Morena gathers the twenty-three surviving Heil-Ly in room 302 and infects them one by one",
+        "worldEventId": "ch-378-morena-unleashes-contagion",
         "storyDate": "≈ Day 4",
         "charactersInvolved": [
           "morena-prudo",
@@ -1338,12 +1355,14 @@
     "timeline": [
       {
         "event": "Luini escapes from the warehouse through his spatial ability",
+        "worldEventId": "ch-379-luini-escapes-the-tier-5-warehouse",
         "charactersInvolved": ["luini", "nobunaga-hazama", "phinks-magcub", "feitan-portor"],
         "location": "Tier 5 - Warehouse Entrance",
         "locationId": "tier-5-warehouse"
       },
       {
         "event": "Cashew misleads Mizaistom's murder investigation",
+        "worldEventId": "ch-379-cashew-misleads-mizaistom",
         "charactersInvolved": ["cashew", "mizaistom-nana"],
         "location": "Tier 3 - Standard Residential Block",
         "locationId": "tier-3-residential-standard"
@@ -1364,6 +1383,7 @@
     "timeline": [
       {
         "event": "Mizaistom briefs Kakin personnel and redistributes the Royal Army",
+        "worldEventId": "ch-380-mizaistom-redistributes-the-royal-army",
         "storyDate": "Day 4 · Wednesday · before 10:00",
         "charactersInvolved": ["mizaistom-nana"],
         "location": "Tier 3 - Central Police Station",
@@ -1514,6 +1534,7 @@
       {
         "eventId": "day5-predator-room-1008",
         "event": "Rihan's Predator devours Salé-salé's Guardian Spirit Beast beside the prince's bed",
+        "worldEventId": "ch-381-predator-devours-sale-sale-s-guardian-spirit-beast",
         "storyDate": "Day 5 · Thursday · 20:00",
         "charactersInvolved": ["rihan", "prince-salesale"],
         "location": "Tier 1 - Room 1008 - Salé-salé Bedroom",
@@ -1588,6 +1609,7 @@
       {
         "eventId": "day8-salesale-assassination",
         "event": "Yushohi's Stand By Me kills Salé-salé in bed while the banquet proceeds",
+        "worldEventId": "ch-382-sale-sale-is-assassinated",
         "storyDate": "Day 8 · Sunday · 20:00",
         "charactersInvolved": ["prince-salesale", "yushohi"],
         "location": "Tier 1 - Room 1008 - Salé-salé Bedroom",
@@ -1639,6 +1661,7 @@
       {
         "eventId": "day8-lifeboat-launch",
         "event": "Keeney launches Kacho and Fugetsu in an evacuation pod",
+        "worldEventId": "ch-383-kacho-and-fugetsu-attempt-to-escape",
         "storyDate": "Day 8 · Sunday · during the banquet",
         "charactersInvolved": ["prince-kacho", "prince-fugetsu", "keeney"],
         "location": "Tier 1 - Lifeboat Deck",
@@ -1749,6 +1772,7 @@
       {
         "eventId": "day8-1935-theta-shot",
         "event": "Theta fires at Tserriednich while he is in Zetsu",
+        "worldEventId": "ch-385-theta-shoots-tserriednich-during-zetsu",
         "storyDate": "Day 8 · Sunday · shortly after 19:35",
         "charactersInvolved": ["prince-tserriednich", "theta"],
         "location": "Tier 1 - Room 1004 - Nen Training Salon",
@@ -1920,6 +1944,7 @@
       {
         "eventId": "day9-room1014-nen-class",
         "event": "Kurapika explains the testing rules and demonstrates Steal Chain with Bill's ability",
+        "worldEventId": "ch-388-kurapika-rapidly-awakens-the-nen-students",
         "storyDate": "Day 9 · Monday",
         "charactersInvolved": [
           "kurapika",
@@ -2017,6 +2042,7 @@
       {
         "eventId": "day10-camilla-curse-meeting",
         "event": "Camilla's Have-Not guards compare their assigned curse targets",
+        "worldEventId": "ch-389-camilla-s-have-nots-compare-their-curse-assignments",
         "storyDate": "Day 10 · Tuesday",
         "charactersInvolved": [
           "sarahell",
@@ -2105,6 +2131,7 @@
       {
         "eventId": "day10-tier3-foodcourt-attack",
         "event": "Heil-Ly attackers open fire and Hinrigh converts restraints into snakes",
+        "worldEventId": "ch-390-xi-yu-clashes-with-heil-ly-on-tier-3",
         "storyDate": "Day 10 · Tuesday",
         "charactersInvolved": ["hinrigh-biganduffno", "lynch-fullbokko", "zakuro-custard"],
         "location": "Tier 3 - Food Court",
@@ -2158,6 +2185,7 @@
       {
         "eventId": "day10-lynch-tests-hanal",
         "event": "Lynch tests Hanal and rules him out as Hisoka",
+        "worldEventId": "ch-392-lynch-tests-hanal-while-searching-for-hisoka",
         "storyDate": "Time not printed",
         "charactersInvolved": ["lynch-fullbokko", "zakuro-custard", "hanal"],
         "location": "Black Whale 1 - Tier 3 - Public concourse",
@@ -2244,6 +2272,7 @@
       {
         "eventId": "day10-tassi-room3101-threshold",
         "event": "Tassi crosses the entrance threshold into room 3101",
+        "worldEventId": "ch-394-the-room-3101-trap-claims-tassi",
         "storyDate": "Time not printed",
         "charactersInvolved": ["tassi"],
         "location": "Black Whale 1 - Tier 3 - Room 3101",
@@ -2476,6 +2505,7 @@
       {
         "eventId": "day10-transmitter-triangulation",
         "event": "Nobunaga, Phinks and Feitan triangulate Hinrigh's transmitter from a Tier 3 public passage",
+        "worldEventId": "ch-400-the-phantom-troupe-confirms-the-hideout-is-on-tier-2",
         "storyDate": "Soon after the expulsion; no clock shown",
         "charactersInvolved": ["nobunaga-hazama", "phinks-magcub", "feitan-portor"],
         "location": "Black Whale 1 - Tier 3 - Commercial/public passage",
@@ -2970,6 +3000,8 @@
       },
       {
         "event": "Benjamin proclaims special martial law at 14:15",
+        "worldEventId": "ch-413-benjamin-proclaims-martial-law",
+        "locationId": "tier-1-royal-residential-sector-room-1001",
         "storyDate": "Day 12 · Thursday · 14:15",
         "charactersInvolved": ["prince-benjamin"],
         "location": "Tier 1 - Room 1001"
@@ -2993,18 +3025,23 @@
     "timeline": [
       {
         "event": "Kanjidol attacks Luzurus's guards in the break room",
+        "worldEventId": "ch-414-kanjidol-attacks-luzurus-s-guards-before-martial-law",
+        "locationId": "tier-1-royal-residential-sector-room-1007",
         "storyDate": "Day 12 · Thursday · five minutes before 14:15",
         "charactersInvolved": ["kanjidol", "ridge"],
         "location": "Black Whale 1 - Tier 1 - Room 1007"
       },
       {
         "event": "Rice warns Luzurus that martial law is imminent",
+        "worldEventId": "ch-414-luzurus-orders-his-guards-not-to-resist",
+        "locationId": "tier-1-royal-residential-sector-room-1007",
         "storyDate": "Day 12 · Thursday · five minutes before 14:15",
         "charactersInvolved": ["prince-luzurus", "rice", "basho", "bharate"],
         "location": "Black Whale 1 - Tier 1 - Room 1007"
       },
       {
         "event": "Yushohi and Chiyamasi prepare outside room 1009",
+        "worldEventId": "ch-414-yushohi-and-chiyamasi-prepare-to-breach-room-1009",
         "storyDate": "Day 12 · Thursday · five minutes before 14:15",
         "charactersInvolved": ["yushohi", "chiyamasi"],
         "location": "Black Whale 1 - Tier 1 - Royal corridor outside Room 1009",
@@ -3012,6 +3049,8 @@
       },
       {
         "event": "Kurapika seeks his friends' help to protect Woble",
+        "worldEventId": "ch-414-kurapika-seeks-his-friends-help-to-protect-woble",
+        "locationId": "tier-1-royal-residential-sector-room-1014",
         "storyDate": "Day 12 · Thursday",
         "charactersInvolved": [
           "kurapika",
@@ -3041,6 +3080,8 @@
     "timeline": [
       {
         "event": "Kurapika and Oito prepare a message for the mainland",
+        "worldEventId": "ch-415-kurapika-and-oito-prepare-a-message-for-the-mainland",
+        "locationId": "tier-1-royal-residential-sector-room-1014",
         "storyDate": "Day 12 · Thursday · 13:50",
         "charactersInvolved": ["kurapika", "queen-oito", "shimanu", "oito-nephew-fake-woble"],
         "location": "Black Whale 1 - Tier 1 - Room 1014"
@@ -3083,6 +3124,8 @@
       },
       {
         "event": "Ridge subdues Kanjidol during martial law",
+        "worldEventId": "ch-415-ridge-subdues-kanjidol-during-martial-law",
+        "locationId": "tier-1-royal-residential-sector-room-1007",
         "storyDate": "≈ Day 12",
         "charactersInvolved": ["ridge", "kanjidol", "basho", "satobi"],
         "location": "Black Whale 1 - Tier 1 - Room 1007"
@@ -3095,6 +3138,8 @@
       },
       {
         "event": "Marayam's camp refuses to leave its Nen space",
+        "worldEventId": "ch-415-marayam-s-camp-remains-inside-room-1013-s-nen-space",
+        "locationId": "tier-1-royal-residential-sector-room-1013",
         "storyDate": "≈ Day 12",
         "charactersInvolved": [
           "prince-marayam",
@@ -3107,6 +3152,8 @@
       },
       {
         "event": "Oito is confined to room 1014's bedroom",
+        "worldEventId": "ch-415-oito-is-confined-to-room-1014-s-bedroom",
+        "locationId": "tier-1-royal-residential-sector-room-1014",
         "storyDate": "≈ Day 12",
         "charactersInvolved": [
           "queen-oito",
@@ -3155,6 +3202,8 @@
       },
       {
         "event": "Tserriednich prepares Salkov to witness his false death",
+        "worldEventId": "ch-416-tserriednich-prepares-salkov-to-witness-his-false-death",
+        "locationId": "tier-1-royal-residential-sector-room-1004",
         "storyDate": "Day 12 · Thursday · before the breach of room 1004",
         "charactersInvolved": ["prince-tserriednich", "salkov"],
         "location": "Black Whale 1 - Tier 1 - Room 1004"
@@ -3198,6 +3247,8 @@
       },
       {
         "event": "Benjamin infects Tubeppa and Tyson with TSK-17",
+        "worldEventId": "ch-417-benjamin-infects-tubeppa-and-tyson-with-tsk-17",
+        "locationId": "tier-1-royal-residential-sector-room-1001",
         "storyDate": "Day 12 · Thursday · after 14:15",
         "charactersInvolved": ["prince-benjamin", "prince-tubeppa", "prince-tyson"],
         "location": "Black Whale 1 - Tier 1 - Room 1001"
@@ -3247,6 +3298,8 @@
     "timeline": [
       {
         "event": "Tserriednich tests the limits of Parallel Future",
+        "worldEventId": "ch-418-tserriednich-tests-the-limits-of-parallel-future",
+        "locationId": "tier-1-royal-residential-sector-room-1004",
         "storyDate": "Day 12 · Thursday · shortly before 14:15",
         "charactersInvolved": ["prince-tserriednich", "salkov"],
         "location": "Black Whale 1 - Tier 1 - Room 1004"
@@ -3319,6 +3372,8 @@
       },
       {
         "event": "Tserriednich reaches the VIP casino after Route A is retracted",
+        "worldEventId": "ch-419-tserriednich-reaches-the-vip-casino-after-route-a-is-retracted",
+        "locationId": "tier-1-vip-casino",
         "storyDate": "≈ Day 12",
         "charactersInvolved": ["prince-tserriednich"],
         "location": "Black Whale 1 - Tier 1 - VIP Casino"
@@ -3343,24 +3398,32 @@
     "timeline": [
       {
         "event": "Tserriednich discovers the casino patrols killed without gunfire",
+        "worldEventId": "ch-420-tserriednich-discovers-the-casino-patrols-killed-without-gunfire",
+        "locationId": "tier-1-vip-casino",
         "storyDate": "≈ Day 12",
         "charactersInvolved": ["prince-tserriednich"],
         "location": "Black Whale 1 - Tier 1 - VIP Casino"
       },
       {
         "event": "Tserriednich encounters Hisoka in the VIP casino",
+        "worldEventId": "ch-420-tserriednich-encounters-hisoka-in-the-vip-casino",
+        "locationId": "tier-1-vip-casino",
         "storyDate": "≈ Day 12",
         "charactersInvolved": ["prince-tserriednich", "hisoka"],
         "location": "Black Whale 1 - Tier 1 - VIP Casino"
       },
       {
         "event": "Hisoka kills the patrols while Tserriednich escapes the predicted death",
+        "worldEventId": "ch-420-hisoka-kills-the-patrols-while-tserriednich-escapes-the-predicted-death",
+        "locationId": "tier-1-vip-casino",
         "storyDate": "≈ Day 12",
         "charactersInvolved": ["prince-tserriednich", "hisoka"],
         "location": "Black Whale 1 - Tier 1 - VIP Casino"
       },
       {
         "event": "Tserriednich descends the emergency stair and reaches the exterior deck",
+        "worldEventId": "ch-420-tserriednich-descends-the-emergency-stair-and-reaches-the-exterior-deck",
+        "locationId": "tier-1-exterior-main-deck",
         "storyDate": "≈ Day 12",
         "charactersInvolved": ["prince-tserriednich"],
         "location": "Black Whale 1 - Tier 1 - Exterior Main Deck"

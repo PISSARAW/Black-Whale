@@ -12,6 +12,54 @@ interface Attribution {
 
 /** Event-level evidence. A reported decision is not a permanent entitlement. */
 const attributions: Record<string, Attribution[]> = {
+  'ch-413-benjamin-proclaims-martial-law': [
+    {
+      subjects: ['prince-benjamin'],
+      kind: 'authority',
+      key: 'martial-law',
+      value: 'proclaimed',
+      labels: ['Proclame la loi martiale spéciale', 'Proclaims special martial law'],
+    },
+  ],
+  'ch-414-luzurus-orders-his-guards-not-to-resist': [
+    {
+      subjects: ['prince-luzurus'],
+      kind: 'communication',
+      key: 'orders',
+      value: 'non-resistance',
+      labels: ['Ordonne à ses gardes de ne pas résister', 'Orders his guards not to resist'],
+    },
+  ],
+  'ch-415-kurapika-and-oito-prepare-a-message-for-the-mainland': [
+    {
+      subjects: ['kurapika', 'queen-oito'],
+      kind: 'intention',
+      key: 'letter',
+      value: 'prepare-letter',
+      labels: ['Prépare une lettre pour la sœur d’Oito', 'Prepares a letter for Oito’s sister'],
+    },
+  ],
+  'ch-415-oito-is-confined-to-room-1014-s-bedroom': [
+    {
+      subjects: ['queen-oito'],
+      kind: 'access',
+      key: 'custody',
+      value: 'bedroom',
+      labels: [
+        'Doit rester dans la chambre principale de l’appartement 1014',
+        'Must remain in the master bedroom of suite 1014',
+      ],
+    },
+  ],
+  'ch-416-tserriednich-prepares-salkov-to-witness-his-false-death': [
+    {
+      subjects: ['salkov'],
+      kind: 'mission',
+      key: 'witness',
+      value: 'report',
+      labels: ['Chargé de rapporter ce qu’il verra', 'Instructed to report what he sees'],
+    },
+  ],
   'ch-363-benjamin-deploys-his-soldiers-among-the-princes': [
     {
       subjects: ['prince-benjamin'],

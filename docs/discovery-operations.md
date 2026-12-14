@@ -214,3 +214,23 @@ language counts. The first matching organic result sets the rank. AI citations
 still need manual review. See the groups by topic and language in summary.json.
 To rescore a campaign use `node scripts/visibility/score.mjs observations.json panel.json`
 with files from the same artifact.
+
+## Theory and creator page audit
+
+On the default branch, the weekly visibility workflow and manual runs check the
+public site independently of provider campaigns. Run
+`node scripts/visibility/audit-theories.mjs` after deployment for the same check.
+No provider credentials are needed. The audit never follows redirects and only
+requests the public site. It uses three workers with a 300 ms pause per page.
+
+The bilingual JSON catalogues define the expected pages and publication credits.
+The audit checks sitemap and RSS membership, discovery links in llms.txt, response
+status, indexing directives, canonical and language links, social image URLs
+and author attribution in structured data. It inspects the server HTML before
+hydration. It does not download the images or measure actual search indexing.
+
+Open the **black-whale-theory-seo** artifact for the full list of URLs and
+issues in `theory-seo.json`. Check catalogue and deployment consistency first if
+the run stops before checking any pages. A failing audit does not block the
+existing campaign job. Changes to the generated HTML or XML format may require
+updating the checks.

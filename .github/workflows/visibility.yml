@@ -80,3 +80,25 @@ jobs:
           name: black-whale-measurements
           path: 'visibility-results/*.json'
           retention-days: 90
+  theory-seo:
+    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: black-whale-theory-seo
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit live theory and creator pages
+        run: node scripts/visibility/audit-theories.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-whale-theory-seo
+          path: theory-seo.json
+          retention-days: 90

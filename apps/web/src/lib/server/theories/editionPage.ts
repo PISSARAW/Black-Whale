@@ -1,12 +1,14 @@
 import { error, type Cookies } from '@sveltejs/kit'
 import { absoluteUrl, DEFAULT_IMAGE, SITE_NAME } from '../../seo/config'
 import { escapeXml as esc } from '../../seo/xml'
-import { shortEditions, theoryLanguages } from '../../seo/theoryLanguages'
+import { questionSchema, type CitableAnswer } from '../../seo/theoryAnswers'
+import { editionContext, editionAnswers } from './editionAnswers'
+import { theoryLanguages } from '../../seo/theoryLanguages'
 import { theoryLimit } from './readingLimit'
-import { editionRows, editions } from './editions'
+import { editionRows, type Edition } from './editions'
 
 type Row = ReturnType<typeof editionRows>[number]
-type Copy = NonNullable<ReturnType<typeof editions.get>>
+type Copy = Edition
 type Context = { copy: Copy; link: (path: string) => string; tag: string }
 
 function citation(source: Row['sources'][number]) {
@@ -49,6 +51,12 @@ function article(row: Row, { link, copy }: Context, profile: boolean) {
  <h3>${copy.original}</h3><ul>${references}</ul></article>`
 }
 
+function answerBlock(item: CitableAnswer) {
+  const sources = item.citations.map((url, i) => `<a href="${esc(url)}">[${i + 1}]</a>`).join(' ')
+  return `<section id="${item.id}"><h2><a href="${esc(item.url)}">${esc(item.question)}</a></h2>
+ <p>${esc(item.answer)}</p><small dir="ltr">${sources}</small></section>`
+}
+
 const style = `body{background:#121216;color:#faf3e6;font:1rem/1.6 system-ui;margin:0 auto;max-width:48rem;padding:5vw;overflow-wrap:anywhere}
 a,small,header{color:#f9cb72}header{letter-spacing:.04em}h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.25}
 article{background:#201f21;padding:1rem 5%;border:1px solid #695332;border-radius:1rem;margin:1.5rem 0}
@@ -56,17 +64,14 @@ ul{padding:0;list-style:none}li+li{margin-top:1rem}nav{display:flex;flex-wrap:wr
 
 export async function editionPage(url: URL, cookies: Cookies) {
   const code = url.pathname.split('/')[1]
-  const language = shortEditions.find((item) => item.code === code)
-  const copy = editions.get(code)
-  if (!language || !copy) error(404)
-  const { tag } = language
   const path = url.pathname.slice(code.length + 1)
   const { chapter, latest } = await theoryLimit(url, cookies)
+  const suffix = chapter < latest ? '?chapter=' + chapter : ''
+  const context = editionContext(code, suffix)
+  const { copy, tag, link } = context
   const rows = editionRows(path, chapter, copy)
   if (!rows.length) error(404)
-  const suffix = chapter < latest ? '?chapter=' + chapter : ''
-  const link = (target: string) => absoluteUrl('/' + code + target + suffix)
-  const context = { copy, tag, link }
+  const answers = editionAnswers(rows, path, context)
   const canonical = absoluteUrl(url.pathname)
   const first = rows[0]
   const profile = path === first.profile
@@ -96,7 +101,10 @@ export async function editionPage(url: URL, cookies: Cookies) {
     mainEntity: profile
       ? { '@type': 'Person', name: author.author, url: canonical }
       : work(first, context),
-    hasPart: profile ? rows.map((row) => work(row, context)) : undefined,
+    hasPart: [
+      ...(profile ? rows.map((row) => work(row, context)) : []),
+      ...questionSchema(answers),
+    ],
   }
   const pages = theoryLanguages(path)
   const alternates = [...pages, { tag: 'x-default', path }]
@@ -112,6 +120,7 @@ export async function editionPage(url: URL, cookies: Cookies) {
 <html lang="${tag}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
+<link rel="alternate" type="application/json" href="${esc(link('/theories/answers.json'))}">
 <link rel="canonical" href="${esc(canonical)}">
 ${alternates}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
@@ -122,6 +131,7 @@ ${alternates}
 <body><header><a href="/${code}/black-whale${suffix}">${SITE_NAME}</a> · Hunter × Hunter · ${copy.label}</header>
 <main><h1>${esc(heading)}</h1><p>${copy.note}</p>
 <p>${copy.full} · <a href="${path + suffix}">English</a> · <a href="/fr${path + suffix}">Français</a></p>
+${answers.map(answerBlock).join('\n')}
 ${rows.map((row) => article(row, context, profile)).join('\n')}</main>
 <nav dir="ltr">${navigation}</nav></body></html>`
   return new Response(body, {

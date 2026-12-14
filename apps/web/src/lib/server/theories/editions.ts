@@ -13,7 +13,7 @@ import { theories } from './catalog'
 import { theoryPath } from './paths'
 import { registryAt, type Theory } from './registry'
 
-type Edition = {
+export type Edition = {
   titles: Record<string, string>
   label: string
   chapter: string
@@ -148,14 +148,16 @@ for (const theory of theories) {
   }
 }
 
-export function editionRows(path: string, chapter: number, copy: Edition) {
-  return registryAt([...(byPath.get(path) ?? [])], chapter).flatMap(({ id, current, previous }) => {
+export function editionRows(path: string | null, chapter: number, copy: Edition) {
+  const candidates = path === null ? theories : [...(byPath.get(path) ?? [])]
+  return registryAt(candidates, chapter).flatMap(({ id, current, previous }) => {
     const profile = '/theories/creators/' + creatorSlug(current.sources[0])
     const detail = theoryPath(id)
     const title = copy.titles[id + '/' + (previous.length + 1)]
-    if (!title || (path !== profile && path !== detail)) return []
+    if (!title || (path !== null && path !== profile && path !== detail)) return []
     return [
       {
+        id,
         profile,
         detail,
         title,

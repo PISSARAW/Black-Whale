@@ -1,3 +1,4 @@
+import { absoluteUrl } from './config'
 import { guideLanguages } from '../reading/guideLanguages'
 import { isLocale } from '../i18n/config'
 
@@ -8,5 +9,13 @@ export function theoryLanguages(path: string) {
     tag,
     code,
     path: code === 'en' ? path : '/' + code + path,
+  }))
+}
+
+export function answerLanguages(current: string) {
+  const suffix = new URL(current).search
+  return theoryLanguages('/theories/answers.json').map(({ tag, path }) => ({
+    locale: tag,
+    url: absoluteUrl(path + suffix),
   }))
 }

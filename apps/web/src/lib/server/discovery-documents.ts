@@ -31,11 +31,11 @@ const copy = {
     island:
       '[Explore Greed Island](https://greed-island.exploreblackwhale.com/) is a standalone 3D fan game.',
     indexes: 'Archives',
-    experiences: 'Map, tour and fan projects',
-    method: 'Editorial method and sources',
+    experiences: 'Fan projects',
+    method: 'Sources',
     feeds: 'Feeds',
     full: 'Catalogue (spoilers)',
-    other: 'Guide en français',
+    other: 'Français',
     attribution:
       'Catalogue by Ginks, adapted from the [project repository](https://github.com/PISSARAW/Black-Whale) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hunter × Hunter is the work of Yoshihiro Togashi, published by Shueisha.',
     characters: 'Characters',
@@ -49,7 +49,7 @@ const copy = {
   fr: {
     summary:
       'Archive non officielle et non commerciale de la guerre de succession de Hunter × Hunter.',
-    scope: `Chapitres ${firstChapter} à ${latestDiscoveryChapter}. Sources manga, 3D estimée, jeux et films de fans.`,
+    scope: `Ch. ${firstChapter}–${latestDiscoveryChapter}. Sources manga, 3D estimée, jeux et films de fans.`,
     island:
       '[Explore Greed Island](https://greed-island.exploreblackwhale.com/) est un jeu 3D de fans.',
     indexes: 'Archives',
@@ -57,9 +57,9 @@ const copy = {
     method: 'Sources',
     feeds: 'Flux',
     full: 'Catalogue (spoilers)',
-    other: 'English guide',
+    other: 'English',
     attribution:
-      'Catalogue de Ginks, adapté à partir du [dépôt du projet](https://github.com/PISSARAW/Black-Whale) sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hunter × Hunter est l’œuvre de Yoshihiro Togashi, publiée par Shueisha.',
+      'Catalogue de Ginks, adapté du [dépôt](https://github.com/PISSARAW/Black-Whale) sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hunter × Hunter de Yoshihiro Togashi, publié par Shueisha.',
     characters: 'Personnages',
     abilities: 'Capacités de Nen',
     events: 'Événements par chapitre',
@@ -92,10 +92,14 @@ ${labels.attribution}
 ${links(DISCOVERY_ROUTES.indexes)}
 - ${markdownLink(locale === 'fr' ? '12 langues' : '12 languages', localizedUrl('/black-whale', locale))}
 ${links(DISCOVERY_ROUTES.analyses)}
-- ${markdownLink(locale === 'fr' ? 'Graphe des théories (JSON-LD)' : 'Theory graph (JSON-LD)', localizedUrl('/theories/graph.jsonld', locale))}
-- ${markdownLink(locale === 'fr' ? 'Fiches de fans (Markdown)' : 'Fan theories and creators (Markdown)', localizedUrl('/theories/sources.md', locale))}
-- ${markdownLink(locale === 'fr' ? 'Catalogue (JSON)' : 'Fan theories (JSON)', localizedUrl('/theories/catalog.json', locale))}
-- ${markdownLink(locale === 'fr' ? 'Théories (RSS)' : 'Theories (RSS)', localizedUrl('/theories/feed.xml', locale))}
+
+## ${locale === 'fr' ? 'Théories' : 'Theories'}
+
+- ${markdownLink(locale === 'fr' ? 'Réponses (12 langues)' : 'Answers (12 languages)', localizedUrl('/theories/answers.json', locale))}
+- ${markdownLink('JSON-LD', localizedUrl('/theories/graph.jsonld', locale))}
+- ${markdownLink('Markdown', localizedUrl('/theories/sources.md', locale))}
+- ${markdownLink('JSON', localizedUrl('/theories/catalog.json', locale))}
+- ${markdownLink('RSS', localizedUrl('/theories/feed.xml', locale))}
 
 ## ${labels.experiences}
 

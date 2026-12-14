@@ -38,6 +38,17 @@ describe('reciprocal theory links', () => {
     }
   }, 20000)
   it('includes additional chapters and keeps editorial subjects separate from evidence', async () => {
+    for (const [ability, id] of [
+      ['parallel-future', 'bw-132'],
+      ['parallel-future', 'bw-136'],
+      ['emperor-time', 'bw-137'],
+      ['silent-majority', 'bw-127'],
+      ['camilla-guardian-coercion', 'bw-101'],
+    ]) {
+      expect((await relatedTheories('/abilities/' + ability)).map((row) => row.path)).toContain(
+        theoryPath(id),
+      )
+    }
     const refs = await theoryReferences('bw-016', 420)
     expect(refs?.chapters.map((l) => l.path)).toContain('/chapters/414')
     const links = await relatedTheories('/abilities/silent-majority')

@@ -1,4 +1,5 @@
-import { evaluateEntry } from '$lib/server/theories/evidence'
+import { theoryArchive } from '$lib/server/theories/archive'
+import { historyAt } from '$lib/server/theories/history'
 import { error, type ServerLoad } from '@sveltejs/kit'
 import { readChapterBounds } from '$lib/server/effectiveLimit'
 import { readSpoilerLimit, parseSpoilerChapter } from '$lib/server/spoiler'
@@ -16,6 +17,7 @@ export const load = (async ({ cookies, url, setHeaders }) => {
   const chapter = Math.min(requested ?? max, max)
   const query = (url.searchParams.get('q') ?? '').trim().slice(0, 100)
   const visible = registryAt(theories, chapter, query)
-  const entries = await Promise.all(visible.map((entry) => evaluateEntry(entry, chapter)))
+  const archive = await theoryArchive()
+  const entries = visible.map((entry) => historyAt(archive, entry, chapter))
   return { max, chapter, query, entries }
 }) satisfies ServerLoad

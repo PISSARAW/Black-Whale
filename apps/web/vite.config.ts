@@ -10,6 +10,9 @@ const require = createRequire(import.meta.url)
 const threeSource = require.resolve('three/src/Three.js')
 
 export default defineConfig(({ isSsrBuild }) => ({
+  define: {
+    'import.meta.env.THEORY_OUTPUT': JSON.stringify(process.env.BLACK_WHALE_WEB_OUTPUT ?? 'build'),
+  },
   test: {
     // Keep complete combat matrices within the memory budget of development machines.
     maxWorkers: 3,

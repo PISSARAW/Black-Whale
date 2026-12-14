@@ -26,6 +26,11 @@ apps/*/vite.config.ts.timestamp-*.mjs
 /output/
 /apps/*/output/
 
+# Archives locales des masters et des sources de rendu.
+/archives/videos/*.tar.zst
+/archives/videos/*.zip
+/archives/videos/*-segments/
+
 # Local audio source and alternate Power Cleaners renders.
 /Boku o kaeru Katsu tame ni.mp3
 /apps/web/demos/sarasa/power-cleaners/clean-change-pink-*.mp4

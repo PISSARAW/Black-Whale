@@ -1,6 +1,7 @@
 <script lang="ts">
   import { locale, link } from '$lib/i18n'
   import { sections } from '$lib/search/sections'
+  import ModelCoverage from './ModelCoverage.svelte'
   import ExternalSources from '$lib/search/ExternalSources.svelte'
   import type { PageData } from './$types'
   let { data }: { data: PageData } = $props()
@@ -36,6 +37,7 @@
         >
         <p>{report.missing.join(' · ')}</p>
       </details>{/if}
+    {#if report.world}<ModelCoverage report={report.world} />{/if}
     <h2>{fr ? 'Entrées visibles dans la recherche' : 'Visible search entries'}</h2>
     <dl>
       {#each keys as key (key)}<div>

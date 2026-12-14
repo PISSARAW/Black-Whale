@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url'
 import { panel, site } from './catalog.mjs'
 
 const targets = new Map(panel.map((item) => [item.id, item]))
-function validUrl(value) {
+export function validUrl(value) {
   if (typeof value !== 'string' || !URL.canParse(value)) return false
   const url = new URL(value)
   return (
@@ -27,7 +27,8 @@ function validate(row) {
     if (row.rank === null && row.url === null) return
     if (!Number.isSafeInteger(row.rank) || row.rank < 1 || !row.url)
       throw Error('Expected a positive rank and URL, or two nulls')
-  } else if (typeof row.supported !== 'boolean' || (row.supported && !row.url))
+  } else if (row.supported === null && row.url) return
+  else if (typeof row.supported !== 'boolean' || (row.supported && !row.url))
     throw Error('Expected a reviewed citation or explicit absence')
 }
 
@@ -46,7 +47,9 @@ export function score(rows) {
       ...key,
       targets: panel.filter((t) => t.locale === locale && t.topic === topic).length,
       observed: 0,
-      ...(row.kind === 'search' ? { first: 0, top10: 0 } : { linked: 0, supported: 0 }),
+      ...(row.kind === 'search'
+        ? { first: 0, top10: 0 }
+        : { linked: 0, supported: 0, pendingReview: 0 }),
     }
     group.observed++
     if (row.kind === 'search') {
@@ -55,6 +58,7 @@ export function score(rows) {
     } else {
       if (row.url) group.linked++
       if (row.supported) group.supported++
+      if (row.supported === null) group.pendingReview++
     }
     groups.set(groupId, group)
   }

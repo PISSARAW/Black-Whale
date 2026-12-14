@@ -1,6 +1,15 @@
 name: Black Whale visibility
 on:
   workflow_dispatch:
+    inputs:
+      campaign:
+        description: External measurement
+        type: choice
+        default: audit
+        options:
+          - audit
+          - sample
+          - full
   schedule:
     - cron: '17 6 * * 1'
   pull_request:
@@ -24,7 +33,7 @@ jobs:
           node-version: 22
       - name: Check chapter coverage and export the bilingual panel
         run: node scripts/visibility/check.mjs --export
-      - run: node --test scripts/visibility/check.test.mjs
+      - run: node --test scripts/visibility/*.test.mjs
       - name: Check deployed chapter links
         if: github.event_name != 'pull_request'
         run: node scripts/visibility/check.mjs --live --export
@@ -35,4 +44,38 @@ jobs:
           path: |
             visibility-report.json
             visibility-panel.json
+          retention-days: 90
+  collect:
+    needs: audit
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      ((github.event_name == 'schedule' && vars.VISIBILITY_WEEKLY == 'true') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.campaign == 'sample' || inputs.campaign == 'full')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    concurrency:
+      group: black-whale-external-visibility
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Collect rankings and answer citations
+        timeout-minutes: 310
+        env:
+          VISIBILITY_SAMPLE: ${{ inputs.campaign == 'sample' }}
+          VISIBILITY_PROVIDERS: ${{ vars.VISIBILITY_PROVIDERS }}
+          VISIBILITY_MAX_REQUESTS: ${{ vars.VISIBILITY_MAX_REQUESTS }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+        run: node scripts/visibility/collect.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-whale-measurements
+          path: 'visibility-results/*.json'
           retention-days: 90

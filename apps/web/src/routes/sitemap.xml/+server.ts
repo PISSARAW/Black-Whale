@@ -13,7 +13,9 @@ import eventCatalogue from '../../../../../data/events/events.json'
 import { SITE_URL } from '$lib/seo/config'
 import { DISCOVERY_ROUTES, GUIDE_PATH } from '$lib/seo/discovery'
 import { escapeXml } from '$lib/seo/xml'
-import { FILMS, filmPath } from '$lib/cinema/catalog'
+import { PUBLISHED_RELEASES } from '$lib/cinema/published.server'
+import { secondaryTrailer } from '$lib/cinema/watch'
+import { FILMS, filmPath, trailerPath } from '$lib/cinema/catalog'
 import { LOCALES, LOCALE_TAGS, localizePath } from '$lib/i18n/config'
 import { PUBLIC_FEATURES } from '$lib/config/features'
 
@@ -29,7 +31,10 @@ const CHARACTER_LASTMOD = maxModified(characterCatalogue)
 const ABILITY_LASTMOD = maxModified(abilityCatalogue)
 const EVENT_LASTMOD = maxModified(eventCatalogue)
 const EDITORIAL_LASTMOD = '2026-11-13'
-const CINEMA_LASTMOD = '2026-12-02'
+const CINEMA_LASTMOD = '2026-12-15'
+const trailerRoutes = FILMS.filter((film) =>
+  secondaryTrailer(film, PUBLISHED_RELEASES[film.slug] ?? {}),
+).map(trailerPath)
 
 const international = new Set([...theoryRoutes(), ...profileRoutes()])
 
@@ -59,7 +64,7 @@ const staticRoutes: SitemapEntry[] = [
     changefreq: 'monthly',
     priority: '0.8',
   })),
-  ...['/cinema', ...FILMS.map(filmPath)].map((path) => ({
+  ...['/cinema', ...FILMS.map(filmPath), ...trailerRoutes].map((path) => ({
     path,
     changefreq: 'weekly',
     priority: '0.7',

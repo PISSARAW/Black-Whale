@@ -1,3 +1,8 @@
+import Trailer from '../../routes/cinema/[film]/trailer/+page.svelte'
+import { load as preview } from '../../routes/cinema/[film]/trailer/+page.server'
+import type { PageData as TrailerData } from '../../routes/cinema/[film]/trailer/$types'
+import { GET as videoMap } from '../../routes/sitemap-video.xml/+server'
+import { GET as feed } from '../../routes/cinema.rss/+server'
 import { existsSync } from 'node:fs'
 import { render } from 'svelte/server'
 import type { Writable } from 'svelte/store'
@@ -12,7 +17,7 @@ import { load as detail } from '../../routes/cinema/[film]/+page.server'
 import { collections, filmPoster, FILMS } from './catalog'
 import { PUBLISHED_RELEASES } from './published.server'
 
-vi.mock('$env/dynamic/private', () => ({ env: {} }))
+vi.mock('$env/dynamic/private', () => ({ env: { CINEMA_TRAILERS_PUBLISHED_AT: '2026-12-01' } }))
 vi.mock('$app/stores', async () => ({ page: (await import('svelte/store')).writable() }))
 vi.mock('$lib/server/effectiveLimit', () => ({
   cinemaLimit: (cookies: { limit?: number }) => cookies.limit,
@@ -30,6 +35,12 @@ async function catalogue(path: string, limit?: number) {
   return render(Index, {
     props: { data: { ...data, spoilerFilter: { limit: limit ?? null } } as IndexData },
   }).body
+}
+
+function loadTrailer(slug: string, url: URL, limit?: number) {
+  return preview({ url, params: { film: slug }, cookies: { limit } } as unknown as Parameters<
+    typeof preview
+  >[0])
 }
 
 describe('Cinema collections', () => {
@@ -54,15 +65,31 @@ describe('Cinema collections', () => {
         } as unknown as Parameters<typeof detail>[0])
         const html = render(Detail, { props: { data: data as FilmData } })
         expect(html.head).toContain('VideoObject')
-        if (release.trailer) {
-          expect(body).toContain('href="' + href + '#trailer"')
+        expect(html.body.match(/<iframe/g)).toHaveLength(1)
+        if (!release.film) throw new Error('Missing primary video')
+        expect(html.body).toContain('/embed/' + release.film.id)
+        ids.add(release.film.id)
+        if (release.trailer || film.trailer) {
+          expect(body).toContain('href="' + href + '/trailer"')
           expect(html.body).toContain('id="trailer"')
-        }
-        for (const video of [release.film, release.trailer]) {
-          if (!video) continue
-          expect(ids.has(video.id)).toBe(false)
-          ids.add(video.id)
-          expect(html.body).toContain('/embed/' + video.id)
+          expect(html.body).toContain('href="' + href + '/trailer"')
+          const trailerUrl = visit(href + '/trailer?t=9')
+          const trailer = await loadTrailer(film.slug, trailerUrl)
+          const rendered = render(Trailer, { props: { data: trailer as TrailerData } })
+          expect(rendered.head).toContain(
+            'rel="canonical" href="' + trailerUrl.origin + trailerUrl.pathname + '"',
+          )
+          expect(rendered.head).toContain('VideoObject')
+          expect(rendered.body).toContain('href="' + href + '"')
+          expect(rendered.body).not.toContain('/embed/' + release.film.id)
+          if (release.trailer) {
+            expect(rendered.body).toContain('/embed/' + release.trailer.id + '?start=9')
+            expect(rendered.head).toContain('/embed/' + release.trailer.id)
+            ids.add(release.trailer.id)
+          } else {
+            expect(rendered.body).toContain('/cinema-media/morenas-game.mp4')
+            expect(rendered.body).toContain('morenas-game.fr.vtt')
+          }
         }
       }
       expect(ids.size).toBe(25)
@@ -70,9 +97,35 @@ describe('Cinema collections', () => {
   )
   it('omits empty collections and restricted trailers at chapter 396', async () => {
     const body = await catalogue('/fr/cinema', 396)
-    expect(body).toContain('/fr/cinema/hisoka-vs-chrollo#trailer')
+    expect(body).toContain('/fr/cinema/hisoka-vs-chrollo/trailer')
     expect(body).not.toContain('meteor-city')
     expect(body).not.toContain('collection-nen')
     expect(body).not.toContain('greed-island')
+  })
+
+  it.each(['silent-majority', 'unknown', 'meteor-city', 'zetsu'])(
+    'rejects duplicate, missing or hidden trailers for %s',
+    async (slug) => {
+      await expect(
+        loadTrailer(
+          slug,
+          visit('/cinema/' + slug + '/trailer'),
+          slug === 'meteor-city' ? 396 : undefined,
+        ),
+      ).rejects.toMatchObject({ status: 404 })
+    },
+  )
+  it('lists the trailer pages separately in the video sitemap and both feeds', async () => {
+    const map = await (await videoMap({} as never)).text()
+    for (const prefix of ['', '/fr']) {
+      const url = visit(prefix + '/cinema.rss')
+      const rss = await (await feed({ url, cookies: {} } as never)).text()
+      for (const slug of ['hisoka-vs-chrollo', 'meteor-city', 'morenas-game']) {
+        const path = url.origin + prefix + '/cinema/' + slug + '/trailer'
+        expect(map).toContain('<loc>' + path + '</loc>')
+        expect(rss).toContain('<link>' + path + '</link>')
+      }
+      expect(rss).not.toContain('silent-majority/trailer')
+    }
   })
 })

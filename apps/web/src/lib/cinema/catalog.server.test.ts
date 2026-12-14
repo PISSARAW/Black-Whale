@@ -28,7 +28,7 @@ describe('Cinema catalogue', () => {
         typeof load
       >[0])
       if (!data || !data.primary) throw new Error('Missing film')
-      const { film, primary, trailer } = data
+      const { film, primary, hasTrailer } = data
       const poster = filmPoster(film)
       expect(existsSync('static' + poster)).toBe(true)
       const title = film.copy[locale].title
@@ -38,14 +38,7 @@ describe('Cinema catalogue', () => {
       expect(
         render(CinemaPlayer, { props: { film, video: primary, title, poster } }).body,
       ).toContain('/embed/' + id)
-      if (slug === 'meteor-city') {
-        if (!trailer) throw new Error('Missing trailer')
-        expect(
-          render(CinemaPlayer, {
-            props: { film, video: { kind: 'youtube', video: trailer, full: false }, title, poster },
-          }).body,
-        ).toContain('/embed/hJgHKQwRj0k')
-      }
+      if (slug === 'meteor-city') expect(hasTrailer).toBe(true)
       if (slug === 'the-crossing')
         expect(schema?.hasPart?.map((part) => part.startOffset)).toEqual([0, 401, 802])
       expect(xml.split('<loc>' + url.href + '</loc>')[1]?.split('</url>')[0]).toContain(

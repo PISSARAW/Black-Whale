@@ -27,6 +27,7 @@
       <h2 class="font-bold text-bw-gold text-base mb-2">BW Admin</h2>
       <a href="/" class="hover:text-bw-gold">Dashboard</a>
       <a href="/analytics" class="hover:text-bw-gold">Fréquentation et usages</a>
+      <a href="/theory-claims" class="hover:text-bw-gold">Revendications</a>
       <a href="/chapters" class="hover:text-bw-gold">Chapters</a>
       <a href="/characters" class="hover:text-bw-gold">Characters</a>
       <a href="/events" class="hover:text-bw-gold">Events</a>

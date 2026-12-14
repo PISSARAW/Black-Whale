@@ -147,6 +147,9 @@
 <section>
   <span>Black Whale 01</span>
   <h1>{title}</h1>
+  <a href={$link('/theories/community?chapter=' + data.chapter)}
+    >{fr ? 'Créateurs, classement et abonnements' : 'Creators, leaderboard and subscriptions'} →</a
+  >
   <a href={$link('/theories/arena?chapter=' + data.chapter)}
     >{fr ? 'Comparer les théories' : 'Compare theories'} →</a
   >
@@ -218,6 +221,11 @@
       >
       <a href={$link('/theories/arena?chapter=' + data.chapter + '&a=' + entry.id)}
         >{fr ? 'Comparer cette théorie' : 'Compare this theory'} →</a
+      >
+      <a
+        href={$link(
+          '/theories/creators/' + entry.creator + '?chapter=' + data.chapter + '#' + entry.id,
+        )}>{fr ? 'Profil, vote et suivi' : 'Profile, vote and follow'} →</a
       >
       {@render revision(entry.current, entry.previous.length + 1, entry)}
       {#if entry.previous.length}

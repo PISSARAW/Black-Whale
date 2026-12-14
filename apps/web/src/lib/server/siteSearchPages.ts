@@ -3,6 +3,11 @@ import type { SearchDocument } from './siteSearchRanking'
 
 const PAGES = [
   [
+    '/theories/community',
+    'Theory creators and leaderboard',
+    'Créateurs et classement des théories',
+  ],
+  [
     '/theories/arena',
     'Theory Arena · Compare fan theories',
     'Theory Arena · Comparer les théories',

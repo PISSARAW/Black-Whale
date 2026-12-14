@@ -739,3 +739,35 @@ model CanonPublication {
   revision    String
   publishedAt DateTime?
 }
+
+model TheoryVote {
+  visitor String
+  edition String
+  support Boolean
+
+  @@id([visitor, edition])
+  @@index([edition, support])
+}
+
+model TheoryFollow {
+  visitor String
+  target  String
+
+  @@id([visitor, target])
+}
+
+model TheoryClaim {
+  id         String    @id @default(uuid())
+  visitor    String
+  edition    String
+  author     String
+  source     String
+  challenge  String    @unique
+  state      String    @default("pending")
+  approved   String?   @unique
+  createdAt  DateTime  @default(now())
+  reviewedAt DateTime?
+
+  @@unique([visitor, edition])
+  @@index([edition, state])
+}

@@ -1,3 +1,4 @@
+import { profileRoutes } from '$lib/server/community/profiles'
 import { journeys, journeyPath } from '$lib/server/journeyCatalog'
 import { guideAlternates, guideLanguages } from '$lib/reading/guideLanguages'
 import { topics, topicPath } from '$lib/server/voyageQuestions'
@@ -30,6 +31,10 @@ const CINEMA_LASTMOD = '2026-12-02'
 const staticRoutes: SitemapEntry[] = [
   { path: '/cite', changefreq: 'weekly', priority: '0.8' },
   ...[
+    '/theories',
+    '/theories/arena',
+    '/theories/community',
+    ...profileRoutes(),
     '/journeys',
     ...journeys.map(journeyPath),
     '/questions',

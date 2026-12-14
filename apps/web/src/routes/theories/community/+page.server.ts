@@ -4,9 +4,9 @@ import { follows } from '$lib/server/community/store'
 
 export const load = (async ({ url, cookies, setHeaders }) => {
   setHeaders(privateHeaders)
-  const { chapter, profiles } = await directory(url, cookies)
+  const { chapter, suffix, profiles } = await directory(url, cookies)
   const targets = await follows(reader(cookies)).catch(() => null)
-  const creators = profiles.map(({ items, ...person }) => ({
+  const creators = profiles.map(({ items, accounts: _accounts, ...person }) => ({
     ...person,
     count: items.length,
     following: targets?.includes('creator/' + person.slug) ?? false,
@@ -18,5 +18,5 @@ export const load = (async ({ url, cookies, setHeaders }) => {
       ),
     )
     .sort((a, b) => b.changed - a.changed)
-  return { chapter, creators, feed, offline: targets === null }
+  return { chapter, suffix, creators, feed, offline: targets === null }
 }) satisfies ServerLoad

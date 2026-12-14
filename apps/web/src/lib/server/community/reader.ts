@@ -1,7 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto'
-import { error, type Cookies } from '@sveltejs/kit'
-import { readChapterBounds } from '../effectiveLimit'
-import { parseSpoilerChapter, readSpoilerLimit } from '../spoiler'
+import type { Cookies } from '@sveltejs/kit'
+import { theoryLimit } from '../theories/readingLimit'
 import { theoryArchive } from '../theories/archive'
 import { profilesAt } from './profiles'
 
@@ -18,13 +17,12 @@ export function reader(cookies: Cookies, create = false) {
 }
 
 export async function directory(url: URL, cookies: Cookies) {
-  const bounds = await readChapterBounds()
-  if (!bounds) error(503, 'Catalogue unavailable')
-  const max = Math.min(readSpoilerLimit(cookies) ?? bounds.last, bounds.last)
-  const requested = parseSpoilerChapter(url.searchParams.get('chapter'))
-  if (url.searchParams.has('chapter') && !requested) error(400, 'Invalid chapter')
-  const chapter = Math.min(max, requested ?? max)
-  return { chapter, profiles: profilesAt(chapter, await theoryArchive()) }
+  const { chapter, latest } = await theoryLimit(url, cookies)
+  return {
+    chapter,
+    suffix: chapter === latest ? '' : '?chapter=' + chapter,
+    profiles: profilesAt(chapter, await theoryArchive()),
+  }
 }
 
 export const privateHeaders = { 'cache-control': 'private, no-store', vary: 'Cookie' }

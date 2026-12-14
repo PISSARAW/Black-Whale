@@ -1,36 +1,38 @@
 <script lang="ts">
   import { locale, link } from '$lib/i18n'
   import Seo from '$lib/components/Seo.svelte'
-  import { absoluteUrl } from '$lib/seo/config'
+  import { creatorMetadata } from '$lib/seo/creator'
   import type { PageData, ActionData } from './$types'
   import '../../community.css'
   let { data, form }: { data: PageData; form: ActionData } = $props()
   const fr = $derived($locale === 'fr')
   const profile = $derived(data.profile)
   const state = $derived(data.state)
-  const title = $derived(
-    profile.author + ' · ' + (fr ? 'Théories du Black Whale' : 'Black Whale theories'),
-  )
+  const meta = $derived(creatorMetadata(profile, $locale))
+  const origins = {
+    publication: { fr: 'D’après la publication', en: 'From the publication' },
+    channel: { fr: 'Chaîne YouTube', en: 'YouTube channel' },
+    declared: { fr: 'Lien indiqué par le créateur', en: 'Shared by the creator' },
+    index: { fr: 'Chaîne trouvée dans un annuaire', en: 'Channel listed in a directory' },
+  }
 </script>
 
-<Seo
-  type="profile"
-  {title}
-  description={title + ' — ' + profile.platform + ' · ' + profile.items[0].title[$locale]}
-  jsonLd={{
-    '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    url: absoluteUrl($link('/theories/creators/' + profile.slug)),
-    mainEntity: { '@type': 'Person', name: profile.author },
-    citation: profile.items.map((item) => item.source.url),
-  }}
-/>
+<Seo {...meta} translateJsonLd={false} />
 <section class="community">
-  <a href={$link('/theories/community?chapter=' + data.chapter)}
+  <a href={$link('/theories/community' + data.suffix)}
     >← {fr ? 'Créateurs et abonnements' : 'Creators and subscriptions'}</a
   >
   <h1>{profile.author}</h1>
   <small>{profile.platform} · Ch. {data.chapter}</small>
+  <p>{meta.description}</p>
+  <small>{profile.topics.map((topic) => topic[$locale]).join(' · ')}</small>
+  <p>
+    <time datetime={profile.first}>{profile.first}</time>
+    {#if profile.last !== profile.first}
+      – <time datetime={profile.last}>{profile.last}</time>{/if}
+    · {profile.publications}
+    {profile.publications === 1 ? 'publication' : 'publications'}
+  </p>
   <p>
     {fr
       ? 'Profil éditorial des publications recensées, y compris les reprises. Les sources externes peuvent contenir des spoilers.'
@@ -38,10 +40,28 @@
   </p>
   <p>
     {profile.items.length}
-    {fr ? 'fiche(s)' : 'entries'} · {profile.confirmed}
+    {fr
+      ? profile.items.length === 1
+        ? 'fiche'
+        : 'fiches'
+      : profile.items.length === 1
+        ? 'entry'
+        : 'entries'} · {profile.confirmed}
     {fr ? 'confirmées' : 'confirmed'} · {profile.refuted}
     {fr ? 'réfutées' : 'refuted'}
   </p>
+  {#if profile.accounts.length}
+    <ul class="accounts">
+      {#each profile.accounts as account}
+        <li>
+          <a href={account.url} rel="noreferrer"
+            >{account.network} {account.alias ?? profile.author} ↗</a
+          >
+          <small>{origins[account.origin][$locale]}</small>
+        </li>
+      {/each}
+    </ul>
+  {/if}
   {#if state}
     <form method="POST">
       <button name="op" value={state.following ? 'unsubscribe' : 'subscribe'}
@@ -81,9 +101,11 @@
           : ''}</small
       >
       <h2>
-        <a href={$link(item.path + '?chapter=' + data.chapter)}>{item.title[$locale]}</a>
+        <a href={$link(item.path + data.suffix)}>{item.title[$locale]}</a>
       </h2>
       <p>{item.summary[$locale]}</p>
+      <small>{fr ? 'Pour évaluer cette piste' : 'Testing this theory'}</small>
+      <p>{item.focus[$locale]}</p>
       <a href={item.source.url} rel="noreferrer"
         >{item.source.originalTitle ?? (fr ? 'Source originale' : 'Original source')} ↗</a
       >

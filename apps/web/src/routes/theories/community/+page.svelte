@@ -1,21 +1,33 @@
 <script lang="ts">
   import { link, locale } from '$lib/i18n'
+  import Seo from '$lib/components/Seo.svelte'
+  import { directoryMetadata } from '$lib/seo/creator'
+  import { foldSearch } from '$lib/search/text'
   import type { PageData } from './$types'
   import '../community.css'
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
   const title = $derived(fr ? 'Créateurs et abonnements' : 'Creators and subscriptions')
+  const meta = $derived(directoryMetadata(data.creators, $locale))
+  let query = $state('')
+  const words = $derived(foldSearch(query).split(' '))
+  const results = $derived(
+    data.creators.filter((c) => {
+      const text = foldSearch(
+        [c.author, c.platform, ...c.aliases, ...c.topics.flatMap((t) => [t.en, t.fr])].join(' '),
+      )
+      return words.every((w) => text.includes(w))
+    }),
+  )
   const ranked = $derived(data.creators.filter((c) => c.rankScore !== null))
   function profile(slug: string) {
-    return $link('/theories/creators/' + slug + '?chapter=' + data.chapter)
+    return $link('/theories/creators/' + slug + data.suffix)
   }
 </script>
 
-<svelte:head><title>{title} · Explore Black Whale</title></svelte:head>
+<Seo {...meta} translateJsonLd={false} />
 <section class="community">
-  <a href={$link('/theories?chapter=' + data.chapter)}
-    >← {fr ? 'Théories de fans' : 'Fan theories'}</a
-  >
+  <a href={$link('/theories' + data.suffix)}>← {fr ? 'Théories de fans' : 'Fan theories'}</a>
   <h1>{title}</h1>
   <small>Black Whale 01 · Ch. {data.chapter}</small>
   <h2>{fr ? 'Mon fil' : 'My feed'} · {data.feed.length}</h2>
@@ -58,16 +70,33 @@
   {#if !ranked.length}<p>
       {fr ? 'Aucun profil ne remplit encore ce critère.' : 'No profile meets this threshold yet.'}
     </p>{/if}
-  <h2>{fr ? 'Répertoire des créateurs' : 'Creator directory'} · {data.creators.length}</h2>
+  <h2>
+    {fr ? 'Répertoire des créateurs' : 'Creator directory'} ·
+    <span aria-live="polite">{results.length}</span>
+  </h2>
+  <label
+    >{fr ? 'Nom, pseudo, plateforme ou sujet' : 'Name, handle, platform or topic'}
+    <input type="search" bind:value={query} /></label
+  >
   <div class="directory">
-    {#each data.creators as creator}
+    {#each results as creator}
       <a href={profile(creator.slug)}>
         <strong>{creator.author}</strong><small
           >{creator.platform} · {creator.count}
-          {fr ? 'fiche(s)' : 'entries'}
+          {fr
+            ? creator.count === 1
+              ? 'fiche'
+              : 'fiches'
+            : creator.count === 1
+              ? 'entry'
+              : 'entries'}
           {creator.following ? '★' : ''}</small
         >
+        {#if creator.aliases.length}<small>{creator.aliases.join(' · ')}</small>{/if}
+        <small>{creator.topics.map((t) => t[$locale]).join(' · ')}</small>
       </a>
+    {:else}
+      <p>{fr ? 'Aucun profil trouvé.' : 'No profiles found.'}</p>
     {/each}
   </div>
 </section>

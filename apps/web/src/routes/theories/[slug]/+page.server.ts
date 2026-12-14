@@ -1,3 +1,4 @@
+import { perspectives } from '$lib/server/theories/international'
 import { theoryReferences } from '$lib/server/theories/connections'
 import { error, type ServerLoad } from '@sveltejs/kit'
 import { mysteryLinks } from '$lib/server/theories/mysteries'
@@ -18,6 +19,7 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
   if (!entry) error(404, 'Theory unavailable')
   const source = entry.current.sources[0]
   return {
+    comparison: perspectives(entry.id, chapter),
     entry: historyAt(await theoryArchive(), entry, chapter),
     chapter,
     path: theoryPath(entry.id),

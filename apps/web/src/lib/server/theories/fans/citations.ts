@@ -46,14 +46,28 @@ cite(['bw-008'], {
     en: 'Barrigen’s death anchors the attack but cannot identify Sakata by itself.',
   },
 })
-cite(['bw-010', 'bw-011', 'bw-012', 'bw-013', 'bw-014', 'bw-056', 'bw-057', 'bw-058'], {
-  eventId: 'ch-401-longhi-offers-kurapika-a-binding-alliance',
-  effect: 'context',
-  reason: {
-    fr: 'Longhi expose ses soupçons sur Beyond. Son témoignage ne prouve aucune filiation précise.',
-    en: 'Longhi outlines her suspicions about Beyond without proving a specific lineage.',
+cite(
+  [
+    'bw-010',
+    'bw-011',
+    'bw-012',
+    'bw-013',
+    'bw-014',
+    'bw-056',
+    'bw-057',
+    'bw-058',
+    'bw-129',
+    'bw-134',
+  ],
+  {
+    eventId: 'ch-401-longhi-offers-kurapika-a-binding-alliance',
+    effect: 'context',
+    reason: {
+      fr: 'Longhi expose ses soupçons sur Beyond. Son témoignage ne prouve aucune filiation précise.',
+      en: 'Longhi outlines her suspicions about Beyond without proving a specific lineage.',
+    },
   },
-})
+)
 cite(['bw-013'], {
   eventId: 'ch-412-beyond-meets-judge-cleapatro',
   effect: 'context',
@@ -94,7 +108,7 @@ cite(['bw-022', 'bw-027', 'bw-048', 'bw-080'], {
     en: 'The hunt is underway. Future alliances and the order of fights remain unknown.',
   },
 })
-cite(['bw-023', 'bw-083'], {
+cite(['bw-023', 'bw-083', 'bw-137'], {
   eventId: 'ch-369-the-limits-of-emperor-time-are-spelled-out',
   effect: 'context',
   reason: {
@@ -388,4 +402,20 @@ cite(['bw-092'], {
 
 for (const { ids, citation } of videoScenes) cite(ids, citation)
 
+cite(['bw-132', 'bw-136'], {
+  eventId: 'ch-417-benjamin-stages-tserriednich-s-execution-and-detains-his-guards',
+  effect: 'context',
+  reason: {
+    fr: 'Benjamin organise l’exécution. Ce que voient les témoins suffit-il à établir la mort du prince ?',
+    en: 'Benjamin stages the execution. Is what the witnesses see enough to establish the prince’s death?',
+  },
+})
+cite(['bw-132', 'bw-136'], {
+  eventId: 'ch-418-tserriednich-watches-benjamin-execute-his-predicted-double',
+  effect: 'context',
+  reason: {
+    fr: 'Le prince observe Benjamin exécuter son double. La scène montre sa survie sans isoler le rôle du Zetsu.',
+    en: 'The prince watches Benjamin execute his double. This shows he survived but does not isolate the role of Zetsu.',
+  },
+})
 export { citations }

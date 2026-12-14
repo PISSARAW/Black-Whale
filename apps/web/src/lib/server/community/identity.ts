@@ -1,3 +1,4 @@
+import { channels as internationalChannels } from '../theories/internationalVideos'
 import type { Revision } from '../theories/registry'
 
 type Source = Revision['sources'][number]
@@ -135,7 +136,7 @@ const forum = new Map([
 ])
 
 export function accountsFor({ author, platform: network, url }: Source): Account[] {
-  if (network === 'YouTube') return channels.get(author) ?? []
+  if (network === 'YouTube') return youtubeAccounts(author)
   if (network === 'Reddit' && /^[a-zA-Z0-9_-]{1,20}$/.test(author))
     return [
       {
@@ -164,4 +165,16 @@ export function accountsFor({ author, platform: network, url }: Source): Account
       ]
   }
   return []
+}
+
+function youtubeAccounts(author: string): Account[] {
+  const channel = internationalChannels.get(author)
+  if (!channel) return channels.get(author) ?? []
+  return [
+    {
+      network: 'YouTube',
+      url: 'https://www.youtube.com/channel/' + channel.channelId,
+      origin: 'channel',
+    },
+  ]
 }

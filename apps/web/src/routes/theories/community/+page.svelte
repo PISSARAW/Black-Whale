@@ -1,4 +1,5 @@
 <script lang="ts">
+  import International from './International.svelte'
   import { link, locale } from '$lib/i18n'
   import Seo from '$lib/components/Seo.svelte'
   import { directoryMetadata } from '$lib/seo/creator'
@@ -30,12 +31,13 @@
   <a href={$link('/theories' + data.suffix)}>← {fr ? 'Théories de fans' : 'Fan theories'}</a>
   <h1>{title}</h1>
   <small>Black Whale 01 · Ch. {data.chapter}</small>
+  <International videos={data.videos} suffix={data.suffix} />
   <h2>{fr ? 'Mon fil' : 'My feed'} · {data.feed.length}</h2>
   {#if data.offline}<p role="alert">
       {fr ? 'Abonnements momentanément indisponibles.' : 'Subscriptions temporarily unavailable.'}
     </p>
   {:else}
-    {#each data.feed as item}
+    {#each data.feed as item (item.id)}
       <article>
         <small
           >{item.source.author} · Ch. {item.changed}
@@ -59,7 +61,7 @@
       : 'Share of confirmed theories among settled predictions, with at least three outcomes per profile. Votes are excluded.'}
   </p>
   <ol>
-    {#each ranked as creator}
+    {#each ranked as creator (creator.slug)}
       <li>
         <a href={profile(creator.slug)}>{creator.author}</a> · {Math.round(
           (creator.rankScore ?? 0) * 100,
@@ -79,7 +81,7 @@
     <input type="search" bind:value={query} /></label
   >
   <div class="directory">
-    {#each results as creator}
+    {#each results as creator (creator.slug)}
       <a href={profile(creator.slug)}>
         <strong>{creator.author}</strong><small
           >{creator.platform} · {creator.count}

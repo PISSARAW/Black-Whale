@@ -1,3 +1,4 @@
+import { discussionFor } from '$lib/server/theories/xDiscussion'
 import { parsePathname } from '$lib/i18n/config'
 import { perspectives } from '$lib/server/theories/international'
 import { theoryReferences } from '$lib/server/theories/connections'
@@ -20,6 +21,7 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
   if (!entry) error(404, 'Theory unavailable')
   const source = entry.current.sources[0]
   return {
+    discussion: discussionFor(entry.id, chapter, source.url),
     comparison: perspectives(entry.id, chapter),
     entry: historyAt(await theoryArchive(), entry, chapter),
     chapter,

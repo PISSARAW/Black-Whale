@@ -1,4 +1,5 @@
 <script lang="ts">
+  import TheoryDiscussion from '$lib/components/TheoryDiscussion.svelte'
   import FollowProject from '$lib/components/FollowProject.svelte'
   import TheoryLanguages from '$lib/components/TheoryLanguages.svelte'
   import CitableAnswers from '$lib/components/CitableAnswers.svelte'
@@ -221,6 +222,7 @@
       >{fr ? 'Dossier dans le registre' : 'View in the registry'} →</a
     >
   </footer>
+  <TheoryDiscussion posts={data.discussion} />
   <FollowProject placement="theories" />
 </article>
 

@@ -3,6 +3,11 @@ import type { SearchDocument } from './siteSearchRanking'
 
 const PAGES = [
   [
+    '/theories/backtest',
+    'Fan theories · Prediction accuracy and calibration',
+    'Théories de fans · Fiabilité et calibration des prédictions',
+  ],
+  [
     '/theories/community',
     'Theory creators and leaderboard',
     'Créateurs et classement des théories',

@@ -16,6 +16,7 @@
     "test:online-ui": "svelte-kit sync && node scripts/check-fighting-online.mjs",
     "test:arena-ui": "node scripts/check-arena-techniques.mjs",
     "build": "vite build && node scripts/build-theory-history.mjs",
+    "theories:freeze": "node scripts/build-theory-history.mjs --freeze",
     "dev": "vite dev --port 3000",
     "preview": "vite preview",
     "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",

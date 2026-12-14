@@ -150,6 +150,9 @@
   <a href={$link('/theories/community?chapter=' + data.chapter)}
     >{fr ? 'Créateurs, classement et abonnements' : 'Creators, leaderboard and subscriptions'} →</a
   >
+  <a href={$link('/theories/backtest?chapter=' + data.chapter)}
+    >{fr ? 'Évaluer les prédictions' : 'Evaluate predictions'} →</a
+  >
   <a href={$link('/theories/arena?chapter=' + data.chapter)}
     >{fr ? 'Comparer les théories' : 'Compare theories'} →</a
   >

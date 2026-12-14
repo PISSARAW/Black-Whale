@@ -1,0 +1,233 @@
+<script lang="ts">
+  import { link, locale } from '$lib/i18n'
+  import type { PageData } from './$types'
+  import '../community.css'
+  let { data }: { data: PageData } = $props()
+  const fr = $derived($locale === 'fr')
+  const title = $derived(fr ? 'Fiabilité des prédictions' : 'Prediction reliability')
+  const format = $derived(new Intl.NumberFormat($locale, { maximumFractionDigits: 4 }))
+  function number(value: number | null) {
+    return value === null ? '—' : format.format(value)
+  }
+  function href(id: string, chapter: number) {
+    return $link('/theories?chapter=' + chapter + '&q=' + id + '#' + id)
+  }
+</script>
+
+<svelte:head><title>{title} · Explore Black Whale</title></svelte:head>
+{#snippet results(metric: PageData['frozen'], recorded: boolean)}
+  {#if metric.count}
+    <p>
+      {metric.count}
+      {fr ? 'prédiction(s) évaluée(s)' : 'prediction(s) evaluated'} · Brier {number(metric.brier)}
+      {#if recorded}
+        · {fr ? 'Brier ajusté' : 'Adjusted Brier'} {number(metric.adjustedBrier)}{/if}
+    </p>
+    <table>
+      <caption>{fr ? 'Calibration par score initial' : 'Calibration by initial score'}</caption>
+      <thead
+        ><tr
+          ><th>Score</th><th>{fr ? 'Confirmations' : 'Confirmed'}</th><th
+            >{fr ? 'Fréquence observée' : 'Observed rate'}</th
+          ></tr
+        ></thead
+      >
+      <tbody
+        >{#each metric.bands as band}
+          <tr
+            ><td>{band.score}/100</td><td>{band.hits}/{band.count}</td><td
+              >{number(band.observed)} %</td
+            ></tr
+          >
+        {/each}</tbody
+      >
+    </table>
+    <h3>{fr ? 'Du plus grand écart au plus petit' : 'Largest errors first'}</h3>
+    {#each metric.results as row}
+      <article>
+        <a href={href(row.id, row.resolved)}>{row.title[$locale]}</a> · V{row.version}
+        <p>
+          Ch. {row.chapter} · {row.score}/100
+          {#if recorded}({fr ? 'ajusté' : 'adjusted'} {number(row.adjusted)}){/if}
+          → Ch. {row.resolved} · {row.outcome
+            ? fr
+              ? 'Confirmée'
+              : 'Confirmed'
+            : fr
+              ? 'Réfutée'
+              : 'Refuted'}
+        </p>
+        <small>{fr ? 'Erreur quadratique' : 'Squared error'} · {number(row.loss)}</small>
+        {#each row.reasons as reason}
+          <p><a href={$link(reason.href)}>Ch. {reason.chapter}</a> · {reason.reason[$locale]}</p>
+        {/each}
+      </article>
+    {/each}
+  {:else}
+    <p>
+      {recorded
+        ? fr
+          ? 'Aucun score enregistré avant une révélation ne peut encore être évalué.'
+          : 'No recorded forecast has a later outcome yet.'
+        : fr
+          ? 'Aucun verdict avec un score antérieur reconstitué.'
+          : 'No outcomes with earlier reconstructed scores.'}
+    </p>
+  {/if}
+{/snippet}
+<section class="community">
+  <a href={$link('/theories?chapter=' + data.chapter)}
+    >← {fr ? 'Théories de fans' : 'Fan theories'}</a
+  >
+  <h1>{title}</h1>
+  {#if data.max >= 359}
+    <form method="get" action={$link('/theories/backtest')}>
+      <label
+        >{fr ? 'Jusqu’au chapitre' : 'Through chapter'}
+        <input
+          type="number"
+          min="359"
+          max={data.max}
+          name="chapter"
+          value={data.chapter}
+          required
+        /></label
+      >
+      <button>{fr ? 'Recalculer' : 'Recalculate'}</button>
+    </form>
+  {/if}
+  <div class="stats">
+    <div><b>{data.total}</b>{fr ? 'Versions visibles' : 'Visible versions'}</div>
+    <div><b>{data.scored}</b>{fr ? 'Ouvertes avec score' : 'Open and scored'}</div>
+    <div><b>{data.unrated}</b>{fr ? 'Sans score actuel' : 'Currently unscored'}</div>
+    <div><b>{data.settled}</b>{fr ? 'Verdicts stables' : 'Stable outcomes'}</div>
+  </div>
+  {#if data.disputed || data.inactive || data.changed}
+    <p>
+      {fr ? 'Verdicts révisés exclus' : 'Reversed outcomes excluded'} · {data.disputed} · {fr
+        ? 'Versions remplacées sans verdict'
+        : 'Superseded without outcome'} · {data.inactive} · {fr
+        ? 'Empreintes modifiées'
+        : 'Changed signatures'} · {data.changed}
+    </p>
+  {/if}
+  <h2>{fr ? 'Prédictions enregistrées' : 'Recorded predictions'}</h2>
+  <p>
+    {fr
+      ? 'Chaque version compte une fois. Le score doit avoir été enregistré avant le chapitre du verdict.'
+      : 'Each version counts once. The score must have been recorded before the chapter that settles it.'}
+  </p>
+  {@render results(data.frozen, true)}
+  <details>
+    <summary>{fr ? 'Comment interpréter les mesures ?' : 'How to interpret these numbers'}</summary>
+    <p>
+      {fr
+        ? 'Pour ce test, un score de 60/100 est traité comme une estimation de 0,60. Le score de Brier mesure la moyenne des erreurs au carré. Plus il est bas, mieux c’est. Prédire systématiquement 50/100 donne 0,25.'
+        : 'For this test, 60/100 is treated as an estimate of 0.60. The Brier score averages squared errors. Lower is better. Always predicting 50/100 gives 0.25.'}
+    </p>
+    <p>
+      {fr
+        ? 'La fréquence observée regroupe les confirmations par score. Pour ajuster les nouvelles estimations, le score initial pèse autant que dix résultats. Seuls les verdicts déjà connus pour le même score participent au calcul. Les petits groupes restent fragiles. Cet essai ne modifie pas les fiches publiques.'
+        : 'Observed rates group confirmations by score. For new estimates, the initial score carries the weight of ten results. Only outcomes already known for that score enter the adjustment. Small groups are uncertain. This experiment leaves public scores unchanged.'}
+    </p>
+  </details>
+  <h2>{fr ? 'Reconstitution historique' : 'Historical replay'}</h2>
+  <p>
+    {fr
+      ? 'Le barème actuel est rejoué chapitre par chapitre. Le premier score disponible avant le verdict sert au test. Cette simulation ne prouve pas ce que le moteur savait à l’époque.'
+      : 'Today’s scoring rules are replayed chapter by chapter. The test uses the first available score before the outcome. This simulation cannot establish what the engine knew at the time.'}
+  </p>
+  {@render results(data.replay, false)}
+  {#if data.abstentions.length}
+    <h3>
+      {fr ? 'Verdicts sans score préalable' : 'Outcomes without a prior score'} · {data.abstentions
+        .length}
+    </h3>
+    <p>
+      {fr
+        ? 'Ces abstentions sont exclues du calcul des erreurs.'
+        : 'These abstentions are excluded from error calculations.'}
+    </p>
+    {#each data.abstentions as item}
+      <article>
+        <a href={href(item.id, item.chapter)}>{item.title[$locale]}</a> · V{item.version}
+        <small
+          >{item.outcome ? (fr ? 'Confirmée' : 'Confirmed') : fr ? 'Réfutée' : 'Refuted'} · Ch. {item.chapter}</small
+        >
+        {#each item.reasons as reason}<p>
+            <a href={$link(reason.href)}>Ch. {reason.chapter}</a> · {reason.reason[$locale]}
+          </p>{/each}
+      </article>
+    {/each}
+  {/if}
+  <h2>{fr ? 'Prédictions en attente' : 'Pending predictions'}</h2>
+  {#each data.pending as item}
+    <article>
+      <a href={href(item.id, data.chapter)}>{item.title[$locale]}</a> · V{item.version}
+      <p>
+        {fr ? 'Score actuel' : 'Current score'} · {item.score === null ? '—' : item.score + '/100'}
+      </p>
+      {#if item.first}<small
+          >{fr ? 'Premier score reconstitué' : 'First replay score'} · Ch. {item.first.chapter} · {item
+            .first.score}/100</small
+        >{/if}
+      {#if item.forecast}
+        <small
+          >{fr ? 'Enregistré' : 'Recorded'} · Ch. {item.forecast.chapter} · {item.forecast
+            .score}/100 · {fr ? 'Ajusté' : 'Adjusted'}
+          {number(item.forecast.adjusted)}/100 · {item.forecast.training}
+          {fr ? 'résultat(s) antérieur(s)' : 'prior result(s)'}</small
+        >
+      {:else}<small
+          >{fr
+            ? 'Aucun enregistrement à ce chapitre.'
+            : 'No forecast recorded by this chapter.'}</small
+        >{/if}
+    </article>
+  {:else}<p>
+      {fr
+        ? 'Aucune prédiction ouverte avec un score à ce chapitre.'
+        : 'No open scored predictions at this chapter.'}
+    </p>{/each}
+</section>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 0.8rem;
+  }
+  .stats div {
+    padding: 1rem;
+    border: 1px solid var(--line-subtle);
+    border-radius: 0.5rem;
+  }
+  b {
+    display: block;
+    color: var(--accent-gold-bright);
+    font-size: 2rem;
+    font-family: var(--font-display);
+  }
+  input {
+    font: inherit;
+    background: var(--surface-void);
+    color: inherit;
+    border: 1px solid var(--text-muted);
+    padding: 0.5rem;
+    border-radius: 0.4rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  th,
+  td {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  caption {
+    text-align: left;
+    color: var(--text-secondary);
+  }
+</style>

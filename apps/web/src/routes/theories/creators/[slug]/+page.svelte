@@ -33,6 +33,14 @@
   )
 </script>
 
+<svelte:head>
+  <link
+    rel="alternate"
+    type="text/markdown"
+    href={$link('/theories/creators/' + profile.slug + '/source.md' + data.suffix)}
+  />
+</svelte:head>
+
 <Seo image={kit.card} imageAlt={kit.alt} {...meta} translateJsonLd={false} />
 <section class="community">
   <a href={$link('/theories/community' + data.suffix)}

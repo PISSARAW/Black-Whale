@@ -20,7 +20,7 @@ describe('public creator pages', () => {
   it('includes all primary publications once and never exposes a future profile', async () => {
     const archive = await theoryArchive()
     const rows = profilesAt(420, archive)
-    expect(rows.flatMap((r) => r.items)).toHaveLength(86)
+    expect(rows.flatMap((r) => r.items)).toHaveLength(theories.length)
     const hidden = rows.find((p) => p.author === 'RVANIME')!
     expect(profilesAt(409, archive).some((p) => p.slug === hidden.slug)).toBe(false)
     const event = {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FollowProject from '$lib/components/FollowProject.svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { link, locale } from '$lib/i18n'
   import { absoluteUrl } from '$lib/seo/config'
@@ -66,6 +67,7 @@
         href={youtubeWatch(primary.video.id, data.start)}>{copy.youtube} ↗</a
       >
     {/if}
+    <FollowProject placement="film" />
   {:else}
     <img class="cinema-project-cover" src={filmPoster(film)} alt="" width="1200" height="675" />
   {/if}

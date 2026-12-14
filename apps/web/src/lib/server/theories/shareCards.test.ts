@@ -21,6 +21,7 @@ describe('public share assets', () => {
     expect(art.startsWith('iVBOR')).toBe(true)
     expect(profiles.map((p) => p.author)).toEqual(
       expect.arrayContaining([
+        'BlackWhale01',
         'Gouste',
         'Nrick21',
         'The Hunter Society',

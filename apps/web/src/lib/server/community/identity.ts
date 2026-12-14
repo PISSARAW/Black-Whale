@@ -21,6 +21,7 @@ function channel(handle: string): Account[] {
 
 // Editorial references only. Account ownership is checked separately by the claims workflow.
 const channels = new Map<string, Account[]>([
+  ['BlackWhale01', channel('@BlackWhale01x')],
   ['Nrick21', channel('@nrick21')],
   ['Gouste', channel('@goustee')],
   ['Yollix', channel('@yollix4')],

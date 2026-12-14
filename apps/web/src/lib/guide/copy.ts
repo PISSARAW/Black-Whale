@@ -41,7 +41,7 @@ export const guideCopy = {
     video: 'Vidéo',
     trailer: 'Bande-annonce',
     localTrailer: 'Bande-annonce sur Black Whale',
-    transcript: 'Transcription et sous-titres anglais',
+    transcript: 'Transcription et sous-titres français et anglais',
     manga: 'Chapitres du manga',
     readerLimit:
       'Les inventaires détaillés contiennent des spoilers. Ils sont masqués tant que la limite de lecture est active et inférieure au dernier chapitre du catalogue.',
@@ -89,7 +89,7 @@ export const guideCopy = {
     video: 'Video',
     trailer: 'Trailer',
     localTrailer: 'Trailer on Black Whale',
-    transcript: 'English transcript and captions',
+    transcript: 'Transcript and captions in English and French',
     manga: 'Manga chapters',
     readerLimit:
       'The detailed inventories contain spoilers. They are hidden while your reading limit is below the latest catalogue chapter.',

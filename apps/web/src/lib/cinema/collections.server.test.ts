@@ -66,6 +66,13 @@ describe('Cinema collections', () => {
         const html = render(Detail, { props: { data: data as FilmData } })
         expect(html.head).toContain('VideoObject')
         expect(html.body.match(/<iframe/g)).toHaveLength(1)
+        if (film.slug === 'morenas-game') {
+          expect(html.body).toContain('/cinema/subtitles/niveau-zero.fr.vtt')
+          expect(html.body).toContain('/cinema/subtitles/niveau-zero.en.vtt')
+          expect(html.head).toContain(locale === 'fr' ? 'Borksen a disparu' : 'Borksen')
+          expect(html.body).toContain('?t=5#watch')
+          expect(html.head).toContain('"transcript":')
+        } else expect(html.body).not.toContain('id="transcript"')
         if (!release.film) throw new Error('Missing primary video')
         expect(html.body).toContain('/embed/' + release.film.id)
         ids.add(release.film.id)
@@ -87,7 +94,8 @@ describe('Cinema collections', () => {
             expect(rendered.head).toContain('/embed/' + release.trailer.id)
             ids.add(release.trailer.id)
           } else {
-            expect(rendered.body).toContain('/cinema-media/morenas-game.mp4')
+            expect(rendered.body).toContain('/cinema-media/morenas-game.mp4#t=9')
+            expect(rendered.body).toContain('id="transcript"')
             expect(rendered.body).toContain('morenas-game.fr.vtt')
           }
         }

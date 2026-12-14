@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Transcript from '$lib/cinema/Transcript.svelte'
   import VideoSeo from '$lib/cinema/VideoSeo.svelte'
   import { link, locale } from '$lib/i18n'
   import CinemaPlayer from '$lib/cinema/CinemaPlayer.svelte'
@@ -16,7 +17,7 @@
   let metadata = $derived(videoMetadata(options))
 </script>
 
-<VideoSeo {film} {video} path={trailerPath(film)} />
+<VideoSeo transcript={data.transcript} {film} {video} path={trailerPath(film)} />
 <div class="cinema-container cinema-detail">
   <a class="cinema-text-link" href={$link('/cinema')}>← {copy.back}</a>
   <header class="cinema-detail-title">
@@ -33,5 +34,13 @@
     >
   {/if}
   <p>{metadata.description}</p>
+  {#if data.transcript}
+    <Transcript
+      {film}
+      path={trailerPath(film)}
+      local={video.kind === 'trailer'}
+      cues={data.transcript}
+    />
+  {/if}
   <p class="cinema-notice">{copy.notice}</p>
 </div>

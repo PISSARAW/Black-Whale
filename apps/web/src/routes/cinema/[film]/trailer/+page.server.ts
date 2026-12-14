@@ -1,3 +1,5 @@
+import { parsePathname } from '$lib/i18n/config'
+import { videoTranscript } from '$lib/cinema/transcript.server'
 import { error } from '@sveltejs/kit'
 import { readableFilms } from '$lib/cinema/catalog'
 import { cinemaReleases, localTrailerDate } from '$lib/cinema/releases.server'
@@ -11,5 +13,10 @@ export const load: PageServerLoad = async ({ params, url, cookies }) => {
   const releases = await cinemaReleases()
   const video = secondaryTrailer(film, releases[film.slug] ?? {}, localTrailerDate())
   if (!video) error(404, 'Trailer not found')
-  return { film, video, start: startAt(video, url.searchParams.get('t')) }
+  return {
+    film,
+    video,
+    transcript: videoTranscript(film, video, parsePathname(url.pathname).locale),
+    start: startAt(video, url.searchParams.get('t'), film.trailer?.seconds),
+  }
 }

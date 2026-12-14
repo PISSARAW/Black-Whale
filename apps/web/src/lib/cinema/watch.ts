@@ -44,12 +44,10 @@ export function watchPages(film: Film, release: YouTubeRelease, date?: string) {
   return pages
 }
 
-export function startAt(video: WatchVideo | null, value: string | null): number {
-  if (video?.kind !== 'youtube') return 0
+export function startAt(video: WatchVideo | null, value: string | null, localDuration = 0): number {
+  const duration = video?.kind === 'youtube' ? durationSeconds(video.video.duration) : localDuration
   const seconds = Number(value)
-  return Number.isInteger(seconds) && seconds > 0 && seconds < durationSeconds(video.video.duration)
-    ? seconds
-    : 0
+  return Number.isInteger(seconds) && seconds > 0 && seconds < duration ? seconds : 0
 }
 
 type VideoDescription = { film: Film; video: WatchVideo; locale: Locale; path?: string }

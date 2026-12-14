@@ -20,6 +20,7 @@
   const groups = $derived([
     { title: fr ? 'Personnages' : 'Characters', links: data.references?.characters },
     { title: fr ? 'Capacités de Nen' : 'Nen abilities', links: data.references?.abilities },
+    { title: fr ? 'Événements cités' : 'Cited events', links: data.references?.events },
     { title: fr ? 'Chapitres cités' : 'Cited chapters', links: data.references?.chapters },
   ])
   const authorPath = $derived(data.profile + (data.historical ? chapter : ''))
@@ -56,6 +57,11 @@
 </script>
 
 <svelte:head>
+  <link
+    rel="describedby"
+    type="application/ld+json"
+    href={$link('/theories/graph.jsonld' + suffix)}
+  />
   <link rel="alternate" type="text/markdown" href={$link(data.path + '/source.md' + suffix)} />
 </svelte:head>
 

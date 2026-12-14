@@ -92,6 +92,7 @@ ${labels.attribution}
 ${links(DISCOVERY_ROUTES.indexes)}
 - ${markdownLink(locale === 'fr' ? '12 langues' : '12 languages', localizedUrl('/black-whale', locale))}
 ${links(DISCOVERY_ROUTES.analyses)}
+- ${markdownLink(locale === 'fr' ? 'Graphe des théories (JSON-LD)' : 'Theory graph (JSON-LD)', localizedUrl('/theories/graph.jsonld', locale))}
 - ${markdownLink(locale === 'fr' ? 'Fiches de fans (Markdown)' : 'Fan theories and creators (Markdown)', localizedUrl('/theories/sources.md', locale))}
 - ${markdownLink(locale === 'fr' ? 'Catalogue (JSON)' : 'Fan theories (JSON)', localizedUrl('/theories/catalog.json', locale))}
 - ${markdownLink(locale === 'fr' ? 'Théories (RSS)' : 'Theories (RSS)', localizedUrl('/theories/feed.xml', locale))}

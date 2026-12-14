@@ -267,3 +267,19 @@ Creator answers show up to three examples in source-date order and count
 distinct publication URLs separately from theory entries. These counts apply
 to the visible catalogue only. A publication credit does not establish who
 first proposed the theory. No visitor state or plausibility score is used.
+
+## Exploring the theory knowledge graph
+
+Use `/theories/graph.jsonld` or `/fr/theories/graph.jsonld` for the localized
+Schema.org graph. The public JSON catalogue, Markdown directory, llms.txt and
+HTML pages point to this export. The optional chapter query and reading cookie
+apply before graph construction. Internal IDs in a historical snapshot carry
+the same chapter ceiling. The graph omits votes, verdicts and scores.
+
+Index the entries in `@graph` by `@id`. A creator collection groups theory
+articles with `hasPart`. Each article links to characters and abilities through
+`about`, to visible scenes through `mentions`, and to source works and chapters
+through `citation`. A cited work identifies the creator of the publication.
+The publication key combines platform, author, date and URL so that a shared
+forum thread can carry several credits. Dates alone do not establish priority.
+A scene link supplies context without claiming the hypothesis is true.

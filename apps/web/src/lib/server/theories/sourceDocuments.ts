@@ -76,6 +76,10 @@ export const sourceIndex: RequestHandler = async ({ url, cookies }) => {
       fr ? 'Questions et réponses (JSON)' : 'Questions and answers (JSON)',
       data.answers,
     ),
+    markdownLink(
+      fr ? 'Graphe de connaissances (JSON-LD)' : 'Knowledge graph (JSON-LD)',
+      data.graph,
+    ),
     ...data.creators.flatMap((p) => [
       '## ' + markdownLink(p.name + ' · ' + p.platform, p.markdown),
       groups.get(p.slug)!.join('\n'),
@@ -153,7 +157,7 @@ export const theorySource: RequestHandler = async ({ url, cookies, params }) => 
   ]
   for (const h of current.hypotheses)
     lines.push('### ' + text(h.claim[locale]), text(h.test[locale]))
-  const refs = await theoryReferences(id, chapter)
+  const refs = await theoryReferences(id, chapter, locale)
   const related = [
     ...Object.values(refs ?? {})
       .flat()

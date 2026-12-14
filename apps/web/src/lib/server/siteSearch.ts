@@ -7,6 +7,7 @@ import type { SearchIntent, SearchResponse } from '$lib/search/types'
 import { normalizeSearchIntent } from './siteSearchFacets'
 import {
   exactTitle,
+  partialAlias,
   rankSearchDocuments,
   visibleSearchDocuments,
   type SearchDocument,
@@ -49,6 +50,12 @@ function resolvedIntent(
   if (resolved.kind === 'event' && question.kind !== 'event') resolved.kind = 'all'
   return resolved
 }
+function resolvedMatch(visible: SearchDocument[], query: string) {
+  const exact = visible.find((doc) => exactTitle(doc, query))
+  if (exact) return exact.id.startsWith('question:') ? 'literal' : 'exact'
+  return visible.some((doc) => partialAlias(doc, query)) ? 'literal' : 'none'
+}
+
 export function createSiteSearch(ports: {
   catalogue: () => Promise<{ documents: SearchDocument[]; latestChapter: number }>
   interpret: (query: string, locale: Locale) => Promise<SearchIntent | null>
@@ -64,23 +71,25 @@ export function createSiteSearch(ports: {
             (doc) => doc.chapter !== null && doc.chapter >= since,
           )
     const normalized = foldSearch(context.query)
-    const exact = visible.find((doc) => exactTitle(doc, normalized))
+    const match = resolvedMatch(visible, normalized)
+    const interpret = context.semantic && match === 'none'
     let intent: SearchIntent | null = null
-    if (context.semantic && !exact) {
+    if (interpret) {
       intent = await ports.interpret(context.query, context.locale)
     }
     return {
       ...rankSearchDocuments(visible, {
         query: context.query,
         locale: context.locale,
-        intent: exact?.id.startsWith('question:')
-          ? { kind: 'all', category: 'none', terms: [normalized] }
-          : resolvedIntent(context, intent, question),
+        intent:
+          match === 'literal'
+            ? { kind: 'all', category: 'none', terms: [normalized] }
+            : resolvedIntent(context, intent, question),
         section: context.section,
         chapterRange: since !== undefined,
         offset: context.offset,
       }),
-      mode: intent ? 'ai' : context.semantic && !exact ? 'fallback' : 'literal',
+      mode: intent ? 'ai' : interpret ? 'fallback' : 'literal',
       spoilerLimit: context.cap ?? null,
     }
   }

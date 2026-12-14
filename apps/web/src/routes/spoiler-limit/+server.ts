@@ -1,5 +1,5 @@
 import { redirect, type RequestHandler } from '@sveltejs/kit'
-import { clearSpoilerLimit, parseSpoilerChapter, writeSpoilerLimit } from '$lib/server/spoiler'
+import { beginSpoilerChange, parseSpoilerChapter, saveSpoilerChoice } from '$lib/server/spoiler'
 
 /**
  * The only writer of the reader's spoiler cap. It is an endpoint rather than a
@@ -7,14 +7,15 @@ import { clearSpoilerLimit, parseSpoilerChapter, writeSpoilerLimit } from '$lib/
  * a form action — and a plain form POST still works with JavaScript disabled.
  */
 export const POST: RequestHandler = async ({ request, cookies }) => {
+  const revision = beginSpoilerChange()
   const form = await request.formData()
   const raw = String(form.get('chapter') ?? '').trim()
   const parsed = parseSpoilerChapter(raw)
 
   if (form.get('intent') === 'clear' || raw === '') {
-    clearSpoilerLimit(cookies)
+    saveSpoilerChoice(cookies, revision, undefined)
   } else if (parsed !== undefined) {
-    writeSpoilerLimit(cookies, parsed)
+    saveSpoilerChoice(cookies, revision, parsed)
   }
   // Anything else is junk from a hand-made request: leave the current cap alone
   // rather than widening it, and send the reader back where they were.

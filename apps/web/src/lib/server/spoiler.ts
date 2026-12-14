@@ -10,15 +10,36 @@ export function parseSpoilerChapter(raw: string | null | undefined): number | un
   return Number.isSafeInteger(chapter) ? chapter : undefined
 }
 
-/**
- * The reader's spoiler cap, or undefined when it is unset.
- *
- * Cookies are client-controlled, so anything that is not a plain non-negative
- * integer is treated as unset. Parsing it inline is what let `NaN` reach Prisma
- * `lte` clauses, where the resulting filter is undefined behaviour rather than
- * a refusal.
- */
+const PREFIX = SPOILER_COOKIE + '_'
+const CLEAR = 'clear'
+let lastRevision = 0
+
+// Assign the order synchronously on entry to POST, before parsing either body.
+// Only the clock is shared. No reader identifiers or preferences live in memory.
+export function beginSpoilerChange() {
+  const micros = Math.floor((performance.timeOrigin + performance.now()) * 1000)
+  lastRevision = Math.max(lastRevision + 1, micros)
+  return lastRevision
+}
+
+function choices(cookies: Cookies) {
+  return (cookies.getAll?.() ?? []).filter(
+    ({ name }) => name.startsWith(PREFIX) && /^\d{16}$/.test(name.slice(PREFIX.length)),
+  )
+}
+
+/** Different cookie names prevent a delayed Set-Cookie overwriting a newer choice. */
 export function readSpoilerLimit(cookies: Cookies): number | undefined {
+  let latest = ''
+  let limit: number | undefined
+  for (const { name, value } of choices(cookies)) {
+    if (name <= latest) continue
+    const chapter = parseSpoilerChapter(value)
+    if (chapter === undefined && value !== CLEAR) continue
+    latest = name
+    limit = chapter
+  }
+  if (latest) return limit
   return (
     parseSpoilerChapter(cookies.get(SPOILER_COOKIE)) ??
     parseSpoilerChapter(cookies.get(LEGACY_SPOILER_COOKIE))
@@ -31,28 +52,20 @@ export function readSpoilerProfile(cookies: Cookies): { maxChapter: number } | u
   return maxChapter === undefined ? undefined : { maxChapter }
 }
 
-/** A year: the cap is a reading position, not a session preference. */
-const SPOILER_COOKIE_MAX_AGE = 60 * 60 * 24 * 365
-
-/**
- * Store the reader's cap. Only the server reads it, so it is set `httpOnly` and
- * surfaced to the interface through the root layout's load rather than by
- * letting the page parse `document.cookie`.
- */
-export function writeSpoilerLimit(cookies: Cookies, maxChapter: number): void {
-  cookies.set(SPOILER_COOKIE, String(maxChapter), {
+// A clear needs its own revision too. Only retire versions this request actually saw.
+// Concurrent POSTs cannot delete each other's cookies. The next edit compacts the jar.
+export function saveSpoilerChoice(cookies: Cookies, revision: number, chapter: number | undefined) {
+  const name = PREFIX + revision
+  for (const previous of choices(cookies)) {
+    if (previous.name < name) cookies.delete(previous.name, { path: '/' })
+  }
+  for (const old of [SPOILER_COOKIE, LEGACY_SPOILER_COOKIE]) {
+    if (cookies.get(old) !== undefined) cookies.delete(old, { path: '/' })
+  }
+  cookies.set(name, chapter === undefined ? CLEAR : String(chapter), {
     path: '/',
     httpOnly: true,
     sameSite: 'lax',
-    maxAge: SPOILER_COOKIE_MAX_AGE,
+    expires: new Date(Math.floor(revision / 1000) + 365 * 86400000),
   })
-  // A stale legacy cookie is never read while the current one is set, but it
-  // would come back into force the moment the reader clears their cap.
-  cookies.delete(LEGACY_SPOILER_COOKIE, { path: '/' })
-}
-
-/** Drop the cap: the reader asks for the whole canon again. */
-export function clearSpoilerLimit(cookies: Cookies): void {
-  cookies.delete(SPOILER_COOKIE, { path: '/' })
-  cookies.delete(LEGACY_SPOILER_COOKIE, { path: '/' })
 }

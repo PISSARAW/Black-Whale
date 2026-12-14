@@ -24,6 +24,11 @@ function append(index: Observations, slug: string, evidence: PositionObservation
   index.set(slug, rows)
 }
 
+function sceneKind(scene: CanonScene) {
+  if (scene.movement) return 'break'
+  return scene.certainty === 'PROBABLE' ? 'hint' : 'sighting'
+}
+
 /** A chapter scene is not the nth event of the chapter. Never match by array index or fuzzy title. */
 function sceneEvidence(chapter: SceneChapter, events: WorldTimeEvent[], index: Observations) {
   for (const [i, scene] of (chapter.timeline ?? []).entries()) {
@@ -37,7 +42,7 @@ function sceneEvidence(chapter: SceneChapter, events: WorldTimeEvent[], index: O
         sourceId: 'scene-' + chapter.number + '-' + i,
         revealedAtChapter: chapter.number,
         locationId: scene.locationId ?? null,
-        kind: scene.movement ? 'break' : scene.certainty === 'PROBABLE' ? 'hint' : 'sighting',
+        kind: sceneKind(scene),
       })
     }
   }

@@ -28,6 +28,16 @@ function matchEvent(events: WorldTimeEvent[], selected: TimelineEvent) {
   )
 }
 
+function* originalBodies(world: SpoilerFilteredWorld) {
+  const characters = new Map(world.characters.map((c) => [c.id, c.slug]))
+  const masked = new Set(world.appearances.map((a) => a.entityId))
+  for (const body of world.bodies) {
+    if (body.bodyType !== 'ORIGINAL' || masked.has(body.id)) continue
+    const slug = characters.get(body.originalCharacterId ?? '')
+    if (slug) yield { body, slug }
+  }
+}
+
 /** Project only original bodies already visible in the selected reader snapshot. */
 export function projectPositions(
   data: PositionCatalogue,
@@ -44,13 +54,8 @@ export function projectPositions(
   const observations = visibleObservations(data, timeline)
   const chapters = new Map(timeline.moments.map((m) => [m.eventId, m.chapter]))
   const locations = new Map(view.locations.map((l) => [l.slug, l.id]))
-  const characters = new Map(world.characters.map((c) => [c.id, c.slug]))
-  const masked = new Set(world.appearances.map((a) => a.entityId))
   const rows: WorldPositionRow[] = []
-  for (const body of world.bodies) {
-    if (body.bodyType !== 'ORIGINAL' || masked.has(body.id)) continue
-    const slug = characters.get(body.originalCharacterId ?? '')
-    if (!slug) continue
+  for (const { body, slug } of originalBodies(world)) {
     const result = positionAt(timeline, observations.get(slug) ?? [])
     const locationId = locations.get(result.locationId ?? '') ?? null
     if (result.locationId && !locationId) continue

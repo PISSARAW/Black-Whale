@@ -1,0 +1,281 @@
+{
+  "kurapika": {
+    "latin": "Kurapika",
+    "ja": "クラピカ",
+    "zh": "酷拉皮卡",
+    "ko": "크라피카",
+    "ar": "كورابيكا",
+    "ru": "Курапика",
+    "other": []
+  },
+  "hisoka": {
+    "latin": "Hisoka",
+    "ja": "ヒソカ",
+    "zh": "西索",
+    "ko": "히소카",
+    "ar": "هيسوكا",
+    "ru": "Хисока",
+    "other": []
+  },
+  "chrollo-lucilfer": {
+    "latin": "Chrollo",
+    "ja": "クロロ",
+    "zh": "庫洛洛",
+    "ko": "클로로",
+    "ar": "كرولو",
+    "ru": "Куроро",
+    "other": ["Kuroro", "Kuroro Lucifer", "Хролло", "库洛洛"]
+  },
+  "queen-oito": {
+    "latin": "Oito",
+    "ja": "オイト",
+    "zh": "奧伊特",
+    "ko": "오이토",
+    "ar": "أويتو",
+    "ru": "Оито",
+    "other": ["奥伊特"]
+  },
+  "prince-benjamin": {
+    "latin": "Benjamin",
+    "ja": "ベンジャミン",
+    "zh": "班傑明",
+    "ko": "벤자민",
+    "ar": "بنيامين",
+    "ru": "Бенджамин",
+    "other": ["班杰明"]
+  },
+  "prince-camilla": {
+    "latin": "Camilla",
+    "ja": "カミーラ",
+    "zh": "卡蜜拉",
+    "ko": "카밀라",
+    "ar": "كاميلا",
+    "ru": "Камилла",
+    "other": ["Camilla Hui Guo Rou"]
+  },
+  "prince-zhanglei": {
+    "latin": "Zhang Lei",
+    "ja": "チョウライ",
+    "zh": "張雷",
+    "ko": "초라이",
+    "ar": "تشانغ لي",
+    "ru": "Чжан Лэй",
+    "other": ["张雷"]
+  },
+  "prince-tserriednich": {
+    "latin": "Tserriednich",
+    "ja": "ツェリードニヒ",
+    "zh": "切利多尼希",
+    "ko": "체리드니히",
+    "ar": "تسيريدنيخ",
+    "ru": "Церридних",
+    "other": ["Tserriednich Hui Guo Rou", "Tserriednich Hui Guo Ro", "Церриднич"]
+  },
+  "prince-tubeppa": {
+    "latin": "Tubeppa",
+    "ja": "ツベッパ",
+    "zh": "茲貝巴",
+    "ko": "츠베파",
+    "ar": "توبيبا",
+    "ru": "Тубеппа",
+    "other": []
+  },
+  "prince-tyson": {
+    "latin": "Tyson",
+    "ja": "タイソン",
+    "zh": "泰森",
+    "ko": "타이슨",
+    "ar": "تايسون",
+    "ru": "Тайсон",
+    "other": []
+  },
+  "prince-luzurus": {
+    "latin": "Luzurus",
+    "ja": "ルズールス",
+    "zh": "路茲路斯",
+    "ko": "루즈루스",
+    "ar": "لوزوروس",
+    "ru": "Лузурус",
+    "other": []
+  },
+  "prince-salesale": {
+    "latin": "Salé-salé",
+    "ja": "サレサレ",
+    "zh": "沙列沙列",
+    "ko": "사레사레",
+    "ar": "سالي سالي",
+    "ru": "Салэ-Салэ",
+    "other": ["Sale Sale", "Salesale"]
+  },
+  "prince-halkenburg": {
+    "latin": "Halkenburg",
+    "ja": "ハルケンブルグ",
+    "zh": "哈爾肯堡",
+    "ko": "할켄부르크",
+    "ar": "هالكنبورغ",
+    "ru": "Халкенбург",
+    "other": ["哈尔肯堡"]
+  },
+  "prince-kacho": {
+    "latin": "Kacho",
+    "ja": "カチョウ",
+    "zh": "花鳥",
+    "ko": "카초",
+    "ar": "كاتشو",
+    "ru": "Катё",
+    "other": ["Kachou", "花鸟"]
+  },
+  "prince-fugetsu": {
+    "latin": "Fugetsu",
+    "ja": "フウゲツ",
+    "zh": "風月",
+    "ko": "후게츠",
+    "ar": "فوغيتسو",
+    "ru": "Фугэцу",
+    "other": ["Fuugetsu", "风月"]
+  },
+  "prince-momoze": {
+    "latin": "Momoze",
+    "ja": "モモゼ",
+    "zh": "木木澤",
+    "ko": "모모제",
+    "ar": "موموزي",
+    "ru": "Момодзэ",
+    "other": ["木木泽"]
+  },
+  "prince-marayam": {
+    "latin": "Marayam",
+    "ja": "マラヤーム",
+    "zh": "瑪拉楊",
+    "ko": "마라얌",
+    "ar": "مارايام",
+    "ru": "Мараям",
+    "other": []
+  },
+  "prince-woble": {
+    "latin": "Woble",
+    "ja": "ワブル",
+    "zh": "瓦布爾",
+    "ko": "와블",
+    "ar": "وابل",
+    "ru": "Вобл",
+    "other": ["Wobble"]
+  },
+  "morena-prudo": {
+    "latin": "Morena",
+    "ja": "モレナ",
+    "zh": "莫蓮娜",
+    "ko": "모레나",
+    "ar": "مورينا",
+    "ru": "Морена",
+    "other": ["莫莲娜"]
+  },
+  "borksen": {
+    "latin": "Borksen",
+    "ja": "ボークセン",
+    "zh": "波克森",
+    "ko": "보크센",
+    "ar": "بوركسن",
+    "ru": "Борксен",
+    "other": []
+  },
+  "melody": {
+    "latin": "Melody",
+    "ja": "センリツ",
+    "zh": "旋律",
+    "ko": "센리츠",
+    "ar": "ميلودي",
+    "ru": "Мелоди",
+    "other": ["Senritsu", "Senritzu", "Сэнрицу"]
+  },
+  "theta": {
+    "latin": "Theta",
+    "ja": "テータ",
+    "zh": "緹塔",
+    "ko": "세타",
+    "ar": "ثيتا",
+    "ru": "Тета",
+    "other": ["缇塔"]
+  },
+  "nobunaga-hazama": {
+    "latin": "Nobunaga",
+    "ja": "ノブナガ",
+    "zh": "信長",
+    "ko": "노부나가",
+    "ar": "نوبوناغا",
+    "ru": "Нобунага",
+    "other": ["信长"]
+  },
+  "hinrigh-biganduffno": {
+    "latin": "Hinrigh",
+    "ja": "ヒンリギ",
+    "zh": "欣利奇",
+    "ko": "힌리기",
+    "ar": "هينريغ",
+    "ru": "Хинриг",
+    "other": []
+  },
+  "balsamilco-might": {
+    "latin": "Balsamilco",
+    "ja": "バルサミルコ",
+    "zh": "巴魯薩米爾克",
+    "ko": "발사밀코",
+    "ar": "بالساميلكو",
+    "ru": "Бальсамилько",
+    "other": []
+  },
+  "hanzo": {
+    "latin": "Hanzo",
+    "ja": "ハンゾー",
+    "zh": "半藏",
+    "ko": "한조",
+    "ar": "هانزو",
+    "ru": "Хандзо",
+    "other": []
+  },
+  "longhi": {
+    "latin": "Longhi",
+    "ja": "ロンギ",
+    "zh": "倫易",
+    "ko": "론기",
+    "ar": "لونغي",
+    "ru": "Лонги",
+    "other": ["伦易"]
+  },
+  "bonolenov-ndongo": {
+    "latin": "Bonolenov",
+    "ja": "ボノレノフ",
+    "zh": "剝落列夫",
+    "ko": "보노레노프",
+    "ar": "بونولينوف",
+    "ru": "Боноленов",
+    "other": ["剥落列夫"]
+  },
+  "beyond-netero": {
+    "latin": "Beyond",
+    "ja": "ビヨンド",
+    "zh": "比洋德",
+    "ko": "비욘드",
+    "ar": "بيوند",
+    "ru": "Бейонд",
+    "other": []
+  },
+  "bill": {
+    "latin": "Bill",
+    "ja": "ビル",
+    "zh": "比爾",
+    "ko": "빌",
+    "ar": "بيل",
+    "ru": "Билл",
+    "other": ["比尔"]
+  },
+  "lynch-fullbokko": {
+    "latin": "Lynch",
+    "ja": "リンチ",
+    "zh": "琳綺",
+    "ko": "린치",
+    "ar": "لينش",
+    "ru": "Линч",
+    "other": []
+  }
+}

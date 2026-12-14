@@ -1,3 +1,4 @@
+import { directoryChapter, nameVariants, translatedQueries } from './readingGuide'
 import { questionDocuments } from './voyageQuestions'
 import { voyageNotes, voyagePath } from './voyageNotes'
 import { chapterBounds } from './effectiveLimit'
@@ -8,12 +9,7 @@ import { publicText } from '$lib/i18n/publicText'
 import { foldSearch } from '$lib/search/text'
 import { SEARCH_CATEGORIES, type SearchCategory, type SearchResult } from '$lib/search/types'
 import { loadAbilityVisibility } from './ability-visibility'
-import { readIdentityRevealChapter } from './character-visibility'
-import {
-  readFirstAppearanceChapter,
-  type CatalogCharacterRecord,
-  type AbilityRecord,
-} from './character-profile'
+import { type CatalogCharacterRecord, type AbilityRecord } from './character-profile'
 import { readDataFile, type CatalogFaction } from './data-files'
 import contentTexts from './public-content.json'
 import { searchPages } from './siteSearchPages'
@@ -47,6 +43,7 @@ function categoryOf(value: string | undefined): SearchCategory {
 function document(
   base: Omit<SearchResult, 'excerpt'>,
   metadata: {
+    aliases?: string[]
     text?: string
     excerpt?: string
     titleFr?: string
@@ -59,6 +56,7 @@ function document(
   const excerpt = metadata.excerpt ?? text
   return {
     ...base,
+    aliases: metadata.aliases,
     titleEn: base.title,
     titleFr,
     text: `${text} ${publicText(excerpt, 'fr', contentTexts.fr)}`,
@@ -76,12 +74,10 @@ function charactersIndex(characters: CatalogCharacterRecord[]): SearchDocument[]
         kind: 'character',
         title: character.canonicalName ?? character.id,
         href: `/characters/${encodeURIComponent(character.id)}`,
-        // An undated identity correction can change the public name itself.
-        chapter:
-          readIdentityRevealChapter(character) ??
-          (character.identity ? null : readFirstAppearanceChapter(character)),
+        chapter: directoryChapter(character),
       },
       {
+        aliases: nameVariants(character.id),
         text: [character.description, ...(character.aliases ?? []), character.factionId]
           .filter(Boolean)
           .join(' '),
@@ -211,6 +207,7 @@ async function buildSearchCatalog() {
               ' · ' +
               (note?.titleFr ?? publicText(title, 'fr', contentTexts.fr)),
             text: note ? note.en + ' ' + note.fr : '',
+            aliases: translatedQueries(number),
             excerpt: note?.en,
             dated: true,
           },

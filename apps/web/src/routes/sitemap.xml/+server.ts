@@ -1,3 +1,4 @@
+import { guideAlternates, guideLanguages } from '$lib/reading/guideLanguages'
 import { topics, topicPath } from '$lib/server/voyageQuestions'
 import { voyageNotes } from '$lib/server/voyageNotes'
 import type { RequestHandler } from '@sveltejs/kit'
@@ -91,6 +92,16 @@ const eventRoutes: SitemapEntry[] = eventCatalogue.map(({ id, modifiedAt }) => (
   lastmod: modifiedAt,
 }))
 
+const guideLinks = guideAlternates
+  .map(
+    ({ tag, path }) =>
+      `    <xhtml:link rel="alternate" hreflang="${tag}" href="${SITE_URL}${path}" />`,
+  )
+  .join('\n')
+const guideUrls = guideLanguages
+  .map(({ path }) => `  <url>\n    <loc>${SITE_URL}${path}</loc>\n${guideLinks}\n  </url>`)
+  .join('\n')
+
 export const GET: RequestHandler = () => {
   // Every route exists once per locale, and each entry lists all of its
   // translations so a crawler that finds one finds the others.
@@ -108,7 +119,7 @@ export const GET: RequestHandler = () => {
       )
     })
     .join('\n')
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n${guideUrls}\n</urlset>\n`
 
   return new Response(sitemap, {
     headers: {

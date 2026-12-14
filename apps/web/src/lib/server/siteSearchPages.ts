@@ -2,6 +2,7 @@ import { MORENA_MODE_CHAPTER } from '$lib/tour/modePaths'
 import type { SearchDocument } from './siteSearchRanking'
 
 const PAGES = [
+  ['/black-whale', 'Black Whale in 12 languages', 'Le Black Whale en 12 langues'],
   ['/questions', 'Black Whale questions', 'Questions sur le Black Whale'],
   ['/chapters', 'Black Whale chapter guide', 'Chapitres du Black Whale'],
   ['/archive-coverage', 'Coverage and external resources', 'Couverture et ressources externes'],

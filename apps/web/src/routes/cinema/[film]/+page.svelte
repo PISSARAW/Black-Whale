@@ -9,6 +9,7 @@
   import { videoMetadata, videoSchema, type WatchVideo } from '$lib/cinema/watch'
   import { chapterTime, youtubeWatch } from '$lib/cinema/youtube'
   import '$lib/cinema/cinema.css'
+  import { readingCopy } from '$lib/reading/copy'
   import type { PageData } from './$types'
 
   let { data }: { data: PageData } = $props()
@@ -96,6 +97,9 @@
         >
       {/if}
       {#if film.slug === 'morenas-game'}
+        <a class="cinema-text-link" href={$link('/recap?chapter=410')}
+          >{readingCopy[$locale].title} ↗</a
+        >
         <a class="cinema-text-link" href={$link('/tour/morena')}>{copy.playGame} ↗</a>
       {:else if film.slug === 'hisoka-vs-chrollo'}
         <a class="cinema-text-link" href={$link('/fighting')}>{copy.playClash} ↗</a>

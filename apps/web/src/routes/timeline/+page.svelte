@@ -5,6 +5,7 @@
   import Recommendations from '$lib/cinema/Recommendations.svelte'
   import { breadcrumbSchema, collectionSchema, publisherSchema } from '$lib/seo/schema'
   import { link, t } from '$lib/i18n'
+  import TimelineIntro from '$lib/reading/TimelineIntro.svelte'
 
   let { data }: { data: PageData } = $props()
   let query = $state('')
@@ -172,10 +173,7 @@
     <span style:transform={`scaleX(${scrollProgress})`}></span>
   </div>
   <header class="hero">
-    <div class="hero-copy">
-      <h1>{$t.timeline.title}</h1>
-      <p class="intro">{$t.timeline.intro}</p>
-    </div>
+    <TimelineIntro storyline={data.storyline} />
 
     <dl class="stats" aria-label={$t.timeline.summaryLabel}>
       <div>
@@ -238,10 +236,10 @@
       </button>
     </div>
 
-    {#if data.spoilerLimit}
+    {#if (data.storyline?.chapter ?? data.spoilerLimit) !== undefined}
       <div class="spoiler-badge" title={$t.timeline.spoilerHint}>
         <span aria-hidden="true">◉</span>
-        {$t.timeline.spoilerLimited(data.spoilerLimit)}
+        {$t.timeline.spoilerLimited(data.storyline?.chapter ?? data.spoilerLimit ?? 0)}
       </div>
     {:else}
       <div class="canon-badge"><span aria-hidden="true">●</span> {$t.timeline.fullCanon}</div>
@@ -327,7 +325,7 @@
               </div>
               <span>{chapter.events.length} {$t.common.events(chapter.events.length)}</span>
             </header>
-            {#if chapter.number === 407}<Recommendations slug="morenas-game" />{/if}
+            {#if chapter.number === 407 && !data.storyline}<Recommendations slug="morenas-game" />{/if}
             {#if chapter.abilityUses.length > 0}
               <div class="chapter-hatsu">
                 <strong>{$t.timeline.chapterHatsu}</strong>
@@ -470,9 +468,6 @@
     gap: 2rem;
   }
 
-  .hero-copy {
-    max-width: 690px;
-  }
   aside > p,
   .chapter-header p {
     margin: 0 0 0.55rem;
@@ -483,22 +478,6 @@
     text-transform: uppercase;
   }
 
-  h1 {
-    margin: 0;
-    color: #f2efe3;
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-
-  .intro {
-    max-width: 620px;
-    margin: 0.8rem 0 0;
-    color: #9ba8aa;
-    font-size: 0.9rem;
-    line-height: 1.65;
-  }
   .voyage-overview summary {
     min-height: 44px;
     padding: 0.75rem 0;

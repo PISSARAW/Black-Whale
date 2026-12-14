@@ -1,0 +1,185 @@
+{
+  "title": { "en": "Kurapika’s Nen classes", "fr": "Les cours de Nen de Kurapika" },
+  "actors": {
+    "kurapika": "Kurapika",
+    "loberry": "Loberry",
+    "longhi": "Longhi",
+    "woble-guard": { "en": "Woble’s guard detail", "fr": "La garde de Woble" },
+    "class-envoys": { "en": "The other princes’ envoys", "fr": "Les envoyés des autres princes" }
+  },
+  "chapters": [
+    {
+      "event": "ch-368-the-nen-class-is-agreed-and-tserriednich-presses-theta",
+      "title": {
+        "en": "The princes agree to send guards",
+        "fr": "Les princes acceptent d’envoyer des gardes"
+      },
+      "recap": {
+        "en": "Kurapika schedules the first lesson for the next day. Most princes agree to send two guards, bringing several rival camps into the same room.",
+        "fr": "Kurapika fixe le premier cours au lendemain. La plupart des princes acceptent d’envoyer deux gardes, ce qui réunit plusieurs camps rivaux dans la même pièce."
+      },
+      "relation": {
+        "from": "woble-guard",
+        "to": "class-envoys",
+        "thread": "class",
+        "label": { "en": "The camps agree to take part", "fr": "Les camps acceptent de participer" }
+      }
+    },
+    {
+      "event": "ch-369-kurapika-lays-down-the-rules-of-the-nen-class",
+      "title": { "en": "The rules in room 1014", "fr": "Les règles de la chambre 1014" },
+      "recap": {
+        "en": "The envoys arrive with instructions from their camps. Kurapika draws a line they may not cross and promises they will learn Nen within two weeks.",
+        "fr": "Les envoyés arrivent avec les consignes de leurs camps. Kurapika trace une ligne qu’ils ne doivent pas franchir et promet qu’ils apprendront le Nen en deux semaines."
+      },
+      "knowledge": [
+        {
+          "actor": "class-envoys",
+          "state": "reported",
+          "fact": {
+            "en": "Kurapika can exclude anyone who crosses the line and says all participants will acquire Nen in two weeks.",
+            "fr": "Kurapika peut exclure quiconque franchit la ligne et assure que tous les élèves acquerront le Nen en deux semaines."
+          }
+        }
+      ],
+      "intersection": "ch-369-the-princes-send-their-guards-to-the-first-nen-class"
+    },
+    {
+      "event": "ch-369-silent-majority-possesses-loberry",
+      "title": { "en": "Loberry sees the doll", "fr": "Loberry voit la poupée" },
+      "recap": {
+        "en": "A masked doll appears during the lesson. Its user explains that only Loberry and the user can see it.",
+        "fr": "Une poupée masquée apparaît pendant le cours. La personne qui l’a invoquée explique que seuls Loberry et elle peuvent la voir."
+      },
+      "knowledge": [
+        {
+          "actor": "loberry",
+          "state": "observed",
+          "fact": {
+            "en": "A masked doll is present in the classroom.",
+            "fr": "Une poupée masquée se trouve dans la salle."
+          }
+        },
+        {
+          "actor": null,
+          "state": "reader",
+          "fact": {
+            "en": "The other attendees cannot see the masked doll. The attacker’s identity is not established by this scene.",
+            "fr": "Les autres participants ne voient pas la poupée. La scène ne révèle pas l’identité de l’assaillant."
+          }
+        }
+      ]
+    },
+    {
+      "event": "ch-370-silent-majority-kills-barrigen",
+      "title": { "en": "Barrigen is killed", "fr": "Barrigen est tué" },
+      "recap": {
+        "en": "Loberry points to the doll, but the other guards cannot see it. Four creatures latch onto Barrigen and drain him before the guards can intervene.",
+        "fr": "Loberry désigne la poupée, invisible aux autres gardes. Quatre créatures s’agrippent à Barrigen et le vident de son sang avant que les gardes puissent intervenir."
+      }
+    },
+    {
+      "event": "ch-371-kurapika-sorts-the-class-and-reads-the-beasts",
+      "title": { "en": "Kurapika reorganizes the class", "fr": "Kurapika réorganise le cours" },
+      "recap": {
+        "en": "Kurapika distinguishes a prince’s parasitic beast from a conjured creature. He splits the class into three groups and asks Furykov and Belerainte to check the flow of aura.",
+        "fr": "Kurapika distingue les bêtes parasites des princes des créatures matérialisées. Il répartit les élèves en trois groupes et demande à Furykov et Belerainte de contrôler la circulation de l’aura."
+      }
+    },
+    {
+      "event": "ch-375-the-class-catalogues-the-princes-guardian-spirit-beasts",
+      "title": {
+        "en": "The class compares the guardian beasts",
+        "fr": "La classe compare les bêtes gardiennes"
+      },
+      "recap": {
+        "en": "The class compares several guardian spirit beasts. Tyson’s draws aura from readers of her book, while Halkenburg’s strengthens the followers it marks.",
+        "fr": "La classe compare plusieurs bêtes gardiennes. Celle de Tyson prélève l’aura des lecteurs de son livre. Celle de Halkenburg renforce les partisans qu’elle marque."
+      }
+    },
+    {
+      "event": "ch-376-silent-majority-kills-myuhan",
+      "title": { "en": "Myuhan is killed", "fr": "Myuhan est tué" },
+      "recap": {
+        "en": "The attacker strikes Myuhan away from the group. Kurapika seals the scene and concludes that the attacks target people without Nen when they are caught off guard.",
+        "fr": "L’assaillant frappe Myuhan à l’écart du groupe. Kurapika isole les lieux et conclut que les attaques visent des personnes sans Nen prises au dépourvu."
+      },
+      "knowledge": [
+        {
+          "actor": "kurapika",
+          "state": "inferred",
+          "fact": {
+            "en": "The attacker chooses victims who lack Nen and strikes in a moment of inattention.",
+            "fr": "L’assaillant choisit des victimes sans Nen et frappe dans un moment d’inattention."
+          }
+        }
+      ]
+    },
+    {
+      "event": "ch-376-the-class-turns-on-kurapika-and-calls-for-the-army",
+      "title": { "en": "The envoys call for the army", "fr": "Les envoyés réclament l’armée" },
+      "recap": {
+        "en": "Some envoys question whether the promise of Nen was a trap and call for the army. Kurapika’s camp tries to keep the lessons going to avoid being separated by the authorities.",
+        "fr": "Certains envoyés se demandent si la promesse du Nen était un piège et réclament l’intervention de l’armée. Le camp de Kurapika cherche à poursuivre le cours pour éviter que les autorités ne séparent ses membres."
+      },
+      "relation": {
+        "from": "class-envoys",
+        "to": "woble-guard",
+        "thread": "class",
+        "label": {
+          "en": "The deaths undermine trust in the lessons",
+          "fr": "Les morts sapent la confiance dans les cours"
+        }
+      }
+    },
+    {
+      "event": "ch-401-longhi-offers-kurapika-a-binding-alliance",
+      "title": { "en": "Longhi offers a pact", "fr": "Longhi propose un pacte" },
+      "recap": {
+        "en": "Longhi presents Moonlight Act and proposes binding cooperation between Tubeppa’s and Woble’s camps. The offer gives Kurapika a political decision alongside the lessons.",
+        "fr": "Longhi présente Moonlight Act et propose une coopération contraignante entre les camps de Tubeppa et de Woble. Kurapika doit se prononcer sur cette offre en marge des cours."
+      },
+      "relation": {
+        "from": "longhi",
+        "to": "kurapika",
+        "thread": "tubeppa",
+        "label": { "en": "Offers a binding alliance", "fr": "Propose une alliance contraignante" }
+      }
+    },
+    {
+      "event": "ch-411-kurapika-opens-the-second-nen-class",
+      "title": { "en": "The second class opens", "fr": "Le deuxième cours s’ouvre" },
+      "recap": {
+        "en": "Kurapika explains how the succession ritual can fail and tells the assembled guards that Woble is not an eligible participant.",
+        "fr": "Kurapika explique comment le rituel de succession peut échouer et annonce aux gardes réunis que Woble ne remplit pas les conditions pour y participer."
+      },
+      "knowledge": [
+        {
+          "actor": "class-envoys",
+          "state": "reported",
+          "fact": {
+            "en": "Kurapika says Woble is not eligible to take part in the succession ritual.",
+            "fr": "Kurapika affirme que Woble ne remplit pas les conditions pour participer au rituel de succession."
+          }
+        }
+      ]
+    },
+    {
+      "event": "ch-412-kurapika-postpones-the-second-nen-class",
+      "title": { "en": "The lesson is postponed", "fr": "Le cours est reporté" },
+      "recap": {
+        "en": "The guards challenge Kurapika’s announcement. He postpones the lesson until 10:00 and asks them to decide whether they still want to learn Nen.",
+        "fr": "Les gardes contestent l’annonce de Kurapika. Il reporte le cours à 10 heures et les laisse décider s’ils veulent toujours apprendre le Nen."
+      },
+      "relation": {
+        "from": "kurapika",
+        "to": "class-envoys",
+        "thread": "class",
+        "label": {
+          "en": "Participation is back in question",
+          "fr": "La participation des envoyés est remise en question"
+        }
+      }
+    }
+  ]
+}

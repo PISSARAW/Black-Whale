@@ -2,7 +2,10 @@
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import { link, locale, t } from '$lib/i18n'
 
+  import { readingCopy } from '$lib/reading/copy'
+
   const entrances = [
+    { href: '/recap', icon: 'book', en: readingCopy.en.title, fr: readingCopy.fr.title },
     {
       href: '/timeline',
       icon: 'book',
@@ -28,7 +31,7 @@
 <style>
   nav {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     width: min(100%, 46rem);
     margin-block: 1.35rem 0;
     background: #081015db;
@@ -53,7 +56,7 @@
     background: var(--surface-void);
   }
 
-  @media (max-width: 700px) {
+  @media (max-width: 850px) {
     nav {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

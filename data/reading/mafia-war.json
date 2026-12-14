@@ -1,0 +1,255 @@
+{
+  "title": {
+    "en": "The mafia war",
+    "fr": "La guerre des mafias"
+  },
+  "actors": {
+    "mafia-char": "Cha-R",
+    "mafia-xiyu": "Xi-Yu",
+    "mafia-heilly": "Heil-Ly",
+    "phantom-troupe": {
+      "en": "The Phantom Troupe",
+      "fr": "La Brigade fantôme"
+    },
+    "lynch-fullbokko": "Lynch Fullbokko",
+    "nobunaga-hazama": "Nobunaga Hazama",
+    "mizaistom-nana": "Mizaistom Nana"
+  },
+  "chapters": [
+    {
+      "event": "ch-371-the-phantom-troupe-subdues-the-buor-men",
+      "title": {
+        "en": "The Troupe questions the Buor men",
+        "fr": "La Brigade interroge les hommes des Buor"
+      },
+      "recap": {
+        "en": "Four members of the Phantom Troupe overpower three mafia men and question them about Kakin’s underworld.",
+        "fr": "Quatre membres de la Brigade fantôme maîtrisent trois hommes de la mafia et les interrogent sur la pègre du Kakin."
+      }
+    },
+    {
+      "event": "ch-378-morena-unleashes-contagion",
+      "title": {
+        "en": "Morena activates Contagion",
+        "fr": "Morena active Contagion"
+      },
+      "recap": {
+        "en": "Morena introduces Contagion to the Heil-Ly members gathered in room 302. Members advance in level by killing, putting the group on a collision course with Kakin.",
+        "fr": "Morena présente Contagion aux Heil-Ly réunis dans la chambre 302. Leurs membres gagnent des niveaux en tuant, ce qui engage le groupe dans un conflit avec le Kakin."
+      }
+    },
+    {
+      "event": "ch-379-luini-escapes-the-tier-5-warehouse",
+      "title": {
+        "en": "Luini escapes from the warehouse",
+        "fr": "Luini s’échappe de l’entrepôt"
+      },
+      "recap": {
+        "en": "Luini uses his spatial ability to escape Nobunaga, Phinks and Feitan at the entrance to a Tier 5 warehouse.",
+        "fr": "Luini utilise sa capacité spatiale pour échapper à Nobunaga, Phinks et Feitan à l’entrée d’un entrepôt du pont 5."
+      }
+    },
+    {
+      "event": "ch-380-the-cha-r-show-the-troupe-their-surveillance",
+      "title": {
+        "en": "The Cha-R share their surveillance",
+        "fr": "Les Cha-R partagent leurs images de surveillance"
+      },
+      "recap": {
+        "en": "The Cha-R show footage of the theft. The Troupe asks for a list of non-mafia passengers, suspecting the thief scouted the area first.",
+        "fr": "Les Cha-R montrent les images du vol. La Brigade demande la liste des passagers extérieurs à la mafia, car elle soupçonne le voleur d’avoir repéré les lieux."
+      },
+      "relation": {
+        "from": "mafia-char",
+        "to": "phantom-troupe",
+        "thread": "char-troupe",
+        "label": {
+          "en": "Shares surveillance footage",
+          "fr": "Partage les images de surveillance"
+        }
+      }
+    },
+    {
+      "event": "ch-384-the-mafia-bosses-set-the-spiders-against-heil-ly",
+      "title": {
+        "en": "The bosses let their rivals weaken each other",
+        "fr": "Les chefs laissent leurs rivaux s’affaiblir"
+      },
+      "recap": {
+        "en": "Onior and Brocco let the Phantom Troupe and Heil-Ly weaken each other while the Xi-Yu and Cha-R search for Hisoka.",
+        "fr": "Onior et Brocco laissent la Brigade fantôme et les Heil-Ly s’affaiblir mutuellement pendant que les Xi-Yu et les Cha-R cherchent Hisoka."
+      },
+      "relation": {
+        "from": "mafia-char",
+        "to": "phantom-troupe",
+        "thread": "char-troupe",
+        "label": {
+          "en": "Lets the Troupe confront Heil-Ly",
+          "fr": "Laisse la Brigade affronter les Heil-Ly"
+        }
+      }
+    },
+    {
+      "event": "ch-390-xi-yu-clashes-with-heil-ly-on-tier-3",
+      "title": {
+        "en": "Xi-Yu and Heil-Ly clash on Tier 3",
+        "fr": "Les Xi-Yu et les Heil-Ly s’affrontent sur le pont 3"
+      },
+      "recap": {
+        "en": "Hinrigh, Lynch and Zakuro descend to Tier 3 on Xi-Yu orders. Their investigation leads to a confrontation with Heil-Ly members in the food court.",
+        "fr": "Sur ordre des Xi-Yu, Hinrigh, Lynch et Zakuro descendent au pont 3. Leur enquête les conduit à affronter des membres des Heil-Ly dans l’espace de restauration."
+      },
+      "relation": {
+        "from": "mafia-xiyu",
+        "to": "mafia-heilly",
+        "thread": "xiyu-heilly",
+        "label": {
+          "en": "Open confrontation",
+          "fr": "Affrontement ouvert"
+        }
+      }
+    },
+    {
+      "event": "ch-392-lynch-exposes-the-false-hisoka",
+      "title": {
+        "en": "Lynch exposes the impostor",
+        "fr": "Lynch démasque l’imposteur"
+      },
+      "recap": {
+        "en": "While searching for Hisoka, Lynch uses her ability on the man posing as him and discovers that he is an impostor.",
+        "fr": "En cherchant Hisoka, Lynch utilise sa capacité sur l’homme qui se fait passer pour lui et découvre l’imposture."
+      },
+      "knowledge": [
+        {
+          "actor": "lynch-fullbokko",
+          "state": "observed",
+          "fact": {
+            "en": "Lynch’s ability reveals that the man claiming to be Hisoka is an impostor.",
+            "fr": "La capacité de Lynch révèle que l’homme qui se fait passer pour Hisoka est un imposteur."
+          }
+        }
+      ]
+    },
+    {
+      "event": "ch-393-bonolenov-kills-lynch",
+      "title": {
+        "en": "Bonolenov covers his tracks",
+        "fr": "Bonolenov couvre ses traces"
+      },
+      "recap": {
+        "en": "Bonolenov neutralizes Zakuro, kills Lynch and assumes her appearance to keep the Troupe’s deception intact.",
+        "fr": "Bonolenov neutralise Zakuro, tue Lynch et prend son apparence pour préserver la ruse de la Brigade."
+      },
+      "knowledge": [
+        {
+          "actor": null,
+          "state": "reader",
+          "fact": {
+            "en": "Lynch’s appearance is part of Bonolenov’s deception. Her discovery does not mean that Xi-Yu has identified the impostor.",
+            "fr": "L’apparence de Lynch fait partie de la ruse de Bonolenov. Sa découverte n’établit pas que les Xi-Yu ont identifié l’imposteur."
+          }
+        }
+      ]
+    },
+    {
+      "event": "ch-394-the-room-3101-trap-claims-tassi",
+      "title": {
+        "en": "The trap in room 3101",
+        "fr": "Le piège de la chambre 3101"
+      },
+      "recap": {
+        "en": "Tassi crosses the threshold of room 3101 and is teleported into the Heil-Ly base, where he is killed.",
+        "fr": "Tassi franchit le seuil de la chambre 3101 et se retrouve téléporté dans la base des Heil-Ly, où il est tué."
+      }
+    },
+    {
+      "event": "ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout",
+      "title": {
+        "en": "Hinrigh and Nobunaga infiltrate the base",
+        "fr": "Hinrigh et Nobunaga infiltrent la base"
+      },
+      "recap": {
+        "en": "Hinrigh and Nobunaga enter the hideout together. They confront its defenders before Yokotani expels them with his ability.",
+        "fr": "Hinrigh et Nobunaga pénètrent ensemble dans la planque. Ils affrontent ses défenseurs avant que Yokotani ne les expulse grâce à sa capacité."
+      },
+      "relation": {
+        "from": "mafia-xiyu",
+        "to": "phantom-troupe",
+        "thread": "xiyu-troupe",
+        "label": {
+          "en": "Cooperates on the infiltration",
+          "fr": "Coopère lors de l’infiltration"
+        }
+      }
+    },
+    {
+      "event": "ch-400-the-phantom-troupe-confirms-the-hideout-is-on-tier-2",
+      "title": {
+        "en": "The Troupe locates the hideout",
+        "fr": "La Brigade situe la planque"
+      },
+      "recap": {
+        "en": "Using Hinrigh’s transmitter, the Troupe establishes that the Nen space is above Tier 3.",
+        "fr": "Grâce à l’émetteur de Hinrigh, la Brigade établit que l’espace de Nen se trouve au-dessus du pont 3."
+      },
+      "knowledge": [
+        {
+          "actor": "phantom-troupe",
+          "state": "inferred",
+          "factId": "heil-ly-hideout-location",
+          "fact": {
+            "en": "The transmitter places the real hideout above Tier 3.",
+            "fr": "L’émetteur situe la véritable planque au-dessus du pont 3."
+          }
+        }
+      ]
+    },
+    {
+      "event": "ch-405-dogman-abducts-borksen",
+      "title": {
+        "en": "Dogman abducts Borksen",
+        "fr": "Dogman enlève Borksen"
+      },
+      "recap": {
+        "en": "Dogman uses Halkenburg’s funeral procession as cover to identify and abduct the Specialist Morena is looking for.",
+        "fr": "Dogman profite du cortège funèbre de Halkenburg pour identifier et enlever la Spécialiste que recherche Morena."
+      },
+      "intersection": "ch-407-morena-begins-her-negotiation-game-with-borksen",
+      "parallelStory": "morena-borksen"
+    },
+    {
+      "event": "ch-406-the-spiders-find-the-waste-route-between-the-tiers",
+      "title": {
+        "en": "The waste route across the lower decks",
+        "fr": "La filière des déchets entre les ponts inférieurs"
+      },
+      "recap": {
+        "en": "Tajao guides the Troupe through the lower decks. Nobunaga learns that Heil-Ly controls waste processing between Tiers 4 and 5.",
+        "fr": "Tajao guide la Brigade dans les ponts inférieurs. Nobunaga apprend que les Heil-Ly contrôlent le traitement des déchets entre les ponts 4 et 5."
+      },
+      "knowledge": [
+        {
+          "actor": "nobunaga-hazama",
+          "state": "reported",
+          "fact": {
+            "en": "Heil-Ly uses the waste-processing route between Tiers 4 and 5.",
+            "fr": "Les Heil-Ly utilisent la filière des déchets entre les ponts 4 et 5."
+          }
+        }
+      ]
+    },
+    {
+      "event": "ch-410-three-soldiers-vanish-in-room-3101",
+      "title": {
+        "en": "Soldiers disappear in room 3101",
+        "fr": "Des soldats disparaissent dans la chambre 3101"
+      },
+      "recap": {
+        "en": "Soldiers sent into room 3101 disappear. Their disappearance draws the army into the events around the Heil-Ly trap.",
+        "fr": "Des soldats envoyés dans la chambre 3101 disparaissent. Leur disparition mêle l’armée aux événements autour du piège des Heil-Ly."
+      },
+      "intersection": "ch-410-borksen-accepts-morena-s-offer",
+      "parallelStory": "morena-borksen"
+    }
+  ]
+}

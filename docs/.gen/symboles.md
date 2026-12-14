@@ -823,6 +823,7 @@ Entrées analysées : 13
 | Symbole | Définition |
 | ------- | ---------- |
 | `BodyIdentity` | `packages/world-model/src/identity.ts:33` |
+| `EncounterPosition` | `packages/world-model/src/encounters.ts:5` |
 | `EvidenceGraph` | `packages/world-model/src/provenance.ts:15` |
 | `EvidenceNode` | `packages/world-model/src/contracts.ts:104` |
 | `EvidenceTrace` | `packages/world-model/src/provenance.ts:3` |
@@ -831,6 +832,12 @@ Entrées analysées : 13
 | `IdentitySnapshot` | `packages/world-model/src/identity.ts:10` |
 | `InferenceCertainty` | `packages/world-model/src/contracts.ts:113` |
 | `InferenceMethod` | `packages/world-model/src/contracts.ts:116` |
+| `InformationContext` | `packages/world-model/src/information.ts:39` |
+| `InformationEntry` | `packages/world-model/src/information.ts:32` |
+| `InformationRecord` | `packages/world-model/src/information.ts:19` |
+| `InformationState` | `packages/world-model/src/information.ts:3` |
+| `InterventionQuery` | `packages/world-model/src/encounters.ts:77` |
+| `InterventionWindow` | `packages/world-model/src/encounters.ts:86` |
 | `NenCatalogue` | `packages/world-model/src/nen.ts:2` |
 | `NenTransitQuery` | `packages/world-model/src/nen.ts:18` |
 | `NenTransit` | `packages/world-model/src/nen.ts:29` |
@@ -860,19 +867,25 @@ Entrées analysées : 13
 | `WorldTimeline` | `packages/world-model/src/temporal.ts:26` |
 | `assertionAppliesAt` | `packages/world-model/src/contracts.ts:196` |
 | `assertionFromClaim` | `packages/world-model/src/contracts.ts:162` |
+| `assessAlibi` | `packages/world-model/src/encounters.ts:64` |
 | `buildEvidenceGraph` | `packages/world-model/src/provenance.ts:99` |
 | `buildTopology` | `packages/world-model/src/topology.ts:97` |
 | `buildWorldTimeline` | `packages/world-model/src/temporal.ts:55` |
 | `claimAppliesAt` | `packages/world-model/src/contracts.ts:92` |
 | `defineReconstructionClaim` | `packages/world-model/src/contracts.ts:67` |
+| `encounterAt` | `packages/world-model/src/encounters.ts:55` |
+| `informationAt` | `packages/world-model/src/information.ts:130` |
 | `inspectJourney` | `packages/world-model/src/journey.ts:35` |
+| `interventionWindow` | `packages/world-model/src/encounters.ts:144` |
 | `nenTransitAt` | `packages/world-model/src/nen.ts:114` |
 | `nenTransits` | `packages/world-model/src/nen.ts:130` |
 | `positionAt` | `packages/world-model/src/positions.ts:77` |
+| `possibleExposure` | `packages/world-model/src/information.ts:68` |
 | `reachableLocations` | `packages/world-model/src/routes.ts:147` |
 | `resolveBodyIdentities` | `packages/world-model/src/identity.ts:142` |
 | `resolveObservations` | `packages/world-model/src/conflicts.ts:39` |
 | `routeBetween` | `packages/world-model/src/routes.ts:156` |
+| `transmissionRecords` | `packages/world-model/src/information.ts:47` |
 | `travelWindows` | `packages/world-model/src/journey.ts:14` |
 | `worldCacheKey` | `packages/world-model/src/temporal.ts:37` |
 

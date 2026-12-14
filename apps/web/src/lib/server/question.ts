@@ -1,6 +1,8 @@
 import { foldSearch } from '$lib/search/text'
+import { parseWorldQuestion, protectRooms } from './worldQuestion'
 
-const chapterPattern = /\b(?:chapitres?|chapters?|ch)\s*(\d{1,5})\b/
+const chapterPattern =
+  /\b(?:(?:au|in|at|during|dans le) )?(?:chapitres?|chapters?|ch)\s*(\d{1,5})\b/
 const rangePattern =
   /\b(?:(?:entre|from|between|du) )?(?:(?:les? |the )?(?:chapitres?|chapters?|ch) *)?(\d{1,5}) (?:a|et|and|to|au|through) (?:(?:le |the )?(?:chapitre|chapter|ch) *)?(\d{1,5})\b/
 const intents = [
@@ -22,21 +24,38 @@ const filler = new Set(
     ' ',
   ),
 )
+function intentFor(body: string, span: boolean, rooms: string[]) {
+  const world = parseWorldQuestion(body, rooms)
+  const match = intents.find(([, pattern]) => pattern.test(body))
+  const kind = world ? ('world' as const) : (match?.[0] ?? (span ? ('event' as const) : null))
+  const terms = (match ? body.replace(match[1], ' ') : body)
+    .split(' ')
+    .filter((term) => term && !filler.has(term))
+  return { kind, world, terms }
+}
+
 export function parseQuestion(query: string, limit?: number) {
   const text = foldSearch(
     query.replace(/(\d)\s*[-–—]\s*(?=(?:ch(?:apter|apitre)?\.?\s*)?\d)/gi, '$1 to '),
   )
-  const span = text.match(rangePattern)
-  const number = text.match(chapterPattern)
+  const { masked, rooms } = protectRooms(text)
+  const span = masked.match(rangePattern)
+  const number = masked.match(chapterPattern)
   const requested = span ? Number(span[2]) : number ? Number(number[1]) : undefined
   const cap = limit === undefined ? requested : Math.min(limit, requested ?? limit)
-  const body = text.replace(rangePattern, ' ').replace(chapterPattern, ' ').trim()
-  const match = intents.find(([, pattern]) => pattern.test(body))
-  const kind = match?.[0] ?? (span ? 'event' : null)
-  const terms = (match ? body.replace(match[1], ' ') : body)
-    .split(' ')
-    .filter((term) => term && !filler.has(term))
+  const stripped = masked.replace(rangePattern, ' ').replace(chapterPattern, ' ').trim()
+  let index = 0
+  const body = stripped.replace(/#/g, () => rooms[index++]!).replace(/ +/g, ' ')
+  const { kind, world, terms } = intentFor(body, Boolean(span), rooms)
   const aboutFact = /^(qui sait|who knows)\b/.test(text)
-  return { kind, aboutFact, terms, requested, cap, since: span ? Number(span[1]) : requested }
+  return {
+    kind,
+    world,
+    aboutFact,
+    terms,
+    requested,
+    cap,
+    since: span ? Number(span[1]) : requested,
+  }
 }
 export type Question = ReturnType<typeof parseQuestion>

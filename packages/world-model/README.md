@@ -103,3 +103,39 @@ le lieu sur la carte.
   et l’entrée ordinaire ne rejoint plus les occupants.
 
 Un trajet proposé ne crée aucune observation ni présence canonique.
+
+## P3 — Rencontres, alibis et information
+
+Depuis la recherche du site, essayer les questions suivantes.
+
+- « Position reconstruite de Furykov au chapitre 369 » relie la position
+  probable aux deux observations qui encadrent la scène.
+- « Kurapika et Loberry ont-ils pu se croiser au chapitre 369 ? » compare
+  les deux présences à chaque scène sourcée. Une coprésence attestée ne
+  prouve ni conversation ni transmission d’information.
+- « Alibi de Kurapika en chambre 1014 au chapitre 369 » compare le lieu
+  proposé aux observations de cette scène. La proposition reste extérieure
+  aux preuves. La contradiction éventuelle porte sur cet instant seulement.
+- « Théorie Furykov a rencontré Loberry au chapitre 369 » teste uniquement
+  la compatibilité spatiale de la rencontre. Aucun score numérique n’est attribué.
+- « Accès du couloir devant la chambre 1009 à la chambre 1009 au chapitre 363 »
+  interroge le plan disponible à cette date. Une connexion physique ne
+  garantit ni autorisation ni durée. Les chambres royales 1001 à 1014 et
+  leurs couloirs sont les points de départ et d’arrivée pris en charge.
+- « Trajectoire de Kurapika entre 360 et 365 » énumère les étapes du catalogue.
+- « Que sait Borksen au chapitre 409 ? » distingue notamment la déduction
+  de l’observation et des propos rapportés. La recherche respecte l’intervalle
+  demandé. Sans borne de début, elle inclut les faits antérieurs visibles.
+
+Les identités soumises au moteur doivent être résolues avant la comparaison.
+La recherche lit les attributions nominatives du catalogue. Elle ne simule
+pas les changements de corps. Deux scènes différentes à la même heure
+arrondie ne suffisent pas à établir une simultanéité. Le moteur
+`interventionWindow` tient compte des trajets avant et après l’intervention
+et de sa durée. Les bornes de déplacement restent à documenter pour le navire.
+
+`informationAt` conserve séparément la date d’acquisition et la date de
+révélation. Une correction tardive ne modifie pas une lecture antérieure.
+Un destinataire explicite reçoit un témoignage, une occasion d’écouter
+reste une possibilité. Un fait réservé au lecteur ou attribué à un groupe
+ne se propage jamais automatiquement aux individus.

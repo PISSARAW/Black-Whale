@@ -1,6 +1,7 @@
 import type { Locale } from '$lib/i18n/config'
 import { foldSearch } from '$lib/search/text'
-import { readingCopy } from '$lib/reading/copy'
+import { worldAnswers } from './worldAnswers'
+import { worldInformation } from './worldInformation'
 import { movements } from './warPeople'
 import { warView } from './warWindow'
 import { readDataFile } from './data-files'
@@ -14,6 +15,7 @@ interface Citation {
   chapter: number
   href: string
   text: string
+  sources?: string[]
 }
 interface Scope {
   chapter: number
@@ -64,16 +66,23 @@ async function position(scope: Scope, terms: string[]): Promise<Citation[]> {
 async function knowledge(scope: Scope, q: Question): Promise<Citation[]> {
   const { terms } = q
   if (!terms.length) return []
-  const data = await warView('knowledge', { ...scope, query: '' })
-  if (data.view !== 'knowledge') return []
-  const labels = readingCopy[scope.locale].states
-  const edges = data.knowledge.facts.flatMap((node) => node.edges)
-  return edges
-    .filter((e) => matches(q.aboutFact ? e.fact : e.actor.name, terms))
-    .map((e) => ({
-      chapter: e.chapter,
-      href: e.source.href,
-      text: e.actor.name + ' · ' + labels[e.state] + ' — ' + e.fact,
+  const rows = await worldInformation('', scope.chapter)
+  const fr = scope.locale === 'fr'
+  return rows
+    .filter((row) =>
+      matches(
+        q.aboutFact ? row.fact + ' ' + row.factFr : row.actorName + ' ' + row.actorNameFr,
+        terms,
+      ),
+    )
+    .map((row) => ({
+      chapter: row.chapter,
+      href: row.sourceId,
+      text:
+        (fr ? row.textFr : row.text) +
+        (row.senderName ? (fr ? ' · Rapporté par ' : ' · Reported by ') + row.senderName : '') +
+        (fr ? ' · Depuis le ch. ' : ' · Since ch. ') +
+        row.sinceChapter,
     }))
 }
 async function politics(scope: Scope, question: Question): Promise<Citation[]> {
@@ -142,7 +151,8 @@ async function profile(scope: Scope, q: Question): Promise<Citation[]> {
   ]
 }
 
-async function evidence(scope: Scope, q: Question) {
+async function evidence(scope: Scope, q: Question): Promise<Citation[]> {
+  if (q.world) return worldAnswers(scope, q.world)
   switch (q.kind) {
     case 'position':
       return position(scope, q.terms)

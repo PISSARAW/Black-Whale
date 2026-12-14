@@ -20,13 +20,25 @@
         : 'I could not find a sufficiently precise source in the available chapters.'}
     </p>
   {:else}
+    {#if result.kind === 'world' && result.citations.some((c) => c.text.startsWith('#'))}
+      <p>
+        {fr
+          ? 'Les conclusions valent pour chaque scène citée. Le numéro # indique son ordre dans le chapitre.'
+          : 'Conclusions apply to each cited scene. # indicates its order within the chapter.'}
+      </p>
+    {/if}
     {#if result.kind === 'allies'}<p>
         {fr
           ? 'Relations documentées, y compris les rivalités.'
           : 'Documented ties, including rivalries.'}
       </p>{/if}
     {#each result.citations as citation, i (i)}
-      <p>{citation.text} <a href={$link(citation.href)}>[Ch. {citation.chapter} ↗]</a></p>
+      <p>
+        {citation.text} <a href={$link(citation.href)}>[Ch. {citation.chapter} ↗]</a>
+        {#each citation.sources ?? [] as source, index (source)}
+          <a href={$link(source)}>[{fr ? 'Observation' : 'Sighting'} {index + 1} ↗]</a>
+        {/each}
+      </p>
     {/each}
     {#if result.total > result.citations.length}<small
         >{result.citations.length} / {result.total}

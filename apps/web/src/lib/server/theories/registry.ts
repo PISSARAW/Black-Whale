@@ -1,0 +1,110 @@
+import { foldSearch } from '$lib/search/text'
+
+type Copy = { en: string; fr: string }
+type Source = {
+  author: string
+  published: string
+  url: string
+} & ({ platform: 'YouTube' | 'Reddit' | 'X' } | { platform: 'Discord'; publicationApproved: true })
+
+export interface Revision {
+  chapter: number
+  title: Copy
+  summary: Copy
+  sources: Source[]
+  hypotheses: { id: string; claim: Copy; test: Copy; actors: string[] }[]
+}
+
+export interface Theory {
+  id: string
+  versions: Revision[]
+}
+
+const links = {
+  YouTube: /^https:\/\/(?:(?:www\.)?youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)[\w-]{11}$/,
+  Reddit: /^https:\/\/(?:www\.)?reddit\.com\/r\/[\w]+\/comments\/[a-z0-9]+(?:\/[\w-]*){0,3}$/,
+  X: /^https:\/\/(?:x|twitter)\.com\/\w+\/status\/\d+$/,
+  Discord: /^https:\/\/discord\.com\/channels\/\d+\/\d+\/\d+$/,
+}
+
+function validSource(source: Source) {
+  const { platform, published, author, url } = source
+  const date = new Date(published)
+  return (
+    author.trim() &&
+    links[platform]?.test(url) &&
+    (platform !== 'Discord' || source.publicationApproved === true) &&
+    Number.isFinite(date.valueOf()) &&
+    date.toISOString() === published + 'T00:00:00.000Z'
+  )
+}
+
+function unique(ids: string[]) {
+  return (
+    ids.every((id) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) && new Set(ids).size === ids.length
+  )
+}
+
+function complete(copy: Copy) {
+  return copy.en.trim() && copy.fr.trim()
+}
+
+function validRevision(row: Revision) {
+  const { sources, hypotheses, chapter } = row
+  if (!Number.isSafeInteger(chapter) || chapter < 359) return false
+  if (!sources.length || !sources.every(validSource)) return false
+  if (!complete(row.title) || !complete(row.summary)) return false
+  if (!hypotheses.length || !unique(hypotheses.map((h) => h.id))) return false
+  return hypotheses.every(
+    (h) =>
+      complete(h.claim) &&
+      complete(h.test) &&
+      h.actors.length > 0 &&
+      h.actors.length <= 12 &&
+      unique(h.actors),
+  )
+}
+
+export function validateRegistry(rows: Theory[]) {
+  if (!unique(rows.map((row) => row.id))) throw new Error('Invalid theory identifiers')
+  for (const { id, versions } of rows) {
+    if (!versions.length) throw new Error('Missing version for ' + id)
+    for (const [i, version] of versions.entries()) {
+      if (!validRevision(version)) throw new Error('Invalid revision for ' + id)
+      const prior = versions[i - 1]
+      if (
+        prior &&
+        (prior.chapter > version.chapter ||
+          prior.sources[0].published > version.sources[0].published)
+      )
+        throw new Error('Unordered history for ' + id)
+    }
+  }
+  return rows
+}
+
+function searchable(version: Revision) {
+  return foldSearch(
+    [
+      ...Object.values(version.title),
+      ...Object.values(version.summary),
+      ...version.sources.flatMap((s) => [s.platform, s.author]),
+      ...version.hypotheses.flatMap((h) => [...h.actors, ...Object.values(h.claim)]),
+    ].join(' '),
+  )
+}
+
+export function registryAt(rows: Theory[], chapter: number, query = '') {
+  if (!Number.isSafeInteger(chapter) || chapter < 359) return []
+  const terms = foldSearch(query).split(' ')
+  return rows
+    .flatMap(({ id, versions }) => {
+      const visible = versions.filter((v) => v.chapter <= chapter)
+      const current = visible.at(-1)
+      if (!current) return []
+      const text = searchable(current)
+      if (!terms.every((term) => text.includes(term))) return []
+      return [{ id, current, previous: visible.slice(0, -1).reverse() }]
+    })
+    .sort((a, b) => b.current.sources[0].published.localeCompare(a.current.sources[0].published))
+}

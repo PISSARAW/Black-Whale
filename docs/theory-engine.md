@@ -29,3 +29,32 @@ jusqu’à douze identifiants de personnages. Les doublons sont regroupés dans 
 La réponse est privée et sans cache. La route renvoie 400 pour une syntaxe invalide,
 404 pour une sélection indisponible ou masquée et 429 au-delà de 30 requêtes par minute
 par adresse et par processus. Aucun score ni texte de fan ne fait partie de ce dossier.
+
+## Registre éditorial
+
+Les pages `/theories` et `/fr/theories` acceptent `q` et `chapter`. Par exemple,
+`/fr/theories?chapter=370&q=kurapika` recherche les versions courantes visibles
+à cette limite. La recherche globale référence uniquement la page du registre.
+
+Pour ajouter une fiche dans `apps/web/src/lib/server/theories/catalog.ts` :
+
+1. Choisir un identifiant stable et une première entrée dans `versions`.
+   Rédiger en français et anglais le titre et le résumé de l’idée attribuée.
+2. Citer en premier la publication de cette version avec son auteur, sa date
+   au format AAAA-MM-JJ et un lien direct sans paramètres de suivi. Les autres
+   références sont complémentaires. Pour Discord, vérifier le droit de publier
+   le message et le lien, puis confirmer avec `publicationApproved: true`.
+3. Définir `chapter` comme seuil éditorial de lecture pour toute la version,
+   y compris les informations que révèlent les liens. Ce seuil ne prouve
+   ni l’antériorité de l’idée ni la date de sortie du chapitre.
+4. Décomposer la proposition en hypothèses identifiables. Donner pour chacune
+   un critère de vérification éditorial et les identifiants de 1 à 12 personnages.
+   Les liens ouvrent le dossier P0 au chapitre choisi par le lecteur.
+5. Pour une évolution, ajouter une version complète en fin de liste.
+   Conserver les identifiants des hypothèses inchangées. Les dates principales
+   et les chapitres doivent être croissants ou égaux. La revue Git permet
+   de vérifier que les anciennes versions sont préservées.
+
+Les deux fiches initiales résument les titres et descriptions publics des vidéos.
+Les hypothèses et leurs critères sont des reformulations éditoriales. Le registre
+ne transmet aucun texte de fan au catalogue canonique.

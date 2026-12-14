@@ -1,3 +1,4 @@
+import { archiveAt } from '$lib/server/theories/international'
 import type { ServerLoad } from '@sveltejs/kit'
 import { directory, privateHeaders, reader } from '$lib/server/community/reader'
 import { follows } from '$lib/server/community/store'
@@ -18,5 +19,5 @@ export const load = (async ({ url, cookies, setHeaders }) => {
       ),
     )
     .sort((a, b) => b.changed - a.changed)
-  return { chapter, suffix, creators, feed, offline: targets === null }
+  return { videos: archiveAt(chapter), chapter, suffix, creators, feed, offline: targets === null }
 }) satisfies ServerLoad

@@ -77,7 +77,7 @@
     <time datetime={source.published}>{date.format(new Date(source.published))}</time>
     {#if source.credit}<p>{source.credit[$locale]}</p>{/if}
     <p class="lead">{row.summary[$locale]}</p>
-    {#each data.mysteries as mystery}
+    {#each data.mysteries as mystery (mystery.path)}
       <p>
         <a href={$link(mystery.path + (data.historical ? chapter : ''))}
           >{mystery.question[$locale]} →</a
@@ -86,11 +86,11 @@
     {/each}
   </header>
 
-  {#each groups as group}
+  {#each groups as group (group.title)}
     {#if group.links?.length}
       <div class="references">
         <strong>{group.title}</strong>
-        {#each group.links as ref}
+        {#each group.links as ref (ref.path)}
           <a href={$link(ref.path + suffix)}>{ref.label}</a>
         {/each}
       </div>
@@ -114,11 +114,11 @@
 
   {#key kit.url}<ShareKit {kit} />{/key}
   <h2>{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>
-  {#each row.hypotheses as claim, i}
+  {#each row.hypotheses as claim, i (claim.id)}
     {@const assessment = result.claims[i]}
     {#if claim.claim[$locale] !== row.title[$locale]}<h3>{claim.claim[$locale]}</h3>{/if}
     <p>{claim.test[$locale]}</p>
-    {#each assessment.evidence as item}
+    {#each assessment.evidence as item (item)}
       <div class="evidence">
         <small>{effects[item.effect][fr ? 0 : 1]}</small> ·
         <a href={$link(item.href + suffix)}>Ch. {item.chapter} ↗</a>
@@ -135,7 +135,7 @@
   {/each}
 
   <h2>{fr ? 'Sources et attribution' : 'Sources and attribution'}</h2>
-  {#each row.sources as item}
+  {#each row.sources as item (item.url)}
     <p>
       <bdi>{item.author}</bdi> · {item.platform} · {item.published}<br />
       <a href={item.url} rel="noreferrer"
@@ -148,10 +148,42 @@
       ? 'La date et le crédit correspondent à la publication citée. Les liens externes peuvent contenir des spoilers.'
       : 'The credit and date refer to the cited publication. External links may contain spoilers.'}
   </p>
+  {#if data.entry.id === 'bw-133'}
+    <a
+      href="https://www.reddit.com/r/HunterXHunter/comments/6jzwyo/theory_the_true_face_of_pariston_the_kurta_clan/"
+      rel="noreferrer"
+      >{fr ? 'Théorie Reddit citée par HiNoMe' : 'Reddit theory cited by HiNoMe'} ↗</a
+    >
+  {/if}
+  {#if data.comparison}
+    {#if data.comparison.timeline.length > 1}
+      <h2>{fr ? 'Qui en parle et quand ?' : 'Who discussed it and when?'}</h2>
+      <p>
+        {fr
+          ? 'Les dates concernent les publications recensées. Elles ne permettent pas d’identifier l’auteur initial.'
+          : 'These dates cover indexed publications only. They do not establish who first proposed the idea.'}
+      </p>
+      {#each data.comparison.timeline as post (post.url)}
+        <p>
+          <small>{post.published} · <bdi>{post.author}</bdi></small><br />
+          <a href={post.url} rel="noreferrer">{post.label[$locale]} ↗</a>
+        </p>
+      {/each}
+    {/if}
+    {#if data.comparison.alternatives.length}
+      <h2>{fr ? 'Autres lectures du même mystère' : 'Other readings of this mystery'}</h2>
+      {#each data.comparison.alternatives as other (other.id)}
+        <p>
+          <small>{other.source.published} · <bdi>{other.source.author}</bdi></small><br />
+          <a href={$link(other.path + suffix)}>{other.title[$locale]} →</a>
+        </p>
+      {/each}
+    {/if}
+  {/if}
 
   <details>
     <summary>{fr ? 'Évolution par chapitre' : 'Chapter history'}</summary>
-    {#each data.entry.history as point}
+    {#each data.entry.history as point (point.chapter)}
       <p>
         <a href={$link(data.path + '?chapter=' + point.chapter)}
           >Ch. {point.chapter} · V{point.version}</a
@@ -159,7 +191,7 @@
         · {verdict[point.verdict][fr ? 0 : 1]}{#if point.score !== null}
           · {point.score}/100{/if}
       </p>
-      {#each point.prerequisites as parent}
+      {#each point.prerequisites as parent (parent.id)}
         <a href={$link('/theories?chapter=' + point.chapter + '#' + parent.id)}
           >{fr ? 'Condition nécessaire' : 'Required theory'} · {parent.title[$locale]}</a
         >

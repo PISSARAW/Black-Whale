@@ -129,3 +129,31 @@ Pour les scores numériques, la valeur finale est le minimum du score direct et
 des scores des conditions nécessaires. Ainsi une même condition partagée par
 plusieurs chemins ne pénalise pas plusieurs fois le résultat. Un cycle ou une
 condition invisible à la date d’évaluation fait échouer la construction.
+
+## P4 — Theory Arena
+
+Le registre et la recherche renvoient à `/theories/arena` et à
+`/fr/theories/arena`. Exemple de comparaison partageable :
+
+```http
+GET /fr/theories/arena?chapter=420&a=beyond-no-royal-child&b=bw-012
+```
+
+Le serveur applique la limite du lecteur avant de produire les choix et les
+branches du graphe. Un identifiant absent ou masqué donne la sélection par
+défaut. Les deux colonnes portent toujours sur deux fiches distinctes.
+Le graphe est centré sur A. Sélectionner une branche remplace B, inverser
+les deux fiches change le centre. La comparaison conserve les scores du P3.
+Elle aligne les arguments par identifiant de scène. Un argument absent d’une
+colonne ne vaut jamais réfutation.
+
+Dans `apps/web/src/lib/server/theories/arena.ts`, chaque proposition de
+`points` porte une question bilingue et deux listes de réponses opposées.
+Les clés associent un identifiant à son numéro de version. Deux réponses
+opposées à la même question suffisent pour signaler une incompatibilité.
+Un accord sur un point ne garantit pas que les deux théories soient vraies.
+Les paires de `complements` décrivent deux parties d’une explication possible.
+Ces annotations doivent être revues pour chaque nouvelle version.
+
+Les autres liens proviennent des conditions nécessaires du P3, des personnages
+et des thèmes du registre. Leur présence ne change pas la plausibilité.

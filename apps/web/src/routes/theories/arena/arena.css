@@ -1,0 +1,190 @@
+.theory-arena {
+  --gold: var(--accent-gold-bright, #f2cf89);
+  --line: var(--line-subtle, #3f4250);
+  max-width: 64rem;
+  margin: auto;
+  padding: 2rem 1rem 5rem;
+  color: var(--text-primary, #eee);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  & h1,
+  & h2 {
+    font-family: var(--font-display, serif);
+    line-height: 1.12;
+    margin: 2rem 0 1rem;
+  }
+  & h1 {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+  }
+  & h2 {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+  }
+  & p {
+    color: var(--text-secondary, #bbb);
+    margin: 0.6rem 0;
+  }
+  & a {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  & a:hover {
+    color: var(--text-primary, #fff);
+  }
+  & small {
+    display: block;
+    color: var(--gold);
+    font: 600 0.8rem/1.6 monospace;
+    letter-spacing: 0.04em;
+  }
+  & form,
+  .pair,
+  .network {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  & form {
+    margin: 2rem 0;
+    align-items: end;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 7rem auto;
+  }
+  & label {
+    font-size: 0.9rem;
+    display: grid;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+  & select,
+  & input,
+  & button {
+    font: inherit;
+    min-width: 0;
+    width: 100%;
+    height: 2.9rem;
+    border-radius: 0.45rem;
+    background: var(--surface-void, #111);
+    color: inherit;
+    border: 1px solid var(--text-muted, #888);
+    padding: 0 0.7rem;
+    box-sizing: border-box;
+    text-overflow: ellipsis;
+  }
+  & button {
+    cursor: pointer;
+    background: var(--gold);
+    color: #171512;
+    font-weight: 700;
+  }
+  & article,
+  .finding,
+  .claim,
+  .scene {
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+    padding: 1.1rem;
+  }
+  & article h2 {
+    margin: 0.5rem 0 1rem;
+    font-size: 1.35rem;
+  }
+  & article h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  & article h2 a:hover {
+    text-decoration: underline;
+  }
+  .finding {
+    border-left: 3px solid var(--gold);
+    margin: 1rem 0;
+    background: #b4945012;
+  }
+  .scene,
+  .claim {
+    margin-bottom: 0.75rem;
+  }
+  .scene .pair {
+    margin-top: 0.8rem;
+  }
+  .network {
+    margin-top: 1.4rem;
+    align-items: center;
+    gap: 3rem;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  .network strong,
+  .network a {
+    display: block;
+    position: relative;
+    padding: 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 0.55rem;
+    text-decoration: none;
+  }
+  .network a {
+    margin: 0.7rem 0;
+    color: inherit;
+  }
+  .network strong,
+  .network a[aria-current],
+  .network a:hover {
+    border-color: var(--gold);
+    background: #b4945012;
+  }
+  .network div:has(a) {
+    position: relative;
+  }
+  .network div:has(a)::before,
+  .network a::before,
+  .network strong::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 1.5rem;
+    border-top: 1px solid var(--gold);
+  }
+  .network a::before {
+    right: 100%;
+  }
+  .network strong::after {
+    left: 100%;
+  }
+  .network div:has(a)::before {
+    left: -1.5rem;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-left: 1px solid var(--gold);
+  }
+  @media (max-width: 760px) {
+    & form {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.7rem;
+    }
+    & label:has(select) {
+      grid-column: 1/-1;
+    }
+    .pair {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .network {
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+    .network div {
+      margin-left: 2.4rem;
+    }
+    .network strong::after {
+      top: 100%;
+      left: 0.9rem;
+      height: 1.55rem;
+      width: 0;
+      border-left: 1px solid var(--gold);
+    }
+  }
+}
+.theory-arena #graph {
+  scroll-margin-top: calc(var(--header-height, 4rem) + 1rem);
+}

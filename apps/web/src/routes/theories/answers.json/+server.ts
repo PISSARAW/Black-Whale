@@ -22,6 +22,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
       title: current.title[locale],
       creator: slug,
       url: page,
+      markdown: link(theoryPath(id) + '/source.md'),
       answers: theoryAnswers(current, locale, page),
     }
   })
@@ -31,6 +32,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
       slug,
       name: rows[0].source.author,
       url: page,
+      markdown: link('/theories/creators/' + slug + '/source.md'),
       answers: creatorAnswers(rows, locale, page),
     }
   })
@@ -39,6 +41,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
       kind: 'fan-theory-answers',
       locale,
       chapter,
+      markdown: link('/theories/sources.md'),
       alternates: answerLanguages(link('/theories/answers.json')),
       items,
       creators,

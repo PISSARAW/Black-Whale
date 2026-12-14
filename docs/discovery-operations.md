@@ -319,3 +319,21 @@ from theory entries. The counts reflect the reader's chapter limit.
 
 Run `editionAnswers.test.ts` to compare the short editions with their
 visible answers, structured data and historical links.
+
+## International Markdown sources (GEO P13)
+
+Follow the `markdown` field of any of the twelve answer feeds to find the
+directory, or use the same field on an item or creator for its document.
+For instance, `/ja/theories/sources.md` lists the Japanese edition by
+creator. Each short HTML edition links to its Markdown document in the
+page and through a `text/markdown` alternate.
+
+The short documents include the localized answers, their HTML fragments,
+the cited publications and links to the other languages. Supporting
+summaries and credit notes marked EN remain in English. A date refers
+to a publication and cannot establish priority for an idea. Cite the
+HTML page or answer fragment. The exports are private, non-indexable
+responses that preserve the effective reading chapter across links.
+
+Run `editionSources.test.ts` to check the directory, individual documents,
+answer feeds and chapter boundaries together.

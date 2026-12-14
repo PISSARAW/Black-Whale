@@ -17,7 +17,7 @@ const scenarios = [
     fr: 'S’abonner sur YouTube',
   },
   {
-    placement: 'catalogue',
+    placement: 'tiktok',
     href: 'https://www.tiktok.com/@aetelion',
     en: 'Follow on TikTok',
     fr: 'Suivre sur TikTok',

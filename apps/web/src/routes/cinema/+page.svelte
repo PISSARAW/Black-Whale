@@ -117,6 +117,7 @@
         <h2 id="cinema-catalogue">{copy.collection}</h2>
         <p>{copy.intro}</p>
       </div>
+      <a class="cinema-text-link" href={$localizedLink('/shorts')}>YouTube Shorts →</a>
       <a class="cinema-text-link" href={$localizedLink('/cinema.rss')}>{copy.rss} ↗</a>
     </header>
     {#if sections.length > 1}

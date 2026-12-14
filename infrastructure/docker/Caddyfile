@@ -24,7 +24,9 @@
 }
 
 {$DOMAIN} {
+	# Only the isolated creator widget can be framed by this site.
 	import security_headers
+	header /tiktok/profile >X-Frame-Options "SAMEORIGIN"
 
 	# SvelteKit only marks its own hashed bundles (`/_app/immutable`) as
 	# cacheable; everything under `static/` is served with no freshness at all,

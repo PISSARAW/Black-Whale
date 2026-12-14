@@ -1,8 +1,9 @@
+import { parsePathname } from '$lib/i18n/config'
+import { videoTranscript } from '$lib/cinema/transcript.server'
 import { error } from '@sveltejs/kit'
 import { readableFilms } from '$lib/cinema/catalog'
 import { cinemaReleases, localTrailerDate } from '$lib/cinema/releases.server'
 import { watchVideo, secondaryTrailer, startAt } from '$lib/cinema/watch'
-import { hasEnglishTranscript, transcript } from '$lib/cinema/transcript.server'
 import { cinemaLimit } from '$lib/server/effectiveLimit'
 import type { PageServerLoad } from './$types'
 
@@ -26,7 +27,7 @@ export const load: PageServerLoad = async ({ params, url, cookies }) => {
       .slice(0, 3),
     primary,
     hasTrailer: !!secondaryTrailer(film, release),
-    start: startAt(primary, url.searchParams.get('t')),
-    transcript: hasEnglishTranscript(release) ? transcript : null,
+    start: startAt(primary, url.searchParams.get('t'), film.trailer?.seconds),
+    transcript: videoTranscript(film, primary, parsePathname(url.pathname).locale),
   }
 }

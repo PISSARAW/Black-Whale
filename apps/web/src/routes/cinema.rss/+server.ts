@@ -58,6 +58,7 @@ ${items.map(({ xml }) => xml).join('\n')}
 }
 
 function mediaTags(metadata: ReturnType<typeof videoMetadata>) {
+  if (!metadata.thumbnail || !metadata.duration) return ''
   const source = metadata.contentUrl
     ? ` url="${escapeXml(metadata.contentUrl)}" type="video/mp4"`
     : ''

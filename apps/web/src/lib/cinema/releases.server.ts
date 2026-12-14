@@ -1,3 +1,4 @@
+import { localizeChapters } from './chapters'
 import { env } from '$env/dynamic/private'
 import { log } from '$lib/server/log'
 import { FILMS } from './catalog'
@@ -102,10 +103,11 @@ function publicVideo(item: ApiItem, channelId: string): YouTubeVideo | null {
     thumbnail,
     duration: contentDetails.duration,
     language: snippet.defaultAudioLanguage,
-    chapters: {
-      en: videoChapters(localizations.en?.description ?? snippet.description, seconds),
-      fr: videoChapters(localizations.fr?.description ?? snippet.description, seconds),
-    },
+    chapters: localizeChapters(
+      item.id,
+      videoChapters(localizations.en?.description ?? snippet.description, seconds),
+      videoChapters(localizations.fr?.description ?? '', seconds),
+    ),
   }
 }
 

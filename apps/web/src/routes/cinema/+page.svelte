@@ -1,6 +1,5 @@
 <script lang="ts">
   import { collectionSchema } from '$lib/cinema/watch'
-  import FollowProject from '$lib/components/FollowProject.svelte'
   import { onMount } from 'svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { link as localizedLink, locale } from '$lib/i18n'
@@ -151,7 +150,6 @@
         </div>
       </section>
     {/each}
-    {#if featured}<FollowProject placement="catalogue" />{/if}
     <p class="cinema-notice">{copy.notice}</p>
   </section>
 </div>

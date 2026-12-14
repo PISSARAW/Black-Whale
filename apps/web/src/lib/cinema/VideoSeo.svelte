@@ -6,8 +6,19 @@
   import { videoMetadata, videoSchema, type WatchVideo } from './watch'
   import { durationSeconds } from './youtube'
 
-  let { film, video, path }: { film: Film; video: WatchVideo | null; path: string } = $props()
+  let {
+    film,
+    video,
+    path,
+    transcript = null,
+  }: {
+    transcript?: { text: string }[] | null
+    film: Film
+    video: WatchVideo | null
+    path: string
+  } = $props()
   let options = $derived(video && { film, video, path, locale: $locale })
+  let schema = $derived(options && videoSchema(options))
   let metadata = $derived(options && videoMetadata(options))
   let title = $derived(metadata?.name ?? film.copy[$locale].title)
   let player = $derived(metadata?.embedUrl ?? metadata?.contentUrl)
@@ -20,7 +31,9 @@
   imageAlt={title}
   type={metadata ? 'video.other' : 'website'}
   canonicalPath={path}
-  jsonLd={options && videoSchema(options)}
+  jsonLd={schema && transcript
+    ? { ...schema, transcript: transcript.map((c) => c.text).join(String.fromCharCode(10)) }
+    : schema}
   translateJsonLd={false}
 />
 <svelte:head>

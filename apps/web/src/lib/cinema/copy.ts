@@ -29,8 +29,11 @@ export const cinemaCopy = {
     related: 'More from Black Whale Cinema',
     youtube: 'Watch on YouTube',
     moments: 'Video chapters',
-    transcript: 'English transcript',
-    captions: 'English subtitles (WebVTT)',
+    transcript: 'Timed transcript and subtitles',
+    localCaptions:
+      'Text from the local subtitle track. Text already shown on screen may be omitted.',
+    externalCaptions:
+      'These files follow the film’s dialogue. Download them for a compatible player. YouTube manages its own captions.',
     rss: 'Subscribe via RSS',
     notice:
       'Unofficial fan adaptations of Hunter × Hunter, created by Yoshihiro Togashi and published by Shueisha.',
@@ -65,8 +68,11 @@ export const cinemaCopy = {
     related: 'À voir aussi',
     youtube: 'Regarder sur YouTube',
     moments: 'Chapitres de la vidéo',
-    transcript: 'Transcription anglaise',
-    captions: 'Sous-titres anglais (WebVTT)',
+    transcript: 'Transcription minutée et sous-titres',
+    localCaptions:
+      'Texte de la piste locale. Les textes déjà incrustés à l’écran peuvent être omis.',
+    externalCaptions:
+      'Traduction française de la piste anglaise du film. Fichiers à télécharger pour un lecteur compatible. YouTube gère ses propres sous-titres.',
     rss: 'S’abonner au flux RSS',
     notice:
       'Adaptations non officielles de Hunter × Hunter, créé par Yoshihiro Togashi et publié par Shueisha.',

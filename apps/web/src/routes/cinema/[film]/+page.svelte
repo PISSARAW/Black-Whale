@@ -1,5 +1,6 @@
 <script lang="ts">
   import FollowProject from '$lib/components/FollowProject.svelte'
+  import Transcript from '$lib/cinema/Transcript.svelte'
   import VideoSeo from '$lib/cinema/VideoSeo.svelte'
   import { link, locale } from '$lib/i18n'
   import CinemaCard from '$lib/cinema/CinemaCard.svelte'
@@ -22,7 +23,7 @@
   let moments = $derived(primary?.kind === 'youtube' ? primary.video.chapters[$locale] : [])
 </script>
 
-<VideoSeo {film} video={primary} path={filmPath(film)} />
+<VideoSeo transcript={data.transcript} {film} video={primary} path={filmPath(film)} />
 
 <div class="cinema-container cinema-detail">
   <a class="cinema-text-link" href={$link('/cinema')}>← {copy.back}</a>
@@ -123,19 +124,12 @@
   {/if}
 
   {#if data.transcript}
-    <details id="transcript" class="cinema-extra">
-      <summary>{copy.transcript}</summary>
-      <a class="cinema-text-link" href={$link('/cinema/subtitles/niveau-zero.en.vtt')} download
-        >{copy.captions}</a
-      >
-      <textarea
-        class="cinema-transcript"
-        lang="en"
-        aria-label={copy.transcript}
-        readonly
-        rows="12"
-        value={data.transcript}></textarea>
-    </details>
+    <Transcript
+      {film}
+      path={filmPath(film)}
+      local={primary?.kind === 'trailer'}
+      cues={data.transcript}
+    />
   {/if}
 
   {#if data.related.length}

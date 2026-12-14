@@ -1,3 +1,4 @@
+import { localizeChapters } from './chapters'
 import { durationSeconds, videoChapters, type YouTubeRelease, type YouTubeVideo } from './youtube'
 
 export const PUBLISHED_CHANNEL = 'UCnQaww1fqvb-afusFSJrqSA'
@@ -6,7 +7,7 @@ type PublishedVideo = Omit<YouTubeVideo, 'chapters'> & { timestamps?: string }
 
 function publishedVideo({ timestamps = '', ...video }: PublishedVideo): YouTubeVideo {
   const chapters = videoChapters(timestamps, durationSeconds(video.duration))
-  return { ...video, chapters: { en: chapters, fr: chapters } }
+  return { ...video, chapters: localizeChapters(video.id, chapters) }
 }
 
 // Public playback and channel ownership verified on the YouTube watch pages.

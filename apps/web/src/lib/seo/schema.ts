@@ -1,3 +1,4 @@
+import { SOCIAL_PROFILES } from './social'
 import { SITE_NAME, SITE_URL, absoluteUrl } from './config'
 
 export const SITE_ID = `${SITE_URL}/#website`
@@ -14,7 +15,7 @@ export function publisherSchema() {
     name: SITE_NAME,
     alternateName: 'Black Whale',
     url: SITE_URL,
-    sameAs: ['https://github.com/PISSARAW/Black-Whale'],
+    sameAs: ['https://github.com/PISSARAW/Black-Whale', ...SOCIAL_PROFILES.map(({ url }) => url)],
     maintainer: {
       '@type': 'Person',
       '@id': MAINTAINER_ID,

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { SpoilerFilteredWorld } from './spoilerWorld'
 import type { TimelineEvent } from './mapPayload'
 import type { PositionCatalogue } from './worldObservations'
-import { readerPositions, projectPositions } from './worldPositions'
+import { readerReconstruction, readerPositions, projectPositions } from './worldPositions'
 
 const world = {
   characters: ['furykov', 'loberry', 'belerainte'].map((slug) => ({ slug, id: 'id-' + slug })),
@@ -102,4 +102,28 @@ describe('projecting qualified trajectory evidence', () => {
     ).toBe('UNKNOWN')
     expect(resolve([{ ...leg, presenceKind: undefined }])?.status).toBe('UNKNOWN')
   })
+})
+
+it('limits route windows to the reader timeline and reports only witnessed Nen travel', async () => {
+  const cast = {
+    ...world,
+    characters: [{ id: 'id-luini', slug: 'luini', canonicalName: 'Luini' }],
+  } as unknown as SpoilerFilteredWorld
+  const scene = {
+    ...view,
+    selected: {
+      ...selected,
+      chapter: { number: 379 },
+      sourceId: 'ch-379-luini-escapes-the-tier-5-warehouse',
+    },
+    maxChapter: 379,
+    allowedEvents: new Set([selected.sourceId!]),
+  }
+  const result = await readerReconstruction(cast, scene)
+  expect(Object.keys(result.routeWindows)).toEqual([selected.sourceId])
+  expect(result.nenNotes).toMatchObject([
+    { name: 'Luini', status: 'TRAVERSED', kind: 'TELEPORTATION' },
+  ])
+  expect((await readerReconstruction(world, scene)).nenNotes).toEqual([])
+  expect((await readerReconstruction(cast, { ...scene, maxChapter: 378 })).nenNotes).toEqual([])
 })

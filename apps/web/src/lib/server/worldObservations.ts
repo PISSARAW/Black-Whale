@@ -1,5 +1,10 @@
 import { trajectoryEvidence, type TrajectoryLeg } from '@black-whale/contracts'
-import type { PositionObservation, WorldTimeEvent, WorldTimeline } from '@black-whale/world-model'
+import type {
+  NenTransit,
+  PositionObservation,
+  WorldTimeEvent,
+  WorldTimeline,
+} from '@black-whale/world-model'
 import type { CanonScene } from './co-presence'
 
 export interface SceneChapter {
@@ -11,6 +16,7 @@ export interface RouteRecord {
   mapTrajectory?: TrajectoryLeg[]
 }
 export interface PositionCatalogue {
+  transits?: (NenTransit & { characterId: string })[]
   events: WorldTimeEvent[]
   chapters: SceneChapter[]
   characters: RouteRecord[]
@@ -124,6 +130,17 @@ export function visibleObservations(data: PositionCatalogue, timeline: WorldTime
   for (const person of data.characters) {
     routeEvidence(person, clock, index)
     routeBreaks(person, clock, index)
+  }
+  // A known ability or activation alone never interrupts an observed stay.
+  for (const transit of data.transits ?? []) {
+    if (transit.status !== 'TRAVERSED' || !visible.has(transit.eventId)) continue
+    append(index, transit.characterId, {
+      eventId: transit.eventId,
+      locationId: null,
+      kind: 'break',
+      revealedAtChapter: transit.chapter,
+      sourceId: transit.abilityId,
+    })
   }
   return index
 }

@@ -1,4 +1,4 @@
-import { readerPositions } from '$lib/server/worldPositions'
+import { readerReconstruction } from '$lib/server/worldPositions'
 import { redirect } from '@sveltejs/kit'
 import type { PageServerLoad } from './$types'
 import { prisma } from '$lib/server/db'
@@ -271,14 +271,14 @@ export async function loadShipPage(event: Parameters<PageServerLoad>[0]) {
     followMode: request.followMode,
     selectedEventId: metadata.id,
     perspective: await perspectiveFor(perspectiveId, metadata.eventId, maxChapter),
-    worldPositions:
-      selected && perspectiveId === 'reader'
-        ? await readerPositions(present, {
-            selected,
-            locations: catalog.locations,
-            maxChapter: maxChapter ?? Math.max(...events.map((e) => e.chapter.number)),
-          })
-        : [],
+    ...(selected && perspectiveId === 'reader'
+      ? await readerReconstruction(present, {
+          allowedEvents: new Set(events.flatMap((e) => (e.sourceId ? [e.sourceId] : []))),
+          selected,
+          locations: catalog.locations,
+          maxChapter: maxChapter ?? Math.max(...events.map((e) => e.chapter.number)),
+        })
+      : { worldPositions: [], routeWindows: {}, nenNotes: [] }),
     worldState: currentPayload(present, characters),
     nextEventDelta: buildShipEventDelta(present, nextEvent),
     nextChapterState: futurePayload(nextChapterWorld, chapter.number, maxChapter),

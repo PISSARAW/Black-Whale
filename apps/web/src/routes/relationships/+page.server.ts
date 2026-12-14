@@ -1,3 +1,4 @@
+import { parsePathname } from '$lib/i18n/config'
 import { localizedLoad } from '$lib/server/localized-load'
 import { isVisibleAtSpoilerLimit } from '$lib/server/character-profile'
 import { readDataFile, type CatalogCharacter, type CatalogFaction } from '$lib/server/data-files'
@@ -7,12 +8,13 @@ import type { PageServerLoad } from './$types'
 import { relations } from '$lib/server/warRelations'
 
 export const load: PageServerLoad = localizedLoad(
-  async ({ cookies }: Parameters<PageServerLoad>[0]) => {
+  async ({ cookies, url }: Parameters<PageServerLoad>[0]) => {
     const [factions, allCharacters] = await Promise.all([
       readDataFile<CatalogFaction[]>('factions/factions.json'),
       readDataFile<CatalogCharacter[]>('characters/characters.json'),
     ])
 
+    const links = relations(parsePathname(url.pathname).locale)
     const spoilerLimit = readSpoilerLimit(cookies)
     const characters = allCharacters.filter((character) =>
       isVisibleAtSpoilerLimit(character, spoilerLimit),
@@ -25,8 +27,8 @@ export const load: PageServerLoad = localizedLoad(
       characters,
       relations:
         spoilerLimit !== undefined
-          ? relations.filter((relation) => relation.chapter <= spoilerLimit)
-          : relations,
+          ? links.filter((relation) => relation.chapter <= spoilerLimit)
+          : links,
       spoilerLimit,
     }
   },

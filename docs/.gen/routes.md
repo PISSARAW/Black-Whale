@@ -27,6 +27,7 @@
 | `cinema/subtitles/niveau-zero.en.vtt` | `+server.ts` |
 | `compare` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts`, `projections.server.ts` |
 | `consciousness/[id]` | `+page.server.ts`, `+page.svelte` |
+| `discover` | `+server.ts` |
 | `events/[slug]` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
 | `expressions` | `+page.svelte` |
 | `fighting` | `+layout.svelte`, `+page.server.ts`, `+page.svelte`, `FightingGame.svelte`, `battleCallbacks.ts`, `directFightKeyboard.ts`, `fighting.css`, `fightingControls.ts`, `fightingCopy.ts`, `fightingEvents.ts`, `fightingKeyboard.ts`, `fightingKeys.ts`, `fightingLifecycle.test.ts`, `fightingLifecycle.ts`, `fightingMatch.css`, `fightingPageHelpers.ts`, `fightingQueuedActions.ts` |
@@ -69,6 +70,7 @@
 | `reconstruction/v3/actions` | `+server.ts` |
 | `reconstruction/v3/run` | `+server.ts` |
 | `relationships` | `+page.server.ts`, `+page.svelte` |
+| `results` | `+page.server.ts`, `+page.svelte` |
 | `robots.txt` | `+server.ts` |
 | `search` | `+server.ts`, `server.test.ts` |
 | `ship` | `+layout.server.ts`, `+page.server.ts`, `+page.svelte`, `ship.css`, `shipController.svelte.ts`, `shipData.ts`, `shipDelta.test.ts`, `shipDelta.ts`, `shipPage.server.test.ts`, `shipPage.server.ts`, `shipUrlState.test.ts`, `shipUrlState.ts` |
@@ -85,6 +87,7 @@
 | `tour/morena` | `+page.server.ts`, `+page.svelte` |
 | `tour/search` | `+server.ts` |
 | `tour/sources` | `+page.svelte` |
+| `war` | `+page.server.ts`, `+page.svelte`, `war.css` |
 
 ## apps/admin
 

@@ -28,8 +28,8 @@ export interface WindowFilters {
   room: string
   actor: string
 }
-function number(id?: string) {
-  return Number(id?.match(/^ch-(\d+)/)?.[1] ?? Infinity)
+function chapterNumber(id?: string) {
+  return Number(id?.match(/^ch-(\d+(?:\.\d+)?)$/)?.[1] ?? Infinity)
 }
 
 export async function visiblePeople(chapter: number) {
@@ -37,7 +37,7 @@ export async function visiblePeople(chapter: number) {
   return people.filter(
     (person) =>
       person.canonicalName &&
-      number(person.firstAppearanceChapterId) <= chapter &&
+      chapterNumber(person.firstAppearanceChapterId) <= chapter &&
       (readIdentityRevealChapter(person) ?? 0) <= chapter,
   )
 }
@@ -50,15 +50,15 @@ function politicalStatus(person: Person, chapter: number) {
   if (person.id !== 'prince-halkenburg' || chapter < 406) return null
   return chapter >= 413 ? { state: 'rights', chapter: 413 } : { state: 'body', chapter: 406 }
 }
-export async function council(chapter: number) {
+export async function council(chapter: number, locale: Locale = 'en') {
   const people = await visiblePeople(chapter)
   const princes = people.filter((person) => person.id.startsWith('prince-'))
   const known = new Map(princes.map((p) => [p.id, p.canonicalName]))
-  known.set('justice-bureau', 'Justice Bureau')
-  const visible = relations.filter((edge) => edge.chapter <= chapter)
+  known.set('justice-bureau', locale === 'fr' ? 'Bureau de la justice' : 'Justice Bureau')
+  const visible = relations(locale).filter((edge) => edge.chapter <= chapter)
   return princes
     .map((p) => {
-      const beast = number(p.guardianBeast?.sourceChapterId)
+      const beast = chapterNumber(p.guardianBeast?.sourceChapterId)
       return {
         id: p.id,
         name: p.canonicalName,
@@ -93,7 +93,7 @@ export async function movements(filters: WindowFilters) {
   const spaces = new Map(plan.spaces.map((s) => [s.id, s]))
   const rows = people.flatMap((person) =>
     (person.mapTrajectory ?? []).flatMap((stop) => {
-      const chapter = number(stop.fromChapterId)
+      const chapter = chapterNumber(stop.fromChapterId)
       if (chapter < filters.since || chapter > filters.chapter) return []
       const name = person.canonicalName
       const place = position(stop, spaces, filters.locale)

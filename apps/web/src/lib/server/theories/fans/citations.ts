@@ -1,4 +1,5 @@
 import type { Evidence } from '../plausibility'
+import { videoScenes } from './videoScenes'
 import { readings, type Reading } from './readings'
 
 export type Citation = Pick<Evidence, 'eventId' | 'effect' | 'reason'> &
@@ -384,5 +385,7 @@ cite(['bw-092'], {
     en: 'A meeting with Cleapatro establishes contact but proves no secret pact.',
   },
 })
+
+for (const { ids, citation } of videoScenes) cite(ids, citation)
 
 export { citations }

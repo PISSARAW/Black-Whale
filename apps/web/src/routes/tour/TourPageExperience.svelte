@@ -39,13 +39,15 @@
   import { exchangeHands } from '$lib/tour/convertHands'
   import type { ConvertHandsCast } from '$lib/tour/ConvertHandsGesture'
   import type { GhostwriterCue } from '$lib/tour/LovelyGhostwriterView'
-  import { ghostwriterVerse } from '$lib/tour/ghostwriterVerse'
   import type { SkillHunterPropCue } from '$lib/tour/SkillHunterPropView'
+  import type { GalleryFakeCast } from '$lib/tour/galleryFake'
   import {
-    galleryFakeCanCloseBook,
-    galleryFakeTouch,
-    type GalleryFakeCast,
-  } from '$lib/tour/galleryFake'
+    reachableGallerySolid,
+    requiresAimedCast,
+    aimedCastTarget,
+    routeAimedCast,
+  } from '$lib/tour/pageCastRouting'
+  import { copyReportHint, ghostwriterCueFor, propCueFor } from '$lib/tour/pageReportGestures'
   import type { Reach } from '$lib/tour/cast/reach'
   import { link, t } from '$lib/i18n'
   import { locale } from '$lib/i18n'
@@ -99,8 +101,6 @@
     TOUR_KINDS,
     wearTheMask,
     disturbTourProjection,
-    solidById,
-    solidNow,
     type TourReport,
     type TourWorld,
   } from '$lib/tour/hatsu'
@@ -355,8 +355,8 @@
     const cast = convertHandsCast
     if (!cast || cast.sequence !== sequence) return
     convertHandsCast = null
-    if (!touched || !hatsuSession.canUse(technique?.kind ?? null)) return
-    if (technique?.kind === 'identity-swap' || openPages?.includes('identity-swap')) {
+    if (!touched || !hatsuSession.canUse(activeKind)) return
+    if (activeKind === 'identity-swap' || openPages?.includes('identity-swap')) {
       updateWorld(exchangeHands(world, cast.characterId))
       announceBodyReach(cast.reach)
     }
@@ -390,38 +390,17 @@
   function show(shown: TourReport) {
     const seen = flashFor({ report: shown, from: position, heading }, ship, world)
     const source = $activeHatsu
-    const copyHint =
-      shown.kind === 'copy-out-of-reach'
-        ? $t.tour.hatsu.reports.copyOutOfReach
-        : shown.kind === 'copy-needs-bookmark'
-          ? $t.tour.hatsu.reports.copyNeedsBookmark
-          : shown.kind === 'copy-no-space'
-            ? $t.tour.hatsu.reports.copyNoSpace
-            : null
+    const copyHint = copyReportHint(shown.kind, $t.tour.hatsu.reports)
     if (copyHint) note = { line: copyHint, until: Date.now() + NOTE_MS }
-    if (shown.kind === 'dial-read' || shown.kind === 'dial-set')
-      propCue = {
-        sequence: ++propSequence,
-        kind: 'phone',
-        reading: shown.kind === 'dial-read' ? shown.reading : 0,
-      }
-    if (shown.kind === 'wrapped' || shown.kind === 'unwrapped')
-      propCue = {
-        sequence: ++propSequence,
-        kind: 'cloth',
-        solidId: shown.solidId,
-        unpacking: shown.kind === 'unwrapped',
-      }
-    if (shown.kind === 'written') {
-      const room = ship.spaces.get(shown.spaceId)
-      const verse = world.verses.find((entry) => entry.spaceId === shown.spaceId)
-      if (room && verse)
-        ghostwriterCue = {
-          sequence: ++propSequence,
-          room: nameOf(room),
-          lines: ghostwriterVerse(verse.lines, $t.tour.hatsu.verse),
-        }
-    }
+    const nextSequence = () => ++propSequence
+    const heldProp = propCueFor(shown, nextSequence)
+    if (heldProp) propCue = heldProp
+    const ghostwriter = ghostwriterCueFor(
+      shown,
+      { ship, world, nameOf },
+      { words: $t.tour.hatsu.verse, nextSequence },
+    )
+    if (ghostwriter) ghostwriterCue = ghostwriter
     playLaplaceReport(laplace, () => {
       if (seen) flash = { ...seen, seq: ++flashes }
       playTourHatsuSound(source, shown)
@@ -595,17 +574,12 @@
 
   function startGalleryFake(solidId: string | null, cast: () => TourReport | null) {
     if (galleryFakeCast) return null
-    const solid = solidById(ship, world, solidId)
-    const hold = solid && world.solids[solid.id]
-    if (
-      !solid ||
-      hold?.gone ||
-      hold?.pocketed ||
-      hold?.bound ||
-      !galleryFakeCanCloseBook(world.holding, world.book.bookmark) ||
-      !galleryFakeTouch(solidNow(solid, hold ?? undefined), position, currentSpace?.id ?? null)
-    )
-      return cast()
+    const solid = reachableGallerySolid(ship, world, {
+      id: solidId,
+      position,
+      spaceId: currentSpace?.id ?? null,
+    })
+    if (!solid) return cast()
     note = null
     completeGalleryFake = cast
     galleryFakeCast = { sequence: ++galleryFakeSequence, solidId: solid.id }
@@ -640,13 +614,15 @@
     hatsuSession.dispose()
     hatsuAudio.dispose()
   })
+  const activeKind = $derived(technique?.kind ?? null)
+  const canCast = () =>
+    hatsuSession.canUse(activeKind) && (activeKind !== 'future' || canStartLaplace())
   const castOn = (
     spaceId: string | null,
     solidId: string | null = null,
     hand: CastHand = 'first',
   ) => {
-    const kind = technique?.kind ?? null
-    if (!hatsuSession.canUse(kind) || (kind === 'future' && !canStartLaplace())) return null
+    if (!canCast()) return null
     if (kindAtHand(hand) === 'chain-bind') {
       const missed: TourReport = { kind: 'no-target' }
       report = missed
@@ -655,7 +631,7 @@
     }
     if (kindAtHand(hand) === 'clone')
       return startGalleryFake(solidId, () =>
-        kindAtHand(hand) === 'clone' && hatsuSession.canUse(technique?.kind ?? null)
+        kindAtHand(hand) === 'clone' && hatsuSession.canUse(activeKind)
           ? casting.castOn(spaceId, solidId, hand)
           : null,
       )
@@ -678,23 +654,14 @@
     casting.castPage(kind)
   }
   const castHand = (hand: CastHand) => {
-    const kind = technique?.kind ?? null
-    if (!hatsuSession.canUse(kind) || (kind === 'future' && !canStartLaplace())) return
-    if (
-      kind === 'dowsing' ||
-      kind === 'chain-bind' ||
-      kind === 'chain-rule' ||
-      kind === 'healing' ||
-      kind === 'heart-vow' ||
-      kind === 'ability-loan'
-    )
-      return castAt(aimedAt?.id ?? null, aimedSolidAt?.id ?? null, hand)
+    if (!canCast()) return
+    const aim = aimedCastTarget(aimedAt, aimedSolidAt)
+    if (requiresAimedCast(activeKind)) return castAt(aim.space, aim.solid, hand)
     if (grimmelActive && fireGrimmel) {
       fireGrimmel()
       return
     }
-    if (kindAtHand(hand) === 'clone')
-      return castOn(aimedAt?.id ?? null, aimedSolidAt?.id ?? null, hand)
+    if (kindAtHand(hand) === 'clone') return castOn(aim.space, aim.solid, hand)
     if (kindAtHand(hand) === 'identity-swap' && reachBody('identity-swap')) return
     const castReport = casting.castHand(hand)
     if (castReport?.kind === 'foreseen') startLaplace()
@@ -784,22 +751,21 @@
       kind,
       technique: kind === 'identity-swap' ? hatsuById('convert-hands') : technique,
     })
-  const castAt = (
-    spaceId: string | null,
-    solidId: string | null = null,
-    hand: CastHand = 'first',
-  ) => {
-    if (!hatsuSession.canUse(technique?.kind ?? null)) return
+  const castAt = (spaceId: string | null, solidId?: string | null, hand: CastHand = 'first') => {
+    if (!hatsuSession.canUse(activeKind)) return
     if (grimmelActive && fireGrimmel) return fireGrimmel()
-    if (kindAtHand(hand) === 'clone') return castOn(spaceId, solidId, hand)
-    if (technique?.kind === 'ability-loan' && world.book.loan)
-      return casting.castPage(world.book.loan, solidId)
-    if (hand === 'second' && technique?.kind === 'dowsing')
-      return castOn(spaceId ?? currentSpace?.id ?? null, null, hand)
-    if (hand === 'second' && (technique?.kind === 'heart-vow' || technique?.kind === 'healing'))
-      return castOn(null, null, hand)
-    const pageKind = kindAtHand(hand) === 'identity-swap' ? 'identity-swap' : undefined
-    return reachBody(pageKind) ? undefined : castOn(spaceId, solidId, hand)
+    const route = routeAimedCast({
+      hand,
+      activeKind,
+      heldKind: kindAtHand(hand),
+      space: spaceId,
+      current: currentSpace,
+      loan: world.book.loan,
+    })
+    if (route.kind === 'loan') return casting.castPage(route.page, solidId)
+    if (route.kind === 'room') return castOn(route.space, null, hand)
+    if (route.kind === 'body' && reachBody(route.page)) return
+    return castOn(spaceId, solidId, hand)
   }
   const fishEat = ticker.fishEat
   const beastStep = ticker.beastStep

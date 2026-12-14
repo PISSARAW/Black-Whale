@@ -37,27 +37,34 @@
   let tutorialDismissed = $state(false)
   let lesson = $derived(tutorialStep(game))
   let equippedHatsu = $derived(huntHatsu(game.hatsu.id))
+  function futureDeparture() {
+    const { forecastAt } = game.hatsu
+    if (!forecastAt || forecastAt <= game.clock) return ''
+    return (
+      ($locale === 'fr' ? 'Départ dans ' : 'Moves in ') +
+      Math.ceil(forecastAt - game.clock) +
+      ' s · '
+    )
+  }
+
+  function dowsingBearingDetail() {
+    if (!game.hunter.royal) return $t.hunt.hatsu.probable
+    return $locale === 'fr' ? 'Direction de la dernière trace' : 'Direction of the last trace'
+  }
+
   let hatsuReading = $derived.by(() => {
     if (game.hatsu.id === 'parallel-future' && game.hatsu.window > 0) {
       return {
         label: equippedHatsu.name,
         detail:
-          (game.hatsu.forecastAt && game.hatsu.forecastAt > game.clock
-            ? ($locale === 'fr' ? 'Départ dans ' : 'Moves in ') +
-              Math.ceil(game.hatsu.forecastAt - game.clock) +
-              ' s · '
-            : '') +
+          futureDeparture() +
           $t.hunt.hatsu.future(roomName(game.hatsu.forecastSpaceId), Math.ceil(game.hatsu.window)),
       }
     }
     if (game.hatsu.id === 'dowsing-chain' && game.hatsu.probableBearing) {
       return {
         label: equippedHatsu.name,
-        detail: game.hunter.royal
-          ? $locale === 'fr'
-            ? 'Direction de la dernière trace'
-            : 'Direction of the last trace'
-          : $t.hunt.hatsu.probable,
+        detail: dowsingBearingDetail(),
         bearing: game.hatsu.probableBearing,
       }
     }

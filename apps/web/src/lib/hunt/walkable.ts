@@ -51,6 +51,12 @@ export function segmentClear(
 function floorOf(arena: Arena): Floor {
   const existing = fields.get(arena)
   if (existing) return existing
+  const floor = buildFloor(arena)
+  fields.set(arena, floor)
+  return floor
+}
+
+function buildFloor(arena: Arena): Floor {
   const polygon = arena.spaces.flatMap(({ footprint }) => footprint)
   const xs = polygon.map(([x]) => x / CELL)
   const zs = polygon.map(([, z]) => z / CELL)
@@ -75,9 +81,7 @@ function floorOf(arena: Arena): Floor {
       return neighbour && segmentClear(cell.at, neighbour.at, arena) ? [neighbour] : []
     })
   }
-  const floor = { cells: [...points.values()], byRoom }
-  fields.set(arena, floor)
-  return floor
+  return { cells: [...points.values()], byRoom }
 }
 
 function nearest(cells: readonly Cell[], at: Vec2, accept: (cell: Cell) => boolean): Cell | null {

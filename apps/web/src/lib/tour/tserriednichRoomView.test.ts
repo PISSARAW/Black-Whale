@@ -9,6 +9,7 @@ import {
   TSERRIEDNICH_LIVING,
 } from './tserriednichRoomView'
 import { TSERRIEDNICH_PRIVATE_SPACES } from './tserriednichApartmentView'
+import { MANGA_LAPLACE_FLASHBACK_VIEWS } from './mangaLaplaceFlashbackViews'
 import { MANGA_TSERRIEDNICH_VIEWS, tserriednichTrainingStaging } from './mangaTserriednichViews'
 import { pointInPolygon, structureFootprint } from './geometry'
 import { tserriednichApartmentFixtures } from '$lib/components/map/projection/tserriednichApartmentPlan'
@@ -70,14 +71,20 @@ describe('Tserriednich’s apartment against the training panels', () => {
   })
 
   it('keeps inspection and diary cameras on clear floor and marks reconstructed rooms', () => {
-    expect(MANGA_TSERRIEDNICH_VIEWS).toHaveLength(16)
+    expect(
+      MANGA_TSERRIEDNICH_VIEWS.filter((view) => !MANGA_LAPLACE_FLASHBACK_VIEWS.includes(view)),
+    ).toHaveLength(16)
+    expect(MANGA_TSERRIEDNICH_VIEWS).toEqual(expect.arrayContaining(MANGA_LAPLACE_FLASHBACK_VIEWS))
     for (const view of MANGA_TSERRIEDNICH_VIEWS) {
       expect(pointInPolygon(view.at, ship.spaces.get(view.spaceId)!.footprint), view.id).toBe(true)
       for (const item of plan.structures.filter((item) => item.spaceId === view.spaceId))
         expect(pointInPolygon(view.at, structureFootprint(item)), `${view.id}/${item.id}`).toBe(
           false,
         )
-      if (TSERRIEDNICH_PRIVATE_SPACES.includes(view.spaceId)) {
+      if (
+        TSERRIEDNICH_PRIVATE_SPACES.includes(view.spaceId) &&
+        !MANGA_LAPLACE_FLASHBACK_VIEWS.includes(view)
+      ) {
         expect(view.staging).toEqual([])
         expect(view.labelFr).toContain('reconstitution')
       }

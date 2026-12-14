@@ -2522,7 +2522,7 @@
             )
         if (pov) {
           if (!chainArms) {
-            chainArms = new ChrolloViewArms(THREE, chainHand, glow, 'kurapika')
+            chainArms = new ChrolloViewArms(THREE, chainHand, { glow, identity: 'kurapika' })
             chainArms.left.root.visible = false
             const rig = humanHandRig(chainArms.right.end)
             if (rig) {
@@ -2660,17 +2660,16 @@
         }
         links.instanceMatrix.needsUpdate = true
         chainAura ??= new ChainAuraView(THREE, scene)
-        chainAura.update(
-          camera,
+        chainAura.update(camera, {
           hand,
-          ball,
+          tip: ball,
           sag,
-          held.stage,
-          lashing?.through ?? Infinity,
-          phase,
-          isTheVisitors(world.scarlet),
-          $reducedMotion,
-        )
+          stage: held.stage,
+          age: lashing?.through ?? Infinity,
+          seconds: phase,
+          emperor: isTheVisitors(world.scarlet),
+          calm: $reducedMotion,
+        })
       }
 
       function updateChainJail() {
@@ -5057,7 +5056,7 @@
             (world.holding === 'puppet' ? 'shalnark' : 'chrollo-lucilfer')
           if (!blackVoiceView || blackVoiceIdentity !== identity) {
             blackVoiceView?.dispose()
-            blackVoiceView = new BlackVoiceView(THREE, scene, glow, identity)
+            blackVoiceView = new BlackVoiceView(THREE, scene, { glow, identity })
             blackVoiceIdentity = identity
           }
           blackVoiceView.update(camera, pilot.sinceCast)
@@ -5066,12 +5065,10 @@
         }
         if (convertHandsCast && convertHandsCast.sequence !== gestureSequence) {
           convertGesture?.dispose()
-          convertGesture = new ConvertHandsGesture(
-            THREE,
-            scene,
+          convertGesture = new ConvertHandsGesture(THREE, scene, {
             glow,
-            world.body.convertedWith ?? 'chrollo-lucilfer',
-          )
+            identity: world.body.convertedWith ?? 'chrollo-lucilfer',
+          })
           gestureSequence = convertHandsCast.sequence
           gestureTarget = convertHandsCast.characterId
           gestureStart = clock
@@ -5097,13 +5094,12 @@
         }
         if (galleryFakeCast && galleryFakeCast.sequence !== gallerySequence) {
           galleryGesture?.dispose()
-          galleryGesture = new GalleryFakeGesture(
-            THREE,
-            scene,
+          galleryGesture = new GalleryFakeGesture(THREE, scene, {
             glow,
-            world.body.convertedWith ??
+            identity:
+              world.body.convertedWith ??
               (world.holding === 'clone' ? 'kortopi' : 'chrollo-lucilfer'),
-          )
+          })
           gallerySequence = galleryFakeCast.sequence
           galleryStart = clock
           galleryResolved = false
@@ -5133,7 +5129,7 @@
               : null
           const inPOV = !thirdPerson && !cameraPullback
           const touched = inPOV
-            ? galleryGesture.update(camera, contact, galleryAge, galleryCopied)
+            ? galleryGesture.update(camera, contact, { seconds: galleryAge, copied: galleryCopied })
             : Boolean(contact)
           if (!inPOV) galleryGesture.hide()
           if (!galleryResolved && galleryAge >= GALLERY_FAKE_TOUCH_SECONDS) {
@@ -5148,18 +5144,17 @@
           heldProp?.dispose()
           heldProp =
             !thirdPerson && !cameraPullback
-              ? new SkillHunterPropView(
-                  THREE,
-                  scene,
+              ? new SkillHunterPropView(THREE, scene, {
                   glow,
-                  skillHunterProp,
-                  world.body.convertedWith ??
+                  cue: skillHunterProp,
+                  identity:
+                    world.body.convertedWith ??
                     (world.holding === 'pocket'
                       ? 'owl'
                       : world.holding === 'divination'
                         ? 'narumi-mcgait'
                         : 'chrollo-lucilfer'),
-                )
+                })
               : null
           propSequence = skillHunterProp.sequence
           propStarted = clock
@@ -5175,14 +5170,13 @@
           ghostwriterView?.dispose()
           ghostwriterView =
             !thirdPerson && !cameraPullback
-              ? new LovelyGhostwriterView(
-                  THREE,
-                  scene,
+              ? new LovelyGhostwriterView(THREE, scene, {
                   glow,
-                  ghostwriterCue,
-                  world.body.convertedWith ??
+                  cue: ghostwriterCue,
+                  identity:
+                    world.body.convertedWith ??
                     (world.holding === 'prophecy' ? 'neon-nostrade' : 'chrollo-lucilfer'),
-                )
+                })
               : null
           ghostwriterSequence = ghostwriterCue.sequence
           ghostwriterStarted = clock
@@ -5204,15 +5198,14 @@
             glow,
             nameOf: (kind) => bookPageName(kind),
           })
-          skillHunterView.update(
-            camera,
-            clock,
-            bookMode,
-            world.book,
-            $reducedMotion,
-            Boolean(planting) || converting || Boolean(ghostwriterView),
-            world.body.convertedWith ?? undefined,
-            heldProp
+          skillHunterView.update(camera, {
+            time: clock,
+            mode: bookMode,
+            state: world.book,
+            calm: $reducedMotion,
+            hidden: Boolean(planting) || converting || Boolean(ghostwriterView),
+            identity: world.body.convertedWith ?? undefined,
+            stowed: heldProp
               ? Math.max(
                   closeForGallery,
                   0.6 *
@@ -5220,7 +5213,7 @@
                     (1 - galleryFakeEase((propAge - propDuration + 0.3) / 0.3)),
                 )
               : closeForGallery,
-          )
+          })
         } else {
           skillHunterView?.hide()
         }
@@ -5230,12 +5223,10 @@
           !thirdPerson &&
           !cameraPullback
         ) {
-          convertHandsMirror ??= new ConvertHandsMirror(
-            THREE,
-            scene,
+          convertHandsMirror ??= new ConvertHandsMirror(THREE, scene, {
             glow,
-            floorOf(standing, plan.tier),
-          )
+            floor: floorOf(standing, plan.tier),
+          })
           convertHandsMirror.update({
             camera,
             at: pointer,

@@ -40,12 +40,14 @@ export class ConvertHandsMirror {
   private bookModel: Three.Group | null = null
   private bookParts: [Three.Object3D, Three.Object3D][] = []
 
+  private readonly glow: HumanFigureBuild['glow']
+
   constructor(
     private readonly THREE: typeof Three,
     private readonly scene: Three.Scene,
-    private readonly glow: HumanFigureBuild['glow'],
-    floor: number,
+    { glow, floor }: { glow: HumanFigureBuild['glow']; floor: number },
   ) {
+    this.glow = glow
     this.frame = new THREE.Group()
     this.held = new THREE.Group()
     this.held.scale.setScalar(HELD_SCALE)
@@ -64,23 +66,32 @@ export class ConvertHandsMirror {
     })
     this.glass.name = 'convert-hands-reflective-glass'
     const draw = this.glass.onBeforeRender
-    this.glass.onBeforeRender = (renderer, scene, camera, geometry, material, group) => {
+    this.glass.onBeforeRender = (...args) => {
+      const camera = args[2]
       if (camera !== this.camera) return
       const reflected = this.glass.getReflectionCamera(camera)
       reflected.layers.set(0)
       reflected.layers.enable(REFLECTION_LAYER)
-      draw.call(this.glass, renderer, scene, camera, geometry, material, group)
+      draw.apply(this.glass, args)
       if (camera.position.x < CONVERT_HANDS_MIRROR_AT[0]) {
         this.reflection = this.identity ?? undefined
       }
     }
     this.frame.add(this.glass)
-    this.box(WIDTH + 0.13, HEIGHT + 0.13, 0.074, 0, 0, -0.052, this.frameMaterial)
+    this.box([WIDTH + 0.13, HEIGHT + 0.13, 0.074], [0, 0, -0.052], this.frameMaterial)
     for (const side of [-1, 1]) {
-      this.box(0.055, HEIGHT + 0.11, 0.06, side * (WIDTH / 2 + 0.022), 0, 0.007, this.trimMaterial)
-      this.box(WIDTH + 0.11, 0.055, 0.06, 0, side * (HEIGHT / 2 + 0.022), 0.007, this.trimMaterial)
+      this.box(
+        [0.055, HEIGHT + 0.11, 0.06],
+        [side * (WIDTH / 2 + 0.022), 0, 0.007],
+        this.trimMaterial,
+      )
+      this.box(
+        [WIDTH + 0.11, 0.055, 0.06],
+        [0, side * (HEIGHT / 2 + 0.022), 0.007],
+        this.trimMaterial,
+      )
     }
-    this.box(WIDTH + 0.23, 0.15, 0.29, 0, -1.185, -0.048, this.frameMaterial)
+    this.box([WIDTH + 0.23, 0.15, 0.29], [0, -1.185, -0.048], this.frameMaterial)
     scene.add(this.frame)
   }
 
@@ -192,16 +203,12 @@ export class ConvertHandsMirror {
   }
 
   private box(
-    width: number,
-    height: number,
-    depth: number,
-    x: number,
-    y: number,
-    z: number,
+    size: [number, number, number],
+    position: [number, number, number],
     material: Three.MeshBasicMaterial,
   ) {
-    const mesh = new this.THREE.Mesh(new this.THREE.BoxGeometry(width, height, depth), material)
-    mesh.position.set(x, y, z)
+    const mesh = new this.THREE.Mesh(new this.THREE.BoxGeometry(...size), material)
+    mesh.position.set(...position)
     this.frame.add(mesh)
   }
 

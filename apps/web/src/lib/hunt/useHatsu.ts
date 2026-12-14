@@ -8,13 +8,17 @@ import { dowsingTrace } from './traces'
 export function useHatsu(state: HuntState): HuntState {
   if (state.duel || state.hatsu.id === 'bungee-gum') return state
 
-  if (state.hatsu.id === 'parallel-future') {
-    if (state.player.nen !== 'zetsu' || state.hatsu.window > 0) return state
-    const intent = plannedMove(state.hunter, state.terrain)
-    const hatsu = openFuture(state.hatsu, intent.room)
-    return withHatsuUse(state, { ...hatsu, forecastAt: state.clock + intent.delay })
-  }
+  return state.hatsu.id === 'parallel-future' ? useParallelFuture(state) : useDowsing(state)
+}
 
+function useParallelFuture(state: HuntState): HuntState {
+  if (state.player.nen !== 'zetsu' || state.hatsu.window > 0) return state
+  const intent = plannedMove(state.hunter, state.terrain)
+  const hatsu = openFuture(state.hatsu, intent.room)
+  return withHatsuUse(state, { ...hatsu, forecastAt: state.clock + intent.delay })
+}
+
+function useDowsing(state: HuntState): HuntState {
   if (state.player.nen !== 'ten' || !state.player.atRest) return state
   const trails = state.hunter.royal
     ? state.traces.filter((event) => state.clock - event.createdAt <= 15)

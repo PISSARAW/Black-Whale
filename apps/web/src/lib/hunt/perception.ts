@@ -83,14 +83,19 @@ function facing(direction: Vec2, target: Vec2): boolean {
 
 export function contactGap(state: HuntState, walls: readonly WallSegment[]): number {
   if (!state.player.spaceId || !state.hunter.spaceId || state.hunter.neutralized) return Infinity
-  if (state.hunter.royal && state.hunter.held > 0 && !state.advancedNen.ren) return Infinity
-  if (state.contactProtectedUntil && state.clock < state.contactProtectedUntil) return Infinity
+  if (contactProtected(state)) return Infinity
   const { player, hunter } = state
   const gap = distance(player.position, hunter.position)
   return gap <= CONTACT_RANGE &&
     segmentClear(player.position, hunter.position, { walls, radius: 0.2 })
     ? gap
     : Infinity
+}
+
+function contactProtected(state: HuntState): boolean {
+  const trappedRoyal = state.hunter.royal && state.hunter.held > 0 && !state.advancedNen.ren
+  const retreat = state.contactProtectedUntil && state.clock < state.contactProtectedUntil
+  return Boolean(trappedRoyal || retreat)
 }
 
 export function playerPerception(
@@ -115,16 +120,18 @@ export function playerPerception(
 }
 
 export function discoveredTrail(state: HuntState, hunter: HunterState): string | null {
+  const id = hunter.searchedTrail ?? confirmedDiversion(state, hunter)
+  if (!id || hunter.spaceId === state.player.spaceId || state.misdirections?.includes(id))
+    return null
+  return id
+}
+
+function confirmedDiversion(state: HuntState, hunter: HunterState): string | null | undefined {
   const enteredSearching =
     hunter.spaceId !== state.hunter.spaceId &&
     hunter.spaceId === hunter.belief.spaceId &&
     hunter.mode === 'search'
-  const diversionId =
-    enteredSearching && hunter.belief.sharp && hunter.belief.from === 'sound'
-      ? hunter.belief.trailId
-      : null
-  const id = hunter.searchedTrail ?? diversionId
-  if (!id || hunter.spaceId === state.player.spaceId || state.misdirections?.includes(id))
-    return null
-  return id
+  return enteredSearching && hunter.belief.sharp && hunter.belief.from === 'sound'
+    ? hunter.belief.trailId
+    : null
 }

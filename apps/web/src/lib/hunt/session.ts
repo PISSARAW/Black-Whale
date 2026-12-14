@@ -69,8 +69,42 @@ export function advanceContract(state: HuntState, { contract, stage, world }: Co
     objectivesAcquired.length === (next.objectivesAcquired?.length ?? 0)
       ? next
       : { ...next, objectivesAcquired }
+  return settleContractTick(tracked, { contract, stage, progress })
+}
+
+function settleContractTick(
+  tracked: HuntState,
+  {
+    contract,
+    stage,
+    progress,
+  }: Omit<ContractTick, 'world'> & { progress: ReturnType<typeof readObjectives> },
+) {
   if (tracked.outcome === 'caught') return tracked
   const finalStage = stage === contract.terrainSequence.length - 1
+  if (finalStage && progress.complete && canCompleteStage(tracked, contract, stage))
+    return completeContract(tracked)
+  if (tracked.clock + 1e-8 >= contract.durationSeconds)
+    return { ...tracked, outcome: 'timeUp' as const }
+  if (tracked.outcome === 'eliminated') return resumeAfterDuel(tracked)
+  if (
+    tracked.outcome === 'reached' &&
+    (finalStage || pendingReachObjective(progress, contract, stage))
+  )
+    return { ...tracked, outcome: 'playing' as const }
+  return tracked
+}
+
+function resumeAfterDuel(state: HuntState): HuntState {
+  return {
+    ...state,
+    duel: null,
+    outcome: 'playing',
+    hunter: { ...state.hunter, neutralized: true },
+  }
+}
+
+function canCompleteStage(state: HuntState, contract: HuntContractV3, stage: number): boolean {
   const requiresExit =
     contract.royalPatrol ||
     contract.objectives.some(
@@ -79,29 +113,18 @@ export function advanceContract(state: HuntState, { contract, stage, world }: Co
         objective.holdSeconds !== undefined &&
         inStage(objective, contract, stage),
     )
-  const atExit = !!tracked.targetSpaceId && tracked.player.spaceId === tracked.targetSpaceId
-  if (finalStage && progress.complete && (!requiresExit || atExit)) return completeContract(tracked)
-  if (tracked.clock + 1e-8 >= contract.durationSeconds)
-    return { ...tracked, outcome: 'timeUp' as const }
-  if (tracked.outcome === 'eliminated') {
-    return {
-      ...tracked,
-      duel: null,
-      outcome: 'playing' as const,
-      hunter: { ...tracked.hunter, neutralized: true },
-    }
-  }
-  const localObjectives = progress.objectives.filter(
-    ({ objective }) =>
-      objective.kind === 'reach' &&
-      (objective.stage ?? contract.terrainSequence.indexOf(objective.terrain)) === stage,
+  return !requiresExit || (!!state.targetSpaceId && state.player.spaceId === state.targetSpaceId)
+}
+
+function pendingReachObjective(
+  progress: ReturnType<typeof readObjectives>,
+  contract: HuntContractV3,
+  stage: number,
+): boolean {
+  return progress.objectives.some(
+    ({ objective, complete }) =>
+      !complete && objective.kind === 'reach' && inStage(objective, contract, stage),
   )
-  if (
-    tracked.outcome === 'reached' &&
-    (finalStage || localObjectives.some(({ complete }) => !complete))
-  )
-    return { ...tracked, outcome: 'playing' as const }
-  return tracked
 }
 
 function inStage(
@@ -126,18 +149,24 @@ function observeRooms(
       previous + 1e-8 >= objective.holdSeconds
     )
       return previous
-    const watching =
-      (state.outcome === 'playing' ||
-        state.outcome === 'reached' ||
-        (state.outcome === 'timeUp' && !state.duel)) &&
-      state.player.atRest &&
-      state.player.nen === 'zetsu' &&
-      state.player.spaceId === objective.spaceId
-    const current = watching ? Math.min(objective.holdSeconds, previous + dt) : previous
+    const current = canObserve(state, objective.spaceId)
+      ? Math.min(objective.holdSeconds, previous + dt)
+      : previous
     changed ||= current !== previous
     return current
   })
   return changed ? { ...state, observations } : state
+}
+
+function canObserve(state: HuntState, room: string | undefined): boolean {
+  return (
+    (state.outcome === 'playing' ||
+      state.outcome === 'reached' ||
+      (state.outcome === 'timeUp' && !state.duel)) &&
+    state.player.atRest &&
+    state.player.nen === 'zetsu' &&
+    state.player.spaceId === room
+  )
 }
 
 export function markedRoom(

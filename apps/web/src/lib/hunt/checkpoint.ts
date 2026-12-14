@@ -23,42 +23,59 @@ export function readCheckpoint(
     const raw = storage.getItem(KEY)
     if (!raw) return null
     const { version, snapshot } = JSON.parse(raw) as { version: number; snapshot: HuntCheckpoint }
-    if (
-      version !== 1 ||
-      snapshot.contract.id !== contractId ||
-      validateContract(snapshot.contract).length
-    )
-      return null
-    if (
-      !Number.isInteger(snapshot.stage) ||
-      snapshot.contract.terrainSequence[snapshot.stage] !== snapshot.game.terrain
-    )
-      return null
-    if (
-      typeof snapshot.id !== 'string' ||
-      !snapshot.id ||
-      !Number.isInteger(snapshot.seed) ||
-      !validState(snapshot.game)
-    )
-      return null
+    if (version !== 1 || !validCheckpoint(snapshot, contractId)) return null
     return snapshot
   } catch {
     return null
   }
 }
 
+function validCheckpoint(snapshot: HuntCheckpoint, contractId: string): boolean {
+  const { contract, stage, game, id, seed } = snapshot
+  return (
+    contract.id === contractId &&
+    !validateContract(contract).length &&
+    Number.isInteger(stage) &&
+    contract.terrainSequence[stage] === game.terrain &&
+    typeof id === 'string' &&
+    Boolean(id) &&
+    Number.isInteger(seed) &&
+    validState(game)
+  )
+}
+
 function validState(game: HuntState): boolean {
-  const { player, hunter, ledger, advancedNen, hatsu, duel } = game
-  const clockValid = Number.isFinite(game.clock) && game.clock >= 0
-  const actorsValid = point(player?.position) && point(hunter?.position) && !!hunter?.belief
-  const resourcesValid =
-    validPool(ledger?.pool) && validPool(hunter?.pool) && Array.isArray(ledger?.placements)
-  const eventsValid =
-    Array.isArray(game.log) && Array.isArray(game.traces) && Array.isArray(game.sealedExits)
-  const techniquesValid = Array.isArray(advancedNen?.wounds) && !!hatsu?.id
-  const duelValid =
-    duel === null || (validPool(duel?.player?.pool) && validPool(duel?.hunter?.pool))
-  return clockValid && actorsValid && resourcesValid && eventsValid && techniquesValid && duelValid
+  const { clock, advancedNen, hatsu, duel } = game
+  return (
+    Number.isFinite(clock) &&
+    clock >= 0 &&
+    validActorsAndResources(game) &&
+    validEvents(game) &&
+    Array.isArray(advancedNen?.wounds) &&
+    Boolean(hatsu?.id) &&
+    validDuel(duel)
+  )
+}
+
+function validActorsAndResources({ player, hunter, ledger }: HuntState): boolean {
+  return (
+    validActors(player, hunter) &&
+    validPool(ledger?.pool) &&
+    validPool(hunter?.pool) &&
+    Array.isArray(ledger?.placements)
+  )
+}
+
+function validActors(player: HuntState['player'], hunter: HuntState['hunter']): boolean {
+  return point(player?.position) && point(hunter?.position) && Boolean(hunter?.belief)
+}
+
+function validEvents({ log, traces, sealedExits }: HuntState): boolean {
+  return Array.isArray(log) && Array.isArray(traces) && Array.isArray(sealedExits)
+}
+
+function validDuel(duel: HuntState['duel']): boolean {
+  return duel === null || (validPool(duel?.player?.pool) && validPool(duel?.hunter?.pool))
 }
 
 function point(value: unknown): boolean {

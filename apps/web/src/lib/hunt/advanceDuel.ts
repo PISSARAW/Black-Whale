@@ -17,8 +17,7 @@ export function advanceDuel(state: HuntState, world: HuntWorld): HuntState {
   const { dt, durationSeconds = GAME_LENGTH } = world
   const opening = state.duel!
   const ticked = duelReducer(opening, { type: 'TICK', dt })
-  const atOpening = state.duelOpenedAt !== undefined && state.clock - state.duelOpenedAt < 1
-  const duel = atOpening || ticked.outcome !== 'playing' ? ticked : playHunter(ticked, dt)
+  const duel = inOpening(state) || ticked.outcome !== 'playing' ? ticked : playHunter(ticked, dt)
   const carried = withAuraSpend(
     {
       ...state,
@@ -60,6 +59,10 @@ export function advanceDuel(state: HuntState, world: HuntWorld): HuntState {
       where: duel.spaceId,
     }),
   }
+}
+
+function inOpening(state: HuntState): boolean {
+  return state.duelOpenedAt !== undefined && state.clock - state.duelOpenedAt < 1
 }
 
 const WOUNDS: readonly WoundedLimb[] = ['left-arm', 'right-arm', 'left-leg', 'right-leg']

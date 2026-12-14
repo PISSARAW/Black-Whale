@@ -7,6 +7,16 @@ import { reachHumanLimb } from './humanLimbReach'
 
 export type HanzoContactPhase = 'waiting' | 'approach' | 'reach' | 'touch' | 'returned'
 
+interface ContactFrame {
+  body: Three.Group | undefined
+  bodyRoom: string | null
+  tierId: string
+  visitorRoom: string | null
+  delta: number
+  clock: number
+  onTouched: () => void
+}
+
 const APPROACH = 1.45
 const REACH = 0.83
 const CONTACT = 0.4
@@ -33,42 +43,21 @@ export class HanzoContactScene {
     },
   ) {}
 
-  update(options: {
-    body: Three.Group | undefined
-    bodyRoom: string | null
-    tierId: string
-    visitorRoom: string | null
-    delta: number
-    clock: number
-    onTouched: () => void
-  }) {
+  update(options: ContactFrame) {
     const { body, bodyRoom, tierId, visitorRoom, delta, clock, onTouched } = options
     if (!bodyRoom || !body) {
-      if (this.figure)
-        this.figure.root.visible = this.phase === 'returned' && tierId === this.actorTier
-      if (this.phase !== 'returned') this.reset()
+      this.hideProjection(tierId)
       return
     }
 
     if (this.phase === 'returned') this.reset()
     const torso = body.getObjectByName('torso')
     if (!torso) return
-    const { THREE } = this.options
-    const chest = torso.getWorldPosition(new THREE.Vector3())
-    const shoulderRay = new THREE.Raycaster(
-      chest.clone().add(new THREE.Vector3(0.13, 1, 0.045)),
-      new THREE.Vector3(0, -1, 0),
-    )
-    const surface = shoulderRay.intersectObject(torso, true)[0]?.point
-    const target = (surface ?? chest).clone().add(new THREE.Vector3(0, 0.055, 0))
+    const { chest, target } = this.shoulderTarget(torso)
     this.actorTier = tierId
     this.figure ??= this.build(bodyRoom, tierId)
     this.figure.root.visible = true
-    if (visitorRoom && visitorRoom !== bodyRoom) this.leftRoom = true
-    if (this.leftRoom && visitorRoom === bodyRoom && this.phase === 'waiting') {
-      this.phase = 'approach'
-    }
-    if (this.phase !== 'waiting') this.elapsed += delta
+    this.advanceApproach({ bodyRoom, visitorRoom, delta })
 
     const moving = this.phase === 'approach'
     const step = ease(this.elapsed / APPROACH)
@@ -83,8 +72,31 @@ export class HanzoContactScene {
     root.updateMatrixWorld(true)
     if (moving && this.elapsed >= APPROACH) this.phase = 'reach'
 
+    const handDistance = this.animateReach(this.figure, target, { clock, moving, kneel })
+    this.advanceContact(delta, onTouched, kneel > 0.82 && handDistance < 0.12)
+  }
+
+  private shoulderTarget(torso: Three.Object3D) {
+    const { THREE } = this.options
+    const chest = torso.getWorldPosition(new THREE.Vector3())
+    const shoulderRay = new THREE.Raycaster(
+      chest.clone().add(new THREE.Vector3(0.13, 1, 0.045)),
+      new THREE.Vector3(0, -1, 0),
+    )
+    const surface = shoulderRay.intersectObject(torso, true)[0]?.point
+    const target = (surface ?? chest).clone().add(new THREE.Vector3(0, 0.055, 0))
+    return { chest, target }
+  }
+
+  private animateReach(
+    figure: ReturnType<typeof buildHumanFigure>,
+    target: Three.Vector3,
+    { clock, moving, kneel }: { clock: number; moving: boolean; kneel: number },
+  ) {
+    const { THREE } = this.options
+    const { root } = figure
     let handDistance = Infinity
-    this.figure.animate(clock, moving ? 'walk' : 'idle', {
+    figure.animate(clock, moving ? 'walk' : 'idle', {
       afterMotion: (rig) => {
         if (kneel <= 0) return
         rig.figure.position.y -= 0.66 * kneel
@@ -105,7 +117,29 @@ export class HanzoContactScene {
         handDistance = hand.getWorldPosition(new THREE.Vector3()).distanceTo(target)
       },
     })
-    if (this.phase === 'reach' && kneel > 0.82 && handDistance < 0.12) this.phase = 'touch'
+    return handDistance
+  }
+
+  private hideProjection(tierId: string) {
+    if (this.figure)
+      this.figure.root.visible = this.phase === 'returned' && tierId === this.actorTier
+    if (this.phase !== 'returned') this.reset()
+  }
+
+  private advanceApproach({
+    bodyRoom,
+    visitorRoom,
+    delta,
+  }: Pick<ContactFrame, 'bodyRoom' | 'visitorRoom' | 'delta'>) {
+    if (visitorRoom && visitorRoom !== bodyRoom) this.leftRoom = true
+    if (this.leftRoom && visitorRoom === bodyRoom && this.phase === 'waiting') {
+      this.phase = 'approach'
+    }
+    if (this.phase !== 'waiting') this.elapsed += delta
+  }
+
+  private advanceContact(delta: number, onTouched: () => void, inReach: boolean) {
+    if (this.phase === 'reach' && inReach) this.phase = 'touch'
     if (this.phase === 'touch') {
       this.contact += delta
       if (this.contact >= CONTACT) {

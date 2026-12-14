@@ -46,13 +46,9 @@ export function completeCampaignRun(
     wounds: WoundedLimb[]
   },
 ): HuntCampaign {
-  if (run.id && campaign.recordedRuns?.includes(run.id)) return campaign
+  if (alreadyRecorded(campaign, run.id)) return campaign
   const previous = campaign.contracts[run.contractId] ?? { attempts: 0, wins: 0, bestSeconds: null }
   const won = run.outcome === 'reached' || run.outcome === 'eliminated'
-  const bestSeconds =
-    won && (previous.bestSeconds === null || run.seconds < previous.bestSeconds)
-      ? run.seconds
-      : previous.bestSeconds
   return {
     ...campaign,
     contracts: {
@@ -60,7 +56,7 @@ export function completeCampaignRun(
       [run.contractId]: {
         attempts: previous.attempts + 1,
         wins: previous.wins + (won ? 1 : 0),
-        bestSeconds,
+        bestSeconds: won ? improveBest(previous.bestSeconds, run.seconds) : previous.bestSeconds,
       },
     },
     mastery: { ...campaign.mastery, [run.hatsu]: campaign.mastery[run.hatsu] + (won ? 2 : 1) },
@@ -68,6 +64,14 @@ export function completeCampaignRun(
     lastContractId: run.contractId,
     ...(run.id ? { recordedRuns: [...(campaign.recordedRuns ?? []), run.id].slice(-100) } : {}),
   }
+}
+
+function alreadyRecorded(campaign: HuntCampaign, id: string | undefined): boolean {
+  return Boolean(id && campaign.recordedRuns?.includes(id))
+}
+
+function improveBest(previous: number | null, seconds: number): number {
+  return previous === null || seconds < previous ? seconds : previous
 }
 
 export function loadCampaign(storage: CampaignStorage): HuntCampaign {

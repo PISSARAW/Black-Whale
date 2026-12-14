@@ -68,8 +68,16 @@ export class GrimmelView {
     const arms = this.arms
     if (!arms) return
 
+    this.poseArms(arms, camera, { drawing, age: shotAge ?? 0, settle })
+    if (drawing) this.poseBow(arms, camera, { target, age: shotAge })
+  }
+
+  private poseArms(
+    arms: Arms,
+    camera: Frame['camera'],
+    { drawing, age, settle }: { drawing: boolean; age: number; settle: number },
+  ) {
     const { THREE } = this.options
-    const age = shotAge ?? 0
     const draw = drawing ? ease(age / GRIMMEL_DRAW_SECONDS) : 0
     const fired = drawing ? ease((age - GRIMMEL_DRAW_SECONDS) / 0.13) : 0
     const lift = drawing ? ease(age / 0.27) : ease(settle * 4)
@@ -98,8 +106,14 @@ export class GrimmelView {
         : point(sign * 0.15, -0.15 - 0.44 * (1 - lift), -0.55)
       reachHumanLimb(chain, goal, { pole: point(sign * 0.48, -0.73, -0.36) })
     }
+  }
 
-    if (!drawing) return
+  private poseBow(
+    arms: Arms,
+    camera: Frame['camera'],
+    { target, age }: { target: Three.Vector3; age: number },
+  ) {
+    const { THREE } = this.options
     const hand = arms.left.end.getWorldPosition(new THREE.Vector3())
     if (age >= GRIMMEL_DRAW_SECONDS) this.releaseGrip ??= hand.clone()
     else this.releaseGrip = null

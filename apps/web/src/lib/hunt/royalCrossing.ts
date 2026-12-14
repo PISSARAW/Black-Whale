@@ -58,18 +58,11 @@ export function heardDiversion(state: HuntState, graph: NavGraph): Percept | nul
       state.clock - event.createdAt <= AUDIBLE_FOR,
   )
   if (!noise) return null
-  const gap = distance(noise.position, hunter.position)
-  const throughKitchen =
-    hunter.spaceId === TUBEPPA_EXIT &&
-    graph.edges.get(TUBEPPA_DINING)?.includes(TUBEPPA_SALON) &&
-    gap < DISTANT_NOISE_RANGE
-  if (gap > NOISE_RANGE) return null
-  const adjacent = graph.edges.get(hunter.spaceId) ?? []
   if (
-    !throughKitchen &&
-    hunter.spaceId !== noise.spaceId &&
-    !adjacent.includes(TUBEPPA_SALON) &&
-    !adjacent.includes(noise.spaceId)
+    !canHearNoise(hunter.spaceId, noise.spaceId, {
+      graph,
+      gap: distance(noise.position, hunter.position),
+    })
   )
     return null
   return {
@@ -79,6 +72,25 @@ export function heardDiversion(state: HuntState, graph: NavGraph): Percept | nul
     sharp: true,
     trailId: [noise.terrain, noise.spaceId, noise.createdAt].join('/'),
   }
+}
+
+function canHearNoise(
+  room: string,
+  source: string,
+  { graph, gap }: { graph: NavGraph; gap: number },
+): boolean {
+  if (gap > NOISE_RANGE) return false
+  const throughKitchen =
+    room === TUBEPPA_EXIT &&
+    graph.edges.get(TUBEPPA_DINING)?.includes(TUBEPPA_SALON) &&
+    gap < DISTANT_NOISE_RANGE
+  const adjacent = graph.edges.get(room) ?? []
+  return Boolean(
+    throughKitchen ||
+    room === source ||
+    adjacent.includes(TUBEPPA_SALON) ||
+    adjacent.includes(source),
+  )
 }
 
 export function royalExit(state: HuntState, graph: NavGraph): string | null {

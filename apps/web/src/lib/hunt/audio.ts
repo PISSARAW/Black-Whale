@@ -53,32 +53,36 @@ export function playHuntCue(cue: HuntCue, strength = 1): void {
   oscillator.stop(now + duration)
 }
 
-export function huntCueSignature(cue: HuntCue): [number, number, OscillatorType] {
-  switch (cue) {
-    case 'step':
-      return [88, 0.11, 'triangle']
-    case 'diversion':
-      return [540, 0.26, 'triangle']
-    case 'en':
-      return [180, 0.7, 'sine']
-    case 'nen':
-      return [320, 0.18, 'triangle']
-    case 'bungee-gum':
-      return [145, 0.32, 'square']
-    case 'parallel-future':
-      return [760, 0.9, 'sine']
-    case 'dowsing-chain':
-      return [1180, 0.55, 'triangle']
-    case 'trap':
-      return [110, 0.28, 'square']
-    case 'contact':
-      return [75, 0.8, 'sawtooth']
-    case 'outcome':
-      return [240, 1.1, 'triangle']
-  }
+type CueSignature = [number, number, OscillatorType]
+
+const CUE_SIGNATURES: Record<HuntCue, CueSignature> = {
+  step: [88, 0.11, 'triangle'],
+  diversion: [540, 0.26, 'triangle'],
+  en: [180, 0.7, 'sine'],
+  nen: [320, 0.18, 'triangle'],
+  'bungee-gum': [145, 0.32, 'square'],
+  'parallel-future': [760, 0.9, 'sine'],
+  'dowsing-chain': [1180, 0.55, 'triangle'],
+  trap: [110, 0.28, 'square'],
+  contact: [75, 0.8, 'sawtooth'],
+  outcome: [240, 1.1, 'triangle'],
+}
+
+export function huntCueSignature(cue: HuntCue): CueSignature {
+  return [...CUE_SIGNATURES[cue]]
 }
 
 export function playHuntTick(before: HuntState, game: HuntState): void {
+  playMovementCues(before, game)
+  if (!before.duel && game.duel) playHuntCue('contact')
+  if (!isOver(before.outcome) && isOver(game.outcome)) playHuntCue('outcome')
+  for (const event of game.log.slice(before.log.length)) {
+    if (event.kind === 'feltEn') playHuntCue('en')
+    if (event.kind === 'sprungEntrave') playHuntCue('trap')
+  }
+}
+
+function playMovementCues(before: HuntState, game: HuntState): void {
   if (
     game.hunter.royal &&
     game.feedback.footsteps &&
@@ -92,10 +96,4 @@ export function playHuntTick(before: HuntState, game: HuntState): void {
     game.clock >= game.diversionAt
   )
     playHuntCue('diversion')
-  if (!before.duel && game.duel) playHuntCue('contact')
-  if (!isOver(before.outcome) && isOver(game.outcome)) playHuntCue('outcome')
-  for (const event of game.log.slice(before.log.length)) {
-    if (event.kind === 'feltEn') playHuntCue('en')
-    if (event.kind === 'sprungEntrave') playHuntCue('trap')
-  }
 }

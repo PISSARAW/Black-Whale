@@ -39,16 +39,21 @@ export class LovelyGhostwriterView {
   private readonly holdingHand: Three.Vector3
   private written = 0
 
+  private readonly cue: GhostwriterCue
+
   constructor(
     THREE: typeof Three,
     scene: Three.Scene,
-    glow: HumanFigureBuild['glow'],
-    private readonly cue: GhostwriterCue,
-    identity: string,
+    {
+      glow,
+      cue,
+      identity,
+    }: { glow: HumanFigureBuild['glow']; cue: GhostwriterCue; identity: string },
   ) {
+    this.cue = cue
     this.root = new THREE.Group()
     this.apparition = buildGhostwriterApparition(THREE, glow)
-    this.arms = new ChrolloViewArms(THREE, this.root, glow, identity)
+    this.arms = new ChrolloViewArms(THREE, this.root, { glow, identity })
     this.arms.right.root.position.set(0.13, -0.37, -0.35)
     this.tip = new THREE.Vector3()
     this.writingHand = new THREE.Vector3()

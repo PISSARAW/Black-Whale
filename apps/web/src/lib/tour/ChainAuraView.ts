@@ -3,6 +3,17 @@ import type * as Three from 'three'
 const STEPS = 24
 const COLOURS = [0xc6deff, 0xd5edfb, 0x9acfff, 0x66e8ad, 0xe7eeff]
 
+interface ChainAuraFrame {
+  hand: Three.Vector3
+  tip: Three.Vector3
+  sag: number
+  stage: number
+  age: number
+  seconds: number
+  emperor: boolean
+  calm: boolean
+}
+
 export class ChainAuraView {
   private readonly ribbon: Three.Mesh<Three.BufferGeometry, Three.ShaderMaterial>
   private readonly halo: Three.Mesh<Three.PlaneGeometry, Three.ShaderMaterial>
@@ -77,18 +88,17 @@ export class ChainAuraView {
     this.hide()
   }
 
-  update(
-    camera: Three.Camera,
-    hand: Three.Vector3,
-    tip: Three.Vector3,
-    sag: number,
-    stage: number,
-    age: number,
-    seconds: number,
-    emperor: boolean,
-    calm: boolean,
-  ) {
+  update(camera: Three.Camera, frame: ChainAuraFrame) {
+    const { hand, tip, stage, age } = frame
     const active = Number.isFinite(age)
+    this.updateMaterials(frame, active)
+    this.updateRibbon(camera, { hand, tip, sag: frame.sag, active })
+    this.halo.position.copy(hand).add(tip)
+    this.halo.quaternion.copy(camera.quaternion)
+    this.halo.scale.setScalar(stage === 3 && active ? 0.63 : active ? 0.4 : 0.27)
+  }
+
+  private updateMaterials({ stage, age, seconds, emperor, calm }: ChainAuraFrame, active: boolean) {
     const strength = active ? Math.min(1, Math.max(0, 1.3 - age * 0.8)) : stage === 3 ? 0.25 : 0.12
     this.colour.setHex(COLOURS[stage] ?? COLOURS[0])
     if (emperor && stage !== 3) this.colour.lerp(this.gold, stage === 4 ? 0.12 : 0.25)
@@ -98,6 +108,12 @@ export class ChainAuraView {
       mesh.material.uniforms.tint.value.copy(this.colour)
       mesh.material.uniforms.strength.value = strength
     }
+  }
+
+  private updateRibbon(
+    camera: Three.Camera,
+    { hand, tip, sag, active }: Pick<ChainAuraFrame, 'hand' | 'tip' | 'sag'> & { active: boolean },
+  ) {
     this.right.copy(tip).normalize().cross(this.front.copy(camera.position).sub(hand)).normalize()
     if (this.right.lengthSq() < 0.1) this.right.set(1, 0, 0).applyQuaternion(camera.quaternion)
     const points = this.ribbon.geometry.attributes.position
@@ -121,9 +137,6 @@ export class ChainAuraView {
       )
     }
     points.needsUpdate = true
-    this.halo.position.copy(hand).add(tip)
-    this.halo.quaternion.copy(camera.quaternion)
-    this.halo.scale.setScalar(stage === 3 && active ? 0.63 : active ? 0.4 : 0.27)
   }
 
   hide() {

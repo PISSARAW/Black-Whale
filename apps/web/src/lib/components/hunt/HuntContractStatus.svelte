@@ -19,24 +19,8 @@
 
   function label({ objective, current, target }: ObjectiveProgress) {
     switch (objective.kind) {
-      case 'reach': {
-        const name = roomName(objective.spaceId ?? null) || objective.terrain
-        if (
-          royalPatrol &&
-          objective.terrain === 'woble' &&
-          objective.spaceId?.endsWith('-bathroom')
-        )
-          return (fr ? 'Gagner le refuge · ' : 'Reach shelter · ') + name
-        return objective.holdSeconds !== undefined
-          ? (fr ? 'Observer ' : 'Observe ') +
-              name +
-              ' · ' +
-              Math.floor(current + 1e-8) +
-              '/' +
-              target +
-              ' s'
-          : (fr ? 'Rejoindre ' : 'Reach ') + name
-      }
+      case 'reach':
+        return reachLabel(objective, current, target)
       case 'survive':
         return (fr ? 'Tenir ' : 'Survive ') + huntTime(current) + ' / ' + huntTime(target)
       case 'misdirect':
@@ -44,6 +28,26 @@
       case 'exhaust-hunter':
         return fr ? 'Épuiser le chasseur' : 'Exhaust the hunter'
     }
+  }
+  function reachLabel(
+    objective: Extract<ObjectiveProgress['objective'], { kind: 'reach' }>,
+    current: number,
+    target: number,
+  ) {
+    const name = roomName(objective.spaceId ?? null) || objective.terrain
+    if (isRoyalShelter(objective)) return (fr ? 'Gagner le refuge · ' : 'Reach shelter · ') + name
+    return objective.holdSeconds !== undefined
+      ? (fr ? 'Observer ' : 'Observe ') +
+          name +
+          ' · ' +
+          Math.floor(current + 1e-8) +
+          '/' +
+          target +
+          ' s'
+      : (fr ? 'Rejoindre ' : 'Reach ') + name
+  }
+  function isRoyalShelter(objective: Extract<ObjectiveProgress['objective'], { kind: 'reach' }>) {
+    return royalPatrol && objective.terrain === 'woble' && objective.spaceId?.endsWith('-bathroom')
   }
 </script>
 
@@ -55,7 +59,7 @@
     >
   </div>
   <ul class="mt-1 space-y-0.5">
-    {#each objectives as objective}
+    {#each objectives as objective (objective.objective)}
       <li class:text-emerald-200={objective.complete}>
         {#if objective.complete}<span aria-label={fr ? 'Accompli' : 'Complete'}>✓</span>{/if}
         {label(objective)}

@@ -32,12 +32,11 @@ export class BlackVoiceView {
   constructor(
     private readonly THREE: typeof Three,
     scene: Three.Scene,
-    glow: HumanFigureBuild['glow'],
-    identity: string,
+    { glow, identity }: { glow: HumanFigureBuild['glow']; identity: string },
   ) {
     this.root = new THREE.Group()
     this.root.name = 'black-voice-first-person'
-    this.arms = new ChrolloViewArms(THREE, this.root, glow, identity)
+    this.arms = new ChrolloViewArms(THREE, this.root, { glow, identity })
     this.antenna = new THREE.Group()
     this.antenna.name = 'black-voice-self-antenna'
     this.axis = new THREE.Vector3(0.08, 0.92, 0.38).normalize()

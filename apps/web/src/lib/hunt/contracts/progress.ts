@@ -53,27 +53,8 @@ function progressOf(
   index: number,
 ): ObjectiveProgress {
   switch (objective.kind) {
-    case 'reach': {
-      if (objective.holdSeconds !== undefined) {
-        const current = Math.min(objective.holdSeconds, standing.observations?.[index] ?? 0)
-        return {
-          objective,
-          complete: current + 1e-8 >= objective.holdSeconds,
-          current,
-          target: objective.holdSeconds,
-        }
-      }
-      const terrainReached =
-        standing.terrain === objective.terrain &&
-        (objective.stage === undefined || objective.stage === standing.stage)
-      const roomReached = !objective.spaceId || standing.spaceId === objective.spaceId
-      return {
-        objective,
-        complete: terrainReached && roomReached,
-        current: terrainReached && roomReached ? 1 : 0,
-        target: 1,
-      }
-    }
+    case 'reach':
+      return reachProgress(objective, standing, index)
     case 'survive': {
       const current = Math.min(objective.seconds, standing.clock)
       return {
@@ -96,5 +77,32 @@ function progressOf(
       const complete = standing.hunterAura <= 0
       return { objective, complete, current: complete ? 1 : 0, target: 1 }
     }
+  }
+}
+
+function reachProgress(
+  objective: Extract<ContractObjective, { kind: 'reach' }>,
+  standing: ContractStanding,
+  index: number,
+): ObjectiveProgress {
+  if (objective.holdSeconds !== undefined) {
+    const current = Math.min(objective.holdSeconds, standing.observations?.[index] ?? 0)
+    return {
+      objective,
+      complete: current + 1e-8 >= objective.holdSeconds,
+      current,
+      target: objective.holdSeconds,
+    }
+  }
+  const terrainReached =
+    standing.terrain === objective.terrain &&
+    (objective.stage === undefined || objective.stage === standing.stage)
+  const roomReached = !objective.spaceId || standing.spaceId === objective.spaceId
+  const complete = terrainReached && roomReached
+  return {
+    objective,
+    complete,
+    current: complete ? 1 : 0,
+    target: 1,
   }
 }

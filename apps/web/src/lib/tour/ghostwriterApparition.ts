@@ -8,17 +8,12 @@ export function buildGhostwriterApparition(THREE: typeof Three, glow: HumanFigur
 
   const volume = (
     colour: number,
-    x: number,
-    y: number,
-    depth: number,
-    width: number,
-    height: number,
-    thickness: number,
-    tilt = 0,
+    position: [number, number, number],
+    { scale, tilt = 0 }: { scale: [number, number, number]; tilt?: number },
   ) => {
     const mesh = new THREE.Mesh(sphere, glow(colour, 1))
-    mesh.position.set(x, y, depth)
-    mesh.scale.set(width, height, thickness)
+    mesh.position.set(...position)
+    mesh.scale.set(...scale)
     mesh.rotation.z = tilt
     root.add(mesh)
     return mesh
@@ -50,8 +45,11 @@ export function buildGhostwriterApparition(THREE: typeof Three, glow: HumanFigur
       shape.bezierCurveTo(0.38, 0.04, 0.65, 0.18, 0.67, 0.48)
     })
     cheek.scale.x = side
-    volume(0x51436e, side * 0.4, 0.6, 0.13, 0.38, 0.31, 0.105, side * -0.35)
-    volume(0xa291ca, side * 0.413, 0.64, 0.214, 0.335, 0.248, 0.055, side * -0.42)
+    volume(0x51436e, [side * 0.4, 0.6, 0.13], { scale: [0.38, 0.31, 0.105], tilt: side * -0.35 })
+    volume(0xa291ca, [side * 0.413, 0.64, 0.214], {
+      scale: [0.335, 0.248, 0.055],
+      tilt: side * -0.42,
+    })
     const crease = contour(0x746095, 0.101, (shape) => {
       shape.moveTo(0.74, 0.26)
       shape.quadraticCurveTo(0.55, -0.11, 0.62, -0.37)
@@ -69,31 +67,19 @@ export function buildGhostwriterApparition(THREE: typeof Three, glow: HumanFigur
     shape.bezierCurveTo(0.43, -0.39, 0.31, -0.68, 0, -0.73)
     shape.bezierCurveTo(-0.31, -0.68, -0.43, -0.39, -0.65, 0.18)
   })
-  volume(0x2d233b, 0, -0.18, 0.36, 0.48, 0.42, 0.042)
-  volume(0x526653, 0, -0.23, 0.406, 0.3, 0.15, 0.018)
+  volume(0x2d233b, [0, -0.18, 0.36], { scale: [0.48, 0.42, 0.042] })
+  volume(0x526653, [0, -0.23, 0.406], { scale: [0.3, 0.15, 0.018] })
   for (let i = -4; i <= 4; i += 1) {
     const edge = Math.abs(i) / 4
     const enamel = edge < 0.75 ? 0xf0e3e2 : 0xd7c8db
-    volume(
-      enamel,
-      i * 0.089,
-      0.07 - edge * edge * 0.099,
-      0.419,
-      0.039,
-      0.113 - edge * 0.041,
-      0.028,
-      -i * 0.054,
-    )
-    volume(
-      enamel,
-      i * 0.076,
-      -0.44 + edge * edge * 0.11,
-      0.421,
-      0.034,
-      0.087 - edge * 0.027,
-      0.026,
-      i * 0.05,
-    )
+    volume(enamel, [i * 0.089, 0.07 - edge * edge * 0.099, 0.419], {
+      scale: [0.039, 0.113 - edge * 0.041, 0.028],
+      tilt: -i * 0.054,
+    })
+    volume(enamel, [i * 0.076, -0.44 + edge * edge * 0.11, 0.421], {
+      scale: [0.034, 0.087 - edge * 0.027, 0.026],
+      tilt: i * 0.05,
+    })
   }
 
   const auraMaterial = new THREE.ShaderMaterial({

@@ -30,12 +30,11 @@ export class ConvertHandsGesture {
   constructor(
     private readonly THREE: typeof Three,
     scene: Three.Scene,
-    glow: HumanFigureBuild['glow'],
-    identity: string,
+    { glow, identity }: { glow: HumanFigureBuild['glow']; identity: string },
   ) {
     this.root = new THREE.Group()
     this.root.name = 'convert-hands-first-person'
-    this.arms = new ChrolloViewArms(THREE, this.root, glow, identity)
+    this.arms = new ChrolloViewArms(THREE, this.root, { glow, identity })
     this.seals = SIDES.map((side) => {
       const canvas = document.createElement('canvas')
       canvas.width = canvas.height = 128

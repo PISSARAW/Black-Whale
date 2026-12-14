@@ -221,25 +221,7 @@ function walk(state: HunterState, world: HunterWorld): HunterState {
   if (!room) return route(state, world.graph)
   const goal = goalOf(state, world.graph, room)
   if (!goal) return route(state, world.graph)
-  const barriers = world.blockedKey ?? 0
-  const remembered = state.walk
-  const current =
-    remembered?.room === room &&
-    remembered.barriers === barriers &&
-    distance(remembered.goal, goal) < 0.6
-      ? remembered
-      : {
-          room,
-          goal,
-          barriers,
-          points:
-            walkableRoute(world.arena, {
-              from: state.position,
-              to: goal,
-              targetRoom: room,
-              barriers: world.barriers ?? [],
-            }) ?? [],
-        }
+  const current = pathToRoom(state, world, { room, goal })
   if (!current.points.length) return unreachable(state, world.graph)
   const [next, ...rest] = current.points
   if (distance(state.position, next) <= 0.014)
@@ -323,4 +305,29 @@ function arrive(state: HunterState, graph: NavGraph): HunterState {
     listening: hunterProfile(state.profileId).listenFor,
     ...(isTubeppaWaypoint(state) ? royalArrival(state, graph) : {}),
   }
+}
+
+function pathToRoom(
+  state: HunterState,
+  world: HunterWorld,
+  { room, goal }: { room: string; goal: Vec2 },
+): NonNullable<HunterState['walk']> {
+  const barriers = world.blockedKey ?? 0
+  const remembered = state.walk
+  return remembered?.room === room &&
+    remembered.barriers === barriers &&
+    distance(remembered.goal, goal) < 0.6
+    ? remembered
+    : {
+        room,
+        goal,
+        barriers,
+        points:
+          walkableRoute(world.arena, {
+            from: state.position,
+            to: goal,
+            targetRoom: room,
+            barriers: world.barriers ?? [],
+          }) ?? [],
+      }
 }

@@ -109,44 +109,8 @@ function advanceHunter(state: HuntState, world: HuntWorld): HuntState {
     blockedKey: strategic.sealedExits.length,
   })
 
-  const movedLog =
-    hunter.spaceId && hunter.spaceId !== state.hunter.spaceId
-      ? record(strategic.log, strategic.clock, {
-          actor: 'hunter',
-          kind: 'enteredRoom',
-          where: hunter.spaceId,
-        })
-      : strategic.log
-  const hunterTrace =
-    hunter.spaceId && hunter.spaceId !== state.hunter.spaceId
-      ? ({
-          kind: 'footstep',
-          actor: 'hunter',
-          terrain: strategic.terrain,
-          spaceId: hunter.spaceId,
-          position: hunter.position,
-          createdAt: strategic.clock,
-          strength: 1,
-          falseTrail: false,
-        } as const)
-      : null
-  const traces = hunterTrace ? appendTrace(strategic.traces, hunterTrace) : strategic.traces
-  const social = hunterTrace ? reactToTrace(strategic.social, hunterTrace) : strategic.social
-  const trail = discoveredTrail(strategic, hunter)
-  const misdirections = trail
-    ? [...(strategic.misdirections ?? []), trail]
-    : strategic.misdirections
-  const lostTrail =
-    trail || (strategic.hunter.belief.at && !hunter.belief.at)
-      ? record(movedLog, strategic.clock, {
-          actor: 'hunter',
-          kind: 'lostTheTrail',
-          confirmedTrail: Boolean(trail),
-          where: strategic.hunter.belief.spaceId,
-        })
-      : movedLog
   const swept = resolveSweep(
-    { ...strategic, hunter, traces, social, misdirections, log: lostTrail },
+    trackHunterMovement(strategic, hunter, state.hunter.spaceId),
     intents,
     graph,
   )
@@ -156,6 +120,53 @@ function advanceHunter(state: HuntState, world: HuntWorld): HuntState {
     0,
     auraSpent + hunter.pool.available - inspected.hunter.pool.available,
   )
+}
+
+function trackHunterMovement(
+  strategic: HuntState,
+  hunter: HunterState,
+  previousRoom: HunterState['spaceId'],
+): HuntState {
+  const enteredRoom = hunter.spaceId && hunter.spaceId !== previousRoom ? hunter.spaceId : null
+  const movedLog = enteredRoom
+    ? record(strategic.log, strategic.clock, {
+        actor: 'hunter',
+        kind: 'enteredRoom',
+        where: enteredRoom,
+      })
+    : strategic.log
+  const hunterTrace = enteredRoom
+    ? ({
+        kind: 'footstep',
+        actor: 'hunter',
+        terrain: strategic.terrain,
+        spaceId: enteredRoom,
+        position: hunter.position,
+        createdAt: strategic.clock,
+        strength: 1,
+        falseTrail: false,
+      } as const)
+    : null
+  const traces = hunterTrace ? appendTrace(strategic.traces, hunterTrace) : strategic.traces
+  const social = hunterTrace ? reactToTrace(strategic.social, hunterTrace) : strategic.social
+  return trackMisdirection({ ...strategic, traces, social, log: movedLog }, hunter)
+}
+
+function trackMisdirection(strategic: HuntState, hunter: HunterState): HuntState {
+  const trail = discoveredTrail(strategic, hunter)
+  const misdirections = trail
+    ? [...(strategic.misdirections ?? []), trail]
+    : strategic.misdirections
+  const lostTrail =
+    trail || (strategic.hunter.belief.at && !hunter.belief.at)
+      ? record(strategic.log, strategic.clock, {
+          actor: 'hunter',
+          kind: 'lostTheTrail',
+          confirmedTrail: Boolean(trail),
+          where: strategic.hunter.belief.spaceId,
+        })
+      : strategic.log
+  return { ...strategic, hunter, misdirections, log: lostTrail }
 }
 
 function executeStrategicSeal(state: HuntState, world: HuntWorld): HuntState {

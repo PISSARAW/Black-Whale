@@ -125,19 +125,18 @@ function findNearestMoon(
   return nearest
 }
 
-function processSun(
-  sunId: string,
-  ctx: {
-    spent: Set<string>
-    world: TourWorld
-    ship: Ship
-    seconds: number
-    delta: number
-    moons: string[]
-    solids: Record<string, TourWorld['solids'][string]>
-    report: TourReport | null
-  },
-) {
+interface PolarityStep {
+  spent: Set<string>
+  world: TourWorld
+  ship: Ship
+  seconds: number
+  delta: number
+  moons: string[]
+  solids: Record<string, TourWorld['solids'][string]>
+  report: TourReport | null
+}
+
+function processSun(sunId: string, ctx: PolarityStep) {
   if (ctx.spent.has(sunId)) return
   const sun = markedAt(ctx.ship, ctx.world, {
     id: sunId,
@@ -152,16 +151,7 @@ function processSun(
   if (!nearest) return
 
   if (nearest.away < POLARITY_CONTACT || nearest.apart < POLARITY_CONTACT) {
-    ctx.solids[sunId] = { ...ctx.solids[sunId], gone: true, alive: false, mark: undefined }
-    ctx.solids[nearest.id] = {
-      ...ctx.solids[nearest.id],
-      gone: true,
-      alive: false,
-      mark: undefined,
-    }
-    ctx.spent.add(sunId)
-    ctx.spent.add(nearest.id)
-    ctx.report ??= { kind: 'detonated', solidId: sunId, otherId: nearest.id }
+    detonatePair(sunId, nearest.id, ctx)
     return
   }
 
@@ -176,14 +166,29 @@ function processSun(
     ]
     return pointInPolygon(to, room.footprint) ? to : from
   }
-  const sunAt = walk(sun.base, 1)
-  const moonAt = walk(nearest.base, -1)
-  if (sunAt[0] !== sun.base[0] || sunAt[1] !== sun.base[1]) {
-    ctx.solids[sunId] = { ...ctx.solids[sunId], at: sunAt }
+  moveMarkedSolid(ctx.solids, { id: sunId, base: sun.base }, walk(sun.base, 1))
+  moveMarkedSolid(ctx.solids, nearest, walk(nearest.base, -1))
+}
+
+function moveMarkedSolid(
+  solids: PolarityStep['solids'],
+  { id, base }: { id: string; base: Vec2 },
+  at: Vec2,
+) {
+  if (at[0] !== base[0] || at[1] !== base[1]) solids[id] = { ...solids[id], at }
+}
+
+function detonatePair(sunId: string, moonId: string, ctx: PolarityStep) {
+  ctx.solids[sunId] = { ...ctx.solids[sunId], gone: true, alive: false, mark: undefined }
+  ctx.solids[moonId] = {
+    ...ctx.solids[moonId],
+    gone: true,
+    alive: false,
+    mark: undefined,
   }
-  if (moonAt[0] !== nearest.base[0] || moonAt[1] !== nearest.base[1]) {
-    ctx.solids[nearest.id] = { ...ctx.solids[nearest.id], at: moonAt }
-  }
+  ctx.spent.add(sunId)
+  ctx.spent.add(moonId)
+  ctx.report ??= { kind: 'detonated', solidId: sunId, otherId: moonId }
 }
 
 export function polarityStep(

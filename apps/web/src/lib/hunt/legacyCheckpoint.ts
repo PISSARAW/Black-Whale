@@ -25,11 +25,7 @@ export function readLegacyCheckpoint(
     const { context, state, handoffId } = checkpoint
     const stage = context.contractStage
     const terrain = contract.terrainSequence[stage]
-    if (
-      terrain !== state.terrain ||
-      (context.selectedContract !== contract.id &&
-        !contract.id.startsWith('shared-' + context.selectedContract + '-'))
-    )
+    if (terrain !== state.terrain || !matchesContract(contract.id, context.selectedContract))
       return null
     const result = consumeArenaHandoffResult(storage)
     let game =
@@ -46,4 +42,8 @@ export function readLegacyCheckpoint(
   } catch {
     return null
   }
+}
+
+function matchesContract(id: string, selected: string): boolean {
+  return id === selected || id.startsWith('shared-' + selected + '-')
 }

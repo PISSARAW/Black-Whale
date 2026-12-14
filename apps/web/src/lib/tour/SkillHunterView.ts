@@ -23,6 +23,16 @@ interface Options {
   nameOf: (page: Page) => string
 }
 
+interface BookFrame {
+  time: number
+  mode: BookMode
+  state: BookState
+  calm: boolean
+  hidden?: boolean
+  identity?: string
+  stowed?: number
+}
+
 const PAGE_WIDTH = 0.212
 const PAGE_HEIGHT = 0.312
 const COVER_START = 0.53
@@ -91,7 +101,10 @@ export class SkillHunterView {
     this.rightPage = this.material(0xffffff)
     this.leafFront = this.material(0xffffff)
     this.leafBack = this.material(0xffffff)
-    this.box(this.book, spine, 0.027, PAGE_HEIGHT + 0.024, 0.032, 0, 0, -0.003)
+    this.box(this.book, spine, {
+      size: [0.027, PAGE_HEIGHT + 0.024, 0.032],
+      position: [0, 0, -0.003],
+    })
 
     this.cover = new THREE.Group()
     this.cover.name = 'skill-hunter-hinged-cover'
@@ -100,54 +113,37 @@ export class SkillHunterView {
       [-1, this.book, this.leftPage],
       [1, this.cover, this.rightPage],
     ] as const) {
-      this.box(
-        side,
-        leather,
-        PAGE_WIDTH + 0.028,
-        PAGE_HEIGHT + 0.026,
-        0.017,
-        sign * (PAGE_WIDTH / 2 + 0.008),
-        0,
-        -0.03,
-      )
-      this.box(
-        side,
-        edges,
-        PAGE_WIDTH,
-        PAGE_HEIGHT,
-        0.029,
-        sign * (PAGE_WIDTH / 2 + 0.01),
-        0,
-        -0.0095,
-      )
-      this.plane(side, page, sign * (PAGE_WIDTH / 2 + 0.01), 0.005)
+      this.box(side, leather, {
+        size: [PAGE_WIDTH + 0.028, PAGE_HEIGHT + 0.026, 0.017],
+        position: [sign * (PAGE_WIDTH / 2 + 0.008), 0, -0.03],
+      })
+      this.box(side, edges, {
+        size: [PAGE_WIDTH, PAGE_HEIGHT, 0.029],
+        position: [sign * (PAGE_WIDTH / 2 + 0.01), 0, -0.0095],
+      })
+      this.plane(side, page, [sign * (PAGE_WIDTH / 2 + 0.01), 0.005])
     }
     const outside = this.material(0xffffff)
     outside.map = this.ink('cover')
-    this.plane(this.cover, outside, PAGE_WIDTH / 2 + 0.01, -0.039).rotation.y = Math.PI
+    this.plane(this.cover, outside, [PAGE_WIDTH / 2 + 0.01, -0.039]).rotation.y = Math.PI
 
     this.turningLeaf = new THREE.Group()
     this.turningLeaf.name = 'skill-hunter-turning-page'
     this.book.add(this.turningLeaf)
-    this.plane(this.turningLeaf, this.leafFront, PAGE_WIDTH / 2 + 0.01, 0.001)
-    this.plane(this.turningLeaf, this.leafBack, PAGE_WIDTH / 2 + 0.01, -0.001).rotation.y = Math.PI
+    this.plane(this.turningLeaf, this.leafFront, [PAGE_WIDTH / 2 + 0.01, 0.001])
+    this.plane(this.turningLeaf, this.leafBack, [PAGE_WIDTH / 2 + 0.01, -0.001]).rotation.y =
+      Math.PI
 
     this.bookmarkCard = new THREE.Group()
     this.bookmarkCard.name = 'double-face-bookmark'
     this.book.add(this.bookmarkCard)
     const gold = this.material(BOOKMARK_RIBBON)
-    this.box(
-      this.bookmarkCard,
-      gold,
-      BOOKMARK_WIDTH,
-      BOOKMARK_HEIGHT,
-      0.004,
-      0,
-      -BOOKMARK_HEIGHT / 2,
-      0,
-    )
+    this.box(this.bookmarkCard, gold, {
+      size: [BOOKMARK_WIDTH, BOOKMARK_HEIGHT, 0.004],
+      position: [0, -BOOKMARK_HEIGHT / 2, 0],
+    })
 
-    this.arms = new ChrolloViewArms(THREE, this.root, glow)
+    this.arms = new ChrolloViewArms(THREE, this.root, { glow })
     this.root.traverse((part) => part.layers.set(TOUR_HAND_LAYER))
     this.root.visible = false
     scene.add(this.root)
@@ -155,51 +151,27 @@ export class SkillHunterView {
 
   update(
     camera: Three.PerspectiveCamera,
-    time: number,
-    mode: BookMode,
-    state: BookState,
-    calm: boolean,
-    hidden = false,
-    identity = 'chrollo-lucilfer',
-    stowed = 0,
+    {
+      time,
+      mode,
+      state,
+      calm,
+      hidden = false,
+      identity = 'chrollo-lucilfer',
+      stowed = 0,
+    }: BookFrame,
   ) {
-    if (identity !== this.identity) {
-      this.arms.dispose()
-      this.identity = identity
-      this.arms = new ChrolloViewArms(this.options.THREE, this.root, this.options.glow, identity)
-      this.root.traverse((part) => part.layers.set(TOUR_HAND_LAYER))
-    }
-    const opening = this.mode === null
-    if (opening) this.sinceOpened = time
-    if (mode === 'theft' && state.open && state.open !== this.open && !opening)
-      this.sinceStolen = time
-    if (
-      mode === 'bookmark' &&
-      state.bookmark &&
-      (state.bookmark !== this.bookmark || state.open !== this.open || this.mode !== 'bookmark')
-    ) {
-      this.sincePlaced = Math.max(time, this.sinceOpened + OPEN_SECONDS)
-    }
-    this.mode = mode
-    this.open = state.open
-    this.bookmark = state.bookmark
-
-    const age = Math.max(0, time - this.sinceOpened)
-    const lift = ease(age / 0.39)
-    const coverOpen = ease((age - COVER_START) / (OPEN_SECONDS - COVER_START)) * (1 - stowed)
-    const pinAge = mode === 'bookmark' && state.bookmark ? time - this.sincePlaced : -Infinity
-    const turning = clamp((pinAge - TURN_START) / TURN_SECONDS)
-    const leafTilt = calm
-      ? 0
-      : ease((pinAge - TURN_START + 0.28) / 0.42) *
-        (1 - ease((pinAge - TURN_START - TURN_SECONDS + 0.08) / 0.49))
-    const bringingRibbon = pinAge >= 0 && pinAge < RIBBON_CONTACT
+    this.setIdentity(identity)
+    this.trackBook(time, mode, state)
+    const { lift, coverOpen, pinAge, turning, leafTilt, close, settle, tuck } = this.bookMotion({
+      time,
+      mode,
+      state,
+      calm,
+      stowed,
+    })
     const ribbonPlaced = pinAge >= RIBBON_CONTACT
-    const close = calm ? 0 : ease(pinAge / 0.4) * (1 - ease((pinAge - TURN_START) / 0.78))
-    const placingEnds = this.sincePlaced + TURN_START + TURN_SECONDS
-    const lastAction = Math.max(this.sinceOpened, placingEnds - 1.35, this.sinceStolen)
-    const settle = ease((time - lastAction - 2.45) / 0.64)
-    const tuck = calm ? 0.7 : 1
+    const bringingRibbon = pinAge >= 0 && !ribbonPlaced
 
     this.root.visible = !hidden && stowed < 1
     camera.layers.enable(TOUR_HAND_LAYER)
@@ -218,15 +190,101 @@ export class SkillHunterView {
       0.06 * (1 - lift),
     )
     this.cover.rotation.y = -Math.PI * 0.97 * (1 - coverOpen) - 0.065 * coverOpen
+    this.posePages(state, {
+      turning,
+      ribbonPlaced,
+      heldPage: mode === 'bookmark' ? state.bookmark : null,
+    })
+
+    this.bookmarkCard.visible = bringingRibbon || ribbonPlaced
+    const { carry, slide } = this.placeRibbon(pinAge)
+    this.root.updateMatrixWorld(true)
+
+    this.poseHands({ pinAge, carry, coverOpen })
+    this.visuals = {
+      open: state.open,
+      bookmark: state.bookmark,
+      coverOpen,
+      ribbon: ribbonPlaced ? 'placed' : bringingRibbon ? 'in-hand' : 'hidden',
+      ribbonSlide: slide,
+      turning: this.turningLeaf.visible,
+    }
+  }
+
+  private bookMotion({
+    time,
+    mode,
+    state,
+    calm,
+    stowed,
+  }: Pick<BookFrame, 'time' | 'mode' | 'state' | 'calm'> & { stowed: number }) {
+    const age = Math.max(0, time - this.sinceOpened)
+    const lift = ease(age / 0.39)
+    const coverOpen = ease((age - COVER_START) / (OPEN_SECONDS - COVER_START)) * (1 - stowed)
+    const pinAge = mode === 'bookmark' && state.bookmark ? time - this.sincePlaced : -Infinity
+    const turning = clamp((pinAge - TURN_START) / TURN_SECONDS)
+    const leafTilt = calm
+      ? 0
+      : ease((pinAge - TURN_START + 0.28) / 0.42) *
+        (1 - ease((pinAge - TURN_START - TURN_SECONDS + 0.08) / 0.49))
+    const close = calm ? 0 : ease(pinAge / 0.4) * (1 - ease((pinAge - TURN_START) / 0.78))
+    const placingEnds = this.sincePlaced + TURN_START + TURN_SECONDS
+    const lastAction = Math.max(this.sinceOpened, placingEnds - 1.35, this.sinceStolen)
+    const settle = ease((time - lastAction - 2.45) / 0.64)
+    const tuck = calm ? 0.7 : 1
+
+    return { lift, coverOpen, pinAge, turning, leafTilt, close, settle, tuck }
+  }
+
+  private setIdentity(identity: string) {
+    if (identity !== this.identity) {
+      this.arms.dispose()
+      this.identity = identity
+      this.arms = new ChrolloViewArms(this.options.THREE, this.root, {
+        glow: this.options.glow,
+        identity,
+      })
+      this.root.traverse((part) => part.layers.set(TOUR_HAND_LAYER))
+    }
+  }
+
+  private trackBook(time: number, mode: BookMode, state: BookState) {
+    const opening = this.mode === null
+    if (opening) this.sinceOpened = time
+    if (mode === 'theft' && state.open && state.open !== this.open && !opening)
+      this.sinceStolen = time
+    if (mode === 'bookmark' && this.bookmarkMoved(state)) {
+      this.sincePlaced = Math.max(time, this.sinceOpened + OPEN_SECONDS)
+    }
+    this.mode = mode
+    this.open = state.open
+    this.bookmark = state.bookmark
+  }
+
+  private bookmarkMoved(state: BookState): boolean {
+    return Boolean(
+      state.bookmark &&
+      (state.bookmark !== this.bookmark || state.open !== this.open || this.mode !== 'bookmark'),
+    )
+  }
+
+  private posePages(
+    state: BookState,
+    {
+      turning,
+      ribbonPlaced,
+      heldPage,
+    }: { turning: number; ribbonPlaced: boolean; heldPage: Page | null },
+  ) {
     this.turningLeaf.visible = turning > 0 && turning < 1
     this.turningLeaf.rotation.y = -Math.PI * (1 - ease(turning))
-    const heldPage = mode === 'bookmark' ? state.bookmark : null
     this.write(this.leftPage, ribbonPlaced ? heldPage : null)
     this.write(this.rightPage, !heldPage || turning > 0 ? state.open : null)
     this.write(this.leafBack, heldPage)
     this.write(this.leafFront, state.open)
+  }
 
-    this.bookmarkCard.visible = bringingRibbon || ribbonPlaced
+  private placeRibbon(pinAge: number) {
     const carry = ease(pinAge / RIBBON_AT_SPINE)
     const slide = ease((pinAge - RIBBON_AT_SPINE) / (RIBBON_CONTACT - RIBBON_AT_SPINE))
     this.bookmarkCard.position.set(
@@ -235,8 +293,18 @@ export class SkillHunterView {
       0.038 + 0.04 * carry - 0.067 * slide,
     )
     this.bookmarkCard.rotation.set(0.36 * (1 - slide), 0, -0.54 * (1 - carry))
-    this.root.updateMatrixWorld(true)
+    return { carry, slide }
+  }
 
+  private poseHands({
+    pinAge,
+    carry,
+    coverOpen,
+  }: {
+    pinAge: number
+    carry: number
+    coverOpen: number
+  }) {
     this.arms.reach(
       'left',
       this.book.localToWorld(new this.options.THREE.Vector3(-0.19, -0.119, -0.023)),
@@ -254,14 +322,6 @@ export class SkillHunterView {
     const takeRibbon = ease(pinAge / 0.18)
     const hand = grip.clone().lerp(cardGrip.lerp(leaf, leaves), takeRibbon).lerp(grip, release)
     this.arms.reach('right', hand)
-    this.visuals = {
-      open: state.open,
-      bookmark: state.bookmark,
-      coverOpen,
-      ribbon: ribbonPlaced ? 'placed' : bringingRibbon ? 'in-hand' : 'hidden',
-      ribbonSlide: slide,
-      turning: this.turningLeaf.visible,
-    }
   }
 
   trace() {
@@ -291,20 +351,15 @@ export class SkillHunterView {
   private box(
     parent: Three.Group,
     material: Three.Material,
-    w: number,
-    h: number,
-    d: number,
-    x: number,
-    y: number,
-    z: number,
+    { size, position }: { size: [number, number, number]; position: [number, number, number] },
   ) {
     const { THREE } = this.options
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material)
-    mesh.position.set(x, y, z)
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material)
+    mesh.position.set(...position)
     parent.add(mesh)
   }
 
-  private plane(parent: Three.Group, material: Three.Material, x: number, z: number) {
+  private plane(parent: Three.Group, material: Three.Material, [x, z]: [number, number]) {
     const { THREE } = this.options
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(PAGE_WIDTH, PAGE_HEIGHT), material)
     mesh.position.set(x, 0, z)

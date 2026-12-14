@@ -16,16 +16,21 @@ export class SkillHunterPropView {
   private readonly signal: Three.Mesh[]
   private readonly clothMaterial: Three.Material | null
 
+  private readonly cue: SkillHunterPropCue
+
   constructor(
     private readonly THREE: typeof Three,
     scene: Three.Scene,
-    glow: HumanFigureBuild['glow'],
-    private readonly cue: SkillHunterPropCue,
-    identity: string,
+    {
+      glow,
+      cue,
+      identity,
+    }: { glow: HumanFigureBuild['glow']; cue: SkillHunterPropCue; identity: string },
   ) {
+    this.cue = cue
     this.root = new THREE.Group()
     this.model = new THREE.Group()
-    this.arms = new ChrolloViewArms(THREE, this.root, glow, identity)
+    this.arms = new ChrolloViewArms(THREE, this.root, { glow, identity })
     if (cue.kind === 'phone') this.arms.left.root.visible = false
     this.root.add(this.model)
     buildMangaPropApparition(
@@ -69,6 +74,28 @@ export class SkillHunterPropView {
     const { Vector3 } = this.THREE
     this.root.position.copy(camera.position)
     this.root.quaternion.copy(camera.quaternion)
+    this.poseProp(seconds, phone, { raised, down })
+    this.root.updateMatrixWorld(true)
+    camera.layers.enable(TOUR_HAND_LAYER)
+    this.arms.reach(
+      'right',
+      this.model.localToWorld(new Vector3(phone ? 0.029 : 0.27, -0.1, 0.044)),
+    )
+    this.arms.pose('right', phone ? 'pistol' : 'book')
+    if (this.cue.kind === 'phone') {
+      const dial = this.cue.reading
+      this.signal.forEach((bar, i) => (bar.visible = seconds > 0.66 + i * 0.13 && dial > i * 20))
+      return
+    }
+    this.arms.reach('left', this.model.localToWorld(new Vector3(-0.27, -0.1, 0.044)))
+    this.arms.pose('left', 'book')
+  }
+
+  private poseProp(
+    seconds: number,
+    phone: boolean,
+    { raised, down }: { raised: number; down: number },
+  ) {
     this.model.position.set(
       phone ? 0.074 : 0.025,
       phone ? -0.63 + raised * 0.52 : -0.75 + raised * 0.47,
@@ -80,20 +107,6 @@ export class SkillHunterPropView {
     this.model.scale.setScalar(
       phone ? 1 : 0.34 + 0.66 * (unpacking ? clothSpread : 1 - clothSpread),
     )
-    this.root.updateMatrixWorld(true)
-    camera.layers.enable(TOUR_HAND_LAYER)
-    this.arms.reach(
-      'right',
-      this.model.localToWorld(new Vector3(phone ? 0.029 : 0.27, -0.1, 0.044)),
-    )
-    this.arms.pose('right', phone ? 'pistol' : 'book')
-    if (phone && this.cue.kind === 'phone') {
-      const dial = this.cue.reading
-      this.signal.forEach((bar, i) => (bar.visible = seconds > 0.66 + i * 0.13 && dial > i * 20))
-      return
-    }
-    this.arms.reach('left', this.model.localToWorld(new Vector3(-0.27, -0.1, 0.044)))
-    this.arms.pose('left', 'book')
   }
 
   dispose() {

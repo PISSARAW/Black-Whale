@@ -14,8 +14,7 @@ export class ChrolloViewArms {
   constructor(
     private readonly THREE: typeof Three,
     private readonly root: Three.Group,
-    glow: HumanFigureBuild['glow'],
-    identity = 'chrollo-lucilfer',
+    { glow, identity = 'chrollo-lucilfer' }: { glow: HumanFigureBuild['glow']; identity?: string },
   ) {
     this.figure = buildHumanFigure({
       THREE,

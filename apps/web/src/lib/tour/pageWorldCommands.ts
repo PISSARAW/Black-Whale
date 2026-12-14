@@ -37,14 +37,23 @@ export function activateTourWorld(options: {
     })
     if (loose) world.menagerie = loose.world.menagerie
   }
-  if (options.kind === 'theft' && options.bookPair && !world.book.pages.length) {
-    const [open] = options.bookPair
-    world.book = { ...world.book, pages: [open], open }
-  }
-  if (options.kind === 'bookmark' && !twoPages(world.book)) {
-    world.book = world.book.pages.length ? pinOpenPage(world.book) : startingBook(options.bookPair)
-  }
+  world.book = activateBook(world.book, options.kind, options.bookPair)
   return world
+}
+
+function activateBook(
+  book: TourWorld['book'],
+  kind: HatsuInteractionKind | null,
+  pair?: readonly [HatsuInteractionKind, HatsuInteractionKind] | null,
+): TourWorld['book'] {
+  if (kind === 'theft' && pair && !book.pages.length) {
+    const [open] = pair
+    return { ...book, pages: [open], open }
+  }
+  if (kind === 'bookmark' && !twoPages(book)) {
+    return book.pages.length ? pinOpenPage(book) : startingBook(pair)
+  }
+  return book
 }
 
 export function cycleTourMode(options: {

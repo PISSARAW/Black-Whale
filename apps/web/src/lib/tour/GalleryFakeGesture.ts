@@ -17,12 +17,11 @@ export class GalleryFakeGesture {
   constructor(
     private readonly THREE: typeof Three,
     scene: Three.Scene,
-    glow: HumanFigureBuild['glow'],
-    identity: string,
+    { glow, identity }: { glow: HumanFigureBuild['glow']; identity: string },
   ) {
     this.root = new THREE.Group()
     this.root.name = 'gallery-fake-first-person'
-    this.arms = new ChrolloViewArms(THREE, this.root, glow, identity)
+    this.arms = new ChrolloViewArms(THREE, this.root, { glow, identity })
     this.root.traverse((part) => part.layers.set(TOUR_HAND_LAYER))
     this.light = new THREE.PointLight(0xffdb9c, 0, 0.63)
     this.root.add(this.light)
@@ -33,8 +32,7 @@ export class GalleryFakeGesture {
   update(
     camera: Three.PerspectiveCamera,
     target: Three.Vector3 | null,
-    seconds: number,
-    copied: boolean,
+    { seconds, copied }: { seconds: number; copied: boolean },
   ) {
     const { Vector3, Quaternion, Euler } = this.THREE
     const reach = galleryFakeEase(

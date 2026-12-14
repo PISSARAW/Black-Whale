@@ -1,3 +1,5 @@
+import type { OllamaConfig } from '../ollama'
+import { suggest } from './semantic'
 import { foldSearch } from '$lib/search/text'
 import { loadAbilityVisibility } from '../ability-visibility'
 import { visiblePeople } from '../warPeople'
@@ -143,7 +145,22 @@ async function analyze(text: string, ctx: Scope) {
   return { text, kind: condition?.kind, reason, examples, assessment: assessClaim(evidence) }
 }
 
-export async function analyzeTheory(text: string, chapter: number) {
+type Point = Awaited<ReturnType<typeof analyze>>
+
+async function review(points: Point[], ctx: Scope, config?: OllamaConfig | null) {
+  if (config === undefined) return
+  const selected = config && (await suggest(points, ctx, config))
+  if (!selected) return { status: 'unavailable' as const, proposals: [] }
+  const proposals = await Promise.all(
+    selected.map(async (choice) => {
+      const checked = await analyze(choice.en, ctx)
+      return { ...choice, reason: checked.reason, examples: checked.examples }
+    }),
+  )
+  return { status: proposals.length ? ('ready' as const) : ('empty' as const), proposals }
+}
+
+export async function analyzeTheory(text: string, chapter: number, config?: OllamaConfig | null) {
   if (!Number.isSafeInteger(chapter) || chapter < 359 || text.length > 1200) return null
   const parts = splitTheory(text)
   if (!parts.length || parts.length > 8) return null
@@ -152,6 +169,7 @@ export async function analyzeTheory(text: string, chapter: number) {
   const total = assessTheory(points.map((p) => p.assessment))
   return {
     chapter,
+    review: await review(points, ctx, config),
     points,
     covered: total.covered,
     score: total.covered === points.length ? total.score : null,

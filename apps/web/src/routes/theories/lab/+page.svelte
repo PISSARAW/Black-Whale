@@ -7,6 +7,15 @@
   const title = $derived(fr ? 'Tester ma théorie' : 'Test my theory')
   const result = $derived(form?.result)
   const chapter = $derived(result?.chapter ?? data.chapter)
+  const review = $derived(result?.review)
+  const draft = $derived(
+    result?.points
+      .flatMap((point, i) => {
+        const edits = review?.proposals.filter((row) => row.part === i).map((row) => row[$locale])
+        return edits?.length ? edits : [point.text]
+      })
+      .join('\n') ?? '',
+  )
   const index = $derived(fr ? 0 : 1)
   const reasons = {
     undated: [
@@ -37,6 +46,24 @@
 </script>
 
 <svelte:head><title>{title} · Black Whale</title></svelte:head>
+{#snippet evidence(
+  items: NonNullable<NonNullable<PageProps['form']>['result']>['points'][number]['examples'],
+)}
+  {#each items as item}
+    <strong
+      >{item.effect === 'support'
+        ? fr
+          ? 'Indice favorable'
+          : 'Supporting clue'
+        : fr
+          ? 'Objection'
+          : 'Objection'}</strong
+    >
+    <p>{item.reason[$locale]}</p>
+    <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>
+    <EvidenceLinks links={item.links} />
+  {/each}
+{/snippet}
 <section>
   <a href={$link('/theories?chapter=' + chapter)}>← {fr ? 'Théories de fans' : 'Fan theories'}</a>
   <h1>{title}</h1>
@@ -59,6 +86,17 @@
         placeholder={chapter >= 370 ? example : ''}
         value={form?.text ?? ''}
       ></textarea>
+      {#if data.aiAvailable}
+        <label class="semantic"
+          ><input type="checkbox" name="semantic" value="yes" />
+          {fr ? 'Aider à reformuler avec Ollama' : 'Help rephrase with Ollama'}</label
+        >
+        <p>
+          {fr
+            ? 'Les passages non reconnus qui ont des pistes de vérification seront envoyés au modèle du site. Tu pourras vérifier ses propositions avant de recalculer le score.'
+            : 'Unrecognized passages with possible checks will be sent to the site’s model. You can review suggestions before rescoring.'}
+        </p>
+      {/if}
       <div class="controls">
         <label
           >{fr ? 'Lire jusqu’au chapitre' : 'Read through chapter'}
@@ -135,27 +173,59 @@
           <small>{i + 1} {point.kind ? kinds[point.kind][index] : ''}</small>
           <h3>{point.text}</h3>
           {#if point.reason}<p>{reasons[point.reason][index]}</p>{/if}
-          {#each point.examples as item}
-            <strong
-              >{item.effect === 'support'
-                ? fr
-                  ? 'Indice favorable'
-                  : 'Supporting clue'
-                : fr
-                  ? 'Objection'
-                  : 'Objection'}</strong
-            >
-            <p>{item.reason[$locale]}</p>
-            <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>
-            <EvidenceLinks links={item.links} />
+          {@render evidence(point.examples)}
+          {#each review?.proposals.filter((row) => row.part === i) ?? [] as proposal}
+            <div class="suggestion">
+              <small>{fr ? 'Proposition IA · hors score' : 'AI suggestion · unscored'}</small>
+              <h3>{proposal[$locale]}</h3>
+              {#if proposal.reason}<p>{reasons[proposal.reason][index]}</p>{/if}
+              {@render evidence(proposal.examples)}
+            </div>
           {/each}
         </article>
       {/each}
+      {#if review?.status === 'ready'}
+        <form method="POST">
+          <h2>{fr ? 'Vérifie les prémisses' : 'Review premises'}</h2>
+          <p>
+            {fr
+              ? 'Une reformulation peut changer le sens ou laisser de côté une partie de ta théorie. Compare avec l’original, corrige le texte et garde au plus huit affirmations.'
+              : 'Rephrasing may change the meaning or omit parts of your theory. Compare with the original, edit and keep up to eight statements.'}
+          </p>
+          <label for="draft"
+            >{fr ? 'Version à vérifier sans IA' : 'Version to check without AI'}</label
+          >
+          <textarea id="draft" name="theory" required rows="6" maxlength="1200" value={draft}
+          ></textarea>
+          <input type="hidden" name="chapter" value={chapter} />
+          <button>{fr ? 'Valider et recalculer' : 'Accept and recalculate'}</button>
+        </form>
+      {:else if review}
+        <p role="status">
+          {review.status === 'empty'
+            ? fr
+              ? 'Aucune reformulation à proposer.'
+              : 'No rephrasing suggested.'
+            : fr
+              ? 'IA indisponible ou réponse invalide. L’analyse standard reste affichée.'
+              : 'AI unavailable or invalid response. Standard analysis is still shown.'}
+        </p>
+      {/if}
     {/if}
   {/if}
 </section>
 
 <style>
+  .suggestion {
+    padding: 0.75rem 1rem;
+    margin-top: 1rem;
+    border-left: 2px solid var(--accent-gold-bright);
+  }
+  .semantic {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
   section {
     max-width: 48rem;
     margin: auto;

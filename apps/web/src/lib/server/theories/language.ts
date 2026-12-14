@@ -41,7 +41,7 @@ export function splitTheory(text: string) {
 }
 
 // Only exact, unique visible names or first names. Never fuzzy-match identities.
-function resolve(text: string, people: People) {
+export function resolve(text: string, people: People) {
   const name = text.replace(/^(?:le prince|la princesse|prince|princess|queen|la reine) /, '')
   const matches = [...people].filter(([, label]) => {
     const full = foldSearch(label)

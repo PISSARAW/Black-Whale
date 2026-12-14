@@ -495,3 +495,5 @@ Elle ne démontre ni causalité, ni intentions, ni parenté.
 Un nom ambigu, une condition non reconnue, des observations divergentes
 ou une objection sans date suspendent le total. La date de publication
 d’une révélation reste distincte de celle de la scène.
+
+[P13 — Reformulation assistée par Ollama](theory-semantic.md)

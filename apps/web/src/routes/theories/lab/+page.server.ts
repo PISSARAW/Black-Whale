@@ -1,3 +1,4 @@
+import { ollamaConfig } from '$lib/server/ollama'
 import { error, fail, type Actions, type ServerLoad, type Cookies } from '@sveltejs/kit'
 import { readChapterBounds } from '$lib/server/effectiveLimit'
 import { parseSpoilerChapter, readSpoilerLimit } from '$lib/server/spoiler'
@@ -16,8 +17,14 @@ export const load = (async ({ cookies, url, setHeaders }) => {
   const params = url.searchParams.getAll('chapter')
   const chapter = parseSpoilerChapter(params[0]) ?? (params.length ? NaN : max)
   if (!Number.isSafeInteger(chapter) || params.length > 1) error(400, 'Invalid chapter')
-  return { chapter: Math.min(chapter, max), max }
+  return { chapter: Math.min(chapter, max), max, aiAvailable: Boolean(ollamaConfig()) }
 }) satisfies ServerLoad
+
+function assistance(form: FormData, address: string) {
+  if (form.getAll('semantic').length !== 1 || form.get('semantic') !== 'yes') return
+  if (!rateLimit('theory-ai:' + address, 5, 60000).allowed) return null
+  return ollamaConfig()
+}
 
 export const actions = {
   default: async ({ cookies, request, getClientAddress }) => {
@@ -34,7 +41,7 @@ export const actions = {
     )
       return fail(400, { issue: 'invalid' as const })
     const chapter = Math.min(parseSpoilerChapter(raw) ?? 0, await horizon(cookies))
-    const result = await analyzeTheory(text, chapter)
+    const result = await analyzeTheory(text, chapter, assistance(form, getClientAddress()))
     if (!result) return fail(400, { issue: 'invalid' as const })
     return { text, result }
   },

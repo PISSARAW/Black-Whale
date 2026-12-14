@@ -3,6 +3,7 @@ export interface Evidence {
   eventId: string
   chapter: number
   href: string
+  links?: { href: string; label: string }[]
   effect: Effect
   reason: { fr: string; en: string }
 }

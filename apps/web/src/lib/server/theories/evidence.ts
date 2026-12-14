@@ -1,7 +1,8 @@
 import { encounterAt, type EncounterPosition } from '@black-whale/world-model'
 import { readerFactsAt } from '../theoryContext'
 import { visiblePeople } from '../warPeople'
-import { citations } from './fans/citations'
+import { loadAbilityVisibility } from '../ability-visibility'
+import { citations, type Citation } from './fans/citations'
 import { worldScenes } from '../worldScenes'
 import { assessClaim, assessTheory, type Evidence } from './plausibility'
 import type { registryAt } from './registry'
@@ -14,7 +15,7 @@ type SpatialRule = {
   proximity: 'opportunity' | 'required'
   reason: Evidence['reason']
 }
-type Rule = Pick<Evidence, 'eventId' | 'effect' | 'reason'> | SpatialRule
+type Rule = Citation | SpatialRule
 
 // Keys bind an interpretation to a specific revision. Never send this table to the client.
 const rules = new Map<string, Rule[]>([
@@ -109,8 +110,26 @@ async function interpret(rule: Rule, chapter: number, actors: string[]) {
 
 type Scope = {
   chapter: number
+  abilities: Awaited<ReturnType<typeof loadAbilityVisibility>>
   people: Set<string>
   facts: Map<string, Awaited<ReturnType<typeof readerFactsAt>>[number]>
+}
+
+function references(rule: Rule, scope: Scope) {
+  const links: NonNullable<Evidence['links']> = []
+  if (!('effect' in rule)) return links
+  if (rule.since && scope.chapter < rule.since) return
+  for (const id of rule.events ?? []) {
+    const fact = scope.facts.get(id)
+    if (!fact) return
+    links.push({ href: fact.href, label: 'Ch. ' + fact.chapter })
+  }
+  for (const id of rule.abilities ?? []) {
+    const first = scope.abilities.firstVisibleChapter(id)
+    if (first === null || first > scope.chapter) return
+    links.push({ href: '/abilities/' + id, label: scope.abilities.name(id) ?? id })
+  }
+  return links
 }
 
 async function evidenceFor(key: string, claim: Claim, scope: Scope) {
@@ -120,9 +139,17 @@ async function evidenceFor(key: string, claim: Claim, scope: Scope) {
   for (const rule of checks) {
     const fact = scope.facts.get(rule.eventId)
     if (!fact) continue
+    const links = references(rule, scope)
+    if (!links) continue
     const result = await interpret(rule, scope.chapter, claim.actors)
     if (!result) continue
+    // Keep earlier context until the complete interpretation is visible.
+    const previous = evidence.findIndex(
+      (item) => item.eventId === fact.eventId && item.effect === 'context',
+    )
+    if (previous >= 0) evidence.splice(previous, 1)
     evidence.push({
+      ...(links.length ? { links } : {}),
       eventId: fact.eventId,
       chapter: fact.chapter,
       href: fact.href,
@@ -146,9 +173,14 @@ async function assessEntry(entry: Entry, scope: Scope) {
 
 export async function evaluateEntries(entries: Entry[], chapter: number) {
   if (!entries.length || !Number.isSafeInteger(chapter) || chapter < 359) return []
-  const [facts, people] = await Promise.all([readerFactsAt(chapter), visiblePeople(chapter)])
+  const [facts, people, abilities] = await Promise.all([
+    readerFactsAt(chapter),
+    visiblePeople(chapter),
+    loadAbilityVisibility(),
+  ])
   const scope: Scope = {
     chapter,
+    abilities,
     people: new Set(people.map((person) => person.id)),
     facts: new Map(facts.map((fact) => [fact.eventId, fact])),
   }

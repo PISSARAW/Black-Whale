@@ -23,7 +23,11 @@ export function ledger(files: Record<string, Lock[]>) {
       if (!Array.isArray(rows)) throw new Error('Invalid forecast file')
       for (const row of rows) {
         const key = row.id + '/' + row.version
-        if (!validKey(row) || seen.has(key) || !path.endsWith('/' + row.chapter + '.json'))
+        if (
+          !validKey(row) ||
+          seen.has(key) ||
+          path.match(/\/(\d+)(?:-[a-z0-9]+)*\.json$/)?.[1] !== String(row.chapter)
+        )
           throw new Error('Invalid forecast key ' + key)
         if (
           !validScore(row.score) ||

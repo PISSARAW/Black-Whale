@@ -5,16 +5,22 @@
   type Props = Omit<ComponentProps<typeof TourScene>, 'nenAvailability'> & {
     active: boolean
     duelling: boolean
+    lighting: 'normal' | 'low' | 'blackout'
   }
 
   let {
     active,
     duelling,
+    lighting,
     tierId = $bindable(),
     position = $bindable(),
     heading = $bindable(),
     currentSpace = $bindable(),
     engaged = $bindable(),
+    unavailable = $bindable(),
+    jumpTo = $bindable(),
+    jumpAt = $bindable(),
+    jumpHeading = $bindable(),
     ...scene
   }: Props = $props()
 
@@ -28,7 +34,6 @@
           action: 'F frappe pendant le duel.',
         }
       : {
-          gyo: 'Gyo exige un adversaire engagé.',
           in: 'In exige un duel dans ce mode.',
           ken: 'Ken exige un adversaire engagé.',
           ko: 'Ko exige une cible de duel.',
@@ -41,13 +46,32 @@
 
 <!-- The opaque briefing needs no WebGL scene competing with its controls. -->
 {#if active}
-  <TourScene
-    {...scene}
-    bind:tierId
-    bind:position
-    bind:heading
-    bind:currentSpace
-    bind:engaged
-    {nenAvailability}
-  />
+  <div
+    class="hunt-render h-full"
+    class:blackout={lighting === 'blackout'}
+    class:low={lighting === 'low'}
+  >
+    <TourScene
+      {...scene}
+      bind:tierId
+      bind:position
+      bind:heading
+      bind:currentSpace
+      bind:engaged
+      bind:unavailable
+      bind:jumpTo
+      bind:jumpAt
+      bind:jumpHeading
+      {nenAvailability}
+    />
+  </div>
 {/if}
+
+<style>
+  .blackout :global(canvas) {
+    filter: brightness(0.5);
+  }
+  .low :global(canvas) {
+    filter: brightness(0.75);
+  }
+</style>

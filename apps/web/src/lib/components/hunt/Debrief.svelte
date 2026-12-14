@@ -32,8 +32,11 @@
       laid: number
       sprung: number
       recovered: number
+      spent?: { player: number; hunter: number }
+      falseTrails?: number
       roomName: (spaceId: string | null) => string
-      arena: Arena
+      stages: { index: number; arena: Arena; title: string }[]
+      progress: { completed: number; total: number; label: string }
     }
     labels: {
       title: string
@@ -88,6 +91,10 @@
 <article class="mx-auto max-w-3xl px-6 py-10 text-white/80">
   <p class="text-xs uppercase tracking-[0.35em] text-white/40">{labels.title}</p>
   <h2 class="mt-2 text-2xl font-medium text-white">{outcomeLabel}</h2>
+  <p class="mt-2 text-sm">
+    {report.progress.label}
+    {report.progress.completed} / {report.progress.total}
+  </p>
 
   <dl
     class="mt-8 grid grid-cols-2 gap-x-8 gap-y-2 border-y border-white/10 py-4 text-sm sm:grid-cols-3"
@@ -103,9 +110,9 @@
     <dt class="text-white/45">{labels.spent}</dt>
     <dd class="tabular-nums sm:col-span-2">
       {labels.actor.player}
-      {Math.round(spentBy(report.log, 'player'))} ·
+      {Math.round(report.spent?.player ?? spentBy(report.log, 'player'))} ·
       {labels.actor.hunter}
-      {Math.round(spentBy(report.log, 'hunter'))}
+      {Math.round(report.spent?.hunter ?? spentBy(report.log, 'hunter'))}
     </dd>
 
     <dt class="text-white/45">{labels.remaining}</dt>
@@ -126,15 +133,24 @@
     log={report.log}
     clock={report.clock}
     outcome={report.outcome}
+    spent={report.spent}
+    falseTrails={report.falseTrails}
     labels={trajectoryLabels.summary}
   />
 
-  <HuntTrajectory
-    arena={report.arena}
-    log={report.log}
-    roomName={report.roomName}
-    labels={{ ...trajectoryLabels, ...labels.actor }}
-  />
+  {#each report.stages as stage (stage.index)}
+    <HuntTrajectory
+      arena={stage.arena}
+      index={stage.index}
+      log={report.log.filter((event) => (event.stage ?? 0) === stage.index)}
+      roomName={report.roomName}
+      labels={{
+        ...trajectoryLabels,
+        title: trajectoryLabels.title + ' · ' + stage.title,
+        ...labels.actor,
+      }}
+    />
+  {/each}
 
   <h3 class="mt-10 text-xs uppercase tracking-[0.35em] text-white/40">{labels.journal}</h3>
 

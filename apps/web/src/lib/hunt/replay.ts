@@ -8,6 +8,7 @@ export const HUNT_REPLAY_VERSION = 3 as const
 export interface RecordedHuntAction {
   at: number
   action: HuntAction
+  stage?: number
 }
 export interface HuntReplayV3 {
   schemaVersion: typeof HUNT_REPLAY_VERSION
@@ -18,6 +19,7 @@ export interface HuntReplayV3 {
   hunter: HunterProfileId
   actions: RecordedHuntAction[]
   checksum: string
+  duration?: number
 }
 
 type ReplayBody = Omit<HuntReplayV3, 'checksum'>
@@ -38,6 +40,18 @@ export function encodeReplay(replay: HuntReplayV3): string {
   return toBase64Url(JSON.stringify(replay))
 }
 
+export function recordReplayAction(replay: HuntReplayV3, entry: RecordedHuntAction): void {
+  replay.actions.push(cloneAction(entry))
+}
+
+export function writeLastReplay(storage: Storage, key: string, replay: HuntReplayV3): void {
+  try {
+    storage.setItem(key, encodeReplay(createReplay(withoutChecksum(replay))))
+  } catch {
+    // The run remains recorded in the campaign if there is no space for a replay.
+  }
+}
+
 export function decodeReplay(encoded: string): HuntReplayV3 | null {
   try {
     const parsed = JSON.parse(fromBase64Url(encoded)) as HuntReplayV3
@@ -55,7 +69,7 @@ function withoutChecksum(replay: HuntReplayV3): ReplayBody {
 }
 
 function cloneAction(entry: RecordedHuntAction): RecordedHuntAction {
-  return { at: entry.at, action: structuredClone(entry.action) }
+  return { ...entry, action: structuredClone(entry.action) }
 }
 
 function checksum(body: ReplayBody): string {

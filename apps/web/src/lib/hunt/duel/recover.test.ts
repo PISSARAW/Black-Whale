@@ -17,6 +17,7 @@ function duelIn(spaceId: string | null, available = 20): DuelState {
     player: poolOf(available, ENTRAVE_COST),
     hunter: fullPool(),
     spaceId,
+    playerPosition: [0, 0],
   })
 }
 

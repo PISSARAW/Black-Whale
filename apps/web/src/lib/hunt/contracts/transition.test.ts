@@ -33,7 +33,7 @@ describe('continuous contract transitions', () => {
     expect(carried.log).toHaveLength(previous.log.length)
   })
 
-  it('keeps placed aura committed at its physical terrain', () => {
+  it('abandons placements behind a one-way crossing and restores capacity', () => {
     const previous = huntReducer(
       initialHuntState({
         playerAt: { position: [0, 0], spaceId: 'a' },
@@ -46,7 +46,8 @@ describe('continuous contract transitions', () => {
     const carried = carryIntoStage(previous, setup('b'))
     expect(carried.ledger.placements).toHaveLength(1)
     expect(carried.ledger.placements[0].terrain).toBe('tserriednich')
-    expect(carried.ledger.pool).toEqual({ available: 75, committed: 25 })
+    expect(carried.ledger.placements[0].state).toBe('abandoned')
+    expect(carried.ledger.pool).toEqual({ available: 75, committed: 0 })
   })
 
   it('keeps physical evidence from earlier zones', () => {

@@ -30,7 +30,7 @@ export function canCharge(duelist: DuelistState): boolean {
     !duelist.zetsu &&
     duelist.ko === null &&
     canStrike(duelist) &&
-    duelist.pool.available >= KO_COST
+    duelist.pool.available > KO_COST
   )
 }
 

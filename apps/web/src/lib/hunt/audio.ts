@@ -1,7 +1,18 @@
 import { hatsuAudioGraph } from '$lib/audio/ambient'
+import { isOver } from './outcome'
+import type { HuntState } from './state'
 
 export type HuntCue =
-  'en' | 'nen' | 'bungee-gum' | 'parallel-future' | 'dowsing-chain' | 'trap' | 'contact' | 'outcome'
+  | 'step'
+  | 'diversion'
+  | 'en'
+  | 'nen'
+  | 'bungee-gum'
+  | 'parallel-future'
+  | 'dowsing-chain'
+  | 'trap'
+  | 'contact'
+  | 'outcome'
 
 let muted = true
 let volume = 0.35
@@ -24,7 +35,7 @@ export async function enableHuntAudio(): Promise<void> {
 
 export function closeHuntAudio(): void {}
 
-export function playHuntCue(cue: HuntCue): void {
+export function playHuntCue(cue: HuntCue, strength = 1): void {
   const graph = hatsuAudioGraph()
   if (!graph || muted || graph.context.state !== 'running') return
   const now = graph.context.currentTime
@@ -35,7 +46,7 @@ export function playHuntCue(cue: HuntCue): void {
   oscillator.frequency.setValueAtTime(frequency, now)
   oscillator.frequency.exponentialRampToValueAtTime(Math.max(40, frequency * 0.72), now + duration)
   gain.gain.setValueAtTime(0.0001, now)
-  gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, volume * 0.12), now + 0.015)
+  gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, volume * strength * 0.12), now + 0.015)
   gain.gain.exponentialRampToValueAtTime(0.0001, now + duration)
   oscillator.connect(gain).connect(graph.muffle)
   oscillator.start(now)
@@ -44,6 +55,10 @@ export function playHuntCue(cue: HuntCue): void {
 
 export function huntCueSignature(cue: HuntCue): [number, number, OscillatorType] {
   switch (cue) {
+    case 'step':
+      return [88, 0.11, 'triangle']
+    case 'diversion':
+      return [540, 0.26, 'triangle']
     case 'en':
       return [180, 0.7, 'sine']
     case 'nen':
@@ -60,5 +75,27 @@ export function huntCueSignature(cue: HuntCue): [number, number, OscillatorType]
       return [75, 0.8, 'sawtooth']
     case 'outcome':
       return [240, 1.1, 'triangle']
+  }
+}
+
+export function playHuntTick(before: HuntState, game: HuntState): void {
+  if (
+    game.hunter.royal &&
+    game.feedback.footsteps &&
+    !game.duel &&
+    Math.floor(game.clock / 0.44) > Math.floor(before.clock / 0.44)
+  )
+    playHuntCue('step', game.feedback.footsteps.nearness)
+  if (
+    game.diversionAt !== undefined &&
+    before.clock < game.diversionAt &&
+    game.clock >= game.diversionAt
+  )
+    playHuntCue('diversion')
+  if (!before.duel && game.duel) playHuntCue('contact')
+  if (!isOver(before.outcome) && isOver(game.outcome)) playHuntCue('outcome')
+  for (const event of game.log.slice(before.log.length)) {
+    if (event.kind === 'feltEn') playHuntCue('en')
+    if (event.kind === 'sprungEntrave') playHuntCue('trap')
   }
 }

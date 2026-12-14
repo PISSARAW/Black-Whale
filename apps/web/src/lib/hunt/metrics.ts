@@ -11,6 +11,7 @@ export interface HuntRunMetrics {
   entravesSprung: number
   inspections: number
   falseTrails: number
+  contacts?: number
   roomsVisited: number
   playerAuraSpent: number
   hunterAuraSpent: number
@@ -27,12 +28,13 @@ export function measureRun(
     schemaVersion: 1,
     duration,
     outcome,
-    enSweeps: countOf(log, 'sweptEn'),
+    enSweeps: log.filter(({ actor, kind }) => actor === 'player' && kind === 'sweptEn').length,
     hatsuUses: countOf(log, 'usedHatsu'),
     entravesLaid: countOf(log, 'laidEntrave'),
     entravesSprung: countOf(log, 'sprungEntrave'),
     inspections: countOf(log, 'inspected'),
-    falseTrails: countOf(log, 'lostTheTrail'),
+    falseTrails: log.filter(({ confirmedTrail }) => confirmedTrail).length,
+    contacts: countOf(log, 'duelOpened'),
     roomsVisited: new Set(movementsIn(log, 'player').map((event) => event.where)).size,
     playerAuraSpent: Math.max(0, spentBy(log, 'player')),
     hunterAuraSpent: Math.max(0, spentBy(log, 'hunter')),

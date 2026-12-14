@@ -11,9 +11,11 @@
   import '$lib/components/game/mode-hud.css'
   import { HUNT_PAGE_KEYS } from '$lib/hunt/manualControls'
   import AuraOverlay from './AuraOverlay.svelte'
+  import AuraGauge from './AuraGauge.svelte'
   import { BODY_ZONES, type BodyZone, type DuelState } from '$lib/hunt/duel/state'
   import { STRIKE_THRESHOLD } from '$lib/hunt/duel/ryu'
   import { canCharge } from '$lib/hunt/duel/ko'
+  import { huntTime } from '$lib/hunt/presentation'
 
   interface Props {
     duel: DuelState
@@ -53,8 +55,11 @@
     onKo: () => void
     onBreakAway: () => void
     onRecover: () => void
-    arenaLabel: string
-    onArena: () => void
+    auraLabels: { aura: string; available: string; committed: string }
+    helpLabel: string
+    clockLabel: string
+    remaining: number
+    onHelp: () => void
   }
 
   let {
@@ -69,8 +74,11 @@
     onKo,
     onBreakAway,
     onRecover,
-    arenaLabel,
-    onArena,
+    auraLabels,
+    helpLabel,
+    clockLabel,
+    remaining,
+    onHelp,
   }: Props = $props()
 
   let forward = $derived(duel.player.attack >= STRIKE_THRESHOLD)
@@ -122,6 +130,11 @@
     class="mode-hud-surface duel-console pointer-events-auto absolute inset-x-3 bottom-3 mx-auto max-w-[38rem] overflow-y-auto p-2 sm:bottom-6 sm:p-3 mb-[env(safe-area-inset-bottom)]"
     aria-label={labels.title}
   >
+    <div class="mb-2 flex items-center gap-2">
+      <AuraGauge pool={duel.player.pool} zetsu={duel.player.zetsu} labels={auraLabels} />
+      <time class="tabular-nums" aria-label={clockLabel}>{huntTime(remaining)}</time>
+      <button class="mode-hud-button shrink-0" onclick={onHelp}>{helpLabel}</button>
+    </div>
     <div class="grid grid-cols-4 gap-1.5" aria-label={labels.action.guard}>
       {#each BODY_ZONES as zone, index (zone)}
         <button
@@ -174,7 +187,12 @@
     </div>
 
     <div class="mt-1.5 grid grid-cols-2 gap-1.5">
-      <button class="mode-hud-button" aria-pressed={duel.player.zetsu} onclick={onBreakAway}>
+      <button
+        class="mode-hud-button"
+        aria-pressed={duel.player.zetsu}
+        disabled={duel.escapeAllowed === false}
+        onclick={onBreakAway}
+      >
         <kbd>X</kbd>{labels.action.breakAway}
       </button>
       {#if canRecover}
@@ -188,9 +206,6 @@
         </button>
       {/if}
     </div>
-    <button class="mode-hud-button arena mt-1.5 w-full" onclick={onArena}>
-      {arenaLabel}
-    </button>
   </section>
 </div>
 
@@ -205,9 +220,6 @@
   .duel-console button {
     min-height: 2.5rem;
     padding-inline: 0.3rem;
-  }
-  .arena {
-    color: #efce88;
   }
   @media (pointer: coarse) {
     .duel-console button {

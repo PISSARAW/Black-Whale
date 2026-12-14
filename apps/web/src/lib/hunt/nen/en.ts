@@ -40,6 +40,7 @@ export interface SweepRequest {
   origin: Vec2
   caster: NenState
   bodies: readonly EnBody[]
+  radius?: number
 }
 
 /**
@@ -59,7 +60,10 @@ export function sweepEn(
   // `detectWithEn`, not a second radius loop written here: the hunt sets the
   // radius and the price, the engine decides what twenty metres of En finds.
   const detections = detectWithEn(
-    { at: request.origin, nen: { ...engineStateOf(request.caster), en: { radius: EN_RADIUS } } },
+    {
+      at: request.origin,
+      nen: { ...engineStateOf(request.caster), en: { radius: request.radius ?? EN_RADIUS } },
+    },
     request.bodies.map((body) => ({
       id: body.id,
       at: body.position,

@@ -8,7 +8,14 @@
  * zone keys on the floor: the guard could only be set by clicking.
  */
 import type { RyuSetting } from './ryu'
-import type { BodyZone } from './state'
+import { BODY_ZONES, type BodyZone } from './state'
+
+export function duelRyuKey(code: string, attack: number): RyuSetting | null {
+  if (code === 'Equal') return { attack: Math.min(1, attack + 0.1) }
+  if (code === 'Minus') return { attack: Math.max(0, attack - 0.1) }
+  const guard = /^Digit[1-4]$/.test(code) ? BODY_ZONES[Number(code.at(-1)) - 1] : undefined
+  return guard ? { guard } : null
+}
 
 const ZONE_OF: Record<string, BodyZone> = {
   head: 'head',

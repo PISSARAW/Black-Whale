@@ -48,7 +48,11 @@ describe('an entrave waiting in the room — T4.1', () => {
   })
 
   it('springs on the way in: the hunter starts the duel held', () => {
-    const { duel } = openDuel(ledgerWith(['salon']), { hunterPool: fullPool(), spaceId: 'salon' })
+    const { duel } = openDuel(ledgerWith(['salon']), {
+      hunterPool: fullPool(),
+      spaceId: 'salon',
+      hunterAt: { position: [0, 0], spaceId: 'salon' },
+    })
     expect(duel.hunter.held).toBe(ENTRAVE_HOLD)
   })
 
@@ -60,14 +64,22 @@ describe('an entrave waiting in the room — T4.1', () => {
   it('spends the entrave and hands its ceiling back to the player', () => {
     const before = ledgerWith(['salon'])
     expect(before.pool).toEqual({ available: 75, committed: 25 })
-    const { duel, ledger, sprung } = openDuel(before, { hunterPool: fullPool(), spaceId: 'salon' })
+    const { duel, ledger, sprung } = openDuel(before, {
+      hunterPool: fullPool(),
+      spaceId: 'salon',
+      hunterAt: { position: [0, 0], spaceId: 'salon' },
+    })
     expect(sprung).toHaveLength(1)
     expect(ledger.pool).toEqual({ available: 75, committed: 0 })
     expect(duel.player.pool.committed).toBe(0)
   })
 
   it('is felt: the first blow of the duel lands, where against an intact hunter it would not', () => {
-    const prepared = openDuel(ledgerWith(['salon']), { hunterPool: fullPool(), spaceId: 'salon' })
+    const prepared = openDuel(ledgerWith(['salon']), {
+      hunterPool: fullPool(),
+      spaceId: 'salon',
+      hunterAt: { position: [0, 0], spaceId: 'salon' },
+    })
     const bare = openDuel(
       { pool: fullPool(), placements: [] },
       {
@@ -89,7 +101,11 @@ describe('an entrave waiting in the room — T4.1', () => {
 
 describe('the hold running down', () => {
   it('counts towards zero and stops there', () => {
-    const { duel } = openDuel(ledgerWith(['salon']), { hunterPool: fullPool(), spaceId: 'salon' })
+    const { duel } = openDuel(ledgerWith(['salon']), {
+      hunterPool: fullPool(),
+      spaceId: 'salon',
+      hunterAt: { position: [0, 0], spaceId: 'salon' },
+    })
     let state = duel
     for (let tick = 0; tick < 10; tick += 1) state = tickHolds(state, 1)
     expect(state.hunter.held).toBe(0)
@@ -108,10 +124,13 @@ describe('the hold running down', () => {
 })
 
 describe('what the junction leaves on the floor', () => {
-  it('springs one entrave, not every one in the room — a hold does not stack', () => {
-    const { sprung, ledger } = openDuel(ledgerWith(['salon', 'salon']), {
+  it('leaves an entrave outside the radius in the room', () => {
+    const before = ledgerWith(['salon', 'salon'])
+    before.placements[1].position = [4, 0]
+    const { sprung, ledger } = openDuel(before, {
       hunterPool: fullPool(),
       spaceId: 'salon',
+      hunterAt: { position: [0, 0], spaceId: 'salon' },
     })
     expect(sprung.map((p) => p.id)).toEqual(['e0'])
     expect(entravesInRoom(ledger.placements, 'salon').map((p) => p.id)).toEqual(['e1'])
@@ -120,15 +139,23 @@ describe('what the junction leaves on the floor', () => {
   it('steps over one he has spotted, as he does during the hunt', () => {
     const before = ledgerWith(['salon'])
     const spotted = { ...before, placements: before.placements.map((p) => ({ ...p, seen: true })) }
-    const { duel, sprung } = openDuel(spotted, { hunterPool: fullPool(), spaceId: 'salon' })
+    const { duel, sprung } = openDuel(spotted, {
+      hunterPool: fullPool(),
+      spaceId: 'salon',
+      hunterAt: { position: [0, 0], spaceId: 'salon' },
+    })
     expect(sprung).toEqual([])
     expect(duel.hunter.held).toBe(0)
   })
 
   it('leaves what did not spring to be taken back mid-duel — T4.3 through the junction', () => {
-    const { duel, ledger } = openDuel(ledgerWith(['salon', 'salon']), {
+    const before = ledgerWith(['salon', 'salon'])
+    before.placements[1].position = [4, 0]
+    const { duel, ledger } = openDuel(before, {
       hunterPool: fullPool(),
       spaceId: 'salon',
+      hunterAt: { position: [0, 0], spaceId: 'salon' },
+      playerPosition: [4, 0],
     })
     const taken = recoverInDuel(ledger, duel)
     expect(taken.recovered).toEqual(['e1'])

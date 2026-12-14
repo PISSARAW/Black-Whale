@@ -84,8 +84,11 @@ export interface HuntHatsuState {
   window: number
   /** A prediction names an intended room, not the hunter's true position. */
   forecastSpaceId: string | null
+  forecastAt?: number
   /** Dowsing returns a probable direction and never a room. */
   probableBearing: Vec2 | null
+  checkedAt?: number
+  dowsingSpaceId?: string
 }
 
 export function initialHatsu(id: HuntHatsuId = DEFAULT_HUNT_HATSU): HuntHatsuState {

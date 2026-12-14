@@ -13,8 +13,9 @@
  * no doors sealed by fiat — the player is stopped by the bulkheads the
  * reconstruction already draws, using the same collision the tour walks with.
  */
-import { theShip } from '../tour/blueprint'
-import type { Doorway, Space, WallSegment } from '../tour/types'
+import { theShip, type Ship, type TierPlan } from '../tour/blueprint'
+import { blocksTheFloor, structureFootprint } from '../tour/geometry'
+import type { Doorway, Space, Vec2, WallSegment } from '../tour/types'
 
 export type HuntTerrainId = 'tserriednich' | 'tubeppa' | 'woble'
 
@@ -69,6 +70,7 @@ export interface Arena {
   spaces: Space[]
   walls: WallSegment[]
   doorways: Doorway[]
+  solids?: Vec2[][]
 }
 
 /**
@@ -82,22 +84,59 @@ export function huntTerrain(id: HuntTerrainId): HuntTerrain {
 
 export function buildArena(id: HuntTerrainId = DEFAULT_HUNT_TERRAIN): Arena {
   const terrain = huntTerrain(id)
-  const plan = theShip().plans.get(terrain.tierId)
-  if (!plan) throw new Error(`Arena tier ${terrain.tierId} is not in the blueprint`)
-
-  const spaces = plan.spaces.filter((space) => space.provenance === 'panel')
+  const { spaces, walls, doorways, structures } = huntPlan(theShip(), terrain.tierId)
   if (spaces.length !== terrain.attestedRoomCount) {
     throw new Error(
       `Arena expects ${terrain.attestedRoomCount} attested spaces, found ${spaces.length}`,
     )
   }
 
+  assertContiguous(spaces, doorways)
+  const solids = structures.filter(blocksTheFloor).map(structureFootprint)
+  return { id: terrain.id, tierId: terrain.tierId, spaces, walls, doorways, solids }
+}
+
+// Keep the approaches to Woble's dining doors open at walking width during the hunt.
+const STOWED_CHAIRS = new Set([
+  'tier-1-royal-residential-sector-room-1014-dining-chair-minus-1-1',
+  'tier-1-royal-residential-sector-room-1014-dining-chair-minus-1-2',
+  'tier-1-royal-residential-sector-room-1014-dining-chair-1-2',
+])
+
+function huntPlan(ship: Ship, tierId: string): TierPlan {
+  const plan = ship.plans.get(tierId)
+  if (!plan) throw new Error(`Arena tier ${tierId} is not in the blueprint`)
+  const spaces = plan.spaces.filter((space) => space.provenance === 'panel')
   const ids = new Set(spaces.map((space) => space.id))
   const doorways = plan.doorways.filter((door) => ids.has(door.a) && ids.has(door.b))
-  const walls = plan.walls.filter((wall) => keepsWall(wall, ids, doorways))
+  const boundaries = plan.doorways.flatMap(({ a, b, start, end }) => {
+    if (ids.has(a) === ids.has(b)) return []
+    return [{ spaceId: ids.has(a) ? a : b, start, end }]
+  })
+  const structures = plan.structures.filter(
+    ({ id, spaceId }) => ids.has(spaceId) && !STOWED_CHAIRS.has(id),
+  )
+  const walls = plan.walls.filter(
+    (wall) =>
+      keepsWall(wall, ids, doorways) && (!wall.structureId || !STOWED_CHAIRS.has(wall.structureId)),
+  )
+  return { ...plan, spaces, structures, doorways, walls: [...walls, ...boundaries] }
+}
 
-  assertContiguous(spaces, doorways)
-  return { id: terrain.id, tierId: terrain.tierId, spaces, walls, doorways }
+export function huntShip(): Ship {
+  const ship = theShip()
+  const plans = new Map(ship.plans)
+  for (const { tierId } of HUNT_TERRAINS) plans.set(tierId, huntPlan(ship, tierId))
+  const spaces = new Map(
+    [...plans.values()].flatMap((plan) => plan.spaces.map((space) => [space.id, space] as const)),
+  )
+  return {
+    ...ship,
+    plans,
+    spaces,
+    links: [],
+    structures: [...plans.values()].flatMap(({ structures }) => structures),
+  }
 }
 
 /**

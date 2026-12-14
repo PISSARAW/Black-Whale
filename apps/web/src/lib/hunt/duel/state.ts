@@ -58,6 +58,7 @@ export interface DuelistState {
 }
 
 export interface DuelState {
+  escapeAllowed?: boolean
   player: DuelistState
   hunter: DuelistState
   clock: number

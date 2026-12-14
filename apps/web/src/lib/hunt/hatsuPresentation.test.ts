@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { initialHuntState, huntReducer } from './state'
-import { hatsuFlash, PARALLEL_FUTURE_TINT, presentHatsu } from './hatsuPresentation'
+import { hatsuFlash, huntEntraves, PARALLEL_FUTURE_TINT, presentHatsu } from './hatsuPresentation'
+import { huntShip } from './arena'
 
 const game = (hatsu: 'bungee-gum' | 'parallel-future' | 'dowsing-chain' = 'bungee-gum') =>
   initialHuntState({
@@ -12,8 +13,10 @@ const game = (hatsu: 'bungee-gum' | 'parallel-future' | 'dowsing-chain' = 'bunge
 
 describe('Hunt Hatsu presentation through TourScene', () => {
   it('projects live Bungee Gum placements as native gum traps', () => {
-    const laid = huntReducer(game(), { type: 'LAY' })
-    expect(presentHatsu(laid).world.gumTraps).toEqual([laid.player.spaceId])
+    const plan = huntShip().plans.get('interior-room-1004')!
+    const player = { ...game().player, spaceId: plan.spaces[0].id, position: [-2, 1] as const }
+    const laid = huntReducer({ ...game(), player }, { type: 'LAY' })
+    expect(huntEntraves(laid, plan)).toMatchObject([{ kind: 'gum', at: [-2, 1] }])
   })
 
   it('raises and aims the native Dowsing Chain after a successful reading', () => {

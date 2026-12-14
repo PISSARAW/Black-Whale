@@ -41,6 +41,8 @@ export interface TelemetryEvent {
   cost: number
   /** The room it happened in, when that is part of the record. */
   where: string | null
+  stage?: number
+  confirmedTrail?: boolean
 }
 
 /**
@@ -55,13 +57,24 @@ export interface Entry {
   kind: TelemetryKind
   cost?: number
   where?: string | null
+  stage?: number
+  confirmedTrail?: boolean
 }
 
 export function record(log: readonly TelemetryEvent[], at: number, entry: Entry): TelemetryEvent[] {
-  if (log.length >= JOURNAL_LIMIT) return [...log]
+  if (log.length >= JOURNAL_LIMIT && entry.stage === undefined) return [...log]
+  const stage = entry.stage ?? log.at(-1)?.stage
   return [
-    ...log,
-    { at, actor: entry.actor, kind: entry.kind, cost: entry.cost ?? 0, where: entry.where ?? null },
+    ...log.slice(Math.max(0, log.length + 1 - JOURNAL_LIMIT)),
+    {
+      at,
+      actor: entry.actor,
+      kind: entry.kind,
+      cost: entry.cost ?? 0,
+      where: entry.where ?? null,
+      ...(stage === undefined ? {} : { stage }),
+      ...(entry.confirmedTrail ? { confirmedTrail: true } : {}),
+    },
   ]
 }
 

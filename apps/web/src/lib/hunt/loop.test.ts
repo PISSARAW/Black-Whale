@@ -15,6 +15,7 @@ import { interiorPoint } from '../tour/geometry'
 import { GAME_LENGTH, playerWon } from './outcome'
 import { initialDuelState } from './duel/state'
 import { initialBelief } from './hunter/belief'
+import { roomAnchor } from './walkable'
 
 const arena = buildArena()
 const graph = buildNavGraph(arena)
@@ -97,6 +98,17 @@ describe('regeneration', () => {
   })
 })
 
+function audibleRoom(): HuntState {
+  const room = rooms.find((id) => id.endsWith('-living'))!
+  const state = game(room, room)
+  const [x, z] = centreOf(room)
+  return {
+    ...state,
+    player: { ...state.player, atRest: false, position: roomAnchor(arena, room, [x + 0.2, z]) },
+    hunter: { ...state.hunter, position: roomAnchor(arena, room, [x + 2.7, z]) },
+  }
+}
+
 describe('what the hunter is allowed to know — invariant I5', () => {
   it('never identifies a player in Zetsu, however often he sweeps', () => {
     // Zetsu is not invisibility: the body still displaces the field, so a sweep
@@ -104,7 +116,11 @@ describe('what the hunter is allowed to know — invariant I5', () => {
     // comes back with is a reading — so the belief is never sharp, and nothing
     // is ever written down as having been believed.
     let state = huntReducer(game(rooms[0], rooms[rooms.length - 1]), { type: 'ZETSU' })
-    state = { ...state, player: { ...state.player, atRest: true } }
+    state = {
+      ...state,
+      player: { ...state.player, atRest: true },
+      hunter: { ...state.hunter, mode: 'listen', listening: 121 },
+    }
     const after = run(state, 120)
     expect(after.log.filter((event) => event.kind === 'believed')).toEqual([])
     expect(after.hunter.belief.sharp).toBe(false)
@@ -126,22 +142,16 @@ describe('what the hunter is allowed to know — invariant I5', () => {
   })
 
   it('hears footsteps in the room he is in, and believes them without seeing', () => {
-    let state = sameRoom()
-    state = huntReducer(state, { type: 'ZETSU' })
+    let state = huntReducer(audibleRoom(), { type: 'ZETSU' })
     state = huntReducer(state, { type: 'WALKED', player: { atRest: false } })
-    const after = run(state, 1)
+    const after = updateHunt(state, world)
     expect(after.hunter.belief.from).toBe('sound')
     expect(after.hunter.belief.sharp).toBe(false)
   })
 
   it('turns footsteps into a room-scale clue rather than copying the exact position', () => {
-    let state = sameRoom()
+    const state = audibleRoom()
     const centre = graph.centers.get(state.player.spaceId!)!
-    state = {
-      ...state,
-      player: { ...state.player, position: [centre[0] + 2, centre[1]], atRest: false },
-      hunter: { ...state.hunter, position: [centre[0] + 6, centre[1]] },
-    }
     const after = updateHunt(state, world)
     expect(after.hunter.belief.at).toEqual(centre)
     expect(after.hunter.belief.at).not.toEqual(state.player.position)
@@ -212,12 +222,14 @@ describe('misdirection', () => {
               sharp: false,
               age: 0,
               confidence: 0.55,
+              trailId: 'player-footstep',
             },
           ],
         },
       },
     }
-    expect(updateHunt(misled, world).log.some((event) => event.kind === 'lostTheTrail')).toBe(true)
+    const searched = run(misled, 3)
+    expect(searched.misdirections).toEqual(['player-footstep'])
   })
 })
 
@@ -333,4 +345,34 @@ describe('the endings', () => {
     const over = { ...game(), outcome: 'timeUp' as const }
     expect(updateHunt(over, world)).toBe(over)
   })
+})
+
+it('lets a rupture return control before another contact can open', () => {
+  const before = updateHunt(touching(sameRoom()), world)
+  const hiding = huntReducer(before, { type: 'DUEL', action: { type: 'ZETSU', on: true } })
+  let state = hiding
+  for (let frame = 0; frame < 60 * 6 && state.duel; frame++) state = updateHunt(state, world)
+  expect(state.player.nen).toBe('zetsu')
+  expect(state.duel).toBeNull()
+  expect(updateHunt(state, world).duel).toBeNull()
+})
+
+it('starts a warned duel only after uninterrupted proximity', () => {
+  const before = touching(sameRoom())
+  const warnedWorld = { ...world, dt: 0.5, contactWarningSeconds: 2 }
+  const muted = { ...before, hunter: { ...before.hunter, held: 20 } }
+  const warning = updateHunt(muted, warnedWorld)
+  expect(warning.contactPressure).toBe(0.5)
+  expect(warning.duel).toBeNull()
+  const apart = updateHunt(
+    { ...warning, player: { ...warning.player, spaceId: null } },
+    warnedWorld,
+  )
+  expect(apart.contactPressure).toBe(0)
+  let current = { ...apart, player: warning.player }
+  for (let tick = 0; tick < 3; tick++) {
+    current = updateHunt(current, warnedWorld)
+    expect(current.duel).toBeNull()
+  }
+  expect(updateHunt(current, warnedWorld).duel).not.toBeNull()
 })

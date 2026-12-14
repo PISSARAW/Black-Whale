@@ -8,6 +8,8 @@ export function explainRun(metrics: HuntRunMetrics): RunInsight[] {
   if (metrics.enSweeps + metrics.hatsuUses > 1) insights.push('informed')
   if (metrics.falseTrails > 0) insights.push('misdirected')
   if (metrics.playerAuraSpent < metrics.hunterAuraSpent) insights.push('conserved')
-  if (metrics.entravesLaid === 0 && metrics.hatsuUses === 0) insights.push('unprepared')
+  const metHunter = (metrics.contacts ?? 0) > 0 || metrics.outcome === 'caught'
+  if (metHunter && metrics.entravesLaid + metrics.hatsuUses + metrics.falseTrails === 0)
+    insights.push('unprepared')
   return insights
 }

@@ -5,6 +5,16 @@ export type { FighterSoundProfile, HatsuVoice, SoundMaterial } from './profileTy
 
 /** Authored voices for the entire roster; no generated identity hashes. */
 export const FIGHTER_SOUNDS: Readonly<Record<FighterId, FighterSoundProfile>> = {
+  gon: score([
+    'flesh',
+    'growth',
+    150,
+    [0, 3, 7, 12],
+    1.05,
+    145,
+    0.11,
+    'Souffle bref et impact de Renforcement',
+  ]),
   kurapika: score([
     'steel',
     'chain',

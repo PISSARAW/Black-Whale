@@ -55,6 +55,7 @@ services:
       PORT: '3000'
       HOST: 0.0.0.0
       ORIGIN: https://${DOMAIN:?Set DOMAIN in .env.production}
+      GREED_ISLAND_ORIGIN: ${GREED_ISLAND_ORIGIN:-https://greed-island.${DOMAIN}}
       # Caddy is the single hop in front of this container, so the last entry of
       # X-Forwarded-For is the real client. Without these two, every request
       # appears to come from the Docker bridge address.

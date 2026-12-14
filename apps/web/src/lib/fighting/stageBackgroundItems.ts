@@ -1,7 +1,7 @@
 import type { Group } from 'three'
 import { humanProfile } from '../tour/humanProfiles'
 import { sceneryBox, type SceneryKit } from './stageKit'
-import { fightStage, type FightStageId } from './stages'
+import { fightStage, type CatalogueFightStageId } from './stages'
 import { backgroundArt } from './stageBackgroundArt'
 import { buildBackgroundAudience } from './stageBackgroundSpectators'
 import { backgroundModelKit, buildBackgroundProp } from './stageBackgroundProps'
@@ -23,7 +23,7 @@ export interface BackgroundPart {
   dispose: () => void
 }
 interface ItemContext {
-  stageId: FightStageId
+  stageId: CatalogueFightStageId
   context: StageBackgroundContext
 }
 type ArtElement = Extract<BackgroundElement, { kind: 'art' }>
@@ -34,7 +34,7 @@ const EVENT_BUILDERS = {
   ...APPARITION_EVENTS,
 } satisfies Record<BackgroundEvent, EventBuilder>
 
-function portrait(stageId: FightStageId) {
+function portrait(stageId: CatalogueFightStageId) {
   const person = STAGE_BACKGROUNDS[stageId].spectators[0]
   const identity = stageId === 'tserriednich-salon' ? 'prince-tserriednich' : person.identity
   const name = stageId === 'tserriednich-salon' ? 'Tserriednich' : person.name
@@ -90,7 +90,11 @@ function pictureBacking(kit: SceneryKit, root: Group, element: ArtElement): void
     }),
   )
 }
-function picture(kit: SceneryKit, element: ArtElement, stageId: FightStageId): BackgroundPart {
+function picture(
+  kit: SceneryKit,
+  element: ArtElement,
+  stageId: CatalogueFightStageId,
+): BackgroundPart {
   const definition = STAGE_BACKGROUNDS[stageId]
   const texture = backgroundArt(kit, {
     image: definition.image,

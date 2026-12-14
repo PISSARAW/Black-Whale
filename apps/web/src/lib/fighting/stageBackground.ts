@@ -45,9 +45,12 @@ export function buildStageBackground(
   const root = new kit.THREE.Group()
   root.name = `stage-background:${stageId}`
   root.userData.decorative = true
-  const parts = STAGE_BACKGROUND_SCENES[stageId].map((element) =>
-    buildBackgroundItem(kit, element, { stageId, context }),
-  )
+  const parts =
+    stageId === 'shiso-prairie'
+      ? []
+      : STAGE_BACKGROUND_SCENES[stageId].map((element) =>
+          buildBackgroundItem(kit, element, { stageId, context }),
+        )
   parts.forEach((part) => root.add(part.root))
   const excitement = backgroundReactions(context)
   let origin: number | undefined

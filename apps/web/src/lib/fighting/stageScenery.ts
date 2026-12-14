@@ -1,5 +1,6 @@
 import { buildStageBackground } from './stageBackground'
 import type { StageBackgroundContext } from './stageBackgroundTypes'
+import { buildShisoPrairie } from './stageShisoPrairie'
 import { buildHeavensArenaScenery } from './stageHeavensArena'
 import type { FightScenery, SceneryKit } from './stageKit'
 import { fightStage, type FightStageId } from './stages'
@@ -83,6 +84,7 @@ async function buildBaseScenery(
   context: StageBackgroundContext,
 ): Promise<FightScenery> {
   const stage = fightStage(stageId)
+  if (stage.kind === 'prairie') return buildShisoPrairie(kit)
   if (stage.kind === 'heavens-arena') return buildHeavensArenaScenery(kit, context)
   if (stage.kind === 'ship-room' && stage.spaceId) {
     const { buildShipRoomScenery } = await import('./stageShipRoom')

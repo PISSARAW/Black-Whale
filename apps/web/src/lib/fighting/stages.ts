@@ -8,7 +8,7 @@
  */
 import { SHIP_ROOM_STAGES, type ShipRoomStageId } from './stageCatalogue'
 
-export type FightStageId =
+export type CatalogueFightStageId =
   | ShipRoomStageId
   | 'whale-hold'
   | 'heavens-arena'
@@ -20,10 +20,12 @@ export type FightStageId =
   | 'princes-burial-chamber'
   | 'heilly-hideout'
 
-export type FightStageKind = 'hold' | 'heavens-arena' | 'ship-room'
+export type FightStageId = CatalogueFightStageId | 'shiso-prairie'
 
-export interface FightStageDefinition {
-  id: FightStageId
+export type FightStageKind = 'hold' | 'heavens-arena' | 'ship-room' | 'prairie'
+
+export interface FightStageDefinition<Id extends FightStageId = FightStageId> {
+  id: Id
   kind: FightStageKind
   /** The blueprint space a `ship-room` stage is raised from. */
   spaceId: string | null
@@ -37,7 +39,7 @@ export interface FightStageDefinition {
 
 export const DEFAULT_FIGHT_STAGE: FightStageId = 'whale-hold'
 
-export const FIGHT_STAGES: readonly FightStageDefinition[] = [
+export const FIGHT_STAGES: readonly FightStageDefinition<CatalogueFightStageId>[] = [
   {
     id: 'whale-hold',
     kind: 'hold',
@@ -131,6 +133,18 @@ export const FIGHT_STAGES: readonly FightStageDefinition[] = [
   ...SHIP_ROOM_STAGES,
 ]
 
+const SHISO_PRAIRIE: FightStageDefinition = {
+  id: 'shiso-prairie',
+  kind: 'prairie',
+  spaceId: null,
+  nameFr: 'Prairie de Shiso',
+  nameEn: 'Shiso meadow',
+  noteFr: 'Terrain d’entraînement de Greed Island.',
+  noteEn: 'Greed Island training ground.',
+  swatch: ['#6c8c42', '#add3de'],
+}
+
 export function fightStage(id: FightStageId): FightStageDefinition {
+  if (id === SHISO_PRAIRIE.id) return SHISO_PRAIRIE
   return FIGHT_STAGES.find((stage) => stage.id === id) ?? FIGHT_STAGES[0]
 }

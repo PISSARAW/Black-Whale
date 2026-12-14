@@ -377,6 +377,24 @@ export const FIGHTING_ROSTER: readonly FighterDefinition[] = [
   ...COMBAT_COMPLETION_ROSTER,
 ] as const
 
+const GON: FighterDefinition = {
+  id: 'gon',
+  modelId: 'gon-freecss',
+  modelRole: 'hunter',
+  name: 'Gon Freecss',
+  titleFr: 'Hunter de Greed Island',
+  titleEn: 'Greed Island Hunter',
+  specialFr: 'Jajanken',
+  specialEn: 'Jajanken',
+  colour: '#328051',
+  accent: '#e4ba54',
+  power: 1.04,
+  speed: 1.08,
+  reach: 6.8,
+  specialRange: 9,
+}
+
 export function fighterDefinition(id: FighterId): FighterDefinition {
+  if (id === GON.id) return GON
   return FIGHTING_ROSTER.find((fighter) => fighter.id === id) ?? FIGHTING_ROSTER[0]
 }

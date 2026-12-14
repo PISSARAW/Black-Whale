@@ -127,6 +127,7 @@ function roundFighter(
 export function nextFightRound(state: FightState): FightState {
   if (state.phase !== 'finished' || state.matchWinner) return state
   const format = fightFormat(state.formatId)
+  if (format.singleBout) return state
   const next = carryMoonlightRound(
     {
       ...state,

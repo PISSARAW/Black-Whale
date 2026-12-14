@@ -8,6 +8,7 @@
   export let language: 'fr' | 'en'
   export let canRematch = true
   export let replay = false
+  export let islandDuel = false
   export let onRematch: () => void
   export let onChoose: () => void
   export let onQuit: () => void
@@ -49,10 +50,16 @@
   <div class="pause-match-actions">
     {#if canRematch && !replay}<button type="button" onclick={onRematch}
         >↻ {fr ? 'Recommencer le duel' : 'Restart match'}</button
-      >{/if}<button type="button" onclick={onChoose}
-      >{fr ? 'Changer les combattants' : 'Change fighters'} <span>↗</span></button
-    ><button type="button" class="quit" onclick={onQuit}
-      >{fr ? 'Quitter vers le menu' : 'Exit to main menu'} <span>→</span></button
+      >{/if}{#if !islandDuel}<button type="button" onclick={onChoose}
+        >{fr ? 'Changer les combattants' : 'Change fighters'} <span>↗</span></button
+      >{/if}<button type="button" class="quit" onclick={onQuit}
+      >{islandDuel
+        ? fr
+          ? 'Retour à Greed Island'
+          : 'Return to Greed Island'
+        : fr
+          ? 'Quitter vers le menu'
+          : 'Exit to main menu'} <span>→</span></button
     >
   </div>
 </section>

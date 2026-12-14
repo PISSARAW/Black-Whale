@@ -76,6 +76,7 @@ import type { FighterMove, FighterMoveset } from './movesetTypes'
 import { canonicalTechniqueAllowed } from './techniqueContracts'
 import { nenFollowupReadiness } from './nenComboReadiness'
 import { capGroundedLinkLoops } from './duelComboDerivedGrammar'
+import { GON_MOVESET } from './gonMoveset'
 import { WAVE_FOUR_MOVESETS_A } from './movesetWaveFourA'
 import { WAVE_FOUR_MOVESETS_B } from './movesetWaveFourB'
 import { ROSTER_FINAL_MOVESETS } from './movesetRosterFinal'
@@ -100,6 +101,7 @@ const WAVE_TWO_MOVESETS = [...WAVE_TWO_MOVESETS_A, ...WAVE_TWO_MOVESETS_B]
 const WAVE_THREE_MOVESETS = [...WAVE_THREE_MOVESETS_A, ...WAVE_THREE_MOVESETS_B]
 const WAVE_FOUR_MOVESETS = [...WAVE_FOUR_MOVESETS_A, ...WAVE_FOUR_MOVESETS_B]
 const ALL_MOVESETS = [
+  GON_MOVESET,
   ...WAVE_ONE_MOVESETS,
   ...WAVE_TWO_MOVESETS,
   ...WAVE_THREE_MOVESETS,

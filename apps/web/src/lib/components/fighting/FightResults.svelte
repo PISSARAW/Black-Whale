@@ -8,6 +8,7 @@
   import './fightResults.css'
   export let state: FightState
   export let language: 'fr' | 'en'
+  export let islandDuel = false
   export let onRematch: () => void
   export let onContinue: () => void
   export let onChoose: () => void
@@ -46,7 +47,7 @@
   <div class="results-panel">
     <header class="results-heading" aria-live="polite">
       <p class="results-eyebrow">
-        CLASH / {state.matchWinner
+        CLASH / {islandDuel || state.matchWinner
           ? fr
             ? 'DUEL TERMINÉ'
             : 'MATCH COMPLETE'
@@ -61,7 +62,7 @@
           >
           {winnerName}
           <small
-            >{state.matchWinner
+            >{islandDuel || state.matchWinner
               ? fr
                 ? 'remporte le duel'
                 : 'wins the match'
@@ -94,26 +95,32 @@
     </div>
     <p class="results-score-label">{fr ? 'Manches remportées' : 'Rounds won'}</p>
     <div class="results-actions">
-      <button
-        bind:this={primary}
-        type="button"
-        class="results-primary"
-        onclick={state.matchWinner ? onRematch : onContinue}
-        ><span aria-hidden="true">{state.matchWinner ? '↻' : '→'}</span>{state.matchWinner
-          ? fr
-            ? 'Rejouer le duel'
-            : 'Play again'
-          : fr
-            ? 'Manche suivante'
-            : 'Next round'}</button
-      >
-      <button type="button" onclick={onChoose}
-        >{fr ? 'Changer de personnage' : 'Change character'}<span aria-hidden="true">↗</span
-        ></button
-      >
-      <button type="button" class="results-menu" onclick={onQuit}
-        >{fr ? 'Revenir au menu' : 'Return to menu'}<span aria-hidden="true">→</span></button
-      >
+      {#if islandDuel}
+        <button bind:this={primary} type="button" class="results-primary" onclick={onQuit}>
+          {fr ? 'Retour à Greed Island' : 'Return to Greed Island'}
+        </button>
+      {:else}
+        <button
+          bind:this={primary}
+          type="button"
+          class="results-primary"
+          onclick={state.matchWinner ? onRematch : onContinue}
+          ><span aria-hidden="true">{state.matchWinner ? '↻' : '→'}</span>{state.matchWinner
+            ? fr
+              ? 'Rejouer le duel'
+              : 'Play again'
+            : fr
+              ? 'Manche suivante'
+              : 'Next round'}</button
+        >
+        <button type="button" onclick={onChoose}
+          >{fr ? 'Changer de personnage' : 'Change character'}<span aria-hidden="true">↗</span
+          ></button
+        >
+        <button type="button" class="results-menu" onclick={onQuit}
+          >{fr ? 'Revenir au menu' : 'Return to menu'}<span aria-hidden="true">→</span></button
+        >
+      {/if}
     </div>
     {#if !drawn}<details class="results-ceremony">
         <summary>{fr ? 'Réplique de victoire' : 'Victory line'}</summary><FightCeremony

@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1377
+Fichiers : 1385
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -3027,6 +3027,10 @@ Fichiers : 1377
 
 - Reconstruction V3 SimulationStore adapter > creates a real rule-compatible branch at the fork
 
+## `apps/web/src/lib/server/shipRoutes.test.ts`
+
+- map travel planner > distinguishes the corridor from the room and respects its first reference
+
 ## `apps/web/src/lib/server/simulation-spoilers.test.ts`
 
 - persisted simulation visibility > keeps hidden history out of the store for a capped reader but allows uncapped reads
@@ -4547,13 +4551,29 @@ Fichiers : 1377
 
 - resolveObservations for one body > keeps events separate and merges repeated accounts without weighting them
 
+## `packages/world-model/test/identity.spec.ts`
+
+- resolving character sightings to original bodies > accepts a natural face and the original occupant
+
+## `packages/world-model/test/nen.spec.ts`
+
+- scene-scoped Nen transit > distinguishes launch, passage, and the later proxy without assuming that both twins cross
+
 ## `packages/world-model/test/positions.spec.ts`
 
 - positionAt > uses the maximum elapsed voyage time, inclusive, and preserves both references
 
+## `packages/world-model/test/routes.spec.ts`
+
+- ship routes > accepts the exact deadline, reverses ordinary passages and cites a route
+
 ## `packages/world-model/test/temporal.spec.ts`
 
 - reader-bounded voyage clock > recomputes bounds before projecting a scene, without exposing future rows or fields
+
+## `packages/world-model/test/topology.spec.ts`
+
+- Black Whale topology > distinguishes the outside, apartment shell and entrance at chapter 363
 
 ## `scripts/combat-reference-compare.test.ts`
 

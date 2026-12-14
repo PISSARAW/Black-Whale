@@ -822,15 +822,23 @@ Entrées analysées : 13
 
 | Symbole | Définition |
 | ------- | ---------- |
+| `BodyIdentity` | `packages/world-model/src/identity.ts:33` |
 | `EvidenceGraph` | `packages/world-model/src/provenance.ts:15` |
 | `EvidenceNode` | `packages/world-model/src/contracts.ts:104` |
 | `EvidenceTrace` | `packages/world-model/src/provenance.ts:3` |
 | `EvidenceWithdrawal` | `packages/world-model/src/provenance.ts:10` |
+| `IdentityReason` | `packages/world-model/src/identity.ts:24` |
+| `IdentitySnapshot` | `packages/world-model/src/identity.ts:10` |
 | `InferenceCertainty` | `packages/world-model/src/contracts.ts:113` |
 | `InferenceMethod` | `packages/world-model/src/contracts.ts:116` |
+| `NenCatalogue` | `packages/world-model/src/nen.ts:2` |
+| `NenTransitQuery` | `packages/world-model/src/nen.ts:18` |
+| `NenTransit` | `packages/world-model/src/nen.ts:29` |
+| `Passage` | `packages/world-model/src/routes.ts:2` |
 | `PositionObservation` | `packages/world-model/src/positions.ts:5` |
 | `PositionResult` | `packages/world-model/src/positions.ts:14` |
 | `PresenceKind` | `packages/world-model/src/contracts.ts:112` |
+| `ReachQuery` | `packages/world-model/src/routes.ts:11` |
 | `ReconstructionCertainty` | `packages/world-model/src/contracts.ts:17` |
 | `ReconstructionClaimDraft` | `packages/world-model/src/contracts.ts:56` |
 | `ReconstructionClaim` | `packages/world-model/src/contracts.ts:43` |
@@ -840,6 +848,11 @@ Entrées analysées : 13
 | `ReconstructionPredicate` | `packages/world-model/src/contracts.ts:13` |
 | `ReconstructionSubjectType` | `packages/world-model/src/contracts.ts:1` |
 | `ReconstructionSubject` | `packages/world-model/src/contracts.ts:22` |
+| `RouteQuery` | `packages/world-model/src/routes.ts:16` |
+| `RouteResult` | `packages/world-model/src/routes.ts:22` |
+| `ShipPlan` | `packages/world-model/src/topology.ts:26` |
+| `TopologyScope` | `packages/world-model/src/topology.ts:33` |
+| `TravelWindow` | `packages/world-model/src/journey.ts:4` |
 | `WorldAssertion` | `packages/world-model/src/contracts.ts:128` |
 | `WorldContext` | `packages/world-model/src/contracts.ts:99` |
 | `WorldMoment` | `packages/world-model/src/temporal.ts:20` |
@@ -848,10 +861,18 @@ Entrées analysées : 13
 | `assertionAppliesAt` | `packages/world-model/src/contracts.ts:196` |
 | `assertionFromClaim` | `packages/world-model/src/contracts.ts:162` |
 | `buildEvidenceGraph` | `packages/world-model/src/provenance.ts:99` |
+| `buildTopology` | `packages/world-model/src/topology.ts:97` |
 | `buildWorldTimeline` | `packages/world-model/src/temporal.ts:55` |
 | `claimAppliesAt` | `packages/world-model/src/contracts.ts:92` |
 | `defineReconstructionClaim` | `packages/world-model/src/contracts.ts:67` |
+| `inspectJourney` | `packages/world-model/src/journey.ts:35` |
+| `nenTransitAt` | `packages/world-model/src/nen.ts:114` |
+| `nenTransits` | `packages/world-model/src/nen.ts:130` |
 | `positionAt` | `packages/world-model/src/positions.ts:77` |
+| `reachableLocations` | `packages/world-model/src/routes.ts:147` |
+| `resolveBodyIdentities` | `packages/world-model/src/identity.ts:142` |
 | `resolveObservations` | `packages/world-model/src/conflicts.ts:39` |
+| `routeBetween` | `packages/world-model/src/routes.ts:156` |
+| `travelWindows` | `packages/world-model/src/journey.ts:14` |
 | `worldCacheKey` | `packages/world-model/src/temporal.ts:37` |
 

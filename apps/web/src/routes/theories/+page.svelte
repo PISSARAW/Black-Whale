@@ -158,7 +158,10 @@
 <section>
   <span>Black Whale 01</span>
   <h1>{title}</h1>
-  <a href={$link('/theories/community?chapter=' + data.chapter)}
+  <a href={documentLink('/mysteries')}
+    >{fr ? 'Les grands mystères du Black Whale' : 'Black Whale mysteries'} →</a
+  >
+  <a href={documentLink('/theories/community')}
     >{fr ? 'Créateurs, classement et abonnements' : 'Creators, leaderboard and subscriptions'} →</a
   >
   <a href={$link('/theories/backtest?chapter=' + data.chapter)}

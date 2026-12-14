@@ -1,3 +1,4 @@
+import { mysteries } from '$lib/server/theories/mysteries'
 import { theoryRoutes } from '$lib/server/theories/paths'
 import { profileRoutes } from '$lib/server/community/profiles'
 import { journeys, journeyPath } from '$lib/server/journeyCatalog'
@@ -32,6 +33,8 @@ const CINEMA_LASTMOD = '2026-12-02'
 const staticRoutes: SitemapEntry[] = [
   { path: '/cite', changefreq: 'weekly', priority: '0.8' },
   ...[
+    '/mysteries',
+    ...mysteries.map((m) => '/mysteries/' + m.slug),
     '/theories',
     '/theories/arena',
     '/theories/backtest',

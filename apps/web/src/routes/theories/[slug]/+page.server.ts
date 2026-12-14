@@ -1,4 +1,5 @@
 import { error, type ServerLoad } from '@sveltejs/kit'
+import { mysteryLinks } from '$lib/server/theories/mysteries'
 import { creatorSlug } from '$lib/server/community/profiles'
 import { theoryArchive } from '$lib/server/theories/archive'
 import { theories } from '$lib/server/theories/catalog'
@@ -19,6 +20,7 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
     entry: historyAt(await theoryArchive(), entry, chapter),
     chapter,
     path: theoryPath(entry.id),
+    mysteries: mysteryLinks(chapter, entry.id),
     profile: '/theories/creators/' + creatorSlug(source),
     historical: chapter < latest,
   }

@@ -53,6 +53,13 @@
     <time datetime={source.published}>{date.format(new Date(source.published))}</time>
     {#if source.credit}<p>{source.credit[$locale]}</p>{/if}
     <p class="lead">{row.summary[$locale]}</p>
+    {#each data.mysteries as mystery}
+      <p>
+        <a href={$link(mystery.path + (data.historical ? chapter : ''))}
+          >{mystery.question[$locale]} →</a
+        >
+      </p>
+    {/each}
   </header>
 
   <section class="assessment">

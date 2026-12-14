@@ -15,6 +15,7 @@
     ['/war?view=knowledge', 'eye', 'Who knows?', 'Qui sait quoi ?'],
     ['/war?view=council', 'crown', 'Council', 'Conseil'],
     ['/war?view=cases', 'scales', 'Mysteries', 'Mystères'],
+    ['/theories', 'question', 'Theories', 'Théories'],
     ['/war?view=positions', 'pendulum', 'Movements', 'Déplacements'],
     ['/cinema', 'play', 'Cinema', 'Cinéma'],
     ['/tour/modes', 'swords', 'Play', 'Jouer'],

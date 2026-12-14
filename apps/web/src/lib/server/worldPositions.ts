@@ -1,3 +1,4 @@
+import { characterStates } from './stateProjection'
 import {
   buildWorldTimeline,
   positionAt,
@@ -86,7 +87,7 @@ function projectSnapshot(
 export async function readerReconstruction(world: SpoilerFilteredWorld, view: ReaderView) {
   const events = await readDataFile<WorldTimeEvent[]>('events/events.json')
   const timeline = clockFor(events, view)
-  if (!timeline) return { worldPositions: [], routeWindows: {}, nenNotes: [] }
+  if (!timeline) return { characterStates: [], worldPositions: [], routeWindows: {}, nenNotes: [] }
   const [chapters, characters, abilities] = await Promise.all([
     readDataFile<SceneChapter[]>('chapters/chapters.json'),
     readDataFile<RouteRecord[]>('characters/characters.json'),
@@ -102,6 +103,7 @@ export async function readerReconstruction(world: SpoilerFilteredWorld, view: Re
       : []
   })
   return {
+    characterStates: await characterStates(events, timeline, visible),
     worldPositions: projectSnapshot(data, world, { ...view, timeline }),
     routeWindows: Object.fromEntries(
       [...travelWindows(timeline)].filter(

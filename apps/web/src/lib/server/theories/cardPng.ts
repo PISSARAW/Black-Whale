@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { execFile } from 'node:child_process'
 import { error } from '@sveltejs/kit'
 
@@ -11,7 +12,7 @@ function render(svg: string) {
     const child = execFile(
       'rsvg-convert',
       ['--format=png'],
-      { encoding: 'buffer', timeout: 5000, maxBuffer: 1024 * 1024 },
+      { encoding: 'buffer', timeout: 5000, maxBuffer: 4 * 1024 * 1024 },
       (err, output) => {
         if (err) reject(err)
         else resolve(new Uint8Array(output))
@@ -23,19 +24,20 @@ function render(svg: string) {
 }
 
 export function cardPng(svg: string) {
-  const existing = cache.get(svg)
+  const key = createHash('sha256').update(svg).digest('hex')
+  const existing = cache.get(key)
   if (existing) return existing
   if (active >= 4) error(503, 'Card renderer busy')
   active++
   const pending = render(svg)
     .catch(() => {
-      cache.delete(svg)
+      cache.delete(key)
       error(503, 'Card renderer unavailable')
     })
     .finally(() => {
       active--
     })
-  if (cache.size >= 64) cache.delete(cache.keys().next().value!)
-  cache.set(svg, pending)
+  if (cache.size >= 24) cache.delete(cache.keys().next().value!)
+  cache.set(key, pending)
   return pending
 }

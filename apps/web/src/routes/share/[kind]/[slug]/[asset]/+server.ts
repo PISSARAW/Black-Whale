@@ -1,3 +1,4 @@
+import { cardArt } from '$lib/server/theories/cardArt'
 import { error, type RequestHandler } from '@sveltejs/kit'
 import { parsePathname } from '$lib/i18n/config'
 import { directory, privateHeaders } from '$lib/server/community/reader'
@@ -18,7 +19,9 @@ export const GET: RequestHandler = async ({ url, params, cookies }) => {
   const card = profile ? creatorCard(profile, locale) : item ? theoryCard(item, locale) : null
   if (!card) error(404)
   const badge = asset === 'badge.svg'
-  const body = badge ? badgeSvg(card, chapter) : await cardPng(cardSvg(card, chapter))
+  const body = badge
+    ? badgeSvg(card, chapter)
+    : await cardPng(cardSvg(card, chapter, await cardArt()))
   return new Response(typeof body === 'string' ? body : new Uint8Array(body), {
     headers: {
       ...privateHeaders,

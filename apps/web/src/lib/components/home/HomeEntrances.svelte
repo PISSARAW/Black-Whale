@@ -10,6 +10,8 @@
     { href: '/ship', icon: 'compass', en: 'Explore the ship', fr: 'Explorer le navire' },
     { href: '/tour/modes', icon: 'swords', en: 'Play', fr: 'Jouer' },
     { href: '/cinema', icon: 'play', en: 'Watch', fr: 'Regarder' },
+    { href: '/tiktok', icon: 'play', en: 'TikTok', fr: 'TikTok' },
+    { href: '/shorts', icon: 'play', en: 'YouTube Shorts', fr: 'YouTube Shorts' },
     {
       href: 'https://greed-island.exploreblackwhale.com/',
       icon: 'compass',
@@ -32,7 +34,7 @@
 <style>
   nav {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     width: min(100%, 55rem);
     margin-block: 1.35rem 0;
     background: #081015db;

@@ -66,6 +66,8 @@ export const DISCOVERY_ROUTES = {
       en: 'Black Whale Cinema, fan films and trailers',
       fr: 'Black Whale Cinema, films et bandes-annonces de fans',
     },
+    { path: '/tiktok', en: 'TikTok videos', fr: 'Vidéos TikTok' },
+    { path: '/shorts', en: 'YouTube Shorts', fr: 'YouTube Shorts' },
   ],
   method: [
     { path: '/cite', en: 'Citations and CSV', fr: 'Citations et CSV' },

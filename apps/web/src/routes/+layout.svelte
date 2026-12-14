@@ -61,10 +61,12 @@
     { href: '/tour', label: $t.nav.tour },
     { href: '/fighting', label: $t.nav.clash },
     { href: '/cinema', label: cinemaCopy[$locale].nav },
+    { href: '/tiktok', label: 'TikTok' },
     ...(PUBLIC_FEATURES.perspectives ? [{ href: '/perspectives', label: $t.nav.knowledge }] : []),
   ]
 
   $: secondaryNavigation = [
+    { href: '/shorts', label: 'YouTube Shorts' },
     { href: '/abilities', label: $t.nav.abilityArchive },
     { href: '/nen-archive', label: $t.nav.nenArchive },
     ...(PUBLIC_FEATURES.compare ? [{ href: '/compare', label: $t.nav.comparePerspectives }] : []),
@@ -436,6 +438,9 @@
     min-height: calc(100vh - var(--header-height));
   }
   @media (max-width: 1200px) {
+    .primary-nav a {
+      padding-inline: 0.5rem;
+    }
     .spoiler-slot {
       display: none;
     }

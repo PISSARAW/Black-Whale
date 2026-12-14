@@ -8,7 +8,7 @@
       en: ['New films and trailers', 'Subscribe on YouTube'],
       fr: ['Nouveaux films et bandes-annonces', 'S’abonner sur YouTube'],
     },
-    catalogue: {
+    tiktok: {
       profile: tiktok,
       en: ['Short clips from Explore Black Whale', 'Follow on TikTok'],
       fr: ['Les extraits d’Explore Black Whale', 'Suivre sur TikTok'],

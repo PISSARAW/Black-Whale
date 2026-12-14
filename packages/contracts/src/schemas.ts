@@ -1,3 +1,4 @@
+import { trajectoryLegSchema } from './trajectory.js'
 import { z } from 'zod'
 import { appearanceFileSchema } from './appearance.js'
 import {
@@ -80,24 +81,6 @@ const mangaAppearanceSchema = z
     chapter: z.number().int().positive(),
     title: z.string().min(1),
     status: z.enum(APPEARANCE_STATUSES),
-  })
-  .passthrough()
-
-/**
- * `shipLocation` can only describe one position, so a character who moves
- * during the arc declares each leg here instead. A leg ends where the next one
- * begins; `untilChapterId` is only for a final leg that stops without a
- * successor.
- */
-const trajectoryLegSchema = z
-  .object({
-    location: slug,
-    fromChapterId: chapterRef,
-    untilChapterId: chapterRef.nullable().optional(),
-    certainty: z.enum(['CONFIRMED', 'PROBABLE', 'LAST_KNOWN']).optional(),
-    /** The manga places this leg immediately outside this location or precise blueprint space. */
-    outsideDoorOf: slug.optional(),
-    note: z.string().optional(),
   })
   .passthrough()
 

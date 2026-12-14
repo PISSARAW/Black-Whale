@@ -21,6 +21,7 @@ export interface LegEnd {
 export interface PlannedLeg {
   /** Position in the declared array. Ids are built from it, so it never shifts. */
   index: number
+  presenceKind: NonNullable<TrajectoryLeg['presenceKind']>
   location: string
   from: string
   until: LegEnd | null
@@ -40,13 +41,15 @@ export interface PlannedLeg {
 export function planTrajectory(legs: readonly TrajectoryLeg[]): PlannedLeg[] {
   return legs.map((leg, index) => {
     const next = legs[index + 1]
-    const until: LegEnd | null = leg.untilChapterId
-      ? { chapterId: leg.untilChapterId, exclusive: true }
+    const end = leg.presenceKind === 'SIGHTING' ? leg.fromChapterId : leg.untilChapterId
+    const until: LegEnd | null = end
+      ? { chapterId: end, exclusive: true }
       : next
         ? { chapterId: next.fromChapterId, exclusive: false }
         : null
     return {
       index,
+      presenceKind: leg.presenceKind ?? 'UNSPECIFIED',
       location: leg.location,
       from: leg.fromChapterId,
       until,

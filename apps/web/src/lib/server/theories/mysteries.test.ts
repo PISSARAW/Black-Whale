@@ -22,7 +22,10 @@ describe('Black Whale mysteries', () => {
   it('resolves every comparison and links back from each theory', async () => {
     const ids = new Set(theories.map((t) => t.id))
     const profiles = new Set(profileRoutes())
-    expect(new Set(mysteries.map((m) => m.slug)).size).toBe(7)
+    expect(new Set(mysteries.map((m) => m.slug)).size).toBe(11)
+    for (let n = 129; n <= 137; n++) {
+      expect(mysteryLinks(420, 'bw-' + n).length).toBeGreaterThan(0)
+    }
     for (const m of mysteries) {
       expect(m.ids.every((id) => ids.has(id))).toBe(true)
       expect(new Set(m.ids).size).toBe(m.ids.length)
@@ -30,7 +33,10 @@ describe('Black Whale mysteries', () => {
       expect(data.cards.map((c) => c.id)).toEqual(m.ids)
       expect(data.cards.length).toBeGreaterThan(1)
       expect(data.characters.length).toBeGreaterThan(0)
-      expect(data.cards.some((c) => c.references.length)).toBe(true)
+      expect(
+        data.cards.some((c) => c.references.length),
+        m.slug,
+      ).toBe(true)
       for (const card of data.cards) {
         expect(profiles.has(card.profile)).toBe(true)
         expect(card.path).toBe(theoryPath(card.id))

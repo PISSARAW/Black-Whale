@@ -2,6 +2,7 @@ import { appendFileSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { setTimeout as wait } from 'node:timers/promises'
 import { panel, audit } from './catalog.mjs'
+import { campaign } from './theories.mjs'
 import { score } from './score.mjs'
 import { credentials, requestFor, parseResponse } from './providers.mjs'
 
@@ -19,7 +20,7 @@ export function plan(env, items = panel) {
 }
 
 // Never serialise a request, response body or transport error. SerpApi uses a query credential.
-async function measure(request, provider, fetcher) {
+async function measure(request, provider, fetcher, target) {
   try {
     const res = await fetcher(request.url, {
       ...request.init,
@@ -28,7 +29,7 @@ async function measure(request, provider, fetcher) {
     })
     if (!res.ok) return { error: 'HTTP ' + res.status }
     try {
-      return parseResponse(provider, await res.json())
+      return parseResponse(provider, await res.json(), target)
     } catch {
       return { error: 'invalid-or-incomplete-response' }
     }
@@ -43,7 +44,12 @@ async function worker(provider, context, options) {
   const key = options.env[credentials.get(provider)].trim()
   for (const item of items) {
     const request = requestFor(provider, item, key)
-    const result = await measure(request, provider, options.fetcher)
+    const result = await measure(
+      request,
+      provider,
+      options.fetcher,
+      item.topic === 'creators' || item.topic === 'theories' ? item.target : undefined,
+    )
     if (result.error) {
       failures.push({ id: item.id, provider, error: result.error })
       consecutive++
@@ -83,7 +89,7 @@ export function report({ date, providers, items, rows, failures }) {
     observed: rows.length,
     failed: failures.length,
     skipped: planned - rows.length - failures.length,
-    groups: score(rows),
+    groups: score(rows, items),
   }
 }
 
@@ -139,7 +145,8 @@ async function main() {
     save('observations', state.rows)
     save('failures', state.failures)
   }
-  const state = await collect({ env: process.env, fetcher: fetch, delay: 1000, checkpoint })
+  const items = await campaign(process.env.VISIBILITY_PANEL, fetch)
+  const state = await collect({ items, env: process.env, fetcher: fetch, delay: 1000, checkpoint })
   const summary = report(state)
   save('summary', summary)
   save('panel', state.items)

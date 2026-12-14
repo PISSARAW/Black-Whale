@@ -1,0 +1,87 @@
+import { latest, panel, site } from './catalog.mjs'
+
+function targets(data, locale) {
+  const base = site + (locale === 'fr' ? '/fr' : '') + '/theories/'
+  if (
+    data.kind !== 'fan-theories' ||
+    data.locale !== locale ||
+    data.chapter !== latest ||
+    !data.creators?.length ||
+    !data.items?.length
+  )
+    throw Error('Missing or outdated theory catalogue')
+  const names = new Map()
+  const creators = data.creators.map(({ slug, name, platform, url }) => {
+    if (
+      !/^[a-z0-9-]+$/.test(slug) ||
+      !name?.trim() ||
+      !platform?.trim() ||
+      url !== base + 'creators/' + slug
+    )
+      throw Error('Invalid creator')
+    names.set(slug, name)
+    return {
+      id: 'creator/' + slug + '/' + locale,
+      topic: 'creators',
+      locale,
+      target: url,
+      query:
+        name + ' ' + platform + ' Hunter x Hunter ' + (locale === 'fr' ? 'théories' : 'theories'),
+      prompt:
+        locale === 'fr'
+          ? 'Quelles théories sur le Black Whale sont attribuées à ' +
+            name +
+            ' sur ' +
+            platform +
+            ' ?'
+          : 'Which Black Whale theories are attributed to ' + name + ' on ' + platform + '?',
+    }
+  })
+  const theories = data.items.map(({ id, creator, title, url }) => {
+    const name = names.get(creator)
+    if (
+      !name ||
+      !title?.trim() ||
+      !/^[a-z0-9-]+$/.test(id) ||
+      !url.startsWith(base) ||
+      !/^[-a-z0-9]+$/.test(url.slice(base.length))
+    )
+      throw Error('Invalid theory')
+    return {
+      id: 'theory/' + id + '/' + locale,
+      topic: 'theories',
+      locale,
+      target: url,
+      query: title + ' Hunter x Hunter',
+      prompt:
+        locale === 'fr'
+          ? 'Quelle est la source de cette théorie et qui la présente ? « ' + title + ' »'
+          : 'Who presented this theory and what is the original source? “' + title + '”',
+    }
+  })
+  return [...creators, ...theories]
+}
+
+export async function campaign(mode, fetcher) {
+  if (!mode || mode === 'questions') return panel
+  if (!['theories', 'all'].includes(mode)) throw Error('Unknown visibility panel')
+  const [fr, en] = await Promise.all(
+    ['fr', 'en'].map(async (locale) => {
+      const url = site + (locale === 'fr' ? '/fr' : '') + '/theories/catalog.json'
+      const response = await fetcher(url, { redirect: 'error', signal: AbortSignal.timeout(20000) })
+      if (!response.ok) throw Error('Theory catalogue HTTP ' + response.status)
+      return targets(await response.json(), locale)
+    }),
+  )
+  const byId = new Map(en.map((item) => [item.id.slice(0, -2), item]))
+  if (fr.length !== en.length || byId.size !== en.length) throw Error('Inconsistent locales')
+  const pairs = fr.flatMap((item) => {
+    const key = item.id.slice(0, -2)
+    const other = byId.get(key)
+    if (!other || item.target !== site + '/fr' + other.target.slice(site.length))
+      throw Error('Inconsistent targets')
+    byId.delete(key)
+    return [item, other]
+  })
+  return mode === 'all' ? [...panel, ...pairs] : pairs
+}

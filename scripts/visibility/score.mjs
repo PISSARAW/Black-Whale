@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { panel, site } from './catalog.mjs'
 
-const targets = new Map(panel.map((item) => [item.id, item]))
 export function validUrl(value) {
   if (typeof value !== 'string' || !URL.canParse(value)) return false
   const url = new URL(value)
@@ -13,7 +12,7 @@ export function validUrl(value) {
     !/^\/(?:fr\/)?greed-island(?:\/|$)/.test(url.pathname)
   )
 }
-function validate(row) {
+function validate(row, targets) {
   if (
     !targets.has(row.id) ||
     !row.service?.trim() ||
@@ -32,11 +31,12 @@ function validate(row) {
     throw Error('Expected a reviewed citation or explicit absence')
 }
 
-export function score(rows) {
+export function score(rows, items = panel) {
+  const targets = new Map(items.map((item) => [item.id, item]))
   const groups = new Map()
   const seen = new Set()
   for (const row of rows) {
-    validate(row)
+    validate(row, targets)
     const { topic, locale } = targets.get(row.id)
     const key = { date: row.date, service: row.service.trim(), kind: row.kind, topic, locale }
     const groupId = JSON.stringify(key)
@@ -45,7 +45,7 @@ export function score(rows) {
     seen.add(sample)
     const group = groups.get(groupId) ?? {
       ...key,
-      targets: panel.filter((t) => t.locale === locale && t.topic === topic).length,
+      targets: items.filter((t) => t.locale === locale && t.topic === topic).length,
       observed: 0,
       ...(row.kind === 'search'
         ? { first: 0, top10: 0 }
@@ -66,5 +66,6 @@ export function score(rows) {
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const rows = JSON.parse(readFileSync(process.argv[2], 'utf8'))
-  console.log(JSON.stringify(score(rows), null, 2))
+  const items = process.argv[3] ? JSON.parse(readFileSync(process.argv[3], 'utf8')) : panel
+  console.log(JSON.stringify(score(rows, items), null, 2))
 }

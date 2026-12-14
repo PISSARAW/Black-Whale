@@ -60,7 +60,11 @@ function checkedUrl(raw) {
   return url.href
 }
 
-function organic(data) {
+function matches(link, target) {
+  return !target || new URL(link).pathname === new URL(target).pathname
+}
+
+function organic(data, target) {
   const rows = data.organic_results
   if (
     data.error ||
@@ -75,7 +79,7 @@ function organic(data) {
     const link = checkedUrl(result.link)
     if (!Number.isSafeInteger(result.position) || result.position < 1)
       throw Error('Missing position')
-    if (link && (rank === null || result.position < rank)) {
+    if (link && matches(link, target) && (rank === null || result.position < rank)) {
       rank = result.position
       url = link
     }
@@ -107,7 +111,7 @@ function annotations(part) {
   return part.annotations.filter((a) => a.type === 'url_citation').map((a) => a.url)
 }
 
-function ai(provider, data) {
+function ai(provider, data, target) {
   if (data.status !== 'completed' || data.error) throw Error('Incomplete answer')
   const messages = data.output.filter(
     (o) => o.type === 'message' && o.role === 'assistant' && o.status === 'completed',
@@ -123,12 +127,14 @@ function ai(provider, data) {
   const citations = [...new Set(cited.map(checkedUrl).filter(Boolean))]
   return {
     kind: 'ai',
-    url: citations[0] ?? null,
+    url: citations.find((link) => matches(link, target)) ?? null,
     citations,
-    supported: citations.length ? null : false,
+    supported: citations.some((link) => matches(link, target)) ? null : false,
   }
 }
 
-export function parseResponse(provider, data) {
-  return provider === 'google' || provider === 'bing' ? organic(data) : ai(provider, data)
+export function parseResponse(provider, data, target) {
+  return provider === 'google' || provider === 'bing'
+    ? organic(data, target)
+    : ai(provider, data, target)
 }

@@ -27,7 +27,7 @@ export const mysteries: Mystery[] = [
       fr: 'Un lien avec la famille royale suffit-il à prouver une filiation directe ? Examinez ce que chaque piste suppose du plan de Beyond et de la succession.',
       en: 'Would a connection to the royal family prove direct parentage? Examine what each theory assumes about Beyond’s plans for the succession.',
     },
-    ids: ['beyond-no-royal-child', ...bw(12, 13, 14, 56, 10, 57)],
+    ids: ['beyond-no-royal-child', ...bw(12, 13, 14, 56, 10, 57, 129, 134)],
   },
   {
     slug: 'real-woble',
@@ -36,7 +36,7 @@ export const mysteries: Mystery[] = [
       fr: 'Pour tester la piste d’un échange, il faut retracer deux parcours. Qui veille sur le bébé confié à Kurapika et où la princesse aurait-elle pu être cachée ?',
       en: 'A baby swap would leave two trails. Who cares for the baby entrusted to Kurapika, and where could the princess have been hidden?',
     },
-    ids: bw(16, 64, 15, 14, 65),
+    ids: bw(16, 64, 15, 14, 65, 122),
   },
   {
     slug: 'fugetsu-curse',
@@ -66,7 +66,7 @@ export const mysteries: Mystery[] = [
       fr: 'Quel prix Kurapika devra-t-il payer pour protéger Woble ? Comparez les risques liés à Emperor Time et les choix qui pourraient encore changer son destin.',
       en: 'What price will Kurapika pay to protect Woble? Compare the risks of Emperor Time with the choices that might change his fate.',
     },
-    ids: bw(23, 83, 82, 22),
+    ids: bw(23, 83, 82, 22, 137),
   },
   {
     slug: 'succession-war-winner',
@@ -78,7 +78,55 @@ export const mysteries: Mystery[] = [
       fr: 'Rester hors d’atteinte suffit-il pour accéder au trône ? La protection des princes et les conditions du rituel pourraient conduire à deux issues très différentes.',
       en: 'Is staying out of reach enough to claim the throne? The princes’ defenses and the rules of the ritual could lead to very different outcomes.',
     },
-    ids: bw(71, 68, 45, 62, 73, 84),
+    ids: bw(71, 68, 45, 62, 73, 84, 91),
+  },
+  {
+    slug: 'beyond-expedition',
+    question: {
+      fr: 'Sur qui Beyond peut-il compter pour son expédition ?',
+      en: 'Who can Beyond count on for his expedition?',
+    },
+    intro: {
+      fr: 'Une place dans l’équipe d’exploration, un appui politique et une aide pour s’évader sont trois rôles différents. Quels indices relient chacun de ces rôles à Beyond ?',
+      en: 'Joining the expedition, providing political support and helping someone escape are different roles. What links each of them to Beyond?',
+    },
+    ids: bw(11, 120, 25, 92, 116, 117, 119, 121, 131),
+  },
+  {
+    slug: 'kurta-massacre',
+    question: {
+      fr: 'Qui est derrière le massacre des Kurta ?',
+      en: 'Who was behind the Kurta massacre?',
+    },
+    intro: {
+      fr: 'Qui a donné les ordres, qui a tué et qui a récupéré les yeux écarlates ? Une piste sur la collection du prince ne répond pas forcément aux trois questions.',
+      en: 'Who gave the orders, who carried them out and who acquired the scarlet eyes? A lead about the prince’s collection may answer only one of those questions.',
+    },
+    ids: bw(18, 123, 97, 133, 135),
+  },
+  {
+    slug: 'tserriednich-future',
+    question: {
+      fr: 'Comment Tserriednich peut-il échapper à la mort ?',
+      en: 'How could Tserriednich escape death?',
+    },
+    intro: {
+      fr: 'Après une vision du futur, qui perçoit encore la scène prévue ? Comparez ce que voit le prince avec ce que les témoins croient avoir vu.',
+      en: 'After a vision of the future, who still sees the predicted events? Compare what the prince sees with what the witnesses think happened.',
+    },
+    ids: bw(63, 132, 79, 91, 109, 136),
+  },
+  {
+    slug: 'chrollo-hisoka',
+    question: {
+      fr: 'Qui survivra à la traque entre Chrollo et Hisoka ?',
+      en: 'Who will survive the hunt between Chrollo and Hisoka?',
+    },
+    intro: {
+      fr: 'À la Tour Céleste, Chrollo avait choisi le terrain. À bord, les alliances et les pièges pourraient décider du sort de toute la Brigade.',
+      en: 'Chrollo chose the battlefield at Heavens Arena. On board, alliances and traps could decide the fate of the entire Troupe.',
+    },
+    ids: bw(48, 80, 24, 27, 87, 93, 95, 99, 100, 104, 105, 130),
   },
 ]
 

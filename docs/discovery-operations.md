@@ -187,3 +187,30 @@ language, service and date.
   (`ChatGPT-User`, `Claude-User`, `Perplexity-User`) and training crawlers.
   Treat user agents and referrers as unverified hints. Some clients omit
   referrers. Only a link observed in an answer confirms a citation.
+
+## Fan theories and creator profiles
+
+The JSON catalogue at `/theories/catalog.json` includes creator profiles, visible
+theories and original publication credits. The corresponding RSS feed is
+`/theories/feed.xml`. Use the `/fr` prefix for French. Both honour the reading
+cookie and the optional `?chapter=410` ceiling. RSS orders entries by source date,
+which is distinct from the date a theory entered the archive. A new revision has
+its own GUID. These are fan hypotheses, not manga facts.
+
+After deploying both catalogues, select a panel with the repository variable
+`VISIBILITY_PANEL` or the environment variable of the same name when running
+`node scripts/visibility/collect.mjs` locally.
+
+- An empty value or `questions` keeps the original 500 queries.
+- `theories` loads both live catalogues and measures one query per profile and
+  theory per language. At 69 creators and 139 theories this is 416 per provider.
+- `all` combines both panels. At 916 queries per provider, four providers require
+  a request cap of 3,664. Counts can grow. Check the cap before enabling a run.
+
+The two-query sample takes the first bilingual pair of the selected panel.
+The collector rejects inconsistent translations or a stale chapter before
+calling providers. For creators and theories only the target page in the requested
+language counts. The first matching organic result sets the rank. AI citations
+still need manual review. See the groups by topic and language in summary.json.
+To rescore a campaign use `node scripts/visibility/score.mjs observations.json panel.json`
+with files from the same artifact.

@@ -27,14 +27,14 @@ const copy = {
   en: {
     summary:
       'Unofficial, non-commercial Hunter × Hunter archive of the Succession War (Succession Contest).',
-    scope: `Chapters ${firstChapter}–${latestDiscoveryChapter}. Dossiers cite manga chapters. The 3D reconstruction includes estimates. Games and films are fan interpretations.`,
+    scope: `Chapters ${firstChapter}–${latestDiscoveryChapter}. Manga sources, estimated 3D layouts, fan games and films.`,
     island:
       '[Explore Greed Island](https://greed-island.exploreblackwhale.com/) is a standalone 3D fan game with card collecting, spells and challenges.',
     indexes: 'Reference archives',
     experiences: 'Map, tour and fan projects',
     method: 'Editorial method and sources',
     feeds: 'Discovery and updates',
-    full: 'Complete catalogue summaries (contains spoilers)',
+    full: 'Catalogue (spoilers)',
     other: 'Guide en français',
     attribution:
       'Catalogue by Ginks, adapted from the [project repository](https://github.com/PISSARAW/Black-Whale) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hunter × Hunter is the work of Yoshihiro Togashi, published by Shueisha.',
@@ -49,14 +49,14 @@ const copy = {
   fr: {
     summary:
       'Archive non officielle et non commerciale de la guerre de succession de Hunter × Hunter.',
-    scope: `Chapitres ${firstChapter} à ${latestDiscoveryChapter}. Les fiches citent le manga. La reconstitution 3D comporte des estimations. Jeux et films sont des créations de fans.`,
+    scope: `Chapitres ${firstChapter} à ${latestDiscoveryChapter}. Sources manga, 3D estimée, jeux et films de fans.`,
     island:
-      '[Explore Greed Island](https://greed-island.exploreblackwhale.com/) est un jeu de fans autonome en 3D avec collection de cartes, sorts et épreuves.',
-    indexes: 'Archives de référence',
-    experiences: 'Carte, visite et projets de fans',
-    method: 'Méthode éditoriale et sources',
-    feeds: 'Exploration et mises à jour',
-    full: 'Résumés de tout le catalogue (contient des spoilers)',
+      '[Explore Greed Island](https://greed-island.exploreblackwhale.com/) est un jeu 3D de fans.',
+    indexes: 'Archives',
+    experiences: 'Projets de fans',
+    method: 'Sources',
+    feeds: 'Flux',
+    full: 'Catalogue (spoilers)',
     other: 'English guide',
     attribution:
       'Catalogue de Ginks, adapté à partir du [dépôt du projet](https://github.com/PISSARAW/Black-Whale) sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hunter × Hunter est l’œuvre de Yoshihiro Togashi, publiée par Shueisha.',
@@ -92,6 +92,8 @@ ${labels.attribution}
 ${links(DISCOVERY_ROUTES.indexes)}
 - ${markdownLink(locale === 'fr' ? '12 langues' : '12 languages', localizedUrl('/black-whale', locale))}
 ${links(DISCOVERY_ROUTES.analyses)}
+- ${markdownLink(locale === 'fr' ? 'Théories de fans et auteurs (JSON)' : 'Fan theories and creators (JSON)', localizedUrl('/theories/catalog.json', locale))}
+- ${markdownLink(locale === 'fr' ? 'Théories (RSS)' : 'Theories (RSS)', localizedUrl('/theories/feed.xml', locale))}
 
 ## ${labels.experiences}
 

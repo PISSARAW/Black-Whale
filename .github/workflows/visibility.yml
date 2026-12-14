@@ -1,0 +1,38 @@
+name: Black Whale visibility
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+  pull_request:
+    paths:
+      - 'data/chapters/**'
+      - 'data/reading/**'
+      - 'scripts/visibility/**'
+      - '.github/workflows/visibility.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check chapter coverage and export the bilingual panel
+        run: node scripts/visibility/check.mjs --export
+      - run: node --test scripts/visibility/check.test.mjs
+      - name: Check deployed chapter links
+        if: github.event_name != 'pull_request'
+        run: node scripts/visibility/check.mjs --live --export
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-whale-visibility
+          path: |
+            visibility-report.json
+            visibility-panel.json
+          retention-days: 90

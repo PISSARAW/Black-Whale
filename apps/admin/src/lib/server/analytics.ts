@@ -1,3 +1,4 @@
+import { discoveryTraffic } from './discoveryTraffic'
 export interface Metric {
   x: string
   y: number
@@ -60,6 +61,12 @@ export function createAnalyticsClient(config: AnalyticsConfig, fetcher: Fetch = 
     async dashboard(days: number) {
       const endAt = Date.now()
       const base = { startAt: String(endAt - days * 86_400_000), endAt: String(endAt) }
+      const prior = new URLSearchParams({
+        type: 'referrer',
+        limit: '100',
+        startAt: String(endAt - 2 * days * 86_400_000),
+        endAt: String(Number(base.startAt) - 1),
+      })
       const metrics = (type: string) =>
         read<Metric[]>('metrics', new URLSearchParams({ ...base, type, limit: '100' }))
       const values = async (eventName: string, propertyName: string): Promise<Metric[]> => {
@@ -73,6 +80,7 @@ export function createAnalyticsClient(config: AnalyticsConfig, fetcher: Fetch = 
         stats,
         pages,
         referrers,
+        previousReferrers,
         devices,
         entries,
         interactions,
@@ -87,6 +95,7 @@ export function createAnalyticsClient(config: AnalyticsConfig, fetcher: Fetch = 
         read<Stats>('stats', new URLSearchParams(base)),
         metrics('path'),
         metrics('referrer'),
+        read<Metric[]>('metrics', prior).catch(() => null),
         metrics('device'),
         values('section_enter', 'mode'),
         values('mode_interaction', 'mode'),
@@ -112,6 +121,8 @@ export function createAnalyticsClient(config: AnalyticsConfig, fetcher: Fetch = 
         stats,
         pages,
         referrers,
+        discovery: discoveryTraffic(referrers, previousReferrers),
+        comparisonAvailable: previousReferrers !== null,
         devices,
         modes,
         hatsu,

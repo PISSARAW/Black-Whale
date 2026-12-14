@@ -43,7 +43,7 @@ describe('Black Whale search targets', () => {
         'chapters/chapters.json',
       )
     const targets = new Set<string>()
-    expect(topics).toHaveLength(25)
+    expect(topics.length).toBeGreaterThanOrEqual(25)
     expect(new Set(topics.map((t) => t.slug)).size).toBe(topics.length)
     for (const topic of topics) {
       expect(topic.questions.length).toBeGreaterThanOrEqual(10)

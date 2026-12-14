@@ -1,3 +1,4 @@
+import { lastChapter, voyageNumbers } from '$lib/server/voyageFixture'
 import { describe, expect, it, vi } from 'vitest'
 import { reroute } from '../../hooks'
 import { guideAlternates, guideLanguage } from '$lib/reading/guideLanguages'
@@ -76,8 +77,8 @@ describe('Black Whale editions', () => {
       expect(reroute({ url: new URL(variant, SITE_URL) } as never)).toBe('/black-whale')
     const guide = await readingGuide(edition)
     expect(guide.chapters.map((c) => c.number)).toEqual([...voyageNotes.keys()])
-    expect(guide.chapters).toHaveLength(62)
-    expect(new Set(guide.chapters.map((c) => c.note)).size).toBe(62)
+    expect(guide.chapters).toHaveLength(voyageNumbers.length)
+    expect(new Set(guide.chapters.map((c) => c.note)).size).toBe(voyageNumbers.length)
     expect(guide.chapters.filter((c) => c.question)).toHaveLength(10)
     expect(Object.keys(copy.questions)).toHaveLength(10)
     const response = await request(path)
@@ -129,7 +130,7 @@ describe('Black Whale editions', () => {
       const empty = await (await request(path + suffix, 0, cookie)).text()
       expect(empty).not.toContain('#ch-')
       expect(empty).not.toContain('/characters/')
-      expect(await (await request(path + suffix)).text()).toContain('#ch-420')
+      expect(await (await request(path + suffix)).text()).toContain('#ch-' + lastChapter)
     }
   })
 

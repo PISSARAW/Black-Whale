@@ -3057,7 +3057,7 @@ Fichiers : 1391
 
 ## `apps/web/src/lib/server/voyage.test.ts`
 
-- Black Whale voyage dossiers > covers departure through 420 in both languages and keeps every scene translatable
+- Black Whale voyage dossiers > covers departure through the latest chapter in both languages and keeps every scene translatable
 
 ## `apps/web/src/lib/server/voyageQuestions.test.ts`
 

@@ -1,3 +1,4 @@
+import { sceneCount } from '$lib/server/voyageFixture'
 import { describe, expect, it, vi } from 'vitest'
 import { citationCases } from '$lib/server/citationCases'
 import { sceneIndex, sceneCsv } from '$lib/server/sceneIndex'
@@ -55,8 +56,8 @@ describe.each(['fr', 'en'] as const)('citing the voyage in %s', (locale) => {
 
   it('links every export row to the corresponding chapter scene', async () => {
     const rows = await sceneIndex(locale)
-    expect(rows).toHaveLength(253)
-    expect(new Set(rows.map((r) => r.url)).size).toBe(253)
+    expect(rows).toHaveLength(sceneCount)
+    expect(new Set(rows.map((r) => r.url)).size).toBe(sceneCount)
     for (const n of new Set(rows.map((r) => r.chapter))) {
       const chapter = await voyageChapter(String(n), { locale })
       expect(rows.filter((r) => r.chapter === n).map((row) => row.label)).toEqual(
@@ -79,7 +80,7 @@ describe.each(['fr', 'en'] as const)('citing the voyage in %s', (locale) => {
       expect(response.headers.get('content-language')).toBe(locale)
       const csv = await response.text()
       const lines = csv.trim().split('\r\n').slice(1)
-      if (cap === undefined) expect(lines).toHaveLength(253)
+      if (cap === undefined) expect(lines).toHaveLength(sceneCount)
       else {
         expect(csv).not.toContain('Borksen')
         expect(lines.filter((line) => line.startsWith('"392"')).join(' ')).not.toContain(

@@ -1,5 +1,68 @@
 # Search and AI discovery operations
 
+## Publication and visibility checks
+
+Run `node scripts/visibility/check.mjs --export` from the repository root with Node 22.
+The command writes `visibility-report.json` and `visibility-panel.json` in the current
+directory. Keep these snapshots outside version control. The Black Whale visibility
+workflow runs on relevant pull requests and each Monday at 06:17 UTC. Scheduled and
+manual runs also check the public site. Download the dated run's artifact to compare
+snapshots for up to 90 days.
+
+When a new voyage chapter appears in the catalogue, add the English and French
+summaries, French title and scene labels, and highlights in the ten other guide
+languages. Review affected questions, journeys and evidence links. The tests derive
+the expected chapter and scene totals from the manga catalogue independently of
+the guide. The last chapter and its predecessor are useful spoiler boundaries.
+
+After deployment, run `node scripts/visibility/check.mjs --live` to check every
+voyage chapter link in the sitemap and both full text guides, plus canonical and
+indexing metadata on the latest chapter in both languages. These checks detect
+publication gaps. They cannot establish that an engine indexed a URL.
+
+### Measuring search positions and citations
+
+Each panel entry pairs one search query with one AI prompt, its language, a stable
+identifier and the relevant question URL. Keep the region, search depth and model
+settings consistent. Record the first organic result from the Black Whale site
+for each search. For AI prompts, inspect the linked page and check whether it
+supports the answer. Save observations privately in a JSON array, one per date,
+service, measurement kind and panel identifier. These sample records are fictional.
+
+```json
+[
+  {
+    "date": "2026-12-14",
+    "service": "Example search FR",
+    "kind": "search",
+    "id": "morena/q1/fr",
+    "rank": null,
+    "url": null
+  },
+  {
+    "date": "2026-12-14",
+    "service": "Example assistant FR",
+    "kind": "ai",
+    "id": "morena/q1/fr",
+    "url": "https://exploreblackwhale.com/fr/questions/morena#q1",
+    "supported": true
+  }
+]
+```
+
+Use a positive integer rank and the observed URL for a match. Use two nulls
+for a completed search with no match. For an answer without a link, use
+`"url": null` and `"supported": false`. Omit untested prompts entirely.
+Run `node scripts/visibility/score.mjs /path/to/observations.json` to group
+coverage, first places, top ten results, links and supported citations by date,
+service, topic and language. Compare like panels across runs. A theme reaches
+the search target when at least ten distinct queries rank first in that group.
+
+The private analytics dashboard compares recognised search and AI referrers in
+Umami's top 100 over adjacent 7 or 30 day periods. It shows site-wide traffic.
+Use the voyage panel for arc-specific measurements. Missing referrers may be
+omitted by the browser or fall below the reporting cutoff.
+
 ## Weekly report
 
 The web process writes one privacy-minimised JSON line for recognised AI
@@ -51,14 +114,13 @@ domain and project name out of the prompt. Record the date, service, language,
 exact question, linked URL and whether the page supports the answer. Keep a
 recommendation, a citation, a search result and a visit in separate columns.
 
-| Question                                                                                  | Relevant page                               |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------- |
-| Où suivre la guerre de succession de Hunter x Hunter chapitre par chapitre sans spoiler ? | /fr/war                                     |
-| Who are the 14 Kakin princes and their guardian spirit beasts in Hunter x Hunter?         | /war/kakin-princes                          |
-| Hunter x Hunter Silent Majority suspects evidence by chapter                              | /war/mysteries#silent                       |
-| Hunter x Hunter interactive ship map with rooms and passenger locations                   | /ship                                       |
-| Hunter x Hunter 3D Greed Island fan game online browser                                   | https://greed-island.exploreblackwhale.com/ |
-| Hunter x Hunter Succession Contest who knows what character knowledge tracker             | /war/who-knows-what                         |
+| Question                                                                                  | Relevant page         |
+| ----------------------------------------------------------------------------------------- | --------------------- |
+| Où suivre la guerre de succession de Hunter x Hunter chapitre par chapitre sans spoiler ? | /fr/war               |
+| Who are the 14 Kakin princes and their guardian spirit beasts in Hunter x Hunter?         | /war/kakin-princes    |
+| Hunter x Hunter Silent Majority suspects evidence by chapter                              | /war/mysteries#silent |
+| Hunter x Hunter interactive ship map with rooms and passenger locations                   | /ship                 |
+| Hunter x Hunter Succession Contest who knows what character knowledge tracker             | /war/who-knows-what   |
 
 On 14 December 2026, before this release, a one-off web search returned
 exploreblackwhale.com in the first ten results for the map and Silent Majority

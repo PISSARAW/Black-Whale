@@ -1,7 +1,7 @@
 import { readDataFile } from '../data-files'
 import { theories } from './catalog'
 import { propagate } from './dependencies'
-import { evaluateEntry } from './evidence'
+import { evaluateEntries, type evaluateEntry } from './evidence'
 import { registryAt, type Theory } from './registry'
 
 type Evaluated = Awaited<ReturnType<typeof evaluateEntry>>
@@ -31,9 +31,7 @@ function snapshot(entry: Evaluated, { chapter, scores, titles }: ChapterContext)
 }
 
 async function replayChapter(rows: Theory[], chapter: number) {
-  const entries = await Promise.all(
-    registryAt(rows, chapter).map((entry) => evaluateEntry(entry, chapter)),
-  )
+  const entries = await evaluateEntries(registryAt(rows, chapter), chapter)
   const scores = propagate(
     entries.map(({ id, current, assessment }) => ({
       id,

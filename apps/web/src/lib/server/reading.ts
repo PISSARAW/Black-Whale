@@ -251,6 +251,7 @@ export async function visibleReadingKnowledge(storyId: Storyline, chapter: numbe
       (edge) =>
         ({
           ...edge,
+          eventId: event.id,
           id: `${storyId}-${edge.id}`,
           story: storyId,
           storyLabel: storylines[storyId][locale],

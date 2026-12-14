@@ -49,7 +49,11 @@ function describe(edge: Observer, locale: 'en' | 'fr') {
 }
 
 /** Empty slug searches all visible observers, including named groups as distinct actors. */
-export async function worldInformation(slug: string, maxChapter: number) {
+export async function worldInformation(
+  slug: string,
+  maxChapter: number,
+  allowedEvents?: ReadonlySet<string>,
+) {
   if (!Number.isSafeInteger(maxChapter) || maxChapter < 1) return []
   const [en, fr, people] = await Promise.all([
     localizedEdges(maxChapter, 'en'),
@@ -61,6 +65,7 @@ export async function worldInformation(slug: string, maxChapter: number) {
   visible.add('phantom-troupe')
   visible.add('class-envoys')
   const rows = [...en.values()]
+    .filter((edge) => !allowedEvents || allowedEvents.has(edge.eventId))
     .map(evidence)
     .filter(
       (row) =>
@@ -77,6 +82,7 @@ export async function worldInformation(slug: string, maxChapter: number) {
         {
           ...entry,
           actorId: entry.actorId,
+          eventId: english.eventId,
           senderName: entry.senderId ? names.get(entry.senderId) : undefined,
           actorName: english.actor.name,
           actorNameFr: french.actor.name,

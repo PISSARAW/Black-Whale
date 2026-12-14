@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SocialLinks from '$lib/components/SocialLinks.svelte'
   import type { PageData } from './$types'
   import Seo from '$lib/components/Seo.svelte'
   import { articleSchema, breadcrumbSchema, publisherSchema } from '$lib/seo/schema'
@@ -55,6 +56,10 @@
     <h2>{$t.discovery.about.correctionsTitle}</h2>
     <p>{$t.discovery.about.corrections}</p>
     <a href={repository} rel="noreferrer" target="_blank">{$t.discovery.about.repository} ↗</a>
+  </section>
+  <section>
+    <h2>{$locale === 'fr' ? 'Suivre Explore Black Whale' : 'Follow Explore Black Whale'}</h2>
+    <SocialLinks locale={$locale} />
   </section>
   <footer>
     <p>{$t.discovery.about.disclaimer}</p>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SocialLinks from './SocialLinks.svelte'
   import JourneyLinks from '$lib/reading/JourneyLinks.svelte'
   import { link, locale, t } from '$lib/i18n'
   import { DISCOVERY_PATH, GUIDE_PATH, guideLabel } from '$lib/seo/discovery'
@@ -12,6 +13,7 @@
   <JourneyLinks />
   <div class="footer-brand">
     <strong>Black Whale</strong>
+    <SocialLinks locale={$locale} compact />
   </div>
 
   <nav class="footer-nav" aria-label={$t.layout.archiveSections}>

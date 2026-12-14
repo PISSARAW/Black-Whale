@@ -66,6 +66,7 @@ jobs:
       - name: Collect rankings and answer citations
         timeout-minutes: 310
         env:
+          VISIBILITY_PANEL: ${{ vars.VISIBILITY_PANEL }}
           VISIBILITY_SAMPLE: ${{ inputs.campaign == 'sample' }}
           VISIBILITY_PROVIDERS: ${{ vars.VISIBILITY_PROVIDERS }}
           VISIBILITY_MAX_REQUESTS: ${{ vars.VISIBILITY_MAX_REQUESTS }}

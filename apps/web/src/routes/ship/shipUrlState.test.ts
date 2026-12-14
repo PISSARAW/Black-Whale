@@ -86,3 +86,14 @@ describe('ship URL state', () => {
     expect(url.search).toBe('?eventId=e1&tier=tier-3&location=t3-cinema')
   })
 })
+
+it('opens a reconstruction link and shares its certainty filter without losing the target', () => {
+  const url = new URL('https://example.test/ship?eventId=e1&positions=world')
+  const state = readShipUrlState(url, locations)
+  expect(state.positionFilter).toBe('ALL')
+  const filtered = writeShipUrlState(url, { ...state, positionFilter: 'POSSIBLE' })
+  expect(readShipUrlState(filtered, locations).positionFilter).toBe('POSSIBLE')
+  expect(filtered.searchParams.get('eventId')).toBe('e1')
+  filtered.searchParams.set('certainty', 'invalid')
+  expect(readShipUrlState(filtered, locations).positionFilter).toBe('ALL')
+})

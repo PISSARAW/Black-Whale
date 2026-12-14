@@ -47,7 +47,7 @@ function visibleNodes(nodes: readonly EvidenceNode[], limit: number) {
       id: node.id,
       revealedAtChapter: node.revealedAtChapter,
       dependencyIds: unique(node.dependencyIds),
-      sourceIds: unique(node.sourceIds),
+      sourceIds: unique(node.sourceIds.map((id) => id.trim())),
       assumptions: unique(node.assumptions),
     })
   }
@@ -114,7 +114,7 @@ export function buildEvidenceGraph(
     invalidatedBy({ sourceIds = [], evidenceIds = [] }) {
       const affected = new Set(evidenceIds.filter((id) => visible.has(id)))
       for (const source of sourceIds) {
-        for (const id of usages.get(source) ?? []) affected.add(id)
+        for (const id of usages.get(source.trim()) ?? []) affected.add(id)
       }
       for (const id of affected) {
         for (const child of dependents.get(id) ?? []) affected.add(child)

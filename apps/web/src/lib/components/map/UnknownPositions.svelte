@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { MapPresence as ProjectedPosition } from './markerProjection'
+  let { positions = null }: { positions?: ProjectedPosition[] | null } = $props()
   import { page } from '$app/stores'
   import { mapState } from '$lib/state/mapState.svelte'
   import { displayName } from '$lib/utils/displayNames'
@@ -21,6 +23,7 @@
     locationId: string | null
   }
 
+  let presences = $derived((positions ?? $page.data.worldState?.presences ?? []) as MapPresence[])
   let unknownCharacters = $derived.by(() => {
     const worldState = $page.data.worldState
     const locations = new Map<string, MapLocation>(
@@ -32,7 +35,7 @@
     const bodies = (worldState?.bodies || []) as MapBody[]
     const characters = (worldState?.characters || []) as MapCharacter[]
 
-    return ((worldState?.presences || []) as MapPresence[])
+    return presences
       .filter((presence) => {
         const location = presence.locationId ? locations.get(presence.locationId) : null
         return !location || location.type === 'UNKNOWN'

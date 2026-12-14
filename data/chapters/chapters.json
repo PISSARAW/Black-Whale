@@ -863,6 +863,7 @@
       },
       {
         "event": "Kurapika sets the rules: a white line nobody crosses, force without warning, exclusion for anyone who breaks it",
+        "worldEventId": "ch-369-kurapika-lays-down-the-rules-of-the-nen-class",
         "storyDate": "Day 2 · Monday · 09:00",
         "charactersInvolved": [
           "kurapika",
@@ -888,6 +889,7 @@
       },
       {
         "event": "Silent Majority possesses Loberry during Kurapika's first Nen class",
+        "worldEventId": "ch-369-silent-majority-possesses-loberry",
         "storyDate": "Day 2 · Monday · 09:00",
         "charactersInvolved": ["loberry", "kurapika"],
         "location": "Tier 1 - Room 1014",
@@ -895,6 +897,7 @@
       },
       {
         "event": "Asked who already knows Nen, only Furykov and Belerainte raise a hand",
+        "worldEventId": "ch-369-kurapika-asks-who-already-knows-nen",
         "storyDate": "Day 2 · Monday · 09:00",
         "charactersInvolved": ["kurapika", "furykov", "belerainte"],
         "location": "Tier 1 - Room 1014",
@@ -929,6 +932,7 @@
       },
       {
         "event": "Four tsuchibokko fasten onto Barrigen and drain him in front of the class",
+        "worldEventId": "ch-370-silent-majority-kills-barrigen",
         "storyDate": "Day 2 · Monday · 09:00",
         "charactersInvolved": ["barrigen", "loberry", "kurapika", "belerainte"],
         "location": "Tier 1 - Room 1014",

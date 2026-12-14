@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { MapPresence as ProjectedPosition } from './markerProjection'
+  let { positions = null }: { positions?: ProjectedPosition[] | null } = $props()
   import { mapState } from '$lib/state/mapState.svelte'
   import CharacterMarker from './CharacterMarker.svelte'
   import CharacterMarkerGroup from './CharacterMarkerGroup.svelte'
@@ -106,7 +108,11 @@
       appearances: [],
       locations: [],
     }) as MapWorldState
-    return { ...state, locations: ($page.data.locations || state.locations || []) as Location[] }
+    return {
+      ...state,
+      presences: positions ?? state.presences,
+      locations: ($page.data.locations || state.locations || []) as Location[],
+    }
   })
   let perspective = $derived(($page.data.perspective || null) as PerspectiveState | null)
   let events = $derived(($page.data.events || []) as (MapEvent & { sequence?: number })[])

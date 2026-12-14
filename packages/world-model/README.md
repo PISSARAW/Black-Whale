@@ -12,8 +12,9 @@ decisions: []
 # World Model du Black Whale
 
 Le package expose des fonctions pures via `packages/world-model/src/index.ts`. Il partage les
-contrats de Reconstruction avec le web. Le P0 prépare les preuves sans
-calculer de positions intermédiaires ni réécrire les présences de la carte.
+contrats de Reconstruction avec le web. Sur la carte, le filtre « Reconstruire les positions » affiche une projection
+distincte des présences historiques, réservée au lecteur. Le paramètre
+`positions=world` active la projection pour un lien partagé.
 
 ## Préparer une lecture
 
@@ -43,13 +44,34 @@ pnpm --filter @black-whale/canon-compiler --silent audit:trajectories
 
 Le rapport JSON contient des spoilers. Il reste réservé à l’édition.
 
-| presenceKind          | Interprétation                                         |
-| --------------------- | ------------------------------------------------------ |
-| SIGHTING              | Observation à un événement, sans fin déclarée          |
-| CONTINUOUS            | Présence attestée jusqu’à une borne inclusive déclarée |
-| UNSPECIFIED ou absent | Étape à revoir, aucune preuve de continuité            |
+| presenceKind          | Interprétation                                                        |
+| --------------------- | --------------------------------------------------------------------- |
+| SIGHTING              | Observation à un événement précis, fin éventuelle réservée à la carte |
+| CONTINUOUS            | Présence attestée jusqu’à une borne inclusive déclarée                |
+| UNSPECIFIED ou absent | Étape à revoir, aucune preuve de continuité                           |
 
 Une fin calculée par relais ne prouve aucune continuité. Le compilateur
 conserve les anciens intervalles pour la carte. Pour le World Model, fournir
 la qualification de l’étape depuis le catalogue avec la preuve correspondante.
 Une fois convertie, la borne de fin d’un intervalle est exclusive.
+
+## Calculer une position
+
+Appeler `positionAt` avec la chronologie filtrée et les observations d’un seul
+corps. La durée maximale admise par défaut est de cinq minutes du récit.
+Ce seuil éditorial configurable avec `maxGapHours` reste à calibrer. La borne
+haute du temps écoulé doit respecter ce seuil, même si les heures sont imprécises.
+
+- Une observation directe prévaut sur un indice. Deux lieux attestés au même
+  événement produisent une contradiction. Une rupture interrompt le calcul.
+- Une observation récente donne une position possible. Deux observations
+  au même endroit encadrant la cible donnent une position probable.
+- Si le délai est trop long ou non borné, la dernière position reste historique.
+  Un retour en arrière hors horloge sépare les séquences du voyage.
+- Après retrait d’une source, recalculer à partir des observations restantes.
+
+La projection utilise les scènes localisées reliées par `worldEventId` ou par
+titre identique dans le même chapitre et les étapes explicitement qualifiées.
+Elle écarte les corps masqués et les clones. Aucune hypothèse ne devient une
+preuve pour une autre scène. Les liens du cours de Nen aux chapitres 369 et
+370 servent de cas de référence au changement de limite de lecture.

@@ -84,6 +84,15 @@ export class EventIndex {
     return this.ordered
   }
 
+  /** Compare resolved inclusive bounds using the same order as after(), including flashbacks. */
+  async validateStay(start: EventRef, end: EventRef | null, characterId: string): Promise<void> {
+    const events = await this.all()
+    const first = events.findIndex((event) => event.id === start.id)
+    const last = events.findIndex((event) => event.id === end?.id)
+    if (first < 0 || last < 0 || last < first)
+      throw new Error(`${characterId} : présence continue invalide (${start.id} → ${end?.id})`)
+  }
+
   /** The next event on the timeline, which is where an inclusive bound closes. */
   async after(event: EventRef | null): Promise<EventRef | null> {
     if (!event) return null

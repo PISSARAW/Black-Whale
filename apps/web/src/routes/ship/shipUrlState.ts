@@ -1,3 +1,4 @@
+import { positionCopy, type PositionFilter } from '$lib/components/map/projection/worldFilter'
 import type { BeyondLineageFilter, MapEntityFilter } from '$lib/state/mapState.svelte'
 import { resolveRegionLocationSlug } from '$lib/map/mapAssetRegistry'
 
@@ -22,6 +23,7 @@ const FACTIONS = new Set(['princes', 'guards', 'hunters', 'spider', 'mafia'])
 export interface ShipUrlState {
   tier: string | null
   location: string | null
+  positionFilter?: PositionFilter
   showEntities: boolean
   entityType: MapEntityFilter
   factions: string[]
@@ -66,6 +68,14 @@ function validatedLocation(url: URL, tier: string | null, locations: UrlLocation
   return matched && belongsToTier(matched, tier, locations) ? requested : null
 }
 
+function readPositionFilter(url: URL): PositionFilter {
+  if (url.searchParams.get('positions') !== 'world') return null
+  const filter = url.searchParams.get('certainty')
+  return filter && Object.hasOwn(positionCopy.en.labels, filter)
+    ? (filter as PositionFilter)
+    : 'ALL'
+}
+
 export function readShipUrlState(url: URL, locations: UrlLocation[]): ShipUrlState {
   const requestedTier = url.searchParams.get('tier')
   const tier = SHIP_TIERS.includes(requestedTier as (typeof SHIP_TIERS)[number])
@@ -75,7 +85,9 @@ export function readShipUrlState(url: URL, locations: UrlLocation[]): ShipUrlSta
   const entity = url.searchParams.get('entity') as MapEntityFilter | null
   const lineage = url.searchParams.get('lineage') as BeyondLineageFilter | null
 
+  const positionFilter = readPositionFilter(url)
   return {
+    ...(positionFilter ? { positionFilter } : {}),
     tier,
     location,
     showEntities: url.searchParams.get('positions') !== '0',
@@ -86,14 +98,31 @@ export function readShipUrlState(url: URL, locations: UrlLocation[]): ShipUrlSta
   }
 }
 
+function writePositionFilter(next: URL, state: ShipUrlState) {
+  if (!state.showEntities) next.searchParams.set('positions', '0')
+  else if (state.positionFilter) {
+    next.searchParams.set('positions', 'world')
+    if (state.positionFilter !== 'ALL') next.searchParams.set('certainty', state.positionFilter)
+  }
+}
+
 export function writeShipUrlState(url: URL, state: ShipUrlState): URL {
   const next = new URL(url)
-  for (const key of ['tier', 'location', 'positions', 'entity', 'faction', 'lineage', 'unknown']) {
+  for (const key of [
+    'tier',
+    'location',
+    'positions',
+    'certainty',
+    'entity',
+    'faction',
+    'lineage',
+    'unknown',
+  ]) {
     next.searchParams.delete(key)
   }
   if (state.tier) next.searchParams.set('tier', state.tier)
   if (state.tier && state.location) next.searchParams.set('location', state.location)
-  if (!state.showEntities) next.searchParams.set('positions', '0')
+  writePositionFilter(next, state)
   if (state.entityType !== 'all') next.searchParams.set('entity', state.entityType)
   for (const faction of state.factions.filter((item) => FACTIONS.has(item)).sort()) {
     next.searchParams.append('faction', faction)

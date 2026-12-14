@@ -1,3 +1,4 @@
+import type { WorldPositionRow } from '$lib/worldPositions'
 import type {
   AppearanceState,
   Body,
@@ -32,7 +33,9 @@ export type MapCharacter = Character & {
 }
 
 /** A presence row with the two event relations the temporal badge reads. */
-export type MapPresence = Presence & {
+export type MapPresence = Omit<Presence, 'certainty'> & {
+  certainty: WorldPositionRow['status']
+  reconstruction?: WorldPositionRow
   fromEvent?: { sequence?: number | null; chapterId?: string | null } | null
   untilEvent?: { sequence?: number | null } | null
 }

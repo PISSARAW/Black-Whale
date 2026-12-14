@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { positionCopy } from './projection/worldFilter'
+  import type { MapPresence as ProjectedPosition } from './markerProjection'
+  let { positions = null }: { positions?: ProjectedPosition[] | null } = $props()
   import { page } from '$app/stores'
   import { SvelteURLSearchParams } from 'svelte/reactivity'
   import { mapState } from '$lib/state/mapState.svelte'
@@ -31,7 +34,7 @@
   let locations = $derived(
     ($page.data.locations || $page.data.worldState?.locations || []) as MapLocation[],
   )
-  let presences = $derived(($page.data.worldState?.presences || []) as MapPresence[])
+  let presences = $derived((positions ?? $page.data.worldState?.presences ?? []) as MapPresence[])
   let bodies = $derived(($page.data.worldState?.bodies || []) as MapBody[])
   let characters = $derived(($page.data.worldState?.characters || []) as MapCharacter[])
 
@@ -161,8 +164,10 @@
                 {character.name}
               </span>
               <span class="certainty"
-                >{($t.mapUi.certainty as Record<string, string>)[character.certainty] ||
-                  $t.mapUi.certainty.UNKNOWN}</span
+                >{character.certainty === 'POSSIBLE'
+                  ? positionCopy[$locale].labels.POSSIBLE
+                  : ($t.mapUi.certainty as Record<string, string>)[character.certainty] ||
+                    $t.mapUi.certainty.UNKNOWN}</span
               >
             </li>
           {/each}

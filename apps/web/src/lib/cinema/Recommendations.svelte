@@ -2,14 +2,25 @@
   import { page } from '$app/stores'
   import { link, locale } from '$lib/i18n'
   import { readableFilms, filmPath } from './catalog'
+  import { connections } from './links'
   import { cinemaCopy } from './copy'
 
-  let { slug, character }: { slug?: string; character?: string } = $props()
+  let {
+    slug,
+    character,
+    target,
+    chapter,
+  }: { target?: string; chapter?: number; slug?: string; character?: string } = $props()
   let copy = $derived(cinemaCopy[$locale])
-  let chapterLimit = $derived($page.data.spoilerFilter?.limit ?? null)
+  let filter = $derived($page.data.spoilerFilter)
+  let cap = $derived(filter?.limit === filter?.chapters?.last ? null : filter?.limit)
+  let chapterLimit = $derived(chapter == null ? cap : Math.min(chapter, cap ?? chapter))
   let films = $derived(
     readableFilms(chapterLimit).filter(
-      (film) => film.slug === slug || film.cast.some(({ id }) => id === character),
+      (film) =>
+        film.slug === slug ||
+        film.cast.some(({ id }) => id === character) ||
+        (target && connections(film, chapterLimit).some((item) => item.path === target)),
     ),
   )
 </script>

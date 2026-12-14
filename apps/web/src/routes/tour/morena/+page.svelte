@@ -496,7 +496,7 @@
     <p class="mt-2 hidden max-w-3xl text-sm leading-relaxed text-[#FFFFF0]/70 sm:block">
       {copy.intro}
     </p>
-    <Recommendations slug="morenas-game" />
+    <Recommendations target="/tour/morena" />
   </header>
   <!-- Full screen is this grid over everything else rather than the canvas
        alone: a table with no hand beside it is a room with a chair in it, and

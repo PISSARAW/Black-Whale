@@ -65,7 +65,10 @@ export const clips: readonly Film[] = [
     slug: 'hisoka-chrollo-2d',
     collection: 'games',
     format: 'clip',
-    cast: [],
+    cast: [
+      { id: 'hisoka', name: 'Hisoka' },
+      { id: 'chrollo-lucilfer', name: 'Chrollo Lucilfer' },
+    ],
     copy: {
       en: {
         title: 'Hisoka vs Chrollo — The 2D Game',
@@ -85,7 +88,7 @@ export const clips: readonly Film[] = [
     slug: 'nightmare-feast',
     collection: 'shorts',
     format: 'clip',
-    cast: [],
+    cast: [{ id: 'chrollo-lucilfer', name: 'Chrollo Lucilfer' }],
     copy: {
       en: {
         title: 'Chrollo’s Nightmare Feast',
@@ -105,7 +108,7 @@ export const clips: readonly Film[] = [
     slug: 'franklin',
     collection: 'shorts',
     format: 'clip',
-    cast: [],
+    cast: [{ id: 'franklin-bordeau', name: 'Franklin Bordeau' }],
     copy: {
       en: {
         title: 'Franklin Aboard the Black Whale',
@@ -123,7 +126,10 @@ export const clips: readonly Film[] = [
     slug: 'hisoka-chrollo-short',
     collection: 'shorts',
     format: 'clip',
-    cast: [],
+    cast: [
+      { id: 'hisoka', name: 'Hisoka' },
+      { id: 'chrollo-lucilfer', name: 'Chrollo Lucilfer' },
+    ],
     copy: {
       en: {
         title: 'Hisoka vs Chrollo — First Animation',
@@ -141,7 +147,7 @@ export const clips: readonly Film[] = [
     slug: 'morena-and-me',
     collection: 'shorts',
     format: 'clip',
-    cast: [],
+    cast: [{ id: 'morena-prudo', name: 'Morena Prudo' }],
     copy: {
       en: {
         title: 'Morena Prudo & Me',
@@ -161,7 +167,7 @@ export const clips: readonly Film[] = [
     slug: 'chrollo-teleportation',
     collection: 'games',
     format: 'clip',
-    cast: [],
+    cast: [{ id: 'chrollo-lucilfer', name: 'Chrollo Lucilfer' }],
     copy: {
       en: {
         title: 'Chrollo’s Teleportation',
@@ -181,7 +187,7 @@ export const clips: readonly Film[] = [
     slug: 'morena-lovely-ghostwriter',
     collection: 'games',
     format: 'clip',
-    cast: [],
+    cast: [{ id: 'morena-prudo', name: 'Morena Prudo' }],
     copy: {
       en: {
         title: 'Morena’s Game — Lovely Ghostwriter',
@@ -201,7 +207,7 @@ export const clips: readonly Film[] = [
     slug: 'bungee-gum',
     collection: 'nen',
     format: 'clip',
-    cast: [],
+    cast: [{ id: 'hisoka', name: 'Hisoka' }],
     copy: {
       en: {
         title: 'Hisoka’s Bungee Gum',
@@ -220,7 +226,7 @@ export const clips: readonly Film[] = [
     slug: 'dowsing-chain',
     collection: 'nen',
     format: 'clip',
-    cast: [],
+    cast: [{ id: 'kurapika', name: 'Kurapika' }],
     copy: {
       en: {
         title: 'Kurapika’s Dowsing Chain',
@@ -259,7 +265,7 @@ export const clips: readonly Film[] = [
     slug: 'indoor-fish',
     collection: 'nen',
     format: 'clip',
-    cast: [],
+    cast: [{ id: 'chrollo-lucilfer', name: 'Chrollo Lucilfer' }],
     copy: {
       en: {
         title: 'Chrollo’s Indoor Fish',

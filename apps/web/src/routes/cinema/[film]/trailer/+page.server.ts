@@ -1,3 +1,4 @@
+import { connections } from '$lib/cinema/links'
 import { parsePathname } from '$lib/i18n/config'
 import { videoTranscript } from '$lib/cinema/transcript.server'
 import { error } from '@sveltejs/kit'
@@ -8,12 +9,14 @@ import { cinemaLimit } from '$lib/server/effectiveLimit'
 import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async ({ params, url, cookies }) => {
-  const film = readableFilms(await cinemaLimit(cookies)).find((item) => item.slug === params.film)
+  const limit = await cinemaLimit(cookies)
+  const film = readableFilms(limit).find((item) => item.slug === params.film)
   if (!film) error(404, 'Trailer not found')
   const releases = await cinemaReleases()
   const video = secondaryTrailer(film, releases[film.slug] ?? {}, localTrailerDate())
   if (!video) error(404, 'Trailer not found')
   return {
+    links: connections(film, limit),
     film,
     video,
     transcript: videoTranscript(film, video, parsePathname(url.pathname).locale),

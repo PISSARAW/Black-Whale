@@ -1,5 +1,7 @@
 import { encounterAt, type EncounterPosition } from '@black-whale/world-model'
-import { theoryContext } from '../theoryContext'
+import { readerFactsAt } from '../theoryContext'
+import { visiblePeople } from '../warPeople'
+import { citations } from './fans/citations'
 import { worldScenes } from '../worldScenes'
 import { assessClaim, assessTheory, type Evidence } from './plausibility'
 import type { registryAt } from './registry'
@@ -16,6 +18,7 @@ type Rule = Pick<Evidence, 'eventId' | 'effect' | 'reason'> | SpatialRule
 
 // Keys bind an interpretation to a specific revision. Never send this table to the client.
 const rules = new Map<string, Rule[]>([
+  ...citations,
   [
     'silent-majority-kurapika/1/operator',
     [
@@ -104,16 +107,20 @@ async function interpret(rule: Rule, chapter: number, actors: string[]) {
   return { effect, reason } as const
 }
 
-async function evidenceFor(key: string, claim: Claim, chapter: number) {
+type Scope = {
+  chapter: number
+  people: Set<string>
+  facts: Map<string, Awaited<ReturnType<typeof readerFactsAt>>[number]>
+}
+
+async function evidenceFor(key: string, claim: Claim, scope: Scope) {
   const checks = rules.get(key)
-  if (!checks) return []
-  const context = await theoryContext({ chapter, actors: claim.actors }, chapter)
-  if (!context) return []
+  if (!checks || !claim.actors.every((id) => scope.people.has(id))) return []
   const evidence: Evidence[] = []
   for (const rule of checks) {
-    const fact = context.readerFacts.find((f) => f.eventId === rule.eventId)
+    const fact = scope.facts.get(rule.eventId)
     if (!fact) continue
-    const result = await interpret(rule, chapter, claim.actors)
+    const result = await interpret(rule, scope.chapter, claim.actors)
     if (!result) continue
     evidence.push({
       eventId: fact.eventId,
@@ -126,13 +133,29 @@ async function evidenceFor(key: string, claim: Claim, chapter: number) {
   return evidence
 }
 
-export async function evaluateEntry(entry: Entry, chapter: number) {
+async function assessEntry(entry: Entry, scope: Scope) {
   const version = entry.previous.length + 1
   const claims = await Promise.all(
     entry.current.hypotheses.map(async (claim) => {
       const key = [entry.id, version, claim.id].join('/')
-      return assessClaim(await evidenceFor(key, claim, chapter))
+      return assessClaim(await evidenceFor(key, claim, scope))
     }),
   )
   return { ...entry, assessment: assessTheory(claims) }
+}
+
+export async function evaluateEntries(entries: Entry[], chapter: number) {
+  if (!entries.length || !Number.isSafeInteger(chapter) || chapter < 359) return []
+  const [facts, people] = await Promise.all([readerFactsAt(chapter), visiblePeople(chapter)])
+  const scope: Scope = {
+    chapter,
+    people: new Set(people.map((person) => person.id)),
+    facts: new Map(facts.map((fact) => [fact.eventId, fact])),
+  }
+  return Promise.all(entries.map((entry) => assessEntry(entry, scope)))
+}
+
+export async function evaluateEntry(entry: Entry, chapter: number) {
+  const [result] = await evaluateEntries([entry], chapter)
+  return result
 }

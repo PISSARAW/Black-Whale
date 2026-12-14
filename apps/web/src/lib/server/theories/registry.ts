@@ -2,13 +2,19 @@ import { foldSearch } from '$lib/search/text'
 
 type Copy = { en: string; fr: string }
 type Source = {
+  originalTitle?: string
+  credit?: Copy
   author: string
   published: string
   url: string
-} & ({ platform: 'YouTube' | 'Reddit' | 'X' } | { platform: 'Discord'; publicationApproved: true })
+} & (
+  | { platform: 'YouTube' | 'Reddit' | 'X' | 'note' | 'Forums Mangas France' }
+  | { platform: 'Discord'; publicationApproved: true }
+)
 
 export interface Revision {
   chapter: number
+  topic?: Copy
   title: Copy
   summary: Copy
   sources: Source[]
@@ -21,8 +27,11 @@ export interface Theory {
 }
 
 const links = {
+  note: /^https:\/\/note\.com\/[a-zA-Z0-9_-]+\/n\/n[a-f0-9]{12}$/,
+  'Forums Mangas France': /^https:\/\/forums\.mangas-fr\.com\/topic\/\d+-[a-z0-9-]+\/$/,
   YouTube: /^https:\/\/(?:(?:www\.)?youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)[\w-]{11}$/,
-  Reddit: /^https:\/\/(?:www\.)?reddit\.com\/r\/[\w]+\/comments\/[a-z0-9]+(?:\/[\w-]*){0,3}$/,
+  Reddit:
+    /^https:\/\/(?:www\.)?reddit\.com\/r\/[\w]+\/comments\/[a-z0-9]+(?:\/[\p{L}\d_-]*){0,3}$/u,
   X: /^https:\/\/(?:x|twitter)\.com\/\w+\/status\/\d+$/,
   Discord: /^https:\/\/discord\.com\/channels\/\d+\/\d+\/\d+$/,
 }
@@ -32,6 +41,7 @@ function validSource(source: Source) {
   const date = new Date(published)
   return (
     author.trim() &&
+    (!source.credit || complete(source.credit)) &&
     links[platform]?.test(url) &&
     (platform !== 'Discord' || source.publicationApproved === true) &&
     Number.isFinite(date.valueOf()) &&
@@ -87,8 +97,9 @@ function searchable(version: Revision) {
   return foldSearch(
     [
       ...Object.values(version.title),
+      ...Object.values(version.topic ?? {}),
       ...Object.values(version.summary),
-      ...version.sources.flatMap((s) => [s.platform, s.author]),
+      ...version.sources.flatMap((s) => [s.platform, s.author, s.originalTitle]),
       ...version.hypotheses.flatMap((h) => [...h.actors, ...Object.values(h.claim)]),
     ].join(' '),
   )
@@ -97,12 +108,13 @@ function searchable(version: Revision) {
 export function registryAt(rows: Theory[], chapter: number, query = '') {
   if (!Number.isSafeInteger(chapter) || chapter < 359) return []
   const terms = foldSearch(query).split(' ')
+  const exactId = /^bw-\d+$/i.test(query.trim()) ? query.trim().toLowerCase() : undefined
   return rows
     .flatMap(({ id, versions }) => {
       const visible = versions.filter((v) => v.chapter <= chapter)
       const current = visible.at(-1)
-      if (!current) return []
-      const text = searchable(current)
+      if (!current || (exactId && exactId !== id)) return []
+      const text = foldSearch(id) + ' ' + searchable(current)
       if (!terms.every((term) => text.includes(term))) return []
       return [{ id, current, previous: visible.slice(0, -1).reverse() }]
     })

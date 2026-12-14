@@ -60,3 +60,6 @@ __pycache__/
 .DS_Store
 /generated_images/
 /_to_delete/
+
+# Local search and AI measurement exports.
+/visibility-results/

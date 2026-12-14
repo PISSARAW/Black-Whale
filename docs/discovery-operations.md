@@ -20,6 +20,50 @@ voyage chapter link in the sitemap and both full text guides, plus canonical and
 indexing metadata on the latest chapter in both languages. These checks detect
 publication gaps. They cannot establish that an engine indexed a URL.
 
+### Automated ranking and citation collection
+
+Use the **Black Whale visibility** workflow on the default branch. The existing
+audit runs without any paid credentials. External measurements are opt-in.
+Configure the following under **Settings → Secrets and variables → Actions**.
+
+| Setting                 | Storage  | Value                                       |
+| ----------------------- | -------- | ------------------------------------------- |
+| SERPAPI_KEY             | Secret   | SerpApi key for Google and Bing             |
+| OPENAI_API_KEY          | Secret   | OpenAI Responses API key                    |
+| PERPLEXITY_API_KEY      | Secret   | Perplexity Agent API key                    |
+| VISIBILITY_PROVIDERS    | Variable | `google,bing,openai,perplexity` or a subset |
+| VISIBILITY_MAX_REQUESTS | Variable | Maximum outbound provider requests per run  |
+| VISIBILITY_WEEKLY       | Variable | Set to `true` to enable full Monday runs    |
+
+1. Select the providers and add their credentials. For four providers, set
+   the cap to 8 and use **Run workflow → sample**. Check the first FR and EN
+   observations for each provider in the artifact.
+2. Check billing and quotas for the selected services. The cap counts HTTP
+   requests. API token charges and web search calls inside an answer vary.
+3. For all 500 targets, allow 500 requests per selected provider (2,000 for
+   four). Run **full** once or enable the weekly variable. The default manual
+   choice **audit** never calls the providers. Pull requests only run tests
+   and local checks. A failed publication audit blocks external calls.
+4. Review the run summary and download **black-whale-measurements**. Each
+   completed run includes the panel, individual observations, failed IDs and
+   totals by service, language and topic. Download the artifacts before their
+   90-day expiry for long-term comparisons. A partial run fails visibly and
+   retains completed observations. Re-running a campaign can incur new charges.
+
+Search uses the first organic results page from SerpApi, with France for French
+and the US for English. A missing rank means absence within the returned depth.
+The AI prompts add the Black Whale arc and request web sources in the panel
+language. They do not give the expected URL. API answers can differ from the
+consumer apps. OpenAI URL annotations and Perplexity numbered references
+identify cited links. Unreferenced search results never count. Each answer
+counts at most once even when it cites several matching URLs.
+
+Inspect the `citations` URLs before changing `supported` from `null` to a
+boolean and rescoring. This field records a separate editorial review.
+HTTP errors, missing search evidence and malformed responses go into
+`failures.json`. Throttling, authorization or billing failures stop that provider,
+as do three consecutive failures. Other providers continue independently.
+
 ### Measuring search positions and citations
 
 Each panel entry pairs one search query with one AI prompt, its language, a stable

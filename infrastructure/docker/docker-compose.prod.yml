@@ -143,6 +143,9 @@ services:
       dockerfile: infrastructure/docker/Dockerfile.greed-island
     environment:
       ORIGIN: https://greed-island.${DOMAIN:?Set DOMAIN in .env.production}
+      GREED_ISLAND_DUO_DATA: /var/lib/greed-island/duo
+    volumes:
+      - greed_island_data:/var/lib/greed-island
     expose: ['3004']
     healthcheck:
       test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:3004/]
@@ -273,6 +276,7 @@ volumes:
   postgres_data:
   postgres_backups:
   clash_data:
+  greed_island_data:
   caddy_data:
   caddy_config:
   umami_data:

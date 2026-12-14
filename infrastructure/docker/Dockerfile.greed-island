@@ -23,6 +23,8 @@ COPY --from=dependencies /app/apps/greed-island/node_modules ./apps/greed-island
 COPY --from=builder /app/apps/greed-island/build ./apps/greed-island/build
 COPY --from=workspace /app/apps/greed-island/package.json ./apps/greed-island/package.json
 
+RUN mkdir -p /var/lib/greed-island && chown node:node /var/lib/greed-island
+
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3004
 EXPOSE 3004
 USER node

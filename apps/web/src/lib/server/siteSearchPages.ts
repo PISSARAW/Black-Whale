@@ -2,6 +2,12 @@ import { MORENA_MODE_CHAPTER } from '$lib/tour/modePaths'
 import type { SearchDocument } from './siteSearchRanking'
 
 const PAGES = [
+  ['/war', 'Catch up across storylines', 'Reprendre les intrigues parallèles'],
+  ['/war?view=council', 'Royal council · 14 princes', 'Conseil royal · 14 princes'],
+  ['/war?view=network', 'Changing alliances and rivalries', 'Alliances et rivalités par chapitre'],
+  ['/war?view=cases', 'Mysteries and evidence', 'Mystères et indices'],
+  ['/war?view=positions', 'Movements and rooms', 'Déplacements et chambres'],
+  ['/war?view=knowledge', 'Knowledge by observer', 'Connaissances par témoin'],
   ['/cinema', 'Cinema · Films and trailers', 'Cinéma · Films et bandes-annonces'],
   ['/timeline/parallel', 'Parallel storylines', 'Intrigues parallèles'],
   ['/fighting/pvp', 'Clash · Private duel', 'Clash · Duel privé'],

@@ -1,3 +1,4 @@
+import { caseEntries } from './warCases'
 import { parallelLanes, recapPath, storylines } from '$lib/reading/storylines'
 import { FILMS, filmPath } from '$lib/cinema/catalog'
 import { publicText } from '$lib/i18n/publicText'
@@ -174,6 +175,9 @@ async function buildSearchCatalog() {
     latestChapter: Math.max(...chapters.map((chapter) => chapter.number)),
     documents: [
       ...searchPages(),
+      ...caseEntries.map(({ titleFr, ...entry }) =>
+        document({ ...entry, kind: 'page' }, { titleFr, dated: true }),
+      ),
       ...parallelLanes.map((id) =>
         document(
           {

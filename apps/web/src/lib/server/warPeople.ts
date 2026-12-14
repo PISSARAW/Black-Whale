@@ -1,0 +1,125 @@
+import { readDataFile } from './data-files'
+import { readIdentityRevealChapter } from './character-visibility'
+import { relations } from './warRelations'
+import { foldSearch } from '$lib/search/text'
+import type { Locale } from '$lib/i18n/config'
+
+type Stop = { location: string; fromChapterId: string; certainty?: string; outsideDoorOf?: string }
+interface Person {
+  id: string
+  canonicalName: string
+  firstAppearanceChapterId?: string
+  identityRevealedInChapterId?: string
+  aliases?: string[]
+  guardianBeast?: { sourceChapterId: string }
+  mapTrajectory?: Stop[]
+  mangaAppearances?: { chapter: number; status: string }[]
+}
+interface Space {
+  id: string
+  name: string
+  nameFr?: string
+}
+export interface WindowFilters {
+  chapter: number
+  since: number
+  locale: Locale
+  query: string
+  room: string
+  actor: string
+}
+function number(id?: string) {
+  return Number(id?.match(/^ch-(\d+)/)?.[1] ?? Infinity)
+}
+
+export async function visiblePeople(chapter: number) {
+  const people = await readDataFile<Person[]>('characters/characters.json')
+  return people.filter(
+    (person) =>
+      person.canonicalName &&
+      number(person.firstAppearanceChapterId) <= chapter &&
+      (readIdentityRevealChapter(person) ?? 0) <= chapter,
+  )
+}
+
+function politicalStatus(person: Person, chapter: number) {
+  const death = person.mangaAppearances?.find(
+    (entry) => entry.status === 'death' && entry.chapter <= chapter,
+  )
+  if (death) return { state: 'death', chapter: death.chapter }
+  if (person.id !== 'prince-halkenburg' || chapter < 406) return null
+  return chapter >= 413 ? { state: 'rights', chapter: 413 } : { state: 'body', chapter: 406 }
+}
+export async function council(chapter: number) {
+  const people = await visiblePeople(chapter)
+  const princes = people.filter((person) => person.id.startsWith('prince-'))
+  const known = new Map(princes.map((p) => [p.id, p.canonicalName]))
+  known.set('justice-bureau', 'Justice Bureau')
+  const visible = relations.filter((edge) => edge.chapter <= chapter)
+  return princes
+    .map((p) => {
+      const beast = number(p.guardianBeast?.sourceChapterId)
+      return {
+        id: p.id,
+        name: p.canonicalName,
+        rank: parseInt(p.aliases?.[0] ?? '0', 10),
+        status: politicalStatus(p, chapter),
+        beast: beast <= chapter ? beast : null,
+        ties: visible
+          .filter((e) => e.from === p.id || e.to === p.id)
+          .map((e) => ({ ...e, other: known.get(e.from === p.id ? e.to : e.from) ?? e.from })),
+      }
+    })
+    .sort((a, b) => a.rank - b.rank)
+}
+
+function zone(space: Space | undefined, locale: Locale) {
+  if (!space) return locale === 'fr' ? 'Lieu non précisé' : 'Unspecified location'
+  return locale === 'fr' ? (space.nameFr ?? space.name) : space.name
+}
+function position(stop: Stop, spaces: Map<string, Space>, locale: Locale) {
+  const space = spaces.get(stop.location)
+  // Current room names can include later occupants. Only expose the physical code.
+  const room = stop.location.match(/room-(\d+)/)?.[1]
+  if (room) return (locale === 'fr' ? 'Chambre ' : 'Room ') + room
+  const deck = stop.location.match(/^tier-(\d+)/)?.[1]
+  if (space && !/prison-beyond|warehouse/.test(stop.location)) return zone(space, locale)
+  if (deck) return (locale === 'fr' ? 'Niveau ' : 'Tier ') + deck
+  return zone(undefined, locale)
+}
+export async function movements(filters: WindowFilters) {
+  const people = await visiblePeople(filters.chapter)
+  const plan = await readDataFile<{ spaces: Space[] }>('ship/blueprint.json')
+  const spaces = new Map(plan.spaces.map((s) => [s.id, s]))
+  const rows = people.flatMap((person) =>
+    (person.mapTrajectory ?? []).flatMap((stop) => {
+      const chapter = number(stop.fromChapterId)
+      if (chapter < filters.since || chapter > filters.chapter) return []
+      const name = person.canonicalName
+      const place = position(stop, spaces, filters.locale)
+      const door = stop.outsideDoorOf?.match(/room-(\d+)/)?.[1]
+      return [
+        {
+          id: person.id,
+          name,
+          chapter,
+          place,
+          door,
+          probable: stop.certainty === 'PROBABLE',
+          space: spaces.has(stop.location) ? stop.location : null,
+        },
+      ]
+    }),
+  )
+  const rooms = [...new Set(rows.map((r) => r.place))].sort((a, b) =>
+    a.localeCompare(b, filters.locale, { numeric: true }),
+  )
+  const room = rooms.includes(filters.room) ? filters.room : ''
+  const query = foldSearch(filters.query).split(' ').filter(Boolean)
+  const hits = rows.filter(
+    (r) =>
+      (!room || room === r.place) &&
+      query.every((term) => foldSearch([r.name, r.place, r.door].join(' ')).includes(term)),
+  )
+  return { room, rooms, hits: hits.sort((a, b) => b.chapter - a.chapter) }
+}

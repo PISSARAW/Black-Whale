@@ -1,0 +1,188 @@
+.war-desk {
+  max-width: 76rem;
+  margin: auto;
+  padding: clamp(1rem, 5vw, 4.5rem) var(--page-gutter) 6rem;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.war-desk header > small {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.war-desk h1 {
+  font:
+    400 clamp(2.4rem, 5.6vw, 5.2rem)/1.07 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0.75rem 0 1.4rem;
+}
+.war-desk nav,
+.war-desk form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.15rem;
+  align-items: center;
+}
+.war-desk nav {
+  border-bottom: 1px solid var(--line-default);
+}
+.war-desk nav a {
+  padding: 0.75rem 0;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+}
+.war-desk nav a[aria-current],
+.war-desk nav a:hover {
+  color: var(--accent-gold-bright);
+  border-color: currentColor;
+}
+.war-desk form {
+  background: var(--surface-panel);
+  align-items: end;
+  padding: 1.2rem;
+  margin: 1.5rem 0;
+  gap: 1rem;
+}
+.war-desk label {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.81rem;
+  max-width: 100%;
+  color: var(--text-secondary);
+}
+.war-desk :is(input, select, button) {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 1rem;
+  padding: 0.6rem;
+  border: 1px solid var(--line-default);
+  border-radius: 0.3rem;
+  color: var(--text-primary);
+  background: var(--surface-void);
+  min-height: 44px;
+}
+.war-desk input[type='number'] {
+  width: 8rem;
+}
+.war-desk button {
+  background: #ebc986;
+  color: #151c23;
+  cursor: pointer;
+  padding-inline: 1.4rem;
+  font-weight: 650;
+}
+.war-desk form a {
+  align-self: end;
+  padding: 0.75rem 0;
+  font-size: 0.85rem;
+}
+.war-desk article {
+  border-top: 1px solid var(--line-default);
+  padding: 1.25rem 0;
+}
+.war-desk small {
+  display: block;
+  color: var(--accent-gold-bright);
+  font: 500 0.79rem/1.5 var(--font-mono, monospace);
+}
+.war-desk h2 {
+  font-size: 1.35rem;
+  line-height: 1.35;
+  margin: 0.6rem 0;
+}
+.war-desk h3 {
+  font-size: 1.04rem;
+  line-height: 1.4;
+  margin: 0.45rem 0;
+}
+.war-desk p {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 72ch;
+  margin: 0.5rem 0 1rem;
+}
+.war-desk a {
+  color: #a7dce3;
+  text-underline-offset: 0.2rem;
+}
+.war-desk :is(h2, h3) a {
+  color: inherit;
+  text-decoration: none;
+}
+.war-desk a:hover {
+  color: var(--accent-gold-bright);
+  text-decoration: underline;
+}
+.war-desk .lanes,
+.war-desk .edge,
+.war-desk .move,
+.war-desk .royal {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.war-desk .lanes {
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.war-desk .edge {
+  align-items: center;
+  text-align: center;
+  grid-template-columns: 1fr 1.3fr 1fr;
+}
+.war-desk .edge a:nth-child(2) {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+.war-desk .edge a:nth-child(2):hover {
+  text-decoration: underline;
+}
+.war-desk .move {
+  grid-template-columns: 6rem 1fr 1fr;
+}
+.war-desk .royal {
+  grid-template-columns: 4rem 1fr 1fr;
+  align-items: baseline;
+}
+.war-desk .royal strong {
+  color: var(--accent-gold-bright);
+  font:
+    2rem Georgia,
+    serif;
+}
+.war-desk summary {
+  cursor: pointer;
+  line-height: 1.65;
+  color: #a7dce3;
+}
+@media (max-width: 720px) {
+  .war-desk .lanes {
+    grid-template-columns: 1fr;
+  }
+  .war-desk .move,
+  .war-desk .royal {
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1rem;
+  }
+  .war-desk .move div,
+  .war-desk .royal div {
+    grid-column: 2;
+  }
+  .war-desk .edge {
+    font-size: 0.85rem;
+    gap: 0.5rem;
+  }
+  .war-desk form {
+    padding: 0.9rem;
+    gap: 0.65rem;
+  }
+  .war-desk input[type='number'] {
+    width: 6.25rem;
+  }
+  .war-desk nav {
+    font-size: 0.9rem;
+  }
+}

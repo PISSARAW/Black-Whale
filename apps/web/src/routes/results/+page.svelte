@@ -27,6 +27,15 @@
   {#if data.response}
     <h1>{data.query}</h1>
     <p>
+      <a href={$link('/war?view=positions&q=' + encodeURIComponent(data.query))}
+        >{fr ? 'Chercher dans les déplacements' : 'Search movements'} →</a
+      >
+      ·
+      <a href={$link('/war?view=knowledge&q=' + encodeURIComponent(data.query))}
+        >{fr ? 'Chercher dans les témoignages' : 'Search observations'} →</a
+      >
+    </p>
+    <p>
       {data.response.total ? $t.palette.site.count(data.response.total) : $t.palette.site.empty}
       {#if data.response.spoilerLimit !== null}
         · {fr ? 'Lecture limitée au chapitre' : 'Through chapter'} {data.response.spoilerLimit}{/if}

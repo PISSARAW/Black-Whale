@@ -1,8 +1,7 @@
 import { error } from '@sveltejs/kit'
 import { readableFilms } from '$lib/cinema/catalog'
 import { cinemaReleases, localTrailerDate } from '$lib/cinema/releases.server'
-import { watchVideo, type WatchVideo } from '$lib/cinema/watch'
-import { durationSeconds } from '$lib/cinema/youtube'
+import { watchVideo, secondaryTrailer, startAt } from '$lib/cinema/watch'
 import { hasEnglishTranscript, transcript } from '$lib/cinema/transcript.server'
 import { cinemaLimit } from '$lib/server/effectiveLimit'
 import type { PageServerLoad } from './$types'
@@ -26,16 +25,8 @@ export const load: PageServerLoad = async ({ params, url, cookies }) => {
       )
       .slice(0, 3),
     primary,
-    trailer: release.trailer ?? null,
+    hasTrailer: !!secondaryTrailer(film, release),
     start: startAt(primary, url.searchParams.get('t')),
     transcript: hasEnglishTranscript(release) ? transcript : null,
   }
-}
-
-function startAt(video: WatchVideo | null, value: string | null): number {
-  if (video?.kind !== 'youtube') return 0
-  const seconds = Number(value)
-  return Number.isInteger(seconds) && seconds > 0 && seconds < durationSeconds(video.video.duration)
-    ? seconds
-    : 0
 }

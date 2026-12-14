@@ -1,0 +1,43 @@
+<script lang="ts">
+  import Seo from '$lib/components/Seo.svelte'
+  import { link, locale } from '$lib/i18n'
+  import CinemaPlayer from '$lib/cinema/CinemaPlayer.svelte'
+  import { filmPath, filmPoster, trailerPath } from '$lib/cinema/catalog'
+  import { cinemaCopy } from '$lib/cinema/copy'
+  import { videoMetadata, videoSchema } from '$lib/cinema/watch'
+  import { youtubeWatch } from '$lib/cinema/youtube'
+  import '$lib/cinema/cinema.css'
+  import type { PageData } from './$types'
+
+  let { data }: { data: PageData } = $props()
+  let { film, video, start } = $derived(data)
+  let copy = $derived(cinemaCopy[$locale])
+  let options = $derived({ film, video, locale: $locale, path: trailerPath(film) })
+  let metadata = $derived(videoMetadata(options))
+</script>
+
+<Seo
+  title={metadata.name + ' | Hunter × Hunter'}
+  description={metadata.description}
+  image={metadata.thumbnail}
+  jsonLd={videoSchema(options)}
+  canonicalPath={trailerPath(film)}
+/>
+<div class="cinema-container cinema-detail">
+  <a class="cinema-text-link" href={$link('/cinema')}>← {copy.back}</a>
+  <header class="cinema-detail-title">
+    <h1>{metadata.name}</h1>
+    <p class="cinema-film-meta">{film.copy[$locale].genre}</p>
+  </header>
+  <div id="watch">
+    <CinemaPlayer {film} {video} {start} title={metadata.name} poster={filmPoster(film)} />
+  </div>
+  <a class="cinema-button" href={$link(filmPath(film))}>{copy.watchFilm} →</a>
+  {#if video.kind === 'youtube'}
+    <a class="cinema-text-link cinema-watch-link" href={youtubeWatch(video.video.id, start)}
+      >{copy.youtube} ↗</a
+    >
+  {/if}
+  <p>{metadata.description}</p>
+  <p class="cinema-notice">{copy.notice}</p>
+</div>

@@ -1,8 +1,8 @@
 import { localizePath, type Locale } from '$lib/i18n/config'
 import { absoluteUrl } from '$lib/seo/config'
-import { filmPath, filmPoster, filmTrailer, type Film } from './catalog'
+import { filmPath, trailerPath, filmPoster, filmTrailer, type Film } from './catalog'
 import { cinemaCopy } from './copy'
-import { youtubeEmbed, type YouTubeRelease, type YouTubeVideo } from './youtube'
+import { youtubeEmbed, durationSeconds, type YouTubeRelease, type YouTubeVideo } from './youtube'
 
 export type WatchVideo =
   | { kind: 'youtube'; video: YouTubeVideo; full: boolean }
@@ -18,20 +18,77 @@ export function watchVideo(
   return film.trailer ? { kind: 'trailer', publishedAt } : null
 }
 
-type VideoDescription = { film: Film; video: WatchVideo; locale: Locale }
+export function secondaryTrailer(
+  film: Film,
+  release: YouTubeRelease,
+  date?: string,
+): WatchVideo | null {
+  if (!release.film) return null
+  if (release.trailer?.id === release.film.id) return null
+  return watchVideo({ trailer: release.trailer }, film, date)
+}
+
+export function watchPages(film: Film, release: YouTubeRelease, date?: string) {
+  const primary = watchVideo(release, film, date)
+  if (!primary) return []
+  const pages = [{ path: filmPath(film), video: primary, film }]
+  const trailer = secondaryTrailer(film, release, date)
+  if (trailer) pages.push({ path: trailerPath(film), video: trailer, film })
+  return pages
+}
+
+export function startAt(video: WatchVideo | null, value: string | null): number {
+  if (video?.kind !== 'youtube') return 0
+  const seconds = Number(value)
+  return Number.isInteger(seconds) && seconds > 0 && seconds < durationSeconds(video.video.duration)
+    ? seconds
+    : 0
+}
+
+type VideoDescription = { film: Film; video: WatchVideo; locale: Locale; path?: string }
+
+const previews: Record<string, Record<Locale, string>> = {
+  'hisoka-vs-chrollo': {
+    en: 'Preview the Heavens Arena main event as Hisoka steps into the ring and Chrollo draws the crowd into their duel.',
+    fr: 'Découvrez les premières images du duel à la Tour Céleste. Hisoka entre sur le ring et Chrollo entraîne le public dans le combat.',
+  },
+  'meteor-city': {
+    en: 'A cassette, a room full of children and a show to put on. Watch the trailer for the story of Chrollo and his friends before the Phantom Troupe.',
+    fr: 'Une cassette, une salle pleine d’enfants et un spectacle à monter. Retrouvez Chrollo et ses amis avant la Brigade Fantôme dans la bande-annonce de Meteor City.',
+  },
+  'morenas-game': {
+    en: 'Watch the trailer for The Game of Morena. Across the table from Borksen, Morena lays out the rules of a card game aboard the Black Whale.',
+    fr: 'Dans la bande-annonce du Jeu de Morena, Borksen découvre les règles d’une partie de cartes à bord du Black Whale, face à Morena.',
+  },
+}
+
+function playbackMetadata(film: Film, video: WatchVideo) {
+  if (video.kind === 'youtube')
+    return {
+      thumbnail: video.video.thumbnail,
+      publishedAt: video.video.publishedAt,
+      duration: video.video.duration,
+      language: video.video.language,
+      embedUrl: youtubeEmbed(video.video.id),
+      contentUrl: undefined,
+    }
+  return {
+    thumbnail: absoluteUrl(filmPoster(film)),
+    publishedAt: video.publishedAt,
+    duration: `PT${film.trailer?.seconds}S`,
+    language: 'en',
+    embedUrl: undefined,
+    contentUrl: absoluteUrl(filmTrailer(film)),
+  }
+}
 
 export function videoMetadata({ film, video, locale }: VideoDescription) {
   const copy = film.copy[locale]
   const full = video.kind === 'youtube' && video.full
   return {
     name: full ? copy.title : `${copy.title} — ${cinemaCopy[locale].trailer}`,
-    description: copy.synopsis,
-    thumbnail: video.kind === 'youtube' ? video.video.thumbnail : absoluteUrl(filmPoster(film)),
-    publishedAt: video.kind === 'youtube' ? video.video.publishedAt : video.publishedAt,
-    duration: video.kind === 'youtube' ? video.video.duration : `PT${film.trailer?.seconds}S`,
-    language: video.kind === 'youtube' ? video.video.language : 'en',
-    embedUrl: video.kind === 'youtube' ? youtubeEmbed(video.video.id) : undefined,
-    contentUrl: video.kind === 'trailer' ? absoluteUrl(filmTrailer(film)) : undefined,
+    description: full ? copy.synopsis : (previews[film.slug]?.[locale] ?? copy.synopsis),
+    ...playbackMetadata(film, video),
   }
 }
 
@@ -40,11 +97,12 @@ export function videoSchema(options: VideoDescription) {
   if (!metadata.publishedAt) return null
 
   const { film, video, locale } = options
-  const path = absoluteUrl(localizePath(filmPath(film), locale))
+  const path = absoluteUrl(localizePath(options.path ?? filmPath(film), locale))
   const chapters = video.kind === 'youtube' ? video.video.chapters[locale] : []
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
+    url: path,
     name: metadata.name,
     description: metadata.description,
     thumbnailUrl: [metadata.thumbnail],

@@ -1,3 +1,4 @@
+import { secondaryTrailer } from '$lib/cinema/watch'
 import { readableFilms } from '$lib/cinema/catalog'
 import { cinemaReleases } from '$lib/cinema/releases.server'
 import { cinemaLimit } from '$lib/server/effectiveLimit'
@@ -9,7 +10,7 @@ export const load: PageServerLoad = async ({ cookies }) => {
   return {
     films,
     trailers: films
-      .filter(({ slug }) => releases[slug]?.film && releases[slug]?.trailer)
+      .filter((film) => secondaryTrailer(film, releases[film.slug] ?? {}))
       .map(({ slug }) => slug),
     availability: Object.fromEntries(
       films.map(

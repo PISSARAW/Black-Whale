@@ -284,3 +284,5 @@ export const filmPoster = (film: Film) => `/cinema-media/${film.slug}.jpg`
 export const filmTrailer = (film: Film) => `/cinema-media/${film.slug}.mp4`
 export const filmTrailerCaptions = (film: Film, locale: Locale) =>
   `/cinema-media/${film.slug}.${locale}.vtt`
+
+export const trailerPath = (film: Film) => filmPath(film) + '/trailer'

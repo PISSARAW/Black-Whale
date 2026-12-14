@@ -4,7 +4,7 @@
   import Seo from '$lib/components/Seo.svelte'
   import { link as localizedLink, locale } from '$lib/i18n'
   import { absoluteUrl } from '$lib/seo/config'
-  import { collections, filmPath, filmPoster, filmTrailer } from '$lib/cinema/catalog'
+  import { collections, trailerPath, filmPath, filmPoster, filmTrailer } from '$lib/cinema/catalog'
   import { chaptersLabel, cinemaCopy } from '$lib/cinema/copy'
   import CinemaCard from '$lib/cinema/CinemaCard.svelte'
   import '$lib/cinema/cinema.css'
@@ -137,7 +137,7 @@
               {#if data.trailers.includes(film.slug)}
                 <a
                   class="cinema-text-link"
-                  href={$localizedLink(filmPath(film)) + '#trailer'}
+                  href={$localizedLink(trailerPath(film))}
                   aria-label={copy.watchTrailer + ' — ' + film.copy[$locale].title}
                   >{copy.watchTrailer} ↗</a
                 >

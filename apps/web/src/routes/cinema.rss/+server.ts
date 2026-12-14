@@ -1,7 +1,7 @@
-import { readableFilms, filmPath } from '$lib/cinema/catalog'
+import { readableFilms } from '$lib/cinema/catalog'
 import { cinemaCopy } from '$lib/cinema/copy'
 import { cinemaReleases, localTrailerDate } from '$lib/cinema/releases.server'
-import { videoMetadata, watchVideo } from '$lib/cinema/watch'
+import { videoMetadata, watchPages } from '$lib/cinema/watch'
 import { localizePath, parsePathname } from '$lib/i18n/config'
 import { absoluteUrl } from '$lib/seo/config'
 import { escapeXml } from '$lib/seo/xml'
@@ -14,17 +14,15 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
   const releases = await cinemaReleases()
   const date = localTrailerDate()
   const items = readableFilms(await cinemaLimit(cookies))
-    .flatMap((film) => {
-      const video = watchVideo(releases[film.slug] ?? {}, film, date)
-      if (!video) return []
+    .flatMap((film) => watchPages(film, releases[film.slug] ?? {}, date))
+    .map(({ film, video, path }) => {
       const { name, description, publishedAt } = videoMetadata({ film, video, locale })
-      const link = escapeXml(absoluteUrl(localizePath(filmPath(film), locale)))
+      const link = escapeXml(absoluteUrl(localizePath(path, locale)))
       // The full film is a new release even if visitors used the same page for its trailer.
       const guid = `${link}#${video.kind === 'youtube' ? video.video.id : 'trailer'}`
-      return [
-        {
-          timestamp: publishedAt ? Date.parse(publishedAt) : 0,
-          xml: `    <item>
+      return {
+        timestamp: publishedAt ? Date.parse(publishedAt) : 0,
+        xml: `    <item>
       <title>${escapeXml(name)}</title>
       <description>${escapeXml(description)}</description>
       <link>${link}</link>
@@ -32,8 +30,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
         publishedAt ? `\n      <pubDate>${new Date(publishedAt).toUTCString()}</pubDate>` : ''
       }
     </item>`,
-        },
-      ]
+      }
     })
     .sort((left, right) => right.timestamp - left.timestamp)
   return new Response(

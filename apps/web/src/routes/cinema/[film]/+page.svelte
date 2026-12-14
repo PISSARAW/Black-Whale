@@ -5,9 +5,9 @@
   import { absoluteUrl } from '$lib/seo/config'
   import CinemaCard from '$lib/cinema/CinemaCard.svelte'
   import CinemaPlayer from '$lib/cinema/CinemaPlayer.svelte'
-  import { filmPath, filmPoster } from '$lib/cinema/catalog'
+  import { filmPath, trailerPath, filmPoster } from '$lib/cinema/catalog'
   import { chaptersLabel, cinemaCopy } from '$lib/cinema/copy'
-  import { videoMetadata, videoSchema, type WatchVideo } from '$lib/cinema/watch'
+  import { videoMetadata, videoSchema } from '$lib/cinema/watch'
   import { chapterTime, youtubeWatch } from '$lib/cinema/youtube'
   import '$lib/cinema/cinema.css'
   import { readingCopy } from '$lib/reading/copy'
@@ -21,13 +21,6 @@
   let full = $derived(primary?.kind === 'youtube' && primary.full)
   let metadata = $derived(primary ? videoMetadata({ film, video: primary, locale: $locale }) : null)
   let structured = $derived(primary ? videoSchema({ film, video: primary, locale: $locale }) : null)
-  let trailer = $derived<WatchVideo | null>(
-    data.trailer && data.trailer.id !== (primary?.kind === 'youtube' ? primary.video.id : null)
-      ? { kind: 'youtube', video: data.trailer, full: false }
-      : full && film.trailer
-        ? { kind: 'trailer' }
-        : null,
-  )
   let moments = $derived(primary?.kind === 'youtube' ? primary.video.chapters[$locale] : [])
 </script>
 
@@ -61,6 +54,10 @@
         poster={filmPoster(film)}
       />
     </div>
+    {#if data.hasTrailer}
+      <a id="trailer" class="cinema-button" href={$link(trailerPath(film))}>{copy.watchTrailer} →</a
+      >
+    {/if}
     {#if primary.kind === 'youtube'}
       <a
         class="cinema-text-link cinema-watch-link"
@@ -146,23 +143,6 @@
         rows="12"
         value={data.transcript}></textarea>
     </details>
-  {/if}
-
-  {#if trailer}
-    <section class="cinema-extra" id="trailer">
-      <h2>{copy.trailer}</h2>
-      <CinemaPlayer
-        {film}
-        video={trailer}
-        title={`${local.title} — ${copy.trailer}`}
-        poster={filmPoster(film)}
-      />
-      {#if trailer.kind === 'youtube'}
-        <a class="cinema-text-link cinema-watch-link" href={youtubeWatch(trailer.video.id)}
-          >{copy.youtube} ↗</a
-        >
-      {/if}
-    </section>
   {/if}
 
   {#if data.related.length}

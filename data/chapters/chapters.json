@@ -13,86 +13,233 @@
     "description": "Nasubi appoints Beyond Netero to lead Kakin toward the Dark Continent, and the V5 orders the Zodiacs to capture him."
   },
   {
+    "id": "ch-341",
+    "number": 341,
+    "publicationOrder": 341,
+    "title": "Threats",
+    "timeline": [
+      {
+        "event": "Beyond surrenders to the Zodiacs",
+        "charactersInvolved": ["beyond-netero"]
+      }
+    ],
+    "description": "The Zodiacs learn about the Five Threats before Beyond voluntarily places himself in their custody."
+  },
+  {
+    "id": "ch-342",
+    "number": 342,
+    "publicationOrder": 342,
+    "title": "Challenge",
+    "timeline": [
+      {
+        "event": "The V5 brings Kakin into the V6",
+        "charactersInvolved": []
+      }
+    ],
+    "description": "Beyond challenges the Zodiacs, while the international powers decide to support Kakin and make the Hunters escort him."
+  },
+  {
+    "id": "ch-343",
+    "number": 343,
+    "publicationOrder": 343,
+    "title": "Invitation",
+    "timeline": [
+      {
+        "event": "Leorio and Kurapika are recruited as Zodiacs",
+        "charactersInvolved": ["cheadle-yorkshire", "leorio-paradinight"]
+      }
+    ],
+    "description": "Cheadle recruits Leorio for the expedition, and his recommendation brings Kurapika back into contact with the Association."
+  },
+  {
+    "id": "ch-344",
+    "number": 344,
+    "publicationOrder": 344,
+    "title": "Author",
+    "timeline": [
+      {
+        "event": "Kurapika identifies Tserriednich as his target",
+        "charactersInvolved": ["kurapika", "mizaistom-nana"]
+      }
+    ],
+    "description": "Mizaistom reveals that Tserriednich owns the remaining Scarlet Eyes, giving Kurapika a route into the expedition."
+  },
+  {
+    "id": "ch-345",
+    "number": 345,
+    "publicationOrder": 345,
+    "title": "Signature",
+    "timeline": [
+      {
+        "event": "Tserriednich is revealed as a serial killer",
+        "charactersInvolved": ["prince-tserriednich"]
+      }
+    ],
+    "description": "Tserriednich murders and dismembers young women while treating their bodies as material for his collection."
+  },
+  {
+    "id": "ch-346",
+    "number": 346,
+    "publicationOrder": 346,
+    "title": "Options",
+    "timeline": [
+      {
+        "event": "Kurapika exposes the risk of a Zodiac mole",
+        "charactersInvolved": ["kurapika"]
+      }
+    ],
+    "description": "Kurapika concludes that Beyond prepared allies inside the Hunter Association, and the Zodiacs organize their expedition roles."
+  },
+  {
+    "id": "ch-347",
+    "number": 347,
+    "publicationOrder": 347,
+    "title": "Inauguration",
+    "timeline": [
+      {
+        "event": "Ging reproduces Leorio's Nen technique",
+        "charactersInvolved": []
+      }
+    ],
+    "description": "Ging defeats Muherr's staged ambush by copying and extending the remote-punch technique that Leorio once used on him."
+  },
+  {
+    "id": "ch-348",
+    "number": 348,
+    "publicationOrder": 348,
+    "title": "Resolve",
+    "timeline": [
+      {
+        "event": "Benjamin challenges Tserriednich",
+        "charactersInvolved": ["prince-tserriednich"]
+      }
+    ],
+    "description": "Benjamin tells Tserriednich that only one prince will survive the voyage and promises to eliminate him personally."
+  },
+  {
     "id": "ch-349",
     "number": 349,
     "publicationOrder": 349,
-    "title": "The Mission",
-    "date": "2016-08-22",
+    "title": "Worm Toxin",
     "timeline": [
       {
-        "event": "Meeting of the princes on Tier 1 - Official announcement of the War of Succession",
-        "storyDate": "Day 1 · Sunday",
-        "charactersInvolved": [
-          "nasubi-hui-guo-rou",
-          "prince-benjamin",
-          "prince-camilla",
-          "prince-zhanglei",
-          "prince-tserriednich",
-          "prince-tubeppa",
-          "prince-tyson",
-          "prince-luzurus",
-          "prince-salesale",
-          "prince-halkenburg",
-          "prince-kacho",
-          "prince-fugetsu",
-          "prince-momoze",
-          "prince-marayam",
-          "prince-woble",
-          "queen-oito"
-        ],
-        "location": "Tier 1 - Throne Room"
+        "event": "The fourteen princes enter the Succession Contest",
+        "charactersInvolved": ["prince-tserriednich"]
       },
       {
-        "event": "Explanation of the rules: the Urn of the Seed will choose the successor",
-        "storyDate": "Day 1 · Sunday",
-        "charactersInvolved": [
-          "nasubi-hui-guo-rou",
-          "prince-benjamin",
-          "prince-camilla",
-          "prince-zhanglei",
-          "prince-tserriednich",
-          "prince-tubeppa",
-          "prince-tyson",
-          "prince-luzurus",
-          "prince-salesale",
-          "prince-halkenburg",
-          "prince-kacho",
-          "prince-fugetsu",
-          "prince-momoze",
-          "prince-marayam",
-          "prince-woble"
-        ],
-        "location": "Tier 1"
+        "event": "The rules of the Succession Contest are read out",
+        "charactersInvolved": ["prince-tserriednich"]
       },
       {
-        "event": "The factions begin to organize themselves in their respective chambers",
-        "storyDate": "≈ Day 1-2",
-        "charactersInvolved": [
-          "prince-benjamin",
-          "prince-camilla",
-          "prince-zhanglei",
-          "prince-tserriednich",
-          "prince-tubeppa",
-          "prince-tyson",
-          "prince-luzurus",
-          "prince-salesale",
-          "prince-halkenburg",
-          "prince-kacho",
-          "prince-fugetsu",
-          "prince-momoze",
-          "prince-marayam",
-          "prince-woble"
-        ],
-        "location": "Tiers 1-2 - Chambers of the princes"
+        "event": "Kurapika and Mizaistom trace Beyond's escape plan to Saiyu",
+        "charactersInvolved": ["kurapika", "mizaistom-nana"]
       }
     ],
-    "location": "Tier 1 principalement",
-    "keyEvents": [
-      "Announcement of the War of Succession by King Nasubi",
-      "Presentation of the 14 princes and their initial strategies",
-      "Distribution of rooms in Tiers 1 and 2"
+    "description": "Before the voyage, Tserriednich takes part in the Seed Urn ceremony. The succession contest will begin at departure. Kurapika and Mizaistom suspect Saiyu of working for Pariston."
+  },
+  {
+    "id": "ch-350",
+    "number": 350,
+    "publicationOrder": 350,
+    "title": "Prince",
+    "timeline": [
+      {
+        "event": "Kurapika recruits guards for the younger princes",
+        "charactersInvolved": ["kurapika"]
+      }
     ],
-    "description": "King Nasubi Hui Guo Rou officially announces the start of the War of Succession. The 14 princes (and Princess Woble) divide up into their respective districts on Tiers 1 and 2. Each prince begins to implement his strategy to survive and be chosen by the Urn of the Seed."
+    "description": "Kurapika brings Biscuit, Basho, Izunavi, Hanzo and Melody into the royal bodyguard selection to reach Tserriednich."
+  },
+  {
+    "id": "ch-351",
+    "number": 351,
+    "publicationOrder": 351,
+    "title": "Battle to the Death",
+    "timeline": [
+      {
+        "event": "Hisoka and Chrollo begin their death match",
+        "charactersInvolved": ["hisoka", "chrollo-lucilfer"]
+      }
+    ],
+    "description": "At Heaven's Arena, Chrollo reveals a prepared combination of stolen abilities and promises Hisoka certain death."
+  },
+  {
+    "id": "ch-352",
+    "number": 352,
+    "publicationOrder": 352,
+    "title": "Troublesome",
+    "timeline": [
+      {
+        "event": "Chrollo combines Order Stamp and Gallery Fake",
+        "charactersInvolved": ["hisoka", "chrollo-lucilfer"]
+      }
+    ],
+    "description": "Chrollo demonstrates how copied bodies can be turned into puppets while concealing his movements among the audience."
+  },
+  {
+    "id": "ch-353",
+    "number": 353,
+    "publicationOrder": 353,
+    "title": "Cold-Blooded",
+    "timeline": [
+      {
+        "event": "Chrollo overwhelms Hisoka with puppets",
+        "charactersInvolved": ["hisoka", "chrollo-lucilfer"]
+      }
+    ],
+    "description": "Dozens of controlled spectators attack Hisoka while Chrollo repeatedly strikes from within the crowd."
+  },
+  {
+    "id": "ch-354",
+    "number": 354,
+    "publicationOrder": 354,
+    "title": "Head",
+    "timeline": [
+      {
+        "event": "Hisoka turns severed heads into weapons",
+        "charactersInvolved": ["hisoka", "chrollo-lucilfer"]
+      }
+    ],
+    "description": "Hisoka uses Bungee Gum and Shu to fight through the puppets and briefly injure Chrollo."
+  },
+  {
+    "id": "ch-355",
+    "number": 355,
+    "publicationOrder": 355,
+    "title": "Detonation",
+    "timeline": [
+      {
+        "event": "Chrollo prepares the explosive final assault",
+        "charactersInvolved": ["hisoka", "chrollo-lucilfer"]
+      }
+    ],
+    "description": "Post-mortem Sun and Moon marks preserve copied puppets, allowing Chrollo to assemble an explosive swarm."
+  },
+  {
+    "id": "ch-356",
+    "number": 356,
+    "publicationOrder": 356,
+    "title": "Unfortunate: Part 1",
+    "timeline": [
+      {
+        "event": "Chrollo kills Hisoka",
+        "charactersInvolved": ["hisoka", "chrollo-lucilfer"]
+      }
+    ],
+    "description": "More than two hundred manipulated puppets overwhelm Hisoka; the final explosions leave him dead beneath the bodies."
+  },
+  {
+    "id": "ch-357",
+    "number": 357,
+    "publicationOrder": 357,
+    "title": "Unfortunate: Part 2",
+    "timeline": [
+      {
+        "event": "Hisoka resurrects and changes the hunt",
+        "charactersInvolved": ["hisoka"]
+      }
+    ],
+    "description": "Hisoka’s post-mortem Nen restarts his heart and lungs. He tells Machi that he will hunt the Spiders, then kills Kortopi and Shalnark."
   },
   {
     "id": "ch-358",
@@ -2366,6 +2513,45 @@
     "description": "Four separate locations are intercut. The three Spiders compare the transmitter reading in a Tier 3 public passage. The Justice discussion takes place behind the separately signed office/interrogation door 1010 on Tier 2, not in Kacho's Tier 1 apartment of the same number. Fugetsu then occupies the lavish VIP protection suite and later reaches the door of room 1014 under escort. Portraits and recalled figures are not promoted to physical attendance."
   },
   {
+    "id": "ch-401",
+    "number": 401,
+    "publicationOrder": 401,
+    "title": "Moonlight",
+    "timeline": [
+      {
+        "event": "Longhi offers Kurapika a binding alliance",
+        "charactersInvolved": ["kurapika", "longhi"]
+      }
+    ],
+    "description": "Longhi reveals Moonlight Act, her connection to Beyond and the plan to identify which prince may be his child."
+  },
+  {
+    "id": "ch-402",
+    "number": 402,
+    "publicationOrder": 402,
+    "title": "Letter",
+    "timeline": [
+      {
+        "event": "Kacho's posthumous letters are distributed",
+        "charactersInvolved": ["prince-fugetsu"]
+      }
+    ],
+    "description": "Fugetsu visits the princes under Justice Ministry escort to deliver the messages prepared by Kacho."
+  },
+  {
+    "id": "ch-403",
+    "number": 403,
+    "publicationOrder": 403,
+    "title": "Results",
+    "timeline": [
+      {
+        "event": "Balsamilco begins the TSK-17 assassination plan",
+        "charactersInvolved": ["balsamilco-might"]
+      }
+    ],
+    "description": "Balsamilco enters the Justice Bureau intending to infect Halkenburg during questioning, as Kacho's letter reveals Unma is Halkenburg's mother."
+  },
+  {
     "id": "ch-404",
     "number": 404,
     "publicationOrder": 404,
@@ -2481,6 +2667,19 @@
       "Chrollo is after the Seed Urn, the Lotus Anchorite and the Sword of Good Omens"
     ],
     "description": "Nobunaga learns that the Heil-Ly control the waste processing running between Tiers 4 and 5 — a way to move as contractors and take people off the ship one at a time. The Xi-Yu find Lynch dead, and Hinrigh reads the layered trick behind it: someone wearing Hisoka manipulated a woman already manipulated, so that Hisoka would be looked for where he is not. In the crowd at Halkenburg's funeral procession, Chrollo says what he came for — the three sacred treasures of Kakin, kept on Tier 1 and tied to the machinery of the contest."
+  },
+  {
+    "id": "ch-407",
+    "number": 407,
+    "publicationOrder": 407,
+    "title": "Negotiation",
+    "timeline": [
+      {
+        "event": "Morena begins her negotiation game with Borksen",
+        "charactersInvolved": ["morena-prudo", "borksen"]
+      }
+    ],
+    "description": "Morena asks Borksen to join Heil-Ly and uses a card game that forces both sides to reveal information and narrow the answer."
   },
   {
     "id": "ch-408",

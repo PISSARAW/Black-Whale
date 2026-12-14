@@ -27,10 +27,11 @@ for (const locale of ['en', 'fr'] as const) {
     baseURL,
   }) => {
     const prefix = locale === 'fr' ? '/fr' : ''
-    const selection = locale === 'fr' ? /une sélection de chapitres/ : /a selection from chapters/
+    const selection =
+      locale === 'fr' ? /une sélection d’événements/ : /selected events from chapters/
     await page.goto(`${prefix}/about`)
     await expect(page.getByRole('main')).toContainText(selection)
-    await expect(page.getByRole('main')).toContainText(
+    await expect(page.getByRole('main')).not.toContainText(
       locale === 'fr' ? 'Le chapitre 407 est cité' : 'Chapter 407 is cited',
     )
 

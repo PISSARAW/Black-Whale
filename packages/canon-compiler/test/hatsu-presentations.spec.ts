@@ -15,10 +15,14 @@ describe('compiling client-safe ability presentations', () => {
     expect(unknown).toHaveLength(21)
     for (const ability of unknown) {
       expect(ability.categoryAudit, ability.id).toMatchObject({
-        reviewedAt: '2026-11-13',
+        reviewedAt: ability.id === 'without-you' ? '2026-12-14' : '2026-11-13',
         conclusion: 'canon-unrevealed',
       })
     }
+
+    const twin = catalogue.abilities.find(({ id }) => id === 'without-you')
+    expect(twin?.categoryAudit?.sourceChapterId).toBe('ch-383')
+    expect(twin?.firstVisibleChapterId).toBe('ch-383')
 
     const projected = new Map(result.presentations.map((item) => [item.abilityId, item.identity]))
     for (const ability of unknown) {

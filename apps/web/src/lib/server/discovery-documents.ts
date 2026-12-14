@@ -112,11 +112,17 @@ type Dossier = {
   summary?: string
   status?: string
   chapters?: readonly string[]
+  provenance?: string
+}
+
+function supplementarySource(sources: readonly { chapterId: string; note?: string }[]) {
+  return sources.find(({ chapterId }) => chapterId === 'ch-unknown')?.note
 }
 
 const characterDossiers: Dossier[] = characters.map((entry) => ({
   path: `/characters/${encodeURIComponent(entry.id)}`,
   title: entry.canonicalName,
+  provenance: supplementarySource(entry.sources),
   summary: entry.description,
   status: entry.canonStatus,
   chapters: entry.sources?.map(({ chapterId }) => chapterId),
@@ -146,11 +152,15 @@ function dossierSection(title: string, dossiers: Dossier[], locale: Locale): str
 
   const entries = dossiers.map((entry) => {
     const link = markdownLink(translate(entry.title), localizedUrl(entry.path, locale))
-    const sources = [...new Set(entry.chapters)].map((id) => id.replace(/^ch-/, '')).join(', ')
+    const sources = [...new Set(entry.chapters)]
+      .filter((id) => id !== 'ch-unknown')
+      .map((id) => id.replace(/^ch-/, ''))
+      .join(', ')
     return [
       `- ${link}`,
       entry.summary && translate(entry.summary),
       entry.status && `${copy[locale].status} — ${translate(entry.status)}`,
+      entry.provenance && translate(entry.provenance),
       sources && `${copy[locale].source} — ${sources}`,
     ]
       .filter(Boolean)

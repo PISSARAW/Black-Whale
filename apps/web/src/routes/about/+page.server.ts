@@ -11,7 +11,6 @@ export const load: PageServerLoad = localizedLoad(async () => {
   const numbers = chapters.map((chapter) => chapter.number)
   return {
     coverage: { first: Math.min(...numbers), last: Math.max(...numbers) },
-    hasChapter407Notice: numbers.includes(407),
-    modifiedAt: '2026-12-06',
+    modifiedAt: '2026-12-14',
   }
 })

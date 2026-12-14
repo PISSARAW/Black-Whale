@@ -30,6 +30,18 @@ describe('site-wide spoiler-safe search', () => {
     }
   })
 
+  it('indexes the negotiation in both languages at chapter 407, and never before it', async () => {
+    const { documents } = await loadSearchCatalog()
+    const find = (cap: number) =>
+      visibleSearchDocuments(documents, cap).find(({ id }) => id === 'chapter:407')
+    expect(find(406)).toBeUndefined()
+    expect(find(407)).toMatchObject({
+      titleEn: 'Chapter 407 · Negotiation',
+      titleFr: 'Chapitre 407 · Négociation',
+      href: '/timeline#chapter-407',
+    })
+  })
+
   it('withholds undated narrative game pages under a cap', async () => {
     const catalogue = await loadSearchCatalog()
     expect(

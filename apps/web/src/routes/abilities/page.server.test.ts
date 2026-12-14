@@ -25,7 +25,7 @@ function cookiesWith(cap: number | undefined): Cookies {
 
 /** What the loader hands the page, once the `$types` wrapper is unwrapped. */
 interface AbilitiesData {
-  abilities: { id: string; sources: number[] }[]
+  abilities: { id: string; sources: number[]; description: string; owner?: string }[]
   presentations: Array<{
     abilityId: string
     actions: Array<{
@@ -77,6 +77,32 @@ describe('the abilities page and the reader who asked not to be spoiled', () => 
     expect(someIds.size).toBeLessThanOrEqual(all.size)
     for (const id of fewIds) expect(someIds.has(id), id).toBe(true)
     for (const id of someIds) expect(all.has(id), id).toBe(true)
+  })
+
+  it('shows the dated name and sources without leaking post-mortem Nen or owner data', async () => {
+    const early = await run(350)
+    const gum = early.abilities.find(({ id }) => id === 'bungee-gum')
+    expect(gum?.description).toBe('')
+    expect(gum?.owner).toBeUndefined()
+    expect(gum?.sources).toContain(39)
+    expect(gum?.sources).not.toContain(357)
+    expect(JSON.stringify(early)).not.toContain('Before dying, Hisoka')
+    expect(early.presentations).toEqual([])
+    const full = await run(420)
+    expect(full.abilities.find(({ id }) => id === 'bungee-gum')?.description).toContain(
+      'Before dying, Hisoka',
+    )
+    expect(full.presentations.length).toBeGreaterThan(0)
+  })
+
+  it.each([
+    ['without-you', 383],
+    ['beyond-sacrificial-curse', 401],
+  ] as const)('makes %s searchable at the documented reveal, not before', async (slug, chapter) => {
+    const earlier = await run(chapter - 1)
+    expect(earlier.abilities.some(({ id }) => id === slug)).toBe(false)
+    const current = await run(chapter)
+    expect(current.abilities.find(({ id }) => id === slug)?.sources).toContain(chapter)
   })
 
   it('never sends a source chapter beyond the reader cap', async () => {

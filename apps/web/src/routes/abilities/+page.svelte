@@ -17,44 +17,17 @@
   let selections: Record<string, string> = {}
   $: presentations = new Map(data.presentations.map((item) => [item.abilityId, item]))
 
-  function presentedOwner(
-    catalogued: PageData['abilities'][number],
-    profile: ReturnType<typeof localizeHatsu> | null,
-    useRegistry: boolean,
-  ) {
-    if (useRegistry && profile) return profile.owner
-    if (catalogued.owner) return catalogued.owner
-    return profile?.owner ?? '—'
-  }
-
-  function presentedAbility(catalogued: PageData['abilities'][number]) {
-    const registryProfile = hatsuById(catalogued.id)
-    const profile = registryProfile ? localizeHatsu(registryProfile, $locale) : null
-    const useRegistry = profile !== null && $locale !== 'en'
-    let name = catalogued.name
-    let description = catalogued.description
-    if (useRegistry && profile) {
-      name = profile.name
-      description = profile.rule
-    }
+  // Keep the translated manga description separate from interactive instructions.
+  $: abilities = data.abilities.map((ability) => {
+    const registry = data.spoilerLimit === null ? hatsuById(ability.id) : null
+    const profile = registry ? localizeHatsu(registry, $locale) : null
     return {
-      id: catalogued.id,
-      name,
-      owner: presentedOwner(catalogued, profile, useRegistry),
-      category: catalogued.category ?? 'nen',
-      description,
-      cost: profile ? profile.cost : null,
-      sources: catalogued.sources,
+      ...ability,
+      profile,
+      name: profile?.name ?? ability.name,
+      owner: profile?.owner ?? ability.owner ?? '—',
     }
-  }
-
-  // The catalogue is the list, not the registry. The registry used to drive
-  // this loop, which meant the whole archive shipped to the browser whatever
-  // spoiler cap the reader had set — the server can only withhold what the
-  // page agrees to read from it.
-  // The catalogue is English-only, so the registry supplies the French
-  // presentation without becoming the list or bypassing the server cap.
-  $: abilities = data.abilities.map(presentedAbility)
+  })
 
   $: categories = [...new Set(abilities.map((ability) => ability.category))].sort()
   $: owners = [...new Set(abilities.map((ability) => ability.owner))].sort()
@@ -135,8 +108,7 @@
 
   <div class="ability-list">
     {#each filteredAbilities as ability (ability.id)}
-      {@const registryProfile = hatsuById(ability.id)}
-      {@const profile = registryProfile ? localizeHatsu(registryProfile, $locale) : null}
+      {@const profile = ability.profile}
       {@const presentation = presentations.get(ability.id) ?? null}
       {@const selectedAction =
         presentation?.actions.find(({ entry }) => entry.id === selections[ability.id]) ??
@@ -160,7 +132,9 @@
               : ability.category}</span
           >
         </div>
-        <p class="description">{ability.description || $t.abilities.noDescription}</p>
+        <p class="description">
+          {data.spoilerLimit === null ? ability.description : $t.discovery.ability.capped}
+        </p>
         {#if ability.sources.length}
           <p class="sources">
             <strong>{$t.abilities.sources}</strong>

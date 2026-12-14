@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { warPages } from '$lib/war/pages'
   import SearchBox from '$lib/search/SearchBox.svelte'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import type { PageData } from './$types'
@@ -43,6 +44,11 @@
   let dossiers = $derived([
     { href: '/characters', title: $t.nav.characters, copy: $t.registry.note },
     { href: '/timeline', ...$t.home.dossiers.timeline },
+    ...[warPages.recap, warPages.council, warPages.knowledge, warPages.cases].map((entry) => ({
+      href: entry.path,
+      title: entry.title[$locale],
+      copy: entry.description[$locale],
+    })),
     ...(PUBLIC_FEATURES.perspectives
       ? [{ href: '/perspectives', ...$t.home.dossiers.perspectives }]
       : []),

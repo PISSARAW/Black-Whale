@@ -14,8 +14,26 @@ const WRITE_RATE_LIMITED_PATHS = new Set(['/simulations'])
 const WRITE_LIMIT = 10
 const WRITE_WINDOW_MS = 60_000
 
-const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot'] as const
-const AI_REFERRERS = ['chatgpt.com', 'perplexity.ai'] as const
+const AI_CRAWLERS = [
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'PerplexityBot',
+  'Perplexity-User',
+] as const
+const AI_REFERRERS = [
+  'chatgpt.com',
+  'perplexity.ai',
+  'claude.ai',
+  'gemini.google.com',
+  'copilot.microsoft.com',
+  'grok.com',
+  'chat.mistral.ai',
+  'chat.deepseek.com',
+] as const
 
 export function discoverySources(request: Request): Array<{
   sourceType: 'crawler' | 'referral'

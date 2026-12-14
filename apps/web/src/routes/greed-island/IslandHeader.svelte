@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Seo from '$lib/components/Seo.svelte'
+  import { locale } from '$lib/i18n'
   import { cities, type CityPose } from './cityMap'
   let {
     canOpen,
@@ -15,13 +17,14 @@
   } = $props()
 </script>
 
-<svelte:head>
-  <title>Explore Greed Island — D’Eta à Masadora</title>
-  <meta
-    name="description"
-    content="Prototype jouable de Greed Island. Remportez le tournoi d’Antokiba puis obtenez vos premiers sorts à Masadora."
-  />
-</svelte:head>
+<Seo
+  title={$locale === 'fr'
+    ? 'Explore Greed Island — D’Eta à Masadora'
+    : 'Explore Greed Island — French demo'}
+  description={$locale === 'fr'
+    ? 'Démo de Greed Island en français. Remportez le tournoi d’Antokiba puis obtenez vos premiers sorts à Masadora.'
+    : 'Explore Greed Island in this French-language Hunter × Hunter fan demo. Visit Antokiba and find your first spells in Masadora.'}
+/>
 
 <header class="island-header">
   <div>

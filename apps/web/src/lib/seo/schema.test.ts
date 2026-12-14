@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { articleSchema, collectionSchema, hunterWorkSchema, publisherSchema } from './schema'
+import {
+  articleSchema,
+  collectionSchema,
+  hunterWorkSchema,
+  publisherSchema,
+  websiteSchema,
+} from './schema'
 
 describe('public discovery schemas', () => {
   it('links pages to stable publisher and work authority nodes', () => {
@@ -15,8 +21,26 @@ describe('public discovery schemas', () => {
       publisher: { '@id': 'https://exploreblackwhale.com/#publisher' },
       about: { '@id': 'https://www.wikidata.org/wiki/Q696071' },
     })
-    expect(publisherSchema()).toMatchObject({ '@type': 'Organization', name: 'Black Whale' })
+    expect(publisherSchema()).toMatchObject({
+      '@type': 'Organization',
+      name: 'Explore Black Whale',
+    })
     expect(hunterWorkSchema().sameAs).toContain('https://www.wikidata.org/wiki/Q696071')
+  })
+
+  it('identifies the same site and publisher in both languages', () => {
+    for (const [language, path] of [
+      ['en', '/'],
+      ['fr', '/fr'],
+    ]) {
+      expect(websiteSchema({ language, path, description: 'Archive' })).toMatchObject({
+        '@id': 'https://exploreblackwhale.com/#website',
+        name: 'Explore Black Whale',
+        alternateName: 'Black Whale',
+        inLanguage: language,
+        publisher: { '@id': publisherSchema()['@id'] },
+      })
+    }
   })
 
   it('expresses collection children as an ItemList', () => {

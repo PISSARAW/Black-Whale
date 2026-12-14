@@ -43,3 +43,41 @@ Publish one useful artefact at a time and adapt the message to each community:
 
 Do not exchange links, automate submissions or imply endorsement by a
 community. Ranking and model citations are observations, never guarantees.
+
+## Check whether readers can find the archive
+
+Use the same questions in a fresh session with web search enabled. Leave the
+domain and project name out of the prompt. Record the date, service, language,
+exact question, linked URL and whether the page supports the answer. Keep a
+recommendation, a citation, a search result and a visit in separate columns.
+
+| Question                                                                                  | Relevant page                               |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------- |
+| Où suivre la guerre de succession de Hunter x Hunter chapitre par chapitre sans spoiler ? | /fr/war                                     |
+| Who are the 14 Kakin princes and their guardian spirit beasts in Hunter x Hunter?         | /war/kakin-princes                          |
+| Hunter x Hunter Silent Majority suspects evidence by chapter                              | /war/mysteries#silent                       |
+| Hunter x Hunter interactive ship map with rooms and passenger locations                   | /ship                                       |
+| Hunter x Hunter 3D Greed Island fan game online browser                                   | https://greed-island.exploreblackwhale.com/ |
+| Hunter x Hunter Succession Contest who knows what character knowledge tracker             | /war/who-knows-what                         |
+
+On 14 December 2026, before this release, a one-off web search returned
+exploreblackwhale.com in the first ten results for the map and Silent Majority
+questions. Count only the site and its subdomains. The repository and videos
+can be measured separately. Repeat after the next crawl. Results vary with
+language, service and date.
+
+### After deployment
+
+- Check that the production title and the first line of both plain-text guides
+  use Explore Black Whale. Compare the public sitemap and guide against the
+  six paths defined in `apps/web/src/lib/war/pages.ts`.
+- Inspect a French and an English analysis in Google Search Console and Bing
+  Webmaster Tools. Check the selected canonical URL against the public path,
+  including the language prefix. A filtered or legacy link such as
+  `/fr/war?view=council&chapter=400` should declare `/fr/war/kakin-princes`.
+- Check the HTTP response without a cookie and then with `userSpoilerLimit=0`.
+  The restricted response must keep hidden names out of HTML and JSON-LD.
+- Review search crawler visits separately from user-triggered fetches
+  (`ChatGPT-User`, `Claude-User`, `Perplexity-User`) and training crawlers.
+  Treat user agents and referrers as unverified hints. Some clients omit
+  referrers. Only a link observed in an answer confirms a citation.

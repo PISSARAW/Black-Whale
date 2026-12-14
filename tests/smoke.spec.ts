@@ -17,6 +17,24 @@ test.describe('smoke — public archive', () => {
     await expect(page.locator('footer').getByText(/CC BY/i).first()).toBeVisible()
   })
 
+  test('links to a localized royal council with spoiler-safe metadata', async ({ request }) => {
+    const path = '/fr/war/kakin-princes'
+    const canonical = `rel="canonical" href="https://exploreblackwhale.com${path}"`
+    const council = await request.get(path)
+    expect(council.status()).toBe(200)
+    const html = await council.text()
+    expect(html).toContain(canonical)
+    expect(html).toContain('href="/fr/characters/prince-benjamin"')
+    expect(html).toContain('"numberOfItems":14')
+    const legacy = await request.get('/fr/war?view=council&chapter=420', {
+      headers: { cookie: 'userSpoilerLimit=0' },
+    })
+    const limited = await legacy.text()
+    expect(limited).toContain(canonical)
+    expect(limited).not.toContain('prince-benjamin')
+    expect(limited).not.toContain('"numberOfItems":14')
+  })
+
   test('the ship page renders from the database', async ({ page }) => {
     const response = await page.goto('/ship')
     expect(response?.status()).toBeLessThan(400)
@@ -42,7 +60,7 @@ test.describe('smoke — public archive', () => {
 
     const llms = await request.get('/llms.txt')
     expect(llms.status()).toBe(200)
-    expect(await llms.text()).toContain('# Black Whale')
+    expect(await llms.text()).toContain('# Explore Black Whale')
 
     const sitemap = await request.get('/sitemap.xml')
     expect(await sitemap.text()).toContain(

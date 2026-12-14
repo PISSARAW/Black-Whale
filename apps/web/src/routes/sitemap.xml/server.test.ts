@@ -1,9 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import abilities from '../../../../../data/abilities/abilities.json'
 import events from '../../../../../data/events/events.json'
+import { warPages } from '$lib/war/pages'
+import { SITE_URL } from '$lib/seo/config'
 import { GET } from './+server'
 
 describe('discovery documents', () => {
+  it('publishes each public analysis and the Greed Island demo once per language', async () => {
+    const xml = await (GET({} as never) as Response).text()
+    const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])
+    for (const path of [...Object.values(warPages).map((page) => page.path), '/greed-island']) {
+      for (const prefix of ['', '/fr']) {
+        expect(urls.filter((url) => url === SITE_URL + prefix + path)).toHaveLength(1)
+      }
+    }
+  })
+
   it('lists every localized ability and event with stable catalogue dates', async () => {
     const response = GET({} as never) as Response
     const xml = await response.text()

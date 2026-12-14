@@ -1,5 +1,6 @@
 import { SITE_NAME, SITE_URL, absoluteUrl } from './config'
 
+export const SITE_ID = `${SITE_URL}/#website`
 export const PUBLISHER_ID = `${SITE_URL}/#publisher`
 export const MAINTAINER_ID = `${SITE_URL}/about#ginks`
 export const WORK_ID = 'https://www.wikidata.org/wiki/Q696071'
@@ -11,7 +12,9 @@ export function publisherSchema() {
     '@type': 'Organization',
     '@id': PUBLISHER_ID,
     name: SITE_NAME,
+    alternateName: 'Black Whale',
     url: SITE_URL,
+    sameAs: ['https://github.com/PISSARAW/Black-Whale'],
     maintainer: {
       '@type': 'Person',
       '@id': MAINTAINER_ID,
@@ -48,7 +51,9 @@ export function websiteSchema(site: { description: string; language: string; pat
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': SITE_ID,
     name: SITE_NAME,
+    alternateName: 'Black Whale',
     url: absoluteUrl(site.path),
     description: site.description,
     inLanguage: site.language,
@@ -106,6 +111,7 @@ export function articleSchema(article: {
     '@id': `${absoluteUrl(article.path)}#page`,
     url: absoluteUrl(article.path),
     headline: article.name,
+    isPartOf: { '@id': SITE_ID },
     name: article.name,
     description: article.description,
     inLanguage: article.language,
@@ -129,7 +135,7 @@ export function collectionSchema(collection: {
     name: collection.name,
     url: absoluteUrl(collection.path),
     description: collection.description,
-    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
+    isPartOf: { '@type': 'WebSite', '@id': SITE_ID, name: SITE_NAME, url: SITE_URL },
     publisher: { '@id': PUBLISHER_ID },
     about: { '@id': WORK_ID },
     ...(collection.modifiedAt ? { dateModified: collection.modifiedAt } : {}),

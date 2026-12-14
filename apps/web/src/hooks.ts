@@ -1,3 +1,4 @@
+import { warTabForPath } from '$lib/war/pages'
 import type { Reroute } from '@sveltejs/kit'
 import { parsePathname } from '$lib/i18n/config'
 
@@ -7,4 +8,8 @@ import { parsePathname } from '$lib/i18n/config'
  * serve every locale. It runs on the server and on client-side navigation, so
  * the prefix survives both.
  */
-export const reroute: Reroute = ({ url }) => parsePathname(url.pathname).path
+export const reroute: Reroute = ({ url }) => {
+  const { path } = parsePathname(url.pathname)
+  // Only the named public views share the war reader. Unknown paths still return 404.
+  return warTabForPath(path.replace(/\/$/, '')) ? '/war' : path
+}

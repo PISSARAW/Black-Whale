@@ -1,7 +1,11 @@
+import { warPages } from '$lib/war/pages'
 import type { Locale } from '$lib/i18n/config'
 
 export const GUIDE_PATH = '/guide'
-export const guideLabel = { en: 'Black Whale guide', fr: 'Guide de Black Whale' } as const
+export const guideLabel = {
+  en: 'Explore Black Whale guide',
+  fr: 'Guide d’Explore Black Whale',
+} as const
 
 export const DISCOVERY_PATH = '/llms.txt'
 export const FULL_DISCOVERY_PATH = '/llms-full.txt'
@@ -35,6 +39,7 @@ export const DISCOVERY_ROUTES = {
       fr: 'Factions et relations entre personnages',
     },
   ],
+  analyses: Object.values(warPages).map(({ path, title }) => ({ path, ...title })),
   experiences: [
     {
       path: '/greed-island',

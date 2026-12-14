@@ -3,7 +3,7 @@ import characterCatalogue from '../../../../../data/characters/characters.json'
 import abilityCatalogue from '../../../../../data/abilities/abilities.json'
 import eventCatalogue from '../../../../../data/events/events.json'
 import { SITE_URL } from '$lib/seo/config'
-import { GUIDE_PATH } from '$lib/seo/discovery'
+import { DISCOVERY_ROUTES, GUIDE_PATH } from '$lib/seo/discovery'
 import { escapeXml } from '$lib/seo/xml'
 import { FILMS, filmPath } from '$lib/cinema/catalog'
 import { LOCALES, LOCALE_TAGS, localizePath } from '$lib/i18n/config'
@@ -30,7 +30,9 @@ const staticRoutes: SitemapEntry[] = [
     priority: '0.7',
     lastmod: CINEMA_LASTMOD,
   })),
-  { path: '/', changefreq: 'weekly', priority: '1.0', lastmod: EDITORIAL_LASTMOD },
+  { path: '/', changefreq: 'weekly', priority: '1.0', lastmod: '2026-12-14' },
+  ...DISCOVERY_ROUTES.analyses.map(({ path }) => ({ path, changefreq: 'weekly', priority: '0.8' })),
+  { path: '/greed-island', changefreq: 'monthly', priority: '0.6' },
   { path: '/ship', changefreq: 'weekly', priority: '0.9', lastmod: EVENT_LASTMOD },
   { path: '/tour', changefreq: 'monthly', priority: '0.8', lastmod: EDITORIAL_LASTMOD },
   { path: '/tour/modes', changefreq: 'monthly', priority: '0.7', lastmod: EDITORIAL_LASTMOD },
@@ -52,7 +54,7 @@ const staticRoutes: SitemapEntry[] = [
     : []),
   { path: '/simulations', changefreq: 'monthly', priority: '0.5', lastmod: EVENT_LASTMOD },
   { path: GUIDE_PATH, changefreq: 'monthly', priority: '0.7' },
-  { path: '/about', changefreq: 'monthly', priority: '0.6', lastmod: EDITORIAL_LASTMOD },
+  { path: '/about', changefreq: 'monthly', priority: '0.6', lastmod: '2026-12-14' },
 ]
 
 const characterRoutes: SitemapEntry[] = characterCatalogue.map(({ id }) => ({

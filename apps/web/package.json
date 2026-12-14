@@ -37,6 +37,7 @@
     "@black-whale/canon-engine": "workspace:*",
     "@black-whale/database": "workspace:*",
     "@black-whale/domain": "workspace:*",
+    "@black-whale/world-model": "workspace:*",
     "@black-whale/nen-engine": "workspace:*",
     "@black-whale/simulation-engine": "workspace:*",
     "@prisma/client": "^5.0.0",

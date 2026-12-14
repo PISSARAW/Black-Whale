@@ -10,10 +10,6 @@ import { readSpoilerLimit } from '$lib/server/spoiler'
 import { rateLimit } from '$lib/server/rateLimit'
 import type { PageServerLoad } from './$types'
 
-function semanticFallback(query: string, address: string) {
-  return query.endsWith('?') && rateLimit('site:search:' + address, 20, 60000).allowed
-}
-
 function pageNumber(number: number) {
   return Number.isSafeInteger(number) && number > 0 && number <= 10000 ? number : 1
 }
@@ -31,7 +27,8 @@ function requestOptions(url: URL, address: string) {
 }
 export const load: PageServerLoad = async ({ url, cookies, setHeaders, getClientAddress }) => {
   setHeaders({ 'cache-control': 'private, no-store', vary: 'Cookie', 'x-robots-tag': 'noindex' })
-  const { query, section, current, locale } = requestOptions(url, getClientAddress())
+  const address = getClientAddress()
+  const { query, section, current, locale } = requestOptions(url, address)
   const limit = readSpoilerLimit(cookies)
   const question = parseQuestion(query, limit)
   const overview = section === 'all' && current === 1
@@ -42,7 +39,8 @@ export const load: PageServerLoad = async ({ url, cookies, setHeaders, getClient
         section,
         offset: (current - 1) * 20,
         cap: question.cap,
-        semantic: !question.kind && semanticFallback(query, getClientAddress()),
+        semantic: true,
+        allowInference: () => rateLimit('site:search:' + address, 20, 60_000).allowed,
       })
     : null
   return {

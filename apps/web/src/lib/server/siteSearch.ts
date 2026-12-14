@@ -18,6 +18,7 @@ export interface SearchContext {
   locale: Locale
   cap: number | undefined
   semantic: boolean
+  allowInference?: () => boolean
   section?: Section
   offset?: number
 }
@@ -72,7 +73,7 @@ export function createSiteSearch(ports: {
           )
     const normalized = foldSearch(context.query)
     const match = resolvedMatch(visible, normalized)
-    const interpret = context.semantic && match === 'none'
+    const interpret = context.semantic && match === 'none' && (context.allowInference?.() ?? true)
     let intent: SearchIntent | null = null
     if (interpret) {
       intent = await ports.interpret(context.query, context.locale)

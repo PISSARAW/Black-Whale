@@ -2,7 +2,7 @@
 
 # Graphe des dépendances
 
-Nœuds : 27 · Arêtes uniques : 66
+Nœuds : 28 · Arêtes uniques : 67
 
 ## Arêtes
 
@@ -65,7 +65,7 @@ Nœuds : 27 · Arêtes uniques : 66
 | `package:@black-whale/ability-sdk` | `package:@black-whale/canon-engine` | 3 |
 | `package:@black-whale/ability-sdk` | `package:@black-whale/nen-engine` | 6 |
 | `package:@black-whale/canon-compiler` | `package:@black-whale/ability-modules` | 1 |
-| `package:@black-whale/canon-compiler` | `package:@black-whale/contracts` | 17 |
+| `package:@black-whale/canon-compiler` | `package:@black-whale/contracts` | 18 |
 | `package:@black-whale/canon-compiler` | `package:@black-whale/domain` | 2 |
 | `package:@black-whale/canon-compiler` | `package:@black-whale/nen-engine` | 13 |
 | `package:@black-whale/canon-engine` | `package:@black-whale/database` | 4 |
@@ -74,6 +74,7 @@ Nœuds : 27 · Arêtes uniques : 66
 | `package:@black-whale/nen-engine` | `package:@black-whale/domain` | 2 |
 | `package:@black-whale/simulation-engine` | `package:@black-whale/canon-engine` | 3 |
 | `package:@black-whale/simulation-engine` | `package:@black-whale/database` | 1 |
+| `package:@black-whale/world-model` | `package:@black-whale/domain` | 1 |
 
 ## Cycles
 

@@ -2,7 +2,7 @@
 
 # Index des symboles publics
 
-Entrées analysées : 11
+Entrées analysées : 13
 
 ## `apps/web/src/lib/i18n/index.ts`
 
@@ -39,6 +39,14 @@ Entrées analysées : 11
 | `presentationFor` | `apps/web/src/lib/nen/abilityPresentation.ts:12` |
 | `previewSurfaceAdapter` | `apps/web/src/lib/nen/abilityPresentation.ts:82` |
 | `previewViewModel` | `apps/web/src/lib/nen/abilityPresentation.ts:49` |
+
+## `apps/web/src/lib/photos/index.ts`
+
+| Symbole | Définition |
+| ------- | ---------- |
+| `isApproximatePortrait` | `apps/web/src/lib/photos/index.ts:12` |
+| `passengerPhoto` | `apps/web/src/lib/photos/index.ts:8` |
+| `roomPhoto` | `apps/web/src/lib/photos/index.ts:16` |
 
 ## `packages/ability-modules/src/index.ts`
 
@@ -206,7 +214,7 @@ Entrées analysées : 11
 | `AbilityUseRefusal` | `packages/ability-sdk/src/uses.ts:58` |
 | `AttributeThreshold` | `packages/ability-sdk/src/conditions.ts:163` |
 | `BodyStateOptions` | `packages/ability-sdk/src/effects.ts:365` |
-| `CanonSourceRef` | `../../../../Users/henripissa/Documents/GitHub.nosync/Black-Whale/packages/nen-engine/dist/engine.d.ts:157` |
+| `CanonSourceRef` | `packages/nen-engine/dist/engine.d.ts:157` |
 | `ConditionFn` | `packages/ability-sdk/src/conditions.ts:4` |
 | `ConditionOutcome` | `packages/ability-sdk/src/conditions.ts:17` |
 | `ConstraintOptions` | `packages/ability-sdk/src/effects.ts:141` |
@@ -333,14 +341,14 @@ Entrées analysées : 11
 | `PlannedLeg` | `packages/canon-compiler/src/trajectory.ts:21` |
 | `Precision` | `packages/canon-compiler/src/rooms.ts:148` |
 | `PresenceCandidate` | `packages/canon-compiler/src/map/presence-choice.ts:11` |
-| `ResolvedLeg` | `packages/canon-compiler/src/trajectory.ts:59` |
+| `ResolvedLeg` | `packages/canon-compiler/src/trajectory.ts:62` |
 | `ShipPosition` | `packages/canon-compiler/src/rooms.ts:95` |
 | `certaintyFor` | `packages/canon-compiler/src/characters.ts:62` |
 | `chapterNumber` | `packages/canon-compiler/src/chapters.ts:21` |
 | `chapterPosition` | `packages/canon-compiler/src/chapters.ts:33` |
 | `compileMap` | `packages/canon-compiler/src/map/run.ts:127` |
 | `deathChapter` | `packages/canon-compiler/src/characters.ts:40` |
-| `dropZeroWidthLegs` | `packages/canon-compiler/src/trajectory.ts:82` |
+| `dropZeroWidthLegs` | `packages/canon-compiler/src/trajectory.ts:85` |
 | `isDeadStatus` | `packages/canon-compiler/src/characters.ts:16` |
 | `locationCandidates` | `packages/canon-compiler/src/rooms.ts:114` |
 | `locationType` | `packages/canon-compiler/src/rooms.ts:186` |
@@ -349,7 +357,7 @@ Entrées analysées : 11
 | `normalizeRoom` | `packages/canon-compiler/src/rooms.ts:83` |
 | `parseChapterReference` | `packages/canon-compiler/src/chapters.ts:15` |
 | `pickExistingPresence` | `packages/canon-compiler/src/map/presence-choice.ts:39` |
-| `planTrajectory` | `packages/canon-compiler/src/trajectory.ts:40` |
+| `planTrajectory` | `packages/canon-compiler/src/trajectory.ts:41` |
 | `precisionFor` | `packages/canon-compiler/src/rooms.ts:151` |
 
 ## `packages/canon-engine/src/index.ts`
@@ -429,7 +437,7 @@ Entrées analysées : 11
 | `buildCanonicalPositions` | `packages/canon-engine/src/timeline/snapshot.ts:93` |
 | `cloneValue` | `packages/canon-engine/src/world/state.ts:115` |
 | `cloneWorld` | `packages/canon-engine/src/world/state.ts:111` |
-| `compareEventOrder` | `../../../../Users/henripissa/Documents/GitHub.nosync/Black-Whale/packages/domain/dist/ordering.d.ts:30` |
+| `compareEventOrder` | `packages/domain/dist/ordering.d.ts:30` |
 | `comparePerspectiveFacts` | `packages/canon-engine/src/perspective/index.ts:265` |
 | `compareStoryPosition` | `packages/canon-engine/src/world/cursor.ts:18` |
 | `createEmptyWorld` | `packages/canon-engine/src/world/state.ts:96` |
@@ -440,7 +448,7 @@ Entrées analysées : 11
 | `filterVisible` | `packages/canon-engine/src/spoiler/index.ts:34` |
 | `getSpoilerFilter` | `packages/canon-engine/src/spoiler/index.ts:16` |
 | `isFactVisibleAt` | `packages/canon-engine/src/knowledge/index.ts:24` |
-| `isRevealed` | `../../../../Users/henripissa/Documents/GitHub.nosync/Black-Whale/packages/domain/dist/ordering.d.ts:32` |
+| `isRevealed` | `packages/domain/dist/ordering.d.ts:32` |
 | `listCanonicalEvents` | `packages/canon-engine/src/timeline/index.ts:451` |
 | `maskFutureEnds` | `packages/canon-engine/src/spoiler/index.ts:63` |
 | `projectMapScene` | `packages/canon-engine/src/world/projections.ts:83` |
@@ -456,7 +464,7 @@ Entrées analysées : 11
 
 | Symbole | Définition |
 | ------- | ---------- |
-| `ABILITY_USE_STATUSES` | `packages/contracts/src/schemas.ts:210` |
+| `ABILITY_USE_STATUSES` | `packages/contracts/src/schemas.ts:193` |
 | `APPEARANCE_ATTIRE` | `packages/contracts/src/appearance.ts:92` |
 | `APPEARANCE_BUILDS` | `packages/contracts/src/appearance.ts:35` |
 | `APPEARANCE_EXPRESSIONS` | `packages/contracts/src/appearance.ts:44` |
@@ -466,10 +474,10 @@ Entrées analysées : 11
 | `APPEARANCE_HAIR_STYLES` | `packages/contracts/src/appearance.ts:61` |
 | `APPEARANCE_POSTURES` | `packages/contracts/src/appearance.ts:38` |
 | `APPEARANCE_SIGNATURES` | `packages/contracts/src/appearance.ts:111` |
-| `APPEARANCE_STATUSES` | `packages/contracts/src/schemas.ts:61` |
-| `AbilityUseStatus` | `packages/contracts/src/schemas.ts:440` |
-| `AbilityUse` | `packages/contracts/src/schemas.ts:438` |
-| `Ability` | `packages/contracts/src/schemas.ts:437` |
+| `APPEARANCE_STATUSES` | `packages/contracts/src/schemas.ts:62` |
+| `AbilityUseStatus` | `packages/contracts/src/schemas.ts:423` |
+| `AbilityUse` | `packages/contracts/src/schemas.ts:421` |
+| `Ability` | `packages/contracts/src/schemas.ts:420` |
 | `AppearanceAttire` | `packages/contracts/src/appearance.ts:280` |
 | `AppearanceEyeShape` | `packages/contracts/src/appearance.ts:278` |
 | `AppearanceFile` | `packages/contracts/src/appearance.ts:275` |
@@ -477,55 +485,55 @@ Entrées analysées : 11
 | `AppearanceHairStyle` | `packages/contracts/src/appearance.ts:279` |
 | `AppearancePosture` | `packages/contracts/src/appearance.ts:277` |
 | `AppearanceSignature` | `packages/contracts/src/appearance.ts:281` |
-| `AppearanceStatus` | `packages/contracts/src/schemas.ts:436` |
+| `AppearanceStatus` | `packages/contracts/src/schemas.ts:419` |
 | `Appearance` | `packages/contracts/src/appearance.ts:274` |
-| `Blueprint` | `packages/contracts/src/schemas.ts:445` |
-| `CATALOGUE_FILES` | `packages/contracts/src/schemas.ts:411` |
-| `CanonEvent` | `packages/contracts/src/schemas.ts:443` |
+| `Blueprint` | `packages/contracts/src/schemas.ts:428` |
+| `CATALOGUE_FILES` | `packages/contracts/src/schemas.ts:394` |
+| `CanonEvent` | `packages/contracts/src/schemas.ts:426` |
 | `CanonLintResult` | `packages/contracts/src/lint.ts:32` |
-| `CataloguePath` | `packages/contracts/src/schemas.ts:425` |
+| `CataloguePath` | `packages/contracts/src/schemas.ts:408` |
 | `Catalogue` | `packages/contracts/src/types.ts:16` |
-| `Chapter` | `packages/contracts/src/schemas.ts:427` |
-| `Character` | `packages/contracts/src/schemas.ts:428` |
-| `Faction` | `packages/contracts/src/schemas.ts:441` |
+| `Chapter` | `packages/contracts/src/schemas.ts:410` |
+| `Character` | `packages/contracts/src/schemas.ts:411` |
+| `Faction` | `packages/contracts/src/schemas.ts:424` |
 | `Finding` | `packages/contracts/src/types.ts:38` |
-| `GuardianBeast` | `packages/contracts/src/schemas.ts:430` |
+| `GuardianBeast` | `packages/contracts/src/schemas.ts:413` |
 | `INHABITANT_INVARIANTS` | `packages/contracts/src/inhabitants.ts:228` |
 | `INVARIANTS` | `packages/contracts/src/invariants.ts:472` |
-| `ImportantObject` | `packages/contracts/src/schemas.ts:439` |
-| `Location` | `packages/contracts/src/schemas.ts:442` |
-| `MangaAppearance` | `packages/contracts/src/schemas.ts:435` |
+| `ImportantObject` | `packages/contracts/src/schemas.ts:422` |
+| `Location` | `packages/contracts/src/schemas.ts:425` |
+| `MangaAppearance` | `packages/contracts/src/schemas.ts:418` |
 | `NEN_CREATURE_SILHOUETTES` | `packages/contracts/src/nen-schema.ts:13` |
-| `NenDeclaration` | `packages/contracts/src/schemas.ts:431` |
-| `NenSilhouette` | `packages/contracts/src/schemas.ts:432` |
+| `NenDeclaration` | `packages/contracts/src/schemas.ts:414` |
+| `NenSilhouette` | `packages/contracts/src/schemas.ts:415` |
 | `POSED_SILHOUETTES` | `packages/contracts/src/nen-schema.ts:50` |
-| `PROVENANCE_RANKS` | `packages/contracts/src/schemas.ts:39` |
-| `PosedSilhouette` | `packages/contracts/src/schemas.ts:433` |
-| `Prophecy` | `packages/contracts/src/schemas.ts:444` |
-| `Provenance` | `packages/contracts/src/schemas.ts:41` |
-| `ShipLocation` | `packages/contracts/src/schemas.ts:429` |
-| `TrajectoryLeg` | `packages/contracts/src/schemas.ts:434` |
-| `abilitySchema` | `packages/contracts/src/schemas.ts:172` |
-| `abilityUseSchema` | `packages/contracts/src/schemas.ts:220` |
+| `PROVENANCE_RANKS` | `packages/contracts/src/schemas.ts:40` |
+| `PosedSilhouette` | `packages/contracts/src/schemas.ts:416` |
+| `Prophecy` | `packages/contracts/src/schemas.ts:427` |
+| `Provenance` | `packages/contracts/src/schemas.ts:42` |
+| `ShipLocation` | `packages/contracts/src/schemas.ts:412` |
+| `TrajectoryLeg` | `packages/contracts/src/schemas.ts:417` |
+| `abilitySchema` | `packages/contracts/src/schemas.ts:155` |
+| `abilityUseSchema` | `packages/contracts/src/schemas.ts:203` |
 | `appearanceFileSchema` | `packages/contracts/src/appearance.ts:267` |
 | `appearanceSchema` | `packages/contracts/src/appearance.ts:238` |
-| `blueprintSchema` | `packages/contracts/src/schemas.ts:400` |
+| `blueprintSchema` | `packages/contracts/src/schemas.ts:383` |
 | `canonLint` | `packages/contracts/src/lint.ts:46` |
-| `canonStatus` | `packages/contracts/src/schemas.ts:48` |
+| `canonStatus` | `packages/contracts/src/schemas.ts:49` |
 | `chapterRef` | `packages/contracts/src/primitives.ts:29` |
-| `chapterSchema` | `packages/contracts/src/schemas.ts:115` |
-| `characterSchema` | `packages/contracts/src/schemas.ts:144` |
-| `eventSchema` | `packages/contracts/src/schemas.ts:298` |
-| `factionSchema` | `packages/contracts/src/schemas.ts:276` |
+| `chapterSchema` | `packages/contracts/src/schemas.ts:98` |
+| `characterSchema` | `packages/contracts/src/schemas.ts:127` |
+| `eventSchema` | `packages/contracts/src/schemas.ts:281` |
+| `factionSchema` | `packages/contracts/src/schemas.ts:259` |
 | `findDataRoot` | `packages/contracts/src/lint.ts:17` |
 | `formatFindings` | `packages/contracts/src/lint.ts:99` |
-| `locationSchema` | `packages/contracts/src/schemas.ts:286` |
-| `positionProvenance` | `packages/contracts/src/schemas.ts:58` |
-| `prophecySchema` | `packages/contracts/src/schemas.ts:345` |
-| `provenanceRank` | `packages/contracts/src/schemas.ts:44` |
-| `provenance` | `packages/contracts/src/schemas.ts:40` |
+| `locationSchema` | `packages/contracts/src/schemas.ts:269` |
+| `positionProvenance` | `packages/contracts/src/schemas.ts:59` |
+| `prophecySchema` | `packages/contracts/src/schemas.ts:328` |
+| `provenanceRank` | `packages/contracts/src/schemas.ts:45` |
+| `provenance` | `packages/contracts/src/schemas.ts:41` |
 | `slug` | `packages/contracts/src/primitives.ts:18` |
-| `sourceRefSchema` | `packages/contracts/src/schemas.ts:126` |
+| `sourceRefSchema` | `packages/contracts/src/schemas.ts:109` |
 
 ## `packages/database/src/index.ts`
 
@@ -807,4 +815,37 @@ Entrées analysées : 11
 | `parseCreateSimulationInput` | `packages/simulation-engine/src/store.ts:99` |
 | `parseSimulationActionInput` | `packages/simulation-engine/src/store.ts:116` |
 | `resolveControlledEntity` | `packages/simulation-engine/src/ai.ts:21` |
+
+## `packages/world-model/src/index.ts`
+
+| Symbole | Définition |
+| ------- | ---------- |
+| `EvidenceGraph` | `packages/world-model/src/provenance.ts:15` |
+| `EvidenceNode` | `packages/world-model/src/contracts.ts:104` |
+| `EvidenceTrace` | `packages/world-model/src/provenance.ts:3` |
+| `EvidenceWithdrawal` | `packages/world-model/src/provenance.ts:10` |
+| `InferenceCertainty` | `packages/world-model/src/contracts.ts:113` |
+| `InferenceMethod` | `packages/world-model/src/contracts.ts:116` |
+| `PresenceKind` | `packages/world-model/src/contracts.ts:112` |
+| `ReconstructionCertainty` | `packages/world-model/src/contracts.ts:17` |
+| `ReconstructionClaimDraft` | `packages/world-model/src/contracts.ts:56` |
+| `ReconstructionClaim` | `packages/world-model/src/contracts.ts:43` |
+| `ReconstructionInterval` | `packages/world-model/src/contracts.ts:31` |
+| `ReconstructionMethod` | `packages/world-model/src/contracts.ts:19` |
+| `ReconstructionPrecision` | `packages/world-model/src/contracts.ts:16` |
+| `ReconstructionPredicate` | `packages/world-model/src/contracts.ts:13` |
+| `ReconstructionSubjectType` | `packages/world-model/src/contracts.ts:1` |
+| `ReconstructionSubject` | `packages/world-model/src/contracts.ts:22` |
+| `WorldAssertion` | `packages/world-model/src/contracts.ts:128` |
+| `WorldContext` | `packages/world-model/src/contracts.ts:99` |
+| `WorldMoment` | `packages/world-model/src/temporal.ts:20` |
+| `WorldTimeEvent` | `packages/world-model/src/temporal.ts:12` |
+| `WorldTimeline` | `packages/world-model/src/temporal.ts:26` |
+| `assertionAppliesAt` | `packages/world-model/src/contracts.ts:196` |
+| `assertionFromClaim` | `packages/world-model/src/contracts.ts:162` |
+| `buildEvidenceGraph` | `packages/world-model/src/provenance.ts:99` |
+| `buildWorldTimeline` | `packages/world-model/src/temporal.ts:54` |
+| `claimAppliesAt` | `packages/world-model/src/contracts.ts:92` |
+| `defineReconstructionClaim` | `packages/world-model/src/contracts.ts:67` |
+| `worldCacheKey` | `packages/world-model/src/temporal.ts:36` |
 

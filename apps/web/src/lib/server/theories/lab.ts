@@ -1,3 +1,4 @@
+import { labPath } from './paths'
 import type { OllamaConfig } from '../ollama'
 import { suggest } from './semantic'
 import { foldSearch } from '$lib/search/text'
@@ -8,7 +9,7 @@ import { roomNumber, worldScenes, sourceData } from '../worldScenes'
 import { bodyEvidence, bodyLabels } from '../stateBody'
 import { socialEvidence, socialLabels } from '../stateSocial'
 import { roomEffect, visibleUses, statuses, type Use } from './inference'
-import { splitTheory, parseCondition, type Condition } from './language'
+import { decompose, parseCondition, type Condition } from './language'
 import { assessClaim, assessTheory, type Evidence } from './plausibility'
 
 type Fact = Awaited<ReturnType<typeof readerFactsAt>>[number]
@@ -162,16 +163,21 @@ async function review(points: Point[], ctx: Scope, config?: OllamaConfig | null)
 
 export async function analyzeTheory(text: string, chapter: number, config?: OllamaConfig | null) {
   if (!Number.isSafeInteger(chapter) || chapter < 359 || text.length > 1200) return null
-  const parts = splitTheory(text)
+  const { parts, edges, hypothetical } = decompose(text, true)
   if (!parts.length || parts.length > 8) return null
   const ctx = await context(chapter)
   const points = await Promise.all(parts.map((part) => analyze(part, ctx)))
   const total = assessTheory(points.map((p) => p.assessment))
+  // Keep the original part numbers, but never send an isolated conditional to the model.
+  const eligible = points.map((point, i) =>
+    hypothetical.has(i) ? { ...point, reason: null } : point,
+  )
   return {
     chapter,
-    review: await review(points, ctx, config),
+    path: labPath(points, edges, ctx.facts),
+    review: await review(eligible, ctx, config),
     points,
     covered: total.covered,
-    score: total.covered === points.length ? total.score : null,
+    score: !edges.length && total.covered === points.length ? total.score : null,
   }
 }

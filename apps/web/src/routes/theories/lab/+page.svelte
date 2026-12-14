@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CausalChain from '../CausalChain.svelte'
   import { link, locale } from '$lib/i18n'
   import type { PageProps } from './$types'
   import EvidenceLinks from '../EvidenceLinks.svelte'
@@ -8,14 +9,20 @@
   const result = $derived(form?.result)
   const chapter = $derived(result?.chapter ?? data.chapter)
   const review = $derived(result?.review)
-  const draft = $derived(
-    result?.points
-      .flatMap((point, i) => {
-        const edits = review?.proposals.filter((row) => row.part === i).map((row) => row[$locale])
-        return edits?.length ? edits : [point.text]
-      })
-      .join('\n') ?? '',
-  )
+  const draft = $derived.by(() => {
+    if (!result || !form?.text) return ''
+    let cursor = 0
+    let value = ''
+    for (const [i, point] of result.points.entries()) {
+      const start = form.text.indexOf(point.text, cursor)
+      if (start < 0) return form.text
+      const edits = review?.proposals.filter((row) => row.part === i).map((row) => row[$locale])
+      const separator = result.path.length ? ($locale === 'fr' ? ' et ' : ' and ') : '\n'
+      value += form.text.slice(cursor, start) + (edits?.length ? edits.join(separator) : point.text)
+      cursor = start + point.text.length
+    }
+    return value + form.text.slice(cursor)
+  })
   const index = $derived(fr ? 0 : 1)
   const reasons = {
     undated: [
@@ -129,8 +136,8 @@
       >
       <p>
         {fr
-          ? 'Le moteur reconnaît des formulations simples en français et en anglais. Ajoute « au chapitre 370 » pour cibler les scènes de ce chapitre. Sans date, il recherche les observations disponibles jusqu’à ta limite. Il vérifie chaque affirmation séparément, sans établir de lien de cause à effet.'
-          : 'The engine recognizes simple French and English patterns. Add “in chapter 370” to select scenes from that chapter. Otherwise it searches observations up to your limit. It checks each statement independently and cannot establish causation.'}
+          ? 'Relie deux affirmations avec « donc » ou « parce que » pour examiner la chaîne proposée. Ajoute « au chapitre 370 » pour cibler les scènes de ce chapitre. Sans date, il recherche les observations disponibles jusqu’à ta limite. Il vérifie chaque affirmation séparément, sans établir de lien de cause à effet.'
+          : 'Connect statements with “so” or “because” to inspect the proposed chain. Add “in chapter 370” to select scenes from that chapter. Otherwise it searches observations up to your limit. It checks each statement independently and cannot establish causation.'}
       </p>
       <ul>
         <li>
@@ -152,6 +159,7 @@
     </details>
     {#if result}
       <h2>{fr ? 'Analyse' : 'Analysis'} · Ch. {result.chapter}</h2>
+      {#if result?.path.length}{#key result.path}<CausalChain steps={result.path} lab />{/key}{/if}
       <p>
         {result.covered} / {result.points.length}
         {fr ? 'avec indice orienté' : 'with directional evidence'}
@@ -163,11 +171,19 @@
             : 'Score withheld'
           : (fr ? 'Plausibilité' : 'Plausibility') + ' · ' + result.score + ' / 100'}</strong
       >
-      <p>
-        {fr
-          ? 'Le score part de 50. Chaque scène distincte retenue ajoute ou retire 10 points. Une phrase non résolue suspend le total. Ce repère ne mesure pas une probabilité.'
-          : 'The score starts at 50. Each distinct retained scene adds or subtracts 10 points. An unresolved statement suspends the total. This is not a probability.'}
-      </p>
+      {#if result.path.length}
+        <p>
+          {fr
+            ? 'Les scènes permettent de vérifier chaque point. Le score global reste suspendu tant que le lien causal relève de l’hypothèse.'
+            : 'Scenes can support individual points. The overall score stays withheld while causation remains hypothetical.'}
+        </p>
+      {:else}
+        <p>
+          {fr
+            ? 'Le score part de 50. Chaque scène distincte retenue ajoute ou retire 10 points. Une phrase non résolue suspend le total. Ce repère ne mesure pas une probabilité.'
+            : 'The score starts at 50. Each distinct retained scene adds or subtracts 10 points. An unresolved statement suspends the total. This is not a probability.'}
+        </p>
+      {/if}
       {#each result.points as point, i}
         <article>
           <small>{i + 1} {point.kind ? kinds[point.kind][index] : ''}</small>
@@ -185,6 +201,13 @@
         </article>
       {/each}
       {#if review?.status === 'ready'}
+        {#if result.path.length}
+          <p>
+            {fr
+              ? 'Vérifie que les liens de cause à effet respectent ton hypothèse.'
+              : 'Check that the causal links still reflect your hypothesis.'}
+          </p>
+        {/if}
         <form method="POST">
           <h2>{fr ? 'Vérifie les prémisses' : 'Review premises'}</h2>
           <p>

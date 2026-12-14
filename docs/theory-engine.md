@@ -434,3 +434,35 @@ utiliser un suffixe inédit, par exemple `pnpm --filter @black-whale/web
 theories:freeze --batch=p10`. Le fichier `420-p10.json` complète les huit
 prévisions de `420.json`. Une version déjà enregistrée est ignorée à la
 génération et tout doublon entre lots est rejeté à la lecture.
+
+## P11 — Déductions automatiques
+
+Chaque entrée de `probes` dans `inference.ts` décrit une prémisse à
+vérifier pour une hypothèse et une version. Les acteurs doivent figurer
+dans la fiche et être visibles. Le moteur détermine le sens de l’indice
+à chaque recalcul. Une nouvelle version exige de revoir sa prémisse.
+
+- **Positions**. Pour une scène précise, le modèle du monde compare les
+  deux positions confirmées dans des chambres identifiées. Une présence
+  commune appuie la possibilité d’un contact et fragilise une action
+  explicitement située dans une autre chambre. Une position ancienne,
+  imprécise ou absente ne permet aucune conclusion.
+- **Nen**. Le moteur cherche les usages du pouvoir par le personnage à bord.
+  Il exige une seule scène visible correspondant au titre et au chapitre
+  de chaque usage retenu. Un maintien observé appuie une hypothèse qui
+  exige cette continuité. Un échec la fragilise. Un déclenchement évité
+  sert de précédent pour une stratégie d’évitement et reste neutre pour
+  identifier le pouvoir recherché par un voleur.
+
+Les observations concordantes d’un pouvoir produisent un seul argument.
+En cas de résultats opposés, le moteur s’abstient pour cette prémisse.
+Le barème existant compte chaque scène une seule fois. L’historique, les
+fiches et l’arène indiquent l’origine automatique et la source de l’indice.
+Une déduction ne peut ni confirmer ni réfuter définitivement une théorie.
+
+Au chapitre 420, huit hypothèses disposent de ces tests. Cinq donnent un
+résultat (quatre appuis et un contexte neutre). Trois restent sans déduction.
+Le lot `420-p11.json` ajoute les premières prévisions de `bw-005`, `bw-068`
+et `bw-075`. Les 30 prévisions antérieures restent intactes, y compris
+celle de `bw-071` enregistrée à 60 et désormais réévaluée à 70. Il reste
+52 versions sans score, 33 ouvertes et une réfutée.

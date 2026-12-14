@@ -99,11 +99,11 @@ describe('Chapter prediction audit', () => {
     expect(r).toMatchObject({
       total: 86,
       settled: 1,
-      unrated: 55,
+      unrated: 52,
       frozen: { count: 0 },
       replay: { count: 0 },
     })
-    expect(r.pending.filter((p) => p.forecast)).toHaveLength(30)
+    expect(r.pending.filter((p) => p.forecast)).toHaveLength(33)
     expect(r.abstentions).toMatchObject([
       { id: 'bw-024', chapter: 405, reasons: [{ chapter: 392 }] },
     ])

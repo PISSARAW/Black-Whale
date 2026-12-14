@@ -1,0 +1,29 @@
+[
+  {
+    "id": "bw-005",
+    "version": 1,
+    "signature": "0446ec46ba34a4245e2448471788ea2e7f11a4767e2bbd6f1a3cb7f4bf70f660",
+    "chapter": 420,
+    "score": 60,
+    "adjusted": 60,
+    "training": 0
+  },
+  {
+    "id": "bw-068",
+    "version": 1,
+    "signature": "9f6066ace10053755c402600cd807ef1d822b5fa75e00532542420f714622e1e",
+    "chapter": 420,
+    "score": 60,
+    "adjusted": 60,
+    "training": 0
+  },
+  {
+    "id": "bw-075",
+    "version": 1,
+    "signature": "799dbfac1f5dc94dc93050cebbca146be9ba9e79a35f8687c54aef78f5b3716f",
+    "chapter": 420,
+    "score": 60,
+    "adjusted": 60,
+    "training": 0
+  }
+]

@@ -75,7 +75,7 @@
           <p>
             <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{effects[item.effect][fr ? 0 : 1]} · {item
               .reason[$locale]}
-            <EvidenceLinks links={item.links} />
+            <EvidenceLinks links={item.links} inference={item.inference} />
           </p>
         {/each}
         {#each point.removed as item}
@@ -83,7 +83,7 @@
             <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{fr
               ? 'Indice retiré'
               : 'Removed evidence'} · {item.reason[$locale]}
-            <EvidenceLinks links={item.links} />
+            <EvidenceLinks links={item.links} inference={item.inference} />
           </p>
         {/each}
       </div>
@@ -135,7 +135,10 @@
             <div class="evidence">
               <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>
               <strong>{effects[item.effect][fr ? 0 : 1]}</strong>
-              <p>{item.reason[$locale]} <EvidenceLinks links={item.links} /></p>
+              <p>
+                {item.reason[$locale]}
+                <EvidenceLinks links={item.links} inference={item.inference} />
+              </p>
             </div>
           {/each}
         {/if}

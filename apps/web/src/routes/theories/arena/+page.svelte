@@ -168,7 +168,10 @@
             <div>
               {#each evidence as item}
                 <small>{i ? 'B' : 'A'} · {effects[item.effect][lang]}</small>
-                <p>{item.reason[$locale]} <EvidenceLinks links={item.links} /></p>
+                <p>
+                  {item.reason[$locale]}
+                  <EvidenceLinks links={item.links} inference={item.inference} />
+                </p>
               {:else}
                 <p>
                   {i ? 'B' : 'A'} · {fr

@@ -1,3 +1,4 @@
+import { infer, visibleUses } from './inference'
 import { encounterAt, type EncounterPosition } from '@black-whale/world-model'
 import { readerFactsAt } from '../theoryContext'
 import { visiblePeople } from '../warPeople'
@@ -111,7 +112,8 @@ async function interpret(rule: Rule, chapter: number, actors: string[]) {
 type Scope = {
   chapter: number
   abilities: Awaited<ReturnType<typeof loadAbilityVisibility>>
-  people: Set<string>
+  names: Map<string, string>
+  uses: Awaited<ReturnType<typeof visibleUses>>
   facts: Map<string, Awaited<ReturnType<typeof readerFactsAt>>[number]>
 }
 
@@ -133,8 +135,8 @@ function references(rule: Rule, scope: Scope) {
 }
 
 async function evidenceFor(key: string, claim: Claim, scope: Scope) {
-  const checks = rules.get(key)
-  if (!checks || !claim.actors.every((id) => scope.people.has(id))) return []
+  const checks = rules.get(key) ?? []
+  if (!claim.actors.every((id) => scope.names.has(id))) return []
   const evidence: Evidence[] = []
   for (const rule of checks) {
     const fact = scope.facts.get(rule.eventId)
@@ -157,6 +159,10 @@ async function evidenceFor(key: string, claim: Claim, scope: Scope) {
       reason: result.reason,
     })
   }
+  const deduction = await infer(key, claim.actors, scope)
+  // Keep the reasoning visible even alongside an editorial reading.
+  // balance() deduplicates matching signs and cancels opposite ones per scene.
+  if (deduction) evidence.push(deduction)
   return evidence
 }
 
@@ -173,15 +179,17 @@ async function assessEntry(entry: Entry, scope: Scope) {
 
 export async function evaluateEntries(entries: Entry[], chapter: number) {
   if (!entries.length || !Number.isSafeInteger(chapter) || chapter < 359) return []
-  const [facts, people, abilities] = await Promise.all([
+  const [facts, people, abilities, uses] = await Promise.all([
     readerFactsAt(chapter),
     visiblePeople(chapter),
     loadAbilityVisibility(),
+    visibleUses(chapter),
   ])
   const scope: Scope = {
     chapter,
     abilities,
-    people: new Set(people.map((person) => person.id)),
+    uses,
+    names: new Map(people.map((person) => [person.id, person.canonicalName])),
     facts: new Map(facts.map((fact) => [fact.eventId, fact])),
   }
   return Promise.all(entries.map((entry) => assessEntry(entry, scope)))

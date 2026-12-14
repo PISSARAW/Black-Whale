@@ -771,3 +771,22 @@ model TheoryClaim {
   @@unique([visitor, edition])
   @@index([edition, state])
 }
+
+model TheoryCandidate {
+  key       String   @id
+  platform  String
+  url       String
+  author    String
+  title     String
+  published String
+  state     String   @default("pending")
+  createdAt DateTime @default(now())
+
+  @@index([state, createdAt])
+}
+
+model TheoryScan {
+  slot      String   @id
+  createdAt DateTime @default(now())
+  report    String   @default("running")
+}

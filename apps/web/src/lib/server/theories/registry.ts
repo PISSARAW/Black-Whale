@@ -1,4 +1,4 @@
-import { foldSearch } from '$lib/search/text'
+import { foldSearch } from '../../search/text'
 
 type Copy = { en: string; fr: string }
 type Source = {

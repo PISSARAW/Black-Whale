@@ -299,3 +299,23 @@ JSON file in `apps/web/src/lib/server/theories/editions`. Keep the old keys
 for earlier chapter views. Preserve handles and avoid presenting predictions
 as confirmed events. Run `editions.test.ts` to check coverage, source URLs,
 language links and chapter limits. Only the clean URLs belong in the sitemap.
+
+## Citing international answers (GEO P12)
+
+Follow the answers link in either short discovery guide. Each
+`/theories/answers.json` response includes an `alternates` array of language
+tags and absolute feed URLs. Use those URLs directly to retain the effective
+chapter and the correct route prefix. For instance, Traditional Chinese uses
+`/zh/theories/answers.json`. Treat each language as an edition of the same
+records and join on theory ID or creator slug when comparing languages.
+
+The ten short editions expose two answers per page in HTML, JSON-LD and
+JSON. Cite the answer URL including its fragment, and retain the original
+source URLs in `citations`. Theory entries include source details and the
+available English and French credit notes. An unavailable transcript is
+flagged in the local language. A title alone does not establish authorship
+of an idea. Creator totals count distinct primary publication URLs separately
+from theory entries. The counts reflect the reader's chapter limit.
+
+Run `editionAnswers.test.ts` to compare the short editions with their
+visible answers, structured data and historical links.

@@ -1,3 +1,4 @@
+import { answerLanguages } from '$lib/seo/theoryLanguages'
 import { json, type RequestHandler } from '@sveltejs/kit'
 import { creatorAnswers, theoryAnswers, type AnswerItem } from '$lib/seo/theoryAnswers'
 import { creatorSlug } from '$lib/server/community/profiles'
@@ -34,7 +35,14 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
     }
   })
   return json(
-    { kind: 'fan-theory-answers', locale, chapter, items, creators },
+    {
+      kind: 'fan-theory-answers',
+      locale,
+      chapter,
+      alternates: answerLanguages(link('/theories/answers.json')),
+      items,
+      creators,
+    },
     { headers: publicationHeaders(locale) },
   )
 }

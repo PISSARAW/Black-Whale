@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://exploreblackwhale.com'
-export const SITE_NAME = 'Black Whale'
+export const SITE_NAME = 'Explore Black Whale'
 export const DEFAULT_IMAGE = `${SITE_URL}/og-default.png?v=4`
 
 export const TWITTER_CARD = 'summary_large_image'
@@ -11,7 +11,8 @@ export const TWITTER_CARD = 'summary_large_image'
  */
 export function pageTitle(title: string | null | undefined, siteTitle: string): string {
   if (!title) return siteTitle
-  return title.includes(SITE_NAME) ? title : `${title} — ${SITE_NAME}`
+  if (title.includes(SITE_NAME)) return title
+  return `${title.replace(/ — Black Whale$/, '')} — ${SITE_NAME}`
 }
 
 export function absoluteUrl(path: string): string {

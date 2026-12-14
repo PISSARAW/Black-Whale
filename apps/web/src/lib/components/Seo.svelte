@@ -3,9 +3,10 @@
   import { DEFAULT_IMAGE, SITE_NAME, TWITTER_CARD, absoluteUrl, pageTitle } from '$lib/seo/config'
   import { locale, routePath, t } from '$lib/i18n'
   import { publicMetadata } from '$lib/i18n/publicText'
-  import { DEFAULT_LOCALE, LOCALE_TAGS, alternatePaths } from '$lib/i18n/config'
+  import { DEFAULT_LOCALE, LOCALE_TAGS, alternatePaths, localizePath } from '$lib/i18n/config'
 
   let {
+    canonicalPath = null,
     title = null,
     description = null,
     image = DEFAULT_IMAGE,
@@ -13,6 +14,8 @@
     noindex = false,
     jsonLd = null,
   }: {
+    /** Unprefixed path for a document also reachable via a legacy query URL. */
+    canonicalPath?: string | null
     title?: string | null
     /** Falls back to the site-wide description in the active locale. */
     description?: string | null
@@ -27,7 +30,9 @@
   let resolvedDescription = $derived(description ?? $t.seo.siteDescription)
   // Query strings (spoiler filters, selected character, …) are view state, not
   // distinct documents — the canonical always points at the bare path.
-  let canonical = $derived(absoluteUrl($page.url.pathname))
+  let canonical = $derived(
+    absoluteUrl(canonicalPath ? localizePath(canonicalPath, $locale) : $page.url.pathname),
+  )
   let nodes = $derived(
     publicMetadata(
       jsonLd === null ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd],
@@ -39,7 +44,7 @@
   // Each locale is its own indexable document; the alternates tell crawlers they
   // are the same page, and `x-default` names the one to serve when no language
   // preference applies.
-  let alternates = $derived(alternatePaths($routePath))
+  let alternates = $derived(alternatePaths(canonicalPath ?? $routePath))
   let defaultAlternate = $derived(
     absoluteUrl(alternates.find((entry) => entry.locale === DEFAULT_LOCALE)!.path),
   )

@@ -1,10 +1,10 @@
-# Black Whale
+# Explore Black Whale
 
 **An interactive Hunter × Hunter Succession War archive with a walkable 3D ship, playable Nen duels, and fan films.**
 
 [**exploreblackwhale.com**](https://exploreblackwhale.com) · [Guide](https://exploreblackwhale.com/guide) · [Ship map](https://exploreblackwhale.com/ship) · [3D tour](https://exploreblackwhale.com/tour) · [Clash](https://exploreblackwhale.com/fighting) · [Arena](https://exploreblackwhale.com/arena) · [Cinema](https://exploreblackwhale.com/cinema) · [Greed Island](https://greed-island.exploreblackwhale.com/)
 
-**Follow Black Whale** · [TikTok @aetelion](https://www.tiktok.com/@aetelion) · [YouTube @konixx764](https://www.youtube.com/@konixx764) · [X @toucktor](https://x.com/toucktor)
+**Follow Explore Black Whale** · [TikTok @aetelion](https://www.tiktok.com/@aetelion) · [YouTube @konixx764](https://www.youtube.com/@konixx764) · [X @toucktor](https://x.com/toucktor)
 
 [![CI](https://github.com/PISSARAW/Black-Whale/actions/workflows/ci.yml/badge.svg)](https://github.com/PISSARAW/Black-Whale/actions/workflows/ci.yml)
 ![Svelte 5](https://img.shields.io/badge/Svelte-5-ff3e00)

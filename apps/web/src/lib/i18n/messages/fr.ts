@@ -49,9 +49,9 @@ export const fr: Messages = {
   },
 
   seo: {
-    siteTitle: 'Black Whale — Archives de la succession',
+    siteTitle: 'Explore Black Whale — Hunter × Hunter et la guerre de succession',
     siteDescription:
-      'Une archive interactive de la guerre de succession de Hunter × Hunter : chaque passager, chaque pont, chaque faction, chaque pouvoir de Nen et chaque point de vue à bord du Black Whale.',
+      'Explore Black Whale est une archive non officielle de Hunter × Hunter avec carte du navire, chronologie de la guerre de succession et fiches sourcées par chapitre.',
   },
 
   nav: {
@@ -2968,7 +2968,7 @@ export const fr: Messages = {
 
   layout: {
     skipToContent: 'Aller au contenu principal',
-    brandHome: 'Black Whale — Accueil',
+    brandHome: 'Explore Black Whale — Accueil',
     brandTagline: 'Archives de la succession',
     primaryNavigation: 'Navigation principale',
     quickFind: 'Recherche rapide',
@@ -3004,10 +3004,10 @@ export const fr: Messages = {
 
   home: {
     seoDescription:
-      'Explorez les passagers, ponts, savoirs et pouvoirs de Nen du Black Whale dans une archive interactive de Hunter × Hunter.',
+      'Suivez les 14 princes de Kakin sur la carte du Black Whale et retrouvez la guerre de succession de Hunter × Hunter chapitre par chapitre. Limitez les spoilers.',
     eyebrow: 'Expédition royale de Kakin · Voyage 001',
     titleLead: 'Montez à bord du',
-    titleBrand: 'Explorez le Black Whale',
+    titleBrand: 'Explore Black Whale',
     lede: 'Explorez le navire, retrouvez ses passagers et suivez les événements de la guerre de succession.',
     exploreShip: 'Explorer le navire',
     walkTheShip: 'Visite virtuelle',
@@ -4486,7 +4486,7 @@ export const fr: Messages = {
 
   discovery: {
     homeScope: (first: number, last: number) =>
-      `Black Whale est une archive Hunter × Hunter non officielle et non commerciale couvrant les chapitres ${first} à ${last}. Elle transforme le voyage, ses personnages, les pouvoirs de Nen et la chronologie en fiches sourcées lisibles sans JavaScript.`,
+      `Explore Black Whale est une archive Hunter × Hunter non officielle et non commerciale couvrant les chapitres ${first} à ${last}. Elle transforme le voyage, ses personnages, les pouvoirs de Nen et la chronologie en fiches sourcées lisibles sans JavaScript.`,
     sources: 'Sources',
     chapter: (number: string | number) => `Chapitre ${number}`,
     modified: (date: string) => `Dernière vérification le ${date}`,
@@ -4525,8 +4525,8 @@ export const fr: Messages = {
     about: {
       nav: 'À propos et méthode',
       eyebrow: 'Méthode éditoriale',
-      title: 'À propos de Black Whale',
-      lede: 'Black Whale est une archive Hunter × Hunter non officielle et non commerciale maintenue par Ginks.',
+      title: 'À propos d’Explore Black Whale',
+      lede: 'Explore Black Whale est une archive Hunter × Hunter non officielle et non commerciale maintenue par Ginks.',
       scopeTitle: 'Ce que couvre l’archive',
       scope: (first: number, last: number) =>
         `Le catalogue public documente une sélection de chapitres entre le ${first} et le ${last}, autour de la guerre de succession, du voyage et des personnes à bord du Black Whale.`,

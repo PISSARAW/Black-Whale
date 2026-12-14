@@ -1,4 +1,7 @@
 <script lang="ts">
+  import Seo from '$lib/components/Seo.svelte'
+  import { warPages } from '$lib/war/pages'
+  import { collectionSchema } from '$lib/seo/schema'
   import { SvelteURLSearchParams } from 'svelte/reactivity'
   import { link, locale } from '$lib/i18n'
   import { warTabs, warViews, type WarTab } from '$lib/war/tabs'
@@ -8,6 +11,9 @@
   import './war.css'
   let { data }: { data: PageData } = $props()
   const panel = $derived(data.panel)
+  const documentPage = $derived(warPages[panel.view])
+  const heading = $derived(documentPage.title[$locale])
+  const description = $derived(documentPage.description[$locale])
   const fr = $derived($locale === 'fr')
   const copy = $derived(readingCopy[$locale])
   const title = (tab: WarTab) => warTabs[tab][fr ? 1 : 0]
@@ -17,12 +23,11 @@
   const range = $derived(!['council', 'cases'].includes(panel.view))
   function jump(view: WarTab, actor = '') {
     const params = new SvelteURLSearchParams({
-      view,
       chapter: String(data.chapter),
       since: String(data.since),
     })
     if (actor) params.set('actor', actor)
-    return $link('/war?' + params)
+    return $link(warPages[view].path + '?' + params)
   }
   function status(key: string) {
     if (key === 'body') return fr ? 'Mort du corps d’origine' : 'Original body deceased'
@@ -32,11 +37,27 @@
   }
 </script>
 
-<svelte:head><title>{title(panel.view)} · Black Whale 01</title></svelte:head>
+<Seo
+  title={heading}
+  {description}
+  canonicalPath={documentPage.path}
+  jsonLd={collectionSchema({
+    name: heading,
+    path: $link(documentPage.path),
+    description,
+    items:
+      panel.view === 'council'
+        ? panel.princes.map((prince) => ({
+            name: prince.name,
+            path: $link('/characters/' + prince.id),
+          }))
+        : undefined,
+  })}
+/>
 <div class="war-desk" data-hatsu-pass>
   <header>
     <small>Black Whale 01 / {fr ? 'Guerre de succession' : 'Succession War'}</small>
-    <h1>{title(panel.view)}</h1>
+    <h1>{heading}</h1>
     <nav aria-label={fr ? 'Analyses' : 'Analysis'}>
       {#each warViews as tab (tab)}
         <a href={jump(tab)} aria-current={tab === panel.view ? 'page' : undefined}>{title(tab)}</a>
@@ -45,8 +66,7 @@
     </nav>
   </header>
   {#key data}
-    <form action={$link('/war')} method="GET">
-      <input type="hidden" name="view" value={panel.view} />
+    <form action={$link(documentPage.path)} method="GET">
       {#if range}<label
           >{fr ? 'Du chapitre' : 'From chapter'}<input
             type="number"
@@ -106,7 +126,7 @@
         >
       {/if}
       <button type="submit">{fr ? 'Afficher' : 'Show'}</button>
-      <a href={$link('/war?view=' + panel.view)}>{fr ? 'Réinitialiser' : 'Reset'}</a>
+      <a href={$link(documentPage.path)}>{fr ? 'Réinitialiser' : 'Reset'}</a>
     </form>
   {/key}
   {#if panel.view === 'recap'}
@@ -169,7 +189,7 @@
         : 'Royal order and recorded political ties. Missing evidence leaves the status open.'}
     </p>
     {#each panel.princes as prince (prince.id)}
-      <article class="royal">
+      <article class="royal" id={prince.id}>
         <strong>{String(prince.rank).padStart(2, '0')}</strong>
         <div>
           <h2><a href={$link('/characters/' + prince.id)}>{prince.name}</a></h2>

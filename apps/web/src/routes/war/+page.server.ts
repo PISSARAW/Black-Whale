@@ -1,4 +1,5 @@
 import { parsePathname } from '$lib/i18n/config'
+import { warTabForPath } from '$lib/war/pages'
 import { warViews } from '$lib/war/tabs'
 import { parseSpoilerChapter, readSpoilerLimit } from '$lib/server/spoiler'
 import { readingWindow } from '$lib/server/reading'
@@ -10,8 +11,10 @@ export const load: PageServerLoad = localizedLoad(
   async ({ url, cookies, setHeaders }: Parameters<PageServerLoad>[0]) => {
     setHeaders({ 'cache-control': 'private, no-store', vary: 'Cookie' })
     const params = url.searchParams
-    const view = warViews.find((v) => v === params.get('view')) ?? 'recap'
-    const { locale } = parsePathname(url.pathname)
+    const { locale, path } = parsePathname(url.pathname)
+    const selected =
+      path === '/war' ? warViews.find((v) => v === params.get('view')) : warTabForPath(path)
+    const view = selected ?? 'recap'
     const { max } = await readingWindow('parallel', null, readSpoilerLimit(cookies))
     const chapter = Math.min(max, parseSpoilerChapter(params.get('chapter')) ?? max)
     const since = Math.min(chapter, parseSpoilerChapter(params.get('since')) ?? 340)

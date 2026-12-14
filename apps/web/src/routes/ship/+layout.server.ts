@@ -1,3 +1,4 @@
+import { shipAtlas } from '$lib/server/shipRoutes'
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
 import { readSpoilerProfile } from '$lib/server/spoiler'
@@ -38,6 +39,7 @@ export const load: LayoutServerLoad = localizedLoad(
 
     return {
       events: trimEventsForTimeline(events),
+      routeAtlas: shipAtlas(locations, spoilerProfile?.maxChapter),
       locations: trimWorldStateForMap({ locations }).locations,
       walkTargets,
       spoilerLimit: spoilerProfile?.maxChapter ?? null,

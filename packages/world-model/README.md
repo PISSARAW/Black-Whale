@@ -75,3 +75,31 @@ titre identique dans le même chapitre et les étapes explicitement qualifiées.
 Elle écarte les corps masqués et les clones. Aucune hypothèse ne devient une
 preuve pour une autre scène. Les liens du cours de Nen aux chapitres 369 et
 370 servent de cas de référence au changement de limite de lecture.
+
+## P2 — Trajets à bord
+
+Dans la carte en mode lecteur, ouvrir les filtres puis « Étudier un trajet ».
+Choisir le départ, l’arrivée et éventuellement une scène antérieure pour
+comparer le trajet au temps disponible. Chaque étape permet de retrouver
+le lieu sur la carte.
+
+- `buildTopology` relie les espaces visibles par les ouvertures et les liaisons
+  physiques du plan. Avec une limite de lecture, les références sans chapitre
+  exploitable sont écartées. Le plan reste incomplet.
+- `routeBetween` cherche un trajet et teste les détours. Sur la carte,
+  `inspectJourney` limite les passages obligés aux chemins représentés.
+  Une connexion manquante laisse le résultat indéterminé.
+- `travelWindows` borne le temps disponible à partir de l’horloge du récit.
+  Les passages acceptent des durées minimales et maximales en secondes.
+  Aucune durée de marche n’est déduite des dimensions du dessin.
+- `resolveBodyIdentities` utilise l’état visible à la scène sélectionnée.
+  Un masque, une imitation ou une conscience déplacée peuvent empêcher
+  l’attribution de la position au corps d’origine.
+- `nenTransits` distingue capacité connue, activation et traversée attestée.
+  Les cinq entrées vérifiées dans `packages/world-model/src/nen.ts` dépendent de la visibilité
+  de la capacité et de la scène. Seule une traversée reliée à l’horloge
+  interrompt la continuité du voyageur. À la scène de l’isolement de la
+  chambre 1013, une fois la capacité révélée, la sortie reste possible
+  et l’entrée ordinaire ne rejoint plus les occupants.
+
+Un trajet proposé ne crée aucune observation ni présence canonique.

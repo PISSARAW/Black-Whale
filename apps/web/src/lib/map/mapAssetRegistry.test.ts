@@ -18,6 +18,12 @@ describe('resolveRegionLocationSlug', () => {
     expect(resolveRegionLocationSlug('t2-screening-room')).toBe('tier-2-screening-room')
   })
 
+  it('keeps the corridor outside a room distinct from the apartment', () => {
+    const corridor = 'tier-1-royal-residential-sector-corridor-outside-room-1013'
+    expect(resolveRegionLocationSlug(corridor)).toBe(corridor)
+    expect(resolveMapAssetKey('LOCAL', 'tier-1', corridor)).toBeNull()
+  })
+
   it('resolves prince apartments from their room number', () => {
     expect(resolveRegionLocationSlug('room-1014')).toBe('tier-1-royal-residential-sector-room-1014')
     expect(resolveRegionLocationSlug('room-1001')).toBe('tier-1-royal-residential-sector-room-1001')

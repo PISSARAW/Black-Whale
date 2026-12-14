@@ -215,7 +215,7 @@ const REGION_LOCATION_SLUGS: Record<string, string | null> = {
 /// selects one of fourteen distinct partitions; it does not reuse one floor plan.
 export function resolveRegionLocationSlug(regionId: string | null): string | null {
   if (!regionId) return null
-  const princeRoom = regionId.match(/room-(10(?:0[1-9]|1[0-4]))$/)
+  const princeRoom = regionId.match(/^room-(10(?:0[1-9]|1[0-4]))$/)
   if (princeRoom) return `tier-1-royal-residential-sector-room-${princeRoom[1]}`
   if (regionId in REGION_LOCATION_SLUGS) return REGION_LOCATION_SLUGS[regionId]
   return regionId
@@ -229,7 +229,8 @@ export function resolveMapAssetKey(
   if (level === 'OVERVIEW') return 'black-whale-overview'
   if (level === 'TIER') return tierId && tierId in MAP_ASSETS ? (tierId as MapAssetKey) : null
   if (!locationId) return null
-  if (/room-101[1-4]$/.test(locationId)) return 'junior-prince-apartment'
+  if (/^(?:tier-1-royal-residential-sector-)?room-101[1-4]$/.test(locationId))
+    return 'junior-prince-apartment'
   if (locationId.startsWith('room-10') || locationId.includes('royal-residential-sector-room-10'))
     return 'prince-apartment'
   return LOCATION_ASSETS[locationId] ?? null

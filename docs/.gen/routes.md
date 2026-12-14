@@ -29,6 +29,8 @@
 | `cinema.rss` | `+server.ts` |
 | `cinema/[film]` | `+page.server.ts`, `+page.svelte` |
 | `cinema/subtitles/niveau-zero.en.vtt` | `+server.ts` |
+| `cite` | `+page.server.ts`, `+page.svelte`, `server.test.ts` |
+| `cite/scenes.csv` | `+server.ts` |
 | `compare` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts`, `projections.server.ts` |
 | `consciousness/[id]` | `+page.server.ts`, `+page.svelte` |
 | `discover` | `+server.ts` |

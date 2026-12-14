@@ -108,6 +108,7 @@ export function editionFeed(chapter: number, context: Context) {
     locale: tag,
     chapter,
     markdown: link('/theories/sources.md'),
+    graph: link('/theories/graph.jsonld'),
     alternates: answerLanguages(link('/theories/answers.json')),
     items,
     creators,

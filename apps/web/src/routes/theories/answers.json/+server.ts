@@ -42,6 +42,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
       locale,
       chapter,
       markdown: link('/theories/sources.md'),
+      graph: link('/theories/graph.jsonld'),
       alternates: answerLanguages(link('/theories/answers.json')),
       items,
       creators,

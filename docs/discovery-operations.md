@@ -337,3 +337,22 @@ responses that preserve the effective reading chapter across links.
 
 Run `editionSources.test.ts` to check the directory, individual documents,
 answer feeds and chapter boundaries together.
+
+## International theory graphs (GEO P14)
+
+Each of the twelve answer feeds links to its Schema.org graph through
+the `graph` field. For example, `/pt-br/theories/graph.jsonld` serves
+Brazilian Portuguese. The short HTML editions and Markdown documents
+also point to the graph.
+
+Match articles across languages by `identifier` and `version`. Follow
+`citation` to distinguish dated publications from manga chapters. A
+creator's collection links to its articles through `hasPart`. In short
+editions, `encoding.contentUrl` opens the matching Markdown document.
+Titles and genre labels use the selected language. English summaries
+and credit notes carry an explicit language tag. Archive records and
+mystery pages link to the existing English edition.
+
+Use `editionGraph.test.ts` to check internal references, publication
+credits, missing translations and chapter limits. For a historical
+view, keep the chapter query before any fragment in a node identifier.

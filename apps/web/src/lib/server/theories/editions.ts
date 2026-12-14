@@ -164,12 +164,16 @@ for (const theory of theories) {
   }
 }
 
+export function editionTitle(copy: Edition, id: string, version: number) {
+  return copy.titles[id + '/' + version]
+}
+
 export function editionRows(path: string | null, chapter: number, copy: Edition) {
   const candidates = path === null ? theories : [...(byPath.get(path) ?? [])]
   return registryAt(candidates, chapter).flatMap(({ id, current, previous }) => {
     const profile = '/theories/creators/' + creatorSlug(current.sources[0])
     const detail = theoryPath(id)
-    const title = copy.titles[id + '/' + (previous.length + 1)]
+    const title = editionTitle(copy, id, previous.length + 1)
     if (!title || (path !== null && path !== profile && path !== detail)) return []
     return [
       {

@@ -13,7 +13,7 @@ export async function publicationContext(url: URL, cookies: Cookies) {
   const { locale } = parsePathname(url.pathname)
   const suffix = chapter < latest ? '?chapter=' + chapter : ''
   const link = (path: string) => absoluteUrl(localizePath(path, locale) + suffix)
-  return { chapter, locale, link }
+  return { chapter, locale, link, suffix }
 }
 
 export async function publications(url: URL, cookies: Cookies) {

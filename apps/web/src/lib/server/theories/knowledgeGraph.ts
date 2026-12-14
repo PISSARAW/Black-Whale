@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto'
 import { accountsFor } from '../community/identity'
 import { creatorSlug } from '../community/profiles'
 import { voyagePath } from '../voyageNotes'
+import { editionTitle } from './editions'
+import type { editionContext } from './editionAnswers'
 import { theories } from './catalog'
 import { theoryReferences } from './connections'
 import { mysteriesAt } from './mysteries'
@@ -25,10 +27,28 @@ function publicationKey(source: Source) {
     .slice(0, 24)
 }
 
-export async function knowledgeGraph({ chapter, locale, link }: Context) {
-  const graph = link('/theories/graph.jsonld')
+type ShortEdition = ReturnType<typeof editionContext>
+
+function markdown(url: string) {
+  return { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: url }
+}
+
+export async function knowledgeGraph({ chapter, locale, link }: Context, edition?: ShortEdition) {
+  // Only theory and creator documents have short editions. Archive entities
+  // and mystery pages retain their real URLs in the reference language.
+  const documentLink = edition?.link ?? link
+  const language = edition?.tag ?? locale
+  const graph = documentLink('/theories/graph.jsonld')
   const nodes = new Map<string, Node>()
-  const rows = registryAt(theories, chapter)
+  const rows = registryAt(theories, chapter).flatMap((row) => {
+    const title = edition
+      ? editionTitle(edition.copy, row.id, row.previous.length + 1)
+      : row.current.title[locale]
+    return title ? [{ ...row, title }] : []
+  })
+  const articlesById = new Map<string, Ref>()
+  const referenceText = (value: string) =>
+    edition ? { '@value': value, '@language': locale } : value
   const profiles = new Set(rows.map(({ current }) => creatorSlug(current.sources[0])))
   function add(node: Node) {
     const id = node['@id']
@@ -37,7 +57,7 @@ export async function knowledgeGraph({ chapter, locale, link }: Context) {
   }
   function publication(source: Source) {
     const slug = creatorSlug(source)
-    const profile = link('/theories/creators/' + slug)
+    const profile = documentLink('/theories/creators/' + slug)
     const id = graph + '#publication-' + publicationKey(source)
     const author = profiles.has(slug)
       ? ref(profile + '#creator')
@@ -54,11 +74,11 @@ export async function knowledgeGraph({ chapter, locale, link }: Context) {
   }
   const visible = await Promise.all(rows.map((row) => theoryReferences(row.id, chapter, locale)))
   const groups = new Map<string, { source: Source; articles: Ref[] }>()
-  for (const [index, { id, current, previous }] of rows.entries()) {
+  for (const [index, { id, current, previous, title }] of rows.entries()) {
     const refs = visible[index]
     if (!refs) throw Error('Missing visible theory references for ' + id)
     const source = current.sources[0]
-    const url = link(theoryPath(id))
+    const url = documentLink(theoryPath(id))
     const about = [
       ...refs.characters.map((c) =>
         add({ '@id': link(c.path), '@type': 'Thing', url: link(c.path), name: c.label }),
@@ -84,24 +104,26 @@ export async function knowledgeGraph({ chapter, locale, link }: Context) {
       '@id': url,
       '@type': 'Article',
       url,
-      name: current.title[locale],
-      inLanguage: locale,
+      name: title,
+      inLanguage: language,
       identifier: id,
       version: previous.length + 1,
-      genre: locale === 'fr' ? 'Théorie de fan' : 'Fan theory',
-      description: current.summary[locale],
+      genre: edition?.copy.label ?? (locale === 'fr' ? 'Théorie de fan' : 'Fan theory'),
+      description: referenceText(current.summary[locale]),
+      ...(edition ? { encoding: markdown(documentLink(theoryPath(id) + '/source.md')) } : {}),
       about,
       mentions,
       citation: [...current.sources.map(publication), ...chapters],
-      ...(source.credit ? { creditText: source.credit[locale] } : {}),
+      ...(source.credit ? { creditText: referenceText(source.credit[locale]) } : {}),
     })
+    articlesById.set(id, article)
     const slug = creatorSlug(source)
     const group = groups.get(slug) ?? { source, articles: [] }
     group.articles.push(article)
     groups.set(slug, group)
   }
   for (const [slug, { source, articles }] of groups) {
-    const url = link('/theories/creators/' + slug)
+    const url = documentLink('/theories/creators/' + slug)
     const sameAs = accountsFor(source)
       .filter((a) => a.origin === 'channel' || a.origin === 'declared')
       .map((a) => a.url)
@@ -117,12 +139,17 @@ export async function knowledgeGraph({ chapter, locale, link }: Context) {
       '@type': 'CollectionPage',
       url,
       name: source.author + ' · ' + source.platform,
-      inLanguage: locale,
+      inLanguage: language,
+      ...(edition
+        ? { encoding: markdown(documentLink('/theories/creators/' + slug + '/source.md')) }
+        : {}),
       about: creator,
       hasPart: articles,
     })
   }
   for (const mystery of mysteriesAt(chapter)) {
+    const hasPart = mystery.rows.flatMap(({ id }) => articlesById.get(id) ?? [])
+    if (!hasPart.length) continue
     const url = link(mystery.path)
     add({
       '@id': url,
@@ -130,7 +157,7 @@ export async function knowledgeGraph({ chapter, locale, link }: Context) {
       url,
       inLanguage: locale,
       name: mystery.question[locale],
-      hasPart: mystery.rows.map(({ id }) => ref(link(theoryPath(id)))),
+      hasPart,
     })
   }
   return { '@context': 'https://schema.org', '@graph': [...nodes.values()] }

@@ -38,10 +38,10 @@ export interface PlannedLeg {
  * chamber at 371 — the catalogue says the room empties at 368, and the map
  * used to keep her lying in it for three chapters.
  */
-export function planTrajectory(legs: readonly TrajectoryLeg[]): PlannedLeg[] {
+export function planMapTrajectory(legs: readonly TrajectoryLeg[]): PlannedLeg[] {
   return legs.map((leg, index) => {
     const next = legs[index + 1]
-    const end = leg.presenceKind === 'SIGHTING' ? leg.fromChapterId : leg.untilChapterId
+    const end = leg.untilChapterId
     const until: LegEnd | null = end
       ? { chapterId: end, exclusive: true }
       : next
@@ -56,6 +56,15 @@ export function planTrajectory(legs: readonly TrajectoryLeg[]): PlannedLeg[] {
       certainty: leg.certainty ?? 'CONFIRMED',
     }
   })
+}
+
+/** Audit view. Never persist these evidence bounds as map intervals. */
+export function planTrajectory(legs: readonly TrajectoryLeg[]): PlannedLeg[] {
+  return planMapTrajectory(legs).map((leg) =>
+    leg.presenceKind === 'SIGHTING'
+      ? { ...leg, until: { chapterId: leg.from, exclusive: true } }
+      : leg,
+  )
 }
 
 /** A leg once its chapter references have been resolved to real events. */

@@ -2,7 +2,7 @@ import type { PrismaClient } from '@prisma/client'
 import type { Character } from '@black-whale/contracts'
 import { certaintyFor } from '../characters.js'
 import { precisionFor } from '../rooms.js'
-import { dropZeroWidthLegs, planTrajectory, type ResolvedLeg } from '../trajectory.js'
+import { dropZeroWidthLegs, planMapTrajectory, type ResolvedLeg } from '../trajectory.js'
 import type { EventIndex, EventRef } from './events.js'
 import { UNKNOWN_LOCATION_SLUG, type LocationIndex } from './locations.js'
 import { pickExistingPresence, type PresenceCandidate } from './presence-choice.js'
@@ -41,7 +41,7 @@ export async function syncTrajectory({
   entry,
   world,
 }: TrajectoryWrite): Promise<PresenceTally> {
-  const planned = planTrajectory(entry.mapTrajectory ?? [])
+  const planned = planMapTrajectory(entry.mapTrajectory ?? [])
   const resolved: ResolvedLeg[] = []
 
   for (const leg of planned) {
@@ -54,6 +54,8 @@ export async function syncTrajectory({
     // An inclusive bound closes on the *next* event: the catalogue's
     // `untilChapterId` means "still there through this one".
     const namedEnd = leg.until ? await world.events.resolve(leg.until.chapterId) : null
+    if (leg.presenceKind === 'CONTINUOUS')
+      await world.events.validateStay(fromEvent, namedEnd, entry.id)
     const untilEvent = leg.until?.exclusive ? await world.events.after(namedEnd) : namedEnd
 
     resolved.push({

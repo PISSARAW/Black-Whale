@@ -18,6 +18,8 @@
         "$TURBO_DEFAULT$",
         ".env*",
         "$TURBO_ROOT$/apps/web/src/lib/server/theories/**/*.ts",
+        "$TURBO_ROOT$/apps/web/src/lib/server/{ollama,log,eventReveals}.ts",
+        "$TURBO_ROOT$/data/{events/events,chapters/chapters,characters/characters}.json",
         "$TURBO_ROOT$/apps/web/src/lib/search/text.ts"
       ],
       "outputs": [".svelte-kit/**", "build/**"]

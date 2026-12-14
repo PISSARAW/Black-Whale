@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Draft from './Draft.svelte'
   import type { PageData, ActionData } from './$types'
   let { data, form }: { data: PageData; form: ActionData } = $props()
   const views = [
@@ -19,6 +20,13 @@
       ', ',
     ) || 'Aucune source configurée'}
   </p>
+  <p>
+    {!data.ai
+      ? 'IA désactivée'
+      : data.auto && data.enabled
+        ? 'IA automatique sur les titres YouTube et Reddit'
+        : 'IA à la demande'} · Limite du canon · Ch. {data.cap}
+  </p>
   {#if data.last}<p>
       Dernier passage · {data.last.createdAt.toISOString()} · {data.last.report}
     </p>{/if}
@@ -38,7 +46,7 @@
   </nav>
   {#if form && 'stale' in form}<p role="alert">Cette piste a changé. Actualisez la page.</p>{/if}
   {#each data.items as item}
-    <article class="rounded border border-gray-700 p-4 space-y-3">
+    <article id={item.key} class="rounded border border-gray-700 p-4 space-y-3">
       <small>{item.platform} · {item.author} · {item.published}</small>
       <h2>
         <a class="underline" target="_blank" rel="noreferrer" href={item.url}
@@ -62,6 +70,7 @@
             2,
           )}</pre>
       </details>
+      <Draft {item} {form} enabled={data.ai} cap={data.cap} />
       <form method="POST" class="flex gap-4">
         <input type="hidden" name="key" value={item.key} /><input
           type="hidden"

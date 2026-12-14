@@ -84,27 +84,29 @@
         {/if}
       </section>
     </div>
-    <aside>
-      <h2>{copy.cast}</h2>
-      <ul class="cinema-cast">
-        {#each film.cast as character (character.id)}
-          <li><a href={$link(`/characters/${character.id}`)}>{character.name} ↗</a></li>
-        {/each}
-      </ul>
-      {#if film.chapters && film.chapters[0] >= 340}
-        <a class="cinema-text-link" href={$link(`/timeline#chapter-${film.chapters[0]}`)}
-          >{copy.timeline} ↗</a
-        >
-      {/if}
-      {#if film.slug === 'morenas-game'}
-        <a class="cinema-text-link" href={$link('/recap?chapter=410')}
-          >{readingCopy[$locale].title} ↗</a
-        >
-        <a class="cinema-text-link" href={$link('/tour/morena')}>{copy.playGame} ↗</a>
-      {:else if film.slug === 'hisoka-vs-chrollo'}
-        <a class="cinema-text-link" href={$link('/fighting')}>{copy.playClash} ↗</a>
-      {/if}
-    </aside>
+    {#if film.cast.length || film.chapters}
+      <aside>
+        <h2>{copy.cast}</h2>
+        <ul class="cinema-cast">
+          {#each film.cast as character (character.id)}
+            <li><a href={$link(`/characters/${character.id}`)}>{character.name} ↗</a></li>
+          {/each}
+        </ul>
+        {#if film.chapters && film.chapters[0] >= 340}
+          <a class="cinema-text-link" href={$link(`/timeline#chapter-${film.chapters[0]}`)}
+            >{copy.timeline} ↗</a
+          >
+        {/if}
+        {#if film.slug === 'morenas-game'}
+          <a class="cinema-text-link" href={$link('/recap?chapter=410')}
+            >{readingCopy[$locale].title} ↗</a
+          >
+          <a class="cinema-text-link" href={$link('/tour/morena')}>{copy.playGame} ↗</a>
+        {:else if film.slug === 'hisoka-vs-chrollo'}
+          <a class="cinema-text-link" href={$link('/fighting')}>{copy.playClash} ↗</a>
+        {/if}
+      </aside>
+    {/if}
   </div>
 
   {#if moments.length}

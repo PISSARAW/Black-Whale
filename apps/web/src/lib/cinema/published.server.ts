@@ -68,4 +68,44 @@ export const PUBLISHED_RELEASES: Record<string, YouTubeRelease> = {
       duration: 'PT3M12S',
     }),
   },
+  'meteor-city': {
+    film: publishedVideo({
+      id: '3OBKuwP1FH0',
+      publishedAt: '2026-12-06T09:00:08-08:00',
+      thumbnail: 'https://i.ytimg.com/vi/3OBKuwP1FH0/maxresdefault.jpg',
+      duration: 'PT27M17S',
+    }),
+    trailer: publishedVideo({
+      id: 'hJgHKQwRj0k',
+      publishedAt: '2026-12-05T01:08:05-08:00',
+      thumbnail: 'https://i.ytimg.com/vi/hJgHKQwRj0k/maxresdefault.jpg',
+      duration: 'PT1M1S',
+    }),
+  },
+  'power-cleaners': {
+    film: publishedVideo({
+      id: 'v5bAGLACxOg',
+      publishedAt: '2026-12-04T06:11:53-08:00',
+      thumbnail: 'https://i.ytimg.com/vi/v5bAGLACxOg/maxresdefault.jpg',
+      duration: 'PT1M6S',
+    }),
+  },
+  'black-whale-opening': {
+    film: publishedVideo({
+      id: '0bndnGuXrjY',
+      publishedAt: '2026-12-03T02:07:00-08:00',
+      thumbnail: 'https://i.ytimg.com/vi/0bndnGuXrjY/maxresdefault.jpg',
+      duration: 'PT2M',
+    }),
+  },
+  'the-crossing': {
+    film: publishedVideo({
+      id: 'fqjOb2QWu1g',
+      publishedAt: '2026-12-02T05:26:10-08:00',
+      thumbnail: 'https://i.ytimg.com/vi/fqjOb2QWu1g/maxresdefault.jpg',
+      duration: 'PT20M28S',
+      timestamps:
+        '00:00 Leaving the harbor\n06:41 Open sea and nightfall\n13:22 Arrival and the horizon',
+    }),
+  },
 }

@@ -46,7 +46,10 @@ describe('editorial creator directory', () => {
     const hunter = profiles.find((p) => p.author === 'Hunter 404')!
     expect(creatorMetadata(hunter, 'fr').jsonLd.about.sameAs).toContain('https://x.com/404_hunter')
     expect(
-      creatorMetadata(profiles.find((p) => p.author === 'RVANIME')!, 'en').jsonLd.about,
+      creatorMetadata(
+        profiles.find((p) => p.author === 'RVANIME')!,
+        'en',
+      ).jsonLd.about,
     ).not.toHaveProperty('sameAs')
   }, 15000)
   it('keeps historical links capped and excludes later creators from public metadata', async () => {

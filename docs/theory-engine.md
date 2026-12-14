@@ -93,3 +93,39 @@ suffit jamais. La capacité de contrôler Silent Majority à distance reste ouve
 
 Ces poids sont des choix éditoriaux sans calibration statistique. Les scores
 sont calculés à la lecture. Aucun historique de scores n’est stocké au P2.
+
+## P3 — Historique et conditions nécessaires
+
+La commande de construction web exécute `scripts/build-theory-history.mjs` après
+Vite. Elle relit tous les chapitres du catalogue du voyage, dans l’ordre de
+lecture, avec les règles et les sources du dépôt. Un nouveau chapitre intégré
+aux données déclenche donc un recalcul à la prochaine construction. Il faut
+toujours documenter les nouveaux indices dans les règles éditoriales.
+
+Le résultat se trouve dans `apps/web/build/theory-history.json` par défaut, hors
+du répertoire client. Le serveur lit ce fichier une fois par processus. En
+développement, il le reconstitue en mémoire. Les modifications de données
+requièrent un redémarrage en développement. La réponse ne contient que les
+changements visibles au chapitre demandé, dans la limite du lecteur.
+
+Seuls le premier état et les changements sont conservés. Une période sans
+changement reprend le dernier état. Les écarts en points comparent deux scores
+numériques de la même version. La fiche signale les indices apparus ou retirés,
+les sources et les conditions nécessaires. Cet historique reconstitue le passé
+avec le barème actuel. Il ne constitue pas un relevé immuable des prédictions
+réellement publiées.
+
+### Déclarer une dépendance
+
+Pour une version qui exige qu’une autre théorie soit vraie, ajouter
+`requires: ['identifiant-de-la-theorie']` à la version concernée. Le lien
+suit la version de la théorie requise visible au chapitre évalué. Réserver ce
+champ aux conditions logiquement nécessaires. Un sujet commun ne suffit pas.
+
+Le serveur résout toutes les dépendances avant le filtre de recherche. Une
+condition réfutée entraîne la réfutation des théories qui en dépendent. Sinon,
+un conflit suspend le score, puis une condition inconnue le laisse indéterminé.
+Pour les scores numériques, la valeur finale est le minimum du score direct et
+des scores des conditions nécessaires. Ainsi une même condition partagée par
+plusieurs chemins ne pénalise pas plusieurs fois le résultat. Un cycle ou une
+condition invisible à la date d’évaluation fait échouer la construction.

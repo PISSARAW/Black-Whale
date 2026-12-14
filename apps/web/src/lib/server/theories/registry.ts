@@ -8,6 +8,8 @@ type Source = {
 } & ({ platform: 'YouTube' | 'Reddit' | 'X' } | { platform: 'Discord'; publicationApproved: true })
 
 export interface Revision {
+  /** Other theories that must hold for this revision to be true. */
+  requires?: string[]
   chapter: number
   title: Copy
   summary: Copy

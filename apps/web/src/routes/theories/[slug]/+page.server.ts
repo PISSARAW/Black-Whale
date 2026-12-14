@@ -1,3 +1,4 @@
+import { theoryReferences } from '$lib/server/theories/connections'
 import { error, type ServerLoad } from '@sveltejs/kit'
 import { mysteryLinks } from '$lib/server/theories/mysteries'
 import { creatorSlug } from '$lib/server/community/profiles'
@@ -20,6 +21,7 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
     entry: historyAt(await theoryArchive(), entry, chapter),
     chapter,
     path: theoryPath(entry.id),
+    references: await theoryReferences(entry.id, chapter),
     mysteries: mysteryLinks(chapter, entry.id),
     profile: '/theories/creators/' + creatorSlug(source),
     historical: chapter < latest,

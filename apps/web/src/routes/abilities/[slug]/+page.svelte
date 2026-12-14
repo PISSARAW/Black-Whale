@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RelatedTheories from '$lib/components/RelatedTheories.svelte'
   import type { PageData } from './$types'
   import Seo from '$lib/components/Seo.svelte'
   import { hatsuById } from '$lib/nen/hatsuRegistry.js'
@@ -141,6 +142,8 @@
       </ul>
     </section>
   {/if}
+
+  <RelatedTheories items={data.relatedTheories} />
 
   <footer>{$t.discovery.modified(ability.modifiedAt)}</footer>
 </article>

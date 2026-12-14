@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RelatedTheories from '$lib/components/RelatedTheories.svelte'
   import type { PageData } from './$types'
   import Seo from '$lib/components/Seo.svelte'
   import { articleSchema, breadcrumbSchema, publisherSchema } from '$lib/seo/schema'
@@ -116,6 +117,8 @@
       <a href={$link(data.mapHref)}>{$t.discovery.event.openMap} →</a>
     {/if}
   </div>
+  <RelatedTheories items={data.relatedTheories} />
+
   <footer>{$t.discovery.modified(event.modifiedAt)}</footer>
 </article>
 

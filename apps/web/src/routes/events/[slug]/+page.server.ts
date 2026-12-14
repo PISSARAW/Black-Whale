@@ -1,3 +1,4 @@
+import { archiveLimit, relatedTheories } from '$lib/server/theories/connections'
 import { voyagePath } from '$lib/server/voyageNotes'
 import { readableEvent } from '$lib/server/eventReveals'
 import { error } from '@sveltejs/kit'
@@ -92,14 +93,14 @@ async function loadDatabaseContext(event: CuratedEvent, spoilerLimit?: number) {
 }
 
 export const load: PageServerLoad = localizedLoad(
-  async ({ params, cookies }: Parameters<PageServerLoad>[0]) => {
+  async ({ params, cookies, url }: Parameters<PageServerLoad>[0]) => {
     const [events, uses, abilities, characters] = await Promise.all([
       readDataFile<CuratedEvent[]>('events/events.json'),
       readDataFile<AbilityUse[]>('abilities/uses.json'),
       readDataFile<NamedRecord[]>('abilities/abilities.json'),
       readDataFile<NamedRecord[]>('characters/characters.json'),
     ])
-    const spoilerLimit = readSpoilerLimit(cookies)
+    const spoilerLimit = archiveLimit(readSpoilerLimit(cookies), url)
     const event = events.find(
       (candidate) =>
         candidate.id === params.slug && candidate.chapter <= (spoilerLimit ?? Infinity),
@@ -125,6 +126,10 @@ export const load: PageServerLoad = localizedLoad(
       }))
 
     return {
+      relatedTheories: await relatedTheories(
+        '/events/' + encodeURIComponent(params.slug),
+        spoilerLimit ?? undefined,
+      ),
       event,
       recapHref,
       chapterHref: voyagePath(event.chapter),

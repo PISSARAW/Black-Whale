@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1356
+Fichiers : 1371
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -3043,6 +3043,14 @@ Fichiers : 1356
 - interpreterQuestion > confines the reply to the vocabulary
 - createInterpreter > is off without a model and never asks
 
+## `apps/web/src/lib/server/voyage.test.ts`
+
+- Black Whale voyage dossiers > covers departure through 420 in both languages and keeps every scene translatable
+
+## `apps/web/src/lib/server/voyageQuestions.test.ts`
+
+- Black Whale search targets > maps every question to an existing voyage source or a site feature
+
 ## `apps/web/src/lib/strategy/aiIntent.test.ts`
 
 - strategy AI intent > pursues only hostile locations that entered faction memory
@@ -4233,7 +4241,7 @@ Fichiers : 1356
 
 ## `apps/web/src/routes/sitemap.xml/server.test.ts`
 
-- discovery documents > lists every localized ability and event with stable catalogue dates
+- discovery documents > publishes each public analysis and the Greed Island demo once per language
 
 ## `apps/web/src/routes/spoiler-limit/spoiler-limit.test.ts`
 
@@ -4363,6 +4371,10 @@ Fichiers : 1356
 
 - the 411–420 publication batch > keeps every released chapter in both the catalogue and the event log
 
+## `packages/canon-compiler/test/trajectory-audit.spec.ts`
+
+- trajectory evidence > does not turn a legacy handoff, explicit end or open leg into attested continuity
+
 ## `packages/canon-engine/src/timeline/affiliations.test.ts`
 
 - activeFactionTypesAt > includes a membership already started and not yet ended
@@ -4452,6 +4464,10 @@ Fichiers : 1356
 - likeness-covers-the-roster > refuses an annexe A id that is neither declared nor deferred
 - what a likeness may and may not say > accepts bounded silhouette proportions and rejects invented posture names
 
+## `packages/contracts/test/editorial.spec.ts`
+
+- editorial consistency > rejects gaps inside the indexed range, including the negotiation
+
 ## `packages/domain/src/voyage-clock.test.ts`
 
 - the voyage scale > counts the departure day as day 1, from noon
@@ -4509,6 +4525,10 @@ Fichiers : 1356
 - parseSimulationActionInput > rejects an unsupported action type
 - SimulationStore.applyAction > rejects a move targeting an entity absent from the branch
 - SimulationStore bounds > deletes simulation branches past the TTL when a new one is created
+
+## `packages/world-model/test/temporal.spec.ts`
+
+- reader-bounded voyage clock > recomputes bounds before projecting a scene, without exposing future rows or fields
 
 ## `scripts/combat-reference-compare.test.ts`
 

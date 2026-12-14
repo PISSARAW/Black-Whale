@@ -20,6 +20,8 @@
 | `arena/pvp/api/matches/[matchId]/commands` | `+server.ts` |
 | `arena/pvp/api/matches/[matchId]/join` | `+server.ts` |
 | `bodies/[id]` | `+page.server.ts`, `+page.svelte` |
+| `chapters` | `+page.server.ts`, `+page.svelte`, `guide.css` |
+| `chapters/[number]` | `+page.server.ts`, `+page.svelte` |
 | `characters` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
 | `characters/[slug]` | `+page.server.ts`, `+page.svelte` |
 | `cinema` | `+page.server.ts`, `+page.svelte` |
@@ -64,6 +66,8 @@
 | `nen-archive` | `+page.svelte`, `archive-details.css`, `archive-layout.css`, `archive-responsive.css` |
 | `perspectives` | `+page.server.ts`, `+page.svelte` |
 | `perspectives/[character]` | `+page.server.ts`, `+page.svelte` |
+| `questions` | `+page.server.ts`, `+page.svelte` |
+| `questions/[slug]` | `+page.server.ts`, `+page.svelte` |
 | `recap` | `+page.server.ts`, `+page.svelte` |
 | `reconstruction` | `+page.server.ts`, `+page.svelte` |
 | `reconstruction/perspective` | `+server.ts` |

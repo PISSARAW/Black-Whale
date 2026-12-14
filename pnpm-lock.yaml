@@ -163,6 +163,9 @@ importers:
       '@black-whale/simulation-engine':
         specifier: workspace:*
         version: link:../../packages/simulation-engine
+      '@black-whale/world-model':
+        specifier: workspace:*
+        version: link:../../packages/world-model
       '@prisma/client':
         specifier: ^5.0.0
         version: 5.22.0(prisma@5.22.0)
@@ -436,6 +439,25 @@ importers:
       vitest:
         specifier: ^2.0.0
         version: 2.1.9(@types/node@20.19.43)(terser@5.49.0)
+
+  packages/world-model:
+    dependencies:
+      '@black-whale/domain':
+        specifier: workspace:*
+        version: link:../domain
+    devDependencies:
+      '@vitest/coverage-v8':
+        specifier: ^2.0.0
+        version: 2.1.9(vitest@2.1.9(@types/node@26.1.1)(terser@5.49.0))
+      rimraf:
+        specifier: ^5.0.0
+        version: 5.0.10
+      typescript:
+        specifier: ^5.5.0
+        version: 5.9.3
+      vitest:
+        specifier: ^2.0.0
+        version: 2.1.9(@types/node@26.1.1)(terser@5.49.0)
 
 packages:
 

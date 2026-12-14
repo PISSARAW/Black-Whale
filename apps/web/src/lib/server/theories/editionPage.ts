@@ -120,6 +120,7 @@ export async function editionPage(url: URL, cookies: Cookies) {
 <html lang="${tag}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
+<link rel="alternate" type="text/markdown" href="${esc(link(path + '/source.md'))}">
 <link rel="alternate" type="application/json" href="${esc(link('/theories/answers.json'))}">
 <link rel="canonical" href="${esc(canonical)}">
 ${alternates}
@@ -130,7 +131,7 @@ ${alternates}
 <style>${style}</style></head>
 <body><header><a href="/${code}/black-whale${suffix}">${SITE_NAME}</a> · Hunter × Hunter · ${copy.label}</header>
 <main><h1>${esc(heading)}</h1><p>${copy.note}</p>
-<p>${copy.full} · <a href="${path + suffix}">English</a> · <a href="/fr${path + suffix}">Français</a></p>
+<p>${copy.full} · <a href="${path + suffix}">English</a> · <a href="/fr${path + suffix}">Français</a> · <a href="${esc(link(path + '/source.md'))}">Markdown</a></p>
 ${answers.map(answerBlock).join('\n')}
 ${rows.map((row) => article(row, context, profile)).join('\n')}</main>
 <nav dir="ltr">${navigation}</nav></body></html>`

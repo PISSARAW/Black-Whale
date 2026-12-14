@@ -84,6 +84,7 @@ export function editionFeed(chapter: number, context: Context) {
       title: row.title,
       creator: row.profile.split('/').at(-1),
       url: link(row.detail),
+      markdown: link(row.detail + '/source.md'),
       sources: row.sources.map((s) => ({
         url: s.url,
         author: s.author,
@@ -99,12 +100,14 @@ export function editionFeed(chapter: number, context: Context) {
     slug: path.split('/').at(-1),
     name: rows[0].sources[0].author,
     url: link(path),
+    markdown: link(path + '/source.md'),
     answers: editionAnswers(rows, path, context),
   }))
   return {
     kind: 'fan-theory-answers',
     locale: tag,
     chapter,
+    markdown: link('/theories/sources.md'),
     alternates: answerLanguages(link('/theories/answers.json')),
     items,
     creators,

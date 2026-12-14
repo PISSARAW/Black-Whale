@@ -20,12 +20,15 @@ export type Edition = {
   original: string
   full: string
   note: string
+  attribution: string
 }
 
 export const editions = new Map<string, Edition>([
   [
     'es',
     {
+      attribution:
+        'Las fechas corresponden a las publicaciones citadas y no demuestran quién propuso primero la idea.',
       titles: es,
       label: 'Teorías de fans',
       chapter: 'Capítulo',
@@ -37,6 +40,8 @@ export const editions = new Map<string, Edition>([
   [
     'pt-br',
     {
+      attribution:
+        'As datas indicam quando as fontes citadas foram publicadas e não comprovam quem propôs a ideia primeiro.',
       titles: pt,
       label: 'Teorias de fãs',
       chapter: 'Capítulo',
@@ -48,6 +53,8 @@ export const editions = new Map<string, Edition>([
   [
     'it',
     {
+      attribution:
+        'Le date delle pubblicazioni citate non dimostrano chi abbia proposto per primo l’idea.',
       titles: it,
       label: 'Teorie dei fan',
       chapter: 'Capitolo',
@@ -59,6 +66,8 @@ export const editions = new Map<string, Edition>([
   [
     'de',
     {
+      attribution:
+        'Die Daten der zitierten Beiträge belegen nicht, von wem die Idee ursprünglich stammt.',
       titles: de,
       label: 'Fantheorien',
       chapter: 'Kapitel',
@@ -70,6 +79,8 @@ export const editions = new Map<string, Edition>([
   [
     'id',
     {
+      attribution:
+        'Tanggal publikasi yang dikutip tidak membuktikan siapa yang pertama kali mengusulkan gagasan tersebut.',
       titles: id,
       label: 'Teori penggemar',
       chapter: 'Bab',
@@ -81,6 +92,7 @@ export const editions = new Map<string, Edition>([
   [
     'ru',
     {
+      attribution: 'Даты указанных публикаций не доказывают, кто первым предложил эту идею.',
       titles: ru,
       label: 'Теории фанатов',
       chapter: 'Глава',
@@ -92,6 +104,7 @@ export const editions = new Map<string, Edition>([
   [
     'ar',
     {
+      attribution: 'تواريخ المنشورات المذكورة لا تثبت من طرح الفكرة أولًا.',
       titles: ar,
       label: 'نظريات المعجبين',
       chapter: 'الفصل',
@@ -103,6 +116,7 @@ export const editions = new Map<string, Edition>([
   [
     'ja',
     {
+      attribution: '日付は引用元の公開日です。誰が最初に提唱したかを示すものではありません。',
       titles: ja,
       label: 'ファン考察',
       chapter: '話数',
@@ -114,6 +128,7 @@ export const editions = new Map<string, Edition>([
   [
     'ko',
     {
+      attribution: '날짜는 인용한 게시물의 공개일이며 누가 처음 제안했는지를 입증하지 않습니다.',
       titles: ko,
       label: '팬 이론',
       chapter: '회차',
@@ -125,6 +140,7 @@ export const editions = new Map<string, Edition>([
   [
     'zh',
     {
+      attribution: '日期為引用作品的發表日，無法據此判定誰最先提出這個想法。',
       titles: zh,
       label: '讀者推論',
       chapter: '章節',
@@ -158,6 +174,7 @@ export function editionRows(path: string | null, chapter: number, copy: Edition)
     return [
       {
         id,
+        version: previous.length + 1,
         profile,
         detail,
         title,

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Seo from '$lib/components/Seo.svelte'
+  import VideoSeo from '$lib/cinema/VideoSeo.svelte'
   import { link, locale } from '$lib/i18n'
   import CinemaPlayer from '$lib/cinema/CinemaPlayer.svelte'
   import { filmPath, filmPoster, trailerPath } from '$lib/cinema/catalog'
   import { cinemaCopy } from '$lib/cinema/copy'
-  import { videoMetadata, videoSchema } from '$lib/cinema/watch'
+  import { videoMetadata } from '$lib/cinema/watch'
   import { youtubeWatch } from '$lib/cinema/youtube'
   import '$lib/cinema/cinema.css'
   import type { PageData } from './$types'
@@ -16,13 +16,7 @@
   let metadata = $derived(videoMetadata(options))
 </script>
 
-<Seo
-  title={metadata.name + ' | Hunter × Hunter'}
-  description={metadata.description}
-  image={metadata.thumbnail}
-  jsonLd={videoSchema(options)}
-  canonicalPath={trailerPath(film)}
-/>
+<VideoSeo {film} {video} path={trailerPath(film)} />
 <div class="cinema-container cinema-detail">
   <a class="cinema-text-link" href={$link('/cinema')}>← {copy.back}</a>
   <header class="cinema-detail-title">

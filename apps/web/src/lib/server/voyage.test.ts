@@ -126,7 +126,7 @@ describe('Black Whale voyage dossiers', () => {
     }
   })
   it('lists only the voyage in both localized sets of chapter URLs', async () => {
-    const xml = await (sitemap({} as never) as Response).text()
+    const xml = await (await sitemap({} as never)).text()
     const locs = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1])
     for (const locale of ['fr', 'en'] as const) {
       const base = SITE_URL + (locale === 'fr' ? '/fr' : '') + '/chapters'

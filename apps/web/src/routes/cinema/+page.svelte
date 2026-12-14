@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { collectionSchema } from '$lib/cinema/watch'
   import FollowProject from '$lib/components/FollowProject.svelte'
   import { onMount } from 'svelte'
   import Seo from '$lib/components/Seo.svelte'
@@ -43,6 +44,14 @@
 </script>
 
 <Seo
+  jsonLd={featured
+    ? collectionSchema(
+        sections.flatMap((section) => section.films),
+        data.trailers,
+        $locale,
+      )
+    : null}
+  translateJsonLd={false}
   title={copy.heading}
   description={copy.intro}
   image={featured ? absoluteUrl(filmPoster(featured)) : undefined}
@@ -110,12 +119,6 @@
       </div>
       <a class="cinema-text-link" href={$localizedLink('/cinema.rss')}>{copy.rss} ↗</a>
     </header>
-    <div class="cinema-grid">
-      {#each collection as film (film.slug)}
-        <CinemaCard {film} status={data.availability[film.slug]} />
-      {/each}
-    </div>
-    {#if featured}<FollowProject placement="catalogue" />{/if}
     {#if sections.length > 1}
       <nav class="cinema-jump" aria-label={copy.collection}>
         {#each sections as section (section.id)}
@@ -147,6 +150,7 @@
         </div>
       </section>
     {/each}
+    {#if featured}<FollowProject placement="catalogue" />{/if}
     <p class="cinema-notice">{copy.notice}</p>
   </section>
 </div>

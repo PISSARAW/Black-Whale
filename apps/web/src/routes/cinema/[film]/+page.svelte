@@ -1,13 +1,12 @@
 <script lang="ts">
   import FollowProject from '$lib/components/FollowProject.svelte'
-  import Seo from '$lib/components/Seo.svelte'
+  import VideoSeo from '$lib/cinema/VideoSeo.svelte'
   import { link, locale } from '$lib/i18n'
-  import { absoluteUrl } from '$lib/seo/config'
   import CinemaCard from '$lib/cinema/CinemaCard.svelte'
   import CinemaPlayer from '$lib/cinema/CinemaPlayer.svelte'
   import { filmPath, trailerPath, filmPoster } from '$lib/cinema/catalog'
   import { chaptersLabel, cinemaCopy } from '$lib/cinema/copy'
-  import { videoMetadata, videoSchema } from '$lib/cinema/watch'
+  import { videoMetadata } from '$lib/cinema/watch'
   import { chapterTime, youtubeWatch } from '$lib/cinema/youtube'
   import '$lib/cinema/cinema.css'
   import { readingCopy } from '$lib/reading/copy'
@@ -20,16 +19,10 @@
   let local = $derived(film.copy[$locale])
   let full = $derived(primary?.kind === 'youtube' && primary.full)
   let metadata = $derived(primary ? videoMetadata({ film, video: primary, locale: $locale }) : null)
-  let structured = $derived(primary ? videoSchema({ film, video: primary, locale: $locale }) : null)
   let moments = $derived(primary?.kind === 'youtube' ? primary.video.chapters[$locale] : [])
 </script>
 
-<Seo
-  title={`${metadata?.name ?? local.title} | Hunter × Hunter`}
-  description={local.synopsis}
-  image={metadata?.thumbnail ?? absoluteUrl(filmPoster(film))}
-  jsonLd={structured}
-/>
+<VideoSeo {film} video={primary} path={filmPath(film)} />
 
 <div class="cinema-container cinema-detail">
   <a class="cinema-text-link" href={$link('/cinema')}>← {copy.back}</a>
@@ -73,7 +66,7 @@
     <div>
       <section>
         <h2>{copy.synopsis}</h2>
-        <p>{local.synopsis}</p>
+        <p>{metadata?.description ?? local.synopsis}</p>
       </section>
       {#if local.direction}
         <section>

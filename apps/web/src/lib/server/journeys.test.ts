@@ -117,7 +117,7 @@ describe('Black Whale journeys', () => {
       const prefix = locale === 'fr' ? '/fr' : ''
       const { documents } = await loadSearchCatalog()
       const docs = documents.filter((d) => d.id.startsWith('journey:'))
-      const xml = await (sitemap({} as never) as Response).text()
+      const xml = await (await sitemap({} as never)).text()
       const base = SITE_URL + prefix
       const paths = ['/journeys', ...journeys.map(journeyPath)]
       expect(new Set(paths).size).toBe(paths.length)

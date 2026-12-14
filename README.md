@@ -1,8 +1,10 @@
 # Black Whale
 
-**An interactive Hunter × Hunter Succession War archive with a walkable 3D ship, playable Nen duels, and fan films.**
+**A Hunter × Hunter discovery hub for the Black Whale 01, with chapter-aware search, sourced dossiers, political analysis, a walkable 3D ship, playable modes and fan films. Explore Greed Island is a separate companion game.**
 
-[**exploreblackwhale.com**](https://exploreblackwhale.com) · [Guide](https://exploreblackwhale.com/guide) · [Ship map](https://exploreblackwhale.com/ship) · [3D tour](https://exploreblackwhale.com/tour) · [Clash](https://exploreblackwhale.com/fighting) · [Arena](https://exploreblackwhale.com/arena) · [Cinema](https://exploreblackwhale.com/cinema) · [Greed Island](https://greed-island.exploreblackwhale.com/)
+[**Explore Black Whale**](https://exploreblackwhale.com) · [Search](https://exploreblackwhale.com/results) · [War desk](https://exploreblackwhale.com/war) · [Scenarios](https://exploreblackwhale.com/scenarios) · [Guide](https://exploreblackwhale.com/guide) · [Ship map](https://exploreblackwhale.com/ship) · [3D tour](https://exploreblackwhale.com/tour) · [Clash](https://exploreblackwhale.com/fighting) · [Arena](https://exploreblackwhale.com/arena) · [Cinema](https://exploreblackwhale.com/cinema) · [Explore Greed Island](https://greed-island.exploreblackwhale.com/)
+
+Machine-readable site guides in [English](https://exploreblackwhale.com/llms.txt) and [French](https://exploreblackwhale.com/fr/llms.txt).
 
 **Follow Black Whale** · [TikTok @aetelion](https://www.tiktok.com/@aetelion) · [YouTube @konixx764](https://www.youtube.com/@konixx764) · [X @toucktor](https://x.com/toucktor)
 
@@ -19,9 +21,21 @@
 
 The Succession War is the hardest arc in Hunter × Hunter to hold in your head. Fourteen princes, a dozen factions and a Nen war are running at once inside one ship, and the story is deliberately built on incomplete information: consciousnesses move between bodies, guards report to two masters at once, and half the cast is acting on facts that stopped being true three chapters ago.
 
-Most wikis flatten that into a single omniscient present tense. This archive refuses to. Every record it holds is attached to a moment in the voyage, a source, and an observer — so you can ask not just _what happened_, but _who knew it, when, and what they believed instead_.
+The site brings its reference material and interactive experiences together through a search box and an application launcher. Records include chapter context and, where available, sources and observer perspectives — so you can ask _what happened_, _who knew it_ and _when_. The reader's chapter setting limits spoilers across the supported views.
 
 A canonical event identifies a `StoryCursor`; a pure reducer replays typed events into a `WorldState`; the map, the timeline and each character's perspective are projections of that same state. Nothing is stored twice.
+
+---
+
+## Search and analyze the Succession War
+
+The [home search](https://exploreblackwhale.com/) finds characters, abilities, events, locations, factions and site pages. [Results](https://exploreblackwhale.com/results) offer category filters, chapter-bound answers to supported questions, citations and selected external resources. The **Surprise me** action opens a random visible record. Choose the last chapter you have read to limit spoilers. The application launcher connects the site's reference and interactive tools.
+
+- [War desk](https://exploreblackwhale.com/war) gathers parallel story recaps, a royal council, political relations, mysteries, documented movements and knowledge by observer. Views use the reader's chapter limit.
+- [Political scenarios](https://exploreblackwhale.com/scenarios) compare illustrative responses across documented relations, including the effect of omitting one link. These values describe a hypothetical model, not predictions of canon.
+- [Coverage](https://exploreblackwhale.com/archive-coverage) shows indexed chapters, gaps, source-linked events and external reading resources. [Cinema](https://exploreblackwhale.com/cinema) brings together films and trailers in a separate catalogue.
+
+Explore Greed Island sits outside the Succession War focus. Its [standalone game](https://greed-island.exploreblackwhale.com/) and [main-site demo](https://exploreblackwhale.com/fr/greed-island) have distinct scopes.
 
 ---
 

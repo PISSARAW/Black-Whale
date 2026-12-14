@@ -16,9 +16,12 @@ describe('llms.txt', () => {
       expect(response.headers.get('content-type')).toBe('text/plain; charset=utf-8')
       expect(response.headers.get('content-language')).toBe(locale)
       expect(response.headers.get('cache-control')).toContain('max-age=3600')
-      expect(body).toContain('# Black Whale')
+      expect(body).toContain('# Explore Black Whale')
       expect(body).toContain(`(${SITE_URL}${characters})`)
       expect(body).toContain(`(${SITE_URL}${full})`)
+      for (const route of ['/results', '/war', '/scenarios', '/archive-coverage']) {
+        expect(body).toContain(`(${SITE_URL}${path}${route})`)
+      }
       expect(body).toContain(`(${SITE_URL}${path}/greed-island)`)
       expect(body).toContain('(https://greed-island.exploreblackwhale.com/)')
       expect(body).toContain(`(${SITE_URL}/sitemap.xml)`)

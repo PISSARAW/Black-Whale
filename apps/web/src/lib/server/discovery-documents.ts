@@ -1,7 +1,7 @@
 import { FILMS, filmPath } from '$lib/cinema/catalog'
 import { localizePath, type Locale } from '$lib/i18n/config'
 import { publicText } from '$lib/i18n/publicText'
-import { absoluteUrl, SITE_NAME } from '$lib/seo/config'
+import { absoluteUrl } from '$lib/seo/config'
 import {
   DISCOVERY_PATH,
   DISCOVERY_ROUTES,
@@ -22,12 +22,12 @@ export const latestDiscoveryChapter = Math.max(...chapterNumbers)
 const copy = {
   en: {
     summary:
-      'Unofficial, non-commercial Hunter × Hunter archive about the Succession Contest, the Black Whale voyage and its passengers.',
-    scope: `The archive documents a selection from chapters ${firstChapter}–${latestDiscoveryChapter}, with character dossiers, Nen rules, chapter citations and a chronology of the voyage. The site also offers an interactive ship map, a 3D reconstruction, playable scenarios and fan films. The source register documents the evidence and uncertainty behind the reconstruction. Playable scenarios and films are fan interpretations.`,
+      'Unofficial, non-commercial Hunter × Hunter discovery hub focused on the Succession War aboard the Black Whale 01.',
+    scope: `Search characters, abilities, events, places and factions. The war desk covers recaps, relations, cases, movements and knowledge. The catalogue documents selected chapters ${firstChapter}–${latestDiscoveryChapter}; set your last read chapter to limit spoilers. Explore the 3D ship, playable modes and fan films. Political scenario scores are illustrative. The source register explains the ship reconstruction.`,
     island:
       '[Explore Greed Island](https://greed-island.exploreblackwhale.com/) is a standalone 3D fan game about the Greed Island arc, with island exploration, card collecting, spells and challenges.',
-    indexes: 'Reference archives',
-    experiences: 'Map, tour and fan projects',
+    indexes: 'Search and reference',
+    experiences: 'Interactive tools and companion projects',
     method: 'Editorial method and sources',
     feeds: 'Discovery and updates',
     full: 'Complete catalogue summaries (contains spoilers)',
@@ -44,12 +44,12 @@ const copy = {
   },
   fr: {
     summary:
-      'Archive non officielle et non commerciale de Hunter × Hunter consacrée à la Guerre de Succession, au voyage du Black Whale et à ses passagers.',
-    scope: `L’archive documente une sélection de chapitres entre le ${firstChapter} et le ${latestDiscoveryChapter}. Elle réunit des fiches de personnages, des règles de Nen, des références aux chapitres et une chronologie du voyage. Le site propose aussi une carte interactive, une reconstitution 3D du navire, des scénarios jouables et des films de fans. Le registre de sources documente les éléments établis et les incertitudes de la reconstitution. Les scénarios jouables et les films sont des interprétations de fans.`,
+      'Portail non officiel et non commercial de Hunter × Hunter consacré à la Guerre de Succession à bord du Black Whale 01.',
+    scope: `Recherchez personnages, pouvoirs, événements, lieux et factions. Le bureau de la guerre réunit résumés, relations, affaires, déplacements et connaissances. Le catalogue documente une sélection des chapitres ${firstChapter}–${latestDiscoveryChapter} ; indiquez le dernier lu pour limiter les spoilers. Explorez le navire en 3D, les modes jouables et les films. Les scénarios politiques sont illustratifs. Le registre de sources explique la reconstitution du navire.`,
     island:
       '[Explore Greed Island](https://greed-island.exploreblackwhale.com/) est un jeu de fans autonome en 3D consacré à cet arc, avec exploration de l’île, collection de cartes, sorts et épreuves.',
-    indexes: 'Archives de référence',
-    experiences: 'Carte, visite et projets de fans',
+    indexes: 'Recherche et références',
+    experiences: 'Outils interactifs et projets compagnons',
     method: 'Méthode éditoriale et sources',
     feeds: 'Exploration et mises à jour',
     full: 'Résumés de tout le catalogue (contient des spoilers)',
@@ -75,7 +75,7 @@ function guide(locale: Locale): string {
   const links = (routes: (typeof DISCOVERY_ROUTES)[keyof typeof DISCOVERY_ROUTES]) =>
     markdownDiscoveryLinks(routes, locale, (path) => localizedUrl(path, locale))
   const otherLocale = locale === 'en' ? 'fr' : 'en'
-  return `# ${SITE_NAME}
+  return `# Explore Black Whale
 
 > ${labels.summary}
 

@@ -4,12 +4,18 @@ etage: 2
 couvre:
   - apps/web/**
 depend-de: [09-la-facade-web]
-revu-le: 2026-08-20
+revu-le: 2026-12-14
 empreinte: pending
 decisions: []
 ---
 
 # `apps/web` — Application Web
+
+## Découvrir le site
+
+L’accueil regroupe une recherche tenant compte du chapitre lu, un bouton de découverte et un lanceur d’applications. Les [résultats](https://exploreblackwhale.com/results) réunissent les dossiers, événements, lieux, factions, pouvoirs et pages du site. Le [bureau de la guerre](https://exploreblackwhale.com/war) propose résumé, conseil, relations, affaires, déplacements et connaissances. Les [scénarios politiques](https://exploreblackwhale.com/scenarios) comparent des hypothèses à partir des relations documentées. La [couverture](https://exploreblackwhale.com/archive-coverage) indique les chapitres indexés et les lacunes.
+
+Le Black Whale 01 reste le périmètre documentaire principal. [Explore Greed Island](https://greed-island.exploreblackwhale.com/) est une application compagnon autonome consacrée à un autre arc. La [démo intégrée](https://exploreblackwhale.com/fr/greed-island) se trouve dans cette application web. Le guide bilingue pour les lecteurs et les agents est généré dans `src/lib/server/discovery-documents.ts` et servi par `/llms.txt`, `/fr/llms.txt` et leurs versions complètes.
 
 **Promet :** L'interface utilisateur, le rendu client (visite, modes) et le serveur SSR frontal.
 **Refuse :** L'administration directe ou la mutation de l'état global du canon.

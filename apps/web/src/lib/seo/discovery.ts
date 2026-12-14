@@ -15,6 +15,11 @@ type DiscoveryLink = {
 export const DISCOVERY_ROUTES = {
   indexes: [
     {
+      path: '/results',
+      en: 'Search results and cited answers across the site',
+      fr: 'Résultats de recherche et réponses avec références',
+    },
+    {
       path: '/characters',
       en: 'Character dossiers and chapter appearances',
       fr: 'Fiches des personnages et apparitions par chapitre',
@@ -34,6 +39,16 @@ export const DISCOVERY_ROUTES = {
       en: 'Factions and character relationships',
       fr: 'Factions et relations entre personnages',
     },
+    {
+      path: '/war',
+      en: 'Succession War desk: recaps, council, relations, cases, movements and knowledge',
+      fr: 'Bureau de la guerre et analyses par chapitre',
+    },
+    {
+      path: '/archive-coverage',
+      en: 'Chapter coverage, gaps and external reading resources',
+      fr: 'Couverture des chapitres, lacunes et ressources externes',
+    },
   ],
   experiences: [
     {
@@ -52,6 +67,11 @@ export const DISCOVERY_ROUTES = {
       path: '/tour/modes',
       en: 'Playable modes and simulations',
       fr: 'Modes jouables et simulations',
+    },
+    {
+      path: '/scenarios',
+      en: 'Hypothetical political scenarios using chapter-bound relationships',
+      fr: 'Scénarios politiques hypothétiques',
     },
     {
       path: '/cinema',

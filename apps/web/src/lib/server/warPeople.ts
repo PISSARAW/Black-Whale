@@ -50,11 +50,14 @@ function politicalStatus(person: Person, chapter: number) {
   if (person.id !== 'prince-halkenburg' || chapter < 406) return null
   return chapter >= 413 ? { state: 'rights', chapter: 413 } : { state: 'body', chapter: 406 }
 }
+export function justiceName(locale: Locale) {
+  return locale === 'fr' ? 'Bureau de la justice' : 'Justice Bureau'
+}
 export async function council(chapter: number, locale: Locale = 'en') {
   const people = await visiblePeople(chapter)
   const princes = people.filter((person) => person.id.startsWith('prince-'))
   const known = new Map(princes.map((p) => [p.id, p.canonicalName]))
-  known.set('justice-bureau', locale === 'fr' ? 'Bureau de la justice' : 'Justice Bureau')
+  known.set('justice-bureau', justiceName(locale))
   const visible = relations(locale).filter((edge) => edge.chapter <= chapter)
   return princes
     .map((p) => {

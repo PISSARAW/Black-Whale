@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Answer from '$lib/search/Answer.svelte'
+  import ExternalSources from '$lib/search/ExternalSources.svelte'
   import SearchBox from '$lib/search/SearchBox.svelte'
   import { sectionOf, sections, tabs, type Section } from '$lib/search/sections'
   import { link, locale, t } from '$lib/i18n'
@@ -26,6 +28,8 @@
   </nav>
   {#if data.response}
     <h1>{data.query}</h1>
+    {#if data.assistant}<Answer result={data.assistant} />{/if}
+    <ExternalSources resources={data.resources} />
     <p>
       <a href={$link('/war?view=positions&q=' + encodeURIComponent(data.query))}
         >{fr ? 'Chercher dans les déplacements' : 'Search movements'} →</a
@@ -58,7 +62,19 @@
           >{fr ? 'Suivant' : 'Next'} →</a
         >{/if}
     </nav>
-  {:else}<h1>{fr ? 'Rechercher à bord' : 'Search aboard the Black Whale'}</h1>{/if}
+  {:else}<h1>{fr ? 'Rechercher à bord' : 'Search aboard the Black Whale'}</h1>
+    <p>
+      {fr ? 'Posez une question ou choisissez un exemple.' : 'Ask a question or choose an example.'}
+    </p>
+    {#each fr ? ['Où était Kurapika au chapitre 360 ?', 'Que sait Kurapika ?', 'Que se passe-t-il au chapitre 383 ?'] : ['Where was Kurapika in chapter 360?', 'What does Kurapika know?', 'What happened in chapter 383?'] as example (example)}
+      <p><a href={$link('/results?q=' + encodeURIComponent(example))}>{example} →</a></p>
+    {/each}
+  {/if}
+  <p>
+    <a href={$link('/archive-coverage')}
+      >{fr ? 'Couverture et ressources externes' : 'Coverage and external resources'} →</a
+    >
+  </p>
 </div>
 
 <style>

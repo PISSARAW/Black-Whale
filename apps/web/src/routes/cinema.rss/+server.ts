@@ -5,7 +5,7 @@ import { videoMetadata, watchVideo } from '$lib/cinema/watch'
 import { localizePath, parsePathname } from '$lib/i18n/config'
 import { absoluteUrl } from '$lib/seo/config'
 import { escapeXml } from '$lib/seo/xml'
-import { readSpoilerLimit } from '$lib/server/spoiler'
+import { cinemaLimit } from '$lib/server/effectiveLimit'
 import type { RequestHandler } from './$types'
 
 export const GET: RequestHandler = async ({ url, cookies }) => {
@@ -13,7 +13,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
   const copy = cinemaCopy[locale]
   const releases = await cinemaReleases()
   const date = localTrailerDate()
-  const items = readableFilms(readSpoilerLimit(cookies))
+  const items = readableFilms(await cinemaLimit(cookies))
     .flatMap((film) => {
       const video = watchVideo(releases[film.slug] ?? {}, film, date)
       if (!video) return []

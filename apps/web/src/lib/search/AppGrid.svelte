@@ -17,6 +17,9 @@
     ['/war?view=positions', 'pendulum', 'Movements', 'Déplacements'],
     ['/cinema', 'play', 'Cinema', 'Cinéma'],
     ['/tour/modes', 'swords', 'Play', 'Jouer'],
+    ['/results', 'book', 'Assistant', 'Assistant'],
+    ['/archive-coverage', 'scroll', 'Coverage', 'Couverture'],
+    ['/war?view=network', 'factions', 'Relations', 'Relations'],
     ['/simulations', 'flask', 'Lab', 'Labo'],
   ] as const
 </script>

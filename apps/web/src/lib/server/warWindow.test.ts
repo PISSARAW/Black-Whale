@@ -96,3 +96,13 @@ it('names both princes and localizes the same political record in both views', a
     })
   }
 })
+it('localizes the Justice Bureau for both council and network', async () => {
+  for (const locale of ['fr', 'en'] as const) {
+    const data = await warView('network', { ...all, locale, chapter: 380 })
+    const name = locale === 'fr' ? 'Bureau de la justice' : 'Justice Bureau'
+    if (data.view !== 'network') throw Error()
+    expect(data.graph.nodes).toContain(name)
+    const princes = await council(380, locale)
+    expect(princes.flatMap((p) => p.ties.map((t) => t.other))).toContain(name)
+  }
+})

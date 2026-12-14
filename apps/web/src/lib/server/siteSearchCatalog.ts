@@ -1,3 +1,4 @@
+import { chapterBounds } from './effectiveLimit'
 import { caseEntries } from './warCases'
 import { parallelLanes, recapPath, storylines } from '$lib/reading/storylines'
 import { FILMS, filmPath } from '$lib/cinema/catalog'
@@ -172,7 +173,7 @@ async function buildSearchCatalog() {
     ])
   const names = new Map(characters.map((person) => [person.id, person.canonicalName ?? person.id]))
   return {
-    latestChapter: Math.max(...chapters.map((chapter) => chapter.number)),
+    latestChapter: chapterBounds(chapters)?.last ?? 0,
     documents: [
       ...searchPages(),
       ...caseEntries.map(({ titleFr, ...entry }) =>

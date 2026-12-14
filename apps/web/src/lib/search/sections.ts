@@ -15,11 +15,12 @@ export const sections = {
 } as const
 export type Section = keyof typeof sections
 export const tabs = Object.keys(sections) as Section[]
-const games = new Set<string>([...Object.values(TOUR_MODE_PATHS), '/tour/modes'])
+const normalizedPath = (href: string) => href.split(/[?#]/)[0].replace(/\/+$/, '')
+const games = new Set([...Object.values(TOUR_MODE_PATHS).map(normalizedPath), '/tour/modes'])
 function gamePath(href: string) {
-  const path = href.split(/[?#]/)[0].replace(/\/+$/, '')
+  const path = normalizedPath(href)
   const root = '/' + path.split('/')[1]
-  return games.has(root) || games.has(path) || games.has(href.split('#')[0])
+  return games.has(path) || (root !== '/tour' && games.has(root))
 }
 
 export function sectionOf(item: SearchResult): Section {

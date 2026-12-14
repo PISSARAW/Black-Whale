@@ -176,3 +176,23 @@ attributions des guides de lecture. Un témoignage reste attribué à sa source.
 La mort du corps d’origine de Halkenburg ne permet pas de déduire la disparition
 de sa conscience. De même, une capacité post mortem ne rétablit pas la vie de
 son propriétaire.
+
+## P5 — Couverture et vérification des positions
+
+`/fr/archive-coverage` compte les personnages par état selon la limite de lecture.
+Pour chaque position non ambiguë commune aux deux lectures, `compareHiddenPosition`
+masque le couple personnage-événement et les indices partageant ses sources.
+Le serveur reconstruit la chronologie jusqu’à la scène, puis avec le recul autorisé.
+Seules les réponses possibles ou probables comptent. Le lieu doit correspondre exactement.
+
+| Au chapitre 420                                      |          P4 |           P5 |
+| ---------------------------------------------------- | ----------: | -----------: |
+| Personnages documentés sur 220                       |          61 |          128 |
+| Personnages localisés                                |          53 |          125 |
+| Positions documentées                                |         117 |          302 |
+| Positions testables                                  |         115 |          289 |
+| Réponses exactes / erreurs / abstentions par lecture | 9 / 0 / 106 | 26 / 0 / 263 |
+| Réponses probables avec recul                        |           4 |            8 |
+
+Avec 9 % de réponses et plusieurs personnages par scène, ce test ne suffit pas
+à prédire la fiabilité d’une nouvelle déduction ni à exclure un aller-retour.

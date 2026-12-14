@@ -2,6 +2,21 @@ import type { StateEvidence, WorldTimeEvent } from '@black-whale/world-model'
 import { readableEvent } from './eventReveals'
 
 const labels = {
+  'skill-four': ['Utilise Hanzo Skill 4', 'Uses Hanzo Skill 4'],
+  predator: ['Predator neutralise la bête de Salé-Salé', 'Predator neutralizes Salé-Salé’s beast'],
+  'stand-by-me': ['Utilise Stand By Me', 'Uses Stand By Me'],
+  loan: ['Reçoit temporairement Stand By Me de Yushohi', 'Borrows Stand By Me from Yushohi'],
+  aerosol: [
+    'Exposition à TSK-17, infection non établie',
+    'Exposed to TSK-17, infection unconfirmed',
+  ],
+  curse: ['Active la malédiction Yomotsu Hegui', 'Activates the Yomotsu Hegui curse'],
+  disguise: ['Quitte la chambre 1004 sous un déguisement', 'Leaves room 1004 in disguise'],
+  parallel: ['Teste les limites de Parallel Future', 'Tests the limits of Parallel Future'],
+  'laplace-devil': [
+    'Active Laplace’s Devil face à Hisoka',
+    'Activates Laplace’s Devil against Hisoka',
+  ],
   dead: ['Décès constaté', 'Confirmed death'],
   alive: ['Retour à la vie', 'Restored to life'],
   injured: ['Blessure constatée', 'Injury observed'],
@@ -45,6 +60,63 @@ const sandra = 'ch-364-vincent-attacks-room-1014'
 // Only observations supported by the event text. A possession or an activation
 // does not assert an indefinite inventory slot or an ongoing effect.
 const observations: readonly Observation[] = [
+  ['kurton', 'life', 'life', 'dead', 'ch-360-sayird-is-manipulated'],
+  ['hanzo', 'nen', 'skill-four', 'skill-four', 'ch-372-hanzo-avenges-momoze'],
+  ['tuffdy', 'life', 'life', 'dead', 'ch-372-hanzo-avenges-momoze'],
+  [
+    'rihan',
+    'nen',
+    'predator',
+    'predator',
+    'ch-381-predator-devours-sale-sale-s-guardian-spirit-beast',
+  ],
+  ['prince-salesale', 'life', 'life', 'dead', 'ch-382-sale-sale-is-assassinated'],
+  ['yushohi', 'nen', 'stand-by-me', 'stand-by-me', 'ch-382-sale-sale-is-assassinated'],
+  ['tassi', 'life', 'life', 'dead', 'ch-394-the-room-3101-trap-claims-tassi'],
+  [
+    'chiyamasi',
+    'nen',
+    'stand-by-me',
+    'loan',
+    'ch-414-yushohi-and-chiyamasi-prepare-to-breach-room-1009',
+  ],
+  ['moswana', 'life', 'life', 'dead', 'ch-416-moswana-sacrifices-herself-and-curses-benjamin'],
+  ['moswana', 'nen', 'curse', 'curse', 'ch-416-moswana-sacrifices-herself-and-curses-benjamin'],
+  [
+    'prince-tyson',
+    'health',
+    'exposure',
+    'aerosol',
+    'ch-417-benjamin-infects-tubeppa-and-tyson-with-tsk-17',
+  ],
+  [
+    'prince-tubeppa',
+    'health',
+    'exposure',
+    'aerosol',
+    'ch-417-benjamin-infects-tubeppa-and-tyson-with-tsk-17',
+  ],
+  [
+    'prince-tserriednich',
+    'nen',
+    'parallel',
+    'parallel',
+    'ch-418-tserriednich-tests-the-limits-of-parallel-future',
+  ],
+  [
+    'prince-tserriednich',
+    'identity',
+    'appearance',
+    'disguise',
+    'ch-418-tserriednich-leaves-room-1004-through-route-a',
+  ],
+  [
+    'prince-tserriednich',
+    'nen',
+    'laplace',
+    'laplace-devil',
+    'ch-420-tserriednich-encounters-hisoka-in-the-vip-casino',
+  ],
   ['woody', 'life', 'life', 'dead', 'ch-359-woody-is-found-dead'],
   ['kurapika', 'nen', 'steal-chain', 'steal-chain', 'ch-361-kurapika-steals-sayird-s-ability'],
   ['sandra', 'health', 'injury', 'injured', 'ch-363-vincent-stabs-a-servant-in-room-1014'],

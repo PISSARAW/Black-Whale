@@ -1,3 +1,4 @@
+import { worldCoverage } from './worldCoverage'
 import { loadSearchCatalog } from './siteSearchCatalog'
 import { effectiveLimit } from './effectiveLimit'
 import { visibleSearchDocuments } from './siteSearchRanking'
@@ -32,6 +33,7 @@ export async function coverage(limit?: number) {
   }
   return {
     first,
+    world: await worldCoverage(last),
     last,
     counts,
     missing: gaps,

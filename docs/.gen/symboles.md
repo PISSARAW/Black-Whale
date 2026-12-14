@@ -844,6 +844,7 @@ Entrées analysées : 13
 | `Passage` | `packages/world-model/src/routes.ts:2` |
 | `PositionObservation` | `packages/world-model/src/positions.ts:5` |
 | `PositionResult` | `packages/world-model/src/positions.ts:14` |
+| `PositionTrial` | `packages/world-model/src/benchmark.ts:5` |
 | `PresenceKind` | `packages/world-model/src/contracts.ts:112` |
 | `ReachQuery` | `packages/world-model/src/routes.ts:11` |
 | `ReconstructionCertainty` | `packages/world-model/src/contracts.ts:17` |
@@ -875,7 +876,10 @@ Entrées analysées : 13
 | `buildTopology` | `packages/world-model/src/topology.ts:97` |
 | `buildWorldTimeline` | `packages/world-model/src/temporal.ts:55` |
 | `claimAppliesAt` | `packages/world-model/src/contracts.ts:92` |
+| `compareHiddenPosition` | `packages/world-model/src/benchmark.ts:59` |
 | `defineReconstructionClaim` | `packages/world-model/src/contracts.ts:67` |
+| `emptyBenchmark` | `packages/world-model/src/benchmark.ts:53` |
+| `emptyScore` | `packages/world-model/src/benchmark.ts:10` |
 | `encounterAt` | `packages/world-model/src/encounters.ts:55` |
 | `informationAt` | `packages/world-model/src/information.ts:130` |
 | `inspectJourney` | `packages/world-model/src/journey.ts:35` |

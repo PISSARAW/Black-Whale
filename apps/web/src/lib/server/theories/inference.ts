@@ -8,7 +8,7 @@ type Fact = Pick<Evidence, 'chapter' | 'eventId' | 'href'> & { title: string }
 type Room = { pair: [string, string]; expected: 'same' | 'apart'; eventId: string }
 type Power = { actor: string; ability: string; expected: 'maintain' | 'avoid' | 'observe' }
 type Probe = Room | Power
-type Use = {
+export type Use = {
   chapter: number
   eventTitle?: string
   userId: string
@@ -110,7 +110,7 @@ const limits = {
     'This scene offers no opportunity to see the ability in action. The intended theft target remains unknown.',
   ],
 }
-const statuses: Record<string, string[]> = {
+export const statuses: Record<string, string[]> = {
   MAINTAINED: ['maintien observé', 'maintenance observed'],
   FAILED: ['échec observé', 'attempt failed'],
   PREVENTED: ['déclenchement évité', 'activation prevented'],

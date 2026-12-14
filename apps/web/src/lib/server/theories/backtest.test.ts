@@ -97,9 +97,9 @@ describe('Chapter prediction audit', () => {
     const archive = await theoryArchive()
     const r = backtest(theories, { chapter: 420, archive, locks })
     expect(r).toMatchObject({
-      total: 86,
+      total: 94,
       settled: 1,
-      unrated: 55,
+      unrated: 63,
       frozen: { count: 0 },
       replay: { count: 0 },
     })

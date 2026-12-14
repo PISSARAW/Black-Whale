@@ -336,4 +336,53 @@ cite(['bw-082'], {
 
 for (const { id, ...reading } of readings) cite([id], reading)
 
+cite(['bw-085'], {
+  eventId: 'ch-359-ship-departs',
+  effect: 'context',
+  reason: {
+    fr: 'Le départ marque le début de la traversée. La durée du récit après le voyage reste inconnue.',
+    en: 'Departure marks the start of the voyage. How long the story continues afterward remains unknown.',
+  },
+})
+cite(['bw-086'], {
+  eventId: 'ch-377-the-phantom-troupe-divides-the-search-for-hisoka',
+  effect: 'context',
+  reason: {
+    fr: 'La répartition des groupes situe Feitan dans la Brigade sans établir sa filiation.',
+    en: 'The search parties establish Feitan’s role in the Troupe but reveal no ancestry.',
+  },
+})
+cite(['bw-087', 'bw-088', 'bw-089'], {
+  eventId: 'ch-406-chrollo-targets-the-kakin-regalia',
+  effect: 'context',
+  reason: {
+    fr: 'Chrollo vise les trésors royaux. Ce projet ne révèle ni le prix qu’il acceptera de payer ni les adversaires qu’il rencontrera.',
+    en: 'Chrollo targets the royal treasures. His plan does not establish what price he will pay or whom he will face.',
+  },
+})
+cite(['bw-090'], {
+  eventId: 'ch-404-halkenburg-takes-balsamilco-s-body',
+  effect: 'context',
+  reason: {
+    fr: 'Le transfert concerne Balsamilco. Il illustre le pouvoir de Halkenburg sans identifier Luzurus comme autre cible.',
+    en: 'The transfer involves Balsamilco. It illustrates Halkenburg’s ability without identifying Luzurus as another target.',
+  },
+})
+cite(['bw-091'], {
+  eventId: 'ch-416-tserriednich-prepares-salkov-to-witness-his-false-death',
+  effect: 'context',
+  reason: {
+    fr: 'Le prince prépare un témoin de sa fausse mort. L’effet sur ses chances de régner reste à observer.',
+    en: 'The prince prepares a witness to his staged death. Its effect on his prospects remains to be seen.',
+  },
+})
+cite(['bw-092'], {
+  eventId: 'ch-412-beyond-meets-judge-cleapatro',
+  effect: 'context',
+  reason: {
+    fr: 'Une rencontre avec Cleapatro établit un contact. Elle ne démontre aucun pacte secret.',
+    en: 'A meeting with Cleapatro establishes contact but proves no secret pact.',
+  },
+})
+
 export { citations }

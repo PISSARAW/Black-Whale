@@ -8,8 +8,24 @@ type Account = {
   origin: 'publication' | 'channel' | 'declared' | 'index'
 }
 
+function channel(handle: string): Account[] {
+  return [
+    {
+      network: 'YouTube',
+      url: 'https://www.youtube.com/' + handle,
+      alias: handle,
+      origin: 'channel',
+    },
+  ]
+}
+
 // Editorial references only. Account ownership is checked separately by the claims workflow.
 const channels = new Map<string, Account[]>([
+  ['Nrick21', channel('@nrick21')],
+  ['Gouste', channel('@goustee')],
+  ['Yollix', channel('@yollix4')],
+  ['The Hunter Society', channel('@TheHunterSociety')],
+  ['NewWorldReview', channel('@NewWorldReview')],
   [
     'Canal MangaQ',
     [

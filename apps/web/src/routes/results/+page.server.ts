@@ -51,6 +51,6 @@ export const load: PageServerLoad = async ({ url, cookies, setHeaders, getClient
     current,
     response,
     assistant: overview ? await answer(question, locale) : null,
-    resources: overview && query ? resourceIndex(locale, query) : [],
+    resources: query ? resourceIndex(locale, query) : [],
   }
 }

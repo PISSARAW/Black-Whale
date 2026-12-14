@@ -25,6 +25,11 @@ const PAGES = [
   ['/abilities', 'Ability archive', 'Archive des pouvoirs'],
   ['/nen-archive', 'NenDex · Nen scanner', 'NenDex · Scanner du Nen'],
   ['/relationships', 'Faction network', 'Réseau des factions'],
+  [
+    '/scenarios',
+    'Political scenarios and behavioral simulations',
+    'Scénarios politiques et simulations comportementales',
+  ],
   ['/simulations', 'Simulations', 'Simulations'],
   ['/reconstruction', 'Living reconstruction', 'Reconstruction vivante'],
   ['/reconstruction/v3', 'Counterfactual scenarios', 'Scénarios et branches alternatives'],

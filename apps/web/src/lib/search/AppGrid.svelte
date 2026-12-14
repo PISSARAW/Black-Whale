@@ -20,6 +20,7 @@
     ['/results', 'book', 'Assistant', 'Assistant'],
     ['/archive-coverage', 'scroll', 'Coverage', 'Couverture'],
     ['/war?view=network', 'factions', 'Relations', 'Relations'],
+    ['/scenarios', 'scales', 'Scenarios', 'Scénarios'],
     ['/simulations', 'flask', 'Lab', 'Labo'],
   ] as const
 </script>

@@ -41,6 +41,7 @@
       {#each warViews as tab (tab)}
         <a href={jump(tab)} aria-current={tab === panel.view ? 'page' : undefined}>{title(tab)}</a>
       {/each}
+      <a href={$link('/scenarios?chapter=' + data.chapter)}>{fr ? 'Scénarios' : 'Scenarios'}</a>
     </nav>
   </header>
   {#key data}

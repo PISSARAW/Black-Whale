@@ -11,10 +11,13 @@ it('cites the latest known position without claiming continuous presence', async
     'Où était Kurapika au chapitre 360 ?',
     'Where was Kurapika in chapter 360?',
   ]) {
-    const result = await answer(parseQuestion(query), 'fr')
+    const fr = query.startsWith('Où')
+    const result = await answer(parseQuestion(query), fr ? 'fr' : 'en')
     expect(result?.citations[0]).toMatchObject({
       chapter: 360,
-      text: expect.stringContaining('1014'),
+      text: fr
+        ? 'Dernière étape documentée · Kurapika — Chambre 1014'
+        : 'Last recorded stop · Kurapika — Room 1014',
       href: expect.stringContaining('/war?view=positions'),
     })
   }
@@ -65,10 +68,14 @@ it('finds sourced relationships and ability records', async () => {
   expect(
     (await answer(parseQuestion('Quels sont les rivaux de Benjamin ?'), 'fr'))?.citations[0]?.text,
   ).toContain('Benjamin')
-  expect(
-    (await answer(parseQuestion('Quels sont les pouvoirs de Kurapika ?'), 'fr'))?.citations[0]
-      ?.href,
-  ).toMatch(/^\/abilities\//)
+  const powers = await answer(parseQuestion('Quels sont les pouvoirs de Kurapika ?'), 'fr')
+  expect(powers?.citations.length).toBeGreaterThan(0)
+  for (const citation of powers!.citations) {
+    expect(citation.text).toMatch(/^Kurapika · /)
+    expect(citation.href).toMatch(
+      /^\/abilities\/(emperor-time|steal-chain|chain-jail|dowsing-chain|holy-chain|judgment-chain|stealth-dolphin)$/,
+    )
+  }
 })
 it('computes gaps and source counts only inside the visible range', async () => {
   const empty = await coverage(0)
@@ -80,7 +87,8 @@ it('computes gaps and source counts only inside the visible range', async () => 
   expect(limited.missing.every((n) => n < 350)).toBe(true)
   const full = await coverage()
   expect(full.events).toBeGreaterThan(limited.events)
-  expect(full.linked).toBeLessThanOrEqual(full.events)
+  expect(limited.linked).toBe(12)
+  expect(full.linked).toBeGreaterThan(limited.linked)
 })
 it('matches only vetted external URLs without forwarding searches', () => {
   const links = resourceIndex('fr', 'intrigues secrètes')
@@ -89,4 +97,50 @@ it('matches only vetted external URLs without forwarding searches', () => {
     true,
   )
   expect(resourceIndex('en', 'nonexistentword')).toEqual([])
+})
+it.each([
+  'ch. 382–383',
+  'chapitres 382-383',
+  'entre le chapitre 382 et le chapitre 383',
+  'from ch. 382 to ch. 383',
+  '382—383',
+])('restricts search to %s', async (query) => {
+  expect(parseQuestion(query)).toMatchObject({ since: 382, cap: 383, terms: [] })
+  const search = createSiteSearch({ catalogue: loadSearchCatalog, interpret: async () => null })
+  const result = await search({ query, locale: 'fr', semantic: false, cap: 410 })
+  expect(new Set(result.results.map((r) => r.chapter))).toEqual(new Set([382, 383]))
+  const chapters = await search({
+    query,
+    locale: 'en',
+    semantic: false,
+    cap: 410,
+    section: 'chapter',
+  })
+  expect(chapters.results.map((r) => r.chapter).sort()).toEqual([382, 383])
+  const capped = await search({ query, locale: 'en', semantic: false, cap: 381 })
+  expect(capped.results).toEqual([])
+})
+it('keeps only evidence in the stated interval', async () => {
+  const question = 'Who are Benjamin’s rivals?'
+  expect((await answer(parseQuestion(question), 'en'))?.citations[0]?.text).toContain('Benjamin')
+  expect((await answer(parseQuestion(question + ' ch. 349-350'), 'en'))?.citations).toEqual([])
+  const facts = await answer(parseQuestion('Que sait Borksen entre 409 et 409'), 'fr')
+  expect(facts?.citations.length).toBeGreaterThan(0)
+  expect(facts?.citations.every((c) => c.chapter === 409)).toBe(true)
+  expect(parseQuestion('Where was Kurapika in ch. 360?').cap).toBe(360)
+})
+it('keeps external resources across sections and pages', async () => {
+  const { load } = await import('../../routes/results/+page.server')
+  for (const suffix of ['&tab=character', '&p=2']) {
+    const page = await load({
+      url: new URL('https://example.test/fr/results?q=intrigues' + suffix),
+      cookies: { get: () => undefined },
+      setHeaders: () => {},
+      getClientAddress: () => '127.0.0.1',
+    } as unknown as Parameters<typeof load>[0])
+    expect(page).toMatchObject({
+      assistant: null,
+      resources: expect.arrayContaining([expect.objectContaining({ site: 'Black Whale Nexus' })]),
+    })
+  }
 })

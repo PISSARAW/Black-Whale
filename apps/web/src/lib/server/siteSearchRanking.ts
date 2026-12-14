@@ -59,6 +59,7 @@ export function rankSearchDocuments(
   documents: SearchDocument[],
   options: {
     section?: Section
+    chapterRange?: boolean
     offset?: number
     query: string
     intent: SearchIntent
@@ -67,7 +68,7 @@ export function rankSearchDocuments(
 ) {
   const terms = options.intent.terms.flatMap(searchWords)
   const hasFilter = options.intent.kind !== 'all' || options.intent.category !== 'none'
-  if (!terms.length && !hasFilter) return { results: [], total: 0 }
+  if (!terms.length && !hasFilter && !options.chapterRange) return { results: [], total: 0 }
   const ranked = documents
     .filter(
       (doc) => !options.section || options.section === 'all' || sectionOf(doc) === options.section,

@@ -1,3 +1,4 @@
+import { log } from './log'
 import { GET as feed } from '../../routes/cinema.rss/+server'
 import { GET as subtitles } from '../../routes/cinema/subtitles/niveau-zero.en.vtt/+server'
 import { describe, expect, it, vi, afterEach } from 'vitest'
@@ -33,11 +34,15 @@ describe('cinema chapter coverage', () => {
     ].map((rows) => ({ rows })),
   )('retains the cap for $rows', async ({ rows }) => {
     vi.spyOn(files, 'readDataFile').mockResolvedValue(rows)
+    const report = vi.spyOn(log, 'error').mockImplementation(() => {})
     await limitedPage()
+    expect(report).toHaveBeenCalledOnce()
   })
   it('keeps cinema available on read errors', async () => {
     vi.spyOn(files, 'readDataFile').mockRejectedValue(new Error('missing'))
+    const report = vi.spyOn(log, 'error').mockImplementation(() => {})
     await limitedPage()
+    expect(report).toHaveBeenCalledOnce()
     expect(effectiveLimit(0, -Infinity)).toBe(0)
     expect(effectiveLimit(370, NaN)).toBe(370)
   })

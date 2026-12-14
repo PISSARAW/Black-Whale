@@ -35,6 +35,7 @@
   "dependencies": {
     "@black-whale/ability-modules": "workspace:*",
     "@black-whale/canon-engine": "workspace:*",
+    "@black-whale/contracts": "workspace:*",
     "@black-whale/database": "workspace:*",
     "@black-whale/domain": "workspace:*",
     "@black-whale/world-model": "workspace:*",

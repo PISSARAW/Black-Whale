@@ -1,0 +1,124 @@
+import { trajectoryEvidence, type TrajectoryLeg } from '@black-whale/contracts'
+import type { PositionObservation, WorldTimeEvent, WorldTimeline } from '@black-whale/world-model'
+import type { CanonScene } from './co-presence'
+
+export interface SceneChapter {
+  number: number
+  timeline?: (CanonScene & { worldEventId?: string })[]
+}
+export interface RouteRecord {
+  id: string
+  mapTrajectory?: TrajectoryLeg[]
+}
+export interface PositionCatalogue {
+  events: WorldTimeEvent[]
+  chapters: SceneChapter[]
+  characters: RouteRecord[]
+}
+
+type Observations = Map<string, PositionObservation[]>
+
+function append(index: Observations, slug: string, evidence: PositionObservation) {
+  const rows = index.get(slug) ?? []
+  rows.push(evidence)
+  index.set(slug, rows)
+}
+
+/** A chapter scene is not the nth event of the chapter. Never match by array index or fuzzy title. */
+function sceneEvidence(chapter: SceneChapter, events: WorldTimeEvent[], index: Observations) {
+  for (const [i, scene] of (chapter.timeline ?? []).entries()) {
+    const event = events.find((e) =>
+      scene.worldEventId ? e.id === scene.worldEventId : e.title === scene.event,
+    )
+    if (!event || (!scene.locationId && !scene.movement)) continue
+    for (const slug of scene.charactersInvolved ?? []) {
+      append(index, slug, {
+        eventId: event.id,
+        sourceId: 'scene-' + chapter.number + '-' + i,
+        revealedAtChapter: chapter.number,
+        locationId: scene.locationId ?? null,
+        kind: scene.movement ? 'break' : scene.certainty === 'PROBABLE' ? 'hint' : 'sighting',
+      })
+    }
+  }
+}
+
+function referenceIndex(events: WorldTimeEvent[]) {
+  const refs = new Map<string, string>()
+  for (const event of [...events].sort((a, b) => a.sequence - b.sequence)) {
+    const chapter = 'ch-' + event.chapter
+    if (!refs.has(chapter)) refs.set(chapter, event.id)
+    refs.set(chapter + '.' + event.sequence, event.id)
+  }
+  return refs
+}
+
+interface Clock {
+  timeline: WorldTimeline
+  refs: Map<string, string>
+}
+
+function routeEvidence(person: RouteRecord, clock: Clock, index: Observations) {
+  const { moments } = clock.timeline
+  for (const leg of trajectoryEvidence(person.mapTrajectory ?? [])) {
+    const start = moments.findIndex((m) => m.eventId === clock.refs.get(leg.fromChapterId))
+    const end = moments.findIndex((m) => m.eventId === clock.refs.get(leg.throughChapterId))
+    if (start < 0 || end < start) continue
+    const revealedAtChapter = Math.max(moments[start]!.chapter, moments[end]!.chapter)
+    for (const moment of moments.slice(start, end + 1)) {
+      if (!moment.time) continue
+      append(index, person.id, {
+        eventId: moment.eventId,
+        sourceId: 'trajectory-' + person.id + '-' + leg.index,
+        revealedAtChapter,
+        locationId: leg.location,
+        kind: legKind(leg),
+      })
+    }
+  }
+}
+
+/** An unqualified route change can interrupt a hypothesis, never confirm one. */
+function routeBreaks(person: RouteRecord, clock: Clock, index: Observations) {
+  const observations = index.get(person.id)
+  if (!observations?.length) return
+  for (const [i, leg] of (person.mapTrajectory ?? []).entries()) {
+    if (leg.presenceKind && leg.presenceKind !== 'UNSPECIFIED') continue
+    const eventId = clock.refs.get(leg.fromChapterId)
+    if (!eventId || observations.some((row) => row.eventId === eventId)) continue
+    const moment = clock.timeline.moments.find((m) => m.eventId === eventId)
+    if (!moment) continue
+    append(index, person.id, {
+      eventId,
+      locationId: null,
+      kind: 'break',
+      revealedAtChapter: moment.chapter,
+      sourceId: 'route-change-' + person.id + '-' + i,
+    })
+  }
+}
+
+function legKind(leg: TrajectoryLeg) {
+  if (leg.outsideDoorOf || leg.certainty === 'LAST_KNOWN') return 'break'
+  return leg.certainty === 'PROBABLE' ? 'hint' : 'sighting'
+}
+
+export function visibleObservations(data: PositionCatalogue, timeline: WorldTimeline) {
+  const index: Observations = new Map()
+  const visible = new Set(timeline.moments.filter((m) => m.time).map((m) => m.eventId))
+  const events = data.events.filter((e) => visible.has(e.id))
+  for (const chapter of data.chapters) {
+    if (chapter.number > timeline.revealedThroughChapter) continue
+    sceneEvidence(
+      chapter,
+      events.filter((e) => e.chapter === chapter.number),
+      index,
+    )
+  }
+  const clock = { timeline, refs: referenceIndex(events) }
+  for (const person of data.characters) {
+    routeEvidence(person, clock, index)
+    routeBreaks(person, clock, index)
+  }
+  return index
+}

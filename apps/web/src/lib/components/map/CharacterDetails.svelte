@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { link, t } from '$lib/i18n'
+  import { positionCopy } from './projection/worldFilter'
+  import { link, t, locale } from '$lib/i18n'
   import type { ExplainTarget } from '$lib/state/mapState.svelte'
 
   let {
@@ -7,7 +8,10 @@
     onClose,
   }: { target: Extract<ExplainTarget, { kind: 'character' }>; onClose: () => void } = $props()
   let certainty = $derived(
-    ($t.mapUi.certainty as Record<string, string>)[target.certainty] || $t.mapUi.certainty.UNKNOWN,
+    target.certainty === 'POSSIBLE'
+      ? positionCopy[$locale].labels.POSSIBLE
+      : ($t.mapUi.certainty as Record<string, string>)[target.certainty] ||
+          $t.mapUi.certainty.UNKNOWN,
   )
 </script>
 

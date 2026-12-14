@@ -1,11 +1,11 @@
 <script lang="ts">
   import { tick } from 'svelte'
-  import { locale, t } from '$lib/i18n'
+  import { link, locale, t } from '$lib/i18n'
   import { reconstructionWords } from '$lib/reconstruction/workspaceWords'
   import { eventTitle } from '$lib/utils/displayNames'
   interface Entry {
     index: number
-    event: { id: string; title: string; occurredAtLabel: string | null }
+    event: { isFlashback?: boolean; id: string; title: string; occurredAtLabel: string | null }
     chapter: { number: number }
   }
   let {
@@ -23,6 +23,7 @@
     onChoose: (index: number) => void
     onDone: () => void
   } = $props()
+  const active = $derived(entries.find((entry) => entry.index === currentIndex))
   let list: HTMLElement
   function reveal(node: HTMLElement) {
     void tick().then(() =>
@@ -43,6 +44,14 @@
       placeholder={$t.reconstruction.searchPlaceholder}
     /></label
   >
+  {#if active && active.chapter.number >= 359 && !active.event.isFlashback}
+    <a
+      class="world-link"
+      href={$link('/ship') + '?eventId=' + encodeURIComponent(active.event.id) + '&positions=world'}
+    >
+      {$locale === 'fr' ? 'Voir les positions à cet instant' : 'View positions at this moment'} →
+    </a>
+  {/if}
   <nav bind:this={list} use:reveal aria-label={$t.reconstruction.timeline}>
     {#each entries as entry (entry.event.id)}
       <button
@@ -65,6 +74,10 @@
 </div>
 
 <style>
+  .world-link {
+    color: #e5c57a;
+    font-size: 0.85rem;
+  }
   .timeline-picker {
     display: grid;
     gap: 1rem;

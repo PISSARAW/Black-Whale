@@ -1,3 +1,4 @@
+import type { PositionFilter } from '$lib/components/map/projection/worldFilter'
 import type { BeyondLineageStatus } from '$lib/beyondLineage'
 import type { FollowMode, PerspectiveKind } from '$lib/components/perspective/types'
 
@@ -66,6 +67,7 @@ export const mapState = $state({
   showEventChanges: false,
   playingTimeline: false,
   showEntities: true,
+  positionFilter: null as PositionFilter,
   filters: {
     entityType: 'all' as MapEntityFilter,
     factions: [] as string[],
@@ -137,6 +139,7 @@ export const mapState = $state({
   },
 
   resetFilters() {
+    this.positionFilter = null
     this.filters.entityType = 'all'
     this.filters.factions = []
     this.filters.beyondLineage = 'all'

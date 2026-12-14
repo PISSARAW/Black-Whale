@@ -4,6 +4,8 @@
   import { tick, untrack } from 'svelte'
   import type { PageData } from './$types'
   import { createShipController } from './shipController.svelte'
+  import { reconstructedPositions } from '$lib/components/map/projection/worldFilter'
+  import PositionFilter from '$lib/components/ship/PositionFilter.svelte'
   import MapContainer from '$lib/components/map/MapContainer.svelte'
   import LocationDetails from '$lib/components/map/LocationDetails.svelte'
   import UnknownPositions from '$lib/components/map/UnknownPositions.svelte'
@@ -39,8 +41,15 @@
   let expandButton: HTMLButtonElement | undefined = $state()
   let urlStateReady = $state(false)
   let lastSpatialKey = $state('')
+  let reader = $derived(
+    mapState.selectedPerspectiveKind === 'reader' && mapState.filters.entityType !== 'objects',
+  )
+  let positions = $derived(
+    reconstructedPositions(data.worldPositions, mapState.positionFilter, reader),
+  )
   let filterCount = $derived(
-    Number(mapState.filters.entityType !== 'all') +
+    Number(positions !== null) +
+      Number(mapState.filters.entityType !== 'all') +
       mapState.filters.factions.length +
       Number(mapState.filters.beyondLineage !== 'all'),
   )
@@ -105,6 +114,7 @@
     mapState.selectedTier = parsed.tier
     mapState.selectedLocationId = parsed.location
     mapState.currentZoomLevel = parsed.location ? 'LOCAL' : parsed.tier ? 'TIER' : 'OVERVIEW'
+    mapState.positionFilter = parsed.positionFilter ?? null
     mapState.showEntities = parsed.showEntities
     mapState.filters.entityType = parsed.entityType
     mapState.filters.factions = parsed.factions
@@ -119,6 +129,7 @@
     const state = {
       tier: mapState.selectedTier,
       location: mapState.selectedLocationId,
+      positionFilter: mapState.positionFilter,
       showEntities: mapState.showEntities,
       entityType: mapState.filters.entityType,
       factions: [...mapState.filters.factions],
@@ -249,7 +260,7 @@
     </div>
     <div class="ship-map-body">
       <div class="ship-canvas">
-        <MapContainer />
+        <MapContainer {positions} />
         {#if mapState.explainPanelOpen && mapState.explainTarget?.kind === 'character'}
           <CharacterDetails
             target={mapState.explainTarget}
@@ -269,8 +280,8 @@
             onClose={() => mapState.closeExplainPanel()}
           />
         {/if}
-        <LocationDetails />
-        <UnknownPositions />
+        <LocationDetails {positions} />
+        <UnknownPositions {positions} />
       </div>
       {#if panel}
         <aside class="ship-panel" id="ship-panel" aria-labelledby="ship-panel-title">
@@ -280,6 +291,13 @@
           </header>
           <div class="ship-panel-content">
             {#if panel === 'filters'}
+              {#if reader && data.worldPositions?.length}
+                <PositionFilter
+                  {positions}
+                  bodies={data.worldState.bodies}
+                  locations={data.locations || data.worldState.locations || []}
+                />
+              {/if}
               <ShipFilters characters={data.worldState.characters} />
             {:else if panel === 'tracking'}
               <ShipTracking {ship} />

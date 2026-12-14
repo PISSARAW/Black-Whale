@@ -159,7 +159,7 @@ export function resolveKnowledgeState(
   if (knowledge.hasConfirmedKnowledge) return 'confirmed'
   if (knowledge.hasBeliefOnly) return 'believed'
   if (presence.certainty === 'CONFIRMED') return 'confirmed'
-  if (presence.certainty === 'PROBABLE') return 'suspected'
+  if (presence.certainty === 'PROBABLE' || presence.certainty === 'POSSIBLE') return 'suspected'
   if (presence.certainty === 'LAST_KNOWN') return 'outdated'
   return 'unknown'
 }

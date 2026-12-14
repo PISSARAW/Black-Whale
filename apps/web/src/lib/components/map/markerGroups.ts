@@ -3,8 +3,9 @@ import type { MapMarker, ZoomLevel } from './markerProjection'
 const CERTAINTY_RANK: Record<string, number> = {
   UNKNOWN: 0,
   LAST_KNOWN: 1,
-  PROBABLE: 2,
-  CONFIRMED: 3,
+  POSSIBLE: 2,
+  PROBABLE: 3,
+  CONFIRMED: 4,
 }
 
 export interface MarkerGroup {

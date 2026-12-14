@@ -1,3 +1,4 @@
+import { positionVisual } from './worldFilter'
 import { DEFAULT_LOCALE, type Locale } from '$lib/i18n/config'
 import { messagesFor } from '$lib/i18n'
 
@@ -81,6 +82,7 @@ export function getTemporalVisual(
   now: ReadingMoment,
   locale: Locale = DEFAULT_LOCALE,
 ) {
+  if (presence.reconstruction) return positionVisual(presence.reconstruction, locale)
   const m = messagesFor(locale).map.temporal
   return unconfirmedVisual(presence.certainty, m) ?? confirmedVisual(presence, now, m)
 }

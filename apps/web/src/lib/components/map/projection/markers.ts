@@ -163,7 +163,9 @@ export function projectPresenceMarker(
     suspicionLabel:
       !perspectiveIsReader && knowledge.hasBeliefOnly ? messages.activeSuspicion : undefined,
     knowledgeState: resolveKnowledgeState(presence, knowledge),
-    sourceLabel: resolveSourceLabel(knowledge, locale),
+    sourceLabel: presence.reconstruction
+      ? temporalVisual.label
+      : resolveSourceLabel(knowledge, locale),
     ...placeLabels(presence, { loc, tierId }, locale),
     positionColor: temporalVisual.color,
     temporalLabel: temporalVisual.label,

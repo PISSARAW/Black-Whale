@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { MapPresence as ProjectedPosition } from './markerProjection'
+  let { positions = null }: { positions?: ProjectedPosition[] | null } = $props()
   import { t } from '$lib/i18n'
   import panzoom from 'panzoom'
   import { tick } from 'svelte'
@@ -203,7 +205,7 @@
     {/if}
 
     <!-- Dynamic Overlay for characters -->
-    {#if mapState.showEntities}<MapOverlay />{/if}
+    {#if mapState.showEntities}<MapOverlay {positions} />{/if}
   </div>
 
   <div class="zoom-controls" data-hatsu-pass aria-label={$t.mapUi.zoomControls}>

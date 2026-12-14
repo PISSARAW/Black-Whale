@@ -176,3 +176,34 @@ attributions des guides de lecture. Un témoignage reste attribué à sa source.
 La mort du corps d’origine de Halkenburg ne permet pas de déduire la disparition
 de sa conscience. De même, une capacité post mortem ne rétablit pas la vie de
 son propriétaire.
+
+## P5 — Couverture et vérification des positions
+
+La page `/fr/archive-coverage` compte les personnages documentés pour chaque
+type d’état dans la limite de lecture choisie. Un même personnage peut figurer
+dans plusieurs catégories. Seules les positions font l’objet du test de fiabilité.
+
+Pour chaque couple personnage et événement dont le lieu est explicite et
+identique dans les deux lectures, `compareHiddenPosition` masque les indices
+de ce couple et toute observation partageant une de ses sources. Les conflits
+sont écartés. Le serveur reconstruit d’abord la chronologie avec les seules
+scènes déjà publiées jusqu’à cet événement, puis recommence avec le recul
+autorisé par le lecteur. Une réponse possible ou probable doit retrouver
+exactement le lieu observé. Une dernière position connue compte comme une abstention.
+
+| Mesure au chapitre 420                     |  P4 |  P5 |
+| ------------------------------------------ | --: | --: |
+| Personnages avec un état sur 220 visibles  |  61 | 128 |
+| Personnages avec position documentée       |  53 | 125 |
+| Positions documentées                      | 117 | 302 |
+| Positions testables dans les deux lectures | 115 | 289 |
+| Réponses exactes dans chaque lecture       |   9 |  26 |
+| Erreurs dans chaque lecture                |   0 |   0 |
+| Abstentions dans chaque lecture            | 106 | 263 |
+| Réponses probables avec recul              |   4 |   8 |
+
+Le moteur propose un lieu dans 9,0 % des essais P5. Les 26 réponses exactes
+proviennent de scènes sélectionnées et parfois partagées entre plusieurs
+personnages. Cet échantillon ne permet pas d’attribuer une probabilité de
+réussite à une nouvelle déduction. Le test vérifie un lieu à un instant donné.
+Il ne peut exclure un aller-retour entre deux observations.

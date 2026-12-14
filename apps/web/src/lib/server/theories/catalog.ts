@@ -1,3 +1,4 @@
+import { fanTheories } from './fans'
 import { validateRegistry } from './registry'
 
 export const theories = validateRegistry([
@@ -89,4 +90,5 @@ export const theories = validateRegistry([
       },
     ],
   },
+  ...fanTheories,
 ])

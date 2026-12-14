@@ -92,10 +92,18 @@
   {@const result = entry?.assessment}
   <header>
     <span>V{version} · {fr ? 'Dès le chapitre' : 'From chapter'} {row.chapter}</span>
+    {#if row.topic}<span> · {row.topic[$locale]}</span>{/if}
     <h2>{row.title[$locale]}</h2>
     {#each row.sources as source}
       <a href={source.url} rel="noreferrer">{source.author} · {source.platform} ↗</a>
       <time datetime={source.published}>{date.format(new Date(source.published))}</time>
+      {#if source.credit}<small>{source.credit[$locale]}</small>{/if}
+      {#if source.originalTitle}
+        <details>
+          <summary>{fr ? 'Titre original' : 'Original title'}</summary>
+          <bdi>{source.originalTitle}</bdi>
+        </details>
+      {/if}
     {/each}
   </header>
   <p>{row.summary[$locale]}</p>
@@ -113,11 +121,13 @@
   <ol>
     {#each row.hypotheses as hypothesis, i}
       <li>
-        <strong>{hypothesis.claim[$locale]}</strong>
+        {#if hypothesis.claim[$locale] !== row.title[$locale]}<strong
+            >{hypothesis.claim[$locale]}</strong
+          >{/if}
         <p>{hypothesis.test[$locale]}</p>
         {#if result}
           {@const assessment = result.claims[i]}
-          {@render rating(assessment)}
+          {#if row.hypotheses.length > 1}{@render rating(assessment)}{/if}
           {#each assessment.evidence as item}
             <div class="evidence">
               <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>
@@ -197,8 +207,13 @@
       <button>{fr ? 'Filtrer' : 'Filter'}</button>
     </form>
   {/if}
+  <p>{fr ? 'Résultats' : 'Results'} · {data.entries.length}</p>
   {#each data.entries as entry (entry.id)}
     <article id={entry.id}>
+      <a href={$link('/theories') + '?chapter=' + data.chapter + '&q=' + entry.id + '#' + entry.id}
+        >{entry.id.toUpperCase()}</a
+      >
+      {@render revision(entry.current, entry.previous.length + 1, entry.assessment)}
       {@render revision(entry.current, entry.previous.length + 1, entry)}
       {#if entry.previous.length}
         <details>

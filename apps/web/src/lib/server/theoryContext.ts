@@ -39,6 +39,13 @@ function voyage(events: WorldTimeEvent[], chapter: number) {
   return { timeline: { ...clock, target }, facts }
 }
 
+// The sourced chronology is independent of the selected actors. Build it once per page.
+export async function readerFactsAt(chapter: number) {
+  const data = await sourceData({ chapter, since: 359, locale: 'en' }, [])
+  if (!data.chapters.some((c) => c.number === chapter)) return []
+  return voyage(data.events.filter(sourced), chapter)?.facts ?? []
+}
+
 export interface TheoryQuery {
   chapter: number
   actors: string[]

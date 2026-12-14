@@ -1,3 +1,4 @@
+import { evaluateEntries } from '$lib/server/theories/evidence'
 import { theoryArchive } from '$lib/server/theories/archive'
 import { historyAt } from '$lib/server/theories/history'
 import { error, type ServerLoad } from '@sveltejs/kit'
@@ -17,6 +18,7 @@ export const load = (async ({ cookies, url, setHeaders }) => {
   const chapter = Math.min(requested ?? max, max)
   const query = (url.searchParams.get('q') ?? '').trim().slice(0, 100)
   const visible = registryAt(theories, chapter, query)
+  const entries = await evaluateEntries(visible, chapter)
   const archive = await theoryArchive()
   const entries = visible.map((entry) => historyAt(archive, entry, chapter))
   return { max, chapter, query, entries }

@@ -2,24 +2,15 @@ import type { Locale } from '../../i18n/config'
 import { escapeXml } from '../../seo/xml'
 import type { Profile } from '../community/profiles'
 
-const statuses = {
-  unknown: { fr: 'Indices insuffisants', en: 'Insufficient evidence' },
-  open: { fr: 'En débat', en: 'Open' },
-  confirmed: { fr: 'Confirmée', en: 'Confirmed' },
-  refuted: { fr: 'Réfutée', en: 'Refuted' },
-  conflict: { fr: 'Preuves contradictoires', en: 'Conflicting evidence' },
-}
-type Item = Profile['items'][number]
+type Item = Pick<Profile['items'][number], 'id' | 'source' | 'title'>
 export function theoryCard(item: Item, locale: Locale) {
   const fr = locale === 'fr'
   const { author, platform, published } = item.source
-  const delta = item.delta ? ' (' + (item.delta > 0 ? '+' : '') + item.delta + ')' : ''
-  const score = item.score === null ? '' : '  ·  ' + item.score + '/100' + delta
   return {
     label: fr ? 'THÉORIE DE FAN' : 'FAN THEORY',
     title: item.title[locale],
     byline: author + '  ·  ' + platform + '  ·  ' + published,
-    status: statuses[item.verdict][locale] + score,
+    footer: fr ? 'Découvrir la théorie' : 'Explore the theory',
     badge: item.id.startsWith('bw-') ? item.id.toUpperCase() + ' · ' + author : author,
   }
 }
@@ -36,7 +27,7 @@ export function creatorCard(profile: Profile, locale: Locale) {
       '  ·  ' +
       profile.first +
       (profile.first === profile.last ? '' : ' – ' + profile.last),
-    status:
+    footer:
       count +
       ' ' +
       noun +
@@ -142,7 +133,7 @@ export function badgeSvg(card: Card, chapter: number) {
         bold: true,
       }),
       text(card.badge, 82, { y: 47, size: 18, max: 263, bold: true }),
-      text(card.status, 82, { y: 68, size: 14, max: 263, color: '#775019' }),
+      text(card.footer, 82, { y: 68, size: 14, max: 263, color: '#775019' }),
     ].join(''),
   )
 }
@@ -174,7 +165,7 @@ export function cardSvg(card: Card, chapter: number, art: string) {
       ),
       text(card.byline, 600, { y: 387, size: 25, max: 780, anchor: 'middle', color: '#594734' }),
       '<rect x="204" y="412" width="792" height="60" rx="30" fill="#181715"/>',
-      text(card.status, 235, { y: 450, size: 22, max: 440, bold: true, color: gold }),
+      text(card.footer, 235, { y: 450, size: 22, max: 440, bold: true, color: gold }),
       text('exploreblackwhale.com', 932, {
         y: 449,
         size: 19,

@@ -52,15 +52,33 @@ describe('public share assets', () => {
       }
     }
   }, 15000)
-  it('gates both types of share assets and filters the score by chapter', async () => {
+  it('keeps verdicts, scores and changes out of both share formats', async () => {
+    const items = profilesAt(420, await theoryArchive()).flatMap((p) => p.items)
+    for (const locale of ['fr', 'en'] as const) {
+      const label = locale === 'fr' ? 'Découvrir la théorie' : 'Explore the theory'
+      for (const item of items) {
+        const card = theoryCard(item, locale)
+        const changed = { ...item, verdict: 'refuted' as const, score: 0, delta: -100 }
+        expect(theoryCard(changed, locale)).toEqual(card)
+        expect(card.footer).toBe(label)
+        for (const svg of [cardSvg(card, 420, 'fixture'), badgeSvg(card, 420)]) {
+          expect(svg).toContain(label)
+          expect(svg).not.toContain('/100')
+        }
+      }
+    }
+  })
+  it('gates both types of share assets and keeps badges neutral across chapters', async () => {
     const early = await GET(request('silent-majority-kurapika', '370'))
     expect(early.headers.get('content-language')).toBe('fr')
     expect(early.headers.get('cache-control')).toContain('private')
     const body = await early.text()
     expect(body).toContain('Ch. 370')
-    expect(body).toContain('60/100')
+    expect(body).toContain('Découvrir la théorie')
+    expect(body).not.toContain('/100')
     expect(body).not.toContain('Ch. 420')
-    expect(await (await GET(request('silent-majority-kurapika', '376'))).text()).toContain('50/100')
+    const later = await (await GET(request('silent-majority-kurapika', '376'))).text()
+    expect(later).toBe(body.replace('Ch. 370', 'Ch. 376'))
     const hidden = request(theoryPath('bw-024').split('/').pop()!, '399')
     await expect(GET(hidden)).rejects.toMatchObject({ status: 404 })
     hidden.params.asset = 'card.png'
@@ -89,15 +107,14 @@ describe('public share assets', () => {
     expect(kit.signature).toContain(kit.url)
     expect(kit.markdown).toContain(kit.badge)
     expect(kit.card).toContain('/fr/share/theory/')
-    expect(kit.card).toContain('?chapter=401&v=gold1')
-    expect(kit.html).toContain('chapter=401&amp;v=gold1')
+    expect(kit.card).toContain('?chapter=401&v=gold2')
+    expect(kit.html).toContain('chapter=401&amp;v=gold2')
     expect(shareKit({ ...doc, historical: false }, 'en').url).not.toContain('?')
     const card = {
       label: 'Test',
       title: author,
       byline: author,
-      status: 'Open',
-      action: 'Read',
+      footer: 'Read',
       badge: author,
     }
     for (const svg of [cardSvg(card, 401, 'fixture'), badgeSvg(card, 401)])

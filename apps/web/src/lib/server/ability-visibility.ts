@@ -6,6 +6,7 @@ import { readDataFile } from './data-files'
  */
 export interface CatalogAbilityVisibility {
   id: string
+  name?: string
   ownerId?: string | null
   userIds?: string[]
   /**
@@ -50,6 +51,7 @@ export function abilityFirstVisibleChapter(
 }
 
 export interface AbilityVisibilityIndex {
+  name(id: string): string | undefined
   /** `null` when the catalogue cannot date the ability: it is never withheld. */
   firstVisibleChapter(abilityId: string): number | null
   /** True when the ability may be shown to a reader capped at `maxChapter`. */
@@ -87,7 +89,9 @@ export async function loadAbilityVisibility(): Promise<AbilityVisibilityIndex> {
     ]),
   )
 
+  const names = new Map(abilities.map((a) => [a.id, a.name]))
   return {
+    name: (id) => names.get(id),
     firstVisibleChapter: (abilityId) => byAbilityId.get(abilityId) ?? null,
     isVisible: (abilityId, maxChapter) => {
       if (maxChapter === undefined) return true

@@ -17,7 +17,10 @@ try {
     const { newForecasts } = await server.ssrLoadModule('/src/lib/server/theories/forecasts.ts')
     const rows = newForecasts(history)
     if (rows.length) {
-      const path = resolve('src/lib/server/theories/forecasts', history.through + '.json')
+      const batch = process.argv.find((arg) => arg.startsWith('--batch='))
+      const suffix = batch ? '-' + batch.slice('--batch='.length) : ''
+      if (!/^(?:-[a-z0-9]+)*$/.test(suffix)) throw new Error('Invalid forecast batch')
+      const path = resolve('src/lib/server/theories/forecasts', history.through + suffix + '.json')
       await writeFile(path, JSON.stringify(rows, null, 2) + '\n', { flag: 'wx' })
     }
     console.log('New forecasts at chapter', history.through, rows.length)

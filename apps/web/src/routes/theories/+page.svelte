@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EvidenceLinks from './EvidenceLinks.svelte'
   import { locale, link } from '$lib/i18n'
   import type { PageData } from './$types'
   type Revision = PageData['entries'][number]['current']
@@ -74,6 +75,7 @@
           <p>
             <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{effects[item.effect][fr ? 0 : 1]} · {item
               .reason[$locale]}
+            <EvidenceLinks links={item.links} />
           </p>
         {/each}
         {#each point.removed as item}
@@ -81,6 +83,7 @@
             <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{fr
               ? 'Indice retiré'
               : 'Removed evidence'} · {item.reason[$locale]}
+            <EvidenceLinks links={item.links} />
           </p>
         {/each}
       </div>
@@ -132,7 +135,7 @@
             <div class="evidence">
               <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>
               <strong>{effects[item.effect][fr ? 0 : 1]}</strong>
-              <p>{item.reason[$locale]}</p>
+              <p>{item.reason[$locale]} <EvidenceLinks links={item.links} /></p>
             </div>
           {/each}
         {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EvidenceLinks from '../EvidenceLinks.svelte'
   import { link, locale } from '$lib/i18n'
   import type { PageData } from './$types'
   import './arena.css'
@@ -167,7 +168,7 @@
             <div>
               {#each evidence as item}
                 <small>{i ? 'B' : 'A'} · {effects[item.effect][lang]}</small>
-                <p>{item.reason[$locale]}</p>
+                <p>{item.reason[$locale]} <EvidenceLinks links={item.links} /></p>
               {:else}
                 <p>
                   {i ? 'B' : 'A'} · {fr

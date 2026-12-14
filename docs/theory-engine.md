@@ -407,6 +407,30 @@ Un fichier existant ne peut pas être écrasé par la commande. L’historique
 Git permet de vérifier l’antériorité des enregistrements. La compilation
 ordinaire rejoue les scores sans enregistrer de nouvelles prévisions.
 
-Au chapitre 420, huit prévisions sont enregistrées. La réfutation de
+Au chapitre 420, 30 prévisions sont enregistrées. La réfutation de
 `bw-024` au chapitre 405 porte sur une scène du 392. Aucun score n’avait
 été reconstitué avant cette révélation. Elle compte comme abstention.
+
+## P10 — Croiser les indices
+
+Les 24 analyses bilingues de `fans/readings.ts` précisent la première
+version des hypothèses concernées. Le moteur vérifie la scène principale,
+les scènes complémentaires et la visibilité des pouvoirs. Le champ
+`since` retarde une interprétation quand une condition est révélée plus
+tard que le pouvoir. Le contexte antérieur reste visible entre-temps.
+
+Par exemple, la proclamation de Benjamin au chapitre 413 ne suffit pas
+pour évaluer `bw-062`. Le récit de la fuite de Zhang Lei au chapitre 417
+apporte une objection. Les deux scènes forment un seul argument de −10
+points. Les liens complémentaires sont consultables sur la fiche et dans
+l’arène. Un indice peut appuyer une étape sans confirmer le dénouement.
+
+Le P10 ajoute 22 scores et deux analyses neutres. 55 versions restent sans
+score. Le barème éditorial est inchangé. Ces scores ne mesurent pas une
+fréquence observée de réussite.
+
+Pour ajouter des prévisions au même chapitre sans modifier le premier lot,
+utiliser un suffixe inédit, par exemple `pnpm --filter @black-whale/web
+theories:freeze --batch=p10`. Le fichier `420-p10.json` complète les huit
+prévisions de `420.json`. Une version déjà enregistrée est ignorée à la
+génération et tout doublon entre lots est rejeté à la lecture.

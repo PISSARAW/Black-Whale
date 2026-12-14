@@ -87,6 +87,11 @@ describe('Chapter prediction audit', () => {
     expect(capture(two, archive, [])).toMatchObject([{ id: 'two', training: 0 }])
     expect(() => ledger({ './forecasts/370.json': [...first, ...first] })).toThrow()
     expect(() => ledger({ './forecasts/371.json': first })).toThrow()
+    expect(ledger({ './forecasts/370-p10.json': first })).toEqual(first)
+    expect(() =>
+      ledger({ './forecasts/370.json': first, './forecasts/370-p10.json': first }),
+    ).toThrow()
+    expect(() => ledger({ './forecasts/371-p10.json': first })).toThrow()
   })
   it('audits the chapter 420 baseline and distinguishes revelation from scene date', async () => {
     const archive = await theoryArchive()
@@ -94,11 +99,11 @@ describe('Chapter prediction audit', () => {
     expect(r).toMatchObject({
       total: 86,
       settled: 1,
-      unrated: 77,
+      unrated: 55,
       frozen: { count: 0 },
       replay: { count: 0 },
     })
-    expect(r.pending.filter((p) => p.forecast)).toHaveLength(8)
+    expect(r.pending.filter((p) => p.forecast)).toHaveLength(30)
     expect(r.abstentions).toMatchObject([
       { id: 'bw-024', chapter: 405, reasons: [{ chapter: 392 }] },
     ])

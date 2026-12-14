@@ -1,6 +1,8 @@
 import type { Evidence } from '../plausibility'
+import { readings, type Reading } from './readings'
 
-type Citation = Pick<Evidence, 'eventId' | 'effect' | 'reason'>
+export type Citation = Pick<Evidence, 'eventId' | 'effect' | 'reason'> &
+  Pick<Reading, 'abilities' | 'events' | 'since'>
 const citations = new Map<string, Citation[]>()
 
 // A shared scene may frame several rival interpretations. Context never adds points.
@@ -331,5 +333,7 @@ cite(['bw-082'], {
     en: 'Kurapika seeks help to protect Woble. He has yet to choose between the two goals.',
   },
 })
+
+for (const { id, ...reading } of readings) cite([id], reading)
 
 export { citations }

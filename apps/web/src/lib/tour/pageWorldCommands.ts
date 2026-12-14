@@ -104,7 +104,9 @@ export function releaseTourWorld(
       holding: world.holding,
       book: dolphinKeepsEmperorTime(world)
         ? world.book
-        : world.holding === 'bookmark' ? startingBook(bookPair) : EMPTY_WORLD.book,
+        : world.holding === 'bookmark'
+          ? startingBook(bookPair)
+          : EMPTY_WORLD.book,
     },
   }
 }

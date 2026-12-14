@@ -29,7 +29,12 @@ export const FLOCK_ADDRESSEES = 'zodiacs'
  */
 export function theThumb(kind: BodyKind, characterId: string, input: ReachInput): Reach {
   if (input.book?.stolenFrom === characterId) {
-    return { outcome: 'returned', kind, characterId, technique: input.book.stolenTechnique ?? input.book.open ?? '' }
+    return {
+      outcome: 'returned',
+      kind,
+      characterId,
+      technique: input.book.stolenTechnique ?? input.book.open ?? '',
+    }
   }
   return {
     outcome: 'stolen',

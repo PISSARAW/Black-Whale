@@ -10,11 +10,11 @@ export interface GhostwriterCue {
 }
 
 const WIDTH = 0.39
-const HEIGHT = 0.40
+const HEIGHT = 0.4
 const CANVAS = 800
 const LEFT = 54
 const ROWS = [252, 348, 444, 540]
-const START = 0.90
+const START = 0.9
 const LINE_SECONDS = 1.08
 export const GHOSTWRITER_DURATION = 8.6
 
@@ -57,14 +57,19 @@ export class LovelyGhostwriterView {
     canvas.width = canvas.height = CANVAS
     this.ink = canvas.getContext('2d')!
     this.ink.font = 'italic 31px Georgia, serif'
-    this.widths = cue.lines.map((line) => Math.min(CANVAS - 2 * LEFT, this.ink.measureText(line).width))
+    this.widths = cue.lines.map((line) =>
+      Math.min(CANVAS - 2 * LEFT, this.ink.measureText(line).width),
+    )
     this.texture = new THREE.CanvasTexture(canvas)
     this.texture.colorSpace = THREE.SRGBColorSpace
     this.paper = new THREE.Mesh(
       new THREE.PlaneGeometry(WIDTH, HEIGHT),
       new THREE.MeshBasicMaterial({ map: this.texture, toneMapped: false }),
     )
-    this.pen = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0015, 0.11, 8), glow(0x30213f, 1))
+    this.pen = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.0045, 0.0015, 0.11, 8),
+      glow(0x30213f, 1),
+    )
     this.pen.rotation.set(0.62, 0, -0.57)
 
     this.root.add(this.apparition.root, this.paper, this.pen)
@@ -73,7 +78,7 @@ export class LovelyGhostwriterView {
   }
 
   update(camera: Three.PerspectiveCamera, seconds: number) {
-    const lift = ease((seconds - 0.10) / 0.55) * (1 - ease((seconds - 8.14) / 0.46))
+    const lift = ease((seconds - 0.1) / 0.55) * (1 - ease((seconds - 8.14) / 0.46))
     const progress = Math.min(this.cue.lines.length, Math.max(0, (seconds - START) / LINE_SECONDS))
     const line = Math.min(Math.floor(progress), this.cue.lines.length - 1)
     const sweep = progress - line
@@ -82,24 +87,27 @@ export class LovelyGhostwriterView {
     this.root.position.copy(camera.position)
     this.root.quaternion.copy(camera.quaternion)
     this.paper.position.set(-0.027, -0.47 + 0.375 * lift, -0.645)
-    this.paper.rotation.set(-0.10, -0.035, -0.035)
-    this.apparition.root.position.set(0.126, 0.260 + Math.sin(seconds * 3) * 0.012, -0.87)
+    this.paper.rotation.set(-0.1, -0.035, -0.035)
+    this.apparition.root.position.set(0.126, 0.26 + Math.sin(seconds * 3) * 0.012, -0.87)
     this.apparition.root.rotation.set(0.06, -0.094, -0.095)
-    this.apparition.root.scale.setScalar(0.152 * ease(seconds / 0.46) * (1 - ease((seconds - 6.05) / 0.8)))
+    this.apparition.root.scale.setScalar(
+      0.152 * ease(seconds / 0.46) * (1 - ease((seconds - 6.05) / 0.8)),
+    )
     this.apparition.animate(seconds)
     this.write(progress)
 
     const penDown = seconds >= START && this.written < this.cue.lines.length
     const next = ease((sweep - 0.86) / 0.14)
     const x = (LEFT + this.widths[line] * travel * (1 - next)) / CANVAS
-    const y = (ROWS[line] + next * (line < ROWS.length - 1 ? ROWS[line + 1] - ROWS[line] : 0)) / CANVAS
+    const y =
+      (ROWS[line] + next * (line < ROWS.length - 1 ? ROWS[line + 1] - ROWS[line] : 0)) / CANVAS
     this.tip.set((x - 0.5) * WIDTH, (0.5 - y) * HEIGHT, 0.009)
-    if (!penDown && this.written > 0) this.tip.set(WIDTH * 0.40, -HEIGHT * 0.33, 0.048)
+    if (!penDown && this.written > 0) this.tip.set(WIDTH * 0.4, -HEIGHT * 0.33, 0.048)
     this.root.updateMatrixWorld(true)
     this.paper.localToWorld(this.tip)
     this.root.worldToLocal(this.tip)
     const handwriting = penDown ? Math.sin(seconds * 32) * 0.0025 : 0
-    this.pen.position.copy(this.tip).add(this.writingHand.set(0.030, 0.038 + handwriting, 0.028))
+    this.pen.position.copy(this.tip).add(this.writingHand.set(0.03, 0.038 + handwriting, 0.028))
     this.writingHand.copy(this.pen.position).add(this.holdingHand.set(0.038, -0.043, 0.079))
     this.arms.reach('right', this.root.localToWorld(this.writingHand))
     this.arms.pose('right', 'guard')

@@ -30,11 +30,16 @@ export class GalleryFakeGesture {
     scene.add(this.root)
   }
 
-  update(camera: Three.PerspectiveCamera, target: Three.Vector3 | null, seconds: number, copied: boolean) {
+  update(
+    camera: Three.PerspectiveCamera,
+    target: Three.Vector3 | null,
+    seconds: number,
+    copied: boolean,
+  ) {
     const { Vector3, Quaternion, Euler } = this.THREE
     const reach = galleryFakeEase(
       (seconds - GALLERY_FAKE_CLOSE_SECONDS) /
-      (GALLERY_FAKE_TOUCH_SECONDS - GALLERY_FAKE_CLOSE_SECONDS),
+        (GALLERY_FAKE_TOUCH_SECONDS - GALLERY_FAKE_CLOSE_SECONDS),
     )
     const lower = galleryFakeEase((seconds - GALLERY_FAKE_TOUCH_SECONDS - 0.43) / 0.47)
     const direction = camera.getWorldDirection(new Vector3()).setY(0).normalize()
@@ -52,15 +57,22 @@ export class GalleryFakeGesture {
     this.arms.reach('left', leftReady, -0.37)
     this.arms.pose('left', 'relaxed')
 
-    const right = camera.localToWorld(new Vector3(0.123, -0.71 + 0.54 * reach - 0.48 * lower, -0.50))
+    const right = camera.localToWorld(new Vector3(0.123, -0.71 + 0.54 * reach - 0.48 * lower, -0.5))
     this.arms.reach('right', right, -0.37)
     this.arms.pose('right', 'relaxed')
-    for (const [side, angle] of [['left', Math.PI / 2], ['right', -Math.PI / 2]] as const) {
+    for (const [side, angle] of [
+      ['left', Math.PI / 2],
+      ['right', -Math.PI / 2],
+    ] as const) {
       const arm = this.arms[side]
-      const worldFacing = this.root.quaternion.clone().multiply(
-        new Quaternion().setFromEuler(new Euler(angle, 0, side === 'right' ? Math.PI : 0)),
+      const worldFacing = this.root.quaternion
+        .clone()
+        .multiply(
+          new Quaternion().setFromEuler(new Euler(angle, 0, side === 'right' ? Math.PI : 0)),
+        )
+      arm.end.quaternion.copy(
+        arm.hinge.getWorldQuaternion(new Quaternion()).invert().multiply(worldFacing),
       )
-      arm.end.quaternion.copy(arm.hinge.getWorldQuaternion(new Quaternion()).invert().multiply(worldFacing))
     }
 
     const rightPalm = this.arms.right.end.localToWorld(new Vector3(0, -0.04, 0))

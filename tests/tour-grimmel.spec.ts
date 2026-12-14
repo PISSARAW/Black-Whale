@@ -24,7 +24,9 @@ test('Grimmel fires in first person and sends the visitor into the target at imp
   await page.keyboard.press('h')
   const capture = () => page.evaluate(() => window.tourCameraCapture.frames)
   await expect
-    .poll(async () => (await capture()).some((frame) => frame.grimmel?.phase === 'impact'), { timeout: 15_000 })
+    .poll(async () => (await capture()).some((frame) => frame.grimmel?.phase === 'impact'), {
+      timeout: 15_000,
+    })
     .toBe(true)
 
   const frames = await capture()

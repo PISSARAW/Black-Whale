@@ -1965,10 +1965,15 @@ export function flashFor(cast: Cast, ship: Ship, world: TourWorld): TourFlash | 
     if (space && measured) {
       const yaw = cast.heading ?? 0
       return {
-        kind: 'lash', tierId: space.tierId,
-        at: [from[0] - Math.sin(yaw) * 0.56 - Math.cos(yaw) * 0.15,
-          from[1] - Math.cos(yaw) * 0.56 + Math.sin(yaw) * 0.15],
-        y: measured.floor + 1.34, from, colour: 0x66e8ad,
+        kind: 'lash',
+        tierId: space.tierId,
+        at: [
+          from[0] - Math.sin(yaw) * 0.56 - Math.cos(yaw) * 0.15,
+          from[1] - Math.cos(yaw) * 0.56 + Math.sin(yaw) * 0.15,
+        ],
+        y: measured.floor + 1.34,
+        from,
+        colour: 0x66e8ad,
       }
     }
   }

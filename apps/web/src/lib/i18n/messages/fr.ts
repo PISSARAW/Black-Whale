@@ -1218,8 +1218,7 @@ export const fr: Messages = {
           hours
             ? `L'écarlate s'éteint · ${Math.floor(hours)} h de vie consommées`
             : 'Yeux écarlates éteints',
-        zetsuForced: (seconds) =>
-          `Zetsu forcé · ${seconds} s`,
+        zetsuForced: (seconds) => `Zetsu forcé · ${seconds} s`,
         inForcedZetsu: (left) => `Rien ne sort · ${left} s de Zetsu forcé, Emperor Time compris`,
         emptied: (room, structures) =>
           structures

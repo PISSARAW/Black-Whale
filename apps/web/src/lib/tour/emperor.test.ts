@@ -51,7 +51,11 @@ describe('Emperor Time in Tour', () => {
   it('keeps the activation while a different Hatsu is equipped, and the ledger after release', () => {
     const started = toggle(EMPTY_WORLD, 0).world
     const equipped = activateTourWorld({
-      world: started, kind: 'healing', ship, position: [0, 0], spaceId: null,
+      world: started,
+      kind: 'healing',
+      ship,
+      position: [0, 0],
+      spaceId: null,
     })!
     expect(equipped.scarlet).toEqual(started.scarlet)
     const released = releaseTourWorld(equipped, undefined, 1750).world

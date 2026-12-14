@@ -49,20 +49,32 @@ interface RodSpec {
 export function chainLinkGeometry(THREE: Three, size: number): BufferGeometry {
   const width = 0.079 * size
   const side = 0.105 * size
-  const control = width * 4 / 3
+  const control = (width * 4) / 3
   const { Vector3 } = THREE
   const topLeft = new Vector3(-width, side, 0)
   const topRight = new Vector3(width, side, 0)
   const bottomLeft = new Vector3(-width, -side, 0)
   const bottomRight = new Vector3(width, -side, 0)
   const path = new THREE.CurvePath<import('three').Vector3>()
-  path.add(new THREE.CubicBezierCurve3(topLeft,
-    new Vector3(-width, side + control, 0), new Vector3(width, side + control, 0), topRight))
+  path.add(
+    new THREE.CubicBezierCurve3(
+      topLeft,
+      new Vector3(-width, side + control, 0),
+      new Vector3(width, side + control, 0),
+      topRight,
+    ),
+  )
   path.add(new THREE.LineCurve3(topRight, bottomRight))
-  path.add(new THREE.CubicBezierCurve3(bottomRight,
-    new Vector3(width, -side - control, 0), new Vector3(-width, -side - control, 0), bottomLeft))
+  path.add(
+    new THREE.CubicBezierCurve3(
+      bottomRight,
+      new Vector3(width, -side - control, 0),
+      new Vector3(-width, -side - control, 0),
+      bottomLeft,
+    ),
+  )
   path.add(new THREE.LineCurve3(bottomLeft, topLeft))
-  return new THREE.TubeGeometry(path, 30, 0.030 * size, 8, true)
+  return new THREE.TubeGeometry(path, 30, 0.03 * size, 8, true)
 }
 
 /**
@@ -124,7 +136,11 @@ export function tipKit(context: TipContext, group: Group = new context.THREE.Gro
       const shape = new THREE.Shape()
       draw(shape)
       const geometry = new THREE.ExtrudeGeometry(shape, {
-        depth, bevelEnabled: true, bevelSize: 0.022, bevelThickness: 0.022, bevelSegments: 2,
+        depth,
+        bevelEnabled: true,
+        bevelSize: 0.022,
+        bevelThickness: 0.022,
+        bevelSegments: 2,
       })
       geometry.rotateX(Math.PI / 2)
       geometry.translate(0, depth / 2, 0)

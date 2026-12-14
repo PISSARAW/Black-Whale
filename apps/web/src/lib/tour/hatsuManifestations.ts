@@ -24,7 +24,9 @@ const HELD_MODELS: Partial<Record<HatsuInteractionKind, Model>> = {
 }
 
 function hasDolphin(world: TourWorld): boolean {
-  return isTheVisitors(world.scarlet) && (world.holding === 'ability-loan' || world.book.loan !== null)
+  return (
+    isTheVisitors(world.scarlet) && (world.holding === 'ability-loan' || world.book.loan !== null)
+  )
 }
 function hasShownPredator(world: TourWorld): boolean {
   return world.holding === 'predator' && world.body.deduced.some((id) => id.startsWith('smoke:'))
@@ -34,7 +36,16 @@ function visitorModels(world: TourWorld): Model[] {
   return [
     ...(held ? [held] : []),
     ...(hasDolphin(world)
-      ? [{ id: 'dolphin', kind: 'dolphin' as const, size: 0.143, height: 1.3, carried: true, stage: world.book.loan ? 1 : 0 }]
+      ? [
+          {
+            id: 'dolphin',
+            kind: 'dolphin' as const,
+            size: 0.143,
+            height: 1.3,
+            carried: true,
+            stage: world.book.loan ? 1 : 0,
+          },
+        ]
       : []),
     ...(world.body.packed !== null
       ? [{ id: 'pain-packer', kind: 'pain-armour' as const, size: 1, height: 1.6, carried: true }]

@@ -1328,8 +1328,7 @@ export const en = {
           hours
             ? `The scarlet goes out · ${Math.floor(hours)} h of life spent`
             : 'Scarlet eyes off',
-        zetsuForced: (seconds: number) =>
-          `Forced Zetsu · ${seconds} s`,
+        zetsuForced: (seconds: number) => `Forced Zetsu · ${seconds} s`,
         inForcedZetsu: (left: number) =>
           `Nothing goes out · ${left} s of forced Zetsu, Emperor Time included`,
         emptied: (room: string, structures: number) =>

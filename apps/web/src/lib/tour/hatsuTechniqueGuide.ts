@@ -189,7 +189,8 @@ function abilityLoanGuide(context: GuideContext): HatsuTechniqueGuide {
   const abilityKind = world.book.open ?? world.book.pages[0] ?? null
   if (!abilityKind) return guide({ title: copy.title, status: copy.dolphinNeedsTheft })
   const ability = pageName(abilityKind)
-  if (!isTheVisitors(world.scarlet)) return guide({ title: copy.title, status: copy.dolphinNeedsEyes })
+  if (!isTheVisitors(world.scarlet))
+    return guide({ title: copy.title, status: copy.dolphinNeedsEyes })
   if (!world.book.loan) {
     return guide({ title: copy.title, status: copy.dolphinLoad(ability, control) })
   }

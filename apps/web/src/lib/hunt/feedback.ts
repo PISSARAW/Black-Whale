@@ -144,5 +144,7 @@ function footstepsIn(sensed: Sensed): HuntFeedback['footsteps'] {
   const gap = Math.hypot(sensed.hunterAt[0] - sensed.at[0], sensed.hunterAt[1] - sensed.at[1])
   const muffle = sensed.earshot === 'adjacent' ? THROUGH_A_WALL : 1
   const nearness = Math.max(0, 1 - gap / (HEARING_RANGE * (sensed.hearing ?? 1))) * muffle
-  return nearness > 0.05 ? { bearing: heading, nearness, ...(sensed.receding ? { receding: true } : {}) } : null
+  return nearness > 0.05
+    ? { bearing: heading, nearness, ...(sensed.receding ? { receding: true } : {}) }
+    : null
 }

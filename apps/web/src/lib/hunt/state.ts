@@ -49,12 +49,7 @@ import {
   type HuntVow,
   type WoundedLimb,
 } from './nen/advanced'
-import {
-  DEFAULT_HUNT_HATSU,
-  initialHatsu,
-  type HuntHatsuId,
-  type HuntHatsuState,
-} from './hatsu'
+import { DEFAULT_HUNT_HATSU, initialHatsu, type HuntHatsuId, type HuntHatsuState } from './hatsu'
 import type { ArenaHandoffResult } from '../arena/bridge'
 import { accountAction } from './auraSpend'
 import { resolveArenaDuel } from './arenaOutcome'

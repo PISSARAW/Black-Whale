@@ -2147,7 +2147,10 @@ describe('taking a technique off the ship', () => {
     expect(called.report.kind).toBe('dial-read')
     expect(called.world.solids[solidA.id]?.pocketed).toBe(true)
     const unpacked = performTourCast({
-      ...cast, targetSolidId: null, world: called.world, hand: 'second',
+      ...cast,
+      targetSolidId: null,
+      world: called.world,
+      hand: 'second',
     })!.result
     expect(unpacked.report.kind).toBe('unwrapped')
     expect(unpacked.world.solids[solidA.id]?.pocketed).toBe(false)
@@ -2238,7 +2241,13 @@ describe('taking a technique off the ship', () => {
     const scarlet = door(EMPTY_WORLD, 'scarlet', null).world
     const loaded: TourWorld = {
       ...scarlet,
-      book: { ...scarlet.book, open: 'scout', pages: ['scout'], stolenFrom: 'sayird', loan: 'scout' },
+      book: {
+        ...scarlet.book,
+        open: 'scout',
+        pages: ['scout'],
+        stolenFrom: 'sayird',
+        loan: 'scout',
+      },
     }
     expect(door(loaded, 'scarlet', null).report).toEqual({ kind: 'dolphin-loaded' })
     const spent = spendPage(loaded, 'scout')

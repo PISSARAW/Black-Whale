@@ -30,19 +30,20 @@ export class ChainAuraView {
     geometry.setAttribute('position', vertices.setUsage(THREE.DynamicDrawUsage))
     geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
     geometry.setIndex(indices)
-    const material = (radial: boolean) => new THREE.ShaderMaterial({
-      uniforms: {
-        time: { value: 0 },
-        tint: { value: new THREE.Color() },
-        strength: { value: 0 },
-      },
-      vertexShader: `
+    const material = (radial: boolean) =>
+      new THREE.ShaderMaterial({
+        uniforms: {
+          time: { value: 0 },
+          tint: { value: new THREE.Color() },
+          strength: { value: 0 },
+        },
+        vertexShader: `
         varying vec2 point;
         void main() {
           point = uv;
           gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
         }`,
-      fragmentShader: `
+        fragmentShader: `
         varying vec2 point;
         uniform float time;
         uniform vec3 tint;
@@ -62,12 +63,12 @@ export class ChainAuraView {
           float opacity = fade * ${radial ? '.22' : '.20'} + rim * ${radial ? '.23' : '.07'};
           gl_FragColor = vec4(tint, opacity * edgeFade * strength * envelope);
         }`,
-      transparent: true,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-      blending: THREE.AdditiveBlending,
-      toneMapped: false,
-    })
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        toneMapped: false,
+      })
     this.ribbon = new THREE.Mesh(geometry, material(false))
     this.ribbon.frustumCulled = false
     this.halo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material(true))
@@ -77,8 +78,15 @@ export class ChainAuraView {
   }
 
   update(
-    camera: Three.Camera, hand: Three.Vector3, tip: Three.Vector3,
-    sag: number, stage: number, age: number, seconds: number, emperor: boolean, calm: boolean,
+    camera: Three.Camera,
+    hand: Three.Vector3,
+    tip: Three.Vector3,
+    sag: number,
+    stage: number,
+    age: number,
+    seconds: number,
+    emperor: boolean,
+    calm: boolean,
   ) {
     const active = Number.isFinite(age)
     const strength = active ? Math.min(1, Math.max(0, 1.3 - age * 0.8)) : stage === 3 ? 0.25 : 0.12
@@ -98,14 +106,24 @@ export class ChainAuraView {
       const x = hand.x + tip.x * t
       const y = hand.y + tip.y * t - Math.sin(Math.PI * t) * sag
       const z = hand.z + tip.z * t
-      const width = (active ? .065 : .032) * (0.30 + 0.7 * Math.sin(Math.PI * t))
-      points.setXYZ(i * 2, x - this.right.x * width, y - this.right.y * width, z - this.right.z * width)
-      points.setXYZ(i * 2 + 1, x + this.right.x * width, y + this.right.y * width, z + this.right.z * width)
+      const width = (active ? 0.065 : 0.032) * (0.3 + 0.7 * Math.sin(Math.PI * t))
+      points.setXYZ(
+        i * 2,
+        x - this.right.x * width,
+        y - this.right.y * width,
+        z - this.right.z * width,
+      )
+      points.setXYZ(
+        i * 2 + 1,
+        x + this.right.x * width,
+        y + this.right.y * width,
+        z + this.right.z * width,
+      )
     }
     points.needsUpdate = true
     this.halo.position.copy(hand).add(tip)
     this.halo.quaternion.copy(camera.quaternion)
-    this.halo.scale.setScalar(stage === 3 && active ? 0.63 : active ? 0.40 : 0.27)
+    this.halo.scale.setScalar(stage === 3 && active ? 0.63 : active ? 0.4 : 0.27)
   }
 
   hide() {

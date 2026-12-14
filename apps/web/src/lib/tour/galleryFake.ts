@@ -32,7 +32,5 @@ export function galleryFakeTouch(
   return closest
 }
 
-export const galleryFakeCanCloseBook = (
-  holding: string | null,
-  bookmark: string | null,
-): boolean => holding !== 'theft' && (holding !== 'bookmark' || bookmark === 'clone')
+export const galleryFakeCanCloseBook = (holding: string | null, bookmark: string | null): boolean =>
+  holding !== 'theft' && (holding !== 'bookmark' || bookmark === 'clone')

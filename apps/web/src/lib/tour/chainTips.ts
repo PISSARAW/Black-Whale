@@ -58,18 +58,22 @@ function syringe(context: TipContext): Group {
   const seal = glow(0x415766, 1)
   kit.box([0.37, 0.02, 0.046], [0, 0.302, 1.26], seal)
   kit.box([0.046, 0.02, 0.44], [0, 0.304, 1.26], seal)
-  const dolphin = kit.flat((shape) => {
-    shape.moveTo(-0.2, 1.60)
-    shape.quadraticCurveTo(-0.24, 1.29, -0.02, 1.16)
-    shape.quadraticCurveTo(0.06, 1.02, 0.20, 1.04)
-    shape.lineTo(0.13, 1.12)
-    shape.lineTo(0.26, 1.12)
-    shape.quadraticCurveTo(0.16, 1.25, 0.08, 1.22)
-    shape.quadraticCurveTo(-0.07, 1.32, -0.04, 1.45)
-    shape.lineTo(0.09, 1.52)
-    shape.lineTo(-0.01, 1.51)
-    shape.quadraticCurveTo(-0.08, 1.61, -0.2, 1.60)
-  }, 0.025, seal)
+  const dolphin = kit.flat(
+    (shape) => {
+      shape.moveTo(-0.2, 1.6)
+      shape.quadraticCurveTo(-0.24, 1.29, -0.02, 1.16)
+      shape.quadraticCurveTo(0.06, 1.02, 0.2, 1.04)
+      shape.lineTo(0.13, 1.12)
+      shape.lineTo(0.26, 1.12)
+      shape.quadraticCurveTo(0.16, 1.25, 0.08, 1.22)
+      shape.quadraticCurveTo(-0.07, 1.32, -0.04, 1.45)
+      shape.lineTo(0.09, 1.52)
+      shape.lineTo(-0.01, 1.51)
+      shape.quadraticCurveTo(-0.08, 1.61, -0.2, 1.6)
+    },
+    0.025,
+    seal,
+  )
   dolphin.position.y = context.size * 0.32
   kit.rod({ from: 2, to: 2.2, radius: [0.3, 0.07], material: steel })
   kit.rod({ from: 2.2, to: 3.25, radius: 0.03, material: steel })
@@ -97,7 +101,12 @@ function claw(context: TipContext): Group {
     0.14,
     chainMetal(context.THREE),
   )
-  kit.rod({ from: 0.27, to: 0.67, radius: [0.23, 0.29], material: chainMetal(context.THREE, 'fitting') })
+  kit.rod({
+    from: 0.27,
+    to: 0.67,
+    radius: [0.23, 0.29],
+    material: chainMetal(context.THREE, 'fitting'),
+  })
   kit.stud(0.07, 0.44, glow(CHAIN_SHADE, 1))
   return kit.group
 }
@@ -183,12 +192,16 @@ function blade(context: TipContext): Group {
     0.1,
     chainMetal(context.THREE),
   )
-  const ridge = kit.flat((shape) => {
-    shape.moveTo(0, 3.08)
-    shape.lineTo(-0.11, 1.65)
-    shape.lineTo(0.13, 1.57)
-    shape.closePath()
-  }, 0.015, shade)
+  const ridge = kit.flat(
+    (shape) => {
+      shape.moveTo(0, 3.08)
+      shape.lineTo(-0.11, 1.65)
+      shape.lineTo(0.13, 1.57)
+      shape.closePath()
+    },
+    0.015,
+    shade,
+  )
   ridge.position.y = context.size * 0.064
   kit.group.scale.setScalar(0.82)
   return kit.group

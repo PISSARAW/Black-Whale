@@ -1578,15 +1578,19 @@ function mendWhatWasHurt({ world, ship, input }: BodyCastContext): TourCastResul
     restored.push(id)
   }
   const healed = Math.min(world.body.injuries, enhanced ? 6 : 1)
-  const body = healed ? {
-    ...world.body,
-    injuries: world.body.injuries - healed,
-    availablePain: Math.max(0, world.body.availablePain - healed),
-  } : world.body
+  const body = healed
+    ? {
+        ...world.body,
+        injuries: world.body.injuries - healed,
+        availablePain: Math.max(0, world.body.availablePain - healed),
+      }
+    : world.body
   return {
     world: { ...world, solids, body },
     report: {
-      kind: 'mended', spaceId: input.standingIn, solids: restored.length,
+      kind: 'mended',
+      spaceId: input.standingIn,
+      solids: restored.length,
       ...(healed ? { healed } : {}),
       ...(restored.length ? { solidId: restored[0] } : {}),
     },
@@ -2246,7 +2250,9 @@ function pullBackTheBody(world: TourWorld): TourCastResult | null {
   if (!projection) return null
   const { spaceId } = projection
   const disturbed =
-    world.shut.includes(spaceId) || world.guarded.includes(spaceId) || world.emptied.includes(spaceId)
+    world.shut.includes(spaceId) ||
+    world.guarded.includes(spaceId) ||
+    world.emptied.includes(spaceId)
   return disturbed ? disturbTourProjection(world) : null
 }
 
@@ -2286,9 +2292,8 @@ function castWithoutARoom(
         report: { kind: 'eyes-out', hours: accounted.scarlet?.hours ?? 0 },
       }
     }
-    const accounted = world.scarlet && input.now !== undefined
-      ? accrueEmperorTime(world, input.now)
-      : world
+    const accounted =
+      world.scarlet && input.now !== undefined ? accrueEmperorTime(world, input.now) : world
     if (isTheVisitors(accounted.scarlet) && by)
       return { world: accounted, report: { kind: 'eyes-turned', by } }
     return {

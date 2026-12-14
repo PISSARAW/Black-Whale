@@ -7,8 +7,14 @@ export function buildGhostwriterApparition(THREE: typeof Three, glow: HumanFigur
   const sphere = new THREE.SphereGeometry(1, 24, 16)
 
   const volume = (
-    colour: number, x: number, y: number, depth: number,
-    width: number, height: number, thickness: number, tilt = 0,
+    colour: number,
+    x: number,
+    y: number,
+    depth: number,
+    width: number,
+    height: number,
+    thickness: number,
+    tilt = 0,
   ) => {
     const mesh = new THREE.Mesh(sphere, glow(colour, 1))
     mesh.position.set(x, y, depth)
@@ -30,21 +36,21 @@ export function buildGhostwriterApparition(THREE: typeof Three, glow: HumanFigur
     shape.moveTo(0, 0.99)
     shape.bezierCurveTo(-0.33, 1.08, -0.65, 1.02, -0.75, 0.72)
     shape.bezierCurveTo(-0.96, 0.56, -1.02, 0.12, -0.94, -0.43)
-    shape.bezierCurveTo(-0.90, -0.92, -0.47, -1.30, -0.08, -1.72)
-    shape.bezierCurveTo(0.10, -1.36, 0.75, -1.18, 0.91, -0.63)
+    shape.bezierCurveTo(-0.9, -0.92, -0.47, -1.3, -0.08, -1.72)
+    shape.bezierCurveTo(0.1, -1.36, 0.75, -1.18, 0.91, -0.63)
     shape.bezierCurveTo(1.09, -0.06, 0.94, 0.48, 0.76, 0.72)
-    shape.bezierCurveTo(0.58, 1.00, 0.32, 1.12, 0, 0.99)
+    shape.bezierCurveTo(0.58, 1.0, 0.32, 1.12, 0, 0.99)
   })
   for (const side of [-1, 1]) {
     const cheek = contour(0xb7a2d4, 0.09, (shape) => {
       shape.moveTo(0.67, 0.48)
-      shape.bezierCurveTo(1.12, 0.20, 0.94, -0.44, 0.82, -0.68)
-      shape.bezierCurveTo(0.66, -1.10, 0.29, -1.20, 0.14, -1.54)
-      shape.bezierCurveTo(0.20, -1.04, 0.47, -0.60, 0.37, -0.28)
+      shape.bezierCurveTo(1.12, 0.2, 0.94, -0.44, 0.82, -0.68)
+      shape.bezierCurveTo(0.66, -1.1, 0.29, -1.2, 0.14, -1.54)
+      shape.bezierCurveTo(0.2, -1.04, 0.47, -0.6, 0.37, -0.28)
       shape.bezierCurveTo(0.38, 0.04, 0.65, 0.18, 0.67, 0.48)
     })
     cheek.scale.x = side
-    volume(0x51436e, side * 0.40, 0.60, 0.13, 0.38, 0.31, 0.105, side * -0.35)
+    volume(0x51436e, side * 0.4, 0.6, 0.13, 0.38, 0.31, 0.105, side * -0.35)
     volume(0xa291ca, side * 0.413, 0.64, 0.214, 0.335, 0.248, 0.055, side * -0.42)
     const crease = contour(0x746095, 0.101, (shape) => {
       shape.moveTo(0.74, 0.26)
@@ -57,21 +63,37 @@ export function buildGhostwriterApparition(THREE: typeof Three, glow: HumanFigur
   }
   contour(0x584573, 0.33, (shape) => {
     shape.moveTo(-0.65, 0.18)
-    shape.bezierCurveTo(-0.40, 0.04, -0.30, 0.52, -0.13, 0.31)
-    shape.quadraticCurveTo(0, 0.10, 0.13, 0.31)
-    shape.bezierCurveTo(0.30, 0.52, 0.40, 0.04, 0.65, 0.18)
+    shape.bezierCurveTo(-0.4, 0.04, -0.3, 0.52, -0.13, 0.31)
+    shape.quadraticCurveTo(0, 0.1, 0.13, 0.31)
+    shape.bezierCurveTo(0.3, 0.52, 0.4, 0.04, 0.65, 0.18)
     shape.bezierCurveTo(0.43, -0.39, 0.31, -0.68, 0, -0.73)
     shape.bezierCurveTo(-0.31, -0.68, -0.43, -0.39, -0.65, 0.18)
   })
   volume(0x2d233b, 0, -0.18, 0.36, 0.48, 0.42, 0.042)
-  volume(0x526653, 0, -0.23, 0.406, 0.30, 0.15, 0.018)
+  volume(0x526653, 0, -0.23, 0.406, 0.3, 0.15, 0.018)
   for (let i = -4; i <= 4; i += 1) {
     const edge = Math.abs(i) / 4
     const enamel = edge < 0.75 ? 0xf0e3e2 : 0xd7c8db
-    volume(enamel, i * 0.089, 0.07 - edge * edge * 0.099, 0.419,
-      0.039, 0.113 - edge * 0.041, 0.028, -i * 0.054)
-    volume(enamel, i * 0.076, -0.44 + edge * edge * 0.11, 0.421,
-      0.034, 0.087 - edge * 0.027, 0.026, i * 0.05)
+    volume(
+      enamel,
+      i * 0.089,
+      0.07 - edge * edge * 0.099,
+      0.419,
+      0.039,
+      0.113 - edge * 0.041,
+      0.028,
+      -i * 0.054,
+    )
+    volume(
+      enamel,
+      i * 0.076,
+      -0.44 + edge * edge * 0.11,
+      0.421,
+      0.034,
+      0.087 - edge * 0.027,
+      0.026,
+      i * 0.05,
+    )
   }
 
   const auraMaterial = new THREE.ShaderMaterial({

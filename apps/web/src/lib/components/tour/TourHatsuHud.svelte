@@ -844,7 +844,7 @@
     if (world.scarlet) {
       rows.push({
         label: held.scarlet,
-        value: `${Math.floor(world.scarlet.by ? world.scarlet.hours : world.emperorLifeHours ?? world.scarlet.hours)} h${
+        value: `${Math.floor(world.scarlet.by ? world.scarlet.hours : (world.emperorLifeHours ?? world.scarlet.hours))} h${
           world.scarlet.by ? ` · ${personName(world.scarlet.by)}` : ''
         }`,
       })

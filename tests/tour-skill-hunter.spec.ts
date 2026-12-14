@@ -35,9 +35,7 @@ test('Skill Hunter opens and Double Face places its ribbon before turning to the
   await select('indoor-fish')
   await expect.poll(book).toBeUndefined()
   await page.keyboard.press('h')
-  await page.waitForFunction(
-    () => Boolean(window.tourCameraCapture.current?.fishRooms?.length),
-  )
+  await page.waitForFunction(() => Boolean(window.tourCameraCapture.current?.fishRooms?.length))
 
   await page.keyboard.press('b')
   await expect.poll(book).toMatchObject({ coverOpen: 1, open: 'surveillance' })
@@ -90,15 +88,25 @@ test('Double Face reopens in POV and teleports while Indoor Fish remains active'
   )
   await engageTourCamera(page)
   await page.keyboard.press('t')
-  await page.waitForFunction(() => window.tourCameraCapture.current?.skillHunter?.ribbon === 'placed')
+  await page.waitForFunction(
+    () => window.tourCameraCapture.current?.skillHunter?.ribbon === 'placed',
+  )
 
   const face = async (target: number) => {
-    await page.evaluate(({ target, sensitivity }) => {
-      const yaw = window.tourCameraCapture.current!.yaw
-      document.querySelector('#tour-stage-container canvas')!.dispatchEvent(
-        new MouseEvent('mousemove', { bubbles: true, movementX: Math.round((yaw - target) / sensitivity) }),
-      )
-    }, { target, sensitivity: LOOK_SENSITIVITY })
+    await page.evaluate(
+      ({ target, sensitivity }) => {
+        const yaw = window.tourCameraCapture.current!.yaw
+        document
+          .querySelector('#tour-stage-container canvas')!
+          .dispatchEvent(
+            new MouseEvent('mousemove', {
+              bubbles: true,
+              movementX: Math.round((yaw - target) / sensitivity),
+            }),
+          )
+      },
+      { target, sensitivity: LOOK_SENSITIVITY },
+    )
     await page.waitForFunction(
       (yaw) => Math.abs((window.tourCameraCapture.current?.yaw ?? Infinity) - yaw) < 0.01,
       target,
@@ -110,7 +118,10 @@ test('Double Face reopens in POV and teleports while Indoor Fish remains active'
   })
   await page.waitForFunction(() => !window.tourCameraCapture.current?.skillHunter)
   await page.keyboard.press('h')
-  await page.waitForFunction((room) => window.tourCameraCapture.current?.fishRooms?.includes(room), banquet)
+  await page.waitForFunction(
+    (room) => window.tourCameraCapture.current?.fishRooms?.includes(room),
+    banquet,
+  )
   const fishCast = await page.evaluate(() => window.tourCameraCapture.frames.length - 1)
 
   await page.keyboard.press('b')
@@ -119,30 +130,38 @@ test('Double Face reopens in POV and teleports while Indoor Fish remains active'
     return book?.open === 'teleport' && book.coverOpen === 1 && book.ribbon === 'hidden'
   })
   await page.keyboard.press('b')
-  await page.waitForFunction(() => window.tourCameraCapture.current?.skillHunter?.ribbon === 'in-hand')
+  await page.waitForFunction(
+    () => window.tourCameraCapture.current?.skillHunter?.ribbon === 'in-hand',
+  )
   await page.waitForFunction(() => {
     const book = window.tourCameraCapture.current?.skillHunter
     return book?.bookmark === 'devour' && book.ribbon === 'placed' && !book.turning
   })
   await face(0)
   await page.keyboard.press('Shift+h')
-  await page.waitForFunction(
-    () => window.tourCameraCapture.current?.fishRooms?.includes('tier-1-banquet-side-room-port'),
+  await page.waitForFunction(() =>
+    window.tourCameraCapture.current?.fishRooms?.includes('tier-1-banquet-side-room-port'),
   )
   await page.keyboard.press('h')
   await page.waitForFunction((room) => {
     const frame = window.tourCameraCapture.current
     return frame?.spaceId && frame.spaceId !== room && frame.fishRooms?.includes(room)
   }, banquet)
-  const stayedActive = await page.evaluate(({ fishCast, banquet }) =>
-    window.tourCameraCapture.frames.slice(fishCast).every((frame) => frame.fishRooms?.includes(banquet)),
+  const stayedActive = await page.evaluate(
+    ({ fishCast, banquet }) =>
+      window.tourCameraCapture.frames
+        .slice(fishCast)
+        .every((frame) => frame.fishRooms?.includes(banquet)),
     { fishCast, banquet },
   )
   expect(stayedActive).toBe(true)
   await page.mouse.up()
 })
 
-test('Gallery Fake waits for the left-hand contact before creating a copy', async ({ page, isMobile }) => {
+test('Gallery Fake waits for the left-hand contact before creating a copy', async ({
+  page,
+  isMobile,
+}) => {
   test.skip(isMobile, 'This scenario aims and casts with the desktop controls.')
   test.slow()
   await installTourCameraCapture(page)
@@ -152,15 +171,25 @@ test('Gallery Fake waits for the left-hand contact before creating a copy', asyn
   )
   await engageTourCamera(page)
   await page.keyboard.press('t')
-  await page.waitForFunction(() => window.tourCameraCapture.current?.skillHunter?.ribbon === 'placed')
+  await page.waitForFunction(
+    () => window.tourCameraCapture.current?.skillHunter?.ribbon === 'placed',
+  )
   const face = async (target: number) => {
-    await page.evaluate(({ target, sensitivity }) => {
-      const { yaw } = window.tourCameraCapture.current!
-      const delta = Math.atan2(Math.sin(target - yaw), Math.cos(target - yaw))
-      document.querySelector('#tour-stage-container canvas')!.dispatchEvent(
-        new MouseEvent('mousemove', { bubbles: true, movementX: Math.round(-delta / sensitivity) }),
-      )
-    }, { target, sensitivity: LOOK_SENSITIVITY })
+    await page.evaluate(
+      ({ target, sensitivity }) => {
+        const { yaw } = window.tourCameraCapture.current!
+        const delta = Math.atan2(Math.sin(target - yaw), Math.cos(target - yaw))
+        document
+          .querySelector('#tour-stage-container canvas')!
+          .dispatchEvent(
+            new MouseEvent('mousemove', {
+              bubbles: true,
+              movementX: Math.round(-delta / sensitivity),
+            }),
+          )
+      },
+      { target, sensitivity: LOOK_SENSITIVITY },
+    )
     await page.waitForFunction((target) => {
       const delta = (window.tourCameraCapture.current?.yaw ?? 0) - target
       return Math.abs(Math.atan2(Math.sin(delta), Math.cos(delta))) < 0.02
@@ -173,22 +202,34 @@ test('Gallery Fake waits for the left-hand contact before creating a copy', asyn
     return book?.bookmark === 'clone' && book.ribbon === 'placed' && !book.turning
   })
   await page.keyboard.press('Shift+h')
-  await expect(page.getByText('Get close enough to touch the original with your left hand.').first()).toBeVisible()
-  await walkTour(page, [{ label: 'touching distance from the counter', at: [-150.65, 9.3], tolerance: 0.085 }])
+  await expect(
+    page.getByText('Get close enough to touch the original with your left hand.').first(),
+  ).toBeVisible()
+  await walkTour(page, [
+    { label: 'touching distance from the counter', at: [-150.65, 9.3], tolerance: 0.085 },
+  ])
   await face(Math.PI / 2)
   await page.keyboard.press('Shift+h')
-  await page.waitForFunction(() => {
-    const frame = window.tourCameraCapture.current
-    return frame?.galleryFake === 'contact' && frame.galleryCopyCount === 1
-  }, undefined, { timeout: 8_000 })
+  await page.waitForFunction(
+    () => {
+      const frame = window.tourCameraCapture.current
+      return frame?.galleryFake === 'contact' && frame.galleryCopyCount === 1
+    },
+    undefined,
+    { timeout: 8_000 },
+  )
   const order = await page.evaluate(() => {
     const frames = window.tourCameraCapture.frames
     return {
-      closedBeforeCopy: frames.some((frame) =>
-        frame.galleryFake === 'reaching' && frame.skillHunter?.coverOpen === 0 && !frame.galleryCopyCount,
+      closedBeforeCopy: frames.some(
+        (frame) =>
+          frame.galleryFake === 'reaching' &&
+          frame.skillHunter?.coverOpen === 0 &&
+          !frame.galleryCopyCount,
       ),
-      copiedBeforeContact: frames.some((frame) =>
-        ['closing', 'reaching'].includes(frame.galleryFake ?? '') && !!frame.galleryCopyCount,
+      copiedBeforeContact: frames.some(
+        (frame) =>
+          ['closing', 'reaching'].includes(frame.galleryFake ?? '') && !!frame.galleryCopyCount,
       ),
     }
   })
@@ -347,18 +388,30 @@ test('Lovely Ghostwriter writes all four lines from the bookmarked page in POV',
     return book?.bookmark === 'prophecy' && book.ribbon === 'placed' && !book.turning
   })
 
-  await page.evaluate(({ target, sensitivity }) => {
-    const yaw = window.tourCameraCapture.current!.yaw
-    document.querySelector('#tour-stage-container canvas')!.dispatchEvent(
-      new MouseEvent('mousemove', { bubbles: true, movementX: Math.round((yaw - target) / sensitivity) }),
-    )
-  }, { target: 0.313, sensitivity: LOOK_SENSITIVITY })
-  await page.waitForFunction(() => Math.abs((window.tourCameraCapture.current?.yaw ?? 0) - 0.313) < 0.01)
+  await page.evaluate(
+    ({ target, sensitivity }) => {
+      const yaw = window.tourCameraCapture.current!.yaw
+      document
+        .querySelector('#tour-stage-container canvas')!
+        .dispatchEvent(
+          new MouseEvent('mousemove', {
+            bubbles: true,
+            movementX: Math.round((yaw - target) / sensitivity),
+          }),
+        )
+    },
+    { target: 0.313, sensitivity: LOOK_SENSITIVITY },
+  )
+  await page.waitForFunction(
+    () => Math.abs((window.tourCameraCapture.current?.yaw ?? 0) - 0.313) < 0.01,
+  )
   await page.keyboard.press('Shift+h')
   await page.waitForFunction(() => window.tourCameraCapture.current?.ghostwriter?.written === 4)
-  const writing = await page.evaluate(() => window.tourCameraCapture.frames.flatMap((frame) =>
-    frame.ghostwriter ? [frame.ghostwriter.written] : [],
-  ))
+  const writing = await page.evaluate(() =>
+    window.tourCameraCapture.frames.flatMap((frame) =>
+      frame.ghostwriter ? [frame.ghostwriter.written] : [],
+    ),
+  )
   expect([...new Set(writing)]).toEqual([0, 1, 2, 3, 4])
   await page.mouse.up()
 })

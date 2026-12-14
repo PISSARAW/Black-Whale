@@ -60,7 +60,12 @@ interface BodyContext {
   /** The aura each body is carrying, as the conduct decided it. */
   auraFor: (post: Post) => 'ten' | 'ren' | 'zetsu' | null
   /** The visitor's book, for checking if a stolen ability is held. */
-  book: { open: string | null; pages: string[]; stolenFrom?: string | null; stolenTechnique?: string | null } | null
+  book: {
+    open: string | null
+    pages: string[]
+    stolenFrom?: string | null
+    stolenTechnique?: string | null
+  } | null
   /**
    * Whether continuous matter joins the visitor to a point on this deck.
    *
@@ -176,7 +181,9 @@ export class TourBodyView {
     Object.fromEntries(this.bodies.holds.map((hold) => [hold.characterId, hold.mark])),
   )
 
-  jailedId = $derived(this.bodies.holds.find((hold) => hold.kind === 'chain-bind')?.characterId ?? null)
+  jailedId = $derived(
+    this.bodies.holds.find((hold) => hold.kind === 'chain-bind')?.characterId ?? null,
+  )
 
   castHolds = $derived({
     holds: this.marks,
@@ -241,8 +248,10 @@ export class TourBodyView {
       this.options.exchangeHands(result)
       return true
     }
-    if (result.outcome === 'stolen' ||
-      (result.outcome === 'held' && (result.kind === 'chain-bind' || result.kind === 'heart-vow'))) {
+    if (
+      result.outcome === 'stolen' ||
+      (result.outcome === 'held' && (result.kind === 'chain-bind' || result.kind === 'heart-vow'))
+    ) {
       this.options.sendChain(result.characterId, result.kind)
       return true
     }
@@ -255,8 +264,10 @@ export class TourBodyView {
     const person = this.aimed
     if (!person || person.member.characterId !== characterId) return false
     const result = this.preview(now)
-    if (result.outcome !== 'stolen' &&
-      !(result.outcome === 'held' && (result.kind === 'chain-bind' || result.kind === 'heart-vow')))
+    if (
+      result.outcome !== 'stolen' &&
+      !(result.outcome === 'held' && (result.kind === 'chain-bind' || result.kind === 'heart-vow'))
+    )
       return false
     this.settle(result, person)
     this.options.report(result)

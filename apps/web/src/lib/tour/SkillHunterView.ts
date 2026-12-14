@@ -5,7 +5,12 @@ import type { HumanFigureBuild } from './humanFigure'
 import { ChrolloViewArms, TOUR_HAND_LAYER } from './ChrolloViewArms'
 import type { LimbChain } from './humanLimbReach'
 import { BOOKMARK_RIBBON } from './apparitions'
-import { paintSkillHunterCover, paintSkillHunterPage, SKILL_HUNTER_COVER, SKILL_HUNTER_PAPER } from './skillHunterArtwork'
+import {
+  paintSkillHunterCover,
+  paintSkillHunterPage,
+  SKILL_HUNTER_COVER,
+  SKILL_HUNTER_PAPER,
+} from './skillHunterArtwork'
 
 type BookMode = 'theft' | 'bookmark'
 type Page = NonNullable<TourBook['open']>
@@ -103,7 +108,7 @@ export class SkillHunterView {
         0.017,
         sign * (PAGE_WIDTH / 2 + 0.008),
         0,
-        -0.030,
+        -0.03,
       )
       this.box(
         side,
@@ -131,8 +136,16 @@ export class SkillHunterView {
     this.bookmarkCard.name = 'double-face-bookmark'
     this.book.add(this.bookmarkCard)
     const gold = this.material(BOOKMARK_RIBBON)
-    this.box(this.bookmarkCard, gold, BOOKMARK_WIDTH, BOOKMARK_HEIGHT, 0.004,
-      0, -BOOKMARK_HEIGHT / 2, 0)
+    this.box(
+      this.bookmarkCard,
+      gold,
+      BOOKMARK_WIDTH,
+      BOOKMARK_HEIGHT,
+      0.004,
+      0,
+      -BOOKMARK_HEIGHT / 2,
+      0,
+    )
 
     this.arms = new ChrolloViewArms(THREE, this.root, glow)
     this.root.traverse((part) => part.layers.set(TOUR_HAND_LAYER))
@@ -176,8 +189,10 @@ export class SkillHunterView {
     const coverOpen = ease((age - COVER_START) / (OPEN_SECONDS - COVER_START)) * (1 - stowed)
     const pinAge = mode === 'bookmark' && state.bookmark ? time - this.sincePlaced : -Infinity
     const turning = clamp((pinAge - TURN_START) / TURN_SECONDS)
-    const leafTilt = calm ? 0 : ease((pinAge - TURN_START + 0.28) / 0.42) *
-      (1 - ease((pinAge - TURN_START - TURN_SECONDS + 0.08) / 0.49))
+    const leafTilt = calm
+      ? 0
+      : ease((pinAge - TURN_START + 0.28) / 0.42) *
+        (1 - ease((pinAge - TURN_START - TURN_SECONDS + 0.08) / 0.49))
     const bringingRibbon = pinAge >= 0 && pinAge < RIBBON_CONTACT
     const ribbonPlaced = pinAge >= RIBBON_CONTACT
     const close = calm ? 0 : ease(pinAge / 0.4) * (1 - ease((pinAge - TURN_START) / 0.78))
@@ -312,11 +327,7 @@ export class SkillHunterView {
     canvas.height = 564
     const brush = canvas.getContext('2d')!
     if (page === 'cover') paintSkillHunterCover(brush)
-    else paintSkillHunterPage(
-      brush,
-      page ? this.options.nameOf(page) : '',
-      page,
-    )
+    else paintSkillHunterPage(brush, page ? this.options.nameOf(page) : '', page)
     texture = new this.options.THREE.CanvasTexture(canvas)
     texture.colorSpace = this.options.THREE.SRGBColorSpace
     this.textures.set(page, texture)

@@ -172,7 +172,12 @@ export interface ReachInput {
   /** The aura it is currently carrying, from `cast/nen.ts`. */
   aura: 'ten' | 'ren' | 'zetsu' | null
   /** The visitor's book, for checking if a stolen ability is held. */
-  book: { open: string | null; pages: string[]; stolenFrom?: string | null; stolenTechnique?: string | null } | null
+  book: {
+    open: string | null
+    pages: string[]
+    stolenFrom?: string | null
+    stolenTechnique?: string | null
+  } | null
   /**
    * Whether this body is currently answering the visitor.
    *
@@ -334,7 +339,7 @@ const CONDITIONS: Partial<Record<BodyKind, (input: ReachInput) => ReachRefusal |
   // The vow. Kurapika's chain closes on the Troupe and, if he turned it on
   // anyone else, on his own heart — so the walk refuses rather than performs.
   'chain-bind': (input) => (input.dossier?.factionId === CHAIN_JAIL_FACTION ? null : 'oath'),
-  'heart-vow': (input) => input.emperorTime ? null : 'emperor-time',
+  'heart-vow': (input) => (input.emperorTime ? null : 'emperor-time'),
 
   // Theta fires to see whether a student can hold Zetsu under pressure. There
   // is nothing to test on somebody the archive gives no aura to, and inventing

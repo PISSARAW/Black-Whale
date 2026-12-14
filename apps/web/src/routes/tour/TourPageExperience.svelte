@@ -72,7 +72,7 @@
   import { blindWallReasons, declaredDoorReasons } from '$lib/tour/pageTargets'
   import { TourKeyboardController } from '$lib/tour/pageKeyboard'
   import { examine, type Exhibit } from '$lib/tour/exhibit'
-  import { accrueEmperorTime, isTheVisitors } from '$lib/tour/emperor'
+  import { accrueEmperorTime, isTheVisitors, settleEmperorLifespan } from '$lib/tour/emperor'
   import { loadTourEmperorHours, saveTourEmperorHours } from '$lib/nen/persistence'
   import { scarletWashOf, TourWorldTicker } from '$lib/tour/pageWorldTicker'
   import {
@@ -430,13 +430,7 @@
   const worldAccess = { read: () => world, update: (next: TourWorld) => (world = next) }
   function updateWorld(next: TourWorld) {
     // Leaving the technique settles its elapsed cost before replacing the world.
-    const leavingEmperor = isTheVisitors(world.scarlet) && !isTheVisitors(next.scarlet)
-    const previousLife =
-      (leavingEmperor ? accrueEmperorTime(world, Date.now()) : world).emperorLifeHours ?? 0
-    const settled =
-      previousLife > (next.emperorLifeHours ?? 0)
-        ? { ...next, emperorLifeHours: previousLife }
-        : next
+    const settled = settleEmperorLifespan(world, next, Date.now())
     if (world.book.stolenFrom && !settled.book.stolenFrom)
       bodyView.releaseDrainedBody(world.book.stolenFrom)
     if (laplace.phase === 'idle' && settled.emperorLifeHours !== world.emperorLifeHours)

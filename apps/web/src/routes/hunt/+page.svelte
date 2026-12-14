@@ -469,10 +469,14 @@
       position[1] === player.position[1] &&
       heading === player.heading &&
       spaceId === player.spaceId &&
-      player.atRest === !moving && player.running === (running && moving)
+      player.atRest === !moving &&
+      player.running === (running && moving)
     )
       return
-    send({ type: 'WALKED', player: { position, heading, spaceId, atRest: !moving, running: running && moving } })
+    send({
+      type: 'WALKED',
+      player: { position, heading, spaceId, atRest: !moving, running: running && moving },
+    })
   }
 
   onMount(() => {

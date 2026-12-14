@@ -17,7 +17,12 @@ export const BREAK_AWAY_AFTER = 3
 
 /** Whether the attempt is going unseen this tick. */
 export function slippingAway(state: DuelState): boolean {
-  return state.escapeAllowed !== false && state.player.zetsu && !state.hunter.gyo && state.hunter.ko === null
+  return (
+    state.escapeAllowed !== false &&
+    state.player.zetsu &&
+    !state.hunter.gyo &&
+    state.hunter.ko === null
+  )
 }
 
 export function tickDisengage(state: DuelState, dt: number): DuelState {

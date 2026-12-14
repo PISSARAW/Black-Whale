@@ -199,7 +199,10 @@ function secondaryKey(profile: HatsuProfile): HatsuKey | null {
   if (TAKES_ORDERS.has(profile.kind)) {
     return { key: 'H 2', action: orderedAction(profile.kind), click: false }
   }
-  if (worksOnTheBody(profile) && (aimsAtSolids(profile) || profile.kind === 'heart-vow' || profile.kind === 'healing')) {
+  if (
+    worksOnTheBody(profile) &&
+    (aimsAtSolids(profile) || profile.kind === 'heart-vow' || profile.kind === 'healing')
+  ) {
     return { key: 'H 2', action: 'castOnSelfInstead', click: false }
   }
   return null

@@ -160,7 +160,8 @@
 
   // The technique is read in the visitor's language; the id, kind and colour
   // the branches below dispatch on are untouched by the overlay.
-  $: tourOwnsScarlet = $activeHatsu?.kind === 'scarlet' && /(?:^|\/)tour\/?$/.test($page.url.pathname)
+  $: tourOwnsScarlet =
+    $activeHatsu?.kind === 'scarlet' && /(?:^|\/)tour\/?$/.test($page.url.pathname)
   $: profile = $activeHatsu && !tourOwnsScarlet ? localizeHatsu($activeHatsu, $locale) : null
   $: visualSignature = profile
     ? { ...visualSignatureFor(profile), manifestation: manifestationFor(profile, $locale) }

@@ -20,7 +20,11 @@ export function chainMetal(THREE: typeof Three, finish: Finish = 'silver') {
   if (cached) return cached
 
   if (finish === 'pendulum-outline') {
-    const outline = new THREE.MeshBasicMaterial({ color: 0x394251, side: THREE.BackSide, toneMapped: false })
+    const outline = new THREE.MeshBasicMaterial({
+      color: 0x394251,
+      side: THREE.BackSide,
+      toneMapped: false,
+    })
     materials.set(finish, outline)
     return outline
   }
@@ -39,18 +43,20 @@ export function chainMetal(THREE: typeof Three, finish: Finish = 'silver') {
       const curve = upper - 0.27 + 0.24 * z
       const narrowReflection = Math.exp(-155 * curve * curve) * clamp(0.94 - x * 0.65)
       const moon = Math.hypot((x + 0.13) * 1.02, (y - 0.37) * 1.36)
-      const crescent = Math.exp(-258 * (moon - 0.60) ** 2) * clamp((0.52 - y) * 3)
+      const crescent = Math.exp(-258 * (moon - 0.6) ** 2) * clamp((0.52 - y) * 3)
       const pin = Math.exp(-44 * ((x + 0.33) ** 2 + (y - 0.43) ** 2))
       const rim = (1 - z) ** 4
       const diffuse = pendulum
         ? 0.26 + 0.72 * sky + 0.3 * z
-        : (0.66 + 0.30 * sky + 0.12 * z) * (1 - rim * 0.29)
+        : (0.66 + 0.3 * sky + 0.12 * z) * (1 - rim * 0.29)
       const shine = pendulum
         ? clamp(crescent * 0.91 + pin * 0.78 + 0.21 * rim)
         : clamp(narrowReflection * 0.43 + pin * 0.46 + 0.11 * rim)
       const i = (row * size + col) * 4
       for (let channel = 0; channel < 3; channel++) {
-        pixels[i + channel] = Math.round(Math.min(255, base[channel] * diffuse * (1 - shine) + 253 * shine))
+        pixels[i + channel] = Math.round(
+          Math.min(255, base[channel] * diffuse * (1 - shine) + 253 * shine),
+        )
       }
       pixels[i + 3] = 255
     }

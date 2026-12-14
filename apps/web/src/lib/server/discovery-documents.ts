@@ -16,7 +16,7 @@ import chapters from '../../../../../data/chapters/chapters.json'
 import characters from '../../../../../data/characters/characters.json'
 import events from '../../../../../data/events/events.json'
 
-const chapterNumbers = chapters.map(({ number }) => number)
+const chapterNumbers = [...chapters.map(({ number }) => number), ...voyageNotes.keys()]
 const firstChapter = Math.min(...chapterNumbers)
 export const latestDiscoveryChapter = Math.max(...chapterNumbers)
 
@@ -171,11 +171,11 @@ function dossierSection(title: string, dossiers: Dossier[], locale: Locale): str
   return `## ${title} (${dossiers.length})\n\n${entries.join('\n')}`
 }
 
-function voyageSection(locale: Locale) {
+function voyageSection(locale: Locale, limit?: number) {
   const title = locale === 'fr' ? 'Chapitres du Black Whale' : 'Black Whale chapter guide'
   const label = locale === 'fr' ? 'Chapitre ' : 'Chapter '
   const entries = Array.from(
-    voyageNotes,
+    [...voyageNotes].filter(([number]) => limit === undefined || number <= limit),
     ([number, note]) =>
       '- ' +
       markdownLink(label + number, localizedUrl('/chapters/' + number, locale)) +
@@ -198,7 +198,12 @@ function filmSection(locale: Locale): string {
 export const discoveryGuides = { en: guide('en'), fr: guide('fr') }
 const fullDocuments = new Map<Locale, string>()
 
-export function fullDiscoveryDocument(locale: Locale): string {
+export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
+  // Profiles and films can describe later events. A partial guide contains only
+  // chapter-scoped text and never reads from or writes to the full-document cache.
+  if (limit !== undefined && limit < latestDiscoveryChapter) {
+    return '# ' + SITE_NAME + '\n\n' + voyageSection(locale, limit) + '\n'
+  }
   const cached = fullDocuments.get(locale)
   if (cached) return cached
 
@@ -206,7 +211,7 @@ export function fullDiscoveryDocument(locale: Locale): string {
   const document =
     [
       discoveryGuides[locale].trimEnd(),
-      voyageSection(locale),
+      voyageSection(locale, limit),
       dossierSection(labels.characters, characterDossiers, locale),
       dossierSection(labels.abilities, abilityDossiers, locale),
       dossierSection(labels.events, eventDossiers, locale),

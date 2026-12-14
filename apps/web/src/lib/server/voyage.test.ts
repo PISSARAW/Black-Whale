@@ -30,13 +30,21 @@ describe('Black Whale voyage dossiers', () => {
     for (const chapter of index.chapters) {
       const row = source.find((c) => c.number === chapter.number)!
       const note = voyageNotes.get(chapter.number)!
+      expect(note.en.trim(), String(chapter.number)).not.toBe('')
+      expect(note.fr.trim(), String(chapter.number)).not.toBe('')
       expect(note.en).not.toEqual(note.fr)
+      for (const scene of row.timeline) {
+        const label = french[scene.event as keyof typeof french]
+        expect(label, scene.event).toMatch(/\S/)
+      }
       expect(note.nen.every((id) => ids.has(id))).toBe(true)
       const slug = String(chapter.number)
       const english = await voyageChapter(slug, en)
       const frenchPage = await voyageChapter(slug, fr)
       expect(english?.summary).toEqual(note.en)
+      expect(frenchPage?.summary).toMatch(/\S/)
       expect(frenchPage?.summary).toEqual(note.fr)
+      for (const scene of frenchPage!.scenes) expect(scene.text).toMatch(/\S/)
       expect(frenchPage?.scenes.map((s) => s.text)).toEqual(
         row.timeline.map((s) => french[s.event as keyof typeof french]),
       )

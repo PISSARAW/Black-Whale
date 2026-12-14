@@ -1,3 +1,4 @@
+import { readableEvent } from '$lib/server/eventReveals'
 import { shipAtlas } from '$lib/server/shipRoutes'
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
@@ -38,7 +39,9 @@ export const load: LayoutServerLoad = localizedLoad(
     ])
 
     return {
-      events: trimEventsForTimeline(events),
+      events: trimEventsForTimeline(
+        events.filter((event) => readableEvent(event.sourceId, spoilerProfile?.maxChapter)),
+      ),
       routeAtlas: shipAtlas(locations, spoilerProfile?.maxChapter),
       locations: trimWorldStateForMap({ locations }).locations,
       walkTargets,

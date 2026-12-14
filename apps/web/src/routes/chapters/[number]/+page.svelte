@@ -114,6 +114,13 @@
     <h2>{fr ? 'Fiches des événements' : 'Event dossiers'}</h2>
     {#each data.events as event (event.id)}<p>
         <a href={$link('/events/' + event.id)}>{event.title}</a>
+        {#if event.aboard}
+          · <a href={$link('/ship?eventId=' + event.id)}>{fr ? 'Carte' : 'Map'}</a>
+          ·
+          <a href={$link('/simulations?eventId=' + event.id)}
+            >{fr ? 'Simuler une variante' : 'Simulate an alternative'}</a
+          >
+        {/if}
       </p>{/each}
   {/if}
   {#if data.questions.length}

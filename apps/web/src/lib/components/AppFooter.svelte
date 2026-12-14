@@ -1,4 +1,5 @@
 <script lang="ts">
+  import JourneyLinks from '$lib/reading/JourneyLinks.svelte'
   import { link, locale, t } from '$lib/i18n'
   import { DISCOVERY_PATH, GUIDE_PATH, guideLabel } from '$lib/seo/discovery'
   export let navigation: Array<{ href: string; label: string }>
@@ -8,6 +9,7 @@
 </script>
 
 <footer class="app-footer" data-hatsu-pass>
+  <JourneyLinks />
   <div class="footer-brand">
     <strong>Black Whale</strong>
   </div>
@@ -18,6 +20,11 @@
       {#each navigation as item (item.href)}
         <li><a href={$link(item.href)}>{item.label}</a></li>
       {/each}
+      <li>
+        <a href={$link('/journeys')}
+          >{$locale === 'fr' ? 'Parcours du Black Whale' : 'Black Whale journeys'}</a
+        >
+      </li>
       <li>
         <a href={$link('/chapters')}>{$locale === 'fr' ? 'Guide des chapitres' : 'Chapter guide'}</a
         >

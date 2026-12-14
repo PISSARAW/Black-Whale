@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ForkEvent from '$lib/components/simulations/ForkEvent.svelte'
   import type { PageData, ActionData } from './$types'
   import Seo from '$lib/components/Seo.svelte'
   import PlanMap from '$lib/components/map/PlanMap.svelte'
@@ -48,17 +49,7 @@
     <form method="POST" action="?/create">
       <label>
         {$t.simulations.canonicalEvent}
-        <select name="parentEventId" required disabled={!data.events.length}>
-          {#each [...data.events].reverse() as event (event.id)}
-            <option value={event.id}
-              >{$t.simulations.eventOption(
-                event.chapter.number,
-                event.sequence,
-                event.title,
-              )}</option
-            >
-          {/each}
-        </select>
+        <ForkEvent events={data.events} selected={data.selectedForkId} />
       </label>
       <label>
         {$t.simulations.rulePolicy}
@@ -326,6 +317,7 @@
     letter-spacing: 0;
     text-transform: none;
   }
+  .create-panel :global(select),
   select,
   input {
     width: 100%;

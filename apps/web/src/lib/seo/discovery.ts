@@ -18,17 +18,18 @@ type DiscoveryLink = {
 
 export const DISCOVERY_ROUTES = {
   indexes: [
+    { path: '/journeys', en: 'Journeys', fr: 'Parcours' },
     { path: '/questions', en: 'Black Whale questions', fr: 'Questions sur le Black Whale' },
     { path: '/chapters', en: 'Black Whale chapter guide', fr: 'Chapitres du Black Whale' },
     {
       path: '/characters',
       en: 'Character dossiers and chapter appearances',
-      fr: 'Fiches des personnages et apparitions par chapitre',
+      fr: 'Personnages par chapitre',
     },
     {
       path: '/abilities',
       en: 'Nen abilities, users and documented uses',
-      fr: 'Capacités de Nen, utilisateurs et usages documentés',
+      fr: 'Nen et utilisateurs',
     },
     {
       path: '/timeline',

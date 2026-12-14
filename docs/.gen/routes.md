@@ -62,6 +62,8 @@
 | `infiltration` | `+page.svelte` |
 | `investigation` | `+page.server.ts`, `+page.svelte` |
 | `investigation/[caseId]` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
+| `journeys` | `+page.server.ts`, `+page.svelte` |
+| `journeys/[slug]` | `+page.server.ts`, `+page.svelte` |
 | `knowledge` | `+page.server.ts`, `+page.svelte` |
 | `knowledge/[character]` | `+page.server.ts`, `+page.svelte` |
 | `llms-full.txt` | `+server.ts` |

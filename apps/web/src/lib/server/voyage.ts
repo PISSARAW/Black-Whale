@@ -24,6 +24,7 @@ interface Chapter {
   timeline: Scene[]
 }
 interface EventRecord {
+  occursOnBlackWhale?: boolean
   id: string
   chapter: number
   title: string
@@ -182,8 +183,9 @@ async function relatedEvents(number: number, reader: Reader) {
       (e) => e.chapter === number && ![396, 397].includes(number) && readableEvent(e.id, number),
     )
     .sort((a, b) => a.sequence - b.sequence)
-    .map(({ id, title }) => ({
+    .map(({ id, title, occursOnBlackWhale }) => ({
       id,
+      aboard: occursOnBlackWhale !== false,
       title: publicText(title, reader.locale, content[reader.locale]),
     }))
 }

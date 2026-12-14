@@ -1,3 +1,4 @@
+import { journeyIndex } from './journeys'
 import { editions } from './readingGuide'
 import { questionTopic, topics } from './voyageQuestions'
 import { voyageNotes } from './voyageNotes'
@@ -188,6 +189,23 @@ function voyageSection(locale: Locale, limit?: number) {
   return ['## ' + title, '', ...entries].join('\n')
 }
 
+function journeySection(locale: Locale, limit?: number) {
+  const items = journeyIndex(locale, limit)
+  if (!items.length) return ''
+  return [
+    locale === 'fr' ? '## Parcours du Black Whale' : '## Black Whale journeys',
+    ...items.map(
+      (item) =>
+        '- ' +
+        markdownLink(item.title, localizedUrl(item.href, locale)) +
+        ' · Ch. ' +
+        item.chapter +
+        ' — ' +
+        item.focus,
+    ),
+  ].join('\n')
+}
+
 function questionSection(locale: Locale) {
   const title = locale === 'fr' ? 'Questions sur le Black Whale' : 'Black Whale questions'
   const groups = topics.map(({ slug }) => {
@@ -224,7 +242,15 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
   // Profiles and films can describe later events. A partial guide contains only
   // chapter-scoped text and never reads from or writes to the full-document cache.
   if (limit !== undefined && limit < latestDiscoveryChapter) {
-    return '# ' + SITE_NAME + '\n\n' + voyageSection(locale, limit) + '\n'
+    return (
+      '# ' +
+      SITE_NAME +
+      '\n\n' +
+      voyageSection(locale, limit) +
+      '\n\n' +
+      journeySection(locale, limit) +
+      '\n'
+    )
   }
   const cached = fullDocuments.get(locale)
   if (cached) return cached
@@ -244,6 +270,7 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
         .join('\n'),
       voyageSection(locale, limit),
       questionSection(locale),
+      journeySection(locale, limit),
       markdownLink(
         locale === 'fr' ? 'Scènes par chapitre · CSV' : 'Scenes by chapter · CSV',
         localizedUrl('/cite/scenes.csv', locale),

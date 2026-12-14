@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1385
+Fichiers : 1386
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -2991,6 +2991,10 @@ Fichiers : 1385
 
 - buildBodyRecord > orders every kind of entry by chapter then sequence
 - buildConsciousnessRecord > links each occupancy to the body it occupies
+
+## `apps/web/src/lib/server/journeys.test.ts`
+
+- Black Whale journeys > targets selectable onboard events, locations, characters and Nen abilities
 
 ## `apps/web/src/lib/server/knowledge-map.test.ts`
 

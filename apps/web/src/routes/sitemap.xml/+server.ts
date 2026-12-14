@@ -1,3 +1,4 @@
+import { journeys, journeyPath } from '$lib/server/journeyCatalog'
 import { guideAlternates, guideLanguages } from '$lib/reading/guideLanguages'
 import { topics, topicPath } from '$lib/server/voyageQuestions'
 import { voyageNotes } from '$lib/server/voyageNotes'
@@ -28,7 +29,12 @@ const CINEMA_LASTMOD = '2026-12-02'
 
 const staticRoutes: SitemapEntry[] = [
   { path: '/cite', changefreq: 'weekly', priority: '0.8' },
-  ...['/questions', ...topics.map((t) => topicPath(t.slug))].map((path) => ({
+  ...[
+    '/journeys',
+    ...journeys.map(journeyPath),
+    '/questions',
+    ...topics.map((t) => topicPath(t.slug)),
+  ].map((path) => ({
     path,
     priority: '0.8',
     changefreq: 'weekly',

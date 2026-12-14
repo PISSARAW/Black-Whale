@@ -1,3 +1,4 @@
+import { discussionFor } from './xDiscussion'
 import { accountsFor } from '../community/identity'
 import { foldSearch } from '../../search/text'
 
@@ -96,9 +97,10 @@ export function validateRegistry(rows: Theory[]) {
   return rows
 }
 
-function searchable(version: Revision) {
+function searchable(version: Revision, discussion: string[]) {
   return foldSearch(
     [
+      ...discussion,
       ...Object.values(version.title),
       ...Object.values(version.topic ?? {}),
       ...Object.values(version.summary),
@@ -122,7 +124,8 @@ export function registryAt(rows: Theory[], chapter: number, query = '') {
       const visible = versions.filter((v) => v.chapter <= chapter)
       const current = visible.at(-1)
       if (!current || (exactId && exactId !== id)) return []
-      const text = foldSearch(id) + ' ' + searchable(current)
+      const handles = discussionFor(id, chapter, current.sources[0].url).map((post) => post.handle)
+      const text = foldSearch(id) + ' ' + searchable(current, handles)
       if (!terms.every((term) => text.includes(term))) return []
       return [{ id, current, previous: visible.slice(0, -1).reverse() }]
     })

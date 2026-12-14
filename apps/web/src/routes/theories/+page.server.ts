@@ -1,3 +1,4 @@
+import { discussionFor } from '$lib/server/theories/xDiscussion'
 import { creatorSlug } from '$lib/server/community/profiles'
 import { theoryArchive } from '$lib/server/theories/archive'
 import { historyAt } from '$lib/server/theories/history'
@@ -16,6 +17,7 @@ export const load = (async ({ cookies, url, setHeaders }) => {
   const entries = visible.map((entry) => ({
     ...historyAt(archive, entry, chapter),
     path: theoryPath(entry.id),
+    discussionCount: discussionFor(entry.id, chapter, entry.current.sources[0].url).length,
     creator: creatorSlug(entry.current.sources[0]),
   }))
   return { max, chapter, query, entries, historical: chapter < latest }

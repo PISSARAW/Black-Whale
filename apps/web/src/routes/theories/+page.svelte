@@ -247,6 +247,11 @@
   {#each data.entries as entry (entry.id)}
     <article id={entry.id}>
       <a href={documentLink(entry.path)}>{entry.id.toUpperCase()}</a>
+      {#if entry.discussionCount}
+        <a href={documentLink(entry.path) + '#discussion-x'}
+          >{fr ? 'Discussion sur X' : 'Discussion on X'} ({entry.discussionCount}) →</a
+        >
+      {/if}
       <a href={$link('/theories/arena?chapter=' + data.chapter + '&a=' + entry.id)}
         >{fr ? 'Comparer cette théorie' : 'Compare this theory'} →</a
       >

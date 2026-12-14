@@ -226,6 +226,7 @@ async function buildSearchCatalog() {
             dated: true,
           },
         ),
+        excerptFr: film.copy.fr.genre,
         onlyUncapped: !film.chapters,
       })),
       ...charactersIndex(characters),

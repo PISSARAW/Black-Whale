@@ -40,9 +40,9 @@ it('excludes reader disclosures and other observers from a viewpoint', async () 
   if (data.view !== 'knowledge') throw Error()
   expect(data.knowledge.reader).toEqual([])
   expect(data.knowledge.facts.length).toBeGreaterThan(0)
-  expect(data.knowledge.facts.flatMap((f) => f.edges).every((e) => e.actor.id === 'borksen')).toBe(
-    true,
-  )
+  const edges = data.knowledge.facts.flatMap((f) => f.edges)
+  expect(edges.length).toBeGreaterThan(0)
+  expect(edges.every((e) => e.actor.id === 'borksen')).toBe(true)
 })
 it('grounds every clue in an existing event and hides late resolutions', async () => {
   const events = await readDataFile<{ id: string; chapter: number }[]>('events/events.json')
@@ -57,13 +57,42 @@ it('keeps relation history and catch-up within the selected window', async () =>
   const recap = await warView('recap', scope)
   const graph = await warView('network', scope)
   if (recap.view !== 'recap' || graph.view !== 'network') throw Error()
-  expect(
-    recap.stories.flatMap((s) => s.chapters).every((c) => c.number >= 407 && c.number <= 409),
-  ).toBe(true)
+  const chapters = recap.stories.flatMap((s) => s.chapters)
+  expect(chapters.length).toBeGreaterThan(0)
+  expect(chapters.every((c) => c.number >= 407 && c.number <= 409)).toBe(true)
   expect(graph.graph.edges.length).toBeGreaterThan(0)
   expect(graph.graph.edges.every((e) => e.chapter >= 407 && e.chapter <= 409)).toBe(true)
 })
 it('does not silently switch to the reader when the requested observer is unavailable', async () => {
   const data = await warView('knowledge', { ...all, chapter: 369, actor: 'borksen' })
   expect(data).toMatchObject({ knowledge: { facts: [], reader: [], unavailable: true } })
+})
+
+it('preserves fractional movements and excludes them at the preceding whole chapter', async () => {
+  const range = { ...all, since: 359, query: 'Kurapika' }
+  const early = await movements({ ...range, chapter: 359 })
+  const later = await movements({ ...range, chapter: 360 })
+  expect(early.hits.filter((hit) => hit.id === 'kurapika')).toEqual([])
+  const stops = later.hits.filter((hit) => hit.id === 'kurapika').map((hit) => hit.chapter)
+  expect(stops).toContain(359.4)
+  expect(stops).toContain(359.5)
+  expect(stops.indexOf(359.5)).toBeLessThan(stops.indexOf(359.4))
+})
+
+it('names both princes and localizes the same political record in both views', async () => {
+  for (const locale of ['fr', 'en'] as const) {
+    const data = await warView('network', { ...all, chapter: 348, locale })
+    if (data.view !== 'network') throw Error()
+    const [edge] = data.graph.edges
+    expect(edge.from).toBe('Benjamin Hui Guo Rou')
+    expect(edge.to).toBe('Tserriednich Hui Guo Rou')
+    expect(edge.label).toBe(locale === 'fr' ? 'Rivalité déclarée' : 'Declared rivalry')
+    expect(edge.evidence).toContain(locale === 'fr' ? 'un seul prince' : 'only one prince')
+    const [benjamin] = await council(348, locale)
+    expect(benjamin.ties[0]).toMatchObject({
+      label: edge.label,
+      evidence: edge.evidence,
+      other: edge.to,
+    })
+  }
 })

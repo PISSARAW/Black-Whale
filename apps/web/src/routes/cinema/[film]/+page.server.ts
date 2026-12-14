@@ -4,11 +4,11 @@ import { cinemaReleases, localTrailerDate } from '$lib/cinema/releases.server'
 import { watchVideo, type WatchVideo } from '$lib/cinema/watch'
 import { durationSeconds } from '$lib/cinema/youtube'
 import { hasEnglishTranscript, transcript } from '$lib/cinema/transcript.server'
-import { readSpoilerLimit } from '$lib/server/spoiler'
+import { cinemaLimit } from '$lib/server/effectiveLimit'
 import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async ({ params, url, cookies }) => {
-  const films = readableFilms(readSpoilerLimit(cookies))
+  const films = readableFilms(await cinemaLimit(cookies))
   const film = films.find(({ slug }) => slug === params.film)
   if (!film) error(404, 'Film not found')
 

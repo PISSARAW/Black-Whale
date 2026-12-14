@@ -3007,7 +3007,7 @@ export const fr: Messages = {
       'Explorez les passagers, ponts, savoirs et pouvoirs de Nen du Black Whale dans une archive interactive de Hunter × Hunter.',
     eyebrow: 'Expédition royale de Kakin · Voyage 001',
     titleLead: 'Montez à bord du',
-    titleBrand: 'Black Whale',
+    titleBrand: 'Explorez le Black Whale',
     lede: 'Explorez le navire, retrouvez ses passagers et suivez les événements de la guerre de succession.',
     exploreShip: 'Explorer le navire',
     walkTheShip: 'Visite virtuelle',

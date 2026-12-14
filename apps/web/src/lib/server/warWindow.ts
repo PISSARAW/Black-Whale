@@ -5,7 +5,7 @@ import { foldSearch } from '$lib/search/text'
 import { readDataFile } from './data-files'
 import { relations } from './warRelations'
 import { warCases } from './warCases'
-import { council, movements, type WindowFilters } from './warPeople'
+import { visiblePeople, council, movements, type WindowFilters } from './warPeople'
 import type { WarTab } from '$lib/war/tabs'
 
 async function reading(filters: WindowFilters) {
@@ -22,7 +22,10 @@ async function reading(filters: WindowFilters) {
 async function network(filters: WindowFilters) {
   const groups = await readDataFile<{ id: string; name: string }[]>('factions/factions.json')
   const names = new Map(groups.map((group) => [group.id, group.name]))
-  const ties = relations
+  for (const person of await visiblePeople(filters.chapter)) {
+    if (person.id.startsWith('prince-')) names.set(person.id, person.canonicalName)
+  }
+  const ties = relations(filters.locale)
     .filter((edge) => edge.chapter >= filters.since && edge.chapter <= filters.chapter)
     .map((edge) => ({
       from: names.get(edge.from) ?? edge.from,
@@ -90,7 +93,7 @@ export async function warView(view: WarTab, filters: WindowFilters) {
     case 'cases':
       return { view, cases: warCases(chapter, locale) }
     case 'council':
-      return { view, princes: await council(chapter) }
+      return { view, princes: await council(chapter, locale) }
     case 'recap': {
       const rows = await loadParallelTimeline(chapter, locale)
       return {

@@ -1,3 +1,4 @@
+import { effectiveLimit } from './effectiveLimit'
 import type { Section } from '$lib/search/sections'
 import type { Locale } from '$lib/i18n/config'
 import { foldSearch, searchWords } from '$lib/search/text'
@@ -39,10 +40,7 @@ export function createSiteSearch(ports: {
 }) {
   return async (context: SearchContext): Promise<SearchResponse> => {
     const { documents, latestChapter } = await ports.catalogue()
-    const cap = context.cap !== undefined && context.cap < latestChapter ? context.cap : undefined
-    const visible = visibleSearchDocuments(documents, cap).filter(
-      (doc) => context.cap === undefined || !doc.onlyUncapped,
-    )
+    const visible = visibleSearchDocuments(documents, effectiveLimit(context.cap, latestChapter))
     const exact = visible.some((doc) =>
       [doc.titleEn, doc.titleFr].some((title) => foldSearch(title) === foldSearch(context.query)),
     )

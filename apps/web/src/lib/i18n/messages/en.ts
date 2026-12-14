@@ -3206,7 +3206,7 @@ export const en = {
       'Explore the people, decks, knowledge and Nen of the Black Whale Succession War in an interactive Hunter × Hunter archive.',
     eyebrow: 'Kakin Royal Expedition · Voyage 001',
     titleLead: 'Enter the',
-    titleBrand: 'Black Whale',
+    titleBrand: 'Explore Black Whale',
     lede: 'Explore the ship, find its passengers, and follow the events of the Succession War.',
     exploreShip: 'Explore the ship',
     walkTheShip: 'Take the virtual tour',

@@ -7,6 +7,7 @@ import contentTexts from './public-content.json'
 
 export interface SearchDocument extends SearchResult {
   onlyUncapped?: boolean
+  excerptFr?: string
   titleEn: string
   titleFr: string
   text: string
@@ -23,7 +24,9 @@ export function visibleSearchDocuments(
   return documents
     .filter((doc) => !doc.onlyUncapped)
     .filter((doc) => (doc.chapter === null ? doc.kind === 'page' : doc.chapter <= cap))
-    .map((doc) => (doc.dated ? doc : { ...doc, text: '', excerpt: '', category: 'none' }))
+    .map((doc) =>
+      doc.dated ? doc : { ...doc, text: '', excerpt: '', excerptFr: undefined, category: 'none' },
+    )
 }
 
 function titleScore(doc: SearchDocument, query: string) {
@@ -83,10 +86,10 @@ export function rankSearchDocuments(
         title: options.locale === 'fr' ? doc.titleFr : doc.titleEn,
         href: doc.href,
         chapter: doc.chapter,
-        excerpt: publicText(doc.excerpt, options.locale, contentTexts[options.locale]).slice(
-          0,
-          180,
-        ),
+        excerpt: (options.locale === 'fr' && doc.excerptFr !== undefined
+          ? doc.excerptFr
+          : publicText(doc.excerpt, options.locale, contentTexts[options.locale])
+        ).slice(0, 180),
       })),
     total: ranked.length,
   }

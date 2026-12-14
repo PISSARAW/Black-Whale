@@ -1,4 +1,7 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
+import * as catalog from './siteSearchCatalog'
+import { GET } from '../../routes/discover/+server'
+import { cinemaLimit } from './effectiveLimit'
 import { loadSearchCatalog } from './siteSearchCatalog'
 import { createSiteSearch } from './siteSearch'
 import { sectionOf } from '$lib/search/sections'
@@ -10,6 +13,7 @@ it('filters films and playable scenes before returning titles or counts', async 
   for (const section of ['film', 'game'] as const) {
     const hidden = await search({ ...options, section })
     expect(hidden.total).toBe(0)
+    expect(hidden.results).toEqual([])
     const visible = await search({ ...options, section, cap: 410 })
     expect(
       visible.results.some((item) => item.chapter === 410 && sectionOf(item) === section),
@@ -38,5 +42,66 @@ it('prefers a passenger over incidents containing their name', async () => {
   for (const query of ['Hiso', 'Hisoka']) {
     const result = await search({ ...options, query, cap: undefined })
     expect(result.results[0]?.id).toBe('character:hisoka')
+  }
+})
+
+it('returns localized film genres from the same cached catalog', async () => {
+  for (const locale of ['fr', 'en'] as const) {
+    const result = await search({ ...options, locale, cap: 410, section: 'film' })
+    expect(result.results.find((r) => r.href === '/cinema/morenas-game')?.excerpt).toBe(
+      locale === 'fr' ? 'Thriller psychologique' : 'Psychological thriller',
+    )
+  }
+})
+it('includes undated films at or beyond the last chapter', async () => {
+  const { latestChapter } = await loadSearchCatalog()
+  for (const cap of [latestChapter - 1, latestChapter, latestChapter + 1, undefined]) {
+    const result = await search({ ...options, query: 'Beyond', section: 'film', cap })
+    expect(result.results.some((item) => item.href === '/cinema/beyond-neroes-children')).toBe(
+      cap !== latestChapter - 1,
+    )
+    expect(result.spoilerLimit).toBe(cap ?? null)
+  }
+})
+it('classifies game roots and variants without matching unrelated prefixes', async () => {
+  const { documents } = await loadSearchCatalog()
+  for (const href of [
+    '/arena',
+    '/hunt',
+    '/infiltration',
+    '/strategy',
+    '/fighting',
+    '/investigation',
+  ]) {
+    const doc = documents.find((d) => d.href === href)
+    if (!doc) throw Error(href)
+    for (const suffix of ['', '/', '?mode=1', '#play', '/match']) {
+      expect(sectionOf({ ...doc, href: href + suffix })).toBe('game')
+    }
+    expect(sectionOf({ ...doc, href: href + 's' })).toBe('page')
+  }
+})
+
+it('offers the same undated film through discovery and cinema only at full coverage', async () => {
+  const { documents, latestChapter } = await loadSearchCatalog()
+  const film = documents.find((doc) => doc.onlyUncapped && doc.id.startsWith('film:'))
+  if (!film) throw Error('Missing undated film fixture')
+  const mock = vi
+    .spyOn(catalog, 'loadSearchCatalog')
+    .mockResolvedValue({ latestChapter, documents: [film] })
+  try {
+    for (const cap of [latestChapter - 1, latestChapter, latestChapter + 1]) {
+      const event = {
+        url: new URL('https://example.test/fr/discover'),
+        cookies: { get: () => String(cap) },
+      } as unknown as Parameters<typeof GET>[0]
+      const response = await GET(event)
+      expect(response.headers.get('location')).toBe(
+        '/fr' + (cap < latestChapter ? '/guide' : film.href),
+      )
+      expect(await cinemaLimit(event.cookies)).toBe(cap < latestChapter ? cap : undefined)
+    }
+  } finally {
+    mock.mockRestore()
   }
 })

@@ -1,0 +1,190 @@
+{
+  "slug": "silent-majority",
+  "title": {
+    "fr": "Silent Majority au cours de Nen",
+    "en": "Silent Majority in the Nen class"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Qui est possédé par Silent Majority au premier cours ?",
+        "en": "Who is possessed by Silent Majority during the first lesson?"
+      },
+      "query": {
+        "fr": "Silent Majority première possession",
+        "en": "Silent Majority first possession"
+      },
+      "sources": [
+        {
+          "chapter": 369,
+          "scene": "Silent Majority possesses Loberry during Kurapika's first Nen class"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Que voit Loberry que les autres ne voient pas ?",
+        "en": "What does Loberry see that the others cannot?"
+      },
+      "query": {
+        "fr": "Loberry poupée masquée",
+        "en": "Loberry masked doll"
+      },
+      "sources": [
+        {
+          "chapter": 370,
+          "scene": "Loberry points at the masked doll nobody else can see and panics"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Combien de tsuchibokko s’attaquent à Barrigen ?",
+        "en": "How many tsuchibokko attack Barrigen?"
+      },
+      "query": {
+        "fr": "Barrigen nombre serpents",
+        "en": "Barrigen snake count"
+      },
+      "sources": [
+        {
+          "chapter": 370,
+          "scene": "Four tsuchibokko fasten onto Barrigen and drain him in front of the class"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Qui est témoin et qui est victime lors de la première attaque en classe ?",
+        "en": "Who is the witness and who is the victim in the first classroom attack?"
+      },
+      "query": {
+        "fr": "Silent Majority témoin victime",
+        "en": "Silent Majority witness victim"
+      },
+      "sources": [
+        {
+          "chapter": 370
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Les autres élèves voient-ils l’attaque contre Barrigen ?",
+        "en": "Do the other students see Barrigen being attacked?"
+      },
+      "query": {
+        "fr": "témoins attaque Barrigen",
+        "en": "Barrigen attack witnesses"
+      },
+      "sources": [
+        {
+          "chapter": 370,
+          "scene": "The class is left with a body it never saw attacked"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Où Myuhan est-il attaqué et en combien de temps meurt-il ?",
+        "en": "Where is Myuhan attacked and how quickly does he die?"
+      },
+      "query": {
+        "fr": "Myuhan lieu décès durée",
+        "en": "Myuhan death location time"
+      },
+      "sources": [
+        {
+          "chapter": 376,
+          "scene": "Myuhan is attacked the moment he enters the toilets and is dry ten seconds later"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Quel point commun Kurapika relève-t-il chez les victimes ?",
+        "en": "What pattern does Kurapika see among the victims?"
+      },
+      "query": {
+        "fr": "profil victimes Silent Majority",
+        "en": "Silent Majority victim pattern"
+      },
+      "sources": [
+        {
+          "chapter": 376,
+          "scene": "Kurapika seals the salon and the bedroom and reads the killer's pattern: only people without Nen"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Comment Kurapika et ses élèves réagissent-ils à la nouvelle attaque ?",
+        "en": "How do Kurapika and the students respond to the next attack?"
+      },
+      "query": {
+        "fr": "réaction Kurapika mort en classe",
+        "en": "Kurapika classroom death response"
+      },
+      "sources": [
+        {
+          "chapter": 376,
+          "scene": "Kurapika seals the salon and the bedroom and reads the killer's pattern: only people without Nen"
+        },
+        {
+          "chapter": 376,
+          "scene": "The class demands the Royal Army be called and calls the Nen lesson a fabrication"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Quand Loberry panique-t-elle par rapport à la possession ?",
+        "en": "When does Loberry panic relative to the possession?"
+      },
+      "query": {
+        "fr": "chronologie possession Loberry",
+        "en": "Loberry possession timeline"
+      },
+      "sources": [
+        {
+          "chapter": 369,
+          "scene": "Silent Majority possesses Loberry during Kurapika's first Nen class"
+        },
+        {
+          "chapter": 370,
+          "scene": "Loberry points at the masked doll nobody else can see and panics"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Quels détails distinguent les attaques contre Barrigen et Myuhan ?",
+        "en": "How do the attacks on Barrigen and Myuhan differ?"
+      },
+      "query": {
+        "fr": "comparaison Barrigen Myuhan",
+        "en": "Barrigen versus Myuhan attacks"
+      },
+      "sources": [
+        {
+          "chapter": 370,
+          "scene": "Four tsuchibokko fasten onto Barrigen and drain him in front of the class"
+        },
+        {
+          "chapter": 376,
+          "scene": "Myuhan is attacked the moment he enters the toilets and is dry ten seconds later"
+        }
+      ]
+    }
+  ]
+}

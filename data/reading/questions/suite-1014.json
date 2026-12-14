@@ -1,0 +1,179 @@
+{
+  "slug": "suite-1014",
+  "title": {
+    "fr": "La suite 1014 et les gardes de Woble",
+    "en": "Suite 1014 and Woble’s guards"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Où retrouve-t-on Woody ?",
+        "en": "Where is Woody found on the Black Whale?"
+      },
+      "query": {
+        "fr": "Woody mort chambre 1014",
+        "en": "Woody death room 1014"
+      },
+      "sources": [
+        {
+          "chapter": 359,
+          "scene": "Woody is found exsanguinated on the bathroom floor of room 1014"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Combien d’autres gardes sont découverts dans le couloir ?",
+        "en": "How many more guards are found in the corridor?"
+      },
+      "query": {
+        "fr": "gardes exsangues couloir",
+        "en": "bloodless guards hallway"
+      },
+      "sources": [
+        {
+          "chapter": 359,
+          "scene": "Four more bodyguards are found drained of blood in a corridor"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Qui interroge les survivants de la 1014 ?",
+        "en": "Who questions the surviving guards in suite 1014?"
+      },
+      "query": {
+        "fr": "interrogatoire gardes 1014",
+        "en": "suite 1014 questioning"
+      },
+      "sources": [
+        {
+          "chapter": 360,
+          "scene": "Kurapika interrogates the surviving room 1014 detail"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Que fait Sayird après la mort de Kurton ?",
+        "en": "What does Sayird do after killing Kurton?"
+      },
+      "query": {
+        "fr": "Sayird attaque Kurton",
+        "en": "Sayird Kurton attack"
+      },
+      "sources": [
+        {
+          "chapter": 360,
+          "scene": "Sayird kills Kurton and attacks Kurapika"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Quel prince apprend les pertes de la garde de Woble ?",
+        "en": "Which prince learns about the losses in Woble’s guard?"
+      },
+      "query": {
+        "fr": "pertes garde Woble",
+        "en": "Woble guard casualties"
+      },
+      "sources": [
+        {
+          "chapter": 363,
+          "scene": "Zhang Lei learns that Woble's detail has been decimated"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Qui Vincent attaque-t-il à la porte de la 1014 ?",
+        "en": "Who is attacked by Vincent at the entrance to 1014?"
+      },
+      "query": {
+        "fr": "Vincent attaque 1014",
+        "en": "Vincent attack suite 1014"
+      },
+      "sources": [
+        {
+          "chapter": 363,
+          "scene": "Vincent stabs Sandra at the entrance of room 1014"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Qui remplace Vincent auprès de Woble ?",
+        "en": "Who replaces Vincent on the Woble assignment?"
+      },
+      "query": {
+        "fr": "remplaçant Vincent Kakin",
+        "en": "Vincent replacement Kakin"
+      },
+      "sources": [
+        {
+          "chapter": 364,
+          "scene": "Benjamin hears Vincent die and sends Babimyna"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Quel prince appelle la 1014 avant Tubeppa ?",
+        "en": "Which prince calls 1014 before Tubeppa?"
+      },
+      "query": {
+        "fr": "appel 1014 avant Tubeppa",
+        "en": "1014 call before Tubeppa"
+      },
+      "sources": [
+        {
+          "chapter": 365,
+          "scene": "Benjamin calls room 1014"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Où se trouve Oito pendant le test de Nen ?",
+        "en": "Where is Oito during the Nen test?"
+      },
+      "query": {
+        "fr": "Oito pendant cours Nen",
+        "en": "Oito during Nen class"
+      },
+      "sources": [
+        {
+          "chapter": 388,
+          "scene": "Oito remains with Woble in the private bedroom while the lesson continues outside"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Qui se prépare à infiltrer la suite de Woble au deuxième cours ?",
+        "en": "Who prepares to enter Woble’s suite for the second lesson?"
+      },
+      "query": {
+        "fr": "entrée 1014 deuxième cours",
+        "en": "1014 second class entry"
+      },
+      "sources": [
+        {
+          "chapter": 411,
+          "scene": "Sarahell prepares to enter room 1014"
+        }
+      ]
+    }
+  ]
+}

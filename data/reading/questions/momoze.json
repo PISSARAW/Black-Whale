@@ -1,0 +1,180 @@
+{
+  "slug": "momoze",
+  "title": {
+    "fr": "Momoze et les chambres 1012 et 1013",
+    "en": "Momoze and rooms 1012 and 1013"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Quel prince prend son repas dans la 1013 ?",
+        "en": "Which prince eats in room 1013?"
+      },
+      "query": {
+        "fr": "occupant chambre 1013",
+        "en": "room 1013 occupant"
+      },
+      "sources": [
+        {
+          "chapter": 366,
+          "scene": "Marayam eats with his room 1013 detail"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Que fait Momoze pendant la relève des gardes ?",
+        "en": "What is Momoze doing during the changing of the guard?"
+      },
+      "query": {
+        "fr": "Momoze relève garde",
+        "en": "Momoze guard change"
+      },
+      "sources": [
+        {
+          "chapter": 366,
+          "scene": "Momoze sleeps while her guards rotate"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Quelle différence y a-t-il entre le témoignage d’Oito et la piste de Hanzo ?",
+        "en": "How does Oito’s account differ from Hanzo’s lead?"
+      },
+      "query": {
+        "fr": "témoignage Oito piste Hanzo",
+        "en": "Oito testimony Hanzo lead"
+      },
+      "sources": [
+        {
+          "chapter": 368
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Quel type de garde Hanzo et Biscuit soupçonnent-ils ?",
+        "en": "What kind of guard do Hanzo and Biscuit suspect?"
+      },
+      "query": {
+        "fr": "suspect Hanzo Biscuit",
+        "en": "Hanzo Biscuit suspect"
+      },
+      "sources": [
+        {
+          "chapter": 368,
+          "scene": "Hanzo and Biscuit read the killing as the work of an off-duty guard"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Où repose Momoze après sa mort ?",
+        "en": "Where is Momoze laid to rest?"
+      },
+      "query": {
+        "fr": "Momoze chambre funéraire",
+        "en": "Momoze burial chamber"
+      },
+      "sources": [
+        {
+          "chapter": 371,
+          "scene": "Momoze is laid out in the princes' burial chamber"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "De qui Hanzo obtient-il les aveux ?",
+        "en": "Whose confession does Hanzo obtain?"
+      },
+      "query": {
+        "fr": "aveux meurtre Momoze",
+        "en": "Momoze murder confession"
+      },
+      "sources": [
+        {
+          "chapter": 372,
+          "scene": "Hanzo obtains Tuffdy's confession"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Comment Hanzo rejoint-il Tuffdy en détention ?",
+        "en": "How does Hanzo reach Tuffdy in detention?"
+      },
+      "query": {
+        "fr": "Hanzo double détention",
+        "en": "Hanzo double in detention cell"
+      },
+      "sources": [
+        {
+          "chapter": 372
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Quelle technique Hanzo emploie-t-il contre Tuffdy ?",
+        "en": "Which technique does Hanzo use against Tuffdy?"
+      },
+      "query": {
+        "fr": "technique Hanzo Tuffdy",
+        "en": "Hanzo Tuffdy technique"
+      },
+      "sources": [
+        {
+          "chapter": 372,
+          "scene": "Hanzo kills Tuffdy with Hanzo Skill 4"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Qu’arrive-t-il à la liaison entre le couloir et la chambre de Marayam ?",
+        "en": "What happens to the connection between Marayam’s room and the corridor?"
+      },
+      "query": {
+        "fr": "chambre Marayam couloir",
+        "en": "Marayam room corridor"
+      },
+      "sources": [
+        {
+          "chapter": 375,
+          "scene": "Marayam's room is isolated from the corridor"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Quel risque de la 1013 explique la décision des gardes sous la loi martiale ?",
+        "en": "Which risk in 1013 explains the guards’ decision during martial law?"
+      },
+      "query": {
+        "fr": "1013 gardes loi martiale",
+        "en": "1013 guards martial law"
+      },
+      "sources": [
+        {
+          "chapter": 375
+        },
+        {
+          "chapter": 415,
+          "scene": "Marayam's camp refuses to leave its Nen space"
+        }
+      ]
+    }
+  ]
+}

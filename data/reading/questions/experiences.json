@@ -1,0 +1,199 @@
+{
+  "slug": "experiences",
+  "title": {
+    "fr": "Nen, Clash et modes de jeu du Black Whale",
+    "en": "Nen, Clash and Black Whale game modes"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Où comparer les modes de jeu du Black Whale ?",
+        "en": "Where can I compare Black Whale game modes?"
+      },
+      "query": {
+        "fr": "jeux Black Whale navigateur",
+        "en": "Black Whale browser games"
+      },
+      "resource": {
+        "path": "/tour/modes",
+        "after": 359,
+        "answer": {
+          "fr": "Le répertoire des modes réunit les expériences du projet, de la visite libre à l’enquête et à la stratégie.",
+          "en": "The modes directory groups the project’s experiences, from free exploration to investigation and strategy."
+        }
+      }
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Comment lancer un duel dans Black Whale Clash ?",
+        "en": "Where can I start a Black Whale Clash duel?"
+      },
+      "query": {
+        "fr": "Black Whale Clash duel en ligne",
+        "en": "Black Whale Clash online duel"
+      },
+      "resource": {
+        "path": "/fighting",
+        "after": 359,
+        "answer": {
+          "fr": "Dans Clash, choisissez un combattant puis le type de duel, contre le CPU, en local ou en ligne.",
+          "en": "In Clash, choose a fighter and a match type against the CPU, locally or online."
+        }
+      }
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Où apprendre les commandes de Clash ?",
+        "en": "Where can I learn the Clash controls?"
+      },
+      "query": {
+        "fr": "commandes Clash académie Nen",
+        "en": "Clash Nen Academy controls"
+      },
+      "resource": {
+        "path": "/guide#clash",
+        "after": 359,
+        "answer": {
+          "fr": "Le guide rassemble les commandes par défaut. L’Académie du Nen et l’entraînement permettent de les essayer.",
+          "en": "The guide lists default controls. Nen Academy and training let you try them out."
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Où trouver les combats en arène du projet Black Whale ?",
+        "en": "Where can I find arena battles in Explore Black Whale?"
+      },
+      "query": {
+        "fr": "arène 3D Black Whale",
+        "en": "Black Whale 3D arena"
+      },
+      "resource": {
+        "path": "/arena",
+        "after": 359,
+        "answer": {
+          "fr": "Ouvrez Arena pour l’expérience de combat en arène. Clash possède sa propre page consacrée aux duels en 2D.",
+          "en": "Open Arena for the arena experience. Clash has a separate page for 2D duels."
+        }
+      }
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Où examiner une bête de Nen à 360 degrés ?",
+        "en": "Where can I inspect a Nen beast in 360 degrees?"
+      },
+      "query": {
+        "fr": "NenDex bêtes de Nen 360",
+        "en": "NenDex 360 Nen beasts"
+      },
+      "resource": {
+        "path": "/nen-archive",
+        "after": 359,
+        "answer": {
+          "fr": "Dans le NenDex, filtrez les spécimens puis ouvrez le scanner pour faire tourner la représentation et écouter sa signature sonore.",
+          "en": "Filter the specimens in NenDex and open the scanner to rotate the model and hear its sound signature."
+        }
+      }
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Comment retrouver un Hatsu par utilisateur ?",
+        "en": "How do I find a Hatsu by user?"
+      },
+      "query": {
+        "fr": "recherche Hatsu utilisateur Black Whale",
+        "en": "Black Whale Hatsu user search"
+      },
+      "resource": {
+        "path": "/abilities",
+        "after": 359,
+        "answer": {
+          "fr": "Ouvrez le panneau NEN et cherchez le nom de l’utilisateur. Les fiches de capacités permettent d’examiner les pouvoirs associés.",
+          "en": "Open the NEN panel and search for the user’s name. The ability dossiers describe the related powers."
+        }
+      }
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Où lancer une enquête sur le Black Whale ?",
+        "en": "Where can I start a Black Whale investigation?"
+      },
+      "query": {
+        "fr": "Black Whale jeu enquête déduction",
+        "en": "Black Whale deduction investigation game"
+      },
+      "resource": {
+        "path": "/investigation",
+        "after": 359,
+        "answer": {
+          "fr": "Choisissez Investigation dans les modes pour ouvrir le dossier jouable. La vue Mystères permet de comparer les indices du récit.",
+          "en": "Choose Investigation in the modes directory to open the playable case. The Mysteries view lets you compare story clues."
+        }
+      }
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Quel mode propose une simulation stratégique de la succession ?",
+        "en": "Which mode offers a strategy simulation of the succession?"
+      },
+      "query": {
+        "fr": "Black Whale stratégie succession",
+        "en": "Black Whale succession strategy game"
+      },
+      "resource": {
+        "path": "/strategy",
+        "after": 359,
+        "answer": {
+          "fr": "Ouvrez Stratégie pour la simulation. Les alliances documentées dans le manga se consultent séparément dans la vue de la guerre de succession.",
+          "en": "Open Strategy for the simulation. The Succession War view separately records alliances documented in the manga."
+        }
+      }
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Où essayer la négociation de Morena dans le navigateur ?",
+        "en": "Where can I try Morena’s negotiation in a browser?"
+      },
+      "query": {
+        "fr": "jouer jeu Morena Borksen",
+        "en": "play Morena Borksen game"
+      },
+      "resource": {
+        "path": "/tour/morena",
+        "after": 410,
+        "answer": {
+          "fr": "Ouvrez le mode Morena après le chapitre 410. La partie reprend des éléments du dénouement de la négociation.",
+          "en": "Open Morena mode after chapter 410. The playable hand includes elements of the negotiation’s outcome."
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Comment essayer Little Eye pendant la visite ?",
+        "en": "Where can I try Little Eye during the tour?"
+      },
+      "query": {
+        "fr": "Little Eye visite 3D Nen",
+        "en": "Little Eye 3D tour Nen"
+      },
+      "resource": {
+        "path": "/guide#hatsu",
+        "after": 367,
+        "answer": {
+          "fr": "Le guide des pouvoirs interactifs décrit Little Eye dans Tour. Ouvrez le panneau des Hatsu de la visite pour choisir une technique compatible.",
+          "en": "The interactive abilities guide describes Little Eye in Tour. Open the tour’s Hatsu panel to pick a supported technique."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "slug": "halkenburg",
+  "title": {
+    "fr": "Halkenburg et ses hommes",
+    "en": "Halkenburg and his men"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Dans quel état Halkenburg retrouve-t-il ses gardes avant leur réveil ?",
+        "en": "What condition are Halkenburg’s guards in before they recover?"
+      },
+      "query": {
+        "fr": "Halkenburg gardes inconscients",
+        "en": "Halkenburg unconscious guards"
+      },
+      "sources": [
+        {
+          "chapter": 362,
+          "scene": "Halkenburg finds his bodyguards unconscious"
+        },
+        {
+          "chapter": 366,
+          "scene": "Halkenburg wakes among his recovered guards"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Que se passe-t-il quand Halkenburg affronte le roi ?",
+        "en": "What happens when Halkenburg confronts the king?"
+      },
+      "query": {
+        "fr": "Halkenburg confrontation roi",
+        "en": "Halkenburg king confrontation"
+      },
+      "sources": [
+        {
+          "chapter": 382,
+          "scene": "Halkenburg confronts Nasubi and fires on him"
+        },
+        {
+          "chapter": 382,
+          "scene": "The king's Guardian Spirit Beast stops the bullet"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Qui prend possession du corps de Shikaku ?",
+        "en": "Who takes over Shikaku’s body?"
+      },
+      "query": {
+        "fr": "corps Shikaku transfert",
+        "en": "Shikaku body transfer"
+      },
+      "sources": [
+        {
+          "chapter": 382,
+          "scene": "Halkenburg leaves the royal audience and Shikaku confronts his group"
+        },
+        {
+          "chapter": 382,
+          "scene": "Halkenburg's synchronized aura arrow transfers Sumidori into Shikaku's body"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Qui perçoit l’aura de Halkenburg dans la suite de Woble ?",
+        "en": "Who detects Halkenburg’s aura in Woble’s suite?"
+      },
+      "query": {
+        "fr": "aura Halkenburg 1014",
+        "en": "Halkenburg aura suite 1014"
+      },
+      "sources": [
+        {
+          "chapter": 382,
+          "scene": "Kurapika and Oito register Halkenburg's aura disturbance from Woble's suite"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Quel trajet effectue le corps de Shikaku ?",
+        "en": "Which rooms mark the path of Shikaku’s body?"
+      },
+      "query": {
+        "fr": "trajet Shikaku 1009",
+        "en": "Shikaku route 1009"
+      },
+      "sources": [
+        {
+          "chapter": 386,
+          "scene": "Shikaku's occupied body leaves room 1009 and shoots itself outside room 1007"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Qui perçoit l’aura de Halkenburg depuis la 1007 ?",
+        "en": "Who senses Halkenburg’s aura from 1007?"
+      },
+      "query": {
+        "fr": "aura Halkenburg 1007",
+        "en": "Halkenburg aura room 1007"
+      },
+      "sources": [
+        {
+          "chapter": 386,
+          "scene": "Luzurus and Basho sense Halkenburg's aura from inside room 1007"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Dans quel corps Halkenburg se transfère-t-il ensuite ?",
+        "en": "Which body does Halkenburg take over next?"
+      },
+      "query": {
+        "fr": "nouveau corps Halkenburg",
+        "en": "Halkenburg next body"
+      },
+      "sources": [
+        {
+          "chapter": 404,
+          "scene": "Halkenburg forces a mind swap into Balsamilco's body"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Qui appelle Benjamin depuis le corps de Balsamilco ?",
+        "en": "Who calls Benjamin from Balsamilco’s body?"
+      },
+      "query": {
+        "fr": "appel Benjamin Balsamilco",
+        "en": "Benjamin Balsamilco call"
+      },
+      "sources": [
+        {
+          "chapter": 411,
+          "scene": "Halkenburg calls Benjamin from Balsamilco's body"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Que remarque Nasubi pendant les funérailles de Halkenburg ?",
+        "en": "What does Nasubi notice at Halkenburg’s burial?"
+      },
+      "query": {
+        "fr": "flamme funérailles Halkenburg",
+        "en": "Halkenburg burial flame"
+      },
+      "sources": [
+        {
+          "chapter": 413,
+          "scene": "Nasubi sees Halkenburg's flame unlit at the burial"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Où retrouve-t-on Balsamilco et avec qui est-il détenu ?",
+        "en": "Where is Balsamilco found and who is detained with him?"
+      },
+      "query": {
+        "fr": "détention Balsamilco lieu",
+        "en": "Balsamilco detention location"
+      },
+      "sources": [
+        {
+          "chapter": 417,
+          "scene": "Balsamilco is found unconscious in room 1009"
+        },
+        {
+          "chapter": 417,
+          "scene": "Balsamilco and Coventoba are held in a dining room"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "slug": "mafia",
+  "title": {
+    "fr": "Mafias, territoires et enquête de Mizaistom",
+    "en": "Mafia territories and Mizaistom’s investigation"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "À quel niveau se trouve l’entrepôt visé par Luini ?",
+        "en": "Which tier houses the warehouse targeted by Luini?"
+      },
+      "query": {
+        "fr": "Luini entrepôt étage",
+        "en": "Luini warehouse tier"
+      },
+      "sources": [
+        {
+          "chapter": 378,
+          "scene": "Luini empties the Tier 5 warehouse guardpost"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Comment Luini s’échappe-t-il de l’entrepôt ?",
+        "en": "How does Luini escape the warehouse?"
+      },
+      "query": {
+        "fr": "Luini évasion entrepôt",
+        "en": "Luini warehouse escape"
+      },
+      "sources": [
+        {
+          "chapter": 379,
+          "scene": "Luini escapes from the warehouse through his spatial ability"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Comment Cashew brouille-t-elle l’enquête de Mizaistom ?",
+        "en": "How does Cashew mislead Mizaistom’s investigation?"
+      },
+      "query": {
+        "fr": "Cashew témoignage Mizaistom",
+        "en": "Cashew Mizaistom testimony"
+      },
+      "sources": [
+        {
+          "chapter": 379
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Quel type de cabine Cashew occupe-t-elle ?",
+        "en": "What type of cabin does Cashew occupy?"
+      },
+      "query": {
+        "fr": "cabine Cashew classe",
+        "en": "Cashew cabin class"
+      },
+      "sources": [
+        {
+          "chapter": 380,
+          "scene": "Cashew occupies an ordinary third-class cabin"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Depuis quel bureau Hinrigh travaille-t-il ?",
+        "en": "Which family office does Hinrigh work from?"
+      },
+      "query": {
+        "fr": "Hinrigh bureau famille",
+        "en": "Hinrigh family office"
+      },
+      "sources": [
+        {
+          "chapter": 380,
+          "scene": "Hinrigh works from the Xi-Yu family office"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Qui reçoit Nobunaga et Phinks au bureau des Cha-R ?",
+        "en": "Who welcomes Nobunaga and Phinks at the Cha-R office?"
+      },
+      "query": {
+        "fr": "réunion bureau Cha-R",
+        "en": "Cha-R office meeting"
+      },
+      "sources": [
+        {
+          "chapter": 380,
+          "scene": "Ken'i Wang receives Nobunaga and Phinks in the Cha-R office"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Qui explique à la Brigade les territoires mafieux ?",
+        "en": "Who briefs the Spiders on mafia territory?"
+      },
+      "query": {
+        "fr": "territoires mafias Brigade",
+        "en": "Spider mafia territory briefing"
+      },
+      "sources": [
+        {
+          "chapter": 384,
+          "scene": "Ken'i Wang briefs Nobunaga and Phinks on mafia territory and Morena's disappearance"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Quelles décisions distinguent Onior et Brocco Li ?",
+        "en": "How do Onior and Brocco Li approach the crisis differently?"
+      },
+      "query": {
+        "fr": "Onior Brocco Li décisions",
+        "en": "Onior and Brocco Li mafia decisions"
+      },
+      "sources": [
+        {
+          "chapter": 384,
+          "scene": "Onior Longbao reviews the balance between the three mafia families"
+        },
+        {
+          "chapter": 384,
+          "scene": "Brocco Li orders his people to locate Morena"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Qui Zhang Lei va-t-il voir sous escorte ?",
+        "en": "Who does Zhang Lei visit under guard?"
+      },
+      "query": {
+        "fr": "Zhang Lei visite escorte",
+        "en": "Zhang Lei escorted visit"
+      },
+      "sources": [
+        {
+          "chapter": 390,
+          "scene": "Zhang Lei travels under guard to speak with Onior Longbao"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Quels membres des Xi-Yu se séparent au niveau 3 ?",
+        "en": "Which Xi-Yu members split up on Tier 3?"
+      },
+      "query": {
+        "fr": "Xi-Yu trio niveau 3",
+        "en": "Xi-Yu trio Tier 3"
+      },
+      "sources": [
+        {
+          "chapter": 390,
+          "scene": "Hinrigh, Rinchi and Zakuro receive the search assignment"
+        },
+        {
+          "chapter": 390,
+          "scene": "The Xi-Yu trio crosses the Tier 3 public concourse and splits its search"
+        }
+      ]
+    }
+  ]
+}

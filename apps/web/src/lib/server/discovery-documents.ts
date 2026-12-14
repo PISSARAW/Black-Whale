@@ -1,3 +1,4 @@
+import { questionTopic, topics } from './voyageQuestions'
 import { voyageNotes } from './voyageNotes'
 import { FILMS, filmPath } from '$lib/cinema/catalog'
 import { localizePath, type Locale } from '$lib/i18n/config'
@@ -185,6 +186,25 @@ function voyageSection(locale: Locale, limit?: number) {
   return ['## ' + title, '', ...entries].join('\n')
 }
 
+function questionSection(locale: Locale) {
+  const title = locale === 'fr' ? 'Questions sur le Black Whale' : 'Black Whale questions'
+  const groups = topics.map(({ slug }) => {
+    const topic = questionTopic(slug, locale)!
+    const heading = markdownLink(topic.title, localizedUrl(topic.path, locale))
+    const entries = topic.cards.map((card) => {
+      const question = markdownLink(card.question, localizedUrl(topic.path + '#' + card.id, locale))
+      const source = card.resource
+        ? markdownLink('Explore Black Whale', localizedUrl(card.resource, locale))
+        : card.chapters
+            .map((n) => markdownLink('Ch. ' + n, localizedUrl('/chapters/' + n, locale)))
+            .join(' · ')
+      return '- ' + question + ' ' + card.answer + ' · ' + source
+    })
+    return ['### ' + heading, '', ...entries].join('\n')
+  })
+  return ['## ' + title, ...groups].join('\n\n')
+}
+
 function filmSection(locale: Locale): string {
   const entries = FILMS.map((film) => {
     const { title, synopsis } = film.copy[locale]
@@ -212,6 +232,7 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
     [
       discoveryGuides[locale].trimEnd(),
       voyageSection(locale, limit),
+      questionSection(locale),
       dossierSection(labels.characters, characterDossiers, locale),
       dossierSection(labels.abilities, abilityDossiers, locale),
       dossierSection(labels.events, eventDossiers, locale),

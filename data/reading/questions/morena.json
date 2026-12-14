@@ -1,0 +1,175 @@
+{
+  "slug": "morena",
+  "title": {
+    "fr": "Morena et Contagion",
+    "en": "Morena and Contagion"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Combien de survivants Morena réunit-elle et dans quelle chambre ?",
+        "en": "How many survivors does Morena gather and in which room?"
+      },
+      "query": {
+        "fr": "Morena survivants chambre",
+        "en": "Morena survivors room"
+      },
+      "sources": [
+        {
+          "chapter": 378,
+          "scene": "Morena gathers the twenty-three surviving Heil-Ly in room 302 and infects them one by one"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Qui donne l’ordre de retrouver Morena ?",
+        "en": "Who orders the search for Morena?"
+      },
+      "query": {
+        "fr": "ordre retrouver Morena",
+        "en": "order find Morena"
+      },
+      "sources": [
+        {
+          "chapter": 384,
+          "scene": "Brocco Li orders his people to locate Morena"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "À quel événement les hommes de Morena préparent-ils leur intervention ?",
+        "en": "Which event are Morena’s people preparing to attend?"
+      },
+      "query": {
+        "fr": "Morena intervention cortège",
+        "en": "Morena procession plan"
+      },
+      "sources": [
+        {
+          "chapter": 405,
+          "scene": "Morena's people prepare to work Halkenburg's funeral"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Quand commence le jeu de négociation entre Morena et Borksen ?",
+        "en": "When does the negotiation game between Morena and Borksen begin?"
+      },
+      "query": {
+        "fr": "début jeu Morena Borksen",
+        "en": "Morena Borksen game start"
+      },
+      "sources": [
+        {
+          "chapter": 407,
+          "scene": "Morena begins her negotiation game with Borksen"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Pourquoi Morena propose-t-elle un jeu de cartes à Borksen ?",
+        "en": "Why does Morena propose a card game to Borksen?"
+      },
+      "query": {
+        "fr": "but jeu cartes Morena",
+        "en": "Morena card game purpose"
+      },
+      "sources": [
+        {
+          "chapter": 407
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Qu’apprend Borksen sur le passé et les intentions de Morena ?",
+        "en": "What does Borksen learn about Morena’s past and intentions?"
+      },
+      "query": {
+        "fr": "Morena passé intentions",
+        "en": "Morena past motives"
+      },
+      "sources": [
+        {
+          "chapter": 408
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Que reçoit Borksen en échange du baiser et quelle en est la conséquence ?",
+        "en": "What does Borksen get for the kiss and what else does it trigger?"
+      },
+      "query": {
+        "fr": "baiser Borksen carte Contagion",
+        "en": "Borksen kiss Contagion card"
+      },
+      "sources": [
+        {
+          "chapter": 409
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Quelle réponse Borksen donne-t-elle à Morena ?",
+        "en": "What answer does Borksen give Morena?"
+      },
+      "query": {
+        "fr": "réponse finale Borksen",
+        "en": "Borksen final answer"
+      },
+      "sources": [
+        {
+          "chapter": 410,
+          "scene": "Borksen accepts Morena's offer"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "À quel niveau Borksen rejoint-elle les Heil-Ly ?",
+        "en": "At what level does Borksen join the Heil-Ly?"
+      },
+      "query": {
+        "fr": "Borksen niveau recrutement",
+        "en": "Borksen recruitment level"
+      },
+      "sources": [
+        {
+          "chapter": 410
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Combien de soldats disparaissent pendant le dénouement de la négociation ?",
+        "en": "How many soldiers disappear as the negotiation ends?"
+      },
+      "query": {
+        "fr": "soldats disparus négociation Morena",
+        "en": "Morena negotiation missing soldiers"
+      },
+      "sources": [
+        {
+          "chapter": 410,
+          "scene": "Three soldiers vanish in room 3101"
+        }
+      ]
+    }
+  ]
+}

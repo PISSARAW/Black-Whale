@@ -1,0 +1,182 @@
+{
+  "slug": "guardian-beasts",
+  "title": {
+    "fr": "Les bêtes de Nen gardiennes",
+    "en": "Guardian Spirit Beasts"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "À qui Luzurus s’adresse-t-il au sujet des bêtes de Nen ?",
+        "en": "Who does Luzurus ask about the Guardian Spirit Beasts?"
+      },
+      "query": {
+        "fr": "Luzurus questions bêtes Nen",
+        "en": "Luzurus guardian beast questions"
+      },
+      "sources": [
+        {
+          "chapter": 362,
+          "scene": "Luzurus questions his Hunters about the Guardian Spirit Beasts"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Qui Tyson sollicite-t-elle pour décrire sa propre bête ?",
+        "en": "Who does Tyson ask to describe her own beast?"
+      },
+      "query": {
+        "fr": "Tyson description bête Nen",
+        "en": "Tyson spirit beast description"
+      },
+      "sources": [
+        {
+          "chapter": 362,
+          "scene": "Tyson asks Izunavi what her beast looks like"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Quel prince ignore la bête qui plane au-dessus de sa fête ?",
+        "en": "Which prince ignores the beast hovering over his party?"
+      },
+      "query": {
+        "fr": "bête Nen fête prince",
+        "en": "guardian beast party prince"
+      },
+      "sources": [
+        {
+          "chapter": 362,
+          "scene": "Sale-sale ignores the beast hovering over his party"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "À quoi l’entourage de Woble attribue-t-il la disparition de Hanzo ?",
+        "en": "How does Woble’s team explain Hanzo’s disappearance?"
+      },
+      "query": {
+        "fr": "disparition Hanzo hypothèse",
+        "en": "Hanzo disappearance theory"
+      },
+      "sources": [
+        {
+          "chapter": 374,
+          "scene": "The Woble camp takes stock: Hanzo's disappearance is read as a defence by Marayam's Nen beast, and keeping a line to him open is called essential"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Pourquoi quitter la suite de Marayam pose-t-il problème ?",
+        "en": "Why is leaving Marayam’s suite risky?"
+      },
+      "query": {
+        "fr": "Marayam espace Nen sortie",
+        "en": "Marayam Nen space exit"
+      },
+      "sources": [
+        {
+          "chapter": 375
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Quelle bête Predator dévore-t-il ?",
+        "en": "Which Guardian Spirit Beast does Predator devour?"
+      },
+      "query": {
+        "fr": "Predator Rihan cible",
+        "en": "Rihan Predator target"
+      },
+      "sources": [
+        {
+          "chapter": 381,
+          "scene": "Rihan's Predator devours Salé-salé's Guardian Spirit Beast beside the prince's bed"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Qu’est-ce qui protège Nasubi du tir de Halkenburg ?",
+        "en": "What protects Nasubi from Halkenburg’s shot?"
+      },
+      "query": {
+        "fr": "protection Nasubi balle",
+        "en": "Nasubi bullet protection"
+      },
+      "sources": [
+        {
+          "chapter": 382,
+          "scene": "The king's Guardian Spirit Beast stops the bullet"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Qui examine la pièce de Nen après sa transformation ?",
+        "en": "Who examines the Nen coin after it changes?"
+      },
+      "query": {
+        "fr": "pièce Nen Zhang Lei analyse",
+        "en": "Zhang Lei Nen coin analysis"
+      },
+      "sources": [
+        {
+          "chapter": 389,
+          "scene": "Zhang Lei's household examines the changed Nen coin"
+        },
+        {
+          "chapter": 390,
+          "scene": "Coventoba and Tenftory continue examining Zhang Lei's coin"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Quel mécanisme Kurapika étudie-t-il dans les pièces de Zhang Lei ?",
+        "en": "What mechanism does Kurapika study in Zhang Lei’s coins?"
+      },
+      "query": {
+        "fr": "théorie pièces Zhang Lei",
+        "en": "Zhang Lei coin theory"
+      },
+      "sources": [
+        {
+          "chapter": 404,
+          "scene": "Kurapika models the cumulative conjuration in Zhang Lei's coins"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Comment le camp de Marayam réagit-il à l’ordre de quitter son espace ?",
+        "en": "How does Marayam’s group respond to the order to leave its space?"
+      },
+      "query": {
+        "fr": "Marayam refus loi martiale",
+        "en": "Marayam martial law refusal"
+      },
+      "sources": [
+        {
+          "chapter": 415,
+          "scene": "Marayam's camp refuses to leave its Nen space"
+        }
+      ]
+    }
+  ]
+}

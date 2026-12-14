@@ -1,0 +1,189 @@
+{
+  "slug": "fourth-prince",
+  "title": {
+    "fr": "Le quatrième prince sous la loi martiale",
+    "en": "The fourth prince under martial law"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Quel état de Nen Tserriednich maintient-il pendant l’annonce ?",
+        "en": "What Nen state does Tserriednich maintain during the announcement?"
+      },
+      "query": {
+        "fr": "Tserriednich annonce état Nen",
+        "en": "Tserriednich announcement Nen state"
+      },
+      "sources": [
+        {
+          "chapter": 415,
+          "scene": "Tserriednich maintains Zetsu through the announcement"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Qui Tserriednich prépare-t-il à sa fausse mort ?",
+        "en": "Who does Tserriednich prepare for his apparent death?"
+      },
+      "query": {
+        "fr": "Tserriednich fausse mort témoin",
+        "en": "Tserriednich fake death witness"
+      },
+      "sources": [
+        {
+          "chapter": 416,
+          "scene": "Tserriednich prepares Salkov to witness his false death"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Comment comprendre le tir de Benjamin dans la 1004 ?",
+        "en": "How does the later prediction explain Benjamin’s shot in 1004?"
+      },
+      "query": {
+        "fr": "tir Benjamin chambre 1004",
+        "en": "Benjamin shot room 1004"
+      },
+      "sources": [
+        {
+          "chapter": 416,
+          "scene": "Benjamin breaches room 1004 and shoots Tserriednich"
+        },
+        {
+          "chapter": 418,
+          "scene": "Tserriednich watches Benjamin execute his predicted double"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Que fait Salkov lors de la veillée funèbre du quatrième prince ?",
+        "en": "What does Salkov do at the fourth prince’s wake?"
+      },
+      "query": {
+        "fr": "Salkov testament veillée",
+        "en": "Salkov will wake"
+      },
+      "sources": [
+        {
+          "chapter": 418,
+          "scene": "Tserriednich stages his own sealed-coffin wake"
+        },
+        {
+          "chapter": 418
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Par quelle voie Tserriednich quitte-t-il la 1004 ?",
+        "en": "Which route does Tserriednich take out of 1004?"
+      },
+      "query": {
+        "fr": "Tserriednich sortie 1004",
+        "en": "Tserriednich 1004 exit"
+      },
+      "sources": [
+        {
+          "chapter": 418,
+          "scene": "Tserriednich leaves room 1004 through Route A"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Quelle est la portée estimée du Diable de Laplace ?",
+        "en": "What is the estimated range of Laplace’s Devil?"
+      },
+      "query": {
+        "fr": "portée Diable de Laplace",
+        "en": "Laplace Devil range"
+      },
+      "sources": [
+        {
+          "chapter": 419
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Pourquoi Tserriednich doit-il passer par le casino VIP ?",
+        "en": "Why does Tserriednich have to go through the VIP casino?"
+      },
+      "query": {
+        "fr": "Tserriednich passerelles casino",
+        "en": "Tserriednich bridges casino"
+      },
+      "sources": [
+        {
+          "chapter": 419,
+          "scene": "The royal army locks down Tier 1 and retracts the bridges"
+        },
+        {
+          "chapter": 419,
+          "scene": "Tserriednich reaches the VIP casino after Route A is retracted"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Que découvre le prince en arrivant au casino ?",
+        "en": "What does the prince discover on reaching the casino?"
+      },
+      "query": {
+        "fr": "découverte patrouilles casino",
+        "en": "casino patrol discovery"
+      },
+      "sources": [
+        {
+          "chapter": 420,
+          "scene": "Tserriednich discovers the casino patrols killed without gunfire"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Que devient la prédiction de mort face à Hisoka ?",
+        "en": "What happens to the predicted death against Hisoka?"
+      },
+      "query": {
+        "fr": "Hisoka mort prédite Tserriednich",
+        "en": "Hisoka Tserriednich predicted death"
+      },
+      "sources": [
+        {
+          "chapter": 420,
+          "scene": "Hisoka kills the patrols while Tserriednich escapes the predicted death"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Où débouche l’escalier de secours emprunté par Tserriednich ?",
+        "en": "Where does the emergency stair taken by Tserriednich lead?"
+      },
+      "query": {
+        "fr": "Tserriednich escalier secours",
+        "en": "Tserriednich emergency stair"
+      },
+      "sources": [
+        {
+          "chapter": 420,
+          "scene": "Tserriednich descends the emergency stair and reaches the exterior deck"
+        }
+      ]
+    }
+  ]
+}

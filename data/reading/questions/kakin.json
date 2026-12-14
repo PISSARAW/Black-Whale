@@ -1,0 +1,182 @@
+{
+  "slug": "kakin",
+  "title": {
+    "fr": "Princes, reines et alliances de Kakin",
+    "en": "Kakin princes, queens and alliances"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Qui interroge Nasubi sur le droit d’abandonner ?",
+        "en": "Who asks Nasubi about withdrawing from the contest?"
+      },
+      "query": {
+        "fr": "abandon succession Nasubi",
+        "en": "Nasubi withdrawal rule"
+      },
+      "sources": [
+        {
+          "chapter": 363,
+          "scene": "Camilla puts the drop-out rule to the king"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Quel prince propose une trêve par téléphone ?",
+        "en": "Which prince proposes a truce by phone?"
+      },
+      "query": {
+        "fr": "trêve téléphone Woble",
+        "en": "Woble phone truce"
+      },
+      "sources": [
+        {
+          "chapter": 365,
+          "scene": "Tubeppa calls room 1014 to propose a truce"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Quel prince reçoit la délégation de Woble à sa table ?",
+        "en": "Which prince hosts Woble’s delegation for a meal?"
+      },
+      "query": {
+        "fr": "repas délégation Woble",
+        "en": "Woble delegation dinner"
+      },
+      "sources": [
+        {
+          "chapter": 365,
+          "scene": "Zhang Lei receives the Woble camp"
+        },
+        {
+          "chapter": 366,
+          "scene": "Zhang Lei hosts the Woble camp at his dining table"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Avec qui Kacho prend-elle son repas ?",
+        "en": "Who eats with Kacho aboard the ship?"
+      },
+      "query": {
+        "fr": "repas Kacho Black Whale",
+        "en": "Kacho dining companion"
+      },
+      "sources": [
+        {
+          "chapter": 366,
+          "scene": "Kacho eats with Melody"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Quelle reine accompagne Salé-Salé pendant la fête ?",
+        "en": "Which queen joins Salé-Salé at the party?"
+      },
+      "query": {
+        "fr": "reine fête Salé-Salé",
+        "en": "Sale Sale party queen"
+      },
+      "sources": [
+        {
+          "chapter": 366,
+          "scene": "Sale-sale remains at his party with Queen Swinko-swinko"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "À qui Butch fait-il son rapport ?",
+        "en": "Who receives Butch’s report?"
+      },
+      "query": {
+        "fr": "Butch rapport prince",
+        "en": "Butch report prince Kakin"
+      },
+      "sources": [
+        {
+          "chapter": 366,
+          "scene": "Butch reports to Tubeppa"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Avec quelle reine Camilla dîne-t-elle ?",
+        "en": "Which queen dines with Camilla?"
+      },
+      "query": {
+        "fr": "Camilla dîner reine",
+        "en": "Camilla dinner queen"
+      },
+      "sources": [
+        {
+          "chapter": 366,
+          "scene": "Camilla eats with Queen Duazul"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Quel prince fête son anniversaire à bord ?",
+        "en": "Which prince celebrates a birthday aboard the ship?"
+      },
+      "query": {
+        "fr": "anniversaire prince Kakin",
+        "en": "Kakin prince birthday"
+      },
+      "sources": [
+        {
+          "chapter": 389,
+          "scene": "Tyson enters her birthday gathering"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Qui propose une alliance sous contrat à Kurapika ?",
+        "en": "Who offers Kurapika a binding alliance?"
+      },
+      "query": {
+        "fr": "alliance contrat Kurapika",
+        "en": "Kurapika binding alliance"
+      },
+      "sources": [
+        {
+          "chapter": 401,
+          "scene": "Longhi offers Kurapika a binding alliance"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Quelle reine est désignée comme la mère de Halkenburg ?",
+        "en": "Which queen is identified as Halkenburg’s mother?"
+      },
+      "query": {
+        "fr": "Halkenburg véritable mère",
+        "en": "Halkenburg birth mother"
+      },
+      "sources": [
+        {
+          "chapter": 403
+        }
+      ]
+    }
+  ]
+}

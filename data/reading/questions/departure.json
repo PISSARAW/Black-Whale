@@ -1,0 +1,179 @@
+{
+  "slug": "departure",
+  "title": {
+    "fr": "Départ et chronologie de la traversée",
+    "en": "Departure and voyage timeline"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "D’où part le Black Whale et quelle est sa destination ?",
+        "en": "Where does the Black Whale depart from and where is it headed?"
+      },
+      "query": {
+        "fr": "départ Black Whale destination",
+        "en": "Black Whale departure destination"
+      },
+      "sources": [
+        {
+          "chapter": 359,
+          "scene": "The Black Whale leaves the port of Kakin for the New Continent"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Qui participe au banquet inaugural ?",
+        "en": "Who attends the opening banquet?"
+      },
+      "query": {
+        "fr": "banquet inaugural Kakin",
+        "en": "Kakin opening banquet"
+      },
+      "sources": [
+        {
+          "chapter": 359,
+          "scene": "The inaugural banquet gathers the royal family"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "À qui Kacho propose-t-elle une alliance au banquet ?",
+        "en": "Who does Kacho approach for an alliance at the banquet?"
+      },
+      "query": {
+        "fr": "alliance Kacho banquet",
+        "en": "Kacho banquet alliance"
+      },
+      "sources": [
+        {
+          "chapter": 359,
+          "scene": "Kacho proposes an alliance to Fugetsu during the banquet"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Combien de temps s’est écoulé depuis la sirène du départ au chapitre 369 ?",
+        "en": "How long since the departure horn in chapter 369?"
+      },
+      "query": {
+        "fr": "durée traversée HxH 369",
+        "en": "HxH 369 elapsed time"
+      },
+      "sources": [
+        {
+          "chapter": 369,
+          "scene": "Eighteen hours have passed since the departure horn"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Quel repère temporel ouvre le chapitre 374 ?",
+        "en": "How far into the voyage is chapter 374?"
+      },
+      "query": {
+        "fr": "temps écoulé Black Whale 374",
+        "en": "Black Whale 374 time stamp"
+      },
+      "sources": [
+        {
+          "chapter": 374,
+          "scene": "A caption gives the elapsed time since the ship put to sea: 37 h 30 min"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Quelle heure indique le réveil de Fugetsu ?",
+        "en": "What time does Fugetsu’s bedside clock show?"
+      },
+      "query": {
+        "fr": "heure réveil Fugetsu",
+        "en": "Fugetsu clock time"
+      },
+      "sources": [
+        {
+          "chapter": 374,
+          "scene": "Fugetsu wakes in her bed; the clock at her bedside reads TUESDAY 01:27 AM"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "À quelle heure a lieu le cours du troisième jour ?",
+        "en": "What time is the lesson on day three?"
+      },
+      "query": {
+        "fr": "cours Nen troisième jour",
+        "en": "day three Nen lesson"
+      },
+      "sources": [
+        {
+          "chapter": 376,
+          "scene": "A caption dates the session: third day, 10:05 in the morning"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Dans quel chapitre commence le banquet du dimanche ?",
+        "en": "Which chapter opens the Sunday banquet?"
+      },
+      "query": {
+        "fr": "banquet dimanche chapitre HxH",
+        "en": "HxH Sunday banquet chapter"
+      },
+      "sources": [
+        {
+          "chapter": 382,
+          "scene": "The Sunday banquet begins"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Quand meurt le corps d’origine de Halkenburg ?",
+        "en": "When does Halkenburg’s original body die?"
+      },
+      "query": {
+        "fr": "mort corps Halkenburg",
+        "en": "Halkenburg original body death"
+      },
+      "sources": [
+        {
+          "chapter": 406,
+          "scene": "Halkenburg's first body dies"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "À quelle heure Benjamin proclame-t-il la loi martiale ?",
+        "en": "What time does Benjamin declare martial law?"
+      },
+      "query": {
+        "fr": "heure loi martiale Kakin",
+        "en": "Kakin martial law time"
+      },
+      "sources": [
+        {
+          "chapter": 413,
+          "scene": "Benjamin proclaims special martial law at 14:15"
+        }
+      ]
+    }
+  ]
+}

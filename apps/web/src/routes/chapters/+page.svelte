@@ -34,9 +34,9 @@
 />
 <main class="voyage" data-hatsu-pass>
   <nav>
-    <a href={$link('/')}>← Explore Black Whale</a><a href={$link('/timeline')}
-      >{fr ? 'Chronologie' : 'Timeline'}</a
-    >
+    <a href={$link('/')}>← Explore Black Whale</a><a href={$link('/questions')}
+      >{fr ? 'Questions par thème' : 'Questions by topic'}</a
+    ><a href={$link('/timeline')}>{fr ? 'Chronologie' : 'Timeline'}</a>
   </nav>
   <header>
     <small>Hunter × Hunter · Black Whale 01</small>

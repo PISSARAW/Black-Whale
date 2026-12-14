@@ -1,0 +1,186 @@
+{
+  "slug": "twins",
+  "title": {
+    "fr": "Kacho et Fugetsu",
+    "en": "Kacho and Fugetsu"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Quel passage relie Fugetsu à la chambre de Kacho ?",
+        "en": "Which passage takes Fugetsu to Kacho’s room?"
+      },
+      "query": {
+        "fr": "passage Fugetsu Kacho",
+        "en": "Fugetsu Kacho portal"
+      },
+      "sources": [
+        {
+          "chapter": 374,
+          "scene": "Fugetsu crosses Magical Worm and reaches Kacho's room"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Pourquoi les sœurs préparent-elles un concert ?",
+        "en": "Why do the sisters plan a concert?"
+      },
+      "query": {
+        "fr": "concert évasion sœurs",
+        "en": "sisters concert escape"
+      },
+      "sources": [
+        {
+          "chapter": 377,
+          "scene": "Kacho and Fugetsu prepare their concert as cover for an escape plan"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "À quel niveau Fugetsu réapparaît-elle seule ?",
+        "en": "Which tier does Fugetsu appear on alone?"
+      },
+      "query": {
+        "fr": "Fugetsu seule étage",
+        "en": "Fugetsu alone tier"
+      },
+      "sources": [
+        {
+          "chapter": 380,
+          "scene": "Fugetsu emerges alone on Tier 3"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Combien de temps Kaiser fait-il surveiller Fugetsu ?",
+        "en": "How long does Kaiser place Fugetsu under surveillance?"
+      },
+      "query": {
+        "fr": "Kaiser surveillance durée",
+        "en": "Kaiser surveillance duration"
+      },
+      "sources": [
+        {
+          "chapter": 381,
+          "scene": "Kaiser sets the terms of Fugetsu’s 72-hour surveillance"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Combien de temps dure le solo de flûte de Melody ?",
+        "en": "How long is Melody’s flute solo at the banquet?"
+      },
+      "query": {
+        "fr": "durée solo Melody",
+        "en": "Melody flute solo duration"
+      },
+      "sources": [
+        {
+          "chapter": 383,
+          "scene": "Melody plays a three-minute flute solo that holds the banquet"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Quel chemin empruntent les sœurs et qui lance leur capsule ?",
+        "en": "Which route do the sisters take and who launches their pod?"
+      },
+      "query": {
+        "fr": "itinéraire capsule jumelles",
+        "en": "twins escape pod route"
+      },
+      "sources": [
+        {
+          "chapter": 383,
+          "scene": "Kacho and Fugetsu run from the banquet through the emergency corridor"
+        },
+        {
+          "chapter": 383,
+          "scene": "Keeney launches Kacho and Fugetsu in an evacuation pod"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Que rencontrent les sœurs à l’extérieur du Black Whale ?",
+        "en": "What surrounds the sisters outside the Black Whale?"
+      },
+      "query": {
+        "fr": "mains capsule Kacho",
+        "en": "Kacho pod hands"
+      },
+      "sources": [
+        {
+          "chapter": 383,
+          "scene": "Spectral hands surround the pod outside the ship"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Comment Fugetsu revient-elle et que devient Kacho ?",
+        "en": "How does Fugetsu return and what happens to Kacho?"
+      },
+      "query": {
+        "fr": "mort Kacho retour Fugetsu",
+        "en": "Kacho death Fugetsu return"
+      },
+      "sources": [
+        {
+          "chapter": 383,
+          "scene": "Kacho pushes Fugetsu through Magical Worm's outbound door"
+        },
+        {
+          "chapter": 383,
+          "scene": "Kacho dies alone in the drifting pod"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Qui rejoint Fugetsu sous les traits de Kacho ?",
+        "en": "Who rejoins Fugetsu in Kacho’s form?"
+      },
+      "query": {
+        "fr": "double Kacho Without You",
+        "en": "Kacho double Without You"
+      },
+      "sources": [
+        {
+          "chapter": 383,
+          "scene": "Without You assumes Kacho's form and rejoins Fugetsu"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Qui distribue les lettres de Kacho et sous quelle escorte ?",
+        "en": "Who delivers Kacho’s letters and who escorts her?"
+      },
+      "query": {
+        "fr": "distribution lettres Kacho",
+        "en": "Kacho letters delivery"
+      },
+      "sources": [
+        {
+          "chapter": 402
+        }
+      ]
+    }
+  ]
+}

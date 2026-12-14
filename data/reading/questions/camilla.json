@@ -1,0 +1,178 @@
+{
+  "slug": "camilla",
+  "title": {
+    "fr": "Camilla et ses gardes",
+    "en": "Camilla and her guards"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Depuis quel endroit Musse surveille-t-il Camilla ?",
+        "en": "Where does Musse watch Camilla from?"
+      },
+      "query": {
+        "fr": "Musse surveillance Camilla",
+        "en": "Musse watching Camilla"
+      },
+      "sources": [
+        {
+          "chapter": 366,
+          "scene": "Musse watches Camilla from the passage"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Qui tue Camilla en premier ?",
+        "en": "Who kills Camilla first?"
+      },
+      "query": {
+        "fr": "première mort Camilla",
+        "en": "Camilla first death"
+      },
+      "sources": [
+        {
+          "chapter": 373,
+          "scene": "Musse kills Camilla"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Comment Camilla revient-elle à la vie ?",
+        "en": "How does Camilla come back to life?"
+      },
+      "query": {
+        "fr": "résurrection Camilla Nen",
+        "en": "Camilla Nen resurrection"
+      },
+      "sources": [
+        {
+          "chapter": 373,
+          "scene": "Camilla's post-mortem beast kills Musse and resurrects her"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Qui Camilla attaque-t-elle après son retour ?",
+        "en": "Who does Camilla attack after returning to life?"
+      },
+      "query": {
+        "fr": "Camilla après résurrection",
+        "en": "Camilla after revival"
+      },
+      "sources": [
+        {
+          "chapter": 373,
+          "scene": "Camilla attacks Benjamin"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Quel argument le camp de Camilla avance-t-il devant la Justice ?",
+        "en": "What legal argument does Camilla’s side make?"
+      },
+      "query": {
+        "fr": "Camilla légitime défense",
+        "en": "Camilla self defense"
+      },
+      "sources": [
+        {
+          "chapter": 376,
+          "scene": "Camilla's camp pleads self-defence and demands Musse be handed over, charging Benjamin with ordering the killing"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Comment le camp de Benjamin répond-il aux accusations de Camilla ?",
+        "en": "How does Benjamin’s side answer Camilla’s accusation?"
+      },
+      "query": {
+        "fr": "réponse Benjamin procès",
+        "en": "Benjamin court response"
+      },
+      "sources": [
+        {
+          "chapter": 376,
+          "scene": "Benjamin's camp objects that ten rounds at an unarmed prince is disproportionate, and disowns Musse"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Quelle restriction Cleapatro impose-t-il aux deux princes ?",
+        "en": "What restriction does Cleapatro impose on both princes?"
+      },
+      "query": {
+        "fr": "décision Cleapatro princes",
+        "en": "Cleapatro ruling princes"
+      },
+      "sources": [
+        {
+          "chapter": 376,
+          "scene": "Cleapatro confines both princes to the VIP zone under escort and has the Royal Army search every residence"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Que comparent les gardes chargés de maudire les princes ?",
+        "en": "What do Camilla’s curse bearers compare?"
+      },
+      "query": {
+        "fr": "gardes Camilla malédictions",
+        "en": "Camilla curse guards"
+      },
+      "sources": [
+        {
+          "chapter": 389,
+          "scene": "Camilla's Have-Not guards compare their assigned curse targets"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Qui se sacrifie pour maudire Benjamin ?",
+        "en": "Who sacrifices herself to curse Benjamin?"
+      },
+      "query": {
+        "fr": "sacrifice malédiction Benjamin",
+        "en": "Benjamin curse sacrifice"
+      },
+      "sources": [
+        {
+          "chapter": 416,
+          "scene": "Moswana sacrifices herself and curses Benjamin"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Pourquoi éviter le pouvoir de Camilla ne suffit-il pas à Benjamin ?",
+        "en": "Why is avoiding Camilla’s ability not enough for Benjamin?"
+      },
+      "query": {
+        "fr": "Benjamin Camilla Moswana malédiction",
+        "en": "Benjamin Camilla Moswana curse"
+      },
+      "sources": [
+        {
+          "chapter": 416
+        }
+      ]
+    }
+  ]
+}

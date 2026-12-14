@@ -6,6 +6,7 @@ import { foldSearch, searchWords } from '$lib/search/text'
 import type { SearchIntent, SearchResponse } from '$lib/search/types'
 import { normalizeSearchIntent } from './siteSearchFacets'
 import {
+  exactTitle,
   rankSearchDocuments,
   visibleSearchDocuments,
   type SearchDocument,
@@ -62,9 +63,8 @@ export function createSiteSearch(ports: {
         : visibleSearchDocuments(documents, cap).filter(
             (doc) => doc.chapter !== null && doc.chapter >= since,
           )
-    const exact = visible.some((doc) =>
-      [doc.titleEn, doc.titleFr].some((title) => foldSearch(title) === foldSearch(context.query)),
-    )
+    const normalized = foldSearch(context.query)
+    const exact = visible.find((doc) => exactTitle(doc, normalized))
     let intent: SearchIntent | null = null
     if (context.semantic && !exact) {
       intent = await ports.interpret(context.query, context.locale)
@@ -73,7 +73,9 @@ export function createSiteSearch(ports: {
       ...rankSearchDocuments(visible, {
         query: context.query,
         locale: context.locale,
-        intent: resolvedIntent(context, intent, question),
+        intent: exact?.id.startsWith('question:')
+          ? { kind: 'all', category: 'none', terms: [normalized] }
+          : resolvedIntent(context, intent, question),
         section: context.section,
         chapterRange: since !== undefined,
         offset: context.offset,

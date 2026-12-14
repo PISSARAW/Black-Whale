@@ -1,0 +1,199 @@
+{
+  "slug": "cinema",
+  "title": {
+    "fr": "Vidéos et adaptations du Black Whale",
+    "en": "Black Whale videos and adaptations"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Où voir les vidéos de fans sur la traversée du Black Whale ?",
+        "en": "Where can I watch fan videos about the Black Whale voyage?"
+      },
+      "query": {
+        "fr": "vidéos Black Whale HxH",
+        "en": "Black Whale HxH fan videos"
+      },
+      "resource": {
+        "path": "/cinema",
+        "after": 359,
+        "answer": {
+          "fr": "Le catalogue Cinéma rassemble les films, clips et bandes-annonces. Chaque fiche précise le format disponible.",
+          "en": "The Cinema catalogue brings together films, clips and trailers. Each dossier identifies the available format."
+        }
+      }
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Comment retrouver les liens YouTube des adaptations ?",
+        "en": "Where can I find YouTube links for the adaptations?"
+      },
+      "query": {
+        "fr": "Explore Black Whale vidéos YouTube",
+        "en": "Explore Black Whale YouTube videos"
+      },
+      "resource": {
+        "path": "/guide#cinema",
+        "after": 359,
+        "answer": {
+          "fr": "La rubrique Cinéma du guide réunit les liens de lecture et les références des vidéos disponibles.",
+          "en": "The Cinema section of the guide collects viewing links and references for available videos."
+        }
+      }
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Où regarder la bande-annonce de Silent Majority ?",
+        "en": "Where can I watch the Silent Majority trailer?"
+      },
+      "query": {
+        "fr": "bande annonce Silent Majority HxH",
+        "en": "Silent Majority HxH trailer"
+      },
+      "resource": {
+        "path": "/cinema/silent-majority",
+        "after": 370,
+        "answer": {
+          "fr": "La fiche Silent Majority présente la bande-annonce Onze Secondes, centrée sur les témoins du cours de Nen.",
+          "en": "The Silent Majority dossier presents the Eleven Seconds trailer, focused on the witnesses in the Nen class."
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Quels chapitres relire pour comprendre Onze Secondes ?",
+        "en": "Which chapters should I reread for Eleven Seconds?"
+      },
+      "query": {
+        "fr": "Onze Secondes chapitres manga",
+        "en": "Eleven Seconds manga chapters"
+      },
+      "resource": {
+        "path": "/cinema/silent-majority",
+        "after": 370,
+        "answer": {
+          "fr": "Les chapitres 369 et 370 couvrent le premier cours, la perception de Loberry et l’attaque contre Barrigen.",
+          "en": "Chapters 369 and 370 cover the first class, what Loberry perceives and the attack on Barrigen."
+        }
+      }
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Quel genre de thriller est Silent Majority ?",
+        "en": "What kind of thriller is Silent Majority?"
+      },
+      "query": {
+        "fr": "Silent Majority thriller mystère",
+        "en": "Silent Majority mystery thriller"
+      },
+      "resource": {
+        "path": "/cinema/silent-majority",
+        "after": 370,
+        "answer": {
+          "fr": "La bande-annonce construit un mystère autour des regards et des silences des gardes réunis dans la salle.",
+          "en": "The trailer builds a mystery around the glances and silences of the guards gathered in the room."
+        }
+      }
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Où voir le clip du concert de Senritsu ?",
+        "en": "Where can I watch the clip of Melody’s concert?"
+      },
+      "query": {
+        "fr": "clip concert Senritsu Black Whale",
+        "en": "Melody concert Black Whale clip"
+      },
+      "resource": {
+        "path": "/cinema/melodys-concert",
+        "after": 383,
+        "answer": {
+          "fr": "Le Concert de Senritsu est un clip musical du catalogue Cinéma consacré à la flûte de Melody au banquet.",
+          "en": "Melody’s Concert is a musical clip in Cinema featuring Melody’s flute performance at the banquet."
+        }
+      }
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Quel chapitre inspire les cadrages du concert de Melody ?",
+        "en": "Which chapter inspired the framing of Melody’s concert?"
+      },
+      "query": {
+        "fr": "concert Melody référence chapitre",
+        "en": "Melody concert chapter reference"
+      },
+      "resource": {
+        "path": "/cinema/melodys-concert",
+        "after": 383,
+        "answer": {
+          "fr": "La réalisation s’appuie sur le chapitre 383, du solo aux réactions du public.",
+          "en": "The staging draws on chapter 383, from the solo to the reactions of the audience."
+        }
+      }
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Où regarder Niveau Zéro, le film sur Morena et Borksen ?",
+        "en": "Where can I watch The Game of Morena with Borksen?"
+      },
+      "query": {
+        "fr": "film Niveau Zéro Morena",
+        "en": "The Game of Morena fan film"
+      },
+      "resource": {
+        "path": "/cinema/morenas-game",
+        "after": 410,
+        "answer": {
+          "fr": "La fiche du Jeu de Morena regroupe les liens de visionnage de cette adaptation de la négociation à bord.",
+          "en": "The Game of Morena dossier collects viewing links for the adaptation of the negotiation aboard the ship."
+        }
+      }
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Quels chapitres sont adaptés dans Le Jeu de Morena ?",
+        "en": "Which chapters does The Game of Morena adapt?"
+      },
+      "query": {
+        "fr": "Jeu Morena film chapitres",
+        "en": "Morena movie chapter range"
+      },
+      "resource": {
+        "path": "/cinema/morenas-game",
+        "after": 410,
+        "answer": {
+          "fr": "Le film couvre les chapitres 407 à 410, depuis la proposition de Morena jusqu’au choix de Borksen.",
+          "en": "The film covers chapters 407 through 410, from Morena’s proposal to Borksen’s choice."
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Comment le film de Morena traduit-il la tension de la partie ?",
+        "en": "How does the Morena film convey tension at the table?"
+      },
+      "query": {
+        "fr": "Morena thriller psychologique mise en scène",
+        "en": "Morena psychological thriller direction"
+      },
+      "resource": {
+        "path": "/cinema/morenas-game",
+        "after": 410,
+        "answer": {
+          "fr": "Le thriller s’appuie sur les mains, les regards et le bruit des cartes pour montrer comment le rapport de force évolue.",
+          "en": "The thriller uses hands, glances and the sound of cards to convey the shifting balance of power."
+        }
+      }
+    }
+  ]
+}

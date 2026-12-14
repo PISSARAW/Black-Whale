@@ -1,0 +1,186 @@
+{
+  "slug": "royal-army",
+  "title": {
+    "fr": "Benjamin et les soldats royaux",
+    "en": "Benjamin and the royal soldiers"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": {
+        "fr": "Comment Balsamilco propose-t-il à Benjamin de recueillir des informations ?",
+        "en": "How does Balsamilco advise Benjamin to gather intelligence?"
+      },
+      "query": {
+        "fr": "Balsamilco stratégie renseignement",
+        "en": "Balsamilco intelligence strategy"
+      },
+      "sources": [
+        {
+          "chapter": 363
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": {
+        "fr": "Que fait Vincent après le déploiement des soldats ?",
+        "en": "What does Vincent do after the soldiers deploy?"
+      },
+      "query": {
+        "fr": "déploiement soldats Vincent",
+        "en": "Vincent soldier deployment"
+      },
+      "sources": [
+        {
+          "chapter": 363,
+          "scene": "Benjamin's soldiers take their monitoring posts"
+        },
+        {
+          "chapter": 364,
+          "scene": "Vincent attacks room 1014"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": {
+        "fr": "Qui tient le poste téléphonique de Benjamin ?",
+        "en": "Who handles Benjamin’s telephone post?"
+      },
+      "query": {
+        "fr": "téléphone Benjamin garde",
+        "en": "Benjamin phone guard"
+      },
+      "sources": [
+        {
+          "chapter": 366,
+          "scene": "Balsamilco holds Benjamin's telephone post"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": {
+        "fr": "Depuis quelle suite Yushohi utilise-t-il Stand By Me ?",
+        "en": "Which suite does Yushohi use Stand By Me from?"
+      },
+      "query": {
+        "fr": "Yushohi surveillance suite",
+        "en": "Yushohi surveillance suite location"
+      },
+      "sources": [
+        {
+          "chapter": 381,
+          "scene": "Yushohi maintains Stand By Me surveillance from Fugetsu's suite"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": {
+        "fr": "Que devient Salé-Salé pendant le banquet ?",
+        "en": "What happens to Salé-Salé during the banquet?"
+      },
+      "query": {
+        "fr": "Salé-Salé banquet décès",
+        "en": "Sale Sale banquet death"
+      },
+      "sources": [
+        {
+          "chapter": 382,
+          "scene": "The Sunday banquet begins"
+        },
+        {
+          "chapter": 382,
+          "scene": "Yushohi's Stand By Me kills Salé-salé in bed while the banquet proceeds"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": {
+        "fr": "Qui analyse la mort de Shikaku avec Benjamin ?",
+        "en": "Who assesses Shikaku’s death with Benjamin?"
+      },
+      "query": {
+        "fr": "mort Shikaku analyse Benjamin",
+        "en": "Shikaku death Benjamin analysis"
+      },
+      "sources": [
+        {
+          "chapter": 386,
+          "scene": "Benjamin and Balsamilco assess Shikaku's death"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": {
+        "fr": "Où Rihan observe-t-il le camp de Tubeppa ?",
+        "en": "Where does Rihan study Tubeppa’s side?"
+      },
+      "query": {
+        "fr": "Rihan Tubeppa chambre",
+        "en": "Rihan Tubeppa room"
+      },
+      "sources": [
+        {
+          "chapter": 388,
+          "scene": "Rihan analyzes Tubeppa's side from room 1005"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": {
+        "fr": "Quel plan Balsamilco met-il en œuvre contre Halkenburg ?",
+        "en": "Which plan does Balsamilco launch against Halkenburg?"
+      },
+      "query": {
+        "fr": "Balsamilco plan TSK-17",
+        "en": "Balsamilco TSK-17 plot"
+      },
+      "sources": [
+        {
+          "chapter": 403,
+          "scene": "Balsamilco begins the TSK-17 assassination plan"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": {
+        "fr": "Où se trouve la marque expliquée par Furykov ?",
+        "en": "Where is the mark Furykov explains?"
+      },
+      "query": {
+        "fr": "Furykov emplacement marque",
+        "en": "Furykov mark location"
+      },
+      "sources": [
+        {
+          "chapter": 413,
+          "scene": "Furykov explains the mark under his tongue"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": {
+        "fr": "Quels soldats se préparent devant la 1009 ?",
+        "en": "Which soldiers take position outside 1009?"
+      },
+      "query": {
+        "fr": "soldats devant 1009",
+        "en": "soldiers outside 1009"
+      },
+      "sources": [
+        {
+          "chapter": 414,
+          "scene": "Yushohi and Chiyamasi prepare outside room 1009"
+        }
+      ]
+    }
+  ]
+}

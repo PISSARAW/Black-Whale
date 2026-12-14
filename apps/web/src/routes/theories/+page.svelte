@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CausalChain from './CausalChain.svelte'
   import EvidenceLinks from './EvidenceLinks.svelte'
   import { locale, link } from '$lib/i18n'
   import type { PageData } from './$types'
@@ -119,6 +120,7 @@
       >
     </div>
     {#if entry}{@render evolution(entry.history)}{/if}
+    {#if entry?.path.length}{#key entry.path}<CausalChain steps={entry.path} />{/key}{/if}
   {/if}
   <h3>{fr ? 'Hypothèses à vérifier' : 'Claims to test'}</h3>
   <ol>

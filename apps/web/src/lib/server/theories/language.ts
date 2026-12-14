@@ -26,18 +26,59 @@ function clauses(sentence: string) {
   return result
 }
 
-export function splitTheory(text: string) {
-  const sentences = text
+export type Link = { from: number; to: number }
+const reverse = /^(?:car|because|parce que)$/i
+const forward = /^(?:donc|so|therefore|→|->)$/i
+function connect(edges: Link[], groups: number[][], word: string) {
+  const [left, right] = groups
+  if (!reverse.test(word) && !forward.test(word)) return
+  for (const a of left)
+    for (const b of right) {
+      if (edges.length >= 64) return
+      edges.push(reverse.test(word) ? { from: b, to: a } : { from: a, to: b })
+    }
+}
+
+function conditionalPair(sentence: string) {
+  const match = sentence.match(/^(?:si|if) (.+?),?\s+(?:alors|then) (.+)$/i)
+  if (!match || conditional.test(match[1]) || conditional.test(match[2])) return
+  return [match[1], match[2]]
+}
+
+export function decompose(text: string, allowConditional = false) {
+  const parts: string[] = []
+  const edges: Link[] = []
+  const hypothetical = new Set<number>()
+  for (const sentence of text
     .split(/[.!;\n]+/u)
     .map((s) => s.trim())
-    .filter(Boolean)
-  return sentences.flatMap((s) =>
-    conditional.test(s)
-      ? [s]
-      : s
-          .split(/,?\s+(?:mais|but|puis|then|ainsi que|car|because|donc|so|parce que)\s+/iu)
-          .flatMap(clauses),
-  )
+    .filter(Boolean)) {
+    const pair = allowConditional && conditionalPair(sentence)
+    if (pair) {
+      const groups = pair.map((side) => clauses(side).map((part) => parts.push(part) - 1))
+      for (const index of groups.flat()) hypothetical.add(index)
+      connect(edges, groups, 'donc')
+      continue
+    }
+    if (conditional.test(sentence)) {
+      parts.push(sentence)
+      continue
+    }
+    const tokens = sentence.split(
+      /,?\s+(mais|but|puis|then|ainsi que|car|because|donc|so|therefore|parce que|→|->)\s+/iu,
+    )
+    let previous: number[] = []
+    for (let i = 0; i < tokens.length; i += 2) {
+      const group = clauses(tokens[i]).map((part) => parts.push(part) - 1)
+      if (i > 0) connect(edges, [previous, group], tokens[i - 1])
+      previous = group
+    }
+  }
+  return { parts, edges, hypothetical }
+}
+
+export function splitTheory(text: string) {
+  return decompose(text).parts
 }
 
 // Only exact, unique visible names or first names. Never fuzzy-match identities.

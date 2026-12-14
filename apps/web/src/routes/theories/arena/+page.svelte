@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CausalChain from '../CausalChain.svelte'
   import EvidenceLinks from '../EvidenceLinks.svelte'
   import { link, locale } from '$lib/i18n'
   import type { PageData } from './$types'
@@ -123,6 +124,7 @@
             {/if}{verdicts[side.assessment.verdict][lang]}</b
           >
           <p>{side.current.summary[$locale]}</p>
+          {#if side?.path.length}{#key side.path}<CausalChain steps={side.path} />{/key}{/if}
           {#each side.current.sources as source}
             <a href={source.url} rel="noreferrer">{source.author} · {source.published} ↗</a>
             {#if source.credit}<small>{source.credit[$locale]}</small>{/if}

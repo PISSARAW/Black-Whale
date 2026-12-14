@@ -68,6 +68,17 @@
     type Apparition,
     type TourFlash,
   } from '$lib/tour/apparitions'
+  import { GrimmelView } from '$lib/tour/GrimmelView'
+  import { HanzoContactScene } from '$lib/tour/HanzoContactScene'
+  import {
+    exchangeGrimmelBodies,
+    grimmelArcher,
+    grimmelFacing,
+    GRIMMEL_DRAW_SECONDS,
+    GRIMMEL_IMPACT_SECONDS,
+    type GrimmelPossession,
+  } from '$lib/tour/grimmel'
+  import { loostAnArrow } from '$lib/audio/hatsuSounds'
   import { comfort, reducedMotion, setComfort, type Comfort } from '$lib/tour/comfort'
   import { buildSolidMesh } from '$lib/tour/mesh'
   import { animateDealerFace } from '$lib/tour/dealer'
@@ -153,6 +164,34 @@
     type ThirdPersonCamera,
   } from './TourCameraPlacement'
   import { TOUR_CAMERA_TRACE_ATTRIBUTE, traceTourCamera } from './TourCameraTrace'
+  import { SkillHunterView, skillHunterMode } from '$lib/tour/SkillHunterView'
+  import { ConvertHandsMirror } from '$lib/tour/ConvertHandsMirror'
+  import {
+    CONVERT_CONTACT_SECONDS,
+    CONVERT_END_SECONDS,
+    ConvertHandsGesture,
+    convertHandsInReach,
+    type ConvertHandsCast,
+  } from '$lib/tour/ConvertHandsGesture'
+  import { GalleryFakeGesture, galleryFakeEase } from '$lib/tour/GalleryFakeGesture'
+  import { GHOSTWRITER_DURATION, LovelyGhostwriterView, type GhostwriterCue } from '$lib/tour/LovelyGhostwriterView'
+  import { isTheVisitors } from '$lib/tour/emperor'
+  import { ChainAuraView } from '$lib/tour/ChainAuraView'
+  import { chainMetal } from '$lib/tour/chainMetal'
+  import { humanHandRig } from '$lib/tour/humanHandRig'
+  import { chainLinkGeometry } from '$lib/tour/chainTipKit'
+  import { ChrolloViewArms, TOUR_HAND_LAYER } from '$lib/tour/ChrolloViewArms'
+  import { SkillHunterPropView, type SkillHunterPropCue } from '$lib/tour/SkillHunterPropView'
+  import {
+    GALLERY_FAKE_CLOSE_SECONDS,
+    GALLERY_FAKE_TOUCH_SECONDS,
+    GALLERY_FAKE_END_SECONDS,
+    galleryFakeTouch,
+    type GalleryFakeCast,
+  } from '$lib/tour/galleryFake'
+  import { ROYAL_SALON } from '$lib/tour/royalSalonView'
+  import { BlackVoiceView, blackVoiceGesture } from '$lib/tour/BlackVoiceView'
+  import { BLACK_VOICE_CONTACT_MS, blackVoiceMotion } from '$lib/tour/blackVoice'
   import type { WalkPose } from '$lib/tour/walkPose'
   // The roar makes a noise of its own rather than reporting one: it is answered
   // to a keypress, so it does not go through the page's report-to-sound table.
@@ -199,7 +238,7 @@
   import { ApparitionView } from '$lib/tour/ApparitionView'
   import { buildBasicApparition, BIRD_TETHER, BIRD_WINGS } from '$lib/tour/apparitionBasicView'
   import { buildAntennaApparition } from '$lib/tour/antennaModel'
-  import { buildObjectApparition } from '$lib/tour/apparitionObjectView'
+  import { buildObjectApparition, CHAIN_LINKS } from '$lib/tour/apparitionObjectView'
   import { buildWormPortal } from '$lib/tour/apparitionPortalView'
   import { batchNenModel } from '$lib/tour/nenModelBatch'
   import { buildRoyalBeastApparition } from '$lib/tour/apparitionRoyalBeastView'
@@ -491,6 +530,27 @@
      * is the page's business — a second page of the book, or the second of a
      * technique's two hands — and the scene only reports which was pressed.
      */
+    hanzoContactExercise?: boolean
+    onHanzoContact?: () => void
+    bookPageName?: (kind: string) => string
+    onBookShortcut?: () => void
+    convertHandsExercise?: boolean
+    convertHandsCast?: ConvertHandsCast | null
+    onConvertHandsContact?: (sequence: number, touched: boolean) => void
+    galleryFakeCast?: GalleryFakeCast | null
+    onGalleryFakeContact?: (sequence: number, touched: boolean) => boolean
+    onGalleryFakeEnd?: (sequence: number) => void
+    skillHunterProp?: SkillHunterPropCue | null
+    ghostwriterCue?: GhostwriterCue | null
+    chainPrisoner?: string | null
+    chainTarget?: { sequence: number; id: string } | null
+    onChainContact?: (sequence: number, arrived: boolean) => void
+    grimmelActive?: boolean
+    grimmelCanCast?: boolean
+    grimmelPossession?: GrimmelPossession | null
+    grimmelBodyName?: string
+    onGrimmelImpact?: (possession: GrimmelPossession) => void
+    fireGrimmel?: (() => void) | null
     onCast?: (
       spaceId: string | null,
       solidId: string | null,
@@ -705,6 +765,27 @@
     aimedExtra = $bindable(null),
     castOnClick = true,
     onPick,
+    hanzoContactExercise = false,
+    onHanzoContact,
+    bookPageName = String,
+    onBookShortcut,
+    convertHandsExercise = false,
+    convertHandsCast = null,
+    onConvertHandsContact,
+    galleryFakeCast,
+    onGalleryFakeContact,
+    onGalleryFakeEnd,
+    skillHunterProp,
+    ghostwriterCue,
+    chainTarget,
+    onChainContact,
+    chainPrisoner,
+    grimmelActive = false,
+    grimmelCanCast = false,
+    grimmelPossession = null,
+    grimmelBodyName,
+    onGrimmelImpact,
+    fireGrimmel = $bindable(null),
     onCast,
     onHatsu,
     hatsuAllowedInZetsu = false,
@@ -738,6 +819,7 @@
     if (tunes) return [tunes.first, tunes.second, tunes.third]
     if (hands) return [hands.first, hands.second]
     if (twoHanded) return ['☀', '☾']
+    if (world.holding === 'dowsing') return [touchLabels.cast, french ? 'Chercher' : 'Locate']
     if (selfCastable) return ['Cible', 'Soi']
     if (orders) return [touchLabels.cast, orders]
     return [touchLabels.cast]
@@ -758,6 +840,7 @@
     if (effectiveNen.en) selectedEnRadius = effectiveNen.en.radius
   })
   const sight = $derived(auraSightOf(effectiveNen, awakened))
+  let grimmelStatus = $state<'idle' | 'aim' | 'draw' | 'flight' | 'impact'>('idle')
   const hatsuBlockedByMode = () =>
     effectiveNen.mode === 'zetsu' ? !hatsuAllowedInZetsu : hatsuRequiresZetsu
   function useNen(action: NenTechniqueAction) {
@@ -1275,6 +1358,11 @@
       })
 
       /** State the render loop owns; Svelte state is only mirrored out of it. */
+      const GRIMMEL_SETTLE_SECONDS = 1.15
+      const GRIMMEL_FALL_SECONDS = 0.62
+      let grimmelShot: { targetId: string; tierId: string; age: number } | null = null
+      let grimmelSettle = 0
+
       let pointer: Vec2 = [0, 0]
       /** The floor the visitor is standing on, eased between rooms at a step. */
       let ground = 0
@@ -1374,6 +1462,8 @@
        * tunnel puts you where its far mouth stands, not where the stairs would.
        */
       function goTo(spaceId: string, arrival: JumpArrival = {}) {
+        if (grimmelShot || grimmelSettle > 0) cancelGrimmel()
+        grimmelSettle = 0
         casinoSpiral.reset()
         gangwayWalk = null
         gangwayOccupied = false
@@ -1968,6 +2058,30 @@
         return made
       }
 
+      let grimmelView: GrimmelView | null = null
+      let skillHunterView: SkillHunterView | null = null
+      let convertHandsMirror: ConvertHandsMirror | null = null
+      let convertGesture: ConvertHandsGesture | null = null
+      let galleryGesture: GalleryFakeGesture | null = null
+      let gallerySequence = -1
+      let galleryStart = 0
+      let galleryResolved = false
+      let galleryCopied = false
+      let heldProp: SkillHunterPropView | null = null
+      let propSequence = -1
+      let propStarted = 0
+      let ghostwriterView: LovelyGhostwriterView | null = null
+      let ghostwriterSequence = -1
+      let ghostwriterStarted = 0
+      let gestureSequence = -1
+      let gestureStart = 0
+      let gestureTarget = ''
+      let gestureResolved = false
+      let gestureTouched = false
+      let blackVoiceView: BlackVoiceView | null = null
+      let blackVoiceIdentity: string | null = null
+      let hanzoContact: HanzoContactScene | null = null
+
       const laplaceFigures = laplace ? new LaplaceFigures({ THREE, scene, ship, glow }) : null
       const ambushRoom = laplaceAmbush ? ship.spaces.get(AMBUSH_ROOM) : undefined
       const ambush = ambushRoom
@@ -2067,8 +2181,22 @@
        */
 
       /** How long one lash takes: out fast, back slower, and it is over. */
-      const LASH_OUT = 0.14
-      const LASH_BACK = 0.36
+      const chainHand = new THREE.Group()
+      const chainAnchor = new THREE.Vector3()
+      let chainArms: ChrolloViewArms | null = null
+      let chainCoil: import('three').InstancedMesh | null = null
+      let chainTargetSequence = -1
+      let chainSelfVow = false
+      let chainPending: number | null = null
+      let chainAura: ChainAuraView | null = null
+      let chainBands: import('three').Mesh[] = []
+      const linkPose = new THREE.Object3D()
+      const chainTipRight = new THREE.Vector3()
+      const chainTipNormal = new THREE.Vector3()
+      const chainTipBasis = new THREE.Matrix4()
+      scene.add(chainHand)
+      const LASH_OUT = 0.23
+      const LASH_BACK = 0.45
 
       /**
        * One apparition, built out of primitives.
@@ -2398,7 +2526,7 @@
       function runLash(delta: number) {
         if (!lashing) return
         lashing.through += delta
-        if (lashing.through >= LASH_OUT + LASH_BACK) lashing = null
+        if (lashing.through >= LASH_OUT + LASH_BACK + (world.holding === 'chain-rule' ? 0.24 : 0)) lashing = null
       }
 
       /**
@@ -2477,22 +2605,85 @@
        * chain with the ball at the far end of it and the links strung between.
        */
       function swingTheChain(held: Shown, phase: number) {
-        const sin = Math.sin(yaw)
-        const cos = Math.cos(yaw)
-        const hand = new THREE.Vector3(
-          camera.position.x + cos * 0.42 - sin * 0.34,
-          camera.position.y - 0.5,
-          camera.position.z - sin * 0.42 - cos * 0.34,
-        )
+        const pov = !thirdPerson && !authoredCameraDistance
+        const reach = 0.55
+        const halfWidth = Math.tan(camera.fov * Math.PI / 360) * camera.aspect * reach
+        const hand = pov
+          ? camera.localToWorld(chainAnchor.set(Math.min(0.25, halfWidth * 0.51), -0.190, -reach))
+          : chainAnchor.set(
+              camera.position.x + Math.cos(yaw) * 0.42 - Math.sin(yaw) * 0.34,
+              camera.position.y - 0.50,
+              camera.position.z - Math.sin(yaw) * 0.42 - Math.cos(yaw) * 0.34,
+            )
+        if (pov) {
+          if (!chainArms) {
+            chainArms = new ChrolloViewArms(THREE, chainHand, glow, 'kurapika')
+            chainArms.left.root.visible = false
+            const rig = humanHandRig(chainArms.right.end)
+            if (rig) {
+              chainBands = [rig.fingers[2], rig.fingers[0], rig.fingers[1], rig.thumb, rig.fingers[3]]
+                .map(({ proximal }, index) => {
+                  const width = index === 3 ? 0.013 : 0.0105
+                  const band = new THREE.Mesh(
+                    new THREE.CylinderGeometry(width, width, 0.010, 18, 1, true),
+                    chainMetal(THREE, 'fitting'),
+                  )
+                  band.position.y = -0.009
+                  proximal.add(band)
+                  return band
+                })
+            }
+            chainHand.traverse((part) => part.layers.set(TOUR_HAND_LAYER))
+          }
+          chainHand.visible = true
+          chainHand.position.copy(camera.position)
+          chainHand.quaternion.copy(camera.quaternion)
+          chainHand.updateMatrixWorld(true)
+          chainArms.reach('right', hand)
+          chainArms.pose('right', 'guard')
+          chainBands[held.stage]?.getWorldPosition(hand)
+          camera.layers.enable(TOUR_HAND_LAYER)
+        }
         held.root.position.copy(hand)
         held.root.rotation.set(0, 0, 0)
 
-        // Where the ball is, in metres from the hand. Idle, it swings.
+        // The tip hangs beneath the grip, then swings to the point struck.
         const hang = new THREE.Vector3(
-          Math.sin(phase * 1.7) * 0.15,
-          -0.62,
-          Math.cos(phase * 1.1) * 0.09,
+          (pov ? -0.19 : 0) + Math.sin(phase * 1.7) * 0.045,
+          pov ? -0.13 : -0.62,
+          (pov ? -0.22 : 0) + Math.cos(phase * 1.1) * 0.038,
         )
+        if (pov) hang.applyQuaternion(camera.quaternion)
+        if (held.stage === 0 && world.dowsing) {
+          const room = ship.spaces.get(world.dowsing)
+          if (room?.tierId === currentTierId) {
+            const point = spawnPoint(room, [])
+            const toward = chainTipNormal.set(point[0] - hand.x, 0, point[1] - hand.z)
+            if (toward.lengthSq() > 0.04) {
+              toward.normalize()
+              const lateral = chainTipRight.set(1, 0, 0).applyQuaternion(camera.quaternion)
+              hang.addScaledVector(lateral, toward.dot(lateral) * 0.075)
+              const forward = camera.getWorldDirection(chainTipRight)
+              hang.addScaledVector(forward, Math.max(0, toward.dot(forward)) * 0.11)
+            }
+          }
+        }
+        if (chainTarget && chainTarget.sequence !== chainTargetSequence) {
+          chainTargetSequence = chainTarget.sequence
+          const actor = apparitions[chainTarget.id]
+          const torso = actor?.root.getObjectByName('torso')
+          if (torso) {
+            const point = torso.getWorldPosition(new THREE.Vector3())
+            lashing = { at: [point.x, point.z], y: point.y + 0.15, through: 0 }
+            chainPending = chainTarget.sequence
+          } else onChainContact?.(chainTarget.sequence, false)
+        }
+        const selfVow = Boolean(world.vows.self)
+        if (selfVow && !chainSelfVow && world.holding === 'heart-vow') {
+          const point = camera.localToWorld(new THREE.Vector3(-0.15, -0.228, -0.56))
+          lashing = { at: [point.x, point.z], y: point.y, through: 0 }
+        }
+        chainSelfVow = selfVow
         let ball = hang
         if (lashing) {
           const reach = new THREE.Vector3(lashing.at[0], lashing.y, lashing.at[1]).sub(hand)
@@ -2501,11 +2692,17 @@
           const out =
             lashing.through < LASH_OUT
               ? (lashing.through / LASH_OUT) ** 0.55
-              : Math.max(0, 1 - (lashing.through - LASH_OUT) / LASH_BACK) ** 1.4
+              : Math.max(0, 1 - (lashing.through - LASH_OUT - (held.stage === 1 ? 0.24 : 0)) / LASH_BACK) ** 1.4
           ball = hang.clone().lerp(reach, out)
+          if (chainPending !== null && lashing.through >= LASH_OUT + (held.stage === 1 ? 0.24 : 0)) {
+            const arrived = Boolean(chainTarget && apparitions[chainTarget.id]?.tierId === currentTierId)
+            onChainContact?.(chainPending, arrived)
+            chainPending = null
+          }
         }
 
-        const [weight, ...links] = held.root.children
+        const [weight, chainLinks] = held.root.children
+        const links = chainLinks as import('three').InstancedMesh
         weight.position.copy(ball)
 
         // Which way the chain runs, for the links to lie along — and straight
@@ -2514,27 +2711,69 @@
         run.normalize()
         if (!Number.isFinite(run.x) || run.lengthSq() < 0.5) run.set(0, -1, 0)
         const turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), run)
-        // And the tip lies along it too, its flat turned to the visitor: a
-        // cross or a dagger hanging edge-on is a line nobody could read.
-        weight.quaternion.copy(turn)
-        weight.rotateOnWorldAxis(run, -yaw)
-        // A chain thrown across a room is nearly straight; one hanging off a
-        // hand is not, so the sag is taken off however far out it has gone.
-        const sag = Math.min(0.45, Math.hypot(ball.x, ball.z) * 0.16)
+        // Face the flat of each fitting toward the eye while it follows the run.
+        chainTipNormal.copy(camera.position).sub(hand).sub(ball)
+        chainTipNormal.addScaledVector(run, -chainTipNormal.dot(run)).normalize()
+        if (chainTipNormal.lengthSq() > 0.1) {
+          chainTipRight.crossVectors(chainTipNormal, run).normalize()
+          weight.quaternion.setFromRotationMatrix(chainTipBasis.makeBasis(chainTipRight, chainTipNormal, run))
+        } else weight.quaternion.copy(turn)
 
-        links.forEach((link, i) => {
-          const along = (i + 1) / (links.length + 1)
-          link.position.set(
+        const reachLength = ball.length()
+        const sag = Math.min(0.16, Math.hypot(ball.x, ball.z) * 0.10)
+        const linkCount = Math.min(CHAIN_LINKS, Math.max(1, Math.round(reachLength / 0.038)))
+        const spacing = Math.max(1, reachLength / (linkCount * 0.038))
+        links.count = linkCount
+        for (let i = 0; i < linkCount; i++) {
+          const along = (i + 1) / (linkCount + 1)
+          linkPose.position.set(
             ball.x * along,
             ball.y * along - Math.sin(along * Math.PI) * sag,
             ball.z * along,
           )
-          link.quaternion.copy(turn)
-          // The ring's own axis across the run, so the hole faces along the
-          // chain, and every other link a quarter turn over from its neighbour.
-          link.rotateX(Math.PI / 2)
-          if (i % 2) link.rotateOnWorldAxis(run, Math.PI / 2)
-        })
+          linkPose.quaternion.copy(turn)
+          linkPose.rotateX(Math.PI / 2)
+          if (i % 2) linkPose.rotateY(Math.PI / 2)
+          linkPose.scale.set(1, spacing, 1)
+          linkPose.updateMatrix()
+          links.setMatrixAt(i, linkPose.matrix)
+        }
+        links.instanceMatrix.needsUpdate = true
+        chainAura ??= new ChainAuraView(THREE, scene)
+        chainAura.update(camera, hand, ball, sag, held.stage,
+          lashing?.through ?? Infinity, phase, isTheVisitors(world.scarlet), $reducedMotion)
+      }
+
+      function updateChainJail() {
+        const prisoner = chainPrisoner ? apparitions[`cast:${chainPrisoner}`] : null
+        const torso = prisoner?.root.getObjectByName('torso')
+        if (!prisoner || !torso || prisoner.tierId !== currentTierId) {
+          if (chainCoil) chainCoil.visible = false
+          return
+        }
+        if (!chainCoil) {
+          const count = 72
+          chainCoil = new THREE.InstancedMesh(chainLinkGeometry(THREE, 0.18), chainMetal(THREE), count)
+          const link = new THREE.Object3D()
+          const axis = new THREE.Vector3(0, 1, 0)
+          const tangent = new THREE.Vector3()
+          for (let i = 0; i < count; i++) {
+            const angle = i * Math.PI * 4 / count
+            link.position.set(0.37 * Math.cos(angle), -0.035 + 0.35 * i / count, 0.27 * Math.sin(angle))
+            tangent.set(-0.37 * Math.sin(angle), 0.027, 0.27 * Math.cos(angle)).normalize()
+            link.quaternion.setFromUnitVectors(axis, tangent)
+            if (i % 2) link.rotateY(Math.PI / 2)
+            link.updateMatrix()
+            chainCoil.setMatrixAt(i, link.matrix)
+          }
+          chainCoil.instanceMatrix.needsUpdate = true
+          chainCoil.computeBoundingSphere()
+          scene.add(chainCoil)
+        }
+        torso.getWorldPosition(chainCoil.position)
+        chainCoil.position.y += 0.12
+        chainCoil.rotation.y = prisoner.root.rotation.y
+        chainCoil.visible = true
       }
 
       /**
@@ -2654,6 +2893,16 @@
             continue
           }
 
+          if (id === 'dolphin') {
+            held.root.position.copy(camera.localToWorld(
+              chainAnchor.set(-0.06, 0.145 + Math.sin(phase * 2.7) * 0.015, -0.84),
+            ))
+            held.root.quaternion.copy(camera.quaternion)
+            held.root.rotateZ(-Math.PI / 2 + Math.sin(phase * 2.2) * 0.14)
+            held.root.rotateY(-0.22)
+            continue
+          }
+
           if (held.root.userData.carried) {
             const sin = Math.sin(yaw),
               cos = Math.cos(yaw)
@@ -2705,18 +2954,13 @@
           }
 
           if (held.kind === 'vow-heart') {
-            if (held.key === 'vow:self') {
+            if (id === 'vow:self') {
               // Worn at the sternum, a little to the left of it, the way the organ
               // is. Nothing about it is aimed and nothing about it swings: it is
               // carried the way the book and the ball are, and it is the only one
               // of the three that is not in a hand.
-              const sin = Math.sin(yaw)
-              const cos = Math.cos(yaw)
-              held.root.position.set(
-                camera.position.x - cos * 0.26 - sin * 0.34,
-                camera.position.y - 0.4,
-                camera.position.z + sin * 0.26 - cos * 0.34,
-              )
+              const heart = chainAnchor.set(-0.15, -0.228, -0.56)
+              held.root.position.copy(camera.localToWorld(heart))
             } else {
               // Planted in another person's chest: it stays where the cast
               // landed, at chest height, and faces the visitor.
@@ -3357,11 +3601,14 @@
       const pointerIsHeld = () => document.pointerLockElement === canvas
 
       /** The `id` of the pickable thing that ray meets first, if any. */
-      function whatIsUnder(aim: import('three').Vector2): string | null {
+      function whatIsUnder(
+        aim: import('three').Vector2,
+        accepts: (id: string, shown: Shown) => boolean = (_id, shown) => shown.pick,
+      ): string | null {
         const roots: import('three').Object3D[] = []
         const owners: Record<number, string> = {}
         for (const [id, shown] of Object.entries(apparitions)) {
-          if (!shown?.pick) continue
+          if (!shown || !accepts(id, shown)) continue
           owners[shown.root.id] = id
           roots.push(shown.root)
         }
@@ -3626,8 +3873,115 @@
         if (arc.through >= 1) arc = null
       }
 
+      function grimmelTarget(id: string) {
+        const seen = extras.find((each) => each.id === id)
+        const actor = apparitions[id]
+        if (!seen?.human || seen.human.pose === 'fallen' || !actor || seen.tierId !== currentTierId) return null
+        const plan = ship.plans.get(currentTierId)
+        if (!plan) return null
+        const p = actor.root.position
+        const at: Vec2 = [p.x, p.z]
+        const room = spaceAt(plan, at)
+        if (!room) return null
+        return { ...seen, at, y: p.y, spaceId: room.id }
+      }
+
+      function cancelGrimmel() {
+        grimmelShot = null
+        grimmelStatus = 'idle'
+      }
+
+      function shootGrimmel() {
+        if (!grimmelActive || !grimmelCanCast || inputDisabled || hatsuBlockedByMode() || grimmelShot)
+          return
+        const id = whatIsUnder(RETICLE, (id, shown) =>
+          shown.tierId === currentTierId && shown.kind === 'avatar' && shown.root.visible &&
+          id.startsWith('cast:') && !id.endsWith(':projection') && Boolean(grimmelTarget(id)),
+        )
+        if (!id) {
+          grimmelStatus = 'aim'
+          return
+        }
+        grimmelShot = { targetId: id, tierId: currentTierId, age: 0 }
+        grimmelStatus = 'draw'
+      }
+
+      function stepGrimmel(delta: number) {
+        if (grimmelSettle > 0) {
+          grimmelSettle = Math.max(0, grimmelSettle - delta)
+          if (grimmelSettle === 0 && grimmelStatus === 'impact') grimmelStatus = 'idle'
+        }
+        const shot = grimmelShot
+        if (!shot) return
+        if (
+          shot.tierId !== currentTierId ||
+          !grimmelActive ||
+          (shot.age < GRIMMEL_DRAW_SECONDS &&
+            (!grimmelCanCast || inputDisabled || hatsuBlockedByMode()))
+        ) {
+          cancelGrimmel()
+          return
+        }
+        const target = grimmelTarget(shot.targetId)
+        const plan = ship.plans.get(currentTierId)
+        const origin = plan && spaceAt(plan, pointer)
+        if (!target || !origin) {
+          cancelGrimmel()
+          return
+        }
+        const nextAge = shot.age + delta
+        if (shot.age < GRIMMEL_DRAW_SECONDS && nextAge >= GRIMMEL_DRAW_SECONDS) {
+          loostAnArrow()
+          grimmelStatus = 'flight'
+        }
+        shot.age = nextAge
+        if (nextAge < GRIMMEL_IMPACT_SECONDS) return
+
+        const from = pointer
+        const possession = exchangeGrimmelBodies(grimmelPossession, {
+          spaceId: origin.id,
+          tierId: currentTierId,
+          at: from,
+          y: ground,
+          heading: yaw + Math.PI,
+        }, target)
+        grimmelShot = null
+        velocity = [0, 0]
+        goTo(target.spaceId, {
+          at: target.at,
+          facing: grimmelFacing(target.at, from),
+          surfaceHeight: target.y,
+        })
+        grimmelSettle = GRIMMEL_SETTLE_SECONDS
+        grimmelStatus = 'impact'
+        onGrimmelImpact?.(possession)
+      }
+
+      function frameGrimmel() {
+        if (!grimmelShot && grimmelSettle <= 0) {
+          grimmelView?.hide()
+          return
+        }
+        grimmelView ??= new GrimmelView({ THREE, scene, glow })
+        const target = grimmelShot ? grimmelTarget(grimmelShot.targetId) : null
+        const body = grimmelPossession?.body ?? grimmelArcher({
+          spaceId: spaceAt(ship.plans.get(currentTierId)!, pointer)?.id ?? '',
+          tierId: currentTierId, at: pointer, y: ground, heading: yaw,
+        })
+        grimmelView.update({
+          camera, body,
+          target: target ? new THREE.Vector3(target.at[0], target.y + 1.27, target.at[1]) : null,
+          shotAge: grimmelShot?.age ?? null,
+          settle: grimmelSettle,
+        })
+      }
+
       function cast(hand: 'first' | 'second' | 'third' = 'first') {
         if (inputDisabled || hatsuBlockedByMode()) return
+        if (grimmelActive) {
+          shootGrimmel()
+          return
+        }
         onCast?.(facing()?.id ?? null, facingSolid()?.id ?? null, hand)
         if (swings) throwThread()
       }
@@ -3649,6 +4003,10 @@
           return
         }
         if (!onHatsu || hatsuBlockedByMode()) return
+        if (grimmelActive) {
+          shootGrimmel()
+          return
+        }
         const self = hand === 'second' && selfCastable && !hands && !tunes && !twoHanded
         onHatsu(
           self ? null : (facing()?.id ?? null),
@@ -3672,7 +4030,9 @@
           return false
         hatsuCode = event.code
         hatsuPressed = true
-        hatsuVariantIndex = event.shiftKey && hatsuVariants.length > 1 ? 1 : lastHatsuVariant
+        hatsuVariantIndex = event.shiftKey && hatsuVariants.length > 1
+          ? 1
+          : hands || world.holding === 'dowsing' ? 0 : lastHatsuVariant
         hatsuHoldTimer = window.setTimeout(() => {
           if (hatsuPressed && hatsuVariants.length > 1) hatsuWheelOpen = true
         }, 260)
@@ -3760,6 +4120,15 @@
         }
         if (inputDisabled || (modeKeyboard && event.defaultPrevented)) return
         if (sceneKeyIsForElsewhere(event, canvas)) return
+        if (
+          onBookShortcut && event.code === 'KeyB' && !event.repeat &&
+          !event.altKey && !event.ctrlKey && !event.metaKey &&
+          (pointerIsHeld() || event.target === canvas) && !hatsuBlockedByMode()
+        ) {
+          onBookShortcut()
+          event.preventDefault()
+          return
+        }
         const hatsuKey = event.code === NEN_KEYS.hatsu || (modeKeyboard && event.code === 'KeyL')
         if (keyboardNen && hatsuKey && beginHatsu(event)) return
         const wheelZone = nenZoneIndex(event.code)
@@ -3938,6 +4307,10 @@
         // else does. This is the table and only the table: on the walk nothing
         // is pickable, the ray is never traced, and the two branches below are
         // the whole of what a click has ever done.
+        if (grimmelActive && castOnClick && pointerIsHeld()) {
+          cast()
+          return
+        }
         if (takeWhatIsUnder(pointerIsHeld() ? RETICLE : aimFrom(event.clientX, event.clientY))) {
           return
         }
@@ -4220,6 +4593,7 @@
         const elapsed = laplace?.phase === 'vision' ? laplace.elapsed : null
         stepLaplace(frameDelta, now / 1000)
         const delta = elapsed === null ? frameDelta : Math.max(0, laplace!.elapsed - elapsed)
+        stepGrimmel(delta)
 
         if (world.puppet !== puppetId) {
           if (world.puppet) {
@@ -4284,6 +4658,34 @@
         driftSolids(visualClock)
         driftMotes(delta, visualClock)
         driftApparitions(visualClock, delta)
+        if (hanzoContactExercise) {
+          hanzoContact ??= new HanzoContactScene({ THREE, scene, glow })
+          hanzoContact.update({
+            body: apparitions['hanzo-sleeping-body']?.root,
+            bodyRoom: world.body.projected?.spaceId ?? null,
+            tierId: currentTierId,
+            visitorRoom: spaceAt(plan, pointer)?.id ?? null,
+            delta,
+            clock: visualClock,
+            onTouched: () => onHanzoContact?.(),
+          })
+        } else if (hanzoContact) {
+          hanzoContact.dispose()
+          hanzoContact = null
+        }
+        if (grimmelSettle > GRIMMEL_SETTLE_SECONDS - GRIMMEL_FALL_SECONDS && !$reducedMotion) {
+          const former = grimmelPossession?.formerBodies.at(-1)
+          const t = (GRIMMEL_SETTLE_SECONDS - grimmelSettle) / GRIMMEL_FALL_SECONDS
+          const fall = t * t * (3 - 2 * t)
+          if (former) {
+            apparitions[former.id]?.humanAnimate?.(clock, 'idle', {
+              afterMotion: ({ figure }) => {
+                figure.rotation.z = 1.3 * fall
+                figure.position.y += (0.25 - figure.position.y) * fall
+              },
+            })
+          }
+        }
         laplaceApparitions?.sync(apparitions)
         driftLeavingCards(delta)
         hatsuEffects.tickFlash({
@@ -4426,12 +4828,13 @@
           pointer = seated.at
         }
 
-        if (world.body.autopilotUntil && world.body.autopilotUntil > Date.now()) {
-          moving = true
-          advance = 1
+        const pilot = blackVoiceMotion(world.body.autopilotUntil, Date.now())
+        if (pilot && !inputDisabled && !seated) {
+          moving = pilot.active
+          advance = pilot.active ? 1 : 0
           strafe = 0
           running = false
-          yaw += (Math.random() - 0.5) * 0.1
+          if (pilot.active) yaw += Math.sin(pilot.sinceCast / 365) * 0.12 * delta
         }
         if (thirdPerson?.lockOn) yaw = thirdPersonHeading(pointer, thirdPerson.target)
         // Jump-only mode leaves the ship where it is and takes away the moving
@@ -4632,8 +5035,147 @@
             bob.roll + attackRoll +
             (staggered && !$reducedMotion ? Math.sin((now / 1_000) * Math.PI * 5) * 0.025 : 0),
         }
-        if (thirdPerson) placeThirdPersonCamera({ ...frame, thirdPerson, ground })
+        if (grimmelShot || grimmelSettle > 0) placeTourCamera({ ...frame, pullback: 0 })
+        else if (thirdPerson) placeThirdPersonCamera({ ...frame, thirdPerson, ground })
         else placeTourCamera(frame)
+        frameGrimmel()
+        const blackVoice = pilot ? blackVoiceGesture(pilot.sinceCast) : null
+        const planting = pilot && blackVoice !== 'automatic' && !thirdPerson && !cameraPullback
+        if (planting) {
+          const identity = world.body.convertedWith ??
+            (world.holding === 'puppet' ? 'shalnark' : 'chrollo-lucilfer')
+          if (!blackVoiceView || blackVoiceIdentity !== identity) {
+            blackVoiceView?.dispose()
+            blackVoiceView = new BlackVoiceView(THREE, scene, glow, identity)
+            blackVoiceIdentity = identity
+          }
+          blackVoiceView.update(camera, pilot.sinceCast)
+        } else {
+          blackVoiceView?.hide()
+        }
+        if (convertHandsCast && convertHandsCast.sequence !== gestureSequence) {
+          convertGesture?.dispose()
+          convertGesture = new ConvertHandsGesture(THREE, scene, glow,
+            world.body.convertedWith ?? 'chrollo-lucilfer')
+          gestureSequence = convertHandsCast.sequence
+          gestureTarget = convertHandsCast.characterId
+          gestureStart = clock
+          gestureResolved = false
+          gestureTouched = false
+        }
+        const convertAge = clock - gestureStart
+        const converting = Boolean(convertGesture && convertAge < CONVERT_END_SECONDS)
+        if (converting && convertGesture) {
+          const person = apparitions[`cast:${gestureTarget}`]
+          const bodyAt = person?.root.position
+          const close = bodyAt && convertHandsInReach(Math.hypot(
+            bodyAt.x - pointer[0], bodyAt.z - pointer[1],
+          ))
+          const target = close ? bodyAt.clone().add(new THREE.Vector3(0, 1.28, 0)) : null
+          const touched = convertGesture.update(camera, target, convertAge)
+          if (convertAge >= CONVERT_CONTACT_SECONDS && !gestureResolved) {
+            gestureResolved = true
+            gestureTouched = touched
+            onConvertHandsContact?.(gestureSequence, touched)
+          }
+        } else {
+          convertGesture?.hide()
+        }
+        if (galleryFakeCast && galleryFakeCast.sequence !== gallerySequence) {
+          galleryGesture?.dispose()
+          galleryGesture = new GalleryFakeGesture(THREE, scene, glow,
+            world.body.convertedWith ?? (world.holding === 'clone' ? 'kortopi' : 'chrollo-lucilfer'))
+          gallerySequence = galleryFakeCast.sequence
+          galleryStart = clock
+          galleryResolved = false
+          galleryCopied = false
+        }
+        const galleryAge = clock - galleryStart
+        const galleryActive = Boolean(galleryFakeCast && galleryAge < GALLERY_FAKE_END_SECONDS)
+        const closeForGallery = galleryActive
+          ? galleryFakeEase(galleryAge / GALLERY_FAKE_CLOSE_SECONDS) *
+            (1 - galleryFakeEase((galleryAge - 2.34) / 0.4))
+          : 0
+        if (galleryFakeCast && galleryActive && galleryGesture) {
+          const id = galleryFakeCast.solidId
+          const source = solidById(ship, world, id)
+          const hold = world.solids[id]
+          const original = source && !hold?.gone && !hold?.pocketed && !hold?.bound
+            ? solidNow(source, hold)
+            : null
+          const at = original && galleryFakeTouch(original, pointer, standing?.id ?? null)
+          const contact = original && at ? new THREE.Vector3(
+            at[0],
+            surfaces.floor(walked, at) + Math.min(original.base + original.height, Math.max(original.base, 1.16)),
+            at[1],
+          ) : null
+          const inPOV = !thirdPerson && !cameraPullback
+          const touched = inPOV
+            ? galleryGesture.update(camera, contact, galleryAge, galleryCopied)
+            : Boolean(contact)
+          if (!inPOV) galleryGesture.hide()
+          if (!galleryResolved && galleryAge >= GALLERY_FAKE_TOUCH_SECONDS) {
+            galleryResolved = true
+            galleryCopied = onGalleryFakeContact?.(gallerySequence, touched) === true
+          }
+        } else {
+          galleryGesture?.hide()
+          if (galleryFakeCast) onGalleryFakeEnd?.(gallerySequence)
+        }
+        if (skillHunterProp && skillHunterProp.sequence !== propSequence) {
+          heldProp?.dispose()
+          heldProp = !thirdPerson && !cameraPullback ? new SkillHunterPropView(
+            THREE, scene, glow, skillHunterProp, world.body.convertedWith ?? (
+              world.holding === 'pocket' ? 'owl' :
+                world.holding === 'divination' ? 'narumi-mcgait' : 'chrollo-lucilfer'
+            ),
+          ) : null
+          propSequence = skillHunterProp.sequence
+          propStarted = clock
+        }
+        const propAge = clock - propStarted
+        const propDuration = skillHunterProp?.kind === 'phone' ? 2.92 : 1.71
+        if (heldProp && (thirdPerson || cameraPullback || propAge >= propDuration)) {
+          heldProp.dispose()
+          heldProp = null
+        }
+        heldProp?.update(camera, propAge)
+        if (ghostwriterCue && ghostwriterCue.sequence !== ghostwriterSequence) {
+          ghostwriterView?.dispose()
+          ghostwriterView = !thirdPerson && !cameraPullback ? new LovelyGhostwriterView(
+            THREE, scene, glow, ghostwriterCue,
+            world.body.convertedWith ?? (world.holding === 'prophecy' ? 'neon-nostrade' : 'chrollo-lucilfer'),
+          ) : null
+          ghostwriterSequence = ghostwriterCue.sequence
+          ghostwriterStarted = clock
+        }
+        const ghostwriterAge = clock - ghostwriterStarted
+        if (ghostwriterView && (thirdPerson || cameraPullback || ghostwriterAge >= GHOSTWRITER_DURATION || heldProp)) {
+          ghostwriterView.dispose()
+          ghostwriterView = null
+        }
+        ghostwriterView?.update(camera, ghostwriterAge)
+        const bookMode = !thirdPerson && !cameraPullback ? skillHunterMode(world.holding) : null
+        if (bookMode) {
+          skillHunterView ??= new SkillHunterView({
+            THREE, scene, glow, nameOf: (kind) => bookPageName(kind),
+          })
+          skillHunterView.update(camera, clock, bookMode, world.book, $reducedMotion,
+            Boolean(planting) || converting || Boolean(ghostwriterView), world.body.convertedWith ?? undefined,
+            heldProp ? Math.max(closeForGallery, 0.6 * galleryFakeEase(propAge / 0.22) *
+              (1 - galleryFakeEase((propAge - propDuration + 0.3) / 0.3))) : closeForGallery)
+        } else {
+          skillHunterView?.hide()
+        }
+        if (convertHandsExercise && standing?.id === ROYAL_SALON && !thirdPerson && !cameraPullback) {
+          convertHandsMirror ??= new ConvertHandsMirror(THREE, scene, glow, floorOf(standing, plan.tier))
+          convertHandsMirror.update({
+            camera, at: pointer, ground, yaw, seconds: clock, walking: moving,
+            identity: world.body.convertedWith, heldBook: skillHunterView?.heldBook(),
+          })
+        } else {
+          convertHandsMirror?.hide()
+        }
         if (laplace?.phase === 'vision' && laplace.elapsed > 0) laplace.recordPose(laplacePose(eye))
         if (laplace && laplace.phase !== 'idle') {
           const decks = new Set([visible, eyeDeck, ...portalDecks].filter((deck): deck is Built => Boolean(deck)))
@@ -4649,6 +5191,12 @@
             seconds: now / 1000,
             depthTexture: renderTarget?.depthTexture ?? undefined,
             hideResting: !$comfort.restingAura,
+            autopilot: pilot?.active ? {
+              at: pointer,
+              seconds: (pilot.sinceCast - BLACK_VOICE_CONTACT_MS) / 1000,
+              calm: $reducedMotion,
+              pov: !thirdPerson && !cameraPullback,
+            } : undefined,
           })
           nenAura.syncShu(
             [...new Set([...effectiveNen.shu, ...(laplace?.replayNen?.shu ?? [])])].flatMap((id) => {
@@ -4833,6 +5381,7 @@
         const standingId = standing?.id ?? null
         onWalkPose?.({
           position: pointer,
+          running,
           heading: yaw,
           spaceId: standingId,
           tierId: currentTierId,
@@ -4998,15 +5547,51 @@
           concert: concertView.active,
         })
 
+        if (!apparitions.chain) {
+          chainAura?.hide()
+          if (chainPending !== null) onChainContact?.(chainPending, false)
+          chainPending = null
+        }
+        if (!apparitions.chain || thirdPerson || authoredCameraDistance) chainHand.visible = false
+        updateChainJail()
         if (!gangwayView?.renderLockdown(renderer, scene)) composer.render()
         if (canvas?.hasAttribute(TOUR_CAMERA_TRACE_ATTRIBUTE)) {
+          const reflected = convertHandsMirror?.trace()
           traceTourCamera(canvas, frame, {
             tierId: currentTierId,
             spaceId: standing?.id ?? null,
             ground,
             onSpiral: casinoSpiral.origin !== null,
+            projection: world.body.projected ?? undefined,
+            hanzoContact: hanzoContact?.phase,
             laplace: laplaceFigures?.trace(laplace),
             ambush: ambush?.screenTrace(camera),
+            skillHunter: skillHunterView?.trace(),
+            fishRooms: world.devouring.length ? [...world.devouring] : undefined,
+            skillHunterProp: heldProp && skillHunterProp ? skillHunterProp : undefined,
+            galleryFake: galleryActive ? (
+              galleryResolved ? (galleryCopied ? 'contact' : 'missed') :
+                galleryAge >= GALLERY_FAKE_CLOSE_SECONDS ? 'reaching' : 'closing'
+            ) : undefined,
+            galleryCopyCount: world.copies.length || undefined,
+            blackVoice: blackVoice ?? undefined,
+            blackVoiceAura: nenAura.autopilotVisible || undefined,
+            convertedWith: world.body.convertedWith ?? undefined,
+            convertHands: converting
+              ? gestureResolved ? gestureTouched ? 'contact' : 'missed' : convertAge < 1.20 ? 'marked' : 'reaching'
+              : undefined,
+            reflectedIdentity: reflected?.identity,
+            reflectedBook: reflected?.book,
+            reflectedPageTurning: reflected?.turning,
+            ghostwriter: ghostwriterView?.trace(),
+            grimmel: grimmelActive || grimmelPossession
+              ? {
+                  phase: grimmelStatus,
+                  targetId: grimmelShot?.targetId ?? null,
+                  bodyId: grimmelPossession?.body.id ?? null,
+                  formerBodyIds: grimmelPossession?.formerBodies.map((body) => body.id) ?? [],
+                }
+              : undefined,
           })
         }
 
@@ -5057,6 +5642,22 @@
 
       cleanup = () => {
         takeScreenshot = null
+        fireGrimmel = null
+        grimmelView?.dispose()
+        skillHunterView?.dispose()
+        convertHandsMirror?.dispose()
+        convertGesture?.dispose()
+        galleryGesture?.dispose()
+        heldProp?.dispose()
+        ghostwriterView?.dispose()
+        chainArms?.dispose()
+        chainAura?.dispose()
+        chainHand.removeFromParent()
+        chainCoil?.removeFromParent()
+        chainCoil?.geometry.dispose()
+        chainCoil?.dispose()
+        blackVoiceView?.dispose()
+        hanzoContact?.dispose()
         if (hatsuHoldTimer !== null) window.clearTimeout(hatsuHoldTimer)
         stopAnimating()
         prepareLandings.dispose()
@@ -5145,6 +5746,7 @@
       toggle = toggleGangway
       castNow = cast
       hatsuNow = useHatsu
+      fireGrimmel = shootGrimmel
     })().catch((error: unknown) => {
       if (disposed) return
       console.error('Unable to initialise the tour scene.', error)
@@ -5220,6 +5822,22 @@
 </script>
 
 <div class="relative h-full w-full bg-[#050505]" bind:this={container}>
+  {#if grimmelStatus === 'impact'}
+    {#if !$reducedMotion}
+      <div class="grimmel-impact" aria-hidden="true"></div>
+    {/if}
+    <p class="grimmel-status" role="status">
+      {grimmelBodyName
+        ? (french ? `Dans le corps de ${grimmelBodyName}` : `In ${grimmelBodyName}’s body`)
+        : (french ? 'Dans le corps de la cible' : 'Inside the target’s body')}
+    </p>
+  {:else if grimmelActive && grimmelCanCast && grimmelStatus !== 'flight'}
+    <p class="grimmel-status" role="status">
+      {grimmelStatus === 'draw'
+        ? (french ? 'Armement de l’arc' : 'Drawing the bow')
+        : (french ? 'Vise un personnage et lance le Hatsu' : 'Aim at a character and use your Hatsu')}
+    </p>
+  {/if}
   <canvas
     bind:this={canvas}
     tabindex={unavailable ? -1 : 0}
@@ -5340,3 +5958,34 @@
     />
   {/if}
 </div>
+
+<style>
+  .grimmel-impact {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    pointer-events: none;
+    background: #e7f2ff;
+    animation: grimmel-impact 180ms ease-out both;
+  }
+  .grimmel-status {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 3.75rem;
+    transform: translateX(-50%);
+    max-width: 90%;
+    width: max-content;
+    padding: 0.35rem 0.6rem;
+    background: rgb(8 11 17 / 87%);
+    border: 1px solid rgb(247 226 125 / 42%);
+    border-radius: 0.25rem;
+    color: #fff1bd;
+    font-size: 0.8rem;
+    pointer-events: none;
+  }
+  @keyframes grimmel-impact {
+    from { opacity: 0.38; }
+    to { opacity: 0; }
+  }
+</style>

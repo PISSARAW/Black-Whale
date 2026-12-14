@@ -20,26 +20,13 @@ import type { SolidHold, TourBook, TourBody, VowState } from './worldPieces'
  * the tests assert on it, and releasing the aura is `EMPTY_WORLD` again.
  */
 export interface TourWorld {
-  /** Every room on every deck held open at once — Emperor Time. */
+  /** Authored reveal for scenarios that expose the full ship. */
   laidOpen: boolean
-  /**
-   * Whose eyes are scarlet, and what it has cost them so far.
-   *
-   * Kept beside `laidOpen` rather than folded into it because the two say
-   * different things: the ship being open is a fact about the ship, and this is
-   * a fact about whoever is holding it open — which of them it is, and how much
-   * of a life the hold has burnt. `null` whenever nobody's eyes are red.
-   */
+  /** The current activation and its owner. */
   scarlet: ScarletEyes | null
-  /**
-   * Seconds of forced Zetsu still to run, or nought.
-   *
-   * The second half of ch. 380's own sentence — a year consumed, five minutes
-   * without Nen — and the only refusal in the walk that nothing can be cast
-   * through, including the technique that caused it. Counted down by the page's
-   * second, like the owl's life, because the walk is the only thing aboard with
-   * a clock.
-   */
+  /** Hours spent by the visitor across all activations, including partial hours. */
+  emperorLifeHours?: number
+  /** Remaining seconds of a forced Zetsu applied by an external effect. */
   forcedZetsu: number
   /**
    * The protected room, and whether the visitor was standing in it when the

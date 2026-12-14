@@ -11,7 +11,9 @@ import {
   type TourReport,
   type TourWorld,
 } from './hatsu'
+import { accrueEmperorTime, dolphinKeepsEmperorTime } from './emperor'
 import { bodyAfterAuraEnds } from './cast/pain'
+import { bookWithPages, pinOpenPage } from './hatsuBook'
 import type { Vec2 } from './types'
 
 export function activateTourWorld(options: {
@@ -20,6 +22,7 @@ export function activateTourWorld(options: {
   ship: Ship
   position: Vec2
   spaceId: string | null
+  bookPair?: readonly [HatsuInteractionKind, HatsuInteractionKind] | null
 }): TourWorld | null {
   if (options.world.holding === options.kind) return null
   const world = { ...options.world, holding: options.kind }
@@ -34,7 +37,13 @@ export function activateTourWorld(options: {
     })
     if (loose) world.menagerie = loose.world.menagerie
   }
-  if (options.kind === 'bookmark' && !twoPages(options.world.book)) world.book = openTheBook()
+  if (options.kind === 'theft' && options.bookPair && !world.book.pages.length) {
+    const [open] = options.bookPair
+    world.book = { ...world.book, pages: [open], open }
+  }
+  if (options.kind === 'bookmark' && !twoPages(world.book)) {
+    world.book = world.book.pages.length ? pinOpenPage(world.book) : startingBook(options.bookPair)
+  }
   return world
 }
 
@@ -68,14 +77,34 @@ export function cycleTourMode(options: {
   return null
 }
 
-export function releaseTourWorld(world: TourWorld): { world: TourWorld; rebound: boolean } {
+const startingBook = (pair?: readonly [HatsuInteractionKind, HatsuInteractionKind] | null) =>
+  pair ? bookWithPages(pair) : openTheBook()
+
+export function endTourAura(world: TourWorld, now?: number): TourWorld {
+  const accounted = now === undefined ? world : accrueEmperorTime(world, now)
+  return {
+    ...EMPTY_WORLD,
+    body: bodyAfterAuraEnds(world.body),
+    emperorLifeHours: accounted.emperorLifeHours,
+    ...(dolphinKeepsEmperorTime(accounted)
+      ? { scarlet: accounted.scarlet, book: accounted.book }
+      : {}),
+  }
+}
+
+export function releaseTourWorld(
+  world: TourWorld,
+  bookPair?: readonly [HatsuInteractionKind, HatsuInteractionKind] | null,
+  now?: number,
+): { world: TourWorld; rebound: boolean } {
   return {
     rebound: Boolean(world.snakes && !world.snakes.fed),
     world: {
-      ...EMPTY_WORLD,
-      body: bodyAfterAuraEnds(world.body),
+      ...endTourAura(world, now),
       holding: world.holding,
-      book: world.holding === 'bookmark' ? openTheBook() : EMPTY_WORLD.book,
+      book: dolphinKeepsEmperorTime(world)
+        ? world.book
+        : world.holding === 'bookmark' ? startingBook(bookPair) : EMPTY_WORLD.book,
     },
   }
 }

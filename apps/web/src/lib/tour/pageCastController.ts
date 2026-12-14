@@ -53,6 +53,7 @@ export class TourCastController {
       standingIn: standingInId(context),
       at: context.position,
       heading: context.heading,
+      now: Date.now(),
       rules: vowRulesFor(context.activeKind, spaceId, this.options.vowRules),
     })
     if (!cast) return null
@@ -68,13 +69,13 @@ export class TourCastController {
       }),
     )
     if (result.travelTo) {
-      const landing = result.world.landed[result.travelTo] ?? null
+      const landing = result.landing ?? result.world.landed[result.travelTo] ?? null
       this.options.goToSpace(context.ship.spaces.get(result.travelTo)!, landing)
     }
     return result.report
   }
 
-  castPage = (kind: HatsuInteractionKind) => {
+  castPage = (kind: HatsuInteractionKind, solidId?: string | null) => {
     const context = this.options.read()
     const targetId = aimedTargetId(context)
     const result = performPageCast({
@@ -82,16 +83,19 @@ export class TourCastController {
       kind,
       ship: context.ship,
       targetId,
-      targetSolidId: aimedSolidId(context),
+      targetSolidId: solidId === undefined ? aimedSolidId(context) : solidId,
       standingIn: standingInId(context),
       at: context.position,
       heading: context.heading,
+      now: Date.now(),
       rules: vowRulesFor(kind, targetId, this.options.vowRules),
     })
     if (!this.options.isVision?.())
       trackHatsuUse(get(activeHatsu)?.id ?? kind, kind, result.report.kind)
     this.finish(result.world, result.report)
-    if (result.travelTo) this.options.goToSpace(context.ship.spaces.get(result.travelTo)!)
+    if (result.travelTo)
+      this.options.goToSpace(context.ship.spaces.get(result.travelTo)!, result.landing)
+    return result.report
   }
 
   castHand = (hand: CastHand) => {

@@ -124,6 +124,7 @@ export class ApparitionView<T extends RenderedApparition> {
     held.root.traverse((part) => {
       const mesh = part as Three.Mesh
       if (mesh.geometry && !mesh.geometry.userData.sharedHuman) mesh.geometry.dispose()
+      if ((mesh as Three.InstancedMesh).isInstancedMesh) (mesh as Three.InstancedMesh).dispose()
     })
   }
 

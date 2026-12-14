@@ -1,5 +1,7 @@
 import type { Material } from 'three'
 
+export const REMOTE_PUNCH_COLOUR = 0xbcecff
+
 /** Visit geometry for Remote Punch and Ripper Cyclotron; staging is owned by each mode. */
 export function buildEmittedFist(THREE: typeof import('three'), material: Material) {
   const fist = new THREE.Group()

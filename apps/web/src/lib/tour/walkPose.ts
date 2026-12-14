@@ -4,6 +4,7 @@ import type { Vec2 } from './types'
 export interface WalkPose {
   position: Vec2
   heading: number
+  running?: boolean
   spaceId: string | null
   tierId: string
 }

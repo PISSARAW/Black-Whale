@@ -29,3 +29,24 @@ export function saveTourNen(state: NenTechniqueState): void {
     // Private browsing or a full quota must not prevent a technique from firing.
   }
 }
+
+const TOUR_EMPEROR_HOURS_KEY = 'black-whale:tour:emperor-hours:v1'
+
+export function loadTourEmperorHours(): number {
+  try {
+    if (typeof sessionStorage === 'undefined') return 0
+    const hours = Number(sessionStorage.getItem(TOUR_EMPEROR_HOURS_KEY))
+    return Number.isFinite(hours) && hours > 0 ? hours : 0
+  } catch {
+    return 0
+  }
+}
+
+export function saveTourEmperorHours(hours: number) {
+  try {
+    if (typeof sessionStorage !== 'undefined')
+      sessionStorage.setItem(TOUR_EMPEROR_HOURS_KEY, String(hours))
+  } catch {
+    // The active Tour still carries the ledger in memory.
+  }
+}

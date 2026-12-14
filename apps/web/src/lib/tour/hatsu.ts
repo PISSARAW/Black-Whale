@@ -45,6 +45,7 @@ export {
 import type { HatsuInteractionKind, HatsuProfile } from '$lib/nen/hatsuRegistry'
 import { acceptsFamily } from '$lib/nen/targeting'
 import type { Ship } from './blueprint'
+import { galleryFakeCanCloseBook, galleryFakeTouch } from './galleryFake'
 import {
   blocksTheFloor,
   centroid,
@@ -66,6 +67,7 @@ import {
   SOLID_HATSU_KINDS,
 } from './cast/kinds'
 import { bodyAfterAuraEnds } from './cast/pain'
+import { blackVoiceEndsAt } from './blackVoice'
 import {
   EMPTY_WORLD,
   type DeckMoment,
@@ -84,7 +86,7 @@ import {
 } from './cast/types'
 import { daysLeft, daysNeeded, isBuilt, isDeciphered, isLocked } from './decipher'
 import { FLOCK_BIRDS, FLOCK_PER_ROOM, FLOCK_ROOMS } from './effects'
-import { eyesTurn } from './emperor'
+import { accrueEmperorTime, dolphinKeepsEmperorTime, eyesTurn, isTheVisitors } from './emperor'
 import { aimGum, gumLanding, gumTension } from './gum'
 import { punchRuns } from './punch'
 import { ripperIsCharged, ripperReach, ripperShatters } from './ripper'
@@ -750,9 +752,23 @@ const SOLID_CASTS: Partial<Record<HatsuInteractionKind, SolidCast>> = {
       : { world, report: { kind: 'no-lock', stamped: stampedPuppets(world).length } }
   },
 
-  clone: ({ world, ship, structure, hold, id }) => {
+  clone: ({ world, ship, structure, hold, id, heading, at, standingIn }) => {
     const now = solidNow(structure, hold)
-    const beside = shove(ship, { structure, hold }, [clearanceOf(now) * 2, 0]) ?? now.at
+    if (!galleryFakeCanCloseBook(world.holding, world.book.bookmark))
+      return { world, report: { kind: 'copy-needs-bookmark' } }
+    if (!galleryFakeTouch(now, at, standingIn))
+      return { world, report: { kind: 'copy-out-of-reach' } }
+    const outline = structureFootprint(now)
+    let beside: Vec2 | null = null
+    for (const offset of [0, -0.5, 0.5, -1.02, 1.02]) {
+      const x = Math.cos(heading + offset)
+      const z = -Math.sin(heading + offset)
+      const across = outline.map(([u, v]) => u * x + v * z)
+      const step = Math.max(...across) - Math.min(...across) + 0.12
+      beside = shove(ship, { structure, hold }, [x * step, z * step])
+      if (beside) break
+    }
+    if (!beside) return { world, report: { kind: 'copy-no-space' } }
     const copyId = `${id}::fake${world.copies.length + 1}`
     const copy: Structure = { ...now, id: copyId, at: beside }
     return {
@@ -1437,6 +1453,7 @@ export const walksThroughWalls = (world: TourWorld): boolean =>
 export function holdsInWorld(world: TourWorld): string[] {
   return [
     ...(world.laidOpen ? ['laidOpen'] : []),
+    ...(isTheVisitors(world.scarlet) ? ['emperor-time'] : []),
     ...(world.isolated ? [`isolated:${world.isolated.spaceId}`] : []),
     ...world.doors.map((id) => `door:${id}`),
     ...world.emptied.map((id) => `emptied:${id}`),
@@ -1548,21 +1565,31 @@ function boardOrAlight({
  * room is mended, and under Emperor Time the whole ship is.
  */
 function mendWhatWasHurt({ world, ship, input }: BodyCastContext): TourCastResult {
-  const whole = world.laidOpen
+  const enhanced = isTheVisitors(world.scarlet)
   const solids = { ...world.solids }
-  let mended = 0
+  const restored: string[] = []
   for (const id of Object.keys(solids)) {
     const hurt = solids[id]
     if (hurt.copyOf) continue
     const room = solidById(ship, world, id)?.spaceId
-    if (!whole && room !== input.standingIn) continue
+    if (room !== input.standingIn) continue
     if (!hurt.gone && !hurt.squash && !hurt.scale) continue
     delete solids[id]
-    mended++
+    restored.push(id)
   }
+  const healed = Math.min(world.body.injuries, enhanced ? 6 : 1)
+  const body = healed ? {
+    ...world.body,
+    injuries: world.body.injuries - healed,
+    availablePain: Math.max(0, world.body.availablePain - healed),
+  } : world.body
   return {
-    world: { ...world, solids },
-    report: { kind: 'mended', spaceId: whole ? null : input.standingIn, solids: mended },
+    world: { ...world, solids, body },
+    report: {
+      kind: 'mended', spaceId: input.standingIn, solids: restored.length,
+      ...(healed ? { healed } : {}),
+      ...(restored.length ? { solidId: restored[0] } : {}),
+    },
   }
 }
 
@@ -1683,7 +1710,7 @@ const BODY_CASTS: Partial<Record<HatsuInteractionKind, BodyCast>> = {
 
   puppet: ({ withBody }) => {
     return {
-      world: withBody({ autopilotUntil: Date.now() + 10000 }),
+      world: withBody({ autopilotUntil: blackVoiceEndsAt(Date.now()) }),
       report: { kind: 'autopilot-started' },
     }
   },
@@ -1697,6 +1724,8 @@ const BODY_CASTS: Partial<Record<HatsuInteractionKind, BodyCast>> = {
       return {
         world: withBody({ projected: null }),
         report: { kind: 'returned', spaceId: body.projected.spaceId },
+        travelTo: body.projected.spaceId,
+        landing: body.projected.at,
       }
     }
     if (!input.standingIn) return { world, report: { kind: 'no-target' } }
@@ -1899,6 +1928,7 @@ const BODY_CASTS: Partial<Record<HatsuInteractionKind, BodyCast>> = {
   // person standing there; cast with no target, the heart is the visitor's own.
   // The rules are spoken aloud at activation and never amended afterwards.
   'heart-vow': ({ world, ship, input }) => {
+    if (!isTheVisitors(world.scarlet)) return { world, report: { kind: 'needs-emperor-time' } }
     const subjectId = input.targetId ?? 'self'
     if (subjectId !== 'self' && !ship.spaces.has(subjectId)) {
       return { world, report: { kind: 'no-target' } }
@@ -2134,7 +2164,7 @@ function castOnTechniques(
     // The dolphin only exists during Emperor Time, and what it does is explain
     // a captured ability and open it to someone who could not otherwise use it.
     case 'ability-loan': {
-      if (!world.laidOpen) return { world, report: { kind: 'needs-emperor-time' } }
+      if (!isTheVisitors(world.scarlet)) return { world, report: { kind: 'needs-emperor-time' } }
       const lent = book.open ?? book.pages[0]
       if (!lent) return { world, report: { kind: 'nothing-to-lend' } }
       return { world: withBook({ loan: lent }), report: { kind: 'lent', technique: lent } }
@@ -2212,15 +2242,22 @@ function answerForTheCat(before: TourWorld, result: TourCastResult): TourCastRes
  * was in the middle of — so this is answered before the cast is even read.
  */
 function pullBackTheBody(world: TourWorld): TourCastResult | null {
-  if (!world.body.projected) return null
-  const where = world.body.projected.spaceId
+  const projection = world.body.projected
+  if (!projection) return null
+  const { spaceId } = projection
   const disturbed =
-    world.shut.includes(where) || world.guarded.includes(where) || world.emptied.includes(where)
-  if (!disturbed) return null
+    world.shut.includes(spaceId) || world.guarded.includes(spaceId) || world.emptied.includes(spaceId)
+  return disturbed ? disturbTourProjection(world) : null
+}
+
+export function disturbTourProjection(world: TourWorld): TourCastResult | null {
+  const projection = world.body.projected
+  if (!projection) return null
   return {
     world: { ...world, body: { ...world.body, projected: null } },
-    travelTo: where,
-    report: { kind: 'body-disturbed', spaceId: where },
+    travelTo: projection.spaceId,
+    landing: projection.at,
+    report: { kind: 'body-disturbed', spaceId: projection.spaceId },
   }
 }
 
@@ -2239,20 +2276,23 @@ function castWithoutARoom(
   const { ship, standingIn } = input
 
   if (kind === 'scarlet') {
-    // A toggle, and a ledger. The walk used to hold the ship open for free and
-    // never close it again, which is the one thing about Emperor Time nobody
-    // who has read the arc would accept: the ability *is* its price. Letting go
-    // gives nothing back — the hours are spent — and that is why the eyes going
-    // out is a report with a figure on it rather than a quiet flag.
-    if (world.scarlet) {
+    const by = input.caster ?? null
+    if (world.scarlet?.by === by) {
+      const accounted = input.now === undefined ? world : accrueEmperorTime(world, input.now)
+      if (dolphinKeepsEmperorTime(accounted))
+        return { world: accounted, report: { kind: 'dolphin-loaded' } }
       return {
-        world: { ...world, laidOpen: false, scarlet: null },
-        report: { kind: 'eyes-out', hours: world.scarlet.hours },
+        world: { ...accounted, scarlet: null },
+        report: { kind: 'eyes-out', hours: accounted.scarlet?.hours ?? 0 },
       }
     }
-    const by = input.caster ?? null
+    const accounted = world.scarlet && input.now !== undefined
+      ? accrueEmperorTime(world, input.now)
+      : world
+    if (isTheVisitors(accounted.scarlet) && by)
+      return { world: accounted, report: { kind: 'eyes-turned', by } }
     return {
-      world: { ...world, laidOpen: true, scarlet: eyesTurn(by) },
+      world: { ...accounted, scarlet: eyesTurn(by, input.now) },
       report: { kind: 'eyes-turned', by },
     }
   }
@@ -3182,7 +3222,8 @@ function runCast(
   const untargeted = castWithoutARoom(world, kind, input)
   if (untargeted) return untargeted
 
-  const target = targetId ? (ship.spaces.get(targetId) ?? null) : null
+  const roomTarget = targetId ?? (kind === 'ability-loan' ? standingIn : null)
+  const target = roomTarget ? (ship.spaces.get(roomTarget) ?? null) : null
   if (!target) return { world, report: { kind: 'no-target' } }
 
   // Steal Chain leaves the room it drained with no aura to reach: nothing

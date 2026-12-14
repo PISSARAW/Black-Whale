@@ -885,6 +885,7 @@ export const fr: Messages = {
         suicide:
           'Le cinquième rite est la mort de celui qui le lance. La visite ne le fera pas : elle vous montre la préparation et s’arrête là.',
         unhurt: 'La chaîne referme ce qui est ouvert, et la visite ne blesse personne.',
+        'emperor-time': 'Judgment Chain exige Emperor Time.',
         'thumb-occupied': 'Le pouce tient déjà une capacité.',
         'no-target-ability': 'Il n’a aucune capacité à voler.',
         'objects-only':
@@ -929,6 +930,7 @@ export const fr: Messages = {
           cast: 'Lancer sur la pièce que vous visez',
           castSolid: 'Lancer sur le volume que vous visez',
           castSelf: 'Lancer sur vous, où que vous visiez',
+          dowsingSweep: 'Chercher une destination avec le pendule',
           castOnSelfInstead: 'Lancer sur vous plutôt que sur ce qui est devant vous',
           sun: 'Poser le soleil',
           moon: 'Poser la lune',
@@ -1040,11 +1042,10 @@ export const fr: Messages = {
           title: 'Comment utiliser Emperor Time',
           clock: '1 seconde = 1 heure de vie',
           start: (control) => `Utilisez ${control} pour activer les yeux écarlates.`,
-          active: (hours, total) => `Yeux écarlates : ${hours}/${total} heures dépensées`,
+          active: (hours: number) => `Yeux écarlates actifs · ${hours} h de vie dépensées`,
           stop: (control) =>
             `Utilisez encore ${control} pour arrêter. Les heures déjà dépensées ne reviennent jamais.`,
-          threshold:
-            'Après une année entière, Emperor Time s’arrête et impose cinq minutes de Zetsu.',
+          efficiency: '100 % d’efficacité au niveau déjà maîtrisé dans chaque catégorie.',
           zetsu: (seconds) => `Zetsu forcé : ${seconds} seconde${seconds === 1 ? '' : 's'}`,
           zetsuDetail: 'Aucun Hatsu ne peut être utilisé avant la fin de ce compteur.',
         },
@@ -1096,7 +1097,7 @@ export const fr: Messages = {
           dolphinLoad: (ability, control) =>
             `3. ${ability} est prête. Utilisez ${control} pour la charger dans le Dolphin.`,
           dolphinReady: (ability) =>
-            `4. ${ability} est prêtée. Utilisez son bouton dans le livre : le prêt disparaît après cet unique lancement.`,
+            `4. ${ability} est chargée. Appuyez sur H pour l’utiliser une fois et la rendre.`,
         },
         book: {
           title: 'Livre et cartes',
@@ -1212,14 +1213,13 @@ export const fr: Messages = {
           who
             ? `Les yeux de ${who} virent à l'écarlate · sous le coup de l'émotion, et à ses frais`
             : 'Vos yeux virent à l’écarlate · toutes les catégories à 100 %, une heure de vie par seconde',
-        eyesHeld: (hours, until) =>
-          `${hours} h de vie consommées · ${until} h avant que l'année n'y passe`,
+        eyesHeld: (hours: number | string) => `${hours} h de vie consommées`,
         eyesOut: (hours) =>
           hours
-            ? `L'écarlate s'éteint · ${hours} h de vie consommées, et rien n'en revient`
-            : 'Le Nen revient',
+            ? `L'écarlate s'éteint · ${Math.floor(hours)} h de vie consommées`
+            : 'Yeux écarlates éteints',
         zetsuForced: (seconds) =>
-          `L'année y est passée · ${seconds / 60} minutes sans aucun Nen, c'est ce qu'elle coûtait`,
+          `Zetsu forcé · ${seconds} s`,
         inForcedZetsu: (left) => `Rien ne sort · ${left} s de Zetsu forcé, Emperor Time compris`,
         emptied: (room, structures) =>
           structures
@@ -1254,7 +1254,9 @@ export const fr: Messages = {
           `${room} a été tuée par ${technique}, et c'est cela qu'elle transmet`,
         drained: (room, technique) =>
           `${technique} arrachée à ${room} · plus rien n'atteint cette pièce tant que le livre ne la rend pas`,
-        needsEmperorTime: "Le dauphin n'existe que pendant Emperor Time",
+        needsEmperorTime: 'Nécessite Emperor Time',
+        dolphinLoaded: 'Emperor Time reste actif jusqu’à l’utilisation de la capacité chargée.',
+        bodyMended: (healed: number) => `Holy Chain soigne votre corps · ${healed}`,
         nothingToLend: 'Le livre est vide · rien à expliquer, rien à prêter',
         lent: (technique) =>
           `${technique} expliquée et ouverte · le prochain lancer consomme le prêt`,
@@ -1499,6 +1501,9 @@ export const fr: Messages = {
           stamped
             ? `Aucun des ${stamped} pantins n'est verrouillé · l'ordre n'est adressé à personne`
             : `Rien n'est marqué · l'ordre n'est adressé à personne`,
+        copyOutOfReach: 'Approchez-vous pour toucher l’original de la main gauche.',
+        copyNeedsBookmark: 'Marquez la page de Gallery Fake pour libérer les deux mains.',
+        copyNoSpace: 'Il manque de la place à votre droite pour la copie.',
         copied: (solid, hours) =>
           `Une copie de ${solid} se dresse à côté · ${hours} h avant qu'elle ne parte, et elle est froide car aucune planche ne la soutient`,
         crushed: (solid) => `${solid} est aplati sous la masse`,
@@ -1613,7 +1618,9 @@ export const fr: Messages = {
         card: 'carte',
         loan: 'prêt',
         bothLive: 'Le livre est ouvert sur deux',
-        bothHint: 'F lance la page ouverte · R celle que tient le marque-page',
+        bothHint: 'H lance la page ouverte · Maj + H lance la page marquée',
+        reopen: 'Rouvrir Skill Hunter',
+        pin: 'Poser le marque-page',
         turn: 'Déplacer le marque-page',
       },
       holds: {

@@ -36,6 +36,7 @@ const TOUR_COMMANDS = {
     detach: 'release-world',
     release: 'release-world',
   },
+  'grimmel-the-dissonance': { shoot: 'cast-primary' },
   'illumi-needle-people': {
     'plant-needle': 'cast-body',
     'remove-needle': 'release-bodies',

@@ -156,6 +156,8 @@ export const renFragmentShader = `
   uniform float u_renPressure;
   uniform float u_renStability;
   uniform float u_renIntent;
+  uniform float u_povFalloff;
+  uniform float u_whiteCore;
   varying vec2 vUv;
   varying vec3 vNormal;
   varying vec3 vViewPosition;
@@ -184,7 +186,7 @@ export const renFragmentShader = `
     vec3 color = mix(u_colorCore, u_colorEdge, min(1.0, intensity));
     
     // Saturate to white at high intensity
-    color = mix(color, vec3(1.0), smoothstep(1.1, 2.1, intensity) * (0.55 + blaze * 0.45));
+    color = mix(color, vec3(1.0), smoothstep(1.1, 2.1, intensity) * (0.55 + blaze * 0.45) * u_whiteCore);
     
     float verticalFade = smoothstep(0.0, 0.2, vUv.y) * smoothstep(1.0, 0.6, vUv.y);
     // Low stability visibly loses the aura, then catches again. Hostility suppresses
@@ -193,6 +195,12 @@ export const renFragmentShader = `
     float gutter = smoothstep(-0.3, 0.48, gutterWave);
     float sustain = mix(1.0, mix(0.06, 1.0, gutter), pow(fatigue, 1.45));
     float alpha = intensity * u_opacity * verticalFade * sustain;
+    if (u_povFalloff > 0.0) {
+      float edge = abs(vViewPosition.x / max(0.01, vViewPosition.z)) * u_povFalloff;
+      float wisps = cnoise(vec3(noiseUv * vec2(25.0, 3.8), u_time)) * 0.5 + 0.5;
+      float ribbons = mix(0.55, 1.0, smoothstep(0.37, 0.72, wisps));
+      alpha = min(alpha, 0.5) * mix(0.12, 1.0, smoothstep(0.3, 0.93, edge)) * ribbons;
+    }
     
     gl_FragColor = vec4(color, alpha);
   }

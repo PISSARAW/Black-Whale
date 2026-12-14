@@ -131,8 +131,8 @@ export const HATSU_PROFILES: HatsuProfile[] = [
     owner: 'Kurapika',
     kind: 'scarlet',
     instruction:
-      'Sweep a whole section at 100% efficiency in every category at once; each activation bills three more hours of session life.',
-    rule: 'Scarlet eyes grant 100% efficiency in every Nen category, but one year consumed forces five minutes of Zetsu.',
+      'Activate the Scarlet Eyes to reach full efficiency in each Nen category at the level already mastered. Each active second costs one hour of life.',
+    rule: 'While Stealth Dolphin holds a loaded ability, Emperor Time stays active and keeps consuming lifespan.',
     cost: '1 second = 1 hour of life',
     color: '#ef3340',
     action: 'Operate at full efficiency',

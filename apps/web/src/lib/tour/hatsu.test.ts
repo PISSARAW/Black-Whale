@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { buildShip } from './blueprint'
+import { activateTourWorld } from './pageWorldCommands'
+import { performTourCast } from './pageCasting'
+import { doubleFacePair } from './hatsuBook'
+import { stepPolarity, type WorldStep } from './pageWorldSteps'
 import {
   CAPACITY,
   CLOSED_BOOK,
@@ -78,7 +82,6 @@ import {
   wormExit,
   worldIsQuiet,
   holdsInWorld,
-  type TourReport,
   type TourBook,
   type TourWorld,
 } from './hatsu'
@@ -442,10 +445,11 @@ describe('the senses', () => {
 })
 
 describe('what the aura draws through the hull', () => {
-  it('lights every room in the ship under Emperor Time', () => {
+  it('starts Emperor Time without revealing the ship or concealed aura', () => {
     const result = cast(EMPTY_WORLD, 'scarlet', null)
-    expect(result.world.laidOpen).toBe(true)
-    expect(shellsFor(result.world, ship)).toHaveLength(ship.spaces.size)
+    expect(result.world.scarlet).toMatchObject({ by: null, hours: 0 })
+    expect(result.world.laidOpen).toBe(false)
+    expect(shellsFor(result.world, ship)).toEqual([])
   })
 
   it('keeps the room a doll sits in outlined from anywhere', () => {
@@ -704,17 +708,34 @@ describe('what a technique does to a solid', () => {
     expect(blow.world.windup).toBe(0)
   })
 
-  it('copies a solid as something no page supports', () => {
+  it('copies a solid only within touching distance and places the copy to the visitor’s right', () => {
     // A small table has room beside it. The full-width stage cannot move along x.
     const original = busiest.solids.find((solid) => solid.kind === 'table')!
-    const result = hit(EMPTY_WORLD, 'clone', original.id)
+    const far = hit(EMPTY_WORLD, 'clone', original.id, {
+      at: [original.at[0], original.at[1] + 8],
+    })
+    expect(far.report.kind).toBe('copy-out-of-reach')
+    expect(far.world.copies).toHaveLength(0)
+    const result = hit(EMPTY_WORLD, 'clone', original.id, { at: original.at })
     expect(result.world.copies).toHaveLength(1)
     const copy = result.world.copies[0]
     expect(solidNow(copy, result.world.solids[copy.id]).provenance).toBe('inferred')
     expect(copy.at).not.toEqual(original.at)
+    expect(copy.at[0]).toBeGreaterThan(original.at[0])
     expect(
       structureFootprint(copy).every((at) => pointInPolygon(at, busiest.space.footprint)),
     ).toBe(true)
+  })
+
+  it('asks Skill Hunter to put the bookmark on Gallery Fake before closing the book', () => {
+    const world: TourWorld = {
+      ...EMPTY_WORLD,
+      holding: 'bookmark',
+      book: { ...EMPTY_WORLD.book, open: 'clone', bookmark: 'puppet' },
+    }
+    const result = hit(world, 'clone', solidA.id, { at: solidA.at })
+    expect(result.report.kind).toBe('copy-needs-bookmark')
+    expect(result.world.copies).toHaveLength(0)
   })
 })
 
@@ -913,9 +934,9 @@ describe('the rules solids hold each other to', () => {
     expect(moon.world.solids[solidB.id].gone).toBeFalsy()
 
     let world = moon.world
-    let blown: TourReport | null = null
+    let blown: WorldStep['report'] = null
     for (let tick = 0; tick < 1200 && !blown; tick++) {
-      const step = polarityStep(world, ship, { seconds: tick * 0.1, delta: 0.1 })
+      const step = stepPolarity({ world, ship, seconds: tick * 0.1, delta: 0.1 })
       if (!step) break
       world = step.world
       blown = step.report
@@ -1106,15 +1127,21 @@ describe('what waits at a threshold', () => {
   })
 
   it('punishes the vow only when the rule is actually broken', () => {
-    const world = door(EMPTY_WORLD, 'heart-vow', roomA.id).world
+    const world = door(cast(EMPTY_WORLD, 'scarlet', null).world, 'heart-vow', roomA.id).world
     expect(arriveInTour({ ...world, cameFrom: roomB.id }, ship, roomB.id).punished).toBeFalsy()
     const broken = arriveInTour({ ...world, cameFrom: roomB.id }, ship, roomA.id)
     expect(broken.punished).toBe(true)
     expect(broken.report).toMatchObject({ kind: 'vow-broken' })
   })
 
+  it('requires Emperor Time to implant a new Judgment Chain', () => {
+    const refused = door(EMPTY_WORLD, 'heart-vow', null)
+    expect(refused.report).toEqual({ kind: 'needs-emperor-time' })
+    expect(refused.world).toBe(EMPTY_WORLD)
+  })
+
   it('lets the vow be sworn on the visitor own heart', () => {
-    const sworn = door(EMPTY_WORLD, 'heart-vow', null)
+    const sworn = door(cast(EMPTY_WORLD, 'scarlet', null).world, 'heart-vow', null)
     expect(sworn.report).toMatchObject({ kind: 'vow-declared', subjectId: 'self' })
     expect(sworn.world.body.vowed).toEqual({
       subjectId: 'self',
@@ -1124,7 +1151,7 @@ describe('what waits at a threshold', () => {
   })
 
   it('refuses to amend a contract once it has been spoken', () => {
-    const first = door(EMPTY_WORLD, 'heart-vow', roomA.id)
+    const first = door(cast(EMPTY_WORLD, 'scarlet', null).world, 'heart-vow', roomA.id)
     const second = door(first.world, 'heart-vow', roomA.id)
     expect(second.report).toMatchObject({ kind: 'vow-locked', subjectId: roomA.id })
     expect(second.world.vows).toEqual(first.world.vows)
@@ -1353,6 +1380,16 @@ describe('the wrapping and the sun', () => {
     expect(again.report).toMatchObject({ kind: 'self-injured', packed: true })
   })
 
+  it('uses Holy Chain to heal one injury, or the whole injury under Emperor Time', () => {
+    const injured = selfInflictTourInjury(EMPTY_WORLD, 'severe').world
+    const ordinary = on(injured, 'healing')
+    expect(ordinary.report).toMatchObject({ kind: 'mended', healed: 1 })
+    expect(ordinary.world.body).toMatchObject({ injuries: 2, availablePain: 2 })
+    const scarlet = on(cast(injured, 'scarlet', null).world, 'healing')
+    expect(scarlet.report).toMatchObject({ kind: 'mended', healed: 3 })
+    expect(scarlet.world.body).toMatchObject({ injuries: 0, availablePain: 0 })
+  })
+
   it('does not disguise a navigation sanction as damage', () => {
     const injured = selfInflictTourInjury(EMPTY_WORLD, 'light').world
     let world = on(injured, 'pain-armour').world
@@ -1365,7 +1402,7 @@ describe('the wrapping and the sun', () => {
   it('does not let Pain Packer cancel a broken vow', () => {
     const injured = selfInflictTourInjury(EMPTY_WORLD, 'light').world
     const armoured = on(injured, 'pain-armour').world
-    const world = door(armoured, 'heart-vow', roomA.id).world
+    const world = door(cast(armoured, 'scarlet', null).world, 'heart-vow', roomA.id).world
     const broken = arriveInTour({ ...world, cameFrom: roomB.id }, ship, roomA.id)
     expect(broken.punished).toBe(true)
     expect(broken.world.body.packed).toBe(1)
@@ -1428,6 +1465,8 @@ describe('leaving the body behind', () => {
     expect(gone.world.body.projected?.spaceId).toBe(busiest.space.id)
     expect(walksThroughWalls(gone.world)).toBe(true)
     const back = on(gone.world, 'projection')
+    expect(back.travelTo).toBe(busiest.space.id)
+    expect(back.landing).toEqual(gone.world.body.projected?.at)
     expect(back.world.body.projected).toBeNull()
     expect(walksThroughWalls(back.world)).toBe(false)
   })
@@ -1438,6 +1477,7 @@ describe('leaving the body behind', () => {
     const next = on(shut, 'enhance')
     expect(next.report).toMatchObject({ kind: 'body-disturbed', spaceId: busiest.space.id })
     expect(next.travelTo).toBe(busiest.space.id)
+    expect(next.landing).toEqual(gone.body.projected?.at)
     expect(next.world.body.projected).toBeNull()
   })
 })
@@ -1549,7 +1589,7 @@ describe('the music, the chain and the deduction', () => {
     expect(dancingSolidIds(nowhere.world)).toEqual([])
   })
 
-  it('mends what was crushed in the room, and the whole ship under Emperor Time', () => {
+  it('keeps repairs local even under Emperor Time', () => {
     const solids = ship.structures.filter((s) => s.spaceId === busiest.space.id)
     let world = on(EMPTY_WORLD, 'impact', { targetSolidId: solids[0].id }).world
     world = on(world, 'impact', { targetSolidId: solids[1].id }).world
@@ -1561,9 +1601,9 @@ describe('the music, the chain and the deduction', () => {
     expect(here.report.solids).toBe(2)
     expect(here.world.solids[far.id]).toBeDefined()
 
-    const everywhere = on({ ...world, laidOpen: true }, 'healing')
-    if (everywhere.report.kind !== 'mended') throw new Error('unreachable')
-    expect(everywhere.report.solids).toBe(3)
+    const enhanced = on(cast(world, 'scarlet', null).world, 'healing')
+    expect(enhanced.report).toMatchObject({ kind: 'mended', solids: 2 })
+    expect(enhanced.world.solids[far.id]).toBeDefined()
   })
 
   it('gets stronger by naming a hold it has not named before, and runs out', () => {
@@ -2004,6 +2044,115 @@ describe('taking a technique off the ship', () => {
     expect(castablePages(marked.world.book)).toHaveLength(2)
   })
 
+  it('pins the stolen page and keeps both acquired effects active in Double Face', () => {
+    let world = door(EMPTY_WORLD, 'surveillance', roomA.id).world
+    world = door(world, 'theft', roomA.id).world
+    world = door(world, 'devour', roomA.id).world
+    world = door(world, 'theft', roomA.id).world
+    const active = activateTourWorld({
+      world,
+      kind: 'bookmark',
+      ship,
+      position: centroid(roomA),
+      spaceId: roomA.id,
+    })!
+    expect(active.book.pages).toEqual(['surveillance', 'devour'])
+    expect(twoPages(active.book)).toEqual(['surveillance', 'devour'])
+
+    const play = (state: typeof active, hand: 'first' | 'second') =>
+      performTourCast({
+        world: state,
+        ship,
+        activeKind: 'bookmark',
+        pages: twoPages(state.book),
+        hand,
+        hands: { first: 'sun', second: 'sun', third: 'sun' },
+        targetId: roomA.id,
+        targetSolidId: null,
+        standingIn: roomA.id,
+        at: centroid(roomA),
+        heading: 0,
+      })!.result.world
+    const both = play(play(active, 'second'), 'first')
+    expect(both.devouring).toContain(roomA.id)
+    expect(both.owl).toBe(roomA.id)
+  })
+
+  it('deals the starting page of a practice pair and pins the page actually stolen', () => {
+    const bookPair = doubleFacePair('fish-teleport')
+    const visit = { ship, position: centroid(roomA), spaceId: roomA.id, bookPair }
+    const withFish = door(EMPTY_WORLD, 'devour', roomA.id).world
+    const hunter = activateTourWorld({ ...visit, kind: 'theft', world: withFish })!
+    expect(hunter.book.pages).toEqual(['teleport'])
+    const taken = door(hunter, 'theft', roomA.id).world
+    expect(taken.devouring).not.toContain(roomA.id)
+    const marked = activateTourWorld({ ...visit, kind: 'bookmark', world: taken })!
+    expect(twoPages(marked.book)).toEqual(['teleport', 'devour'])
+    expect(doubleFacePair('constructor')).toBeNull()
+  })
+
+  it('starts Black Voice autopilot from the open page while Gallery Fake stays active', () => {
+    const space = busiest.space
+    const active = activateTourWorld({
+      world: EMPTY_WORLD,
+      kind: 'bookmark',
+      ship,
+      position: centroid(space),
+      spaceId: space.id,
+      bookPair: doubleFacePair('gallery-autopilot'),
+    })!
+    const world = { ...active, book: turnTheBook(active.book) }
+    const cast = {
+      ship,
+      activeKind: 'bookmark',
+      pages: twoPages(world.book),
+      hands: { first: 'sun', second: 'sun', third: 'sun' },
+      targetId: space.id,
+      targetSolidId: solidA.id,
+      standingIn: space.id,
+      at: solidA.at,
+      heading: 0,
+    } as const
+    const copy = performTourCast({ ...cast, world, hand: 'second' })!.result
+    expect(copy.report.kind).toBe('copied')
+    const auto = performTourCast({ ...cast, world: copy.world, hand: 'first' })!.result
+    expect(auto.report.kind).toBe('autopilot-started')
+    expect(auto.world.copies).toEqual(copy.world.copies)
+    expect(auto.world.puppet).toBeNull()
+  })
+
+  it('uses Love Dial from the open page while Fun Fun Cloth holds the packed object', () => {
+    const world = activateTourWorld({
+      world: EMPTY_WORLD,
+      kind: 'bookmark',
+      ship,
+      position: solidA.at,
+      spaceId: solidA.spaceId,
+      bookPair: doubleFacePair('cloth-dial'),
+    })!
+    const cast = {
+      ship,
+      activeKind: 'bookmark',
+      pages: twoPages(world.book),
+      hands: { first: 'sun', second: 'sun', third: 'sun' },
+      targetId: solidA.spaceId,
+      targetSolidId: solidA.id,
+      standingIn: solidA.spaceId,
+      at: solidA.at,
+      heading: 0,
+    } as const
+    const packed = performTourCast({ ...cast, world, hand: 'second' })!.result
+    expect(packed.report.kind).toBe('wrapped')
+    const called = performTourCast({ ...cast, world: packed.world, hand: 'first' })!.result
+    expect(called.report.kind).toBe('dial-read')
+    expect(called.world.solids[solidA.id]?.pocketed).toBe(true)
+    const unpacked = performTourCast({
+      ...cast, targetSolidId: null, world: called.world, hand: 'second',
+    })!.result
+    expect(unpacked.report.kind).toBe('unwrapped')
+    expect(unpacked.world.solids[solidA.id]?.pocketed).toBe(false)
+  })
+
   it('deals Double Face two pages, so the bookmark has something to hold', () => {
     // A bookmark with one page under it is not an ability, and the walk cannot
     // ask for two thefts before it does anything — so the book arrives dealt.
@@ -2079,10 +2228,22 @@ describe('taking a technique off the ship', () => {
     world = door(world, 'theft', roomA.id).world
     expect(door(world, 'ability-loan', roomA.id).report).toEqual({ kind: 'needs-emperor-time' })
 
-    const lent = door({ ...world, laidOpen: true }, 'ability-loan', roomA.id)
+    const lent = door(cast(world, 'scarlet', null).world, 'ability-loan', roomA.id)
     expect(lent.report).toMatchObject({ kind: 'lent', technique: 'paper-spy' })
     expect(castablePages(lent.world.book)).toContain('paper-spy')
     expect(spendPage(lent.world, 'paper-spy').book.loan).toBeNull()
+  })
+
+  it('locks Emperor Time while the dolphin is loaded and returns a borrowed ability after use', () => {
+    const scarlet = door(EMPTY_WORLD, 'scarlet', null).world
+    const loaded: TourWorld = {
+      ...scarlet,
+      book: { ...scarlet.book, open: 'scout', pages: ['scout'], stolenFrom: 'sayird', loan: 'scout' },
+    }
+    expect(door(loaded, 'scarlet', null).report).toEqual({ kind: 'dolphin-loaded' })
+    const spent = spendPage(loaded, 'scout')
+    expect(spent.book).toMatchObject({ pages: [], open: null, stolenFrom: null, loan: null })
+    expect(door(spent, 'scarlet', null).report.kind).toBe('eyes-out')
   })
 
   it('spends a card when it is played and leaves a stolen page alone', () => {

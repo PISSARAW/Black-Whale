@@ -12,28 +12,22 @@
  * metres here, so a tip reads as proportions off the plate rather than as
  * centimetres.
  */
-import type { BufferGeometry, Group, Material, MeshBasicMaterial, Path, Shape } from 'three'
+import type { BufferGeometry, Group, Material, MeshBasicMaterial, Shape } from 'three'
 
 type Three = typeof import('three')
 type Triple = readonly [number, number, number]
 
 /** The fittings: the caps on the cross, the guard of the dagger, the claw's ferrule. */
-export const CHAIN_DEEP = 0x4f86c6
-/** The Dowsing ball, which the plate draws far darker than the chain it hangs on. */
-export const CHAIN_NAVY = 0x1d2148
-/** The glint on that ball. */
-export const CHAIN_GLINT = 0x8f9bd6
-/** The blades — the dagger and the claw — which are the lightest things on the hand. */
-export const CHAIN_SILVER = 0xeaf2fa
+export const CHAIN_DEEP = 0x8597ab
 /** Slots, rivets and the ridge of a blade: the inked lines of the plate. */
-export const CHAIN_SHADE = 0x2a3a5c
+export const CHAIN_SHADE = 0x414c5b
 /** The barrel of the syringe. */
-export const CHAIN_GLASS = 0xd8ecf8
+export const CHAIN_GLASS = 0xc3e1e7
 
 /** What one tip is built from: the three.js namespace, the steel, and the scale. */
 export interface TipContext {
   THREE: Three
-  steel: MeshBasicMaterial
+  steel: Material
   /** The scene's shared flat materials, by colour and opacity. */
   glow: (colour: number, opacity: number) => MeshBasicMaterial
   /** The pendulum ball's radius in metres — every tip is drawn to it. */
@@ -48,34 +42,27 @@ interface RodSpec {
   material: Material
 }
 
-function roundedRectangle(path: Path, half: readonly [number, number], corner: number) {
-  const [x, y] = half
-  path.moveTo(-x + corner, -y)
-  path.lineTo(x - corner, -y)
-  path.quadraticCurveTo(x, -y, x, -y + corner)
-  path.lineTo(x, y - corner)
-  path.quadraticCurveTo(x, y, x - corner, y)
-  path.lineTo(-x + corner, y)
-  path.quadraticCurveTo(-x, y, -x, y - corner)
-  path.lineTo(-x, -y + corner)
-  path.quadraticCurveTo(-x, -y, -x + corner, -y)
-}
-
 /**
- * One link, long along Y with its hole through Z: a rounded rectangle of flat
- * bar, the way every panel draws it. `size` is the ball's radius in metres.
+ * A link made from round wire on a capsule-shaped path, open in the middle.
+ * In alternating planes the narrow links overlap through their ends.
  */
 export function chainLinkGeometry(THREE: Three, size: number): BufferGeometry {
-  const bar = 0.065
-  const outline = new THREE.Shape()
-  roundedRectangle(outline, [0.13, 0.2], 0.06)
-  const hole = new THREE.Path()
-  roundedRectangle(hole, [0.13 - bar, 0.2 - bar], 0.025)
-  outline.holes.push(hole)
-  const geometry = new THREE.ExtrudeGeometry(outline, { depth: bar, bevelEnabled: false })
-  geometry.translate(0, 0, -bar / 2)
-  geometry.scale(size, size, size)
-  return geometry
+  const width = 0.079 * size
+  const side = 0.105 * size
+  const control = width * 4 / 3
+  const { Vector3 } = THREE
+  const topLeft = new Vector3(-width, side, 0)
+  const topRight = new Vector3(width, side, 0)
+  const bottomLeft = new Vector3(-width, -side, 0)
+  const bottomRight = new Vector3(width, -side, 0)
+  const path = new THREE.CurvePath<import('three').Vector3>()
+  path.add(new THREE.CubicBezierCurve3(topLeft,
+    new Vector3(-width, side + control, 0), new Vector3(width, side + control, 0), topRight))
+  path.add(new THREE.LineCurve3(topRight, bottomRight))
+  path.add(new THREE.CubicBezierCurve3(bottomRight,
+    new Vector3(width, -side - control, 0), new Vector3(-width, -side - control, 0), bottomLeft))
+  path.add(new THREE.LineCurve3(bottomLeft, topLeft))
+  return new THREE.TubeGeometry(path, 30, 0.030 * size, 8, true)
 }
 
 /**
@@ -136,7 +123,9 @@ export function tipKit(context: TipContext, group: Group = new context.THREE.Gro
     flat(draw: (shape: Shape) => void, depth: number, material: Material) {
       const shape = new THREE.Shape()
       draw(shape)
-      const geometry = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false })
+      const geometry = new THREE.ExtrudeGeometry(shape, {
+        depth, bevelEnabled: true, bevelSize: 0.022, bevelThickness: 0.022, bevelSegments: 2,
+      })
       geometry.rotateX(Math.PI / 2)
       geometry.translate(0, depth / 2, 0)
       geometry.scale(size, size, size)

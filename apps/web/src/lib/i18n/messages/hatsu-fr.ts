@@ -93,8 +93,8 @@ export const hatsuFr: Record<HatsuId, HatsuTextOverride> = {
     name: 'Emperor Time',
     action: 'Agir à pleine efficacité',
     instruction:
-      'Balayez une section entière à 100 % d’efficacité dans toutes les catégories à la fois ; chaque activation coûte trois heures de vie de plus sur la session.',
-    rule: 'Les yeux écarlates donnent 100 % d’efficacité dans chaque catégorie de Nen, mais une année consumée impose cinq minutes de Zetsu.',
+      'Activez les yeux écarlates pour atteindre la pleine efficacité au niveau déjà maîtrisé dans chaque catégorie de Nen. Chaque seconde active coûte une heure de vie.',
+    rule: 'Tant que Stealth Dolphin tient une capacité chargée, Emperor Time reste actif et continue à consommer la durée de vie.',
     cost: '1 seconde = 1 heure de vie',
   },
   'steal-chain': {

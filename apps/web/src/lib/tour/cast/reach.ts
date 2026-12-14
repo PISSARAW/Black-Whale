@@ -49,6 +49,7 @@ export type ReachRefusal =
   | 'unhurt'
   /** The thumb is already holding a stolen ability. */
   | 'thumb-occupied'
+  | 'emperor-time'
   /** The target has no ability to steal. */
   | 'no-target-ability'
   /** Rising Sun does not pick what it catches, and cannot be told to. */
@@ -162,6 +163,7 @@ export type Reach =
 
 /** Everything the decision reads. Nothing is fetched, nothing is global. */
 export interface ReachInput {
+  emperorTime?: boolean
   kind: HatsuInteractionKind | null
   /** The body down the reticle, or null. */
   target: Post | null
@@ -170,7 +172,7 @@ export interface ReachInput {
   /** The aura it is currently carrying, from `cast/nen.ts`. */
   aura: 'ten' | 'ren' | 'zetsu' | null
   /** The visitor's book, for checking if a stolen ability is held. */
-  book: { open: string | null; pages: string[]; stolenFrom?: string | null } | null
+  book: { open: string | null; pages: string[]; stolenFrom?: string | null; stolenTechnique?: string | null } | null
   /**
    * Whether this body is currently answering the visitor.
    *
@@ -332,6 +334,7 @@ const CONDITIONS: Partial<Record<BodyKind, (input: ReachInput) => ReachRefusal |
   // The vow. Kurapika's chain closes on the Troupe and, if he turned it on
   // anyone else, on his own heart — so the walk refuses rather than performs.
   'chain-bind': (input) => (input.dossier?.factionId === CHAIN_JAIL_FACTION ? null : 'oath'),
+  'heart-vow': (input) => input.emperorTime ? null : 'emperor-time',
 
   // Theta fires to see whether a student can hold Zetsu under pressure. There
   // is nothing to test on somebody the archive gives no aura to, and inventing
@@ -374,7 +377,7 @@ const CONDITIONS: Partial<Record<BodyKind, (input: ReachInput) => ReachRefusal |
     // a way to take an ability and no way to return one, which made the one
     // condition the ability states into a dead end rather than a condition.
     if (input.book?.stolenFrom === input.target?.member.characterId) return null
-    if (input.book?.open) return 'thumb-occupied'
+    if (input.book?.stolenFrom || input.book?.open) return 'thumb-occupied'
     return input.target?.member.hatsu.length ? null : 'no-target-ability'
   },
 }

@@ -1,4 +1,10 @@
 <script lang="ts">
+  import {
+    grimmelBodyIsInCast,
+    grimmelPracticeActors,
+    grimmelPracticeSetup,
+    type GrimmelPossession,
+  } from '$lib/tour/grimmel'
   import TourSectorEntry from './TourSectorEntry.svelte'
   import { createTouristControls, diningVisitHref, tserriednichVisitHref } from './touristControls'
   import { onDestroy, onMount, untrack } from 'svelte'
@@ -23,6 +29,14 @@
   import { trackBodyReach } from '$lib/analytics/client'
   import { HATSU_PROFILES, hatsuById, type HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
   import { localizeHatsu } from '$lib/i18n/hatsu'
+  import { doubleFacePair } from '$lib/tour/hatsuBook'
+  import { exchangeHands } from '$lib/tour/convertHands'
+  import type { ConvertHandsCast } from '$lib/tour/ConvertHandsGesture'
+  import type { GhostwriterCue } from '$lib/tour/LovelyGhostwriterView'
+  import { ghostwriterVerse } from '$lib/tour/ghostwriterVerse'
+  import type { SkillHunterPropCue } from '$lib/tour/SkillHunterPropView'
+  import { galleryFakeCanCloseBook, galleryFakeTouch, type GalleryFakeCast } from '$lib/tour/galleryFake'
+  import type { Reach } from '$lib/tour/cast/reach'
   import { link, t } from '$lib/i18n'
   import { locale } from '$lib/i18n'
   import { crossingsOn, deckOf, theShip, type Crossing } from '$lib/tour/blueprint'
@@ -50,6 +64,8 @@
   import { blindWallReasons, declaredDoorReasons } from '$lib/tour/pageTargets'
   import { TourKeyboardController } from '$lib/tour/pageKeyboard'
   import { examine, type Exhibit } from '$lib/tour/exhibit'
+  import { accrueEmperorTime, isTheVisitors } from '$lib/tour/emperor'
+  import { loadTourEmperorHours, saveTourEmperorHours } from '$lib/nen/persistence'
   import { scarletWashOf, TourWorldTicker } from '$lib/tour/pageWorldTicker'
   import {
     TourHatsuSession,
@@ -74,6 +90,9 @@
     TAKES_ORDERS,
     TOUR_KINDS,
     wearTheMask,
+    disturbTourProjection,
+    solidById,
+    solidNow,
     type TourReport,
     type TourWorld,
   } from '$lib/tour/hatsu'
@@ -134,6 +153,12 @@
     ship.spaces.get($page.url.searchParams.get('space') ?? '') ?? null,
   )
   const requestedDeck = $derived($page.url.searchParams.get('deck'))
+  const grimmelPractice = $derived(
+    (cast.spoilerLimit ?? Infinity) >= 411
+      ? grimmelPracticeSetup($page.url.searchParams.get('grimmel'))
+      : null,
+  )
+  const grimmelPracticeCast = $derived(grimmelPractice ? grimmelPracticeActors(ship, grimmelPractice) : [])
   const requestedMangaView = $derived(mangaViewById($page.url.searchParams.get('mangaView')))
   let activeMangaView = $state<MangaView | null>(untrack(() => requestedMangaView))
   const initialTierId = untrack(() => initialTierForRequest(ship, $page.url))
@@ -199,7 +224,9 @@
       view: requestedMangaView,
       arrival: isDiningVisitStart($page.url)
         ? { at: DINING_VISIT_START, heading: DINING_VISIT_HEADING }
-        : null,
+        : grimmelPractice && requestedSpace?.id === grimmelPractice.spaceId
+          ? { at: grimmelPractice.at, heading: 0 }
+          : null,
     }),
     onView: (view) => (activeMangaView = view),
   })
@@ -270,7 +297,7 @@
    * exactly as before.
    */
   const examineAim = (): Exhibit | null => {
-    const person = aimedPerson(castView.walking, {
+    const person = aimedPerson(availableCastPosts, {
       from: position,
       heading,
       spaceId: currentSpace?.id ?? null,
@@ -313,7 +340,20 @@
   onDestroy(() => {
     chrome.dispose()
   })
-  let world = $state<TourWorld>(EMPTY_WORLD)
+  let world = $state<TourWorld>({ ...EMPTY_WORLD, emperorLifeHours: loadTourEmperorHours() })
+  let convertHandsCast = $state<(ConvertHandsCast & { reach: Reach }) | null>(null)
+  let convertHandsSequence = 0
+
+  function finishConvertHands(sequence: number, touched: boolean) {
+    const cast = convertHandsCast
+    if (!cast || cast.sequence !== sequence) return
+    convertHandsCast = null
+    if (!touched || !hatsuSession.canUse(technique?.kind ?? null)) return
+    if (technique?.kind === 'identity-swap' || openPages?.includes('identity-swap')) {
+      updateWorld(exchangeHands(world, cast.characterId))
+      announceBodyReach(cast.reach)
+    }
+  }
   let concert = $state<ConcertPerformance>({ mode: null, playing: false })
   const sceneWorld = $derived({ ...concertWorld(world, concert), vestiges: cast.vestiges })
   hatsuAudio.watch(() => sceneWorld)
@@ -330,10 +370,33 @@
   let report = $state<TourReport | null>(null)
   let flash = $state<(TourFlash & { seq: number }) | null>(null)
   let flashes = 0
+  let propCue = $state.raw<SkillHunterPropCue | null>(null)
+  let propSequence = 0
+  let chainTarget = $state.raw<{ sequence: number; id: string; characterId: string; kind: string } | null>(null)
+  let chainSequence = 0
+  let ghostwriterCue = $state.raw<GhostwriterCue | null>(null)
   function show(shown: TourReport) {
     const seen = flashFor({ report: shown, from: position, heading }, ship, world)
     if (seen) flash = { ...seen, seq: ++flashes }
     const source = $activeHatsu
+    const copyHint = shown.kind === 'copy-out-of-reach' ? $t.tour.hatsu.reports.copyOutOfReach
+      : shown.kind === 'copy-needs-bookmark' ? $t.tour.hatsu.reports.copyNeedsBookmark
+      : shown.kind === 'copy-no-space' ? $t.tour.hatsu.reports.copyNoSpace
+      : null
+    if (copyHint) note = { line: copyHint, until: Date.now() + NOTE_MS }
+    if (shown.kind === 'dial-read' || shown.kind === 'dial-set')
+      propCue = { sequence: ++propSequence, kind: 'phone', reading: shown.kind === 'dial-read' ? shown.reading : 0 }
+    if (shown.kind === 'wrapped' || shown.kind === 'unwrapped')
+      propCue = { sequence: ++propSequence, kind: 'cloth', solidId: shown.solidId, unpacking: shown.kind === 'unwrapped' }
+    if (shown.kind === 'written') {
+      const room = ship.spaces.get(shown.spaceId)
+      const verse = world.verses.find((entry) => entry.spaceId === shown.spaceId)
+      if (room && verse) ghostwriterCue = {
+        sequence: ++propSequence,
+        room: nameOf(room),
+        lines: ghostwriterVerse(verse.lines, $t.tour.hatsu.verse),
+      }
+    }
     playTourHatsuSound(source, shown)
     if (laplace.phase === 'vision') {
       laplace.gesture()
@@ -344,12 +407,20 @@
     }
   }
   function updateWorld(next: TourWorld) {
+    // Clearing a Hatsu launch or a room can never reimburse lifespan.
+    const leavingEmperor = isTheVisitors(world.scarlet) && !isTheVisitors(next.scarlet)
+    const previousLife = (leavingEmperor ? accrueEmperorTime(world, Date.now()) : world).emperorLifeHours ?? 0
+    if (previousLife > (next.emperorLifeHours ?? 0)) next = { ...next, emperorLifeHours: previousLife }
+    if (world.book.stolenFrom && !next.book.stolenFrom)
+      bodyView.releaseDrainedBody(world.book.stolenFrom)
     if (laplace.phase === 'vision') {
       const patch = untrack(() =>
         laplaceWorldPatch($state.snapshot(world), $state.snapshot(next)),
       )
       if (patch) laplace.record(() => { world = applyLaplacePatch(world, patch) })
     }
+    if (laplace.phase === 'idle' && next.emperorLifeHours !== world.emperorLifeHours)
+      saveTourEmperorHours(next.emperorLifeHours ?? 0)
     world = next
   }
 
@@ -366,6 +437,13 @@
     tuneName: (air) => $t.tour.hatsu.tunes[air],
   })
   const technique = $derived(hatsuView.technique)
+  const grimmelActive = $derived(technique?.kind === 'arrow')
+  let grimmelPossession = $state.raw<GrimmelPossession | null>(null)
+  let fireGrimmel = $state<(() => void) | null>(null)
+  const grimmelBodyName = $derived(
+    cast.members.find((member) => member.characterId === grimmelPossession?.body.human?.identity)?.name ??
+      (grimmelPractice && grimmelPossession?.body.id === 'cast:balsamilco-might' ? 'Balsamilco' : undefined),
+  )
   const openPages = $derived(hatsuView.openPages)
   const controlKeys = $derived(hatsuView.controlKeys)
   const hands = $derived(hatsuView.hands)
@@ -494,6 +572,7 @@
       hasAura: Boolean($activeHatsu),
       position,
       spaceId: currentSpace?.id ?? null,
+      bookPair: doubleFacePair($page.url.searchParams.get('double-face')),
     }),
     read: () => ({
       world,
@@ -548,8 +627,49 @@
   }
   const turn = hatsuSession.turn
   const release = hatsuSession.release
+  let galleryFakeCast = $state.raw<GalleryFakeCast | null>(null)
+  let galleryFakeSequence = 0
+  let completeGalleryFake: (() => TourReport | null) | null = null
+
+  function startGalleryFake(solidId: string | null, cast: () => TourReport | null) {
+    if (galleryFakeCast) return null
+    const solid = solidById(ship, world, solidId)
+    const hold = solid && world.solids[solid.id]
+    if (!solid || hold?.gone || hold?.pocketed || hold?.bound ||
+        !galleryFakeCanCloseBook(world.holding, world.book.bookmark) ||
+        !galleryFakeTouch(solidNow(solid, hold ?? undefined), position, currentSpace?.id ?? null))
+      return cast()
+    note = null
+    completeGalleryFake = cast
+    galleryFakeCast = { sequence: ++galleryFakeSequence, solidId: solid.id }
+    return null
+  }
+
+  function finishGalleryFake(sequence: number, touched: boolean) {
+    if (galleryFakeCast?.sequence !== sequence) return false
+    const cast = completeGalleryFake
+    completeGalleryFake = null
+    if (touched) return cast?.()?.kind === 'copied'
+    report = { kind: 'copy-out-of-reach' }
+    show(report)
+    return false
+  }
+  function endGalleryFake(sequence: number) {
+    if (galleryFakeCast?.sequence !== sequence) return
+    galleryFakeCast = null
+    completeGalleryFake = null
+  }
+  const saveEmperorBeforeLeaving = () => {
+    if (laplace.phase === 'idle' && isTheVisitors(world.scarlet))
+      saveTourEmperorHours(accrueEmperorTime(world, Date.now()).emperorLifeHours ?? 0)
+  }
+  onMount(() => {
+    window.addEventListener('pagehide', saveEmperorBeforeLeaving)
+    return () => window.removeEventListener('pagehide', saveEmperorBeforeLeaving)
+  })
   onDestroy(() => {
     if (inVision) endTourVision()
+    saveEmperorBeforeLeaving()
     hatsuSession.dispose()
     hatsuAudio.dispose()
   })
@@ -560,17 +680,47 @@
   ) => {
     const kind = technique?.kind ?? null
     if (!hatsuSession.canUse(kind) || (kind === 'future' && !canStartLaplace())) return null
+    if (kindAtHand(hand) === 'chain-bind') {
+      const missed: TourReport = { kind: 'no-target' }
+      report = missed
+      show(missed)
+      return missed
+    }
+    if (kindAtHand(hand) === 'clone')
+      return startGalleryFake(solidId, () =>
+        kindAtHand(hand) === 'clone' && hatsuSession.canUse(technique?.kind ?? null)
+          ? casting.castOn(spaceId, solidId, hand)
+          : null,
+      )
     const castReport = casting.castOn(spaceId, solidId, hand)
     if (castReport?.kind === 'foreseen') startLaplace()
     return castReport
   }
   const castPage = (kind: HatsuInteractionKind) => {
     if (!hatsuSession.canUse(kind)) return
+    if (kind === 'clone') {
+      const target = aimedSolidAt?.id ?? null
+      const profile = technique?.id
+      return startGalleryFake(target, () =>
+        technique?.id === profile && hatsuSession.canUse(kind) ? casting.castPage(kind, target) : null,
+      )
+    }
+    if (kind === 'identity-swap' && reachBody(kind)) return
     casting.castPage(kind)
   }
   const castHand = (hand: CastHand) => {
     const kind = technique?.kind ?? null
     if (!hatsuSession.canUse(kind) || (kind === 'future' && !canStartLaplace())) return
+    if (kind === 'dowsing' || kind === 'chain-bind' || kind === 'chain-rule' ||
+      kind === 'healing' || kind === 'heart-vow' || kind === 'ability-loan')
+      return castAt(aimedAt?.id ?? null, aimedSolidAt?.id ?? null, hand)
+    if (grimmelActive && fireGrimmel) {
+      fireGrimmel()
+      return
+    }
+    if (kindAtHand(hand) === 'clone')
+      return castOn(aimedAt?.id ?? null, aimedSolidAt?.id ?? null, hand)
+    if (kindAtHand(hand) === 'identity-swap' && reachBody('identity-swap')) return
     const castReport = casting.castHand(hand)
     if (castReport?.kind === 'foreseen') startLaplace()
   }
@@ -579,7 +729,16 @@
   function startLaplace() {
     beginTourVision(laplace, { hatsu: hatsuSession, body: bodyView, cast: castView }, {
       read: () => ({
-        world, simulation, previousPressure, concert, note, exhibit, asking, activeMangaView, nextHand,
+        world,
+        simulation,
+        previousPressure,
+        concert,
+        note,
+        exhibit,
+        asking,
+        activeMangaView,
+        nextHand,
+        grimmelPossession,
       }),
       restore: (saved) => {
         world = { ...saved.world, foreseen: null }
@@ -591,6 +750,7 @@
         asking = saved.asking
         activeMangaView = saved.activeMangaView
         nextHand = saved.nextHand
+        grimmelPossession = saved.grimmelPossession
         flash = null
         report = null
       },
@@ -598,6 +758,30 @@
     })
   }
   const turnTheRibbon = casting.turnRibbon
+  const bookAction = $derived.by(() => {
+    if (openPages) return 'turn' as const
+    if (technique?.kind === 'devour' && world.book.pages.length)
+      return 'reopen' as const
+    if (technique?.kind === 'theft' && world.book.pages.length > 1)
+      return 'pin' as const
+    return null
+  })
+  function useBookShortcut() {
+    if (!bookAction || !hatsuSession.canUse(technique?.kind ?? null)) return
+    if (bookAction === 'turn') return turnTheRibbon()
+    const profile = hatsuById(bookAction === 'reopen' ? 'skill-hunter' : 'double-face')
+    if (profile) activateHatsu(profile)
+  }
+  function hanzoContact() {
+    const result = disturbTourProjection(world)
+    const destination = result?.travelTo && ship.spaces.get(result.travelTo)
+    if (!result || !destination) return
+    updateWorld(result.world)
+    report = result.report
+    show(result.report)
+    goToSpace(destination, result.landing)
+  }
+
   function arrived(spaceId: string | null) {
     hatsuSession.arrived(spaceId)
     if (simulation && spaceId)
@@ -617,10 +801,13 @@
    * anybody falls straight through and does to the ship what it always did —
    * `reach` returns false for exactly that case, and for nobody being there.
    */
-  function reachBody() {
+  const kindAtHand = (hand: CastHand) =>
+    openPages?.[hand === 'second' ? 1 : 0] ?? technique?.kind
+
+  function reachBody(pageKind?: HatsuInteractionKind) {
     const before = inVision ? $state.snapshot(bodyView.bodies) : null
-    const reached = bodyView.reach(Date.now())
-    if (!inVision) trackBodyReach(reached, technique)
+    const reached = bodyView.reach(Date.now(), pageKind)
+    if (!inVision) trackBodyReach(reached, pageKind === 'identity-swap' ? hatsuById('convert-hands') : technique)
     if (before && reached) {
       laplace.gesture()
       const patch = laplacePatch(before, $state.snapshot(bodyView.bodies))
@@ -634,7 +821,16 @@
     hand: CastHand = 'first',
   ) => {
     if (!hatsuSession.canUse(technique?.kind ?? null)) return
-    return reachBody() ? undefined : castOn(spaceId, solidId, hand)
+    if (grimmelActive && fireGrimmel) return fireGrimmel()
+    if (kindAtHand(hand) === 'clone') return castOn(spaceId, solidId, hand)
+    if (technique?.kind === 'ability-loan' && world.book.loan)
+      return casting.castPage(world.book.loan, solidId)
+    if (hand === 'second' && technique?.kind === 'dowsing')
+      return castOn(spaceId ?? currentSpace?.id ?? null, null, hand)
+    if (hand === 'second' && (technique?.kind === 'heart-vow' || technique?.kind === 'healing'))
+      return castOn(null, null, hand)
+    const pageKind = kindAtHand(hand) === 'identity-swap' ? 'identity-swap' : undefined
+    return reachBody(pageKind) ? undefined : castOn(spaceId, solidId, hand)
   }
   const fishEat = ticker.fishEat
   const beastStep = ticker.beastStep
@@ -765,7 +961,7 @@
   const bodyNameOf = (characterId: string) =>
     cast.members.find((member) => member.characterId === characterId)?.name ?? ''
   /**
-   * What the last cast at a body came to, and until when.
+   * What the last physical cast came to, and until when.
    *
    * Dated rather than cleared by a timer: the page already ticks `now`, and a
    * line that outlived the gesture it reports would sit over the next room.
@@ -773,10 +969,16 @@
   const NOTE_MS = 6000
   let note = $state<{ line: string; until: number } | null>(null)
   const bodyNote = $derived(note && note.until > now ? note.line : null)
+  function announceBodyReach(reach: Reach) {
+    const line = noteFor(reach, bodyWords, bodyNameOf)
+    if (line) note = { line, until: Date.now() + NOTE_MS }
+    playTourReachSound(reach)
+    laplace.record(() => playTourReachSound(reach))
+  }
 
   // Emperor Time over the scene: see `scarletWashOf` in `pageWorldTicker`.
   const scarletWash = $derived(
-    scarletWashOf(world.scarlet, (hours) => $t.nen.lifeConsumed(hours.toLocaleString($locale))),
+    scarletWashOf(world, (hours) => $t.tour.hatsu.reports.eyesHeld(hours.toLocaleString($locale))),
   )
 
   const castView = new TourCastView({
@@ -794,8 +996,8 @@
     readBodies: () => ({
       aimedAt: readingIsFelt(hatsuSession.nen) ? bodyView.aimedId : null,
       ...bodyView.castHolds,
-      // Not a hold: emptied by Steal Chain for as long as the book has it.
-      drained: world.book.stolenFrom ? [world.book.stolenFrom] : [],
+      drained: [world.book.stolenFrom, bodyView.jailedId]
+        .filter((id): id is string => id != null),
     }),
     readVisitor: () => ({ at: position, nen: hatsuSession.nen, awakened: hatsuSession.awakened }),
     updateWorld,
@@ -807,14 +1009,20 @@
    * aiming a second time, which is §2.1: the body one interrogates is the body
    * whose fiche is already on screen.
    */
+  const availableCastPosts = $derived(
+    castView.walking.filter((post) =>
+      grimmelBodyIsInCast(`cast:${post.member.characterId}`, grimmelPossession, grimmelActive),
+    ),
+  )
   const bodyView: TourBodyView = new TourBodyView({
     read: () => ({
       cast,
-      posts: castView.walking,
+      posts: availableCastPosts,
       spaceId: currentSpace?.id ?? null,
       position,
       heading,
       ...hatsuSession.perceiver,
+      emperorTime: isTheVisitors(world.scarlet),
       activeKind: technique?.kind ?? null,
       beastFor: castView.beastFor,
       auraFor: castView.auraOf,
@@ -828,12 +1036,7 @@
       const space = spacesForLocation(ship, location)[0]
       return space ? nameOf(named(space)) : null
     },
-    report: (reach) => {
-      const line = noteFor(reach, bodyWords, bodyNameOf)
-      if (line) note = { line, until: Date.now() + NOTE_MS }
-      playTourReachSound(reach)
-      laplace.record(() => playTourReachSound(reach))
-    },
+    report: announceBodyReach,
     // The console goes on somebody and starts counting. Which of the three
     // attested readings it is follows from who they are: Beyond's curse is the
     // one the archive puts a year on, and everything else the walk can read is
@@ -856,6 +1059,16 @@
       })
     },
     wear: (characterId) => updateWorld(wearTheMask(world, characterId)),
+    sendChain: (characterId, kind) => {
+      if (!chainTarget) chainTarget = {
+        characterId, id: `cast:${characterId}`, sequence: ++chainSequence, kind,
+      }
+    },
+    exchangeHands: (reach) => {
+      if (!convertHandsCast) convertHandsCast = {
+        characterId: reach.characterId, sequence: ++convertHandsSequence, reach,
+      }
+    },
     // The book holds what a technique *does* rather than whose it was, and a
     // cast member's repertoire is already in that vocabulary: the server builds
     // it from the catalogue's `kind`, filtered to what the walk performs. Asking
@@ -880,6 +1093,7 @@
           // character id into it put the two vocabularies in one array, where
           // a drained guard read as a drained compartment.
           stolenFrom: characterId,
+          stolenTechnique: kind,
         },
       }
     },
@@ -888,14 +1102,17 @@
     // after giving it back is a technique that was never given back.
     giveBack: (characterId) => {
       if (world.book.stolenFrom !== characterId) return
-      const gone = world.book.open
+      const gone = world.book.stolenTechnique ?? world.book.open
       world = {
         ...world,
         book: {
           ...world.book,
           pages: world.book.pages.filter((page) => page !== gone),
-          open: null,
+          open: world.book.open === gone ? null : world.book.open,
+          bookmark: world.book.bookmark === gone ? null : world.book.bookmark,
+          loan: world.book.loan === gone ? null : world.book.loan,
           stolenFrom: null,
+          stolenTechnique: null,
         },
       }
     },
@@ -959,7 +1176,7 @@
    */
   const strandOn = $derived.by(() => {
     if (!bodyView.strandOn) return null
-    const post = castView.walking.find((each) => each.member.characterId === bodyView.strandOn)
+    const post = availableCastPosts.find((each) => each.member.characterId === bodyView.strandOn)
     return post ? { spaceId: post.spaceId, at: post.at } : null
   })
 
@@ -1105,7 +1322,8 @@
         onCycleEye: cycleEye,
         onCastPage: castPage,
         onCastHand: castHand,
-        onTurnTheBook: turnTheRibbon,
+        bookAction,
+        onBookAction: useBookShortcut,
         onSelfInjury: hatsuSession.selfInjure,
       }
     : null}
@@ -1144,6 +1362,7 @@
     immersive={chrome.immersive}
     {navigation}
     bind:takeScreenshot
+    bind:fireGrimmel
     {gyoMode}
     route={routeActive
       ? {
@@ -1173,6 +1392,36 @@
       aiming: Boolean(technique),
       selfCastable,
       reveal: chrome.reveal,
+      hanzoContactExercise: $page.url.searchParams.get('hanzo') === 'contact' &&
+        (cast.spoilerLimit ?? Infinity) >= 375,
+      onHanzoContact: hanzoContact,
+      bookPageName: techniqueName,
+      onBookShortcut: bookAction ? useBookShortcut : undefined,
+      convertHandsExercise: $page.url.searchParams.get('double-face') === 'hands-sun-moon',
+      convertHandsCast,
+      onConvertHandsContact: finishConvertHands,
+      galleryFakeCast,
+      onGalleryFakeContact: finishGalleryFake,
+      onGalleryFakeEnd: endGalleryFake,
+      skillHunterProp: propCue,
+      ghostwriterCue,
+      chainTarget,
+      onChainContact: (sequence: number, arrived: boolean) => {
+        if (chainTarget?.sequence !== sequence) return
+        const { characterId, kind } = chainTarget
+        chainTarget = null
+        if (arrived && technique?.kind === kind && hatsuSession.canUse(technique.kind))
+          bodyView.landChain(characterId, Date.now())
+      },
+      chainPrisoner: bodyView.jailedId,
+      grimmelActive,
+      grimmelCanCast: grimmelActive && hatsuSession.canUse('arrow'),
+      grimmelPossession,
+      grimmelBodyName,
+      onGrimmelImpact: (possession) => {
+        grimmelPossession = possession
+        bodyView.release()
+      },
       onCast: castAt,
       onHatsu: castAt,
       hatsuAllowedInZetsu: technique?.kind === 'future',
@@ -1205,7 +1454,16 @@
         mapHref: $link(fallback?.mapHref ?? '/ship'),
         onOpenPlan: () => (chrome.planOpen = true),
       },
-      extras: [...castView.apparitions, ...diningActors],
+      extras: [
+        ...[
+          ...castView.apparitions.filter((body) =>
+            !grimmelPracticeCast.some((actor) => actor.id === body.id || actor.spaceId === body.spaceId),
+          ),
+          ...grimmelPracticeCast.filter((actor) => actor.tierId === tierId),
+        ].filter((body) => grimmelBodyIsInCast(body.id, grimmelPossession, grimmelActive)),
+        ...(grimmelPossession?.formerBodies.filter((body) => body.tierId === tierId) ?? []),
+        ...diningActors,
+      ],
       landingActors: (tierId, spaceId) => [
         ...castView.landingActors(tierId, spaceId),
         ...diningVisitActors(ship, tierId, tourMode),

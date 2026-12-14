@@ -1,4 +1,4 @@
-import { expect, type Page } from 'playwright/test'
+import { expect, type Locator, type Page } from 'playwright/test'
 import {
   TOUR_CAMERA_FRAME_EVENT,
   TOUR_CAMERA_TRACE_ATTRIBUTE,
@@ -44,8 +44,10 @@ export async function installTourCameraCapture(page: Page): Promise<void> {
   }, TOUR_CAMERA_FRAME_EVENT)
 }
 
-export async function engageTourCamera(page: Page): Promise<void> {
-  const canvas = page.locator('#tour-stage-container canvas').first()
+export async function engageTourCamera(
+  page: Page,
+  canvas: Locator = page.locator('#tour-stage-container canvas').first(),
+): Promise<void> {
   await expect(canvas).toBeVisible({ timeout: 45_000 })
   await canvas.evaluate(
     (element, attribute) => element.setAttribute(attribute, ''),

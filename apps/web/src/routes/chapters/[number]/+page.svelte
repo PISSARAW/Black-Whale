@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SocialPicks from '$lib/components/SocialPicks.svelte'
   import RelatedTheories from '$lib/components/RelatedTheories.svelte'
   import { link, locale } from '$lib/i18n'
   import Cite from '$lib/reading/Cite.svelte'
@@ -130,6 +131,7 @@
         <a href={$link(item.href)}>{item.question}</a>
       </p>{/each}
   {/if}
+  <SocialPicks items={data.social} />
   <RelatedTheories items={data.relatedTheories} />
 
   <footer>

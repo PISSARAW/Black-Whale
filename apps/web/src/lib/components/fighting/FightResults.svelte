@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FightSocial from './FightSocial.svelte'
   import { onMount } from 'svelte'
   import type { FightState } from '$lib/fighting/types'
   import { fighterDefinition } from '$lib/fighting/roster'
@@ -122,6 +123,10 @@
         >
       {/if}
     </div>
+    {#if state.matchWinner || islandDuel}<FightSocial
+        fighters={[state.player.id, state.opponent.id]}
+        island={islandDuel}
+      />{/if}
     {#if !drawn}<details class="results-ceremony">
         <summary>{fr ? 'Réplique de victoire' : 'Victory line'}</summary><FightCeremony
           {state}

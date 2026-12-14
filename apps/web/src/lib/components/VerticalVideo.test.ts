@@ -8,7 +8,7 @@ import TikTok from '../../routes/tiktok/+page.svelte'
 import Shorts from '../../routes/shorts/+page.svelte'
 import { GET } from '../../routes/tiktok/profile/+server'
 import type { PageData } from '../../routes/tiktok/$types'
-import { visibleShorts } from '../../routes/shorts/selection'
+import { visibleShorts } from '../cinema/shorts'
 
 vi.mock('$app/stores', async () => ({ page: (await import('svelte/store')).writable() }))
 

@@ -1,12 +1,19 @@
 <script lang="ts">
+  import SocialPicks from '$lib/components/SocialPicks.svelte'
+  import type { SocialPick } from './social'
   import { page } from '$app/stores'
   import { link, locale } from '$lib/i18n'
   import { readableFilms, filmPath } from './catalog'
   import { cinemaCopy } from './copy'
 
-  let { slug, character }: { slug?: string; character?: string } = $props()
+  let {
+    slug,
+    character,
+    social,
+  }: { slug?: string; character?: string; social?: { items: SocialPick[]; limit: number | null } } =
+    $props()
   let copy = $derived(cinemaCopy[$locale])
-  let chapterLimit = $derived($page.data.spoilerFilter?.limit ?? null)
+  let chapterLimit = $derived(social?.limit ?? $page.data.spoilerFilter?.limit ?? null)
   let films = $derived(
     readableFilms(chapterLimit).filter(
       (film) => film.slug === slug || film.cast.some(({ id }) => id === character),
@@ -28,6 +35,8 @@
     </ul>
   </aside>
 {/if}
+
+{#if social}<SocialPicks items={social.items} />{/if}
 
 <style>
   .cinema-recommendations {

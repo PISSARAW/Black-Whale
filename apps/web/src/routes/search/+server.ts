@@ -1,16 +1,9 @@
+import { search } from '$lib/server/searchService'
 import { json, type RequestHandler } from '@sveltejs/kit'
-import { env } from '$env/dynamic/private'
 import { DEFAULT_LOCALE, isLocale } from '$lib/i18n/config'
-import { loadSearchCatalog } from '$lib/server/siteSearchCatalog'
-import { createSearchInterpreter } from '$lib/server/siteSearchIntent'
-import { createSiteSearch } from '$lib/server/siteSearch'
-import { askOllama, ollamaConfig } from '$lib/server/ollama'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import { rateLimit } from '$lib/server/rateLimit'
 
-const config = ollamaConfig(env)
-const interpret = createSearchInterpreter(config ? (question) => askOllama(config, question) : null)
-const search = createSiteSearch({ catalogue: loadSearchCatalog, interpret })
 const headers = { 'cache-control': 'private, no-store', vary: 'Cookie' }
 
 export const POST: RequestHandler = async ({ request, cookies, getClientAddress }) => {

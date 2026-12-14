@@ -1,3 +1,4 @@
+import { parseQuestion } from './question'
 import { effectiveLimit } from './effectiveLimit'
 import type { Section } from '$lib/search/sections'
 import type { Locale } from '$lib/i18n/config'
@@ -34,13 +35,27 @@ function resultIntent(context: SearchContext, intent: SearchIntent | null) {
   return intentForResults
 }
 
+function resolvedIntent(
+  context: SearchContext,
+  intent: SearchIntent | null,
+  question: ReturnType<typeof parseQuestion>,
+) {
+  const resolved = resultIntent(context, intent)
+  if (intent || !question.kind) return resolved
+  if (question.terms.length) resolved.terms = question.terms.slice(0, 4)
+  else if (question.kind === 'event' && question.requested)
+    resolved.terms = [String(question.requested)]
+  if (resolved.kind === 'event' && question.kind !== 'event') resolved.kind = 'all'
+  return resolved
+}
 export function createSiteSearch(ports: {
   catalogue: () => Promise<{ documents: SearchDocument[]; latestChapter: number }>
   interpret: (query: string, locale: Locale) => Promise<SearchIntent | null>
 }) {
   return async (context: SearchContext): Promise<SearchResponse> => {
     const { documents, latestChapter } = await ports.catalogue()
-    const visible = visibleSearchDocuments(documents, effectiveLimit(context.cap, latestChapter))
+    const question = parseQuestion(context.query, context.cap)
+    const visible = visibleSearchDocuments(documents, effectiveLimit(question.cap, latestChapter))
     const exact = visible.some((doc) =>
       [doc.titleEn, doc.titleFr].some((title) => foldSearch(title) === foldSearch(context.query)),
     )
@@ -52,7 +67,7 @@ export function createSiteSearch(ports: {
       ...rankSearchDocuments(visible, {
         query: context.query,
         locale: context.locale,
-        intent: resultIntent(context, intent),
+        intent: resolvedIntent(context, intent, question),
         section: context.section,
         offset: context.offset,
       }),

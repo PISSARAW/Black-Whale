@@ -5,7 +5,7 @@ import { foldSearch } from '$lib/search/text'
 import { readDataFile } from './data-files'
 import { relations } from './warRelations'
 import { warCases } from './warCases'
-import { visiblePeople, council, movements, type WindowFilters } from './warPeople'
+import { justiceName, visiblePeople, council, movements, type WindowFilters } from './warPeople'
 import type { WarTab } from '$lib/war/tabs'
 
 async function reading(filters: WindowFilters) {
@@ -22,6 +22,7 @@ async function reading(filters: WindowFilters) {
 async function network(filters: WindowFilters) {
   const groups = await readDataFile<{ id: string; name: string }[]>('factions/factions.json')
   const names = new Map(groups.map((group) => [group.id, group.name]))
+  names.set('justice-bureau', justiceName(filters.locale))
   for (const person of await visiblePeople(filters.chapter)) {
     if (person.id.startsWith('prince-')) names.set(person.id, person.canonicalName)
   }

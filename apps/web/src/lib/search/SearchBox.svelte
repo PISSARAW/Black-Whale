@@ -81,7 +81,7 @@
     aria-autocomplete="list"
     aria-controls="bw-list"
     aria-activedescendant={open && matches[active] ? 'bw-' + active : undefined}
-    placeholder={fr ? 'Personnage, lieu, pouvoir, chapitre…' : 'Character, room, ability, chapter…'}
+    placeholder={fr ? 'Un nom, un lieu, une question…' : 'A name, a place, a question…'}
   />
   <button aria-label={label} type="submit"
     ><svg

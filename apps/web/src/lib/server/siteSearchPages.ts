@@ -2,6 +2,8 @@ import { MORENA_MODE_CHAPTER } from '$lib/tour/modePaths'
 import type { SearchDocument } from './siteSearchRanking'
 
 const PAGES = [
+  ['/archive-coverage', 'Coverage and external resources', 'Couverture et ressources externes'],
+  ['/results', 'Reading assistant', 'Assistant de lecture'],
   ['/war', 'Catch up across storylines', 'Reprendre les intrigues parallèles'],
   ['/war?view=council', 'Royal council · 14 princes', 'Conseil royal · 14 princes'],
   ['/war?view=network', 'Changing alliances and rivalries', 'Alliances et rivalités par chapitre'],

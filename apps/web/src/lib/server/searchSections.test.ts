@@ -1,7 +1,8 @@
 import { expect, it, vi } from 'vitest'
 import * as catalog from './siteSearchCatalog'
 import { GET } from '../../routes/discover/+server'
-import { cinemaLimit } from './effectiveLimit'
+import { load as cinema } from '../../routes/cinema/+page.server'
+vi.mock('$lib/cinema/releases.server', () => ({ cinemaReleases: async () => ({}) }))
 import { loadSearchCatalog } from './siteSearchCatalog'
 import { createSiteSearch } from './siteSearch'
 import { sectionOf } from '$lib/search/sections'
@@ -99,9 +100,27 @@ it('offers the same undated film through discovery and cinema only at full cover
       expect(response.headers.get('location')).toBe(
         '/fr' + (cap < latestChapter ? '/guide' : film.href),
       )
-      expect(await cinemaLimit(event.cookies)).toBe(cap < latestChapter ? cap : undefined)
+      const page = await cinema({ cookies: event.cookies } as Parameters<typeof cinema>[0])
+      if (!page) throw Error('Missing cinema page')
+      expect(
+        page.films.some((item: { slug: string }) => '/cinema/' + item.slug === film.href),
+      ).toBe(cap >= latestChapter)
     }
   } finally {
     mock.mockRestore()
   }
+})
+it('recognizes free visits without making the source guide a game', async () => {
+  const { documents } = await loadSearchCatalog()
+  const free = documents.find((d) => d.href === '/tour?world=free')
+  if (!free) throw Error('Missing tour')
+  for (const href of [
+    '/tour/?world=free&lang=en',
+    '/tour?x=1&world=free',
+    '/tour?world=other',
+    '/tour/',
+  ]) {
+    expect(sectionOf({ ...free, href })).toBe('game')
+  }
+  expect(sectionOf({ ...free, href: '/tour/sources' })).toBe('page')
 })

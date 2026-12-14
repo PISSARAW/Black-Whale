@@ -38,6 +38,11 @@
 
 <svelte:head>
   <link
+    rel="describedby"
+    type="application/ld+json"
+    href={$link('/theories/graph.jsonld' + data.suffix)}
+  />
+  <link
     rel="alternate"
     type="text/markdown"
     href={$link('/theories/creators/' + profile.slug + '/source.md' + data.suffix)}

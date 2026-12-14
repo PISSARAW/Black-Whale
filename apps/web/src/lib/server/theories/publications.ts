@@ -60,6 +60,7 @@ export async function publications(url: URL, cookies: Cookies) {
     url: link('/theories'),
     markdown: link('/theories/sources.md'),
     answers: link('/theories/answers.json'),
+    graph: link('/theories/graph.jsonld'),
     creators: [...creators.values()],
     items,
   }

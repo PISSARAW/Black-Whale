@@ -19,11 +19,11 @@ type DiscoveryLink = {
 export const DISCOVERY_ROUTES = {
   indexes: [
     { path: '/journeys', en: 'Journeys', fr: 'Parcours' },
-    { path: '/questions', en: 'Black Whale questions', fr: 'Questions sur le Black Whale' },
-    { path: '/chapters', en: 'Black Whale chapter guide', fr: 'Chapitres du Black Whale' },
+    { path: '/questions', en: 'Questions', fr: 'Questions' },
+    { path: '/chapters', en: 'Chapter guide', fr: 'Chapitres' },
     {
       path: '/characters',
-      en: 'Character dossiers and chapter appearances',
+      en: 'Characters by chapter',
       fr: 'Personnages par chapitre',
     },
     {
@@ -34,12 +34,12 @@ export const DISCOVERY_ROUTES = {
     {
       path: '/timeline',
       en: 'Chronology and event dossiers',
-      fr: 'Chronologie et fiches des événements',
+      fr: 'Chronologie des événements',
     },
     {
       path: '/relationships',
       en: 'Factions and character relationships',
-      fr: 'Factions et relations entre personnages',
+      fr: 'Factions et relations',
     },
   ],
   analyses: Object.values(warPages).map(({ path, title }) => ({ path, ...title })),
@@ -51,8 +51,8 @@ export const DISCOVERY_ROUTES = {
     },
     {
       path: GUIDE_PATH,
-      en: 'Public guide to modes, Nen controls and video releases',
-      fr: 'Guide public des modes, des commandes de Nen et des vidéos',
+      en: 'Modes, Nen controls and videos',
+      fr: 'Modes, commandes de Nen et vidéos',
     },
     { path: '/ship', en: 'Interactive map of the ship', fr: 'Carte interactive du navire' },
     { path: '/tour', en: '3D tour of the Black Whale', fr: 'Visite 3D du Black Whale' },
@@ -72,7 +72,7 @@ export const DISCOVERY_ROUTES = {
     {
       path: '/about',
       en: 'Editorial method, scope and reuse',
-      fr: 'Méthode éditoriale, périmètre et réutilisation',
+      fr: 'Méthode et réutilisation',
     },
     {
       path: '/tour/sources',

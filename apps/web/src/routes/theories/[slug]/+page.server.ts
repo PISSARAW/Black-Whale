@@ -1,3 +1,4 @@
+import { parsePathname } from '$lib/i18n/config'
 import { perspectives } from '$lib/server/theories/international'
 import { theoryReferences } from '$lib/server/theories/connections'
 import { error, type ServerLoad } from '@sveltejs/kit'
@@ -23,7 +24,7 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
     entry: historyAt(await theoryArchive(), entry, chapter),
     chapter,
     path: theoryPath(entry.id),
-    references: await theoryReferences(entry.id, chapter),
+    references: await theoryReferences(entry.id, chapter, parsePathname(url.pathname).locale),
     mysteries: mysteryLinks(chapter, entry.id),
     profile: '/theories/creators/' + creatorSlug(source),
     historical: chapter < latest,

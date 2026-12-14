@@ -1,3 +1,7 @@
+import type { Locale } from '../../i18n/config'
+import { publicText } from '../../i18n/publicText'
+import content from '../public-content.json'
+import { sceneLabel } from '../voyage'
 import { loadAbilityVisibility } from '../ability-visibility'
 import { readDataFile } from '../data-files'
 import { readableEvent } from '../eventReveals'
@@ -12,7 +16,12 @@ import { theoryPath } from './paths'
 import { registryAt, type Revision } from './registry'
 
 type Link = { path: string; label: string }
-type References = { characters: Link[]; abilities: Link[]; chapters: Link[] }
+type References = {
+  characters: Link[]
+  abilities: Link[]
+  chapters: Link[]
+  events: (Link & { chapter: number })[]
+}
 export type TheoryLink = { path: string; title: Revision['title']; author: string }
 
 // Subjects of the first published revision, independent of evidence and scoring.
@@ -59,13 +68,13 @@ async function buildConnections(chapter: number) {
     theoryArchive(),
     visiblePeople(chapter),
     loadAbilityVisibility(),
-    readDataFile<{ id: string; chapter: number }[]>('events/events.json'),
+    readDataFile<{ id: string; chapter: number; title: string }[]>('events/events.json'),
   ])
   const names = new Map(people.map((p) => [p.id, p.canonicalName]))
   const scenes = new Map(
     events
       .filter((e) => e.chapter <= chapter && readableEvent(e.id, chapter))
-      .map((e) => ['/events/' + encodeURIComponent(e.id), e.chapter]),
+      .map((e) => ['/events/' + encodeURIComponent(e.id), e]),
   )
   const forward = new Map<string, References>()
   const reverse = new Map<string, TheoryLink[]>()
@@ -82,10 +91,10 @@ async function buildConnections(chapter: number) {
     for (const claim of assessment.claims) {
       for (const evidence of claim.evidence) {
         for (const { href } of [evidence, ...(evidence.links ?? [])]) {
-          const number = scenes.get(href)
-          if (number !== undefined) {
+          const scene = scenes.get(href)
+          if (scene) {
             paths.add(href)
-            numbers.add(number)
+            numbers.add(scene.chapter)
           }
           if (href.startsWith('/abilities/')) techniques.add(href.slice('/abilities/'.length))
         }
@@ -109,7 +118,11 @@ async function buildConnections(chapter: number) {
         const path = voyagePath(number)
         return path ? [{ path, label: 'Ch. ' + number }] : []
       })
-    forward.set(id, { characters, abilities: powers, chapters })
+    const citedEvents = [...paths].map((path) => {
+      const scene = scenes.get(path)!
+      return { path, label: scene.title, chapter: scene.chapter }
+    })
+    forward.set(id, { characters, abilities: powers, chapters, events: citedEvents })
     for (const item of [...characters, ...powers, ...chapters]) paths.add(item.path)
     const link = {
       path: theoryPath(id) + suffix,
@@ -139,8 +152,17 @@ async function connections(chapter: number) {
   }
 }
 
-export async function theoryReferences(id: string, chapter: number) {
-  return (await connections(chapter)).forward.get(id)
+export async function theoryReferences(id: string, chapter: number, locale: Locale = 'en') {
+  const refs = (await connections(chapter)).forward.get(id)
+  if (!refs) return undefined
+  // Keep the chapter cache language-neutral, even during concurrent FR/EN reads.
+  return {
+    ...refs,
+    events: refs.events.map((e) => ({
+      ...e,
+      label: publicText(sceneLabel({ event: e.label }, locale), locale, content[locale]),
+    })),
+  }
 }
 
 export async function relatedTheories(path: string, limit?: number): Promise<TheoryLink[]> {

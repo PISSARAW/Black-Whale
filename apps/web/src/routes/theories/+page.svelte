@@ -166,6 +166,9 @@
   <span>Black Whale 01</span>
   <h1>{title}</h1>
   <a href={documentLink('/theories/feed.xml')} data-sveltekit-reload>RSS</a>
+  <a href={documentLink('/theories/graph.jsonld')} data-sveltekit-reload
+    >{fr ? 'Graphe de connaissances' : 'Knowledge graph'} (JSON-LD)</a
+  >
   <a href={documentLink('/theories/catalog.json')} data-sveltekit-reload>API JSON</a>
   <a href={documentLink('/mysteries')}
     >{fr ? 'Les grands mystères du Black Whale' : 'Black Whale mysteries'} →</a

@@ -26,6 +26,8 @@ function collection(path: string, locale: Locale, entries: { name: string; path:
 export function creatorMetadata(profile: Profile, locale: Locale) {
   const fr = locale === 'fr'
   const { author, platform, items, aliases, accounts } = profile
+  const path = '/theories/creators/' + profile.slug
+  const url = absoluteUrl(localizePath(path, locale))
   const title =
     author + ' · ' + platform + (fr ? ' | Théories Hunter × Hunter' : ' | Hunter × Hunter theories')
   const description = fr
@@ -51,13 +53,15 @@ export function creatorMetadata(profile: Profile, locale: Locale) {
     description,
     jsonLd: {
       ...collection(
-        '/theories/creators/' + profile.slug,
+        path,
         locale,
         items.map((i) => ({ name: i.title[locale], path: i.path })),
       ),
+      '@id': url,
       name: title,
       description,
       about: {
+        '@id': url + '#creator',
         '@type': 'Thing',
         name: author,
         ...(aliases.length ? { alternateName: aliases } : {}),

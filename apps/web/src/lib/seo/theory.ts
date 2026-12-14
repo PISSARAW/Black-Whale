@@ -21,7 +21,11 @@ export function theoryMetadata(data: Document, locale: Locale) {
     name: item.originalTitle ?? headline,
     url: item.url,
     datePublished: item.published,
-    author: { '@type': 'Person', name: item.author, ...(item === source ? { url: profile } : {}) },
+    author: {
+      '@type': 'Person',
+      name: item.author,
+      ...(item === source ? { url: profile, '@id': profile + '#creator' } : {}),
+    },
   }))
   return {
     title,
@@ -29,6 +33,7 @@ export function theoryMetadata(data: Document, locale: Locale) {
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'Article',
+      '@id': url,
       headline,
       description,
       url,

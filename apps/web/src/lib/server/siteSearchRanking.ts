@@ -1,3 +1,4 @@
+import { sectionOf, type Section } from '$lib/search/sections'
 import { foldSearch, searchWords } from '$lib/search/text'
 import type { Locale } from '$lib/i18n/config'
 import type { SearchCategory, SearchIntent, SearchResult } from '$lib/search/types'
@@ -25,11 +26,25 @@ export function visibleSearchDocuments(
     .map((doc) => (doc.dated ? doc : { ...doc, text: '', excerpt: '', category: 'none' }))
 }
 
+function titleScore(doc: SearchDocument, query: string) {
+  const exact = foldSearch(query)
+  if (exact && (foldSearch(doc.titleEn) === exact || foldSearch(doc.titleFr) === exact)) return 1000
+  if (
+    exact &&
+    (foldSearch(doc.titleEn).startsWith(exact) || foldSearch(doc.titleFr).startsWith(exact))
+  ) {
+    if (doc.kind === 'character') return 500
+    if (doc.id.startsWith('chapter:') || doc.id.startsWith('film:')) return 400
+    return 200
+  }
+  return 0
+}
+
 function relevance(doc: SearchDocument, query: string, terms: string[]): number {
   const title = foldSearch(`${doc.titleEn} ${doc.titleFr}`)
   const text = foldSearch(doc.text)
-  const exact = foldSearch(query)
-  if (exact && (foldSearch(doc.titleEn) === exact || foldSearch(doc.titleFr) === exact)) return 1000
+  const prefix = titleScore(doc, query)
+  if (prefix) return prefix
   if (!terms.length) return 1
   const hits = terms.map((term) => (title.includes(term) ? 8 : Number(text.includes(term))))
   const matched = hits.filter(Boolean).length
@@ -40,6 +55,8 @@ function relevance(doc: SearchDocument, query: string, terms: string[]): number 
 export function rankSearchDocuments(
   documents: SearchDocument[],
   options: {
+    section?: Section
+    offset?: number
     query: string
     intent: SearchIntent
     locale: Locale
@@ -49,20 +66,28 @@ export function rankSearchDocuments(
   const hasFilter = options.intent.kind !== 'all' || options.intent.category !== 'none'
   if (!terms.length && !hasFilter) return { results: [], total: 0 }
   const ranked = documents
+    .filter(
+      (doc) => !options.section || options.section === 'all' || sectionOf(doc) === options.section,
+    )
     .filter((doc) => options.intent.kind === 'all' || doc.kind === options.intent.kind)
     .filter((doc) => options.intent.category === 'none' || doc.category === options.intent.category)
     .map((doc) => ({ doc, score: relevance(doc, options.query, terms) }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title))
   return {
-    results: ranked.slice(0, 20).map(({ doc }): SearchResult => ({
-      id: doc.id,
-      kind: doc.kind,
-      title: options.locale === 'fr' ? doc.titleFr : doc.titleEn,
-      href: doc.href,
-      chapter: doc.chapter,
-      excerpt: publicText(doc.excerpt, options.locale, contentTexts[options.locale]).slice(0, 180),
-    })),
+    results: ranked
+      .slice(options.offset ?? 0, (options.offset ?? 0) + 20)
+      .map(({ doc }): SearchResult => ({
+        id: doc.id,
+        kind: doc.kind,
+        title: options.locale === 'fr' ? doc.titleFr : doc.titleEn,
+        href: doc.href,
+        chapter: doc.chapter,
+        excerpt: publicText(doc.excerpt, options.locale, contentTexts[options.locale]).slice(
+          0,
+          180,
+        ),
+      })),
     total: ranked.length,
   }
 }

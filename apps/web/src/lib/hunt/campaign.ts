@@ -16,6 +16,7 @@ export interface HuntCampaign {
   mastery: Record<HuntHatsuId, number>
   persistentWounds: WoundedLimb[]
   lastContractId: string | null
+  recordedRuns?: string[]
 }
 
 export interface CampaignStorage {
@@ -37,6 +38,7 @@ export function initialCampaign(): HuntCampaign {
 export function completeCampaignRun(
   campaign: HuntCampaign,
   run: {
+    id?: string
     contractId: string
     hatsu: HuntHatsuId
     outcome: HuntOutcome
@@ -44,6 +46,7 @@ export function completeCampaignRun(
     wounds: WoundedLimb[]
   },
 ): HuntCampaign {
+  if (run.id && campaign.recordedRuns?.includes(run.id)) return campaign
   const previous = campaign.contracts[run.contractId] ?? { attempts: 0, wins: 0, bestSeconds: null }
   const won = run.outcome === 'reached' || run.outcome === 'eliminated'
   const bestSeconds =
@@ -63,6 +66,7 @@ export function completeCampaignRun(
     mastery: { ...campaign.mastery, [run.hatsu]: campaign.mastery[run.hatsu] + (won ? 2 : 1) },
     persistentWounds: [...new Set([...campaign.persistentWounds, ...run.wounds])],
     lastContractId: run.contractId,
+    ...(run.id ? { recordedRuns: [...(campaign.recordedRuns ?? []), run.id].slice(-100) } : {}),
   }
 }
 
@@ -71,9 +75,33 @@ export function loadCampaign(storage: CampaignStorage): HuntCampaign {
     const raw = storage.getItem(HUNT_CAMPAIGN_KEY)
     if (!raw) return initialCampaign()
     const parsed = JSON.parse(raw) as Partial<HuntCampaign>
-    return parsed.schemaVersion === HUNT_CAMPAIGN_VERSION
-      ? ({ ...initialCampaign(), ...parsed } as HuntCampaign)
-      : initialCampaign()
+    if (parsed.schemaVersion !== HUNT_CAMPAIGN_VERSION) return initialCampaign()
+    const defaults = initialCampaign()
+    return {
+      ...defaults,
+      contracts: Object.fromEntries(
+        Object.entries(parsed.contracts ?? {}).filter(
+          ([, value]) =>
+            Number.isSafeInteger(value?.attempts) &&
+            value.attempts >= 0 &&
+            Number.isSafeInteger(value.wins) &&
+            value.wins >= 0 &&
+            value.wins <= value.attempts &&
+            (value.bestSeconds === null ||
+              (Number.isFinite(value.bestSeconds) && value.bestSeconds >= 0)),
+        ),
+      ),
+      mastery: { ...defaults.mastery, ...parsed.mastery },
+      lastContractId: typeof parsed.lastContractId === 'string' ? parsed.lastContractId : null,
+      persistentWounds: Array.isArray(parsed.persistentWounds)
+        ? parsed.persistentWounds.filter((limb) =>
+            ['left-arm', 'right-arm', 'left-leg', 'right-leg'].includes(limb),
+          )
+        : [],
+      recordedRuns: Array.isArray(parsed.recordedRuns)
+        ? parsed.recordedRuns.filter((id) => typeof id === 'string')
+        : [],
+    }
   } catch {
     return initialCampaign()
   }

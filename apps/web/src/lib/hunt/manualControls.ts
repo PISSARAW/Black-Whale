@@ -9,7 +9,7 @@
 import { NEN_KEYS } from '../nen/controls'
 
 /** The page's own keys: everything else is the shared Nen controller's. */
-export const HUNT_PAGE_KEYS = { lay: 'KeyV', take: 'KeyB' } as const
+export const HUNT_PAGE_KEYS = { lay: 'KeyV', take: 'KeyB', divert: 'KeyM' } as const
 
 export interface HuntManualControl {
   keys: string[]
@@ -34,6 +34,11 @@ export const HUNT_MANUAL_CONTROLS: HuntManualControl[] = [
     descriptionFr: "Shu (imprégner l'objet visé)",
   },
   { keys: ['L', label(NEN_KEYS.hatsu)], description: 'Hatsu', descriptionFr: 'Hatsu' },
+  {
+    keys: [label(HUNT_PAGE_KEYS.divert)],
+    description: 'Set a timed distraction in Tubeppa’s entrance',
+    descriptionFr: 'Préparer un bruit retardé dans le vestibule de Tubeppa',
+  },
   {
     keys: [label(HUNT_PAGE_KEYS.lay)],
     description: 'Lay an entrave (Bungee Gum)',

@@ -24,6 +24,14 @@ export function decodeContract(value: string): HuntContractV3 | null {
   }
 }
 
+/** Namespace shared definitions separately from built-ins and earlier variants. */
+export function identifySharedContract(contract: HuntContractV3): HuntContractV3 {
+  let hash = 0x811c9dc5
+  for (const byte of new TextEncoder().encode(JSON.stringify(contract)))
+    hash = Math.imul(hash ^ byte, 0x01000193)
+  return { ...contract, id: 'shared-' + contract.id + '-' + (hash >>> 0).toString(16) }
+}
+
 export function editContract(
   template: HuntContractV3,
   changes: Partial<

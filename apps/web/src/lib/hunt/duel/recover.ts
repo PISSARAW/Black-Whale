@@ -14,6 +14,7 @@ import { release } from '../aura'
 import { recoverAura, type Ledger } from '../nen/placed'
 import { entravesInRoom } from './inherit'
 import type { DuelState } from './state'
+import { ENTRAVE_REACH } from '../nen/entrave'
 
 export interface Recovery {
   duel: DuelState
@@ -25,13 +26,15 @@ export interface Recovery {
 /** The one nearest the player, or null when the room holds none. */
 export function nearestSet(ledger: Ledger, state: DuelState): string | null {
   const inRoom = entravesInRoom(ledger.placements, state.spaceId)
-  if (!state.playerPosition) return inRoom[0]?.id ?? null
+  if (!state.playerPosition) return null
   return (
-    [...inRoom].sort(
-      (left, right) =>
-        distance(left.position, state.playerPosition!) -
-        distance(right.position, state.playerPosition!),
-    )[0]?.id ?? null
+    inRoom
+      .filter((placement) => distance(placement.position, state.playerPosition!) <= ENTRAVE_REACH)
+      .sort(
+        (left, right) =>
+          distance(left.position, state.playerPosition!) -
+          distance(right.position, state.playerPosition!),
+      )[0]?.id ?? null
   )
 }
 

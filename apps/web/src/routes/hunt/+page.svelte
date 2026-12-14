@@ -1,29 +1,42 @@
 <script lang="ts">
+  import {
+    clearCheckpoint,
+    readCheckpoint,
+    saveCheckpoint,
+    type HuntCheckpoint,
+  } from '$lib/hunt/checkpoint'
   import { modeShortcut, runModeCommand } from '$lib/components/game/modeKeyboard'
   import { onDestroy, onMount } from 'svelte'
   import Seo from '$lib/components/Seo.svelte'
   import HuntScene from '$lib/components/hunt/HuntScene.svelte'
+  import HuntExplorationHud from '$lib/components/hunt/HuntExplorationHud.svelte'
+  import HuntResult from '$lib/components/hunt/HuntResult.svelte'
   import TourModeFullscreen from '$lib/components/tour/TourModeFullscreen.svelte'
-  import { theShip, crossingsOn, floorOf } from '$lib/tour/blueprint'
+  import { floorOf } from '$lib/tour/blueprint'
   import type { TourFlash } from '$lib/tour/apparitions'
   import { interiorPoint } from '$lib/tour/geometry'
   import TourMinimapPanel from '$lib/components/tour/TourMinimapPanel.svelte'
+  import { record } from '$lib/hunt/telemetry'
   import { breadcrumbSchema } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
+  import type { WalkPose } from '$lib/tour/walkPose'
+  import { roomAnchor } from '$lib/hunt/walkable'
   import type { Space, Vec2 } from '$lib/tour/types'
+  import { DEFAULT_HUNT_TERRAIN, buildArena, huntShip, type HuntTerrainId } from '$lib/hunt/arena'
+  import { buildNavGraph, farthestRooms } from '$lib/hunt/navmesh'
+  import { HUNT_DT, huntIsOver, type HuntWorld } from '$lib/hunt/loop'
+  import { huntVerdict } from '$lib/hunt/presentation'
   import {
-    DEFAULT_HUNT_TERRAIN,
-    HUNT_TERRAINS,
-    buildArena,
-    type HuntTerrainId,
-  } from '$lib/hunt/arena'
-  import { buildNavGraph, shortestPath } from '$lib/hunt/navmesh'
-  import { HUNT_DT, huntIsOver, updateHunt, type HuntWorld } from '$lib/hunt/loop'
-  import { entraveCost, huntReducer, initialHuntState, type HuntAction } from '$lib/hunt/state'
+    entraveCost,
+    huntReducer,
+    initialHuntState,
+    reachableEntrave,
+    type HuntAction,
+  } from '$lib/hunt/state'
   import { HUNT_MANUAL_CONTROLS, HUNT_PAGE_KEYS } from '$lib/hunt/manualControls'
+  import { duelRyuKey } from '$lib/hunt/duel/controllerRyu'
   import { STRIKE_THRESHOLD } from '$lib/hunt/duel/ryu'
   import { ryuFromController } from '$lib/hunt/duel/controllerRyu'
-  import { liveOf } from '$lib/hunt/nen/placed'
   import { cuesFor } from '$lib/hunt/veil'
   import { explorationNen, huntDuelNen } from '$lib/nen/tourAdapters'
   import { isNenControlCode } from '$lib/nen/controls'
@@ -31,21 +44,18 @@
   import { sightings } from '$lib/hunt/sighting'
   import { prefersReducedMotion } from '$lib/tour/comfort'
   import NenVeil from '$lib/components/hunt/NenVeil.svelte'
-  import HuntHud from '$lib/components/hunt/HuntHud.svelte'
   import DuelPanel from '$lib/components/hunt/DuelPanel.svelte'
-  import Debrief from '$lib/components/hunt/Debrief.svelte'
   import HuntActions from '$lib/components/hunt/HuntActions.svelte'
   import HuntBriefing from '$lib/components/hunt/HuntBriefing.svelte'
-  import HuntTutorial from '$lib/components/hunt/HuntTutorial.svelte'
   import HuntAudioControl from '$lib/components/hunt/HuntAudioControl.svelte'
-  import { closeHuntAudio, playHuntCue } from '$lib/hunt/audio'
-  import { tutorialStep } from '$lib/hunt/tutorial'
-  import { tutorialMessages } from '$lib/hunt/tutorialMessages'
-  import { terrainMessages } from '$lib/hunt/terrainMessages'
-  import { debriefMessages } from '$lib/hunt/debriefMessages'
+  import { closeHuntAudio, playHuntCue, playHuntTick } from '$lib/hunt/audio'
   import GameManualOverlay from '$lib/components/tour/GameManualOverlay.svelte'
   import { safeFrameDebt } from '$lib/hunt/lifecycle'
-  import { huntContractById, listHuntContracts } from '$lib/hunt/contracts/registry'
+  import {
+    huntContractById,
+    listHuntContracts,
+    listHuntPractice,
+  } from '$lib/hunt/contracts/registry'
   import { contractMessages } from '$lib/hunt/contracts/messages'
   import { carryIntoStage, nextStage } from '$lib/hunt/contracts/transition'
   import { capabilitiesOf, type HuntVow } from '$lib/hunt/nen/advanced'
@@ -58,15 +68,15 @@
     saveCampaign,
   } from '$lib/hunt/campaign'
   import {
-    appendReplayAction,
+    recordReplayAction,
     createReplay,
     decodeReplay,
-    encodeReplay,
+    writeLastReplay,
     type HuntReplayV3,
   } from '$lib/hunt/replay'
   import { ghostAt, ghostFigure } from '$lib/hunt/ghost'
-  import { hatsuFlash, presentHatsu } from '$lib/hunt/hatsuPresentation'
-  import { decodeContract } from '$lib/hunt/contracts/share'
+  import { hatsuFlash, huntEntraves, presentHatsu } from '$lib/hunt/hatsuPresentation'
+  import { identifySharedContract, decodeContract } from '$lib/hunt/contracts/share'
   import type { HuntContractV3 } from '$lib/hunt/contracts/types'
   import {
     DEFAULT_HUNTER_PROFILE,
@@ -78,55 +88,22 @@
     BUNGEE_GUM_HUNT,
     DEFAULT_HUNT_HATSU,
     DOWSING_CHAIN_HUNT,
-    huntHatsu,
     PARALLEL_FUTURE_HUNT,
     type HuntHatsuId,
   } from '$lib/hunt/hatsu'
-  import {
-    consumeHuntArenaCheckpoint,
-    huntArenaHandoff,
-    saveHuntArenaCheckpoint,
-    type HuntArenaCheckpoint,
-  } from '$lib/hunt/arenaBridge'
-  import {
-    consumeArenaHandoffResult,
-    saveArenaHandoff,
-    type ArenaHandoffResult,
-  } from '$lib/arena/bridge'
-  const ship = theShip()
+  import { readLegacyCheckpoint } from '$lib/hunt/legacyCheckpoint'
 
-  interface HuntArenaContext {
-    selectedTerrain: HuntTerrainId
-    selectedContract: string
-    contractStage: number
-    selectedHatsu: HuntHatsuId
-    selectedHunter: HunterProfileId
-    selectedVow: HuntVow | null
-    runSeed: number
-    customContract: HuntContractV3 | null
-    replay: HuntReplayV3 | null
-    lastReplayMovementAt: number
-  }
+  const ship = huntShip()
   let selectedTerrain = $state<HuntTerrainId>(DEFAULT_HUNT_TERRAIN)
   const initialArena = buildArena()
   const initialGraph = buildNavGraph(initialArena)
   let arena = $state.raw(initialArena)
   let plan = $state.raw(ship.plans.get(initialArena.tierId)!)
   let graph = $state.raw(initialGraph)
+  let rooms = $derived(new Set(arena.spaces.map(({ id }) => id)))
   let world = $state.raw<HuntWorld>({ dt: HUNT_DT, arena: initialArena, graph: initialGraph })
-  const initialOpening = farthestApart()
+  const initialOpening = farthestRooms(initialArena, initialGraph)
   let opening = $state.raw(initialOpening)
-
-  function farthestApart(): { from: Space; to: Space } {
-    let best = { from: arena.spaces[0], to: arena.spaces[1], rooms: 0 }
-    for (const from of arena.spaces) {
-      for (const to of arena.spaces) {
-        const rooms = shortestPath(graph, from.id, to.id)?.length ?? 0
-        if (rooms > best.rooms) best = { from, to, rooms }
-      }
-    }
-    return best
-  }
 
   const nameForDeck = (entity: Space | { name: string; nameFr: string } | undefined) =>
     entity ? ($locale === 'fr' ? entity.nameFr : entity.name) : ''
@@ -135,7 +112,9 @@
 
   const hatsuProfiles = [BUNGEE_GUM_HUNT, PARALLEL_FUTURE_HUNT, DOWSING_CHAIN_HUNT]
   const builtInContracts = listHuntContracts()
+  const practice = listHuntPractice()
   let customContract = $state.raw<HuntContractV3 | null>(null)
+  let resumedContract = $state.raw<HuntContractV3 | null>(null)
   let contracts = $derived(
     customContract ? [...builtInContracts, customContract] : builtInContracts,
   )
@@ -149,14 +128,20 @@
   let runSeed = $state(0x5eed)
   let campaign = $state.raw(initialCampaign())
   let campaignRecorded = false
+  let checkpoint = $state.raw<HuntCheckpoint | null>(null)
+  let importError = $state(false)
+  let runId = ''
+  let checkpointClock = -1
   const replayKey = 'black-whale:hunt-v3-last-replay'
   let replay = $state.raw<HuntReplayV3 | null>(null)
   let lastReplay = $state.raw<HuntReplayV3 | null>(null)
   let lastReplayMovementAt = -Infinity
   let activeContract = $derived(
-    (customContract?.id === selectedContract
-      ? customContract
-      : huntContractById(selectedContract)) ?? builtInContracts[0],
+    resumedContract ??
+      (customContract?.id === selectedContract
+        ? customContract
+        : huntContractById(selectedContract)) ??
+      builtInContracts[0],
   )
   let availableHatsuProfiles = $derived(
     hatsuProfiles.filter((profile) => activeContract.allowedHatsu.includes(profile.id)),
@@ -164,71 +149,59 @@
   let availableHunterProfiles = $derived(
     HUNTER_PROFILES.filter((profile) => activeContract.hunterProfiles.includes(profile.id)),
   )
-  let availableTerrains = $derived(
-    HUNT_TERRAINS.filter((terrain) => activeContract.terrainSequence.includes(terrain.id)),
-  )
-
   function freshGame() {
     const fresh = initialHuntState({
-      playerAt: { position: interiorPoint(opening.from.footprint), spaceId: opening.from.id },
-      hunterAt: { position: interiorPoint(opening.to.footprint), spaceId: opening.to.id },
-      targetSpaceId: huntSession.targetForStage(activeContract, selectedTerrain, opening.to.id),
+      playerAt: {
+        position: roomAnchor(arena, opening.from.id, interiorPoint(opening.from.footprint)),
+        spaceId: opening.from.id,
+      },
+      hunterAt: {
+        position: roomAnchor(arena, opening.to.id, interiorPoint(opening.to.footprint)),
+        spaceId: opening.to.id,
+      },
+      targetSpaceId: huntSession.targetForStage(activeContract, contractStage, opening.to.id),
       seed: runSeed,
       hatsu: selectedHatsu,
       hunterProfile: selectedHunter,
       terrain: selectedTerrain,
     })
-    let prepared = selectedVow ? huntReducer(fresh, { type: 'VOW', vow: selectedVow }) : fresh
-    for (const limb of campaign.persistentWounds)
-      prepared = huntReducer(prepared, { type: 'WOUND', limb })
-    return prepared
+    return selectedVow ? huntReducer(fresh, { type: 'VOW', vow: selectedVow }) : fresh
   }
 
   let game = $state(freshGame())
-  let equippedHatsu = $derived(huntHatsu(game.hatsu.id))
-  let hatsuReading = $derived.by(() => {
-    if (game.hatsu.id === 'parallel-future' && game.hatsu.window > 0) {
-      return {
-        label: equippedHatsu.name,
-        detail: $t.hunt.hatsu.future(
-          roomName(game.hatsu.forecastSpaceId),
-          Math.ceil(game.hatsu.window),
-        ),
-      }
-    }
-    if (game.hatsu.id === 'dowsing-chain' && game.hatsu.probableBearing) {
-      return {
-        label: equippedHatsu.name,
-        detail: $t.hunt.hatsu.probable,
-        bearing: game.hatsu.probableBearing,
-      }
-    }
-    return null
-  })
-
   let position = $state<Vec2>(interiorPoint(initialOpening.from.footprint))
+  let jumpTo = $state<string | null>(null)
+  let jumpAt = $state<Vec2 | null>(null)
+  let jumpHeading = $state<number | null>(null)
   let heading = $state(0)
   let currentSpace = $state<Space | null>(null)
   let engaged = $state(false)
   let tierId = $state(initialArena.tierId)
 
-  const nameOf = (entity: Space | { name: string; nameFr: string } | undefined) => {
-    if (!entity) return ''
-    return $locale === 'fr' ? entity.nameFr : entity.name
+  let pose: WalkPose | null = null
+  let moving = false
+  let unavailable = $state(false)
+
+  function onWalkPose(next: WalkPose) {
+    if (jumpTo || next.tierId !== arena.tierId) return
+    moving =
+      !!pose &&
+      Math.hypot(next.position[0] - pose.position[0], next.position[1] - pose.position[1]) > 1e-5
+    pose = next
   }
 
-  const crossings = $derived(crossingsOn(ship, tierId))
-  const decks = $derived(
-    ship.decks.map((tier) => ({
-      id: tier.id,
-      label: nameForDeck(tier),
-      active: tier.id === tierId,
-    })),
-  )
+  function placeScene() {
+    pose = null
+    moving = false
+    position = game.player.position
+    heading = game.player.heading
+    currentSpace = spaceById(game.player.spaceId) ?? null
+    jumpTo = currentSpace?.id ?? opening.from.id
+    jumpAt = position
+    jumpHeading = heading
+  }
 
   function selectTerrain(id: HuntTerrainId) {
-    const declaredIndex = activeContract.terrainSequence.indexOf(id)
-    if (declaredIndex >= 0) contractStage = declaredIndex
     selectedTerrain = id
     arena = buildArena(id)
     plan = ship.plans.get(arena.tierId)!
@@ -240,17 +213,16 @@
       environment: activeContract.environment,
       durationSeconds: activeContract.durationSeconds,
     }
-    opening = farthestApart()
-    position = interiorPoint(opening.from.footprint)
-    heading = 0
-    currentSpace = null
+    opening = farthestRooms(arena, graph)
     tierId = arena.tierId
     game = freshGame()
+    placeScene()
   }
 
   function selectContract(id: string) {
     const contract = customContract?.id === id ? customContract : huntContractById(id)
     if (!contract) return
+    resumedContract = null
     selectedContract = contract.id
     campaignRecorded = false
     contractStage = 0
@@ -259,7 +231,7 @@
       selectedHunter = contract.hunterProfiles[0]
     }
     selectTerrain(contract.terrainSequence[0])
-    game = freshGame()
+    checkpoint = readCheckpoint(sessionStorage, contract.id)
   }
 
   function advanceContractZone(): boolean {
@@ -269,17 +241,29 @@
     contractStage = upcoming.index
     selectTerrain(upcoming.terrain)
     game = carryIntoStage(previous, game)
+    game = {
+      ...game,
+      log: record(game.log, game.clock, {
+        stage: contractStage,
+        actor: 'player',
+        kind: 'enteredRoom',
+        where: game.player.spaceId,
+      }),
+    }
     return true
   }
 
+  let markedRoom = $derived(huntSession.markedRoom(activeContract, contractStage, game))
+  let objectives = $derived(
+    huntSession.readObjectives(activeContract, { id: selectedTerrain, stage: contractStage }, game),
+  )
   let inDuel = $derived(game.duel !== null)
   let finished = $derived(huntIsOver(game.outcome))
 
   let calm = $state(false)
   let briefed = $state(false)
+  let briefingReady = $state(false)
   let manualOpen = $state(false)
-  let tutorialDismissed = $state(false)
-  let lesson = $derived(tutorialStep(game))
   let duelSeat = $state<{ at: Vec2; heading: number; eye: number } | null>(null)
 
   $effect(() => {
@@ -297,8 +281,8 @@
     )
     const visible = canSeeAtDistance(activeContract.environment, {
       distance: gap,
-      gyo: game.duel?.player.gyo ?? false,
-      targetAuraVisible: true,
+      gyo: game.duel?.player.gyo ?? game.advancedNen.gyo ?? false,
+      targetAuraVisible: game.hunter.pool.available > 0,
     })
       ? sightings({
           hunter: game.hunter,
@@ -307,7 +291,11 @@
           duel: game.duel,
         })
       : []
-    const frame = lastReplay?.terrain === selectedTerrain ? ghostAt(lastReplay, game.clock) : null
+    const frame =
+      lastReplay?.contractId === selectedContract &&
+      lastReplay.terrain === activeContract.terrainSequence[0]
+        ? ghostAt(lastReplay, game.clock, { stage: contractStage, rooms })
+        : null
     const ghost = ghostFigure(frame, {
       tierId: arena.tierId,
       floor: floorOf(spaceById(frame?.spaceId ?? null) ?? arena.spaces[0], plan.tier),
@@ -341,7 +329,11 @@
     if (replay) {
       const recordMovement = action.type !== 'WALKED' || game.clock - lastReplayMovementAt >= 0.25
       if (recordMovement) {
-        replay = appendReplayAction(replay, game.clock, action)
+        recordReplayAction(replay, {
+          at: game.clock,
+          stage: contractStage,
+          action: $state.snapshot(action),
+        })
         if (action.type === 'WALKED') lastReplayMovementAt = game.clock
       }
     }
@@ -356,28 +348,33 @@
       game.ledger.pool.available >= entraveCost(game) &&
       game.player.nen === 'ten',
   )
-  let canTake = $derived(
-    game.ledger.placements.some(
-      (placement) => placement.state === 'set' && placement.spaceId === game.player.spaceId,
-    ),
-  )
+  let canTake = $derived(Boolean(reachableEntrave(game)))
   const canUseHuntHatsu = $derived(
     !game.duel &&
       (game.hatsu.id === 'parallel-future'
-        ? game.player.nen === 'zetsu'
+        ? game.player.nen === 'zetsu' && game.hatsu.window <= 0
         : game.player.nen === 'ten' && game.player.atRest),
   )
 
   function onKeyDown(event: KeyboardEvent) {
     if (!briefed || finished) return
     const code = modeShortcut(event)
-    if (code === '?') return runModeCommand(event, () => (manualOpen = !manualOpen))
+    if (code === '?')
+      return runModeCommand(event, () => (manualOpen ? (manualOpen = false) : openManual()))
     if (!code || manualOpen) return
+    if (code === HUNT_PAGE_KEYS.divert) return runModeCommand(event, () => send({ type: 'DIVERT' }))
     if (code === 'KeyF') return runModeCommand(event, huntContext)
     if (code === 'KeyL' || code === 'KeyH') return runModeCommand(event, useHuntHatsu)
+    const setting = game.duel && duelRyuKey(code, game.duel.player.attack)
+    if (setting) return runModeCommand(event, () => duel({ type: 'RYU', side: 'player', setting }))
     if (isNenControlCode(code)) return
     const handled = game.duel ? duelKey(code) : huntKey(code)
     if (handled) event.preventDefault()
+  }
+
+  function openManual() {
+    manualOpen = true
+    if (document.pointerLockElement) document.exitPointerLock()
   }
 
   function huntContext() {
@@ -415,37 +412,6 @@
     return true
   }
 
-  function continueInArena() {
-    if (!game.duel) return
-    const id = `hunt-${crypto.randomUUID()}`
-    const handoff = huntArenaHandoff(
-      game,
-      id,
-      `${window.location.pathname}${window.location.search}`,
-    )
-    if (!handoff) return
-    const checkpoint: HuntArenaCheckpoint<HuntArenaContext> = {
-      version: 1,
-      handoffId: id,
-      state: game,
-      context: {
-        selectedTerrain,
-        selectedContract,
-        contractStage,
-        selectedHatsu,
-        selectedHunter,
-        selectedVow,
-        runSeed,
-        customContract,
-        replay,
-        lastReplayMovementAt,
-      },
-    }
-    saveHuntArenaCheckpoint(sessionStorage, checkpoint)
-    saveArenaHandoff(sessionStorage, handoff)
-    window.location.assign($link('/arena?opponent=custom&format=first-to-three'))
-  }
-
   function strike(): boolean {
     const player = game.duel!.player
     if (player.attack < STRIKE_THRESHOLD || !capabilities.canUseTwoHands) {
@@ -470,7 +436,7 @@
 
     owed = safeFrameDebt(owed, elapsed)
 
-    if (!briefed) {
+    if (!briefed || jumpTo || manualOpen || unavailable || !pose) {
       owed = 0
       return
     }
@@ -479,48 +445,34 @@
     while (owed >= HUNT_DT && !huntIsOver(game.outcome)) {
       owed -= HUNT_DT
       const beforeTick = game
-      game = updateHunt(game, world)
+      game = huntSession.advanceContract(game, {
+        contract: activeContract,
+        stage: contractStage,
+        world,
+      })
       if (game.outcome === 'reached' && advanceContractZone()) {
         playHuntCue('nen')
-        continue
+        break
       }
-      if (
-        !huntIsOver(game.outcome) &&
-        huntSession.contractIsComplete(activeContract, selectedTerrain, game)
-      )
-        game = huntSession.completeContract(game)
-      if (!beforeTick.duel && game.duel) playHuntCue('contact')
-      if (!huntIsOver(beforeTick.outcome) && huntIsOver(game.outcome)) playHuntCue('outcome')
+      playHuntTick(beforeTick, game)
       if (huntIsOver(game.outcome) && !campaignRecorded) recordCampaignRun()
-      for (const event of game.log.slice(beforeTick.log.length)) {
-        if (event.kind === 'feltEn') playHuntCue('en')
-        if (event.kind === 'sprungEntrave') playHuntCue('trap')
-      }
     }
+    if (!finished && game.clock - checkpointClock >= 2) persistRun()
   }
 
   function reportWalk() {
-    const moved = Math.hypot(
-      position[0] - game.player.position[0],
-      position[1] - game.player.position[1],
-    )
-    const spaceId = currentSpace?.id ?? (moved === 0 ? game.player.spaceId : null)
+    if (!pose || game.duel || finished) return
+    const { position, heading, spaceId, running } = pose
+    const player = game.player
     if (
-      moved === 0 &&
-      game.player.atRest &&
-      heading === game.player.heading &&
-      spaceId === game.player.spaceId
+      position[0] === player.position[0] &&
+      position[1] === player.position[1] &&
+      heading === player.heading &&
+      spaceId === player.spaceId &&
+      player.atRest === !moving && player.running === (running && moving)
     )
       return
-    send({
-      type: 'WALKED',
-      player: {
-        position: [position[0], position[1]],
-        heading,
-        spaceId,
-        atRest: moved === 0,
-      },
-    })
+    send({ type: 'WALKED', player: { position, heading, spaceId, atRest: !moving, running: running && moving } })
   }
 
   onMount(() => {
@@ -528,57 +480,29 @@
     campaign = loadCampaign(localStorage)
     const sharedValue = new URLSearchParams(window.location.search).get('contract')
     const sharedContract = sharedValue ? decodeContract(sharedValue) : null
+    importError = Boolean(sharedValue && !sharedContract)
     if (sharedContract) {
-      customContract = sharedContract
-      selectContract(sharedContract.id)
+      customContract = identifySharedContract(sharedContract)
+      selectContract(customContract.id)
     }
+    checkpoint =
+      readCheckpoint(sessionStorage, selectedContract) ??
+      readLegacyCheckpoint(sessionStorage, activeContract)
     const storedReplay = localStorage.getItem(replayKey)
     lastReplay = storedReplay ? decodeReplay(storedReplay) : null
-    const checkpoint = consumeHuntArenaCheckpoint<HuntArenaContext>(sessionStorage)
-    if (checkpoint) restoreArenaCheckpoint(checkpoint, consumeArenaHandoffResult(sessionStorage))
     window.addEventListener('keydown', onKeyDown)
     document.addEventListener('visibilitychange', resetFrameClock)
-    window.addEventListener('pagehide', closeHuntAudio)
+    window.addEventListener('pagehide', leavingHunt)
     frame = requestAnimationFrame(tick)
+    briefingReady = true
   })
-
-  function restoreArenaCheckpoint(
-    checkpoint: HuntArenaCheckpoint<HuntArenaContext>,
-    result: ArenaHandoffResult | null,
-  ) {
-    const context = checkpoint.context
-    customContract = context.customContract
-    selectedContract = context.selectedContract
-    contractStage = context.contractStage
-    selectedHatsu = context.selectedHatsu
-    selectedHunter = context.selectedHunter
-    selectedVow = context.selectedVow
-    runSeed = context.runSeed
-    selectTerrain(context.selectedTerrain)
-    contractStage = context.contractStage
-    game = checkpoint.state
-    replay = context.replay
-    lastReplayMovementAt = context.lastReplayMovementAt
-    position = game.player.position
-    heading = game.player.heading
-    tierId = arena.tierId
-    briefed = true
-    if (result?.handoffId === checkpoint.handoffId) {
-      send({
-        type: 'ARENA_DUEL_RESOLVED',
-        result,
-        durationSeconds: activeContract.durationSeconds,
-      })
-      if (huntIsOver(game.outcome) && !campaignRecorded) recordCampaignRun()
-    }
-  }
 
   onDestroy(() => {
     if (typeof window === 'undefined') return
     window.removeEventListener('keydown', onKeyDown)
     document.removeEventListener('visibilitychange', resetFrameClock)
-    window.removeEventListener('pagehide', closeHuntAudio)
-    closeHuntAudio()
+    window.removeEventListener('pagehide', leavingHunt)
+    leavingHunt()
     cancelAnimationFrame(frame)
   })
 
@@ -587,17 +511,62 @@
     owed = 0
   }
 
+  function leavingHunt() {
+    persistRun()
+    closeHuntAudio()
+  }
+
+  function persistRun() {
+    if (!briefed || finished || !runId) return
+    checkpointClock = game.clock
+    saveCheckpoint(sessionStorage, {
+      id: runId,
+      contract: activeContract,
+      stage: contractStage,
+      seed: runSeed,
+      game,
+      replay,
+    })
+  }
+
+  function resume() {
+    if (!checkpoint) return
+    const saved = checkpoint
+    resumedContract = saved.contract
+    runId = saved.id
+    runSeed = saved.seed
+    contractStage = saved.stage
+    selectedHatsu = saved.game.hatsu.id
+    selectedHunter = saved.game.hunter.profileId
+    selectedVow = saved.game.advancedNen.vow
+    selectTerrain(saved.contract.terrainSequence[contractStage])
+    game = saved.game
+    replay = saved.replay
+    placeScene()
+    checkpointClock = game.clock
+    briefed = true
+    if (finished) recordCampaignRun()
+    else persistRun()
+  }
+
   function recordCampaignRun() {
     campaignRecorded = true
+    if (selectedContract.startsWith('practice-')) {
+      clearCheckpoint(sessionStorage)
+      checkpoint = null
+      return
+    }
     campaign = completeCampaignRun(campaign, {
+      id: runId || undefined,
       contractId: selectedContract,
       hatsu: game.hatsu.id,
       outcome: game.outcome,
       seconds: game.clock,
       wounds: game.advancedNen.wounds,
     })
-    saveCampaign(localStorage, campaign)
-    if (replay) localStorage.setItem(replayKey, encodeReplay(replay))
+    if (saveCampaign(localStorage, campaign)) clearCheckpoint(sessionStorage)
+    checkpoint = null
+    if (replay) writeLastReplay(localStorage, replayKey, { ...replay, duration: game.clock })
   }
 
   function useStandardNen(action: NenTechniqueAction) {
@@ -608,7 +577,9 @@
       )
         send({ type: 'ZETSU' })
       if (action.type === 'REN') send({ type: 'REN' })
-      if (action.type === 'EN' && action.radius !== null) send({ type: 'SWEEP' })
+      if (action.type === 'GYO') send({ type: 'GYO', on: action.on })
+      if (action.type === 'EN' && action.radius !== null)
+        send({ type: 'SWEEP', radius: action.radius })
       if (action.type === 'SHU' && action.objectId)
         send({ type: 'SHU', itemId: action.objectId, on: action.on })
       return
@@ -625,8 +596,11 @@
   }
 
   function again() {
+    resumedContract = null
     campaignRecorded = false
-    if (replay) lastReplay = replay
+    runId = crypto.randomUUID()
+    checkpointClock = -1
+    if (replay) lastReplay = { ...replay, duration: game.clock }
     contractStage = 0
     runSeed = huntSession.seedForAttempt(
       activeContract.seed,
@@ -635,26 +609,26 @@
     selectTerrain(activeContract.terrainSequence[0])
     replay = newReplay()
     lastReplayMovementAt = -Infinity
-    position = game.player.position
     owed = 0
     last = 0
   }
 
   function begin() {
+    resumedContract = null
+    contractStage = 0
+    runId = crypto.randomUUID()
+    checkpointClock = -1
+    checkpoint = null
+    clearCheckpoint(sessionStorage)
     runSeed = huntSession.seedForAttempt(
       activeContract.seed,
       campaign.contracts[selectedContract]?.attempts ?? 0,
     )
-    world = {
-      ...world,
-      environment: activeContract.environment,
-      durationSeconds: activeContract.durationSeconds,
-    }
-    game = freshGame()
-    position = game.player.position
+    selectTerrain(activeContract.terrainSequence[0])
     replay = newReplay()
     lastReplayMovementAt = -Infinity
     briefed = true
+    persistRun()
   }
 
   function newReplay() {
@@ -689,17 +663,15 @@
     {position}
     {heading}
     currentSpaceId={currentSpace?.id ?? null}
-    {decks}
-    {crossings}
-    {nameOf}
+    marker={markedRoom && graph.centers.get(markedRoom)
+      ? { at: graph.centers.get(markedRoom)!, label: roomName(markedRoom) }
+      : undefined}
   />
   <HuntAudioControl locale={$locale} />
   <div class="sr-only" aria-live="polite" aria-atomic="true">
     {strikeNotice}
     {#if finished}
-      {$t.hunt.outcome[
-        game.outcome === 'playing' || game.outcome === 'contact' ? 'timeUp' : game.outcome
-      ]}
+      {huntVerdict(game.outcome, $locale === 'fr')}
     {:else if inDuel}
       {$t.hunt.duel.title}
     {:else}
@@ -710,6 +682,7 @@
   </div>
   <HuntScene
     active={briefed}
+    lighting={activeContract.environment.lighting}
     duelling={Boolean(game.duel)}
     {ship}
     bind:tierId
@@ -717,6 +690,11 @@
     bind:heading
     bind:currentSpace
     bind:engaged
+    bind:unavailable
+    {onWalkPose}
+    bind:jumpTo
+    bind:jumpAt
+    bind:jumpHeading
     seated={duelSeat}
     world={hatsuPresentation.world}
     tint={hatsuPresentation.tint}
@@ -731,7 +709,7 @@
     modeKeyboard
     onHatsu={useHuntHatsu}
     hatsuAllowedInZetsu={game.hatsu.id === 'parallel-future'}
-    extras={figures}
+    extras={[...figures, ...huntEntraves(game, plan)]}
     touchLabels={{ move: $t.tour.touch.move, cast: $t.tour.touch.cast }}
     soundLabels={{ silence: $t.tour.sound.silence, restore: $t.tour.sound.restore }}
     loadingLabel={$t.tour.loading}
@@ -742,34 +720,20 @@
     <NenVeil {cues} {calm} />
   {/if}
 
-  {#if briefed && !finished && !inDuel}
-    <div
-      class="pointer-events-none absolute right-3 top-14 z-10 grid w-[min(19rem,calc(100%-5.5rem))] gap-2"
-    >
-      <HuntHud
-        pool={game.duel ? game.duel.player.pool : game.ledger.pool}
-        feedback={game.feedback}
-        reading={{
-          nen: game.player.nen,
-          roomName: roomName(game.player.spaceId),
-          targetName: roomName(game.targetSpaceId),
-          entraves: liveOf(game.ledger.placements).length,
-          heading: game.player.heading,
-          hatsu: hatsuReading,
-        }}
-        labels={{ hud: $t.hunt.hud, feel: $t.hunt.feel }}
-      />
-      {#if !tutorialDismissed && lesson !== 'done'}
-        <HuntTutorial
-          step={lesson}
-          labels={tutorialMessages($locale)}
-          onDismiss={() => (tutorialDismissed = true)}
-        />
-      {/if}
-    </div>
+  {#if briefed && !finished && !unavailable && !inDuel}
+    <HuntExplorationHud
+      {game}
+      contract={activeContract}
+      stage={contractStage}
+      objectives={objectives.objectives}
+      {markedRoom}
+      {roomName}
+      onDiversion={() => send({ type: 'DIVERT' })}
+      onHelp={openManual}
+    />
   {/if}
 
-  {#if briefed && !inDuel && !finished}
+  {#if briefed && !inDuel && !finished && !unavailable}
     <HuntActions
       {canLay}
       {canTake}
@@ -787,6 +751,11 @@
       duel={game.duel!}
       labels={$t.hunt.duel}
       canRecover={canTake}
+      auraLabels={$t.hunt.hud}
+      remaining={activeContract.durationSeconds - game.clock}
+      clockLabel={$locale === 'fr' ? 'Temps restant' : 'Time remaining'}
+      helpLabel={$locale === 'fr' ? 'Aide et pause' : 'Help and pause'}
+      onHelp={openManual}
       onGuard={(zone) => duel({ type: 'RYU', side: 'player', setting: { guard: zone } })}
       onRyu={(attack) => duel({ type: 'RYU', side: 'player', setting: { attack } })}
       onGyo={() => duel({ type: 'GYO', side: 'player', on: !game.duel!.player.gyo })}
@@ -795,48 +764,40 @@
       onKo={() => strike()}
       onBreakAway={() => duel({ type: 'ZETSU', on: !game.duel!.player.zetsu })}
       onRecover={() => send({ type: 'TAKE_IN_DUEL' })}
-      arenaLabel={$locale === 'fr' ? 'Continuer dans Arena' : 'Continue in Arena'}
-      onArena={continueInArena}
     />
   {/if}
 
-  {#if !engaged && !inDuel && !finished}
+  {#if briefed && !engaged && !inDuel && !finished && !unavailable}
     <p class="pointer-events-none absolute inset-x-0 top-8 text-center text-sm text-white/70">
       {$t.hunt.enter}
     </p>
   {/if}
 
-  {#if finished}
-    <div class="absolute inset-0 overflow-y-auto bg-black/95">
-      <Debrief
-        report={{
-          outcome: game.outcome,
-          clock: game.clock,
-          log: game.log,
-          playerPool: game.ledger.pool,
-          hunterPool: game.hunter.pool,
-          laid: game.ledger.placements.length,
-          sprung: game.ledger.placements.filter((placement) => placement.state === 'sprung').length,
-          recovered: game.ledger.placements.filter((placement) => placement.state === 'recovered')
-            .length,
-          roomName,
-          arena,
+  {#if briefed && unavailable}
+    <div class="absolute inset-0 z-[60] grid place-content-center gap-4 bg-black p-6 text-center">
+      <p role="alert">{$t.tour.unsupported}</p>
+      <button
+        class="rounded border border-white/40 px-4 py-2"
+        onclick={() => {
+          briefed = false
+          unavailable = false
         }}
-        labels={$t.hunt.debrief}
-        trajectoryLabels={debriefMessages($locale)}
-        outcomeLabel={$t.hunt.outcome[
-          game.outcome === 'playing' || game.outcome === 'contact' ? 'timeUp' : game.outcome
-        ]}
-      />
-      <div class="pb-16 text-center">
-        <button
-          class="rounded border border-white/25 px-6 py-2 text-sm uppercase tracking-widest text-white/80 transition hover:border-white/60 hover:text-white"
-          onclick={again}
-        >
-          {$t.hunt.debrief.again}
-        </button>
-      </div>
+      >
+        {$locale === 'fr' ? 'Retour au briefing' : 'Back to briefing'}
+      </button>
     </div>
+  {/if}
+
+  {#if finished}
+    <HuntResult
+      {game}
+      contract={activeContract}
+      stage={contractStage}
+      objectives={objectives.objectives}
+      roomName={(id) => nameForDeck(id ? ship.spaces.get(id) : undefined)}
+      onAgain={again}
+      onBriefing={() => (briefed = false)}
+    />
   {/if}
 
   {#if !briefed}
@@ -847,10 +808,8 @@
       hunterProfiles={availableHunterProfiles}
       {selectedHunter}
       hunterLabels={hunterProfileMessages($locale)}
-      terrains={availableTerrains}
-      {selectedTerrain}
-      terrainLabel={terrainMessages($locale).choose}
       {contracts}
+      {practice}
       {selectedContract}
       contractLabel={contractMessages($locale).choose}
       {selectedVow}
@@ -863,13 +822,15 @@
         selectedHunter = id
         game = freshGame()
       }}
-      onSelectTerrain={selectTerrain}
       onSelectContract={selectContract}
       onSelectVow={(vow) => {
         selectedVow = vow
         game = freshGame()
       }}
       onBegin={begin}
+      onResume={checkpoint ? resume : undefined}
+      {importError}
+      ready={briefingReady}
     />
   {/if}
 
@@ -877,8 +838,8 @@
     open={manualOpen}
     title="Hunt Mode"
     titleFr="Mode Hunt"
-    objective="Reach the marked room before the hunter reaches you. One aura pool pays for En, entraves and the duel."
-    objectiveFr="Atteignez la pièce marquée avant que le chasseur ne vous atteigne. Une seule réserve d'aura paie En, les entraves et le duel."
+    objective={activeContract.description.en}
+    objectiveFr={activeContract.description.fr}
     controls={HUNT_MANUAL_CONTROLS}
     onClose={() => (manualOpen = false)}
   />

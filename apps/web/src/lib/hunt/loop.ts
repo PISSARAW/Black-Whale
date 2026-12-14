@@ -18,17 +18,17 @@ import type { Vec2 } from '../tour/types'
 import type { Arena } from './arena'
 import type { NavGraph } from './navmesh'
 import { regenerate } from './aura'
-import { fade, HEARING_RANGE, ring, senseAround, THROUGH_A_WALL } from './feedback'
+import { withAuraSpend } from './auraSpend'
+import { fade, ring } from './feedback'
+import { contactGap, discoveredTrail, hunterPercept, playerPerception } from './perception'
 import { EN_COST, sweepEn, type EnSweep } from './nen/en'
 import { entravesUnderfoot, springEntraves } from './nen/entrave'
 import { markSeen, type Ledger } from './nen/placed'
 import { inspectRoom, INSPECT_COST } from './hunter/inspect'
 import { updateHunter, type HunterIntents, type HunterState } from './hunter/patrol'
-import { updateBelief, type Percept } from './hunter/belief'
-import { playHunter } from './hunter/duel'
-import { duelReducer } from './duel/reducer'
+import { updateBelief } from './hunter/belief'
 import { openDuel } from './duel/inherit'
-import { GAME_LENGTH, isOver, judgeHunt, type HuntOutcome } from './outcome'
+import { isOver, judgeHunt, type HuntOutcome } from './outcome'
 import { record, type TelemetryEvent } from './telemetry'
 import type { HuntState } from './state'
 import { tickHatsu } from './hatsu'
@@ -37,13 +37,16 @@ import {
   environmentModifiers,
   graphWithSeals,
   NORMAL_ENVIRONMENT,
+  wallsForSeals,
 } from './environment'
 import type { ContractEnvironment } from './contracts/types'
 import { strategicPlanner } from './hunter/strategy'
-import { tickRen, wound, type WoundedLimb } from './nen/advanced'
+import { capabilitiesOf, tickExplorationNen } from './nen/advanced'
 import { hunterProfile } from './hunter/profiles'
 import { appendTrace } from './traces'
 import { reactToTrace } from './social'
+import { royalExit } from './royalCrossing'
+import { advanceDuel } from './advanceDuel'
 
 export const HUNT_TICK_RATE = 60
 export const HUNT_DT = 1 / HUNT_TICK_RATE
@@ -54,24 +57,29 @@ export interface HuntWorld {
   graph: NavGraph
   environment?: ContractEnvironment
   durationSeconds?: number
+  contactWarningSeconds?: number
+  royalPatrol?: true
 }
 
 export function updateHunt(state: HuntState, world: HuntWorld): HuntState {
   if (state.outcome !== 'playing' && state.outcome !== 'contact') return state
-  if (state.duel) return advanceDuel(state, world.dt, world.durationSeconds ?? GAME_LENGTH)
+  if (state.duel) return advanceDuel(state, world)
 
   const breathing = breathe(state, world.dt)
-  const ren = tickRen(state.advancedNen, breathing.pool, world.dt)
-  const ticked = {
-    ...state,
-    clock: state.clock + world.dt,
-    ledger: { ...breathing, pool: ren.pool },
-    advancedNen: ren.state,
-    hatsu: tickHatsu(state.hatsu, world.dt),
-  }
-  const moved = advanceHunter(ticked, world)
-  const sprung = springUnderHunter(moved)
-  return conclude(sprung, world)
+  const ren = tickExplorationNen(state.advancedNen, breathing.pool, world.dt)
+  const ticked = withAuraSpend(
+    {
+      ...state,
+      clock: state.clock + world.dt,
+      ledger: { ...breathing, pool: ren.pool },
+      advancedNen: ren.state,
+      hatsu: tickHatsu(state.hatsu, world.dt),
+    },
+    breathing.pool.available - ren.pool.available,
+    0,
+  )
+  const moved = ticked.hunter.neutralized ? ticked : advanceHunter(ticked, world)
+  return conclude(springUnderHunter(moved), world, state.hunter)
 }
 
 /** Regeneration, at a standstill only, up to the ceiling the placements leave. */
@@ -87,8 +95,19 @@ function advanceHunter(state: HuntState, world: HuntWorld): HuntState {
   const strategic = executeStrategicSeal(state, world)
   const environment = world.environment ?? NORMAL_ENVIRONMENT
   const graph = graphWithSeals(world.graph, strategic.sealedExits)
-  const heard = overheard(strategic, graph, environment)
-  const { hunter, intents } = updateHunter(strategic.hunter, { ...world, graph, percept: heard })
+  const barriers = wallsForSeals(world.arena.doorways, strategic.sealedExits)
+  const percept = hunterPercept(strategic, {
+    graph,
+    environment,
+    walls: [...world.arena.walls, ...barriers],
+  })
+  const { hunter, intents, auraSpent } = updateHunter(strategic.hunter, {
+    ...world,
+    graph,
+    percept,
+    barriers,
+    blockedKey: strategic.sealedExits.length,
+  })
 
   const movedLog =
     hunter.spaceId && hunter.spaceId !== state.hunter.spaceId
@@ -113,20 +132,30 @@ function advanceHunter(state: HuntState, world: HuntWorld): HuntState {
       : null
   const traces = hunterTrace ? appendTrace(strategic.traces, hunterTrace) : strategic.traces
   const social = hunterTrace ? reactToTrace(strategic.social, hunterTrace) : strategic.social
+  const trail = discoveredTrail(strategic, hunter)
+  const misdirections = trail
+    ? [...(strategic.misdirections ?? []), trail]
+    : strategic.misdirections
   const lostTrail =
-    strategic.hunter.belief.at && !hunter.belief.at
+    trail || (strategic.hunter.belief.at && !hunter.belief.at)
       ? record(movedLog, strategic.clock, {
           actor: 'hunter',
           kind: 'lostTheTrail',
+          confirmedTrail: Boolean(trail),
           where: strategic.hunter.belief.spaceId,
         })
       : movedLog
   const swept = resolveSweep(
-    { ...strategic, hunter, traces, social, log: lostTrail },
+    { ...strategic, hunter, traces, social, misdirections, log: lostTrail },
     intents,
     graph,
   )
-  return resolveInspection(swept, intents, environment)
+  const inspected = resolveInspection(swept, intents, environment)
+  return withAuraSpend(
+    inspected,
+    0,
+    auraSpent + hunter.pool.available - inspected.hunter.pool.available,
+  )
 }
 
 function executeStrategicSeal(state: HuntState, world: HuntWorld): HuntState {
@@ -164,29 +193,6 @@ function executeStrategicSeal(state: HuntState, world: HuntWorld): HuntState {
       kind: 'sealedExit',
       where: spaceId,
     }),
-  }
-}
-
-/** Footsteps carrying into the hunter's ear — a bearing, never a position. */
-function overheard(
-  state: HuntState,
-  graph: NavGraph,
-  environment: ContractEnvironment,
-): Percept | null {
-  if (state.player.atRest) return null
-  const reach = earshotBetween(state.player.spaceId, state.hunter.spaceId, graph)
-  if (reach === 'apart') return null
-
-  const gap = distance(state.player.position, state.hunter.position)
-  const hearingRange = HEARING_RANGE * environmentModifiers(environment).hearing
-  const nearness = Math.max(0, 1 - gap / hearingRange) * (reach === 'adjacent' ? THROUGH_A_WALL : 1)
-  if (nearness <= 0.15) return null
-
-  return {
-    kind: 'sound',
-    at: vagueLocation(state.player.spaceId, state.player.position, graph),
-    spaceId: state.player.spaceId,
-    sharp: false,
   }
 }
 
@@ -308,58 +314,64 @@ function springUnderHunter(state: HuntState): HuntState {
     position: state.hunter.position,
     spaceId: state.hunter.spaceId,
   })
-  if (caught.length === 0) return state
+  if (caught.length === 0 || state.hunter.neutralized) return state
 
   const { ledger, hold } = springEntraves(state.ledger, caught)
-  return {
-    ...state,
-    ledger,
-    hunter: { ...state.hunter, held: hold },
-    echoes: ring(state.echoes, { sprung: true }),
-    log: record(state.log, state.clock, {
-      actor: 'hunter',
-      kind: 'sprungEntrave',
-      where: state.hunter.spaceId,
-    }),
-  }
-}
-
-/** Feedback, then the verdict, then — on contact — the junction. */
-function conclude(state: HuntState, world: HuntWorld): HuntState {
-  const echoes = fade(state.echoes, world.dt)
-  const sensed = { ...state, echoes, feedback: senseFor({ ...state, echoes }, world.graph) }
-  const outcome = judgeHunt({
-    clock: sensed.clock,
-    durationSeconds: world.durationSeconds,
-    gap: distance(sensed.player.position, sensed.hunter.position),
-    playerSpaceId: sensed.player.spaceId,
-    targetSpaceId: sensed.targetSpaceId,
-    hunterSpent: sensed.hunter.pool.available <= 0,
-    hunterHeld: sensed.hunter.held > 0,
-  })
-
-  if (outcome !== 'contact') return { ...sensed, outcome }
-  return handOver({ ...sensed, outcome })
-}
-
-function senseFor(state: HuntState, graph: NavGraph) {
-  return senseAround(
+  return withAuraSpend(
     {
-      at: state.player.position,
-      hunterAt: state.hunter.position,
-      earshot: earshotBetween(state.player.spaceId, state.hunter.spaceId, graph),
+      ...state,
+      ledger,
+      hunter: { ...state.hunter, held: hold },
+      echoes: ring(state.echoes, { sprung: true }),
+      log: record(state.log, state.clock, {
+        actor: 'hunter',
+        kind: 'sprungEntrave',
+        where: state.hunter.spaceId,
+      }),
     },
-    state.echoes,
+    state.ledger.pool.committed - ledger.pool.committed,
+    0,
   )
 }
 
+/** Feedback, then the verdict, then — on contact — the junction. */
+function conclude(state: HuntState, world: HuntWorld, previous: HunterState): HuntState {
+  const echoes = fade(state.echoes, world.dt)
+  const graph = graphWithSeals(world.graph, state.sealedExits)
+  const walls = [...world.arena.walls, ...wallsForSeals(world.arena.doorways, state.sealedExits)]
+  const feedback = playerPerception(
+    { ...state, echoes },
+    { graph, walls, environment: world.environment ?? NORMAL_ENVIRONMENT },
+    previous,
+  )
+  const gap = contactGap(state, walls)
+  const threshold = world.contactWarningSeconds ?? 0
+  const contactPressure =
+    Number.isFinite(gap) && threshold > 0 ? (state.contactPressure ?? 0) + world.dt : 0
+  const sensed = { ...state, echoes, feedback, contactPressure }
+  const outcome = judgeHunt({
+    clock: sensed.clock,
+    durationSeconds: world.durationSeconds,
+    gap: contactPressure + 1e-8 >= threshold ? gap : Infinity,
+    playerSpaceId: sensed.player.spaceId,
+    targetSpaceId: royalExit(sensed, graph),
+    hunterSpent: sensed.hunter.pool.available <= 0,
+    hunterHeld: !sensed.hunter.neutralized && sensed.hunter.held > 0,
+  })
+
+  if (outcome !== 'contact') return { ...sensed, outcome }
+  return handOver({ ...sensed, outcome }, world.royalPatrol)
+}
+
 /** The junction: the duel opens with what the hunt left, in the room it left it in. */
-function handOver(state: HuntState): HuntState {
+function handOver(state: HuntState, royalPatrol?: true): HuntState {
   const junction = openDuel(state.ledger, {
     hunterPool: state.hunter.pool,
     hunterHeld: state.hunter.held,
     spaceId: state.player.spaceId,
     playerPosition: state.player.position,
+    playerHidden: state.player.nen === 'zetsu',
+    hunterAt: state.hunter,
     seed: state.hunter.rng.seed,
   })
 
@@ -371,7 +383,9 @@ function handOver(state: HuntState): HuntState {
 
   return {
     ...state,
-    duel: junction.duel,
+    contactPressure: 0,
+    duel: { ...junction.duel, escapeAllowed: capabilitiesOf(state.advancedNen).canBreakAway },
+    duelOpenedAt: royalPatrol ? state.clock : undefined,
     ledger: junction.ledger,
     log: junction.sprung.reduce(
       (log, placement) =>
@@ -385,89 +399,8 @@ function handOver(state: HuntState): HuntState {
   }
 }
 
-/**
- * The duel's own tick. Breaking away hands the game back to the hunt with the
- * reservoir the duel left, which is the point of a rupture: it is a retreat,
- * not a reset.
- */
-function advanceDuel(state: HuntState, dt: number, durationSeconds: number): HuntState {
-  const duel = playHunter(duelReducer(state.duel!, { type: 'TICK', dt }), dt)
-  const carried = { ...state, clock: state.clock + dt, duel }
-
-  // The ten minutes do not stop for the contact. The duel happens inside the
-  // game rather than beside it, and a standoff neither duellist has a reason to
-  // leave still costs the player the only thing they were ever playing for —
-  // the room they have not reached. Without this the clock was suspended the
-  // moment the two of them met, and a player content to cover could stand there
-  // for the rest of time.
-  if (carried.clock >= durationSeconds) {
-    return {
-      ...carried,
-      outcome: 'timeUp',
-      log: record(carried.log, carried.clock, {
-        actor: 'player',
-        kind: 'duelClosed',
-        where: duel.spaceId,
-      }),
-    }
-  }
-
-  if (duel.outcome === 'playing') return carried
-  if (duel.outcome === 'broke') return backToTheHunt(carried)
-  const advancedNen =
-    duel.outcome === 'lost'
-      ? wound(carried.advancedNen, woundFor(duel.rng.seed))
-      : carried.advancedNen
-  return {
-    ...carried,
-    advancedNen,
-    outcome: duel.outcome === 'won' ? 'eliminated' : 'caught',
-    log: record(carried.log, carried.clock, {
-      actor: 'player',
-      kind: 'duelClosed',
-      where: duel.spaceId,
-    }),
-  }
-}
-
 function vagueLocation(spaceId: string | null, fallback: Vec2, graph: NavGraph): Vec2 {
   return (spaceId && graph.centers.get(spaceId)) || fallback
-}
-
-const WOUNDS: readonly WoundedLimb[] = ['left-arm', 'right-arm', 'left-leg', 'right-leg']
-
-function woundFor(seed: number): WoundedLimb {
-  return WOUNDS[Math.abs(seed) % WOUNDS.length]
-}
-
-function backToTheHunt(state: HuntState): HuntState {
-  const duel = state.duel!
-  return {
-    ...state,
-    duel: null,
-    outcome: 'playing',
-    ledger: { ...state.ledger, pool: duel.player.pool },
-    hunter: { ...state.hunter, pool: duel.hunter.pool, held: duel.hunter.held },
-    log: record(state.log, state.clock, {
-      actor: 'player',
-      kind: 'duelClosed',
-      where: duel.spaceId,
-    }),
-  }
-}
-
-function earshotBetween(
-  playerSpace: string | null,
-  hunterSpace: string | null,
-  graph: NavGraph,
-): 'same' | 'adjacent' | 'apart' {
-  if (!playerSpace || !hunterSpace) return 'apart'
-  if (playerSpace === hunterSpace) return 'same'
-  return graph.edges.get(playerSpace)?.includes(hunterSpace) ? 'adjacent' : 'apart'
-}
-
-function distance(a: Vec2, b: Vec2): number {
-  return Math.hypot(a[0] - b[0], a[1] - b[1])
 }
 
 /**

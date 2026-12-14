@@ -36,5 +36,7 @@ describe('run explanation', () => {
 
   it('identifies a contact reached without preparation', () => {
     expect(explainRun(baseline)).toContain('unprepared')
+    expect(explainRun({ ...baseline, outcome: 'reached' })).not.toContain('unprepared')
+    expect(explainRun({ ...baseline, contacts: 1, falseTrails: 1 })).not.toContain('unprepared')
   })
 })

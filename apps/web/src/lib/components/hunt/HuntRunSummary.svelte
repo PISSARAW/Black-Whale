@@ -8,6 +8,8 @@
     log: TelemetryEvent[]
     clock: number
     outcome: HuntOutcome
+    spent?: { player: number; hunter: number }
+    falseTrails?: number
     labels: {
       title: string
       metrics: string
@@ -19,8 +21,14 @@
     }
   }
 
-  let { log, clock, outcome, labels }: Props = $props()
-  let metrics = $derived(measureRun(log, clock, outcome))
+  let { log, clock, outcome, labels, spent, falseTrails }: Props = $props()
+  let measured = $derived(measureRun(log, clock, outcome))
+  let metrics = $derived({
+    ...measured,
+    falseTrails: falseTrails ?? measured.falseTrails,
+    playerAuraSpent: spent?.player ?? measured.playerAuraSpent,
+    hunterAuraSpent: spent?.hunter ?? measured.hunterAuraSpent,
+  })
   let insights = $derived(explainRun(metrics))
 </script>
 

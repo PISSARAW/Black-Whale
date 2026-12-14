@@ -71,8 +71,10 @@
   <AuraGauge {pool} zetsu={reading.nen === 'zetsu'} labels={labels.hud} />
 
   <dl class="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 text-xs">
-    <dt class="mode-hud-label">{labels.hud.target}</dt>
-    <dd class="break-words text-right">{reading.targetName}</dd>
+    {#if reading.targetName}
+      <dt class="mode-hud-label">{labels.hud.target}</dt>
+      <dd class="break-words text-right">{reading.targetName}</dd>
+    {/if}
     <dt class="mode-hud-label">{labels.hud.entraves}</dt>
     <dd class="mode-hud-value text-right">{reading.entraves}</dd>
   </dl>

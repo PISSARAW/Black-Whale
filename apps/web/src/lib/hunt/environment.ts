@@ -48,6 +48,7 @@ export function canSeeAtDistance(environment: ContractEnvironment, check: HuntSi
 }
 
 export function graphWithSeals(graph: NavGraph, seals: readonly SealedExit[]): NavGraph {
+  if (!seals.length) return graph
   const blocked = new Set(seals.map((seal) => key(seal.a, seal.b)))
   return {
     ...graph,

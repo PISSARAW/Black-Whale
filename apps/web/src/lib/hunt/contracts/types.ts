@@ -5,7 +5,13 @@ import type { HunterProfileId } from '../hunter/profiles'
 export const HUNT_CONTRACT_SCHEMA_VERSION = 3 as const
 
 export type ContractObjective =
-  | { kind: 'reach'; terrain: HuntTerrainId; spaceId?: string }
+  | {
+      kind: 'reach'
+      terrain: HuntTerrainId
+      spaceId?: string
+      stage?: number
+      holdSeconds?: number
+    }
   | { kind: 'survive'; seconds: number }
   | { kind: 'misdirect'; falseTrails: number }
   | { kind: 'exhaust-hunter' }
@@ -27,6 +33,8 @@ export interface HuntContractV3 {
   hunterProfiles: HunterProfileId[]
   environment: ContractEnvironment
   durationSeconds: number
+  contactWarningSeconds?: number
+  royalPatrol?: true
   seed: number
 }
 

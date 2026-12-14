@@ -9,14 +9,23 @@ export interface GhostFrame {
   spaceId: string | null
 }
 
-export function ghostAt(replay: HuntReplayV3, at: number): GhostFrame | null {
+export function ghostAt(
+  replay: HuntReplayV3,
+  at: number,
+  location: number | { stage: number; rooms: ReadonlySet<string> } = 0,
+): GhostFrame | null {
+  if (replay.duration !== undefined && at > replay.duration) return null
+  const stage = typeof location === 'number' ? location : location.stage
   let before: { at: number; position: Vec2; heading: number; spaceId: string | null } | null = null
   let after: { at: number; position: Vec2; heading: number; spaceId: string | null } | null = null
   let nen: 'ten' | 'zetsu' = 'ten'
 
   for (const entry of replay.actions) {
     if (entry.action.type === 'ZETSU' && entry.at <= at) nen = nen === 'ten' ? 'zetsu' : 'ten'
+    if ((entry.stage ?? 0) !== stage) continue
     if (entry.action.type !== 'WALKED' || !entry.action.player.position) continue
+    const space = entry.action.player.spaceId
+    if (typeof location !== 'number' && (!space || !location.rooms.has(space))) continue
     const frame = {
       at: entry.at,
       position: entry.action.player.position as Vec2,

@@ -4,13 +4,14 @@
   import { interiorPoint } from '$lib/tour/geometry'
 
   interface Props {
+    index: number
     arena: Arena
     log: TelemetryEvent[]
     roomName: (id: string | null) => string
     labels: { title: string; player: string; hunter: string; entered: string }
   }
 
-  let { arena, log, roomName, labels }: Props = $props()
+  let { arena, log, roomName, labels, index }: Props = $props()
   const pad = 1
   let points = $derived(arena.spaces.flatMap((space) => space.footprint))
   let minX = $derived(Math.min(...points.map(([x]) => x)) - pad)
@@ -31,9 +32,12 @@
   const events = (actor: Actor) => movementsIn(log, actor)
 </script>
 
-<section class="mt-10" aria-labelledby="hunt-trajectory-title">
+<section class="mt-10" aria-labelledby={'hunt-trajectory-title-' + index}>
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <h3 id="hunt-trajectory-title" class="text-xs uppercase tracking-[0.35em] text-white/40">
+    <h3
+      id={'hunt-trajectory-title-' + index}
+      class="text-xs uppercase tracking-[0.35em] text-white/40"
+    >
       {labels.title}
     </h3>
     <div class="flex gap-4 text-xs text-white/55" aria-hidden="true">
@@ -46,9 +50,9 @@
     class="mt-4 max-h-72 w-full rounded-xl border border-white/10 bg-white/[0.025] p-3"
     viewBox={`${minX} ${minZ} ${width} ${height}`}
     role="img"
-    aria-labelledby="hunt-trajectory-title hunt-trajectory-description"
+    aria-labelledby={'hunt-trajectory-title-' + index + ' hunt-trajectory-description-' + index}
   >
-    <desc id="hunt-trajectory-description">
+    <desc id={'hunt-trajectory-description-' + index}>
       {labels.player}: {events('player')
         .map((event) => roomName(event.where))
         .join(', ')}.

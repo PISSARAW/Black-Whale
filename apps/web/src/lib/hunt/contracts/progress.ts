@@ -10,6 +10,10 @@ export interface ContractStanding {
   outcome: HuntOutcome
   hunterAura: number
   log: readonly TelemetryEvent[]
+  misdirections?: number
+  acquired?: readonly number[]
+  stage?: number
+  observations?: readonly number[]
 }
 
 export interface ObjectiveProgress {
@@ -29,7 +33,12 @@ export function contractProgress(
   contract: HuntContractV3,
   standing: ContractStanding,
 ): ContractProgress {
-  const objectives = contract.objectives.map((objective) => progressOf(objective, standing))
+  const objectives = contract.objectives.map((objective, index) => {
+    const progress = progressOf(objective, standing, index)
+    return standing.acquired?.includes(index)
+      ? { ...progress, complete: true, current: progress.target }
+      : progress
+  })
   const terminalLoss = standing.outcome === 'caught' || standing.outcome === 'timeUp'
   return {
     objectives,
@@ -38,10 +47,25 @@ export function contractProgress(
   }
 }
 
-function progressOf(objective: ContractObjective, standing: ContractStanding): ObjectiveProgress {
+function progressOf(
+  objective: ContractObjective,
+  standing: ContractStanding,
+  index: number,
+): ObjectiveProgress {
   switch (objective.kind) {
     case 'reach': {
-      const terrainReached = standing.terrain === objective.terrain
+      if (objective.holdSeconds !== undefined) {
+        const current = Math.min(objective.holdSeconds, standing.observations?.[index] ?? 0)
+        return {
+          objective,
+          complete: current + 1e-8 >= objective.holdSeconds,
+          current,
+          target: objective.holdSeconds,
+        }
+      }
+      const terrainReached =
+        standing.terrain === objective.terrain &&
+        (objective.stage === undefined || objective.stage === standing.stage)
       const roomReached = !objective.spaceId || standing.spaceId === objective.spaceId
       return {
         objective,
@@ -54,13 +78,13 @@ function progressOf(objective: ContractObjective, standing: ContractStanding): O
       const current = Math.min(objective.seconds, standing.clock)
       return {
         objective,
-        complete: current >= objective.seconds,
+        complete: current + 1e-8 >= objective.seconds,
         current,
         target: objective.seconds,
       }
     }
     case 'misdirect': {
-      const current = countOf(standing.log, 'lostTheTrail')
+      const current = standing.misdirections ?? countOf(standing.log, 'lostTheTrail')
       return {
         objective,
         complete: current >= objective.falseTrails,

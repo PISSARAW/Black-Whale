@@ -18,7 +18,7 @@ import type { Vec2 } from '../../tour/types'
 import { commit, forfeit, release, type AuraPool } from '../aura'
 import type { HuntTerrainId } from '../arena'
 
-export type PlacementState = 'set' | 'sprung' | 'recovered'
+export type PlacementState = 'set' | 'sprung' | 'recovered' | 'abandoned'
 
 export interface Placement {
   id: string

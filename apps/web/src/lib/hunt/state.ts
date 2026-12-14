@@ -14,10 +14,10 @@
  * second game handed the first one's numbers.
  */
 import type { Vec2 } from '../tour/types'
-import { fullPool, MAX_AURA, type AuraPool } from './aura'
+import { fullPool, type AuraPool } from './aura'
 import { noEchoes, quietFeedback, ring, type Echoes, type HuntFeedback } from './feedback'
 import { initialHunterState, type HunterState } from './hunter/patrol'
-import { EN_COST, sweepEn, type EnSweep } from './nen/en'
+import { EN_COST, EN_RADIUS, sweepEn, type EnSweep } from './nen/en'
 import { ENTRAVE_COST } from './nen/entrave'
 import { placeAura, recoverAura, type Ledger } from './nen/placed'
 import { toggled, type NenState } from './nen/states'
@@ -29,7 +29,7 @@ import type { DuelState } from './duel/state'
 import type { HunterProfileId } from './hunter/profiles'
 import type { SealedExit } from './environment'
 import type { HuntTerrainId } from './arena'
-import { appendTrace, dowsingTrace, type HuntTrace } from './traces'
+import { appendTrace, type HuntTrace } from './traces'
 import { updateBelief } from './hunter/belief'
 import { initialHuntSocial, reactToTrace, type HuntSocialState, type HuntWitness } from './social'
 import {
@@ -52,12 +52,15 @@ import {
 import {
   DEFAULT_HUNT_HATSU,
   initialHatsu,
-  openFuture,
-  readDowsing,
   type HuntHatsuId,
   type HuntHatsuState,
 } from './hatsu'
 import type { ArenaHandoffResult } from '../arena/bridge'
+import { accountAction } from './auraSpend'
+import { resolveArenaDuel } from './arenaOutcome'
+import { useHatsu } from './useHatsu'
+import { prepareDiversion } from './royalCrossing'
+export { resolveArenaDuel } from './arenaOutcome'
 
 export interface PlayerState {
   position: Vec2
@@ -66,6 +69,7 @@ export interface PlayerState {
   nen: NenState
   /** Standing still is the only thing that regenerates, so it is state. */
   atRest: boolean
+  running?: boolean
 }
 
 export interface HuntState {
@@ -92,18 +96,28 @@ export interface HuntState {
   traces: HuntTrace[]
   social: HuntSocialState
   hatsuIntel: HuntHatsuIntel
+  misdirections?: string[]
+  objectivesAcquired?: number[]
+  observations?: number[]
+  diversionAt?: number
+  contactPressure?: number
+  contactProtectedUntil?: number
+  duelOpenedAt?: number
+  auraSpent?: { player: number; hunter: number }
 }
 
 export type HuntAction =
   | { type: 'WALKED'; player: Partial<PlayerState> }
-  | { type: 'SWEEP' }
+  | { type: 'SWEEP'; radius?: number }
   | { type: 'ZETSU' }
   | { type: 'LAY' }
   | { type: 'TAKE' }
   | { type: 'DUEL'; action: DuelAction }
   | { type: 'TAKE_IN_DUEL' }
   | { type: 'HATSU' }
+  | { type: 'DIVERT' }
   | { type: 'REN' }
+  | { type: 'GYO'; on: boolean }
   | { type: 'SHU'; itemId: string; on?: boolean }
   | { type: 'VOW'; vow: HuntVow }
   | { type: 'WOUND'; limb: WoundedLimb }
@@ -156,6 +170,10 @@ export function initialHuntState(setup: HuntSetup): HuntState {
 }
 
 export function huntReducer(state: HuntState, action: HuntAction): HuntState {
+  return accountAction(state, reduceHuntAction(state, action), action)
+}
+
+function reduceHuntAction(state: HuntState, action: HuntAction): HuntState {
   switch (action.type) {
     case 'WALKED':
       return {
@@ -187,7 +205,7 @@ export function huntReducer(state: HuntState, action: HuntAction): HuntState {
             : state.hatsu,
       }
     case 'SWEEP':
-      return sweep(state)
+      return sweep(state, action.radius)
     case 'ZETSU':
       return changeNen(state)
     case 'LAY':
@@ -205,15 +223,24 @@ export function huntReducer(state: HuntState, action: HuntAction): HuntState {
       ) {
         return state
       }
-      return state.duel ? { ...state, duel: duelReducer(state.duel, action.action) } : state
+      return performDuelAction(state, action.action)
     case 'TAKE_IN_DUEL':
       return takeInDuel(state)
     case 'HATSU':
       return useHatsu(state)
+    case 'DIVERT':
+      return prepareDiversion(state)
     case 'REN':
-      return { ...state, advancedNen: toggleRen(state.advancedNen) }
+      return state.player.nen === 'ten'
+        ? { ...state, advancedNen: toggleRen(state.advancedNen) }
+        : state
+    case 'GYO':
+      return state.player.nen !== 'zetsu'
+        ? { ...state, advancedNen: { ...state.advancedNen, gyo: action.on } }
+        : state
     case 'SHU': {
-      if (!capabilitiesOf(state.advancedNen).canUseTwoHands) return state
+      if (state.player.nen === 'zetsu' || !capabilitiesOf(state.advancedNen).canUseTwoHands)
+        return state
       const result = applyShu(state.advancedNen, state.ledger.pool, action)
       return {
         ...state,
@@ -234,60 +261,24 @@ export function huntReducer(state: HuntState, action: HuntAction): HuntState {
   }
 }
 
-const ARENA_WOUNDS: readonly WoundedLimb[] = ['left-arm', 'right-arm', 'left-leg', 'right-leg']
-
-/** Closes a Hunt contact resolved by Arena while preserving Hunt's one-reservoir rules. */
-export function resolveArenaDuel(
-  state: HuntState,
-  result: ArenaHandoffResult,
-  durationSeconds: number,
-): HuntState {
-  if (!state.duel || state.duel.outcome !== 'playing') return state
-
-  const clock = state.clock + Math.max(0, result.elapsedSeconds)
-  const playerPool = {
-    ...state.duel.player.pool,
-    available: Math.min(
-      Math.max(0, MAX_AURA - state.duel.player.pool.committed),
-      Math.max(0, result.playerAura),
-    ),
-  }
-  const hunterPool = {
-    ...state.duel.hunter.pool,
-    available: Math.min(MAX_AURA, Math.max(0, result.opponentAura)),
-  }
-  const timedOut = clock >= durationSeconds
-  const lost = !timedOut && result.outcome === 'lost'
-
-  return {
-    ...state,
-    clock,
-    duel: null,
-    ledger: { ...state.ledger, pool: playerPool },
-    hunter: { ...state.hunter, pool: hunterPool },
-    outcome: timedOut ? 'timeUp' : result.outcome === 'won' ? 'eliminated' : 'caught',
-    advancedNen: lost
-      ? wound(state.advancedNen, ARENA_WOUNDS[Math.abs(state.duel.rng.seed) % ARENA_WOUNDS.length])
-      : state.advancedNen,
-    log: record(state.log, clock, {
-      actor: 'player',
-      kind: 'duelClosed',
-      where: state.duel.spaceId,
-    }),
-  }
-}
-
 /**
  * The player's own En. It costs the same fifteen the hunter pays and it is just
  * as loud: the sweep is recorded on both journals, because the hunter feeling it
  * is the half the player does not get told about.
  */
-function sweep(state: HuntState): HuntState {
+function sweep(state: HuntState, radius?: number): HuntState {
   if (!capabilitiesOf(state.advancedNen).canSweepEn) return state
   const { pool, sweep: cast } = sweepEn(state.ledger.pool, {
     origin: state.player.position,
     caster: state.player.nen,
-    bodies: [{ id: 'hunter', position: state.hunter.position, nen: 'ten' }],
+    radius: Number.isFinite(radius) ? Math.min(50, Math.max(1, radius!)) : EN_RADIUS,
+    bodies: [
+      {
+        id: 'hunter',
+        position: state.hunter.position,
+        nen: state.hunter.pool.available > 0 ? 'ten' : 'zetsu',
+      },
+    ],
   })
   if (!cast) return state
 
@@ -309,7 +300,10 @@ function sweep(state: HuntState): HuntState {
     hunter: heardSweep(state, cast),
     // Their own sweep going out. Fifteen points leave the body whether or not
     // it finds anything, and that is worth seeing happen.
-    echoes: ring(state.echoes, { cast: true }),
+    echoes: ring(state.echoes, {
+      cast: true,
+      castResult: cast.auraRead.length ? 'aura' : cast.found.length ? 'presence' : 'empty',
+    }),
     log: record(state.log, state.clock, {
       actor: 'player',
       kind: 'sweptEn',
@@ -338,6 +332,10 @@ function changeNen(state: HuntState): HuntState {
   return {
     ...state,
     player: { ...state.player, nen },
+    advancedNen:
+      nen === 'zetsu'
+        ? { ...state.advancedNen, ren: false, gyo: false, shuItem: null }
+        : state.advancedNen,
     log: record(state.log, state.clock, {
       actor: 'player',
       kind: nen === 'zetsu' ? 'wentZetsu' : 'wentTen',
@@ -387,45 +385,8 @@ function lay(state: HuntState): HuntState {
   }
 }
 
-function useHatsu(state: HuntState): HuntState {
-  if (state.duel || state.hatsu.id === 'bungee-gum') return state
-
-  if (state.hatsu.id === 'parallel-future') {
-    if (state.player.nen !== 'zetsu') return state
-    const intended = state.hunter.path.at(-1) ?? state.hunter.belief.spaceId ?? state.hunter.spaceId
-    return withHatsuUse(state, openFuture(state.hatsu, intended))
-  }
-
-  if (state.player.nen !== 'ten' || !state.player.atRest) return state
-  return withHatsuUse(state, readDowsing(state.hatsu, directionFromDowsingEvidence(state)))
-}
-
-function withHatsuUse(state: HuntState, hatsu: HuntHatsuState): HuntState {
-  if (hatsu.uses === state.hatsu.uses) return state
-  return {
-    ...state,
-    hatsu,
-    log: record(state.log, state.clock, {
-      actor: 'player',
-      kind: 'usedHatsu',
-      where: state.player.spaceId,
-    }),
-  }
-}
-
-function directionFromDowsingEvidence(state: HuntState): Vec2 | null {
-  const trace = dowsingTrace(state.traces, { terrain: state.terrain, now: state.clock })
-  if (!trace) return null
-  const dx = trace.position[0] - state.player.position[0]
-  const dz = trace.position[1] - state.player.position[1]
-  const gap = Math.hypot(dx, dz)
-  return gap === 0 ? null : [dx / gap, dz / gap]
-}
-
 function take(state: HuntState): HuntState {
-  const reachable = state.ledger.placements.find(
-    (placement) => placement.state === 'set' && placement.spaceId === state.player.spaceId,
-  )
+  const reachable = reachableEntrave(state)
   if (!reachable) return state
 
   const { ledger, recovered } = recoverAura(state.ledger, reachable.id)
@@ -441,6 +402,16 @@ function take(state: HuntState): HuntState {
       where: recovered.spaceId,
     }),
   }
+}
+
+export function reachableEntrave(state: HuntState) {
+  const { position, spaceId } = state.player
+  return state.ledger.placements.find(
+    (placement) =>
+      placement.state === 'set' &&
+      placement.spaceId === spaceId &&
+      Math.hypot(position[0] - placement.position[0], position[1] - placement.position[1]) <= 1.4,
+  )
 }
 
 function takeInDuel(state: HuntState): HuntState {
@@ -477,4 +448,18 @@ function traceState(
   trace: HuntTrace,
 ): Pick<HuntState, 'traces' | 'social'> {
   return { traces: appendTrace(state.traces, trace), social: reactToTrace(state.social, trace) }
+}
+
+function performDuelAction(state: HuntState, action: DuelAction): HuntState {
+  if (!state.duel) return state
+  const duel = duelReducer(state.duel, action)
+  const log =
+    duel.player.zetsu === state.duel.player.zetsu
+      ? state.log
+      : record(state.log, state.clock, {
+          actor: 'player',
+          kind: duel.player.zetsu ? 'wentZetsu' : 'wentTen',
+          where: duel.spaceId,
+        })
+  return { ...state, duel, log }
 }

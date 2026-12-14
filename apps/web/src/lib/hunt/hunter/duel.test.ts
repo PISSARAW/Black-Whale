@@ -92,8 +92,8 @@ describe('a hunter the hunt has already emptied', () => {
 describe('winning without ever attacking — invariant I3', () => {
   it('is possible against a hunter the hunt left short, by holding Ken', () => {
     // His patience runs out, he closes on a Ken he cannot break, and the twenty
-    // it costs him is the last twenty he had.
-    const short = initialDuelState({ player: poolOf(100), hunter: poolOf(20), seed: 3 })
+    // it costs him leaves too little to keep Gyo.
+    const short = initialDuelState({ player: poolOf(100), hunter: poolOf(20.05), seed: 3 })
     const guarded = duelReducer(short, { type: 'KEN', side: 'player', on: true })
     const finished = play(guarded, 90)
     expect(finished.outcome).toBe('won')

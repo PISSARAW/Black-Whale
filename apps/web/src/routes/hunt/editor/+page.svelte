@@ -1,16 +1,22 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
   import { huntContractById } from '$lib/hunt/contracts/registry'
   import { editContract, encodeContract } from '$lib/hunt/contracts/share'
-  import { link, t } from '$lib/i18n'
+  import { validateContract } from '$lib/hunt/contracts/validate'
+  import { link, locale, t } from '$lib/i18n'
 
   const template = huntContractById('royal-apartments')!
+  let ready = $state(false)
+  onMount(() => {
+    ready = true
+  })
   let title = $state('My pursuit')
   let titleFr = $state('Ma traque')
   let duration = $state(900)
   let lighting = $state<'normal' | 'low' | 'blackout'>('normal')
   let acoustics = $state<'clear' | 'reverberant' | 'masked'>('clear')
-  let sharePath = $derived.by(() => {
-    const contract = editContract(template, {
+  let contract = $derived(
+    editContract(template, {
       id: 'shared-pursuit',
       title: { en: title, fr: titleFr },
       description: {
@@ -19,16 +25,21 @@
       },
       durationSeconds: duration,
       environment: { lighting, acoustics, sealableExits: lighting === 'blackout' },
-    })
-    return $link(`/hunt?contract=${encodeURIComponent(encodeContract(contract))}`)
-  })
+    }),
+  )
+  let errors = $derived(validateContract(contract))
+  let sharePath = $derived($link('/hunt?contract=' + encodeURIComponent(encodeContract(contract))))
 </script>
 
 <svelte:head><title>{$t.hunt.editor.seoTitle}</title></svelte:head>
 <main class="archive-page">
   <section class="archive-page-heading mx-auto max-w-2xl">
     <h1 class="mt-3 text-3xl">{$t.hunt.editor.title}</h1>
-    <div class="mt-8 grid gap-5 sm:grid-cols-2">
+    <fieldset
+      disabled={!ready}
+      aria-busy={!ready}
+      class="mt-8 grid min-w-0 gap-5 border-0 p-0 sm:grid-cols-2"
+    >
       <label>{$t.hunt.editor.englishTitle}<input bind:value={title} /></label>
       <label>{$t.hunt.editor.frenchTitle}<input bind:value={titleFr} /></label>
       <label
@@ -53,11 +64,19 @@
           ><option value="masked">{$t.hunt.editor.acousticsOptions.masked}</option></select
         ></label
       >
-    </div>
-    <a
-      class="mt-8 inline-block rounded-full border border-amber-300/50 px-6 py-3 text-amber-100"
-      href={sharePath}>{$t.hunt.editor.playAndShare}</a
-    >
+    </fieldset>
+    {#if ready && errors.length}
+      <p class="mt-6 text-sm text-rose-200" role="status">
+        {$locale === 'fr'
+          ? 'Renseignez les deux titres et une durée entière entre 60 et 1 800 secondes.'
+          : 'Enter both titles and a whole duration between 60 and 1,800 seconds.'}
+      </p>
+    {:else if ready}
+      <a
+        class="mt-8 inline-block rounded-full border border-amber-300/50 px-6 py-3 text-amber-100"
+        href={sharePath}>{$t.hunt.editor.playAndShare}</a
+      >
+    {/if}
   </section>
 </main>
 

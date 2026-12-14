@@ -37,6 +37,7 @@ export interface Echoes {
   swept: number
   /** A sweep of the player's own, going out. Fifteen points leaving the body. */
   cast: number
+  castResult?: 'aura' | 'presence' | 'empty'
   sprung: number
   found: number
 }
@@ -45,7 +46,7 @@ export interface HuntFeedback {
   /** Bearing the sweep came from, as a unit vector. Null when none was felt. */
   sweptFrom: Vec2 | null
   /** Bearing and loudness of footsteps, 0 to 1. Null when nothing is audible. */
-  footsteps: { bearing: Vec2; nearness: number } | null
+  footsteps: { bearing: Vec2; nearness: number; receding?: boolean } | null
   entraveSprung: boolean
   entraveFound: boolean
 }
@@ -54,8 +55,17 @@ export interface Rang {
   /** Where a sweep the player felt came from. */
   sweptFrom?: Vec2 | null
   cast?: boolean
+  castResult?: Echoes['castResult']
   sprung?: boolean
   found?: boolean
+}
+
+export function sweepMessage(result: NonNullable<Echoes['castResult']>, fr: boolean): string {
+  if (result === 'aura')
+    return fr ? 'En · Signature d’aura détectée' : 'En · Aura signature detected'
+  if (result === 'presence')
+    return fr ? 'En · Présence sans aura détectée' : 'En · Presence without aura detected'
+  return fr ? 'En · Aucune présence détectée' : 'En · No presence detected'
 }
 
 export function noEchoes(): Echoes {
@@ -68,6 +78,9 @@ export function ring(echoes: Echoes, rang: Rang): Echoes {
     sweptFrom: rang.sweptFrom ?? echoes.sweptFrom,
     swept: rang.sweptFrom ? ECHO_LASTS : echoes.swept,
     cast: rang.cast ? ECHO_LASTS : echoes.cast,
+    ...(rang.castResult || echoes.castResult
+      ? { castResult: rang.castResult ?? echoes.castResult }
+      : {}),
     sprung: rang.sprung ? ECHO_LASTS : echoes.sprung,
     found: rang.found ? ECHO_LASTS : echoes.found,
   }
@@ -79,6 +92,7 @@ export function fade(echoes: Echoes, dt: number): Echoes {
     sweptFrom: swept > 0 ? echoes.sweptFrom : null,
     swept,
     cast: Math.max(0, echoes.cast - dt),
+    ...(echoes.cast > dt && echoes.castResult ? { castResult: echoes.castResult } : {}),
     sprung: Math.max(0, echoes.sprung - dt),
     found: Math.max(0, echoes.found - dt),
   }
@@ -91,6 +105,9 @@ export interface Sensed {
   hunterAt: Vec2
   /** How the two rooms relate: the same one, next door, or neither. */
   earshot: 'same' | 'adjacent' | 'apart'
+  moving?: boolean
+  receding?: boolean
+  hearing?: number
 }
 
 export function quietFeedback(): HuntFeedback {
@@ -120,12 +137,12 @@ function bearing(from: Vec2, to: Vec2): Vec2 | null {
 }
 
 function footstepsIn(sensed: Sensed): HuntFeedback['footsteps'] {
-  if (sensed.earshot === 'apart') return null
+  if (sensed.earshot === 'apart' || sensed.moving === false) return null
   const heading = bearing(sensed.at, sensed.hunterAt)
   if (!heading) return null
 
   const gap = Math.hypot(sensed.hunterAt[0] - sensed.at[0], sensed.hunterAt[1] - sensed.at[1])
   const muffle = sensed.earshot === 'adjacent' ? THROUGH_A_WALL : 1
-  const nearness = Math.max(0, 1 - gap / HEARING_RANGE) * muffle
-  return nearness > 0.05 ? { bearing: heading, nearness } : null
+  const nearness = Math.max(0, 1 - gap / (HEARING_RANGE * (sensed.hearing ?? 1))) * muffle
+  return nearness > 0.05 ? { bearing: heading, nearness, ...(sensed.receding ? { receding: true } : {}) } : null
 }

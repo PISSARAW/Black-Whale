@@ -34,6 +34,17 @@ export function buildNavGraph(arena: Arena): NavGraph {
   return { nodes, edges, centers }
 }
 
+export function farthestRooms(arena: Arena, graph: NavGraph) {
+  let best = { from: arena.spaces[0], to: arena.spaces[1], rooms: 0 }
+  for (const from of arena.spaces) {
+    for (const to of arena.spaces) {
+      const rooms = shortestPath(graph, from.id, to.id)?.length ?? 0
+      if (rooms > best.rooms) best = { from, to, rooms }
+    }
+  }
+  return best
+}
+
 function dist(a: Vec2, b: Vec2): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1])
 }

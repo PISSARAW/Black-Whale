@@ -1,5 +1,6 @@
 import { EMPTY_WORLD, type TourWorld } from '$lib/tour/hatsu'
-import type { TourFlash } from '$lib/tour/apparitions'
+import { floorOf, type TierPlan } from '$lib/tour/blueprint'
+import type { Apparition, TourFlash } from '$lib/tour/apparitions'
 import type { HuntState } from './state'
 import { liveOf } from './nen/placed'
 import { dowsingTrace } from './traces'
@@ -15,20 +16,41 @@ export interface HuntHatsuPresentation {
 export function presentHatsu(state: HuntState): HuntHatsuPresentation {
   const dowsing = state.hatsu.id === 'dowsing-chain' && state.hatsu.probableBearing !== null
   const clue = dowsing
-    ? dowsingTrace(state.traces, { terrain: state.terrain, now: state.clock })
+    ? (state.hatsu.dowsingSpaceId ??
+      dowsingTrace(state.traces, { terrain: state.terrain, now: state.clock })?.spaceId)
     : null
   return {
     world: {
       ...EMPTY_WORLD,
       // The Hunt player can always read their own aura placements.
       laidOpen: true,
-      gumTraps: liveOf(state.ledger.placements).map((placement) => placement.spaceId),
       holding: dowsing ? 'dowsing' : null,
-      dowsing: clue?.spaceId ?? null,
+      dowsing: state.hunter.royal ? null : (clue ?? null),
     },
     tint:
       state.hatsu.id === 'parallel-future' && state.hatsu.window > 0 ? PARALLEL_FUTURE_TINT : null,
   }
+}
+
+export function huntEntraves(state: HuntState, plan: TierPlan): Apparition[] {
+  return liveOf(state.ledger.placements).flatMap((placement) => {
+    const space = plan.spaces.find(({ id }) => id === placement.spaceId)
+    if (!space || placement.terrain !== state.terrain) return []
+    return [
+      {
+        id: 'hunt:' + placement.id,
+        kind: 'gum',
+        spaceId: space.id,
+        tierId: plan.tier.id,
+        at: placement.position,
+        y: floorOf(space, plan.tier) + 0.35,
+        size: 1.2,
+        colour: 0xff5d9c,
+        hidden: false,
+        stage: 0,
+      },
+    ]
+  })
 }
 
 /** Parallel Future is an event as well as a held tint: replay TourScene's rewind once per use. */

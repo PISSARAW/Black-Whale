@@ -16,7 +16,7 @@
  */
 import type { Vec2 } from '../../tour/types'
 
-export type PerceptKind = 'en' | 'sound' | 'entrave'
+export type PerceptKind = 'en' | 'sound' | 'entrave' | 'sight'
 
 export interface Percept {
   kind: PerceptKind
@@ -24,6 +24,7 @@ export interface Percept {
   spaceId: string | null
   /** How sharp the reading is. An En sweep is exact; a footstep is a direction. */
   sharp: boolean
+  trailId?: string
 }
 
 export interface HunterBelief {
@@ -37,6 +38,7 @@ export interface HunterBelief {
   cleared: string[]
   /** Competing explanations retained until evidence or a search rules them out. */
   hypotheses: BeliefHypothesis[]
+  trailId?: string
 }
 
 export interface BeliefHypothesis {
@@ -46,6 +48,7 @@ export interface BeliefHypothesis {
   sharp: boolean
   age: number
   confidence: number
+  trailId?: string
 }
 
 /** After this long with nothing, he goes back to patrolling. */
@@ -81,6 +84,7 @@ export function updateBelief(
       sharp: percept.sharp,
       age: 0,
       confidence: confidenceFor(percept),
+      ...(percept.trailId ? { trailId: percept.trailId } : {}),
     }
     const alternatives = aged.filter(
       (candidate) => candidate.spaceId !== hypothesis.spaceId || candidate.from !== hypothesis.from,
@@ -128,6 +132,7 @@ function hypothesesOf(belief: HunterBelief): BeliefHypothesis[] {
 
 function confidenceFor(percept: Percept): number {
   if (percept.kind === 'en') return percept.sharp ? 1 : 0.75
+  if (percept.kind === 'sight') return 1
   if (percept.kind === 'entrave') return 0.85
   return percept.sharp ? 0.7 : 0.55
 }
@@ -147,6 +152,7 @@ function selectPrimary(
     age: primary.age,
     cleared: [...cleared],
     hypotheses: ranked,
+    ...(primary.trailId ? { trailId: primary.trailId } : {}),
   }
 }
 

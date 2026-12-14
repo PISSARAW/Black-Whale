@@ -1,6 +1,10 @@
 import type { HuntTerrainId } from '../arena'
+import { initialHatsu } from '../hatsu'
 import type { HuntState } from '../state'
 import type { HuntContractV3 } from './types'
+import { forfeit } from '../aura'
+import { withAuraSpend } from '../auraSpend'
+import type { Ledger } from '../nen/placed'
 
 export interface ContractStage {
   index: number
@@ -27,19 +31,21 @@ export function previousStage(contract: HuntContractV3, current: number): Contra
 
 /** Carries decisions across a scene transition; positions come from the new stage. */
 export function carryIntoStage(previous: HuntState, fresh: HuntState): HuntState {
-  return {
+  const ledger = leavePlacements(previous.ledger)
+  const carried: HuntState = {
     ...fresh,
-    hatsu: previous.hatsu,
+    hatsu: {
+      ...initialHatsu(previous.hatsu.id),
+      uses: previous.hatsu.uses,
+    },
     advancedNen: previous.advancedNen,
-    // The same body and the same ship continue across the loading boundary.
-    // Placements remain committed at their authored terrain and can be found
-    // again if a later route returns to that zone.
-    ledger: previous.ledger,
+    player: { ...fresh.player, nen: previous.player.nen },
+    ledger,
     hunter: {
       ...fresh.hunter,
       pool: previous.hunter.pool,
-      belief: previous.hunter.belief,
       rng: previous.hunter.rng,
+      neutralized: previous.hunter.neutralized,
     },
     clock: previous.clock,
     log: previous.log,
@@ -47,5 +53,21 @@ export function carryIntoStage(previous: HuntState, fresh: HuntState): HuntState
     traces: previous.traces,
     social: previous.social,
     hatsuIntel: previous.hatsuIntel,
+    misdirections: previous.misdirections,
+    objectivesAcquired: previous.objectivesAcquired,
+    observations: previous.observations,
+    diversionAt: fresh.terrain === 'tubeppa' ? undefined : previous.diversionAt,
+    auraSpent: previous.auraSpent,
   }
+  return withAuraSpend(carried, previous.ledger.pool.committed - ledger.pool.committed, 0)
+}
+
+function leavePlacements(ledger: Ledger): Ledger {
+  let pool = ledger.pool
+  const placements = ledger.placements.map((placement) => {
+    if (placement.state !== 'set') return placement
+    pool = forfeit(pool, placement.cost)
+    return { ...placement, state: 'abandoned' as const }
+  })
+  return { pool, placements }
 }

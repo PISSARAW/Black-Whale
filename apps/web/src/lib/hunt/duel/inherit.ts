@@ -12,7 +12,7 @@
  * that is the answer to the step-4 gate, and it is a real answer.
  */
 import type { AuraPool } from '../aura'
-import { ENTRAVE_HOLD, springEntraves } from '../nen/entrave'
+import { entravesUnderfoot, springEntraves } from '../nen/entrave'
 import { liveOf, type Ledger, type Placement } from '../nen/placed'
 import { initialDuelState, type DuelState } from './state'
 import type { Vec2 } from '../../tour/types'
@@ -22,6 +22,8 @@ export interface Contact {
   hunterPool: AuraPool
   spaceId: string | null
   playerPosition?: Vec2
+  hunterAt?: { position: Vec2; spaceId: string | null }
+  playerHidden?: boolean
   /** Seconds an entrave already had him for when the contact happened. */
   hunterHeld?: number
   seed?: number
@@ -48,16 +50,11 @@ export function entravesInRoom(
  * entrave in the room burnt the rest for nothing — and left none for T4.3 to
  * take back. One he has spotted he steps over here as he does in the hunt.
  */
-function springsOnEntry(placements: readonly Placement[], spaceId: string | null): Placement[] {
-  const unseen = entravesInRoom(placements, spaceId).find((placement) => !placement.seen)
-  return unseen ? [unseen] : []
-}
-
 export function openDuel(ledger: Ledger, contact: Contact): Junction {
-  const waiting = springsOnEntry(ledger.placements, contact.spaceId)
+  const waiting = contact.hunterAt ? entravesUnderfoot(ledger.placements, contact.hunterAt) : []
   // Springing first, so the pool the player walks in with is the one the firing
   // left them — the entrave is spent, and the ceiling it was holding down is not.
-  const after = springEntraves(ledger, waiting).ledger
+  const { ledger: after, hold } = springEntraves(ledger, waiting)
 
   const duel = initialDuelState({
     player: after.pool,
@@ -72,10 +69,14 @@ export function openDuel(ledger: Ledger, contact: Contact): Junction {
   // second is the more common — a hunter who steps into an entrave keeps walking
   // into the player a second later — and dropping it would have made the whole
   // manoeuvre invisible at exactly the moment it was supposed to pay.
-  const heldFor = Math.max(contact.hunterHeld ?? 0, waiting.length > 0 ? ENTRAVE_HOLD : 0)
+  const heldFor = Math.max(contact.hunterHeld ?? 0, hold)
 
   return {
-    duel: heldFor > 0 ? { ...duel, hunter: { ...duel.hunter, held: heldFor } } : duel,
+    duel: {
+      ...duel,
+      player: { ...duel.player, zetsu: contact.playerHidden ?? false },
+      hunter: { ...duel.hunter, held: heldFor },
+    },
     ledger: after,
     sprung: waiting,
   }

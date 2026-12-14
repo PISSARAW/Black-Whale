@@ -1,7 +1,7 @@
 import type { Vec2 } from '../tour/types'
 import type { HuntTerrainId } from './arena'
 
-export type HuntTraceKind = 'footstep' | 'aura' | 'trap'
+export type HuntTraceKind = 'footstep' | 'aura' | 'trap' | 'noise'
 export type HuntTraceActor = 'player' | 'hunter' | 'unknown'
 
 export interface HuntTrace {
@@ -24,7 +24,8 @@ export function appendTrace(traces: readonly HuntTrace[], trace: HuntTrace): Hun
 }
 
 export function traceStrength(trace: HuntTrace, now: number): number {
-  const age = Math.max(0, now - trace.createdAt)
+  if (now < trace.createdAt) return 0
+  const age = now - trace.createdAt
   const lifetime = trace.kind === 'aura' ? 90 : trace.kind === 'trap' ? 300 : 45
   return Math.max(0, trace.strength * (1 - age / lifetime))
 }

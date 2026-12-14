@@ -4,6 +4,7 @@ export type WoundedLimb = 'left-arm' | 'right-arm' | 'left-leg' | 'right-leg'
 export type HuntVow = 'silent-hunt' | 'no-retreat'
 
 export interface AdvancedNenState {
+  gyo?: boolean
   ren: boolean
   shuItem: string | null
   vow: HuntVow | null
@@ -45,6 +46,13 @@ export function tickRen(
 
 export function toggleRen(state: AdvancedNenState): AdvancedNenState {
   return { ...state, ren: !state.ren }
+}
+
+export function tickExplorationNen(state: AdvancedNenState, pool: AuraPool, dt: number) {
+  const ren = tickRen(state, pool, dt)
+  if (!ren.state.gyo) return ren
+  const next = spend(ren.pool, 5 * dt)
+  return { pool: next, state: next.available > 0 ? ren.state : { ...ren.state, gyo: false } }
 }
 
 export function applyShu(

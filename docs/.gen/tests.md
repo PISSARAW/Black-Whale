@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1371
+Fichiers : 1377
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -344,6 +344,10 @@ Fichiers : 1371
 ## `apps/web/src/lib/components/map/projection/tierAnchors.test.ts`
 
 - anchors > gives every reconstructed room a place of its own to stand
+
+## `apps/web/src/lib/components/map/projection/worldFilter.test.ts`
+
+- ship reconstruction filter > preserves the original map by default, for observers and without coverage
 
 ## `apps/web/src/lib/components/tour/TourCameraPlacement.test.ts`
 
@@ -3051,6 +3055,11 @@ Fichiers : 1371
 
 - Black Whale search targets > maps every question to an existing voyage source or a site feature
 
+## `apps/web/src/lib/server/worldPositions.test.ts`
+
+- ship reconstruction at the first Nen class > distinguishes a witness from the two guards seen on either side of the scene
+- projecting qualified trajectory evidence > keeps observations at the same event, even the final one
+
 ## `apps/web/src/lib/strategy/aiIntent.test.ts`
 
 - strategy AI intent > pursues only hostile locations that entered faction memory
@@ -4210,6 +4219,10 @@ Fichiers : 1371
 
 - the abilities page and the reader who asked not to be spoiled > lists the whole catalogue when no cap is set
 
+## `apps/web/src/routes/black-whale/server.test.ts`
+
+- Black Whale editions > exposes just the translated pages in the sitemap and discovery documents
+
 ## `apps/web/src/routes/characters/page.server.test.ts`
 
 - the character registry spoiler boundary > does not serialize characters introduced after the reader cap
@@ -4375,6 +4388,10 @@ Fichiers : 1371
 
 - trajectory evidence > does not turn a legacy handoff, explicit end or open leg into attested continuity
 
+## `packages/canon-compiler/test/trajectory-map.spec.ts`
+
+- legacy map projection > keeps handoffs, declared ends and unbounded last positions independent of sightings
+
 ## `packages/canon-engine/src/timeline/affiliations.test.ts`
 
 - activeFactionTypesAt > includes a membership already started and not yet ended
@@ -4525,6 +4542,14 @@ Fichiers : 1371
 - parseSimulationActionInput > rejects an unsupported action type
 - SimulationStore.applyAction > rejects a move targeting an entity absent from the branch
 - SimulationStore bounds > deletes simulation branches past the TTL when a new one is created
+
+## `packages/world-model/test/conflicts.spec.ts`
+
+- resolveObservations for one body > keeps events separate and merges repeated accounts without weighting them
+
+## `packages/world-model/test/positions.spec.ts`
+
+- positionAt > uses the maximum elapsed voyage time, inclusive, and preserves both references
 
 ## `packages/world-model/test/temporal.spec.ts`
 

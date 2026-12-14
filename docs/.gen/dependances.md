@@ -2,7 +2,7 @@
 
 # Graphe des dépendances
 
-Nœuds : 28 · Arêtes uniques : 67
+Nœuds : 28 · Arêtes uniques : 69
 
 ## Arêtes
 
@@ -46,10 +46,12 @@ Nœuds : 28 · Arêtes uniques : 67
 | `lib:reconstruction` | `package:@black-whale/database` | 1 |
 | `lib:server` | `package:@black-whale/ability-modules` | 4 |
 | `lib:server` | `package:@black-whale/canon-engine` | 11 |
+| `lib:server` | `package:@black-whale/contracts` | 1 |
 | `lib:server` | `package:@black-whale/database` | 2 |
 | `lib:server` | `package:@black-whale/domain` | 4 |
 | `lib:server` | `package:@black-whale/nen-engine` | 3 |
 | `lib:server` | `package:@black-whale/simulation-engine` | 3 |
+| `lib:server` | `package:@black-whale/world-model` | 2 |
 | `lib:strategy` | `package:@black-whale/ability-modules` | 1 |
 | `lib:strategy` | `package:@black-whale/canon-engine` | 12 |
 | `lib:strategy` | `package:@black-whale/simulation-engine` | 6 |

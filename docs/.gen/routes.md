@@ -19,6 +19,7 @@
 | `arena/pvp/api/matches/[matchId]` | `+server.ts` |
 | `arena/pvp/api/matches/[matchId]/commands` | `+server.ts` |
 | `arena/pvp/api/matches/[matchId]/join` | `+server.ts` |
+| `black-whale` | `+server.ts`, `guide.css`, `render.ts`, `server.test.ts` |
 | `bodies/[id]` | `+page.server.ts`, `+page.svelte` |
 | `chapters` | `+page.server.ts`, `+page.svelte`, `guide.css` |
 | `chapters/[number]` | `+page.server.ts`, `+page.svelte` |

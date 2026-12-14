@@ -341,14 +341,14 @@ Entrées analysées : 13
 | `PlannedLeg` | `packages/canon-compiler/src/trajectory.ts:21` |
 | `Precision` | `packages/canon-compiler/src/rooms.ts:148` |
 | `PresenceCandidate` | `packages/canon-compiler/src/map/presence-choice.ts:11` |
-| `ResolvedLeg` | `packages/canon-compiler/src/trajectory.ts:62` |
+| `ResolvedLeg` | `packages/canon-compiler/src/trajectory.ts:71` |
 | `ShipPosition` | `packages/canon-compiler/src/rooms.ts:95` |
 | `certaintyFor` | `packages/canon-compiler/src/characters.ts:62` |
 | `chapterNumber` | `packages/canon-compiler/src/chapters.ts:21` |
 | `chapterPosition` | `packages/canon-compiler/src/chapters.ts:33` |
 | `compileMap` | `packages/canon-compiler/src/map/run.ts:127` |
 | `deathChapter` | `packages/canon-compiler/src/characters.ts:40` |
-| `dropZeroWidthLegs` | `packages/canon-compiler/src/trajectory.ts:85` |
+| `dropZeroWidthLegs` | `packages/canon-compiler/src/trajectory.ts:94` |
 | `isDeadStatus` | `packages/canon-compiler/src/characters.ts:16` |
 | `locationCandidates` | `packages/canon-compiler/src/rooms.ts:114` |
 | `locationType` | `packages/canon-compiler/src/rooms.ts:186` |
@@ -357,7 +357,8 @@ Entrées analysées : 13
 | `normalizeRoom` | `packages/canon-compiler/src/rooms.ts:83` |
 | `parseChapterReference` | `packages/canon-compiler/src/chapters.ts:15` |
 | `pickExistingPresence` | `packages/canon-compiler/src/map/presence-choice.ts:39` |
-| `planTrajectory` | `packages/canon-compiler/src/trajectory.ts:41` |
+| `planMapTrajectory` | `packages/canon-compiler/src/trajectory.ts:41` |
+| `planTrajectory` | `packages/canon-compiler/src/trajectory.ts:62` |
 | `precisionFor` | `packages/canon-compiler/src/rooms.ts:151` |
 
 ## `packages/canon-engine/src/index.ts`
@@ -534,6 +535,7 @@ Entrées analysées : 13
 | `provenance` | `packages/contracts/src/schemas.ts:41` |
 | `slug` | `packages/contracts/src/primitives.ts:18` |
 | `sourceRefSchema` | `packages/contracts/src/schemas.ts:109` |
+| `trajectoryEvidence` | `packages/contracts/src/trajectory.ts:39` |
 
 ## `packages/database/src/index.ts`
 
@@ -826,6 +828,8 @@ Entrées analysées : 13
 | `EvidenceWithdrawal` | `packages/world-model/src/provenance.ts:10` |
 | `InferenceCertainty` | `packages/world-model/src/contracts.ts:113` |
 | `InferenceMethod` | `packages/world-model/src/contracts.ts:116` |
+| `PositionObservation` | `packages/world-model/src/positions.ts:5` |
+| `PositionResult` | `packages/world-model/src/positions.ts:14` |
 | `PresenceKind` | `packages/world-model/src/contracts.ts:112` |
 | `ReconstructionCertainty` | `packages/world-model/src/contracts.ts:17` |
 | `ReconstructionClaimDraft` | `packages/world-model/src/contracts.ts:56` |
@@ -844,8 +848,10 @@ Entrées analysées : 13
 | `assertionAppliesAt` | `packages/world-model/src/contracts.ts:196` |
 | `assertionFromClaim` | `packages/world-model/src/contracts.ts:162` |
 | `buildEvidenceGraph` | `packages/world-model/src/provenance.ts:99` |
-| `buildWorldTimeline` | `packages/world-model/src/temporal.ts:54` |
+| `buildWorldTimeline` | `packages/world-model/src/temporal.ts:55` |
 | `claimAppliesAt` | `packages/world-model/src/contracts.ts:92` |
 | `defineReconstructionClaim` | `packages/world-model/src/contracts.ts:67` |
-| `worldCacheKey` | `packages/world-model/src/temporal.ts:36` |
+| `positionAt` | `packages/world-model/src/positions.ts:77` |
+| `resolveObservations` | `packages/world-model/src/conflicts.ts:39` |
+| `worldCacheKey` | `packages/world-model/src/temporal.ts:37` |
 

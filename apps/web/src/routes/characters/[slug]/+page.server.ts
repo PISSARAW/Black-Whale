@@ -1,3 +1,4 @@
+import { archiveLimit, relatedTheories } from '$lib/server/theories/connections'
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
 import { error } from '@sveltejs/kit'
@@ -85,8 +86,8 @@ const characterInclude = {
 } as const
 
 export const load: PageServerLoad = localizedLoad(
-  async ({ params, cookies }: Parameters<PageServerLoad>[0]) => {
-    const spoilerLimit = readSpoilerLimit(cookies) ?? null
+  async ({ params, cookies, url }: Parameters<PageServerLoad>[0]) => {
+    const spoilerLimit = archiveLimit(readSpoilerLimit(cookies), url) ?? null
     const [characters, chapters, locations, abilities, prophecies] = await Promise.all([
       readDataFile<Array<CatalogCharacterRecord & CatalogTimelineCharacter>>(
         'characters/characters.json',
@@ -167,6 +168,10 @@ export const load: PageServerLoad = localizedLoad(
     if (isCapped) profile = maskUndatedCharacterProfile(profile)
 
     return {
+      relatedTheories: await relatedTheories(
+        '/characters/' + encodeURIComponent(params.slug),
+        spoilerLimit ?? undefined,
+      ),
       character: profile,
       prophecy,
       roleHistory: buildRoleHistory(character, spoilerLimit),

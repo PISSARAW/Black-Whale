@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RelatedTheories from '$lib/components/RelatedTheories.svelte'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import type { PageData } from './$types'
   import { aliasLabel, displayName as toDisplayName, locationLabel } from '$lib/utils/displayNames'
@@ -382,6 +383,8 @@
           <ProphecyPoem {prophecy} />
         </section>
       {/if}
+
+      <RelatedTheories items={data.relatedTheories} />
 
       <details id="appearances" class="dossier-section source-records">
         <summary><h2>{$t.characterDetail.sections.appearances}</h2></summary>

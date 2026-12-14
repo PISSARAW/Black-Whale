@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RelatedTheories from '$lib/components/RelatedTheories.svelte'
   import { link, locale } from '$lib/i18n'
   import Cite from '$lib/reading/Cite.svelte'
   import Seo from '$lib/components/Seo.svelte'
@@ -129,6 +130,8 @@
         <a href={$link(item.href)}>{item.question}</a>
       </p>{/each}
   {/if}
+  <RelatedTheories items={data.relatedTheories} />
+
   <footer>
     <p>
       {fr ? 'Source du récit' : 'Story source'} · Yoshihiro Togashi, <cite>Hunter × Hunter</cite>, {chapter}

@@ -1,13 +1,14 @@
 <script lang="ts">
   import { link, locale } from '$lib/i18n'
-  let { links }: { links?: { href: string; label: string }[] } = $props()
+  let { links, suffix = '' }: { suffix?: string; links?: { href: string; label: string }[] } =
+    $props()
 </script>
 
 {#if links?.length}
   <small>
     {$locale === 'fr' ? 'Voir aussi' : 'See also'}
     {#each links as source}
-      <a href={$link(source.href)}>{source.label} ↗</a>
+      <a href={$link(source.href + suffix)}>{source.label} ↗</a>
     {/each}
   </small>
 {/if}

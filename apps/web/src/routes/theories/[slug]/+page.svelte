@@ -12,6 +12,12 @@
   const result = $derived(data.entry.assessment)
   const meta = $derived(theoryMetadata(data, $locale))
   const chapter = $derived('?chapter=' + data.chapter)
+  const suffix = $derived(data.historical ? chapter : '')
+  const groups = $derived([
+    { title: fr ? 'Personnages' : 'Characters', links: data.references?.characters },
+    { title: fr ? 'Capacités de Nen' : 'Nen abilities', links: data.references?.abilities },
+    { title: fr ? 'Chapitres cités' : 'Cited chapters', links: data.references?.chapters },
+  ])
   const authorPath = $derived(data.profile + (data.historical ? chapter : ''))
   const date = $derived(new Intl.DateTimeFormat($locale, { dateStyle: 'long', timeZone: 'UTC' }))
   const verdict = {
@@ -62,6 +68,16 @@
     {/each}
   </header>
 
+  {#each groups as group}
+    {#if group.links?.length}
+      <div class="references">
+        <strong>{group.title}</strong>
+        {#each group.links as ref}
+          <a href={$link(ref.path + suffix)}>{ref.label}</a>
+        {/each}
+      </div>
+    {/if}
+  {/each}
   <section class="assessment">
     <small>{fr ? 'Plausibilité au chapitre' : 'Plausibility at chapter'} {data.chapter}</small>
     <h2>
@@ -86,9 +102,9 @@
     {#each assessment.evidence as item}
       <div class="evidence">
         <small>{effects[item.effect][fr ? 0 : 1]}</small> ·
-        <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>
+        <a href={$link(item.href + suffix)}>Ch. {item.chapter} ↗</a>
         <p>{item.reason[$locale]}</p>
-        <EvidenceLinks links={item.links} />
+        <EvidenceLinks links={item.links} {suffix} />
       </div>
     {:else}
       <p>
@@ -202,6 +218,12 @@
   .lead {
     font-size: 1.15rem;
     color: var(--text-primary);
+  }
+  .references {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0.9rem 0;
   }
   .assessment {
     border: 1px solid var(--line-subtle);

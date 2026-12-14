@@ -1,3 +1,4 @@
+import { archiveLimit, relatedTheories } from '$lib/server/theories/connections'
 import { error } from '@sveltejs/kit'
 import { localizedLoad } from '$lib/server/localized-load'
 import { readDataFile } from '$lib/server/data-files'
@@ -22,7 +23,7 @@ interface AbilityUseRecord {
 }
 
 export const load: PageServerLoad = localizedLoad(
-  async ({ params, cookies }: Parameters<PageServerLoad>[0]) => {
+  async ({ params, cookies, url }: Parameters<PageServerLoad>[0]) => {
     const [abilities, characters, uses, visibility, chapters] = await Promise.all([
       readDataFile<AbilityDetailRecord[]>('abilities/abilities.json'),
       readDataFile<CharacterRecord[]>('characters/characters.json'),
@@ -30,7 +31,7 @@ export const load: PageServerLoad = localizedLoad(
       loadAbilityVisibility(),
       readDataFile<Array<{ number: number }>>('chapters/chapters.json'),
     ])
-    const spoilerLimit = readSpoilerLimit(cookies)
+    const spoilerLimit = archiveLimit(readSpoilerLimit(cookies), url)
     const ability = abilities.find((candidate) => candidate.id === params.slug)
     if (!ability || !visibility.isVisible(ability.id, spoilerLimit)) {
       throw error(404, 'Ability not found')
@@ -56,6 +57,10 @@ export const load: PageServerLoad = localizedLoad(
       .map(({ id, name }) => ({ id, name }))
 
     return {
+      relatedTheories: await relatedTheories(
+        '/abilities/' + encodeURIComponent(params.slug),
+        spoilerLimit ?? undefined,
+      ),
       ...publishAbilityDetail(
         { ability, owner, users, related },
         catalogueCapped ? spoilerLimit : undefined,

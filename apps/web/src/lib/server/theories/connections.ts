@@ -1,0 +1,158 @@
+import { loadAbilityVisibility } from '../ability-visibility'
+import { readDataFile } from '../data-files'
+import { readableEvent } from '../eventReveals'
+import { log } from '../log'
+import { parseSpoilerChapter } from '../spoiler'
+import { voyagePath } from '../voyageNotes'
+import { visiblePeople } from '../warPeople'
+import { theoryArchive } from './archive'
+import { theories } from './catalog'
+import { historyAt } from './history'
+import { theoryPath } from './paths'
+import { registryAt, type Revision } from './registry'
+
+type Link = { path: string; label: string }
+type References = { characters: Link[]; abilities: Link[]; chapters: Link[] }
+export type TheoryLink = { path: string; title: Revision['title']; author: string }
+
+// Subjects of the first published revision, independent of evidence and scoring.
+// Only add a technique when the proposal actually discusses it.
+const subjects = new Map<string, string[]>([
+  [
+    'silent-majority',
+    [
+      'silent-majority-kurapika',
+      'bw-001',
+      'bw-002',
+      'bw-003',
+      'bw-004',
+      'bw-005',
+      'bw-006',
+      'bw-007',
+      'bw-008',
+      'bw-009',
+      'bw-076',
+      'bw-077',
+      'bw-078',
+    ],
+  ],
+  ['contagion', ['bw-028', 'bw-029', 'bw-052']],
+  ['cats-name', ['bw-047', 'bw-072', 'bw-073', 'bw-074', 'bw-075']],
+  ['emperor-time', ['bw-023', 'bw-083']],
+  ['parallel-future', ['bw-063', 'bw-079']],
+  ['tserriednich-guardian-lie-marks', ['bw-039', 'bw-040', 'bw-041']],
+  ['marayam-guardian-isolation', ['bw-068', 'bw-071']],
+  ['luzurus-guardian-desire-trap', ['bw-035', 'bw-070']],
+  ['camilla-guardian-coercion', ['bw-067', 'bw-072']],
+  ['tubeppa-guardian-synthesis', ['bw-066', 'bw-067']],
+  ['tyson-guardian-eye-wogs', ['bw-069']],
+])
+
+export function archiveLimit(limit: number | undefined, url?: URL) {
+  const chapter = parseSpoilerChapter(url?.searchParams.get('chapter'))
+  return chapter === undefined ? limit : Math.min(chapter, limit ?? chapter)
+}
+
+async function buildConnections(chapter: number) {
+  const [history, people, abilities, events] = await Promise.all([
+    theoryArchive(),
+    visiblePeople(chapter),
+    loadAbilityVisibility(),
+    readDataFile<{ id: string; chapter: number }[]>('events/events.json'),
+  ])
+  const names = new Map(people.map((p) => [p.id, p.canonicalName]))
+  const scenes = new Map(
+    events
+      .filter((e) => e.chapter <= chapter && readableEvent(e.id, chapter))
+      .map((e) => ['/events/' + encodeURIComponent(e.id), e.chapter]),
+  )
+  const forward = new Map<string, References>()
+  const reverse = new Map<string, TheoryLink[]>()
+  const suffix = chapter < history.through ? '?chapter=' + chapter : ''
+  for (const entry of registryAt(theories, chapter)) {
+    const { id, current } = entry
+    const { assessment } = historyAt(history, entry, chapter)
+    const paths = new Set<string>()
+    const numbers = new Set<number>()
+    const techniques = new Set<string>()
+    if (!entry.previous.length) {
+      for (const [ability, ids] of subjects) if (ids.includes(id)) techniques.add(ability)
+    }
+    for (const claim of assessment.claims) {
+      for (const evidence of claim.evidence) {
+        for (const { href } of [evidence, ...(evidence.links ?? [])]) {
+          const number = scenes.get(href)
+          if (number !== undefined) {
+            paths.add(href)
+            numbers.add(number)
+          }
+          if (href.startsWith('/abilities/')) techniques.add(href.slice('/abilities/'.length))
+        }
+      }
+    }
+    const actors = new Set(current.hypotheses.flatMap((h) => h.actors))
+    const characters = [...actors].flatMap((actor) => {
+      const label = names.get(actor)
+      return label ? [{ path: '/characters/' + encodeURIComponent(actor), label }] : []
+    })
+    const powers = [...techniques].flatMap((key) => {
+      const first = abilities.firstVisibleChapter(key)
+      const label = abilities.name(key)
+      return first !== null && first <= chapter && label
+        ? [{ path: '/abilities/' + encodeURIComponent(key), label }]
+        : []
+    })
+    const chapters = [...numbers]
+      .sort((a, b) => a - b)
+      .flatMap((number) => {
+        const path = voyagePath(number)
+        return path ? [{ path, label: 'Ch. ' + number }] : []
+      })
+    forward.set(id, { characters, abilities: powers, chapters })
+    for (const item of [...characters, ...powers, ...chapters]) paths.add(item.path)
+    const link = {
+      path: theoryPath(id) + suffix,
+      title: current.title,
+      author: current.sources[0].author,
+    }
+    for (const path of paths) {
+      const links = reverse.get(path) ?? []
+      links.push(link)
+      reverse.set(path, links)
+    }
+  }
+  return { forward, reverse }
+}
+
+// Keep only the most recent reading horizon. Never reuse another chapter's links.
+let cached: { chapter: number; result: ReturnType<typeof buildConnections> } | undefined
+async function connections(chapter: number) {
+  if (cached?.chapter === chapter) return cached.result
+  const result = buildConnections(chapter)
+  cached = { chapter, result }
+  try {
+    return await result
+  } catch (error) {
+    if (cached?.result === result) cached = undefined
+    throw error
+  }
+}
+
+export async function theoryReferences(id: string, chapter: number) {
+  return (await connections(chapter)).forward.get(id)
+}
+
+export async function relatedTheories(path: string, limit?: number): Promise<TheoryLink[]> {
+  if (limit != null && limit < 359) return []
+  try {
+    const { through } = await theoryArchive()
+    const chapter = Math.min(limit ?? through, through)
+    return (await connections(chapter)).reverse.get(path) ?? []
+  } catch (error) {
+    // A missing history file must not take the public archive offline.
+    log.error('Theory links unavailable', {
+      reason: error instanceof Error ? error.name : 'unknown',
+    })
+    return []
+  }
+}

@@ -378,3 +378,57 @@
     grid-template-columns: 1fr;
   }
 }
+
+.cinema-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.cinema-jump a {
+  padding: 0.55rem 0.85rem;
+  color: var(--cinema-gold);
+  border: 1px solid var(--cinema-edge);
+  border-radius: 2rem;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.cinema-jump a:hover,
+.cinema-jump a:focus-visible {
+  background: var(--cinema-gold);
+  color: #20150c;
+}
+.cinema-shelf,
+#trailer {
+  scroll-margin-top: 6rem;
+}
+.cinema-shelf {
+  margin-block: 2.5rem;
+}
+.cinema-shelf h2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  margin-bottom: 1rem;
+}
+.cinema-shelf h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--cinema-edge);
+}
+.cinema-shelf .cinema-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+.cinema-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.cinema-entry .cinema-card {
+  flex: 1;
+}
+.cinema-credits > :only-child {
+  grid-column: 1/-1;
+  max-width: 70ch;
+}

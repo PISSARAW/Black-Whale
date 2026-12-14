@@ -76,13 +76,15 @@
         <h2>{copy.synopsis}</h2>
         <p>{local.synopsis}</p>
       </section>
-      <section>
-        <h2>{copy.direction}</h2>
-        <p>{local.direction}</p>
-        {#if primary?.kind === 'youtube' && primary.video.id === 'uzu1ua9Agmo'}
-          <p class="cinema-cut-note">{copy.hisokaCut}</p>
-        {/if}
-      </section>
+      {#if local.direction}
+        <section>
+          <h2>{copy.direction}</h2>
+          <p>{local.direction}</p>
+          {#if primary?.kind === 'youtube' && primary.video.id === 'uzu1ua9Agmo'}
+            <p class="cinema-cut-note">{copy.hisokaCut}</p>
+          {/if}
+        </section>
+      {/if}
     </div>
     {#if film.cast.length || film.chapters}
       <aside>
@@ -145,7 +147,7 @@
   {/if}
 
   {#if trailer}
-    <section class="cinema-extra">
+    <section class="cinema-extra" id="trailer">
       <h2>{copy.trailer}</h2>
       <CinemaPlayer
         {film}

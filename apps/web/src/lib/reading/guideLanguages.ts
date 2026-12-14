@@ -1,4 +1,4 @@
-// Only the voyage guide has these translations. The rest of the app keeps its own locales.
+// The voyage guide and short theory editions share these language tags and prefixes.
 const tags = [
   'en',
   'fr',

@@ -1,0 +1,136 @@
+import { error, type Cookies } from '@sveltejs/kit'
+import { absoluteUrl, DEFAULT_IMAGE, SITE_NAME } from '../../seo/config'
+import { escapeXml as esc } from '../../seo/xml'
+import { shortEditions, theoryLanguages } from '../../seo/theoryLanguages'
+import { theoryLimit } from './readingLimit'
+import { editionRows, editions } from './editions'
+
+type Row = ReturnType<typeof editionRows>[number]
+type Copy = NonNullable<ReturnType<typeof editions.get>>
+type Context = { copy: Copy; link: (path: string) => string; tag: string }
+
+function citation(source: Row['sources'][number]) {
+  return {
+    '@type': 'CreativeWork',
+    url: source.url,
+    name: source.originalTitle,
+    author: { '@type': 'Person', name: source.author },
+    datePublished: source.published,
+    publisher: { '@type': 'Organization', name: source.platform },
+    description: source.credit?.en,
+  }
+}
+
+function work(row: Row, { link, tag }: Context) {
+  return {
+    '@type': 'CreativeWork',
+    url: link(row.detail),
+    name: row.title,
+    inLanguage: tag,
+    about: 'Hunter × Hunter',
+    citation: row.sources.map(citation),
+  }
+}
+
+function article(row: Row, { link, copy }: Context, profile: boolean) {
+  const source = row.sources[0]
+  const references = row.sources
+    .map(
+      (
+        s,
+      ) => `<li><bdi>${esc(s.author)}</bdi> · ${esc(s.platform)} · <time>${esc(s.published)}</time>
+ <br><a href="${esc(s.url)}"><bdi>${esc(s.originalTitle || copy.original)}</bdi> ↗</a>
+ ${s.credit ? `<p lang="en" dir="ltr">${esc(s.credit.en)}</p>` : ''}</li>`,
+    )
+    .join('')
+  return `<article><h2><a href="${esc(link(profile ? row.detail : row.profile))}"><bdi>${esc(profile ? row.title : source.author)}</bdi></a></h2>
+ <small>${copy.chapter} ${row.chapter}</small>
+ ${profile ? '' : `<p lang="en" dir="ltr">${esc(row.summary)}</p>`}
+ <h3>${copy.original}</h3><ul>${references}</ul></article>`
+}
+
+const style = `body{background:#121216;color:#faf3e6;font:1rem/1.6 system-ui;margin:0 auto;max-width:48rem;padding:5vw;overflow-wrap:anywhere}
+a,small,header{color:#f9cb72}header{letter-spacing:.04em}h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.25}
+article{background:#201f21;padding:1rem 5%;border:1px solid #695332;border-radius:1rem;margin:1.5rem 0}
+ul{padding:0;list-style:none}li+li{margin-top:1rem}nav{display:flex;flex-wrap:wrap;gap:1rem}a:hover{color:white}`
+
+export async function editionPage(url: URL, cookies: Cookies) {
+  const code = url.pathname.split('/')[1]
+  const language = shortEditions.find((item) => item.code === code)
+  const copy = editions.get(code)
+  if (!language || !copy) error(404)
+  const { tag } = language
+  const path = url.pathname.slice(code.length + 1)
+  const { chapter, latest } = await theoryLimit(url, cookies)
+  const rows = editionRows(path, chapter, copy)
+  if (!rows.length) error(404)
+  const suffix = chapter < latest ? '?chapter=' + chapter : ''
+  const link = (target: string) => absoluteUrl('/' + code + target + suffix)
+  const context = { copy, tag, link }
+  const canonical = absoluteUrl(url.pathname)
+  const first = rows[0]
+  const profile = path === first.profile
+  const author = first.sources[0]
+  const heading = profile ? author.author : first.title
+  const title = [
+    heading,
+    profile ? author.platform : author.author,
+    copy.label,
+    'Hunter × Hunter',
+    SITE_NAME,
+  ].join(' · ')
+  const description = [
+    copy.label,
+    author.author,
+    author.platform,
+    first.title,
+    profile ? rows.length + ' ' + copy.label : author.published,
+  ].join(' · ')
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': profile ? 'ProfilePage' : 'WebPage',
+    name: title,
+    description,
+    url: canonical,
+    inLanguage: tag,
+    mainEntity: profile
+      ? { '@type': 'Person', name: author.author, url: canonical }
+      : work(first, context),
+    hasPart: profile ? rows.map((row) => work(row, context)) : undefined,
+  }
+  const pages = theoryLanguages(path)
+  const alternates = [...pages, { tag: 'x-default', path }]
+    .map((p) => `<link rel="alternate" hreflang="${p.tag}" href="${esc(absoluteUrl(p.path))}">`)
+    .join('\n')
+  const navigation = pages
+    .map(
+      (p) =>
+        `<a hreflang="${p.tag}" href="${esc(p.path + suffix)}">${p.code === 'en' ? 'English' : p.code === 'fr' ? 'Français' : p.tag}</a>`,
+    )
+    .join('')
+  const body = `<!doctype html>
+<html lang="${tag}" dir="${code === 'ar' ? 'rtl' : 'ltr'}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(canonical)}">
+${alternates}
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(DEFAULT_IMAGE)}">
+<meta property="og:type" content="${profile ? 'profile' : 'article'}">
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>
+<style>${style}</style></head>
+<body><header><a href="/${code}/black-whale${suffix}">${SITE_NAME}</a> · Hunter × Hunter · ${copy.label}</header>
+<main><h1>${esc(heading)}</h1><p>${copy.note}</p>
+<p>${copy.full} · <a href="${path + suffix}">English</a> · <a href="/fr${path + suffix}">Français</a></p>
+${rows.map((row) => article(row, context, profile)).join('\n')}</main>
+<nav dir="ltr">${navigation}</nav></body></html>`
+  return new Response(body, {
+    headers: {
+      'content-type': 'text/html; charset=utf-8',
+      'content-language': tag,
+      'cache-control': 'private, no-store',
+      vary: 'Cookie',
+      ...(suffix ? { 'x-robots-tag': 'noindex' } : {}),
+    },
+  })
+}

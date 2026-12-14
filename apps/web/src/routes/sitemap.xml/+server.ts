@@ -1,3 +1,4 @@
+import { theoryLanguages } from '$lib/seo/theoryLanguages'
 import { mysteries } from '$lib/server/theories/mysteries'
 import { theoryRoutes } from '$lib/server/theories/paths'
 import { profileRoutes } from '$lib/server/community/profiles'
@@ -29,6 +30,8 @@ const ABILITY_LASTMOD = maxModified(abilityCatalogue)
 const EVENT_LASTMOD = maxModified(eventCatalogue)
 const EDITORIAL_LASTMOD = '2026-11-13'
 const CINEMA_LASTMOD = '2026-12-02'
+
+const international = new Set([...theoryRoutes(), ...profileRoutes()])
 
 const staticRoutes: SitemapEntry[] = [
   { path: '/cite', changefreq: 'weekly', priority: '0.8' },
@@ -125,15 +128,25 @@ export const GET: RequestHandler = () => {
   // translations so a crawler that finds one finds the others.
   const urls = [...staticRoutes, ...characterRoutes, ...abilityRoutes, ...eventRoutes]
     .flatMap(({ path, changefreq, priority, lastmod }) => {
-      const alternates = LOCALES.map(
-        (locale) =>
-          `      <xhtml:link rel="alternate" hreflang="${LOCALE_TAGS[locale].html}" href="${escapeXml(`${SITE_URL}${localizePath(path, locale)}`)}" />`,
-      ).join('\n')
+      const translated = international.has(path)
+      const pages = translated
+        ? theoryLanguages(path)
+        : LOCALES.map((locale) => ({
+            tag: LOCALE_TAGS[locale].html,
+            path: localizePath(path, locale),
+          }))
+      const links = translated ? [...pages, { tag: 'x-default', path }] : pages
+      const alternates = links
+        .map(
+          (page) =>
+            `      <xhtml:link rel="alternate" hreflang="${page.tag}" href="${escapeXml(SITE_URL + page.path)}" />`,
+        )
+        .join('\n')
       const lastModified = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''
 
-      return LOCALES.map(
-        (locale) =>
-          `  <url>\n    <loc>${escapeXml(`${SITE_URL}${localizePath(path, locale)}`)}</loc>\n${alternates}${lastModified}\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`,
+      return pages.map(
+        (page) =>
+          `  <url>\n    <loc>${escapeXml(`${SITE_URL}${page.path}`)}</loc>\n${alternates}${lastModified}\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`,
       )
     })
     .join('\n')

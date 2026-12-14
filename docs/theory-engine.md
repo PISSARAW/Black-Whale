@@ -353,3 +353,60 @@ le brouillon précédent. Le fichier et la transcription intégrale ne sont pas
 archivés par le site. Les extraits, références et commentaires retenus restent
 dans le brouillon privé et expirent avec la piste. Vérifier la politique de
 conservation des services configurés avant d’envoyer un contenu.
+
+## P9 — Évaluation des prédictions
+
+La page `/fr/theories/backtest` présente deux bilans au chapitre choisi.
+La limite du lecteur reste prioritaire, y compris pour les scores enregistrés.
+
+- La reconstitution historique utilise le premier score ouvert de chaque
+  version dans le rejeu du P3. Le barème et le choix des indices sont ceux
+  du catalogue actuel. Le seuil de spoilers ne garantit pas qu’une théorie
+  avait déjà été publiée à cette date.
+- Le bilan des prédictions enregistrées utilise uniquement les scores
+  sauvegardés dans Git avant le chapitre du verdict. La révision, les
+  hypothèses, les prérequis, le chapitre d’entrée et le lien de la source
+  principale identifient la proposition. Une modification de l’empreinte
+  exclut le score du bilan enregistré. Créer une nouvelle version pour
+  modifier une hypothèse.
+
+Une version compte une fois dans chaque bilan. Une confirmation vaut 1,
+une réfutation vaut 0. Le premier chapitre de révélation du verdict fait
+foi, même si la scène est antérieure. Le calcul exclut les verdicts retirés
+ou inversés dès que la correction est visible. Une version remplacée ne
+reçoit jamais le verdict de sa remplaçante.
+
+Le score de Brier est la moyenne des carrés de l’écart entre le score
+divisé par 100 et le résultat. Une prévision constante de 50 donne 0,25.
+Une valeur plus faible indique une erreur moyenne plus faible. Les versions
+sans score antérieur ne donnent aucun point de mesure. Le tableau indique
+les effectifs car plusieurs fiches peuvent dépendre d’une même révélation.
+
+La calibration expérimentale regroupe les prédictions enregistrées par
+score initial. Pour un score S, avec N verdicts déjà connus pour ce score
+dont V confirmations, l’estimation ajustée vaut `(10 × S + 100 × V) / (10 + N)`.
+Le poids de dix observations est un choix de lissage. Sans résultat, le
+score reste inchangé. Les deux valeurs sont enregistrées ensemble pour
+mesurer leur erreur sur les mêmes cas futurs. Les scores éditoriaux du
+registre restent indépendants de cette expérience.
+
+### Enregistrer les nouvelles prédictions
+
+Après mise à jour du catalogue et compilation des dépendances du web,
+exécuter cette commande depuis la racine avant la prochaine révélation.
+
+```sh
+pnpm --filter @black-whale/web theories:freeze
+```
+
+La commande utilise le dernier chapitre du catalogue. Elle ignore les
+versions déjà enregistrées, suspendues ou tranchées. Si de nouvelles
+prévisions existent, ajouter le fichier JSON produit dans
+`apps/web/src/lib/server/theories/forecasts/` à la PR du chapitre.
+Un fichier existant ne peut pas être écrasé par la commande. L’historique
+Git permet de vérifier l’antériorité des enregistrements. La compilation
+ordinaire rejoue les scores sans enregistrer de nouvelles prévisions.
+
+Au chapitre 420, huit prévisions sont enregistrées. La réfutation de
+`bw-024` au chapitre 405 porte sur une scène du 392. Aucun score n’avait
+été reconstitué avant cette révélation. Elle compte comme abstention.

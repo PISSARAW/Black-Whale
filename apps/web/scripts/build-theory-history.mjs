@@ -13,10 +13,20 @@ const server = await createServer({
 try {
   const { buildHistory } = await server.ssrLoadModule('/src/lib/server/theories/history.ts')
   const history = await buildHistory()
-  const out = process.env.BLACK_WHALE_WEB_OUTPUT ?? 'build'
-  await mkdir(out, { recursive: true })
-  await writeFile(resolve(out, 'theory-history.json'), JSON.stringify(history))
-  console.log('Theory history through chapter', history.through)
+  if (process.argv.includes('--freeze')) {
+    const { newForecasts } = await server.ssrLoadModule('/src/lib/server/theories/forecasts.ts')
+    const rows = newForecasts(history)
+    if (rows.length) {
+      const path = resolve('src/lib/server/theories/forecasts', history.through + '.json')
+      await writeFile(path, JSON.stringify(rows, null, 2) + '\n', { flag: 'wx' })
+    }
+    console.log('New forecasts at chapter', history.through, rows.length)
+  } else {
+    const out = process.env.BLACK_WHALE_WEB_OUTPUT ?? 'build'
+    await mkdir(out, { recursive: true })
+    await writeFile(resolve(out, 'theory-history.json'), JSON.stringify(history))
+    console.log('Theory history through chapter', history.through)
+  }
 } finally {
   await server.close()
 }

@@ -33,6 +33,7 @@ const staticRoutes: SitemapEntry[] = [
   ...[
     '/theories',
     '/theories/arena',
+    '/theories/backtest',
     '/theories/community',
     ...profileRoutes(),
     '/journeys',

@@ -1,3 +1,4 @@
+import { catalogPath } from './catalogPaths'
 import { historyAt, type Archive } from './history'
 import type { registryAt } from './registry'
 import type { Evidence } from './plausibility'
@@ -193,6 +194,7 @@ export function arena(entries: Entry[], archive: Archive, selection: Selection) 
       selection.chapter,
     )
     return {
+      path: catalogPath(row),
       id: row.id,
       current: row.current,
       assessment: row.assessment,

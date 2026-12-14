@@ -5,6 +5,7 @@ export interface Evidence {
   href: string
   links?: { href: string; label: string }[]
   effect: Effect
+  inference?: 'position' | 'nen'
   reason: { fr: string; en: string }
 }
 

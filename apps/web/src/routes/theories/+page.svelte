@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CausalChain from './CausalChain.svelte'
   import EvidenceLinks from './EvidenceLinks.svelte'
   import { locale, link } from '$lib/i18n'
   import type { PageData } from './$types'
@@ -75,7 +76,7 @@
           <p>
             <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{effects[item.effect][fr ? 0 : 1]} · {item
               .reason[$locale]}
-            <EvidenceLinks links={item.links} />
+            <EvidenceLinks links={item.links} inference={item.inference} />
           </p>
         {/each}
         {#each point.removed as item}
@@ -83,7 +84,7 @@
             <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{fr
               ? 'Indice retiré'
               : 'Removed evidence'} · {item.reason[$locale]}
-            <EvidenceLinks links={item.links} />
+            <EvidenceLinks links={item.links} inference={item.inference} />
           </p>
         {/each}
       </div>
@@ -119,6 +120,7 @@
       >
     </div>
     {#if entry}{@render evolution(entry.history)}{/if}
+    {#if entry?.path.length}{#key entry.path}<CausalChain steps={entry.path} />{/key}{/if}
   {/if}
   <h3>{fr ? 'Hypothèses à vérifier' : 'Claims to test'}</h3>
   <ol>
@@ -135,7 +137,10 @@
             <div class="evidence">
               <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>
               <strong>{effects[item.effect][fr ? 0 : 1]}</strong>
-              <p>{item.reason[$locale]} <EvidenceLinks links={item.links} /></p>
+              <p>
+                {item.reason[$locale]}
+                <EvidenceLinks links={item.links} inference={item.inference} />
+              </p>
             </div>
           {/each}
         {/if}
@@ -150,6 +155,9 @@
 <section>
   <span>Black Whale 01</span>
   <h1>{title}</h1>
+  <a href={$link('/theories/lab?chapter=' + data.chapter)}
+    >{fr ? 'Tester ma théorie' : 'Test my theory'} →</a
+  >
   <a href={$link('/theories/community?chapter=' + data.chapter)}
     >{fr ? 'Créateurs, classement et abonnements' : 'Creators, leaderboard and subscriptions'} →</a
   >

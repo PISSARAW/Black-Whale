@@ -1,8 +1,22 @@
 <script lang="ts">
   import { link, locale } from '$lib/i18n'
-  let { links }: { links?: { href: string; label: string }[] } = $props()
+  let {
+    links,
+    inference,
+  }: { inference?: 'position' | 'nen'; links?: { href: string; label: string }[] } = $props()
 </script>
 
+{#if inference}
+  <small
+    ><strong
+      >{$locale === 'fr' ? 'Déduction automatique' : 'Automatic inference'} · {inference === 'nen'
+        ? 'Nen'
+        : $locale === 'fr'
+          ? 'Positions'
+          : 'Locations'}</strong
+    ></small
+  >
+{/if}
 {#if links?.length}
   <small>
     {$locale === 'fr' ? 'Voir aussi' : 'See also'}

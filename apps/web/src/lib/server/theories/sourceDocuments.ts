@@ -1,3 +1,4 @@
+import { creatorAnswers, theoryAnswers, type CitableAnswer } from '../../seo/theoryAnswers'
 import { error, type RequestHandler } from '@sveltejs/kit'
 import { markdownLink } from '../../seo/discovery'
 import { accountsFor } from '../community/identity'
@@ -52,6 +53,14 @@ function sourceLine(source: Source, locale: Context['locale']) {
   )
 }
 
+function questions(rows: CitableAnswer[], locale: Context['locale']) {
+  return rows.flatMap((row) => [
+    '## ' + text(row.question),
+    text(row.answer),
+    markdownLink(locale === 'fr' ? 'Citer cette réponse' : 'Cite this answer', row.url),
+  ])
+}
+
 export const sourceIndex: RequestHandler = async ({ url, cookies }) => {
   const data = await publications(url, cookies)
   const fr = data.locale === 'fr'
@@ -63,6 +72,10 @@ export const sourceIndex: RequestHandler = async ({ url, cookies }) => {
   }
   return document(data, data.url, [
     fr ? 'Théories de fans par créateur' : 'Fan theories by creator',
+    markdownLink(
+      fr ? 'Questions et réponses (JSON)' : 'Questions and answers (JSON)',
+      data.answers,
+    ),
     ...data.creators.flatMap((p) => [
       '## ' + markdownLink(p.name + ' · ' + p.platform, p.markdown),
       groups.get(p.slug)!.join('\n'),
@@ -85,7 +98,12 @@ export const creatorSource: RequestHandler = async ({ url, cookies, params }) =>
       .filter((a) => a.origin === 'channel' || a.origin === 'declared')
       .map((a) => [a.url, a]),
   )
-  const lines = [text(author) + ' · ' + platform]
+  const page = link('/theories/creators/' + params.slug)
+  const items = rows.map(({ current }) => ({ title: current.title, source: current.sources[0] }))
+  const lines = [
+    text(author) + ' · ' + platform,
+    ...questions(creatorAnswers(items, locale, page), locale),
+  ]
   if (accounts.size)
     lines.push(
       fr ? '## Comptes référencés' : '## Listed accounts',
@@ -103,7 +121,7 @@ export const creatorSource: RequestHandler = async ({ url, cookies, params }) =>
       markdownLink(fr ? 'Fiche Markdown' : 'Markdown document', link(path + '/source.md')),
     )
   }
-  return document(ctx, link('/theories/creators/' + params.slug), lines)
+  return document(ctx, page, lines)
 }
 
 export const theorySource: RequestHandler = async ({ url, cookies, params }) => {
@@ -128,7 +146,7 @@ export const theorySource: RequestHandler = async ({ url, cookies, params }) => 
     markdownLink(source.author, link(profile)) +
       ' · ' +
       markdownLink(fr ? 'Fiche du créateur' : 'Creator document', link(profile + '/source.md')),
-    text(current.summary[locale]),
+    ...questions(theoryAnswers(current, locale, link(path)), locale),
     fr ? '## Publications citées' : '## Cited publications',
     current.sources.map((s) => sourceLine(s, locale)).join('\n'),
     fr ? '## Hypothèses et critères de vérification' : '## Claims and ways to test them',

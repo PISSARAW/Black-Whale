@@ -252,3 +252,18 @@ Use the publication link and date for attribution. A creator may be discussing
 someone else's hypothesis. Preserve source caveats, including missing
 transcripts. Related chapters are reading references, not proof of a claim.
 The documents omit popularity, plausibility scores and verdicts.
+
+## Short answers with direct links
+
+The theory and creator pages expose two editorial questions each. The same
+answers appear in HTML, JSON-LD, the Markdown documents and
+`/theories/answers.json` or `/fr/theories/answers.json`. Find this export via
+the catalogue's `answers` link or the Markdown index. Each answer has a
+localized URL with a fragment and a list of publication URLs in `citations`.
+Keep the chapter query before the fragment when sharing historical links.
+
+Theory answers summarize a fan hypothesis and identify the dated source.
+Creator answers show up to three examples in source-date order and count
+distinct publication URLs separately from theory entries. These counts apply
+to the visible catalogue only. A publication credit does not establish who
+first proposed the theory. No visitor state or plausibility score is used.

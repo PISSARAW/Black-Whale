@@ -13,6 +13,8 @@ type Source = {
 )
 
 export interface Revision {
+  /** Other theories that must hold for this revision to be true. */
+  requires?: string[]
   chapter: number
   topic?: Copy
   title: Copy

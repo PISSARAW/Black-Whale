@@ -3,6 +3,7 @@
   import type { PageData } from './$types'
   type Revision = PageData['entries'][number]['current']
 
+  type History = PageData['entries'][number]['history']
   type Result = PageData['entries'][number]['assessment']
   const verdicts = {
     unknown: ['Indices insuffisants', 'Insufficient evidence'],
@@ -39,7 +40,56 @@
   >
 {/snippet}
 
-{#snippet revision(row: Revision, version: number, result?: Result)}
+{#snippet evolution(history: History)}
+  <details class="evolution">
+    <summary
+      >{fr ? 'Historique du score' : 'Score history'} · {fr ? 'Dernier changement' : 'Last change'} ·
+      Ch. {history[0].chapter}
+      {#if history[0].delta}
+        ({history[0].delta > 0 ? '+' : ''}{history[0].delta})
+      {/if}
+    </summary>
+    <p>
+      {fr
+        ? 'Seuls les changements apparaissent. Les scores passés sont reconstitués avec le barème actuel.'
+        : 'Only changes are shown. Past scores are reconstructed with the current scoring rules.'}
+    </p>
+    {#each history as point}
+      <div class="change">
+        <span>Ch. {point.chapter} · V{point.version}</span>
+        {@render rating(point)}
+        {#if point.delta !== null && point.delta !== 0}
+          <strong>{point.delta > 0 ? '+' : ''}{point.delta} points</strong>
+        {/if}
+        {#if point.prerequisites.length}
+          <p>{fr ? 'Score direct' : 'Direct score'} · {point.direct ?? '—'}</p>
+          {#each point.prerequisites as parent}
+            <a href={$link('/theories?chapter=' + point.chapter + '#' + parent.id)}>
+              {fr ? 'Condition nécessaire' : 'Required theory'} · {parent.title[$locale]}
+            </a>
+            {@render rating(parent)}
+          {/each}
+        {/if}
+        {#each point.added as item}
+          <p>
+            <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{effects[item.effect][fr ? 0 : 1]} · {item
+              .reason[$locale]}
+          </p>
+        {/each}
+        {#each point.removed as item}
+          <p>
+            <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{fr
+              ? 'Indice retiré'
+              : 'Removed evidence'} · {item.reason[$locale]}
+          </p>
+        {/each}
+      </div>
+    {/each}
+  </details>
+{/snippet}
+
+{#snippet revision(row: Revision, version: number, entry?: PageData['entries'][number])}
+  {@const result = entry?.assessment}
   <header>
     <span>V{version} · {fr ? 'Dès le chapitre' : 'From chapter'} {row.chapter}</span>
     {#if row.topic}<span> · {row.topic[$locale]}</span>{/if}
@@ -65,6 +115,7 @@
         >{fr ? 'Hypothèses évaluées' : 'Claims assessed'} · {result.covered}/{result.total}</small
       >
     </div>
+    {#if entry}{@render evolution(entry.history)}{/if}
   {/if}
   <h3>{fr ? 'Hypothèses à vérifier' : 'Claims to test'}</h3>
   <ol>
@@ -118,6 +169,18 @@
         : 'Each scene counts once overall. Open theories stay between 10 and 90. One refuted requirement gives 0. All claims must be confirmed for 100. Conflicting direct evidence suspends the affected claim’s score.'}
     </p>
   </details>
+  <details>
+    <summary
+      >{fr
+        ? 'Comment les théories liées évoluent-elles ?'
+        : 'How do linked theories change?'}</summary
+    >
+    <p>
+      {fr
+        ? 'Une théorie ne peut dépasser le score de sa condition nécessaire la plus faible. Une condition réfutée entraîne la réfutation des théories qui en dépendent. Si une condition est indéterminée, le score reste en attente, sauf réfutation.'
+        : 'A theory cannot score higher than its weakest requirement. A refuted requirement rules out dependent theories. An unresolved requirement suspends scoring unless the theory is already refuted.'}
+    </p>
+  </details>
   {#if data.max >= 359}
     <form method="get" action={$link('/theories')}>
       <label
@@ -151,6 +214,7 @@
         >{entry.id.toUpperCase()}</a
       >
       {@render revision(entry.current, entry.previous.length + 1, entry.assessment)}
+      {@render revision(entry.current, entry.previous.length + 1, entry)}
       {#if entry.previous.length}
         <details>
           <summary
@@ -172,6 +236,21 @@
 </section>
 
 <style>
+  .evolution {
+    margin: 1rem 0;
+    font-size: 0.95rem;
+  }
+  .change {
+    border-left: 2px solid var(--line-subtle);
+    padding: 0.5rem 1rem;
+    margin-top: 0.9rem;
+  }
+  .change b {
+    display: block;
+  }
+  .change p {
+    margin: 0.4rem 0;
+  }
   .assessment {
     display: grid;
     gap: 0.3rem;

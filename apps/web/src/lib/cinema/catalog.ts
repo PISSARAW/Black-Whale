@@ -52,6 +52,98 @@ export const FILMS: readonly Film[] = [
     },
   },
   {
+    slug: 'meteor-city',
+    chapters: [395, 397],
+    cast: [{ id: 'chrollo-lucilfer', name: 'Chrollo Lucilfer' }],
+    copy: {
+      en: {
+        title: 'Meteor City — The Phantom Troupe’s Origin',
+        genre: 'Animated drama',
+        synopsis:
+          'In Meteor City, young Chrollo and his friends find a cassette and set out to dub a show for the whole town. A Hunter × Hunter fan film about the children who would become the Phantom Troupe.',
+        direction:
+          'Listen for the moment the children lend their voices to the heroes on screen. For a little while, everyone in the room belongs to the same troupe.',
+      },
+      fr: {
+        title: 'Meteor City — Aux origines de la Brigade Fantôme',
+        genre: 'Drame animé',
+        synopsis:
+          'À Meteor City, Chrollo et ses amis trouvent une cassette et décident de doubler un dessin animé pour toute la ville. Ce film de fans de Hunter × Hunter raconte l’enfance des futurs membres de la Brigade Fantôme.',
+        direction:
+          'Écoutez les enfants prêter leur voix aux héros à l’écran. Le temps d’une séance, la salle entière fait partie de la troupe.',
+      },
+    },
+  },
+  {
+    slug: 'power-cleaners',
+    format: 'clip',
+    chapters: [395, 397],
+    cast: [{ id: 'chrollo-lucilfer', name: 'Chrollo Lucilfer' }],
+    copy: {
+      en: {
+        title: 'Mighty Sweepin’ Power Cleaners',
+        genre: 'Animated opening',
+        synopsis:
+          'What did Chrollo watch as a child in Meteor City? This fan animation imagines the opening of Mighty Sweepin’ Power Cleaners, the show his friends dub together.',
+        direction:
+          'Watch the opening through the eyes of the children in the audience. The final scene contains manga spoilers.',
+      },
+      fr: {
+        title: 'Mighty Sweepin’ Power Cleaners',
+        genre: 'Générique animé',
+        synopsis:
+          'Que regardait Chrollo enfant à Meteor City ? Ce court métrage imagine le générique de Mighty Sweepin’ Power Cleaners, la série que ses amis doublent ensemble.',
+        direction:
+          'Imaginez ce générique vu depuis les premiers rangs, parmi les enfants de Meteor City. La dernière scène révèle un élément du manga.',
+      },
+    },
+  },
+  {
+    slug: 'black-whale-opening',
+    format: 'clip',
+    cast: [],
+    copy: {
+      en: {
+        title: 'Black Whale — Succession War Opening',
+        genre: 'Fan opening',
+        synopsis:
+          'Fourteen princes board the Black Whale. Only one can inherit the throne of Kakin. This fan-made opening imagines the first two minutes of a Hunter × Hunter Succession War anime.',
+        direction:
+          'The royal family shares the ship with passengers who have scores of their own to settle. The opening brings those rivalries into the same voyage.',
+      },
+      fr: {
+        title: 'Black Whale — Générique de la guerre de succession',
+        genre: 'Générique de fans',
+        synopsis:
+          'Quatorze princes embarquent sur le Black Whale. Un seul héritera du trône de Kakin. Ce générique imagine les deux premières minutes d’une adaptation animée de la guerre de succession de Hunter × Hunter.',
+        direction:
+          'La famille royale partage le navire avec des passagers qui ont leurs propres comptes à régler. Le générique fait se croiser ces rivalités au fil de la traversée.',
+      },
+    },
+  },
+  {
+    slug: 'the-crossing',
+    cast: [],
+    copy: {
+      en: {
+        title: 'The Crossing — Black Whale Ocean Ambience',
+        genre: '3D soundscape',
+        synopsis:
+          'Sail from the harbour into open water aboard the Black Whale in this 20-minute 3D recreation of the Hunter × Hunter voyage.',
+        direction:
+          'Follow the sound of the waves, the wind and the low hum of the ship as daylight fades over the ocean.',
+      },
+      fr: {
+        title: 'The Crossing — La traversée du Black Whale',
+        genre: 'Ambiance sonore en 3D',
+        synopsis:
+          'Du départ du port à la pleine mer, embarquez pour vingt minutes à bord du Black Whale dans cette reconstitution 3D du voyage de Hunter × Hunter.',
+        direction:
+          'À mesure que la nuit tombe, écoutez le vent, le ressac et le grondement sourd du navire.',
+      },
+    },
+  },
+  {
     slug: 'silent-majority',
     chapters: [369, 370],
     cast: [

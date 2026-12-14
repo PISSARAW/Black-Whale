@@ -19,6 +19,8 @@ describe('llms.txt', () => {
       expect(body).toContain('# Black Whale')
       expect(body).toContain(`(${SITE_URL}${characters})`)
       expect(body).toContain(`(${SITE_URL}${full})`)
+      expect(body).toContain(`(${SITE_URL}${path}/greed-island)`)
+      expect(body).toContain('(https://greed-island.exploreblackwhale.com/)')
       expect(body).toContain(`(${SITE_URL}/sitemap.xml)`)
       expect(body.length).toBeLessThan(3_000)
     },
@@ -50,6 +52,7 @@ describe('llms-full.txt', () => {
       )
       expect(body).toContain(`${source} — 345`)
       expect(body).toContain(`(${SITE_URL}${prefix}/cinema/hisoka-vs-chrollo)`)
+      expect(body).toContain(`(${SITE_URL}${prefix}/greed-island)`)
     },
   )
 

@@ -27,6 +27,19 @@ describe('evidence graph', () => {
     fact('independent', { sourceIds: ['panel-2'] }),
   ]
 
+  it('normalizes source IDs before indexing, deduplication and withdrawal', () => {
+    const graph = buildEvidenceGraph(
+      [fact('a', { sourceIds: [' panel-2 ', 'panel-2', ' panel-1'] }), derived('b', 'a')],
+      390,
+    )
+    expect(graph.explain('b')?.sourceIds).toEqual(['panel-1', 'panel-2'])
+    expect(graph.invalidatedBy({ sourceIds: ['panel-1'] })).toEqual(['a', 'b'])
+    expect(graph.invalidatedBy({ sourceIds: [' panel-2  '] })).toEqual(['a', 'b'])
+    expect(() => buildEvidenceGraph([fact('a', { sourceIds: [' '] })], 390)).toThrow(
+      'Invalid source',
+    )
+  })
+
   it('explains a diamond once, regardless of input order', () => {
     const graph = buildEvidenceGraph(nodes, 390)
     expect(graph.explain('position')).toEqual({

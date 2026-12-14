@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1385
+Fichiers : 1390
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -3059,6 +3059,10 @@ Fichiers : 1385
 
 - Black Whale search targets > maps every question to an existing voyage source or a site feature
 
+## `apps/web/src/lib/server/worldInformation.test.ts`
+
+- information in the sourced reading guides > distinguishes a report from a deduction and keeps the reader-only condition private
+
 ## `apps/web/src/lib/server/worldPositions.test.ts`
 
 - ship reconstruction at the first Nen class > distinguishes a witness from the two guards seen on either side of the scene
@@ -4551,9 +4555,18 @@ Fichiers : 1385
 
 - resolveObservations for one body > keeps events separate and merges repeated accounts without weighting them
 
+## `packages/world-model/test/encounters.spec.ts`
+
+- physical co-presence > distinguishes co-presence from interaction and does not upgrade a hypothesis
+- interventionWindow > reserves both travel legs and the intervention, allowing an exact fit
+
 ## `packages/world-model/test/identity.spec.ts`
 
 - resolving character sightings to original bodies > accepts a natural face and the original occupant
+
+## `packages/world-model/test/information.spec.ts`
+
+- information available at a chapter > keeps actors, groups and the reader separate even for a shared fact
 
 ## `packages/world-model/test/nen.spec.ts`
 

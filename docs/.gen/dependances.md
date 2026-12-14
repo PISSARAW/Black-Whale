@@ -52,7 +52,7 @@ Nœuds : 28 · Arêtes uniques : 70
 | `lib:server` | `package:@black-whale/domain` | 4 |
 | `lib:server` | `package:@black-whale/nen-engine` | 3 |
 | `lib:server` | `package:@black-whale/simulation-engine` | 3 |
-| `lib:server` | `package:@black-whale/world-model` | 3 |
+| `lib:server` | `package:@black-whale/world-model` | 6 |
 | `lib:strategy` | `package:@black-whale/ability-modules` | 1 |
 | `lib:strategy` | `package:@black-whale/canon-engine` | 12 |
 | `lib:strategy` | `package:@black-whale/simulation-engine` | 6 |
@@ -77,7 +77,7 @@ Nœuds : 28 · Arêtes uniques : 70
 | `package:@black-whale/nen-engine` | `package:@black-whale/domain` | 2 |
 | `package:@black-whale/simulation-engine` | `package:@black-whale/canon-engine` | 3 |
 | `package:@black-whale/simulation-engine` | `package:@black-whale/database` | 1 |
-| `package:@black-whale/world-model` | `package:@black-whale/domain` | 2 |
+| `package:@black-whale/world-model` | `package:@black-whale/domain` | 3 |
 
 ## Cycles
 

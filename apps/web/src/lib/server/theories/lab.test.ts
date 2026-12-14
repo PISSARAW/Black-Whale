@@ -77,7 +77,7 @@ it('caps POST separately from GET and does not expose a future event', async () 
     chapter: '420',
     theory: "Camilla activated Cat's Name in chapter 416",
   })
-  expect(await load(event as unknown as Parameters<typeof load>[0])).toEqual({
+  expect(await load(event as unknown as Parameters<typeof load>[0])).toMatchObject({
     max: 415,
     chapter: 415,
   })

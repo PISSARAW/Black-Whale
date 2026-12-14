@@ -114,8 +114,7 @@
               : ''}V{side.version} · Ch. {side.current.chapter}</small
           >
           <h2>
-            <a href={$link('/theories?chapter=' + data.chapter + '#' + side.id)}
-              >{side.current.title[$locale]}</a
+            <a href={$link(side.path + '?chapter=' + data.chapter)}>{side.current.title[$locale]}</a
             >
           </h2>
           <b

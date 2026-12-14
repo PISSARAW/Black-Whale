@@ -13,6 +13,7 @@
     type = 'website',
     noindex = false,
     jsonLd = null,
+    translateJsonLd = true,
   }: {
     /** Unprefixed path for a document also reachable via a legacy query URL. */
     canonicalPath?: string | null
@@ -24,6 +25,8 @@
     noindex?: boolean
     /** A single schema.org node or a list of them, serialised into ld+json. */
     jsonLd?: unknown
+    /** Disable for bilingual editorial copy containing verbatim source titles and handles. */
+    translateJsonLd?: boolean
   } = $props()
 
   let resolvedTitle = $derived(pageTitle(title, $t.seo.siteTitle))
@@ -33,12 +36,9 @@
   let canonical = $derived(
     absoluteUrl(canonicalPath ? localizePath(canonicalPath, $locale) : $page.url.pathname),
   )
-  let nodes = $derived(
-    publicMetadata(
-      jsonLd === null ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd],
-      $locale,
-      $page.data.localizedContent,
-    ),
+  const rawNodes = $derived(jsonLd === null ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd])
+  const nodes = $derived(
+    translateJsonLd ? publicMetadata(rawNodes, $locale, $page.data.localizedContent) : rawNodes,
   )
 
   // Each locale is its own indexable document; the alternates tell crawlers they

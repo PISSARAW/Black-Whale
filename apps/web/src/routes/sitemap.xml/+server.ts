@@ -1,3 +1,4 @@
+import { theoryRoutes } from '$lib/server/theories/paths'
 import { profileRoutes } from '$lib/server/community/profiles'
 import { journeys, journeyPath } from '$lib/server/journeyCatalog'
 import { guideAlternates, guideLanguages } from '$lib/reading/guideLanguages'
@@ -36,6 +37,7 @@ const staticRoutes: SitemapEntry[] = [
     '/theories/backtest',
     '/theories/community',
     ...profileRoutes(),
+    ...theoryRoutes(),
     '/journeys',
     ...journeys.map(journeyPath),
     '/questions',

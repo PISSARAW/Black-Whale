@@ -1,0 +1,25 @@
+import { error, type ServerLoad } from '@sveltejs/kit'
+import { creatorSlug } from '$lib/server/community/profiles'
+import { theoryArchive } from '$lib/server/theories/archive'
+import { theories } from '$lib/server/theories/catalog'
+import { historyAt } from '$lib/server/theories/history'
+import { theoryPath } from '$lib/server/theories/paths'
+import { theoryLimit } from '$lib/server/theories/readingLimit'
+import { registryAt } from '$lib/server/theories/registry'
+
+export const load = (async ({ params, url, cookies, setHeaders }) => {
+  setHeaders({ 'cache-control': 'private, no-store', vary: 'Cookie' })
+  const { chapter, latest } = await theoryLimit(url, cookies)
+  const path = '/theories/' + params.slug
+  const theory = theories.find(({ id }) => theoryPath(id) === path)
+  const entry = theory && registryAt([theory], chapter)[0]
+  if (!entry) error(404, 'Theory unavailable')
+  const source = entry.current.sources[0]
+  return {
+    entry: historyAt(await theoryArchive(), entry, chapter),
+    chapter,
+    path: theoryPath(entry.id),
+    profile: '/theories/creators/' + creatorSlug(source),
+    historical: chapter < latest,
+  }
+}) satisfies ServerLoad

@@ -1,3 +1,4 @@
+import { theoryPath } from './paths'
 import { historyAt, type Archive } from './history'
 import type { registryAt } from './registry'
 import type { Evidence } from './plausibility'
@@ -187,13 +188,10 @@ export function arena(entries: Entry[], archive: Archive, selection: Selection) 
     .sort((a, b) => a.link.rank - b.link.rank || b.link.actors.length - a.link.actors.length)
   const selected = neighbours.find((n) => n.card.id === selection.right) ?? neighbours[0]
   const sides = [left, selected.card].map((card) => {
-    const row = historyAt(
-      archive,
-      entries.find((e) => e.id === card.id)!,
-      selection.chapter,
-    )
+    const row = historyAt(archive, entries.find((e) => e.id === card.id)!, selection.chapter)
     return {
       id: row.id,
+      path: theoryPath(row.id),
       current: row.current,
       assessment: row.assessment,
       version: row.previous.length + 1,

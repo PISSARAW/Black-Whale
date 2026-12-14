@@ -1,15 +1,26 @@
+import { clips } from './clips'
 import type { Locale } from '$lib/i18n/config'
 
 type Translation = {
   title: string
   genre: string
   synopsis: string
-  direction: string
+  direction?: string
 }
 
 type Character = { id: string; name: string }
 
+export const collections = {
+  films: { en: 'Films and trailers', fr: 'Films et bandes-annonces' },
+  music: { en: 'Openings and soundscapes', fr: 'Génériques et ambiances' },
+  archives: { en: 'Documentaries and reconstructions', fr: 'Documentaires et reconstitutions' },
+  games: { en: 'Gameplay', fr: 'Jeux et démonstrations' },
+  shorts: { en: 'Short animations', fr: 'Courts métrages' },
+  nen: { en: 'Nen techniques', fr: 'Techniques de Nen' },
+} as const
+
 export type Film = {
+  collection: keyof typeof collections
   slug: string
   copy: Record<Locale, Translation>
   cast: Character[]
@@ -26,6 +37,7 @@ export type Film = {
 export const FILMS: readonly Film[] = [
   {
     slug: 'hisoka-vs-chrollo',
+    collection: 'films',
     chapters: [351, 357],
     trailer: { seconds: 99.46, width: 1280, height: 720, captions: ['fr', 'en'] },
     cast: [
@@ -53,6 +65,7 @@ export const FILMS: readonly Film[] = [
   },
   {
     slug: 'meteor-city',
+    collection: 'films',
     chapters: [395, 397],
     cast: [{ id: 'chrollo-lucilfer', name: 'Chrollo Lucilfer' }],
     copy: {
@@ -76,6 +89,7 @@ export const FILMS: readonly Film[] = [
   },
   {
     slug: 'power-cleaners',
+    collection: 'music',
     format: 'clip',
     chapters: [395, 397],
     cast: [{ id: 'chrollo-lucilfer', name: 'Chrollo Lucilfer' }],
@@ -100,6 +114,7 @@ export const FILMS: readonly Film[] = [
   },
   {
     slug: 'black-whale-opening',
+    collection: 'music',
     format: 'clip',
     cast: [],
     copy: {
@@ -123,6 +138,7 @@ export const FILMS: readonly Film[] = [
   },
   {
     slug: 'the-crossing',
+    collection: 'music',
     cast: [],
     copy: {
       en: {
@@ -145,6 +161,7 @@ export const FILMS: readonly Film[] = [
   },
   {
     slug: 'silent-majority',
+    collection: 'films',
     chapters: [369, 370],
     cast: [
       { id: 'kurapika', name: 'Kurapika' },
@@ -174,6 +191,7 @@ export const FILMS: readonly Film[] = [
   },
   {
     slug: 'morenas-game',
+    collection: 'films',
     chapters: [407, 410],
     cast: [
       { id: 'morena-prudo', name: 'Morena Prudo' },
@@ -201,6 +219,7 @@ export const FILMS: readonly Film[] = [
   },
   {
     slug: 'beyond-neroes-children',
+    collection: 'films',
     cast: [
       { id: 'beyond-netero', name: 'Beyond Netero' },
       { id: 'longhi', name: 'Longhi' },
@@ -226,6 +245,7 @@ export const FILMS: readonly Film[] = [
   },
   {
     slug: 'melodys-concert',
+    collection: 'music',
     format: 'clip',
     chapters: [383, 383],
     cast: [{ id: 'melody', name: 'Melody' }],
@@ -248,6 +268,7 @@ export const FILMS: readonly Film[] = [
       },
     },
   },
+  ...clips,
 ]
 
 export function filmIsReadable(film: Film, limit: number | null | undefined): boolean {

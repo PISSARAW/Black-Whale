@@ -1,3 +1,4 @@
+import { lastChapter, sceneCount, voyageNumbers as voyage } from '$lib/server/voyageFixture'
 import { describe, expect, it, vi } from 'vitest'
 import { voyageChapter, voyageIndex } from './voyage'
 import { voyageNotes } from './voyageNotes'
@@ -10,12 +11,11 @@ import { discoveryGuides, fullDiscoveryDocument } from './discovery-documents'
 import { SITE_URL } from '$lib/seo/config'
 import french from '../../../../../data/reading/voyage-scenes.fr.json'
 
-const voyage = Array.from({ length: 62 }, (_, i) => 359 + i)
 const fr = { locale: 'fr' } as const
 const en = { locale: 'en' } as const
 
 describe('Black Whale voyage dossiers', () => {
-  it('covers departure through 420 in both languages and keeps every scene translatable', async () => {
+  it('covers departure through the latest chapter in both languages and keeps every scene translatable', async () => {
     const source =
       await readDataFile<{ number: number; timeline: { event: string }[] }[]>(
         'chapters/chapters.json',
@@ -23,13 +23,17 @@ describe('Black Whale voyage dossiers', () => {
     const abilities = await readDataFile<{ id: string }[]>('abilities/abilities.json')
     const ids = new Set(abilities.map((a) => a.id))
     const index = await voyageIndex(fr)
+    expect(lastChapter).toBeGreaterThanOrEqual(420)
+    expect(sceneCount).toBeGreaterThanOrEqual(253)
     expect(index.chapters.map((c) => c.number)).toEqual(voyage)
     expect([...voyageNotes.keys()]).toEqual(voyage)
-    expect(index.chapters.reduce((sum, c) => sum + c.count, 0)).toBe(253)
+    expect(index.chapters.reduce((sum, c) => sum + c.count, 0)).toBe(sceneCount)
     expect(index.characters.length).toBeGreaterThan(150)
     for (const chapter of index.chapters) {
       const row = source.find((c) => c.number === chapter.number)!
       const note = voyageNotes.get(chapter.number)!
+      expect(row.timeline.length, String(chapter.number)).toBeGreaterThan(0)
+      expect(note.titleFr, String(chapter.number)).toMatch(/\S/)
       expect(note.en.trim(), String(chapter.number)).not.toBe('')
       expect(note.fr.trim(), String(chapter.number)).not.toBe('')
       expect(note.en).not.toEqual(note.fr)
@@ -60,7 +64,7 @@ describe('Black Whale voyage dossiers', () => {
     expect(page?.next).toBeNull()
     expect(JSON.stringify(page)).not.toMatch(/nephew|neveu|fake-woble/i)
     expect((await voyageChapter('359', fr))?.previous).toBeNull()
-    expect((await voyageChapter('420', en))?.next).toBeNull()
+    expect((await voyageChapter(String(lastChapter), en))?.next).toBeNull()
     expect(await voyageIndex({ ...fr, limit: 0 })).toEqual({ characters: [], chapters: [] })
     expect((await voyageIndex({ ...en, limit: 359 })).chapters.map((c) => c.number)).toEqual([359])
     expect(JSON.stringify(await voyageIndex({ ...en, limit: 411 }))).not.toContain('fake-woble')

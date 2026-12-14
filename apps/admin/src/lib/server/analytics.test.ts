@@ -46,3 +46,38 @@ describe('private dashboard', () => {
     ).rejects.toThrow('authentication unavailable')
   })
 })
+
+it('compares adjacent windows without treating missing referrers as zero or matching lookalikes', async () => {
+  const end = Date.now()
+  const clock = vi.spyOn(Date, 'now').mockReturnValue(end)
+  const windows: number[][] = []
+  const fetcher = async (path: string) => {
+    if (path.endsWith('/login')) return Response.json({ token: 'test' })
+    const params = new URL(path).searchParams
+    if (params.get('type') !== 'referrer') return Response.json([])
+    const stop = Number(params.get('endAt'))
+    windows.push([Number(params.get('startAt')), stop])
+    return Response.json(
+      stop === end
+        ? [
+            { x: 'https://chatgpt.com/a', y: 7 },
+            { x: 'chatgpt.com.invalid', y: 99 },
+            { x: 'www.google.fr', y: 3 },
+            { x: 'chat.openai.com', y: 2 },
+          ]
+        : [{ x: 'chatgpt.com', y: 5 }],
+    )
+  }
+  try {
+    const result = await createAnalyticsClient(config, fetcher as typeof fetch).dashboard(7)
+    const week = 7 * 86400000
+    expect(windows).toContainEqual([end - week, end])
+    expect(windows).toContainEqual([end - week * 2, end - week - 1])
+    expect(result.discovery).toEqual([
+      { name: 'Google', channel: 'Recherche', value: 3, before: null, delta: null },
+      { name: 'ChatGPT', channel: 'IA', value: 9, before: 5, delta: 4 },
+    ])
+  } finally {
+    clock.mockRestore()
+  }
+})

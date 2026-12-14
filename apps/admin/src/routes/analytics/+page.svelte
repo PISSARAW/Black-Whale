@@ -42,6 +42,36 @@
       </p>
     {/if}
     <section>
+      <h2>Découverte par les moteurs et les IA</h2>
+      <p>
+        Sources reconnues parmi les 100 premières provenances du site sur deux périodes de {data.days}
+        jours. Une visite ne prouve ni un classement ni une citation. Un tiret indique une valeur indisponible.
+      </p>
+      {#if !dashboard.comparisonAvailable}<p class="notice">
+          Période précédente indisponible.
+        </p>{/if}
+      <div class="table-wrap">
+        <table>
+          <thead
+            ><tr><th>Source</th><th>Période actuelle</th><th>Précédente</th><th>Écart</th></tr
+            ></thead
+          >
+          <tbody>
+            {#each dashboard.discovery as row (row.name)}
+              <tr
+                ><td>{row.channel} · {row.name}</td>
+                <td>{row.value === null ? '—' : number(row.value)}</td>
+                <td>{row.before === null ? '—' : number(row.before)}</td>
+                <td>{row.delta === null ? '—' : (row.delta > 0 ? '+' : '') + number(row.delta)}</td>
+              </tr>
+            {:else}
+              <tr><td colspan="4">Aucune provenance reconnue sur les périodes disponibles.</td></tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section>
       <h2>Sections et modes</h2>
       <p>
         Compare les entrées, les premières interactions et le temps actif pour repérer ce qui

@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1391
+Fichiers : 1395
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -3048,6 +3048,14 @@ Fichiers : 1391
 
 - applySpoilerFilters > keeps only revealed characters
 
+## `apps/web/src/lib/server/stateBody.test.ts`
+
+- sourced body observations aboard the Black Whale > resolves every reviewed subject, reference and bilingual label
+
+## `apps/web/src/lib/server/stateSocial.test.ts`
+
+- social evidence on board > links all six kinds to real subjects, bilingual labels and unique event pages
+
 ## `apps/web/src/lib/server/tourSearch.test.ts`
 
 - ollamaConfig > reads private authentication and bounds the request deadline
@@ -4583,6 +4591,10 @@ Fichiers : 1391
 ## `packages/world-model/test/routes.spec.ts`
 
 - ship routes > accepts the exact deadline, reverses ordinary passages and cites a route
+
+## `packages/world-model/test/states.spec.ts`
+
+- statesAt > distinguishes instantaneous evidence from durable hypotheses across all fourteen kinds
 
 ## `packages/world-model/test/temporal.spec.ts`
 

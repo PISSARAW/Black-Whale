@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { theoryPath } from '../theories/paths'
 import { theories } from '../theories/catalog'
 import { registryAt, type Revision } from '../theories/registry'
 import { historyAt, type Archive } from '../theories/history'
@@ -33,6 +34,7 @@ export function profilesAt(chapter: number, archive: Archive) {
     const version = entry.previous.length + 1
     return {
       id: entry.id,
+      path: theoryPath(entry.id),
       edition: entry.id + '/' + version,
       version,
       slug,

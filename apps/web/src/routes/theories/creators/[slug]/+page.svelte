@@ -81,9 +81,7 @@
           : ''}</small
       >
       <h2>
-        <a href={$link('/theories?chapter=' + data.chapter + '&q=' + item.id + '#' + item.id)}
-          >{item.title[$locale]}</a
-        >
+        <a href={$link(item.path + '?chapter=' + data.chapter)}>{item.title[$locale]}</a>
       </h2>
       <p>{item.summary[$locale]}</p>
       <a href={item.source.url} rel="noreferrer"

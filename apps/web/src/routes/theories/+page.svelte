@@ -25,6 +25,10 @@
   const title = $derived(fr ? 'Théories de fans' : 'Fan theories')
   const date = $derived(new Intl.DateTimeFormat($locale, { dateStyle: 'long', timeZone: 'UTC' }))
 
+  function documentLink(path: string) {
+    return $link(path + (data.historical ? '?chapter=' + data.chapter : ''))
+  }
+
   function context(actors: string[]) {
     const params = new URLSearchParams({ chapter: String(data.chapter) })
     for (const actor of actors) params.append('actor', actor)
@@ -73,8 +77,8 @@
         {/if}
         {#each point.added as item}
           <p>
-            <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{effects[item.effect][fr ? 0 : 1]} · {item
-              .reason[$locale]}
+            <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{effects[item.effect][fr ? 0 : 1]} ·
+            {item.reason[$locale]}
             <EvidenceLinks links={item.links} />
           </p>
         {/each}
@@ -96,7 +100,11 @@
   <header>
     <span>V{version} · {fr ? 'Dès le chapitre' : 'From chapter'} {row.chapter}</span>
     {#if row.topic}<span> · {row.topic[$locale]}</span>{/if}
-    <h2>{row.title[$locale]}</h2>
+    <h2>
+      {#if entry}<a href={documentLink(entry.path)}>{row.title[$locale]}</a>{:else}{row.title[
+          $locale
+        ]}{/if}
+    </h2>
     {#each row.sources as source}
       <a href={source.url} rel="noreferrer">{source.author} · {source.platform} ↗</a>
       <time datetime={source.published}>{date.format(new Date(source.published))}</time>
@@ -222,9 +230,7 @@
   <p>{fr ? 'Résultats' : 'Results'} · {data.entries.length}</p>
   {#each data.entries as entry (entry.id)}
     <article id={entry.id}>
-      <a href={$link('/theories') + '?chapter=' + data.chapter + '&q=' + entry.id + '#' + entry.id}
-        >{entry.id.toUpperCase()}</a
-      >
+      <a href={documentLink(entry.path)}>{entry.id.toUpperCase()}</a>
       <a href={$link('/theories/arena?chapter=' + data.chapter + '&a=' + entry.id)}
         >{fr ? 'Comparer cette théorie' : 'Compare this theory'} →</a
       >
@@ -320,6 +326,14 @@
   }
   h2 {
     font-size: clamp(1.5rem, 4vw, 2.1rem);
+  }
+  h2 a {
+    font: inherit;
+    color: inherit;
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: underline;
   }
   h3 {
     margin-top: 1.7rem;

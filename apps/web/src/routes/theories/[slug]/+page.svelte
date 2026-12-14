@@ -1,0 +1,218 @@
+<script lang="ts">
+  import Seo from '$lib/components/Seo.svelte'
+  import { locale, link } from '$lib/i18n'
+  import { theoryMetadata } from '$lib/seo/theory'
+  import EvidenceLinks from '../EvidenceLinks.svelte'
+  import type { PageData } from './$types'
+
+  let { data }: { data: PageData } = $props()
+  const fr = $derived($locale === 'fr')
+  const row = $derived(data.entry.current)
+  const source = $derived(row.sources[0])
+  const result = $derived(data.entry.assessment)
+  const meta = $derived(theoryMetadata(data, $locale))
+  const chapter = $derived('?chapter=' + data.chapter)
+  const authorPath = $derived(data.profile + (data.historical ? chapter : ''))
+  const date = $derived(new Intl.DateTimeFormat($locale, { dateStyle: 'long', timeZone: 'UTC' }))
+  const verdict = {
+    unknown: ['Indices insuffisants', 'Insufficient evidence'],
+    open: ['En débat', 'Open'],
+    confirmed: ['Confirmée', 'Confirmed'],
+    refuted: ['Réfutée', 'Refuted'],
+    conflict: ['Preuves contradictoires', 'Conflicting evidence'],
+  }
+  const effects = {
+    context: ['Contexte', 'Context'],
+    support: ['Indice favorable', 'Supporting clue'],
+    objection: ['Objection', 'Objection'],
+    confirm: ['Confirmation', 'Confirmation'],
+    refute: ['Réfutation', 'Refutation'],
+  }
+</script>
+
+<Seo
+  translateJsonLd={false}
+  type="article"
+  canonicalPath={data.path}
+  title={meta.title}
+  description={meta.description}
+  jsonLd={meta.jsonLd}
+/>
+
+<article>
+  <nav aria-label={fr ? 'Fil d’Ariane' : 'Breadcrumb'}>
+    <a href={$link('/theories' + (data.historical ? chapter : ''))}
+      >← {fr ? 'Théories de fans' : 'Fan theories'}</a
+    >
+    <span>{data.entry.id.toUpperCase()}</span>
+  </nav>
+  <header>
+    <small>Hunter × Hunter · {row.topic?.[$locale] ?? 'Black Whale 01'}</small>
+    <h1>{row.title[$locale]}</h1>
+    <a href={$link(authorPath)}><bdi>{source.author}</bdi></a> · {source.platform} ·
+    <time datetime={source.published}>{date.format(new Date(source.published))}</time>
+    {#if source.credit}<p>{source.credit[$locale]}</p>{/if}
+    <p class="lead">{row.summary[$locale]}</p>
+  </header>
+
+  <section class="assessment">
+    <small>{fr ? 'Plausibilité au chapitre' : 'Plausibility at chapter'} {data.chapter}</small>
+    <h2>
+      {verdict[result.verdict][fr ? 0 : 1]}{#if result.score !== null}
+        · {result.score}/100{/if}
+    </h2>
+    <p>
+      {fr
+        ? 'Évaluation éditoriale des indices disponibles à ce chapitre. Ce score ne mesure pas une probabilité.'
+        : 'An editorial assessment of the evidence available at this chapter. The score is not a probability.'}
+    </p>
+    <a href={$link('/theories/arena' + chapter + '&a=' + data.entry.id)}
+      >{fr ? 'Comparer cette théorie' : 'Compare this theory'} →</a
+    >
+  </section>
+
+  <h2>{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>
+  {#each row.hypotheses as claim, i}
+    {@const assessment = result.claims[i]}
+    {#if claim.claim[$locale] !== row.title[$locale]}<h3>{claim.claim[$locale]}</h3>{/if}
+    <p>{claim.test[$locale]}</p>
+    {#each assessment.evidence as item}
+      <div class="evidence">
+        <small>{effects[item.effect][fr ? 0 : 1]}</small> ·
+        <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>
+        <p>{item.reason[$locale]}</p>
+        <EvidenceLinks links={item.links} />
+      </div>
+    {:else}
+      <p>
+        {fr
+          ? 'Aucune scène reliée à cette hypothèse à ce stade de la lecture.'
+          : 'No scene linked to this claim at this point in the story.'}
+      </p>
+    {/each}
+  {/each}
+
+  <h2>{fr ? 'Sources et attribution' : 'Sources and attribution'}</h2>
+  {#each row.sources as item}
+    <p>
+      <bdi>{item.author}</bdi> · {item.platform} · {item.published}<br />
+      <a href={item.url} rel="noreferrer"
+        ><bdi>{item.originalTitle ?? (fr ? 'Publication originale' : 'Original post')}</bdi> ↗</a
+      >
+    </p>
+  {/each}
+  <p>
+    {fr
+      ? 'La date et le crédit correspondent à la publication citée. Les liens externes peuvent contenir des spoilers.'
+      : 'The credit and date refer to the cited publication. External links may contain spoilers.'}
+  </p>
+
+  <details>
+    <summary>{fr ? 'Évolution par chapitre' : 'Chapter history'}</summary>
+    {#each data.entry.history as point}
+      <p>
+        <a href={$link(data.path + '?chapter=' + point.chapter)}
+          >Ch. {point.chapter} · V{point.version}</a
+        >
+        · {verdict[point.verdict][fr ? 0 : 1]}{#if point.score !== null}
+          · {point.score}/100{/if}
+      </p>
+      {#each point.prerequisites as parent}
+        <a href={$link('/theories?chapter=' + point.chapter + '#' + parent.id)}
+          >{fr ? 'Condition nécessaire' : 'Required theory'} · {parent.title[$locale]}</a
+        >
+      {/each}
+    {/each}
+  </details>
+  <footer>
+    <a href={$link(authorPath + '#' + data.entry.id)}
+      >{fr ? 'Voter ou suivre la publication' : 'Vote or follow this post'} →</a
+    >
+    <a href={$link('/theories' + chapter + '#' + data.entry.id)}
+      >{fr ? 'Dossier dans le registre' : 'View in the registry'} →</a
+    >
+  </footer>
+</article>
+
+<style>
+  article {
+    max-width: 48rem;
+    margin: auto;
+    padding: 2.5rem 1.25rem 6rem;
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  nav,
+  footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  nav,
+  details {
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  header,
+  footer {
+    margin-top: 2rem;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    line-height: 1.14;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    margin: 0.55rem 0 1rem;
+  }
+  h2 {
+    margin-top: 2rem;
+    font-size: 1.65rem;
+  }
+  small,
+  nav span {
+    font: 600 0.8rem/1.5 monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  a,
+  small,
+  summary {
+    color: var(--accent-gold-bright);
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  p,
+  nav span {
+    color: var(--text-secondary);
+  }
+  .lead {
+    font-size: 1.15rem;
+    color: var(--text-primary);
+  }
+  .assessment {
+    border: 1px solid var(--line-subtle);
+    border-radius: 0.7rem;
+    padding: 1.35rem;
+  }
+  .assessment h2 {
+    margin: 0.3rem 0;
+  }
+  .evidence {
+    border-left: 2px solid var(--line-subtle);
+    padding-left: 1rem;
+    margin: 1.25rem 0;
+  }
+  details {
+    margin-top: 2rem;
+  }
+  summary {
+    cursor: pointer;
+  }
+</style>

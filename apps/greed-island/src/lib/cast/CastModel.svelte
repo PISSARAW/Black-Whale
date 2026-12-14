@@ -89,6 +89,10 @@
     const target = canvas
     if (!target) return
     const options = { character, mode, version, nenMode: selectedNen }
+    const viewpoint =
+      character.id === 'biscuit-krueger-bisky' && version === 1
+        ? ([0.31, 0.13, 1] as const)
+        : undefined
     let active = true
     let current: ReturnType<typeof makeAtlasViewer> | undefined
     status = 'loading'
@@ -106,7 +110,7 @@
           return
         }
         try {
-          current = makeAtlasViewer(target, root)
+          current = makeAtlasViewer(target, root, viewpoint)
           viewer = current
           const head =
             root.getObjectByName('genthru-portrait') ??

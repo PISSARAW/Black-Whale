@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { duelCentre, type Duel } from '../duel'
+import { duelCentre, opponentHome, type Duel } from '../duel'
 import { offset } from '../placeLayout'
 import type { IslandNen } from '../islandNen'
 import { type FightPose, type makeAdventurer } from './adventurer'
@@ -18,17 +18,9 @@ function enemyPose(view: DuelPose['view']): FightPose | undefined {
 }
 
 function practiceGround(scene: THREE.Scene) {
-  const marker = guideSign({
-    label: 'DUEL · HANZO',
-    arrow: '↗',
-    width: 1.94,
-    color: '#624052',
-  })
+  const marker = guideSign({ label: 'DUEL · HANZO', arrow: '↗', width: 1.94, color: '#624052' })
   marker.position.copy(worldPoint(offset(duelCentre, -1.7, 0.9)))
-  const shell = new THREE.MeshStandardMaterial({
-    color: '#9e9276',
-    roughness: 0.88,
-  })
+  const shell = new THREE.MeshStandardMaterial({ color: '#9e9276', roughness: 0.88 })
   const stones = new THREE.CylinderGeometry(0.18, 0.24, 0.14, 6)
   scene.add(marker)
   for (let index = 0; index < 17; index++) {
@@ -77,13 +69,7 @@ function drawPlayer(player: Actor, pose: DuelPose) {
   if (view.guarding) return player.pose('guard')
   if (attack) {
     const age = time - attack.started
-    const windup = {
-      light: 0.14,
-      heavy: 0.28,
-      chain: 0.24,
-      strike: 0.37,
-      song: 0.42,
-    }[attack.kind]
+    const windup = { light: 0.14, heavy: 0.28, chain: 0.24, strike: 0.37, song: 0.42 }[attack.kind]
     return player.pose(age < windup ? 'guard' : 'attack', 0.86)
   }
   if (time - playerHitAt < 0.22) return player.pose('guard', 0.65)
@@ -103,33 +89,30 @@ export function makeDuelScene(
   practiceGround(scene)
   let lastTime: number | undefined
 
-  function enemyAuraFrame(view: DuelPose['view'], time: number, gyo: boolean) {
-    const fallen = view.phase === 'won'
-    const fighting = view.phase === 'active'
-    return {
-      time,
-      mode: fallen ? ('zetsu' as const) : fighting ? ('ren' as const) : ('ten' as const),
-      aura: view.opponentHealth,
-      concealed: view.hiddenAura && !gyo,
-      intent: view.stance === 'windup' ? 0.8 : 0.27,
-    }
-  }
-
   function drawEnemy(pose: DuelPose, gyo: boolean) {
     const { view, time, enemyYaw } = pose
     const bomber = view.opponent === 'Genthru'
+    enemy.root.visible = !bomber
     genthru.root.visible = bomber && (view.phase === 'active' || view.phase === 'won')
     const actor = bomber ? genthru : enemy
     const paintAura = bomber ? genthruAura : hanzoAura
-    const target = worldPoint(pose.enemy)
+    const target = worldPoint(bomber ? pose.enemy : opponentHome)
     if (view.trapped) target.y -= 0.9
     const elapsed = lastTime === undefined ? 0 : time - lastTime
     const travel = actor.root.position.distanceTo(target)
     actor.root.position.copy(target)
     actor.root.rotation.y = enemyYaw
+    const fallen = view.phase === 'won'
+    const fighting = view.phase === 'active'
     actor.pose(view.trapped ? 'fallen' : enemyPose(view))
     actor.animate(time, elapsed && travel < 1 ? travel : 0, elapsed)
-    paintAura(enemyAuraFrame(view, time, gyo))
+    paintAura({
+      time,
+      mode: fallen ? 'zetsu' : fighting ? 'ren' : 'ten',
+      aura: view.opponentHealth,
+      concealed: view.hiddenAura && !gyo,
+      intent: view.stance === 'windup' ? 0.8 : 0.27,
+    })
     lastTime = time
     return actor
   }

@@ -9,6 +9,7 @@ import type { FieldProp } from '../cards/effects/state'
 import { equipmentModel, hasEquipmentModel } from './materialEquipment'
 import { hasCreatureModel, materialCreature } from './materialCreatures'
 import { hasObjectModel, materialObject } from './materialObjects'
+import { villageQuestVillagers } from './villageQuestVillagers'
 
 const ivory = 0xf6e6c6
 const wood = 0x774838
@@ -305,16 +306,6 @@ function colony(root: THREE.Group, swarm: boolean) {
   }
 }
 
-function villagers(root: THREE.Group, sick: boolean) {
-  for (const [index, x] of [-0.69, 0, 0.69].entries()) {
-    const villager = new THREE.Group()
-    villager.position.set(x, 0, index === 1 ? -0.07 : 0.21)
-    villager.rotation.x = sick ? 0.19 : 0
-    figure(villager, sick ? 0x7e777f : [0x6a825a, 0x9e7951, 0x6d8893][index])
-    root.add(villager)
-  }
-}
-
 function sleeping(root: THREE.Group) {
   const sleeper = new THREE.Group()
   figure(sleeper, 0x9790a7)
@@ -338,7 +329,7 @@ const propModels: Record<string, (root: THREE.Group, prop: FieldProp) => void> =
   harvest,
   scale,
   person(root, prop) {
-    if (villageForms.has(prop.id)) return villagers(root, prop.id === '163')
+    if (villageForms.has(prop.id)) return villageQuestVillagers(root, prop.id === '163')
     if (prop.id === '047' && prop.display === 'sleep') return sleeping(root)
     const costumes: Record<string, number> = {
       lat: 0x947b63,

@@ -11,7 +11,7 @@ export function disposeMeshes(root: THREE.Object3D) {
       object instanceof THREE.Points
     ))
       return
-    geometries.add(object.geometry)
+    if (!object.geometry.userData.sharedHuman) geometries.add(object.geometry)
     for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
       materials.add(material)
     }

@@ -23,36 +23,42 @@ const cream = surface('#e0cfac')
 const slates = surface('#46515c')
 const beamGlow = new THREE.MeshBasicMaterial({ color: '#ffe2ac' })
 
+export const razorGymParts = {
+  root: 'soufrabi-gym',
+  cutaway: ['soufrabi-gym-front', 'soufrabi-gym-ring'],
+}
+
 function courtMarkings(root: THREE.Group) {
   for (const x of [-3.65, 3.65]) {
-    root.add(box([0.045, 0.005, 8.55], cream, [x, 0.079, -0.56]))
+    root.add(box([0.045, 0.005, 8.55], cream, [x, 0.088, 0]))
   }
-  for (const z of [-4.84, 3.71]) {
-    root.add(box([7.34, 0.005, 0.045], cream, [0, 0.079, z]))
+  for (const z of [-4.275, 0, 4.275]) {
+    root.add(box([7.34, 0.005, 0.045], cream, [0, 0.088, z]))
   }
 }
 
-function walls(root: THREE.Group, site: Building) {
+function walls(root: THREE.Group, front: THREE.Group, site: Building) {
   const doorZ = gym.depth / 2
   for (const wall of shellWalls(site)) {
     const { x, z, width, depth } = wall
-    root.add(
+    const surface = z === doorZ ? front : root
+    surface.add(
       box([width, 1.52, depth], masonry, [x, 0.76, z]),
       box([width, gym.eaves - 1.52, depth], plaster, [x, (gym.eaves + 1.52) / 2, z]),
       box([width + 0.04, 0.11, depth + 0.04], wood, [x, 1.52, z]),
     )
   }
   const lintel = gym.eaves - 2.64
-  root.add(box([gym.doorWidth + 0.05, lintel, 0.24], plaster, [0, 2.64 + lintel / 2, doorZ]))
-  root.add(box([2.58, 0.18, 0.5], red, [0, 2.69, doorZ]))
+  front.add(box([gym.doorWidth + 0.05, lintel, 0.24], plaster, [0, 2.64 + lintel / 2, doorZ]))
+  front.add(box([2.58, 0.18, 0.5], red, [0, 2.69, doorZ]))
   for (const side of [-1, 1]) {
     const edge = (side * gym.doorWidth) / 2
-    root.add(
+    front.add(
       box([0.12, 2.64, 0.45], red, [edge, 1.32, doorZ]),
       box([0.13, 2.5, 0.73], red, [edge + side * 0.13, 1.27, doorZ - 0.26]),
     )
   }
-  root.add(box([2.69, 0.11, 0.71], masonry, [0, 0.023, doorZ + 0.17]))
+  front.add(box([2.69, 0.11, 0.71], masonry, [0, 0.023, doorZ + 0.17]))
 }
 
 function sideBays(root: THREE.Group) {
@@ -132,9 +138,12 @@ function equipment(root: THREE.Group) {
 }
 
 function lighting(root: THREE.Group) {
+  const fixtures = new THREE.Group()
+  fixtures.name = 'soufrabi-gym-fixtures'
+  root.add(fixtures)
   for (const x of [-2.26, 2.26]) {
     for (const z of [-3.48, 0.0, 3.38]) {
-      root.add(
+      fixtures.add(
         box([0.48, 0.09, 1.23], dark, [x, 4.82, z]),
         box([0.36, 0.048, 1.13], beamGlow, [x, 4.756, z]),
       )
@@ -145,7 +154,25 @@ function lighting(root: THREE.Group) {
   }
 }
 
-function addRazorReference(root: THREE.Group) {
+function fitGymShoreline(coastline: THREE.Object3D, origin: THREE.Vector3) {
+  const bounds = new THREE.Box3()
+  for (const object of coastline.children) {
+    if (!(object instanceof THREE.Mesh)) continue
+    object.position.set(object.position.x * 0.65, 0, object.position.z * 0.7)
+    object.scale.multiplyScalar(0.65)
+    bounds.setFromObject(object)
+    const side = Math.sign(object.position.x) || 1
+    const nearWall = side < 0 ? -bounds.max.x : bounds.min.x
+    if (bounds.min.z < gym.depth / 2 && bounds.max.z > -gym.depth / 2) {
+      object.position.x += side * Math.max(0, gym.width / 2 + 0.32 - nearWall)
+    }
+    const { x, z } = object.position
+    const terrain = foundationHeight(groundPoint(origin.x + x, origin.z + z))
+    object.position.y = terrain - origin.y - bounds.min.y + 0.035
+  }
+}
+
+function addRazorReference(root: THREE.Group, roofDetails: THREE.Group) {
   const source = buildRazorAtlas()
   const section = (name: string) => source.getObjectByName(name)!
 
@@ -158,6 +185,7 @@ function addRazorReference(root: THREE.Group) {
 
   const { x, z, width, depth, height } = gym.ring
   const ring = fitAtlasPiece(section('Ring de balle au prisonnier'), [width, height, depth])
+  ring.name = 'soufrabi-gym-ring'
   ring.position.set(x, 0.075, z)
   const tower = fitAtlasPiece(section('Tour et lanterne de Razor'), [
     1.95,
@@ -176,17 +204,7 @@ function addRazorReference(root: THREE.Group) {
   towers.position.set(1, 4.7, -4.22)
 
   const coastline = section('Rochers et chemin du phare')
-  for (const object of coastline.children) {
-    if (!(object instanceof THREE.Mesh)) continue
-    const px = object.position.x * 0.65
-    const pz = object.position.z * 0.7
-    const height =
-      foundationHeight(groundPoint(root.position.x + px, root.position.z + pz)) - root.position.y
-    object.geometry.computeBoundingBox()
-    object.scale.multiplyScalar(0.65)
-    const bottom = object.geometry.boundingBox!.min.y * object.scale.y
-    object.position.set(px, height - bottom + 0.035, pz)
-  }
+  fitGymShoreline(coastline, root.position)
 
   const seaLight = section('Faisceau, reflet et clapot de Razor')
   const [beam, reflection, ...ripples] = seaLight.children
@@ -202,17 +220,24 @@ function addRazorReference(root: THREE.Group) {
   for (const [index, wave] of ripples.entries()) {
     wave.position.set(impact.x + (index % 2) * 1.7, impact.y, impact.z - 5.2 + index * 1.68)
   }
-  root.add(hall, ring, tower, towers, coastline, seaLight, markAtlasModel(lantern, '68', '95'))
+  root.add(hall, ring, coastline, seaLight)
+  roofDetails.add(tower, towers, markAtlasModel(lantern, '68', '95'))
 }
 
 export function makeRazorGym(site: Building) {
   const root = new THREE.Group()
+  root.name = razorGymParts.root
+  const front = new THREE.Group(),
+    ceiling = new THREE.Group()
+  front.name = 'soufrabi-gym-front'
+  ceiling.name = 'soufrabi-gym-roof'
+  root.add(front, ceiling)
   root.position.copy(worldPoint(site.center, foundationHeight(site.center)))
   courtMarkings(root)
-  walls(root, site)
+  walls(root, front, site)
   sideBays(root)
-  roof(root)
-  addRazorReference(root)
+  roof(ceiling)
+  addRazorReference(root, ceiling)
   equipment(root)
   lighting(root)
   const sign = guideSign({ label: 'Phare de Razor', arrow: '↑', width: 2.15, color: '#50413e' })
@@ -222,6 +247,8 @@ export function makeRazorGym(site: Building) {
     doorWidth: gym.doorWidth,
     doorHeight: 2.63,
   })
-  root.add(sign)
+  const storefront = root.children.find((part) => part.userData.atlasEntries?.includes('67'))
+  if (storefront) front.add(storefront)
+  front.add(sign)
   return { root: markAtlasModel(root, '67') }
 }

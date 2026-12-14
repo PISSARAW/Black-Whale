@@ -1,8 +1,16 @@
 import { startField, type FieldState } from './effects/state'
 import { cardsByNumber, titleOf } from './catalogue'
+import type { QuestProgress } from './quests/progress'
 import type { Placement } from './effects/stage'
+import type { RivalLife } from './rivalCircuit'
 
-export type Copy = { key: number; id: string; original?: string; corrupt?: boolean }
+export type Copy = {
+  key: number
+  id: string
+  original?: string
+  corrupt?: boolean
+  rivalPocket?: 'specified' | 'free'
+}
 export type Pending = Copy & { expires: number; placement?: Placement }
 export type Material = Copy & {
   expired?: boolean
@@ -14,6 +22,8 @@ export type Material = Copy & {
 }
 export type Book = {
   serial: number
+  quests: Record<string, QuestProgress>
+  shopPurchases: Record<string, number>
   field: FieldState
   specified: Copy[]
   free: Copy[]
@@ -29,6 +39,7 @@ export type Book = {
   protectedKeys: number[]
   guards: { curtain: boolean; holy: number; eye: boolean }
   rivals: Record<string, Copy[]>
+  rivalLife?: RivalLife
   rivalMoves: Record<string, string>
   contact?: { rival: string; until: number }
   hex?: { rival: string; id: string; due: number }
@@ -47,6 +58,8 @@ export const storageTime = 60_000
 export function createBook(): Book {
   return {
     serial: 0,
+    quests: {},
+    shopPurchases: {},
     field: startField(),
     specified: [],
     free: [],

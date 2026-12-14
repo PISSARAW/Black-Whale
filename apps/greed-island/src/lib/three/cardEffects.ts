@@ -1,4 +1,7 @@
+import type { WardrobeEdition } from '../expeditionWardrobe'
 import * as THREE from 'three'
+import type { CyclopsRecoil } from '../remotePunch'
+import { poseCyclopsRecoil } from './remotePunchView'
 import {
   day,
   gameTime,
@@ -14,12 +17,15 @@ import { makeCardModel, part } from './cardModels'
 import { createCreatureModel } from '../bestiary/models'
 import { fieldCreatures, type CreatureCue, type CreatureId } from '../bestiary/creatures'
 import { createCreatureMotion } from '../bestiary/motion'
+import { islandActorModel } from './islandActorModels'
+import type { IslandActorPose } from './islandActors'
 
 type ArtifactModel = {
   mesh: THREE.Group
   signature: string
   movement: THREE.Object3D[]
   react?: (time: number, near: boolean) => void
+  move?: ReturnType<typeof islandActorModel>['move']
 }
 
 function wildReaction(
@@ -41,6 +47,51 @@ function wildReaction(
       else idle(time)
     }
   }
+}
+
+type ArtifactAppearance = Pick<ArtifactModel, 'mesh' | 'react' | 'move'> & { animateParts: boolean }
+
+const concealedCreatureParts: Partial<Record<string, string>> = {
+  'rat-armure': 'rat',
+  'rat-cachette': 'decoy',
+}
+
+function horseBubbles(prop: FieldProp) {
+  const mesh = new THREE.Group()
+  mesh.name = prop.name
+  const color = prop.source === 'horse-white' ? 0xf6fdff : 0xec493e
+  for (let index = 0; index < 5; index++) {
+    const bubble = part(mesh, new THREE.SphereGeometry(0.19, 16, 10), {
+      color,
+      at: [(index - 2) * 0.39, 0.28 + (index % 2) * 0.19, 0],
+      glow: true,
+    })
+    bubble.material.transparent = true
+    bubble.material.opacity = 0.62
+    bubble.material.depthWrite = false
+    bubble.name = 'bubble'
+  }
+  return mesh
+}
+
+function artifactAppearance(
+  prop: FieldProp,
+  actor: IslandActorPose | undefined,
+): ArtifactAppearance {
+  if (actor) return { ...islandActorModel(prop, actor.kind), animateParts: false }
+  if (prop.source === 'horse-white' || prop.source === 'horse-red')
+    return { mesh: horseBubbles(prop), animateParts: true }
+  const creature = prop.wild && prop.id ? fieldCreatures[prop.id] : undefined
+  if (!creature) return { mesh: makeCardModel(prop), animateParts: true }
+
+  const mesh = new THREE.Group()
+  mesh.name = prop.name
+  const body = createCreatureModel(creature.id)
+  const hidden = concealedCreatureParts[prop.source ?? '']
+  const concealed = hidden && body.getObjectByName(hidden)
+  if (concealed) concealed.visible = false
+  mesh.add(body)
+  return { mesh, react: wildReaction(body, creature.id, creature), animateParts: false }
 }
 
 const animateModel: Record<
@@ -86,7 +137,7 @@ const animateModel: Record<
   },
 }
 
-export function fieldProps(scene: THREE.Scene) {
+export function fieldProps(scene: THREE.Scene, readWardrobe?: () => WardrobeEdition) {
   const pointer = new THREE.Vector2()
   const ray = new THREE.Raycaster()
   const cache = new Map<number, ArtifactModel>()
@@ -105,6 +156,8 @@ export function fieldProps(scene: THREE.Scene) {
     nearby?: FieldProp
     camera?: THREE.Camera
     xray?: boolean
+    actors?: ReadonlyMap<number, IslandActorPose>
+    recoil?: CyclopsRecoil
   }
 
   function tie(prop: FieldProp, position: Frame['position'], group: THREE.Group) {
@@ -116,37 +169,47 @@ export function fieldProps(scene: THREE.Scene) {
     const between = a.clone().lerp(b, 0.5)
     between.y -= Math.min(0.35, a.distanceTo(b) * 0.09)
     const curve = new THREE.QuadraticBezierCurve3(a, between, b)
+    const colors: Record<string, number> = {
+      'rat-armure': 0x9fe5ca,
+      'rivaux:duel': 0xe9a375,
+      'rivaux:trade': 0x9ad8ef,
+    }
+    const color = colors[prop.source ?? '']
     part(group, new THREE.TubeGeometry(curve, 18, 0.028, 6), {
-      color: 0xc49b64,
+      color: color ?? 0xc49b64,
       at: [0, 0, 0],
+      glow: Boolean(color),
     })
   }
 
-  function create(prop: FieldProp, frame: Frame, signature: string) {
-    const creature = prop.wild && prop.id ? fieldCreatures[prop.id] : undefined
-    const mesh = creature ? new THREE.Group() : makeCardModel(prop)
-    let react: ArtifactModel['react']
-    if (creature) {
-      const body = createCreatureModel(creature.id)
-      mesh.add(body)
-      react = wildReaction(body, creature.id, creature)
-    }
-    mesh.position.copy(frame.position(prop.point, prop.placement?.height))
-    tie(prop, frame.position, mesh)
+  function modelParts(mesh: THREE.Group, prop: FieldProp, animateParts: boolean) {
     const movement: THREE.Object3D[] = []
+    const xray = prop.id && !prop.actor && !prop.wild
     mesh.traverse((object) => {
       if (
-        prop.id &&
-        !prop.actor &&
-        !prop.wild &&
+        xray &&
         object instanceof THREE.Mesh &&
         object.material instanceof THREE.MeshStandardMaterial
       )
         xrayMaterials.add(object.material)
-      if (!creature && Object.hasOwn(animateModel, object.name)) movement.push(object)
+      if (
+        object.name === 'inscription' ||
+        (animateParts && Object.hasOwn(animateModel, object.name))
+      )
+        movement.push(object)
     })
+    return movement
+  }
+
+  function create(prop: FieldProp, frame: Frame, signature: string) {
+    const actor = frame.actors?.get(prop.key)
+    const { mesh, react, move, animateParts } = artifactAppearance(prop, actor)
+    mesh.position.copy(frame.position(prop.point, prop.placement?.height))
+    mesh.userData.passiveActor = actor?.kind === 'wolfPack'
+    tie(prop, frame.position, mesh)
+    const movement = modelParts(mesh, prop, animateParts)
     layer.add(mesh)
-    const model = { mesh, signature, movement, react }
+    const model = { mesh, signature, movement, react, move }
     cache.set(prop.key, model)
     return model
   }
@@ -164,6 +227,7 @@ export function fieldProps(scene: THREE.Scene) {
   function updateModel(prop: FieldProp, frame: Frame) {
     const signature = JSON.stringify([
       prop.form,
+      frame.actors?.get(prop.key)?.kind,
       prop.id,
       prop.name,
       prop.broken,
@@ -202,23 +266,34 @@ export function fieldProps(scene: THREE.Scene) {
     }
   }
 
+  function animateProp(prop: FieldProp, entry: ArtifactModel, frame: Frame) {
+    for (const object of entry.movement)
+      animateModel[object.name]?.(object, frame.time, frame.camera)
+    const actor = frame.actors?.get(prop.key)
+    if (actor)
+      entry.move?.(actor, frame.time, {
+        gap: frame.camera?.position.distanceTo(entry.mesh.position),
+        wardrobe: readWardrobe?.(),
+      })
+  }
+
+  function drawProp(prop: FieldProp, frame: Frame, at: number) {
+    const entry = updateModel(prop, frame)
+    entry.mesh.position.copy(locate(prop, frame, at))
+    entry.mesh.scale.setScalar(prop.link ? 1 : prop.size)
+    animateProp(prop, entry, frame)
+    entry.react?.(frame.time, frame.nearby?.key === prop.key)
+    if (prop.wild && prop.id === '527')
+      poseCyclopsRecoil(entry.mesh, frame.recoil?.key === prop.key ? frame.recoil : undefined)
+  }
+
   function draw(props: FieldProp[], frame: Frame) {
-    const { nearby, position, time, camera, xray } = frame
+    const { nearby, position, time, xray } = frame
     const active = new Set(props.map(({ key }) => key))
     for (const [key, { mesh }] of cache) if (!active.has(key)) remove(key, mesh)
     const at = Date.now()
-    for (const prop of props) {
-      const entry = updateModel(prop, frame)
-      entry.mesh.position.copy(locate(prop, frame, at))
-      entry.mesh.scale.setScalar(prop.link ? 1 : prop.size)
-      for (const object of entry.movement) animateModel[object.name]?.(object, time, camera)
-      entry.react?.(time, nearby?.key === prop.key)
-    }
+    for (const prop of props) drawProp(prop, frame, at)
     renderXray(Boolean(xray))
-    drawMarker(nearby, position, time)
-  }
-
-  function drawMarker(nearby: Frame['nearby'], position: Frame['position'], time: number) {
     marker.visible = Boolean(nearby)
     if (nearby) {
       marker.position.copy(position(nearby.point, nearby.placement?.height)).y += 0.085
@@ -232,7 +307,7 @@ export function fieldProps(scene: THREE.Scene) {
     pointer.set(((x - rect.left) / rect.width) * 2 - 1, 1 - ((y - rect.top) / rect.height) * 2)
     ray.setFromCamera(pointer, camera)
     const result = ray.intersectObjects(
-      [...cache.values()].map(({ mesh }) => mesh),
+      [...cache.values()].filter(({ mesh }) => !mesh.userData.passiveActor).map(({ mesh }) => mesh),
       true,
     )[0]
     if (!result) return
@@ -313,13 +388,7 @@ export function fieldAvatar(root: THREE.Object3D) {
   const dress = wearableModels(group)
   const appearance = appearanceParts(group)
   const vehicles = ['Automobile', 'Motocyclette', 'Petit bateau'].map((name) => {
-    const model = makeCardModel({
-      key: -1,
-      form: 'vehicle',
-      name,
-      size: 1,
-      point: { x: 0, y: 0 },
-    })
+    const model = makeCardModel({ key: -1, form: 'vehicle', name, size: 1, point: { x: 0, y: 0 } })
     model.position.set(0, -0.24, 0.04)
     model.scale.set(1.3, 0.9, 1.6)
     group.add(model)

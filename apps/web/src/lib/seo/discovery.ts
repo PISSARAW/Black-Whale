@@ -37,6 +37,11 @@ export const DISCOVERY_ROUTES = {
   ],
   experiences: [
     {
+      path: '/greed-island',
+      en: 'Greed Island demo in French with Antokiba and Masadora',
+      fr: 'Démo de Greed Island à Antokiba et Masadora',
+    },
+    {
       path: GUIDE_PATH,
       en: 'Public guide to modes, Nen controls and video releases',
       fr: 'Guide public des modes, des commandes de Nen et des vidéos',

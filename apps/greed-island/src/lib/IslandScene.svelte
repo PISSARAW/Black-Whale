@@ -1,22 +1,27 @@
 <script lang="ts">
-  import DirectionPad from './DirectionPad.svelte'
   import type { FieldProp } from './cards/effects/state'
-  import { sceneArtifacts, type CardCue } from './cards/effects/stage'
+  import { nearestArtifact, sceneArtifacts, type CardCue } from './cards/effects/stage'
   import { onMount, untrack, type Snippet } from 'svelte'
-  import { genthruArena } from './genthruField'
-  import { prepareGenthru, registerGenthruView } from './genthruDuel'
+  import RazorGymMatch from './cards/RazorGymMatch.svelte'
+  import { makeRazorSession, type RazorSession, type RazorStart } from './cards/razorWorldSession'
+  import { wardrobeEdition } from './expeditionWardrobe'
   import DuelHud from './DuelHud.svelte'
+  import { launchHanzoClash } from './hanzoClash'
   import IslandMap from './IslandMap.svelte'
   import NenHud from './NenHud.svelte'
-  import LocationMap from './LocationMap.svelte'
+  import IslandMovement from './IslandMovement.svelte'
   import type { Footstep } from './footsteps'
+  import { explorationKeys } from './explorationControls'
   import { challengeRange, duelCentre, waitingDuel } from './duel'
   import { bridgeIsClear, type IslandEffect } from './interactionEffect'
   import { places, type Expedition, type PlaceId } from './island'
   import { createIslandNen, gyoRange } from './islandNen'
   import { readNenTrace } from './nenHatsu'
+  import { observeRadioRat, radioRatTrace } from './cards/effects/radioRat'
+  import { prepareGenthru, registerGenthruView } from './genthruDuel'
+  import { genthruArena } from './genthruField'
   import { makeNenSession } from './nenSession'
-  import { explorationKeys as keys, hasModifier } from './explorationInput'
+  import type { DuoView } from './cards/duo'
   import type { Control, Exploration } from './three/exploration'
   import { distance, walkable, type Point } from './terrain'
   import type { TourCharacter } from './tourCharacters'
@@ -43,8 +48,11 @@
     bookOpen = false,
     fieldControls,
     cardCue,
-    nearArtifact,
+    nearArtifact = $bindable<FieldProp | undefined>(undefined),
     onArtifactUse,
+    duelMessage = '',
+    sharedPeer,
+    peerCharacter,
   }: {
     character: TourCharacter
     expedition: Expedition
@@ -63,16 +71,22 @@
     fieldControls?: Snippet
     cardCue?: CardCue
     nearArtifact?: FieldProp
+    duelMessage?: string
+    sharedPeer?: DuoView['peer']
+    peerCharacter?: TourCharacter
     onArtifactUse?: (artifact: FieldProp) => void
   } = $props()
-
   let canvas = $state<HTMLCanvasElement>()
   let pointer: { id: number; x: number; y: number; dragged: boolean } | undefined
   let trackingPoint: Point | undefined
   let controller: Exploration | undefined
+  let razor = $state.raw<RazorSession>()
   let guidedArrival = $state.raw<ReturnType<typeof guidedMapArrival>>()
   let mode = $state<'loading' | 'three' | 'map'>('loading')
   let artifacts = $derived(sceneArtifacts(expedition.book))
+  $effect(() => {
+    if (mode === 'map') nearArtifact = nearestArtifact(artifacts, expedition.position, distance)
+  })
   let fallback = $state<IslandMap>()
   let surveying = $state(false)
   let eyeLevel = $derived(
@@ -82,17 +96,23 @@
   let nen = $state.raw(createIslandNen())
   let nenMessage = $state('')
   let duelView = $state.raw(waitingDuel)
-  let nearDuel = $derived(distance(expedition.position, duelCentre) <= challengeRange)
+  let nearDuel = $derived(
+    !peerCharacter && distance(expedition.position, duelCentre) <= challengeRange,
+  )
   let nearGenthru = $derived(
-    duelView.opponent === 'Genthru' &&
+    Boolean(
+      duelView.opponent === 'Genthru' &&
       distance(expedition.position, genthruArena.centre) <= challengeRange,
+    ),
   )
   let gyoMessage = $derived(
     nen.technique.gyo
-      ? (readNenTrace(expedition.position, expedition, gyoRange) ??
+      ? (radioRatTrace(expedition.book, expedition.position) ??
+          readNenTrace(expedition.position, expedition, gyoRange) ??
           'Aucune trace dissimulée à proximité.')
       : '',
   )
+  $effect(() => observeRadioRat(expedition.book, expedition.position, nen.technique.gyo))
   const nenSession = makeNenSession({
     readCharacter: () => character.id,
     readExpedition: () => expedition,
@@ -100,15 +120,8 @@
     onState: (state) => (nen = state),
     onMessage: (message) => (nenMessage = message),
     onSong: () => onNenSong(),
-    prepareDuelHatsu: (hatsu) => controller?.prepareDuelHatsu(hatsu),
+    prepareHatsu: (hatsu) => controller?.prepareHatsu(hatsu),
   })
-
-  export function startGenthru() {
-    const problem = prepareGenthru(expedition.book)
-    if (problem) return problem
-    return controller?.startGenthru() ? '' : 'Approche-toi de la fosse dans la vue 3D.'
-  }
-
   export function healPlayer() {
     return controller?.healPlayer() ?? false
   }
@@ -119,13 +132,18 @@
   }
 
   $effect(() => {
+    if (razor) {
+      razor.paused = bookOpen
+      if (bookOpen) razor.held.clear()
+    }
     if (!bookOpen) return
     controller?.pause()
     releaseMouse()
   })
 
   $effect(() => {
-    if (!destination || bookOpen || mode === 'loading' || (mode === 'map' && !fallback)) return
+    if (!destination || razor || bookOpen || mode === 'loading' || (mode === 'map' && !fallback))
+      return
     const target = cityArrival(destination) ?? destination
     untrack(() => {
       if (mode === 'map') fallback?.walkTo(target)
@@ -135,6 +153,7 @@
   })
 
   function unavailable() {
+    razor = undefined
     releaseMouse()
     controller?.dispose()
     controller = undefined
@@ -154,6 +173,7 @@
         const scene = await startExploration({
           canvas,
           character,
+          peer: peerCharacter && { character: peerCharacter, read: () => sharedPeer },
           readExpedition: () => expedition,
           readEffect: () => interactionEffect,
           readCardCue: () => cardCue,
@@ -164,8 +184,12 @@
             registerGenthruView(expedition.book, state)
           },
           onHatsuInterrupted: nenSession.interruptHatsu,
+          onHatsuImpact: nenSession.reportImpact,
           onMove,
           onWalkEnd: () => (guidedArrival = undefined),
+          onArtifact: (artifact) => {
+            if (artifact !== nearArtifact) nearArtifact = artifact
+          },
           onHeading: (next) => (heading = next),
           onFootstep,
           onUnavailable: unavailable,
@@ -188,17 +212,60 @@
       document.removeEventListener('pointerlockerror', useTracking)
       releaseMouse()
       controller?.dispose()
+      nearArtifact = undefined
     }
   })
 
+  function isMapInput(event: KeyboardEvent) {
+    return event.target instanceof Element && Boolean(event.target.closest('[data-map-controls]'))
+  }
+
+  function hasModifier(event: KeyboardEvent) {
+    return (
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      (event.shiftKey && !explorationKeys[event.key.toLowerCase()]) ||
+      isMapInput(event)
+    )
+  }
   function actionKey(event: KeyboardEvent) {
     if (event.key === 'Escape') releaseMouse()
     if (event.key.toLowerCase() !== 'e' || event.repeat) return
     if (action) onInteract()
     else if (nearArtifact && onArtifactUse) onArtifactUse(nearArtifact)
-    else if (nearDuel && duelView.phase !== 'active') controller?.startDuel()
+    else if (nearDuel) startHanzo()
   }
-
+  function startHanzo() {
+    releaseMouse()
+    if (launchHanzoClash(expedition, character.id)) controller?.pause()
+    else onBlocked('Clash n’a pas pu s’ouvrir. Tu peux réessayer depuis la prairie.')
+  }
+  export function startRazor(request: RazorStart, closeActivities: () => void) {
+    if (!controller || razor || visitRoomAt(expedition.position, false) !== '67') return false
+    const session = makeRazorSession(request)
+    if (!controller.razor.start(session, wardrobeEdition(expedition.book.field))) return false
+    releaseMouse()
+    pointer = undefined
+    controller.pause()
+    razor = session
+    closeActivities()
+    canvas?.focus({ preventScroll: true })
+    return true
+  }
+  function stopRazor() {
+    controller?.razor.stop()
+    razor = undefined
+    canvas?.focus({ preventScroll: true })
+  }
+  export function fieldNen() {
+    return nen.technique
+  }
+  export function startGenthru() {
+    const problem = prepareGenthru(expedition.book)
+    if (problem) return problem
+    return controller?.startGenthru() ? '' : 'Approche-toi de la fosse dans la vue 3D.'
+  }
   function duelKey(event: KeyboardEvent, scene: Exploration) {
     if (duelView.phase !== 'active') return false
     const key = event.key.toLowerCase()
@@ -213,20 +280,23 @@
   }
 
   function keydown(event: KeyboardEvent) {
-    if (bookOpen || hasModifier(event)) return
+    if (razor || bookOpen || hasModifier(event)) return
     if (mode !== 'loading' && nenSession.keydown(event)) return
-    if (!controller) return
+    if (!controller)
+      return mode === 'map' && !action && !nearArtifact ? actionKey(event) : undefined
     if (duelKey(event, controller)) return
+    explorationKey(event, controller)
+  }
+  function explorationKey(event: KeyboardEvent, scene: Exploration) {
     const key = event.key.toLowerCase()
-    const control = keys[key]
+    const control = explorationKeys[key]
     if (!control) {
       actionKey(event)
       return
     }
     event.preventDefault()
-    if (!event.repeat) controller.press(event.code || key, control)
+    if (!event.repeat) scene.press(event.code || key, control)
   }
-
   function keyup(event: KeyboardEvent) {
     nenSession.keyup(event)
     if (event.key === ' ') controller?.guard(false)
@@ -267,17 +337,17 @@
   }
 
   function useTracking() {
-    if (mouse === 'available') mouse = 'tracking'
+    if (!razor && mouse === 'available') mouse = 'tracking'
   }
 
   function lookWithMouse(event: MouseEvent) {
-    if (mouse === 'locked') {
+    if (!razor && mouse === 'locked') {
       controller?.lookBy(-event.movementX * 0.0038, event.movementY * 0.0038)
     }
   }
 
   function turnStart(event: PointerEvent & { currentTarget: HTMLCanvasElement }) {
-    if (event.button !== 0 || pointer) return
+    if (razor || event.button !== 0 || pointer) return
     if (mouse === 'locked') {
       const rect = event.currentTarget.getBoundingClientRect()
       const artifact = controller?.pickArtifact(
@@ -333,13 +403,12 @@
     else if (event.pointerType === 'mouse') captureMouse()
   }
 
-  function pressPad(event: PointerEvent & { currentTarget: HTMLButtonElement }, control: Control) {
-    event.currentTarget.setPointerCapture(event.pointerId)
-    controller?.press(`pointer:${event.pointerId}`, control)
+  function pressControl(source: string, control: Control) {
+    controller?.press(source, control)
   }
 
-  function releasePad(event: PointerEvent) {
-    controller?.release(`pointer:${event.pointerId}`)
+  function releaseControl(source: string) {
+    controller?.release(source)
   }
   function goTo(id: PlaceId) {
     walkFromMap(walkingPlace(expedition.position, places[id]))
@@ -404,7 +473,9 @@
       onMove={moveOnMap}
       {onInteract}
       {onBlocked}
-      {onSector}
+      onSector={peerCharacter ? undefined : onSector}
+      walkingOnly={Boolean(peerCharacter)}
+      paused={Boolean(peerCharacter) && bookOpen}
     />
     {#if action}<div class="map-interaction">{@render interactionButton()}</div>{/if}
     {@render fieldControls?.()}
@@ -414,12 +485,16 @@
     class="exploration-view"
     class:mouse-locked={mouse === 'locked'}
     class:mouse-tracking={mouse === 'tracking'}
+    class:razor-active={razor}
     aria-busy={mode === 'loading'}
   >
     <canvas
       bind:this={canvas}
       tabindex="0"
-      aria-label={`Greed Island en 3D, ${eyeLevel ? 'vue à hauteur d’œil' : 'exploration'}, ${character.name}`}
+      aria-keyshortcuts={razor ? 'J K E V Space' : 'Shift+W Shift+Z Shift+ArrowUp'}
+      aria-label={razor
+        ? 'Parquet 3D de Soufrabi'
+        : `Greed Island en 3D, ${eyeLevel ? 'vue à hauteur d’œil' : 'exploration'}, ${character.name}`}
       onpointerdown={turnStart}
       onpointermove={turnMove}
       onpointerleave={resetTracking}
@@ -427,61 +502,52 @@
       onpointercancel={turnCancel}
       onlostpointercapture={turnCancel}
     ></canvas>
-
-    {@render fieldControls?.()}
+    {#if !razor}{@render fieldControls?.()}{/if}
     {#if mode === 'loading'}
       <p class="scene-loading" role="status">Chargement de l’île…</p>
+    {:else if razor}
+      {#key razor}<RazorGymMatch
+          session={razor}
+          onLook={() => {
+            void canvas?.requestPointerLock()?.catch(() => undefined)
+          }}
+          onLeave={stopRazor}
+        />{/key}
     {:else}
-      {#if mouse === 'available' || mouse === 'drag'}
-        <button type="button" class="mouse-control" onclick={captureMouse}>Activer la souris</button
-        >
-      {:else}
-        <p class="mouse-control" role="status">
-          {mouse === 'locked'
-            ? 'Échap pour libérer la souris'
-            : 'Souris dans la vue · Échap pour quitter'}
-        </p>
-      {/if}
-      <button class="survey-control" type="button" aria-pressed={surveying} onclick={toggleSurvey}>
-        Vue aérienne
-      </button>
-      <LocationMap
-        docked
+      <IslandMovement
+        {mouse}
+        {surveying}
+        {captureMouse}
+        {toggleSurvey}
+        {bookOpen}
         position={expedition.position}
         bridgeOpen={expedition.bridgeOpen}
         {guidedArrival}
-        onWalk={goTo}
-        onTravel={travelTo}
-        onLocalWalk={walkFromMap}
-        {onSector}
+        {goTo}
+        travelTo={peerCharacter ? undefined : travelTo}
+        {walkFromMap}
+        onSector={peerCharacter ? undefined : onSector}
+        {pressControl}
+        {releaseControl}
       />
-
-      <DirectionPad press={pressPad} release={releasePad} />
       {#if action}<div class="scene-interaction">{@render interactionButton()}</div>{/if}
     {/if}
   </div>
 {/if}
 
-{#if mode !== 'loading'}
-  {#if mode === 'three'}
-    <DuelHud
-      view={nearDuel && duelView.opponent === 'Genthru' ? waitingDuel : duelView}
-      character={character.name}
-      near={nearDuel || nearGenthru}
-      onStart={() => {
-        if (nearDuel) controller?.startDuel()
-        else {
-          const message = startGenthru()
-          if (message) onBlocked(message)
-        }
-      }}
-      onLeave={() => controller?.leaveDuel()}
-      onStrike={(kind) => controller?.strike(kind)}
-      onGuard={(active) => controller?.guard(active)}
-      onHatsu={nenSession.useHatsu}
-      readsGuard={duelView.hiddenAura && nen.technique.gyo}
-    />
-  {/if}
+{#if mode !== 'loading' && !razor}
+  <DuelHud
+    view={nearDuel && duelView.phase !== 'active' ? waitingDuel : duelView}
+    {character}
+    result={duelMessage}
+    near={(nearDuel || nearGenthru) && !bookOpen}
+    onStart={() => (nearDuel ? startHanzo() : onBlocked(startGenthru()))}
+    onLeave={() => controller?.leaveDuel()}
+    onStrike={(kind) => controller?.strike(kind)}
+    onGuard={(active) => controller?.guard(active)}
+    onHatsu={nenSession.useHatsu}
+    readsGuard={duelView.hiddenAura && nen.technique.gyo}
+  />
   <NenHud
     state={nen}
     character={character.id}

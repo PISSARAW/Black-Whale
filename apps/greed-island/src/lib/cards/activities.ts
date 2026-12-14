@@ -2,7 +2,6 @@ import {
   allocate,
   belowLimit,
   changeBalance,
-  completeSet,
   convert,
   count,
   owned,
@@ -12,6 +11,8 @@ import {
 import { cardsByNumber, catalogue, spells, titleOf } from './catalogue'
 import { gameTime, moment } from './effects/state'
 import { participants } from './locations'
+import { recordStory } from '../mainStory'
+import { recordQuestPrize } from './quests/progress'
 
 export const packPrice = 10_000
 export const galgaidaPrice = 30_000
@@ -32,6 +33,16 @@ export function reward(book: Book, id: string, now: number) {
 export function buyPack(book: Book, now: number) {
   if (book.jenny < packPrice) return 'Il faut 10 000 J pour acheter un paquet.'
   if (book.pending.length > 42) return 'Range les cartes déjà en main avant d’ouvrir un paquet.'
+  const selected = drawSpellPack(book)
+  if (!selected) return 'Les stocks de sorts sont insuffisants.'
+  if (!changeBalance(book, -packPrice))
+    return 'Les poches libres ne peuvent pas recevoir la monnaie rendue.'
+  for (const id of selected) convert(book, id, now)
+  recordStory(book, 'pack')
+  return `Paquet ouvert · ${selected.map(titleOf).join(', ')}.`
+}
+
+export function drawSpellPack(book: Book) {
   const selected: string[] = []
   while (selected.length < 3) {
     const next = randomFrom(
@@ -39,13 +50,10 @@ export function buyPack(book: Book, now: number) {
         ({ id, limit }) => count(book, id) + selected.filter((item) => item === id).length < limit,
       ),
     )
-    if (!next) return 'Les stocks de sorts sont insuffisants.'
+    if (!next) return
     selected.push(next.id)
   }
-  if (!changeBalance(book, -packPrice))
-    return 'Les poches libres ne peuvent pas recevoir la monnaie rendue.'
-  for (const id of selected) convert(book, id, now)
-  return `Paquet ouvert · ${selected.map(titleOf).join(', ')}.`
+  return selected
 }
 
 export function exchangeSpells(book: Book, now: number) {
@@ -83,12 +91,12 @@ export function settleVouchers(book: Book) {
   return converted ? `${converted} bon(s) deviennent Souffle de l’Archange.` : ''
 }
 
-export function tradePasses(book: Book, now: number) {
+export function tradePasses(book: Book, now: number, prize: '027' | '066' = '027') {
   const potion = book.free.find(({ id, original }) => id === '064' && original !== '1020')
   if (!potion) return 'J’échange un laissez-passer contre un philtre 064 rangé dans ton classeur.'
-  if (!convert(book, '027', now)) return 'Le laissez-passer ne peut pas être converti.'
+  if (!convert(book, prize, now)) return 'La carte de Kazsule ne peut pas être convertie.'
   removeCopy(book, potion.key)
-  return rewardText('027')
+  return rewardText(prize)
 }
 
 export function sellGalgaida(book: Book) {
@@ -97,6 +105,7 @@ export function sellGalgaida(book: Book) {
   if (!changeBalance(book, galgaidaPrice, -1))
     return 'Libère des poches pour recevoir les trois billets.'
   removeCopy(book, galgaida.key)
+  recordStory(book, 'sale')
   return 'Galgaida vendu · +30 000 J.'
 }
 
@@ -177,37 +186,54 @@ export function rollDice(book: Book) {
 const slotSeries = 'dorias:victoires-au-dé'
 const slotBroken = 'dorias:machine-hors-service'
 
-export function slotsBroken(book: Book) {
-  return book.field.fields[slotBroken] === 'Oui'
+export type SlotMachine = 'mixed' | 'rainbow' | 'helmet' | 'dice'
+
+function machineField(field: string, machine: SlotMachine) {
+  return machine === 'mixed' ? field : `${field}:${machine}`
 }
 
-export function changeSlotMachine(book: Book) {
-  delete book.field.fields[slotBroken]
-  delete book.field.fields[slotSeries]
+export function slotsBroken(book: Book, machine: SlotMachine = 'mixed') {
+  return book.field.fields[machineField(slotBroken, machine)] === 'Oui'
+}
+
+export function changeSlotMachine(book: Book, machine: SlotMachine = 'mixed') {
+  delete book.field.fields[machineField(slotBroken, machine)]
+  delete book.field.fields[machineField(slotSeries, machine)]
   return 'Tu changes de machine.'
 }
 
-function trackSlotWins(book: Book, wonByDie: boolean) {
-  const wins = wonByDie ? Number(book.field.fields[slotSeries] ?? 0) + 1 : 0
-  book.field.fields[slotSeries] = String(wins)
+function trackSlotWins(book: Book, machine: SlotMachine, wonByDie: boolean) {
+  const series = machineField(slotSeries, machine)
+  const wins = wonByDie ? Number(book.field.fields[series] ?? 0) + 1 : 0
+  book.field.fields[series] = String(wins)
   if (wins < 5) return ''
-  book.field.fields[slotBroken] = 'Oui'
+  book.field.fields[machineField(slotBroken, machine)] = 'Oui'
   return ' Au cinquième gain consécutif au dé, la machine éclate.'
 }
 
-export function playSlots(book: Book, now: number) {
-  if (slotsBroken(book)) return 'Cette machine est hors service.'
+const slotPrizes: Record<SlotMachine, string[]> = {
+  mixed: ['027', '064', '066'],
+  rainbow: ['079'],
+  helmet: ['090'],
+  dice: ['025'],
+}
+
+export function playSlots(book: Book, now: number, machine: SlotMachine = 'mixed') {
+  if (book.outside) return ''
+  if (slotsBroken(book, machine)) return 'Cette machine est hors service.'
   if (book.jenny < 50) return 'Une partie coûte 50 J.'
+  if (book.pending.length >= 45) return 'Range les cartes en main avant de jouer.'
   if (!changeBalance(book, -50))
     return 'Les poches libres ne peuvent pas recevoir la monnaie rendue.'
   const wonByDie = book.luck === 'star'
   const won = wonByDie || (book.luck !== 'skull' && Math.random() < 1 / 10_000)
   book.luck = undefined
-  const aftermath = trackSlotWins(book, wonByDie)
+  const aftermath = trackSlotWins(book, machine, wonByDie)
   if (!won) return 'La machine s’arrête sans trois 7.'
-  const next = randomFrom(['027', '064', '066'].filter((id) => belowLimit(book, id)))
-  const prize = next ? reward(book, next, now) : 'Les prix sont au plafond.'
-  return `7 · 7 · 7. ${prize}${aftermath}`
+  const next = randomFrom(slotPrizes[machine].filter((id) => belowLimit(book, id)))
+  if (!next || !convert(book, next, now)) return `7 · 7 · 7. Les prix sont au plafond.${aftermath}`
+  if (next === '079') recordQuestPrize(book, next, 'slots', book.pending.at(-1)!.key)
+  return `7 · 7 · 7. ${rewardText(next)}${aftermath}`
 }
 
 const lockedPrizes = new Set(['000', '002', '017', '075', '084', '102', '110', '163', '263', '266'])
@@ -224,8 +250,20 @@ export function lotteryResult(book: Book) {
   )
   if (roll === 'skull') return belowLimit(book, '21449') ? '21449' : undefined
   const eligible =
-    roll === 'star' ? allowed.filter(({ rank }) => luckyRanks.includes(rank)) : allowed
+    roll === 'star'
+      ? allowed.filter(({ id, rank }) => id === '076' || luckyRanks.includes(rank))
+      : allowed
   return randomFrom(eligible)?.id
+}
+
+type Participant = (typeof participants)[number]
+
+export function seedRivalInventory(book: Book, { id, inventory }: Participant) {
+  if (Object.hasOwn(book.rivals, id)) return
+  book.rivals[id] = []
+  for (const card of inventory) {
+    if (belowLimit(book, card)) book.rivals[id].push(allocate(book, card))
+  }
 }
 
 export function meet(book: Book, id: string) {
@@ -233,9 +271,7 @@ export function meet(book: Book, id: string) {
   if (!participant) return ''
   if (book.met.includes(id)) return `${participant.name} figure déjà dans le registre.`
   book.met.push(id)
-  book.rivals[id] = participant.inventory
-    .filter((card) => belowLimit(book, card))
-    .map((card) => allocate(book, card))
+  seedRivalInventory(book, participant)
   const label = `${participant.name} est maintenant dans ton registre de rencontres.`
   moment(
     book.field,
@@ -246,12 +282,18 @@ export function meet(book: Book, id: string) {
 }
 
 export function claimRuler(book: Book, now: number) {
-  if (book.flags.includes('souverain')) return 'La Bénédiction du souverain a déjà été remise.'
-  if (!completeSet(book) || !owned(book).some(({ id }) => id === '110')) {
+  if (
+    book.flags.includes('souverain') ||
+    [...owned(book), ...book.pending].some(
+      ({ id, original }) => id === '000' && original !== '1020',
+    ) ||
+    book.material.some(({ id, expired }) => id === '000' && !expired)
+  )
+    return 'La Bénédiction du souverain a déjà été remise.'
+  if (!owned(book).some(({ id, original }) => id === '110' && original !== '1020')) {
     return 'Le quiz et l’invitation du souverain donnent accès à la dernière carte.'
   }
   if (!convert(book, '000', now)) return 'La Bénédiction ne peut pas être convertie.'
-  book.flags.push('souverain')
   return rewardText('000')
 }
 

@@ -1,11 +1,11 @@
-import type { FightStageId } from './stages'
+import type { CatalogueFightStageId } from './stages'
 import type { StageBackgroundDefinition } from './stageBackgroundTypes'
 import type { BackgroundElement, BackgroundMedium } from './stageBackgroundSceneTypes'
 import { STAGE_BACKGROUND_SCENES } from './stageBackgroundScenes'
 import { BACKGROUND_EVENT_CAPTIONS } from './stageBackgroundEventCaptions'
 
 interface DescriptionContext {
-  stage: FightStageId
+  stage: CatalogueFightStageId
   definition: StageBackgroundDefinition
   participants: readonly string[]
   language: 'fr' | 'en'

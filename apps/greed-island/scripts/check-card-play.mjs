@@ -1,6 +1,10 @@
+import { verifyBomberChapter } from './check-bomber-chapter.mjs'
+import { verifyRemotePunch } from './check-remote-punch.mjs'
+import { verifyRivalCircuit, verifyRoadParley } from './check-rival-circuit.mjs'
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
 import { createServer } from 'vite'
+import { verifyCardQuests } from './card-quest-scenarios.mjs'
 import { verifyCardRules } from './card-rule-scenarios.mjs'
 import { cardFixture, verifyOutcome, verifyNextStep } from './card-play-fixtures.mjs'
 
@@ -15,6 +19,8 @@ try {
   const { catalogue, imposed, spells } = await load('catalogue')
   const inventory = await load('book')
   const activities = await load('activities')
+  const { quests } = await load('quests/catalogue')
+  const { observeRadioRat, radioRatActors } = await load('effects/radioRat')
   const challenges = await load('effects/challengeRewards')
   const { resolvePoker, monsters } = await load('effects/encounters')
   const { cities, materialPlaces } = await load('locations')
@@ -119,12 +125,91 @@ try {
     throw new Error(`Carte absente du tirage préparé · ${id}`)
   }
 
+  const quiz = await load('quiz')
+  const online = await load('competition')
+  const razor = await load('razor')
+  const lineup = ['Gon', 'Killua', 'Biscuit', 'Goreinu', 'Hisoka', 'Kess', 'Barry', 'Nina']
+
+  function winRazor(book) {
+    assert.equal(razor.startDodgeball(lineup.slice(1), 'Nina'), undefined)
+    const match = razor.startDodgeball(lineup, 'Nina')
+    assert.equal(match.challengers.inside.length, 7)
+    assert.equal(challenges.revealSeaCave(book, 15, match), '')
+    assert.equal(razor.callBack(match, 'challengers', 'Nina'), true)
+    assert.equal(razor.callBack(match, 'challengers', 'Nina'), false)
+    const fire = (target, shot) =>
+      assert.equal(razor.attackPirates(match, 'Gon', target, shot), true)
+    const receive = () => {
+      const incoming = razor.pirateThrow(match)
+      assert.equal(razor.defendThrow(match, incoming.heavy ? 'together' : 'catch'), true)
+    }
+    fire('Razor', 'charged')
+    assert.equal(match.pirates.back, false)
+    receive()
+    for (const target of match.pirates.inside.filter((name) => name !== 'Razor')) {
+      fire(target, 'direct')
+      receive()
+    }
+    fire('Razor', 'charged')
+    assert.equal(match.rebound, 'Gon')
+    assert.equal(razor.resolveRebound(match, true), true)
+    assert.equal(challenges.revealSeaCave(book, 14, match), '')
+    return challenges.revealSeaCave(book, 15, match)
+  }
+
+  function verifyCompetition() {
+    const room = {
+      players: new Map([
+        ['first', { name: 'Première', cards: 0, entry: quiz.newEntry() }],
+        ['second', { name: 'Second', cards: 0, entry: quiz.newEntry() }],
+      ]),
+    }
+    online.updateCollection(room, 'first', 98, 0)
+    assert.equal(room.startsAt, undefined)
+    online.updateCollection(room, 'first', 99, 1)
+    assert.equal(room.startsAt, 1 + quiz.announcementDelay)
+    const begin = room.startsAt
+    assert.equal(online.answerCompetition(room, 'second', 0, 0, begin - 1), false)
+    for (let i = 0; i < quiz.quizSize; i++) {
+      const { options, answer } = quiz.quizQuestion(i)
+      assert.equal(new Set(options).size, 5)
+      const now = begin + i * quiz.questionDuration
+      const view = online.competitionView(room, 'TEST', 'second', now)
+      assert.equal(view.question.index, i)
+      assert.ok(!('answer' in view.question))
+      assert.ok(online.answerCompetition(room, 'second', i, answer, now))
+      assert.equal(online.answerCompetition(room, 'second', i, answer, now), false)
+      assert.ok(online.answerCompetition(room, 'first', i, (answer + 1) % 5, now))
+    }
+    const finish = begin + quiz.quizSize * quiz.questionDuration
+    assert.equal(online.answerCompetition(room, 'second', quiz.quizSize, 0, finish), false)
+    assert.equal(online.competitionView(room, 'TEST', 'first', finish).won, false)
+    assert.equal(online.competitionView(room, 'TEST', 'second', finish).won, true)
+    const book = inventory.createBook()
+    assert.match(challenges.rulerInvitation(book, false, finish), /vainqueur/)
+    challenges.rulerInvitation(book, true, finish)
+    inventory.putCopy(book, book.pending.pop(), 'free')
+    activities.claimRuler(book, finish)
+    inventory.putCopy(book, book.pending.pop(), 'specified')
+    assert.equal(quiz.collectionCount(book), 0)
+    return book
+  }
+  const earlyWinner = verifyCompetition()
+  const { hasCleared } = await load('rewardCase')
+  assert.equal(hasCleared(earlyWinner), false)
+  earlyWinner.specified.push(
+    ...imposed
+      .filter(({ id }) => id !== '000')
+      .map(({ id }) => inventory.allocate(earlyWinner, id)),
+  )
+  assert.equal(hasCleared(earlyWinner), true)
+
   const obtain = {
     '000': ({ book, now }) => {
       book.specified = imposed
         .filter(({ id }) => id !== '000')
         .map(({ id }) => inventory.allocate(book, id))
-      challenges.rulerInvitation(book, 3, now)
+      challenges.rulerInvitation(book, true, now)
       const invitation = book.pending.pop()
       assert.equal(invitation?.id, '110')
       inventory.putCopy(book, invitation, 'free')
@@ -132,7 +217,7 @@ try {
     },
     '002': ({ book, now }) => {
       assert.match(challenges.acquireSeaCave(book, now), /Bats les pirates/)
-      challenges.revealSeaCave(book, { players: 15, exchanges: 3 })
+      assert.match(winRazor(book), /Razor est battu/)
       challenges.waitForSeaCave(book, now)
       challenges.acquireSeaCave(book, Date.now())
     },
@@ -154,11 +239,11 @@ try {
     '084': ({ book, now }) => contest(book, '084', now),
     102: ({ book, now }) => exchangeFor(book, now, true),
     110: ({ book, now }) => {
-      assert.match(challenges.rulerInvitation(book, 3, now), /incomplet/)
+      assert.match(challenges.rulerInvitation(book, false, now), /vainqueur/)
       book.specified = imposed
         .filter(({ id }) => id !== '000')
         .map(({ id }) => inventory.allocate(book, id))
-      challenges.rulerInvitation(book, 3, now)
+      challenges.rulerInvitation(book, true, now)
     },
     163: ({ book, now }) => villagers(book, now),
     263: ({ context, now }) => village(context, now),
@@ -217,6 +302,50 @@ try {
 
   function acquire(test, id) {
     const { context: ctx, book } = test
+    if (id === '711') {
+      const position = ctx.position
+      const [armor] = radioRatActors(book)
+      observeRadioRat(book, armor.point, false)
+      assert.equal(radioRatActors(book).length, 1)
+      observeRadioRat(book, armor.point, true)
+      const [, rat] = radioRatActors(book)
+      ctx.position = armor.point
+      actionForArtifact(ctx, rat, () => {}).run()
+      assert.equal(book.pending.length, 0)
+      ctx.position = rat.point
+      actionForArtifact(ctx, rat, () => {}).run()
+      actionForArtifact(ctx, rat, () => {}).run()
+      assert.equal(book.pending.length, 1)
+      assert.equal(book.field.fields['biscuit:repere-gyo'], '1')
+      ctx.position = position
+      return store(ctx, book.pending[0], id)
+    }
+    if (id === '585' || id === '697') {
+      const field = (source, mode = 'ten') => {
+        const prop = sceneArtifacts(book).find(source)
+        assert.ok(prop)
+        const context = { ...ctx, position: prop.point, readNen: () => ({ mode }) }
+        return actionForArtifact(context, prop, () => {}).run()
+      }
+      const locate = (source) => (prop) => prop.source === source
+      const beast = (prop) => prop.id === id && prop.wild
+      if (id === '585') {
+        field(locate('horse-white'))
+        assert.ok(!book.field.fields['créature:585'])
+        field(locate('horse-white'), 'zetsu')
+        field(locate('horse-red'))
+        field(beast)
+      } else {
+        field(beast)
+        field(locate('lizard-mole'))
+      }
+      assert.equal(book.pending.filter((copy) => copy.id === id).length, 1)
+      return store(
+        ctx,
+        book.pending.find((copy) => copy.id === id),
+        id,
+      )
+    }
     if (obtain[id]) {
       obtain[id](test)
       if (id === '263') return inventory.owned(book).find((copy) => copy.id === id)
@@ -372,8 +501,51 @@ try {
 
   if (failures.length) console.error(failures.join('\n'))
   assert.equal(failures.length, 0, 'Parcours incomplets')
+  await verifyRivalCircuit(load)
+  await verifyRoadParley(load)
+  await verifyBomberChapter(load)
+  await verifyRemotePunch(load)
+  await verifyCardQuests(load, server)
   await verifyCardRules(load, rig)
   console.log('Refus, plafonds, échéances et combinaisons vérifiés.')
+  if (process.env.GREED_QUEST_FIXTURES) {
+    const { visitDestination } = await server.ssrLoadModule('/src/lib/worldPassages.ts')
+    const { sectorEntrances } = await server.ssrLoadModule('/src/lib/sectorEntrances.ts')
+    const { cityArrival } = await server.ssrLoadModule('/src/lib/townRoads.ts')
+    const sites = new Set(quests.flatMap(({ steps }) => steps.map(({ site }) => site)))
+    for (const site of [
+      '16',
+      '32',
+      '33',
+      '34',
+      '39',
+      '40',
+      '50',
+      '57',
+      '67',
+      '68',
+      '77',
+      '80',
+      '82',
+      '83',
+    ])
+      sites.add(site)
+    const points = Object.fromEntries(
+      [...sites].map((site) => {
+        const point = visitDestination(site)
+        return [site, point && (cityArrival(point) ?? point)]
+      }),
+    )
+    writeFileSync(
+      process.env.GREED_QUEST_FIXTURES,
+      JSON.stringify({
+        book: inventory.createBook(),
+        quests,
+        points,
+        entrances: sectorEntrances.map(({ entry }) => entry),
+      }),
+    )
+  }
   if (process.env.GREED_CARD_FIXTURES)
     writeFileSync(process.env.GREED_CARD_FIXTURES, JSON.stringify(browserFixtures))
   console.log(`${cards.length} parcours acquisition → rangement → Gain → action terrain vérifiés.`)

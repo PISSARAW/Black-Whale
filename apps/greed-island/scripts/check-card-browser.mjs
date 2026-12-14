@@ -2,6 +2,13 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { acquireInBrowser, pressControl } from './card-browser-acquisition.mjs'
+import { verifyFreshQuestExpedition, verifyQuestsInBrowser } from './card-browser-quests.mjs'
+import { verifyRazorRoom } from './card-browser-razor-room.mjs'
+import { verifyFreshRazorGym } from './card-browser-razor-gym.mjs'
+import { verifyExpansion, verifyExpansionControls } from './card-browser-expansion.mjs'
+import { verifyFreshScenes } from './card-browser-fresh-scenes.mjs'
+import { verifyFreshRivals } from './card-browser-rivals.mjs'
+import { verifyIslandScenes } from './card-browser-island-scenes.mjs'
 import { verifyOutcome } from './card-play-fixtures.mjs'
 
 const fixtures = JSON.parse(
@@ -178,18 +185,144 @@ async function lottery(page, spec) {
   await page.evaluate((luck) => window.cardAudit.setLuck(luck), spec.book.luck)
 }
 
+async function verifySalon() {
+  async function send(input) {
+    const response = await fetch(new URL('/competition', base), {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(input),
+    })
+    return { status: response.status, state: await response.json() }
+  }
+  const created = await send({ action: 'create', name: 'Alice', cards: 98 })
+  assert.equal(created.status, 200, created.state.message)
+  const { code, player } = created.state
+  const joined = await send({ action: 'join', name: 'Basile', code, cards: 25 })
+  assert.equal(joined.status, 200, joined.state.message)
+  assert.notEqual(joined.state.player, player)
+  const announced = await send({ action: 'status', code, player, cards: 99 })
+  const spectator = await send({ action: 'status', code, player: joined.state.player, cards: 25 })
+  assert.equal(spectator.state.startsAt, announced.state.startsAt)
+  assert.ok(announced.state.startsAt - announced.state.now >= 599_000)
+  assert.equal(spectator.state.ranking.find(({ self }) => self).name, 'Basile')
+  assert.equal(spectator.state.ranking[0].cards, 99)
+  assert.equal((await send({ action: 'answer', code, player, index: 0, option: 0 })).status, 409)
+  console.log('Salon · deux sessions, classement partagé et annonce simultanée vérifiés.')
+}
+
+async function verifyQuestSites(page) {
+  const spec = structuredClone(fixtures.find(({ id }) => id === '001'))
+  spec.book.free = []
+  spec.book.specified = []
+  spec.book.pending = []
+  spec.book.quests = {}
+  spec.book.shopPurchases = { 39: 49 }
+  spec.book.jenny = 20_000
+  await page.evaluate((fixture) => window.cardAudit.reset(fixture), spec)
+
+  const activities = page.getByRole('region', { name: 'Activités liées aux cartes' })
+  async function visit(site) {
+    await closePanel(page)
+    await page.evaluate((entry) => window.cardAudit.enter(entry), site)
+    await pressControl(page.getByRole('button', { name: 'Activités du lieu' }))
+  }
+  async function click(name) {
+    await pressControl(activities.getByRole('button', { name, exact: true }))
+  }
+  async function quest(id) {
+    await pressControl(activities.locator('summary').filter({ hasText: new RegExp(`^${id} ·`) }))
+  }
+  await visit('94')
+  await quest('001')
+  await click('Commencer')
+  await click('Consigner l’indice de l’ancien')
+  await visit('93')
+  await quest('001')
+  await click('Examiner les repères sur le terrain')
+  await useNearby(
+    page,
+    (await status(page)).props.find(({ key }) => key === -40_011),
+  )
+  await pressControl(page.getByRole('button', { name: 'Activités du lieu' }))
+  if (!(await activities.getByRole('button', { name: 'Convertir le seuil du Jardin' }).isVisible()))
+    await quest('001')
+  await click('Convertir le seuil du Jardin')
+  await click('Convertir la récompense')
+  assert.ok((await status(page)).book.pending.some(({ id }) => id === '001'))
+
+  await visit('39')
+  await pressControl(activities.locator('summary').filter({ hasText: /^Boutique d’échange$/ }))
+  await click('Une ration · 100 J')
+  await activities.getByLabel('Cartes imposées de rang B').selectOption('021')
+  await pressControl(activities.getByRole('button', { name: /Acheter · 5/ }))
+  assert.ok((await status(page)).book.pending.some(({ id }) => id === '021'))
+
+  await visit('57')
+  await page.evaluate(() => window.cardAudit.setLuck('star'))
+  await click('Jouer · 079 · Diamant arc-en-ciel · 50 J')
+  assert.ok((await status(page)).book.pending.some(({ id }) => id === '079'))
+  console.log(
+    'Interface · quête 001 avec repère 3D, achat de rang B et machine du diamant vérifiés.',
+  )
+}
+
 const selected = new Set(process.argv.slice(2))
-const page = await browser.newPage({ viewport: { width: 900, height: 660 } })
-// Preserve real WebGL frames while limiting software-rendering load in headless CI.
-await page.addInitScript(() => {
-  window.requestAnimationFrame = (callback) => setTimeout(() => callback(performance.now()), 125)
-  window.cancelAnimationFrame = (frame) => clearTimeout(frame)
-})
-page.setDefaultTimeout(5500)
-await page.goto(base, { timeout: 35_000, waitUntil: 'domcontentloaded' })
-await page.waitForFunction(() => Boolean(window.cardAudit), undefined, { timeout: 35_000 })
-const failures = []
+const islandScenes = ['island-scenes', 'antokiba-spells', 'motaricke-agenda', 'genthru-duel'].some(
+  (tag) => selected.has(tag),
+)
 try {
+  if (!selected.size || selected.has('110')) await verifySalon()
+  if (!selected.size || selected.has('002') || selected.has('razor-room'))
+    await verifyRazorRoom(
+      browser,
+      base,
+      fixtures.find(({ id }) => id === '002'),
+    )
+  if (!(selected.size === 1 && selected.has('razor-room'))) {
+    const storageState = selected.has('quests-fresh') ? process.env.GREED_QUEST_SAVE : undefined
+    const page = await browser.newPage({ viewport: { width: 900, height: 660 }, storageState })
+    // Preserve real WebGL frames while limiting software-rendering load in headless CI.
+    if (
+      !['quests-fresh', 'scenes-fresh', 'rivals-fresh', 'expansion-fresh', 'razor-gym-fresh'].some(
+        (tag) => selected.has(tag),
+      ) &&
+      !islandScenes
+    )
+      await page.addInitScript(() => {
+        window.requestAnimationFrame = (callback) =>
+          setTimeout(() => callback(performance.now()), 125)
+        window.cancelAnimationFrame = (frame) => clearTimeout(frame)
+      })
+    page.on('pageerror', (error) => console.error(`Erreur navigateur · ${error.message}`))
+    page.setDefaultTimeout(8500)
+    await page.goto(base, { timeout: 35_000, waitUntil: 'domcontentloaded' })
+    await page.waitForFunction(() => Boolean(window.cardAudit), undefined, {
+      polling: 250,
+      timeout: 75_000,
+    })
+    if (!selected.size || selected.has('quests')) await verifyQuestSites(page)
+    if (selected.has('razor-gym-fresh')) await verifyFreshRazorGym(page)
+    else if (selected.has('expansion-controls')) await verifyExpansionControls(page)
+    else if (selected.has('expansion-fresh')) await verifyExpansion(page)
+    else if (selected.has('rivals-fresh')) await verifyFreshRivals(page)
+    else if (selected.has('scenes-fresh')) await verifyFreshScenes(page)
+    else if (selected.has('quests-fresh')) await verifyFreshQuestExpedition(page)
+    else if (islandScenes) {
+      if (selected.has('711')) await verifyCards(page, new Set(['711']))
+      await verifyIslandScenes(
+        page,
+        JSON.parse(readFileSync(process.env.GREED_QUEST_FIXTURES, 'utf8')),
+        selected,
+      )
+    } else if (selected.has('quests-all')) await verifyQuestsInBrowser(page, selected)
+    else await verifyCards(page, selected)
+  }
+} finally {
+  await browser.close()
+}
+
+async function verifyCards(page, selected) {
+  const failures = []
   for (const data of fixtures.filter(({ id }) => !selected.size || selected.has(id))) {
     const spec = { ...data }
     try {
@@ -209,12 +342,20 @@ try {
     } catch (error) {
       const current = await status(page)
       failures.push(spec.id)
+      const ui = await page.evaluate(() => ({
+        dialogs: [...document.querySelectorAll('dialog[open]')].map((dialog) =>
+          dialog.getAttribute('aria-labelledby'),
+        ),
+        controls: [...document.querySelectorAll('.field-toggle')].map((button) => ({
+          label: button.textContent.trim(),
+          visible: Boolean(button.getClientRects().length),
+        })),
+      }))
+      console.error(JSON.stringify(ui))
       console.error(
         `ÉCHEC\t${spec.id}\t${error.message.split('\n').filter(Boolean).slice(0, 5).join(' ')} · ${current.message} · ${current.sector ?? current.site ?? 'île'}`,
       )
     }
   }
   assert.deepEqual(failures, [])
-} finally {
-  await browser.close()
 }

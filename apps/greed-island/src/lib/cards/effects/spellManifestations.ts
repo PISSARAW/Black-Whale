@@ -408,7 +408,7 @@ function counterForm(
   if (book.guards.holy < before.holy) return 'water'
   if (before.curtain && !book.guards.curtain) return 'veil'
   if (book.equipped.includes('087') && id === '1013') return 'block'
-  if (book.equipped.includes('084') && ['1007', '1022'].includes(id)) return 'reflect'
+  if (book.equipped.includes('084') && ['1006', '1007', '1022'].includes(id)) return 'reflect'
   if (book.equipped.includes('095') && ['1002', '1007'].includes(id)) return 'veil'
 }
 

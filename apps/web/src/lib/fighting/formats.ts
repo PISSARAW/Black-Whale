@@ -1,7 +1,8 @@
 import { FIGHT_FPS } from './fightClock'
 import { DUEL_HEALTH } from './health'
 
-export type FightFormatId = 'heavens-arena' | 'knockout' | 'arcade' | 'heavens-death-match'
+export type FightFormatId =
+  'heavens-arena' | 'knockout' | 'arcade' | 'heavens-death-match' | 'shiso-sparring'
 export type FightVictoryRule = 'points' | 'health' | 'hybrid'
 
 export interface FightFormat {
@@ -80,11 +81,27 @@ export const FIGHT_FORMATS: readonly FightFormat[] = [
   },
 ]
 
+const SHISO_SPARRING: FightFormat = {
+  id: 'shiso-sparring',
+  titleFr: 'Entraînement à Shiso',
+  titleEn: 'Shiso sparring',
+  descriptionFr: 'Une manche de 60 secondes contre Hanzo.',
+  descriptionEn: 'One 60-second round against Hanzo.',
+  victory: 'health',
+  hitTarget: null,
+  knockdownTarget: null,
+  health: 100,
+  roundFrames: 60 * FIGHT_FPS,
+  scenarioOnly: true,
+  singleBout: true,
+}
+
 /** Formats offered in the free-duel picker. */
 export const PICKABLE_FIGHT_FORMATS = FIGHT_FORMATS.filter((format) => !format.scenarioOnly)
 
 export const DEFAULT_FIGHT_FORMAT: FightFormatId = 'arcade'
 
 export function fightFormat(id: FightFormatId): FightFormat {
+  if (id === SHISO_SPARRING.id) return SHISO_SPARRING
   return FIGHT_FORMATS.find((format) => format.id === id) ?? FIGHT_FORMATS[2]
 }

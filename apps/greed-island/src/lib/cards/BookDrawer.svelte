@@ -1,8 +1,11 @@
 <script lang="ts">
+  import { tick } from 'svelte'
+  import { usesTouchLayout } from '../touchLayout'
   import Conversation from './effects/Conversation.svelte'
   import FieldJournal from './effects/FieldJournal.svelte'
   import { presentRival } from './effects/spellManifestations'
   import { gainInScene } from './effects/stage'
+  import QuizCompetition from './QuizCompetition.svelte'
   import CardDetail from './CardDetail.svelte'
   import {
     cashSlots,
@@ -28,27 +31,39 @@
     inspectByRival,
     rehearseCorruption,
   } from './spellAttacks'
-  import { cityFor, isImposed, showCopies, type SpellContext } from './spellContext'
+  import { cityFor, isImposed, isRivalImposed, showCopies, type SpellContext } from './spellContext'
   import { participants } from './locations'
   import './book.css'
 
   let {
     open = $bindable(),
+    worldQuiz = $bindable(false),
     book,
     context,
     message,
     report,
     heal,
+    locate,
   }: {
     open: boolean
+    worldQuiz?: boolean
     book: Book
     context: Omit<SpellContext, 'copy' | 'target' | 'detail'>
     message: string
     report: (message: string) => void
     heal: () => boolean
+    locate: (site: string) => void
   } = $props()
 
-  type Tab = 'specified' | 'free' | 'pending' | 'material' | 'catalogue' | 'players' | 'journal'
+  type Tab =
+    | 'specified'
+    | 'free'
+    | 'pending'
+    | 'material'
+    | 'catalogue'
+    | 'players'
+    | 'journal'
+    | 'competition'
   const tabs: { id: Tab; name: string }[] = [
     { id: 'specified', name: 'Poches imposées' },
     { id: 'free', name: 'Poches libres' },
@@ -56,6 +71,7 @@
     { id: 'material', name: 'Objets' },
     { id: 'catalogue', name: 'Catalogue' },
     { id: 'players', name: 'Rencontres' },
+    { id: 'competition', name: 'Compétition' },
     { id: 'journal', name: 'Carnet de terrain' },
   ]
   const blankCopy: Copy = { key: -1, id: '' }
@@ -112,6 +128,17 @@
     serial = key
   }
 
+  async function selectFromList(id: string, key = -1) {
+    select(id, key)
+    if (!usesTouchLayout()) return
+    await tick()
+    dialog?.querySelector('.book-sheet')?.scrollIntoView({ block: 'start' })
+  }
+
+  export function showCompetition() {
+    showTab('competition')
+  }
+
   function showTab(next: Tab) {
     tab = next
     if (next === 'free' && book.free.length) select(book.free[0].id, book.free[0].key)
@@ -148,7 +175,10 @@
 <dialog
   class="greed-book"
   bind:this={dialog}
-  onclose={() => (open = false)}
+  oncancel={(event) => {
+    event.preventDefault()
+    open = false
+  }}
   aria-labelledby="book-title"
 >
   <header class="book-header">
@@ -171,12 +201,15 @@
       </button>
     {/each}
   </div>
+  <div hidden={tab !== 'competition'}>
+    <QuizCompetition {book} {report} bind:worldQuiz />
+  </div>
   {#if message}<p class="book-message" role="status">{message}</p>{/if}
   {#if book.hex}
     <p class="book-message danger" role="status">
       {book.hex.id === '1013'
         ? 'Retour au départ · Pont-levis'
-        : 'Larcin · Mur défensif ou Réflexion'}.
+        : `${titleOf(book.hex.id)} · Mur défensif ou Réflexion`}.
       {Math.max(0, Math.ceil((book.hex.due - context.now) / 1000))} s pour répondre dans tes poches libres.
     </p>
   {/if}
@@ -218,7 +251,16 @@
       {/each}
     </div>
   {:else if tab === 'journal'}
-    <FieldJournal {book} now={context.now} {report} />
+    <FieldJournal
+      {book}
+      now={context.now}
+      {report}
+      locate={(site) => {
+        context.showSite(site)
+        locate(site)
+        open = false
+      }}
+    />
   {:else if tab === 'players'}
     <div class="pending-section">
       {#each participants.filter(({ id }) => book.met.includes(id)) as person (person.id)}
@@ -229,10 +271,12 @@
                 Pistage · {cityFor(book, person.id)?.name ?? 'hors du jeu'}
               </p>{/if}
             {#if book.watched.includes(person.id) && cityFor(book, person.id)}
-              <p>Surveillance · {showCopies((book.rivals[person.id] ?? []).filter(isImposed))}</p>
+              <p>
+                Surveillance · {showCopies((book.rivals[person.id] ?? []).filter(isRivalImposed))}
+              </p>
             {/if}
           </div>
-          {#if person.id === 'mot' && context.city === '18' && !book.outside}
+          {#if person.id === 'mot' && context.city === cityFor(book, 'mot')?.id && context.city && !book.outside}
             <button
               onclick={() =>
                 report(
@@ -271,7 +315,7 @@
         <p>Les joueurs rencontrés dans les secteurs s’inscrivent ici.</p>
       {/each}
     </div>
-  {:else}
+  {:else if tab !== 'competition'}
     <div class="book-content">
       <section class="book-index" aria-label="Liste des cartes">
         {#if tab === 'specified'}
@@ -283,7 +327,7 @@
                 aria-pressed={chosen === item.id}
                 aria-label={`${item.id} · ${item.name}${filled ? '' : ' · poche vide'}`}
                 title={item.name}
-                onclick={() => select(item.id)}>{item.id}</button
+                onclick={() => selectFromList(item.id)}>{item.id}</button
               >
             {/each}
           </div>
@@ -291,7 +335,7 @@
               Le Caveau de Riquewihr, à Antokiba, propose le défi du Galgaida.
             </p>{/if}
           {#if completeSet(book)}<p>
-              Les cartes 001–099 sont réunies. Le quiz est disponible à Shiso.
+              Les cartes 001–099 sont réunies. Ouvre Compétition pour disputer le quiz.
             </p>{/if}
         {:else if tab === 'free'}
           {#if book.jenny}<p>
@@ -300,7 +344,9 @@
           <ul class="book-list">
             {#each book.free as item (item.key)}
               <li>
-                <button aria-pressed={serial === item.key} onclick={() => select(item.id, item.key)}
+                <button
+                  aria-pressed={serial === item.key}
+                  onclick={() => selectFromList(item.id, item.key)}
                   ><span>{item.id}</span>{titleOf(item.id)}</button
                 >
               </li>
@@ -310,7 +356,9 @@
           <ul class="book-list">
             {#each book.material as item (item.key)}
               <li>
-                <button aria-pressed={serial === item.key} onclick={() => select(item.id, item.key)}
+                <button
+                  aria-pressed={serial === item.key}
+                  onclick={() => selectFromList(item.id, item.key)}
                   ><span>{item.id}</span>{titleOf(item.id)}{item.used ? ' · épuisé' : ''}</button
                 >
               </li>
@@ -340,7 +388,7 @@
           <ul class="book-list">
             {#each filtered as item (item.id)}
               <li>
-                <button aria-pressed={chosen === item.id} onclick={() => select(item.id)}
+                <button aria-pressed={chosen === item.id} onclick={() => selectFromList(item.id)}
                   ><span>{item.id}</span>{item.name}</button
                 >
               </li>

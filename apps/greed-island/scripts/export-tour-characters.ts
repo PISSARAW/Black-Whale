@@ -121,6 +121,9 @@ async function exportCharacter(character: TourCharacter, edition: WardrobeEditio
 
   const nodes: THREE.Object3D[] = []
   model.turns.traverseVisible((node) => nodes.push(node))
+  const restingEyes = nodes
+    .filter(({ name }) => name === 'face-eye-left' || name === 'face-eye-right')
+    .map((node) => ({ node, height: node.scale.y }))
   const properties = ['position', 'quaternion', 'scale'] as const
   const tuple = (node: THREE.Object3D, property: (typeof properties)[number]) =>
     node[property].toArray()
@@ -164,6 +167,8 @@ async function exportCharacter(character: TourCharacter, edition: WardrobeEditio
     sampleClip('fallen', 0.1),
   ]
   poseAt('idle', 0)
+  // Idle wardrobe poses can leave the expression from the last sampled fallen clip intact.
+  for (const { node, height } of restingEyes) node.scale.y = height
   portableOutlines(model.turns)
   if (cast) model.turns.userData.wardrobeEdition = cast.version
   const asset = await new GLTFExporter().parseAsync(model.turns, { binary: true, animations })

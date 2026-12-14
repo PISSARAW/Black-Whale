@@ -55,6 +55,7 @@ services:
       PORT: '3000'
       HOST: 0.0.0.0
       ORIGIN: https://${DOMAIN:?Set DOMAIN in .env.production}
+      GREED_ISLAND_ORIGIN: ${GREED_ISLAND_ORIGIN:-https://greed-island.${DOMAIN}}
       # Caddy is the single hop in front of this container, so the last entry of
       # X-Forwarded-For is the real client. Without these two, every request
       # appears to come from the Docker bridge address.
@@ -142,6 +143,9 @@ services:
       dockerfile: infrastructure/docker/Dockerfile.greed-island
     environment:
       ORIGIN: https://greed-island.${DOMAIN:?Set DOMAIN in .env.production}
+      GREED_ISLAND_DUO_DATA: /var/lib/greed-island/duo
+    volumes:
+      - greed_island_data:/var/lib/greed-island
     expose: ['3004']
     healthcheck:
       test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:3004/]
@@ -272,6 +276,7 @@ volumes:
   postgres_data:
   postgres_backups:
   clash_data:
+  greed_island_data:
   caddy_data:
   caddy_config:
   umami_data:

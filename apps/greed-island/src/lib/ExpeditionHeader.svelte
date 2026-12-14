@@ -10,6 +10,7 @@
     onPause,
     onBook,
     onMap,
+    onStory,
     children,
   }: {
     location: string
@@ -20,6 +21,7 @@
     onPause: () => void
     onBook: () => void
     onMap: () => void
+    onStory?: () => void
     children?: Snippet
   } = $props()
 
@@ -75,6 +77,7 @@
     <button onclick={onBook}
       >Classeur{#if pending}<span class="world-count">{pending}</span>{/if} <kbd>B</kbd></button
     >
+    {#if onStory}<button onclick={onStory} aria-label="Histoire principale">Histoire</button>{/if}
     <button onclick={onPause}>Pause <kbd>Échap</kbd></button>
     {@render children?.()}
   </nav>

@@ -17,7 +17,7 @@ type Options = {
   onState: (state: IslandNen) => void
   onMessage: (message: string) => void
   onSong: () => void
-  prepareDuelHatsu: (hatsu: Hatsu) => HatsuResult | undefined
+  prepareHatsu: (hatsu: Hatsu) => HatsuResult | undefined
 }
 
 const keys = new Set(['v', 'c', 'i', 'k', 'l'])
@@ -59,7 +59,7 @@ export function makeNenSession(options: Options) {
     if (!hatsu) return
     if (state.aura < hatsu.cost) return message('Ta réserve d’aura est trop basse.')
     const result =
-      options.prepareDuelHatsu(hatsu) ??
+      options.prepareHatsu(hatsu) ??
       castHatsu(hatsu, options.readExpedition(), options.readHeading())
     message(result.message)
     if (!result.cast) return
@@ -98,6 +98,7 @@ export function makeNenSession(options: Options) {
       sync()
     },
     useHatsu,
+    reportImpact: message,
     interruptHatsu() {
       if (state.cast) apply({ ...state, cast: undefined })
     },

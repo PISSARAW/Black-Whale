@@ -120,6 +120,15 @@ const ORIGINAL_STAGE_SOUNDS = {
 
 export const STAGE_SOUNDS: Readonly<Record<FightStageId, StageSoundProfile>> = {
   ...ORIGINAL_STAGE_SOUNDS,
+  'shiso-prairie': {
+    ...ORIGINAL_STAGE_SOUNDS['heavens-arena'],
+    identity: 'Vent dans les herbes de Shiso',
+    floor: 'carpet',
+    room: 0.4,
+    wet: 0.06,
+    air: 0.034,
+    accent: 'sea',
+  },
   ...additionalStageSounds(ORIGINAL_STAGE_SOUNDS),
 }
 

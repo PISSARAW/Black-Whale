@@ -1,4 +1,11 @@
 <script lang="ts">
+  import RivalEvents from './RivalEvents.svelte'
+  import RivalParley from './RivalParley.svelte'
+  import { besideRoadRival } from './rivalRoad'
+  import BomberStory from './BomberStory.svelte'
+  import { bomberSites } from './bomberStory'
+  import type { Point } from '../terrain'
+  import { playStoryScene, storyScenesAt } from '../mainStory'
   import BiscuitTraining from '../BiscuitTraining.svelte'
   import {
     lessonProgress,
@@ -7,11 +14,15 @@
     type BiscuitLesson,
   } from '../biscuitTraining'
   import type { TourCharacterId } from '../tourCharacters'
+  import QuestActivities from './quests/QuestActivities.svelte'
+  import TradeShop from './quests/TradeShop.svelte'
+  import { questSites } from './quests/catalogue'
+  import { tradeRareCards } from './quests/trade'
   import RewardCase from './RewardCase.svelte'
-  import { sealCase } from './rewardCase'
+  import { hasCleared, sealCase, selectedRewards } from './rewardCase'
   import type { CardStage } from './effects/stage'
   import FieldActivities from './effects/FieldActivities.svelte'
-  import { availableParticipant } from './locations'
+  import { availableParticipant, exchangeOpponent, exchangeSite } from './locations'
   import {
     acquireSeaCave,
     convertVillagers,
@@ -19,6 +30,7 @@
     waitForSeaCave,
   } from './effects/challengeRewards'
   import Challenges from './Challenges.svelte'
+  import type { RazorStart } from './razorWorldSession'
   import { owned, removeCopy, type Book } from './book'
   import {
     beginMeal,
@@ -32,6 +44,7 @@
     playSlots,
     changeSlotMachine,
     slotsBroken,
+    type SlotMachine,
     redeemVoucher,
     reward,
     sellGalgaida,
@@ -43,28 +56,34 @@
 
   let {
     book,
+    character,
     site,
+    position,
     city,
     now,
     report,
     openBook,
+    close,
     leave,
     stage,
-    character,
     startGenthru,
+    startRazor,
   }: {
     book: Book
+    character: TourCharacterId
     site: string
+    position: Point
     city?: string
     now: number
     report: (message: string) => void
     openBook: () => void
+    close: () => void
     leave: () => void
     stage?: CardStage
-    character: TourCharacterId
-    startGenthru: () => void
+    startGenthru: () => string
+    startRazor: (request: RazorStart) => boolean
   } = $props()
-  const challengeSites = new Set(['33', '59', '60', '67', '84'])
+  const challengeSites = new Set(['33', '59', '60', '67'])
   const activitySites = new Set([
     '15',
     '16',
@@ -81,31 +100,52 @@
     '19',
     '65',
     '53',
+    '62',
   ])
   let people = $derived(
     participants.filter(
       ({ id }) =>
-        cityFor(book, id)?.id === city &&
+        (exchangeOpponent(id) && !book.rivalMoves[id]
+          ? site === exchangeSite
+          : cityFor(book, id)?.id === city) &&
         !book.met.includes(id) &&
         availableParticipant(book, id, now),
     ),
   )
   let activeMeal = $derived(book.meal && book.meal.end > now ? book.meal : undefined)
   let ticket = $derived(book.free.find(({ id }) => id === '266'))
+  let storyScenes = $derived(storyScenesAt(book, site))
   let nextTraining = $derived(nextBiscuitLesson(book, character))
   let training = $derived(nextTraining?.site === site ? nextTraining : undefined)
   let finishingTraining = $state<BiscuitLesson>()
   let trainingTimer: ReturnType<typeof setTimeout> | undefined
   let shownTraining = $derived(finishingTraining?.site === site ? finishingTraining : training)
+  $effect(() => () => clearTimeout(trainingTimer))
+
   let capture = $derived(
     training?.kind === 'capture'
       ? { id: training.creatures[lessonProgress(book, training)], onCapture: recordTrainingCapture }
       : undefined,
   )
   let isSite = $derived(
-    shownTraining || site === '80' || activitySites.has(site) || challengeSites.has(site),
+    shownTraining ||
+      besideRoadRival(book, 'nara', { position, now }) ||
+      besideRoadRival(book, 'soren', { position, now }) ||
+      storyScenes.some(({ available }) => available) ||
+      activitySites.has(site) ||
+      challengeSites.has(site) ||
+      questSites.has(site) ||
+      bomberSites.includes(site) ||
+      Object.keys(book.quests).length > 0,
   )
-  $effect(() => () => clearTimeout(trainingTimer))
+  let elenaDialog = $state<HTMLDialogElement>()
+
+  const machines: { id: SlotMachine; name: string }[] = [
+    { id: 'mixed', name: 'Prix du casino' },
+    { id: 'rainbow', name: '079 · Diamant arc-en-ciel' },
+    { id: 'helmet', name: '090 · Casque de mémoire' },
+    { id: 'dice', name: '025 · Dé du risque' },
+  ]
 
   function finishTraining(lesson: BiscuitLesson, result: string) {
     if (lesson.kind === 'timing' || lesson.kind === 'read' || lesson.kind === 'shape') {
@@ -120,12 +160,18 @@
 
   function recordTrainingCapture(creature: string) {
     return training?.kind === 'capture'
-      ? playBiscuitTrial(book, character, { site, id: training.id, creature })
+      ? playBiscuitTrial(book, character, site, training.id, { creature })
       : ''
   }
 
-  function playMachine() {
-    const result = playSlots(book, Date.now())
+  function confrontGenthru() {
+    const message = startGenthru()
+    if (message) report(message)
+    else close()
+  }
+
+  function playMachine(machine: SlotMachine) {
+    const result = playSlots(book, Date.now(), machine)
     if (result.startsWith('7 ·') || result.startsWith('La machine')) {
       stage?.emit('use', '025', {
         item: {
@@ -133,7 +179,7 @@
           phase: 'use',
           action: 'Jouer à Dorias',
           result,
-          broken: slotsBroken(book),
+          broken: slotsBroken(book, machine),
           subject: 'dorias',
         },
       })
@@ -147,12 +193,18 @@
     leave()
     report('Elena valide le billet. Tu quittes Greed Island.')
   }
+
+  function leaveWithCoffret() {
+    if (!sealCase(book)) return
+    elenaDialog?.close()
+    leave()
+  }
 </script>
 
 {#if (isSite || people.length) && !book.outside}
   <section class="card-activity" aria-label="Activités liées aux cartes">
     {#if challengeSites.has(site)}
-      {#key site}<Challenges {book} {site} {report} />{/key}
+      {#key site}<Challenges {book} {site} {report} {startRazor} />{/key}
     {:else if site === '34'}
       <h3>Le défi du Galgaida</h3>
       <p>Termine le plat en moins de 30 minutes pour recevoir la carte 1217.</p>
@@ -167,6 +219,7 @@
     {:else if site === '39' || site === '52'}
       <h3>Comptoir d’échange</h3>
       <button onclick={() => report(sellGalgaida(book))}>Vendre un Galgaida · 30 000 J</button>
+      {#key site}<TradeShop {book} {site} {report} />{/key}
     {:else if site === '50'}
       <h3>Boutique de sorts</h3>
       <p>{book.jenny.toLocaleString('fr-FR')} J disponibles. Trois cartes tirées par paquet.</p>
@@ -214,29 +267,60 @@
       </p>
       <button onclick={() => report(buyPassage(book, Date.now()))}>Obtenir le billet 266</button>
       <button disabled={!ticket} onclick={leaveWithTicket}>Présenter ton billet à Elena</button>
-      {#if book.flags.includes('souverain')}
+      {#if hasCleared(book)}
         <button
-          disabled={book.exportKeys.length !== 3}
-          onclick={() => {
-            if (!sealCase(book)) return
-            leave()
-            report('Elena valide les trois cartes du coffret.')
-          }}>Faire valider le coffret par Elena</button
+          disabled={selectedRewards(book).length !== 3}
+          onclick={() => elenaDialog?.showModal()}>Faire valider le coffret par Elena</button
         >
+        <dialog
+          class="elena-dialog"
+          bind:this={elenaDialog}
+          aria-labelledby="elena-title"
+          aria-describedby="elena-confirmation"
+          oncancel={(event) => event.preventDefault()}
+          onkeydown={(event) => event.stopPropagation()}
+        >
+          <h3 id="elena-title">Elena</h3>
+          <p id="elena-confirmation">Elena valide les trois cartes du coffret.</p>
+          <button onclick={leaveWithCoffret}>Quitter Greed Island</button>
+        </dialog>
       {/if}
     {:else if site === '57'}
       <h3>Machines à sous de Dorias</h3>
       <p>Trois 7 donnent une carte. Une chance sur 10 000 par partie avant l’effet du dé.</p>
-      {#if slotsBroken(book)}
-        <p>Les rouleaux sont brisés. Cette machine est hors service.</p>
-        <button onclick={() => report(changeSlotMachine(book))}>Passer à une autre machine</button>
-      {:else}
-        <button onclick={playMachine}>Jouer · 50 J</button>
-      {/if}
+      {#each machines as machine (machine.id)}
+        <div>
+          <span>{machine.name}</span>
+          {#if slotsBroken(book, machine.id)}
+            <button onclick={() => report(changeSlotMachine(book, machine.id))}
+              >Passer à une autre machine · {machine.name}</button
+            >
+          {:else}
+            <button onclick={() => playMachine(machine.id)}
+              >{machine.id === 'mixed' ? 'Jouer · 50 J' : `Jouer · ${machine.name} · 50 J`}</button
+            >
+          {/if}
+        </div>
+      {/each}
       <button onclick={() => report(tradePasses(book, Date.now()))}
         >Échanger un philtre 064 contre un laissez-passer</button
       >
+      <button onclick={() => report(tradePasses(book, Date.now(), '066'))}
+        >Accepter l’autre offre de Kazsule · 066 contre 064</button
+      >
       {#if book.luck}<p>Le prochain tirage reçoit l’effet du dé.</p>{/if}
+    {:else if site === '62'}
+      <h3>L’offre de Tsezguerra</h3>
+      <p>
+        La Parcelle de forêt, la Grotte de disparition et le Dragon miniature sont proposés en lot.
+        En face, le Jade des ténèbres.
+      </p>
+      <button onclick={() => report(tradeRareCards(book, false, Date.now()))}
+        >Céder le 073 contre 001, 005 et 051</button
+      >
+      <button onclick={() => report(tradeRareCards(book, true, Date.now()))}
+        >Céder 001, 005 et 051 contre le 073</button
+      >
     {:else if site === '68'}
       <h3>Entrée de la grotte sous-marine</h3>
       <p>
@@ -257,24 +341,37 @@
     {:else if site === '85'}
       <h3>Dwun et List</h3>
       <button
-        disabled={!owned(book).some(({ id }) => id === '110')}
+        disabled={!owned(book).some(({ id, original }) => id === '110' && original !== '1020')}
         onclick={() => report(claimRuler(book, Date.now()))}>Présenter ton invitation</button
       >
     {/if}
-    {#if site === '80'}
-      <h3>La fosse de Genthru</h3>
-      {#if book.flags.includes('histoire:genthru')}
-        <p>Genthru est vaincu.</p>
-      {:else}
-        <p>Attire Genthru au-dessus de la fosse, puis fais tomber le gros rocher.</p>
-        <button onclick={startGenthru}>Affronter Genthru dans la clairière</button>
+    {#each storyScenes as scene (scene.id)}
+      {#if scene.available}
+        <h3>{scene.title}</h3>
+        <p>{scene.done ? scene.result : scene.prompt}</p>
+        {#if !scene.done && scene.id === 'genthru'}
+          <button onclick={confrontGenthru}>Affronter Genthru dans la clairière</button>
+        {:else if !scene.done}
+          <button onclick={() => report(playStoryScene(book, scene.id, site, true))}
+            >{scene.action}</button
+          >
+          {#if scene.wrong}
+            <button onclick={() => report(playStoryScene(book, scene.id, site, false))}
+              >{scene.wrong[0]}</button
+            >
+          {/if}
+        {/if}
       {/if}
-    {/if}
+    {/each}
     {#if shownTraining}
       {#key shownTraining.id}
         <BiscuitTraining {book} {character} lesson={shownTraining} report={finishTraining} />
       {/key}
     {/if}
+    <QuestActivities {book} {site} {now} {stage} {report} {close} {character} />
+    <BomberStory {book} {site} {now} {report} />
+    <RivalParley {book} {position} {report} {now} />
+    <RivalEvents {book} {site} {position} {stage} {report} {close} />
     <FieldActivities {book} {site} {report} {stage} {capture} />
     {#each people as person (person.id)}
       <button onclick={() => report(meet(book, person.id))}>Rencontrer {person.name}</button>
@@ -288,6 +385,18 @@
 {/if}
 
 <style>
+  .elena-dialog {
+    width: min(28rem, calc(100% - 2rem));
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    background: var(--panel);
+    color: #f2ecdb;
+  }
+
+  .elena-dialog::backdrop {
+    background: rgb(0 0 0 / 70%);
+  }
   section {
     background: #e9e3ce;
     color: #23332b;

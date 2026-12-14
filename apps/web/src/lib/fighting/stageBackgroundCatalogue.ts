@@ -1,7 +1,7 @@
 import { describeStageBackground } from './stageBackgroundDescriptions'
 import { SHIP_BACKGROUNDS } from './stageBackgroundShip'
 import { ROYAL_BACKGROUNDS } from './stageBackgroundRoyal'
-import type { FightStageId } from './stages'
+import type { CatalogueFightStageId, FightStageId } from './stages'
 import type { StageBackgroundDefinition } from './stageBackgroundTypes'
 import { fighterDefinition } from './roster'
 import type { FightState } from './types'
@@ -9,7 +9,7 @@ import type { FightState } from './types'
 export const STAGE_BACKGROUNDS = {
   ...SHIP_BACKGROUNDS,
   ...ROYAL_BACKGROUNDS,
-} satisfies Record<FightStageId, StageBackgroundDefinition>
+} satisfies Record<CatalogueFightStageId, StageBackgroundDefinition>
 
 export function backgroundParticipants(state?: FightState): string[] {
   if (!state) return []
@@ -21,6 +21,7 @@ export function stageBackgroundDescription(
   participants: readonly string[],
   language: 'fr' | 'en' = 'fr',
 ): string {
+  if (stage === 'shiso-prairie') return ''
   return describeStageBackground({
     stage,
     definition: STAGE_BACKGROUNDS[stage],

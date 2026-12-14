@@ -1,5 +1,8 @@
+import { seededRandom } from '../seededRandom'
+export { seededRandom } from '../seededRandom'
 import * as THREE from 'three'
 import { promenadeGrade } from '../aiaiPromenade'
+import { outerCityLevel, outerDeckHeight, outerGroundAt } from '../outerCityWorld'
 import { shelterRoomAt, type ShelterSite } from '../conicalShelters'
 import {
   aiai,
@@ -228,7 +231,7 @@ function castleTerrain(point: Point, height: number) {
 }
 
 export function foundationHeight(point: Point) {
-  return terrainHeight(point)
+  return outerSurfaceHeight(point) ?? terrainHeight(point)
 }
 
 export function buildingFoundationHeight(site: Building) {
@@ -267,7 +270,10 @@ const elenaFoundation = inhabitedBuildings.find(({ label }) => label === elenaTo
 
 export function urbanFloorHeight(lot: UrbanLot) {
   const door = urbanDoor(lot)
-  return (districtWalkingSurface(door) ?? terrainHeight(door)) + 0.06 + (lot.entryRise ?? 0)
+  const street = lot.streetFront ? outerSurfaceHeight(door) : undefined
+  return (
+    (street ?? districtWalkingSurface(door) ?? terrainHeight(door)) + 0.06 + (lot.entryRise ?? 0)
+  )
 }
 
 export function shelterFloorHeight(site: ShelterSite) {
@@ -282,7 +288,18 @@ export function shelterFloorHeight(site: ShelterSite) {
   return Math.max(...samples.map(terrainHeight)) + 0.018
 }
 
-function landmarkGroundHeight(point: Point) {
+function outerSurfaceHeight(point: Point) {
+  const outer = outerGroundAt(point)
+  if (outer?.local) return outerCityLevel
+  if (outer) return outerDeckHeight(outer, point, terrainHeight(outer.city.gate))
+}
+
+export function groundHeight(point: Point): number {
+  const street = outerSurfaceHeight(point)
+  if (street !== undefined) {
+    const lot = urbanRoomAt(point)
+    return lot ? urbanFloorHeight(lot) + urbanInteriorRise(lot, point) : street
+  }
   const section = nickesSection(point)
   if (section && section.gap < 0) return nickesFloor(section) + nickesDaisHeight(section)
   const shelter = shelterRoomAt(point)
@@ -308,11 +325,6 @@ function landmarkGroundHeight(point: Point) {
     (point.y - elenaFoundation.center.y) / aspect,
   )
   if (rise !== undefined) return foundationHeight(elenaFoundation.center) + 0.075 + rise
-}
-
-export function groundHeight(point: Point): number {
-  const landmark = landmarkGroundHeight(point)
-  if (landmark !== undefined) return landmark
   const foundation = inhabitedBuildings.find((site) => belongsTo(site, point))
   if (foundation) return buildingFoundationHeight(foundation) + 0.075
   const urban = urbanRoomAt(point)
@@ -359,14 +371,6 @@ function terrainColor(point: Point, elevation: number, random: () => number) {
     .lerp(sand, 1 - smoothstep(Math.min(coastDistance(point), -lakeDistance(point)), 0.15, 3.2))
     .lerp(deep, 1 - smoothstep(elevation, -0.5, 0.25))
     .multiplyScalar(0.92 + random() * 0.13)
-}
-
-export function seededRandom(seed: number) {
-  let state = seed
-  return () => {
-    state = (Math.imul(1664525, state) + 1013904223) >>> 0
-    return state / 0x100000000
-  }
 }
 
 function paddedInterior(site: Building, point: Point) {

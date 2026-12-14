@@ -8,6 +8,7 @@
   export let state: FightState
   export let language: 'fr' | 'en'
   export let replay = false
+  export let islandDuel = false
   export let introEnabled = false
   export let startFight: () => void
   export let rematch: () => void
@@ -32,6 +33,7 @@
   <FightResults
     {state}
     {language}
+    {islandDuel}
     onRematch={rematch}
     onContinue={continueMatch}
     onChoose={chooseAgain}

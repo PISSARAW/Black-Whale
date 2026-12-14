@@ -2,7 +2,7 @@
 
 **An interactive Hunter × Hunter Succession War archive with a walkable 3D ship, playable Nen duels, and fan films.**
 
-[**exploreblackwhale.com**](https://exploreblackwhale.com) · [Guide](https://exploreblackwhale.com/guide) · [Ship map](https://exploreblackwhale.com/ship) · [3D tour](https://exploreblackwhale.com/tour) · [Clash](https://exploreblackwhale.com/fighting) · [Arena](https://exploreblackwhale.com/arena) · [Cinema](https://exploreblackwhale.com/cinema)
+[**exploreblackwhale.com**](https://exploreblackwhale.com) · [Guide](https://exploreblackwhale.com/guide) · [Ship map](https://exploreblackwhale.com/ship) · [3D tour](https://exploreblackwhale.com/tour) · [Clash](https://exploreblackwhale.com/fighting) · [Arena](https://exploreblackwhale.com/arena) · [Cinema](https://exploreblackwhale.com/cinema) · [Greed Island](https://greed-island.exploreblackwhale.com/)
 
 **Follow Black Whale** · [TikTok @aetelion](https://www.tiktok.com/@aetelion) · [YouTube @konixx764](https://www.youtube.com/@konixx764) · [X @toucktor](https://x.com/toucktor)
 
@@ -46,6 +46,12 @@ A canonical event identifies a `StoryCursor`; a pure reducer replays typed event
 - Deterministic replays let you revisit an exchange and branch into a new bout. The replay coach flags openings you could have punished. [Arena documentation](apps/web/src/lib/arena/README.md)
 
 [![The Arena mode selection screen](.github/assets/arena.png)](https://exploreblackwhale.com/arena)
+
+### Explore Greed Island
+
+[Explore Greed Island](https://greed-island.exploreblackwhale.com/) is a standalone 3D fan game based on the Greed Island arc. Explore the island from Shiso to Limeiro, collect cards, cast spells with the Book, and take on challenges such as Razor’s match at Soufrabi.
+
+The main site also hosts an [Antokiba and Masadora demo](https://exploreblackwhale.com/fr/greed-island). The repository documents the [cards and spells](docs/greed-island-cartes/README.md) and the [island atlas](docs/greed-island-reperes-canon.md).
 
 ### Black Whale Cinema
 
@@ -135,7 +141,8 @@ All five resolve through the same temporal model. Nen abilities emit the same ty
 black-whale/
 ├── apps/
 │   ├── web/       # Public SvelteKit app (port 3000)
-│   └── admin/     # Back-office SvelteKit app (port 3002)
+│   ├── admin/    # Back-office SvelteKit app (port 3002)
+│   └── greed-island/  # Standalone Greed Island SvelteKit app (port 3004)
 │
 ├── packages/
 │   ├── domain/              # Shared TypeScript models & domain events
@@ -187,6 +194,8 @@ pnpm --filter "@black-whale/database" db:push
 
 pnpm dev            # every app in parallel, web on :3000
 ```
+
+Run the standalone island on port 3004 with `pnpm --filter @black-whale/greed-island dev`.
 
 Or bring up the whole stack in Docker:
 

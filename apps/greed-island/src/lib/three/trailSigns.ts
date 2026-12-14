@@ -10,6 +10,42 @@ type Marker = { point: Point; outbound: string; inbound: string; direction: Poin
 
 const markers: Marker[] = [
   {
+    point: { x: 142, y: 168 },
+    direction: { x: 1, y: 0 },
+    outbound: 'Vers Limeiro',
+    inbound: 'Vers Bunzen',
+  },
+  {
+    point: { x: 103, y: 302 },
+    direction: { x: 0, y: -1 },
+    outbound: 'Vers Bunzen',
+    inbound: 'Parvis de Masadora',
+  },
+  {
+    point: { x: 91, y: 254 },
+    direction: { x: 0, y: -1 },
+    outbound: 'Piliers de Bunzen',
+    inbound: 'Vers Masadora',
+  },
+  {
+    point: { x: 143, y: 239 },
+    direction: { x: -1, y: 1 },
+    outbound: 'Vers Masadora',
+    inbound: 'Vers Limeiro',
+  },
+  {
+    point: { x: 124, y: 302 },
+    direction: { x: -1, y: 1 },
+    outbound: 'Parvis de Masadora',
+    inbound: 'Sentier de Limeiro',
+  },
+  {
+    point: { x: 237, y: 263 },
+    direction: { x: -1, y: -1 },
+    outbound: 'Vers Limeiro',
+    inbound: 'Vers Soufrabi',
+  },
+  {
     point: { x: 279.8, y: 333.3 },
     direction: { x: 1, y: 0 },
     outbound: 'Vers la grotte',

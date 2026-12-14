@@ -1,5 +1,5 @@
 import { buildBiohazardCuffs } from '$lib/tour/biohazardCuffsModel'
-import { buildEmittedFist } from '$lib/tour/emittedFistModel'
+import { buildEmittedFist, REMOTE_PUNCH_COLOUR } from '$lib/tour/emittedFistModel'
 import { buildGrimmelArrow, buildRisingSun } from '$lib/tour/emittedHatsuModels'
 import { buildObjectApparition } from '$lib/tour/apparitionObjectView'
 import { buildBasicApparition } from '$lib/tour/apparitionBasicView'
@@ -36,7 +36,7 @@ export const EXTRA_VISIT_MODELS = {
     face.material.side = context.THREE.DoubleSide
     context.root.add(face)
   }),
-  'emitted-fist': source('mark', 0xbcecff, (_seen, context) =>
+  'emitted-fist': source('mark', REMOTE_PUNCH_COLOUR, (_seen, context) =>
     context.root.add(buildEmittedFist(context.THREE, context.skin)),
   ),
   'grimmel-arrow': source('mark', 0xf7e27d, (_seen, context) =>

@@ -38,6 +38,21 @@ export interface FightingStyle {
 }
 
 const STYLES: Record<FighterId, FightingStyle> = {
+  gon: {
+    id: 'gon',
+    nameFr: 'Renforcement rapproché',
+    nameEn: 'Close-range enhancement',
+    descriptionFr:
+      'Entre au contact pour charger Pierre, avec Ciseaux et Papier pour varier la distance.',
+    descriptionEn: 'Closes in to charge Rock, with Scissors and Paper for other ranges.',
+    preferredRange: [5, 9],
+    retreatBelowHealth: 16,
+    guardRange: 12,
+    moveScale: 1.07,
+    specialChance: 0.22,
+    heavyThreshold: 0.48,
+    attacks: { light: {}, heavy: {}, special: {}, ranged: {} },
+  },
   kurapika: {
     id: 'kurapika',
     nameFr: 'Contre tactique',

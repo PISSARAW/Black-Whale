@@ -1,6 +1,8 @@
 import type { Footstep } from '../footsteps'
 import type { IslandCue } from '../interactionEffect'
-import { portWater as shore } from '../geography'
+import { aspect } from '../geography'
+import { islandShelter } from '../islandShelter'
+import { islandWeather, smooth } from '../islandWeather'
 import { coastDistance } from '../terrainField'
 import { places } from '../island'
 import { distance, type Point } from '../terrain'
@@ -13,14 +15,9 @@ export type ListeningPose = { position: Point; heading: number }
 const chimes = { x: places.shrine.x + 0.35, y: places.shrine.y - 3.2 }
 const pitches = [474, 561, 643, 746, 861]
 
-function smooth(min: number, max: number, value: number) {
-  const t = Math.max(0, Math.min(1, (value - min) / (max - min)))
-  return t * t * (3 - 2 * t)
-}
-
 function panToward({ position, heading }: ListeningPose, source: Point) {
   const x = source.x - position.x
-  const z = (source.y - position.y) * (2 / 3)
+  const z = (source.y - position.y) / aspect
   const length = Math.max(1, Math.hypot(x, z))
   return (-Math.cos(heading) * x + Math.sin(heading) * z) / length
 }
@@ -119,12 +116,15 @@ function strikeChime(context: AudioContext, into: AudioNode, at: number) {
 function updateSea(
   sea: { swell: ReturnType<typeof noiseLayer>; foam: ReturnType<typeof noiseLayer> },
   pose: ListeningPose,
-  time: number,
+  { time, sheltered }: { time: number; sheltered: boolean },
 ) {
-  const coast = 1 - smooth(2.8, 24, coastDistance(pose.position))
+  const { x, y } = pose.position
+  const coast = sheltered ? 0 : 1 - smooth(1.6, 8.5, Math.abs(coastDistance(pose.position)))
+  const dx = coastDistance({ x: x - 1, y }) - coastDistance({ x: x + 1, y })
+  const dz = coastDistance({ x, y: y - aspect }) - coastDistance({ x, y: y + aspect })
   const wave = smooth(-1.1, 0.95, Math.sin(time * 0.97) + 0.34 * Math.sin(time * 1.66 + 1.4))
   const wash = smooth(-0.74, 0.96, Math.sin(time * 0.97 - 0.67) + 0.26 * Math.sin(time * 1.66))
-  const pan = panToward(pose, shore)
+  const pan = panToward(pose, { x: x + dx, y: y + dz * aspect })
   sea.swell.level.gain.setTargetAtTime(coast * (0.12 + 0.24 * wave), time, 0.24)
   sea.swell.filter.frequency.setTargetAtTime(320 + 370 * wave, time, 0.22)
   sea.foam.level.gain.setTargetAtTime(coast * (0.02 + 0.21 * wash), time, 0.24)
@@ -134,12 +134,11 @@ function updateSea(
 
 function updateWind(
   wind: { body: ReturnType<typeof noiseLayer>; air: ReturnType<typeof noiseLayer> },
-  position: Point,
+  { sheltered, overcast }: { sheltered: boolean; overcast: number },
   time: number,
 ) {
-  const inland = smooth(3, 18, distance(position, places.quay))
   const gust = smooth(-1.12, 1.08, Math.sin(time * 0.64 + 0.3) + Math.sin(time * 1.43) * 0.38)
-  const exposure = 0.22 + 0.78 * inland
+  const exposure = sheltered ? 0.04 : 0.24 + 0.42 * overcast
   wind.body.level.gain.setTargetAtTime(exposure * (0.105 + 0.24 * gust), time, 0.29)
   wind.body.filter.frequency.setTargetAtTime(250 + 310 * gust, time, 0.29)
   wind.air.level.gain.setTargetAtTime(exposure * (0.028 + 0.1 * gust), time, 0.34)
@@ -175,6 +174,13 @@ export function createIslandAmbience(context: AudioContext) {
       q: 0.66,
     }),
   }
+  const rain = noiseLayer(context, master, {
+    noise,
+    offset: 8.3,
+    type: 'lowpass',
+    frequency: 4800,
+    q: 0.52,
+  })
   const wind = {
     body: noiseLayer(context, master, {
       noise,
@@ -232,8 +238,12 @@ export function createIslandAmbience(context: AudioContext) {
     update(pose: ListeningPose) {
       if (!active || context.state !== 'running') return
       const time = context.currentTime
-      updateSea(sea, pose, time)
-      updateWind(wind, pose.position, time)
+      const sheltered = islandShelter(pose.position)
+      const weather = islandWeather(Date.now())
+      updateSea(sea, pose, { time, sheltered })
+      updateWind(wind, { sheltered, overcast: weather.overcast }, time)
+      rain.filter.frequency.setTargetAtTime(sheltered ? 930 : 5100, time, 0.23)
+      rain.level.gain.setTargetAtTime(weather.rain * (sheltered ? 0.075 : 0.36), time, 0.25)
       updateChimes(pose, time)
     },
   }

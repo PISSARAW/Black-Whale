@@ -132,14 +132,23 @@ function atShopFront(site: Building, point: Point) {
   return z > edge && z < edge + streetView && x < site.size[0] / 2
 }
 
-export function visitRoomAt(point: Point) {
+function landmarkRoom(point: Point) {
   const repaire = nickesVisit(point)
   if (repaire) return repaire.entry
   if (shelterRoomAt(point)) return '42'
   if (point.x >= caveEntrance.x - 0.6 && inCavePassage(point)) return '95'
   if (etaLevel(point) !== undefined) return '32'
+}
+
+export function visitRoomAt(point: Point, includeShopfront = true) {
+  const special = landmarkRoom(point)
+  if (special) return special
   const site = inhabitedBuildings.find((building) => belongsTo(building, point))
-  const shop = site ?? eyeLevelShopfronts.find((building) => atShopFront(building, point))
+  const shop =
+    site ??
+    (includeShopfront
+      ? eyeLevelShopfronts.find((building) => atShopFront(building, point))
+      : undefined)
   return shop ? buildingPassage(shop)?.entry : urbanRoomAt(point)?.entry
 }
 

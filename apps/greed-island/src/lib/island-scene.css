@@ -94,52 +94,6 @@ button.mouse-control:hover {
   margin-top: 6px;
 }
 
-.direction-pad {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  display: none;
-  grid-template-areas: '. forward .' 'left back right';
-  gap: 5px;
-}
-
-.direction-pad button {
-  display: grid;
-  place-items: center;
-  width: 45px;
-  height: 45px;
-  padding: 0;
-  border: 1px solid #e2c99eaa;
-  border-radius: 8px;
-  background: #172421dc;
-  color: #fff2d6;
-  font-size: 1.1rem;
-  font-weight: 600;
-  touch-action: none;
-  user-select: none;
-}
-
-.direction-pad button:active {
-  background: #f1d194;
-  color: #252213;
-}
-
-.direction-pad .forward {
-  grid-area: forward;
-}
-
-.direction-pad .back {
-  grid-area: back;
-}
-
-.direction-pad .left {
-  grid-area: left;
-}
-
-.direction-pad .right {
-  grid-area: right;
-}
-
 .scene-interaction {
   position: absolute;
   right: 12px;
@@ -169,12 +123,6 @@ button.mouse-control:hover {
   }
 }
 
-@media (pointer: coarse), (max-width: 680px) {
-  .direction-pad {
-    display: grid;
-  }
-}
-
 @media (pointer: coarse) {
   .mouse-control {
     display: none;
@@ -197,4 +145,17 @@ button.mouse-control:hover {
 .survey-control[aria-pressed='true'] {
   border-color: var(--gold);
   color: var(--gold);
+}
+
+.razor-active canvas {
+  cursor: crosshair;
+}
+@media (max-width: 640px) {
+  .razor-active {
+    aspect-ratio: auto;
+  }
+  .razor-active canvas {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
 }

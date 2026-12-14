@@ -12,7 +12,7 @@
 
 {#if $routePath === '/fighting'}<FightMenuMusic />{/if}
 
-{#if /^\/fighting\/(pvp|profile|tournament|teams)(\/|$)/.test($routePath)}
+{#if /^\/fighting\/(pvp|profile|tournament|teams|island-duel)(\/|$)/.test($routePath)}
   <slot />
 {:else}
   {#key $page.data.spoilerFilter?.limit}

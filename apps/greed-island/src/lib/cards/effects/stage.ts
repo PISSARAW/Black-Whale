@@ -1,21 +1,21 @@
-import { gain, type Book, type Copy, type Material } from '../book'
+import { gain, storePending, type Book, type Copy, type Material } from '../book'
 import { titleOf } from '../catalogue'
 import { materialPlaces } from '../locations'
 import { worldSites } from '../../worldPassages'
 import { jobDisplay, type MaterialPresentation } from './materialPresentation'
 import type { SpellPresentation } from './spellManifestations'
-import { genthruField } from '../../genthruField'
 import { aspect, type Point } from '../../geography'
 import { distance, walkable } from '../../terrain'
+import { townResidentProps } from '../../townResidents'
 import type { FieldProp } from './state'
 import { choiceArtifacts } from './worldChoices'
-import { worldActors } from './worldActors'
+import { exchangeActors, worldActors } from './worldActors'
 import { caveReturn, sectorStations, villageOnIsland } from './worldStations'
 import { seaPassageProps } from './seaPassages'
 
 export type Placement = { point: Point; sector?: string; height?: number }
 export type CueKind =
-  'book' | 'gain' | 'spell' | 'flight' | 'angel' | 'dice' | 'gem' | 'use' | 'encounter'
+  'book' | 'gain' | 'spell' | 'flight' | 'angel' | 'dice' | 'gem' | 'use' | 'encounter' | 'store'
 export type CardCue = {
   kind: CueKind
   id?: string
@@ -61,6 +61,19 @@ export function placePendingArtifacts(book: Book, stage: CardStage) {
     spot.point.y += Math.floor(index / 5) * 0.36
     item.placement = spot
   }
+}
+
+export function storeInScene(
+  { book, stage }: { book: Book; stage?: CardStage },
+  artifact: FieldProp,
+  pocket: 'specified' | 'free',
+) {
+  const count = book[pocket].length
+  const message = storePending(book, artifact.key, pocket)
+  if (book[pocket].length > count) {
+    stage?.emit('store', artifact.id, { from: artifact.placement ?? { point: artifact.point } })
+  }
+  return message
 }
 
 function freePlacement(book: Book, stage: CardStage) {
@@ -240,13 +253,13 @@ export function sceneArtifacts(book: Book, sector?: string) {
     .map((prop) => dressArtifact(book, byKey, prop))
     .concat(choiceArtifacts(book, sector))
   return sector
-    ? [...props, ...sectorStations(book, sector)]
+    ? [...props, ...sectorStations(book, sector), ...exchangeActors(book, sector)]
     : [
         ...props,
-        ...genthruField(book),
         ...seaPassageProps(book),
         ...caveReturn(book),
         ...worldActors(book),
+        ...townResidentProps(),
         ...villageOnIsland(book),
         ...guideArtifact(book),
       ]

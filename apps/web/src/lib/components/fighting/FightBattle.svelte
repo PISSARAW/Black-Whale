@@ -46,6 +46,7 @@
   export let language: 'fr' | 'en'
   export let state: FightState
   export let paused: boolean
+  export let islandDuel = false
   export let controls: FightControls
   export let actions: FightBattleActions
   export let replays: FightReplayController
@@ -84,7 +85,7 @@
   $: pausedView = paused || Boolean($replays.playback && !$replays.playback.running)
   $: showControls = controlMode === 'on' || (controlMode === 'auto' && touchDevice)
   $: hasTraining = state.mode === 'training' || Boolean($school || $lessons || practice.active)
-  $: introEnabled = !$replays.playback && !hasTraining
+  $: introEnabled = !islandDuel && !$replays.playback && !hasTraining
   function menuKey(event: KeyboardEvent) {
     if (event.key !== 'Escape' || event.repeat || event.defaultPrevented || paused) return
     event.preventDefault()
@@ -205,6 +206,7 @@
         {language}
         replay={replays.active}
         {introEnabled}
+        {islandDuel}
         startFight={() => {
           if (touchDevice) void enterFightFullscreen(target)
           actions.startFight()
@@ -230,6 +232,7 @@
           {state}
           {language}
           replay={replays.active}
+          {islandDuel}
           canRematch={!$lessons && !$school && !practice.active}
           onRematch={actions.rematch}
           onChoose={actions.chooseAgain}

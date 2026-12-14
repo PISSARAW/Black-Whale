@@ -1,13 +1,20 @@
+import { recordStory } from '../../mainStory'
 import { reward } from '../activities'
 import { day, gameTime, hour } from './state'
 import { waitInField } from './play'
-import { completeSet, type Book } from '../book'
+import { owned, type Book } from '../book'
+import type { Match } from '../razor'
 
-export const rulerAnswers = ['Les 40 sorts', 'Réunir 15 joueurs', 'Le Collier du Paladin'] as const
-
-export function rulerInvitation(book: Book, score: number, now: number) {
-  if (!completeSet(book) || score !== rulerAnswers.length)
-    return 'Le quiz du souverain est incomplet.'
+export function rulerInvitation(book: Book, won: boolean, now: number) {
+  if (!won) return 'Seul le vainqueur du quiz reçoit l’invitation.'
+  if (
+    book.flags.includes('souverain') ||
+    [...owned(book), ...book.pending].some(
+      ({ id, original }) => id === '110' && original !== '1020',
+    )
+  )
+    return 'L’invitation du souverain est déjà dans ton classeur ou en main.'
+  if (!book.flags.includes('quiz-vainqueur')) book.flags.push('quiz-vainqueur')
   return reward(book, '110', now)
 }
 
@@ -52,9 +59,14 @@ export function captureBeetles(book: Book, now: number) {
   return `${obtained} lucane(s) capturé(s) au pied de l’arbre. Range les cartes en main.`
 }
 
-export function revealSeaCave(book: Book, score: { players: number; exchanges: number }) {
-  if (score.players < 15 || score.exchanges < 3) return ''
-  if (!book.flags.includes('razor')) book.flags.push('razor')
+export function revealSeaCave(book: Book, group: number, match: Match) {
+  if (group !== 15 || match.winner !== 'challengers' || match.pirates.inside.length) return ''
+  return recordRazorVictory(book)
+}
+
+export function recordRazorVictory(book: Book) {
+  if (book.flags.includes('razor')) return ''
+  book.flags.push('razor')
   return 'Razor est battu. L’entrée de la grotte est révélée depuis le phare.'
 }
 
@@ -76,7 +88,10 @@ export function acquireSeaCave(book: Book, now: number) {
   if (!book.flags.includes('razor'))
     return 'Bats les pirates de Soufrabi avant de convertir l’entrée.'
   if (!seaCaveOpen(book, now)) return 'La marée du matin doit dégager l’entrée.'
-  return reward(book, '002', now)
+  const previous = book.pending.length
+  const result = reward(book, '002', now)
+  if (book.pending.length > previous) recordStory(book, 'littoral')
+  return result
 }
 
 export function convertVillagers(book: Book, now: number) {

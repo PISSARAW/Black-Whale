@@ -73,6 +73,15 @@ export interface ProjectileProfile {
  * mundane stone instead of gaining an invented Nen technique.
  */
 const CANONICAL_PROJECTILES: Partial<Record<FighterId, ProjectileProfile>> = {
+  gon: projectile({
+    matter: 'nen',
+    labels: ['Jajanken · Papier', 'Jajanken · Paper'],
+    shape: 'orb',
+    colour: '#ebc86a',
+    speed: 42,
+    damage: 7,
+    size: [1.05, 0.8],
+  }),
   hisoka: projectile({
     matter: 'object',
     labels: ['Carte', 'Card'],

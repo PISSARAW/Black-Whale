@@ -1,17 +1,10 @@
 import * as THREE from 'three'
-import {
-  aiai,
-  antokiba,
-  lakeOverlook,
-  limeiro,
-  masadora,
-  rockyArea,
-  shiso,
-  type Point,
-} from '../geography'
+import { aiai, antokiba, lakeOverlook, limeiro, masadora, shiso, type Point } from '../geography'
 import { mapPlaces, places } from '../island'
 import { offset } from '../placeLayout'
 import { worldTrails } from '../worldPassages'
+import { sectorEntrances } from '../sectorEntrances'
+import { rockyOutcrops } from '../rockyOutcrops'
 import { coastDistance } from '../terrainField'
 import { dock } from '../portDock'
 import { fountainCenter } from '../terrainModels'
@@ -23,7 +16,7 @@ import { markAtlasModel } from './atlasPlacement'
 import { addTrailSigns } from './trailSigns'
 import { buildShisoTrailArrival } from './shisoTrailArrival'
 import { box, guideSign } from './props'
-import { oceanLevel, seededRandom, worldPoint } from './terrainSurface'
+import { oceanLevel, worldPoint } from './terrainSurface'
 
 const stone = new THREE.MeshStandardMaterial({
   color: '#988776',
@@ -42,6 +35,7 @@ function origin(scene: THREE.Scene, point: Point) {
 
 function placards(scene: THREE.Scene) {
   for (const id of mapPlaces) {
+    if (id === 'bunzen') continue
     const place = places[id]
     const point = offset(place, -1.66, 1.66)
     if (coastDistance(point) < 0.8) continue
@@ -91,21 +85,15 @@ function heartBalloon(scene: THREE.Scene) {
 }
 
 function rockyPass(scene: THREE.Scene) {
-  const random = seededRandom(841)
   const geometry = new THREE.DodecahedronGeometry(1, 0)
-  for (const side of [-1, 1]) {
-    for (let index = 0; index < 17; index++) {
-      const at = offset(rockyArea, side * (3.3 + random() * 5), (index - 8) * 1.05)
-      if (coastDistance(at) < 1) continue
-      const peak = new THREE.Mesh(geometry, stone)
-      const height = 1.6 + random() * 4.3
-      peak.position.copy(worldPoint(at))
-      peak.position.y += height * 0.41
-      peak.scale.set(1 + random() * 1.8, height, 1 + random() * 2.1)
-      peak.rotation.y = random() * Math.PI
-      peak.castShadow = true
-      scene.add(peak)
-    }
+  for (const { point, width, height, depth, yaw } of rockyOutcrops()) {
+    const peak = new THREE.Mesh(geometry, stone)
+    peak.position.copy(worldPoint(point))
+    peak.position.y += height * 0.41
+    peak.scale.set(width, height, depth)
+    peak.rotation.y = yaw
+    peak.castShadow = true
+    scene.add(peak)
   }
 }
 
@@ -135,19 +123,27 @@ function fountain(scene: THREE.Scene) {
   scene.add(markAtlasModel(root, '66'))
 }
 
+function trailSignPoint(point: Point, entry: string, inCaveauAlley: boolean) {
+  if (entry === '12') return offset(point, 0.48, 3.05)
+  const side = inCaveauAlley ? 0.18 : entry === '14' ? 0.03 : -1.45
+  return offset(point, side, 0.19)
+}
+
 function trailEntrances(scene: THREE.Scene) {
-  for (const { entry, point, label } of worldTrails) {
-    const sign = guideSign({ label, arrow: '↑', width: 2.25, color: '#624c36' })
-    const signPoint =
-      entry === '12'
-        ? offset(point, 0.48, 3.05)
-        : offset(point, entry === '14' ? 0.03 : -1.45, 0.19)
-    sign.position.copy(worldPoint(signPoint))
-    const markerSpread = entry === '12' ? 0.66 : 1
-    const right = worldPoint(offset(point, markerSpread, 0))
-    const left = worldPoint(offset(point, -markerSpread, 0))
+  for (const { entry, point, label } of [...worldTrails, ...sectorEntrances]) {
+    if (entry === '20' || entry === '24') continue
+    const inCaveauAlley = entry === '61' || entry === '101'
+    const sign = guideSign({
+      label,
+      arrow: '↑',
+      width: inCaveauAlley ? 1.65 : 2.25,
+      color: '#624c36',
+    })
+    sign.position.copy(worldPoint(trailSignPoint(point, entry, inCaveauAlley)))
     scene.add(sign)
-    for (const edge of [right, left]) {
+    const markerSpread = entry === '12' || inCaveauAlley ? 0.66 : 1
+    for (const direction of [-1, 1]) {
+      const edge = worldPoint(offset(point, direction * markerSpread, 0))
       scene.add(box([0.16, 0.69, 0.17], wood, [edge.x, edge.y + 0.29, edge.z]))
     }
   }

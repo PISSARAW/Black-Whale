@@ -1,3 +1,4 @@
+import { log } from './log'
 import type { Cookies } from '@sveltejs/kit'
 import { readDataFile } from './data-files'
 import { readSpoilerLimit } from './spoiler'
@@ -23,8 +24,13 @@ export function chapterBounds(rows: unknown) {
 
 export async function readChapterBounds() {
   try {
-    return chapterBounds(await readDataFile<unknown>('chapters/chapters.json'))
-  } catch {
+    const bounds = chapterBounds(await readDataFile<unknown>('chapters/chapters.json'))
+    if (!bounds) log.error('Invalid chapter catalogue bounds')
+    return bounds
+  } catch (error) {
+    log.error('Chapter catalogue read failed', {
+      reason: error instanceof Error ? error.name : 'unknown',
+    })
     return null
   }
 }

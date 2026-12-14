@@ -73,6 +73,7 @@
 | `relationships` | `+page.server.ts`, `+page.svelte` |
 | `results` | `+page.server.ts`, `+page.svelte` |
 | `robots.txt` | `+server.ts` |
+| `scenarios` | `+page.server.ts`, `+page.svelte` |
 | `search` | `+server.ts`, `server.test.ts` |
 | `ship` | `+layout.server.ts`, `+page.server.ts`, `+page.svelte`, `ship.css`, `shipController.svelte.ts`, `shipData.ts`, `shipDelta.test.ts`, `shipDelta.ts`, `shipPage.server.test.ts`, `shipPage.server.ts`, `shipUrlState.test.ts`, `shipUrlState.ts` |
 | `simulations` | `+page.server.ts`, `+page.svelte`, `morena.server.ts` |

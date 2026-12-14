@@ -1,8 +1,8 @@
 import { foldSearch } from '$lib/search/text'
 
-const chapterPattern = /\b(?:chapitres?|chapters?|ch)\s+(\d{1,5})\b/
+const chapterPattern = /\b(?:chapitres?|chapters?|ch)\s*(\d{1,5})\b/
 const rangePattern =
-  /\b(?:entre|from|between|du|chapters|chapitres)\s+(?:(?:les )?chap(?:itre|ter)s? )?(\d{3})\s+(?:a|et|and|to|au|through)\s+(\d{3})\b/
+  /\b(?:(?:entre|from|between|du) )?(?:(?:les? |the )?(?:chapitres?|chapters?|ch) *)?(\d{3}) (?:a|et|and|to|au|through) (?:(?:le |the )?(?:chapitre|chapter|ch) *)?(\d{3})\b/
 const intents = [
   [
     'position',
@@ -18,12 +18,14 @@ const intents = [
   ['power', /\b(?:pouvoirs?|capacites?|abilities|powers?|ability|hatsu)\b/],
 ] as const
 const filler = new Set(
-  'a au aux avec about aboard at bord black whale dans de des du en et for his her in is it join know knows l la le les of on or prince princes regarding s ses son sur the to un une when did sont quels quelles quel quelle qui what are go last se passe situe'.split(
+  'a au aux avec about aboard at bord black whale dans de des du en et for his her in is it join know knows l la le les of on or prince princes regarding s ses son sur the to un une when did sont quels quelles quel quelle qui who what are go last se passe situe'.split(
     ' ',
   ),
 )
 export function parseQuestion(query: string, limit?: number) {
-  const text = foldSearch(query)
+  const text = foldSearch(
+    query.replace(/(\d)\s*[-–—]\s*(?=(?:ch(?:apter|apitre)?\.?\s*)?\d)/gi, '$1 to '),
+  )
   const span = text.match(rangePattern)
   const number = text.match(chapterPattern)
   const requested = span ? Number(span[2]) : number ? Number(number[1]) : undefined
@@ -35,6 +37,6 @@ export function parseQuestion(query: string, limit?: number) {
     .split(' ')
     .filter((term) => term && !filler.has(term))
   const aboutFact = /^(qui sait|who knows)\b/.test(text)
-  return { kind, aboutFact, terms, requested, cap, since: span ? Number(span[1]) : requested }
+  return { kind, aboutFact, terms, requested, cap, since: span ? Number(span[1]) : undefined }
 }
 export type Question = ReturnType<typeof parseQuestion>

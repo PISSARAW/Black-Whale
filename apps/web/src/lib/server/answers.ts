@@ -38,7 +38,7 @@ function matches(value: string, terms: string[]) {
 }
 async function position(scope: Scope, terms: string[]): Promise<Citation[]> {
   if (!terms.length) return []
-  const data = await movements({ ...scope, since: 0 })
+  const data = await movements(scope)
   const found = data.hits.filter((h) => matches(h.name, terms))
   const people = new Set(found.map((h) => h.id))
   if (people.size !== 1) return []
@@ -64,7 +64,7 @@ async function position(scope: Scope, terms: string[]): Promise<Citation[]> {
 async function knowledge(scope: Scope, q: Question): Promise<Citation[]> {
   const { terms } = q
   if (!terms.length) return []
-  const data = await warView('knowledge', { ...scope, query: '', since: 0 })
+  const data = await warView('knowledge', { ...scope, query: '' })
   if (data.view !== 'knowledge') return []
   const labels = readingCopy[scope.locale].states
   const edges = data.knowledge.facts.flatMap((node) => node.edges)
@@ -77,7 +77,7 @@ async function knowledge(scope: Scope, q: Question): Promise<Citation[]> {
     }))
 }
 async function politics(scope: Scope, question: Question): Promise<Citation[]> {
-  const data = await warView('network', { ...scope, since: 0 })
+  const data = await warView('network', scope)
   if (data.view !== 'network' || !question.terms.length) return []
   return data.graph.edges
     .filter((edge) => matches(edge.from + ' ' + edge.to, question.terms))
@@ -166,13 +166,18 @@ export async function answer(q: Question, locale: Locale) {
   const chapter = Math.min(latestChapter, q.cap ?? latestChapter)
   const scope = {
     chapter,
-    since: q.since ?? 340,
+    since: q.since ?? (q.kind === 'event' ? q.requested : undefined) ?? 0,
     query: q.terms.join(' '),
     actor: '',
     room: '',
     locale,
   }
   const blocked = q.requested !== undefined && q.requested > chapter
-  const rows = blocked || scope.since > chapter ? [] : await evidence(scope, q)
+  const rows =
+    blocked || scope.since > chapter
+      ? []
+      : (await evidence(scope, q)).filter(
+          (row) => row.chapter >= scope.since && row.chapter <= chapter,
+        )
   return { kind: q.kind, chapter, blocked, citations: rows.slice(0, 5), total: rows.length }
 }

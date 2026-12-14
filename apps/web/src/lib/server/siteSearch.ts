@@ -41,6 +41,8 @@ function resolvedIntent(
   question: ReturnType<typeof parseQuestion>,
 ) {
   const resolved = resultIntent(context, intent)
+  if (question.since !== undefined && !question.terms.length)
+    return { ...resolved, terms: [], kind: 'all' as const }
   if (intent || !question.kind) return resolved
   if (question.terms.length) resolved.terms = question.terms.slice(0, 4)
   else if (question.kind === 'event' && question.requested)
@@ -55,7 +57,13 @@ export function createSiteSearch(ports: {
   return async (context: SearchContext): Promise<SearchResponse> => {
     const { documents, latestChapter } = await ports.catalogue()
     const question = parseQuestion(context.query, context.cap)
-    const visible = visibleSearchDocuments(documents, effectiveLimit(question.cap, latestChapter))
+    const { since, cap } = question
+    const visible =
+      since === undefined
+        ? visibleSearchDocuments(documents, effectiveLimit(cap, latestChapter))
+        : visibleSearchDocuments(documents, cap).filter(
+            (doc) => doc.chapter !== null && doc.chapter >= since,
+          )
     const exact = visible.some((doc) =>
       [doc.titleEn, doc.titleFr].some((title) => foldSearch(title) === foldSearch(context.query)),
     )
@@ -69,6 +77,7 @@ export function createSiteSearch(ports: {
         locale: context.locale,
         intent: resolvedIntent(context, intent, question),
         section: context.section,
+        chapterRange: since !== undefined,
         offset: context.offset,
       }),
       mode: intent ? 'ai' : context.semantic && !exact ? 'fallback' : 'literal',

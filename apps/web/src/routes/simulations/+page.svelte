@@ -4,7 +4,7 @@
   import PlanMap from '$lib/components/map/PlanMap.svelte'
   import { NenWhyPanel } from '$lib/nen'
   import { breadcrumbSchema } from '$lib/seo/schema'
-  import { link, t } from '$lib/i18n'
+  import { link, t, locale } from '$lib/i18n'
   import MorenaBranchPanel from '$lib/components/simulations/MorenaBranchPanel.svelte'
   import ContagionDashboard from '$lib/nen/ContagionDashboard.svelte'
 
@@ -29,6 +29,9 @@
   <header>
     <h1>{$t.simulations.title}</h1>
     <span>{$t.simulations.intro}</span>
+    <a href={$link('/scenarios')}
+      >{$locale === 'fr' ? 'Scénarios politiques' : 'Political scenarios'} →</a
+    >
   </header>
 
   {#if data.branchError}

@@ -58,3 +58,38 @@ Pour ajouter une fiche dans `apps/web/src/lib/server/theories/catalog.ts` :
 Les deux fiches initiales résument les titres et descriptions publics des vidéos.
 Les hypothèses et leurs critères sont des reformulations éditoriales. Le registre
 ne transmet aucun texte de fan au catalogue canonique.
+
+## P2 — Plausibilité au chapitre sélectionné
+
+Le serveur évalue la version courante après filtrage du registre. Les règles de
+`apps/web/src/lib/server/theories/evidence.ts` sont indexées par identifiant de
+théorie, numéro de version et identifiant d’hypothèse. Toute nouvelle version
+commence sans score jusqu’à la revue de ses règles. Les anciennes versions
+restent consultables sans évaluation rétrospective.
+
+Chaque règle cite un événement du dossier P0. Sans événement visible, aucune
+justification, aucun lien et aucun point ne sont envoyés. La lecture proposée
+pour la scène est éditoriale. Les règles spatiales interrogent le World Model
+à l’instant cité. Une présence simultanée confirmée indique une occasion.
+Une séparation confirmée réfute uniquement une hypothèse qui impose la
+présence dans la même chambre (`required`). Une dernière position connue ne
+suffit jamais. La capacité de contrôler Silent Majority à distance reste ouverte.
+
+### Calcul
+
+- `context` ne pèse rien. Sans autre élément, la valeur est `null`.
+- Chaque événement distinct apporte +10 pour `support` ou −10 pour
+  `objection` à partir de 50. Deux lectures opposées d’un même événement
+  s’annulent. Les scores ouverts sont bornés entre 10 et 90.
+- `confirm` et `refute` exigent une preuve décisive. Ils fixent le score
+  de l’hypothèse à 100 ou 0. En présence des deux, le conflit suspend le score.
+- Toutes les hypothèses sont nécessaires. Une réfutation suffit à invalider la
+  théorie. Sinon, un conflit suspend son évaluation. Seule la confirmation de
+  toutes les hypothèses donne 100. Dans les autres cas, on recalcule le bilan
+  sur les événements uniques de toutes les hypothèses. Une confirmation
+  partielle compte comme un soutien par événement.
+- La couverture indique combien d’hypothèses ont un élément orienté.
+  Un bilan équilibré de 50 se distingue donc d’une absence d’indices.
+
+Ces poids sont des choix éditoriaux sans calibration statistique. Les scores
+sont calculés à la lecture. Aucun historique de scores n’est stocké au P2.

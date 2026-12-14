@@ -3,6 +3,21 @@
   import type { PageData } from './$types'
   type Revision = PageData['entries'][number]['current']
 
+  type Result = PageData['entries'][number]['assessment']
+  const verdicts = {
+    unknown: ['Indices insuffisants', 'Insufficient evidence'],
+    open: ['En débat', 'Open'],
+    confirmed: ['Confirmée', 'Confirmed'],
+    refuted: ['Réfutée', 'Refuted'],
+    conflict: ['Preuves contradictoires', 'Conflicting evidence'],
+  }
+  const effects = {
+    support: ['Indice favorable', 'Supporting clue'],
+    objection: ['Objection', 'Objection'],
+    context: ['Contexte', 'Context'],
+    confirm: ['Confirmation', 'Confirmation'],
+    refute: ['Réfutation', 'Refutation'],
+  }
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
   const title = $derived(fr ? 'Théories de fans' : 'Fan theories')
@@ -17,7 +32,14 @@
 
 <svelte:head><title>{title} · Explore Black Whale</title></svelte:head>
 
-{#snippet revision(row: Revision, version: number)}
+{#snippet rating(result: Pick<Result, 'score' | 'verdict'>)}
+  <b
+    >{#if result.score !== null}{result.score}/100 ·
+    {/if}{verdicts[result.verdict][fr ? 0 : 1]}</b
+  >
+{/snippet}
+
+{#snippet revision(row: Revision, version: number, result?: Result)}
   <header>
     <span>V{version} · {fr ? 'Dès le chapitre' : 'From chapter'} {row.chapter}</span>
     <h2>{row.title[$locale]}</h2>
@@ -27,12 +49,32 @@
     {/each}
   </header>
   <p>{row.summary[$locale]}</p>
+  {#if result}
+    <div class="assessment">
+      <span>{fr ? 'Plausibilité' : 'Plausibility'} · Ch. {data.chapter}</span>
+      {@render rating(result)}
+      <small
+        >{fr ? 'Hypothèses évaluées' : 'Claims assessed'} · {result.covered}/{result.total}</small
+      >
+    </div>
+  {/if}
   <h3>{fr ? 'Hypothèses à vérifier' : 'Claims to test'}</h3>
   <ol>
-    {#each row.hypotheses as hypothesis}
+    {#each row.hypotheses as hypothesis, i}
       <li>
         <strong>{hypothesis.claim[$locale]}</strong>
         <p>{hypothesis.test[$locale]}</p>
+        {#if result}
+          {@const assessment = result.claims[i]}
+          {@render rating(assessment)}
+          {#each assessment.evidence as item}
+            <div class="evidence">
+              <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>
+              <strong>{effects[item.effect][fr ? 0 : 1]}</strong>
+              <p>{item.reason[$locale]}</p>
+            </div>
+          {/each}
+        {/if}
         <a href={$link(context(hypothesis.actors))} data-sveltekit-reload>
           {fr ? 'Consulter les données' : 'View evidence'} · Ch. {data.chapter} (JSON)
         </a>
@@ -49,6 +91,23 @@
       ? 'Les fiches résument des propositions de fans. La rédaction propose les critères de vérification. Les sources externes peuvent contenir des spoilers.'
       : 'These entries summarize fan proposals. The editorial team adds the tests. External sources may contain spoilers.'}
   </p>
+  <details>
+    <summary
+      >{fr
+        ? 'Comment lire le score de plausibilité ?'
+        : 'How does the plausibility score work?'}</summary
+    >
+    <p>
+      {fr
+        ? 'Ce score éditorial ne mesure pas une probabilité. Sans indice orienté, le score reste vide. Sinon, le calcul part de 50. Chaque scène favorable ajoute 10 points, chaque objection en retire 10. Les lectures opposées d’une même scène s’annulent. Les éléments de contexte ne comptent pas.'
+        : 'This editorial score is not a probability. Without directional evidence, the score stays blank. Otherwise it starts at 50. Each supporting scene adds 10 points and each objection subtracts 10. Opposing readings of one scene cancel. Context adds no points.'}
+    </p>
+    <p>
+      {fr
+        ? 'Le total compte chaque scène une seule fois et reste entre 10 et 90 tant que la théorie est ouverte. Une hypothèse nécessaire réfutée suffit pour obtenir 0. Il faut toutes les confirmer pour obtenir 100. Des preuves directes incompatibles suspendent le score de l’hypothèse concernée.'
+        : 'Each scene counts once overall. Open theories stay between 10 and 90. One refuted requirement gives 0. All claims must be confirmed for 100. Conflicting direct evidence suspends the affected claim’s score.'}
+    </p>
+  </details>
   {#if data.max >= 359}
     <form method="get" action={$link('/theories')}>
       <label
@@ -77,7 +136,7 @@
   {/if}
   {#each data.entries as entry (entry.id)}
     <article id={entry.id}>
-      {@render revision(entry.current, entry.previous.length + 1)}
+      {@render revision(entry.current, entry.previous.length + 1, entry.assessment)}
       {#if entry.previous.length}
         <details>
           <summary
@@ -99,6 +158,30 @@
 </section>
 
 <style>
+  .assessment {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1rem 1.25rem;
+    margin: 1.2rem 0;
+    border: 1px solid var(--line-subtle);
+    border-radius: 0.6rem;
+  }
+  .assessment b {
+    font-size: 1.4rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .evidence {
+    border-left: 2px solid var(--line-subtle);
+    padding-left: 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.95rem;
+  }
+  li b {
+    display: block;
+    margin: 0.7rem 0;
+    color: var(--accent-gold-bright);
+  }
+
   section {
     max-width: 52rem;
     margin: auto;

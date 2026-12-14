@@ -1,5 +1,7 @@
 <script lang="ts">
   import { locale, link } from '$lib/i18n'
+  import ShareKit from '$lib/components/ShareKit.svelte'
+  import { shareKit } from '$lib/seo/share'
   import Seo from '$lib/components/Seo.svelte'
   import { creatorMetadata } from '$lib/seo/creator'
   import type { PageData, ActionData } from './$types'
@@ -15,9 +17,23 @@
     declared: { fr: 'Lien indiqué par le créateur', en: 'Shared by the creator' },
     index: { fr: 'Chaîne trouvée dans un annuaire', en: 'Channel listed in a directory' },
   }
+  const kit = $derived(
+    shareKit(
+      {
+        kind: 'creator',
+        path: '/theories/creators/' + profile.slug,
+        author: profile.author,
+        platform: profile.platform,
+        title: meta.title,
+        chapter: data.chapter,
+        historical: !!data.suffix,
+      },
+      $locale,
+    ),
+  )
 </script>
 
-<Seo {...meta} translateJsonLd={false} />
+<Seo image={kit.card} imageAlt={kit.alt} {...meta} translateJsonLd={false} />
 <section class="community">
   <a href={$link('/theories/community' + data.suffix)}
     >← {fr ? 'Créateurs et abonnements' : 'Creators and subscriptions'}</a
@@ -62,6 +78,7 @@
       {/each}
     </ul>
   {/if}
+  {#key kit.url}<ShareKit {kit} />{/key}
   {#if state}
     <form method="POST">
       <button name="op" value={state.following ? 'unsubscribe' : 'subscribe'}

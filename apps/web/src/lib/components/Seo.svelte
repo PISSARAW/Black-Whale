@@ -10,6 +10,7 @@
     title = null,
     description = null,
     image = DEFAULT_IMAGE,
+    imageAlt = null,
     type = 'website',
     noindex = false,
     jsonLd = null,
@@ -21,6 +22,7 @@
     /** Falls back to the site-wide description in the active locale. */
     description?: string | null
     image?: string
+    imageAlt?: string | null
     type?: 'website' | 'article' | 'profile'
     noindex?: boolean
     /** A single schema.org node or a list of them, serialised into ld+json. */
@@ -80,6 +82,10 @@
   <meta property="og:description" content={resolvedDescription} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={image} />
+  {#if imageAlt}
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+  {/if}
   <meta property="og:locale" content={LOCALE_TAGS[$locale].openGraph} />
   {#each alternates.filter((alternate) => alternate.locale !== $locale) as alternate (alternate.locale)}
     <meta property="og:locale:alternate" content={LOCALE_TAGS[alternate.locale].openGraph} />

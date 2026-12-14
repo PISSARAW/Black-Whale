@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ShareKit from '$lib/components/ShareKit.svelte'
+  import { shareKit } from '$lib/seo/share'
   import Seo from '$lib/components/Seo.svelte'
   import { locale, link } from '$lib/i18n'
   import { theoryMetadata } from '$lib/seo/theory'
@@ -34,9 +36,25 @@
     confirm: ['Confirmation', 'Confirmation'],
     refute: ['Réfutation', 'Refutation'],
   }
+  const kit = $derived(
+    shareKit(
+      {
+        kind: 'theory',
+        path: data.path,
+        author: source.author,
+        platform: source.platform,
+        title: row.title[$locale],
+        chapter: data.chapter,
+        historical: data.historical,
+      },
+      $locale,
+    ),
+  )
 </script>
 
 <Seo
+  image={kit.card}
+  imageAlt={kit.alt}
   translateJsonLd={false}
   type="article"
   canonicalPath={data.path}
@@ -94,6 +112,7 @@
     >
   </section>
 
+  {#key kit.url}<ShareKit {kit} />{/key}
   <h2>{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>
   {#each row.hypotheses as claim, i}
     {@const assessment = result.claims[i]}

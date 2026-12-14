@@ -13,7 +13,7 @@ RUN pnpm --filter @black-whale/web exec svelte-kit sync
 RUN NODE_OPTIONS=--max-old-space-size=4096 pnpm turbo build --filter=@black-whale/web
 
 FROM node:20-alpine AS runner
-RUN apk add --no-cache openssl libc6-compat
+RUN apk add --no-cache openssl libc6-compat rsvg-convert font-dejavu font-noto-cjk
 WORKDIR /app
 
 # `COPY --from=builder /app /app` used to bring the whole checkout into the

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import TheoryLanguages from '$lib/components/TheoryLanguages.svelte'
   import CitableAnswers from '$lib/components/CitableAnswers.svelte'
   import { theoryAnswers, questionSchema } from '$lib/seo/theoryAnswers'
   import ShareKit from '$lib/components/ShareKit.svelte'
@@ -86,6 +87,7 @@
   <header>
     <small>Hunter × Hunter · {row.topic?.[$locale] ?? 'Black Whale 01'}</small>
     <h1>{row.title[$locale]}</h1>
+    <TheoryLanguages path={data.path} {suffix} />
     <a href={$link(authorPath)}><bdi>{source.author}</bdi></a> · {source.platform} ·
     <time datetime={source.published}>{date.format(new Date(source.published))}</time>
     <CitableAnswers {answers} />

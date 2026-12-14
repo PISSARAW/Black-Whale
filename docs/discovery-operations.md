@@ -283,3 +283,19 @@ through `citation`. A cited work identifies the creator of the publication.
 The publication key combines platform, author, date and URL so that a shared
 forum thread can carry several credits. Dates alone do not establish priority.
 A scene link supplies context without claiming the hypothesis is true.
+
+## Short theory editions (GEO P11)
+
+The full theory documents, creator tools and exports remain in English and
+French. The other ten voyage guide languages offer short HTML editions.
+For example, use `/ja/theories/silent-majority-kurapika` or prepend `/pt-br`
+to an English creator path. Traditional Chinese uses `/zh` and `zh-Hant`.
+Each edition includes a localized hypothesis title, original publication
+links and dates, embedded JSON-LD and links to both full analyses. The
+supporting summary and credit notes remain explicitly marked as English.
+
+When publishing a revision, add a concise title under `id/version` in each
+JSON file in `apps/web/src/lib/server/theories/editions`. Keep the old keys
+for earlier chapter views. Preserve handles and avoid presenting predictions
+as confirmed events. Run `editions.test.ts` to check coverage, source URLs,
+language links and chapter limits. Only the clean URLs belong in the sitemap.

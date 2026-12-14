@@ -1,4 +1,5 @@
 <script lang="ts">
+  import TheoryLanguages from '$lib/components/TheoryLanguages.svelte'
   import CitableAnswers from '$lib/components/CitableAnswers.svelte'
   import { creatorAnswers, questionSchema } from '$lib/seo/theoryAnswers'
   import { locale, link } from '$lib/i18n'
@@ -62,6 +63,7 @@
     >← {fr ? 'Créateurs et abonnements' : 'Creators and subscriptions'}</a
   >
   <h1>{profile.author}</h1>
+  <TheoryLanguages path={'/theories/creators/' + profile.slug} suffix={data.suffix} />
   <small>{profile.platform} · Ch. {data.chapter}</small>
   <CitableAnswers {answers} />
   <small>{profile.topics.map((topic) => topic[$locale]).join(' · ')}</small>

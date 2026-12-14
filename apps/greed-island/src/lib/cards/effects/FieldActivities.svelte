@@ -1,7 +1,8 @@
 <script lang="ts">
   import type { CardStage } from './stage'
-  import { owned, type Book } from '../book'
+  import type { Book } from '../book'
   import { reward } from '../activities'
+  import { fieldTrialCreature } from './creatureTrials'
   import { catchFish, dealHands, monsters, resolvePoker, sellResource } from './encounters'
 
   let {
@@ -15,15 +16,15 @@
     site: string
     report: (message: string) => void
     stage?: CardStage
-    capture?: { id: string | undefined; onCapture: (id: string) => string }
+    capture?: { id: string; onCapture: (id: string) => string }
   } = $props()
-  let observed = $state(false)
   let encounter = $state<(typeof monsters)[number]>()
+  let observed = $state(false)
   let hand = $state<ReturnType<typeof dealHands>>()
   let compared = $state(false)
   let creatures = $derived(
     site === '16'
-      ? monsters.filter(({ id }) => id !== '598')
+      ? monsters.filter(({ id }) => id !== '598' && id !== '711' && !fieldTrialCreature(id))
       : monsters.filter(({ id }) => site === '53' && id === '598'),
   )
 
@@ -41,19 +42,14 @@
       encounter = undefined
       return
     }
-    report(captureCreature(encounter.id))
-    encounter = undefined
-  }
-
-  function captureCreature(id: string) {
     const count = book.pending.length
-    const result = reward(book, id, Date.now())
+    const result = reward(book, encounter.id, Date.now())
     const won = book.pending.length > count
-    stage?.emit(won ? 'gain' : 'use', id)
-    if (!observed || capture?.id !== id) return result
-    const alreadyCaptured = [...owned(book), ...book.pending].some((card) => card.id === id)
-    const lesson = won || alreadyCaptured ? capture.onCapture(id) : ''
-    return lesson ? `${result} ${lesson}` : result
+    stage?.emit(won ? 'gain' : 'use', encounter.id)
+    const lesson =
+      won && observed && capture?.id === encounter.id ? capture.onCapture(encounter.id) : ''
+    report(lesson ? `${result} ${lesson}` : result)
+    encounter = undefined
   }
 
   function compare() {

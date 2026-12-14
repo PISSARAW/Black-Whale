@@ -11,11 +11,20 @@ import {
   type Point,
 } from './geography'
 import { offset } from './placeLayout'
+import { boulevardDistricts } from './cityBoulevards'
 
 type WardPlan = {
   shift: [number, number]
   span: [number, number]
   name: string
+}
+
+export type Expansion = WardPlan & {
+  town: string
+  from: number
+  rooms: readonly string[]
+  style: Pick<TownPlan, 'walls' | 'roofs' | 'roof' | 'paving'>
+  boulevard?: { halfWidth: number; park?: true; link?: number }
 }
 
 type TownPlan = {
@@ -136,7 +145,96 @@ export type UrbanWard = {
   depth: number
   name: string
   plan: TownPlan
+  expansion?: Expansion
+  streetHalfWidth: number
 }
+
+const expansions: Expansion[] = [
+  {
+    town: '12',
+    from: 0,
+    name: 'Les Halles du Levant',
+    shift: [49, -43],
+    span: [15, 10.5],
+    rooms: ['Halle du Levant', 'Café de la place'],
+    style: {
+      walls: ['#c99572', '#d2ba92', '#bd795e'],
+      roofs: ['#774738', '#835548'],
+      roof: 'gable',
+      paving: '#b3987b',
+    },
+  },
+  {
+    town: '12',
+    from: 1,
+    name: 'Quartier des tuiliers',
+    shift: [77, -46],
+    span: [12, 10.5],
+    rooms: ['Atelier des tuiliers', 'Auberge de la colline'],
+    style: {
+      walls: ['#d3a279', '#b88064', '#b69b79'],
+      roofs: ['#984834', '#784a36'],
+      roof: 'hip',
+      paving: '#ae8c76',
+    },
+  },
+  {
+    town: '12',
+    from: 1,
+    name: 'Les Hauts d’Antokiba',
+    shift: [55, -65],
+    span: [15, 13],
+    rooms: ['Maison des Hauts', 'Relais des collines'],
+    style: {
+      walls: ['#ccbe9e', '#a8a991', '#ddddbc'],
+      roofs: ['#52605f', '#676e55'],
+      roof: 'hip',
+      paving: '#a29e88',
+    },
+  },
+  {
+    town: '18',
+    from: 0,
+    name: 'Quartier des enluminures',
+    shift: [-28, -26],
+    span: [14, 11],
+    rooms: ['Atelier des enlumineurs', 'Salon des pigments'],
+    style: {
+      walls: ['#d5a39d', '#dfc7a6', '#d7b6c8'],
+      roofs: ['#744d77', '#964f58'],
+      roof: 'dome',
+      paving: '#bc9ba5',
+    },
+  },
+  {
+    town: '18',
+    from: 0,
+    name: 'Les Terrasses du nord',
+    shift: [1, -48],
+    span: [13, 10.5],
+    rooms: ['Maison des terrasses', 'Salon du belvédère'],
+    style: {
+      walls: ['#eee0bd', '#c4b8a0', '#e3b58a'],
+      roofs: ['#8c724d', '#a06251'],
+      roof: 'terrace',
+      paving: '#b9aa89',
+    },
+  },
+  {
+    town: '18',
+    from: 0,
+    name: 'Quartier des coupoles',
+    shift: [31, -30],
+    span: [15, 12.5],
+    rooms: ['Galerie des coupoles', 'Maison des cartographes'],
+    style: {
+      walls: ['#aec4bd', '#e2c6a4', '#b8b6cf'],
+      roofs: ['#537e80', '#57587e'],
+      roof: 'dome',
+      paving: '#9eaaa5',
+    },
+  },
+]
 
 export const urbanWards: UrbanWard[] = Object.entries(townPlans).flatMap(([town, plan]) =>
   plan.wards.map(({ shift, span: [width, depth], name }, index) => ({
@@ -147,5 +245,29 @@ export const urbanWards: UrbanWard[] = Object.entries(townPlans).flatMap(([town,
     depth,
     name,
     plan,
+    streetHalfWidth: 1.65,
   })),
 )
+
+for (const expansion of [...expansions, ...boulevardDistricts]) {
+  const {
+    town,
+    name,
+    shift,
+    span: [width, depth],
+    style,
+  } = expansion
+  const plan = townPlans[town]
+  const index = urbanWards.filter((ward) => ward.town === town).length
+  urbanWards.push({
+    id: town + '-' + index,
+    town,
+    name,
+    point: offset(plan.center, ...shift),
+    width,
+    depth,
+    plan: { ...plan, ...style },
+    expansion,
+    streetHalfWidth: expansion.boulevard?.halfWidth ?? 2.45,
+  })
+}

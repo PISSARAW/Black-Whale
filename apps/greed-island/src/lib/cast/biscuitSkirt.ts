@@ -45,7 +45,10 @@ function pointedEdge(angle: number, count: number) {
   return 1 - Math.abs(phase * 2 - 1)
 }
 
-export function addBiscuitSkirt(rig: CostumeRig, { pink, red }: { pink: number; red: number }) {
+export function addBiscuitSkirt(
+  rig: CostumeRig,
+  { pink, red, under }: { pink: number; red: number; under: number },
+) {
   const { neck } = mangaBodyShape(rig.profile)
   const petticoat = dressSurface(
     (angle, along) => {
@@ -66,9 +69,27 @@ export function addBiscuitSkirt(rig: CostumeRig, { pink, red }: { pink: number; 
     144,
     20,
   )
-  const under = cloth(petticoat, rig, pink)
+  const lining = cloth(petticoat, rig, under)
   const over = cloth(overskirt, rig, red)
-  under.name = 'biscuit-ova-pleated-petticoat'
-  over.name = 'biscuit-ova-pointed-overskirt'
-  rig.model.turns.add(under, over)
+  const edition = pink === under ? 'ova' : '2011'
+  lining.name = `biscuit-${edition}-pleated-petticoat`
+  over.name = `biscuit-${edition}-pointed-overskirt`
+  rig.model.turns.add(lining, over)
+  if (pink !== under) addWaistPetals(rig, pink)
+}
+
+function addWaistPetals(rig: CostumeRig, pink: number) {
+  const { neck } = mangaBodyShape(rig.profile)
+  const petals = dressSurface(
+    (angle, along) => {
+      const tip = 0.17 + 0.29 * pointedEdge(angle, 10) ** 1.35
+      const [x, y, z] = skirtPoint(angle, T.MathUtils.lerp(0.055, tip, along), neck)
+      return [x * 1.045, y + 0.012, z * 1.045]
+    },
+    160,
+    12,
+  )
+  const overlay = cloth(petals, rig, pink)
+  overlay.name = 'biscuit-2011-waist-petals'
+  rig.model.turns.add(overlay)
 }

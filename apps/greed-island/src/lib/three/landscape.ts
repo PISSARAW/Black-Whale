@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { FootSurface } from '../footsteps'
-import { caveShore, lake, mapPoint, type Point } from '../geography'
+import { caveShore, groundPoint, lake, mapPoint, type Point } from '../geography'
 import { stoneSquares } from '../placeLayout'
 import { distance } from '../terrain'
 import { caveRoom, hisokaWater } from '../relativeTerrain'
@@ -11,12 +11,19 @@ import { goreinuRestaurant, nickes } from '../narrativeInteriors'
 import { lakeLevel, oceanLevel, terrainMesh, worldPoint } from './terrainSurface'
 import { makeWoodland } from './woodland'
 import { urbanPavingAt } from '../urbanLayout'
+import { islandWeather } from '../islandWeather'
+import { islandShelter } from '../islandShelter'
+import { makeIslandSky } from './islandSky'
+import { makeIslandPrecipitation } from './islandPrecipitation'
+import { outerGroundAt } from '../outerCityWorld'
+import { addOuterCityLinks } from './outerCityLinks'
 
 export { groundHeight, worldPoint } from './terrainSurface'
 
 function stoneGround(point: Point) {
   return (
     onRubicutaRamp(point) ||
+    Boolean(outerGroundAt(point)) ||
     urbanPavingAt(point) ||
     stoneSquares.some((square) => distance(square, point) < 4.1)
   )
@@ -40,12 +47,14 @@ function water(zone: 'ocean' | 'pool' | 'bank') {
       return new THREE.Vector2(point.x, -point.z)
     }),
   )
-  const geometry = ocean ? new THREE.PlaneGeometry(950, 950) : pondGeometry(zone, outline)
+  const geometry = ocean ? new THREE.PlaneGeometry(2800, 1700) : pondGeometry(zone, outline)
   geometry.rotateX(-Math.PI / 2)
   const cutaway = worldPoint({ x: (caveShore.x + caveRoom.x) / 2, y: caveShore.y }, 0)
   const material = new THREE.ShaderMaterial({
     uniforms: {
       time: { value: 0 },
+      exposure: { value: 1 },
+      haze: { value: new THREE.Color('#b5cdc1') },
       cutaway: { value: new THREE.Vector2(cutaway.x, cutaway.z) },
       reveal: { value: 0 },
       blue: { value: new THREE.Color(ocean ? '#0c5068' : '#287e7d') },
@@ -61,6 +70,8 @@ function water(zone: 'ocean' | 'pool' | 'bank') {
     `,
     fragmentShader: `
       uniform float time;
+      uniform float exposure;
+      uniform vec3 haze;
       uniform vec2 cutaway;
       uniform float reveal;
       uniform vec3 blue;
@@ -76,7 +87,7 @@ function water(zone: 'ocean' | 'pool' | 'bank') {
         float viewAngle = abs(normalize(cameraPosition - world).y);
         vec3 color = mix(blue, teal, clamp(0.20 + 0.065 * (a + b + c) + 0.46 * pow(1.0 - viewAngle, 4.0), 0.0, 1.0));
         color = mix(color, vec3(0.77, 0.94, 0.88), sparkle * 0.43);
-        color = mix(color, vec3(0.45, 0.65, 0.67), smoothstep(47.0, 170.0, distance(cameraPosition, world)));
+        color = mix(color * exposure, haze, smoothstep(47.0, 170.0, distance(cameraPosition, world)));
         gl_FragColor = vec4(color, 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -95,45 +106,17 @@ function pondGeometry(zone: 'pool' | 'bank', outline: THREE.Shape) {
   return zone === 'bank' ? new THREE.CircleGeometry(1, 48) : new THREE.ShapeGeometry(outline)
 }
 
-function sky() {
-  const material = new THREE.ShaderMaterial({
-    side: THREE.BackSide,
-    depthWrite: false,
-    uniforms: {
-      horizon: { value: new THREE.Color('#bfd6c3') },
-      zenith: { value: new THREE.Color('#4f929c') },
-    },
-    vertexShader: `
-      varying vec3 direction;
-      void main() {
-        direction = position;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-    fragmentShader: `
-      uniform vec3 horizon;
-      uniform vec3 zenith;
-      varying vec3 direction;
-      void main() {
-        vec3 ray = normalize(direction);
-        float height = smoothstep(-0.02, 0.84, ray.y);
-        float sun = pow(max(dot(ray, normalize(vec3(-0.66, 0.47, -0.59))), 0.0), 25.0);
-        gl_FragColor = vec4(mix(horizon, zenith, height) + vec3(0.42, 0.28, 0.13) * sun, 1.0);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }
-    `,
-  })
-  return new THREE.Mesh(new THREE.SphereGeometry(650, 24, 16), material)
-}
-
 export function makeLandscape(scene: THREE.Scene) {
   const ocean = water('ocean')
   const lagoon = water('pool')
   const bank = water('bank')
   const shore = worldPoint(caveShore, 0)
-  scene.fog = new THREE.FogExp2('#b5cdc1', 0.0058)
-  scene.add(sky(), terrainMesh(), ocean, lagoon, bank, ...makeWoodland())
+  const sky = makeIslandSky(scene)
+  const precipitation = makeIslandPrecipitation(scene)
+  const terrain = terrainMesh()
+  const waters = [ocean, lagoon, bank]
+  scene.add(terrain, ...waters, ...makeWoodland())
+  addOuterCityLinks(scene)
   const sun = new THREE.DirectionalLight('#ffe3b5', 2.25)
   sun.position.set(-38, 63, -32)
   sun.castShadow = true
@@ -147,21 +130,49 @@ export function makeLandscape(scene: THREE.Scene) {
     far: 145,
   })
   sun.shadow.normalBias = 0.045
-  scene.add(sun, sun.target, new THREE.HemisphereLight('#e2f1e4', '#676348', 1.75))
+  const fill = new THREE.HemisphereLight('#e2f1e4', '#676348', 1.75)
+  const sunColor = new THREE.Color('#ffe3b5')
+  const sunset = new THREE.Color('#ffb07a')
+  const moonlight = new THREE.Color('#a5bfff')
+  const offset = new THREE.Vector3()
+  const shadowOffset = new THREE.Vector3()
+  scene.add(sun, sun.target, fill)
 
   return (time: number, focus: THREE.Vector3) => {
-    ocean.material.uniforms.time.value = time
+    const weather = islandWeather(Date.now())
+    const { angle, daylight, overcast, twilight } = weather
+    const haze = sky(time, focus, weather)
+    const sheltered = islandShelter(groundPoint(focus.x, focus.z))
+    precipitation(time, focus, sheltered ? { ...weather, rain: 0, snow: 0 } : weather)
+    const exposure = 0.12 + daylight * (0.93 - 0.38 * overcast)
+    terrain.material.color.setScalar(1 - weather.rain * 0.19)
+    terrain.material.roughness = 0.96 - weather.rain * 0.15
+    for (const surface of waters) {
+      surface.material.uniforms.time.value = time
+      surface.material.uniforms.exposure.value = exposure
+      surface.material.uniforms.haze.value.copy(haze)
+    }
     ocean.material.uniforms.reveal.value = Number(
       focus.x > shore.x &&
         focus.x < shore.x + 17 &&
         Math.abs(focus.z - shore.z) < 3 &&
         focus.y < 0.24,
     )
-    lagoon.material.uniforms.time.value = time
-    bank.material.uniforms.time.value = time
-    if (sun.target.position.distanceToSquared(focus) < 14 ** 2) return
+    fill.intensity = (sheltered ? 1.23 : 0.68) + daylight * (sheltered ? 0.46 : 0.86)
+    sun.intensity = 0.28 + daylight * (1.95 - overcast * 1.36)
+    sun.color
+      .copy(moonlight)
+      .lerp(sunColor, daylight)
+      .lerp(sunset, twilight * daylight)
+    offset.set(-Math.cos(angle) * 47, 23 + Math.abs(Math.sin(angle)) * 42, -31)
+    if (
+      shadowOffset.distanceToSquared(offset) < 14 &&
+      sun.target.position.distanceToSquared(focus) < 14 ** 2
+    )
+      return
+    shadowOffset.copy(offset)
     sun.target.position.copy(focus)
-    sun.position.copy(focus).add(new THREE.Vector3(-38, 63, -32))
+    sun.position.copy(focus).add(offset)
     sun.shadow.needsUpdate = true
   }
 }

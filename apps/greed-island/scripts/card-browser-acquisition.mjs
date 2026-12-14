@@ -1,15 +1,9 @@
 import assert from 'node:assert/strict'
+import { catchFieldCreature } from './card-browser-creatures.mjs'
 
 const activities = (page) => page.getByRole('region', { name: 'Activités liées aux cartes' })
-export function pressControl(locator) {
-  return locator.evaluate((element) => {
-    if (!(element instanceof HTMLElement) || !element.getClientRects().length)
-      throw new Error('Contrôle absent du décor')
-    if (element instanceof HTMLButtonElement && element.disabled)
-      throw new Error(`Action indisponible · ${element.textContent}`)
-    element.click()
-  })
-}
+import { pressControl } from './card-browser-controls.mjs'
+export { pressControl } from './card-browser-controls.mjs'
 
 async function openActivities(page) {
   if (!(await activities(page).isVisible()))
@@ -50,6 +44,7 @@ function questFixture(spec) {
   if (spec.id === '027') book.free.push({ key: ++book.serial, id: '064' })
   if (['075', '163', '263'].includes(spec.id)) prepareVillage(draft)
   if (spec.id === '002') book.flags = book.flags.filter((flag) => flag !== 'razor')
+  if (spec.id === '110') book.flags = book.flags.filter((flag) => flag !== 'quiz-vainqueur')
   if (spec.id === '000') book.flags = book.flags.filter((flag) => flag !== 'souverain')
   return draft
 }
@@ -68,8 +63,34 @@ function prepareVillage({ id, book }) {
 
 async function tide(page) {
   await enter(page, '67')
-  await click(page, 'Rassembler les quinze participants')
-  for (let i = 0; i < 3; i++) await sequence(page, ['Tirer', 'Réceptionner le retour'])
+  await sequence(page, [
+    'Joueurs de Shiso · 6',
+    'Goreinu et Hisoka · 2',
+    'Équipe de Tsezguerra · 4',
+    'Défier les pirates',
+    'Bloquer son bras au corps à corps',
+    'Corriger la trajectoire avec le Nen',
+    'Stabiliser le ballon avant le tir',
+    'Dévier sa charge',
+    'Gon',
+    'Killua',
+    'Biscuit',
+    'Goreinu',
+    'Hisoka',
+    'Kess',
+    'Barry',
+    'Nina',
+  ])
+  await activities(page).getByLabel('Joueur extérieur').selectOption('Nina')
+  await click(page, 'Lancer l’entre-deux')
+  await activities(page).getByLabel('Cible').selectOption('Razor')
+  await sequence(page, ['Jajanken avec Killua', 'Réception à trois'])
+  for (let number = 1; number <= 6; number++) {
+    await activities(page).getByLabel('Cible').selectOption(`Diable nº ${number}`)
+    await sequence(page, ['Tir direct', number % 3 === 2 ? 'Bloquer le tir' : 'Réception à trois'])
+  }
+  await activities(page).getByLabel('Cible').selectOption('Razor')
+  await sequence(page, ['Jajanken avec Killua', 'Renvoyer le rebond avec le Bungee Gum'])
   await enter(page, '68')
   await openActivities(page)
   if (
@@ -83,6 +104,22 @@ async function chooseContest(page, contest) {
   await click(page, contest)
   await click(page, 'Observer avec le Gyô')
   await click(page, /aura repérée/)
+}
+
+async function september(page) {
+  await click(page, /Concours de septembre/)
+  await sequence(page, [
+    'Observer la main',
+    'Feuille',
+    'Pierre',
+    'Observer la main',
+    'Ciseaux',
+    'Ciseaux',
+    'Observer la main',
+    'Pierre',
+    'Feuille',
+    'Recevoir l’Épée de vérité',
+  ])
 }
 
 async function poker(page) {
@@ -119,6 +156,34 @@ const mansion = (page) =>
   ])
 const cure = (page) => click(page, 'Dissiper la malédiction avec le collier')
 const exchange = (page) => click(page, 'Échanger un exemplaire des 40 sorts')
+async function catchRadioRat(page, status) {
+  const find = (props) => props.find(({ source }) => source === 'rat-cachette')
+  assert.ok(!find((await status(page)).props), 'Le rat doit rester caché avant le Gyô.')
+  await page.locator('.exploration-view[aria-busy="false"]').waitFor({ timeout: 35_000 })
+  await pressControl(page.locator('.nen-options summary'))
+  const gyo = page.getByRole('button', { name: /^Gyo / })
+  await pressControl(gyo)
+  await page.waitForFunction(
+    () => window.cardAudit.status().book.field.fields['rat:fil'] === 'Oui',
+    undefined,
+    { polling: 150 },
+  )
+  await pressControl(gyo)
+  const rat = find((await status(page)).props)
+  await page.evaluate((point) => window.cardAudit.walk(point), rat.point)
+  await page.waitForFunction(
+    ({ x, y }) => {
+      const position = window.cardAudit.status().position
+      return Math.hypot(position.x - x, (position.y - y) / 1.5) < 0.6
+    },
+    rat.point,
+    { timeout: 35_000 },
+  )
+  await pressControl(page.getByRole('button', { name: /Surprendre le Rat télécommande/ }))
+  const { book } = await status(page)
+  assert.equal(book.pending.filter(({ id }) => id === '711').length, 1)
+  assert.equal(book.field.fields['biscuit:repere-gyo'], '1')
+}
 const quests = {
   '000': ['85', (page) => click(page, 'Présenter ton invitation')],
   '002': ['67', tide],
@@ -132,18 +197,24 @@ const quests = {
       sequence(page, ['Attendre le crépuscule', 'Frapper le tronc et capturer les lucanes']),
   ],
   '075': ['15', cure],
-  '083': ['33', (page) => chooseContest(page, /Concours de septembre/)],
+  '083': ['33', september],
   '084': ['33', (page) => chooseContest(page, /Concours de janvier/)],
   102: ['50', exchange],
   110: [
     '84',
-    (page) =>
-      sequence(page, [
-        'Commencer le quiz',
-        'Les 40 sorts',
-        'Réunir 15 joueurs',
-        'Le Collier du Paladin',
-      ]),
+    async (page) => {
+      await page.keyboard.press('b')
+      const book = page.getByRole('dialog', { name: 'Classeur' })
+      await pressControl(book.getByRole('button', { name: 'Compétition', exact: true }))
+      await pressControl(
+        book.getByRole('button', { name: 'Disputer le quiz contre les rivaux simulés' }),
+      )
+      for (let index = 0; index < 100; index++) {
+        const answer = (index * 7 + Math.floor(index / 5)) % 5
+        await pressControl(book.locator(`[data-quiz-option="${answer}"]`))
+      }
+      await pressControl(book.getByRole('button', { name: 'Fermer le classeur' }))
+    },
   ],
   163: [
     '15',
@@ -166,6 +237,7 @@ const quests = {
 export async function acquireInBrowser(page, spec, helpers) {
   const { status, render, useNearby } = helpers
   const draft = questFixture(spec)
+  if (['585', '697'].includes(spec.id)) draft.site = '16'
   await page.evaluate((fixture) => window.cardAudit.reset(fixture), draft)
   await render(page)
   if (spec.route === 'quest') {
@@ -173,6 +245,10 @@ export async function acquireInBrowser(page, spec, helpers) {
     await enter(page, site)
     await play(page)
     await closeActivities(page)
+  } else if (spec.id === '711') {
+    await catchRadioRat(page, status)
+  } else if (['585', '697'].includes(spec.id)) {
+    await catchFieldCreature(page, spec.id)
   } else {
     const prop = (await status(page)).props.find(
       ({ id, station, wild }) => id === spec.id && (station === 'gather' || wild),

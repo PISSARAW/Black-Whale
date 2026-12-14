@@ -1,3 +1,4 @@
+import { tourCharacters, type TourCharacterId } from './tourCharacters'
 import { createBook, type Book } from './cards/book'
 import { restoreBook } from './cards/restore'
 import {
@@ -24,8 +25,15 @@ import { caveRoom } from './relativeTerrain'
 import { distance, walkable, type Point } from './terrain'
 import { visitRoomAt } from './worldBuildings'
 import { restoreUrbanPoint } from './urbanInterior'
-import { urbanDoor, urbanRoomAt } from './urbanLayout'
+import { urbanDoor, urbanPlotAt, urbanRoomAt } from './urbanLayout'
 import { worldSites } from './worldPassages'
+import {
+  clearLegacyCityPosition,
+  outerCity,
+  savedCityPosition,
+  savedOuterCity,
+} from './outerCities'
+import { outerSpawn, outerWorldPoint } from './outerCityWorld'
 
 export type CardId = 'beacon' | 'tidal-key' | 'echo'
 export type Placement =
@@ -228,7 +236,13 @@ export const cards: { id: CardId; name: string; hint: string; detail: string; sy
   },
 ]
 
-export type Expedition = { position: Point; found: CardId[]; bridgeOpen: boolean; book: Book }
+export type Expedition = {
+  position: Point
+  found: CardId[]
+  bridgeOpen: boolean
+  book: Book
+  character?: TourCharacterId
+}
 
 export function describePlace(id: PlaceId | undefined, expedition: Expedition) {
   if (!id) return 'Suis les panneaux et franchis les passages balisés pour explorer les secteurs.'
@@ -280,6 +294,8 @@ function resumePosition(point: Point | undefined, bridgeOpen: boolean) {
   if (walkable(point, bridgeOpen)) return point
   const lot = urbanRoomAt(point)
   if (lot) return urbanDoor(lot, 0.72)
+  const frontage = urbanPlotAt(point, 0.13)
+  if (frontage?.streetFront) return urbanDoor(frontage, 0.72)
   const entry = visitRoomAt(point)
   const doorstep = entry && (shopFixtures(entry) || grandInterior(entry)) && worldSites.get(entry)
   return doorstep && walkable(doorstep, bridgeOpen) ? { ...doorstep } : { ...shiso }
@@ -296,12 +312,24 @@ export function restoreExpedition(raw: string | null, legacy: boolean): Expediti
   const bridgeOpen =
     saved.bridgeOpen === true &&
     (found.includes('tidal-key') || book.flags.includes('chateau-ouvert'))
-  const position = legacy ? undefined : parsePoint(saved.position)
+  const position = migrateOuterPosition(book) ?? (legacy ? undefined : parsePoint(saved.position))
+  const character = tourCharacters.find(({ id }) => id === saved.character)?.id
 
   return {
     position: resumePosition(position, bridgeOpen),
+    character,
     found: bridgeOpen ? found : found.filter((id) => id !== 'echo'),
     bridgeOpen,
     book,
   }
+}
+
+function migrateOuterPosition(book: Book) {
+  const fields = book.field.fields
+  const city = outerCity(savedOuterCity(fields))
+  if (!city) return
+  const local = savedCityPosition(fields, city.id)
+  clearLegacyCityPosition(fields, city.id)
+  const world = local && outerWorldPoint(city, local)
+  return world && walkable(world, false) ? world : outerSpawn(city)
 }

@@ -1,8 +1,10 @@
 import { duelPit } from './geography'
+import { recordStory } from './mainStory'
 import { distance } from './terrain'
 import type { DuelView } from './duel'
 import { owned, type Book } from './cards/book'
 import { genthruDrop, genthruPhase, genthruRock } from './genthruField'
+import { bomberSideDuelsDone, bomberStage } from './cards/bomberStory'
 
 export function genthruRockAvailable(book: Book) {
   return (
@@ -21,6 +23,8 @@ export function prepareGenthru(book: Book) {
     ].some(({ id, original }) => id === '002' && original !== '1020')
   if (!coast) return 'Remporte la Parcelle de littoral avant de confronter Genthru.'
   if (book.flags.includes('histoire:genthru')) return 'Genthru a déjà été vaincu.'
+  if (bomberStage(book) && !bomberSideDuelsDone(book))
+    return 'Suis la piste de Goreinu et joue les duels contre Bara et Sub avant de rejoindre la fosse.'
   if (genthruRockAvailable(book)) return ''
   if (book.pending.some(({ id }) => id === genthruRock))
     return 'Range le gros rocher dans les poches libres.'
@@ -33,9 +37,7 @@ export function registerGenthruView(book: Book, view: DuelView) {
     book.field.fields[genthruPhase] = view.trapped ? 'fosse' : 'poursuite'
   else {
     delete book.field.fields[genthruPhase]
-    if (view.phase === 'won' && !book.flags.includes('histoire:genthru')) {
-      book.flags.push('histoire:genthru')
-    }
+    if (view.phase === 'won') recordStory(book, 'genthru')
   }
 }
 

@@ -1,11 +1,32 @@
 import type { Book } from '../book'
-import { cardsByNumber, titleOf } from '../catalogue'
-import { cities, participants } from '../locations'
+import { titleOf } from '../catalogue'
+import {
+  availableParticipant,
+  banditVillage,
+  cities,
+  exchangeOpponent,
+  exchangeRivals,
+  exchangeSite,
+  participants,
+  portTown,
+  rockyCamp,
+  smallLake,
+} from '../locations'
+import { lakeRivalAnchor } from '../../lakeTraffic'
+import { agendaPoint, rivalCity } from '../rivalAgenda'
+import { isRivalImposed } from '../spellContext'
 import { shiso } from '../../geography'
 import { worldSites } from '../../worldPassages'
 import { offset } from '../../placeLayout'
+import { portRivalAnchor } from '../../portTraffic'
 import { walkable, type Point } from '../../terrain'
 import { monsters } from './encounters'
+import { creatureTrialAnchor, creatureTrialProps } from './creatureTrials'
+import { currentActorPosition } from './actorPositions'
+import { radioRatActors } from './radioRat'
+import { rivalEncounterProps } from '../rivalLife'
+import { rivalWalkPose } from '../rivalWalking'
+import { genthruField } from '../../genthruField'
 import type { FieldProp } from './state'
 
 function actorPoint(point: Point) {
@@ -13,18 +34,30 @@ function actorPoint(point: Point) {
   return walkable(preferred, true) ? preferred : point
 }
 
-export function participantPosition(book: Book, id: string) {
+function participantAnchor(book: Book, id: string) {
   if (book.rivalMoves[id] === 'start') return actorPoint(shiso)
+  const walking = rivalWalkPose(book, id)
+  if (walking) return walking.point
+  const fixed = agendaPoint(book, id)
+  if (fixed) return fixed
   const person = participants.find((candidate) => candidate.id === id)
-  const city = cities.find((candidate) => candidate.id === (book.rivalMoves[id] ?? person?.city))
+  const cityId = rivalCity(book, id, person?.city)
+  if (cityId === portTown.id) return portRivalAnchor
+  if (cityId === smallLake.id) return lakeRivalAnchor(id)
+  const local = [banditVillage, rockyCamp].find(({ id }) => id === cityId)
+  if (local) return local.point
+  const city = cities.find((candidate) => candidate.id === cityId)
   return city && actorPoint(worldSites.get(city.id) ?? city.point)
+}
+
+export function participantPosition(book: Book, id: string) {
+  const anchor = participantAnchor(book, id)
+  return anchor && currentActorPosition(book, id, anchor)
 }
 
 function watchedPages(book: Book, id: string) {
   if (!book.watched.includes(id)) return
-  const cards = (book.rivals[id] ?? []).filter(
-    ({ id: card }) => cardsByNumber.get(card)?.category === 'specified',
-  )
+  const cards = (book.rivals[id] ?? []).filter(isRivalImposed)
   return cards.length
     ? cards.map(({ id }) => `${id} · ${titleOf(id)}`).join(' / ')
     : 'Poches imposées vides'
@@ -33,13 +66,9 @@ function watchedPages(book: Book, id: string) {
 function participantsOnIsland(book: Book): FieldProp[] {
   if (book.field.fields.isolement) return []
   return participants.flatMap((person, index) => {
-    const point = participantPosition(book, person.id)
-    if (
-      !point ||
-      book.field.fields[`lien-coupé:${person.id}`] ||
-      book.field.conditions[`grief:${person.id}`]
-    )
-      return []
+    if (exchangeOpponent(person.id) && !book.rivalMoves[person.id]) return []
+    const point = participantAnchor(book, person.id)
+    if (!point || !availableParticipant(book, person.id, Date.now())) return []
     return [
       {
         key: -520 - index,
@@ -62,7 +91,7 @@ function participantsOnIsland(book: Book): FieldProp[] {
 
 function wildCreatures(book: Book): FieldProp[] {
   return monsters.flatMap((monster, index) => {
-    if (book.pending.some(({ id }) => id === monster.id)) return []
+    if (monster.id === '711' || book.pending.some(({ id }) => id === monster.id)) return []
     const anchor = worldSites.get(monster.id === '598' ? '53' : '16')
     if (!anchor) return []
     const point = offset(anchor, 2.25 + (index % 2) * 2.35, -1.5 + Math.floor(index / 2) * 2.45)
@@ -74,7 +103,7 @@ function wildCreatures(book: Book): FieldProp[] {
         name: monster.name,
         form: 'creature',
         size: monster.id === '527' ? 1.56 : 1,
-        point: walkable(point, true) ? point : anchor,
+        point: creatureTrialAnchor(monster.id, anchor) ?? (walkable(point, true) ? point : anchor),
       },
     ]
   })
@@ -121,5 +150,33 @@ function rocksOnIsland(book: Book): FieldProp[] {
 }
 
 export function worldActors(book: Book) {
-  return [...participantsOnIsland(book), ...wildCreatures(book), ...rocksOnIsland(book)]
+  const creatures = wildCreatures(book)
+  return [
+    ...participantsOnIsland(book),
+    ...creatures,
+    ...creatureTrialProps(book, creatures),
+    ...radioRatActors(book),
+    ...rocksOnIsland(book),
+    ...genthruField(book),
+    ...rivalEncounterProps(book),
+  ]
+}
+
+export function exchangeActors(book: Book, sector: string): FieldProp[] {
+  if (sector !== exchangeSite || book.field.fields.isolement) return []
+  return exchangeRivals.flatMap((person, index) => {
+    if (book.rivalMoves[person.id] || book.field.fields[`lien-coupé:${person.id}`]) return []
+    return [
+      {
+        key: -610 - index,
+        id: person.id,
+        actor: person.id,
+        form: 'person',
+        name: person.name,
+        size: 1.04,
+        point: { x: (index - 1.5) * 1.6, y: 1.8 },
+        inscription: watchedPages(book, person.id),
+      },
+    ]
+  })
 }

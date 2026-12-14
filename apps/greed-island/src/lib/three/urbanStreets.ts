@@ -3,19 +3,13 @@ import { onAiaiApproach } from '../aiaiPromenade'
 import { atlasDistricts, districtGap } from '../atlasDistricts'
 import { aspect, type Point } from '../geography'
 import { offset } from '../placeLayout'
-import { walkable } from '../terrain'
+import { distance, walkable } from '../terrain'
 import { cityNetwork } from '../cityNetwork'
 import { addArrivalStreets } from './arrivalStreets'
 import { coastDistance, lakeDistance } from '../terrainField'
-import {
-  inUrbanStreet,
-  streetHalfWidth,
-  urbanLocal,
-  urbanLots,
-  urbanPoint,
-  type UrbanLot,
-} from '../urbanLayout'
+import { urbanLots, urbanPoint, type UrbanLot } from '../urbanLayout'
 import { townPlans, urbanWards, type UrbanWard } from '../urbanPlans'
+import { inUrbanStreet, urbanLocal } from '../urbanStreetGeometry'
 import { belongsTo, inhabitedBuildings } from '../worldBuildings'
 import { civicInterior } from '../civicInteriors'
 import { nickesSection } from '../narrativeInteriors'
@@ -110,6 +104,8 @@ function dryGround(point: Point) {
 
 function wardTiles(ward: UrbanWard, result: Paving) {
   const step = 0.55
+  const { streetHalfWidth } = ward
+  const earlierWards = ward.expansion ? urbanWards.slice(0, urbanWards.indexOf(ward)) : []
   const baseColor = new THREE.Color(ward.plan.paving)
   for (let x = -ward.width - streetHalfWidth; x < ward.width + streetHalfWidth; x += step) {
     for (let z = -ward.depth - streetHalfWidth; z < ward.depth + streetHalfWidth; z += step) {
@@ -117,6 +113,7 @@ function wardTiles(ward: UrbanWard, result: Paving) {
       const center = offset(ward.point, x + step / 2 + t, z + step / 2)
       if (
         !inUrbanStreet(ward, center) ||
+        earlierWards.some((neighbor) => inUrbanStreet(neighbor, center)) ||
         !dryGround(center) ||
         atlasDistricts.some((district) => districtGap(district, center) < 0.05)
       )
@@ -130,7 +127,8 @@ function wardTiles(ward: UrbanWard, result: Paving) {
       const [u, v] = urbanLocal(ward, center)
       const edgeX = Math.min(Math.abs(u), Math.abs(Math.abs(u) - ward.width))
       const edgeZ = Math.min(Math.abs(v), Math.abs(Math.abs(v) - ward.depth))
-      const sidewalk = Math.min(edgeX, edgeZ) > 1.13
+      const curb = ward.expansion?.boulevard ? streetHalfWidth - 0.62 : 1.13
+      const sidewalk = Math.min(edgeX, edgeZ) > curb
       const variation = 0.96 + 0.08 * Math.sin(x * 13 + z * 17)
       const color = baseColor.clone().multiplyScalar(variation * (sidewalk ? 1.15 : 0.98))
       addTile(result, corners, { color })
@@ -191,11 +189,13 @@ function addCityRoads(scene: THREE.Scene) {
   for (const [town, plan] of Object.entries(townPlans)) {
     const result: Paving = { positions: [], colors: [] }
     const color = new THREE.Color(plan.paving).multiplyScalar(0.91)
-    for (const { points, width, paved } of cityNetwork(town).roads) {
+    for (const { points, width, paved, boulevard } of cityNetwork(town).roads) {
       if (paved) continue
       for (const [index, to] of points.entries()) {
         const from = points[index - 1]
-        if (from) layConnector({ from, to, result, color, width })
+        if (!from) continue
+        layConnector({ from, to, result, color, width })
+        if (boulevard) lineBoulevard(scene, { from, to, width })
       }
     }
     const mesh = pavingMesh(result)
@@ -234,6 +234,51 @@ function streetLamp(point: Point) {
   return root
 }
 
+function lineBoulevard(
+  scene: THREE.Scene,
+  {
+    from,
+    to,
+    width,
+  }: {
+    from: Point
+    to: Point
+    width: number
+  },
+) {
+  const length = distance(from, to)
+  const dx = (to.x - from.x) / length
+  const dz = (to.y - from.y) / (length * aspect)
+  for (let along = 8; along < length - 4; along += 12) {
+    for (const side of [-1, 1]) {
+      const edge = (width / 2 - 0.35) * side
+      const point = offset(from, dx * along - dz * edge, dz * along + dx * edge)
+      if (walkable(point, false) && !reservedThreshold(point)) scene.add(streetLamp(point))
+    }
+  }
+}
+
+const parkWood = new THREE.MeshStandardMaterial({ color: '#76533a' })
+const parkLeaves = new THREE.MeshStandardMaterial({ color: '#6f8e49', flatShading: true })
+const parkCrown = new THREE.IcosahedronGeometry(1.15, 1)
+
+function plantPromenade(root: THREE.Group, ward: UrbanWard) {
+  for (const side of [-1, 1]) {
+    for (const x of [-ward.width + 2.4, -5, 5, ward.width - 2.4]) {
+      const point = offset(ward.point, x, side * (ward.streetHalfWidth + 1.1))
+      if (!walkable(point, false) || reservedThreshold(point)) continue
+      const tree = new THREE.Group()
+      tree.position.copy(worldPoint(point, groundHeight(point)))
+      const crown = new THREE.Mesh(parkCrown, parkLeaves)
+      crown.position.y = 2.5
+      crown.scale.y = 1.15
+      crown.castShadow = true
+      tree.add(box([0.22, 2.45, 0.22], parkWood, [0, 1.22, 0]), crown)
+      root.add(tree)
+    }
+  }
+}
+
 function squareFurniture(root: THREE.Group, ward: UrbanWard) {
   for (const side of [-1, 1]) {
     const position = offset(ward.point, side * 2.2, -2.02)
@@ -264,6 +309,7 @@ export function addUrbanStreets(scene: THREE.Scene) {
     for (const lot of blocks) doorstepPaving(lot, result)
     root.add(pavingMesh(result))
     addUrbanBuildings(root, blocks)
+    if (ward.expansion?.boulevard?.park) plantPromenade(root, ward)
     squareFurniture(root, ward)
     scene.add(root)
   }

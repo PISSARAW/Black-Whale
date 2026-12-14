@@ -49,6 +49,8 @@ try {
   })
 
   const failures = []
+  await page.evaluate(() => window.walkFromTrainingWallToGalleries())
+  console.log('Trajet de la paroi d’exercice aux galeries franchi à pied.')
   for (const id of entries) {
     try {
       const result = await page.evaluate((id) => window.visitAtlasSite(id), id)

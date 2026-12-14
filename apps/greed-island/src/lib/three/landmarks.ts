@@ -11,6 +11,17 @@ import { makeArchitecture } from './architecture'
 import { makeLocalScenery } from './localScenery'
 import { makeDistrictDetails } from './districtDetails'
 import { addUrbanStreets } from './urbanStreets'
+import { makeRubicutaWildlife } from './rubicutaWildlifeScene'
+import { makeShisoWildlife } from './shisoWildlifeScene'
+import { makeBunzenWildlife } from './bunzenWildlifeScene'
+import { makeLimeiroWildlife } from './limeiroWildlifeScene'
+import { makePortWildlife } from './portWildlifeScene'
+import { makeBanditWildlife } from './banditWildlifeScene'
+import { makeRockLizards } from './rockLizardScene'
+import { makeLakeWildlife } from './lakeWildlifeScene'
+import { makeAiaiWildlife } from './aiaiWildlifeScene'
+import { makeDoriasWildlife } from './doriasWildlifeScene'
+import { makeSoufrabiWildlife } from './soufrabiWildlifeScene'
 import { makeUrbanResidents } from './urbanResidents'
 
 const stone = new THREE.MeshStandardMaterial({ color: '#b3a68b', roughness: 0.94 })
@@ -120,14 +131,25 @@ function drawCard(site: ReturnType<typeof cardSite>, index: number, frame: Landm
   }
 }
 
-export function makeLandmarks(scene: THREE.Scene) {
+export function makeLandmarks(scene: THREE.Scene, villageHealed: () => boolean) {
   const gate = sealedGate()
   const details = makeDistrictDetails(scene)
   makeLocalScenery(scene)
   makeSeaGrotto(scene)
   makeArchitecture(scene)
   addUrbanStreets(scene)
-  const residents = makeUrbanResidents(scene)
+  const residents = makeUrbanResidents(scene, villageHealed)
+  const coastalWildlife = makeSoufrabiWildlife(scene)
+  const woodlandWildlife = makeDoriasWildlife(scene)
+  const vergeWildlife = makeAiaiWildlife(scene)
+  const terraceWildlife = makeRubicutaWildlife(scene)
+  const prairieWildlife = makeShisoWildlife(scene)
+  const vergeFoxes = makeBunzenWildlife(scene)
+  const townPigeons = makeLimeiroWildlife(scene)
+  const portBirds = makePortWildlife(scene)
+  const villageAnimals = makeBanditWildlife(scene)
+  const rockLizards = makeRockLizards(scene)
+  const lakeWildlife = makeLakeWildlife(scene)
 
   const sites = [
     cardSite('beacon', 'lookout'),
@@ -141,6 +163,17 @@ export function makeLandmarks(scene: THREE.Scene) {
     gate.animate(bridgeOpen, effect?.kind === 'seal-opened' ? effectAge(effect, now) : undefined)
     details(time)
     residents(time, frame.position)
+    coastalWildlife(time, frame.position)
+    woodlandWildlife(time, frame.position)
+    vergeWildlife(time, frame.position)
+    terraceWildlife(time, frame.position)
+    prairieWildlife(time, frame.position)
+    vergeFoxes(time, frame.position)
+    townPigeons(time, frame.position)
+    portBirds(time, frame.position)
+    villageAnimals(time, frame.position)
+    rockLizards(time, frame.position)
+    lakeWildlife(time, frame.position)
     for (const [index, site] of sites.entries()) drawCard(site, index, frame)
   }
 }

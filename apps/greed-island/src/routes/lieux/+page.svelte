@@ -76,6 +76,7 @@
     <a href={`${base}/cartographie/index.html`}>Carte générale</a>
     <a href={`${base}/personnages`}>Registre des personnages</a>
     <a href={`${base}/cartographie/secteurs.html?lieu=${selection.id}`}>Plan du secteur</a>
+    <a href={`${base}/personnages`}>Registre des personnages</a>
     {#if walkDestination}
       <a href={`${base}/?secteur=${walkDestination}`}>Y aller à pied</a>
     {/if}

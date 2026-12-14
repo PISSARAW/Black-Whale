@@ -1,6 +1,11 @@
 import { atlasDistricts, districtPoint } from './atlasDistricts'
 import { cityAvenues, type CityAvenue } from './cityAvenues'
-import { soufrabiCoastalArrival, type Point } from './geography'
+import {
+  bunzenGateCenter,
+  limeiroLowerTownArrival,
+  soufrabiCoastalArrival,
+  type Point,
+} from './geography'
 import { offset } from './placeLayout'
 import { routeTo } from './terrain'
 import { urbanWards, type UrbanWard } from './urbanPlans'
@@ -46,7 +51,12 @@ export function cityArrivalByName(name: string) {
 }
 
 export function cityArrival(point: Point) {
-  if (point.x === soufrabiCoastalArrival.x && point.y === soufrabiCoastalArrival.y) return
+  if (
+    [soufrabiCoastalArrival, limeiroLowerTownArrival, bunzenGateCenter].some(
+      ({ x, y }) => point.x === x && point.y === y,
+    )
+  )
+    return
   return cityAvenues().find(({ approach }) => approach.x === point.x && approach.y === point.y)
     ?.yard
 }
@@ -56,9 +66,23 @@ export function townRoadPoints(ward: UrbanWard) {
   if (cached) return cached
 
   const previous = urbanWards.find((other) => other.town === ward.town && other !== ward)
-  const origin = ward.id.endsWith('-1') && previous ? previous.point : worldSites.get(ward.town)!
-  const path = roadAccess(origin, ward.point, true)
+  const parent = ward.expansion
+    ? urbanWards.find(({ id }) => id === ward.town + '-' + ward.expansion?.from)
+    : ward.id.endsWith('-1')
+      ? previous
+      : undefined
+  const origin = parent?.point ?? worldSites.get(ward.town)!
+  const path = roadAccess(origin, ward.point, !ward.expansion?.boulevard)
   const points = path ? [origin, ...path] : []
   connections.set(ward.id, points)
   return points
+}
+
+export function townLoopRoad(ward: UrbanWard) {
+  const link = ward.expansion?.boulevard?.link
+  if (link === undefined) return
+  const origin = urbanWards.find(({ id }) => id === ward.town + '-' + link)?.point
+  if (!origin) return
+  const points = roadAccess(origin, ward.point, false)
+  if (points) return [origin, ...points]
 }

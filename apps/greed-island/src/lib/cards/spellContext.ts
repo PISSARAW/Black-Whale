@@ -2,10 +2,28 @@ import { shiso, type Point } from '../geography'
 import { distance } from '../terrain'
 import type { Book, Copy } from './book'
 import { cardsByNumber, catalogue, titleOf } from './catalogue'
-import { availableParticipant, cities, finds, participants, randomLandings } from './locations'
+import {
+  availableParticipant,
+  banditVillage,
+  cities,
+  exchangeOpponent,
+  exchangeSite,
+  finds,
+  participants,
+  portTown,
+  randomLandings,
+  rockyCamp,
+  smallLake,
+} from './locations'
+import { lakeRivalAnchor } from '../lakeTraffic'
 import { randomFrom } from './activities'
+import { rivalCity } from './rivalAgenda'
+import { rivalStops } from './rivalCircuit'
+import { nextStop, rivalWalkPose } from './rivalWalking'
 
 export type SpellContext = {
+  character?: import('../tourCharacters').TourCharacterId
+  readNen?: () => import('../islandNen').IslandNen['technique'] | undefined
   book: Book
   stage?: import('./effects/stage').CardStage
   position: Point
@@ -27,17 +45,34 @@ export type Choice = { id: string; name: string }
 
 export function cityFor(book: Book, id: string) {
   const person = participants.find((item) => item.id === id)
-  const city = book.rivalMoves[id] ?? person?.city
-  if (city === 'start') return { id: 'start', name: 'Shiso', point: shiso }
-  return cities.find((item) => item.id === city)
+  const city = rivalCity(book, id, person?.city)
+  const place =
+    city === 'start'
+      ? { id: 'start', name: 'Shiso', point: shiso }
+      : [portTown, banditVillage, rockyCamp, smallLake, ...cities].find((item) => item.id === city)
+  if (place?.id === smallLake.id) return { ...place, point: lakeRivalAnchor(id) }
+  const life = book.rivalLife
+  if (place && life?.phase === 'walk') {
+    const walking = rivalWalkPose(book, id)
+    if (walking)
+      return {
+        ...place,
+        name: `En route vers ${rivalStops[nextStop(life.stop)].name}`,
+        point: walking.point,
+      }
+  }
+  return place
 }
 
 export function visiblePlayers(
-  context: Pick<SpellContext, 'book' | 'position' | 'city' | 'inSector'>,
+  context: Pick<SpellContext, 'book' | 'position' | 'city' | 'site' | 'inSector'>,
 ) {
   return participants.filter(({ id }) => {
     if (!availableParticipant(context.book, id, Date.now())) return false
+    if (exchangeOpponent(id) && !context.book.rivalMoves[id]) return context.site === exchangeSite
     const city = cityFor(context.book, id)
+    if (context.book.rivalLife?.phase === 'walk' && rivalWalkPose(context.book, id))
+      return Boolean(city && distance(context.position, city.point) <= 20)
     return (
       city &&
       (context.inSector ? context.city === city.id : distance(context.position, city.point) <= 20)
@@ -56,6 +91,10 @@ export function showCopies(copies: Copy[]) {
 
 export function isImposed(copy: Copy) {
   return cardsByNumber.get(copy.id)?.category === 'specified'
+}
+
+export function isRivalImposed(copy: Copy) {
+  return copy.rivalPocket ? copy.rivalPocket === 'specified' : isImposed(copy)
 }
 
 export function listOfCards(itemsOnly = false) {

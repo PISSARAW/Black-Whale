@@ -1,7 +1,8 @@
-import { genthruPhase } from '../genthruField'
 import { restoreField } from './effects/state'
 import { createBook, freeCapacity, type Book, type Copy } from './book'
 import { cardsByNumber } from './catalogue'
+import { restoreQuests } from './quests/progress'
+import { restoreRivalLife, roamingRival } from './rivalCircuit'
 
 function record(input: unknown): Record<string, unknown> {
   return input && typeof input === 'object' && !Array.isArray(input)
@@ -36,7 +37,14 @@ function copyOf(row: Record<string, unknown>): Copy | undefined {
   const key = integer(row.key)
   if (!key || typeof id !== 'string' || !cardsByNumber.has(id)) return
   const source = typeof original === 'string' && cardsByNumber.has(original) ? original : undefined
-  return { key, id, original: source, corrupt: corrupt === true || undefined }
+  const pocket = row.rivalPocket
+  return {
+    key,
+    id,
+    original: source,
+    corrupt: corrupt === true || undefined,
+    rivalPocket: pocket === 'specified' || pocket === 'free' ? pocket : undefined,
+  }
 }
 
 function copies(input: unknown) {
@@ -96,7 +104,7 @@ function restoreStacks(book: Book, saved: Record<string, unknown>) {
   })
   book.rivals = Object.fromEntries(
     Object.entries(record(saved.rivals))
-      .filter(([id]) => book.met.includes(id))
+      .filter(([id]) => book.met.includes(id) || roamingRival(id))
       .map(([id, stack]) => [id, copies(stack)]),
   )
 
@@ -123,7 +131,12 @@ export function restoreBook(input: unknown): Book {
   const hex = record(saved.hex)
   const contact = record(saved.contact)
   book.field = restoreField(saved.field)
-  delete book.field.fields[genthruPhase]
+  book.rivalLife = restoreRivalLife(saved.rivalLife)
+  delete book.field.fields['genthru:combat']
+  book.field.props = book.field.props.filter(({ quest }) => !quest)
+  book.quests = restoreQuests(record(saved.quests))
+  const purchases = record(saved.shopPurchases)
+  book.shopPurchases = { '39': integer(purchases['39'], 50), '52': integer(purchases['52'], 50) }
   book.jenny = integer(saved.jenny, 450_000)
   book.serial = integer(saved.serial)
   book.visited = strings(saved.visited)

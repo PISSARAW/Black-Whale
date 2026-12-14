@@ -1,7 +1,9 @@
 import { meet, reward } from '../activities'
-import { genthruRockAction } from './genthruRock'
 import { monsters } from './encounters'
-import { storePending, type Book, type Material } from '../book'
+import { radioRatAction } from './radioRat'
+import { creatureTrial } from './creatureTrials'
+import { genthruRockAction } from './genthruRock'
+import { type Book, type Material } from '../book'
 import { cardsByNumber } from '../catalogue'
 import { materialPlaces } from '../locations'
 import {
@@ -14,11 +16,13 @@ import {
   type ObjectContext,
 } from '../objects'
 import { sectorEntry } from '../../sectorAtlas'
+import { residentAction } from '../../townResidents'
 import { followSeaPassage } from './places'
 import { effectsOf } from './registry'
 import { closeWorldChoice, openWorldChoice, spatialOptions } from './worldChoices'
 import { needsLocal, performEffect } from './perform'
 import { remainingTime, type FieldProp } from './state'
+import { storeInScene } from './stage'
 import { settledJob } from './materialPresentation'
 import { waitInField, type Action, type Input } from './play'
 
@@ -145,13 +149,14 @@ function contextualIndex({ book, material }: ObjectContext) {
   return test ? Number(test(book, material.key)) : (preferred[material.id] ?? 0)
 }
 
-function collect(book: Book, artifact: FieldProp): WorldAction {
+function collect(context: FieldContext, artifact: FieldProp): WorldAction {
   const id = artifact.id!
   const imposed = cardsByNumber.get(id)?.category === 'specified'
-  const storage = imposed && !book.specified.some((item) => item.id === id) ? 'specified' : 'free'
+  const storage =
+    imposed && !context.book.specified.some((item) => item.id === id) ? 'specified' : 'free'
   return {
     label: `Ramasser · ${artifact.name}`,
-    run: () => storePending(book, artifact.key, storage),
+    run: () => storeInScene(context, artifact, storage),
   }
 }
 
@@ -345,6 +350,7 @@ function actorAction(context: FieldContext, artifact: FieldProp): WorldAction | 
       run: () => meet(context.book, artifact.actor!),
     }
   if (!artifact.wild) return
+  if (artifact.id === '711') return radioRatAction(context, artifact)
   const creature = monsters.find(({ id }) => id === artifact.id)
   if (!creature) return
   return { label: creature.response, run: () => acquireAtArtifact(context, artifact, creature.id) }
@@ -365,12 +371,11 @@ function immediateArtifactAction(
   artifact: FieldProp,
 ): WorldAction | undefined {
   const { id } = artifact
-  if (artifact.source === 'genthru:corde') {
+  if (artifact.source === 'genthru:corde')
     return {
       label: 'Actionner la corde · Faire tomber le gros rocher',
       run: () => genthruRockAction(context),
     }
-  }
   if (artifact.station === 'gather' && id)
     return {
       label: `Convertir · ${artifact.name}`,
@@ -387,7 +392,7 @@ function immediateArtifactAction(
       },
     }
   const pending = context.book.pending.find(({ key }) => key === artifact.key)
-  if (pending) return collect(context.book, artifact)
+  if (pending) return collect(context, artifact)
 }
 
 export function actionForArtifact(
@@ -396,6 +401,10 @@ export function actionForArtifact(
   begin: (aim: WorldTarget) => void,
 ) {
   if (context.book.outside) return
+  const encounter =
+    residentAction(context.book, artifact, context.position) ??
+    creatureTrial(context, artifact, () => acquireAtArtifact(context, artifact, artifact.id!))
+  if (encounter) return encounter
   if (artifact.actor || artifact.wild) return actorAction(context, artifact)
   const immediate = immediateArtifactAction(context, artifact)
   if (immediate) return immediate

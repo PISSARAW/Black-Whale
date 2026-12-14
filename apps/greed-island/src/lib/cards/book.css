@@ -275,10 +275,38 @@
 .pending-row p {
   font-size: 0.86rem;
 }
-@media (max-width: 680px) {
+@media (max-width: 760px), (pointer: coarse) {
   .greed-book {
-    width: calc(100vw - 1rem);
-    max-height: calc(100dvh - 1rem);
+    width: calc(100vw - max(1rem, env(safe-area-inset-left) + env(safe-area-inset-right)));
+    max-height: calc(100dvh - max(1rem, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
+    overscroll-behavior: contain;
+  }
+  .greed-book button {
+    min-height: 44px;
+  }
+  .greed-book input,
+  .greed-book select {
+    font-size: 16px;
+  }
+  .greed-book .book-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    gap: 0.45rem;
+  }
+  .greed-book .book-header h2 {
+    font-size: clamp(1.45rem, 6vw, 2rem);
+  }
+  .greed-book .book-close {
+    padding-inline: 0.5rem;
+  }
+  .book-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .book-tabs button {
+    flex-shrink: 0;
   }
   .book-content {
     grid-template-columns: 1fr;
@@ -291,6 +319,7 @@
   .book-sheet {
     max-height: none;
     overflow: visible;
+    scroll-margin-top: 5.75rem;
   }
   .book-index,
   .book-sheet,

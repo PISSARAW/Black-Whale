@@ -10,6 +10,7 @@ import { disposeMeshes } from './disposeMeshes'
 import { fieldCreatures } from '../bestiary/creatures'
 import { createCreatureModel } from '../bestiary/models'
 import { createCreatureMotion } from '../bestiary/motion'
+import { createCardStorageMotion } from './cardStorageMotion'
 
 const durations: Record<CueKind, number> = {
   book: 950,
@@ -21,6 +22,7 @@ const durations: Record<CueKind, number> = {
   dice: 1450,
   use: 900,
   encounter: 45_000,
+  store: 1550,
 }
 const colors: Record<CueKind, number> = {
   book: 0xe7d295,
@@ -32,6 +34,7 @@ const colors: Record<CueKind, number> = {
   dice: 0xffd379,
   use: 0xc3e6ba,
   encounter: 0xeaac71,
+  store: 0xe7d295,
 }
 
 const useColors: Record<string, number> = {
@@ -190,6 +193,7 @@ export function createCardManifestation(scene: THREE.Scene) {
   let root: THREE.Group | undefined
   let model: THREE.Group
   let encounterMotion: ReturnType<typeof showEncounter>
+  let storageMotion: ReturnType<typeof createCardStorageMotion> | undefined
   let points: ReturnType<typeof aura>
   let column: THREE.Mesh<THREE.CylinderGeometry, THREE.MeshBasicMaterial>
   const origin = new THREE.Vector3()
@@ -208,6 +212,7 @@ export function createCardManifestation(scene: THREE.Scene) {
     root = undefined
     flights = undefined
     encounterMotion = undefined
+    storageMotion = undefined
   }
 
   function beam() {
@@ -229,9 +234,13 @@ export function createCardManifestation(scene: THREE.Scene) {
     scene.add(root)
     model = new THREE.Group()
     if (cue.kind === 'encounter') encounterMotion = showEncounter(model, cue)
-    else cueModels[cue.kind]?.(model, cue)
+    else if (cue.kind === 'store') {
+      castCard(model, { ...cue, variant: cue.id })
+      storageMotion = createCardStorageMotion(root, model)
+    } else cueModels[cue.kind]?.(model, cue)
     root.add(model)
     points = aura(cue.kind, cue.id)
+    points.visible = cue.kind !== 'store'
     root.add(points)
     if (cue.kind === 'flight') {
       column = beam()
@@ -293,6 +302,7 @@ export function createCardManifestation(scene: THREE.Scene) {
   type Frame = {
     now: number
     actor: THREE.Vector3
+    avatar?: THREE.Group
     camera: THREE.Camera
     book?: Book
     project: (point: Point) => THREE.Vector3
@@ -314,16 +324,15 @@ export function createCardManifestation(scene: THREE.Scene) {
     drawMaterial(cue, frame)
     drawSpell(cue, frame)
     drawOngoing(frame)
-    const { now, actor, camera, project, sector } = frame
     if (!cue || cue.spell || cue.item || !visibleCue(cue, frame)) {
       clear()
       previous = undefined
       return
     }
-    animateCue(cue, { now, actor, camera, project, sector })
+    animateCue(cue, frame)
   }
 
-  function animateCue(cue: CardCue, { now, actor, camera, project, sector }: Frame) {
+  function animateCue(cue: CardCue, { now, actor, avatar, camera, project, sector }: Frame) {
     const showOrigin = cue.from.sector === sector
     if (cue !== previous) {
       clear()
@@ -333,6 +342,7 @@ export function createCardManifestation(scene: THREE.Scene) {
     }
     const p = THREE.MathUtils.clamp((now - cue.at) / durations[cue.kind], 0, 1)
     root!.position.copy(origin)
+    if (storageMotion) return storageMotion(p, { actor, avatar, origin, camera })
     cloud(points, cue.kind === 'encounter' ? Math.min(1, p * 60) : p, cue.kind)
     if (cue.kind === 'flight')
       return flying(p, cue.variant === 'intruder' ? origin : actor, showOrigin)

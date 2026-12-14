@@ -5,10 +5,11 @@
   import MasterTrial from './MasterTrial.svelte'
   import CardDetail from '../CardDetail.svelte'
   import Conversation from './Conversation.svelte'
-  import FieldClock from './FieldClock.svelte'
+  import { readQuestMarker } from '../quests/progress'
+  import { meet } from '../activities'
   import { storePending, type Copy } from '../book'
   import { cardsByNumber, titleOf } from '../catalogue'
-  import type { SpellContext } from '../spellContext'
+  import { visiblePlayers, type SpellContext } from '../spellContext'
   import { materialPlaces } from '../locations'
   import type { Snippet } from 'svelte'
   import { exposeInScene, gainInScene } from './stage'
@@ -24,7 +25,7 @@
   import { closeWorldChoice } from './worldChoices'
   import { settledJob } from './materialPresentation'
   import { waitInField } from './play'
-  import { remainingTime, type FieldProp } from './state'
+  import { day, gameTime, hour, remainingTime, stockNames, type FieldProp } from './state'
 
   let {
     context,
@@ -68,7 +69,9 @@
   let copy = $derived(pocketItems.find(({ key }) => key === selected))
   let material = $derived(objects.find(({ key }) => key === selected))
   let card = $derived(cardsByNumber.get((material ?? copy)?.id ?? ''))
+  let time = $derived(gameTime(book.field, context.now))
   let next = $derived(book.field.jobs.toSorted((a, b) => a.due - b.due)[0])
+  let players = $derived(visiblePlayers(context))
   let contact = $derived(
     book.contact && book.contact.until > context.now ? book.contact : undefined,
   )
@@ -135,6 +138,10 @@
       return
     }
     if (preparing) return castAtActor(artifact)
+    if (artifact.quest) {
+      report(readQuestMarker(book, artifact.quest, context.site, Date.now(), context.stage))
+      return
+    }
     const action = actionForArtifact({ ...context, heal }, artifact, beginAim)
     if (action) {
       report(action.run() ?? '')
@@ -348,7 +355,23 @@
           </div>
         {/if}
       {:else}
-        <FieldClock {context} {next} {wait} {report} />
+        {#if next}
+          <p>{next.label} · reste {remainingTime(next.due - time)} de jeu.</p>
+          <button onclick={() => wait(next.due - gameTime(book.field, Date.now()))}>
+            Attendre la prochaine échéance
+          </button>
+        {/if}
+        <button onclick={() => wait(hour)}>Attendre 1 h</button>
+        <button onclick={() => wait(day)}>Attendre 1 jour</button>
+        {#each Object.entries(book.field.conditions) as [key, effect] (key)}
+          <p>{effect.name} · {effect.value}</p>
+        {/each}
+        {#each Object.entries(book.field.stock).filter(([, amount]) => amount > 0) as [key, amount] (key)}
+          <p>{stockNames[key] ?? key} · {amount.toLocaleString('fr-FR')}</p>
+        {/each}
+        {#each players as player (player.id)}
+          <button onclick={() => report(meet(book, player.id))}>Aborder {player.name}</button>
+        {/each}
       {/if}
     </section>
   {/if}

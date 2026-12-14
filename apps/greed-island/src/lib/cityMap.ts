@@ -17,6 +17,8 @@ import {
   type Point,
 } from './geography'
 import { offset } from './placeLayout'
+import { outerGroundAt } from './outerCityWorld'
+import { outerCityNetwork } from './outerCityNetwork'
 import { buildings } from './settlementLayout'
 import { distance } from './terrain'
 import { convertedHouse, urbanLots, urbanPlotAt, urbanWardAt } from './urbanLayout'
@@ -64,6 +66,8 @@ function atDoriasTrailArrival(point: Point) {
 }
 
 export function cityAt(point: Point, preferredTown?: string) {
+  const outer = outerGroundAt(point)
+  if (outer) return outer.city.town
   if (atDoriasTrailArrival(point)) return '21'
   // Nearby towns can share a stretch of road. Keep the current plan on that stretch.
   if (preferredTown && cityOnRoad(point, preferredTown) === preferredTown) return preferredTown
@@ -97,7 +101,7 @@ function townBuildings(town: string, stops: CityStop[]): MapBuilding[] {
     const [width, , depth] = site.size
     return [{ center: site.center, width, depth, roof: townPlans[town].roofs[0] }]
   })
-  return [...localLots, ...civic]
+  return [...localLots, ...civic, ...outerCityNetwork(town).buildings]
 }
 
 function footprintCorners(building: MapBuilding) {

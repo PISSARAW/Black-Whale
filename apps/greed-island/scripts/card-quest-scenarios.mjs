@@ -1,0 +1,188 @@
+import assert from 'node:assert/strict'
+
+export async function verifyCardQuests(load, server) {
+  const { quests, questsById } = await load('quests/catalogue')
+  const progress = await load('quests/progress')
+  const shop = await load('quests/trade')
+  const contest = await load('quests/september')
+  const { createBook, allocate, storePending, expire, freeCapacity } = await load('book')
+  const { restoreBook } = await load('restore')
+  const { playSlots, meet } = await load('activities')
+  const { exchangeRivals } = await load('locations')
+  const { cast } = await load('spells')
+  const { levy } = await load('spellAttacks')
+  const { sectorEntries } = await server.ssrLoadModule('/src/lib/sectorAtlas.ts')
+  const date = Date.UTC(2026, 11, 10, 12)
+
+  const excluded = new Set(['000', '002', '017', '027', '043', '046', '053', '075', '084'])
+  assert.deepEqual(
+    new Set(quests.map(({ id }) => id)),
+    new Set(
+      Array.from({ length: 100 }, (_, i) => String(i).padStart(3, '0')).filter(
+        (id) => !excluded.has(id),
+      ),
+    ),
+  )
+  assert.equal(quests.length, 91)
+  assert.equal(shop.regularCards.filter(({ id }) => questsById.has(id)).length, 32)
+
+  function tournament(book) {
+    const match = contest.newTournament()
+    assert.equal(contest.claimSeptemberPrize(book, match, date), '')
+    for (const sign of ['Feuille', 'Pierre', 'Ciseaux', 'Ciseaux', 'Pierre', 'Feuille'])
+      contest.playSeptemberRound(match, sign)
+    assert.equal(match.won, true)
+    assert.match(contest.claimSeptemberPrize(book, match, date), /^083/)
+  }
+
+  for (const quest of quests) {
+    let book = createBook()
+    book.jenny = 10_000
+    const site = quest.steps[0].site
+    for (const step of quest.steps)
+      assert.ok(sectorEntries[step.site], `${quest.id} · ${step.site}`)
+    if (quest.id === '083') tournament(book)
+    else if (quest.id === '079') {
+      book.luck = 'star'
+      assert.match(playSlots(book, date, 'rainbow'), /079/)
+    } else {
+      assert.equal(progress.beginQuest(book, quest, 'nonexistent'), '')
+      progress.beginQuest(book, quest, site)
+      for (const [index, step] of quest.steps.entries()) {
+        assert.equal(book.quests[quest.id].index, index)
+        book = restoreBook(JSON.parse(JSON.stringify(book)))
+        if (step.kind === 'choice') {
+          const wrong = step.options.findIndex(({ correct }) => !correct)
+          const right = step.options.findIndex(({ correct }) => correct)
+          assert.ok(wrong >= 0 && right >= 0, quest.id)
+          assert.match(
+            progress.solveQuestChoice(book, quest, step.site, index, wrong, date),
+            /reprendre/,
+          )
+          assert.equal(
+            progress.solveQuestChoice(book, quest, 'nonexistent', index, right, date),
+            '',
+          )
+          progress.solveQuestChoice(book, quest, step.site, index, right, date)
+        } else if (step.kind === 'action') {
+          if (step.proof?.journey) {
+            assert.match(progress.doQuestAction(book, quest, step.site, index, date), /manifeste/)
+            const flight = step.proof.journey === 'accompanied'
+            const copy = allocate(book, flight ? '1039' : '1009')
+            book.free.push(copy)
+            book.visited = ['12', '18', '13']
+            if (flight) meet(book, 'lat')
+            const spell = {
+              book,
+              copy,
+              target: flight ? '18' : '13',
+              city: flight ? '12' : '18',
+              inSector: true,
+              now: date,
+              travel() {},
+            }
+            assert.match(cast(spell), flight ? /Accompagnement/ : /Arrivée/)
+          } else if (step.proof) {
+            assert.match(
+              progress.doQuestAction(book, quest, step.site, index, date),
+              /^Matérialise/,
+            )
+            book.material.push(allocate(book, step.proof.id))
+            if (step.proof.form === 'equipped') book.equipped.push(step.proof.id)
+          }
+          if (step.exercise === 'levitate') {
+            assert.match(
+              progress.doQuestAction(book, quest, step.site, index, date + 12 * 3_600_000),
+              /soleil/,
+            )
+          }
+          const result = progress.doQuestAction(book, quest, step.site, index, date)
+          assert.match(result, /validée|terminée/, `${quest.id}/${index} · ${result}`)
+        } else if (step.kind === 'wait') {
+          const offset = book.field.offset
+          assert.ok(book.quests[quest.id].due > date + offset)
+          progress.waitForQuest(book, quest, step.site, index, date)
+          assert.equal(book.field.offset, offset + step.duration)
+        }
+        assert.equal(book.quests[quest.id].index, index + 1, `${quest.id}/${index}`)
+      }
+      const last = quest.steps.at(-1).site
+      const crowded = restoreBook(book)
+      crowded.pending = Array.from({ length: freeCapacity }, (_, i) => ({
+        id: '607',
+        key: i + 1,
+        expires: date + 100_000,
+      }))
+      assert.match(progress.claimQuest(crowded, quest, last, date), /^Conversion impossible/)
+      assert.equal(crowded.quests[quest.id].rewardKey, undefined)
+      assert.match(progress.claimQuest(book, quest, last, date), new RegExp(`^${quest.id}`))
+      assert.match(progress.claimQuest(book, quest, last, date), /déjà/)
+    }
+    const key = book.quests[quest.id].rewardKey
+    assert.equal(book.pending.find(({ id }) => id === quest.id)?.key, key)
+    expire(book, date + 61_000)
+    assert.match(
+      progress.claimQuest(book, quest, quest.steps.at(-1).site, Date.now()),
+      new RegExp(`^${quest.id}`),
+    )
+    assert.equal(book.pending.at(-1).key, key)
+    storePending(book, key, 'specified')
+    assert.ok(
+      book.specified.some(({ id }) => id === quest.id),
+      quest.id,
+    )
+  }
+
+  const timed = createBook()
+  const astral = questsById.get('019')
+  progress.beginQuest(timed, astral, '42')
+  progress.doQuestAction(timed, astral, '42', 0, date)
+  assert.match(progress.solveQuestChoice(timed, astral, '42', 1, 0, date + 86_400_000), /écoulé/)
+  assert.equal(timed.quests['019'].index, 0)
+
+  const book = createBook()
+  book.jenny = 20_000
+  for (let i = 0; i < 49; i++) shop.buySupply(book, '39', 'food')
+  shop.buySupply(book, '52', 'fuel')
+  assert.match(shop.buyRankB(book, '39', '021', date), /50 achats/)
+  assert.match(shop.buySupply(book, '39', 'food'), /habitué/)
+  const restored = restoreBook(JSON.parse(JSON.stringify(book)))
+  assert.equal(shop.purchaseCount(restored, '39'), 50)
+  assert.equal(shop.purchaseCount(restored, '52'), 1)
+  assert.match(shop.buyRankB(restored, '52', '021', date), /50 achats/)
+  assert.match(shop.buyRankB(restored, '39', '001', date), /rang B/)
+  assert.match(shop.buyRankB(restored, '39', '021', date), /^021/)
+  assert.equal(restored.jenny, 20_000 - 51 * 100 - shop.regularPrice)
+  assert.deepEqual(restored.field.stock, { food: 50, fuel: 1 })
+
+  restored.free.push(allocate(restored, '073'))
+  assert.match(shop.tradeRareCards(restored, false, date), /Échange conclu/)
+  assert.deepEqual(
+    restored.pending.slice(-3).map(({ id }) => id),
+    ['001', '005', '051'],
+  )
+  assert.equal(
+    restored.free.some(({ id }) => id === '073'),
+    false,
+  )
+
+  const raider = createBook()
+  exchangeRivals.forEach(({ id }) => meet(raider, id))
+  raider.luck = 'star'
+  const context = { book: raider, now: date, inSector: true, site: '62', position: { x: 0, y: 0 } }
+  assert.match(levy(context).message, /4 carte/)
+  assert.match(levy(context).message, /4 carte/)
+  assert.deepEqual(raider.pending.map(({ id }) => id).sort(), [
+    '024',
+    '029',
+    '042',
+    '053',
+    '065',
+    '080',
+    '085',
+    '085',
+  ])
+  console.log(
+    '91 quêtes testées, avec reprises après sauvegarde, récompenses et voies d’obtention attestées.',
+  )
+}

@@ -4,7 +4,7 @@ export type TourCharacter = {
   model: string
 }
 
-export const genthru = {
+export const genthruOpponent = {
   id: 'genthru-boomer',
   name: 'Genthru',
   model: 'genthru-tour.glb',
@@ -19,7 +19,7 @@ export const tourCharacters = [
   { id: 'abengane', name: 'Abengane', model: 'abengane-tour.glb' },
   { id: 'tsezguerra-tsezugera', name: 'Tsezguerra', model: 'tsezguerra-tour.glb' },
   { id: 'razor', name: 'Razor', model: 'razor-tour.glb' },
-  genthru,
+  genthruOpponent,
   { id: 'bara', name: 'Bara', model: 'bara-tour.glb' },
   { id: 'sub', name: 'Sub', model: 'sub-tour.glb' },
   { id: 'kurapika', name: 'Kurapika', model: 'kurapika-tour.glb' },

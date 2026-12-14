@@ -16,6 +16,7 @@ import {
   insideUrbanLot,
   overlaps,
   urbanDoor,
+  urbanFloorRise,
 } from './urbanFootprints'
 export {
   type UrbanLot,
@@ -24,6 +25,7 @@ export {
   urbanDoor,
   urbanDoorWidth,
   urbanFootprintCoordinates,
+  urbanFloorRise,
   urbanPoint,
   urbanWall,
 } from './urbanFootprints'
@@ -31,17 +33,10 @@ export {
 import { approachLength } from './urbanApproach'
 import { entranceSpace, fitDistrictHouse } from './urbanLotFitting'
 import { urbanWards, type UrbanWard } from './urbanPlans'
+import { conflictsWithStreet, inUrbanStreet } from './urbanStreetGeometry'
+import { outerStreetLots } from './outerStreetLots'
 import { buildingPassage, worldSites } from './worldPassages'
 
-import { inUrbanStreet, streetHalfWidth } from './urbanStreets'
-export {
-  inUrbanStreet,
-  streetHalfWidth,
-  urbanLocal,
-  urbanPavingAt,
-  urbanWardAt,
-} from './urbanStreets'
-export const urbanFloorRise = 2.38
 const tileSize = 8
 
 type Candidate = {
@@ -98,8 +93,7 @@ function safeBuildingPoint(point: Point) {
 
 function freeLotPoint(ward: UrbanWard, point: Point) {
   return (
-    safeBuildingPoint(point) &&
-    !urbanWards.some((other) => other !== ward && inUrbanStreet(other, point))
+    safeBuildingPoint(point) && !urbanWards.some((other) => conflictsWithStreet(ward, other, point))
   )
 }
 
@@ -118,7 +112,7 @@ function canBuild(lot: UrbanLot, placed: UrbanLot[]) {
 
 function makeLot({ ward, column, row, division, side }: Candidate): UrbanLot {
   const seed = +ward.town * 17 + column * 23 + row * 31 + division * 41 + side * 37
-  const { width, depth, plan } = ward
+  const { width, depth, plan, streetHalfWidth } = ward
   const bay = (width - 2 * streetHalfWidth - 0.75) / 2
   const x = column * width + streetHalfWidth + 0.32 + (division + 0.5) * bay
   const d = (depth - 2 * streetHalfWidth - 1.12) / 2
@@ -149,8 +143,8 @@ function candidates(ward: UrbanWard) {
   )
 }
 
-function chooseRooms(placed: UrbanLot[]) {
-  for (const ward of urbanWards) {
+function chooseRooms(wards: UrbanWard[], placed: UrbanLot[]) {
+  for (const ward of wards) {
     const choices = placed
       .filter(
         (lot) =>
@@ -160,11 +154,14 @@ function chooseRooms(placed: UrbanLot[]) {
           safeBuildingPoint(urbanDoor(lot, 0.65)),
       )
       .sort((a, b) => Math.abs(a.center.x - ward.point.x) - Math.abs(b.center.x - ward.point.x))
-    const selection = choices.slice(0, ward.plan.wards.length > 1 ? 1 : 2)
-    for (const [index, lot] of selection.entries()) {
+    const rooms =
+      ward.expansion?.rooms ??
+      (ward.plan.wards.length > 1
+        ? ward.plan.rooms.slice(Number(ward.id.at(-1)), Number(ward.id.at(-1)) + 1)
+        : ward.plan.rooms)
+    for (const [index, lot] of choices.slice(0, rooms.length).entries()) {
       lot.entry = 'urban-' + ward.id + '-' + index
-      const slot = ward.plan.wards.length > 1 ? Number(ward.id.at(-1)) : index
-      lot.name = ward.plan.rooms[slot]
+      lot.name = rooms[index]
       lot.shop = true
     }
   }
@@ -410,12 +407,20 @@ function fitSettlementHouse(site: SettlementBuilding, reserved: Area[], doors: A
   )
 }
 
-function buildLots() {
-  const placed: UrbanLot[] = []
-  for (const ward of urbanWards) {
+function addWardLots(wards: UrbanWard[], placed: UrbanLot[]) {
+  for (const ward of wards) {
+    if (ward.expansion?.boulevard?.park) continue
     for (const lot of candidates(ward)) if (canBuild(lot, placed)) placed.push(lot)
   }
-  chooseRooms(placed)
+  chooseRooms(wards, placed)
+}
+
+function buildLots() {
+  const placed: UrbanLot[] = []
+  addWardLots(
+    urbanWards.filter((ward) => !ward.expansion),
+    placed,
+  )
   convertHouses(placed)
   placed.push(...districtLots(placed))
   finishSettlementHouses(placed)
@@ -442,7 +447,15 @@ function buildLots() {
       ],
     }),
   )
-  return placed
+  addWardLots(
+    urbanWards.filter((ward) => ward.expansion && !ward.expansion.boulevard),
+    placed,
+  )
+  addWardLots(
+    urbanWards.filter((ward) => ward.expansion?.boulevard),
+    placed,
+  )
+  return [...placed, ...outerStreetLots(placed, reserved)]
 }
 
 let lots: UrbanLot[] | undefined
@@ -495,4 +508,18 @@ export function convertedHouse(site: SettlementBuilding) {
 
 export function urbanPlotAt(point: Point, margin = 0) {
   return nearLots(point).find((lot) => insideUrbanLot(lot, point, margin))
+}
+
+export function urbanPavingAt(point: Point) {
+  return urbanWards.some((ward) => inUrbanStreet(ward, point))
+}
+
+export function urbanWardAt(point: Point) {
+  return urbanWards.find((ward) =>
+    insideUrbanLot(
+      { center: ward.point, width: ward.width * 2, depth: ward.depth * 2 },
+      point,
+      ward.streetHalfWidth,
+    ),
+  )
 }

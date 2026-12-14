@@ -10,7 +10,6 @@
     label,
     field,
   }: { encounter: Encounter; frame: EncounterFrame; label: string; field: FieldState } = $props()
-  let edition = $state<WardrobeEdition>()
   let canvas: HTMLCanvasElement
   let status = $state<'loading' | 'ready' | 'unavailable'>('loading')
 
@@ -19,6 +18,7 @@
     let token = 0
     let view: ReturnType<typeof startNenEncounter> | undefined
     let create: typeof startNenEncounter | undefined
+    let edition: WardrobeEdition | undefined
     function end() {
       cancelAnimationFrame(token)
       view?.dispose()
@@ -67,12 +67,7 @@
   })
 </script>
 
-<div
-  class="nen-encounter"
-  data-nen-encounter={encounter.kind}
-  data-nen-status={status}
-  data-wardrobe-edition={edition}
->
+<div class="nen-encounter" data-nen-encounter={encounter.kind} data-nen-status={status}>
   <canvas bind:this={canvas} aria-label={label} hidden={status === 'unavailable'}></canvas>
   {#if status === 'loading'}<p role="status">Chargement de la scène 3D…</p>
   {:else if status === 'unavailable'}<p>Scène 3D indisponible sur cet appareil.</p>{/if}

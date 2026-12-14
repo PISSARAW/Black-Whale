@@ -1,6 +1,5 @@
 <script lang="ts">
   import { base } from '$app/paths'
-  import CreaturePicker from './CreaturePicker.svelte'
   import { onMount } from 'svelte'
   import {
     creatureMovement,
@@ -8,7 +7,6 @@
     type CreatureCue,
     type CreatureId,
   } from '$lib/bestiary/creatures'
-  import type { createCreaturePreview } from '$lib/bestiary/preview'
   import type { createCreatureAudio } from '$lib/bestiary/sounds'
   import type { makeAtlasViewer } from '$lib/three/atlasViewer'
 
@@ -27,7 +25,13 @@
   let visible = $derived(creatures.filter((entry) => entry.category === category))
   let canvas = $state<HTMLCanvasElement>()
   let viewer = $state.raw<View>()
-  let preview: ReturnType<typeof createCreaturePreview> | undefined
+  let preview:
+    | {
+        play(cue: CreatureCue, start?: number): void
+        locomote(): void
+        setIdle(enabled: boolean): void
+      }
+    | undefined
   let idleEnabled = $state(false)
   let reducedMotion = $state(false)
   let audio: ReturnType<typeof createCreatureAudio> | undefined
@@ -52,19 +56,21 @@
     const target = canvas
     if (!target) return
     let active = true
+    let frame = 0
     let current: View | undefined
+    const lifetime = new AbortController()
     status = 'loading'
 
     void Promise.all([
       import('$lib/bestiary/models'),
-      import('$lib/bestiary/preview'),
+      import('$lib/bestiary/motion'),
       import('$lib/three/atlasViewer'),
       import('$lib/three/disposeMeshes'),
     ])
       .then(
         ([
           { createCreatureModel },
-          { createCreaturePreview },
+          { createCreatureMotion },
           { makeAtlasViewer },
           { disposeMeshes },
         ]) => {
@@ -78,11 +84,51 @@
           }
           viewer = current
           status = 'ready'
-          preview = createCreaturePreview(model, id, {
-            draw: () => current?.draw(),
-            onPreference: (reduced) => (reducedMotion = reduced),
-          })
+          const rig = createCreatureMotion(model, id)
+          const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+          let idle = false
+          let job: { pose: (phase: number) => void; start: number } | undefined
+
+          function draw(now: number) {
+            frame = 0
+            if (!active || document.hidden) return
+            if (preference.matches) job = undefined
+            if (job) {
+              const phase = Math.max(0, (now - job.start) / rig.duration)
+              job.pose(phase)
+              if (phase >= 1) job = undefined
+            } else if (idle && !preference.matches) rig.idle(now / 1000)
+            else rig.reset()
+            current?.draw()
+            if (job || (idle && !preference.matches)) requestDraw()
+          }
+
+          function requestDraw() {
+            if (!frame) frame = requestAnimationFrame(draw)
+          }
+
+          function play(pose: (phase: number) => void, start = performance.now()) {
+            job = { pose, start }
+            requestDraw()
+          }
+
+          preview = {
+            play: (cue, start) => play(rig.react(cue), start),
+            locomote: () => play(rig.locomote),
+            setIdle(enabled) {
+              idle = enabled
+              requestDraw()
+            },
+          }
+          function syncPreference() {
+            reducedMotion = preference.matches
+            requestDraw()
+          }
+
           preview.setIdle(idleEnabled)
+          syncPreference()
+          document.addEventListener('visibilitychange', requestDraw, { signal: lifetime.signal })
+          preference.addEventListener('change', syncPreference, { signal: lifetime.signal })
         },
       )
       .catch(() => {
@@ -91,7 +137,8 @@
 
     return () => {
       active = false
-      preview?.dispose()
+      cancelAnimationFrame(frame)
+      lifetime.abort()
       preview = undefined
       viewer = undefined
       current?.dispose()
@@ -119,19 +166,6 @@
     audioActive = false
   }
 
-  function cueAudioOptions(id: CreatureId, token: number, cue?: CreatureCue) {
-    if (!cue) return {}
-    return {
-      voice: cue.voice,
-      durationMs: creatureMovement[id].cueDuration,
-      pops: cue.pops,
-      action: cue.action,
-      onStart(startsAt: number) {
-        if (token === playToken) preview?.play(cue, startsAt)
-      },
-    }
-  }
-
   async function listen(cue?: CreatureCue) {
     const token = ++playToken
     const id = creature.id
@@ -141,7 +175,17 @@
       const library = await (loadAudio ?? import('$lib/bestiary/sounds'))
       if (token !== playToken) return
       audio ??= library.createCreatureAudio()
-      await audio.play(id, cue?.motion, cueAudioOptions(id, token, cue))
+      await audio.play(id, cue?.motion, {
+        voice: cue?.voice,
+        durationMs: cue ? creatureMovement[id].cueDuration : undefined,
+        pops: cue?.pops,
+        action: cue?.action,
+        onStart: cue
+          ? (startsAt) => {
+              if (token === playToken) preview?.play(cue, startsAt)
+            }
+          : undefined,
+      })
     } catch {
       if (token === playToken) audioError = true
     } finally {
@@ -186,7 +230,29 @@
   </nav>
 
   <div class="layout">
-    <CreaturePicker {visible} {selected} {select} />
+    <aside aria-label="Créatures">
+      <label for="creature-select">Créature</label>
+      <select
+        id="creature-select"
+        value={selected}
+        onchange={(event) => select(event.currentTarget.value as CreatureId)}
+      >
+        {#each visible as entry (entry.id)}
+          <option value={entry.id}>{entry.name}</option>
+        {/each}
+      </select>
+      <ul>
+        {#each visible as entry (entry.id)}
+          <li>
+            <button
+              type="button"
+              aria-pressed={selected === entry.id}
+              onclick={() => select(entry.id)}>{entry.name}</button
+            >
+          </li>
+        {/each}
+      </ul>
+    </aside>
 
     <section class="specimen" aria-labelledby="creature-name">
       <div class="record">
@@ -273,7 +339,7 @@
         {/if}
       </div>
       <ul class="sources" aria-label="Sources">
-        {#each creature.references as { label, url } (url)}
+        {#each creature.references as { label, url }}
           <li><a href={url}>{label}</a></li>
         {/each}
       </ul>
@@ -327,7 +393,8 @@
   nav {
     padding: 1.15rem 0;
   }
-  .bestiary :global(:where(button, select)) {
+  button,
+  select {
     font: inherit;
     color: inherit;
     background: #1c2a26;
@@ -337,13 +404,13 @@
     min-height: 2.75rem;
     cursor: pointer;
   }
-  .bestiary :global(button:hover),
-  .bestiary :global(button[aria-pressed='true']) {
+  button:hover,
+  button[aria-pressed='true'] {
     color: #ffe2a8;
     background: #2d3e35;
     border-color: #bda168;
   }
-  .bestiary :global(:is(a, button, select):focus-visible) {
+  :is(a, button, select):focus-visible {
     outline: 2px solid #f6d295;
     outline-offset: 3px;
   }
@@ -353,10 +420,21 @@
     gap: clamp(1rem, 2vw, 2rem);
     align-items: start;
   }
+  aside ul,
   .sources {
     list-style: none;
     padding: 0;
     margin: 0;
+  }
+  aside button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border-color: transparent;
+  }
+  aside label,
+  aside select {
+    display: none;
   }
   .specimen {
     overflow: hidden;
@@ -465,10 +543,27 @@
     .field-notes {
       grid-column: 2;
     }
+    aside {
+      grid-row: span 2;
+    }
   }
   @media (max-width: 43rem) {
     .layout {
       display: block;
+    }
+    aside ul {
+      display: none;
+    }
+    aside label,
+    aside select {
+      display: block;
+    }
+    aside label {
+      margin-bottom: 0.3rem;
+    }
+    aside select {
+      width: 100%;
+      margin-bottom: 0.8rem;
     }
     .field-notes {
       margin-top: 1.35rem;

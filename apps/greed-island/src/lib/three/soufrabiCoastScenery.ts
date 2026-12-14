@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { aspect, type Point } from '../geography'
+import { soufrabiCoastStones } from '../soufrabiApproach'
 import { coastDistance } from '../terrainField'
 import { atlasKit } from './atlasKit'
 import { groundHeight, oceanLevel, worldPoint } from './terrainSurface'
@@ -46,14 +47,7 @@ function skiff(point: Point, bearing: number, paint: string) {
 }
 
 function addCoastStones(kit: Kit) {
-  for (const [index, point] of [
-    { x: 267.7, y: 380.3 },
-    { x: 270.7, y: 375.35 },
-    { x: 275.4, y: 373.4 },
-    { x: 272.45, y: 367.85 },
-    { x: 269.9, y: 365.1 },
-    { x: 270.9, y: 355.75 },
-  ].entries()) {
+  for (const [index, point] of soufrabiCoastStones.entries()) {
     if (coastDistance(point) < 0.36) continue
     const base = worldPoint(point)
     kit.ovoid(index % 2 ? '#796e64' : '#9a8877', [0.46, 0.28, 0.36], {

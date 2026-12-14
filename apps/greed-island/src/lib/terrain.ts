@@ -10,6 +10,12 @@ import { coastDistance, lakeDistance } from './terrainField'
 import { buildingObstacleHeight, etaLevel } from './worldBuildings'
 import { terrainModelObstacle } from './terrainModels'
 import { urbanExitPath, urbanObstacleHeight, urbanStep } from './urbanInterior'
+import {
+  outerCausewayElevated,
+  outerFree,
+  outerGroundAt,
+  outerRouteAnchors,
+} from './outerCityWorld'
 
 export type { Point } from './geography'
 export const movementTick = 1 / 120
@@ -32,6 +38,8 @@ function insideBox(point: Point, box: { center: Point; width: number; depth: num
 }
 
 export function structureHeight(point: Point) {
+  const outer = outerGroundAt(point)
+  if (outer?.local) return outerFree(outer) ? 0 : 7
   let top = Math.max(terrainModelObstacle(point), urbanObstacleHeight(point), nickesObstacle(point))
   for (const site of buildings) {
     top = Math.max(top, buildingObstacleHeight(site, point))
@@ -44,6 +52,13 @@ function groundBlocked(point: Point) {
 }
 
 export function walkable(point: Point, bridgeOpen: boolean) {
+  const outer = outerGroundAt(point)
+  if (outer && outerCausewayElevated(outer, point)) {
+    if (outer.local) return outerFree(outer)
+    return coastDistance(point) < 0.35
+      ? urbanObstacleHeight(point) === 0
+      : structureHeight(point) === 0
+  }
   const lookout = grottoLookoutLevel(point)
   if (lookout !== undefined) return lookout !== null
   if (onDock(point) || inCavePassage(point)) return true
@@ -99,11 +114,16 @@ function clearSegment({ from, to, isClear }: Segment, spacing = gridSpacing) {
   return isClear(from, to)
 }
 
-function routeGrid(step: number) {
+function routeGrid(
+  step: number,
+  from = { x: 0, y: 0 },
+  to = { x: islandWidth, y: islandLength * aspect },
+) {
   return {
     step,
-    columns: Math.floor(islandWidth / step) + 1,
-    rows: Math.floor(islandLength / step) + 1,
+    from,
+    columns: Math.ceil((to.x - from.x) / step) + 1,
+    rows: Math.ceil((to.y - from.y) / (step * aspect)) + 1,
   }
 }
 
@@ -123,8 +143,8 @@ const neighbors = [
 
 function gridPoint(grid: RouteGrid, index: number): Point {
   return {
-    x: (index % grid.columns) * grid.step,
-    y: Math.floor(index / grid.columns) * grid.step * aspect,
+    x: grid.from.x + (index % grid.columns) * grid.step,
+    y: grid.from.y + Math.floor(index / grid.columns) * grid.step * aspect,
   }
 }
 
@@ -135,8 +155,8 @@ function valid(grid: RouteGrid, x: number, z: number) {
 type Endpoint = { point: Point; isClear: PointClearance }
 
 function gridEntries(grid: RouteGrid, { point, isClear }: Endpoint, arriving: boolean) {
-  const x = Math.round(point.x / grid.step)
-  const z = Math.round(point.y / (grid.step * aspect))
+  const x = Math.round((point.x - grid.from.x) / grid.step)
+  const z = Math.round((point.y - grid.from.y) / (grid.step * aspect))
   const entries = []
   for (let dz = -2; dz <= 2; dz++) {
     for (let dx = -2; dx <= 2; dx++) {
@@ -144,7 +164,7 @@ function gridEntries(grid: RouteGrid, { point, isClear }: Endpoint, arriving: bo
       const index = (z + dz) * grid.columns + x + dx
       const node = gridPoint(grid, index)
       const [from, to] = arriving ? [node, point] : [point, node]
-      if (clearSegment({ from, to, isClear })) entries.push(index)
+      if (clearSegment({ from, to, isClear }, waypointSpacing)) entries.push(index)
     }
   }
   return entries
@@ -250,6 +270,8 @@ export function routeTo(from: Point, to: Point, bridgeOpen: boolean) {
 type Route = { from: Point; to: Point; bridgeOpen: boolean; extra?: PointClearance }
 
 export function routeThroughStreets({ from, to, bridgeOpen, extra }: Route) {
+  if (outerGroundAt(from) || outerGroundAt(to))
+    return routeWithClearance({ from, to, bridgeOpen, extra })
   const detour = 16
   const left = Math.min(from.x, to.x) - detour
   const right = Math.max(from.x, to.x) + detour
@@ -278,14 +300,40 @@ export function routeWithClearance({ from, to, bridgeOpen, extra }: Route, grids
   const isClear = (start: Point, next: Point) =>
     walkable(next, bridgeOpen) && (extra?.(start, next) ?? true)
   const exit = urbanExitPath(from)
-  const ground = groundRoute({ from: exit?.at(-1) ?? from, to, isClear }, grids)
+  const start = exit?.at(-1) ?? from
+  const ground = linkedGroundRoute({ from: start, to, isClear }, grids)
   return ground && [...(exit ?? []), ...ground]
+}
+
+function linkedGroundRoute({ from, to, isClear }: Segment, grids: RouteGrid[]) {
+  const anchors = outerRouteAnchors(from, to)
+  const path: Point[] = []
+  let start = from
+  for (const end of [...anchors, to]) {
+    const section = groundRoute({ from: start, to: end, isClear }, grids)
+    if (!section) return null
+    path.push(...section)
+    start = end
+  }
+  return path
+}
+
+function outerRouteGrids(from: Point, to: Point) {
+  const size = 25
+  const low = { x: Math.min(from.x, to.x) - size, y: Math.min(from.y, to.y) - size * aspect }
+  const high = { x: Math.max(from.x, to.x) + size, y: Math.max(from.y, to.y) + size * aspect }
+  return [2, 1, 0.5].map((step) => routeGrid(step, low, high))
 }
 
 function groundRoute({ from, to, isClear }: Segment, grids: RouteGrid[]) {
   if (!isClear(to, to)) return null
   if (clearSegment({ from, to, isClear }, waypointSpacing)) return [to]
-  for (const grid of grids) {
+  const searchGrids = [from, to].some(
+    ({ x, y }) => x > islandWidth || y < 0 || y > islandLength * aspect,
+  )
+    ? outerRouteGrids(from, to)
+    : grids
+  for (const grid of searchGrids) {
     const path = searchGrid(grid, { from, to, isClear })
     if (path) return simplify(from, [...path, to], isClear)
   }

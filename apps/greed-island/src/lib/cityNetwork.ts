@@ -1,11 +1,20 @@
 import { atlasDistricts, districtPoint } from './atlasDistricts'
 import { cityAvenues } from './cityAvenues'
-import { aiaiPromenadeGate, aspect, soufrabiCoastalArrival, type Point } from './geography'
+import {
+  aiaiPromenadeGate,
+  aspect,
+  bunzenGateArrival,
+  limeiroLowerTownArrival,
+  soufrabiCoastalArrival,
+  type Point,
+} from './geography'
 import { places } from './island'
+import { outerCities } from './outerCities'
+import { outerCityNetwork } from './outerCityNetwork'
 import { offset } from './placeLayout'
 import { sectorEntries } from './sectorAtlas'
 import { distance, routeTo, walkable } from './terrain'
-import { cityArrivalRoads, townRoadPoints } from './townRoads'
+import { cityArrivalRoads, townLoopRoad, townRoadPoints } from './townRoads'
 import { urbanDoor } from './urbanFootprints'
 import { urbanLots } from './urbanLayout'
 import { townPlans, urbanWards } from './urbanPlans'
@@ -35,11 +44,18 @@ export type CityRoad = {
   points: Point[]
   width: number
   paved?: boolean
+  boulevard?: true
 }
 
 const trailEntrances: Partial<Record<string, CityStop>> = {
+  '20': { id: 'bunzen-porte', name: 'Passage des piliers', point: bunzenGateArrival },
   '22': { id: 'soufrabi-littoral', name: 'Littoral de Soufrabi', point: soufrabiCoastalArrival },
   '23': { id: 'aiai-promenade', name: 'Promenade d’Aiai', point: aiaiPromenadeGate },
+  '24': {
+    id: 'limeiro-ville-basse',
+    name: 'Ville basse de Limeiro',
+    point: limeiroLowerTownArrival,
+  },
 }
 
 export function districtTown(entry: string) {
@@ -55,6 +71,8 @@ function townStops(id: string): CityStop[] {
   })
   const entrance = trailEntrances[id]
   if (entrance) stops.push(entrance)
+  const outer = outerCities.find(({ town }) => town === id)
+  if (outer) stops.push({ id: outer.id, name: outer.name, point: outer.gate, district: true })
   return stops
 }
 
@@ -92,17 +110,21 @@ function districtStops(town: string): CityStop[] {
 function wardGrid(town: string): CityRoad[] {
   return urbanWards
     .filter((ward) => ward.town === town)
-    .flatMap(({ point, width, depth }) => [
-      ...[-depth, 0, depth].flatMap((z) =>
-        gridRuns(offset(point, -width, z), offset(point, width, z)),
-      ),
-      ...[-width, 0, width].flatMap((x) =>
-        gridRuns(offset(point, x, -depth), offset(point, x, depth)),
-      ),
-    ])
+    .flatMap((ward) => {
+      const { point, width, depth, streetHalfWidth } = ward
+      const surfaceWidth = streetHalfWidth * 2
+      return [
+        ...[-depth, 0, depth].flatMap((z) =>
+          gridRuns(offset(point, -width, z), offset(point, width, z), surfaceWidth),
+        ),
+        ...[-width, 0, width].flatMap((x) =>
+          gridRuns(offset(point, x, -depth), offset(point, x, depth), surfaceWidth),
+        ),
+      ]
+    })
 }
 
-function gridRuns(from: Point, to: Point): CityRoad[] {
+function gridRuns(from: Point, to: Point, width: number): CityRoad[] {
   const steps = Math.ceil(distance(from, to) / 0.5)
   const roads: CityRoad[] = []
   let start: Point | undefined
@@ -118,10 +140,10 @@ function gridRuns(from: Point, to: Point): CityRoad[] {
       end = point
       continue
     }
-    if (start && start !== end) roads.push({ points: [start, end], width: 3.3, paved: true })
+    if (start && start !== end) roads.push({ points: [start, end], width, paved: true })
     start = undefined
   }
-  if (start && start !== end) roads.push({ points: [start, end], width: 3.3, paved: true })
+  if (start && start !== end) roads.push({ points: [start, end], width, paved: true })
   return roads
 }
 
@@ -197,7 +219,10 @@ function buildNetwork(town: string): { roads: CityRoad[]; stops: CityStop[] } {
     const points = townRoadPoints(ward)
     const point = points.at(-1)
     if (!point) return []
-    roads.push({ points, width: 3.3 })
+    const boulevard = ward.expansion?.boulevard ? true : undefined
+    roads.push({ points, width: ward.streetHalfWidth * 2, boulevard })
+    const loop = townLoopRoad(ward)
+    if (loop) roads.push({ points: loop, width: ward.streetHalfWidth * 2, boulevard })
     return [{ id: ward.id, name: ward.name, point, district: true }]
   })
   // Each ward joins the public network from the square or a nearby junction.
@@ -210,9 +235,10 @@ function buildNetwork(town: string): { roads: CityRoad[]; stops: CityStop[] } {
     const point = stop.sealed ? places.bridge : stop.point
     attach(point, roads, anchors)
   }
+  const outer = outerCityNetwork(town)
   return {
-    roads: [...roads, ...wardGrid(town)],
-    stops: [...stops, ...wardStops, ...destinations],
+    roads: [...roads, ...wardGrid(town), ...outer.roads],
+    stops: [...stops, ...wardStops, ...destinations, ...outer.stops],
   }
 }
 

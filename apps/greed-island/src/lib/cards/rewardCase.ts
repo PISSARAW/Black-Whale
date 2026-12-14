@@ -1,5 +1,13 @@
-import { owned, removeCopy, type Book } from './book'
+import { completeSet, owned, removeCopy, type Book } from './book'
 import { cardsByNumber, titleOf } from './catalogue'
+
+export function isRewardParcel(id: string) {
+  return id === '001' || id === '002'
+}
+
+export function isRewardGalleryItem(id: string) {
+  return isRewardParcel(id) || id === '084'
+}
 
 export function eligibleRewards(book: Book) {
   return owned(book).filter(
@@ -15,10 +23,23 @@ export function toggleReward(book: Book, key: number) {
   }
 }
 
+export function hasCleared(book: Book) {
+  return (
+    book.flags.includes('souverain') ||
+    (completeSet(book) &&
+      book.specified.some(({ id, original }) => id === '000' && original !== '1020'))
+  )
+}
+
+export function selectedRewards(book: Book) {
+  return eligibleRewards(book).filter(({ key }) => book.exportKeys.includes(key))
+}
+
 export function sealCase(book: Book) {
-  if (!book.flags.includes('souverain')) return false
-  const chosen = eligibleRewards(book).filter(({ key }) => book.exportKeys.includes(key))
+  if (!hasCleared(book)) return false
+  const chosen = selectedRewards(book)
   if (chosen.length !== 3) return false
+  if (!book.flags.includes('souverain')) book.flags.push('souverain')
   book.carry = chosen.map((copy) => ({ ...copy }))
   for (const { key } of chosen) removeCopy(book, key)
   return true

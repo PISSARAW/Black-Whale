@@ -7,13 +7,20 @@ import {
   aiaiSoufrabiTrail,
   antokiba,
   antokibaMasadoraTrail,
+  bunzenGateArrival,
+  bunzenGateCenter,
+  bunzenLimeiroTrail,
   caveShore,
   dorias,
   doriasAiaiTrail,
   doriasTrailArrival,
   doriasWoodsCrossing,
   hisokaBank,
+  limeiroMasadoraTrail,
+  limeiroLowerTownArrival,
   masadora,
+  masadoraBunzenTrail,
+  masadoraCheckeredSquare,
   masadoraPortTrail,
   port,
   razorCaveShoreTrail,
@@ -26,6 +33,7 @@ import {
   shisoRubicutaTrail,
   soufrabi,
   soufrabiCoastalArrival,
+  soufrabiLimeiroTrail,
   soufrabiRazorTrail,
   wolfForestCrossing,
   type Point,
@@ -77,6 +85,26 @@ const regionalTrails = [
     stops: { '22': 0, '67': soufrabiRazorTrail.length - 1 },
   },
   {
+    points: soufrabiLimeiroTrail,
+    stops: { '22': 0, '24': soufrabiLimeiroTrail.length - 1 },
+  },
+  {
+    points: limeiroMasadoraTrail,
+    stops: { '24': 0, '18': limeiroMasadoraTrail.length - 1 },
+  },
+  {
+    points: masadoraBunzenTrail,
+    stops: {
+      '18': 0,
+      'bunzen-gate': masadoraBunzenTrail.length - 2,
+      '20': masadoraBunzenTrail.length - 1,
+    },
+  },
+  {
+    points: bunzenLimeiroTrail,
+    stops: { '20': 0, 'bunzen-gate': 0, '24': bunzenLimeiroTrail.length - 1 },
+  },
+  {
     points: [...razorCaveShoreTrail, caveEntrance, caveRoom],
     stops: { '67': 0, '68': razorCaveShoreTrail.length - 1, '95': razorCaveShoreTrail.length + 1 },
   },
@@ -95,13 +123,21 @@ function inShiso(point: Point) {
 const trailArrivals: Partial<Record<string, Partial<Record<string, Point>>>> = {
   '11': { Antokiba: shisoAntokibaTrail.at(-1)!, Rubicuta: rubicutaTerraceArrival },
   '13': { Dorias: doriasTrailArrival },
+  '18': { Limeiro: limeiroLowerTownArrival, Bunzen: bunzenGateArrival },
+  '20': { Masadora: masadoraCheckeredSquare, Limeiro: limeiroLowerTownArrival },
   '21': { Rubicuta: rubicutaTerraceArrival, Aiai: aiaiPromenadeArrival },
-  '22': { Aiai: aiaiPromenadeArrival },
+  '22': { Aiai: aiaiPromenadeArrival, Limeiro: limeiroLowerTownArrival },
   '23': { Dorias: doriasTrailArrival, Soufrabi: soufrabiCoastalArrival },
+  '24': {
+    Soufrabi: soufrabiCoastalArrival,
+    Masadora: masadoraCheckeredSquare,
+    Bunzen: bunzenGateArrival,
+  },
   '58': { Aiai: aiaiPromenadeArrival },
   '67': { Soufrabi: soufrabiCoastalArrival },
   '69': { Aiai: aiaiPromenadeArrival },
   'aiai-gate': { Dorias: doriasTrailArrival, Soufrabi: soufrabiCoastalArrival },
+  'bunzen-gate': { Masadora: masadoraCheckeredSquare, Limeiro: limeiroLowerTownArrival },
 }
 
 export function walkingPlace(from: Point, { name, x, y }: Point & { name: string }) {
@@ -111,10 +147,20 @@ export function walkingPlace(from: Point, { name, x, y }: Point & { name: string
   return cityArrivalByName(name) ?? { x, y }
 }
 
+const guidedArrivals = [
+  { point: limeiroLowerTownArrival, town: '24', origins: ['18', '20', '22', 'bunzen-gate'] },
+  { point: masadoraCheckeredSquare, town: '18', origins: ['24', '20', 'bunzen-gate'] },
+  { point: soufrabiCoastalArrival, town: '22', origins: ['23', 'aiai-gate', '24'] },
+  { point: bunzenGateArrival, town: '20', origins: ['18', '24'] },
+]
+
 export function guidedMapArrival(from: Point, to: Point) {
-  if (distance(to, soufrabiCoastalArrival) > 0.001) return
   const stop = trailStop(from, cityAt(from))
-  if (stop === '23' || stop === 'aiai-gate') return { point: to, town: '22' }
+  if (!stop) return
+  const arrival = guidedArrivals.find(
+    ({ point, origins }) => origins.includes(stop) && distance(to, point) < 0.001,
+  )
+  if (arrival) return { point: to, town: arrival.town }
 }
 
 const trailLandmarks = [
@@ -125,6 +171,7 @@ const trailLandmarks = [
   { center: hisokaBank, radius: 1.4, id: '69' },
   { center: doriasWoodsCrossing, radius: 1, id: '58' },
   { center: aiaiPromenadeGate, radius: 0.25, id: 'aiai-gate' },
+  { center: bunzenGateCenter, radius: 0.5, id: 'bunzen-gate' },
 ]
 
 function trailStop(point: Point, town: string | undefined) {

@@ -145,7 +145,8 @@ export function addArrivalStreets(scene: THREE.Scene) {
     const group = new THREE.Group()
     group.name = avenue.ward.plan.name + ' · ' + avenue.name
     group.userData.cityArrival = avenue.town
-    group.add(pavedGround(avenue), streetGate(avenue), squareFurniture(avenue))
+    group.add(pavedGround(avenue), squareFurniture(avenue))
+    if (avenue.town !== '20') group.add(streetGate(avenue))
     scene.add(group)
   }
 }

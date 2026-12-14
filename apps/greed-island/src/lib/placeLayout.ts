@@ -11,7 +11,7 @@ export const antokibaCard = offset(antokiba, 0, -0.5)
 export const masadoraCard = offset(masadora, 0, -1)
 export const castleGate = offset(limeiro, 0, -6.5)
 export const castleGoal = offset(castleGate, 0, -7)
-export const practiceField = offset(shiso, -7, -1)
-export const practiceOpponent = offset(practiceField, -2, -1.6)
+export const practiceField = offset(shiso, -7, 1)
+export const practiceOpponent = offset(practiceField, -2, 0.5)
 
 export const stoneSquares = [antokiba, masadora, limeiro]

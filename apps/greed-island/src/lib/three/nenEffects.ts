@@ -5,6 +5,7 @@ import { nenSites, type NenCast } from '../nenHatsu'
 import { distance } from '../terrain'
 import { clashColour } from './clashAura'
 import { worldPoint } from './landscape'
+import { makeRemotePunchView } from './remotePunchView'
 
 function light(color: string, opacity: number) {
   return new THREE.MeshBasicMaterial({
@@ -37,17 +38,7 @@ function makeCastEffect(scene: THREE.Scene, character: string) {
   arrow.rotation.x = Math.PI / 2
   const bearing = new THREE.Group()
   bearing.add(arrow)
-  const impact = new THREE.Group()
-  const fistMaterial = light(clashColour(character), 0.88)
-  for (let finger = 0; finger < 4; finger++) {
-    const knuckle = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.24, 4, 8), fistMaterial)
-    knuckle.position.set(-0.3 + finger * 0.2, 0.65 - Math.abs(1.5 - finger) * 0.07, 0)
-    impact.add(knuckle)
-  }
-  const palm = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.18, 5, 10), fistMaterial)
-  palm.scale.set(1.42, 0.85, 0.75)
-  palm.position.y = 0.3
-  impact.add(palm, ring('#a3e4ff', 0.83))
+  const remotePunch = makeRemotePunchView(scene)
 
   const chain = new THREE.Group()
   const golden = light(clashColour(character), 0.9)
@@ -55,7 +46,7 @@ function makeCastEffect(scene: THREE.Scene, character: string) {
   const links = Array.from({ length: 14 }, () => new THREE.Mesh(linkShape, golden))
   chain.add(...links)
   const source = new THREE.Vector3()
-  scene.add(bearing, chain, impact, ...ripples)
+  scene.add(bearing, chain, ...ripples)
 
   function showRipples(cast: NenCast, age: number) {
     const resting = cast.hatsu.kind === 'rest'
@@ -90,17 +81,12 @@ function makeCastEffect(scene: THREE.Scene, character: string) {
   }
 
   return (cast: NenCast | undefined, adventurer: THREE.Vector3, reduced: boolean) => {
-    bearing.visible = chain.visible = impact.visible = false
+    bearing.visible = chain.visible = false
     for (const wave of ripples) wave.visible = false
-    if (!cast) return
+    remotePunch(cast, reduced)
+    if (!cast || cast.hatsu.kind === 'strike') return
     const progress = reduced ? 0.35 : cast.elapsed / cast.hatsu.duration
-    if (cast.hatsu.kind === 'strike') {
-      if (cast.combat && cast.elapsed < 0.35) return
-      impact.position.copy(worldPoint(cast.target))
-      impact.position.y += 0.15
-      impact.scale.setScalar(0.4 + Math.sin(Math.PI * progress) * 1.5)
-      impact.visible = true
-    } else if (cast.hatsu.kind === 'seek') {
+    if (cast.hatsu.kind === 'seek') {
       if (cast.combat) return showChain(cast, adventurer, reduced)
       const target = worldPoint(cast.target)
       bearing.position.copy(adventurer)

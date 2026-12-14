@@ -83,6 +83,12 @@ The [voyage guide](https://exploreblackwhale.com/black-whale) covers chapters 35
 
 For scene credits and Nen abilities, open the chapter dossiers in [English](https://exploreblackwhale.com/chapters) or [French](https://exploreblackwhale.com/fr/chapters). The [topic index](https://exploreblackwhale.com/questions) collects 250 questions about the voyage.
 
+### Cite a scene or check an interpretation
+
+The [English](https://exploreblackwhale.com/cite) and [French](https://exploreblackwhale.com/fr/cite) research briefs link each argument to the questions and chapters behind it. Chapter dossiers, individual questions and briefs offer plain text, Markdown and MediaWiki references. Cite Yoshihiro Togashi’s manga for the original story and the archive for its organization or analysis.
+
+The [scene index](https://exploreblackwhale.com/cite/scenes.csv) respects your spoiler limit. Each CSV row points to a numbered scene within the corresponding chapter dossier. Scene numbers follow the archive’s order. The character column includes mentions, so it cannot establish that two people met. See [catalogue attribution](LICENSE-DATA) for reuse.
+
 ### Follow the ship, deck by deck
 
 Use the [interactive ship map](https://exploreblackwhale.com/ship) to switch decks, open room records and track documented character positions at the selected point in the voyage.

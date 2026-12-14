@@ -1,5 +1,6 @@
 <script lang="ts">
   import { link, locale } from '$lib/i18n'
+  import Cite from '$lib/reading/Cite.svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { articleSchema, breadcrumbSchema, publisherSchema } from '$lib/seo/schema'
   import type { PageData } from './$types'
@@ -62,6 +63,10 @@
     <h1>{chapter} · {data.title}</h1>
     <p>{data.summary}</p>
   </header>
+  <Cite reference={{ title, path, chapters: [data.number] }} />
+  <a href={$link('/cite')}
+    >{fr ? 'Dossiers et index des scènes' : 'Research briefs and scene index'} →</a
+  >
   <h2>{fr ? 'Scènes dans l’ordre du chapitre' : 'Scenes in chapter order'}</h2>
   <p>
     {fr
@@ -69,8 +74,9 @@
       : 'Links identify characters associated with each scene. A reference does not establish that they were in the same place.'}
   </p>
   <ol>
-    {#each data.scenes as scene (scene.text)}
-      <li>
+    {#each data.scenes as scene, index (scene.text)}
+      <li id={'scene-' + (index + 1)}>
+        <a class="permalink" href={'#scene-' + (index + 1)}>{fr ? 'Scène' : 'Scene'} {index + 1}</a>
         {#if scene.flashback}<small>{fr ? 'Retour en arrière' : 'Flashback'}</small>
         {:else if scene.tier}<small
             >{fr ? 'Niveau' : 'Tier'}
@@ -140,7 +146,15 @@
   ol {
     padding-left: 1.65rem;
   }
+  li:target {
+    background: color-mix(in srgb, var(--accent-gold-bright) 10%, transparent);
+  }
+  .permalink {
+    font-size: 0.86rem;
+    margin-inline-end: 1rem;
+  }
   li {
+    scroll-margin-top: 6rem;
     padding: 1rem 0 1rem 0.5rem;
   }
   li p {

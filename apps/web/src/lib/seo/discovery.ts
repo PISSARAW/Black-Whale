@@ -67,6 +67,7 @@ export const DISCOVERY_ROUTES = {
     },
   ],
   method: [
+    { path: '/cite', en: 'Citations and CSV', fr: 'Citations et CSV' },
     {
       path: '/about',
       en: 'Editorial method, scope and reuse',

@@ -244,6 +244,10 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
         .join('\n'),
       voyageSection(locale, limit),
       questionSection(locale),
+      markdownLink(
+        locale === 'fr' ? 'Scènes par chapitre · CSV' : 'Scenes by chapter · CSV',
+        localizedUrl('/cite/scenes.csv', locale),
+      ),
       dossierSection(labels.characters, characterDossiers, locale),
       dossierSection(labels.abilities, abilityDossiers, locale),
       dossierSection(labels.events, eventDossiers, locale),

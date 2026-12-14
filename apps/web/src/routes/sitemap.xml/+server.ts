@@ -27,6 +27,7 @@ const EDITORIAL_LASTMOD = '2026-11-13'
 const CINEMA_LASTMOD = '2026-12-02'
 
 const staticRoutes: SitemapEntry[] = [
+  { path: '/cite', changefreq: 'weekly', priority: '0.8' },
   ...['/questions', ...topics.map((t) => topicPath(t.slug))].map((path) => ({
     path,
     priority: '0.8',

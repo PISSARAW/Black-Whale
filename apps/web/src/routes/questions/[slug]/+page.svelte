@@ -1,5 +1,6 @@
 <script lang="ts">
   import { link, locale } from '$lib/i18n'
+  import Cite from '$lib/reading/Cite.svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { breadcrumbSchema, collectionSchema, publisherSchema } from '$lib/seo/schema'
   import type { PageData } from './$types'
@@ -34,6 +35,7 @@
     <a href={$link('/questions')}>← {back}</a><a href={$link('/chapters')}
       >{fr ? 'Chapitres' : 'Chapters'}</a
     >
+    <a href={$link('/cite')}>{fr ? 'Dossiers et sources' : 'Research briefs'}</a>
   </nav>
   <header>
     <small>Hunter × Hunter · Black Whale 01</small>
@@ -60,6 +62,13 @@
             >{fr ? 'Ouvrir sur Explore Black Whale' : 'Open on Explore Black Whale'} →</a
           >{/if}
       </div>
+      <Cite
+        reference={{
+          title: card.question,
+          path: $link(data.path + '#' + card.id),
+          chapters: card.chapters,
+        }}
+      />
     </section>
   {/each}
   <footer>

@@ -1,8 +1,16 @@
 import { fanTheory, type FanEntry } from './entry'
+import { yollix } from './yollix'
+import { transcripts } from './transcripts'
+import { videoNotes } from './videoNotes'
+import { videoChapters } from './videoChapters'
 
 const gouste: FanEntry['source'] = {
   platform: 'YouTube',
   author: 'Gouste',
+  credit: {
+    fr: 'Description YouTube · transcription indisponible',
+    en: 'YouTube description · transcript unavailable',
+  },
   published: '2026-02-24',
   url: 'https://www.youtube.com/watch?v=CXeJp3yCYxE',
   originalTitle: 'Kuroro must sacrifice the Phantom Troupe. | Hunter x Hunter',
@@ -11,6 +19,10 @@ const gouste: FanEntry['source'] = {
 const troupe = { fr: 'Brigade et Hisoka', en: 'The Phantom Troupe and Hisoka' }
 
 export const youtubeTheories = [
+  ...videoNotes,
+  ...yollix,
+  ...transcripts,
+  ...videoChapters,
   fanTheory(
     {
       id: 'bw-085',
@@ -32,6 +44,10 @@ export const youtubeTheories = [
         platform: 'YouTube',
         author: 'Nrick21',
         published: '2021-06-30',
+        credit: {
+          fr: 'Titre et description YouTube · transcription indisponible',
+          en: 'YouTube title and description · transcript unavailable',
+        },
         url: 'https://www.youtube.com/watch?v=H6gFmmJGBeA',
         originalTitle:
           'Théorie - La fin de Hunter X Hunter : Allons nous découvrir le Dark Continent',
@@ -49,8 +65,8 @@ export const youtubeTheories = [
         en: 'Feitan could be a member of the Zoldyck family',
       },
       summary: {
-        fr: 'NewWorldReview examine une théorie de fans sur les origines de Feitan. Elle lui attribue un lien de parenté avec les Zoldyck.',
-        en: 'NewWorldReview examines a fan theory about Feitan’s origins that places him in the Zoldyck family tree.',
+        fr: 'NewWorldReview juge peu probable que Feitan soit le fils de Silva et de Kikyo ensemble. La chaîne envisage plutôt un demi-frère des enfants Zoldyck, par leur père ou par leur mère.',
+        en: 'NewWorldReview doubts that Silva and Kikyo had Feitan together. The channel explores whether he could be a half-brother through either parent.',
       },
       test: {
         fr: 'Un membre de la famille reconnaît-il explicitement cette parenté ?',
@@ -62,7 +78,10 @@ export const youtubeTheories = [
         published: '2021-01-06',
         url: 'https://www.youtube.com/watch?v=y2mQ7R68Tow',
         originalTitle: 'The Feitan Zoldyck Theory Explained | New World Review',
-        credit: { fr: 'Théorie présentée par la chaîne', en: 'Theory discussed by the channel' },
+        credit: {
+          fr: 'Transcription via PickScribe · 08:34',
+          en: 'Transcript via PickScribe · 08:34',
+        },
       },
     },
     troupe,
@@ -130,6 +149,10 @@ export const youtubeTheories = [
         platform: 'YouTube',
         author: 'The Hunter Society',
         published: '2026-03-09',
+        credit: {
+          fr: 'Titre et description YouTube · transcription indisponible',
+          en: 'YouTube title and description · transcript unavailable',
+        },
         url: 'https://www.youtube.com/watch?v=02EX3MqBZ1Y',
         originalTitle: 'Chrollo vs Tserriednich is Inevitable',
       },
@@ -157,6 +180,10 @@ export const youtubeTheories = [
         platform: 'YouTube',
         author: 'The Hunter Society',
         published: '2026-09-01',
+        credit: {
+          fr: 'Titre et description YouTube · transcription indisponible',
+          en: 'YouTube title and description · transcript unavailable',
+        },
         url: 'https://www.youtube.com/watch?v=J2YxNr25a-I',
         originalTitle: 'Prince Luzurus is Actually Halkenburg, Explained!',
       },
@@ -185,7 +212,7 @@ export const youtubeTheories = [
         author: 'Yollix',
         published: '2026-08-02',
         url: 'https://www.youtube.com/watch?v=Yy0LdM_ftIY',
-        originalTitle: 'DYING TO RULE? | HxH 416',
+        originalTitle: 'MOURIR POUR RÉGNER ? | HxH 416',
         credit: {
           fr: 'Lecture éditoriale de la question posée dans la description',
           en: 'Editorial reading of the question in the video description',
@@ -215,8 +242,12 @@ export const youtubeTheories = [
         platform: 'YouTube',
         author: 'Yollix',
         published: '2026-07-28',
+        credit: {
+          fr: 'Titre et description YouTube · transcription indisponible',
+          en: 'YouTube title and description · transcript unavailable',
+        },
         url: 'https://www.youtube.com/watch?v=Vjh3Y3ucNPY',
-        originalTitle: "BEYOND NETERA'S ULTIMATE PLAN",
+        originalTitle: 'LE PLAN ULTIME DE BEYOND NÉTÉRO',
       },
     },
     { fr: 'Beyond et les lignées', en: 'Beyond and the royal bloodlines' },

@@ -6,6 +6,7 @@
   import { createShipController } from './shipController.svelte'
   import { reconstructedPositions } from '$lib/components/map/projection/worldFilter'
   import PositionFilter from '$lib/components/ship/PositionFilter.svelte'
+  import RoutePlanner from '$lib/components/ship/RoutePlanner.svelte'
   import MapContainer from '$lib/components/map/MapContainer.svelte'
   import LocationDetails from '$lib/components/map/LocationDetails.svelte'
   import UnknownPositions from '$lib/components/map/UnknownPositions.svelte'
@@ -291,6 +292,16 @@
           </header>
           <div class="ship-panel-content">
             {#if panel === 'filters'}
+              {#if reader && data.routeAtlas}
+                {#key [data.routeAtlas, data.selectedEventId]}
+                  <RoutePlanner
+                    atlas={data.routeAtlas}
+                    events={data.events}
+                    windows={data.routeWindows}
+                    notes={data.nenNotes}
+                  />
+                {/key}
+              {/if}
               {#if reader && data.worldPositions?.length}
                 <PositionFilter
                   {positions}

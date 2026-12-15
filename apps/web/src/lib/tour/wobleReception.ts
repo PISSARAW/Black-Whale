@@ -1,3 +1,5 @@
+import type * as Three from 'three'
+import { turnedLeg } from './wobleJoinery'
 import type { ApartmentSurface } from './apartmentDetailSurface'
 import { dressMarayamPainting } from './marayamLiving'
 
@@ -8,7 +10,7 @@ const WOOD = 0x93816a,
 export { dressMarayamPainting as dressWoblePainting }
 
 /** Ch. 360 p. 1: two small sculptures share a square display table. */
-export function dressWobleDisplay(s: ApartmentSurface): void {
+export function dressWobleDisplay(THREE: typeof Three, s: ApartmentSurface): void {
   const w = s.width,
     d = s.depth,
     h = s.structure.height
@@ -17,7 +19,8 @@ export function dressWobleDisplay(s: ApartmentSurface): void {
   s.box([w - 0.1, 0.02, d - 0.1], [0, h + 0.01, 0], TRIM)
   for (const x of [-w / 2 + 0.1, w / 2 - 0.1])
     for (const z of [-d / 2 + 0.1, d / 2 - 0.1])
-      s.box([0.065, h - 0.07, 0.065], [x, (h - 0.07) / 2, z], WOOD)
+      turnedLeg(THREE, s, { x, z, h: h - 0.07, r: 0.048 })
+  s.box([w - 0.052, 0.014, d - 0.052], [0, h - 0.078, 0], 0xbc944d)
   for (const x of [-w * 0.23, w * 0.23]) sculpture(s, { x, y: h + 0.04 })
 }
 
@@ -100,6 +103,16 @@ export function dressWobleCabinet(s: ApartmentSurface): void {
     })
     s.sphere([0.025, 0.025, 0.02], [side * 0.045, h * 0.48, front + 0.015], 0xe3c17c)
   }
+  for (const side of [-1, 1]) {
+    for (const y of [0.28, h - 0.28])
+      s.cylinder(
+        { radius: 0.018, height: 0.1, sides: 8 },
+        [side * (w / 2 - 0.07), y, front],
+        0xac8445,
+      )
+    s.box([0.034, 0.14, 0.018], [side * 0.045, h * 0.48, front - 0.002], 0x624533)
+  }
+  for (const y of [0.035, h - 0.035]) s.box([w, 0.02, 0.02], [0, y, front], 0xb18a52)
   for (const y of [0.065, h - 0.065]) s.box([w, 0.13, d], [0, y, 0], WOOD)
   for (const y of [0.14, h - 0.14]) s.box([w, 0.025, d], [0, y, 0], TRIM)
   for (const y of [h * 0.32, h * 0.65]) s.box([w - 0.15, 0.04, d - 0.12], [0, y, -0.015], WOOD)
@@ -109,17 +122,31 @@ export function dressWobleCabinet(s: ApartmentSurface): void {
 export function dressWobleTelephone(s: ApartmentSurface): void {
   const h = s.structure.height
   s.box([0.25, h, 0.07], [0, h / 2, 0], PALE)
-  s.box([0.085, h - 0.06, 0.1], [-0.12, h / 2, 0.055], WOOD)
-  for (const y of [0.06, h - 0.06]) s.sphere([0.065, 0.06, 0.06], [-0.12, y, 0.06], WOOD)
+  s.box([0.225, h - 0.024, 0.024], [0, h / 2, 0.042], 0xc1b39b)
+  s.box([0.14, 0.165, 0.018], [0.06, 0.155, 0.055], 0x403931)
+  for (let i = 0; i < 5; i++)
+    s.box([0.084, 0.005, 0.009], [0.055, h - 0.06 - i * 0.016, 0.055], 0x62584a)
+  s.curve(
+    [
+      [-0.12, 0.055, 0.09],
+      [-0.13, h * 0.28, 0.118],
+      [-0.13, h * 0.72, 0.118],
+      [-0.12, h - 0.055, 0.09],
+    ],
+    0.034,
+    0x44332a,
+  )
+  for (const y of [0.06, h - 0.06]) s.sphere([0.065, 0.06, 0.06], [-0.12, y, 0.085], 0x44332a)
   for (let row = 0; row < 3; row++)
     for (let col = 0; col < 3; col++)
-      s.box([0.025, 0.025, 0.015], [0.015 + col * 0.045, 0.1 + row * 0.055, 0.05], TRIM)
+      s.box([0.025, 0.025, 0.015], [0.015 + col * 0.045, 0.1 + row * 0.055, 0.07], PALE)
   s.curve(
     [
       [-0.12, 0.05, 0.07],
       [-0.15, -0.2, 0.06],
       [0, -0.31, 0.04],
       [0.1, -0.15, 0.02],
+      [0.09, 0.015, 0.012],
     ],
     0.009,
     WOOD,

@@ -7,6 +7,7 @@ import {
   wobleSurfacePlan,
   hasWobleModel,
   WOBLE_PANEL_SPACES,
+  WOBLE_LIVING,
   WOBLE_DINING,
   WOBLE_BEDROOM,
   WOBLE_BATHROOM,
@@ -90,6 +91,25 @@ describe('Woble’s apartment against the reception and bedroom panels', () => {
       disposeBanquetDetails(full)
       disposeBanquetDetails(empty)
     }
+  })
+
+  it('keeps the reception relief affordable and removes glass with its cabinet', () => {
+    const salon = build(WOBLE_LIVING)
+    const without = build(WOBLE_LIVING, {
+      plan: {
+        ...plan,
+        structures: plan.structures.filter((s) => !s.id.endsWith('living-cabinet-16')),
+      },
+    })
+    const glass = (group: THREE.Group) =>
+      group.children.filter(
+        (child) => (child as THREE.Mesh<THREE.BufferGeometry, THREE.Material>).material.transparent,
+      )
+    expect(vertices(salon) / 3).toBeLessThan(45_000)
+    expect(glass(salon)).toHaveLength(1)
+    expect(glass(without)).toHaveLength(0)
+    disposeBanquetDetails(salon)
+    disposeBanquetDetails(without)
   })
 
   it('keeps all thirteen inspection cameras on clear floor and marks the three reconstructions', () => {

@@ -55,6 +55,15 @@ export class WarehouseDetailSurface {
     this.into.box(size, { at: this.point(at), rotation: [0, this.angle, 0], colour })
   }
 
+  /** The local z sign selects the aisle facing this side of the rack. */
+  marking(size: readonly [number, number], at: Point3, colour: number): void {
+    this.into.plane(size, {
+      at: this.point(at),
+      rotation: [0, this.angle + (at[2] < 0 ? Math.PI : 0), 0],
+      colour,
+    })
+  }
+
   cylinder(params: { radius: number; height: number }, at: Point3, colour: number): void {
     this.into.cylinder(params, { at: this.point(at), rotation: [0, this.angle, 0], colour })
   }

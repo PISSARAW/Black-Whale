@@ -13,6 +13,7 @@ export function dressWobleDisplay(s: ApartmentSurface): void {
     d = s.depth,
     h = s.structure.height
   s.box([w, 0.07, d], [0, h - 0.035, 0], WOOD)
+  s.box([w - 0.12, 0.09, d - 0.12], [0, h - 0.115, 0], 0x67543d)
   s.box([w - 0.1, 0.02, d - 0.1], [0, h + 0.01, 0], TRIM)
   for (const x of [-w / 2 + 0.1, w / 2 - 0.1])
     for (const z of [-d / 2 + 0.1, d / 2 - 0.1])
@@ -83,13 +84,25 @@ export function dressWobleCabinet(s: ApartmentSurface): void {
   const w = s.width,
     h = s.structure.height,
     d = s.depth
-  s.box([w, h, d], [0, h / 2, 0], WOOD)
+  const front = d / 2
+  s.box([w, h, 0.04], [0, h / 2, -front + 0.02], 0x594738)
   for (const side of [-1, 1]) {
-    s.box([w * 0.44, h - 0.3, 0.035], [side * w * 0.245, h / 2, d / 2 + 0.02], 0xa1aca1)
-    for (const y of [h * 0.3, h * 0.65])
-      s.box([w * 0.44, 0.035, 0.025], [side * w * 0.245, y, d / 2 + 0.045], TRIM)
-    s.sphere([0.025, 0.025, 0.02], [side * 0.07, h * 0.48, d / 2 + 0.06], TRIM)
+    s.box([0.075, h, d], [side * (w / 2 - 0.0375), h / 2, 0], WOOD)
+    s.box([0.04, h - 0.2, 0.045], [side * 0.02, h / 2, front - 0.025], WOOD)
+    s.box([0.02, h - 0.24, 0.025], [side * (w / 2 - 0.065), h / 2, front], TRIM)
+    for (const y of [h * 0.32, h * 0.65])
+      s.box([w * 0.45, 0.025, 0.03], [side * w * 0.245, y, front - 0.02], TRIM)
+    s.into.box([w / 2 - 0.12, h - 0.25, 0.006], {
+      at: s.point([side * (w / 4 - 0.02), h / 2, front - 0.04]),
+      rotation: [0, s.angle, 0],
+      glass: true,
+      colour: 0xb5d9d5,
+    })
+    s.sphere([0.025, 0.025, 0.02], [side * 0.045, h * 0.48, front + 0.015], 0xe3c17c)
   }
+  for (const y of [0.065, h - 0.065]) s.box([w, 0.13, d], [0, y, 0], WOOD)
+  for (const y of [0.14, h - 0.14]) s.box([w, 0.025, d], [0, y, 0], TRIM)
+  for (const y of [h * 0.32, h * 0.65]) s.box([w - 0.15, 0.04, d - 0.12], [0, y, -0.015], WOOD)
 }
 
 /** Static wall telephone and hanging cord, ch. 360. */

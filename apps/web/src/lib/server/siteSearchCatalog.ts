@@ -1,3 +1,4 @@
+import { mediaDocuments } from '$lib/server/arabicAtlas/media'
 import { faqDocuments } from '$lib/server/arabicAtlas/questions'
 import { atlasDocuments } from '$lib/server/arabicAtlas/catalog'
 import { arabicTourPath, arabicTourTitle, arabicTourDescription } from '$lib/reading/arabicTour'
@@ -183,6 +184,7 @@ async function buildSearchCatalog() {
       ...searchPages(),
       ...mapDocuments(),
       ...faqDocuments(),
+      ...mediaDocuments(),
       ...atlasDocuments(),
       {
         id: 'page:' + arabicTourPath,

@@ -1,3 +1,4 @@
+import { galleryPath, videos } from '$lib/server/arabicAtlas/media'
 import { faqPath } from '$lib/server/arabicAtlas/questions'
 import { atlasPages } from '$lib/server/arabicAtlas/catalog'
 import { arabicTourPath } from '$lib/reading/arabicTour'
@@ -135,8 +136,13 @@ function editionUrls(
     .join('\n')
 }
 const guideUrls = [
+  `  <url><loc>${SITE_URL}${galleryPath}</loc></url>`,
+  ...videos.map((v) => `  <url><loc>${SITE_URL}${v.path}</loc></url>`),
   `  <url><loc>${SITE_URL}${faqPath}</loc></url>`,
-  ...atlasPages.map((page) => `  <url><loc>${SITE_URL}${page.path}</loc></url>`),
+  ...atlasPages.map(
+    (page) =>
+      `  <url><loc>${SITE_URL}${page.path}</loc>${'image' in page ? `<image:image><image:loc>${SITE_URL}${page.image}</image:loc></image:image>` : ''}</url>`,
+  ),
   `  <url><loc>${SITE_URL}${arabicTourPath}</loc></url>`,
   editionUrls(guideLanguages, guideAlternates),
   editionUrls(mapLanguages, mapAlternates),
@@ -182,7 +188,7 @@ export const GET: RequestHandler = async () => {
       )
     })
     .join('\n')
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n${guideUrls}\n</urlset>\n`
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n${guideUrls}\n</urlset>\n`
 
   return new Response(sitemap, {
     headers: {

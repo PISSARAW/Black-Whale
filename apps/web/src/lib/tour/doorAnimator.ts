@@ -7,6 +7,7 @@ export interface AnimatedDoorLeaf {
 }
 
 export interface AnimatedDoorConfig {
+  rooms?: readonly string[]
   center: [number, number]
   floor: number
   height: number
@@ -20,6 +21,7 @@ export interface VisitorPosition {
 }
 
 export interface AnimatedDoor {
+  rooms?: readonly string[]
   center: [number, number]
   floor: number
   height: number
@@ -29,6 +31,8 @@ export interface AnimatedDoor {
   update(visitor: VisitorPosition, dt?: number): void
   restore(progress: number, target: number): void
   setOpen(open: boolean): void
+  readonly held: boolean
+  hold(active: boolean): void
   toggle(): void
 }
 
@@ -40,6 +44,7 @@ export const DOOR_SWING_RATE = 5.0
 /** Creates an animated door controller managing leaf rotation and proximity open/close. */
 export function createAnimatedDoor(config: AnimatedDoorConfig): AnimatedDoor {
   const { center, floor, height, leaves } = config
+  let held = false
   let openProgress = 0
   let targetProgress = 0
 
@@ -62,19 +67,29 @@ export function createAnimatedDoor(config: AnimatedDoorConfig): AnimatedDoor {
       }
     }
 
+    if (held && distance <= 5) return 1
     if (distance <= DOOR_OPEN_RADIUS) return 1
     if (distance >= DOOR_CLOSE_RADIUS) return 0
     return targetProgress
   }
 
   function update(visitor: VisitorPosition, dt = 0.016): void {
+    const distance = Math.hypot(visitor.x - center[0], visitor.z - center[1])
     targetProgress = resolveTarget(visitor.x, visitor.z, visitor.y)
-    const delta = (targetProgress - openProgress) * Math.min(1.0, dt * DOOR_SWING_RATE)
-    openProgress = Math.max(0, Math.min(1, openProgress + delta))
-    applyLeaves(openProgress)
+    if (!targetProgress) held = false
+    const blend = -Math.expm1(-Math.max(0, dt) * DOOR_SWING_RATE)
+    // Keep the passage clear even on a fast approach or when spawning at the sill.
+    const clearance = targetProgress * Math.min(1, Math.max(0, (DOOR_OPEN_RADIUS - distance) / 1.6))
+    const start = Math.max(clearance, openProgress)
+    const next = start + (targetProgress - start) * blend
+    const progress = Math.abs(next - targetProgress) < 0.0001 ? targetProgress : next
+    if (progress === openProgress) return
+    openProgress = progress
+    applyLeaves(progress)
   }
 
   function setOpen(open: boolean): void {
+    held = false
     targetProgress = open ? 1 : 0
     openProgress = targetProgress
     applyLeaves(openProgress)
@@ -88,6 +103,14 @@ export function createAnimatedDoor(config: AnimatedDoorConfig): AnimatedDoor {
   applyLeaves(0)
 
   return {
+    rooms: config.rooms,
+    get held() {
+      return held
+    },
+    hold(active) {
+      if (held && !active) targetProgress = 0
+      held = active
+    },
     center,
     floor,
     height,

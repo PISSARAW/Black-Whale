@@ -1,3 +1,4 @@
+import { liftStart } from '$lib/tour/passage.svelte'
 import { grimmelPracticeActors, grimmelPracticeSetup } from '$lib/tour/grimmel'
 import { diningVisitHref, tserriednichVisitHref } from './touristControls'
 import { onDestroy, onMount, untrack } from 'svelte'
@@ -132,11 +133,13 @@ export function createTourVisit(input: VisitInput) {
       space: requestedSpace,
       deck: requestedDeck,
       view: requestedMangaView,
-      arrival: isDiningVisitStart(input.url)
-        ? { at: DINING_VISIT_START, heading: DINING_VISIT_HEADING }
-        : grimmelPractice && requestedSpace?.id === grimmelPractice.spaceId
-          ? { at: grimmelPractice.at, heading: 0 }
-          : null,
+      arrival:
+        liftStart(input.url) ??
+        (isDiningVisitStart(input.url)
+          ? { at: DINING_VISIT_START, heading: DINING_VISIT_HEADING }
+          : grimmelPractice && requestedSpace?.id === grimmelPractice.spaceId
+            ? { at: grimmelPractice.at, heading: 0 }
+            : null),
     }),
     onView: (view) => (activeMangaView = view),
   })

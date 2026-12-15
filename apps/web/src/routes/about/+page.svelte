@@ -60,6 +60,9 @@
   <section>
     <h2>{$locale === 'fr' ? 'Suivre Explore Black Whale' : 'Follow Explore Black Whale'}</h2>
     <SocialLinks locale={$locale} />
+    <a href={$link('/community')}
+      >{$locale === 'fr' ? 'Explorer la communauté' : 'Explore the community'} →</a
+    >
   </section>
   <footer>
     <p>{$t.discovery.about.disclaimer}</p>

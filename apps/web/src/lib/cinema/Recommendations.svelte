@@ -7,21 +7,21 @@
   import { connections } from './links'
   import { cinemaCopy } from './copy'
 
-  let {
-    slug,
-    character,
-    social,
-  }: { slug?: string; character?: string; social?: { items: SocialPick[]; limit: number | null } } =
-    $props()
-  let copy = $derived(cinemaCopy[$locale])
-  let chapterLimit = $derived(social?.limit ?? $page.data.spoilerFilter?.limit ?? null)
-    target,
-    chapter,
-  }: { target?: string; chapter?: number; slug?: string; character?: string } = $props()
+  type Props = {
+    slug?: string
+    character?: string
+    social?: { items: SocialPick[]; limit: number | null }
+    target?: string
+    chapter?: number
+  }
+  let { slug, character, social, target, chapter }: Props = $props()
   let copy = $derived(cinemaCopy[$locale])
   let filter = $derived($page.data.spoilerFilter)
   let cap = $derived(filter?.limit === filter?.chapters?.last ? null : filter?.limit)
-  let chapterLimit = $derived(chapter == null ? cap : Math.min(chapter, cap ?? chapter))
+  let chapterLimit = $derived.by(() => {
+    const limits = [cap, chapter, social?.limit].filter((n): n is number => n != null)
+    return limits.length ? Math.min(...limits) : null
+  })
   let films = $derived(
     readableFilms(chapterLimit).filter(
       (film) =>

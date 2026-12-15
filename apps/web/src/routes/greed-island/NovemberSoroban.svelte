@@ -49,6 +49,10 @@
 
     if (won) onWin()
     await tick()
+    focusAfterTurn()
+  }
+
+  function focusAfterTurn() {
     if (won) rewardButton?.focus()
     else if (lost) retryButton?.focus()
     else board?.querySelector('button')?.focus()

@@ -35,6 +35,10 @@
 
     if (won) onWin()
     await tick()
+    focusAfterTurn(action)
+  }
+
+  function focusAfterTurn(action: keyof typeof choices) {
     if (won) rewardButton?.focus()
     else if (finished) retryButton?.focus()
     else if (action === 'fast' && breath < 2) steadyButton?.focus()

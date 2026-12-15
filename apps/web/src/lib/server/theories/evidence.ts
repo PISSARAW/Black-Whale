@@ -115,6 +115,19 @@ type Scope = {
   facts: Map<string, Awaited<ReturnType<typeof readerFactsAt>>[number]>
 }
 
+function appendAbilities(
+  rule: Extract<Rule, { effect: unknown }>,
+  scope: Scope,
+  links: NonNullable<Evidence['links']>,
+) {
+  for (const id of rule.abilities ?? []) {
+    const first = scope.abilities.firstVisibleChapter(id)
+    if (first === null || first > scope.chapter) return
+    links.push({ href: '/abilities/' + id, label: scope.abilities.name(id) ?? id })
+  }
+  return links
+}
+
 function references(rule: Rule, scope: Scope) {
   const links: NonNullable<Evidence['links']> = []
   if (!('effect' in rule)) return links
@@ -124,12 +137,7 @@ function references(rule: Rule, scope: Scope) {
     if (!fact) return
     links.push({ href: fact.href, label: 'Ch. ' + fact.chapter })
   }
-  for (const id of rule.abilities ?? []) {
-    const first = scope.abilities.firstVisibleChapter(id)
-    if (first === null || first > scope.chapter) return
-    links.push({ href: '/abilities/' + id, label: scope.abilities.name(id) ?? id })
-  }
-  return links
+  return appendAbilities(rule, scope, links)
 }
 
 async function evidenceFor(key: string, claim: Claim, scope: Scope) {

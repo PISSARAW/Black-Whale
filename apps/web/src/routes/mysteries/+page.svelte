@@ -28,7 +28,7 @@
   <h1>{title}</h1>
   <p>{meta.description}</p>
   <small>Hunter × Hunter · Ch. {data.chapter}</small>
-  {#each data.mysteries as mystery}
+  {#each data.mysteries as mystery (mystery.path)}
     <article>
       <small
         >{mystery.count}

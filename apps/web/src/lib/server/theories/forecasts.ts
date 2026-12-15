@@ -15,6 +15,16 @@ function validKey(row: Lock) {
     /^[a-f0-9]{64}$/.test(row.signature)
   )
 }
+function validateValues(row: Lock, key: string) {
+  if (
+    !validScore(row.score) ||
+    !validScore(row.adjusted) ||
+    !Number.isSafeInteger(row.training) ||
+    row.training < 0
+  )
+    throw new Error('Invalid forecast values ' + key)
+}
+
 export function ledger(files: Record<string, Lock[]>) {
   const seen = new Set<string>()
   return Object.entries(files)
@@ -29,13 +39,7 @@ export function ledger(files: Record<string, Lock[]>) {
           path.match(/\/(\d+)(?:-[a-z0-9]+)*\.json$/)?.[1] !== String(row.chapter)
         )
           throw new Error('Invalid forecast key ' + key)
-        if (
-          !validScore(row.score) ||
-          !validScore(row.adjusted) ||
-          !Number.isSafeInteger(row.training) ||
-          row.training < 0
-        )
-          throw new Error('Invalid forecast values ' + key)
+        validateValues(row, key)
         seen.add(key)
       }
       return rows

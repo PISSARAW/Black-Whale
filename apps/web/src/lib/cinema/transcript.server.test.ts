@@ -12,7 +12,9 @@ vi.mock('$lib/server/effectiveLimit', () => ({
 const morena = FILMS.find((f) => f.slug === 'morenas-game')!
 const video = PUBLISHED_RELEASES['morenas-game'].film!
 const download = (lang: 'fr' | 'en', limit?: number) =>
-  ({ en, fr })[lang]({ cookies: { limit } } as unknown as Parameters<typeof en>[0])
+  lang === 'en'
+    ? en({ cookies: { limit } } as unknown as Parameters<typeof en>[0])
+    : fr({ cookies: { limit } } as unknown as Parameters<typeof fr>[0])
 
 describe('Cinema subtitles', () => {
   it('preserves every timecode across both language tracks', () => {

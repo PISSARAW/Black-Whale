@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { SvelteMap, SvelteSet } from 'svelte/reactivity'
   import { onMount, untrack } from 'svelte'
   import { PerspectiveCamera, Scene, WebGLRenderer } from 'three'
   import {
@@ -50,8 +51,8 @@
     { move: 'backward', icon: '↓', label: 'Reculer en ville' },
     { move: 'right', icon: '→', label: 'Se déplacer à droite' },
   ]
-  const pressed = new Map<string, Move>()
-  const shifts = new Set<string>()
+  const pressed = new SvelteMap<string, Move>()
+  const shifts = new SvelteSet<string>()
   let obstacles: Footprint[] = []
   let canvas: HTMLCanvasElement
   let pose = $state.raw(untrack(() => initial))
@@ -81,8 +82,12 @@
     onMove(pose, immediate)
   }
 
+  function hasModifier(event: KeyboardEvent) {
+    return event.altKey || event.ctrlKey || event.metaKey
+  }
+
   function keydown(event: KeyboardEvent) {
-    if (event.altKey || event.ctrlKey || event.metaKey) return
+    if (hasModifier(event)) return
     if (
       event.target instanceof Element &&
       event.target.closest('input, select, textarea, [contenteditable]')
@@ -140,7 +145,11 @@
     if (pose.room && atDoor) switchArea(exitCityBuilding(pose.room))
     else if (atStation && room?.destination) onVisit(room.destination)
     else if (atStation) inspected = !inspected
-    else if (interaction?.building) switchArea(enterCityBuilding(interaction.building))
+    else activateOutside()
+  }
+
+  function activateOutside() {
+    if (interaction?.building) switchArea(enterCityBuilding(interaction.building))
     else if (interaction?.destination) onVisit(interaction.destination)
   }
 
@@ -210,7 +219,8 @@
   }
 
   function hold(event: PointerEvent, move: Move) {
-    event.currentTarget instanceof Element && event.currentTarget.setPointerCapture(event.pointerId)
+    if (event.currentTarget instanceof Element)
+      event.currentTarget.setPointerCapture(event.pointerId)
     pressed.set(String(event.pointerId), move)
     step(0.08)
   }

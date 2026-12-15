@@ -33,7 +33,7 @@
         ></thead
       >
       <tbody
-        >{#each metric.bands as band}
+        >{#each metric.bands as band (band.score)}
           <tr
             ><td>{band.score}/100</td><td>{band.hits}/{band.count}</td><td
               >{number(band.observed)} %</td
@@ -43,7 +43,7 @@
       >
     </table>
     <h3>{fr ? 'Du plus grand écart au plus petit' : 'Largest errors first'}</h3>
-    {#each metric.results as row}
+    {#each metric.results as row (row.id + '/' + row.version)}
       <article>
         <a href={href(row.id, row.resolved)}>{row.title[$locale]}</a> · V{row.version}
         <p>
@@ -58,7 +58,7 @@
               : 'Refuted'}
         </p>
         <small>{fr ? 'Erreur quadratique' : 'Squared error'} · {number(row.loss)}</small>
-        {#each row.reasons as reason}
+        {#each row.reasons as reason (reason.href + '/' + reason.reason.en)}
           <p><a href={$link(reason.href)}>Ch. {reason.chapter}</a> · {reason.reason[$locale]}</p>
         {/each}
       </article>
@@ -148,20 +148,20 @@
         ? 'Ces abstentions sont exclues du calcul des erreurs.'
         : 'These abstentions are excluded from error calculations.'}
     </p>
-    {#each data.abstentions as item}
+    {#each data.abstentions as item (item.id + '/' + item.version)}
       <article>
         <a href={href(item.id, item.chapter)}>{item.title[$locale]}</a> · V{item.version}
         <small
           >{item.outcome ? (fr ? 'Confirmée' : 'Confirmed') : fr ? 'Réfutée' : 'Refuted'} · Ch. {item.chapter}</small
         >
-        {#each item.reasons as reason}<p>
+        {#each item.reasons as reason (reason.href + '/' + reason.reason.en)}<p>
             <a href={$link(reason.href)}>Ch. {reason.chapter}</a> · {reason.reason[$locale]}
           </p>{/each}
       </article>
     {/each}
   {/if}
   <h2>{fr ? 'Prédictions en attente' : 'Pending predictions'}</h2>
-  {#each data.pending as item}
+  {#each data.pending as item (item.id + '/' + item.version)}
     <article>
       <a href={href(item.id, data.chapter)}>{item.title[$locale]}</a> · V{item.version}
       <p>

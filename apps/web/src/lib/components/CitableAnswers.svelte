@@ -11,7 +11,7 @@
       <p>{row.answer}</p>
       <a href={row.url}>{$locale === 'fr' ? 'Lien vers cette réponse' : 'Link to this answer'}</a>
       {#if row.id !== 'qa-archive'}
-        {#each row.citations as citation, i}
+        {#each row.citations as citation, i (citation)}
           · <a href={citation} rel="noreferrer"
             >Source{row.citations.length > 1 ? ' ' + (i + 1) : ''} ↗</a
           >

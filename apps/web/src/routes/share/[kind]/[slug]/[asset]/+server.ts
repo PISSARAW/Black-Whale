@@ -1,9 +1,23 @@
 import { cardArt } from '$lib/server/theories/cardArt'
-import { error, type RequestHandler } from '@sveltejs/kit'
+import { error } from '@sveltejs/kit'
+import type { RequestHandler } from './$types'
 import { parsePathname } from '$lib/i18n/config'
 import { directory, privateHeaders } from '$lib/server/community/reader'
 import { cardPng } from '$lib/server/theories/cardPng'
 import { badgeSvg, cardSvg, creatorCard, theoryCard } from '$lib/server/theories/shareCards'
+
+function findCard(
+  profiles: Awaited<ReturnType<typeof directory>>['profiles'],
+  { kind, slug }: { kind: 'creator' | 'theory'; slug: string },
+  locale: ReturnType<typeof parsePathname>['locale'],
+) {
+  const profile = kind === 'creator' ? profiles.find((p) => p.slug === slug) : undefined
+  const item =
+    kind === 'theory'
+      ? profiles.flatMap((p) => p.items).find((i) => i.path === '/theories/' + slug)
+      : undefined
+  return profile ? creatorCard(profile, locale) : item ? theoryCard(item, locale) : null
+}
 
 export const GET: RequestHandler = async ({ url, params, cookies }) => {
   const { kind, slug, asset } = params
@@ -11,12 +25,7 @@ export const GET: RequestHandler = async ({ url, params, cookies }) => {
     error(404)
   const { locale } = parsePathname(url.pathname)
   const { chapter, profiles } = await directory(url, cookies)
-  const profile = kind === 'creator' ? profiles.find((p) => p.slug === slug) : undefined
-  const item =
-    kind === 'theory'
-      ? profiles.flatMap((p) => p.items).find((i) => i.path === '/theories/' + slug)
-      : undefined
-  const card = profile ? creatorCard(profile, locale) : item ? theoryCard(item, locale) : null
+  const card = findCard(profiles, { kind, slug }, locale)
   if (!card) error(404)
   const badge = asset === 'badge.svg'
   const body = badge

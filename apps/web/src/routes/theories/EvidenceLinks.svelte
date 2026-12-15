@@ -7,7 +7,7 @@
 {#if links?.length}
   <small>
     {$locale === 'fr' ? 'Voir aussi' : 'See also'}
-    {#each links as source}
+    {#each links as source (source.href)}
       <a href={$link(source.href + suffix)}>{source.label} ↗</a>
     {/each}
   </small>

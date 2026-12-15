@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { publisherSchema } from '../seo/schema'
 import AppFooter from './AppFooter.svelte'
 import About from '../../routes/about/+page.svelte'
-import type { PageData } from '../../routes/about/$types'
+import { layoutFixture } from './layoutFixture'
 import { page } from '$app/stores'
 import type { Writable } from 'svelte/store'
 
@@ -32,11 +32,11 @@ describe('Explore Black Whale profiles', () => {
       const data = {
         coverage: { first: 340, last: 420 },
         modifiedAt: '2026-12-15',
-        localizedContent: {},
+        ...layoutFixture(),
       }
       ;(page as Writable<unknown>).set({ url, data })
       const footer = render(AppFooter, { props: { navigation: [] } }).body
-      const about = render(About, { props: { data: data as PageData } })
+      const about = render(About, { props: { data } })
       expect(footer).toContain(locale === 'fr' ? 'Réseaux sociaux' : 'Social media')
       expect(about.body).toContain(
         locale === 'fr' ? 'Suivre Explore Black Whale' : 'Follow Explore Black Whale',

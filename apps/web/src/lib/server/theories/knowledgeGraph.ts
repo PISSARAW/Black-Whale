@@ -74,79 +74,85 @@ export async function knowledgeGraph({ chapter, locale, link }: Context, edition
   }
   const visible = await Promise.all(rows.map((row) => theoryReferences(row.id, chapter, locale)))
   const groups = new Map<string, { source: Source; articles: Ref[] }>()
-  for (const [index, { id, current, previous, title }] of rows.entries()) {
-    const refs = visible[index]
-    if (!refs) throw Error('Missing visible theory references for ' + id)
-    const source = current.sources[0]
-    const url = documentLink(theoryPath(id))
-    const about = [
-      ...refs.characters.map((c) =>
-        add({ '@id': link(c.path), '@type': 'Thing', url: link(c.path), name: c.label }),
-      ),
-      ...refs.abilities.map((a) =>
-        add({ '@id': link(a.path), '@type': 'DefinedTerm', url: link(a.path), name: a.label }),
-      ),
-    ]
-    const chapters = refs.chapters.map((c) =>
-      add({ '@id': link(c.path), '@type': 'Chapter', url: link(c.path), name: c.label }),
-    )
-    const mentions = refs.events.map((e) => {
-      const path = voyagePath(e.chapter)
-      return add({
-        '@id': link(e.path),
-        '@type': 'Event',
-        name: e.label,
-        url: link(e.path),
-        ...(path ? { subjectOf: ref(link(path)) } : {}),
+  function addArticles() {
+    for (const [index, { id, current, previous, title }] of rows.entries()) {
+      const refs = visible[index]
+      if (!refs) throw Error('Missing visible theory references for ' + id)
+      const source = current.sources[0]
+      const url = documentLink(theoryPath(id))
+      const about = [
+        ...refs.characters.map((c) =>
+          add({ '@id': link(c.path), '@type': 'Thing', url: link(c.path), name: c.label }),
+        ),
+        ...refs.abilities.map((a) =>
+          add({ '@id': link(a.path), '@type': 'DefinedTerm', url: link(a.path), name: a.label }),
+        ),
+      ]
+      const chapters = refs.chapters.map((c) =>
+        add({ '@id': link(c.path), '@type': 'Chapter', url: link(c.path), name: c.label }),
+      )
+      const mentions = refs.events.map((e) => {
+        const path = voyagePath(e.chapter)
+        return add({
+          '@id': link(e.path),
+          '@type': 'Event',
+          name: e.label,
+          url: link(e.path),
+          ...(path ? { subjectOf: ref(link(path)) } : {}),
+        })
       })
-    })
-    const article = add({
-      '@id': url,
-      '@type': 'Article',
-      url,
-      name: title,
-      inLanguage: language,
-      identifier: id,
-      version: previous.length + 1,
-      genre: edition?.copy.label ?? (locale === 'fr' ? 'Théorie de fan' : 'Fan theory'),
-      description: referenceText(current.summary[locale]),
-      ...(edition ? { encoding: markdown(documentLink(theoryPath(id) + '/source.md')) } : {}),
-      about,
-      mentions,
-      citation: [...current.sources.map(publication), ...chapters],
-      ...(source.credit ? { creditText: referenceText(source.credit[locale]) } : {}),
-    })
-    articlesById.set(id, article)
-    const slug = creatorSlug(source)
-    const group = groups.get(slug) ?? { source, articles: [] }
-    group.articles.push(article)
-    groups.set(slug, group)
+      const article = add({
+        '@id': url,
+        '@type': 'Article',
+        url,
+        name: title,
+        inLanguage: language,
+        identifier: id,
+        version: previous.length + 1,
+        genre: edition?.copy.label ?? (locale === 'fr' ? 'Théorie de fan' : 'Fan theory'),
+        description: referenceText(current.summary[locale]),
+        ...(edition ? { encoding: markdown(documentLink(theoryPath(id) + '/source.md')) } : {}),
+        about,
+        mentions,
+        citation: [...current.sources.map(publication), ...chapters],
+        ...(source.credit ? { creditText: referenceText(source.credit[locale]) } : {}),
+      })
+      articlesById.set(id, article)
+      const slug = creatorSlug(source)
+      const group = groups.get(slug) ?? { source, articles: [] }
+      group.articles.push(article)
+      groups.set(slug, group)
+    }
   }
-  for (const [slug, { source, articles }] of groups) {
-    const url = documentLink('/theories/creators/' + slug)
-    const sameAs = accountsFor(source)
-      .filter((a) => a.origin === 'channel' || a.origin === 'declared')
-      .map((a) => a.url)
-    const creator = add({
-      '@id': url + '#creator',
-      '@type': 'Thing',
-      url,
-      name: source.author,
-      ...(sameAs.length ? { sameAs } : {}),
-    })
-    add({
-      '@id': url,
-      '@type': 'CollectionPage',
-      url,
-      name: source.author + ' · ' + source.platform,
-      inLanguage: language,
-      ...(edition
-        ? { encoding: markdown(documentLink('/theories/creators/' + slug + '/source.md')) }
-        : {}),
-      about: creator,
-      hasPart: articles,
-    })
+  addArticles()
+  function addCreators() {
+    for (const [slug, { source, articles }] of groups) {
+      const url = documentLink('/theories/creators/' + slug)
+      const sameAs = accountsFor(source)
+        .filter((a) => a.origin === 'channel' || a.origin === 'declared')
+        .map((a) => a.url)
+      const creator = add({
+        '@id': url + '#creator',
+        '@type': 'Thing',
+        url,
+        name: source.author,
+        ...(sameAs.length ? { sameAs } : {}),
+      })
+      add({
+        '@id': url,
+        '@type': 'CollectionPage',
+        url,
+        name: source.author + ' · ' + source.platform,
+        inLanguage: language,
+        ...(edition
+          ? { encoding: markdown(documentLink('/theories/creators/' + slug + '/source.md')) }
+          : {}),
+        about: creator,
+        hasPart: articles,
+      })
+    }
   }
+  addCreators()
   for (const mystery of mysteriesAt(chapter)) {
     const hasPart = mystery.rows.flatMap(({ id }) => articlesById.get(id) ?? [])
     if (!hasPart.length) continue

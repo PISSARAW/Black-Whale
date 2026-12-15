@@ -1,6 +1,7 @@
 <script lang="ts">
   import * as es from '$lib/i18n/tour/nenEs'
-  import { spanishWalk, arabicWalk } from '$lib/i18n'
+  import * as pt from '$lib/i18n/tour/nenPt'
+  import { portugueseWalk, spanishWalk, arabicWalk } from '$lib/i18n'
   import { controls, refusals, nenNames } from '$lib/i18n/tour/nen'
   import type { NenTechnique, NenTechniqueAction, NenTechniqueState } from '@black-whale/nen-engine'
   import { ryuDistribution, type NenBodyZone } from '$lib/nen/controls'
@@ -59,11 +60,13 @@
     availability[technique] !== false && typeof availability[technique] !== 'string'
   const reasonText = (reason: string) => {
     if (!isNenRefusalCode(reason)) return reason
-    return $spanishWalk
-      ? es.refusals[reason]
-      : $arabicWalk
-        ? refusals[reason]
-        : nenRefusalText(reason, french)
+    return $portugueseWalk
+      ? pt.refusals[reason]
+      : $spanishWalk
+        ? es.refusals[reason]
+        : $arabicWalk
+          ? refusals[reason]
+          : nenRefusalText(reason, french)
   }
   const reason = (technique: NenTechnique | 'hatsu' | 'action') =>
     typeof availability[technique] === 'string'
@@ -74,7 +77,13 @@
   const toggle = (type: 'IN' | 'GYO' | 'KEN') =>
     onAction({ type, on: !nenState[type.toLowerCase() as 'in' | 'gyo' | 'ken'] })
   const words = $derived(
-    $spanishWalk ? es.controls : $arabicWalk ? controls : nenControlText(french),
+    $portugueseWalk
+      ? pt.controls
+      : $spanishWalk
+        ? es.controls
+        : $arabicWalk
+          ? controls
+          : nenControlText(french),
   )
 </script>
 

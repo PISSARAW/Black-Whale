@@ -1,3 +1,4 @@
+import { videos as ptVideos } from '$lib/server/portugueseAtlas/catalog'
 import { videos as esVideos } from '$lib/server/spanishAtlas/catalog'
 import { videos as arabicVideos } from '$lib/server/arabicAtlas/media'
 import { citationSheet } from './citations'
@@ -35,7 +36,7 @@ describe('Cinema discovery', () => {
       expect(videos).toHaveLength(27)
       expect(channel.match(/<item>/g)).toHaveLength(videos.length)
       expect(xml.match(/<video:video>/g)).toHaveLength(
-        2 * videos.length + arabicVideos.length + esVideos.length,
+        2 * videos.length + arabicVideos.length + esVideos.length + ptVideos.length,
       )
       for (const entry of videos) {
         const metadata = videoMetadata({ ...entry, locale })

@@ -121,7 +121,7 @@ export function mapHtml(map: MapPage) {
  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${metadata(map)}<style>${styles}</style></head>
  <body><header><a href="${code === 'fr' ? '/fr' : '/'}">${SITE_NAME}</a><a href="${path}.txt">TXT</a></header>
  <nav>${menu}</nav><main><h1>${esc(copy.title)}</h1><p>${esc(copy.description)}</p>
- ${code === 'es' ? '<p><a href="/es/black-whale/tour">Visita virtual al Black Whale en 3D</a></p>' : code === 'ar' ? arabicTourLink : ''}
+ ${code === 'pt-br' ? '<p><a href="/pt-br/black-whale/tour">Visita virtual ao Black Whale em 3D</a></p>' : code === 'es' ? '<p><a href="/es/black-whale/tour">Visita virtual al Black Whale en 3D</a></p>' : code === 'ar' ? arabicTourLink : ''}
  ${diagram(map)}
  <p>${guide ? `<a href="${guide}">${esc(copy.label)} · Black Whale 01</a> · ` : ''}${both('/ship')}</p></main>
  <footer dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · <a href="https://github.com/PISSARAW/Black-Whale">Ginks</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer></body></html>`

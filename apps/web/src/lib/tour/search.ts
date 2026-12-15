@@ -30,7 +30,7 @@ function normalizeSearch(text: string) {
       .toLowerCase()
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
-      .replace(/\b(piso|planta|cubierta)\b/g, 'nivel'),
+      .replace(/\b(piso|planta|cubierta|andar|conves)\b/g, 'nivel'),
   )
 }
 

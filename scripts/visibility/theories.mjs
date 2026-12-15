@@ -1,3 +1,4 @@
+import { portugueseTour, portugueseVariants } from './portuguese-tour.mjs'
 import { spanishTour, spanishVariants } from './spanish-tour.mjs'
 import { countryPanel } from './arabic-countries.mjs'
 import { arabicTour, arabicVariants } from './arabic-tour.mjs'
@@ -66,6 +67,11 @@ function targets(data, locale) {
 }
 
 export async function campaign(mode, fetcher, countries) {
+  if (mode === 'portuguese-tour') return portugueseTour
+  if (mode === 'portuguese-variants') return portugueseVariants
+  if (mode === 'portuguese-countries') return countryPanel(countries, 'pt')
+  if (mode?.startsWith('portuguese-countries:'))
+    return countryPanel(mode.slice('portuguese-countries:'.length), 'pt')
   if (mode === 'spanish-tour') return spanishTour
   if (mode === 'spanish-variants') return spanishVariants
   if (mode === 'spanish-countries' || mode?.startsWith('spanish-countries:'))

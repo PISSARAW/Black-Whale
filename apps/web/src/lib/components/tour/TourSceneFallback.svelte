@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { arabicWalk, spanishWalk } from '$lib/i18n'
+  import { arabicWalk, portugueseWalk, spanishWalk } from '$lib/i18n'
   interface Actions {
     french: boolean
     mapHref: string
@@ -16,22 +16,26 @@
     {#if unavailable && actions}
       <div class="pointer-events-auto flex flex-wrap justify-center gap-3">
         <button type="button" onclick={actions.onOpenPlan}>
-          {$spanishWalk
-            ? 'Abrir plano'
-            : $arabicWalk
-              ? 'افتح المخطط'
-              : actions.french
-                ? 'Ouvrir le plan'
-                : 'Open plan'}
+          {$portugueseWalk
+            ? 'Abrir planta'
+            : $spanishWalk
+              ? 'Abrir plano'
+              : $arabicWalk
+                ? 'افتح المخطط'
+                : actions.french
+                  ? 'Ouvrir le plan'
+                  : 'Open plan'}
         </button>
         <a href={actions.mapHref}>
-          {$spanishWalk
-            ? 'Volver al mapa'
-            : $arabicWalk
-              ? 'العودة إلى خريطة السفينة'
-              : actions.french
-                ? 'Retour à la carte'
-                : 'Back to ship map'}
+          {$portugueseWalk
+            ? 'Voltar ao mapa'
+            : $spanishWalk
+              ? 'Volver al mapa'
+              : $arabicWalk
+                ? 'العودة إلى خريطة السفينة'
+                : actions.french
+                  ? 'Retour à la carte'
+                  : 'Back to ship map'}
         </a>
       </div>
     {/if}

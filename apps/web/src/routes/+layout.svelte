@@ -17,7 +17,7 @@
   import AmbientToggle from '$lib/audio/AmbientToggle.svelte'
   import LanguageSwitcher from '$lib/i18n/LanguageSwitcher.svelte'
   import SpoilerFilter from '$lib/components/SpoilerFilter.svelte'
-  import { spanishWalk, arabicWalk, link, locale, routePath, t } from '$lib/i18n'
+  import { portugueseWalk, spanishWalk, arabicWalk, link, locale, routePath, t } from '$lib/i18n'
   import { cinemaCopy } from '$lib/cinema/copy'
   import { onMount, tick } from 'svelte'
   import { ambientWasEnabled, startAmbient } from '$lib/audio/ambient'
@@ -114,10 +114,11 @@
     }
   }
 
+  $: localizedWalk = $arabicWalk || $spanishWalk || $portugueseWalk
+
   function handleKeydown(event: KeyboardEvent) {
     if (
-      $spanishWalk ||
-      $arabicWalk ||
+      localizedWalk ||
       event.defaultPrevented ||
       event.repeat ||
       !(event.metaKey || event.ctrlKey)
@@ -150,8 +151,8 @@
 <svelte:window onkeydown={handleKeydown} />
 <Analytics websiteId={data.analyticsWebsiteId} />
 
-{#if $arabicWalk || $spanishWalk}
-  <ArabicShell spanish={$spanishWalk}><slot /></ArabicShell>
+{#if localizedWalk}
+  <ArabicShell portuguese={$portugueseWalk} spanish={$spanishWalk}><slot /></ArabicShell>
 {:else}
   <div class="app-shell">
     <a class="skip-link" href="#main-content">{$t.layout.skipToContent}</a>

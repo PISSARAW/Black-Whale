@@ -1,0 +1,28 @@
+export const labels = {
+  note: 'Reconstrucción no oficial hecha por fans. Las distancias son aproximadas. El entorno 3D puede mostrar detalles posteriores a tu límite de lectura.',
+  preview: 'Vista previa',
+  enter: 'Entrar en 3D',
+  index: 'Índice de fuentes',
+  markdown: 'Guía en Markdown',
+  json: 'Respuestas en JSON',
+  room: 'Preguntas sobre esta sala',
+  share: 'Compartir esta ficha',
+  questions: 'Preguntas',
+  gallery: 'Galería',
+  shareNav: 'Compartir',
+  limit: 'Ajustar límite de lectura',
+  missing: 'Página no disponible',
+  level: 'Nivel',
+  start: 'Elige tu punto de partida',
+  controls: 'Cómo moverte',
+  instructions:
+    'En el ordenador, haz clic en la escena y usa WASD o las flechas. Pulsa M para ver el plano y E en los accesos. En el móvil o celular, usa el mando táctil y desliza para mirar.',
+  ship: '¿Buscas la Ballena Negra?',
+  tips: 'Black Whale 01 es el barco de Kakin. Busca por piso, planta o cubierta en el recorrido. Usa Ctrl + K para buscar por número.',
+  regional: 'Dudas frecuentes en español',
+  credit:
+    'Cita el manga de Yoshihiro Togashi para los hechos de la historia y enlaza el modelo para ilustrar el espacio.',
+  visit: 'Durante la visita',
+  chapter: 'Manga · Capítulo',
+  source: 'Fuente',
+}

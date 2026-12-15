@@ -3,7 +3,7 @@
 
   import { concertLabels } from '$lib/i18n/tour/concert'
 
-  import { arabicWalk, spanishWalk } from '$lib/i18n'
+  import { arabicWalk, portugueseWalk, spanishWalk } from '$lib/i18n'
   import TourConcertAudience from './TourConcertAudience.svelte'
   import { onDestroy, onMount, tick, untrack } from 'svelte'
   import { goto } from '$app/navigation'
@@ -51,7 +51,9 @@
   let restore: PlayerConcertRestore | null = null
   let playRequest = 0
   let transition: ReturnType<typeof setTimeout> | null = null
-  const concertCopy = $derived(concertLabels[$spanishWalk ? 'es' : $arabicWalk ? 'ar' : $locale])
+  const concertCopy = $derived(
+    concertLabels[$portugueseWalk ? 'pt' : $spanishWalk ? 'es' : $arabicWalk ? 'ar' : $locale],
+  )
   const french = $derived($locale === 'fr')
   const inHall = $derived(CONCERT_ROOMS.some((id) => id === navigation.currentSpace?.id))
   const stage = $derived(ship.structures.find(({ id }) => id === 'tier-1-banquet-hall-stage')!)
@@ -266,7 +268,15 @@
   <details class="concert" data-hatsu-pass open>
     <summary
       >{concertCopy.heading}
-      <span>{$spanishWalk ? 'cap. 383' : $arabicWalk ? 'الفصل 383' : 'ch. 383'}</span></summary
+      <span
+        >{$portugueseWalk
+          ? 'cap. 383'
+          : $spanishWalk
+            ? 'cap. 383'
+            : $arabicWalk
+              ? 'الفصل 383'
+              : 'ch. 383'}</span
+      ></summary
     >
     <div class="concert-body">
       {#if performance.playing}

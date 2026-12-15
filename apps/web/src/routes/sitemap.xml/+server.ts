@@ -1,4 +1,10 @@
 import {
+  pages as ptPages,
+  floors as ptFloors,
+  rooms as ptRooms,
+  videos as ptVideos,
+} from '$lib/server/portugueseAtlas/catalog'
+import {
   pages as spanishPages,
   floors,
   rooms,
@@ -148,7 +154,16 @@ const guideUrls = [
   `  <url><loc>${SITE_URL}${galleryPath}</loc></url>`,
   ...videos.map((v) => `  <url><loc>${SITE_URL}${v.path}</loc></url>`),
   `  <url><loc>${SITE_URL}${faqPath}</loc></url>`,
-  ...[...spanishPages, ...floors, ...rooms, ...esVideos].map(
+  ...[
+    ...ptPages,
+    ...ptFloors,
+    ...ptRooms,
+    ...ptVideos,
+    ...spanishPages,
+    ...floors,
+    ...rooms,
+    ...esVideos,
+  ].map(
     (p) =>
       `<url><loc>${SITE_URL}${p.path}</loc>${'image' in p ? `<image:image><image:loc>${SITE_URL}${p.image}</image:loc></image:image>` : ''}</url>`,
   ),
@@ -186,7 +201,11 @@ export const GET: RequestHandler = async () => {
             path: localizePath(path, locale),
           }))
       if (path === '/tour')
-        pages.push({ tag: 'es', path: '/es/tour' }, { tag: 'ar', path: '/ar/tour' })
+        pages.push(
+          { tag: 'pt-BR', path: '/pt-br/tour' },
+          { tag: 'es', path: '/es/tour' },
+          { tag: 'ar', path: '/ar/tour' },
+        )
       const links = translated ? [...pages, { tag: 'x-default', path }] : pages
       const alternates = links
         .map(

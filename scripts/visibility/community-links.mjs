@@ -21,9 +21,9 @@ function destination(value) {
     url.origin !== site ||
     url.username ||
     url.password ||
-    !/^\/(?:ar|es)\/(?:tour\/?$|black-whale(?:\/|$))/.test(url.pathname)
+    !/^\/(?:ar|es|pt-br)\/(?:tour\/?$|black-whale(?:\/|$))/.test(url.pathname)
   )
-    throw Error('Expected an Arabic or Spanish Black Whale URL')
+    throw Error('Expected an Arabic, Portuguese or Spanish Black Whale URL')
   return url.pathname.replace(/\/$/, '')
 }
 function validate(entry) {

@@ -8,14 +8,7 @@ export const credentials = new Map([
 ])
 
 function searchRequest(engine, item, key) {
-  const country =
-    item.locale === 'es'
-      ? (item.country ?? 'ES')
-      : item.locale === 'ar'
-        ? (item.country ?? 'SA')
-        : item.locale === 'fr'
-          ? 'FR'
-          : 'US'
+  const country = item.country ?? { pt: 'BR', es: 'ES', ar: 'SA', fr: 'FR' }[item.locale] ?? 'US'
   const region =
     engine === 'google'
       ? { gl: country.toLowerCase(), hl: item.locale }
@@ -34,6 +27,7 @@ export function requestFor(provider, item, key) {
   const openai = provider === 'openai'
   const instructions = {
     fr: 'Hunter × Hunter, Black Whale. Recherche sur le Web et cite tes sources. ',
+    pt: 'Pesquise na web e responda em português citando as fontes. ',
     es: 'Busca en la web y responde en español citando las fuentes. ',
     ar: 'ابحث على الويب وأجب بالعربية مع ذكر المصادر. ',
     en: 'Hunter × Hunter, Black Whale. Search the web and cite your sources. ',
@@ -160,11 +154,12 @@ export function countryResult(provider, data, marketInfo) {
   if (market !== undefined && market.toLowerCase() !== expected.toLowerCase())
     throw Error('Unexpected search market')
   const site = organic(data)
+  const prefix = locale === 'pt' ? '/pt-br' : '/' + locale
   const tour = organic(
     data,
     (path) =>
-      path.startsWith('/' + locale + '/') &&
-      /^\/(?:tour\/?$|black-whale\/tour(?:\/|$))/.test(path.slice(3)),
+      path.startsWith(prefix + '/') &&
+      /^\/(?:tour\/?$|black-whale\/tour(?:\/|$))/.test(path.slice(prefix.length)),
   )
   return { ...site, tourRank: tour.rank, tourUrl: tour.url, marketEchoed: market !== undefined }
 }

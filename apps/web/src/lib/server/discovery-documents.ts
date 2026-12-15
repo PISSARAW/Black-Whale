@@ -149,13 +149,13 @@ ${links(DISCOVERY_ROUTES.analyses)}
 
 - ${markdownLink(locale === 'fr' ? 'Q&R' : 'Q&A', localizedUrl('/theories/answers.json', locale))}
 - ${markdownLink('JSON-LD', localizedUrl('/theories/graph.jsonld', locale))}
-- ${markdownLink('Markdown', localizedUrl('/theories/sources.md', locale))}
+- ${markdownLink('MD', localizedUrl('/theories/sources.md', locale))}
 - ${markdownLink('JSON', localizedUrl('/theories/catalog.json', locale))}
 - ${markdownLink('RSS', localizedUrl('/theories/feed.xml', locale))}
 
 ## ${labels.experiences}
 
-- ${markdownLink('جولة 3D', absoluteUrl(arabicTourPath))} [ES](/es/llms.txt) [عربي](${indexPath})
+- ${markdownLink('جولة 3D', absoluteUrl(arabicTourPath))} [ES](/es/llms.txt) [PT](/pt-br/llms.txt) [عربي](${indexPath})
 ${labels.island}
 ${tools
   .filter((tool) => !['/', '/abilities#compare', '/greed-island'].includes(tool.path))
@@ -179,7 +179,9 @@ ${links(DISCOVERY_ROUTES.method)}
 - ${markdownLink(labels.full, localizedUrl(FULL_DISCOVERY_PATH, locale))}
 - ${markdownLink(labels.other, localizedUrl(DISCOVERY_PATH, otherLocale))}
 ${markdownDiscoveryLinks(DISCOVERY_ROUTES.feeds, locale, absoluteUrl)}
-`.replace(/^- /gm, '')
+`
+    .replace(/^- /gm, '')
+    .replace(/\n\n/g, '\n')
 }
 
 type Dossier = {
@@ -360,6 +362,7 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
         (path) => localizedUrl(path, locale),
       ),
       [
+        markdownLink('Visita 3D em português', absoluteUrl('/pt-br/llms.txt')),
         markdownLink('Visita 3D en español', absoluteUrl('/es/llms.txt')),
         '## طوابق الحوت الأسود وأماكن الجولة ثلاثية الأبعاد',
         markdownLink('فهرس الجولة بالعربية', absoluteUrl(indexPath)),

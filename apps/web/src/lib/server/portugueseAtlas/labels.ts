@@ -1,0 +1,28 @@
+export const labels = {
+  note: 'Reconstrução não oficial feita por fãs. As distâncias são aproximadas. O ambiente 3D pode mostrar detalhes além do seu limite de leitura.',
+  preview: 'Prévia',
+  enter: 'Entrar em 3D',
+  index: 'Índice de fontes',
+  markdown: 'Guia em Markdown',
+  json: 'Respostas em JSON',
+  room: 'Perguntas sobre esta sala',
+  share: 'Compartilhar esta página',
+  questions: 'Perguntas',
+  gallery: 'Galeria',
+  shareNav: 'Compartilhar',
+  limit: 'Ajustar limite de leitura',
+  missing: 'Página indisponível',
+  level: 'Nível',
+  start: 'Escolha onde começar',
+  controls: 'Como se movimentar',
+  instructions:
+    'No computador, clique na cena e use WASD ou as setas. Pressione M para abrir a planta e E nas passagens. No celular, use o controle de toque e deslize para olhar ao redor.',
+  ship: 'Procurando a Baleia Negra?',
+  tips: 'Black Whale 01 é o navio de Kakin. Procure por andar, piso ou convés. Use Ctrl + K para pesquisar pelo número da cabine.',
+  regional: 'Perguntas do Brasil e de Portugal',
+  credit:
+    'Cite o mangá de Yoshihiro Togashi para os fatos da história e indique o link do modelo para ilustrar o espaço.',
+  visit: 'Durante a visita',
+  chapter: 'Mangá · Capítulo',
+  source: 'Fonte',
+}

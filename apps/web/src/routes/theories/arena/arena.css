@@ -38,8 +38,7 @@
     letter-spacing: 0.04em;
   }
   & form,
-  .pair,
-  .network {
+  .pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
@@ -107,56 +106,6 @@
   .scene .pair {
     margin-top: 0.8rem;
   }
-  .network {
-    margin-top: 1.4rem;
-    align-items: center;
-    gap: 3rem;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  }
-  .network strong,
-  .network a {
-    display: block;
-    position: relative;
-    padding: 0.9rem;
-    border: 1px solid var(--line);
-    border-radius: 0.55rem;
-    text-decoration: none;
-  }
-  .network a {
-    margin: 0.7rem 0;
-    color: inherit;
-  }
-  .network strong,
-  .network a[aria-current],
-  .network a:hover {
-    border-color: var(--gold);
-    background: #b4945012;
-  }
-  .network div:has(a) {
-    position: relative;
-  }
-  .network div:has(a)::before,
-  .network a::before,
-  .network strong::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    width: 1.5rem;
-    border-top: 1px solid var(--gold);
-  }
-  .network a::before {
-    right: 100%;
-  }
-  .network strong::after {
-    left: 100%;
-  }
-  .network div:has(a)::before {
-    left: -1.5rem;
-    top: 0;
-    bottom: 0;
-    width: 0;
-    border-left: 1px solid var(--gold);
-  }
   @media (max-width: 760px) {
     & form {
       grid-template-columns: minmax(0, 1fr) auto;
@@ -168,20 +117,6 @@
     .pair {
       grid-template-columns: 1fr;
       gap: 0.5rem;
-    }
-    .network {
-      gap: 1.5rem;
-      grid-template-columns: 1fr;
-    }
-    .network div {
-      margin-left: 2.4rem;
-    }
-    .network strong::after {
-      top: 100%;
-      left: 0.9rem;
-      height: 1.55rem;
-      width: 0;
-      border-left: 1px solid var(--gold);
     }
   }
 }

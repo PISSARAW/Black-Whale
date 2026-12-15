@@ -119,6 +119,11 @@
     <a href={$localLink('/theories/arena' + chapter + '&a=' + data.entry.id)}
       >{fr ? 'Comparer cette théorie' : 'Compare this theory'} →</a
     >
+    <a
+      class="explore"
+      href={$localLink('/theories/arena' + chapter + '&a=' + data.entry.id + '#graph')}
+      >{fr ? 'Explorer le graphe' : 'Explore graph'} →</a
+    >
   </section>
 
   <h2 id="evidence">{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>
@@ -233,6 +238,10 @@
 </article>
 
 <style>
+  .explore {
+    display: block;
+    margin-top: 0.7rem;
+  }
   article {
     max-width: 48rem;
     margin: auto;

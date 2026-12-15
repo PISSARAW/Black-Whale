@@ -3,6 +3,7 @@
   import { link, locale } from '$lib/i18n'
   let { close }: { close: () => void } = $props()
   const apps = [
+    ['/hunter', 'aura', 'Hunter ID', 'Hunter ID'],
     ['/', 'search', 'Search', 'Recherche'],
     ['/journeys', 'compass', 'Journeys', 'Parcours'],
     ['/ship', 'compass', 'Map', 'Carte'],

@@ -791,3 +791,23 @@ model TheoryScan {
   createdAt DateTime @default(now())
   report    String   @default("running")
 }
+
+model Hunter {
+  id        String          @id @default(uuid())
+  keyHash   String          @unique
+  alias     String
+  chapter   Int?
+  favorites String[]        @default([])
+  revision  Int             @default(0)
+  sessions  HunterSession[]
+}
+
+model HunterSession {
+  tokenHash String   @id
+  hunterId  String
+  hunter    Hunter   @relation(fields: [hunterId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@index([hunterId])
+  @@index([expiresAt])
+}

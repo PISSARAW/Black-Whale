@@ -1,10 +1,11 @@
+import { countryReport, countryMarkdown } from './arabic-countries.mjs'
 import { appendFileSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { setTimeout as wait } from 'node:timers/promises'
 import { panel, audit } from './catalog.mjs'
 import { campaign } from './theories.mjs'
 import { score } from './score.mjs'
-import { credentials, requestFor, parseResponse } from './providers.mjs'
+import { credentials, requestFor, parseResponse, countryResult } from './providers.mjs'
 
 export function plan(env, items = panel) {
   const providers = [...new Set((env.VISIBILITY_PROVIDERS ?? '').split(',').map((p) => p.trim()))]
@@ -12,6 +13,11 @@ export function plan(env, items = panel) {
     if (!credentials.has(name)) throw Error('Select google, bing, openai or perplexity')
     if (!env[credentials.get(name)]?.trim()) throw Error('Missing ' + credentials.get(name))
   }
+  if (
+    items[0]?.topic === 'arabic-countries' &&
+    providers.some((p) => !['google', 'bing'].includes(p))
+  )
+    throw Error('Arabic country rankings require google or bing')
   const size = env.VISIBILITY_SAMPLE === 'true' ? Math.min(2, items.length) : items.length
   const cap = Number(env.VISIBILITY_MAX_REQUESTS)
   if (!Number.isSafeInteger(cap) || cap < providers.length * size)
@@ -20,7 +26,7 @@ export function plan(env, items = panel) {
 }
 
 // Never serialise a request, response body or transport error. SerpApi uses a query credential.
-async function measure(request, provider, { fetcher, target }) {
+async function measure(request, provider, { fetcher, target, country }) {
   try {
     const res = await fetcher(request.url, {
       ...request.init,
@@ -29,7 +35,10 @@ async function measure(request, provider, { fetcher, target }) {
     })
     if (!res.ok) return { error: 'HTTP ' + res.status }
     try {
-      return parseResponse(provider, await res.json(), target)
+      const data = await res.json()
+      return country
+        ? countryResult(provider, data, country)
+        : parseResponse(provider, data, target)
     } catch {
       return { error: 'invalid-or-incomplete-response' }
     }
@@ -38,16 +47,20 @@ async function measure(request, provider, { fetcher, target }) {
   }
 }
 
+function measurementOptions(item, fetcher) {
+  return {
+    fetcher,
+    country: item.topic === 'arabic-countries' ? item.country : undefined,
+    target: item.topic === 'creators' || item.topic === 'theories' ? item.target : undefined,
+  }
+}
 async function worker(provider, context, options) {
   const { items, rows, failures, date } = context
   let consecutive = 0
   const key = options.env[credentials.get(provider)].trim()
   for (const item of items) {
     const request = requestFor(provider, item, key)
-    const result = await measure(request, provider, {
-      fetcher: options.fetcher,
-      target: item.topic === 'creators' || item.topic === 'theories' ? item.target : undefined,
-    })
+    const result = await measure(request, provider, measurementOptions(item, options.fetcher))
     if (result.error) {
       failures.push({ id: item.id, provider, error: result.error })
       consecutive++
@@ -143,13 +156,22 @@ async function main() {
     save('observations', state.rows)
     save('failures', state.failures)
   }
-  const items = await campaign(process.env.VISIBILITY_PANEL, fetch)
+  const items = await campaign(
+    process.env.VISIBILITY_PANEL,
+    fetch,
+    process.env.VISIBILITY_COUNTRIES,
+  )
   const state = await collect({ items, env: process.env, fetcher: fetch, delay: 1000, checkpoint })
   const summary = report(state)
   save('summary', summary)
   save('panel', state.items)
+  const countries = state.items[0]?.topic === 'arabic-countries' ? countryReport(state) : null
+  if (countries) save('arabic-countries', countries)
   if (process.env.GITHUB_STEP_SUMMARY)
-    appendFileSync(process.env.GITHUB_STEP_SUMMARY, markdown(summary))
+    appendFileSync(
+      process.env.GITHUB_STEP_SUMMARY,
+      countries ? countryMarkdown(countries) : markdown(summary),
+    )
   const { groups: _groups, ...totals } = summary
   console.log(JSON.stringify(totals))
   if (summary.observed !== summary.planned) process.exitCode = 1

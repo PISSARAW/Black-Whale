@@ -31,21 +31,31 @@ function validate(row, targets) {
     throw Error('Expected a reviewed citation or explicit absence')
 }
 
+function targetCount(items, target, kind) {
+  return items.filter(
+    (t) =>
+      t.locale === target.locale &&
+      t.topic === target.topic &&
+      (kind !== 'search' || t.country === target.country),
+  ).length
+}
 export function score(rows, items = panel) {
   const targets = new Map(items.map((item) => [item.id, item]))
   const groups = new Map()
   const seen = new Set()
   for (const row of rows) {
     validate(row, targets)
-    const { topic, locale } = targets.get(row.id)
+    const target = targets.get(row.id)
+    const { topic, locale } = target
     const key = { date: row.date, service: row.service.trim(), kind: row.kind, topic, locale }
     const groupId = JSON.stringify(key)
     const sample = JSON.stringify([groupId, row.id])
     if (seen.has(sample)) throw Error('Duplicate observation ' + row.id)
     seen.add(sample)
+    if (topic === 'arabic-countries' && !row.marketEchoed) continue
     const group = groups.get(groupId) ?? {
       ...key,
-      targets: items.filter((t) => t.locale === locale && t.topic === topic).length,
+      targets: targetCount(items, target, row.kind),
       observed: 0,
       ...(row.kind === 'search'
         ? { first: 0, top10: 0 }

@@ -1,3 +1,4 @@
+import { countryPanel } from './arabic-countries.mjs'
 import { arabicTour, arabicVariants } from './arabic-tour.mjs'
 import { latest, panel, site } from './catalog.mjs'
 
@@ -63,7 +64,10 @@ function targets(data, locale) {
   return [...creators, ...theories]
 }
 
-export async function campaign(mode, fetcher) {
+export async function campaign(mode, fetcher, countries) {
+  if (mode === 'arabic-countries') return countryPanel(countries)
+  if (mode?.startsWith('arabic-countries:'))
+    return countryPanel(mode.slice('arabic-countries:'.length))
   if (mode === 'arabic-tour') return arabicTour
   if (mode === 'arabic-variants') return arabicVariants
   if (!mode || mode === 'questions') return panel

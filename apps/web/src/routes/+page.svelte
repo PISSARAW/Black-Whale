@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tools } from '$lib/guide/tools'
   import { warPages } from '$lib/war/pages'
   import SearchBox from '$lib/search/SearchBox.svelte'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
@@ -49,6 +50,21 @@
       title: entry.title[$locale],
       copy: entry.description[$locale],
     })),
+    ...tools
+      .filter((tool) => tool.path !== '/')
+      .map((tool) => ({
+        href: tool.path,
+        title: tool[$locale][0],
+        copy: tool[$locale][1],
+      })),
+    {
+      href: '/guide#tools',
+      title: $locale === 'fr' ? 'Guide des outils' : 'Tool guide',
+      copy:
+        $locale === 'fr'
+          ? 'Choisissez un outil pour chercher, comparer ou simuler.'
+          : 'Choose a tool to search, compare or simulate.',
+    },
     ...(PUBLIC_FEATURES.perspectives
       ? [{ href: '/perspectives', ...$t.home.dossiers.perspectives }]
       : []),

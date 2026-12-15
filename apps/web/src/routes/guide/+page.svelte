@@ -1,17 +1,19 @@
 <script lang="ts">
+  import { tools } from '$lib/guide/tools'
   import Seo from '$lib/components/Seo.svelte'
   import FightNenGuide from '$lib/components/fighting/FightNenGuide.svelte'
   import { chapterTime } from '$lib/cinema/youtube'
   import { guideCopy } from '$lib/guide/copy'
   import { link, locale, t } from '$lib/i18n'
   import { GUIDE_PATH, guideLabel } from '$lib/seo/discovery'
-  import { breadcrumbSchema } from '$lib/seo/schema'
+  import { breadcrumbSchema, collectionSchema } from '$lib/seo/schema'
   import { MORENA_MODE_CHAPTER, TOUR_MODE_PATHS } from '$lib/tour/modePaths'
   import type { PageData } from './$types'
 
   let { data }: { data: PageData } = $props()
   let copy = $derived(guideCopy[$locale])
   let contents = $derived([
+    ['tools', $locale === 'fr' ? 'Outils' : 'Tools'],
     ['ship', copy.map],
     ['tour', copy.tour],
     ['tour-modes', copy.modes],
@@ -37,10 +39,18 @@
 <Seo
   title={guideLabel[$locale]}
   description={copy.summary}
-  jsonLd={breadcrumbSchema([
-    { name: $t.common.home, path: $link('/') },
-    { name: guideLabel[$locale], path: $link(GUIDE_PATH) },
-  ])}
+  jsonLd={[
+    collectionSchema({
+      name: guideLabel[$locale],
+      path: $link(GUIDE_PATH),
+      description: copy.summary,
+      items: tools.map((tool) => ({ name: tool[$locale][0], path: $link(tool.path) })),
+    }),
+    breadcrumbSchema([
+      { name: $t.common.home, path: $link('/') },
+      { name: guideLabel[$locale], path: $link(GUIDE_PATH) },
+    ]),
+  ]}
 />
 
 <article class="guide">
@@ -58,6 +68,13 @@
   </nav>
 
   {#if !data.catalogues}<p class="limit">{copy.readerLimit}</p>{/if}
+
+  <section id="tools">
+    <h2>{$locale === 'fr' ? 'Quel outil utiliser ?' : 'Which tool should I use?'}</h2>
+    {#each tools as tool (tool.path)}
+      <p><a href={$link(tool.path)}>{tool[$locale][0]}</a> · {tool[$locale][1]}</p>
+    {/each}
+  </section>
 
   <section id="ship">
     <h2><a href={$link('/ship')}>{copy.map}</a></h2>

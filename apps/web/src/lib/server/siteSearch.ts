@@ -53,7 +53,8 @@ function resolvedIntent(
 }
 function resolvedMatch(visible: SearchDocument[], query: string) {
   const exact = visible.find((doc) => exactTitle(doc, query))
-  if (exact) return exact.id.startsWith('question:') ? 'literal' : 'exact'
+  if (exact)
+    return exact.id.startsWith('question:') || exact.id.startsWith('page:') ? 'literal' : 'exact'
   return visible.some((doc) => partialAlias(doc, query)) ? 'literal' : 'none'
 }
 

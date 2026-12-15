@@ -1,4 +1,5 @@
 <script lang="ts">
+  import AbilityComparison from './AbilityComparison.svelte'
   import type { PageData } from './$types'
   import { hatsuById } from '$lib/nen/hatsuRegistry.js'
   import Seo from '$lib/components/Seo.svelte'
@@ -81,6 +82,10 @@
     <h1>{$t.abilities.title}</h1>
     <p>{$t.abilities.subtitle}</p>
   </header>
+
+  {#key data.spoilerLimit}
+    <AbilityComparison {abilities} capped={data.spoilerLimit !== null} />
+  {/key}
 
   <section class="catalogue-tools" aria-label={$t.abilities.title}>
     <label class="search">

@@ -129,9 +129,12 @@ Browse the [ability archive](https://exploreblackwhale.com/abilities) for Nen us
 
 [![The Nen ability archive](.github/assets/abilities.png)](https://exploreblackwhale.com/abilities)
 
-### See the world through one mind
+### Compare evidence and follow the voyage
 
-[`/perspectives/:character`](https://exploreblackwhale.com/perspectives) rebuilds the ship as a single character understands it: confirmed positions, likely positions, last-known positions, and beliefs that have quietly gone stale. [`/compare`](https://exploreblackwhale.com/compare) puts two of them side by side and marks where they disagree.
+- [Theory Arena](https://exploreblackwhale.com/theories/arena) compares two fan theories against shared scenes and objections. The [creator directory](https://exploreblackwhale.com/theories/community) links YouTube creators to their theories and sources.
+- [Compare Nen abilities](https://exploreblackwhale.com/abilities#compare) side by side or inspect beasts, objects and constructs in [NenDex](https://exploreblackwhale.com/nen-archive).
+- [Track passenger movements](https://exploreblackwhale.com/war/movements) by chapter and step through the [ship reconstruction](https://exploreblackwhale.com/reconstruction). Check [who knows what](https://exploreblackwhale.com/war/who-knows-what) before drawing conclusions.
+- [Guide des outils en français](https://exploreblackwhale.com/fr/guide#tools) · Recherche universelle, théories, Nen, déplacements, simulations et démo de Greed Island.
 
 ### Fork the canon
 

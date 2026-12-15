@@ -36,7 +36,7 @@
   <p>{data.intro[$locale]}</p>
   {#if data.characters.length}
     <nav aria-label={fr ? 'Personnages' : 'Characters'}>
-      {#each data.characters as person}
+      {#each data.characters as person (person.path)}
         <a href={$link(person.path + data.suffix)}>{person.name}</a>
       {/each}
     </nav>
@@ -47,7 +47,7 @@
       <label
         >{fr ? 'Première piste' : 'First theory'}
         <select name="a" bind:value={first}>
-          {#each data.cards as card}
+          {#each data.cards as card (card.id)}
             <option value={card.id}>{card.title[$locale]} · {card.author}</option>
           {/each}
         </select>
@@ -55,7 +55,7 @@
       <label
         >{fr ? 'Seconde piste' : 'Second theory'}
         <select name="b" bind:value={second}>
-          {#each data.cards as card}
+          {#each data.cards as card (card.id)}
             <option value={card.id}>{card.title[$locale]} · {card.author}</option>
           {/each}
         </select>
@@ -73,7 +73,7 @@
       ? 'Ces hypothèses de fans peuvent se compléter ou se contredire. Le score éditorial mesure les indices disponibles à ce chapitre. Il ne donne pas une probabilité.'
       : 'Fan theories can overlap or contradict each other. The editorial score reflects the evidence available at this chapter. It is not a probability.'}
   </p>
-  {#each data.cards as card}
+  {#each data.cards as card (card.id)}
     <article>
       <small
         >{verdicts[card.verdict][$locale]}{#if card.score !== null}
@@ -85,7 +85,7 @@
       <p>{card.summary[$locale]}</p>
       {#if card.references.length}
         <nav aria-label={fr ? 'Chapitres cités' : 'Referenced chapters'}>
-          {#each card.references as ref}
+          {#each card.references as ref (ref.href)}
             <a href={$link(ref.href)}>Ch. {ref.number}</a>
           {/each}
         </nav>

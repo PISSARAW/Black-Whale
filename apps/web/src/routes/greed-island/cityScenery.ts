@@ -143,6 +143,10 @@ function buildLandmarks(city: CityId, add: PlaceBox, obstacles: Footprint[]) {
   }
   add({ x: 0, z: gate, y: 12, w: 25, h: 2.8, d: 3 }, 0x775263)
 
+  buildPlaza(city, add, obstacles)
+}
+
+function buildPlaza(city: CityId, add: PlaceBox, obstacles: Footprint[]) {
   if (city === 'antokiba') {
     add({ x: 0, z: -35, y: 0.18, w: 42, h: 0.18, d: 36 }, 0xd9c298)
     for (const x of [-21, 21]) {
@@ -160,19 +164,16 @@ function buildLandmarks(city: CityId, add: PlaceBox, obstacles: Footprint[]) {
   }
 }
 
-function buildBlock({
-  city,
-  x,
-  z,
-  add,
-  obstacles,
-}: {
+interface Block {
   city: CityId
   x: number
   z: number
   add: PlaceBox
   obstacles: Footprint[]
-}) {
+}
+
+function buildBlock(block: Block) {
+  const { city, x, z, add } = block
   const central = Math.abs(x) < blockSize && Math.abs(z) < blockSize
   const seed = Math.abs(Math.round(x * 13 + z * 37 + x * z)) / 5
   const style = districtStyle(city, x, z)
@@ -183,15 +184,28 @@ function buildBlock({
     { x, z, y: 0.05, w: width, h: 0.1, d: width },
     central ? 0xcbb38f : park ? 0x889d71 : looks[style].ground,
   )
-  if (central) {
-    const footprint = { x: x * 1.35, z: z * 1.35, w: 22, d: 18 }
-    const h = city === 'antokiba' ? 7 : 12
-    if (occupiedByBuilding(city, footprint.x, footprint.z)) return
-    obstacles.push(footprint)
-    add({ ...footprint, y: h / 2, h }, city === 'antokiba' ? 0xe3c499 : 0xb67e9a)
-    add({ ...footprint, y: h + 1, h: 2 }, city === 'antokiba' ? 0x995648 : 0x64406b)
-    return
-  }
+  if (central) return buildCentralBlock(block)
+  buildLots(block, { park, square, style, seed })
+}
+
+function buildCentralBlock({ x, z, city, add, obstacles }: Block) {
+  const footprint = { x: x * 1.35, z: z * 1.35, w: 22, d: 18 }
+  const h = city === 'antokiba' ? 7 : 12
+  if (occupiedByBuilding(city, footprint.x, footprint.z)) return
+  obstacles.push(footprint)
+  add({ ...footprint, y: h / 2, h }, city === 'antokiba' ? 0xe3c499 : 0xb67e9a)
+  add({ ...footprint, y: h + 1, h: 2 }, city === 'antokiba' ? 0x995648 : 0x64406b)
+}
+
+function buildLots(
+  { x, z, city, add, obstacles }: Block,
+  {
+    park,
+    square,
+    style,
+    seed,
+  }: { park: boolean; square: boolean; style: DistrictStyle; seed: number },
+) {
   for (const [ox, oz] of [
     [-21, -21],
     [21, -21],

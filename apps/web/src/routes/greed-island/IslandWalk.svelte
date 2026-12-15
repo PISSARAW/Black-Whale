@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { SvelteSet } from 'svelte/reactivity'
   import { onMount } from 'svelte'
   import { Color, Fog, PerspectiveCamera, Scene, WebGLRenderer } from 'three'
   import { sceneKeyIsForElsewhere } from '$lib/tour/sceneInput'
@@ -26,7 +27,7 @@
 
   let canvas: HTMLCanvasElement
   let fallback = $state(false)
-  const keys = new Set<string>()
+  const keys = new SvelteSet<string>()
   const movement = new Set(['ArrowUp', 'ArrowDown', 'KeyW', 'KeyZ', 'KeyS'])
 
   function keydown(event: KeyboardEvent) {

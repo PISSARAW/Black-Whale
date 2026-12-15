@@ -128,13 +128,18 @@ export const creatorSource: RequestHandler = async ({ url, cookies, params }) =>
   return document(ctx, page, lines)
 }
 
+function visibleTheory(path: string, chapter: number) {
+  const theory = theories.find((t) => theoryPath(t.id) === path)
+  const row = theory && registryAt([theory], chapter)[0]
+  if (!row) error(404, 'Theory unavailable')
+  return row
+}
+
 export const theorySource: RequestHandler = async ({ url, cookies, params }) => {
   const ctx = await publicationContext(url, cookies)
   const { locale, chapter, link } = ctx
   const path = '/theories/' + params.slug
-  const theory = theories.find((t) => theoryPath(t.id) === path)
-  const row = theory && registryAt([theory], chapter)[0]
-  if (!row) error(404, 'Theory unavailable')
+  const row = visibleTheory(path, chapter)
   const { id, current, previous } = row
   const source = current.sources[0]
   const profile = '/theories/creators/' + creatorSlug(source)

@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1397
+Fichiers : 1450
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -11,6 +11,24 @@ Fichiers : 1397
 ## `apps/admin/src/lib/server/analytics.test.ts`
 
 - private dashboard > shares one server-side login and aggregates activity without sending credentials to reads
+
+## `apps/admin/src/lib/server/discovery/analysis.test.ts`
+
+- Grounded theory drafts > uses the reading horizon and only credited events
+
+## `apps/admin/src/lib/server/discovery/full.test.ts`
+
+- Authorized sources > decodes captions and covers the entire bounded input with overlaps
+- Actor evidence > keeps knowledge separate from future or foreign reports
+- Multi-pass verification > reuses dossiers, deduplicates quotes and never scores comparisons twice
+
+## `apps/admin/src/lib/server/discovery/queue.test.ts`
+
+- Private theory inbox > skips the network when another worker owns the slot
+
+## `apps/admin/src/lib/server/discovery/sources.test.ts`
+
+- Editorial discovery > ignores incomplete credentials
 
 ## `apps/admin/src/lib/server/rate-limit.test.ts`
 
@@ -259,6 +277,14 @@ Fichiers : 1397
 
 - cinema YouTube synchronization > uses the verified public releases without an API key
 
+## `apps/web/src/lib/cinema/social.test.ts`
+
+- Social recommendations > keeps X behind the chapter of the discussion and links to the localized thread
+
+## `apps/web/src/lib/cinema/transcript.server.test.ts`
+
+- Cinema subtitles > preserves every timecode across both language tracks
+
 ## `apps/web/src/lib/combat/airMovement.test.ts`
 
 - Arena airborne movement > launches, drifts in the take-off direction and lands deterministically
@@ -319,6 +345,10 @@ Fichiers : 1397
 ## `apps/web/src/lib/combat/ryu.test.ts`
 
 - detailed Ryu distribution > conserves aura while exposing unguarded zones
+
+## `apps/web/src/lib/components/SocialLinks.test.ts`
+
+- Explore Black Whale profiles > keeps GitHub and all three networks on the publisher
 
 ## `apps/web/src/lib/components/home/bungeeSimulation.test.ts`
 
@@ -2271,6 +2301,10 @@ Fichiers : 1397
 
 - Bloody Mary material and capture panel > discloses the wound, own blood, finite bags, physical travel and duel resistance before commands
 
+## `apps/web/src/lib/guide/tools.test.ts`
+
+- public tools > indexes each tool exactly once and keeps the demo under games
+
 ## `apps/web/src/lib/hunt/arena.test.ts`
 
 - the arena > is the eight rooms of Tserriednich’s apartment
@@ -2958,6 +2992,14 @@ Fichiers : 1397
 
 - canon co-presence > finds characters shown in the same atomic scene
 
+## `apps/web/src/lib/server/community/identity.test.ts`
+
+- editorial creator directory > resolves aliases only on the credited platform and after publication
+
+## `apps/web/src/lib/server/community/profiles.test.ts`
+
+- public creator pages > keeps distinct platforms and non-Latin handles separate
+
 ## `apps/web/src/lib/server/compare-selection.test.ts`
 
 - resolveComparisonSelection > defaults a bare URL to the latest event and the first two characters
@@ -3055,6 +3097,81 @@ Fichiers : 1397
 ## `apps/web/src/lib/server/stateSocial.test.ts`
 
 - social evidence on board > links all six kinds to real subjects, bilingual labels and unique event pages
+
+## `apps/web/src/lib/server/theories/answers.test.ts`
+
+- Citable answers > preserves chapter bounds in both the payload and fragment URLs
+
+## `apps/web/src/lib/server/theories/arena.test.ts`
+
+- Theory Arena > distinguishes a denial from two lineage proposals that can coexist
+- Theory Arena > distinguishes incompatible locations, complements and common actors
+
+## `apps/web/src/lib/server/theories/backtest.test.ts`
+
+- Chapter prediction audit > excludes the outcome chapter and never converts an abstention to a 50
+
+## `apps/web/src/lib/server/theories/connections.test.ts`
+
+- reciprocal theory links > links all visible actors, techniques, chapters and cited events back exactly once
+- reciprocal theory links > includes additional chapters and keeps editorial subjects separate from evidence
+
+## `apps/web/src/lib/server/theories/discovery.test.ts`
+
+- Theory discovery > paginates without dropping or repeating entries
+- Theory discovery > distinguishes text matches from dossier membership
+
+## `apps/web/src/lib/server/theories/documents.test.ts`
+
+- public theory documents > serves a unique document for each theory in each language
+
+## `apps/web/src/lib/server/theories/editionAnswers.test.ts`
+
+- International citations > exposes the same twelve feeds in all languages and preserves historical limits
+
+## `apps/web/src/lib/server/theories/editions.test.ts`
+
+- Short theory editions > covers every revision exactly once in each language
+
+## `apps/web/src/lib/server/theories/fans.test.ts`
+
+- Black Whale fan import > keeps stable references for all 84 claims, including shared sources
+
+## `apps/web/src/lib/server/theories/history.test.ts`
+
+- theory prerequisites > propagates the lowest bound through a diamond without adding duplicate weight
+- chapter replay > retains the first score and explains the change without disclosing it early
+
+## `apps/web/src/lib/server/theories/international.test.ts`
+
+- International video archive > indexes distinct publications with stable channel links
+
+## `apps/web/src/lib/server/theories/mysteries.test.ts`
+
+- Black Whale mysteries > resolves every comparison and links back from each theory
+- Black Whale mysteries > hides unreleased mysteries and excludes future alternatives and chapters
+
+## `apps/web/src/lib/server/theories/plausibility.test.ts`
+
+- plausibility > reserves an empty score for insufficient evidence
+- visible dossiers > uses the positions at the scene and withholds the later objection entirely
+
+## `apps/web/src/lib/server/theories/registry.test.ts`
+
+- fan theory registry > filters before search, count, attribution and version history
+
+## `apps/web/src/lib/server/theories/shareCards.test.ts`
+
+- public share assets > renders every public revision and creator in both locales
+- public share assets > keeps verdicts, scores and changes out of both share formats
+
+## `apps/web/src/lib/server/theories/sourceDocuments.test.ts`
+
+- Citable Markdown > preserves the stricter reading cap across links and gates individual documents
+
+## `apps/web/src/lib/server/theoryContext.test.ts`
+
+- theory evidence > keeps individual knowledge distinct from the reader and other actors
 
 ## `apps/web/src/lib/server/tourSearch.test.ts`
 
@@ -4255,6 +4372,10 @@ Fichiers : 1397
 
 - investigation case spoiler boundary > opens a case when the reader reached its required chapter
 
+## `apps/web/src/routes/results/page.server.test.ts`
+
+- submitted home search > interprets a natural-language request without a question mark
+
 ## `apps/web/src/routes/search/server.test.ts`
 
 - global search boundary > takes the cap from the HttpOnly cookie, ignoring body and query claims
@@ -4279,6 +4400,10 @@ Fichiers : 1397
 ## `apps/web/src/routes/spoiler-limit/spoiler-limit.test.ts`
 
 - POST /spoiler-limit > stores the cap the reader submitted
+
+## `apps/web/src/routes/theories/scoreHistory.test.ts`
+
+- Score history > retains zero, clips future changes and leaves unscored gaps
 
 ## `apps/web/ui-tests/fighting-hisoka-machi-video/demo.test.ts`
 

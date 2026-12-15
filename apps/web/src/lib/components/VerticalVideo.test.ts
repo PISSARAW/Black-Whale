@@ -7,17 +7,14 @@ import HomeEntrances from './home/HomeEntrances.svelte'
 import TikTok from '../../routes/tiktok/+page.svelte'
 import Shorts from '../../routes/shorts/+page.svelte'
 import { GET } from '../../routes/tiktok/profile/+server'
-import type { PageData } from '../../routes/tiktok/$types'
+import { layoutFixture } from './layoutFixture'
 import { visibleShorts } from '../cinema/shorts'
 
 vi.mock('$app/stores', async () => ({ page: (await import('svelte/store')).writable() }))
 
 function visit(path: string, limit: number | null = null) {
   const url = new URL(path, 'https://exploreblackwhale.com')
-  const data = {
-    spoilerFilter: { limit, chapters: { first: 340, last: 420 } },
-    localizedContent: {},
-  } as PageData
+  const data = layoutFixture(limit)
   ;(page as unknown as Writable<unknown>).set({ url, data })
   return { props: { data } }
 }

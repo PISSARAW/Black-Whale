@@ -186,11 +186,14 @@
     resetFightInputs()
     match.begin(state)
     if (!islandDuel && selectedMode === 'versus-rayxie') qwen.setEnabled(true, 'opponent')
-    if (!islandDuel && state.mode !== 'training' && $clashCareer.appearance.intro === 'full') {
-      const dialogue = introDialogue(state)
+    if (!islandDuel) playFightIntro(state)
+    paused = false
+  }
+  function playFightIntro(fight: FightState) {
+    if (fight.mode !== 'training' && $clashCareer.appearance.intro === 'full') {
+      const dialogue = introDialogue(fight)
       if (dialogue) primeIntroSpeech(dialogue, language)
     }
-    paused = false
   }
   function startFight() {
     paused = false

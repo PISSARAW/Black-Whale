@@ -100,25 +100,39 @@ function restoreGonPosition(value: unknown) {
   return Math.max(waypoints.reception, Math.min(waypoints.masadora, value))
 }
 
+function restoreContest(saved: CheckpointData, stage: AntokibaStage) {
+  const monthlyContest = isCalendarContest(stage)
+  const watched = stage === 'tournament' && saved.watched === true
+  return {
+    bookOpen: !monthlyContest && saved.bookOpen === true,
+    round: restoreRound(saved.round),
+    watched,
+    played: watched ? (gestures.find((gesture) => gesture === saved.played) ?? null) : null,
+    contestProgress:
+      monthlyContest && isRecord(saved.contestProgress) ? saved.contestProgress : null,
+  }
+}
+
+function validSave(saved: unknown): saved is CheckpointData & { stage: AntokibaStage } {
+  return isRecord(saved) && isStage(saved.stage) && saveVersions.has(saved.version)
+}
+
 export function readAntokibaSave(): AntokibaSave | null {
   try {
     const raw = localStorage.getItem(storageKey)
     if (raw === null) return null
     const saved: unknown = JSON.parse(raw)
-    if (!isRecord(saved) || !isStage(saved.stage)) return null
-    if (!saveVersions.has(saved.version)) return null
+    if (!validSave(saved)) return null
 
     const spells = restoreSpells(saved.spells)
     const rewards = restoreRewards(saved.rewards)
-    const monthlyContest = isCalendarContest(saved.stage)
     const distance = restoreDistance(saved.stage, saved.distance)
     const city = restoreCityPose(saved.city)
-    const watched = saved.stage === 'tournament' && saved.watched === true
     return {
       stage: saved.stage,
       distance,
       city: city?.city === cityAccess(saved.stage, distance)?.city ? city : null,
-      bookOpen: !monthlyContest && saved.bookOpen === true,
+      ...restoreContest(saved, saved.stage),
       practicedGain: saved.practicedGain === true,
       rewards,
       swordOwned: saved.stage === 'complete' || saved.swordOwned === true,
@@ -136,11 +150,6 @@ export function readAntokibaSave(): AntokibaSave | null {
       magneticTarget: restoreDemoPlayer(saved.magneticTarget),
       gonLastPosition: restoreGonPosition(saved.gonLastPosition),
       paladinNecklaceMaterialized: rewards.january && saved.paladinNecklaceMaterialized === true,
-      round: restoreRound(saved.round),
-      watched,
-      played: watched ? (gestures.find((gesture) => gesture === saved.played) ?? null) : null,
-      contestProgress:
-        monthlyContest && isRecord(saved.contestProgress) ? saved.contestProgress : null,
     }
   } catch {
     return null

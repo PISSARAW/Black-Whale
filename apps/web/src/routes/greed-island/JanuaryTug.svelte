@@ -40,6 +40,10 @@
     turn += 1
     if (position === edge) onWin()
     await tick()
+    focusAfterTurn()
+  }
+
+  function focusAfterTurn() {
     if (position === edge) rewardButton?.focus()
     if (position === -edge) resetButton?.focus()
   }

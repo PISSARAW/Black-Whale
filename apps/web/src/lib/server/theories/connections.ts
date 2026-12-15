@@ -63,6 +63,33 @@ export function archiveLimit(limit: number | undefined, url?: URL) {
   return chapter === undefined ? limit : Math.min(chapter, limit ?? chapter)
 }
 
+function evidenceTargets(
+  entry: ReturnType<typeof registryAt>[number],
+  assessment: ReturnType<typeof historyAt>['assessment'],
+  scenes: ReadonlyMap<string, { chapter: number }>,
+) {
+  const { id } = entry
+  const paths = new Set<string>()
+  const numbers = new Set<number>()
+  const techniques = new Set<string>()
+  if (!entry.previous.length) {
+    for (const [ability, ids] of subjects) if (ids.includes(id)) techniques.add(ability)
+  }
+  for (const claim of assessment.claims) {
+    for (const evidence of claim.evidence) {
+      for (const { href } of [evidence, ...(evidence.links ?? [])]) {
+        const scene = scenes.get(href)
+        if (scene) {
+          paths.add(href)
+          numbers.add(scene.chapter)
+        }
+        if (href.startsWith('/abilities/')) techniques.add(href.slice('/abilities/'.length))
+      }
+    }
+  }
+  return { paths, numbers, techniques }
+}
+
 async function buildConnections(chapter: number) {
   const [history, people, abilities, events] = await Promise.all([
     theoryArchive(),
@@ -82,24 +109,7 @@ async function buildConnections(chapter: number) {
   for (const entry of registryAt(theories, chapter)) {
     const { id, current } = entry
     const { assessment } = historyAt(history, entry, chapter)
-    const paths = new Set<string>()
-    const numbers = new Set<number>()
-    const techniques = new Set<string>()
-    if (!entry.previous.length) {
-      for (const [ability, ids] of subjects) if (ids.includes(id)) techniques.add(ability)
-    }
-    for (const claim of assessment.claims) {
-      for (const evidence of claim.evidence) {
-        for (const { href } of [evidence, ...(evidence.links ?? [])]) {
-          const scene = scenes.get(href)
-          if (scene) {
-            paths.add(href)
-            numbers.add(scene.chapter)
-          }
-          if (href.startsWith('/abilities/')) techniques.add(href.slice('/abilities/'.length))
-        }
-      }
-    }
+    const { paths, numbers, techniques } = evidenceTargets(entry, assessment, scenes)
     const actors = new Set(current.hypotheses.flatMap((h) => h.actors))
     const characters = [...actors].flatMap((actor) => {
       const label = names.get(actor)

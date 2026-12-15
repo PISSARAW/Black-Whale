@@ -78,12 +78,15 @@ export function cityAccess(stage: AntokibaStage, distance: number): CityPose | n
   return null
 }
 
+function finiteCoordinate(n: unknown): n is number {
+  return typeof n === 'number' && Number.isFinite(n)
+}
+
 export function restoreCityPose(value: unknown): CityPose | null {
   if (!value || typeof value !== 'object') return null
   const { city, x, z, yaw, room } = value as Partial<CityPose>
   if (city !== 'antokiba' && city !== 'masadora') return null
-  if (typeof x !== 'number' || typeof z !== 'number' || typeof yaw !== 'number') return null
-  if (![x, z, yaw].every(Number.isFinite)) return null
+  if (!finiteCoordinate(x) || !finiteCoordinate(z) || !finiteCoordinate(yaw)) return null
   const building = restoreBuilding(room, city)
   const { halfWidth, halfDepth } = building
     ? { halfWidth: roomWidth / 2, halfDepth: roomDepth / 2 }

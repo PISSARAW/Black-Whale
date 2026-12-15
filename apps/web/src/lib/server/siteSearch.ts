@@ -58,6 +58,20 @@ function resolvedMatch(visible: SearchDocument[], query: string) {
   return visible.some((doc) => partialAlias(doc, query)) ? 'literal' : 'none'
 }
 
+function searchWindow(
+  documents: SearchDocument[],
+  latestChapter: number,
+  { since, cap }: ReturnType<typeof parseQuestion>,
+) {
+  const visible =
+    since === undefined
+      ? visibleSearchDocuments(documents, effectiveLimit(cap, latestChapter))
+      : visibleSearchDocuments(documents, cap).filter(
+          (doc) => doc.chapter !== null && doc.chapter >= since,
+        )
+  return visible
+}
+
 export function createSiteSearch(ports: {
   catalogue: () => Promise<{ documents: SearchDocument[]; latestChapter: number }>
   interpret: (query: string, locale: Locale) => Promise<SearchIntent | null>
@@ -65,13 +79,8 @@ export function createSiteSearch(ports: {
   return async (context: SearchContext): Promise<SearchResponse> => {
     const { documents, latestChapter } = await ports.catalogue()
     const question = parseQuestion(context.query, context.cap)
-    const { since, cap } = question
-    const visible =
-      since === undefined
-        ? visibleSearchDocuments(documents, effectiveLimit(cap, latestChapter))
-        : visibleSearchDocuments(documents, cap).filter(
-            (doc) => doc.chapter !== null && doc.chapter >= since,
-          )
+    const { since } = question
+    const visible = searchWindow(documents, latestChapter, question)
     const normalized = foldSearch(context.query)
     const match = resolvedMatch(visible, normalized)
     const interpret = context.semantic && match === 'none' && (context.allowInference?.() ?? true)

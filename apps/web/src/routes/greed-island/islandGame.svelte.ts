@@ -25,34 +25,32 @@ import {
   emptyDiscoveryProgress,
   readDiscoveryProgress,
 } from './discoveryProgress'
-import { drawLotteryPrize } from './lottery'
 import {
   accompanimentSpellId,
-  analysisSpellId,
   contactSpellId,
   departureSpellId,
-  visionSpellId,
   drawSpellPack,
   discoverySpells,
-  guideSpellId,
   listSpellId,
-  magneticSpellId,
-  lotterySpellId,
   recycleSpellId,
   returnSpellId,
   type DiscoverySpellId,
-  traceSpellId,
   type SpellId,
 } from './masadora'
 import {
   accompanimentDestinations,
   canDepart,
   magneticDestinations,
-  receptionArrival,
   teleportDestinations,
   type TeleportArrival,
   type TeleportDestination,
 } from './teleport'
+
+function walkDestination(stage: AntokibaStage) {
+  if (stage === 'masadoraTrail') return { name: 'Masadora', limit: waypoints.masadora }
+  if (stage === 'plain') return { name: 'Antokiba', limit: waypoints.town }
+  return { name: 'la place du tournoi', limit: waypoints.square }
+}
 
 export function createIslandGame() {
   let stage = $state<AntokibaStage>('eta')
@@ -77,32 +75,31 @@ export function createIslandGame() {
   let played = $state<Gesture | null>(null)
   let walkButton = $state<HTMLButtonElement>()
   let panel: HTMLElement
-  let onMasadoraTrail = $derived(stage === 'masadoraTrail')
-  let inMasadora = $derived(onMasadoraTrail || stage === 'masadoraShop')
-  let walkTarget = $derived(
-    onMasadoraTrail ? 'Masadora' : stage === 'plain' ? 'Antokiba' : 'la place du tournoi',
-  )
-  let limit = $derived(
-    onMasadoraTrail ? waypoints.masadora : stage === 'plain' ? waypoints.town : waypoints.square,
-  )
-  let walking = $derived(!bookOpen && (stage === 'plain' || stage === 'town' || onMasadoraTrail))
-  let playingCalendarContest = $derived(isCalendarContest(stage))
-  let saveDistance = $derived(Math.floor(distance))
-  let reached = $derived(distance >= limit)
-  let place = $derived(islandPlace(distance))
-  let gonPosition = $derived(travellingWithGon ? distance : discoveryProgress.gonLastPosition)
-  let trace = $derived(traceView(distance, gonPosition, discoveryProgress.traceTarget))
-  let magnetic = $derived(magneticDestinations(stage, distance, gonPosition))
-  let discoveryOffers = $derived(
+  const onMasadoraTrail = $derived(stage === 'masadoraTrail')
+  const inMasadora = $derived(onMasadoraTrail || stage === 'masadoraShop')
+  const destination = $derived(walkDestination(stage))
+  const walkTarget = $derived(destination.name)
+  const limit = $derived(destination.limit)
+  const walking = $derived(!bookOpen && (stage === 'plain' || stage === 'town' || onMasadoraTrail))
+  const playingCalendarContest = $derived(isCalendarContest(stage))
+  const saveDistance = $derived(Math.floor(distance))
+  const reached = $derived(distance >= limit)
+  const place = $derived(islandPlace(distance))
+  const gonPosition = $derived(travellingWithGon ? distance : discoveryProgress.gonLastPosition)
+  const trace = $derived(traceView(distance, gonPosition, discoveryProgress.traceTarget))
+  const magnetic = $derived(magneticDestinations(stage, distance, gonPosition))
+  const discoveryOffers = $derived(
     spellPackBought
       ? discoverySpells.filter(
           (spell) => !discoveryProgress[discoveryResultKeys[spell]] && !spells.includes(spell),
         )
       : [],
   )
-  let canReturnFromMasadora = $derived(inMasadora && place === 'Masadora')
-  let companionDestinations = $derived(swordOwned ? accompanimentDestinations(stage, distance) : [])
-  let canUseDeparture = $derived(!discoveryProgress.departureUsed && canDepart(stage, distance))
+  const canReturnFromMasadora = $derived(inMasadora && place === 'Masadora')
+  const companionDestinations = $derived(
+    swordOwned ? accompanimentDestinations(stage, distance) : [],
+  )
+  const canUseDeparture = $derived(!discoveryProgress.departureUsed && canDepart(stage, distance))
 
   provideContestCheckpoint({
     read: () => contestProgress,

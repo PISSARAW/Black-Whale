@@ -62,19 +62,8 @@ a,small,header{color:#f9cb72}header{letter-spacing:.04em}h1{font-size:clamp(1.6r
 article{background:#201f21;padding:1rem 5%;border:1px solid #695332;border-radius:1rem;margin:1.5rem 0}
 ul{padding:0;list-style:none}li+li{margin-top:1rem}nav{display:flex;flex-wrap:wrap;gap:1rem}a:hover{color:white}`
 
-export async function editionPage(url: URL, cookies: Cookies) {
-  const code = url.pathname.split('/')[1]
-  const path = url.pathname.slice(code.length + 1)
-  const { chapter, latest } = await theoryLimit(url, cookies)
-  const suffix = chapter < latest ? '?chapter=' + chapter : ''
-  const context = editionContext(code, suffix)
-  const { copy, tag, link } = context
-  const rows = editionRows(path, chapter, copy)
-  if (!rows.length) error(404)
-  const answers = editionAnswers(rows, path, context)
-  const canonical = absoluteUrl(url.pathname)
+function pageLabels(rows: Row[], profile: boolean, copy: Copy) {
   const first = rows[0]
-  const profile = path === first.profile
   const author = first.sources[0]
   const heading = profile ? author.author : first.title
   const title = [
@@ -91,6 +80,24 @@ export async function editionPage(url: URL, cookies: Cookies) {
     first.title,
     profile ? rows.length + ' ' + copy.label : author.published,
   ].join(' · ')
+  return { heading, title, description }
+}
+
+export async function editionPage(url: URL, cookies: Cookies) {
+  const code = url.pathname.split('/')[1]
+  const path = url.pathname.slice(code.length + 1)
+  const { chapter, latest } = await theoryLimit(url, cookies)
+  const suffix = chapter < latest ? '?chapter=' + chapter : ''
+  const context = editionContext(code, suffix)
+  const { copy, tag, link } = context
+  const rows = editionRows(path, chapter, copy)
+  if (!rows.length) error(404)
+  const answers = editionAnswers(rows, path, context)
+  const canonical = absoluteUrl(url.pathname)
+  const first = rows[0]
+  const profile = path === first.profile
+  const author = first.sources[0]
+  const { heading, title, description } = pageLabels(rows, profile, copy)
   const schema = {
     '@context': 'https://schema.org',
     '@type': profile ? 'ProfilePage' : 'WebPage',

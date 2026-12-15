@@ -136,6 +136,8 @@
     stepsWereSilenced,
     stopSteps,
   } from '$lib/audio/steps'
+  import { Passage, aimedDoor } from '$lib/tour/passage.svelte'
+  import TourPassage from './TourPassage.svelte'
   import TourSoundControls from './TourSoundControls.svelte'
   import {
     placeThirdPersonCamera,
@@ -423,6 +425,7 @@
   let canvas = $state<HTMLCanvasElement | null>(null)
   let container = $state<HTMLDivElement | null>(null)
   let ready = $state(false)
+  const passage = new Passage()
   let gangwayOccupied = $state(false)
 
   const joystick = tourStick()
@@ -994,16 +997,18 @@
         tierId = space.tierId
       }
 
-      const crossStair = (to: string, arrival?: JumpArrival) => {
+      const crossStair = (to: string, arrival?: JumpArrival, ride?: { link: Link; to: string }) => {
         const origin = currentTierId
         const from = spaceAt(ship.plans.get(origin)!, pointer)?.id ?? ''
         const start = pointer
         const inVision = laplace?.phase === 'vision'
         const arrive = () => {
+          if (ride) passage.arrive()
           goTo(to, arrival)
           stairs.arrived(from, to)
         }
         const valid = () =>
+          (!ride || passage.pending(ride)) &&
           (laplace?.phase === 'vision') === inVision &&
           currentTierId === origin &&
           linkIsOpen(world, from) &&
@@ -3271,6 +3276,14 @@
         if (inputDisabled || (modeKeyboard && event.defaultPrevented)) return
         if (sceneKeyIsForElsewhere(event, canvas)) return
         if (
+          event.code === 'KeyJ' &&
+          !event.repeat &&
+          !event.ctrlKey &&
+          !event.metaKey &&
+          !event.altKey
+        )
+          passage.activate()
+        if (
           onBookShortcut &&
           event.code === 'KeyB' &&
           !event.repeat &&
@@ -3335,7 +3348,7 @@
 
       function takeLink() {
         // Sat at a table, E is not a stairwell: nobody gets up mid-hand.
-        if (seated || !deckTransitions) return
+        if (seated || passage.busy || !deckTransitions) return
         // Marayam's beast is in the doorway, and E is the door: a visitor shut
         // into a room by it does not get told they cannot leave, they get
         // roared at. The refusal is the pure layer's — `arriveInTour` puts
@@ -4023,6 +4036,7 @@
          */
         const walking =
           !inputDisabled &&
+          !passage.busy &&
           !movementDisabled &&
           !arc &&
           !$comfort.jumpOnly &&
@@ -4622,6 +4636,26 @@
                 : null))
             : null
         if (link?.to !== untrack(() => availableLink)?.to) availableLink = link
+        const interactive =
+          !inputDisabled &&
+          !movementDisabled &&
+          !seated &&
+          !modeKeyboard &&
+          !reveal &&
+          (!laplace || laplace.phase === 'idle') &&
+          world.dragon !== standing?.id
+        const crossing = interactive && link && linkIsOpen(world, link.to) ? link : null
+        passage.offer(
+          crossing,
+          interactive
+            ? aimedDoor(visible, { at: pointer, eye, yaw, space: standing?.id ?? null })
+            : null,
+        )
+        const ride = passage.tick(crossing, delta, $reducedMotion)
+        if (ride) {
+          crossStair(ride.to, stairInteractionArrival(ride, { facing: yaw, looking: pitch }), ride)
+          return
+        }
         const stepped = worth.stepped(pointer)
         const turned = worth.turned(yaw)
         const tilted = worth.tilted(pitch)
@@ -4925,6 +4959,7 @@
         hanzoContact?.dispose()
         if (hatsuHoldTimer !== null) window.clearTimeout(hatsuHoldTimer)
         stopAnimating()
+        passage.reset()
         prepareLandings.dispose()
         resize.dispose()
         stopListening()
@@ -4982,6 +5017,7 @@
       // asking twice for the same space works.
       jump = (spaceId: string, arrival?: JumpArrival) => {
         velocity = [0, 0]
+        passage.reset()
         walkingCamera.reset()
         cameraFov.update({ base: $comfort.fov, sprint: 0, enabled: false, delta: 0 })
         goTo(spaceId, arrival)
@@ -5139,6 +5175,7 @@
        See `TourSoundControls`. -->
   {#if ready && !unavailable && gangwayPresentation !== 'cutaway'}
     <TourSoundControls labels={soundLabels} />
+    <TourPassage control={passage} {french} calm={$reducedMotion} />
     {#if availableLink?.link.retractable && !gangwayLockdown}
       <button
         type="button"

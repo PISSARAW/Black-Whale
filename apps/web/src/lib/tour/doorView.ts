@@ -66,6 +66,7 @@ export function buildDoorDetails(options: RoomDetailOptions): DoorGroupWithAnima
       })
     }
     const animatedDoor = createAnimatedDoor({
+      rooms: [door.a, door.b],
       center: [placement.center[0], placement.center[1]],
       floor: placement.floor,
       height: placement.height,

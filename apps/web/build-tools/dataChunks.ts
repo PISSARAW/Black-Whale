@@ -78,7 +78,9 @@ export function dataChunks(): Plugin[] {
       configResolved: configure,
       async resolveId(source, importer) {
         if (source.startsWith(DATA_MODULE)) return source
-        if (!client || !source.endsWith('.json')) return null
+        // SSR runs in the same process as the client build. Keep large catalogues
+        // as JSON strings in both graphs instead of retaining one AST node per field.
+        if (!source.endsWith('.json')) return null
         const resolved = await this.resolve(source, importer, { skipSelf: true })
         if (!resolved || resolved.external) return null
         const raw = await readFile(resolved.id, 'utf8')

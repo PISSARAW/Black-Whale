@@ -8,6 +8,7 @@
       "outputs": [".svelte-kit/**", "dist/**", ".next/**"]
     },
     "@black-whale/web#build": {
+      "passThroughEnv": ["NODE_OPTIONS"],
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*", "$TURBO_ROOT$/data/**/*.json"],
       "outputs": [".svelte-kit/**", "build/**"]

@@ -34,7 +34,7 @@ afterEach(async () => {
   await Promise.all(directories.splice(0).map((path) => rm(path, { recursive: true, force: true })))
 })
 
-async function compile(entry: string) {
+async function compile(entry: string, ssr = false) {
   const directory = await mkdtemp(join(tmpdir(), 'black-whale-bundles-'))
   directories.push(directory)
   await writeFile(join(directory, 'package.json'), '{"type":"module"}')
@@ -46,6 +46,7 @@ async function compile(entry: string) {
     plugins: [...dataChunks(), bundleBudget()],
     logLevel: 'silent',
     build: {
+      ssr,
       write: false,
       minify: 'esbuild',
       rollupOptions: {
@@ -56,7 +57,11 @@ async function compile(entry: string) {
         onwarn: (warning) => {
           if (warning.code !== 'EMPTY_BUNDLE') warnings.push(warning.message)
         },
-        output: { format: 'es', manualChunks, onlyExplicitManualChunks: true },
+        output: {
+          format: 'es',
+          manualChunks: ssr ? undefined : manualChunks,
+          onlyExplicitManualChunks: true,
+        },
       },
     },
   })
@@ -200,6 +205,20 @@ describe('production bundle partitioning', () => {
     await expect(
       compile(`export const payload = ${JSON.stringify('x'.repeat(510_000))}`),
     ).rejects.toThrow('500 kB JavaScript budget')
+  })
+  it('keeps large SSR data compact and preserves named export identity', async () => {
+    const blueprint = resolve('../../data/ship/blueprint.json')
+    const built = await compile(
+      `export { default as blueprint, spaces } from ${JSON.stringify(blueprint)}`,
+      true,
+    )
+    expect(built.main.code).toContain('JSON.parse(')
+    const actual = await import(
+      /* @vite-ignore */ pathToFileURL(join(built.directory, built.main.fileName)).href
+    )
+    expect(actual.blueprint).toEqual(JSON.parse(await readFile(blueprint, 'utf8')))
+    expect(actual.spaces).toBe(actual.blueprint.spaces)
+    expect(built.warnings).toEqual([])
   })
   it('preserves the full canonical blueprint, translations and generated ability catalogue', async () => {
     const blueprint = resolve('../../data/ship/blueprint.json')

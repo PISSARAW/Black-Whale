@@ -7,10 +7,10 @@ COPY . .
 RUN pnpm install --frozen-lockfile
 RUN pnpm --filter @black-whale/database generate
 RUN pnpm --filter @black-whale/web exec svelte-kit sync
-# The 4 GB production host gives Node an automatic heap of about 2 GB,
-# below Vite's peak for the complete catalogue. This applies only to the
-# builder; the host's swap covers the build peak while the live site stays up.
-RUN NODE_OPTIONS=--max-old-space-size=4096 pnpm turbo build --filter=@black-whale/web
+# Bound V8 separately from native compression, esbuild and Turbo. Total RSS
+# can still exceed 4 GiB, so retain swap on small production hosts.
+ARG WEB_BUILD_HEAP_MIB=3584
+RUN NODE_OPTIONS="--max-old-space-size=${WEB_BUILD_HEAP_MIB}" pnpm turbo build --filter=@black-whale/web
 
 FROM node:20-alpine AS runner
 RUN apk add --no-cache openssl libc6-compat rsvg-convert font-dejavu font-noto-cjk

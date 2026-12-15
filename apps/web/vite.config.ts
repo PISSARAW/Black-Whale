@@ -29,7 +29,11 @@ export default defineConfig(({ isSsrBuild }) => ({
     },
   },
   build: {
+    // The byte budget runs on emitted JS. Avoid a second gzip pass for log output.
+    reportCompressedSize: false,
     rollupOptions: {
+      cache: false,
+      maxParallelFileOps: 32,
       output: {
         manualChunks: isSsrBuild ? undefined : manualChunks,
         onlyExplicitManualChunks: true,
@@ -40,5 +44,19 @@ export default defineConfig(({ isSsrBuild }) => ({
   // html-to-image publishes extensionless ESM imports. Bundle it for SSR so
   // Node never has to resolve those browser-oriented specifiers itself.
   ssr: { noExternal: ['html-to-image'] },
-  plugins: [...dataChunks(), sveltekit(), clientChunks(), bundleBudget()],
+  plugins: [
+    ...dataChunks(),
+    sveltekit(),
+    clientChunks(),
+    bundleBudget(),
+    {
+      name: 'skip-unused-transform-maps',
+      apply: 'build',
+      config(config) {
+        if (!config.build?.sourcemap && config.esbuild !== false) {
+          return { esbuild: { sourcemap: false } }
+        }
+      },
+    },
+  ],
 }))

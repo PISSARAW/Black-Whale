@@ -20,51 +20,63 @@ export const POST: RequestHandler = async ({ request }) => {
     (action !== 'sync' && (typeof op !== 'string' || !uuid.test(op)))
   )
     return failure('Action invalide.', 400)
-  const creating = action === 'create'
-  const entering = creating || action === 'join'
-  const code = creating
-    ? createHash('sha256')
-        .update(op as string)
-        .digest('hex')
-        .slice(0, 10)
-        .toUpperCase()
-    : typeof payload.code === 'string'
-      ? payload.code.trim().toUpperCase()
-      : ''
+  const entryMode = () => {
+    const creating = action === 'create'
+    const entering = creating || action === 'join'
+    return { creating, entering }
+  }
+  const { creating, entering } = entryMode()
+  const roomIdentifier = () => {
+    const code = creating
+      ? createHash('sha256')
+          .update(op as string)
+          .digest('hex')
+          .slice(0, 10)
+          .toUpperCase()
+      : typeof payload.code === 'string'
+        ? payload.code.trim().toUpperCase()
+        : ''
+    return code
+  }
+  const code = roomIdentifier()
   if (!roomCode.test(code)) return failure('Code de salon invalide.', 400)
   try {
     return await withDuoRoom(code, async (existing, save) => {
       const now = Date.now()
       const game = existing ?? (creating ? newDuo() : undefined)
       if (!game) return failure('Salon introuvable.', 404)
-      if (entering) {
+      const enterRoom = async () => {
         const name = typeof payload.name === 'string' ? payload.name.trim().slice(0, 24) : ''
         if (!name) return failure('Saisis ton nom de joueur.', 400)
         let player = game.players.find((person) => person.entry === op)
         if (!player) {
           if (game.players.length >= 2 || (creating && existing))
             return failure('Ce salon est complet.', 409)
-          player = addDuoPlayer(game, name, op as string, now)
+          player = addDuoPlayer(game, name, { entry: op as string, now })
         }
         player.seen = now
         advanceDuo(game, now)
         await save(game)
         const slot = game.players.indexOf(player) as DuoSlot
-        return json({ member: { code, key: player.key }, view: duoView(game, code, slot, now) })
+        return json({ member: { code, key: player.key }, view: duoView(game, code, { slot, now }) })
       }
-      const slot =
-        typeof key === 'string' && uuid.test(key)
-          ? game.players.findIndex((person) => person.key === key)
-          : -1
-      if (slot !== 0 && slot !== 1) return failure('Clé de reprise invalide.', 403)
-      const receipts = game.players[slot].receipts
-      const previous = receipts.find((receipt) => receipt.id === op)
-      const message = previous ? previous.message : actOnDuo(game, slot, payload, now)
-      if (!previous && action !== 'sync' && typeof op === 'string') {
-        game.players[slot].receipts = [...receipts.slice(-31), { id: op, message }]
+      if (entering) return enterRoom()
+      const resumeSession = async () => {
+        const slot =
+          typeof key === 'string' && uuid.test(key)
+            ? game.players.findIndex((person) => person.key === key)
+            : -1
+        if (slot !== 0 && slot !== 1) return failure('Clé de reprise invalide.', 403)
+        const receipts = game.players[slot].receipts
+        const previous = receipts.find((receipt) => receipt.id === op)
+        const message = previous ? previous.message : actOnDuo(game, slot, { payload, now })
+        if (!previous && action !== 'sync' && typeof op === 'string') {
+          game.players[slot].receipts = [...receipts.slice(-31), { id: op, message }]
+        }
+        await save(game)
+        return json({ view: duoView(game, code, { slot, now }), message })
       }
-      await save(game)
-      return json({ view: duoView(game, code, slot, now), message })
+      return resumeSession()
     })
   } catch (error) {
     console.error('Greed Island · sauvegarde du salon à deux', error)

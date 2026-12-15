@@ -144,7 +144,11 @@ export function startForestDuel(book: Book, site: string) {
 export const forestMoves = { ken: 28, ryu: 12, ko: 20 } as const
 export type ForestMove = keyof typeof forestMoves
 
-export function playForestExchange(book: Book, site: string, move: ForestMove, share: number) {
+export function playForestExchange(
+  book: Book,
+  site: string,
+  { move, share }: { move: ForestMove; share: number },
+) {
   if (!forestChallengeAt(book, site) || !forestStake(book)) return ''
   const duel = forestDuel(book)
   if (!duel || duel.exchange >= sorenExchanges.length) return ''
@@ -154,32 +158,35 @@ export function playForestExchange(book: Book, site: string, move: ForestMove, s
     delete book.field.fields[duelField]
     return 'Ton aura ne suffit plus. Soren garde la carte. Tu peux reprendre le duel ou revenir au troc.'
   }
-  type Zone = 'rightArm' | 'torso'
-  const controls: Record<ForestMove, NenTechniqueAction<Zone>> = {
-    ken: { type: 'KEN', on: true },
-    ryu: { type: 'RYU', distribution: { rightArm: share, torso: 100 - share } },
-    ko: { type: 'KO', zone: 'rightArm' },
+  const resolveExchange = () => {
+    type Zone = 'rightArm' | 'torso'
+    const controls: Record<ForestMove, NenTechniqueAction<Zone>> = {
+      ken: { type: 'KEN', on: true },
+      ryu: { type: 'RYU', distribution: { rightArm: share, torso: 100 - share } },
+      ko: { type: 'KO', zone: 'rightArm' },
+    }
+    const { state } = transitionNen(createNenTechniqueState<Zone>(), controls[move])
+    const arm = nenDefenceFactor(state, 'rightArm')
+    const torso = nenDefenceFactor(state, 'torso')
+    const success =
+      duel.exchange === 0
+        ? Math.min(arm, torso) >= 0.9
+        : duel.exchange === 1
+          ? arm >= 0.88 && move !== 'ko'
+          : state.ko === 'rightArm'
+    if (!success) {
+      delete book.field.fields[duelField]
+      return duel.exchange === 2
+        ? 'L’ouverture se referme. Soren garde la carte et accepte une revanche.'
+        : 'Ta garde laisse passer le coup. Soren garde la carte et accepte une revanche.'
+    }
+    const next = duel.exchange + 1
+    book.field.fields[duelField] = `${next}:${duel.aura - cost}`
+    return next === sorenExchanges.length
+      ? 'Ton Kô touche avant que Soren ne referme sa garde. Il te tend la 001.'
+      : 'Tu tiens l’échange. Lis le prochain mouvement de Soren.'
   }
-  const { state } = transitionNen(createNenTechniqueState<Zone>(), controls[move])
-  const arm = nenDefenceFactor(state, 'rightArm')
-  const torso = nenDefenceFactor(state, 'torso')
-  const success =
-    duel.exchange === 0
-      ? Math.min(arm, torso) >= 0.9
-      : duel.exchange === 1
-        ? arm >= 0.88 && move !== 'ko'
-        : state.ko === 'rightArm'
-  if (!success) {
-    delete book.field.fields[duelField]
-    return duel.exchange === 2
-      ? 'L’ouverture se referme. Soren garde la carte et accepte une revanche.'
-      : 'Ta garde laisse passer le coup. Soren garde la carte et accepte une revanche.'
-  }
-  const next = duel.exchange + 1
-  book.field.fields[duelField] = `${next}:${duel.aura - cost}`
-  return next === sorenExchanges.length
-    ? 'Ton Kô touche avant que Soren ne referme sa garde. Il te tend la 001.'
-    : 'Tu tiens l’échange. Lis le prochain mouvement de Soren.'
+  return resolveExchange()
 }
 
 export function claimForestDuel(book: Book, site: string) {

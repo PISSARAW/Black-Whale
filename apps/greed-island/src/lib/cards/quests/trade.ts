@@ -36,7 +36,7 @@ export function buySupply(book: Book, site: string, id: string) {
     : `${product.label} dans tes réserves.`
 }
 
-export function buyRankB(book: Book, site: string, id: string, now: number) {
+export function buyRankB(book: Book, site: string, { id, now }: { id: string; now: number }) {
   if (book.outside || !tradeShops.includes(site)) return ''
   if (purchaseCount(book, site) < customerMinimum) return 'Il faut 50 achats dans ce même comptoir.'
   if (!regularCards.some((card) => card.id === id))

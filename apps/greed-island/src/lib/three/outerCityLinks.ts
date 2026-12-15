@@ -56,7 +56,11 @@ function streetMesh(positions: number[], material: THREE.MeshStandardMaterial) {
   return mesh
 }
 
-function paveCorner(ground: Ground, leg: StreetLeg, material: THREE.Material, band: Band) {
+function paveCorner(
+  ground: Ground,
+  leg: StreetLeg,
+  { material, band }: { material: THREE.Material; band: Band },
+) {
   const radius = band.width ?? leg.widths[1]
   const height = band.height ?? 0.06
   const join = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 28), material)
@@ -109,7 +113,7 @@ function streetQuarter(city: OuterCityPlan) {
       side: THREE.DoubleSide,
     })
     for (const leg of legs) paveLeg(ground, leg, band)
-    for (const leg of legs.slice(0, -1)) root.add(paveCorner(ground, leg, material, band))
+    for (const leg of legs.slice(0, -1)) root.add(paveCorner(ground, leg, { material, band }))
     root.add(streetMesh(band.positions, material))
   }
   const alleys = { positions: [], level: 0.033, width: sideStreetWidth / 2 }

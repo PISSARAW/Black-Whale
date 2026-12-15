@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { type IslandSceneProps } from './islandSceneProps'
+  import { islandPointer, hasModifier } from './islandPointer'
   import type { FieldProp } from './cards/effects/state'
-  import { nearestArtifact, sceneArtifacts, type CardCue } from './cards/effects/stage'
-  import { onMount, untrack, type Snippet } from 'svelte'
+  import { nearestArtifact, sceneArtifacts } from './cards/effects/stage'
+  import { onMount, untrack } from 'svelte'
   import RazorGymMatch from './cards/RazorGymMatch.svelte'
   import { makeRazorSession, type RazorSession, type RazorStart } from './cards/razorWorldSession'
   import { wardrobeEdition } from './expeditionWardrobe'
@@ -10,21 +12,21 @@
   import IslandMap from './IslandMap.svelte'
   import NenHud from './NenHud.svelte'
   import IslandMovement from './IslandMovement.svelte'
-  import type { Footstep } from './footsteps'
+
   import { explorationKeys } from './explorationControls'
   import { challengeRange, duelCentre, waitingDuel } from './duel'
-  import { bridgeIsClear, type IslandEffect } from './interactionEffect'
-  import { places, type Expedition, type PlaceId } from './island'
+  import { bridgeIsClear } from './interactionEffect'
+  import { places, type PlaceId } from './island'
   import { createIslandNen, gyoRange } from './islandNen'
   import { readNenTrace } from './nenHatsu'
   import { observeRadioRat, radioRatTrace } from './cards/effects/radioRat'
   import { prepareGenthru, registerGenthruView } from './genthruDuel'
   import { genthruArena } from './genthruField'
   import { makeNenSession } from './nenSession'
-  import type { DuoView } from './cards/duo'
+
   import type { Control, Exploration } from './three/exploration'
   import { distance, walkable, type Point } from './terrain'
-  import type { TourCharacter } from './tourCharacters'
+
   import { visitRoomAt } from './worldBuildings'
   import { trailViewAt } from './trailView'
   import { cityArrival } from './townRoads'
@@ -53,32 +55,9 @@
     duelMessage = '',
     sharedPeer,
     peerCharacter,
-  }: {
-    character: TourCharacter
-    expedition: Expedition
-    action: string
-    effect: IslandEffect | undefined
-    heading?: number
-    onFootstep: (contact: Footstep) => void
-    onNenSong: () => void
-    onMove: (point: Point) => void
-    onInteract: () => void
-    onBlocked: (message: string) => void
-    onSector: (id: string) => void
-    destination?: Point
-    onDestinationRead: () => void
-    bookOpen?: boolean
-    fieldControls?: Snippet
-    cardCue?: CardCue
-    nearArtifact?: FieldProp
-    duelMessage?: string
-    sharedPeer?: DuoView['peer']
-    peerCharacter?: TourCharacter
-    onArtifactUse?: (artifact: FieldProp) => void
-  } = $props()
+  }: IslandSceneProps = $props()
   let canvas = $state<HTMLCanvasElement>()
-  let pointer: { id: number; x: number; y: number; dragged: boolean } | undefined
-  let trackingPoint: Point | undefined
+
   let controller: Exploration | undefined
   let razor = $state.raw<RazorSession>()
   let guidedArrival = $state.raw<ReturnType<typeof guidedMapArrival>>()
@@ -216,19 +195,6 @@
     }
   })
 
-  function isMapInput(event: KeyboardEvent) {
-    return event.target instanceof Element && Boolean(event.target.closest('[data-map-controls]'))
-  }
-
-  function hasModifier(event: KeyboardEvent) {
-    return (
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      (event.shiftKey && !explorationKeys[event.key.toLowerCase()]) ||
-      isMapInput(event)
-    )
-  }
   function actionKey(event: KeyboardEvent) {
     if (event.key === 'Escape') releaseMouse()
     if (event.key.toLowerCase() !== 'e' || event.repeat) return
@@ -246,7 +212,7 @@
     const session = makeRazorSession(request)
     if (!controller.razor.start(session, wardrobeEdition(expedition.book.field))) return false
     releaseMouse()
-    pointer = undefined
+    reset()
     controller.pause()
     razor = session
     closeActivities()
@@ -282,8 +248,10 @@
   function keydown(event: KeyboardEvent) {
     if (razor || bookOpen || hasModifier(event)) return
     if (mode !== 'loading' && nenSession.keydown(event)) return
-    if (!controller)
+    const mapKey = () => {
       return mode === 'map' && !action && !nearArtifact ? actionKey(event) : undefined
+    }
+    if (!controller) return mapKey()
     if (duelKey(event, controller)) return
     explorationKey(event, controller)
   }
@@ -328,7 +296,7 @@
 
   function syncMouse() {
     if (canvas && document.pointerLockElement === canvas) {
-      pointer = undefined
+      reset()
       mouse = 'locked'
     } else if (mouse === 'locked') {
       mouse = 'available'
@@ -346,63 +314,21 @@
     }
   }
 
-  function turnStart(event: PointerEvent & { currentTarget: HTMLCanvasElement }) {
-    if (razor || event.button !== 0 || pointer) return
-    if (mouse === 'locked') {
-      const rect = event.currentTarget.getBoundingClientRect()
-      const artifact = controller?.pickArtifact(
-        rect.left + rect.width / 2,
-        rect.top + rect.height / 2,
-      )
-      if (artifact) onArtifactUse?.(artifact)
-      return
-    }
-    if (mouse === 'tracking' && event.pointerType === 'mouse') return
-    event.currentTarget.setPointerCapture(event.pointerId)
-    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, dragged: false }
-  }
-
-  function turnMove(event: PointerEvent) {
-    if (mouse === 'tracking' && event.pointerType === 'mouse') {
-      trackMouse(event)
-      return
-    }
-    if (pointer?.id !== event.pointerId) return
-    const dx = event.clientX - pointer.x
-    const dy = event.clientY - pointer.y
-    if (!pointer.dragged && Math.hypot(dx, dy) < 4) return
-    pointer.dragged = true
-    controller?.lookBy(-dx * 0.008, dy * 0.008)
-    pointer.x = event.clientX
-    pointer.y = event.clientY
-  }
-
-  function trackMouse(event: PointerEvent) {
-    const point = { x: event.clientX, y: event.clientY }
-    if (trackingPoint) {
-      controller?.lookBy((trackingPoint.x - point.x) * 0.008, (point.y - trackingPoint.y) * 0.008)
-    }
-    trackingPoint = point
-  }
-
-  function resetTracking() {
-    trackingPoint = undefined
-  }
-
-  function turnCancel(event: PointerEvent) {
-    if (pointer?.id === event.pointerId) pointer = undefined
-  }
-
-  function turnEnd(event: PointerEvent) {
-    if (pointer?.id !== event.pointerId) return
-    const clicked = !pointer.dragged
-    pointer = undefined
-    if (!clicked) return
-    const artifact = controller?.pickArtifact(event.clientX, event.clientY)
-    if (artifact) onArtifactUse?.(artifact)
-    else if (event.pointerType === 'mouse') captureMouse()
-  }
-
+  const { turnStart, turnMove, resetTracking, turnCancel, turnEnd, reset } = islandPointer({
+    get blocked() {
+      return Boolean(razor)
+    },
+    get mouse() {
+      return mouse
+    },
+    get controller() {
+      return controller
+    },
+    get use() {
+      return onArtifactUse
+    },
+    captureMouse,
+  })
   function pressControl(source: string, control: Control) {
     controller?.press(source, control)
   }

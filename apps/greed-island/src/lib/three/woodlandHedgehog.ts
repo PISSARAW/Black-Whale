@@ -11,14 +11,10 @@ function quills(tint: string) {
       const bearing = -0.34 + (column + (row % 2) * 0.4) * 0.53
       const x = Math.cos(bearing) * radius
       const y = Math.sin(bearing) * radius
-      const spine = coat.mesh(
-        'spine',
-        () => new ConeGeometry(0.026, 0.094, 4),
-        {
-          color: (row + column) % 3 === 0 ? '#a58a69' : '#695849',
-          at: [x * 0.152, y * 0.134 + 0.022, length],
-        },
-      )
+      const spine = coat.mesh('spine', () => new ConeGeometry(0.026, 0.094, 4), {
+        color: (row + column) % 3 === 0 ? '#a58a69' : '#695849',
+        at: [x * 0.152, y * 0.134 + 0.022, length],
+      })
       spine.quaternion.setFromUnitVectors(up, new Vector3(x, y, -0.38).normalize())
     }
   }

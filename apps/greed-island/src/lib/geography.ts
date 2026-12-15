@@ -478,10 +478,13 @@ export const terrainRoutes = [
     if (route === oldHisokaAxis) return [aiaiHisokaTrail]
     if (route === oldCaveAxis) return [razorCaveShoreTrail]
     if (route === oldPortAxis) return [[masadora, masadoraPortTrail[0]], masadoraPortTrail]
-    if (route === cityTrails.soufrabiLimeiro.points) return [soufrabiLimeiroTrail]
-    if (route === cityTrails.limeiroMasadora.points) return [limeiroMasadoraTrail]
-    if (route === cityTrails.bunzenMasadora.points) return [masadoraBunzenTrail]
-    if (route === cityTrails.bunzenLimeiro.points) return [bunzenLimeiroTrail]
-    return [route]
+    const cityConnections = () => {
+      if (route === cityTrails.soufrabiLimeiro.points) return [soufrabiLimeiroTrail]
+      if (route === cityTrails.limeiroMasadora.points) return [limeiroMasadoraTrail]
+      if (route === cityTrails.bunzenMasadora.points) return [masadoraBunzenTrail]
+      if (route === cityTrails.bunzenLimeiro.points) return [bunzenLimeiroTrail]
+      return [route]
+    }
+    return cityConnections()
   }),
 ]

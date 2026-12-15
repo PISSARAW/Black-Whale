@@ -2,184 +2,25 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { saveQuestCheckpoint } from './card-browser-checkpoint.mjs'
 
-const status = (page) => page.evaluate(() => window.cardAudit.status())
-const drawer = (page) => page.getByRole('dialog', { name: 'Classeur' })
-const activities = (page) => page.getByRole('region', { name: 'Activités liées aux cartes' })
-const exactButton = (scope, name) => scope.getByRole('button', { name, exact: true })
-const questTitle = (id) => new RegExp(`^${id} ·`)
-
-async function activate(control) {
-  await control.waitFor({ state: 'visible' })
-  if (process.env.GREED_QUEST_POINTER) {
-    await control.click()
-  } else {
-    await control.evaluate((element) => {
-      if (
-        !(element instanceof HTMLElement) ||
-        !element.getClientRects().length ||
-        (element instanceof HTMLButtonElement && element.disabled)
-      )
-        throw new Error('Contrôle indisponible')
-      element.click()
-    })
-  }
-}
-
-async function closeActivities(page) {
-  const close = exactButton(page, 'Fermer les actions de terrain')
-  if (await close.isVisible()) await activate(close)
-}
-
-async function openBook(page) {
-  await closeActivities(page)
-  await activate(page.getByRole('button', { name: /^Classeur\b/ }))
-  await drawer(page).waitFor({ state: 'visible' })
-  return drawer(page)
-}
-
-async function closeBook(page) {
-  const book = drawer(page)
-  if (await book.isVisible()) await activate(exactButton(book, 'Fermer le classeur'))
-  await book.waitFor({ state: 'hidden' })
-}
-
-async function navigate(page, id, site, onFoot = false) {
-  if ((await status(page)).site === site) return
-  const book = await openBook(page)
-  await activate(exactButton(book, 'Carnet de terrain'))
-  const summary = book.locator('summary').filter({ hasText: /^Quêtes des cartes/ })
-  if (!(await summary.evaluate((node) => node.parentElement.open))) await activate(summary)
-  await book.getByRole('checkbox', { name: 'En cours uniquement' }).uncheck()
-  await book.getByRole('searchbox', { name: 'Rechercher une carte' }).fill(id)
-  const entry = book.getByRole('listitem').filter({ hasText: questTitle(id) })
-  await activate(entry.getByRole('button'))
-  await book.waitFor({ state: 'hidden' })
-  if (onFoot) {
-    const reached = await waitForArrival(page, site)
-    if (reached.entrance !== site || reached.site === site) return false
-    await enterFromIsland(page, site)
-    return true
-  }
-  await page.evaluate(() => window.cardAudit.arriveAtWaypoint())
-  if ((await status(page)).entrance === site) await enterFromIsland(page, site)
-  const after = await status(page)
-  assert.equal(
-    after.site,
-    site,
-    `L’indication du carnet n’ouvre pas le lieu ${site} (détecté : ${after.site ?? 'aucun'})`,
-  )
-}
-
-async function enterFromIsland(page, site) {
-  const outside = await status(page)
-  assert.equal(
-    outside.sector,
-    undefined,
-    `Le carnet doit laisser le joueur sur l’île devant ${site}.`,
-  )
-  assert.equal(outside.entrance, site)
-  await activate(page.locator('.island-panel').getByRole('button', { name: /^Entrer ·/ }))
-  const inside = await status(page)
-  assert.equal(inside.sector, site)
-  assert.equal(inside.entrance, site, 'Le point de retour doit rester au seuil sur l’île.')
-}
-
-async function waitForArrival(page, site) {
-  const started = Date.now()
-  let last = await status(page)
-  let lastMotion = started
-  while (true) {
-    assert.equal(
-      last.sector,
-      undefined,
-      `Le carnet a ouvert directement le secteur ${last.sector}.`,
-    )
-    if (last.site === site || last.entrance === site) return last
-    if (Date.now() - started > 480_000 || Date.now() - lastMotion > 30_000) {
-      throw new Error(
-        `Trajet vers ${site} interrompu à ${last.position.x.toFixed(2)}, ${last.position.y.toFixed(2)} · ${last.notice || last.site || 'aucun lieu'}`,
-      )
-    }
-    await new Promise((resolve) => setTimeout(resolve, 300))
-    const next = await status(page)
-    if (Math.hypot(next.position.x - last.position.x, next.position.y - last.position.y) > 0.001)
-      lastMotion = Date.now()
-    last = next
-  }
-}
-
-async function openActivities(page) {
-  if (!(await activities(page).isVisible())) {
-    await activate(exactButton(page, 'Activités du lieu'))
-    await activities(page).waitFor({ state: 'visible' })
-  }
-  return activities(page)
-}
-
-async function openQuest(page, id) {
-  const area = await openActivities(page)
-  const summary = area
-    .getByRole('region', { name: 'Quêtes du lieu' })
-    .locator('summary')
-    .filter({ hasText: questTitle(id) })
-  const details = summary.locator('..')
-  if (!(await details.evaluate((node) => node.open))) await activate(summary)
-  return details
-}
-
-async function selectFreeCard(page, id) {
-  const book = await openBook(page)
-  await activate(exactButton(book, 'Poches libres'))
-  await activate(
-    book
-      .getByRole('region', { name: 'Liste des cartes' })
-      .getByRole('button', { name: new RegExp(`^${id}\\s*`) }),
-  )
-  return book
-}
-
-async function materialize(page, id, equip = false, roll = false) {
-  const book = await selectFreeCard(page, id)
-  await activate(exactButton(book, 'Gain · Matérialiser'))
-  if (equip) await activate(exactButton(book, 'Équiper'))
-  if (roll) {
-    await page.evaluate(() => {
-      window.cardAudit.originalRandom = Math.random
-      Math.random = () => 0.5
-    })
-    try {
-      await activate(book.getByRole('button', { name: /Lancer le dé/ }))
-    } finally {
-      await page.evaluate(() => {
-        Math.random = window.cardAudit.originalRandom
-      })
-    }
-    assert.equal(
-      (await status(page)).book.luck,
-      'star',
-      'Le Dé du risque doit affecter le prochain tirage',
-    )
-  }
-  await closeBook(page)
-}
-
-async function fly(page, id, destination, name) {
-  const book = await selectFreeCard(page, id)
-  const actions = book.getByRole('region', { name: 'Actions sur la carte' })
-  await actions.getByRole('combobox').selectOption(destination)
-  await activate(exactButton(book, `Lancer ${name}`))
-  assert.ok(
-    !(await status(page)).book.free.some((copy) => copy.id === id),
-    `Le sort ${id} doit être consommé`,
-  )
-  await closeBook(page)
-}
-
+import {
+  status,
+  activities,
+  exactButton,
+  questTitle,
+  activate,
+  openBook,
+  closeBook,
+  navigate,
+  openActivities,
+  openQuest,
+  materialize,
+  fly,
+} from './card-browser-navigation.mjs'
 async function specialQuest(page, quest, onFoot = false) {
   const site = quest.steps[0].site
-  await navigate(page, quest.id, site, onFoot)
+  await navigate(page, quest.id, { site, onFoot })
   if (quest.id === '079') {
-    await materialize(page, '025', false, true)
+    await materialize(page, '025', { equip: false, roll: true })
     const area = await openActivities(page)
     await activate(exactButton(area, 'Jouer · 079 · Diamant arc-en-ciel · 50 J'))
   } else {
@@ -192,13 +33,13 @@ async function specialQuest(page, quest, onFoot = false) {
 }
 
 async function runSteps(page, quest) {
-  await navigate(page, quest.id, quest.steps[0].site)
+  await navigate(page, quest.id, { site: quest.steps[0].site })
   const initial = await openQuest(page, quest.id)
   await activate(exactButton(initial, 'Commencer'))
 
   for (const [index, step] of quest.steps.entries()) {
     try {
-      await navigate(page, quest.id, step.site)
+      await navigate(page, quest.id, { site: step.site })
       let details = await openQuest(page, quest.id)
       await details.getByText(`Étape ${index + 1}/${quest.steps.length}`, { exact: true }).waitFor()
       if (step.kind === 'choice') {
@@ -214,7 +55,7 @@ async function runSteps(page, quest) {
         } else await activate(exactButton(details, name))
         if (quest.id === '041' && index === 1) {
           await activate(exactButton(activities(page), 'Rencontrer Latarza'))
-          await fly(page, '1039', '18', 'Accompagnement')
+          await fly(page, '1039', { destination: '18', name: 'Accompagnement' })
           assert.equal((await status(page)).book.rivalMoves.lat, '18')
         }
       } else if (step.kind === 'wait') {
@@ -223,13 +64,14 @@ async function runSteps(page, quest) {
         )
       } else if (step.kind === 'action') {
         if (step.proof?.id) {
-          await materialize(page, step.proof.id, step.proof.form === 'equipped')
+          await materialize(page, step.proof.id, { equip: step.proof.form === 'equipped' })
           details = await openQuest(page, quest.id)
         }
         const wait = exactButton(details, 'Attendre le lever du soleil')
         if (await wait.isVisible()) await activate(wait)
         await activate(exactButton(details, step.label))
-        if (quest.id === '041' && index === 2) await fly(page, '1009', '13', 'Retour')
+        if (quest.id === '041' && index === 2)
+          await fly(page, '1009', { destination: '13', name: 'Retour' })
       } else assert.fail(`Étape non prise en charge : ${step.kind}`)
       const result = await status(page)
       assert.equal(
@@ -353,7 +195,7 @@ async function earnCollar(page, go) {
   await activate(exactButton(area, 'Observer avec le Gyô'))
   await activate(area.getByRole('button', { name: /aura repérée/ }))
   await storePendingInBook(page, 'libre', new Set(['084']))
-  await materialize(page, '084', true)
+  await materialize(page, '084', { equip: true })
   assert.ok((await status(page)).book.equipped.includes('084'))
   console.log('PRÉREQUIS · Collier du Paladin gagné à Antokiba et équipé.')
 }
@@ -427,7 +269,7 @@ async function freshQuestStep(page, quest, index) {
       const area = await openActivities(page)
       const meet = exactButton(area, 'Rencontrer Latarza')
       if (await meet.isVisible()) await activate(meet)
-      await fly(page, '1039', '18', 'Accompagnement')
+      await fly(page, '1039', { destination: '18', name: 'Accompagnement' })
       assert.equal((await status(page)).book.rivalMoves.lat, '18')
     }
   } else if (step.kind === 'wait') {
@@ -436,7 +278,8 @@ async function freshQuestStep(page, quest, index) {
     const sunshine = exactButton(details, 'Attendre le lever du soleil')
     if (await sunshine.isVisible()) await activate(sunshine)
     await activate(exactButton(details, step.label))
-    if (quest.id === '041' && index === 2) await fly(page, '1009', '13', 'Retour')
+    if (quest.id === '041' && index === 2)
+      await fly(page, '1009', { destination: '13', name: 'Retour' })
   } else {
     assert.fail(`Étape non prise en charge : ${step.kind}`)
   }
@@ -473,7 +316,7 @@ export async function verifyFreshQuestExpedition(page) {
     const before = await status(page)
     if (before.site === site) return
     const start = Date.now()
-    const enteredOnFoot = await navigate(page, id, site, true)
+    const enteredOnFoot = await navigate(page, id, { site, onFoot: true })
     if (enteredOnFoot) walkedEntrances.add(site)
     console.log(
       `TRAJET · ${before.site ?? 'île'} → ${site} · ${((Date.now() - start) / 1000).toFixed(1)} s${enteredOnFoot ? ' · seuil atteint à pied' : ' · marche'}`,

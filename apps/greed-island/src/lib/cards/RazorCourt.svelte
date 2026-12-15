@@ -80,7 +80,7 @@
     const current = throwInFlight
     const timeout = setTimeout(() => {
       if (throwInFlight !== current) return
-      attackPirates(match, current.thrower, current.target, current.shot)
+      attackPirates(match, current.thrower, { target: current.target, shot: current.shot })
       throwInFlight = undefined
       onResult()
     }, outbound)

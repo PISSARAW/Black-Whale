@@ -64,7 +64,7 @@ export async function antokiba(page) {
   await press(button(area, 'Recevoir l’Épée de vérité'))
   const key = (await state(page)).book.quests['083'].rewardKey
   await storeSword(page)
-  let book = await openBook(page)
+  const book = await openBook(page)
   await press(button(book, 'Poches imposées'))
   await press(button(book, /^083 ·/))
   await press(button(book, 'Déplacer en poche libre'))

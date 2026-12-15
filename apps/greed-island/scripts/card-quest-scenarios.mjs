@@ -56,17 +56,35 @@ export async function verifyCardQuests(load, server) {
           const right = step.options.findIndex(({ correct }) => correct)
           assert.ok(wrong >= 0 && right >= 0, quest.id)
           assert.match(
-            progress.solveQuestChoice(book, quest, step.site, index, wrong, date),
+            progress.solveQuestChoice(book, quest, {
+              site: step.site,
+              index,
+              option: wrong,
+              now: date,
+            }),
             /reprendre/,
           )
           assert.equal(
-            progress.solveQuestChoice(book, quest, 'nonexistent', index, right, date),
+            progress.solveQuestChoice(book, quest, {
+              site: 'nonexistent',
+              index,
+              option: right,
+              now: date,
+            }),
             '',
           )
-          progress.solveQuestChoice(book, quest, step.site, index, right, date)
+          progress.solveQuestChoice(book, quest, {
+            site: step.site,
+            index,
+            option: right,
+            now: date,
+          })
         } else if (step.kind === 'action') {
           if (step.proof?.journey) {
-            assert.match(progress.doQuestAction(book, quest, step.site, index, date), /manifeste/)
+            assert.match(
+              progress.doQuestAction(book, quest, { site: step.site, index, now: date }),
+              /manifeste/,
+            )
             const flight = step.proof.journey === 'accompanied'
             const copy = allocate(book, flight ? '1039' : '1009')
             book.free.push(copy)
@@ -84,7 +102,7 @@ export async function verifyCardQuests(load, server) {
             assert.match(cast(spell), flight ? /Accompagnement/ : /Arrivée/)
           } else if (step.proof) {
             assert.match(
-              progress.doQuestAction(book, quest, step.site, index, date),
+              progress.doQuestAction(book, quest, { site: step.site, index, now: date }),
               /^Matérialise/,
             )
             book.material.push(allocate(book, step.proof.id))
@@ -92,16 +110,20 @@ export async function verifyCardQuests(load, server) {
           }
           if (step.exercise === 'levitate') {
             assert.match(
-              progress.doQuestAction(book, quest, step.site, index, date + 12 * 3_600_000),
+              progress.doQuestAction(book, quest, {
+                site: step.site,
+                index,
+                now: date + 12 * 3_600_000,
+              }),
               /soleil/,
             )
           }
-          const result = progress.doQuestAction(book, quest, step.site, index, date)
+          const result = progress.doQuestAction(book, quest, { site: step.site, index, now: date })
           assert.match(result, /validée|terminée/, `${quest.id}/${index} · ${result}`)
         } else if (step.kind === 'wait') {
           const offset = book.field.offset
           assert.ok(book.quests[quest.id].due > date + offset)
-          progress.waitForQuest(book, quest, step.site, index, date)
+          progress.waitForQuest(book, quest, { site: step.site, index, now: date })
           assert.equal(book.field.offset, offset + step.duration)
         }
         assert.equal(book.quests[quest.id].index, index + 1, `${quest.id}/${index}`)
@@ -113,16 +135,22 @@ export async function verifyCardQuests(load, server) {
         key: i + 1,
         expires: date + 100_000,
       }))
-      assert.match(progress.claimQuest(crowded, quest, last, date), /^Conversion impossible/)
+      assert.match(
+        progress.claimQuest(crowded, quest, { site: last, now: date }),
+        /^Conversion impossible/,
+      )
       assert.equal(crowded.quests[quest.id].rewardKey, undefined)
-      assert.match(progress.claimQuest(book, quest, last, date), new RegExp(`^${quest.id}`))
-      assert.match(progress.claimQuest(book, quest, last, date), /déjà/)
+      assert.match(
+        progress.claimQuest(book, quest, { site: last, now: date }),
+        new RegExp(`^${quest.id}`),
+      )
+      assert.match(progress.claimQuest(book, quest, { site: last, now: date }), /déjà/)
     }
     const key = book.quests[quest.id].rewardKey
     assert.equal(book.pending.find(({ id }) => id === quest.id)?.key, key)
     expire(book, date + 61_000)
     assert.match(
-      progress.claimQuest(book, quest, quest.steps.at(-1).site, Date.now()),
+      progress.claimQuest(book, quest, { site: quest.steps.at(-1).site, now: Date.now() }),
       new RegExp(`^${quest.id}`),
     )
     assert.equal(book.pending.at(-1).key, key)
@@ -136,22 +164,30 @@ export async function verifyCardQuests(load, server) {
   const timed = createBook()
   const astral = questsById.get('019')
   progress.beginQuest(timed, astral, '42')
-  progress.doQuestAction(timed, astral, '42', 0, date)
-  assert.match(progress.solveQuestChoice(timed, astral, '42', 1, 0, date + 86_400_000), /écoulé/)
+  progress.doQuestAction(timed, astral, { site: '42', index: 0, now: date })
+  assert.match(
+    progress.solveQuestChoice(timed, astral, {
+      site: '42',
+      index: 1,
+      option: 0,
+      now: date + 86_400_000,
+    }),
+    /écoulé/,
+  )
   assert.equal(timed.quests['019'].index, 0)
 
   const book = createBook()
   book.jenny = 20_000
   for (let i = 0; i < 49; i++) shop.buySupply(book, '39', 'food')
   shop.buySupply(book, '52', 'fuel')
-  assert.match(shop.buyRankB(book, '39', '021', date), /50 achats/)
+  assert.match(shop.buyRankB(book, '39', { id: '021', now: date }), /50 achats/)
   assert.match(shop.buySupply(book, '39', 'food'), /habitué/)
   const restored = restoreBook(JSON.parse(JSON.stringify(book)))
   assert.equal(shop.purchaseCount(restored, '39'), 50)
   assert.equal(shop.purchaseCount(restored, '52'), 1)
-  assert.match(shop.buyRankB(restored, '52', '021', date), /50 achats/)
-  assert.match(shop.buyRankB(restored, '39', '001', date), /rang B/)
-  assert.match(shop.buyRankB(restored, '39', '021', date), /^021/)
+  assert.match(shop.buyRankB(restored, '52', { id: '021', now: date }), /50 achats/)
+  assert.match(shop.buyRankB(restored, '39', { id: '001', now: date }), /rang B/)
+  assert.match(shop.buyRankB(restored, '39', { id: '021', now: date }), /^021/)
   assert.equal(restored.jenny, 20_000 - 51 * 100 - shop.regularPrice)
   assert.deepEqual(restored.field.stock, { food: 50, fuel: 1 })
 

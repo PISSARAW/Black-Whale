@@ -43,21 +43,27 @@ export function restoreRivalLife(input: unknown): RivalLife | undefined {
   const { stop, round, phase, since, until, action } = input as Partial<RivalLife>
   if (typeof stop !== 'number' || !Number.isInteger(stop) || !rivalStops[stop]) return
   if (typeof round !== 'number' || !Number.isSafeInteger(round) || round < 0) return
-  if (typeof phase !== 'string' || !phases.includes(phase)) return
-  if (
-    typeof since !== 'number' ||
-    typeof until !== 'number' ||
-    !Number.isSafeInteger(since) ||
-    !Number.isSafeInteger(until) ||
-    until < since
-  )
-    return
-  return {
-    stop,
-    round,
-    phase,
-    since,
-    until,
-    action: typeof action === 'string' ? action : undefined,
+  const restorePhase = () => {
+    if (typeof phase !== 'string' || !phases.includes(phase)) return
+    const restoreSchedule = () => {
+      if (
+        typeof since !== 'number' ||
+        typeof until !== 'number' ||
+        !Number.isSafeInteger(since) ||
+        !Number.isSafeInteger(until) ||
+        until < since
+      )
+        return
+      return {
+        stop,
+        round,
+        phase,
+        since,
+        until,
+        action: typeof action === 'string' ? action : undefined,
+      }
+    }
+    return restoreSchedule()
   }
+  return restorePhase()
 }

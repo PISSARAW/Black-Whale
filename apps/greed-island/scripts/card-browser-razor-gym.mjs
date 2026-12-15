@@ -102,14 +102,14 @@ async function playGym(page) {
     await page.keyboard.down('w')
     await page.waitForTimeout(740)
     await page.keyboard.up('w')
-    await throwAt(gym, canvas, 'Gon', 'k')
+    await throwAt(gym, canvas, { name: 'Gon', key: 'k' })
     await gym
       .getByRole('status')
       .filter({ hasText: /Gon reçoit la passe/ })
       .waitFor()
   }
 
-  await throwAt(gym, canvas, 'Diable nº 2', 'j')
+  await throwAt(gym, canvas, { name: 'Diable nº 2', key: 'j' })
   await gym
     .getByRole('status')
     .filter({ hasText: /Gon est touché/ })
@@ -118,9 +118,9 @@ async function playGym(page) {
   assert.equal(await button(gym, /^Back ·/).count(), 0)
   console.log('BACK · Gon touché et sorti, retour effectif, droit à Back consommé.')
 
-  await throwAt(gym, canvas, 'Diable nº 3', 'j')
+  await throwAt(gym, canvas, { name: 'Diable nº 3', key: 'j' })
   await receivePirates(gym, canvas)
-  await throwAt(gym, canvas, 'Diable nº 4', 'j')
+  await throwAt(gym, canvas, { name: 'Diable nº 4', key: 'j' })
   await receivePirates(gym, canvas)
   await gym
     .getByRole('status')
@@ -128,18 +128,18 @@ async function playGym(page) {
     .waitFor()
   console.log('RÉCEPTION À TROIS · formation et réception déclenchées au clavier.')
 
-  await throwAt(gym, canvas, 'Razor', 'v')
+  await throwAt(gym, canvas, { name: 'Razor', key: 'v' })
   await receivePirates(gym, canvas)
   for (let index = 5; index <= 6; index++) {
-    await throwAt(gym, canvas, `Diable nº ${index}`, 'j')
+    await throwAt(gym, canvas, { name: `Diable nº ${index}`, key: 'j' })
     await receivePirates(gym, canvas)
   }
-  await throwAt(gym, canvas, 'Razor', 'v')
+  await throwAt(gym, canvas, { name: 'Razor', key: 'v' })
   await gym
     .getByRole('status')
     .filter({ hasText: /Razor renvoie le Jajanken/ })
     .waitFor()
-  await readyKey(gym, canvas, 'Renvoyer le rebond avec le Bungee Gum', 'v')
+  await readyKey(gym, canvas, { label: 'Renvoyer le rebond avec le Bungee Gum', key: 'v' })
   await page.waitForFunction(
     () => window.cardAudit.status().book.flags.includes('razor'),
     undefined,
@@ -157,7 +157,7 @@ async function playGym(page) {
   assert.deepEqual((await state(page)).position, position)
 }
 
-async function readyKey(gym, canvas, label, key) {
+async function readyKey(gym, canvas, { label, key }) {
   const page = gym.page()
   await canvas.focus()
   await page
@@ -184,7 +184,7 @@ async function readyKey(gym, canvas, label, key) {
     })
 }
 
-async function throwAt(gym, canvas, name, key) {
+async function throwAt(gym, canvas, { name, key }) {
   const page = gym.page()
   await button(gym, 'Quitter le terrain').hover()
   await gym.getByLabel('Viser un joueur').selectOption(name)

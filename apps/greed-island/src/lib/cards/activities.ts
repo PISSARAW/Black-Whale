@@ -230,10 +230,15 @@ export function playSlots(book: Book, now: number, machine: SlotMachine = 'mixed
   book.luck = undefined
   const aftermath = trackSlotWins(book, machine, wonByDie)
   if (!won) return 'La machine s’arrête sans trois 7.'
-  const next = randomFrom(slotPrizes[machine].filter((id) => belowLimit(book, id)))
-  if (!next || !convert(book, next, now)) return `7 · 7 · 7. Les prix sont au plafond.${aftermath}`
-  if (next === '079') recordQuestPrize(book, next, 'slots', book.pending.at(-1)!.key)
-  return `7 · 7 · 7. ${rewardText(next)}${aftermath}`
+  const awardPrize = () => {
+    const next = randomFrom(slotPrizes[machine].filter((id) => belowLimit(book, id)))
+    if (!next || !convert(book, next, now))
+      return `7 · 7 · 7. Les prix sont au plafond.${aftermath}`
+    if (next === '079')
+      recordQuestPrize(book, next, { kind: 'slots', key: book.pending.at(-1)!.key })
+    return `7 · 7 · 7. ${rewardText(next)}${aftermath}`
+  }
+  return awardPrize()
 }
 
 const lockedPrizes = new Set(['000', '002', '017', '075', '084', '102', '110', '163', '263', '266'])

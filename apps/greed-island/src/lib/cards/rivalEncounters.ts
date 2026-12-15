@@ -27,7 +27,7 @@ export function exchangeBetweenRivals(book: Book) {
   return `${a.name} échange ${titleOf(offered.id)} contre ${titleOf(received.id)}, une carte de ${b.name}.`
 }
 
-function takeCard(book: Book, from: string, to: string, spell: string) {
+function takeCard(book: Book, from: string, { to, spell }: { to: string; spell: string }) {
   const target = randomFrom(rivalTheftCandidates(book.rivals[from], spell))
   if (!target) return 'Les poches visées sont vides.'
   if (book.rivals[to].length >= freeCapacity) return 'Le classeur du vainqueur est plein.'
@@ -44,10 +44,10 @@ export function faceOffBetweenRivals(book: Book, round: number) {
   book.rivals[a.id] = book.rivals[a.id].filter(({ key }) => key !== spell.key)
   const intro = `${a.name} lance ${titleOf(spell.id)} sur ${b.name}.`
   const reaction = book.rivals[b.id].find(({ id }) => id === '1003' || id === '1004')
-  if (!reaction) return `${intro} ${takeCard(book, b.id, a.id, spell.id)}`
+  if (!reaction) return `${intro} ${takeCard(book, b.id, { to: a.id, spell: spell.id })}`
   book.rivals[b.id] = book.rivals[b.id].filter(({ key }) => key !== reaction.key)
   if (reaction.id === '1003') return `${intro} ${b.name} bloque le sort avec Mur défensif.`
-  return `${intro} ${b.name} répond avec Réflexion. ${takeCard(book, a.id, b.id, spell.id)}`
+  return `${intro} ${b.name} répond avec Réflexion. ${takeCard(book, a.id, { to: b.id, spell: spell.id })}`
 }
 
 function wagerAtJanken(

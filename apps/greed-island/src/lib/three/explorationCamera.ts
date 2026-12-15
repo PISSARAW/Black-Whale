@@ -1,57 +1,83 @@
-import type * as THREE from 'three'
-import type { CardCue } from '../cards/effects/stage'
-import { distance, type Point } from '../terrain'
-import { cameraClearance } from './cameraClearance'
-import { worldPoint } from './landscape'
-
-export function aimThirdPersonCamera(
-  camera: THREE.PerspectiveCamera,
-  { anchor, pivot, offset }: { anchor: THREE.Vector3; pivot: THREE.Vector3; offset: THREE.Vector3 },
-  {
-    target,
-    yaw,
-    pitch,
-    shoulder,
-    ease,
-  }: { target: THREE.Vector3; yaw: number; pitch: number; shoulder: number; ease: number },
-) {
-  const forwardX = Math.sin(yaw)
-  const forwardZ = Math.cos(yaw)
-  const horizontal = Math.cos(pitch)
-  const radius = camera.aspect < 0.9 ? 8.5 : 7.8
-  const lift = Math.max(0, -pitch * 3.75)
-  anchor.lerp(target, ease)
-  pivot.set(
-    anchor.x + forwardX * 0.85 + forwardZ * shoulder,
-    anchor.y + 1.65 + lift + shoulder * 0.15,
-    anchor.z + forwardZ * 0.85 - forwardX * shoulder,
-  )
-  offset
-    .set(
-      -forwardX * horizontal + forwardZ * shoulder * 0.14,
-      Math.sin(pitch) + shoulder * 0.045,
-      -forwardZ * horizontal - forwardX * shoulder * 0.14,
-    )
-    .normalize()
-  const clearance = cameraClearance(pivot, offset, radius)
-  camera.position.copy(pivot).addScaledVector(offset, clearance)
-  camera.lookAt(pivot)
+import * as THREE from 'three'
+import { type DuelView } from '../duel'
+import { groundPoint } from '../geography'
+import type { Footstep } from '../footsteps'
+import { type IslandEffect } from '../interactionEffect'
+import { type Expedition } from '../island'
+import type { IslandNen } from '../islandNen'
+import { structureHeight, type Point } from '../terrain'
+import { type TourCharacter } from '../tourCharacters'
+import { makeAdventurer } from './adventurer'
+import { type CardCue } from '../cards/effects/stage'
+import type { FieldProp } from '../cards/effects/state'
+import { groundHeight, worldPoint } from './landscape'
+import type { DuoView } from '../cards/duo'
+export type Config = {
+  canvas: HTMLCanvasElement
+  character: TourCharacter
+  peer?: { character: TourCharacter; read: () => DuoView['peer'] }
+  readExpedition: () => Expedition
+  readEffect: () => IslandEffect | undefined
+  readCardCue?: () => CardCue | undefined
+  readArtifacts?: () => FieldProp[]
+  readNen: () => IslandNen
+  onDuel: (view: DuelView) => void
+  onHatsuInterrupted: () => void
+  onHatsuImpact?: (message: string) => void
+  onMove: (position: Point) => void
+  onWalkEnd?: () => void
+  onArtifact?: (artifact: FieldProp | undefined) => void
+  onHeading: (heading: number) => void
+  onFootstep: (contact: Footstep) => void
+  onUnavailable: () => void
+  runFrames?: (frame: (now: number, draw?: boolean) => void, scene: THREE.Scene) => void
 }
 
-export function aimFlightCamera(
-  camera: THREE.PerspectiveCamera,
-  offset: THREE.Vector3,
-  { cue, now, position }: { cue: CardCue | undefined; now: number; position: Point },
+export function turnToward(current: number, target: number, elapsed: number) {
+  const change = Math.atan2(Math.sin(target - current), Math.cos(target - current))
+  return current + change * (1 - Math.exp(-elapsed * 10))
+}
+
+export function cameraClearance(pivot: THREE.Vector3, offset: THREE.Vector3, radius: number) {
+  for (let length = 0.5; length <= radius; length += 0.25) {
+    const point = groundPoint(pivot.x + offset.x * length, pivot.z + offset.z * length)
+    const ceiling = groundHeight(point) + structureHeight(point)
+    if (pivot.y + offset.y * length < ceiling + 0.32) {
+      return Math.max(0.5, length - 0.25)
+    }
+  }
+  return radius
+}
+
+type Avatar = Awaited<ReturnType<typeof makeAdventurer>>
+export function companionRenderer(
+  adventurer: Avatar,
+  companion: Avatar | undefined,
+  peer: Config['peer'],
 ) {
-  if (
-    !(cue?.kind === 'flight' || cue?.spell?.castersFly) ||
-    cue.from.sector ||
-    now - cue.at >= 520 ||
-    distance(cue.from.point, position) <= 8
-  )
-    return
-  const start = worldPoint(cue.from.point)
-  const rise = Math.max(0, now - cue.at) / 440
-  camera.position.copy(start).add(offset.set(-4.3, 2.8 + rise * 2.4, 5.4))
-  camera.lookAt(start.x, start.y + 1.1 + rise * 5, start.z)
+  const peerTarget = new THREE.Vector3()
+  const peerPrevious = new THREE.Vector3()
+
+  return function drawCompanion(elapsed: number, time: number) {
+    if (!companion) return
+    const remote = peer?.read()
+    if (!remote?.online) {
+      companion.root.visible = false
+      return
+    }
+    const root = companion.root
+    peerTarget.copy(worldPoint(remote.position))
+    if (peerTarget.distanceTo(adventurer.root.position) < 0.46) peerTarget.x += 0.55
+    if (!root.visible) root.position.copy(peerTarget)
+    root.visible = true
+    peerPrevious.copy(root.position)
+    root.position.lerp(peerTarget, 1 - Math.exp(-7 * elapsed))
+    const speed = root.position.distanceTo(peerPrevious)
+    const facing =
+      speed > 0.003
+        ? Math.atan2(root.position.x - peerPrevious.x, root.position.z - peerPrevious.z)
+        : remote.heading
+    root.rotation.y = turnToward(root.rotation.y, facing, elapsed)
+    companion.animate(time, speed, elapsed)
+  }
 }

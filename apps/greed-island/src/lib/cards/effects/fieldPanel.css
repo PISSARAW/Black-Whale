@@ -1,0 +1,32 @@
+.field-controls .field-panel button,
+.field-controls .field-panel select,
+.field-controls .field-panel input,
+.field-controls .field-panel textarea {
+  border: 1px solid #a69b7a;
+  border-radius: 0.32rem;
+  color: #18251f;
+  background: #fffaf0;
+  padding: 0.34rem 0.48rem;
+}
+.field-controls .field-panel button.primary,
+.field-controls .field-panel button[aria-pressed='true'] {
+  background: #254938;
+  color: #fff8e4;
+  border-color: #254938;
+}
+.field-controls .field-panel button:disabled {
+  opacity: 0.62;
+}
+.field-controls .focused {
+  background: #ead9a6;
+  border-radius: 0.3rem;
+  padding: 0.3rem;
+}
+.field-controls .field-panel .book-actions {
+  padding: 0.5rem 0 0;
+  color: inherit;
+  margin: 0;
+}
+.field-controls .field-panel .effect-actions label {
+  max-width: 100%;
+}

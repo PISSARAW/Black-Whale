@@ -25,8 +25,12 @@ export function creatureTrial(context: TrialContext, prop: FieldProp, catchCreat
     const result = catchCreature()
     if (book.pending.length === count) return result
     delete book.field.fields[field]
-    const lesson = playBiscuitTrial(book, character ?? 'gon-freecss', '16', 'creatures', {
-      creature: id,
+    const lesson = playBiscuitTrial(book, character ?? 'gon-freecss', {
+      site: '16',
+      id: 'creatures',
+      input: {
+        creature: id,
+      },
     })
     return lesson ? `${result} ${lesson}` : result
   }
@@ -89,12 +93,17 @@ export function creatureTrial(context: TrialContext, prop: FieldProp, catchCreat
 function trialProp(
   source: string,
   key: number,
-  anchor: FieldProp,
-  detail: {
-    x: number
-    y: number
-    name: string
-    form: string
+  {
+    anchor,
+    detail,
+  }: {
+    anchor: FieldProp
+    detail: {
+      x: number
+      y: number
+      name: string
+      form: string
+    }
   },
 ) {
   const candidate = offset(anchor.point, detail.x, detail.y)
@@ -112,25 +121,34 @@ export function creatureTrialProps(book: Book, creatures: FieldProp[]) {
   const props: FieldProp[] = []
   if (horse) {
     props.push(
-      trialProp('horse-white', -680, horse, {
-        x: 0,
-        y: 4,
-        name: 'Bulles blanches',
-        form: 'bubble',
+      trialProp('horse-white', -680, {
+        anchor: horse,
+        detail: {
+          x: 0,
+          y: 4,
+          name: 'Bulles blanches',
+          form: 'bubble',
+        },
       }),
     )
     if (book.field.fields[horseTrail] === 'rouge')
       props.push(
-        trialProp('horse-red', -681, horse, { x: 0, y: 2, name: 'Bulles rouges', form: 'bubble' }),
+        trialProp('horse-red', -681, {
+          anchor: horse,
+          detail: { x: 0, y: 2, name: 'Bulles rouges', form: 'bubble' },
+        }),
       )
   }
   if (lizard && book.field.fields[lizardTrail] === 'vu')
     props.push(
-      trialProp('lizard-mole', -682, lizard, {
-        x: 0,
-        y: -2,
-        name: 'Grain de beauté du lézard',
-        form: 'gem',
+      trialProp('lizard-mole', -682, {
+        anchor: lizard,
+        detail: {
+          x: 0,
+          y: -2,
+          name: 'Grain de beauté du lézard',
+          form: 'gem',
+        },
       }),
     )
   return props

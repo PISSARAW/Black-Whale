@@ -48,7 +48,7 @@
   <button onclick={() => (observed = true)} disabled={observed}>Observer la main</button>
   {#if observed}<p>{opponent.cue}</p>{/if}
   {#if result}<p role="status">{result}</p>{/if}
-  {#each signs as sign}
+  {#each signs as sign (sign)}
     <button onclick={() => play(sign)}>{sign}</button>
   {/each}
 {/if}

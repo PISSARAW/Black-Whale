@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1450
+Fichiers : 1451
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -382,6 +382,10 @@ Fichiers : 1450
 ## `apps/web/src/lib/components/tour/TourCameraPlacement.test.ts`
 
 - third-person combat camera > locks the walking heading onto each side of a target
+
+## `apps/web/src/lib/components/tour/apparitionBuilder.test.ts`
+
+- tour scene assembly > reuses materials within a scene and keeps different opacity levels separate
 
 ## `apps/web/src/lib/fighting/accelCancel.test.ts`
 

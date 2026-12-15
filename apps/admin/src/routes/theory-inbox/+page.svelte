@@ -37,7 +37,7 @@
     24 h environ.
   </p>
   <nav class="flex gap-4">
-    {#each views as [value, label]}
+    {#each views as [value, label] (value)}
       <a
         href={'?view=' + value}
         aria-current={value === data.view ? 'page' : undefined}
@@ -46,7 +46,7 @@
     {/each}
   </nav>
   {#if form && 'stale' in form}<p role="alert">Cette piste a changé. Actualisez la page.</p>{/if}
-  {#each data.items as item}
+  {#each data.items as item (item.key)}
     <article id={item.key} class="rounded border border-gray-700 p-4 space-y-3">
       <small>{item.platform} · {item.author} · {item.published}</small>
       <h2>
@@ -79,7 +79,7 @@
           name="from"
           value={data.view}
         />
-        {#each views as [value, label]}
+        {#each views as [value, label] (value)}
           {#if value !== data.view}<button name="state" {value} class="underline">{label}</button
             >{/if}
         {/each}

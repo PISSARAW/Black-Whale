@@ -98,7 +98,7 @@ export function callBack(match: Match, side: Side, player: string) {
   return true
 }
 
-function hit(match: Match, side: Side, player: string, message: string) {
+function hit(match: Match, side: Side, { player, message }: { player: string; message: string }) {
   const team = match[side]
   team.inside = team.inside.filter((name) => name !== player)
   team.outside.push(player)
@@ -113,16 +113,18 @@ function hit(match: Match, side: Side, player: string, message: string) {
 export function groundRazorHit(match: Match, side: Side, player: string) {
   if (match.winner || !match[side].inside.includes(player)) return false
   if (match[side].inside.length === 1) match[side].back = false
-  hit(
-    match,
-    side,
+  hit(match, side, {
     player,
-    `${display(match, player)} est touché. La balle tombe et ${display(match, player)} sort.`,
-  )
+    message: `${display(match, player)} est touché. La balle tombe et ${display(match, player)} sort.`,
+  })
   return true
 }
 
-export function attackPirates(match: Match, thrower: string, target: string, shot: Shot) {
+export function attackPirates(
+  match: Match,
+  thrower: string,
+  { target, shot }: { target: string; shot: Shot },
+) {
   if (
     match.winner ||
     match.rebound ||
@@ -131,32 +133,40 @@ export function attackPirates(match: Match, thrower: string, target: string, sho
     !match.pirates.inside.includes(target)
   )
     return false
-  const support =
-    thrower === match.roles.striker && match.challengers.inside.includes(match.roles.support)
-  const outside = match.challengers.outside.includes(thrower)
-  const charged = shot === 'charged' && support && !outside
-  if (target === 'Razor' && charged && !match.pirates.back && match.pirates.inside.length === 1) {
-    match.rebound = thrower
-    match.message = `Razor renvoie le Jajanken vers ${display(match, thrower)}. La balle est encore en jeu.`
+  const shotContext = () => {
+    const support =
+      thrower === match.roles.striker && match.challengers.inside.includes(match.roles.support)
+    const outside = match.challengers.outside.includes(thrower)
+    const charged = shot === 'charged' && support && !outside
+    return { outside, charged }
+  }
+  const { outside, charged } = shotContext()
+  const tryRebound = () => {
+    if (target === 'Razor' && charged && !match.pirates.back && match.pirates.inside.length === 1) {
+      match.rebound = thrower
+      match.message = `Razor renvoie le Jajanken vers ${display(match, thrower)}. La balle est encore en jeu.`
+      return true
+    }
+    return false
+  }
+  const resolveShot = () => {
+    if (
+      target === 'Razor'
+        ? charged || (shot === 'bank' && outside)
+        : charged || shot === 'bank' || (shot === 'direct' && !outside)
+    ) {
+      hit(match, 'pirates', {
+        player: target,
+        message: `${display(match, thrower)} touche ${target}. La balle tombe, ${target} sort.`,
+      })
+    } else {
+      match.message =
+        target === 'Razor' ? 'Razor intercepte et garde la balle.' : 'Le lancer est intercepté.'
+    }
+    match.ball = 'pirates'
     return true
   }
-  if (
-    target === 'Razor'
-      ? charged || (shot === 'bank' && outside)
-      : charged || shot === 'bank' || (shot === 'direct' && !outside)
-  ) {
-    hit(
-      match,
-      'pirates',
-      target,
-      `${display(match, thrower)} touche ${target}. La balle tombe, ${target} sort.`,
-    )
-  } else {
-    match.message =
-      target === 'Razor' ? 'Razor intercepte et garde la balle.' : 'Le lancer est intercepté.'
-  }
-  match.ball = 'pirates'
-  return true
+  return tryRebound() || resolveShot()
 }
 
 export function resolveRebound(match: Match, redirect: boolean) {
@@ -164,19 +174,15 @@ export function resolveRebound(match: Match, redirect: boolean) {
   if (!target || match.winner) return false
   delete match.rebound
   if (redirect && match.challengers.inside.includes(match.roles.redirect)) {
-    hit(
-      match,
-      'pirates',
-      'Razor',
-      `${display(match, match.roles.redirect)} renvoie la balle avec le Bungee Gum. Razor est éliminé.`,
-    )
+    hit(match, 'pirates', {
+      player: 'Razor',
+      message: `${display(match, match.roles.redirect)} renvoie la balle avec le Bungee Gum. Razor est éliminé.`,
+    })
   } else {
-    hit(
-      match,
-      'challengers',
-      target,
-      `Le rebond atteint ${display(match, target)}. Seul le dernier joueur touché sort.`,
-    )
+    hit(match, 'challengers', {
+      player: target,
+      message: `Le rebond atteint ${display(match, target)}. Seul le dernier joueur touché sort.`,
+    })
   }
   match.ball = 'pirates'
   return true
@@ -207,12 +213,10 @@ export function defendThrow(match: Match, defense: Defense) {
   } else if (defense === 'dodge' && !bank) {
     match.message = `${display(match, target)} esquive. La balle traverse le terrain et revient au joueur extérieur.`
   } else {
-    hit(
-      match,
-      'challengers',
-      target,
-      `${display(match, target)} est touché et la balle tombe. Le joueur rejoint la zone extérieure.`,
-    )
+    hit(match, 'challengers', {
+      player: target,
+      message: `${display(match, target)} est touché et la balle tombe. Le joueur rejoint la zone extérieure.`,
+    })
   }
   match.ball = 'challengers'
   return true

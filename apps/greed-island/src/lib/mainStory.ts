@@ -95,7 +95,11 @@ function sceneAvailable(book: Book, id: StorySceneId) {
   }
 }
 
-export function playStoryScene(book: Book, id: StorySceneId, site: string, correct: boolean) {
+export function playStoryScene(
+  book: Book,
+  id: StorySceneId,
+  { site, correct }: { site: string; correct: boolean },
+) {
   const scene: StoryScene = scenes[id]
   if (scene.site !== site || sceneDone(book, id) || !sceneAvailable(book, id)) return ''
   if (id === 'genthru') return 'La confrontation se joue dans la clairière.'
@@ -140,147 +144,176 @@ function bomberObjective(book: Book): StoryObjective | undefined {
 export function storyObjective(
   book: Book,
   inRoom: boolean,
-  worldQuiz = false,
-  character: TourCharacterId = 'biscuit-krueger',
+  {
+    worldQuiz = false,
+    character = 'biscuit-krueger',
+  }: { worldQuiz?: boolean; character?: TourCharacterId } = {},
 ): StoryObjective {
-  if (book.carry.length === 3)
-    return {
-      title: 'Greed Island terminé',
-      instruction:
-        'Elena a validé ton coffret. Tu peux matérialiser les récompenses hors de l’île.',
-    }
-  if (hasCleared(book))
-    return selectedRewards(book).length === 3
-      ? {
-          title: 'Le départ avec Elena',
-          instruction:
-            'Présente le coffret à Elena au port pour emporter tes trois cartes hors de l’île.',
-          site: '54',
-        }
-      : {
-          title: 'Les trois récompenses',
-          instruction:
-            'Dans l’aile des récompenses de Limeiro, choisis trois cartes pour le coffret.',
-          site: '87',
-        }
-  if (hasEncounteredCard(book, '110'))
-    return hasEncounteredCard(book, '000')
-      ? {
-          title: 'La Bénédiction du souverain',
-          instruction:
-            'Range la carte 000 dans la dernière poche imposée. Réunis les cartes 001–099 si le quiz s’est déclenché dans le salon avant la fin de ta collecte.',
-        }
-      : {
-          title: 'L’invitation du souverain',
-          instruction:
-            'Range l’invitation 110, puis présente-la au château de Limeiro. Dwun et List te remettront la carte 000.',
-          site: '85',
-        }
   const collected = collectionCount(book)
-  if (worldQuiz || collected === 99 || book.flags.includes('quiz-vainqueur'))
-    return {
-      title: 'Le quiz mondial',
-      instruction:
-        'Ouvre Compétition dans le classeur pour répondre aux 100 questions ou récupérer ton invitation si tu as gagné.',
-      competition: true,
-    }
-  const coast = hasEncounteredCard(book, '002') || book.flags.includes(flag('littoral'))
-  if (!sceneDone(book, 'eta'))
-    return sceneObjective('eta', 'Monte dans la tour de Shiso pour écouter Eta.')
-  if (!book.flags.includes(flag('sale')) && !hasEncounteredCard(book, '1217') && !book.jenny)
-    return {
-      title: 'Antokiba · Le Galgaida',
-      instruction:
-        'Termine le plat au Caveau de Riquewihr, puis range la carte 1217 dans le classeur.',
-      site: '34',
-    }
-  if (!book.flags.includes(flag('sale')) && !book.jenny && hasEncounteredCard(book, '1217'))
-    return {
-      title: 'Antokiba · Le comptoir',
-      instruction:
-        'Range le Galgaida dans les poches libres, puis vends-le pour financer les sorts.',
-      site: '39',
-    }
-  if (!book.flags.includes(flag('contest')) && !hasEncounteredCard(book, '083'))
-    return {
-      title: 'Antokiba · Le concours de septembre',
-      instruction:
-        'Consulte le tableau des concours et inscris-toi au tournoi de pierre-feuille-ciseaux. L’Épée de vérité est en jeu.',
-      site: '33',
-    }
-  const bombers = bomberObjective(book)
-  if (bombers) return bombers
-  const training = nextBiscuitLesson(book, character)
-  if (training)
-    return { title: training.title, instruction: training.instruction, site: training.site }
-  if (coast && !sceneDone(book, 'genthru'))
-    return sceneObjective(
-      'genthru',
-      'Rejoins la fosse du duel afin de jouer la confrontation avec Genthru.',
-    )
-  if (book.flags.includes('razor') && !coast)
-    return {
-      title: 'La Parcelle de littoral',
-      instruction:
-        'Depuis le phare, rejoins la grotte et attends la marée du matin pour convertir l’entrée en carte 002.',
-      site: '68',
-    }
-  const forestSite = forestLead(book)
-  if (forestSite)
-    return {
-      title: 'Soren et la Parcelle de forêt',
-      instruction:
-        forestSite === '94'
-          ? 'Une rumeur dit qu’un ancien connaît la piste de la 001. Va l’écouter au village.'
-          : forestChallengeAt(book, forestSite)
-            ? 'Soren a suivi la même piste jusqu’au seuil. Va lui parler de la carte 001.'
-            : 'À la lisière du Jardin du dieu de la montagne, retrouve l’empreinte décrite par l’ancien.',
-      site: forestSite,
-    }
-  if (!book.flags.includes(flag('pack')) && !spells.some(({ id }) => hasEncounteredCard(book, id)))
-    return {
-      title: 'La boutique de sorts',
-      instruction:
-        'Achète un premier paquet à Masadora. Un Galgaida vendu rapporte 30 000 J si tu as besoin de financer l’achat.',
-      site: '50',
-    }
-  if (!hasEncounteredCard(book, '075') && !book.flags.includes('alexandrite')) {
-    if (!book.flags.includes('aide-village'))
+  const hasCoast = () => hasEncounteredCard(book, '002') || book.flags.includes(flag('littoral'))
+  const coast = hasCoast()
+  const rewardObjective = (): StoryObjective | undefined => {
+    if (book.carry.length === 3)
       return {
-        title: 'Le hameau des villageois malades',
+        title: 'Greed Island terminé',
         instruction:
-          'Apporte de l’argent et des vêtements aux villageois. Cette expédition chiffre le don à 80 000 J.',
-        site: '15',
+          'Elena a validé ton coffret. Tu peux matérialiser les récompenses hors de l’île.',
       }
-    if (!book.equipped.includes('084') && !hasEncounteredCard(book, '084'))
+    if (hasCleared(book))
+      return selectedRewards(book).length === 3
+        ? {
+            title: 'Le départ avec Elena',
+            instruction:
+              'Présente le coffret à Elena au port pour emporter tes trois cartes hors de l’île.',
+            site: '54',
+          }
+        : {
+            title: 'Les trois récompenses',
+            instruction:
+              'Dans l’aile des récompenses de Limeiro, choisis trois cartes pour le coffret.',
+            site: '87',
+          }
+    if (hasEncounteredCard(book, '110'))
+      return hasEncounteredCard(book, '000')
+        ? {
+            title: 'La Bénédiction du souverain',
+            instruction:
+              'Range la carte 000 dans la dernière poche imposée. Réunis les cartes 001–099 si le quiz s’est déclenché dans le salon avant la fin de ta collecte.',
+          }
+        : {
+            title: 'L’invitation du souverain',
+            instruction:
+              'Range l’invitation 110, puis présente-la au château de Limeiro. Dwun et List te remettront la carte 000.',
+            site: '85',
+          }
+  }
+  const quizObjective = (): StoryObjective | undefined => {
+    if (worldQuiz || collected === 99 || book.flags.includes('quiz-vainqueur'))
       return {
-        title: 'Le Collier du Paladin',
+        title: 'Le quiz mondial',
         instruction:
-          'Le concours de janvier à Antokiba décerne le collier 084. Il peut dissiper la malédiction des villageois.',
+          'Ouvre Compétition dans le classeur pour répondre aux 100 questions ou récupérer ton invitation si tu as gagné.',
+        competition: true,
+      }
+  }
+  const arrivalObjective = (): StoryObjective | undefined => {
+    if (!sceneDone(book, 'eta'))
+      return sceneObjective('eta', 'Monte dans la tour de Shiso pour écouter Eta.')
+    if (!book.flags.includes(flag('sale')) && !hasEncounteredCard(book, '1217') && !book.jenny)
+      return {
+        title: 'Antokiba · Le Galgaida',
+        instruction:
+          'Termine le plat au Caveau de Riquewihr, puis range la carte 1217 dans le classeur.',
+        site: '34',
+      }
+    if (!book.flags.includes(flag('sale')) && !book.jenny && hasEncounteredCard(book, '1217'))
+      return {
+        title: 'Antokiba · Le comptoir',
+        instruction:
+          'Range le Galgaida dans les poches libres, puis vends-le pour financer les sorts.',
+        site: '39',
+      }
+  }
+  const trainingObjective = (): StoryObjective | undefined => {
+    if (!book.flags.includes(flag('contest')) && !hasEncounteredCard(book, '083'))
+      return {
+        title: 'Antokiba · Le concours de septembre',
+        instruction:
+          'Consulte le tableau des concours et inscris-toi au tournoi de pierre-feuille-ciseaux. L’Épée de vérité est en jeu.',
         site: '33',
       }
-    return {
-      title: 'L’Alexandrite de la chance',
-      instruction:
-        'Reviens au hameau. Range les villageois malades sous forme de carte, matérialise et équipe le collier, puis dissipe leur malédiction.',
-      site: '15',
-    }
+    const bombers = bomberObjective(book)
+    if (bombers) return bombers
+    const training = nextBiscuitLesson(book, character)
+    if (training)
+      return { title: training.title, instruction: training.instruction, site: training.site }
+    if (coast && !sceneDone(book, 'genthru'))
+      return sceneObjective(
+        'genthru',
+        'Rejoins la fosse du duel afin de jouer la confrontation avec Genthru.',
+      )
   }
-  if (!coast && !sceneDone(book, 'alliance'))
-    return sceneObjective(
-      'alliance',
-      'Explore l’île, gagne les concours, échange des cartes et apprends à protéger ton classeur. Une réunion des équipes se prépare près de Masadora.',
+  const collectionObjective = (): StoryObjective | undefined => {
+    if (book.flags.includes('razor') && !coast)
+      return {
+        title: 'La Parcelle de littoral',
+        instruction:
+          'Depuis le phare, rejoins la grotte et attends la marée du matin pour convertir l’entrée en carte 002.',
+        site: '68',
+      }
+    const forestSite = forestLead(book)
+    if (forestSite)
+      return {
+        title: 'Soren et la Parcelle de forêt',
+        instruction:
+          forestSite === '94'
+            ? 'Une rumeur dit qu’un ancien connaît la piste de la 001. Va l’écouter au village.'
+            : forestChallengeAt(book, forestSite)
+              ? 'Soren a suivi la même piste jusqu’au seuil. Va lui parler de la carte 001.'
+              : 'À la lisière du Jardin du dieu de la montagne, retrouve l’empreinte décrite par l’ancien.',
+        site: forestSite,
+      }
+    if (
+      !book.flags.includes(flag('pack')) &&
+      !spells.some(({ id }) => hasEncounteredCard(book, id))
     )
-  if (!coast)
-    return {
-      title: 'Les pirates de Soufrabi',
-      instruction:
-        'Rassemble quinze joueurs pour lancer les épreuves des pirates, puis bats Razor.',
-      site: '67',
-    }
-  return {
-    title: 'La dernière ligne droite',
-    instruction: `${collected}/99 cartes réunies. Complète les poches 001–099 grâce aux quêtes, aux échanges et aux sorts. Le premier classeur complet déclenche le quiz${inRoom ? ' pour tout le salon' : ''}.`,
-    competition: inRoom,
+      return {
+        title: 'La boutique de sorts',
+        instruction:
+          'Achète un premier paquet à Masadora. Un Galgaida vendu rapporte 30 000 J si tu as besoin de financer l’achat.',
+        site: '50',
+      }
   }
+  const villageObjective = (): StoryObjective | undefined => {
+    if (!hasEncounteredCard(book, '075') && !book.flags.includes('alexandrite')) {
+      if (!book.flags.includes('aide-village'))
+        return {
+          title: 'Le hameau des villageois malades',
+          instruction:
+            'Apporte de l’argent et des vêtements aux villageois. Cette expédition chiffre le don à 80 000 J.',
+          site: '15',
+        }
+      if (!book.equipped.includes('084') && !hasEncounteredCard(book, '084'))
+        return {
+          title: 'Le Collier du Paladin',
+          instruction:
+            'Le concours de janvier à Antokiba décerne le collier 084. Il peut dissiper la malédiction des villageois.',
+          site: '33',
+        }
+      return {
+        title: 'L’Alexandrite de la chance',
+        instruction:
+          'Reviens au hameau. Range les villageois malades sous forme de carte, matérialise et équipe le collier, puis dissipe leur malédiction.',
+        site: '15',
+      }
+    }
+  }
+  const coastObjective = (): StoryObjective => {
+    if (!coast && !sceneDone(book, 'alliance'))
+      return sceneObjective(
+        'alliance',
+        'Explore l’île, gagne les concours, échange des cartes et apprends à protéger ton classeur. Une réunion des équipes se prépare près de Masadora.',
+      )
+    if (!coast)
+      return {
+        title: 'Les pirates de Soufrabi',
+        instruction:
+          'Rassemble quinze joueurs pour lancer les épreuves des pirates, puis bats Razor.',
+        site: '67',
+      }
+    return {
+      title: 'La dernière ligne droite',
+      instruction: `${collected}/99 cartes réunies. Complète les poches 001–099 grâce aux quêtes, aux échanges et aux sorts. Le premier classeur complet déclenche le quiz${inRoom ? ' pour tout le salon' : ''}.`,
+      competition: inRoom,
+    }
+  }
+  return (
+    rewardObjective() ??
+    quizObjective() ??
+    arrivalObjective() ??
+    trainingObjective() ??
+    collectionObjective() ??
+    villageObjective() ??
+    coastObjective()
+  )
 }

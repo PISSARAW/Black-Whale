@@ -63,6 +63,6 @@ export function claimSeptemberPrize(book: Book, match: Tournament, now: number) 
   if (book.outside || !match.won || match.lost) return ''
   if (book.quests['083']?.rewardKey) return 'Le prix du tournoi a déjà été converti.'
   if (!convert(book, '083', now)) return 'Le prix ne peut pas se convertir pour le moment.'
-  recordQuestPrize(book, '083', 'contest', book.pending.at(-1)!.key)
+  recordQuestPrize(book, '083', { kind: 'contest', key: book.pending.at(-1)!.key })
   return '083 · Épée de vérité. Range la carte dans les 60 secondes.'
 }

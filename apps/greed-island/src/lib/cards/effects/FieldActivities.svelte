@@ -45,10 +45,13 @@
     const count = book.pending.length
     const result = reward(book, encounter.id, Date.now())
     const won = book.pending.length > count
-    stage?.emit(won ? 'gain' : 'use', encounter.id)
-    const lesson =
-      won && observed && capture?.id === encounter.id ? capture.onCapture(encounter.id) : ''
-    report(lesson ? `${result} ${lesson}` : result)
+    const announceCapture = () => {
+      stage?.emit(won ? 'gain' : 'use', encounter!.id)
+      const lesson =
+        won && observed && capture?.id === encounter!.id ? capture.onCapture(encounter!.id) : ''
+      report(lesson ? `${result} ${lesson}` : result)
+    }
+    announceCapture()
     encounter = undefined
   }
 

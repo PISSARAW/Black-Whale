@@ -52,13 +52,17 @@ function groundBlocked(point: Point) {
 }
 
 export function walkable(point: Point, bridgeOpen: boolean) {
-  const outer = outerGroundAt(point)
-  if (outer && outerCausewayElevated(outer, point)) {
-    if (outer.local) return outerFree(outer)
-    return coastDistance(point) < 0.35
-      ? urbanObstacleHeight(point) === 0
-      : structureHeight(point) === 0
+  const crossCauseway = () => {
+    const outer = outerGroundAt(point)
+    if (outer && outerCausewayElevated(outer, point)) {
+      if (outer.local) return outerFree(outer)
+      return coastDistance(point) < 0.35
+        ? urbanObstacleHeight(point) === 0
+        : structureHeight(point) === 0
+    }
   }
+  const crossCausewayResult = crossCauseway()
+  if (crossCausewayResult !== undefined) return crossCausewayResult
   const lookout = grottoLookoutLevel(point)
   if (lookout !== undefined) return lookout !== null
   if (onDock(point) || inCavePassage(point)) return true
@@ -66,9 +70,12 @@ export function walkable(point: Point, bridgeOpen: boolean) {
   if (etaLevel(point) !== undefined) return structureHeight(point) === 0
   if (groundBlocked(point)) return false
   if (bridgeOpen) return true
-  const beyondSeal = insideBox(point, castleSanctuary)
-  const seal = insideBox(point, { center: castleGate, width: 5.4, depth: 1.25 })
-  return !beyondSeal && !seal
+  const pastSeal = () => {
+    const beyondSeal = insideBox(point, castleSanctuary)
+    const seal = insideBox(point, { center: castleGate, width: 5.4, depth: 1.25 })
+    return !beyondSeal && !seal
+  }
+  return pastSeal()
 }
 
 export function stepToward(from: Point, target: Point, seconds: number): Point {

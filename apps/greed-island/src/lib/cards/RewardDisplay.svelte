@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { SvelteMap } from 'svelte/reactivity'
   import { onMount } from 'svelte'
   import * as THREE from 'three'
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
@@ -123,8 +124,8 @@
       render()
     })
     if (orbit) {
-      const models = new Map([[id, model]])
-      const views = new Map<string, THREE.Vector3>()
+      const models = new SvelteMap([[id, model]])
+      const views = new SvelteMap<string, THREE.Vector3>()
       let activeId = id
       let activeModel = model
       orbit.enablePan = false

@@ -27,7 +27,11 @@ try {
       switch (lesson.kind) {
         case 'timing':
           assert.match(
-            playBiscuitTrial(book, character, lesson.site, lesson.id, { elapsed: 0 }),
+            playBiscuitTrial(book, character, {
+              site: lesson.site,
+              id: lesson.id,
+              input: { elapsed: 0 },
+            }),
             /reprendre/,
           )
           input = {
@@ -37,18 +41,26 @@ try {
           }
           if (beat.share !== undefined) {
             assert.match(
-              playBiscuitTrial(book, character, lesson.site, lesson.id, {
-                ...input,
-                share: beat.share === 50 ? 0 : 50,
+              playBiscuitTrial(book, character, {
+                site: lesson.site,
+                id: lesson.id,
+                input: {
+                  ...input,
+                  share: beat.share === 50 ? 0 : 50,
+                },
               }),
               /reprendre/,
             )
           }
           if (beat.choice) {
             assert.match(
-              playBiscuitTrial(book, character, lesson.site, lesson.id, {
-                ...input,
-                choice: undefined,
+              playBiscuitTrial(book, character, {
+                site: lesson.site,
+                id: lesson.id,
+                input: {
+                  ...input,
+                  choice: undefined,
+                },
               }),
               /reprendre/,
             )
@@ -64,8 +76,8 @@ try {
           input = { creature: lesson.creatures[step] }
           break
       }
-      assert.equal(playBiscuitTrial(book, character, '99', lesson.id, input), '')
-      assert.ok(playBiscuitTrial(book, character, lesson.site, lesson.id, input))
+      assert.equal(playBiscuitTrial(book, character, { site: '99', id: lesson.id, input }), '')
+      assert.ok(playBiscuitTrial(book, character, { site: lesson.site, id: lesson.id, input }))
       assert.equal(lessonProgress(book, lesson), step + 1)
       expedition = restoreExpedition(JSON.stringify(expedition), false)
       assert.equal(expedition.character, character)
@@ -99,9 +111,15 @@ try {
       const lesson = nextBiscuitLesson(expedition.book, character)
       assert.equal(lesson.id, id)
       assert.ok(visitDestination(lesson.site), lesson.title)
-      assert.equal(storyObjective(expedition.book, false, false, character).title, lesson.title)
+      assert.equal(
+        storyObjective(expedition.book, false, { worldQuiz: false, character }).title,
+        lesson.title,
+      )
       if (id === 'jajanken') {
-        assert.equal(playBiscuitTrial(expedition.book, 'kurapika', lesson.site, id, {}), '')
+        assert.equal(
+          playBiscuitTrial(expedition.book, 'kurapika', { site: lesson.site, id, input: {} }),
+          '',
+        )
         assert.equal(nextBiscuitLesson(expedition.book, 'kurapika')?.id, 'transformation')
         assert.equal(lessonProgress(expedition.book, lesson), 0)
       }
@@ -112,10 +130,13 @@ try {
     const emission = nextBiscuitLesson(expedition.book, character)
     if (character === 'gon-freecss') {
       assert.equal(emission.id, 'emission')
-      assert.equal(storyObjective(expedition.book, false, false, character).site, emission.site)
+      assert.equal(
+        storyObjective(expedition.book, false, { worldQuiz: false, character }).site,
+        emission.site,
+      )
       expedition = complete(emission, character, expedition)
     } else assert.equal(emission, undefined)
-    assert.equal(storyObjective(expedition.book, false, false, character).site, '80')
+    assert.equal(storyObjective(expedition.book, false, { worldQuiz: false, character }).site, '80')
   }
 
   const model = await readFile(new URL('../static/gon-tour.glb', import.meta.url))

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { SvelteSet } from 'svelte/reactivity'
   import { onMount } from 'svelte'
   import type { Control } from './three/fieldMovement'
 
@@ -15,13 +16,13 @@
   let gesture: number | undefined
   let knob = $state({ x: 0, y: 0 })
   let sprint = $state(false)
-  let held = new Set<Control>()
+  let held = new SvelteSet<Control>()
 
   $effect(() => {
     if (disabled) reset()
   })
 
-  function apply(next: Set<Control>) {
+  function apply(next: SvelteSet<Control>) {
     for (const control of held) if (!next.has(control)) release('touch-stick:' + control)
     for (const control of next) if (!held.has(control)) press('touch-stick:' + control, control)
     held = next
@@ -36,7 +37,7 @@
     const radius = bounds.width * 0.28
     const ratio = Math.min(1, radius / (length || 1))
     knob = { x: x * ratio, y: y * ratio }
-    const next = new Set<Control>()
+    const next = new SvelteSet<Control>()
     if (length > 8) {
       if (Math.abs(x) > length * 0.35) next.add(x < 0 ? 'left' : 'right')
       if (Math.abs(y) > length * 0.35) next.add(y < 0 ? 'forward' : 'back')
@@ -55,7 +56,7 @@
   function reset() {
     gesture = undefined
     knob = { x: 0, y: 0 }
-    apply(new Set())
+    apply(new SvelteSet())
   }
 
   function end(event: PointerEvent) {
@@ -65,7 +66,7 @@
   function toggleSprint() {
     sprint = !sprint
     if (!held.size) return
-    const next = new Set(held)
+    const next = new SvelteSet(held)
     if (sprint) next.add('run')
     else next.delete('run')
     apply(next)

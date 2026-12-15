@@ -1,21 +1,20 @@
 import * as THREE from 'three'
+import { flightCamera } from './flightCamera'
 import { usesTouchLayout } from '../touchLayout'
 import { planIslandWalk } from '../islandWalk'
-import { makeDuel, opponent, type DuelView } from '../duel'
+import { makeDuel, opponent } from '../duel'
 import { genthruImpact } from '../genthruDuel'
 import { genthruArena } from '../genthruField'
 import { groundPoint, aspect } from '../geography'
-import type { Footstep } from '../footsteps'
-import { bridgeIsClear, type IslandEffect } from '../interactionEffect'
-import { type Expedition } from '../island'
-import type { IslandNen } from '../islandNen'
+
+import { bridgeIsClear } from '../interactionEffect'
+
 import type { Hatsu } from '../nenHatsu'
 import {
   distance,
   movementTick,
   routeThroughStreets,
   stepToward,
-  structureHeight,
   walk,
   walkDirect,
   type Point,
@@ -24,7 +23,7 @@ import { insideTrainingGallery } from '../terrainModels'
 import { guidedTrailView, trailViewAt } from '../trailView'
 import { visitRoomAt } from '../worldBuildings'
 import { isVisitEntrance } from '../worldPassages'
-import { genthruOpponent, type TourCharacter } from '../tourCharacters'
+import { genthruOpponent } from '../tourCharacters'
 import { makeWorldRazor } from './razorGymMatchScene'
 import { wardrobeEdition } from '../expeditionWardrobe'
 import { makeAdventurer } from './adventurer'
@@ -35,66 +34,31 @@ import {
   fieldProps,
   propRouteClearance,
 } from './cardEffects'
-import { nearestArtifact, sceneArtifacts, type CardCue } from '../cards/effects/stage'
+import { nearestArtifact, sceneArtifacts } from '../cards/effects/stage'
 import type { FieldProp } from '../cards/effects/state'
 import { createCardManifestation } from './cardManifestation'
 import { clashAura } from './clashAura'
 import { disposeMeshes } from './disposeMeshes'
 import { makeDuelScene } from './duelScene'
 import { fieldStride, readFieldControls, stepRelativeToView, type Control } from './fieldMovement'
-import { footSurface, groundHeight, makeLandscape, worldPoint } from './landscape'
+import { footSurface, makeLandscape, worldPoint } from './landscape'
 import { makeLandmarks } from './landmarks'
 import { islandActors } from './islandActors'
 import { makeFieldNen } from './fieldNen'
-import type { DuoView } from '../cards/duo'
+
 import { makeSurveyCamera } from './surveyCamera'
 import { addTerrainArchitecture } from './terrainArchitecture'
 
 export type { Control } from './fieldMovement'
 
 type Motion = ReturnType<typeof effectMotion>
-type Config = {
-  canvas: HTMLCanvasElement
-  character: TourCharacter
-  peer?: { character: TourCharacter; read: () => DuoView['peer'] }
-  readExpedition: () => Expedition
-  readEffect: () => IslandEffect | undefined
-  readCardCue?: () => CardCue | undefined
-  readArtifacts?: () => FieldProp[]
-  readNen: () => IslandNen
-  onDuel: (view: DuelView) => void
-  onHatsuInterrupted: () => void
-  onHatsuImpact?: (message: string) => void
-  onMove: (position: Point) => void
-  onWalkEnd?: () => void
-  onArtifact?: (artifact: FieldProp | undefined) => void
-  onHeading: (heading: number) => void
-  onFootstep: (contact: Footstep) => void
-  onUnavailable: () => void
-  runFrames?: (frame: (now: number, draw?: boolean) => void, scene: THREE.Scene) => void
-}
-
+import { type Config, turnToward, cameraClearance, companionRenderer } from './explorationCamera'
 const initialYaw = Math.PI
 const arrivalYaw = Math.PI * 0.46
 const step = movementTick
 const mapAspect = aspect
 const eyeHeight = 1.63
 const exteriorPitch = 0.22
-function turnToward(current: number, target: number, elapsed: number) {
-  const change = Math.atan2(Math.sin(target - current), Math.cos(target - current))
-  return current + change * (1 - Math.exp(-elapsed * 10))
-}
-
-function cameraClearance(pivot: THREE.Vector3, offset: THREE.Vector3, radius: number) {
-  for (let length = 0.5; length <= radius; length += 0.25) {
-    const point = groundPoint(pivot.x + offset.x * length, pivot.z + offset.z * length)
-    const ceiling = groundHeight(point) + structureHeight(point)
-    if (pivot.y + offset.y * length < ceiling + 0.32) {
-      return Math.max(0.5, length - 0.25)
-    }
-  }
-  return radius
-}
 
 export async function startExploration({
   canvas,
@@ -163,31 +127,7 @@ export async function startExploration({
     companion.root.visible = false
     scene.add(companion.root)
   }
-  const peerTarget = new THREE.Vector3()
-  const peerPrevious = new THREE.Vector3()
-
-  function drawCompanion(elapsed: number) {
-    if (!companion) return
-    const remote = peer?.read()
-    if (!remote?.online) {
-      companion.root.visible = false
-      return
-    }
-    const root = companion.root
-    peerTarget.copy(worldPoint(remote.position))
-    if (peerTarget.distanceTo(adventurer.root.position) < 0.46) peerTarget.x += 0.55
-    if (!root.visible) root.position.copy(peerTarget)
-    root.visible = true
-    peerPrevious.copy(root.position)
-    root.position.lerp(peerTarget, 1 - Math.exp(-7 * elapsed))
-    const speed = root.position.distanceTo(peerPrevious)
-    const facing =
-      speed > 0.003
-        ? Math.atan2(root.position.x - peerPrevious.x, root.position.z - peerPrevious.z)
-        : remote.heading
-    root.rotation.y = turnToward(root.rotation.y, facing, elapsed)
-    companion.animate(time, speed, elapsed)
-  }
+  const drawCompanion = companionRenderer(adventurer, companion, peer)
   const buttons = new Map<string, Control>()
   const cameraAnchor = new THREE.Vector3()
   const cameraPivot = new THREE.Vector3()
@@ -353,21 +293,6 @@ export async function startExploration({
     flashlight.intensity = motion.lamp ? 16 : 0
   }
 
-  function flightCamera(cue: CardCue | undefined, now: number, position: Point) {
-    if (
-      surveying ||
-      !(cue?.kind === 'flight' || cue?.spell?.castersFly) ||
-      cue.from.sector ||
-      now - cue.at >= 520 ||
-      distance(cue.from.point, position) <= 8
-    )
-      return
-    const start = worldPoint(cue.from.point)
-    const rise = Math.max(0, now - cue.at) / 440
-    camera.position.copy(start).add(cameraOffset.set(-4.3, 2.8 + rise * 2.4, 5.4))
-    camera.lookAt(start.x, start.y + 1.1 + rise * 5, start.z)
-  }
-
   function advanceSimulation(now: number) {
     const elapsed = Math.min((now - (lastTime ?? now)) / 1000, 0.05)
     time += elapsed
@@ -428,10 +353,10 @@ export async function startExploration({
     adventurer.root.rotation.y = turnToward(adventurer.root.rotation.y, facing, elapsed || 1)
     adjustCamera(elapsed, position)
     const cue = readCardCue?.()
-    flightCamera(cue, now, position)
+    flightCamera(cue, now, { position, surveying, camera, cameraOffset })
     onHeading(yaw)
 
-    drawCompanion(elapsed)
+    drawCompanion(elapsed, time)
     drawDuel(pose, nen)
     drawAura({
       time,

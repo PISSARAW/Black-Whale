@@ -1,4 +1,5 @@
 <script lang="ts">
+  import './bestiary.css'
   import { base } from '$app/paths'
   import { onMount } from 'svelte'
   import {
@@ -92,13 +93,16 @@
           function draw(now: number) {
             frame = 0
             if (!active || document.hidden) return
-            if (preference.matches) job = undefined
-            if (job) {
-              const phase = Math.max(0, (now - job.start) / rig.duration)
-              job.pose(phase)
-              if (phase >= 1) job = undefined
-            } else if (idle && !preference.matches) rig.idle(now / 1000)
-            else rig.reset()
+            const applyPose = () => {
+              if (preference.matches) job = undefined
+              if (job) {
+                const phase = Math.max(0, (now - job.start) / rig.duration)
+                job.pose(phase)
+                if (phase >= 1) job = undefined
+              } else if (idle && !preference.matches) rig.idle(now / 1000)
+              else rig.reset()
+            }
+            applyPose()
             current?.draw()
             if (job || (idle && !preference.matches)) requestDraw()
           }
@@ -175,17 +179,21 @@
       const library = await (loadAudio ?? import('$lib/bestiary/sounds'))
       if (token !== playToken) return
       audio ??= library.createCreatureAudio()
-      await audio.play(id, cue?.motion, {
-        voice: cue?.voice,
-        durationMs: cue ? creatureMovement[id].cueDuration : undefined,
-        pops: cue?.pops,
-        action: cue?.action,
-        onStart: cue
-          ? (startsAt) => {
-              if (token === playToken) preview?.play(cue, startsAt)
-            }
-          : undefined,
-      })
+      const output = audio
+      const playAudio = async () => {
+        await output.play(id, cue?.motion, {
+          voice: cue?.voice,
+          durationMs: cue ? creatureMovement[id].cueDuration : undefined,
+          pops: cue?.pops,
+          action: cue?.action,
+          onStart: cue
+            ? (startsAt) => {
+                if (token === playToken) preview?.play(cue, startsAt)
+              }
+            : undefined,
+        })
+      }
+      await playAudio()
     } catch {
       if (token === playToken) audioError = true
     } finally {
@@ -339,7 +347,7 @@
         {/if}
       </div>
       <ul class="sources" aria-label="Sources">
-        {#each creature.references as { label, url }}
+        {#each creature.references as { label, url } (url)}
           <li><a href={url}>{label}</a></li>
         {/each}
       </ul>
@@ -351,222 +359,5 @@
   :global(body:has(.bestiary)) {
     margin: 0;
     background: #101c1a;
-  }
-  main {
-    max-width: 90rem;
-    margin: auto;
-    padding: clamp(1rem, 3.8vw, 4rem);
-    color: #ece5d1;
-    font-family: system-ui, sans-serif;
-  }
-  header {
-    border-bottom: 1px solid #3b4c43;
-    padding-bottom: 1.4rem;
-  }
-  .back {
-    font-size: 0.9rem;
-  }
-  h1,
-  h2,
-  h3 {
-    font-family: Georgia, serif;
-    font-weight: normal;
-  }
-  h1 {
-    margin: 0.75rem 0 0;
-    font-size: clamp(2.6rem, 7vw, 5rem);
-    line-height: 0.96;
-  }
-  a {
-    color: #e8c78b;
-    text-underline-offset: 0.2em;
-  }
-  nav,
-  .cues,
-  .camera,
-  .actions,
-  .sources {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-  nav {
-    padding: 1.15rem 0;
-  }
-  button,
-  select {
-    font: inherit;
-    color: inherit;
-    background: #1c2a26;
-    border: 1px solid #465950;
-    border-radius: 0.25rem;
-    padding: 0.54rem 0.7rem;
-    min-height: 2.75rem;
-    cursor: pointer;
-  }
-  button:hover,
-  button[aria-pressed='true'] {
-    color: #ffe2a8;
-    background: #2d3e35;
-    border-color: #bda168;
-  }
-  :is(a, button, select):focus-visible {
-    outline: 2px solid #f6d295;
-    outline-offset: 3px;
-  }
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(9.5rem, 13rem) minmax(0, 1fr) minmax(14rem, 20rem);
-    gap: clamp(1rem, 2vw, 2rem);
-    align-items: start;
-  }
-  aside ul,
-  .sources {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  aside button {
-    width: 100%;
-    text-align: left;
-    background: transparent;
-    border-color: transparent;
-  }
-  aside label,
-  aside select {
-    display: none;
-  }
-  .specimen {
-    overflow: hidden;
-    border: 1px solid #4b5e52;
-    border-radius: 0.45rem;
-    background: #162322;
-  }
-  .record {
-    padding: 0.9rem 1rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 0.65rem;
-  }
-  .record p {
-    color: #c3ccbb;
-    margin: 0;
-    font-size: 0.86rem;
-  }
-  h2 {
-    font-size: clamp(1.7rem, 3.2vw, 3rem);
-    color: #f6e2b9;
-    margin: 0.22rem 0 0;
-  }
-  .stage {
-    position: relative;
-    height: clamp(18rem, 32vw, 30rem);
-    border-top: 1px solid #3b4c43;
-  }
-  canvas {
-    display: block;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    cursor: grab;
-  }
-  canvas:active {
-    cursor: grabbing;
-  }
-  .concealed {
-    visibility: hidden;
-  }
-  .stage > p {
-    position: absolute;
-    inset: 40% 1rem auto;
-    text-align: center;
-  }
-  .camera {
-    position: absolute;
-    bottom: 0.6rem;
-    right: 0.6rem;
-  }
-  .camera button {
-    width: 2.75rem;
-    padding: 0;
-  }
-  .movement-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    border-top: 1px solid #3b4c43;
-    padding: 0.6rem 1rem;
-  }
-  .actions {
-    align-items: center;
-  }
-  .actions button {
-    color: #ffe2a8;
-  }
-  .field-notes {
-    padding-block: 0.3rem;
-  }
-  h3 {
-    margin: 1.25rem 0 0.4rem;
-    font-size: 1.14rem;
-    color: #f6d295;
-  }
-  h3:first-child {
-    margin-top: 0;
-  }
-  .field-notes p {
-    line-height: 1.5;
-    margin: 0;
-  }
-  .result:has(p) {
-    margin-top: 0.75rem;
-    padding: 0.65rem 0.8rem;
-    border-inline-start: 2px solid #bda168;
-    background: #1b2b25;
-  }
-  .result p + p {
-    margin-top: 0.55rem;
-    font-style: italic;
-  }
-  .sources {
-    margin-top: 1.1rem;
-    gap: 0.4rem 0.9rem;
-    font-size: 0.84rem;
-  }
-  @media (max-width: 66rem) {
-    .layout {
-      grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr);
-    }
-    .field-notes {
-      grid-column: 2;
-    }
-    aside {
-      grid-row: span 2;
-    }
-  }
-  @media (max-width: 43rem) {
-    .layout {
-      display: block;
-    }
-    aside ul {
-      display: none;
-    }
-    aside label,
-    aside select {
-      display: block;
-    }
-    aside label {
-      margin-bottom: 0.3rem;
-    }
-    aside select {
-      width: 100%;
-      margin-bottom: 0.8rem;
-    }
-    .field-notes {
-      margin-top: 1.35rem;
-    }
   }
 </style>

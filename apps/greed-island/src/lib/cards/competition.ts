@@ -34,13 +34,16 @@ export type Room = {
 export function competitionView(
   room: Room,
   code: string,
-  player: string,
-  now: number,
+  { player, now }: { player: string; now: number },
 ): CompetitionView {
-  const startsAt = room.startsAt
-  const endsAt = startsAt === undefined ? undefined : startsAt + quizSize * questionDuration
-  const finished = endsAt !== undefined && now >= endsAt
-  const index = startsAt === undefined ? -1 : Math.floor((now - startsAt) / questionDuration)
+  const roundTiming = () => {
+    const startsAt = room.startsAt
+    const endsAt = startsAt === undefined ? undefined : startsAt + quizSize * questionDuration
+    const finished = endsAt !== undefined && now >= endsAt
+    const index = startsAt === undefined ? -1 : Math.floor((now - startsAt) / questionDuration)
+    return { startsAt, endsAt, finished, index }
+  }
+  const { startsAt, endsAt, finished, index } = roundTiming()
   const players = [...room.players]
   const ranked = players
     .filter(([, person]) => person.entry.answered > 0)
@@ -75,7 +78,11 @@ export function competitionView(
   }
 }
 
-export function updateCollection(room: Room, player: string, count: number, now: number) {
+export function updateCollection(
+  room: Room,
+  player: string,
+  { count, now }: { count: number; now: number },
+) {
   const member = room.players.get(player)
   if (!member || !Number.isInteger(count) || count < 0 || count > 99) return
   member.cards = count
@@ -86,9 +93,7 @@ export function updateCollection(room: Room, player: string, count: number, now:
 export function answerCompetition(
   room: Room,
   player: string,
-  index: number,
-  option: number,
-  now: number,
+  { index, option, now }: { index: number; option: number; now: number },
 ) {
   const member = room.players.get(player)
   if (
@@ -98,5 +103,5 @@ export function answerCompetition(
     index !== Math.floor((now - room.startsAt) / questionDuration)
   )
     return false
-  return recordAnswer(member.entry, index, option, now - room.startsAt)
+  return recordAnswer(member.entry, index, { option, elapsed: now - room.startsAt })
 }

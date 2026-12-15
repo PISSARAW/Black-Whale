@@ -160,7 +160,7 @@
 
   function recordTrainingCapture(creature: string) {
     return training?.kind === 'capture'
-      ? playBiscuitTrial(book, character, site, training.id, { creature })
+      ? playBiscuitTrial(book, character, { site, id: training.id, input: { creature } })
       : ''
   }
 
@@ -352,11 +352,11 @@
         {#if !scene.done && scene.id === 'genthru'}
           <button onclick={confrontGenthru}>Affronter Genthru dans la clairière</button>
         {:else if !scene.done}
-          <button onclick={() => report(playStoryScene(book, scene.id, site, true))}
+          <button onclick={() => report(playStoryScene(book, scene.id, { site, correct: true }))}
             >{scene.action}</button
           >
           {#if scene.wrong}
-            <button onclick={() => report(playStoryScene(book, scene.id, site, false))}
+            <button onclick={() => report(playStoryScene(book, scene.id, { site, correct: false }))}
               >{scene.wrong[0]}</button
             >
           {/if}

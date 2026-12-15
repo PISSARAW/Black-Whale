@@ -22,9 +22,9 @@ try {
   const { allocate, storageTime } = await load('cards/book')
   const game = newDuo()
   const now = 100_000
-  const gon = addDuoPlayer(game, 'Gon', 'premier', now)
-  const killua = addDuoPlayer(game, 'Killua', 'second', now)
-  const act = (slot, payload, time = now) => actOnDuo(game, slot, payload, time)
+  const gon = addDuoPlayer(game, 'Gon', { entry: 'premier', now })
+  const killua = addDuoPlayer(game, 'Killua', { entry: 'second', now })
+  const act = (slot, payload, time = now) => actOnDuo(game, slot, { payload, now: time })
   const grant = (player, id) => {
     player.book.serial = game.serial
     const copy = allocate(player.book, id)
@@ -34,7 +34,7 @@ try {
   }
 
   act(0, { action: 'sync', position: duoStops.masadora })
-  assert.equal(duoView(game, 'ROOM', 0, now).stop, 'shiso')
+  assert.equal(duoView(game, 'ROOM', { slot: 0, now }).stop, 'shiso')
   gon.position = { ...duoStops.counter }
   killua.position = { ...duoStops.counter }
   gon.milestone = killua.milestone = 1

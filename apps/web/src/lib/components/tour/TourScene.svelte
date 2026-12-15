@@ -14,17 +14,16 @@
    *
    * three.js is pulled in on mount so the server never evaluates WebGL to render a page.
    */
-  import { onMount, untrack, type ComponentProps } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { touchDisplacement, touchKind, touchTurn } from '$lib/tour/auraTouch'
   import {
     createNenTechniqueState,
     isAuraAtRest,
     transitionNen,
-    type NenTechnique,
     type NenTechniqueAction,
     type NenTechniqueState,
   } from '@black-whale/nen-engine'
-  import type { Ship, TierPlan } from '$lib/tour/blueprint'
+  import type { TierPlan } from '$lib/tour/blueprint'
   import {
     ceilingOf,
     entrySpace,
@@ -42,7 +41,6 @@
     doorExit,
     emptiedOn,
     eyeHeightIn,
-    FLOCK_BIRDS,
     heldSolidIds,
     eyesOf,
     linkIsOpen,
@@ -54,17 +52,8 @@
     solidWalls,
     walkedPlan,
     walksThroughWalls,
-    type TourWorld,
   } from '$lib/tour/hatsu'
-  import {
-    TENTACLES,
-    apparitionsOn,
-    coinAt,
-    wormMouthAt,
-    wormMouths,
-    type Apparition,
-    type TourFlash,
-  } from '$lib/tour/apparitions'
+  import { TENTACLES, apparitionsOn, coinAt, wormMouthAt, wormMouths } from '$lib/tour/apparitions'
   import { GrimmelView } from '$lib/tour/GrimmelView'
   import { HanzoContactScene } from '$lib/tour/HanzoContactScene'
   import {
@@ -73,7 +62,6 @@
     grimmelFacing,
     GRIMMEL_DRAW_SECONDS,
     GRIMMEL_IMPACT_SECONDS,
-    type GrimmelPossession,
   } from '$lib/tour/grimmel'
   import { loostAnArrow } from '$lib/audio/hatsuSounds'
   import { comfort, reducedMotion, setComfort, type Comfort } from '$lib/tour/comfort'
@@ -82,12 +70,9 @@
   import { HUMAN_LOD_DISTANCE } from '$lib/tour/humanFigure'
   import { setHumanExtremityLod } from '$lib/tour/humanExtremityLod'
   import { shownState } from '$lib/tour/apparitionShown'
-  import type { HumanPose } from '$lib/tour/humanAnimation'
-  import type { HumanFigure } from '$lib/tour/humanFigure'
+
   import * as humanCarry from '$lib/tour/humanSceneCarry'
-  import { styleNenCreature } from '$lib/tour/nenCreatureFigure'
-  import { cardFaceSvg } from '$lib/tour/cardArt'
-  import { type CardFace, type EyeFeed } from '$lib/tour/morena'
+
   import {
     SPRINT_SPEED,
     STICK_RADIUS,
@@ -96,7 +81,6 @@
     glide,
     linkUnderfoot,
     stepsIn,
-    stickVector,
     walkInput,
     wayOutOfInterior,
   } from '$lib/tour/navigation'
@@ -114,7 +98,7 @@
   import { updateWalkOptics, WalkTemporalState, SEALED_EXPOSURE } from '$lib/tour/walkPostEffects'
   import { ConcertStageView } from '$lib/tour/ConcertStageView'
   import { positionHeldFlute } from '$lib/tour/heldFlute'
-  import type { ConcertPerformance } from '$lib/tour/melodyConcert'
+
   import { walkingHeadMotion, easeWalkingGround } from '$lib/tour/walkingCamera'
   import {
     EYE_HEIGHT,
@@ -129,7 +113,7 @@
   import { RoomConditionCache } from '$lib/tour/roomCondition'
   import { heardNeighbourOf, roomSoundProfileOf } from '$lib/tour/roomSound'
   import { liveShuTraces, shuTraceOf, type ShuTrace } from '$lib/tour/shuTrace'
-  import type { LaplacePose, LaplaceTimeline } from '$lib/tour/laplaceTimeline'
+  import type { LaplacePose } from '$lib/tour/laplaceTimeline'
   import { LaplaceRoomReplay, TourRoomDust } from '$lib/tour/laplaceRoomReplay'
   import { driftTourSolids } from '$lib/tour/tourSolidDrift'
   import { LaplaceFigures } from '$lib/tour/laplaceFigures'
@@ -158,7 +142,6 @@
     placeTourCamera,
     thirdPersonHeading,
     TourCameraFov,
-    type ThirdPersonCamera,
   } from './TourCameraPlacement'
   import { TOUR_CAMERA_TRACE_ATTRIBUTE, traceTourCamera } from './TourCameraTrace'
   import { SkillHunterView, skillHunterMode } from '$lib/tour/SkillHunterView'
@@ -168,32 +151,26 @@
     CONVERT_END_SECONDS,
     ConvertHandsGesture,
     convertHandsInReach,
-    type ConvertHandsCast,
   } from '$lib/tour/ConvertHandsGesture'
   import { GalleryFakeGesture, galleryFakeEase } from '$lib/tour/GalleryFakeGesture'
-  import {
-    GHOSTWRITER_DURATION,
-    LovelyGhostwriterView,
-    type GhostwriterCue,
-  } from '$lib/tour/LovelyGhostwriterView'
+  import { GHOSTWRITER_DURATION, LovelyGhostwriterView } from '$lib/tour/LovelyGhostwriterView'
   import { isTheVisitors } from '$lib/tour/emperor'
   import { ChainAuraView } from '$lib/tour/ChainAuraView'
   import { chainMetal } from '$lib/tour/chainMetal'
   import { humanHandRig } from '$lib/tour/humanHandRig'
   import { chainLinkGeometry } from '$lib/tour/chainTipKit'
   import { ChrolloViewArms, TOUR_HAND_LAYER } from '$lib/tour/ChrolloViewArms'
-  import { SkillHunterPropView, type SkillHunterPropCue } from '$lib/tour/SkillHunterPropView'
+  import { SkillHunterPropView } from '$lib/tour/SkillHunterPropView'
   import {
     GALLERY_FAKE_CLOSE_SECONDS,
     GALLERY_FAKE_TOUCH_SECONDS,
     GALLERY_FAKE_END_SECONDS,
     galleryFakeTouch,
-    type GalleryFakeCast,
   } from '$lib/tour/galleryFake'
   import { ROYAL_SALON } from '$lib/tour/royalSalonView'
   import { BlackVoiceView, blackVoiceGesture } from '$lib/tour/BlackVoiceView'
   import { BLACK_VOICE_CONTACT_MS, blackVoiceMotion } from '$lib/tour/blackVoice'
-  import { walkFrameDelta, type WalkPose } from '$lib/tour/walkPose'
+  import { walkFrameDelta } from '$lib/tour/walkPose'
   // The roar makes a noise of its own rather than reporting one: it is answered
   // to a keypress, so it does not go through the page's report-to-sound table.
   // The flock's chirp is raised by the page itself, where the arrival happens.
@@ -207,7 +184,7 @@
   import { buildCasinoSpiralView } from '$lib/tour/casinoSpiralView'
   import { buildGangwayView, type GangwayView } from '$lib/tour/gangwayView'
   import { offersRouteInteriorExit, TSERRIEDNICH_HALL } from '$lib/tour/tserriednichRoute'
-  import type { GangwayPresentation } from '$lib/tour/gangwayLockdownView'
+
   import {
     enterGangway,
     gangwayPaths,
@@ -216,10 +193,10 @@
     stepGangway,
     type GangwayWalk,
   } from '$lib/tour/gangwayNavigation'
-  import { NO_HOUR, type ShipHour } from '$lib/tour/hour'
+  import { NO_HOUR } from '$lib/tour/hour'
   import { TourHourView } from '$lib/tour/hourView'
   import { createDeckMaterials } from '$lib/tour/deckMaterials'
-  import { refractionAmount, type AuraGlass } from '$lib/tour/auraRefraction'
+  import { refractionAmount } from '$lib/tour/auraRefraction'
   import {
     animateVisibleScene,
     createSceneRuntime,
@@ -229,7 +206,7 @@
   import { SceneInsets } from '$lib/tour/sceneInsets'
   import { listenToSceneInput, sceneKeyIsForElsewhere } from '$lib/tour/sceneInput'
   import { PortalRenderer } from '$lib/tour/PortalRenderer'
-  import { TierView, type BuiltTierView, type RoomDetailMode } from '$lib/tour/TierView'
+  import { TierView, type BuiltTierView } from '$lib/tour/TierView'
   import {
     AURA_LIGHT_INTENSITY,
     NIGHT_LIGHT_INTENSITY,
@@ -237,457 +214,23 @@
   } from '$lib/tour/TourAtmosphereView'
   import { apparitionKey, landingActorSteps } from '$lib/tour/landingActorWarmup'
   import { ApparitionView } from '$lib/tour/ApparitionView'
-  import { buildBasicApparition, BIRD_TETHER, BIRD_WINGS } from '$lib/tour/apparitionBasicView'
-  import { buildAntennaApparition } from '$lib/tour/antennaModel'
-  import { buildObjectApparition, CHAIN_LINKS } from '$lib/tour/apparitionObjectView'
-  import { buildWormPortal } from '$lib/tour/apparitionPortalView'
-  import { batchNenModel } from '$lib/tour/nenModelBatch'
-  import { buildRoyalBeastApparition } from '$lib/tour/apparitionRoyalBeastView'
-  import { buildBiohazardApparition } from '$lib/tour/apparitionBiohazardView'
-  import { buildSupportBeastApparition } from '$lib/tour/apparitionSupportBeastView'
-  import { buildMangaPropApparition } from '$lib/tour/apparitionMangaPropView'
-  import { buildEmbellishmentApparition } from '$lib/tour/apparitionEmbellishmentView'
-  import { buildInsectApparition } from '$lib/tour/apparitionInsectView'
-  import { buildSnakeApparition } from '$lib/tour/apparitionSnakeView'
-  import { buildGuardianApparition } from '$lib/tour/apparitionGuardianView'
-  import { buildMechanicalApparition } from '$lib/tour/apparitionMechanicalView'
-  import { buildCrawlingApparition } from '$lib/tour/apparitionCrawlingView'
-  import { buildSpriteApparition } from '$lib/tour/apparitionSpriteView'
-  import { buildDragonApparition } from '$lib/tour/apparitionDragonView'
-  import { buildVowApparition } from '$lib/tour/apparitionVowView'
-  import { buildAnimalApparition } from '$lib/tour/apparitionAnimalView'
+
+  import { CHAIN_LINKS } from '$lib/tour/apparitionObjectView'
+
   import { HatsuSceneEffects } from '$lib/tour/HatsuSceneEffects'
   import { NenSceneAura } from '$lib/tour/NenSceneAura'
   import { auraSightOf } from '$lib/tour/auraSight'
-  import { pressTen, wasRefused, type NenOutcome } from '$lib/tour/nenPress'
+  import { pressTen, wasRefused } from '$lib/tour/nenPress'
   import TourNenControls from './TourNenControls.svelte'
   import TourNenJournal from './TourNenJournal.svelte'
-  import type { NenCauseEntry } from '$lib/tour/nenFeedback'
-  import type { Link, Space, Structure, Vec2, WallSegment } from '$lib/tour/types'
 
-  interface Props {
-    ship: Ship
-    /** The deck being walked. Two-way: stairs change it from inside. */
-    tierId: string
-    /** The space the visitor currently stands in. */
-    currentSpace?: Space | null
-    availableLink?: { link: Link; to: string } | null
-    deckTransitions?: boolean
-    /** Whether the chapter 419 gangway is currently extended. */
-    retractableGangwayOpen?: boolean
-    gangwayLockdown?: boolean
-    gangwayPresentation?: GangwayPresentation
-    guidedRoute?: boolean
-    /** Set to jump the visitor somewhere; cleared once honoured. */
-    jumpTo?: string | null
-    /**
-     * Where in that space to land, for the one arrival that has a point rather
-     * than a room: Halkenburg's arrow puts the visitor where it fell.
-     */
-    jumpAt?: Vec2 | null
-    /** Optional facing for a jump owned by a game rather than a doorway. */
-    jumpHeading?: number | null
-    /** Optional vertical angle for a jump authored from a manga panel. */
-    jumpPitch?: number | null
-    /** Optional camera height for an aerial manga plan. */
-    jumpEyeHeight?: number | null
-    jumpCameraDistance?: number | null
-    /** Published rooms to draw when an aerial plan excludes inferred connectors. */
-    jumpVisibleSpaceIds?: readonly string[] | null
-    /** Whether the pointer is captured, so the page can say how to get out. */
-    engaged?: boolean
-    /** Whether the walk is being driven by touch. */
-    touch?: boolean
-    /** Labels for the on-screen controls a touchscreen gets. */
-    touchLabels: { move: string; cast: string }
-    /** Labels for silencing and restoring the walk audio. */
-    soundLabels: { silence: string; restore: string }
-    /** Labels for the chapter 419 gangway control. */
-    gangwayLabels?: { extend: string; retract: string }
-    /**
-     * What the door or stairwell within reach is called, worded for a button
-     * rather than for a key. `null` when there is nothing to take.
-     */
-    touchUseLabel?: string | null
-    /** Where the visitor stands, for the mini-map. */
-    position?: Vec2
-    /** Which way they face, in radians, for the mini-map cone. */
-    heading?: number
-    /** Vertical camera angle, exposed for games whose reticle targets body height. */
-    lookPitch?: number
-    /** Live eye displacement owned by a game, such as an Arena jump arc. */
-    eyeHeightOffset?: number
-    /** Presentation-only yaw and pitch impulse owned by the active game. */
-    cameraImpulse?: Vec2
-    /** Optional shoulder camera owned by a game layered over the walk. */
-    thirdPerson?: ThirdPersonCamera | null
-    /**
-     * What Nen is currently doing to the ship. The scene is the only thing that
-     * draws it; `$lib/tour/hatsu` is the only thing that decides it.
-     */
-    world?: TourWorld
-    /** The colour of the technique holding the ship, for the aura shells. */
-    auraColour?: string | null
-    /** Standard Nen state of the first-person visitor. */
-    nen?: NenTechniqueState
-    /** Modes with their own Nen HUD still use the shared renderer without duplicating controls. */
-    showNenControls?: boolean
-    /** Lets a mode replace the Tour keyboard vocabulary with its own shared control scheme. */
-    keyboardNen?: boolean
-    modeKeyboard?: boolean
-    onWalkPose?: (pose: WalkPose) => void
-    laplace?: LaplaceTimeline
-    laplaceAmbush?: boolean
-    /** Freezes movement and scene shortcuts while a modal owned by the page is open. */
-    inputDisabled?: boolean
-    movementDisabled?: boolean
-    concert?: ConcertPerformance
-    /** Visible-but-disabled principles for modes that intentionally implement a subset. */
-    nenAvailability?: Partial<Record<NenTechnique | 'hatsu' | 'action', boolean | string>>
-    /** Controlled modes receive every accepted standard Nen action here. */
-    onNenChange?: (action: NenTechniqueAction) => NenOutcome
-    /** Canonical F delegated to a mode when it is not a scene-object action. */
-    onPhysicalNenAction?: () => void
-    /**
-     * The one technique that is an event rather than a thing, and the count of
-     * how many have been cast.
-     *
-     * A blast and a punch leave nothing standing, so they are not in the world:
-     * the page hands one over, the walk plays it out and forgets it. The
-     * sequence number is what makes casting the same blast at the same room
-     * twice two events rather than one — the value is otherwise identical, and
-     * an unchanged prop is not a second cast.
-     */
-    flash?: (TourFlash & { seq: number }) | null
-    /** Whether a technique the walk answers to is active, so aiming is live. */
-    aiming?: boolean
-    /**
-     * Whether the active technique can be turned on its own user.
-     *
-     * Black Voice is the reason this exists: the needle goes into a thing or
-     * into the visitor, and the reticle is nearly always on something, so
-     * aiming at nothing is not a gesture a walk can reliably make. The second
-     * place on the wheel is that gesture — cast with an empty reticle,
-     * whatever is actually in front.
-     */
-    selfCastable?: boolean
-    /**
-     * The two techniques the two keys play, when the aura in hand is two.
-     *
-     * Double Face is what this is for: the book is open on one page and a
-     * ribbon is holding a second, and both are live. F plays the open page and
-     * the second of the wheel plays the bookmarked one — which is the only
-     * thing the scene has to know about it. Named, because a phone has no keys
-     * and the wheel says which place is which. `null` under everything else.
-     */
-    hands?: { first: string; second: string } | null
-    /**
-     * The three airs the wheel plays, when what is in hand is an instrument
-     * rather than a technique to be aimed.
-     *
-     * Enchanting Music is the whole of it: the flute is materialized for as
-     * long as the aura is up, and which piece is played is chosen at the moment
-     * of playing — F for the lively one, and the wheel for the soft and the
-     * sharp. Named, for the same reason the two pages are: a phone has no keys,
-     * and the wheel has to say which piece each place plays. `null` elsewhere.
-     */
-    tunes?: { first: string; second: string; third: string } | null
-    /**
-     * Whether the technique in hand is cast with two hands rather than one.
-     *
-     * The Sun and Moon is the whole of it: one hand puts the sun on and the
-     * other the moon, and which of the two a thing wears decides what it does
-     * when it meets another. So the second place on the wheel is the second
-     * hand here as well. Unnamed, unlike the book's two pages and the flute's
-     * three airs, because the marks themselves are the labels.
-     */
-    twoHanded?: boolean
-    /**
-     * What the thing already cast is to be told to do next, named.
-     *
-     * A double, an owl and an insect are sent out once and then keep taking
-     * orders — watch, follow, wander, film — and the order is not a second
-     * cast, it is a word to something already standing there. It rides the
-     * same wheel all the same: two things in one technique means two places
-     * on it, whichever kind of thing the second one is. `null` under
-     * everything that is only ever cast.
-     */
-    orders?: string | null
-    /** Give that order. Called instead of a cast when the wheel lands on it. */
-    onOrder?: () => void
-    /**
-     * Paint the deck in what it is worth as evidence rather than in what its
-     * rooms are for: the reveal. It changes nothing about the ship — the same
-     * walls, the same solids — only what the surfaces say about themselves.
-     */
-    reveal?: boolean
-    /** Context-specific room dressing for a mode that reuses the tour renderer. */
-    roomDetailMode?: RoomDetailMode
-    /**
-     * Where the visitor has sat down, if they have.
-     *
-     * The walk is a walk, and one thing aboard is not: Morena's game is played
-     * sitting at a table opposite the person dealing it. Sat down, the legs
-     * stop answering — no keys, no stick, no stairs — and the head keeps
-     * looking around, which is the whole of what a seated body still does. The
-     * eye drops to `eye` metres above the deck, because a chair is the reason
-     * the table is at chin height.
-     *
-     * `null` everywhere else, and the walk is unchanged by it.
-     */
-    seated?: { at: Vec2; heading: number; eye: number } | null
-    /**
-     * Things to draw that the ship is not holding.
-     *
-     * `apparitionsOn` answers what Nen has left standing, which is the only
-     * thing the walk itself puts in a room. A page that owns some other state —
-     * a hand of cards on a table — hands its own list in here and gets the same
-     * treatment: built once, keyed on `id`, moved rather than rebuilt.
-     */
-    extras?: Apparition[]
-    landingActors?: (tierId: string, spaceId: string) => Apparition[]
-    /** Moving solids supplied by a game layered over the walk. */
-    collisionWalls?: WallSegment[]
-    /** Named canonical bodies by room; sound may react without drawing a crowd. */
-    roomOccupancy?: Readonly<Record<string, number>>
-    /** Mode-owned injury or boost applied to ordinary walking pace. */
-    paceMultiplier?: number
-    nenCauses?: readonly NenCauseEntry[]
-    staggered?: boolean
-    french?: boolean
-    /**
-     * What a camera the page has put in the room is looking at.
-     *
-     * The walk already insets a second picture in the corner whenever Little
-     * Eye has been sent somewhere — that inset *is* the technique, and an
-     * insect flying a room nobody can see through is a fly. The table plays the
-     * same technique from a hand's width above the cards, so it hands its own
-     * camera in here and gets the same corner: where the eye is, what it is
-     * pointed at, and nothing else. `null` when there is no eye at the table.
-     */
-    feed?: EyeFeed | null
-    /**
-     * And what a camera the page has already *taken* is showing.
-     *
-     * The same shape and the opposite tense. `feed` is live — the picture goes
-     * when the thing making it goes — and this is a recording, so it takes the
-     * corner the walk already keeps for playback: the bird's ten seconds are
-     * inset bottom right, and so is this. Whatever is in it was filmed by
-     * something that is not filming any more.
-     */
-    record?: EyeFeed | null
-    /**
-     * A colour the whole room is standing in, or `null` for the ship's own.
-     *
-     * Not a light and not an overlay: the ambient *is* the exposure here — the
-     * image is baked into the vertices and one flat white constant is what
-     * shows it — so colouring that constant colours everything the room is
-     * made of at once, which is the only honest way to say "the room is not
-     * itself at the moment". The air takes it too, or the far end of a space
-     * would stay the ship's own near-black and give the lie away.
-     *
-     * Parallel Future is what this is for: ten seconds are owed back, and until
-     * they are paid the visitor is somewhere everybody else has already been.
-     */
-    tint?: number | null
-    /**
-     * The `id` of the extra down the reticle, mirrored out.
-     *
-     * The room and the solid are found by walking the floor plan, which is what
-     * a wall is: a line on a deck. A card is not on the deck plan at all — it is
-     * eleven centimetres of table, and the only honest way to ask which one a
-     * seated visitor is looking at is to trace the ray at it. So this is the one
-     * thing in the walk that is picked rather than computed, and only the things
-     * the page marked `pick` are in the running.
-     */
-    aimedExtra?: string | null
-    /**
-     * Fired when the visitor takes hold of what is down the reticle.
-     *
-     * A click, or a tap that went nowhere. What it means is entirely the page's:
-     * the scene knows it was card `hand-joker` and nothing whatever about what
-     * playing a Joker does.
-     */
-    onPick?: (id: string) => void
-    /**
-     * Whether a click with the pointer held is a cast.
-     *
-     * It is, on the walk: the reticle is where the aura goes and the mouse is
-     * the only thing pointing anywhere. At Morena's table it is not — the mouse
-     * is how a card is chosen, and a technique spent by a stray click on the
-     * wood would be the game playing itself. F still casts in both places.
-     */
-    castOnClick?: boolean
-    /** The room down the reticle, mirrored out for the read-out. */
-    aimedAt?: Space | null
-    /** The solid down the reticle, for the techniques that work on solids. */
-    aimedSolidAt?: Structure | null
-    /** A sourced visual surface under the reticle; never treated as a movable solid. */
-    aimedDetailAt?: TourDetailTag | null
-    /**
-     * Fired when the visitor casts on what they are facing.
-     *
-     * `hand` is which wheel position cast: a quick H is first, H then 2 is second. What that means
-     * is the page's business — a second page of the book, or the second of a
-     * technique's two hands — and the scene only reports which was pressed.
-     */
-    hanzoContactExercise?: boolean
-    onHanzoContact?: () => void
-    bookPageName?: (kind: string) => string
-    onBookShortcut?: () => void
-    convertHandsExercise?: boolean
-    convertHandsCast?: ConvertHandsCast | null
-    onConvertHandsContact?: (sequence: number, touched: boolean) => void
-    galleryFakeCast?: GalleryFakeCast | null
-    onGalleryFakeContact?: (sequence: number, touched: boolean) => boolean
-    onGalleryFakeEnd?: (sequence: number) => void
-    skillHunterProp?: SkillHunterPropCue | null
-    ghostwriterCue?: GhostwriterCue | null
-    chainPrisoner?: string | null
-    chainTarget?: { sequence: number; id: string } | null
-    onChainContact?: (sequence: number, arrived: boolean) => void
-    grimmelActive?: boolean
-    grimmelCanCast?: boolean
-    grimmelPossession?: GrimmelPossession | null
-    grimmelBodyName?: string
-    onGrimmelImpact?: (possession: GrimmelPossession) => void
-    fireGrimmel?: (() => void) | null
-    onCast?: (
-      spaceId: string | null,
-      solidId: string | null,
-      hand: 'first' | 'second' | 'third',
-    ) => void
-    /** Standard H-key entry point, separate from clicks and physical F actions. */
-    onHatsu?: (
-      spaceId: string | null,
-      solidId: string | null,
-      hand: 'first' | 'second' | 'third',
-    ) => void
-    /** Exceptional abilities which remain usable after entering Zetsu. */
-    hatsuAllowedInZetsu?: boolean
-    /** Abilities, such as Parallel Future, which cannot be activated before Zetsu. */
-    hatsuRequiresZetsu?: boolean
-    /** Fired whenever the visitor sets foot in a different space. */
-    onArrive?: (spaceId: string | null) => void
-    /**
-     * Asked every couple of seconds while Chrollo's fish are loose.
-     *
-     * They eat what they touch, and what they touch is a matter of how long
-     * they have been swimming — which is the scene's clock and nobody else's.
-     * What they take is still the pure layer's decision.
-     */
-    onFish?: () => void
-    /**
-     * Asked every few seconds while Secret Window's free bird is out.
-     *
-     * The bird is the other thing aboard that moves without being cast at: it
-     * works its way through the ship a door at a time, on the same clock the
-     * fish feed on. Which door it takes is the pure layer's decision.
-     */
-    onOwl?: () => void
-    /**
-     * Asked once a second while a bird is materialized.
-     *
-     * Secret Window holds for twenty seconds and then it is gone. The count is
-     * the clock's, so the walk says only that a second went by; what that does
-     * to the bird, and what it hands back when the twenty are up, is the pure
-     * layer's.
-     */
-    onOwlSecond?: () => void
-    /**
-     * Asked every tenth of a second while The Sun and Moon has anything marked.
-     *
-     * The marks close on each other and go off when they touch, which is the
-     * one thing in the walk that happens between casts rather than on one. The
-     * clock is the same one the drift is drawn off — so what is seen touching
-     * is what detonates — and `delta` is how much of a second went by, because
-     * the tick is not owed by a frame that dropped.
-     */
-    onPolarity?: (seconds: number, delta: number) => void
-    /**
-     * Asked every few seconds while Little Eye's insect is out scouting.
-     *
-     * The bird is the other thing aboard that moves without being cast at: it
-     * works its way through the ship a door at a time, on the same clock the
-     * fish feed on. Which door it takes is the pure layer's decision.
-     */
-    onScout?: () => void
-    /**
-     * Asked every couple of seconds while a Guardian Spirit Beast is working.
-     *
-     * Three of them keep going after the cast — Tubeppa's melts what is in the
-     * room, Luzurus's reels in what it caught and eats it, Salé-salé's fills
-     * the room a part at a time — and all three are the same kind of event as
-     * the fish feeding: something that happens on the clock rather than on a
-     * key. What one step of each takes is the pure layer's decision.
-     */
-    onBeast?: () => void
-    /**
-     * Asked when the visitor walks into the coin off Zhang Lei's wheel.
-     *
-     * The same shape as the tunnel: a thing hanging in a room that is taken by
-     * going and standing where it is, rather than by aiming at it. What taking
-     * it is worth is the pure layer's.
-     */
-    onCoin?: (spaceId: string) => void
-    /**
-     * Whether the technique in hand is one that throws a thread.
-     *
-     * Machi's stitches mend, and the walk has nothing torn in it that a visitor
-     * can reach on foot — so what the thread is for here is reaching it: it
-     * takes hold of whatever is down the reticle and pulls. The cast itself
-     * goes through `onCast` exactly as every other one does; this only says
-     * that the walk should also swing.
-     */
-    swings?: boolean
-    /**
-     * Whether the technique in hand pulls its own user along the strand.
-     *
-     * Bungee Gum's propulsion, and the reason it is not `swings`: the gum aimed
-     * at a thing brings the *thing* in, and only the gum aimed at nothing turns
-     * round and brings the visitor. So this rides the same arc Machi's thread
-     * rides — the ship has one way of carrying a body across a gap and there is
-     * no reason to draw a second — but only on the cast with the reticle empty,
-     * which is the one the rules answer with `gum-propulsion`.
-     */
-    propels?: boolean
-    /**
-     * The body the visitor has a filament on, and where it is standing.
-     *
-     * Bungee Gum on a person is a hold in `cast/` rather than `TourWorld.gum` —
-     * the walk keeps what is done to people apart from what is done to the ship
-     * on purpose — so the far end of the strand is handed in rather than looked
-     * up. `null` while nobody is stuck, which is most of the walk.
-     */
-    gumOn?: { spaceId: string; at: Vec2 } | null
-    /**
-     * Asked, on the same arrival, where Fugetsu's tunnel comes out — or `null`
-     * when the visitor did not step into either of its ends.
-     */
-    onWorm?: (spaceId: string | null, arrivedFrom: string | null) => string | null
-    /**
-     * What time it is aboard, at the event the walk is projecting.
-     *
-     * Two windows in three hundred and fourteen spaces read this and nothing
-     * else does — an unlit corridor is black at every hour by construction. The
-     * hour itself is not worked out here: it is arbitrated on the server, off
-     * the same voyage clock `/ship` reads, so the sky behind the bay agrees with
-     * the people the same projection put in the rooms. See `$lib/tour/hour`.
-     */
-    hour?: ShipHour
-    /** Shown while three.js and the first deck are being prepared. */
-    loadingLabel: string
-    /** Shown instead of the walk when the browser cannot give us WebGL. */
-    unsupportedLabel: string
-    unavailable?: boolean
-    fallbackActions?: ComponentProps<typeof TourSceneFallback>['actions']
-    /** Optional bindable for capturing the pure canvas */
-    takeScreenshot?: (() => Promise<Blob | null>) | null
-    /** Gyo mode toggle */
-    gyoMode?: boolean
-    /** Whether the visitor's nodes are open. Before that, aura is only a pressure. */
-    awakened?: boolean
-  }
+  import type { Link, Space, Vec2 } from '$lib/tour/types'
+
+  import type { Props } from './tourSceneProps'
+  import { apparitionMaterials } from './apparitionMaterials'
+  import { apparitionBuilder, type Shown } from './apparitionBuilder'
+  import { flockOrbit } from './flockOrbit'
+  import { tourStick } from './tourStick.svelte'
 
   let {
     ship,
@@ -882,48 +425,10 @@
   let ready = $state(false)
   let gangwayOccupied = $state(false)
 
-  /**
-   * The virtual joystick, as a vector inside the unit circle: `x` to the right,
-   * `z` forward. The keyboard's held keys deliberately stay out of Svelte's
-   * reactivity; this one cannot, because the knob is drawn from it.
-   */
-  let stick = $state<Vec2 | null>(null)
-  let stickBase = $state<HTMLDivElement | null>(null)
-  /** Which finger has the stick, so a second one looking around cannot steal it. */
-  let stickFinger: number | null = null
-
-  /** How hard the stick is being pushed, for the ring that says it is running. */
-  const push = $derived(stick ? Math.hypot(stick[0], stick[1]) : 0)
-
-  const setStick = (finger: Touch) => {
-    const base = stickBase?.getBoundingClientRect()
-    if (!base) return
-    stick = stickVector(
-      finger.clientX - (base.left + base.width / 2),
-      finger.clientY - (base.top + base.height / 2),
-    )
-  }
-
-  const gripStick = (event: TouchEvent) => {
-    const finger = event.changedTouches[0]
-    if (!finger || stickFinger !== null) return
-    stickFinger = finger.identifier
-    setStick(finger)
-  }
-
-  const dragStick = (event: TouchEvent) => {
-    for (const finger of Array.from(event.changedTouches)) {
-      if (finger.identifier === stickFinger) setStick(finger)
-    }
-  }
-
-  const dropStick = (event: TouchEvent) => {
-    for (const finger of Array.from(event.changedTouches)) {
-      if (finger.identifier !== stickFinger) continue
-      stickFinger = null
-      stick = null
-    }
-  }
+  const joystick = tourStick()
+  const { gripStick, dragStick, dropStick } = joystick
+  const stick = $derived(joystick.stick)
+  const push = $derived(joystick.push)
 
   onMount(() => {
     // A coarse pointer anywhere means there is a touchscreen, even on a hybrid
@@ -1877,84 +1382,14 @@
       // the rest of this block keeps is the rule the shells keep: nothing here
       // knows a technique by name — it is handed a kind, a colour and a size.
 
-      /**
-       * One apparition on screen: the group it hangs in, and the key it was
-       * built from, so a card that turns from blue to red is rebuilt and an
-       * owl that has not changed is left alone.
-       */
-      type Shown = {
-        key: string
-        kind: Apparition['kind']
-        root: import('three').Group
-        /** The part that turns: a head, a card, a sigil. */
-        turns: import('three').Object3D | null
-        /** Where it hangs, before the hover is added to it. */
-        y: number
-        /** The middle of the room it swims, for the ones that do not stay put. */
-        at: Vec2
-        /** Its place in the shoal, so seven fish are not one fish drawn seven times. */
-        stage: number
-        /** How far it may get from `at`, in metres. */
-        spread: number
-        /** What it was built at, in metres: the coil's radius, for the snake. */
-        size: number
-        /** The deck it is on, for the arm that has to know whether you are on it. */
-        tierId: string
-        /** The far end, for a mouth of the tunnel. */
-        pair: Apparition['pair']
-        /** Whether the reticle may take hold of it. See `Apparition.pick`. */
-        pick: boolean
-        /** The disc the other end is rendered onto. */
-        pane: import('three').Mesh | null
-        /**
-         * The way it was last looking, for the one that can stop looking.
-         *
-         * Survives a rebuild, which nothing else on a mesh does — see the
-         * dealer in `driftApparitions`.
-         */
-        facing?: number
-        /**
-         * The middle it is actually working, for the one that is flown there.
-         *
-         * Everything else in this list is *put* somewhere: a mark goes up over
-         * a room and a card is laid on a table, and both are where they are the
-         * frame they are given. The insect is not put anywhere — it is sent,
-         * and being told to look at something else is an order it has to cross
-         * the room to obey. So it chases `at` rather than sitting on it.
-         */
-        flown?: import('three').Vector3
-        /** Near and far representations of a shared human, when this is one. */
-        humanLod?: { near: import('three').Group; far: import('three').Group }
-        humanAnimate?: HumanFigure['animate']
-        humanLocomotion?: ReturnType<typeof humanCarry.createLocomotion>
-        humanPose?: HumanPose
-        humanHeading?: number
-        /** False only until the first authoritative position has been applied. */
-        positioned?: boolean
-      }
-
       // A plain record for the same reason the solids are one: the render loop
       // owns it and nothing in the markup reads it.
       const apparitionView = new ApparitionView<Shown>(scene, portals)
       const apparitions = apparitionView.items
       const laplaceApparitions = laplace && new LaplaceApparitions(laplace)
 
-      /** Materials are shared by colour: a fleet of stars is one upload. */
-      const glowMaterials: Record<string, import('three').MeshBasicMaterial | undefined> = {}
-      const glow = (colour: number, opacity: number) => {
-        const key = `${colour}|${opacity}`
-        const held = glowMaterials[key]
-        if (held) return held
-        const made = new THREE.MeshBasicMaterial({
-          color: colour,
-          transparent: opacity < 1,
-          opacity,
-          depthWrite: opacity >= 1,
-          side: THREE.DoubleSide,
-        })
-        glowMaterials[key] = made
-        return made
-      }
+      const materials = apparitionMaterials(THREE, renderer, quality.auraDistortion)
+      const { glow, glowMaterials, glassMaterials, faceMaterials, faceTextures } = materials
 
       let grimmelView: GrimmelView | null = null
       let skillHunterView: SkillHunterView | null = null
@@ -1990,79 +1425,6 @@
             floor: floorOf(ambushRoom, ship.plans.get(ambushRoom.tierId)!.tier),
           })
         : undefined
-
-      /**
-       * The refractive shell a body's aura wears, shared by strength.
-       *
-       * `NenSceneAura` gives the visitor a `MeshPhysicalMaterial` for their own
-       * aura and the frame a distortion pass on top of it; the cast had neither,
-       * so an aura across the room was additive light and nothing else. This is
-       * the same statement made about somebody else's body — see `auraGlass` in
-       * `$lib/tour/humanAura` and the curve in `$lib/tour/auraRefraction`.
-       *
-       * `high` only, and for the same reason the fullscreen pass is: a
-       * transmissive material makes the renderer resolve the scene into its own
-       * buffer for every one of them, which is precisely the cost the `low`
-       * palier exists to refuse. On `low` the factory is simply absent and the
-       * figure builder draws what it always drew.
-       */
-      const glassMaterials: Record<string, import('three').Material | undefined> = {}
-      const glass = quality.auraDistortion
-        ? (worn: AuraGlass) => {
-            const key = `${worn.ior}|${worn.thickness}|${worn.roughness}`
-            const held = glassMaterials[key]
-            if (held) return held
-            // Spread whole: `depthWrite: false` is load-bearing and belongs to
-            // the shell rather than to this file. See `AuraGlass`.
-            const made = new THREE.MeshPhysicalMaterial({
-              ...worn,
-              transparent: true,
-              opacity: 1,
-              side: THREE.DoubleSide,
-            })
-            glassMaterials[key] = made
-            return made
-          }
-        : undefined
-
-      /**
-       * The mark on a card, as a material.
-       *
-       * The panel draws the twelve faces as SVG and the table drew none of
-       * them: a card on the wood was a coloured rectangle, which is legible as
-       * *a card* and says nothing about which one. That was tolerable while the
-       * only thing looking at the table was a visitor who had the panel open
-       * beside it, and it stopped being tolerable the moment a camera was put a
-       * hand's width above her fan — a feed of seven grey rectangles is not a
-       * hand anybody has read.
-       *
-       * So the same drawing is loaded off `$lib/tour/cardArt` as an image and
-       * laid over the card's own colour: ink on a face that is still the colour
-       * it always was, which is what the chapters draw. Cached by face and ink,
-       * because seven cards of the same suit are one upload.
-       */
-      const faceTextures: Record<string, import('three').Texture | undefined> = {}
-      const faceMaterials: Record<string, import('three').MeshBasicMaterial | undefined> = {}
-      const cardFace = (face: CardFace, ink: string) => {
-        const key = `${face}|${ink}`
-        const held = faceMaterials[key]
-        if (held) return held
-        const texture = new THREE.TextureLoader().load(cardFaceSvg(face, ink))
-        texture.colorSpace = THREE.SRGBColorSpace
-        // The bake is flat colour and the drawing is line work at a slant, so
-        // the mark is the one thing aboard that wants filtering rather than
-        // pixels: without it the thin strokes crawl as the head moves.
-        texture.anisotropy = renderer.capabilities.getMaxAnisotropy()
-        faceTextures[key] = texture
-        const made = new THREE.MeshBasicMaterial({
-          map: texture,
-          transparent: true,
-          depthWrite: false,
-          side: THREE.DoubleSide,
-        })
-        faceMaterials[key] = made
-        return made
-      }
 
       /**
        * The pane a mouth of the tunnel is filled with.
@@ -2101,138 +1463,15 @@
       const LASH_OUT = 0.23
       const LASH_BACK = 0.45
 
-      /**
-       * One apparition, built out of primitives.
-       *
-       * Deliberately crude: the ship is flat colour and hard edges, and a
-       * modelled owl would be the only thing aboard that was not. What each of
-       * these has to do is be recognisable across a promenade at a glance —
-       * a bird, a card, a sigil, a star, a person, a door.
-       */
-      function buildApparition(seen: Apparition): Shown {
-        const root = new THREE.Group()
-        const skin = glow(seen.colour, 0.92)
-        let turns: import('three').Object3D | null = null
-        let pane: import('three').Mesh | null = null
-        let humanLod: Shown['humanLod']
-        let humanAnimate: Shown['humanAnimate']
-
-        const basic = buildBasicApparition(seen, {
-          THREE,
-          glow,
-          ...(glass ? { glass } : {}),
-          root,
-          skin,
-          observerSight: sight,
-        })
-        if (basic) {
-          turns = basic.turns
-          humanLod = basic.humanLod
-          humanAnimate = basic.humanAnimate
-        }
-        turns = buildObjectApparition(seen, { THREE, glow, root, skin, cardFace }) ?? turns
-        turns = buildEmbellishmentApparition(seen, { THREE, glow, root, skin }) ?? turns
-        turns = buildInsectApparition(seen, { THREE, glow, root, skin }) ?? turns
-        turns = buildSnakeApparition(seen, { THREE, glow, root, skin }) ?? turns
-        turns = buildGuardianApparition(seen, { THREE, glow, root, skin }) ?? turns
-        turns = buildMechanicalApparition(seen, { THREE, glow, root, skin }) ?? turns
-        turns = buildCrawlingApparition(seen, { THREE, glow, root, skin }) ?? turns
-        turns = buildSpriteApparition(seen, { THREE, glow, root, skin }) ?? turns
-        turns = buildDragonApparition(seen, { THREE, glow, root, skin }) ?? turns
-        turns = buildVowApparition(seen, { THREE, glow, root, skin }) ?? turns
-        turns = buildAnimalApparition(seen, { THREE, glow, root, skin }) ?? turns
-        turns = buildRoyalBeastApparition(seen, { THREE, glow, root, skin }) ?? turns
-        turns = buildSupportBeastApparition(seen, { THREE, glow, root, skin }) ?? turns
-        turns = buildMangaPropApparition(seen, { THREE, glow, root, skin }) ?? turns
-        turns = buildBiohazardApparition(seen, { THREE, glow, root, skin }) ?? turns
-        root.userData.carried = seen.carried ?? false
-        root.userData.variant = seen.variant
-        root.userData.heading = seen.heading
-        root.userData.posedGuardian = seen.id.startsWith('cast-beast:')
-
-        // ── The Guardian Spirit Beasts ─────────────
-        //
-        // The first apparitions in the walk with a body. Everything else in
-        // this function is a mark or a prop; these are animals, and an animal
-        // built out of the same primitives has to earn its silhouette — a bell
-        // with tentacles under it, a quadruped with horns, a burning wheel, a
-        // toad with spines, an eye with wings. Recognisable across a promenade
-        // and nowhere near modelled, which is the rule the whole scene keeps.
-
-        // ── Morena's table ────────────────────────────
-        //
-        // The two things in the walk that are neither Nen nor ship: the woman
-        // dealing the negotiation game, and the cards she deals it with. Built
-        // the same way as everything else here — primitives and a colour — so
-        // that the one room the walk sits you down in is drawn by the same
-        // machinery as the ninety you walk through.
-
-        if (seen.kind === 'cargo') {
-          const crate = new THREE.Mesh(
-            new THREE.BoxGeometry(seen.size, seen.size, seen.size),
-            glow(seen.colour, 0.7),
-          )
-          root.add(crate)
-          const bands = new THREE.Mesh(
-            new THREE.TorusGeometry(seen.size * 0.85, seen.size * 0.06, 4, 12),
-            glow(seen.colour, 1),
-          )
-          bands.rotation.x = Math.PI / 2
-          root.add(bands)
-          turns = root
-        }
-
-        turns = buildAntennaApparition(seen, { THREE, glow, root, skin }) ?? turns
-
-        if (seen.kind === 'portal') {
-          pane =
-            buildWormPortal(
-              seen,
-              { THREE, glow, root, skin },
-              seen.pair ? portals.material(seen.id) : undefined,
-            ) ?? null
-          turns = root
-        }
-
-        if (
-          !humanLod &&
-          !['chain', 'snake', 'vow-heart', 'dealer', 'book', 'coin'].includes(seen.kind)
-        )
-          batchNenModel(root)
-        const groundSpace = ship.spaces.get(seen.spaceId)
-        const groundPlan = groundSpace ? ship.plans.get(groundSpace.tierId) : null
-        const groundOffset =
-          groundSpace && groundPlan ? floorOf(groundSpace, groundPlan.tier) - seen.y : 0
-        const carriedCreature =
-          seen.carried ||
-          (!seen.id.startsWith('cast-beast:') &&
-            ['hoover', 'tyson-guardian', 'wog'].includes(seen.kind))
-        styleNenCreature(THREE, root, {
-          kind: seen.kind,
-          size: seen.size,
-          groundOffset,
-          shadow: !carriedCreature,
-        })
-
-        return {
-          key: '',
-          kind: seen.kind,
-          root,
-          turns,
-          y: seen.y,
-          at: seen.at,
-          stage: seen.stage,
-          spread: seen.spread ?? 0,
-          size: seen.size,
-          tierId: seen.tierId,
-          pair: seen.pair,
-          pick: seen.pick ?? false,
-          pane,
-          humanLod,
-          humanAnimate,
-          humanLocomotion: humanAnimate ? humanCarry.createLocomotion() : undefined,
-        }
-      }
+      const buildApparition = apparitionBuilder(THREE, materials, {
+        get ship() {
+          return ship
+        },
+        portals,
+        get sight() {
+          return sight
+        },
+      })
 
       function prepareLandingActors(space: Space) {
         return landingActorSteps({
@@ -2434,70 +1673,7 @@
           lashing = null
       }
 
-      /**
-       * How many birds the ring is spaced for, and one vector to convert in.
-       *
-       * The count matches `FLOCK_BIRDS` because the ring is what that number is
-       * for; kept as its own constant so the spacing here cannot silently stop
-       * agreeing with the flock the rules gathered. The vector is reused across
-       * every bird and every frame: twelve allocations a frame, for the life of
-       * a walk, to say the same three numbers.
-       */
-      const BIRD_RING = FLOCK_BIRDS
-      const BIRD_WRIST = new THREE.Vector3()
-
-      /**
-       * One of Cluck's birds, on its own place in the ring round the visitor.
-       *
-       * The flock does not stay where it was called: it stays *with* whoever
-       * called it, which is the difference between a room full of pigeons and a
-       * flock under manipulation. So the ring is worked out from the camera
-       * every frame rather than from the point the apparition was placed at,
-       * and `stage` — the bird's index — is what keeps twelve orbits from being
-       * one orbit drawn twelve times: it sets where in the ring the bird is,
-       * how high it flies, and where its wingbeat is in the stroke.
-       *
-       * The thread is the ability. Its far end is the visitor's wrist, and it is
-       * rewritten here because this is the only place both ends are known — but
-       * it is only ever *drawn* under Gyo, which is the claim ch. 320 makes:
-       * the birds are ordinary and the bundle of threads is not. Twelve birds
-       * is twelve threads, and being able to count them is the point.
-       */
-      function flyTheBird(held: Shown, seconds: number) {
-        const index = held.stage
-        const radius = held.spread || 1.9
-        // The ring turns as one, a revolution every eight seconds or so: what a
-        // flock being flown looks like from underneath.
-        const around = (index / BIRD_RING) * Math.PI * 2 + seconds * 0.8
-        const rise = Math.sin(seconds * 1.3 + index) * 0.22
-        held.root.position.set(
-          camera.position.x + Math.cos(around) * radius,
-          camera.position.y + 0.55 + rise,
-          camera.position.z + Math.sin(around) * radius,
-        )
-        // Facing along the orbit rather than at the visitor: a bird flies the
-        // way it is going.
-        held.root.rotation.y = -around + Math.PI / 2
-
-        const wings = held.root.getObjectByName(BIRD_WINGS)
-        if (wings) wings.rotation.z = Math.sin(seconds * 9 + index * 1.7) * 0.5
-
-        const tether = held.root.getObjectByName(BIRD_TETHER) as import('three').Line | undefined
-        if (!tether) return
-        tether.visible = effectiveNen.gyo
-        if (!tether.visible) return
-        // The wrist, brought back through the bird's own turn: the thread is a
-        // child of a group that is rotating, and a far end left in world metres
-        // would swing round the room once every revolution.
-        held.root.updateMatrixWorld()
-        const wrist = held.root.worldToLocal(
-          BIRD_WRIST.set(camera.position.x, camera.position.y - 0.45, camera.position.z),
-        )
-        const line = tether.geometry.attributes.position as import('three').BufferAttribute
-        line.setXYZ(0, 0, 0, 0)
-        line.setXYZ(1, wrist.x, wrist.y, wrist.z)
-        line.needsUpdate = true
-      }
+      const flyTheBird = flockOrbit(THREE, camera, () => effectiveNen.gyo)
 
       /**
        * The Dowsing Chain, hanging off the hand or out at what it just hit.
@@ -4339,7 +3515,7 @@
         letItSound()
         if (lookFinger !== null) return
         const finger = Array.from(event.changedTouches).find(
-          (candidate) => candidate.identifier !== stickFinger,
+          (candidate) => candidate.identifier !== joystick.finger,
         )
         if (!finger) return
         lookFinger = finger.identifier
@@ -6021,7 +5197,7 @@
     <!-- Jump-only mode has nothing for the stick to do, so it is not offered. -->
     {#if !$comfort.jumpOnly}
       <div
-        bind:this={stickBase}
+        bind:this={joystick.base}
         role="application"
         aria-label={touchLabels.move}
         ontouchstart={gripStick}

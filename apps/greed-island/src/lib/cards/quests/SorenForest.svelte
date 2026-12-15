@@ -36,7 +36,7 @@
   function exchange(move: ForestMove) {
     const current = duel?.exchange
     if (current === undefined || reaction) return
-    const message = playForestExchange(book, site, move, share)
+    const message = playForestExchange(book, site, { move, share })
     if (!message) return
     reaction = {
       at: performance.now(),

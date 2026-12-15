@@ -66,8 +66,22 @@
     return () => window.clearInterval(timer)
   })
 
+  function showRanking(data: CompetitionView) {
+    room = data
+    offset = room.now - Date.now()
+    if (room.won && !book.flags.includes('quiz-vainqueur')) book.flags.push('quiz-vainqueur')
+    if (room.startsAt && announced !== room.startsAt) {
+      announced = room.startsAt
+      report(
+        'Avis d’Eta · Les 99 cartes sont réunies. Le quiz mondial est annoncé dans le classeur.',
+      )
+    }
+    if (!member) saveMembership({ code: room.code, player: room.player })
+  }
+
   async function sync(action: string, extra: Record<string, unknown> = {}) {
-    if (busy || (book.outside && action !== 'leave')) return
+    const blocked = () => busy || (book.outside && action !== 'leave')
+    if (blocked()) return
     busy = true
     if (action !== 'status') error = ''
     try {
@@ -77,26 +91,20 @@
         body: JSON.stringify({ action, ...member, cards: count, ...extra }),
       })
       const data = await response.json()
-      if (!response.ok) {
-        if (response.status === 404 && member) forgetRoom()
-        throw new Error(data.message)
+      const checkResponse = () => {
+        if (!response.ok) {
+          if (response.status === 404 && member) forgetRoom()
+          throw new Error(data.message)
+        }
       }
+      checkResponse()
       error = ''
       if (data.razorCleared && !book.flags.includes('razor')) report(recordRazorVictory(book))
       if (action === 'leave') {
         forgetRoom()
         return
       }
-      room = data as CompetitionView
-      offset = room.now - Date.now()
-      if (room.won && !book.flags.includes('quiz-vainqueur')) book.flags.push('quiz-vainqueur')
-      if (room.startsAt && announced !== room.startsAt) {
-        announced = room.startsAt
-        report(
-          'Avis d’Eta · Les 99 cartes sont réunies. Le quiz mondial est annoncé dans le classeur.',
-        )
-      }
-      if (!member) saveMembership({ code: room.code, player: room.player })
+      showRanking(data)
     } catch (failure) {
       error = failure instanceof Error ? failure.message : 'Le salon est indisponible.'
     } finally {
@@ -132,7 +140,10 @@
     if (
       !practice ||
       !question ||
-      !recordAnswer(practice, practice.last + 1, index, Date.now() - practiceStarted)
+      !recordAnswer(practice, practice.last + 1, {
+        option: index,
+        elapsed: Date.now() - practiceStarted,
+      })
     )
       return
     if (practiceWon) claim()
@@ -199,7 +210,7 @@
           </p>
         {/if}
         <ol aria-label="Classement du salon">
-          {#each room.ranking as player}
+          {#each room.ranking as player (player)}
             <li>
               {player.name}{player.self ? ' (toi)' : ''} · {player.score === undefined
                 ? `${player.cards}/99 cartes`

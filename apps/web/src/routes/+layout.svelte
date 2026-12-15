@@ -66,6 +66,7 @@
   ]
 
   $: secondaryNavigation = [
+    { href: '/community', label: $locale === 'fr' ? 'Communauté' : 'Community' },
     { href: '/shorts', label: 'YouTube Shorts' },
     { href: '/abilities', label: $t.nav.abilityArchive },
     { href: '/nen-archive', label: $t.nav.nenArchive },

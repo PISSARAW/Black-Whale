@@ -57,6 +57,11 @@
   <header>
     <h1>{guideLabel[$locale]}</h1>
     <p>{copy.summary}</p>
+    <a href={$link('/cite#answers')}
+      >{$locale === 'fr'
+        ? 'Questions fréquentes et sources à citer'
+        : 'Frequently asked questions and sources to cite'} →</a
+    >
   </header>
 
   <nav aria-label={copy.contents}>

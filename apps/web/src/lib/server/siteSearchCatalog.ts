@@ -1,3 +1,4 @@
+import { citationDocuments } from './citationAnswers'
 import { mapDocuments } from './mapEditions'
 import { characterAnswerDocuments } from './characterAnswers'
 import { journeyDocuments } from './journeys'
@@ -179,6 +180,7 @@ async function buildSearchCatalog() {
       ...searchPages(),
       ...mapDocuments(),
       ...questionDocuments(),
+      ...citationDocuments(),
       ...characterAnswerDocuments(),
       ...journeyDocuments(),
       ...caseEntries.map(({ titleFr, ...entry }) =>

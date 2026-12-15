@@ -38,6 +38,7 @@ describe('llms.txt', () => {
         expect(body).toContain(SITE_URL + path + '/theories/' + file)
       for (const route of ['/clash', '/nen-simulator'])
         expect(body).toContain(SITE_URL + path + route)
+      expect(body).toContain(SITE_URL + path + '/cite/answers.json')
       expect(body.length).toBeLessThan(3_000)
     },
   )

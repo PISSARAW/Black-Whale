@@ -1,3 +1,4 @@
+import { citationMarkdown } from './citationAnswers'
 import { mapEditions } from './mapEditions'
 import { characterAnswers } from './characterAnswers'
 import { cinemaGuides, guidePath } from '$lib/cinema/guides'
@@ -37,7 +38,6 @@ const copy = {
     indexes: 'Archives',
     experiences: 'Fan projects',
     method: 'Sources',
-    feeds: 'Feeds',
     full: 'Catalogue (spoilers)',
     other: 'Français',
     attribution:
@@ -58,7 +58,6 @@ const copy = {
     indexes: 'Archives',
     experiences: 'Projets de fans',
     method: 'Sources',
-    feeds: 'Flux',
     full: 'Catalogue (spoilers)',
     other: 'English',
     attribution:
@@ -79,6 +78,7 @@ function localizedUrl(path: string, locale: Locale): string {
 
 // Compact labels keep the short discovery guide below 3,000 characters.
 const shortLabels: Record<string, [string, string]> = {
+  '/cite': ['Answers · CSV', 'Réponses · CSV'],
   '/theories/community': ['Creators', 'Créateurs'],
   '/reconstruction': ['Routes', 'Trajets'],
   '/simulations': ['Scenarios', 'Scénarios'],
@@ -93,7 +93,7 @@ const shortLabels: Record<string, [string, string]> = {
   '/war/movements': ['Movements', 'Déplacements'],
   '/war/who-knows-what': ['Who knows what', 'Qui sait quoi'],
   '/war/alliances': ['Alliances', 'Alliances'],
-  '/cinema': ['Cinema · Markdown', 'Cinéma · Markdown'],
+  '/cinema': ['Cinema', 'Cinéma'],
   '/about': ['Method', 'Méthode'],
   '/abilities': ['Compare Nen', 'Nen'],
   '/characters': ['Characters', 'Personnages'],
@@ -139,7 +139,7 @@ ${links(DISCOVERY_ROUTES.analyses)}
 
 ## ${locale === 'fr' ? 'Théories' : 'Theories'}
 
-- ${markdownLink(locale === 'fr' ? 'Réponses (12 langues)' : 'Answers (12 languages)', localizedUrl('/theories/answers.json', locale))}
+- ${markdownLink(locale === 'fr' ? 'Q&R' : 'Q&A', localizedUrl('/theories/answers.json', locale))}
 - ${markdownLink('JSON-LD', localizedUrl('/theories/graph.jsonld', locale))}
 - ${markdownLink('Markdown', localizedUrl('/theories/sources.md', locale))}
 - ${markdownLink('JSON', localizedUrl('/theories/catalog.json', locale))}
@@ -165,8 +165,7 @@ ${links(DISCOVERY_ROUTES.experiences)}
 ## ${labels.method}
 
 ${links(DISCOVERY_ROUTES.method)}
-
-## ${labels.feeds}
+- ${markdownLink('JSON', localizedUrl('/cite/answers.json', locale))}
 
 - ${markdownLink(labels.full, localizedUrl(FULL_DISCOVERY_PATH, locale))}
 - ${markdownLink(labels.other, localizedUrl(DISCOVERY_PATH, otherLocale))}
@@ -328,6 +327,11 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
   const document =
     [
       discoveryGuides[locale].trimEnd(),
+      [
+        markdownLink('JSON', localizedUrl('/cite/answers.json', locale)),
+        markdownLink('Markdown', localizedUrl('/cite/answers.md', locale)),
+      ].join(' · '),
+      citationMarkdown(locale),
       toolGuide(locale),
       [
         locale === 'fr' ? '## Comparaisons de théories' : '## Theory comparisons',

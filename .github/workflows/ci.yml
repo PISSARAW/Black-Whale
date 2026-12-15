@@ -115,6 +115,9 @@ jobs:
         # Keep the web bundle peak separate from the other Vite processes.
         run: pnpm build --filter "./apps/*" --concurrency=1
 
+      - name: Check public Greed Island cards and sitemap
+        run: node apps/greed-island/scripts/check-discovery.mjs
+
       # Development runs `prisma db push`, production runs `migrate deploy`.
       # Nothing compared the two, so a schema edited without a migration was
       # correct locally and absent in production until something 500ed. This

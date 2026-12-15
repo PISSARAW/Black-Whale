@@ -1,0 +1,114 @@
+body:has(.gi-book) {
+  margin: 0;
+  background: #102820;
+  color: #fff4da;
+}
+.gi-book {
+  max-width: 68rem;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  font:
+    1.04rem/1.6 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.gi-book p,
+.gi-book section {
+  max-width: 48rem;
+}
+.gi-book h1,
+.gi-book h2,
+.gi-book strong {
+  font:
+    normal clamp(2.2rem, 6vw, 4.7rem)/1.07 Georgia,
+    serif;
+  margin: 0 0 0.45em;
+}
+.gi-book h2 {
+  font-size: 1.8rem;
+}
+.gi-book nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1rem 0;
+  border-block: 1px solid #587362;
+}
+.gi-book a,
+.gi-book summary {
+  color: #ffda8a;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.gi-book section {
+  margin: 2rem 0;
+  padding-left: 1.4rem;
+  border-left: 3px solid #d5ab61;
+}
+.gi-book .folio {
+  margin-top: 3rem;
+  color: #d4be88;
+  text-transform: uppercase;
+  font-size: 0.81rem;
+  letter-spacing: 0.13em;
+}
+.gi-book .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.gi-book label {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+.gi-book input,
+.gi-book select,
+.gi-book button {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  font: inherit;
+  color: #132e22;
+  background: #fff3dc;
+  border: 0;
+  border-radius: 0.35rem;
+  padding: 0.7rem;
+}
+.gi-book .collection {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.gi-book .collection a {
+  display: block;
+  color: inherit;
+  padding: 1rem;
+  box-sizing: border-box;
+  height: 100%;
+  background: #19392f;
+  border: 1px solid #517661;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+.gi-book .collection a:hover,
+.gi-book .collection a:focus-visible {
+  border-color: #ffda8a;
+  background: #254939;
+}
+.gi-book strong {
+  display: block;
+  font-size: 1.42rem;
+  margin: 0.5rem 0;
+}
+.gi-book small {
+  color: #ffda8a;
+}
+.gi-book span {
+  font-size: 0.88rem;
+  color: #c2d7cc;
+}

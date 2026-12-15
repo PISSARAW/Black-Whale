@@ -30,6 +30,7 @@ describe('llms.txt', () => {
       expect(body).toContain(`(${SITE_URL}${full})`)
       expect(body).toContain(`(${SITE_URL}${path}/greed-island)`)
       expect(body).toContain('(https://greed-island.exploreblackwhale.com/)')
+      expect(body).toContain('(https://greed-island.exploreblackwhale.com/cards)')
       expect(body).toContain(`(${SITE_URL}/sitemap.xml)`)
       expect(body).toContain(`(${SITE_URL}${path}/war/kakin-princes)`)
       expect(body).toContain(`(${SITE_URL}${path}/war/who-knows-what)`)

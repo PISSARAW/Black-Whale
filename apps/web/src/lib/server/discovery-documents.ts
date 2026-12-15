@@ -30,7 +30,7 @@ const copy = {
       'Unofficial, non-commercial Hunter × Hunter search engine and knowledge base for the Succession War (Succession Contest).',
     scope: `Chapters ${firstChapter}–${latestDiscoveryChapter}. Manga sources, estimated 3D layouts, fan games and films.`,
     island:
-      '[Greed Island](https://greed-island.exploreblackwhale.com/) is a standalone 3D fan game.',
+      '[Greed Island](https://greed-island.exploreblackwhale.com/) · 3D browser game · [Cards](https://greed-island.exploreblackwhale.com/cards)',
     indexes: 'Archives',
     experiences: 'Fan projects',
     method: 'Sources',
@@ -38,7 +38,7 @@ const copy = {
     full: 'Catalogue (spoilers)',
     other: 'Français',
     attribution:
-      'Catalogue by Ginks, adapted from the [project repository](https://github.com/PISSARAW/Black-Whale) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hunter × Hunter is the work of Yoshihiro Togashi, published by Shueisha.',
+      'Catalogue by Ginks · [Source](https://github.com/PISSARAW/Black-Whale) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hunter × Hunter is the work of Yoshihiro Togashi, published by Shueisha.',
     characters: 'Characters',
     abilities: 'Nen abilities',
     events: 'Events by chapter',
@@ -49,9 +49,10 @@ const copy = {
   },
   fr: {
     summary:
-      'Moteur de recherche et base de connaissances sur la guerre de succession de Hunter × Hunter. Projet de fans non commercial.',
+      'Moteur de recherche et base de connaissances sur la guerre de succession de Hunter × Hunter. Projet de fans.',
     scope: `Ch. ${firstChapter}–${latestDiscoveryChapter}. Manga, 3D estimée, jeux et films.`,
-    island: '[Greed Island](https://greed-island.exploreblackwhale.com/) · jeu 3D de fans.',
+    island:
+      '[Greed Island](https://greed-island.exploreblackwhale.com/) · jeu 3D · [Cartes](https://greed-island.exploreblackwhale.com/cards)',
     indexes: 'Archives',
     experiences: 'Projets de fans',
     method: 'Sources',
@@ -59,7 +60,7 @@ const copy = {
     full: 'Catalogue (spoilers)',
     other: 'English',
     attribution:
-      'Catalogue de Ginks, adapté du [dépôt](https://github.com/PISSARAW/Black-Whale) sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hunter × Hunter de Yoshihiro Togashi, publié par Shueisha.',
+      'Ginks · [Dépôt](https://github.com/PISSARAW/Black-Whale) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hunter × Hunter © Yoshihiro Togashi / Shueisha.',
     characters: 'Personnages',
     abilities: 'Capacités de Nen',
     events: 'Événements par chapitre',

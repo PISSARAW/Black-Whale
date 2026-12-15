@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { ComponentProps } from 'svelte'
+  import TourPositionPanel from './TourPositionPanel.svelte'
   import TourComfortPanel from './TourComfortPanel.svelte'
   import TourControlsPanel from './TourControlsPanel.svelte'
   import TourHatsuHud from './TourHatsuHud.svelte'
@@ -10,6 +11,7 @@
   import TourTargetIndex from './TourTargetIndex.svelte'
 
   interface Props {
+    cast?: ComponentProps<typeof TourPositionPanel>['cast']
     navigation: ComponentProps<typeof TourSidebarNavigation>
     hatsu: ComponentProps<typeof TourHatsuHud> | null
     targets: ComponentProps<typeof TourTargetIndex>
@@ -18,7 +20,7 @@
     provenance: ComponentProps<typeof TourProvenancePanel>
   }
 
-  let { navigation, hatsu, targets, controls, calm, provenance }: Props = $props()
+  let { cast, navigation, hatsu, targets, controls, calm, provenance }: Props = $props()
   let section = $state('settings')
   const sections = $derived([
     { id: 'settings', label: $tourWords.settings },
@@ -37,6 +39,7 @@
     {/each}
   </nav>
   {#if section === 'settings'}
+    {#if cast}<TourPositionPanel {cast} />{/if}
     <TourComfortPanel {calm} expanded />
   {:else if section === 'activity'}
     {#if hatsu}<TourHatsuHud {...hatsu} />{/if}

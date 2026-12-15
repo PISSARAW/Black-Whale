@@ -75,6 +75,23 @@ function resolve(
   })[0]
 }
 describe('projecting qualified trajectory evidence', () => {
+  it('respects delayed disclosures for both selected scenes and supporting observations', () => {
+    const hidden = 'ch-368-momoze-is-assassinated'
+    const data = {
+      events: events.map((e) => ({ ...e, chapter: 368, id: e.sequence === 2 ? hidden : e.id })),
+      chapters: [],
+      characters: [{ id: 'furykov', mapTrajectory: [{ ...leg, fromChapterId: 'ch-368.2' }] }],
+    }
+    const at = (sourceId: string, maxChapter: number) =>
+      projectPositions(data, world, {
+        ...view,
+        maxChapter,
+        selected: { ...selected, chapter: { ...selected.chapter, number: 368 }, sourceId },
+      })
+    expect(at(hidden, 371)).toEqual([])
+    expect(at('event-3', 371)[0]?.status).toBe('UNKNOWN')
+    expect(at(hidden, 372)[0]?.status).toBe('CONFIRMED')
+  })
   it('keeps observations at the same event, even the final one', () => {
     const last = { ...leg, fromChapterId: 'ch-369.3' }
     expect(resolve([last, { ...last, location: 'other' }], 3)).toMatchObject({

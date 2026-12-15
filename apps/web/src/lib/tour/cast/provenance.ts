@@ -15,10 +15,12 @@
  */
 import type { Exhibit } from '../exhibit'
 import { likenessSource } from '../humanProfiles'
+import { positionWords, type PositionLanguage } from './positionMode'
 import type { Post } from './types'
 
 /** How a person's card is worded, in the language being read. */
 export interface PersonWords {
+  language?: PositionLanguage
   /** The provenance badge: the same four words the legend uses. */
   badge: (provenance: 'panel') => string
   /** "Here since ch. 358" */
@@ -65,6 +67,7 @@ export interface PersonWords {
  */
 export function personExhibit(post: Post, roomName: string | null, words: PersonWords): Exhibit {
   const { member } = post
+  if (member.evidence) return modelExhibit(member, roomName, words)
   const drawn = likenessSource(member.characterId)
   const position = member.since ? words.since(member.since.replace(/^ch-/, '')) : words.sinceUnknown
   const stands = member.approximate ? words.standingAbout : words.standingIn
@@ -84,6 +87,27 @@ export function personExhibit(post: Post, roomName: string | null, words: Person
     // claiming a height off a panel that never gave one.
     measured: null,
     standingIn: roomName ? stands(roomName) : null,
+  }
+}
+
+function modelExhibit(member: Post['member'], room: string | null, words: PersonWords): Exhibit {
+  const { status, method, chapters } = member.evidence!
+  const text = positionWords[words.language ?? 'en']
+  const reason =
+    method === 'interpolation' || method === 'persistence'
+      ? text[method]
+      : status === 'CONFIRMED'
+        ? text.explicit
+        : text.hint
+  return {
+    id: 'cast:' + member.characterId,
+    title: member.name,
+    provenance: status === 'CONFIRMED' ? 'panel' : 'inferred',
+    badge: text[status],
+    source: text.chapter + ' ' + chapters.join(', '),
+    claim: reason + ' ' + text.note + ' ' + words.role(member.role),
+    measured: null,
+    standingIn: room ? words.standingAbout(room) : null,
   }
 }
 

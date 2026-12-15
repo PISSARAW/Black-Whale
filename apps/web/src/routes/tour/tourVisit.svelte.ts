@@ -224,6 +224,7 @@ export function createTourVisit(input: VisitInput) {
     if (person)
       return personExhibit(person, currentSpace ? nameOf(named(currentSpace)) : null, {
         badge: (provenance) => copyStore.current.tour.provenance[provenance],
+        language: spanish ? 'es' : arabic ? 'ar' : language.current,
         since: copyStore.current.tour.examine.person.since,
         sinceUnknown: copyStore.current.tour.examine.person.sinceUnknown,
         claim: copyStore.current.tour.examine.person.claim,

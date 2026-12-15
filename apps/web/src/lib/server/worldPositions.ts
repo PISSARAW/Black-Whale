@@ -1,3 +1,4 @@
+import { readableEvent } from './eventReveals'
 import { characterStates } from './stateProjection'
 import {
   buildWorldTimeline,
@@ -41,7 +42,8 @@ function matchEvent(events: WorldTimeEvent[], selected: TimelineEvent) {
 
 function clockFor(events: WorldTimeEvent[], view: ReaderView) {
   const target = matchEvent(events, view.selected)
-  if (!target || target.chapter > view.maxChapter) return
+  if (!target || target.chapter > view.maxChapter || !readableEvent(target.id, view.maxChapter))
+    return
   const timeline = buildWorldTimeline(events, {
     targetEventId: target.id,
     revealedThroughChapter: view.maxChapter,
@@ -70,7 +72,10 @@ function projectSnapshot(
   const rows: WorldPositionRow[] = []
   for (const { bodyId, slug } of resolveBodyIdentities(world)) {
     if (!slug) continue
-    const result = positionAt(timeline, observations.get(slug) ?? [])
+    const evidence = (observations.get(slug) ?? []).filter((entry) =>
+      readableEvent(entry.eventId, view.maxChapter),
+    )
+    const result = positionAt(timeline, evidence)
     const locationId = locations.get(result.locationId ?? '') ?? null
     if (result.locationId && !locationId) continue
     rows.push({
@@ -88,13 +93,8 @@ export async function readerReconstruction(world: SpoilerFilteredWorld, view: Re
   const events = await readDataFile<WorldTimeEvent[]>('events/events.json')
   const timeline = clockFor(events, view)
   if (!timeline) return { characterStates: [], worldPositions: [], routeWindows: {}, nenNotes: [] }
-  const [chapters, characters, abilities] = await Promise.all([
-    readDataFile<SceneChapter[]>('chapters/chapters.json'),
-    readDataFile<RouteRecord[]>('characters/characters.json'),
-    readDataFile<NenCatalogue['abilities']>('abilities/abilities.json'),
-  ])
-  const transits = nenTransits({ abilities, chapters }, view.maxChapter)
-  const data = { events, chapters, characters, transits }
+  const data = await positionData(events, view.maxChapter)
+  const { transits } = data
   const visible = new Map(world.characters.map((c) => [c.slug, c.canonicalName]))
   const nenNotes = transits.flatMap((t) => {
     const name = visible.get(t.characterId)
@@ -114,6 +114,20 @@ export async function readerReconstruction(world: SpoilerFilteredWorld, view: Re
   }
 }
 
+async function positionData(events: WorldTimeEvent[], maxChapter: number) {
+  const [chapters, characters, abilities] = await Promise.all([
+    readDataFile<SceneChapter[]>('chapters/chapters.json'),
+    readDataFile<RouteRecord[]>('characters/characters.json'),
+    readDataFile<NenCatalogue['abilities']>('abilities/abilities.json'),
+  ])
+  const transits = nenTransits({ abilities, chapters }, maxChapter)
+  return { events, chapters, characters, transits }
+}
+
 export async function readerPositions(world: SpoilerFilteredWorld, view: ReaderView) {
-  return (await readerReconstruction(world, view)).worldPositions
+  const events = await readDataFile<WorldTimeEvent[]>('events/events.json')
+  const timeline = clockFor(events, view)
+  if (!timeline) return []
+  const data = await positionData(events, view.maxChapter)
+  return projectSnapshot(data, world, { ...view, timeline })
 }

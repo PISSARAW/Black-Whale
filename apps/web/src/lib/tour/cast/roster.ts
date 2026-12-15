@@ -27,6 +27,7 @@ export interface RosterAppearance {
 
 /** A position, as the world state gives it. */
 export interface RosterPresence {
+  evidence?: CastMember['evidence']
   entityId: string
   locationId: string | null
   precision: string
@@ -240,13 +241,14 @@ function identityFields(
 
 function describe({ character, presence, indexes, chapterNumber }: DescriptionInput): CastMember {
   const locations = indexes.under.get(presence.locationId ?? '') ?? []
-  const outsideDoorOf = outsideDoorFor(character, presence, locations)
+  const outsideDoorOf = presence.evidence ? null : outsideDoorFor(character, presence, locations)
   const optionalLocation = outsideDoorOf ? { outsideDoorOf } : {}
   const approximation = presence.precision === EXACT ? {} : { approximate: true as const }
   return {
     characterId: character.id,
     name: character.canonicalName,
     locations,
+    ...(presence.evidence ? { evidence: presence.evidence } : {}),
     since: presence.fromEvent?.chapterId ?? null,
     ...identityFields(character, indexes, chapterNumber),
     ...optionalLocation,

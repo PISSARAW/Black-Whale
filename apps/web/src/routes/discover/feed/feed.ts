@@ -1,4 +1,4 @@
-export const kinds = ['chapter', 'film', 'theory', 'news'] as const
+export const kinds = ['chapter', 'film', 'theory'] as const
 export type Kind = (typeof kinds)[number]
 export type Story = {
   kind: Kind

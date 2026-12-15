@@ -1,4 +1,3 @@
-import { hunterNews } from './hunterNews'
 import { type Locale } from '$lib/i18n/config'
 import { cinemaLimit, readChapterBounds } from '$lib/server/effectiveLimit'
 import { readDataFile } from '$lib/server/data-files'
@@ -79,26 +78,11 @@ export async function discoverFeed(cookies: Cookies, locale: Locale) {
   if (!bounds) error(503, 'Catalogue unavailable')
   const cap = await cinemaLimit(cookies)
   const chapter = cap ?? bounds.last
-  const [notes, movies, targets, news] = await Promise.all([
+  const [notes, movies, targets] = await Promise.all([
     chapters(chapter, locale),
     films(cap, locale).catch(() => null),
     follows(reader(cookies)).catch(() => null),
-    hunterNews(locale),
   ])
-  const rows: Story[] = [
-    ...news.items.map(({ kind, id, path, author, chapter, date, title, text }) => ({
-      kind,
-      id,
-      path,
-      author,
-      chapter,
-      date,
-      title,
-      text,
-    })),
-    ...notes,
-    ...(movies ?? []),
-    ...predictions(chapter, locale, targets ?? []),
-  ]
+  const rows = [...notes, ...(movies ?? []), ...predictions(chapter, locale, targets ?? [])]
   return { rows, chapter, offline: targets === null || movies === null }
 }

@@ -1,3 +1,0 @@
-# Install manually only after approval. Replace the checkout location.
-# Cron output contains only counts and generic errors. Configure local delivery.
-0 * * * * root /bin/sh /opt/black-whale/infrastructure/hetzner/hunter-news.sh poll

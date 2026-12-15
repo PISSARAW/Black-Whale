@@ -19,5 +19,23 @@ export const load = (async ({ url, cookies, setHeaders }) => {
       ),
     )
     .sort((a, b) => b.changed - a.changed)
-  return { videos: archiveAt(chapter), chapter, suffix, creators, feed, offline: targets === null }
+  const shelf = profiles.flatMap((p) =>
+    p.items.map(({ id, path, title, changed }) => ({
+      id,
+      path,
+      title,
+      changed,
+      slug: p.slug,
+      author: p.author,
+    })),
+  )
+  return {
+    shelf,
+    videos: archiveAt(chapter),
+    chapter,
+    suffix,
+    creators,
+    feed,
+    offline: targets === null,
+  }
 }) satisfies ServerLoad

@@ -55,3 +55,11 @@ describe('Theory discovery', () => {
     expect(data.entries.every((e) => e.assessment.score === 0)).toBe(true)
   })
 })
+it('sends only the grid fields while keeping full evidence in detailed results', async () => {
+  const grid = await browse()
+  const full = await browse('view=detail')
+  expect(grid.entries.map((e) => e.id)).toEqual(full.entries.map((e) => e.id))
+  expect(grid.entries[0].assessment).not.toHaveProperty('claims')
+  expect(full.entries[0].assessment).toHaveProperty('claims')
+  expect(JSON.stringify(grid.entries).length).toBeLessThan(JSON.stringify(full.entries).length)
+})

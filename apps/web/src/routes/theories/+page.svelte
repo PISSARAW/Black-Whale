@@ -8,9 +8,11 @@
   import EvidenceLinks from './EvidenceLinks.svelte'
   import { locale, link as localLink } from '$lib/i18n'
   import type { PageData } from './$types'
-  type Revision = PageData['entries'][number]['current']
+  import CatalogueSeo from './CatalogueSeo.svelte'
+  type Full = Extract<PageData['entries'][number], { previous: unknown }>
+  type Revision = Full['current']
 
-  type History = PageData['entries'][number]['history']
+  type History = Full['history']
   type Result = PageData['entries'][number]['assessment']
   const verdicts = {
     unknown: ['Indices insuffisants', 'Insufficient evidence'],
@@ -42,14 +44,7 @@
   }
 </script>
 
-<svelte:head
-  ><title>{title} · Explore Black Whale</title><link
-    rel="alternate"
-    type="application/rss+xml"
-    {title}
-    href={documentLink('/theories/feed.xml')}
-  /></svelte:head
->
+<CatalogueSeo {data} {title} {documentLink} />
 
 {#snippet rating(result: Pick<Result, 'score' | 'verdict'>)}
   <b
@@ -119,7 +114,7 @@
   </details>
 {/snippet}
 
-{#snippet revision(row: Revision, version: number, entry?: PageData['entries'][number])}
+{#snippet revision(row: Revision, version: number, entry?: Full)}
   {@const result = entry?.assessment}
   <header>
     <span>V{version} · {fr ? 'Dès le chapitre' : 'From chapter'} {row.chapter}</span>
@@ -191,9 +186,13 @@
       ? 'Explorez les hypothèses des fans et confrontez-les aux indices du manga.'
       : 'Explore fan theories and test them against clues from the manga.'}
   </p>
+  <a class="skip" href="#results">{fr ? 'Aller aux résultats' : 'Skip to results'}</a>
   <nav aria-label={title}>
     <a href={documentLink('/theories')} aria-current="page">{fr ? 'Découvrir' : 'Discover'}</a>
     <a href={documentLink('/mysteries')}>{fr ? 'Mystères' : 'Mysteries'}</a>
+    <a href={documentLink('/theories/community') + '#favorites'}
+      >{fr ? 'Favoris et abonnements' : 'Favorites and subscriptions'}</a
+    >
     <a href={documentLink('/theories/community')}
       >{fr ? 'Créateurs et classement' : 'Creators and rankings'}</a
     >
@@ -268,6 +267,13 @@
 </section>
 
 <style>
+  .skip:not(:focus) {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
   .lead {
     margin: 0 0 1.4rem;
   }

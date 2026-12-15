@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Favorite from '../Favorite.svelte'
+  import { favorites } from '../favorites'
   import International from './International.svelte'
   import { link, locale } from '$lib/i18n'
   import Seo from '$lib/components/Seo.svelte'
@@ -7,6 +9,9 @@
   import type { PageData } from './$types'
   import '../community.css'
   let { data }: { data: PageData } = $props()
+  const saved = $derived(
+    data.shelf.filter((item) => $favorites.includes(item.id)).sort((a, b) => b.changed - a.changed),
+  )
   const fr = $derived($locale === 'fr')
   const title = $derived(fr ? 'Créateurs et abonnements' : 'Creators and subscriptions')
   const meta = $derived(directoryMetadata(data.creators, $locale))
@@ -31,7 +36,29 @@
   <a href={$link('/theories' + data.suffix)}>← {fr ? 'Théories de fans' : 'Fan theories'}</a>
   <h1>{title}</h1>
   <small>Black Whale 01 · Ch. {data.chapter}</small>
-  <International videos={data.videos} suffix={data.suffix} />
+  <h2 id="favorites" style="scroll-margin-top:6rem">
+    {fr ? 'Mes favoris' : 'My favorites'} · {saved.length}
+  </h2>
+  <p>
+    {fr
+      ? 'Sur ce navigateur, par dernière évolution au chapitre sélectionné.'
+      : 'Saved in this browser, sorted by latest change through the selected chapter.'}
+  </p>
+  {#each saved as item (item.id)}
+    <article>
+      <small
+        >Ch. {item.changed} ·
+        <a href={profile(item.slug) + '#' + item.id}
+          >{item.author} · {fr ? 'Gérer l’abonnement' : 'Manage subscription'}</a
+        ></small
+      ><a href={$link(item.path + data.suffix)}>{item.title[$locale]}</a><Favorite
+        id={item.id}
+        title={item.title[$locale]}
+      />
+    </article>
+  {:else}<a href={$link('/theories' + data.suffix)}
+      >{fr ? 'Choisir des favoris dans le catalogue' : 'Pick favorites from the catalogue'} →</a
+    >{/each}
   <h2>{fr ? 'Mon fil' : 'My feed'} · {data.feed.length}</h2>
   {#if data.offline}<p role="alert">
       {fr ? 'Abonnements momentanément indisponibles.' : 'Subscriptions temporarily unavailable.'}
@@ -101,4 +128,5 @@
       <p>{fr ? 'Aucun profil trouvé.' : 'No profiles found.'}</p>
     {/each}
   </div>
+  <International videos={data.videos} suffix={data.suffix} />
 </section>

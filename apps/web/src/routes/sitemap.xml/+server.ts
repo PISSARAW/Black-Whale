@@ -1,3 +1,4 @@
+import { sharePath } from '$lib/server/arabicAtlas/share'
 import { galleryPath, videos } from '$lib/server/arabicAtlas/media'
 import { faqPath } from '$lib/server/arabicAtlas/questions'
 import { atlasPages } from '$lib/server/arabicAtlas/catalog'
@@ -136,6 +137,7 @@ function editionUrls(
     .join('\n')
 }
 const guideUrls = [
+  `  <url><loc>${SITE_URL}${sharePath}</loc></url>`,
   `  <url><loc>${SITE_URL}${galleryPath}</loc></url>`,
   ...videos.map((v) => `  <url><loc>${SITE_URL}${v.path}</loc></url>`),
   `  <url><loc>${SITE_URL}${faqPath}</loc></url>`,

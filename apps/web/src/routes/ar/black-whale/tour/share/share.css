@@ -1,0 +1,72 @@
+main {
+  max-width: 52rem;
+  margin: auto;
+}
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+  margin-top: 2rem;
+}
+h2,
+summary,
+bdi {
+  color: var(--gold);
+}
+summary {
+  padding: 1rem 0;
+  font-weight: 600;
+}
+details,
+section {
+  scroll-margin-block-start: 1rem;
+}
+details[open] {
+  background: #141d22;
+  padding-inline: 1rem;
+}
+.snippet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding-block: 0.75rem;
+}
+label {
+  display: block;
+  min-width: 0;
+}
+textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  font: 1rem/1.5 system-ui;
+  background: #090e11;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  padding: 0.65rem;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+button {
+  color: #090e11;
+  background: var(--gold);
+  margin-top: 1.75rem;
+}
+output:not(:empty) {
+  position: fixed;
+  inset: auto 1rem 1rem;
+  background: #e5c27b;
+  color: #090e11;
+  padding: 0.6rem;
+  text-align: center;
+  margin: auto;
+  max-width: 25rem;
+  border-radius: 0.3rem;
+}
+textarea {
+  field-sizing: content;
+  min-height: 3rem;
+}
+output {
+  pointer-events: none;
+}

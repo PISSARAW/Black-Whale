@@ -1,3 +1,4 @@
+import { sharePath } from '$lib/server/arabicAtlas/share'
 import { caption, photo, galleryPath } from '$lib/server/arabicAtlas/media'
 import { faqPath } from '$lib/server/arabicAtlas/questions'
 import { tiers, type Tier, type Stop } from '$lib/server/arabicAtlas/catalog'
@@ -80,7 +81,8 @@ function schema(tier: Tier, stop: Stop | undefined, visible: Stop[]) {
 }
 
 function relatedLinks(tier: Tier, stop?: Stop) {
-  return ` <p><a href="${galleryPath}#${stop?.slug ?? 'tier-' + tier.number}">صور ${esc((stop ?? tier).name)}</a></p>
+  return `<p><a href="${sharePath}#${stop?.slug ?? 'tier-' + tier.number}">انسخ رابط هذا المكان لمشاركته</a></p>
+ <p><a href="${galleryPath}#${stop?.slug ?? 'tier-' + tier.number}">صور ${esc((stop ?? tier).name)}</a></p>
  <p><a href="${faqPath}#${stop ? stop.slug + '-description' : 'tier-' + tier.number}">أسئلة وأجوبة عن ${esc((stop ?? tier).name)}</a></p>
 `
 }

@@ -1,3 +1,4 @@
+import { sharePath, shareTitle } from '$lib/server/arabicAtlas/share'
 import { dialectLinks, shipNames } from '$lib/server/arabicAtlas/variants'
 import { alternateLinks, citeLinks, overview } from '$lib/server/arabicAtlas/citations'
 import { galleryPath, galleryTitle } from '$lib/server/arabicAtlas/media'
@@ -103,6 +104,7 @@ ${
 <h2>هل تحتوي الجولة على حرق للأحداث؟</h2>
 <p>قد تكشف الجولة تفاصيل من فصول لاحقة. لتجنّب الحرق، اضبط حدّ القراءة في <a href="/ar/black-whale">دليل الرحلة بالعربية</a> حتى الفصل الذي وصلت إليه.</p>
 ${dialectLinks()}
+<p><a href="${sharePath}#tour">${shareTitle}</a></p>
 ${citeLinks}</main><footer dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · Explore Black Whale</footer></body></html>`
 
 export function GET(event?: { cookies: Cookies }) {

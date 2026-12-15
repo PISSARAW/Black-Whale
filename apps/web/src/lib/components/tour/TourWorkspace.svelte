@@ -11,6 +11,7 @@
   }
 
   let {
+    cast,
     immersive,
     panelOpen = $bindable(false),
     navigation,
@@ -66,7 +67,7 @@
         >{$tourWords.close} <span aria-hidden="true">×</span></button
       >
     </header>
-    <TourPageSidebar {navigation} {hatsu} {targets} {controls} {calm} {provenance} />
+    <TourPageSidebar {cast} {navigation} {hatsu} {targets} {controls} {calm} {provenance} />
   </div>
 </dialog>
 

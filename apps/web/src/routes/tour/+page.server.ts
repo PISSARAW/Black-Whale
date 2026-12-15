@@ -3,6 +3,9 @@ import { prisma } from '$lib/server/db'
 import { readSpoilerLimit, readSpoilerProfile } from '$lib/server/spoiler'
 import { loadAbilityVisibility } from '$lib/server/ability-visibility'
 import { publicCharacterWhere } from '$lib/server/character-visibility'
+import { readableEvent } from '$lib/server/eventReveals'
+import { tourPositions } from '$lib/server/tourPositions'
+import { positionMode } from '$lib/tour/cast/positionMode'
 import { timeline } from '$lib/server/timeline'
 import { selectEvent } from '@black-whale/canon-engine'
 import { HATSU_PROFILES } from '$lib/nen/hatsuRegistry'
@@ -224,17 +227,55 @@ async function metBy(cap: number | null): Promise<Set<string> | null> {
   return new Set(met.map((character) => character.slug))
 }
 
-const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promise<Aboard> => {
-  const spoilerProfile = readSpoilerProfile(cookies)
-  const cap = spoilerProfile?.maxChapter ?? null
-  const events = await prisma.narrativeEvent.findMany({
+async function readableEvents(cap: number | null) {
+  const available = await prisma.narrativeEvent.findMany({
     where: {
       occursOnBlackWhale: true,
-      ...(spoilerProfile ? { chapter: { number: { lte: spoilerProfile.maxChapter } } } : {}),
+      ...(cap !== null ? { chapter: { number: { lte: cap } } } : {}),
     },
     orderBy: [{ chapter: { number: 'asc' } }, { sequence: 'asc' }],
     include: { chapter: true },
   })
+  return available.filter((e) => readableEvent(e.sourceId, cap ?? undefined))
+}
+
+type TourEvents = Awaited<ReturnType<typeof readableEvents>>
+async function rosterAt(input: {
+  world: Awaited<ReturnType<typeof timeline.getWorldState>>
+  event: TourEvents[number]
+  events: TourEvents
+  url: URL
+  cap: number | null
+  visibleAbilities: RosterAbility[]
+}) {
+  const { world, event, url, cap, events, visibleAbilities } = input
+  const locations = await prisma.location.findMany({
+    where: cap === null ? undefined : { firstVisibleEvent: { chapter: { number: { lte: cap } } } },
+    select: { id: true, slug: true, parentLocationId: true },
+  })
+
+  const projected = await tourPositions(world, {
+    mode: positionMode(url),
+    locations,
+    maxChapter: cap ?? Math.max(...events.map((e) => e.chapter.number)),
+    selected: { ...event, sourceId: event.sourceId ?? undefined },
+  })
+  const { members, beasts } = rosterFrom({
+    ...inSlugSpace(world),
+    ...(projected ? { presences: projected } : {}),
+    locations,
+    catalogue,
+    abilities: visibleAbilities,
+    chapterNumber: event.chapter.number,
+  })
+
+  return { members, beasts: projected ? [] : beasts }
+}
+
+const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promise<Aboard> => {
+  const spoilerProfile = readSpoilerProfile(cookies)
+  const cap = spoilerProfile?.maxChapter ?? null
+  const events = await readableEvents(cap)
   const mangaView = mangaViewById(url.searchParams.get('mangaView'))
   const mangaEvent = mangaEventFor(events, mangaView)
   if (mangaView && !mangaEvent) return { cast: empty(cap), hour: NO_HOUR }
@@ -247,18 +288,14 @@ const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promis
   const [allowed, visibility] = await Promise.all([metBy(cap), loadAbilityVisibility()])
   const abilityIsVisible = ({ id }: { id: string }) => visibility.isVisible(id, cap ?? undefined)
 
-  const locations = await prisma.location.findMany({
-    select: { id: true, slug: true, parentLocationId: true },
+  const { members, beasts } = await rosterAt({
+    world,
+    event,
+    url,
+    cap,
+    events,
+    visibleAbilities: abilities.filter(abilityIsVisible),
   })
-
-  const { members, beasts } = rosterFrom({
-    ...inSlugSpace(world),
-    locations,
-    catalogue,
-    abilities: abilities.filter(abilityIsVisible),
-    chapterNumber: event.chapter.number,
-  })
-
   const aboard = allowed ? members.filter((member) => allowed.has(member.characterId)) : members
 
   const vestiges = vestigesThrough(event)

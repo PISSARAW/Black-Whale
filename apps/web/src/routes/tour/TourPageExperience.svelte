@@ -99,8 +99,6 @@
   import { projectArenaSectorIntoTour } from '$lib/arena/sectorTour'
   import TourNenProfilePanel from '$lib/components/tour/TourNenProfilePanel.svelte'
   import type { PageData } from './$types'
-  // The walk is no longer only a ship: the server hands it the cast of the
-  // canon at the event under the reader's cap. See ADR-003.
   let { data }: { data: PageData } = $props()
   const cast = $derived(data?.cast ?? NO_CAST)
   /**
@@ -925,6 +923,7 @@
 <TourPageIntro {ship} {routeHref} {diningHref} />
 
 <TourWorkspace
+  {cast}
   immersive={chrome.immersive}
   bind:panelOpen={chrome.panelOpen}
   navigation={{

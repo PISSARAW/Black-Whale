@@ -52,6 +52,9 @@ export interface Costume {
  * position and a revelation the reader has not reached is not a fact yet.
  */
 export interface CastMember {
+  evidence?: Pick<import('$lib/worldPositions').WorldPositionRow, 'method' | 'chapters'> & {
+    status: 'CONFIRMED' | 'PROBABLE' | 'POSSIBLE'
+  }
   characterId: string
   name: string
   /**

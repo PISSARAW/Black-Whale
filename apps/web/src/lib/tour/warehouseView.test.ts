@@ -67,13 +67,14 @@ describe('the Tier 5 Cha-R Warehouse reconstructed from chapters 378, 379 and 38
     expect(revealedCount).toBe(37)
   })
 
-  it('builds a detailed 3D group with high triangle count and disposes cleanly', () => {
+  it('keeps the full warehouse within its share of the hangar frame and disposes cleanly', () => {
     const root = build()
     expect(root).not.toBeNull()
     expect(root.name).toBe('warehouse-cha-r-details')
 
     const count = triangles(root)
     expect(count).toBeGreaterThan(30_000)
+    expect(count).toBeLessThan(60_000)
 
     const bounds = new THREE.Box3().setFromObject(root)
     const floor = floorOf(space, plan.tier)

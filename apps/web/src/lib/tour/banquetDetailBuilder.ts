@@ -103,6 +103,11 @@ export class BanquetDetailBuilder {
     this.add(new this.THREE.BoxGeometry(...size), placement)
   }
 
+  /** A single front-facing rectangle for flush details on an opaque support. */
+  plane(size: readonly [number, number], placement: Placement): void {
+    this.add(new this.THREE.PlaneGeometry(...size), placement)
+  }
+
   /** A flat polygon in the XZ plane, used when an authored room is not rectangular. */
   polygon(
     points: readonly (readonly [number, number])[],

@@ -38,11 +38,15 @@ function dressGatePanels(surface: HangarEntranceSurface): void {
   // 4 horizontal armored panel sections with recessed shadow reveals
   for (let i = 0; i < 4; i++) {
     const py = (i + 0.5) * panelH
-    surface.box([panelW, panelH - 0.08, 0.18], [0, py, 0.02], HANGAR_STEEL_PANEL)
+    surface.box([panelW, panelH - 0.08, 0.18], [0, py, 0.02], 0x59666d)
+    // Folded upper lip catches the light without adding a light source.
+    surface.box([panelW, 0.035, 0.06], [0, py + panelH / 2 - 0.065, 0.115], 0x99a7ab)
     // Horizontal reinforcing steel ribs on each panel
     surface.box([panelW, 0.08, 0.22], [0, py, 0.04], HANGAR_STEEL_DARK)
+    surface.box([panelW, 0.025, 0.018], [0, py + 0.023, 0.154], 0x889599)
     // Vertical structural stiffener mullions spaced every 2 metres
     for (let x = -panelW / 2 + 1.5; x <= panelW / 2 - 1.5; x += 2.0) {
+      surface.box([0.025, panelH - 0.1, 0.025], [x - 0.04, py, 0.166], HANGAR_STEEL_LIGHT)
       surface.box([0.1, panelH - 0.1, 0.24], [x, py, 0.03], HANGAR_STEEL_DARK)
     }
   }

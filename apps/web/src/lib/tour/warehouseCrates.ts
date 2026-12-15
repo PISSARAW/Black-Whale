@@ -46,15 +46,15 @@ function dressCartons(
         const colour = CARTON_COLOURS[seed % CARTON_COLOURS.length]
 
         surface.box([boxW, boxH, boxD], [x, y, z], colour)
-        const labelZ = z + face * (boxD / 2 + 0.008)
-        surface.box(
-          [boxW * 0.34, boxH * 0.1, 0.018],
+        const labelZ = z + face * (boxD / 2 + 0.017)
+        surface.marking(
+          [boxW * 0.34, boxH * 0.1],
           [x, y + boxH * 0.18, labelZ],
           WAREHOUSE_WOOD_DARK,
         )
-        surface.box(
-          [boxW * 0.2, boxH * 0.045, 0.022],
-          [x, y + boxH * 0.18, labelZ + face * 0.006],
+        surface.marking(
+          [boxW * 0.2, boxH * 0.045],
+          [x, y + boxH * 0.18, labelZ + face * 0.008],
           0xb9b09d,
         )
       }
@@ -98,7 +98,7 @@ function dressArchiveRack(surface: WarehouseDetailSurface, rackIndex: number): v
   for (const face of [-1, 1] as const) {
     surface.box([w - 0.18, 0.46, 0.055], [0, 0.34, face * (d / 2 + 0.025)], WAREHOUSE_STEEL_PANEL)
     for (let slot = -w / 2 + 0.35; slot < w / 2 - 0.2; slot += 0.42) {
-      surface.box([0.24, 0.025, 0.065], [slot, 0.34, face * (d / 2 + 0.055)], WAREHOUSE_STEEL_DARK)
+      surface.marking([0.24, 0.025], [slot, 0.34, face * (d / 2 + 0.0875)], WAREHOUSE_STEEL_DARK)
     }
   }
 }

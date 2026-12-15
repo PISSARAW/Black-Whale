@@ -1,8 +1,9 @@
+import { corridorWallRuns } from './corridorWallLayout'
+import { dressTier1CorridorWall } from './corridorWallTier1'
+import type { TierPlan } from './blueprint'
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
 import type { Space } from './types'
 
-const MAHOGANY = 0x3a1f18
-const BRONZE = 0x72604c
 const GOLD = 0xd4af37
 const DARK_STONE = 0x3d352c
 const DUCT_METAL = 0x5a6268
@@ -11,6 +12,7 @@ const LUMEN_WARM = 0xfef5e0
 
 interface CorridorContext {
   into: BanquetDetailBuilder
+  plan: TierPlan
   space: Space
   floor: number
   ceilingHeight: number
@@ -97,7 +99,7 @@ function ceilingAndDucts(into: BanquetDetailBuilder, topY: number, b: CorridorBo
       // Downlight sconce
       into.cylinder(
         { radius: 0.12, height: 0.04 },
-        { at: [x, topY - 0.02, b.midY], colour: LUMEN_WARM, glow: true },
+        { at: [x, topY - 0.155, b.midY], colour: LUMEN_WARM, glow: true },
       )
     }
   } else {
@@ -113,42 +115,8 @@ function ceilingAndDucts(into: BanquetDetailBuilder, topY: number, b: CorridorBo
       })
       into.cylinder(
         { radius: 0.12, height: 0.04 },
-        { at: [b.midX, topY - 0.02, y], colour: LUMEN_WARM, glow: true },
+        { at: [b.midX, topY - 0.155, y], colour: LUMEN_WARM, glow: true },
       )
-    }
-  }
-}
-
-function wallPanellingAndSconces(
-  into: BanquetDetailBuilder,
-  floor: number,
-  b: CorridorBounds,
-): void {
-  const widthX = b.maxX - b.minX
-  const widthY = b.maxY - b.minY
-
-  // Baseboard wainscoting mouldings along corridor boundaries
-  if (b.isLongitudinal) {
-    for (const dy of [-widthY / 2 + 0.05, widthY / 2 - 0.05]) {
-      into.box([widthX, 0.45, 0.08], {
-        at: [b.midX, floor + 0.225, b.midY + dy],
-        colour: MAHOGANY,
-      })
-      into.box([widthX, 0.04, 0.1], {
-        at: [b.midX, floor + 0.47, b.midY + dy],
-        colour: BRONZE,
-      })
-    }
-  } else {
-    for (const dx of [-widthX / 2 + 0.05, widthX / 2 - 0.05]) {
-      into.box([0.08, 0.45, widthY], {
-        at: [b.midX + dx, floor + 0.225, b.midY],
-        colour: MAHOGANY,
-      })
-      into.box([0.1, 0.04, widthY], {
-        at: [b.midX + dx, floor + 0.47, b.midY],
-        colour: BRONZE,
-      })
     }
   }
 }
@@ -158,5 +126,8 @@ export function dressCorridorArchitecture(context: CorridorContext): void {
   const bounds = resolveBounds(space)
   corridorCarpet(into, floor, bounds)
   ceilingAndDucts(into, floor + ceilingHeight, bounds)
-  wallPanellingAndSconces(into, floor, bounds)
+  // Stop the trim at real jambs. A continuous bounding-box strip crossed open doors.
+  for (const run of corridorWallRuns(context.plan, space)) {
+    dressTier1CorridorWall({ into, run }, { floor, ceiling: floor + ceilingHeight })
+  }
 }

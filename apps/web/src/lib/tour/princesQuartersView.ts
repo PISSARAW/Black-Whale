@@ -92,7 +92,7 @@ function buildCorridorDetails(options: {
   const floor = floorOf(space, plan.tier)
   const ceilingHeight = ceilingOf(space, plan.tier)
 
-  dressCorridorArchitecture({ into, space, floor, ceilingHeight })
+  dressCorridorArchitecture({ into, plan, space, floor, ceilingHeight })
   return into.finish(`princes-corridor-${spaceId}-details`)
 }
 

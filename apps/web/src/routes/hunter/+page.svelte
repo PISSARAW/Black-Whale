@@ -1,4 +1,5 @@
 <script lang="ts">
+  import License from './License.svelte'
   import { onMount } from 'svelte'
   import { locale, link } from '$lib/i18n'
   import { favorites, mergeFavorites, temporary } from '../theories/favorites'
@@ -133,6 +134,11 @@
       <section>
         <small>{profile.id.slice(0, 8).toUpperCase()}</small>
         <h2>{profile.alias}</h2>
+        {#if !issued}{#key profile.id}<License
+              id={profile.id}
+              alias={profile.alias}
+              {fr}
+            />{/key}{/if}
         {#if issued}
           <p>
             {fr

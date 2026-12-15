@@ -1,3 +1,4 @@
+import { galleryTitle, galleryPath, videos as tourVideos } from '$lib/server/arabicAtlas/media'
 import { faqPath, faqTitle, visibleSections } from '$lib/server/arabicAtlas/questions'
 import { atlasPages } from '$lib/server/arabicAtlas/catalog'
 import { arabicTourPath } from '$lib/reading/arabicTour'
@@ -359,6 +360,10 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
       ),
       [
         '## طوابق الحوت الأسود وأماكن الجولة ثلاثية الأبعاد',
+        markdownLink(galleryTitle, absoluteUrl(galleryPath)),
+        ...tourVideos.map(
+          (v) => '- ' + markdownLink(v.title, absoluteUrl(v.path)) + ' ' + v.description,
+        ),
         markdownLink(faqTitle, absoluteUrl(faqPath)),
         ...visibleSections(Infinity).flatMap((s) =>
           s.items.map(

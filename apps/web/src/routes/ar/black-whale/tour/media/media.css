@@ -1,0 +1,49 @@
+main {
+  max-width: 62rem;
+  margin: auto;
+}
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+  margin-block: 1.5rem;
+  max-width: none;
+}
+iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  display: block;
+  background: #000;
+}
+figure {
+  margin: 0;
+  background: #151e22;
+}
+figure a {
+  display: block;
+}
+.stops figure a {
+  border: none;
+}
+figure:target {
+  outline: 2px solid var(--gold);
+  scroll-margin-top: 1rem;
+}
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0.75rem;
+  gap: 0.5rem;
+}
+figcaption a:last-child,
+h2 a,
+bdi {
+  color: var(--gold);
+}
+h2 a {
+  text-decoration: none;
+}
+.stops img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}

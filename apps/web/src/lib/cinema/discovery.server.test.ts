@@ -1,3 +1,4 @@
+import { videos as arabicVideos } from '$lib/server/arabicAtlas/media'
 import { citationSheet } from './citations'
 import { describe, it, expect, vi } from 'vitest'
 import { render } from 'svelte/server'
@@ -32,7 +33,7 @@ describe('Cinema discovery', () => {
       const channel = await rss(new URL('https://exploreblackwhale.com' + language + '/cinema.rss'))
       expect(videos).toHaveLength(27)
       expect(channel.match(/<item>/g)).toHaveLength(videos.length)
-      expect(xml.match(/<video:video>/g)).toHaveLength(2 * videos.length)
+      expect(xml.match(/<video:video>/g)).toHaveLength(2 * videos.length + arabicVideos.length)
       for (const entry of videos) {
         const metadata = videoMetadata({ ...entry, locale })
         const url = new URL(metadata.url)

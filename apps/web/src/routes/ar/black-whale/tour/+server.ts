@@ -1,3 +1,4 @@
+import { galleryPath, galleryTitle } from '$lib/server/arabicAtlas/media'
 import { faqPath } from '$lib/server/arabicAtlas/questions'
 import { tierMenu } from './atlas'
 import { readSpoilerLimit } from '$lib/server/spoiler'
@@ -52,7 +53,7 @@ const schema = (limit: number) => ({
 const cards = stops
   .map(
     ({ name, href, image }) =>
-      `<a href="${escapeXml(href)}"><img width="640" height="360" src="${image}" alt=""><span>${name}</span></a>`,
+      `<a href="${escapeXml(href)}"><img width="640" height="360" src="${image}" alt="${name}"><span>${name}</span></a>`,
   )
   .join('')
 const html = (limit: number) => `<!doctype html><html lang="ar" dir="rtl"><head>
@@ -71,6 +72,7 @@ const html = (limit: number) => `<!doctype html><html lang="ar" dir="rtl"><head>
 <p class="intro">${description}</p>
 <a class="start" href="${freeWalk}">ابدأ الجولة الحرة ثلاثية الأبعاد</a>
 <p>الجولة بالعربية. يمكنك أيضًا <a href="${TOUR_MODE_PATHS.free}" hreflang="en">الدخول بالإنجليزية</a> أو <a href="/fr${TOUR_MODE_PATHS.free}" hreflang="fr">الدخول بالفرنسية</a>.</p>
+${limit >= 359 ? `<p><a href="${galleryPath}">${galleryTitle}</a></p>` : ''}
 <p><a href="${faqPath}">أسئلة وأجوبة عن الزيارة والطوابق</a></p>
 ${tierMenu(limit)}
 ${

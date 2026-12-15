@@ -1978,14 +1978,12 @@
             const locomotion = humanCarry.step(held, camera, {
               seconds,
               delta,
+              scene: { room: currentSpace?.id, plan: activePlan, extras: collisionWalls },
               ambient:
                 freeCrowd && !$reducedMotion && !reveal && !concertView.active && !film.showing,
             })
             held.root.updateMatrixWorld(true)
-            // `Frustum.intersectsObject` only accepts renderable objects with
-            // their own geometry. Both LODs are groups, so asking it directly
-            // throws while reading `geometry.boundingSphere` as soon as a
-            // shared human (notably Silent Majority's puppet) is materialized.
+            // Both LODs are groups, so test the box instead of a geometry sphere.
             HUMAN_VIEW_BOX.setFromObject(near ? held.humanLod.near : held.humanLod.far)
             const visible = HUMAN_VIEW.intersectsBox(HUMAN_VIEW_BOX)
             if (!visible) continue

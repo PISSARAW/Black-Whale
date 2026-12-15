@@ -1,6 +1,7 @@
 import type { Object3D, Vector3 } from 'three'
 import type { HumanPose } from './humanAnimation'
-import { presenceMotion, type presenceProfile } from './humanPresence'
+import type { EncounterScene } from './npcEncounter'
+import { encounterFor, forgetVisitor, presenceMotion, type presenceProfile } from './humanPresence'
 import { createHumanLocomotion } from './humanLocomotion'
 
 export { createHumanLocomotion as createLocomotion }
@@ -59,27 +60,61 @@ export function restore(held: CarriedHuman, saved: unknown): void {
   held.positioned = true
 }
 
+interface Timing {
+  seconds: number
+  delta: number
+  ambient?: boolean
+  scene?: EncounterScene
+}
+function respond(held: SteppedHuman, camera: Vector3, timing: Timing) {
+  if (
+    timing.ambient &&
+    timing.scene &&
+    held.presence &&
+    ['idle', 'guard', 'walk', 'seated'].includes(held.humanPose ?? 'idle')
+  ) {
+    return encounterFor(held.root, held.presence, {
+      scene: timing.scene,
+      camera,
+      seconds: timing.seconds,
+    })
+  }
+  forgetVisitor(held.root)
+}
+function destination(held: SteppedHuman, pause: boolean) {
+  if (!pause || held.humanPose !== 'walk') return { at: held.at, y: held.y, pose: held.humanPose }
+  const { x, z } = held.root.position
+  return {
+    at: [x, z] as const,
+    y: held.y,
+    pose: held.presence?.style === 'watch' ? ('guard' as const) : ('idle' as const),
+  }
+}
+
+function headingOf(held: SteppedHuman, eye: Vector3) {
+  return (
+    held.humanHeading ??
+    held.facing ??
+    Math.atan2(eye.x - held.root.position.x, eye.z - held.root.position.z)
+  )
+}
+
 /**
  * Walks the rendered body toward the latest authoritative point. Without a
  * known heading the figure turns to face the camera.
  */
-export function step(
-  held: SteppedHuman,
-  camera: { position: Vector3 },
-  timing: { seconds: number; delta: number; ambient?: boolean },
-) {
+export function step(held: SteppedHuman, camera: { position: Vector3 }, timing: Timing) {
   if (held.humanPinned) return pin(held)
-  const heading =
-    held.humanHeading ??
-    held.facing ??
-    Math.atan2(camera.position.x - held.root.position.x, camera.position.z - held.root.position.z)
+  const reaction = respond(held, camera.position, timing)
+  const heading = headingOf(held, camera.position)
   const locomotion = held.humanLocomotion?.(
     held.root,
-    { at: held.at, y: held.y, pose: held.humanPose, heading },
+    { ...destination(held, !!reaction?.pause), heading },
     timing,
   )
-  if (timing.ambient && locomotion && held.presence) {
+  if (timing.ambient && locomotion && held.presence && (!timing.scene || reaction)) {
     locomotion.layer.presence = presenceMotion(held.presence, held.root, {
+      reaction,
       seconds: timing.seconds,
       pose: locomotion.pose,
       camera: camera.position,

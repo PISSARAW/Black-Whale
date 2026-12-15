@@ -71,9 +71,7 @@
 <section class="hero" aria-labelledby="home-title">
   <BlackWhaleVoyage blocked={dialogueOpen} />
   <div class="hero-copy">
-    <p class="archive-label">
-      Black Whale 01 · {$locale === 'fr' ? 'Guerre de succession' : 'Succession War'}
-    </p>
+    <p class="archive-label">{$t.home.eyebrow}</p>
     <h1 id="home-title">{$t.home.titleBrand}</h1>
     <SearchBox />
     <div class="hero-actions">

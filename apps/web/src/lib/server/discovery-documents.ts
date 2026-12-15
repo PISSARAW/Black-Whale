@@ -26,10 +26,10 @@ export const latestDiscoveryChapter = Math.max(...chapterNumbers)
 const copy = {
   en: {
     summary:
-      'Unofficial, non-commercial Hunter × Hunter archive of the Succession War (Succession Contest).',
+      'Unofficial, non-commercial Hunter × Hunter search engine and knowledge base for the Succession War (Succession Contest).',
     scope: `Chapters ${firstChapter}–${latestDiscoveryChapter}. Manga sources, estimated 3D layouts, fan games and films.`,
     island:
-      '[Explore Greed Island](https://greed-island.exploreblackwhale.com/) is a standalone 3D fan game.',
+      '[Greed Island](https://greed-island.exploreblackwhale.com/) is a standalone 3D fan game.',
     indexes: 'Archives',
     experiences: 'Fan projects',
     method: 'Sources',
@@ -48,10 +48,9 @@ const copy = {
   },
   fr: {
     summary:
-      'Archive non officielle et non commerciale de la guerre de succession de Hunter × Hunter.',
-    scope: `Ch. ${firstChapter}–${latestDiscoveryChapter}. Sources manga, 3D estimée, jeux et films de fans.`,
-    island:
-      '[Explore Greed Island](https://greed-island.exploreblackwhale.com/) est un jeu 3D de fans.',
+      'Moteur de recherche et base de connaissances sur la guerre de succession de Hunter × Hunter. Projet de fans non commercial.',
+    scope: `Ch. ${firstChapter}–${latestDiscoveryChapter}. Manga, 3D estimée, jeux et films.`,
+    island: '[Greed Island](https://greed-island.exploreblackwhale.com/) · jeu 3D de fans.',
     indexes: 'Archives',
     experiences: 'Projets de fans',
     method: 'Sources',
@@ -106,6 +105,7 @@ function guide(locale: Locale): string {
 > ${labels.summary}
 
 ${labels.scope}
+${markdownLink(locale === 'fr' ? 'Kurapika' : 'Search for Kurapika', localizedUrl('/results?q=Kurapika', locale))}
 
 ${labels.attribution}
 

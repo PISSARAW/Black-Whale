@@ -1,6 +1,10 @@
 # Explore Black Whale
 
-**An interactive Hunter × Hunter Succession War archive with a walkable 3D ship, playable Nen duels, and fan films.**
+**An unofficial Hunter × Hunter search engine for the Succession War.**
+
+[Search for Kurapika](https://exploreblackwhale.com/results?q=Kurapika) or enter a question on the homepage. Set your last read chapter to limit spoilers. The knowledge base links characters, Nen abilities, places and events to manga chapters. Compare fan theories with the evidence, explore the ship in 3D, play Nen duels or watch fan films.
+
+[En français](https://exploreblackwhale.com/fr) · Explore Black Whale est un moteur de recherche consacré à la guerre de succession de Hunter × Hunter. Sa base de connaissances relie les personnages, les lieux et les événements aux chapitres du manga.
 
 [**exploreblackwhale.com**](https://exploreblackwhale.com) · [Guide](https://exploreblackwhale.com/guide) · [Ship map](https://exploreblackwhale.com/ship) · [3D tour](https://exploreblackwhale.com/tour) · [Clash](https://exploreblackwhale.com/fighting) · [Arena](https://exploreblackwhale.com/arena) · [Cinema](https://exploreblackwhale.com/cinema) · [Greed Island](https://greed-island.exploreblackwhale.com/)
 

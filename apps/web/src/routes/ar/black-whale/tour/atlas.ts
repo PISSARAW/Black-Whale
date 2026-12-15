@@ -1,3 +1,4 @@
+import { faqPath } from '$lib/server/arabicAtlas/questions'
 import { tiers, type Tier, type Stop } from '$lib/server/arabicAtlas/catalog'
 import { arabicTourPath } from '$lib/reading/arabicTour'
 import { absoluteUrl, SITE_NAME } from '$lib/seo/config'
@@ -102,7 +103,8 @@ function render(tier: Tier, stop: Stop | undefined, limit: number) {
  <p class="kicker" dir="ltr">Black Whale 01 / 0${tier.number}</p><h1>${heading}</h1>
  <p class="intro">${esc(page.description)}</p>
  ${stop ? room(stop) : visit(visible[0])}${cards}
- <h2>استكشف طوابق السفينة</h2>${tierMenu(limit)}
+ <p><a href="${faqPath}#${stop ? stop.slug + '-description' : 'tier-' + tier.number}">أسئلة وأجوبة عن ${esc(page.name)}</a></p>
+<h2>استكشف طوابق السفينة</h2>${tierMenu(limit)}
  <p>هذه جولة غير رسمية من صنع المعجبين. لضبط حدّ القراءة افتح <a href="/ar/black-whale">دليل الفصول</a>.</p>
  </main><footer dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · ${SITE_NAME}</footer></body></html>`
 }

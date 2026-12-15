@@ -166,57 +166,20 @@
 <section>
   <span>Black Whale 01</span>
   <h1>{title}</h1>
-  <a href={documentLink('/theories/feed.xml')} data-sveltekit-reload>RSS</a>
-  <a href={documentLink('/theories/graph.jsonld')} data-sveltekit-reload
-    >{fr ? 'Graphe de connaissances' : 'Knowledge graph'} (JSON-LD)</a
-  >
-  <a href={documentLink('/theories/catalog.json')} data-sveltekit-reload>API JSON</a>
-  <a href={documentLink('/mysteries')}
-    >{fr ? 'Les grands mystères du Black Whale' : 'Black Whale mysteries'} →</a
-  >
-  <a href={documentLink('/theories/community')}
-    >{fr ? 'Créateurs, classement et abonnements' : 'Creators, leaderboard and subscriptions'} →</a
-  >
-  <a href={$link('/theories/backtest?chapter=' + data.chapter)}
-    >{fr ? 'Évaluer les prédictions' : 'Evaluate predictions'} →</a
-  >
-  <a href={$link('/theories/arena?chapter=' + data.chapter)}
-    >{fr ? 'Comparer les théories' : 'Compare theories'} →</a
-  >
-  <p>
+  <p class="lead">
     {fr
-      ? 'Les fiches résument des propositions de fans. La rédaction propose les critères de vérification. Les sources externes peuvent contenir des spoilers.'
-      : 'These entries summarize fan proposals. The editorial team adds the tests. External sources may contain spoilers.'}
+      ? 'Explorez les hypothèses des fans et confrontez-les aux indices du manga.'
+      : 'Explore fan theories and test them against clues from the manga.'}
   </p>
-  <details>
-    <summary
-      >{fr
-        ? 'Comment lire le score de plausibilité ?'
-        : 'How does the plausibility score work?'}</summary
+  <nav aria-label={title}>
+    <a href={documentLink('/theories')} aria-current="page">{fr ? 'Découvrir' : 'Discover'}</a>
+    <a href={documentLink('/mysteries')}>{fr ? 'Mystères' : 'Mysteries'}</a>
+    <a href={documentLink('/theories/community')}
+      >{fr ? 'Créateurs et classement' : 'Creators and rankings'}</a
     >
-    <p>
-      {fr
-        ? 'Ce score éditorial ne mesure pas une probabilité. Sans indice orienté, le score reste vide. Sinon, le calcul part de 50. Chaque scène favorable ajoute 10 points, chaque objection en retire 10. Les lectures opposées d’une même scène s’annulent. Les éléments de contexte ne comptent pas.'
-        : 'This editorial score is not a probability. Without directional evidence, the score stays blank. Otherwise it starts at 50. Each supporting scene adds 10 points and each objection subtracts 10. Opposing readings of one scene cancel. Context adds no points.'}
-    </p>
-    <p>
-      {fr
-        ? 'Le total compte chaque scène une seule fois et reste entre 10 et 90 tant que la théorie est ouverte. Une hypothèse nécessaire réfutée suffit pour obtenir 0. Il faut toutes les confirmer pour obtenir 100. Des preuves directes incompatibles suspendent le score de l’hypothèse concernée.'
-        : 'Each scene counts once overall. Open theories stay between 10 and 90. One refuted requirement gives 0. All claims must be confirmed for 100. Conflicting direct evidence suspends the affected claim’s score.'}
-    </p>
-  </details>
-  <details>
-    <summary
-      >{fr
-        ? 'Comment les théories liées évoluent-elles ?'
-        : 'How do linked theories change?'}</summary
-    >
-    <p>
-      {fr
-        ? 'Une théorie ne peut dépasser le score de sa condition nécessaire la plus faible. Une condition réfutée entraîne la réfutation des théories qui en dépendent. Si une condition est indéterminée, le score reste en attente, sauf réfutation.'
-        : 'A theory cannot score higher than its weakest requirement. A refuted requirement rules out dependent theories. An unresolved requirement suspends scoring unless the theory is already refuted.'}
-    </p>
-  </details>
+    <a href={documentLink('/theories/arena')}>{fr ? 'Comparer' : 'Compare'}</a>
+    <a href={documentLink('/theories/backtest')}>{fr ? 'Prédictions' : 'Predictions'}</a>
+  </nav>
   {#if data.max >= 359}
     <form method="get" action={$link('/theories')}>
       <label
@@ -243,6 +206,48 @@
       <button>{fr ? 'Filtrer' : 'Filter'}</button>
     </form>
   {/if}
+  <details class="method">
+    <summary>{fr ? 'Données et méthodologie' : 'Data and methodology'}</summary>
+    <a href={documentLink('/theories/feed.xml')} data-sveltekit-reload>RSS</a>
+    <a href={documentLink('/theories/graph.jsonld')} data-sveltekit-reload
+      >{fr ? 'Graphe de connaissances' : 'Knowledge graph'} (JSON-LD)</a
+    >
+    <a href={documentLink('/theories/catalog.json')} data-sveltekit-reload>API JSON</a>
+    <p>
+      {fr
+        ? 'Les fiches résument des propositions de fans. La rédaction propose les critères de vérification. Les sources externes peuvent contenir des spoilers.'
+        : 'These entries summarize fan proposals. The editorial team adds the tests. External sources may contain spoilers.'}
+    </p>
+    <details>
+      <summary
+        >{fr
+          ? 'Comment lire le score de plausibilité ?'
+          : 'How does the plausibility score work?'}</summary
+      >
+      <p>
+        {fr
+          ? 'Ce score éditorial ne mesure pas une probabilité. Sans indice orienté, le score reste vide. Sinon, le calcul part de 50. Chaque scène favorable ajoute 10 points, chaque objection en retire 10. Les lectures opposées d’une même scène s’annulent. Les éléments de contexte ne comptent pas.'
+          : 'This editorial score is not a probability. Without directional evidence, the score stays blank. Otherwise it starts at 50. Each supporting scene adds 10 points and each objection subtracts 10. Opposing readings of one scene cancel. Context adds no points.'}
+      </p>
+      <p>
+        {fr
+          ? 'Le total compte chaque scène une seule fois et reste entre 10 et 90 tant que la théorie est ouverte. Une hypothèse nécessaire réfutée suffit pour obtenir 0. Il faut toutes les confirmer pour obtenir 100. Des preuves directes incompatibles suspendent le score de l’hypothèse concernée.'
+          : 'Each scene counts once overall. Open theories stay between 10 and 90. One refuted requirement gives 0. All claims must be confirmed for 100. Conflicting direct evidence suspends the affected claim’s score.'}
+      </p>
+    </details>
+    <details>
+      <summary
+        >{fr
+          ? 'Comment les théories liées évoluent-elles ?'
+          : 'How do linked theories change?'}</summary
+      >
+      <p>
+        {fr
+          ? 'Une théorie ne peut dépasser le score de sa condition nécessaire la plus faible. Une condition réfutée entraîne la réfutation des théories qui en dépendent. Si une condition est indéterminée, le score reste en attente, sauf réfutation.'
+          : 'A theory cannot score higher than its weakest requirement. A refuted requirement rules out dependent theories. An unresolved requirement suspends scoring unless the theory is already refuted.'}
+      </p>
+    </details>
+  </details>
   <p>{fr ? 'Résultats' : 'Results'} · {data.entries.length}</p>
   {#each data.entries as entry (entry.id)}
     <article id={entry.id}>
@@ -283,6 +288,35 @@
 </section>
 
 <style>
+  .lead {
+    margin: 0 0 1.4rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.3rem;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  nav a {
+    margin: 0;
+    padding: 0.6rem 0;
+    text-decoration: none;
+    color: var(--text-secondary);
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    color: var(--accent-gold-bright);
+    box-shadow: inset 0 -2px;
+  }
+  .method {
+    font-size: 0.9rem;
+    margin: 1rem 0;
+  }
+  .method > summary {
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+  }
+
   .evolution {
     margin: 1rem 0;
     font-size: 0.95rem;
@@ -344,7 +378,7 @@
     margin: 0.55rem 0 1rem;
   }
   h1 {
-    font-size: clamp(2.4rem, 7vw, 4.6rem);
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
   }
   h2 {
     font-size: clamp(1.5rem, 4vw, 2.1rem);

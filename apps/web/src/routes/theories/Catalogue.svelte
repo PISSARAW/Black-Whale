@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { SvelteURLSearchParams } from 'svelte/reactivity'
   import type { Snippet } from 'svelte'
   import { locale, link } from '$lib/i18n'
   import { passengerPhoto, isApproximatePortrait } from '$lib/photos'
@@ -13,7 +14,7 @@
   const fr = $derived($locale === 'fr')
   const modes = { grid: ['Grille', 'Grid'], list: ['Liste', 'List'], detail: ['Détail', 'Detail'] }
   function route(page: number, view = data.view) {
-    const params = new URLSearchParams(data.params)
+    const params = new SvelteURLSearchParams(data.params)
     params.set('page', String(page))
     params.set('view', view)
     return $link('/theories?' + params + '#results')
@@ -28,9 +29,9 @@
 
 <div id="results">
   <header>
-    <strong>{data.total} {fr ? 'résultat(s)' : 'result(s)'}</strong>
+    <strong>{fr ? 'Résultats' : 'Results'} · {data.total}</strong>
     <nav aria-label={fr ? 'Affichage' : 'View'}>
-      {#each Object.entries(modes) as [key, label]}
+      {#each Object.entries(modes) as [key, label] (key)}
         <a href={route(data.page, key)} aria-current={key === data.view ? 'true' : undefined}
           >{label[fr ? 0 : 1]}</a
         >

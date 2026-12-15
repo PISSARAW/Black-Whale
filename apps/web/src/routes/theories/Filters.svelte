@@ -61,8 +61,9 @@
       /></label
     >
     <datalist id="suggestions"
-      >{#each data.options.filter((o) => ['author', 'actor'].includes(o.key)) as option}
-        {#each option.choices as value}<option value={label(option.key, value)}></option>{/each}
+      >{#each data.options.filter( (o) => ['author', 'actor'].includes(o.key) ) as option (option.key)}
+        {#each option.choices as value (value)}<option value={label(option.key, value)}
+          ></option>{/each}
       {/each}</datalist
     >
     <label
@@ -77,7 +78,7 @@
     >
     <label
       >{fr ? 'Trier par' : 'Sort by'}<select name="sort">
-        {#each ['recent', 'oldest', 'updated', 'plausibility', 'discussion'] as sort}<option
+        {#each ['recent', 'oldest', 'updated', 'plausibility', 'discussion'] as sort (sort)}<option
             selected={sort === data.sort}
             value={sort}>{label('sort', sort)}</option
           >{/each}
@@ -89,12 +90,12 @@
         >{fr ? 'Filtres avancés' : 'Advanced filters'}{count ? ' (' + count + ')' : ''}</summary
       >
       <div>
-        {#each data.options as option}
+        {#each data.options as option (option.key)}
           <label
             >{names[option.key][fr ? 0 : 1]}
             <select name={option.key}>
               <option value="">{fr ? 'Tous' : 'All'}</option>
-              {#each option.choices as choice}<option
+              {#each option.choices as choice (choice)}<option
                   value={choice}
                   selected={data.filters[option.key] === choice}>{label(option.key, choice)}</option
                 >{/each}
@@ -104,9 +105,11 @@
         <button>{fr ? 'Appliquer' : 'Apply'}</button>
       </div>
     </details>
-    <a href={$link('/theories?chapter=' + data.chapter + '&view=' + data.view)}
-      >{fr ? 'Réinitialiser' : 'Reset'}</a
-    >
+    {#if count || data.query || data.sort !== 'recent'}<a
+        href={$link('/theories?chapter=' + data.chapter + '&view=' + data.view)}
+        >{fr ? 'Réinitialiser' : 'Reset'}</a
+      >
+    {/if}
   </form>
 {/key}
 

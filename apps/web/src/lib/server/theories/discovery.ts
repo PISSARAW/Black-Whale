@@ -4,7 +4,7 @@ import { mysteriesAt } from './mysteries'
 import type { historyAt } from './history'
 import type { Revision } from './registry'
 
-type Row = ReturnType<typeof historyAt> & { discussionCount: number; path: string }
+type Row = ReturnType<typeof historyAt> & { discussionCount: number; path: string; creator: string }
 type Source = Revision['sources'][number]
 const languages = new Map(
   videos.map((v) => ['https://www.youtube.com/watch?v=' + v.id, v.language]),
@@ -98,12 +98,14 @@ export async function discover(
     )
     .map((i) => i.row)
     .sort(sorts[sort])
+  const resultIds = new Set(filtered.map((r) => r.id))
   const mysteries = groups.map(({ slug, path, question, rows }) => ({
     slug,
     path,
     question,
     count: rows.length,
-    hits: rows.filter((r) => limit.matches.has(r.id)).length,
+    actor: rows[0].current.hypotheses[0].actors[0],
+    hits: rows.filter((r) => resultIds.has(r.id)).length,
   }))
   return { options, filters, filtered, sort, mysteries }
 }

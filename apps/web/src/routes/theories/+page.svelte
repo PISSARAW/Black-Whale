@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { SvelteURLSearchParams } from 'svelte/reactivity'
+  import Spotlight from './Spotlight.svelte'
   import Filters from './Filters.svelte'
   import Catalogue from './Catalogue.svelte'
   import FollowProject from '$lib/components/FollowProject.svelte'
   import EvidenceLinks from './EvidenceLinks.svelte'
-  import { locale, link } from '$lib/i18n'
+  import { locale, link as localLink } from '$lib/i18n'
   import type { PageData } from './$types'
   type Revision = PageData['entries'][number]['current']
 
@@ -29,11 +31,11 @@
   const date = $derived(new Intl.DateTimeFormat($locale, { dateStyle: 'long', timeZone: 'UTC' }))
 
   function documentLink(path: string) {
-    return $link(path + (data.historical ? '?chapter=' + data.chapter : ''))
+    return $localLink(path + (data.historical ? '?chapter=' + data.chapter : ''))
   }
 
   function context(actors: string[]) {
-    const params = new URLSearchParams({ chapter: String(data.chapter) })
+    const params = new SvelteURLSearchParams({ chapter: String(data.chapter) })
     for (const actor of actors) params.append('actor', actor)
     return '/theories/context?' + params
   }
@@ -69,7 +71,7 @@
         ? 'Seuls les changements apparaissent. Les scores passés sont reconstitués avec le barème actuel.'
         : 'Only changes are shown. Past scores are reconstructed with the current scoring rules.'}
     </p>
-    {#each history as point}
+    {#each history as point (point.chapter)}
       <div class="change">
         <span>Ch. {point.chapter} · V{point.version}</span>
         {@render rating(point)}
@@ -78,9 +80,9 @@
         {/if}
         {#if point.prerequisites.length}
           <p>{fr ? 'Score direct' : 'Direct score'} · {point.direct ?? '—'}</p>
-          {#each point.prerequisites as parent}
+          {#each point.prerequisites as parent (parent.id)}
             <a
-              href={$link(
+              href={$localLink(
                 '/theories?chapter=' +
                   point.chapter +
                   '&view=detail&q=' +
@@ -94,16 +96,18 @@
             {@render rating(parent)}
           {/each}
         {/if}
-        {#each point.added as item}
+        {#each point.added as item (item)}
           <p>
-            <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{effects[item.effect][fr ? 0 : 1]} ·
+            <a href={$localLink(item.href)}>Ch. {item.chapter} ↗</a>{effects[item.effect][
+              fr ? 0 : 1
+            ]} ·
             {item.reason[$locale]}
             <EvidenceLinks links={item.links} />
           </p>
         {/each}
-        {#each point.removed as item}
+        {#each point.removed as item (item)}
           <p>
-            <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{fr
+            <a href={$localLink(item.href)}>Ch. {item.chapter} ↗</a>{fr
               ? 'Indice retiré'
               : 'Removed evidence'} · {item.reason[$locale]}
             <EvidenceLinks links={item.links} />
@@ -124,7 +128,7 @@
           $locale
         ]}{/if}
     </h2>
-    {#each row.sources as source}
+    {#each row.sources as source (source)}
       <a href={source.url} rel="noreferrer">{source.author} · {source.platform} ↗</a>
       <time datetime={source.published}>{date.format(new Date(source.published))}</time>
       {#if source.credit}<small>{source.credit[$locale]}</small>{/if}
@@ -149,7 +153,7 @@
   {/if}
   <h3>{fr ? 'Hypothèses à vérifier' : 'Claims to test'}</h3>
   <ol>
-    {#each row.hypotheses as hypothesis, i}
+    {#each row.hypotheses as hypothesis, i (hypothesis.id)}
       <li>
         {#if hypothesis.claim[$locale] !== row.title[$locale]}<strong
             >{hypothesis.claim[$locale]}</strong
@@ -158,15 +162,15 @@
         {#if result}
           {@const assessment = result.claims[i]}
           {#if row.hypotheses.length > 1}{@render rating(assessment)}{/if}
-          {#each assessment.evidence as item}
+          {#each assessment.evidence as item (item)}
             <div class="evidence">
-              <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>
+              <a href={$localLink(item.href)}>Ch. {item.chapter} ↗</a>
               <strong>{effects[item.effect][fr ? 0 : 1]}</strong>
               <p>{item.reason[$locale]} <EvidenceLinks links={item.links} /></p>
             </div>
           {/each}
         {/if}
-        <a href={$link(context(hypothesis.actors))} data-sveltekit-reload>
+        <a href={$localLink(context(hypothesis.actors))} data-sveltekit-reload>
           {fr ? 'Consulter les données' : 'View evidence'} · Ch. {data.chapter} (JSON)
         </a>
       </li>
@@ -236,6 +240,7 @@
       </p>
     </details>
   </details>
+  <Spotlight {data} />
   <Catalogue {data} {rating}>
     {#snippet details(entry)}
       {@render revision(entry.current, entry.previous.length + 1, entry)}
@@ -244,7 +249,7 @@
           <summary
             >{fr ? 'Versions précédentes' : 'Earlier versions'} ({entry.previous.length})</summary
           >
-          {#each entry.previous as prior, i}
+          {#each entry.previous as prior, i (prior)}
             {@render revision(prior, entry.previous.length - i)}
           {/each}
         </details>
@@ -391,5 +396,22 @@
   }
   details header {
     margin-top: 1.6rem;
+  }
+  @media (max-width: 700px) {
+    section {
+      padding-top: 1.35rem;
+    }
+    nav {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: thin;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 8vw, 2.4rem);
+    }
+    .lead {
+      margin-bottom: 0.55rem;
+    }
   }
 </style>

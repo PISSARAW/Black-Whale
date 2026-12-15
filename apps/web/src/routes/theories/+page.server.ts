@@ -32,6 +32,8 @@ export const load = (async ({ cookies, url, setHeaders }) => {
   const entries = filtered.slice((page - 1) * 24, page * 24)
   return {
     ...controls,
+    surprise: filtered[Math.floor(Math.random() * total)]?.path,
+    picks: selections(rows),
 
     total,
     page,
@@ -45,3 +47,30 @@ export const load = (async ({ cookies, url, setHeaders }) => {
     historical: chapter < latest,
   }
 }) satisfies ServerLoad
+
+type Entry = ReturnType<typeof historyAt> & { discussionCount: number; path: string }
+function selections(rows: Entry[]) {
+  const discussed = rows
+    .filter((r) => r.discussionCount > 0)
+    .sort((a, b) => b.discussionCount - a.discussionCount)
+  const candidates = [
+    ['discussion', 'sort=discussion', discussed[0]],
+    ['up', 'trend=up', rows.find((r) => (r.history[0].delta ?? 0) > 0)],
+    ['down', 'trend=down', rows.find((r) => (r.history[0].delta ?? 0) < 0)],
+    ['confirmed', 'status=confirmed', rows.find((r) => r.assessment.verdict === 'confirmed')],
+    ['refuted', 'status=refuted', rows.find((r) => r.assessment.verdict === 'refuted')],
+    [
+      'video',
+      'platform=YouTube',
+      rows.find((r) => r.current.sources.some((s) => s.platform === 'YouTube')),
+    ],
+    [
+      'transcript',
+      'basis=transcript',
+      rows.find((r) => r.current.sources.some((s) => /^transcript via/i.test(s.credit?.en ?? ''))),
+    ],
+  ] as const
+  return candidates.flatMap(([key, params, row]) =>
+    row ? [{ key, params, path: row.path, title: row.current.title }] : [],
+  )
+}

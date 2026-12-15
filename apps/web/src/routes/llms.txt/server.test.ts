@@ -20,6 +20,12 @@ describe('llms.txt', () => {
       expect(response.headers.get('content-language')).toBe(locale)
       expect(response.headers.get('cache-control')).toContain('max-age=3600')
       expect(body).toContain('# Explore Black Whale')
+      expect(body).toContain(
+        locale === 'fr'
+          ? 'Moteur de recherche et base de connaissances'
+          : 'search engine and knowledge base',
+      )
+      expect(body).toContain(`(${SITE_URL}${path}/results?q=Kurapika)`)
       expect(body).toContain(`(${SITE_URL}${characters})`)
       expect(body).toContain(`(${SITE_URL}${full})`)
       expect(body).toContain(`(${SITE_URL}${path}/greed-island)`)

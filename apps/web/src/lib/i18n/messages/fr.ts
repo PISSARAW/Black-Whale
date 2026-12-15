@@ -49,9 +49,9 @@ export const fr: Messages = {
   },
 
   seo: {
-    siteTitle: 'Explore Black Whale — Hunter × Hunter et la guerre de succession',
+    siteTitle: 'Explore Black Whale — Moteur de recherche Hunter × Hunter',
     siteDescription:
-      'Explore Black Whale est une archive non officielle de Hunter × Hunter avec carte du navire, chronologie de la guerre de succession et fiches sourcées par chapitre.',
+      'Explore Black Whale est un moteur de recherche sur la guerre de succession de Hunter × Hunter avec une base de connaissances, une carte, des jeux et des films de fans.',
   },
 
   nav: {
@@ -3004,8 +3004,8 @@ export const fr: Messages = {
 
   home: {
     seoDescription:
-      'Suivez les 14 princes de Kakin sur la carte du Black Whale et retrouvez la guerre de succession de Hunter × Hunter chapitre par chapitre. Limitez les spoilers.',
-    eyebrow: 'Expédition royale de Kakin · Voyage 001',
+      'Recherchez un personnage, un pouvoir de Nen, un lieu ou un événement de la guerre de succession de Hunter × Hunter. Limitez les spoilers par chapitre.',
+    eyebrow: 'Guerre de succession · Moteur de recherche',
     titleLead: 'Montez à bord du',
     titleBrand: 'Explore Black Whale',
     lede: 'Explorez le navire, retrouvez ses passagers et suivez les événements de la guerre de succession.',
@@ -4486,7 +4486,7 @@ export const fr: Messages = {
 
   discovery: {
     homeScope: (first: number, last: number) =>
-      `Explore Black Whale est une archive Hunter × Hunter non officielle et non commerciale couvrant les chapitres ${first} à ${last}. Elle transforme le voyage, ses personnages, les pouvoirs de Nen et la chronologie en fiches sourcées lisibles sans JavaScript.`,
+      `Explore Black Whale est un moteur de recherche non officiel et non commercial consacré à la guerre de succession de Hunter × Hunter. Sa base de connaissances relie personnages, pouvoirs de Nen, lieux et événements aux chapitres ${first} à ${last}. Comparez les théories, explorez le navire en 3D, jouez ou regardez des films de fans.`,
     sources: 'Sources',
     chapter: (number: string | number) => `Chapitre ${number}`,
     modified: (date: string) => `Dernière vérification le ${date}`,
@@ -4526,7 +4526,7 @@ export const fr: Messages = {
       nav: 'À propos et méthode',
       eyebrow: 'Méthode éditoriale',
       title: 'À propos d’Explore Black Whale',
-      lede: 'Explore Black Whale est une archive Hunter × Hunter non officielle et non commerciale maintenue par Ginks.',
+      lede: 'Explore Black Whale est un moteur de recherche et une base de connaissances sur Hunter × Hunter. Ginks assure la maintenance de ce projet non officiel et non commercial.',
       scopeTitle: 'Ce que couvre l’archive',
       scope: (first: number, last: number) =>
         `Le catalogue public documente une sélection d’événements des chapitres ${first} à ${last}, autour de la guerre de succession, du voyage et des personnes à bord du Black Whale.`,

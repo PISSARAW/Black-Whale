@@ -54,9 +54,9 @@ export const en = {
   },
 
   seo: {
-    siteTitle: 'Explore Black Whale — Hunter × Hunter Succession War',
+    siteTitle: 'Explore Black Whale — Hunter × Hunter Search Engine',
     siteDescription:
-      'Explore Black Whale is an unofficial Hunter × Hunter archive with a ship map, a Succession Contest timeline and chapter references for characters and Nen abilities.',
+      'Explore Black Whale is a Hunter × Hunter search engine and knowledge base for the Succession War, with an interactive map, games and fan films.',
   },
 
   nav: {
@@ -3203,8 +3203,8 @@ export const en = {
 
   home: {
     seoDescription:
-      'Track the 14 princes of Kakin, explore the Black Whale map and follow the Hunter × Hunter Succession War by chapter. Set a reading limit to avoid spoilers.',
-    eyebrow: 'Kakin Royal Expedition · Voyage 001',
+      'Search the Hunter × Hunter Succession War by character, Nen ability, place or event. Follow chapter references and set a reading limit to avoid spoilers.',
+    eyebrow: 'Succession War · Search engine',
     titleLead: 'Enter the',
     titleBrand: 'Explore Black Whale',
     lede: 'Explore the ship, find its passengers, and follow the events of the Succession War.',
@@ -4705,7 +4705,7 @@ export const en = {
 
   discovery: {
     homeScope: (first: number, last: number) =>
-      `Explore Black Whale is an unofficial, non-commercial Hunter × Hunter archive covering chapters ${first}–${last}. It turns the voyage, its characters, Nen abilities and chronology into source-linked records that can be read without JavaScript.`,
+      `Explore Black Whale is an unofficial, non-commercial Hunter × Hunter search engine for the Succession War. Its knowledge base links characters, Nen abilities, places and events to chapters ${first}–${last}. Compare theories, explore the ship in 3D, play games or watch fan films.`,
     sources: 'Sources',
     chapter: (number: string | number) => `Chapter ${number}`,
     modified: (date: string) => `Last reviewed ${date}`,
@@ -4745,7 +4745,7 @@ export const en = {
       nav: 'About and method',
       eyebrow: 'Editorial method',
       title: 'About Explore Black Whale',
-      lede: 'Explore Black Whale is an unofficial, non-commercial Hunter × Hunter archive maintained by Ginks.',
+      lede: 'Explore Black Whale is an unofficial, non-commercial Hunter × Hunter search engine and knowledge base maintained by Ginks.',
       scopeTitle: 'What the archive covers',
       scope: (first: number, last: number) =>
         `The public catalogue documents selected events from chapters ${first}–${last}, focusing on the succession contest, the voyage and the people aboard the Black Whale.`,

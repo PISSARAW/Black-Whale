@@ -38,6 +38,14 @@ describe('public discovery schemas', () => {
         name: 'Explore Black Whale',
         alternateName: 'Black Whale',
         inLanguage: language,
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: `https://exploreblackwhale.com${language === 'fr' ? '/fr' : ''}/results?q={search_term_string}`,
+          },
+          'query-input': 'required name=search_term_string',
+        },
         publisher: { '@id': publisherSchema()['@id'] },
       })
     }

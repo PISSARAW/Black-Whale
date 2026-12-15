@@ -56,6 +56,16 @@ export function websiteSchema(site: { description: string; language: string; pat
     name: SITE_NAME,
     alternateName: 'Black Whale',
     url: absoluteUrl(site.path),
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate:
+          absoluteUrl(site.path === '/' ? '/results' : site.path + '/results') +
+          '?q={search_term_string}',
+      },
+      'query-input': 'required name=search_term_string',
+    },
     description: site.description,
     inLanguage: site.language,
     publisher: { '@id': PUBLISHER_ID },

@@ -24,6 +24,15 @@ export function footstep(index: number, options: { running?: boolean; floor?: Fo
   const { context } = g
   if (context.state === 'suspended') return
 
+  renderFootstep(g, index, options)
+}
+
+export function renderFootstep(
+  g: { context: BaseAudioContext; grit: AudioBuffer; dry: AudioNode; send?: AudioNode },
+  index: number,
+  options: { running?: boolean; floor?: Footing },
+) {
+  const { context } = g
   const floor = options.floor ?? PLATE
   const at = context.currentTime + 0.005
   const other = index % 2 === 1
@@ -50,7 +59,7 @@ export function footstep(index: number, options: { running?: boolean; floor?: Fo
   burst.connect(band)
   band.connect(envelope)
   envelope.connect(g.dry)
-  envelope.connect(g.send)
+  if (g.send) envelope.connect(g.send)
   const span = floor.attack + floor.decay + 0.04
   burst.start(at, offset, span)
   burst.stop(at + span)
@@ -67,7 +76,7 @@ export function footstep(index: number, options: { running?: boolean; floor?: Fo
   thud.gain.exponentialRampToValueAtTime(0.0001, at + Math.max(0.05, floor.decay * 0.85))
   plate.connect(thud)
   thud.connect(g.dry)
-  thud.connect(g.send)
+  if (g.send) thud.connect(g.send)
   plate.start(at)
   plate.stop(at + span)
 }

@@ -1,3 +1,4 @@
+import { shortcutKey } from '$lib/tour/shortcutKey'
 export type TourShortcut = 'toggle-reveal' | 'toggle-fullscreen' | 'toggle-plan' | 'examine'
 
 interface ShortcutState {
@@ -31,7 +32,7 @@ const escapeIsAvailable = (state: ShortcutState): boolean =>
 
 export function tourShortcut(event: KeyboardEvent, state: ShortcutState): TourShortcut | null {
   if (event.metaKey || event.ctrlKey || event.altKey || isEditable(event.target)) return null
-  const key = event.key.toLowerCase()
+  const key = shortcutKey(event)
   // L lifts the veil. Deliberately not G: G is Gyo, and this listener and the
   // walk's both sit on `window`, so a shared letter is not a choice between
   // two meanings — it is both of them at once, every press.

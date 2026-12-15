@@ -1,3 +1,5 @@
+import { isArabicWalk, walkLink } from './tour/path'
+import { arabicMessages } from './tour/arabic'
 import { derived } from 'svelte/store'
 import { page } from '$app/stores'
 import { localizePath, parsePathname, type Locale } from './config'
@@ -21,10 +23,15 @@ export function messagesFor(locale: Locale): Messages {
 export const locale = derived(page, ($page): Locale => parsePathname($page.url.pathname).locale)
 
 /** The current route without its locale prefix, for `hreflang` and the switcher. */
-export const routePath = derived(page, ($page) => parsePathname($page.url.pathname).path)
+export const arabicWalk = derived(page, ($page) => isArabicWalk($page.url.pathname))
+export const routePath = derived(page, ($page) =>
+  isArabicWalk($page.url.pathname) ? '/tour' : parsePathname($page.url.pathname).path,
+)
 
 /** The active dictionary: `$t.nav.explore`. */
-export const t = derived(locale, ($locale) => messagesFor($locale))
+export const t = derived([locale, arabicWalk], ([$locale, ar]) =>
+  ar ? arabicMessages : messagesFor($locale),
+)
 
 /**
  * Rewrites an internal path for the active locale: `href={$link('/ship')}`.
@@ -32,10 +39,10 @@ export const t = derived(locale, ($locale) => messagesFor($locale))
  * following it lands back on the English tree.
  */
 export const link = derived(
-  locale,
-  ($locale) =>
+  [locale, arabicWalk],
+  ([$locale, ar]) =>
     (path: string): string =>
-      localizePath(path, $locale),
+      ar ? walkLink(path) : localizePath(path, $locale),
 )
 
 export {

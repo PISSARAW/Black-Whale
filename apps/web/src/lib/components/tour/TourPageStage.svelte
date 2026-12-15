@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { arabicWalk } from '$lib/i18n'
   import { page } from '$app/stores'
   import { link, locale } from '$lib/i18n'
   import { tourFallback } from '$lib/tour/pageFallback'
@@ -179,7 +180,11 @@
 
 {#if mapReturn && !unavailable && !immersive}
   <a class="map-return" data-hatsu-pass href={$link(mapReturn)}>
-    ← {$locale === 'fr' ? 'Revenir à la carte' : 'Back to the ship map'}
+    ← {$arabicWalk
+      ? 'العودة إلى الخريطة'
+      : $locale === 'fr'
+        ? 'Revenir à la carte'
+        : 'Back to the ship map'}
   </a>
 {/if}
 

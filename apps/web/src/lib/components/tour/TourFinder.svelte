@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { shortcutKey } from '$lib/tour/shortcutKey'
+
   /**
    * Finding a room in the ship by typing its name.
    *
@@ -135,7 +137,7 @@
      * straight through to the walk.
      */
     const claim = (event: KeyboardEvent) => {
-      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return
+      if (!(event.metaKey || event.ctrlKey) || shortcutKey(event) !== 'k') return
       event.preventDefault()
       event.stopPropagation()
       open = !open

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { arabicWalk } from '$lib/i18n'
   import { onMount } from 'svelte'
   import type * as Three from 'three'
 
@@ -113,7 +114,14 @@
   })
 </script>
 
-<div class="reaction-strip" aria-label={french ? 'Réactions des princes' : 'Princes reacting'}>
+<div
+  class="reaction-strip"
+  aria-label={$arabicWalk
+    ? 'ردود فعل الأمراء'
+    : french
+      ? 'Réactions des princes'
+      : 'Princes reacting'}
+>
   <canvas bind:this={canvas} aria-hidden="true"></canvas>
   <div class="labels">
     {#each princes as [, name] (name)}

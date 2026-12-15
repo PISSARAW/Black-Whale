@@ -2,7 +2,7 @@
   import { cardUrl, type AppCard } from '$lib/seo/appCard'
   import { page } from '$app/stores'
   import { DEFAULT_IMAGE, SITE_NAME, TWITTER_CARD, absoluteUrl, pageTitle } from '$lib/seo/config'
-  import { locale, routePath, t } from '$lib/i18n'
+  import { arabicWalk, locale, routePath, t } from '$lib/i18n'
   import { publicMetadata } from '$lib/i18n/publicText'
   import { DEFAULT_LOCALE, LOCALE_TAGS, alternatePaths, localizePath } from '$lib/i18n/config'
 
@@ -74,6 +74,9 @@
       href={absoluteUrl(alternate.path)}
     />
   {/each}
+  {#if $routePath === '/tour' && !canonicalPath}
+    <link rel="alternate" hreflang="ar" href={absoluteUrl('/ar/tour')} />
+  {/if}
   <link rel="alternate" hreflang="x-default" href={defaultAlternate} />
   {#if noindex}
     <meta name="robots" content="noindex, nofollow" />
@@ -96,8 +99,8 @@
     <meta property="og:image:alt" content={alt} />
     <meta name="twitter:image:alt" content={alt} />
   {/if}
-  <meta property="og:locale" content={LOCALE_TAGS[$locale].openGraph} />
-  {#each alternates.filter((alternate) => alternate.locale !== $locale) as alternate (alternate.locale)}
+  <meta property="og:locale" content={$arabicWalk ? 'ar_SA' : LOCALE_TAGS[$locale].openGraph} />
+  {#each alternates.filter((alternate) => $arabicWalk || alternate.locale !== $locale) as alternate (alternate.locale)}
     <meta property="og:locale:alternate" content={LOCALE_TAGS[alternate.locale].openGraph} />
   {/each}
 

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { arabicWalk } from '$lib/i18n'
+  import { arabicHour } from '$lib/i18n/tour/hour'
   import { tourWords } from '$lib/tour/workspaceWords'
   import type { ComponentProps, Snippet } from 'svelte'
   import TourSceneTools from './TourSceneTools.svelte'
@@ -139,7 +141,9 @@
 {#if location}
   <div class="pointer-events-none absolute left-3 top-14 max-w-[min(24rem,calc(100%-8rem))]">
     <p class="text-[10px] uppercase tracking-widest text-[#FFD700]/70">
-      {location.level}{#if hour}<span class="ml-2 text-[#FFFFF0]/40">{hour}</span>{/if}
+      {location.level}{#if hour}<span class="ml-2 text-[#FFFFF0]/40"
+          >{$arabicWalk ? arabicHour(hour) : hour}</span
+        >{/if}
     </p>
     <p class="text-lg font-semibold leading-tight text-[#FFFFF0]">{location.room}</p>
     {#if location.badge}

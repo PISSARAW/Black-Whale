@@ -23,15 +23,23 @@ export interface Naming {
   insideOf: (room: string) => string
 }
 
+function normalizeSearch(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[ً-ٟـ]/g, '')
+    .replace(/[إأآٱ]/g, 'ا')
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
+}
+
 /** The query, cut into the terms every match has to satisfy. */
 export function searchTerms(query: string): string[] {
-  return query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  return normalizeSearch(query.trim()).split(/\s+/).filter(Boolean)
 }
 
 /** Whether a piece of text carries every term. An empty query matches all. */
 export function matchesTerms(text: string, terms: string[]): boolean {
   if (!terms.length) return true
-  const haystack = text.toLowerCase()
+  const haystack = normalizeSearch(text)
   return terms.every((term) => haystack.includes(term))
 }
 
@@ -94,7 +102,7 @@ export interface FoundPlace {
 /** A name that starts with the query is what the visitor almost always meant. */
 function rank(label: string, terms: string[]): number {
   if (!terms.length) return 1
-  const name = label.toLowerCase()
+  const name = normalizeSearch(label)
   if (name.startsWith(terms[0])) return 0
   if (terms.every((term) => name.includes(term))) return 1
   return 2

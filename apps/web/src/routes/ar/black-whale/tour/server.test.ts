@@ -18,13 +18,13 @@ it('publishes five real Arabic tour starts in HTML and JSON-LD', async () => {
   expect(schema.mainEntity.itemListElement).toHaveLength(5)
   for (const item of schema.mainEntity.itemListElement) {
     const url = new URL(item.url)
-    expect(url.pathname).toBe('/tour')
+    expect(url.pathname).toBe('/ar/tour')
     expect(url.searchParams.get('world')).toBe('free')
     const id = url.searchParams.get('space')!
     expect(id.startsWith('tier-' + item.position + '-')).toBe(true)
     expect(blueprint.spaces.some((space) => space.id === id)).toBe(true)
     expect(existsSync('static' + new URL(item.image).pathname)).toBe(true)
-    expect(html).toContain('href="/tour?world=free&amp;space=' + id + '"')
+    expect(html).toContain('href="/ar/tour?world=free&amp;space=' + id + '"')
   }
 })
 it('links the canonical URL from the sitemap and both discovery guides', async () => {

@@ -197,7 +197,7 @@ async function buildSearchCatalog() {
         ],
         text: arabicTourDescription,
         excerpt: arabicTourDescription,
-      },
+      } satisfies SearchDocument,
       ...questionDocuments(),
       ...citationDocuments(),
       ...characterAnswerDocuments(),

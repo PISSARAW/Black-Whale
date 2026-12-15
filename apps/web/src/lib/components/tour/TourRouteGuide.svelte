@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { arabicWalk } from '$lib/i18n'
+  import { routeStops } from '$lib/i18n/tour/route'
   import { untrack } from 'svelte'
   import { comfort } from '$lib/tour/comfort'
   import type { GangwayPresentation } from '$lib/tour/gangwayLockdownView'
@@ -40,9 +42,17 @@
   let stepIndex = $state(0)
   let lockdown = $state(false)
   const evidenceLabels = {
-    panel: { en: 'Shown in manga', fr: 'Vu en planche' },
-    mixed: { en: 'Manga and reconstruction', fr: 'Planche et reconstitution' },
-    reconstructed: { en: 'Reconstructed connection', fr: 'Raccord reconstitué' },
+    panel: { ar: 'ظاهر في المانغا', en: 'Shown in manga', fr: 'Vu en planche' },
+    mixed: {
+      ar: 'مانغا وإعادة بناء',
+      en: 'Manga and reconstruction',
+      fr: 'Planche et reconstitution',
+    },
+    reconstructed: {
+      ar: 'وصلة تقديرية',
+      en: 'Reconstructed connection',
+      fr: 'Raccord reconstitué',
+    },
   }
   const finished = $derived(stepIndex >= TSERRIEDNICH_ROUTE.length)
   const step = $derived<TserriednichRouteStep | null>(
@@ -86,11 +96,22 @@
   class="guide"
   hidden={gangways === 'cutaway'}
   aria-live="polite"
-  aria-label={french ? 'Parcours guidé' : 'Guided route'}
+  aria-label={$arabicWalk ? 'جولة إرشادية' : french ? 'Parcours guidé' : 'Guided route'}
 >
   <div class="eyebrow">
-    <span>{french ? 'Parcours Tserriednich' : 'Tserriednich route'}</span>
-    <button class="close" type="button" onclick={onClose} aria-label={french ? 'Fermer' : 'Close'}>
+    <span
+      >{$arabicWalk
+        ? 'مسار تسيريدنيخ'
+        : french
+          ? 'Parcours Tserriednich'
+          : 'Tserriednich route'}</span
+    >
+    <button
+      class="close"
+      type="button"
+      onclick={onClose}
+      aria-label={$arabicWalk ? 'إغلاق' : french ? 'Fermer' : 'Close'}
+    >
       ×
     </button>
   </div>
@@ -98,63 +119,73 @@
   {#if step}
     <div class="meta">
       <a href={TSERRIEDNICH_ROUTE_SOURCES[step.chapter]} target="_blank" rel="noreferrer">
-        {french ? 'Chap.' : 'Ch.'}
+        {$arabicWalk ? 'الفصل' : french ? 'Chap.' : 'Ch.'}
         {step.chapter}, p. {step.pages}
       </a>
       <span>{stepIndex + 1} / {TSERRIEDNICH_ROUTE.length}</span>
     </div>
-    <h2>{french ? step.titleFr : step.title}</h2>
+    <h2>{$arabicWalk ? routeStops[step.id][0] : french ? step.titleFr : step.title}</h2>
     <p class="evidence" class:reconstructed={step.evidence !== 'panel'}>
-      {evidenceLabels[step.evidence][french ? 'fr' : 'en']}
+      {evidenceLabels[step.evidence][$arabicWalk ? 'ar' : french ? 'fr' : 'en']}
     </p>
     {#if atLockdownInJumpMode}
       <p>
-        {french
-          ? 'Les trois passerelles sont rétractées. La route A est fermée.'
-          : 'The three gangways have retracted. Route A is closed.'}
+        {$arabicWalk
+          ? 'سُحبت الجسور الثلاثة وأُغلق المسار أ.'
+          : french
+            ? 'Les trois passerelles sont rétractées. La route A est fermée.'
+            : 'The three gangways have retracted. Route A is closed.'}
       </p>
     {:else}
-      <p>{french ? step.instructionFr : step.instruction}</p>
+      <p>{$arabicWalk ? routeStops[step.id][1] : french ? step.instructionFr : step.instruction}</p>
       {#if $comfort.jumpOnly}
         <p>
-          {french
-            ? 'Suivez le parcours par étapes, sans déplacement continu.'
-            : 'Follow the route by jumping between stops.'}
+          {$arabicWalk
+            ? 'انتقل من محطة إلى أخرى من دون المشي.'
+            : french
+              ? 'Suivez le parcours par étapes, sans déplacement continu.'
+              : 'Follow the route by jumping between stops.'}
         </p>
       {/if}
     {/if}
   {:else}
-    <div class="meta"><span>{french ? 'Chap. 420' : 'Ch. 420'}</span></div>
-    <h2>{french ? 'Parcours terminé' : 'Route complete'}</h2>
+    <div class="meta">
+      <span>{$arabicWalk ? 'الفصل 420' : french ? 'Chap. 420' : 'Ch. 420'}</span>
+    </div>
+    <h2>{$arabicWalk ? 'اكتمل المسار' : french ? 'Parcours terminé' : 'Route complete'}</h2>
     <p>
-      {french
-        ? 'Le dernier repère du chapitre 420 est le bassin sous blocus. Tserriednich se trouve encore du côté du paquebot.'
-        : 'Chapter 420 ends with the basin under blockade. Tserriednich is still on the liner side.'}
+      {$arabicWalk
+        ? 'ينتهي الفصل 420 بحصار الحوض. لا يزال تسيريدنيخ على جانب السفينة.'
+        : french
+          ? 'Le dernier repère du chapitre 420 est le bassin sous blocus. Tserriednich se trouve encore du côté du paquebot.'
+          : 'Chapter 420 ends with the basin under blockade. Tserriednich is still on the liner side.'}
     </p>
   {/if}
 
   <div class="actions">
     <button type="button" onclick={previous} disabled={stepIndex === 0}>
-      {french ? 'Précédent' : 'Previous'}
+      {$arabicWalk ? 'السابق' : french ? 'Précédent' : 'Previous'}
     </button>
     {#if finished}
       <button class="primary" type="button" onclick={restart}>
-        {french ? 'Recommencer' : 'Restart'}
+        {$arabicWalk ? 'إعادة المسار' : french ? 'Recommencer' : 'Restart'}
       </button>
     {:else if atLockdownInJumpMode}
       <button class="primary" type="button" onclick={next}>
-        {french ? 'Continuer' : 'Continue'}
+        {$arabicWalk ? 'متابعة' : french ? 'Continuer' : 'Continue'}
       </button>
     {:else if step && $comfort.jumpOnly}
       <button class="primary" type="button" onclick={() => onVisitStep(step!)}>
-        {french ? 'Aller à l’étape' : 'Go to stop'}
+        {$arabicWalk ? 'انتقل إلى المحطة' : french ? 'Aller à l’étape' : 'Go to stop'}
       </button>
     {:else if step && atTerraceViewpoint}
       <button class="primary" type="button" onclick={() => onVisitStep(step!)}>
-        {french ? 'Regarder le quai' : 'Look at the quay'}
+        {$arabicWalk ? 'انظر إلى الرصيف' : french ? 'Regarder le quai' : 'Look at the quay'}
       </button>
     {:else if step?.id !== 'outside'}
-      <button type="button" onclick={next}>{french ? 'Passer' : 'Skip'}</button>
+      <button type="button" onclick={next}
+        >{$arabicWalk ? 'تخطّ' : french ? 'Passer' : 'Skip'}</button
+      >
     {/if}
   </div>
 </aside>

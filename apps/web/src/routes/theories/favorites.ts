@@ -37,3 +37,17 @@ export function toggleFavorite(id: string) {
     return next
   })
 }
+
+export function mergeFavorites(saved: string[]) {
+  favorites.update((ids) => {
+    const next = [...new Set([...ids, ...saved])]
+    try {
+      localStorage.setItem(key, JSON.stringify(next))
+      temporary.set(false)
+      return next
+    } catch {
+      temporary.set(true)
+      return ids
+    }
+  })
+}

@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { arabicWalk } from '$lib/i18n'
-  import { nenNames } from '$lib/i18n/tour/nen'
+  import { spanishWalk, arabicWalk } from '$lib/i18n'
+  import { nenNames as spanishNames } from '$lib/i18n/tour/nenEs'
+  import { nenNames as arabicNames } from '$lib/i18n/tour/nen'
   import type { NenCategory } from '@black-whale/domain'
   import type { TourSimulationV1 } from '$lib/tour/simulation/state'
   import {
@@ -39,47 +40,66 @@
   const mark = (targetId: string) => onChange(prepareNenTarget(simulation, targetId))
   const use = (actionId: Parameters<typeof executeTourNenAction>[1], targetId: string) =>
     onChange(executeTourNenAction(simulation, actionId, { targetId, distance: 1 }).state)
+  const nenNames = $derived($spanishWalk ? spanishNames : arabicNames)
 </script>
 
 <aside
   class="nen-panel"
-  aria-label={$arabicWalk ? 'ملف النين' : french ? 'Profil Nen' : 'Nen profile'}
+  aria-label={$spanishWalk
+    ? 'Perfil de Nen'
+    : $arabicWalk
+      ? 'ملف النين'
+      : french
+        ? 'Profil Nen'
+        : 'Nen profile'}
 >
   <header>
-    <strong>{$arabicWalk ? 'نين الزائر' : french ? 'Nen du visiteur' : 'Visitor Nen'}</strong>
+    <strong
+      >{$spanishWalk
+        ? 'Nen del visitante'
+        : $arabicWalk
+          ? 'نين الزائر'
+          : french
+            ? 'Nen du visiteur'
+            : 'Visitor Nen'}</strong
+    >
     <span>{simulation.player.aura} {$arabicWalk ? 'هالة' : 'aura'}</span>
   </header>
   {#if simulation.player.nenProfile.naturalAffinity === 'unknown'}
     <p>
-      {$arabicWalk
-        ? 'اختر فئة النين للمحاكاة'
-        : french
-          ? 'Choisir une affinité de simulation'
-          : 'Choose a simulation affinity'}
+      {$spanishWalk
+        ? 'Elige la afinidad para la simulación'
+        : $arabicWalk
+          ? 'اختر فئة النين للمحاكاة'
+          : french
+            ? 'Choisir une affinité de simulation'
+            : 'Choose a simulation affinity'}
     </p>
     <div class="affinities">
       {#each affinities as affinity (affinity)}
         <button onclick={() => choose(affinity)}
-          >{$arabicWalk ? nenNames[affinity] : affinity}</button
+          >{$arabicWalk || $spanishWalk ? nenNames[affinity] : affinity}</button
         >
       {/each}
     </div>
   {:else}
     <p class="affinity">
-      {$arabicWalk
+      {$arabicWalk || $spanishWalk
         ? nenNames[simulation.player.nenProfile.naturalAffinity]
         : simulation.player.nenProfile.naturalAffinity}
     </p>
     {#each targets as target (target.id)}
       <section>
-        <b>{$arabicWalk ? (nenNames[target.id] ?? target.label) : target.label}</b>
+        <b>{$arabicWalk || $spanishWalk ? (nenNames[target.id] ?? target.label) : target.label}</b>
         {#if ['object', 'device'].includes(target.kind) && target.markedBy !== simulation.id}
           <button onclick={() => mark(target.id)}
-            >{$arabicWalk
-              ? 'ضع علامة · وحدتان من الهالة'
-              : french
-                ? 'Marquer · 2 aura'
-                : 'Mark · 2 aura'}</button
+            >{$spanishWalk
+              ? 'Marcar · 2 de aura'
+              : $arabicWalk
+                ? 'ضع علامة · وحدتان من الهالة'
+                : french
+                  ? 'Marquer · 2 aura'
+                  : 'Mark · 2 aura'}</button
           >
         {/if}
         {#each actionsForNenTarget(simulation, target.id) as actionId (actionId)}
@@ -88,10 +108,12 @@
             distance: 1,
           })}
           <button disabled={!preview.accepted} onclick={() => use(actionId, target.id)}>
-            {$arabicWalk ? nenNames[actionId] : actionId} · {preview.cost}
+            {$arabicWalk || $spanishWalk ? nenNames[actionId] : actionId} · {preview.cost}
             {$arabicWalk ? 'هالة' : 'aura'}
             {#if !preview.accepted}
-              · {$arabicWalk && preview.reason ? nenNames[preview.reason] : preview.reason}{/if}
+              · {($arabicWalk || $spanishWalk) && preview.reason
+                ? nenNames[preview.reason]
+                : preview.reason}{/if}
           </button>
         {/each}
       </section>
@@ -99,11 +121,13 @@
     {#if simulation.player.nenProfile.maintainedEffects.length}
       <small>
         {simulation.player.nenProfile.maintainedEffects.length}
-        {$arabicWalk
-          ? ' تأثيرات مستمرة'
-          : french
-            ? ' effet(s) maintenu(s)'
-            : ' maintained effect(s)'}
+        {$spanishWalk
+          ? ' efectos activos'
+          : $arabicWalk
+            ? ' تأثيرات مستمرة'
+            : french
+              ? ' effet(s) maintenu(s)'
+              : ' maintained effect(s)'}
       </small>
     {/if}
   {/if}

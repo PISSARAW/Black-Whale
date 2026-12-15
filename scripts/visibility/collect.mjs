@@ -14,10 +14,10 @@ export function plan(env, items = panel) {
     if (!env[credentials.get(name)]?.trim()) throw Error('Missing ' + credentials.get(name))
   }
   if (
-    items[0]?.topic === 'arabic-countries' &&
+    items[0]?.topic?.endsWith('-countries') &&
     providers.some((p) => !['google', 'bing'].includes(p))
   )
-    throw Error('Arabic country rankings require google or bing')
+    throw Error('Country rankings require google or bing')
   const size = env.VISIBILITY_SAMPLE === 'true' ? Math.min(2, items.length) : items.length
   const cap = Number(env.VISIBILITY_MAX_REQUESTS)
   if (!Number.isSafeInteger(cap) || cap < providers.length * size)
@@ -50,7 +50,9 @@ async function measure(request, provider, { fetcher, target, country }) {
 function measurementOptions(item, fetcher) {
   return {
     fetcher,
-    country: item.topic === 'arabic-countries' ? item.country : undefined,
+    country: item.topic?.endsWith('-countries')
+      ? { country: item.country, locale: item.locale }
+      : undefined,
     target: item.topic === 'creators' || item.topic === 'theories' ? item.target : undefined,
   }
 }
@@ -165,8 +167,8 @@ async function main() {
   const summary = report(state)
   save('summary', summary)
   save('panel', state.items)
-  const countries = state.items[0]?.topic === 'arabic-countries' ? countryReport(state) : null
-  if (countries) save('arabic-countries', countries)
+  const countries = state.items[0]?.topic?.endsWith('-countries') ? countryReport(state) : null
+  if (countries) save(state.items[0].topic, countries)
   if (process.env.GITHUB_STEP_SUMMARY)
     appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/stores'
-  import { arabicWalk, locale, routePath, t } from '$lib/i18n'
+  import { spanishWalk, arabicWalk, locale, routePath, t } from '$lib/i18n'
   import { LOCALES, LOCALE_LABELS, localizePath } from '$lib/i18n/config'
 
   let { compact = false }: { compact?: boolean } = $props()
@@ -24,21 +24,29 @@
 <nav
   class="language-switcher"
   class:compact
-  aria-label={$arabicWalk ? 'اللغة' : $t.layout.chooseLanguage}
+  aria-label={$spanishWalk ? 'Idioma' : $arabicWalk ? 'اللغة' : $t.layout.chooseLanguage}
 >
   {#each targets as target (target.code)}
     <a
       href={target.href}
       hreflang={target.code}
       lang={target.code}
-      class:active={!$arabicWalk && $locale === target.code}
-      aria-current={!$arabicWalk && $locale === target.code ? 'true' : undefined}
+      class:active={!$arabicWalk && !$spanishWalk && $locale === target.code}
+      aria-current={!$arabicWalk && !$spanishWalk && $locale === target.code ? 'true' : undefined}
       data-sveltekit-reload
     >
       <abbr title={target.label}>{target.code.toUpperCase()}</abbr>
     </a>
   {/each}
   {#if $routePath === '/tour'}
+    <a
+      href={'/es/tour' + $page.url.search}
+      hreflang="es"
+      lang="es"
+      class:active={$spanishWalk}
+      aria-current={$spanishWalk ? 'page' : undefined}
+      data-sveltekit-reload>ES</a
+    >
     <a
       href={'/ar/tour' + $page.url.search}
       hreflang="ar"

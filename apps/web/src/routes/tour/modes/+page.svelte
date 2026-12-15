@@ -91,6 +91,9 @@
       <a href={$link('/tour')}>{$t.nav.virtualTour}</a><span>/</span><span>{$t.nav.tourModes}</span>
     </nav>
     <h1>{$t.tour.modes.title}</h1>
+    <a href="/es/black-whale/tour" hreflang="es" lang="es" data-sveltekit-reload
+      >Visita en español</a
+    >
     <a href="/ar/black-whale/tour" hreflang="ar" lang="ar" dir="rtl" data-sveltekit-reload
       >دليل الجولة ثلاثية الأبعاد بالعربية</a
     >

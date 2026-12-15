@@ -1,6 +1,6 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte'
-  import { arabicWalk, link, t } from '$lib/i18n'
+  import { spanishWalk, arabicWalk, link, t } from '$lib/i18n'
   import { breadcrumbSchema } from '$lib/seo/schema'
   import type { PageData } from './$types'
 
@@ -23,7 +23,8 @@
   <main class="tour-loading" aria-busy="true" aria-live="polite">
     <p class="eyebrow">{$t.nav.virtualTour}</p>
     <h1>{$t.tour.title}</h1>
-    {#if $arabicWalk}
+    {#if $spanishWalk}<p>{$t.tour.seoDescription}</p>
+      <a href="/es/black-whale/tour">Guía y puntos de partida</a>{:else if $arabicWalk}
       <p>{$t.tour.seoDescription}</p>
       <a href="/ar/black-whale/tour">دليل الجولة وأماكن الانطلاق</a>
     {/if}

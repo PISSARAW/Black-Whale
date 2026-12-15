@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { arabicWalk } from '$lib/i18n'
+  import { routeStops as spanishStops } from '$lib/i18n/tour/routeEs'
+  import { arabicWalk, spanishWalk } from '$lib/i18n'
   import { routeStops } from '$lib/i18n/tour/route'
   import { untrack } from 'svelte'
   import { comfort } from '$lib/tour/comfort'
@@ -42,13 +43,20 @@
   let stepIndex = $state(0)
   let lockdown = $state(false)
   const evidenceLabels = {
-    panel: { ar: 'ظاهر في المانغا', en: 'Shown in manga', fr: 'Vu en planche' },
+    panel: {
+      es: 'Visible en el manga',
+      ar: 'ظاهر في المانغا',
+      en: 'Shown in manga',
+      fr: 'Vu en planche',
+    },
     mixed: {
+      es: 'Manga y reconstrucción',
       ar: 'مانغا وإعادة بناء',
       en: 'Manga and reconstruction',
       fr: 'Planche et reconstitution',
     },
     reconstructed: {
+      es: 'Conexión reconstruida',
       ar: 'وصلة تقديرية',
       en: 'Reconstructed connection',
       fr: 'Raccord reconstitué',
@@ -96,21 +104,29 @@
   class="guide"
   hidden={gangways === 'cutaway'}
   aria-live="polite"
-  aria-label={$arabicWalk ? 'جولة إرشادية' : french ? 'Parcours guidé' : 'Guided route'}
+  aria-label={$spanishWalk
+    ? 'Ruta guiada'
+    : $arabicWalk
+      ? 'جولة إرشادية'
+      : french
+        ? 'Parcours guidé'
+        : 'Guided route'}
 >
   <div class="eyebrow">
     <span
-      >{$arabicWalk
-        ? 'مسار تسيريدنيخ'
-        : french
-          ? 'Parcours Tserriednich'
-          : 'Tserriednich route'}</span
+      >{$spanishWalk
+        ? 'Ruta de Tserriednich'
+        : $arabicWalk
+          ? 'مسار تسيريدنيخ'
+          : french
+            ? 'Parcours Tserriednich'
+            : 'Tserriednich route'}</span
     >
     <button
       class="close"
       type="button"
       onclick={onClose}
-      aria-label={$arabicWalk ? 'إغلاق' : french ? 'Fermer' : 'Close'}
+      aria-label={$spanishWalk ? 'Cerrar' : $arabicWalk ? 'إغلاق' : french ? 'Fermer' : 'Close'}
     >
       ×
     </button>
@@ -119,72 +135,130 @@
   {#if step}
     <div class="meta">
       <a href={TSERRIEDNICH_ROUTE_SOURCES[step.chapter]} target="_blank" rel="noreferrer">
-        {$arabicWalk ? 'الفصل' : french ? 'Chap.' : 'Ch.'}
+        {$spanishWalk ? 'Cap.' : $arabicWalk ? 'الفصل' : french ? 'Chap.' : 'Ch.'}
         {step.chapter}, p. {step.pages}
       </a>
       <span>{stepIndex + 1} / {TSERRIEDNICH_ROUTE.length}</span>
     </div>
-    <h2>{$arabicWalk ? routeStops[step.id][0] : french ? step.titleFr : step.title}</h2>
+    <h2>
+      {$spanishWalk
+        ? spanishStops[step.id][0]
+        : $arabicWalk
+          ? routeStops[step.id][0]
+          : french
+            ? step.titleFr
+            : step.title}
+    </h2>
     <p class="evidence" class:reconstructed={step.evidence !== 'panel'}>
-      {evidenceLabels[step.evidence][$arabicWalk ? 'ar' : french ? 'fr' : 'en']}
+      {evidenceLabels[step.evidence][
+        $spanishWalk ? 'es' : $arabicWalk ? 'ar' : french ? 'fr' : 'en'
+      ]}
     </p>
     {#if atLockdownInJumpMode}
       <p>
-        {$arabicWalk
-          ? 'سُحبت الجسور الثلاثة وأُغلق المسار أ.'
-          : french
-            ? 'Les trois passerelles sont rétractées. La route A est fermée.'
-            : 'The three gangways have retracted. Route A is closed.'}
+        {$spanishWalk
+          ? 'Se han retirado las tres pasarelas. La ruta A está cerrada.'
+          : $arabicWalk
+            ? 'سُحبت الجسور الثلاثة وأُغلق المسار أ.'
+            : french
+              ? 'Les trois passerelles sont rétractées. La route A est fermée.'
+              : 'The three gangways have retracted. Route A is closed.'}
       </p>
     {:else}
-      <p>{$arabicWalk ? routeStops[step.id][1] : french ? step.instructionFr : step.instruction}</p>
+      <p>
+        {$spanishWalk
+          ? spanishStops[step.id][1]
+          : $arabicWalk
+            ? routeStops[step.id][1]
+            : french
+              ? step.instructionFr
+              : step.instruction}
+      </p>
       {#if $comfort.jumpOnly}
         <p>
-          {$arabicWalk
-            ? 'انتقل من محطة إلى أخرى من دون المشي.'
-            : french
-              ? 'Suivez le parcours par étapes, sans déplacement continu.'
-              : 'Follow the route by jumping between stops.'}
+          {$spanishWalk
+            ? 'Sigue la ruta por etapas sin caminar.'
+            : $arabicWalk
+              ? 'انتقل من محطة إلى أخرى من دون المشي.'
+              : french
+                ? 'Suivez le parcours par étapes, sans déplacement continu.'
+                : 'Follow the route by jumping between stops.'}
         </p>
       {/if}
     {/if}
   {:else}
     <div class="meta">
-      <span>{$arabicWalk ? 'الفصل 420' : french ? 'Chap. 420' : 'Ch. 420'}</span>
+      <span
+        >{$spanishWalk
+          ? 'Cap. 420'
+          : $arabicWalk
+            ? 'الفصل 420'
+            : french
+              ? 'Chap. 420'
+              : 'Ch. 420'}</span
+      >
     </div>
-    <h2>{$arabicWalk ? 'اكتمل المسار' : french ? 'Parcours terminé' : 'Route complete'}</h2>
+    <h2>
+      {$spanishWalk
+        ? 'Ruta completada'
+        : $arabicWalk
+          ? 'اكتمل المسار'
+          : french
+            ? 'Parcours terminé'
+            : 'Route complete'}
+    </h2>
     <p>
-      {$arabicWalk
-        ? 'ينتهي الفصل 420 بحصار الحوض. لا يزال تسيريدنيخ على جانب السفينة.'
-        : french
-          ? 'Le dernier repère du chapitre 420 est le bassin sous blocus. Tserriednich se trouve encore du côté du paquebot.'
-          : 'Chapter 420 ends with the basin under blockade. Tserriednich is still on the liner side.'}
+      {$spanishWalk
+        ? 'El capítulo 420 termina con la dársena bloqueada. Tserriednich sigue del lado del barco.'
+        : $arabicWalk
+          ? 'ينتهي الفصل 420 بحصار الحوض. لا يزال تسيريدنيخ على جانب السفينة.'
+          : french
+            ? 'Le dernier repère du chapitre 420 est le bassin sous blocus. Tserriednich se trouve encore du côté du paquebot.'
+            : 'Chapter 420 ends with the basin under blockade. Tserriednich is still on the liner side.'}
     </p>
   {/if}
 
   <div class="actions">
     <button type="button" onclick={previous} disabled={stepIndex === 0}>
-      {$arabicWalk ? 'السابق' : french ? 'Précédent' : 'Previous'}
+      {$spanishWalk ? 'Anterior' : $arabicWalk ? 'السابق' : french ? 'Précédent' : 'Previous'}
     </button>
     {#if finished}
       <button class="primary" type="button" onclick={restart}>
-        {$arabicWalk ? 'إعادة المسار' : french ? 'Recommencer' : 'Restart'}
+        {$spanishWalk
+          ? 'Reiniciar'
+          : $arabicWalk
+            ? 'إعادة المسار'
+            : french
+              ? 'Recommencer'
+              : 'Restart'}
       </button>
     {:else if atLockdownInJumpMode}
       <button class="primary" type="button" onclick={next}>
-        {$arabicWalk ? 'متابعة' : french ? 'Continuer' : 'Continue'}
+        {$spanishWalk ? 'Continuar' : $arabicWalk ? 'متابعة' : french ? 'Continuer' : 'Continue'}
       </button>
     {:else if step && $comfort.jumpOnly}
       <button class="primary" type="button" onclick={() => onVisitStep(step!)}>
-        {$arabicWalk ? 'انتقل إلى المحطة' : french ? 'Aller à l’étape' : 'Go to stop'}
+        {$spanishWalk
+          ? 'Ir a la parada'
+          : $arabicWalk
+            ? 'انتقل إلى المحطة'
+            : french
+              ? 'Aller à l’étape'
+              : 'Go to stop'}
       </button>
     {:else if step && atTerraceViewpoint}
       <button class="primary" type="button" onclick={() => onVisitStep(step!)}>
-        {$arabicWalk ? 'انظر إلى الرصيف' : french ? 'Regarder le quai' : 'Look at the quay'}
+        {$spanishWalk
+          ? 'Mirar el muelle'
+          : $arabicWalk
+            ? 'انظر إلى الرصيف'
+            : french
+              ? 'Regarder le quai'
+              : 'Look at the quay'}
       </button>
     {:else if step?.id !== 'outside'}
       <button type="button" onclick={next}
-        >{$arabicWalk ? 'تخطّ' : french ? 'Passer' : 'Skip'}</button
+        >{$spanishWalk ? 'Saltar' : $arabicWalk ? 'تخطّ' : french ? 'Passer' : 'Skip'}</button
       >
     {/if}
   </div>

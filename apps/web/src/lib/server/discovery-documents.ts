@@ -155,7 +155,7 @@ ${links(DISCOVERY_ROUTES.analyses)}
 
 ## ${labels.experiences}
 
-- ${markdownLink('جولة 3D', absoluteUrl(arabicTourPath))} [عربي](${indexPath})
+- ${markdownLink('جولة 3D', absoluteUrl(arabicTourPath))} [ES](/es/llms.txt) [عربي](${indexPath})
 ${labels.island}
 ${tools
   .filter((tool) => !['/', '/abilities#compare', '/greed-island'].includes(tool.path))
@@ -360,6 +360,7 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
         (path) => localizedUrl(path, locale),
       ),
       [
+        markdownLink('Visita 3D en español', absoluteUrl('/es/llms.txt')),
         '## طوابق الحوت الأسود وأماكن الجولة ثلاثية الأبعاد',
         markdownLink('فهرس الجولة بالعربية', absoluteUrl(indexPath)),
         markdownLink(galleryTitle, absoluteUrl(galleryPath)),

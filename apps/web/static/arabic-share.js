@@ -1,3 +1,4 @@
+const spanish = document.documentElement.lang === 'es'
 function revealResource() {
   const target = document.getElementById(location.hash.slice(1))
   if (target instanceof HTMLDetailsElement) {
@@ -21,15 +22,20 @@ for (const snippet of document.querySelectorAll('.snippet')) {
   const button = snippet.querySelector('button')
   const field = snippet.querySelector('textarea')
   button.hidden = false
-  button.setAttribute('aria-label', 'نسخ ' + snippet.querySelector('bdi').textContent)
+  button.setAttribute(
+    'aria-label',
+    (spanish ? 'Copiar ' : 'نسخ ') + snippet.querySelector('bdi').textContent,
+  )
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(field.value)
-      announce('تم النسخ')
+      announce(spanish ? 'Enlace copiado' : 'تم النسخ')
     } catch {
       field.focus()
       field.select()
-      announce('تم تحديد النص. انسخه يدويًا.')
+      announce(
+        spanish ? 'Texto seleccionado. Cópialo manualmente.' : 'تم تحديد النص. انسخه يدويًا.',
+      )
     }
   })
 }

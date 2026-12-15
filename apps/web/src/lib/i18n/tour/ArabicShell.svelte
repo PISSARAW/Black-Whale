@@ -1,12 +1,21 @@
 <script lang="ts">
   import LanguageSwitcher from '../LanguageSwitcher.svelte'
+  export let spanish = false
 </script>
 
-<div class="arabic-walk" lang="ar" dir="rtl" data-sveltekit-reload>
+<div
+  class:arabic-walk={!spanish}
+  lang={spanish ? 'es' : 'ar'}
+  dir={spanish ? 'ltr' : 'rtl'}
+  data-sveltekit-reload
+>
   <header>
-    <a href="/ar/black-whale/tour">دليل الجولة</a>
-    <a href="/ar/black-whale/map">خريطة السفينة</a>
-    <LanguageSwitcher />
+    {#if spanish}<a href="/es/black-whale/tour">Guía de la visita</a><a href="/es/black-whale/map"
+        >Mapa del barco</a
+      >{:else}
+      <a href="/ar/black-whale/tour">دليل الجولة</a>
+      <a href="/ar/black-whale/map">خريطة السفينة</a>
+    {/if}<LanguageSwitcher />
   </header>
   <main id="main-content"><slot /></main>
 </div>

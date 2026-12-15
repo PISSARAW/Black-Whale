@@ -1,4 +1,4 @@
-import { isArabicWalk } from '$lib/i18n/tour/path'
+import { isArabicWalk, isSpanishWalk } from '$lib/i18n/tour/path'
 import { parsePathname } from '$lib/i18n'
 import { diningVisitUrl } from '$lib/tour/diningVisit'
 import { tserriednichRouteUrl } from '$lib/tour/tserriednichRoute'
@@ -49,9 +49,11 @@ export function createTouristControls(options: TouristControlsOptions) {
   const { view, french, princeLabel } = options
   const angle = view
     ? {
-        mangaViewLabel: isArabicWalk(options.url().pathname)
-          ? `زاوية المانغا · الفصل ${view.chapter}${view.pages ? ' · ص ' + view.pages : ''}`
-          : mangaAngleLabel(view, french),
+        mangaViewLabel: isSpanishWalk(options.url().pathname)
+          ? 'Ángulo del manga · cap. ' + view.chapter + (view.pages ? ' · pág. ' + view.pages : '')
+          : isArabicWalk(options.url().pathname)
+            ? `زاوية المانغا · الفصل ${view.chapter}${view.pages ? ' · ص ' + view.pages : ''}`
+            : mangaAngleLabel(view, french),
         mangaViewButtonLabel: view.id === 'royal-liner-prince-view' ? princeLabel : undefined,
         onJumpToAngle: () => openAngle(view, options),
       }

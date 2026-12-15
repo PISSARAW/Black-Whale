@@ -25,7 +25,13 @@ export interface Naming {
 }
 
 function normalizeSearch(text: string) {
-  return placeKey(text.toLowerCase())
+  return placeKey(
+    text
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\b(piso|planta|cubierta)\b/g, 'nivel'),
+  )
 }
 
 /** The query, cut into the terms every match has to satisfy. */

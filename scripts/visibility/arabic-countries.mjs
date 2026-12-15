@@ -1,3 +1,4 @@
+import { spanishMarkets, spanishTour } from './spanish-tour.mjs'
 import { arabicTour } from './arabic-tour.mjs'
 
 export const markets = {
@@ -25,19 +26,28 @@ export const markets = {
   KM: 'جزر القمر',
 }
 
-export function countryPanel(selection) {
+export function countryPanel(selection, locale = 'ar') {
+  const marketsForLocale = locale === 'es' ? spanishMarkets : markets
+  const topic = locale === 'es' ? 'spanish-countries' : 'arabic-countries'
   const codes =
     selection === undefined
-      ? Object.keys(markets)
+      ? Object.keys(marketsForLocale)
       : selection.split(',').map((s) => s.trim().toUpperCase())
-  if (codes.some((code) => !Object.hasOwn(markets, code)) || new Set(codes).size !== codes.length)
-    throw Error('Unknown or duplicate Arabic market')
+  if (
+    codes.some((code) => !Object.hasOwn(marketsForLocale, code)) ||
+    new Set(codes).size !== codes.length
+  )
+    throw Error(
+      locale === 'es'
+        ? 'Unknown or duplicate Spanish market'
+        : 'Unknown or duplicate Arabic market',
+    )
   // Interleave markets so a two-request sample compares the same query.
-  return arabicTour.flatMap((item) =>
+  return (locale === 'es' ? spanishTour : arabicTour).flatMap((item) =>
     codes.map((country) => ({
       ...item,
       country,
-      topic: 'arabic-countries',
+      topic,
       id: item.id + '-' + country.toLowerCase(),
     })),
   )
@@ -90,13 +100,20 @@ export function countryReport(state) {
       const queries = state.items
         .filter((i) => i.country === country)
         .map((i) => result(i, provider, lookup))
-      return { provider, country, name: markets[country], ...summarize(queries), queries }
+      return {
+        provider,
+        country,
+        name: markets[country] ?? spanishMarkets[country],
+        ...summarize(queries),
+        queries,
+      }
     }),
   )
   return { date: state.date, groups }
 }
 
 export function countryMarkdown(report) {
+  const spanish = report.groups.some((g) => Object.hasOwn(spanishMarkets, g.country))
   const lines = report.groups.map((g) =>
     [
       g.provider,
@@ -113,13 +130,15 @@ export function countryMarkdown(report) {
     ].join(' | '),
   )
   return [
-    '## Arabic 3D tour · ' + report.date,
+    (spanish ? '## Spanish 3D tour · ' : '## Arabic 3D tour · ') + report.date,
     '',
     '| Engine | Requested market | Market echoed | Site #1 | Tour #1 | Tour top 3 | Tour top 10 | Tour missing | Failed | Skipped | Market not echoed |',
     '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
     ...lines.map((line) => '| ' + line + ' |'),
     '',
-    'Tour ranks cover the Arabic walk and its guides. Missing means absent from the returned results. See arabic-countries.json for URLs, depth and individual ranks.',
+    spanish
+      ? 'Spanish tour ranks cover the walk and its guides. See spanish-countries.json for details.'
+      : 'Tour ranks cover the Arabic walk and its guides. Missing means absent from the returned results. See arabic-countries.json for URLs, depth and individual ranks.',
     '',
   ].join('\n')
 }

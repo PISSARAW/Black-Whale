@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { arabicWalk } from '$lib/i18n'
+  import { secrets as spanishSecrets } from '$lib/i18n/tour/secretsEs'
+  import { arabicWalk, spanishWalk } from '$lib/i18n'
   import { secrets } from '$lib/i18n/tour/secrets'
   import type { TourSecret } from '$lib/tour/tourSecrets'
 
@@ -10,14 +11,17 @@
   }
 
   let { secret, french = false, onClose }: Props = $props()
-  const copy = $derived($arabicWalk ? secrets[secret.id] : undefined)
+  const copy = $derived(
+    $spanishWalk ? spanishSecrets[secret.id] : $arabicWalk ? secrets[secret.id] : undefined,
+  )
 </script>
 
 <aside class="secret-card" aria-live="polite">
   <button
     type="button"
     onclick={onClose}
-    aria-label={$arabicWalk ? 'إغلاق' : french ? 'Fermer' : 'Close'}>×</button
+    aria-label={$spanishWalk ? 'Cerrar' : $arabicWalk ? 'إغلاق' : french ? 'Fermer' : 'Close'}
+    >×</button
   >
   <p class="eyebrow">Gyo · {secret.reference.medium}</p>
   <h2>{copy?.[0] ?? (french ? secret.nameFr : secret.name)}</h2>

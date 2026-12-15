@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { arabicWalk } from '$lib/i18n'
+  import * as es from '$lib/i18n/tour/nenEs'
+  import { spanishWalk, arabicWalk } from '$lib/i18n'
   import { controls, refusals, nenNames } from '$lib/i18n/tour/nen'
   import type { NenTechnique, NenTechniqueAction, NenTechniqueState } from '@black-whale/nen-engine'
   import { ryuDistribution, type NenBodyZone } from '$lib/nen/controls'
@@ -58,7 +59,11 @@
     availability[technique] !== false && typeof availability[technique] !== 'string'
   const reasonText = (reason: string) => {
     if (!isNenRefusalCode(reason)) return reason
-    return $arabicWalk ? refusals[reason] : nenRefusalText(reason, french)
+    return $spanishWalk
+      ? es.refusals[reason]
+      : $arabicWalk
+        ? refusals[reason]
+        : nenRefusalText(reason, french)
   }
   const reason = (technique: NenTechnique | 'hatsu' | 'action') =>
     typeof availability[technique] === 'string'
@@ -68,7 +73,9 @@
     nenState.mode === 'zetsu' ? !hatsuAllowedInZetsu : hatsuRequiresZetsu
   const toggle = (type: 'IN' | 'GYO' | 'KEN') =>
     onAction({ type, on: !nenState[type.toLowerCase() as 'in' | 'gyo' | 'ken'] })
-  const words = $derived($arabicWalk ? controls : nenControlText(french))
+  const words = $derived(
+    $spanishWalk ? es.controls : $arabicWalk ? controls : nenControlText(french),
+  )
 </script>
 
 <aside class="pointer-events-auto absolute left-3 top-52 z-20 text-[10px] text-[#FFFFF0]">

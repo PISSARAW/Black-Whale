@@ -1,4 +1,4 @@
-import { isArabicWalk } from '$lib/i18n/tour/path'
+import { isArabicWalk, isSpanishWalk } from '$lib/i18n/tour/path'
 import { error, type Handle, type HandleServerError } from '@sveltejs/kit'
 import { blocksPlayableRoute } from '$lib/server/playable-route-limit'
 import { readSpoilerLimit } from '$lib/server/spoiler'
@@ -97,6 +97,7 @@ function framePolicy(route: string | null) {
 }
 
 function stampLanguage(response: Response, path: string) {
+  if (isSpanishWalk(path)) response.headers.set('content-language', 'es')
   if (isArabicWalk(path)) response.headers.set('content-language', 'ar')
 }
 
@@ -131,7 +132,10 @@ export const handle: Handle = async ({ event, resolve }) => {
         transformPageChunk: ({ html }) =>
           isArabicWalk(event.url.pathname)
             ? html.replace('lang="%lang%"', 'lang="ar" dir="rtl"')
-            : html.replace('%lang%', LOCALE_TAGS[locale].html),
+            : html.replace(
+                '%lang%',
+                isSpanishWalk(event.url.pathname) ? 'es' : LOCALE_TAGS[locale].html,
+              ),
       }),
   )
   stampLanguage(response, event.url.pathname)

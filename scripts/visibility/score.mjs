@@ -52,7 +52,7 @@ export function score(rows, items = panel) {
     const sample = JSON.stringify([groupId, row.id])
     if (seen.has(sample)) throw Error('Duplicate observation ' + row.id)
     seen.add(sample)
-    if (topic === 'arabic-countries' && !row.marketEchoed) continue
+    if (topic?.endsWith('-countries') && !row.marketEchoed) continue
     const group = groups.get(groupId) ?? {
       ...key,
       targets: targetCount(items, target, row.kind),

@@ -39,6 +39,8 @@ describe('Theory Arena', () => {
     const early = await compare('bw-024', 'silent-majority-kurapika', 404)
     expect(JSON.stringify(early)).not.toContain('lynch-exposes-the-false-hisoka')
     const late = await compare('bw-024', 'silent-majority-kurapika', 405)
+    expect(early.sides[0].history.every((p) => p.chapter <= 404)).toBe(true)
+    expect(late.sides[0].history[0]).toMatchObject({ chapter: 405, score: 0 })
     expect(late.sides[0].assessment.verdict).toBe('refuted')
     expect(late.scenes.some((s) => s.a.length && !s.b.length)).toBe(true)
   })

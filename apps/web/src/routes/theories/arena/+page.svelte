@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ScoreHistory from '../ScoreHistory.svelte'
+  import Picker from './Picker.svelte'
   import EvidenceLinks from '../EvidenceLinks.svelte'
   import { link, locale } from '$lib/i18n'
   import type { PageData } from './$types'
@@ -7,6 +9,12 @@
   const fr = $derived($locale === 'fr')
   const lang = $derived(fr ? 0 : 1)
   const match = $derived(data.match)
+  let left = $derived(match?.sides[0].id ?? '')
+  let right = $derived(match?.sides[1].id ?? '')
+  let scope = $derived(data.match ? 'all' : 'none')
+  const scenes = $derived(match?.scenes ?? [])
+  const shared = $derived(scenes.filter((s) => s.a.length && s.b.length))
+  const visible = $derived(scope === 'shared' ? shared : scenes)
   const labels = [
     ['Incompatibles', 'Incompatible'],
     ['Dépendance', 'Dependency'],
@@ -51,21 +59,9 @@
   {#if data.max >= 359}
     <form method="get" action={$link('/theories/arena')}>
       {#if match}
-        {#key match.sides.map((s) => s.id).join('/')}
-          {#each match.sides as side, i}
-            <label
-              >{fr ? 'Théorie' : 'Theory'}
-              {i ? 'B' : 'A'}
-              <select name={i ? 'b' : 'a'}>
-                {#each data.choices as choice}
-                  <option value={choice.id} selected={choice.id === side.id}
-                    >{choice.id.startsWith('bw-') ? choice.id.toUpperCase() + ' · ' : ''}{choice
-                      .title[$locale]}</option
-                  >
-                {/each}
-              </select>
-            </label>
-          {/each}
+        {#key data}
+          <Picker choices={data.choices} name="a" bind:selected={left} other={right} />
+          <Picker choices={data.choices} name="b" bind:selected={right} other={left} />
         {/key}
       {/if}
       <label
@@ -85,7 +81,13 @@
   {#if match}
     {@const [a, b] = match.sides}
     {@const relation = match.relation}
-    <a href="#graph">{fr ? 'Explorer les liens' : 'Explore connections'} ↓</a>
+    <div class="tools">
+      <a href={pair(b.id, a.id)}>B ⇄ A · {fr ? 'Inverser' : 'Swap'}</a>
+      <a href="#scenes"
+        >{fr ? 'Scènes communes' : 'Shared scenes'} · {shared.length}/{scenes.length}</a
+      >
+      <a href="#graph">{fr ? 'Explorer les liens' : 'Explore connections'} ↓</a>
+    </div>
     <div class="finding">
       <strong>{labels[relation.rank][lang]}</strong>
       {#if relation.complement}<p>{relation.complement[$locale]}</p>{/if}
@@ -106,7 +108,7 @@
       {/if}
     </div>
     <div class="pair">
-      {#each match.sides as side, i}
+      {#each match.sides as side, i (side.id)}
         <article>
           <small
             >{i ? 'B' : 'A'} · {side.id.startsWith('bw-')
@@ -122,7 +124,12 @@
             {/if}{verdicts[side.assessment.verdict][lang]}</b
           >
           <p>{side.current.summary[$locale]}</p>
-          {#each side.current.sources as source}
+          <ScoreHistory
+            history={side.history}
+            chapter={data.chapter}
+            assessment={side.assessment}
+          />
+          {#each side.current.sources as source (source.url)}
             <a href={source.url} rel="noreferrer">{source.author} · {source.published} ↗</a>
             {#if source.credit}<small>{source.credit[$locale]}</small>{/if}
           {/each}
@@ -134,19 +141,19 @@
         ? 'Scores éditoriaux indépendants. Les liens externes peuvent contenir des spoilers.'
         : 'Independent editorial scores. External links may contain spoilers.'}
     </p>
-    {#each relation.answers as point}
+    {#each relation.answers as point (point.question.en)}
       <h3>{point.question[$locale]}</h3>
       <div class="pair">
-        {#each [point.a, point.b] as answer, i}
+        {#each [point.a, point.b] as answer, i (i)}
           <b>{i ? 'B' : 'A'} · {answer ? (fr ? 'Oui' : 'Yes') : fr ? 'Non' : 'No'}</b>
         {/each}
       </div>
     {/each}
     <h2>{fr ? 'Ce qu’il faudrait vérifier' : 'What would settle each claim?'}</h2>
     <div class="pair">
-      {#each match.sides as side, i}
+      {#each match.sides as side, i (side.id)}
         <div>
-          {#each side.current.hypotheses as claim, j}
+          {#each side.current.hypotheses as claim, j (claim.id)}
             <div class="claim">
               <small
                 >{i ? 'B' : 'A'}{j + 1} · {verdicts[side.assessment.claims[j].verdict][lang]}</small
@@ -158,16 +165,31 @@
         </div>
       {/each}
     </div>
-    <h2>{fr ? 'Les scènes à l’épreuve des deux théories' : 'Evidence by scene'}</h2>
-    {#each match.scenes as scene}
+    <h2 id="scenes">{fr ? 'Les scènes à l’épreuve des deux théories' : 'Evidence by scene'}</h2>
+    {#if scenes.length}
+      <div class="tools">
+        <button type="button" aria-pressed={scope === 'all'} onclick={() => (scope = 'all')}
+          >{fr ? 'Toutes' : 'All'} · {scenes.length}</button
+        >
+        <button type="button" aria-pressed={scope === 'shared'} onclick={() => (scope = 'shared')}
+          >{fr ? 'Communes' : 'Shared'} · {shared.length}</button
+        >
+      </div>
+    {/if}
+    {#each visible as scene (scene)}
       <div class="scene">
-        <a href={$link(scene.href)}>{fr ? 'Chapitre' : 'Chapter'} {scene.chapter} ↗</a>
+        <a href={$link(scene.href + '?chapter=' + data.chapter)}
+          >{fr ? 'Chapitre' : 'Chapter'} {scene.chapter} ↗</a
+        >
         <div class="pair">
-          {#each [scene.a, scene.b] as evidence, i}
+          {#each [scene.a, scene.b] as evidence, i (i)}
             <div>
-              {#each evidence as item}
+              {#each evidence as item (item)}
                 <small>{i ? 'B' : 'A'} · {effects[item.effect][lang]}</small>
-                <p>{item.reason[$locale]} <EvidenceLinks links={item.links} /></p>
+                <p>
+                  {item.reason[$locale]}
+                  <EvidenceLinks links={item.links} suffix={'?chapter=' + data.chapter} />
+                </p>
               {:else}
                 <p>
                   {i ? 'B' : 'A'} · {fr
@@ -180,7 +202,14 @@
         </div>
       </div>
     {:else}
-      <p>{fr ? 'Aucune scène indexée pour cette paire.' : 'No scenes indexed for this pair.'}</p>
+      {#if scope === 'shared'}<p role="status">
+          {fr
+            ? 'Aucune scène commune à ces deux théories.'
+            : 'These theories share no indexed scenes.'}
+        </p>{:else}
+        <p>
+          {fr ? 'Aucune scène indexée pour cette paire.' : 'No scenes indexed for this pair.'}
+        </p>{/if}
     {/each}
     <h2 id="graph">{fr ? 'Graphe des relations' : 'Relationship graph'}</h2>
     <p>
@@ -197,7 +226,7 @@
     <nav aria-label={fr ? 'Théories liées' : 'Linked theories'} class="network">
       <strong>A · {a.current.title[$locale]}</strong>
       <div>
-        {#each match.links as neighbour}
+        {#each match.links as neighbour (neighbour.id)}
           <a
             href={pair(a.id, neighbour.id)}
             aria-current={neighbour.id === b.id ? 'page' : undefined}

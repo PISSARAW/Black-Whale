@@ -21,6 +21,10 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
   if (!entry) error(404, 'Theory unavailable')
   const source = entry.current.sources[0]
   return {
+    votes:
+      chapter === latest
+        ? await communityVotes(entry.id + '/' + (entry.previous.length + 1))
+        : null,
     discussion: discussionFor(entry.id, chapter, source.url),
     comparison: perspectives(entry.id, chapter),
     entry: historyAt(await theoryArchive(), entry, chapter),
@@ -32,3 +36,22 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
     historical: chapter < latest,
   }
 }) satisfies ServerLoad
+
+async function communityVotes(edition: string) {
+  if (!process.env.DATABASE_URL) return null
+  try {
+    const { prisma } = await import('$lib/server/db')
+    const rows = await prisma.theoryVote.groupBy({
+      by: ['support'],
+      where: { edition },
+      _count: true,
+    })
+    return {
+      yes: rows.find((r) => r.support)?._count ?? 0,
+      no: rows.find((r) => !r.support)?._count ?? 0,
+    }
+  } catch {
+    // Community data is optional when the voting service is unavailable.
+    return null
+  }
+}

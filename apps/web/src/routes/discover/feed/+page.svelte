@@ -89,6 +89,7 @@
       <small>BLACK WHALE / CH. {data.chapter}</small>
       <h1>Discover</h1>
     </div>
+    <a href={$link('/alerts')}>Hunter Alerts ↗</a>
     <a href={$link('/theories/community')}
       >{fr ? 'Gérer mes abonnements' : 'Manage subscriptions'} ↗</a
     >

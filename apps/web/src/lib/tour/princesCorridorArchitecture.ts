@@ -1,4 +1,4 @@
-import { corridorWallRuns } from './corridorWallLayout'
+import { corridorWallRuns, wallPoint } from './corridorWallLayout'
 import { dressTier1CorridorWall } from './corridorWallTier1'
 import type { TierPlan } from './blueprint'
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
@@ -128,6 +128,14 @@ export function dressCorridorArchitecture(context: CorridorContext): void {
   ceilingAndDucts(into, floor + ceilingHeight, bounds)
   // Stop the trim at real jambs. A continuous bounding-box strip crossed open doors.
   for (const run of corridorWallRuns(context.plan, space)) {
+    // A lining on the solid upper wall receives the pool from the same bay's sconce.
+    const height = ceilingHeight - 1.12
+    if (height > 0)
+      into.plane([run.length, height], {
+        at: wallPoint(run, { along: run.length / 2, y: floor + 1.04 + height / 2, inset: 0.007 }),
+        rotation: [0, run.angle, 0],
+        colour: 0x695a50,
+      })
     dressTier1CorridorWall({ into, run }, { floor, ceiling: floor + ceilingHeight })
   }
 }

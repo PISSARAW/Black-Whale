@@ -1,3 +1,4 @@
+import { visibleComparisons } from '$lib/server/theories/comparisons'
 import { discover } from '$lib/server/theories/discovery'
 import { discussionFor } from '$lib/server/theories/xDiscussion'
 import { creatorSlug } from '$lib/server/community/profiles'
@@ -32,6 +33,7 @@ export const load = (async ({ cookies, url, setHeaders }) => {
   const entries = filtered.slice((page - 1) * 24, page * 24)
   return {
     ...controls,
+    comparisons: visibleComparisons(visible),
     surprise: filtered[Math.floor(Math.random() * total)]?.path,
     picks: selections(rows),
 

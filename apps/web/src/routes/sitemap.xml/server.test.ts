@@ -1,3 +1,4 @@
+import { comparisons, comparisonPath } from '$lib/server/theories/comparisons'
 import { FIGHTING_ROSTER } from '$lib/fighting/roster'
 import { describe, expect, it } from 'vitest'
 import abilities from '../../../../../data/abilities/abilities.json'
@@ -14,6 +15,7 @@ describe('discovery documents', () => {
     for (const path of [
       ...Object.values(warPages).map((page) => page.path),
       '/greed-island',
+      ...comparisons.map(comparisonPath),
       '/clash',
       '/nen-simulator',
       ...FIGHTING_ROSTER.map((fighter) => '/clash/' + fighter.id),

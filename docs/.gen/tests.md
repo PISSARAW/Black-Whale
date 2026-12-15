@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1452
+Fichiers : 1453
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -3118,6 +3118,11 @@ Fichiers : 1452
 ## `apps/web/src/lib/server/theories/backtest.test.ts`
 
 - Chapter prediction audit > excludes the outcome chapter and never converts an abstention to a 50
+
+## `apps/web/src/lib/server/theories/comparisons.test.ts`
+
+- Editorial comparisons > resolves each permanent URL to its documented pair even with conflicting query parameters
+- Editorial comparisons > rejects unknown and unavailable pairs without substituting a default comparison
 
 ## `apps/web/src/lib/server/theories/connections.test.ts`
 

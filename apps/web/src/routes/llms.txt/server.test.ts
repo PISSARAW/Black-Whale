@@ -77,6 +77,7 @@ describe('llms-full.txt', () => {
       expect(body).toContain(`(${SITE_URL}${prefix}/cinema/hisoka-vs-chrollo)`)
       expect(body).toContain(`(${SITE_URL}${prefix}/cinema/hisoka-vs-chrollo/source.md)`)
       expect(body).toContain(`(${SITE_URL}${prefix}/greed-island)`)
+      expect(body).toContain(`(${SITE_URL}${prefix}/theories/arena/silent-majority)`)
     },
   )
 
@@ -123,6 +124,7 @@ describe('llms-full.txt', () => {
           expect(text).toContain(voyageNotes.get(cap)![locale])
           expect(text).not.toContain(voyageNotes.get(cap + 1)![locale])
           expect(text).not.toContain('/chapters/' + (cap + 1))
+          expect(text).not.toContain('/theories/arena/')
           expect(text).not.toMatch(/\/(events|cinema|characters|abilities)\//)
           expect(text).toEqual(fullDiscoveryDocument(locale, cap))
         }

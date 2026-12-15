@@ -1,3 +1,4 @@
+import { comparisons, comparisonPath } from '$lib/server/theories/comparisons'
 import { FIGHTING_ROSTER } from '$lib/fighting/roster'
 import { theoryLanguages } from '$lib/seo/theoryLanguages'
 import { mysteries } from '$lib/server/theories/mysteries'
@@ -37,6 +38,7 @@ const staticRoutes: SitemapEntry[] = [
   { path: '/cite', changefreq: 'weekly', priority: '0.8' },
   ...[
     '/mysteries',
+    ...comparisons.map(comparisonPath),
     '/clash',
     '/nen-simulator',
     ...FIGHTING_ROSTER.map((fighter) => '/clash/' + fighter.id),

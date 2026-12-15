@@ -61,6 +61,19 @@
     {/each}
   </div>
 {/if}
+{#if home && data.comparisons.length}
+  <header>
+    <h2>{fr ? 'Théories à comparer' : 'Theory comparisons'}</h2>
+    <a href={href('/theories/arena')}>Theory Arena →</a>
+  </header>
+  <div class="rail">
+    {#each data.comparisons as item (item.slug)}
+      <a class="case" href={$link(item.path + (data.historical ? '?chapter=' + data.chapter : ''))}
+        >{item[$locale]}</a
+      >
+    {/each}
+  </div>
+{/if}
 {#if home && data.picks.length}
   <header><h2>{fr ? 'À découvrir' : 'Spotlight'}</h2></header>
   <div class="rail">

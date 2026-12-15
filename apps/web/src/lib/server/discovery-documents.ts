@@ -1,3 +1,4 @@
+import { comparisons, comparisonPath } from './theories/comparisons'
 import { tools } from '$lib/guide/tools'
 import { journeyIndex } from './journeys'
 import { editions } from './readingGuide'
@@ -322,6 +323,12 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
     [
       discoveryGuides[locale].trimEnd(),
       toolGuide(locale),
+      [
+        locale === 'fr' ? '## Comparaisons de théories' : '## Theory comparisons',
+        ...comparisons.map(
+          (item) => '- ' + markdownLink(item[locale], localizedUrl(comparisonPath(item), locale)),
+        ),
+      ].join('\n'),
       markdownDiscoveryLinks(
         [...DISCOVERY_ROUTES.experiences, ...DISCOVERY_ROUTES.method].filter((route) =>
           extraPaths.has(route.path),

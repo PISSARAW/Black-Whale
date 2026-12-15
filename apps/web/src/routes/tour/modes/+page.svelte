@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Recommendations from '$lib/cinema/Recommendations.svelte'
   import { page } from '$app/stores'
   import Seo from '$lib/components/Seo.svelte'
   import { link, locale, t } from '$lib/i18n'
@@ -110,6 +111,7 @@
       </a>
     {/each}
   </section>
+  <Recommendations target="/fighting" />
 </main>
 
 <style>

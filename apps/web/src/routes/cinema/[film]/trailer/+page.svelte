@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Connections from '$lib/cinema/Connections.svelte'
   import Transcript from '$lib/cinema/Transcript.svelte'
   import VideoSeo from '$lib/cinema/VideoSeo.svelte'
   import { link, locale } from '$lib/i18n'
@@ -42,5 +43,6 @@
       cues={data.transcript}
     />
   {/if}
+  <aside><Connections {film} items={data.links} /></aside>
   <p class="cinema-notice">{copy.notice}</p>
 </div>

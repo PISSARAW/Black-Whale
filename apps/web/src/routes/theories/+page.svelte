@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ScoreHistory from './ScoreHistory.svelte'
   import { SvelteURLSearchParams } from 'svelte/reactivity'
   import Spotlight from './Spotlight.svelte'
   import Filters from './Filters.svelte'
@@ -149,7 +150,11 @@
         >{fr ? 'Hypothèses évaluées' : 'Claims assessed'} · {result.covered}/{result.total}</small
       >
     </div>
-    {#if entry}{@render evolution(entry.history)}{/if}
+    {#if entry}<ScoreHistory
+        history={entry.history}
+        chapter={data.chapter}
+        assessment={result}
+      />{@render evolution(entry.history)}{/if}
   {/if}
   <h3>{fr ? 'Hypothèses à vérifier' : 'Claims to test'}</h3>
   <ol>

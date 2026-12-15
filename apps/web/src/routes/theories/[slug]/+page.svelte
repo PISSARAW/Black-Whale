@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ScoreHistory from '../ScoreHistory.svelte'
   import Recommendations from '$lib/cinema/Recommendations.svelte'
   import TheoryDiscussion from '$lib/components/TheoryDiscussion.svelte'
   import FollowProject from '$lib/components/FollowProject.svelte'
@@ -124,6 +125,14 @@
         ? 'Évaluation éditoriale des indices disponibles à ce chapitre. Ce score ne mesure pas une probabilité.'
         : 'An editorial assessment of the evidence available at this chapter. The score is not a probability.'}
     </p>
+    <ScoreHistory history={data.entry.history} chapter={data.chapter} assessment={result} />
+    {#if data.votes}
+      <p>
+        {fr ? 'Avis de la communauté' : 'Community votes'} · {data.votes.yes}
+        {fr ? 'pour' : 'for'} · {data.votes.no}
+        {fr ? 'contre' : 'against'}
+      </p>
+    {/if}
     <a href={$link('/theories/arena' + chapter + '&a=' + data.entry.id)}
       >{fr ? 'Comparer cette théorie' : 'Compare this theory'} →</a
     >

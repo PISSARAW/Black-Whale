@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ScoreHistory from './ScoreHistory.svelte'
   import { SvelteURLSearchParams } from 'svelte/reactivity'
   import type { Snippet } from 'svelte'
   import { locale, link } from '$lib/i18n'
@@ -65,6 +66,12 @@
             {@render rating(entry.assessment)}
             {#if delta}<strong>{delta > 0 ? '↑ +' : '↓ '}{delta}</strong>{/if}
           </div>
+          {#if data.view === 'list'}<ScoreHistory
+              compact
+              history={entry.history}
+              chapter={data.chapter}
+              assessment={entry.assessment}
+            />{/if}
         {/if}
         <footer>
           <a href={path}>{fr ? 'Voir la fiche' : 'View theory'} →</a>

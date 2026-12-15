@@ -1,3 +1,4 @@
+import { atlasPages } from '$lib/server/arabicAtlas/catalog'
 import { arabicTourPath } from '$lib/reading/arabicTour'
 import { mapAlternates, mapLanguages } from '$lib/reading/mapLanguages'
 import { comparisons, comparisonPath } from '$lib/server/theories/comparisons'
@@ -133,6 +134,7 @@ function editionUrls(
     .join('\n')
 }
 const guideUrls = [
+  ...atlasPages.map((page) => `  <url><loc>${SITE_URL}${page.path}</loc></url>`),
   `  <url><loc>${SITE_URL}${arabicTourPath}</loc></url>`,
   editionUrls(guideLanguages, guideAlternates),
   editionUrls(mapLanguages, mapAlternates),

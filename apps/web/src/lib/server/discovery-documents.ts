@@ -1,3 +1,4 @@
+import { atlasPages } from '$lib/server/arabicAtlas/catalog'
 import { arabicTourPath } from '$lib/reading/arabicTour'
 import { citationMarkdown } from './citationAnswers'
 import { mapEditions } from './mapEditions'
@@ -355,6 +356,13 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
         locale,
         (path) => localizedUrl(path, locale),
       ),
+      [
+        '## طوابق الحوت الأسود وأماكن الجولة ثلاثية الأبعاد',
+        ...atlasPages.map(
+          (page) =>
+            '- ' + markdownLink(page.name, absoluteUrl(page.path)) + ' · ' + page.description,
+        ),
+      ].join('\n'),
       mapEditions
         .map(
           (item) =>

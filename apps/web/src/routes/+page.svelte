@@ -43,6 +43,14 @@
   ]
 
   let dossiers = $derived([
+    {
+      href: '/discover/feed',
+      title: 'Black Whale Discover',
+      copy:
+        $locale === 'fr'
+          ? 'Retrouve les dernières publications et tes recommandations.'
+          : 'Browse recent releases and your recommendations.',
+    },
     { href: '/characters', title: $t.nav.characters, copy: $t.registry.note },
     { href: '/timeline', ...$t.home.dossiers.timeline },
     ...[warPages.recap, warPages.council, warPages.knowledge, warPages.cases].map((entry) => ({

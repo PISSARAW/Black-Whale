@@ -1,0 +1,41 @@
+import { test, expect } from 'playwright/test'
+test('Discover respects interests, local favorites and spoiler limits', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  test.setTimeout(150000)
+  page.on('pageerror', (err) => console.error(err.message))
+  await page.setViewportSize({ width: 375, height: 820 })
+  await page.goto('/fr/discover/feed', { waitUntil: 'domcontentloaded' })
+  const feed = page.locator('.bw-feed')
+  const cards = feed.locator('article')
+  await expect(cards).toHaveCount(12, { timeout: 60000 })
+  await expect(feed.getByRole('button', { name: 'Pour toi' })).toBeEnabled({ timeout: 60000 })
+  await feed.locator('summary').click()
+  await feed.getByRole('button', { name: '+ Théories' }).click()
+  await expect(cards.first()).toHaveClass('theory')
+  await feed.locator('summary').click()
+  await cards
+    .first()
+    .getByRole('button', { name: /Favori/ })
+    .click()
+  await feed.getByText('Abonnements et favoris', { exact: true }).click()
+  await expect(cards).toHaveCount(1)
+  await cards.first().getByText('Masquer').click()
+  await expect(cards).toHaveCount(0)
+  await feed.getByText('Réafficher les contenus masqués').click()
+  await expect(cards).toHaveCount(1)
+  await feed.getByText('Actualités', { exact: true }).click()
+  await expect(cards).toHaveCount(12)
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(375)
+  await page.screenshot({ path: '/tmp/discover-mobile.png' })
+  await page.setViewportSize({ width: 1366, height: 900 })
+  await page.goto('/discover/feed')
+  await expect(cards.first()).toHaveClass('theory')
+  await page.screenshot({ path: '/tmp/discover-desktop.png' })
+  await context.addCookies([{ name: 'userSpoilerLimit', value: '0', url: baseURL! }])
+  await page.goto('/discover/feed?chapter=420')
+  await expect(feed.getByText(/No visible items/)).toBeVisible()
+  await expect(cards).toHaveCount(0)
+})

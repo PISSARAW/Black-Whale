@@ -1,3 +1,6 @@
+import { archiveLimit } from '$lib/server/theories/connections'
+import { characterAnswers } from '$lib/server/characterAnswers'
+import { parsePathname } from '$lib/i18n/config'
 import { localizedLoad } from '$lib/server/localized-load'
 import { visibleLineage } from '$lib/beyondLineage'
 import { isVisibleAtSpoilerLimit } from '$lib/server/character-profile'
@@ -10,12 +13,12 @@ interface CatalogChapter {
 }
 
 export const load: PageServerLoad = localizedLoad(
-  async ({ cookies }: Parameters<PageServerLoad>[0]) => {
+  async ({ cookies, url }: Parameters<PageServerLoad>[0]) => {
     const [characters, chapters] = await Promise.all([
       readDataFile<CatalogCharacter[]>('characters/characters.json'),
       readDataFile<CatalogChapter[]>('chapters/chapters.json'),
     ])
-    const spoilerLimit = readSpoilerLimit(cookies)
+    const spoilerLimit = archiveLimit(readSpoilerLimit(cookies), url)
     const latestChapter = chapters.reduce((latest, chapter) => Math.max(latest, chapter.number), 0)
     const isCapped = spoilerLimit !== undefined && spoilerLimit < latestChapter
 
@@ -50,6 +53,10 @@ export const load: PageServerLoad = localizedLoad(
         }
       })
 
-    return { characters: visible, spoilerLimit }
+    return {
+      characters: visible,
+      spoilerLimit,
+      answers: characterAnswers(parsePathname(url.pathname).locale, spoilerLimit),
+    }
   },
 )

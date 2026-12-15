@@ -3058,7 +3058,7 @@ export const fr: Messages = {
   },
 
   registry: {
-    seoTitle: 'Registre des passagers',
+    seoTitle: 'Hunter × Hunter · Personnages de la guerre de succession',
     seoDescription: (count) =>
       `Parcourez les ${count} passagers du Black Whale : princes, gardes, mafieux, Hunters et membres de la Brigade fantôme, avec leur faction, leur pont et leur première apparition.`,
     collectionName: 'Registre des passagers du Black Whale',
@@ -3895,7 +3895,7 @@ export const fr: Messages = {
   },
 
   characterDetail: {
-    seoTitle: (name) => `${name} · Rôle et déplacements`,
+    seoTitle: (name) => `${name} · Hunter × Hunter · Guerre de succession`,
     fallbackDescription: (name) =>
       `Rôle à bord, faction et relevé des déplacements chapitre par chapitre de ${name} sur le Black Whale.`,
     breadcrumbLabel: 'Fil d’Ariane',

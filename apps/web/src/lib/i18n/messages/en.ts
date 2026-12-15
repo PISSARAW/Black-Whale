@@ -3257,7 +3257,7 @@ export const en = {
   },
 
   registry: {
-    seoTitle: 'Passenger Registry',
+    seoTitle: 'Hunter × Hunter Succession War character list',
     seoDescription: (count: number) =>
       `Browse all ${count} passengers of the Black Whale: princes, guards, mafia, Hunters and Phantom Troupe members, with faction, deck and first appearance.`,
     collectionName: 'Black Whale passenger registry',
@@ -4110,7 +4110,7 @@ export const en = {
   },
 
   characterDetail: {
-    seoTitle: (name: string) => `${name} · Role & movement`,
+    seoTitle: (name: string) => `${name} · Hunter × Hunter Succession War`,
     fallbackDescription: (name: string) =>
       `Ship role, faction and chapter-by-chapter movement record for ${name} aboard the Black Whale.`,
     breadcrumbLabel: 'Breadcrumb',

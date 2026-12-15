@@ -26,7 +26,7 @@
 | `bodies/[id]` | `+page.server.ts`, `+page.svelte` |
 | `chapters` | `+page.server.ts`, `+page.svelte`, `guide.css` |
 | `chapters/[number]` | `+page.server.ts`, `+page.svelte` |
-| `characters` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
+| `characters` | `+page.server.ts`, `+page.svelte`, `CharacterAnswers.svelte`, `page.server.test.ts` |
 | `characters/[slug]` | `+page.server.ts`, `+page.svelte` |
 | `cinema` | `+page.server.ts`, `+page.svelte` |
 | `cinema.rss` | `+server.ts` |

@@ -1,9 +1,11 @@
 <script lang="ts">
+  import CharacterAnswers from './CharacterAnswers.svelte'
+  import { characterQuestions } from '$lib/seo/characterQuestions'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import type { PageData } from './$types'
   import Seo from '$lib/components/Seo.svelte'
   import { breadcrumbSchema, collectionSchema } from '$lib/seo/schema'
-  import { link, t } from '$lib/i18n'
+  import { link, t, locale } from '$lib/i18n'
   import { passengerPhoto } from '$lib/photos'
   import type { BeyondLineageStatus } from '$lib/beyondLineage'
 
@@ -97,6 +99,7 @@
   title={$t.registry.seoTitle}
   description={$t.registry.seoDescription((data.characters ?? []).length)}
   jsonLd={[
+    ...characterQuestions(data.answers, $locale, '/characters'),
     collectionSchema({
       name: $t.registry.collectionName,
       path: $link('/characters'),
@@ -120,6 +123,9 @@
     </div>
     <div class="hero-note">
       <p>{$t.registry.note}</p>
+      {#if data.answers.length}<a href="#character-answers" class="questions-link"
+          >{$locale === 'fr' ? 'Questions sur les personnages' : 'Character questions'} ↓</a
+        >{/if}
     </div>
   </header>
 
@@ -171,7 +177,13 @@
           <div class="character-grid">
             {#each characters as character (character.id)}
               {@const portrait = passengerPhoto(character.id)}
-              <a href={$link(`/characters/${character.id}`)} class="character-card">
+              <a
+                href={$link(
+                  `/characters/${character.id}` +
+                    (data.spoilerLimit == null ? '' : '?chapter=' + data.spoilerLimit),
+                )}
+                class="character-card"
+              >
                 {#if portrait}
                   <img
                     class="card-photo"
@@ -231,9 +243,15 @@
       >
     </section>
   {/if}
+  <CharacterAnswers answers={data.answers} limit={data.spoilerLimit} />
 </div>
 
 <style>
+  .questions-link {
+    display: inline-block;
+    margin-top: 0.7rem;
+    color: var(--accent-gold-bright);
+  }
   .registry-page {
     max-width: 1280px;
     min-height: 70vh;

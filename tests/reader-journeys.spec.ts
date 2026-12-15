@@ -36,7 +36,9 @@ for (const [language, copy] of Object.entries(languages)) {
 
     test('home entries and cinema boundary', async ({ page }) => {
       const destinations = ['/timeline', '/ship', '/tour/modes', '/cinema']
-      await page.goto(copy.prefix || '/')
+      const response = await page.goto(copy.prefix || '/')
+      expect(response?.status()).toBe(200)
+      await expect(page.getByRole('main').getByText(/^359 · /)).toBeVisible()
       for (const [index, title] of copy.entrances.entries()) {
         const entry = page.getByRole('main').getByRole('link', { name: title, exact: true })
         await expect(entry).toBeVisible()
@@ -47,7 +49,13 @@ for (const [language, copy] of Object.entries(languages)) {
         .getByRole('link', { name: copy.entrances[3], exact: true })
         .click()
       await expect(page.getByText(copy.cinema)).toBeVisible()
-      await expect(page.getByRole('main').getByText('Hisoka vs Chrollo')).toBeVisible()
+      for (const level of [2, 3]) {
+        await expect(
+          page
+            .getByRole('main')
+            .getByRole('heading', { name: 'Hisoka vs Chrollo', exact: true, level }),
+        ).toBeVisible()
+      }
       await expect(page.locator(`main a[href$="${film}"]`)).toHaveCount(0)
 
       const blockedHtml = await page.request.get(copy.prefix + film)

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { cinemaGuides, guidePath } from '$lib/cinema/guides'
   import { collectionSchema } from '$lib/cinema/watch'
   import { onMount } from 'svelte'
   import Seo from '$lib/components/Seo.svelte'
@@ -50,7 +51,9 @@
       )
     : null}
   translateJsonLd={false}
-  title={copy.heading}
+  title={$locale === 'fr'
+    ? 'Cinéma Hunter × Hunter · Films de fans et bandes-annonces'
+    : 'Hunter × Hunter cinema · Fan films, animation and trailers'}
   description={copy.intro}
   card={{ app: 'cinema', result: featured?.slug }}
 />
@@ -118,6 +121,11 @@
       <a class="cinema-text-link" href={$localizedLink('/shorts')}>YouTube Shorts →</a>
       <a class="cinema-text-link" href={$localizedLink('/cinema.rss')}>{copy.rss} ↗</a>
     </header>
+    <nav class="cinema-jump" aria-label={copy.heading}>
+      {#each cinemaGuides as item (item.slug)}<a href={$localizedLink(guidePath(item.slug))}
+          >{item[$locale].label} →</a
+        >{/each}
+    </nav>
     {#if sections.length > 1}
       <nav class="cinema-jump" aria-label={copy.collection}>
         {#each sections as section (section.id)}

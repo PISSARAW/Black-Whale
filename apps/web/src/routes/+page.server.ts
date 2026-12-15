@@ -14,7 +14,7 @@ interface CatalogChapter {
   id: string
   number: number
   title: string
-  date: string
+  date?: string
 }
 
 // The homepage advertises the size of the archive. Every figure it shows is
@@ -62,7 +62,10 @@ export const load: PageServerLoad = localizedLoad(
       latestChapter: latestChapter && {
         number: latestChapter.number,
         title: latestChapter.title,
-        date: latestChapter.date,
+        date:
+          latestChapter.date && Number.isFinite(Date.parse(latestChapter.date))
+            ? latestChapter.date
+            : null,
       },
       coverage: {
         first: Math.min(...chapterNumbers),

@@ -1,3 +1,4 @@
+import { finishRoomDetails } from './roomFinish'
 import type * as Three from 'three'
 import { buildTierMeshSteps, type MeshGroup } from './mesh'
 import { deckSurfacePlan } from './deckSurfacePlan'
@@ -272,7 +273,10 @@ export class TierView {
           detailMode,
         }
         room.details = yield* roomDetails(detailsOptions)
-        if (room.details) room.mesh.add(room.details)
+        if (room.details) {
+          finishRoomDetails(room.details, detailsOptions)
+          room.mesh.add(room.details)
+        }
         room.doors = buildDoorDetails(detailsOptions)
         if (room.doors) room.mesh.add(room.doors)
         attachTierRoom(root, room)

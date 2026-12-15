@@ -1,9 +1,10 @@
 import type * as Three from 'three'
 import type { ApartmentSurface } from './apartmentDetailSurface'
 
+export const WOBLE_LINEN = 0xdcd6c8
 const WOOD = 0x91816a,
   TRIM = 0xbfb297,
-  LINEN = 0xdcd6c8
+  LINEN = WOBLE_LINEN
 
 function headboard(s: ApartmentSurface): void {
   s.box([s.width - 0.15, 0.55, 0.08], [0, 0.72, -s.depth / 2 + 0.06], LINEN)

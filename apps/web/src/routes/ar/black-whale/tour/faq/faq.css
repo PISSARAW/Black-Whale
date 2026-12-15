@@ -1,0 +1,53 @@
+main {
+  max-width: 52rem;
+  margin: auto;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0.5rem;
+  border: 0;
+}
+nav a {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.65rem 0.85rem;
+  background: #151e22;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+}
+bdi,
+h2,
+article > a {
+  color: var(--gold);
+}
+h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+h3 a {
+  text-decoration: none;
+}
+article {
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 0;
+}
+article p {
+  margin: 0.5rem 0;
+  color: #ced7da;
+}
+:target {
+  scroll-margin-block-start: 1rem;
+}
+article:target {
+  background: #192327;
+  box-shadow: inset -3px 0 var(--gold);
+  padding-inline: 1rem;
+}
+section > a {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}

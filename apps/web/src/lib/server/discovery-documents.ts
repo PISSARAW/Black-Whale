@@ -1,3 +1,4 @@
+import { faqPath, faqTitle, visibleSections } from '$lib/server/arabicAtlas/questions'
 import { atlasPages } from '$lib/server/arabicAtlas/catalog'
 import { arabicTourPath } from '$lib/reading/arabicTour'
 import { citationMarkdown } from './citationAnswers'
@@ -358,6 +359,13 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
       ),
       [
         '## طوابق الحوت الأسود وأماكن الجولة ثلاثية الأبعاد',
+        markdownLink(faqTitle, absoluteUrl(faqPath)),
+        ...visibleSections(Infinity).flatMap((s) =>
+          s.items.map(
+            (q) =>
+              '- ' + markdownLink(q.question, absoluteUrl(faqPath + '#' + q.id)) + ' ' + q.answer,
+          ),
+        ),
         ...atlasPages.map(
           (page) =>
             '- ' + markdownLink(page.name, absoluteUrl(page.path)) + ' · ' + page.description,

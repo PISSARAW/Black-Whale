@@ -1,3 +1,4 @@
+import { faqPath } from '$lib/server/arabicAtlas/questions'
 import { tierMenu } from './atlas'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import type { Cookies } from '@sveltejs/kit'
@@ -70,6 +71,7 @@ const html = (limit: number) => `<!doctype html><html lang="ar" dir="rtl"><head>
 <p class="intro">${description}</p>
 <a class="start" href="${freeWalk}">ابدأ الجولة الحرة ثلاثية الأبعاد</a>
 <p>الجولة بالعربية. يمكنك أيضًا <a href="${TOUR_MODE_PATHS.free}" hreflang="en">الدخول بالإنجليزية</a> أو <a href="/fr${TOUR_MODE_PATHS.free}" hreflang="fr">الدخول بالفرنسية</a>.</p>
+<p><a href="${faqPath}">أسئلة وأجوبة عن الزيارة والطوابق</a></p>
 ${tierMenu(limit)}
 ${
   limit < 359

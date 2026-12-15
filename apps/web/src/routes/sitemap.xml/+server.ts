@@ -1,3 +1,4 @@
+import { faqPath } from '$lib/server/arabicAtlas/questions'
 import { atlasPages } from '$lib/server/arabicAtlas/catalog'
 import { arabicTourPath } from '$lib/reading/arabicTour'
 import { mapAlternates, mapLanguages } from '$lib/reading/mapLanguages'
@@ -134,6 +135,7 @@ function editionUrls(
     .join('\n')
 }
 const guideUrls = [
+  `  <url><loc>${SITE_URL}${faqPath}</loc></url>`,
   ...atlasPages.map((page) => `  <url><loc>${SITE_URL}${page.path}</loc></url>`),
   `  <url><loc>${SITE_URL}${arabicTourPath}</loc></url>`,
   editionUrls(guideLanguages, guideAlternates),

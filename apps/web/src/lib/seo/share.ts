@@ -35,5 +35,7 @@ export function shareKit(doc: Document, locale: Locale) {
     '"></a>'
   const markdown = '[![' + alt.replace(/[\\[\]]/g, '\\$&') + '](' + badge + ')](' + url + ')'
   const signature = title + ' · Ch. ' + doc.chapter + '\n' + SITE_NAME + ' — ' + url
-  return { url, card, badge, html, markdown, signature, title, alt }
+  const shareUrl =
+    doc.kind === 'theory' ? absoluteUrl(localizePath(doc.path, locale) + chapter) : url
+  return { shareUrl, url, card, badge, html, markdown, signature, title, alt }
 }

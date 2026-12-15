@@ -129,7 +129,13 @@
     >
   </section>
 
-  {#key kit.url}<ShareKit {kit} />{/key}
+  {#key kit.shareUrl}<ShareKit
+      {kit}
+      result={(fr ? 'Avis éditorial' : 'Editorial assessment') +
+        ' · ' +
+        verdict[result.verdict][fr ? 0 : 1] +
+        (result.score === null ? '' : ' · ' + result.score + '/100')}
+    />{/key}
   <h2>{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>
   {#each row.hypotheses as claim, i (claim.id)}
     {@const assessment = result.claims[i]}

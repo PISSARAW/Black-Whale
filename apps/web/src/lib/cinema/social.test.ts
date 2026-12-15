@@ -94,10 +94,14 @@ describe('Social recommendations', () => {
       onQuit: vi.fn(),
     }
     expect(render(FightResults, { props }).body).not.toContain('youtube.com/shorts')
+    expect(render(FightResults, { props }).body).not.toContain('Share result')
     state.matchWinner = 'player'
     const html = render(FightResults, { props }).body
     expect(html).toContain('x__jjaJnpuI')
     expect(html).toContain('Play again')
+    expect(html).toContain('Share result')
+    expect(html).toContain('1–0')
+    expect(html).toContain('https://exploreblackwhale.com/fighting')
     expect(html.indexOf('Play again')).toBeLessThan(html.indexOf('x__jjaJnpuI'))
   })
 })

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ResultShare from '$lib/components/ResultShare.svelte'
+
   import { t } from '$lib/i18n'
   import type { MorenaGame } from '$lib/tour/morena'
   import {
@@ -30,27 +32,6 @@
   const next = $derived(
     game ? nextMorenaChallenge(game, seed, { previousStreak, detectionSeed }) : null,
   )
-  let shared = $state(false)
-
-  async function share() {
-    if (!next || typeof location === 'undefined') return
-    const search = new URLSearchParams({ challenge: encodeMorenaChallenge(next) })
-    const url = `${location.origin}${path}?${search}`
-    const text = copy.shareText(next.streak)
-    try {
-      if (navigator.share) await navigator.share({ title: copy.shareTitle, text, url })
-      else await navigator.clipboard.writeText(url)
-      shared = true
-    } catch (error) {
-      if ((error as DOMException)?.name === 'AbortError') return
-      try {
-        await navigator.clipboard.writeText(url)
-        shared = true
-      } catch {
-        shared = false
-      }
-    }
-  }
 </script>
 
 {#if !game && incoming}
@@ -73,13 +54,11 @@
     <p class="mt-2 text-xs leading-relaxed text-[#FFFFF0]/70">
       {copy.morenaWinsBody(game.round)}
     </p>
-    <button
-      type="button"
-      onclick={share}
-      class="mt-3 rounded bg-[#d94f68] px-4 py-2 text-sm font-semibold text-[#0b0b0d] transition hover:bg-[#e8697f]"
-    >
-      {shared ? copy.copied : copy.share}
-    </button>
+    <ResultShare
+      label={copy.share}
+      summary={copy.shareText(next.streak)}
+      path={path + '?' + new URLSearchParams({ challenge: encodeMorenaChallenge(next) })}
+    />
     <p class="mt-2 text-[10px] leading-relaxed text-[#FFFFF0]/40">{copy.nonCanonical}</p>
   </section>
 {:else if game && outcome === 'player' && previousStreak > 0}

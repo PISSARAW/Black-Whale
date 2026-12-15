@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ResultShare from '$lib/components/ResultShare.svelte'
+  import { scenarioQuery } from '$lib/seo/resultShare'
   import { link, locale } from '$lib/i18n'
   import type { PageData } from './$types'
   import '../war/war.css'
@@ -20,7 +22,7 @@
         : 'If one participant backed or opposed a proposal, who would follow? Compare two hypotheses using documented relationships.'}
     </p>
   </header>
-  {#if panel}
+  {#if panel && data.chapter !== undefined}
     {@const m = panel.model}
     {#key data}
       <form action={$link('/scenarios')} method="GET">
@@ -108,6 +110,22 @@
           ? 'De −100 (opposition) à +100 (soutien). La référence conserve tous les liens avec une réaction de 50 %. Le scénario applique vos réglages.'
           : 'From −100 (opposition) to +100 (support). The reference keeps all links with a 50% response. The scenario uses your settings.'}
       </p>
+      {@const changed = panel.rows.filter((row) => row.delta !== 0).length}
+      {@const scenarioPath = $link('/scenarios') + scenarioQuery(data.chapter, m)}
+      {#key scenarioPath}
+        <ResultShare
+          path={scenarioPath}
+          summary={(fr ? 'Simulation hypothétique' : 'Hypothetical simulation') +
+            ' · Ch. ' +
+            data.chapter +
+            ' · ' +
+            (fr ? 'Positions différentes de la référence' : 'Positions differing from baseline') +
+            ' · ' +
+            changed +
+            '/' +
+            panel.rows.length}
+        />
+      {/key}
       <div class="grid">
         {#each panel.rows as row (row.id)}
           <section>

@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { tick } from 'svelte'
+  import ResultShare from '$lib/components/ResultShare.svelte'
+
   import { locale } from '$lib/i18n'
   import type { shareKit } from '$lib/seo/share'
-  let { kit }: { kit: ReturnType<typeof shareKit> } = $props()
+  let { kit, result }: { result?: string; kit: ReturnType<typeof shareKit> } = $props()
   const fr = $derived($locale === 'fr')
   let format = $state<'signature' | 'html' | 'markdown'>('signature')
   let feedback = $state('')
@@ -18,19 +19,6 @@
       feedback = fr ? 'Copiez le texte sélectionné.' : 'Copy the selected text.'
     }
   }
-  async function share() {
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: kit.title, text: kit.title, url: kit.url })
-        return
-      } catch (err) {
-        if (err instanceof Error && err.name === 'AbortError') return
-      }
-    }
-    format = 'signature'
-    await tick()
-    await copy(kit.signature)
-  }
 </script>
 
 <details class="share">
@@ -40,7 +28,11 @@
   <div class="tools">
     <div>
       <img class="card" loading="lazy" src={kit.card} alt={kit.alt} width="1200" height="630" />
-      <button type="button" onclick={share}>{fr ? 'Partager' : 'Share'}</button>
+      <ResultShare
+        path={kit.shareUrl}
+        summary={result ? kit.alt + ' · ' + result : kit.alt}
+        label={fr ? 'Personnaliser le partage' : 'Customize share'}
+      />
       <a href={kit.card} download="black-whale.png"
         >{fr ? 'Télécharger la carte' : 'Download card'} ↓</a
       >
@@ -50,7 +42,7 @@
       <label
         >{fr ? 'Format à copier' : 'Copy format'}
         <select bind:value={format} onchange={() => (feedback = '')}>
-          {#each formats as option}
+          {#each formats as option (option)}
             <option value={option}
               >{option === 'signature'
                 ? 'Signature'
@@ -66,8 +58,7 @@
         readonly
         rows="4"
         aria-label={fr ? 'Texte à copier' : 'Text to copy'}
-        value={kit[format]}
-      ></textarea>
+        value={kit[format]}></textarea>
       <button type="button" onclick={() => copy(kit[format])}>{fr ? 'Copier' : 'Copy'}</button>
       <small role="status">{feedback}</small>
     </div>

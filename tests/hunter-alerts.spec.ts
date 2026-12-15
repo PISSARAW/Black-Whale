@@ -1,0 +1,43 @@
+import { test, expect } from 'playwright/test'
+test('Hunter Alerts tracks newly visible chapters without leaking hidden ones', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  test.setTimeout(150000)
+  page.on('pageerror', (err) => console.error(err.message))
+  const limit = async (value: string) =>
+    context.addCookies([{ name: 'userSpoilerLimit', value, url: baseURL! }])
+  await limit('359')
+  await page.setViewportSize({ width: 375, height: 820 })
+  await page.goto('/fr/alerts')
+  const main = page.locator('.hunter-alerts')
+  const button = (name: string) => main.getByRole('button', { name, exact: true })
+  await expect(main.locator('small').filter({ hasText: '359' })).toBeVisible({ timeout: 60000 })
+  await main.locator('select').selectOption('chapter')
+  await expect(button('Créer une alerte')).toBeEnabled()
+  await button('Créer une alerte').click()
+  await expect(main.locator('article')).toHaveCount(1)
+  await button('Non lus').click()
+  await expect(main.locator('article')).toHaveCount(0)
+  await limit('420')
+  await button('Actualiser').click()
+  await expect(main.locator('article').first()).toContainText('420')
+  await expect(page.getByRole('link', { name: /Alertes non lues/ })).toBeVisible()
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(375)
+  await button('Pause').click()
+  await expect(main.locator('article')).toHaveCount(0)
+  await button('Reprendre').click()
+  await expect(main.locator('article').first()).toContainText('420')
+  await button('Tout marquer comme lu').click()
+  await expect(main.locator('article')).toHaveCount(0)
+  await limit('359')
+  await page.setViewportSize({ width: 1300, height: 850 })
+  await page.goto('/alerts')
+  await expect(button('Pause')).toBeVisible()
+  await button('All').click()
+  await expect(main.locator('article')).toHaveCount(1)
+  await expect(main.locator('article')).toContainText('359')
+  await button('Delete').click()
+  await expect(main.locator('article')).toHaveCount(0)
+})

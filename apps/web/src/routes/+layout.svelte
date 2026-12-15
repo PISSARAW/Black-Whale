@@ -1,4 +1,5 @@
 <script lang="ts">
+  import AlertBadge from '$lib/alerts/AlertBadge.svelte'
   import ArabicShell from '$lib/i18n/tour/ArabicShell.svelte'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import AppGrid from '$lib/search/AppGrid.svelte'
@@ -182,6 +183,7 @@
         <span class="language-slot"><LanguageSwitcher /></span>
       </div>
 
+      <AlertBadge limit={data.spoilerFilter.limit} />
       <button
         bind:this={menuButton}
         class="menu-toggle"
@@ -316,7 +318,7 @@
     top: 0;
     z-index: 80;
     display: grid;
-    grid-template-columns: minmax(10rem, 1fr) auto minmax(8rem, 1fr) 3.5rem;
+    grid-template-columns: minmax(10rem, 1fr) auto minmax(8rem, 1fr) auto 3.5rem;
     min-height: var(--header-height);
     align-items: stretch;
     border-bottom: 1px solid var(--line-subtle);
@@ -454,7 +456,7 @@
   }
   @media (max-width: 800px) {
     .app-header {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr auto auto;
     }
     .primary-nav,
     .header-meta {

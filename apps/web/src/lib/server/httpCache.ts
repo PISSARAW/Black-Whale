@@ -39,7 +39,7 @@ export const CANON_STALE_WHILE_REVALIDATE = 86_400
  * itself, and `/health` must report the state of *this* process. Matching is by
  * prefix on the locale-stripped path, so `/fr/simulations/…` is covered too.
  */
-const NEVER_STORED = ['/hunter', '/simulations', '/spoiler-limit', '/health']
+const NEVER_STORED = ['/alerts', '/hunter', '/simulations', '/spoiler-limit', '/health']
 
 export interface CacheRequest {
   method: string

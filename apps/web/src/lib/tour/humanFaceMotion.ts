@@ -109,15 +109,29 @@ export function humanFaceMotion(head: Object3D, profile: HumanProfile): HumanAni
   // Other details are captured lazily, after model finishing.
   let parts: FacePart[] | undefined
   const current = poseExpression('idle')
+  let wasPresent = false
   let previousSeconds: number | undefined
   const nativeIdentity = profile.likeness ?? head.name
   const identity =
     nativeIdentity === 'hisoka' && !head.getObjectByName('hisoka-gaze')
       ? 'hisoka-generic'
       : nativeIdentity
+  function releasePresence() {
+    if (wasPresent && parts) {
+      Object.assign(current, poseExpression('idle'))
+      drawParts(parts, { current, blink: 0, identity })
+      previousSeconds = undefined
+    }
+    wasPresent = false
+  }
   return {
     afterFrame: ({ seconds, pose, layer }) => {
-      if (layer?.motion || layer?.afterMotion) return
+      if (layer?.motion) return
+      if (layer?.afterMotion && !layer.presence) {
+        releasePresence()
+        return
+      }
+      wasPresent = !!layer?.presence
       parts ??= captureParts(head, restingEyes)
       const target = poseExpression(IMPASSIVE.has(identity) ? 'idle' : pose)
       const alpha = blendAmount(seconds, previousSeconds)

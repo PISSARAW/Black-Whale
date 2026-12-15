@@ -122,6 +122,7 @@ describe('the free visit between decks 4 and 5', () => {
     expect(diningVisitActors(ship, 'tier-5', 'ALTERNATE_SIMULATION')).toHaveLength(0)
     const actors = diningVisitActors(ship, 'tier-5', 'FREE_LIFE')
     expect(actors).toHaveLength(2)
+    expect(actors.map((actor) => actor.size)).toEqual([0.42, 0.42])
     const { walls } = ship.plans.get('tier-5')!
     for (const actor of actors) {
       const { from, to } = actor.human!.pace!

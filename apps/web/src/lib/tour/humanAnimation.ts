@@ -70,6 +70,7 @@ export function humanJointSlots(rig: AnimatedHuman): HumanJointSlots {
 export interface HumanAnimationLayer {
   /** Authored facial acting, composed without changing the simulation or body pose. */
   expression?: ExpressionCue
+  presence?: HumanMotion
   motion?: HumanMotion
   /** Final contact constraints run after all pose cross-fades and motion layers. */
   afterMotion?: HumanMotion
@@ -229,6 +230,11 @@ export function poseHuman(rig: PosedHuman): void {
   if (rest) {
     rest(rig)
   } else poses[pose]?.()
+}
+
+function applyBodyMotion(rig: AnimatedHuman, layer?: HumanAnimationLayer) {
+  const motion = layer?.motion ?? layer?.presence
+  motion?.(rig)
 }
 
 export function humanAnimation(
@@ -400,7 +406,7 @@ export function humanAnimation(
 
     animatePose[pose]?.(poseClock(pose, seconds, layer))
 
-    layer?.motion?.(rig)
+    applyBodyMotion(rig, layer)
     if (transitionFrom) {
       const amount = Math.min(1, Math.max(0, (seconds - transitionStarted) / transitionSeconds))
       blendFrame(parts, transitionFrom, amount * amount * (3 - 2 * amount))

@@ -57,7 +57,7 @@ export function diningVisitActors(ship: Ship, tierId: string, mode: TourWorldMod
       at: actor.from,
       y: floorOf(space, tier),
       heading: actor.heading,
-      size: 1.72,
+      size: 0.42, // Unit avatar scale in buildHumanFigure, like the posted cast.
       colour: 0x79888c,
       stage: 0,
       hidden: false,

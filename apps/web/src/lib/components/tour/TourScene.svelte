@@ -1975,12 +1975,12 @@
             setHumanExtremityLod(held.humanLod.near, distance)
             held.humanLod.near.visible = near
             held.humanLod.far.visible = !near
-            // Position remains authoritative even off-screen; pose animation and
-            // orientation work do not run until the figure can be seen again.
-            // Game simulations usually publish human positions at 30 Hz while
-            // the scene renders at the display rate. Ease toward the latest
-            // authoritative point instead of visibly hopping between ticks.
-            const locomotion = humanCarry.step(held, camera, { seconds, delta })
+            const locomotion = humanCarry.step(held, camera, {
+              seconds,
+              delta,
+              ambient:
+                freeCrowd && !$reducedMotion && !reveal && !concertView.active && !film.showing,
+            })
             held.root.updateMatrixWorld(true)
             // `Frustum.intersectsObject` only accepts renderable objects with
             // their own geometry. Both LODs are groups, so asking it directly

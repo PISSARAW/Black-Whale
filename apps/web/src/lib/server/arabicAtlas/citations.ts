@@ -1,3 +1,4 @@
+import { sharePath, shareTitle } from '$lib/server/arabicAtlas/share'
 import { alternateQuestions, variants } from './variants'
 import type { RequestHandler } from '@sveltejs/kit'
 import { arabicTourPath, arabicTourTitle } from '$lib/reading/arabicTour'
@@ -66,6 +67,7 @@ function index(limit?: number) {
     '',
     '## الإجابات والمراجع',
     '- ' + link(faqTitle, faqPath),
+    '- ' + link(shareTitle, sharePath),
     ...variants.map((v) => '- ' + link(v.query, faqPath + '#' + v.id)),
     '- ' + link('الأسئلة مع روابط الاقتباس بصيغة Markdown', markdownPath),
     '- ' + link('بيانات الإجابات بصيغة JSON', jsonPath),

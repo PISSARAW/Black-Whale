@@ -36,7 +36,21 @@ const AI_REFERRERS = [
   'chat.deepseek.com',
 ] as const
 
-const COMMUNITY_REFERRERS = ['reddit.com', 'youtube.com', 'github.com', 'fandom.com', 'tiktok.com']
+const COMMUNITY_REFERRERS = [
+  'reddit.com',
+  'youtube.com',
+  'github.com',
+  'fandom.com',
+  'tiktok.com',
+  't.me',
+  'telegram.org',
+  'x.com',
+  't.co',
+  'discord.com',
+  'facebook.com',
+  'instagram.com',
+  'youtu.be',
+]
 
 interface DiscoverySource {
   sourceType: 'crawler' | 'referral' | 'community'

@@ -406,3 +406,7 @@ from Reddit, YouTube, GitHub, Fandom and TikTok. Only the matched domain is reta
 from the referrer. Missing headers, redirects and apps can hide visits. Repeated
 requests can inflate counts. Verify actual links separately in Search Console
 and on the referring page before counting a backlink.
+
+For the Arabic tour, use the [sharing guide and manual review log](arabic-community-links.md).
+Document referrals also recognise Telegram, X, Discord, Facebook, Instagram and
+YouTube short links. Filter the destination path for `/ar/` and check the response status.

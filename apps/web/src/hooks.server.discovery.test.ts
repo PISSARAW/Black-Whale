@@ -63,13 +63,24 @@ describe('community referral attribution', () => {
       }),
     )
   }
-  it.each(['reddit.com', 'youtube.com', 'github.com', 'fandom.com', 'tiktok.com'])(
-    'counts document requests from %s',
-    (host) => {
-      expect(from('www.' + host)).toEqual([{ sourceType: 'community', source: host }])
-      expect(from('fake' + host)).toEqual([])
-      expect(from(host + '.invalid')).toEqual([])
-      expect(from(host, 'image')).toEqual([])
-    },
-  )
+  it.each([
+    'reddit.com',
+    'youtube.com',
+    'github.com',
+    'fandom.com',
+    'tiktok.com',
+    't.me',
+    'telegram.org',
+    'x.com',
+    't.co',
+    'discord.com',
+    'facebook.com',
+    'instagram.com',
+    'youtu.be',
+  ])('counts document requests from %s', (host) => {
+    expect(from('www.' + host)).toEqual([{ sourceType: 'community', source: host }])
+    expect(from('fake' + host)).toEqual([])
+    expect(from(host + '.invalid')).toEqual([])
+    expect(from(host, 'image')).toEqual([])
+  })
 })

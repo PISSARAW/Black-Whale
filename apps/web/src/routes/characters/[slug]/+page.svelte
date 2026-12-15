@@ -1,4 +1,6 @@
 <script lang="ts">
+  import CharacterAnswers from '../CharacterAnswers.svelte'
+  import { characterQuestions } from '$lib/seo/characterQuestions'
   import RelatedTheories from '$lib/components/RelatedTheories.svelte'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import type { PageData } from './$types'
@@ -116,6 +118,7 @@
   description={metaDescription}
   type="profile"
   jsonLd={[
+    ...characterQuestions(data.answers, $locale, '/characters/' + character.id),
     characterSchema({
       name: displayName,
       path: $link(`/characters/${character.id}`),
@@ -206,6 +209,7 @@
         </div>{/if}
     </dl>
   </header>
+  <CharacterAnswers answers={data.answers} profile limit={data.social.limit} />
   <Recommendations character={character.id} social={data.social} />
   {#if character.sources.length}
     <section class="summary-sources" aria-labelledby="summary-sources-title">

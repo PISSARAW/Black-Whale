@@ -1,3 +1,5 @@
+import { characterAnswers } from '$lib/server/characterAnswers'
+import { parsePathname } from '$lib/i18n/config'
 import { characterPicks } from '$lib/cinema/social.server'
 import { archiveLimit, relatedTheories } from '$lib/server/theories/connections'
 import { localizedLoad } from '$lib/server/localized-load'
@@ -169,6 +171,11 @@ export const load: PageServerLoad = localizedLoad(
     if (isCapped) profile = maskUndatedCharacterProfile(profile)
 
     return {
+      answers: characterAnswers(
+        parsePathname(url.pathname).locale,
+        spoilerLimit ?? undefined,
+        params.slug,
+      ),
       social: { items: characterPicks(params.slug, spoilerLimit), limit: spoilerLimit },
       relatedTheories: await relatedTheories(
         '/characters/' + encodeURIComponent(params.slug),

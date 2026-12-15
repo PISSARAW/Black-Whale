@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1454
+Fichiers : 1455
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -2962,6 +2962,10 @@ Fichiers : 1454
 - buildLocationPaths > joins a location to its parents
 - buildTimeline > orders entries by chapter then sequence
 - buildChapterTrajectory > falls back to an explicit unknown position
+
+## `apps/web/src/lib/server/characterAnswers.test.ts`
+
+- Character answers > uses the restricted chapter for both the registry and direct dossier URLs
 
 ## `apps/web/src/lib/server/clash.test.ts`
 

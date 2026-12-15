@@ -1,3 +1,4 @@
+import { characterAnswers } from './characterAnswers'
 import { cinemaGuides, guidePath } from '$lib/cinema/guides'
 import { comparisons, comparisonPath } from './theories/comparisons'
 import { tools } from '$lib/guide/tools'
@@ -356,6 +357,22 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
         locale === 'fr' ? 'Scènes par chapitre · CSV' : 'Scenes by chapter · CSV',
         localizedUrl('/cite/scenes.csv', locale),
       ),
+      characterAnswers(locale)
+        .map(
+          (item) =>
+            '- ' +
+            markdownLink(
+              item.question,
+              localizedUrl('/characters', locale) + '#answer-' + item.id,
+            ) +
+            ' ' +
+            item.answer +
+            ' · ' +
+            item.chapters
+              .map((n) => markdownLink('Ch. ' + n, localizedUrl('/chapters/' + n, locale)))
+              .join(', '),
+        )
+        .join('\n'),
       dossierSection(labels.characters, characterDossiers, locale),
       dossierSection(labels.abilities, abilityDossiers, locale),
       dossierSection(labels.events, eventDossiers, locale),

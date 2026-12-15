@@ -1,3 +1,4 @@
+import { FIGHTING_ROSTER } from '$lib/fighting/roster'
 import { describe, expect, it } from 'vitest'
 import abilities from '../../../../../data/abilities/abilities.json'
 import events from '../../../../../data/events/events.json'
@@ -13,6 +14,9 @@ describe('discovery documents', () => {
     for (const path of [
       ...Object.values(warPages).map((page) => page.path),
       '/greed-island',
+      '/clash',
+      '/nen-simulator',
+      ...FIGHTING_ROSTER.map((fighter) => '/clash/' + fighter.id),
       ...(await cinemaPaths()),
     ]) {
       for (const prefix of ['', '/fr']) {

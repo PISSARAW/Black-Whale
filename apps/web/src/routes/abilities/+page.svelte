@@ -81,6 +81,11 @@
   <header>
     <h1>{$t.abilities.title}</h1>
     <p>{$t.abilities.subtitle}</p>
+    <a href={$link('/nen-simulator')}
+      >{$locale === 'fr'
+        ? 'Simulateur de Nen · Black Whale Clash'
+        : 'Nen simulator · Black Whale Clash'} →</a
+    >
   </header>
 
   {#key data.spoilerLimit}

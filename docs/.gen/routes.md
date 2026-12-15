@@ -38,6 +38,8 @@
 | `cinema/subtitles/niveau-zero.fr.vtt` | `+server.ts` |
 | `cite` | `+page.server.ts`, `+page.svelte`, `server.test.ts` |
 | `cite/scenes.csv` | `+server.ts` |
+| `clash` | `+page.server.ts`, `+page.svelte` |
+| `clash/[id]` | `+page.server.ts`, `+page.svelte` |
 | `community` | `+page.svelte` |
 | `compare` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts`, `projections.server.ts` |
 | `consciousness/[id]` | `+page.server.ts`, `+page.svelte` |
@@ -81,6 +83,7 @@
 | `mysteries` | `+page.server.ts`, `+page.svelte` |
 | `mysteries/[slug]` | `+page.server.ts`, `+page.svelte` |
 | `nen-archive` | `+page.svelte`, `archive-details.css`, `archive-layout.css`, `archive-responsive.css` |
+| `nen-simulator` | `+page.server.ts`, `+page.svelte`, `Exchange.svelte` |
 | `og/[app]/card.png` | `+server.ts` |
 | `perspectives` | `+page.server.ts`, `+page.svelte` |
 | `perspectives/[character]` | `+page.server.ts`, `+page.svelte` |

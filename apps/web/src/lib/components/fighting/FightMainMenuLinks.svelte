@@ -5,6 +5,13 @@
 </script>
 
 <div class="clash-menu-links">
+  <a href={$link('/clash')}
+    ><span class="menu-link-icon" aria-hidden="true">◇</span><span
+      ><strong>{fr ? 'Combattants' : 'Fighter guide'}</strong><small
+        >{fr ? 'Techniques et simulateur de Nen' : 'Moves and Nen simulator'}</small
+      ></span
+    ><span aria-hidden="true">→</span></a
+  >
   {#if !capped}
     <a href={$link('/expressions')}
       ><span class="menu-link-icon" aria-hidden="true">◉</span><span

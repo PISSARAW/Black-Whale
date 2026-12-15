@@ -48,6 +48,28 @@ export const tools: Tool[] = [
     ],
   },
   {
+    path: '/clash',
+    en: [
+      'Black Whale Clash',
+      'Browse fighter moves, aura costs and inputs for this Hunter × Hunter browser fighting game.',
+    ],
+    fr: [
+      'Black Whale Clash',
+      'Retrouve les techniques, les coûts en aura et les commandes de ce jeu de combat Hunter × Hunter.',
+    ],
+  },
+  {
+    path: '/nen-simulator',
+    en: [
+      'Nen simulator',
+      'Compare the startup of two attacks, then play the matchup in the 3D arena.',
+    ],
+    fr: [
+      'Simulateur de Nen',
+      'Compare le démarrage de deux attaques puis joue le duel dans l’arène 3D.',
+    ],
+  },
+  {
     path: '/nen-archive',
     en: [
       'NenDex',

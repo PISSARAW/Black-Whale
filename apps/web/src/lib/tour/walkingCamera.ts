@@ -1,21 +1,50 @@
-import { bobOf, breathOf, WALK_SPEED } from './navigation'
+import { bobOf, breathOf, SPRINT_SPEED, WALK_SPEED } from './navigation'
 import type { Vec2 } from './types'
 
-/** The existing gait follows distance and actual speed, scaled by the comfort setting. */
-export function walkingHeadMotion(options: {
-  velocity: Vec2
-  walked: number
-  amplitude: number
+interface WalkFrame {
+  covered: Vec2
+  delta: number
   seconds: number
-}) {
-  const { velocity, walked, amplitude, seconds } = options
-  const gait = Math.min(1.5, Math.hypot(velocity[0], velocity[1]) / WALK_SPEED)
-  const bob = bobOf(walked, amplitude * gait)
-  const breath = breathOf(seconds, amplitude * (1 - Math.min(1, gait)))
-  return { gait, bob, breath }
+  walked: number
+  yaw: number
+  amplitude: number
+  speedScale: number
+  enabled: boolean
 }
 
-/** Existing deck-step easing: 10% per frame at 60 Hz, also used on the stair treads. */
+const unit = (value: number) => Math.min(1, Math.max(0, value))
+
+/** Follow the collision-resolved path. Roll around the optical axis leaves aim intact. */
+export class WalkingCamera {
+  private gait = 0
+  private lean = 0
+
+  reset() {
+    this.gait = 0
+    this.lean = 0
+  }
+
+  update(frame: WalkFrame) {
+    const { covered, delta, yaw, seconds, walked, amplitude, enabled } = frame
+    const speed = delta > 0 ? Math.hypot(...covered) / delta : 0
+    const relative = frame.speedScale > 0 ? speed / frame.speedScale : 0
+    const sprint = enabled ? unit((relative - WALK_SPEED) / (SPRINT_SPEED - WALK_SPEED)) : 0
+    if (!enabled || !amplitude) {
+      this.reset()
+      return { sprint, bob: { rise: 0, roll: 0 }, breath: 0 }
+    }
+    const lateral = covered[0] * Math.cos(yaw) - covered[1] * Math.sin(yaw)
+    const sideways = delta > 0 ? lateral / (delta * WALK_SPEED) : 0
+    const blend = -Math.expm1(-Math.max(0, delta) / 0.095)
+    this.lean += (Math.max(-1, Math.min(1, sideways)) - this.lean) * blend
+    this.gait += (Math.min(1.25, speed / WALK_SPEED) - this.gait) * blend
+    const bob = bobOf(walked, amplitude * this.gait)
+    bob.roll -= this.lean * 0.012 * amplitude
+    return { sprint, bob, breath: breathOf(seconds, amplitude * (1 - unit(this.gait))) }
+  }
+}
+
+/** Preserve the 60 Hz response on stair treads at any frame rate. */
 export function easeWalkingGround(current: number, target: number, delta: number): number {
-  return current + (target - current) * Math.min(1, delta * 6)
+  return current + (target - current) * (1 - 0.9 ** (60 * Math.max(0, delta)))
 }

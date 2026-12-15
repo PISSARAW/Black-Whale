@@ -6,8 +6,8 @@ const FOV_EASE = 0.25
 
 interface FovFrame {
   base: number
-  gait: number
-  moving: boolean
+  sprint: number
+  enabled: boolean
   delta: number
 }
 
@@ -16,11 +16,13 @@ export class TourCameraFov {
 
   constructor(private readonly camera: THREE.PerspectiveCamera) {}
 
-  /** Opens on the run and closes on actual movement, not merely on held input. */
-  update({ base, gait, moving, delta }: FovFrame): void {
-    const target = moving ? Math.min(1, gait / 1.5) ** 2 * SPRINT_FOV : 0
-    if (Math.abs(target - this.lift) <= 1e-4) return
-    this.lift += (target - this.lift) * Math.min(1, delta / FOV_EASE)
+  /** Smoothstep keeps the lens steady at both ends of the sprint range. */
+  update({ base, sprint, enabled, delta }: FovFrame): void {
+    const target = sprint * sprint * (3 - 2 * sprint) * SPRINT_FOV
+    const blend = -Math.expm1(-Math.max(0, delta) / FOV_EASE)
+    this.lift = enabled ? this.lift + (target - this.lift) * blend : 0
+    if (enabled && Math.abs(target - this.lift) < 1e-4) this.lift = target
+    if (this.camera.fov === base + this.lift) return
     this.camera.fov = base + this.lift
     this.camera.updateProjectionMatrix()
   }

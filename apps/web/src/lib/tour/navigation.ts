@@ -51,6 +51,25 @@ export const SPRINT_SPEED = 6
 export const ACCEL = 9
 export const FRICTION = 12
 
+function acceleration(wanted: Vec2) {
+  return Math.hypot(...wanted) > STILL ? ACCEL : FRICTION
+}
+
+/** Integrate the ramp up to the exact instant we reach the requested speed,
+ * then cruise for the remainder. The braking frame can end at rest yet cover ground. */
+export function walkStep(start: Vec2, wanted: Vec2, delta: number) {
+  const dt = Math.max(0, delta)
+  const velocity = glide(start, wanted, dt)
+  const ramp = Math.min(
+    dt,
+    Math.hypot(wanted[0] - start[0], wanted[1] - start[1]) / acceleration(wanted),
+  )
+  const distance = (axis: 0 | 1) =>
+    velocity[axis] * dt + ((start[axis] - velocity[axis]) * ramp) / 2
+  const movement: Vec2 = [distance(0), distance(1)]
+  return { velocity, movement }
+}
+
 /**
  * The velocity a frame later, leaning towards what the visitor is asking for.
  *
@@ -63,7 +82,7 @@ export const FRICTION = 12
  * reach it.
  */
 export function glide(velocity: Vec2, wanted: Vec2, delta: number): Vec2 {
-  const rate = (Math.hypot(wanted[0], wanted[1]) > STILL ? ACCEL : FRICTION) * Math.max(0, delta)
+  const rate = acceleration(wanted) * Math.max(0, delta)
   const dx = wanted[0] - velocity[0]
   const dz = wanted[1] - velocity[1]
   const gap = Math.hypot(dx, dz)

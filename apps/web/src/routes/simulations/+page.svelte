@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SimulationShare from '$lib/components/simulations/SimulationShare.svelte'
   import ForkEvent from '$lib/components/simulations/ForkEvent.svelte'
   import type { PageData, ActionData } from './$types'
   import Seo from '$lib/components/Seo.svelte'
@@ -100,6 +101,7 @@
             <dd>{effects.filter((effect) => effect.state === 'ACTIVE').length}</dd>
           </div>
         </dl>
+        <SimulationShare branch={data.branch} />
       </article>
 
       <article class="panel ability-panel">

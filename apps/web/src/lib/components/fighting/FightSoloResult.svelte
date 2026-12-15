@@ -1,4 +1,7 @@
 <script lang="ts">
+  import ResultShare from '$lib/components/ResultShare.svelte'
+  import { link } from '$lib/i18n'
+  import { fighterDefinition } from '$lib/fighting/roster'
   import FightSocial from './FightSocial.svelte'
   import { SOLO_ROUTES, encounterIds } from '$lib/fighting/solo/catalogue'
   import type { SoloController } from '$lib/fighting/solo/controller'
@@ -61,6 +64,20 @@
     <button type="button" onclick={() => controller.leave()}
       >{fr ? 'Retour aux parcours' : 'Back to routes'}</button
     >
+    {#if run.status === 'complete' || run.status === 'failed'}
+      <ResultShare
+        path={$link('/fighting')}
+        summary={'Solo · ' +
+          fighterDefinition(run.fighter).name +
+          ' · ' +
+          run.score +
+          ' points · ' +
+          run.results.length +
+          '/' +
+          encounterIds(run).length +
+          (fr ? ' objectifs réussis' : ' objectives cleared')}
+      />
+    {/if}
     {#if run.status === 'complete'}<FightSocial fighters={[run.fighter]} />{/if}
     <p>
       {fr

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ResultShare from '$lib/components/ResultShare.svelte'
+  import { link } from '$lib/i18n'
   import FightSocial from './FightSocial.svelte'
   import { onMount } from 'svelte'
   import type { FightState } from '$lib/fighting/types'
@@ -123,10 +125,20 @@
         >
       {/if}
     </div>
-    {#if state.matchWinner || islandDuel}<FightSocial
-        fighters={[state.player.id, state.opponent.id]}
-        island={islandDuel}
-      />{/if}
+    {#if state.matchWinner || islandDuel}
+      {@const score =
+        fighterDefinition(state.player.id).name +
+        ' ' +
+        state.roundsWon.player +
+        '–' +
+        state.roundsWon.opponent +
+        ' ' +
+        fighterDefinition(state.opponent.id).name}
+      <ResultShare
+        path={$link(islandDuel ? '/greed-island' : '/fighting')}
+        summary={score + ' · ' + (drawn ? title : (fr ? 'Victoire de ' : 'Winner: ') + winnerName)}
+      />
+      <FightSocial fighters={[state.player.id, state.opponent.id]} island={islandDuel} />{/if}
     {#if !drawn}<details class="results-ceremony">
         <summary>{fr ? 'Réplique de victoire' : 'Victory line'}</summary><FightCeremony
           {state}

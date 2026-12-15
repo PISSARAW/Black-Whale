@@ -9,9 +9,9 @@
   import ShareKit from '$lib/components/ShareKit.svelte'
   import { shareKit } from '$lib/seo/share'
   import Seo from '$lib/components/Seo.svelte'
-  import { locale, link } from '$lib/i18n'
+  import { locale, link as localLink } from '$lib/i18n'
   import { theoryMetadata } from '$lib/seo/theory'
-  import EvidenceLinks from '../EvidenceLinks.svelte'
+  import EvidenceReview from './EvidenceReview.svelte'
   import type { PageData } from './$types'
 
   let { data }: { data: PageData } = $props()
@@ -37,13 +37,6 @@
     refuted: ['Réfutée', 'Refuted'],
     conflict: ['Preuves contradictoires', 'Conflicting evidence'],
   }
-  const effects = {
-    context: ['Contexte', 'Context'],
-    support: ['Indice favorable', 'Supporting clue'],
-    objection: ['Objection', 'Objection'],
-    confirm: ['Confirmation', 'Confirmation'],
-    refute: ['Réfutation', 'Refutation'],
-  }
   const kit = $derived(
     shareKit(
       {
@@ -65,9 +58,9 @@
   <link
     rel="describedby"
     type="application/ld+json"
-    href={$link('/theories/graph.jsonld' + suffix)}
+    href={$localLink('/theories/graph.jsonld' + suffix)}
   />
-  <link rel="alternate" type="text/markdown" href={$link(data.path + '/source.md' + suffix)} />
+  <link rel="alternate" type="text/markdown" href={$localLink(data.path + '/source.md' + suffix)} />
 </svelte:head>
 
 <Seo
@@ -83,7 +76,7 @@
 
 <article>
   <nav aria-label={fr ? 'Fil d’Ariane' : 'Breadcrumb'}>
-    <a href={$link('/theories' + (data.historical ? chapter : ''))}
+    <a href={$localLink('/theories' + (data.historical ? chapter : ''))}
       >← {fr ? 'Théories de fans' : 'Fan theories'}</a
     >
     <span>{data.entry.id.toUpperCase()}</span>
@@ -92,29 +85,19 @@
     <small>Hunter × Hunter · {row.topic?.[$locale] ?? 'Black Whale 01'}</small>
     <h1>{row.title[$locale]}</h1>
     <TheoryLanguages path={data.path} {suffix} />
-    <a href={$link(authorPath)}><bdi>{source.author}</bdi></a> · {source.platform} ·
+    <a href={$localLink(authorPath)}><bdi>{source.author}</bdi></a> · {source.platform} ·
     <time datetime={source.published}>{date.format(new Date(source.published))}</time>
-    <CitableAnswers {answers} />
-    {#each data.mysteries as mystery (mystery.path)}
-      <p>
-        <a href={$link(mystery.path + (data.historical ? chapter : ''))}
-          >{mystery.question[$locale]} →</a
-        >
-      </p>
-    {/each}
+    <p class="lead">{row.summary[$locale]}</p>
+    <nav class="jump" aria-label={fr ? 'Sommaire' : 'Contents'}>
+      <a href="#assessment">{fr ? 'Évaluation' : 'Assessment'}</a>
+      <a href="#evidence">{fr ? 'Arguments' : 'Evidence'}</a>
+      <a href="#sources">Sources</a>
+      <a href="#history">{fr ? 'Historique' : 'History'}</a>
+      <a href="#questions">{fr ? 'Questions fréquentes' : 'FAQ'}</a>
+    </nav>
   </header>
 
-  {#each groups as group (group.title)}
-    {#if group.links?.length}
-      <div class="references">
-        <strong>{group.title}</strong>
-        {#each group.links as ref (ref.path)}
-          <a href={$link(ref.path + suffix)}>{ref.label}</a>
-        {/each}
-      </div>
-    {/if}
-  {/each}
-  <section class="assessment">
+  <section class="assessment" id="assessment">
     <small>{fr ? 'Plausibilité au chapitre' : 'Plausibility at chapter'} {data.chapter}</small>
     <h2>
       {verdict[result.verdict][fr ? 0 : 1]}{#if result.score !== null}
@@ -133,43 +116,28 @@
         {fr ? 'contre' : 'against'}
       </p>
     {/if}
-    <a href={$link('/theories/arena' + chapter + '&a=' + data.entry.id)}
+    <a href={$localLink('/theories/arena' + chapter + '&a=' + data.entry.id)}
       >{fr ? 'Comparer cette théorie' : 'Compare this theory'} →</a
     >
   </section>
 
-  {#key kit.shareUrl}<ShareKit
-      {kit}
-      result={(fr ? 'Avis éditorial' : 'Editorial assessment') +
-        ' · ' +
-        verdict[result.verdict][fr ? 0 : 1] +
-        (result.score === null ? '' : ' · ' + result.score + '/100')}
-    />{/key}
-  <h2>{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>
-  {#each row.hypotheses as claim, i (claim.id)}
-    {@const assessment = result.claims[i]}
-    {#if claim.claim[$locale] !== row.title[$locale]}<h3>{claim.claim[$locale]}</h3>{/if}
-    <p>{claim.test[$locale]}</p>
-    {#each assessment.evidence as item (item)}
-      <div class="evidence">
-        <small>{effects[item.effect][fr ? 0 : 1]}</small> ·
-        <a href={$link(item.href + suffix)}>Ch. {item.chapter} ↗</a>
-        <p>{item.reason[$locale]}</p>
-        <EvidenceLinks links={item.links} {suffix} />
+  <h2 id="evidence">{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>
+  {#key data.entry}<EvidenceReview entry={data.entry} {suffix} />{/key}
+  {#each groups as group (group.title)}
+    {#if group.links?.length}
+      <div class="references">
+        <strong>{group.title}</strong>
+        {#each group.links as ref (ref.path)}
+          <a href={$localLink(ref.path + suffix)}>{ref.label}</a>
+        {/each}
       </div>
-    {:else}
-      <p>
-        {fr
-          ? 'Aucune scène reliée à cette hypothèse à ce stade de la lecture.'
-          : 'No scene linked to this claim at this point in the story.'}
-      </p>
-    {/each}
+    {/if}
   {/each}
-
-  <h2>{fr ? 'Sources et attribution' : 'Sources and attribution'}</h2>
+  <h2 id="sources">{fr ? 'Sources et attribution' : 'Sources and attribution'}</h2>
   {#each row.sources as item (item.url)}
     <p>
       <bdi>{item.author}</bdi> · {item.platform} · {item.published}<br />
+      {#if item.credit}<span>{item.credit[$locale]}</span><br />{/if}
       <a href={item.url} rel="noreferrer"
         ><bdi>{item.originalTitle ?? (fr ? 'Publication originale' : 'Original post')}</bdi> ↗</a
       >
@@ -207,17 +175,18 @@
       {#each data.comparison.alternatives as other (other.id)}
         <p>
           <small>{other.source.published} · <bdi>{other.source.author}</bdi></small><br />
-          <a href={$link(other.path + suffix)}>{other.title[$locale]} →</a>
+          <a href={$localLink(other.path + suffix)}>{other.title[$locale]} →</a>
         </p>
       {/each}
     {/if}
   {/if}
 
-  <details>
+  <h2 id="history">{fr ? 'Historique et versions' : 'History and versions'}</h2>
+  <details open>
     <summary>{fr ? 'Évolution par chapitre' : 'Chapter history'}</summary>
     {#each data.entry.history as point (point.chapter)}
       <p>
-        <a href={$link(data.path + '?chapter=' + point.chapter)}
+        <a href={$localLink(data.path + '?chapter=' + point.chapter)}
           >Ch. {point.chapter} · V{point.version}</a
         >
         · {verdict[point.verdict][fr ? 0 : 1]}{#if point.score !== null}
@@ -225,19 +194,37 @@
       </p>
       {#each point.prerequisites as parent (parent.id)}
         <a
-          href={$link(
+          href={$localLink(
             '/theories?chapter=' + point.chapter + '&view=detail&q=' + parent.id + '#' + parent.id,
           )}>{fr ? 'Condition nécessaire' : 'Required theory'} · {parent.title[$locale]}</a
         >
       {/each}
     {/each}
   </details>
+  <h2 id="questions">{fr ? 'Questions fréquentes' : 'Frequently asked questions'}</h2>
+  <CitableAnswers {answers} />
+  {#each data.mysteries as mystery (mystery.path)}
+    <p>
+      <a href={$localLink(mystery.path + (data.historical ? chapter : ''))}
+        >{mystery.question[$locale]} →</a
+      >
+    </p>
+  {/each}
+  {#key kit.shareUrl}<ShareKit
+      {kit}
+      result={(fr ? 'Avis éditorial' : 'Editorial assessment') +
+        ' · ' +
+        verdict[result.verdict][fr ? 0 : 1] +
+        (result.score === null ? '' : ' · ' + result.score + '/100')}
+    />{/key}
   <footer>
-    <a href={$link(authorPath + '#' + data.entry.id)}
+    <a href={$localLink(authorPath + '#' + data.entry.id)}
       >{fr ? 'Voter ou suivre la publication' : 'Vote or follow this post'} →</a
     >
-    <a href={$link('/theories' + chapter + '&view=detail&q=' + data.entry.id + '#' + data.entry.id)}
-      >{fr ? 'Dossier dans le registre' : 'View in the registry'} →</a
+    <a
+      href={$localLink(
+        '/theories' + chapter + '&view=detail&q=' + data.entry.id + '#' + data.entry.id,
+      )}>{fr ? 'Dossier dans le registre' : 'View in the registry'} →</a
     >
   </footer>
   <TheoryDiscussion posts={data.discussion} />
@@ -317,10 +304,22 @@
   .assessment h2 {
     margin: 0.3rem 0;
   }
-  .evidence {
-    border-left: 2px solid var(--line-subtle);
-    padding-left: 1rem;
-    margin: 1.25rem 0;
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+  .lead {
+    font-size: 1.13rem;
+    color: var(--text-primary);
+    max-width: 65ch;
+  }
+  .jump {
+    justify-content: flex-start;
+    gap: 0.55rem 1.2rem;
+    margin: 1.3rem 0;
+    font-size: 0.94rem;
+  }
+  .assessment {
+    background: linear-gradient(115deg, #e7c9820c, transparent);
   }
   details {
     margin-top: 2rem;

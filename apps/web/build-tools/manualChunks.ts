@@ -5,8 +5,8 @@ type ChunkGraph = {
   getModuleInfo: (id: string) => { importedIds: readonly string[]; code?: string | null } | null
 }
 
-let graphOwner: ChunkGraph['getModuleInfo'] | undefined
-let cycleChunks = new Map<string, string>()
+// Never retain Rollup’s client graph through the adapter and compression phases.
+const cyclesByGraph = new WeakMap<ChunkGraph['getModuleInfo'], Map<string, string>>()
 
 /** Cache boundaries follow data, locale dictionaries and Three.js subsystems. */
 export function manualChunks(id: string, graph?: ChunkGraph): string | undefined {
@@ -18,9 +18,10 @@ export function manualChunks(id: string, graph?: ChunkGraph): string | undefined
   if (/\/(?:packages\/nen-engine|node_modules\/@black-whale\/nen-engine)\//.test(id))
     return 'nen-engine'
   if (graph) {
-    if (graphOwner !== graph.getModuleInfo) {
-      graphOwner = graph.getModuleInfo
+    let cycleChunks = cyclesByGraph.get(graph.getModuleInfo)
+    if (!cycleChunks) {
       cycleChunks = fightingGraphChunks(graph)
+      cyclesByGraph.set(graph.getModuleInfo, cycleChunks)
     }
     const cycle = cycleChunks.get(id)
     if (cycle) return cycle

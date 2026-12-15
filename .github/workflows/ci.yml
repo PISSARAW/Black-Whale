@@ -112,7 +112,8 @@ jobs:
         run: pnpm --filter "@black-whale/canon-compiler" check:hatsu
 
       - name: Build apps
-        run: pnpm build --filter "./apps/*"
+        # Keep the web bundle peak separate from the other Vite processes.
+        run: pnpm build --filter "./apps/*" --concurrency=1
 
       # Development runs `prisma db push`, production runs `migrate deploy`.
       # Nothing compared the two, so a schema edited without a migration was

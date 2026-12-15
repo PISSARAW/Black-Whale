@@ -60,6 +60,14 @@ export function restore(held: CarriedHuman, saved: unknown): void {
   held.positioned = true
 }
 
+const strides = new WeakMap<Object3D, number>()
+export const strideOf = (root: Object3D) => strides.get(root)
+function noteStride(root: Object3D, frame: ReturnType<HumanLocomotion> | undefined) {
+  if (frame?.pose === 'walk' && frame.layer.strideClock !== undefined)
+    strides.set(root, frame.layer.strideClock)
+  else strides.delete(root)
+}
+
 interface Timing {
   seconds: number
   delta: number
@@ -112,6 +120,7 @@ export function step(held: SteppedHuman, camera: { position: Vector3 }, timing: 
     { ...destination(held, !!reaction?.pause), heading },
     timing,
   )
+  noteStride(held.root, locomotion)
   if (timing.ambient && locomotion && held.presence && (!timing.scene || reaction)) {
     locomotion.layer.presence = presenceMotion(held.presence, held.root, {
       reaction,
@@ -125,6 +134,7 @@ export function step(held: SteppedHuman, camera: { position: Vector3 }, timing: 
 }
 
 function pin(held: SteppedHuman): { pose: HumanPose; layer: undefined } {
+  strides.delete(held.root)
   held.root.position.set(held.at[0], held.y, held.at[1])
   held.root.rotation.y = held.humanHeading ?? held.root.rotation.y
   held.facing = held.root.rotation.y

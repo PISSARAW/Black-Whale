@@ -4643,6 +4643,7 @@
             ? aimedDoor(visible, { at: pointer, eye, yaw, space: standing?.id ?? null })
             : null,
         )
+        const liftPhase = passage.phase
         const ride = passage.tick(crossing, delta, $reducedMotion)
         if (ride) {
           crossStair(ride.to, stairInteractionArrival(ride, { facing: yaw, looking: pitch }), ride)
@@ -4813,6 +4814,15 @@
           deck: visible,
           world,
           actors: apparitions,
+          sound: {
+            eye: camera.position,
+            heading: yaw,
+            pitch,
+            room: standing,
+            extras: collisionWalls,
+            phase: liftPhase,
+            live: !laplace || laplace.phase === 'idle',
+          },
         })
         renderPortals()
         concertView.render(

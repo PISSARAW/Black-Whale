@@ -15,6 +15,7 @@ export interface Circuit {
   seed: number
 }
 export interface Passenger {
+  room: string
   at: Vec2
   floor: number
   heading: number
@@ -128,6 +129,7 @@ export function passengerAt(
   const x = p.x + Math.sin(p.angle) * shift,
     z = p.z - Math.cos(p.angle) * shift
   return {
+    room: path.spaceId,
     at: [x, z],
     floor: path.floor,
     heading: Math.PI / 2 - p.angle,

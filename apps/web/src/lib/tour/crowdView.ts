@@ -1,3 +1,4 @@
+import { TourFoley, type SoundFrame } from './tourFoley'
 import type * as Three from 'three'
 import type { TierPlan } from './blueprint'
 import type { TourWorld } from './hatsu'
@@ -8,6 +9,9 @@ import { crowdCircuits, passengerAt, type Circuit, type Passenger } from './crow
 import { CrowdFigures } from './crowdFigures'
 
 export interface CrowdFrame {
+  sound?: Pick<SoundFrame, 'eye' | 'room' | 'heading' | 'pitch' | 'extras' | 'phase'> & {
+    live: boolean
+  }
   enabled: boolean
   visitor: Vec2
   delta: number
@@ -41,6 +45,7 @@ export class CrowdView {
   private seconds = 0
   private figures?: CrowdFigures
   private limit: number
+  private readonly foley = new TourFoley()
   count = 0
 
   constructor(
@@ -52,6 +57,19 @@ export class CrowdView {
   }
 
   update(frame: CrowdFrame) {
+    const passengers = this.paint(frame)
+    if (frame.sound)
+      this.foley.update({
+        ...frame.sound,
+        enabled: frame.enabled && frame.sound.live,
+        plan: frame.plan,
+        deck: frame.deck,
+        actors: frame.actors,
+        passengers: passengers ?? [],
+      })
+  }
+
+  private paint(frame: CrowdFrame) {
     this.figures?.clear()
     this.count = 0
     if (!frame.enabled) return
@@ -67,6 +85,7 @@ export class CrowdView {
     for (const person of people) this.figures.draw(person, frame.calm)
     this.figures.finish()
     this.count = people.length
+    return people
   }
 
   private nearby(frame: CrowdFrame) {

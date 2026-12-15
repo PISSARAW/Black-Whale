@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1451
+Fichiers : 1452
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -2958,6 +2958,10 @@ Fichiers : 1451
 - buildLocationPaths > joins a location to its parents
 - buildTimeline > orders entries by chapter then sequence
 - buildChapterTrajectory > falls back to an explicit unknown position
+
+## `apps/web/src/lib/server/clash.test.ts`
+
+- Clash discovery > exposes complete, distinct profiles in each language
 
 ## `apps/web/src/lib/server/clashPvp.test.ts`
 

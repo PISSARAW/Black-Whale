@@ -111,6 +111,9 @@
       </a>
     {/each}
   </section>
+  <a href={$link('/clash')}
+    >Black Whale Clash · {$locale === 'fr' ? 'Combattants et techniques' : 'Fighters and moves'} →</a
+  >
   <Recommendations target="/fighting" />
 </main>
 

@@ -1,3 +1,4 @@
+import { FIGHTING_ROSTER } from '$lib/fighting/roster'
 import { theoryLanguages } from '$lib/seo/theoryLanguages'
 import { mysteries } from '$lib/server/theories/mysteries'
 import { theoryRoutes } from '$lib/server/theories/paths'
@@ -36,6 +37,9 @@ const staticRoutes: SitemapEntry[] = [
   { path: '/cite', changefreq: 'weekly', priority: '0.8' },
   ...[
     '/mysteries',
+    '/clash',
+    '/nen-simulator',
+    ...FIGHTING_ROSTER.map((fighter) => '/clash/' + fighter.id),
     ...mysteries.map((m) => '/mysteries/' + m.slug),
     '/theories',
     '/theories/arena',

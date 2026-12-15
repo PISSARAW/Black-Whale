@@ -26,8 +26,7 @@ export const latestDiscoveryChapter = Math.max(...chapterNumbers)
 
 const copy = {
   en: {
-    summary:
-      'Unofficial, non-commercial Hunter × Hunter search engine and knowledge base for the Succession War (Succession Contest).',
+    summary: 'Fan search engine and knowledge base for the Hunter × Hunter Succession War.',
     scope: `Chapters ${firstChapter}–${latestDiscoveryChapter}. Manga sources, estimated 3D layouts, fan games and films.`,
     island:
       '[Greed Island](https://greed-island.exploreblackwhale.com/) · 3D browser game · [Cards](https://greed-island.exploreblackwhale.com/cards)',
@@ -38,7 +37,7 @@ const copy = {
     full: 'Catalogue (spoilers)',
     other: 'Français',
     attribution:
-      'Catalogue by Ginks · [Source](https://github.com/PISSARAW/Black-Whale) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hunter × Hunter is the work of Yoshihiro Togashi, published by Shueisha.',
+      'Catalogue by Ginks · [Source](https://github.com/PISSARAW/Black-Whale) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hunter × Hunter © Yoshihiro Togashi / Shueisha.',
     characters: 'Characters',
     abilities: 'Nen abilities',
     events: 'Events by chapter',
@@ -48,8 +47,7 @@ const copy = {
     film: 'Adapted chapters',
   },
   fr: {
-    summary:
-      'Moteur de recherche et base de connaissances sur la guerre de succession de Hunter × Hunter. Projet de fans.',
+    summary: 'Moteur de recherche et base de connaissances Hunter × Hunter · Guerre de succession.',
     scope: `Ch. ${firstChapter}–${latestDiscoveryChapter}. Manga, 3D estimée, jeux et films.`,
     island:
       '[Greed Island](https://greed-island.exploreblackwhale.com/) · jeu 3D · [Cartes](https://greed-island.exploreblackwhale.com/cards)',
@@ -77,20 +75,23 @@ function localizedUrl(path: string, locale: Locale): string {
 
 // Compact labels keep the short discovery guide below 3,000 characters.
 const shortLabels: Record<string, [string, string]> = {
-  '/greed-island': ['Greed Island demo', 'Démo Greed Island'],
+  '/theories/community': ['Creators', 'Créateurs'],
+  '/reconstruction': ['Routes', 'Trajets'],
+  '/simulations': ['Scenarios', 'Scénarios'],
+  '/greed-island': ['Demo', 'Démo'],
   '/guide': ['Tools', 'Outils'],
-  '/ship': ['Ship map', 'Plan du navire'],
-  '/tour/modes': ['Game modes', 'Modes de jeu'],
+  '/ship': ['Ship map', 'Plan'],
+  '/tour/modes': ['Game modes', 'Jeux'],
   '/tour': ['3D tour', 'Visite 3D'],
   '/war': ['Recap', 'Résumé'],
-  '/war/kakin-princes': ['Kakin princes', 'Princes de Kakin'],
+  '/war/kakin-princes': ['Kakin princes', 'Princes'],
   '/war/mysteries': ['Mysteries', 'Mystères'],
   '/war/movements': ['Movements', 'Déplacements'],
   '/war/who-knows-what': ['Who knows what', 'Qui sait quoi'],
   '/war/alliances': ['Alliances', 'Alliances'],
   '/cinema': ['Cinema · Markdown', 'Cinéma · Markdown'],
   '/about': ['Method', 'Méthode'],
-  '/abilities': ['Compare Nen', 'Comparer le Nen'],
+  '/abilities': ['Compare Nen', 'Nen'],
   '/characters': ['Characters', 'Personnages'],
   '/timeline': ['Timeline', 'Chronologie'],
   '/relationships': ['Relationships', 'Relations'],
@@ -145,7 +146,14 @@ ${links(DISCOVERY_ROUTES.analyses)}
 ${labels.island}
 ${tools
   .filter((tool) => !['/', '/abilities#compare', '/greed-island'].includes(tool.path))
-  .map((tool) => '- ' + markdownLink(tool[locale][0], localizedUrl(tool.path, locale)))
+  .map(
+    (tool) =>
+      '- ' +
+      markdownLink(
+        shortLabels[tool.path]?.[locale === 'fr' ? 1 : 0] ?? tool[locale][0],
+        localizedUrl(tool.path, locale),
+      ),
+  )
   .join('\n')}
 
 ${links(DISCOVERY_ROUTES.experiences)}

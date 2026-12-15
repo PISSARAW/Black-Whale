@@ -36,6 +36,8 @@ describe('llms.txt', () => {
       expect(body).toContain(`(${SITE_URL}${path}/war/who-knows-what)`)
       for (const file of ['answers.json', 'catalog.json', 'feed.xml', 'sources.md', 'graph.jsonld'])
         expect(body).toContain(SITE_URL + path + '/theories/' + file)
+      for (const route of ['/clash', '/nen-simulator'])
+        expect(body).toContain(SITE_URL + path + route)
       expect(body.length).toBeLessThan(3_000)
     },
   )

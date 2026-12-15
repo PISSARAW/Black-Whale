@@ -3,7 +3,6 @@
   import { onMount } from 'svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { link as localizedLink, locale } from '$lib/i18n'
-  import { absoluteUrl } from '$lib/seo/config'
   import { collections, trailerPath, filmPath, filmPoster, filmTrailer } from '$lib/cinema/catalog'
   import { chaptersLabel, cinemaCopy } from '$lib/cinema/copy'
   import CinemaCard from '$lib/cinema/CinemaCard.svelte'
@@ -53,7 +52,7 @@
   translateJsonLd={false}
   title={copy.heading}
   description={copy.intro}
-  image={featured ? absoluteUrl(filmPoster(featured)) : undefined}
+  card={{ app: 'cinema', result: featured?.slug }}
 />
 <svelte:head>
   <link

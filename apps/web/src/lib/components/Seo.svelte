@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { cardUrl, type AppCard } from '$lib/seo/appCard'
   import { page } from '$app/stores'
   import { DEFAULT_IMAGE, SITE_NAME, TWITTER_CARD, absoluteUrl, pageTitle } from '$lib/seo/config'
   import { locale, routePath, t } from '$lib/i18n'
@@ -10,6 +11,7 @@
     title = null,
     description = null,
     image = DEFAULT_IMAGE,
+    card,
     imageAlt = null,
     type = 'website',
     noindex = false,
@@ -21,9 +23,10 @@
     title?: string | null
     /** Falls back to the site-wide description in the active locale. */
     description?: string | null
+    card?: AppCard
     image?: string
     imageAlt?: string | null
-    type?: 'website' | 'article' | 'profile'
+    type?: 'video.other' | 'website' | 'article' | 'profile'
     noindex?: boolean
     /** A single schema.org node or a list of them, serialised into ld+json. */
     jsonLd?: unknown
@@ -31,7 +34,9 @@
     translateJsonLd?: boolean
   } = $props()
 
+  const socialImage = $derived(card ? cardUrl(card, $locale) : image)
   let resolvedTitle = $derived(pageTitle(title, $t.seo.siteTitle))
+  const alt = $derived(imageAlt ?? (card ? resolvedTitle : null))
   let resolvedDescription = $derived(description ?? $t.seo.siteDescription)
   // Query strings (spoiler filters, selected character, …) are view state, not
   // distinct documents — the canonical always points at the bare path.
@@ -80,11 +85,16 @@
   <meta property="og:type" content={type} />
   <meta property="og:title" content={resolvedTitle} />
   <meta property="og:description" content={resolvedDescription} />
-  <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={image} />
-  {#if imageAlt}
-    <meta property="og:image:alt" content={imageAlt} />
-    <meta name="twitter:image:alt" content={imageAlt} />
+  <meta property="og:url" content={canonical + (card?.query ?? '')} />
+  <meta property="og:image" content={socialImage} />
+  {#if card}
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+  {/if}
+  {#if alt}
+    <meta property="og:image:alt" content={alt} />
+    <meta name="twitter:image:alt" content={alt} />
   {/if}
   <meta property="og:locale" content={LOCALE_TAGS[$locale].openGraph} />
   {#each alternates.filter((alternate) => alternate.locale !== $locale) as alternate (alternate.locale)}
@@ -94,7 +104,7 @@
   <meta name="twitter:card" content={TWITTER_CARD} />
   <meta name="twitter:title" content={resolvedTitle} />
   <meta name="twitter:description" content={resolvedDescription} />
-  <meta name="twitter:image" content={image} />
+  <meta name="twitter:image" content={socialImage} />
 
   {#each nodes as node, nodeIndex (nodeIndex)}
     <!-- eslint-disable-next-line svelte/no-at-html-tags, no-useless-escape -->

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Seo from '$lib/components/Seo.svelte'
   import ResultShare from '$lib/components/ResultShare.svelte'
   import { scenarioQuery } from '$lib/seo/resultShare'
   import { link, locale } from '$lib/i18n'
@@ -9,9 +10,23 @@
   const fr = $derived($locale === 'fr')
   const title = $derived(fr ? 'Scénarios politiques' : 'Political scenarios')
   const signed = (n: number) => (n > 0 ? '+' + n : String(n))
+  const changed = $derived(panel?.rows.filter((row) => row.delta !== 0).length ?? 0)
+  const query = $derived(
+    panel?.model.source && data.chapter !== undefined
+      ? scenarioQuery(data.chapter, panel.model)
+      : '',
+  )
 </script>
 
-<svelte:head><title>{title} · Black Whale 01</title></svelte:head>
+<Seo
+  {title}
+  noindex
+  card={{
+    app: 'scenarios',
+    query,
+    result: query ? [data.chapter, changed, panel?.rows.length].join('.') : undefined,
+  }}
+/>
 <div class="war-desk" data-hatsu-pass>
   <header>
     <small>Black Whale 01 / {fr ? 'Guerre de succession' : 'Succession War'}</small>
@@ -110,8 +125,7 @@
           ? 'De −100 (opposition) à +100 (soutien). La référence conserve tous les liens avec une réaction de 50 %. Le scénario applique vos réglages.'
           : 'From −100 (opposition) to +100 (support). The reference keeps all links with a 50% response. The scenario uses your settings.'}
       </p>
-      {@const changed = panel.rows.filter((row) => row.delta !== 0).length}
-      {@const scenarioPath = $link('/scenarios') + scenarioQuery(data.chapter, m)}
+      {@const scenarioPath = $link('/scenarios') + query}
       {#key scenarioPath}
         <ResultShare
           path={scenarioPath}

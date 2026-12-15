@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { morenaCard } from '$lib/seo/morenaCard'
   import ModeCommand from '$lib/components/game/ModeCommand.svelte'
   import { ModeNenState } from '$lib/nen/modeState.svelte'
   /**
@@ -464,6 +465,7 @@
 </script>
 
 <Seo
+  card={morenaCard(incomingChallenge)}
   title={copy.seoTitle}
   description={copy.seoDescription}
   jsonLd={breadcrumbSchema([

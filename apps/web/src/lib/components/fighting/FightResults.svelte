@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resultQuery } from '$lib/seo/appCard'
   import ResultShare from '$lib/components/ResultShare.svelte'
   import { link } from '$lib/i18n'
   import FightSocial from './FightSocial.svelte'
@@ -135,7 +136,13 @@
         ' ' +
         fighterDefinition(state.opponent.id).name}
       <ResultShare
-        path={$link(islandDuel ? '/greed-island' : '/fighting')}
+        path={$link(islandDuel ? '/greed-island' : '/fighting') +
+          resultQuery([
+            state.player.id,
+            state.opponent.id,
+            state.roundsWon.player,
+            state.roundsWon.opponent,
+          ])}
         summary={score + ' · ' + (drawn ? title : (fr ? 'Victoire de ' : 'Winner: ') + winnerName)}
       />
       <FightSocial fighters={[state.player.id, state.opponent.id]} island={islandDuel} />{/if}

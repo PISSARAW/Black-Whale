@@ -1,3 +1,5 @@
+import { watchBeat, searchHeading, guardianWatch, type Watches } from './nenField'
+import { spatialEchoes, localResidues, activeTrails } from './nenEchoes'
 import {
   chirpTheFlock,
   crushLikeACat,
@@ -23,7 +25,6 @@ import {
   sensedBy,
   sensesFromKey,
   sensesKey,
-  sweptByVisitor,
   type BeastVoice,
   type BodyMark,
   type CastBeast,
@@ -78,6 +79,8 @@ interface BodiesContext {
 }
 
 interface CastViewOptions {
+  simulation?: () => import('./simulation/state').TourSimulationV1 | null
+  calm?: () => boolean
   ship: Ship
   readCast: () => CastPayload
   read: () => CastContext
@@ -187,7 +190,98 @@ export class TourCastView {
     const nen = this.options.readVisitor().nen
     return nen.on ? 'on' : nen.mode === 'ren' ? 'ren' : 'none'
   })
-  private swept = $derived.by(() => sweptByVisitor(this.walking, this.options.readVisitor()))
+  eventKey = $derived.by(() => {
+    const cast = this.options.readCast()
+    return JSON.stringify([
+      cast.eventId,
+      cast.chapterNumber,
+      cast.spoilerLimit,
+      cast.members.some((member) => member.evidence),
+    ])
+  })
+  enabled = $derived.by(() => !this.options.read().mangaView && !this.options.read().concert?.mode)
+  private scope = $derived.by(() =>
+    this.enabled ? this.eventKey + '|' + this.options.read().tierId : '',
+  )
+  memory = $state.raw<{ scope: string; watches: Watches }>({ scope: '', watches: {} })
+  watches = $derived(this.scope && this.memory.scope === this.scope ? this.memory.watches : {})
+  private room = $derived.by(() => this.options.read().visitorIn)
+  echoes = $derived.by(() => {
+    const { at, nen } = this.options.readVisitor()
+    if (!this.enabled || nen.mode === 'zetsu' || !nen.en) return []
+    return spatialEchoes(this.options.ship, this.walking, {
+      at,
+      spaceId: this.room,
+      radius: nen.en.radius,
+    })
+  })
+  private passengers = $state.raw<import('./nenEchoes').Echo[]>([])
+  receiveEchoes = (echoes: import('./nenEchoes').Echo[]) => {
+    this.passengers = echoes
+  }
+  contacts = $derived.by(() => {
+    const radius = this.options.readVisitor().nen.en?.radius
+    if (!radius) return []
+    return this.echoes
+      .concat(this.passengers.filter((e) => e.distance <= radius))
+      .sort((a, b) => a.distance - b.distance)
+  })
+  private swept = $derived(this.echoes.map((e) => e.id).join('|'))
+  private pulse = $state.raw<Visitor['at']>([0, 0])
+  private residues = $derived.by(() => {
+    if (!this.enabled || !this.options.readVisitor().nen.gyo) return []
+    const state = this.options.simulation?.()
+    return state
+      ? localResidues(this.options.ship, state, { room: this.room, event: this.eventKey })
+      : []
+  })
+  traces = $derived.by(() => {
+    if (!this.enabled || !this.options.readVisitor().nen.gyo) return 0
+    return this.apparitions.filter((a) => a.spaceId === this.room && a.kind === 'residue').length
+  })
+  trailContext = (object: string | null) => {
+    const state = this.options.simulation?.()
+    if (!state || !this.enabled || !this.room) return {}
+    const solid = solidById(this.options.ship, this.options.read().world, object)
+    const site = {
+      spaceId: solid?.spaceId ?? this.room,
+      at: solid?.at ?? this.options.readVisitor().at,
+      event: this.eventKey,
+    }
+    return { site, traces: activeTrails(state, { room: this.room, event: this.eventKey }) }
+  }
+  private guarded = (actor: Apparition) => {
+    if (!this.enabled || this.options.calm?.()) return actor
+    return guardianWatch(
+      actor,
+      {
+        room: this.room,
+        at: this.pulse,
+        raised: this.pressure !== 'none' || Boolean(this.swept),
+        concealed: this.hidden,
+      },
+      this.clock,
+    )
+  }
+  private alertPosts = $derived.by(() =>
+    this.posts.map((post) => {
+      const watch = this.watches[post.member.characterId]
+      if (!watch || this.options.calm?.()) return post
+      return { ...post, heading: searchHeading(post, watch, this.clock) }
+    }),
+  )
+  private remember() {
+    if (!this.scope) {
+      this.memory = { scope: '', watches: {} }
+      return
+    }
+    const visitor = this.options.readVisitor()
+    this.pulse = [...visitor.at]
+    // A remote Shu mark cannot tell a guard where its owner stands.
+    const direct = sensedBy(this.walking, visitor, (post) => auraFor(post, this.ground).nen)
+    if (!Object.keys(direct).length && !Object.keys(this.watches).length) return
+    this.memory = { scope: this.scope, watches: watchBeat(this.watches, direct, visitor.at) }
+  }
   private sensed = $derived.by(() => {
     const visitor = this.options.readVisitor()
     const { world } = this.options.read()
@@ -203,7 +297,8 @@ export class TourCastView {
   situation = $derived.by<Situation>(() => ({
     ...this.ground,
     sensedBy: sensesFromKey(this.sensed),
-    sweptBy: this.swept,
+    sweptBy: this.swept ? this.swept.split('|') : [],
+    searching: this.watches,
   }))
 
   /**
@@ -220,7 +315,8 @@ export class TourCastView {
     const { needled } = this.options.readBodies()
     const aura = mangaView?.hideCastAura ? null : auraReader(this.situation)
     return [
-      ...castApparitions(this.options.ship, this.posts, (post) => ({
+      ...this.residues,
+      ...castApparitions(this.options.ship, this.alertPosts, (post) => ({
         ...aura?.(post),
         needled: needled.has(post.member.characterId),
       })).map((actor) => convertedAppearance(actor, world.body.convertedWith)),
@@ -239,7 +335,7 @@ export class TourCastView {
             beastApparitions(this.options.ship, this.posts, {
               standing: cast.beasts,
               chapter: cast.chapterNumber,
-            }),
+            }).map(this.guarded),
             mangaView,
           )),
       // Authored references only exist while the character that justifies them
@@ -340,6 +436,7 @@ export class TourCastView {
    */
   step = (tick: number, clock = performance.now() / 1000) => {
     this.clock = clock
+    this.remember()
     const { world, visitorIn } = this.options.read()
     const cast = this.options.readCast()
     if (!visitorIn || cast.chapterNumber === null) return

@@ -135,16 +135,16 @@ export class CrowdFigures {
     })
   }
 
-  draw(person: Passenger, calm: boolean) {
+  draw(person: Passenger, calm: boolean, brace = false) {
     const { at, heading, seed, floor } = person
     const height = 0.89 + (seed % 19) / 100
     const cloth = COATS[(seed >>> 4) % COATS.length],
       skin = SKINS[(seed >>> 12) % SKINS.length]
     const pants = seed % 2 ? 0x303443 : 0x433d39
     const swing = calm ? 0 : person.stride
-    const rise = -0.04 * Math.sin(swing) ** 2
+    const rise = -0.04 * Math.sin(swing) ** 2 - (brace ? 0.1 : 0)
     this.root.position.set(at[0], floor, at[1])
-    this.root.rotation.y = heading
+    this.root.rotation.set(brace ? 0.14 : 0, heading, 0)
     this.root.scale.set(0.87 + (seed % 27) / 100, height, height)
     this.root.updateMatrix()
     this.part(this.round, { at: [0, 0.009, 0], size: [0.72, 0.013, 0.48], colour: 0x29272b })

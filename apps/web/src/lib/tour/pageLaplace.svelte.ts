@@ -55,7 +55,7 @@ function saveControllers({ hatsu, body, cast }: Controllers): () => void {
     conversation: body.conversation,
     extracted: body.extracted,
   })
-  const archive = $state.snapshot({ clock: cast.clock, secret: cast.secret })
+  const archive = $state.snapshot({ clock: cast.clock, secret: cast.secret, memory: cast.memory })
   return () => {
     Object.assign(hatsu, visitor)
     Object.assign(body, people)
@@ -156,10 +156,10 @@ interface LaplaceNenOptions extends SimulationAccess {
 
 function recordNenContacts(options: LaplaceNenOptions, action: NenTechniqueAction) {
   if (action.type !== 'EN' || action.radius === null) return
-  const [x, z] = options.position
-  for (const post of options.cast.walking)
-    if (Math.hypot(post.at[0] - x, post.at[1] - z) <= action.radius)
-      options.note({ code: 'EN_CONTACT', name: post.member.name })
+  for (const echo of options.cast.echoes) {
+    const post = options.cast.walking.find((p) => p.member.characterId === echo.id)
+    if (post) options.note({ code: 'EN_CONTACT', name: post.member.name })
+  }
 }
 
 function recordNenSimulation(
@@ -182,6 +182,9 @@ function recordNenSimulation(
     })
 }
 
+function markedObject(action: NenTechniqueAction) {
+  return action.type === 'SHU' ? action.objectId : null
+}
 export function projectLaplaceNen(
   timeline: LaplaceTimeline,
   options: LaplaceNenOptions,
@@ -206,7 +209,11 @@ export function projectLaplaceNen(
   const result = useSystemicNen(
     simulation,
     { ...applied, pressureRising },
-    { spaceId: options.spaceId, witnesses: systemicNenWitnesses(postsHere, situation) },
+    {
+      ...options.cast.trailContext(markedObject(applied.action)),
+      spaceId: options.spaceId,
+      witnesses: systemicNenWitnesses(postsHere, situation),
+    },
   )
   recordNenSimulation(timeline, options, { before: simulation, after: result.state })
   options.writeSimulation(result.state)

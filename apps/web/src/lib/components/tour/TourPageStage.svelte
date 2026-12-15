@@ -13,6 +13,8 @@
   import TourAddressCard from './TourAddressCard.svelte'
   import TourDialogueCard from './TourDialogueCard.svelte'
   import TourFrameBudget from './TourFrameBudget.svelte'
+  import TourNenField from './TourNenField.svelte'
+  import type { TourCastView } from '$lib/tour/pageCastView.svelte'
   import TourAuraReserve from './TourAuraReserve.svelte'
   import TourRouteGuide from './TourRouteGuide.svelte'
 
@@ -58,6 +60,7 @@
     > & {
       /** The visitor's aura reserve, drawn here because the scene does not own it. */
       reserve?: number
+      field?: TourCastView
     }
     overlay: OverlayProps
     /**
@@ -94,7 +97,7 @@
     concertPanel,
     route = null,
   }: Props = $props()
-  const { reserve, ...sceneProps } = $derived(scene)
+  const { reserve, field, ...sceneProps } = $derived(scene)
   let routeLockdown = $state(false)
   let gangways = $state<GangwayPresentation>('open')
 
@@ -140,6 +143,8 @@
     bind:fireGrimmel
     {gyoMode}
     {...sceneProps}
+    auraReserve={reserve}
+    receiveEchoes={field?.receiveEchoes}
     retractableGangwayOpen={!route || !routeLockdown}
     gangwayLockdown={Boolean(route && routeLockdown)}
     guidedRoute={Boolean(route)}
@@ -153,6 +158,12 @@
     </p>
   {:else if !unavailable}
     {#if reserve !== undefined}<TourAuraReserve {reserve} french={scene.french ?? false} />{/if}
+    {#if field?.enabled && !scene.reveal && scene.showNenControls !== false}<TourNenField
+        {field}
+        heading={navigation.heading}
+        radius={scene.nen?.en?.radius ?? 0}
+        gyo={gyoMode}
+      />{/if}
     <TourSceneOverlay {...overlay} tools={concertPanel} />
     <TourExamineCard {...examine} />
     <TourDialogueCard {...dialogue} />

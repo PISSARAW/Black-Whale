@@ -20,6 +20,7 @@ export interface TourNenTarget {
 }
 
 export interface PersistentNenTrace {
+  site?: import('../nenEchoes').TrailSite
   id: string
   spaceId: string
   sourceActionId: string

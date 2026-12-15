@@ -1,3 +1,4 @@
+import { imprint, type TrailSite } from '../nenEchoes'
 import type { NenTechniqueAction, NenTechniqueState } from '@black-whale/nen-engine'
 import { scheduleWorldEvent } from './events'
 import { resolveSocialAction } from './social'
@@ -31,6 +32,7 @@ export interface AppliedNenTransition {
 }
 
 export interface TourNenContext {
+  site?: TrailSite
   presences?: TourNenPresence[]
   traces?: TourNenTrace[]
   witnesses?: TourNenWitness[]
@@ -143,6 +145,7 @@ export function useSystemicNen(
     draft.player.aura = reserve
     if (context.spaceId) draft.player.spaceId = context.spaceId
     rememberObservations(draft, observations)
+    if (context.site) imprint(draft, applied, context.site)
   })
   if (!pressureRises(applied)) return { state: next, accepted: true, observations, scheduled: [] }
 

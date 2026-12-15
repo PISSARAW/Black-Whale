@@ -77,6 +77,7 @@ const GUARDED: Partial<Record<Part, number>> = { torso: 0.5, hands: 0.3, head: 0
 
 /** What has just happened in a room, as far as a body standing in it can tell. */
 export interface Situation extends Contact {
+  searching?: import('../nenField').Watches
   /** Rooms something hostile is standing in — the walk's own apparitions. */
   hostileRooms: readonly string[]
   /**
@@ -179,7 +180,11 @@ function stateFor(conduct: Conduct): NenTechniqueState<Part> {
  */
 function alarmOf(post: Post, situation: Situation) {
   const { felt, looking, menaced } = contactWith(post, situation)
-  return { looking, menaced, alarmed: felt || situation.hostileRooms.includes(post.spaceId) }
+  return {
+    looking: looking || Boolean(situation.searching?.[post.member.characterId]),
+    menaced,
+    alarmed: felt || situation.hostileRooms.includes(post.spaceId),
+  }
 }
 
 /** How an alarmed body covers itself: Ken against On, Ryu against anything else. */

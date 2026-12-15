@@ -1,3 +1,4 @@
+import { crowdEchoes, type Echo } from './nenEchoes'
 import { TourFoley, type SoundFrame } from './tourFoley'
 import type * as Three from 'three'
 import type { TierPlan } from './blueprint'
@@ -9,6 +10,7 @@ import { crowdCircuits, passengerAt, type Circuit, type Passenger } from './crow
 import { CrowdFigures } from './crowdFigures'
 
 export interface CrowdFrame {
+  field?: { radius: number; floor: number; pressure: boolean; receive?: (e: Echo[]) => void }
   sound?: Pick<SoundFrame, 'eye' | 'room' | 'heading' | 'pitch' | 'extras' | 'phase'> & {
     live: boolean
   }
@@ -23,6 +25,10 @@ export interface CrowdFrame {
 }
 
 export const crowdLimit = (tier: QualityTier) => (tier === 'low' ? 12 : 22)
+
+function braces(frame: CrowdFrame, person: Passenger) {
+  return frame.field?.pressure && person.room === frame.sound?.room?.id && person.distance < 6
+}
 
 function available(frame: CrowdFrame, id: string) {
   const { world, deck } = frame
@@ -56,8 +62,27 @@ export class CrowdView {
     this.limit = crowdLimit(tier)
   }
 
+  private sinceSweep = Infinity
+  private sweeping = false
+  private sweep(frame: CrowdFrame, passengers: Passenger[]) {
+    const field = frame.field
+    if (!field?.receive) return
+    if (!field.radius || !frame.enabled) {
+      if (this.sweeping) field.receive([])
+      this.sweeping = false
+      return
+    }
+    this.sinceSweep += frame.delta
+    if (this.sweeping && this.sinceSweep < 0.12) return
+    this.sweeping = true
+    this.sinceSweep = 0
+    field.receive(
+      crowdEchoes(passengers, { at: frame.visitor, floor: field.floor, radius: field.radius }),
+    )
+  }
   update(frame: CrowdFrame) {
     const passengers = this.paint(frame)
+    this.sweep(frame, passengers ?? [])
     if (frame.sound)
       this.foley.update({
         ...frame.sound,
@@ -82,7 +107,7 @@ export class CrowdView {
     const people = this.nearby(frame)
     if (!people.length) return
     this.figures ??= new CrowdFigures(this.THREE, this.scene, this.limit)
-    for (const person of people) this.figures.draw(person, frame.calm)
+    for (const person of people) this.figures.draw(person, frame.calm, braces(frame, person))
     this.figures.finish()
     this.count = people.length
     return people

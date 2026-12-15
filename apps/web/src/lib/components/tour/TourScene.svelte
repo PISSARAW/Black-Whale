@@ -221,6 +221,7 @@
   import { CHAIN_LINKS } from '$lib/tour/apparitionObjectView'
 
   import { HatsuSceneEffects } from '$lib/tour/HatsuSceneEffects'
+  import { turnGuardian } from '$lib/tour/nenField'
   import { NenSceneAura } from '$lib/tour/NenSceneAura'
   import { auraSightOf } from '$lib/tour/auraSight'
   import { pressTen, wasRefused } from '$lib/tour/nenPress'
@@ -283,6 +284,8 @@
     inputDisabled = false,
     movementDisabled = false,
     concert = { mode: null, playing: false },
+    auraReserve,
+    receiveEchoes,
     nenAvailability = {},
     flash = null,
     aiming = false,
@@ -1993,7 +1996,11 @@
 
           if (held.root.userData.posedGuardian) {
             held.root.position.set(held.at[0], held.y, held.at[1])
-            held.root.rotation.y = held.root.userData.heading ?? 0
+            held.root.rotation.y = turnGuardian(
+              held.root.rotation.y,
+              held.root.userData.heading ?? 0,
+              $reducedMotion ? 10 : delta,
+            )
             const wings = held.root.getObjectByName('wings')
             if (wings)
               wings.children.forEach((wing, i) => {
@@ -3653,14 +3660,7 @@
       const CRAWL_SECONDS = 4
       /** How long since a Guardian Spirit Beast last took a step, in seconds. */
       let sinceBeast = 0
-      /**
-       * The beasts work at the fish's pace, and deliberately the same one.
-       *
-       * A melt, a reel and a room filling are all the same kind of event — a
-       * thing you notice has moved on rather than a thing you watch move — and
-       * the walk already has a number for that. A second number for the same
-       * idea would be a second rule to keep.
-       */
+      // Match the pace of other ambient events.
       const BEAST_SECONDS = 2.4
       /** The room whose coin the last pickup was made on, held until stepped away from. */
       let takenCoin: string | null = null
@@ -4439,6 +4439,8 @@
         {
           nenAura.update(effectiveNen, camera, {
             ground,
+            reserve: auraReserve,
+            calm: $reducedMotion,
             seconds: now / 1000,
             depthTexture: renderTarget?.depthTexture ?? undefined,
             hideResting: !$comfort.restingAura,
@@ -4806,6 +4808,12 @@
         renderer.setScissorTest(false)
         renderer.setViewport(0, 0, width, height)
         crowd.update({
+          field: {
+            floor: ground,
+            radius: effectiveNen.en?.radius ?? 0,
+            pressure: !effectiveNen.in && (effectiveNen.on || effectiveNen.mode === 'ren'),
+            receive: receiveEchoes,
+          },
           enabled: freeCrowd && !reveal && !concertView.active && !film.showing,
           visitor: pointer,
           delta,

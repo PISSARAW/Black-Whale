@@ -1,3 +1,4 @@
+import { auraPower } from './nenField'
 import { NEN_PRESENTATION, isAuraAtRest, type NenTechniqueState } from '@black-whale/nen-engine'
 import type * as Three from 'three'
 import {
@@ -22,6 +23,8 @@ export type { NenObjectInteraction } from './auraInteraction'
 
 /** Where the walker stands and when, plus the depth buffer to read against. */
 export interface NenAuraFrame {
+  reserve?: number
+  calm?: boolean
   ground: number
   seconds: number
   depthTexture?: Three.DepthTexture
@@ -228,6 +231,7 @@ export class NenSceneAura {
   update(state: NenTechniqueState, camera: Three.PerspectiveCamera, frame: NenAuraFrame) {
     const { ground, seconds, depthTexture, autopilot } = frame
     this.#seconds = seconds
+    const intensity = auraPower(frame.reserve ?? 100, seconds, frame.calm ?? false)
     this.#root.position.copy(camera.position)
     this.#root.rotation.set(0, camera.rotation.y, 0)
 
@@ -266,7 +270,7 @@ export class NenSceneAura {
     } else if (state.on && !autopilot) {
       this.#on.visible = true
       ;(this.#on.material as Three.ShaderMaterial).uniforms.u_time.value = seconds
-      ;(this.#on.material as Three.ShaderMaterial).uniforms.u_opacity.value = 0.8
+      ;(this.#on.material as Three.ShaderMaterial).uniforms.u_opacity.value = intensity
     } else if (isFlux && !autopilot) {
       this.#flux.visible = true
       this.#fluxUniforms.u_time.value = seconds
@@ -327,7 +331,7 @@ export class NenSceneAura {
       // either of them.
       this.#ren.visible = true
       ;(this.#ren.material as Three.ShaderMaterial).uniforms.u_time.value = seconds
-      ;(this.#ren.material as Three.ShaderMaterial).uniforms.u_opacity.value = 0.8
+      ;(this.#ren.material as Three.ShaderMaterial).uniforms.u_opacity.value = intensity
     } else if (!restingHidden && !autopilot) {
       this.#ten.visible = true
       ;(this.#ten.material as Three.ShaderMaterial).uniforms.u_time.value = seconds

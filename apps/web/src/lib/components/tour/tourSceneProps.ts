@@ -102,6 +102,8 @@ export interface Props {
   inputDisabled?: boolean
   movementDisabled?: boolean
   concert?: ConcertPerformance
+  auraReserve?: number
+  receiveEchoes?: (echoes: import('$lib/tour/nenEchoes').Echo[]) => void
   /** Visible-but-disabled principles for modes that intentionally implement a subset. */
   nenAvailability?: Partial<Record<NenTechnique | 'hatsu' | 'action', boolean | string>>
   /** Controlled modes receive every accepted standard Nen action here. */

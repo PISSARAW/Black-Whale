@@ -656,7 +656,8 @@
       mangaView: visit.activeMangaView,
       concert,
     }),
-    // ADR-004: aim and holds, documented on `Contact.aimedAt` in `cast/sensing`.
+    simulation: () => simulation,
+    calm: () => $reducedMotion,
     readBodies: () => ({
       aimedAt: readingIsFelt(hatsuSession.nen) ? bodyView.aimedId : null,
       ...bodyView.castHolds,
@@ -1025,6 +1026,7 @@
       flash,
       auraColour: technique?.color ?? null,
       ...hatsuSession.scene,
+      field: castView,
       french,
       paceMultiplier:
         hatsuSession.staggeredUntil > Date.now()

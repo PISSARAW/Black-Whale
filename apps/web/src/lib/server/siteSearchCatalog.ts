@@ -1,3 +1,4 @@
+import { atlasDocuments } from '$lib/server/arabicAtlas/catalog'
 import { arabicTourPath, arabicTourTitle, arabicTourDescription } from '$lib/reading/arabicTour'
 import { citationDocuments } from './citationAnswers'
 import { mapDocuments } from './mapEditions'
@@ -180,6 +181,7 @@ async function buildSearchCatalog() {
     documents: [
       ...searchPages(),
       ...mapDocuments(),
+      ...atlasDocuments(),
       {
         id: 'page:' + arabicTourPath,
         kind: 'page',

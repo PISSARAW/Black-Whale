@@ -176,7 +176,11 @@ function compareEvidence(a: Evidence[], b: Evidence[]) {
 type Selection = { chapter: number; left: string | null; right: string | null }
 export function arena(entries: Entry[], archive: Archive, selection: Selection) {
   const cards = entries.map(describe)
-  const choices = cards.map(({ id, title }) => ({ id, title }))
+  const choices = entries.map(({ id, current }) => ({
+    id,
+    title: current.title,
+    author: current.sources[0].author,
+  }))
   const left =
     cards.find((c) => c.id === selection.left) ??
     cards.find((c) => c.id === 'beyond-no-royal-child') ??
@@ -188,12 +192,22 @@ export function arena(entries: Entry[], archive: Archive, selection: Selection) 
     .sort((a, b) => a.link.rank - b.link.rank || b.link.actors.length - a.link.actors.length)
   const selected = neighbours.find((n) => n.card.id === selection.right) ?? neighbours[0]
   const sides = [left, selected.card].map((card) => {
-    const row = historyAt(archive, entries.find((e) => e.id === card.id)!, selection.chapter)
+    const row = historyAt(
+      archive,
+      entries.find((e) => e.id === card.id)!,
+      selection.chapter,
+    )
     return {
       id: row.id,
       path: theoryPath(row.id),
       current: row.current,
       assessment: row.assessment,
+      history: row.history.map(({ chapter, score, delta, version }) => ({
+        chapter,
+        score,
+        delta,
+        version,
+      })),
       version: row.previous.length + 1,
     }
   })

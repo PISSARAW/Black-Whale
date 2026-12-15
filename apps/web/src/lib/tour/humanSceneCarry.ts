@@ -1,5 +1,6 @@
 import type { Object3D, Vector3 } from 'three'
 import type { HumanPose } from './humanAnimation'
+import { presenceMotion, type presenceProfile } from './humanPresence'
 import { createHumanLocomotion } from './humanLocomotion'
 
 export { createHumanLocomotion as createLocomotion }
@@ -22,6 +23,7 @@ interface SteppedHuman extends CarriedHuman {
   humanPose?: HumanPose
   humanHeading?: number
   /** A body worn by the camera: it is where the eyes are, never walking there. */
+  presence?: ReturnType<typeof presenceProfile>
   humanPinned?: boolean
 }
 
@@ -64,7 +66,7 @@ export function restore(held: CarriedHuman, saved: unknown): void {
 export function step(
   held: SteppedHuman,
   camera: { position: Vector3 },
-  timing: { seconds: number; delta: number },
+  timing: { seconds: number; delta: number; ambient?: boolean },
 ) {
   if (held.humanPinned) return pin(held)
   const heading =
@@ -76,6 +78,13 @@ export function step(
     { at: held.at, y: held.y, pose: held.humanPose, heading },
     timing,
   )
+  if (timing.ambient && locomotion && held.presence) {
+    locomotion.layer.presence = presenceMotion(held.presence, held.root, {
+      seconds: timing.seconds,
+      pose: locomotion.pose,
+      camera: camera.position,
+    })
+  }
   held.facing = held.root.rotation.y
   return locomotion
 }

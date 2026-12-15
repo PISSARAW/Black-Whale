@@ -7,6 +7,7 @@
  * clock — see `cast/pace.ts`.
  */
 import type { Apparition } from './apparitions'
+import { presenceProfile } from './humanPresence'
 import { pacedAt } from './cast/pace'
 
 export function shownState(seen: Apparition, seconds: number) {
@@ -21,6 +22,7 @@ export function shownState(seen: Apparition, seconds: number) {
     pair: seen.pair,
     humanPose: step?.walking ? ('walk' as const) : seen.human?.pose,
     humanHeading: seen.heading,
+    presence: presenceProfile(seen),
     humanPinned: wornByCamera(seen),
     pick: seen.pick ?? false,
   }

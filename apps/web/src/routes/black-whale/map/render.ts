@@ -1,3 +1,4 @@
+import { arabicTourLink } from '$lib/reading/arabicTour'
 import { mapEditions, type MapEdition } from '$lib/server/mapEditions'
 import { mapAlternates } from '$lib/reading/mapLanguages'
 import { absoluteUrl, SITE_NAME } from '$lib/seo/config'
@@ -120,6 +121,7 @@ export function mapHtml(map: MapPage) {
  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${metadata(map)}<style>${styles}</style></head>
  <body><header><a href="${code === 'fr' ? '/fr' : '/'}">${SITE_NAME}</a><a href="${path}.txt">TXT</a></header>
  <nav>${menu}</nav><main><h1>${esc(copy.title)}</h1><p>${esc(copy.description)}</p>
+ ${code === 'ar' ? arabicTourLink : ''}
  ${diagram(map)}
  <p>${guide ? `<a href="${guide}">${esc(copy.label)} · Black Whale 01</a> · ` : ''}${both('/ship')}</p></main>
  <footer dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · <a href="https://github.com/PISSARAW/Black-Whale">Ginks</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer></body></html>`

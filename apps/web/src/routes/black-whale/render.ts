@@ -1,3 +1,4 @@
+import { arabicTourLink } from '$lib/reading/arabicTour'
 import { mapEditions } from '$lib/server/mapEditions'
 import { guideAlternates } from '$lib/reading/guideLanguages'
 import { editions, type Guide } from '$lib/server/readingGuide'
@@ -56,6 +57,7 @@ function navigation({ edition, limit, chapters }: Guide) {
  <main><p class="kicker" dir="ltr">Hunter × Hunter / Black Whale 01</p>
  <h1>${esc(copy.title)}</h1><p class="intro">${esc(copy.description)}</p>
  <p><a href="${map.path}">${esc(map.copy.title)} · ${esc(map.copy.graph)}</a></p>
+ ${code === 'ar' ? arabicTourLink : ''}
  <form action="/spoiler-limit" method="post">
  <input type="hidden" name="redirectTo" value="${path}">
  <label>${esc(copy.limit)} <input type="number" dir="ltr" name="chapter" min="0" required value="${limit ?? chapters.at(-1)?.number ?? ''}"></label>

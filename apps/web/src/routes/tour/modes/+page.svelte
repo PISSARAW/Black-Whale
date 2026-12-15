@@ -91,6 +91,9 @@
       <a href={$link('/tour')}>{$t.nav.virtualTour}</a><span>/</span><span>{$t.nav.tourModes}</span>
     </nav>
     <h1>{$t.tour.modes.title}</h1>
+    <a href="/ar/black-whale/tour" hreflang="ar" lang="ar" dir="rtl" data-sveltekit-reload
+      >دليل الجولة ثلاثية الأبعاد بالعربية</a
+    >
     <p class="intro">{$t.tour.modes.intro}</p>
     <a href={$link(GUIDE_PATH + '#tour-modes')}>{guideLabel[$locale]}</a>
   </header>

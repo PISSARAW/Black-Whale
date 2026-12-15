@@ -1,3 +1,5 @@
+import Recommendations from './Recommendations.svelte'
+import { connections } from './links'
 import Trailer from '../../routes/cinema/[film]/trailer/+page.svelte'
 import { load as preview } from '../../routes/cinema/[film]/trailer/+page.server'
 import type { PageData as TrailerData } from '../../routes/cinema/[film]/trailer/$types'
@@ -64,6 +66,9 @@ describe('Cinema collections', () => {
           cookies: {},
         } as unknown as Parameters<typeof detail>[0])
         const html = render(Detail, { props: { data: data as FilmData } })
+        const prefix = locale === 'fr' ? '/fr' : ''
+        for (const item of connections(film))
+          expect(html.body).toContain('href="' + prefix + item.path + '"')
         expect(html.head).toContain('VideoObject')
         expect(html.body.match(/<iframe/g)).toHaveLength(1)
         if (film.slug === 'morenas-game') {
@@ -86,6 +91,8 @@ describe('Cinema collections', () => {
           expect(rendered.head).toContain(
             'rel="canonical" href="' + trailerUrl.origin + trailerUrl.pathname + '"',
           )
+          for (const item of connections(film))
+            expect(rendered.body).toContain('href="' + prefix + item.path + '"')
           expect(rendered.head).toContain('VideoObject')
           expect(rendered.body).toContain('href="' + href + '"')
           expect(rendered.body).not.toContain('/embed/' + release.film.id)
@@ -136,4 +143,20 @@ describe('Cinema collections', () => {
       expect(rss).not.toContain('silent-majority/trailer')
     }
   })
+})
+
+it('keeps the later Nen dossier out of film data and reverse recommendations until 386', async () => {
+  const url = visit('/fr/cinema/silent-majority')
+  const target = '/abilities/silent-majority'
+  for (const limit of [370, 385, 386]) {
+    const data = await detail({
+      url,
+      params: { film: 'silent-majority' },
+      cookies: { limit },
+    } as unknown as Parameters<typeof detail>[0])
+    expect(JSON.stringify(data)).toContain('/events/ch-369-')
+    expect(JSON.stringify(data).includes(target)).toBe(limit >= 386)
+    const html = render(Recommendations, { props: { target, chapter: limit } })
+    expect(html.body.includes('/fr/cinema/silent-majority')).toBe(limit >= 386)
+  }
 })

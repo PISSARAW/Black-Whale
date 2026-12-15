@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Recommendations from '$lib/cinema/Recommendations.svelte'
   import TheoryDiscussion from '$lib/components/TheoryDiscussion.svelte'
   import FollowProject from '$lib/components/FollowProject.svelte'
   import TheoryLanguages from '$lib/components/TheoryLanguages.svelte'
@@ -224,6 +225,7 @@
   </footer>
   <TheoryDiscussion posts={data.discussion} />
   <FollowProject placement="theories" />
+  <Recommendations target={data.path} chapter={data.historical ? data.chapter : undefined} />
 </article>
 
 <style>

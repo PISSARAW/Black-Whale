@@ -1,3 +1,4 @@
+import { connections } from '$lib/cinema/links'
 import { parsePathname } from '$lib/i18n/config'
 import { videoTranscript } from '$lib/cinema/transcript.server'
 import { error } from '@sveltejs/kit'
@@ -8,7 +9,8 @@ import { cinemaLimit } from '$lib/server/effectiveLimit'
 import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async ({ params, url, cookies }) => {
-  const films = readableFilms(await cinemaLimit(cookies))
+  const limit = await cinemaLimit(cookies)
+  const films = readableFilms(limit)
   const film = films.find(({ slug }) => slug === params.film)
   if (!film) error(404, 'Film not found')
 
@@ -17,6 +19,7 @@ export const load: PageServerLoad = async ({ params, url, cookies }) => {
   const primary = watchVideo(release, film, localTrailerDate())
 
   return {
+    links: connections(film, limit),
     film,
     related: films
       .filter((item) => item.slug !== film.slug)

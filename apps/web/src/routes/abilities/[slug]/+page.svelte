@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Recommendations from '$lib/cinema/Recommendations.svelte'
   import RelatedTheories from '$lib/components/RelatedTheories.svelte'
   import type { PageData } from './$types'
   import Seo from '$lib/components/Seo.svelte'
@@ -146,6 +147,7 @@
   <RelatedTheories items={data.relatedTheories} />
 
   <footer>{$t.discovery.modified(ability.modifiedAt)}</footer>
+  <Recommendations target={'/abilities/' + ability.id} />
 </article>
 
 <style>

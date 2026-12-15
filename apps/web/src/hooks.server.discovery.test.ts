@@ -54,3 +54,22 @@ describe('AI discovery logs', () => {
     ).toEqual([])
   })
 })
+
+describe('community referral attribution', () => {
+  function from(host: string, dest = 'document') {
+    return discoverySources(
+      new Request('https://exploreblackwhale.com/ship', {
+        headers: { referer: 'https://' + host + '/private?q=secret', 'sec-fetch-dest': dest },
+      }),
+    )
+  }
+  it.each(['reddit.com', 'youtube.com', 'github.com', 'fandom.com', 'tiktok.com'])(
+    'counts document requests from %s',
+    (host) => {
+      expect(from('www.' + host)).toEqual([{ sourceType: 'community', source: host }])
+      expect(from('fake' + host)).toEqual([])
+      expect(from(host + '.invalid')).toEqual([])
+      expect(from(host, 'image')).toEqual([])
+    },
+  )
+})

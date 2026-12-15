@@ -1,3 +1,4 @@
+import { escapeXml } from '$lib/seo/xml'
 import type { Locale } from '$lib/i18n/config'
 import { SITE_NAME, absoluteUrl } from '$lib/seo/config'
 
@@ -25,6 +26,7 @@ export function citation(reference: Reference, locale: Locale) {
   return {
     text: source + '\n' + label + '\n' + url,
     markdown: source + ' — [' + clean + '](' + url + ')',
+    html: escapeXml(source) + ' — <a href="' + escapeXml(url) + '">' + escapeXml(label) + '</a>',
     wiki: '<ref>' + source + ' — [' + url + ' ' + clean + ']</ref>',
   }
 }

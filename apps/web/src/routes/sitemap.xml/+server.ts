@@ -37,6 +37,7 @@ const international = new Set([...theoryRoutes(), ...profileRoutes()])
 
 const staticRoutes: SitemapEntry[] = [
   { path: '/cite', changefreq: 'weekly', priority: '0.8' },
+  { path: '/cite/links', changefreq: 'monthly', priority: '0.6' },
   ...[
     '/mysteries',
     ...comparisons.map(comparisonPath),

@@ -41,6 +41,7 @@
 | `cite` | `+page.server.ts`, `+page.svelte`, `Answers.svelte`, `answers.test.ts`, `server.test.ts` |
 | `cite/answers.json` | `+server.ts` |
 | `cite/answers.md` | `+server.ts` |
+| `cite/links` | `+page.svelte`, `resources.test.ts`, `resources.ts` |
 | `cite/scenes.csv` | `+server.ts` |
 | `clash` | `+page.server.ts`, `+page.svelte` |
 | `clash/[id]` | `+page.server.ts`, `+page.svelte` |

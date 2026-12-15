@@ -330,6 +330,10 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
       [
         markdownLink('JSON', localizedUrl('/cite/answers.json', locale)),
         markdownLink('Markdown', localizedUrl('/cite/answers.md', locale)),
+        markdownLink(
+          locale === 'fr' ? 'Partager une ressource' : 'Share a resource',
+          localizedUrl('/cite/links', locale),
+        ),
       ].join(' · '),
       citationMarkdown(locale),
       toolGuide(locale),

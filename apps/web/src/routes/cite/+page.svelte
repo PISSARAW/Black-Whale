@@ -61,6 +61,7 @@
 </svelte:head>
 <main class="voyage" data-hatsu-pass>
   <nav>
+    <a href={$localizedLink('/cite/links')}>{fr ? 'Partager une ressource' : 'Share a resource'}</a>
     <a href={$localizedLink('/chapters')}>← {fr ? 'Guide des chapitres' : 'Chapter guide'}</a><a
       href={$localizedLink('/about')}>{fr ? 'Méthode et sources' : 'Method and sources'}</a
     >

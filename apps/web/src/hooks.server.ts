@@ -35,30 +35,45 @@ const AI_REFERRERS = [
   'chat.deepseek.com',
 ] as const
 
-export function discoverySources(request: Request): Array<{
-  sourceType: 'crawler' | 'referral'
+const COMMUNITY_REFERRERS = ['reddit.com', 'youtube.com', 'github.com', 'fandom.com', 'tiktok.com']
+
+interface DiscoverySource {
+  sourceType: 'crawler' | 'referral' | 'community'
   source: string
-}> {
-  const sources: Array<{ sourceType: 'crawler' | 'referral'; source: string }> = []
+}
+
+function referral(request: Request): DiscoverySource | undefined {
+  const value = request.headers.get('referer')
+  if (!value) return
+  try {
+    const { hostname, protocol } = new URL(value)
+    if (protocol !== 'https:' && protocol !== 'http:') return
+    const matches = (domain: string) => hostname === domain || hostname.endsWith('.' + domain)
+    const ai = AI_REFERRERS.find(matches)
+    if (ai) return { sourceType: 'referral', source: ai }
+    const source = COMMUNITY_REFERRERS.find(matches)
+    if (
+      source &&
+      request.method === 'GET' &&
+      request.headers.get('sec-fetch-dest') === 'document'
+    ) {
+      return { sourceType: 'community', source }
+    }
+  } catch {
+    // Ignore malformed referrers.
+  }
+}
+
+export function discoverySources(request: Request): DiscoverySource[] {
+  const sources: DiscoverySource[] = []
   const userAgent = request.headers.get('user-agent') ?? ''
   for (const crawler of AI_CRAWLERS) {
     if (userAgent.toLowerCase().includes(crawler.toLowerCase())) {
       sources.push({ sourceType: 'crawler', source: crawler })
     }
   }
-  const referrer = request.headers.get('referer')
-  if (referrer) {
-    try {
-      const hostname = new URL(referrer).hostname.toLowerCase()
-      for (const domain of AI_REFERRERS) {
-        if (hostname === domain || hostname.endsWith(`.${domain}`)) {
-          sources.push({ sourceType: 'referral', source: domain })
-        }
-      }
-    } catch {
-      // A malformed Referer header is untrusted input, not an application error.
-    }
-  }
+  const source = referral(request)
+  if (source) sources.push(source)
   return sources
 }
 

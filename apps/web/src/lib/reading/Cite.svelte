@@ -30,7 +30,9 @@
             : 'Text · YouTube'
           : key === 'wiki'
             ? 'MediaWiki'
-            : 'Markdown'}</strong
+            : key === 'html'
+              ? 'HTML'
+              : 'Markdown'}</strong
       >
       <button type="button" onclick={() => copy(value)}
         >{copied === value ? (fr ? 'Copié' : 'Copied') : fr ? 'Copier' : 'Copy'}</button

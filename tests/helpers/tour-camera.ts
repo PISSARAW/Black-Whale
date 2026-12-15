@@ -192,3 +192,12 @@ export async function walkTour(page: Page, legs: readonly TourWalkLeg[]): Promis
 export async function readTourCameraFrames(page: Page, start = 0): Promise<TourCameraSample[]> {
   return page.evaluate((index) => window.tourCameraCapture.frames.slice(index), start)
 }
+
+/** Exercise drag controls without Chromium's pointer-lock recenter changing the starting aim. */
+export async function engageTourDrag(page: Page): Promise<void> {
+  const canvas = page.locator('#tour-stage-container canvas').first()
+  await canvas.evaluate((element) => {
+    Object.defineProperty(element, 'requestPointerLock', { value: undefined, configurable: true })
+  })
+  await engageTourCamera(page, canvas)
+}

@@ -1,0 +1,127 @@
+:root {
+  color-scheme: dark;
+  background: #091116;
+  color: #f5eee4;
+  font:
+    1rem/1.6 system-ui,
+    sans-serif;
+  --gold: #ffda90;
+  --line: #34515b;
+}
+body {
+  max-width: 62rem;
+  margin: auto;
+  padding: 1.6rem clamp(1rem, 5vw, 4rem);
+  overflow-wrap: anywhere;
+}
+header,
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+header {
+  justify-content: space-between;
+  font-weight: bold;
+}
+nav,
+footer {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 1.4rem;
+  padding-block: 1rem;
+  font-size: 0.88rem;
+  color: #c0d0d5;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+  text-decoration-color: #62757d;
+}
+a:hover,
+a[aria-current],
+summary,
+li span {
+  color: var(--gold);
+}
+h1,
+h2 {
+  font:
+    normal clamp(1.7rem, 4vw, 2.7rem)/1.2 Georgia,
+    serif;
+  text-wrap: balance;
+}
+p {
+  max-width: 44rem;
+  color: #c8d6dc;
+}
+.decks {
+  max-width: 45rem;
+  margin: 2.5rem auto;
+  display: grid;
+  gap: 0.4rem;
+}
+details {
+  border: 1px solid var(--line);
+  background: #10222b;
+  border-radius: 0.65rem;
+}
+details:nth-child(1) {
+  margin-inline: 9%;
+}
+details:nth-child(2) {
+  margin-inline: 5%;
+}
+details:nth-child(5) {
+  margin-inline: 3%;
+  border-radius: 0.7rem 0.7rem 2rem 2rem;
+}
+summary {
+  cursor: pointer;
+  padding: 0.85rem 1rem;
+  text-align: center;
+  font-weight: 600;
+}
+details[open],
+details:hover {
+  border-color: var(--gold);
+}
+details span {
+  display: block;
+  text-align: center;
+  padding-bottom: 0.9rem;
+}
+details a {
+  padding: 0.45rem 1rem;
+}
+ol {
+  padding: 0;
+}
+li {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 0.8fr;
+  text-align: center;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+li span {
+  font-size: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.2rem;
+}
+@media (max-width: 620px) {
+  li {
+    grid-template-columns: 1fr 1fr 1fr;
+    font-size: 0.92rem;
+  }
+  li a {
+    grid-column: 1/-1;
+    font-size: 0.85rem;
+  }
+  li span {
+    font-size: 0.8rem;
+  }
+}

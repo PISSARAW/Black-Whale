@@ -1,3 +1,4 @@
+import { mapLanguage } from '$lib/reading/mapLanguages'
 import { guideLanguage } from '$lib/reading/guideLanguages'
 import { warTabForPath } from '$lib/war/pages'
 import type { Reroute } from '@sveltejs/kit'
@@ -10,6 +11,7 @@ import { parsePathname } from '$lib/i18n/config'
  * the prefix survives both.
  */
 export const reroute: Reroute = ({ url }) => {
+  if (mapLanguage(url.pathname)) return '/black-whale/map'
   if (guideLanguage(url.pathname)) return '/black-whale'
   const { path } = parsePathname(url.pathname)
   // Only the named public views share the war reader. Unknown paths still return 404.

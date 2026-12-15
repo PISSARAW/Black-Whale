@@ -1,3 +1,4 @@
+import { mapAlternates, mapLanguages } from '$lib/reading/mapLanguages'
 import { comparisons, comparisonPath } from '$lib/server/theories/comparisons'
 import { FIGHTING_ROSTER } from '$lib/fighting/roster'
 import { theoryLanguages } from '$lib/seo/theoryLanguages'
@@ -115,15 +116,24 @@ const eventRoutes: SitemapEntry[] = eventCatalogue.map(({ id, modifiedAt }) => (
   lastmod: modifiedAt,
 }))
 
-const guideLinks = guideAlternates
-  .map(
-    ({ tag, path }) =>
-      `    <xhtml:link rel="alternate" hreflang="${tag}" href="${SITE_URL}${path}" />`,
-  )
-  .join('\n')
-const guideUrls = guideLanguages
-  .map(({ path }) => `  <url>\n    <loc>${SITE_URL}${path}</loc>\n${guideLinks}\n  </url>`)
-  .join('\n')
+function editionUrls(
+  languages: readonly { path: string }[],
+  alternates: readonly { tag: string; path: string }[],
+) {
+  const guideLinks = alternates
+    .map(
+      ({ tag, path }) =>
+        `    <xhtml:link rel="alternate" hreflang="${tag}" href="${SITE_URL}${path}" />`,
+    )
+    .join('\n')
+  return languages
+    .map(({ path }) => `  <url>\n    <loc>${SITE_URL}${path}</loc>\n${guideLinks}\n  </url>`)
+    .join('\n')
+}
+const guideUrls = [
+  editionUrls(guideLanguages, guideAlternates),
+  editionUrls(mapLanguages, mapAlternates),
+].join('\n')
 
 export const GET: RequestHandler = async () => {
   const cinemaRoutes = (await cinemaPaths()).map((path) => ({

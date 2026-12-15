@@ -1,3 +1,4 @@
+import { mapEditions } from '$lib/server/mapEditions'
 import { guideAlternates } from '$lib/reading/guideLanguages'
 import { editions, type Guide } from '$lib/server/readingGuide'
 import { absoluteUrl, SITE_NAME } from '$lib/seo/config'
@@ -43,6 +44,7 @@ function metadata({ edition, chapters }: Guide) {
 
 function navigation({ edition, limit, chapters }: Guide) {
   const { copy, path, code } = edition
+  const map = mapEditions.find((item) => item.code === code)!
   const menu = editions
     .map(
       (item) =>
@@ -53,6 +55,7 @@ function navigation({ edition, limit, chapters }: Guide) {
  <nav>${menu}</nav></header>
  <main><p class="kicker" dir="ltr">Hunter × Hunter / Black Whale 01</p>
  <h1>${esc(copy.title)}</h1><p class="intro">${esc(copy.description)}</p>
+ <p><a href="${map.path}">${esc(map.copy.title)} · ${esc(map.copy.graph)}</a></p>
  <form action="/spoiler-limit" method="post">
  <input type="hidden" name="redirectTo" value="${path}">
  <label>${esc(copy.limit)} <input type="number" dir="ltr" name="chapter" min="0" required value="${limit ?? chapters.at(-1)?.number ?? ''}"></label>
@@ -119,6 +122,7 @@ export function guideText({ edition: { copy, path }, chapters, people }: Guide) 
       '# ' + copy.title,
       copy.description,
       absoluteUrl(path),
+      absoluteUrl(path + '/map.txt'),
       ...entries,
       chapters.length ? '' : copy.empty,
       names ? '## ' + copy.namesLabel + '\n' + names : '',

@@ -136,6 +136,7 @@ function event(
   return {
     url: new URL('https://example.test/fr/ship?eventId=event-1'),
     cookies: {},
+    setHeaders: vi.fn(),
     parent,
   } as never
 }
@@ -216,5 +217,27 @@ describe('the localized ship page loader', () => {
       'Layout label': 'Libellé du layout',
       'The Black Whale': 'Le Black Whale',
     })
+  })
+})
+
+describe('map citations', () => {
+  it.each([
+    ['?eventId=event-1', 'departure'],
+    ['?eventId=departure', 'departure'],
+    ['?eventId=hidden', undefined],
+    ['?sequence=999', undefined],
+    ['', 'latest'],
+  ])('separates the selected event from the indexable map %s', async (query, expected) => {
+    const setHeaders = vi.fn()
+    const rows = events.map((row, i) => ({ ...row, sourceId: i === 0 ? 'departure' : 'latest' }))
+    const data = await loadLocalizedShipPage({
+      url: new URL('https://example.test/ship' + query),
+      cookies: {},
+      setHeaders,
+      parent: async () => ({ ...catalog(), events: rows }),
+    } as never)
+    expect((data as Awaited<ReturnType<typeof loadShipPage>>).citationId).toBe(expected)
+    if (query) expect(setHeaders).toHaveBeenCalledWith({ 'x-robots-tag': 'noindex, follow' })
+    else expect(setHeaders).not.toHaveBeenCalled()
   })
 })

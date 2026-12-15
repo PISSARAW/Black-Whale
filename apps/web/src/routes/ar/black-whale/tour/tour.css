@@ -1,0 +1,48 @@
+main {
+  line-height: 1.95;
+  padding-bottom: 2rem;
+}
+h1,
+h2,
+.brand {
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+}
+main p {
+  max-width: 72ch;
+}
+.start {
+  display: inline-block;
+  color: #090e11;
+  background: var(--gold);
+  padding: 0.65rem 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0.3rem;
+}
+.start:hover {
+  background: white;
+  color: #090e11;
+}
+.stops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.stops a {
+  background: #151e22;
+  text-decoration: none;
+  border: 1px solid var(--line);
+}
+.stops img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stops span {
+  display: block;
+  padding: 0.65rem;
+}
+.stops a:hover {
+  border-color: var(--gold);
+}

@@ -1,3 +1,4 @@
+import { arabicTourPath } from '$lib/reading/arabicTour'
 import { mapAlternates, mapLanguages } from '$lib/reading/mapLanguages'
 import { comparisons, comparisonPath } from '$lib/server/theories/comparisons'
 import { FIGHTING_ROSTER } from '$lib/fighting/roster'
@@ -132,6 +133,7 @@ function editionUrls(
     .join('\n')
 }
 const guideUrls = [
+  `  <url><loc>${SITE_URL}${arabicTourPath}</loc></url>`,
   editionUrls(guideLanguages, guideAlternates),
   editionUrls(mapLanguages, mapAlternates),
 ].join('\n')

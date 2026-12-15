@@ -8,16 +8,16 @@ export const credentials = new Map([
 ])
 
 function searchRequest(engine, item, key) {
-  const fr = item.locale === 'fr'
+  const country = { fr: 'FR', ar: 'SA' }[item.locale] ?? 'US'
   const region =
     engine === 'google'
-      ? { gl: fr ? 'fr' : 'us', hl: item.locale }
-      : { mkt: fr ? 'fr-FR' : 'en-US' }
+      ? { gl: country.toLowerCase(), hl: item.locale }
+      : { mkt: item.locale + '-' + country }
   const params = new URLSearchParams({ engine, api_key: key, q: item.query, ...region })
   return {
     url: 'https://serpapi.com/search.json?' + params,
     init: {},
-    service: engine + (fr ? ' FR' : ' US'),
+    service: engine + ' ' + country,
   }
 }
 
@@ -25,10 +25,12 @@ export function requestFor(provider, item, key) {
   if (!credentials.has(provider) || !key) throw Error('Missing configuration')
   if (provider === 'google' || provider === 'bing') return searchRequest(provider, item, key)
   const openai = provider === 'openai'
-  const input =
-    (item.locale === 'fr'
-      ? 'Hunter × Hunter, Black Whale. Recherche sur le Web et cite tes sources. '
-      : 'Hunter × Hunter, Black Whale. Search the web and cite your sources. ') + item.prompt
+  const instructions = {
+    fr: 'Hunter × Hunter, Black Whale. Recherche sur le Web et cite tes sources. ',
+    ar: 'ابحث على الويب وأجب بالعربية مع ذكر المصادر. ',
+    en: 'Hunter × Hunter, Black Whale. Search the web and cite your sources. ',
+  }
+  const input = (instructions[item.locale] ?? instructions.en) + item.prompt
   const body = openai
     ? {
         model: 'gpt-5-mini',

@@ -1,3 +1,4 @@
+import { arabicTourPath } from '$lib/reading/arabicTour'
 import { citationMarkdown } from './citationAnswers'
 import { mapEditions } from './mapEditions'
 import { characterAnswers } from './characterAnswers'
@@ -51,12 +52,12 @@ const copy = {
     film: 'Adapted chapters',
   },
   fr: {
-    summary: 'Moteur de recherche et base de connaissances Hunter × Hunter · Guerre de succession.',
-    scope: `Ch. ${firstChapter}–${latestDiscoveryChapter}. Manga, 3D estimée, jeux et films.`,
+    summary: 'Moteur de recherche et base de connaissances H×H · Guerre de succession.',
+    scope: `Ch. ${firstChapter}–${latestDiscoveryChapter} · 3D estimée.`,
     island:
       '[Greed Island](https://greed-island.exploreblackwhale.com/) · jeu 3D · [Cartes](https://greed-island.exploreblackwhale.com/cards)',
     indexes: 'Archives',
-    experiences: 'Projets de fans',
+    experiences: 'Projets',
     method: 'Sources',
     full: 'Catalogue (spoilers)',
     other: 'English',
@@ -78,6 +79,9 @@ function localizedUrl(path: string, locale: Locale): string {
 
 // Compact labels keep the short discovery guide below 3,000 characters.
 const shortLabels: Record<string, [string, string]> = {
+  '/clash': ['Clash', 'Clash'],
+  '/nen-simulator': ['Nen lab', 'Simu Nen'],
+  '/theories/arena': ['Arena', 'Arène'],
   '/cite': ['Answers · CSV', 'Réponses · CSV'],
   '/theories/community': ['Creators', 'Créateurs'],
   '/reconstruction': ['Routes', 'Trajets'],
@@ -147,6 +151,7 @@ ${links(DISCOVERY_ROUTES.analyses)}
 
 ## ${labels.experiences}
 
+- ${markdownLink('جولة 3D', absoluteUrl(arabicTourPath))}
 ${labels.island}
 ${tools
   .filter((tool) => !['/', '/abilities#compare', '/greed-island'].includes(tool.path))

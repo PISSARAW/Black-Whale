@@ -1,3 +1,4 @@
+import { arabicTourPath, arabicTourTitle, arabicTourDescription } from '$lib/reading/arabicTour'
 import { citationDocuments } from './citationAnswers'
 import { mapDocuments } from './mapEditions'
 import { characterAnswerDocuments } from './characterAnswers'
@@ -179,6 +180,24 @@ async function buildSearchCatalog() {
     documents: [
       ...searchPages(),
       ...mapDocuments(),
+      {
+        id: 'page:' + arabicTourPath,
+        kind: 'page',
+        chapter: null,
+        dated: true,
+        category: 'none',
+        href: arabicTourPath,
+        title: arabicTourTitle,
+        titleEn: arabicTourTitle,
+        titleFr: arabicTourTitle,
+        aliases: [
+          'جولة الحوت الأسود 3D',
+          'استكشاف سفينة بلاك ويل',
+          'سفينة القارة المظلمة ثلاثية الأبعاد',
+        ],
+        text: arabicTourDescription,
+        excerpt: arabicTourDescription,
+      },
       ...questionDocuments(),
       ...citationDocuments(),
       ...characterAnswerDocuments(),

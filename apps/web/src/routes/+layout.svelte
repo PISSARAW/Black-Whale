@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ArabicShell from '$lib/i18n/tour/ArabicShell.svelte'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import AppGrid from '$lib/search/AppGrid.svelte'
   import Analytics from '$lib/analytics/Analytics.svelte'
@@ -15,7 +16,7 @@
   import AmbientToggle from '$lib/audio/AmbientToggle.svelte'
   import LanguageSwitcher from '$lib/i18n/LanguageSwitcher.svelte'
   import SpoilerFilter from '$lib/components/SpoilerFilter.svelte'
-  import { link, locale, routePath, t } from '$lib/i18n'
+  import { arabicWalk, link, locale, routePath, t } from '$lib/i18n'
   import { cinemaCopy } from '$lib/cinema/copy'
   import { onMount, tick } from 'svelte'
   import { ambientWasEnabled, startAmbient } from '$lib/audio/ambient'
@@ -113,7 +114,8 @@
   }
 
   function handleKeydown(event: KeyboardEvent) {
-    if (event.defaultPrevented || event.repeat || !(event.metaKey || event.ctrlKey)) return
+    if ($arabicWalk || event.defaultPrevented || event.repeat || !(event.metaKey || event.ctrlKey))
+      return
     if (
       event.key.toLowerCase() !== 'k' ||
       document.querySelector('dialog:modal:not(#site-navigation-dialog)')
@@ -141,165 +143,169 @@
 <svelte:window onkeydown={handleKeydown} />
 <Analytics websiteId={data.analyticsWebsiteId} />
 
-<div class="app-shell">
-  <a class="skip-link" href="#main-content">{$t.layout.skipToContent}</a>
+{#if $arabicWalk}
+  <ArabicShell><slot /></ArabicShell>
+{:else}
+  <div class="app-shell">
+    <a class="skip-link" href="#main-content">{$t.layout.skipToContent}</a>
 
-  <header class="app-header" class:landing={$routePath === '/'} data-hatsu-pass>
-    <a href={$link('/')} class="brand" aria-label={$t.layout.brandHome}>
-      <strong>Black Whale</strong>
-    </a>
+    <header class="app-header" class:landing={$routePath === '/'} data-hatsu-pass>
+      <a href={$link('/')} class="brand" aria-label={$t.layout.brandHome}>
+        <strong>Black Whale</strong>
+      </a>
 
-    <nav class="primary-nav" aria-label={$t.layout.primaryNavigation}>
-      {#each primaryNavigation as item (item.href)}
-        <a
-          href={$link(item.href)}
-          class:active={isActive(item.href)}
-          aria-current={isActive(item.href) ? 'page' : undefined}
+      <nav class="primary-nav" aria-label={$t.layout.primaryNavigation}>
+        {#each primaryNavigation as item (item.href)}
+          <a
+            href={$link(item.href)}
+            class:active={isActive(item.href)}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        {/each}
+      </nav>
+
+      <div class="header-meta">
+        <button
+          type="button"
+          onclick={(event) => openOverlay('palette', event.currentTarget)}
+          aria-label={$t.layout.openQuickNavigation}
+          aria-haspopup="dialog"
+          aria-controls="site-navigation-dialog"
         >
-          {item.label}
-        </a>
-      {/each}
-    </nav>
+          <span>{$t.layout.quickFind}</span><kbd>⌘K</kbd>
+        </button>
+        <span class="spoiler-slot">
+          <SpoilerFilter limit={data.spoilerFilter.limit} chapters={data.spoilerFilter.chapters} />
+        </span>
+        <span class="language-slot"><LanguageSwitcher /></span>
+      </div>
 
-    <div class="header-meta">
       <button
+        bind:this={menuButton}
+        class="menu-toggle"
         type="button"
-        onclick={(event) => openOverlay('palette', event.currentTarget)}
-        aria-label={$t.layout.openQuickNavigation}
+        aria-label={$t.layout.openMenu}
+        aria-expanded={overlay === 'menu'}
         aria-haspopup="dialog"
         aria-controls="site-navigation-dialog"
+        onclick={(event) => openOverlay('menu', event.currentTarget)}
       >
-        <span>{$t.layout.quickFind}</span><kbd>⌘K</kbd>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"
+          >{#each [4, 12, 20] as x (x)}{#each [4, 12, 20] as y (y)}<circle
+                cx={x}
+                cy={y}
+                r="2"
+                fill="currentColor"
+              />{/each}{/each}</svg
+        >
       </button>
-      <span class="spoiler-slot">
-        <SpoilerFilter limit={data.spoilerFilter.limit} chapters={data.spoilerFilter.chapters} />
-      </span>
-      <span class="language-slot"><LanguageSwitcher /></span>
-    </div>
+    </header>
 
-    <button
-      bind:this={menuButton}
-      class="menu-toggle"
-      type="button"
-      aria-label={$t.layout.openMenu}
-      aria-expanded={overlay === 'menu'}
-      aria-haspopup="dialog"
-      aria-controls="site-navigation-dialog"
-      onclick={(event) => openOverlay('menu', event.currentTarget)}
+    <dialog
+      bind:this={navigationDialog}
+      id="site-navigation-dialog"
+      class:menu-overlay={overlay === 'menu'}
+      class:palette-overlay={overlay === 'palette'}
+      aria-label={overlay === 'menu' ? $t.layout.siteNavigation : $t.palette.dialogLabel}
+      data-hatsu-pass
+      oncancel={(event) => {
+        event.preventDefault()
+        closeOverlay()
+      }}
+      onclick={(event) => {
+        if (event.target === navigationDialog) closeOverlay()
+      }}
+      onkeydown={(event) => cycleNavigationFocus(event, navigationDialog)}
     >
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"
-        >{#each [4, 12, 20] as x (x)}{#each [4, 12, 20] as y (y)}<circle
-              cx={x}
-              cy={y}
-              r="2"
-              fill="currentColor"
-            />{/each}{/each}</svg
-      >
-    </button>
-  </header>
+      {#if overlay === 'menu'}
+        <div class="site-menu">
+          <div class="menu-scroll">
+            <div class="menu-heading">
+              <p>{$t.layout.menuDossier}</p>
+              <button
+                type="button"
+                class="menu-close"
+                data-navigation-initial-focus
+                aria-label={$t.layout.closeMenu}
+                onclick={() => closeOverlay()}
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
 
-  <dialog
-    bind:this={navigationDialog}
-    id="site-navigation-dialog"
-    class:menu-overlay={overlay === 'menu'}
-    class:palette-overlay={overlay === 'palette'}
-    aria-label={overlay === 'menu' ? $t.layout.siteNavigation : $t.palette.dialogLabel}
-    data-hatsu-pass
-    oncancel={(event) => {
-      event.preventDefault()
-      closeOverlay()
-    }}
-    onclick={(event) => {
-      if (event.target === navigationDialog) closeOverlay()
-    }}
-    onkeydown={(event) => cycleNavigationFocus(event, navigationDialog)}
-  >
-    {#if overlay === 'menu'}
-      <div class="site-menu">
-        <div class="menu-scroll">
-          <div class="menu-heading">
-            <p>{$t.layout.menuDossier}</p>
-            <button
-              type="button"
-              class="menu-close"
-              data-navigation-initial-focus
-              aria-label={$t.layout.closeMenu}
-              onclick={() => closeOverlay()}
-            >
-              <span aria-hidden="true">×</span>
+            <AppGrid close={() => closeOverlay(false)} />
+            <nav class="menu-primary" aria-label={$t.layout.mainSections}>
+              {#each primaryNavigation as item (item.href)}
+                <a
+                  href={$link(item.href)}
+                  class:active={isActive(item.href)}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  onclick={() => closeOverlay(false)}
+                >
+                  {item.label}
+                </a>
+              {/each}
+            </nav>
+
+            <nav class="menu-sections" aria-label={$t.layout.archiveSections}>
+              {#each secondaryNavigation as item (item.href)}
+                <a
+                  href={$link(item.href)}
+                  class:active={isActive(item.href)}
+                  onclick={() => closeOverlay(false)}
+                >
+                  <strong>{item.label}</strong>
+                </a>
+              {/each}
+            </nav>
+
+            <button class="menu-search" type="button" onclick={() => openOverlay('palette')}>
+              <span aria-hidden="true"><MangaIcon name="search" /></span>
+              <span>{$t.layout.quickFind}</span>
             </button>
-          </div>
 
-          <AppGrid close={() => closeOverlay(false)} />
-          <nav class="menu-primary" aria-label={$t.layout.mainSections}>
-            {#each primaryNavigation as item (item.href)}
-              <a
-                href={$link(item.href)}
-                class:active={isActive(item.href)}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-                onclick={() => closeOverlay(false)}
-              >
-                {item.label}
-              </a>
-            {/each}
-          </nav>
-
-          <nav class="menu-sections" aria-label={$t.layout.archiveSections}>
-            {#each secondaryNavigation as item (item.href)}
-              <a
-                href={$link(item.href)}
-                class:active={isActive(item.href)}
-                onclick={() => closeOverlay(false)}
-              >
-                <strong>{item.label}</strong>
-              </a>
-            {/each}
-          </nav>
-
-          <button class="menu-search" type="button" onclick={() => openOverlay('palette')}>
-            <span aria-hidden="true"><MangaIcon name="search" /></span>
-            <span>{$t.layout.quickFind}</span>
-          </button>
-
-          <!-- The spoiler filter rides in the drawer at every width: the header
+            <!-- The spoiler filter rides in the drawer at every width: the header
              row that carries it drops the chip on narrow desktops and is hidden
              outright on mobile, and the one control that decides what the whole
              archive shows must never be unreachable. -->
-          <div class="menu-spoiler">
-            <SpoilerFilter
-              compact
-              limit={data.spoilerFilter.limit}
-              chapters={data.spoilerFilter.chapters}
-            />
-          </div>
+            <div class="menu-spoiler">
+              <SpoilerFilter
+                compact
+                limit={data.spoilerFilter.limit}
+                chapters={data.spoilerFilter.chapters}
+              />
+            </div>
 
-          <!-- Audio settings live in the menu; the language switcher also stays
+            <!-- Audio settings live in the menu; the language switcher also stays
              reachable here when the compact header is shown. -->
-          <div class="menu-audio">
-            <AmbientToggle />
-            <LanguageSwitcher compact />
+            <div class="menu-audio">
+              <AmbientToggle />
+              <LanguageSwitcher compact />
+            </div>
           </div>
         </div>
-      </div>
-    {:else if overlay === 'palette'}
-      <CommandPalette onClose={closeOverlay} />
-    {/if}
-  </dialog>
+      {:else if overlay === 'palette'}
+        <CommandPalette onClose={closeOverlay} />
+      {/if}
+    </dialog>
 
-  <main id="main-content">
-    {#key routeTransitionKey($page.url.pathname)}
-      <div class="route-shell">
-        <slot />
-      </div>
-    {/key}
-  </main>
+    <main id="main-content">
+      {#key routeTransitionKey($page.url.pathname)}
+        <div class="route-shell">
+          <slot />
+        </div>
+      {/key}
+    </main>
 
-  <AppFooter navigation={[...primaryNavigation, ...secondaryNavigation]} />
+    <AppFooter navigation={[...primaryNavigation, ...secondaryNavigation]} />
 
-  <!-- The Hatsu layer lives at the root so its state and mechanics survive navigation. -->
-  <GlobalHatsuEffects />
-  <GlobalHatsuController />
-</div>
+    <!-- The Hatsu layer lives at the root so its state and mechanics survive navigation. -->
+    <GlobalHatsuEffects />
+    <GlobalHatsuController />
+  </div>
+{/if}
 
 <style>
   .app-shell {

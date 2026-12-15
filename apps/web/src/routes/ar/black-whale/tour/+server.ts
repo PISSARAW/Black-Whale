@@ -9,6 +9,7 @@ import { escapeXml } from '$lib/seo/xml'
 import base from '../../../black-whale/guide.css?raw'
 import styles from './tour.css?raw'
 
+const freeWalk = '/ar' + TOUR_MODE_PATHS.free
 const url = absoluteUrl(arabicTourPath)
 const stops = [
   ['tier-1-queens-corridor-port', 'ممرّ الملكات'],
@@ -18,7 +19,7 @@ const stops = [
   ['tier-5-warehouse', 'المستودع'],
 ].map(([id, label], index) => ({
   name: `الطابق ${index + 1} · ${label}`,
-  href: TOUR_MODE_PATHS.free + '&space=' + id,
+  href: freeWalk + '&space=' + id,
   image: '/photos/rooms/' + id + '.webp',
 }))
 
@@ -61,8 +62,8 @@ const html = `<!doctype html><html lang="ar" dir="rtl"><head>
 <main><p class="kicker" dir="ltr">Hunter × Hunter / Black Whale 01</p>
 <h1>جولة افتراضية داخل سفينة الحوت الأسود</h1>
 <p class="intro">${description}</p>
-<a class="start" href="${TOUR_MODE_PATHS.free}">ابدأ الجولة الحرة ثلاثية الأبعاد</a>
-<p>واجهة الجولة بالإنجليزية. يمكنك أيضًا <a href="/fr${TOUR_MODE_PATHS.free}" hreflang="fr">الدخول بالفرنسية</a>.</p>
+<a class="start" href="${freeWalk}">ابدأ الجولة الحرة ثلاثية الأبعاد</a>
+<p>الجولة بالعربية. يمكنك أيضًا <a href="${TOUR_MODE_PATHS.free}" hreflang="en">الدخول بالإنجليزية</a> أو <a href="/fr${TOUR_MODE_PATHS.free}" hreflang="fr">الدخول بالفرنسية</a>.</p>
 <h2>من أين تريد أن تبدأ؟</h2>
 <p>اختر صورة للدخول مباشرة إلى المكان. جرّب الانتقال من ممرّ الملكات إلى المستودع لتقارن بين المساحات المخصّصة للعائلة الملكية وتلك المخصّصة للبضائع.</p>
 <div class="stops">${cards}</div>

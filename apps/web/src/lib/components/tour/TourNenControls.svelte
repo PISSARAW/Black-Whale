@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { arabicWalk } from '$lib/i18n'
+  import { controls, refusals, nenNames } from '$lib/i18n/tour/nen'
   import type { NenTechnique, NenTechniqueAction, NenTechniqueState } from '@black-whale/nen-engine'
   import { ryuDistribution, type NenBodyZone } from '$lib/nen/controls'
   import { nenControlText, nenRefusalText } from '$lib/tour/nenText'
@@ -56,7 +58,7 @@
     availability[technique] !== false && typeof availability[technique] !== 'string'
   const reasonText = (reason: string) => {
     if (!isNenRefusalCode(reason)) return reason
-    return nenRefusalText(reason, french)
+    return $arabicWalk ? refusals[reason] : nenRefusalText(reason, french)
   }
   const reason = (technique: NenTechnique | 'hatsu' | 'action') =>
     typeof availability[technique] === 'string'
@@ -66,7 +68,7 @@
     nenState.mode === 'zetsu' ? !hatsuAllowedInZetsu : hatsuRequiresZetsu
   const toggle = (type: 'IN' | 'GYO' | 'KEN') =>
     onAction({ type, on: !nenState[type.toLowerCase() as 'in' | 'gyo' | 'ken'] })
-  const words = $derived(nenControlText(french))
+  const words = $derived($arabicWalk ? controls : nenControlText(french))
 </script>
 
 <aside class="pointer-events-auto absolute left-3 top-52 z-20 text-[10px] text-[#FFFFF0]">
@@ -75,7 +77,11 @@
     onclick={() => (open = !open)}
     aria-expanded={open}
     class="min-h-11 min-w-11 rounded border border-[#8ecae6]/50 bg-[#050505]/90 px-2 py-1 uppercase tracking-widest text-[#8ecae6]"
-    >Nen · {nenState.on ? 'on' : nenState.mode}</button
+    >{$arabicWalk ? 'نين' : 'Nen'} · {$arabicWalk
+      ? nenNames[nenState.on ? 'on' : nenState.mode]
+      : nenState.on
+        ? 'on'
+        : nenState.mode}</button
   >
   {#if open}
     <div
@@ -90,19 +96,20 @@
               ? words.hideRest
               : undefined)}
         class:active={awakened && nenState.mode === 'ten' && restingAuraShown}
-        onclick={() => (onTen ? onTen() : onAction({ type: 'TEN' }))}>Ten</button
+        onclick={() => (onTen ? onTen() : onAction({ type: 'TEN' }))}
+        >{$arabicWalk ? nenNames.ten : 'Ten'}</button
       >
       <button
         disabled={!enabled('ren')}
         title={reason('ren')}
         class:active={nenState.mode === 'ren'}
-        onclick={() => onAction({ type: 'REN' })}>Ren</button
+        onclick={() => onAction({ type: 'REN' })}>{$arabicWalk ? nenNames.ren : 'Ren'}</button
       >
       <button
         disabled={!enabled('zetsu')}
         title={reason('zetsu')}
         class:active={nenState.mode === 'zetsu'}
-        onclick={() => onAction({ type: 'ZETSU' })}>Zetsu</button
+        onclick={() => onAction({ type: 'ZETSU' })}>{$arabicWalk ? nenNames.zetsu : 'Zetsu'}</button
       >
       <button
         disabled={!enabled('on')}
@@ -113,25 +120,26 @@
             type: 'ON',
             on: !nenState.on,
             distribution: { hands: 0.45, torso: 0.35, feet: 0.2 },
-          })}>On</button
+          })}>{$arabicWalk ? nenNames.on : 'On'}</button
       >
       <button
         disabled={!enabled('gyo')}
         title={reason('gyo')}
         class:active={nenState.gyo}
-        onclick={() => toggle('GYO')}>Gyo</button
+        onclick={() => toggle('GYO')}>{$arabicWalk ? nenNames.gyo : 'Gyo'}</button
       >
       <button
         disabled={!enabled('in')}
         title={reason('in')}
         class:active={nenState.in}
-        onclick={() => toggle('IN')}>In</button
+        onclick={() => toggle('IN')}>{$arabicWalk ? nenNames.in : 'In'}</button
       >
       <button
         disabled={!enabled('en')}
         title={reason('en')}
         class:active={nenState.en !== null}
-        onclick={() => onAction({ type: 'EN', radius: nenState.en ? null : enRadius })}>En</button
+        onclick={() => onAction({ type: 'EN', radius: nenState.en ? null : enRadius })}
+        >{$arabicWalk ? nenNames.en : 'En'}</button
       >
       <label class="col-span-2 grid grid-cols-[auto_1fr_auto] items-center gap-2">
         {words.radius}
@@ -145,13 +153,13 @@
           disabled={!enabled('en')}
           oninput={(event) => onEnRadius?.(Number(event.currentTarget.value))}
         />
-        <span>{enRadius} m</span>
+        <span>{enRadius} {$arabicWalk ? 'م' : 'm'}</span>
       </label>
       <button
         disabled={!enabled('ken')}
         title={reason('ken')}
         class:active={nenState.ken}
-        onclick={() => toggle('KEN')}>Ken</button
+        onclick={() => toggle('KEN')}>{$arabicWalk ? nenNames.ken : 'Ken'}</button
       >
       {#each [['head', `1 ${words.zones.head}`], ['torso', `2 ${words.zones.torso}`], ['hands', `3 ${words.zones.hands}`], ['feet', `4 ${words.zones.feet}`]] as zone (zone[0])}
         <button
@@ -167,10 +175,11 @@
         class:active={nenState.ko === selectedZone}
         onclick={() =>
           onAction({ type: 'KO', zone: nenState.ko === selectedZone ? null : selectedZone })}
-        >Ko · {words.zones[selectedZone]}</button
+        >{$arabicWalk ? nenNames.ko : 'Ko'} · {words.zones[selectedZone]}</button
       >
       <label class="col-span-2 grid grid-cols-[auto_1fr_auto] items-center gap-2"
-        >Ryu <input
+        >{$arabicWalk ? nenNames.ryu : 'Ryu'}
+        <input
           type="range"
           min="10"
           max="90"
@@ -195,7 +204,7 @@
             type: 'SHU',
             objectId: aimedObjectId,
             on: !nenState.shu.includes(aimedObjectId),
-          })}>Shu</button
+          })}>{$arabicWalk ? nenNames.shu : 'Shu'}</button
       >
       <button
         class="col-span-2"
@@ -208,7 +217,7 @@
               : nenState.mode === 'zetsu' && !hatsuAllowedInZetsu
                 ? words.zetsuCloses
                 : undefined)}
-        onclick={() => onHatsu?.()}>Hatsu</button
+        onclick={() => onHatsu?.()}>{$arabicWalk ? nenNames.hatsu : 'Hatsu'}</button
       >
       <button
         class="col-span-3"

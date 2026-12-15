@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { shortcutKey } from '$lib/tour/shortcutKey'
+
+  import { concertLabels } from '$lib/i18n/tour/concert'
+  import { arabicWalk } from '$lib/i18n'
   import TourConcertAudience from './TourConcertAudience.svelte'
   import { onDestroy, onMount, tick, untrack } from 'svelte'
   import { goto } from '$app/navigation'
@@ -46,6 +50,7 @@
   let restore: PlayerConcertRestore | null = null
   let playRequest = 0
   let transition: ReturnType<typeof setTimeout> | null = null
+  const concertCopy = $derived(concertLabels[$arabicWalk ? 'ar' : $locale])
   const french = $derived($locale === 'fr')
   const inHall = $derived(CONCERT_ROOMS.some((id) => id === navigation.currentSpace?.id))
   const stage = $derived(ship.structures.find(({ id }) => id === 'tier-1-banquet-hall-stage')!)
@@ -102,7 +107,7 @@
     const ensemble = concertEnsemble
     performance = { mode, playing: false, phase: 'bow', presentation, ensemble }
     remaining = MELODY_CONCERT.durationSeconds
-    message = french ? 'Melody salue le roi…' : 'Melody bows to the King…'
+    message = concertCopy.bow
     if (filming) {
       queueFilm(performance)
       return
@@ -110,7 +115,7 @@
     transition = setTimeout(() => {
       if (request !== playRequest) return
       transition = null
-      message = french ? 'Préparation du concert…' : 'Preparing the concert…'
+      message = concertCopy.preparing
       silence = startMelodyConcert({
         onStarted: () => {
           if (request !== playRequest) return
@@ -133,7 +138,7 @@
           if (timer) clearInterval(timer)
           timer = null
           performance = { mode, playing: false, phase: 'release', presentation, ensemble }
-          message = french ? 'Melody abaisse sa flûte.' : 'Melody lowers her flute.'
+          message = concertCopy.ended
           transition = setTimeout(() => {
             transition = null
             if (request === playRequest) stop()
@@ -142,7 +147,7 @@
         onError: () => {
           if (request !== playRequest) return
           stop()
-          message = french ? 'La lecture audio a échoué.' : 'Audio playback failed.'
+          message = concertCopy.audioError
         },
       })
     }, 700)
@@ -191,9 +196,7 @@
 
   function isConcertShortcut(event: KeyboardEvent): boolean {
     return (
-      event.key.toLowerCase() === 'j' &&
-      !hasShortcutModifier(event) &&
-      !isEditableTarget(event.target)
+      shortcutKey(event) === 'j' && !hasShortcutModifier(event) && !isEditableTarget(event.target)
     )
   }
 
@@ -221,7 +224,7 @@
       await tick()
       play('melody', 'manga')
     } catch {
-      message = french ? 'Impossible de préparer le concert.' : 'Could not prepare the concert.'
+      message = concertCopy.failed
     }
   }
 
@@ -229,9 +232,7 @@
     stop()
     const profile = HATSU_PROFILES.find(({ kind }) => kind === 'melody')!
     if (!activateHatsu(profile)) {
-      message = french
-        ? 'Le hatsu de Melody est actuellement indisponible.'
-        : 'Melody’s Hatsu is currently unavailable.'
+      message = concertCopy.unavailable
       return
     }
     await tick()
@@ -262,46 +263,34 @@
     <TourConcertAudience {french} />
   {/if}
   <details class="concert" data-hatsu-pass open>
-    <summary>{french ? 'Concert de Melody' : 'Melody’s concert'} <span>ch. 383</span></summary>
+    <summary
+      >{concertCopy.heading}
+      <span>{$arabicWalk ? 'الفصل 383' : 'ch. 383'}</span></summary
+    >
     <div class="concert-body">
       {#if performance.playing}
         <div class="playing">
-          <span
-            >{performance.mode === 'self'
-              ? french
-                ? 'Ton concert'
-                : 'Your concert'
-              : french
-                ? 'Melody joue'
-                : 'Melody is playing'}</span
-          >
-          <output role="timer" aria-label={french ? 'Temps restant' : 'Time remaining'}
-            >{clock}</output
-          >
+          <span>{performance.mode === 'self' ? concertCopy.own : concertCopy.playing}</span>
+          <output role="timer" aria-label={concertCopy.remaining}>{clock}</output>
         </div>
         <p>
-          {french
-            ? 'Promène-toi dans le paysage fleuri : la vision couvre toute la salle, jusqu’au bout de service.'
-            : 'Walk through the flowered landscape: the vision fills the entire hall, including the service end.'}
+          {concertCopy.landscape}
         </p>
         <button type="button" class="stop" onclick={() => stop()} aria-keyshortcuts="J"
-          >{french ? 'Arrêter le concert' : 'Stop the concert'} <kbd>J</kbd></button
+          >{concertCopy.stop}
+          <kbd>J</kbd></button
         >
         {#if performance.presentation === 'manga'}
-          <button type="button" onclick={recenterMangaView}
-            >{french ? 'Recentrer comme le manga' : 'Restore manga framing'}</button
-          >
+          <button type="button" onclick={recenterMangaView}>{concertCopy.reset}</button>
         {/if}
       {:else if transitioning}
         <p role="status">{message}</p>
         <button type="button" class="stop" onclick={() => stop()} aria-keyshortcuts="J"
-          >{french ? 'Annuler' : 'Cancel'} <kbd>J</kbd></button
+          >{concertCopy.cancel} <kbd>J</kbd></button
         >
       {:else}
         <p>
-          {french
-            ? 'Écoute son solo ou prends sa flûte. Les deux escaliers donnent accès à la scène.'
-            : 'Listen to her solo or take her flute. Both staircases lead onto the stage.'}
+          {concertCopy.intro}
         </p>
         <div class="actions">
           <button
@@ -310,30 +299,23 @@
             onclick={playFree}
             disabled={locked}
             aria-keyshortcuts="J"
-            title={french
-              ? 'Lancer la performance de Melody en visite libre'
-              : 'Play Melody’s performance with free navigation'}
-            >{french ? 'Faire jouer Melody · 3 min' : 'Play Melody · 3 min'} <kbd>J</kbd></button
+            title={concertCopy.free}>{concertCopy.play} <kbd>J</kbd></button
           >
           <button type="button" onclick={requestConcert} disabled={locked}
-            >{french ? 'Demander le concert' : 'Request the concert'}</button
+            >{concertCopy.request}</button
           >
-          <button type="button" onclick={takeStage}
-            >{french ? 'Faire mon concert' : 'Perform my concert'}</button
-          >
+          <button type="button" onclick={takeStage}>{concertCopy.perform}</button>
         </div>
         {#if onStage && $activeHatsu?.kind === 'melody'}
           <button type="button" class="play" onclick={() => play('self')} disabled={!allowed}
-            >{french ? 'Jouer de la flûte · 3 min' : 'Play the flute · 3 min'}</button
+            >{concertCopy.flute}</button
           >
           {#if !allowed}<p>
-              {french ? 'Passe en Ten pour utiliser le hatsu.' : 'Enter Ten to use the Hatsu.'}
+              {concertCopy.ten}
             </p>{/if}
         {/if}
         {#if locked}<p>
-            {french
-              ? 'Le chapitre 383 dépasse ta limite de lecture.'
-              : 'Chapter 383 is beyond your reading limit.'}
+            {concertCopy.limit}
           </p>{/if}
       {/if}
       {#if message && !transitioning}<p role="status">{message}</p>{/if}

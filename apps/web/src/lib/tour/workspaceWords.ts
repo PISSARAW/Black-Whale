@@ -1,7 +1,39 @@
 import { derived } from 'svelte/store'
-import { locale } from '$lib/i18n'
+import { arabicWalk, locale } from '$lib/i18n'
 
 const words = {
+  ar: {
+    navigation: 'التنقل في الجولة',
+    hint: 'تجوّل بحرية وافتح المخطط لاختيار وجهتك التالية.',
+    about: 'عن الجولة',
+    options: 'الخيارات',
+    close: 'إغلاق',
+    places: 'الأماكن',
+    settings: 'الراحة',
+    help: 'التحكم',
+    sources: 'المصادر',
+    plans: 'المخططات',
+    level: 'المستوى المعروض',
+    decks: 'الطوابق',
+    interiors: 'المساحات الداخلية',
+    mapHint: 'اختر مستوى ثم اضغط على غرفة للانتقال إليها.',
+    rooms: 'غرف هذا المستوى',
+    searchRooms: 'تصفية الغرف…',
+    noRooms: 'لا توجد غرفة مطابقة.',
+    current: 'أنت هنا',
+    returnToPosition: 'موقعي',
+    zoomIn: 'تكبير',
+    zoomOut: 'تصغير',
+    reset: 'إظهار المخطط كاملًا',
+    mapControls: 'حجم المخطط',
+    panControls: 'تحريك المخطط',
+    panLeft: 'نحو اليسار',
+    panRight: 'نحو اليمين',
+    panUp: 'إلى أعلى',
+    panDown: 'إلى أسفل',
+    tools: 'أدوات العرض',
+    shortcuts: 'اختصارات التحكم',
+  },
   en: {
     navigation: 'Visit navigation',
     hint: 'Explore freely. Open the plan to find your next destination.',
@@ -68,4 +100,7 @@ const words = {
   },
 }
 
-export const tourWords = derived(locale, (language) => words[language])
+export const tourWords = derived(
+  [locale, arabicWalk],
+  ([language, ar]) => words[ar ? 'ar' : language],
+)

@@ -26,7 +26,8 @@
     onSelectPlan?: (space: Space) => void
   }
 
-  import { locale } from '$lib/i18n'
+  import { arabicName } from '$lib/i18n/tour/names'
+  import { arabicWalk, locale } from '$lib/i18n'
   import { t } from '$lib/i18n'
 
   let {
@@ -41,7 +42,7 @@
     crossings = [],
     nameOf = (entity: Space | { name: string; nameFr: string } | undefined) => {
       if (!entity) return ''
-      return $locale === 'fr' ? entity.nameFr : entity.name
+      return $arabicWalk ? arabicName(entity.name) : $locale === 'fr' ? entity.nameFr : entity.name
     },
     crossingLabel = () => '',
     selectLabel = (room: string) => room,
@@ -52,7 +53,8 @@
   let open = $state(false)
 
   const french = $derived($locale === 'fr')
-  const tierName = (tier: { name: string; nameFr: string }) => (french ? tier.nameFr : tier.name)
+  const tierName = (tier: { name: string; nameFr: string }) =>
+    $arabicWalk ? arabicName(tier.name) : french ? tier.nameFr : tier.name
   const label = $derived($t.tour.minimap(tierName(plan.tier)))
 </script>
 

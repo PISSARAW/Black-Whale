@@ -162,6 +162,7 @@ export const GET: RequestHandler = async () => {
             tag: LOCALE_TAGS[locale].html,
             path: localizePath(path, locale),
           }))
+      if (path === '/tour') pages.push({ tag: 'ar', path: '/ar/tour' })
       const links = translated ? [...pages, { tag: 'x-default', path }] : pages
       const alternates = links
         .map(

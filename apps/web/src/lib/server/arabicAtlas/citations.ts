@@ -1,3 +1,4 @@
+import { alternateQuestions, variants } from './variants'
 import type { RequestHandler } from '@sveltejs/kit'
 import { arabicTourPath, arabicTourTitle } from '$lib/reading/arabicTour'
 import { catalogueUrl, licenceUrl } from '$lib/reading/citation'
@@ -26,6 +27,7 @@ function citation(entry: Entry) {
   return {
     id: entry.id,
     question: entry.question,
+    alternateQuestions: alternateQuestions(entry.id),
     answer: entry.answer,
     cite: absoluteUrl(faqPath + '#' + entry.id),
     related: absoluteUrl(entry.link),
@@ -64,6 +66,7 @@ function index(limit?: number) {
     '',
     '## الإجابات والمراجع',
     '- ' + link(faqTitle, faqPath),
+    ...variants.map((v) => '- ' + link(v.query, faqPath + '#' + v.id)),
     '- ' + link('الأسئلة مع روابط الاقتباس بصيغة Markdown', markdownPath),
     '- ' + link('بيانات الإجابات بصيغة JSON', jsonPath),
     '- ' + link('سجلّ مصادر الغرف بالإنجليزية', '/tour/sources#rooms'),

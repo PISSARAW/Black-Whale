@@ -1,4 +1,4 @@
-import { arabicTour } from './arabic-tour.mjs'
+import { arabicTour, arabicVariants } from './arabic-tour.mjs'
 import { latest, panel, site } from './catalog.mjs'
 
 function targets(data, locale) {
@@ -65,6 +65,7 @@ function targets(data, locale) {
 
 export async function campaign(mode, fetcher) {
   if (mode === 'arabic-tour') return arabicTour
+  if (mode === 'arabic-variants') return arabicVariants
   if (!mode || mode === 'questions') return panel
   if (!['theories', 'all'].includes(mode)) throw Error('Unknown visibility panel')
   const [fr, en] = await Promise.all(

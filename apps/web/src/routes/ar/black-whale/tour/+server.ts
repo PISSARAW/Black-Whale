@@ -1,3 +1,4 @@
+import { dialectLinks, shipNames } from '$lib/server/arabicAtlas/variants'
 import { alternateLinks, citeLinks, overview } from '$lib/server/arabicAtlas/citations'
 import { galleryPath, galleryTitle } from '$lib/server/arabicAtlas/media'
 import { faqPath } from '$lib/server/arabicAtlas/questions'
@@ -40,7 +41,7 @@ const schema = (limit: number) => ({
     '@type': 'WebApplication',
     '@id': absoluteUrl(freeWalk) + '#tour',
     name: SITE_NAME,
-    alternateName: ['جولة الحوت الأسود', 'جولة بلاك ويل', 'Black Whale 01 3D Tour'],
+    alternateName: ['Black Whale 01 3D Tour', ...shipNames.map((name) => 'جولة ' + name)],
     description: overview,
     url: absoluteUrl(freeWalk),
     inLanguage: 'ar',
@@ -101,6 +102,7 @@ ${
 <p>هذه نسخة ثلاثية الأبعاد غير رسمية من صنع المعجبين لسفينة القارة المظلمة في أرك حرب الخلافة. تستند إلى مخططات المانغا ولوحاتها، وبعض التفاصيل اجتهاد لتوصيل الأماكن ببعضها. اضغط على <bdi>L</bdi> لعرض الأدلة أو راجع <a href="/tour/sources" hreflang="en">مصادر إعادة البناء</a>.</p>
 <h2>هل تحتوي الجولة على حرق للأحداث؟</h2>
 <p>قد تكشف الجولة تفاصيل من فصول لاحقة. لتجنّب الحرق، اضبط حدّ القراءة في <a href="/ar/black-whale">دليل الرحلة بالعربية</a> حتى الفصل الذي وصلت إليه.</p>
+${dialectLinks()}
 ${citeLinks}</main><footer dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · Explore Black Whale</footer></body></html>`
 
 export function GET(event?: { cookies: Cookies }) {

@@ -1,3 +1,4 @@
+import { alternateQuestions } from './variants'
 import { arabicTourPath } from '$lib/reading/arabicTour'
 import type { SearchDocument } from '../siteSearchRanking'
 import { tiers, type Stop } from './catalog'
@@ -176,6 +177,7 @@ export function faqDocuments(): SearchDocument[] {
       dated: true,
       category: 'none',
       href: faqPath + '#' + id,
+      aliases: alternateQuestions(id),
       title: question,
       titleEn: question,
       titleFr: question,

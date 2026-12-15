@@ -204,6 +204,7 @@ export interface Props {
    * a hand of cards on a table — hands its own list in here and gets the same
    * treatment: built once, keyed on `id`, moved rather than rebuilt.
    */
+  freeCrowd?: boolean
   extras?: Apparition[]
   landingActors?: (tierId: string, spaceId: string) => Apparition[]
   /** Moving solids supplied by a game layered over the walk. */

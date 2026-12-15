@@ -1098,6 +1098,7 @@
         mapHref: $link(fallback?.mapHref ?? '/ship'),
         onOpenPlan: () => (chrome.planOpen = true),
       },
+      freeCrowd: tourMode === 'FREE_LIFE' && !visit.activeMangaView && !grimmelPractice,
       extras: [
         ...[
           ...castView.apparitions.filter(
@@ -1116,8 +1117,7 @@
         ...diningVisitActors(ship, tierId, tourMode),
       ],
       roomOccupancy: castView.occupancy,
-      // Taking hold of a beast is the one thing §2.4 lets one do: it answers,
-      // and nothing else in the ship changes.
+      // Only a beast can answer here.
       onPick: (id) => {
         castView.speak(id)
         laplace.gesture()

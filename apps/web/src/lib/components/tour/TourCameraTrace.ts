@@ -11,6 +11,7 @@ export const TOUR_CAMERA_TRACE_ATTRIBUTE = 'data-observe-tour-camera'
 export const TOUR_CAMERA_FRAME_EVENT = 'tour-camera-frame'
 
 interface TourFrameContext {
+  crowdCount?: number
   tierId: string
   spaceId: string | null
   ground: number

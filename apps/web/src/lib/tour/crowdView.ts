@@ -1,0 +1,97 @@
+import type * as Three from 'three'
+import type { TierPlan } from './blueprint'
+import type { TourWorld } from './hatsu'
+import type { QualityTier } from './quality'
+import type { BuiltTierView } from './TierView'
+import type { Vec2 } from './types'
+import { crowdCircuits, passengerAt, type Circuit, type Passenger } from './crowdFlow'
+import { CrowdFigures } from './crowdFigures'
+
+export interface CrowdFrame {
+  enabled: boolean
+  visitor: Vec2
+  delta: number
+  calm: boolean
+  plan: TierPlan
+  deck: BuiltTierView | null
+  world: Pick<TourWorld, 'emptied' | 'shut' | 'isolated'>
+  actors: Record<string, { root: Three.Group } | undefined>
+}
+
+export const crowdLimit = (tier: QualityTier) => (tier === 'low' ? 12 : 22)
+
+function available(frame: CrowdFrame, id: string) {
+  const { world, deck } = frame
+  if (world.emptied.includes(id) || world.shut.includes(id) || world.isolated?.spaceId === id)
+    return false
+  return !!deck?.rooms.some((r) => r.spaceId === id && r.mesh.visible)
+}
+
+function overlaps(person: Passenger, bodies: Three.Vector3[]) {
+  return bodies.some(
+    (p) =>
+      Math.abs(p.y - person.floor) < 2 && Math.hypot(person.at[0] - p.x, person.at[1] - p.z) < 0.86,
+  )
+}
+
+/** Ambient extras never enter the canonical cast, targeting or navigation graph. */
+export class CrowdView {
+  private paths: Circuit[] = []
+  private plan?: TierPlan
+  private seconds = 0
+  private figures?: CrowdFigures
+  private limit: number
+  count = 0
+
+  constructor(
+    private THREE: typeof Three,
+    private scene: Three.Scene,
+    tier: QualityTier,
+  ) {
+    this.limit = crowdLimit(tier)
+  }
+
+  update(frame: CrowdFrame) {
+    this.figures?.clear()
+    this.count = 0
+    if (!frame.enabled) return
+    if (frame.plan !== this.plan) {
+      this.plan = frame.plan
+      this.paths = crowdCircuits(frame.plan)
+    }
+    if (!this.paths.length) return
+    if (!frame.calm) this.seconds += Math.max(0, frame.delta)
+    const people = this.nearby(frame)
+    if (!people.length) return
+    this.figures ??= new CrowdFigures(this.THREE, this.scene, this.limit)
+    for (const person of people) this.figures.draw(person, frame.calm)
+    this.figures.finish()
+    this.count = people.length
+  }
+
+  private nearby(frame: CrowdFrame) {
+    const people: Passenger[] = []
+    const bodies: Three.Vector3[] = []
+    for (const actor of Object.values(frame.actors)) {
+      if (actor?.root.visible) bodies.push(actor.root.position)
+    }
+    const step = { seconds: this.seconds, visitor: frame.visitor }
+    for (const path of this.paths) {
+      if (!available(frame, path.spaceId)) continue
+      for (let i = 0; i < path.count; i++) {
+        const person = passengerAt(path, i, step)
+        if (person.distance < 0.7 || person.distance > 38 || overlaps(person, bodies)) continue
+        people.push(person)
+      }
+    }
+    return people.sort((a, b) => a.distance - b.distance).slice(0, this.limit)
+  }
+
+  dispose() {
+    this.figures?.dispose()
+    this.figures = undefined
+    this.paths = []
+    this.plan = undefined
+    this.count = 0
+  }
+}

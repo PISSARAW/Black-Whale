@@ -34,6 +34,7 @@
 | `cinema/[film]/source.md` | `+server.ts` |
 | `cinema/[film]/trailer` | `+page.server.ts`, `+page.svelte` |
 | `cinema/[film]/trailer/source.md` | `+server.ts` |
+| `cinema/guides/[guide]` | `+page.server.ts`, `+page.svelte` |
 | `cinema/subtitles/niveau-zero.en.vtt` | `+server.ts` |
 | `cinema/subtitles/niveau-zero.fr.vtt` | `+server.ts` |
 | `cite` | `+page.server.ts`, `+page.svelte`, `server.test.ts` |

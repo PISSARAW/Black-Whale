@@ -1,3 +1,4 @@
+import { cinemaGuides, guidePath } from '$lib/cinema/guides'
 import { comparisons, comparisonPath } from './theories/comparisons'
 import { tools } from '$lib/guide/tools'
 import { journeyIndex } from './journeys'
@@ -286,13 +287,16 @@ function questionSection(locale: Locale) {
 }
 
 function filmSection(locale: Locale): string {
+  const guides = cinemaGuides.map(
+    (item) => '- ' + markdownLink(item[locale].title, localizedUrl(guidePath(item.slug), locale)),
+  )
   const entries = FILMS.map((film) => {
     const { title, synopsis } = film.copy[locale]
     const reference = film.chapters ? ` · ${copy[locale].film} — ${film.chapters.join('–')}` : ''
     const page = localizedUrl(filmPath(film), locale)
     return `- ${markdownLink(title, page)} · ${synopsis}${reference} · ${markdownLink('Markdown', page + '/source.md')}`
   })
-  return `## ${copy[locale].films}\n\n${entries.join('\n')}`
+  return `## ${copy[locale].films}\n\n${[...guides, ...entries].join('\n')}`
 }
 
 // Build each representation once per process; serving it needs neither database nor rendering.

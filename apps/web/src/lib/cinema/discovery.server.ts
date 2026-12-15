@@ -1,3 +1,4 @@
+import { cinemaGuides, guidePath } from '$lib/cinema/guides'
 import { FILMS, filmPath, type Film } from './catalog'
 import { cinemaReleases, localTrailerDate } from './releases.server'
 import { watchPages } from './watch'
@@ -10,7 +11,11 @@ export async function publishedPages(films: readonly Film[] = FILMS) {
 
 // Editorial projects keep their page even before a video becomes available.
 export async function cinemaPaths() {
-  const paths = new Set(['/cinema', ...FILMS.map(filmPath)])
+  const paths = new Set([
+    '/cinema',
+    ...cinemaGuides.map((item) => guidePath(item.slug)),
+    ...FILMS.map(filmPath),
+  ])
   for (const page of await publishedPages()) paths.add(page.path)
   return [...paths]
 }

@@ -62,8 +62,8 @@ const previews: Record<string, Record<Locale, string>> = {
     fr: 'Une cassette, une salle pleine d’enfants et un spectacle à monter. Retrouvez Chrollo et ses amis avant la Brigade Fantôme dans la bande-annonce de Meteor City.',
   },
   'morenas-game': {
-    en: 'Watch the trailer for The Game of Morena. Across the table from Borksen, Morena lays out the rules of a card game aboard the Black Whale.',
-    fr: 'Dans la bande-annonce du Jeu de Morena, Borksen découvre les règles d’une partie de cartes à bord du Black Whale, face à Morena.',
+    en: 'Watch the trailer for The Game of Morena. Across the table from Borksen, Morena Prudo lays out the rules of a card game aboard the Black Whale.',
+    fr: 'Dans la bande-annonce du Jeu de Morena, Borksen découvre les règles d’une partie de cartes à bord du Black Whale, face à Morena Prudo.',
   },
 }
 

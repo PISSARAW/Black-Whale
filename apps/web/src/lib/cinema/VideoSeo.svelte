@@ -36,7 +36,7 @@
 </script>
 
 <Seo
-  title={title + ' | Hunter × Hunter'}
+  title={title + (film.slug === 'morenas-game' ? ' · Morena Prudo' : '') + ' | Hunter × Hunter'}
   description={metadata?.description ?? film.copy[$locale].synopsis}
   card={{ app: 'cinema', result: film.slug }}
   imageAlt={title}

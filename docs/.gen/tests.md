@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1453
+Fichiers : 1454
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -272,6 +272,10 @@ Fichiers : 1453
 ## `apps/web/src/lib/beyondLineage.test.ts`
 
 - Beyond lineage spoiler gating > shows both claims when the reader has no cap
+
+## `apps/web/src/lib/cinema/guides.server.test.ts`
+
+- Cinema viewing guides > lists adaptations in chapter order without repeating a secondary trailer
 
 ## `apps/web/src/lib/cinema/releases.server.test.ts`
 

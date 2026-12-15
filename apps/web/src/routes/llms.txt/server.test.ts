@@ -78,6 +78,8 @@ describe('llms-full.txt', () => {
       expect(body).toContain(`(${SITE_URL}${prefix}/cinema/hisoka-vs-chrollo/source.md)`)
       expect(body).toContain(`(${SITE_URL}${prefix}/greed-island)`)
       expect(body).toContain(`(${SITE_URL}${prefix}/theories/arena/silent-majority)`)
+      expect(body).toContain(`(${SITE_URL}${prefix}/cinema/guides/trailers)`)
+      expect(body).toContain(`(${SITE_URL}${prefix}/cinema/guides/succession-war)`)
     },
   )
 

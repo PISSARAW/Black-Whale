@@ -96,6 +96,8 @@ describe.each(['fr', 'en'] as const)('citing the voyage in %s', (locale) => {
   it('publishes the citation guide and identifies the downloadable dataset', async () => {
     const url = absoluteUrl(prefix + '/cite')
     const xml = await (await sitemap({} as never)).text()
+    expect(xml).toContain('<loc>' + url + '/links</loc>')
+    expect(fullDiscoveryDocument(locale)).toContain('(' + url + '/links)')
     expect(xml.split('<loc>' + url + '</loc>')).toHaveLength(2)
     expect(discoveryGuides[locale]).toContain('(' + url + ')')
     expect(fullDiscoveryDocument(locale).includes('(' + url + '/scenes.csv)')).toBe(true)

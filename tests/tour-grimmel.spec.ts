@@ -1,6 +1,6 @@
 import { expect, test } from 'playwright/test'
 import { TOUR_AWAKENING_STORAGE_KEY } from '../apps/web/src/lib/tour/awakening'
-import { engageTourCamera, installTourCameraCapture } from './helpers/tour-camera'
+import { engageTourDrag, installTourCameraCapture } from './helpers/tour-camera'
 
 test('Grimmel fires in first person and sends the visitor into the target at impact', async ({
   page,
@@ -13,7 +13,7 @@ test('Grimmel fires in first person and sends the visitor into the target at imp
   await page.goto(
     '/tour?hatsu=grimmel-the-dissonance&grimmel=practice&space=tier-1-royal-residential-sector-room-1009-living&world=free',
   )
-  await engageTourCamera(page)
+  await engageTourDrag(page)
   await page.waitForFunction(() => {
     const frame = window.tourCameraCapture.current
     return frame?.at[0] === 0.08 && frame.at[1] === -0.65

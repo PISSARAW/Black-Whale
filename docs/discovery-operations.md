@@ -356,3 +356,15 @@ mystery pages link to the existing English edition.
 Use `editionGraph.test.ts` to check internal references, publication
 credits, missing translations and chapter limits. For a historical
 view, keep the chapter query before any fragment in a node identifier.
+
+## Community links
+
+Use `/cite/links` and `/fr/cite/links` for direct links to public tools.
+For a specific plot claim, cite the original chapter and use the relevant brief on
+`/cite`. Follow each community’s rules on external links and self-promotion.
+
+In the weekly report, filter on `sourceType == "community"` for document requests
+from Reddit, YouTube, GitHub, Fandom and TikTok. Only the matched domain is retained
+from the referrer. Missing headers, redirects and apps can hide visits. Repeated
+requests can inflate counts. Verify actual links separately in Search Console
+and on the referring page before counting a backlink.

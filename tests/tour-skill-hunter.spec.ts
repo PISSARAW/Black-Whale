@@ -1,6 +1,11 @@
 import { expect, test } from 'playwright/test'
 import { TOUR_AWAKENING_STORAGE_KEY } from '../apps/web/src/lib/tour/awakening'
-import { engageTourCamera, installTourCameraCapture, walkTour } from './helpers/tour-camera'
+import {
+  engageTourCamera,
+  engageTourDrag,
+  installTourCameraCapture,
+  walkTour,
+} from './helpers/tour-camera'
 import { LOOK_SENSITIVITY } from '../apps/web/src/lib/tour/sceneOptics'
 
 test('Skill Hunter opens and Double Face places its ribbon before turning to the second page', async ({
@@ -294,7 +299,7 @@ test('the Convert Hands mirror reflects the visitor’s exchanged appearance', a
   await page.goto(
     '/tour?world=free&space=tier-1-king-living-quarters-living&mangaView=nasubi-living-landscape&hatsu=double-face&double-face=hands-sun-moon',
   )
-  await engageTourCamera(page)
+  await engageTourDrag(page)
   await page.keyboard.press('t')
   await page.waitForFunction(
     () => window.tourCameraCapture.current?.skillHunter?.bookmark === 'identity-swap',

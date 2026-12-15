@@ -75,6 +75,9 @@
             />{/if}
         {/if}
         <footer>
+          <a href={$link(entry.path + '?chapter=' + data.chapter + '&whatif=1#whatif')}
+            >{fr ? 'Et si…' : 'What if…'}</a
+          >
           <Favorite id={entry.id} title={row.title[$locale]} />
           <a href={path}>{fr ? 'Voir la fiche' : 'View theory'} →</a>
           <a href={$link('/theories/arena?chapter=' + data.chapter + '&a=' + entry.id)}

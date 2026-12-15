@@ -230,3 +230,35 @@ export function arena(entries: Entry[], archive: Archive, selection: Selection) 
     },
   }
 }
+
+// Do not infer support from a shared character or a shared topic.
+export function consequences(entries: Entry[], id: string) {
+  const cards = entries.map(describe)
+  const premise = cards.find((card) => card.id === id)
+  if (!premise) return []
+  return cards.flatMap((card) => {
+    if (card.id === id) return []
+    const link = relation(premise, card)
+    if (link.rank > 3) return []
+    return [
+      {
+        id: card.id,
+        title: card.title,
+        path: theoryPath(card.id),
+        kind: impact(link),
+        reason:
+          link.answers.find((p) => p.a !== p.b)?.question ??
+          link.complement ??
+          link.answers[0]?.question,
+      },
+    ]
+  })
+}
+function impact(
+  link: ReturnType<typeof relation>,
+): 'excluded' | 'required' | 'enabled' | 'compatible' | 'shared' {
+  if (link.rank === 0) return 'excluded'
+  if (link.requiredBy === 'a') return 'required'
+  if (link.requiredBy === 'b') return 'enabled'
+  return link.complement ? 'compatible' : 'shared'
+}

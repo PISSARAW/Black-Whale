@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Scenario from './Scenario.svelte'
   import Favorite from '../Favorite.svelte'
   import Investigation from './Investigation.svelte'
   import ScoreHistory from '../ScoreHistory.svelte'
@@ -94,6 +95,7 @@
     <nav class="jump" aria-label={fr ? 'Sommaire' : 'Contents'}>
       <a href="#assessment">{fr ? 'Évaluation' : 'Assessment'}</a>
       <a href="#evidence">{fr ? 'Arguments' : 'Evidence'}</a>
+      <a href="#whatif">{fr ? 'Et si…' : 'What if…'}</a>
       <a href="#investigate">{fr ? 'Enquêter' : 'Investigate'}</a>
       <a href="#sources">Sources</a>
       <a href="#history">{fr ? 'Historique' : 'History'}</a>
@@ -142,6 +144,7 @@
       </div>
     {/if}
   {/each}
+  <Scenario {data} />
   {#key data.entry.id}<Investigation {data} />{/key}
   <h2 id="sources">{fr ? 'Sources et attribution' : 'Sources and attribution'}</h2>
   {#each row.sources as item (item.url)}

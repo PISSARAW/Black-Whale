@@ -1,3 +1,4 @@
+import { scenario } from './scenario.server'
 import { discussionFor } from '$lib/server/theories/xDiscussion'
 import { parsePathname } from '$lib/i18n/config'
 import { perspectives } from '$lib/server/theories/international'
@@ -21,6 +22,10 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
   if (!entry) error(404, 'Theory unavailable')
   const source = entry.current.sources[0]
   return {
+    scenario:
+      url.searchParams.get('whatif') === '1'
+        ? scenario(entry.id, chapter, parsePathname(url.pathname).locale)
+        : null,
     votes:
       chapter === latest
         ? await communityVotes(entry.id + '/' + (entry.previous.length + 1))

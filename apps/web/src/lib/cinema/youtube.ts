@@ -77,3 +77,20 @@ function idFromYoutubeUrl(url: URL): string | null {
   if (route === 'watch') return url.searchParams.get('v')
   return ['embed', 'shorts', 'live'].includes(route) ? id : null
 }
+
+export type PlaybackPolicy = {
+  snippet: { channelId: string }
+  status: { privacyStatus: string; embeddable: boolean; uploadStatus: string }
+  contentDetails: { regionRestriction?: unknown; duration: string }
+}
+
+export function canEmbed(item: PlaybackPolicy, channelId: string): boolean {
+  const { snippet, status, contentDetails } = item
+  return (
+    snippet.channelId === channelId &&
+    status.privacyStatus === 'public' &&
+    status.embeddable &&
+    status.uploadStatus === 'processed' &&
+    !contentDetails.regionRestriction
+  )
+}

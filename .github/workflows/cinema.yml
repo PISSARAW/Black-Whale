@@ -1,0 +1,42 @@
+name: Cinema YouTube discovery
+on:
+  schedule:
+    - cron: '27 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            apps/web/src/lib/cinema
+            scripts/cinema
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pnpm --filter black-whale install --frozen-lockfile --ignore-scripts
+      - name: Review channel uploads
+        env:
+          CINEMA_YOUTUBE_API_KEY: ${{ secrets.CINEMA_YOUTUBE_API_KEY }}
+          CINEMA_YOUTUBE_CHANNEL_ID: ${{ vars.CINEMA_YOUTUBE_CHANNEL_ID }}
+          CINEMA_YOUTUBE_VIDEOS: ${{ vars.CINEMA_YOUTUBE_VIDEOS }}
+          CINEMA_YOUTUBE_IGNORED_IDS: ${{ vars.CINEMA_YOUTUBE_IGNORED_IDS }}
+        run: |
+          if [ -z "$CINEMA_YOUTUBE_API_KEY" ]; then
+            echo "::error::Configure the CINEMA_YOUTUBE_API_KEY Actions secret to scan uploads."
+            exit 1
+          fi
+          node --import tsx scripts/cinema/scan.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinema-review
+          path: cinema-review.json
+          if-no-files-found: error
+          retention-days: 14

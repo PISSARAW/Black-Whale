@@ -4,6 +4,7 @@ import { log } from '$lib/server/log'
 import { FILMS } from './catalog'
 import { PUBLISHED_CHANNEL, PUBLISHED_RELEASES } from './published.server'
 import {
+  canEmbed,
   durationSeconds,
   videoChapters,
   youtubeVideoId,
@@ -71,17 +72,6 @@ function matchingTranscript({
   if (slug !== 'morenas-game') return
   if (explicit?.transcript === 'niveau-zero-en') return explicit.transcript
   if (published?.film?.id === film) return published?.transcript
-}
-
-function canEmbed(item: ApiItem, channelId: string): boolean {
-  const { snippet, status, contentDetails } = item
-  return (
-    snippet.channelId === channelId &&
-    status.privacyStatus === 'public' &&
-    status.embeddable &&
-    status.uploadStatus === 'processed' &&
-    !contentDetails.regionRestriction
-  )
 }
 
 function selectThumbnail(thumbnails: ApiItem['snippet']['thumbnails']): string | undefined {

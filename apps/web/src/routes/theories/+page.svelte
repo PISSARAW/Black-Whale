@@ -1,7 +1,11 @@
 <script lang="ts">
+  import { SvelteURLSearchParams } from 'svelte/reactivity'
+  import Spotlight from './Spotlight.svelte'
+  import Filters from './Filters.svelte'
+  import Catalogue from './Catalogue.svelte'
   import FollowProject from '$lib/components/FollowProject.svelte'
   import EvidenceLinks from './EvidenceLinks.svelte'
-  import { locale, link } from '$lib/i18n'
+  import { locale, link as localLink } from '$lib/i18n'
   import type { PageData } from './$types'
   type Revision = PageData['entries'][number]['current']
 
@@ -27,11 +31,11 @@
   const date = $derived(new Intl.DateTimeFormat($locale, { dateStyle: 'long', timeZone: 'UTC' }))
 
   function documentLink(path: string) {
-    return $link(path + (data.historical ? '?chapter=' + data.chapter : ''))
+    return $localLink(path + (data.historical ? '?chapter=' + data.chapter : ''))
   }
 
   function context(actors: string[]) {
-    const params = new URLSearchParams({ chapter: String(data.chapter) })
+    const params = new SvelteURLSearchParams({ chapter: String(data.chapter) })
     for (const actor of actors) params.append('actor', actor)
     return '/theories/context?' + params
   }
@@ -67,7 +71,7 @@
         ? 'Seuls les changements apparaissent. Les scores passés sont reconstitués avec le barème actuel.'
         : 'Only changes are shown. Past scores are reconstructed with the current scoring rules.'}
     </p>
-    {#each history as point}
+    {#each history as point (point.chapter)}
       <div class="change">
         <span>Ch. {point.chapter} · V{point.version}</span>
         {@render rating(point)}
@@ -76,23 +80,34 @@
         {/if}
         {#if point.prerequisites.length}
           <p>{fr ? 'Score direct' : 'Direct score'} · {point.direct ?? '—'}</p>
-          {#each point.prerequisites as parent}
-            <a href={$link('/theories?chapter=' + point.chapter + '#' + parent.id)}>
+          {#each point.prerequisites as parent (parent.id)}
+            <a
+              href={$localLink(
+                '/theories?chapter=' +
+                  point.chapter +
+                  '&view=detail&q=' +
+                  parent.id +
+                  '#' +
+                  parent.id,
+              )}
+            >
               {fr ? 'Condition nécessaire' : 'Required theory'} · {parent.title[$locale]}
             </a>
             {@render rating(parent)}
           {/each}
         {/if}
-        {#each point.added as item}
+        {#each point.added as item (item)}
           <p>
-            <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{effects[item.effect][fr ? 0 : 1]} ·
+            <a href={$localLink(item.href)}>Ch. {item.chapter} ↗</a>{effects[item.effect][
+              fr ? 0 : 1
+            ]} ·
             {item.reason[$locale]}
             <EvidenceLinks links={item.links} />
           </p>
         {/each}
-        {#each point.removed as item}
+        {#each point.removed as item (item)}
           <p>
-            <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>{fr
+            <a href={$localLink(item.href)}>Ch. {item.chapter} ↗</a>{fr
               ? 'Indice retiré'
               : 'Removed evidence'} · {item.reason[$locale]}
             <EvidenceLinks links={item.links} />
@@ -113,7 +128,7 @@
           $locale
         ]}{/if}
     </h2>
-    {#each row.sources as source}
+    {#each row.sources as source (source)}
       <a href={source.url} rel="noreferrer">{source.author} · {source.platform} ↗</a>
       <time datetime={source.published}>{date.format(new Date(source.published))}</time>
       {#if source.credit}<small>{source.credit[$locale]}</small>{/if}
@@ -138,7 +153,7 @@
   {/if}
   <h3>{fr ? 'Hypothèses à vérifier' : 'Claims to test'}</h3>
   <ol>
-    {#each row.hypotheses as hypothesis, i}
+    {#each row.hypotheses as hypothesis, i (hypothesis.id)}
       <li>
         {#if hypothesis.claim[$locale] !== row.title[$locale]}<strong
             >{hypothesis.claim[$locale]}</strong
@@ -147,15 +162,15 @@
         {#if result}
           {@const assessment = result.claims[i]}
           {#if row.hypotheses.length > 1}{@render rating(assessment)}{/if}
-          {#each assessment.evidence as item}
+          {#each assessment.evidence as item (item)}
             <div class="evidence">
-              <a href={$link(item.href)}>Ch. {item.chapter} ↗</a>
+              <a href={$localLink(item.href)}>Ch. {item.chapter} ↗</a>
               <strong>{effects[item.effect][fr ? 0 : 1]}</strong>
               <p>{item.reason[$locale]} <EvidenceLinks links={item.links} /></p>
             </div>
           {/each}
         {/if}
-        <a href={$link(context(hypothesis.actors))} data-sveltekit-reload>
+        <a href={$localLink(context(hypothesis.actors))} data-sveltekit-reload>
           {fr ? 'Consulter les données' : 'View evidence'} · Ch. {data.chapter} (JSON)
         </a>
       </li>
@@ -166,123 +181,114 @@
 <section>
   <span>Black Whale 01</span>
   <h1>{title}</h1>
-  <a href={documentLink('/theories/feed.xml')} data-sveltekit-reload>RSS</a>
-  <a href={documentLink('/theories/graph.jsonld')} data-sveltekit-reload
-    >{fr ? 'Graphe de connaissances' : 'Knowledge graph'} (JSON-LD)</a
-  >
-  <a href={documentLink('/theories/catalog.json')} data-sveltekit-reload>API JSON</a>
-  <a href={documentLink('/mysteries')}
-    >{fr ? 'Les grands mystères du Black Whale' : 'Black Whale mysteries'} →</a
-  >
-  <a href={documentLink('/theories/community')}
-    >{fr ? 'Créateurs, classement et abonnements' : 'Creators, leaderboard and subscriptions'} →</a
-  >
-  <a href={$link('/theories/backtest?chapter=' + data.chapter)}
-    >{fr ? 'Évaluer les prédictions' : 'Evaluate predictions'} →</a
-  >
-  <a href={$link('/theories/arena?chapter=' + data.chapter)}
-    >{fr ? 'Comparer les théories' : 'Compare theories'} →</a
-  >
-  <p>
+  <p class="lead">
     {fr
-      ? 'Les fiches résument des propositions de fans. La rédaction propose les critères de vérification. Les sources externes peuvent contenir des spoilers.'
-      : 'These entries summarize fan proposals. The editorial team adds the tests. External sources may contain spoilers.'}
+      ? 'Explorez les hypothèses des fans et confrontez-les aux indices du manga.'
+      : 'Explore fan theories and test them against clues from the manga.'}
   </p>
-  <details>
-    <summary
-      >{fr
-        ? 'Comment lire le score de plausibilité ?'
-        : 'How does the plausibility score work?'}</summary
+  <nav aria-label={title}>
+    <a href={documentLink('/theories')} aria-current="page">{fr ? 'Découvrir' : 'Discover'}</a>
+    <a href={documentLink('/mysteries')}>{fr ? 'Mystères' : 'Mysteries'}</a>
+    <a href={documentLink('/theories/community')}
+      >{fr ? 'Créateurs et classement' : 'Creators and rankings'}</a
     >
-    <p>
-      {fr
-        ? 'Ce score éditorial ne mesure pas une probabilité. Sans indice orienté, le score reste vide. Sinon, le calcul part de 50. Chaque scène favorable ajoute 10 points, chaque objection en retire 10. Les lectures opposées d’une même scène s’annulent. Les éléments de contexte ne comptent pas.'
-        : 'This editorial score is not a probability. Without directional evidence, the score stays blank. Otherwise it starts at 50. Each supporting scene adds 10 points and each objection subtracts 10. Opposing readings of one scene cancel. Context adds no points.'}
-    </p>
-    <p>
-      {fr
-        ? 'Le total compte chaque scène une seule fois et reste entre 10 et 90 tant que la théorie est ouverte. Une hypothèse nécessaire réfutée suffit pour obtenir 0. Il faut toutes les confirmer pour obtenir 100. Des preuves directes incompatibles suspendent le score de l’hypothèse concernée.'
-        : 'Each scene counts once overall. Open theories stay between 10 and 90. One refuted requirement gives 0. All claims must be confirmed for 100. Conflicting direct evidence suspends the affected claim’s score.'}
-    </p>
-  </details>
-  <details>
-    <summary
-      >{fr
-        ? 'Comment les théories liées évoluent-elles ?'
-        : 'How do linked theories change?'}</summary
-    >
-    <p>
-      {fr
-        ? 'Une théorie ne peut dépasser le score de sa condition nécessaire la plus faible. Une condition réfutée entraîne la réfutation des théories qui en dépendent. Si une condition est indéterminée, le score reste en attente, sauf réfutation.'
-        : 'A theory cannot score higher than its weakest requirement. A refuted requirement rules out dependent theories. An unresolved requirement suspends scoring unless the theory is already refuted.'}
-    </p>
-  </details>
+    <a href={documentLink('/theories/arena')}>{fr ? 'Comparer' : 'Compare'}</a>
+    <a href={documentLink('/theories/backtest')}>{fr ? 'Prédictions' : 'Predictions'}</a>
+  </nav>
   {#if data.max >= 359}
-    <form method="get" action={$link('/theories')}>
-      <label
-        >{fr ? 'Théorie, auteur ou personnage' : 'Theory, author or character'}
-        <input
-          type="search"
-          name="q"
-          maxlength="100"
-          value={data.query}
-          placeholder={fr ? 'Rechercher…' : 'Search…'}
-        />
-      </label>
-      <label
-        >{fr ? 'Chapitre' : 'Chapter'}
-        <input
-          type="number"
-          name="chapter"
-          min="359"
-          max={data.max}
-          value={data.chapter}
-          required
-        />
-      </label>
-      <button>{fr ? 'Filtrer' : 'Filter'}</button>
-    </form>
+    <Filters {data} />
   {/if}
-  <p>{fr ? 'Résultats' : 'Results'} · {data.entries.length}</p>
-  {#each data.entries as entry (entry.id)}
-    <article id={entry.id}>
-      <a href={documentLink(entry.path)}>{entry.id.toUpperCase()}</a>
-      {#if entry.discussionCount}
-        <a href={documentLink(entry.path) + '#discussion-x'}
-          >{fr ? 'Discussion sur X' : 'Discussion on X'} ({entry.discussionCount}) →</a
-        >
-      {/if}
-      <a href={$link('/theories/arena?chapter=' + data.chapter + '&a=' + entry.id)}
-        >{fr ? 'Comparer cette théorie' : 'Compare this theory'} →</a
+  <details class="method">
+    <summary>{fr ? 'Données et méthodologie' : 'Data and methodology'}</summary>
+    <a href={documentLink('/theories/feed.xml')} data-sveltekit-reload>RSS</a>
+    <a href={documentLink('/theories/graph.jsonld')} data-sveltekit-reload
+      >{fr ? 'Graphe de connaissances' : 'Knowledge graph'} (JSON-LD)</a
+    >
+    <a href={documentLink('/theories/catalog.json')} data-sveltekit-reload>API JSON</a>
+    <p>
+      {fr
+        ? 'Les fiches résument des propositions de fans. La rédaction propose les critères de vérification. Les sources externes peuvent contenir des spoilers.'
+        : 'These entries summarize fan proposals. The editorial team adds the tests. External sources may contain spoilers.'}
+    </p>
+    <details>
+      <summary
+        >{fr
+          ? 'Comment lire le score de plausibilité ?'
+          : 'How does the plausibility score work?'}</summary
       >
-      <a
-        href={$link(
-          '/theories/creators/' + entry.creator + '?chapter=' + data.chapter + '#' + entry.id,
-        )}>{fr ? 'Profil, vote et suivi' : 'Profile, vote and follow'} →</a
+      <p>
+        {fr
+          ? 'Ce score éditorial ne mesure pas une probabilité. Sans indice orienté, le score reste vide. Sinon, le calcul part de 50. Chaque scène favorable ajoute 10 points, chaque objection en retire 10. Les lectures opposées d’une même scène s’annulent. Les éléments de contexte ne comptent pas.'
+          : 'This editorial score is not a probability. Without directional evidence, the score stays blank. Otherwise it starts at 50. Each supporting scene adds 10 points and each objection subtracts 10. Opposing readings of one scene cancel. Context adds no points.'}
+      </p>
+      <p>
+        {fr
+          ? 'Le total compte chaque scène une seule fois et reste entre 10 et 90 tant que la théorie est ouverte. Une hypothèse nécessaire réfutée suffit pour obtenir 0. Il faut toutes les confirmer pour obtenir 100. Des preuves directes incompatibles suspendent le score de l’hypothèse concernée.'
+          : 'Each scene counts once overall. Open theories stay between 10 and 90. One refuted requirement gives 0. All claims must be confirmed for 100. Conflicting direct evidence suspends the affected claim’s score.'}
+      </p>
+    </details>
+    <details>
+      <summary
+        >{fr
+          ? 'Comment les théories liées évoluent-elles ?'
+          : 'How do linked theories change?'}</summary
       >
+      <p>
+        {fr
+          ? 'Une théorie ne peut dépasser le score de sa condition nécessaire la plus faible. Une condition réfutée entraîne la réfutation des théories qui en dépendent. Si une condition est indéterminée, le score reste en attente, sauf réfutation.'
+          : 'A theory cannot score higher than its weakest requirement. A refuted requirement rules out dependent theories. An unresolved requirement suspends scoring unless the theory is already refuted.'}
+      </p>
+    </details>
+  </details>
+  <Spotlight {data} />
+  <Catalogue {data} {rating}>
+    {#snippet details(entry)}
       {@render revision(entry.current, entry.previous.length + 1, entry)}
       {#if entry.previous.length}
         <details>
           <summary
             >{fr ? 'Versions précédentes' : 'Earlier versions'} ({entry.previous.length})</summary
           >
-          {#each entry.previous as prior, i}
+          {#each entry.previous as prior, i (prior)}
             {@render revision(prior, entry.previous.length - i)}
           {/each}
         </details>
       {/if}
-    </article>
-  {:else}
-    <p role="status">
-      {fr
-        ? 'Aucune fiche pour cette recherche à ce chapitre.'
-        : 'No entries match this search at this chapter.'}
-    </p>
-  {/each}
+    {/snippet}
+  </Catalogue>
   <FollowProject placement="theories" />
 </section>
 
 <style>
+  .lead {
+    margin: 0 0 1.4rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.3rem;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  nav a {
+    margin: 0;
+    padding: 0.6rem 0;
+    text-decoration: none;
+    color: var(--text-secondary);
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    color: var(--accent-gold-bright);
+    box-shadow: inset 0 -2px;
+  }
+  .method {
+    font-size: 0.9rem;
+    margin: 1rem 0;
+  }
+  .method > summary {
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+  }
+
   .evolution {
     margin: 1rem 0;
     font-size: 0.95rem;
@@ -323,7 +329,7 @@
   }
 
   section {
-    max-width: 52rem;
+    max-width: 74rem;
     margin: auto;
     padding: 3rem 1.25rem 6rem;
     color: var(--text-primary);
@@ -344,7 +350,7 @@
     margin: 0.55rem 0 1rem;
   }
   h1 {
-    font-size: clamp(2.4rem, 7vw, 4.6rem);
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
   }
   h2 {
     font-size: clamp(1.5rem, 4vw, 2.1rem);
@@ -361,8 +367,7 @@
     margin-top: 1.7rem;
   }
   p,
-  time,
-  label {
+  time {
     color: var(--text-secondary);
   }
   time,
@@ -376,51 +381,8 @@
     text-decoration: underline;
     text-underline-offset: 0.22em;
   }
-  form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-    align-items: end;
-    margin: 2rem 0;
-  }
-  label {
-    display: grid;
-    gap: 0.35rem;
-    font-size: 0.86rem;
-    min-width: 0;
-  }
-  label:first-child {
-    flex: 1 1 17rem;
-  }
-  input,
-  button {
-    box-sizing: border-box;
-    height: 2.9rem;
-    border-radius: 0.4rem;
-    font: inherit;
-    padding: 0 0.9rem;
-  }
-  input {
-    min-width: 0;
-    width: 100%;
-    background: var(--surface-void);
-    color: var(--text-primary);
-    border: 1px solid var(--text-muted);
-  }
-  button {
-    background: var(--accent-gold-bright);
-    color: #171512;
-    font-weight: 700;
-    border: 0;
-  }
-  summary,
-  button {
+  summary {
     cursor: pointer;
-  }
-  article {
-    padding: 2rem 0;
-    border-top: 1px solid var(--line-subtle);
-    scroll-margin-top: 6rem;
   }
   ol {
     padding-left: 1.5rem;
@@ -434,5 +396,22 @@
   }
   details header {
     margin-top: 1.6rem;
+  }
+  @media (max-width: 700px) {
+    section {
+      padding-top: 1.35rem;
+    }
+    nav {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: thin;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 8vw, 2.4rem);
+    }
+    .lead {
+      margin-bottom: 0.55rem;
+    }
   }
 </style>

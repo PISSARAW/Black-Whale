@@ -1,3 +1,4 @@
+import { spanishName } from '$lib/i18n/tour/spanishNames'
 import { liftStart } from '$lib/tour/passage.svelte'
 import { grimmelPracticeActors, grimmelPracticeSetup } from '$lib/tour/grimmel'
 import { diningVisitHref, tserriednichVisitHref } from './touristControls'
@@ -7,7 +8,7 @@ import { initialTierForRequest, watchMangaRequest } from '$lib/tour/mangaRequest
 import { activateHatsu } from '$lib/nen/hatsuState'
 import { hatsuById } from '$lib/nen/hatsuRegistry'
 import { arabicName } from '$lib/i18n/tour/names'
-import { isArabicWalk } from '$lib/i18n/tour/path'
+import { isArabicWalk, isSpanishWalk } from '$lib/i18n/tour/path'
 import { link, t } from '$lib/i18n'
 import { locale } from '$lib/i18n'
 import { crossingsOn, deckOf, theShip, type Crossing } from '$lib/tour/blueprint'
@@ -101,13 +102,18 @@ export function createTourVisit(input: VisitInput) {
   const sectorSituation = $derived(
     input.arenaSector ? arenaSectorSituation(input.arenaSector) : null,
   )
+  const spanish = $derived(isSpanishWalk(input.url.pathname))
   const arabic = $derived(isArabicWalk(input.url.pathname))
   const nameOf = (entity: { name: string; nameFr: string }) =>
-    arabic ? arabicName(entity.name) : localizedName(entity, french)
+    spanish
+      ? spanishName(entity.name)
+      : arabic
+        ? arabicName(entity.name)
+        : localizedName(entity, french)
   const sourceOf = (entity: { source: string; sourceFr: string }) => localizedSource(entity, french)
   const sortedSpaces = $derived(
     [...plan.spaces].sort((a, b) =>
-      nameOf(a).localeCompare(nameOf(b), arabic ? 'ar' : french ? 'fr' : 'en'),
+      nameOf(a).localeCompare(nameOf(b), spanish ? 'es' : arabic ? 'ar' : french ? 'fr' : 'en'),
     ),
   )
   const named = (space: Space) => identityOf(ship, input.world, space)

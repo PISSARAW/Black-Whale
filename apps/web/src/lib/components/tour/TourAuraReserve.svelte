@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { arabicWalk } from '$lib/i18n'
+  import { arabicWalk, spanishWalk } from '$lib/i18n'
   import { RESERVE_MAX, RESUME_AT } from '$lib/tour/auraReserve'
 
   /**
@@ -22,11 +22,17 @@
   class="reserve"
   class:low
   role="meter"
-  aria-label={$arabicWalk ? 'مخزون الهالة' : french ? 'Réserve d’aura' : 'Aura reserve'}
+  aria-label={$spanishWalk
+    ? 'Reserva de aura'
+    : $arabicWalk
+      ? 'مخزون الهالة'
+      : french
+        ? 'Réserve d’aura'
+        : 'Aura reserve'}
   aria-valuemin={0}
   aria-valuemax={RESERVE_MAX}
   aria-valuenow={Math.round(reserve)}
-  title={`${$arabicWalk ? 'مخزون الهالة' : french ? 'Réserve d’aura' : 'Aura reserve'}: ${Math.round(reserve)} / ${RESERVE_MAX}`}
+  title={`${$spanishWalk ? 'Reserva de aura' : $arabicWalk ? 'مخزون الهالة' : french ? 'Réserve d’aura' : 'Aura reserve'}: ${Math.round(reserve)} / ${RESERVE_MAX}`}
 >
   <span class="fill" style:width={`${share * 100}%`}></span>
   <span class="notch" style:left={`${(RESUME_AT / RESERVE_MAX) * 100}%`}></span>

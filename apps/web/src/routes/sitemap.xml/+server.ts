@@ -1,3 +1,9 @@
+import {
+  pages as spanishPages,
+  floors,
+  rooms,
+  videos as esVideos,
+} from '$lib/server/spanishAtlas/catalog'
 import { sharePath } from '$lib/server/arabicAtlas/share'
 import { galleryPath, videos } from '$lib/server/arabicAtlas/media'
 import { faqPath } from '$lib/server/arabicAtlas/questions'
@@ -142,6 +148,10 @@ const guideUrls = [
   `  <url><loc>${SITE_URL}${galleryPath}</loc></url>`,
   ...videos.map((v) => `  <url><loc>${SITE_URL}${v.path}</loc></url>`),
   `  <url><loc>${SITE_URL}${faqPath}</loc></url>`,
+  ...[...spanishPages, ...floors, ...rooms, ...esVideos].map(
+    (p) =>
+      `<url><loc>${SITE_URL}${p.path}</loc>${'image' in p ? `<image:image><image:loc>${SITE_URL}${p.image}</image:loc></image:image>` : ''}</url>`,
+  ),
   ...atlasPages.map(
     (page) =>
       `  <url><loc>${SITE_URL}${page.path}</loc>${'image' in page ? `<image:image><image:loc>${SITE_URL}${page.image}</image:loc></image:image>` : ''}</url>`,
@@ -175,7 +185,8 @@ export const GET: RequestHandler = async () => {
             tag: LOCALE_TAGS[locale].html,
             path: localizePath(path, locale),
           }))
-      if (path === '/tour') pages.push({ tag: 'ar', path: '/ar/tour' })
+      if (path === '/tour')
+        pages.push({ tag: 'es', path: '/es/tour' }, { tag: 'ar', path: '/ar/tour' })
       const links = translated ? [...pages, { tag: 'x-default', path }] : pages
       const alternates = links
         .map(

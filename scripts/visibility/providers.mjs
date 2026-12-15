@@ -8,7 +8,14 @@ export const credentials = new Map([
 ])
 
 function searchRequest(engine, item, key) {
-  const country = item.locale === 'ar' ? (item.country ?? 'SA') : item.locale === 'fr' ? 'FR' : 'US'
+  const country =
+    item.locale === 'es'
+      ? (item.country ?? 'ES')
+      : item.locale === 'ar'
+        ? (item.country ?? 'SA')
+        : item.locale === 'fr'
+          ? 'FR'
+          : 'US'
   const region =
     engine === 'google'
       ? { gl: country.toLowerCase(), hl: item.locale }
@@ -27,6 +34,7 @@ export function requestFor(provider, item, key) {
   const openai = provider === 'openai'
   const instructions = {
     fr: 'Hunter × Hunter, Black Whale. Recherche sur le Web et cite tes sources. ',
+    es: 'Busca en la web y responde en español citando las fuentes. ',
     ar: 'ابحث على الويب وأجب بالعربية مع ذكر المصادر. ',
     en: 'Hunter × Hunter, Black Whale. Search the web and cite your sources. ',
   }
@@ -142,14 +150,21 @@ export function parseResponse(provider, data, target) {
     : ai(provider, data, target)
 }
 
-// Measure the whole domain and the Arabic experience from the same SERP.
-export function countryResult(provider, data, country) {
+// Measure the whole domain and the localized experience from the same SERP.
+export function countryResult(provider, data, marketInfo) {
+  const { country, locale } =
+    typeof marketInfo === 'string' ? { country: marketInfo, locale: 'ar' } : marketInfo
   const google = provider === 'google'
-  const expected = google ? country : 'ar-' + country
+  const expected = google ? country : locale + '-' + country
   const market = data.search_parameters?.[google ? 'gl' : 'mkt']
   if (market !== undefined && market.toLowerCase() !== expected.toLowerCase())
     throw Error('Unexpected search market')
   const site = organic(data)
-  const tour = organic(data, (path) => /^\/ar\/(?:tour\/?$|black-whale\/tour(?:\/|$))/.test(path))
+  const tour = organic(
+    data,
+    (path) =>
+      path.startsWith('/' + locale + '/') &&
+      /^\/(?:tour\/?$|black-whale\/tour(?:\/|$))/.test(path.slice(3)),
+  )
   return { ...site, tourRank: tour.rank, tourUrl: tour.url, marketEchoed: market !== undefined }
 }

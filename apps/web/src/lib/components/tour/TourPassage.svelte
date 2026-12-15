@@ -1,20 +1,29 @@
 <script lang="ts">
-  import { arabicWalk } from '$lib/i18n'
+  import { arabicWalk, spanishWalk } from '$lib/i18n'
   import type { Passage } from '$lib/tour/passage.svelte'
   let { control, french, calm }: { control: Passage; french: boolean; calm: boolean } = $props()
   const labels = $derived(
-    $arabicWalk
-      ? ['مصعد افتراضي', 'ثبّت الباب مفتوحًا', 'حرّر الباب', 'إلغاء', 'الوصول', 'الطابق']
-      : french
-        ? [
-            'Ascenseur virtuel',
-            'Maintenir ouvert',
-            'Relâcher la porte',
-            'Annuler',
-            'Arrivée',
-            'Pont',
-          ]
-        : ['Virtual lift', 'Hold door open', 'Release door', 'Cancel', 'Arriving', 'Deck'],
+    $spanishWalk
+      ? [
+          'Ascensor virtual',
+          'Mantener la puerta abierta',
+          'Soltar la puerta',
+          'Cancelar',
+          'Llegada',
+          'Nivel',
+        ]
+      : $arabicWalk
+        ? ['مصعد افتراضي', 'ثبّت الباب مفتوحًا', 'حرّر الباب', 'إلغاء', 'الوصول', 'الطابق']
+        : french
+          ? [
+              'Ascenseur virtuel',
+              'Maintenir ouvert',
+              'Relâcher la porte',
+              'Annuler',
+              'Arrivée',
+              'Pont',
+            ]
+          : ['Virtual lift', 'Hold door open', 'Release door', 'Cancel', 'Arriving', 'Deck'],
   )
   const destination = $derived(labels[5] + ' ' + control.deck)
 </script>

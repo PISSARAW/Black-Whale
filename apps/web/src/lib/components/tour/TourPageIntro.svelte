@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { arabicWalk } from '$lib/i18n'
+  import { arabicWalk, spanishWalk } from '$lib/i18n'
   import { page } from '$app/stores'
   import { MORENA_MODE_CHAPTER } from '$lib/tour/modePaths'
   import Seo from '$lib/components/Seo.svelte'
@@ -46,26 +46,32 @@
 <div class="route-start">
   <a href={diningHref}>
     <strong
-      >{$arabicWalk
-        ? 'من الطابق الرابع إلى قاعة الطعام'
-        : $locale === 'fr'
-          ? 'Du pont 4 au réfectoire'
-          : 'From deck 4 to the refectory'}</strong
+      >{$spanishWalk
+        ? 'Del nivel 4 al comedor'
+        : $arabicWalk
+          ? 'من الطابق الرابع إلى قاعة الطعام'
+          : $locale === 'fr'
+            ? 'Du pont 4 au réfectoire'
+            : 'From deck 4 to the refectory'}</strong
     >
     <small>
-      {$arabicWalk
-        ? 'جولة حرة تستغرق نحو عشر دقائق. اتبع اللافتات وراقب الحياة اليومية المعاد بناؤها.'
-        : $locale === 'fr'
-          ? 'Vie libre · env. 10 min · suivez les panneaux et observez les routines reconstituées'
-          : 'Free life · about 10 min · follow the signs and watch the reconstructed routines'}
+      {$spanishWalk
+        ? 'Visita libre · unos 10 min · sigue las señales y observa las rutinas recreadas'
+        : $arabicWalk
+          ? 'جولة حرة تستغرق نحو عشر دقائق. اتبع اللافتات وراقب الحياة اليومية المعاد بناؤها.'
+          : $locale === 'fr'
+            ? 'Vie libre · env. 10 min · suivez les panneaux et observez les routines reconstituées'
+            : 'Free life · about 10 min · follow the signs and watch the reconstructed routines'}
     </small>
   </a>
   {#if cap >= 420}<a href={routeHref}>
-      {$arabicWalk
-        ? 'تتبّع مسار تسيريدنيخ (الفصول من 418 إلى 420)'
-        : $locale === 'fr'
-          ? 'Refaire le parcours de Tserriednich (chap. 418–420)'
-          : 'Replay Tserriednich’s route (ch. 418–420)'}
+      {$spanishWalk
+        ? 'Ruta de Tserriednich (caps. 418–420)'
+        : $arabicWalk
+          ? 'تتبّع مسار تسيريدنيخ (الفصول من 418 إلى 420)'
+          : $locale === 'fr'
+            ? 'Refaire le parcours de Tserriednich (chap. 418–420)'
+            : 'Replay Tserriednich’s route (ch. 418–420)'}
     </a>{/if}
 </div>
 

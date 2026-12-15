@@ -1,4 +1,5 @@
 import type { Object3D, Vector3 } from 'three'
+import { clearView, Encounter, type EncounterScene } from './npcEncounter'
 import type { Apparition } from './apparitions'
 import type { AnimatedHuman, HumanMotion, HumanPose } from './humanAnimation'
 import { tourTemperament } from './expressions/temperament'
@@ -34,6 +35,7 @@ export function presenceProfile(seen: Apparition) {
   for (const letter of identity) seed = (seed * 31 + letter.charCodeAt(0)) >>> 0
   const temperament = tourTemperament(identity)
   return {
+    room: seen.spaceId,
     style: roles[seen.human.role] ?? ('quiet' as Style),
     phase: (seed % 997) / 997,
     period: 7 + (seed % 41) * 0.1,
@@ -70,7 +72,31 @@ function attention(root: Object3D, camera: Vector3, reach: number) {
   }
 }
 
+const encounters = new WeakMap<Object3D, Encounter>()
+export function forgetVisitor(root: Object3D) {
+  encounters.delete(root)
+}
+export function encounterFor(
+  root: Object3D,
+  profile: Profile,
+  input: { scene: EncounterScene; camera: Vector3; seconds: number },
+) {
+  let encounter = encounters.get(root)
+  if (!encounter) {
+    encounter = new Encounter()
+    encounters.set(root, encounter)
+  }
+  const obs = attention(root, input.camera, styles[profile.style].reach)
+  if (
+    obs.weight > 0 &&
+    !clearView(input.scene, profile.room, { from: root.position, to: input.camera })
+  )
+    obs.weight = 0
+  return encounter.update(profile.style, { seconds: input.seconds, ...obs })
+}
+
 interface Take {
+  reaction?: ReturnType<typeof encounterFor>
   seconds: number
   pose: HumanPose
   camera: Vector3
@@ -86,17 +112,19 @@ export function presenceMotion(
   const style = styles[profile.style]
   const time = take.seconds / profile.period + profile.phase
   const t = time - Math.floor(time)
-  const look = attention(root, take.camera, style.reach)
+  const look = take.reaction ?? attention(root, take.camera, style.reach)
   const walking = take.pose === 'walk'
   const gain = profile.gain * (walking ? 0.36 : 1)
-  const glance = look.weight * (1 - beat(t, 0.6, 0.87))
+  const glance = look.weight * (take.reaction ? 1 : 1 - beat(t, 0.6, 0.87))
   const scan = profile.side * style.sweep * (beat(t, 0.07, 0.36) - 0.66 * beat(t, 0.56, 0.91))
   const turn = gain * (scan * (1 - glance) + look.yaw * glance)
   const nod = beat(t, 0.29, 0.46)
   const breath = Math.sin(time * Math.PI * 4)
   return (rig: AnimatedHuman) => {
     rig.head.rotation.y += turn * 0.8
-    rig.head.rotation.x += gain * (glance * look.pitch + style.dip * nod + breath * 0.018)
+    rig.head.rotation.x +=
+      gain *
+      (glance * look.pitch + style.dip * nod + (take.reaction?.nod ?? 0) * 0.22 + breath * 0.018)
     rig.head.rotation.z += gain * style.tilt * profile.side * beat(t, 0.14, 0.52)
     rig.torso.rotation.y += turn * 0.2
     if (walking) return

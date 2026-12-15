@@ -99,6 +99,7 @@
   import { ConcertStageView } from '$lib/tour/ConcertStageView'
   import { positionHeldFlute } from '$lib/tour/heldFlute'
 
+  import { CrowdView } from '$lib/tour/crowdView'
   import { WalkingCamera, easeWalkingGround } from '$lib/tour/walkingCamera'
   import {
     EYE_HEIGHT,
@@ -294,6 +295,7 @@
     reveal = false,
     roomDetailMode = 'default',
     seated = null,
+    freeCrowd = false,
     extras = [],
     landingActors,
     collisionWalls = [],
@@ -480,15 +482,6 @@
         return
       }
 
-      // A 3× display was rendering nine times the pixels of a 1× one for a walk
-      // whose surfaces are flat colour. Capping at 1.5 costs about a percent of
-      // apparent sharpness and 44% of the fragments.
-      // The deck colours are true albedos, and the emissive surfaces are written
-      // above white on purpose — a fitting at 2,4 and a window pane at 1,28. A
-      // linear render clips all of that to flat white and leaves the far end of a
-      // corridor as mud. The filmic curve is what holds both ends: it rolls a lamp
-      // off instead of clipping it and keeps shadowed steel above black. It is also
-      // what `syncSight` closes when the monkeys take sight.
       const {
         renderer,
         scene,
@@ -501,6 +494,7 @@
         depthOfField,
         motionBlur,
       } = runtime
+      const crowd = new CrowdView(THREE, scene, quality.tier)
       const portals = new PortalRenderer(THREE, {
         renderer,
         scene,
@@ -4812,8 +4806,16 @@
         const { width, height } = renderer.getSize(size)
         renderer.setScissorTest(false)
         renderer.setViewport(0, 0, width, height)
-        // The far ends of the tunnel are drawn into their panes first, from
-        // where the visitor's head would be if it were standing at the other one.
+        crowd.update({
+          enabled: freeCrowd && !reveal && !concertView.active && !film.showing,
+          visitor: pointer,
+          delta,
+          calm: $reducedMotion,
+          plan: walked,
+          deck: visible,
+          world,
+          actors: apparitions,
+        })
         renderPortals()
         concertView.render(
           {
@@ -4845,6 +4847,7 @@
         if (canvas?.hasAttribute(TOUR_CAMERA_TRACE_ATTRIBUTE)) {
           const reflected = convertHandsMirror?.trace()
           traceTourCamera(canvas, frame, {
+            crowdCount: crowd.count,
             tierId: currentTierId,
             spaceId: standing?.id ?? null,
             ground,
@@ -4960,6 +4963,7 @@
         if (hatsuHoldTimer !== null) window.clearTimeout(hatsuHoldTimer)
         stopAnimating()
         passage.reset()
+        crowd.dispose()
         prepareLandings.dispose()
         resize.dispose()
         stopListening()

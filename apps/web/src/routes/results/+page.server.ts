@@ -1,3 +1,4 @@
+import { searchMatches } from '$lib/server/theories/searchMatches'
 import { parseQuestion } from '$lib/server/question'
 import { answer } from '$lib/server/answers'
 import { resourceIndex } from '$lib/server/resourceIndex'
@@ -25,7 +26,7 @@ function requestOptions(url: URL, address: string) {
     error(429, locale === 'fr' ? 'Réessayez dans une minute' : 'Try again in one minute')
   return { query, section, current, locale }
 }
-export const load: PageServerLoad = async ({ url, cookies, setHeaders, getClientAddress }) => {
+export const load = (async ({ url, cookies, setHeaders, getClientAddress }) => {
   setHeaders({ 'cache-control': 'private, no-store', vary: 'Cookie', 'x-robots-tag': 'noindex' })
   const address = getClientAddress()
   const { query, section, current, locale } = requestOptions(url, address)
@@ -48,7 +49,8 @@ export const load: PageServerLoad = async ({ url, cookies, setHeaders, getClient
     section,
     current,
     response,
+    theories: overview && query ? await searchMatches(question) : [],
     assistant: overview ? await answer(question, locale) : null,
     resources: query ? resourceIndex(locale, query) : [],
   }
-}
+}) satisfies PageServerLoad

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RelatedTheories from '$lib/components/RelatedTheories.svelte'
   import Answer from '$lib/search/Answer.svelte'
   import ExternalSources from '$lib/search/ExternalSources.svelte'
   import SearchBox from '$lib/search/SearchBox.svelte'
@@ -29,6 +30,7 @@
   {#if data.response}
     <h1>{data.query}</h1>
     {#if data.assistant}<Answer result={data.assistant} />{/if}
+    <RelatedTheories items={data.theories} />
     <ExternalSources resources={data.resources} />
     <p>
       <a href={$link('/war?view=positions&q=' + encodeURIComponent(data.query))}

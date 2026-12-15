@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Investigation from './Investigation.svelte'
   import ScoreHistory from '../ScoreHistory.svelte'
   import Recommendations from '$lib/cinema/Recommendations.svelte'
   import TheoryDiscussion from '$lib/components/TheoryDiscussion.svelte'
@@ -91,6 +92,7 @@
     <nav class="jump" aria-label={fr ? 'Sommaire' : 'Contents'}>
       <a href="#assessment">{fr ? 'Évaluation' : 'Assessment'}</a>
       <a href="#evidence">{fr ? 'Arguments' : 'Evidence'}</a>
+      <a href="#investigate">{fr ? 'Enquêter' : 'Investigate'}</a>
       <a href="#sources">Sources</a>
       <a href="#history">{fr ? 'Historique' : 'History'}</a>
       <a href="#questions">{fr ? 'Questions fréquentes' : 'FAQ'}</a>
@@ -138,6 +140,7 @@
       </div>
     {/if}
   {/each}
+  {#key data.entry.id}<Investigation {data} />{/key}
   <h2 id="sources">{fr ? 'Sources et attribution' : 'Sources and attribution'}</h2>
   {#each row.sources as item (item.url)}
     <p>

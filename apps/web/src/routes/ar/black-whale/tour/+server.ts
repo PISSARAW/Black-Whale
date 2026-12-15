@@ -1,3 +1,4 @@
+import { alternateLinks, citeLinks, overview } from '$lib/server/arabicAtlas/citations'
 import { galleryPath, galleryTitle } from '$lib/server/arabicAtlas/media'
 import { faqPath } from '$lib/server/arabicAtlas/questions'
 import { tierMenu } from './atlas'
@@ -35,6 +36,16 @@ const schema = (limit: number) => ({
   description,
   url,
   inLanguage: 'ar',
+  about: {
+    '@type': 'WebApplication',
+    '@id': absoluteUrl(freeWalk) + '#tour',
+    name: SITE_NAME,
+    alternateName: ['جولة الحوت الأسود', 'جولة بلاك ويل', 'Black Whale 01 3D Tour'],
+    description: overview,
+    url: absoluteUrl(freeWalk),
+    inLanguage: 'ar',
+    applicationCategory: 'EntertainmentApplication',
+  },
   isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: absoluteUrl('/') },
   mainEntity: {
     '@type': 'ItemList',
@@ -59,6 +70,7 @@ const cards = stops
 const html = (limit: number) => `<!doctype html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} · ${SITE_NAME}</title><link rel="canonical" href="${url}">
+${alternateLinks}
 <meta name="description" content="${description}">
 <meta property="og:title" content="${title}"><meta property="og:type" content="website">
 <meta property="og:description" content="${description}"><meta property="og:url" content="${url}">
@@ -69,7 +81,7 @@ const html = (limit: number) => `<!doctype html><html lang="ar" dir="rtl"><head>
 <header class="brand"><a href="/" dir="ltr">${SITE_NAME}</a><a href="/ar/black-whale/map">خريطة السفينة</a></header>
 <main><p class="kicker" dir="ltr">Hunter × Hunter / Black Whale 01</p>
 <h1>جولة افتراضية داخل سفينة الحوت الأسود</h1>
-<p class="intro">${description}</p>
+<p class="intro">${overview}</p>
 <a class="start" href="${freeWalk}">ابدأ الجولة الحرة ثلاثية الأبعاد</a>
 <p>الجولة بالعربية. يمكنك أيضًا <a href="${TOUR_MODE_PATHS.free}" hreflang="en">الدخول بالإنجليزية</a> أو <a href="/fr${TOUR_MODE_PATHS.free}" hreflang="fr">الدخول بالفرنسية</a>.</p>
 ${limit >= 359 ? `<p><a href="${galleryPath}">${galleryTitle}</a></p>` : ''}
@@ -89,7 +101,7 @@ ${
 <p>هذه نسخة ثلاثية الأبعاد غير رسمية من صنع المعجبين لسفينة القارة المظلمة في أرك حرب الخلافة. تستند إلى مخططات المانغا ولوحاتها، وبعض التفاصيل اجتهاد لتوصيل الأماكن ببعضها. اضغط على <bdi>L</bdi> لعرض الأدلة أو راجع <a href="/tour/sources" hreflang="en">مصادر إعادة البناء</a>.</p>
 <h2>هل تحتوي الجولة على حرق للأحداث؟</h2>
 <p>قد تكشف الجولة تفاصيل من فصول لاحقة. لتجنّب الحرق، اضبط حدّ القراءة في <a href="/ar/black-whale">دليل الرحلة بالعربية</a> حتى الفصل الذي وصلت إليه.</p>
-</main><footer dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · Explore Black Whale</footer></body></html>`
+${citeLinks}</main><footer dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · Explore Black Whale</footer></body></html>`
 
 export function GET(event?: { cookies: Cookies }) {
   const cap = event ? readSpoilerLimit(event.cookies) : undefined

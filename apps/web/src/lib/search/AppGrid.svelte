@@ -5,6 +5,7 @@
   const apps = [
     ['/hunter', 'aura', 'Hunter ID', 'Hunter ID'],
     ['/discover/feed', 'compass', 'Discover', 'Découvrir'],
+    ['/news', 'scroll', 'Hunter News', 'Hunter News'],
     ['/alerts', 'pendulum', 'Hunter Alerts', 'Hunter Alerts'],
     ['/', 'search', 'Search', 'Recherche'],
     ['/journeys', 'compass', 'Journeys', 'Parcours'],
@@ -35,7 +36,10 @@
 <nav aria-label="Applications">
   {#each apps as app (app[0])}
     <a href={$link(app[0])} onclick={close}
-      ><MangaIcon name={app[1]} size="1.65rem" />{app[$locale === 'fr' ? 3 : 2]}</a
+      ><MangaIcon name={app[1]} size="1.65rem" />{app[$locale === 'fr' ? 3 : 2]}
+      {#if app[0] === '/news'}<small
+          >{$locale === 'fr' ? 'Bientôt disponible' : 'Coming soon'}</small
+        >{/if}</a
     >
   {/each}
 </nav>
@@ -58,6 +62,12 @@
     text-decoration: none;
     font-size: 0.81rem;
     overflow-wrap: anywhere;
+  }
+  small {
+    color: #efc785;
+    font-size: 0.71rem;
+    line-height: 1.25;
+    margin-top: -0.25rem;
   }
   a:is(:hover, :focus-visible) {
     background: #ffffff12;

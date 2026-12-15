@@ -179,7 +179,7 @@ ${links(DISCOVERY_ROUTES.method)}
 - ${markdownLink(labels.full, localizedUrl(FULL_DISCOVERY_PATH, locale))}
 - ${markdownLink(labels.other, localizedUrl(DISCOVERY_PATH, otherLocale))}
 ${markdownDiscoveryLinks(DISCOVERY_ROUTES.feeds, locale, absoluteUrl)}
-`
+`.replace(/^- /gm, '')
 }
 
 type Dossier = {

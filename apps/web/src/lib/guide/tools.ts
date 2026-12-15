@@ -70,6 +70,17 @@ export const tools: Tool[] = [
     ],
   },
   {
+    path: '/nen-academy',
+    en: [
+      'Nen Academy',
+      'Study Nen types, proficiency and hybrid abilities through lessons and a Hatsu studio.',
+    ],
+    fr: [
+      'Nen Academy',
+      'Étudie les affinités, la maîtrise et les capacités mixtes dans les cours et l’atelier Hatsu.',
+    ],
+  },
+  {
     path: '/nen-archive',
     en: [
       'NenDex',

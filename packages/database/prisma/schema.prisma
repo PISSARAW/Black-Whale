@@ -793,6 +793,9 @@ model TheoryScan {
 }
 
 model Hunter {
+  academy AcademyMember[]
+  school AcademyDojo[]
+  diploma Boolean @default(false)
   id        String          @id @default(uuid())
   keyHash   String          @unique
   alias     String
@@ -810,4 +813,33 @@ model HunterSession {
 
   @@index([hunterId])
   @@index([expiresAt])
+}
+
+model AcademyDojo {
+  id String @id @default(uuid())
+  invite String @unique
+  teacherId String
+  teacher Hunter @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  members AcademyMember[]
+  posts AcademyPost[]
+}
+model AcademyMember {
+  dojoId String
+  hunterId String
+  dojo AcademyDojo @relation(fields: [dojoId], references: [id], onDelete: Cascade)
+  hunter Hunter @relation(fields: [hunterId], references: [id], onDelete: Cascade)
+  posts AcademyPost[]
+  @@id([dojoId, hunterId])
+}
+model AcademyPost {
+  id String @id @default(uuid())
+  dojoId String
+  hunterId String
+  member AcademyMember @relation(fields: [dojoId,hunterId], references: [dojoId,hunterId], onDelete: Cascade)
+  dojo AcademyDojo @relation(fields: [dojoId],references: [id],onDelete: Cascade)
+  created DateTime @default(now())
+  chapter Int
+  kind String
+  content String
+  @@index([dojoId,created])
 }

@@ -89,6 +89,7 @@ const staticRoutes: SitemapEntry[] = [
     : []),
   { path: '/relationships', changefreq: 'weekly', priority: '0.7', lastmod: CHARACTER_LASTMOD },
   { path: '/abilities', changefreq: 'weekly', priority: '0.7', lastmod: ABILITY_LASTMOD },
+  { path: '/nen-academy', changefreq: 'monthly', priority: '0.8' },
   { path: '/nen-archive', changefreq: 'monthly', priority: '0.6' },
   { path: '/fighting', changefreq: 'monthly', priority: '0.6' },
   { path: '/arena', changefreq: 'monthly', priority: '0.6' },

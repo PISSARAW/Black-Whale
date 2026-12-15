@@ -8,6 +8,7 @@
   type Profile = {
     id: string
     alias: string
+    diploma?: boolean
     revision: number
     favorites: string[]
     chapter: number | null
@@ -134,6 +135,13 @@
       <section>
         <small>{profile.id.slice(0, 8).toUpperCase()}</small>
         <h2>{profile.alias}</h2>
+        <a href={$link('/nen-academy')}
+          >{profile.diploma
+            ? $locale === 'fr'
+              ? 'Diplôme · Nen Academy'
+              : 'Nen Academy · Graduate'
+            : 'Nen Academy'}</a
+        >
         {#if !issued}{#key profile.id}<License
               id={profile.id}
               alias={profile.alias}

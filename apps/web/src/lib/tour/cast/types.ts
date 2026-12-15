@@ -122,6 +122,7 @@ export interface CastBeast {
 
 /** What the server hands the walk: the cast at one event, and which event. */
 export interface CastPayload {
+  voyage?: import('../voyageLog').VoyageLog
   eventId: string | null
   chapterNumber: number | null
   /** The reader's cap, or null when they have not set one. */

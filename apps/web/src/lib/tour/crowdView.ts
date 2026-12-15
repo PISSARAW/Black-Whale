@@ -108,7 +108,6 @@ export class CrowdView {
     if (!people.length) return
     this.figures ??= new CrowdFigures(this.THREE, this.scene, this.limit)
     for (const person of people) this.figures.draw(person, frame.calm, braces(frame, person))
-    this.figures.finish()
     this.count = people.length
     return people
   }

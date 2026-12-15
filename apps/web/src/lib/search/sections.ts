@@ -16,7 +16,11 @@ export const sections = {
 export type Section = keyof typeof sections
 export const tabs = Object.keys(sections) as Section[]
 const normalizedPath = (href: string) => href.split(/[?#]/)[0].replace(/\/+$/, '')
-const games = new Set([...Object.values(TOUR_MODE_PATHS).map(normalizedPath), '/tour/modes'])
+const games = new Set([
+  ...Object.values(TOUR_MODE_PATHS).map(normalizedPath),
+  '/tour/modes',
+  '/greed-island',
+])
 function gamePath(href: string) {
   const path = normalizedPath(href)
   const root = '/' + path.split('/')[1]

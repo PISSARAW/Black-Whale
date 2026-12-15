@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Seo from '$lib/components/Seo.svelte'
+  import { tools } from '$lib/guide/tools'
   import TheoryGraph from './TheoryGraph.svelte'
   import ScoreHistory from '../ScoreHistory.svelte'
   import Picker from './Picker.svelte'
@@ -7,6 +9,7 @@
   import type { PageData } from './$types'
   import './arena.css'
   let { data }: { data: PageData } = $props()
+  const arena = tools.find((tool) => tool.path === '/theories/arena')!
   const fr = $derived($locale === 'fr')
   const lang = $derived(fr ? 0 : 1)
   const match = $derived(data.match)
@@ -45,7 +48,12 @@
   }
 </script>
 
-<svelte:head><title>Theory Arena · Explore Black Whale</title></svelte:head>
+<Seo
+  title={fr
+    ? 'Theory Arena · Comparer les théories Hunter × Hunter'
+    : 'Theory Arena · Compare Hunter × Hunter theories'}
+  description={arena[$locale][1]}
+/>
 
 <section class="theory-arena">
   <a href={$link('/theories?chapter=' + data.chapter)}

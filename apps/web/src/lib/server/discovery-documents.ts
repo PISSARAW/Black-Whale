@@ -1,3 +1,4 @@
+import { tools } from '$lib/guide/tools'
 import { journeyIndex } from './journeys'
 import { editions } from './readingGuide'
 import { questionTopic, topics } from './voyageQuestions'
@@ -76,24 +77,39 @@ function localizedUrl(path: string, locale: Locale): string {
 // Compact labels keep the short discovery guide below 3,000 characters.
 const shortLabels: Record<string, [string, string]> = {
   '/greed-island': ['Greed Island demo', 'Démo Greed Island'],
-  '/guide': ['Game guide', 'Guide des jeux'],
+  '/guide': ['Tools', 'Outils'],
   '/ship': ['Ship map', 'Plan du navire'],
-  '/tour': ['3D tour', 'Visite 3D'],
   '/tour/modes': ['Game modes', 'Modes de jeu'],
+  '/tour': ['3D tour', 'Visite 3D'],
+  '/war': ['Recap', 'Résumé'],
+  '/war/kakin-princes': ['Kakin princes', 'Princes de Kakin'],
+  '/war/mysteries': ['Mysteries', 'Mystères'],
+  '/war/movements': ['Movements', 'Déplacements'],
+  '/war/who-knows-what': ['Who knows what', 'Qui sait quoi'],
+  '/war/alliances': ['Alliances', 'Alliances'],
   '/cinema': ['Cinema · Markdown', 'Cinéma · Markdown'],
-  '/community': ['Community', 'Communauté'],
-  '/tour/sources': ['Ship sources', 'Sources du navire'],
   '/about': ['Method', 'Méthode'],
-  '/abilities': ['Nen', 'Nen'],
+  '/abilities': ['Compare Nen', 'Comparer le Nen'],
   '/characters': ['Characters', 'Personnages'],
   '/timeline': ['Timeline', 'Chronologie'],
   '/relationships': ['Relationships', 'Relations'],
+}
+
+const extraPaths = new Set(['/tiktok', '/shorts', '/community', '/tour/sources'])
+
+function toolGuide(locale: Locale) {
+  const links = tools.map((tool) => {
+    const [name, description] = tool[locale]
+    return '- ' + markdownLink(name, localizedUrl(tool.path, locale)) + ' · ' + description
+  })
+  return [locale === 'fr' ? '## Outils' : '## Tools', ...links].join('\n')
 }
 
 function guide(locale: Locale): string {
   const labels = copy[locale]
   const links = (routes: (typeof DISCOVERY_ROUTES)[keyof typeof DISCOVERY_ROUTES]) =>
     routes
+      .filter((route) => !extraPaths.has(route.path))
       .map((route) => {
         const label = shortLabels[route.path]?.[locale === 'fr' ? 1 : 0] ?? route[locale]
         return '- ' + markdownLink(label, localizedUrl(route.path, locale))
@@ -126,6 +142,10 @@ ${links(DISCOVERY_ROUTES.analyses)}
 ## ${labels.experiences}
 
 ${labels.island}
+${tools
+  .filter((tool) => !['/', '/abilities#compare', '/greed-island'].includes(tool.path))
+  .map((tool) => '- ' + markdownLink(tool[locale][0], localizedUrl(tool.path, locale)))
+  .join('\n')}
 
 ${links(DISCOVERY_ROUTES.experiences)}
 
@@ -277,6 +297,8 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
       '# ' +
       SITE_NAME +
       '\n\n' +
+      toolGuide(locale) +
+      '\n\n' +
       voyageSection(locale, limit) +
       '\n\n' +
       journeySection(locale, limit) +
@@ -290,6 +312,14 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
   const document =
     [
       discoveryGuides[locale].trimEnd(),
+      toolGuide(locale),
+      markdownDiscoveryLinks(
+        [...DISCOVERY_ROUTES.experiences, ...DISCOVERY_ROUTES.method].filter((route) =>
+          extraPaths.has(route.path),
+        ),
+        locale,
+        (path) => localizedUrl(path, locale),
+      ),
       editions
         .map(
           ({ copy, path }) =>

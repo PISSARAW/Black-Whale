@@ -1,21 +1,13 @@
+import { tools } from '$lib/guide/tools'
 import { MORENA_MODE_CHAPTER } from '$lib/tour/modePaths'
 import type { SearchDocument } from './siteSearchRanking'
 
 const PAGES = [
+  ...tools.map(({ path, en, fr }) => [path, en[0], fr[0]] as const),
   [
     '/theories/backtest',
     'Fan theories · Prediction accuracy and calibration',
     'Théories de fans · Fiabilité et calibration des prédictions',
-  ],
-  [
-    '/theories/community',
-    'Theory creators and leaderboard',
-    'Créateurs et classement des théories',
-  ],
-  [
-    '/theories/arena',
-    'Theory Arena · Compare fan theories',
-    'Theory Arena · Comparer les théories',
   ],
   ['/theories', 'Black Whale fan theories', 'Théories de fans du Black Whale'],
   ['/journeys', 'Black Whale journeys', 'Parcours du Black Whale'],
@@ -42,21 +34,17 @@ const PAGES = [
   ['/knowledge', 'Who knows what', 'Qui sait quoi'],
   ['/recap', 'Succession War recap', 'Résumé de la guerre de succession'],
   ['/tour?world=free', 'Free tour', 'Visite libre'],
-  ['/', 'Black Whale', 'Black Whale'],
   ['/ship', 'Ship map', 'Carte du navire'],
   ['/tour', 'Virtual tour', 'Visite virtuelle'],
   ['/timeline', 'Timeline', 'Chronologie'],
   ['/characters', 'Passenger registry', 'Registre des personnages'],
   ['/abilities', 'Ability archive', 'Archive des pouvoirs'],
-  ['/nen-archive', 'NenDex · Nen scanner', 'NenDex · Scanner du Nen'],
   ['/relationships', 'Faction network', 'Réseau des factions'],
   [
     '/scenarios',
     'Political scenarios and behavioral simulations',
     'Scénarios politiques et simulations comportementales',
   ],
-  ['/simulations', 'Simulations', 'Simulations'],
-  ['/reconstruction', 'Living reconstruction', 'Reconstruction vivante'],
   ['/reconstruction/v3', 'Counterfactual scenarios', 'Scénarios et branches alternatives'],
   ['/investigation', 'Investigation cases', 'Enquêtes et indices'],
   ['/hunt', 'Hunt game', 'Jeu de traque'],
@@ -72,16 +60,27 @@ const PAGES = [
   ['/about', 'About and methodology', 'À propos et méthode'],
 ] as const
 
+const aliases: Record<string, string[]> = {
+  '/': ['Black Whale', 'Search engine', 'Moteur de recherche'],
+  '/theories/arena': ['Compare fan theories', 'Comparer les théories'],
+  '/theories/community': ['Theory creators', 'Créateurs de théories', 'YouTube'],
+  '/reconstruction': ['Living reconstruction', 'Reconstruction vivante'],
+  '/nen-archive': ['Nen scanner', 'Scanner du Nen'],
+  '/simulations': ['Simulations', 'Alternative scenarios'],
+}
+
 export function searchPages(): SearchDocument[] {
+  const descriptions = new Map(tools.map((tool) => [tool.path, tool.en[1] + ' ' + tool.fr[1]]))
   return PAGES.map(([href, titleEn, titleFr]) => ({
     id: `page:${href}`,
     kind: 'page',
     title: titleEn,
+    aliases: aliases[href],
     titleEn,
     titleFr,
     href,
     chapter: href === '/tour/morena' ? MORENA_MODE_CHAPTER : null,
-    text: `${titleEn} ${titleFr}`,
+    text: [titleEn, titleFr, descriptions.get(href)].filter(Boolean).join(' '),
     excerpt: '',
     category: 'none',
     dated: true,

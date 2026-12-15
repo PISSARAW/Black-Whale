@@ -1,7 +1,7 @@
 export const guideCopy = {
   fr: {
     summary:
-      'Explore le navire en 2D et en 3D, choisis un mode de jeu, découvre les applications du Nen dans chaque expérience et retrouve les films et vidéos YouTube de Black Whale.',
+      'Cherche un événement, compare deux théories ou pouvoirs de Nen, suis les déplacements sur le Black Whale et découvre les simulations, les jeux et les films.',
     contents: 'Dans ce guide',
     map: 'Ship · Carte du navire',
     mapText:
@@ -49,7 +49,7 @@ export const guideCopy = {
   },
   en: {
     summary:
-      'Explore the ship in 2D and 3D, choose a game mode, learn how Nen works in each experience, and find Black Whale films and YouTube videos.',
+      'Search for an event, compare theories or Nen abilities, trace movements aboard the Black Whale and explore simulations, games and fan films.',
     contents: 'In this guide',
     map: 'Ship · Deck map',
     mapText:

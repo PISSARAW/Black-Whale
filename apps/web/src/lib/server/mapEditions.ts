@@ -1,3 +1,4 @@
+import { shipNames } from './arabicAtlas/variants'
 import { mapLanguages } from '$lib/reading/mapLanguages'
 import type { SearchDocument } from './siteSearchRanking'
 
@@ -227,7 +228,7 @@ const mapQueries: Record<string, string[]> = {
   'pt-br': ['Mapa interativo guerra de sucessão Hunter x Hunter'],
   de: ['Hunter x Hunter interaktive Karte Black Whale'],
   it: ['Mappa interattiva Black Whale Hunter x Hunter'],
-  ar: ['خريطة الحوت الأسود هنتر هنتر'],
+  ar: ['خريطة الحوت الأسود هنتر هنتر', ...shipNames.map((name) => 'خريطة سفينة ' + name)],
   id: ['Peta interaktif Black Whale Hunter x Hunter'],
   tr: ['Hunter x Hunter veraset savaşı haritası'],
   ko: ['헌터헌터 왕위계승전 인물관계도'],

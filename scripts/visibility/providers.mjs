@@ -8,7 +8,7 @@ export const credentials = new Map([
 ])
 
 function searchRequest(engine, item, key) {
-  const country = { fr: 'FR', ar: 'SA' }[item.locale] ?? 'US'
+  const country = item.locale === 'ar' ? (item.country ?? 'SA') : item.locale === 'fr' ? 'FR' : 'US'
   const region =
     engine === 'google'
       ? { gl: country.toLowerCase(), hl: item.locale }

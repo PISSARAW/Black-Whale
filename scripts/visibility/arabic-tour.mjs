@@ -21,3 +21,24 @@ export const arabicTour = queries.map(([slug, query]) => ({
   query,
   prompt: query + ' أعطني رابطًا مباشرًا للجولة إن وُجدت.',
 }))
+
+// Separate holdout queries, not verbatim copies of the on-page examples.
+// VISIBILITY_PANEL=arabic-variants, 12 requests per selected provider.
+const regions = [
+  ['EG', 'ازاي ادخل سفينه الحوت الاسود واتفرج عليها من جوه', 'خريطة أدوار سفينة هنتر ع الموبايل'],
+  ['SA', 'وين ألقى جولة ثلاثية الأبعاد في بلاك ويل؟', 'أبي أشوف سفينة القناص من داخل بدون تحميل'],
+  ['JO', 'في موقع بقدر ألفّ فيه جوّا سفينة هنتر؟', 'وين في صور لطوابق بلاك وايل من جوّا؟'],
+  ['IQ', 'شلون أتجوّل بسفينة الحوت الأسود من الموبايل؟', 'أكو خريطة تفاعلية لسفينة هانتر هانتر؟'],
+  ['MA', 'فين نقدر ندور وسط سفينة الحوت لكحل ديال هنتر؟', 'واش كاينة جولة فبلاك ويل ٣D فالتليفون؟'],
+  ['DZ', 'كاين موقع ندور فيه داخل الباطو تاع هنتر؟', 'وين نلقى بلان تاع سفينة بلاكويل؟'],
+]
+export const arabicVariants = regions.flatMap(([country, ...queries]) =>
+  queries.map((query, index) => ({
+    id: 'tour-ar-' + country.toLowerCase() + '-' + (index + 1),
+    country,
+    locale: 'ar',
+    topic: 'arabic-variants-' + country,
+    query,
+    prompt: query + ' أعطني رابطًا مباشرًا لما أسأل عنه إن وُجد.',
+  })),
+)

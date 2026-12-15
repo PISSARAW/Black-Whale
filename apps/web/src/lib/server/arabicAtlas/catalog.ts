@@ -1,3 +1,4 @@
+import { placeAliases } from './variants'
 import { arabicTourPath } from '$lib/reading/arabicTour'
 import { walkLink } from '$lib/i18n/tour/path'
 import { TOUR_MODE_PATHS } from '$lib/tour/modePaths'
@@ -356,18 +357,21 @@ export type Tier = (typeof tiers)[number]
 export type Stop = Tier['stops'][number]
 export const atlasPages = tiers.flatMap((tier) => [tier, ...tier.stops])
 export function atlasDocuments(): SearchDocument[] {
-  return atlasPages.map(({ name, path, visibleFrom, description }) => ({
-    id: 'page:' + path,
-    kind: 'page',
-    chapter: visibleFrom,
-    dated: true,
-    category: 'none',
-    href: path,
-    title: name,
-    titleEn: name,
-    titleFr: name,
-    aliases: [name + ' الحوت الأسود', 'جولة ' + name + ' هنتر هنتر'],
-    text: description,
-    excerpt: description,
-  }))
+  return atlasPages.map((page) => {
+    const { name, path, visibleFrom, description } = page
+    return {
+      id: 'page:' + path,
+      kind: 'page',
+      chapter: visibleFrom,
+      dated: true,
+      category: 'none',
+      href: path,
+      title: name,
+      titleEn: name,
+      titleFr: name,
+      aliases: [...placeAliases(page), name + ' الحوت الأسود', 'جولة ' + name + ' هنتر هنتر'],
+      text: description,
+      excerpt: description,
+    }
+  })
 }

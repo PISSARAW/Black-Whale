@@ -1,3 +1,4 @@
+import { tourAliases } from './arabicAtlas/variants'
 import { mediaDocuments } from '$lib/server/arabicAtlas/media'
 import { faqDocuments } from '$lib/server/arabicAtlas/questions'
 import { atlasDocuments } from '$lib/server/arabicAtlas/catalog'
@@ -196,11 +197,7 @@ async function buildSearchCatalog() {
         title: arabicTourTitle,
         titleEn: arabicTourTitle,
         titleFr: arabicTourTitle,
-        aliases: [
-          'جولة الحوت الأسود 3D',
-          'استكشاف سفينة بلاك ويل',
-          'سفينة القارة المظلمة ثلاثية الأبعاد',
-        ],
+        aliases: tourAliases,
         text: arabicTourDescription,
         excerpt: arabicTourDescription,
       } satisfies SearchDocument,

@@ -1,3 +1,4 @@
+import { placeKey } from '$lib/search/arabic'
 /**
  * Finding a place in the reconstruction by name.
  *
@@ -24,11 +25,7 @@ export interface Naming {
 }
 
 function normalizeSearch(text: string) {
-  return text
-    .toLowerCase()
-    .replace(/[ً-ٟـ]/g, '')
-    .replace(/[إأآٱ]/g, 'ا')
-    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
+  return placeKey(text.toLowerCase())
 }
 
 /** The query, cut into the terms every match has to satisfy. */

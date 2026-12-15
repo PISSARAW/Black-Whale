@@ -1,3 +1,4 @@
+import { alternateLinks, citeLinks } from '$lib/server/arabicAtlas/citations'
 import type { RequestHandler } from './$types'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import { faqPath, faqTitle, visibleSections, type Entry } from '$lib/server/arabicAtlas/questions'
@@ -12,11 +13,16 @@ const url = absoluteUrl(faqPath)
 const description =
   'تعرّف على طريقة زيارة بلاك ويل من الجوال والكمبيوتر، وابحث عن الغرف والطوابق ومصادر تصميمها في مانغا هنتر × هنتر.'
 function schema(entries: Entry[]) {
-  const mainEntity = entries.map(({ id, question, answer }) => ({
+  const mainEntity = entries.map(({ id, question, answer, link, chapter }) => ({
     '@type': 'Question',
     url: url + '#' + id,
     name: question,
-    acceptedAnswer: { '@type': 'Answer', text: answer },
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: answer,
+      inLanguage: 'ar',
+      ...(chapter === null ? {} : { citation: absoluteUrl(link) }),
+    },
   }))
   return JSON.stringify({
     '@context': 'https://schema.org',
@@ -53,6 +59,7 @@ function page(limit: number) {
   return `<!doctype html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${faqTitle} | هنتر × هنتر</title><link rel="canonical" href="${url}">
+${alternateLinks}
 <meta name="description" content="${description}"><meta property="og:type" content="website">
 <meta property="og:title" content="${faqTitle}"><meta property="og:url" content="${url}">
 <meta property="og:description" content="${description}"><meta property="og:image" content="${DEFAULT_IMAGE}">
@@ -61,7 +68,7 @@ function page(limit: number) {
 <main><p class="kicker" dir="ltr">BLACK WHALE 01 / FAQ</p><h1>${faqTitle}</h1>
 <p class="intro">${description}</p>
 <p>عدد الأسئلة المتاحة الآن <bdi>${entries.length}</bdi> · <a href="/ar/black-whale">ضبط حدّ القراءة</a></p>
-<nav id="index" aria-label="فهرس الأسئلة">${menu}</nav>${body}</main></body></html>`
+<nav id="index" aria-label="فهرس الأسئلة">${menu}</nav>${body}${citeLinks}</main></body></html>`
 }
 export const GET: RequestHandler = ({ cookies }) => {
   const cap = readSpoilerLimit(cookies)

@@ -1,3 +1,4 @@
+import { indexPath } from '$lib/server/arabicAtlas/citations'
 import { galleryTitle, galleryPath, videos as tourVideos } from '$lib/server/arabicAtlas/media'
 import { faqPath, faqTitle, visibleSections } from '$lib/server/arabicAtlas/questions'
 import { atlasPages } from '$lib/server/arabicAtlas/catalog'
@@ -85,7 +86,7 @@ const shortLabels: Record<string, [string, string]> = {
   '/clash': ['Clash', 'Clash'],
   '/nen-simulator': ['Nen lab', 'Simu Nen'],
   '/theories/arena': ['Arena', 'Arène'],
-  '/cite': ['Answers · CSV', 'Réponses · CSV'],
+  '/cite': ['Answers', 'Réponses'],
   '/theories/community': ['Creators', 'Créateurs'],
   '/reconstruction': ['Routes', 'Trajets'],
   '/simulations': ['Scenarios', 'Scénarios'],
@@ -154,7 +155,7 @@ ${links(DISCOVERY_ROUTES.analyses)}
 
 ## ${labels.experiences}
 
-- ${markdownLink('جولة 3D', absoluteUrl(arabicTourPath))}
+- ${markdownLink('جولة 3D', absoluteUrl(arabicTourPath))} [عربي](${indexPath})
 ${labels.island}
 ${tools
   .filter((tool) => !['/', '/abilities#compare', '/greed-island'].includes(tool.path))
@@ -360,6 +361,7 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
       ),
       [
         '## طوابق الحوت الأسود وأماكن الجولة ثلاثية الأبعاد',
+        markdownLink('فهرس الجولة بالعربية', absoluteUrl(indexPath)),
         markdownLink(galleryTitle, absoluteUrl(galleryPath)),
         ...tourVideos.map(
           (v) => '- ' + markdownLink(v.title, absoluteUrl(v.path)) + ' ' + v.description,

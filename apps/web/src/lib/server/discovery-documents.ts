@@ -74,10 +74,32 @@ function localizedUrl(path: string, locale: Locale): string {
   return absoluteUrl(localizePath(path, locale))
 }
 
+// Compact labels keep the short discovery guide below 3,000 characters.
+const shortLabels: Record<string, [string, string]> = {
+  '/greed-island': ['Greed Island demo', 'Démo Greed Island'],
+  '/guide': ['Game guide', 'Guide des jeux'],
+  '/ship': ['Ship map', 'Plan du navire'],
+  '/tour': ['3D tour', 'Visite 3D'],
+  '/tour/modes': ['Game modes', 'Modes de jeu'],
+  '/cinema': ['Cinema · Markdown', 'Cinéma · Markdown'],
+  '/community': ['Community', 'Communauté'],
+  '/tour/sources': ['Ship sources', 'Sources du navire'],
+  '/about': ['Method', 'Méthode'],
+  '/abilities': ['Nen', 'Nen'],
+  '/characters': ['Characters', 'Personnages'],
+  '/timeline': ['Timeline', 'Chronologie'],
+  '/relationships': ['Relationships', 'Relations'],
+}
+
 function guide(locale: Locale): string {
   const labels = copy[locale]
   const links = (routes: (typeof DISCOVERY_ROUTES)[keyof typeof DISCOVERY_ROUTES]) =>
-    markdownDiscoveryLinks(routes, locale, (path) => localizedUrl(path, locale))
+    routes
+      .map((route) => {
+        const label = shortLabels[route.path]?.[locale === 'fr' ? 1 : 0] ?? route[locale]
+        return '- ' + markdownLink(label, localizedUrl(route.path, locale))
+      })
+      .join('\n')
   const otherLocale = locale === 'en' ? 'fr' : 'en'
   return `# ${SITE_NAME}
 
@@ -237,7 +259,8 @@ function filmSection(locale: Locale): string {
   const entries = FILMS.map((film) => {
     const { title, synopsis } = film.copy[locale]
     const reference = film.chapters ? ` · ${copy[locale].film} — ${film.chapters.join('–')}` : ''
-    return `- ${markdownLink(title, localizedUrl(filmPath(film), locale))} · ${synopsis}${reference}`
+    const page = localizedUrl(filmPath(film), locale)
+    return `- ${markdownLink(title, page)} · ${synopsis}${reference} · ${markdownLink('Markdown', page + '/source.md')}`
   })
   return `## ${copy[locale].films}\n\n${entries.join('\n')}`
 }

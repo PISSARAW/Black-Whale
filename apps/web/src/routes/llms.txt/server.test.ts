@@ -66,6 +66,7 @@ describe('llms-full.txt', () => {
         locale === 'fr' ? 'Beyond se livre aux Zodiaques' : 'Beyond surrenders to the Zodiacs',
       )
       expect(body).toContain(`(${SITE_URL}${prefix}/cinema/hisoka-vs-chrollo)`)
+      expect(body).toContain(`(${SITE_URL}${prefix}/cinema/hisoka-vs-chrollo/source.md)`)
       expect(body).toContain(`(${SITE_URL}${prefix}/greed-island)`)
     },
   )

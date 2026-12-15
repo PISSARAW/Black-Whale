@@ -1,5 +1,6 @@
 <script lang="ts">
   import { locale, link } from '$lib/i18n'
+  import { page } from '$app/stores'
   import {
     settings,
     temporary,
@@ -25,7 +26,7 @@
   } from '$lib/alerts/model'
   import './alerts.css'
   let query = ''
-  let scope: Scope = 'all'
+  let scope: Scope = $page.url.searchParams.get('scope') === 'news' ? 'news' : 'all'
   let all = false
   let warning = ''
   $: fr = $locale === 'fr'
@@ -35,6 +36,7 @@
         chapter: 'Chapitres',
         film: 'Cinéma',
         theory: 'Théories',
+        news: 'Hunter News',
         following: 'Abonnements',
       }
     : {
@@ -42,6 +44,7 @@
         chapter: 'Chapters',
         film: 'Cinema',
         theory: 'Theories',
+        news: 'Hunter News',
         following: 'Following',
       }
   $: draft = { scope, query: query.trim() }
@@ -92,6 +95,7 @@
 <main class="hunter-alerts">
   <a href={$link('/discover/feed')}>← Discover</a>
   <h1>Hunter Alerts</h1>
+  <a href={$link('/news')}>Hunter News →</a>
   {#if $chapter !== null}<small>CH. {$chapter}</small>{/if}
   <p>
     {fr

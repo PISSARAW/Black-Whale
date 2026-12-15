@@ -5,6 +5,7 @@
   const apps = [
     ['/hunter', 'aura', 'Hunter ID', 'Hunter ID'],
     ['/discover/feed', 'compass', 'Discover', 'Découvrir'],
+    ['/news', 'scroll', 'Hunter News', 'Hunter News'],
     ['/alerts', 'pendulum', 'Hunter Alerts', 'Hunter Alerts'],
     ['/', 'search', 'Search', 'Recherche'],
     ['/journeys', 'compass', 'Journeys', 'Parcours'],

@@ -47,6 +47,7 @@ COPY --from=builder /app/data ./data
 # Kept in the runtime image so deploy.sh can submit the changed catalogue URLs
 # through the same pinned Node release that serves the site.
 COPY --from=builder /app/scripts/submit-indexnow.mjs ./scripts/submit-indexnow.mjs
+COPY scripts/hunter-news/monitor.mjs scripts/hunter-news/cli.mjs ./scripts/hunter-news/
 
 # Docker copies this owned subdirectory into a new volume at /var/lib/black-whale.
 RUN mkdir -p /var/lib/black-whale/state \

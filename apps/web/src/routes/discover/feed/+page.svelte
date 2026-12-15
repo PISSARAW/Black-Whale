@@ -32,6 +32,7 @@
         chapter: 'Chapitres',
         film: 'Cinéma',
         theory: 'Théories',
+        news: 'Hunter News',
       }
     : {
         personal: 'For you',
@@ -41,6 +42,7 @@
         chapter: 'Chapters',
         film: 'Cinema',
         theory: 'Theories',
+        news: 'Hunter News',
       }
   $: rows = rank(data.rows, { ...prefs, mode, filter, favorites: $favorites })
   onMount(() => {

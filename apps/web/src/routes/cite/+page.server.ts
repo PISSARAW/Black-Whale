@@ -1,4 +1,5 @@
 import { parsePathname } from '$lib/i18n/config'
+import { citationIndex } from '$lib/server/eventSources'
 import { citationCases } from '$lib/server/citationCases'
 import { readSpoilerLimit } from '$lib/server/spoiler'
 import { sceneIndex } from '$lib/server/sceneIndex'
@@ -10,6 +11,7 @@ export const load: PageServerLoad = async ({ cookies, url, setHeaders }) => {
   const { locale } = parsePathname(url.pathname)
   const scenes = await sceneIndex(locale, limit)
   return {
+    eventGroups: await citationIndex(locale, limit),
     cases: citationCases(locale, limit),
     count: scenes.length,
     first: scenes[0]?.chapter,

@@ -1,7 +1,6 @@
 import { archiveLimit, relatedTheories } from '$lib/server/theories/connections'
 import { voyagePath } from '$lib/server/voyageNotes'
-import { readableEvent } from '$lib/server/eventReveals'
-import { error } from '@sveltejs/kit'
+import { eventSource, type CuratedEvent } from '$lib/server/eventSources'
 import { localizedLoad } from '$lib/server/localized-load'
 import { readDataFile } from '$lib/server/data-files'
 import { readingBacklink } from '$lib/server/reading'
@@ -10,25 +9,6 @@ import { publicCharacterWhere } from '$lib/server/character-visibility'
 import { resolveTierSlug } from '$lib/components/map/projection/tierAnchors'
 import { prisma } from '$lib/server/db'
 import type { PageServerLoad } from './$types'
-
-interface SourceRef {
-  chapterId: string
-  note?: string
-}
-
-interface CuratedEvent {
-  id: string
-  chapter: number
-  chapterTitle: string
-  sequence: number
-  title: string
-  legacyTitles?: string[]
-  summary?: string
-  occurredAtLabel?: string
-  occursOnBlackWhale?: boolean
-  modifiedAt: string
-  sources: SourceRef[]
-}
 
 interface AbilityUse {
   id: string
@@ -94,19 +74,13 @@ async function loadDatabaseContext(event: CuratedEvent, spoilerLimit?: number) {
 
 export const load: PageServerLoad = localizedLoad(
   async ({ params, cookies, url }: Parameters<PageServerLoad>[0]) => {
-    const [events, uses, abilities, characters] = await Promise.all([
-      readDataFile<CuratedEvent[]>('events/events.json'),
+    const spoilerLimit = archiveLimit(readSpoilerLimit(cookies), url)
+    const [event, uses, abilities, characters] = await Promise.all([
+      eventSource(params.slug, spoilerLimit),
       readDataFile<AbilityUse[]>('abilities/uses.json'),
       readDataFile<NamedRecord[]>('abilities/abilities.json'),
       readDataFile<NamedRecord[]>('characters/characters.json'),
     ])
-    const spoilerLimit = archiveLimit(readSpoilerLimit(cookies), url)
-    const event = events.find(
-      (candidate) =>
-        candidate.id === params.slug && candidate.chapter <= (spoilerLimit ?? Infinity),
-    )
-    if (!event || !readableEvent(event.id, spoilerLimit)) throw error(404, 'Event not found')
-
     const [{ databaseEvent, location, participantCharacters }, recapHref] = await Promise.all([
       loadDatabaseContext(event, spoilerLimit),
       readingBacklink(event.id, event.chapter),

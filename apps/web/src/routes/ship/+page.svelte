@@ -165,6 +165,12 @@
     <div>
       <h1>Black Whale <em>01</em></h1>
       <p>{$t.ship.workspace.intro}</p>
+      {#if data.citationId}
+        <a data-hatsu-pass href={$link('/events/' + encodeURIComponent(data.citationId))}
+          >{$locale === 'fr' ? 'Citer cet événement' : 'Cite this event'} →</a
+        >
+        ·
+      {/if}
       {#if eventSourceId}
         <a data-hatsu-pass href={$link(`/timeline#event-${eventSourceId}`)}
           >{$t.discovery.event.openTimeline} →</a

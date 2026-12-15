@@ -75,7 +75,7 @@ export const DISCOVERY_ROUTES = {
     { path: '/shorts', en: 'YouTube Shorts', fr: 'YouTube Shorts' },
   ],
   method: [
-    { path: '/cite', en: 'Citations and CSV', fr: 'Citations et CSV' },
+    { path: '/cite', en: 'Cite events · CSV', fr: 'Citer un fait · CSV' },
     {
       path: '/about',
       en: 'Editorial method, scope and reuse',

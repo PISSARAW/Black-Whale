@@ -214,6 +214,18 @@ function eventAfter(events: TimelineEvent[], index: number) {
   return events[index + 1] || null
 }
 
+// A stale or spoiler-filtered selection falls back to another map state.
+function citationId(selected: TimelineEvent | null, request: ReturnType<typeof requestFrom>) {
+  if (!selected?.sourceId) return
+  if (request.eventId) {
+    return [selected.id, selected.sourceId].includes(request.eventId)
+      ? selected.sourceId
+      : undefined
+  }
+  if (request.legacySequence !== undefined && request.legacySequence !== selected.sequence) return
+  return selected.sourceId
+}
+
 function selectedMetadata(selected: TimelineEvent | null) {
   return {
     sequence: selected?.sequence ?? 0,
@@ -260,6 +272,7 @@ export async function loadShipPage(event: Parameters<PageServerLoad>[0]) {
     localizedContent: catalog.localizedContent,
     sequence: metadata.sequence,
     selectedEventIndex: selection.index,
+    citationId: citationId(selected, request),
     selectedPerspectiveId: perspectiveId,
     selectedTrackingTarget: trackingTarget({
       requested: request.trackingTarget,

@@ -65,6 +65,26 @@
         : 'Credit Yoshihiro Togashi’s manga published by Shueisha for the story. For a timeline or comparison, add the link to the brief you used.'}
     </p>
   </header>
+  {#if data.eventGroups.length}
+    <section id="events">
+      <h2>{fr ? 'Citer un événement' : 'Cite an event'}</h2>
+      <p>
+        {fr
+          ? 'Choisissez le chapitre puis la fiche à citer. Le lien de la carte sert à retrouver une vue du navire.'
+          : 'Choose a chapter and cite the individual event page. Use the map link to share a view of the ship.'}
+      </p>
+      {#each data.eventGroups as group (group.chapter)}
+        <details>
+          <summary>{fr ? 'Chapitre' : 'Chapter'} {group.chapter} · {group.entries.length}</summary>
+          <ul>
+            {#each group.entries as entry (entry.path)}
+              <li><a href={$link(entry.path)}>{entry.title}</a></li>
+            {/each}
+          </ul>
+        </details>
+      {/each}
+    </section>
+  {/if}
   {#if data.count}
     <section id="data">
       <h2>{fr ? 'Index des scènes' : 'Scene index'}</h2>
@@ -127,6 +147,16 @@
   }
   section h2 {
     margin: 0.5rem 0 1rem;
+  }
+  #events {
+    max-height: 23rem;
+    overflow: auto;
+    margin-block: 1.5rem;
+  }
+  summary {
+    cursor: pointer;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   }
   section h2 a {
     color: inherit;

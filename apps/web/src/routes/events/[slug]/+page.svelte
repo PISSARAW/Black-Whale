@@ -1,46 +1,69 @@
 <script lang="ts">
+  import Cite from '$lib/reading/Cite.svelte'
+  import { absoluteUrl } from '$lib/seo/config'
   import Recommendations from '$lib/cinema/Recommendations.svelte'
   import RelatedTheories from '$lib/components/RelatedTheories.svelte'
   import type { PageData } from './$types'
   import Seo from '$lib/components/Seo.svelte'
   import { articleSchema, breadcrumbSchema, publisherSchema } from '$lib/seo/schema'
-  import { link, locale, t } from '$lib/i18n'
+  import { link as localizedLink, locale, t } from '$lib/i18n'
   import { readingCopy } from '$lib/reading/copy'
   import { LOCALE_TAGS } from '$lib/i18n/config'
 
   let { data }: { data: PageData } = $props()
   let event = $derived(data.event)
+  const path = $derived($localizedLink('/events/' + encodeURIComponent(event.id)))
+  const markdown = $derived(path + '/source.md')
   let description = $derived($t.discovery.event.seoDescription(event.title, event.chapter))
   const chapterNumber = (chapterId: string) => chapterId.replace(/^ch-/, '').split('.')[0]
 </script>
+
+<svelte:head>
+  <link rel="alternate" type="text/markdown" href={absoluteUrl(markdown)} />
+</svelte:head>
 
 <Seo
   title={$t.discovery.event.seoTitle(event.title)}
   {description}
   type="article"
   jsonLd={[
-    articleSchema({
-      name: event.title,
-      path: $link(`/events/${event.id}`),
-      description: event.summary ?? description,
-      language: LOCALE_TAGS[$locale].html,
-      modifiedAt: event.modifiedAt,
-      mainEntity: { '@type': 'Thing', name: event.title },
-    }),
+    {
+      ...articleSchema({
+        name: event.title,
+        path,
+        description: event.summary ?? description,
+        language: LOCALE_TAGS[$locale].html,
+        modifiedAt: event.modifiedAt,
+        mainEntity: { '@type': 'Thing', name: event.title },
+      }),
+      citation: {
+        '@type': 'Chapter',
+        name: event.chapterTitle,
+        position: event.chapter,
+        isPartOf: { '@type': 'CreativeWorkSeries', name: 'Hunter × Hunter' },
+      },
+      encoding: {
+        '@type': 'MediaObject',
+        encodingFormat: 'text/markdown',
+        contentUrl: absoluteUrl(markdown),
+      },
+    },
     publisherSchema(),
     breadcrumbSchema([
-      { name: $t.common.home, path: $link('/') },
-      { name: $t.discovery.event.archive, path: $link('/timeline') },
-      { name: event.title, path: $link(`/events/${event.id}`) },
+      { name: $t.common.home, path: $localizedLink('/') },
+      { name: $t.discovery.event.archive, path: $localizedLink('/timeline') },
+      { name: event.title, path: $localizedLink(`/events/${event.id}`) },
     ]),
   ]}
 />
 
 <article class="event-dossier" data-event-detail={event.id}>
-  <nav><a href={$link(`/timeline#event-${event.id}`)}>← {$t.discovery.event.archive}</a></nav>
+  <nav>
+    <a href={$localizedLink(`/timeline#event-${event.id}`)}>← {$t.discovery.event.archive}</a>
+  </nav>
   {#if data.chapterHref}
     <nav>
-      <a href={$link(data.chapterHref)}
+      <a href={$localizedLink(data.chapterHref)}
         >{$t.discovery.chapter(event.chapter)} · {$locale === 'fr'
           ? 'Guide de lecture'
           : 'Reading guide'}</a
@@ -48,13 +71,18 @@
     </nav>
   {/if}
   {#if data.recapHref}
-    <nav><a href={$link(data.recapHref)}>{readingCopy[$locale].title}</a></nav>
+    <nav><a href={$localizedLink(data.recapHref)}>{readingCopy[$locale].title}</a></nav>
   {/if}
   <header>
     <p class="chapter">{$t.discovery.chapter(event.chapter)} · {event.chapterTitle}</p>
     <h1>{event.title}</h1>
     <p class="answer">{event.summary}</p>
   </header>
+
+  <Cite reference={{ title: event.title, path, chapters: [event.chapter] }} />
+  <a href={markdown} data-sveltekit-reload
+    >{$locale === 'fr' ? 'Fiche Markdown' : 'Markdown source'}</a
+  >
 
   <dl class="facts">
     <div>
@@ -78,7 +106,7 @@
       <h2>{$t.discovery.event.participants}</h2>
       <ul class="chips">
         {#each data.participants as participant (participant.id)}
-          <li><a href={$link(`/characters/${participant.id}`)}>{participant.name}</a></li>
+          <li><a href={$localizedLink(`/characters/${participant.id}`)}>{participant.name}</a></li>
         {/each}
       </ul>
     </section>
@@ -90,7 +118,7 @@
       <ul class="uses">
         {#each data.uses as use (use.id)}
           <li>
-            <a href={$link(`/abilities/${use.abilityId}`)}>{use.abilityName}</a>
+            <a href={$localizedLink(`/abilities/${use.abilityId}`)}>{use.abilityName}</a>
             <span>{use.userName} · {use.note}</span>
           </li>
         {/each}
@@ -103,7 +131,7 @@
     <ul class="chips">
       {#each event.sources as source (source.chapterId)}
         <li>
-          <a href={$link(`/timeline#chapter-${chapterNumber(source.chapterId)}`)}
+          <a href={$localizedLink(`/timeline#chapter-${chapterNumber(source.chapterId)}`)}
             >{$t.discovery.chapter(chapterNumber(source.chapterId))}</a
           >
           {#if source.note}<small>{source.note}</small>{/if}
@@ -113,9 +141,9 @@
   </section>
 
   <div class="actions" data-hatsu-pass>
-    <a href={$link(`/timeline#event-${event.id}`)}>{$t.discovery.event.openTimeline} →</a>
+    <a href={$localizedLink(`/timeline#event-${event.id}`)}>{$t.discovery.event.openTimeline} →</a>
     {#if data.mapHref}
-      <a href={$link(data.mapHref)}>{$t.discovery.event.openMap} →</a>
+      <a href={$localizedLink(data.mapHref)}>{$t.discovery.event.openMap} →</a>
     {/if}
   </div>
   <RelatedTheories items={data.relatedTheories} />

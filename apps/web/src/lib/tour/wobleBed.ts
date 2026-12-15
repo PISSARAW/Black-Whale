@@ -156,8 +156,7 @@ function bedding(THREE: typeof Three, s: ApartmentSurface): void {
   }
   cloth.computeVertexNormals()
   s.add(cloth, [0, 0, 0], LINEN)
-  for (const x of [-w * 0.25, w * 0.25])
-    s.sphere([w * 0.21, 0.1, 0.29], [x, h + 0.16, -d * 0.32], LINEN)
+  for (const x of [-w * 0.25, w * 0.25]) pillow(THREE, s, x)
 }
 
 /** Ch. 371 p. 4: broad pale bed, four columns, scalloped valance and tied-open curtains; no infant crib is established by this panel. */
@@ -167,4 +166,28 @@ export function dressWobleBed(THREE: typeof Three, surface: ApartmentSurface): v
   curtains(THREE, surface)
   valance(THREE, surface)
   bedding(THREE, surface)
+}
+
+// A pinched seam and a gently compressed centre keep the pillows off the bedposts.
+function pillow(THREE: typeof Three, s: ApartmentSurface, x: number) {
+  const cushion = new THREE.SphereGeometry(1, 24, 12)
+  const p = cushion.attributes.position
+  const soft = (n: number) => Math.sign(n) * Math.pow(Math.abs(n), 0.52)
+  for (let i = 0; i < p.count; i++) {
+    const u = soft(p.getX(i)),
+      v = soft(p.getZ(i)),
+      rise = p.getY(i)
+    const crease = 0.032 * Math.exp(-10 * (u * u + v * v))
+    p.setXYZ(i, u * s.width * 0.205, rise * (0.144 - crease) - v * 0.048, v * 0.305)
+  }
+  cushion.computeVertexNormals()
+  const y = s.structure.height + 0.174,
+    z = -s.depth * 0.32
+  s.add(cushion, [x, y, z], LINEN)
+  const rim = Array.from({ length: 25 }, (_, i): [number, number, number] => {
+    const a = (i * Math.PI) / 12,
+      v = soft(Math.sin(a))
+    return [x + soft(Math.cos(a)) * s.width * 0.205, y - v * 0.048, z + v * 0.305]
+  })
+  s.curve(rim, 0.007, 0xb7a891)
 }

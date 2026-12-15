@@ -2,7 +2,7 @@ import type * as Three from 'three'
 import type { ApartmentSurface } from './apartmentDetailSurface'
 import { dressApartmentFurniture } from './apartmentFurniture'
 import { dressApartmentUtilities } from './apartmentUtilities'
-import { dressMomozeChair } from './momozeLiving'
+import { diningChair } from './wobleJoinery'
 import { dressWobleBed } from './wobleBed'
 import { dressWobleCounter, dressWobleUpperCabinets } from './wobleKitchen'
 import { dressWobleMealTable } from './wobleMeals'
@@ -15,12 +15,12 @@ import {
   dressWoblePainting,
 } from './wobleReception'
 
-function living(s: ApartmentSurface): void {
+function living(THREE: typeof Three, s: ApartmentSurface): void {
   const { kind, id } = s.structure
   if (kind === 'telephone') dressWobleTelephone(s)
   else if (kind === 'painting') dressWoblePainting(s)
   else if (kind === 'seat') dressWobleCaneChair(s)
-  else if (kind === 'table') dressWobleDisplay(s)
+  else if (kind === 'table') dressWobleDisplay(THREE, s)
   else if (id.endsWith('-cabinet-19')) dressWoblePedestal(s)
   else dressWobleCabinet(s)
 }
@@ -37,15 +37,15 @@ function bathroom(THREE: typeof Three, s: ApartmentSurface): void {
 
 export function dressWobleFurniture(THREE: typeof Three, s: ApartmentSurface): void {
   const room = s.structure.spaceId
-  if (room.endsWith('-living')) living(s)
+  if (room.endsWith('-living')) living(THREE, s)
   else if (room.endsWith('-bedroom')) {
     if (s.structure.kind === 'bed') dressWobleBed(THREE, s)
     else dressApartmentFurniture(s)
   } else if (room.endsWith('-kitchen')) {
     if (s.structure.kind === 'cabinet') dressWobleUpperCabinets(s)
-    else dressWobleCounter(s)
+    else dressWobleCounter(THREE, s)
   } else if (room.endsWith('-dining')) {
-    if (s.structure.kind === 'seat') dressMomozeChair(s)
-    else dressWobleMealTable(s)
+    if (s.structure.kind === 'seat') diningChair(THREE, s)
+    else dressWobleMealTable(THREE, s)
   } else bathroom(THREE, s)
 }

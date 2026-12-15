@@ -1,4 +1,4 @@
-import type { Camera } from 'three'
+import type { PerspectiveCamera } from 'three'
 import type { Vec2 } from '$lib/tour/types'
 import type { LaplaceTrace } from '$lib/tour/laplaceFigures'
 import type { AmbushTrace } from '$lib/tour/laplaceAmbush'
@@ -41,6 +41,7 @@ interface TourFrameContext {
 }
 
 export interface TourCameraSample extends TourFrameContext {
+  fov: number
   at: Vec2
   yaw: number
   position: readonly [number, number, number]
@@ -50,7 +51,7 @@ export interface TourCameraSample extends TourFrameContext {
 /** Publish a pose only for a canvas with an explicit observer, after its main render. */
 export function traceTourCamera(
   canvas: HTMLCanvasElement,
-  frame: { camera: Camera; at: Vec2; yaw: number },
+  frame: { camera: PerspectiveCamera; at: Vec2; yaw: number },
   context: TourFrameContext,
 ): void {
   const { camera, at, yaw } = frame
@@ -58,6 +59,7 @@ export function traceTourCamera(
   const orientation = camera.quaternion
   const detail: TourCameraSample = {
     ...context,
+    fov: camera.fov,
     at: [...at],
     yaw,
     position: [x, y, z],

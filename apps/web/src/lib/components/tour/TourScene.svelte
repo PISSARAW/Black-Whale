@@ -78,7 +78,7 @@
     STICK_RADIUS,
     STICK_RIM,
     WALK_SPEED,
-    glide,
+    walkStep,
     linkUnderfoot,
     stepsIn,
     walkInput,
@@ -99,7 +99,7 @@
   import { ConcertStageView } from '$lib/tour/ConcertStageView'
   import { positionHeldFlute } from '$lib/tour/heldFlute'
 
-  import { walkingHeadMotion, easeWalkingGround } from '$lib/tour/walkingCamera'
+  import { WalkingCamera, easeWalkingGround } from '$lib/tour/walkingCamera'
   import {
     EYE_HEIGHT,
     LOOK_SENSITIVITY,
@@ -3606,18 +3606,7 @@
        */
       let velocity: Vec2 = [0, 0]
 
-      /**
-       * How far the field of view has opened up for the run, in degrees.
-       *
-       * Four degrees, eased in over a quarter of a second. Nobody notices it and
-       * everybody feels it: it is the only thing on screen that says running is
-       * an effort, and the ship is a place where the reason to run is that it is
-       * a quarter of a mile to the other end.
-       *
-       * Held here rather than in `relens` because it is a fact about this frame,
-       * not a setting — the visitor's own field of view is added underneath it,
-       * so changing it in the panel mid-sprint does the right thing.
-       */
+      const walkingCamera = new WalkingCamera()
       const cameraFov = new TourCameraFov(camera)
 
       /**
@@ -4056,8 +4045,12 @@
         }
         // Nothing is being carried across a jump or out of jump-only mode: the
         // visitor arrives at a stand, the way anyone put down somewhere does.
-        velocity = walking ? glide(velocity, wanted, delta) : [0, 0]
+        const stride = walking && !seated ? walkStep(velocity, wanted, delta) : null
+        velocity = stride?.velocity ?? [0, 0]
+        const movement: Vec2 = stride?.movement ?? [0, 0]
+        let covered: Vec2 = [0, 0]
 
+        const inConcert = concertView.active
         velocity = concertView.move(concert, {
           tierId: currentTierId,
           reveal,
@@ -4065,17 +4058,16 @@
           velocity,
           delta,
         })
-        if (!concertView.active && (velocity[0] !== 0 || velocity[1] !== 0)) {
+        if (!inConcert && !concertView.active && (movement[0] !== 0 || movement[1] !== 0)) {
           if (authoredEyeHeight !== null || authoredVisibleSpaceIds !== null) {
             authoredEyeHeight = null
             authoredCameraDistance = 0
             authoredVisibleSpaceIds = null
             shownKey = ''
           }
-          const target: Vec2 = [pointer[0] + velocity[0] * delta, pointer[1] + velocity[1] * delta]
+          const target: Vec2 = [pointer[0] + movement[0], pointer[1] + movement[1]]
           // Luini bypasses the collision pass.
           const from = pointer
-          const movement: Vec2 = [velocity[0] * delta, velocity[1] * delta]
           const stepSpace = spaceAt(plan, pointer)
           if (
             deckTransitions &&
@@ -4140,7 +4132,8 @@
           // Ground actually covered, which is not what was asked for: a visitor
           // pushing into a bulkhead has stopped walking, and their gait and their
           // footsteps both have to know it.
-          travelledOnFoot += Math.hypot(pointer[0] - from[0], pointer[1] - from[1])
+          covered = [pointer[0] - from[0], pointer[1] - from[1]]
+          travelledOnFoot += Math.hypot(...covered)
           const stair = spiralStep
             ? null
             : stairs.cross({
@@ -4180,8 +4173,14 @@
             : spaceAt(plan, pointer)
         applyVisibility(standing?.id ?? null)
 
-        const { gait, bob, breath } = walkingHeadMotion({
-          velocity,
+        const enabled =
+          walking && !seated && !concertView.active && authoredEyeHeight === null && !$reducedMotion
+        const { sprint, bob, breath } = walkingCamera.update({
+          covered,
+          delta,
+          yaw,
+          enabled,
+          speedScale: paceOf(world.body) * $comfort.walkPace * paceMultiplier,
           walked: travelledOnFoot,
           amplitude: $comfort.headBob,
           seconds: now / 1000,
@@ -4197,8 +4196,8 @@
           eyeHeightOffset
         cameraFov.update({
           base: $comfort.fov,
-          gait,
-          moving: Boolean(velocity[0] || velocity[1]),
+          sprint,
+          enabled,
           delta,
         })
         // Preserve the panorama's horizontal framing on portrait screens.
@@ -4981,7 +4980,12 @@
 
       // The page asks for a jump by setting `jumpTo`; honour it and clear it so
       // asking twice for the same space works.
-      jump = (spaceId: string, arrival?: JumpArrival) => goTo(spaceId, arrival)
+      jump = (spaceId: string, arrival?: JumpArrival) => {
+        velocity = [0, 0]
+        walkingCamera.reset()
+        cameraFov.update({ base: $comfort.fov, sprint: 0, enabled: false, delta: 0 })
+        goTo(spaceId, arrival)
+      }
       // Sitting down is a jump with a direction. `goTo` puts the visitor where
       // a room's door would leave them, facing the middle of it; a chair says
       // both, so neither is derived here.

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Filters from './Filters.svelte'
   import Catalogue from './Catalogue.svelte'
   import FollowProject from '$lib/components/FollowProject.svelte'
   import EvidenceLinks from './EvidenceLinks.svelte'
@@ -78,7 +79,16 @@
         {#if point.prerequisites.length}
           <p>{fr ? 'Score direct' : 'Direct score'} · {point.direct ?? '—'}</p>
           {#each point.prerequisites as parent}
-            <a href={$link('/theories?chapter=' + point.chapter + '&view=detail&q=' + parent.id + '#' + parent.id)}>
+            <a
+              href={$link(
+                '/theories?chapter=' +
+                  point.chapter +
+                  '&view=detail&q=' +
+                  parent.id +
+                  '#' +
+                  parent.id,
+              )}
+            >
               {fr ? 'Condition nécessaire' : 'Required theory'} · {parent.title[$locale]}
             </a>
             {@render rating(parent)}
@@ -182,31 +192,7 @@
     <a href={documentLink('/theories/backtest')}>{fr ? 'Prédictions' : 'Predictions'}</a>
   </nav>
   {#if data.max >= 359}
-    <form method="get" action={$link('/theories')}>
-      <input type="hidden" name="view" value={data.view} />
-      <label
-        >{fr ? 'Théorie, auteur ou personnage' : 'Theory, author or character'}
-        <input
-          type="search"
-          name="q"
-          maxlength="100"
-          value={data.query}
-          placeholder={fr ? 'Rechercher…' : 'Search…'}
-        />
-      </label>
-      <label
-        >{fr ? 'Chapitre' : 'Chapter'}
-        <input
-          type="number"
-          name="chapter"
-          min="359"
-          max={data.max}
-          value={data.chapter}
-          required
-        />
-      </label>
-      <button>{fr ? 'Filtrer' : 'Filter'}</button>
-    </form>
+    <Filters {data} />
   {/if}
   <details class="method">
     <summary>{fr ? 'Données et méthodologie' : 'Data and methodology'}</summary>
@@ -376,8 +362,7 @@
     margin-top: 1.7rem;
   }
   p,
-  time,
-  label {
+  time {
     color: var(--text-secondary);
   }
   time,
@@ -391,45 +376,7 @@
     text-decoration: underline;
     text-underline-offset: 0.22em;
   }
-  form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-    align-items: end;
-    margin: 2rem 0;
-  }
-  label {
-    display: grid;
-    gap: 0.35rem;
-    font-size: 0.86rem;
-    min-width: 0;
-  }
-  label:first-of-type {
-    flex: 1 1 17rem;
-  }
-  input,
-  button {
-    box-sizing: border-box;
-    height: 2.9rem;
-    border-radius: 0.4rem;
-    font: inherit;
-    padding: 0 0.9rem;
-  }
-  input {
-    min-width: 0;
-    width: 100%;
-    background: var(--surface-void);
-    color: var(--text-primary);
-    border: 1px solid var(--text-muted);
-  }
-  button {
-    background: var(--accent-gold-bright);
-    color: #171512;
-    font-weight: 700;
-    border: 0;
-  }
-  summary,
-  button {
+  summary {
     cursor: pointer;
   }
   ol {

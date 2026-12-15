@@ -1,3 +1,4 @@
+import { discover } from '$lib/server/theories/discovery'
 import { discussionFor } from '$lib/server/theories/xDiscussion'
 import { creatorSlug } from '$lib/server/community/profiles'
 import { theoryArchive } from '$lib/server/theories/archive'
@@ -12,21 +13,26 @@ export const load = (async ({ cookies, url, setHeaders }) => {
   setHeaders({ 'cache-control': 'private, no-store', vary: 'Cookie' })
   const { max, chapter, latest } = await theoryLimit(url, cookies)
   const query = (url.searchParams.get('q') ?? '').trim().slice(0, 100)
-  const visible = registryAt(theories, chapter, query)
+  const visible = registryAt(theories, chapter)
   const archive = await theoryArchive()
-  const total = visible.length
-  const pages = Math.max(1, Math.ceil(total / 24))
-  const page = Math.min(pages, Math.max(1, Math.floor(Number(url.searchParams.get('page')) || 1)))
-  const mode = url.searchParams.get('view')
-  const view = mode === 'detail' || mode === 'list' ? mode : 'grid'
-  const params = { q: query, chapter: String(chapter) }
-  const entries = visible.slice((page - 1) * 24, page * 24).map((entry) => ({
+  const rows = visible.map((entry) => ({
     ...historyAt(archive, entry, chapter),
     path: theoryPath(entry.id),
     discussionCount: discussionFor(entry.id, chapter, entry.current.sources[0].url).length,
     creator: creatorSlug(entry.current.sources[0]),
   }))
+  const matches = new Set((query ? registryAt(theories, chapter, query) : visible).map((r) => r.id))
+  const { filtered, ...controls } = await discover(rows, url, { chapter, latest, matches })
+  const total = filtered.length
+  const pages = Math.max(1, Math.ceil(total / 24))
+  const page = Math.min(pages, Math.max(1, Math.floor(Number(url.searchParams.get('page')) || 1)))
+  const mode = url.searchParams.get('view')
+  const view = mode === 'detail' || mode === 'list' ? mode : 'grid'
+  const params = { ...controls.filters, sort: controls.sort, q: query, chapter: String(chapter) }
+  const entries = filtered.slice((page - 1) * 24, page * 24)
   return {
+    ...controls,
+
     total,
     page,
     pages,

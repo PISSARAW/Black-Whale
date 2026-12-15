@@ -215,8 +215,10 @@
           · {point.score}/100{/if}
       </p>
       {#each point.prerequisites as parent (parent.id)}
-        <a href={$link('/theories?chapter=' + point.chapter + '&view=detail&q=' + parent.id + '#' + parent.id)}
-          >{fr ? 'Condition nécessaire' : 'Required theory'} · {parent.title[$locale]}</a
+        <a
+          href={$link(
+            '/theories?chapter=' + point.chapter + '&view=detail&q=' + parent.id + '#' + parent.id,
+          )}>{fr ? 'Condition nécessaire' : 'Required theory'} · {parent.title[$locale]}</a
         >
       {/each}
     {/each}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Favorite from './Favorite.svelte'
   import ScoreHistory from './ScoreHistory.svelte'
   import { SvelteURLSearchParams } from 'svelte/reactivity'
   import type { Snippet } from 'svelte'
@@ -74,6 +75,7 @@
             />{/if}
         {/if}
         <footer>
+          <Favorite id={entry.id} title={row.title[$locale]} />
           <a href={path}>{fr ? 'Voir la fiche' : 'View theory'} →</a>
           <a href={$link('/theories/arena?chapter=' + data.chapter + '&a=' + entry.id)}
             >{fr ? 'Comparer' : 'Compare'}</a

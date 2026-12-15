@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Favorite from '../Favorite.svelte'
   import Investigation from './Investigation.svelte'
   import ScoreHistory from '../ScoreHistory.svelte'
   import Recommendations from '$lib/cinema/Recommendations.svelte'
@@ -85,6 +86,7 @@
   <header>
     <small>Hunter × Hunter · {row.topic?.[$locale] ?? 'Black Whale 01'}</small>
     <h1>{row.title[$locale]}</h1>
+    <Favorite id={data.entry.id} title={row.title[$locale]} />
     <TheoryLanguages path={data.path} {suffix} />
     <a href={$localLink(authorPath)}><bdi>{source.author}</bdi></a> · {source.platform} ·
     <time datetime={source.published}>{date.format(new Date(source.published))}</time>

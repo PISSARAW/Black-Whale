@@ -194,6 +194,9 @@
   <nav aria-label={title}>
     <a href={documentLink('/theories')} aria-current="page">{fr ? 'Découvrir' : 'Discover'}</a>
     <a href={documentLink('/mysteries')}>{fr ? 'Mystères' : 'Mysteries'}</a>
+    <a href={documentLink('/theories/community') + '#favorites'}
+      >{fr ? 'Favoris et abonnements' : 'Favorites and subscriptions'}</a
+    >
     <a href={documentLink('/theories/community')}
       >{fr ? 'Créateurs et classement' : 'Creators and rankings'}</a
     >

@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { link, locale } from '$lib/i18n'
+  import Answers from './Answers.svelte'
+  import { questionSchema } from '$lib/seo/theoryAnswers'
+  import { link as localizedLink, locale } from '$lib/i18n'
   import Seo from '$lib/components/Seo.svelte'
   import { collectionSchema, publisherSchema } from '$lib/seo/schema'
   import { absoluteUrl } from '$lib/seo/config'
@@ -15,15 +17,19 @@
       ? 'Préparez une vidéo, une analyse ou une notice sur la guerre de succession. Chaque dossier sépare les faits, leur interprétation et ce qui reste à prouver.'
       : 'Prepare a video, analysis or wiki entry on the Succession War. Each brief separates the evidence, its interpretation and what remains unproven.',
   )
-  const csv = $derived($link('/cite/scenes.csv'))
+  const csv = $derived($localizedLink('/cite/scenes.csv'))
   const schemas = $derived([
     collectionSchema({
       name: title,
-      path: $link('/cite'),
+      path: $localizedLink('/cite'),
       description,
-      items: data.cases.map((item) => ({ name: item.title, path: $link('/cite#' + item.id) })),
+      items: data.cases.map((item) => ({
+        name: item.title,
+        path: $localizedLink('/cite#' + item.id),
+      })),
     }),
     publisherSchema(),
+    ...questionSchema(data.answers).map((node) => ({ '@context': 'https://schema.org', ...node })),
     ...(data.count
       ? [
           {
@@ -33,7 +39,7 @@
             description: fr
               ? 'Scènes classées par chapitre, avec les personnages associés et les lieux documentés.'
               : 'Scenes by chapter with associated characters and documented locations.',
-            url: absoluteUrl($link('/cite#data')),
+            url: absoluteUrl($localizedLink('/cite#data')),
             inLanguage: $locale,
             license: licenceUrl,
             creator: { '@type': 'Person', name: 'Ginks', url: catalogueUrl },
@@ -48,11 +54,15 @@
   ])
 </script>
 
-<Seo {title} {description} jsonLd={schemas} />
+<Seo {title} {description} jsonLd={schemas} translateJsonLd={false} />
+<svelte:head>
+  <link rel="alternate" type="application/json" href={$localizedLink('/cite/answers.json')} />
+  <link rel="alternate" type="text/markdown" href={$localizedLink('/cite/answers.md')} />
+</svelte:head>
 <main class="voyage" data-hatsu-pass>
   <nav>
-    <a href={$link('/chapters')}>← {fr ? 'Guide des chapitres' : 'Chapter guide'}</a><a
-      href={$link('/about')}>{fr ? 'Méthode et sources' : 'Method and sources'}</a
+    <a href={$localizedLink('/chapters')}>← {fr ? 'Guide des chapitres' : 'Chapter guide'}</a><a
+      href={$localizedLink('/about')}>{fr ? 'Méthode et sources' : 'Method and sources'}</a
     >
   </nav>
   <header>
@@ -65,6 +75,7 @@
         : 'Credit Yoshihiro Togashi’s manga published by Shueisha for the story. For a timeline or comparison, add the link to the brief you used.'}
     </p>
   </header>
+  <Answers answers={data.answers} />
   {#if data.eventGroups.length}
     <section id="events">
       <h2>{fr ? 'Citer un événement' : 'Cite an event'}</h2>
@@ -78,7 +89,7 @@
           <summary>{fr ? 'Chapitre' : 'Chapter'} {group.chapter} · {group.entries.length}</summary>
           <ul>
             {#each group.entries as entry (entry.path)}
-              <li><a href={$link(entry.path)}>{entry.title}</a></li>
+              <li><a href={$localizedLink(entry.path)}>{entry.title}</a></li>
             {/each}
           </ul>
         </details>
@@ -126,11 +137,15 @@
       <strong>{fr ? 'Vérifier dans le guide' : 'Check the evidence'}</strong>
       <ul>
         {#each item.links as source (source.href)}<li>
-            <a href={$link(source.href)}>{source.label}</a>
+            <a href={$localizedLink(source.href)}>{source.label}</a>
           </li>{/each}
       </ul>
       <Cite
-        reference={{ title: item.title, path: $link('/cite#' + item.id), chapters: item.chapters }}
+        reference={{
+          title: item.title,
+          path: $localizedLink('/cite#' + item.id),
+          chapters: item.chapters,
+        }}
       />
     </section>
   {/each}

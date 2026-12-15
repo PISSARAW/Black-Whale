@@ -38,7 +38,9 @@
 | `cinema/guides/[guide]` | `+page.server.ts`, `+page.svelte` |
 | `cinema/subtitles/niveau-zero.en.vtt` | `+server.ts` |
 | `cinema/subtitles/niveau-zero.fr.vtt` | `+server.ts` |
-| `cite` | `+page.server.ts`, `+page.svelte`, `server.test.ts` |
+| `cite` | `+page.server.ts`, `+page.svelte`, `Answers.svelte`, `answers.test.ts`, `server.test.ts` |
+| `cite/answers.json` | `+server.ts` |
+| `cite/answers.md` | `+server.ts` |
 | `cite/scenes.csv` | `+server.ts` |
 | `clash` | `+page.server.ts`, `+page.svelte` |
 | `clash/[id]` | `+page.server.ts`, `+page.svelte` |

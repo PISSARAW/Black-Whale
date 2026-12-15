@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1455
+Fichiers : 1456
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -4376,6 +4376,10 @@ Fichiers : 1455
 ## `apps/web/src/routes/abilities/page.server.test.ts`
 
 - the abilities page and the reader who asked not to be spoiled > lists the whole catalogue when no cap is set
+
+## `apps/web/src/routes/black-whale/map/server.test.ts`
+
+- International ship maps > exposes 13 canonical pages with reciprocal alternates and matching text documents
 
 ## `apps/web/src/routes/black-whale/server.test.ts`
 

@@ -1,3 +1,4 @@
+import { mapEditions } from './mapEditions'
 import { characterAnswers } from './characterAnswers'
 import { cinemaGuides, guidePath } from '$lib/cinema/guides'
 import { comparisons, comparisonPath } from './theories/comparisons'
@@ -341,6 +342,15 @@ export function fullDiscoveryDocument(locale: Locale, limit?: number): string {
         locale,
         (path) => localizedUrl(path, locale),
       ),
+      mapEditions
+        .map(
+          (item) =>
+            '- ' +
+            markdownLink(item.copy.title, absoluteUrl(item.path)) +
+            ' · ' +
+            markdownLink('TXT', absoluteUrl(item.path + '.txt')),
+        )
+        .join('\n'),
       editions
         .map(
           ({ copy, path }) =>

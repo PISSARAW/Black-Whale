@@ -1,3 +1,4 @@
+import { mapDocuments } from './mapEditions'
 import { characterAnswerDocuments } from './characterAnswers'
 import { journeyDocuments } from './journeys'
 import { directoryChapter, nameVariants, translatedQueries } from './readingGuide'
@@ -176,6 +177,7 @@ async function buildSearchCatalog() {
     latestChapter: chapterBounds(chapters)?.last ?? 0,
     documents: [
       ...searchPages(),
+      ...mapDocuments(),
       ...questionDocuments(),
       ...characterAnswerDocuments(),
       ...journeyDocuments(),

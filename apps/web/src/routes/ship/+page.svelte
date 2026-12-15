@@ -207,6 +207,11 @@
           ><span aria-hidden="true">/</span>
         {/if}
         <strong title={mapTitle}>{mapTitle}</strong>
+        <a
+          style="flex:none;color:var(--accent-gold-bright)"
+          href={$link('/my-maps?tier=' + (mapState.selectedTier ?? 'tier-1'))}
+          >{$locale === 'fr' ? 'Mes cartes' : 'My Maps'}</a
+        >
       </nav>
       <div class="ship-actions">
         <button

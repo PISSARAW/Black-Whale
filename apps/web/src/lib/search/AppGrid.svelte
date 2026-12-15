@@ -9,6 +9,7 @@
     ['/', 'search', 'Search', 'Recherche'],
     ['/journeys', 'compass', 'Journeys', 'Parcours'],
     ['/ship', 'compass', 'Map', 'Carte'],
+    ['/my-maps', 'compass', 'Hunter My Maps', 'Mes cartes'],
     ['/tour', 'whale', 'Tour', 'Visite'],
     ['/characters', 'book', 'Characters', 'Personnages'],
     ['/timeline', 'pendulum', 'Timeline', 'Chronologie'],

@@ -1,0 +1,114 @@
+.my-maps {
+  max-width: 90rem;
+  margin: auto;
+  padding: 1.5rem clamp(1rem, 3vw, 3rem) 6rem;
+  & a,
+  & small {
+    color: var(--accent-gold-bright);
+  }
+  & h1 {
+    font-size: clamp(1.7rem, 5vw, 3rem);
+    margin: 0.55rem 0;
+  }
+  & h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+  }
+  & p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin: 0.6rem 0;
+  }
+  & .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.75rem 0;
+  }
+  & input:not([type='checkbox']),
+  & textarea,
+  & .controls button,
+  & li button {
+    border: 1px solid var(--line-default);
+    border-radius: 0.55rem;
+    background: var(--surface-panel);
+    padding: 0.6rem 0.8rem;
+    min-height: 42px;
+  }
+  & button {
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  & button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  & .controls .gold {
+    background: var(--accent-gold-bright);
+    color: #091218;
+    font-weight: bold;
+  }
+  & button[aria-pressed='true'] {
+    border-color: var(--accent-gold-bright);
+    color: var(--accent-gold-bright);
+  }
+  & input:not([type='checkbox']),
+  & textarea {
+    width: 100%;
+    margin: 0.3rem 0;
+  }
+  & .controls input {
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+  & .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+    gap: 1.5rem;
+  }
+  & aside {
+    padding: 1rem;
+    background: var(--surface-deep);
+    border-radius: 1rem;
+    min-width: 0;
+  }
+  & .decks button {
+    min-width: 44px;
+  }
+  & .controls .color {
+    width: 38px;
+    min-height: 38px;
+    border-radius: 50%;
+    color: #0a141b;
+    padding: 0;
+  }
+  & section {
+    margin-top: 1rem;
+  }
+  & li button {
+    width: 100%;
+    text-align: left;
+    margin: 0.2rem 0;
+  }
+  & b {
+    margin-right: 0.5rem;
+  }
+  & [role='status']:not(:empty) {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface-raised);
+    color: var(--text-primary);
+    padding: 0.65rem 1rem;
+    border-radius: 0.6rem;
+    pointer-events: none;
+  }
+  @media (max-width: 850px) {
+    & .workspace {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

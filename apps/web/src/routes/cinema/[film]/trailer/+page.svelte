@@ -1,4 +1,7 @@
 <script lang="ts">
+  import CitableAnswers from '$lib/components/CitableAnswers.svelte'
+  import Citations from '$lib/cinema/Citations.svelte'
+  import { citationSheet } from '$lib/cinema/citations'
   import Connections from '$lib/cinema/Connections.svelte'
   import Transcript from '$lib/cinema/Transcript.svelte'
   import VideoSeo from '$lib/cinema/VideoSeo.svelte'
@@ -16,9 +19,10 @@
   let copy = $derived(cinemaCopy[$locale])
   let options = $derived({ film, video, locale: $locale, path: trailerPath(film) })
   let metadata = $derived(videoMetadata(options))
+  let sheet = $derived(citationSheet(options))
 </script>
 
-<VideoSeo transcript={data.transcript} {film} {video} path={trailerPath(film)} />
+<VideoSeo {sheet} transcript={data.transcript} {film} {video} path={trailerPath(film)} />
 <div class="cinema-container cinema-detail">
   <a class="cinema-text-link" href={$link('/cinema')}>← {copy.back}</a>
   <header class="cinema-detail-title">
@@ -34,7 +38,7 @@
       >{copy.youtube} ↗</a
     >
   {/if}
-  <p>{metadata.description}</p>
+  <CitableAnswers answers={sheet.answers.slice(0, 1)} />
   {#if data.transcript}
     <Transcript
       {film}
@@ -44,5 +48,6 @@
     />
   {/if}
   <aside><Connections {film} items={data.links} /></aside>
+  <Citations {sheet} />
   <p class="cinema-notice">{copy.notice}</p>
 </div>

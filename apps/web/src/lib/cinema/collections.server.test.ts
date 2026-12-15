@@ -70,6 +70,11 @@ describe('Cinema collections', () => {
         for (const item of connections(film))
           expect(html.body).toContain('href="' + prefix + item.path + '"')
         expect(html.head).toContain('VideoObject')
+        expect(html.head).toContain('type="text/markdown"')
+        expect(html.head).toContain('"@type":"Question"')
+        expect(html.head).toContain(url.origin + url.pathname + '#qa-watch')
+        expect(html.body).toContain('id="qa-watch"')
+        expect(html.body).toContain(url.origin + url.pathname + '/source.md')
         expect(html.body.match(/<iframe/g)).toHaveLength(1)
         if (film.slug === 'morenas-game') {
           expect(html.body).toContain('/cinema/subtitles/niveau-zero.fr.vtt')
@@ -94,6 +99,11 @@ describe('Cinema collections', () => {
           for (const item of connections(film))
             expect(rendered.body).toContain('href="' + prefix + item.path + '"')
           expect(rendered.head).toContain('VideoObject')
+          expect(rendered.head).toContain('type="text/markdown"')
+          expect(rendered.head).toContain('"@type":"Question"')
+          expect(rendered.head).toContain(trailerUrl.origin + trailerUrl.pathname + '#qa-watch')
+          expect(rendered.body).toContain('id="qa-watch"')
+          expect(rendered.body).toContain(trailerUrl.origin + trailerUrl.pathname + '/source.md')
           expect(rendered.body).toContain('href="' + href + '"')
           expect(rendered.body).not.toContain('/embed/' + release.film.id)
           if (release.trailer) {

@@ -1,4 +1,7 @@
 <script lang="ts">
+  import CitableAnswers from '$lib/components/CitableAnswers.svelte'
+  import Citations from '$lib/cinema/Citations.svelte'
+  import { citationSheet } from '$lib/cinema/citations'
   import Connections from '$lib/cinema/Connections.svelte'
   import FollowProject from '$lib/components/FollowProject.svelte'
   import Transcript from '$lib/cinema/Transcript.svelte'
@@ -22,9 +25,12 @@
   let full = $derived(primary?.kind === 'youtube' && primary.full)
   let metadata = $derived(primary ? videoMetadata({ film, video: primary, locale: $locale }) : null)
   let moments = $derived(primary?.kind === 'youtube' ? primary.video.chapters[$locale] : [])
+  let sheet = $derived(
+    citationSheet({ film, video: primary, path: filmPath(film), locale: $locale }),
+  )
 </script>
 
-<VideoSeo transcript={data.transcript} {film} video={primary} path={filmPath(film)} />
+<VideoSeo {sheet} transcript={data.transcript} {film} video={primary} path={filmPath(film)} />
 
 <div class="cinema-container cinema-detail">
   <a class="cinema-text-link" href={$link('/cinema')}>← {copy.back}</a>
@@ -66,10 +72,7 @@
 
   <div class="cinema-credits">
     <div>
-      <section>
-        <h2>{copy.synopsis}</h2>
-        <p>{metadata?.description ?? local.synopsis}</p>
-      </section>
+      <CitableAnswers answers={sheet.answers.slice(0, 1)} />
       {#if local.direction}
         <section>
           <h2>{copy.direction}</h2>
@@ -123,6 +126,7 @@
     />
   {/if}
 
+  <Citations {sheet} />
   {#if data.related.length}
     <section class="cinema-extra">
       <h2>{copy.related}</h2>

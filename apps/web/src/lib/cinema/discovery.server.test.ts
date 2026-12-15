@@ -1,3 +1,4 @@
+import { citationSheet } from './citations'
 import { describe, it, expect, vi } from 'vitest'
 import { render } from 'svelte/server'
 import { page } from '$app/stores'
@@ -37,7 +38,9 @@ describe('Cinema discovery', () => {
         const url = new URL(metadata.url)
         expect(paths).toContain(entry.path)
         ;(page as unknown as Writable<unknown>).set({ url, data: {} })
-        const head = render(VideoSeo, { props: entry }).head
+        const head = render(VideoSeo, {
+          props: { ...entry, sheet: citationSheet({ ...entry, locale }) },
+        }).head
         const schema = JSON.parse(head.split('application/ld+json">')[1].split('</script>')[0])
         expect(schema).toMatchObject({
           '@id': url.href + '#video',

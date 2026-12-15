@@ -215,7 +215,7 @@
           · {point.score}/100{/if}
       </p>
       {#each point.prerequisites as parent (parent.id)}
-        <a href={$link('/theories?chapter=' + point.chapter + '#' + parent.id)}
+        <a href={$link('/theories?chapter=' + point.chapter + '&view=detail&q=' + parent.id + '#' + parent.id)}
           >{fr ? 'Condition nécessaire' : 'Required theory'} · {parent.title[$locale]}</a
         >
       {/each}
@@ -225,7 +225,7 @@
     <a href={$link(authorPath + '#' + data.entry.id)}
       >{fr ? 'Voter ou suivre la publication' : 'Vote or follow this post'} →</a
     >
-    <a href={$link('/theories' + chapter + '#' + data.entry.id)}
+    <a href={$link('/theories' + chapter + '&view=detail&q=' + data.entry.id + '#' + data.entry.id)}
       >{fr ? 'Dossier dans le registre' : 'View in the registry'} →</a
     >
   </footer>

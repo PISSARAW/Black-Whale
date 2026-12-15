@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Catalogue from './Catalogue.svelte'
   import FollowProject from '$lib/components/FollowProject.svelte'
   import EvidenceLinks from './EvidenceLinks.svelte'
   import { locale, link } from '$lib/i18n'
@@ -77,7 +78,7 @@
         {#if point.prerequisites.length}
           <p>{fr ? 'Score direct' : 'Direct score'} · {point.direct ?? '—'}</p>
           {#each point.prerequisites as parent}
-            <a href={$link('/theories?chapter=' + point.chapter + '#' + parent.id)}>
+            <a href={$link('/theories?chapter=' + point.chapter + '&view=detail&q=' + parent.id + '#' + parent.id)}>
               {fr ? 'Condition nécessaire' : 'Required theory'} · {parent.title[$locale]}
             </a>
             {@render rating(parent)}
@@ -182,6 +183,7 @@
   </nav>
   {#if data.max >= 359}
     <form method="get" action={$link('/theories')}>
+      <input type="hidden" name="view" value={data.view} />
       <label
         >{fr ? 'Théorie, auteur ou personnage' : 'Theory, author or character'}
         <input
@@ -248,23 +250,8 @@
       </p>
     </details>
   </details>
-  <p>{fr ? 'Résultats' : 'Results'} · {data.entries.length}</p>
-  {#each data.entries as entry (entry.id)}
-    <article id={entry.id}>
-      <a href={documentLink(entry.path)}>{entry.id.toUpperCase()}</a>
-      {#if entry.discussionCount}
-        <a href={documentLink(entry.path) + '#discussion-x'}
-          >{fr ? 'Discussion sur X' : 'Discussion on X'} ({entry.discussionCount}) →</a
-        >
-      {/if}
-      <a href={$link('/theories/arena?chapter=' + data.chapter + '&a=' + entry.id)}
-        >{fr ? 'Comparer cette théorie' : 'Compare this theory'} →</a
-      >
-      <a
-        href={$link(
-          '/theories/creators/' + entry.creator + '?chapter=' + data.chapter + '#' + entry.id,
-        )}>{fr ? 'Profil, vote et suivi' : 'Profile, vote and follow'} →</a
-      >
+  <Catalogue {data} {rating}>
+    {#snippet details(entry)}
       {@render revision(entry.current, entry.previous.length + 1, entry)}
       {#if entry.previous.length}
         <details>
@@ -276,14 +263,8 @@
           {/each}
         </details>
       {/if}
-    </article>
-  {:else}
-    <p role="status">
-      {fr
-        ? 'Aucune fiche pour cette recherche à ce chapitre.'
-        : 'No entries match this search at this chapter.'}
-    </p>
-  {/each}
+    {/snippet}
+  </Catalogue>
   <FollowProject placement="theories" />
 </section>
 
@@ -357,7 +338,7 @@
   }
 
   section {
-    max-width: 52rem;
+    max-width: 74rem;
     margin: auto;
     padding: 3rem 1.25rem 6rem;
     color: var(--text-primary);
@@ -423,7 +404,7 @@
     font-size: 0.86rem;
     min-width: 0;
   }
-  label:first-child {
+  label:first-of-type {
     flex: 1 1 17rem;
   }
   input,
@@ -450,11 +431,6 @@
   summary,
   button {
     cursor: pointer;
-  }
-  article {
-    padding: 2rem 0;
-    border-top: 1px solid var(--line-subtle);
-    scroll-margin-top: 6rem;
   }
   ol {
     padding-left: 1.5rem;

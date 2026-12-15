@@ -1,3 +1,4 @@
+import { portugueseDocuments } from './portugueseAtlas/catalog'
 import { spanishDocuments } from './spanishAtlas/catalog'
 import { tourAliases } from './arabicAtlas/variants'
 import { mediaDocuments } from '$lib/server/arabicAtlas/media'
@@ -189,6 +190,7 @@ async function buildSearchCatalog() {
       ...mediaDocuments(),
       ...atlasDocuments(),
       ...spanishDocuments(),
+      ...portugueseDocuments(),
       {
         id: 'page:' + arabicTourPath,
         kind: 'page',

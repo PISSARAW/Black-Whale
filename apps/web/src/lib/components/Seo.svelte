@@ -2,7 +2,7 @@
   import { cardUrl, type AppCard } from '$lib/seo/appCard'
   import { page } from '$app/stores'
   import { DEFAULT_IMAGE, SITE_NAME, TWITTER_CARD, absoluteUrl, pageTitle } from '$lib/seo/config'
-  import { spanishWalk, arabicWalk, locale, routePath, t } from '$lib/i18n'
+  import { portugueseWalk, spanishWalk, arabicWalk, locale, routePath, t } from '$lib/i18n'
   import { publicMetadata } from '$lib/i18n/publicText'
   import { DEFAULT_LOCALE, LOCALE_TAGS, alternatePaths, localizePath } from '$lib/i18n/config'
 
@@ -75,6 +75,7 @@
     />
   {/each}
   {#if $routePath === '/tour' && !canonicalPath}
+    <link rel="alternate" hreflang="pt-BR" href={absoluteUrl('/pt-br/tour')} />
     <link rel="alternate" hreflang="es" href={absoluteUrl('/es/tour')} />
     <link rel="alternate" hreflang="ar" href={absoluteUrl('/ar/tour')} />
   {/if}
@@ -102,9 +103,15 @@
   {/if}
   <meta
     property="og:locale"
-    content={$spanishWalk ? 'es_ES' : $arabicWalk ? 'ar_SA' : LOCALE_TAGS[$locale].openGraph}
+    content={$portugueseWalk
+      ? 'pt_BR'
+      : $spanishWalk
+        ? 'es_ES'
+        : $arabicWalk
+          ? 'ar_SA'
+          : LOCALE_TAGS[$locale].openGraph}
   />
-  {#each alternates.filter((alternate) => $spanishWalk || $arabicWalk || alternate.locale !== $locale) as alternate (alternate.locale)}
+  {#each alternates.filter((alternate) => $portugueseWalk || $spanishWalk || $arabicWalk || alternate.locale !== $locale) as alternate (alternate.locale)}
     <meta property="og:locale:alternate" content={LOCALE_TAGS[alternate.locale].openGraph} />
   {/each}
 

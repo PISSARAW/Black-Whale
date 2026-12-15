@@ -1,3 +1,4 @@
+import { portugueseMarkets, portugueseTour } from './portuguese-tour.mjs'
 import { spanishMarkets, spanishTour } from './spanish-tour.mjs'
 import { arabicTour } from './arabic-tour.mjs'
 
@@ -26,9 +27,14 @@ export const markets = {
   KM: 'جزر القمر',
 }
 
+const editions = {
+  ar: { markets, queries: arabicTour, name: 'Arabic' },
+  es: { markets: spanishMarkets, queries: spanishTour, name: 'Spanish' },
+  pt: { markets: portugueseMarkets, queries: portugueseTour, name: 'Portuguese' },
+}
 export function countryPanel(selection, locale = 'ar') {
-  const marketsForLocale = locale === 'es' ? spanishMarkets : markets
-  const topic = locale === 'es' ? 'spanish-countries' : 'arabic-countries'
+  const { markets: marketsForLocale, queries, name } = editions[locale]
+  const topic = name.toLowerCase() + '-countries'
   const codes =
     selection === undefined
       ? Object.keys(marketsForLocale)
@@ -37,13 +43,9 @@ export function countryPanel(selection, locale = 'ar') {
     codes.some((code) => !Object.hasOwn(marketsForLocale, code)) ||
     new Set(codes).size !== codes.length
   )
-    throw Error(
-      locale === 'es'
-        ? 'Unknown or duplicate Spanish market'
-        : 'Unknown or duplicate Arabic market',
-    )
+    throw Error('Unknown or duplicate ' + name + ' market')
   // Interleave markets so a two-request sample compares the same query.
-  return (locale === 'es' ? spanishTour : arabicTour).flatMap((item) =>
+  return queries.flatMap((item) =>
     codes.map((country) => ({
       ...item,
       country,
@@ -103,7 +105,7 @@ export function countryReport(state) {
       return {
         provider,
         country,
-        name: markets[country] ?? spanishMarkets[country],
+        name: editions[state.items[0].locale ?? 'ar'].markets[country],
         ...summarize(queries),
         queries,
       }
@@ -113,7 +115,10 @@ export function countryReport(state) {
 }
 
 export function countryMarkdown(report) {
-  const spanish = report.groups.some((g) => Object.hasOwn(spanishMarkets, g.country))
+  const language =
+    Object.values(editions).find(
+      (e) => report.groups[0]?.name === e.markets[report.groups[0]?.country],
+    )?.name ?? 'Arabic'
   const lines = report.groups.map((g) =>
     [
       g.provider,
@@ -130,14 +135,17 @@ export function countryMarkdown(report) {
     ].join(' | '),
   )
   return [
-    (spanish ? '## Spanish 3D tour · ' : '## Arabic 3D tour · ') + report.date,
+    '## ' + language + ' 3D tour · ' + report.date,
     '',
     '| Engine | Requested market | Market echoed | Site #1 | Tour #1 | Tour top 3 | Tour top 10 | Tour missing | Failed | Skipped | Market not echoed |',
     '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
     ...lines.map((line) => '| ' + line + ' |'),
     '',
-    spanish
-      ? 'Spanish tour ranks cover the walk and its guides. See spanish-countries.json for details.'
+    language !== 'Arabic'
+      ? language +
+        ' tour ranks cover the walk and its guides. See ' +
+        language.toLowerCase() +
+        '-countries.json for details.'
       : 'Tour ranks cover the Arabic walk and its guides. Missing means absent from the returned results. See arabic-countries.json for URLs, depth and individual ranks.',
     '',
   ].join('\n')

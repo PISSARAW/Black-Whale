@@ -1,3 +1,4 @@
+const portuguese = document.documentElement.lang === 'pt-BR'
 const spanish = document.documentElement.lang === 'es'
 function revealResource() {
   const target = document.getElementById(location.hash.slice(1))
@@ -24,17 +25,21 @@ for (const snippet of document.querySelectorAll('.snippet')) {
   button.hidden = false
   button.setAttribute(
     'aria-label',
-    (spanish ? 'Copiar ' : 'نسخ ') + snippet.querySelector('bdi').textContent,
+    (portuguese || spanish ? 'Copiar ' : 'نسخ ') + snippet.querySelector('bdi').textContent,
   )
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(field.value)
-      announce(spanish ? 'Enlace copiado' : 'تم النسخ')
+      announce(portuguese ? 'Link copiado' : spanish ? 'Enlace copiado' : 'تم النسخ')
     } catch {
       field.focus()
       field.select()
       announce(
-        spanish ? 'Texto seleccionado. Cópialo manualmente.' : 'تم تحديد النص. انسخه يدويًا.',
+        portuguese
+          ? 'Texto selecionado. Copie manualmente.'
+          : spanish
+            ? 'Texto seleccionado. Cópialo manualmente.'
+            : 'تم تحديد النص. انسخه يدويًا.',
       )
     }
   })

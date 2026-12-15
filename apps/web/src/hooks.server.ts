@@ -1,4 +1,4 @@
-import { isArabicWalk, isSpanishWalk } from '$lib/i18n/tour/path'
+import { isArabicWalk, isPortugueseWalk, isSpanishWalk } from '$lib/i18n/tour/path'
 import { error, type Handle, type HandleServerError } from '@sveltejs/kit'
 import { blocksPlayableRoute } from '$lib/server/playable-route-limit'
 import { readSpoilerLimit } from '$lib/server/spoiler'
@@ -97,6 +97,7 @@ function framePolicy(route: string | null) {
 }
 
 function stampLanguage(response: Response, path: string) {
+  if (isPortugueseWalk(path)) response.headers.set('content-language', 'pt-BR')
   if (isSpanishWalk(path)) response.headers.set('content-language', 'es')
   if (isArabicWalk(path)) response.headers.set('content-language', 'ar')
 }
@@ -134,7 +135,11 @@ export const handle: Handle = async ({ event, resolve }) => {
             ? html.replace('lang="%lang%"', 'lang="ar" dir="rtl"')
             : html.replace(
                 '%lang%',
-                isSpanishWalk(event.url.pathname) ? 'es' : LOCALE_TAGS[locale].html,
+                isPortugueseWalk(event.url.pathname)
+                  ? 'pt-BR'
+                  : isSpanishWalk(event.url.pathname)
+                    ? 'es'
+                    : LOCALE_TAGS[locale].html,
               ),
       }),
   )

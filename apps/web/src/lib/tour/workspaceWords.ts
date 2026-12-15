@@ -1,5 +1,5 @@
 import { derived } from 'svelte/store'
-import { arabicWalk, spanishWalk, locale } from '$lib/i18n'
+import { arabicWalk, portugueseWalk, spanishWalk, locale } from '$lib/i18n'
 
 const words = {
   ar: {
@@ -33,6 +33,38 @@ const words = {
     panDown: 'إلى أسفل',
     tools: 'أدوات العرض',
     shortcuts: 'اختصارات التحكم',
+  },
+  pt: {
+    navigation: 'Navegação',
+    hint: 'Explore no seu ritmo. Abra a planta para escolher o destino.',
+    about: 'Sobre a visita',
+    options: 'Opções',
+    close: 'Fechar',
+    places: 'Lugares',
+    settings: 'Conforto',
+    help: 'Controles',
+    sources: 'Fontes',
+    plans: 'Plantas',
+    level: 'Nível exibido',
+    decks: 'Níveis',
+    interiors: 'Interiores',
+    mapHint: 'Escolha um nível e toque em uma sala para entrar.',
+    rooms: 'Salas deste nível',
+    searchRooms: 'Filtrar salas…',
+    noRooms: 'Nenhuma sala encontrada.',
+    current: 'Você está aqui',
+    returnToPosition: 'Minha posição',
+    zoomIn: 'Ampliar',
+    zoomOut: 'Reduzir',
+    reset: 'Ver planta completa',
+    mapControls: 'Escala da planta',
+    panControls: 'Mover planta',
+    panLeft: 'Esquerda',
+    panRight: 'Direita',
+    panUp: 'Acima',
+    panDown: 'Abaixo',
+    tools: 'Ferramentas de visão',
+    shortcuts: 'Atalhos',
   },
   es: {
     navigation: 'Navegación',
@@ -133,6 +165,6 @@ const words = {
 }
 
 export const tourWords = derived(
-  [locale, arabicWalk, spanishWalk],
-  ([language, ar, es]) => words[es ? 'es' : ar ? 'ar' : language],
+  [locale, arabicWalk, spanishWalk, portugueseWalk],
+  ([language, ar, es, pt]) => words[pt ? 'pt' : es ? 'es' : ar ? 'ar' : language],
 )

@@ -8,7 +8,7 @@ export const GET: RequestHandler = ({ url }) => {
   const { locale } = parsePathname(url.pathname)
   return discoveryResponse(discoveryGuides[locale], locale, {
     headers: {
-      link: `<${absoluteUrl('/es/llms.txt')}>; rel="related"; hreflang="es"; type="text/plain", <${absoluteUrl(indexPath)}>; rel="related"; hreflang="ar"; type="text/plain"`,
+      link: `<${absoluteUrl('/pt-br/llms.txt')}>; rel="related"; hreflang="pt-BR"; type="text/plain", <${absoluteUrl('/es/llms.txt')}>; rel="related"; hreflang="es"; type="text/plain", <${absoluteUrl(indexPath)}>; rel="related"; hreflang="ar"; type="text/plain"`,
     },
   })
 }

@@ -1,12 +1,7 @@
 <script lang="ts">
-  import {
-    grimmelBodyIsInCast,
-    grimmelPracticeActors,
-    grimmelPracticeSetup,
-    type GrimmelPossession,
-  } from '$lib/tour/grimmel'
+  import { grimmelBodyIsInCast, type GrimmelPossession } from '$lib/tour/grimmel'
   import TourSectorEntry from './TourSectorEntry.svelte'
-  import { createTouristControls, diningVisitHref, tserriednichVisitHref } from './touristControls'
+  import { createTouristControls } from './touristControls'
   import { onDestroy, onMount, untrack } from 'svelte'
   import { goto } from '$app/navigation'
   import { page } from '$app/stores'
@@ -16,11 +11,7 @@
   import TourMelodyConcert from '$lib/components/tour/TourMelodyConcert.svelte'
   import TourSecretCard from '$lib/components/tour/TourSecretCard.svelte'
   import { concertWorld, type ConcertPerformance } from '$lib/tour/melodyConcert'
-  import {
-    applyMangaView,
-    initialTierForRequest,
-    watchMangaRequest,
-  } from '$lib/tour/mangaRequest.svelte'
+  import { applyMangaView } from '$lib/tour/mangaRequest.svelte'
   import TourWorkspace from '$lib/components/tour/TourWorkspace.svelte'
   import { activeHatsu, activateHatsu } from '$lib/nen/hatsuState'
   import {
@@ -33,7 +24,7 @@
     watchLaplaceBeat,
   } from '$lib/tour/pageLaplace.svelte'
   import { LaplaceTimeline } from '$lib/tour/laplaceTimeline'
-  import { HATSU_PROFILES, hatsuById, type HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
+  import { hatsuById, type HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
   import { localizeHatsu } from '$lib/i18n/hatsu'
   import { doubleFacePair } from '$lib/tour/hatsuBook'
   import { exchangeHands } from '$lib/tour/convertHands'
@@ -51,8 +42,8 @@
   import type { Reach } from '$lib/tour/cast/reach'
   import { link, t } from '$lib/i18n'
   import { locale } from '$lib/i18n'
-  import { crossingsOn, deckOf, theShip, type Crossing } from '$lib/tour/blueprint'
-  import { loadComfort, reducedMotion } from '$lib/tour/comfort'
+  import { theShip } from '$lib/tour/blueprint'
+  import { reducedMotion } from '$lib/tour/comfort'
   import { presentationFor, type AbilitySurfaceAdapter } from '$lib/nen/abilityPresentation'
   import {
     tourAbilitySurfaceAdapter,
@@ -60,42 +51,26 @@
     type TourAbilityCommand,
   } from '$lib/tour/abilitySurface'
   import { flashFor, type TourFlash } from '$lib/tour/apparitions'
-  import { describeSpace } from '$lib/tour/describe'
-  import { tourFallback } from '$lib/tour/pageFallback'
   import { TourChromeState } from '$lib/tour/pageChrome.svelte'
   import { TourHatsuAudio } from '$lib/tour/pageHatsuAudio.svelte'
-  import { placeOf, type Naming } from '$lib/tour/search'
-  import { localizedName, localizedSource, provenanceClass } from '$lib/tour/pagePresentation'
+  import { provenanceClass } from '$lib/tour/pagePresentation'
   import { playTourHatsuSound } from '$lib/tour/hatsuSound'
-  import { playTourReachSound } from '$lib/tour/reachSound'
   import { hearTheRoom } from '$lib/tour/cast/hearing'
   import { punchRuns } from '$lib/tour/punch'
   import { daysLeft } from '$lib/tour/decipher'
-  import { blindWallReasons, declaredDoorReasons } from '$lib/tour/pageTargets'
-  import { TourKeyboardController } from '$lib/tour/pageKeyboard'
-  import { examine, type Exhibit } from '$lib/tour/exhibit'
   import { accrueEmperorTime, isTheVisitors, settleEmperorLifespan } from '$lib/tour/emperor'
   import { loadTourEmperorHours, saveTourEmperorHours } from '$lib/nen/persistence'
-  import { scarletWashOf, TourWorldTicker } from '$lib/tour/pageWorldTicker'
+  import { TourWorldTicker } from '$lib/tour/pageWorldTicker'
   import {
     TourHatsuSession,
     type AppliedTourNenTransition,
   } from '$lib/tour/pageHatsuSession.svelte'
   import TourPostcardModal from '$lib/components/tour/TourPostcardModal.svelte'
   import { TourHatsuView } from '$lib/tour/pageHatsuView.svelte'
-  import { TourNavigationState } from '$lib/tour/pageNavigationState.svelte'
-  import { TourTargetView } from '$lib/tour/pageTargetView.svelte'
   import { type CastHand } from '$lib/tour/pageCasting'
   import { TourCastController } from '$lib/tour/pageCastController'
-  import { TourOverlayView } from '$lib/tour/pageOverlayView.svelte'
-  import {
-    crossingLabel as describeCrossing,
-    linkPrompt as describeLink,
-    type LinkWords,
-  } from '$lib/tour/pageNavigation'
   import {
     EMPTY_WORLD,
-    identityOf,
     onFloorOf,
     TAKES_ORDERS,
     TOUR_KINDS,
@@ -104,24 +79,12 @@
     type TourReport,
     type TourWorld,
   } from '$lib/tour/hatsu'
-  import type { Provenance, Space } from '$lib/tour/types'
   import { TourCastView } from '$lib/tour/pageCastView.svelte'
   import { TourBodyView } from '$lib/tour/pageBodyView.svelte'
-  import { noteFor } from '$lib/tour/pageBodyReadout'
-  import { aimedPerson, personExhibit } from '$lib/tour/cast/provenance'
-  import { NO_CAST, readingIsFelt, spacesForLocation, type AddressWords } from '$lib/tour/cast'
-  import type { BodyReadoutWords } from '$lib/tour/pageBodyReadout'
+  import { NO_CAST, readingIsFelt, spacesForLocation } from '$lib/tour/cast'
   import { NO_HOUR } from '$lib/tour/hour'
-  import { mangaViewById, viewsForSpace, type MangaView } from '$lib/tour/mangaViews'
-  import { TSERRIEDNICH_ROUTE_ID, TSERRIEDNICH_ROUTE_START } from '$lib/tour/tserriednichRoute'
-  import {
-    DINING_VISIT,
-    DINING_VISIT_HEADING,
-    DINING_VISIT_START,
-    isDiningVisitStart,
-  } from '$lib/tour/diningVisit'
+  import { viewsForSpace } from '$lib/tour/mangaViews'
   import { diningVisitActors } from '$lib/tour/diningVisitActors'
-  import { tourWorldMode } from '$lib/tour/simulation/mode'
   import { evolveTourSimulation, type TourSimulationV1 } from '$lib/tour/simulation/state'
   import { loadTourSimulation, saveTourSimulation } from '$lib/tour/simulation/persistence'
   import { nenSimulationFor } from '$lib/tour/simulation/nenSession'
@@ -133,10 +96,9 @@
     type ArenaSectorSnapshot,
   } from '$lib/arena/sectorPersistence'
   import { safeStorageGet } from '$lib/arena/storage'
-  import { arenaSectorSituation, projectArenaSectorIntoTour } from '$lib/arena/sectorTour'
+  import { projectArenaSectorIntoTour } from '$lib/arena/sectorTour'
   import TourNenProfilePanel from '$lib/components/tour/TourNenProfilePanel.svelte'
   import type { PageData } from './$types'
-
   // The walk is no longer only a ship: the server hands it the cast of the
   // canon at the event under the reader's cap. See ADR-003.
   let { data }: { data: PageData } = $props()
@@ -154,199 +116,73 @@
   const chrome = new TourChromeState()
   const hatsuAudio = new TourHatsuAudio()
   chrome.watch()
-  const requestedSpace = $derived(
-    ship.spaces.get($page.url.searchParams.get('space') ?? '') ?? null,
-  )
-  const requestedDeck = $derived($page.url.searchParams.get('deck'))
-  const grimmelPractice = $derived(
-    (cast.spoilerLimit ?? Infinity) >= 411
-      ? grimmelPracticeSetup($page.url.searchParams.get('grimmel'))
-      : null,
-  )
-  const grimmelPracticeCast = $derived(
-    grimmelPractice ? grimmelPracticeActors(ship, grimmelPractice) : [],
-  )
-  const requestedMangaView = $derived(mangaViewById($page.url.searchParams.get('mangaView')))
-  let activeMangaView = $state<MangaView | null>(untrack(() => requestedMangaView))
-  const initialTierId = untrack(() => initialTierForRequest(ship, $page.url))
-  const navigation = new TourNavigationState(ship, initialTierId)
-  const tourMode = $derived(tourWorldMode($page.url.searchParams.get('world')))
+  import { createTourVisit } from './tourVisit.svelte'
+  import { createTourReadouts } from './tourReadouts.svelte'
   let simulation = $state<TourSimulationV1 | null>(null)
   let arenaSector = $state<ArenaSectorSnapshot | null>(null)
   let previousPressure: 'none' | 'ren' | 'on' = 'none'
-  const routeActive = $derived(
-    (cast.spoilerLimit ?? Infinity) >= 420 &&
-      $page.url.searchParams.get('route') === TSERRIEDNICH_ROUTE_ID,
-  )
-  const routeHref = $derived($link(tserriednichVisitHref($page.url)))
-  const diningRouteActive = $derived($page.url.searchParams.get('route') === DINING_VISIT)
-  const diningHref = $derived($link(diningVisitHref($page.url)))
-  const tierId = $derived(navigation.tierId)
-  const diningActors = $derived(diningVisitActors(ship, tierId, tourMode))
-  const currentSpace = $derived(navigation.currentSpace)
-  let sceneUnavailable = $state(false)
-  const fallback = $derived(
-    sceneUnavailable ? tourFallback({ ship, navigation, eventId: cast.eventId }) : null,
-  )
-  const availableLink = $derived(navigation.availableLink)
-  const engaged = $derived(navigation.engaged)
-  const touch = $derived(navigation.touch)
-  const position = $derived(navigation.position)
-  const heading = $derived(navigation.heading)
-  const aimedAt = $derived(navigation.aimedAt)
-  const aimedSolidAt = $derived(navigation.aimedSolidAt)
-  const aimedDetailAt = $derived(navigation.aimedDetailAt)
-  const plan = $derived(ship.plans.get(tierId)!)
-  const deck = $derived(deckOf(ship, tierId))
-  const insideInterior = $derived(plan.tier.kind === 'interior')
-  const french = $derived($locale === 'fr')
-  const sectorSituation = $derived(arenaSector ? arenaSectorSituation(arenaSector) : null)
-  const nameOf = (entity: { name: string; nameFr: string }) => localizedName(entity, french)
-  const sourceOf = (entity: { source: string; sourceFr: string }) => localizedSource(entity, french)
-  const sortedSpaces = $derived(
-    [...plan.spaces].sort((a, b) => nameOf(a).localeCompare(nameOf(b), french ? 'fr' : 'en')),
-  )
-  const named = (space: Space) => identityOf(ship, world, space)
-  const provenanceLabel = (thing: { provenance: Provenance }) =>
-    $t.tour.provenance[thing.provenance]
-  const promptFor = (words: LinkWords) =>
-    describeLink({ available: availableLink, ship, nameOf, words })
-  const linkPrompt = $derived(promptFor($t.tour))
-  const touchUseLabel = $derived(promptFor($t.tour.touch))
-  const { goToSpace, selectTier } = navigation
-  const restartTserriednichRoute = () => {
-    const start = ship.spaces.get(TSERRIEDNICH_ROUTE_START)
-    if (start) navigation.goToSpace(start)
-  }
-  const closeTserriednichRoute = () => {
-    const url = new URL($page.url)
-    url.searchParams.delete('route')
-    void goto(url.toString(), { keepFocus: true, noScroll: true })
-  }
-  watchMangaRequest({
-    navigation,
-    read: () => ({
-      space: requestedSpace,
-      deck: requestedDeck,
-      view: requestedMangaView,
-      arrival: isDiningVisitStart($page.url)
-        ? { at: DINING_VISIT_START, heading: DINING_VISIT_HEADING }
-        : grimmelPractice && requestedSpace?.id === grimmelPractice.spaceId
-          ? { at: grimmelPractice.at, heading: 0 }
-          : null,
-    }),
-    onView: (view) => (activeMangaView = view),
-  })
-
-  async function copyViewpoint() {
-    await chrome.copyViewpoint({ current: $page.url, spaceId: currentSpace?.id ?? null, tierId })
-  }
-
-  const crossings = $derived(crossingsOn(ship, tierId))
-
-  const crossingLabel = (crossing: Crossing) => {
-    return describeCrossing({
-      crossing,
-      ship,
-      nameOf,
-      named,
-      up: $t.tour.plan.crossingUp,
-      down: $t.tour.plan.crossingDown,
-      across: $t.tour.plan.crossingAcross,
-      retractableLabel: $t.tour.retractableShort,
-    })
-  }
-  const keyboard = new TourKeyboardController({
-    read: () => ({
-      immersive: chrome.immersive,
-      nativeFullscreen: chrome.nativeFullscreen,
-      engaged,
-      planOpen: chrome.planOpen,
-      finderOpen: chrome.findOpen,
-    }),
-    toggleReveal: () => (chrome.reveal = !chrome.reveal),
-    toggleFullscreen: () => chrome.toggleFullscreen(),
-    togglePlan: () => (chrome.planOpen = !chrome.planOpen),
-    // One key for the cards, and it puts back whichever is up: the exchange
-    // first, since it is the one the visitor opened from the other.
-    examine: () => {
-      if (bodyView.talk || bodyView.conversation) bodyView.close()
-      else if (asking) close()
-      else ask()
+  const visit = createTourVisit({
+    ship,
+    chrome,
+    get url() {
+      return $page.url
+    },
+    get cast() {
+      return cast
+    },
+    get world() {
+      return world
+    },
+    get bodyView() {
+      return bodyView
+    },
+    get availableCastPosts() {
+      return availableCastPosts
+    },
+    get arenaSector() {
+      return arenaSector
     },
   })
-
-  /**
-   * The evidence for what is down the reticle, once it has been asked for.
-   *
-   * Held rather than derived from the aim. A card that re-read the reticle every
-   * frame would rewrite itself as the visitor's head drifted a degree, and a
-   * piece of evidence you cannot look away from while reading is not one you
-   * have been handed — it is one being waved at you. The same key puts it back.
-   */
-  let exhibit = $state<Exhibit | null>(null)
-  let asking = $state(false)
-  const ask = () => {
-    exhibit = examineAim()
-    asking = true
-  }
-  const close = () => {
-    asking = false
-    exhibit = null
-  }
-
-  /**
-   * What the reticle is on, in the order the visitor meant it.
-   *
-   * A person first: aiming at somebody is the least ambiguous thing a visitor
-   * can do in a room, and a silhouette owes the same account as a coffin — who
-   * they are, since which chapter, in what role. Then the solid, then the room,
-   * exactly as before.
-   */
-  const examineAim = (): Exhibit | null => {
-    const person = aimedPerson(availableCastPosts, {
-      from: position,
-      heading,
-      spaceId: currentSpace?.id ?? null,
-    })
-    if (person)
-      return personExhibit(person, currentSpace ? nameOf(named(currentSpace)) : null, {
-        badge: (provenance) => $t.tour.provenance[provenance],
-        since: $t.tour.examine.person.since,
-        sinceUnknown: $t.tour.examine.person.sinceUnknown,
-        claim: $t.tour.examine.person.claim,
-        approximateClaim: $t.tour.examine.person.approximateClaim,
-        standingIn: $t.tour.examine.standingIn,
-        standingAbout: $t.tour.examine.standingAbout,
-        role: $t.tour.examine.person.role,
-        drawnFrom: $t.tour.examine.person.drawnFrom,
-      })
-    return examine(
-      ship,
-      { detail: aimedDetailAt, solid: aimedSolidAt, space: aimedAt ?? currentSpace },
-      {
-        nameOf,
-        sourceOf,
-        badge: (provenance) => $t.tour.provenance[provenance],
-        claim: (kind) => $t.tour.examine.claims[kind],
-        roomClaim: $t.tour.examine.room,
-        detailClaim: $t.tour.examine.detail,
-        measured: $t.tour.examine.measured,
-        standingIn: $t.tour.examine.standingIn,
-      },
-    )
-  }
-  onMount(() => {
-    loadComfort()
-    const requested = hatsuById(new URLSearchParams(window.location.search).get('hatsu'))
-    if (requested) activateHatsu(requested)
-  })
-  $effect(() => {
-    chrome.calm = $reducedMotion
-  })
-  onDestroy(() => {
-    chrome.dispose()
-  })
+  const {
+    navigation,
+    nameOf,
+    sourceOf,
+    named,
+    provenanceLabel,
+    restartTserriednichRoute,
+    closeTserriednichRoute,
+    copyViewpoint,
+    crossingLabel,
+    keyboard,
+    ask,
+    close,
+    goToSpace,
+    selectTier,
+  } = visit
+  const grimmelPractice = $derived(visit.grimmelPractice)
+  const grimmelPracticeCast = $derived(visit.grimmelPracticeCast)
+  const tourMode = $derived(visit.tourMode)
+  const routeActive = $derived(visit.routeActive)
+  const routeHref = $derived(visit.routeHref)
+  const diningRouteActive = $derived(visit.diningRouteActive)
+  const diningHref = $derived(visit.diningHref)
+  const tierId = $derived(visit.tierId)
+  const diningActors = $derived(diningVisitActors(ship, tierId, tourMode))
+  const currentSpace = $derived(visit.currentSpace)
+  const fallback = $derived(visit.fallback)
+  const touch = $derived(visit.touch)
+  const position = $derived(visit.position)
+  const heading = $derived(visit.heading)
+  const aimedAt = $derived(visit.aimedAt)
+  const aimedSolidAt = $derived(visit.aimedSolidAt)
+  const plan = $derived(visit.plan)
+  const deck = $derived(visit.deck)
+  const french = $derived(visit.french)
+  const sectorSituation = $derived(visit.sectorSituation)
+  const sortedSpaces = $derived(visit.sortedSpaces)
+  const linkPrompt = $derived(visit.linkPrompt)
+  const touchUseLabel = $derived(visit.touchUseLabel)
+  const crossings = $derived(visit.crossings)
   let world = $state<TourWorld>({ ...EMPTY_WORLD, emperorLifeHours: loadTourEmperorHours() })
   let convertHandsCast = $state<(ConvertHandsCast & { reach: Reach }) | null>(null)
   let convertHandsSequence = 0
@@ -391,7 +227,7 @@
     const seen = flashFor({ report: shown, from: position, heading }, ship, world)
     const source = $activeHatsu
     const copyHint = copyReportHint(shown.kind, $t.tour.hatsu.reports)
-    if (copyHint) note = { line: copyHint, until: Date.now() + NOTE_MS }
+    if (copyHint) readouts.note = { line: copyHint, until: Date.now() + NOTE_MS }
     const nextSequence = () => ++propSequence
     const heldProp = propCueFor(shown, nextSequence)
     if (heldProp) propCue = heldProp
@@ -580,7 +416,7 @@
       spaceId: currentSpace?.id ?? null,
     })
     if (!solid) return cast()
-    note = null
+    readouts.note = null
     completeGalleryFake = cast
     galleryFakeCast = { sequence: ++galleryFakeSequence, solidId: solid.id }
     return null
@@ -677,10 +513,10 @@
           simulation,
           previousPressure,
           concert,
-          note,
-          exhibit,
-          asking,
-          activeMangaView,
+          note: readouts.note,
+          exhibit: visit.exhibit,
+          asking: visit.asking,
+          activeMangaView: visit.activeMangaView,
           nextHand,
           grimmelPossession,
         }),
@@ -689,10 +525,10 @@
           simulation = saved.simulation
           previousPressure = saved.previousPressure
           concert = saved.concert
-          note = saved.note
-          exhibit = saved.exhibit
-          asking = saved.asking
-          activeMangaView = saved.activeMangaView
+          readouts.note = saved.note
+          visit.exhibit = saved.exhibit
+          visit.asking = saved.asking
+          visit.activeMangaView = saved.activeMangaView
           nextHand = saved.nextHand
           grimmelPossession = saved.grimmelPossession
           flash = null
@@ -776,145 +612,40 @@
   const owlSecond = ticker.owlSecond
   const crossWorm = ticker.crossWorm
 
-  const targetView = new TourTargetView({
+  const readouts = createTourReadouts(visit, {
     ship,
-    read: () => ({ technique, world, french }),
-    nameOf,
-    named,
+    chrome,
+    laplace,
+    get cast() {
+      return cast
+    },
+    get world() {
+      return world
+    },
+    get now() {
+      return now
+    },
+    get technique() {
+      return technique
+    },
+    get controlKeys() {
+      return controlKeys
+    },
   })
-  const targets = $derived(targetView.spaces)
-  const onSolids = $derived(targetView.onSolids)
-  const targetMode = $derived(targetView.mode)
-  const targetName = targetView.name
-  const solidTargets = $derived(targetView.solids)
-  const mute = $derived(world.sealed >= 3)
-  const naming = $derived<Naming>({
-    nameOf,
-    sourceOf,
-    insideOf: (room: string) => $t.tour.insideOf(room),
-  })
-  const spoken = $derived(
-    currentSpace && !mute
-      ? describeSpace(ship, named(currentSpace), {
-          nameOf,
-          placeOf: (space: Space) => placeOf(ship, space, naming),
-          size: $t.tour.room.size,
-          exits: $t.tour.room.exits,
-          solids: $t.tour.room.solids,
-          bare: $t.tour.room.bare,
-        })
-      : '',
-  )
-  const planVerb = $derived($t.tour.goTo)
-  const blindWalls = $derived(chrome.reveal ? blindWallReasons(plan, french) : [])
-  const handPlacedDoors = $derived(chrome.reveal ? declaredDoorReasons({ plan, ship, french }) : [])
-  const overlayView = new TourOverlayView({
-    read: () => ({
-      muted: mute,
-      levelName: deck ? nameOf(deck) : nameOf(plan.tier),
-      tierName: nameOf(plan.tier),
-      insideInterior,
-      currentSpace,
-      isolatedCopy: Boolean(
-        world.isolated && !world.isolated.occupant && world.isolated.spaceId === currentSpace?.id,
-      ),
-      onSolids,
-      aimedAt,
-      aimedSolidAt,
-      aimedDetailAt,
-      color: technique?.color ?? null,
-      touch,
-      engaged,
-      controls: controlKeys,
-    }),
-    labels: () => ({
-      insideOf: $t.tour.insideOf,
-      outside: $t.tour.outside,
-      noSource: $t.tour.noSource,
-      copyBadge: $t.tour.hatsu.copy,
-      copySource: $t.tour.hatsu.copySource,
-      aimingSolid: $t.tour.hatsu.solids.aiming,
-      aimingNothingSolid: $t.tour.hatsu.solids.aimingNothing,
-      aimingSpace: $t.tour.hatsu.aiming,
-      aimingNothingSpace: $t.tour.hatsu.aimingNothing,
-      click: $t.tour.hatsu.keys.click,
-      action: (key) => $t.tour.hatsu.keys.actions[key],
-      engaged: $t.tour.engaged,
-      touch: $t.tour.touch.hint,
-      enter: $t.tour.enter,
-    }),
-    named,
-    nameOf,
-    badgeOf: provenanceLabel,
-    badgeClassOf: provenanceClass,
-    sourceOf,
-  })
-  /**
-   * The people in the ship, and what they are doing while the visitor walks.
-   *
-   * Everything it needs, it reads; everything it decides, it decides in
-   * `lib/tour/cast/`. The page carries four lines of it because that was the
-   * deal ADR-003 §4 made with ADR-002.
-   */
-  /**
-   * The words the exchange and the read-out are worded in.
-   *
-   * Both packs are handed to pure modules as parameters — `cast/address.ts` and
-   * `pageBodyReadout.ts` never touch i18n — and both are derived, so a visitor
-   * who changes language mid-walk sees the next answer in it.
-   */
-  const addressWords = $derived<AddressWords>({
-    question: (topic) => $t.tour.address.questions[topic],
-    role: $t.tour.address.role,
-    faction: $t.tour.address.faction,
-    since: $t.tour.address.since,
-    step: $t.tour.address.step,
-    route: $t.tour.address.route,
-    category: $t.tour.address.category,
-    techniques: $t.tour.address.techniques,
-    silent: $t.tour.address.silent,
-    capped: $t.tour.address.capped,
-  })
-  /**
-   * The name a visitor knows a technique by, from the kind the walk files it
-   * under. Same lookup the HUD makes for the pages of the book, and for the same
-   * reason: what the chain took is an ability, not somebody's copy of one — so
-   * the line has to say "Little Eye" where the engine says `scout`.
-   */
-  const techniqueName = (kind: string) => {
-    const profile = HATSU_PROFILES.find((candidate) => candidate.kind === kind)
-    return profile ? localizeHatsu(profile, $locale).name : kind
-  }
-  const bodyWords = $derived<BodyReadoutWords>({
-    ...$t.tour.body,
-    refusal: (reason) => $t.tour.body.refusals[reason],
-    tell: (tell) => $t.tour.body.tells[tell],
-    mark: (mark) => $t.tour.body.marks[mark],
-    stolen: (name, technique) => $t.tour.body.stolen(name, techniqueName(technique)),
-    returned: (name, technique) => $t.tour.body.returned(name, techniqueName(technique)),
-  })
-  const bodyNameOf = (characterId: string) =>
-    cast.members.find((member) => member.characterId === characterId)?.name ?? ''
-  /**
-   * What the last physical cast came to, and until when.
-   *
-   * Dated rather than cleared by a timer: the page already ticks `now`, and a
-   * line that outlived the gesture it reports would sit over the next room.
-   */
-  const NOTE_MS = 6000
-  let note = $state<{ line: string; until: number } | null>(null)
-  const bodyNote = $derived(note && note.until > now ? note.line : null)
-  function announceBodyReach(reach: Reach) {
-    const line = noteFor(reach, bodyWords, bodyNameOf)
-    if (line) note = { line, until: Date.now() + NOTE_MS }
-    playTourReachSound(reach)
-    laplace.record(() => playTourReachSound(reach))
-  }
-
-  // Emperor Time over the scene: see `scarletWashOf` in `pageWorldTicker`.
-  const scarletWash = $derived(
-    scarletWashOf(world, (hours) => $t.tour.hatsu.reports.eyesHeld(hours.toLocaleString($locale))),
-  )
+  const { targetName, overlayView, techniqueName, bodyNameOf, NOTE_MS, announceBodyReach } =
+    readouts
+  const targets = $derived(readouts.targets)
+  const targetMode = $derived(readouts.targetMode)
+  const solidTargets = $derived(readouts.solidTargets)
+  const naming = $derived(readouts.naming)
+  const spoken = $derived(readouts.spoken)
+  const planVerb = $derived(readouts.planVerb)
+  const blindWalls = $derived(readouts.blindWalls)
+  const handPlacedDoors = $derived(readouts.handPlacedDoors)
+  const addressWords = $derived(readouts.addressWords)
+  const bodyWords = $derived(readouts.bodyWords)
+  const bodyNote = $derived(readouts.bodyNote)
+  const scarletWash = $derived(readouts.scarletWash)
 
   const castView = new TourCastView({
     ship,
@@ -924,7 +655,7 @@
       tierId,
       visitorIn: currentSpace?.id ?? null,
       casting: Boolean(technique),
-      mangaView: activeMangaView,
+      mangaView: visit.activeMangaView,
       concert,
     }),
     // ADR-004: aim and holds, documented on `Contact.aimedAt` in `cast/sensing`.
@@ -1176,7 +907,7 @@
       url: () => $page.url,
       openUrl: (url) => void goto(url.toString(), { keepFocus: true, noScroll: true }),
       apply: (view) => {
-        activeMangaView = view
+        visit.activeMangaView = view
         applyMangaView(navigation, view)
       },
       screenshot: () => takeScreenshot,
@@ -1271,7 +1002,7 @@
   }}
 >
   <TourPageStage
-    bind:unavailable={sceneUnavailable}
+    bind:unavailable={visit.sceneUnavailable}
     immersive={chrome.immersive}
     {navigation}
     bind:takeScreenshot
@@ -1419,13 +1150,13 @@
       // Hidden while the card is up: the same gesture puts it back, and the
       // card carries its own way out.
       examine:
-        asking || bodyView.talk || bodyView.conversation
+        visit.asking || bodyView.talk || bodyView.conversation
           ? null
           : { label: $t.tour.examine.open, key: touch ? null : 'P', onOpen: ask },
     }}
     examine={{
-      open: asking,
-      exhibit,
+      open: visit.asking,
+      exhibit: visit.exhibit,
       sourcesHref: $link('/tour/sources'),
       onClose: close,
       // The way on to the exchange, only in front of somebody the server

@@ -1,0 +1,21 @@
+export const fieldTargeting: Record<string, { first: string; prompt: string }> = {
+  '083': {
+    first: 'card',
+    prompt: 'Présente une de tes cartes, puis vise-la avec l’Épée de vérité.',
+  },
+  '084': { first: 'card', prompt: 'Vise la carte présentée pour la toucher avec le collier.' },
+  '096': { first: 'card', prompt: 'Présente la carte dont le serpent doit se nourrir.' },
+  '030': { first: 'actor', prompt: 'Désigne la personne assise à qui demander cette faveur.' },
+  '064': { first: 'actor', prompt: 'Désigne le joueur auquel proposer le philtre.' },
+  '074': { first: 'actor', prompt: 'Approche-toi de la personne choisie.' },
+  '079': { first: 'actor', prompt: 'Désigne la personne à qui remettre le diamant.' },
+  '082': { first: 'actor', prompt: 'Désigne la personne dont le bâton jugera les actes.' },
+  '088': { first: 'actor', prompt: 'Désigne le joueur à portée du marteau.' },
+  '092': { first: 'actor', prompt: 'Désigne la personne à qui remettre la moitié du billet.' },
+  '094': { first: 'actor', prompt: 'Désigne le joueur à portée de l’épée.' },
+  '060': { first: 'lost', prompt: 'Désigne un objet déposé depuis au moins un mois.' },
+  '036': { first: 'broken', prompt: 'Choisis un objet cassé dans le décor.' },
+  '097': { first: 'object', prompt: 'Vise un objet matérialisé dans le décor.' },
+  '13332': { first: 'pair', prompt: 'Choisis les deux objets à relier dans le décor.' },
+  '711': { first: 'object', prompt: 'Choisis un objet que le rat déplacera.' },
+}

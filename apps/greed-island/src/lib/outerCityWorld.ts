@@ -193,9 +193,12 @@ export function outerRouteAnchors(from: Point, to: Point) {
   if (start?.local && end?.local && start.city === end.city) return []
   const entry = roadAccess(from, start)
   const exit = roadAccess(to, end)
-  if (start?.city && start.city === end?.city) {
-    if (entry.length <= exit.length) return exit.slice(entry.length - 1)
-    return entry.slice(exit.length - 1).reverse()
+  const connectRoads = () => {
+    if (start?.city && start.city === end?.city) {
+      if (entry.length <= exit.length) return exit.slice(entry.length - 1)
+      return entry.slice(exit.length - 1).reverse()
+    }
+    return [...entry.slice().reverse(), ...exit]
   }
-  return [...entry.slice().reverse(), ...exit]
+  return connectRoads()
 }

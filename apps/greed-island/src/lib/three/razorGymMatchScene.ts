@@ -51,9 +51,13 @@ function courtPlayer(
       const facing = actor.side === 'challengers' ? Math.PI : 0
       yaw += Math.atan2(Math.sin(facing - yaw), Math.cos(facing - yaw)) * (1 - Math.exp(-7 * dt))
     }
-    const bounce = person
-      ? 0
-      : (walking ? 0.035 : 0.008) * Math.sin(time * (walking ? 16 : 4) + index)
+    const idleBounce = () => {
+      const bounce = person
+        ? 0
+        : (walking ? 0.035 : 0.008) * Math.sin(time * (walking ? 16 : 4) + index)
+      return bounce
+    }
+    const bounce = idleBounce()
     figure.position.set(pose.x, 0.093 + bounce, pose.z)
     figure.rotation.y = yaw
     person?.animate(

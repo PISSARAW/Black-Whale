@@ -21,7 +21,7 @@ export async function verifyRazorRoom(browser, base, fixture) {
   }
   const sessions = new Map()
   let round
-  async function move(player, command, options = {}, expected = 200) {
+  async function move(player, command, { options = {}, expected = 200 } = {}) {
     const result = await send(
       {
         ...options,
@@ -37,26 +37,26 @@ export async function verifyRazorRoom(browser, base, fixture) {
     return round
   }
   for (const [index, player] of players.slice(0, 15).entries()) {
-    if (index === 14) await move(players[0], 'start', {}, 409)
+    if (index === 14) await move(players[0], 'start', { options: {}, expected: 409 })
     await move(player, 'recruit')
     sessions.set(round.self, player)
   }
   assert.equal(round.recruits.length, 15)
   assert.ok(!JSON.stringify(round).includes(players[0]))
-  await move(players[15], 'recruit', {}, 409)
-  await move(players[1], 'start', {}, 409)
+  await move(players[15], 'recruit', { options: {}, expected: 409 })
+  await move(players[1], 'start', { options: {}, expected: 409 })
   await move(players[0], 'start')
   for (const [index, value] of [1, 2, 0, 1].entries()) {
-    await move(players[15], 'qualify', { value }, 409)
-    await move(players[index], 'qualify', { value })
+    await move(players[15], 'qualify', { options: { value }, expected: 409 })
+    await move(players[index], 'qualify', { options: { value } })
   }
   assert.equal(round.wins, 4)
   for (const player of players.slice(0, 8)) {
-    await move(player, 'volunteer', { value: true })
+    await move(player, 'volunteer', { options: { value: true } })
   }
-  await move(players[8], 'volunteer', { value: true }, 409)
-  await move(players[0], 'begin', {}, 409)
-  await move(players[0], 'outside', { target: round.lineup[7] })
+  await move(players[8], 'volunteer', { options: { value: true }, expected: 409 })
+  await move(players[0], 'begin', { options: {}, expected: 409 })
+  await move(players[0], 'outside', { options: { target: round.lineup[7] } })
   await move(players[0], 'begin')
   assert.equal(round.match.challengers.inside.length, 7)
   assert.equal(round.match.challengers.outside.length, 1)
@@ -65,31 +65,41 @@ export async function verifyRazorRoom(browser, base, fixture) {
   const bySeat = (seat) => sessions.get(seat)
   const { striker, support, redirect } = round.match.roles
   const outside = round.outside
-  await move(players[8], 'back', {}, 409)
+  await move(players[8], 'back', { options: {}, expected: 409 })
   await move(bySeat(outside), 'back')
   assert.equal(round.match.challengers.back, false)
-  await move(bySeat(support), 'throw', { value: 'direct', target: 'Diable nº 1' }, 409)
-  await move(bySeat(striker), 'pass', { target: support })
+  await move(bySeat(support), 'throw', {
+    options: { value: 'direct', target: 'Diable nº 1' },
+    expected: 409,
+  })
+  await move(bySeat(striker), 'pass', { options: { target: support } })
   assert.equal(round.holder, support)
-  await move(bySeat(support), 'pass', { target: striker, revision: round.revision - 1 }, 409)
-  await move(bySeat(support), 'pass', { target: striker })
-  await move(bySeat(striker), 'throw', { value: 'charged', target: 'Razor' }, 409)
+  await move(bySeat(support), 'pass', {
+    options: { target: striker, revision: round.revision - 1 },
+    expected: 409,
+  })
+  await move(bySeat(support), 'pass', { options: { target: striker } })
+  await move(bySeat(striker), 'throw', {
+    options: { value: 'charged', target: 'Razor' },
+    expected: 409,
+  })
 
   async function charged() {
-    if (round.holder !== striker) await move(bySeat(round.holder), 'pass', { target: striker })
+    if (round.holder !== striker)
+      await move(bySeat(round.holder), 'pass', { options: { target: striker } })
     await move(bySeat(support), 'charge')
-    await move(bySeat(striker), 'throw', { value: 'charged', target: 'Razor' })
+    await move(bySeat(striker), 'throw', { options: { value: 'charged', target: 'Razor' } })
   }
 
   async function defend() {
     const { exchange, challengers } = round.match
     const target = challengers.inside[exchange % challengers.inside.length]
-    if (exchange % 3 === 2) await move(bySeat(target), 'defend', { value: 'catch' })
+    if (exchange % 3 === 2) await move(bySeat(target), 'defend', { options: { value: 'catch' } })
     else {
-      await move(bySeat(target), 'defend', { value: 'together' }, 409)
+      await move(bySeat(target), 'defend', { options: { value: 'together' }, expected: 409 })
       for (const partner of [striker, support, redirect].filter((seat) => seat !== target))
         await move(bySeat(partner), 'ready')
-      await move(bySeat(target), 'defend', { value: 'together' })
+      await move(bySeat(target), 'defend', { options: { value: 'together' } })
     }
   }
 
@@ -97,12 +107,12 @@ export async function verifyRazorRoom(browser, base, fixture) {
   assert.equal(round.match.pirates.back, false)
   await defend()
   for (const target of round.match.pirates.inside.filter((name) => name !== 'Razor')) {
-    await move(bySeat(round.holder), 'throw', { value: 'direct', target })
+    await move(bySeat(round.holder), 'throw', { options: { value: 'direct', target } })
     await defend()
   }
   await charged()
   assert.equal(round.match.rebound, striker)
-  await move(bySeat(striker), 'redirect', {}, 409)
+  await move(bySeat(striker), 'redirect', { options: {}, expected: 409 })
 
   // Finish from a real game client to verify the authenticated action, polling, and local cave unlock.
   const page = await browser.newPage({ viewport: { width: 900, height: 660 } })

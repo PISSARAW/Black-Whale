@@ -153,7 +153,7 @@ export function canCast(context: SpellContext) {
 function moveToSelected({ book, copy, city, target, travel }: SpellContext) {
   const destination = cities.find(({ id }) => id === target) ?? cityFor(book, target)
   if (!destination) return unavailable('Aucune destination disponible.')
-  recordPilotJourney(book, copy.id, city, destination.id)
+  recordPilotJourney(book, copy.id, { from: city, target: destination.id })
   travel(destination.point)
   return done(`Arrivée · ${destination.name}.`)
 }
@@ -164,7 +164,11 @@ function groupMove(context: SpellContext) {
   if (!destination) return unavailable('Aucune destination disponible.')
   const followers = playerOptions(context, true)
   for (const { id } of followers) context.book.rivalMoves[id] = destination.id
-  recordPilotJourney(context.book, '1039', context.city, destination.id, followers.length)
+  recordPilotJourney(context.book, '1039', {
+    from: context.city,
+    target: destination.id,
+    followers: followers.length,
+  })
   context.travel(destination.point)
   return done(
     `Accompagnement · ${destination.name}${followers.length ? ` avec ${followers.map(({ name }) => name).join(', ')}` : ''}.`,

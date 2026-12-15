@@ -96,8 +96,12 @@ function surpriseRat({
   book.pending.at(-1)!.placement = from
   delete book.field.fields[revealed]
   stage?.emit('gain', '711', { from })
-  const lesson = playBiscuitTrial(book, character ?? 'gon-freecss', '16', 'repere-gyo', {
-    creature: '711',
+  const lesson = playBiscuitTrial(book, character ?? 'gon-freecss', {
+    site: '16',
+    id: 'repere-gyo',
+    input: {
+      creature: '711',
+    },
   })
   return `${result} Le rat s’évanouit et l’armure retombe.${lesson ? ` ${lesson}` : ''}`
 }

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
@@ -8,6 +9,7 @@ const output = process.env.GREED_WALK_SCREENSHOTS
 if (output) await mkdir(output, { recursive: true })
 const server = await createServer({
   configFile: false,
+  resolve: { alias: { $lib: fileURLToPath(new URL('../../web/src/lib', import.meta.url)) } },
   cacheDir: '.svelte-kit/walk-audit-cache',
   publicDir: 'static',
   server: { host: '127.0.0.1', port: 0, hmr: false, ws: false, watch: null },

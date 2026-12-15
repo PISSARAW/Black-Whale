@@ -100,13 +100,16 @@
         body,
         signal: AbortSignal.timeout(5_000),
       })
-    let response: Response
-    try {
-      response = await post()
-    } catch (error) {
-      if (!retry || cancelled) throw error
-      response = await post()
+
+    const sendRequest = async () => {
+      try {
+        return await post()
+      } catch (error) {
+        if (!retry || cancelled) throw error
+        return await post()
+      }
     }
+    const response = await sendRequest()
     const data = (await response.json()) as Partial<DuoResponse>
     if (!response.ok || !data.view) throw new Error(data.message ?? 'Le salon est indisponible.')
     if (cancelled) return
@@ -115,12 +118,16 @@
     offset = data.view.now - Date.now()
     clock = Date.now() + offset
     view = data.view
-    if (data.message || !connected) message = data.message ?? ''
-    connected = true
-    if (view.attack?.id !== seenAttack) {
-      seenAttack = view.attack?.id
-      if (view.attack && view.attack.from !== view.slot) openBook(true)
+    const current = view
+    const notifyPlayer = () => {
+      if (data.message || !connected) message = data.message ?? ''
+      connected = true
+      if (current.attack?.id !== seenAttack) {
+        seenAttack = current.attack?.id
+        if (current.attack && current.attack.from !== current.slot) openBook(true)
+      }
     }
+    notifyPlayer()
   }
 
   async function poll() {
@@ -221,8 +228,11 @@
     )
       return
     if (event.target.closest('input, select, textarea, [contenteditable=true]')) return
-    if (event.key.toLowerCase() === 'b') openBook(!opened)
-    else if (event.key === 'Escape' && opened) opened = false
+    const toggleBook = () => {
+      if (event.key.toLowerCase() === 'b') openBook(!opened)
+      else if (event.key === 'Escape' && opened) opened = false
+    }
+    toggleBook()
   }
 </script>
 

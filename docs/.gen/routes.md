@@ -123,7 +123,7 @@
 | `tiktok/profile` | `+server.ts` |
 | `timeline` | `+page.server.ts`, `+page.svelte` |
 | `timeline/parallel` | `+page.server.ts`, `+page.svelte` |
-| `tour` | `+page.server.ts`, `+page.svelte`, `TourPageExperience.svelte`, `TourSectorEntry.svelte`, `touristControls.ts` |
+| `tour` | `+page.server.ts`, `+page.svelte`, `TourPageExperience.svelte`, `TourSectorEntry.svelte`, `tourReadouts.svelte.ts`, `tourVisit.svelte.ts`, `touristControls.ts` |
 | `tour/ask` | `+server.ts` |
 | `tour/modes` | `+page.svelte` |
 | `tour/morena` | `+page.server.ts`, `+page.svelte` |

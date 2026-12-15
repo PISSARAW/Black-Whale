@@ -295,27 +295,32 @@ function outerSurfaceHeight(point: Point) {
 }
 
 export function groundHeight(point: Point): number {
-  const street = outerSurfaceHeight(point)
-  if (street !== undefined) {
-    const lot = urbanRoomAt(point)
-    return lot ? urbanFloorHeight(lot) + urbanInteriorRise(lot, point) : street
+  const landmarkHeight = () => {
+    const street = outerSurfaceHeight(point)
+    if (street !== undefined) {
+      const lot = urbanRoomAt(point)
+      return lot ? urbanFloorHeight(lot) + urbanInteriorRise(lot, point) : street
+    }
+    const section = nickesSection(point)
+    if (section && section.gap < 0) return nickesFloor(section) + nickesDaisHeight(section)
+    const shelter = shelterRoomAt(point)
+    if (shelter) return shelterFloorHeight(shelter)
+    const lookout = grottoLookoutLevel(point)
+    if (typeof lookout === 'number') return grottoLookoutBase() + lookout
+    const castleStep = castleStairLevel(
+      point.x - castleSite.center.x,
+      (point.y - castleSite.center.y) / aspect,
+    )
+    if (castleStep !== undefined) return foundationHeight(castleSite.center) + castleStep + 0.025
+    const galleryLevel = banquetGalleryLevel(
+      point.x - castleSite.center.x,
+      (point.y - castleSite.center.y) / aspect,
+    )
+    if (galleryLevel !== undefined)
+      return foundationHeight(castleSite.center) + galleryLevel + 0.133
   }
-  const section = nickesSection(point)
-  if (section && section.gap < 0) return nickesFloor(section) + nickesDaisHeight(section)
-  const shelter = shelterRoomAt(point)
-  if (shelter) return shelterFloorHeight(shelter)
-  const lookout = grottoLookoutLevel(point)
-  if (typeof lookout === 'number') return grottoLookoutBase() + lookout
-  const castleStep = castleStairLevel(
-    point.x - castleSite.center.x,
-    (point.y - castleSite.center.y) / aspect,
-  )
-  if (castleStep !== undefined) return foundationHeight(castleSite.center) + castleStep + 0.025
-  const galleryLevel = banquetGalleryLevel(
-    point.x - castleSite.center.x,
-    (point.y - castleSite.center.y) / aspect,
-  )
-  if (galleryLevel !== undefined) return foundationHeight(castleSite.center) + galleryLevel + 0.133
+  const landmark = landmarkHeight()
+  if (landmark !== undefined) return landmark
   const princessStep = princessApproach(point)
   if (princessStep !== undefined) return princessStep
   const stair = etaLevel(point)
@@ -325,16 +330,19 @@ export function groundHeight(point: Point): number {
     (point.y - elenaFoundation.center.y) / aspect,
   )
   if (rise !== undefined) return foundationHeight(elenaFoundation.center) + 0.075 + rise
-  const foundation = inhabitedBuildings.find((site) => belongsTo(site, point))
-  if (foundation) return buildingFoundationHeight(foundation) + 0.075
-  const urban = urbanRoomAt(point)
-  if (urban) return urbanFloorHeight(urban) + urbanInteriorRise(urban, point)
-  for (const lot of raisedEntriesNear(point)) {
-    const tread = approachTread(lot, point)
-    if (tread !== undefined) return Math.max(tread + urbanFloorHeight(lot), terrainHeight(point))
+  const streetHeight = () => {
+    const foundation = inhabitedBuildings.find((site) => belongsTo(site, point))
+    if (foundation) return buildingFoundationHeight(foundation) + 0.075
+    const urban = urbanRoomAt(point)
+    if (urban) return urbanFloorHeight(urban) + urbanInteriorRise(urban, point)
+    for (const lot of raisedEntriesNear(point)) {
+      const tread = approachTread(lot, point)
+      if (tread !== undefined) return Math.max(tread + urbanFloorHeight(lot), terrainHeight(point))
+    }
+    const height = districtWalkingSurface(point) ?? promenadeTerrain(point, terrainHeight(point))
+    return onDock(point) ? Math.max(height, dock().height) : height
   }
-  const height = districtWalkingSurface(point) ?? promenadeTerrain(point, terrainHeight(point))
-  return onDock(point) ? Math.max(height, dock().height) : height
+  return streetHeight()
 }
 
 export function grottoLookoutBase(): number {

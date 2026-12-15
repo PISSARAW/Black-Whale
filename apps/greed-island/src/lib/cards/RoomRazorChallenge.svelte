@@ -63,13 +63,16 @@
       })
       const data = (await response.json()) as { round?: RazorView; message?: string }
       if (request.signal.aborted) return
-      if (data.round) {
-        round = data.round
-        if (round.won && round.match && !book.flags.includes('razor'))
-          report(revealSeaCave(book, round.recruits.length, round.match))
+      const displayResponse = () => {
+        if (data.round) {
+          round = data.round
+          if (round.won && round.match && !book.flags.includes('razor'))
+            report(revealSeaCave(book, round.recruits.length, round.match))
+        }
+        if (!response.ok) error = data.message ?? 'Le terrain est indisponible.'
+        else if (move !== 'status') error = ''
       }
-      if (!response.ok) error = data.message ?? 'Le terrain est indisponible.'
-      else if (move !== 'status') error = ''
+      displayResponse()
     } catch {
       if (!request.signal.aborted) error = 'Le salon est momentanément inaccessible.'
     } finally {

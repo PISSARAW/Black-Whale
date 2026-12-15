@@ -102,17 +102,20 @@ export function makeDuelScene(
     const travel = actor.root.position.distanceTo(target)
     actor.root.position.copy(target)
     actor.root.rotation.y = enemyYaw
-    const fallen = view.phase === 'won'
-    const fighting = view.phase === 'active'
-    actor.pose(view.trapped ? 'fallen' : enemyPose(view))
-    actor.animate(time, elapsed && travel < 1 ? travel : 0, elapsed)
-    paintAura({
-      time,
-      mode: fallen ? 'zetsu' : fighting ? 'ren' : 'ten',
-      aura: view.opponentHealth,
-      concealed: view.hiddenAura && !gyo,
-      intent: view.stance === 'windup' ? 0.8 : 0.27,
-    })
+    const animateOpponent = () => {
+      const fallen = view.phase === 'won'
+      const fighting = view.phase === 'active'
+      actor.pose(view.trapped ? 'fallen' : enemyPose(view))
+      actor.animate(time, elapsed && travel < 1 ? travel : 0, elapsed)
+      paintAura({
+        time,
+        mode: fallen ? 'zetsu' : fighting ? 'ren' : 'ten',
+        aura: view.opponentHealth,
+        concealed: view.hiddenAura && !gyo,
+        intent: view.stance === 'windup' ? 0.8 : 0.27,
+      })
+    }
+    animateOpponent()
     lastTime = time
     return actor
   }

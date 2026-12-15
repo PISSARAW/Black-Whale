@@ -19,8 +19,7 @@ export type Quest = {
 export function choice(
   site: string,
   clue: string,
-  correct: string,
-  ...decoys: string[]
+  { correct, decoys }: { correct: string; decoys: string[] },
 ): QuestStep {
   return {
     kind: 'choice',
@@ -35,10 +34,15 @@ export function choice(
 export function action(
   site: string,
   clue: string,
-  label: string,
-  rules?: {
-    cost?: number
-    proof?: Proof
+  {
+    label,
+    rules,
+  }: {
+    label: string
+    rules?: {
+      cost?: number
+      proof?: Proof
+    }
   },
 ): QuestStep {
   return { kind: 'action', site, clue, label, ...rules }

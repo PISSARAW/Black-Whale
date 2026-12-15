@@ -1,4 +1,5 @@
 <script lang="ts">
+  import './fieldPanel.css'
   import { ignoreGameKey, isEditing } from '$lib/gameKeys'
   import SpellEye from './SpellEye.svelte'
   import ObjectInput from './ObjectInput.svelte'
@@ -139,7 +140,13 @@
     }
     if (preparing) return castAtActor(artifact)
     if (artifact.quest) {
-      report(readQuestMarker(book, artifact.quest, context.site, Date.now(), context.stage))
+      report(
+        readQuestMarker(book, artifact.quest, {
+          site: context.site,
+          now: Date.now(),
+          stage: context.stage,
+        }),
+      )
       return
     }
     const action = actionForArtifact({ ...context, heal }, artifact, beginAim)
@@ -474,37 +481,5 @@
     .field-controls:has(.field-panel) {
       bottom: 0.65rem;
     }
-  }
-  .field-panel :global(button),
-  .field-panel :global(select),
-  .field-panel :global(input),
-  .field-panel :global(textarea) {
-    border: 1px solid #a69b7a;
-    border-radius: 0.32rem;
-    color: #18251f;
-    background: #fffaf0;
-    padding: 0.34rem 0.48rem;
-  }
-  .field-panel :global(button.primary),
-  .field-panel button[aria-pressed='true'] {
-    background: #254938;
-    color: #fff8e4;
-    border-color: #254938;
-  }
-  .field-panel :global(button:disabled) {
-    opacity: 0.62;
-  }
-  .focused {
-    background: #ead9a6;
-    border-radius: 0.3rem;
-    padding: 0.3rem;
-  }
-  .field-panel :global(.book-actions) {
-    padding: 0.5rem 0 0;
-    color: inherit;
-    margin: 0;
-  }
-  .field-panel :global(.effect-actions label) {
-    max-width: 100%;
   }
 </style>

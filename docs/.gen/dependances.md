@@ -27,7 +27,7 @@ Nœuds : 33 · Arêtes uniques : 83
 | `lib:components` | `lib:cinema` | 1 |
 | `lib:components` | `lib:seo` | 2 |
 | `lib:components` | `package:@black-whale/domain` | 11 |
-| `lib:components` | `package:@black-whale/nen-engine` | 4 |
+| `lib:components` | `package:@black-whale/nen-engine` | 5 |
 | `lib:components` | `package:@black-whale/world-model` | 1 |
 | `lib:fighting` | `lib:arena` | 2 |
 | `lib:fighting` | `lib:components` | 2 |

@@ -128,63 +128,7 @@ function landscape(scene: THREE.Scene, forest: boolean) {
   scene.add(new THREE.HemisphereLight(0xfff0d7, 0x666d4b, 2.45))
 }
 
-function energy(colour: number) {
-  const root = new THREE.Group()
-  const material = new THREE.MeshBasicMaterial({
-    color: colour,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-  })
-  const ring = new THREE.TorusGeometry(1, 0.038, 6, 40)
-  for (const [index, angle] of [0.95, 1.86].entries()) {
-    const loop = new THREE.Mesh(ring, material)
-    loop.rotation.set(angle, index * 0.86, 0)
-    root.add(loop)
-  }
-  const draw = (point: THREE.Vector3, x: number, y: number, intensity: number, time: number) => {
-    root.visible = intensity > 0.02
-    root.position.copy(point)
-    root.rotation.y = time * 1.8
-    root.scale.set(x, y, x * 0.83)
-    material.opacity = intensity * (0.63 + 0.14 * Math.sin(time * 16))
-  }
-  return { root, draw }
-}
-
-function emissionSphere() {
-  const shape = new THREE.SphereGeometry(0.145, 18, 12)
-  const core = new THREE.Mesh(shape, new THREE.MeshBasicMaterial({ color: 0xc3ffe8 }))
-  const edge = new THREE.Mesh(
-    shape,
-    new THREE.MeshBasicMaterial({
-      color: 0x7affda,
-      transparent: true,
-      opacity: 0.38,
-      depthWrite: false,
-    }),
-  )
-  edge.scale.setScalar(1.43)
-  core.add(edge)
-  return core
-}
-
-function auraBlade() {
-  const edge = new THREE.Shape()
-  edge.moveTo(0, -0.02)
-  edge.lineTo(0.06, 0.1)
-  edge.lineTo(0.018, 0.49)
-  edge.lineTo(-0.027, 0.38)
-  edge.lineTo(-0.045, 0.08)
-  edge.closePath()
-  const blade = new THREE.Mesh(
-    new THREE.ShapeGeometry(edge),
-    new THREE.MeshBasicMaterial({ color: 0xc4fff2, side: THREE.DoubleSide }),
-  )
-  blade.rotation.z = -1.23
-  return blade
-}
-
+import { energy, auraBlade, emissionSphere, auraDigit } from './encounterEffects'
 const palm: HumanMotion = ({ arms, joints }) => {
   arms[1].rotation.set(-1.06, 0, -0.28)
   joints?.elbows[1].rotation.set(-0.74, 0, 0)
@@ -240,35 +184,6 @@ function trainingProp(lesson: string) {
   return root
 }
 
-const segmentPositions = [
-  [0, 0.3],
-  [0.124, 0.16],
-  [0.124, -0.11],
-  [0, -0.25],
-  [-0.124, -0.11],
-  [-0.124, 0.16],
-  [0, 0.025],
-]
-
-function auraDigit() {
-  const root = new THREE.Group()
-  const material = new THREE.MeshBasicMaterial({ color: 0xb5fff2 })
-  const bars = segmentPositions.map(([x, y], i) => {
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.039, 0.035), material)
-    if (x) bar.rotation.z = Math.PI / 2
-    bar.position.set(x, y, 0)
-    bar.name = 'abcdefg'[i]
-    root.add(bar)
-    return bar
-  })
-  return {
-    root,
-    draw(segments: string) {
-      for (const bar of bars) bar.visible = segments.includes(bar.name)
-    },
-  }
-}
-
 export function startNenEncounter(
   canvas: HTMLCanvasElement,
   encounter: Encounter,
@@ -278,28 +193,32 @@ export function startNenEncounter(
   const isDuel = encounter.kind === 'duel'
   const lesson = encounter.kind === 'training' ? encounter.lesson.id : ''
   landscape(scene, isDuel)
-  const playerId =
-    encounter.character === 'biscuit-krueger'
-      ? isDuel
-        ? biscuitId
-        : 'gon-freecss'
-      : encounter.character
-  const player = castFigure(playerId, edition)
-  const partner = isDuel ? sorenFigure() : castFigure(biscuitId, edition)
-  const quarry =
-    lesson === 'binolt'
-      ? {
-          binolt: castFigure('binolt', edition),
-          killua: castFigure('kirua-zoldyck-killua', edition),
-        }
-      : undefined
-  if (quarry) {
-    quarry.binolt.root.position.set(0, 0, -1.12)
-    quarry.killua.root.position.set(0.94, 0, -0.07)
-    quarry.killua.root.rotation.y = -0.92
-    scene.add(quarry.binolt.root, quarry.killua.root)
+  const assembleCast = () => {
+    const playerId =
+      encounter.character === 'biscuit-krueger'
+        ? isDuel
+          ? biscuitId
+          : 'gon-freecss'
+        : encounter.character
+    const player = castFigure(playerId, edition)
+    const partner = isDuel ? sorenFigure() : castFigure(biscuitId, edition)
+    const quarry =
+      lesson === 'binolt'
+        ? {
+            binolt: castFigure('binolt', edition),
+            killua: castFigure('kirua-zoldyck-killua', edition),
+          }
+        : undefined
+    if (quarry) {
+      quarry.binolt.root.position.set(0, 0, -1.12)
+      quarry.killua.root.position.set(0.94, 0, -0.07)
+      quarry.killua.root.rotation.y = -0.92
+      scene.add(quarry.binolt.root, quarry.killua.root)
+    }
+    const playerAura = energy(0x71edda)
+    return { player, partner, quarry, playerId, playerAura }
   }
-  const playerAura = energy(0x71edda)
+  const { player, partner, quarry, playerId, playerAura } = assembleCast()
   const bodyAura = energy(0x6bb8d1)
   const partnerAura = energy(isDuel ? 0xe9a57c : 0xf0cb8b)
   const mist = auraDigit()
@@ -362,122 +281,181 @@ export function startNenEncounter(
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   function draw(view: EncounterFrame, now: number) {
-    const time = reduced ? 0 : now * 0.001
-    const age = view.reaction ? (now - view.reaction.at) / 1000 : Infinity
-    const active = view.started !== undefined
-    const reacting = age < 1.15
-    const impact = reacting ? (reduced ? 0.85 : Math.sin(Math.PI * Math.min(1, age / 1.15))) : 0
-    const ready = active && !reacting
-    const exchanged = isDuel && reacting
-    const move = exchanged ? view.reaction?.move : lesson
-    const landed = reacting && view.reaction?.success
-    const punching =
-      move === 'ko' || move === 'jajanken' || move === 'renforcement' || move === 'shu'
-    const answering = exchanged && view.reaction?.exchange === 2
-    const counter = answering && move === 'ko' && landed
-    const tracking = lesson === 'repere-gyo' || lesson === 'creatures'
-    const spell = tracking || move === 'gyo' || move === 'transformation'
-    const reading = lesson === 'gyo' && view.number !== undefined
-    const inv = lesson === 'emission' && (active || reacting)
-    const opening = reacting ? impact : ready ? 0.38 : 0
-    const plainer = lesson === 'rope' || inv || lesson === 'binolt'
-    const shin = move === 'ken' ? 1 : move === 'ryu' ? 1 - view.share / 100 : 0
-    const fist = move === 'ko' ? 1 : move === 'ryu' ? view.share / 100 : punching ? 0.82 : 0
+    const frameTiming = () => {
+      const time = reduced ? 0 : now * 0.001
+      const age = view.reaction ? (now - view.reaction.at) / 1000 : Infinity
+      const active = view.started !== undefined
+      const reacting = age < 1.15
+      const impact = reacting ? (reduced ? 0.85 : Math.sin(Math.PI * Math.min(1, age / 1.15))) : 0
+      const ready = active && !reacting
+      const exchanged = isDuel && reacting
+      return { time, age, active, reacting, impact, ready, exchanged }
+    }
+    const { time, age, active, reacting, impact, ready, exchanged } = frameTiming()
+    const attackState = () => {
+      const move = exchanged ? view.reaction?.move : lesson
+      const landed = reacting && view.reaction?.success
+      const punching =
+        move === 'ko' || move === 'jajanken' || move === 'renforcement' || move === 'shu'
+      const answering = exchanged && view.reaction?.exchange === 2
+      return { move, landed, punching, answering }
+    }
+    const { move, landed, punching, answering } = attackState()
+    const techniqueState = () => {
+      const counter = answering && move === 'ko' && landed
+      const tracking = lesson === 'repere-gyo' || lesson === 'creatures'
+      const spell = tracking || move === 'gyo' || move === 'transformation'
+      const reading = lesson === 'gyo' && view.number !== undefined
+      return { counter, tracking, spell, reading }
+    }
+    const { counter, tracking, spell, reading } = techniqueState()
+    const lessonState = () => {
+      const inv = lesson === 'emission' && (active || reacting)
+      const opening = reacting ? impact : ready ? 0.38 : 0
+      const plainer = lesson === 'rope' || inv || lesson === 'binolt'
+      const shin = move === 'ken' ? 1 : move === 'ryu' ? 1 - view.share / 100 : 0
+      return { inv, opening, plainer, shin }
+    }
+    const { inv, opening, plainer, shin } = lessonState()
+    const fistStrength = () => {
+      const fist = move === 'ko' ? 1 : move === 'ryu' ? view.share / 100 : punching ? 0.82 : 0
+      return fist
+    }
+    const fist = fistStrength()
 
     let playerPose: HumanPose = ready || isDuel ? 'guard' : 'idle'
     let partnerPose: HumanPose = isDuel && !view.won ? 'guard' : 'idle'
     let playerMotion: HumanMotion | undefined
     let partnerMotion: HumanMotion | undefined
     if (isDuel && exchanged) {
-      playerPose = counter ? 'attack' : landed ? 'brace' : 'held'
-      partnerPose = counter ? 'held' : answering ? 'guard' : 'attack'
-      if (counter) playerMotion = strike
-      if (!answering) partnerMotion = strike
+      const duelPose = () => {
+        playerPose = counter ? 'attack' : landed ? 'brace' : 'held'
+        partnerPose = counter ? 'held' : answering ? 'guard' : 'attack'
+        if (counter) playerMotion = strike
+        if (!answering) partnerMotion = strike
+      }
+      duelPose()
     } else if (!isDuel) {
-      if (ready && !spell && !plainer && move !== 'jajanken') partnerPose = 'attack'
-      if (ready && move === 'jajanken') partnerMotion = palm
-      if ((move === 'ken' || move === 'ryu') && reacting) {
-        playerPose = 'brace'
-        partnerPose = 'attack'
+      const guardPose = () => {
+        if (ready && !spell && !plainer && move !== 'jajanken') partnerPose = 'attack'
+        if (ready && move === 'jajanken') partnerMotion = palm
+        if ((move === 'ken' || move === 'ryu') && reacting) {
+          playerPose = 'brace'
+          partnerPose = 'attack'
+        }
       }
-      if (punching && reacting) {
-        playerPose = 'attack'
-        playerMotion = strike
+      guardPose()
+      const attackPose = () => {
+        if (punching && reacting) {
+          playerPose = 'attack'
+          playerMotion = strike
+        }
+        if (quarry && reacting) playerPose = view.choice === 'attaque' ? 'attack' : 'guard'
+        if (move === 'shu' && reacting) playerMotion = swing
       }
-      if (quarry && reacting) playerPose = view.choice === 'attaque' ? 'attack' : 'guard'
-      if (move === 'shu' && reacting) playerMotion = swing
-      if (ready && (move === 'shu' || move === 'emission')) partnerMotion = palm
-      if (spell && (active || view.segments)) partnerMotion = palm
-      if (inv) {
-        playerPose = 'idle'
-        playerMotion = handstand
+      attackPose()
+      const partnerGesture = () => {
+        if (ready && (move === 'shu' || move === 'emission')) partnerMotion = palm
+        if (spell && (active || view.segments)) partnerMotion = palm
+        if (inv) {
+          playerPose = 'idle'
+          playerMotion = handstand
+        }
+      }
+      partnerGesture()
+    }
+    const positionPlayer = () => {
+      const hop = lesson === 'rope' && reacting && landed ? impact * 0.45 : 0
+      const gap = isDuel || ['ken', 'ryu'].includes(lesson) ? opening * 0.54 : 0
+      player.root.position.set(-0.91 + gap, inv ? 1.7 + opening * 0.09 : hop, 0.19)
+      player.root.rotation.z = inv ? Math.PI : 0
+      return gap
+    }
+    const gap = positionPlayer()
+    const animatePair = () => {
+      const partnerX = quarry
+        ? 1.76
+        : lesson === 'jajanken'
+          ? 1.34
+          : 0.91 - gap + (counter ? impact * 0.29 : 0)
+      partner.root.position.set(partnerX, 0, quarry ? -0.92 : -0.11)
+      player.animate(time, playerPose, {
+        motion: playerMotion,
+        transitionSeconds: reduced ? 0 : 0.08,
+      })
+      partner.animate(time, partnerPose, {
+        motion: partnerMotion,
+        transitionSeconds: reduced ? 0 : 0.08,
+      })
+    }
+    animatePair()
+    const animateChase = () => {
+      if (quarry) {
+        quarry.binolt.root.rotation.y = reacting && view.choice === 'feinte' ? 0.72 : -0.4
+        quarry.binolt.animate(time, reacting && landed ? 'held' : 'guard')
+        quarry.killua.animate(time, reacting && view.choice === 'feinte' ? 'attack' : 'guard')
       }
     }
-    const hop = lesson === 'rope' && reacting && landed ? impact * 0.45 : 0
-    const gap = isDuel || ['ken', 'ryu'].includes(lesson) ? opening * 0.54 : 0
-    player.root.position.set(-0.91 + gap, inv ? 1.7 + opening * 0.09 : hop, 0.19)
-    player.root.rotation.z = inv ? Math.PI : 0
-    const partnerX = quarry
-      ? 1.76
-      : lesson === 'jajanken'
-        ? 1.34
-        : 0.91 - gap + (counter ? impact * 0.29 : 0)
-    partner.root.position.set(partnerX, 0, quarry ? -0.92 : -0.11)
-    player.animate(time, playerPose, {
-      motion: playerMotion,
-      transitionSeconds: reduced ? 0 : 0.08,
-    })
-    partner.animate(time, partnerPose, {
-      motion: partnerMotion,
-      transitionSeconds: reduced ? 0 : 0.08,
-    })
-    if (quarry) {
-      quarry.binolt.root.rotation.y = reacting && view.choice === 'feinte' ? 0.72 : -0.4
-      quarry.binolt.animate(time, reacting && landed ? 'held' : 'guard')
-      quarry.killua.animate(time, reacting && view.choice === 'feinte' ? 'attack' : 'guard')
-    }
+    animateChase()
     player.joints.hands[1].getWorldPosition(hand)
     partner.joints.hands[1].getWorldPosition(otherHand)
     focus.set(player.root.position.x, 0.82, player.root.position.z)
 
-    prop.visible = prop.children.length > 0
-    if (lesson === 'rope') prop.position.set(-0.36, Math.max(0.24, 1.65 - impact * 1.27), 0.04)
-    else prop.position.copy(lesson === 'shu' && ready ? otherHand : hand)
-    prop.rotation.z = lesson === 'shu' ? -0.65 - impact : 0
+    const placeProp = () => {
+      prop.visible = prop.children.length > 0
+      if (lesson === 'rope') prop.position.set(-0.36, Math.max(0.24, 1.65 - impact * 1.27), 0.04)
+      else prop.position.copy(lesson === 'shu' && ready ? otherHand : hand)
+      prop.rotation.z = lesson === 'shu' ? -0.65 - impact : 0
+    }
+    placeProp()
 
-    partnerFocus.copy(otherHand)
-    if (lesson === 'gyo' || tracking) {
-      playerHead?.getWorldPosition(hand).add(eyeOffset)
-      if (tracking) partnerHead?.getWorldPosition(partnerFocus).add(eyeOffset)
+    const focusEyes = () => {
+      partnerFocus.copy(otherHand)
+      if (lesson === 'gyo' || tracking) {
+        playerHead?.getWorldPosition(hand).add(eyeOffset)
+        if (tracking) partnerHead?.getWorldPosition(partnerFocus).add(eyeOffset)
+      }
     }
-    const jajanken = move === 'jajanken' && reacting
-    paper.visible = jajanken && view.choice === 'papier'
-    scissors.visible = jajanken && view.choice === 'ciseaux'
-    if (paper.visible) {
-      paper.position.copy(hand).lerp(practicePoint, Math.min(1, age * 1.52))
+    focusEyes()
+    const drawJajanken = () => {
+      const jajanken = move === 'jajanken' && reacting
+      paper.visible = jajanken && view.choice === 'papier'
+      scissors.visible = jajanken && view.choice === 'ciseaux'
+      if (paper.visible) {
+        paper.position.copy(hand).lerp(practicePoint, Math.min(1, age * 1.52))
+      }
+      if (scissors.visible) {
+        scissors.position.copy(hand)
+        scissors.scale.y = 0.44 + impact * 0.9
+      }
     }
-    if (scissors.visible) {
-      scissors.position.copy(hand)
-      scissors.scale.y = 0.44 + impact * 0.9
+    drawJajanken()
+    const drawPlayerAura = () => {
+      const handSize = 0.09 + 0.13 * fist
+      playerAura.draw(hand, handSize, {
+        y: handSize,
+        intensity: opening * (paper.visible || scissors.visible ? 0 : spell || inv ? 0.85 : fist),
+        time,
+      })
+      focus.set(player.root.position.x, 0.84, player.root.position.z)
+      bodyAura.draw(focus, 0.44, { y: 0.83, intensity: opening * shin, time })
     }
-    const handSize = 0.09 + 0.13 * fist
-    playerAura.draw(
-      hand,
-      handSize,
-      handSize,
-      opening * (paper.visible || scissors.visible ? 0 : spell || inv ? 0.85 : fist),
-      time,
-    )
-    focus.set(player.root.position.x, 0.84, player.root.position.z)
-    bodyAura.draw(focus, 0.44, 0.83, opening * shin, time)
-    const partnerSize = tracking ? 0.105 : 0.2
-    const partnerIntensity =
-      tracking || (lesson === 'shu' && ready) || partnerPose === 'attack' ? 0.85 : 0
-    partnerAura.draw(partnerFocus, partnerSize, partnerSize, opening * partnerIntensity, time)
-    mist.root.position.copy(reading ? otherHand : hand)
-    mist.root.position.y += 0.39
-    mist.root.quaternion.copy(camera.quaternion)
-    mist.draw(reading ? (digits[view.number!] ?? '') : (view.segments ?? ''))
+    drawPlayerAura()
+    const drawPartnerAura = () => {
+      const partnerSize = tracking ? 0.105 : 0.2
+      const partnerIntensity =
+        tracking || (lesson === 'shu' && ready) || partnerPose === 'attack' ? 0.85 : 0
+      partnerAura.draw(partnerFocus, partnerSize, {
+        y: partnerSize,
+        intensity: opening * partnerIntensity,
+        time,
+      })
+      mist.root.position.copy(reading ? otherHand : hand)
+      mist.root.position.y += 0.39
+      mist.root.quaternion.copy(camera.quaternion)
+      mist.draw(reading ? (digits[view.number!] ?? '') : (view.segments ?? ''))
+    }
+    drawPartnerAura()
     renderer.render(scene, camera)
   }
 

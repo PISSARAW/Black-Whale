@@ -17,7 +17,7 @@
   {#if form && 'conflict' in form}<p role="alert">
       Demande déjà traitée ou fiche déjà attribuée. Actualisez la liste.
     </p>{/if}
-  {#each data.claims as claim}
+  {#each data.claims as claim (claim.id)}
     <article class="rounded border border-gray-700 p-4 space-y-3">
       <h2>{claim.author} · {claim.edition}</h2>
       <a class="underline" href={claim.source} target="_blank" rel="noreferrer"

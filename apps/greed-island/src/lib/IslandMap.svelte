@@ -114,7 +114,8 @@
 
   function keydown(event: KeyboardEvent) {
     if (paused || isMapInput(event)) return
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const hasModifier = () => event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+    if (hasModifier()) return
     if (event.key.toLowerCase() === 'e' && !event.repeat) onInteract()
     if (!Object.hasOwn(directions, event.code)) return
 

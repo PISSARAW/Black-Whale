@@ -33,7 +33,10 @@
         {/each}
       </select>
     </label>
-    <button disabled={!selected} onclick={() => report(buyRankB(book, site, selected, Date.now()))}>
+    <button
+      disabled={!selected}
+      onclick={() => report(buyRankB(book, site, { id: selected, now: Date.now() }))}
+    >
       Acheter · {regularPrice.toLocaleString('fr-FR')} J
     </button>
   {/if}

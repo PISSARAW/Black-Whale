@@ -1,111 +1,26 @@
 import { callBack, groundRazorHit, type Match, type Side } from './razor'
 
-export type CourtPoint = { x: number; z: number }
-export type CourtActor = CourtPoint & { name: string; side: Side; outside: boolean }
-export type CourtThrow = 'direct' | 'jajanken' | 'pass'
-type FlightKind = CourtThrow | 'pirate' | 'return' | 'bungie' | 'drop'
-type Flight = {
-  kind: FlightKind
-  side: Side
-  from: CourtPoint
-  to: CourtPoint
-  at: number
-  duration: number
-  heavy?: boolean
-  contact?: string
-  sample?: CourtPoint
-}
-
-const line = 4.25
-const edge = 3.65
-const readyDelay = 1.15
-const insideSlots = [0, -1.02, 1.02, -2.02, 2.02, -3.03, 3.03, 0]
-const direction = (side: Side) => (side === 'pirates' ? -1 : 1)
-const beyond = (side: Side) => -direction(side) * 5.05
-const distance = (a: CourtPoint, b: CourtPoint) => Math.hypot(a.x - b.x, a.z - b.z)
-const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value))
-const point = ({ x, z }: CourtPoint): CourtPoint => ({ x, z })
+import {
+  type CourtActor,
+  type CourtThrow,
+  type CourtPoint,
+  type Flight,
+  type FlightKind,
+  aheadOfRelease,
+  initialActors,
+  relocate,
+  trajectory,
+  firstContact,
+  moveToward,
+  point,
+  clamp,
+  line,
+  edge,
+  readyDelay,
+  distance,
+} from './razorCourt'
+export type { CourtActor, CourtThrow, CourtPoint } from './razorCourt'
 const courts = new WeakMap<Match, ReturnType<typeof createGymMatch>>()
-
-function initialActors(match: Match) {
-  const actors = new Map<string, CourtActor>()
-  for (const side of ['challengers', 'pirates'] as const) {
-    for (const [index, name] of match[side].inside.entries())
-      actors.set(name, {
-        name,
-        side,
-        outside: false,
-        x: insideSlots[index],
-        z: direction(side) * (index === 7 ? 1.4 : 2.85),
-      })
-    for (const [index, name] of match[side].outside.entries())
-      actors.set(name, { name, side, outside: true, x: insideSlots[index], z: beyond(side) })
-  }
-  return actors
-}
-
-function relocate(actor: CourtActor, outside: boolean, index: number) {
-  actor.outside = outside
-  actor.x = insideSlots[index % insideSlots.length]
-  actor.z = outside ? beyond(actor.side) : direction(actor.side) * 2.85
-}
-
-function trajectory(flight: Flight, time: number) {
-  const t = clamp((time - flight.at) / flight.duration, 0, 1)
-  const { from, to } = flight
-  return {
-    x: from.x + (to.x - from.x) * t,
-    z: from.z + (to.z - from.z) * t,
-    y: flight.kind === 'drop' ? 0.9 * (1 - t * t) + 0.13 : 1 + Math.sin(Math.PI * t) * 0.35,
-    t,
-  }
-}
-
-function segmentFraction(from: CourtPoint, to: CourtPoint, target: CourtPoint) {
-  const x = to.x - from.x
-  const z = to.z - from.z
-  const span = x * x + z * z
-  return span ? clamp(((target.x - from.x) * x + (target.z - from.z) * z) / span, 0, 1) : 0
-}
-
-function aheadOfRelease(actor: CourtPoint, shot: Flight) {
-  return (
-    (actor.x - shot.from.x) * (shot.to.x - shot.from.x) +
-      (actor.z - shot.from.z) * (shot.to.z - shot.from.z) >
-    0
-  )
-}
-
-function firstContact(
-  actors: CourtActor[],
-  sweep: { from: CourtPoint; to: CourtPoint },
-  accepts: (actor: CourtActor) => boolean,
-) {
-  let nearest: CourtActor | undefined
-  let progress = Infinity
-  for (const actor of actors) {
-    if (!accepts(actor)) continue
-    const t = segmentFraction(sweep.from, sweep.to, actor)
-    const crossing = {
-      x: sweep.from.x + (sweep.to.x - sweep.from.x) * t,
-      z: sweep.from.z + (sweep.to.z - sweep.from.z) * t,
-    }
-    if (t >= progress || distance(actor, crossing) >= 0.37) continue
-    progress = t
-    nearest = actor
-  }
-  return nearest
-}
-
-function moveToward(actor: CourtActor, target: CourtPoint, step: number) {
-  const gap = distance(actor, target)
-  if (gap <= step) Object.assign(actor, target)
-  else {
-    actor.x += ((target.x - actor.x) * step) / gap
-    actor.z += ((target.z - actor.z) * step) / gap
-  }
-}
-
 function createGymMatch(match: Match) {
   const byName = initialActors(match)
   const actors = [...byName.values()]
@@ -195,13 +110,17 @@ function createGymMatch(match: Match) {
       return
     }
     const court = shot.to.z < 0 ? 'pirates' : 'challengers'
-    const otherSide = court === 'pirates' ? 'challengers' : 'pirates'
-    const outside = Math.abs(shot.to.z) > line ? match[otherSide].outside[0] : undefined
-    const recipient = outside
-      ? byName.get(outside)
-      : actors
-          .filter((actor) => actor.side === court && !actor.outside)
-          .sort((a, b) => distance(a, shot.to) - distance(b, shot.to))[0]
+    const findRecipient = () => {
+      const otherSide = court === 'pirates' ? 'challengers' : 'pirates'
+      const outside = Math.abs(shot.to.z) > line ? match[otherSide].outside[0] : undefined
+      const recipient = outside
+        ? byName.get(outside)
+        : actors
+            .filter((actor) => actor.side === court && !actor.outside)
+            .sort((a, b) => distance(a, shot.to) - distance(b, shot.to))[0]
+      return recipient
+    }
+    const recipient = findRecipient()
     announce(
       recipient ? `La balle tombe. ${recipient.name} la récupère.` : 'La balle sort du terrain.',
     )
@@ -280,7 +199,11 @@ function createGymMatch(match: Match) {
     dashReadyAt = time + 0.68
   }
 
-  function movePlayer(actor: CourtActor, motion: CourtPoint, dt: number, speed: number) {
+  function movePlayer(
+    actor: CourtActor,
+    motion: CourtPoint,
+    { dt, speed }: { dt: number; speed: number },
+  ) {
     const stride = (speed * dt) / Math.max(1, Math.hypot(motion.x, motion.z))
     actor.x = clamp(actor.x + motion.x * stride, -edge + 0.22, edge - 0.22)
     if (!actor.outside) actor.z = clamp(actor.z + motion.z * stride, 0.25, line - 0.24)
@@ -288,21 +211,33 @@ function createGymMatch(match: Match) {
 
   function step(input: CourtPoint & { dt: number }) {
     if (match.winner) return
-    const player = byName.get(selected)
-    const dodging = dash && dash.player === selected && time < dash.until ? dash : undefined
-    const dashTime = dodging ? Math.min(input.dt, dodging.until - time) : 0
-    time += input.dt
-    if (player && dodging && !player.outside) movePlayer(player, dodging.direction, dashTime, 9.2)
-    if (player) movePlayer(player, input, input.dt - dashTime, 3.65)
-    const moving = input.x || input.z || dashTime
+    const moveSelected = () => {
+      const player = byName.get(selected)
+      const activeDash = () => {
+        const dodging = dash && dash.player === selected && time < dash.until ? dash : undefined
+        const dashTime = dodging ? Math.min(input.dt, dodging.until - time) : 0
+        return { dodging, dashTime }
+      }
+      const { dodging, dashTime } = activeDash()
+      time += input.dt
+      if (player && dodging && !player.outside)
+        movePlayer(player, dodging.direction, { dt: dashTime, speed: 9.2 })
+      if (player) movePlayer(player, input, { dt: input.dt - dashTime, speed: 3.65 })
+      const moving = input.x || input.z || dashTime
+      return { player, moving }
+    }
+    const { player, moving } = moveSelected()
     if (formation)
       for (const { actor, to } of formationPoints()) {
         if (actor !== player || !moving) moveToward(actor, to, input.dt * 5.8)
       }
-    if (gumArmed && flight?.kind === 'return') positionHisoka(flight.to, input.dt)
-    if (receptionArmed && flight?.kind === 'pirate') receiveArmedShot()
-    if (flight) advanceFlight(flight)
-    else if (match.ball === 'pirates' && time >= nextThrow) pirateTurn()
+    const advanceBall = () => {
+      if (gumArmed && flight?.kind === 'return') positionHisoka(flight.to, input.dt)
+      if (receptionArmed && flight?.kind === 'pirate') receiveArmedShot()
+      if (flight) advanceFlight(flight)
+      else if (match.ball === 'pirates' && time >= nextThrow) pirateTurn()
+    }
+    advanceBall()
   }
 
   function catchActions() {
@@ -399,11 +334,8 @@ function createGymMatch(match: Match) {
   function startCharge(kind: CourtThrow) {
     if (match.winner || match.ball !== 'challengers' || flight || charge || !byName.has(holder))
       return false
-    if (
-      kind === 'jajanken' &&
-      (holder !== striker()?.name || !infield(striker()) || !infield(support()))
-    )
-      return false
+    const trioReady = () => holder === striker()?.name && infield(striker()) && infield(support())
+    if (kind === 'jajanken' && !trioReady()) return false
     if (kind === 'jajanken') formation = 'jajanken'
     selected = holder
     charge = { kind, at: time }
@@ -422,12 +354,15 @@ function createGymMatch(match: Match) {
     const { kind } = charge
     const heavy = actor.outside || time - charge.at >= 1.18
     launch({ kind, side: 'challengers', from: actor, to: aim, heavy }, duration)
-    if (formation === 'jajanken') formation = undefined
-    announce(
-      kind === 'jajanken'
-        ? 'Killua stabilise la balle et Gon frappe avec le Jajanken.'
-        : `${actor.name} met la balle en jeu.`,
-    )
+    const announceRelease = () => {
+      if (formation === 'jajanken') formation = undefined
+      announce(
+        kind === 'jajanken'
+          ? 'Killua stabilise la balle et Gon frappe avec le Jajanken.'
+          : `${actor.name} met la balle en jeu.`,
+      )
+    }
+    announceRelease()
     return true
   }
 
@@ -461,6 +396,22 @@ function createGymMatch(match: Match) {
     },
     view() {
       const owner = byName.get(holder)
+      const flightStatus = () => ({
+        heavyIncoming: flight?.kind === 'pirate' && Boolean(flight.heavy),
+        chargeKind: charge?.kind,
+        gumAvailable: Boolean(flight?.kind === 'return' && infield(redirect()) && !gumArmed),
+        ball: flight ? trajectory(flight, time) : { ...(owner ?? { x: 0, z: 0 }), y: 1.02 },
+      })
+      const chargeStatus = () => ({
+        charge: charge && Math.min(1, (time - charge.at) / 0.9),
+        ready: Boolean(
+          charge &&
+          aim &&
+          (charge.kind !== 'jajanken' || (formationReady() && time - charge.at >= 0.64)),
+        ),
+        special: holder === striker()?.name && Boolean(infield(striker()) && infield(support())),
+      })
+
       return {
         actors,
         selected,
@@ -470,18 +421,9 @@ function createGymMatch(match: Match) {
         message,
         possession: match.ball,
         dodging: Boolean(dash && time < dash.until),
-        heavyIncoming: flight?.kind === 'pirate' && Boolean(flight.heavy),
-        chargeKind: charge?.kind,
-        gumAvailable: Boolean(flight?.kind === 'return' && infield(redirect()) && !gumArmed),
-        ball: flight ? trajectory(flight, time) : { ...(owner ?? { x: 0, z: 0 }), y: 1.02 },
+        ...flightStatus(),
         phase: flight?.kind ?? 'ready',
-        charge: charge && Math.min(1, (time - charge.at) / 0.9),
-        ready: Boolean(
-          charge &&
-          aim &&
-          (charge.kind !== 'jajanken' || (formationReady() && time - charge.at >= 0.64)),
-        ),
-        special: holder === striker()?.name && Boolean(infield(striker()) && infield(support())),
+        ...chargeStatus(),
         receive: catchActions(),
         trio: formation === 'trio' && formationReady(),
       }

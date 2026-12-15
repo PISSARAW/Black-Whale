@@ -1,3 +1,4 @@
+import { dirname, join } from 'node:path'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 // The fresh-expedition suite only observes state. Every change goes through the game.
@@ -25,9 +26,9 @@ export function installFreshProbe(filename) {
       walked(start?: number) { return start === undefined ? auditTrail.length : auditTrail.slice(start) },
       status() {
         return {
-          book: $state.snapshot(book), position: $state.snapshot(expedition.position),
-          notice, message: cardMessage, site: liveSite, sector: sector?.id, entrance: entrance?.entry,
-          props: auditSceneArtifacts(book, sector?.id).map(({ key, id, actor, source, point, wild }) => ({ key, id, actor, source, point, wild })),
+          book: $state.snapshot(game.book), position: $state.snapshot(game.expedition.position),
+          notice: game.notice, message: game.cardMessage, site: game.liveSite, sector: game.sector?.id, entrance: game.entrance?.entry,
+          props: auditSceneArtifacts(game.book, game.sector?.id).map(({ key, id, actor, source, point, wild }) => ({ key, id, actor, source, point, wild })),
         }
       },
     } })
@@ -47,60 +48,70 @@ export function installProbe(filename) {
   }
   replace(
     "  import './island.css'",
-    "  import { participantPosition } from '$lib/cards/effects/worldActors'\n  import { cityArrival } from '$lib/townRoads'\n  import './island.css'",
+    "  import { worldSites } from '$lib/worldPassages'\n  import { participantPosition } from '$lib/cards/effects/worldActors'\n  import { cityArrival } from '$lib/townRoads'\n  import './island.css'",
   )
   replace(
     '<script lang="ts">',
     '<script lang="ts">\n  import { sceneArtifacts as auditSceneArtifacts } from "$lib/cards/effects/stage"',
   )
-  replace(
-    '  let nearArtifact = $derived(',
-    '  let auditFocus = $state<number>()\n  let auditWaypoint: Point | undefined\n  let nearArtifact = $derived(auditFocus !== undefined ? auditSceneArtifacts(book, sector?.id).find((prop) => prop.key === auditFocus) : ',
+  const stateFile = join(dirname(filename), 'expeditionState.svelte.ts')
+  const state = readFileSync(stateFile, 'utf8')
+  const waypoint = 'this.destination = { ...point }'
+  if (!state.includes(waypoint)) throw new Error('Insertion de la sonde de destination impossible.')
+  writeFileSync(
+    stateFile,
+    state
+      .replace(
+        'export class ExpeditionState {',
+        'export class ExpeditionState {\n  auditWaypoint: Point | undefined',
+      )
+      .replace(waypoint, 'this.auditWaypoint = { ...point }\n        ' + waypoint),
   )
   replace(
-    '      destination = { ...point }',
-    '      auditWaypoint = { ...point }\n      destination = { ...point }',
+    'nearby={game.nearArtifact}',
+    'nearby={auditFocus === undefined ? game.nearArtifact : auditSceneArtifacts(game.book, game.sector?.id).find((prop) => prop.key === auditFocus)}',
   )
   replace(
     '  const useArtifact',
-    `  $effect(() => {
+    `  let auditFocus = $state<number>()
+  $effect(() => {
     Object.assign(window, { cardAudit: {
-      reset(data: { id: string; key: number; book: typeof expedition.book; site?: string }) {
+      reset(data: { id: string; key: number; book: typeof game.expedition.book; site?: string }) {
         window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
-        fieldOpen = bookOpen = paused = false
-        sector = undefined
-        destination = undefined
+        game.fieldOpen = game.bookOpen = game.paused = false
+        game.sector = undefined
+        game.destination = undefined
         auditFocus = undefined
-        auditWaypoint = undefined
-        cardCue = undefined
-        cardMessage = ''
+        game.auditWaypoint = undefined
+        game.cardCue = undefined
+        game.cardMessage = ''
         const place = data.site ?? ({ '102': '50', '266': '54', '711': '16' } as Record<string, string>)[data.id]
         const base = place ? worldSites.get(place) : participantPosition(data.book, data.id === '074' ? 'gor' : 'lat')
-        expedition = { ...startExpedition(), book: data.book, bridgeOpen: true,
-          position: { ...(base ?? departure) } }
-        if (data.id === '102') book.rivals.mot = [1, 2, 3].map((index) => ({ id: '017', key: book.serial + index }))
-        if (data.id === '017') book.field.fields.santé = 'Anomalie'
-        exploring = true
+        game.expedition = { ...startExpedition(), book: data.book, bridgeOpen: true,
+          position: { ...(base ?? game.departure) } }
+        if (data.id === '102') game.book.rivals.mot = [1, 2, 3].map((index) => ({ id: '017', key: game.book.serial + index }))
+        if (data.id === '017') game.book.field.fields.santé = 'Anomalie'
+        game.exploring = true
       },
-      openVoucherSlot() { book.rivals.mot = [] },
-      setLuck(luck: typeof book.luck) { book.luck = luck },
+      openVoucherSlot() { game.book.rivals.mot = [] },
+      setLuck(luck: typeof game.book.luck) { game.book.luck = luck },
       focus(key?: number) { auditFocus = key },
-      walk(point: Point) { destination = point },
+      walk(point: Point) { game.destination = point },
       enter(site: string) { visitSector(site) },
       arriveAtWaypoint() {
-        if (!auditWaypoint) return
-        const point = cityArrival(auditWaypoint) ?? auditWaypoint
-        auditWaypoint = undefined
-        destination = undefined
-        if (scene) scene.relocateWithCard(point)
+        if (!game.auditWaypoint) return
+        const point = cityArrival(game.auditWaypoint) ?? game.auditWaypoint
+        game.auditWaypoint = undefined
+        game.destination = undefined
+        if (game.scene) game.scene.relocateWithCard(point)
         else move(point)
       },
-      back() { sector = undefined; destination = undefined; auditFocus = undefined },
-      readyForWater() { book.field.offset += 120_500 },
+      back() { game.sector = undefined; game.destination = undefined; auditFocus = undefined },
+      readyForWater() { game.book.field.offset += 120_500 },
       status() {
         return {
-          book: $state.snapshot(book), position: $state.snapshot(expedition.position), notice, waypoint: auditWaypoint, cue: cardCue, message: cardMessage, site: liveSite, sector: sector?.id, entrance: entrance?.entry,
-          props: auditSceneArtifacts(book, sector?.id).map(({ key, id, materialKey, actor, copyKey, station, choice, wild, source, point }) =>
+          book: $state.snapshot(game.book), position: $state.snapshot(game.expedition.position), notice: game.notice, waypoint: game.auditWaypoint, cue: game.cardCue, message: game.cardMessage, site: game.liveSite, sector: game.sector?.id, entrance: game.entrance?.entry,
+          props: auditSceneArtifacts(game.book, game.sector?.id).map(({ key, id, materialKey, actor, copyKey, station, choice, wild, source, point }) =>
             ({ key, id, materialKey, actor, copyKey, station, choice, wild, source, point })),
         }
       },

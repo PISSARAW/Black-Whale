@@ -24,6 +24,10 @@ export const load = (async ({ locals, url }) => {
   return { state, claims }
 }) satisfies ServerLoad
 
+function isConflict(e: unknown) {
+  return e instanceof Error && 'code' in e && e.code === 'P2002'
+}
+
 export const actions = {
   default: async ({ locals, request }) => {
     authorize(locals)
@@ -48,8 +52,7 @@ export const actions = {
       if (!result.count) return fail(409, { conflict: true })
       return { ok: true }
     } catch (e) {
-      if (e instanceof Error && 'code' in e && e.code === 'P2002')
-        return fail(409, { conflict: true })
+      if (isConflict(e)) return fail(409, { conflict: true })
       throw e
     }
   },

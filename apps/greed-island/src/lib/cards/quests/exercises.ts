@@ -32,10 +32,7 @@ export function exerciseDelay(book: Book, exercise: Exercise, now: number) {
 export function runExercise(
   book: Book,
   exercise: Exercise,
-  id: string,
-  site: string,
-  now: number,
-  stage?: CardStage,
+  { id, site, now, stage }: { id: string; site: string; now: number; stage?: CardStage },
 ) {
   const delay = exerciseDelay(book, exercise, now)
   if (delay) return { ok: false, message: 'Attends le plein soleil pour utiliser la pierre.' }
@@ -66,44 +63,47 @@ export function runExercise(
   function use(card: string, step = 0, target = '') {
     return effectsOf(card)[step].run(context(card, target))
   }
-  let message: string
-  switch (exercise) {
-    case 'dig':
-      message = use('13221')
-      break
-    case 'throwBall':
-      message = use('13669', 1)
-      break
-    case 'levitate':
-      message = use('080')
+  const exercises: Record<Exercise, () => { ok: boolean; message: string }> = {
+    dig: () => {
+      const message = use('13221')
+      return { ok: true, message }
+    },
+    throwBall: () => {
+      const message = use('13669', 1)
+      return { ok: true, message }
+    },
+    levitate: () => {
+      const message = use('080')
       stage?.emit('use', '080', {
         item: { action: message, result: message, motion: 'jewel', phase: 'use' },
       })
-      break
-    case 'fireArrows':
+      return { ok: true, message }
+    },
+    fireArrows: () => {
       loan.equipped.push('086')
-      message = use('21132', 1)
-      break
-    case 'depart': {
+      const message = use('21132', 1)
+      return { ok: true, message }
+    },
+    depart: () => {
       loan.equipped.push('086')
       // The practice cast consumes a loaned arrow but leaves the expedition on the island.
       const trial = context('086')
-      message = useObject({ ...trial, stage: undefined })
+      const message = useObject({ ...trial, stage: undefined })
       if (!loan.outside || trial.material.uses !== 1) return { ok: false, message }
-      break
-    }
-    case 'drive': {
+      return { ok: true, message }
+    },
+    drive: () => {
       loan.field.stock.fuel = 1
       const car = context('091', 'Automobile')
       effectsOf('091')[0].run(car)
-      message = effectsOf('091')[1].run(car)
-      break
-    }
-    case 'clairvoyance': {
+      const message = effectsOf('091')[1].run(car)
+      return { ok: true, message }
+    },
+    clairvoyance: () => {
       const feed = allocate(loan, '046')
       loan.free.push(feed)
       const trial = context('096', String(feed.key))
-      message = useObject({ ...trial, stage: undefined })
+      let message = useObject({ ...trial, stage: undefined })
       const spell = loan.pending.find(({ id }) => id === '1015')
       if (!spell) return { ok: false, message }
       loan.pending = []
@@ -112,9 +112,9 @@ export function runExercise(
       loan.rivals.lat = [allocate(loan, '1009')]
       message = cast({ ...base, stage: undefined, copy: spell, target: 'lat' })
       if (loan.free.some(({ key }) => key === spell.key)) return { ok: false, message }
-      break
-    }
-    case 'photograph': {
+      return { ok: true, message }
+    },
+    photograph: () => {
       const model = {
         key: -1,
         form: 'stone',
@@ -123,11 +123,11 @@ export function runExercise(
         point: position,
       }
       loan.field.props.push(model)
-      message = effectsOf('097')[1].run({ ...context('097', '1'), detail: String(model.key) })
+      const message = effectsOf('097')[1].run({ ...context('097', '1'), detail: String(model.key) })
       loan.field.props = loan.field.props.filter(({ key }) => key !== model.key)
-      break
-    }
-    case 'xray': {
+      return { ok: true, message }
+    },
+    xray: () => {
       const name =
         id === '008'
           ? 'borne immergée à trois stries'
@@ -135,7 +135,7 @@ export function runExercise(
             ? 'marque de l’atelier'
             : 'coffre témoin'
       loan.field.props.push({ key: -1, form: 'stone', name, size: 0.6, point: position })
-      message = effectsOf('021')[0].run({ ...context('021', 'Paroi'), detail: 'Profonde' })
+      const message = effectsOf('021')[0].run({ ...context('021', 'Paroi'), detail: 'Profonde' })
       loan.field.props = []
       stage?.emit('use', '021', {
         item: {
@@ -145,40 +145,43 @@ export function runExercise(
           phase: 'use',
         },
       })
-      break
-    }
-    case 'feedDog':
+      return { ok: true, message }
+    },
+    feedDog: () => {
       loan.field.stock.gold = 5
-      message = use('098')
+      const message = use('098')
       if (loan.field.stock.silver !== 1000) return { ok: false, message }
-      break
-    case 'checkCounterfeit': {
+      return { ok: true, message }
+    },
+    checkCounterfeit: () => {
       loan.equipped.push('084')
       const fake = { ...allocate(loan, '030'), original: '1020' }
       loan.free.push(fake)
-      message = dispelWithNecklace({ ...base, stage: undefined, copy: fake })
+      const message = dispelWithNecklace({ ...base, stage: undefined, copy: fake })
       if (loan.free[0].original) return { ok: false, message }
       stage?.emit('use', '084')
-      break
-    }
-    case 'levy': {
+      return { ok: true, message }
+    },
+    levy: () => {
       loan.equipped.push('089')
       loan.specified = [allocate(loan, '011'), allocate(loan, '023')]
       loan.met = ['lat', 'mot']
       loan.rivalMoves.mot = '12'
       loan.rivals = { lat: [allocate(loan, '010')], mot: [allocate(loan, '020')] }
-      message = useObject({ ...context('089'), stage: undefined, city: '12', inSector: true })
+      const message = useObject({ ...context('089'), stage: undefined, city: '12', inSector: true })
       if (loan.specified.length !== 1 || loan.pending.length !== 2) return { ok: false, message }
-      break
-    }
-    case 'curtain': {
+      return { ok: true, message }
+    },
+    curtain: () => {
       const curtain = allocate(loan, '1025')
       loan.free.push(curtain)
       cast({ ...base, stage: undefined, copy: curtain, target: 'self' })
-      message = inspectByRival(loan)
-      break
-    }
+      const message = inspectByRival(loan)
+      return { ok: true, message }
+    },
   }
+  const { ok, message } = exercises[exercise]()
+  if (!ok) return { ok, message }
   const trialKey = -70_000 - Number(id)
   if (stage && loan.field.props.length) {
     const artefact = loan.field.props.at(-1)!

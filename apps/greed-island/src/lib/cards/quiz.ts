@@ -42,7 +42,11 @@ export function quizQuestion(index: number) {
 export type QuizEntry = { score: number; answered: number; last: number; elapsed: number }
 export const newEntry = (): QuizEntry => ({ score: 0, answered: 0, last: -1, elapsed: 0 })
 
-export function recordAnswer(entry: QuizEntry, index: number, option: number, elapsed: number) {
+export function recordAnswer(
+  entry: QuizEntry,
+  index: number,
+  { option, elapsed }: { option: number; elapsed: number },
+) {
   if (
     !Number.isInteger(index) ||
     index <= entry.last ||

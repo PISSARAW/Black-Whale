@@ -50,22 +50,26 @@ export function makeRazorCourtCamera(
       )
       ray.setFromCamera(cursor, camera)
       const view = session.play.view()
-      let target = '',
-        depth = Infinity
-      for (const actor of view.actors) {
-        if (
-          actor.name === view.selected ||
-          actor.name === view.holder ||
-          (actor.side === 'pirates' && actor.outside)
-        )
-          continue
-        center.set(origin.x + actor.x, origin.y + 1.03, origin.z + actor.z)
-        const along = offset.subVectors(center, camera.position).dot(ray.ray.direction)
-        if (along <= 0.3 || along >= depth || ray.ray.distanceSqToPoint(center) > 0.45 ** 2)
-          continue
-        target = actor.name
-        depth = along
+      const pickActor = () => {
+        let target = '',
+          depth = Infinity
+        for (const actor of view.actors) {
+          if (
+            actor.name === view.selected ||
+            actor.name === view.holder ||
+            (actor.side === 'pirates' && actor.outside)
+          )
+            continue
+          center.set(origin.x + actor.x, origin.y + 1.03, origin.z + actor.z)
+          const along = offset.subVectors(center, camera.position).dot(ray.ray.direction)
+          if (along <= 0.3 || along >= depth || ray.ray.distanceSqToPoint(center) > 0.45 ** 2)
+            continue
+          target = actor.name
+          depth = along
+        }
+        return target
       }
+      const target = pickActor()
       if (target) session.play.setAim(target)
       else if (ray.ray.intersectPlane(floor, hit)) {
         const { x, z } = hit.sub(origin)

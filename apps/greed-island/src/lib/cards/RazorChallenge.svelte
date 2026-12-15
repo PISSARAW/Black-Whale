@@ -91,7 +91,7 @@
   }
 
   function throwBall(shot: Shot) {
-    if (match) attackPirates(match, progress.thrower, progress.target, shot)
+    if (match) attackPirates(match, progress.thrower, { target: progress.target, shot })
     settle()
   }
 

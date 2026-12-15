@@ -31,8 +31,8 @@ export function nearbyActorGround(origin: Point, stand: GroundCheck) {
 }
 
 export function patrolStart(points: Point[], phase = 0) {
-  const home = { point: points[0], next: points.length > 1 ? 1 : 0, direction: 1 }
-  if (!phase || points.length < 2) return home
+  const home = () => ({ point: points[0], next: points.length > 1 ? 1 : 0, direction: 1 })
+  if (!phase || points.length < 2) return home()
   const forward = phase <= 1
   const lengths = points.slice(1).map((to, i) => distance(points[i], to))
   const length = lengths.reduce((sum, segment) => sum + segment, 0)
@@ -50,7 +50,7 @@ export function patrolStart(points: Point[], phase = 0) {
       direction: forward ? 1 : -1,
     }
   }
-  return home
+  return home()
 }
 
 type PatrolOptions = { phase?: number; validate?: boolean }

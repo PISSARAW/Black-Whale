@@ -51,8 +51,12 @@ export function makeRazorSession({ match, onResult }: RazorStart) {
       }
     },
     step(now: number) {
-      const dt =
-        previous && !this.paused && !document.hidden ? Math.min((now - previous) / 1000, 0.1) : 0
+      const elapsed = () => {
+        const dt =
+          previous && !this.paused && !document.hidden ? Math.min((now - previous) / 1000, 0.1) : 0
+        return dt
+      }
+      const dt = elapsed()
       previous = now
       if (dt && !match.winner) play.step({ dt, ...movement(this.yaw) })
       const view = play.view()

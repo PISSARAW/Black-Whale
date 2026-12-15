@@ -326,7 +326,9 @@
               </div>
               <span>{chapter.events.length} {$t.common.events(chapter.events.length)}</span>
             </header>
-            {#if chapter.number === 407 && !data.storyline}<Recommendations slug="morenas-game" />{/if}
+            {#if chapter.number === 407 && !data.storyline}<Recommendations
+                slug="morenas-game"
+              />{/if}
             {#if chapter.abilityUses.length > 0}
               <div class="chapter-hatsu">
                 <strong>{$t.timeline.chapterHatsu}</strong>

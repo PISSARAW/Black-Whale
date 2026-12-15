@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { grandInteriorStops } from './grand-interior-stops.mjs'
@@ -20,6 +21,7 @@ const districtReplacementPieces = {
 
 const server = await createServer({
   configFile: false,
+  resolve: { alias: { $lib: fileURLToPath(new URL('../../web/src/lib', import.meta.url)) } },
   server: { middlewareMode: true, watch: null, hmr: false, ws: false },
 })
 // Only the label textures require a canvas. Geometry and routing use the

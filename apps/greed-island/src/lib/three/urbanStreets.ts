@@ -105,7 +105,11 @@ function dryGround(point: Point) {
 function wardTiles(ward: UrbanWard, result: Paving) {
   const step = 0.55
   const { streetHalfWidth } = ward
-  const earlierWards = ward.expansion ? urbanWards.slice(0, urbanWards.indexOf(ward)) : []
+  const overlappingWards = () => {
+    const earlierWards = ward.expansion ? urbanWards.slice(0, urbanWards.indexOf(ward)) : []
+    return earlierWards
+  }
+  const earlierWards = overlappingWards()
   const baseColor = new THREE.Color(ward.plan.paving)
   for (let x = -ward.width - streetHalfWidth; x < ward.width + streetHalfWidth; x += step) {
     for (let z = -ward.depth - streetHalfWidth; z < ward.depth + streetHalfWidth; z += step) {

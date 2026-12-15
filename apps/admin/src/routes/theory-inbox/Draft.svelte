@@ -33,7 +33,7 @@
           {item.report.source} · {item.report.count} passage(s) analysé(s). Les comparaisons ci-dessous
           ne modifient pas le score des scènes.
         </p>{/if}
-      {#each draft.claims as claim, i}
+      {#each draft.claims as claim, i (claim)}
         {@const detail = item.report?.claims[i]}
         <div class="space-y-1">
           <small
@@ -57,12 +57,12 @@
               <summary
                 >Confrontation au chapitre {draft.chapter} · {detail.references.length} référence(s)</summary
               >
-              {#each detail.references as ref}
+              {#each detail.references as ref (ref)}
                 <div class="my-2 border-l border-gray-500 pl-2">
                   <strong>{ref.actor} · {ref.kind} · Ch. {ref.chapter}</strong>
                   <p>{ref.detail}</p>
                   {#if ref.comment}<p class="text-bw-gold">Lecture IA · {ref.comment}</p>{/if}
-                  {#each ref.citations as citation}
+                  {#each ref.citations as citation (citation)}
                     <a
                       class="underline block break-all"
                       target="_blank"
@@ -80,7 +80,7 @@
               >
             </details>
           {/if}
-          {#each claim.evidence as proof}
+          {#each claim.evidence as proof (proof)}
             <details>
               <summary>{labels[proof.effect]} · Ch. {proof.chapter} · {proof.scene.title}</summary>
               <p>{proof.reason.fr}</p>
@@ -120,8 +120,7 @@
             rows="4"
             maxlength="3000"
             required
-            value={item.title}
-          ></textarea></label
+            value={item.title}></textarea></label
         >
         <label
           >Chapitre limite <input

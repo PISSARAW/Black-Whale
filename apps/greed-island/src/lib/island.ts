@@ -296,9 +296,12 @@ function resumePosition(point: Point | undefined, bridgeOpen: boolean) {
   if (lot) return urbanDoor(lot, 0.72)
   const frontage = urbanPlotAt(point, 0.13)
   if (frontage?.streetFront) return urbanDoor(frontage, 0.72)
-  const entry = visitRoomAt(point)
-  const doorstep = entry && (shopFixtures(entry) || grandInterior(entry)) && worldSites.get(entry)
-  return doorstep && walkable(doorstep, bridgeOpen) ? { ...doorstep } : { ...shiso }
+  const findDoorstep = () => {
+    const entry = visitRoomAt(point)
+    const doorstep = entry && (shopFixtures(entry) || grandInterior(entry)) && worldSites.get(entry)
+    return doorstep && walkable(doorstep, bridgeOpen) ? { ...doorstep } : { ...shiso }
+  }
+  return findDoorstep()
 }
 
 export function restoreExpedition(raw: string | null, legacy: boolean): Expedition {

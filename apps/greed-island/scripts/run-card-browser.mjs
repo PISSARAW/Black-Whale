@@ -71,7 +71,7 @@ try {
   )
   const install = fresh ? installFreshProbe : installProbe
   install(join(copy, 'src', 'routes', '+page.svelte'))
-  await run(['node_modules/@sveltejs/kit/svelte-kit.js', 'sync'])
+  await run(['node_modules/@sveltejs/kit/svelte-kit.js', 'sync'], copy)
   await run(['scripts/check-card-play.mjs'])
   server = spawn(
     process.execPath,

@@ -84,15 +84,13 @@
                 data-step={progress.index}
                 onclick={(event) =>
                   report(
-                    solveQuestChoice(
-                      book,
-                      quest,
+                    solveQuestChoice(book, quest, {
                       site,
-                      Number(event.currentTarget.dataset.step),
-                      index,
-                      Date.now(),
+                      index: Number(event.currentTarget.dataset.step),
+                      option: index,
+                      now: Date.now(),
                       stage,
-                    ),
+                    }),
                   )}
               >
                 {option.label}
@@ -101,7 +99,7 @@
             {#if stage}
               <button
                 onclick={() => {
-                  placeQuestMarkers(book, quest, site, stage)
+                  placeQuestMarkers(book, quest, { site, stage })
                   close()
                 }}
               >
@@ -113,14 +111,12 @@
               data-step={progress.index}
               onclick={(event) =>
                 report(
-                  doQuestAction(
-                    book,
-                    quest,
+                  doQuestAction(book, quest, {
                     site,
-                    Number(event.currentTarget.dataset.step),
-                    Date.now(),
+                    index: Number(event.currentTarget.dataset.step),
+                    now: Date.now(),
                     stage,
-                  ),
+                  }),
                 )}
             >
               {step.label}
@@ -135,20 +131,18 @@
               data-step={progress.index}
               onclick={(event) =>
                 report(
-                  waitForQuest(
-                    book,
-                    quest,
+                  waitForQuest(book, quest, {
                     site,
-                    Number(event.currentTarget.dataset.step),
-                    Date.now(),
-                  ),
+                    index: Number(event.currentTarget.dataset.step),
+                    now: Date.now(),
+                  }),
                 )}
             >
               {duration > 0 ? `Attendre · ${remainingTime(duration)}` : 'Constater le résultat'}
             </button>
           {/if}
         {:else}
-          <button onclick={() => report(claimQuest(book, quest, site, Date.now()))}
+          <button onclick={() => report(claimQuest(book, quest, { site, now: Date.now() }))}
             >Convertir la récompense</button
           >
         {/if}

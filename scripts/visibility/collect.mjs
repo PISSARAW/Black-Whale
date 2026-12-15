@@ -20,7 +20,7 @@ export function plan(env, items = panel) {
 }
 
 // Never serialise a request, response body or transport error. SerpApi uses a query credential.
-async function measure(request, provider, fetcher, target) {
+async function measure(request, provider, { fetcher, target }) {
   try {
     const res = await fetcher(request.url, {
       ...request.init,
@@ -44,12 +44,10 @@ async function worker(provider, context, options) {
   const key = options.env[credentials.get(provider)].trim()
   for (const item of items) {
     const request = requestFor(provider, item, key)
-    const result = await measure(
-      request,
-      provider,
-      options.fetcher,
-      item.topic === 'creators' || item.topic === 'theories' ? item.target : undefined,
-    )
+    const result = await measure(request, provider, {
+      fetcher: options.fetcher,
+      target: item.topic === 'creators' || item.topic === 'theories' ? item.target : undefined,
+    })
     if (result.error) {
       failures.push({ id: item.id, provider, error: result.error })
       consecutive++

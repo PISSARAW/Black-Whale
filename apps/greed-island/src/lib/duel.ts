@@ -215,9 +215,13 @@ export function makeDuel(
       !inFront(enemy, frame.position, enemyYaw)
     )
       return stance('strike', `Tu as évité l’attaque de ${arena.name}.`)
-    const protection = nenDefenceFactor(frame.nen.technique)
-    const strength = littleFlower ? 34 : arena.pit ? 24 : 19
-    const damage = Math.round(strength * (1 - protection * 0.32) * (view.guarding ? 0.32 : 1))
+    const strikeDamage = () => {
+      const protection = nenDefenceFactor(frame.nen.technique)
+      const strength = littleFlower ? 34 : arena.pit ? 24 : 19
+      const damage = Math.round(strength * (1 - protection * 0.32) * (view.guarding ? 0.32 : 1))
+      return damage
+    }
+    const damage = strikeDamage()
     playerHitAt = time
     if (!view.guarding) {
       attack = undefined

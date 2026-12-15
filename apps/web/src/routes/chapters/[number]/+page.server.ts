@@ -1,3 +1,4 @@
+import { chapterPicks } from '$lib/cinema/social.server'
 import { archiveLimit, relatedTheories } from '$lib/server/theories/connections'
 import { chapterQuestions } from '$lib/server/voyageQuestions'
 import { error } from '@sveltejs/kit'
@@ -16,6 +17,7 @@ export const load: PageServerLoad = async ({ params, cookies, url, setHeaders })
   if (!chapter) error(404)
   return {
     ...chapter,
+    social: chapterPicks(chapter, limit ?? null),
     relatedTheories: await relatedTheories('/chapters/' + chapter.number, limit),
     questions: chapterQuestions(chapter.number, parsePathname(url.pathname).locale),
   }

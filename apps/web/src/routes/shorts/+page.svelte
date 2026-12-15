@@ -2,7 +2,7 @@
   import Seo from '$lib/components/Seo.svelte'
   import { locale, link } from '$lib/i18n'
   import { youtube } from '$lib/seo/social'
-  import { visibleShorts } from './selection'
+  import { visibleShorts } from '$lib/cinema/shorts'
   import type { PageData } from './$types'
 
   let { data }: { data: PageData } = $props()

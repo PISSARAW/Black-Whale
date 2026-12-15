@@ -206,7 +206,7 @@
         </div>{/if}
     </dl>
   </header>
-  <Recommendations character={character.id} />
+  <Recommendations character={character.id} social={data.social} />
   {#if character.sources.length}
     <section class="summary-sources" aria-labelledby="summary-sources-title">
       <h2 id="summary-sources-title">{$t.discovery.sources}</h2>

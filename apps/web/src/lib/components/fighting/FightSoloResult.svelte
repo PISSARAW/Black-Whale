@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FightSocial from './FightSocial.svelte'
   import { SOLO_ROUTES, encounterIds } from '$lib/fighting/solo/catalogue'
   import type { SoloController } from '$lib/fighting/solo/controller'
   export let controller: SoloController
@@ -60,6 +61,7 @@
     <button type="button" onclick={() => controller.leave()}
       >{fr ? 'Retour aux parcours' : 'Back to routes'}</button
     >
+    {#if run.status === 'complete'}<FightSocial fighters={[run.fighter]} />{/if}
     <p>
       {fr
         ? 'Les points et titres sont locaux. Ils ne changent ni corps, aura, équipement ou conditions de Nen.'

@@ -57,9 +57,10 @@ export const selection = [
 export function visibleShorts(limit: number | null) {
   return selection
     .filter(([, , chapter]) => limit === null || chapter <= limit)
-    .map(([id, poster, , en, fr]) => ({
+    .map(([id, slug, , en, fr]) => ({
       id,
-      poster: '/cinema-media/' + poster + '.jpg',
+      slug,
+      poster: '/cinema-media/' + slug + '.jpg',
       en,
       fr,
       url: 'https://www.youtube.com/shorts/' + id,

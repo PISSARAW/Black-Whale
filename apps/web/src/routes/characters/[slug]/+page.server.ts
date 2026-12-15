@@ -1,3 +1,4 @@
+import { characterPicks } from '$lib/cinema/social.server'
 import { archiveLimit, relatedTheories } from '$lib/server/theories/connections'
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
@@ -168,6 +169,7 @@ export const load: PageServerLoad = localizedLoad(
     if (isCapped) profile = maskUndatedCharacterProfile(profile)
 
     return {
+      social: { items: characterPicks(params.slug, spoilerLimit), limit: spoilerLimit },
       relatedTheories: await relatedTheories(
         '/characters/' + encodeURIComponent(params.slug),
         spoilerLimit ?? undefined,

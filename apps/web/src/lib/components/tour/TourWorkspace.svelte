@@ -2,6 +2,7 @@
   import type { ComponentProps, Snippet } from 'svelte'
   import { tourWords } from '$lib/tour/workspaceWords'
   import TourPageSidebar from './TourPageSidebar.svelte'
+  import TourVoyageLog from './TourVoyageLog.svelte'
   import TourSidebarNavigation from './TourSidebarNavigation.svelte'
 
   interface Props extends ComponentProps<typeof TourPageSidebar> {
@@ -45,6 +46,7 @@
 
 <div class="tour-workspace" class:immersive data-hatsu-pass>
   <TourSidebarNavigation {...navigation} onOptions={openOptions} hasTechnique={Boolean(hatsu)} />
+  {#if cast?.voyage}<TourVoyageLog {cast} log={cast.voyage} blocked={panelOpen} />{/if}
   <div class="scene-frame">{@render children()}</div>
 </div>
 

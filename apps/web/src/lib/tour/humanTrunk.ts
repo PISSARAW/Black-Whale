@@ -108,7 +108,7 @@ export function buildHumanTrunk(build: HumanTrunkBuild): HumanTrunk {
   const pelvis = outlined({
     THREE,
     geometry: geometry(THREE, 'pelvis', () => new THREE.SphereGeometry(0.2, 8, 6)),
-    material: cloth,
+    material: materials.trousers ?? cloth,
     ink,
   })
   pelvis.scale.set(0.95 * width, 0.72, 0.74)

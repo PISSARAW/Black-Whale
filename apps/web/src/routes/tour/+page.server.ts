@@ -32,7 +32,8 @@ import characterCatalog from '../../../../../data/characters/characters.json'
 import abilityCatalog from '../../../../../data/abilities/abilities.json'
 import abilityUseCatalog from '../../../../../data/abilities/uses.json'
 import factionCatalog from '../../../../../data/factions/factions.json'
-import eventCatalog from '../../../../../data/events/events.json'
+import { voyageLog, voyageChanges, catalogueVoyage } from '$lib/server/tourVoyage'
+import { canBrowseVoyage } from '$lib/tour/voyageLog'
 import objectCatalog from '../../../../../data/objects/objects.json'
 import type { PageServerLoad } from './$types'
 import { log, describeError } from '$lib/server/log'
@@ -111,53 +112,6 @@ const dossierCatalogue = new Map(
   (characterCatalog as unknown as DossierCharacter[]).map((character) => [character.id, character]),
 )
 
-interface CatalogDomainEvent {
-  type: string
-  payload?: {
-    locationId?: string
-    vestigeType?: string
-    metadata?: Record<string, string | number | boolean>
-  }
-}
-
-interface CatalogEvent {
-  id: string
-  chapter: number
-  sequence: number
-  events?: CatalogDomainEvent[]
-}
-
-function eventIsAfter(
-  event: CatalogEvent,
-  selected: { chapter: { number: number }; sequence: number },
-): boolean {
-  if (event.chapter !== selected.chapter.number) return event.chapter > selected.chapter.number
-  return event.sequence > selected.sequence
-}
-
-function catalogVestige(domain: CatalogDomainEvent) {
-  if (domain.type !== 'ENVIRONMENT_ALTERED') return null
-  const payload = domain.payload
-  if (!payload?.locationId || !payload.vestigeType) return null
-  return {
-    locationId: payload.locationId,
-    vestige: { type: payload.vestigeType, metadata: payload.metadata },
-  }
-}
-
-function vestigesThrough(selected: { id: string; chapter: { number: number }; sequence: number }) {
-  const found: Record<string, import('$lib/tour/cast/types').TourVestige[]> = {}
-  for (const event of eventCatalog as CatalogEvent[]) {
-    if (eventIsAfter(event, selected)) continue
-    for (const domain of event.events ?? []) {
-      const entry = catalogVestige(domain)
-      if (!entry) continue
-      found[entry.locationId] = [...(found[entry.locationId] ?? []), entry.vestige]
-    }
-  }
-  return found
-}
-
 /**
  * A dossier per body the walk will draw, cut at the reader's chapter.
  *
@@ -195,7 +149,9 @@ export const load: PageServerLoad = localizedLoad(async (event: Parameters<PageS
     return await aboardAt(event)
   } catch (error) {
     log.error('Failed to load the cast for the tour', describeError(error))
-    return { cast: empty(readSpoilerLimit(event.cookies) ?? null), hour: NO_HOUR }
+    const cast = empty(readSpoilerLimit(event.cookies) ?? null)
+    const fallback = canBrowseVoyage(event.url) ? catalogueVoyage(event.url, cast) : undefined
+    return fallback ?? { cast, hour: NO_HOUR }
   }
 })
 
@@ -298,10 +254,11 @@ const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promis
   })
   const aboard = allowed ? members.filter((member) => allowed.has(member.characterId)) : members
 
-  const vestiges = vestigesThrough(event)
+  const vestiges = voyageChanges(event, cap)
 
   return {
     cast: {
+      voyage: canBrowseVoyage(url) ? voyageLog(events, event, cap) : undefined,
       eventId: event.id,
       chapterNumber: event.chapter.number,
       spoilerLimit: cap,

@@ -14,6 +14,7 @@ export interface Circuit {
   count: number
   seed: number
 }
+export const PASSENGER_STRIDE_METRES = 1.36
 export interface Passenger {
   room: string
   at: Vec2
@@ -134,7 +135,7 @@ export function passengerAt(
     floor: path.floor,
     heading: Math.PI / 2 - p.angle,
     seed,
-    stride: (metres * 2 * Math.PI) / 1.36 + index,
+    stride: (metres * 2 * Math.PI) / PASSENGER_STRIDE_METRES + index,
     distance: Math.hypot(x - frame.visitor[0], z - frame.visitor[1]),
   }
 }

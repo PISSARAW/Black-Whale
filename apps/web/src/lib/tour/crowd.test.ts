@@ -76,20 +76,25 @@ describe('anonymous passengers', () => {
     }
   })
   it.each(['low', 'high'] as const)(
-    'batches %s figures in two draws and releases both geometries',
+    'renders %s passengers with shared Tour geometry, one draw per body and independent joints',
     (tier) => {
       const scene = new THREE.Scene()
       const crowd = new CrowdView(THREE, scene, tier)
       const frame = setup()
       crowd.update(frame)
       expect(crowd.count).toBe(crowdLimit(tier))
-      const batches = scene.children as THREE.InstancedMesh[]
-      expect(batches).toHaveLength(2)
-      const release = batches.map((b) => vi.spyOn(b.geometry, 'dispose'))
-      for (const b of batches) expect(b.count).toBeLessThanOrEqual(b.instanceMatrix.count)
+      const actors = scene.children as THREE.SkinnedMesh[]
+      expect(actors).toHaveLength(crowd.count)
+      expect(actors.every((a) => a.isSkinnedMesh && a.geometry.hasAttribute('skinWeight'))).toBe(
+        true,
+      )
+      expect(new Set(actors.map((a) => a.skeleton)).size).toBe(actors.length)
+      expect(actors[0].skeleton.bones.length).toBeGreaterThan(20)
+      const release = [...new Set(actors.map((a) => a.geometry))].map((g) => vi.spyOn(g, 'dispose'))
+      const skeletons = actors.map((a) => vi.spyOn(a.skeleton, 'dispose'))
       crowd.dispose()
       expect(scene.children).toHaveLength(0)
-      for (const fn of release) expect(fn).toHaveBeenCalledOnce()
+      for (const fn of [...release, ...skeletons]) expect(fn).toHaveBeenCalledOnce()
     },
   )
   it('keeps positions and poses still under reduced motion', () => {
@@ -97,12 +102,13 @@ describe('anonymous passengers', () => {
     const crowd = new CrowdView(THREE, scene, 'low')
     const frame = { ...setup(), calm: true }
     crowd.update(frame)
-    const mesh = scene.children[0] as THREE.InstancedMesh
-    const snapshot = mesh.instanceMatrix.array.slice()
+    const mesh = scene.children[0] as THREE.SkinnedMesh
+    const pose = () => mesh.skeleton.bones.flatMap((b) => b.matrixWorld.toArray())
+    const snapshot = pose()
     crowd.update(frame)
-    expect(mesh.instanceMatrix.array).toEqual(snapshot)
+    expect(pose()).toEqual(snapshot)
     crowd.update({ ...frame, calm: false })
-    expect(mesh.instanceMatrix.array).not.toEqual(snapshot)
+    expect(pose()).not.toEqual(snapshot)
     crowd.dispose()
   })
   it('hides the crowd when disabled, off deck, emptied or sealed', () => {
@@ -124,4 +130,29 @@ describe('anonymous passengers', () => {
     }
     crowd.dispose()
   })
+})
+
+it('retains the Tour figure’s articulated silhouette up close and switches to its far model', () => {
+  const scene = new THREE.Scene()
+  const crowd = new CrowdView(THREE, scene, 'low')
+  const frame = setup()
+  crowd.update(frame)
+  const actors = scene.children as THREE.SkinnedMesh[]
+  const close = actors[0]
+  const farthest = actors.at(-1)!
+  expect(close.geometry.getAttribute('position').count).toBeGreaterThan(
+    farthest.geometry.getAttribute('position').count,
+  )
+  for (const actor of actors) {
+    actor.updateMatrixWorld(true)
+    actor.skeleton.update()
+    const sample = new THREE.Vector3()
+    const bounds = new THREE.Box3()
+    for (let n = 0; n < actor.geometry.getAttribute('position').count; n++)
+      bounds.expandByPoint(actor.getVertexPosition(n, sample))
+    const height = bounds.max.y - bounds.min.y
+    expect(height).toBeGreaterThan(1.25)
+    expect(height).toBeLessThan(2.4)
+  }
+  crowd.dispose()
 })

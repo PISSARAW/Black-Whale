@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Investigation from './Investigation.svelte'
   import ScoreHistory from '../ScoreHistory.svelte'
   import Recommendations from '$lib/cinema/Recommendations.svelte'
   import TheoryDiscussion from '$lib/components/TheoryDiscussion.svelte'
@@ -91,6 +92,7 @@
     <nav class="jump" aria-label={fr ? 'Sommaire' : 'Contents'}>
       <a href="#assessment">{fr ? 'Évaluation' : 'Assessment'}</a>
       <a href="#evidence">{fr ? 'Arguments' : 'Evidence'}</a>
+      <a href="#investigate">{fr ? 'Enquêter' : 'Investigate'}</a>
       <a href="#sources">Sources</a>
       <a href="#history">{fr ? 'Historique' : 'History'}</a>
       <a href="#questions">{fr ? 'Questions fréquentes' : 'FAQ'}</a>
@@ -119,6 +121,11 @@
     <a href={$localLink('/theories/arena' + chapter + '&a=' + data.entry.id)}
       >{fr ? 'Comparer cette théorie' : 'Compare this theory'} →</a
     >
+    <a
+      class="explore"
+      href={$localLink('/theories/arena' + chapter + '&a=' + data.entry.id + '#graph')}
+      >{fr ? 'Explorer le graphe' : 'Explore graph'} →</a
+    >
   </section>
 
   <h2 id="evidence">{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>
@@ -133,6 +140,7 @@
       </div>
     {/if}
   {/each}
+  {#key data.entry.id}<Investigation {data} />{/key}
   <h2 id="sources">{fr ? 'Sources et attribution' : 'Sources and attribution'}</h2>
   {#each row.sources as item (item.url)}
     <p>
@@ -233,6 +241,10 @@
 </article>
 
 <style>
+  .explore {
+    display: block;
+    margin-top: 0.7rem;
+  }
   article {
     max-width: 48rem;
     margin: auto;

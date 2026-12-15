@@ -1,3 +1,4 @@
+import { creatorPairs } from '$lib/server/community/peers'
 import { error, fail, type Actions, type ServerLoad } from '@sveltejs/kit'
 import { directory, privateHeaders, reader } from '$lib/server/community/reader'
 import { claim, follow, profileState, vote } from '$lib/server/community/store'
@@ -14,7 +15,7 @@ export const load = (async ({ url, params, cookies, setHeaders }) => {
   setHeaders(privateHeaders)
   const { chapter, suffix, profile } = await lookup(url, cookies, params.slug)
   const state = await profileState(profile, reader(cookies)).catch(() => null)
-  return { chapter, suffix, profile, state }
+  return { chapter, suffix, profile, state, pairs: creatorPairs(profile, chapter) }
 }) satisfies ServerLoad
 
 const operations = new Set([

@@ -1,8 +1,10 @@
 <script lang="ts">
+  import CreatorPanel from './CreatorPanel.svelte'
+  import ResultShare from '$lib/components/ResultShare.svelte'
   import TheoryLanguages from '$lib/components/TheoryLanguages.svelte'
   import CitableAnswers from '$lib/components/CitableAnswers.svelte'
   import { creatorAnswers, questionSchema } from '$lib/seo/theoryAnswers'
-  import { locale, link } from '$lib/i18n'
+  import { locale, link as localLink } from '$lib/i18n'
   import ShareKit from '$lib/components/ShareKit.svelte'
   import { shareKit } from '$lib/seo/share'
   import Seo from '$lib/components/Seo.svelte'
@@ -41,12 +43,12 @@
   <link
     rel="describedby"
     type="application/ld+json"
-    href={$link('/theories/graph.jsonld' + data.suffix)}
+    href={$localLink('/theories/graph.jsonld' + data.suffix)}
   />
   <link
     rel="alternate"
     type="text/markdown"
-    href={$link('/theories/creators/' + profile.slug + '/source.md' + data.suffix)}
+    href={$localLink('/theories/creators/' + profile.slug + '/source.md' + data.suffix)}
   />
 </svelte:head>
 
@@ -59,13 +61,12 @@
   translateJsonLd={false}
 />
 <section class="community">
-  <a href={$link('/theories/community' + data.suffix)}
+  <a href={$localLink('/theories/community' + data.suffix)}
     >← {fr ? 'Créateurs et abonnements' : 'Creators and subscriptions'}</a
   >
-  <h1>{profile.author}</h1>
+  {#key data}<CreatorPanel {data} />{/key}
   <TheoryLanguages path={'/theories/creators/' + profile.slug} suffix={data.suffix} />
-  <small>{profile.platform} · Ch. {data.chapter}</small>
-  <CitableAnswers {answers} />
+
   <small>{profile.topics.map((topic) => topic[$locale]).join(' · ')}</small>
   <p>
     <time datetime={profile.first}>{profile.first}</time>
@@ -79,21 +80,9 @@
       ? 'Profil éditorial des publications recensées, y compris les reprises. Les sources externes peuvent contenir des spoilers.'
       : 'Editorial profile of listed publications, including reposts. External sources may contain spoilers.'}
   </p>
-  <p>
-    {profile.items.length}
-    {fr
-      ? profile.items.length === 1
-        ? 'fiche'
-        : 'fiches'
-      : profile.items.length === 1
-        ? 'entry'
-        : 'entries'} · {profile.confirmed}
-    {fr ? 'confirmées' : 'confirmed'} · {profile.refuted}
-    {fr ? 'réfutées' : 'refuted'}
-  </p>
   {#if profile.accounts.length}
     <ul class="accounts">
-      {#each profile.accounts as account}
+      {#each profile.accounts as account (account.url)}
         <li>
           <a href={account.url} rel="noreferrer"
             >{account.network} {account.alias ?? profile.author} ↗</a
@@ -103,7 +92,17 @@
       {/each}
     </ul>
   {/if}
-  {#key kit.url}<ShareKit {kit} />{/key}
+  <div id="share">
+    {#key kit.shareUrl}<ShareKit
+        {kit}
+        result={profile.items.length +
+          (fr ? ' théories · ' : ' theories · ') +
+          profile.confirmed +
+          (fr ? ' confirmées · ' : ' confirmed · ') +
+          profile.refuted +
+          (fr ? ' réfutées' : ' refuted')}
+      />{/key}
+  </div>
   {#if state}
     <form method="POST">
       <button name="op" value={state.following ? 'unsubscribe' : 'subscribe'}
@@ -131,7 +130,8 @@
         ? 'Trop de demandes. Réessayez dans une minute.'
         : 'Too many requests. Try again in a minute.'}
     </p>{/if}
-  {#each profile.items as item, i}
+  <h2 id="publications">{fr ? 'Historique des publications' : 'Publication history'}</h2>
+  {#each profile.items as item, i (item.edition)}
     {@const info = state?.items[i]}
     <article id={item.id}>
       <small
@@ -143,15 +143,45 @@
           : ''}</small
       >
       <h2>
-        <a href={$link(item.path + data.suffix)}>{item.title[$locale]}</a>
+        <a href={$localLink(item.path + data.suffix)}>{item.title[$locale]}</a>
       </h2>
+      <small
+        >{fr ? 'Dernière évolution' : 'Last update'} · Ch. {item.changed}
+        {#if item.score !== null}
+          · {item.score}/100{/if}
+        {#if item.delta}
+          ({item.delta > 0 ? '+' : ''}{item.delta}){/if}</small
+      >
       <p>{item.summary[$locale]}</p>
+      <a href={$localLink('/theories/arena?chapter=' + data.chapter + '&a=' + item.id + '#graph')}
+        >{fr ? 'Théories liées' : 'Related theories'} →</a
+      >
+      {#key data.chapter}<ResultShare
+          path={$localLink(item.path + '?chapter=' + data.chapter)}
+          label={fr ? 'Partager cette théorie' : 'Share this theory'}
+          summary={item.title[$locale] + ' · ' + profile.author + ' · Ch. ' + data.chapter}
+        />{/key}
       <small>{fr ? 'Pour évaluer cette piste' : 'Testing this theory'}</small>
       <p>{item.focus[$locale]}</p>
       <a href={item.source.url} rel="noreferrer"
         >{item.source.originalTitle ?? (fr ? 'Source originale' : 'Original source')} ↗</a
       >
       {#if item.source.credit}<small>{item.source.credit[$locale]}</small>{/if}
+      <small
+        ><a
+          href={'https://github.com/PISSARAW/Black-Whale/issues/new?title=' +
+            encodeURIComponent('Theory ' + item.id + ' / V' + item.version) +
+            '&body=' +
+            encodeURIComponent(
+              item.source.url +
+                '\n\n' +
+                (fr ? 'Correction proposée' : 'Suggested correction') +
+                '\n',
+            )}
+          rel="noreferrer"
+          >{fr ? 'Proposer une correction sur GitHub' : 'Suggest a correction on GitHub'} ↗</a
+        ></small
+      >
       {#if info}
         <form method="POST" action={'#' + item.id}>
           <input type="hidden" name="edition" value={item.edition} />
@@ -220,4 +250,12 @@
       {/if}
     </article>
   {/each}
+  <CitableAnswers {answers} />
 </section>
+
+<style>
+  #share,
+  #publications {
+    scroll-margin-top: 6rem;
+  }
+</style>

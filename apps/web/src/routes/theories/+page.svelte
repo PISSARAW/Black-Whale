@@ -198,6 +198,9 @@
       >{fr ? 'Créateurs et classement' : 'Creators and rankings'}</a
     >
     <a href={documentLink('/theories/arena')}>{fr ? 'Comparer' : 'Compare'}</a>
+    <a href={$localLink('/theories/arena?chapter=' + data.chapter + '#graph')}
+      >{fr ? 'Graphe' : 'Graph'}</a
+    >
     <a href={documentLink('/theories/backtest')}>{fr ? 'Prédictions' : 'Predictions'}</a>
   </nav>
   {#if data.max >= 359}

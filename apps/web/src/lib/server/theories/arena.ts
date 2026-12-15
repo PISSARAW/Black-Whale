@@ -214,7 +214,12 @@ export function arena(entries: Entry[], archive: Archive, selection: Selection) 
   const evidence = sides.map((side) => side.assessment.claims.flatMap((claim) => claim.evidence))
   const links = neighbours
     .filter((n) => n.link.rank < 6)
-    .map(({ card, link }) => ({ id: card.id, title: card.title, rank: link.rank }))
+    .map(({ card, link }) => ({
+      id: card.id,
+      title: card.title,
+      rank: link.rank,
+      requiredBy: link.requiredBy,
+    }))
   return {
     choices,
     match: {

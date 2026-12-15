@@ -1,4 +1,5 @@
 <script lang="ts">
+  import TheoryGraph from './TheoryGraph.svelte'
   import ScoreHistory from '../ScoreHistory.svelte'
   import Picker from './Picker.svelte'
   import EvidenceLinks from '../EvidenceLinks.svelte'
@@ -214,8 +215,8 @@
     <h2 id="graph">{fr ? 'Graphe des relations' : 'Relationship graph'}</h2>
     <p>
       {fr
-        ? 'Choisissez une branche pour changer B ou inversez les rôles pour explorer ses liens.'
-        : 'Select a branch to change B or swap sides to explore its links.'}
+        ? 'Comparez une piste à A ou recentrez le graphe sur cette piste.'
+        : 'Compare a branch with A or recenter the graph on that theory.'}
     </p>
     <p>
       {fr
@@ -223,23 +224,7 @@
         : 'Conflicts and complementary explanations rely on editorial annotations. Shared subjects and characters help you browse the registry.'}
     </p>
     <a class="swap" href={pair(b.id, a.id)}>B ⇄ A · {fr ? 'Inverser' : 'Swap'}</a>
-    <nav aria-label={fr ? 'Théories liées' : 'Linked theories'} class="network">
-      <strong>A · {a.current.title[$locale]}</strong>
-      <div>
-        {#each match.links as neighbour (neighbour.id)}
-          <a
-            href={pair(a.id, neighbour.id)}
-            aria-current={neighbour.id === b.id ? 'page' : undefined}
-          >
-            <small>{labels[neighbour.rank][lang]}</small>{neighbour.title[$locale]}
-          </a>
-        {:else}
-          <p>
-            {fr ? 'Aucun lien répertorié à ce chapitre.' : 'No links recorded at this chapter.'}
-          </p>
-        {/each}
-      </div>
-    </nav>
+    {#key match}<TheoryGraph {match} chapter={data.chapter} {labels} />{/key}
   {:else}
     <p role="status">
       {fr

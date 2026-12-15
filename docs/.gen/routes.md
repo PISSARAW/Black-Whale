@@ -112,7 +112,8 @@
 | `theories/[slug]` | `+page.server.ts`, `+page.svelte`, `EvidenceReview.svelte`, `Investigation.svelte`, `Scenario.svelte`, `scenario.server.ts`, `scenario.test.ts` |
 | `theories/[slug]/source.md` | `+server.ts` |
 | `theories/answers.json` | `+server.ts` |
-| `theories/arena` | `+page.server.ts`, `+page.svelte`, `Picker.svelte`, `TheoryGraph.svelte`, `arena.css` |
+| `theories/arena` | `+page.server.ts`, `+page.svelte`, `Arena.svelte`, `Picker.svelte`, `TheoryGraph.svelte`, `arena.css` |
+| `theories/arena/[comparison]` | `+page.server.ts`, `+page.svelte` |
 | `theories/backtest` | `+page.server.ts`, `+page.svelte` |
 | `theories/catalog.json` | `+server.ts` |
 | `theories/community` | `+page.server.ts`, `+page.svelte`, `International.svelte` |

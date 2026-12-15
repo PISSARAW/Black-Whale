@@ -30,7 +30,7 @@
   }
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
-  const title = $derived(fr ? 'Théories de fans' : 'Fan theories')
+  const title = $derived(fr ? 'Théories de la guerre de succession' : 'Succession War theories')
   const date = $derived(new Intl.DateTimeFormat($locale, { dateStyle: 'long', timeZone: 'UTC' }))
 
   function documentLink(path: string) {
@@ -183,8 +183,8 @@
   <h1>{title}</h1>
   <p class="lead">
     {fr
-      ? 'Explorez les hypothèses des fans et confrontez-les aux indices du manga.'
-      : 'Explore fan theories and test them against clues from the manga.'}
+      ? 'Recherchez une théorie Hunter × Hunter par auteur ou personnage. Suivez son évolution chapitre par chapitre et comparez les indices du manga avec les objections des fans.'
+      : 'Search the Hunter × Hunter theory database by creator or character. Track each theory chapter by chapter and compare manga evidence with fan objections.'}
   </p>
   <a class="skip" href="#results">{fr ? 'Aller aux résultats' : 'Skip to results'}</a>
   <nav aria-label={title}>

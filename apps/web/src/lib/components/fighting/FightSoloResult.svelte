@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resultQuery } from '$lib/seo/appCard'
   import ResultShare from '$lib/components/ResultShare.svelte'
   import { link } from '$lib/i18n'
   import { fighterDefinition } from '$lib/fighting/roster'
@@ -66,7 +67,14 @@
     >
     {#if run.status === 'complete' || run.status === 'failed'}
       <ResultShare
-        path={$link('/fighting')}
+        path={$link('/fighting') +
+          resultQuery([
+            'solo',
+            run.fighter,
+            run.score,
+            run.results.length,
+            encounterIds(run).length,
+          ])}
         summary={'Solo · ' +
           fighterDefinition(run.fighter).name +
           ' · ' +

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { page } from '$app/stores'
+  import { resultCard } from '$lib/seo/appCard'
   import Seo from '$lib/components/Seo.svelte'
   import { locale } from '$lib/i18n'
   import { cities, type CityPose } from './cityMap'
@@ -18,6 +20,7 @@
 </script>
 
 <Seo
+  card={resultCard('greed-island', $page.url)}
   title={$locale === 'fr'
     ? 'Explore Greed Island — D’Eta à Masadora'
     : 'Explore Greed Island — French demo'}

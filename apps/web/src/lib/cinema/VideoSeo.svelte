@@ -1,8 +1,7 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte'
   import { link as localizedLink, locale } from '$lib/i18n'
-  import { absoluteUrl } from '$lib/seo/config'
-  import { filmPoster, type Film } from './catalog'
+  import { type Film } from './catalog'
   import { videoMetadata, videoSchema, type WatchVideo } from './watch'
   import { durationSeconds } from './youtube'
 
@@ -27,7 +26,7 @@
 <Seo
   title={title + ' | Hunter × Hunter'}
   description={metadata?.description ?? film.copy[$locale].synopsis}
-  image={metadata?.thumbnail ?? absoluteUrl(filmPoster(film))}
+  card={{ app: 'cinema', result: film.slug }}
   imageAlt={title}
   type={metadata ? 'video.other' : 'website'}
   canonicalPath={path}

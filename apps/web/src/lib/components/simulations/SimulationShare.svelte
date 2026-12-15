@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resultQuery } from '$lib/seo/appCard'
   import { link, locale } from '$lib/i18n'
   import ResultShare from '../ResultShare.svelte'
 
@@ -17,7 +18,7 @@
 
 {#key branch}
   <ResultShare
-    path={$link('/simulations')}
+    path={$link('/simulations') + resultQuery([fork, entities, active])}
     summary={'Simulation · Ch. ' +
       fork +
       ' · ' +

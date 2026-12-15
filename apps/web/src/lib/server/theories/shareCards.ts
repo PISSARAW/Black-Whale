@@ -43,7 +43,7 @@ function units(value: string) {
   return Array.from(value).reduce(
     (n, c) =>
       n +
-      (/[^\u0000-\u024f\u2000-\u206f]/u.test(c)
+      (/[\u0250-\u1fff\u2070-\uffff]/u.test(c)
         ? 1.05
         : /[MW@%]/.test(c)
           ? 1.02
@@ -57,6 +57,19 @@ function units(value: string) {
 }
 const ink = '#191713'
 const gold = '#ffcf70'
+
+function balance(rows: string[]) {
+  for (let i = rows.length - 1; i > 0; i--) {
+    const previous = rows[i - 1].split(' ')
+    while (previous.length > 1) {
+      const next = previous.at(-1) + ' ' + rows[i]
+      if (units(next) >= units(previous.join(' '))) break
+      rows[i] = next
+      previous.pop()
+    }
+    rows[i - 1] = previous.join(' ')
+  }
+}
 
 // Balance the headline at word boundaries. Keep single handles intact, including CJK.
 export function headline(title: string) {
@@ -73,16 +86,7 @@ export function headline(title: string) {
       else rows.push(word)
     }
     if (rows.length > limit) continue
-    for (let i = rows.length - 1; i > 0; i--) {
-      const previous = rows[i - 1].split(' ')
-      while (previous.length > 1) {
-        const next = previous.at(-1) + ' ' + rows[i]
-        if (units(next) >= units(previous.join(' '))) break
-        rows[i] = next
-        previous.pop()
-      }
-      rows[i - 1] = previous.join(' ')
-    }
+    balance(rows)
     return { rows, size: rows.length === 3 ? Math.min(size, 37) : size }
   }
   return { rows: [title], size: Math.min(60, Math.floor(750 / units(title))) }
@@ -96,19 +100,19 @@ type Style = {
   bold?: boolean
   anchor?: 'middle' | 'end'
 }
-function text(value: string, x: number, style: Style) {
+export function text(value: string, x: number, style: Style) {
   const size = Math.min(style.size, Math.floor(style.max / units(value)))
   return `<text x="${x}" y="${style.y}" font-size="${size}" text-anchor="${style.anchor ?? 'start'}"
     font-weight="${style.bold ? 'bold' : 'normal'}" fill="${style.color ?? ink}">${escapeXml(value)}</text>`
 }
 
-function canvas(width: number, height: number, body: string) {
+export function canvas(width: number, height: number, body: string) {
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
     width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"
     font-family="DejaVu Sans, Noto Sans CJK JP, sans-serif">${body}</svg>`
 }
 
-function whale(x: number, y: number, r: number) {
+export function whale(x: number, y: number, r: number) {
   return `<g transform="translate(${x} ${y}) scale(${r / 100})">
     <circle r="100" fill="${ink}"/>
     <path d="M10 -10 Q22 -47 52 -64 L39 -8 M-76 9 Q5 -33 78 9 Q2 81 -76 9" fill="#e9b952"/>

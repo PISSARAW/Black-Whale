@@ -21,6 +21,7 @@
 </script>
 
 <Seo
+  card={{ app: 'tiktok' }}
   title="TikTok · @aetelion"
   {description}
   jsonLd={{

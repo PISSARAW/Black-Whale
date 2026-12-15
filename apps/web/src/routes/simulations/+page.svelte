@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { page } from '$app/stores'
+  import { resultCard } from '$lib/seo/appCard'
   import SimulationShare from '$lib/components/simulations/SimulationShare.svelte'
   import ForkEvent from '$lib/components/simulations/ForkEvent.svelte'
   import type { PageData, ActionData } from './$types'
@@ -19,6 +21,7 @@
 </script>
 
 <Seo
+  card={resultCard('simulations', $page.url)}
   title={$t.simulations.seoTitle}
   description={$t.simulations.seoDescription}
   jsonLd={breadcrumbSchema([

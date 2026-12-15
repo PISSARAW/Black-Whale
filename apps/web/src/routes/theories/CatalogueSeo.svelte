@@ -1,0 +1,53 @@
+<script lang="ts">
+  import Seo from '$lib/components/Seo.svelte'
+  import { absoluteUrl } from '$lib/seo/config'
+  import { locale } from '$lib/i18n'
+  import type { PageData } from './$types'
+  let {
+    data,
+    title,
+    documentLink,
+  }: { data: PageData; title: string; documentLink: (path: string) => string } = $props()
+  const fr = $derived($locale === 'fr')
+</script>
+
+<Seo
+  title={title + ' · Hunter × Hunter'}
+  canonicalPath="/theories"
+  description={fr
+    ? 'Comparez les théories de fans sur la guerre de succession de Hunter × Hunter, leurs sources et les indices du manga jusqu’au chapitre choisi.'
+    : 'Compare Hunter × Hunter Succession War fan theories, their sources and manga evidence through your chosen chapter.'}
+  translateJsonLd={false}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    inLanguage: $locale,
+    url: absoluteUrl(documentLink('/theories')),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: data.entries.length,
+      itemListElement: data.entries.map((entry, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: entry.current.title[$locale],
+        url: absoluteUrl(documentLink(entry.path)),
+      })),
+    },
+  }}
+/>
+<svelte:head>
+  <link
+    rel="describedby"
+    type="application/ld+json"
+    href={documentLink('/theories/graph.jsonld')}
+  />
+  <link rel="alternate" type="application/json" href={documentLink('/theories/answers.json')} />
+  <link rel="alternate" type="text/markdown" href={documentLink('/theories/sources.md')} />
+  <link
+    rel="alternate"
+    type="application/rss+xml"
+    {title}
+    href={documentLink('/theories/feed.xml')}
+  /></svelte:head
+>

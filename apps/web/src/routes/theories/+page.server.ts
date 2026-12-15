@@ -43,7 +43,7 @@ export const load = (async ({ cookies, url, setHeaders }) => {
     max,
     chapter,
     query,
-    entries,
+    entries: view === 'grid' ? entries.map(summary) : entries,
     historical: chapter < latest,
   }
 }) satisfies ServerLoad
@@ -73,4 +73,26 @@ function selections(rows: Entry[]) {
   return candidates.flatMap(([key, params, row]) =>
     row ? [{ key, params, path: row.path, title: row.current.title }] : [],
   )
+}
+
+function summary(row: Entry & { creator: string }) {
+  const { id, path, creator, discussionCount, current, assessment, history } = row
+  const { chapter, topic, title, summary, sources, hypotheses } = current
+  const { author, platform, published } = sources[0]
+  return {
+    id,
+    path,
+    creator,
+    discussionCount,
+    current: {
+      chapter,
+      topic,
+      title,
+      summary,
+      sources: [{ author, platform, published }],
+      hypotheses: hypotheses.map(({ actors }) => ({ actors })),
+    },
+    assessment: { score: assessment.score, verdict: assessment.verdict },
+    history: [{ delta: history[0].delta }],
+  }
 }

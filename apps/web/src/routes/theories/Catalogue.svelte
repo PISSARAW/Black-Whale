@@ -11,8 +11,11 @@
     data,
     details,
     rating,
-  }: { data: PageData; details: Snippet<[Entry]>; rating: Snippet<[Entry['assessment']]> } =
-    $props()
+  }: {
+    data: PageData
+    details: Snippet<[Extract<Entry, { previous: unknown }>]>
+    rating: Snippet<[Entry['assessment']]>
+  } = $props()
   const fr = $derived($locale === 'fr')
   const modes = { grid: ['Grille', 'Grid'], list: ['Liste', 'List'], detail: ['Détail', 'Detail'] }
   function route(page: number, view = data.view) {
@@ -29,9 +32,9 @@
   }
 </script>
 
-<div id="results">
+<div id="results" tabindex="-1">
   <header>
-    <strong>{fr ? 'Résultats' : 'Results'} · {data.total}</strong>
+    <strong role="status">{fr ? 'Résultats' : 'Results'} · {data.total}</strong>
     <nav aria-label={fr ? 'Affichage' : 'View'}>
       {#each Object.entries(modes) as [key, label] (key)}
         <a href={route(data.page, key)} aria-current={key === data.view ? 'true' : undefined}
@@ -48,7 +51,7 @@
       {@const photo = portrait(entry)}
       {@const delta = entry.history[0].delta}
       <article id={entry.id}>
-        {#if data.view === 'detail'}
+        {#if data.view === 'detail' && 'previous' in entry}
           {@render details(entry)}
         {:else}
           <div class="intro">
@@ -67,7 +70,7 @@
             {@render rating(entry.assessment)}
             {#if delta}<strong>{delta > 0 ? '↑ +' : '↓ '}{delta}</strong>{/if}
           </div>
-          {#if data.view === 'list'}<ScoreHistory
+          {#if data.view === 'list' && 'previous' in entry}<ScoreHistory
               compact
               history={entry.history}
               chapter={data.chapter}
@@ -110,6 +113,22 @@
 </div>
 
 <style>
+  #results:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--accent-gold-bright);
+    outline-offset: 3px;
+  }
+  footer a,
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .grid article {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 26rem;
+  }
+
   #results,
   article {
     scroll-margin-top: 6rem;

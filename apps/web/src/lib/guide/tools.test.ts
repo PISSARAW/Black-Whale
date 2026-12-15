@@ -24,6 +24,7 @@ describe('public tools', () => {
   it.each([
     ['Greed Island', '/greed-island'],
     ['NenDex', '/nen-archive'],
+    ['Nen Academy', '/nen-academy'],
     ['Comparer les théories', '/theories/arena'],
     ['Compare Nen abilities', '/abilities#compare'],
     ['Comparer les pouvoirs de Nen', '/abilities#compare'],

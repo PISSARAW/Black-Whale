@@ -14,6 +14,7 @@
     ['/characters', 'book', 'Characters', 'Personnages'],
     ['/timeline', 'pendulum', 'Timeline', 'Chronologie'],
     ['/relationships', 'factions', 'Factions', 'Factions'],
+    ['/nen-academy', 'aura', 'Nen Academy', 'Nen Academy'],
     ['/nen-archive', 'aura', 'NenDex', 'NenDex'],
     ['/war', 'scroll', 'Recap', 'Résumé'],
     ['/war?view=knowledge', 'eye', 'Who knows?', 'Qui sait quoi ?'],

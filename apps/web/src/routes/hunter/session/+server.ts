@@ -6,7 +6,14 @@ import { readSpoilerLimit } from '$lib/server/spoiler'
 
 const cookie = 'hunterSession'
 const lifetime = 30 * 86400
-const fields = { id: true, alias: true, revision: true, favorites: true, chapter: true } as const
+const fields = {
+  id: true,
+  alias: true,
+  diploma: true,
+  revision: true,
+  favorites: true,
+  chapter: true,
+} as const
 const secret = () => randomBytes(32).toString('base64url')
 const digest = (token: string) => createHash('sha256').update(token).digest('hex')
 const headers = { 'cache-control': 'private, no-store' }

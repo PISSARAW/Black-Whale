@@ -1,0 +1,197 @@
+.academy {
+  --gold: #ffda8a;
+  --mint: #84e4cf;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 48px) 16px 96px;
+  color: #eff8f6;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.academy header,
+.academy .row,
+.academy nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.academy header {
+  border-bottom: 1px solid #47716e;
+  padding: 22px 0;
+}
+.academy h1,
+.academy h2 {
+  color: #fff3d4;
+  font-family: Georgia, serif;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0.35em 0;
+}
+.academy h1 {
+  font-size: clamp(2.6rem, 6vw, 4.7rem);
+}
+.academy h2 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+.academy h3 {
+  line-height: 1.35;
+  margin: 10px 0 16px;
+}
+.academy p {
+  color: #c3d6d7;
+  margin: 12px 0;
+  max-width: 68ch;
+  white-space: pre-line;
+}
+.academy small,
+.academy strong {
+  color: var(--gold);
+}
+.academy small {
+  font: 600 0.76rem/1.6 monospace;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.academy .meter {
+  display: grid;
+  min-width: 190px;
+  gap: 5px;
+  font-size: 0.88rem;
+}
+.academy progress {
+  accent-color: var(--mint);
+  width: 100%;
+  height: 8px;
+}
+.academy nav {
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 14px 0;
+}
+.academy section {
+  border: 1px solid #294441;
+  border-radius: 16px;
+  background: #0d1d23;
+  padding: clamp(16px, 2.4vw, 28px);
+  min-width: 0;
+}
+.academy section + section:not(.split > section) {
+  margin-top: 16px;
+}
+.academy article {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #32504e;
+}
+.academy .split,
+.academy .course {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.academy .course {
+  grid-template-columns: minmax(265px, 32%) minmax(0, 1fr);
+}
+.academy .focus {
+  background: radial-gradient(ellipse at 100% 0, #154a48, transparent 58%), #0e2026;
+}
+.academy .focus > p {
+  font-size: 1.12rem;
+  line-height: 1.75;
+}
+.academy button,
+.academy input,
+.academy select,
+.academy textarea {
+  color: inherit;
+  background: #10292e;
+  border: 1px solid #365759;
+  border-radius: 9px;
+  padding: 10px 14px;
+  min-height: 44px;
+  font: inherit;
+  max-width: 100%;
+  accent-color: var(--mint);
+}
+.academy label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.93rem;
+  margin: 14px 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.academy input,
+.academy select,
+.academy textarea {
+  width: 100%;
+  background: #08191f;
+}
+.academy button {
+  cursor: pointer;
+  margin: 3px 2px;
+  text-align: left;
+}
+.academy button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.academy button:hover:not(:disabled),
+.academy button[aria-pressed='true'] {
+  background: #adecdc;
+  color: #0a2528;
+}
+.academy a,
+.academy .completed span {
+  color: var(--mint);
+}
+.academy .choice,
+.academy .syllabus button {
+  width: 100%;
+  margin: 4px 0;
+}
+.academy .syllabus button {
+  display: flex;
+  gap: 12px;
+  font-size: 0.92rem;
+  padding: 10px;
+  border-color: transparent;
+}
+.academy .syllabus {
+  padding: 16px;
+}
+.academy .syllabus span {
+  font-family: monospace;
+  min-width: 20px;
+}
+.academy fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+@media (max-width: 740px) {
+  .academy .split,
+  .academy .course {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .academy .syllabus {
+    display: flex;
+    overflow: auto;
+    gap: 8px;
+    padding: 8px;
+    align-items: center;
+  }
+  .academy .syllabus button {
+    white-space: nowrap;
+    width: auto;
+  }
+  .academy nav {
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+  .academy nav button {
+    white-space: nowrap;
+  }
+}

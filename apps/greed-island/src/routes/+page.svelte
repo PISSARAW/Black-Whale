@@ -1,4 +1,5 @@
 <script lang="ts">
+  import GameMetadata from '$lib/discovery/GameMetadata.svelte'
   import { onMount, tick, untrack } from 'svelte'
   import { base } from '$app/paths'
 
@@ -283,12 +284,8 @@
   }
 </script>
 
+<GameMetadata />
 <svelte:head>
-  <title>Explore Greed Island</title>
-  <meta
-    name="description"
-    content="Explore Greed Island en 3D, de la prairie de Shiso au château de Limeiro."
-  />
   <meta name="theme-color" content="#111a1b" />
 </svelte:head>
 <svelte:window onkeydown={shortcuts} />

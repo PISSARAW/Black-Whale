@@ -32,7 +32,18 @@
 <header class="island-header">
   <div>
     <h1 id="greed-island-title">Explore <em>Greed Island</em></h1>
-    <p>D’Eta à la boutique de Masadora</p>
+    <p>D’Eta à la boutique de Masadora · Démo</p>
+    <nav aria-label="Greed Island">
+      <a href="https://greed-island.exploreblackwhale.com/"
+        >{$locale === 'fr' ? 'Jouer en 3D' : 'Play Greed Island online'}</a
+      >
+      <a href="https://greed-island.exploreblackwhale.com/cards"
+        >{$locale === 'fr' ? 'Cartes et sorts' : 'Greed Island card database'}</a
+      >
+      {#if $locale === 'en'}<a href="https://greed-island.exploreblackwhale.com/guide"
+          >English guide</a
+        >{/if}
+    </nav>
   </div>
   {#if cityEntrance}
     <button class="island-primary" onclick={() => cityEntrance && onExplore(cityEntrance)}>
@@ -43,3 +54,15 @@
     <button class="island-quiet" onclick={onBook} disabled={bookOpen}>Ouvrir le classeur</button>
   {/if}
 </header>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+  }
+  nav a {
+    color: var(--island-accent);
+    text-underline-offset: 0.2em;
+  }
+</style>

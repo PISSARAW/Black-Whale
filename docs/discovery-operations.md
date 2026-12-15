@@ -188,6 +188,44 @@ language, service and date.
   Treat user agents and referrers as unverified hints. Some clients omit
   referrers. Only a link observed in an answer confirms a citation.
 
+## Arabic 3D tour rankings by market
+
+Select `arabic-countries` via `VISIBILITY_PANEL` to repeat the same 12 Arabic
+tour queries in 22 requested markets. To compare a subset, use a value such
+as `arabic-countries:SA,EG,MA`. This works with the existing visibility
+workflow and local collector. Leave the panel unchanged to keep the current
+weekly campaign. The AI providers do not supply comparable organic ranks.
+
+For a local two-request sample, supply `SERPAPI_KEY` through the environment.
+The collector uses the provider quota even for samples.
+
+```sh
+VISIBILITY_PANEL=arabic-countries:SA,EG VISIBILITY_PROVIDERS=google \
+  VISIBILITY_SAMPLE=true VISIBILITY_MAX_REQUESTS=2 node scripts/visibility/collect.mjs
+```
+
+A full run costs 12 requests per selected market per engine, up to 264 for
+Google or 528 for `google,bing`. The two ranks come from the same response.
+The country parameter selects a search market. It does not establish a
+visitor's physical location or guarantee local engine coverage.
+
+Save `arabic-countries.json` from each measurement artifact before comparing
+two runs. Local runs overwrite the file in `visibility-results/`.
+
+```sh
+node scripts/visibility/country-trends.mjs earlier.json later.json > changes.json
+```
+
+- Site rank uses the highest eligible domain result. Tour rank covers
+  `/ar/tour`, `/ar/black-whale/tour` and its descendants.
+- A missing result applies only to the recorded organic depth. Failed and
+  skipped requests have separate counts. A mismatched market fails validation.
+  Rows without an echoed market remain visible but do not count toward national
+  ranks or rank changes.
+- A positive delta means a better rank. Only matching engine, market, ID and
+  question text are compared. A change in returned depth can make an entry
+  or exit impossible to establish. Such changes are reported as `unknown`.
+
 ## Fan theories and creator profiles
 
 The JSON catalogue at `/theories/catalog.json` includes creator profiles, visible

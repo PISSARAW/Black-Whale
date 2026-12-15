@@ -63,6 +63,7 @@ function checkedUrl(raw) {
 }
 
 function matches(link, target) {
+  if (typeof target === 'function') return target(new URL(link).pathname)
   return !target || new URL(link).pathname === new URL(target).pathname
 }
 
@@ -139,4 +140,16 @@ export function parseResponse(provider, data, target) {
   return provider === 'google' || provider === 'bing'
     ? organic(data, target)
     : ai(provider, data, target)
+}
+
+// Measure the whole domain and the Arabic experience from the same SERP.
+export function countryResult(provider, data, country) {
+  const google = provider === 'google'
+  const expected = google ? country : 'ar-' + country
+  const market = data.search_parameters?.[google ? 'gl' : 'mkt']
+  if (market !== undefined && market.toLowerCase() !== expected.toLowerCase())
+    throw Error('Unexpected search market')
+  const site = organic(data)
+  const tour = organic(data, (path) => /^\/ar\/(?:tour\/?$|black-whale\/tour(?:\/|$))/.test(path))
+  return { ...site, tourRank: tour.rank, tourUrl: tour.url, marketEchoed: market !== undefined }
 }

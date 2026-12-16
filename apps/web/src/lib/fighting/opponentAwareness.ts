@@ -1,3 +1,4 @@
+import { hiddenByTerrain } from './terrainSight'
 import { futurePerceivedTarget } from './parallelFuture'
 import { seesCombatBody } from './fightCounterplay'
 import { liveGalleryContacts } from './gallerySense'
@@ -12,7 +13,7 @@ export function currentlyLocatedTarget(
 ): { x: number; y: number; at: number } | null {
   const body = sleepingBody(futurePerceivedTarget(state, 'opponent', state.player))
   const observer = state.opponent
-  if (seesCombatBody(observer) || insideEn(observer, body))
+  if ((seesCombatBody(observer) && !hiddenByTerrain(state, 'opponent')) || insideEn(observer, body))
     return { x: body.x, y: body.y, at: state.frame }
   const copyContact = liveGalleryContacts(state, 'opponent').find(
     (item) =>
@@ -27,7 +28,9 @@ export function knownOpponentTarget(state: FightState) {
   const live = currentlyLocatedTarget(state)
   if (live) return live
   const previous = state.opponent.observedHabits?.target
-  return previous && state.frame - previous.at <= 120 ? previous : null
+  return previous && state.frame >= previous.at && state.frame - previous.at <= 120
+    ? previous
+    : null
 }
 export function perceivedOpponentGap(state: FightState): number {
   const known = knownOpponentTarget(state)
@@ -36,7 +39,7 @@ export function perceivedOpponentGap(state: FightState): number {
 export function approximateTarget(state: FightState, fighter: ArcadeFighter): ArcadeFighter | null {
   const known = knownOpponentTarget({ ...state, opponent: fighter })
   if (!known) return null
-  if (seesCombatBody(fighter))
+  if (seesCombatBody(fighter) && !hiddenByTerrain(state, 'opponent'))
     return sleepingBody(futurePerceivedTarget(state, 'opponent', state.player))
   return {
     ...fighter,
@@ -48,7 +51,12 @@ export function approximateTarget(state: FightState, fighter: ArcadeFighter): Ar
   }
 }
 export function opponentCanAttemptCall(state: FightState): boolean {
-  if (!seesCombatBody(state.opponent) || !canSpeak(state.opponent)) return false
+  if (
+    hiddenByTerrain(state, 'opponent') ||
+    !seesCombatBody(state.opponent) ||
+    !canSpeak(state.opponent)
+  )
+    return false
   const body = state.player.hanzoProjection
   return Boolean(
     body && Math.hypot(state.opponent.x - body.bodyX, state.opponent.y) <= HANZO_CALL_RANGE,

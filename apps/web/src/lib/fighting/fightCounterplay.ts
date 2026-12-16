@@ -1,3 +1,4 @@
+import { hiddenByTerrain } from './terrainSight'
 import { senseDeprived } from './saiyuSenses'
 import { insideEn } from './nenPerception'
 import { perceivedProjectiles, seesProjectile } from './projectilePerception'
@@ -98,7 +99,7 @@ function bodyCue(
 ): CounterplayCue | null {
   const viewer = state[pair.side]
   const target = state[pair.owner]
-  if (!seesCombatBody(viewer)) return null
+  if (!seesCombatBody(viewer) || hiddenByTerrain(state, pair.side)) return null
   if (target.hanzoProjection)
     return {
       kind: 'sleeping-body',

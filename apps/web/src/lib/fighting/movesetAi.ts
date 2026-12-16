@@ -1,3 +1,4 @@
+import { behaviorPlan } from './opponentBehavior'
 import { aiJudgmentSpeechAllowed } from './judgmentCommunication'
 import { habitAttackSlots } from './opponentHabits'
 import { counterplayAttackSlots } from './styleCounterAttack'
@@ -5,6 +6,18 @@ import { arsenalAttackSlots } from './arsenalAi'
 import { canUseMovesetMove, moveForSlot, movesetFor } from './movesets'
 import type { FighterMove } from './movesetTypes'
 import type { FightState } from './types'
+
+function plannedSlots(state: FightState, roll: number, gap: number) {
+  const counter = counterplayAttackSlots(state, gap) ?? habitAttackSlots(state)
+  const plan = behaviorPlan(state, roll)
+  if (!counter?.length && plan?.wait) return null
+  const slots = [
+    ...(counter ?? []),
+    ...(plan?.prefer ?? []),
+    ...arsenalAttackSlots({ state, roll, gap }),
+  ]
+  return { slots, conserve: plan?.conserve }
+}
 
 /** Plans propose commands; the same admission rules as human input decide what can run. */
 export function chooseMovesetAttack(
@@ -14,16 +27,15 @@ export function chooseMovesetAttack(
 ): FighterMove | null {
   const fighter = state.opponent
   if (!movesetFor(fighter.id) || !Number.isFinite(gap)) return null
-  const slots = [
-    ...(counterplayAttackSlots(state, gap) ?? habitAttackSlots(state) ?? []),
-    ...arsenalAttackSlots({ state, roll, gap }),
-  ]
+  const options = plannedSlots(state, roll, gap)
+  if (!options) return null
   return (
-    slots
+    options.slots
       .map((slot) => moveForSlot(fighter.id, slot))
       .find(
         (move) =>
           move &&
+          (!options.conserve || move.auraCost === 0) &&
           aiMoveInRange(move, gap) &&
           aiJudgmentSpeechAllowed(state, 'opponent', move.id) &&
           canUseMovesetMove(state, 'opponent', move),

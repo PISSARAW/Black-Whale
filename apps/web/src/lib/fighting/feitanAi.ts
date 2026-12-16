@@ -22,12 +22,14 @@ export function feitanAiSlots({ state, roll, gap }: ArsenalAiContext): readonly 
   return ['backHeavy', 'backSpecial', 'standingHeavy']
 }
 
-function packPainAtDistance(actor: ArcadeFighter, gap: number): boolean {
+export function substantialInjury(actor: ArcadeFighter) {
   const injury = actor.hatsuEffects.painPacker?.injuries ?? 0
+  return injury >= Math.max(20, actor.maxHealth * 0.2)
+}
+
+export function packPainAtDistance(actor: ArcadeFighter, gap: number): boolean {
   return (
-    gap >= 12 &&
-    injury >= Math.max(20, actor.maxHealth * 0.2) &&
-    feitanMoveAvailable(actor, 'feitan:neutralSpecial')
+    gap >= 12 && substantialInjury(actor) && feitanMoveAvailable(actor, 'feitan:neutralSpecial')
   )
 }
 

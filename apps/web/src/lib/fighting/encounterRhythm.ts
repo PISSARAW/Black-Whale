@@ -6,6 +6,12 @@ import type { FightSituation } from './fightSituationalExpressions'
 // The endpoints of every lunge and the length of the punish window stay fixed.
 type Timing = { drive: number; miss: number }
 const choices: Partial<Record<FighterId, (f: ArcadeFighter) => Timing | undefined>> = {
+  tserriednich: (f) =>
+    f.guardFrames > 0 || f.ryuWindow > 0 ? { drive: 1.55, miss: -0.12 } : undefined,
+  feitan: (f) => (f.motion?.heldDirection === f.facing ? { drive: 0.57, miss: -1.84 } : undefined),
+  theta: (f) => (f.ryuWindow > 0 ? { drive: 0.79, miss: 0.53 } : undefined),
+  phinks: (f) => (f.motion?.heldDirection === f.facing ? { drive: 1.46, miss: 1.68 } : undefined),
+  machi: (f) => (f.ryuWindow > 0 ? { drive: 0.88, miss: -0.98 } : undefined),
   padaille: (f) => (f.padailleTool ? { drive: 0.76, miss: 1.85 } : undefined),
   sayird: (f) => (f.ryuWindow > 0 ? { drive: 0.63, miss: -0.35 } : undefined),
   terebellum: (f) => (f.ryuWindow > 0 ? { drive: 1.32, miss: 0.12 } : undefined),
@@ -46,6 +52,11 @@ function defensiveExpression(f: ArcadeFighter): FightSituation | undefined {
   return undefined
 }
 const WALK: Partial<Record<FighterId, FightSituation>> = {
+  tserriednich: 'confidence',
+  feitan: 'determination',
+  theta: 'vigilance',
+  phinks: 'confidence',
+  machi: 'vigilance',
   padaille: 'confidence',
   sayird: 'vigilance',
   terebellum: 'determination',
@@ -60,6 +71,11 @@ const WALK: Partial<Record<FighterId, FightSituation>> = {
 
 type Accent = { push: number; pitch: number; rays: number }
 const CONTACTS: Partial<Record<FighterId, Accent>> = {
+  tserriednich: { push: 0.84, pitch: 6, rays: -1 },
+  feitan: { push: 0.94, pitch: 15, rays: 1 },
+  theta: { push: 0.72, pitch: 4, rays: -2 },
+  phinks: { push: 1.24, pitch: -18, rays: 2 },
+  machi: { push: 0.64, pitch: 11, rays: -2 },
   padaille: { push: 1.19, pitch: -14, rays: 2 },
   sayird: { push: 0.73, pitch: 10, rays: -2 },
   terebellum: { push: 1.02, pitch: -7, rays: 0 },

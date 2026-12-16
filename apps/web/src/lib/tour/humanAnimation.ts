@@ -70,6 +70,7 @@ export function humanJointSlots(rig: AnimatedHuman): HumanJointSlots {
 export interface HumanAnimationLayer {
   /** Authored facial acting, composed without changing the simulation or body pose. */
   expression?: ExpressionCue
+  contact?: import('./humanContact').HumanContact
   presence?: HumanMotion
   motion?: HumanMotion
   /** Final contact constraints run after all pose cross-fades and motion layers. */

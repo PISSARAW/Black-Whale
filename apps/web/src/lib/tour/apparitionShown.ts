@@ -11,7 +11,7 @@ import { presenceProfile } from './humanPresence'
 import { pacedAt } from './cast/pace'
 
 export function shownState(seen: Apparition, seconds: number) {
-  const step = seen.human?.pace ? pacedAt(seen.human.pace, seconds) : null
+  const step = stepAt(seen, seconds)
   return {
     y: seen.y,
     at: step?.at ?? seen.at,
@@ -22,6 +22,7 @@ export function shownState(seen: Apparition, seconds: number) {
     pair: seen.pair,
     humanPose: step?.walking ? ('walk' as const) : seen.human?.pose,
     humanHeading: seen.heading,
+    contact: seen.human?.contact,
     presence: presenceProfile(seen),
     humanPinned: wornByCamera(seen),
     pick: seen.pick ?? false,
@@ -30,3 +31,7 @@ export function shownState(seen: Apparition, seconds: number) {
 
 /** The body the camera is wearing goes where the eyes go, without walking. */
 const wornByCamera = (seen: Apparition) => seen.human?.firstPerson === true
+
+function stepAt(seen: Apparition, seconds: number) {
+  return seen.human?.pace ? pacedAt(seen.human.pace, seconds) : null
+}

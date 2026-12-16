@@ -1,5 +1,5 @@
 import type { Object3D, Vector3 } from 'three'
-import type { HumanPose } from './humanAnimation'
+import type { HumanAnimationLayer, HumanPose } from './humanAnimation'
 import type { EncounterScene } from './npcEncounter'
 import { encounterFor, forgetVisitor, presenceMotion, type presenceProfile } from './humanPresence'
 import { createHumanLocomotion } from './humanLocomotion'
@@ -22,6 +22,7 @@ interface SteppedHuman extends CarriedHuman {
   at: readonly [number, number]
   y: number
   humanPose?: HumanPose
+  contact?: import('./humanContact').HumanContact
   humanHeading?: number
   /** A body worn by the camera: it is where the eyes are, never walking there. */
   presence?: ReturnType<typeof presenceProfile>
@@ -120,6 +121,7 @@ export function step(held: SteppedHuman, camera: { position: Vector3 }, timing: 
     { ...destination(held, !!reaction?.pause), heading },
     timing,
   )
+  applyContact(locomotion, held)
   noteStride(held.root, locomotion)
   if (timing.ambient && locomotion && held.presence && (!timing.scene || reaction)) {
     locomotion.layer.presence = presenceMotion(held.presence, held.root, {
@@ -134,13 +136,23 @@ export function step(held: SteppedHuman, camera: { position: Vector3 }, timing: 
   return locomotion
 }
 
-function pin(held: SteppedHuman): { pose: HumanPose; layer: undefined } {
+function pin(held: SteppedHuman): { pose: HumanPose; layer?: HumanAnimationLayer } {
   strides.delete(held.root)
   held.root.position.set(held.at[0], held.y, held.at[1])
   held.root.rotation.y = held.humanHeading ?? held.root.rotation.y
   held.facing = held.root.rotation.y
-  return { pose: held.humanPose ?? 'idle', layer: undefined }
+  return {
+    pose: held.humanPose ?? 'idle',
+    layer: held.contact ? { contact: held.contact } : undefined,
+  }
 }
 function roomFor(scene: Timing['scene'], id: string | undefined) {
   return scene?.plan?.spaces?.find((s) => s.id === id)
+}
+
+function applyContact(locomotion: ReturnType<HumanLocomotion> | undefined, held: SteppedHuman) {
+  if (locomotion && held.contact) {
+    locomotion.layer.contact = held.contact
+    locomotion.layer.transitionSeconds = 0
+  }
 }

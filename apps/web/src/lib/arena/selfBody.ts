@@ -19,6 +19,7 @@ export interface ArenaSelfBody {
   fighter: FighterDefinition
   state: FighterState
   motion: ArenaCombatMotion
+  contact?: import('../tour/humanContact').HumanContact
   /** Where the camera stands and looks, as the scene reports it every frame. */
   at: Vec2
   heading: number
@@ -61,6 +62,7 @@ export function arenaSelfBody(body: ArenaSelfBody): Apparition {
     colour: Number.parseInt(body.fighter.colour.replace('#', ''), 16),
     stage: 0,
     human: {
+      contact: body.contact,
       role: body.fighter.modelRole,
       identity: body.fighter.modelId,
       pose: selfPose(body),

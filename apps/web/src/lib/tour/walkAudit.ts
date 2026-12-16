@@ -8,6 +8,8 @@ import {
   pointInPolygon,
 } from './geometry'
 import { VISITOR_RADIUS } from './navigation'
+import { standingSurface } from './standingSurface'
+import { floorOf } from './blueprint'
 import { spawnPoint, spawnFacing } from './spawn'
 import type { Space, Vec2, WallSegment } from './types'
 
@@ -19,12 +21,18 @@ export function inspectSpace(ship: Ship, room: Space) {
   const plan = ship.plans.get(room.tierId)!
   const spawn = spawnPoint(room, plan.structures)
   const walls = plan.walls.filter((w) => w.spaceId === room.id)
+  const support = standingSurface(plan, spawn, room) - floorOf(room, plan.tier)
+  const treads = new Set(
+    plan.structures
+      .filter((s) => s.kind === 'platform' && /-stair-|-steps|-lifeboat-step-/.test(s.id))
+      .map((s) => s.id),
+  )
   const furniture = plan.structures
     .filter((s) => s.spaceId === room.id)
     .map((s) => ({
       id: s.id,
       polygon: structureFootprint(s),
-      solid: blocksTheFloor(s),
+      solid: blocksTheFloor(s) && !treads.has(s.id) && s.base + s.height > support + 0.02,
       base: s.base,
       height: s.height,
     }))
@@ -51,7 +59,7 @@ export function inspectSpace(ship: Ship, room: Space) {
   const unsafe =
     !pointInPolygon(spawn, room.footprint) ||
     !!overlap.length ||
-    plan.walls.some((w) => nearWall(spawn, w))
+    plan.walls.some((w) => !treads.has(w.structureId ?? '') && nearWall(spawn, w))
   return {
     id: room.id,
     tier: room.tierId,

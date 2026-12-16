@@ -192,7 +192,7 @@ const clearance = (obstacles: Obstacles): Clearance =>
  * Slides the visitor from `from` towards `to` without letting them through a
  * wall.
  *
- * The move is cut into steps no longer than the visitor's radius, so a sprint
+ * The move is cut into steps no longer than half the visitor's radius, so a sprint
  * down a corridor cannot skip over a bulkhead between two frames, and each step
  * is pushed back out of any wall it ends up inside. Pushing out repeatedly is
  * what makes corners work: the first push frees one wall, the second the other.
@@ -203,7 +203,7 @@ export function resolveMovement(from: Vec2, to: Vec2, through: Obstacles): Vec2 
   const distance = len(delta)
   if (distance < STILL) return from
 
-  const steps = Math.max(1, Math.ceil(distance / radius))
+  const steps = Math.max(1, Math.ceil(distance / (radius * 0.5)))
   let position = from
 
   for (let step = 0; step < steps; step++) {

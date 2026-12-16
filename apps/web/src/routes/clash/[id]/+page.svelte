@@ -1,6 +1,7 @@
 <script lang="ts">
   import { link, locale } from '$lib/i18n'
   import Seo from '$lib/components/Seo.svelte'
+  import ClashExplore from '$lib/clash/ClashExplore.svelte'
   import ClashNav from '$lib/clash/ClashNav.svelte'
   import { absoluteUrl } from '$lib/seo/config'
   import type { PageData } from './$types'
@@ -88,4 +89,9 @@
       >
     </table>
   </div>
+  <ClashExplore
+    name={f.name}
+    connections={data.connections}
+    capped={data.spoilerFilter.limit !== null}
+  />
 </section>

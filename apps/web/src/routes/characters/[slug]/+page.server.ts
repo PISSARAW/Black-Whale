@@ -1,3 +1,4 @@
+import { clashPath } from '$lib/server/clashIndex'
 import { characterAnswers } from '$lib/server/characterAnswers'
 import { parsePathname } from '$lib/i18n/config'
 import { characterPicks } from '$lib/cinema/social.server'
@@ -176,7 +177,11 @@ export const load: PageServerLoad = localizedLoad(
         spoilerLimit ?? undefined,
         params.slug,
       ),
-      social: { items: characterPicks(params.slug, spoilerLimit), limit: spoilerLimit },
+      social: {
+        clash: clashPath(jsonCharacter, spoilerLimit),
+        items: characterPicks(params.slug, spoilerLimit),
+        limit: spoilerLimit,
+      },
       relatedTheories: await relatedTheories(
         '/characters/' + encodeURIComponent(params.slug),
         spoilerLimit ?? undefined,

@@ -20,6 +20,8 @@ const games = new Set([
   ...Object.values(TOUR_MODE_PATHS).map(normalizedPath),
   '/tour/modes',
   '/greed-island',
+  '/clash',
+  '/nen-simulator',
 ])
 function gamePath(href: string) {
   const path = normalizedPath(href)

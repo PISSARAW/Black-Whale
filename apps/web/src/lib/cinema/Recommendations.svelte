@@ -10,7 +10,7 @@
   type Props = {
     slug?: string
     character?: string
-    social?: { items: SocialPick[]; limit: number | null }
+    social?: { clash?: string; items: SocialPick[]; limit: number | null }
     target?: string
     chapter?: number
   }
@@ -47,6 +47,9 @@
   </aside>
 {/if}
 
+{#if social?.clash}<a href={$link(social.clash)}
+    >Black Whale Clash · {$locale === 'fr' ? 'Commandes et techniques' : 'Controls and moves'} →</a
+  >{/if}
 {#if social}<SocialPicks items={social.items} />{/if}
 
 <style>

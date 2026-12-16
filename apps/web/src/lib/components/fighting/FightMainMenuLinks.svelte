@@ -49,6 +49,13 @@
       ></span
     ><span aria-hidden="true">→</span></a
   >
+  <a href={$link('/clash#explore')}
+    ><span class="menu-link-icon" aria-hidden="true">◎</span><span
+      ><strong>Explore Black Whale</strong><small
+        >{fr ? 'Carte, archives et films' : 'Map, archives and films'}</small
+      ></span
+    ><span aria-hidden="true">→</span></a
+  >
 </div>
 
 <style>

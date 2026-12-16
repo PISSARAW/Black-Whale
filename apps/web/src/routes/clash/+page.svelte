@@ -2,6 +2,7 @@
   import { link, locale } from '$lib/i18n'
   import Seo from '$lib/components/Seo.svelte'
   import { collectionSchema } from '$lib/seo/schema'
+  import ClashExplore from '$lib/clash/ClashExplore.svelte'
   import ClashNav from '$lib/clash/ClashNav.svelte'
   import type { PageData } from './$types'
   let { data }: { data: PageData } = $props()
@@ -56,4 +57,5 @@
       </li>
     {/each}
   </ul>
+  <ClashExplore capped={data.spoilerFilter.limit !== null} />
 </section>

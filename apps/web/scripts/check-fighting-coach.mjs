@@ -14,7 +14,12 @@ const config = {
   root,
   publicDir: false,
   plugins: [svelte({ configFile: false })],
-  resolve: { alias: { $lib: path.join(root, 'src/lib') } },
+  resolve: {
+    alias: {
+      '$app/stores': path.join(root, 'ui-tests/fighting-coach/appStores.ts'),
+      $lib: path.join(root, 'src/lib'),
+    },
+  },
   css: { postcss: { plugins: [] } },
   logLevel: 'error',
   build: {
@@ -38,7 +43,11 @@ try {
   const port = server.httpServer.address().port
   await page.goto(`http://127.0.0.1:${port}/ui-tests/fighting-coach/`, { waitUntil: 'networkidle' })
   await page.waitForFunction(() => Boolean(window.coachFixture))
-  await page.getByText('Apprendre le Nen · 20 exercices pratiques', { exact: true }).click()
+  const curriculum = await page.locator('.lessons-launcher .lesson-list button').count()
+  assert.ok(curriculum >= 26)
+  await page
+    .getByText(`Apprendre le Nen · ${curriculum} exercices pratiques`, { exact: true })
+    .click()
   await page
     .getByRole('button', { name: '20. Préparation : interrompre une rotation', exact: true })
     .click()
@@ -89,6 +98,21 @@ try {
     button('Cancel analysis').click()
   })
   await page.getByText('Analysis cancelled.', { exact: false }).waitFor()
+  await page.getByLabel('Diagnostic perspective', { exact: true }).selectOption('player')
+  await page.evaluate(() => window.coachFixture.loadReplay(false, true))
+  await page.getByRole('button', { name: 'Analyse this replay', exact: true }).click()
+  await page.getByText('Guard to try', { exact: true }).waitFor()
+  await page
+    .getByRole('button', { name: /Slow motion to marker/ })
+    .first()
+    .click()
+  const clip = await page.evaluate(() => window.coachFixture.snapshot().playback)
+  assert.equal(await page.evaluate(() => window.coachFixture.snapshot().resumed), true)
+  assert.ok(clip.clipEnd > clip.packet)
+  await page.evaluate(() => window.coachFixture.advanceReview(5))
+  const stopped = await page.evaluate(() => window.coachFixture.snapshot().playback)
+  assert.equal(stopped.packet, clip.clipEnd)
+  assert.equal(stopped.running, false)
   assert.deepEqual(errors, [])
   await writeFile(
     path.join(output, 'report.json'),
@@ -97,11 +121,12 @@ try {
         productionBundle: true,
         languages: ['fr', 'en'],
         widths: [1280, 390, 320],
-        curriculum: 20,
+        curriculum,
         realInterruption: true,
         verifiedDiagnosis: true,
         originalCursorUnchanged: true,
         rehearsal: true,
+        guardClip: true,
         repeat: true,
         cancel: true,
         errors,

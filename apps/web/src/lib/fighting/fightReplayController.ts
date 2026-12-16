@@ -21,6 +21,7 @@ export interface ReplayView {
     elapsed: number
     duration: number
     running: boolean
+    clipEnd?: number
     speed: number
     finished: boolean
     error: string
@@ -173,18 +174,35 @@ export function createFightReplayController(reading = fullFightReading) {
       }))
       return player.state
     },
+    playUntil(end: number) {
+      const playback = get(view).playback
+      if (
+        !playback ||
+        playback.error ||
+        !Number.isInteger(end) ||
+        end <= playback.packet ||
+        end > playback.packets
+      )
+        return false
+      view.update((value) => ({ ...value, playback: { ...playback, clipEnd: end, running: true } }))
+      return true
+    },
     advance(dt: number): FightState | null {
       const playback = get(view).playback
       if (!player || !playback) return null
       const state =
-        playback.running || player.seeking ? player.advance(dt, playback.speed) : player.state
+        playback.running || player.seeking
+          ? player.advance(dt, playback.clipEnd ? 0.5 : playback.speed, playback.clipEnd)
+          : player.state
+      const stopped = player.done || player.cursor === playback.clipEnd
       view.update((value) => ({
         ...value,
         playback: {
           ...playback,
+          clipEnd: stopped ? undefined : playback.clipEnd,
           elapsed: player!.elapsed,
           finished: player!.done,
-          running: playback.running && !player!.done,
+          running: playback.running && !stopped,
           error: player!.error,
           packet: player!.cursor,
           seeking: player!.seeking,
@@ -216,7 +234,7 @@ export function createFightReplayController(reading = fullFightReading) {
       if (!player || rehearsal || !player.seek(packet)) return null
       view.update((value) => ({
         ...value,
-        playback: value.playback ? { ...value.playback, running: false } : null,
+        playback: value.playback ? { ...value.playback, running: false, clipEnd: undefined } : null,
       }))
       return this.advance(0)
     },
@@ -267,6 +285,7 @@ export function createFightReplayController(reading = fullFightReading) {
         playback: value.playback
           ? {
               ...value.playback,
+              clipEnd: undefined,
               elapsed: 0,
               finished: false,
               error: player!.error,

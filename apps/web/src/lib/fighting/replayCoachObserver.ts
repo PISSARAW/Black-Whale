@@ -1,3 +1,4 @@
+import { guardAlternative, incomingContact } from './replayGuardProbe'
 import { attackPhase, otherSide } from './frameData'
 import { visibleRecovery, coachTransitionSupported } from './replayCoachPerception'
 import { probeRecoveryResponse } from './replayCoachProbe'
@@ -16,6 +17,33 @@ export function createReplayCoachObserver(side: FightSide) {
   let lastOwnAction = 0
   let lastPunished = ''
   let probes = 0
+  let round = -1
+  const recent: number[] = []
+  function clip(packet: number) {
+    return { leadPacket: recent[0] ?? packet, stopPacket: packet + 1 }
+  }
+  function observeGuard(before: FightState, after: FightState, packet: number) {
+    const hit = after.impact!
+    if (
+      !incomingContact(hit, side) ||
+      probes >= COACH_MAX_PROBES ||
+      findings.length >= COACH_MAX_FINDINGS
+    )
+      return
+    probes++
+    const alternative = guardAlternative(before, side, hit)
+    if (!alternative) return
+    add({
+      id: 'guard:' + after.roundNumber + ':' + hit.sequence,
+      kind: 'guard-opportunity',
+      side,
+      round: after.roundNumber,
+      frame: after.frame,
+      packet: clip(packet).leadPacket,
+      ...clip(packet),
+      alternative,
+    })
+  }
   const findings: ReplayCoachFinding[] = []
   function add(note: ReplayCoachFinding) {
     if (findings.length < COACH_MAX_FINDINGS) findings.push(note)
@@ -25,15 +53,17 @@ export function createReplayCoachObserver(side: FightSide) {
       add(window.note)
     window = null
   }
-  function observeHit(before: FightState, after: FightState) {
+  function observeHit(before: FightState, after: FightState, packet: number) {
     const hit = after.impact
     if (!hit || hit.sequence === before.impact?.sequence) return
     if (hit.attacker === side && !hit.blocked && window) window.answered = true
     const id = `${after.roundNumber}:${hit.sequence}`
-    if (!incomingPunish(after, side) || id === lastPunished) return
+    if (!incomingPunish(after, side)) return observeGuard(before, after, packet)
+    if (id === lastPunished) return
     lastPunished = id
     add({
       id: `punished:${id}`,
+      ...clip(packet),
       kind: 'recovery-punished',
       side,
       round: after.roundNumber,
@@ -63,6 +93,7 @@ export function createReplayCoachObserver(side: FightSide) {
       answered: false,
       note: {
         id: `recovery:${key}`,
+        ...clip(packet),
         kind: 'recovery-opportunity',
         side,
         round: after.roundNumber,
@@ -74,12 +105,22 @@ export function createReplayCoachObserver(side: FightSide) {
   }
   return {
     observe(before: FightState, after: FightState, packet: number) {
+      if (round !== after.roundNumber) {
+        round = after.roundNumber
+        recent.length = 0
+        lastOwnAction = packet
+        window = null
+      }
       if (!coachTransitionSupported(before, after)) {
+        recent.length = 0
+        lastOwnAction = packet
         window = null
         return
       }
       if (before[side].attack?.frame === 0) lastOwnAction = packet
-      observeHit(before, after)
+      recent.push(packet)
+      if (recent.length > 31) recent.shift()
+      observeHit(before, after, packet)
       observeRecovery(after, packet)
     },
     finish: close,

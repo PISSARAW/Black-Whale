@@ -98,7 +98,8 @@
       <label
         >{language === 'fr' ? 'Vitesse' : 'Speed'}<select
           aria-label={language === 'fr' ? 'Vitesse' : 'Speed'}
-          value={playback.speed}
+          value={playback.clipEnd ? 0.5 : playback.speed}
+          disabled={Boolean(playback.clipEnd)}
           onchange={(event) => replays.speed(Number(event.currentTarget.value))}
           ><option value={0.5}>0.5×</option><option value={1}>1×</option><option value={2}
             >2×</option

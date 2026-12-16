@@ -1,3 +1,4 @@
+import { hiddenByTerrain } from './terrainSight'
 import { canPracticeReplay } from './fightReplayPractice'
 import { gyoSight } from './nenPerception'
 import { seesCombatBody } from './fightCounterplay'
@@ -11,7 +12,7 @@ export function coachSupported(state: FightState): boolean {
 }
 /** Never infer an unseen attack from an enemy book, buffer or private analysis. */
 export function visibleRecovery(state: FightState, side: FightSide): boolean {
-  if (!learningMoment(state)) return false
+  if (!learningMoment(state) || hiddenByTerrain(state, side)) return false
   const owner = state[side],
     enemy = state[otherSide(side)]
   if (!readyObserver(owner) || enemy.y > 0) return false
@@ -31,6 +32,7 @@ function learningMoment(state: FightState) {
 }
 export function coachTransitionSupported(before: FightState, after: FightState) {
   return (
+    coachSupported(before) &&
     coachSupported(after) &&
     !before.parallelFuture &&
     !after.parallelFuture &&

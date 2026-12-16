@@ -1,3 +1,4 @@
+import { fightingHatsuRoute } from '../combat/fightingHatsu'
 import { advancePursuit, needsPursuit, pursue } from './pursuit'
 import { investigate, seesAcrossSector } from '../combat/sector'
 import { personality, type Personality } from './personality'
@@ -107,13 +108,8 @@ function decide(state: CombatState, options: ArenaDecisionOptions): CombatState 
   const tactic = tacticalDecision(state, options, gap)
   if (tactic) return tactic.tactics?.plan === null ? attack(tactic, options, true) : tactic
   if (shouldCastHatsu(state, doctrine, gap)) {
-    const reading = readAura(state.opponent, state.player)
-    return combatReducer(state, {
-      type: 'HATSU',
-      side: 'opponent',
-      effect: OPPONENT_DOCTRINES[doctrine].hatsu,
-      zone: openZone(reading.guard, Math.floor(state.clock / THINK_EVERY)),
-    })
+    const cast = doctrineCast(state, doctrine, fighterId)
+    if (state.legacyHatsu || cast !== state) return cast
   }
   if (gap > STRIKE_RANGE - 0.2) {
     const weave = Math.floor(state.clock / 2) % 2 === 0 ? 0.42 : -0.42
@@ -277,4 +273,23 @@ function searchSector(state: CombatState, decision: boolean) {
 function finishPursuit(s: CombatState, decision: boolean) {
   if (!decision || !s.pursuit?.trail.length) return s
   return { ...s, pursuit: { ...s.pursuit, trail: [] } }
+}
+
+function doctrineCast(state: CombatState, doctrine: OpponentDoctrine, fighterId?: FighterId) {
+  if (!state.legacyHatsu && fighterId && fightingHatsuRoute(fighterId, 'neutralSpecial')) {
+    return combatReducer(state, {
+      type: 'FIGHTING_MOVE',
+      side: 'opponent',
+      fighterId,
+      slot: 'neutralSpecial',
+      targetAt: state.player.position,
+    })
+  }
+  const reading = readAura(state.opponent, state.player)
+  return combatReducer(state, {
+    type: 'HATSU',
+    side: 'opponent',
+    effect: OPPONENT_DOCTRINES[doctrine].hatsu,
+    zone: openZone(reading.guard, Math.floor(state.clock / THINK_EVERY)),
+  })
 }

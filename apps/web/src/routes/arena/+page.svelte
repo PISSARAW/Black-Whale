@@ -38,6 +38,8 @@
   import ArenaWoundStatus from '$lib/components/arena/ArenaWoundStatus.svelte'
   import { advanceArena, type ArenaDifficulty, type OpponentDoctrine } from '$lib/arena/ai'
   import { arenaHatsuEffect, worksInArena } from '$lib/arena/hatsu'
+  import { needsPreparation } from '$lib/combat/hatsuRules'
+  import { hatsuFeedback } from '$lib/arena/hatsu/feedback'
   import { arenaDefinition } from '$lib/arena/hatsu/contract'
   import { zoneFromPitch } from '$lib/arena/targeting'
   import { ArenaSoundtrack, enterArenaSound } from '$lib/arena/soundtrack'
@@ -227,6 +229,7 @@
   let rushTime = $state(0)
   let rushAttack = false
   let moveDirection = $state<ArenaDirection>(null)
+  let hatsuNote = $state<{ feedback: string[]; until: number } | null>(null)
   let commandAnimationSeq = $state(0)
   let hatsuAnimationSeq = $state(0)
   let lesson = $state(0)
@@ -473,9 +476,11 @@
   }
 
   function command(action: CombatAction, animation: CommandAnimation): boolean {
-    const previousPlayer = game.player
+    const before = game
     send(action)
-    const accepted = game.player !== previousPlayer
+    const feedback = hatsuFeedback(before, action, game)
+    if (feedback) hatsuNote = { feedback, until: game.clock + 2 }
+    const accepted = game.player !== before.player
     if (accepted) {
       animateCommand(animation)
       playArenaTechnique(action)
@@ -605,15 +610,8 @@
   }
 
   function castHatsu() {
-    if (!hatsuEffect) {
-      hatsuPanelOpen.set(true)
-      return
-    }
-    if (
-      (carriedHatsu?.id === 'parallel-future' || carriedHatsu?.id === 'rihan-predator') &&
-      (game.player.hatsuPreparation?.id !== carriedHatsu.id ||
-        (carriedHatsu.id === 'rihan-predator' && game.player.hatsuPreparation.observations < 3))
-    ) {
+    if (!hatsuEffect) return hatsuPanelOpen.set(true)
+    if (carriedHatsu && needsPreparation(game, carriedHatsu.id)) {
       command({ type: 'PREPARE_HATSU', side: 'player', hatsuId: carriedHatsu.id }, 'hatsu')
       return
     }
@@ -625,15 +623,15 @@
         zone: aimedZone,
         hatsuId: carriedHatsu?.id,
         cost: hatsuDefinition?.cost,
+        anchorId: aimedSolidAt?.id,
         targetAt:
           carriedHatsu?.id === 'bungee-gum' && aimedSolidAt ? solidCentre(aimedSolidAt) : undefined,
       },
       'hatsu',
     )
-    if (accepted) {
-      hatsuAnimationSeq += 1
-      playArenaHatsu(hatsuEffect, $activeHatsu, null)
-    }
+    if (!accepted) return
+    hatsuAnimationSeq += 1
+    playArenaHatsu(hatsuEffect, $activeHatsu, null)
   }
 
   function toggleOn() {
@@ -868,6 +866,7 @@
     jumpHeading = facing(terrain.spawns[0], terrain.spawns[1])
     jumpPitch = 0
     started = false
+    hatsuNote = null
     commandAnimation = null
     lesson = 0
     stats = { ...EMPTY_STATS }
@@ -1236,6 +1235,7 @@
     <ArenaNenReadout
       player={game.player}
       guard={opponentVisible ? reading.guard : null}
+      note={hatsuNote && game.clock < hatsuNote.until ? hatsuNote.feedback : null}
       command={commandAnimation}
       clash={game.nenRules === 'clash'}
       sequence={commandAnimationSeq}

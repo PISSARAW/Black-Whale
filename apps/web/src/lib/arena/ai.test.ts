@@ -138,3 +138,20 @@ describe('the arena opponent', () => {
     })
   })
 })
+
+it('uses the opponent’s individual special and preserves old doctrine recordings', () => {
+  const state = initialCombatState()
+  const ready = {
+    ...state,
+    clock: 3.14,
+    player: { ...state.player, position: [0, 0] as const },
+    opponent: { ...state.opponent, position: [4, 0] as const },
+  }
+  const options = { doctrine: 'binder', fighterId: 'hisoka' } as const
+  const named = advanceArena(ready, 0.02, options)
+  expect(named.lastHatsuBySide.opponent).toBe('bungee-gum')
+  expect(named.tethers[0]).toMatchObject({ owner: 'opponent', subject: 'player' })
+  const old = advanceArena({ ...ready, legacyHatsu: true }, 0.02, options)
+  expect(old.player.bound).toBeGreaterThan(0)
+  expect(old.tethers).toHaveLength(0)
+})

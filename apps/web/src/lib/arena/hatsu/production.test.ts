@@ -135,6 +135,14 @@ function scenario(id: string): CombatState {
       walls: [],
     },
   })
+  if (id === 'chain-jail') return { ...state, roster: { opponent: 'machi' } }
+  if (id === 'stealth-dolphin') {
+    const stolen = cast(
+      { ...state, lastHatsuBySide: { player: null, opponent: 'emperor-time' } },
+      'steal-chain',
+    )
+    return { ...stolen, player: { ...stolen.player, cooldown: 0 } }
+  }
   if (id === 'cats-name')
     return { ...state, player: { ...state.player, condition: 'down', recovery: 2, aura: 10 } }
   if (id === 'pain-packer') return { ...state, player: { ...state.player, aura: 35 } }

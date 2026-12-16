@@ -1,3 +1,5 @@
+import { warned as hasWarning } from './hatsuRules'
+import { setMode } from './fighter'
 import { addPersistentNenEffect } from './effects'
 import { strike } from './exchange'
 import { distance, normalise, replace } from './fighter'
@@ -183,7 +185,12 @@ function stealChain(context: NamedHatsuContext): CombatState {
   if (context.gap > 3.2) return context.state
   return addPersistentNenEffect(
     context.target(
-      { aura: Math.max(0, context.rival.aura - 24), mode: 'zetsu', empowered: 0 },
+      {
+        ...(context.state.legacyHatsu ? {} : setMode(context.rival, 'zetsu')),
+        aura: Math.max(0, context.rival.aura - 24),
+        mode: 'zetsu',
+        empowered: 0,
+      },
       { aura: Math.min(context.paid.capacity, context.paid.aura + 12), cooldown: 1.5 },
     ),
     {
@@ -226,7 +233,13 @@ function illumiNeedlePeople(context: NamedHatsuContext): CombatState {
 function chainJail(context: NamedHatsuContext): CombatState {
   if (context.gap > 5) return context.state
   return context.target(
-    { bound: 3.5, mode: 'zetsu', movement: [0, 0], intent: null },
+    {
+      ...(context.state.legacyHatsu ? {} : setMode(context.rival, 'zetsu')),
+      bound: 3.5,
+      mode: 'zetsu',
+      movement: [0, 0],
+      intent: null,
+    },
     { cooldown: 1.8 },
   )
 }
@@ -248,7 +261,7 @@ function snakeArm(context: NamedHatsuContext): CombatState {
 }
 
 function crossGame(context: NamedHatsuContext): CombatState {
-  const warned = context.paid.hatsuSequence?.id === context.hatsuId
+  const warned = hasWarning(context.state, context.side)
   if (!warned) {
     return context.self({
       hatsuSequence: { id: context.hatsuId!, count: 1, lastAt: context.state.clock },

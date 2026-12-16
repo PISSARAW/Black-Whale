@@ -43,7 +43,7 @@ describe('per-fighter Arena Hatsu routes', () => {
 
   it('executes each routed fighter identity instead of a generic special hit', () => {
     const base = initialCombatState(setup)
-    const kurapika = cast(base, 'kurapika')
+    const kurapika = cast({ ...base, roster: { opponent: 'machi' } }, 'kurapika')
     const hisoka = cast(base, 'hisoka')
     const franklin = cast(base, 'franklin')
     const machi = cast(base, 'machi')

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FightVowLab from './FightVowLab.svelte'
   import FightCeremony from './FightCeremony.svelte'
   import FightResults from './FightResults.svelte'
   import FightRivalryRules from './FightRivalryRules.svelte'
@@ -19,7 +20,7 @@
 </script>
 
 {#if state.phase === 'ready' && !replay && !introEnabled}
-  <div class="match-overlay ready-overlay">
+  <div class="match-overlay ready-overlay" class:lab={state.mode === 'training'}>
     <FightCeremony {state} {language} />
     <p>
       {fighterDefinition(state.player.id).name} <span>VS</span>
@@ -27,6 +28,7 @@
     </p>
     <h2>{copy.ready}</h2>
     <FightRivalryRules {state} {language} />
+    {#if state.mode === 'training'}<FightVowLab bind:state {language} />{/if}
     <button type="button" onclick={startFight}>{copy.fight}</button>
   </div>
 {:else if state.phase === 'finished' && !replay}
@@ -40,3 +42,12 @@
     onQuit={quitFight}
   />
 {/if}
+
+<style>
+  .ready-overlay.lab {
+    overflow-y: auto;
+    align-content: safe center;
+    padding: 0.75rem;
+    box-sizing: border-box;
+  }
+</style>

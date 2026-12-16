@@ -25,7 +25,7 @@ import { advanceMusseOwl } from '../musseWindowUpgrades'
 import { advanceFurykovProfile } from '../furykovProfile'
 import { advanceBashoHaiku, extinguishBashoBurn } from '../bashoHaiku'
 import { advanceNenPillars, startFirearmReload } from '../nenPillars'
-import { advanceSeiyaku } from '../seiyaku'
+import { advanceSeiyaku, finishLabVow } from '../seiyaku'
 import { advanceZodiacAndHeirUpgrades } from '../zodiacAndHeirUpgrades'
 import { advanceTroupeUpgrades } from '../troupeUpgrades'
 import {
@@ -166,6 +166,7 @@ const CLOSE_FRAME_PIPELINE: readonly ((state: FightState) => FightState)[] = [
   advanceLeorioSonar,
   advanceMusseOwl,
   advanceFurykovProfile,
+  finishLabVow,
   advanceOpponentIntel,
   advanceFightWitnesses,
   advanceRematchVow,

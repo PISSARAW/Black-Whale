@@ -17,6 +17,8 @@ const output = process.env.FIGHT_PERF_OUTPUT ?? '/tmp/black-whale-fighting-perfo
 const duration = Number(process.env.FIGHT_PERF_SECONDS ?? 45)
 const warmup = Number(process.env.FIGHT_PERF_WARMUP ?? 8)
 const profileSeconds = Number(process.env.FIGHT_PERF_PROFILE ?? 0)
+// Linux software rendering can diagnose scene failures but cannot qualify Metal cadence.
+const diagnostic = process.env.FIGHT_PERF_DIAGNOSTIC === '1'
 const headless = process.env.FIGHT_PERF_HEADLESS !== '0'
 const cpuThrottle = Number(process.env.FIGHT_PERF_CPU ?? 1)
 const selected = process.env.FIGHT_PERF_CASES?.split(',')
@@ -72,7 +74,9 @@ const launchBrowser = () =>
       process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ??
       '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     headless,
-    args: ['--use-angle=metal', '--enable-gpu', '--no-proxy-server'],
+    args: diagnostic
+      ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-proxy-server']
+      : ['--use-angle=metal', '--enable-gpu', '--no-proxy-server'],
   })
 let browser = await launchBrowser()
 const errors = [],
@@ -140,7 +144,7 @@ try {
       const cdp = await context.newCDPSession(page)
       await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuThrottle })
     }
-    const powerBefore = fightPerformancePower()
+    const powerBefore = diagnostic ? null : fightPerformancePower()
     await page.evaluate(() => window.fightingPerformance.reset())
     for (let seconds = 0; seconds < duration; seconds += 10) {
       hostLoad.push({ elapsed: seconds, load: os.loadavg(), freeMemory: os.freemem() })
@@ -153,12 +157,12 @@ try {
       ...entry,
       hostLoad,
       cpuThrottle,
-      power: { before: powerBefore, after: fightPerformancePower() },
+      power: { before: powerBefore, after: diagnostic ? null : fightPerformancePower() },
       ...summarize(raw),
     }
     result.budget = fightingPerformanceBudget(result)
     result.budget.checks.measurement =
-      raw.samples.length >= duration * 20 && /Metal Renderer/.test(raw.renderer)
+      !diagnostic && raw.samples.length >= duration * 20 && /Metal Renderer/.test(raw.renderer)
     result.budget.checks.predictionDraws =
       entry.scenario !== 'future' ||
       (result.predictionIntervals.count >= 60 &&
@@ -168,6 +172,7 @@ try {
     result.budget.pass &&=
       result.budget.checks.predictionDraws && result.budget.checks.predictionP99
     result.budget.checks.powerStable =
+      !diagnostic &&
       result.power.before.source === result.power.after.source &&
       result.power.before.lowPowerMode === result.power.after.lowPowerMode
     result.budget.pass &&= result.budget.checks.measurement && result.budget.checks.powerStable
@@ -205,22 +210,33 @@ try {
     profileSeconds,
     suite,
     pass: errors.length === 0 && results.every((entry) => entry.budget.pass),
-    machine: execFileSync(
-      'sysctl',
-      ['hw.model', 'machdep.cpu.brand_string', 'hw.ncpu', 'hw.memsize'],
-      { encoding: 'utf8' },
-    ).trim(),
-    scope:
-      'Production-compiled FightStage, actual engine replay, HUD and effects at 1280x900; arena height 560px. Profile window excluded from cadence samples. Metal; fresh browser process per case; headless flag recorded separately; other workstation load uncontrolled. Not a physical input latency measurement.',
+    diagnostic,
+    machine: diagnostic
+      ? [os.platform(), os.arch(), os.cpus()[0]?.model].join(' ')
+      : execFileSync('sysctl', ['hw.model', 'machdep.cpu.brand_string', 'hw.ncpu', 'hw.memsize'], {
+          encoding: 'utf8',
+        }).trim(),
+    scope: diagnostic
+      ? 'SwiftShader diagnostic only. No hardware cadence or input latency qualification.'
+      : 'Production-compiled FightStage, actual engine replay, HUD and effects at 1280x900; arena height 560px. Profile window excluded from cadence samples. Metal; fresh browser process per case; headless flag recorded separately; other workstation load uncontrolled. Not a physical input latency measurement.',
     results,
     errors,
   }
   await writeFile(path.join(output, 'report.json'), JSON.stringify(report, null, 2))
-  assert.equal(
-    report.pass,
-    true,
-    'Performance budget failed; see report.json (no slow frames were filtered)',
-  )
+  if (diagnostic) {
+    assert.deepEqual(errors, [])
+    for (const result of results) {
+      assert.ok(
+        result.budget.checks.scene && result.budget.checks.samples && !result.failure,
+        result.id,
+      )
+    }
+  } else
+    assert.equal(
+      report.pass,
+      true,
+      'Performance budget failed; see report.json (no slow frames were filtered)',
+    )
 } finally {
   await browser.close()
   await new Promise((resolve, reject) =>

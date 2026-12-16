@@ -1,6 +1,9 @@
 import type { ArenaHatsuEffect, Impact } from '../combat/types'
 import type { HatsuProfile } from '../nen/hatsuRegistry'
 import { HATSU_VISUAL_SIGNATURE_BY_KIND } from '../nen/hatsuRegistry'
+import { audioLevel } from '$lib/audio/output'
+import { currentGraph } from '$lib/audio/steps/graph'
+import { soundedFrom, emissionTarget, type Place } from '$lib/audio/space'
 import { hatsuAudioGraph } from '$lib/audio/ambient'
 
 /** One decaying tone. Named fields: four positional numbers say nothing. */
@@ -9,28 +12,32 @@ interface Pulse {
   duration: number
   gain: number
   type: OscillatorType
+  delay?: number
 }
 
-function pulse({ frequency, duration, gain, type }: Pulse) {
+function pulse({ frequency, duration, gain, type, delay = 0 }: Pulse) {
+  if (!currentGraph() || !audioLevel('effects') || document.hidden) return
   const graph = hatsuAudioGraph()
   if (!graph) return
   const audio = graph.context
+  const at = audio.currentTime + delay
   const oscillator = audio.createOscillator()
   const volume = audio.createGain()
   oscillator.type = type
-  oscillator.frequency.setValueAtTime(frequency, audio.currentTime)
-  oscillator.frequency.exponentialRampToValueAtTime(
-    Math.max(35, frequency * 0.55),
-    audio.currentTime + duration,
-  )
-  volume.gain.setValueAtTime(gain, audio.currentTime)
-  volume.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + duration)
-  oscillator.connect(volume).connect(graph.muffle)
-  oscillator.start()
-  oscillator.stop(audio.currentTime + duration)
+  oscillator.frequency.setValueAtTime(frequency, at)
+  oscillator.frequency.exponentialRampToValueAtTime(Math.max(35, frequency * 0.55), at + duration)
+  volume.gain.setValueAtTime(gain, at)
+  volume.gain.exponentialRampToValueAtTime(0.0001, at + duration)
+  oscillator.connect(volume).connect(emissionTarget(graph))
+  oscillator.start(at)
+  oscillator.stop(at + duration)
 }
 
-export function playArenaImpact(impact: Impact) {
+export function playArenaImpact(impact: Impact, place: Place | null) {
+  if (place) soundedFrom(place, () => impactSound(impact))
+}
+
+function impactSound(impact: Impact) {
   if (impact === 'miss') return
   if (impact === 'blocked')
     return pulse({ frequency: 180, duration: 0.12, gain: 0.025, type: 'triangle' })
@@ -43,7 +50,15 @@ export function playArenaImpact(impact: Impact) {
   })
 }
 
-export function playArenaHatsu(effect: ArenaHatsuEffect, profile?: HatsuProfile | null) {
+export function playArenaHatsu(
+  effect: ArenaHatsuEffect,
+  profile: HatsuProfile | null,
+  place: Place | null,
+) {
+  soundedFrom(place, () => cast(effect, profile))
+}
+
+function cast(effect: ArenaHatsuEffect, profile: HatsuProfile | null) {
   const frequencies: Record<ArenaHatsuEffect, number> = {
     bind: 240,
     impact: 72,
@@ -60,15 +75,24 @@ export function playArenaHatsu(effect: ArenaHatsuEffect, profile?: HatsuProfile 
     })
   const sound = arenaHatsuAudioSignature(profile)
   pulse({ frequency: sound.base, duration: sound.duration, gain: sound.gain, type: sound.wave })
-  window.setTimeout(
-    () =>
-      pulse({
-        frequency: sound.accent,
-        duration: sound.duration * 0.7,
-        gain: 0.025,
-        type: sound.accentWave,
-      }),
-    sound.delay,
+  pulse({
+    frequency: sound.accent,
+    duration: sound.duration * 0.7,
+    gain: 0.025,
+    type: sound.accentWave,
+    delay: sound.delay / 1000,
+  })
+}
+
+export function playAuraChange(mode: 'ten' | 'ren' | 'zetsu', place: Place | null) {
+  const frequency = { ten: 294, ren: 147, zetsu: 587 }[mode]
+  soundedFrom(place, () =>
+    pulse({
+      frequency,
+      duration: mode === 'zetsu' ? 0.12 : 0.35,
+      gain: 0.023,
+      type: mode === 'ren' ? 'triangle' : 'sine',
+    }),
   )
 }
 

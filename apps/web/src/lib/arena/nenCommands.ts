@@ -75,3 +75,24 @@ function koZone(zone: string): BodyZone {
   if (zone === 'hands') return 'arms'
   return zone as BodyZone
 }
+
+export function commandGroup(animation: CommandAnimation | null): string | null {
+  if (!animation) return null
+  if (animation.startsWith('zone-') || animation.startsWith('ryu-')) return 'ryu'
+  if (animation === 'ten' || animation === 'ren' || animation === 'zetsu') return 'mode'
+  return animation
+}
+
+export function commandLabel(
+  animation: CommandAnimation,
+  zones: Record<BodyZone, string>,
+  attackShare: number,
+): string {
+  if (animation.startsWith('zone-')) {
+    const zone = animation.slice(5) as BodyZone
+    return `Ryu · ${zones[zone]}`
+  }
+  if (animation === 'ryu-up') return `Ryu · ${Math.round(attackShare * 100)}% ATK`
+  if (animation === 'ryu-down') return `Ryu · ${Math.round(100 - attackShare * 100)}% DEF`
+  return animation.toUpperCase()
+}

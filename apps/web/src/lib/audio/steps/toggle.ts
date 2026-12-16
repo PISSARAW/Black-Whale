@@ -43,7 +43,7 @@ export function startSteps() {
 }
 
 /** Silences the walk, and forgets which room it was in so returning rebuilds it. */
-export function stopSteps() {
+export function releaseSteps() {
   const held = currentGraph()
   if (held) {
     const context = held.context
@@ -61,6 +61,11 @@ export function stopSteps() {
     }, 1200)
   }
   stepsPlaying.set(false)
+}
+
+/** Only an explicit mute should silence future visits. */
+export function stopSteps() {
+  releaseSteps()
   if (typeof localStorage !== 'undefined') localStorage.setItem(ENABLED_KEY, 'off')
 }
 

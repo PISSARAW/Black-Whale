@@ -6,7 +6,8 @@ export type OnlineCommand =
   | ({ kind: 'queue'; nonce: string } & OnlinePreferences)
   | { kind: 'refresh'; nonce: string }
   | { kind: 'report'; series: string; reason: OnlineReport['reason'] }
-  | { kind: 'tournament-create'; name: string; fighter: FighterId }
+  | { kind: 'broadcast'; match: string; allow: boolean }
+  | { kind: 'tournament-create'; uniquePicks?: boolean; name: string; fighter: FighterId }
   | { kind: 'tournament-join'; id: string; secret: string; fighter: FighterId }
   | { kind: 'tournament-start' | 'tournament-play' | 'tournament-cancel'; id: string }
 const object = (x: unknown): x is Record<string, unknown> =>
@@ -21,12 +22,20 @@ export function readOnlineCommand(value: unknown): OnlineCommand | null {
   if (['probe', 'cancel', 'continue', 'withdraw'].includes(value.kind))
     return keys(value, []) ? (value as OnlineCommand) : null
   if (value.kind === 'queue') return readQueue(value)
+  return readAction(value)
+}
+function readAction(value: Record<string, unknown>): OnlineCommand | null {
   if (value.kind === 'refresh')
     return keys(value, ['nonce']) && text(value.nonce)
       ? { kind: 'refresh', nonce: value.nonce }
       : null
+  if (value.kind === 'broadcast') return readBroadcast(value)
   if (value.kind === 'report') return readReport(value)
   return readTournamentCommand(value)
+}
+function readBroadcast(v: Record<string, unknown>): OnlineCommand | null {
+  if (!keys(v, ['match', 'allow']) || !text(v.match) || typeof v.allow !== 'boolean') return null
+  return { kind: 'broadcast', match: v.match, allow: v.allow }
 }
 function readQueue(v: Record<string, unknown>): OnlineCommand | null {
   if (!keys(v, ['nonce', 'fighter', 'queue', 'maxRtt']) || !text(v.nonce) || !fighter(v.fighter))
@@ -50,9 +59,16 @@ function readTournamentCommand(v: Record<string, unknown>): OnlineCommand | null
   return { kind: v.kind as 'tournament-start' | 'tournament-play' | 'tournament-cancel', id: v.id }
 }
 function readTournamentCreate(v: Record<string, unknown>): OnlineCommand | null {
-  if (!keys(v, ['name', 'fighter']) || !text(v.name) || !fighter(v.fighter)) return null
+  if (v.uniquePicks !== undefined && typeof v.uniquePicks !== 'boolean') return null
+  if (!keys(v, ['name', 'fighter', 'uniquePicks']) || !text(v.name) || !fighter(v.fighter))
+    return null
   if (!v.name.trim() || v.name.trim().length > 40) return null
-  return { kind: 'tournament-create', name: v.name.trim(), fighter: v.fighter }
+  return {
+    kind: 'tournament-create',
+    ...(v.uniquePicks === true && { uniquePicks: true }),
+    name: v.name.trim(),
+    fighter: v.fighter,
+  }
 }
 function readTournamentJoin(v: Record<string, unknown>): OnlineCommand | null {
   if (

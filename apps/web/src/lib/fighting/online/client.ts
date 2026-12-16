@@ -23,6 +23,10 @@ export function rememberOnlineSession(session: PvpSession) {
   if (session.watchHref) sessionStorage.setItem(`clash:watch:${session.matchId}`, session.watchHref)
 }
 const messages: Record<string, [string, string]> = {
+  PICK_TAKEN: [
+    'Ce combattant est déjà inscrit. Choisis-en un autre.',
+    'This fighter is already taken. Pick another.',
+  ],
   READING_LIMIT: [
     'Ce contenu dépasse la limite de lecture d’un participant.',
     'This content is beyond a participant’s reading limit.',

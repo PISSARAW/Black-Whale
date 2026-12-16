@@ -10,6 +10,7 @@ export function addTournament(
     id: string
     secret: string
     profile: OnlinePlayer
+    uniquePicks?: boolean
     name: string
     now: number
     reading?: ReadableFighters
@@ -21,6 +22,7 @@ export function addTournament(
     owner: options.profile.id,
     name: options.name,
     players: [options.profile],
+    ...(options.uniquePicks && { uniquePicks: true }),
     joinHash: inviteHash(options.secret),
     bracket: null,
     ...(options.reading && { readerFighters: { [options.profile.id]: options.reading } }),
@@ -46,6 +48,11 @@ export function joinTournament(
     ),
     'READING_LIMIT',
   )
+  if (tournament.uniquePicks)
+    requireCompetition(
+      !tournament.players.some((p) => p.fighter === options.profile.fighter),
+      'PICK_TAKEN',
+    )
   if (options.reading) (tournament.readerFighters ??= {})[options.profile.id] = options.reading
   tournament.players.push(options.profile)
 }

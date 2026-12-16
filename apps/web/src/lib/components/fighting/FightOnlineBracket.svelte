@@ -1,10 +1,9 @@
 <script lang="ts">
-  import type { OnlineTournament, OnlineSeries } from '$lib/fighting/online/types'
+  import { fighterDefinition } from '$lib/fighting/roster'
+  import type { OnlineTournament, TournamentResult } from '$lib/fighting/online/types'
   export let tournament: Omit<OnlineTournament, 'joinHash'>
-  export let results: Pick<
-    OnlineSeries,
-    'id' | 'tournament' | 'score' | 'status' | 'winner' | 'games'
-  >[] = []
+  export let results: TournamentResult[] = []
+  export let onWatch: ((id: string) => void) | undefined = undefined
   export let language: 'fr' | 'en'
   $: fr = language === 'fr'
   const name = (id: string | null) => tournament.players.find((p) => p.id === id)?.name ?? '—'
@@ -17,6 +16,11 @@
       ? 'Séries au premier à deux matchs gagnés'
       : 'First-to-two match series'}
   </p>
+  {#if tournament.uniquePicks}<p>
+      {fr ? 'Sélection unique' : 'Unique picks'} · {tournament.players
+        .map((p) => p.name + ' (' + fighterDefinition(p.fighter).name + ')')
+        .join(' · ')}
+    </p>{/if}
   {#if tournament.bracket}
     {#if tournament.bracket.champion}<p>
         <strong>{fr ? 'Vainqueur' : 'Winner'} : {name(tournament.bracket.champion)}</strong>
@@ -32,11 +36,20 @@
         ><tbody>
           {#each tournament.bracket.bouts as bout (bout.id)}
             {@const result = results.find(
-              (s) => s.tournament?.bout === bout.id && s.status === 'complete',
+              (s) => s.tournament?.bout === bout.id && s.status !== 'withdrawn',
             )}
             <tr
               ><td>{bout.round + 1}</td><td>{name(bout.seats[0])} / {name(bout.seats[1])}</td><td
                 >{bout.winner ? name(bout.winner) : '—'}
+                {#if result?.status === 'active'}<small
+                    >{fr ? 'Série en cours' : 'Series underway'}</small
+                  >{/if}
+                {#if result?.live && onWatch}
+                  {@const live = result.live}
+                  <button type="button" onclick={() => onWatch?.(live)}
+                    >{fr ? 'Voir en direct' : 'Watch live'}</button
+                  >
+                {/if}
                 {#if bout.automatic}<small>{fr ? 'Exemption' : 'Bye'}</small>{:else if result}<small
                     >{result.score.join(' : ')}{result.games.at(-1)?.reason === 'forfeit'
                       ? fr
@@ -58,6 +71,14 @@
 </section>
 
 <style>
+  button {
+    font: inherit;
+    color: #a6e5dc;
+    background: #14232e;
+    border: 1px solid #526c7b;
+    padding: 0.5rem;
+    cursor: pointer;
+  }
   section {
     min-width: 0;
     border: 1px solid #526c7b;

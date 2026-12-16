@@ -11,6 +11,7 @@
   import type { OnlineCommand } from '$lib/fighting/online/protocol'
   import type { PvpSession } from '$lib/fighting/pvp/types'
   import { onlineRequest, onlineError } from '$lib/fighting/online/client'
+  import FightStandings from './FightStandings.svelte'
   import FightOnlineIdentity from './FightOnlineIdentity.svelte'
   import FightOnlineTournaments from './FightOnlineTournaments.svelte'
   export let endpoint: string
@@ -143,6 +144,7 @@
 <div class="online-service">
   <FightOnlineIdentity {endpoint} {profileEndpoint} {language} onCredential={setCredential} />
   {#if credential}
+    {#if view?.standings}<FightStandings board={view.standings} {language} />{/if}
     <p>
       {fr
         ? 'Deux matchs gagnés remportent la série. Chaque match garde ses manches ordinaires. Aucun bonus de progression ne change les pouvoirs.'
@@ -256,6 +258,37 @@
                 ? 'Match interrompu par le serveur. Le score validé de la série est conservé.'
                 : 'Match interrupted by the server. The verified series score is retained.'}
             </p>{/if}
+          {#if view.broadcast && view.session}
+            {@const match = view.session.matchId}
+            {@const allow = !view.broadcast.allowed}
+            <p>
+              {fr
+                ? 'La diffusion publique du match exige les deux accords. Chaque nouveau match exige un nouvel accord.'
+                : 'Public viewing requires both players to agree for each game.'}
+            </p>
+            {#if view.broadcast.allowed}<p role="status">
+                {view.broadcast.live
+                  ? fr
+                    ? 'Diffusion publique active'
+                    : 'Public broadcast active'
+                  : fr
+                    ? 'Accord adverse en attente'
+                    : 'Waiting for opponent consent'}
+              </p>{/if}
+            <button
+              type="button"
+              disabled={busy}
+              onclick={() => execute({ kind: 'broadcast', match, allow })}
+            >
+              {allow
+                ? fr
+                  ? 'Autoriser la diffusion'
+                  : 'Allow broadcast'
+                : fr
+                  ? 'Retirer mon accord'
+                  : 'Revoke consent'}
+            </button>
+          {/if}
           {#if view.session}<button
               type="button"
               onclick={() => view?.session && onPlay(view.session)}

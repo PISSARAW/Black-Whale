@@ -86,11 +86,20 @@ function tournament(x: unknown): x is OnlineTournament {
   if (!object(x) || !tournamentIdentity(x)) return false
   if (!list(x.players, { limit: 16, check: player }) || !x.players.length) return false
   return (
+    validPicks(x.uniquePicks, x.players) &&
     count(x.createdAt) &&
     unique(x.players.map((p) => p.id)) &&
     x.players.some((p) => p.id === x.owner) &&
-    (x.bracket === null || object(x.bracket)) &&
+    validBracket(x.bracket) &&
     readerFighters(x.readerFighters, x.players)
+  )
+}
+function validBracket(value: unknown) {
+  return value === null || object(value)
+}
+function validPicks(flag: unknown, players: OnlinePlayer[]) {
+  return (
+    flag === undefined || flag === false || (flag === true && unique(players.map((p) => p.fighter)))
   )
 }
 function readerFighters(value: unknown, players: OnlinePlayer[]) {

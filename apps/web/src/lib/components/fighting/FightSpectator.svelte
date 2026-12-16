@@ -12,13 +12,23 @@
   let state: FightState | null = null,
     status = '',
     error = ''
+  function failureMessage() {
+    return !token
+      ? language === 'fr'
+        ? 'Diffusion interrompue.'
+        : 'Broadcast interrupted.'
+      : language === 'fr'
+        ? 'Vue indisponible. Vérifie l’invitation spectateur.'
+        : 'View unavailable. Check the spectator invite.'
+  }
   onMount(() => {
+    const interval = token ? 250 : 500
     let disposed = false,
       timer: ReturnType<typeof setTimeout>
     async function poll() {
       try {
         const response = await fetch(endpoint, {
-          headers: { authorization: `Bearer ${token}` },
+          headers: token ? { authorization: `Bearer ${token}` } : {},
           cache: 'no-store',
           signal: AbortSignal.timeout(4000),
         })
@@ -31,13 +41,14 @@
         status = view.status
         error = ''
       } catch {
-        if (!disposed)
-          error =
-            language === 'fr'
-              ? 'Vue indisponible. Vérifie l’invitation spectateur.'
-              : 'View unavailable. Check the spectator invite.'
+        if (!token) {
+          state = null
+          status = ''
+        }
+        if (!disposed) error = failureMessage()
       }
-      if (!disposed && !['finished', 'abandoned'].includes(status)) timer = setTimeout(poll, 250)
+      if (!disposed && !['finished', 'abandoned'].includes(status))
+        timer = setTimeout(poll, interval)
     }
     void poll()
     return () => {

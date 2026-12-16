@@ -44,17 +44,26 @@ test('Arena audio starts from a gesture and follows a rush into range', async ({
   expect(errors).toEqual([])
 })
 
-test('Arena audio honours a saved mute until the player turns it on', async ({ page }) => {
+test('Arena audio honours a saved mute until the player turns it on', async ({
+  page,
+  isMobile,
+}) => {
   test.slow()
   await page.addInitScript(() => localStorage.setItem('black-whale:tour-sound', 'off'))
   await page.goto('/arena?play=1')
   await page.getByRole('button', { name: 'Enter the arena' }).click()
   const restore = page.getByRole('button', { name: /Hear the walk/ })
   await expect(restore).toHaveAttribute('aria-pressed', 'false', { timeout: 45000 })
-  await restore.click({ timeout: 10000 })
+  if (isMobile) await restore.tap({ timeout: 10000 })
+  else await restore.click({ timeout: 10000 })
   const silence = page.getByRole('button', { name: 'Silence the walk' })
   await expect(silence).toHaveAttribute('aria-pressed', 'true')
-  await silence.click({ timeout: 10000 })
+  const levels = page.getByRole('button', { name: 'Levels', exact: true })
+  await levels.click({ timeout: 10000 })
+  await expect(page.locator('.sound-controls input[type=range]')).toHaveCount(3)
+  await levels.click({ timeout: 10000 })
+  if (isMobile) await silence.tap({ timeout: 10000 })
+  else await silence.click({ timeout: 10000 })
   await expect(restore).toHaveAttribute('aria-pressed', 'false')
   expect(await page.evaluate(() => localStorage.getItem('black-whale:tour-sound'))).toBe('off')
 })

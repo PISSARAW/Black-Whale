@@ -30,7 +30,7 @@
   }
 </script>
 
-<div class="absolute left-3 top-3 flex items-start gap-2">
+<div class="sound-controls absolute left-3 top-3 flex items-start gap-2">
   <button
     type="button"
     onclick={() => toggleSteps()}
@@ -104,3 +104,25 @@
     </div>
   {/if}
 </div>
+
+<style>
+  @media (max-width: 800px) {
+    :global(.arena-world) .sound-controls {
+      top: 6.65rem;
+      left: 0.55rem;
+      z-index: 37;
+    }
+
+    :global(.arena-world) .sound-controls > button {
+      width: 44px;
+      height: 44px;
+    }
+
+    :global(.arena-world) .sound-controls > div {
+      position: absolute;
+      top: 3rem;
+      max-height: calc(100dvh - 14rem);
+      overflow-y: auto;
+    }
+  }
+</style>

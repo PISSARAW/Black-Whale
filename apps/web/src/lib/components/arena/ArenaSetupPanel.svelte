@@ -232,6 +232,10 @@
     cursor: pointer;
   }
 
+  .arena-setup:not([open]) {
+    width: 3.1rem;
+  }
+
   details:not([open]) summary {
     width: 3.1rem;
     margin-left: auto;

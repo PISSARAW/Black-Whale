@@ -15,6 +15,7 @@ import { attackData } from './frameData'
 import { restrictedChainAura, dolphinActor } from './kurapika'
 import {
   applyAdvancedNen,
+  selectedNenZone,
   advancedAuraDrain,
   SHU_BODY_SHARE,
   weaponUsesShu,
@@ -82,7 +83,7 @@ export function applyAuraContext(fighter: ArcadeFighter, input: FightInput): Arc
 
   const committed = defensiveKo(fighter, input)
   if (committed) return committed
-  if (fighter.defensiveKo) fighter = { ...fighter, defensiveKo: undefined }
+  if (fighter.defensiveKo) fighter = { ...fighter, defensiveKo: undefined, nenTransfer: undefined }
   return applyAdvancedNen(heldAuraContext(fighter, input), input)
 }
 
@@ -100,7 +101,16 @@ function heldAuraContext(fighter: ArcadeFighter, input: FightInput): ArcadeFight
     const ten = withAction(fighter, { type: 'TEN' })
     return withAction(ten, { type: 'GYO', on: true })
   }
-  return withAction(fighter, { type: 'REN' })
+  return manualRen(fighter, input)
+}
+
+// Re-entering Ren clears Ryu. Keep the actual outgoing shares for the next focus.
+function manualRen(fighter: ArcadeFighter, input: FightInput): ArcadeFighter {
+  const next = withAction(fighter, { type: 'REN' })
+  if (!selectedNenZone(input) || fighter.nen.mode !== 'ren' || fighter.nen.on) return next
+  const shares = currentAuraShares(fighter)
+  if (!shares || !(fighter.nen.ko || hasRyu(fighter))) return next
+  return { ...next, nen: { ...next.nen, ryu: shares } }
 }
 
 function holdsRyu(fighter: ArcadeFighter): boolean {

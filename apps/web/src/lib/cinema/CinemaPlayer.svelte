@@ -36,11 +36,11 @@
     controls
     playsinline
     preload="none"
+    src={filmTrailer(film) + (start ? '#t=' + start : '')}
     {poster}
     width={film.trailer.width}
     height={film.trailer.height}
   >
-    <source src={filmTrailer(film) + (start ? '#t=' + start : '')} type="video/mp4" />
     {#each film.trailer.captions ?? [] as locale (locale)}
       <track
         kind="captions"

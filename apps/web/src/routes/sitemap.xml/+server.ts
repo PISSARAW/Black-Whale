@@ -95,6 +95,8 @@ const staticRoutes: SitemapEntry[] = [
   { path: '/tour/sources', changefreq: 'monthly', priority: '0.6', lastmod: EDITORIAL_LASTMOD },
   { path: '/tour/morena', changefreq: 'monthly', priority: '0.6', lastmod: EDITORIAL_LASTMOD },
   { path: '/characters', changefreq: 'weekly', priority: '0.9', lastmod: CHARACTER_LASTMOD },
+  { path: '/recap', changefreq: 'weekly', priority: '0.7' },
+  { path: '/timeline/parallel', changefreq: 'weekly', priority: '0.7' },
   { path: '/timeline', changefreq: 'weekly', priority: '0.8', lastmod: EVENT_LASTMOD },
   ...(PUBLIC_FEATURES.perspectives
     ? [{ path: '/perspectives', changefreq: 'weekly', priority: '0.8', lastmod: CHARACTER_LASTMOD }]
@@ -105,7 +107,9 @@ const staticRoutes: SitemapEntry[] = [
   { path: '/nen-archive', changefreq: 'monthly', priority: '0.6' },
   { path: '/fighting', changefreq: 'monthly', priority: '0.6' },
   { path: '/arena', changefreq: 'monthly', priority: '0.6' },
+  { path: '/infiltration', changefreq: 'monthly', priority: '0.6' },
   { path: '/reconstruction', changefreq: 'monthly', priority: '0.6' },
+  { path: '/reconstruction/v3', changefreq: 'monthly', priority: '0.6' },
   ...(PUBLIC_FEATURES.compare
     ? [{ path: '/compare', changefreq: 'monthly', priority: '0.6', lastmod: CHARACTER_LASTMOD }]
     : []),

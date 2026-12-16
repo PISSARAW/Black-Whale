@@ -15,6 +15,11 @@ describe('discovery documents', () => {
     for (const path of [
       ...Object.values(warPages).map((page) => page.path),
       '/greed-island',
+      '/recap',
+      '/timeline/parallel',
+      '/infiltration',
+      '/reconstruction/v3',
+      '/theories/backtest',
       ...comparisons.map(comparisonPath),
       '/clash',
       '/nen-simulator',

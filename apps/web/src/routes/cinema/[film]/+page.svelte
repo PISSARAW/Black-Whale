@@ -30,19 +30,23 @@
   )
 </script>
 
+{#snippet filmMeta()}
+  <p class="cinema-film-meta">
+    {local.genre}{#if chaptersLabel(film, $locale)}
+      · {chaptersLabel(film, $locale)}{/if}
+  </p>
+{/snippet}
+
 <VideoSeo {sheet} transcript={data.transcript} {film} video={primary} path={filmPath(film)} />
 
-<div class="cinema-container cinema-detail">
+<div class="cinema-container cinema-detail" class:cinema-watch-page={Boolean(primary && metadata)}>
   <a class="cinema-text-link" href={$link('/cinema')}>← {copy.back}</a>
   <header class="cinema-detail-title">
     <p class="cinema-kicker">
       {primary ? (full ? copy[film.format ?? 'film'] : copy.trailer) : copy.project}
     </p>
     <h1>{local.title}</h1>
-    <p class="cinema-film-meta">
-      {local.genre}{#if chaptersLabel(film, $locale)}
-        · {chaptersLabel(film, $locale)}{/if}
-    </p>
+    {#if !primary}{@render filmMeta()}{/if}
   </header>
 
   {#if primary && metadata}
@@ -55,6 +59,7 @@
         poster={filmPoster(film)}
       />
     </div>
+    {@render filmMeta()}
     {#if data.hasTrailer}
       <a id="trailer" class="cinema-button" href={$link(trailerPath(film))}>{copy.watchTrailer} →</a
       >

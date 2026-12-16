@@ -1,10 +1,16 @@
 <script lang="ts">
+  import Seo from '$lib/components/Seo.svelte'
   import { link, locale } from '$lib/i18n'
   import type { PageData } from './$types'
   import '../community.css'
   let { data }: { data: PageData } = $props()
   const fr = $derived($locale === 'fr')
   const title = $derived(fr ? 'Fiabilité des prédictions' : 'Prediction reliability')
+  const description = $derived(
+    fr
+      ? 'Compare les scores des théories de fans sur la guerre de succession de Hunter × Hunter aux révélations du manga, chapitre par chapitre.'
+      : 'Compare fan theory scores for the Hunter × Hunter Succession War with later manga outcomes, chapter by chapter.',
+  )
   const format = $derived(new Intl.NumberFormat($locale, { maximumFractionDigits: 4 }))
   function number(value: number | null) {
     return value === null ? '—' : format.format(value)
@@ -14,7 +20,7 @@
   }
 </script>
 
-<svelte:head><title>{title} · Explore Black Whale</title></svelte:head>
+<Seo canonicalPath="/theories/backtest" {title} {description} />
 {#snippet results(metric: PageData['frozen'], recorded: boolean)}
   {#if metric.count}
     <p>

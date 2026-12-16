@@ -23,15 +23,15 @@
 </script>
 
 <VideoSeo {sheet} transcript={data.transcript} {film} {video} path={trailerPath(film)} />
-<div class="cinema-container cinema-detail">
+<div class="cinema-container cinema-detail cinema-watch-page">
   <a class="cinema-text-link" href={$link('/cinema')}>← {copy.back}</a>
   <header class="cinema-detail-title">
     <h1>{metadata.name}</h1>
-    <p class="cinema-film-meta">{film.copy[$locale].genre}</p>
   </header>
   <div id="watch">
     <CinemaPlayer {film} {video} {start} title={metadata.name} poster={filmPoster(film)} />
   </div>
+  <p class="cinema-film-meta">{film.copy[$locale].genre}</p>
   <a class="cinema-button" href={$link(filmPath(film))}>{copy.watchFilm} →</a>
   {#if video.kind === 'youtube'}
     <a class="cinema-text-link cinema-watch-link" href={youtubeWatch(video.video.id, start)}

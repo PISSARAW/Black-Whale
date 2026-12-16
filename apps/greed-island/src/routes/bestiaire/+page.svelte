@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Metadata from '$lib/discovery/Metadata.svelte'
   import './bestiary.css'
   import { base } from '$app/paths'
   import { onMount } from 'svelte'
@@ -213,13 +214,12 @@
   }
 </script>
 
-<svelte:head>
-  <title>Bestiaire de Greed Island</title>
-  <meta
-    name="description"
-    content="Créatures de Greed Island en 3D, comportements observés et créations sonores."
-  />
-</svelte:head>
+<Metadata
+  path="/bestiaire"
+  title="Bestiaire de Greed Island"
+  description="Découvrez les créatures de Greed Island en 3D, leurs comportements et les sons recréés pour le jeu de fans Hunter × Hunter."
+  kind="CollectionPage"
+/>
 
 <main class="bestiary">
   <header>

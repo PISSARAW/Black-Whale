@@ -46,6 +46,22 @@ export function createFightImpactScene(options: {
     size: number
     ring: boolean
   }> = []
+  const light = new THREE.PointLight(0xffdb9c, 0, 2.4)
+  light.name = 'fight-impact-light'
+  let litAt = -Infinity
+  function illuminate(origin: Three.Vector3, now: number, rank: number) {
+    if (rank < 2 || comfort().graphics === 'performance') return
+    light.position.copy(origin)
+    light.position.z += 0.45
+    litAt = now
+    light.intensity = rank === 3 ? 0.85 : 0.45
+    light.userData.peak = light.intensity
+    scene.add(light)
+  }
+  function limitParticles() {
+    const budget = comfort().graphics === 'performance' ? 12 : 28
+    while (sparks.length > budget) scene.remove(sparks.shift()!.mesh)
+  }
   let last = options.initial.impact?.sequence ?? 0
   let lastClash = options.initial.attackClash?.sequence ?? 0
   const shake = createCombatImpactShake()
@@ -54,6 +70,7 @@ export function createFightImpactScene(options: {
   function clearParticles() {
     for (const spark of sparks) scene.remove(spark.mesh)
     sparks.length = 0
+    scene.remove(light)
   }
   function observe(state: FightState) {
     const changed = round !== state.roundNumber
@@ -117,8 +134,10 @@ export function createFightImpactScene(options: {
         ring: true,
       })
     }
-    for (let i = 0; i < punctuation.rays; i++) {
-      const spread = punctuation.rays <= 1 ? 0 : i / (punctuation.rays - 1) - 0.5
+    const rays =
+      comfort().graphics === 'performance' ? Math.min(3, punctuation.rays) : punctuation.rays
+    for (let i = 0; i < rays; i++) {
+      const spread = rays <= 1 ? 0 : i / (rays - 1) - 0.5
       const angle =
         spread * Math.PI * 1.15 + (punctuation.direction * options.facing < 0 ? Math.PI : 0)
       const mesh = new THREE.Mesh(shapes.ray, materials[style])
@@ -144,13 +163,14 @@ export function createFightImpactScene(options: {
     emit(state: FightState, now: number) {
       observe(state)
       emitClash(state, now)
+      limitParticles()
       const impact = state.impact
       if (!impact || impact.sequence === last) return
       last = impact.sequence
       const style = fightContactStyle(impact)
       if (style === 'evaded') return
       const { id, facing, attack } = state[impact.attacker]
-      const moveId = attack?.moveId
+      const moveId = impact.concealed ? undefined : attack?.moveId
       const profile = comfortableImpact({
         impact,
         attacker: id,
@@ -162,7 +182,7 @@ export function createFightImpactScene(options: {
       if (!profile.sparks) return
       const origin = contactOrigin(THREE, { state, impact, figureOf: options.figureOf })
       const speed = style === 'parry' ? 0 : profile.sparkSpeed
-      const count = style === 'parry' ? 1 : profile.sparks
+      const count = style === 'parry' ? 1 : Math.min(profile.sparks, 2 + punctuation.rank * 3)
       for (let i = 0; i < count; i++) {
         const angle = (i / count) * Math.PI * 2
         const mesh = new THREE.Mesh(shapes[style], materials[style])
@@ -187,9 +207,16 @@ export function createFightImpactScene(options: {
         profile,
         facing,
       })
+      limitParticles()
+      illuminate(origin, now, punctuation.rank)
     },
     animate(now: number) {
       if (!comfort().flashes) return clearParticles()
+      if (light.parent) {
+        const decay = Math.max(0, 1 - Math.max(0, now - litAt) / 95)
+        light.intensity = light.userData.peak * decay ** 2
+        if (!decay) scene.remove(light)
+      }
       for (let i = sparks.length - 1; i >= 0; i--) {
         const spark = sparks[i],
           age = Math.max(0, now - spark.born)

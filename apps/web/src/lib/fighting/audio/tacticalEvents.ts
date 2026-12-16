@@ -6,6 +6,11 @@ import type { ArcadeFighter, FightSide, FightState } from '../types'
 import type { FightSoundEvent } from './events'
 
 export type TacticalSoundKind =
+  | 'cover-hit'
+  | 'cover-break'
+  | 'tether-pull'
+  | 'tether-release'
+  | 'assist-relay'
   | 'burst'
   | 'ko-clash'
   | 'breach'
@@ -60,7 +65,8 @@ function assistSounds({ before, after }: StateChange, side: FightSide, viewer: F
     events.push({ kind, side, x, source: slot.fighter.id })
   const phase = assistPhaseSound(old, slot, after[side].health)
   if (phase) add(phase)
-  if (assistDelivered(old, slot)) add('assist-action')
+  const action = assistCue(old, slot)
+  if (action) add(action)
   if (side === viewer && becameAssistReady(old, slot)) add('assist-ready', 50)
   return events
 }
@@ -128,4 +134,8 @@ function refused({ before, after }: StateChange, side: FightSide) {
     feedback?.outcome === 'refused' &&
     feedback.sequence !== before.commandFeedback?.[side]?.sequence
   )
+}
+
+function assistCue(old: KameoSlot, slot: KameoSlot) {
+  if (assistDelivered(old, slot)) return slot.relay ? 'assist-relay' : 'assist-action'
 }

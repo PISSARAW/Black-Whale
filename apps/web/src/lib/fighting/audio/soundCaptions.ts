@@ -12,6 +12,10 @@ export interface SoundCaption {
 }
 
 const SIGNALS: Partial<Record<FightSoundKind, readonly [string, string]>> = {
+  'cover-break': ['Couverture détruite', 'Cover destroyed'],
+  'tether-pull': ['Lien sous tension', 'Tether taut'],
+  'tether-release': ['Lien rompu', 'Tether released'],
+  'assist-relay': ['Relais confirmé', 'Relay confirmed'],
   burst: ['Burst', 'Burst'],
   'ko-clash': ['Choc de Ko', 'Ko clash'],
   breach: ['Mur brisé', 'Wall broken'],

@@ -17,7 +17,6 @@ export function characterSoundEvents(
     ...bookEvents(before, after, side),
     ...guardEvents(before, after, side),
     ...effectEvents(before, after, side),
-    ...gumEvents(before, after, side),
     ...chargeEvents(before, after, side),
   ]
 }
@@ -86,21 +85,6 @@ function bodyEvents(before: FightState, after: FightState, side: FightSide): Fig
       ...fighterEvent(fighter, side, kind),
       value: kind === 'sun' ? fighter.hatsuEffects.painPacker?.sun?.radius : Number(Boolean(now)),
     }))
-}
-
-function gumEvents(before: FightState, after: FightState, side: FightSide): FightSoundEvent[] {
-  const events: FightSoundEvent[] = []
-  if (before.bungeeGum !== after.bungeeGum && after.bungeeGum?.owner === side) {
-    const changed =
-      before.bungeeGum?.retracting !== after.bungeeGum.retracting ||
-      before.bungeeGum?.rebounding !== after.bungeeGum.rebounding
-    if (!before.bungeeGum || changed)
-      events.push({
-        ...fighterEvent(after[side], side, 'gum'),
-        value: Number(after.bungeeGum.retracting),
-      })
-  }
-  return events
 }
 
 function chargeEvents(before: FightState, after: FightState, side: FightSide): FightSoundEvent[] {

@@ -1,3 +1,4 @@
+import { createTrapZone } from './trapZone'
 import { fightWorldY } from '../fightCoordinates'
 import { fightFigureKey } from '../fighterFigure'
 import { FIGHT_MODEL_POSES } from '../sceneMotion'
@@ -78,6 +79,7 @@ function kameoPose(slot: KameoSlot): FighterPose | 'fallen' {
 /** Draws each camp's kameo body beside the duel, with the visit likeness of its character. */
 export function createKameoScene(options: ProjectionSceneOptions) {
   const held = new Map<FightSide, HeldModel>()
+  const zones = createTrapZone(options)
   function modelFor(side: FightSide, slot: KameoSlot): Model {
     const current = held.get(side)
     const key = fightFigureKey(slot.fighter)
@@ -95,6 +97,7 @@ export function createKameoScene(options: ProjectionSceneOptions) {
   }
   return {
     sync(state: FightState, seconds: number) {
+      zones.sync(state)
       held.forEach(({ model }) => (model.root.visible = false))
       for (const side of ['player', 'opponent'] as const) {
         const slot = state.kameos?.[side]
@@ -115,6 +118,7 @@ export function createKameoScene(options: ProjectionSceneOptions) {
       }
     },
     dispose() {
+      zones.dispose()
       held.forEach(({ model }) => remove(model))
       held.clear()
     },

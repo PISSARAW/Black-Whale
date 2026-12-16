@@ -8,6 +8,7 @@ const CHANNELS: Partial<Record<FightSoundKind, Channel>> = {
   stage: 'music',
   clock: 'tension',
   watch: 'tension',
+  exertion: 'voices',
   windup: 'voices',
   wakeup: 'voices',
   step: 'movement',
@@ -46,6 +47,9 @@ const CHANNELS: Partial<Record<FightSoundKind, Channel>> = {
 }
 const DECISIVE = new Set<FightSoundKind>(['finish', 'burst', 'ko-clash', 'breach', 'throw-tech'])
 const FOREGROUND = new Set<FightSoundKind>([
+  'cover-break',
+  'assist-relay',
+  'tether-release',
   'start',
   'impact',
   'assist-entry',

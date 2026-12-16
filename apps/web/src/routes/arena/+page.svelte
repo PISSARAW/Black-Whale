@@ -9,7 +9,8 @@
   import ArenaV3Panel from '$lib/components/arena/ArenaV3Panel.svelte'
   import ArenaHatsuFx from '$lib/components/arena/ArenaHatsuFx.svelte'
   import ArenaOpponentStatus from './ArenaOpponentStatus.svelte'
-  import { recordSighting, type Finding, type Sighting } from '$lib/arena/intel'
+  import type { Sighting } from '$lib/arena/intel'
+  import { emptyNotebook, observe } from '$lib/arena/notebook'
   import ArenaTools from './ArenaTools.svelte'
   import {
     CAMERA_KEY,
@@ -67,7 +68,7 @@
   import type { ArenaReplay } from '$lib/arena/replay/types'
   import { serializeReplay } from '$lib/arena/replay/codec'
   import { replayFromUrl } from '$lib/arena/replay/share'
-  import { eventsFromReplay, playReplay } from '$lib/arena/replay/player'
+  import { eventsFromReplay, replayWithNotebook } from '$lib/arena/replay/player'
   import { forkReplayAtTick } from '$lib/arena/replay/branch'
   import { replayArenaHref } from '$lib/arena/replay/navigation'
   import { auraPercent } from '$lib/arena/controls'
@@ -166,9 +167,9 @@
 
   const soundtrack = new ArenaSoundtrack()
   let game = $state.raw(freshGame())
-  let notes = $state.raw<Finding[]>([])
+  let book = $state.raw(emptyNotebook())
   function onSighting(sighting: Sighting) {
-    notes = recordSighting(notes, sighting)
+    book = observe(book, sighting)
     if (audibleOpponent) playArenaHatsu('impact', null, audibleOpponent)
   }
   let started = $state(false)
@@ -824,7 +825,7 @@
   }
 
   function restart() {
-    notes = []
+    book = emptyNotebook()
     game = freshGame(replayMatch())
     if (persistentSector) game = restoreArenaSector(game, sectorSnapshot)
     if (sourceHandoff) game = applyArenaHandoff(game, sourceHandoff)
@@ -861,7 +862,7 @@
   function resumeReplay(tick: number) {
     if (!lastReplay) return
     const branch = forkReplayAtTick(lastReplay, tick)
-    notes = []
+    book = branch.book
     game = branch.state
     cancelRush()
     recorder = branch.recorder
@@ -1001,7 +1002,9 @@
         return
       }
       lastReplay = sharedReplay
-      game = playReplay(sharedReplay).state
+      const restored = replayWithNotebook(sharedReplay)
+      book = restored.book
+      game = restored.state
       agreed = game.player.position
       position = game.player.position
       opponentDoctrine = sharedReplay.doctrine
@@ -1267,7 +1270,7 @@
 
   {#if game.outcome === 'playing'}
     <ArenaTools
-      {notes}
+      bind:book
       panel={arenaPanel}
       {clashKey}
       activeGroup={commandGroup(commandAnimation)}
@@ -1475,14 +1478,7 @@
 
   {#if game.outcome !== 'playing'}
     <div class="verdict">
-      <ArenaResult {game} {restart} />
-      <div class="match-report">
-        <b>{gradeArena(stats, game.outcome === 'won', game.player.aura)}</b>
-        <span>{stats.hits}/{stats.attacks} {$t.arena.ui.hits}</span>
-        <span>{stats.blocks} {$t.arena.ui.blocks}</span>
-        <span>{stats.hatsu} Hatsu</span>
-        {#if bestGrade}<small>BEST · {bestGrade}</small>{/if}
-      </div>
+      <ArenaResult {game} {restart} {book} {stats} {bestGrade} />
       {#if persistentSector && sectorSnapshot.lastResolution}
         <section class="sector-resolution" data-resolution={sectorSnapshot.lastResolution}>
           <strong>{sectorResolutionLabel()}</strong>

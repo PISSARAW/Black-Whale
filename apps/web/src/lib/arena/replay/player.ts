@@ -1,4 +1,6 @@
 import { combatReducer } from '../../combat/reducer'
+import { emptyNotebook, observe } from '../notebook'
+import type { Sighting } from '../intel'
 import { advanceArena } from '../ai'
 import { stateChecksum } from './checksum'
 import type { ArenaReplay, ReplayResult } from './types'
@@ -22,13 +24,27 @@ export interface ArenaReplayFrame {
 
 /** One deterministic pass for diagnostics; unlike repeated seeks, this stays linear in replay length. */
 export function scanReplayFrames(replay: ArenaReplay, visit: (frame: ArenaReplayFrame) => void) {
-  return reconstructReplay(replay, replay.ticks, visit)
+  return reconstructReplay(replay, replay.ticks, { visit })
+}
+
+/** Rebuild the player's evidence only up to the requested tick. Guesses stay local. */
+export function replayWithNotebook(replay: ArenaReplay, tick = replay.ticks) {
+  let book = emptyNotebook()
+  const state = reconstructReplay(replay, tick, {
+    onSighting: (sighting) => {
+      book = observe(book, sighting)
+    },
+  })
+  return { state, book }
 }
 
 function reconstructReplay(
   replay: ArenaReplay,
   requestedTick: number,
-  visit?: (frame: ArenaReplayFrame) => void,
+  {
+    visit,
+    onSighting,
+  }: { visit?: (frame: ArenaReplayFrame) => void; onSighting?: (sighting: Sighting) => void } = {},
 ) {
   let state = replay.initialState
     ? structuredClone(replay.initialState)
@@ -50,6 +66,7 @@ function reconstructReplay(
     const before = state
     applyCommandsAt(tick)
     state = advanceArena(state, 1 / replay.tickRate, {
+      onSighting,
       doctrine: replay.doctrine,
       difficulty: replay.difficulty,
       fighterId: replay.match.opponentFighterId,

@@ -1,11 +1,11 @@
-import { stateAtTick } from './player'
+import { replayWithNotebook } from './player'
 import { ArenaRecorder } from './recorder'
 import type { ArenaReplay } from './types'
 import { countArenaAction, type ArenaActionCounts } from '../match'
 
 export function forkReplayAtTick(replay: ArenaReplay, requestedTick: number) {
   const tick = Math.max(0, Math.min(replay.ticks, Math.floor(requestedTick)))
-  const state = stateAtTick(replay, tick)
+  const { state, book } = replayWithNotebook(replay, tick)
   const commands = replay.commands.filter((command) => command.tick < tick)
   const actions = commands.reduce<ArenaActionCounts>(
     (counts, command) => countArenaAction(counts, command.action),
@@ -13,6 +13,7 @@ export function forkReplayAtTick(replay: ArenaReplay, requestedTick: number) {
   )
   return {
     tick,
+    book,
     state,
     actions,
     recorder: new ArenaRecorder({

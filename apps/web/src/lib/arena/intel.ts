@@ -65,6 +65,7 @@ export function observeDecision(before: CombatState, after: CombatState): Sighti
 
 export interface Finding extends Sighting {
   count: number
+  closeCasts: number
   interval: number | null
   reach: number | null
 }
@@ -77,6 +78,7 @@ export function recordSighting(notes: Finding[], sighting: Sighting): Finding[] 
   const finding = {
     ...sighting,
     count: (previous?.count ?? 0) + 1,
+    closeCasts: closeCount(previous, sighting),
     interval: previous ? sighting.at - previous.at : null,
     reach: sighting.hit ? Math.max(reach ?? 0, sighting.gap) : reach,
     ...measures(sighting, previous),
@@ -88,4 +90,8 @@ export function recordSighting(notes: Finding[], sighting: Sighting): Finding[] 
 function measures(sighting: Sighting, previous?: Finding) {
   const sample = sighting.cost === null && previous ? previous : sighting
   return { cost: sample.cost, duration: sample.duration, recovery: sample.recovery }
+}
+
+function closeCount(previous: Finding | undefined, sighting: Sighting) {
+  return (previous?.closeCasts ?? 0) + Number(sighting.gap <= STRIKE_RANGE)
 }

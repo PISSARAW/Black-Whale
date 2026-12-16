@@ -23,6 +23,7 @@ export function stateChecksum(state: CombatState): string {
     lastHatsuBySide: state.lastHatsuBySide,
     environment: state.environment,
     opponentMemory: state.opponentMemory,
+    tactics: state.tactics,
   })
   let hash = 0x811c9dc5
   for (let index = 0; index < stable.length; index += 1) {

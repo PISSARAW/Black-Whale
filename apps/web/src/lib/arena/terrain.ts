@@ -52,7 +52,7 @@ export interface CombatTerrain {
 }
 
 /** The first arena is selected from the ship; no geometry is authored here. */
-export function buildCombatTerrain(spaceId = BANQUET_HALL_ID): CombatTerrain {
+export function buildCombatTerrain(spaceId = BANQUET_HALL_ID, quickPlay = false): CombatTerrain {
   const ship = theShip()
   const space = ship.spaces.get(spaceId)
   if (!space) throw new Error(`Combat terrain ${spaceId} is not in the blueprint`)
@@ -68,7 +68,7 @@ export function buildCombatTerrain(spaceId = BANQUET_HALL_ID): CombatTerrain {
     ...structures.flatMap(structureWalls),
     ...boundaryWalls(space.id, space.footprint),
   ]
-  const spawns = spawnPair(space.footprint, walls)
+  const spawns = spawnPair(space.footprint, walls, quickPlay ? 5 : OPENING_DISTANCE)
   return {
     id: space.id,
     tierId: space.tierId,
@@ -123,7 +123,11 @@ export function arenaTerrainId(value: string | null | undefined): ArenaTerrainId
     : BANQUET_HALL_ID
 }
 
-function spawnPair(footprint: Polygon, walls: WallSegment[]): readonly [Vec2, Vec2] {
+function spawnPair(
+  footprint: Polygon,
+  walls: WallSegment[],
+  opening: number,
+): readonly [Vec2, Vec2] {
   const candidates = clearPoints(footprint, walls)
   if (candidates.length < 2) throw new Error('Combat terrain has fewer than two clear spawn points')
 
@@ -133,10 +137,10 @@ function spawnPair(footprint: Polygon, walls: WallSegment[]): readonly [Vec2, Ve
   const openings = candidates
     .filter((point) => point !== first)
     .map((point) => ({ point, gap: distance(first, point) }))
-    .sort((a, b) => Math.abs(a.gap - OPENING_DISTANCE) - Math.abs(b.gap - OPENING_DISTANCE))
+    .sort((a, b) => Math.abs(a.gap - opening) - Math.abs(b.gap - opening))
   const second =
     openings.find(({ point, gap }) => {
-      if (gap < 8 || !lineOfSightClear(walls, first, point)) return false
+      if (gap < Math.min(opening, 8) || !lineOfSightClear(walls, first, point)) return false
       const walked = resolveMovement(first, point, {
         walls: wallsNear(walls, first, gap + 1),
         radius: 0.45,

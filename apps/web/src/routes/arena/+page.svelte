@@ -19,6 +19,7 @@
     cameraSettings,
     duelStride,
   } from '$lib/arena/drive'
+  import ArenaRematch from './ArenaRematch.svelte'
   import ArenaResult from './ArenaResult.svelte'
   import ArenaBriefing from '$lib/components/arena/ArenaBriefing.svelte'
   import ArenaSetupPanel from '$lib/components/arena/ArenaSetupPanel.svelte'
@@ -28,27 +29,20 @@
   import ArenaNenDock from '$lib/components/arena/ArenaNenDock.svelte'
   import ArenaGyoSight from '$lib/components/arena/ArenaGyoSight.svelte'
   import ArenaDuelPresence from '$lib/components/arena/ArenaDuelPresence.svelte'
-  import ArenaTrainingFeedback from '$lib/components/arena/ArenaTrainingFeedback.svelte'
+  import ArenaFootwork from './ArenaFootwork.svelte'
+  import ArenaScore from './ArenaScore.svelte'
+  import ArenaGoal from './ArenaGoal.svelte'
+  import ArenaRecovery from './ArenaRecovery.svelte'
+  import { ViewGuard } from '$lib/arena/viewGuard.svelte'
   import ArenaSkillHunterBook from '$lib/components/arena/ArenaSkillHunterBook.svelte'
   import ArenaWoundStatus from '$lib/components/arena/ArenaWoundStatus.svelte'
-  import {
-    advanceArena,
-    OPPONENT_DOCTRINES,
-    type ArenaDifficulty,
-    type OpponentDoctrine,
-  } from '$lib/arena/ai'
+  import { advanceArena, type ArenaDifficulty, type OpponentDoctrine } from '$lib/arena/ai'
   import { arenaHatsuEffect, worksInArena } from '$lib/arena/hatsu'
   import { arenaDefinition } from '$lib/arena/hatsu/contract'
   import { zoneFromPitch } from '$lib/arena/targeting'
   import { ArenaSoundtrack, enterArenaSound } from '$lib/arena/soundtrack'
   import { playArenaHatsu, playArenaImpact, playArenaTechnique } from '$lib/arena/audio'
-  import {
-    difficultyLabel,
-    EMPTY_STATS,
-    gradeArena,
-    recordEvent,
-    type ArenaStats,
-  } from '$lib/arena/progression'
+  import { EMPTY_STATS, gradeArena, recordEvent, type ArenaStats } from '$lib/arena/progression'
   import { WAREHOUSE_SECTOR_ID, buildCombatTerrain } from '$lib/arena/terrain'
   import {
     ARENA_SECTOR_STORAGE_KEY,
@@ -138,7 +132,7 @@
   import { arenaSelfBody } from '$lib/arena/selfBody'
   import { arenaOpponentActor } from '$lib/arena/combatActors'
   import { arenaDuelPresence } from '$lib/arena/duelPresence'
-  import { advanceArenaLesson, ARENA_LESSON_COUNT } from '$lib/arena/training'
+  import { advanceArenaLesson } from '$lib/arena/training'
   import { arenaJumpAction } from '$lib/arena/jump'
   import {
     arenaFootworkAvailable,
@@ -160,7 +154,7 @@
 
   const DT = 1 / 60
   const ship = theShip()
-  const terrain = untrack(() => buildCombatTerrain(data.terrainId))
+  const terrain = untrack(() => buildCombatTerrain(data.terrainId, data.quickPlay))
   const persistentSector = terrain.id === WAREHOUSE_SECTOR_ID
   let plan = $state(ship.plans.get(terrain.tierId)!)
   let ground = $derived(floorOf(terrain.space, plan.tier))
@@ -173,7 +167,7 @@
     if (audibleOpponent) playArenaHatsu('impact', null, audibleOpponent)
   }
   let started = $state(false)
-  let briefingOpen = $state(true)
+  let briefingOpen = $state(untrack(() => !data.quickPlay))
   let manualOpen = $state(false)
   type ArenaPanel = 'map' | 'status' | 'ryu' | 'keys' | 'match' | 'camera'
   let arenaPanel = $state<ArenaPanel | null>(null)
@@ -182,8 +176,7 @@
   let lookPitch = $state(0)
   let aimedSolidAt = $state<Structure | null>(null)
   let currentSpace = $state<Space | null>(null)
-  let engaged = $state(false)
-  let touch = $state(false)
+  const view = new ViewGuard()
   let tierId = $state(terrain.tierId)
   let sectorSnapshot = $state(createArenaSectorSnapshot())
 
@@ -215,7 +208,6 @@
   let frame = 0
   let owed = 0
   let last = 0
-  let eventVisible = $derived(game.lastEvent && game.clock - game.lastEvent.at < 1.8)
   let commandAnimation = $state<CommandAnimation | null>(null)
   let camera = $state({ ...CAMERA_DEFAULTS })
   const heldDirection = createHeldDirection()
@@ -461,8 +453,12 @@
   }
 
   function send(action: CombatAction): boolean {
-    if (briefingOpen || manualOpen || arenaPanel || game.outcome !== 'playing') return false
-    if (action.type !== 'FACE') started = true
+    if (view.problem || briefingOpen || manualOpen || arenaPanel || game.outcome !== 'playing')
+      return false
+    if (!started && action.type !== 'FACE') {
+      started = true
+      if (data.quickPlay) enterArenaSound()
+    }
     const previousGame = game
     const previous = game.lastEvent
     const reduced = combatReducer(game, action)
@@ -572,8 +568,10 @@
   }
 
   function rush(): boolean {
-    if (briefingOpen || manualOpen || arenaPanel || !rushAvailable || rushTime > 0) return false
+    if (view.problem || briefingOpen || manualOpen || arenaPanel || !rushAvailable || rushTime > 0)
+      return false
     if (game.outcome !== 'playing' || game.hitstop > 0) return false
+    if (!started && data.quickPlay) enterArenaSound()
     rushTime = RUSH_DURATION
     started = true
     return true
@@ -726,7 +724,32 @@
     return controlKeyLabel(clashBindings[command], $locale)
   }
 
+  function recenter() {
+    releaseControls()
+    camera.free = false
+    position = agreed = game.player.position
+    jumpAt = position
+    jumpHeading = facing(position, game.opponent.position)
+    jumpPitch = 0
+    jumpTo = terrain.id
+    view.recover()
+    last = owed = 0
+    document.exitPointerLock?.()
+  }
   function onKeyDown(event: KeyboardEvent) {
+    if (view.problem) return
+    if (
+      event.key === 'Escape' &&
+      !arenaPanel &&
+      !briefingOpen &&
+      !manualOpen &&
+      game.outcome === 'playing'
+    ) {
+      releaseControls()
+      view.problem = 'pause'
+      document.exitPointerLock?.()
+      return
+    }
     if (arenaPanel === 'camera') return
     heldDirection.down(event.code)
     moveDirection = heldDirection.current()
@@ -772,7 +795,8 @@
   }
 
   function reportWalk() {
-    if (briefingOpen || manualOpen || arenaPanel || game.outcome !== 'playing') return
+    if (view.problem || briefingOpen || manualOpen || arenaPanel || game.outcome !== 'playing')
+      return
     const frame = { camera: [position[0], position[1]] as Vec2, heading, state: game, agreed }
     const correction = reconcileWalk(frame, (action) => {
       send(action)
@@ -792,10 +816,18 @@
     const elapsed = last === 0 ? 0 : (now - last) / 1000
     last = now
     owed = Math.min(owed + elapsed, 0.2)
-    const paused = briefingOpen || manualOpen || arenaPanel !== null
+    const paused =
+      briefingOpen ||
+      manualOpen ||
+      arenaPanel !== null ||
+      view.blocked(now) ||
+      document.hidden ||
+      (selectedChallenge?.id === 'ryu' && lesson === 0)
+    if (view.problem && document.pointerLockElement) document.exitPointerLock?.()
     soundtrack.update(started && !paused ? pov : null, audibleOpponent)
     if (paused) {
-      if (rushTime > 0) cancelRush()
+      if (rushTime > 0 && (view.problem || manualOpen || arenaPanel || document.hidden))
+        cancelRush()
       owed = 0
       return
     }
@@ -953,7 +985,7 @@
   }
 
   onMount(() => {
-    camera = cameraSettings(safeStorageGet(localStorage, CAMERA_KEY))
+    if (!data.quickPlay) camera = cameraSettings(safeStorageGet(localStorage, CAMERA_KEY))
     const campaignPreset = ARENA_CAMPAIGN.find(({ id }) => id === missionId)
     const experience = resolveArenaExperience({
       formatId,
@@ -1039,6 +1071,7 @@
     document.removeEventListener('keydown', onKeyDown, true)
     document.removeEventListener('keyup', onKeyUp, true)
     window.removeEventListener('blur', onKeyUp)
+    view.detach()
     soundtrack.reset()
     cancelAnimationFrame(frame)
     window.clearTimeout(commandTimer)
@@ -1104,51 +1137,61 @@
       }}
     />
   {/if}
-  <TourScene
-    {ship}
-    bind:tierId
-    bind:position
-    bind:heading
-    bind:lookPitch
-    bind:aimedSolidAt
-    bind:currentSpace
-    bind:engaged
-    bind:touch
-    bind:jumpTo
-    bind:jumpAt
-    bind:jumpHeading
-    bind:jumpPitch
-    world={sceneWorld}
-    nen={playerNen}
-    keyboardNen={false}
-    paceMultiplier={1.55}
-    movementDisabled={rushTime > 0 || game.hitstop > 0 || !arenaFootworkAvailable(game.player)}
-    drive={{ ...camera, stride: duelStride, filterStick: activeStick, onStick }}
-    thirdPerson={camera.free
-      ? null
-      : {
-          target: game.opponent.position,
-          distance: 3.6,
-          shoulder: 0.48,
-          lockOn: opponentVisible,
-          walls: terrain.walls,
-        }}
-    inputDisabled={briefingOpen || manualOpen || arenaPanel !== null || game.outcome !== 'playing'}
-    eyeHeightOffset={game.player.height}
-    cameraImpulse={arenaImpactCamera(game)}
-    onNenChange={useStandardNen}
-    onPhysicalNenAction={strike}
-    extras={[...opponentActor, selfActor]}
-    collisionWalls={[...terrain.walls, ...opponentWalls]}
-    aiming={true}
-    castOnClick={true}
-    onCast={strike}
-    onHatsu={() => castHatsu()}
-    touchLabels={{ move: $t.tour.touch.move, cast: $t.arena.action.strike }}
-    soundLabels={{ silence: $t.tour.sound.silence, restore: $t.tour.sound.restore }}
-    loadingLabel={$t.tour.loading}
-    unsupportedLabel={$t.tour.unsupported}
-  />
+  {#key view.generation}
+    <TourScene
+      {ship}
+      bind:tierId
+      bind:position
+      bind:heading
+      bind:lookPitch
+      bind:aimedSolidAt
+      bind:currentSpace
+      bind:jumpTo
+      bind:jumpAt
+      bind:jumpHeading
+      bind:jumpPitch
+      world={sceneWorld}
+      nen={playerNen}
+      keyboardNen={false}
+      paceMultiplier={1.55}
+      movementDisabled={rushTime > 0 || game.hitstop > 0 || !arenaFootworkAvailable(game.player)}
+      drive={{
+        ...camera,
+        onRender: view.render,
+        stride: duelStride,
+        filterStick: activeStick,
+        onStick,
+      }}
+      thirdPerson={camera.free
+        ? null
+        : {
+            target: game.opponent.position,
+            distance: 3.6,
+            shoulder: 0.48,
+            lockOn: opponentVisible,
+            walls: terrain.walls,
+          }}
+      inputDisabled={!!view.problem ||
+        briefingOpen ||
+        manualOpen ||
+        arenaPanel !== null ||
+        game.outcome !== 'playing'}
+      eyeHeightOffset={game.player.height}
+      cameraImpulse={arenaImpactCamera(game)}
+      onNenChange={useStandardNen}
+      onPhysicalNenAction={strike}
+      extras={[...opponentActor, selfActor]}
+      collisionWalls={[...terrain.walls, ...opponentWalls]}
+      aiming={true}
+      castOnClick={true}
+      onCast={strike}
+      onHatsu={() => castHatsu()}
+      touchLabels={{ move: $t.tour.touch.move, cast: $t.arena.action.strike }}
+      soundLabels={{ silence: $t.tour.sound.silence, restore: $t.tour.sound.restore }}
+      loadingLabel={$t.tour.loading}
+      unsupportedLabel={$t.tour.unsupported}
+    />
+  {/key}
 
   {#if opponentVisible && !briefingOpen && !manualOpen}
     <ArenaDuelPresence presence={opponentPresence} french={$locale === 'fr'} />
@@ -1216,30 +1259,15 @@
     <div class="impact-wash blocked" aria-hidden="true"></div>
   {/if}
 
-  <header class="arena-overlay-header">
-    <div class="terrain-label">
-      <p>{$t.arena.eyebrow}</p>
-      <strong>{$locale === 'fr' ? terrain.space.nameFr : terrain.space.name}</strong>
-      <small
-        >{$t.arena.source} · {$locale === 'fr'
-          ? terrain.space.sourceFr
-          : terrain.space.source}</small
-      >
-    </div>
-    <div class="match-rule" data-arena-distance={opponentGap}>
-      <span>{$locale === 'fr' ? activeFormat.titleFr : activeFormat.titleEn}</span>
-      <strong>{game.player.score} — {game.opponent.score}</strong>
-      <small>Distance · {opponentGap.toFixed(1)} m</small>
-      {#if remainingSeconds !== null}<small>⏱ {remainingSeconds.toFixed(1)} s</small>{/if}
-      {#if waitingForRequiredAction}
-        <small
-          >{activeFormat.requiredAction}
-          {$locale === 'fr' ? 'requis pour valider' : 'required to finish'}</small
-        >
-      {/if}
-    </div>
-  </header>
-
+  <ArenaScore
+    {game}
+    {terrain}
+    {activeFormat}
+    {opponentGap}
+    {remainingSeconds}
+    {waitingForRequiredAction}
+    visible={opponentVisible}
+  />
   {#if persistentSector}
     <aside class="sector-readout" aria-live="polite">
       <strong>{$locale === 'fr' ? 'SECTEUR PERSISTANT' : 'PERSISTENT SECTOR'}</strong>
@@ -1335,32 +1363,18 @@
     />
   {/if}
 
-  {#if lesson < ARENA_LESSON_COUNT && game.outcome === 'playing' && arenaPanel === null}
-    <aside class="arena-lesson" aria-live="polite">
-      <small>{$t.arena.training} · {lesson + 1}/{ARENA_LESSON_COUNT}</small>
-      <strong>{$t.arena.lesson[lesson].title}</strong>
-      <p>{$t.arena.lesson[lesson].body}</p>
-    </aside>
-  {/if}
-
-  {#if !briefingOpen && !manualOpen && arenaPanel === null && game.outcome === 'playing'}
-    <div class="arena-footwork">
-      <button
-        type="button"
-        data-arena-action="rush"
-        disabled={!rushAvailable || rushTime > 0}
-        onclick={rush}
-      >
-        <kbd>F</kbd><span>{$locale === 'fr' ? 'Ruée' : 'Rush'}</span>
-      </button>
-      <button type="button" data-arena-action="evade" onclick={spatialEvade}>
-        <kbd>R</kbd><span>{$locale === 'fr' ? 'Esquive' : 'Evade'}</span>
-      </button>
-    </div>
-  {/if}
-
-  {#if !engaged && game.outcome === 'playing'}
-    <p class="enter-prompt">{$t.arena.enter}</p>
+  {#if !briefingOpen && !manualOpen && !arenaPanel && game.outcome === 'playing'}
+    <ArenaRecovery {view} {recenter} />
+    {#if view.ready && !view.problem}
+      {#if !selectedChallenge || selectedChallenge.id === 'ryu'}<ArenaGoal
+          {lesson}
+          training={selectedChallenge?.id === 'ryu'}
+          hits={stats.hits}
+          {started}
+          {clashKey}
+        />{/if}
+      <ArenaFootwork {rushAvailable} {rushTime} {rush} {spatialEvade} />
+    {/if}
   {/if}
 
   <section class="combat-console">
@@ -1467,15 +1481,6 @@
     {/if}
   </section>
 
-  {#if opponentVisible && eventVisible && game.lastEvent}
-    <ArenaTrainingFeedback
-      event={game.lastEvent}
-      french={$locale === 'fr'}
-      impact={$t.arena.impact[game.lastEvent.impact]}
-      zone={$t.arena.zone[game.lastEvent.zone]}
-    />
-  {/if}
-
   {#if game.outcome !== 'playing'}
     <div class="verdict">
       <ArenaResult {game} {restart} {book} {stats} {bestGrade} />
@@ -1503,18 +1508,19 @@
           </div>
         </section>
       {/if}
-      {#if lastReplay}<ReplayPanel
+      {#if lastReplay}<details class="match-replay">
+          <summary>{$locale === 'fr' ? 'Rediffusion et analyse' : 'Replay and analysis'}</summary
+          ><ReplayPanel replay={lastReplay} locale={$locale} onResume={resumeReplay} />
+        </details>{/if}
+      <details class="match-replay">
+        <summary>{$locale === 'fr' ? 'Progression' : 'Progress'}</summary><ArenaV3Panel
           replay={lastReplay}
+          challengeId={selectedChallengeId}
+          result={challengeResult}
           locale={$locale}
-          onResume={resumeReplay}
-        />{/if}
-      <ArenaV3Panel
-        replay={lastReplay}
-        challengeId={selectedChallengeId}
-        result={challengeResult}
-        locale={$locale}
-        credit={replayOrigin === 'local'}
-      />
+          credit={replayOrigin === 'local'}
+        />
+      </details>
       {#if returnHref}
         <a class="handoff-return" href={returnHref}>
           {returnLabel()}
@@ -1524,34 +1530,16 @@
           {$locale === 'fr' ? 'Retourner dans la Tour' : 'Return to the Tour'}
         </a>
       {/if}
-      <div class="difficulty-picker" aria-label={$t.arena.ui.difficulty}>
-        {#each ['initiate', 'fighter', 'master'] as level (level)}
-          <button
-            class:active={difficulty === level}
-            onclick={() => {
-              opponentId = 'custom'
-              missionId = null
-              difficulty = level as ArenaDifficulty
-              restart()
-              persistOptions()
-            }}>{difficultyLabel(level as ArenaDifficulty, $locale)}</button
-          >
-        {/each}
-      </div>
-      <div class="doctrine-picker" aria-label={$t.arena.ui.opponent}>
-        {#each Object.entries(OPPONENT_DOCTRINES) as [id, doctrine] (id)}
-          <button
-            class:active={opponentDoctrine === id}
-            onclick={() => {
-              opponentId = 'custom'
-              missionId = null
-              opponentDoctrine = id as OpponentDoctrine
-              restart()
-              persistOptions()
-            }}>{doctrine.name}</button
-          >
-        {/each}
-      </div>
+      <ArenaRematch
+        bind:difficulty
+        bind:opponentDoctrine
+        change={() => {
+          opponentId = 'custom'
+          missionId = null
+          restart()
+          persistOptions()
+        }}
+      />
     </div>
   {/if}
 

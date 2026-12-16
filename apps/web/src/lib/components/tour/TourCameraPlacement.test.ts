@@ -29,3 +29,24 @@ describe('third-person combat camera', () => {
     expect(forward.dot(toTarget)).toBeCloseTo(1)
   })
 })
+
+it('keeps the target centered after extreme mouse pitch while locked', () => {
+  const camera = new THREE.PerspectiveCamera(72, 16 / 9, 0.1, 100)
+  for (const pitch of [-1.4, 1.4]) {
+    placeThirdPersonCamera({
+      camera,
+      at: [0, 0],
+      eye: 1.65,
+      yaw: 0,
+      pitch,
+      roll: 0,
+      pullback: 3.6,
+      ground: 0,
+      thirdPerson: { target: [0, -4], distance: 3.6, shoulder: 0.48, lockOn: true },
+    })
+    const forward = camera.getWorldDirection(new THREE.Vector3())
+    expect(
+      forward.dot(new THREE.Vector3(0, 1.05, -4).sub(camera.position).normalize()),
+    ).toBeCloseTo(1)
+  }
+})

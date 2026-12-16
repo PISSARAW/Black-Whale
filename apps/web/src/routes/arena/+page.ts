@@ -24,6 +24,7 @@ const MATCH_PARAMETERS = [
 export const load: PageLoad = async ({ url, parent }) => {
   const { playable } = await parent()
   return {
+    quickPlay: url.searchParams.get('quick') === '1' && url.searchParams.get('play') === '1',
     openMatch: MATCH_PARAMETERS.some((parameter) => url.searchParams.has(parameter)),
     terrainId: arenaTerrainId(url.searchParams.get('terrain')),
     challengeId: ARENA_CHALLENGES.some(({ id }) => id === url.searchParams.get('challenge'))

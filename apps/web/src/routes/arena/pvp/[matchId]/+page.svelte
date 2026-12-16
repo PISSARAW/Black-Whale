@@ -202,10 +202,10 @@
     <div>
       <p class="text-[10px] uppercase tracking-[0.35em] text-amber-300">Arena · PvP</p>
       <h1 class="mt-1 text-2xl font-black uppercase">
-        {$locale === 'fr' ? 'Duel autoritaire' : 'Authoritative duel'}
+        {$locale === 'fr' ? 'Salon de duel privé' : 'Private duel room'}
       </h1>
     </div>
-    <span class="font-mono text-xs text-white/40">{data.matchId}</span>
+    <a href={$link('/arena')}>{$locale === 'fr' ? 'Retour aux modes' : 'Back to modes'}</a>
   </header>
 
   {#if !token}

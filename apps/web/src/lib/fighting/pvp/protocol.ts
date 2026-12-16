@@ -141,6 +141,7 @@ function parseEnvironment(value: unknown) {
     !only(value, [
       'stageId',
       'arenaInteractions',
+      'immersive',
       'doorFrames',
       'halkenburgRosterVariant',
       'morenaPresent',
@@ -165,6 +166,9 @@ function parseEnvironment(value: unknown) {
 }
 function validScenarioSettings(value: Record<string, unknown>): boolean {
   return (
+    (value.immersive === undefined ||
+      (typeof value.immersive === 'boolean' &&
+        (!value.immersive || value.arenaInteractions === true))) &&
     validPreparation(value.preparation) &&
     parseDoorFramePicks(value.doorFrames) !== null &&
     (value.halkenburgRosterVariant === undefined ||

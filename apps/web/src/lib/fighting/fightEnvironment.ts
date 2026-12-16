@@ -6,6 +6,7 @@ import type { FightPreparation } from './preparationTypes'
 export interface FightEnvironment {
   /** Explicit non-canonical experiment; absent in ordinary manga-rule scenarios. */
   halkenburgRosterVariant?: boolean
+  immersive?: boolean
   arenaInteractions?: boolean
   /** Door: two real frames of this level chosen per seat before the round. */
   doorFrames?: Partial<Record<FightSide, import('./voconteDoorTypes').DoorFramePick>>
@@ -21,7 +22,8 @@ export interface FightEnvironment {
 export function createFightEnvironment(options: Partial<FightEnvironment> = {}): FightEnvironment {
   return {
     ...(options.halkenburgRosterVariant ? { halkenburgRosterVariant: true } : {}),
-    arenaInteractions: options.arenaInteractions ?? false,
+    ...(options.immersive ? { immersive: true } : {}),
+    arenaInteractions: Boolean(options.immersive || options.arenaInteractions),
     ...(options.doorFrames ? { doorFrames: { ...options.doorFrames } } : {}),
     needleStock: options.needleStock ? { ...options.needleStock } : undefined,
     preparation: copyPreparation(options.preparation),

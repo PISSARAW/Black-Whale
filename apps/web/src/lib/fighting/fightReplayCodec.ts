@@ -99,6 +99,7 @@ function setup(value: unknown): ReplaySetup {
     ),
     environment: createFightEnvironment({
       stageId,
+      immersive: env.immersive === undefined ? undefined : boolean(env.immersive),
       arenaInteractions: boolean(env.arenaInteractions),
       doorFrames: doorFrames(env.doorFrames),
       halkenburgRosterVariant:

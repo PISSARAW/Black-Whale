@@ -1,3 +1,4 @@
+import { hiddenByTerrain } from '../terrainSight'
 import type { ActiveNenCategory } from '@black-whale/nen-engine'
 import { combatSight, gyoSight } from '../nenCombat/sight'
 import { fightAbility } from '../nenAbility'
@@ -22,7 +23,7 @@ export function carryNotes(notes?: FieldNotes): FieldNotes | undefined {
 export function observeNotes(state: FightState, side: FightSide, previous?: FieldNotes) {
   const target = side === 'player' ? state.opponent : state.player
   const observer = state[side]
-  const sight = combatSight(observer)
+  const sight = combatSight(observer) && !hiddenByTerrain(state, side)
   const gyo = sight && gyoSight(observer)
   const notes = gyo ? observeDetails(target, previous) : previous
   return observeContact(state, { side, sight, gyo }, notes)

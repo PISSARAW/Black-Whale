@@ -1,3 +1,4 @@
+import { hiddenByTerrain } from '../terrainSight'
 import { createOpponentIntel } from '../perception/opponentIntel'
 import { concealFortuneWorld } from '../ghostwriterPrivacy'
 import { concealCorpseWorld } from '../illumiCorpsePrivacy'
@@ -197,7 +198,7 @@ export function privatePvpState(
   redactGuests(view, other)
   redactReserves(view, other)
   redactPriorityWorld(view, side)
-  hideConcealedAura(view[other], view[side])
+  hideConcealedAura(view[other], view[side], hiddenByTerrain(view, side))
   view.commandFeedback = { [side]: view.commandFeedback?.[side] }
   redactConcealedSound(view, side, other)
   view.bungeeGum = bungeeVisible(view, side) ? view.bungeeGum : null
@@ -291,12 +292,12 @@ function redactGuests(view: FightState, other: FightSide): void {
   for (const guest of view.rosterGuests ?? []) if (guest.owner === other) redactEnemy(guest.fighter)
   for (const kameo of opposingKameoBodies(view, other)) redactEnemy(kameo)
 }
-function hideConcealedAura(enemy: ArcadeFighter, observer: ArcadeFighter) {
-  if (gyoSight(observer)) return
+function hideConcealedAura(enemy: ArcadeFighter, observer: ArcadeFighter, covered?: boolean) {
+  if (!covered && gyoSight(observer)) return
   enemy.machiTraps = undefined
   if (enemy.gumProstheses?.hidden) enemy.gumProstheses = undefined
   hideGumObjectAnchors(enemy)
-  if (enemy.nen.in) concealNenInformation(enemy, observer)
+  concealNenInformation(enemy, observer, covered)
   hideUnavailableDowsing(enemy)
   if (enemy.gumCatch?.hidden && !enemy.gumCatch.projectile) enemy.gumCatch = undefined
   if (enemy.attack?.concealed) enemy.attack = null

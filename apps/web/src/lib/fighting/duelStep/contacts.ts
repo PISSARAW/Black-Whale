@@ -1,3 +1,4 @@
+import { terrainMotion } from '../terrainMotion'
 import { recordNenImpact } from '../nenImpactResponse'
 import { advanceMachiCorpses } from '../machiCorpses'
 import { advanceBenjaminToxin } from '../benjaminToxin'
@@ -44,7 +45,10 @@ export interface SettleBodiesFrame {
 export function settleBodies(frame: SettleBodiesFrame, attack: DuelAttack): DuelPhaseResult {
   const { start, moved, inputs } = frame
   const judged = resolveJudgmentDeaths(
-    resolveCrossGameMovement(start, collideArenaBodies(start, { ...start, ...moved })),
+    resolveCrossGameMovement(
+      start,
+      collideArenaBodies(start, terrainMotion({ ...start, ...moved }, inputs)),
+    ),
   )
   if (fightResolutionPending(judged)) return { state: judged, pending: true }
   const spoken = resolveFighterSpeech(judged, inputs.player, inputs.opponent)

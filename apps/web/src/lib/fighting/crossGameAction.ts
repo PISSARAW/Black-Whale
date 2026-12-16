@@ -41,6 +41,7 @@ export function performCrossGameAction(options: AuraAttackOptions): FightState |
         owner: side,
         phase: 'warning',
         noticeFrames: CROSS_GAME_DISPLAY,
+        issuedAt: state.frame,
         x: target.x,
         y: target.y,
       },

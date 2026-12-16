@@ -1,3 +1,4 @@
+import { encounterChoices } from './encounterDecisions'
 import { probeFollowUp } from './opponentFootwork'
 import { behaviorPlan } from './opponentBehavior'
 import { aiJudgmentSpeechAllowed } from './judgmentCommunication'
@@ -9,12 +10,15 @@ import type { FighterMove } from './movesetTypes'
 import type { FightState } from './types'
 
 function plannedSlots(state: FightState, roll: number, gap: number) {
+  const personal = encounterChoices(state, gap)
+  if (!personal) return null
   const counter = counterplayAttackSlots(state, gap) ?? habitAttackSlots(state) ?? []
   const plan = behaviorPlan(state, roll) ?? { prefer: [] }
   const probe = probeFollowUp(state, gap)
   if (!counter.length && (plan.wait || probe?.length === 0)) return null
   const slots = [
     ...counter,
+    ...personal,
     ...(probe ?? []),
     ...plan.prefer,
     ...arsenalAttackSlots({ state, roll, gap }),

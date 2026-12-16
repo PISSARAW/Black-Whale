@@ -1,0 +1,56 @@
+import type { ArcadeFighter, FighterId } from './types'
+import type { FightImpactPunctuation } from './fightImpactPunctuation'
+import type { FightSituation } from './fightSituationalExpressions'
+
+// Mechanics depend on the acting body, never on a borrowed ability's identity.
+// The endpoints of every lunge and the length of the punish window stay fixed.
+type Timing = { drive: number; miss: number }
+const choices: Partial<Record<FighterId, (f: ArcadeFighter) => Timing | undefined>> = {
+  mizaistom: (f) => (f.guardFrames > 0 || f.ryuWindow > 0 ? { drive: 1.35, miss: 0 } : undefined),
+  rihan: (f) =>
+    f.predator?.watching && !f.predator.sealFrames ? { drive: 1.18, miss: -1.2 } : undefined,
+  camilla: (f) =>
+    f.nen.mode === 'zetsu' && !f.auraExhausted ? { drive: 0.82, miss: 0.94 } : undefined,
+  lynch: (f) => (f.lynchQuestion ? { drive: 0.55, miss: 1.32 } : undefined),
+  bill: (f) => (f.ryuWindow > 0 || f.blocking ? { drive: 0.75, miss: 0 } : undefined),
+}
+
+export function encounterTiming(fighter: ArcadeFighter) {
+  return choices[fighter.id]?.(fighter)
+}
+
+// Only cues already public in the duel. Never expose a private analysis or reply.
+export function encounterExpression(f: ArcadeFighter): FightSituation | undefined {
+  if (f.id === 'mizaistom' && f.crossGameCardFrames) return 'vigilance'
+  if (f.id === 'camilla')
+    return f.blockStun > 0 ? 'determination' : f.pose === 'walk' ? 'confidence' : undefined
+  if (f.id === 'lynch' && f.attack?.kind === 'light') return 'determination'
+  return defensiveExpression(f)
+}
+
+function defensiveExpression(f: ArcadeFighter): FightSituation | undefined {
+  if (f.id === 'bill' && f.blocking && f.blockStun > 0) return 'determination'
+  if (f.id === 'rihan' && f.pose === 'walk') return 'vigilance'
+  return undefined
+}
+
+type Accent = { push: number; pitch: number; rays: number }
+const CONTACTS: Partial<Record<FighterId, Accent>> = {
+  mizaistom: { push: 0.68, pitch: 9, rays: -2 },
+  rihan: { push: 0.74, pitch: 5, rays: -1 },
+  camilla: { push: 0.87, pitch: 13, rays: -2 },
+  lynch: { push: 1.14, pitch: -12, rays: 1 },
+  bill: { push: 0.81, pitch: -8, rays: -1 },
+}
+export function encounterContact(base: FightImpactPunctuation, moveId?: string) {
+  const [id, slot] = moveId?.split(':') ?? []
+  if (!/^(standing|forward|low|back)(Heavy|Light)$/.test(slot)) return base
+  const accent = CONTACTS[id as FighterId]
+  if (!accent) return base
+  return {
+    ...base,
+    rays: base.rays + accent.rays,
+    cameraPush: base.cameraPush * accent.push,
+    thumpHz: base.thumpHz + accent.pitch,
+  }
+}

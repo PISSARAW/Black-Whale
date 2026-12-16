@@ -92,7 +92,7 @@ export const ROSTER_COMBAT_ROUTES: Record<
     ['airLight', 'airHeavy'],
   ],
   mizaistom: [
-    ['standingLight', 'standingHeavy', 'backHeavy'],
+    ['standingLight', 'standingHeavy', 'forwardLight'],
     ['lowLight', 'standingHeavy', 'lowHeavy'],
     ['backHeavy', 'forwardLight'],
     ['airLight', 'airHeavy'],
@@ -134,8 +134,8 @@ export const ROSTER_COMBAT_ROUTES: Record<
     ['airLight', 'airHeavy'],
   ],
   camilla: [
-    ['standingLight', 'standingHeavy', 'backHeavy'],
-    ['lowLight', 'standingHeavy', 'forwardLight'],
+    ['standingLight', 'forwardLight', 'forwardHeavy'],
+    ['lowLight', 'standingHeavy', 'backHeavy'],
     ['backHeavy', 'forwardLight'],
     ['airLight', 'airHeavy'],
   ],

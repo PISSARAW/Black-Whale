@@ -1,3 +1,4 @@
+import { seesCombatBody } from './fightCounterplay'
 import { styleMatchup } from './styleMatchups'
 import { canGuard, canMove } from './fightActorState'
 import { EMPTY_INPUT, type ArcadeFighter, type FightInput } from './types'
@@ -29,6 +30,8 @@ export function aiWakeupInput(
  * Reserved to mobile/control styles and gated by normal sway cooldown and guard rules.
  */
 export function aiBackSwayInput(fighter: ArcadeFighter, target: ArcadeFighter): FightInput | null {
+  if (!seesCombatBody(fighter) || target.attack?.concealed) return null
+  if (fighter.id === 'camilla' && fighter.nen.mode === 'zetsu') return null
   if (!swayEligible(fighter) || !visibleHighPoke(fighter, target)) return null
   const back = -fighter.facing
   return { ...EMPTY_INPUT, left: back < 0, right: back > 0, guard: true }
@@ -43,6 +46,11 @@ function ukemiDirectionInput(fighter: ArcadeFighter, target: ArcadeFighter): Fig
 function swayEligible(fighter: ArcadeFighter): boolean {
   if (!canMove(fighter) || !canGuard(fighter) || fighter.y > 0) return false
   if ((fighter.swayFrames ?? 0) > 0 || (fighter.swayCooldown ?? 0) > 0) return false
+  return usesSway(fighter)
+}
+
+function usesSway(fighter: ArcadeFighter) {
+  if (fighter.id === 'rihan' && fighter.predator?.watching) return true
   const role = styleMatchup(fighter.id).role
   return role === 'mobile' || role === 'control'
 }

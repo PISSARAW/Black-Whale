@@ -73,3 +73,20 @@ describe('rollback command buffer', () => {
     expect(wire.message.inputs).toEqual(inputs.slice(0, wire.message.inputs.length))
   })
 })
+
+it('accepts each echoed ping once and only with the original timestamp', () => {
+  const { socket, client } = transport()
+  client.tick(IDLE_SEAT)
+  const first = decodeRollbackWire(vi.mocked(socket.send).mock.calls[0][0])
+  if (first?.type !== 'ping') throw Error('Missing ping')
+  const pong = { ...first, type: 'pong' as const }
+  const echo = (data: typeof pong) => socket.onmessage?.({ data: encodeRollbackWire(data) })
+  echo({ ...pong, id: pong.id + 1 })
+  echo({ ...pong, sentAt: pong.sentAt + 5 })
+  expect(client.time.roundTripMs).toBeNull()
+  echo(pong)
+  const rtt = client.time.roundTripMs
+  expect(rtt).not.toBeNull()
+  echo(pong)
+  expect(client.time.roundTripMs).toBe(rtt)
+})

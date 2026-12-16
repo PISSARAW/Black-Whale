@@ -58,7 +58,8 @@ export interface OnlineSnapshot {
 }
 export interface OnlineTicket extends OnlinePreferences {
   readerFighters?: readonly FighterId[] | null
-  measuredAt: number
+  latency: ReturnType<typeof import('../pvp/latency').latencyWindow>
+  measuredAt: number | null
   joinedAt: number
   seenAt: number
   rtt: number
@@ -67,7 +68,15 @@ export interface OnlineTicket extends OnlinePreferences {
 }
 export interface OnlineView {
   profile: { id: string; name: string }
-  ticket: { queue: OnlineQueue; rtt: number; maxRtt: number; joinedAt: number } | null
+  ticket: {
+    queue: OnlineQueue
+    rtt: number
+    maxRtt: number
+    joinedAt: number
+    jitter: number | null
+    waitedSeconds: number
+    measured: boolean
+  } | null
   series: OnlineSeries | null
   session: PvpSession | null
   hiddenSeries?: boolean

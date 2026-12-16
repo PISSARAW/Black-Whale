@@ -32,3 +32,15 @@ describe('rollback time sync (lot L3)', () => {
     expect(time.advantage).toBeCloseTo(0)
   })
 })
+
+it('ignores old or duplicate estimates and unusable clock samples', () => {
+  const time = new TimeSync()
+  time.observePong(1, 0)
+  time.observePong(NaN, 100)
+  expect(time.roundTripMs).toBeNull()
+  time.observeRemote({ remoteFrame: 5, localFrame: 5, remoteAdvantage: 0 })
+  for (const remoteFrame of [4, 5])
+    time.observeRemote({ remoteFrame, localFrame: 20, remoteAdvantage: -5 })
+  expect(time.skew).toBe(0)
+  expect(time.shouldWait(20)).toBe(false)
+})

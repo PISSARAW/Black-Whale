@@ -37,12 +37,30 @@
   const fighterName = (id: FighterId) => FIGHTING_ROSTER.find((f) => f.id === id)?.name ?? id
   function setCredential(value: RankingCredential) {
     revision++
+    lastProbe = 0
     credential = value
     view = null
     void refresh()
   }
   function isCurrent(token: string, stamp: number) {
     return mounted && credential?.token === token && revision === stamp
+  }
+  async function updateMeasurement(value: OnlineView, token: string, stamp: number) {
+    if (!value.ticket || (value.ticket.measured && Date.now() - lastProbe < 9000)) return value
+    view = value
+    const { nonce } = await onlineRequest<{ nonce: string }>({
+      endpoint,
+      token,
+      command: { kind: 'probe' },
+    })
+    if (!isCurrent(token, stamp)) return value
+    const next = await onlineRequest<OnlineView>({
+      endpoint,
+      token,
+      command: { kind: 'refresh', nonce },
+    })
+    if (isCurrent(token, stamp)) lastProbe = Date.now()
+    return next
   }
   async function refresh() {
     if (!credential || busy || polling) return
@@ -51,19 +69,8 @@
     const stamp = revision
     try {
       let value = await onlineRequest<OnlineView>({ endpoint, token })
-      if (value.ticket && Date.now() - lastProbe > 20000) {
-        const { nonce } = await onlineRequest<{ nonce: string }>({
-          endpoint,
-          token,
-          command: { kind: 'probe' },
-        })
-        value = await onlineRequest<OnlineView>({
-          endpoint,
-          token,
-          command: { kind: 'refresh', nonce },
-        })
-        lastProbe = Date.now()
-      }
+      if (!isCurrent(token, stamp)) return
+      value = await updateMeasurement(value, token, stamp)
       if (isCurrent(token, stamp)) {
         view = value
         error = ''
@@ -106,13 +113,16 @@
         token,
         command: { kind: 'probe' },
       })
+      if (!isCurrent(token, stamp)) return
       const result = await onlineRequest<OnlineView>({
         endpoint,
         token,
         command: { kind: 'queue', nonce, fighter, queue, maxRtt },
       })
-      if (isCurrent(token, stamp)) view = result
-      lastProbe = Date.now()
+      if (isCurrent(token, stamp)) {
+        view = result
+        lastProbe = Date.now()
+      }
     } catch (failure) {
       if (isCurrent(token, stamp)) error = onlineError(failure, language)
     } finally {
@@ -194,7 +204,20 @@
               : 'Ranked'
             : fr
               ? 'Non classé'
-              : 'Casual'} · {view.ticket.rtt} ms
+              : 'Casual'} · {view.ticket.waitedSeconds} s
+        </p>
+        <p>
+          {#if view.ticket.measured}
+            {fr ? 'Aller-retour serveur' : 'Server round trip'} · {view.ticket.rtt} ms
+            {#if view.ticket.jitter !== null}
+              · {fr ? 'Variation moyenne' : 'Mean variation'} {view.ticket.jitter} ms{/if}
+          {:else}
+            {fr
+              ? 'Recherche suspendue en attendant une mesure valide.'
+              : 'Search paused until a valid measurement arrives.'}
+          {/if}
+          · {fr ? 'Limite cumulée' : 'Combined limit'}
+          {view.ticket.maxRtt} ms
         </p>
         <button type="button" disabled={busy} onclick={() => execute({ kind: 'cancel' })}
           >{fr ? 'Annuler la recherche' : 'Cancel search'}</button

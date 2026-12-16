@@ -1,4 +1,5 @@
-const FRAME_MS = 1000 / 60
+import { FIXED_STEP } from '../../fightClock'
+const FRAME_MS = 1000 * FIXED_STEP
 const WINDOW = 40
 /** At most one waited frame in this many, so a correction is never a visible freeze. */
 const WAIT_SPACING = 10
@@ -12,16 +13,21 @@ export class TimeSync {
   private rttMs: number | null = null
   private local: number[] = []
   private remoteAdvantage = 0
+  private latestRemote = -1
   private lastWait = -WAIT_SPACING
 
   /** Round trip from an echoed ping. */
   observePong(sentAt: number, now: number): void {
-    const sample = Math.max(0, now - sentAt)
+    const sample = now - sentAt
+    if (!Number.isFinite(sample) || sample < 0) return
     this.rttMs = this.rttMs === null ? sample : this.rttMs * 0.875 + sample * 0.125
   }
 
   /** A frame message: the peer's frame when it sent, and its own advantage estimate. */
   observeRemote(options: { remoteFrame: number; remoteAdvantage: number; localFrame: number }) {
+    if (options.remoteFrame <= this.latestRemote || !Number.isFinite(options.remoteAdvantage))
+      return
+    this.latestRemote = options.remoteFrame
     const transit = (this.rttMs ?? 0) / 2 / FRAME_MS
     this.local.push(options.localFrame - (options.remoteFrame + transit))
     if (this.local.length > WINDOW) this.local.shift()

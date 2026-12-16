@@ -1,3 +1,4 @@
+import { latencyWindow } from '$lib/fighting/pvp/latency'
 import { admitsFighters, type ReadableFighters } from '$lib/fighting/readingLimit'
 import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
 import { PVP_RULESET, type PvpSession } from '$lib/fighting/pvp/types'
@@ -12,7 +13,7 @@ import { ClashPvpError, type ClashPvpRegistry } from '../clashPvp'
 import type { ClashSeasons, RankedProfile } from '../clashSeasons'
 import type { CompetitionStorage } from './file'
 import { CompetitionStore } from './store'
-import { CompetitionQueue } from './queue'
+import { CompetitionQueue, fresh } from './queue'
 import { requireCompetition } from './error'
 import { settleTerminal, flushCompetitionRanking, recoverCompetition } from './settlement'
 import {
@@ -82,6 +83,7 @@ export class ClashCompetition {
       readerFighters: reading,
       profile: { ...profile },
       rtt,
+      latency: latencyWindow([], rtt),
       measuredAt: this.now(),
       joinedAt: this.now(),
       seenAt: this.now(),
@@ -97,12 +99,13 @@ export class ClashCompetition {
     return this.view(profile, reading)
   }
   refreshProbe(profile: RankedProfile, nonce: string, reading: ReadableFighters = null) {
-    const rtt = this.queue.measure(profile, nonce),
-      ticket = this.queue.tickets.get(profile.id)
+    this.queue.sweep()
+    const ticket = this.queue.tickets.get(profile.id)
     requireCompetition(ticket, 'NOT_FOUND')
+    const rtt = this.queue.measureRefresh(profile, nonce, ticket)
     requireCompetition(admitsFighters(reading, [ticket.fighter]), 'READING_LIMIT')
     ticket.readerFighters = reading
-    requireCompetition(rtt <= ticket.maxRtt, 'CONNECTION')
+    ticket.latency = latencyWindow(ticket.latency.samples, rtt)
     ticket.rtt = rtt
     ticket.measuredAt = this.now()
     ticket.seenAt = this.now()
@@ -121,7 +124,7 @@ export class ClashCompetition {
     const visible = readableSeries(series ?? this.latest(profile.id), reading)
     return {
       profile: { ...profile },
-      ticket: ticketSummary(ticket, series),
+      ticket: ticketSummary(ticket, series, this.now()),
       series: visible ? structuredClone(visible) : null,
       ...(series && !visible && { hiddenSeries: true }),
       session: this.ownSession(profile.id, visible?.current),
@@ -381,8 +384,20 @@ function readableSeries(series: OnlineSeries | undefined, reading: ReadableFight
   return series && seriesIsReadable(series, reading) ? series : null
 }
 
-function ticketSummary(ticket?: OnlineTicket, series?: OnlineSeries): OnlineView['ticket'] {
+function ticketSummary(
+  ticket: OnlineTicket | undefined,
+  series: OnlineSeries | undefined,
+  now: number,
+): OnlineView['ticket'] {
   if (!ticket || series) return null
   const { queue, rtt, maxRtt, joinedAt } = ticket
-  return { queue, rtt, maxRtt, joinedAt }
+  return {
+    queue,
+    rtt,
+    maxRtt,
+    joinedAt,
+    measured: fresh(ticket, now),
+    jitter: ticket.latency.jitter,
+    waitedSeconds: Math.max(0, Math.floor((now - joinedAt) / 1000)),
+  }
 }

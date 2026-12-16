@@ -48,6 +48,7 @@ export class RollbackSocketClient {
   private pendingCommands: PvpCommand[] = []
   private ticks = 0
   private nextPing = 0
+  private outstanding: { id: number; sentAt: number } | null = null
   private readonly clock: () => number
 
   constructor(
@@ -103,7 +104,19 @@ export class RollbackSocketClient {
 
   private ping() {
     this.nextPing = (this.nextPing + 1) % MAX_PING_ID
-    this.send({ type: 'ping', id: this.nextPing, sentAt: this.clock() })
+    this.outstanding = { id: this.nextPing, sentAt: this.clock() }
+    this.send({ type: 'ping', ...this.outstanding })
+  }
+
+  private pong(wire: { id: number; sentAt: number }) {
+    if (
+      !this.outstanding ||
+      wire.id !== this.outstanding.id ||
+      wire.sentAt !== this.outstanding.sentAt
+    )
+      return
+    this.time.observePong(this.outstanding.sentAt, this.clock())
+    this.outstanding = null
   }
 
   private send(wire: RollbackWire) {
@@ -116,7 +129,7 @@ export class RollbackSocketClient {
     if (!wire) return
     if (wire.type === 'peer') this.status.peerConnected = wire.connected
     else if (wire.type === 'ping') this.send({ ...wire, type: 'pong' })
-    else if (wire.type === 'pong') this.time.observePong(wire.sentAt, this.clock())
+    else if (wire.type === 'pong') this.pong(wire)
     else {
       this.status.peerConnected = true
       this.session.receive(wire.message)

@@ -155,7 +155,9 @@ export class RollbackSession {
   private predictRemote(frame: number): PvpSeatFrame {
     const known = this.remoteInputs.get(frame)
     if (known) return known
-    const last = this.remoteInputs.get(this.remoteContiguous) ?? IDLE_SEAT
+    // A later input may arrive before a gap is filled. Continue that last observed hold,
+    // never a future frame or a stale input preceding the gap.
+    const last = this.usedRemote.get(frame - 1) ?? this.remoteInputs.get(frame - 1) ?? IDLE_SEAT
     // Held controls persist; one-shot panel commands are never predicted.
     return last.commands.length ? { input: last.input, commands: [] } : last
   }

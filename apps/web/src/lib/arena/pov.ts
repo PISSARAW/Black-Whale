@@ -45,6 +45,7 @@ function privateArenaState(state: CombatState, side: CombatSide): CombatState {
     target.ryuShift = null
   }
   if (side === 'player') delete view.tactics
+  delete view.pursuit
   view.lastHatsuBySide = { ...state.lastHatsuBySide, [other]: null }
   target.hatsuPreparation = null
   target.hatsuSequence = null

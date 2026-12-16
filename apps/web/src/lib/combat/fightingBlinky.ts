@@ -1,5 +1,5 @@
+import { onTerrain } from '../arena/pursuitMap'
 import { moveForSlot } from '../fighting/movesets'
-import { pointInPolygon } from '../tour/geometry'
 import type { Vec2 } from '../tour/types'
 import type { CombatAction, CombatSide, CombatState } from './types'
 import { otherSide } from './types'
@@ -140,7 +140,7 @@ function storedObject(state: CombatState, side: CombatSide) {
 }
 
 function releaseIsClear(state: CombatState, at: Vec2): boolean {
-  if (!pointInPolygon(at, state.terrain.footprint)) return false
+  if (!onTerrain(state.terrain, at)) return false
   if (distance(state.player.position, at) < RELEASE_CLEARANCE) return false
   if (distance(state.opponent.position, at) < RELEASE_CLEARANCE) return false
   return !Object.values(state.physicalObjects).some(

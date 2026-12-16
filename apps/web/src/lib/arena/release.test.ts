@@ -3,7 +3,7 @@ import type { HatsuProfile } from '../nen/hatsuRegistry'
 import { initialCombatState } from '../combat/reducer'
 import { advanceArena, type ArenaDifficulty, type OpponentDoctrine } from './ai'
 import { arenaDefinition } from './hatsu/contract'
-import { ARENA_TERRAIN_IDS, buildCombatTerrain } from './terrain'
+import { ARENA_TERRAIN_IDS, buildCombatTerrain, arenaPhysics } from './terrain'
 
 const doctrines: OpponentDoctrine[] = ['counter', 'binder', 'artillery', 'deceiver']
 const difficulties: ArenaDifficulty[] = ['initiate', 'fighter', 'master']
@@ -17,7 +17,7 @@ describe('Arena V2 release matrix', () => {
           let state = initialCombatState({
             playerAt: terrain.spawns[0],
             opponentAt: terrain.spawns[1],
-            terrain: { id: terrain.id, footprint: terrain.footprint, walls: terrain.walls },
+            terrain: arenaPhysics(terrain),
           })
           for (let frame = 0; frame < 60 * 20 && state.outcome === 'playing'; frame += 1) {
             state = advanceArena(state, 1 / 60, { doctrine, difficulty })

@@ -1,9 +1,9 @@
+import { onTerrain } from '../arena/pursuitMap'
 import { resolveExchange } from './resolve'
 import { applyArenaParry } from './parry'
 import { releaseBufferedMove } from './fightingMove'
 import { clashExchange, settleFightingMove, throwOpening } from './moveChain'
 import { engageClashKo, expireClashKo, spentKo, usesClashNen } from './clashNen'
-import { pointInPolygon } from '../tour/geometry'
 import { resolveMovement, wallsNear } from '../tour/navigation'
 import type { Vec2 } from '../tour/types'
 import {
@@ -138,8 +138,8 @@ export function evade(state: CombatState, side: CombatSide, vector: Vec2): Comba
 }
 
 export function ringOut(state: CombatState): CombatState {
-  const playerIn = pointInPolygon(state.player.position, state.terrain.footprint)
-  const opponentIn = pointInPolygon(state.opponent.position, state.terrain.footprint)
+  const playerIn = onTerrain(state.terrain, state.player.position)
+  const opponentIn = onTerrain(state.terrain, state.opponent.position)
   if (!playerIn) return { ...state, outcome: 'lost' }
   if (!opponentIn) return { ...state, outcome: 'won' }
   return state

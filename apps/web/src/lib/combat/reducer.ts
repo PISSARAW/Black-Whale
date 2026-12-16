@@ -1,3 +1,4 @@
+import { depart, interruptRun } from '../arena/pursuit'
 import {
   advanceTethers,
   chargeKo,
@@ -63,6 +64,8 @@ export function combatReducer(state: CombatState, action: CombatAction): CombatS
       ? bufferFightingMove(state, action)
       : prepareFightingMove(state, action)
   if (state.hitstop > 0) return state
+  if (action.type === 'PURSUE') return depart(state, action.destination)
+  state = interruptRun(state, action)
   if (action.type === 'SECTOR') return interact(state, action.kind)
   state = releaseCoveredWounds(state, action)
   if (action.type === 'SYNC_POSITION')

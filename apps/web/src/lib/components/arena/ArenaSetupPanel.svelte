@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { CASINO_CHASE } from '$lib/arena/pursuitMap'
   import { onMount } from 'svelte'
   import { ARENA_CHALLENGES } from '$lib/arena/challenges/catalogue'
   import type { ChallengeObjective, ChallengeResult } from '$lib/arena/challenges/types'
@@ -92,6 +93,12 @@
         class:active={terrainId === 'tier-1-vip-casino'}
         href={hrefFor('tier-1-vip-casino')}
         data-sveltekit-reload>{$t.arena.ui.terrains.casino}</a
+      >
+      <a
+        class:active={terrainId === CASINO_CHASE}
+        href={hrefFor(CASINO_CHASE)}
+        data-sveltekit-reload
+        >{$locale === 'fr' ? 'Poursuite · Casino VIP' : 'Chase · VIP Casino'}</a
       >
       <a
         class:active={terrainId === 'tier-3-observation-deck'}

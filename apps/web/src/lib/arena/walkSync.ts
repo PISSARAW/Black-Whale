@@ -1,4 +1,4 @@
-import { pointInPolygon } from '../tour/geometry'
+import { onTerrain } from './pursuitMap'
 import type { Vec2 } from '../tour/types'
 import type { CombatState } from '../combat/types'
 import type { ReplayCommand } from './replay/types'
@@ -38,7 +38,7 @@ export function reconcileWalk(frame: WalkFrame, dispatch: WalkDispatch): Vec2 | 
   const body = state.player.position
   if (!samePlace(body, frame.agreed)) return body
   if (samePlace(frame.camera, body)) return null
-  if (pointInPolygon(frame.camera, state.terrain.footprint)) {
+  if (onTerrain(state.terrain, frame.camera)) {
     state = dispatch({ type: 'SYNC_POSITION', side: 'player', position: frame.camera })
   }
   return samePlace(frame.camera, state.player.position) ? null : state.player.position
@@ -46,4 +46,14 @@ export function reconcileWalk(frame: WalkFrame, dispatch: WalkDispatch): Vec2 | 
 
 export function samePlace(a: Vec2, b: Vec2): boolean {
   return Math.hypot(a[0] - b[0], a[1] - b[1]) < TOLERANCE
+}
+
+export function acceptedCommand(
+  before: CombatState,
+  after: CombatState,
+  action: import('../combat/types').CombatAction,
+) {
+  if (action.type === 'SECTOR' || action.type === 'TICK' || action.type === 'PURSUE')
+    return before !== after
+  return after[action.side] !== before[action.side] || after.outcome !== before.outcome
 }

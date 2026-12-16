@@ -14,6 +14,7 @@ export interface PhysicalHit {
   force: number
   twist: number
   crush: boolean
+  wallSplat?: boolean
   rising: boolean
   profile: FightPhysicalProfile
   carry?: FightPose
@@ -42,6 +43,7 @@ export function physicalHitAtContact(
     profile,
     twist: impactTwist(attacker, motion.shape),
     crush: motion.shape === 'hammer' || motion.shape === 'dive',
+    wallSplat: hit.wallSplat,
     rising: motion.shape === 'uppercut',
     carry: prior ? residualBalance(physicalHitPose(prior.hit, prior.progress)) : undefined,
   }
@@ -60,9 +62,24 @@ export function physicalHitPose(hit: PhysicalHit, progress: number): FightPose {
     scalePose(hit.carry ?? {}, 1 - smooth(age / 8)),
     scalePose(localReaction(hit), impulse * local),
     scalePose(chestReaction(hit), impulse * chest),
+    hit.wallSplat ? wallCompression(age, impulse) : {},
     scalePose(catchingStep(hit, age), impulse * pelvis),
     scalePose(directionalImpulse(hit, age), 1 - settle * 0.82),
   )
+}
+
+/** A confirmed wall contact arrests the shoulders first, then folds the trunk. */
+function wallCompression(age: number, force: number): FightPose {
+  const stop = force * (1 - smooth(age / 6))
+  const fold = force * smooth(age / 3) * (1 - smooth((age - 3) / 7))
+  return {
+    leadClavicle: [0, 0, -0.035 * stop],
+    rearClavicle: [0, 0, -0.035 * stop],
+    chest: [0.19 * fold, 0, 0],
+    neck: [-0.1 * fold, 0, 0],
+    rearKnee: [0.24 * fold, 0, 0],
+    rearHip: [-0.12 * fold, 0, 0],
+  }
 }
 
 function localReaction(hit: PhysicalHit): FightPose {

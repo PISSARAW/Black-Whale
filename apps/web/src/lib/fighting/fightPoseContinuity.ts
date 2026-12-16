@@ -1,3 +1,4 @@
+import { windUp } from './fightKineticChain'
 import {
   addPoses,
   lerpPose,
@@ -95,7 +96,7 @@ function drawFlow(state: Momentum, plan: BodyPlan, seconds: number): FightPose {
       ? pursuitLoad(pose, attack.pursuit, { progress, native: plan.pose })
       : pose
   }
-  if (attack) return plan.pose
+  if (attack) return followNativeKeys(state, plan.pose, attack)
   if (plan.reactionFrame !== undefined) {
     const enter = 0.72 + 0.28 * Math.min(1, plan.reactionFrame / 2)
     return lerpPose(memory.from, plan.pose, enter)
@@ -105,6 +106,22 @@ function drawFlow(state: Momentum, plan: BodyPlan, seconds: number): FightPose {
   const duration = Math.max(1, blend * 60)
   const progress = Math.min(1, Math.max(0, ((seconds - memory.since) * 60) / duration))
   return hermite({ from: memory.from, to: plan.pose, velocity: state.outgoing, duration, progress })
+}
+
+/** Air and special timelines may not have a sampled contact. Preserve their keys
+ * after a short hand-off, and never smooth past the start of the active window. */
+function followNativeKeys(state: Momentum, pose: FightPose, attack: AttackFlowFrame) {
+  const frames = Math.min(4, attack.startup)
+  if (!state.pose.chained || attack.frame >= frames) return pose
+  if (attack.frame === 0) return state.pose.from
+  const p = attack.frame / frames
+  return hermite({
+    from: state.pose.from,
+    to: pose,
+    velocity: state.outgoing,
+    duration: frames,
+    progress: p,
+  })
 }
 
 function drawStartup(state: Momentum, attack: AttackFlowFrame & { contact: FightPose }): FightPose {
@@ -119,10 +136,14 @@ function drawStartup(state: Momentum, attack: AttackFlowFrame & { contact: Fight
     loadAt: attack.loadAt,
   }
   if (state.pose.chained) return linkedStrikePose(input)
-  const pose = physicalComboCurve(input)
+  const pose = windUp(physicalComboCurve(input), attack.transfer, input.progress)
   if (!attack.lunge) return pose
   // The legs begin their drive early while the upper body keeps its own preparation beat.
-  const legs = physicalComboCurve({ ...input, loadAt: 0.16 })
+  const legs = windUp(
+    physicalComboCurve({ ...input, loadAt: 0.16 }),
+    attack.transfer,
+    input.progress,
+  )
   return { ...pose, ...pickJoints(legs, LUNGE_JOINTS) }
 }
 

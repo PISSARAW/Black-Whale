@@ -89,11 +89,21 @@ function lowSlidePlan(fighter: ArcadeFighter, standing: FightPose): BodyPlan {
 
 function swayPlan(fighter: ArcadeFighter, standing: FightPose): BodyPlan {
   const progress = 1 - (fighter.swayFrames ?? 0) / SWAY_FRAMES
-  const strength = Math.sin(progress * Math.PI)
+  // The upper body clears first, then the back leg catches the weight.
+  const exit = Math.min(1, progress / 0.32)
+  const recover = Math.max(0, (progress - 0.42) / 0.58)
+  const strength = Math.sin((exit * Math.PI) / 2) * (1 - recover * recover * (3 - 2 * recover))
+  const catchWeight = Math.sin(Math.PI * progress) ** 2
+  const support: FightPose = {
+    rearHip: [-0.13 * catchWeight, 0, 0],
+    rearKnee: [0.24 * catchWeight, 0, 0],
+    pelvis: [0, 0.12 * catchWeight, 0],
+    neck: [0.09 * strength, -0.12 * catchWeight, 0],
+  }
   const retreat = PHYSICAL_LOCOMOTION[fighter.id]?.backward[1]
   const sway = retreat ? addPoses(scalePose(SWAY_POSE, 0.48), retreat) : SWAY_POSE
   return {
-    pose: addPoses(standing, scalePose(sway, strength)),
+    pose: addPoses(standing, scalePose(sway, strength), support),
     plant: true,
     key: 'sway:back',
     blend: 0.03,

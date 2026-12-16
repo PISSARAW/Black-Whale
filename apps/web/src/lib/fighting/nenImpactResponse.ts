@@ -107,8 +107,9 @@ function projectilePose(response: NenImpactResponse, lag: number, toward: number
 export function nenConstraintPlan(state: FightState, side: FightSide): BodyPlan | null {
   const fighter = state[side]
   if (!canResist(fighter)) return null
-  const gum = state.bungeeGum
-  const pulling = gum?.target === side && gum.retracting
+  const motion = tetherMotion(state, side)
+  if (motion === 'rebound') return reboundDrive()
+  const pulling = motion === 'recall'
   if (!pulling && !bound(fighter)) return null
   const opponent = state[side === 'player' ? 'opponent' : 'player']
   const toward = Math.sign(opponent.x - fighter.x) * fighter.facing
@@ -127,6 +128,30 @@ export function nenConstraintPlan(state: FightState, side: FightSide): BodyPlan 
     plant: true,
     key: pulling ? 'nen-pull-resistance' : 'nen-bound-resistance',
     blend: 0.04,
+  }
+}
+
+function tetherMotion(state: FightState, side: FightSide) {
+  const gum = state.bungeeGum
+  if (!gum?.retracting) return null
+  if (gum.rebounding) return gum.owner === side ? 'rebound' : null
+  return gum.target === side ? 'recall' : null
+}
+
+function reboundDrive(): BodyPlan {
+  return {
+    key: 'nen-rebound-drive',
+    plant: true,
+    blend: 0.04,
+    pose: {
+      body: [0.24, 0, 0],
+      chest: [0.09, -0.1, 0],
+      head: [-0.18, 0, 0],
+      leadHip: [-0.25, 0, 0],
+      leadKnee: [0.36, 0, 0],
+      rearHip: [0.19, 0, 0],
+      rearKnee: [0.14, 0, 0],
+    },
   }
 }
 

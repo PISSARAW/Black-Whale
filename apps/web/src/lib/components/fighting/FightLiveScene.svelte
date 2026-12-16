@@ -1,4 +1,5 @@
 <script lang="ts">
+  export let director: import('$lib/fighting/replayDirector').ReplayDirector | undefined = undefined
   import { onMount } from 'svelte'
   import type { VictoryFrame } from '$lib/fighting/victory/playback'
   import type { IntroFrame } from '$lib/fighting/presentation/introPlayback'
@@ -44,6 +45,7 @@
 
 <div class="live-scene" bind:this={host}>
   <FightScene
+    {director}
     {active}
     {showRecovery}
     state={comparison.main}

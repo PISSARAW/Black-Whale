@@ -1,4 +1,5 @@
 <script lang="ts">
+  export let director: import('$lib/fighting/replayDirector').ReplayDirector | undefined = undefined
   import { onMount } from 'svelte'
   import { createVictoryPlayback } from '$lib/fighting/victory/playback'
   import { mountVictoryClock } from '$lib/fighting/victory/clock'
@@ -123,6 +124,7 @@
       <FightEasterEggCaptions state={visibleState} {language} />{/if}
     {#key sceneKey}
       <FightLiveScene
+        {director}
         active={!paused}
         showRecovery={showRecovery && !victoryActive}
         {state}

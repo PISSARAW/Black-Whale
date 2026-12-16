@@ -130,3 +130,23 @@ Validation de livraison : 358 tests unitaires réussis dans 15 fichiers, quatre
 parcours Playwright réussis sur le build isolé de production, build, ESLint et
 formatage valides. Le typage ne signale aucune erreur ; quatre avertissements
 antérieurs subsistent dans la route Infiltration.
+
+## Mode réalisateur
+
+Ouvrir un replay, puis **Pause → Replays**. Choisir la position et la vitesse
+de lecture, vérifier le cadrage dans l’aperçu et lancer **Enregistrer depuis ce
+point**. La pause arrête la prise. La fin du replay et la limite choisie
+(5, 15, 30 ou 60 secondes réelles) l’arrêtent également. Retourner dans ce
+même panneau pour télécharger la dernière vidéo avant la prochaine prise ou
+avant de quitter le combat.
+
+Le navigateur recadre le canevas WebGL après le rendu, sans le HUD HTML,
+sans audio et sans transfert réseau. La sortie vise 30 images/s en 1280 × 720
+ou 720 × 1280. La fluidité et le niveau de détail dépendent de la machine et
+de la résolution du jeu. Le navigateur choisit WebM ou, à défaut, MP4 selon
+les formats disponibles dans MediaRecorder. L’export JSON reste indépendant.
+
+Depuis `apps/web`, lancer `node scripts/check-fighting-director.mjs` avec
+Chromium Playwright ou renseigner `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
+Le contrôle encode une mire WebGL, décode et télécharge les deux formats
+d’image, puis vérifie le comportement sans MediaRecorder.

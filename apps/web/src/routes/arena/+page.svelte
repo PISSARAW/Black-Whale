@@ -8,6 +8,14 @@
   import ReplayPanel from '$lib/components/arena/ReplayPanel.svelte'
   import ArenaV3Panel from '$lib/components/arena/ArenaV3Panel.svelte'
   import ArenaHatsuFx from '$lib/components/arena/ArenaHatsuFx.svelte'
+  import ArenaTools from './ArenaTools.svelte'
+  import {
+    CAMERA_KEY,
+    CAMERA_DEFAULTS,
+    activeStick,
+    cameraSettings,
+    duelStride,
+  } from '$lib/arena/drive'
   import ArenaResult from './ArenaResult.svelte'
   import ArenaBriefing from '$lib/components/arena/ArenaBriefing.svelte'
   import ArenaSetupPanel from '$lib/components/arena/ArenaSetupPanel.svelte'
@@ -100,6 +108,7 @@
   import { breadcrumbSchema } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
   import './arena.css'
+  import './arenaMovement.css'
   import type { PageData } from './$types'
   import { arenaNen } from '$lib/nen/tourAdapters'
   import { isNenControlCode } from '$lib/nen/controls'
@@ -150,7 +159,7 @@
   let started = $state(false)
   let briefingOpen = $state(true)
   let manualOpen = $state(false)
-  type ArenaPanel = 'map' | 'status' | 'ryu' | 'keys' | 'match'
+  type ArenaPanel = 'map' | 'status' | 'ryu' | 'keys' | 'match' | 'camera'
   let arenaPanel = $state<ArenaPanel | null>(null)
   let position = $state<Vec2>(terrain.spawns[0])
   let heading = $state(0)
@@ -196,7 +205,12 @@
   let playerMotionSeq = 0
   let opponentMotionSeq = 0
   let commandAnimation = $state<CommandAnimation | null>(null)
+  let camera = $state({ ...CAMERA_DEFAULTS })
   const heldDirection = createHeldDirection()
+  function onStick(value: Vec2 | null) {
+    heldDirection.setStick(value)
+    moveDirection = heldDirection.current()
+  }
   const clashKeyboard = createKeyboardMapper()
   let clashBindings = $state(defaultBindings())
   let clashAuraHeld = false
@@ -250,6 +264,7 @@
   let replayOrigin = $state<'local' | 'shared' | null>(null)
 
   function toggleArenaPanel(panel: ArenaPanel) {
+    releaseControls()
     arenaPanel = arenaPanel === panel ? null : panel
     window.setTimeout(() => document.exitPointerLock?.(), 0)
   }
@@ -343,7 +358,7 @@
         tierId: terrain.tierId,
         ground: ground + game.player.height,
       },
-      perspective: 'third-person',
+      perspective: camera.free ? 'first-person' : 'third-person',
       nen: playerNen,
     }),
   )
@@ -495,7 +510,7 @@
         fighterId,
         slot,
         position: game.player.position,
-        heading: opponentVisible ? facing(playerAt, opponentAt) : heading,
+        heading: opponentVisible && !camera.free ? facing(playerAt, opponentAt) : heading,
         targetObject: aimedSolidAt
           ? { id: aimedSolidAt.id, position: solidCentre(aimedSolidAt) }
           : undefined,
@@ -548,7 +563,12 @@
 
   function beginAttackApproach(): boolean {
     return (
-      opponentVisible && !aimedSolidAt && opponentGap > STRIKE_RANGE && opponentGap <= 6 && rush()
+      !camera.free &&
+      opponentVisible &&
+      !aimedSolidAt &&
+      opponentGap > STRIKE_RANGE &&
+      opponentGap <= 6 &&
+      rush()
     )
   }
 
@@ -693,6 +713,7 @@
   }
 
   function onKeyDown(event: KeyboardEvent) {
+    if (arenaPanel === 'camera') return
     heldDirection.down(event.code)
     moveDirection = heldDirection.current()
     if (useArenaSpatialCommand(event, true) || useClashCommand(event, true)) {
@@ -714,6 +735,15 @@
     })
   }
 
+  function releaseControls() {
+    heldDirection.clear()
+    moveDirection = null
+    clashKeyboard.clear()
+    clashAuraHeld = false
+    clashGuardHeld = false
+    touchGuardHeld = false
+  }
+
   function onKeyUp(event: KeyboardEvent | FocusEvent) {
     if ('code' in event) {
       heldDirection.up(event.code)
@@ -722,11 +752,7 @@
         event.stopPropagation()
       }
     } else {
-      heldDirection.clear()
-      clashKeyboard.clear()
-      clashAuraHeld = false
-      clashGuardHeld = false
-      touchGuardHeld = false
+      releaseControls()
     }
     moveDirection = heldDirection.current()
   }
@@ -795,6 +821,7 @@
     jumpTo = terrain.id
     jumpAt = terrain.spawns[0]
     jumpHeading = facing(terrain.spawns[0], terrain.spawns[1])
+    jumpPitch = 0
     started = false
     playerMotion = 'idle'
     opponentMotion = 'idle'
@@ -961,6 +988,7 @@
   }
 
   onMount(() => {
+    camera = cameraSettings(safeStorageGet(localStorage, CAMERA_KEY))
     const campaignPreset = ARENA_CAMPAIGN.find(({ id }) => id === missionId)
     const experience = resolveArenaExperience({
       formatId,
@@ -1124,12 +1152,16 @@
     keyboardNen={false}
     paceMultiplier={1.55}
     movementDisabled={rushTime > 0 || game.hitstop > 0 || !arenaFootworkAvailable(game.player)}
-    thirdPerson={{
-      target: game.opponent.position,
-      distance: 3.6,
-      shoulder: 0.48,
-      lockOn: true,
-    }}
+    drive={{ ...camera, stride: duelStride, filterStick: activeStick, onStick }}
+    thirdPerson={camera.free
+      ? null
+      : {
+          target: game.opponent.position,
+          distance: 3.6,
+          shoulder: 0.48,
+          lockOn: opponentVisible,
+          walls: terrain.walls,
+        }}
     inputDisabled={briefingOpen || manualOpen || arenaPanel !== null || game.outcome !== 'playing'}
     eyeHeightOffset={game.player.height}
     cameraImpulse={arenaImpactCamera(game)}
@@ -1263,38 +1295,18 @@
   {/if}
 
   {#if game.outcome === 'playing'}
-    <nav class="arena-tools" aria-label={$locale === 'fr' ? "Outils de l'arène" : 'Arena tools'}>
-      <button
-        type="button"
-        aria-pressed={arenaPanel === 'map'}
-        onclick={() => toggleArenaPanel('map')}
-      >
-        <span aria-hidden="true">▱</span><b>{$locale === 'fr' ? 'Plan' : 'Map'}</b>
-      </button>
-      <button
-        type="button"
-        aria-pressed={arenaPanel === 'status'}
-        onclick={() => toggleArenaPanel('status')}
-      >
-        <span aria-hidden="true">◫</span><b>{$locale === 'fr' ? 'Duel' : 'Status'}</b>
-      </button>
-      <button
-        type="button"
-        aria-pressed={arenaPanel === 'keys'}
-        onclick={() => toggleArenaPanel('keys')}
-      >
-        <span aria-hidden="true">⌨</span><b>{$locale === 'fr' ? 'Touches' : 'Keys'}</b>
-      </button>
-      <button
-        type="button"
-        onclick={() => {
-          arenaPanel = null
-          manualOpen = true
-        }}
-      >
-        <span aria-hidden="true">?</span><b>{$locale === 'fr' ? 'Aide' : 'Help'}</b>
-      </button>
-    </nav>
+    <ArenaTools
+      panel={arenaPanel}
+      {clashKey}
+      activeGroup={commandGroup(commandAnimation)}
+      toggle={toggleArenaPanel}
+      french={$locale === 'fr'}
+      bind:settings={camera}
+      help={() => {
+        arenaPanel = null
+        manualOpen = true
+      }}
+    />
   {/if}
 
   <ArenaSetupPanel
@@ -1316,35 +1328,6 @@
       } else if (arenaPanel === 'match') arenaPanel = null
     }}
   />
-
-  {#if arenaPanel === 'keys'}
-    <div class="combat-keys" aria-label={$t.arena.keys.label}>
-      <span class:active={commandGroup(commandAnimation) === 'strike'}
-        ><kbd>{clashKey('playerLight')}</kbd>{$locale === 'fr' ? 'Léger' : 'Light'}</span
-      >
-      <span class:active={commandGroup(commandAnimation) === 'strike'}
-        ><kbd>{clashKey('playerHeavy')}</kbd>{$locale === 'fr' ? 'Lourd' : 'Heavy'}</span
-      >
-      <span class:active={commandGroup(commandAnimation) === 'strike'}
-        ><kbd>{clashKey('playerSpecial')}</kbd>{$locale === 'fr' ? 'Spécial' : 'Special'}</span
-      >
-      <span><kbd>{clashKey('playerThrow')}</kbd>{$locale === 'fr' ? 'Projection' : 'Throw'}</span>
-      <span><kbd>{clashKey('playerFinisher')}</kbd>{$locale === 'fr' ? 'Ultime' : 'Finisher'}</span>
-      <span><kbd>{clashKey('playerGuard')}</kbd>{$t.arena.action.guard}</span>
-      <span class:active={commandGroup(commandAnimation) === 'mode'}
-        ><kbd>{clashKey('playerAura')}</kbd>Aura</span
-      >
-      <span><kbd>{clashKey('playerOn')}</kbd>On</span>
-      <span><kbd>{clashKey('playerNen')} + J/K/L/I/H</kbd>Nen</span>
-      <span class:active={commandGroup(commandAnimation) === 'hatsu'}
-        ><kbd>{clashKey('playerContext')}</kbd>Hatsu</span
-      >
-      <span><kbd>X</kbd>{$locale === 'fr' ? 'Saut' : 'Jump'}</span>
-      <span><kbd>R</kbd>{$locale === 'fr' ? 'Esquive' : 'Evade'}</span>
-      <span><kbd>F</kbd>{$locale === 'fr' ? 'Ruée' : 'Rush'}</span>
-      <span><kbd>{clashKey('pause')}</kbd>Pause</span>
-    </div>
-  {/if}
 
   {#if game.outcome === 'playing'}
     <ArenaNenDock

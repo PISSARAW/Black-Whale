@@ -59,7 +59,7 @@ function neutralSlot(action: MoveAction): MoveSlot {
   return action
 }
 
-const FORWARD_CODES = new Set(['KeyW', 'ArrowUp'])
+const FORWARD_CODES = new Set(['KeyW', 'KeyZ', 'ArrowUp'])
 const BACK_CODES = new Set(['KeyS', 'ArrowDown'])
 const LEFT_CODES = new Set(['KeyA', 'KeyQ', 'ArrowLeft'])
 const RIGHT_CODES = new Set(['KeyD', 'ArrowRight'])
@@ -68,6 +68,12 @@ const DIRECTION_CODES = new Set([...FORWARD_CODES, ...BACK_CODES, ...LEFT_CODES,
 /** Tracks the held forward/back keys; the movement itself stays with the Tour scene. */
 export function createHeldDirection() {
   const held = new Set<string>()
+  let stick: Vec2 | null = null
+  function axis(positive: Set<string>, negative: Set<string>, analog: number) {
+    const down = (codes: Set<string>) => [...held].some((code) => codes.has(code))
+    return Number(down(positive)) - Number(down(negative)) + analog
+  }
+  const forwardAxis = () => axis(FORWARD_CODES, BACK_CODES, stick?.[1] ?? 0)
   return {
     down(code: string) {
       if (DIRECTION_CODES.has(code)) held.add(code)
@@ -77,20 +83,19 @@ export function createHeldDirection() {
     },
     clear() {
       held.clear()
+      stick = null
+    },
+    setStick(value: Vec2 | null) {
+      stick = value
     },
     current(): ArenaDirection {
-      const forward = [...held].some((code) => FORWARD_CODES.has(code))
-      const back = [...held].some((code) => BACK_CODES.has(code))
-      if (forward === back) return null
-      return forward ? 'forward' : 'back'
+      const advance = forwardAxis()
+      if (Math.abs(advance) < 0.2) return null
+      return advance > 0 ? 'forward' : 'back'
     },
     vector(heading: number, fallback: 'still' | 'back' = 'still'): Vec2 {
-      const advance =
-        Number([...held].some((code) => FORWARD_CODES.has(code))) -
-        Number([...held].some((code) => BACK_CODES.has(code)))
-      const strafe =
-        Number([...held].some((code) => RIGHT_CODES.has(code))) -
-        Number([...held].some((code) => LEFT_CODES.has(code)))
+      const advance = forwardAxis()
+      const strafe = axis(RIGHT_CODES, LEFT_CODES, stick?.[0] ?? 0)
       const resolvedAdvance = advance === 0 && strafe === 0 && fallback === 'back' ? -1 : advance
       const x = -Math.sin(heading) * resolvedAdvance + Math.cos(heading) * strafe
       const y = -Math.cos(heading) * resolvedAdvance - Math.sin(heading) * strafe

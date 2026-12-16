@@ -1,6 +1,6 @@
 import { stickVector } from '$lib/tour/navigation'
 import type { Vec2 } from '$lib/tour/types'
-export function tourStick() {
+export function tourStick(onChange?: (value: Vec2 | null) => void) {
   /**
    * The virtual joystick, as a vector inside the unit circle: `x` to the right,
    * `z` forward. The keyboard's held keys deliberately stay out of Svelte's
@@ -21,6 +21,7 @@ export function tourStick() {
       finger.clientX - (base.left + base.width / 2),
       finger.clientY - (base.top + base.height / 2),
     )
+    onChange?.(stick)
   }
 
   const gripStick = (event: TouchEvent) => {
@@ -36,14 +37,19 @@ export function tourStick() {
     }
   }
 
+  const reset = () => {
+    stickFinger = null
+    stick = null
+    onChange?.(null)
+  }
   const dropStick = (event: TouchEvent) => {
     for (const finger of Array.from(event.changedTouches)) {
       if (finger.identifier !== stickFinger) continue
-      stickFinger = null
-      stick = null
+      reset()
     }
   }
   return {
+    reset,
     gripStick,
     dragStick,
     dropStick,

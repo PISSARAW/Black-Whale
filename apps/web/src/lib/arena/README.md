@@ -4,7 +4,7 @@ etage: 2
 couvre:
   - apps/web/src/lib/arena/**
 depend-de: [07-les-modes]
-revu-le: 2026-11-15
+revu-le: 2026-12-16
 decisions: [adr-002]
 ---
 
@@ -20,13 +20,31 @@ Arena is split into three deterministic layers:
 locomotion, walls and aiming, while
 [combat/fightingMove.ts](../combat/fightingMove.ts) projects Fighting's authored
 startup, reach, recovery, aura cost and strength onto each attacker's local 3D
-axis. The camera wears the player's own fighter model
+axis. In first person, the camera wears the player's own fighter model
 ([selfBody.ts](selfBody.ts)): its head is not drawn, the body stands just
 behind the eyes and turns with them, so looking down shows the chest and feet,
 and a guard or a strike lifts its arms into view
 ([tour/humanFirstPerson.ts](../tour/humanFirstPerson.ts)). The opponent uses the
 same shared character rig. Exact named specials are routed through their
 per-fighter Arena systems rather than flattened into generic strikes.
+
+### Solo camera and movement
+
+The eye button opens **Camera and movement** and pauses the solo duel.
+Shoulder view tracks the opponent while the terrain allows a clear line of
+sight. The camera shortens its offset near a wall. In first person the mouse
+or a swipe controls aim. A light attack uses the current heading. Press F or
+tap Rush for a deliberate approach.
+
+The horizontal arrows strafe in Arena. A movement key or the virtual stick
+sets the direction for jumps and evasions. With no direction held, an evade
+goes backwards. [drive.ts](drive.ts) filters stick drift and shortens the
+acceleration and braking ramps without changing top speed.
+
+The browser stores perspective, vertical field of view (55–100°), sensitivity
+(0.25–2.5×) and shake reduction under `black-whale:arena-camera:v1`.
+Reset restores shoulder tracking, 72°, 1× and normal camera motion. System
+motion preferences still apply. Camera settings stay local to the player.
 
 ### Clash combat grammar in first person
 

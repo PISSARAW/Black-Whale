@@ -1,0 +1,13 @@
+/* Reserve the thumb area above the technique and move rows. */
+@media (any-pointer: coarse) {
+  .arena-world [role='application'].touch-none {
+    bottom: calc(9rem + env(safe-area-inset-bottom));
+    left: max(1rem, env(safe-area-inset-left));
+  }
+}
+
+@media (any-pointer: coarse) and (max-width: 800px) {
+  .arena-world [role='application'].touch-none {
+    bottom: calc(14rem + env(safe-area-inset-bottom));
+  }
+}

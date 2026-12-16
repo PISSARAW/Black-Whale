@@ -214,6 +214,7 @@ export interface Props {
   /** Named canonical bodies by room; sound may react without drawing a crowd. */
   roomOccupancy?: Readonly<Record<string, number>>
   /** Mode-owned injury or boost applied to ordinary walking pace. */
+  drive?: import('./sceneDrive').SceneDrive
   paceMultiplier?: number
   nenCauses?: readonly NenCauseEntry[]
   staggered?: boolean

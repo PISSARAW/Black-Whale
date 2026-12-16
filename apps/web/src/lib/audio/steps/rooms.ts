@@ -47,6 +47,11 @@ export interface RoomEntry {
   neighbour?: HeardNeighbour | null
 }
 
+/** A room observed before the first gesture still needs its impulse response after unmuting. */
+export function roomAudioNeeded(key: string) {
+  return currentGraph() !== null && key !== currentRoomKey()
+}
+
 export function enterRoom(entry: RoomEntry) {
   const g = currentGraph()
   if (!g) return

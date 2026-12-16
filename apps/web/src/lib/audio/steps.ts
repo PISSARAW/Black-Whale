@@ -30,8 +30,15 @@
  * still calls this file, and calls it a great deal: it is the hot path.
  */
 
-export { enterDeck, enterRoom, nearWall } from './steps/rooms'
+export { enterDeck, enterRoom, nearWall, roomAudioNeeded } from './steps/rooms'
 export { listenFrom, lookFrom, type Standing } from './steps/listener'
 export { footstep, rewindSound } from './steps/voices'
 export { setStepsAuraQuiet, setStepsMuffled } from './steps/graph'
-export { startSteps, stepsPlaying, stepsWereSilenced, stopSteps, toggleSteps } from './steps/toggle'
+export {
+  releaseSteps,
+  startSteps,
+  stepsPlaying,
+  stepsWereSilenced,
+  stopSteps,
+  toggleSteps,
+} from './steps/toggle'

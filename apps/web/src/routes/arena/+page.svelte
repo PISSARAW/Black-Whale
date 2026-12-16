@@ -35,6 +35,7 @@
   import { arenaHatsuEffect, worksInArena } from '$lib/arena/hatsu'
   import { arenaDefinition } from '$lib/arena/hatsu/contract'
   import { zoneFromPitch } from '$lib/arena/targeting'
+  import { ArenaSoundtrack, enterArenaSound } from '$lib/arena/soundtrack'
   import { playArenaHatsu, playArenaImpact } from '$lib/arena/audio'
   import {
     difficultyLabel,
@@ -120,7 +121,12 @@
     type ControlCommand,
   } from '$lib/fighting/fightInputBindings'
   import { arenaMoveSlot, createHeldDirection, type ArenaDirection } from '$lib/arena/moveSlot'
-  import { standardNenCommand, type CommandAnimation } from '$lib/arena/nenCommands'
+  import {
+    commandGroup,
+    commandLabel,
+    standardNenCommand,
+    type CommandAnimation,
+  } from '$lib/arena/nenCommands'
   import { comboCount } from '$lib/combat/moveChain'
   import { arenaSelfBody } from '$lib/arena/selfBody'
   import { arenaOpponentActor } from '$lib/arena/combatActors'
@@ -152,6 +158,7 @@
   let plan = $state(ship.plans.get(terrain.tierId)!)
   let ground = $derived(floorOf(terrain.space, plan.tier))
 
+  const soundtrack = new ArenaSoundtrack()
   let game = $state.raw(freshGame())
   let started = $state(false)
   let briefingOpen = $state(true)
@@ -319,6 +326,9 @@
   let playerBeat = $derived(exchangeMotion(pov, 'player'))
   let opponentBeat = $derived(exchangeMotion(pov, 'opponent'))
   let playerMotion = $derived(playerBeat.motion)
+  const audibleOpponent = $derived(
+    opponentVisible && !reading.concealed ? { at: opponentAt, spaceId: opponentSpaceId } : null,
+  )
   let opponentPresence = $derived(
     arenaDuelPresence({
       state: pov,
@@ -621,7 +631,7 @@
     )
     if (accepted) {
       hatsuAnimationSeq += 1
-      playArenaHatsu(hatsuEffect, $activeHatsu)
+      playArenaHatsu(hatsuEffect, $activeHatsu, null)
     }
   }
 
@@ -776,7 +786,9 @@
     const elapsed = last === 0 ? 0 : (now - last) / 1000
     last = now
     owed = Math.min(owed + elapsed, 0.2)
-    if (briefingOpen || manualOpen || arenaPanel) {
+    const paused = briefingOpen || manualOpen || arenaPanel !== null
+    soundtrack.update(started && !paused ? pov : null, audibleOpponent)
+    if (paused) {
       if (rushTime > 0) cancelRush()
       owed = 0
       return
@@ -863,7 +875,7 @@
 
   function animateExchange(event: CombatEvent) {
     stats = recordEvent(stats, event)
-    playArenaImpact(event.impact)
+    playArenaImpact(event.impact, audibleOpponent)
   }
 
   function finishRun() {
@@ -896,24 +908,6 @@
       },
       animation === 'ko' ? 850 : 620,
     )
-  }
-
-  function commandGroup(animation: CommandAnimation | null): string | null {
-    if (!animation) return null
-    if (animation.startsWith('zone-') || animation.startsWith('ryu-')) return 'ryu'
-    if (animation === 'ten' || animation === 'ren' || animation === 'zetsu') return 'mode'
-    return animation
-  }
-
-  function commandLabel(animation: CommandAnimation): string {
-    if (animation.startsWith('zone-')) {
-      const zone = animation.slice(5) as BodyZone
-      return `Ryu · ${$t.arena.zone[zone]}`
-    }
-    if (animation === 'ryu-up') return `Ryu · ${Math.round(game.player.attackShare * 100)}% ATK`
-    if (animation === 'ryu-down')
-      return `Ryu · ${Math.round(100 - game.player.attackShare * 100)}% DEF`
-    return animation.toUpperCase()
   }
 
   function later(callback: () => void, delay: number) {
@@ -1041,6 +1035,7 @@
     document.removeEventListener('keydown', onKeyDown, true)
     document.removeEventListener('keyup', onKeyUp, true)
     window.removeEventListener('blur', onKeyUp)
+    soundtrack.reset()
     cancelAnimationFrame(frame)
     for (const timer of motionTimers) window.clearTimeout(timer)
     closeHatsuGate()
@@ -1099,7 +1094,10 @@
       goal={arenaFormatGoal(activeFormat, $locale === 'fr')}
       sector={persistentSector ? sectorSituation : null}
       french={$locale === 'fr'}
-      onStart={() => (briefingOpen = false)}
+      onStart={() => {
+        briefingOpen = false
+        enterArenaSound()
+      }}
     />
   {/if}
   <TourScene
@@ -1194,7 +1192,7 @@
       <div class="command-fx {commandAnimation}" aria-hidden="true">
         <i class="command-ring"></i>
         <i class="command-core"></i>
-        <b>{commandLabel(commandAnimation)}</b>
+        <b>{commandLabel(commandAnimation, $t.arena.zone, game.player.attackShare)}</b>
       </div>
     {/if}
   {/key}

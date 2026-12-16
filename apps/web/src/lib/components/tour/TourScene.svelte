@@ -133,6 +133,7 @@
   import {
     enterDeck,
     enterRoom,
+    roomAudioNeeded,
     footstep,
     listenFrom,
     lookFrom,
@@ -140,7 +141,7 @@
     setStepsMuffled,
     startSteps,
     stepsWereSilenced,
-    stopSteps,
+    releaseSteps,
   } from '$lib/audio/steps'
   import { Passage, aimedDoor } from '$lib/tour/passage.svelte'
   import TourPassage from './TourPassage.svelte'
@@ -3564,7 +3565,6 @@
       let wormFrom: string | null = null
       let lastSpaceId: string | null = null
       let lastRoomAudioBasisKey: string | null = null
-      let lastRoomAudioKey: string | null = null
       let lastRoomNeighbour: ReturnType<typeof heardNeighbourOf> = null
       /** How long since the fish last took something, in seconds. */
       let sinceBite = 0
@@ -3646,7 +3646,6 @@
         wormFrom = null
         currentSpace = spaceAt(ship.plans.get(origin.tierId)!, pointer)
         lastSpaceId = currentSpace?.id ?? null
-        lastRoomAudioKey = null
         lastRoomAudioBasisKey = null
         camera.position.set(pointer[0], origin.eye, pointer[1])
         laplaceFigures?.start(origin)
@@ -4635,8 +4634,7 @@
               neighbour: lastRoomNeighbour,
             })
           : null
-        if (standing && audioKey !== null && audioKey !== lastRoomAudioKey) {
-          lastRoomAudioKey = audioKey
+        if (standing && audioKey !== null && roomAudioNeeded(audioKey)) {
           const condition = conditionFor(standing, plan.tier)
           // Sabine on the volume the blueprint already gives, crossfaded over the
           // threshold: a cabin rings for half a second and the promenade for four.
@@ -4648,7 +4646,7 @@
             sound: roomSoundProfileOf(standing, condition, closedVents),
             neighbour: lastRoomNeighbour,
           })
-        } else if (!standing) lastRoomAudioKey = null
+        }
 
         if (standingId !== lastSpaceId) {
           lastSpaceId = standingId
@@ -4977,7 +4975,7 @@
         gangwayView?.dispose()
         spiralView?.dispose()
         // The walk is over: no more footsteps, and the audio graph goes with it.
-        stopSteps()
+        releaseSteps()
         shells?.geometry.dispose()
         shells = null
         shellMaterial.dispose()

@@ -1,3 +1,4 @@
+import { FIXED_STEP } from './fightClock'
 import { beginFight, createFight, performMove, tickFight } from './engine'
 import { setTrainingDummy, setTrainingResources } from './trainingSession'
 import { trainingCanAct } from './trainingMeasurement'
@@ -18,6 +19,7 @@ export interface ExchangeProbeOptions {
   position?: 'center' | 'left' | 'right'
   slot?: MoveSlot
   frames?: number
+  stopAtGuard?: boolean
 }
 
 /** Real commands and ticks. Infinite HP lengthens observation; aura remains finite. */
@@ -85,17 +87,22 @@ export function probeGroundedExchange(options: ExchangeProbeOptions) {
     })
     const previous = state.impact?.sequence
     const guard = { ...EMPTY_INPUT, guard: sample.hits >= 3, down: slot.startsWith('low') }
-    state = tickFight(state, target === 'player' ? guard : EMPTY_INPUT, {
-      dt: 1 / 60,
-      opponentInput: target === 'opponent' ? guard : EMPTY_INPUT,
-      ai: false,
-    })
+    state = tickExchange(state, target, guard)
     observeProbe(sample, { state, side, previous })
     if (sample.hits && actionable(state, target)) actionableFrames++
+    if (options.stopAtGuard && sample.guardAt !== null) break
   }
   return { ...sample, actionableFrames, frame: state.frame }
 }
 
 function actionable(state: FightState, side: FightSide): boolean {
   return state.hitstop === 0 && trainingCanAct(state[side])
+}
+
+function tickExchange(state: FightState, target: FightSide, guard: typeof EMPTY_INPUT) {
+  return tickFight(state, target === 'player' ? guard : EMPTY_INPUT, {
+    dt: FIXED_STEP,
+    opponentInput: target === 'opponent' ? guard : EMPTY_INPUT,
+    ai: false,
+  })
 }

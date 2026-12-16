@@ -122,15 +122,15 @@ export const ROSTER_COMBAT_ROUTES: Record<
     ['airLight', 'airHeavy'],
   ],
   melody: [
-    ['standingLight', 'standingHeavy', 'forwardLight'],
+    ['standingLight', 'standingHeavy', 'backHeavy'],
     ['lowLight', 'forwardLight', 'lowHeavy'],
     ['backHeavy', 'forwardLight'],
     ['airLight', 'airHeavy'],
   ],
   basho: [
     ['standingLight', 'standingHeavy', 'forwardHeavy'],
-    ['lowLight', 'standingHeavy', 'backHeavy'],
-    ['backHeavy', 'forwardHeavy'],
+    ['lowLight', 'forwardLight', 'forwardHeavy'],
+    ['backHeavy', 'lowHeavy'],
     ['airLight', 'airHeavy'],
   ],
   camilla: [
@@ -140,8 +140,8 @@ export const ROSTER_COMBAT_ROUTES: Record<
     ['airLight', 'airHeavy'],
   ],
   halkenburg: [
-    ['standingLight', 'standingHeavy', 'lowHeavy'],
-    ['lowLight', 'standingHeavy', 'backHeavy'],
+    ['standingLight', 'forwardLight', 'standingHeavy'],
+    ['lowLight', 'standingHeavy', 'forwardHeavy'],
     ['backHeavy', 'lowHeavy'],
     ['airLight', 'airHeavy'],
   ],
@@ -159,8 +159,8 @@ export const ROSTER_COMBAT_ROUTES: Record<
   ],
   luini: [
     ['standingLight', 'forwardLight', 'lowHeavy'],
-    ['lowLight', 'standingHeavy', 'backHeavy'],
-    ['backHeavy', 'forwardLight'],
+    ['lowLight', 'standingHeavy', 'forwardLight'],
+    ['backHeavy', 'forwardHeavy'],
     ['airLight', 'airHeavy'],
   ],
   bill: [

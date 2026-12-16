@@ -41,7 +41,7 @@ const STYLES = {
   sayird: style('coil', 'surge', [-0.58, 'head']),
   terebellum: style('coil', 'check', [0.26, 'hands']),
   yokotani: style('glide', 'brake', [0.45, 'torso']),
-  kurapika: style('measured', 'surge', [0, 'hands']),
+  kurapika: style('measured', 'surge', [-0.23, 'hands']),
   hisoka: style('check', 'coil', [-1.28, 'feet']),
   chrollo: style('glide', 'check', [0, 'hands']),
   benjamin: style('surge', 'brake', [0, 'head']),
@@ -63,11 +63,11 @@ const STYLES = {
   hinrigh: style('chase', 'check', [0.27, 'hands']),
   hanzo: style('brake', 'measured', [-0.36, 'feet']),
   zakuro: style('chase', 'brake', [-0.93, 'hands']),
-  melody: style('glide', 'glide', [-1.52, 'head']),
-  basho: style('coil', 'brake', [0.72, 'hands']),
-  luini: style('surge', 'flick', [-2.16, 'hands']),
+  melody: style('glide', 'glide', [-1.08, 'head']),
+  basho: style('coil', 'brake', [0.96, 'hands']),
+  luini: style('surge', 'flick', [-1.85, 'hands']),
   voconte: style('coil', 'flick', [-0.96, 'feet']),
-  halkenburg: style('measured', 'glide', [-1.66, 'torso']),
+  halkenburg: style('measured', 'glide', [-0.93, 'torso']),
 } satisfies Record<RosterFighterId, Style>
 
 export function exchangeStyle(id: FighterId): Style | undefined {

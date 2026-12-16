@@ -4,22 +4,21 @@ import { preparedControlBusy } from './preparationActions'
 import { predatorAiSlots } from './predatorAi'
 import { voconteAiSlots } from './vocontePresentation'
 import { controlledEntities } from './preparationActions'
-import { COHORT_WILL_FRAMES } from './preparationTuning'
+import { collectivePlan, passagePlan, musicPlan } from './preparationDecisions'
 import { varySlots, type ArsenalAiPlan } from './arsenalAiTypes'
 
 export const SECOND_ARSENAL_AI = {
   rihan: ({ state }) => predatorAiSlots(state),
   zakuro: () => [], // Blood commands run through maryAiAction, including copied blood.
-  melody: () => ['neutralSpecial'],
+  melody: ({ state, gap }) => musicPlan(state, gap),
   basho: ({ state, gap }) =>
     !state.opponent.bashoPoem?.ready && gap > 10 ? ['neutralSpecial'] : [],
   camilla: () => [], // Death triggers Cat's Name; the AI must never cast it.
-  halkenburg: ({ state }) =>
-    state.opponent.hatsuEffects.cohortWillFrames >= COHORT_WILL_FRAMES ? ['neutralSpecial'] : [],
+  halkenburg: ({ state }) => collectivePlan(state),
   gel: ({ roll }) =>
     varySlots(roll, ['neutralSpecial', 'forwardSpecial', 'downSpecial', 'backSpecial']),
   lynch: ({ state, gap }) => (!state.opponent.lynchQuestion && gap <= 18 ? ['neutralSpecial'] : []),
-  luini: ({ roll }) => (roll > 0.65 ? ['neutralSpecial'] : []),
+  luini: ({ state, gap }) => passagePlan(state, gap),
   bill: ({ state }) =>
     controlledEntities(state, 'opponent', 'bill').length ? [] : ['neutralSpecial'],
   furykov: ({ state }) => (!state.opponent.comboMaster ? ['neutralSpecial'] : []),

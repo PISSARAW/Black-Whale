@@ -1,3 +1,4 @@
+import { missStep } from './exchangeStyle'
 import { gelSnakeNormalAvailable } from './gelSnakeNormals'
 import { interruptHanzoBlade } from './hanzoBlade'
 import { CYCLOTRON_PUNCH, cyclotronAllowsAttack } from './phinksCyclotron'
@@ -58,7 +59,7 @@ export function advanceFighterAttack(fighter: ArcadeFighter): ArcadeFighter {
     data.startup,
   )
   if (!fighter.attack.impacted && frame >= data.startup + data.active) {
-    next = setIn(releaseFocusedAura(next), false)
+    next = missStep(setIn(releaseFocusedAura(next), false), data)
   }
   return frame >= attackTotal(data)
     ? {

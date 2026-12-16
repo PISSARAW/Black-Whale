@@ -1,3 +1,4 @@
+import { groundStrike, travelAt } from './exchangeStyle'
 import type { ArcadeFighter } from './types'
 
 declare module './types' {
@@ -20,7 +21,8 @@ export function advanceAttackDrive(fighter: ArcadeFighter, startup: number): Arc
     attack = fighter.attack
   if (!drive || !attack || drive.applied === drive.total) return fighter
   const p = Math.min(1, Math.max(0, (attack.frame / Math.max(1, startup) - 0.25) / 0.75))
-  const applied = drive.total * p * p * (3 - 2 * p)
+  const style = groundStrike(fighter)
+  const applied = drive.total * (style ? travelAt(style.strike, p) : p * p * (3 - 2 * p))
   return {
     ...fighter,
     x: bounded(fighter.x + fighter.facing * (applied - drive.applied)),

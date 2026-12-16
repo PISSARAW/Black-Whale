@@ -1,3 +1,4 @@
+import { dashImpulse } from './exchangeStyle'
 import { phinksLowDodge } from './phinksLowDodge'
 import { styleMobility } from './styleMobility'
 import { physicalCombatProfileFor } from './physicalCombatProfiles'
@@ -217,7 +218,7 @@ function advanceDash(
   dash: FighterDash,
   heldDirection: -1 | 0 | 1,
 ): ArcadeFighter {
-  const remaining = 1 - dash.frame / dash.frames
+  const remaining = dashImpulse(fighter, dash)
   const x = clamp(fighter.x + dash.direction * dash.peak * remaining * FIXED_STEP, MIN_X, MAX_X)
   const frame = dash.frame + 1
   const finished = frame >= dash.frames

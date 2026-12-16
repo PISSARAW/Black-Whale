@@ -6,6 +6,17 @@ import type { FightSituation } from './fightSituationalExpressions'
 // The endpoints of every lunge and the length of the punish window stay fixed.
 type Timing = { drive: number; miss: number }
 const choices: Partial<Record<FighterId, (f: ArcadeFighter) => Timing | undefined>> = {
+  hisoka: (f) => (f.motion?.heldDirection === -f.facing ? { drive: 0.62, miss: -1.72 } : undefined),
+  chrollo: (f) =>
+    f.ryuWindow > 0 && f.chrolloBook?.open ? { drive: 1.26, miss: -0.55 } : undefined,
+  benjamin: (f) => (f.motion?.heldDirection === f.facing ? { drive: 0.77, miss: 0 } : undefined),
+  biscuit: (f) =>
+    f.ryuWindow > 0
+      ? f.biscuitTrueForm
+        ? { drive: 1.12, miss: 0.85 }
+        : { drive: 0.68, miss: -0.67 }
+      : undefined,
+  bonolenov: (f) => (f.ryuWindow > 0 ? { drive: 1.43, miss: -1.09 } : undefined),
   melody: (f) => (f.ryuWindow > 0 ? { drive: 1.41, miss: -1.35 } : undefined),
   basho: (f) =>
     f.bashoPoem?.ready && f.bashoPoem.effect === 'ignite-punched-target'
@@ -67,6 +78,11 @@ function defensiveExpression(f: ArcadeFighter): FightSituation | undefined {
   return undefined
 }
 const WALK: Partial<Record<FighterId, FightSituation>> = {
+  hisoka: 'confidence',
+  chrollo: 'concentration',
+  benjamin: 'determination',
+  biscuit: 'confidence',
+  bonolenov: 'vigilance',
   melody: 'concentration',
   basho: 'vigilance',
   luini: 'confidence',
@@ -96,6 +112,11 @@ const WALK: Partial<Record<FighterId, FightSituation>> = {
 
 type Accent = { push: number; pitch: number; rays: number }
 const CONTACTS: Partial<Record<FighterId, Accent>> = {
+  hisoka: { push: 0.87, pitch: 14, rays: 1 },
+  chrollo: { push: 0.68, pitch: 6, rays: -2 },
+  benjamin: { push: 1.17, pitch: -14, rays: 1 },
+  biscuit: { push: 1.05, pitch: -6, rays: 0 },
+  bonolenov: { push: 0.99, pitch: 2, rays: 2 },
   melody: { push: 0.56, pitch: 14, rays: -2 },
   basho: { push: 1.12, pitch: -11, rays: 1 },
   luini: { push: 0.88, pitch: 8, rays: -1 },

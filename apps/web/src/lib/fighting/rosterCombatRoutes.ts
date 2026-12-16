@@ -38,8 +38,8 @@ export const ROSTER_COMBAT_ROUTES: Record<
     ['airLight', 'airHeavy'],
   ],
   biscuit: [
-    ['standingLight', 'forwardLight', 'standingHeavy'],
-    ['lowLight', 'standingHeavy', 'lowHeavy'],
+    ['standingLight', 'forwardLight', 'lowHeavy'],
+    ['lowLight', 'forwardLight', 'standingHeavy'],
     ['backHeavy', 'standingHeavy'],
     ['airLight', 'airHeavy'],
   ],
@@ -74,8 +74,8 @@ export const ROSTER_COMBAT_ROUTES: Record<
     ['airLight', 'airHeavy'],
   ],
   bonolenov: [
-    ['standingLight', 'forwardLight', 'forwardHeavy'],
-    ['lowLight', 'standingHeavy', 'backHeavy'],
+    ['standingLight', 'standingHeavy', 'backHeavy'],
+    ['lowLight', 'forwardLight', 'forwardHeavy'],
     ['backHeavy', 'lowHeavy'],
     ['airLight', 'airHeavy'],
   ],

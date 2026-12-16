@@ -1,3 +1,4 @@
+import { selectedGumLink } from './bungeeNetwork'
 import { conversionApproach } from './nenApplicationRange'
 import { FIRST_ARSENAL_AI } from './arsenalAiFirst'
 import { SECOND_ARSENAL_AI } from './arsenalAiSecond'
@@ -20,7 +21,15 @@ declare module './types' {
     nenTactics?: NenTacticalIntent
   }
 }
-const PLANS: Partial<Record<string, ArsenalAiPlan>> = { ...FIRST_ARSENAL_AI, ...SECOND_ARSENAL_AI }
+const PLANS: Partial<Record<string, ArsenalAiPlan>> = {
+  ...FIRST_ARSENAL_AI,
+  ...SECOND_ARSENAL_AI,
+  // Budget the next attachment outside striking range. At contact the live plan picks the action.
+  hisoka: (context) =>
+    context.gap > 12 && !selectedGumLink(context.state, 'opponent')
+      ? ['neutralSpecial']
+      : FIRST_ARSENAL_AI.hisoka(context),
+}
 const RESERVE: Partial<Record<string, number>> = {
   hisoka: 40,
   machi: 84,

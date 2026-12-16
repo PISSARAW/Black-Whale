@@ -1,3 +1,4 @@
+import { futurePerceivedTarget } from './parallelFuture'
 import type { FightState, MoveSlot } from './types'
 
 export function benjaminAiSlots(state: FightState, roll: number, gap: number): readonly MoveSlot[] {
@@ -10,7 +11,8 @@ export function benjaminAiSlots(state: FightState, roll: number, gap: number): r
 
 function utilitySlots(state: FightState, roll: number, gap: number): readonly MoveSlot[] | null {
   const baton = state.opponent.hatsuEffects.baton
-  if (state.player.attack?.kind === 'ranged' && roll > 0.5 && !baton?.card)
+  const attack = futurePerceivedTarget(state, 'opponent', state.player).attack
+  if (attack?.kind === 'ranged' && !attack.concealed && roll > 0.5 && !baton?.card)
     return ['downSpecial', 'standingHeavy']
   if (gap <= 7 && !state.opponent.secretWindow && roll > 0.8)
     return ['forwardSpecial', 'standingLight']

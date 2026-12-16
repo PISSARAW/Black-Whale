@@ -28,6 +28,11 @@ export function arsenalAttackSlots(context: ArsenalAiContext): readonly MoveSlot
 }
 
 const RECHECK_AT_CONTACT: ReadonlySet<FighterId> = new Set([
+  'hisoka',
+  'chrollo',
+  'benjamin',
+  'biscuit',
+  'bonolenov',
   'kalluto',
   'hanzo',
   'kurapika',

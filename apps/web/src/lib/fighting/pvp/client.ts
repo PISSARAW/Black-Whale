@@ -1,3 +1,4 @@
+import { latencyWindow } from './latency'
 import { get, writable } from 'svelte/store'
 import { decodePvpView } from './clientView'
 export { decodePvpView } from './clientView'
@@ -21,6 +22,7 @@ interface ClientState {
   rollbackState: FightState | null
   connection: 'connecting' | 'connected' | 'reconnecting' | 'diverged' | 'error' | 'version'
   ping: number | null
+  jitter: number | null
   error: string
 }
 interface ClientOptions {
@@ -39,9 +41,11 @@ export function createPvpClient(options: ClientOptions) {
     rollbackState: null,
     connection: 'connecting',
     ping: null,
+    jitter: null,
     error: '',
   })
   const visuals = writable<FightVisualPrediction | null>(null)
+  let samples: number[] = []
   const clock = options.now ?? (() => performance.now())
   const transport = options.fetch
   let token = options.storage?.getItem(pvpSessionKey(options.matchId)) ?? ''
@@ -108,7 +112,11 @@ export function createPvpClient(options: ClientOptions) {
     const value = await response.json()
     signal?.throwIfAborted()
     if (!response.ok) throw Error(value.error ?? `HTTP_${response.status}`)
-    if (!stopped) store.update((current) => ({ ...current, ping: Math.round(clock() - start) }))
+    if (!stopped) {
+      const quality = latencyWindow(samples, Math.max(0, clock() - start))
+      samples = quality.samples
+      store.update((current) => ({ ...current, ping: quality.median, jitter: quality.jitter }))
+    }
     return value
   }
   function validEnvelope(view: PvpView, current: ClientState) {
@@ -197,7 +205,14 @@ export function createPvpClient(options: ClientOptions) {
       stream.stop()
     }
     visuals.set(null)
-    store.update((current) => ({ ...current, connection, error: message }))
+    samples = []
+    store.update((current) => ({
+      ...current,
+      ping: null,
+      jitter: null,
+      connection,
+      error: message,
+    }))
   }
   function inputFailure(error: unknown) {
     const code = error instanceof Error ? error.message : ''

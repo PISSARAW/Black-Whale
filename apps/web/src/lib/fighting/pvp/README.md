@@ -40,3 +40,17 @@ sièges avant une réouverture. Les requêtes d’anciens clients reçoivent
 Les tests de ce dossier couvrent les deux places, le roster, délais/gigue/pertes
 applicatives, replays, coûts, consentements, interruptions et informations privées.
 Les scénarios de `controlEpoch.test.ts` ne changent aucun pouvoir du Nen.
+
+## Mesures et réordonnancement
+
+En duel, l’interface affiche la médiane et la variation moyenne des cinq
+dernières requêtes HTTP réussies. Les échantillons sont réinitialisés à la perte
+de connexion. Les mesures de la file sont indépendantes et calculées par le
+serveur.
+
+Sur le banc de rollback, une entrée connue après un trou de livraison sert
+de base à la prédiction des contrôles maintenus suivants. Les commandes
+ponctuelles ne sont jamais répétées. Les entrées tardives restent transmises
+à la session pour correction. Seules les nouvelles frames alimentent
+l’estimation du décalage. Seul l’écho de la dernière sonde en attente peut
+mettre à jour le temps aller-retour, une seule fois.

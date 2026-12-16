@@ -40,8 +40,15 @@
   <p role="status" aria-live="polite">
     {view ? labels[view.status][index] : language === 'fr' ? 'Connexion…' : 'Connecting…'}
     · {connections[$client.connection][index]}
-    {#if $client.ping !== null}· {$client.ping} ms{/if}
   </p>
+  {#if $client.ping !== null}
+    <small
+      >{language === 'fr' ? 'Aller-retour médian' : 'Median round trip'} · {$client.ping} ms
+      {#if $client.jitter != null}
+        · {language === 'fr' ? 'Variation moyenne' : 'Mean variation'}
+        {$client.jitter} ms{/if}</small
+    >
+  {/if}
   {#if $client.neutralRequired && view?.status === 'playing'}
     <p role="status">
       {language === 'fr'

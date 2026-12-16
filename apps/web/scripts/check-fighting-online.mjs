@@ -24,7 +24,12 @@ const server = await createServer({
       },
     },
   ],
-  resolve: { alias: { $lib: path.join(root, 'src/lib') } },
+  resolve: {
+    alias: {
+      '$app/stores': path.join(root, 'ui-tests/fighting-coach/appStores.ts'),
+      $lib: path.join(root, 'src/lib'),
+    },
+  },
   css: { postcss: { plugins: [] } },
   optimizeDeps: { entries: ['ui-tests/fighting-online/index.html'], holdUntilCrawlEnd: false },
   cacheDir: path.join(output, 'vite-cache'),
@@ -87,6 +92,8 @@ try {
   await b.getByLabel('Personnage', { exact: true }).selectOption('hisoka')
   await a.getByRole('button', { name: 'Chercher un adversaire', exact: true }).click()
   await a.getByRole('region', { name: 'Recherche en cours', exact: true }).waitFor()
+  await a.getByText(/Aller-retour serveur/).waitFor()
+  await a.getByText(/Limite cumulée/).waitFor()
   await a.getByRole('button', { name: 'Annuler la recherche', exact: true }).click()
   await a.getByRole('button', { name: 'Chercher un adversaire', exact: true }).waitFor()
   await a.getByLabel('File', { exact: true }).selectOption('ranked')

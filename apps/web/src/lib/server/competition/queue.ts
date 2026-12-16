@@ -27,17 +27,29 @@ export class CompetitionQueue {
     requireCompetition(elapsed >= 0 && elapsed <= 1000, 'CONNECTION')
     return Math.ceil(elapsed)
   }
+  measureRefresh(profile: RankedProfile, nonce: string, ticket: OnlineTicket) {
+    // A failed measurement must never leave the old fast sample eligible.
+    ticket.measuredAt = null
+    const rtt = this.measure(profile, nonce)
+    requireCompetition(rtt <= ticket.maxRtt, 'CONNECTION')
+    return rtt
+  }
   sweep() {
     for (const [id, p] of this.probes) if (this.now() - p.at > 30_000) this.probes.delete(id)
     for (const [id, t] of this.tickets) if (this.now() - t.seenAt > 15_000) this.tickets.delete(id)
   }
   opponent(ticket: OnlineTicket): OnlineTicket | undefined {
     this.sweep()
-    return [...this.tickets.values()].find((other) => compatible(ticket, other, this.now()))
+    const now = this.now()
+    const eligible = [...this.tickets.values()].filter((other) => compatible(ticket, other, now))
+    const oldest = Math.min(...eligible.map((other) => other.joinedAt))
+    return eligible
+      .filter((other) => other.joinedAt - oldest < 10000)
+      .sort((a, b) => cost(ticket, a) - cost(ticket, b) || a.joinedAt - b.joinedAt)[0]
   }
 }
 function compatible(a: OnlineTicket, b: OnlineTicket, now: number) {
-  if (now - a.measuredAt > 30_000 || now - b.measuredAt > 30_000) return false
+  if (!fresh(a, now) || !fresh(b, now)) return false
   if (a.profile.id === b.profile.id || a.queue !== b.queue) return false
   if (!mutuallyReadable(a, b)) return false
   if (a.rtt + b.rtt > Math.min(a.maxRtt, b.maxRtt)) return false
@@ -51,4 +63,14 @@ function mutuallyReadable(a: OnlineTicket, b: OnlineTicket) {
     admitsFighters(a.readerFighters ?? null, [b.fighter]) &&
     admitsFighters(b.readerFighters ?? null, [a.fighter])
   )
+}
+
+// Preserve the hard latency and rating limits. Prefer stability, then waiting time on ties.
+function cost(ticket: OnlineTicket, other: OnlineTicket) {
+  const gap = ticket.queue === 'ranked' ? Math.abs(ticket.rating - other.rating) : 0
+  return Math.max(other.rtt, other.latency.median) + (other.latency.jitter ?? 0) + gap / 2
+}
+
+export function fresh(ticket: OnlineTicket, now: number) {
+  return ticket.measuredAt !== null && now >= ticket.measuredAt && now - ticket.measuredAt <= 30000
 }

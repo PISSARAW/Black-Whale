@@ -2,7 +2,7 @@ import { FIGHT_FPS } from '../fightClock'
 import type { FightSide, FightState } from '../types'
 import { KAMEO_CATALOGUE } from './catalogue'
 import type { KameoRole } from './catalogue'
-import type { KameoId } from './types'
+import type { KameoId, KameoSlot } from './types'
 
 type Language = 'fr' | 'en'
 
@@ -44,17 +44,31 @@ export function kameoBadge(
   }
 }
 
-function kameoStatus(
-  slot: NonNullable<NonNullable<FightState['kameos']>['player']>,
-  lang: 0 | 1,
-  cost: number,
-): string {
-  if (slot.phase === 'eliminated') return ['Mort', 'Dead'][lang]
-  if (slot.phase !== 'reserve') return ['En scène', 'On stage'][lang]
+function kameoStatus(slot: KameoSlot, lang: 0 | 1, cost: number): string {
+  if (slot.phase !== 'reserve') return activeStatus(slot, lang)
   if (slot.bufferedCall) return ['Appel mémorisé', 'Call buffered'][lang]
   if (slot.cooldownFrames > 0) {
     const seconds = Math.ceil(slot.cooldownFrames / FIGHT_FPS)
     return [`Recharge ${seconds} s`, `Cooldown ${seconds}s`][lang]
   }
   return slot.fighter.aura < cost ? ['Aura épuisée', 'Out of aura'][lang] : ['Prêt', 'Ready'][lang]
+}
+
+function actingLabel(slot: KameoSlot, lang: 0 | 1) {
+  const { startup } = KAMEO_CATALOGUE[slot.fighter.id as KameoId].timing
+  if (slot.phaseFrames < startup) return ['Préparation', 'Preparing'][lang]
+  if (slot.phaseFrames === startup) return ['Action', 'Action'][lang]
+  return ['Récupération', 'Recovery'][lang]
+}
+
+function activeStatus(slot: KameoSlot, lang: 0 | 1) {
+  if (slot.phase === 'eliminated') return ['Mort', 'Dead'][lang]
+  if (slot.phase === 'entering') return ['Entrée', 'Entering'][lang]
+  if (slot.phase === 'leaving')
+    return slot.fighter.hitStun > 0
+      ? ['Interrompu', 'Interrupted'][lang]
+      : ['Retrait', 'Leaving'][lang]
+  if (slot.relay) return ['Relais +4 f', 'Relay +4f'][lang]
+  if (slot.phase === 'acting' && slot.call) return actingLabel(slot, lang)
+  return ['En scène', 'On stage'][lang]
 }

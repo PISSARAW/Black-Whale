@@ -36,8 +36,8 @@ const REQUIREMENTS: Record<KameoId, readonly [string, string]> = {
     'Call Tubeppa back after the first hit to recover health during the barrage. Healing does not count as a hit.',
   ],
   morena: [
-    'Appelle Morena vers l’avant après la première touche. Contagion doit atteindre sa cible à portée pendant la rafale ; une garde ou un évitement peut empêcher son effet.',
-    'Call Morena forward after the first hit. Contagion must reach its target during the barrage; a block or avoidance can stop its effect.',
+    'Appelle Morena vers l’avant après la première touche. Contagion doit atteindre sa cible à portée pendant la rafale ; une nouvelle marque prolonge de 4 frames une série au sol. La garde et l’évitement empêchent le relais.',
+    'Call Morena forward after the first hit. Contagion must reach its target during the barrage; a new stack extends a grounded string by 4 frames. Blocking or evading stops the relay.',
   ],
   salesale: [
     'Appelle Salé-salé vers l’avant après la première touche. Sa brume affaiblit la cible à portée pendant la rafale, sans ajouter de touche.',

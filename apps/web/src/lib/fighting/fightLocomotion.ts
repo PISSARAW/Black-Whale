@@ -1,3 +1,4 @@
+import { personalGuard, personalRecovery, strideRhythm } from './fightBodyRhythm'
 import { hanzoDashPoses, HANZO_WALK_STYLE } from './hanzoLocomotion'
 import { chrolloDashPoses, CHROLLO_WALK_STYLE } from './chrolloLocomotion'
 import { fightFamily, type FightFamily } from './fightArchetypes'
@@ -298,7 +299,7 @@ export function landingPose(fighter: ArcadeFighter, standing: FightPose): Locomo
         ),
         easeOut(compression) * profile.landing,
       ),
-      touchdown(fighter, 1 - compression),
+      touchdown(fighter, personalRecovery(fighter, 1 - compression)),
     ),
     key: 'landing',
     blend: 1 / 60,
@@ -322,7 +323,14 @@ export function walkPose(fighter: ArcadeFighter, standing: FightPose): Locomotio
       : scalePose(physicalWalkAccent(fighter, advancing), profile.walk)
   const steps = shufflePose(fighter)
   return {
-    pose: addPoses(standing, posture, accent, rhythm, scalePose(steps, profile.walk)),
+    pose: addPoses(
+      standing,
+      posture,
+      accent,
+      rhythm,
+      strideRhythm(fighter, phase),
+      scalePose(steps, profile.walk),
+    ),
     key: advancing ? 'walk:forward' : 'walk:backward',
     blend: 0.055,
   }
@@ -337,7 +345,7 @@ export function locomotionGuard(fighter: ArcadeFighter, standing: FightPose): Fi
   const guard = physicalLocomotionOf(fighter)?.guard
   const base = guard ? addPoses(standing, guard) : defensiveStance(standing)
   const impact = fighter.id === 'kurapika' && fighter.blockStun > 0 ? KURAPIKA_BIG_BANG_GUARD : {}
-  return signature ? addPoses(base, signature.guard, impact) : addPoses(base, impact)
+  return addPoses(base, signature?.guard ?? {}, impact, personalGuard(fighter))
 }
 
 function dashAccent(fighter: ArcadeFighter, progress: number, forward: boolean): FightPose {

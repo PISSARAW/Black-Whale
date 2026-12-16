@@ -1,3 +1,4 @@
+import { relayContact } from './relay'
 import { canReceiveCombatHit } from '../combatTargets'
 import { otherSide } from '../frameData'
 import { consumeHatsuAvoidance, hatsuAvoidsImpact, hatsuFor } from '../hatsu'
@@ -32,7 +33,8 @@ function landDelivery(state: FightState, side: FightSide, definition: KameoDefin
     return withSlot(state, side, { ...slot, trap })
   }
   const gap = Math.abs(slot.fighter.x - state[otherSide(side)].x)
-  return gap <= delivery.range ? enemyEffect(state, side, definition.id) : state
+  if (gap > delivery.range) return state
+  return relayContact(state, enemyEffect(state, side, definition.id), side)
 }
 
 /** Soin, défense, boost: the leader receives the Hatsu as if it had been triggered on it. */

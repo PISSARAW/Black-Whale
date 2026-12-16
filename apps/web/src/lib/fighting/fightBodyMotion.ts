@@ -1,3 +1,4 @@
+import { readyRhythm } from './fightBodyRhythm'
 import { compressGuard } from './fightGuardCompression'
 import { fighterStance } from './biscuitBody'
 import { animateHanzoBlade } from './hanzoBladeFigure'
@@ -399,7 +400,10 @@ function restingWithConstraint(
     feitanIconicPlan(fighter) ??
     pursuitRecoveryPose(fighter) ??
     compressGuard(
-      withLocomotionInertia(restingPlan(fighter, standing), context.locomotionInertia),
+      withLocomotionInertia(
+        restingPlan(fighter, readyRhythm(fighter, standing, context.seconds)),
+        context.locomotionInertia,
+      ),
       fighter,
       context.guardContact,
     ) ??

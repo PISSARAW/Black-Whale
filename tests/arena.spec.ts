@@ -114,11 +114,13 @@ test.describe('Arena playable journey', () => {
 
     const guard = control(page, 'guard')
     if (isMobile) await expect(guard).toBeVisible()
-    for (let attempt = 0; attempt < 6 && (await distanceOf(page)) >= 2.5; attempt += 1) {
-      const beforeAdvance = await distanceOf(page)
-      if (isMobile) await activate(guard, true)
-      else await page.keyboard.press('Space')
-      await expect.poll(() => distanceOf(page), { timeout: 20_000 }).toBeLessThan(beforeAdvance)
+    if (isMobile) await activate(guard, true)
+    else await page.keyboard.press('Space')
+    await expect.poll(() => distanceOf(page), { timeout: 20_000 }).toBeLessThan(openingDistance)
+    // Follow the briefing instead of waiting for the AI to cross the entire room.
+    if ((await distanceOf(page)) >= 2.5) {
+      if (isMobile) await activate(page.locator('[data-arena-action="rush"]'), true)
+      else await page.keyboard.press('KeyF')
     }
     await expect.poll(() => distanceOf(page), { timeout: 20_000 }).toBeLessThan(2.5)
 
@@ -138,7 +140,18 @@ test.describe('Arena playable journey', () => {
     }
 
     await expect(verdict).toBeVisible()
-    await expect(verdict.getByRole('button', { name: /Fight again|Recombattre/i })).toBeVisible()
+    const rematch = verdict.getByRole('button', { name: /Fight again|Recombattre/i })
+    await expect(verdict.locator('h2')).toBeInViewport({ ratio: 1 })
+    await expect(verdict.locator('#arena-score')).toBeInViewport({ ratio: 1 })
+    await expect(rematch).toBeInViewport({ ratio: 1 })
+    if (isMobile) await rematch.tap()
+    else {
+      await expect(rematch).toBeFocused()
+      await page.keyboard.press('Enter')
+    }
+    await expect(verdict).toHaveCount(0)
+    await expect(page.locator('.match-rule strong')).toHaveText('0 — 0')
+    await expect.poll(() => distanceOf(page)).toBeCloseTo(openingDistance, 1)
   })
 
   test('honours custom URL options and exposes complete campaign presets', async ({

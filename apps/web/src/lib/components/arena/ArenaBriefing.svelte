@@ -3,12 +3,23 @@
   import { t } from '$lib/i18n'
   import type { ArenaSectorSituation } from '$lib/arena/sectorTour'
 
+  import { MediaQuery } from 'svelte/reactivity'
+  import type { ArenaChallenge, ChallengeObjective } from '$lib/arena/challenges/types'
+  import type { ControlCommand } from '$lib/fighting/fightInputBindings'
+
+  const desktop = new MediaQuery('(hover: hover) and (pointer: fine)', true)
   let {
+    challenge,
+    objectiveLabel,
+    clashKey,
     onStart,
     goal,
     sector = null,
     french = false,
   }: {
+    challenge: ArenaChallenge | null
+    objectiveLabel: (objective: ChallengeObjective) => string
+    clashKey: (command: ControlCommand) => string
     onStart: () => void
     goal: string
     sector?: ArenaSectorSituation | null
@@ -38,7 +49,7 @@
     return french ? 'Reprendre le duel' : 'Resume the duel'
   })
 
-  const objectiveLabel = $derived.by(() => {
+  const sectorObjective = $derived.by(() => {
     if (!sector) return null
     if (sector.objective === 'beat-intervention')
       return french ? "Vaincre avant l'arrivée de la sécurité" : 'Win before security intervenes'
@@ -60,10 +71,35 @@
     <p class="briefing-kicker">{$t.arena.ui.beforeFight}</p>
     <h2 id="combat-briefing-title">{$t.arena.ui.briefingTitle}</h2>
     <p class="briefing-goal">{goal}</p>
+    {#if challenge}
+      <div class="trial">
+        <strong>{french ? challenge.titleFr : challenge.titleEn}</strong>
+        <span>{challenge.objectives.map(objectiveLabel).join(' · ')}</span>
+        {#if challenge.id === 'ryu'}
+          {#if desktop.current}
+            <span
+              >{french ? 'Maintiens' : 'Hold'} <kbd>{clashKey('playerNen')}</kbd>
+              {french ? 'et alterne entre' : 'and alternate between'}
+              <kbd>{clashKey('playerKameo')}</kbd>
+              {french ? 'et' : 'and'} <kbd>{clashKey('playerProjectile')}</kbd>
+              {french
+                ? 'pour protéger la tête puis le torse.'
+                : 'to protect your head and torso in turn.'}</span
+            >
+          {:else}
+            <span
+              >{french
+                ? 'Touche Ryu puis choisis une zone. Rouvre Ryu à chaque changement et alterne entre tête et torse.'
+                : 'Tap Ryu and choose a zone. Reopen Ryu for each change, alternating between head and torso.'}</span
+            >
+          {/if}
+        {/if}
+      </div>
+    {/if}
     {#if sector}
       <div class="briefing-sector" data-phase={sector.phase}>
         <strong>{phaseLabel}</strong>
-        <em>{objectiveLabel}</em>
+        <em>{sectorObjective}</em>
         <span>
           {french ? 'Combats' : 'Fights'}
           {sector.fights} ·
@@ -82,34 +118,71 @@
       </div>
     {/if}
     <ol class="briefing-steps">
-      <li>
-        <kbd>{$t.arena.ui.moveKeys} · F</kbd>
-        <span>
-          <strong>{french ? 'Approche' : 'Close the gap'}</strong>
-          {french
-            ? ' Déplace-toi autour de l’adversaire ou utilise Ruée pour l’engager.'
-            : ' Circle your opponent or use Rush to engage.'}
-        </span>
-      </li>
-      <li>
-        <kbd>{french ? 'CLIC · J' : 'CLICK · J'}</kbd>
-        <span>
-          <strong>{french ? 'Enchaîne' : 'Keep attacking'}</strong>
-          {french
-            ? ' Presse J pendant la ruée pour attaquer dès que l’adversaire est à portée.'
-            : ' Press J during a rush to attack as soon as your opponent is in range.'}
-        </span>
-      </li>
-      <li>
-        <kbd>{french ? 'ESPACE · R' : 'SPACE · R'}</kbd>
-        <span>
-          <strong>{french ? 'Défends-toi' : 'Defend'}</strong>
-          {french
-            ? ' Maintiens la garde ou esquive latéralement avec R et une direction.'
-            : ' Hold guard or press R with a direction to dodge.'}
-        </span>
-      </li>
+      {#if !desktop.current}
+        <li>
+          <kbd>{french ? 'Ruée' : 'Rush'}</kbd><span
+            >{french ? 'Touche Ruée pour te rapprocher.' : 'Tap Rush to close the gap.'}</span
+          >
+        </li>
+        <li>
+          <kbd>{$t.arena.action.strike}</kbd><span
+            >{french ? 'Touche Frapper quand tu es à portée.' : 'Tap Strike when in reach.'}</span
+          >
+        </li>
+        <li>
+          <kbd>{$t.arena.ui.guard}</kbd><span
+            >{french
+              ? 'Maintiens Garde ou touche Esquive pour reculer.'
+              : 'Hold Guard or tap Evade to step back.'}</span
+          >
+        </li>
+      {:else}
+        <li>
+          <kbd>{$t.arena.ui.moveKeys} · F</kbd>
+          <span>
+            <strong>{french ? 'Approche' : 'Close the gap'}</strong>
+            {french
+              ? ' Déplace-toi autour de l’adversaire ou utilise Ruée pour l’engager.'
+              : ' Circle your opponent or use Rush to engage.'}
+          </span>
+        </li>
+        <li>
+          <kbd>{french ? 'CLIC' : 'CLICK'} · {clashKey('playerLight')}</kbd>
+          <span>
+            <strong>{french ? 'Enchaîne' : 'Keep attacking'}</strong>
+            {french
+              ? ' Lance une attaque légère pendant la ruée pour frapper dès que possible.'
+              : ' Use a light attack during a rush to strike as soon as you are in range.'}
+          </span>
+        </li>
+        <li>
+          <kbd>{clashKey('playerGuard')} · R</kbd>
+          <span>
+            <strong>{french ? 'Défends-toi' : 'Defend'}</strong>
+            {french
+              ? ' Maintiens la garde ou esquive latéralement avec R et une direction.'
+              : ' Hold guard or press R with a direction to dodge.'}
+          </span>
+        </li>
+      {/if}
     </ol>
     <button class="briefing-start" disabled={!ready} onclick={onStart}>{startLabel}</button>
   </div>
 </div>
+
+<style>
+  .trial {
+    display: grid;
+    gap: 0.3rem;
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    border-left: 2px solid #ffd700;
+    background: #ffd7000d;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .trial strong,
+  .trial kbd {
+    color: #ffd700;
+  }
+</style>

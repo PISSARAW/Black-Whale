@@ -8,6 +8,7 @@
   import ReplayPanel from '$lib/components/arena/ReplayPanel.svelte'
   import ArenaV3Panel from '$lib/components/arena/ArenaV3Panel.svelte'
   import ArenaHatsuFx from '$lib/components/arena/ArenaHatsuFx.svelte'
+  import ArenaResult from './ArenaResult.svelte'
   import ArenaBriefing from '$lib/components/arena/ArenaBriefing.svelte'
   import ArenaSetupPanel from '$lib/components/arena/ArenaSetupPanel.svelte'
   import ArenaFightingControls from '$lib/components/arena/ArenaFightingControls.svelte'
@@ -47,6 +48,7 @@
   import { arenaSectorSituation } from '$lib/arena/sectorTour'
   import { ARENA_CHALLENGES } from '$lib/arena/challenges/catalogue'
   import { evaluateChallenge, evaluateChallengeProgress } from '$lib/arena/challenges/evaluate'
+  import { arenaObjective } from '$lib/arena/challenges/label'
   import type { ChallengeObjective } from '$lib/arena/challenges/types'
   import { ArenaRecorder } from '$lib/arena/replay/recorder'
   import type { ArenaReplay } from '$lib/arena/replay/types'
@@ -377,13 +379,8 @@
   )
   let sectorSituation = $derived(arenaSectorSituation(sectorSnapshot))
 
-  function objectiveLabel(objective: ChallengeObjective): string {
-    if (objective.kind === 'win') return $t.arena.ui.objective.win
-    if (objective.kind === 'accuracy')
-      return `${$t.arena.ui.objective.accuracy} ≥ ${Math.round(objective.minimum * 100)}%`
-    if (objective.kind === 'aura') return `${$t.arena.ui.objective.aura} ≥ ${objective.minimum}`
-    if (objective.kind === 'blocks') return `${$t.arena.ui.objective.blocks} × ${objective.count}`
-    return `${$t.arena.ui.objective.use} ${objective.action} × ${objective.count}`
+  function objectiveLabel(objective: ChallengeObjective) {
+    return arenaObjective(objective, $t.arena.ui.objective)
   }
 
   function sectorResolutionLabel(): string {
@@ -471,6 +468,7 @@
   }
 
   function setZone(zone: BodyZone) {
+    if (arenaPanel === 'ryu') arenaPanel = null
     command({ type: 'RYU', side: 'player', guard: zone }, `zone-${zone}`)
   }
 
@@ -1098,6 +1096,9 @@
 
   {#if briefingOpen}
     <ArenaBriefing
+      challenge={selectedChallenge}
+      {clashKey}
+      {objectiveLabel}
       goal={arenaFormatGoal(activeFormat, $locale === 'fr')}
       sector={persistentSector ? sectorSituation : null}
       french={$locale === 'fr'}
@@ -1538,9 +1539,7 @@
 
   {#if game.outcome !== 'playing'}
     <div class="verdict">
-      <p>{$t.arena.eyebrow}</p>
-      <h2>{$t.arena.outcome[game.outcome]}</h2>
-      <strong>{game.player.score} — {game.opponent.score}</strong>
+      <ArenaResult {game} {restart} />
       <div class="match-report">
         <b>{gradeArena(stats, game.outcome === 'won', game.player.aura)}</b>
         <span>{stats.hits}/{stats.attacks} {$t.arena.ui.hits}</span>
@@ -1584,7 +1583,6 @@
         locale={$locale}
         credit={replayOrigin === 'local'}
       />
-      <button onclick={restart}>{$t.arena.action.restart}</button>
       {#if returnHref}
         <a class="handoff-return" href={returnHref}>
           {returnLabel()}

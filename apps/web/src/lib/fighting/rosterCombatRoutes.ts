@@ -63,13 +63,13 @@ export const ROSTER_COMBAT_ROUTES: Record<
   ],
   illumi: [
     ['standingLight', 'forwardLight', 'standingHeavy'],
-    ['lowLight', 'forwardLight', 'forwardHeavy'],
-    ['backHeavy', 'lowHeavy'],
+    ['lowLight', 'standingHeavy', 'lowHeavy'],
+    ['backHeavy', 'forwardHeavy'],
     ['airLight', 'airHeavy'],
   ],
   kalluto: [
-    ['standingLight', 'forwardLight', 'backHeavy'],
-    ['lowLight', 'standingHeavy', 'lowHeavy'],
+    ['standingLight', 'forwardLight', 'lowHeavy'],
+    ['lowLight', 'standingHeavy', 'forwardLight'],
     ['backHeavy', 'lowHeavy'],
     ['airLight', 'airHeavy'],
   ],
@@ -86,9 +86,9 @@ export const ROSTER_COMBAT_ROUTES: Record<
     ['airLight', 'airHeavy'],
   ],
   hinrigh: [
-    ['standingLight', 'forwardLight', 'forwardHeavy'],
+    ['standingLight', 'standingHeavy', 'forwardHeavy'],
     ['lowLight', 'forwardLight', 'standingHeavy'],
-    ['backHeavy', 'forwardHeavy'],
+    ['backHeavy', 'lowHeavy'],
     ['airLight', 'airHeavy'],
   ],
   mizaistom: [
@@ -105,7 +105,7 @@ export const ROSTER_COMBAT_ROUTES: Record<
   ],
   hanzo: [
     ['standingLight', 'standingHeavy', 'forwardLight'],
-    ['lowLight', 'forwardLight', 'backHeavy'],
+    ['lowLight', 'forwardLight', 'forwardHeavy'],
     ['backHeavy', 'lowHeavy'],
     ['airLight', 'airHeavy'],
   ],
@@ -116,8 +116,8 @@ export const ROSTER_COMBAT_ROUTES: Record<
     ['airLight', 'airHeavy'],
   ],
   zakuro: [
-    ['standingLight', 'standingHeavy', 'forwardLight'],
-    ['lowLight', 'standingHeavy', 'backHeavy'],
+    ['standingLight', 'standingHeavy', 'backHeavy'],
+    ['lowLight', 'standingHeavy', 'forwardLight'],
     ['backHeavy', 'forwardHeavy'],
     ['airLight', 'airHeavy'],
   ],

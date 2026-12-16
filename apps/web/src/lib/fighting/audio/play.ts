@@ -76,6 +76,7 @@ const CUES: Record<Exclude<FightSoundKind, keyof typeof TACTICAL_CUES>, (cue: Cu
       attack: 0.06,
       release: 0.1,
     }),
+  exertion: (cue) => breath(cue.g, { profile: profileFor(cue), force: 1.25 }),
   wakeup: (cue) => breath(cue.g, { profile: profileFor(cue), force: 0.9 }),
   'throw-tech': ({ g }) => {
     materialStrike(g, { material: 'flesh', force: 0.7 })
@@ -309,7 +310,7 @@ function impactCue(cue: Cue): void {
   }
   const force = Math.min(1.8, 0.7 + impact.damage / 28)
   weaponMovement(g, { material, take: impact.sequence, force: force * 0.46 })
-  tacticalImpact(g, impact)
+  tacticalImpact(g, impact, event.terrain)
   impactAccent(cue)
   punctuateImpactAudio(cue)
   goldenHeavyImpactAudio(cue, false)

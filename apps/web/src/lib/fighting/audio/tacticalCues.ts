@@ -33,6 +33,20 @@ function scrape(graph: Graph, from: number, to: number) {
 }
 
 export const TACTICAL_CUES: Record<TacticalSoundKind, Cue> = {
+  'cover-hit': (g) => materialStrike(g, { material: 'wood', force: 0.85 }),
+  'cover-break': (g) => {
+    materialStrike(g, { material: 'wood', force: 1.35 })
+    scrape(g, 2600, 170)
+  },
+  'tether-pull': (g) => {
+    materialStrike(g, { material: 'rubber', force: 0.65 })
+    scrape(g, 180, 830)
+  },
+  'tether-release': (g) => {
+    materialStrike(g, { material: 'rubber', force: 0.9 })
+    scrape(g, 1200, 120)
+  },
+  'assist-relay': (g) => notes(g, [440, 660, 880], 0.085),
   burst: (g) => {
     scrape(g, 280, 3100)
     notes(g, [156, 468, 936], 0.12)
@@ -61,11 +75,11 @@ export const TACTICAL_CUES: Record<TacticalSoundKind, Cue> = {
   'health-low': (g) => notes(g, [125, 125, 125], 0.055),
 }
 
-export function tacticalImpact(g: Graph, impact: FightImpact) {
+export function tacticalImpact(g: Graph, impact: FightImpact, cover = false) {
   if (impact.counterHit) notes(g, [720], 0.115)
   if (impact.punish) notes(g, [510, 300], 0.1)
   if (impact.antiAir) notes(g, [460, 920], 0.075)
-  if (impact.wallSplat) {
+  if (impact.wallSplat && !cover) {
     materialStrike(g, { material: 'steel', force: 0.95 })
     scrape(g, 1100, 260)
   }

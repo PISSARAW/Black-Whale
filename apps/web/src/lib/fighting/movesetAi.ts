@@ -1,3 +1,4 @@
+import { probeFollowUp } from './opponentFootwork'
 import { behaviorPlan } from './opponentBehavior'
 import { aiJudgmentSpeechAllowed } from './judgmentCommunication'
 import { habitAttackSlots } from './opponentHabits'
@@ -8,15 +9,17 @@ import type { FighterMove } from './movesetTypes'
 import type { FightState } from './types'
 
 function plannedSlots(state: FightState, roll: number, gap: number) {
-  const counter = counterplayAttackSlots(state, gap) ?? habitAttackSlots(state)
-  const plan = behaviorPlan(state, roll)
-  if (!counter?.length && plan?.wait) return null
+  const counter = counterplayAttackSlots(state, gap) ?? habitAttackSlots(state) ?? []
+  const plan = behaviorPlan(state, roll) ?? { prefer: [] }
+  const probe = probeFollowUp(state, gap)
+  if (!counter.length && (plan.wait || probe?.length === 0)) return null
   const slots = [
-    ...(counter ?? []),
-    ...(plan?.prefer ?? []),
+    ...counter,
+    ...(probe ?? []),
+    ...plan.prefer,
     ...arsenalAttackSlots({ state, roll, gap }),
   ]
-  return { slots, conserve: plan?.conserve }
+  return { slots, conserve: plan.conserve }
 }
 
 /** Plans propose commands; the same admission rules as human input decide what can run. */

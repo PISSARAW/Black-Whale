@@ -1,3 +1,4 @@
+import { linkSounds, physicalSounds } from './duelFoley'
 import { footPlant } from './footFoley'
 import { interceptionEvents } from './projectileAudioEvents'
 import { FIGHT_FPS } from '../fightClock'
@@ -26,6 +27,7 @@ import { clockSubdivision } from './stages'
 
 export type FightSoundKind =
   | TacticalSoundKind
+  | 'exertion'
   | 'intro'
   | 'start'
   | 'finish'
@@ -123,7 +125,7 @@ export function fightSoundEvents(
   }
   const events = phaseEvents(before, after)
   if (before.phase !== 'fighting') return events
-  events.push(...impactEvents(before, after, viewer), ...clockEvents(before, after))
+  events.push(...contactAndWorldSounds(before, after, viewer))
   events.push(...tacticalSoundEvents(before, after, viewer))
   for (const side of ['player', 'opponent'] as const) {
     events.push(
@@ -341,4 +343,17 @@ function aerialEvents({ before, after, side }: FighterTransition): FightSoundEve
   if (after.pose === 'down')
     return before.y > 0 || before.pose !== 'down' ? [fighterEvent(after, side, 'fall')] : []
   return before.y > 0 ? [fighterEvent(after, side, 'land')] : []
+}
+
+function contactAndWorldSounds(before: FightState, after: FightState, viewer: FightSide) {
+  const physical = physicalSounds(before, after)
+  const impacts = impactEvents(before, after, viewer)
+  if (physical.some((e) => e.kind === 'cover-hit'))
+    for (const event of impacts) if (event.impact?.wallSplat) event.terrain = true
+  return [
+    ...impacts,
+    ...physical,
+    ...linkSounds(before, after, viewer),
+    ...clockEvents(before, after),
+  ]
 }

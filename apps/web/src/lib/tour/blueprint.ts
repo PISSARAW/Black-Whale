@@ -45,9 +45,10 @@ import type {
   WallSegment,
 } from './types'
 
+import { withThresholdLayout } from './thresholdLayout'
 import { withDeckLandings } from './deckLandings'
 export const blueprint = withDeckLandings(
-  applyPrinceApartmentPlans(blueprintJson as unknown as Blueprint),
+  withThresholdLayout(applyPrinceApartmentPlans(blueprintJson as unknown as Blueprint)),
 )
 export { spawnFacing, spawnPoint }
 

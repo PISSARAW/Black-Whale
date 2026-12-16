@@ -1,6 +1,8 @@
+import { VISITOR_RADIUS } from './navigation'
 import { roomColumnPositions } from './roomColumns'
 import {
   blocksTheFloor,
+  distanceToBoundary,
   COLUMN_HALF_WIDTH,
   COLUMN_SPACING,
   interiorPoint,
@@ -30,9 +32,9 @@ function columnCandidate(space: Space, point: Vec2): Vec2 {
 }
 
 function ringCandidate(candidate: Vec2, clear: (at: Vec2) => boolean): Vec2 {
-  for (const distance of [2, 4, 6, 8, 12]) {
-    for (let step = 0; step < 8; step++) {
-      const angle = (step * Math.PI) / 4
+  for (const distance of [0.45, 0.9, 1.35, 2, 4, 6, 8, 12]) {
+    for (let step = 0; step < 16; step++) {
+      const angle = (step * Math.PI) / 8
       const at: Vec2 = [
         candidate[0] + Math.cos(angle) * distance,
         candidate[1] + Math.sin(angle) * distance,
@@ -52,8 +54,15 @@ export function spawnPoint(space: Space, structures: Structure[] = []): Vec2 {
   const solids = structures
     .filter((structure) => structure.spaceId === space.id && blocksTheFloor(structure))
     .map((structure) => structureFootprint(structure))
+  const columns = roomColumnPositions(space)
+  const margin = VISITOR_RADIUS + 0.02
   const clear = (at: Vec2) =>
-    pointInPolygon(at, space.footprint) && !solids.some((solid) => pointInPolygon(at, solid))
+    pointInPolygon(at, space.footprint) &&
+    distanceToBoundary(at, space.footprint) >= margin &&
+    !columns.some(
+      ([x, z]) => Math.max(Math.abs(at[0] - x), Math.abs(at[1] - z)) < COLUMN_HALF_WIDTH + margin,
+    ) &&
+    !solids.some((solid) => pointInPolygon(at, solid) || distanceToBoundary(at, solid) < margin)
   if (clear(candidate)) return candidate
   return ringCandidate(candidate, clear)
 }

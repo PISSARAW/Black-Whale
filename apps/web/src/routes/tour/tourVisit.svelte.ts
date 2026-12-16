@@ -127,7 +127,23 @@ export function createTourVisit(input: VisitInput) {
   const provenanceLabel = (thing: { provenance: Provenance }) =>
     copyStore.current.tour.provenance[thing.provenance]
   const promptFor = (words: LinkWords, touch = false) =>
-    describeLink({ available: availableLink, ship, nameOf, words, french, touch })
+    describeLink({
+      available: availableLink,
+      ship,
+      nameOf,
+      words,
+      french,
+      touch,
+      shortcutLabel: french
+        ? 'Raccourci'
+        : portuguese
+          ? 'Atalho'
+          : spanish
+            ? 'Atajo'
+            : arabic
+              ? 'اختصار'
+              : 'Shortcut',
+    })
   const linkPrompt = $derived(promptFor(copyStore.current.tour))
   const touchUseLabel = $derived(promptFor(copyStore.current.tour.touch, true))
   const { goToSpace, selectTier } = navigation

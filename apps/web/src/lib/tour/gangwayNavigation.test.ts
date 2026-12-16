@@ -65,3 +65,12 @@ describe('walking the royal gangways', () => {
     expect(back.floor).toBe(path.fromY)
   })
 })
+
+it('lets the visitor leave route A toward the forward corridor without boarding again', () => {
+  const path = paths.find((p) => p.link.to === 'tier-1-route-a-landing')!
+  for (const pace of [0.02, 0.2, 1]) {
+    const request = { tierId: path.fromTier, at: path.from, open: true }
+    expect(enterGangway(paths, { ...request, movement: [0, pace] })).toBeNull()
+    expect(enterGangway(paths, { ...request, movement: [pace, pace / 4] })?.path).toBe(path)
+  }
+})

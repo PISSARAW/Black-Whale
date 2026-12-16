@@ -42,13 +42,13 @@ export const CLUCK_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.85, 0, 0],
           rearKnee: [0.6, 0, 0],
         },
-        path: [0.12, 2.7, 0.14],
+        path: [0.12, 1.9, 0.14],
       },
       {
         at: 0.58,
         attacker: TURN,
         victim: { ...THROW_LAND, body: [-1.18, 0.385, 0.1] },
-        path: [0.86, 3.2, -0.1],
+        path: [0.86, 2.6, -0.1],
       },
       {
         at: 0.8,
@@ -97,7 +97,7 @@ export const CLUCK_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.85, 0, 0],
           rearKnee: [0.6, 0, 0],
         },
-        path: [-0.08, 4.2, 0.23],
+        path: [-0.08, 3.7, 0.23],
         actorPath: [1.6, 1.8, 0.15],
       },
       {
@@ -111,7 +111,7 @@ export const CLUCK_THROWS: readonly ThrowPerformance[] = [
           rearKnee: [0.7, 0, 0],
         },
         victim: { ...THROW_LAND, body: [-1.35, -0.515, 0.1] },
-        path: [0.68, 7.4, -0.2],
+        path: [0.68, 5.6, -0.2],
         actorPath: [2.5, 2.4, -0.15],
       },
       {

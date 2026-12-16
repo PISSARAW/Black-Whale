@@ -18,7 +18,7 @@ export function performMoonlightAction(options: AuraAttackOptions): FightState |
   const own = fighter.id === 'longhi'
   if (!own && chrolloPageForMove(fighter, moveId) !== 'longhi') return null
   if (own && moveId && moveId !== MOONLIGHT_MOVE) return state
-  return offerMoonlightContract({ state, side, moveId })
+  return offerMoonlightContract({ state, side, moveId, clause: options.moonlightClause })
 }
 
 /** Disclosed duel clause: only what the signed terms leave open may start during the pact. */

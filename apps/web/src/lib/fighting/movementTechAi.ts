@@ -1,3 +1,4 @@
+import { missionSway } from './missionDecisions'
 import { seesCombatBody } from './fightCounterplay'
 import { styleMatchup } from './styleMatchups'
 import { canGuard, canMove } from './fightActorState'
@@ -27,7 +28,7 @@ export function aiWakeupInput(
 
 /**
  * Deterministic AI Back Sway against a visible standing strike startup at poke range.
- * Reserved to mobile/control styles and gated by normal sway cooldown and guard rules.
+ * Personal plans and ordinary mobile/control styles share cooldown and guard rules.
  */
 export function aiBackSwayInput(fighter: ArcadeFighter, target: ArcadeFighter): FightInput | null {
   if (!seesCombatBody(fighter) || target.attack?.concealed) return null
@@ -51,6 +52,8 @@ function swayEligible(fighter: ArcadeFighter): boolean {
 
 function usesSway(fighter: ArcadeFighter) {
   if (fighter.id === 'rihan' && fighter.predator?.watching) return true
+  const personal = missionSway(fighter)
+  if (personal !== undefined) return personal
   const role = styleMatchup(fighter.id).role
   return role === 'mobile' || role === 'control'
 }

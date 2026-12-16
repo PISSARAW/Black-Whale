@@ -27,6 +27,7 @@ export interface AuraAttackOptions {
   kind: AttackKind
   auraCharged: boolean
   superThrow?: true
+  moonlightClause?: import('./moonlightClauses').MoonlightClauseId
   lynchQuestion?: import('./lynchTypes').LynchQuestionId
   variant?: AttackVariant
   moveId?: string

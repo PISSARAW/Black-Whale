@@ -44,13 +44,13 @@ export const BEYOND_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.85, 0, 0],
           rearKnee: [0.6, 0, 0],
         },
-        path: [0.12, 4.1, 0.14],
+        path: [0.12, 3.6, 0.14],
       },
       {
         at: 0.58,
         attacker: TURN,
         victim: { ...THROW_LAND, body: [-1.18, 0.42, 0.1] },
-        path: [0.86, 4.8, -0.1],
+        path: [0.86, 4.25, -0.1],
       },
       {
         at: 0.8,
@@ -99,7 +99,7 @@ export const BEYOND_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.85, 0, 0],
           rearKnee: [0.6, 0, 0],
         },
-        path: [-0.08, 6.8, 0.23],
+        path: [-0.08, 6.1, 0.23],
       },
       {
         at: 0.49,
@@ -114,7 +114,7 @@ export const BEYOND_THROWS: readonly ThrowPerformance[] = [
           rearKnee: [0.18, 0, 0],
         },
         victim: { ...THROW_LAND, body: [-1.35, -0.48, 0.1] },
-        path: [0.68, 9.8, -0.2],
+        path: [0.68, 8.35, -0.2],
       },
       {
         at: 0.8,

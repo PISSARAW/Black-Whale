@@ -1,3 +1,4 @@
+import { MISSION_STEPS, missionChoices, missionNen } from './missionDecisions'
 import { seesCombatBody } from './fightCounterplay'
 import { PREDATOR_RANGE_SPREAD } from './predatorSheet'
 import { LYNCH_QUESTION_RANGE } from './lynchTypes'
@@ -25,6 +26,7 @@ function sampleStep(fighter: ArcadeFighter, gap: number, farthest: number): Step
 }
 
 const SPACING: Partial<Record<FighterId, Spacing>> = {
+  ...MISSION_STEPS,
   rihan: investigate,
   camilla: (f, gap) => (f.nen.mode === 'zetsu' && !f.auraExhausted ? (gap > 6 ? 1 : 0) : undefined),
   lynch: (f, gap) => (f.lynchQuestion ? (gap > 6 ? 1 : 0) : undefined),
@@ -65,7 +67,7 @@ export function encounterChoices(state: FightState, gap: number): readonly MoveS
   const f = state.opponent
   if (f.y > 0 || !seesCombatBody(f) || f.nenTactics?.goal === 'recover') return []
   if (watchingCompliance(f, state.player)) return afterWarning(state, gap)
-  return CHOICES[f.id]?.(f, gap) ?? []
+  return missionChoices(state, gap) ?? CHOICES[f.id]?.(f, gap) ?? []
 }
 
 function afterWarning(state: FightState, gap: number): readonly MoveSlot[] | null {
@@ -85,7 +87,7 @@ function observation(state: FightState, gap: number) {
   const f = state.opponent
   if (f.id === 'rihan' && f.predator?.watching && !f.predator.sealFrames)
     return !f.blocking && f.aura >= 40 && gap > 10 ? { gyo: true } : undefined
-  return exposedAdvance(state, gap)
+  return missionNen(state, gap) ?? exposedAdvance(state, gap)
 }
 
 function exposedAdvance(state: FightState, gap: number) {

@@ -61,8 +61,11 @@ export function createFightPoseContinuity() {
     }
     memory.attack = plan.attackFlow
     const drawn = drawFlow(state, withContactPosture(plan, state.posture), seconds)
-    const dt = Math.min(2, Math.max(0.25, (seconds - state.seconds) * 60))
-    state.velocity = difference(drawn, memory.last, dt)
+    // A second view rendered at the same instant must not erase the outgoing tangent.
+    if (seconds > state.seconds) {
+      const dt = Math.min(3, Math.max(0.25, (seconds - state.seconds) * 60))
+      state.velocity = difference(drawn, memory.last, dt)
+    }
     memory.last = drawn
     state.seconds = seconds
     state.token = token
@@ -97,6 +100,7 @@ function drawFlow(state: Momentum, plan: BodyPlan, seconds: number): FightPose {
     const enter = 0.72 + 0.28 * Math.min(1, plan.reactionFrame / 2)
     return lerpPose(memory.from, plan.pose, enter)
   }
+  if (plan.key === 'landing') return absorbLanding(memory, plan, seconds)
   const blend = memory.link ? Math.max(COMBO_LINK_SECONDS, plan.blend) : plan.blend
   const duration = Math.max(1, blend * 60)
   const progress = Math.min(1, Math.max(0, ((seconds - memory.since) * 60) / duration))
@@ -193,4 +197,14 @@ function difference(next: FightPose, prior: FightPose, dt: number): FightPose {
     ) as [number, number, number]
   }
   return result
+}
+
+// On touchdown the legs take the load before the upper body catches up.
+// Leaving the full jump pose on the first planted frame makes the avatar pop.
+function absorbLanding(memory: PoseMemory, plan: BodyPlan, seconds: number): FightPose {
+  const elapsed = Math.max(0, (seconds - memory.since) * 60)
+  if (elapsed >= 2) return plan.pose
+  const legs = lerpPose(memory.from, plan.pose, Math.min(1, 0.75 + elapsed * 0.25))
+  const upper = lerpPose(memory.from, plan.pose, 1 - 0.65 * (1 - elapsed / 2) ** 2)
+  return { ...upper, ...pickJoints(legs, [...LUNGE_JOINTS, 'pelvis']) }
 }

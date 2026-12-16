@@ -1,3 +1,4 @@
+import { supportedTimeline } from './fightLowerBody'
 import { fighterKeyedMove } from './fighterKeyedMove'
 import { fightPhysicalProfile } from './fightPhysicalProfile'
 import { pursuitGesture } from './pursuitMotion'
@@ -95,7 +96,8 @@ export function attackPlan(
   const slot = moveById(attack.moveId)?.slot ?? KIND_SLOTS[attack.kind][variant]
   const astral = hanzoAstralStrikePlan(fighter, slot, fraction)
   if (astral) return astral
-  const { timeline, authored } = fighterKeyedMove(fighter, slot)
+  const { timeline: clip, authored } = fighterKeyedMove(fighter, slot)
+  const timeline = supportedTimeline(clip, slot)
   const frames = attackData(attack.kind, fighter)
   const frame = attack.frame + fraction
   const pursuit = pursuitGesture(fighter, slot)

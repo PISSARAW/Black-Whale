@@ -12,6 +12,8 @@ export const TOUR_CAMERA_FRAME_EVENT = 'tour-camera-frame'
 
 interface TourFrameContext {
   crowdCount?: number
+  crowdRoutine?: import('$lib/tour/passengerLife').Routine
+  crowdPairs?: number
   tierId: string
   spaceId: string | null
   ground: number

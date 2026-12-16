@@ -454,6 +454,11 @@
     let cleanup: (() => void) | null = null
 
     ;(async () => {
+      const diagnostic =
+        import.meta.env.DEV && new URLSearchParams(location.search).has('walkAudit')
+          ? await import('$lib/tour/walkMonitor')
+          : null
+      if (disposed || !container) return
       let THREE: typeof import('three')
       try {
         THREE = await import('three')
@@ -821,7 +826,7 @@
         },
       })
 
-      /** State the render loop owns; Svelte state is only mirrored out of it. */
+      const monitor = diagnostic?.mountMonitor(ship, container)
       const GRIMMEL_SETTLE_SECONDS = 1.15
       const GRIMMEL_FALL_SECONDS = 0.62
       let grimmelShot: { targetId: string; tierId: string; age: number } | null = null
@@ -4055,9 +4060,15 @@
               ghost: walksThroughWalls(world),
             })
           }
-          // Ground actually covered, which is not what was asked for: a visitor
-          // pushing into a bulkhead has stopped walking, and their gait and their
-          // footsteps both have to know it.
+          monitor?.sample({
+            tier: currentTierId,
+            room: stepSpace?.id,
+            from,
+            target,
+            at: pointer,
+            yaw,
+            mode: walksThroughWalls(world) ? 'ghost' : 'walk',
+          })
           covered = [pointer[0] - from[0], pointer[1] - from[1]]
           travelledOnFoot += Math.hypot(...covered)
           const stair = spiralStep
@@ -4583,6 +4594,7 @@
           crossStair(ride.to, stairInteractionArrival(ride, { facing: yaw, looking: pitch }), ride)
           return
         }
+        monitor?.sample({ tier: currentTierId, room: standing?.id, at: pointer, yaw, mode: "idle" })
         const stepped = worth.stepped(pointer)
         const turned = worth.turned(yaw)
         const tilted = worth.tilted(pitch)
@@ -4927,6 +4939,7 @@
         blackVoiceView?.dispose()
         hanzoContact?.dispose()
         if (hatsuHoldTimer !== null) window.clearTimeout(hatsuHoldTimer)
+        monitor?.dispose()
         stopAnimating()
         passage.reset()
         crowd.dispose()

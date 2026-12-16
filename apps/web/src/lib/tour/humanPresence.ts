@@ -1,3 +1,5 @@
+import { roomActivity, localGesture } from './roomActivity'
+import type { Space } from './types'
 import type { Object3D, Vector3 } from 'three'
 import { clearView, Encounter, type EncounterScene } from './npcEncounter'
 import type { Apparition } from './apparitions'
@@ -96,6 +98,7 @@ export function encounterFor(
 }
 
 interface Take {
+  room?: Space
   reaction?: ReturnType<typeof encounterFor>
   seconds: number
   pose: HumanPose
@@ -130,6 +133,8 @@ export function presenceMotion(
     if (walking) return
     rig.torso.rotation.x += gain * (0.012 * breath + 0.22 * style.dip * nod)
     if (take.pose !== 'idle') return
+    if (take.room)
+      localGesture(rig, roomActivity(take.room), gain * (1 - glance) * beat(t, 0.48, 0.83))
     const arm = rig.arms[profile.side > 0 ? 1 : 0]
     arm.rotation.x -= gain * 0.12 * beat(t, 0.22, 0.57)
     arm.rotation.z += profile.side * gain * 0.045 * breath

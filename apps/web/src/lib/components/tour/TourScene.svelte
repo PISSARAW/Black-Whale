@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { CabinVents } from '$lib/tour/cabinVent'
+  import { InspectionBeam } from '$lib/tour/roomInspection'
   import { createPhotoStudio } from '$lib/tour/photoStudio'
   import { swingDirections } from '$lib/tour/cineplexView'
   import { hullRoll } from '$lib/tour/deckMood'
@@ -124,7 +126,7 @@
   import { AMBUSH_ROOM, LaplaceAmbush } from '$lib/tour/laplaceAmbush'
   import { LaplaceApparitions } from '$lib/tour/laplaceApparitions'
   import { applyTourSolidChange } from '$lib/tour/laplaceWorldPatch'
-  import { detailTagAt, type TourDetailTag } from '$lib/tour/detailTag'
+  import { tourPicking } from './tourPicking'
   import { distanceToBoundary } from '$lib/tour/geometry'
   import { reporter } from '$lib/tour/reporting'
   import { footingOf } from '$lib/tour/footing'
@@ -246,6 +248,8 @@
     unsupportedLabel,
     unavailable = $bindable(false),
     fallbackActions,
+    closedVents = [],
+    inspectLight = false,
     studio = $bindable(null),
     takeScreenshot = $bindable(null),
     tierId = $bindable(),
@@ -502,6 +506,7 @@
         depthOfField,
         motionBlur,
       } = runtime
+      const vents = new CabinVents()
       const crowd = new CrowdView(THREE, scene, quality.tier)
       const portals = new PortalRenderer(THREE, {
         renderer,
@@ -633,6 +638,7 @@
        * of them.
        */
       const paint = createDeckMaterials(THREE, quality)
+      const beam = new InspectionBeam([paint.surface, paint.skylit])
       const { surface: material, skylit: skylitMaterial, pool: skyPool } = paint
       const {
         edge: edgeMaterial,
@@ -2685,44 +2691,7 @@
       /** Whether the pointer is the scene's, which decides where it is pointing. */
       const pointerIsHeld = () => document.pointerLockElement === canvas
 
-      /** The `id` of the pickable thing that ray meets first, if any. */
-      function whatIsUnder(
-        aim: import('three').Vector2,
-        accepts: (id: string, shown: Shown) => boolean = (_id, shown) => shown.pick,
-      ): string | null {
-        const roots: import('three').Object3D[] = []
-        const owners: Record<number, string> = {}
-        for (const [id, shown] of Object.entries(apparitions)) {
-          if (!shown || !accepts(id, shown)) continue
-          owners[shown.root.id] = id
-          roots.push(shown.root)
-        }
-        if (!roots.length) return null
-        picker.setFromCamera(aim, camera)
-        for (const hit of picker.intersectObjects(roots, true)) {
-          // The hit is on a face or a rim; the card is whichever group above it
-          // was handed in. Walked up rather than read off the mesh, because a
-          // card is several meshes and only the group has a name.
-          let part: import('three').Object3D | null = hit.object
-          while (part) {
-            const owner = owners[part.id]
-            if (owner) return owner
-            part = part.parent
-          }
-        }
-        return null
-      }
-
-      /** The sourced wall, stain or fitting under the reticle, if one was tagged. */
-      function detailUnder(aim: import('three').Vector2): TourDetailTag | null {
-        if (!visible) return null
-        const roots = visible.rooms.flatMap((room) => (room.details ? [room.details] : []))
-        if (!roots.length) return null
-        picker.setFromCamera(aim, camera)
-        const [hit] = picker.intersectObjects(roots, true)
-        return hit ? detailTagAt(hit) : null
-      }
-
+      const { whatIsUnder, detailUnder } = tourPicking(picker, camera, apparitions)
       /** Take hold of what is under a gesture, and say whether anything was. */
       function takeWhatIsUnder(aim: import('three').Vector2): boolean {
         if (!onPick) return false
@@ -4642,6 +4611,7 @@
         const auditoryPlan = activePlan ?? plan
         const audioBasisKey = standing
           ? roomAudioBasisKey({
+              closed: closedVents,
               spaceId: standing.id,
               doorways: auditoryPlan.doorways,
               namedOccupants: roomOccupancy,
@@ -4652,6 +4622,7 @@
           (stepped || standingId !== lastSpaceId || audioBasisKey !== lastRoomAudioBasisKey)
         ) {
           lastRoomNeighbour = heardNeighbourOf({
+            closed: closedVents,
             plan: auditoryPlan,
             space: standing,
             at: pointer,
@@ -4662,6 +4633,7 @@
 
         const audioKey = standing
           ? roomAudioKey({
+              closed: closedVents,
               spaceId: standing.id,
               doorways: auditoryPlan.doorways,
               namedOccupants: roomOccupancy,
@@ -4678,7 +4650,7 @@
             key: audioKey,
             reverb: reverbTime(standing, plan.tier, condition.absorption),
             wallDistance: distanceToBoundary(pointer, standing.footprint),
-            sound: roomSoundProfileOf(standing, condition),
+            sound: roomSoundProfileOf(standing, condition, closedVents),
             neighbour: lastRoomNeighbour,
           })
         } else if (!standing) lastRoomAudioKey = null
@@ -4732,7 +4704,7 @@
             aimedSolidId = solid?.id ?? null
             aimedSolidAt = solid
           }
-          const detail = detailUnder(RETICLE)
+          const detail = detailUnder(visible, RETICLE)
           if ((detail?.id ?? null) !== (aimedDetailAt?.id ?? null)) aimedDetailAt = detail
         } else if (
           !aiming &&
@@ -4756,6 +4728,18 @@
           if (picked !== aimedExtra) aimedExtra = picked
         }
 
+        vents.step(visible, closedVents, { delta, calm: $reducedMotion })
+        beam.step(visible, standing?.id, {
+          enabled:
+            inspectLight &&
+            !blinded &&
+            !reveal &&
+            !film.showing &&
+            !concertView.active &&
+            !guidedRoute,
+          delta,
+          calm: $reducedMotion,
+        })
         hourView.aim(plan, standing?.id ?? null)
 
         const adaptation = stepTierTransition(tierTransition, delta)

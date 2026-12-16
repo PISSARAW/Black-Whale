@@ -4,7 +4,7 @@ import type { WallSegment } from './types'
 
 export interface EncounterScene {
   room?: string
-  plan: Pick<TierPlan, 'walls' | 'structures'> | null
+  plan: (Pick<TierPlan, 'walls' | 'structures'> & Partial<Pick<TierPlan, 'spaces'>>) | null
   extras: readonly WallSegment[]
 }
 interface Ray {

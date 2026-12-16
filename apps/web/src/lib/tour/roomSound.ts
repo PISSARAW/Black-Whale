@@ -1,3 +1,4 @@
+import { polygonArea } from './geometry-math'
 import type { TierPlan } from './blueprint'
 import type { RoomCondition } from './roomCondition'
 import { roomConditionOf } from './roomCondition'
@@ -58,21 +59,34 @@ export function roomSoundKindOf(
 }
 
 /** The room's sound as continuous control values, with no Web Audio dependency. */
-export function roomSoundProfileOf(space: Space, condition: RoomCondition): RoomSoundProfile {
+export function roomSoundProfileOf(
+  space: Space,
+  condition: RoomCondition,
+  closed: readonly string[] = [],
+): RoomSoundProfile {
+  // The enclosure shapes the air bed even in rooms without a named sound source.
+  const extent = Math.sqrt(polygonArea(space.footprint))
+  const height = space.ceiling ?? 3
+  const spread = clamp01(Math.log2(1 + (extent * height) / 10) / 5)
+  const soft = condition.absorption
   const instability = 1 - condition.ventilationStability
   const kind = roomSoundKindOf(space, condition.finish)
   return {
     kind,
     ventilation: {
-      level: 0.018 + condition.airLoad * 0.055,
-      cutoff: 1150 + condition.ventilationStability * 2450,
-      resonance: 0.35 + instability * 2.4,
+      level: space.openAir
+        ? 0
+        : (0.018 + condition.airLoad * 0.055) *
+          (0.83 + 0.31 * spread) *
+          (closed.includes(space.id) ? 0.23 : 1),
+      cutoff: (1150 + condition.ventilationStability * 2450) * (1.08 - 0.32 * soft - 0.21 * spread),
+      resonance: 0.35 + instability * 2.4 + (1 - soft) * spread * 0.48,
       wobble: instability,
     },
     crowd: {
       // This is the ADR-003 crowd channel: pressure without invented bodies or speech.
       level: Math.pow(clamp01(condition.humanDensity), 1.35) * 0.075,
-      cutoff: 360 + condition.humanDensity * 720,
+      cutoff: (360 + condition.humanDensity * 720) * (1.08 - soft * 0.33),
     },
     accent: ACCENTS[kind],
     drip: dripProfileOf(space, condition.finish),
@@ -97,6 +111,7 @@ export function heardNeighbourOf(options: {
   plan: TierPlan
   space: Space
   at: Vec2
+  closed?: readonly string[]
   namedOccupants?: Readonly<Record<string, number>>
 }): HeardNeighbour | null {
   const { plan, space, at, namedOccupants = {} } = options
@@ -112,7 +127,7 @@ export function heardNeighbourOf(options: {
       tier: plan.tier,
       namedOccupants: namedOccupants[other.id] ?? 0,
     })
-    const profile = roomSoundProfileOf(other, condition)
+    const profile = roomSoundProfileOf(other, condition, options.closed)
     const doorAt = midpoint(doorway.start, doorway.end)
     const distance = Math.hypot(doorAt[0] - at[0], doorAt[1] - at[1])
     candidates.push({

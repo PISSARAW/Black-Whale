@@ -53,7 +53,9 @@ export function buildMagicalWormTunnel(THREE: typeof Three, dimensions: TunnelDi
   root.add(tunnelLining(THREE, dimensions), tunnelRibs(THREE, dimensions))
   const path = new THREE.Mesh(
     new THREE.PlaneGeometry(width * 0.88, length),
-    new THREE.MeshBasicMaterial({ color: 0x65545d }),
+    capped
+      ? new THREE.MeshLambertMaterial({ color: 0x65545d, emissive: 0x241d21 })
+      : new THREE.MeshBasicMaterial({ color: 0x65545d }),
   )
   path.rotation.x = -Math.PI / 2
   path.position.set(0, floorOffset, -length / 2)

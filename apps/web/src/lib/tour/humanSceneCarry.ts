@@ -124,6 +124,7 @@ export function step(held: SteppedHuman, camera: { position: Vector3 }, timing: 
   if (timing.ambient && locomotion && held.presence && (!timing.scene || reaction)) {
     locomotion.layer.presence = presenceMotion(held.presence, held.root, {
       reaction,
+      room: roomFor(timing.scene, held.presence.room),
       seconds: timing.seconds,
       pose: locomotion.pose,
       camera: camera.position,
@@ -139,4 +140,7 @@ function pin(held: SteppedHuman): { pose: HumanPose; layer: undefined } {
   held.root.rotation.y = held.humanHeading ?? held.root.rotation.y
   held.facing = held.root.rotation.y
   return { pose: held.humanPose ?? 'idle', layer: undefined }
+}
+function roomFor(scene: Timing['scene'], id: string | undefined) {
+  return scene?.plan?.spaces?.find((s) => s.id === id)
 }

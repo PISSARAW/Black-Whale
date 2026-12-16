@@ -63,9 +63,8 @@ for (const fighter of BASELINE_FIGHTERS) {
           })
 }
 const links = [
-  ['kurapika', 'precision', 'forwardLight', 'standingHeavy'],
-  ['chrollo', 'precision', 'standingHeavy', 'backHeavy'],
-  ['phinks', 'charged', 'standingHeavy', 'finisher'],
+  ['kurapika', 'recovery-sweep', 'backHeavy', 'forwardLight'],
+  ['benjamin', 'recovery-sweep', 'backHeavy', 'forwardLight'],
 ] as const
 const linkWindows = links.map(([fighter, route, from, to]) =>
   probeRecoveryLink({

@@ -1,3 +1,4 @@
+import { batchSeatedCrowd } from './staticCrowd'
 import type * as Three from 'three'
 import { createCrowd } from './heavensDeathMatch/crowd/create'
 import { buildCrowdScene } from './heavensDeathMatch/render/crowdScene'
@@ -84,13 +85,17 @@ function addCrowd(kit: SceneryKit, root: Three.Group, context: StageBackgroundCo
     undefined,
     initial?.hisoka.at ?? { x: 0, y: 0, z: 0 },
   )
+  let release = initial ? undefined : batchSeatedCrowd(kit, scene.root, scene.distant())
   let lastCrowd = initial?.crowd
-  return () => {
+  function update() {
     const world = live()
     if (!world || world.crowd === lastCrowd) return
+    release?.()
+    release = undefined
     scene.sync(world.crowd, undefined, world.hisoka.at)
     lastCrowd = world.crowd
   }
+  return { update, dispose: () => release?.() }
 }
 
 /** The second level along the back wall, with its rail: the one Hisoka climbs to. */
@@ -164,7 +169,7 @@ export function buildHeavensArenaScenery(
     fog: { kind: 'linear', colour: 0x0c0a10, near: 9, far: 46 },
     cameraFar: 80,
     clipped: false,
-    update: syncCrowd,
-    dispose: () => undefined,
+    update: syncCrowd.update,
+    dispose: syncCrowd.dispose,
   }
 }

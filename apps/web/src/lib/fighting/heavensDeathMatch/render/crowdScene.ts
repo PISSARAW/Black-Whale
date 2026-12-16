@@ -16,6 +16,7 @@ const HEAD_RADIUS = 0.11
 
 export interface CrowdScene {
   root: Three.Group
+  distant: () => Three.Group[]
   /** Draws every body where the crowd simulation has it. */
   sync: (crowd: CrowdState, seconds?: number, focus?: Vec3) => void
 }
@@ -149,6 +150,8 @@ export function buildCrowdScene(kit: SceneryKit, capacity: number): CrowdScene {
   }
   return {
     root,
+    distant: () =>
+      [...characters.values()].map(({ figure }) => figure.lod.far).filter((group) => group.visible),
     sync(crowd, seconds, focus) {
       const bodies = crowdInstances(crowd).slice(0, capacity)
       const visible = new Set(bodies.map((body) => body.id))

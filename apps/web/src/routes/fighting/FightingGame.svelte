@@ -253,12 +253,12 @@
   const opponentAttack = (action: MoveAction | 'ranged') => sendMove('opponent', action)
   function control(key: keyof FightInput, active: boolean) {
     if (paused || !canControlFight(state, paused)) return
-    input = { ...input, [key]: active }
+    input = controls.taps.change('player', input, { key, active })
   }
   function opponentControl(key: keyof FightInput, active: boolean) {
     if ($lessons || practice.active || school.active) return
     if (paused || qwen.enabled || state?.mode === 'versus-ai') return
-    opponentInput = { ...opponentInput, [key]: active }
+    opponentInput = controls.taps.change('opponent', opponentInput, { key, active })
   }
   function gamepadAction(side: FightSide, action: PadAction) {
     if (screen !== 'battle') return

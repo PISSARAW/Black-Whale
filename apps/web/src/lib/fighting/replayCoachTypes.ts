@@ -2,11 +2,14 @@ import type { FightSide } from './types'
 
 export interface ReplayCoachFinding {
   id: string
-  kind: 'recovery-opportunity' | 'recovery-punished'
+  kind: 'recovery-opportunity' | 'recovery-punished' | 'guard-opportunity'
   side: FightSide
   round: number
   frame: number
   packet: number
+  leadPacket: number
+  stopPacket: number
+  alternative?: { guard: 'low' | 'overhead' | 'mid'; damage: number; guardDamage: number }
   responseFrames?: number
 }
 export interface ReplayCoachReport {

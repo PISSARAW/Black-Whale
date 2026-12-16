@@ -32,8 +32,8 @@
     state = lessons.start(id)
     match.begin(state)
   }
-  export async function loadReplay(corrupt = false) {
-    const { replay } = coachFixtureReplay()
+  export async function loadReplay(corrupt = false, highGuard = false) {
+    const { replay } = coachFixtureReplay({ highGuard })
     if (corrupt) replay.checkpoints[replay.checkpoints.length - 1].hash = '00000000'
     const entry = await replays.import(JSON.stringify(replay))
     if (entry) state = replays.open(entry.id, state)
@@ -49,6 +49,14 @@
       )
     await tick()
   }
+  let resumed = false
+  actions.resume = () => {
+    resumed = true
+  }
+  export async function advanceReview(seconds: number) {
+    state = replays.advance(seconds) ?? state
+    await tick()
+  }
   export async function move(action: MoveAction) {
     if (state) state = performTrainingAction({ state, side: 'player', action })
     await tick()
@@ -60,6 +68,7 @@
   export function snapshot() {
     return {
       lesson: $lessons,
+      resumed,
       practice: $replays.practice,
       playback: $replays.playback,
       state: state

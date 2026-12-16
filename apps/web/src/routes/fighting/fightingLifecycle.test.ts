@@ -1,3 +1,4 @@
+import { writable } from 'svelte/store'
 import { createFightTaps } from './fightTaps'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mountFightingPage } from './fightingLifecycle'
@@ -51,4 +52,24 @@ describe('gamepad actions at the page frame boundary', () => {
     }
     stop()
   })
+})
+
+it('reconstructs a pending seek in the pause menu without resuming playback', () => {
+  const state = createFightState('kurapika', 'hisoka')
+  const store = writable({ playback: { seeking: true } })
+  const advance = vi.fn(() => state)
+  const update = vi.fn()
+  const stop = mountFightingPage({
+    controls: { poll: vi.fn() },
+    match: { replays: { active: true, subscribe: store.subscribe, advance } },
+    read: () => ({ state, paused: true, active: true }),
+    update,
+  } as unknown as Parameters<typeof mountFightingPage>[0])
+  nextFrame(performance.now() + 16)
+  expect(advance).toHaveBeenCalledWith(0)
+  expect(update).toHaveBeenCalledWith(state)
+  store.set({ playback: { seeking: false } })
+  nextFrame(performance.now() + 32)
+  expect(advance).toHaveBeenCalledOnce()
+  stop()
 })

@@ -38,9 +38,9 @@ export function createReplayPlayer(
     while (cursor < target && !error && steps++ < 240) consume()
     if (cursor === target || error) target = null
   }
-  function playBudget() {
+  function playBudget(limit: number) {
     let steps = 0
-    while (cursor < replay.packets.length && !error && steps++ < 240) {
+    while (cursor < limit && !error && steps++ < 240) {
       const packet = replay.packets[cursor]
       if (packet[0] > budget + 1e-9) break
       budget = Math.max(0, budget - packet[0])
@@ -80,14 +80,15 @@ export function createReplayPlayer(
       target = packet === cursor ? null : packet
       return true
     },
-    advance(dt: number, speed = 1) {
+    advance(dt: number, speed = 1, limit = replay.packets.length) {
       if (!Number.isFinite(dt) || !Number.isFinite(speed) || speed <= 0) return state
       if (target !== null) {
         reconstruct()
         return state
       }
       budget += Math.max(0, dt) * speed
-      playBudget()
+      playBudget(Math.min(limit, replay.packets.length))
+      if (cursor >= limit) budget = 0
       return state
     },
   }

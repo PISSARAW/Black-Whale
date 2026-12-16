@@ -110,6 +110,7 @@
     onRestart: restartReplay,
     review: {
       seek: seekReplay,
+      resume: togglePause,
       takeover: takeoverReplay,
       repeat: repeatReplayPractice,
       returnToReplay,

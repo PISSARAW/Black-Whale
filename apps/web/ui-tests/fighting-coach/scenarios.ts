@@ -22,6 +22,7 @@ export function coachFixtureReplay(
     punished?: boolean
     answer?: boolean
     batch?: number
+    highGuard?: boolean
   } = {},
 ) {
   const side = options.side ?? 'player'
@@ -43,7 +44,7 @@ export function coachFixtureReplay(
   const initial = state
   const activeSide = options.punished ? side : enemy
   const responder = options.punished ? enemy : side
-  const guard = packReplayInput({ ...EMPTY_INPUT, guard: true, down: true })
+  const guard = packReplayInput({ ...EMPTY_INPUT, guard: true, down: !options.highGuard })
   const down = packReplayInput({ ...EMPTY_INPUT, down: true })
   for (let index = 0; index < 90; index++) {
     const commands: ReplayCommand[] = []

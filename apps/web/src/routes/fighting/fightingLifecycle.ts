@@ -34,6 +34,13 @@ function hideFight(options: FightLifecycleOptions) {
   } else if (options.read().state?.phase === 'fighting') options.pause()
 }
 
+function rebuildPausedReplay(options: FightLifecycleOptions) {
+  const { replays } = options.match
+  if (!replays.active || !get(replays).playback?.seeking) return
+  const rebuilt = replays.advance(0)
+  if (rebuilt) options.update(rebuilt)
+}
+
 function advancePage(options: FightLifecycleOptions, dt: number) {
   const beforeInput = options.read()
   const { controls, school, practice, match } = options
@@ -48,7 +55,8 @@ function advancePage(options: FightLifecycleOptions, dt: number) {
   )
   // Start/Pause can change the match synchronously while the pads are sampled.
   const frame = options.read()
-  if (!frame.state || !frame.active || frame.paused) return
+  if (!frame.state || !frame.active) return
+  if (frame.paused) return rebuildPausedReplay(options)
   const tick = frame.state.frameAccumulator + dt >= FIXED_STEP
   const sample = (side: 'player' | 'opponent', input: FightInput) => {
     const combined = controls.combine(side, input)

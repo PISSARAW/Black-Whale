@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onDestroy } from 'svelte'
   import { createReplayCoachScan } from '$lib/fighting/replayCoach'
-  import type { ReplayCoachReport } from '$lib/fighting/replayCoachTypes'
+  import { GUARD_LABELS } from '$lib/fighting/combatProperties'
+  import type { ReplayCoachFinding, ReplayCoachReport } from '$lib/fighting/replayCoachTypes'
   import type { FightReplayController } from '$lib/fighting/fightReplayController'
   import type { ReplayReviewActions } from '$lib/fighting/fightReplayReview'
   import type { FightSide } from '$lib/fighting/types'
@@ -58,6 +59,11 @@
     result = scan.current
     if (result.status === 'running') frame = requestAnimationFrame(advance)
   }
+  function slowReview(note: ReplayCoachFinding) {
+    if (!playback || playback.error || playback.seeking) return
+    actions.seek(note.leadPacket)
+    if (replays.playUntil(note.stopPacket)) actions.resume?.()
+  }
   function cancel() {
     globalThis.cancelAnimationFrame?.(frame)
     if (scan) result = scan.cancel()
@@ -74,8 +80,8 @@
   <div class="coach-body">
     <p>
       {fr
-        ? 'Diagnostic local : récupérations visibles et attaques réellement punies. Les préparations cachées ne servent pas à conseiller une réponse.'
-        : 'Local diagnostics: visible recovery and attacks actually punished. Hidden setups are not used to recommend a response.'}
+        ? 'Diagnostic local : gardes testées, récupérations visibles et attaques punies. Les préparations cachées ne servent pas à conseiller une réponse.'
+        : 'Local diagnostics: tested guards, visible recovery and punished attacks. Hidden setups are not used to recommend a response.'}
     </p>
     <label
       >{fr ? 'Point de vue du diagnostic' : 'Diagnostic perspective'}
@@ -108,40 +114,66 @@
       {#each result.findings as finding (finding.id)}
         <article>
           <strong
-            >{finding.kind === 'recovery-opportunity'
+            >{finding.alternative
               ? fr
-                ? 'Récupération à étudier'
-                : 'Recovery to study'
-              : fr
-                ? 'Ton attaque a été punie'
-                : 'Your attack was punished'}</strong
+                ? 'Garde à essayer'
+                : 'Guard to try'
+              : finding.kind === 'recovery-opportunity'
+                ? fr
+                  ? 'Récupération à étudier'
+                  : 'Recovery to study'
+                : fr
+                  ? 'Ton attaque a été punie'
+                  : 'Your attack was punished'}</strong
           >
           <small
             >{fr ? 'Manche' : 'Round'}
             {finding.round} · F{finding.frame} · {side === 'player' ? 'P1' : 'P2'}</small
           >
-          <p>
-            {finding.kind === 'recovery-opportunity'
-              ? fr
-                ? `Un léger a puni en ${finding.responseFrames} frames dans le test sur les éléments perceptibles. L’adversaire n’y effectue aucune nouvelle action : essaie cette réponse, puis compare.`
-                : `A light punished in ${finding.responseFrames} frames in the perceived-state test. The opponent takes no new action in that test: try the response, then compare.`
-              : fr
-                ? 'Un contact réel a atteint ton corps pendant ta récupération. Compare ta distance et ton engagement avant de relancer la même attaque.'
-                : 'A real hit reached your body during recovery. Compare spacing and commitment before repeating the attack.'}
-          </p>
-          <button
-            type="button"
-            disabled={!playback || playback.seeking || Boolean(playback.error)}
-            onclick={() => actions.seek(finding.packet)}
-            >{fr ? 'Revoir cette situation' : 'Review this situation'}</button
-          >
+          {#if finding.alternative}
+            {@const alternative = finding.alternative}
+            <p>
+              {GUARD_LABELS[alternative.guard][fr ? 0 : 1]} · {fr ? 'Dégâts reçus' : 'Damage taken'}
+              {alternative.damage} · {fr ? 'Avec garde simulée' : 'With simulated guard'}
+              {alternative.guardDamage}
+            </p>
+            <small
+              >{fr
+                ? 'Test sur la frame du contact visible, sans nouvelle action adverse.'
+                : 'Test on the visible contact frame, with no new opposing action.'}</small
+            >
+          {:else}
+            <p>
+              {finding.kind === 'recovery-opportunity'
+                ? fr
+                  ? `Un léger a puni en ${finding.responseFrames} frames dans le test sur les éléments perceptibles. L’adversaire n’y effectue aucune nouvelle action : essaie cette réponse, puis compare.`
+                  : `A light punished in ${finding.responseFrames} frames in the perceived-state test. The opponent takes no new action in that test: try the response, then compare.`
+                : fr
+                  ? 'Un contact réel a atteint ton corps pendant ta récupération. Compare ta distance et ton engagement avant de relancer la même attaque.'
+                  : 'A real hit reached your body during recovery. Compare spacing and commitment before repeating the attack.'}
+            </p>
+          {/if}
+          <div class="buttons">
+            <button
+              type="button"
+              disabled={!playback || playback.seeking || Boolean(playback.error)}
+              onclick={() => slowReview(finding)}
+              >{fr ? 'Ralenti jusqu’au repère' : 'Slow motion to marker'} · 0.5×</button
+            >
+            <button
+              type="button"
+              disabled={!playback || playback.seeking || Boolean(playback.error)}
+              onclick={() => actions.seek(finding.packet)}
+              >{fr ? 'Revoir cette situation' : 'Review this situation'}</button
+            >
+          </div>
         </article>
       {/each}
     {/if}
     <p class="hint">
       {fr
-        ? 'Après « Revoir cette situation », attends la reconstruction puis utilise « Reprendre le contrôle ». L’essai conserve les corps, engagements et ressources réels. Le diagnostic n’est pas exhaustif et ne promet pas une réponse optimale.'
-        : 'After “Review this situation”, wait for reconstruction then use “Take control”. Rehearsal keeps the actual bodies, commitments and resources. Diagnostics are not exhaustive and do not promise an optimal response.'}
+        ? 'Le ralenti s’arrête à la fin du lot qui contient le repère. Après « Revoir cette situation », attends la reconstruction puis utilise « Reprendre le contrôle ». L’essai conserve les corps, engagements et ressources réels. Le diagnostic n’est pas exhaustif et ne promet pas une réponse optimale.'
+        : 'Slow motion stops at the end of the batch containing the marker. After “Review this situation”, wait for reconstruction then use “Take control”. Rehearsal keeps the actual bodies, commitments and resources. Diagnostics are not exhaustive and do not promise an optimal response.'}
     </p>
   </div>
 </details>

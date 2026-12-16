@@ -1,4 +1,7 @@
 <script lang="ts">
+  import FightResponse from './FightResponse.svelte'
+  import type { FighterId } from '$lib/fighting/types'
+  export let fighterId: FighterId | undefined = undefined
   import { fightTouchBindings } from '$lib/fighting/fightTouchHints'
   import { GUARD_LABELS } from '$lib/fighting/combatProperties'
   import { moveById } from '$lib/fighting/movesets'
@@ -24,9 +27,11 @@
 
 {#if move.tuning.damage > 0 || move.category === 'throw'}
   <small class="move-properties">
-    {guard}
+    {#if !fighterId}{guard}{/if}
     {#if frames}
-      · {frames.startup}f · {language === 'fr' ? 'touche' : 'hit'}
+      {#if !fighterId}
+        ·
+      {/if}{frames.startup}f · {language === 'fr' ? 'touche' : 'hit'}
       {formatFrameAdvantage(frames.onHit, language)} · {language === 'fr' ? 'garde' : 'block'}
       {formatFrameAdvantage(frames.onBlock, language)}{/if}
     {#if move.canHitDowned}
@@ -47,6 +52,8 @@
       · {move.auraCost} aura{/if}
   </small>
 {/if}
+
+{#if fighterId}<FightResponse {fighterId} {move} {language} />{/if}
 
 <style>
   .move-properties {

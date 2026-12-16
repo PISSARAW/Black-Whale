@@ -84,7 +84,7 @@
                 <kbd>{moveInputHint(move.input, hints)}</kbd><span
                   >{language === 'fr' ? move.nameFr : move.nameEn}</span
                 >
-                <FightMoveProperties {move} {language} {touch} />
+                <FightMoveProperties {fighterId} {move} {language} {touch} />
               </p>
             {/each}
           </div>
@@ -92,7 +92,7 @@
       {/each}
     </div>
     {#if moveset.followUps?.length}
-      <FightFollowUps followUps={moveset.followUps} {language} {touch} />
+      <FightFollowUps {fighterId} followUps={moveset.followUps} {language} {touch} />
     {/if}
     <div class="routes">
       <h3>{language === 'fr' ? 'Appel en combo' : 'Combo support call'}</h3>

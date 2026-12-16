@@ -13,6 +13,7 @@
     "test": "turbo test",
     "test:ratchet": "vitest run",
     "test:balance": "tsx scripts/report-fighting-balance.ts",
+    "test:balance:clash": "TSX_TSCONFIG_PATH=apps/web/tsconfig.json node --import tsx scripts/check-clash-balance.ts",
     "fighting:frames": "tsx scripts/report-fighting-frames.ts",
     "test:combat-reference": "tsx scripts/run-combat-reference.ts",
     "test:command-qualification": "tsx --tsconfig apps/web/tsconfig.json scripts/report-command-qualification.ts",

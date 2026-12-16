@@ -1,4 +1,7 @@
 <script lang="ts">
+  import FightResponse from './FightResponse.svelte'
+  import type { FighterId } from '$lib/fighting/types'
+  export let fighterId: FighterId
   import { fightTouchBindings } from '$lib/fighting/fightTouchHints'
   import { useFightBindings, moveInputHint } from '$lib/fighting/fightControlHints'
   import { formatFollowUpRow } from '$lib/fighting/moveFollowUpDisplay'
@@ -16,7 +19,7 @@
 {#if rows.length}
   <div class="follow-ups" data-move-follow-ups>
     <h3>{language === 'fr' ? 'Suites contextuelles (Follow-ups)' : 'Contextual follow-ups'}</h3>
-    {#each rows as row (row.id)}
+    {#each rows as row, i (row.id)}
       <p>
         <kbd>{moveInputHint(row.input, hints)}</kbd>
         <span class="name">{row.name}</span>
@@ -25,6 +28,7 @@
           {row.sourceName} · {row.condition}{#if row.tags.length}
             · {row.tags.join(' · ')}{/if}
         </small>
+        <FightResponse {fighterId} move={followUps[i].move} {language} />
       </p>
     {/each}
   </div>

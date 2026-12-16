@@ -1,3 +1,4 @@
+import { hiddenByTerrain } from '../terrainSight'
 import { canHear } from '../melodyRules'
 import { musseCancelsIn } from '../musseWindowUpgrades'
 import { CONCEALED_AURA, nenInformationConcealed } from '../nenInformationWar'
@@ -82,6 +83,7 @@ export function resolvePerceptionLevel(input: {
   const { state, observerSide } = input
   const targetSide: FightSide = observerSide === 'player' ? 'opponent' : 'player'
   const observer = state[observerSide]
+  if (hiddenByTerrain(state, observerSide)) return 0
   if (senseDeprived(observer, 'sight')) return hasMelodyHearing(observer) ? 1 : 0
   if (hasLevelTwoPerception(state, observerSide, targetSide)) return 2
   const intel = state.opponentIntel?.[observerSide]
@@ -194,6 +196,15 @@ function tierFromRatio(ratio: number): HealthEstimateTier {
   return 'critical'
 }
 
+function obscuredAura(state: FightState, side: FightSide, mode: FightHudMode) {
+  const target = side === 'player' ? state.opponent : state.player
+  return (
+    (mode === 'tactical' && hiddenByTerrain(state, side)) ||
+    target.aura === CONCEALED_AURA ||
+    nenInformationConcealed(target, state[side])
+  )
+}
+
 function buildAuraView(input: {
   state: FightState
   observerSide: FightSide
@@ -202,9 +213,8 @@ function buildAuraView(input: {
   level: PerceptionLevel
 }): OpponentAuraView {
   const targetSide: FightSide = input.observerSide === 'player' ? 'opponent' : 'player'
-  const observer = input.state[input.observerSide]
   const target = input.state[targetSide]
-  const concealed = target.aura === CONCEALED_AURA || nenInformationConcealed(target, observer)
+  const concealed = obscuredAura(input.state, input.observerSide, input.mode)
   const pierced =
     input.level === 2 && (!concealed || hasAuraPierce(input.state, input.observerSide))
 

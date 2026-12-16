@@ -1,3 +1,4 @@
+import { blockedSight } from './terrainSight'
 import { gyoSight } from './nenCombat/sight'
 import { senseDeprived } from './saiyuSenses'
 import type { FightSide, FightState } from './types'
@@ -13,6 +14,7 @@ export interface FightWitness {
   id: string
   allegiance: FightSide | 'neutral'
   perception: 'sight' | 'gyo'
+  position?: number
   credibility: number
   fear: number
   memories: readonly WitnessMemory[]
@@ -98,6 +100,11 @@ function canObserve(
   witness: FightWitness,
   { actor, kind }: { actor: FightSide; kind: WitnessEventKind },
 ): boolean {
+  if (witness.position !== undefined)
+    return (
+      !blockedSight(state, { x: witness.position, y: 6 }, actor) &&
+      (kind === 'aggression' || witness.perception === 'gyo')
+    )
   const observerSide = witness.allegiance === 'neutral' ? otherSide(actor) : witness.allegiance
   const observer = state[observerSide]
   if (observer.health <= 0 || senseDeprived(observer, 'sight')) return false
@@ -106,4 +113,21 @@ function canObserve(
 
 function otherSide(side: FightSide): FightSide {
   return side === 'player' ? 'opponent' : 'player'
+}
+
+export function terrainWitnesses(immersive?: boolean) {
+  if (!immersive) return {}
+  return { fightWitnesses: createTerrainWitnesses(), securityAlert: undefined }
+}
+
+function createTerrainWitnesses(): FightWitness[] {
+  return [7, 93].map((position) => ({
+    id: 'terrain-' + position,
+    position,
+    allegiance: 'neutral',
+    perception: 'sight',
+    credibility: 0.65,
+    fear: 0,
+    memories: [],
+  }))
 }

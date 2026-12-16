@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { terrainWind, hiddenByTerrain } from '$lib/fighting/terrainSight'
   import { fightSeatLabel } from '$lib/fighting/pvp/presentation'
   import { fighterDefinition } from '$lib/fighting/roster'
   import { fightFormat } from '$lib/fighting/formats'
@@ -79,6 +80,9 @@
             >
           </span>
         </div>
+        {#if state.environment.immersive && !state.spectatorView && hiddenByTerrain(state, rivalSide(side))}
+          <small>{language === 'fr' ? 'À couvert' : 'In cover'}</small>
+        {/if}
         {#if useLivingPortrait}
           <FightOpponentDossier {state} {side} view={sideView} {language} />
         {:else}
@@ -148,6 +152,13 @@
     <div class="timer" class:urgent={untimed === false && state.time <= 10}>
       {untimed ? '∞' : Math.ceil(state.time)}
     </div>
+    {#if state.environment.immersive}
+      {@const wind = terrainWind(state)}
+      <div class="terrain">
+        {#if wind}<span>{language === 'fr' ? 'Vent' : 'Wind'} {wind > 0 ? '→' : '←'}</span>{/if}
+        <span>{language === 'fr' ? 'Alerte' : 'Alert'} {state.securityAlert?.level ?? 0}/5</span>
+      </div>
+    {/if}
     {#if format.hitTarget !== null}
       <div class="point-score" aria-label="Points">
         <strong>{state.score.player}</strong><small>/{format.hitTarget}</small><strong
@@ -304,6 +315,12 @@
     color: #edce7b;
     font: 700 var(--hud-font)/1.3 var(--font-mono);
     font-variant-numeric: tabular-nums;
+  }
+  .terrain {
+    display: grid;
+    text-align: center;
+    font-size: clamp(0.6rem, 14cqi, 0.78rem);
+    line-height: 1.3;
   }
   .timer {
     padding: 0.3rem 0;

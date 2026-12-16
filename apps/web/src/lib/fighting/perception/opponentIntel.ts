@@ -1,3 +1,4 @@
+import { hiddenByTerrain } from '../terrainSight'
 import { combatSight, gyoSight } from '../nenCombat/sight'
 import { observeNotes, carryNotes, type FieldNotes } from './fieldNotes'
 import type { ArcadeFighter, FightSide, FightState } from '../types'
@@ -126,7 +127,7 @@ function updateSideIntel(
     notes: observeNotes(state, observerSide, prev.notes),
     cleanHitsLanded: impactHit ? prev.cleanHitsLanded + 1 : prev.cleanHitsLanded,
     lastImpactSequence: impactHit ? state.impact!.sequence : prev.lastImpactSequence,
-    ...(!combatSight(observer)
+    ...(!combatSight(observer) || hiddenByTerrain(state, observerSide)
       ? visibleIntelFields(prev)
       : observeVisibleIntel(state, targetSide, prev)),
   }

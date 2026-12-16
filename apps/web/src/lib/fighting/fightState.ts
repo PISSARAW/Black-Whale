@@ -18,6 +18,7 @@ import { createBlackVoiceGear, restingBlackVoiceGear } from './blackVoiceTypes'
 import { createWritingKit } from './bashoMaterials'
 import { setupIllumiNeedles, preserveIllumiNeedles } from './illumiEquipment'
 import { applyControlSchemes, keepControlScheme, type ControlSchemes } from './controlScheme'
+import { terrainWitnesses } from './fightWitnesses'
 import { createTrainingState } from './trainingTypes'
 import { createArenaState } from './arenaTypes'
 import { createBattlefield, personalEquipment } from './preparationWorld'
@@ -63,6 +64,7 @@ export function createFightState(
   const format = fightFormat(formatId)
   const environment = createFightEnvironment(typeof options === 'string' ? {} : options.environment)
   const created = setupIllumiNeedles({
+    ...terrainWitnesses(environment.immersive),
     training: mode === 'training' ? createTrainingState(format.health) : undefined,
     arena: environment.arenaInteractions ? createArenaState() : undefined,
     battlefield: createBattlefield(environment),
@@ -131,6 +133,7 @@ export function nextFightRound(state: FightState): FightState {
   const next = carryMoonlightRound(
     {
       ...state,
+      ...terrainWitnesses(state.environment.immersive),
       battlefield: carryPaperWorld(
         carryDolphinPeople(createBattlefield(state.environment), state.battlefield),
         state,

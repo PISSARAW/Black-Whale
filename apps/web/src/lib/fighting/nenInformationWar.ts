@@ -1,3 +1,4 @@
+import { hiddenByTerrain } from './terrainSight'
 import { createFightingNen } from './nen'
 import { gyoSight } from './nenPerception'
 import { musseCancelsIn } from './musseWindowUpgrades'
@@ -25,8 +26,12 @@ export function nenInformationConcealed(source: ArcadeFighter, observer: ArcadeF
  * Removes information, never mechanics. The authoritative fighter keeps their exact aura,
  * Ryu transfer and fulfilled conditions; only the opponent-facing clone is altered.
  */
-export function concealNenInformation(enemy: ArcadeFighter, observer: ArcadeFighter): void {
-  if (!nenInformationConcealed(enemy, observer)) return
+export function concealNenInformation(
+  enemy: ArcadeFighter,
+  observer: ArcadeFighter,
+  covered = false,
+): void {
+  if (!covered && !nenInformationConcealed(enemy, observer)) return
   enemy.aura = CONCEALED_AURA
   enemy.nen = createFightingNen()
   enemy.gyoFocus = undefined
@@ -47,6 +52,7 @@ export function auraInformationKnown(
   sourceSide: FightSide,
 ): boolean {
   if (observerSide === sourceSide) return true
+  if (hiddenByTerrain(state, observerSide)) return false
   const source = state[sourceSide]
   if (
     (source.zakuroRevealedFrames ?? 0) > 0 ||

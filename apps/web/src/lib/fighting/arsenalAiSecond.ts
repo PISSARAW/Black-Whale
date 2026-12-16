@@ -1,3 +1,4 @@
+import { visibleContact } from './fieldDecisions'
 import { declinedOffer } from './missionDecisions'
 import { preparedControlBusy } from './preparationActions'
 import { predatorAiSlots } from './predatorAi'
@@ -38,9 +39,7 @@ export const SECOND_ARSENAL_AI = {
   sayird: ({ state }) =>
     preparedControlBusy(state, 'opponent', 'sayird') ? [] : ['neutralSpecial'],
   terebellum: ({ state, gap }) =>
-    gap <= 7 && state.player.attack && !state.player.attack.concealed
-      ? ['neutralSpecial', 'backSpecial']
-      : [],
+    gap <= 7 && visibleContact(state) ? ['neutralSpecial', 'backSpecial'] : [],
   voconte: ({ state, gap }) => voconteAiSlots(state, gap),
   yokotani: ({ state }) => (state.lsdf?.opponent ? [] : ['neutralSpecial']),
 } satisfies Record<string, ArsenalAiPlan>

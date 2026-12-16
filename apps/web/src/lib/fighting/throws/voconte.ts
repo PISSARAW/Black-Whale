@@ -42,14 +42,14 @@ export const VOCONTE_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.8, 0, 0],
           rearKnee: [0.55, 0, 0],
         },
-        path: [0.1, 1.8, 0.16],
+        path: [0.1, 1.4, 0.16],
         actorPath: [2.5, 0, -0.25],
       },
       {
         at: 0.57,
         attacker: TURN,
         victim: { ...THROW_LAND, body: [-1.16, 0.55, 0.08] },
-        path: [0.85, 2.8, -0.15],
+        path: [0.85, 2.3, -0.15],
         actorPath: [1, 0, 0.12],
       },
       {
@@ -97,7 +97,7 @@ export const VOCONTE_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.8, 0, 0],
           rearKnee: [0.55, 0, 0],
         },
-        path: [-0.06, 3.8, 0.16],
+        path: [-0.06, 2.65, 0.16],
         actorPath: [2.5, 0, -0.25],
       },
       {
@@ -110,7 +110,7 @@ export const VOCONTE_THROWS: readonly ThrowPerformance[] = [
           leadHip: [-0.65, 0.15, 0.2],
         },
         victim: { ...THROW_LAND, body: [-1.36, -0.3, 0.08] },
-        path: [0.7, 6.8, -0.15],
+        path: [0.7, 4.9, -0.15],
         actorPath: [1, 0, 0.12],
       },
       {

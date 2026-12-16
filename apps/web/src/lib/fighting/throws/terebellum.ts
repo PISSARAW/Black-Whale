@@ -45,14 +45,14 @@ export const TEREBELLUM_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.8, 0, 0],
           rearKnee: [0.55, 0, 0],
         },
-        path: [0.1, 2.6, -0.18],
+        path: [0.1, 1.65, -0.18],
         actorPath: [1.5, 0, -0.15],
       },
       {
         at: 0.57,
         attacker: TURN,
         victim: { ...THROW_LAND, body: [-1.16, 0.3, 0.08] },
-        path: [0.85, 3.5, -0.3],
+        path: [0.85, 2.9, -0.3],
         actorPath: [0.6, 0, -0.24],
       },
       {
@@ -102,7 +102,7 @@ export const TEREBELLUM_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.8, 0, 0],
           rearKnee: [0.55, 0, 0],
         },
-        path: [-0.06, 4.5, -0.18],
+        path: [-0.06, 3.6, -0.18],
         actorPath: [1.5, 0, -0.15],
       },
       {
@@ -115,7 +115,7 @@ export const TEREBELLUM_THROWS: readonly ThrowPerformance[] = [
           rearElbow: [-0.35, 0, 0],
         },
         victim: { ...THROW_LAND, body: [-1.36, -0.65, 0.08] },
-        path: [0.7, 7.6, -0.3],
+        path: [0.7, 6.8, -0.3],
         actorPath: [0.6, 0, -0.24],
       },
       {

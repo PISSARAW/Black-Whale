@@ -1,3 +1,4 @@
+import { LYNCH_MOVE, type LynchQuestionId } from './lynchTypes'
 import { preparePhysicalFocus } from './nenFocusCommand'
 import { applyAuraContext, KO_COST, setIn } from './nen'
 import { attackPhase } from './frameData'
@@ -32,6 +33,7 @@ export function performOpponentArsenalMove(
     kind: move.kind,
     variant: move.variant,
     moveId: move.id,
+    lynchQuestion: move.id === LYNCH_MOVE ? nextQuestion(state.opponent) : undefined,
     auraCharged: charged,
   })
   if (!next.opponent.attack || next.opponent.attack === prepared.opponent.attack) return next
@@ -60,4 +62,11 @@ function hasVisibleOpening(state: FightState): boolean {
   const target = state.player
   if (target.hitStun > 15 || target.knockdownFrames > 15) return true
   return Boolean(target.attack && !target.attack.concealed && attackPhase(target) === 'recovery')
+}
+
+// Ask for a new fact only after an actual answer addressed to this fighter.
+function nextQuestion(f: FightState['opponent']): LynchQuestionId {
+  const reply = f.bodyAndSoulReplies?.filter((r) => r.questioner === 'opponent').at(-1)
+  if (!reply) return 'identity'
+  return reply.question === 'nen' ? 'in' : 'nen'
 }

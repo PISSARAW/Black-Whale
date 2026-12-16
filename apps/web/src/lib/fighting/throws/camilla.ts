@@ -27,7 +27,7 @@ const DISMISS: FightPose = {
 export const CAMILLA_THROWS: readonly ThrowPerformance[] = [
   {
     id: 'camilla-kiss-hand',
-    name: 'Le baisemain forcé',
+    name: 'Écartez-vous',
     effect: 'royal',
     detail: { yaw: -0.15, anchor: 'hand', victim: 'wrist' },
     beats: [
@@ -35,14 +35,14 @@ export const CAMILLA_THROWS: readonly ThrowPerformance[] = [
       {
         at: 0.35,
         attacker: DISMISS,
-        victim: { ...THROW_CAPTURE, body: [0.85, -0.5, 0.2], leadShoulder: [-1.8, 0, 0.25] },
-        path: [0.05, 1.3, 0.1],
+        victim: { ...THROW_CAPTURE, body: [0.28, -0.28, 0.1], leadShoulder: [-1.8, 0, 0.25] },
+        path: [0.24, 0.35, 0.1],
       },
       {
         at: 0.64,
-        attacker: { ...DISMISS, body: [0.2, -1.1, -0.1] },
+        attacker: { ...DISMISS, body: [0.12, -0.48, -0.04] },
         victim: { ...THROW_LAND, body: [-1.6, 0.4, -0.15] },
-        path: [0.9, 3.4, -0.15],
+        path: [0.9, 1.2, -0.15],
       },
       { at: 0.8, attacker: OFFER, victim: THROW_LAND, path: [1, 0, 0] },
       { at: 1, attacker: OFFER, victim: THROW_LAND, path: [1, 0, 0] },
@@ -55,7 +55,7 @@ export const CAMILLA_THROWS: readonly ThrowPerformance[] = [
   },
   {
     id: 'camilla-dismissal',
-    name: 'L’audience est levée',
+    name: 'Sur mon ordre',
     effect: 'royal',
     rightHand: true,
     detail: { yaw: 0.75, anchor: 'prop', victim: 'torso' },
@@ -70,13 +70,13 @@ export const CAMILLA_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [1.4, 0, 0],
           rearKnee: [1.25, 0, 0],
         },
-        path: [-0.1, 5.4, 0.25],
+        path: [0.18, 1.7, 0.25],
       },
       {
         at: 0.55,
-        attacker: { ...DISMISS, body: [0.35, -1.45, -0.1], rearShoulder: [-1.6, 0, -0.3] },
+        attacker: { ...DISMISS, body: [0.18, -0.62, -0.04], rearShoulder: [-1.6, 0, -0.3] },
         victim: { ...THROW_LAND, body: [-2.05, -0.65, -0.15] },
-        path: [0.6, 8.2, -0.25],
+        path: [0.6, 2.7, -0.25],
       },
       { at: 0.8, attacker: DISMISS, victim: THROW_LAND, path: [1, 0, 0] },
       { at: 1, attacker: OFFER, victim: THROW_LAND, path: [1, 0, 0] },

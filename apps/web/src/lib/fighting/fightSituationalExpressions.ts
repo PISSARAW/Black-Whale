@@ -1,3 +1,4 @@
+import { encounterExpression } from './encounterRhythm'
 import type { ArcadeFighter } from './types'
 import type { ExpressionProfile } from './fightExpressionProfiles'
 import type { FightFacePose } from './fightExpressions'
@@ -11,6 +12,8 @@ export function fightSituation(fighter: ArcadeFighter): FightSituation {
   if (fighter.auraExhausted) return 'fatigue'
   if (fighter.hatsuChargeFrames > 0 && fighter.nen.in) return 'charging'
   if (fighter.health <= fighter.maxHealth * 0.3) return 'determination'
+  const expression = encounterExpression(fighter)
+  if (expression) return expression
   if (fighter.blocking || fighter.pose === 'guard') return 'vigilance'
   if (fighter.nen.mode === 'ren') return 'confidence'
   return 'concentration'

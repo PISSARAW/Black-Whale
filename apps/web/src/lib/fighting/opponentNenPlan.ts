@@ -1,3 +1,4 @@
+import { encounterNen } from './encounterDecisions'
 import { hiddenByTerrain } from './terrainSight'
 import { judgmentForbidsNen } from './judgmentRules'
 import { perceivedOpponentGap } from './opponentAwareness'
@@ -16,11 +17,11 @@ export function planOpponentNen(state: FightState): FightState {
   if (locked) return locked
   const gap = perceivedOpponentGap(state)
   const opponent = state.opponent
-  const rest = zetsuRest(opponent, gap)
+  const rest = restOrAdvance(state, gap)
   if (rest) return applyOpponentAura(state, rest)
   if (opponentWantsOn(opponent)) return applyOpponentAura(state, { aura: true, hatsu: true })
   if (hiddenByTerrain(state, 'opponent')) return restingOpponentNen(state, gap)
-  const observed = psychologyObservationInput(state, gap)
+  const observed = plannedObservation(state, gap)
   if (observed) return applyOpponentAura(state, observed)
   const focused = aiFocusedDefence(state, gap)
   if (focused) return applyOpponentAura(state, focused)
@@ -95,4 +96,19 @@ function restingOpponentNen(state: FightState, gap: number): FightState {
   return wantsRen(state.opponent, gap)
     ? applyOpponentAura(state, { aura: true })
     : applyOpponentAura(state, {})
+}
+
+function plannedObservation(state: FightState, gap: number) {
+  return encounterNen(state, gap) ?? psychologyObservationInput(state, gap)
+}
+
+// Holding an intentional exposure takes priority over automatically leaving
+// resting Zetsu. Losing sight, being hurt or entering close range ends it.
+function restOrAdvance(state: FightState, gap: number) {
+  const f = state.opponent
+  if (f.id === 'camilla' && f.nen.mode === 'zetsu' && !hiddenByTerrain(state, 'opponent')) {
+    const exposure = encounterNen(state, gap)
+    if (exposure) return exposure
+  }
+  return zetsuRest(f, gap)
 }

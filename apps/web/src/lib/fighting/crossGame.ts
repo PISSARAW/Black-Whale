@@ -14,6 +14,7 @@ export interface CrossGameState {
   owner: FightSide
   phase: 'warning' | 'restrained'
   noticeFrames: number
+  issuedAt?: number
   x: number
   y: number
 }

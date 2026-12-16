@@ -1,3 +1,4 @@
+import { encounterStep } from './encounterDecisions'
 import { moveHanzoOpponent } from './hanzoAi'
 import { wantsObservedGuard, incomingLow } from './combatPressure'
 import { moveFeitanOpponent } from './feitanAi'
@@ -48,7 +49,8 @@ function walkFreeOpponent(fighter: ArcadeFighter, player: ArcadeFighter): Arcade
   const next = opponentGuardState(fighter, player, gap)
   const blocking = next.blocking
   if (!canMove(next) || blocking) return next
-  const direction = (target.x < next.x ? -1 : 1) * opponentMotion(next, gap)
+  const direction =
+    (target.x < next.x ? -1 : 1) * (encounterStep(next, target, gap) ?? opponentMotion(next, gap))
   const input = {
     ...EMPTY_INPUT,
     left: direction < 0,

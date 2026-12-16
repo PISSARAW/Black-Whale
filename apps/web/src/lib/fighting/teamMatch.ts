@@ -1,3 +1,4 @@
+import { protectiveRelay } from './protectiveRelay'
 import { beginFight, createFight, nextRound, performMove, tickFight } from './engine'
 import { prepareMusseHistory } from './benjaminMusseScenario'
 import { teamAssistBlock } from './teams/availability'
@@ -91,6 +92,8 @@ function relayFrame(
   if ([state.hitstop, state.parallelFuture, state.catsName, state.gumResuscitation].some(Boolean))
     return { state, input: EMPTY_INPUT }
   relay.frames++
+  const cover = protectiveRelay(state, side)
+  if (cover) return { state, input: cover }
   approachRelay(state, side)
   if (relay.phase === 'strike') {
     const next = performMove({ state, side, action: 'light', input: EMPTY_INPUT })

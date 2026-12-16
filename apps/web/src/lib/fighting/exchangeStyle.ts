@@ -29,10 +29,10 @@ function style(entry: Tempo, strike: Tempo, recovery: [number, FightNenZone]): S
 // behind you, negative means breaking off. Cover is the secondary Ryu priority.
 const STYLES = {
   mizaistom: style('brake', 'flick', [0, 'torso']),
-  rihan: style('check', 'measured', [-1.9, 'head']),
-  camilla: style('measured', 'check', [-1.35, 'torso']),
-  lynch: style('surge', 'chase', [1.25, 'head']),
-  bill: style('glide', 'measured', [0.42, 'torso']),
+  rihan: style('check', 'measured', [-0.35, 'head']),
+  camilla: style('measured', 'check', [0.48, 'torso']),
+  lynch: style('surge', 'chase', [0.78, 'head']),
+  bill: style('glide', 'measured', [0, 'torso']),
   furykov: style('check', 'flick', [-0.62, 'head']),
   cluck: style('surge', 'glide', [-2.4, 'feet']),
   beyond: style('chase', 'chase', [1.65, 'torso']),
@@ -98,7 +98,7 @@ export function missStep(
   if (tick < 0 || tick >= frames.recovery) return fighter
   const profile = groundStrike(fighter)
   if (!profile?.miss) return fighter
-  const distance = profile.miss * (attack.kind === 'heavy' ? 1 : 0.42)
+  const distance = recoveryTravel(fighter, profile.miss)
   const at = (i: number) => travelAt(profile.entry, i / frames.recovery)
   const x = fighter.x + fighter.facing * distance * (at(tick + 1) - at(tick))
   return { ...fighter, x: Math.max(7, Math.min(93, x)) }
@@ -122,4 +122,8 @@ export function attackShares(fighter: ArcadeFighter, zone: FightNenZone, focus: 
   shares[zone] = focus
   if (guard) shares[guard] = 2 * rest
   return shares
+}
+
+function recoveryTravel(fighter: ArcadeFighter, base: number) {
+  return (fighter.attackDrive?.timing?.miss ?? base) * (fighter.attack?.kind === 'heavy' ? 1 : 0.42)
 }

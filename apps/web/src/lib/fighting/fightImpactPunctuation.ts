@@ -1,3 +1,4 @@
+import { encounterContact } from './encounterRhythm'
 import { fightContactStyle } from './fightContactStyle'
 import { FEITAN_FINAL_REVERSAL } from './feitanSignatureImpact'
 import type { FightImpact } from './types'
@@ -28,7 +29,8 @@ export function fightImpactPunctuation(
   const style = fightContactStyle(impact)
   if (style === 'evaded') return quiet()
   if (style === 'hit' && moveId === FEITAN_FINAL_REVERSAL) return reversalPunctuation()
-  return normalPunctuation(impact, style)
+  const base = normalPunctuation(impact, style)
+  return style === 'hit' ? encounterContact(base, moveId) : base
 }
 
 type OrdinaryContact = Exclude<ReturnType<typeof fightContactStyle>, 'evaded'>

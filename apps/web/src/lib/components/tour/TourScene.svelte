@@ -4588,13 +4588,14 @@
             ? aimedDoor(visible, { at: pointer, eye, yaw, space: standing?.id ?? null })
             : null,
         )
+        passage.describe(ship.spaces, standing?.id)
         const liftPhase = passage.phase
         const ride = passage.tick(crossing, delta, $reducedMotion)
         if (ride) {
           crossStair(ride.to, stairInteractionArrival(ride, { facing: yaw, looking: pitch }), ride)
           return
         }
-        monitor?.sample({ tier: currentTierId, room: standing?.id, at: pointer, yaw, mode: "idle" })
+        monitor?.sample({ tier: currentTierId, room: standing?.id, at: pointer, yaw, mode: 'idle' })
         const stepped = worth.stepped(pointer)
         const turned = worth.turned(yaw)
         const tilted = worth.tilted(pitch)

@@ -116,6 +116,10 @@ test.describe('Arena playable journey', () => {
       await expect(page.locator('.ryu-card')).toHaveCount(0)
     }
 
+    const journal = page.locator('[data-intel-count]')
+    await activate(journal, isMobile)
+    await activate(page.getByRole('button', { name: /At range/ }), isMobile)
+    await activate(page.getByRole('button', { name: 'Resume', exact: true }), isMobile)
     const openingDistance = await distanceOf(page)
     await page.waitForTimeout(1_200)
     expect(await distanceOf(page)).toBeCloseTo(openingDistance, 1)
@@ -152,12 +156,14 @@ test.describe('Arena playable journey', () => {
     await expect(verdict.locator('h2')).toBeInViewport({ ratio: 1 })
     await expect(verdict.locator('#arena-score')).toBeInViewport({ ratio: 1 })
     await expect(rematch).toBeInViewport({ ratio: 1 })
+    await expect(verdict.getByText(/Duel notebook/)).toBeVisible()
     if (isMobile) await rematch.tap()
     else {
       await expect(rematch).toBeFocused()
       await page.keyboard.press('Enter')
     }
     await expect(verdict).toHaveCount(0)
+    await expect(journal).toHaveAttribute('data-intel-count', '0')
     expect(errors).toEqual([])
     await expect(page.locator('.match-rule strong')).toHaveText('0 — 0')
     await expect.poll(() => distanceOf(page)).toBeCloseTo(openingDistance, 1)

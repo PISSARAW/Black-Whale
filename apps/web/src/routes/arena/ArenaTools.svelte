@@ -1,13 +1,13 @@
 <script lang="ts">
   import ArenaIntel from './ArenaIntel.svelte'
-  import type { Finding } from '$lib/arena/intel'
+  import { predict, type Notebook } from '$lib/arena/notebook'
   import { CAMERA_DEFAULTS, CAMERA_KEY, type CameraSettings } from '$lib/arena/drive'
   import { safeStorageSet } from '$lib/arena/storage'
 
   import { locale, t } from '$lib/i18n'
   import type { ControlCommand } from '$lib/fighting/fightInputBindings'
   let {
-    notes,
+    book = $bindable(),
     clashKey,
     activeGroup,
     panel,
@@ -16,7 +16,7 @@
     settings = $bindable(),
     help,
   }: {
-    notes: Finding[]
+    book: Notebook
     clashKey: (command: ControlCommand) => string
     activeGroup: string | null
     panel: string | null
@@ -42,7 +42,7 @@
   </button>
   <button
     type="button"
-    data-intel-count={notes.reduce((sum, n) => sum + n.count, 0)}
+    data-intel-count={book.total}
     aria-label={french ? 'Duel et Hatsu adverse' : 'Status and opponent Hatsu'}
     aria-pressed={panel === 'status'}
     onclick={() => toggle('status')}
@@ -77,7 +77,12 @@
   </button>
 </nav>
 {#if panel === 'status'}
-  <ArenaIntel {notes} {french} close={() => toggle('status')} />
+  <ArenaIntel
+    {book}
+    choose={(choice) => (book = predict(book, choice))}
+    {french}
+    close={() => toggle('status')}
+  />
 {/if}
 {#if panel === 'keys'}
   <div class="combat-keys" aria-label={$t.arena.keys.label}>

@@ -115,6 +115,7 @@ export function playFightSound(mix: FightMix, event: FightSoundEvent, state: Fig
   const g = mix.event(event.x, channel, priority)
   if (!g) return
   g.timeOffset = event.delay
+  if (event.contactGain !== undefined) g.master.gain.value *= event.contactGain
   soundedFrom(null, () => withHatsuAudioGraph(g, () => playCue({ g, mix, event, state })))
 }
 

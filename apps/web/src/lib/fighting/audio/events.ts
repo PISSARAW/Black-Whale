@@ -81,6 +81,7 @@ export interface FightSoundEvent {
   terrain?: boolean
   take?: number
   delay?: number
+  contactGain?: number
 }
 
 export function fighterEvent(
@@ -178,19 +179,34 @@ function phaseEvents(before: FightState, after: FightState): FightSoundEvent[] {
 
 function impactEvents(before: FightState, after: FightState, viewer: FightSide): FightSoundEvent[] {
   const contacts = newSoundContacts(before, after)
-  if (contacts.length) {
-    const firstFrame = contacts[0].frame
-    return contacts.flatMap(({ impact, moveId, shape, frame }) =>
-      contactEvents(after, { impact, moveId, shape }, viewer).map((event) => ({
-        ...event,
-        delay: Math.min(0.034, (frame - firstFrame) / FIGHT_FPS),
-      })),
-    )
-  }
+  if (contacts.length) return scheduledContacts(contacts, after, viewer)
   const impact = after.impact
   if (!impact || impact.sequence === before.impact?.sequence) return []
   if (impact.sequence === after.audioContacts?.at(-1)?.impact.sequence) return []
   return contactEvents(after, { impact, moveId: after[impact.attacker].attack?.moveId }, viewer)
+}
+
+/** Share power among impacts scheduled together without attenuating score cues. */
+function scheduledContacts(
+  contacts: ReturnType<typeof newSoundContacts>,
+  after: FightState,
+  viewer: FightSide,
+) {
+  const firstFrame = contacts[0].frame
+  const delays = contacts.map(({ frame }) =>
+    Math.max(0, Math.min(0.034, (frame - firstFrame) / FIGHT_FPS)),
+  )
+  const counts = new Map<number, number>()
+  for (const delay of delays) counts.set(delay, (counts.get(delay) ?? 0) + 1)
+  return contacts.flatMap((contact, index) => {
+    const delay = delays[index]
+    const count = counts.get(delay)!
+    return contactEvents(after, contact, viewer).map((event) => ({
+      ...event,
+      delay,
+      ...(event.kind === 'impact' && count > 1 ? { contactGain: 1 / Math.sqrt(count) } : {}),
+    }))
+  })
 }
 
 function contactEvents(

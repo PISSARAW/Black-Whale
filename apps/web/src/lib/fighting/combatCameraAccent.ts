@@ -70,7 +70,8 @@ function groundedAccent(
 }
 
 function currentContact(state: FightState, side: FightSide, moveId?: string) {
-  return state.impact?.attacker === side ? fightImpactPunctuation(state.impact, moveId) : null
+  if (!state[side].attack?.impacted || state.impact?.attacker !== side) return null
+  return fightImpactPunctuation(state.impact, moveId)
 }
 
 /** Personal technique details can own the lens; ordinary aura changes never add a second push. */

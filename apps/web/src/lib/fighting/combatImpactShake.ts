@@ -1,3 +1,4 @@
+import { fightImpactPunctuation } from './fightImpactPunctuation'
 import type { ImpactPresentation } from './fightImpactPresentation'
 import type { FightImpact, FightState } from './types'
 
@@ -16,14 +17,14 @@ export function createCombatImpactShake() {
       active = state.phase === 'fighting'
     },
     hit(impact: FightImpact, options: { profile: ImpactPresentation; facing: number }) {
-      if (impact.avoided || impact.invulnerable) return
-      const rank = impactRank(impact)
+      const { rank, direction } = fightImpactPunctuation(impact)
+      if (!rank || !options.profile.shakeMs) return
       if (frame - pulse.start < pulse.duration && rank <= pulse.rank) return
       const weight = impact.blocked && !impact.parried ? 0.25 : rank === 1 ? 0.3 : 0.8
       pulse = {
         start: frame,
         rank,
-        facing: options.facing,
+        facing: options.facing * Math.sign(direction),
         duration: Math.max(1, Math.min(10, options.profile.shakeMs * 0.06)),
         x: Math.min(0.065, options.profile.shakeX * weight),
         y: Math.min(0.044, options.profile.shakeY * weight),
@@ -39,9 +40,4 @@ export function createCombatImpactShake() {
       }
     },
   }
-}
-
-function impactRank(impact: FightImpact): number {
-  if (impact.critical || impact.knockdown || impact.wallSplat || impact.parried) return 3
-  return impact.kind === 'light' ? 1 : 2
 }

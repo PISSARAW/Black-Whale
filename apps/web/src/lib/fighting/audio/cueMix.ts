@@ -1,3 +1,4 @@
+import { fightImpactPunctuation } from '../fightImpactPunctuation'
 import type { FightSoundEvent, FightSoundKind } from './events'
 import type { FightChannel } from './settings'
 
@@ -55,7 +56,11 @@ const FOREGROUND = new Set<FightSoundKind>([
 
 export function fightCueMix(event: FightSoundEvent): { channel: Channel; priority: number } {
   const channel = CHANNELS[event.kind] ?? 'effects'
-  if (DECISIVE.has(event.kind) || event.impact?.parried) return { channel, priority: 3 }
+  if (event.kind === 'impact' && event.impact) {
+    const { rank } = fightImpactPunctuation(event.impact, event.moveId)
+    return { channel, priority: rank === 0 ? 1 : Math.max(2, rank) }
+  }
+  if (DECISIVE.has(event.kind)) return { channel, priority: 3 }
   if (FOREGROUND.has(event.kind)) return { channel, priority: 2 }
   return { channel, priority: channel === 'interface' ? 1 : 0 }
 }

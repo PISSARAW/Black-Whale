@@ -69,7 +69,7 @@ function fixture() {
     canPrepare: () => true,
     readPlan: (id) => ship.plans.get(id)!,
   })
-  return { warmup, render, renderer, originalTarget, buildSteps, scene, upper, lower }
+  return { decks, warmup, render, renderer, originalTarget, buildSteps, scene, upper, lower }
 }
 
 describe('deck 4–5 stair warmup', () => {
@@ -100,6 +100,16 @@ describe('deck 4–5 stair warmup', () => {
     expect(f.lower.rooms[0].mesh.parent).toBe(f.lower.root)
     expect(f.lower.rooms[0].mesh.visible).toBe(false)
     expect(f.lower.rooms[0].mesh.frustumCulled).toBe(true)
+  })
+
+  it('prepares a replacement deck even when the previous copy was ready', () => {
+    const f = fixture()
+    for (let i = 0; i < 6; i++) f.warmup.frame('tier-5', performance.now() + 400 * i)
+    expect(f.render).toHaveBeenCalledTimes(2)
+    f.decks.set('tier-4', deck(DINING_VISIT_SPACES.passage, 'other'))
+    for (let i = 0; i < 4; i++) f.warmup.frame('tier-5', performance.now() + 3000)
+    expect(f.render).toHaveBeenCalledTimes(3)
+    f.warmup.dispose()
   })
 
   it('queues an early crossing until the destination is ready', () => {

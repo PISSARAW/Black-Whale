@@ -107,9 +107,11 @@ export class CrowdView {
     const people = this.nearby(frame)
     if (!people.length) return
     this.figures ??= new CrowdFigures(this.THREE, this.scene, this.limit)
-    for (const person of people) this.figures.draw(person, frame.calm, braces(frame, person))
-    this.count = people.length
-    return people
+    const rendered = people.filter((person) =>
+      this.figures!.draw(person, frame.calm, braces(frame, person)),
+    )
+    this.count = rendered.length
+    return rendered
   }
 
   private nearby(frame: CrowdFrame) {

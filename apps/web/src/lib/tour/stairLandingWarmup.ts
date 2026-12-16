@@ -24,12 +24,44 @@ interface Warmup {
   THREE: typeof Three
   runtime: SceneRuntime
   ship: Ship
+  readPosition?: () => Vec2
   readDeck: (tierId: string) => BuiltTierView | undefined
   buildSteps: (tierId: string) => Generator<void, BuiltTierView>
   cacheDeck: (tierId: string, built: BuiltTierView) => void
   canPrepare: (tierId: string) => boolean
   prepareActors?: (space: Space) => Generator<Three.Object3D | undefined, void>
   readPlan: (tierId: string) => TierPlan
+}
+
+export function stairNeighbours(ship: Ship) {
+  const bySpace = new Map<string, Array<{ at: Vec2; landing: Landing }>>()
+  function add(from: Space, at: Vec2, landing: Landing) {
+    const paths = bySpace.get(from.id) ?? []
+    paths.push({ at, landing })
+    bySpace.set(from.id, paths)
+  }
+  for (const link of ship.links) {
+    if (link.kind !== 'stair' || link.retractable || link.viewOnly || isCasinoSpiralLink(link))
+      continue
+    const from = ship.spaces.get(link.from)
+    const to = ship.spaces.get(link.to)
+    if (!from || !to || from.tierId === to.tierId) continue
+    const destination = link.atTo ?? link.at
+    add(from, link.at, { space: to, at: destination })
+    add(to, destination, { space: from, at: link.at })
+  }
+  return (room: string, position: Vec2) => {
+    let best: Landing | undefined
+    let distance = 7
+    for (const path of bySpace.get(room) ?? []) {
+      const d = Math.hypot(path.at[0] - position[0], path.at[1] - position[1])
+      if (d < distance) {
+        distance = d
+        best = path.landing
+      }
+    }
+    return best
+  }
 }
 
 function pairedLandings(ship: Ship): readonly Landing[] {
@@ -229,7 +261,9 @@ const FRAME_WORK_LIMIT_MS = 11
 export function prepareStairLandings(options: Warmup) {
   const landings = pairedLandings(options.ship)
   const spiral = casinoLandings(options.ship)
-  const complete = new Set<string>()
+  const adjacent = stairNeighbours(options.ship)
+  const complete = new WeakSet<BuiltTierView>()
+  const failed = new Set<string>()
   const jobs = new Map<string, LandingSteps>()
   let enteredAt = 0
   let lastTier = ''
@@ -238,11 +272,13 @@ export function prepareStairLandings(options: Warmup) {
 
   const eligible = (landing: Landing) => {
     const id = landing.space.tierId
-    return !complete.has(id) && options.canPrepare(id)
+    const deck = options.readDeck(id)
+    return !failed.has(id) && (!deck || !complete.has(deck)) && options.canPrepare(id)
   }
 
   const finish = (tierId: string) => {
-    complete.add(tierId)
+    const deck = options.readDeck(tierId)
+    if (deck) complete.add(deck)
     jobs.delete(tierId)
   }
 
@@ -251,11 +287,21 @@ export function prepareStairLandings(options: Warmup) {
     if (spaceId && CASINO_APPROACH.has(spaceId)) {
       return spiral.find((landing) => landing.space.tierId !== tierId && eligible(landing))
     }
+    const nearby = spaceId && options.readPosition && adjacent(spaceId, options.readPosition())
+    if (nearby && eligible(nearby)) return nearby
     if (!landings.some(({ space }) => space.tierId === tierId)) return
     return (
       landings.find((landing) => landing.space.tierId !== tierId && eligible(landing)) ??
       landings.find(eligible)
     )
+  }
+
+  function cancelOtherJobs(landing?: Landing) {
+    for (const [id, steps] of jobs) {
+      if (id === landing?.space.tierId) continue
+      steps.return()
+      jobs.delete(id)
+    }
   }
 
   function advance(landing: Landing, frameStarted: number) {
@@ -281,12 +327,17 @@ export function prepareStairLandings(options: Warmup) {
         if (step.value === NEXT_FRAME) break
       }
     } catch (error) {
+      failed.add(id)
       finish(id)
       console.warn('Unable to warm the stair landing.', error)
     }
   }
 
   return {
+    holds(deck: BuiltTierView) {
+      for (const id of jobs.keys()) if (options.readDeck(id) === deck) return true
+      return false
+    },
     frame(tierId: string, frameStarted: number, spaceId?: string | null) {
       if (tierId !== lastTier) {
         lastTier = tierId
@@ -294,6 +345,7 @@ export function prepareStairLandings(options: Warmup) {
       }
       if (pending && !pending.valid()) pending = null
       const landing = nextLanding(tierId, spaceId)
+      cancelOtherJobs(landing)
       // Commit a deferred crossing on the following frame, after the last upload.
       if (pending && landing && !eligible(landing)) {
         const { arrive } = pending

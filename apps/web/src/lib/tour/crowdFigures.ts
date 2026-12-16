@@ -7,12 +7,23 @@ import { PASSENGER_STRIDE_METRES, type Passenger } from './crowdFlow'
 type Engine = typeof Three
 type Actor = Three.SkinnedMesh<Three.BufferGeometry, Three.MeshBasicMaterial>
 
+function walkTime(stride: number, calm: boolean) {
+  return calm
+    ? 0
+    : (stride * PASSENGER_STRIDE_METRES * WALK_STRIDE_SECONDS) / (2 * Math.PI * WALK_STRIDE_METRES)
+}
+
 /** Only the pose matrices differ for two walkers wearing the same outfit. */
 export class CrowdFigures {
   private readonly rigs = new Map<number, PassengerRig>()
   private readonly actors: Actor[] = []
   private readonly material: Three.MeshBasicMaterial
   private count = 0
+  private readonly poses = new WeakMap<
+    Actor,
+    { seed: number; stride: number; brace: boolean; calm: boolean; geometry: Three.BufferGeometry }
+  >()
+  private prepared = false
 
   constructor(
     private THREE: Engine,
@@ -22,6 +33,7 @@ export class CrowdFigures {
     this.material = new THREE.MeshBasicMaterial({ vertexColors: true })
   }
   clear() {
+    this.prepared = false
     this.count = 0
     for (const actor of this.actors) actor.visible = false
   }
@@ -29,6 +41,8 @@ export class CrowdFigures {
     const index = crowdVariant(seed)
     let rig = this.rigs.get(index)
     if (!rig) {
+      if (this.prepared) return
+      this.prepared = true
       rig = passengerRig(this.THREE, index)
       this.rigs.set(index, rig)
     }
@@ -58,16 +72,34 @@ export class CrowdFigures {
     this.count++
     return actor
   }
+  private needsPose(actor: Actor, person: Passenger, flags: { calm: boolean; brace: boolean }) {
+    const previous = this.poses.get(actor)
+    const stride = person.stride
+    if (
+      previous?.seed === person.seed &&
+      previous.geometry === actor.geometry &&
+      previous.brace === flags.brace &&
+      previous.calm === flags.calm
+    ) {
+      if (flags.calm || person.distance > HUMAN_LOD_DISTANCE) return false
+      if (person.distance > 9 && Math.abs(stride - previous.stride) < 0.2) return false
+    }
+    this.poses.set(actor, { seed: person.seed, stride, geometry: actor.geometry, ...flags })
+    return true
+  }
   draw(person: Passenger, calm: boolean, brace = false) {
-    if (this.count >= this.limit) return
+    if (this.count >= this.limit) return false
     const rig = this.rig(person.seed)
+    if (!rig) return false
     const close = person.distance <= HUMAN_LOD_DISTANCE
     const body = close ? rig.near : rig.far
     const actor = this.slot(body)
-    const time = calm
-      ? 0
-      : (person.stride * PASSENGER_STRIDE_METRES * WALK_STRIDE_SECONDS) /
-        (2 * Math.PI * WALK_STRIDE_METRES)
+    actor.position.set(person.at[0], person.floor, person.at[1])
+    actor.rotation.y = person.heading
+    actor.scale.setScalar(0.96 + ((person.seed >>> 12) % 9) / 100)
+    actor.visible = true
+    if (!this.needsPose(actor, person, { calm, brace })) return true
+    const time = walkTime(person.stride, calm)
     if (close) {
       rig.model.animate(time, brace ? 'brace' : calm ? 'idle' : 'walk')
       rig.model.root.updateMatrixWorld(true)
@@ -75,10 +107,7 @@ export class CrowdFigures {
     for (let i = 0; i < body.parts.length; i++) {
       actor.skeleton.bones[i].matrixWorld.copy(body.parts[i].matrixWorld)
     }
-    actor.position.set(person.at[0], person.floor, person.at[1])
-    actor.rotation.y = person.heading
-    actor.scale.setScalar(0.96 + ((person.seed >>> 12) % 9) / 100)
-    actor.visible = true
+    return true
   }
 
   dispose() {

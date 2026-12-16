@@ -209,6 +209,7 @@
   import { SceneInsets } from '$lib/tour/sceneInsets'
   import { listenToSceneInput, sceneKeyIsForElsewhere } from '$lib/tour/sceneInput'
   import { PortalRenderer } from '$lib/tour/PortalRenderer'
+  import { DeckCache, intactDeck } from '$lib/tour/deckCache'
   import { TierView, type BuiltTierView } from '$lib/tour/TierView'
   import {
     AURA_LIGHT_INTENSITY,
@@ -687,10 +688,6 @@
        */
       type Built = BuiltTierView
 
-      const decks: Record<string, Built | undefined> = {}
-      // The reveal is a second painting of the same geometry, so it is cached
-      // apart rather than evicting the deck it was turned on from.
-      const revealedDecks: Record<string, Built | undefined> = {}
       let visible: Built | null = null
       let spiralDeck: Built | null = null
 
@@ -756,18 +753,9 @@
       const worldKey = (nextTierId: string) =>
         `${nextTierId}::${emptiedOn(world, nextTierId, ship).sort().join(',')}` +
         `::${heldSolidIds(world).sort().join(',')}::${world.shut.slice().sort().join(',')}` +
+        (world.shut.length ? JSON.stringify(world.vestiges ?? {}) : '') +
         (reveal ? '::reveal' : '')
 
-      /**
-       * A deck Nen has taken a room out of, at most one per deck.
-       *
-       * The untouched decks are cached for the whole visit — five of them, and
-       * a staircase taken twice should not pay twice. A deck with a room
-       * swallowed out of it is not: every cast makes another one, so the last
-       * variant of a deck is disposed as soon as a new one replaces it, or a
-       * long enough session would hold a copy of the ship per cast.
-       */
-      const variants: Record<string, { key: string; built: Built } | undefined> = {}
       const tierView = new TierView(THREE, {
         surface: material,
         edge: edgeMaterial,
@@ -799,50 +787,13 @@
       })
       const extrude = (id: string) => tierView.build(deckOptions(id))
 
-      const dispose = (built: Built) => tierView.dispose(built)
-
-      /**
-       * Variants replaced while they were still being drawn.
-       *
-       * Whatever is on screen — the deck under the visitor, the deck the eye is
-       * watching — cannot be freed on the spot, and it cannot simply be dropped
-       * either: `syncEye` rebuilds a deck without first letting go of `visible`,
-       * so a cast on the deck the visitor is standing on would leave the old
-       * buffers in the driver with nothing left pointing at them. They wait here
-       * instead, and `sweepStale` frees them the frame nothing is drawing them.
-       */
-      const stale: Built[] = []
-
-      function sweepStale() {
-        for (let i = stale.length - 1; i >= 0; i--) {
-          const built = stale[i]
-          if (built === visible || heldElsewhere(built)) continue
-          scene.remove(built.root)
-          dispose(built)
-          stale.splice(i, 1)
-        }
-      }
-
-      function buildDeck(nextTierId: string) {
-        const key = worldKey(nextTierId)
-
-        if (key === `${nextTierId}::::::${reveal ? '::reveal' : ''}`) {
-          const held = reveal ? revealedDecks : decks
-          const built = held[nextTierId] ?? extrude(nextTierId)
-          held[nextTierId] = built
-          return { built, key }
-        }
-
-        const held = variants[nextTierId]
-        if (held?.key === key) return { built: held.built, key }
-        if (held) {
-          if (held.built === visible || heldElsewhere(held.built)) stale.push(held.built)
-          else dispose(held.built)
-        }
-
-        const built = extrude(nextTierId)
-        variants[nextTierId] = { key, built }
-        return { built, key }
+      const decks = new DeckCache<Built>(quality.tier, (deck) => {
+        scene.remove(deck.root)
+        tierView.dispose(deck)
+      })
+      function buildDeck(id: string) {
+        const key = worldKey(id)
+        return { key, built: decks.read(key, () => extrude(id)) }
       }
 
       const prepareLandings = prepareStairLandings({
@@ -850,14 +801,15 @@
         runtime,
         ship,
         readPlan: (id) => walkedPlan(ship, world, id),
-        readDeck: (id) => decks[id],
+        readPosition: () => pointer,
+        readDeck: (id) => decks.peek(intactDeck(id)),
         prepareActors: prepareLandingActors,
         buildSteps: (id) => tierView.buildSteps(deckOptions(id)),
-        canPrepare: (id) => !reveal && worldKey(id) === `${id}::::::`,
+        canPrepare: (id) => !reveal && worldKey(id) === intactDeck(id),
         cacheDeck: (id, built) => {
-          if (decks[id]) dispose(built)
+          if (decks.peek(intactDeck(id))) tierView.dispose(built)
           else {
-            decks[id] = built
+            decks.read(intactDeck(id), () => built)
             shownKey = ''
           }
         },
@@ -1223,7 +1175,7 @@
         const farDeck = !farTier
           ? null
           : worldKey(farTier) === `${farTier}::::::`
-            ? (decks[farTier] ?? null)
+            ? (decks.peek(intactDeck(farTier)) ?? null)
             : buildDeck(farTier).built
         if (spiralView) spiralView.root.visible = farLanding !== null
         if (spiralDeck !== farDeck) {
@@ -3810,7 +3762,9 @@
         syncPortalDecks()
         syncApparitions(clock)
         syncFlash()
-        sweepStale()
+        decks.sweep(
+          (deck) => deck === visible || heldElsewhere(deck) || prepareLandings.holds(deck),
+        )
         driftTourSolids(solids, {
           ship,
           world,
@@ -4983,12 +4937,7 @@
         prepareLandings.dispose()
         resize.dispose()
         stopListening()
-        for (const built of Object.values(decks)) if (built) dispose(built)
-        for (const held of Object.values(variants)) if (held) dispose(held.built)
-        for (const built of stale) dispose(built)
-        for (const key of Object.keys(decks)) delete decks[key]
-        for (const key of Object.keys(variants)) delete variants[key]
-        stale.length = 0
+        decks.dispose()
         visible = null
         eyeDeck = null
         eyeCamera = null

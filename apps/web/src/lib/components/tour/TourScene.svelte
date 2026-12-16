@@ -4704,7 +4704,7 @@
             aimedSolidId = solid?.id ?? null
             aimedSolidAt = solid
           }
-          const detail = detailUnder(visible, RETICLE)
+          const detail = detailUnder(visible, RETICLE, !!solid)
           if ((detail?.id ?? null) !== (aimedDetailAt?.id ?? null)) aimedDetailAt = detail
         } else if (
           !aiming &&

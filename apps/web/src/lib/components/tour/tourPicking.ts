@@ -1,3 +1,4 @@
+import { unverifiedSurface } from '$lib/tour/canonEvidence'
 import type { Camera, Raycaster } from 'three'
 import type { BuiltTierView } from '$lib/tour/TierView'
 import type { Shown } from './apparitionBuilder'
@@ -40,15 +41,19 @@ export function tourPicking(
   function detailUnder(
     visible: BuiltTierView | null,
     aim: import('three').Vector2,
+    solid: boolean,
   ): TourDetailTag | null {
     if (!visible) return null
     const roots = visible.rooms.flatMap((room) =>
-      room.mesh.visible && room.details ? [room.details] : [],
+      room.mesh.visible
+        ? [...(room.details ? [room.details] : []), ...(room.doors ? [room.doors] : [])]
+        : [],
     )
     if (!roots.length) return null
     picker.setFromCamera(aim, camera)
     const [hit] = picker.intersectObjects(roots, true)
-    return hit ? detailTagAt(hit) : null
+    if (!hit) return null
+    return detailTagAt(hit) ?? (solid ? null : unverifiedSurface(hit.object))
   }
 
   return { whatIsUnder, detailUnder }

@@ -10,6 +10,11 @@
   import TourPhotoStudio from './TourPhotoStudio.svelte'
   import type { PhotoStudio } from '$lib/tour/photoStudio'
   import { hasCabinVent } from '$lib/tour/cabinVent'
+  import TourEvidence from './TourEvidence.svelte'
+  let evidence = $state(false)
+  const limit = $derived(
+    ($page.data as { cast?: { spoilerLimit?: number | null } }).cast?.spoilerLimit ?? null,
+  )
   let closedVents = $state<string[]>([])
   let inspectLight = $state(false)
   let studio = $state.raw<PhotoStudio | null>(null)
@@ -176,6 +181,11 @@
     {#snippet stageTools()}
       {#if studio && overlay.tourist?.available && !route}
         {#if !scene.reveal}
+          {#if navigation.currentSpace}
+            <button type="button" class="inspection" onclick={() => (evidence = true)}
+              >{scene.french ? 'Atlas des sources' : 'Source atlas'}</button
+            >
+          {/if}
           {@const cabin = navigation.currentSpace?.id ?? ''}
           {#if hasCabinVent(cabin)}
             {@const shut = closedVents.includes(cabin)}
@@ -211,6 +221,21 @@
       {/if}
       {@render concertPanel?.()}
     {/snippet}
+    {#if evidence && navigation.currentSpace}
+      {@const plan = scene.ship.plans.get(navigation.currentSpace.tierId)}
+      {#if plan}
+        {#key navigation.currentSpace.id}
+          <TourEvidence
+            space={navigation.currentSpace}
+            {plan}
+            cap={limit}
+            french={scene.french ?? false}
+            capture={takeScreenshot}
+            close={() => (evidence = false)}
+          />
+        {/key}
+      {/if}
+    {/if}
     <TourSceneOverlay {...overlay} tools={stageTools} />
     <TourExamineCard {...examine} />
     <TourDialogueCard {...dialogue} />

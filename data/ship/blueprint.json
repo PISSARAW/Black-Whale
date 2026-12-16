@@ -6174,7 +6174,7 @@
       "nameFr": "Couloir de service (avant)",
       "category": "corridor",
       "provenance": "panel",
-      "source": "Reconstructed as the staff area behind the West service counter.",
+      "source": "Ch. 371 \u2014 passage towards the great refectory, with the toll barrier and the stall. The exact length and alignment are estimates.",
       "ceiling": null,
       "envelope": null,
       "footprint": [
@@ -6183,7 +6183,7 @@
         [14, 42],
         [7, 42]
       ],
-      "sourceFr": "Reconstruit comme l'arri\u00e8re-cuisine derri\u00e8re le comptoir Ouest."
+      "sourceFr": "Chap. 371 \u2014 passage vers le grand r\u00e9fectoire, avec le barrage \u00e0 p\u00e9age et l\u2019\u00e9tal. La longueur et le trac\u00e9 exacts sont estim\u00e9s."
     },
     {
       "id": "tier-5-service-corridor-aft",

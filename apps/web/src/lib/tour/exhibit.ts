@@ -87,8 +87,7 @@ export function solidExhibit(ship: Ship, structure: Structure, words: ExhibitWor
     id: structure.id,
     title: words.nameOf(structure),
     provenance: structure.provenance,
-    reconstructionRole:
-      structure.provenance === 'inferred' ? 'functional-reconstruction' : 'attested',
+    reconstructionRole: structure.provenance === 'panel' ? 'attested' : 'functional-reconstruction',
     badge: words.badge(structure.provenance),
     source: words.sourceOf(structure),
     claim: words.claim(structure.kind),

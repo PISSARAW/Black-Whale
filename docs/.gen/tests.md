@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1458
+Fichiers : 1532
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -87,9 +87,18 @@ Fichiers : 1458
 
 - Arena Clash controls > uses the same default offensive buttons as Clash
 
+## `apps/web/src/lib/arena/drive.test.ts`
+
+- Arena movement > accelerates and brakes earlier without changing top speed
+- Arena camera > validates stored options and respects reduced motion
+
 ## `apps/web/src/lib/arena/duelPresence.test.ts`
 
 - Arena duel presence > turns Ren and authored resolve into felt POV pressure
+
+## `apps/web/src/lib/arena/exchangeMotion.test.ts`
+
+- Arena contact samples > extends only visible attacks and withdraws after contact
 
 ## `apps/web/src/lib/arena/experience.test.ts`
 
@@ -115,6 +124,10 @@ Fichiers : 1458
 
 - Arena POV impact camera > gives an authored heavy contact more recoil than a light contact
 
+## `apps/web/src/lib/arena/intel.test.ts`
+
+- Arena observations > preserves the original memory checksum on pre-sight recordings
+
 ## `apps/web/src/lib/arena/journey.test.ts`
 
 - Arena journey controls > maps desktop and mobile guard to the same authoritative action
@@ -123,6 +136,18 @@ Fichiers : 1458
 
 - Clash commands in first person > reads direction and aim like Clash reads its stick
 - Arena opponent on authored Clash routes > opens with the first move of a ground route
+
+## `apps/web/src/lib/arena/nenPerception.test.ts`
+
+- Arena Nen perception > gives each principle a distinct glyph and a bilingual combat hint
+
+## `apps/web/src/lib/arena/notebook.test.ts`
+
+- duel notebook > changes and cancels predictions without modifying existing records
+
+## `apps/web/src/lib/arena/objectives.test.ts`
+
+- alternative objectives > ignores both duel score caps and checks the five-point limit first
 
 ## `apps/web/src/lib/arena/parity.test.ts`
 
@@ -139,6 +164,10 @@ Fichiers : 1458
 ## `apps/web/src/lib/arena/progression.test.ts`
 
 - Arena progression > grades efficient wins above missed exchanges
+
+## `apps/web/src/lib/arena/pursuit.test.ts`
+
+- casino pursuit > opens the actual connected deck without expanding the classic duel
 
 ## `apps/web/src/lib/arena/pvp/protocol.test.ts`
 
@@ -188,6 +217,10 @@ Fichiers : 1458
 
 - persistent Arena sector > turns a witnessed duel into Tour knowledge and a parcel-loop lead
 
+## `apps/web/src/lib/arena/sectorPlay.test.ts`
+
+- interactive cargo hold > shuts and reopens the actual threshold without duplicating collision faces
+
 ## `apps/web/src/lib/arena/sectorTour.test.ts`
 
 - Arena sector inside Tour > keeps swallowed scenery absent and displaced scenery at its combat position
@@ -195,6 +228,19 @@ Fichiers : 1458
 ## `apps/web/src/lib/arena/skillHunterPov.test.ts`
 
 - Skill Hunter POV privacy > hides the opponent book and reveals only its open page under Gyo
+
+## `apps/web/src/lib/arena/solo.test.ts`
+
+- Arcade > runs all five rounds from replay results, saves the fighter and awards one title
+- campaign > provides a unique objective list and a reachable sequence for the 20 missions
+
+## `apps/web/src/lib/arena/soundtrack.test.ts`
+
+- Arena sound > respects explicit silence and releases the scene without changing the preference
+
+## `apps/web/src/lib/arena/tactics.test.ts`
+
+- Arena tactical decisions > assigns every fighter a profile and uses all eight styles
 
 ## `apps/web/src/lib/arena/targeting.test.ts`
 
@@ -325,6 +371,10 @@ Fichiers : 1458
 ## `apps/web/src/lib/combat/fightingSkillHunter.test.ts`
 
 - Arena Skill Hunter book > opens with Clash’s four prepared Heavens Arena pages
+
+## `apps/web/src/lib/combat/hatsuRules.test.ts`
+
+- Individual Hatsu rules > checks both sides and both input paths before spending aura
 
 ## `apps/web/src/lib/combat/hitstop.test.ts`
 
@@ -954,6 +1004,10 @@ Fichiers : 1458
 
 - deterministic skinned fight grips > closes the lead hand for a punch without moving its public grip anchor
 
+## `apps/web/src/lib/fighting/fightImpactPunctuation.test.ts`
+
+- contact playback across devices > keeps ballistic trajectories identical at 30, 60 and 120 Hz and repeated timestamps
+
 ## `apps/web/src/lib/fighting/fightJointLimits.test.ts`
 
 - fighters only move like a human body > never plays the civilian walking stride in a duel
@@ -1540,7 +1594,7 @@ Fichiers : 1458
 
 ## `apps/web/src/lib/fighting/kurapikaChains.test.ts`
 
-- Kurapika shares the visitor chain models > uses hollow rectangular links and all five fully modelled ends in their original palette
+- Kurapika shares the visitor chain models > uses closed hollow links and all five fully modelled ends in their original palette
 
 ## `apps/web/src/lib/fighting/kurapikaGoldenHeavy.test.ts`
 
@@ -1991,6 +2045,10 @@ Fichiers : 1458
 
 - verified replay diagnostics and concrete rehearsal > measures the same visible response from the second player’s perspective
 - diagnostics preserve the viewer’s Nen perception > does not reveal an attack with In, an unseen body or a hidden book page
+
+## `apps/web/src/lib/fighting/replayDirector.test.ts`
+
+- replay director > keeps the original frame and centers a close-up
 
 ## `apps/web/src/lib/fighting/retrospectiveIntegration.test.ts`
 
@@ -2569,6 +2627,10 @@ Fichiers : 1458
 
 - public text rendering boundary > localizes visible text and accessible labels while preserving paths and styles
 
+## `apps/web/src/lib/i18n/tour/arabic.test.ts`
+
+- Arabic walk > runs the same scene without claiming unrelated language routes
+
 ## `apps/web/src/lib/i18n/translation-regression.test.ts`
 
 - translation regressions > localizes strategy scenarios and their dynamic objectives in French
@@ -2971,6 +3033,10 @@ Fichiers : 1458
 
 - Clash discovery > exposes complete, distinct profiles in each language
 
+## `apps/web/src/lib/server/clashConnections.test.ts`
+
+- Clash discovery across Explore Black Whale > indexes each fighter exactly once as a game with a return path from the archive
+
 ## `apps/web/src/lib/server/clashPvp.test.ts`
 
 - authoritative private Clash lobby > allows time to review the initial lobby and starts only while both confirmed seats are connected
@@ -3020,6 +3086,10 @@ Fichiers : 1458
 
 - resolveComparisonSelection > defaults a bare URL to the latest event and the first two characters
 
+## `apps/web/src/lib/server/competition/broadcast.test.ts`
+
+- tournament broadcasts > requires both competitors and invalidates a revoked URL permanently
+
 ## `apps/web/src/lib/server/competition/http.test.ts`
 
 - competitive HTTP authentication, filtering and bounded commands > recovers the authoritative identity from its existing code without accepting a name or result
@@ -3031,6 +3101,7 @@ Fichiers : 1458
 ## `apps/web/src/lib/server/competition/queue.test.ts`
 
 - connection and identity filters > uses single-use identity-bound server probes instead of a client ping number
+- matching quality under changing latency > prefers lower latency among compatible peers arriving together
 
 ## `apps/web/src/lib/server/competition/service.test.ts`
 
@@ -3194,12 +3265,20 @@ Fichiers : 1458
 
 - theory evidence > keeps individual knowledge distinct from the reader and other actors
 
+## `apps/web/src/lib/server/tourPositions.test.ts`
+
+- tour reconstruction > matches the map for the first class and reaches the actual suite through the roster
+
 ## `apps/web/src/lib/server/tourSearch.test.ts`
 
 - ollamaConfig > reads private authentication and bounds the request deadline
 - parseKeywords > reads the keywords and nothing else
 - interpreterQuestion > confines the reply to the vocabulary
 - createInterpreter > is off without a model and never asks
+
+## `apps/web/src/lib/server/tourVoyage.test.ts`
+
+- tour voyage log > uses the ship clock order instead of chapter order and accepts database ids
 
 ## `apps/web/src/lib/server/voyage.test.ts`
 
@@ -3216,7 +3295,7 @@ Fichiers : 1458
 ## `apps/web/src/lib/server/worldPositions.test.ts`
 
 - ship reconstruction at the first Nen class > distinguishes a witness from the two guards seen on either side of the scene
-- projecting qualified trajectory evidence > keeps observations at the same event, even the final one
+- projecting qualified trajectory evidence > respects delayed disclosures for both selected scenes and supporting observations
 
 ## `apps/web/src/lib/strategy/aiIntent.test.ts`
 
@@ -3426,6 +3505,10 @@ Fichiers : 1458
 
 - Camilla’s actual apartment, distinct from her VVIP detention room > satisfies the shared plan and keeps the floor furniture clear of each other
 
+## `apps/web/src/lib/tour/canonAudit.test.ts`
+
+- source atlas > retains the independent evidence of each object even when the room is inferred
+
 ## `apps/web/src/lib/tour/casinoView.test.ts`
 
 - the chapter 420 casino reconstruction > aligns the grand staircase doorway with the walkable surface on both sides
@@ -3593,12 +3676,24 @@ Fichiers : 1458
 - Tier-specific corridor wall builders > dresses Tier 1 wall with wainscoting and sconces
 - buildCorridorWallDetails > generates 3D corridor wall groups on each deck of the ship
 
+## `apps/web/src/lib/tour/crowd.test.ts`
+
+- anonymous passengers > excludes the royal decks, interiors, the bulkhead and the dining routine
+
 ## `apps/web/src/lib/tour/decipher.test.ts`
 
 - the three durations the archive gives, and no fourth > reads them off the ability module rather than restating them
 - deciphering, which banks co-presence > advances a day for a day spent in the room
 - fabrication, which walking out destroys > advances a day for a day spent at the bench
 - the lock, which is the character rather than a gap > holds while a reading is unfinished
+
+## `apps/web/src/lib/tour/deckCache.test.ts`
+
+- progressive deck residency > shares the limit between original, reveal and altered views and releases each once
+
+## `apps/web/src/lib/tour/deckMood.test.ts`
+
+- deck atmosphere > uses the parent deck for apartments and intermediate decks
 
 ## `apps/web/src/lib/tour/describe.test.ts`
 
@@ -3848,6 +3943,10 @@ Fichiers : 1458
 
 - shared model detail integration > keeps build and hairstyle identity in the three-mass far LOD
 
+## `apps/web/src/lib/tour/humanPresence.test.ts`
+
+- Free life acting > uses four role styles with a stable individual clock
+
 ## `apps/web/src/lib/tour/humanProfiles.test.ts`
 
 - shared human profiles > keeps one identity visually stable
@@ -4007,10 +4106,19 @@ Fichiers : 1458
 
 - Nen cause log > keeps only the four latest typed causes
 
+## `apps/web/src/lib/tour/nenField.test.ts`
+
+- spatial Nen > excludes projections and contacts above the sphere
+- persistent room traces > keeps the trace across saves but within the event, room and lifetime
+
 ## `apps/web/src/lib/tour/nenPress.test.ts`
 
 - controlled Nen feedback > keeps arena and hunt refusals distinct from success or no verdict
 - Ten before and after awakening > requests awakening even when the starting state already holds Ten
+
+## `apps/web/src/lib/tour/npcEncounter.test.ts`
+
+- Visitor encounters > requires a shared room even at an open threshold
 
 ## `apps/web/src/lib/tour/outputPass.test.ts`
 
@@ -4032,6 +4140,15 @@ Fichiers : 1458
 ## `apps/web/src/lib/tour/pageWorldTicker.test.ts`
 
 - Emperor Time on the beat > spends the hour without touching the read-out
+
+## `apps/web/src/lib/tour/passage.test.ts`
+
+- virtual lift > starts on the existing public stair and offers both directions only there
+- door interaction > targets the closest visible doorway facing the visitor on the same floor
+
+## `apps/web/src/lib/tour/passengerLife.test.ts`
+
+- life between decks > uses the same watch as the light, including midnight and unknown hours
 
 ## `apps/web/src/lib/tour/podCabinView.test.ts`
 
@@ -4124,9 +4241,17 @@ Fichiers : 1458
 
 - room condition > answers every finish in the closed vocabulary
 
+## `apps/web/src/lib/tour/roomFinish.test.ts`
+
+- room lighting and finishes > bakes ceiling pools and removes occlusion when furniture disappears
+
 ## `apps/web/src/lib/tour/roomSound.test.ts`
 
 - room sound signatures > reads functions already named by the blueprint
+
+## `apps/web/src/lib/tour/roomUpgrade.test.ts`
+
+- room coverage > keeps the reveal layer clear and confines sliding shutters to passenger cabins
 
 ## `apps/web/src/lib/tour/royalArmyConferenceView.test.ts`
 
@@ -4300,6 +4425,10 @@ Fichiers : 1458
 
 - the eye crossing a deck seam > flares while climbing into a brighter register and returns to neutral
 
+## `apps/web/src/lib/tour/tourFoley.test.ts`
+
+- Free life spatial cues > starts on a foot contact and stays quiet on held frames
+
 ## `apps/web/src/lib/tour/tourSecrets.test.ts`
 
 - references veiled with In > validates every location, character and canon label in the authored registry
@@ -4345,6 +4474,10 @@ Fichiers : 1458
 
 - the Tier 5 Cha-R Warehouse reconstructed from chapters 378, 379 and 380 > satisfies the shared blueprint invariants for the warehouse
 
+## `apps/web/src/lib/tour/wobleFurniture.test.ts`
+
+- Suite 1014 furniture > keeps the six chair frames inside their footprints and on the floor
+
 ## `apps/web/src/lib/tour/wobleSwaddle.test.ts`
 
 - Woble carried in the Tour > uses the film head, blanket and pose in the Zhang Lei audience
@@ -4377,6 +4510,14 @@ Fichiers : 1458
 
 - the abilities page and the reader who asked not to be spoiled > lists the whole catalogue when no cap is set
 
+## `apps/web/src/routes/ar/black-whale/tour/atlas.test.ts`
+
+- Arabic tier and landmark guides > exposes five tiers and 24 distinct editorial pages in all public indexes
+
+## `apps/web/src/routes/ar/black-whale/tour/variants.test.ts`
+
+- Arabic tour variants > exposes six alternative phrasings with one existing answer per question
+
 ## `apps/web/src/routes/black-whale/map/server.test.ts`
 
 - International ship maps > exposes 13 canonical pages with reciprocal alternates and matching text documents
@@ -4393,9 +4534,17 @@ Fichiers : 1458
 
 - /compare spoiler projection > distinguishes a ceiling of zero and validates query selections before reading any state
 
+## `apps/web/src/routes/discover/feed/feed.test.ts`
+
+- Discover > ignores malformed settings
+
 ## `apps/web/src/routes/investigation/[caseId]/page.server.test.ts`
 
 - investigation case spoiler boundary > opens a case when the reader reached its required chapter
+
+## `apps/web/src/routes/nen-academy/academy.test.ts`
+
+- Nen Academy > preserves one native type at midpoint and independent proficiency
 
 ## `apps/web/src/routes/results/page.server.test.ts`
 

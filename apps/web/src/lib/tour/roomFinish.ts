@@ -57,6 +57,13 @@ const shade = /* glsl */ `
   float rim=(0.055*edge+0.13*shine)*(1.-textile);
   outgoingLight*=vec3(1.12)+tint*(pool*0.85+wall*2.7);
   outgoingLight+=diffuseColor.rgb*tint*(0.085+pool*0.28+wall*0.92);
+  // A soft reflection of the baked ceiling pools fades out on fabric and matte walls.
+  vec3 reflected=transformDirectionByInverseViewMatrix(reflect(-viewDir,normal),viewMatrix);
+  vec2 hit=p.xz+reflected.xz*max(0.,2.8-p.y)/max(.08,reflected.y);
+  vec2 sampleUv=(hit-uRoomRect.xy)*uRoomRect.zw;
+  float inside=1.-smoothstep(.43,.5,max(abs(sampleUv.x-.5),abs(sampleUv.y-.5)));
+  float sheen=texture2D(uRoomLighting,sampleUv).r*inside*smoothstep(.08,.38,reflected.y);
+  outgoingLight+=tint*sheen*(.035+.16*edge)*(1.-textile)*max(n.y,0.);
   outgoingLight+=tint*(rim*(0.22+pool)+0.085*wall);
   outgoingLight*=1.+mottling*0.14+fade*textureGain*0.19;
   outgoingLight*=mix(vec3(1.),vec3(0.54,0.61,0.72),linen);

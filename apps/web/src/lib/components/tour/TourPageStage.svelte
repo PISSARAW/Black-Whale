@@ -7,6 +7,9 @@
   import type { TourNavigationState } from '$lib/tour/pageNavigationState.svelte'
   import type { GangwayPresentation } from '$lib/tour/gangwayLockdownView'
   import { routeCheckpoint, type TserriednichRouteStep } from '$lib/tour/tserriednichRoute'
+  import TourPhotoStudio from './TourPhotoStudio.svelte'
+  import type { PhotoStudio } from '$lib/tour/photoStudio'
+  let studio = $state.raw<PhotoStudio | null>(null)
   import TourScene from './TourScene.svelte'
   import TourSceneOverlay from './TourSceneOverlay.svelte'
   import TourExamineCard from './TourExamineCard.svelte'
@@ -139,6 +142,7 @@
     bind:aimedAt={navigation.aimedAt}
     bind:aimedSolidAt={navigation.aimedSolidAt}
     bind:aimedDetailAt={navigation.aimedDetailAt}
+    bind:studio
     bind:takeScreenshot
     bind:fireGrimmel
     {gyoMode}
@@ -164,7 +168,13 @@
         radius={scene.nen?.en?.radius ?? 0}
         gyo={gyoMode}
       />{/if}
-    <TourSceneOverlay {...overlay} tools={concertPanel} />
+    {#snippet stageTools()}
+      {#if studio && overlay.tourist?.available && !route}
+        <TourPhotoStudio {studio} french={scene.french ?? false} />
+      {/if}
+      {@render concertPanel?.()}
+    {/snippet}
+    <TourSceneOverlay {...overlay} tools={stageTools} />
     <TourExamineCard {...examine} />
     <TourDialogueCard {...dialogue} />
     <TourAddressCard {...address} />

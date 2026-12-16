@@ -35,7 +35,8 @@
  */
 import type * as Three from 'three'
 import type { PostPass } from './postTypes'
-import type { TierPlan } from './blueprint'
+import { DeckMood } from './deckMood'
+import type { Ship, TierPlan } from './blueprint'
 import type { ShaftWindow } from './shaftDecks'
 import type { applySkyPool } from './skyPool'
 import { REFERENCE_HOUR, shipTimeOfDay, skyOf, type ShipHourChoice, type Sky } from './sky'
@@ -75,6 +76,13 @@ export interface HourStage {
 
 /** The hour of the walk, and everything that reads it. */
 export class TourHourView {
+  private readonly mood = new DeckMood()
+  setDeck(ship: Ship, id: string, delta: number) {
+    if (!this.mood.update(ship, id, delta)) return
+    this.applyRegime()
+    this.applyAir()
+  }
+
   private sky: Sky = skyOf(REFERENCE_HOUR)
   private regime: Regime = REFERENCE_REGIME
   private key = ''
@@ -94,7 +102,7 @@ export class TourHourView {
 
   /** A multiplier on the visitor's own aperture — never a replacement for it. */
   get exposure(): number {
-    return this.regime.exposure
+    return this.regime.exposure * this.mood.value.exposure
   }
 
   /** The three numbers the grade pass wants this frame. */
@@ -143,12 +151,17 @@ export class TourHourView {
   private applyRegime(): void {
     const { deck, fitting, motes } = this.regime
     for (const material of this.stage.decks) material.color.setRGB(deck[0], deck[1], deck[2])
-    this.stage.fittings.color.setRGB(fitting[0], fitting[1], fitting[2])
+    const look = this.mood.value
+    this.stage.fittings.color.setRGB(
+      fitting[0] * look.red,
+      fitting[1] * look.green,
+      fitting[2] * look.blue,
+    )
     const lampTint = this.stage.lampAir?.uniforms.uTint?.value as Three.Color | undefined
-    lampTint?.setRGB(fitting[0], fitting[1], fitting[2])
+    lampTint?.copy(this.stage.fittings.color)
     // Clamped: the motes are additive, and an opacity past 1 is a mote that has
     // stopped being a suggestion of a mote.
-    this.stage.motes.opacity = Math.min(1, this.moteOpacity * motes)
+    this.stage.motes.opacity = Math.min(1, this.moteOpacity * motes * look.dust)
   }
 
   /**
@@ -166,8 +179,13 @@ export class TourHourView {
     const { ambient, air } = this.regime
     const { THREE } = this.stage
     this.stage.ambient.intensity = ambient.intensity
-    this.stage.ambient.color.setRGB(ambient.colour[0], ambient.colour[1], ambient.colour[2])
-    this.air.setRGB(air.colour[0], air.colour[1], air.colour[2])
+    const look = this.mood.value
+    this.stage.ambient.color.setRGB(
+      ambient.colour[0] * look.red,
+      ambient.colour[1] * look.green,
+      ambient.colour[2] * look.blue,
+    )
+    this.air.setRGB(air.colour[0] * look.red, air.colour[1] * look.green, air.colour[2] * look.blue)
 
     if (this.tint !== null) {
       this.stage.ambient.color.lerp(new THREE.Color(this.tint), 0.6)
@@ -187,7 +205,7 @@ export class TourHourView {
    * write here would be a cut through the middle of that ease.
    */
   get density(): number {
-    return this.regime.air.density
+    return this.regime.air.density * this.mood.value.fog
   }
 
   /**

@@ -73,6 +73,15 @@ const finishBody = /* glsl */ `
     float facing = clamp(dot(conditionNormal, normalize(vViewPosition)), 0.0, 1.0);
     float grazing = pow(1.0 - facing, 5.0);
     float breakup = mix(1.0, 0.35 + conditionHash(vConditionPosition.xz * 1.7) * 0.65, uRoomSoil);
+    // Moisture collects on cooler, soiled wall faces. Suppress subpixel droplets.
+    vec3 face = abs(vConditionNormal);
+    vec2 wallUv = vec2(face.x > face.z ? vConditionPosition.z : vConditionPosition.x, vConditionPosition.y);
+    vec2 cell = wallUv * vec2(64., 37.);
+    float wet = smoothstep(.32,.85,uRoomSoil) * (1.-smoothstep(.2,.6,face.y));
+    float drop = 1.-smoothstep(.09,.24,length(fract(cell)-.5));
+    float coverage = 1.-smoothstep(.23,.82,length(fwidth(cell)));
+    float beads = wet * coverage * drop * step(.84,conditionHash(cell));
+    outgoingLight *= 1. + beads * (.3 + grazing);
     outgoingLight *= 1.0 + grazing * (0.05 + uRoomWear * 0.08) * breakup;
   }
 `

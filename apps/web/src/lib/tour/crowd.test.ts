@@ -1,3 +1,4 @@
+import { CrowdFigures } from './crowdFigures'
 import { describe, it, expect, vi } from 'vitest'
 import * as THREE from 'three'
 import { theShip } from './blueprint'
@@ -81,7 +82,13 @@ describe('anonymous passengers', () => {
       const scene = new THREE.Scene()
       const crowd = new CrowdView(THREE, scene, tier)
       const frame = setup()
+      const receive = vi.fn()
+      frame.field = { radius: 100, floor: 0, pressure: false, receive }
       crowd.update(frame)
+      expect(receive.mock.calls[0][0]).toHaveLength(crowd.count)
+      expect(crowd.count).toBeGreaterThan(0)
+      expect(crowd.count).toBeLessThan(crowdLimit(tier))
+      for (let i = 1; i < 8; i++) crowd.update(frame)
       expect(crowd.count).toBe(crowdLimit(tier))
       const actors = scene.children as THREE.SkinnedMesh[]
       expect(actors).toHaveLength(crowd.count)
@@ -134,9 +141,10 @@ describe('anonymous passengers', () => {
 
 it('retains the Tour figure’s articulated silhouette up close and switches to its far model', () => {
   const scene = new THREE.Scene()
-  const crowd = new CrowdView(THREE, scene, 'low')
-  const frame = setup()
-  crowd.update(frame)
+  const crowd = new CrowdFigures(THREE, scene, 2)
+  const person = passengerAt(route, 0, { seconds: 1, visitor: far })
+  crowd.draw({ ...person, distance: 3 }, false)
+  crowd.draw({ ...person, distance: 30 }, false)
   const actors = scene.children as THREE.SkinnedMesh[]
   const close = actors[0]
   const farthest = actors.at(-1)!

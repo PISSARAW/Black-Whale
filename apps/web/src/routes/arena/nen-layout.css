@@ -1,0 +1,15 @@
+/* Keep the two technique menus level and leave the move row free for touch. */
+@media (max-width: 800px) and (pointer: coarse) {
+  .arena-world .enter-prompt {
+    display: none;
+  }
+
+  .arena-world .arena-lesson {
+    top: 9.65rem;
+  }
+
+  .app-shell:has(.arena-world .nen-readout) .hatsu-dock:not(:has(.picker)) {
+    top: calc(var(--header-height) + 13rem);
+    bottom: auto;
+  }
+}

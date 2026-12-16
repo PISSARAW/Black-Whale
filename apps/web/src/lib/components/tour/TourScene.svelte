@@ -141,6 +141,7 @@
     setStepsMuffled,
     startSteps,
     stepsWereSilenced,
+    stepsPlaying,
     releaseSteps,
   } from '$lib/audio/steps'
   import { Passage, aimedDoor } from '$lib/tour/passage.svelte'
@@ -414,17 +415,7 @@
     playNenTechniqueSound(action)
   }
 
-  /**
-   * The aura the visitor is *shown*, which is not always the aura they have.
-   *
-   * Null is "there is nothing to present": a Ten held and used for nothing,
-   * from a visitor who has turned the resting aura off. Everything downstream
-   * of the senses reads this — the shell around the camera, the swim over the
-   * frame, the dust it shoves, the held tone — while everything that decides
-   * what is *true* keeps reading `effectiveNen`. The body is still holding Ten:
-   * it defends, it is visible to a Gyo across the room, and Zetsu remains the
-   * only way to actually put it away. See `Comfort.restingAura`.
-   */
+  // Resting Ten can be hidden for comfort while remaining active in the simulation.
   const shownNen = $derived(
     $comfort.restingAura || !isAuraAtRest(effectiveNen) ? effectiveNen : null,
   )
@@ -436,7 +427,10 @@
     setStepsAuraQuiet(effectiveNen.mode === 'zetsu')
   })
 
-  $effect(() => (shownNen ? sustainNenSound(shownNen) : undefined))
+  $effect(() => {
+    if (drive && (!$stepsPlaying || inputDisabled)) return
+    return shownNen ? sustainNenSound(shownNen) : undefined
+  })
 
   let canvas = $state<HTMLCanvasElement | null>(null)
   let container = $state<HTMLDivElement | null>(null)

@@ -20,6 +20,8 @@
   import ArenaBriefing from '$lib/components/arena/ArenaBriefing.svelte'
   import ArenaSetupPanel from '$lib/components/arena/ArenaSetupPanel.svelte'
   import ArenaFightingControls from '$lib/components/arena/ArenaFightingControls.svelte'
+  import ArenaNenReadout from '$lib/components/arena/ArenaNenReadout.svelte'
+  import { createPlayerNen } from '$lib/arena/nenPerception'
   import ArenaNenDock from '$lib/components/arena/ArenaNenDock.svelte'
   import ArenaGyoSight from '$lib/components/arena/ArenaGyoSight.svelte'
   import ArenaDuelPresence from '$lib/components/arena/ArenaDuelPresence.svelte'
@@ -36,7 +38,7 @@
   import { arenaDefinition } from '$lib/arena/hatsu/contract'
   import { zoneFromPitch } from '$lib/arena/targeting'
   import { ArenaSoundtrack, enterArenaSound } from '$lib/arena/soundtrack'
-  import { playArenaHatsu, playArenaImpact } from '$lib/arena/audio'
+  import { playArenaHatsu, playArenaImpact, playArenaTechnique } from '$lib/arena/audio'
   import {
     difficultyLabel,
     EMPTY_STATS,
@@ -106,6 +108,7 @@
   import { breadcrumbSchema } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
   import './arena.css'
+  import './nen-layout.css'
   import './arenaMovement.css'
   import type { PageData } from './$types'
   import { arenaNen } from '$lib/nen/tourAdapters'
@@ -123,7 +126,8 @@
   import { arenaMoveSlot, createHeldDirection, type ArenaDirection } from '$lib/arena/moveSlot'
   import {
     commandGroup,
-    commandLabel,
+    enCommand,
+    shuCommand,
     standardNenCommand,
     type CommandAnimation,
   } from '$lib/arena/nenCommands'
@@ -276,8 +280,7 @@
       return $locale === 'fr' ? "Retourner à l'enquête" : 'Return to investigation'
     return $locale === 'fr' ? 'Retourner à la traque' : 'Return to the hunt'
   }
-  // eslint-disable-next-line svelte/prefer-svelte-reactivity
-  const motionTimers = new Set<number>()
+  let commandTimer: number | undefined
 
   let hideOpponentIntent = $derived(replayMatch().bossRule === 'no-visible-intent')
   let pov = $derived(visibleExchange(arenaPov(game, 'player'), hideOpponentIntent))
@@ -298,17 +301,13 @@
   )
   let aimedZone = $derived(zoneFromPitch(lookPitch))
   const extendedNen = new ModeNenState()
-  let playerNen = $derived({
-    ...arenaNen(game.player),
-    en: extendedNen.value.en,
-    shu: extendedNen.value.shu,
-    on: extendedNen.value.on,
-  })
+  const projectNen = createPlayerNen()
+  let playerNen = $derived(projectNen(game.player, extendedNen.value.on))
   let opponentNen = $derived(arenaNen(pov.opponent))
   let sensedOpponent = $derived(
-    !opponentVisible &&
+    (!opponentVisible || reading.concealed) &&
       playerNen.en !== null &&
-      detectWithEn({ at: position, nen: playerNen }, [
+      detectWithEn({ at: playerAt, nen: playerNen }, [
         { id: 'arena-opponent', at: game.opponent.position },
       ]).length > 0,
   )
@@ -480,7 +479,10 @@
     const previousPlayer = game.player
     send(action)
     const accepted = game.player !== previousPlayer
-    if (accepted) animateCommand(animation)
+    if (accepted) {
+      animateCommand(animation)
+      playArenaTechnique(action)
+    }
     return accepted
   }
 
@@ -539,21 +541,21 @@
 
   function guard() {
     cancelRush()
-    command({ type: 'GUARD', side: 'player' }, 'ken')
+    send({ type: 'GUARD', side: 'player' })
   }
 
   function feint() {
-    command({ type: 'FEINT', side: 'player', zone: game.player.guard }, 'in')
+    send({ type: 'FEINT', side: 'player', zone: game.player.guard })
   }
 
   function evade(side: -1 | 1) {
     const vector: Vec2 = [Math.cos(heading) * side, -Math.sin(heading) * side]
-    command({ type: 'EVADE', side: 'player', vector }, 'ken')
+    send({ type: 'EVADE', side: 'player', vector })
   }
 
   function spatialEvade() {
     cancelRush()
-    command({ type: 'EVADE', side: 'player', vector: heldDirection.vector(heading, 'back') }, 'ken')
+    send({ type: 'EVADE', side: 'player', vector: heldDirection.vector(heading, 'back') })
   }
 
   function cancelRush() {
@@ -684,17 +686,13 @@
       else useStandardNen({ type: 'REN' })
     } else if (control === 'direct:playerContext') castHatsu()
     else if (control === 'direct:playerOn') toggleOn()
-    else if (control === 'direct:nen:playerLight')
-      useStandardNen({ type: 'EN', radius: playerNen.en ? null : 8 })
+    else if (control === 'direct:nen:playerLight') command(enCommand(game.player.en).action, 'en')
     else if (control === 'direct:nen:playerHeavy')
       useStandardNen({ type: 'IN', on: !game.player.in })
-    else if (control === 'direct:nen:playerSpecial' && aimedSolidAt)
-      useStandardNen({
-        type: 'SHU',
-        objectId: aimedSolidAt.id,
-        on: !playerNen.shu.includes(aimedSolidAt.id),
-      })
-    else if (control === 'direct:nen:playerFinisher')
+    else if (control === 'direct:nen:playerSpecial') {
+      const shu = shuCommand(game.player.shuObjectId, aimedSolidAt?.id ?? null)
+      if (shu) command(shu.action, shu.animation)
+    } else if (control === 'direct:nen:playerFinisher')
       useStandardNen({ type: 'GYO', on: !game.player.gyo })
     else if (control === 'direct:nen:playerContext')
       useStandardNen({ type: 'KEN', on: !game.player.ken })
@@ -902,20 +900,13 @@
   function animateCommand(animation: CommandAnimation) {
     const sequence = ++commandAnimationSeq
     commandAnimation = animation
-    later(
+    window.clearTimeout(commandTimer)
+    commandTimer = window.setTimeout(
       () => {
         if (sequence === commandAnimationSeq) commandAnimation = null
       },
       animation === 'ko' ? 850 : 620,
     )
-  }
-
-  function later(callback: () => void, delay: number) {
-    const timer = window.setTimeout(() => {
-      motionTimers.delete(timer)
-      callback()
-    }, delay)
-    motionTimers.add(timer)
   }
 
   function arenaHref(terrainId: string): string {
@@ -1037,7 +1028,7 @@
     window.removeEventListener('blur', onKeyUp)
     soundtrack.reset()
     cancelAnimationFrame(frame)
-    for (const timer of motionTimers) window.clearTimeout(timer)
+    window.clearTimeout(commandTimer)
     closeHatsuGate()
   })
 </script>
@@ -1187,15 +1178,15 @@
     </div>
   {/if}
 
-  {#key commandAnimationSeq}
-    {#if commandAnimation}
-      <div class="command-fx {commandAnimation}" aria-hidden="true">
-        <i class="command-ring"></i>
-        <i class="command-core"></i>
-        <b>{commandLabel(commandAnimation, $t.arena.zone, game.player.attackShare)}</b>
-      </div>
-    {/if}
-  {/key}
+  {#if !briefingOpen && !manualOpen && !arenaPanel && game.outcome === 'playing'}
+    <ArenaNenReadout
+      player={game.player}
+      guard={opponentVisible ? reading.guard : null}
+      command={commandAnimation}
+      clash={game.nenRules === 'clash'}
+      sequence={commandAnimationSeq}
+    />
+  {/if}
 
   {#if hatsuAnimationSeq > 0 && $activeHatsu}
     <ArenaHatsuFx profile={$activeHatsu} sequence={hatsuAnimationSeq} />
@@ -1300,6 +1291,7 @@
     <ArenaNenDock
       player={game.player}
       aimed={aimedZone}
+      objectId={aimedSolidAt?.id ?? null}
       ryuOpen={arenaPanel === 'ryu'}
       hatsuName={carriedHatsu?.name ?? 'Hatsu'}
       onActive={playerNen.on}

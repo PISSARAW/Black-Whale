@@ -1,4 +1,5 @@
-import type { ArenaHatsuEffect, Impact } from '../combat/types'
+import { playNenTechniqueSound } from '../audio/nenSounds'
+import type { ArenaHatsuEffect, Impact, CombatAction } from '../combat/types'
 import type { HatsuProfile } from '../nen/hatsuRegistry'
 import { HATSU_VISUAL_SIGNATURE_BY_KIND } from '../nen/hatsuRegistry'
 import { audioLevel } from '$lib/audio/output'
@@ -130,5 +131,20 @@ export function arenaHatsuAudioSignature(profile: HatsuProfile): ArenaHatsuAudio
     gain: 0.035 + (hash % 4) * 0.006,
     wave,
     accentWave: signature.motion === 'strike' ? 'square' : wave,
+  }
+}
+
+/** Modes are already voiced by the soundtrack. Gyo changes the perception bed. */
+export function playArenaTechnique(action: CombatAction) {
+  if (!currentGraph() || !audioLevel('effects') || document.hidden) return
+  switch (action.type) {
+    case 'KEN':
+    case 'IN':
+    case 'SHU':
+    case 'EN':
+    case 'KO':
+      return playNenTechniqueSound(action)
+    case 'RYU':
+      return playNenTechniqueSound({ type: 'RYU', distribution: { hands: action.attackShare } })
   }
 }

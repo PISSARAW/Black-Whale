@@ -69,4 +69,5 @@ export interface HumanAppearance {
    * chest and feet.
    */
   firstPerson?: boolean
+  contact?: import('./humanContact').HumanContact
 }

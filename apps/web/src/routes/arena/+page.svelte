@@ -69,12 +69,9 @@
   import { arenaFighter, arenaFighterColour, arenaFightingMove } from '$lib/arena/fighting'
   import { arenaBlinkyWorld } from '$lib/arena/blinkyWorld'
   import { handleArenaKey } from '$lib/arena/keyboard'
-  import {
-    arenaFormatGoal,
-    reactionFor,
-    reactionTime,
-    type ArenaCombatMotion,
-  } from '$lib/arena/presentation'
+  import { arenaFormatGoal } from '$lib/arena/presentation'
+  import { exchangeMotion, visibleExchange } from '$lib/arena/exchangeMotion'
+  import { reducedMotion } from '$lib/tour/comfort'
   import { resolveArenaExperience, type ArenaOpponentId } from '$lib/arena/experience'
   import { ARENA_CAMPAIGN } from '$lib/arena/campaign'
   import { ARENA_FORMATS, type ArenaFormatId } from '$lib/arena/formats'
@@ -199,11 +196,7 @@
   let frame = 0
   let owed = 0
   let last = 0
-  let playerMotion = $state<ArenaCombatMotion>('idle')
-  let opponentMotion = $state<ArenaCombatMotion>('idle')
-  let eventVisible = $state(false)
-  let playerMotionSeq = 0
-  let opponentMotionSeq = 0
+  let eventVisible = $derived(game.lastEvent && game.clock - game.lastEvent.at < 1.8)
   let commandAnimation = $state<CommandAnimation | null>(null)
   let camera = $state({ ...CAMERA_DEFAULTS })
   const heldDirection = createHeldDirection()
@@ -279,7 +272,8 @@
   // eslint-disable-next-line svelte/prefer-svelte-reactivity
   const motionTimers = new Set<number>()
 
-  let pov = $derived(arenaPov(game, 'player'))
+  let hideOpponentIntent = $derived(replayMatch().bossRule === 'no-visible-intent')
+  let pov = $derived(visibleExchange(arenaPov(game, 'player'), hideOpponentIntent))
   let reading = $derived(readAura(pov.player, pov.opponent))
   let carriedHatsu = $derived($activeHatsu ? localizeHatsu($activeHatsu, $locale) : null)
   let hatsuEffect = $derived(arenaHatsuEffect($activeHatsu))
@@ -295,7 +289,6 @@
   const rushAvailable = $derived(
     opponentGap > RUSH_STOP_DISTANCE && arenaFootworkAvailable(game.player),
   )
-  let hideOpponentIntent = $derived(replayMatch().bossRule === 'no-visible-intent')
   let aimedZone = $derived(zoneFromPitch(lookPitch))
   const extendedNen = new ModeNenState()
   let playerNen = $derived({
@@ -323,20 +316,24 @@
         )
       : null,
   )
+  let playerBeat = $derived(exchangeMotion(pov, 'player'))
+  let opponentBeat = $derived(exchangeMotion(pov, 'opponent'))
+  let playerMotion = $derived(playerBeat.motion)
   let opponentPresence = $derived(
     arenaDuelPresence({
       state: pov,
       subject: 'opponent',
       fighterId: opponentFighterId,
-      motion: opponentMotion,
+      motion: opponentBeat.motion,
     }),
   )
   let opponentActor = $derived<Apparition[]>([
     arenaOpponentActor({
       fighter: opponentFighter,
       state: game.opponent,
-      motion: opponentMotion,
-      intentVisible: !hideOpponentIntent && Boolean(pov.opponent.intent),
+      motion: opponentBeat.motion,
+      contact: $reducedMotion ? undefined : opponentBeat.contact,
+      intentVisible: Boolean(pov.opponent.intent),
       ground,
       spaceId: opponentSpaceId,
       tierId: terrain.tierId,
@@ -351,6 +348,7 @@
       fighter: playerFighter,
       state: game.player,
       motion: playerMotion,
+      contact: $reducedMotion ? undefined : playerBeat.contact,
       at: position,
       heading,
       place: {
@@ -823,9 +821,6 @@
     jumpHeading = facing(terrain.spawns[0], terrain.spawns[1])
     jumpPitch = 0
     started = false
-    playerMotion = 'idle'
-    opponentMotion = 'idle'
-    eventVisible = false
     commandAnimation = null
     lesson = 0
     stats = { ...EMPTY_STATS }
@@ -867,18 +862,8 @@
   }
 
   function animateExchange(event: CombatEvent) {
-    eventVisible = true
-    later(() => (eventVisible = false), 1_800)
     stats = recordEvent(stats, event)
     playArenaImpact(event.impact)
-    const defenderMotion = reactionFor(event.impact)
-    if (event.attacker === 'player') {
-      playPlayer('attack', 280)
-      if (defenderMotion !== 'idle') playOpponent(defenderMotion, reactionTime(event.impact))
-      return
-    }
-    playOpponent('attack', 320)
-    if (defenderMotion !== 'idle') playPlayer(defenderMotion, reactionTime(event.impact))
   }
 
   function finishRun() {
@@ -900,22 +885,6 @@
       bestGrade = grade
       safeStorageSet(localStorage, 'black-whale:arena-best-grade', grade)
     }
-  }
-
-  function playPlayer(motion: ArenaCombatMotion, duration: number) {
-    const sequence = ++playerMotionSeq
-    playerMotion = motion
-    later(() => {
-      if (sequence === playerMotionSeq) playerMotion = 'idle'
-    }, duration)
-  }
-
-  function playOpponent(motion: ArenaCombatMotion, duration: number) {
-    const sequence = ++opponentMotionSeq
-    opponentMotion = motion
-    later(() => {
-      if (sequence === opponentMotionSeq) opponentMotion = 'idle'
-    }, duration)
   }
 
   function animateCommand(animation: CommandAnimation) {

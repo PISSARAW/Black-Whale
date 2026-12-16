@@ -8,6 +8,7 @@ interface OpponentActorOptions {
   fighter: FighterDefinition
   state: FighterState
   motion: ArenaCombatMotion
+  contact?: import('../tour/humanContact').HumanContact
   intentVisible: boolean
   ground: number
   spaceId: string
@@ -45,6 +46,7 @@ export function arenaOpponentActor(options: OpponentActorOptions): Apparition {
     colour,
     stage: arenaActorStage(state, motion, intentVisible),
     human: {
+      contact: options.contact,
       role: fighter.modelRole,
       identity: fighter.modelId,
       pose: opponentPose(state, motion, intentVisible),

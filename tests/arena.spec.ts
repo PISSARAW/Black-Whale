@@ -78,6 +78,14 @@ test.describe('Arena playable journey', () => {
     isMobile,
   }) => {
     test.slow()
+    // Exercise both the worn arms and the external fighter through contact and rematch.
+    if (isMobile) {
+      await page.addInitScript(() => {
+        localStorage.setItem('black-whale:arena-camera:v1', JSON.stringify({ free: true }))
+      })
+    }
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
     const response = await page.goto(
       '/arena?opponent=custom&doctrine=counter&difficulty=initiate&format=sudden-death',
     )
@@ -150,6 +158,7 @@ test.describe('Arena playable journey', () => {
       await page.keyboard.press('Enter')
     }
     await expect(verdict).toHaveCount(0)
+    expect(errors).toEqual([])
     await expect(page.locator('.match-rule strong')).toHaveText('0 — 0')
     await expect.poll(() => distanceOf(page)).toBeCloseTo(openingDistance, 1)
   })

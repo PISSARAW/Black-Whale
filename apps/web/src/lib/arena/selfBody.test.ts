@@ -100,3 +100,37 @@ describe("Arena's first-person body", () => {
     expect(underEyes(wornBody('kurapika', 'idle'), 'hand-right')).toBeGreaterThan(45)
   })
 })
+
+it('keeps the extended hand in view and repeats the same contact without drift', () => {
+  const figure = wornBody('kurapika', 'attack')
+  function reach(extension: number) {
+    figure.animate(0, 'attack', { contact: { kind: 'strike', extension, height: -0.12 } })
+    figure.root.updateMatrixWorld(true)
+    return figure.root.getObjectByName('hand-right')!.getWorldPosition(new THREE.Vector3())
+  }
+  const start = reach(0)
+  const peak = reach(1)
+  expect(peak.z).toBeGreaterThan(start.z + 0.1)
+  expect(underEyes(figure, 'hand-right')).toBeLessThan(25)
+  expect(peak.distanceTo(reach(1))).toBeLessThan(0.0001)
+})
+
+it('bends the knees on a low hit and releases the pose on the same rig', () => {
+  const seen = arenaSelfBody({
+    fighter: arenaFighter('kurapika'),
+    state: initialFighter([0, 0]),
+    motion: 'hit',
+    perspective: 'third-person',
+    at: [0, 0],
+    heading: 0,
+    place,
+  })
+  const figure = buildHumanFigure({ THREE, glow, seen: { ...seen, kind: 'combatant' } })
+  const knee = figure.joints.knees[0]
+  figure.animate(0, 'held')
+  const rest = knee.rotation.x
+  figure.animate(0, 'held', { contact: { kind: 'recoil', zone: 'legs', strength: 1 } })
+  expect(knee.rotation.x).toBeGreaterThan(rest + 0.4)
+  figure.animate(0, 'held', { contact: { kind: 'recoil', zone: 'head', strength: 1 } })
+  expect(knee.rotation.x).toBeCloseTo(rest)
+})

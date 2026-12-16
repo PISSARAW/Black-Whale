@@ -1,3 +1,4 @@
+import { poseContact } from './humanContact'
 import { twinWardrobe } from './mangaTwinWardrobe'
 import type { BufferGeometry, Group, Material, MeshBasicMaterial, Object3D } from 'three'
 import type { Apparition } from './apparitions'
@@ -467,6 +468,7 @@ export function buildHumanFigure({
       poseSilentMajority({ head, arms, legs }, seconds)
     poseSwaddle?.((nextPose ?? pose) === 'held')
     if (firstPerson) firstPersonArms({ root, arms }, nextPose ?? pose)
+    if (layer?.contact) poseContact(animationRig, layer.contact, firstPerson)
     animateNeedle?.(seconds)
     animateAura(seconds)
   }

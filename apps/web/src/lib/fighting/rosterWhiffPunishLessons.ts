@@ -66,7 +66,7 @@ const WHIFF_ADVANCE: Partial<Record<Fighter, number>> = {
 }
 
 function practice(fighter: Fighter): CombatWhiffPractice {
-  if (fighter === 'chrollo') return { opponent: 'kurapika', gap: 11.5, advanceFrames: 9 }
+  if (fighter === 'chrollo') return { opponent: 'kurapika', gap: 11.25, advanceFrames: 9 }
   if (fighter === 'feitan')
     return { opponent: 'chrollo', gap: CHROLLO_GAPS.feitan, retreatFrames: 8 }
   const advanceFrames = WHIFF_ADVANCE[fighter]

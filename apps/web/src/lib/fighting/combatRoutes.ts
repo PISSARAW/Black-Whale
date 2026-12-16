@@ -63,7 +63,7 @@ const ROUTES: Record<ReferenceFighter, Record<CombatRouteKind, readonly MoveSlot
     air: ['airLight', 'airHeavy'],
   },
   hisoka: {
-    confirm: ['standingLight', 'standingHeavy', 'neutralSpecial'],
+    confirm: ['standingLight', 'forwardLight', 'neutralSpecial'],
     low: ['lowLight', 'forwardLight', 'neutralSpecial'],
     punish: ['forwardHeavy', 'neutralSpecial'],
     air: ['airLight', 'airHeavy'],

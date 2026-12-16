@@ -74,6 +74,7 @@
   import { arenaFighter, arenaFighterColour, arenaFightingMove } from '$lib/arena/fighting'
   import { arenaBlinkyWorld } from '$lib/arena/blinkyWorld'
   import { handleArenaKey } from '$lib/arena/keyboard'
+  import { briefing } from '$lib/arena/objectiveCopy'
   import { arenaFormatGoal } from '$lib/arena/presentation'
   import { exchangeMotion, visibleExchange } from '$lib/arena/exchangeMotion'
   import { reducedMotion } from '$lib/tour/comfort'
@@ -235,23 +236,15 @@
   let hatsuAnimationSeq = $state(0)
   let lesson = $state(0)
 
-  const {
-    doctrine: initialDoctrine,
-    difficulty: initialDifficulty,
-    challengeId: initialChallengeId,
-    formatId: initialFormatId,
-    opponentId: initialOpponentId,
-    missionId: initialMissionId,
-    fighterId: initialFighterId,
-    opponentFighterId: initialOpponentFighterId,
-  } = untrack(() => data)
-  let opponentDoctrine = $state<OpponentDoctrine>(initialDoctrine)
-  let difficulty = $state<ArenaDifficulty>(initialDifficulty)
-  let formatId = $state<ArenaFormatId>(initialFormatId)
-  let opponentId = $state<ArenaOpponentId>(initialOpponentId)
-  let fighterId = $state<FighterId>(initialFighterId)
-  let opponentFighterId = $state<FighterId>(initialOpponentFighterId)
+  const initial = untrack(() => data)
+  let opponentDoctrine = $state<OpponentDoctrine>(initial.doctrine)
+  let difficulty = $state<ArenaDifficulty>(initial.difficulty)
+  let formatId = $state<ArenaFormatId>(initial.formatId)
+  let opponentId = $state<ArenaOpponentId>(initial.opponentId)
+  let fighterId = $state<FighterId>(initial.fighterId)
+  let opponentFighterId = $state<FighterId>(initial.opponentFighterId)
   let recorder: ArenaRecorder
+  let objective = $state(untrack(() => data.objective))
   let arcade = $state(untrack(() => data.arcade))
   let solo = $state<SoloVerdict | null>(null)
   let practice = false
@@ -260,10 +253,10 @@
   let actionCounts = $state<ArenaActionCounts>({})
   let bestGrade = $state<string | null>(null)
   let graded = $state(false)
-  let selectedChallengeId = $state<string | null>(initialChallengeId)
+  let selectedChallengeId = $state<string | null>(initial.challengeId)
   let sourceHandoff = $state<ArenaHandoff | null>(null)
   let returnHref = $derived(arenaReturnHref(sourceHandoff))
-  let missionId = $state<string | null>(initialMissionId)
+  let missionId = $state<string | null>(initial.missionId)
 
   function toggleArenaPanel(panel: ArenaPanel) {
     releaseControls()
@@ -420,6 +413,7 @@
     match: ArenaReplayMatch = {
       ...DEFAULT_REPLAY_MATCH,
       formatId: data.formatId,
+      objective: data.objective,
       opponentId: data.opponentId,
       challengeId: data.challengeId,
       missionId: data.missionId,
@@ -439,6 +433,7 @@
       bossRule: activeOpponentProfile?.bossRule ?? null,
       fighterId,
       opponentFighterId,
+      objective,
       arcade,
       nenRules: 'clash',
     }
@@ -958,6 +953,7 @@
   }
 
   function applyOptions() {
+    objective = undefined
     arcade = undefined
     missionId = null
     const experience = resolveArenaExperience({
@@ -1002,7 +998,7 @@
       match: replayMatch(),
       initialState: persistentSector ? game : undefined,
     })
-    sourceHandoff = arcade || missionId ? null : consumeArenaHandoff(sessionStorage)
+    sourceHandoff = objective || arcade || missionId ? null : consumeArenaHandoff(sessionStorage)
     if (sourceHandoff) {
       game = applyArenaHandoff(game, sourceHandoff)
       recorder = new ArenaRecorder({
@@ -1039,6 +1035,7 @@
       stats = eventsFromReplay(sharedReplay).reduce(recordEvent, { ...EMPTY_STATS })
       graded = true
       practice = true
+      objective = sharedReplay.match.objective
       arcade = sharedReplay.match.arcade
     }
     bestGrade = safeStorageGet(localStorage, 'black-whale:arena-best-grade')
@@ -1115,11 +1112,18 @@
 
   {#if briefingOpen}
     <ArenaBriefing
+      objectiveTitle={objective
+        ? $locale === 'fr'
+          ? 'Objectif alternatif'
+          : 'Alternative objective'
+        : undefined}
       challenge={selectedChallenge}
       {clashKey}
       {objectiveLabel}
-      goal={(arcade ? 'Arcade ' + arcade + '/5 · ' + opponentDisplayName + ' · ' : '') +
-        arenaFormatGoal(activeFormat, $locale === 'fr')}
+      goal={objective
+        ? briefing(objective, $locale === 'fr')
+        : (arcade ? 'Arcade ' + arcade + '/5 · ' + opponentDisplayName + ' · ' : '') +
+          arenaFormatGoal(activeFormat, $locale === 'fr')}
       sector={persistentSector ? sectorSituation : null}
       french={$locale === 'fr'}
       onStart={() => {
@@ -1357,7 +1361,7 @@
           {send}
           {nameOf}
           {ship}
-        />{:else if !selectedChallenge || selectedChallenge.id === 'ryu'}<ArenaGoal
+        />{:else if !objective && (!selectedChallenge || selectedChallenge.id === 'ryu')}<ArenaGoal
           {lesson}
           training={selectedChallenge?.id === 'ryu'}
           hits={stats.hits}
@@ -1518,7 +1522,7 @@
           {$locale === 'fr' ? 'Retourner dans la Tour' : 'Return to the Tour'}
         </a>
       {/if}
-      {#if !arcade}<ArenaRematch
+      {#if !arcade && !objective}<ArenaRematch
           bind:difficulty
           bind:opponentDoctrine
           change={() => {

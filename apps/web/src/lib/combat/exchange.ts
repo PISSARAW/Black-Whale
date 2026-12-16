@@ -222,7 +222,7 @@ export function strike(request: StrikeRequest): CombatState {
   })
   const interrupted = connected ? { ...pushed, intent: null } : pushed
   const defender = recordArenaWound(interrupted, request.moveId, result.event.impact)
-  const outcome = outcomeOf(side, scored, defender)
+  const outcome = outcomeOf(side, { attacker: scored, defender }, state)
   return ringOut({
     ...state,
     [side]: scored,
@@ -233,8 +233,13 @@ export function strike(request: StrikeRequest): CombatState {
   })
 }
 
-export function outcomeOf(side: CombatSide, attacker: FighterState, defender: FighterState) {
-  if (defender.condition !== 'ko' && attacker.score < SCORE_TO_WIN) return 'playing' as const
+export function outcomeOf(
+  side: CombatSide,
+  { attacker, defender }: { attacker: FighterState; defender: FighterState },
+  state: CombatState,
+) {
+  if (defender.condition !== 'ko' && (state.objective || attacker.score < SCORE_TO_WIN))
+    return 'playing' as const
   return side === 'player' ? ('won' as const) : ('lost' as const)
 }
 

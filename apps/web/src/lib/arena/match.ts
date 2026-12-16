@@ -1,3 +1,4 @@
+import { initialObjective, settleObjective } from './objectives'
 import { initialCombatState } from '../combat/reducer'
 import type { CombatAction, CombatSetup, CombatState } from '../combat/types'
 import { ARENA_FORMATS, formatOutcome } from './formats'
@@ -13,6 +14,7 @@ export function initialArenaMatchState(setup: CombatSetup, match: ArenaReplayMat
   const base = initialCombatState(setup)
   const roster = {
     ...base,
+    objective: initialObjective(match.objective, setup),
     roster: { player: match.fighterId, opponent: match.opponentFighterId },
     player:
       match.fighterId === 'chrollo'
@@ -40,6 +42,7 @@ export function applyArenaMatchRules(
   match: ArenaReplayMatch,
   actions: ArenaActionCounts,
 ): CombatState {
+  if (state.objective) return settleObjective(state)
   if (state.outcome !== 'playing' || match.legacyRules) return state
   const format = ARENA_FORMATS.find(({ id }) => id === match.formatId) ?? ARENA_FORMATS[0]
   const usedRequiredAction = !format.requiredAction || Boolean(actions[format.requiredAction])

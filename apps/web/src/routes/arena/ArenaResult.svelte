@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { conclusion } from '$lib/arena/objectiveCopy'
   import { onMount } from 'svelte'
   import ArenaIntel from './ArenaIntel.svelte'
   import type { Notebook } from '$lib/arena/notebook'
@@ -35,7 +36,9 @@
 
 <p>{$t.arena.eyebrow}</p>
 <h2 id="arena-result">{game.outcome !== 'playing' ? $t.arena.outcome[game.outcome] : ''}</h2>
-<strong id="arena-score">{game.player.score} — {game.opponent.score}</strong>
+{#if game.objective}<p id="arena-score">
+    {conclusion(game.objective, fr)} · {game.clock.toFixed(1)} s
+  </p>{:else}<strong id="arena-score">{game.player.score} — {game.opponent.score}</strong>{/if}
 {#if solo}<p role="status">{solo.text}</p>{/if}
 <nav>
   {#if solo?.next}<a

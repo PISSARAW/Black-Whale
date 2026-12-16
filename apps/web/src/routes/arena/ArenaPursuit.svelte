@@ -3,6 +3,7 @@
   import type { CombatState, CombatAction } from '$lib/combat/types'
   import type { Ship } from '$lib/tour/blueprint'
   import type { Space } from '$lib/tour/types'
+  import { recommendedExit } from '$lib/arena/objectives'
   import { roomAt } from '$lib/arena/pursuitMap'
   let {
     game,
@@ -17,6 +18,7 @@
   } = $props()
   const map = $derived(game.terrain.pursuit!)
   const current = $derived(roomAt(map, game.player.position))
+  const suggested = $derived(game.objective?.id === 'escape' ? recommendedExit(map, current) : null)
   const exits = $derived(map.passages.filter((d) => d.from === current))
   const destination = $derived(game.pursuit?.destination)
   const fr = $derived($locale === 'fr')
@@ -34,7 +36,9 @@
     <button onclick={() => go(null)}>{fr ? 'Arrêter la course' : 'Stop running'}</button>
   {:else}
     {#each exits as exit (exit.to)}
-      <button onclick={() => go(exit.to)}>→ {nameOf(ship.spaces.get(exit.to))}</button>
+      <button class:recommended={exit.to === suggested} onclick={() => go(exit.to)}
+        >{exit.to === suggested ? '★' : '→'} {nameOf(ship.spaces.get(exit.to))}</button
+      >
     {/each}
   {/if}
   {#if blocked}<span
@@ -67,6 +71,11 @@
     color: #f7d880;
     text-transform: uppercase;
     letter-spacing: 0.1em;
+  }
+  button.recommended {
+    background: #ffda61;
+    color: #0a1922;
+    font-weight: 800;
   }
   button {
     background: #20303f;

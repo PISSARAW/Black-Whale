@@ -14,6 +14,7 @@
     clashKey,
     onStart,
     goal,
+    objectiveTitle,
     sector = null,
     french = false,
   }: {
@@ -22,6 +23,7 @@
     clashKey: (command: ControlCommand) => string
     onStart: () => void
     goal: string
+    objectiveTitle?: string
     sector?: ArenaSectorSituation | null
     french?: boolean
   } = $props()
@@ -71,7 +73,7 @@
 >
   <div class="briefing-card">
     <p class="briefing-kicker">{$t.arena.ui.beforeFight}</p>
-    <h2 id="combat-briefing-title">{$t.arena.ui.briefingTitle}</h2>
+    <h2 id="combat-briefing-title">{objectiveTitle ?? $t.arena.ui.briefingTitle}</h2>
     <p class="briefing-goal">{goal}</p>
     {#if challenge}
       <div class="trial">

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { FightHudMode } from '$lib/fighting/perception/hudMode'
+  export let hudMode: FightHudMode = 'omniscient'
   import FightHatsuPanels from './FightHatsuPanels.svelte'
   import FightLynchInterrogation from './FightLynchInterrogation.svelte'
   import FightBlinkyPanel from './FightBlinkyPanel.svelte'
@@ -54,6 +56,7 @@
   />
   <div class="pause-resource-details">
     <FightResources
+      {hudMode}
       {state}
       {language}
       detailed

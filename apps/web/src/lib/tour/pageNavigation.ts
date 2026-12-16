@@ -12,9 +12,10 @@ export interface LinkWords {
 type NameOf = (entity: { name: string; nameFr: string }) => string
 
 interface PromptOptions {
-  available: { link: Link; to: string } | null
+  available: { link: Link; to: string; shortcut?: boolean; metres?: number } | null
   ship: Ship
   nameOf: NameOf
+  shortcutLabel?: string
   french?: boolean
   touch?: boolean
   words: LinkWords
@@ -27,15 +28,24 @@ export function linkPrompt(options: PromptOptions): string | null {
   const label = `${options.nameOf(destination)} — ${options.nameOf(tier)}`
   const described = options.available.link.retractable ? options.words.retractable(label) : label
   if (options.available.link.kind === 'door') {
-    return tier.kind === 'interior'
-      ? options.words.enterInterior(options.nameOf(tier))
-      : options.words.leaveInterior(options.nameOf(destination))
+    const action =
+      tier.kind === 'interior'
+        ? options.words.enterInterior(options.nameOf(tier))
+        : options.words.leaveInterior(options.nameOf(destination))
+    return accessPrompt(options, action)
   }
   if (options.available.link.kind === 'stair' && !options.available.link.retractable)
     return stairPrompt(options, destination, described)
   return options.available.link.kind === 'bulkhead'
     ? options.words.takeBulkhead(described)
     : options.words.takeLink(described)
+}
+
+function accessPrompt(options: PromptOptions, action: string) {
+  const { shortcut, metres } = options.available!
+  if (!shortcut) return action
+  const distance = metres ? ` · ↔ ${metres} m` : ''
+  return `${options.shortcutLabel ?? 'Shortcut'}${distance} · ${action}`
 }
 
 function stairPrompt(options: PromptOptions, destination: Space, described: string) {

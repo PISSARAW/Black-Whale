@@ -145,6 +145,7 @@
     releaseSteps,
   } from '$lib/audio/steps'
   import { Passage, aimedDoor } from '$lib/tour/passage.svelte'
+  import { classifyAccess, interiorArrival } from '$lib/tour/interiorAccess'
   import TourPassage from './TourPassage.svelte'
   import TourSoundControls from './TourSoundControls.svelte'
   import {
@@ -3298,7 +3299,11 @@
           return
         }
         if (found)
-          crossStair(found.to, stairInteractionArrival(found, { facing: yaw, looking: pitch }))
+          crossStair(
+            found.to,
+            stairInteractionArrival(found, { facing: yaw, looking: pitch }) ??
+              interiorArrival(ship, found),
+          )
       }
 
       function beginGangway(link: Link) {
@@ -4575,7 +4580,15 @@
                 ? wayOutOfInterior(ship.links, plan.tier)
                 : null))
             : null
-        if (link?.to !== untrack(() => availableLink)?.to) availableLink = link
+        const access = classifyAccess(link, standing?.id, pointer)
+        const priorAccess = untrack(() => availableLink)
+        if (
+          access?.to !== priorAccess?.to ||
+          access?.shortcut !== priorAccess?.shortcut ||
+          access?.metres !== priorAccess?.metres ||
+          access?.link !== priorAccess?.link
+        )
+          availableLink = access
         const interactive =
           !inputDisabled &&
           !movementDisabled &&

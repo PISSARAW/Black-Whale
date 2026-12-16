@@ -341,6 +341,8 @@ export function linkUnderfoot(
 ): { link: Link; to: string } | null {
   if (!spaceId) return null
 
+  let nearest: Link | undefined
+  let best = Infinity
   for (const link of links) {
     if (!linksAtSpace(link, spaceId)) continue
     // Measure against the end the visitor is actually standing on: the two
@@ -350,9 +352,16 @@ export function linkUnderfoot(
     // a sixty-metre block would be a puzzle, not a tour. A stairwell still has
     // to be stood on.
     if (!withinLinkReach(link, spaceId, point)) continue
-    return { link, to: link.from === spaceId ? link.to : link.from }
+    const at = link.from === spaceId ? link.at : (link.atTo ?? link.at)
+    const distance = len(sub(point, at))
+    if (distance < best) {
+      nearest = link
+      best = distance
+    }
   }
-  return null
+  return nearest
+    ? { link: nearest, to: nearest.from === spaceId ? nearest.to : nearest.from }
+    : null
 }
 
 /**

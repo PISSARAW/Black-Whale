@@ -31,7 +31,7 @@ export interface Props {
   tierId: string
   /** The space the visitor currently stands in. */
   currentSpace?: Space | null
-  availableLink?: { link: Link; to: string } | null
+  availableLink?: { link: Link; to: string; shortcut?: boolean; metres?: number } | null
   deckTransitions?: boolean
   /** Whether the chapter 419 gangway is currently extended. */
   retractableGangwayOpen?: boolean

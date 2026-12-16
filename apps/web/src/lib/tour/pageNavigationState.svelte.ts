@@ -5,7 +5,9 @@ import type { Link, Space, Vec2 } from '$lib/tour/types'
 export class TourNavigationState {
   tierId = $state('')
   currentSpace = $state<Space | null>(null)
-  availableLink = $state<{ link: Link; to: string } | null>(null)
+  availableLink = $state<{ link: Link; to: string; shortcut?: boolean; metres?: number } | null>(
+    null,
+  )
   jumpTo = $state<string | null>(null)
   jumpAt = $state<Vec2 | null>(null)
   jumpHeading = $state<number | null>(null)

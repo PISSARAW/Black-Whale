@@ -1,3 +1,4 @@
+import { hiddenByTerrain } from './terrainSight'
 import { gyoSight } from './nenPerception'
 import { attackData, attackPhase } from './frameData'
 import { canGuard } from './fightActorState'
@@ -37,7 +38,10 @@ function observePressure(state: FightState, side: FightSide): ArcadeFighter {
     lastHit: -1000000000,
     impact: -1,
   }
-  const attack = seesCombatBody(f) && readableAttack(f, enemy) ? enemy.attack : null
+  const attack =
+    !hiddenByTerrain(state, side) && seesCombatBody(f) && readableAttack(f, enemy)
+      ? enemy.attack
+      : null
   return {
     ...f,
     pressureRead: {

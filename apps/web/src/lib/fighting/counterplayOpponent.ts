@@ -1,3 +1,4 @@
+import { hiddenByTerrain } from './terrainSight'
 import { bashoWritingNavigation } from './bashoNavigation'
 import { paperKitNavigation } from './kallutoMaterialNavigation'
 import { deviceNavigation } from './deviceNavigation'
@@ -84,6 +85,7 @@ function respondToCue(view: FightState, fighter: ArcadeFighter, cue: Counterplay
 
 function respondToHabits(state: FightState): ArcadeFighter {
   const fighter = { ...state.opponent, counterplayRead: undefined }
+  if (hiddenByTerrain(state, 'opponent')) return moveRememberedOpponent(state, fighter)
   const input = habitGuardInput(state, fighter) ?? aiBackSwayInput(fighter, state.player)
   return input && canMove(fighter)
     ? applyResponse(fighter, input)

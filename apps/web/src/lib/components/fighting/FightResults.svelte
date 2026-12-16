@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { behaviorSummary } from '$lib/fighting/opponentBehavior'
   import { resultQuery } from '$lib/seo/appCard'
   import ResultShare from '$lib/components/ResultShare.svelte'
   import { link } from '$lib/i18n'
@@ -19,6 +20,7 @@
   export let onQuit: () => void
   let primary: HTMLButtonElement
   $: fr = language === 'fr'
+  $: summary = behaviorSummary(state, language)
   $: winner = state.matchWinner ?? state.winner
   $: drawn = winner === 'draw' || !winner
   $: local = state.mode === 'versus-local'
@@ -98,6 +100,7 @@
       {/each}
     </div>
     <p class="results-score-label">{fr ? 'Manches remportées' : 'Rounds won'}</p>
+    {#if summary}<p class="results-score-label">{summary}</p>{/if}
     <div class="results-actions">
       {#if islandDuel}
         <button bind:this={primary} type="button" class="results-primary" onclick={onQuit}>

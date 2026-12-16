@@ -1,3 +1,4 @@
+import { hiddenByTerrain } from './terrainSight'
 import { judgmentForbidsNen } from './judgmentRules'
 import { perceivedOpponentGap } from './opponentAwareness'
 import { seesCombatBody } from './fightCounterplay'
@@ -18,6 +19,7 @@ export function planOpponentNen(state: FightState): FightState {
   const rest = zetsuRest(opponent, gap)
   if (rest) return applyOpponentAura(state, rest)
   if (opponentWantsOn(opponent)) return applyOpponentAura(state, { aura: true, hatsu: true })
+  if (hiddenByTerrain(state, 'opponent')) return restingOpponentNen(state, gap)
   const observed = psychologyObservationInput(state, gap)
   if (observed) return applyOpponentAura(state, observed)
   const focused = aiFocusedDefence(state, gap)

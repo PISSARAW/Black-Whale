@@ -1,3 +1,4 @@
+import { createFightTaps } from './fightTaps'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mountFightingPage } from './fightingLifecycle'
 import { createFightState } from '$lib/fighting/fightState'
@@ -27,6 +28,7 @@ describe('gamepad actions at the page frame boundary', () => {
     })
     const options = {
       controls: {
+        taps: createFightTaps(),
         poll: () => {
           if (action === 'start') state = { ...state, phase: 'fighting' }
           else paused = true

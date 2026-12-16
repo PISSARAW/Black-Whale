@@ -1,3 +1,4 @@
+import { createFightTaps } from './fightTaps'
 import { writable, get } from 'svelte/store'
 import { createGamepadReader, mergeFightInput, type PadAction } from '$lib/fighting/fightGamepad'
 import {
@@ -62,6 +63,7 @@ export function createFightControls(onAction: (side: FightSide, action: PadActio
     names: ['', ''],
     unsupported: false,
   })
+  const taps = createFightTaps()
   const keyboard = createKeyboardMapper()
   const gamepads = createGamepadReader(true)
   const rightStickLayout = writable<RightStickLayout>([...RIGHT_STICK_ACTIONS])
@@ -103,7 +105,9 @@ export function createFightControls(onAction: (side: FightSide, action: PadActio
       bindings.set(value)
       saveBindings(value, storage())
     },
+    taps,
     release() {
+      taps.clear()
       keyboard.clear()
       resetKeyboardChords()
       gamepads.release()

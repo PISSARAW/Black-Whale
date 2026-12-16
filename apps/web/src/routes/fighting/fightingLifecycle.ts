@@ -1,3 +1,4 @@
+import { FIXED_STEP } from '$lib/fighting/fightClock'
 import { advanceCombatSchool, type CombatSchool } from '$lib/fighting/combatSchool'
 import type { ClashPractice } from '$lib/fighting/clashPractice'
 import type { FightMatchRuntime } from '$lib/fighting/fightMatchRuntime'
@@ -48,14 +49,20 @@ function advancePage(options: FightLifecycleOptions, dt: number) {
   // Start/Pause can change the match synchronously while the pads are sampled.
   const frame = options.read()
   if (!frame.state || !frame.active || frame.paused) return
+  const tick = frame.state.frameAccumulator + dt >= FIXED_STEP
+  const sample = (side: 'player' | 'opponent', input: FightInput) => {
+    const combined = controls.combine(side, input)
+    if (match.replays.active || frame.state?.phase !== 'fighting') return combined
+    return controls.taps.sample(side, combined, tick)
+  }
   options.update(
     advanceCombatSchool({
       school,
       match,
       state: frame.state,
       dt,
-      input: controls.combine('player', frame.input),
-      opponentInput: practice.opponentInput(controls.combine('opponent', frame.opponentInput)),
+      input: sample('player', frame.input),
+      opponentInput: practice.opponentInput(sample('opponent', frame.opponentInput)),
     }),
   )
 }

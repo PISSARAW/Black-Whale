@@ -34,8 +34,11 @@ function handleOffensiveKey(
   if (options.repeat) return
   const resolved = tracker.press(action, options.input)
   if (!resolved) return
-  if (resolved.kind === 'burst') options.control('burst', true)
-  else {
+  if (resolved.kind === 'burst') {
+    // A chord is a pulse, unlike the dedicated held button.
+    options.control('burst', true)
+    options.control('burst', false)
+  } else {
     if (action === 'special') options.control('hatsu', resolved.action === 'special')
     options.onMove(resolved.action)
   }

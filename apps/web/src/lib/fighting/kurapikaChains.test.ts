@@ -1,3 +1,5 @@
+import { chainMetal } from '../tour/chainMetal'
+import { CHAIN_DEEP, CHAIN_GLASS, CHAIN_SHADE } from '../tour/chainTipKit'
 import { describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
 import { beginFight, createFight, performAuraAttack } from './engine'
@@ -46,11 +48,18 @@ function environment() {
 }
 
 describe('Kurapika shares the visitor chain models', () => {
-  it('uses hollow rectangular links and all five fully modelled ends in their original palette', () => {
+  it('uses closed hollow links and all five fully modelled ends in their original palette', () => {
     const model = createKurapikaChainModel(THREE)
-    const geometry = model.links[0].geometry as THREE.ExtrudeGeometry
-    expect(geometry.type).toBe('ExtrudeGeometry')
-    expect((geometry.parameters.shapes as THREE.Shape).holes).toHaveLength(1)
+    const geometry = model.links[0].geometry as THREE.TubeGeometry
+    expect(geometry.type).toBe('TubeGeometry')
+    const { closed, path, radius } = geometry.parameters
+    expect(closed).toBe(true)
+    expect(path.getPoint(0).distanceTo(path.getPoint(1))).toBeLessThan(1e-6)
+    expect(Math.min(...path.getPoints(128).map((point) => point.length()))).toBeGreaterThan(radius)
+    const size = new THREE.Box3()
+      .setFromBufferAttribute(geometry.getAttribute('position') as THREE.BufferAttribute)
+      .getSize(new THREE.Vector3())
+    expect(size.y).toBeGreaterThan(size.x)
     expect(model.links.every((strand) => strand.geometry === geometry)).toBe(true)
     expect(model.tips.map((tip) => tip.name)).toEqual(
       CHAIN_TIP_NAMES.map((name) => `kurapika-chain-tip:${name}`),
@@ -63,9 +72,10 @@ describe('Kurapika shares the visitor chain models', () => {
       colours.add(material.color.getHex())
       glass ||= material.opacity === 0.4
     })
-    expect(colours.has(0x1d2148)).toBe(true) // Pendulum ball, never a generic yellow cone.
-    expect(colours.has(0x4f86c6)).toBe(true)
-    expect(colours.has(0xeaf2fa)).toBe(true)
+    const pendulum = chainMetal(THREE, 'pendulum')
+    expect(model.tips[0].getObjectByProperty('material', pendulum)).toBeDefined()
+    for (const colour of [CHAIN_DEEP, CHAIN_SHADE, CHAIN_GLASS])
+      expect(colours.has(colour)).toBe(true)
     expect(glass).toBe(true)
     model.dispose()
   })

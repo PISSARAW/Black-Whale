@@ -2,7 +2,8 @@ import { Vector3 } from 'three'
 import { humanAnimationRig, type AnimatedHuman } from '$lib/tour/humanAnimation'
 import { lowestBodyHeight } from '../fightGroundContact'
 import { supportThrowLeg } from './support'
-import { sampleThrowBeat, throwSmooth } from './sample'
+import { landingSupport } from './landing'
+import { sampleThrowBeat } from './sample'
 import { throwPerformance } from './catalogue'
 import type { EffectSceneOptions } from '../fighterEffectScene'
 import type { ThrowCinematicFrame } from '../throwCinematic'
@@ -51,7 +52,7 @@ function supportThrower(human: AnimatedHuman, frame: ThrowCinematicFrame) {
 function landVictim(human: AnimatedHuman, frame: ThrowCinematicFrame) {
   const t = frame.age / frame.duration
   const lowest = lowestBodyHeight(human)
-  const weight = throwSmooth((t - 0.66) / 0.14)
+  const weight = landingSupport(throwPerformance(frame.performance), t)
   if (lowest > CLEARANCE) translateHeight(human, (CLEARANCE - lowest) * weight)
   keepAboveFloor(human)
 }

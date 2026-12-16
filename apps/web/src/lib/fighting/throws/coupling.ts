@@ -20,14 +20,15 @@ export function coupleThrowGrip(options: EffectSceneOptions, frame: ThrowCinemat
   const weight = throwGripWeight(frame),
     bodies = gripBodies(options, frame)
   if (weight <= 0 || !bodies) return
-  const indices = performance?.grip === 'left' ? [0] : [0, 1]
+  const indices = gripIndices(frame)
   for (const index of indices)
     pullBody(bodies, { index, waist: performance?.grip === 'waist', weight })
   separateTorsos(bodies, frame.facing)
 }
 
-function physicalHold(performance: ReturnType<typeof throwPerformance>) {
+export function physicalHold(performance: ReturnType<typeof throwPerformance>) {
   return (
+    !!performance &&
     !['prop', 'scissors'].includes(performance?.grip ?? '') &&
     !['chain', 'gum', 'thread', 'blood', 'remote'].includes(performance?.effect ?? '')
   )
@@ -68,4 +69,9 @@ function separateTorsos(bodies: Bodies, facing: 1 | -1) {
 function moveBody(human: AnimatedHuman, delta: Vector3) {
   const origin = human.figure.getWorldPosition(new Vector3()).add(delta)
   human.figure.position.copy(human.figure.parent!.worldToLocal(origin))
+}
+
+export function gripIndices(frame: ThrowCinematicFrame) {
+  if (frame.performance?.startsWith('chrollo')) return [0]
+  return throwPerformance(frame.performance)?.grip === 'left' ? [0] : [0, 1]
 }

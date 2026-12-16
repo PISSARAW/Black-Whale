@@ -1,4 +1,4 @@
-import { coupleThrowGrip } from './coupling'
+import { coupleThrowGrip, physicalHold } from './coupling'
 import { poseThrowPhysics, settleThrowPhysics } from './physics'
 import { createThrowBindings } from './bindings'
 import { alignThrowGrip, alignThrowPuppet } from './contacts'
@@ -62,7 +62,7 @@ export function createThrowSignatureScene(options: EffectSceneOptions): FighterE
       poseThrowPhysics(options, frame)
       coupleThrowGrip(options, frame)
       const performance = throwPerformance(frame.performance)
-      if (physicalGrip(performance)) alignThrowGrip(options, frame)
+      if (physicalHold(performance)) alignThrowGrip(options, frame)
       alignThrowPuppet(options, state, frame)
       bindings.sync(state, frame)
       future.sync(frame)
@@ -111,11 +111,6 @@ function constrainThrowBodies(options: EffectSceneOptions, frame: ThrowCinematic
     const figure = options.figureOf?.(side)
     if (figure) keepHumanFigure(figure)
   }
-}
-
-function physicalGrip(performance: ReturnType<typeof throwPerformance>) {
-  if (!performance || ['prop', 'scissors'].includes(performance.grip ?? '')) return false
-  return !['chain', 'gum'].includes(performance.effect)
 }
 
 function poseBook(options: EffectSceneOptions, state: FightState, frame: ThrowCinematicFrame) {

@@ -1,3 +1,4 @@
+import { absorbThrowLanding } from './landing'
 import type { BodyMotionOptions } from '../fightBodyMotion'
 import type { BodyPlan } from '../fightPose'
 import { rightHandedPose } from '../fightHandedPose'
@@ -19,7 +20,9 @@ export function signatureThrowPlan(options: {
   const t = frame.age / frame.duration
   const beat = sampleThrowBeat(performance, t)
   const actor = side === frame.attacker
-  let pose = actor ? returningThrowPose(beat.attacker, ordinary.pose, t) : beat.victim
+  let pose = actor
+    ? returningThrowPose(beat.attacker, ordinary.pose, t)
+    : absorbThrowLanding(performance, t, beat.victim)
   if (actor && performance.rightHand && motion.fighter.facing === -1) pose = rightHandedPose(pose)
   return {
     key: `throw:${performance.id}:${frame.sequence}:${side}`,

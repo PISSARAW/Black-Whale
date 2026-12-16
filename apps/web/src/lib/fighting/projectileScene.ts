@@ -1,3 +1,4 @@
+import { createProjectileWake } from './projectileWake'
 import { gyoSight, perceivesProjectile } from './nenPerception'
 import { isBodyguardBullet } from './bodyguardFirearms'
 import type { ArcadeFighter, FightProjectile, FightSide } from './types'
@@ -51,6 +52,7 @@ export function createProjectileScene(options: ProjectileSceneOptions): Projecti
     return shape
   }
   const meshes = new Map<number, import('three').Mesh>()
+  const wake = createProjectileWake(options)
   const remotePunches = createRemotePunchScene(options)
   const jupiter = createJupiterScene(options)
 
@@ -109,6 +111,7 @@ export function createProjectileScene(options: ProjectileSceneOptions): Projecti
       mesh.rotation.x = ['orb', 'stone'].includes(projectile.shape) ? seconds * 4 : 0
       mesh.rotation.z = projectileZRotation(projectile, seconds)
       syncFeitanBurst(mesh, projectile, options)
+      wake.sync(mesh, projectile)
     }
     for (const [id, mesh] of meshes) {
       if (active.has(id)) continue
@@ -120,6 +123,7 @@ export function createProjectileScene(options: ProjectileSceneOptions): Projecti
   return {
     sync,
     dispose: () => {
+      wake.dispose()
       remotePunches.dispose()
       jupiter.dispose()
       thetaMetals.forEach((material) => material.dispose())

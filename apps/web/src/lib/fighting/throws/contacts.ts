@@ -5,7 +5,7 @@ import { fightRigOf } from '../fightRig'
 import type { EffectSceneOptions } from '../fighterEffectScene'
 import type { ThrowCinematicFrame } from '../throwCinematic'
 import type { FightState } from '../types'
-import { throwGripWeight } from './coupling'
+import { gripIndices, throwGripWeight } from './coupling'
 import { throwPerformance } from './catalogue'
 
 /** Both bodies are already posed; keep the gripping hand on the actual victim's anatomy. */
@@ -64,9 +64,4 @@ export function alignThrowPuppet(
 function activePuppet(state: FightState, frame: ThrowCinematicFrame) {
   const entity = state.battlefield?.entities.find((entry) => entry.id === frame.puppetId)
   return entity?.present && entity.copy?.headAttached && entity.health > 0 ? entity : null
-}
-
-function gripIndices(frame: ThrowCinematicFrame) {
-  if (frame.performance?.startsWith('chrollo')) return [0]
-  return throwPerformance(frame.performance)?.grip === 'left' ? [0] : [0, 1]
 }

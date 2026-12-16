@@ -1,3 +1,5 @@
+import type { GumLink } from './bungeeTypes'
+import { gumTargetPoint } from './bungeeGeometry'
 import { recordNenOpening } from './nenPreparedBranches'
 import { addPoses, scalePose, type BodyPlan, type FightPose } from './fightPose'
 import { fightPhysicalProfile } from './fightPhysicalProfile'
@@ -108,8 +110,8 @@ export function nenConstraintPlan(state: FightState, side: FightSide): BodyPlan 
   const fighter = state[side]
   if (!canResist(fighter)) return null
   const motion = tetherMotion(state, side)
-  if (motion === 'rebound') return reboundDrive()
-  const pulling = motion === 'recall'
+  if (motion?.kind === 'rebound') return reboundDrive(fighter, motion.anchor)
+  const pulling = motion?.kind === 'recall'
   if (!pulling && !bound(fighter)) return null
   const opponent = state[side === 'player' ? 'opponent' : 'player']
   const toward = Math.sign(opponent.x - fighter.x) * fighter.facing
@@ -125,28 +127,44 @@ export function nenConstraintPlan(state: FightState, side: FightSide): BodyPlan 
     : bindPose()
   return {
     pose,
-    plant: true,
+    plant: fighter.y <= 0,
     key: pulling ? 'nen-pull-resistance' : 'nen-bound-resistance',
     blend: 0.04,
   }
 }
 
 function tetherMotion(state: FightState, side: FightSide) {
+  if (state.gumNetwork) {
+    for (const link of state.gumNetwork.links) {
+      const motion = linkMotion(state, link, side)
+      if (motion) return motion
+    }
+    return null
+  }
   const gum = state.bungeeGum
   if (!gum?.retracting) return null
-  if (gum.rebounding) return gum.owner === side ? 'rebound' : null
-  return gum.target === side ? 'recall' : null
+  if (gum.rebounding)
+    return gum.owner === side
+      ? { kind: 'rebound' as const, anchor: { x: state[gum.target].x, y: state[gum.target].y + 9 } }
+      : null
+  return gum.target === side ? { kind: 'recall' as const } : null
 }
 
-function reboundDrive(): BodyPlan {
+function reboundDrive(fighter: ArcadeFighter, anchor: { x: number; y: number }): BodyPlan {
+  const dx = (anchor.x - fighter.x) * fighter.facing
+  const dy = anchor.y - fighter.y - 9
+  const length = Math.max(1, Math.hypot(dx, dy))
+  const pitch = dx / length
+  const lift = dy / length
   return {
     key: 'nen-rebound-drive',
-    plant: true,
+    plant: fighter.y <= 0,
     blend: 0.04,
     pose: {
-      body: [0.24, 0, 0],
+      body: [0.24 * pitch, 0, 0],
       chest: [0.09, -0.1, 0],
-      head: [-0.18, 0, 0],
+      head: [-0.18 * pitch - 0.22 * lift, 0, 0],
+      leadShoulder: [-0.32 * lift, 0, 0],
       leadHip: [-0.25, 0, 0],
       leadKnee: [0.36, 0, 0],
       rearHip: [0.19, 0, 0],
@@ -165,7 +183,7 @@ function responseKind(
   return projectile !== null ? 'projectile' : 'strike'
 }
 function canResist(fighter: ArcadeFighter): boolean {
-  return !fighter.attack && fighter.y <= 0 && fighter.health > 0 && fighter.hitStun <= 0
+  return !fighter.attack && !fighter.knockdownFrames && fighter.health > 0 && fighter.hitStun <= 0
 }
 
 function continuedNenPose(
@@ -178,4 +196,16 @@ function continuedNenPose(
   const carry = scalePose(context.carry ?? {}, 1 - weight)
   const entry = context.carry ? 0.25 + 0.75 * weight : 0.65 + 0.35 * weight
   return addPoses(standing, carry, scalePose(incoming.pose, incoming.force * entry))
+}
+
+function linkMotion(state: FightState, link: GumLink, side: FightSide) {
+  if (link.motion === 'idle' || link.target.kind === 'projectile') return
+  if (link.motion === 'recall') {
+    if (link.target.kind === 'fighter')
+      return link.target.side === side ? { kind: 'recall' as const } : undefined
+    if (link.target.kind === 'entity') return
+  }
+  if (link.owner !== side) return
+  const anchor = gumTargetPoint(state, link.target)
+  if (anchor) return { kind: 'rebound' as const, anchor }
 }

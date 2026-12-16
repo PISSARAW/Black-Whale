@@ -158,6 +158,8 @@ export interface CombatEvent {
 export interface CombatState {
   /** Reproduce AI decisions and memory in recordings made before sight rules. */
   legacySight?: true
+  legacyTactics?: true
+  tactics?: import('../arena/tactics').Tactics
   player: FighterState
   opponent: FighterState
   clock: number

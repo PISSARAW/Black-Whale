@@ -44,6 +44,7 @@ function privateArenaState(state: CombatState, side: CombatSide): CombatState {
     target.guard = 'torso'
     target.ryuShift = null
   }
+  if (side === 'player') delete view.tactics
   view.lastHatsuBySide = { ...state.lastHatsuBySide, [other]: null }
   target.hatsuPreparation = null
   target.hatsuSequence = null

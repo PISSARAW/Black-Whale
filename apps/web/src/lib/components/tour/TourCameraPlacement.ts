@@ -73,7 +73,7 @@ export function placeThirdPersonCamera(
   camera.up.set(0, 1, 0)
   if (thirdPerson.lockOn === false) camera.rotation.set(0, yaw, 0)
   else camera.lookAt(thirdPerson.target[0], ground + 1.05, thirdPerson.target[1])
-  camera.rotateX(pitch + impulse[1])
+  camera.rotateX((thirdPerson.lockOn === false ? pitch : 0) + impulse[1])
   camera.rotateY(impulse[0])
   camera.rotateZ(roll)
 }

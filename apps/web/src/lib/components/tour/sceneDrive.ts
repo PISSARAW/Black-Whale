@@ -2,6 +2,7 @@ import { walkInput, type walkStep } from '$lib/tour/navigation'
 import type { Vec2 } from '$lib/tour/types'
 
 export interface SceneDrive {
+  onRender?: (camera: import('three').PerspectiveCamera, canvas: HTMLCanvasElement) => void
   fov: number
   sensitivity: number
   steady: boolean

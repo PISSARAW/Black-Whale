@@ -26,9 +26,11 @@
     french?: boolean
   } = $props()
 
+  let startButton: HTMLButtonElement
   let ready = $state(false)
   onMount(() => {
     ready = true
+    requestAnimationFrame(() => startButton?.focus({ preventScroll: true }))
   })
 
   const phaseLabel = $derived.by(() => {
@@ -166,11 +168,20 @@
         </li>
       {/if}
     </ol>
-    <button class="briefing-start" disabled={!ready} onclick={onStart}>{startLabel}</button>
+    <button bind:this={startButton} class="briefing-start" disabled={!ready} onclick={onStart}
+      >{startLabel}</button
+    >
   </div>
 </div>
 
 <style>
+  .briefing-start {
+    position: sticky;
+    bottom: 0;
+    touch-action: manipulation;
+    z-index: 2;
+    min-height: 48px;
+  }
   .trial {
     display: grid;
     gap: 0.3rem;

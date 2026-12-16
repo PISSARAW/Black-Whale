@@ -95,11 +95,12 @@
 
 <div class="arena-menu">
   <div class="menu-shell">
+    {#if !ready}<p role="status">{fr ? 'Chargement des modes…' : 'Loading modes…'}</p>{/if}
     <header class="menu-hero">
       <div class="hero-copy">
         <p class="hero-kicker">Black Whale / Arena</p>
         <h1>{fr ? 'Entre dans' : 'Enter the'} <span>{fr ? 'l’arène.' : 'arena.'}</span></h1>
-        <a class="quick-play" href={$link('/arena?play=1&difficulty=initiate')}>
+        <a class="quick-play" href={$link('/arena?play=1&difficulty=initiate&quick=1')}>
           {fr ? 'Jouer immédiatement' : 'Play now'} <span aria-hidden="true">→</span>
         </a>
         <p class="quick-note">

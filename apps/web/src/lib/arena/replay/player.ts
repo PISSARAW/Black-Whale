@@ -46,10 +46,7 @@ function reconstructReplay(
     onSighting,
   }: { visit?: (frame: ArenaReplayFrame) => void; onSighting?: (sighting: Sighting) => void } = {},
 ) {
-  let state = replay.initialState
-    ? structuredClone(replay.initialState)
-    : initialArenaMatchState(replay.setup, replay.match)
-  if (replay.sightRules !== true) state.legacySight = true
+  let state = opening(replay)
   let actions = {}
   let commandIndex = 0
   const end = Math.max(0, Math.min(replay.ticks, Math.floor(requestedTick)))
@@ -95,4 +92,13 @@ export function eventsFromReplay(replay: ArenaReplay): CombatEvent[] {
     }
   })
   return events
+}
+
+function opening(replay: ArenaReplay) {
+  const state = replay.initialState
+    ? structuredClone(replay.initialState)
+    : initialArenaMatchState(replay.setup, replay.match)
+  if (replay.sightRules !== true) state.legacySight = true
+  if (replay.tacticalRules !== true) state.legacyTactics = true
+  return state
 }

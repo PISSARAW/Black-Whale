@@ -31,6 +31,11 @@ describe('a combat terrain from the Black Whale', () => {
     expect(Math.abs(distance - 24)).toBeLessThanOrEqual(2.5)
   })
 
+  it('puts quick play within one approach of the opponent', () => {
+    const [a, b] = buildCombatTerrain(BANQUET_HALL_ID, true).spawns
+    expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeCloseTo(5)
+  })
+
   it('turns attested furniture into tactical collision and cover', () => {
     const table = terrain.structures.find((structure) => structure.kind === 'table')!
     for (const wall of structureWalls(table)) expect(terrain.walls).toContainEqual(wall)

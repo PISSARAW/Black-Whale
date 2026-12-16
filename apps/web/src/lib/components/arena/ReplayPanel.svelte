@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { t } from '$lib/i18n'
+  import { arenaTrainingFeedback } from '$lib/arena/training'
   import type { ArenaReplay } from '$lib/arena/replay/types'
   import { stateAtTick } from '$lib/arena/replay/player'
   import { projectFrame, type ReplayPerspective } from '$lib/arena/replay/perspective'
@@ -17,6 +19,13 @@
   let perspective = $state<ReplayPerspective>('player')
   let frame = $derived(projectFrame(stateAtTick(replay, tick), perspective))
   let event = $derived(frame.event)
+  const fr = $derived(locale === 'fr')
+  const labels = $derived({
+    reality: fr ? 'Vue complète' : 'Full view',
+    player: fr ? 'Joueur' : 'Player',
+    opponent: fr ? 'Adversaire' : 'Opponent',
+  })
+  const feedback = $derived(event ? arenaTrainingFeedback(event, locale) : null)
   let shareStatus = $state('')
 
   function seek(by: number) {
@@ -36,14 +45,14 @@
 
 <section class="replay-panel" aria-label={locale === 'fr' ? 'Replay du duel' : 'Match replay'}>
   <header>
-    <strong>REPLAY · {(tick / replay.tickRate).toFixed(1)}s</strong>
+    <strong>{fr ? 'REDIFFUSION' : 'REPLAY'} · {(tick / replay.tickRate).toFixed(1)}s</strong>
     <div>
       {#each ['reality', 'player', 'opponent'] as view (view)}
         <button
           class:active={perspective === view}
           onclick={() => (perspective = view as ReplayPerspective)}
         >
-          {view}
+          {labels[view as ReplayPerspective]}
         </button>
       {/each}
     </div>
@@ -68,15 +77,32 @@
   </nav>
   {#if shareStatus}<output aria-live="polite">{shareStatus}</output>{/if}
   <div class="readings">
-    <span>P · {frame.player.aura === null ? '?' : Math.ceil(frame.player.aura)} aura</span>
-    <span>O · {frame.opponent.aura === null ? '?' : Math.ceil(frame.opponent.aura)} aura</span>
+    <span
+      >{labels.player} · {frame.player.aura === null ? '?' : Math.ceil(frame.player.aura)} aura</span
+    >
+    <span
+      >{labels.opponent} · {frame.opponent.aura === null ? '?' : Math.ceil(frame.opponent.aura)} aura</span
+    >
   </div>
   {#if event}
     <p>
-      <b>{event.technique.toUpperCase()}</b> · {event.zone} · {event.impact}
+      <b
+        >{labels[event.attacker]} · {event.technique === 'strike'
+          ? fr
+            ? 'Frappe'
+            : 'Strike'
+          : event.technique.toUpperCase()}</b
+      >
+      · {$t.arena.zone[event.zone]} · {$t.arena.impact[event.impact]}
       {#if event.points > 0}
         · +{event.points}{/if}
     </p>
+    {#if feedback}<p>
+        {fr
+          ? 'Images · préparation / activité / récupération'
+          : 'Frames · startup / active / recovery'} · {feedback.data.startup} / {feedback.data
+          .active} / {feedback.data.recovery}
+      </p>{/if}
   {:else}
     <p>{locale === 'fr' ? 'Aucun échange à cet instant.' : 'No exchange at this moment.'}</p>
   {/if}

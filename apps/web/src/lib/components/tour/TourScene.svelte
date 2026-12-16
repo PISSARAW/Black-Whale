@@ -3358,7 +3358,9 @@
           Boolean(thirdPerson?.lockOn),
           $comfort.snapTurn ? snapStep() : 0,
         )
-        pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, pitch - dy * sensitivity))
+        pitch = thirdPerson?.lockOn
+          ? 0
+          : Math.max(-MAX_PITCH, Math.min(MAX_PITCH, pitch - dy * sensitivity))
         lookPitch = pitch
       }
 
@@ -3393,10 +3395,12 @@
         if (takeWhatIsUnder(pointerIsHeld() ? RETICLE : aimFrom(event.clientX, event.clientY))) {
           return
         }
-        // With the pointer already captured, the click is the cast: the walk is
-        // in first person and the reticle is where the aura goes. Before that,
-        // the first click still has to be the one that takes the pointer.
-        if (castOnClick && aiming && document.pointerLockElement === canvas) {
+        // A locked duel already aims at the rival. The first click can strike.
+        if (
+          castOnClick &&
+          aiming &&
+          (document.pointerLockElement === canvas || (drive && thirdPerson?.lockOn))
+        ) {
           cast()
           return
         }
@@ -4803,6 +4807,7 @@
         if (!apparitions.chain || thirdPerson || authoredCameraDistance) chainHand.visible = false
         updateChainJail()
         if (!gangwayView?.renderLockdown(renderer, scene)) composer.render()
+        if (canvas) drive?.onRender?.(camera, canvas)
         if (canvas?.hasAttribute(TOUR_CAMERA_TRACE_ATTRIBUTE)) {
           const reflected = convertHandsMirror?.trace()
           traceTourCamera(canvas, frame, {
@@ -4872,17 +4877,7 @@
         prepareLandings.frame(currentTierId, frameStarted, standing?.id ?? null)
       }
 
-      /**
-       * The walk only runs while it is on screen.
-       *
-       * The scene sits above a page of prose — the index of rooms, the sources,
-       * the Hatsu bar — and scrolling past it used to leave a first-person
-       * renderer running at sixty frames a second on a canvas nobody was
-       * looking at. `setAnimationLoop` rather than a hand-rolled
-       * `requestAnimationFrame` chain because it is the one three.js can also
-       * hand to a headset, and because stopping it is one call rather than a
-       * cancelled handle and a flag.
-       */
+      // Suspend the three.js animation loop outside the viewport.
       const stopAnimating = animateVisibleScene({
         container,
         renderer,

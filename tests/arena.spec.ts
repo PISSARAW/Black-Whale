@@ -157,6 +157,11 @@ test.describe('Arena playable journey', () => {
     await expect(verdict.locator('#arena-score')).toBeInViewport({ ratio: 1 })
     await expect(rematch).toBeInViewport({ ratio: 1 })
     await expect(verdict.getByText(/Duel notebook/)).toBeVisible()
+    await expect(verdict.getByRole('link', { name: 'Change mode' })).toHaveAttribute(
+      'href',
+      '/arena',
+    )
+    await expect(verdict.locator('.replay-panel')).toBeHidden()
     if (isMobile) await rematch.tap()
     else {
       await expect(rematch).toBeFocused()

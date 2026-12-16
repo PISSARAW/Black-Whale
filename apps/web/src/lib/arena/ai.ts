@@ -1,3 +1,4 @@
+import { investigate, seesAcrossSector } from '../combat/sector'
 import { personality, type Personality } from './personality'
 import { learn, tacticalDecision } from './tactics'
 import { canSeeNen } from '../combat/observation'
@@ -52,7 +53,7 @@ export function advanceArena(
   if (ticked.outcome !== 'playing') return ticked
   const cadence = DIFFICULTY_CADENCE[difficulty]
   const decision = Math.floor(ticked.clock / cadence) !== Math.floor(state.clock / cadence)
-  if (!canTrack(ticked, decision)) return ticked
+  if (!canTrack(ticked, decision)) return searchSector(ticked, decision)
   const combo = fighterId ? continueAiCombo(ticked, fighterId, difficulty) : null
   if (!combo && !decision) return ticked
   const next = combo ?? decide(ticked, { doctrine, cadence, fighterId, ...mind })
@@ -66,7 +67,10 @@ export function advanceArena(
 // Without sight the AI continues its last movement, with no new target or combo.
 function canTrack(state: CombatState, decision: boolean) {
   if (state.legacySight || (!decision && !state.opponent.chain)) return true
-  return lineOfSightClear(state.terrain.walls, state.opponent.position, state.player.position)
+  return (
+    seesAcrossSector(state, 'opponent') &&
+    lineOfSightClear(state.terrain.walls, state.opponent.position, state.player.position)
+  )
 }
 
 interface ArenaDecisionOptions {
@@ -253,4 +257,13 @@ function shouldCastHatsu(state: CombatState, doctrine: OpponentDoctrine, gap: nu
 function openZone(guard: BodyZone | null, turn: number): BodyZone {
   const open = guard ? BODY_ZONES.filter((zone) => zone !== guard) : BODY_ZONES
   return open[turn % open.length]
+}
+
+function searchSector(state: CombatState, decision: boolean) {
+  if (!state.environment.sector || !decision) return state
+  return combatReducer(state, {
+    type: 'MOVE',
+    side: 'opponent',
+    vector: investigate(state) ?? [0, 0],
+  })
 }

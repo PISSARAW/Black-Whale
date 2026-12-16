@@ -177,6 +177,7 @@ export interface CombatState {
   /** `clash`: Arena duels use Clash's Nen economy and exchange factors (combat/clashNen.ts). */
   nenRules?: 'clash'
   environment: {
+    sector?: import('./sector').Sector
     context: ArenaDuelContext
     noise: number
     witnesses: number
@@ -217,6 +218,7 @@ export interface CombatSetup {
 }
 
 export type CombatAction =
+  | { type: 'SECTOR'; side: 'player'; kind: import('./sector').Interaction }
   | { type: 'TICK'; dt: number }
   | { type: 'SYNC_POSITION'; side: CombatSide; position: Vec2 }
   | { type: 'FACE'; side: CombatSide; heading: number }

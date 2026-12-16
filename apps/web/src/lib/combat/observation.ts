@@ -1,3 +1,4 @@
+import { seesAcrossSector } from './sector'
 import { readAura } from './perception'
 import { lineOfSightClear } from './resolve'
 import { otherSide, type CombatSide, type CombatState } from './types'
@@ -6,6 +7,7 @@ export function canSeeNen(state: CombatState, side: CombatSide) {
   const observer = state[side]
   const target = state[otherSide(side)]
   return (
+    seesAcrossSector(state, side) &&
     !readAura(observer, target).concealed &&
     lineOfSightClear(state.terrain.walls, observer.position, target.position)
   )

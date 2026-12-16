@@ -42,6 +42,8 @@ export {
   ZETSU_RECOVERY,
 } from './fighter'
 import { advancePersistentNenEffects } from './effects'
+import { interact } from './sector'
+import { sectorWalls } from './sectorGeometry'
 import { advanceEnvironment, reactEnvironment } from './environment'
 import { bufferFightingMove, prepareFightingMove, releaseBufferedMove } from './fightingMove'
 import { fightingHatsuAction } from './fightingHatsu'
@@ -61,6 +63,7 @@ export function combatReducer(state: CombatState, action: CombatAction): CombatS
       ? bufferFightingMove(state, action)
       : prepareFightingMove(state, action)
   if (state.hitstop > 0) return state
+  if (action.type === 'SECTOR') return interact(state, action.kind)
   state = releaseCoveredWounds(state, action)
   if (action.type === 'SYNC_POSITION')
     return replace(state, action.side, syncPosition(state[action.side], action.position))
@@ -111,7 +114,7 @@ export function combatReducer(state: CombatState, action: CombatAction): CombatS
     return replace(state, action.side, feint(state[action.side], action.zone))
   if (action.type === 'PREPARE_STRIKE') return prepareStrike(state, action.side, action.zone)
   if (action.type === 'FIGHTING_MOVE') {
-    if (isBlinkyUtilityMove(action)) return resolveFightingBlinky(state, action)
+    if (isBlinkyUtilityMove(action)) return sceneryMove(state, action)
     if (isSkillHunterMove(action)) return resolveFightingSkillHunter(state, action)
     const hatsu = fightingHatsuAction(state, action)
     if (!hatsu) {
@@ -185,4 +188,11 @@ function tick(state: CombatState, dt: number): CombatState {
     ),
     dt,
   )
+}
+
+function sceneryMove(state: CombatState, action: Extract<CombatAction, { type: 'FIGHTING_MOVE' }>) {
+  if (action.targetObject && state.environment.sector?.broken.includes(action.targetObject.id))
+    return state
+  const next = resolveFightingBlinky(state, action)
+  return next.physicalObjects === state.physicalObjects ? next : sectorWalls(next)
 }

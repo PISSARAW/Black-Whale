@@ -23,7 +23,9 @@ export function projectArenaSectorIntoTour(
   world: TourWorld,
   snapshot: ArenaSectorSnapshot | null,
 ): TourWorld {
-  if (!snapshot || Object.keys(snapshot.physicalObjects).length === 0) return world
+  if (!snapshot) return world
+  const broken = snapshot.scenery?.broken ?? []
+  if (!broken.length && !Object.keys(snapshot.physicalObjects).length) return world
   const solids = { ...world.solids }
   for (const object of Object.values(snapshot.physicalObjects)) {
     const previous = solids[object.id] ?? {}
@@ -31,19 +33,24 @@ export function projectArenaSectorIntoTour(
       ? { gone: true, ...previous }
       : { at: object.position, gone: false, ...previous }
   }
+  for (const id of broken) solids[id] = { ...solids[id], gone: true }
   return { ...world, solids }
 }
 
 /** One shared reading for the Tour entry card and Arena's pre-fight briefing. */
 export function arenaSectorSituation(snapshot: ArenaSectorSnapshot): ArenaSectorSituation {
   const objects = Object.values(snapshot.physicalObjects)
-  const phase = sectorPhase(snapshot, objects.length)
+  const changedObjects = new Set([
+    ...Object.keys(snapshot.physicalObjects),
+    ...(snapshot.scenery?.broken ?? []),
+  ]).size
+  const phase = sectorPhase(snapshot, changedObjects)
   return {
     phase,
     fights: snapshot.fights,
     witnesses: snapshot.witnesses,
     securityAlert: snapshot.securityAlert,
-    changedObjects: objects.length,
+    changedObjects,
     storedObjects: objects.filter((object) => object.storedBy !== null).length,
     parcelStage: snapshot.simulation.activities[TIER5_PARCEL_ACTIVITY]?.stage ?? 'UNNOTICED',
     objective: objectiveFor(phase),

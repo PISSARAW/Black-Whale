@@ -2,6 +2,7 @@ import { parseReplay, serializeReplay } from './codec'
 import type { ArenaReplay } from './types'
 import { arenaReplayIsReadable } from './reading'
 import { fullFightReading } from '../../fighting/readingLimit'
+import { HOLD, sectorWalls } from '../../combat/sectorGeometry'
 import { buildCombatTerrain } from '../terrain'
 
 export const MAX_REPLAY_URL_BYTES = 100_000
@@ -36,6 +37,7 @@ export function replayFromUrl(value: string, reading = fullFightReading): ArenaR
 function encodeReplay(replay: ArenaReplay): string {
   const compact = serializeReplay({
     ...replay,
+    initialState: compactSector(replay.initialState),
     setup: { ...replay.setup, terrain: { id: replay.setup.terrain.id } },
   } as ArenaReplay)
   const bytes = new TextEncoder().encode(compact)
@@ -55,5 +57,23 @@ function decodeReplay(encoded: string): ArenaReplay {
   ) as ArenaReplay
   const terrain = buildCombatTerrain(compact.setup.terrain.id)
   compact.setup.terrain = { id: terrain.id, footprint: terrain.footprint, walls: terrain.walls }
+  const initial = compact.initialState
+  if (initial?.environment.sector && terrain.id === HOLD) {
+    initial.environment.sector.cargo = terrain.walls.filter((w) =>
+      w.structureId?.startsWith(HOLD + '-crate-'),
+    )
+    compact.initialState = sectorWalls({ ...initial, terrain: compact.setup.terrain })
+  }
   return parseReplay(serializeReplay(compact))
+}
+
+// Cargo faces and boundary walls are already in the ship plan. Only send the changes.
+function compactSector(state: ArenaReplay['initialState']) {
+  const sector = state?.environment.sector
+  if (!state || !sector || state.terrain.id !== HOLD) return state
+  return {
+    ...state,
+    terrain: { ...state.terrain, walls: [] },
+    environment: { ...state.environment, sector: { ...sector, cargo: [] } },
+  }
 }

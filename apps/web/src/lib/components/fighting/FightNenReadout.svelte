@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { nenTransferReadout } from '$lib/fighting/nenTransferReadout'
   import FightNenPerception from './FightNenPerception.svelte'
   import { enDescription } from '$lib/fighting/en/presentation'
   import { activeEnRadius } from '$lib/fighting/en/access'
@@ -16,6 +17,7 @@
   $: own = side === viewer && !state.spectatorView
   $: inspect = own || (!state.spectatorView && gyoSight(state[viewer]))
   $: fighter = state[side]
+  $: transfer = own ? nenTransferReadout(fighter, language) : null
   $: enText = enDescription(fighter, language)
   $: radius = activeEnRadius(fighter)
   $: contacts = enContacts(state, side)
@@ -69,6 +71,11 @@
         ? 'Aura non inspectée · Gyo pour lire sa répartition'
         : 'Aura not inspected · Gyo reads its allocation'}</small
     >{/if}
+  {#if transfer}
+    <span class="transfer">
+      {transfer.label} · {transfer.current} % → {transfer.target} % · {transfer.time}
+    </span>
+  {/if}
   {#if own}<FightNenPerception {state} {side} {language} />{/if}
   {#if detailed && inspect}
     <div class="efficiencies">
@@ -92,6 +99,10 @@
     display: grid;
     gap: 0.25rem;
     color: #b9d9e5;
+  }
+  .transfer {
+    color: #f4d18c;
+    font-variant-numeric: tabular-nums;
   }
   .efficiencies {
     display: flex;

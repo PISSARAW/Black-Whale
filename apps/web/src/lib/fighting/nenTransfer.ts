@@ -76,11 +76,20 @@ export function requestNenTransfer(
 ): ArcadeFighter {
   request = { ...request, shares: normaliseShares(request.shares) }
   const held = fighter.nenTransfer
-  if (held?.zone === request.zone && Boolean(held.ko) === Boolean(request.ko)) return fighter
+  if (
+    held?.zone === request.zone &&
+    Boolean(held.ko) === Boolean(request.ko) &&
+    sameAllocation(held.to, request.shares)
+  )
+    return fighter
   const from = currentAuraShares(fighter)
   const nen = { ...fighter.nen, mode: 'ren' as const, ken: false, ko: null }
-  if (!from || ZONES.every((z) => Math.abs(from[z] - request.shares[z]) < 0.001))
-    return { ...fighter, nen: { ...nen, ryu: request.shares }, nenTransfer: undefined }
+  if (!from || sameAllocation(from, request.shares))
+    return {
+      ...fighter,
+      nen: { ...nen, ryu: request.shares, ko: request.ko ? request.zone : null },
+      nenTransfer: undefined,
+    }
   return {
     ...fighter,
     nen: { ...nen, ryu: from },
@@ -108,7 +117,11 @@ export function advanceNenTransfer(fighter: ArcadeFighter, dt: number): ArcadeFi
   const finishedKo = age === transfer.duration && transfer.ko
   return {
     ...fighter,
-    nen: { ...fighter.nen, ryu: finishedKo ? {} : shares, ko: finishedKo ? transfer.zone : null },
+    nen: {
+      ...fighter.nen,
+      ryu: finishedKo ? { [transfer.zone]: 1 } : shares,
+      ko: finishedKo ? transfer.zone : null,
+    },
     lastAuraShares: shares,
     nenTransfer: age === transfer.duration ? undefined : { ...transfer, age },
   }
@@ -129,12 +142,17 @@ export function prepareDefensiveKo(
   after: ArcadeFighter,
   zone: FightNenZone,
 ) {
-  if (!before.nen.ko || before.nen.ko === zone) return after
+  if (before.nen.ko === zone) return after
+  if (!before.nen.ko && !before.nenTransfer) return after
   const shares = Object.fromEntries(ZONES.map((z) => [z, Number(z === zone)])) as Shares
   return requestNenTransfer(
-    { ...after, nen: { ...after.nen, ko: before.nen.ko } },
+    { ...after, nen: { ...after.nen, ko: before.nen.ko, ryu: before.nen.ryu } },
     { zone, shares, ko: true },
   )
+}
+
+function sameAllocation(a: Shares, b: Shares): boolean {
+  return ZONES.every((zone) => Math.abs(a[zone] - b[zone]) < 0.001)
 }
 
 function normaliseShares(shares: Shares): Shares {

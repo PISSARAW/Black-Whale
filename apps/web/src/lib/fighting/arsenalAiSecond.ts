@@ -1,3 +1,4 @@
+import { declinedOffer } from './missionDecisions'
 import { preparedControlBusy } from './preparationActions'
 import { predatorAiSlots } from './predatorAi'
 import { voconteAiSlots } from './vocontePresentation'
@@ -24,7 +25,7 @@ export const SECOND_ARSENAL_AI = {
   cluck: ({ state }) =>
     controlledEntities(state, 'opponent', 'cluck').length ? [] : ['neutralSpecial'],
   beyond: () => [], // The ordinary martial plan supplies its moves.
-  longhi: () => ['neutralSpecial'],
+  longhi: ({ state }) => (declinedOffer(state) ? [] : ['neutralSpecial']),
   musse: ({ state, gap }) =>
     gap <= 6 && !state.opponent.secretWindow
       ? ['neutralSpecial']

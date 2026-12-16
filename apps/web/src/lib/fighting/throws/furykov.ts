@@ -42,13 +42,13 @@ export const FURYKOV_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.85, 0, 0],
           rearKnee: [0.6, 0, 0],
         },
-        path: [0.12, 2.1, 0.14],
+        path: [0.12, 1.5, 0.14],
       },
       {
         at: 0.58,
         attacker: TURN,
         victim: { ...THROW_LAND, body: [-1.18, 0.35, 0.1] },
-        path: [0.86, 2.8, -0.1],
+        path: [0.86, 2.2, -0.1],
       },
       {
         at: 0.8,
@@ -95,13 +95,13 @@ export const FURYKOV_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.85, 0, 0],
           rearKnee: [0.6, 0, 0],
         },
-        path: [-0.08, 3.6, 0.23],
+        path: [-0.08, 2.6, 0.23],
       },
       {
         at: 0.4,
         attacker: { ...TURN, body: [0.18, -0.48, 0.05], leadWrist: [0.15, 0.5, 0] },
         victim: { ...THROW_CAPTURE, body: [-0.95, -0.35, 0.1] },
-        path: [0.25, 4.7, 0.04],
+        path: [0.25, 3.8, 0.04],
       },
       {
         at: 0.49,
@@ -112,7 +112,7 @@ export const FURYKOV_THROWS: readonly ThrowPerformance[] = [
           rearElbow: [-0.3, 0, 0],
         },
         victim: { ...THROW_LAND, body: [-1.35, -0.55, 0.1] },
-        path: [0.68, 5.2, -0.2],
+        path: [0.68, 4.35, -0.2],
       },
       {
         at: 0.8,

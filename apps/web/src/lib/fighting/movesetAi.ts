@@ -1,3 +1,4 @@
+import { declinedOffer } from './missionDecisions'
 import { encounterChoices } from './encounterDecisions'
 import { probeFollowUp } from './opponentFootwork'
 import { behaviorPlan } from './opponentBehavior'
@@ -7,7 +8,7 @@ import { counterplayAttackSlots } from './styleCounterAttack'
 import { arsenalAttackSlots } from './arsenalAi'
 import { canUseMovesetMove, moveForSlot, movesetFor } from './movesets'
 import type { FighterMove } from './movesetTypes'
-import type { FightState } from './types'
+import type { FightState, MoveSlot } from './types'
 
 function plannedSlots(state: FightState, roll: number, gap: number) {
   const personal = encounterChoices(state, gap)
@@ -23,7 +24,15 @@ function plannedSlots(state: FightState, roll: number, gap: number) {
     ...plan.prefer,
     ...arsenalAttackSlots({ state, roll, gap }),
   ]
-  return { slots, conserve: plan.conserve }
+  return {
+    slots: respectRefusal(state, slots),
+    conserve: plan.conserve,
+  }
+}
+
+function respectRefusal(state: FightState, slots: MoveSlot[]) {
+  // A generic behavior or follow-up can also propose the contract.
+  return declinedOffer(state) ? slots.filter((slot) => slot !== 'neutralSpecial') : slots
 }
 
 /** Plans propose commands; the same admission rules as human input decide what can run. */

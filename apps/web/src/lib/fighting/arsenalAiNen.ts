@@ -1,3 +1,5 @@
+import { proposedTerms } from './missionDecisions'
+import { MOONLIGHT_MOVE } from './moonlightContract'
 import { LYNCH_MOVE, type LynchQuestionId } from './lynchTypes'
 import { preparePhysicalFocus } from './nenFocusCommand'
 import { applyAuraContext, KO_COST, setIn } from './nen'
@@ -33,6 +35,7 @@ export function performOpponentArsenalMove(
     kind: move.kind,
     variant: move.variant,
     moveId: move.id,
+    moonlightClause: move.id === MOONLIGHT_MOVE ? proposedTerms(state) : undefined,
     lynchQuestion: move.id === LYNCH_MOVE ? nextQuestion(state.opponent) : undefined,
     auraCharged: charged,
   })

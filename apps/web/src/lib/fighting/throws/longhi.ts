@@ -44,14 +44,14 @@ export const LONGHI_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.85, 0, 0],
           rearKnee: [0.6, 0, 0],
         },
-        path: [0.12, 1.7, 0.14],
+        path: [0.12, 0.85, 0.14],
         actorPath: [2.4, 0, -0.16],
       },
       {
         at: 0.58,
         attacker: TURN,
         victim: { ...THROW_LAND, body: [-1.18, 0.455, 0.1] },
-        path: [0.86, 2.6, -0.1],
+        path: [0.86, 1.5, -0.1],
         actorPath: [1.2, 0, 0.1],
       },
       {
@@ -100,7 +100,7 @@ export const LONGHI_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.85, 0, 0],
           rearKnee: [0.6, 0, 0],
         },
-        path: [-0.08, 3.9, 0.23],
+        path: [-0.08, 2.4, 0.23],
         actorPath: [2.4, 0, -0.16],
       },
       {
@@ -112,7 +112,7 @@ export const LONGHI_THROWS: readonly ThrowPerformance[] = [
           rearElbow: [-0.35, 0, 0],
         },
         victim: { ...THROW_LAND, body: [-1.35, -0.445, 0.1] },
-        path: [0.68, 6.6, -0.2],
+        path: [0.68, 3.65, -0.2],
         actorPath: [1.2, 0, 0.1],
       },
       {

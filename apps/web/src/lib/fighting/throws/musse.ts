@@ -42,14 +42,14 @@ export const MUSSE_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.85, 0, 0],
           rearKnee: [0.6, 0, 0],
         },
-        path: [0.12, 2.2, 0.14],
+        path: [0.12, 1.35, 0.14],
         actorPath: [2.8, 0, 0.18],
       },
       {
         at: 0.58,
         attacker: TURN,
         victim: { ...THROW_LAND, body: [-1.18, 0.49, 0.1] },
-        path: [0.86, 2.9, -0.1],
+        path: [0.86, 2.15, -0.1],
         actorPath: [1.1, 0, -0.1],
       },
       {
@@ -97,7 +97,7 @@ export const MUSSE_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.85, 0, 0],
           rearKnee: [0.6, 0, 0],
         },
-        path: [-0.08, 4.8, 0.23],
+        path: [-0.08, 3.1, 0.23],
         actorPath: [2.8, 0, 0.18],
       },
       {
@@ -111,7 +111,7 @@ export const MUSSE_THROWS: readonly ThrowPerformance[] = [
           rearElbow: [-0.3, 0, 0],
         },
         victim: { ...THROW_LAND, body: [-1.35, -0.41, 0.1] },
-        path: [0.68, 7.2, -0.2],
+        path: [0.68, 4.35, -0.2],
         actorPath: [1.1, 0, -0.1],
       },
       {

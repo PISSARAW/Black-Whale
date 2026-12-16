@@ -6,6 +6,11 @@ import type { FightSituation } from './fightSituationalExpressions'
 // The endpoints of every lunge and the length of the punish window stay fixed.
 type Timing = { drive: number; miss: number }
 const choices: Partial<Record<FighterId, (f: ArcadeFighter) => Timing | undefined>> = {
+  furykov: (f) => (f.ryuWindow > 0 ? { drive: 1.28, miss: -0.65 } : undefined),
+  cluck: (f) => (f.motion?.heldDirection === f.facing ? { drive: 0.68, miss: -1.12 } : undefined),
+  beyond: (f) => (f.nen.mode === 'ren' ? { drive: 1.15, miss: 0.95 } : undefined),
+  longhi: (f) => (f.ryuWindow > 0 ? { drive: 1.42, miss: -0.74 } : undefined),
+  musse: (f) => (f.ryuWindow > 0 ? { drive: 0.86, miss: -1.25 } : undefined),
   mizaistom: (f) => (f.guardFrames > 0 || f.ryuWindow > 0 ? { drive: 1.35, miss: 0 } : undefined),
   rihan: (f) =>
     f.predator?.watching && !f.predator.sealFrames ? { drive: 1.18, miss: -1.2 } : undefined,
@@ -31,11 +36,25 @@ export function encounterExpression(f: ArcadeFighter): FightSituation | undefine
 function defensiveExpression(f: ArcadeFighter): FightSituation | undefined {
   if (f.id === 'bill' && f.blocking && f.blockStun > 0) return 'determination'
   if (f.id === 'rihan' && f.pose === 'walk') return 'vigilance'
+  if (f.id === 'cluck' && f.blockStun > 0) return 'determination'
+  if (f.pose === 'walk') return WALK[f.id]
   return undefined
+}
+const WALK: Partial<Record<FighterId, FightSituation>> = {
+  beyond: 'confidence',
+  longhi: 'vigilance',
+  musse: 'vigilance',
+  furykov: 'vigilance',
+  cluck: 'determination',
 }
 
 type Accent = { push: number; pitch: number; rays: number }
 const CONTACTS: Partial<Record<FighterId, Accent>> = {
+  furykov: { push: 0.71, pitch: 14, rays: -2 },
+  cluck: { push: 0.98, pitch: 7, rays: 1 },
+  beyond: { push: 1.22, pitch: -16, rays: 2 },
+  longhi: { push: 0.65, pitch: 3, rays: -1 },
+  musse: { push: 0.78, pitch: -4, rays: -2 },
   mizaistom: { push: 0.68, pitch: 9, rays: -2 },
   rihan: { push: 0.74, pitch: 5, rays: -1 },
   camilla: { push: 0.87, pitch: 13, rays: -2 },

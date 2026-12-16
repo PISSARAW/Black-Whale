@@ -12,6 +12,8 @@ export type CommandAnimation =
   | 'ten'
   | 'ren'
   | 'zetsu'
+  | 'en'
+  | 'shu'
   | 'gyo'
   | 'in'
   | 'ken'
@@ -50,11 +52,11 @@ function auraCommand(action: NenTechniqueAction): ArenaCommand | null {
 
 function techniqueCommand(action: NenTechniqueAction): ArenaCommand | null {
   if (action.type === 'EN')
-    return { action: { type: 'EN', side: 'player', radius: action.radius }, animation: 'gyo' }
+    return { action: { type: 'EN', side: 'player', radius: action.radius }, animation: 'en' }
   if (action.type === 'SHU')
     return {
       action: { type: 'SHU', side: 'player', objectId: action.objectId, on: action.on },
-      animation: 'hatsu',
+      animation: 'shu',
     }
   if (action.type === 'KO' && action.zone)
     return { action: { type: 'KO', side: 'player', zone: koZone(action.zone) }, animation: 'ko' }
@@ -95,4 +97,17 @@ export function commandLabel(
   if (animation === 'ryu-up') return `Ryu · ${Math.round(attackShare * 100)}% ATK`
   if (animation === 'ryu-down') return `Ryu · ${Math.round(100 - attackShare * 100)}% DEF`
   return animation.toUpperCase()
+}
+
+export function shuCommand(current: string | null, aimed: string | null): ArenaCommand | null {
+  const objectId = current ?? aimed
+  if (!objectId) return null
+  return { action: { type: 'SHU', side: 'player', objectId, on: !current }, animation: 'shu' }
+}
+
+export function enCommand(radius: number | null): ArenaCommand {
+  return {
+    action: { type: 'EN', side: 'player', radius: radius === null ? 8 : null },
+    animation: 'en',
+  }
 }

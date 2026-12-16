@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/i18n'
+  import { locale, t } from '$lib/i18n'
   import type { BodyZone, FighterState } from '$lib/combat/types'
-  import type { ArenaCommand } from '$lib/arena/nenCommands'
+  import { enCommand, shuCommand, type ArenaCommand } from '$lib/arena/nenCommands'
   import { dockTechniqueCommand, nenDockButtons } from '$lib/arena/nenDock'
 
   /**
@@ -11,6 +11,7 @@
   interface Props {
     player: FighterState
     aimed: BodyZone
+    objectId: string | null
     ryuOpen: boolean
     hatsuName: string
     onActive: boolean
@@ -24,6 +25,7 @@
   let {
     player,
     aimed,
+    objectId,
     ryuOpen,
     hatsuName,
     onActive,
@@ -34,6 +36,7 @@
     onHatsu,
   }: Props = $props()
 
+  const shu = $derived(shuCommand(player.shuObjectId, objectId))
   let techniques = $derived(nenDockButtons(player))
 </script>
 
@@ -72,6 +75,29 @@
     aria-pressed={onActive}
     onclick={onOn}><kbd>G</kbd><span>On</span></button
   >
+  <button
+    type="button"
+    class="technique"
+    data-arena-nen="en"
+    aria-pressed={player.en !== null}
+    class:active={player.en !== null}
+    disabled={player.mode === 'zetsu'}
+    onclick={() => onCommand(enCommand(player.en))}><span>En</span></button
+  >
+  <button
+    type="button"
+    class="technique"
+    data-arena-nen="shu"
+    aria-pressed={!!player.shuObjectId}
+    class:active={!!player.shuObjectId}
+    disabled={!shu || player.mode === 'zetsu'}
+    title={shu
+      ? 'Shu'
+      : $locale === 'fr'
+        ? 'Vise un objet pour utiliser Shu'
+        : 'Aim at an object to use Shu'}
+    onclick={() => shu && onCommand(shu)}><span>Shu</span></button
+  >
   <button type="button" class:active={ryuOpen} aria-expanded={ryuOpen} onclick={onRyu}
     ><kbd>1–4</kbd><span>Ryu · {Math.round(player.attackShare * 100)}%</span></button
   >
@@ -82,8 +108,16 @@
 
 <style>
   .arena-action-dock {
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 0.3rem;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  }
+  .arena-action-dock button.hatsu-action {
+    grid-column: span 2;
+  }
+  .technique:disabled {
+    opacity: 0.55;
+  }
+  .arena-action-dock button {
+    min-width: 0;
   }
 
   .hold-guard {
@@ -109,9 +143,9 @@
     color: #c9c1ec;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 335px) {
     .arena-action-dock {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
     }
   }
 </style>

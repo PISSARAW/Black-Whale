@@ -35,6 +35,7 @@ describe('tactical audio events', () => {
     const state = activeStrike(activeStrike(duel(), 'player'), 'opponent')
     const traded = resolveMeleePair(state)
     const contacts = fightSoundEvents(state, traded).filter(({ kind }) => kind === 'impact')
+    expect(contacts.map((event) => event.contactGain)).toEqual([1 / Math.sqrt(2), 1 / Math.sqrt(2)])
     expect(contacts).toEqual([
       expect.objectContaining({ side: 'player', moveId: 'kurapika:standingLight' }),
       expect.objectContaining({ side: 'opponent', moveId: 'chrollo:standingLight' }),
@@ -51,7 +52,9 @@ describe('tactical audio events', () => {
       frame: first.frame + 2,
       impact: { ...first.impact!, sequence: first.impact!.sequence + 1 },
     })
-    expect(fightSoundEvents(state, later).filter(({ kind }) => kind === 'impact')).toHaveLength(2)
+    const separate = fightSoundEvents(state, later).filter(({ kind }) => kind === 'impact')
+    expect(separate.map((event) => event.delay)).toEqual([0, 2 / 60])
+    expect(separate.every((event) => event.contactGain === undefined)).toBe(true)
     expect(fightSoundEvents(first, later).filter(({ kind }) => kind === 'impact')).toHaveLength(1)
     expect(fightSoundEvents(later, later)).toEqual([])
     const stale = { ...later, frame: later.frame + 60 }
@@ -81,6 +84,10 @@ describe('tactical audio events', () => {
     const hit = resolveMeleePair(state).impact!
     const cue = { kind: 'impact' as const, x: 50, impact: hit }
     const parry = fightCueMix({ ...cue, impact: { ...hit, parried: true } })
+    expect(fightCueMix({ ...cue, impact: { ...hit, punish: true } }).priority).toBe(parry.priority)
+    expect(fightCueMix({ ...cue, impact: { ...hit, avoided: true } }).priority).toBeLessThan(
+      fightCueMix(cue).priority,
+    )
     expect(parry.priority).toBeGreaterThan(fightCueMix(cue).priority)
     expect(fightCueMix({ kind: 'burst', x: 50 }).priority).toBe(parry.priority)
     expect(fightCueMix({ kind: 'step', x: 50 })).toEqual({ channel: 'movement', priority: 0 })

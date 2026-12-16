@@ -171,3 +171,119 @@ describe('shared impact punctuation', () => {
     expect(Math.abs(counter.tilt)).toBeGreaterThan(Math.abs(plain.tilt))
   })
 })
+
+function impactFixture(facing: 1 | -1 = 1) {
+  const state = createFightState('bill', 'gel')
+  state.phase = 'fighting'
+  state.player.facing = facing
+  const scene = new THREE.Scene()
+  const settings = defaultFightComfort()
+  const effect = createFightImpactScene({
+    THREE,
+    scene,
+    initial: state,
+    comfort: () => settings,
+    geometry: (made) => made,
+    glow: (color) => new THREE.MeshBasicMaterial({ color }),
+  })
+  state.frame = 12
+  state.impact = impact({ position: { x: 50, y: 8, z: 0.25 } })
+  return { effect, scene, state, settings }
+}
+
+function sampleBurst(hz: number) {
+  const { scene, state, effect } = impactFixture()
+  effect.emit(state, 0)
+  for (let i = 0; i <= hz / 5; i++) effect.animate((i * 1000) / hz)
+  effect.animate(200)
+  return scene.children.map((mesh) => [...mesh.position.toArray(), mesh.scale.x])
+}
+
+describe('contact playback across devices', () => {
+  it('keeps ballistic trajectories identical at 30, 60 and 120 Hz and repeated timestamps', () => {
+    const expected = sampleBurst(60)
+    expect(expected.length).toBeGreaterThan(10)
+    expect(sampleBurst(30)).toEqual(expected)
+    expect(sampleBurst(120)).toEqual(expected)
+  })
+  it.each([1, -1] as const)(
+    'directs the fan along facing %i and reverses it on guard',
+    (facing) => {
+      const { scene, state, effect } = impactFixture(facing)
+      function travel(blocked: boolean) {
+        state.impact = impact({
+          blocked,
+          sequence: blocked ? 2 : 1,
+          position: { x: 50, y: 8, z: 0.25 },
+        })
+        effect.emit(state, 0)
+        effect.animate(100)
+        const rays = scene.children.filter((m) => m.name === 'fight-contact-ray')
+        const shift = rays.reduce((sum, m) => sum + m.position.x, 0)
+        effect.animate(400)
+        return shift
+      }
+      expect(travel(false) * facing).toBeGreaterThan(0)
+      expect(travel(true) * facing).toBeLessThan(0)
+    },
+  )
+  it('suppresses flashes, including clashes, and cancels existing particles', () => {
+    const { scene, state, effect, settings } = impactFixture()
+    effect.emit(state, 0)
+    expect(scene.children.length).toBeGreaterThan(0)
+    settings.flashes = false
+    effect.animate(10)
+    expect(scene.children).toHaveLength(0)
+    state.impact = impact({ sequence: 2, parried: true })
+    state.attackClash = {
+      sequence: 1,
+      winner: null,
+      playerRen: 1,
+      opponentRen: 1,
+      frame: 12,
+      position: { x: 50, y: 8 },
+    }
+    effect.emit(state, 20)
+    settings.flashes = true
+    effect.emit(state, 30)
+    expect(scene.children).toHaveLength(0)
+  })
+  it('clears particles on seek and accepts reused sequence numbers in a new round', () => {
+    const { scene, state, effect } = impactFixture()
+    effect.emit(state, 0)
+    effect.emit({ ...state, frame: 3, impact: impact({ sequence: 4 }) }, 20)
+    expect(scene.children).toHaveLength(0)
+    effect.emit({ ...state, frame: 4, roundNumber: 2, impact: impact({ sequence: 4 }) }, 30)
+    expect(scene.children.length).toBeGreaterThan(0)
+  })
+  it('allows a counter to supersede a normal hit but never adds both shakes', () => {
+    const { state, effect } = impactFixture()
+    const camera = new THREE.PerspectiveCamera()
+    effect.emit(state, 0)
+    effect.shake(camera, 0)
+    const ordinary = camera.position.y
+    camera.position.set(0, 0, 0)
+    state.impact = impact({ kind: 'light', counterHit: true, sequence: 2 })
+    effect.emit(state, 0)
+    effect.shake(camera, 0)
+    expect(camera.position.y).toBeGreaterThan(0)
+    expect(camera.position.y).toBeLessThan(ordinary)
+  })
+  it('does not carry a previous impact into the next startup', () => {
+    const { state } = impactFixture()
+    state.player.attack = {
+      kind: 'light',
+      frame: 1,
+      impacted: false,
+      confirmedHit: false,
+      auraCharged: false,
+      concealed: false,
+      hatsuSource: null,
+      projectileSpawned: false,
+      reversal: false,
+    }
+    expect(strikeCameraAccent(state, 'player')).toEqual(
+      strikeCameraAccent({ ...state, impact: null }, 'player'),
+    )
+  })
+})

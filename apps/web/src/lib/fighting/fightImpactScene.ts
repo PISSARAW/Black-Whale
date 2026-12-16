@@ -1,3 +1,4 @@
+import { FIGHT_FPS } from './fightClock'
 import type * as Three from 'three'
 import { comfortableImpact, type FightComfort } from './fightComfort'
 import { createCombatImpactShake } from './combatImpactShake'
@@ -39,6 +40,7 @@ export function createFightImpactScene(options: {
   }
   const sparks: Array<{
     mesh: Three.Mesh
+    origin: Three.Vector3
     velocity: Three.Vector3
     born: number
     size: number
@@ -47,10 +49,29 @@ export function createFightImpactScene(options: {
   let last = options.initial.impact?.sequence ?? 0
   let lastClash = options.initial.attackClash?.sequence ?? 0
   const shake = createCombatImpactShake()
+  let frame = options.initial.frame
+  let round = options.initial.roundNumber
+  function clearParticles() {
+    for (const spark of sparks) scene.remove(spark.mesh)
+    sparks.length = 0
+  }
+  function observe(state: FightState) {
+    const changed = round !== state.roundNumber
+    const rewind = !changed && state.frame < frame
+    if (changed || rewind) {
+      clearParticles()
+      last = rewind ? (state.impact?.sequence ?? 0) : 0
+      lastClash = rewind ? (state.attackClash?.sequence ?? 0) : 0
+    }
+    round = state.roundNumber
+    frame = state.frame
+    shake.observe(state)
+  }
   function emitClash(state: FightState, now: number) {
     const clash = state.attackClash
     if (clash && clash.sequence !== lastClash) {
       lastClash = clash.sequence
+      if (!comfort().flashes) return
       const origin = new THREE.Vector3(
         fightWorldX(clash.position.x),
         fightWorldY(clash.position.y),
@@ -63,6 +84,7 @@ export function createFightImpactScene(options: {
         mesh.position.copy(origin)
         scene.add(mesh)
         sparks.push({
+          origin,
           mesh,
           velocity: new THREE.Vector3(),
           born: now,
@@ -76,6 +98,7 @@ export function createFightImpactScene(options: {
     origin: Three.Vector3
     now: number
     style: keyof typeof materials
+    facing: number
     punctuation: ReturnType<typeof fightImpactPunctuation>
     profile: ReturnType<typeof comfortableImpact>
   }) {
@@ -86,6 +109,7 @@ export function createFightImpactScene(options: {
       mesh.position.copy(origin)
       scene.add(mesh)
       sparks.push({
+        origin,
         mesh,
         velocity: new THREE.Vector3(),
         born: now,
@@ -95,13 +119,15 @@ export function createFightImpactScene(options: {
     }
     for (let i = 0; i < punctuation.rays; i++) {
       const spread = punctuation.rays <= 1 ? 0 : i / (punctuation.rays - 1) - 0.5
-      const angle = spread * Math.PI * 1.15 + (punctuation.direction < 0 ? Math.PI : 0)
+      const angle =
+        spread * Math.PI * 1.15 + (punctuation.direction * options.facing < 0 ? Math.PI : 0)
       const mesh = new THREE.Mesh(shapes.ray, materials[style])
       mesh.name = 'fight-contact-ray'
       mesh.rotation.z = angle
       mesh.position.copy(origin)
       scene.add(mesh)
       sparks.push({
+        origin,
         mesh,
         velocity: new THREE.Vector3(
           Math.cos(angle) * profile.sparkSpeed * 0.72,
@@ -116,23 +142,27 @@ export function createFightImpactScene(options: {
   }
   return {
     emit(state: FightState, now: number) {
-      shake.observe(state)
+      observe(state)
       emitClash(state, now)
       const impact = state.impact
       if (!impact || impact.sequence === last) return
       last = impact.sequence
       const style = fightContactStyle(impact)
       if (style === 'evaded') return
+      const { id, facing, attack } = state[impact.attacker]
+      const moveId = attack?.moveId
       const profile = comfortableImpact({
         impact,
-        attacker: state[impact.attacker].id,
-        moveId: state[impact.attacker].attack?.moveId,
+        attacker: id,
+        moveId,
         comfort: comfort(),
       })
-      const punctuation = fightImpactPunctuation(impact, state[impact.attacker].attack?.moveId)
-      shake.hit(impact, { profile, facing: state[impact.attacker].facing })
+      const punctuation = fightImpactPunctuation(impact, moveId)
+      shake.hit(impact, { profile, facing })
+      if (!profile.sparks) return
       const origin = contactOrigin(THREE, { state, impact, figureOf: options.figureOf })
-      const count = style === 'parry' ? Math.min(1, profile.sparks) : profile.sparks
+      const speed = style === 'parry' ? 0 : profile.sparkSpeed
+      const count = style === 'parry' ? 1 : profile.sparks
       for (let i = 0; i < count; i++) {
         const angle = (i / count) * Math.PI * 2
         const mesh = new THREE.Mesh(shapes[style], materials[style])
@@ -141,25 +171,32 @@ export function createFightImpactScene(options: {
         mesh.position.copy(origin)
         scene.add(mesh)
         sparks.push({
+          origin,
           mesh,
-          velocity: new THREE.Vector3(
-            style === 'parry' ? 0 : Math.cos(angle) * profile.sparkSpeed,
-            style === 'parry' ? 0 : Math.sin(angle) * profile.sparkSpeed,
-            0,
-          ),
+          velocity: new THREE.Vector3(Math.cos(angle) * speed, Math.sin(angle) * speed, 0),
           born: now,
           size: profile.sparkSize,
           ring: style === 'parry',
         })
       }
-      emitPunctuation({ origin, now, style, punctuation, profile })
+      emitPunctuation({
+        origin,
+        now,
+        style,
+        punctuation,
+        profile,
+        facing,
+      })
     },
     animate(now: number) {
+      if (!comfort().flashes) return clearParticles()
       for (let i = sparks.length - 1; i >= 0; i--) {
         const spark = sparks[i],
-          age = now - spark.born
-        spark.mesh.position.add(spark.velocity)
-        if (!spark.ring) spark.velocity.y -= 0.0008
+          age = Math.max(0, now - spark.born)
+        // Speeds are authored per simulation tick. Sample from birth, never per draw.
+        const ticks = (age * FIGHT_FPS) / 1000
+        spark.mesh.position.copy(spark.origin).addScaledVector(spark.velocity, ticks)
+        if (!spark.ring) spark.mesh.position.y -= 0.0004 * ticks * ticks
         spark.mesh.scale.setScalar(
           spark.size * (spark.ring ? 0.5 + age / 180 : Math.max(0.01, 1 - age / 360)),
         )
@@ -175,10 +212,7 @@ export function createFightImpactScene(options: {
       camera.position.x += offset.x
       camera.position.y += offset.y
     },
-    dispose() {
-      for (const spark of sparks) scene.remove(spark.mesh)
-      sparks.length = 0
-    },
+    dispose: clearParticles,
   }
 }
 

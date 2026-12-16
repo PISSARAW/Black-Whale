@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { CASINO_CHASE } from '$lib/arena/pursuitMap'
   import FightPortrait from '$lib/components/fighting/FightPortrait.svelte'
   import { page } from '$app/stores'
   import { readableRoster } from '$lib/fighting/readableRoster'
@@ -62,10 +63,23 @@
         {@const space = spaces.get(id)!}
         <label class="terrain-choice">
           <input type="radio" name="arena-terrain" value={id} bind:group={terrainId} />
-          <span>{fr ? space.nameFr : space.name}</span>
+          <span
+            >{id === CASINO_CHASE
+              ? fr
+                ? 'Poursuite · Casino VIP'
+                : 'Chase · VIP Casino'
+              : fr
+                ? space.nameFr
+                : space.name}</span
+          >
         </label>
       {/each}
     </div>
+    {#if terrainId === CASINO_CHASE}<p class="mt-2 text-sm text-amber-200">
+        {fr
+          ? 'Sept espaces reliés sur le pont 1-C. Choisis une sortie pendant le duel ou déplace-toi librement.'
+          : 'Seven connected spaces on deck 1-C. Choose an exit during combat or move freely.'}
+      </p>{/if}
     {#if terrainId === WAREHOUSE_SECTOR_ID}<p class="mt-2 text-sm text-amber-200">
         {fr
           ? 'Entrepôt et couloir · Ouvre Décor pendant le duel pour contrôler la porte, la lumière et les caisses. Les dégâts persistent.'

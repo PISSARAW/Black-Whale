@@ -156,6 +156,7 @@ export interface CombatEvent {
 }
 
 export interface CombatState {
+  pursuit?: import('../arena/pursuit').Pursuit
   /** Reproduce AI decisions and memory in recordings made before sight rules. */
   legacySight?: true
   legacyTactics?: true
@@ -199,6 +200,7 @@ export interface OpponentMemory {
 }
 
 export interface CombatTerrainPhysics {
+  pursuit?: import('../arena/pursuitMap').PursuitMap
   id: string
   footprint: Polygon
   walls: WallSegment[]
@@ -218,6 +220,7 @@ export interface CombatSetup {
 }
 
 export type CombatAction =
+  | { type: 'PURSUE'; side: 'player'; destination: string | null }
   | { type: 'SECTOR'; side: 'player'; kind: import('./sector').Interaction }
   | { type: 'TICK'; dt: number }
   | { type: 'SYNC_POSITION'; side: CombatSide; position: Vec2 }

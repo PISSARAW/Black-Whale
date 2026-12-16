@@ -1,5 +1,5 @@
+import { onTerrain } from './pursuitMap'
 import type { CombatState, FighterState } from '../combat/types'
-import { pointInPolygon } from '../tour/geometry'
 import { resolveMovement, wallsNear } from '../tour/navigation'
 import type { Vec2 } from '../tour/types'
 import { distance } from './sceneGeometry'
@@ -28,10 +28,6 @@ export function arenaRushStep(state: CombatState, dt: number): Vec2 | null {
     walls: wallsNear(state.terrain.walls, from, advance + 1),
     radius: 0.45,
   })
-  if (
-    !pointInPolygon(position, state.terrain.footprint) ||
-    distance(position, target) >= gap - 0.001
-  )
-    return null
+  if (!onTerrain(state.terrain, position) || distance(position, target) >= gap - 0.001) return null
   return position
 }

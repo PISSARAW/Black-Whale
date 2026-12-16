@@ -43,7 +43,9 @@
   import { ArenaSoundtrack, enterArenaSound } from '$lib/arena/soundtrack'
   import { playArenaHatsu, playArenaImpact, playArenaTechnique } from '$lib/arena/audio'
   import { EMPTY_STATS, gradeArena, recordEvent, type ArenaStats } from '$lib/arena/progression'
-  import { WAREHOUSE_SECTOR_ID, buildCombatTerrain } from '$lib/arena/terrain'
+  import { pursuitShip } from '$lib/arena/pursuitMap'
+  import ArenaPursuit from './ArenaPursuit.svelte'
+  import { WAREHOUSE_SECTOR_ID, buildCombatTerrain, arenaSetup } from '$lib/arena/terrain'
   import {
     ARENA_SECTOR_STORAGE_KEY,
     captureArenaSector,
@@ -102,7 +104,7 @@
   import { ModeNenState } from '$lib/nen/modeState.svelte'
   import type { Apparition } from '$lib/tour/apparitions'
   import type { Space, Structure, Vec2 } from '$lib/tour/types'
-  import { reconcileWalk } from '$lib/arena/walkSync'
+  import { reconcileWalk, acceptedCommand } from '$lib/arena/walkSync'
   import { blockerAt, distance, facing, isMovement, solidCentre } from '$lib/arena/sceneGeometry'
   import { breadcrumbSchema } from '$lib/seo/schema'
   import { link, locale, t } from '$lib/i18n'
@@ -155,8 +157,8 @@
   let { data }: { data: PageData } = $props()
 
   const DT = 1 / 60
-  const ship = theShip()
   const terrain = untrack(() => buildCombatTerrain(data.terrainId, data.quickPlay))
+  const ship = pursuitShip(theShip(), terrain)
   const persistentSector = terrain.id === WAREHOUSE_SECTOR_ID
   let plan = $state(ship.plans.get(terrain.tierId)!)
   let ground = $derived(floorOf(terrain.space, plan.tier))
@@ -202,7 +204,7 @@
       active: tier.id === tierId,
     })),
   )
-  let jumpTo = $state<string | null>(terrain.id)
+  let jumpTo = $state<string | null>(terrain.space.id)
   let jumpAt = $state<Vec2 | null>(terrain.spawns[0])
   let jumpHeading = $state<number | null>(facing(terrain.spawns[0], terrain.spawns[1]))
   let jumpPitch = $state<number | null>(null)
@@ -245,7 +247,7 @@
   let fighterId = $state<FighterId>(initialFighterId)
   let opponentFighterId = $state<FighterId>(initialOpponentFighterId)
   let recorder = new ArenaRecorder({
-    setup: combatSetup(),
+    setup: arenaSetup(terrain),
     doctrine: initialDoctrine,
     difficulty: initialDifficulty,
     match: {
@@ -317,8 +319,8 @@
   )
   let playerFighter = $derived(arenaFighter(fighterId))
   let opponentFighter = $derived(arenaFighter(opponentFighterId))
-  let playerSpaceId = $derived(spaceAt(plan, game.player.position)?.id ?? terrain.id)
-  let opponentSpaceId = $derived(spaceAt(plan, game.opponent.position)?.id ?? terrain.id)
+  let playerSpaceId = $derived(spaceAt(plan, game.player.position)?.id ?? terrain.space.id)
+  let opponentSpaceId = $derived(spaceAt(plan, game.opponent.position)?.id ?? terrain.space.id)
   let sectorReturnHref = $derived(
     persistentSector
       ? $link(
@@ -431,7 +433,7 @@
       opponentFighterId: data.opponentFighterId,
     },
   ) {
-    return initialArenaMatchState(combatSetup(), match)
+    return initialArenaMatchState(arenaSetup(terrain), match)
   }
 
   function replayMatch(): ArenaReplayMatch {
@@ -447,32 +449,18 @@
     }
   }
 
-  function combatSetup() {
-    return {
-      playerAt: terrain.spawns[0],
-      opponentAt: terrain.spawns[1],
-      terrain: { id: terrain.id, footprint: terrain.footprint, walls: terrain.walls },
-      context: persistentSector ? ('CLANDESTINE' as const) : ('REGULATED' as const),
-    }
-  }
-
   function send(action: CombatAction): boolean {
     if (view.problem || briefingOpen || manualOpen || arenaPanel || game.outcome !== 'playing')
       return false
-    if (!started && action.type !== 'FACE' && action.type !== 'SECTOR') {
-      started = true
-      if (data.quickPlay) enterArenaSound()
-    }
     const previousGame = game
     const previous = game.lastEvent
     const reduced = combatReducer(game, action)
-    const accepted =
-      action.type === 'SECTOR' || action.type === 'TICK'
-        ? reduced !== previousGame
-        : reduced[action.side] !== previousGame[action.side] ||
-          reduced.outcome !== previousGame.outcome
-    if (!accepted) return false
-    if (action.type === 'SECTOR') started = true
+    if (!acceptedCommand(previousGame, reduced, action)) return false
+    if (!started && action.type !== 'FACE') {
+      started = true
+      if (data.quickPlay) enterArenaSound()
+    }
+    if (action.type === 'PURSUE') cancelRush()
     if (action.type !== 'TICK') {
       actionCounts = countArenaAction(actionCounts, action)
       recorder.record(action)
@@ -736,7 +724,7 @@
     jumpAt = position
     jumpHeading = facing(position, game.opponent.position)
     jumpPitch = 0
-    jumpTo = terrain.id
+    jumpTo = terrain.pursuit ? playerSpaceId : terrain.id
     view.recover()
     last = owed = 0
     document.exitPointerLock?.()
@@ -810,7 +798,7 @@
     agreed = [game.player.position[0], game.player.position[1]]
     if (!correction) return
     position = [correction[0], correction[1]]
-    jumpTo = terrain.id
+    jumpTo = terrain.pursuit ? playerSpaceId : terrain.id
     jumpAt = position
     jumpHeading = heading
     jumpPitch = lookPitch
@@ -836,6 +824,8 @@
       owed = 0
       return
     }
+    if (game.pursuit?.run.length && moveDirection)
+      send({ type: 'PURSUE', side: 'player', destination: null })
     reportWalk()
     if (!started) {
       owed = 0
@@ -873,7 +863,7 @@
     plan = ship.plans.get(terrain.tierId)!
     position = terrain.spawns[0]
     agreed = terrain.spawns[0]
-    jumpTo = terrain.id
+    jumpTo = terrain.pursuit ? playerSpaceId : terrain.id
     jumpAt = terrain.spawns[0]
     jumpHeading = facing(terrain.spawns[0], terrain.spawns[1])
     jumpPitch = 0
@@ -886,7 +876,7 @@
     lastReplay = null
     replayOrigin = null
     recorder = new ArenaRecorder({
-      setup: combatSetup(),
+      setup: arenaSetup(terrain),
       doctrine: opponentDoctrine,
       difficulty,
       match: replayMatch(),
@@ -912,7 +902,7 @@
     briefingOpen = false
     stats = { ...EMPTY_STATS }
     actionCounts = branch.actions
-    jumpTo = terrain.id
+    jumpTo = terrain.pursuit ? playerSpaceId : terrain.id
     jumpAt = game.player.position
     jumpHeading = game.player.facing
     heading = game.player.facing
@@ -1012,7 +1002,7 @@
     game = freshGame(replayMatch())
     if (persistentSector) game = restoreArenaSector(game, sectorSnapshot)
     recorder = new ArenaRecorder({
-      setup: combatSetup(),
+      setup: arenaSetup(terrain),
       doctrine: opponentDoctrine,
       difficulty,
       match: replayMatch(),
@@ -1022,7 +1012,7 @@
     if (sourceHandoff) {
       game = applyArenaHandoff(game, sourceHandoff)
       recorder = new ArenaRecorder({
-        setup: combatSetup(),
+        setup: arenaSetup(terrain),
         doctrine: opponentDoctrine,
         difficulty,
         match: replayMatch(),
@@ -1170,10 +1160,10 @@
       thirdPerson={camera.free
         ? null
         : {
-            target: game.opponent.position,
+            target: game.pursuit?.run[0] ?? game.opponent.position,
             distance: 3.6,
             shoulder: 0.48,
-            lockOn: opponentVisible,
+            lockOn: !!game.pursuit?.run.length || opponentVisible,
             walls: game.terrain.walls,
           }}
       inputDisabled={!!view.problem ||
@@ -1365,7 +1355,12 @@
   {#if !briefingOpen && !manualOpen && !arenaPanel && game.outcome === 'playing'}
     <ArenaRecovery {view} {recenter} />
     {#if view.ready && !view.problem}
-      {#if !selectedChallenge || selectedChallenge.id === 'ryu'}<ArenaGoal
+      {#if terrain.pursuit}<ArenaPursuit
+          {game}
+          {send}
+          {nameOf}
+          {ship}
+        />{:else if !selectedChallenge || selectedChallenge.id === 'ryu'}<ArenaGoal
           {lesson}
           training={selectedChallenge?.id === 'ryu'}
           hits={stats.hits}

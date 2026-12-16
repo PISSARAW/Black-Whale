@@ -1,3 +1,4 @@
+import { CASINO_CHASE, casinoSector, type PursuitMap } from './pursuitMap'
 import { theShip, type TierPlan } from '../tour/blueprint'
 import { closestPointOnSegment, pointInPolygon, structureWalls } from '../tour/geometry'
 import { resolveMovement, wallsNear } from '../tour/navigation'
@@ -14,6 +15,7 @@ export const ARENA_TERRAIN_IDS = [
   BANQUET_HALL_ID,
   SCREENING_ROOM_ID,
   VIP_CASINO_ID,
+  CASINO_CHASE,
   OBSERVATION_DECK_ID,
   WAREHOUSE_SECTOR_ID,
 ] as const
@@ -26,6 +28,7 @@ export const ARENA_TERRAINS: ReadonlyArray<{
   { id: BANQUET_HALL_ID, tacticalRole: 'cover' },
   { id: SCREENING_ROOM_ID, tacticalRole: 'lanes' },
   { id: VIP_CASINO_ID, tacticalRole: 'cover' },
+  { id: CASINO_CHASE, tacticalRole: 'lanes' },
   { id: OBSERVATION_DECK_ID, tacticalRole: 'open' },
   { id: WAREHOUSE_SECTOR_ID, tacticalRole: 'lanes' },
 ]
@@ -41,6 +44,7 @@ export interface TerrainBounds {
 }
 
 export interface CombatTerrain {
+  pursuit?: PursuitMap
   id: string
   tierId: string
   space: Space
@@ -54,12 +58,13 @@ export interface CombatTerrain {
 /** The first arena is selected from the ship; no geometry is authored here. */
 export function buildCombatTerrain(spaceId = BANQUET_HALL_ID, quickPlay = false): CombatTerrain {
   const ship = theShip()
-  const space = ship.spaces.get(spaceId)
+  const space = ship.spaces.get(spaceId === CASINO_CHASE ? VIP_CASINO_ID : spaceId)
   if (!space) throw new Error(`Combat terrain ${spaceId} is not in the blueprint`)
 
   const plan = ship.plans.get(space.tierId)
   if (!plan) throw new Error(`Combat terrain tier ${space.tierId} has no plan`)
 
+  if (spaceId === CASINO_CHASE) return casinoSector(plan, space)
   if (spaceId === WAREHOUSE_SECTOR_ID) return buildWarehouseSector(space, plan)
 
   const structures = plan.structures.filter((structure) => structure.spaceId === space.id)
@@ -194,4 +199,18 @@ function boundsOf(polygon: Polygon): TerrainBounds {
 
 function distance(a: Vec2, b: Vec2): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1])
+}
+
+export function arenaPhysics(terrain: CombatTerrain) {
+  const { id, footprint, walls, pursuit } = terrain
+  return { id, footprint, walls, ...(pursuit ? { pursuit } : {}) }
+}
+
+export function arenaSetup(terrain: CombatTerrain): import('../combat/types').CombatSetup {
+  return {
+    playerAt: terrain.spawns[0],
+    opponentAt: terrain.spawns[1],
+    terrain: arenaPhysics(terrain),
+    context: terrain.id === WAREHOUSE_SECTOR_ID ? 'CLANDESTINE' : 'REGULATED',
+  }
 }

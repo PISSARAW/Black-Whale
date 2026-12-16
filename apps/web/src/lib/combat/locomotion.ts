@@ -1,5 +1,5 @@
+import { onTerrain } from '../arena/pursuitMap'
 import { resolveMovement, wallsNear } from '../tour/navigation'
-import { pointInPolygon } from '../tour/geometry'
 import type { CombatSide, CombatState, FighterState } from './types'
 import type { CombatBoundary, Vec2 } from '../tour/types'
 import { MOVE_SPEED, MIN_SEPARATION, distance } from './fighter'
@@ -72,7 +72,7 @@ function crossedOpenBoundary(
   from: Vec2,
   to: Vec2,
 ): CombatBoundary | null {
-  if (!pointInPolygon(from, terrain.footprint) || pointInPolygon(to, terrain.footprint)) return null
+  if (!onTerrain(terrain, from) || onTerrain(terrain, to)) return null
   for (const boundary of terrain.boundaries ?? []) {
     if (segmentsCross([from, to], boundary.edge)) return boundary
   }
@@ -84,7 +84,7 @@ function resolveCrossing(
   from: Vec2,
   to: Vec2,
 ): { crossed: CombatBoundary | null; barrierBlocks: boolean } {
-  if (pointInPolygon(to, terrain.footprint)) return { crossed: null, barrierBlocks: false }
+  if (onTerrain(terrain, to)) return { crossed: null, barrierBlocks: false }
   const crossed = crossedOpenBoundary(terrain, from, to)
   if (crossed?.kind !== 'danger') return { crossed, barrierBlocks: false }
   if (crossed.barrierHeight > 0) return { crossed: null, barrierBlocks: true }

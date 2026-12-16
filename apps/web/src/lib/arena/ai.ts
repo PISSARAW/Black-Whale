@@ -1,3 +1,4 @@
+import { advancePursuit, needsPursuit, pursue } from './pursuit'
 import { investigate, seesAcrossSector } from '../combat/sector'
 import { personality, type Personality } from './personality'
 import { learn, tacticalDecision } from './tactics'
@@ -49,10 +50,15 @@ export function advanceArena(
   }: ArenaOpponentOptions = {},
 ): CombatState {
   const mind = { style: personality(fighterId, doctrine), difficulty }
-  const ticked = rememberObservedStrike(combatReducer(state, { type: 'TICK', dt }), mind)
+  let ticked = rememberObservedStrike(
+    combatReducer(advancePursuit(state), { type: 'TICK', dt }),
+    mind,
+  )
   if (ticked.outcome !== 'playing') return ticked
   const cadence = DIFFICULTY_CADENCE[difficulty]
   const decision = Math.floor(ticked.clock / cadence) !== Math.floor(state.clock / cadence)
+  if (decision && needsPursuit(ticked)) return pursue(ticked)
+  ticked = finishPursuit(ticked, decision)
   if (!canTrack(ticked, decision)) return searchSector(ticked, decision)
   const combo = fighterId ? continueAiCombo(ticked, fighterId, difficulty) : null
   if (!combo && !decision) return ticked
@@ -266,4 +272,9 @@ function searchSector(state: CombatState, decision: boolean) {
     side: 'opponent',
     vector: investigate(state) ?? [0, 0],
   })
+}
+
+function finishPursuit(s: CombatState, decision: boolean) {
+  if (!decision || !s.pursuit?.trail.length) return s
+  return { ...s, pursuit: { ...s.pursuit, trail: [] } }
 }

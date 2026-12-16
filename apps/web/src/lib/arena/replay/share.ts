@@ -3,7 +3,7 @@ import type { ArenaReplay } from './types'
 import { arenaReplayIsReadable } from './reading'
 import { fullFightReading } from '../../fighting/readingLimit'
 import { HOLD, sectorWalls } from '../../combat/sectorGeometry'
-import { buildCombatTerrain } from '../terrain'
+import { arenaPhysics, buildCombatTerrain } from '../terrain'
 
 export const MAX_REPLAY_URL_BYTES = 100_000
 
@@ -56,8 +56,9 @@ function decodeReplay(encoded: string): ArenaReplay {
     new TextDecoder().decode(Uint8Array.from(binary, (character) => character.charCodeAt(0))),
   ) as ArenaReplay
   const terrain = buildCombatTerrain(compact.setup.terrain.id)
-  compact.setup.terrain = { id: terrain.id, footprint: terrain.footprint, walls: terrain.walls }
+  compact.setup.terrain = arenaPhysics(terrain)
   const initial = compact.initialState
+  if (initial && terrain.pursuit) initial.terrain = compact.setup.terrain
   if (initial?.environment.sector && terrain.id === HOLD) {
     initial.environment.sector.cargo = terrain.walls.filter((w) =>
       w.structureId?.startsWith(HOLD + '-crate-'),
@@ -69,6 +70,8 @@ function decodeReplay(encoded: string): ArenaReplay {
 
 // Cargo faces and boundary walls are already in the ship plan. Only send the changes.
 function compactSector(state: ArenaReplay['initialState']) {
+  if (state?.terrain.pursuit)
+    return { ...state, terrain: { ...state.terrain, pursuit: undefined, walls: [] } }
   const sector = state?.environment.sector
   if (!state || !sector || state.terrain.id !== HOLD) return state
   return {

@@ -24,6 +24,7 @@ export function stateChecksum(state: CombatState): string {
     environment: state.environment,
     opponentMemory: state.opponentMemory,
     tactics: state.tactics,
+    pursuit: state.pursuit,
   })
   let hash = 0x811c9dc5
   for (let index = 0; index < stable.length; index += 1) {

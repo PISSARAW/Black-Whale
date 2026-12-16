@@ -1,3 +1,4 @@
+import { historyOf, installSector, type SectorHistory } from '../combat/sector'
 import type { CombatState } from '../combat/types'
 import {
   TIER5_PARCEL_ACTIVITY,
@@ -19,6 +20,7 @@ export type ArenaSectorResolution = 'controlled' | 'exposed' | 'intercepted' | '
 export interface ArenaSectorSnapshot {
   version: typeof ARENA_SECTOR_VERSION
   terrainId: typeof WAREHOUSE_SECTOR_ID
+  scenery?: SectorHistory
   fights: number
   witnesses: number
   securityAlert: number
@@ -52,26 +54,29 @@ export function createArenaSectorSnapshot(): ArenaSectorSnapshot {
 }
 
 export function restoreArenaSector(state: CombatState, snapshot: ArenaSectorSnapshot): CombatState {
-  return {
-    ...state,
-    player: {
-      ...state.player,
-      aura: Math.max(0, Math.min(state.player.capacity, snapshot.simulation.player.aura)),
+  return installSector(
+    {
+      ...state,
+      player: {
+        ...state.player,
+        aura: Math.max(0, Math.min(state.player.capacity, snapshot.simulation.player.aura)),
+      },
+      physicalObjects: clonePhysicalObjects(snapshot.physicalObjects),
+      opponentMemory: {
+        ...cloneOpponentMemory(snapshot.opponentMemory),
+        observedEventAt: null,
+      },
+      environment: {
+        ...state.environment,
+        context: 'CLANDESTINE',
+        witnesses: snapshot.witnesses,
+        securityAlert: snapshot.securityAlert,
+        interventionIn: sectorUnderIntervention(snapshot) ? 8 : null,
+        intervened: false,
+      },
     },
-    physicalObjects: clonePhysicalObjects(snapshot.physicalObjects),
-    opponentMemory: {
-      ...cloneOpponentMemory(snapshot.opponentMemory),
-      observedEventAt: null,
-    },
-    environment: {
-      ...state.environment,
-      context: 'CLANDESTINE',
-      witnesses: snapshot.witnesses,
-      securityAlert: snapshot.securityAlert,
-      interventionIn: sectorUnderIntervention(snapshot) ? 8 : null,
-      intervened: false,
-    },
-  }
+    snapshot.scenery,
+  )
 }
 
 /** Adopts Tour's active world while retaining Arena history created before the bridge existed. */
@@ -101,6 +106,7 @@ export function captureArenaSector(
   if (witnessed) simulation = actOnTier5Parcel(simulation, 'HEAR_DISPUTE')
   return {
     ...previous,
+    scenery: state.environment.sector ? historyOf(state.environment.sector) : previous.scenery,
     fights: previous.fights + 1,
     witnesses: Math.max(previous.witnesses, state.environment.witnesses),
     securityAlert: Math.max(previous.securityAlert, state.environment.securityAlert),
@@ -123,6 +129,7 @@ export function parseArenaSector(value: string | null): ArenaSectorSnapshot {
     if (parsed.version !== ARENA_SECTOR_VERSION || parsed.terrainId !== WAREHOUSE_SECTOR_ID) {
       return createArenaSectorSnapshot()
     }
+    if (parsed.scenery && !validHistory(parsed.scenery)) delete parsed.scenery
     return { ...createArenaSectorSnapshot(), ...parsed } as ArenaSectorSnapshot
   } catch {
     return createArenaSectorSnapshot()
@@ -147,7 +154,8 @@ function recordFight(
     if (!draft.incidents.includes(incident)) draft.incidents.push(incident)
     draft.incidents.push(`arena-sector:${fight}:${resolution}`)
     if (state.environment.witnesses > 0) recordWorkerWitness(draft, incident)
-    if (Object.keys(state.physicalObjects).length > 0) {
+    if (state.environment.sector?.guard) draft.incidents.push(`arena-guard-alert:${fight}`)
+    if (state.environment.sector?.broken.length || Object.keys(state.physicalObjects).length > 0) {
       draft.incidents.push(`arena-scenery-altered:${fight}`)
     }
   })
@@ -223,4 +231,20 @@ function emptyOpponentMemory(): CombatState['opponentMemory'] {
       knownHatsuIds: [],
     },
   }
+}
+
+function validHistory(s: SectorHistory) {
+  return (
+    typeof s.closed === 'boolean' &&
+    typeof s.dark === 'boolean' &&
+    Array.isArray(s.broken) &&
+    s.broken.every((id) => /^tier-5-warehouse-crate-\d+$/.test(id)) &&
+    Array.isArray(s.traces) &&
+    s.traces.every(
+      (t) =>
+        t &&
+        ['door', 'light', 'fight', 'push', 'break', 'shu'].includes(t.kind) &&
+        Array.isArray(t.at),
+    )
+  )
 }

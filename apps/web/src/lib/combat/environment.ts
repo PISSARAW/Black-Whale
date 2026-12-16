@@ -1,7 +1,18 @@
+import { sectorSound, trace } from './sector'
 import type { CombatAction, CombatState } from './types'
 
 export function reactEnvironment(state: CombatState, action: CombatAction): CombatState {
   if (state.environment.context === 'REGULATED') return state
+  if (state.environment.sector && 'side' in action) {
+    return sectorSound(
+      trace(state, 'fight', action.side),
+      action.side,
+      action.type === 'HATSU' ? 3 : 1,
+    )
+  }
+  return legacyNoise(state, action)
+}
+function legacyNoise(state: CombatState, action: CombatAction) {
   const noise =
     state.environment.noise +
     (action.type === 'HATSU' ? 3 : action.type === 'STRIKE' || action.type === 'KO' ? 1 : 0)

@@ -2,7 +2,7 @@
   import FightPortrait from '$lib/components/fighting/FightPortrait.svelte'
   import { page } from '$app/stores'
   import { readableRoster } from '$lib/fighting/readableRoster'
-  import { ARENA_TERRAINS, type ArenaTerrainId } from '$lib/arena/terrain'
+  import { WAREHOUSE_SECTOR_ID, ARENA_TERRAINS, type ArenaTerrainId } from '$lib/arena/terrain'
   import type { FighterId } from '$lib/fighting/types'
   import { link, locale, t } from '$lib/i18n'
   import { theShip } from '$lib/tour/blueprint'
@@ -66,6 +66,11 @@
         </label>
       {/each}
     </div>
+    {#if terrainId === WAREHOUSE_SECTOR_ID}<p class="mt-2 text-sm text-amber-200">
+        {fr
+          ? 'Entrepôt et couloir · Ouvre Décor pendant le duel pour contrôler la porte, la lumière et les caisses. Les dégâts persistent.'
+          : 'Warehouse and corridor · Open Scenery in combat to control the door, lights and crates. Damage persists.'}
+      </p>{/if}
   </fieldset>
 
   <a class="launch" href={$link(matchPath)}>

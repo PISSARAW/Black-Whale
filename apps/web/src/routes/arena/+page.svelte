@@ -88,6 +88,8 @@
   import { safeStorageGet, safeStorageSet } from '$lib/arena/storage'
   import { arenaPov } from '$lib/arena/pov'
   import { readAura } from '$lib/combat/perception'
+  import ArenaSector from './ArenaSector.svelte'
+  import { seesAcrossSector } from '$lib/combat/sector'
   import { lineOfSightClear, STRIKE_RANGE } from '$lib/combat/resolve'
   import { combatReducer } from '$lib/combat/reducer'
   import { BODY_ZONES, type BodyZone, type CombatAction, type CombatEvent } from '$lib/combat/types'
@@ -291,7 +293,9 @@
   const playerAt = $derived(game.player.position)
   const opponentAt = $derived(game.opponent.position)
   const visibleOpponentAt = $derived(
-    lineOfSightClear(terrain.walls, playerAt, opponentAt) ? opponentAt : null,
+    seesAcrossSector(game, 'player') && lineOfSightClear(game.terrain.walls, playerAt, opponentAt)
+      ? opponentAt
+      : null,
   )
   const opponentVisible = $derived(visibleOpponentAt !== null)
   const opponentGap = $derived(distance(playerAt, opponentAt))
@@ -455,7 +459,7 @@
   function send(action: CombatAction): boolean {
     if (view.problem || briefingOpen || manualOpen || arenaPanel || game.outcome !== 'playing')
       return false
-    if (!started && action.type !== 'FACE') {
+    if (!started && action.type !== 'FACE' && action.type !== 'SECTOR') {
       started = true
       if (data.quickPlay) enterArenaSound()
     }
@@ -463,11 +467,12 @@
     const previous = game.lastEvent
     const reduced = combatReducer(game, action)
     const accepted =
-      action.type === 'TICK'
+      action.type === 'SECTOR' || action.type === 'TICK'
         ? reduced !== previousGame
         : reduced[action.side] !== previousGame[action.side] ||
           reduced.outcome !== previousGame.outcome
     if (!accepted) return false
+    if (action.type === 'SECTOR') started = true
     if (action.type !== 'TICK') {
       actionCounts = countArenaAction(actionCounts, action)
       recorder.record(action)
@@ -1169,7 +1174,7 @@
             distance: 3.6,
             shoulder: 0.48,
             lockOn: opponentVisible,
-            walls: terrain.walls,
+            walls: game.terrain.walls,
           }}
       inputDisabled={!!view.problem ||
         briefingOpen ||
@@ -1180,8 +1185,8 @@
       cameraImpulse={arenaImpactCamera(game)}
       onNenChange={useStandardNen}
       onPhysicalNenAction={strike}
-      extras={[...opponentActor, selfActor]}
-      collisionWalls={[...terrain.walls, ...opponentWalls]}
+      extras={seesAcrossSector(game, 'player') ? [...opponentActor, selfActor] : [selfActor]}
+      collisionWalls={[...game.terrain.walls, ...opponentWalls]}
       aiming={true}
       castOnClick={true}
       onCast={strike}
@@ -1269,22 +1274,16 @@
     visible={opponentVisible}
   />
   {#if persistentSector}
-    <aside class="sector-readout" aria-live="polite">
-      <strong>{$locale === 'fr' ? 'SECTEUR PERSISTANT' : 'PERSISTENT SECTOR'}</strong>
-      <span>
-        {$locale === 'fr' ? 'TÉMOINS' : 'WITNESSES'}
-        {game.environment.witnesses} ·
-        {$locale === 'fr' ? 'ALERTE' : 'ALERT'}
-        {game.environment.securityAlert}/5 ·
-        {Object.keys(game.physicalObjects).length} OBJ.
-      </span>
-      <small>{sectorLead.replaceAll('_', ' ')}</small>
-      {#if game.environment.interventionIn !== null}
-        <small class="threat-tag">
-          INTERVENTION · {game.environment.interventionIn.toFixed(1)} s
-        </small>
-      {/if}
-    </aside>
+    <ArenaSector
+      {game}
+      {sectorLead}
+      {send}
+      active={!briefingOpen &&
+        !manualOpen &&
+        !arenaPanel &&
+        !view.problem &&
+        game.outcome === 'playing'}
+    />
   {/if}
 
   {#if game.player.openWounds > 0 || (opponentVisible && game.opponent.openWounds > 0)}

@@ -1,4 +1,8 @@
 <script lang="ts">
+  import FightFieldNotes from './FightFieldNotes.svelte'
+  import { opaqueHudSides } from '$lib/fighting/perception/hudLayout'
+  import type { FightHudMode } from '$lib/fighting/perception/hudMode'
+  export let hudMode: FightHudMode = 'omniscient'
   import { fightSeatLabel } from '$lib/fighting/pvp/presentation'
   import {
     finisherHint,
@@ -52,6 +56,7 @@
   export let onEmperor: () => void
 
   const sides: FightSide[] = ['player', 'opponent']
+  $: opaque = opaqueHudSides({ state, mode: hudMode })
   $: special = fightSpecialPresentation(state, language)
   $: finisher = moveForSlot(state.player.id, 'finisher')
   $: moveset = movesetFor(state.player.id)
@@ -68,75 +73,48 @@
       <div class="resource-owner">
         {fightSeatLabel(state, side, language)} · {fighterDefinition(fighter.id).name}
       </div>
-      <FightPreparationStatus
-        {state}
-        {side}
-        {language}
-        onControl={side === 'player' ? onControl : onOpponentControl}
-      />
-      <FightArenaStatus
-        {state}
-        {side}
-        {language}
-        onControl={side === 'player' ? onControl : onOpponentControl}
-      />
-      <FightDoorStatus {state} {side} {language} />
-      <FightNenReadout {state} {side} {language} {detailed} />
-      <FightGrudge {fighter} {language} />
-      <FightCrossGameStatus {fighter} {language} />
-      <FightPadailleStatus {fighter} {language} />
-      <FightCyclotronStatus {fighter} {language} {side} />
-      <FightMelodyStatus {state} {side} {language} />
-      <FightCamillaStatus {fighter} {language} />
-      <FightBiohazardStatus {state} {side} {language} />
-      <FightMultiCombatStatus {state} {side} {language} />
-      {#if side === 'player'}
-        <FightNenControls
-          {fighter}
+      {#if opaque.includes(side) && state.mode !== 'versus-local'}
+        <FightFieldNotes {state} {language} {side} />
+      {:else}
+        <FightPreparationStatus
+          {state}
+          {side}
           {language}
-          {detailed}
-          {showControls}
-          {onAura}
-          {onEmperor}
-          {onControl}
+          onControl={side === 'player' ? onControl : onOpponentControl}
         />
-        <div class="ability-readiness">
-          <span
-            class:ready={canUseRangedAttack(fighter)}
-            title={`${language === 'fr' ? ranged.labelFr : ranged.labelEn} · ${rangedAuraCost(fighter.id)} aura`}
-          >
-            {rangedHint($bindings)} · {language === 'fr' ? ranged.labelFr : ranged.labelEn} · {canUseRangedAttack(
-              fighter,
-            )
-              ? language === 'fr'
-                ? 'prêt'
-                : 'ready'
-              : language === 'fr'
-                ? 'indisponible'
-                : 'unavailable'}
-          </span>
-          {#if fighter.id !== 'camilla'}
-            <span class:ready={special.ready} title={moveInputHint(special.hint, $bindings)}
-              >{$bindings.playerSpecial} · {special.label} · {special.ready
-                ? language === 'fr'
-                  ? 'prêt'
-                  : 'ready'
-                : language === 'fr'
-                  ? 'indisponible'
-                  : 'unavailable'}</span
-            >
-          {/if}
-          {#if moveset && finisher}
+        <FightArenaStatus
+          {state}
+          {side}
+          {language}
+          onControl={side === 'player' ? onControl : onOpponentControl}
+        />
+        <FightDoorStatus {state} {side} {language} />
+        <FightNenReadout {state} {side} {language} {detailed} />
+        <FightGrudge {fighter} {language} />
+        <FightCrossGameStatus {fighter} {language} />
+        <FightPadailleStatus {fighter} {language} />
+        <FightCyclotronStatus {fighter} {language} {side} />
+        <FightMelodyStatus {state} {side} {language} />
+        <FightCamillaStatus {fighter} {language} />
+        <FightBiohazardStatus {state} {side} {language} />
+        <FightMultiCombatStatus {state} {side} {language} />
+        {#if side === 'player'}
+          <FightNenControls
+            {fighter}
+            {language}
+            {detailed}
+            {showControls}
+            {onAura}
+            {onEmperor}
+            {onControl}
+          />
+          <div class="ability-readiness">
             <span
-              class:ready={finisherReady(state, 'player')}
-              title={moveInputHint(
-                language === 'fr' ? moveset.finisherConditionFr : moveset.finisherConditionEn,
-                $bindings,
-              )}
+              class:ready={canUseRangedAttack(fighter)}
+              title={`${language === 'fr' ? ranged.labelFr : ranged.labelEn} · ${rangedAuraCost(fighter.id)} aura`}
             >
-              {finisherHint($bindings)} · {language === 'fr' ? finisher.nameFr : finisher.nameEn} · {finisherReady(
-                state,
-                'player',
+              {rangedHint($bindings)} · {language === 'fr' ? ranged.labelFr : ranged.labelEn} · {canUseRangedAttack(
+                fighter,
               )
                 ? language === 'fr'
                   ? 'prêt'
@@ -145,64 +123,93 @@
                   ? 'indisponible'
                   : 'unavailable'}
             </span>
+            {#if fighter.id !== 'camilla'}
+              <span class:ready={special.ready} title={moveInputHint(special.hint, $bindings)}
+                >{$bindings.playerSpecial} · {special.label} · {special.ready
+                  ? language === 'fr'
+                    ? 'prêt'
+                    : 'ready'
+                  : language === 'fr'
+                    ? 'indisponible'
+                    : 'unavailable'}</span
+              >
+            {/if}
+            {#if moveset && finisher}
+              <span
+                class:ready={finisherReady(state, 'player')}
+                title={moveInputHint(
+                  language === 'fr' ? moveset.finisherConditionFr : moveset.finisherConditionEn,
+                  $bindings,
+                )}
+              >
+                {finisherHint($bindings)} · {language === 'fr' ? finisher.nameFr : finisher.nameEn} ·
+                {finisherReady(state, 'player')
+                  ? language === 'fr'
+                    ? 'prêt'
+                    : 'ready'
+                  : language === 'fr'
+                    ? 'indisponible'
+                    : 'unavailable'}
+              </span>
+            {/if}
+          </div>
+          {#if fighter.id === 'kurapika'}
+            <div class="critical-rule">
+              {language === 'fr'
+                ? 'Chain Jail · hors Brigade : mort'
+                : 'Chain Jail · non-Troupe target: death'}
+            </div>
           {/if}
-        </div>
-        {#if fighter.id === 'kurapika'}
-          <div class="critical-rule">
-            {language === 'fr'
-              ? 'Chain Jail · hors Brigade : mort'
-              : 'Chain Jail · non-Troupe target: death'}
+          {#if state.opponent.hanzoProjection}
+            <div>
+              {language === 'fr'
+                ? 'T · interpeller le corps endormi à proximité'
+                : 'T · call to the nearby sleeping body'}
+            </div>
+          {/if}
+        {/if}
+        <FightMachiStatus {state} {side} {language} />
+        <FightKurapikaStatus {state} {side} {language} {detailed} />
+        <FightPainPacker {fighter} {language} {side} local={state.mode === 'versus-local'} />
+        <FightBenjaminStatus {state} {side} {language} {detailed} />
+        <FightChrolloStatus {state} {side} {language} {detailed} />
+        <FightPredatorStatus {state} {side} {language} />
+        <FightIllumiStatus {state} {side} {language} />
+        <FightSecretWindowStatus {state} {side} {language} />
+        <FightComboMaster {state} {side} {language} />
+        <FightBattleCantabile {state} {side} {language} {onTalk} {onBattleAction} />
+        {#if !state.battlefield || fighter.id === 'beyond'}<FightOutsideDuelStatus
+            {fighter}
+            {language}
+          />{/if}
+        {#if fighter.textureSurprise}
+          <div class="secret-status">
+            Texture Surprise · {language === 'fr' ? 'tissu masqué' : 'cloth disguised'}
           </div>
         {/if}
-        {#if state.opponent.hanzoProjection}
-          <div>
-            {language === 'fr'
-              ? 'T · interpeller le corps endormi à proximité'
-              : 'T · call to the nearby sleeping body'}
+        {#if side === 'player' && bungeeVisible(state)}
+          <div class="secret-status">
+            Bungee Gum · {state.bungeeGum?.retracting
+              ? state.bungeeGum.rebounding
+                ? language === 'fr'
+                  ? 'rebond'
+                  : 'rebound'
+                : language === 'fr'
+                  ? 'rappel'
+                  : 'recall'
+              : state.bungeeGum?.owner === 'player'
+                ? language === 'fr'
+                  ? 'attaché'
+                  : 'attached'
+                : language === 'fr'
+                  ? 'détecté'
+                  : 'detected'}
           </div>
         {/if}
-      {/if}
-      <FightMachiStatus {state} {side} {language} />
-      <FightKurapikaStatus {state} {side} {language} {detailed} />
-      <FightPainPacker {fighter} {language} {side} local={state.mode === 'versus-local'} />
-      <FightBenjaminStatus {state} {side} {language} {detailed} />
-      <FightChrolloStatus {state} {side} {language} {detailed} />
-      <FightPredatorStatus {state} {side} {language} />
-      <FightIllumiStatus {state} {side} {language} />
-      <FightSecretWindowStatus {state} {side} {language} />
-      <FightComboMaster {state} {side} {language} />
-      <FightBattleCantabile {state} {side} {language} {onTalk} {onBattleAction} />
-      {#if !state.battlefield || fighter.id === 'beyond'}<FightOutsideDuelStatus
-          {fighter}
-          {language}
-        />{/if}
-      {#if fighter.textureSurprise}
-        <div class="secret-status">
-          Texture Surprise · {language === 'fr' ? 'tissu masqué' : 'cloth disguised'}
-        </div>
-      {/if}
-      {#if side === 'player' && bungeeVisible(state)}
-        <div class="secret-status">
-          Bungee Gum · {state.bungeeGum?.retracting
-            ? state.bungeeGum.rebounding
-              ? language === 'fr'
-                ? 'rebond'
-                : 'rebound'
-              : language === 'fr'
-                ? 'rappel'
-                : 'recall'
-            : state.bungeeGum?.owner === 'player'
-              ? language === 'fr'
-                ? 'attaché'
-                : 'attached'
-              : language === 'fr'
-                ? 'détecté'
-                : 'detected'}
-        </div>
       {/if}
     </section>
   {/each}
-  <FightLsdfStatus {state} {language} />
+  {#if !opaque.length}<FightLsdfStatus {state} {language} />{/if}
 </div>
 
 <style>

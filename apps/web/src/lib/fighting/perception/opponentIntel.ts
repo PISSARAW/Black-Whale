@@ -1,10 +1,12 @@
-import { senseDeprived } from '../saiyuSenses'
+import { combatSight, gyoSight } from '../nenCombat/sight'
+import { observeNotes, carryNotes, type FieldNotes } from './fieldNotes'
 import type { ArcadeFighter, FightSide, FightState } from '../types'
 
 export type ObservedCondition =
   'painPacker' | 'cyclotron' | 'seiyaku' | 'tsk17' | 'emperorTime' | 'catsName'
 
 export interface OpponentIntel {
+  notes?: FieldNotes
   /** Clean unblocked hits landed on the opponent during the current round. */
   cleanHitsLanded: number
   /** Sequence number of the last impact already accounted for. */
@@ -62,6 +64,7 @@ function carrySideIntel(previous: OpponentIntel): OpponentIntel {
   return {
     cleanHitsLanded: 0,
     lastImpactSequence: 0,
+    ...(previous.notes ? { notes: carryNotes(previous.notes) } : {}),
     auraObserved: previous.auraObserved,
     burstUsedSeen: false,
     kameoRevealed: previous.kameoRevealed,
@@ -93,12 +96,21 @@ function visibleIntelFields({
   return { auraObserved, burstUsedSeen, kameoRevealed, revealedConditions }
 }
 
+function visibleNen(target: ArcadeFighter, observer: ArcadeFighter) {
+  return !(target.nen.in || target.attack?.concealed) || gyoSight(observer)
+}
+
 function observeVisibleIntel(state: FightState, targetSide: FightSide, prev: OpponentIntel) {
+  const target = state[targetSide]
+  const observer = targetSide === 'player' ? state.opponent : state.player
+  const visible = visibleNen(target, observer)
   return {
-    auraObserved: prev.auraObserved || hasVisibleActiveNen(state[targetSide]),
+    auraObserved: prev.auraObserved || (visible && hasVisibleActiveNen(target)),
     burstUsedSeen: prev.burstUsedSeen || state.burst?.side === targetSide,
     kameoRevealed: prev.kameoRevealed || isKameoVisible(state, targetSide),
-    revealedConditions: mergeObservedConditions(prev.revealedConditions, state, targetSide),
+    revealedConditions: visible
+      ? mergeObservedConditions(prev.revealedConditions, state, targetSide)
+      : prev.revealedConditions,
   }
 }
 
@@ -111,9 +123,10 @@ function updateSideIntel(
   const targetSide: FightSide = observerSide === 'player' ? 'opponent' : 'player'
   const impactHit = detectCleanHit(state, observerSide, prev.lastImpactSequence)
   const next: OpponentIntel = {
+    notes: observeNotes(state, observerSide, prev.notes),
     cleanHitsLanded: impactHit ? prev.cleanHitsLanded + 1 : prev.cleanHitsLanded,
     lastImpactSequence: impactHit ? state.impact!.sequence : prev.lastImpactSequence,
-    ...(senseDeprived(observer, 'sight')
+    ...(!combatSight(observer)
       ? visibleIntelFields(prev)
       : observeVisibleIntel(state, targetSide, prev)),
   }
@@ -122,6 +135,7 @@ function updateSideIntel(
 
 function intelUnchanged(prev: OpponentIntel, next: OpponentIntel): boolean {
   return (
+    prev.notes === next.notes &&
     prev.cleanHitsLanded === next.cleanHitsLanded &&
     prev.lastImpactSequence === next.lastImpactSequence &&
     prev.auraObserved === next.auraObserved &&
@@ -139,7 +153,7 @@ function detectCleanHit(state: FightState, observerSide: FightSide, lastSeq: num
 }
 
 function hasVisibleActiveNen(target: ArcadeFighter): boolean {
-  if (target.nen.in || target.nen.mode === 'zetsu') return false
+  if (target.nen.mode === 'zetsu') return false
   return Boolean(
     target.nen.mode === 'ren' ||
     target.nen.ken ||
@@ -159,18 +173,18 @@ function mergeObservedConditions(
   state: FightState,
   targetSide: FightSide,
 ): readonly ObservedCondition[] {
-  const target = state[targetSide]
-  const discovered = collectActiveConditions(state, target)
+  const discovered = collectActiveConditions(state, targetSide)
   const added = discovered.filter((item) => !existing.includes(item))
   return added.length > 0 ? [...existing, ...added] : existing
 }
 
-function collectActiveConditions(state: FightState, target: ArcadeFighter): ObservedCondition[] {
+function collectActiveConditions(state: FightState, side: FightSide): ObservedCondition[] {
+  const target = state[side]
   const found: ObservedCondition[] = []
   if (target.hatsuEffects.painPacker?.sun) found.push('painPacker')
   if (target.cyclotronWindup) found.push('cyclotron')
-  if (target.tskPoisoned) found.push('tsk17')
+  if (target.tskPoisoned && target.tskPoisonSource === side) found.push('tsk17')
   if (target.kurapika?.emperorTime) found.push('emperorTime')
-  if (state.catsName) found.push('catsName')
+  if (state.catsName?.victimSide === side) found.push('catsName')
   return found
 }

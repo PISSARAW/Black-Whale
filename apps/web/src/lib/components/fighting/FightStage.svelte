@@ -242,6 +242,7 @@
           side === 'player' ? onControl(key, active) : onOpponentControl(key, active)}
       />
       <FightResources
+        {hudMode}
         {onOpponentControl}
         {onTalk}
         {onBattleAction}

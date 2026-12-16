@@ -1,3 +1,4 @@
+import { createOpponentIntel } from '../perception/opponentIntel'
 import { concealFortuneWorld } from '../ghostwriterPrivacy'
 import { concealCorpseWorld } from '../illumiCorpsePrivacy'
 import { privateHalkenburgSouls } from '../halkenburgSoulPrivacy'
@@ -184,6 +185,7 @@ export function privatePvpState(
   redactLegacyWorld(view, side)
   view.arsenalTrace = undefined
   const other = side === 'player' ? 'opponent' : 'player'
+  redactRivalNotes(view, other)
   view.enReadings = enContactReadings(view, side)
   concealDeviceMedia(view.battlefield)
   concealDolphinPeople(view, side)
@@ -210,6 +212,10 @@ export function privatePvpState(
   if (includeTimeline && future)
     presented.parallelFuture!.frames = projectForecast(future.frames, view, side)
   return presented
+}
+
+function redactRivalNotes(view: FightState, other: FightSide) {
+  if (view.opponentIntel) view.opponentIntel[other] = createOpponentIntel()
 }
 
 function redactConcealedSound(view: FightState, side: FightSide, other: FightSide) {
@@ -287,6 +293,7 @@ function redactGuests(view: FightState, other: FightSide): void {
 }
 function hideConcealedAura(enemy: ArcadeFighter, observer: ArcadeFighter) {
   if (gyoSight(observer)) return
+  enemy.machiTraps = undefined
   if (enemy.gumProstheses?.hidden) enemy.gumProstheses = undefined
   hideGumObjectAnchors(enemy)
   if (enemy.nen.in) concealNenInformation(enemy, observer)

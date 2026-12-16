@@ -239,6 +239,7 @@
           onQuit={actions.quitFight}
         />
       {:else if pauseTab === 'techniques'}<FightPauseTechniques
+          {hudMode}
           {state}
           {language}
           {actions}

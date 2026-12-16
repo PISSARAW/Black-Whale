@@ -2,11 +2,10 @@ import { addPoses, NEUTRAL_POSE, type BodyPlan, type FightPose } from './fightPo
 import { fightPhysicalProfile } from './fightPhysicalProfile'
 import type { ArcadeFighter } from './types'
 
-export interface SecondaryTiming {
-  frame: number
-  seconds: number
-  frozen: boolean
-}
+import { FIXED_STEP } from './fightClock'
+import { motionSteps, motionVelocity, type MotionTiming } from './fightMotionSteps'
+
+export type SecondaryTiming = MotionTiming
 
 interface SpringAxis {
   value: number
@@ -43,25 +42,29 @@ const EXCLUDED_KEYS = new Set(['cover-ears', 'flute-performance', 'luini-occupie
 export function createSecondaryMotion() {
   const state = initialState()
   return (fighter: ArcadeFighter, timing: SecondaryTiming): FightPose => {
-    if (timing.frozen) return state.cachedPose
+    const steps = motionSteps(state, timing, fighter.facing)
+    if (steps === 0) return state.cachedPose
     const dx = fighter.x - state.lastX
     const dy = fighter.y - state.lastY
-    if (needsReset(state, { fighter, timing, dx, dy })) {
+    if (steps < 0 || Math.abs(dx) > TELEPORT_X || Math.abs(dy) > TELEPORT_Y) {
       resetState(state, fighter, timing)
       return NEUTRAL_POSE
     }
-    const dt = clamp(timing.seconds - state.lastSeconds, 1 / 240, 1 / 20)
-    const vx = clamp((dx * fighter.facing) / dt, -60, 60)
-    const vy = clamp(dy / dt, -80, 80)
+    const dt = FIXED_STEP
+    const vx = clamp(motionVelocity(dx * fighter.facing, steps), -60, 60)
+    const vy = clamp(motionVelocity(dy, steps), -80, 80)
     const ax = clamp((vx - state.lastVx) / dt, -900, 900)
     const ay = clamp((vy - state.lastVy) / dt, -1400, 1400)
     updateKinematics(state, { fighter, timing, vx, vy })
     if (!isSecondaryEligible(fighter)) {
-      dampAll(state, dt)
+      dampAll(state, dt * steps)
       state.cachedPose = NEUTRAL_POSE
       return NEUTRAL_POSE
     }
+    // A speed change is one impulse. Integrate the remaining steps without reapplying it.
     state.cachedPose = advanceSprings(state, fighter, { ax, ay, dt })
+    for (let i = 1; i < steps; i++)
+      state.cachedPose = advanceSprings(state, fighter, { ax: 0, ay: 0, dt })
     return state.cachedPose
   }
 }
@@ -140,16 +143,6 @@ function isSecondaryEligible(fighter: ArcadeFighter): boolean {
   if (fighter.pose === 'ko' || fighter.pose === 'down') return false
   if (fighter.melodyPerformance || fighter.hanzoProjection || fighter.luiniPassage) return false
   return fighter.health > 0
-}
-
-function needsReset(
-  state: SecondaryState,
-  input: { fighter: ArcadeFighter; timing: SecondaryTiming; dx: number; dy: number },
-): boolean {
-  const { fighter, timing, dx, dy } = input
-  if (state.lastFrame < 0 || timing.frame < state.lastFrame) return true
-  if (timing.seconds <= state.lastSeconds || fighter.facing !== state.lastFacing) return true
-  return Math.abs(dx) > TELEPORT_X || Math.abs(dy) > TELEPORT_Y
 }
 
 function updateKinematics(

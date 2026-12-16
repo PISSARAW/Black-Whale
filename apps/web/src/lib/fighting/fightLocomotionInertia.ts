@@ -2,11 +2,10 @@ import { addPoses, NEUTRAL_POSE, type BodyPlan, type FightPose } from './fightPo
 import { fightPhysicalProfile } from './fightPhysicalProfile'
 import type { ArcadeFighter } from './types'
 
-export interface InertiaTiming {
-  frame: number
-  seconds: number
-  frozen: boolean
-}
+import { FIXED_STEP } from './fightClock'
+import { motionSteps, motionVelocity, type MotionTiming } from './fightMotionSteps'
+
+export type InertiaTiming = MotionTiming
 
 interface InertiaState {
   lastX: number
@@ -38,22 +37,24 @@ export function createLocomotionInertia() {
     cachedPose: NEUTRAL_POSE,
   }
   return (fighter: ArcadeFighter, timing: InertiaTiming): FightPose => {
-    if (timing.frozen) return state.cachedPose
+    const steps = motionSteps(state, timing, fighter.facing)
+    if (steps === 0) return state.cachedPose
     const dx = fighter.x - state.lastX
-    if (needsReset(state, { fighter, timing, dx })) {
+    if (steps < 0 || Math.abs(dx) > TELEPORT_THRESHOLD) {
       resetState(state, fighter, timing)
       return NEUTRAL_POSE
     }
-    const dt = clamp(timing.seconds - state.lastSeconds, 1 / 240, 1 / 20)
+    const dt = FIXED_STEP
     state.lastX = fighter.x
     state.lastSeconds = timing.seconds
     state.lastFrame = timing.frame
     if (!isLocomotionEligible(fighter)) {
-      decayState(state, dt)
+      decayState(state, dt * steps)
       state.cachedPose = NEUTRAL_POSE
       return NEUTRAL_POSE
     }
-    state.cachedPose = stepSpring(state, fighter, { dx, dt })
+    const speed = motionVelocity(dx * fighter.facing, steps)
+    for (let i = 0; i < steps; i++) state.cachedPose = stepSpring(state, fighter, speed)
     return state.cachedPose
   }
 }
@@ -81,14 +82,10 @@ export function physicalWalkAccent(fighter: ArcadeFighter, advancing: boolean): 
   }
 }
 
-function stepSpring(
-  state: InertiaState,
-  fighter: ArcadeFighter,
-  step: { dx: number; dt: number },
-): FightPose {
-  const { dx, dt } = step
+function stepSpring(state: InertiaState, fighter: ArcadeFighter, speed: number): FightPose {
+  const dt = FIXED_STEP
   const mass = massFactor(fighter)
-  const rawSpeed = clamp((dx * fighter.facing) / dt, -MAX_RAW_SPEED, MAX_RAW_SPEED)
+  const rawSpeed = clamp(speed, -MAX_RAW_SPEED, MAX_RAW_SPEED)
   const alpha = 1 - Math.exp((-dt * 12) / mass)
   state.filteredSpeed += (rawSpeed - state.filteredSpeed) * alpha
   const accel = rawSpeed - state.filteredSpeed
@@ -119,16 +116,6 @@ function inertiaPose(lean: number): FightPose {
 }
 
 const STANDING_LOCOMOTION_POSES = new Set(['idle', 'walk', 'guard'])
-
-function needsReset(
-  state: InertiaState,
-  input: { fighter: ArcadeFighter; timing: InertiaTiming; dx: number },
-): boolean {
-  const { fighter, timing, dx } = input
-  if (state.lastFrame < 0 || timing.frame < state.lastFrame) return true
-  if (timing.seconds <= state.lastSeconds) return true
-  return fighter.facing !== state.lastFacing || Math.abs(dx) > TELEPORT_THRESHOLD
-}
 
 function resetState(state: InertiaState, fighter: ArcadeFighter, timing: InertiaTiming): void {
   state.lastX = fighter.x

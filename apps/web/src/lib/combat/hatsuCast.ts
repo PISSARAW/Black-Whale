@@ -1,3 +1,4 @@
+import { rememberPlayerCast } from './observation'
 import type { Vec2 } from '../tour/types'
 import { resolveNamedHatsu } from './hatsu'
 import { strike } from './exchange'
@@ -105,8 +106,9 @@ export function castHatsu(
     rivalSide,
     fighter,
   })
-  if (core) return core
-  return castEffect({ state, current, side, effect, zone, hatsuId, paid, rivalSide })
+  const result =
+    core ?? castEffect({ state, current, side, effect, zone, hatsuId, paid, rivalSide })
+  return side === 'player' ? rememberPlayerCast(state, result) : result
 }
 
 interface CastContext extends HatsuCast {

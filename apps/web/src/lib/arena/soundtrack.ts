@@ -6,8 +6,7 @@ import { currentGraph, isMuffled, type Graph } from '../audio/steps/graph'
 import { renderFootstep } from '../audio/steps/voices'
 import { startSteps, stepsWereSilenced } from '../audio/steps'
 import type { CombatState, FighterState } from '../combat/types'
-import { hatsuById } from '../nen/hatsuRegistry'
-import { playArenaHatsu, playAuraChange } from './audio'
+import { playAuraChange } from './audio'
 
 export function enterArenaSound() {
   if (!stepsWereSilenced() && !currentGraph()) startSteps()
@@ -121,7 +120,7 @@ export class ArenaSoundtrack {
       this.stride = 0
       return
     }
-    opponentNen(before, view, opponent)
+    if (view.opponent.mode !== before.opponent.mode) playAuraChange(view.opponent.mode, opponent)
     if (view.opponent.height > 0) return
     const [x, z] = before.opponent.position
     this.stride += Math.hypot(opponent.at[0] - x, opponent.at[1] - z)
@@ -131,13 +130,4 @@ export class ArenaSoundtrack {
       renderFootstep({ ...graph, dry: emissionTarget(graph), send: undefined }, this.steps++, {}),
     )
   }
-}
-
-function opponentNen(before: CombatState, view: CombatState, place: Place) {
-  if (view.opponent.mode !== before.opponent.mode) playAuraChange(view.opponent.mode, place)
-  const cast = view.opponent.hatsuSequence
-  const sequence = cast && cast.lastAt !== before.opponent.hatsuSequence?.lastAt
-  const id = view.lastHatsuBySide.opponent
-  if (sequence || (id && id !== before.lastHatsuBySide.opponent))
-    playArenaHatsu('impact', hatsuById(sequence ? cast.id : id), place)
 }

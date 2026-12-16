@@ -156,6 +156,8 @@ export interface CombatEvent {
 }
 
 export interface CombatState {
+  /** Reproduce AI decisions and memory in recordings made before sight rules. */
+  legacySight?: true
   player: FighterState
   opponent: FighterState
   clock: number

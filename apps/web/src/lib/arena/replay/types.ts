@@ -49,6 +49,8 @@ export const DEFAULT_REPLAY_MATCH: ArenaReplayMatch = {
 }
 
 export interface ArenaReplay {
+  /** Older recordings used unconditional tracking and strike-based identification. */
+  sightRules?: true
   version: typeof ARENA_REPLAY_VERSION
   tickRate: number
   ticks: number

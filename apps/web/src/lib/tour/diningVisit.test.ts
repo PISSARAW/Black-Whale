@@ -112,7 +112,9 @@ describe('the free visit between decks 4 and 5', () => {
     expect(stairInteractionArrival({ link, to: link.to }, view)).toEqual(landing)
     expect(stairInteractionArrival({ link, to: link.from }, view)).toEqual(landing)
 
-    const other = ship.links.find((item) => item.kind === 'stair' && item !== link)!
+    const other = ship.links.find(
+      (item) => item.kind === 'stair' && item.from === 'tier-1-vvip-recreation-hall',
+    )!
     expect(stairInteractionArrival({ link: other, to: other.to }, view)).toBeUndefined()
   })
 

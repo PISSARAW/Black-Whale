@@ -12,10 +12,6 @@ it('reports directed candidates separately from stalls', () => {
         .flatMap((p) => p.doorways)
         .filter((d) => Math.hypot(d.end[0] - d.start[0], d.end[1] - d.start[1]) < 1.5).length,
   )
-  console.info(
-    'Spawn review',
-    rows.filter((r) => r.unsafe).map((r) => r.id),
-  )
   const s = { tier: 'test', mode: 'walk', yaw: 0, at: [0, 0] as [number, number] }
   expect(stalled(s)).toBe(false)
   expect(stalled({ ...s, from: s.at, target: [1, 0] })).toBe(true)

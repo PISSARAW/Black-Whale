@@ -11,26 +11,45 @@ export interface LinkWords {
 
 type NameOf = (entity: { name: string; nameFr: string }) => string
 
-export function linkPrompt(options: {
+interface PromptOptions {
   available: { link: Link; to: string } | null
   ship: Ship
   nameOf: NameOf
+  french?: boolean
+  touch?: boolean
   words: LinkWords
-}): string | null {
+}
+export function linkPrompt(options: PromptOptions): string | null {
   if (!options.available) return null
   const destination = options.ship.spaces.get(options.available.to)
   if (!destination) return null
-  const tier = options.ship.tiers.find((candidate) => candidate.id === destination.tierId)
-  const label = `${options.nameOf(destination)}${tier ? ` — ${options.nameOf(tier)}` : ''}`
+  const tier = options.ship.plans.get(destination.tierId)!.tier
+  const label = `${options.nameOf(destination)} — ${options.nameOf(tier)}`
   const described = options.available.link.retractable ? options.words.retractable(label) : label
   if (options.available.link.kind === 'door') {
-    return tier?.kind === 'interior'
+    return tier.kind === 'interior'
       ? options.words.enterInterior(options.nameOf(tier))
       : options.words.leaveInterior(options.nameOf(destination))
   }
+  if (options.available.link.kind === 'stair' && !options.available.link.retractable)
+    return stairPrompt(options, destination, described)
   return options.available.link.kind === 'bulkhead'
     ? options.words.takeBulkhead(described)
     : options.words.takeLink(described)
+}
+
+function stairPrompt(options: PromptOptions, destination: Space, described: string) {
+  const { link, to } = options.available!
+  const source = options.ship.spaces.get(to === link.to ? link.from : link.to)!
+  const origin = options.ship.plans.get(source.tierId)!.tier
+  const tier = options.ship.plans.get(destination.tierId)!.tier
+  if (origin.elevation === tier.elevation) return options.words.takeLink(described)
+  const up = origin.elevation < tier.elevation
+  const arrow = up ? '↑' : '↓'
+  if (!options.french || !/^tier-[1-5]$/.test(tier.id))
+    return arrow + ' ' + options.words.takeLink(described)
+  const action = up ? 'Monter au' : 'Descendre au'
+  return `${arrow} ${options.touch ? '' : 'E · '}${action} pont ${tier.id.slice(-1)} — ${options.nameOf(destination)}`
 }
 
 export function crossingLabel(options: {

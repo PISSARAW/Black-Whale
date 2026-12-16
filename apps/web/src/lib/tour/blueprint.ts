@@ -45,7 +45,10 @@ import type {
   WallSegment,
 } from './types'
 
-export const blueprint = applyPrinceApartmentPlans(blueprintJson as unknown as Blueprint)
+import { withDeckLandings } from './deckLandings'
+export const blueprint = withDeckLandings(
+  applyPrinceApartmentPlans(blueprintJson as unknown as Blueprint),
+)
 export { spawnFacing, spawnPoint }
 
 /** One deck, resolved: its spaces, the doorways between them, its walls. */

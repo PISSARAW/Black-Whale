@@ -958,6 +958,7 @@
       }
 
       const crossStair = (to: string, arrival?: JumpArrival, ride?: { link: Link; to: string }) => {
+        if (!linkIsOpen(world, to)) return
         const origin = currentTierId
         const from = spaceAt(ship.plans.get(origin)!, pointer)?.id ?? ''
         const start = pointer
@@ -972,6 +973,7 @@
           (laplace?.phase === 'vision') === inVision &&
           currentTierId === origin &&
           linkIsOpen(world, from) &&
+          linkIsOpen(world, to) &&
           Math.hypot(pointer[0] - start[0], pointer[1] - start[1]) < 6
         if (!prepareLandings.cross({ from, to, arrive, valid })) arrive()
       }
@@ -3254,7 +3256,7 @@
           event.preventDefault()
           return
         }
-        if (event.code === 'KeyE' || event.code === 'Enter') takeLink()
+        if (!event.repeat && (event.code === 'KeyE' || event.code === 'Enter')) takeLink()
         // The Nen vocabulary is one alphabet across the whole ship — the same
         // letters in the walk, in the arena and in the hunt — and every letter
         // in it is spoken for: R is Ren, C is Ko, G is Gyo, F is the physical
@@ -3289,6 +3291,7 @@
           return
         }
         const found = untrack(() => availableLink)
+        if (!linkIsOpen(world, spaceAt(ship.plans.get(currentTierId)!, pointer)?.id ?? null)) return
         if (found?.link.retractable && (!retractableGangwayOpen || !gangwayView?.passable)) return
         if (found?.link.retractable && !$comfort.jumpOnly) {
           beginGangway(found.link)

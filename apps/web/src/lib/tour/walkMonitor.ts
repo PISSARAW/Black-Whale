@@ -51,6 +51,9 @@ export function mountMonitor(ship: Ship, parent: HTMLElement) {
     }
     if (!box.open || now < drawAt) return
     drawAt = now + 100
+    draw(s)
+  }
+  function draw(s: WalkSample) {
     const room = s.room && ship.spaces.get(s.room)
     if (!room) return
     if (row?.id !== room.id) row = inspectSpace(ship, room)

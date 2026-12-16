@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FightVowLab from './FightVowLab.svelte'
   import FightTrainingTools from './FightTrainingTools.svelte'
   import FightCombatReference from './FightCombatReference.svelte'
   import { setTrainingResources, setTrainingDummy } from '$lib/fighting/trainingSession'
@@ -27,6 +28,7 @@
 </script>
 
 <FightCombatReference {language} onLaunch={launchReference} />
+<FightVowLab bind:state {language} />
 <FightTrainingTools
   {state}
   {language}

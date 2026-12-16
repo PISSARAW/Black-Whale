@@ -19,8 +19,14 @@ export const SEIYAKU_AGGRESSION_SEAL_FRAMES = 180 // 3 s
 export const SEIYAKU_AGGRESSION_POWER = 1.25
 export const SEIYAKU_BLIND_COST_FACTOR = 0.75
 
+export type LabReward = Extract<
+  NenContractReward,
+  'transfer-speed' | 'hatsu-power' | 'hatsu-discount'
+>
+
 export interface SeiyakuState {
   kind: SeiyakuKind
+  labReward?: LabReward
   /** Remaining frames; null means active for the whole round ('blind'). */
   remainingFrames: number | null
   backHoldFrames: number
@@ -31,7 +37,7 @@ const SEIYAKU_CONTRACTS: Record<
   SeiyakuKind,
   {
     restriction: NenContractDefinition['restrictions'][number]
-    reward: NenContractReward
+    reward: LabReward
     penalty: NenContractPenalty
   }
 > = {
@@ -82,20 +88,22 @@ export function swearSeiyaku(fighter: ArcadeFighter, kind: SeiyakuKind): ArcadeF
   }
 }
 
+export function activeReward(fighter: ArcadeFighter) {
+  const vow = fighter.seiyaku
+  if (!vow || vow.breached) return
+  return vow.labReward ?? SEIYAKU_CONTRACTS[vow.kind].reward
+}
+
 export function seiyakuSpeedActive(fighter: ArcadeFighter): boolean {
-  return Boolean(fighter.seiyaku?.kind === 'speed' && !fighter.seiyaku.breached)
+  return activeReward(fighter) === 'transfer-speed'
 }
 
 export function seiyakuHatsuPowerFactor(fighter: ArcadeFighter): number {
-  return fighter.seiyaku?.kind === 'aggression' && !fighter.seiyaku.breached
-    ? SEIYAKU_AGGRESSION_POWER
-    : 1
+  return activeReward(fighter) === 'hatsu-power' ? SEIYAKU_AGGRESSION_POWER : 1
 }
 
 export function seiyakuHatsuCostFactor(fighter: ArcadeFighter): number {
-  return fighter.seiyaku?.kind === 'blind' && !fighter.seiyaku.breached
-    ? SEIYAKU_BLIND_COST_FACTOR
-    : 1
+  return activeReward(fighter) === 'hatsu-discount' ? SEIYAKU_BLIND_COST_FACTOR : 1
 }
 
 export function seiyakuExhaustionThreshold(fighter: ArcadeFighter): number {
@@ -164,6 +172,14 @@ function stepFighterSeiyaku(fighter: ArcadeFighter, input?: FightInput): ArcadeF
   ) {
     return breachSeiyaku(fighter, vow.kind)
   }
+  if (vow.labReward)
+    return backHoldFrames === vow.backHoldFrames
+      ? fighter
+      : { ...fighter, seiyaku: { ...vow, backHoldFrames } }
+  return tickVow(fighter, vow, backHoldFrames)
+}
+
+function tickVow(fighter: ArcadeFighter, vow: SeiyakuState, backHoldFrames: number) {
   if (vow.remainingFrames === null) return fighter
   const remaining = vow.remainingFrames - 1
   if (remaining <= 0) return { ...fighter, seiyaku: undefined }
@@ -181,4 +197,21 @@ export function advanceSeiyaku(
   const opponent = stepFighterSeiyaku(swornOpponent, inputs.opponent)
   if (player === state.player && opponent === state.opponent) return state
   return { ...state, player, opponent }
+}
+
+// Evaluate the lab restriction after the current inputs have taken effect, including the final tick.
+export function finishLabVow(state: FightState): FightState {
+  const fighter = state.player
+  const vow = fighter.seiyaku
+  if (state.mode !== 'training' || !vow?.labReward || vow.breached) return state
+  const breached =
+    (vow.kind === 'blind' && fighter.gyoFocus) ||
+    nenContractBreached(seiyakuNenContract(vow.kind), {
+      fighter,
+      retreatFrames: vow.backHoldFrames,
+    })
+  const player = breached
+    ? breachSeiyaku(fighter, vow.kind)
+    : tickVow(fighter, vow, vow.backHoldFrames)
+  return player === fighter ? state : { ...state, player }
 }

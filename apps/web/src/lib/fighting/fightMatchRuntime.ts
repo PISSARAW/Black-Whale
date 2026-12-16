@@ -61,6 +61,7 @@ export function createFightMatchRuntime(
   }
   function apply(state: FightState, command: ReplayCommand) {
     if (replays.active) return state
+    if (state.mode === 'training') recordBoundary(state)
     const after = applyReplayCommand(state, command)
     if (
       state.phase === 'ready' &&

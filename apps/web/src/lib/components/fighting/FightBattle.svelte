@@ -202,7 +202,7 @@
       <FightChrolloLiveBook {state} {language} {actions} />
     {/if}
     {#if !paused && !victoryActive}<FightMatchOverlays
-        {state}
+        bind:state
         {language}
         replay={replays.active}
         {introEnabled}

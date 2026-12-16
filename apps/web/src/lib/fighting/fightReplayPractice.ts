@@ -24,8 +24,11 @@ export function practiceReplay(
   packet: number,
 ): FightState | null {
   if (!canPracticeReplay(state)) return null
+  const practice = structuredClone(state)
+  // Rehearsals use local versus rules, so an experimental bonus must not persist.
+  if (practice.player.seiyaku?.labReward) practice.player.seiyaku = undefined
   return {
-    ...structuredClone(state),
+    ...practice,
     mode: 'versus-local',
     training: undefined,
     replayPractice: { source, packet },

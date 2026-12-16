@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { penalties, restrictions, rewards } from '$lib/fighting/vowLab'
+  import { FIGHT_FPS } from '$lib/fighting/fightClock'
   import { GUARD_LABELS } from '$lib/fighting/combatProperties'
   import { attackData, attackPhase } from '$lib/fighting/frameData'
   import { moveById } from '$lib/fighting/movesets'
@@ -9,6 +11,8 @@
   export let state: FightState
   export let language: 'fr' | 'en'
 
+  $: vow = state.player.seiyaku
+  $: i = language === 'fr' ? 0 : 1
   $: measurement = state.training?.measurement
   $: data = state.player.attack ? attackData(state.player.attack.kind, state.player) : null
   $: move = moveById(state.player.attack?.moveId)
@@ -16,6 +20,22 @@
 </script>
 
 <div class="training-frame-data">
+  {#if vow?.labReward}
+    <strong
+      >{vow.breached
+        ? language === 'fr'
+          ? 'Serment rompu'
+          : 'Vow broken'
+        : rewards[vow.labReward][i]}</strong
+    >
+    <span
+      >{vow.breached ? penalties[vow.kind][i] : restrictions[vow.kind][i]}
+      {#if !vow.breached && vow.remainingFrames !== null}
+        · {Math.ceil(vow.remainingFrames / FIGHT_FPS)} s{/if}
+      {#if !vow.breached && vow.kind === 'aggression'}
+        · {vow.backHoldFrames}/10{/if}</span
+    >
+  {/if}
   <strong
     >{move
       ? language === 'fr'

@@ -1,3 +1,4 @@
+import { REACH_PLANS, REACH_SWAY, REACH_NEN, REACH_STEPS } from './reachDecisions'
 import {
   INITIATIVE_PLANS,
   INITIATIVE_SWAY,
@@ -96,6 +97,7 @@ const SWAY: Partial<Record<FighterId, (f: ArcadeFighter) => boolean>> = {
   ...POSITION_SWAY,
   ...PREPARATION_SWAY,
   ...INITIATIVE_SWAY,
+  ...REACH_SWAY,
   furykov: (f) => Boolean(alerted(f)) || testGuard(f).length > 0,
   cluck: (f) => f.ryuWindow === 0,
   beyond: (f) => !repeatedGuard(f) && f.nen.mode !== 'ren',
@@ -112,6 +114,7 @@ const PLANS: Partial<Record<FighterId, Plan>> = {
   ...POSITION_PLANS,
   ...PREPARATION_PLANS,
   ...INITIATIVE_PLANS,
+  ...REACH_PLANS,
   furykov: ({ opponent: f }) => (alerted(f) ? ['backHeavy', 'standingLight'] : testGuard(f)),
   cluck: courier,
   beyond: ({ opponent: f }, gap) =>
@@ -138,6 +141,7 @@ export const MISSION_STEPS: Partial<Record<FighterId, Step>> = {
   ...POSITION_STEPS,
   ...PREPARATION_STEPS,
   ...INITIATIVE_STEPS,
+  ...REACH_STEPS,
   padaille: (f, gap) => (f.padailleTool && gap > 7 ? 1 : undefined),
   sayird: (f, gap) => (f.ryuWindow > 0 && gap > 6 ? 1 : undefined),
   terebellum: (f, gap) => (f.ryuWindow > 0 ? (gap > 5 ? 1 : 0) : undefined),
@@ -156,6 +160,7 @@ const MISSION_NEN: Partial<Record<FighterId, Nen>> = {
   ...POSITION_NEN,
   ...PREPARATION_NEN,
   ...INITIATIVE_NEN,
+  ...REACH_NEN,
   furykov: ({ opponent: f }) => (alerted(f) ? { gyo: true } : undefined),
   cluck: (s) =>
     controlledEntities(s, 'opponent', 'cluck').length && s.opponent.blocking

@@ -12,6 +12,7 @@ const TEMPO = {
   brake: [0.4, 0.95],
   chase: [0.23, 0.56],
   flick: [0.71, 0.85],
+  snap: [0.19, 0.9],
 } as const
 
 type Tempo = keyof typeof TEMPO
@@ -47,12 +48,12 @@ const STYLES = {
   benjamin: style('surge', 'brake', [0.12, 'head']),
   biscuit: style('flick', 'coil', [-0.42, 'torso']),
   bonolenov: style('check', 'glide', [-0.88, 'feet']),
-  franklin: style('measured', 'brake', [-1.55, 'torso']),
-  saiyu: style('glide', 'flick', [-1.17, 'feet']),
-  shizuku: style('chase', 'coil', [1.02, 'hands']),
+  franklin: style('check', 'brake', [-1.55, 'torso']),
+  saiyu: style('chase', 'flick', [-1.17, 'feet']),
+  shizuku: style('measured', 'measured', [1.02, 'hands']),
   padaille: style('coil', 'chase', [1.58, 'hands']),
-  gel: style('measured', 'flick', [-1.62, 'hands']),
-  leorio: style('chase', 'surge', [0.9, 'head']),
+  gel: style('coil', 'snap', [-1.62, 'hands']),
+  leorio: style('surge', 'surge', [0.9, 'head']),
   tserriednich: style('check', 'check', [-0.18, 'head']),
   feitan: style('flick', 'surge', [-1.42, 'feet']),
   theta: style('brake', 'chase', [0.37, 'head']),

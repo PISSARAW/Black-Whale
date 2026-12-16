@@ -33,13 +33,13 @@ export const additionalFighterMovement = {
   }),
   gel: movement({
     guard: 'extended',
-    centre: 'upright',
+    centre: 'back',
     step: 'glide',
     tempo: 'fluid',
     recovery: 'elastic',
     numbers: [1.04, 1.04, 1.06, 0.98, 0.9, 1.04],
-    freeHand: 'snake hand coils near the wrist',
-    secondary: 'spine undulates without bobbing',
+    freeHand: 'left hand stays near the chest',
+    secondary: 'right shoulder recoils before the next extension',
   }),
   lynch: movement({
     guard: 'low',

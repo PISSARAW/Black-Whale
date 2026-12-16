@@ -61,6 +61,7 @@ const PAGES = [
 ] as const
 
 const aliases: Record<string, string[]> = {
+  '/clash': ['Clash', 'Guide Clash', 'Clash roster'],
   '/': ['Black Whale', 'Search engine', 'Moteur de recherche'],
   '/theories/arena': ['Compare fan theories', 'Comparer les théories'],
   '/theories/community': ['Theory creators', 'Créateurs de théories', 'YouTube'],

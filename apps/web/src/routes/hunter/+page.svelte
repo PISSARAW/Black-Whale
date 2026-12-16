@@ -97,6 +97,13 @@
       ? 'Retrouve tes favoris et ta limite de lecture sur un autre appareil.'
       : 'Take your theory favorites and reading limit to another device.'}
   </p>
+  <p>
+    <a href={$link('/clash')}>Black Whale Clash</a>
+    {#if data.playable.fighters === null}
+      · <a href={$link('/fighting/profile')}
+        >{fr ? 'Maîtrise et saisons de Clash' : 'Clash mastery and seasons'}</a
+      >{/if}
+  </p>
   <p role="status">{message}</p>
   <fieldset disabled={busy}>
     {#if !ready}

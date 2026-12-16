@@ -1,3 +1,4 @@
+import { clashDocuments } from './clashIndex'
 import { portugueseDocuments } from './portugueseAtlas/catalog'
 import { spanishDocuments } from './spanishAtlas/catalog'
 import { tourAliases } from './arabicAtlas/variants'
@@ -273,6 +274,7 @@ async function buildSearchCatalog() {
         onlyUncapped: !film.chapters,
       })),
       ...charactersIndex(characters),
+      ...clashDocuments(characters),
       ...abilitiesIndex(abilities, { firstChapter: visibility.firstVisibleChapter, names }),
       ...eventsIndex(events),
       ...placesIndex(blueprint.spaces),

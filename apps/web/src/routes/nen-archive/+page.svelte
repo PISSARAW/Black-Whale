@@ -7,11 +7,14 @@
   import { NEN_ARCHIVE_ENTRIES, archiveCopy, type NenArchiveEntry } from '$lib/nen/archive'
   import Seo from '$lib/components/Seo.svelte'
   import NenArchiveScene from '$lib/nen/NenArchiveScene.svelte'
+  import { page } from '$app/stores'
   import { locale } from '$lib/i18n'
 
   type Filter = 'all' | NenArchiveEntry['category']
 
   let selected = NEN_ARCHIVE_ENTRIES[0]
+  $: entryId = $page.data.spoilerFilter?.limit == null ? $page.url.searchParams.get('entry') : null
+  $: selected = NEN_ARCHIVE_ENTRIES.find((item) => item.id === entryId) ?? NEN_ARCHIVE_ENTRIES[0]
   let filter: Filter = 'all'
   let query = ''
   let command = ''

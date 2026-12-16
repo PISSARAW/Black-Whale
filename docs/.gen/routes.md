@@ -14,8 +14,19 @@
 | `abilities` | `+page.server.ts`, `+page.svelte`, `AbilityComparison.svelte`, `page.server.test.ts` |
 | `abilities/[slug]` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
 | `about` | `+page.server.ts`, `+page.svelte` |
+| `alerts` | `+page.svelte`, `alerts.css` |
+| `alerts/items` | `+server.ts` |
+| `ar/black-whale/tour` | `+server.ts`, `atlas.css`, `atlas.test.ts`, `atlas.ts`, `citations.test.ts`, `server.test.ts`, `tour.css`, `variants.test.ts` |
+| `ar/black-whale/tour/[stop]` | `+server.ts` |
+| `ar/black-whale/tour/answers.json` | `+server.ts` |
+| `ar/black-whale/tour/faq` | `+server.ts`, `faq.css`, `server.test.ts` |
+| `ar/black-whale/tour/media` | `+server.ts`, `media.css`, `render.ts`, `server.test.ts` |
+| `ar/black-whale/tour/media/[video]` | `+server.ts` |
+| `ar/black-whale/tour/share` | `+server.ts`, `server.test.ts`, `share.css` |
+| `ar/black-whale/tour/source.md` | `+server.ts` |
+| `ar/llms.txt` | `+server.ts` |
 | `archive-coverage` | `+page.server.ts`, `+page.svelte`, `ModelCoverage.svelte` |
-| `arena` | `+layout.svelte`, `+page.svelte`, `+page.ts`, `ArenaDuelSetup.svelte`, `ArenaMainMenu.svelte`, `ArenaModeChoices.svelte`, `arena.css` |
+| `arena` | `+layout.svelte`, `+page.svelte`, `+page.ts`, `ArenaArcade.svelte`, `ArenaDuelSetup.svelte`, `ArenaFootwork.svelte`, `ArenaGoal.svelte`, `ArenaIntel.svelte`, `ArenaMainMenu.svelte`, `ArenaModeChoices.svelte`, `ArenaObjectives.svelte`, `ArenaOpponentStatus.svelte`, `ArenaPursuit.svelte`, `ArenaRecovery.svelte`, `ArenaRematch.svelte`, `ArenaResult.svelte`, `ArenaScore.svelte`, `ArenaSector.svelte`, `ArenaTools.svelte`, `ObjectiveScore.svelte`, `arena.css`, `arenaMovement.css`, `nen-layout.css` |
 | `arena/pvp` | `+page.svelte` |
 | `arena/pvp/[matchId]` | `+page.svelte`, `+page.ts` |
 | `arena/pvp/api/matches` | `+server.ts` |
@@ -49,11 +60,15 @@
 | `compare` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts`, `projections.server.ts` |
 | `consciousness/[id]` | `+page.server.ts`, `+page.svelte` |
 | `discover` | `+server.ts` |
+| `discover/feed` | `+page.server.ts`, `+page.svelte`, `feed.css`, `feed.test.ts`, `feed.ts` |
+| `es` | `spanish.test.ts` |
+| `es/black-whale/tour/[...page]` | `+server.ts` |
+| `es/llms.txt` | `+server.ts` |
 | `events` | `eventSources.test.ts` |
 | `events/[slug]` | `+page.server.ts`, `+page.svelte`, `page.server.test.ts` |
 | `events/[slug]/source.md` | `+server.ts` |
 | `expressions` | `+page.svelte` |
-| `fighting` | `+layout.svelte`, `+page.server.ts`, `+page.svelte`, `FightingGame.svelte`, `battleCallbacks.ts`, `directFightKeyboard.ts`, `fighting.css`, `fightingControls.ts`, `fightingCopy.ts`, `fightingEvents.ts`, `fightingKeyboard.ts`, `fightingKeys.ts`, `fightingLifecycle.test.ts`, `fightingLifecycle.ts`, `fightingMatch.css`, `fightingPageHelpers.ts`, `fightingQueuedActions.ts` |
+| `fighting` | `+layout.svelte`, `+page.server.ts`, `+page.svelte`, `FightingGame.svelte`, `battleCallbacks.ts`, `directFightKeyboard.ts`, `fightTaps.test.ts`, `fightTaps.ts`, `fighting.css`, `fightingControls.ts`, `fightingCopy.ts`, `fightingEvents.ts`, `fightingKeyboard.ts`, `fightingKeys.ts`, `fightingLifecycle.test.ts`, `fightingLifecycle.ts`, `fightingMatch.css`, `fightingPageHelpers.ts`, `fightingQueuedActions.ts` |
 | `fighting/[screen]` | `+page.svelte`, `+page.ts` |
 | `fighting/island-duel` | `+page.server.ts`, `+page.svelte` |
 | `fighting/profile` | `+page.svelte` |
@@ -75,6 +90,8 @@
 | `health` | `+server.ts` |
 | `hunt` | `+page.svelte` |
 | `hunt/editor` | `+page.svelte` |
+| `hunter` | `+page.svelte`, `License.svelte`, `license.test.ts`, `license.ts`, `merge.test.ts` |
+| `hunter/session` | `+server.ts`, `hunter.test.ts` |
 | `indexnow-key.txt` | `+server.ts` |
 | `infiltration` | `+page.svelte` |
 | `investigation` | `+page.server.ts`, `+page.svelte` |
@@ -85,13 +102,21 @@
 | `knowledge/[character]` | `+page.server.ts`, `+page.svelte` |
 | `llms-full.txt` | `+server.ts` |
 | `llms.txt` | `+server.ts`, `server.test.ts` |
+| `my-maps` | `+page.svelte`, `Chart.svelte`, `atlas.test.ts`, `atlas.ts`, `maps.css` |
 | `mysteries` | `+page.server.ts`, `+page.svelte` |
 | `mysteries/[slug]` | `+page.server.ts`, `+page.svelte` |
+| `nen-academy` | `+page.server.ts`, `+page.svelte`, `Dojo.svelte`, `Lessons.svelte`, `Profile.svelte`, `Studio.svelte`, `Water.svelte`, `academy.css`, `academy.test.ts`, `course.server.ts`, `exam.server.ts`, `glass.ts`, `model.ts` |
+| `nen-academy/dojo` | `+server.ts`, `dojo.test.ts` |
+| `nen-academy/tutor` | `+server.ts`, `guide.server.ts`, `guide.test.ts` |
 | `nen-archive` | `+page.svelte`, `archive-details.css`, `archive-layout.css`, `archive-responsive.css` |
 | `nen-simulator` | `+page.server.ts`, `+page.svelte`, `Exchange.svelte` |
+| `news` | `+page.svelte` |
 | `og/[app]/card.png` | `+server.ts` |
 | `perspectives` | `+page.server.ts`, `+page.svelte` |
 | `perspectives/[character]` | `+page.server.ts`, `+page.svelte` |
+| `pt-br` | `portuguese.test.ts` |
+| `pt-br/black-whale/tour/[...page]` | `+server.ts` |
+| `pt-br/llms.txt` | `+server.ts` |
 | `questions` | `+page.server.ts`, `+page.svelte` |
 | `questions/[slug]` | `+page.server.ts`, `+page.svelte` |
 | `recap` | `+page.server.ts`, `+page.svelte` |

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Metadata from '$lib/discovery/Metadata.svelte'
   import { onMount } from 'svelte'
   import { base } from '$app/paths'
   import IslandScene from '$lib/IslandScene.svelte'
@@ -236,7 +237,12 @@
   }
 </script>
 
-<svelte:head><title>Greed Island · Expédition à deux</title></svelte:head>
+<Metadata
+  path="/duo"
+  title="Greed Island · Expédition à deux"
+  description="Créez ou rejoignez une expédition à deux dans Greed Island et explorez l’île avec un classeur partagé dans votre navigateur."
+  kind="WebPage"
+/>
 <svelte:window onkeydown={useBook} />
 <main class="game-shell" class:playing={Boolean(view)} aria-busy={!ready}>
   {#if view}

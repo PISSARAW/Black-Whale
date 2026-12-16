@@ -118,11 +118,16 @@ test.describe('the walk', () => {
     // keyboard — so this is the same gesture on both projects.
     const ask = page.getByRole('button', { name: /Examine|Examiner/ })
     await expect(ask).toBeVisible({ timeout: 30_000 })
-    // Centred rather than merely scrolled into view: the page's own header is
-    // sticky, and Playwright's default lands the button underneath it.
-    await ask.evaluate((node) => node.scrollIntoView({ block: 'center' }))
-    if (isMobile) await ask.tap()
-    else await ask.click()
+    if (isMobile) {
+      // The immersive view keeps the walk controls inside the touch viewport.
+      const fullscreen = page.locator('.tour-toolbar .fullscreen-button')
+      await fullscreen.tap()
+      await expect(fullscreen).toHaveAttribute('aria-pressed', 'true')
+      await ask.tap()
+    } else {
+      await ask.evaluate((node) => node.scrollIntoView({ block: 'center' }))
+      await ask.click()
+    }
 
     const card = page.getByRole('complementary', { name: /Evidence|Pièce à conviction/ })
     await expect(card).toBeVisible()

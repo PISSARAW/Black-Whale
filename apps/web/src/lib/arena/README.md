@@ -96,13 +96,9 @@ Arena keeps its open room; the duel inside it speaks Clash.
 - **Opponent** — [aiCombo.ts](aiCombo.ts) opens on an authored ground route and
   follows it inside the cancel window: 1, 3 or 5 moves by difficulty.
 
-Authored lunges now advance progressively during startup on the fighter's local
-3D attack axis, stop at bodies and walls, and are checked against Clash's lane
-position in the parity gate.
+Authored lunges now advance progressively during startup on the fighter's local 3D attack axis, stop at bodies and walls, and are checked against Clash's lane position in the parity gate.
 
-Authored contact hitstop now freezes Arena's combat clock and bodies while
-keeping a follow-up command buffered. The POV camera reads the same deterministic
-freeze for ranked impact recoil, disabled by reduced-motion preferences.
+Authored contact hitstop now freezes Arena's combat clock and bodies while keeping a follow-up command buffered. The POV camera reads the same deterministic freeze for ranked impact recoil, disabled by reduced-motion preferences.
 
 [combat/fightingHatsu.ts](../combat/fightingHatsu.ts) is the explicit identity gate for named
 specials including Chain Jail, Bungee Gum, Cyclotron, Double Machine Gun,
@@ -148,10 +144,7 @@ exchanges explain confirms, whiffs, safe pressure and punish windows. The six-st
 Arena initiation now requires a real authored hit, a two-hit cancel route and an
 actually blocked opponent move rather than completing on button presses alone.
 
-Finished Arena replays now include a player-POV coach. It scans the deterministic
-timeline once, identifies conservative recovery opportunities and punishments,
-then lets the player review the contact or branch from just before the exchange.
-The diagnosis never consults concealed intent and is explicitly non-exhaustive.
+Finished Arena replays now include a player-POV coach. It scans the deterministic timeline once, identifies conservative recovery opportunities and punishments, then lets the player review the contact or branch from just before the exchange. The diagnosis never consults concealed intent and is explicitly non-exhaustive.
 
 `parity.ts` is the migration boundary toward one combat truth. It runs Arena
 commands on Clash's 60 Hz cadence and emits a small, presentation-independent
@@ -161,9 +154,7 @@ Hisoka strike now has an executable parity gate. Its guarded variant shares the
 Nen engine's six-frame parry contract, records parry separately from block and
 temporarily focuses Ryū on the struck zone before restoring its prior split.
 
-Both roster identities are stored in the match. Each player command also carries
-its fighter and move slot, while the opponent AI reuses its recorded roster
-moveset. Replay validation therefore never depends on mutable UI state.
+Both roster identities are stored in the match. Each player command also carries its fighter and move slot, while the opponent AI reuses its recorded roster moveset. Replay validation therefore never depends on mutable UI state.
 
 ## Match lifecycle
 
@@ -191,12 +182,7 @@ Campaign links are full presets with terrain, challenge, doctrine, difficulty, f
 
 `/arena/pvp` creates an invite-only match. The HTTP transport authenticates each seat with an opaque session token, rejects client ticks and teleports, and polls snapshots from `AuthoritativeArenaMatch`. The token in session storage supports page reloads while the server process lives. The registry is intentionally in-process: horizontal deployment or restart-safe matches require a shared coordinator before PvP can span several Node processes.
 
-The PvP client predicts only its own authenticated commands. Each authoritative
-snapshot acknowledges a sequence, discards confirmed inputs and replays the
-remaining queue over the corrected state. Stale polling responses cannot rewind
-the client, rejected commands discard every dependent prediction, and the HUD
-reports pending inputs and corrections. The server remains the sole clock and
-referee; Arena never predicts an opponent command.
+The PvP client predicts only its own authenticated commands. Each authoritative snapshot acknowledges a sequence, discards confirmed inputs and replays the remaining queue over the corrected state. Stale polling responses cannot rewind the client, rejected commands discard every dependent prediction, and the HUD reports pending inputs and corrections. The server remains the sole clock and referee; Arena never predicts an opponent command.
 
 ## Alternative solo objectives
 

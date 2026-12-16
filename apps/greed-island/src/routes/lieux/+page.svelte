@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Metadata from '$lib/discovery/Metadata.svelte'
   import { goto } from '$app/navigation'
   import { base } from '$app/paths'
   import { page } from '$app/stores'
@@ -67,9 +68,12 @@
   })
 </script>
 
-<svelte:head>
-  <title>{selection.name} · Greed Island</title>
-</svelte:head>
+<Metadata
+  path="/lieux"
+  title="Atlas 3D des lieux de Greed Island"
+  description="Explorez les villes et les secteurs de Greed Island en 3D, avec leurs plans et leurs liens vers le jeu de fans Hunter × Hunter."
+  kind="CollectionPage"
+/>
 
 <main>
   <nav aria-label="Vues de l’atlas">

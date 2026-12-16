@@ -1,7 +1,7 @@
 <script lang="ts">
   import '$lib/components/game/mode-hud.css'
   import { modeShortcut, runModeCommand } from '$lib/components/game/modeKeyboard'
-  import { onDestroy, type Snippet } from 'svelte'
+  import { onDestroy, onMount, type Snippet } from 'svelte'
   import ReconstructionTransport from './ReconstructionTransport.svelte'
   import { t } from '$lib/i18n'
   import { Fullscreen } from '$lib/tour/fullscreen.svelte'
@@ -57,6 +57,10 @@
     filters: Snippet<[boolean, (value: boolean) => void, () => void]>
   } = $props()
   let panel = $state<'timeline' | 'event' | 'person' | 'filters' | null>(null)
+  let toolbarReady = $state(false)
+  onMount(() => {
+    toolbarReady = true
+  })
   let showNames = $state(false)
   let selectedDeck = $state<string | null>(null)
   let opener = $state<HTMLElement | null>(null)
@@ -116,15 +120,20 @@
       <button
         type="button"
         aria-pressed={viewMode === 'overview'}
+        disabled={!toolbarReady}
         onclick={() => (viewMode = 'overview')}>{$reconstructionWords.ship}</button
       >
-      <button type="button" aria-pressed={viewMode === 'scene'} onclick={onEnter}
-        >{$reconstructionWords.scene}</button
+      <button
+        type="button"
+        disabled={!toolbarReady}
+        aria-pressed={viewMode === 'scene'}
+        onclick={onEnter}>{$reconstructionWords.scene}</button
       >
     </nav>
     <label class="observer"
       ><span class="sr-only">{$t.reconstruction.perspective}</span><select
         aria-busy={loading}
+        disabled={!toolbarReady}
         bind:value={observer}
         ><option value="canon">{$t.reconstruction.canonicalPerspective}</option
         >{#each observers as character (character.id)}<option value={character.id}
@@ -136,12 +145,14 @@
       <button
         type="button"
         onclick={(event) => openPanel('timeline', event.currentTarget)}
+        disabled={!toolbarReady}
         aria-haspopup="dialog"
         aria-keyshortcuts="M">{$reconstructionWords.timeline}</button
       >
       <button
         type="button"
         class:filtered
+        disabled={!toolbarReady}
         onclick={(event) => openPanel('filters', event.currentTarget)}
         aria-haspopup="dialog"
         >{$reconstructionWords.filters}{#if filtered || showNames}<span aria-hidden="true">
@@ -151,6 +162,7 @@
       <button
         type="button"
         class="fullscreen"
+        disabled={!toolbarReady}
         onclick={() => screen.toggle()}
         aria-pressed={screen.immersive}
         aria-label={screen.immersive ? $t.tour.fullscreen.exit : $t.tour.fullscreen.enter}

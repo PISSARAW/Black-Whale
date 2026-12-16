@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Metadata from '$lib/discovery/Metadata.svelte'
   import { goto } from '$app/navigation'
   import { base } from '$app/paths'
   import { page } from '$app/stores'
@@ -46,13 +47,12 @@
   }
 </script>
 
-<svelte:head>
-  <title>{character.name} · Registre de Greed Island</title>
-  <meta
-    name="description"
-    content="Personnages, voix, comportement et techniques de Nen dans Greed Island."
-  />
-</svelte:head>
+<Metadata
+  path="/personnages"
+  title="Registre des personnages de Greed Island"
+  description="Retrouvez les personnages de Greed Island, leurs apparitions, leurs voix et leurs techniques de Nen dans Hunter × Hunter."
+  kind="CollectionPage"
+/>
 
 <main class="cast-page">
   <nav aria-label="Greed Island">

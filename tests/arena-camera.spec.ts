@@ -47,8 +47,11 @@ test('Arena camera switches perspective and remembers the chosen lens', async ({
         ['touchmove', 190],
         ['touchend', 190],
       ] as const) {
-        const finger = new Touch({ identifier: 5, target, clientX: x, clientY: 240 })
-        target.dispatchEvent(new TouchEvent(type, { changedTouches: [finger], bubbles: true }))
+        const event = new Event(type, { bubbles: true, cancelable: true })
+        Object.defineProperty(event, 'changedTouches', {
+          value: [{ identifier: 5, target, clientX: x, clientY: 240 }],
+        })
+        target.dispatchEvent(event)
       }
     })
   } else {
@@ -89,15 +92,18 @@ test('movement controls move the player and release on blur', async ({ page, isM
     await stick.tap({ trial: true })
     await stick.evaluate((target) => {
       const box = target.getBoundingClientRect()
-      const finger = new Touch({
-        identifier: 1,
-        target,
-        clientX: box.left + box.width / 2 + 30,
-        clientY: box.top + box.height / 2,
+      const event = new Event('touchstart', { bubbles: true, cancelable: true })
+      Object.defineProperty(event, 'changedTouches', {
+        value: [
+          {
+            identifier: 1,
+            target,
+            clientX: box.left + box.width / 2 + 30,
+            clientY: box.top + box.height / 2,
+          },
+        ],
       })
-      target.dispatchEvent(
-        new TouchEvent('touchstart', { changedTouches: [finger], bubbles: true }),
-      )
+      target.dispatchEvent(event)
     })
   } else await page.keyboard.down('KeyD')
   const distanceFrom = async (point: readonly number[]) => {

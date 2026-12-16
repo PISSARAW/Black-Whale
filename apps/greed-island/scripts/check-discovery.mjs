@@ -31,7 +31,12 @@ async function checkPages() {
     (match) => new URL(match[1]).pathname,
   )
   assert.equal(paths.length, new Set(paths).size)
-  for (const route of ['/duo', '/lieux', '/personnages', '/bestiaire']) await read(route)
+  for (const route of ['/duo', '/lieux', '/personnages', '/bestiaire']) {
+    assert.ok(paths.includes(route), route)
+    metadata(await read(route), route)
+  }
+  metadata(await read('/lieux?lieu=antokiba'), '/lieux')
+  metadata(await read('/personnages?nom=biscuit'), '/personnages')
   const cards = paths.filter((path) => path.startsWith('/cards/'))
   assert.equal(cards.length, 184)
   const list = await read('/cards')

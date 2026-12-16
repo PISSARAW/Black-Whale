@@ -375,7 +375,9 @@ jobs:
           docker run -d --name greed-island-smoke -p 127.0.0.1:3004:3004 black-whale/greed-island:ci
           trap 'docker logs greed-island-smoke; docker rm -f greed-island-smoke' EXIT
           curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:3004/ -o greed-island.html
-          grep -q '<title>Explore Greed Island</title>' greed-island.html
+          grep -Fq 'rel="canonical" href="https://greed-island.exploreblackwhale.com/"' greed-island.html
+          curl -fsS http://127.0.0.1:3004/sitemap.xml -o greed-island-sitemap.xml
+          grep -Fq '<loc>https://greed-island.exploreblackwhale.com/cards/017</loc>' greed-island-sitemap.xml
 
       # The images were slimmed by listing what the runtime opens rather than
       # copying the checkout. That is only true for as long as nobody adds a

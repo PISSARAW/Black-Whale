@@ -6,6 +6,11 @@ import type { FightSituation } from './fightSituationalExpressions'
 // The endpoints of every lunge and the length of the punish window stay fixed.
 type Timing = { drive: number; miss: number }
 const choices: Partial<Record<FighterId, (f: ArcadeFighter) => Timing | undefined>> = {
+  franklin: (f) => (f.ryuWindow > 0 ? { drive: 0.63, miss: -1.93 } : undefined),
+  saiyu: (f) => (f.motion?.heldDirection === -f.facing ? { drive: 1.16, miss: -1.48 } : undefined),
+  shizuku: (f) => (f.ryuWindow > 0 ? { drive: 0.82, miss: 0.52 } : undefined),
+  gel: (f) => (f.ryuWindow > 0 ? { drive: 0.54, miss: -2.06 } : undefined),
+  leorio: (f) => (f.motion?.heldDirection === f.facing ? { drive: 1.24, miss: 1.34 } : undefined),
   hisoka: (f) => (f.motion?.heldDirection === -f.facing ? { drive: 0.62, miss: -1.72 } : undefined),
   chrollo: (f) =>
     f.ryuWindow > 0 && f.chrolloBook?.open ? { drive: 1.26, miss: -0.55 } : undefined,
@@ -78,6 +83,11 @@ function defensiveExpression(f: ArcadeFighter): FightSituation | undefined {
   return undefined
 }
 const WALK: Partial<Record<FighterId, FightSituation>> = {
+  franklin: 'determination',
+  saiyu: 'confidence',
+  shizuku: 'concentration',
+  gel: 'vigilance',
+  leorio: 'determination',
   hisoka: 'confidence',
   chrollo: 'concentration',
   benjamin: 'determination',
@@ -112,6 +122,11 @@ const WALK: Partial<Record<FighterId, FightSituation>> = {
 
 type Accent = { push: number; pitch: number; rays: number }
 const CONTACTS: Partial<Record<FighterId, Accent>> = {
+  franklin: { push: 1.2, pitch: -18, rays: 1 },
+  saiyu: { push: 0.95, pitch: 9, rays: 2 },
+  shizuku: { push: 1.04, pitch: -6, rays: -1 },
+  gel: { push: 0.72, pitch: 16, rays: -2 },
+  leorio: { push: 1.12, pitch: -11, rays: 3 },
   hisoka: { push: 0.87, pitch: 14, rays: 1 },
   chrollo: { push: 0.68, pitch: 6, rays: -2 },
   benjamin: { push: 1.17, pitch: -14, rays: 1 },

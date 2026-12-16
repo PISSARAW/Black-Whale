@@ -26,8 +26,8 @@ export const ROSTER_COMBAT_ROUTES: Record<
     ['airLight', 'airHeavy'],
   ],
   saiyu: [
-    ['standingLight', 'standingHeavy', 'lowHeavy'],
-    ['lowLight', 'forwardLight', 'forwardHeavy'],
+    ['standingLight', 'standingHeavy', 'forwardHeavy'],
+    ['lowLight', 'standingHeavy', 'lowHeavy'],
     ['backHeavy', 'forwardLight'],
     ['airLight', 'airHeavy'],
   ],
@@ -99,7 +99,7 @@ export const ROSTER_COMBAT_ROUTES: Record<
   ],
   leorio: [
     ['standingLight', 'forwardLight', 'backHeavy'],
-    ['lowLight', 'standingHeavy', 'forwardHeavy'],
+    ['lowLight', 'standingHeavy', 'backHeavy'],
     ['backHeavy', 'forwardHeavy'],
     ['airLight', 'airHeavy'],
   ],

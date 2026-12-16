@@ -1,4 +1,10 @@
-import { blinkyBloodReady, blinkyState, inBlinkyNozzle } from './blinky'
+import {
+  blinkyAvailable,
+  blinkyBloodReady,
+  blinkyPathClear,
+  blinkyState,
+  inBlinkyNozzle,
+} from './blinky'
 import { perceivedProjectiles } from './projectilePerception'
 import { martialSlots, type ArsenalAiContext } from './arsenalAiTypes'
 import type { MoveSlot } from './types'
@@ -6,6 +12,7 @@ import type { MoveSlot } from './types'
 /** Pike: wound with the implement, then exploit uncovered wounds at real nozzle range. */
 export function shizukuCombatSlots(context: ArsenalAiContext): readonly MoveSlot[] {
   const { state, gap, roll } = context
+  if (!blinkyAvailable(state.opponent)) return martialSlots(context)
   if (gap >= 10 && blinkyBloodReady(state, 'opponent')) return ['finisher']
   if (hasSuctionTarget(context)) return ['neutralSpecial']
   if (canEjectObject(context)) return ['backSpecial', 'forwardSpecial']
@@ -30,6 +37,7 @@ function hasSuctionTarget({ state }: ArsenalAiContext): boolean {
       !shot.living &&
       !shot.illusionHarmless &&
       shot.shape === target &&
-      inBlinkyNozzle(actor, shot),
+      inBlinkyNozzle(actor, shot) &&
+      blinkyPathClear(state, 'opponent', shot),
   )
 }

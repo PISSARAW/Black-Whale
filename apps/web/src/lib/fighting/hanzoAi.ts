@@ -1,3 +1,4 @@
+import { canRejoinHanzoBody, steerHanzoProjection } from './hanzoProjection'
 import { hanzoBladeAvailable } from './hanzoBlade'
 import { canMove } from './fightActorState'
 import { seesCombatBody } from './fightCounterplay'
@@ -34,8 +35,9 @@ export function moveHanzoOpponent(
   fighter: ArcadeFighter,
   target: ArcadeFighter,
 ): ArcadeFighter | null {
-  if (fighter.id !== 'hanzo' || fighter.hanzoProjection || !canMove(fighter) || fighter.y > 0)
-    return null
+  if (fighter.id !== 'hanzo' || !canMove(fighter)) return null
+  if (fighter.hanzoProjection) return coverSleepingBody(fighter, target)
+  if (fighter.y > 0) return null
   const dash = motionOf(fighter).dash
   if (dash) return dashStep(fighter, dash.direction)
   if (!seesCombatBody(fighter)) return null
@@ -76,5 +78,20 @@ function dashStep(fighter: ArcadeFighter, direction: 1 | -1): ArcadeFighter {
     input: { ...EMPTY_INPUT, left: direction < 0, right: direction > 0 },
     mobile: true,
     jumpable: false,
+  })
+}
+
+// The target here is the perceived body. Steer back normally, without moving
+// the sleeping body, teleporting or suppressing a call that could wake it.
+function coverSleepingBody(fighter: ArcadeFighter, target: ArcadeFighter) {
+  const body = fighter.hanzoProjection
+  if (!body || !seesCombatBody(fighter) || fighter.aura < 16) return null
+  if (Math.abs(target.x - body.bodyX) > 9 || canRejoinHanzoBody(fighter)) return null
+  const dx = body.bodyX - fighter.x
+  return steerHanzoProjection(fighter, {
+    ...EMPTY_INPUT,
+    left: dx < -0.5,
+    right: dx > 0.5,
+    down: fighter.y > 0,
   })
 }

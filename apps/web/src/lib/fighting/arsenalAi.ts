@@ -18,16 +18,21 @@ export function arsenalAttackSlots(context: ArsenalAiContext): readonly MoveSlot
   if (context.state.opponent.y > 0) return physical ?? martialSlots(context)
   const feitan = feitanArsenalSlots(context)
   if (feitan) return prioritiseCommitmentPunish(context, feitan)
-  const plan = ARSENAL_AI[context.state.opponent.id]
-  const intent = context.state.opponent.nenTactics
+
   return prioritiseCommitmentPunish(
     context,
     prioritiseNenSlots(context, [
-      ...new Set([
-        ...(intent?.slots ?? plan?.(context) ?? []),
-        ...(physical ?? []),
-        ...martialSlots(context),
-      ]),
+      ...new Set([...currentSlots(context), ...(physical ?? []), ...martialSlots(context)]),
     ]),
   )
+}
+
+// A target zone or entry into reach can change between two tactical updates.
+// Keep the reserve decision, but recheck the selected application before acting.
+function currentSlots(context: ArsenalAiContext): readonly MoveSlot[] {
+  const f = context.state.opponent
+  const plan = ARSENAL_AI[f.id]
+  if (f.nenTactics?.goal === 'recover') return f.nenTactics.slots
+  if (f.id === 'kalluto' || f.id === 'hanzo') return FIRST_ARSENAL_AI[f.id](context)
+  return f.nenTactics?.slots ?? plan?.(context) ?? []
 }

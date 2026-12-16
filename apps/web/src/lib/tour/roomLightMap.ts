@@ -4,7 +4,7 @@ import { corridorWallRuns, wallBays, wallPoint } from './corridorWallLayout'
 import type { TierPlan } from './blueprint'
 import type { Space, Structure, Vec2 } from './types'
 
-export type FinishZone = 'suite' | 'passage' | 'freight'
+export type FinishZone = 'suite' | 'passage' | 'freight' | 'local'
 interface Field {
   origin: Vec2
   step: Vec2
@@ -13,14 +13,14 @@ interface Field {
   pixels: Uint8Array
 }
 
-function fieldFor(space: Space): Field {
+function fieldFor(space: Space, cap: number): Field {
   const x = space.footprint.map((p) => p[0])
   const z = space.footprint.map((p) => p[1])
   const origin: Vec2 = [Math.min(...x), Math.min(...z)]
   const w = Math.max(...x) - origin[0],
     h = Math.max(...z) - origin[1]
-  const width = Math.max(8, Math.min(256, Math.ceil(w * 10)))
-  const height = Math.max(8, Math.min(256, Math.ceil(h * 10)))
+  const width = Math.max(8, Math.min(cap, Math.ceil(w * 10)))
+  const height = Math.max(8, Math.min(cap, Math.ceil(h * 10)))
   return {
     origin,
     width,
@@ -89,7 +89,7 @@ export function roomLightMap(
   room: { space: Space; zone: FinishZone },
 ) {
   const { space, zone } = room
-  const field = fieldFor(space)
+  const field = fieldFor(space, zone === 'local' ? 64 : 256)
   const light = lamplightOf(space, plan.tier)
   for (const at of lampsOf(space.footprint, light))
     pool(field, at, { radius: Math.min(6, light.spacing * 0.82), channel: 0 })
@@ -100,7 +100,7 @@ export function roomLightMap(
         pool(field, [x, z], { radius: 1.92, channel: 1 })
       }
   }
-  if (zone === 'suite')
+  if (zone === 'suite' || zone === 'local')
     for (const item of plan.structures) if (item.spaceId === space.id) furniture(field, item)
   const { pixels, width, height, origin, step } = field
   const texture = new THREE.DataTexture(pixels, width, height)
@@ -108,6 +108,7 @@ export function roomLightMap(
   texture.needsUpdate = true
   return {
     texture,
+    tint: light.glow.map((c) => 0.45 + (0.55 * c) / Math.max(...light.glow, 0.001)),
     rect: new THREE.Vector4(...origin, 1 / (step[0] * width), 1 / (step[1] * height)),
   }
 }

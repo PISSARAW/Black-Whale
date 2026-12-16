@@ -364,7 +364,7 @@ function scatter(x: number, z: number): number {
  */
 export function lampsOf(footprint: Polygon, light: Lamplight): Vec2[] {
   const all = light.positions ? [...light.positions] : ceilingLamps(footprint, light.spacing)
-  if (light.dead <= 0) return all
+  if (!all.length || light.dead <= 0) return all
   const lit = all.filter(([x, z]) => scatter(x, z) >= light.dead)
   return lit.length ? lit : [all[0]]
 }

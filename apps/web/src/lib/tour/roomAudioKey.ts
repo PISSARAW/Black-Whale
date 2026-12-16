@@ -8,6 +8,7 @@ interface AudibleNeighbour {
 interface RoomAudioBasis {
   spaceId: string
   doorways: readonly Pick<Doorway, 'a' | 'b' | 'start' | 'end'>[]
+  closed?: readonly string[]
   namedOccupants?: Readonly<Record<string, number>>
 }
 
@@ -21,14 +22,15 @@ const pointKey = ([x, y]: Vec2): string => `${x.toFixed(3)},${y.toFixed(3)}`
  */
 export function roomAudioBasisKey(options: RoomAudioBasis): string {
   const { spaceId, doorways, namedOccupants = {} } = options
+  const state = (id: string) => (options.closed?.includes(id) ? '/closed' : '')
   const doors = doorways.flatMap((doorway) => {
     const other = doorway.a === spaceId ? doorway.b : doorway.b === spaceId ? doorway.a : null
     if (!other) return []
     const ends = [pointKey(doorway.start), pointKey(doorway.end)].sort()
-    return [`${other}:${namedOccupants[other] ?? 0}@${ends[0]}-${ends[1]}`]
+    return [`${other}${state(other)}:${namedOccupants[other] ?? 0}@${ends[0]}-${ends[1]}`]
   })
   doors.sort()
-  return `${spaceId}:${namedOccupants[spaceId] ?? 0}|doors:${doors.join(';')}`
+  return `${spaceId}${state(spaceId)}:${namedOccupants[spaceId] ?? 0}|doors:${doors.join(';')}`
 }
 
 /** Full graph key, including the doorway source selected from those inputs. */

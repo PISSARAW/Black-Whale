@@ -1,3 +1,4 @@
+import { registerLamp, inspection } from './roomInspection'
 import { WOBLE_LINEN } from './wobleBed'
 import type * as Three from 'three'
 import { floorOf } from './blueprint'
@@ -18,6 +19,8 @@ vec3 localLight(vec3 p){
 `
 const finish = /* glsl */ `
 uniform float uRoomBase;
+uniform float uInspection;
+uniform vec3 uLocalTint;
 uniform float uFreight;
 uniform vec3 uLinenTint;
 float grainHash(vec2 p){
@@ -71,11 +74,30 @@ const shade = /* glsl */ `
 }
 `
 
-function zoneFor(space: Space): FinishZone | null {
+// A single map sample on the general path, shared by all batches of a room.
+const localShade = /* glsl */ `
+{
+  vec3 p=vRoomPoint;
+  p.y-=uRoomBase;
+  vec3 lamps=localLight(p);
+  vec3 n=transformDirectionByInverseViewMatrix(normal,viewMatrix);
+  vec2 surface=abs(n.y)>.65?p.xz:vec2(abs(n.x)>.7?p.z:p.x,p.y);
+  float nearGrain=1.-smoothstep(.012,.065,length(fwidth(surface)));
+  float grain=grainHash(surface*vec2(34.,138.))-.5;
+  float floorContact=lamps.b*(1.-smoothstep(0.,.55,p.y));
+  float facing=clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);
+  float rim=pow(1.-facing,3.);
+  vec3 pool=uLocalTint*lamps.r;
+  outgoingLight*=1.+pool*.48;
+  outgoingLight+=diffuseColor.rgb*uLocalTint*(.065+.21*lamps.r);
+  outgoingLight+=pool*rim*.065;
+  outgoingLight*=(1.+nearGrain*grain*.12)*(1.-floorContact*.43);
+}`
+function zoneFor(space: Space): FinishZone {
   if (space.tierId === 'interior-room-1014') return 'suite'
   if (isPrincesCorridor(space.id)) return 'passage'
   if (space.id === 'tier-5-hangar-entrance') return 'freight'
-  return null
+  return 'local'
 }
 
 function lightingUniforms(map: MapData) {
@@ -85,14 +107,16 @@ function lightingUniforms(map: MapData) {
 function lightMaterial(
   material: Three.MeshLambertMaterial,
   map: MapData,
-  room: { floor: number; zone: FinishZone; linen: Three.Vector3 },
+  room: { floor: number; zone: FinishZone; linen: Three.Vector3; lamp: { value: number } },
 ) {
   const before = material.onBeforeCompile
   const key = material.customProgramCacheKey()
-  material.customProgramCacheKey = () => key + '|room-finish-v1'
+  material.customProgramCacheKey = () => key + '|room-finish-v2|' + room.zone
   material.onBeforeCompile = (shader, renderer) => {
     before.call(material, shader, renderer)
     Object.assign(shader.uniforms, lightingUniforms(map), {
+      uInspection: room.lamp,
+      uLocalTint: { value: map.tint },
       uRoomBase: { value: room.floor },
       uLinenTint: { value: room.linen },
       uFreight: { value: Number(room.zone === 'freight') },
@@ -101,14 +125,14 @@ function lightMaterial(
       'varying vec3 vRoomPoint;\n' +
       shader.vertexShader.replace(
         '#include <begin_vertex>',
-        '#include <begin_vertex>\n vRoomPoint = position;',
+        '#include <begin_vertex>\n vRoomPoint = (modelMatrix * vec4(transformed,1.)).xyz;',
       )
     shader.fragmentShader =
       header +
       finish +
       shader.fragmentShader.replace(
         '#include <opaque_fragment>',
-        shade + '\n#include <opaque_fragment>',
+        (room.zone === 'local' ? localShade : shade) + inspection + '\n#include <opaque_fragment>',
       )
   }
 }
@@ -147,20 +171,23 @@ export function finishRoomDetails(group: Three.Group, options: RoomDetailOptions
   const space = plan.spaces.find((s) => s.id === spaceId)
   if (!space || reveal) return
   const zone = zoneFor(space)
-  if (!zone) return
+  const lamp = registerLamp(group)
   const floor = floorOf(space, plan.tier)
   const map = roomLightMap(THREE, plan, { space, zone })
   const linen = new THREE.Vector3()
   if (spaceId === WOBLE_BEDROOM) linen.setFromColor(new THREE.Color(WOBLE_LINEN)).normalize()
-  let owner: Three.Material | undefined
-  for (const child of group.children) {
-    const material = (child as Three.Mesh).material
-    if (material instanceof THREE.MeshLambertMaterial) {
-      owner ??= material
-      lightMaterial(material, map, { floor, zone, linen })
-    }
-  }
+  const surfaces = new Set<Three.MeshLambertMaterial>()
+  group.traverse((child) => {
+    const mesh = child as Three.Mesh
+    if (!mesh.isMesh || !mesh.geometry.hasAttribute('normal')) return
+    for (const material of [mesh.material].flat())
+      if (material instanceof THREE.MeshLambertMaterial && !material.transparent)
+        surfaces.add(material)
+  })
+  for (const material of surfaces) lightMaterial(material, map, { floor, zone, linen, lamp })
+  const [owner] = surfaces
   if (!owner) return map.texture.dispose()
+  group.userData.roomLightBytes = map.texture.image.data?.byteLength
   if (zone === 'suite') group.add(contactWash(THREE, map, { space, floor }))
   // The decoration batch and the contact wash share a map with a single lifetime.
   owner.addEventListener('dispose', () => map.texture.dispose())

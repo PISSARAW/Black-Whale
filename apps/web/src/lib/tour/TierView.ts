@@ -1,3 +1,4 @@
+import { lineCompartment } from './roomLining'
 import { finishRoomDetails } from './roomFinish'
 import type * as Three from 'three'
 import { buildTierMeshSteps, type MeshGroup } from './mesh'
@@ -216,7 +217,7 @@ function* roomDetails(options: RoomDetailOptions): Generator<void, Three.Group |
     const group = prepared && 'next' in prepared ? yield* prepared : prepared
     if (group) return group
   }
-  return null
+  return lineCompartment(options)
 }
 
 function attachTierRoom(root: Three.Group, room: TierRoomView): void {

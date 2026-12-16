@@ -9,6 +9,9 @@
   import { routeCheckpoint, type TserriednichRouteStep } from '$lib/tour/tserriednichRoute'
   import TourPhotoStudio from './TourPhotoStudio.svelte'
   import type { PhotoStudio } from '$lib/tour/photoStudio'
+  import { hasCabinVent } from '$lib/tour/cabinVent'
+  let closedVents = $state<string[]>([])
+  let inspectLight = $state(false)
   let studio = $state.raw<PhotoStudio | null>(null)
   import TourScene from './TourScene.svelte'
   import TourSceneOverlay from './TourSceneOverlay.svelte'
@@ -142,6 +145,8 @@
     bind:aimedAt={navigation.aimedAt}
     bind:aimedSolidAt={navigation.aimedSolidAt}
     bind:aimedDetailAt={navigation.aimedDetailAt}
+    {closedVents}
+    {inspectLight}
     bind:studio
     bind:takeScreenshot
     bind:fireGrimmel
@@ -170,6 +175,38 @@
       />{/if}
     {#snippet stageTools()}
       {#if studio && overlay.tourist?.available && !route}
+        {#if !scene.reveal}
+          {@const cabin = navigation.currentSpace?.id ?? ''}
+          {#if hasCabinVent(cabin)}
+            {@const shut = closedVents.includes(cabin)}
+            <button
+              type="button"
+              class="inspection"
+              aria-pressed={shut}
+              onclick={() =>
+                (closedVents = shut
+                  ? closedVents.filter((id) => id !== cabin)
+                  : [...closedVents, cabin])}
+            >
+              {scene.french
+                ? shut
+                  ? 'Ouvrir l’aération'
+                  : 'Fermer l’aération'
+                : shut
+                  ? 'Open vent'
+                  : 'Close vent'}
+            </button>
+          {/if}
+          <button
+            type="button"
+            class="inspection"
+            aria-pressed={inspectLight}
+            onclick={() => (inspectLight = !inspectLight)}
+            >{scene.french ? 'Lampe d’inspection' : 'Inspection light'} · {inspectLight
+              ? 'ON'
+              : 'OFF'}</button
+          >
+        {/if}
         <TourPhotoStudio {studio} french={scene.french ?? false} />
       {/if}
       {@render concertPanel?.()}
@@ -214,6 +251,18 @@
 {/if}
 
 <style>
+  .inspection {
+    border: 1px solid #816834;
+    border-radius: 4px;
+    padding: 0.6rem;
+    color: #efe2be;
+    font-size: 0.8rem;
+    min-height: 44px;
+  }
+  .inspection[aria-pressed='true'] {
+    background: #e2bf6a;
+    color: #16130e;
+  }
   .map-return {
     display: inline-flex;
     align-items: center;

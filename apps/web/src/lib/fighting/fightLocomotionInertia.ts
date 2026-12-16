@@ -12,6 +12,7 @@ interface InertiaState {
   lastSeconds: number
   lastFrame: number
   lastFacing: 1 | -1
+  pivot: number
   filteredSpeed: number
   lean: number
   leanVelocity: number
@@ -31,6 +32,7 @@ export function createLocomotionInertia() {
     lastSeconds: 0,
     lastFrame: -1,
     lastFacing: 1,
+    pivot: 0,
     filteredSpeed: 0,
     lean: 0,
     leanVelocity: 0,
@@ -86,6 +88,9 @@ function stepSpring(state: InertiaState, fighter: ArcadeFighter, speed: number):
   const dt = FIXED_STEP
   const mass = massFactor(fighter)
   const rawSpeed = clamp(speed, -MAX_RAW_SPEED, MAX_RAW_SPEED)
+  // Only a reversal against sustained travel produces a pivot. A simple stop keeps its braking lean.
+  const reversal = rawSpeed * state.filteredSpeed < -36
+  state.pivot = reversal ? clamp((rawSpeed - state.filteredSpeed) / 52, -1, 1) : state.pivot * 0.68
   const alpha = 1 - Math.exp((-dt * 12) / mass)
   state.filteredSpeed += (rawSpeed - state.filteredSpeed) * alpha
   const accel = rawSpeed - state.filteredSpeed
@@ -95,7 +100,25 @@ function stepSpring(state: InertiaState, fighter: ArcadeFighter, speed: number):
   const springAccel = (targetLean - state.lean) * stiffness - state.leanVelocity * damping
   state.leanVelocity += springAccel * dt
   state.lean = clamp(state.lean + state.leanVelocity * dt, -LEAN_LIMIT, LEAN_LIMIT)
-  return inertiaPose(state.lean)
+  const pose = inertiaPose(state.lean)
+  if (Math.abs(state.pivot) < 0.015) return pose
+  return addPoses(pose, turningStep(state.pivot))
+}
+
+function turningStep(pivot: number): FightPose {
+  const front = Math.max(0, -pivot)
+  const back = Math.max(0, pivot)
+  return {
+    pelvis: [0, 0.12 * pivot, 0],
+    chest: [0, -0.09 * pivot, 0],
+    head: [0, -0.03 * pivot, 0],
+    leadHip: [-0.12 * front, 0, 0],
+    leadKnee: [0.12 * front, 0, 0],
+    rearHip: [-0.12 * back, 0, 0],
+    rearKnee: [0.12 * back, 0, 0],
+    leadFoot: [0, 0.09 * back, 0],
+    rearFoot: [0, 0.09 * front, 0],
+  }
 }
 
 function inertiaPose(lean: number): FightPose {
@@ -122,6 +145,7 @@ function resetState(state: InertiaState, fighter: ArcadeFighter, timing: Inertia
   state.lastSeconds = timing.seconds
   state.lastFrame = timing.frame
   state.lastFacing = fighter.facing
+  state.pivot = 0
   state.filteredSpeed = 0
   state.lean = 0
   state.leanVelocity = 0
@@ -130,6 +154,7 @@ function resetState(state: InertiaState, fighter: ArcadeFighter, timing: Inertia
 
 function decayState(state: InertiaState, dt: number): void {
   const factor = Math.exp(-dt * 18)
+  state.pivot *= factor
   state.filteredSpeed *= factor
   state.lean *= factor
   state.leanVelocity *= factor

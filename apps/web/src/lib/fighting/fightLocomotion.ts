@@ -227,7 +227,24 @@ export function dashPose(fighter: ArcadeFighter, standing: FightPose): DashPose 
   const profile = fighterMotionProfile(fighter.id)
   const accent = personal ? {} : dashAccent(fighter, progress, forward)
   const travel = scalePose(sampleThreeBeat(poses, progress), profile.dash)
-  return { pose: addPoses(standing, travel, accent), forward }
+  return { pose: addPoses(standing, travel, accent, dashBalance(progress, forward)), forward }
+}
+
+function dashBalance(progress: number, forward: boolean): FightPose {
+  const push = Math.sin(Math.PI * Math.min(1, progress / 0.55)) ** 2
+  const brake = Math.sin(Math.PI * Math.max(0, (progress - 0.55) / 0.45)) ** 2
+  const pitch = (push - brake) * (forward ? 1 : -1)
+  const front = forward ? brake : push
+  const rear = forward ? push : brake
+  return {
+    pelvis: [0.055 * pitch, 0, 0],
+    chest: [-0.035 * pitch, 0, 0],
+    neck: [-0.02 * pitch, 0, 0],
+    leadHip: [-0.08 * front, 0, 0],
+    leadKnee: [0.16 * front, 0, 0],
+    rearHip: [-0.08 * rear, 0, 0],
+    rearKnee: [0.16 * rear, 0, 0],
+  }
 }
 
 export function prejumpPose(fighter: ArcadeFighter, standing: FightPose): LocomotionPose | null {
@@ -252,6 +269,19 @@ export function prejumpPose(fighter: ArcadeFighter, standing: FightPose): Locomo
   }
 }
 
+function touchdown(fighter: ArcadeFighter, t: number): FightPose {
+  const pulse =
+    Math.sin(Math.PI * Math.max(0, Math.min(1, t))) ** 2 * fighterMotionProfile(fighter.id).landing
+  return {
+    pelvis: [0.045 * pulse, 0, 0],
+    neck: [-0.065 * pulse, 0, 0],
+    leadHip: [-0.065 * pulse, 0, 0],
+    leadKnee: [0.13 * pulse, 0, 0],
+    rearHip: [-0.055 * pulse, 0, 0],
+    rearKnee: [0.11 * pulse, 0, 0],
+  }
+}
+
 export function landingPose(fighter: ArcadeFighter, standing: FightPose): LocomotionPose | null {
   const frames = motionOf(fighter).landingFrames
   if (!(frames > 0)) return null
@@ -268,6 +298,7 @@ export function landingPose(fighter: ArcadeFighter, standing: FightPose): Locomo
         ),
         easeOut(compression) * profile.landing,
       ),
+      touchdown(fighter, 1 - compression),
     ),
     key: 'landing',
     blend: 1 / 60,

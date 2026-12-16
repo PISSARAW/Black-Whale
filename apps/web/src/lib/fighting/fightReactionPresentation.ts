@@ -1,3 +1,4 @@
+import { guardContact } from './fightGuardCompression'
 import { residualNenReaction } from './nenReactionCarry'
 import { nenConstraintPlan } from './nenImpactResponse'
 import { createFightPoseClock } from './fightPoseClock'
@@ -13,7 +14,13 @@ import type { ArcadeFighter, FightSide, FightState } from './types'
 type Input = { fighter: ArcadeFighter; seconds: number; progress?: number }
 type Contact = Pick<
   ReactionContext,
-  'hitZone' | 'strikeReaction' | 'strikeMotion' | 'physicalHit' | 'nenResponse' | 'nenCarry'
+  | 'guardContact'
+  | 'hitZone'
+  | 'strikeReaction'
+  | 'strikeMotion'
+  | 'physicalHit'
+  | 'nenResponse'
+  | 'nenCarry'
 >
 type Received = { sequence: number; contact: Contact; progress: number; reacting: boolean }
 
@@ -94,6 +101,7 @@ function contactContext(state: FightState, previous?: Received): Contact {
   const victim = state[impact.attacker === 'player' ? 'opponent' : 'player']
   const ordinary = {
     hitZone: impact.zone,
+    guardContact: guardContact(impact, victim),
     nenResponse: impact.nenResponse,
     nenCarry: residualNenReaction(victim, previous),
   }

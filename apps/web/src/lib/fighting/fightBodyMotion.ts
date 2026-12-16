@@ -1,3 +1,4 @@
+import { compressGuard } from './fightGuardCompression'
 import { fighterStance } from './biscuitBody'
 import { animateHanzoBlade } from './hanzoBladeFigure'
 import { plantHanzoSoles } from './hanzoGrounding'
@@ -397,7 +398,11 @@ function restingWithConstraint(
     feitanWoundedPlan(fighter, standing) ??
     feitanIconicPlan(fighter) ??
     pursuitRecoveryPose(fighter) ??
-    withLocomotionInertia(restingPlan(fighter, standing), context.locomotionInertia) ??
+    compressGuard(
+      withLocomotionInertia(restingPlan(fighter, standing), context.locomotionInertia),
+      fighter,
+      context.guardContact,
+    ) ??
     feitanAirPlan(fighter, standing) ??
     reactionPlan(fighter, context, standing)
   )

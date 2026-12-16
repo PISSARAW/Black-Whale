@@ -40,6 +40,7 @@ export interface ReactionContext {
   hitZone?: FightNenZone
   strikeReaction?: 'blinky-hammer' | 'blinky-drive'
   strikeMotion?: StrikeContactMotion
+  guardContact?: import('./fightGuardCompression').GuardContact
   physicalHit?: PhysicalHit
   nenResponse?: NenImpactResponse
   nenCarry?: FightPose

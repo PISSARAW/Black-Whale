@@ -27,12 +27,20 @@ export function arsenalAttackSlots(context: ArsenalAiContext): readonly MoveSlot
   )
 }
 
-// A target zone or entry into reach can change between two tactical updates.
+const RECHECK_AT_CONTACT: ReadonlySet<FighterId> = new Set([
+  'kalluto',
+  'hanzo',
+  'kurapika',
+  'luini',
+  'melody',
+  'halkenburg',
+])
+// A mark, a passage or the range can change between two tactical updates.
 // Keep the reserve decision, but recheck the selected application before acting.
 function currentSlots(context: ArsenalAiContext): readonly MoveSlot[] {
   const f = context.state.opponent
   const plan = ARSENAL_AI[f.id]
   if (f.nenTactics?.goal === 'recover') return f.nenTactics.slots
-  if (f.id === 'kalluto' || f.id === 'hanzo') return FIRST_ARSENAL_AI[f.id](context)
+  if (plan && RECHECK_AT_CONTACT.has(f.id)) return plan(context)
   return f.nenTactics?.slots ?? plan?.(context) ?? []
 }

@@ -1,5 +1,6 @@
 import type * as THREE from 'three'
-import type { Vec2 } from '$lib/tour/types'
+import { cameraClearance } from './cameraClearance'
+import type { Vec2, WallSegment } from '$lib/tour/types'
 
 const SPRINT_FOV = 4
 const FOV_EASE = 0.25
@@ -43,6 +44,7 @@ export interface ThirdPersonCamera {
   target: Vec2
   distance: number
   shoulder: number
+  walls?: readonly WallSegment[]
   lockOn?: boolean
 }
 
@@ -62,13 +64,15 @@ export function placeThirdPersonCamera(
 ): void {
   const { camera, at, eye, yaw, pitch, roll, impulse = [0, 0], thirdPerson, ground } = options
   const distance = thirdPerson.distance * Math.max(1, 1.15 / camera.aspect)
-  camera.position.set(
-    at[0] + Math.sin(yaw) * distance + Math.cos(yaw) * thirdPerson.shoulder,
-    eye + 0.18,
-    at[1] + Math.cos(yaw) * distance - Math.sin(yaw) * thirdPerson.shoulder,
-  )
+  const offset: Vec2 = [
+    Math.sin(yaw) * distance + Math.cos(yaw) * thirdPerson.shoulder,
+    Math.cos(yaw) * distance - Math.sin(yaw) * thirdPerson.shoulder,
+  ]
+  const scale = cameraClearance(at, offset, thirdPerson.walls ?? [])
+  camera.position.set(at[0] + offset[0] * scale, eye + 0.18, at[1] + offset[1] * scale)
   camera.up.set(0, 1, 0)
-  camera.lookAt(thirdPerson.target[0], ground + 1.05, thirdPerson.target[1])
+  if (thirdPerson.lockOn === false) camera.rotation.set(0, yaw, 0)
+  else camera.lookAt(thirdPerson.target[0], ground + 1.05, thirdPerson.target[1])
   camera.rotateX(pitch + impulse[1])
   camera.rotateY(impulse[0])
   camera.rotateZ(roll)

@@ -5,6 +5,7 @@
   import { swingDirections } from '$lib/tour/cineplexView'
   import { hullRoll } from '$lib/tour/deckMood'
   import TourSceneFallback from './TourSceneFallback.svelte'
+  import { horizontalLook, sceneWalk, viewValue } from './sceneDrive'
   import TourTouchActions from './TourTouchActions.svelte'
   import { createTourOwlFilm } from './tourOwlFilm'
   import { approachTourFocus } from './tourFocus'
@@ -86,7 +87,6 @@
     walkStep,
     linkUnderfoot,
     stepsIn,
-    walkInput,
     wayOutOfInterior,
   } from '$lib/tour/navigation'
   import {
@@ -278,6 +278,7 @@
     lookPitch = $bindable(0),
     eyeHeightOffset = 0,
     cameraImpulse = [0, 0],
+    drive,
     thirdPerson = null,
     world = EMPTY_WORLD,
     auraColour = null,
@@ -442,7 +443,7 @@
   const passage = new Passage()
   let gangwayOccupied = $state(false)
 
-  const joystick = tourStick()
+  const joystick = tourStick((value) => drive?.onStick(drive.filterStick(value)))
   const { gripStick, dragStick, dropStick } = joystick
   const stick = $derived(joystick.stick)
   const push = $derived(joystick.push)
@@ -867,7 +868,6 @@
       // must stay outside Svelte's reactivity rather than drive it.
       let photographing = false
       const pressed: Record<string, boolean> = {}
-      const holding = (...codes: string[]) => codes.some((code) => pressed[code] === true)
 
       function loadTier(nextTierId: string, at?: Vec2, surfaceHeight?: number) {
         // Fallback sur le premier tier valide si nextTierId est vide/invalide
@@ -3243,7 +3243,11 @@
         // than a glide because a keyboard has no small movement to give, and
         // because a view that jumps is easier on the stomach than one that
         // swings. `repeat` is dropped so a held key does not spin the camera.
-        if (!event.repeat && (event.code === 'ArrowLeft' || event.code === 'ArrowRight')) {
+        if (
+          !drive &&
+          !event.repeat &&
+          (event.code === 'ArrowLeft' || event.code === 'ArrowRight')
+        ) {
           yaw += event.code === 'ArrowLeft' ? snapStep() : -snapStep()
         }
         if (event.code === 'KeyR' && toggleGangway()) {
@@ -3349,30 +3353,16 @@
       }
 
       let dragging = false
-      /**
-       * Yaw the mouse or the finger has asked for and the snap has not yet paid
-       * out. Held across calls so a slow drag still turns: the movement is
-       * accumulated and spent a step at a time, rather than each frame's couple
-       * of pixels being rounded away to nothing.
-       */
-      let swung = 0
+      const turn = horizontalLook()
       const look = (dx: number, dy: number) => {
-        const sensitivity = LOOK_SENSITIVITY * $comfort.sensitivity
-        // Snap turning is the one thing that reliably settles a stomach: the view
-        // is either still or already somewhere else, never swinging.
-        if (thirdPerson?.lockOn) {
-          swung = 0
-        } else if ($comfort.snapTurn) {
-          swung -= dx * sensitivity
-          const step = snapStep()
-          while (Math.abs(swung) >= step) {
-            const turn = Math.sign(swung) * step
-            yaw += turn
-            swung -= turn
-          }
-        } else {
-          yaw -= dx * sensitivity
-        }
+        if (inputDisabled || !Number.isFinite(dx + dy)) return
+        const sensitivity =
+          LOOK_SENSITIVITY * viewValue($comfort.sensitivity, drive?.sensitivity, $reducedMotion)
+        yaw += turn(
+          -dx * sensitivity,
+          Boolean(thirdPerson?.lockOn),
+          $comfort.snapTurn ? snapStep() : 0,
+        )
         pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, pitch - dy * sensitivity))
         lookPitch = pitch
       }
@@ -3492,6 +3482,14 @@
       }
 
       const stopListening = listenToSceneInput(canvas, {
+        blur: () => {
+          for (const key of Object.keys(pressed)) delete pressed[key]
+          joystick.reset()
+          dragging = false
+          lastTouch = null
+          lookFinger = null
+          velocity = [0, 0]
+        },
         mouseDown: onMouseDown,
         mouseMove: onMouseMove,
         mouseUp: onMouseUp,
@@ -3896,27 +3894,18 @@
           seconds: clock,
         })
 
-        // `code` is the physical key, so W A S D covers ZQSD on an AZERTY
-        // layout without a second binding. The stick in the corner is added to
-        // whatever the keys say rather than replacing it: a tablet with a
-        // keyboard attached should not have to choose.
-        let { strafe, advance, moving, running } = walkInput(
-          {
-            forward: holding('KeyW', 'KeyZ', 'ArrowUp'),
-            back: holding('KeyS', 'ArrowDown'),
-            left: holding('KeyA', 'KeyQ'),
-            right: holding('KeyD'),
-            sprint: holding('ShiftLeft', 'ShiftRight'),
-          },
-          stick,
-        )
-
-        if (inputDisabled) {
-          moving = false
-          advance = 0
-          strafe = 0
-          running = false
+        if (drive && inputDisabled) {
+          for (const key of Object.keys(pressed)) delete pressed[key]
+          if (joystick.finger !== null) joystick.reset()
+          dragging = false
+          lastTouch = null
+          lookFinger = null
         }
+        let { strafe, advance, moving, running } = sceneWalk(
+          inputDisabled ? {} : pressed,
+          inputDisabled ? null : drive ? drive.filterStick(stick) : stick,
+          Boolean(drive),
+        )
 
         // Sat down: the legs stop answering. Whatever the keys and the stick
         // said this frame is dropped on the floor, and the body is put back on
@@ -3984,7 +3973,8 @@
         }
         // Nothing is being carried across a jump or out of jump-only mode: the
         // visitor arrives at a stand, the way anyone put down somewhere does.
-        const stride = walking && !seated ? walkStep(velocity, wanted, delta) : null
+        const stride =
+          walking && !seated ? (drive?.stride ?? walkStep)(velocity, wanted, delta) : null
         velocity = stride?.velocity ?? [0, 0]
         const movement: Vec2 = stride?.movement ?? [0, 0]
         let covered: Vec2 = [0, 0]
@@ -4113,7 +4103,12 @@
         applyVisibility(standing?.id ?? null)
 
         const enabled =
-          walking && !seated && !concertView.active && authoredEyeHeight === null && !$reducedMotion
+          walking &&
+          !seated &&
+          !concertView.active &&
+          authoredEyeHeight === null &&
+          !$reducedMotion &&
+          !drive?.steady
         const { sprint, bob, breath } = walkingCamera.update({
           covered,
           delta,
@@ -4134,7 +4129,7 @@
           (authoredEyeHeight === null ? bob.rise + breath + swingRise : 0) +
           eyeHeightOffset
         cameraFov.update({
-          base: $comfort.fov,
+          base: viewValue($comfort.fov, drive?.fov, $reducedMotion),
           sprint,
           enabled,
           delta,
@@ -4152,7 +4147,7 @@
           yaw,
           pitch,
           pullback: cameraPullback,
-          impulse: ($reducedMotion ? [0, 0] : cameraImpulse) as Vec2,
+          impulse: ($reducedMotion || drive?.steady ? [0, 0] : cameraImpulse) as Vec2,
           roll:
             bob.roll +
             (freeCrowd &&
@@ -4160,7 +4155,7 @@
             !concertView.active &&
             authoredEyeHeight === null &&
             !film.showing
-              ? hullRoll(clock, $comfort.headBob)
+              ? hullRoll(clock, drive?.steady ? 0 : $comfort.headBob)
               : 0) +
             attackRoll +
             (staggered && !$reducedMotion ? Math.sin((now / 1_000) * Math.PI * 5) * 0.025 : 0),

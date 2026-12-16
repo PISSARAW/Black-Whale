@@ -45,8 +45,9 @@ A canonical event identifies a `StoryCursor`; a pure reducer replays typed event
 
 ### Black Whale Arena
 
-[Arena](https://exploreblackwhale.com/arena) puts you inside a first-person 3D Nen duel in reconstructed rooms such as the banquet hall, the screening room and the VIP casino. Choose an exhibition match, take on Nen challenges and campaign missions, or open a private online duel.
+[Arena](https://exploreblackwhale.com/arena) puts you inside a 3D Nen duel in reconstructed rooms such as the banquet hall, the screening room and the VIP casino. Choose an exhibition match, take on Nen challenges and campaign missions, or open a private online duel.
 
+- Open the eye icon in a solo duel to switch between shoulder tracking and first-person aim. Adjust field of view, sensitivity and camera shake there. On touchscreens, hold the stick in a direction while jumping or evading.
 - Arena brings Clash’s directional moves, throws, combo cancels and Nen techniques into 3D. Lunges advance along your line of attack and stop at fighters and walls. Hitstop preserves a buffered follow-up.
 - Hatsu keep their individual conditions. Parallel Future starts from Zetsu, Jupiter needs three uninterrupted beats, and Blinky can swallow and return the specific object you aim at.
 - Deterministic replays let you revisit an exchange and branch into a new bout. The replay coach flags openings you could have punished. [Arena documentation](apps/web/src/lib/arena/README.md)

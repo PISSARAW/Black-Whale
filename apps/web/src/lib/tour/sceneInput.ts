@@ -2,6 +2,7 @@
 export interface SceneInputHandlers {
   mouseDown: (event: MouseEvent) => void
   mouseMove: (event: MouseEvent) => void
+  blur?: () => void
   mouseUp: () => void
   touchStart: (event: TouchEvent) => void
   touchMove: (event: TouchEvent) => void
@@ -41,6 +42,7 @@ export function listenToSceneInput(
   canvas.addEventListener('touchmove', handlers.touchMove, { passive: true })
   canvas.addEventListener('touchend', handlers.touchEnd)
   canvas.addEventListener('touchcancel', handlers.touchCancel)
+  if (handlers.blur) window.addEventListener('blur', handlers.blur)
   window.addEventListener('mousemove', handlers.mouseMove)
   window.addEventListener('mouseup', handlers.mouseUp)
   window.addEventListener('keydown', handlers.keyDown)
@@ -53,6 +55,7 @@ export function listenToSceneInput(
     canvas.removeEventListener('touchmove', handlers.touchMove)
     canvas.removeEventListener('touchend', handlers.touchEnd)
     canvas.removeEventListener('touchcancel', handlers.touchCancel)
+    if (handlers.blur) window.removeEventListener('blur', handlers.blur)
     window.removeEventListener('mousemove', handlers.mouseMove)
     window.removeEventListener('mouseup', handlers.mouseUp)
     window.removeEventListener('keydown', handlers.keyDown)

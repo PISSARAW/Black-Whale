@@ -125,7 +125,6 @@ function dressScreenCorridorSpace({
 }: SpaceDressContext): Three.Group | null {
   const bounds = { xMin: -7.5, xMax: 7.5, zMin: -5, zMax: 12.5 }
   dressConcourseCeiling(into, bounds, ceiling)
-  dressSuspendedDirectionalSigns(into, ceiling)
   dressDescendingRamp(into, floor)
 
   for (const structure of structures) {
@@ -213,11 +212,27 @@ export function buildCineplexDetails(options: {
   const ceilingHeight = ceilingOf(space, plan.tier)
   const structures = plan.structures.filter((s) => s.spaceId === spaceId)
   const into = new BanquetDetailBuilder(THREE)
-  return builder({
+  const group = builder({
     into,
     space,
     floor,
     ceiling: floor + ceilingHeight,
     structures,
   })
+
+  if (group && spaceId === CINEPLEX_SCREEN_CORRIDOR) {
+    const panels = new BanquetDetailBuilder(THREE)
+    dressSuspendedDirectionalSigns(panels, floor + ceilingHeight)
+    const signs = panels.finish('suspended-directions')
+    const pivot = floor + ceilingHeight - 0.1
+    signs.position.y = pivot
+    for (const piece of signs.children) piece.position.y = -pivot
+    group.add(signs)
+  }
+  return group
+}
+
+export function swingDirections(root: Three.Group, seconds: number) {
+  const signs = root.getObjectByName('suspended-directions')
+  if (signs) signs.rotation.x = 0.014 * Math.sin(0.53 * seconds) + 0.002 * Math.sin(3.35 * seconds)
 }

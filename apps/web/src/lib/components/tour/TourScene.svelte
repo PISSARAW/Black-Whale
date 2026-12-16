@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { createPhotoStudio } from '$lib/tour/photoStudio'
+  import { swingDirections } from '$lib/tour/cineplexView'
+  import { hullRoll } from '$lib/tour/deckMood'
   import TourSceneFallback from './TourSceneFallback.svelte'
   import TourTouchActions from './TourTouchActions.svelte'
   import { createTourOwlFilm } from './tourOwlFilm'
@@ -243,6 +246,7 @@
     unsupportedLabel,
     unavailable = $bindable(false),
     fallbackActions,
+    studio = $bindable(null),
     takeScreenshot = $bindable(null),
     tierId = $bindable(),
     currentSpace = $bindable(null),
@@ -855,6 +859,7 @@
       // Keys held down. A plain record on purpose: the render loop reads it
       // sixty times a second and nothing in the markup depends on it, so it
       // must stay outside Svelte's reactivity rather than drive it.
+      let photographing = false
       const pressed: Record<string, boolean> = {}
       const holding = (...codes: string[]) => codes.some((code) => pressed[code] === true)
 
@@ -3217,6 +3222,7 @@
       }
 
       const onKeyDown = (event: KeyboardEvent) => {
+        if (photographing) return
         // Tab releases the pointer without leaving fullscreen. Check before
         // focus guards so it works even if another element had focus on entry.
         if (event.code === 'Tab' && document.pointerLockElement === canvas) {
@@ -3698,6 +3704,7 @@
         if (laplace) laplace.ready = true
         const frameDelta = walkFrameDelta(previous, now)
         previous = now
+        if (photographing) return
         const elapsed = laplace?.phase === 'vision' ? laplace.elapsed : null
         stepLaplace(frameDelta, now / 1000)
         const delta = elapsed === null ? frameDelta : Math.max(0, laplace!.elapsed - elapsed)
@@ -3751,10 +3758,13 @@
         const visualClock = $reducedMotion ? 0 : clock
 
         syncDeck()
+        if (currentTierId === 'interior-cineplex' && visible)
+          swingDirections(visible.root, visualClock)
         syncSolids()
         syncShells()
         syncEye()
         syncSight()
+        hourView.setDeck(ship, currentTierId, $reducedMotion ? 10 : delta)
         hourView.setHour($comfort.shipHour, hour.hours)
         syncPhasing()
         // The far deck first, so a mouth built this frame already has a room to
@@ -4176,6 +4186,13 @@
           impulse: ($reducedMotion ? [0, 0] : cameraImpulse) as Vec2,
           roll:
             bob.roll +
+            (freeCrowd &&
+            !$reducedMotion &&
+            !concertView.active &&
+            authoredEyeHeight === null &&
+            !film.showing
+              ? hullRoll(clock, $comfort.headBob)
+              : 0) +
             attackRoll +
             (staggered && !$reducedMotion ? Math.sin((now / 1_000) * Math.PI * 5) * 0.025 : 0),
         }
@@ -4906,6 +4923,14 @@
       // animation frame. Render one current frame explicitly, then use the
       // browser's asynchronous encoder. This also works while the walk is
       // paused or the tab has just regained focus.
+      studio = createPhotoStudio(THREE, runtime, {
+        walls: () => visible?.rooms.filter((r) => r.mesh.visible).map((r) => r.mesh) ?? [],
+        pause: (active) => {
+          photographing = active
+          for (const key of Object.keys(pressed)) pressed[key] = false
+          previous = performance.now()
+        },
+      })
       takeScreenshot = async () => {
         if (disposed || !canvas) return null
         composer.render()
@@ -4913,6 +4938,8 @@
       }
 
       cleanup = () => {
+        studio?.close()
+        studio = null
         takeScreenshot = null
         fireGrimmel = null
         grimmelView?.dispose()

@@ -90,7 +90,10 @@ describe('anonymous passengers', () => {
       expect(crowd.count).toBeLessThan(crowdLimit(tier))
       for (let i = 1; i < 8; i++) crowd.update(frame)
       expect(crowd.count).toBe(crowdLimit(tier))
-      const actors = scene.children as THREE.SkinnedMesh[]
+      const contacts = scene.getObjectByName('passenger-contacts') as
+        THREE.InstancedMesh | undefined
+      expect(contacts?.count ?? 0).toBe(tier === 'high' ? crowd.count : 0)
+      const actors = scene.children.filter((a) => a !== contacts) as THREE.SkinnedMesh[]
       expect(actors).toHaveLength(crowd.count)
       expect(actors.every((a) => a.isSkinnedMesh && a.geometry.hasAttribute('skinWeight'))).toBe(
         true,

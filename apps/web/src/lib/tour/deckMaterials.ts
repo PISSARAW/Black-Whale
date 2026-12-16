@@ -102,7 +102,7 @@ export function createDeckMaterials(THREE: typeof Three, quality: QualityProfile
   const skylit = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.FrontSide })
   dressSteel(skylit, quality)
   const pool = applySkyPool(skylit)
-  const trimmed = trim(THREE)
+  const trimmed = trim(THREE, quality)
   if (quality.fittingFlicker) applyFittingFlicker(trimmed.fitting)
 
   return {
@@ -116,13 +116,14 @@ export function createDeckMaterials(THREE: typeof Three, quality: QualityProfile
 }
 
 /**
- * The lines and the lights: the five materials that carry no shader hook.
+ * The lines, lights and glazing shared across the deck.
  *
  * Split out for the borne rather than for the argument — the arguments are each
  * beside their own call below, where they have always been.
  */
 function trim(
   THREE: typeof Three,
+  quality: QualityProfile,
 ): Pick<DeckMaterials, 'edge' | 'seam' | 'pattern' | 'fitting' | 'pane'> {
   return {
     // The gold outline the deck plans are drawn in, carried into three
@@ -193,7 +194,7 @@ function trim(
      * because `TourHourView` applies on construction: `skyOf(REFERENCE_HOUR).glow`
      * is `WINDOW_GLOW`, which is what the walk showed before any of this.
      */
-    pane: new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.FrontSide }),
+    pane: createPane(THREE, quality),
   }
 }
 
@@ -220,4 +221,39 @@ function createDust(THREE: typeof Three): Three.PointsMaterial {
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   })
+}
+
+// Use derivatives because the deck window batch carries positions and colours only.
+// Fresnel reflection of the interior replaces part of the view at grazing angles.
+function createPane(THREE: typeof Three, quality: QualityProfile) {
+  const pane = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.FrontSide })
+  if (quality.tier === 'low') return pane
+  pane.onBeforeCompile = (shader) => {
+    const view = 'varying vec3 vPaneView;\n'
+    shader.vertexShader =
+      view +
+      shader.vertexShader.replace(
+        '#include <project_vertex>',
+        `
+      #include <project_vertex>
+      vPaneView = -mvPosition.xyz;
+    `,
+      )
+    shader.fragmentShader =
+      view +
+      shader.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        `
+      vec3 paneNormal=normalize(cross(dFdx(vPaneView),dFdy(vPaneView)));
+      vec3 sight=normalize(vPaneView);
+      float fresnel=pow(1.-clamp(abs(dot(paneNormal,sight)),0.,1.),5.);
+      vec3 reflected=transformDirectionByInverseViewMatrix(reflect(-sight,paneNormal),viewMatrix);
+      float strip=1.-smoothstep(.0,.08,abs(reflected.y-.24));
+      vec3 interior=vec3(.11,.12,.14)+strip*vec3(.72,.58,.38);
+      outgoingLight=mix(outgoingLight,interior,.035+.48*fresnel);
+      #include <opaque_fragment>
+    `,
+      )
+  }
+  return pane
 }

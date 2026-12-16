@@ -26,7 +26,10 @@ const fragmentShader = /* glsl */ `
   void main() {
     vec2 centred = gl_PointCoord * 2.0 - 1.0;
     float radius = dot(centred, centred);
-    float veil = smoothstep(1.0, 0.0, radius) * (1.0 - smoothstep(0.0, 0.18, radius));
+    float veil = (1.0 - smoothstep(0.0, 1.0, radius));
+    float shaft = (1.0-smoothstep(0.0, 0.18+0.38*max(centred.y,0.), abs(centred.x))) *
+                  smoothstep(0.0,0.12,centred.y)*(1.0-smoothstep(0.15,1.0,centred.y));
+    veil = veil * (1.0 - smoothstep(0.0, 0.18, radius)) + shaft * 0.48;
     gl_FragColor = vec4(vHaloColour * uTint, veil * vHaloAlpha * 0.22);
   }
 `

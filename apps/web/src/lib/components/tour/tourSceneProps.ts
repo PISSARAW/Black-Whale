@@ -445,6 +445,7 @@ export interface Props {
   unavailable?: boolean
   fallbackActions?: ComponentProps<typeof TourSceneFallback>['actions']
   /** Optional bindable for capturing the pure canvas */
+  studio?: import('$lib/tour/photoStudio').PhotoStudio | null
   takeScreenshot?: (() => Promise<Blob | null>) | null
   /** Gyo mode toggle */
   gyoMode?: boolean

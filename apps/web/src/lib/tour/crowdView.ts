@@ -1,3 +1,4 @@
+import { crowdShadows } from './crowdShadows'
 import { crowdEchoes, type Echo } from './nenEchoes'
 import { TourFoley, type SoundFrame } from './tourFoley'
 import type * as Three from 'three'
@@ -50,6 +51,7 @@ export class CrowdView {
   private plan?: TierPlan
   private seconds = 0
   private figures?: CrowdFigures
+  private shadows?: ReturnType<typeof crowdShadows>
   private limit: number
   private readonly foley = new TourFoley()
   count = 0
@@ -81,8 +83,11 @@ export class CrowdView {
     )
   }
   update(frame: CrowdFrame) {
-    const passengers = this.paint(frame)
-    this.sweep(frame, passengers ?? [])
+    const passengers = this.paint(frame) ?? []
+    if (passengers.length && this.limit === crowdLimit('high'))
+      this.shadows ??= crowdShadows(this.THREE, this.scene, this.limit)
+    this.shadows?.update(passengers)
+    this.sweep(frame, passengers)
     if (frame.sound)
       this.foley.update({
         ...frame.sound,
@@ -90,7 +95,7 @@ export class CrowdView {
         plan: frame.plan,
         deck: frame.deck,
         actors: frame.actors,
-        passengers: passengers ?? [],
+        passengers,
       })
   }
 
@@ -133,6 +138,8 @@ export class CrowdView {
   }
 
   dispose() {
+    this.shadows?.dispose()
+    this.shadows = undefined
     this.figures?.dispose()
     this.figures = undefined
     this.paths = []

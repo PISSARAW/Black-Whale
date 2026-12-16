@@ -177,9 +177,13 @@ Replay V2 stores the format, opponent, challenge, campaign mission and boss rule
 
 Shared replays are read-only for progression. Branching creates a new recorder; camera and live statistics are reset for the new bout.
 
-## Campaign
+## Solo progression
 
-Campaign links are full presets: terrain, challenge, doctrine, difficulty, format, opponent and mission id. A challenge advances the campaign only when the completed replay still matches that preset.
+Arcade runs through five first-to-three duels. Each stage sets the arena, opponent and difficulty. The browser profile keeps the selected fighter and number of victories between duels. Losing clears the current streak. Winning the last duel awards one title and starts a fresh series. Both outcomes preserve the best streak. A replay fork is practice and cannot advance either solo mode.
+
+Campaign has twenty missions across six chapters. The original five retain their challenge keys so existing saves keep their progress. Each later mission has its own challenge and requires the previous one. Playing a challenge outside its mission does not unlock the next one.
+
+Campaign links are full presets with terrain, challenge, doctrine, difficulty, format, opponent and mission id. A challenge advances the campaign only when the completed replay still matches that preset.
 
 ## Bridges and PvP
 

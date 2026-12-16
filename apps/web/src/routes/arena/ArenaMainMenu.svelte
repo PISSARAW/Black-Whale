@@ -10,10 +10,11 @@
   import { link, locale, t } from '$lib/i18n'
   import { breadcrumbSchema } from '$lib/seo/schema'
 
+  import ArenaArcade from './ArenaArcade.svelte'
   import ArenaDuelSetup from './ArenaDuelSetup.svelte'
   import ArenaModeChoices from './ArenaModeChoices.svelte'
 
-  type Panel = 'free' | 'challenges' | 'campaign'
+  type Panel = 'arcade' | 'free' | 'challenges' | 'campaign'
 
   let panel = $state<Panel | null>(null)
   let panelHeading: HTMLHeadingElement | undefined = $state()
@@ -27,6 +28,7 @@
   let ready = $state(false)
   const fr = $derived($locale === 'fr')
   const headings = $derived({
+    arcade: fr ? 'Série Arcade' : 'Arcade run',
     free: fr ? 'Prépare ton duel' : 'Set up your duel',
     challenges: fr ? 'Défis du Nen' : 'Nen challenges',
     campaign: fr ? 'Missions de campagne' : 'Campaign missions',
@@ -40,6 +42,15 @@
         ? 'Affronte l’IA en combat d’action 3D à bord du Black Whale.'
         : 'Face an AI opponent in 3D action combat aboard the Black Whale.',
       action: fr ? 'Préparer le duel' : 'Set up the duel',
+    },
+    {
+      id: 'arcade',
+      label: 'Arcade',
+      kind: 'Solo',
+      description: fr
+        ? 'Cinq adversaires, cinq terrains et une seule vie pour décrocher le titre.'
+        : 'Five opponents, five arenas and one life to claim the title.',
+      action: fr ? 'Voir la série' : 'View run',
     },
     {
       id: 'challenges',
@@ -168,6 +179,7 @@
           </h3>
           {#if panel === 'free'}
             <ArenaDuelSetup bind:fighterId bind:opponentFighterId bind:terrainId />
+          {:else if panel === 'arcade'}<ArenaArcade bind:fighterId />
           {:else}
             <ArenaModeChoices {panel} />
           {/if}

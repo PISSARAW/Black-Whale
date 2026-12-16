@@ -1,28 +1,15 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { ARENA_CAMPAIGN, missionStatus } from '$lib/arena/campaign'
+  import { ARENA_CAMPAIGN, missionStatus, arenaMissionSearch } from '$lib/arena/campaign'
   import {
     NEN_MASTERIES,
     freshArenaProfile,
     loadArenaProfile,
-    recordArenaResult,
-    saveArenaProfile,
     type ArenaProfile,
   } from '$lib/arena/profile'
   import { loadReplayLibrary, saveReplayToLibrary } from '$lib/arena/replay/library'
   import type { ArenaReplay } from '$lib/arena/replay/types'
-  import type { ChallengeResult } from '$lib/arena/challenges/types'
-  import { safeStorageGet, safeStorageSet } from '$lib/arena/storage'
-
-  interface Props {
-    replay: ArenaReplay | null
-    challengeId: string | null
-    result: ChallengeResult | null
-    locale: 'fr' | 'en'
-    credit: boolean
-  }
-
-  let { replay, challengeId, result, locale, credit }: Props = $props()
+  let { replay, locale }: { replay: ArenaReplay | null; locale: 'fr' | 'en' } = $props()
   let profile = $state<ArenaProfile>(freshArenaProfile())
   let replayCount = $state(0)
 
@@ -31,11 +18,6 @@
     if (!replay) {
       replayCount = loadReplayLibrary(localStorage).length
       return
-    }
-    const marker = `black-whale:arena-profile-recorded:${replay.checksum}`
-    if (credit && !safeStorageGet(sessionStorage, marker)) {
-      profile = recordArenaResult(profile, { replay, challengeId, result })
-      if (saveArenaProfile(localStorage, profile)) safeStorageSet(sessionStorage, marker, '1')
     }
     replayCount = saveReplayToLibrary(localStorage, replay).length
   })
@@ -72,12 +54,14 @@
         class:locked={status === 'locked'}
         class:complete={status === 'complete'}
         aria-disabled={status === 'locked'}
-        href={status === 'locked'
-          ? undefined
-          : `?terrain=${mission.terrainId}&challenge=${mission.challengeId}&doctrine=${mission.doctrine}&difficulty=${mission.difficulty}&format=${mission.formatId}&opponent=${mission.opponentId}&mission=${mission.id}`}
+        href={status === 'locked' ? undefined : `?${arenaMissionSearch(mission)}`}
         data-sveltekit-reload
       >
-        <small>CH. {mission.chapter} · {status}</small>
+        <small
+          >CH. {mission.chapter} · {locale === 'fr'
+            ? { complete: 'Terminée', locked: 'Verrouillée', available: 'Disponible' }[status]
+            : status}</small
+        >
         <strong>{locale === 'fr' ? mission.titleFr : mission.titleEn}</strong>
         {#if mission.boss}<b>BOSS</b>{/if}
       </a>

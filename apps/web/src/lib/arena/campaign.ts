@@ -1,3 +1,5 @@
+import { laterMissions } from './chapters'
+import type { FighterId } from '../fighting/types'
 import type { ArenaDifficulty, OpponentDoctrine } from './ai'
 import type { ArenaProfile, NenMastery } from './profile'
 import type { ArenaTerrainId } from './terrain'
@@ -21,6 +23,7 @@ export interface CampaignMission {
   terrainId: ArenaTerrainId
   formatId: ArenaFormatId
   opponentId: ArenaOpponentId
+  enemy?: FighterId
   boss?: boolean
   requires: CampaignRequirement
 }
@@ -94,6 +97,7 @@ export const ARENA_CAMPAIGN: CampaignMission[] = [
     },
     boss: true,
   },
+  ...laterMissions,
 ]
 
 export function arenaMissionSearch(mission: CampaignMission): string {
@@ -105,6 +109,7 @@ export function arenaMissionSearch(mission: CampaignMission): string {
     format: mission.formatId,
     opponent: mission.opponentId,
     mission: mission.id,
+    ...(mission.enemy ? { enemy: mission.enemy } : {}),
   }).toString()
 }
 

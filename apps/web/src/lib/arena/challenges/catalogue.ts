@@ -1,3 +1,4 @@
+import { laterChallenges } from '../chapters'
 import type { ArenaChallenge } from './types'
 
 export const ARENA_CHALLENGES: ArenaChallenge[] = [
@@ -38,4 +39,5 @@ export const ARENA_CHALLENGES: ArenaChallenge[] = [
       { kind: 'aura', minimum: 35 },
     ],
   },
+  ...laterChallenges,
 ]

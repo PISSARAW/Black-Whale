@@ -8,12 +8,14 @@
   import type { CombatState } from '$lib/combat/types'
 
   let {
+    solo,
     game,
     restart,
     book,
     stats,
     bestGrade,
   }: {
+    solo: import('$lib/arena/solo').SoloVerdict | null
     game: CombatState
     restart: () => void
     book: Notebook
@@ -21,21 +23,31 @@
     bestGrade: string | null
   } = $props()
   const fr = $derived($locale === 'fr')
-  let rematch: HTMLButtonElement
+  let advance: HTMLAnchorElement | undefined = $state()
+  let rematch: HTMLButtonElement | undefined = $state()
 
   onMount(() => {
     if (document.pointerLockElement) document.exitPointerLock()
-    rematch.focus({ preventScroll: true })
+    const primary = advance ?? rematch
+    primary?.focus({ preventScroll: true })
   })
 </script>
 
 <p>{$t.arena.eyebrow}</p>
 <h2 id="arena-result">{game.outcome !== 'playing' ? $t.arena.outcome[game.outcome] : ''}</h2>
 <strong id="arena-score">{game.player.score} — {game.opponent.score}</strong>
+{#if solo}<p role="status">{solo.text}</p>{/if}
 <nav>
-  <button bind:this={rematch} aria-describedby="arena-result arena-score" onclick={restart}>
-    {$t.arena.action.restart}
-  </button><a href={$link('/arena')}>{fr ? 'Changer de mode' : 'Change mode'}</a>
+  {#if solo?.next}<a
+      bind:this={advance}
+      class="advance"
+      data-sveltekit-reload
+      href={$link(solo.next)}>{solo.action}</a
+    >{/if}
+  {#if !solo?.arcade}
+    <button bind:this={rematch} aria-describedby="arena-result arena-score" onclick={restart}>
+      {$t.arena.action.restart}
+    </button>{/if}<a href={$link('/arena')}>{fr ? 'Changer de mode' : 'Change mode'}</a>
 </nav>
 {#if game.lastEvent && game.lastEvent.points > 0}
   <p>
@@ -81,7 +93,13 @@
 {/if}
 
 <style>
+  nav .advance {
+    background: #ffda61;
+    color: #0c1419;
+    font-weight: 800;
+  }
   nav {
+    flex-wrap: wrap;
     display: flex;
     align-items: center;
     gap: 0.7rem;

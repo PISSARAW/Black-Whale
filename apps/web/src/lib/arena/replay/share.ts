@@ -9,6 +9,8 @@ export const MAX_REPLAY_URL_BYTES = 100_000
 
 export function replayShareUrl(replay: ArenaReplay, currentUrl: string): string {
   const url = new URL(currentUrl)
+  url.searchParams.delete('arcade')
+  url.searchParams.delete('mission')
   url.searchParams.set('terrain', replay.setup.terrain.id)
   url.searchParams.set('doctrine', replay.doctrine)
   url.searchParams.set('difficulty', replay.difficulty)

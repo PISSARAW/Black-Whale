@@ -18,7 +18,7 @@ describe('Arena V3 release acceptance', () => {
 
   it('ships the complete V3 content envelope', () => {
     expect(NEN_MASTERIES).toHaveLength(9)
-    expect(ARENA_CAMPAIGN).toHaveLength(5)
+    expect(ARENA_CAMPAIGN).toHaveLength(20)
     expect(V3_OPPONENTS.length).toBeGreaterThanOrEqual(5)
     expect(ARENA_FORMATS).toHaveLength(4)
     expect(ARENA_TERRAINS).toHaveLength(6)

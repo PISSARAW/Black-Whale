@@ -20,6 +20,7 @@
     duelStride,
   } from '$lib/arena/drive'
   import ArenaRematch from './ArenaRematch.svelte'
+  import { saveBout, type SoloVerdict } from '$lib/arena/solo'
   import ArenaResult from './ArenaResult.svelte'
   import ArenaBriefing from '$lib/components/arena/ArenaBriefing.svelte'
   import ArenaSetupPanel from '$lib/components/arena/ArenaSetupPanel.svelte'
@@ -234,36 +235,27 @@
   let hatsuAnimationSeq = $state(0)
   let lesson = $state(0)
 
-  const initialDoctrine = untrack(() => data.doctrine)
-  const initialDifficulty = untrack(() => data.difficulty)
-  const initialChallengeId = untrack(() => data.challengeId)
-  const initialFormatId = untrack(() => data.formatId)
-  const initialOpponentId = untrack(() => data.opponentId)
-  const initialMissionId = untrack(() => data.missionId)
-  const initialFighterId = untrack(() => data.fighterId)
-  const initialOpponentFighterId = untrack(() => data.opponentFighterId)
-
+  const {
+    doctrine: initialDoctrine,
+    difficulty: initialDifficulty,
+    challengeId: initialChallengeId,
+    formatId: initialFormatId,
+    opponentId: initialOpponentId,
+    missionId: initialMissionId,
+    fighterId: initialFighterId,
+    opponentFighterId: initialOpponentFighterId,
+  } = untrack(() => data)
   let opponentDoctrine = $state<OpponentDoctrine>(initialDoctrine)
   let difficulty = $state<ArenaDifficulty>(initialDifficulty)
   let formatId = $state<ArenaFormatId>(initialFormatId)
   let opponentId = $state<ArenaOpponentId>(initialOpponentId)
   let fighterId = $state<FighterId>(initialFighterId)
   let opponentFighterId = $state<FighterId>(initialOpponentFighterId)
-  let recorder = new ArenaRecorder({
-    setup: arenaSetup(terrain),
-    doctrine: initialDoctrine,
-    difficulty: initialDifficulty,
-    match: {
-      ...DEFAULT_REPLAY_MATCH,
-      formatId: initialFormatId,
-      opponentId: initialOpponentId,
-      challengeId: initialChallengeId,
-      missionId: initialMissionId,
-      fighterId: initialFighterId,
-      opponentFighterId: initialOpponentFighterId,
-    },
-  })
-  let lastReplay = $state<ArenaReplay | null>(null)
+  let recorder: ArenaRecorder
+  let arcade = $state(untrack(() => data.arcade))
+  let solo = $state<SoloVerdict | null>(null)
+  let practice = false
+  let lastReplay = $state.raw<ArenaReplay | null>(null)
   let stats = $state<ArenaStats>({ ...EMPTY_STATS })
   let actionCounts = $state<ArenaActionCounts>({})
   let bestGrade = $state<string | null>(null)
@@ -272,7 +264,6 @@
   let sourceHandoff = $state<ArenaHandoff | null>(null)
   let returnHref = $derived(arenaReturnHref(sourceHandoff))
   let missionId = $state<string | null>(initialMissionId)
-  let replayOrigin = $state<'local' | 'shared' | null>(null)
 
   function toggleArenaPanel(panel: ArenaPanel) {
     releaseControls()
@@ -448,6 +439,7 @@
       bossRule: activeOpponentProfile?.bossRule ?? null,
       fighterId,
       opponentFighterId,
+      arcade,
       nenRules: 'clash',
     }
   }
@@ -873,7 +865,8 @@
     actionCounts = {}
     graded = false
     lastReplay = null
-    replayOrigin = null
+    solo = null
+    practice = false
     recorder = new ArenaRecorder({
       setup: arenaSetup(terrain),
       doctrine: opponentDoctrine,
@@ -895,7 +888,8 @@
     position = game.player.position
     agreed = game.player.position
     lastReplay = null
-    replayOrigin = null
+    solo = null
+    practice = true
     graded = false
     started = false
     briefingOpen = false
@@ -918,7 +912,7 @@
     arenaPanel = null
     graded = true
     lastReplay = recorder.finish(game)
-    replayOrigin = 'local'
+    if (!practice) solo = saveBout(lastReplay, challengeResult, $locale === 'fr')
     if (persistentSector) {
       sectorSnapshot = captureArenaSector(game, sectorSnapshot, playerSpaceId)
       safeStorageSet(localStorage, ARENA_SECTOR_STORAGE_KEY, serializeArenaSector(sectorSnapshot))
@@ -964,6 +958,7 @@
   }
 
   function applyOptions() {
+    arcade = undefined
     missionId = null
     const experience = resolveArenaExperience({
       formatId,
@@ -1007,7 +1002,7 @@
       match: replayMatch(),
       initialState: persistentSector ? game : undefined,
     })
-    sourceHandoff = consumeArenaHandoff(sessionStorage)
+    sourceHandoff = arcade || missionId ? null : consumeArenaHandoff(sessionStorage)
     if (sourceHandoff) {
       game = applyArenaHandoff(game, sourceHandoff)
       recorder = new ArenaRecorder({
@@ -1043,7 +1038,8 @@
       opponentFighterId = sharedReplay.match.opponentFighterId ?? opponentFighterId
       stats = eventsFromReplay(sharedReplay).reduce(recordEvent, { ...EMPTY_STATS })
       graded = true
-      replayOrigin = 'shared'
+      practice = true
+      arcade = sharedReplay.match.arcade
     }
     bestGrade = safeStorageGet(localStorage, 'black-whale:arena-best-grade')
     clashBindings = readBindings(localStorage)
@@ -1122,7 +1118,8 @@
       challenge={selectedChallenge}
       {clashKey}
       {objectiveLabel}
-      goal={arenaFormatGoal(activeFormat, $locale === 'fr')}
+      goal={(arcade ? 'Arcade ' + arcade + '/5 · ' + opponentDisplayName + ' · ' : '') +
+        arenaFormatGoal(activeFormat, $locale === 'fr')}
       sector={persistentSector ? sectorSituation : null}
       french={$locale === 'fr'}
       onStart={() => {
@@ -1477,7 +1474,7 @@
 
   {#if game.outcome !== 'playing'}
     <div class="verdict">
-      <ArenaResult {game} {restart} {book} {stats} {bestGrade} />
+      <ArenaResult {solo} {game} {restart} {book} {stats} {bestGrade} />
       {#if persistentSector && sectorSnapshot.lastResolution}
         <section class="sector-resolution" data-resolution={sectorSnapshot.lastResolution}>
           <strong>{sectorResolutionLabel()}</strong>
@@ -1509,10 +1506,7 @@
       <details class="match-replay">
         <summary>{$locale === 'fr' ? 'Progression' : 'Progress'}</summary><ArenaV3Panel
           replay={lastReplay}
-          challengeId={selectedChallengeId}
-          result={challengeResult}
           locale={$locale}
-          credit={replayOrigin === 'local'}
         />
       </details>
       {#if returnHref}
@@ -1524,16 +1518,16 @@
           {$locale === 'fr' ? 'Retourner dans la Tour' : 'Return to the Tour'}
         </a>
       {/if}
-      <ArenaRematch
-        bind:difficulty
-        bind:opponentDoctrine
-        change={() => {
-          opponentId = 'custom'
-          missionId = null
-          restart()
-          persistOptions()
-        }}
-      />
+      {#if !arcade}<ArenaRematch
+          bind:difficulty
+          bind:opponentDoctrine
+          change={() => {
+            opponentId = 'custom'
+            missionId = null
+            restart()
+            persistOptions()
+          }}
+        />{/if}
     </div>
   {/if}
 

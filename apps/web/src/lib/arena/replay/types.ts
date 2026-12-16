@@ -20,6 +20,7 @@ export interface ArenaReplayMatch {
   opponentId: ArenaOpponentId
   challengeId: string | null
   missionId: string | null
+  arcade?: number
   bossRule: ArenaBossRule | null
   /** Fighting moveset projected onto the player's local 3D combat axis. */
   fighterId?: FighterId

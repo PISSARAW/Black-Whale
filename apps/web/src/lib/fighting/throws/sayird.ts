@@ -43,14 +43,14 @@ export const SAYIRD_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.8, 0, 0],
           rearKnee: [0.55, 0, 0],
         },
-        path: [0.1, 1.9, 0.16],
+        path: [0.1, 1.1, 0.16],
         actorPath: [3, 0, 0.24],
       },
       {
         at: 0.57,
         attacker: TURN,
         victim: { ...THROW_LAND, body: [-1.16, 0.45, 0.08] },
-        path: [0.85, 2.7, -0.15],
+        path: [0.85, 1.9, -0.15],
         actorPath: [1.4, 0, -0.18],
       },
       {
@@ -98,7 +98,7 @@ export const SAYIRD_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.8, 0, 0],
           rearKnee: [0.55, 0, 0],
         },
-        path: [-0.06, 3.5, 0.16],
+        path: [-0.06, 2.4, 0.16],
         actorPath: [3, 0, 0.24],
       },
       {
@@ -111,7 +111,7 @@ export const SAYIRD_THROWS: readonly ThrowPerformance[] = [
           leadElbow: [-1.6, 0, 0],
         },
         victim: { ...THROW_LAND, body: [-1.36, -0.4, 0.08] },
-        path: [0.7, 6.1, -0.15],
+        path: [0.7, 4.2, -0.15],
         actorPath: [1.4, 0, -0.18],
       },
       {

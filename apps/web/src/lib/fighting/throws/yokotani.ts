@@ -42,14 +42,14 @@ export const YOKOTANI_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.8, 0, 0],
           rearKnee: [0.55, 0, 0],
         },
-        path: [0.1, 1.1, 0.16],
+        path: [0.1, 0.7, 0.16],
         actorPath: [1.8, 0, 0.15],
       },
       {
         at: 0.57,
         attacker: TURN,
         victim: { ...THROW_LAND, body: [-1.16, 0.25, 0.08] },
-        path: [0.85, 2.1, -0.15],
+        path: [0.85, 1.35, -0.15],
         actorPath: [0.8, 0, -0.12],
       },
       {
@@ -98,7 +98,7 @@ export const YOKOTANI_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.8, 0, 0],
           rearKnee: [0.55, 0, 0],
         },
-        path: [-0.06, 2.9, 0.16],
+        path: [-0.06, 1.8, 0.16],
         actorPath: [1.8, 0, 0.15],
       },
       {
@@ -111,7 +111,7 @@ export const YOKOTANI_THROWS: readonly ThrowPerformance[] = [
           leadHip: [-0.65, 0, 0.18],
         },
         victim: { ...THROW_LAND, body: [-1.36, -0.5, 0.08] },
-        path: [0.7, 5.4, -0.15],
+        path: [0.7, 3.2, -0.15],
         actorPath: [0.8, 0, -0.12],
       },
       {

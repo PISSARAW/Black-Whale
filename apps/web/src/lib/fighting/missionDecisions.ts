@@ -1,3 +1,4 @@
+import { facingOutward, FIELD_SWAY, FIELD_PLANS, FIELD_NEN } from './fieldDecisions'
 import { controlledEntities } from './preparationActions'
 import { preparationCheck } from './preparationRequirements'
 import { comboMasterMonitoring } from './comboMasterAvailability'
@@ -76,6 +77,7 @@ export function proposedTerms(s: FightState): MoonlightClauseId {
 }
 
 const SWAY: Partial<Record<FighterId, (f: ArcadeFighter) => boolean>> = {
+  ...FIELD_SWAY,
   furykov: (f) => Boolean(alerted(f)) || testGuard(f).length > 0,
   cluck: (f) => f.ryuWindow === 0,
   beyond: (f) => !repeatedGuard(f) && f.nen.mode !== 'ren',
@@ -87,6 +89,7 @@ export function missionSway(f: ArcadeFighter) {
 }
 
 const PLANS: Partial<Record<FighterId, Plan>> = {
+  ...FIELD_PLANS,
   furykov: ({ opponent: f }) => (alerted(f) ? ['backHeavy', 'standingLight'] : testGuard(f)),
   cluck: courier,
   beyond: ({ opponent: f }, gap) =>
@@ -109,6 +112,11 @@ export function missionChoices(s: FightState, gap: number) {
 }
 
 export const MISSION_STEPS: Partial<Record<FighterId, Step>> = {
+  padaille: (f, gap) => (f.padailleTool && gap > 7 ? 1 : undefined),
+  sayird: (f, gap) => (f.ryuWindow > 0 && gap > 6 ? 1 : undefined),
+  terebellum: (f, gap) => (f.ryuWindow > 0 ? (gap > 5 ? 1 : 0) : undefined),
+  voconte: (f, gap) => (f.ryuWindow > 0 && gap < 7 ? -1 : undefined),
+  yokotani: (f, gap) => (facingOutward(f) && gap > 8 ? 1 : undefined),
   furykov: (f, gap) => (alerted(f) ? (gap < 10 ? -1 : 0) : undefined),
   cluck: (f, gap) => (f.ryuWindow > 0 && gap > 6 ? 1 : undefined),
   beyond: (f, gap) => (repeatedGuard(f) ? (gap > 5 ? 1 : 0) : undefined),
@@ -117,6 +125,7 @@ export const MISSION_STEPS: Partial<Record<FighterId, Step>> = {
 }
 
 const MISSION_NEN: Partial<Record<FighterId, Nen>> = {
+  ...FIELD_NEN,
   furykov: ({ opponent: f }) => (alerted(f) ? { gyo: true } : undefined),
   cluck: (s) =>
     controlledEntities(s, 'opponent', 'cluck').length && s.opponent.blocking

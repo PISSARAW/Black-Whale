@@ -42,14 +42,14 @@ export const PADAILLE_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.8, 0, 0],
           rearKnee: [0.55, 0, 0],
         },
-        path: [0.1, 2.9, 0.16],
+        path: [0.1, 2.2, 0.16],
         actorPath: [2.1, 0, 0.12],
       },
       {
         at: 0.57,
         attacker: TURN,
         victim: { ...THROW_LAND, body: [-1.16, 0.6, 0.08] },
-        path: [0.85, 4.4, -0.15],
+        path: [0.85, 3.8, -0.15],
         actorPath: [0.9, 0, -0.12],
       },
       {
@@ -96,7 +96,7 @@ export const PADAILLE_THROWS: readonly ThrowPerformance[] = [
           leadKnee: [0.8, 0, 0],
           rearKnee: [0.55, 0, 0],
         },
-        path: [-0.06, 4.3, 0.16],
+        path: [-0.06, 3.6, 0.16],
         actorPath: [2.1, 0, 0.12],
       },
       {
@@ -108,7 +108,7 @@ export const PADAILLE_THROWS: readonly ThrowPerformance[] = [
           rearElbow: [-1.55, 0, 0],
         },
         victim: { ...THROW_LAND, body: [-1.36, -0.55, 0.08] },
-        path: [0.7, 7.9, -0.15],
+        path: [0.7, 6.6, -0.15],
         actorPath: [0.9, 0, -0.12],
       },
       {

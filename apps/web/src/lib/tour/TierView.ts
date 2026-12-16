@@ -1,3 +1,4 @@
+import { indexSurfaces } from './canonEvidence'
 import { lineCompartment } from './roomLining'
 import { finishRoomDetails } from './roomFinish'
 import type * as Three from 'three'
@@ -280,6 +281,7 @@ export class TierView {
         }
         room.doors = buildDoorDetails(detailsOptions)
         if (room.doors) room.mesh.add(room.doors)
+        if (!reveal) indexSurfaces(room)
         attachTierRoom(root, room)
       }
       yield

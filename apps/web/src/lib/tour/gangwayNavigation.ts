@@ -78,7 +78,10 @@ export function enterGangway(
     if (Math.hypot(request.at[0] - start[0], request.at[1] - start[1]) > 2.4) continue
     const walk = { path, reverse, progress: 0, auto: false }
     const direction = gangwayDirection(walk)
-    if (direction[0] * request.movement[0] + direction[1] * request.movement[1] > 0.001) return walk
+    // A transverse step into the deck corridor can have a small positive
+    // projection onto an angled gangway. Require deliberate boarding.
+    const forward = direction[0] * request.movement[0] + direction[1] * request.movement[1]
+    if (forward > Math.max(0.001, Math.hypot(...request.movement) * 0.5)) return walk
   }
   return null
 }

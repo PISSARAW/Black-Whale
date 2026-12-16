@@ -12,17 +12,17 @@ Un grain procédural varie avec l’orientation et la teinte des surfaces. Les f
 
 Fenêtre de 920 × 540 dans Chromium avec SwiftShader. Charger `/tour?frames&mangaView=woble-living-display`, choisir le profil dans les options, puis remplacer le nom de la vue pour reproduire les autres relevés. Les captures masquent les indications de visite pour faciliter la comparaison. Les compteurs portent sur l’image complète. Les cibles sont de 180 000 triangles et 600 appels en léger et 240 000 triangles et 800 appels en élevé.
 
-| Lieu | Profil | Triangles | Appels |
-|---|---|---:|---:|
-| [Salon 1014](boat-p2/low-woble-living-display.jpg) | low | 65 613 | 38 |
-| [Coursive des princes](boat-p2/low-princely-corridor-perspective.jpg) | low | 159 869 | 487 |
-| [Entrée du hangar](boat-p2/low-tier-5-hangar-entrance-gate.jpg) | low | 175 137 | 83 |
-| [Salon 1014](boat-p2/high-woble-living-display.jpg) | high | 65 629 | 55 |
-| [Coursive des princes](boat-p2/high-princely-corridor-perspective.jpg) | high | 159 885 | 504 |
-| [Entrée du hangar](boat-p2/high-tier-5-hangar-entrance-gate.jpg) | high | 175 153 | 100 |
-| [Salle à manger](boat-p2/low-woble-dining-guards.jpg) | low | 73 397 | 46 |
-| [Chambre](boat-p2/low-woble-bedroom-bed.jpg) | low | 64 963 | 20 |
-| [Chambre](boat-p2/high-woble-bedroom-bed.jpg) | high | 64 979 | 37 |
+| Lieu                                                                   | Profil | Triangles | Appels |
+| ---------------------------------------------------------------------- | ------ | --------: | -----: |
+| [Salon 1014](boat-p2/low-woble-living-display.jpg)                     | low    |    65 613 |     38 |
+| [Coursive des princes](boat-p2/low-princely-corridor-perspective.jpg)  | low    |   159 869 |    487 |
+| [Entrée du hangar](boat-p2/low-tier-5-hangar-entrance-gate.jpg)        | low    |   175 137 |     83 |
+| [Salon 1014](boat-p2/high-woble-living-display.jpg)                    | high   |    65 629 |     55 |
+| [Coursive des princes](boat-p2/high-princely-corridor-perspective.jpg) | high   |   159 885 |    504 |
+| [Entrée du hangar](boat-p2/high-tier-5-hangar-entrance-gate.jpg)       | high   |   175 153 |    100 |
+| [Salle à manger](boat-p2/low-woble-dining-guards.jpg)                  | low    |    73 397 |     46 |
+| [Chambre](boat-p2/low-woble-bedroom-bed.jpg)                           | low    |    64 963 |     20 |
+| [Chambre](boat-p2/high-woble-bedroom-bed.jpg)                          | high   |    64 979 |     37 |
 
 Le rendu logiciel et l’absence de base de personnages empêchent de conclure sur la fluidité en production. La visite locale utilise le mode de repli sans heure de voyage. Le coût des calculs par pixel et la mémoire des textures restent à vérifier sur téléphone et GPU physique.
 
@@ -34,30 +34,30 @@ Les 2 692 tests de la visite passent dans 242 fichiers, dont cinq nouveaux contr
 
 ### Salon 1014
 
-| P1 | P2 |
-|---|---|
+| P1                                      | P2                                          |
+| --------------------------------------- | ------------------------------------------- |
 | ![P1](boat-p1/woble-living-display.jpg) | ![P2](boat-p2/low-woble-living-display.jpg) |
 
 ### Coursive des princes
 
-| P1 | P2 |
-|---|---|
+| P1                                               | P2                                                   |
+| ------------------------------------------------ | ---------------------------------------------------- |
 | ![P1](boat-p1/princely-corridor-perspective.jpg) | ![P2](boat-p2/low-princely-corridor-perspective.jpg) |
 
 ### Entrée du hangar
 
-| P1 | P2 |
-|---|---|
+| P1                                             | P2                                                 |
+| ---------------------------------------------- | -------------------------------------------------- |
 | ![P1](boat-p1/tier-5-hangar-entrance-gate.jpg) | ![P2](boat-p2/low-tier-5-hangar-entrance-gate.jpg) |
 
 ### Salle à manger
 
-| P1 | P2 |
-|---|---|
+| P1                                     | P2                                         |
+| -------------------------------------- | ------------------------------------------ |
 | ![P1](boat-p1/woble-dining-guards.jpg) | ![P2](boat-p2/low-woble-dining-guards.jpg) |
 
 ### Chambre
 
-| P1 | P2 |
-|---|---|
+| P1                                   | P2                                       |
+| ------------------------------------ | ---------------------------------------- |
 | ![P1](boat-p1/woble-bedroom-bed.jpg) | ![P2](boat-p2/low-woble-bedroom-bed.jpg) |

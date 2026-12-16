@@ -13,6 +13,7 @@ export function initialArenaMatchState(setup: CombatSetup, match: ArenaReplayMat
   const base = initialCombatState(setup)
   const roster = {
     ...base,
+    roster: { player: match.fighterId, opponent: match.opponentFighterId },
     player:
       match.fighterId === 'chrollo'
         ? { ...base.player, skillHunterBook: initialArenaSkillHunterBook() }

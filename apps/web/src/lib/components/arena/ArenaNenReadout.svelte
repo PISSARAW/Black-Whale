@@ -10,12 +10,14 @@
   } from '$lib/arena/nenPerception'
   import { commandLabel, type CommandAnimation } from '$lib/arena/nenCommands'
   let {
+    note,
     player,
     command,
     guard,
     clash,
     sequence,
   }: {
+    note?: string[] | null
     player: FighterState
     command: CommandAnimation | null
     guard: BodyZone | null
@@ -62,7 +64,8 @@
       {#if clash}<b class:drain={flow < 0}>{flow > 0 ? '+' : ''}{Number(flow.toFixed(1))}/s</b>{/if}
     </div>
     <div class="detail">
-      {#if player.ko}
+      {#if note}<strong role="status">{note[french ? 0 : 1]}</strong>
+      {:else if player.ko}
         {$t.arena.zone[player.ko.zone]} · {player.ko.remaining.toFixed(1)} s · {hint}
       {:else if focus === 'gyo' && guard}
         {french ? 'Garde adverse' : 'Enemy guard'} · {$t.arena.zone[guard]}
@@ -160,7 +163,7 @@
       left: 50%;
       transform: translateX(-50%);
     }
-    .detail {
+    .detail:not(:has(strong)) {
       display: none;
     }
   }

@@ -75,6 +75,7 @@ export class ArenaRecorder {
       version: ARENA_REPLAY_VERSION,
       ...(state.legacySight ? {} : { sightRules: true as const }),
       ...(state.legacyTactics || state.legacySight ? {} : { tacticalRules: true as const }),
+      ...(state.legacyHatsu ? {} : { individualRules: true as const }),
       tickRate: this.tickRate,
       ticks: this.tick,
       setup: replayClone(this.setup),

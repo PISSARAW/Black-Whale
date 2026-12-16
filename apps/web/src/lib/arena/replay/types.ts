@@ -52,6 +52,7 @@ export interface ArenaReplay {
   /** Older recordings used unconditional tracking and strike-based identification. */
   sightRules?: true
   tacticalRules?: true
+  individualRules?: true
   version: typeof ARENA_REPLAY_VERSION
   tickRate: number
   ticks: number

@@ -159,6 +159,8 @@ export interface CombatState {
   pursuit?: import('../arena/pursuit').Pursuit
   /** Reproduce AI decisions and memory in recordings made before sight rules. */
   legacySight?: true
+  legacyHatsu?: true
+  roster?: Partial<Record<CombatSide, import('../fighting/types').FighterId>>
   legacyTactics?: true
   tactics?: import('../arena/tactics').Tactics
   player: FighterState
@@ -255,6 +257,7 @@ export type CombatAction =
       effect: ArenaHatsuEffect
       zone: BodyZone
       hatsuId?: string
+      anchorId?: string
       cost?: number
       targetAt?: Vec2
     }

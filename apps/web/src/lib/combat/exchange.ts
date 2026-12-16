@@ -1,5 +1,5 @@
 import { onTerrain } from '../arena/pursuitMap'
-import { resolveExchange } from './resolve'
+import { resolveExchange, lineOfSightClear } from './resolve'
 import { applyArenaParry } from './parry'
 import { releaseBufferedMove } from './fightingMove'
 import { clashExchange, settleFightingMove, throwOpening } from './moveChain'
@@ -62,6 +62,12 @@ export function advanceTethers(state: CombatState, dt: number): CombatState {
   const live = state.tethers
     .map((tether) => ({ ...tether, remaining: tether.remaining - dt }))
     .filter((tether) => tether.remaining > 0)
+    .filter((tether) => {
+      if (state.legacyHatsu || tether.anchor) return true
+      const from = state[tether.owner].position
+      const to = state[tether.subject].position
+      return distance(from, to) <= 10 && lineOfSightClear(state.terrain.walls, from, to)
+    })
   for (const tether of live) {
     const subject = current[tether.subject]
     const anchor = tether.anchor ?? current[otherSide(tether.subject)].position

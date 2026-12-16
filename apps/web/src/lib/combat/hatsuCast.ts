@@ -1,3 +1,5 @@
+import { analyzed, loan, targetIssue } from './hatsuRules'
+import { ARENA_CONTRACTS } from '../arena/hatsu/contracts.gen'
 import { rememberPlayerCast } from './observation'
 import type { Vec2 } from '../tour/types'
 import { resolveNamedHatsu } from './hatsu'
@@ -17,6 +19,7 @@ export interface HatsuCast {
   effect: ArenaHatsuEffect
   zone: BodyZone
   hatsuId?: string
+  anchorId?: string
   targetAt?: Vec2
   cost?: number
 }
@@ -43,11 +46,20 @@ export function prepareHatsu(
       cooldown: 0.35,
     })
   }
+  return observeAbility(state, side)
+}
+
+function observeAbility(state: CombatState, side: CombatSide) {
+  const fighter = state[side]
+  const hatsuId = 'rihan-predator'
+  if (targetIssue(state, { side, hatsuId })) return state
   const targetHatsuId = state.lastHatsuBySide[otherSide(side)]
   if (!targetHatsuId) return state
   const previous = fighter.hatsuPreparation
   const observations =
-    previous?.id === hatsuId && previous.targetHatsuId === targetHatsuId
+    previous?.id === hatsuId &&
+    previous.targetHatsuId === targetHatsuId &&
+    (state.legacyHatsu || analyzed(state, side))
       ? previous.observations + 1
       : 1
   return replace(state, side, {
@@ -76,11 +88,14 @@ function capturedAbility(
 
 export function castHatsu(
   state: CombatState,
-  { side, effect, zone, hatsuId, targetAt, cost: requestedCost }: HatsuCast,
+  { side, effect, zone, hatsuId, targetAt, anchorId, cost: requestedCost }: HatsuCast,
 ): CombatState {
   const fighter = state[side]
   if (capturedAbility(state, side, hatsuId)) return state
+  if (targetIssue(state, { side, hatsuId, targetAt, anchorId })) return state
   if (!prepared(state, side, hatsuId)) return state
+  if (useStoredAbility(state, hatsuId))
+    return useLoan(state, { side, zone, hatsuId, effect, cost: requestedCost })
   const sequenceCost = requestedCost ?? sequenceAuraCost(hatsuId)
   if (!canCast(fighter, hatsuId, sequenceCost)) return state
   const paid = {
@@ -109,6 +124,19 @@ export function castHatsu(
   const result =
     core ?? castEffect({ state, current, side, effect, zone, hatsuId, paid, rivalSide })
   return side === 'player' ? rememberPlayerCast(state, result) : result
+}
+
+function useStoredAbility(state: CombatState, id?: string) {
+  return id === 'stealth-dolphin' && !state.legacyHatsu
+}
+
+function useLoan(state: CombatState, cast: HatsuCast) {
+  const held = loan(state, cast.side)
+  const ability = ARENA_CONTRACTS.find((c) => c.id === held?.detail)
+  if (!held || !ability || ability.id === 'stealth-dolphin') return state
+  const next = castHatsu(state, { ...cast, hatsuId: ability.id, effect: ability.effect })
+  if (next === state) return state
+  return { ...next, nenEffects: next.nenEffects.filter((e) => e !== held) }
 }
 
 interface CastContext extends HatsuCast {
@@ -162,8 +190,15 @@ function prepared(state: CombatState, side: CombatSide, hatsuId?: string): boole
       preparation.expiresAt >= state.clock,
     )
   if (hatsuId !== 'rihan-predator') return true
+  return predatorReady(state, side)
+}
+
+function predatorReady(state: CombatState, side: CombatSide) {
+  const preparation = state[side].hatsuPreparation
+  const hatsuId = 'rihan-predator'
   return Boolean(
     preparation?.id === hatsuId &&
+    (state.legacyHatsu || analyzed(state, side)) &&
     preparation.observations >= 3 &&
     preparation.expiresAt >= state.clock,
   )
@@ -223,7 +258,7 @@ function castBungee(options: {
   const { state, current, side, targetAt, paid, rivalSide } = options
   const anchor = targetAt ?? state[rivalSide].position
   const subject = targetAt ? side : rivalSide
-  const gap = distance(state[subject].position, anchor)
+  const gap = distance(state[state.legacyHatsu ? subject : side].position, anchor)
   if (gap > 10) return state
   return {
     ...replace(current, side, { ...paid, cooldown: 0.8 }),

@@ -99,6 +99,12 @@
       <div class="hero-copy">
         <p class="hero-kicker">Black Whale / Arena</p>
         <h1>{fr ? 'Entre dans' : 'Enter the'} <span>{fr ? 'l’arène.' : 'arena.'}</span></h1>
+        <a class="quick-play" href={$link('/arena?play=1&difficulty=initiate')}>
+          {fr ? 'Jouer immédiatement' : 'Play now'} <span aria-hidden="true">→</span>
+        </a>
+        <p class="quick-note">
+          {fr ? 'Solo · Initiation · Premier à 3 points' : 'Solo · Beginner · First to 3 points'}
+        </p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="hero-fighter player"><FightPortrait id={fighterId} /></div>
@@ -228,6 +234,32 @@
   h1 span {
     display: block;
     color: var(--arena-gold);
+  }
+
+  .quick-play {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.4rem;
+    min-height: 3rem;
+    padding: 0 1.2rem;
+    color: #080d10;
+    background: var(--arena-gold);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .quick-play:hover,
+  .quick-play:focus-visible {
+    background: #fffce7;
+    outline: 2px solid var(--arena-gold);
+    outline-offset: 3px;
+  }
+
+  .quick-note {
+    margin: 0.55rem 0 0;
+    color: #bdced5;
+    font-size: 0.85rem;
   }
 
   .hero-art {

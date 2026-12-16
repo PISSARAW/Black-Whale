@@ -8,6 +8,8 @@
   import ReplayPanel from '$lib/components/arena/ReplayPanel.svelte'
   import ArenaV3Panel from '$lib/components/arena/ArenaV3Panel.svelte'
   import ArenaHatsuFx from '$lib/components/arena/ArenaHatsuFx.svelte'
+  import ArenaOpponentStatus from './ArenaOpponentStatus.svelte'
+  import { recordSighting, type Finding, type Sighting } from '$lib/arena/intel'
   import ArenaTools from './ArenaTools.svelte'
   import {
     CAMERA_KEY,
@@ -164,6 +166,11 @@
 
   const soundtrack = new ArenaSoundtrack()
   let game = $state.raw(freshGame())
+  let notes = $state.raw<Finding[]>([])
+  function onSighting(sighting: Sighting) {
+    notes = recordSighting(notes, sighting)
+    if (audibleOpponent) playArenaHatsu('impact', null, audibleOpponent)
+  }
   let started = $state(false)
   let briefingOpen = $state(true)
   let manualOpen = $state(false)
@@ -804,6 +811,7 @@
       }
       const previous = game.lastEvent
       game = advanceArena(game, DT, {
+        onSighting,
         doctrine: opponentDoctrine,
         difficulty,
         fighterId: opponentFighterId,
@@ -816,6 +824,7 @@
   }
 
   function restart() {
+    notes = []
     game = freshGame(replayMatch())
     if (persistentSector) game = restoreArenaSector(game, sectorSnapshot)
     if (sourceHandoff) game = applyArenaHandoff(game, sourceHandoff)
@@ -852,6 +861,7 @@
   function resumeReplay(tick: number) {
     if (!lastReplay) return
     const branch = forkReplayAtTick(lastReplay, tick)
+    notes = []
     game = branch.state
     cancelRush()
     recorder = branch.recorder
@@ -1173,7 +1183,10 @@
 
   {#if pov.tethers.length > 0 && (opponentVisible || pov.tethers[0].anchor)}
     <div class="elastic-readout" aria-live="polite">
-      BUNGEE GUM · {pov.tethers[0].anchor ? $t.arena.ui.scenery : opponentDisplayName}
+      {pov.tethers[0].owner === 'player' ? 'BUNGEE GUM' : $locale === 'fr' ? 'Lien' : 'Link'} · {pov
+        .tethers[0].anchor
+        ? $t.arena.ui.scenery
+        : opponentDisplayName}
       · {pov.tethers[0].remaining.toFixed(1)}s
     </div>
   {/if}
@@ -1254,6 +1267,7 @@
 
   {#if game.outcome === 'playing'}
     <ArenaTools
+      {notes}
       panel={arenaPanel}
       {clashKey}
       activeGroup={commandGroup(commandAnimation)}
@@ -1440,33 +1454,13 @@
     {/if}
 
     {#if opponentVisible && arenaPanel === 'status'}
-      <article class="status-card opponent-card expanded" class:bound={game.opponent.bound > 0}>
-        <header>
-          <strong>{opponentDisplayName}</strong>
-          <span
-            >{reading.concealed ? $t.arena.state.concealed : $t.arena.mode[pov.opponent.mode]}</span
-          >
-        </header>
-        <div class="meter enemy">
-          <i
-            style:width={`${game.player.gyo ? auraPercent(pov.opponent.aura, pov.opponent.capacity) : 0}%`}
-          ></i>
-        </div>
-        <p>
-          {#if game.player.gyo}{$t.arena.aura} · {Math.ceil(pov.opponent.aura)}{:else}—{/if}
-        </p>
-        <div class="tags">
-          {#if reading.guard}<span>Gyo · {$t.arena.zone[reading.guard]}</span>{/if}
-          {#if reading.ken}<span>{$t.arena.state.ken}</span>{/if}
-          {#if reading.koZone}<span>{$t.arena.state.ko} · {$t.arena.zone[reading.koZone]}</span
-            >{/if}
-          {#if reading.intentZone && !hideOpponentIntent}
-            <span class="threat-tag">
-              {$t.arena.ui.attack} · {$t.arena.zone[reading.intentZone]}
-            </span>
-          {/if}
-        </div>
-      </article>
+      <ArenaOpponentStatus
+        opponent={pov.opponent}
+        {opponentDisplayName}
+        {reading}
+        gyo={game.player.gyo}
+        {hideOpponentIntent}
+      />
     {/if}
   </section>
 

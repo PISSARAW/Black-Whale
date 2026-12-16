@@ -1,10 +1,13 @@
 <script lang="ts">
+  import ArenaIntel from './ArenaIntel.svelte'
+  import type { Finding } from '$lib/arena/intel'
   import { CAMERA_DEFAULTS, CAMERA_KEY, type CameraSettings } from '$lib/arena/drive'
   import { safeStorageSet } from '$lib/arena/storage'
 
   import { locale, t } from '$lib/i18n'
   import type { ControlCommand } from '$lib/fighting/fightInputBindings'
   let {
+    notes,
     clashKey,
     activeGroup,
     panel,
@@ -13,6 +16,7 @@
     settings = $bindable(),
     help,
   }: {
+    notes: Finding[]
     clashKey: (command: ControlCommand) => string
     activeGroup: string | null
     panel: string | null
@@ -36,7 +40,13 @@
   <button type="button" aria-pressed={panel === 'map'} onclick={() => toggle('map')}>
     <span aria-hidden="true">▱</span><b>{french ? 'Plan' : 'Map'}</b>
   </button>
-  <button type="button" aria-pressed={panel === 'status'} onclick={() => toggle('status')}>
+  <button
+    type="button"
+    data-intel-count={notes.reduce((sum, n) => sum + n.count, 0)}
+    aria-label={french ? 'Duel et Hatsu adverse' : 'Status and opponent Hatsu'}
+    aria-pressed={panel === 'status'}
+    onclick={() => toggle('status')}
+  >
     <span aria-hidden="true">◫</span><b>{french ? 'Duel' : 'Status'}</b>
   </button>
   <button type="button" aria-pressed={panel === 'keys'} onclick={() => toggle('keys')}>
@@ -66,6 +76,9 @@
     </svg>
   </button>
 </nav>
+{#if panel === 'status'}
+  <ArenaIntel {notes} {french} close={() => toggle('status')} />
+{/if}
 {#if panel === 'keys'}
   <div class="combat-keys" aria-label={$t.arena.keys.label}>
     <span class:active={activeGroup === 'strike'}
@@ -144,6 +157,20 @@
 </dialog>
 
 <style>
+  button[data-intel-count]:not([data-intel-count='0']) {
+    position: relative;
+  }
+  button[data-intel-count]:not([data-intel-count='0'])::after {
+    content: attr(data-intel-count);
+    position: absolute;
+    top: -0.4rem;
+    right: -0.35rem;
+    color: #09221e;
+    background: #a6e8d2;
+    padding: 0 0.25rem;
+    border-radius: 0.5rem;
+    font: bold 0.7rem/1rem system-ui;
+  }
   dialog {
     color: #faffff;
     background: #0b161e;

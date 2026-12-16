@@ -1,5 +1,7 @@
+import { canSeeNen } from '../combat/observation'
+import { observeDecision, type Sighting } from './intel'
 import { readAura } from '../combat/perception'
-import { STRIKE_RANGE } from '../combat/resolve'
+import { lineOfSightClear, STRIKE_RANGE } from '../combat/resolve'
 import { combatReducer } from '../combat/reducer'
 import { BODY_ZONES, type BodyZone, type CombatState } from '../combat/types'
 import type { FighterId } from '../fighting/types'
@@ -27,6 +29,7 @@ export const OPPONENT_DOCTRINES: Record<
 
 /** Who the opponent is and how sharply it plays. Both have defaults. */
 export interface ArenaOpponentOptions {
+  onSighting?: (sighting: Sighting) => void
   doctrine?: OpponentDoctrine
   difficulty?: ArenaDifficulty
   fighterId?: FighterId
@@ -35,15 +38,32 @@ export interface ArenaOpponentOptions {
 export function advanceArena(
   state: CombatState,
   dt: number,
-  { doctrine = 'counter', difficulty = 'fighter', fighterId }: ArenaOpponentOptions = {},
+  {
+    doctrine = 'counter',
+    difficulty = 'fighter',
+    fighterId,
+    onSighting,
+  }: ArenaOpponentOptions = {},
 ): CombatState {
   const ticked = rememberObservedStrike(combatReducer(state, { type: 'TICK', dt }))
   if (ticked.outcome !== 'playing') return ticked
-  const combo = fighterId ? continueAiCombo(ticked, fighterId, difficulty) : null
-  if (combo) return combo
   const cadence = DIFFICULTY_CADENCE[difficulty]
-  if (Math.floor(ticked.clock / cadence) === Math.floor(state.clock / cadence)) return ticked
-  return decide(ticked, { doctrine, cadence, fighterId })
+  const decision = Math.floor(ticked.clock / cadence) !== Math.floor(state.clock / cadence)
+  if (!canTrack(ticked, decision)) return ticked
+  const combo = fighterId ? continueAiCombo(ticked, fighterId, difficulty) : null
+  if (!combo && !decision) return ticked
+  const next = combo ?? decide(ticked, { doctrine, cadence, fighterId })
+  if (onSighting) {
+    const sighting = observeDecision(ticked, next)
+    if (sighting) onSighting(sighting)
+  }
+  return next
+}
+
+// Without sight the AI continues its last movement, with no new target or combo.
+function canTrack(state: CombatState, decision: boolean) {
+  if (state.legacySight || (!decision && !state.opponent.chain)) return true
+  return lineOfSightClear(state.terrain.walls, state.opponent.position, state.player.position)
 }
 
 interface ArenaDecisionOptions {
@@ -97,7 +117,7 @@ function decide(state: CombatState, options: ArenaDecisionOptions): CombatState 
     })
     return combatReducer(current, { type: 'GUARD', side: 'opponent' })
   }
-  if (state.player.ko) {
+  if (state.legacySight ? state.player.ko : playerReading.koZone) {
     return combatReducer(current, { type: 'KEN', side: 'opponent', on: true })
   }
 
@@ -159,7 +179,9 @@ function rememberObservedStrike(state: CombatState): CombatState {
   const event = state.lastEvent
   if (!event || event.attacker !== 'player' || event.at === state.opponentMemory.observedEventAt)
     return state
-  const concealed = state.player.in && !state.opponent.gyo
+  const concealed = state.legacySight
+    ? state.player.in && !state.opponent.gyo
+    : !canSeeNen(state, 'opponent')
   const zones = concealed
     ? state.opponentMemory.zones
     : {
@@ -170,8 +192,6 @@ function rememberObservedStrike(state: CombatState): CombatState {
     (left, right) => right[1] - left[1],
   )
   const observations = Object.values(zones).reduce((sum, count) => sum + count, 0)
-  const visibleHatsu =
-    state.lastHatsuBySide.player && !state.player.in ? state.lastHatsuBySide.player : null
   return {
     ...state,
     opponentMemory: {
@@ -181,12 +201,17 @@ function rememberObservedStrike(state: CombatState): CombatState {
         preferredZone: observations > 0 ? ranked[0][0] : null,
         confidence: observations > 0 ? ranked[0][1] / observations : 0,
         concealedAttacks: state.opponentMemory.hypothesis.concealedAttacks + Number(concealed),
-        knownHatsuIds: visibleHatsu
-          ? [...new Set([...state.opponentMemory.hypothesis.knownHatsuIds, visibleHatsu])]
-          : state.opponentMemory.hypothesis.knownHatsuIds,
+        knownHatsuIds: knownAbilities(state),
       },
     },
   }
+}
+
+function knownAbilities(state: CombatState) {
+  const known = state.opponentMemory.hypothesis.knownHatsuIds
+  const id = state.lastHatsuBySide.player
+  if (!state.legacySight || !id || state.player.in) return known
+  return [...new Set([...known, id])]
 }
 
 function learnedGuard(state: CombatState): BodyZone | null {

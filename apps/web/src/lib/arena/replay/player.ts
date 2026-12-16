@@ -33,6 +33,7 @@ function reconstructReplay(
   let state = replay.initialState
     ? structuredClone(replay.initialState)
     : initialArenaMatchState(replay.setup, replay.match)
+  if (replay.sightRules !== true) state.legacySight = true
   let actions = {}
   let commandIndex = 0
   const end = Math.max(0, Math.min(replay.ticks, Math.floor(requestedTick)))

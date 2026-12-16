@@ -1,3 +1,4 @@
+import { contracts, objectiveId } from '$lib/arena/objectives'
 import { arcadeStage } from '$lib/arena/arcade'
 import { readableFighter } from '$lib/fighting/readableRoster'
 import { arenaTerrainId } from '$lib/arena/terrain'
@@ -26,7 +27,12 @@ export const load: PageLoad = async ({ url, parent }) => {
   const { playable } = await parent()
   const stage = arcadeStage(url.searchParams.get('arcade'))
   const mission = ARENA_CAMPAIGN.find((m) => m.id === url.searchParams.get('mission'))
-  const params = mission ? new URLSearchParams(arenaMissionSearch(mission)) : url.searchParams
+  const objective = stage ? undefined : objectiveId(url.searchParams.get('objective'))
+  const params = objective
+    ? new URLSearchParams({ terrain: contracts[objective].terrain, difficulty: 'initiate' })
+    : mission
+      ? new URLSearchParams(arenaMissionSearch(mission))
+      : url.searchParams
   const fighterId = readableFighter(
     playable.fighters,
     arenaFighterId(url.searchParams.get('fighter')),
@@ -35,6 +41,7 @@ export const load: PageLoad = async ({ url, parent }) => {
     return {
       quickPlay: false,
       openMatch: true,
+      objective: undefined,
       arcade: stage.arcade,
       terrainId: stage.terrainId,
       challengeId: null,
@@ -47,6 +54,7 @@ export const load: PageLoad = async ({ url, parent }) => {
       opponentFighterId: readableFighter(playable.fighters, stage.enemy),
     }
   return {
+    objective,
     arcade: undefined,
     quickPlay: params.get('quick') === '1' && params.get('play') === '1',
     openMatch: MATCH_PARAMETERS.some((parameter) => params.has(parameter)),
@@ -82,7 +90,7 @@ export const load: PageLoad = async ({ url, parent }) => {
       ],
       'custom',
     ) as ArenaOpponentId,
-    missionId: mission?.id ?? null,
+    missionId: objective ? null : (mission?.id ?? null),
     fighterId,
     opponentFighterId: readableFighter(
       playable.fighters,

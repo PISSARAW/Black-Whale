@@ -10,11 +10,12 @@
   import { link, locale, t } from '$lib/i18n'
   import { breadcrumbSchema } from '$lib/seo/schema'
 
+  import ArenaObjectives from './ArenaObjectives.svelte'
   import ArenaArcade from './ArenaArcade.svelte'
   import ArenaDuelSetup from './ArenaDuelSetup.svelte'
   import ArenaModeChoices from './ArenaModeChoices.svelte'
 
-  type Panel = 'arcade' | 'free' | 'challenges' | 'campaign'
+  type Panel = 'objectives' | 'arcade' | 'free' | 'challenges' | 'campaign'
 
   let panel = $state<Panel | null>(null)
   let panelHeading: HTMLHeadingElement | undefined = $state()
@@ -28,6 +29,7 @@
   let ready = $state(false)
   const fr = $derived($locale === 'fr')
   const headings = $derived({
+    objectives: fr ? 'Objectifs alternatifs' : 'Alternative objectives',
     arcade: fr ? 'Série Arcade' : 'Arcade run',
     free: fr ? 'Prépare ton duel' : 'Set up your duel',
     challenges: fr ? 'Défis du Nen' : 'Nen challenges',
@@ -69,6 +71,15 @@
         ? 'Réussis les missions pour débloquer les prochaines épreuves.'
         : 'Complete missions to unlock the next trials.',
       action: fr ? 'Voir les missions' : 'View missions',
+    },
+    {
+      id: 'objectives',
+      label: headings.objectives,
+      kind: 'Solo',
+      description: fr
+        ? 'Protège une balise, fuis le casino, capture ta cible ou survis.'
+        : 'Guard a beacon, escape the casino, capture your target or survive.',
+      action: fr ? 'Choisir une épreuve' : 'Choose a trial',
     },
     {
       id: 'online',
@@ -179,7 +190,9 @@
           </h3>
           {#if panel === 'free'}
             <ArenaDuelSetup bind:fighterId bind:opponentFighterId bind:terrainId />
-          {:else if panel === 'arcade'}<ArenaArcade bind:fighterId />
+          {:else if panel === 'objectives'}<ArenaObjectives
+              bind:fighterId
+            />{:else if panel === 'arcade'}<ArenaArcade bind:fighterId />
           {:else}
             <ArenaModeChoices {panel} />
           {/if}

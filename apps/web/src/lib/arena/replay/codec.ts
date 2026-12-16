@@ -1,3 +1,4 @@
+import { objectiveId } from '../objectives'
 import { playReplay } from './player'
 import { ARENA_REPLAY_VERSION, PRE_CLASH_REPLAY_MATCH, type ArenaReplay } from './types'
 
@@ -53,6 +54,7 @@ function isReplay(value: unknown): boolean {
 function validMatch(match: ArenaReplay['match'] | undefined): boolean {
   return (
     Boolean(match) &&
+    validObjective(match) &&
     ['first-to-three', 'survival', 'forced-mastery', 'sudden-death'].includes(
       match?.formatId ?? '',
     ) &&
@@ -62,6 +64,12 @@ function validMatch(match: ArenaReplay['match'] | undefined): boolean {
   )
 }
 
+function validObjective(match?: ArenaReplay['match']) {
+  return (
+    match?.objective === undefined ||
+    Boolean(objectiveId(match.objective) && !match.arcade && !match.missionId && !match.challengeId)
+  )
+}
 function validCommand(command: ArenaReplay['commands'][number]): boolean {
   return (
     command !== null &&

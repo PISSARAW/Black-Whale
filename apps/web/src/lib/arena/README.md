@@ -197,3 +197,14 @@ remaining queue over the corrected state. Stale polling responses cannot rewind
 the client, rejected commands discard every dependent prediction, and the HUD
 reports pending inputs and corrections. The server remains the sole clock and
 referee; Arena never predicts an opponent command.
+
+## Alternative solo objectives
+
+The objectives menu opens four standalone trials. The selected objective lives in replay match metadata. The state checksum covers its timers and verdict. Normal duels and the campaign’s timed score format keep their existing rules.
+
+- Protection uses the player spawn as a three-metre beacon. Defend it for 35 seconds. Four cumulative seconds of uncontested intrusion lose the trial.
+- Escape follows the casino door graph to the aft passage in 45 seconds. The highlighted exit is recomputed from the current room.
+- Capture requires two continuous seconds within 2.5 metres and clear sight while the opponent is restrained or within five seconds of a scoring hit. A counter-hit breaks contact. The deadline is 60 seconds.
+- Survival lasts 45 seconds regardless of the score lead.
+
+Five enemy points end any trial. Eliminating the rival fails escape and capture and ends protection and survival successfully. Timers use combat time so pause and hitstop do not consume the objective budget.

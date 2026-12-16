@@ -63,7 +63,7 @@ function drawBlood(state: CombatState, action: FightingMoveAction): CombatState 
       technique: 'hatsu',
       moveId: 'shizuku:finisher',
     },
-    outcome: outcomeOf(action.side, attacker, defender),
+    outcome: outcomeOf(action.side, { attacker, defender }, state),
   }
 }
 

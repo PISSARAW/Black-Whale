@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ObjectiveScore from './ObjectiveScore.svelte'
   import { locale, t } from '$lib/i18n'
   import type { CombatState } from '$lib/combat/types'
   import type { CombatTerrain } from '$lib/arena/terrain'
@@ -31,23 +32,25 @@
     >
   </div>
   <div class="match-rule score" data-arena-distance={opponentGap}>
-    <span>{$locale === 'fr' ? activeFormat.titleFr : activeFormat.titleEn}</span>
-    <strong>{game.player.score} — {game.opponent.score}</strong>
-    {#if game.lastEvent && game.clock - game.lastEvent.at < 1.6 && (visible || game.lastEvent.attacker === 'player')}
-      {@const e = game.lastEvent}
-      <output class:rival={e.attacker === 'opponent'}
-        >{e.attacker === 'player' ? ($locale === 'fr' ? 'Toi' : 'You') : 'Rival'} · {e.points > 0
-          ? '+' + e.points
-          : $t.arena.impact[e.impact]}</output
-      >
-    {/if}
-    <small>Distance · {opponentGap.toFixed(1)} m</small>
-    {#if remainingSeconds !== null}<small>⏱ {remainingSeconds.toFixed(1)} s</small>{/if}
-    {#if waitingForRequiredAction}
-      <small
-        >{activeFormat.requiredAction}
-        {$locale === 'fr' ? 'requis pour valider' : 'required to finish'}</small
-      >
+    {#if game.objective}<ObjectiveScore {game} fr={$locale === 'fr'} />{:else}
+      <span>{$locale === 'fr' ? activeFormat.titleFr : activeFormat.titleEn}</span>
+      <strong>{game.player.score} — {game.opponent.score}</strong>
+      {#if game.lastEvent && game.clock - game.lastEvent.at < 1.6 && (visible || game.lastEvent.attacker === 'player')}
+        {@const e = game.lastEvent}
+        <output class:rival={e.attacker === 'opponent'}
+          >{e.attacker === 'player' ? ($locale === 'fr' ? 'Toi' : 'You') : 'Rival'} · {e.points > 0
+            ? '+' + e.points
+            : $t.arena.impact[e.impact]}</output
+        >
+      {/if}
+      <small>Distance · {opponentGap.toFixed(1)} m</small>
+      {#if remainingSeconds !== null}<small>⏱ {remainingSeconds.toFixed(1)} s</small>{/if}
+      {#if waitingForRequiredAction}
+        <small
+          >{activeFormat.requiredAction}
+          {$locale === 'fr' ? 'requis pour valider' : 'required to finish'}</small
+        >
+      {/if}
     {/if}
   </div>
 </header>

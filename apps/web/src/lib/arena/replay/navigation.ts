@@ -3,6 +3,7 @@ import type { ArenaReplay } from './types'
 /** Reopens a shared replay on the terrain and roster identities it recorded. */
 export function replayArenaHref(currentHref: string, replay: ArenaReplay): string {
   const url = new URL(currentHref)
+  url.searchParams.delete('objective')
   url.searchParams.delete('arcade')
   const values = {
     terrain: replay.setup.terrain.id,

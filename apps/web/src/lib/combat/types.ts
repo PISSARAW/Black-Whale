@@ -156,6 +156,7 @@ export interface CombatEvent {
 }
 
 export interface CombatState {
+  objective?: import('../arena/objectives').ObjectiveState
   pursuit?: import('../arena/pursuit').Pursuit
   /** Reproduce AI decisions and memory in recordings made before sight rules. */
   legacySight?: true

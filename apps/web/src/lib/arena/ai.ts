@@ -1,3 +1,4 @@
+import { beaconDirection } from './objectives'
 import { fightingHatsuRoute } from '../combat/fightingHatsu'
 import { advancePursuit, needsPursuit, pursue } from './pursuit'
 import { investigate, seesAcrossSector } from '../combat/sector'
@@ -58,6 +59,8 @@ export function advanceArena(
   if (ticked.outcome !== 'playing') return ticked
   const cadence = DIFFICULTY_CADENCE[difficulty]
   const decision = Math.floor(ticked.clock / cadence) !== Math.floor(state.clock / cadence)
+  const vector = decision ? beaconDirection(ticked) : null
+  if (vector) return combatReducer(ticked, { type: 'MOVE', side: 'opponent', vector })
   if (decision && needsPursuit(ticked)) return pursue(ticked)
   ticked = finishPursuit(ticked, decision)
   if (!canTrack(ticked, decision)) return searchSector(ticked, decision)

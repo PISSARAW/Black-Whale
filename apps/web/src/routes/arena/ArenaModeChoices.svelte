@@ -3,26 +3,45 @@
   import { ARENA_CAMPAIGN, arenaMissionSearch, missionStatus } from '$lib/arena/campaign'
   import { ARENA_CHALLENGES } from '$lib/arena/challenges/catalogue'
   import { freshArenaProfile, loadArenaProfile } from '$lib/arena/profile'
-  import { link, locale } from '$lib/i18n'
+  import { requirements } from '$lib/arena/solo'
+  import { arenaObjective } from '$lib/arena/challenges/label'
+  import { link, locale, t } from '$lib/i18n'
 
   let { panel }: { panel: 'challenges' | 'campaign' } = $props()
   let profile = $state(freshArenaProfile())
   const fr = $derived($locale === 'fr')
 
+  const completed = $derived(
+    ARENA_CAMPAIGN.filter((m) => missionStatus(m, profile) === 'complete').length,
+  )
   onMount(() => {
     profile = loadArenaProfile(localStorage)
   })
 </script>
 
+{#if panel === 'campaign'}
+  <p>{fr ? 'Missions terminées' : 'Missions complete'} · {completed}/{ARENA_CAMPAIGN.length}</p>
+  <progress value={completed} max={ARENA_CAMPAIGN.length} aria-label={fr ? 'Campagne' : 'Campaign'}
+  ></progress>
+{/if}
 <ul>
   {#if panel === 'campaign'}
     {#each ARENA_CAMPAIGN as mission (mission.id)}
       {@const status = missionStatus(mission, profile)}
       {@const title = fr ? mission.titleFr : mission.titleEn}
+      {@const trial = ARENA_CHALLENGES.find((c) => c.id === mission.challengeId)}
       <li>
         {#snippet missionTitle()}
           <strong>{title}</strong>
-          <small>{fr ? 'Chapitre' : 'Chapter'} {mission.chapter}</small>
+          <small
+            >{fr ? 'Chapitre' : 'Chapter'} {mission.chapter} {mission.boss ? '· BOSS' : ''}</small
+          >
+          {#if status === 'locked'}<em>{requirements(mission, profile, fr)}</em>
+          {:else if trial}<em
+              >{trial.objectives
+                .map((o) => arenaObjective(o, $t.arena.ui.objective))
+                .join(' · ')}</em
+            >{/if}
         {/snippet}
         {#if status === 'locked'}
           <div class="mode-option locked">
@@ -54,6 +73,18 @@
 </ul>
 
 <style>
+  progress {
+    width: 100%;
+    margin-bottom: 1rem;
+    accent-color: var(--arena-gold);
+  }
+  em {
+    display: block;
+    color: #b1ccda;
+    font-size: 0.78rem;
+    font-style: normal;
+    margin-top: 0.4rem;
+  }
   ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

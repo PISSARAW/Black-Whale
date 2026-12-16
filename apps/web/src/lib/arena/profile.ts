@@ -1,7 +1,8 @@
 import type { ArenaReplay } from './replay/types'
 import type { ChallengeResult } from './challenges/types'
 import { playReplay } from './replay/player'
-import { ARENA_CAMPAIGN, missionMatchesReplay } from './campaign'
+import { advanceRun, runOf, type ArcadeRun } from './arcade'
+import { ARENA_CAMPAIGN, missionMatchesReplay, missionStatus } from './campaign'
 
 export const ARENA_PROFILE_VERSION = 1
 export const NEN_MASTERIES = [
@@ -19,6 +20,7 @@ export type NenMastery = (typeof NEN_MASTERIES)[number]
 
 export interface ArenaProfile {
   version: typeof ARENA_PROFILE_VERSION
+  arcade?: ArcadeRun
   bouts: number
   wins: number
   bestGrades: Record<string, ChallengeResult['grade']>
@@ -72,6 +74,8 @@ export function loadArenaProfile(storage: ProfileStorage): ArenaProfile {
     if (value.version !== ARENA_PROFILE_VERSION || !hasCompleteMastery(value.mastery)) {
       throw new Error('invalid')
     }
+    if (!Array.isArray(value.unlocked) || !Array.isArray(value.replayIds))
+      return freshArenaProfile()
     return value
   } catch {
     return freshArenaProfile()
@@ -106,28 +110,30 @@ export function recordArenaResult(
     const technique = masteryFor(command.action)
     if (technique) mastery[technique] = Math.min(100, (mastery[technique] ?? 0) + 1)
   }
-  const mission = ARENA_CAMPAIGN.find(({ id }) => id === replay.match.missionId)
-  const completed =
-    challengeId &&
-    result?.complete &&
-    replay.match.challengeId === challengeId &&
-    mission &&
-    missionMatchesReplay(mission, replay)
-      ? challengeId
-      : null
+  const outcome = playReplay(replay).state.outcome
+  const completed = earnedChallenge(profile, { challengeId, result, replay })
   const bestGrades = { ...profile.bestGrades }
   if (challengeId && result)
     bestGrades[challengeId] = betterGrade(bestGrades[challengeId], result.grade)
   return {
     ...profile,
     bouts: profile.bouts + 1,
-    wins: profile.wins + (playReplay(replay).state.outcome === 'won' ? 1 : 0),
+    wins: profile.wins + (outcome === 'won' ? 1 : 0),
+    arcade: advanceRun(runOf(profile.arcade), replay, outcome),
     mastery,
     bestGrades,
     unlocked: completed ? [...new Set([...profile.unlocked, completed])] : profile.unlocked,
     replayIds: [...new Set([replay.checksum, ...profile.replayIds])].slice(0, 20),
     updatedAt: now.toISOString(),
   }
+}
+
+function earnedChallenge(profile: ArenaProfile, { challengeId, result, replay }: ArenaBout) {
+  const mission = ARENA_CAMPAIGN.find((m) => m.id === replay.match.missionId)
+  if (!mission || !result?.complete || challengeId !== mission.challengeId) return null
+  if (missionStatus(mission, profile) === 'locked' || !missionMatchesReplay(mission, replay))
+    return null
+  return challengeId
 }
 
 function masteryFor(action: ArenaReplay['commands'][number]['action']): NenMastery | null {

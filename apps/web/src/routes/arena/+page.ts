@@ -1,10 +1,11 @@
+import { arcadeStage } from '$lib/arena/arcade'
 import { readableFighter } from '$lib/fighting/readableRoster'
 import { arenaTerrainId } from '$lib/arena/terrain'
 import { ARENA_CHALLENGES } from '$lib/arena/challenges/catalogue'
 import type { ArenaDifficulty, OpponentDoctrine } from '$lib/arena/ai'
 import type { ArenaFormatId } from '$lib/arena/formats'
 import type { ArenaOpponentId } from '$lib/arena/experience'
-import { ARENA_CAMPAIGN } from '$lib/arena/campaign'
+import { ARENA_CAMPAIGN, arenaMissionSearch } from '$lib/arena/campaign'
 import { arenaFighterId, DEFAULT_ARENA_OPPONENT } from '$lib/arena/fighting'
 import type { PageLoad } from './$types'
 
@@ -23,30 +24,53 @@ const MATCH_PARAMETERS = [
 
 export const load: PageLoad = async ({ url, parent }) => {
   const { playable } = await parent()
+  const stage = arcadeStage(url.searchParams.get('arcade'))
+  const mission = ARENA_CAMPAIGN.find((m) => m.id === url.searchParams.get('mission'))
+  const params = mission ? new URLSearchParams(arenaMissionSearch(mission)) : url.searchParams
+  const fighterId = readableFighter(
+    playable.fighters,
+    arenaFighterId(url.searchParams.get('fighter')),
+  )
+  if (stage)
+    return {
+      quickPlay: false,
+      openMatch: true,
+      arcade: stage.arcade,
+      terrainId: stage.terrainId,
+      challengeId: null,
+      missionId: null,
+      doctrine: stage.doctrine,
+      difficulty: stage.difficulty,
+      opponentId: stage.opponentId,
+      formatId: 'first-to-three' as const,
+      fighterId,
+      opponentFighterId: readableFighter(playable.fighters, stage.enemy),
+    }
   return {
-    quickPlay: url.searchParams.get('quick') === '1' && url.searchParams.get('play') === '1',
-    openMatch: MATCH_PARAMETERS.some((parameter) => url.searchParams.has(parameter)),
-    terrainId: arenaTerrainId(url.searchParams.get('terrain')),
-    challengeId: ARENA_CHALLENGES.some(({ id }) => id === url.searchParams.get('challenge'))
-      ? url.searchParams.get('challenge')
+    arcade: undefined,
+    quickPlay: params.get('quick') === '1' && params.get('play') === '1',
+    openMatch: MATCH_PARAMETERS.some((parameter) => params.has(parameter)),
+    terrainId: arenaTerrainId(params.get('terrain')),
+    challengeId: ARENA_CHALLENGES.some(({ id }) => id === params.get('challenge'))
+      ? params.get('challenge')
       : null,
     doctrine: option(
-      url.searchParams.get('doctrine'),
+      params.get('doctrine'),
       ['counter', 'binder', 'artillery', 'deceiver'],
       'counter',
     ) as OpponentDoctrine,
     difficulty: option(
-      url.searchParams.get('difficulty'),
+      params.get('difficulty'),
       ['initiate', 'fighter', 'master'],
       'fighter',
     ) as ArenaDifficulty,
     formatId: option(
-      url.searchParams.get('format'),
+      params.get('format'),
       ['first-to-three', 'survival', 'forced-mastery', 'sudden-death'],
       'first-to-three',
     ) as ArenaFormatId,
     opponentId: option(
-      url.searchParams.get('opponent'),
+      params.get('opponent'),
       [
         'custom',
         'adaptive',
@@ -58,13 +82,11 @@ export const load: PageLoad = async ({ url, parent }) => {
       ],
       'custom',
     ) as ArenaOpponentId,
-    missionId: ARENA_CAMPAIGN.some(({ id }) => id === url.searchParams.get('mission'))
-      ? url.searchParams.get('mission')
-      : null,
-    fighterId: readableFighter(playable.fighters, arenaFighterId(url.searchParams.get('fighter'))),
+    missionId: mission?.id ?? null,
+    fighterId,
     opponentFighterId: readableFighter(
       playable.fighters,
-      arenaFighterId(url.searchParams.get('enemy'), DEFAULT_ARENA_OPPONENT),
+      arenaFighterId(params.get('enemy'), DEFAULT_ARENA_OPPONENT),
     ),
   }
 }

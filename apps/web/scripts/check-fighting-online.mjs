@@ -178,6 +178,21 @@ try {
   await recovered.getByRole('button', { name: 'Démarrer le tableau', exact: true }).click()
   await recovered.getByRole('button', { name: 'Préparer ma rencontre', exact: true }).click()
   await recovered.getByRole('button', { name: 'Jouer le match', exact: true }).waitFor()
+  await recovered
+    .getByText(/#1\s*\/\s*2\s*·\s*\d+ Elo/)
+    .first()
+    .waitFor()
+  for (const viewer of [recovered, b])
+    await viewer.getByRole('button', { name: 'Autoriser la diffusion', exact: true }).click()
+  await recovered.getByText('Diffusion publique active', { exact: true }).waitFor()
+  const endpoint = `${origin}/__online?tournament=${id}`
+  const boardLive = await (await fetch(endpoint)).json()
+  const liveId = boardLive.results.find((r) => r.live).live
+  const stream = `${endpoint}&live=${liveId}`
+  assert.equal((await fetch(stream)).status, 200)
+  await recovered.getByRole('button', { name: 'Retirer mon accord', exact: true }).click()
+  await recovered.getByRole('button', { name: 'Autoriser la diffusion', exact: true }).waitFor()
+  assert.equal((await fetch(stream)).status, 404)
   await finish('forfeit')
   const spectator = await page()
   await spectator.evaluate((id) => window.onlineFixture.showTournament(id), id)

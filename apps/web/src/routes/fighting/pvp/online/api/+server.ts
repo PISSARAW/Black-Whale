@@ -6,7 +6,7 @@ const handle: RequestHandler = async ({ request, getClientAddress, cookies }) =>
   competitionHttp(request, {
     service: clashCompetition,
     ip: getClientAddress(),
-    fighters: (await fightReadingLimit(cookies)).fighters,
+    ...(await fightReadingLimit(cookies)),
   })
 export const GET = handle
 export const POST = handle

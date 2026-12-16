@@ -10,6 +10,8 @@ import type { ReadableFighters } from '$lib/fighting/readingLimit'
 interface CompetitionRequest {
   service: ClashCompetition
   ip: string
+  chapter?: number | null
+  hatsus?: readonly string[] | null
   fighters?: ReadableFighters
 }
 
@@ -21,7 +23,7 @@ export async function competitionHttp(
   const limited = clashThrottle(`competition:${options.ip}`, 180)
   if (limited) return limited
   try {
-    if (request.method === 'GET') return get(request, options.service, options.fighters)
+    if (request.method === 'GET') return get(request, options)
     if (request.method !== 'POST') return json({ error: 'METHOD' }, { status: 405, headers })
     return await post(request, options)
   } catch (error) {
@@ -42,9 +44,20 @@ async function post(request: Request, options: CompetitionRequest) {
   if (throttled) return throttled
   return json(dispatch(options, profile, command), { headers })
 }
-function get(request: Request, service: ClashCompetition, fighters?: ReadableFighters) {
+function get(request: Request, options: CompetitionRequest) {
+  const { service, fighters } = options
+  const live = new URL(request.url).searchParams.get('live')
   const id = new URL(request.url).searchParams.get('tournament')
   if (id) {
+    if (live)
+      return json(
+        service.watchTournament(id, live, {
+          fighters: fighters ?? null,
+          chapter: options.chapter ?? null,
+          hatsus: options.hatsus,
+        }),
+        { headers },
+      )
     const tournament = service.tournament(id, fighters)
     return json(tournament ?? { error: 'NOT_FOUND' }, { status: tournament ? 200 : 404, headers })
   }
@@ -77,6 +90,10 @@ function detailed(
   command: OnlineCommand,
 ): unknown {
   const { service, fighters } = context
+  if (command.kind === 'broadcast') {
+    service.consent(profile, command, fighters)
+    return service.view(profile, fighters)
+  }
   if (command.kind === 'queue') return service.enqueue(profile, command, fighters)
   if (command.kind === 'refresh') {
     service.refreshProbe(profile, command.nonce, fighters)
@@ -109,6 +126,7 @@ function failure(error: unknown) {
     UNAUTHORIZED: 401,
     NOT_FOUND: 404,
     READING_LIMIT: 403,
+    PICK_TAKEN: 409,
     BUSY: 409,
     NOT_READY: 409,
     TOURNAMENT: 409,

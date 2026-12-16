@@ -37,6 +37,7 @@ export interface OnlineTournament {
   id: string
   owner: string
   name: string
+  uniquePicks?: boolean
   joinHash: string
   readerFighters?: Record<string, readonly FighterId[]>
   players: OnlinePlayer[]
@@ -66,7 +67,19 @@ export interface OnlineTicket extends OnlinePreferences {
   rating: number
   profile: { id: string; name: string }
 }
+export type TournamentResult = Pick<
+  OnlineSeries,
+  'id' | 'tournament' | 'score' | 'status' | 'winner' | 'games'
+> & { live?: string }
 export interface OnlineView {
+  broadcast?: { allowed: boolean; live: boolean }
+  standings?: {
+    season: string
+    rank: number | null
+    rating: number
+    total: number
+    leaders: { name: string; rating: number; wins: number; losses: number }[]
+  }
   profile: { id: string; name: string }
   ticket: {
     queue: OnlineQueue
@@ -88,5 +101,7 @@ export interface OnlineView {
     losses: number
     forfeits: number
   }[]
-  tournaments: Omit<OnlineTournament, 'joinHash' | 'readerFighters'>[]
+  tournaments: (Omit<OnlineTournament, 'joinHash' | 'readerFighters'> & {
+    results?: TournamentResult[]
+  })[]
 }

@@ -130,12 +130,30 @@ export class ClashSeasons {
       return false
     }
   }
+  standings(id: string) {
+    const board = this.sortedEntries()
+    const index = board.findIndex((player) => player.id === id)
+    const leaders = board
+      .slice(0, 5)
+      .map(({ name, rating, wins, losses }) => ({ name, rating, wins, losses }))
+    return {
+      season: this.season().id,
+      rank: index < 0 ? null : index + 1,
+      rating: board[index]?.rating ?? 1200,
+      total: board.length,
+      leaders,
+    }
+  }
+  private sortedEntries() {
+    return [...this.season().entries.values()].sort(
+      (a, b) => b.rating - a.rating || b.wins - a.wins || a.id.localeCompare(b.id),
+    )
+  }
   leaderboard() {
     const season = this.season()
     return {
       season: season.id,
-      entries: [...season.entries.values()]
-        .sort((a, b) => b.rating - a.rating || b.wins - a.wins || a.id.localeCompare(b.id))
+      entries: this.sortedEntries()
         .slice(0, 100)
         .map((entry) => ({ ...entry })),
     }

@@ -9,13 +9,14 @@
   export let fighter: FighterId
   export let base: string
   export let execute: (command: OnlineCommand) => Promise<unknown>
+  let uniquePicks = false
   let name = 'Clash Cup',
     id = '',
     secret = '',
     invitation = ''
   $: fr = language === 'fr'
   async function create() {
-    const result = (await execute({ kind: 'tournament-create', name, fighter })) as
+    const result = (await execute({ kind: 'tournament-create', name, fighter, uniquePicks })) as
       { id: string; invitation: string } | undefined
     if (result) invitation = `${location.origin}${base}#${result.id}:${result.invitation}`
   }
@@ -50,6 +51,10 @@
         required
         maxlength="40"
       /></label
+    ><label
+      ><input type="checkbox" bind:checked={uniquePicks} />{fr
+        ? 'Un seul exemplaire de chaque combattant, par ordre d’inscription'
+        : 'Unique fighters, first come first served'}</label
     ><button>{fr ? 'Créer un tournoi' : 'Create tournament'}</button>
   </form>
   {#if invitation}<p>
@@ -84,7 +89,7 @@
     <button>{fr ? 'Rejoindre le tournoi' : 'Join tournament'}</button>
   </form>
   {#each view.tournaments as tournament (tournament.id)}
-    <FightOnlineBracket {tournament} {language} />
+    <FightOnlineBracket {tournament} results={tournament.results ?? []} {language} />
     <a href={`${base}/tournament/${encodeURIComponent(tournament.id)}`}
       >{fr ? 'Tableau public pour la diffusion' : 'Public broadcast bracket'}</a
     >

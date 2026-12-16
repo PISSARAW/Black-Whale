@@ -1,3 +1,5 @@
+import { TournamentBroadcast } from './broadcast'
+import type { FightReadingLimit } from '$lib/fighting/readingLimit'
 import { latencyWindow } from '$lib/fighting/pvp/latency'
 import { admitsFighters, type ReadableFighters } from '$lib/fighting/readingLimit'
 import { createFightEnvironment } from '$lib/fighting/fightEnvironment'
@@ -36,6 +38,7 @@ export interface CompetitionOptions {
 }
 export class ClashCompetition {
   readonly store: CompetitionStore
+  private broadcast: TournamentBroadcast
   private queue: CompetitionQueue
   private sessions = new Map<string, [PvpSession, PvpSession]>()
   private now: () => number
@@ -44,6 +47,7 @@ export class ClashCompetition {
     this.now = options.now ?? Date.now
     this.random = options.random ?? (() => crypto.randomUUID())
     this.store = new CompetitionStore(options.storage)
+    this.broadcast = new TournamentBroadcast(this.random)
     this.queue = new CompetitionQueue(this.now, this.random)
     try {
       verifyBrackets(this.store.data)
@@ -124,6 +128,8 @@ export class ClashCompetition {
     const visible = readableSeries(series ?? this.latest(profile.id), reading)
     return {
       profile: { ...profile },
+      standings: this.options.seasons.standings(profile.id),
+      broadcast: this.broadcastStatus(visible, profile.id),
       ticket: ticketSummary(ticket, series, this.now()),
       series: visible ? structuredClone(visible) : null,
       ...(series && !visible && { hiddenSeries: true }),
@@ -132,6 +138,10 @@ export class ClashCompetition {
       statistics: competitionStatistics(this.store.data, profile, reading),
       tournaments: this.visibleTournaments(profile.id, reading),
     }
+  }
+  private broadcastStatus(series: OnlineSeries | null, id: string) {
+    if (!series?.tournament || !series.current) return undefined
+    return this.broadcast.status(this.sessions.get(series.current)?.[0], id)
   }
   private refreshTicket(id: string, reading: ReadableFighters) {
     const ticket = this.queue.tickets.get(id)
@@ -149,7 +159,7 @@ export class ClashCompetition {
     return this.store.data.tournaments
       .filter((entry) => entry.players.some((player) => player.id === id))
       .flatMap((entry) => {
-        const visible = publicTournament(this.store.data, entry.id, reading)
+        const visible = this.tournament(entry.id, reading)
         return visible ? [visible] : []
       })
   }
@@ -202,7 +212,12 @@ export class ClashCompetition {
   }
   createTournament(
     profile: RankedProfile,
-    options: { name: string; fighter: OnlinePlayer['fighter']; reading?: ReadableFighters },
+    options: {
+      name: string
+      uniquePicks?: boolean
+      fighter: OnlinePlayer['fighter']
+      reading?: ReadableFighters
+    },
   ) {
     requireCompetition(admitsFighters(options.reading ?? null, [options.fighter]), 'READING_LIMIT')
     this.available(profile.id)
@@ -212,6 +227,7 @@ export class ClashCompetition {
         secret: this.random(),
         profile: { ...profile, fighter: options.fighter },
         reading: options.reading,
+        uniquePicks: options.uniquePicks,
         name: options.name,
         now: this.now(),
       }),
@@ -244,7 +260,40 @@ export class ClashCompetition {
     this.store.transact((data) => cancelTournament(data, profile, id))
   }
   tournament(id: string, reading: ReadableFighters = null) {
-    return publicTournament(this.store.data, id, reading)
+    const view = publicTournament(this.store.data, id, reading)
+    if (!view) return null
+    const results = view.results.map((result) => {
+      const match = this.store.data.series.find((s) => s.id === result.id)?.current
+      const live = match && this.broadcast.publicId(this.sessions.get(match)?.[0])
+      return live ? { ...result, live } : result
+    })
+    return { ...view, results }
+  }
+  consent(
+    profile: RankedProfile,
+    { match, allow }: { match: string; allow: boolean },
+    reading: ReadableFighters = null,
+  ) {
+    const series = this.active(profile.id)
+    const host = this.sessions.get(match)?.[0]
+    requireCompetition(series?.tournament && series.current === match && host, 'NOT_FOUND')
+    if (allow) requireCompetition(seriesIsReadable(series, reading), 'NOT_FOUND')
+    this.broadcast.change(host, profile.id, allow)
+  }
+  watchTournament(id: string, live: string, reading: FightReadingLimit) {
+    const series = this.store.data.series.find(
+      (s) =>
+        s.tournament?.id === id &&
+        s.current &&
+        this.broadcast.publicId(this.sessions.get(s.current)?.[0]) === live,
+    )
+    requireCompetition(series?.current && this.tournament(id, reading.fighters), 'NOT_FOUND')
+    const { match, token } = this.broadcast.resolve(
+      series,
+      this.sessions.get(series.current)?.[0],
+      live,
+    )
+    return this.options.registry.watch(match, token, reading)
   }
   playTournament(profile: RankedProfile, id: string, reading: ReadableFighters = null) {
     const tournament = this.store.data.tournaments.find((t) => t.id === id)

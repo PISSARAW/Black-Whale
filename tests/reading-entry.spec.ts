@@ -17,3 +17,12 @@ for (const prefix of ['', '/fr']) {
     })
   }
 }
+
+test('saved chapter limits the response even with an explicit future story', async ({ request }) => {
+  const response = await request.get('/recap?story=morena-borksen&chapter=420', {
+    headers: { cookie: 'userSpoilerLimit=367' },
+  })
+  expect(response.ok()).toBe(true)
+  expect(response.headers()['cache-control']).toContain('no-store')
+  expect(await response.text()).not.toContain('Morena’s negotiation')
+})

@@ -1,4 +1,4 @@
-import { expect, test } from 'playwright/test'
+import { expect, test, type Locator } from 'playwright/test'
 
 const banquet = 'ch-359-the-inaugural-banquet-gathers-the-royal-family'
 const film = '/cinema/morenas-game'
@@ -70,16 +70,17 @@ for (const [language, copy] of Object.entries(languages)) {
       await expect(page.locator('main a[href$="/cinema/morenas-game"]')).toHaveCount(0)
     })
 
-    test('timeline to map to 3D and back at the same event', async ({ page }) => {
+    test('timeline to map to 3D and back at the same event', async ({ page, isMobile }) => {
+      const activate = (target: Locator) => (isMobile ? target.tap() : target.click())
       await page.goto(copy.prefix + '/timeline#event-' + banquet)
-      await page.locator(`#event-${banquet} a`).first().click()
-      await page.getByRole('link', { name: new RegExp(copy.map) }).click()
+      await activate(page.locator(`#event-${banquet} a`).first())
+      await activate(page.getByRole('link', { name: new RegExp(copy.map) }))
       await expect(page).toHaveURL(/location=tier-1-banquet-hall/)
       const map = new URL(page.url())
       const event = map.searchParams.get('eventId')
       expect(event).toBeTruthy()
 
-      await page.locator('.timeline-toggle').click()
+      await activate(page.locator('.timeline-toggle'))
       const hour = (await page.locator('#ship-timeline-events > p').textContent())?.trim()
       expect(hour).toBeTruthy()
 
@@ -94,7 +95,7 @@ for (const [language, copy] of Object.entries(languages)) {
       const target = new URL((await walk.getAttribute('href'))!, map)
       expect(target.searchParams.get('eventId')).toBe(event)
       expect(target.searchParams.get('space')).toBe('tier-1-banquet-hall')
-      await walk.click()
+      await activate(walk)
       await expect(page).toHaveURL(target.toString())
       await expect(page.locator('#tour-stage-container canvas')).toBeVisible({ timeout: 35_000 })
       await expect(
@@ -103,10 +104,10 @@ for (const [language, copy] of Object.entries(languages)) {
       await expect(
         page.locator('#tour-stage-container').getByText(hour!, { exact: true }),
       ).toBeVisible()
-      await page.getByRole('link', { name: new RegExp(copy.returnToMap) }).click()
+      await activate(page.getByRole('link', { name: new RegExp(copy.returnToMap) }))
       await expect(page).toHaveURL(/location=tier-1-banquet-hall/)
       expect(new URL(page.url()).searchParams.get('eventId')).toBe(event)
-      await page.locator(`main a[href$="#event-${banquet}"]`).click()
+      await activate(page.locator(`main a[href$="#event-${banquet}"]`))
       await expect(page.locator(`#event-${banquet}`)).toBeInViewport()
     })
 

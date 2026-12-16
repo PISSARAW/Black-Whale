@@ -189,7 +189,7 @@
   <button
     type="button"
     onclick={examine.onOpen}
-    class="pointer-events-auto absolute bottom-24 left-1/2 flex min-h-11 -translate-x-1/2 sm:left-auto sm:right-3 sm:translate-x-0 min-w-11 items-center justify-center rounded border border-[#FFD700]/40 bg-[#050505]/80 px-2 py-1 text-[11px] text-[#FFD700]/80 transition-colors hover:border-[#FFD700]/70 hover:text-[#FFD700]"
+    class="pointer-events-auto absolute bottom-24 left-1/2 z-10 flex min-h-11 -translate-x-1/2 sm:left-auto sm:right-3 sm:translate-x-0 min-w-11 items-center justify-center rounded border border-[#FFD700]/40 bg-[#050505]/80 px-2 py-1 text-[11px] text-[#FFD700]/80 transition-colors hover:border-[#FFD700]/70 hover:text-[#FFD700]"
   >
     {#if examine.key}<kbd class="mr-1.5 font-mono text-[10px]">{examine.key}</kbd
       >{/if}{examine.label}

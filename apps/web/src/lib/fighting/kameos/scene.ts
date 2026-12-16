@@ -102,8 +102,13 @@ export function createKameoScene(options: ProjectionSceneOptions) {
         if (!slot || !figure) continue
         const model = modelFor(side, slot)
         model.root.visible = figure.scale > 0
-        model.root.scale.setScalar(figure.scale)
-        model.root.position.set(options.worldX(slot.fighter.x), fightWorldY(slot.fighter.y), 0.2)
+        const approach = 1 - figure.scale
+        model.root.scale.setScalar(1 - 0.18 * approach)
+        model.root.position.set(
+          options.worldX(slot.fighter.x),
+          fightWorldY(slot.fighter.y),
+          0.2 - approach * 1.25,
+        )
         model.root.rotation.y = slot.fighter.facing * 1.25
         const pose = figure.pose === 'fallen' ? 'fallen' : FIGHT_MODEL_POSES[figure.pose]
         animateKameo(held.get(side)!, slot, { frame: state.frame, seconds, pose })

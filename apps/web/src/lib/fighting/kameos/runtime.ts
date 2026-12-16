@@ -44,7 +44,7 @@ function advanceSlot(state: FightState, side: FightSide, call?: KameoCallId): Fi
   if (slot.phase === 'reserve') return reserve(state, side, call)
   const moved = { ...slot, fighter: updateControlledFighter(slot.fighter, EMPTY_INPUT) }
   const stepped = { ...moved, phaseFrames: moved.phaseFrames + 1 }
-  if (interrupted(state, side, stepped)) {
+  if (interrupted(state, side, slot)) {
     const inherited =
       stepped.fighter.health <= 0
         ? inheritBenjaminGuardKameo(state[side], stepped.fighter.id, stepped.fighter.health <= 0)
@@ -114,7 +114,9 @@ function leaving(
     1,
     Math.round(definition.cooldownFrames * kameoCooldownFactor(leader) * surge),
   )
-  return { ...phase(slot, 'reserve'), call: null, cooldownFrames }
+  const ready = phase(slot, 'reserve')
+  delete ready.relay
+  return { ...ready, call: null, cooldownFrames }
 }
 
 function phase(slot: KameoSlot, next: KameoSlot['phase']): KameoSlot {

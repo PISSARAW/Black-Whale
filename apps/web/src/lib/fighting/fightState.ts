@@ -1,3 +1,4 @@
+import { carryTeamTerrain } from './teams/terrain'
 import { hasMarkedTerrain } from './sunMoonMaterial'
 import { prepareHisokaAsphyxia } from './gumResuscitationScenario'
 import { prepareFortuneScenario } from './ghostwriterScenario'
@@ -198,7 +199,9 @@ export function nextFightRound(state: FightState): FightState {
     },
     state,
   )
-  return prepareHinrighKits(next, createBiohazardInventory)
+  const world =
+    state.environment.immersive && !state.teamMatch ? carryTeamTerrain(state, next) : next
+  return prepareHinrighKits(world, createBiohazardInventory)
 }
 
 export function preserveLifespan(

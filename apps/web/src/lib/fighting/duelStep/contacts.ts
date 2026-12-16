@@ -1,3 +1,4 @@
+import { resolveTerrainImpact } from '../terrainImpact'
 import { terrainMotion } from '../terrainMotion'
 import { recordNenImpact } from '../nenImpactResponse'
 import { advanceMachiCorpses } from '../machiCorpses'
@@ -88,7 +89,7 @@ export function resolveContacts(start: FightState, settled: FightState): DuelPha
       ),
     ),
   )
-  const reacted = recordNenImpact(armed, resolved)
+  const reacted = recordNenImpact(armed, resolveTerrainImpact(armed, resolved))
   if (fightResolutionPending(reacted)) return { state: reacted, pending: true }
   const separated = separateFighterPushboxes(reacted.player, reacted.opponent)
   return { state: { ...reacted, ...separated }, pending: false }

@@ -1,3 +1,4 @@
+import { personalRecovery } from './fightBodyRhythm'
 import { addPoses, scalePose, type BodyPlan, type FightPose } from './fightPose'
 import { motionOf } from './fighterMovement'
 import { PHYSICAL_LOCOMOTION } from './physicalLocomotion'
@@ -91,7 +92,7 @@ function swayPlan(fighter: ArcadeFighter, standing: FightPose): BodyPlan {
   const progress = 1 - (fighter.swayFrames ?? 0) / SWAY_FRAMES
   // The upper body clears first, then the back leg catches the weight.
   const exit = Math.min(1, progress / 0.32)
-  const recover = Math.max(0, (progress - 0.42) / 0.58)
+  const recover = personalRecovery(fighter, (progress - 0.42) / 0.58)
   const strength = Math.sin((exit * Math.PI) / 2) * (1 - recover * recover * (3 - 2 * recover))
   const catchWeight = Math.sin(Math.PI * progress) ** 2
   const support: FightPose = {

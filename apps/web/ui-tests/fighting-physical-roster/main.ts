@@ -1,3 +1,5 @@
+import { createCombatCamera } from '$lib/fighting/combatCamera'
+import { diagnostics } from './diagnostics'
 import * as THREE from 'three'
 import { FIGHTING_ROSTER } from '$lib/fighting/roster'
 import { createFightState } from '$lib/fighting/fightState'
@@ -41,7 +43,28 @@ function glow(color: number) {
 let dispose = () => {}
 
 function show(id: FighterId, technique: 'ryu' | 'ko', facing: 1 | -1) {
+  return run({ id, technique, facing })
+}
+interface Review {
+  id: FighterId
+  technique: 'ryu' | 'ko'
+  facing: 1 | -1
+  viewport?: { width: number; height: number }
+  fx?: boolean
+  impactsOnly?: boolean
+}
+function run({ id, technique, facing, viewport, impactsOnly = false, fx = true }: Review) {
   dispose()
+  const { width, height } = viewport ?? { width: 800, height: 600 }
+  renderer.setSize(width, height)
+  camera.aspect = width / height
+  camera.position.set(0, 1.7, 5.7)
+  const framing = createCombatCamera()
+  camera.lookAt(0, 1.05, 0)
+  camera.updateProjectionMatrix()
+  const metrics = viewport ? diagnostics(camera) : undefined
+  const times: number[] = [],
+    hashes: string[] = []
   const ids = FIGHTING_ROSTER.map((f) => f.id),
     opponent = ids[(ids.indexOf(id) + 13) % ids.length]
   let state: FightState = {
@@ -88,13 +111,19 @@ function show(id: FighterId, technique: 'ryu' | 'ko', facing: 1 | -1) {
   const expected = fighterAuraHex(id)
   const lightMove = moveForSlot(id, 'standingLight')!,
     heavy = moveForSlot(id, 'standingHeavy')!
+  let renderedHits = 0
   function draw() {
+    const start = performance.now()
     const hash = fightReplayHash(state)
     for (const side of ['player', 'opponent'] as const) {
       const before = models[side].model
       const model = refresh(side, state[side])
       if (model !== before) rebuilds++
-      model.root.position.set((state[side].x - 47) * 0.115, state[side].y * 0.12, 0)
+      model.root.position.set(
+        (state[side].x - (metrics ? 50 : 47)) * 0.115,
+        state[side].y * 0.12,
+        0,
+      )
       model.root.rotation.y = state[side].facing * 1.25
       const context = read(state, side, { fighter: state[side], seconds: state.frame / 60 })
       if (context.physicalHit && state[side].pose === 'hit')
@@ -106,8 +135,35 @@ function show(id: FighterId, technique: 'ryu' | 'ko', facing: 1 | -1) {
       })
     }
     align(state)
-    effects.sync(state)
-    renderer.render(scene, camera)
+    if (fx) effects.sync(state)
+    if (metrics) {
+      const a = models.player.model.root.position.x,
+        b = models.opponent.model.root.position.x
+      const centre = (a + b) / 2
+      const pose = framing.update({
+        state,
+        base: { x: centre, y: 1.7, z: 5.7, lookY: 1.05 },
+        span: { centre, gap: Math.abs(a - b) },
+        aspect: camera.aspect,
+        intensity: 1,
+        dt: 1 / 60,
+      })
+      camera.position.set(pose.x, pose.y, pose.z)
+      camera.lookAt(pose.x, pose.lookY, 0)
+    }
+    if (!impactsOnly || hits !== renderedHits) {
+      renderer.render(scene, camera)
+      renderedHits = hits
+      times.push(performance.now() - start)
+    } else {
+      scene.updateMatrixWorld()
+      camera.updateMatrixWorld()
+    }
+    if (metrics) {
+      hashes.push(String(hash))
+      for (const side of ['player', 'opponent'] as const)
+        metrics.measure(state, side, models[side].model.turns)
+    }
     const a = models.player.model,
       b = models.opponent.model
     const [left, right] = a.root.position.x <= b.root.position.x ? [a, b] : [b, a]
@@ -186,7 +242,12 @@ function show(id: FighterId, technique: 'ryu' | 'ko', facing: 1 | -1) {
     unchanged,
     rebuilds,
     koFrames,
+    review: metrics
+      ? { frames: metrics.frames, contacts: metrics.contacts, times, hashes }
+      : undefined,
     glError: renderer.getContext().getError(),
   }
 }
-Object.assign(window, { physicalRoster: { show, ids: FIGHTING_ROSTER.map((f) => f.id) } })
+Object.assign(window, {
+  physicalRoster: { show, review: run, ids: FIGHTING_ROSTER.map((f) => f.id) },
+})

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clash · Comparaison locale</title>
+  <style>
+    body {
+      background: #101923;
+      color: #ecf0f3;
+      font: 1rem system-ui;
+      max-width: 80rem;
+      margin: auto;
+      padding: 2vw;
+    }
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+      gap: 1rem;
+    }
+    video,
+    input {
+      display: block;
+      width: 100%;
+      margin: 1rem 0;
+      accent-color: #6ce4d0;
+    }
+    video {
+      background: #060a11;
+      aspect-ratio: 16/9;
+    }
+    button {
+      color: #101923;
+      background: #6ce4d0;
+      padding: 0.65rem;
+      border: none;
+      border-radius: 0.3rem;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+  </style>
+  <h1>Clash · Comparaison locale</h1>
+  <p>
+    Choisissez deux captures du même replay démarrant au même instant. Les fichiers restent sur cet
+    appareil.
+  </p>
+  <main>
+    <label>Avant<input type="file" accept="video/*" /><video muted playsinline></video></label>
+    <label>Après<input type="file" accept="video/*" /><video muted playsinline></video></label>
+  </main>
+  <input type="range" min="0" max="0" value="0" disabled aria-label="Pas de simulation" />
+  <button disabled>− 1 pas</button>
+  <button disabled>+ 1 pas</button>
+  <output aria-live="polite">En attente des deux captures</output>
+  <script>
+    const videos = [...document.querySelectorAll('video')]
+    const slider = document.querySelector('[type=range]')
+    const statusLine = document.querySelector('output')
+    const buttons = [...document.querySelectorAll('button')]
+    function seek() {
+      const step = Number(slider.value)
+      for (const v of videos) v.currentTime = step / 60
+      statusLine.textContent =
+        'Pas ' + step + ' / ' + slider.max + ' · ' + (step / 60).toFixed(3) + ' s'
+    }
+    function ready() {
+      const duration = Math.min(...videos.map((v) => v.duration))
+      if (!Number.isFinite(duration) || duration <= 0) return
+      slider.max = Math.ceil(duration * 60) - 1
+      slider.disabled = false
+      buttons.forEach((b) => (b.disabled = false))
+      seek()
+    }
+    document.querySelectorAll('[type=file]').forEach((input, i) => {
+      const v = videos[i]
+      v.onloadedmetadata = ready
+      v.onerror = () => {
+        statusLine.textContent = 'Capture illisible'
+      }
+      input.onchange = () => {
+        if (!input.files.length) return
+        slider.disabled = true
+        buttons.forEach((b) => (b.disabled = true))
+        statusLine.textContent = 'En attente des deux captures'
+        if (v.src) URL.revokeObjectURL(v.src)
+        v.src = URL.createObjectURL(input.files[0])
+      }
+    })
+    slider.oninput = seek
+    buttons.forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          slider.stepUp(i ? 1 : -1)
+          seek()
+        }),
+    )
+  </script>
+</html>

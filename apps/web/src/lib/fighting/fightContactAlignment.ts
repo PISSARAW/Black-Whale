@@ -292,3 +292,19 @@ function settleBothBodies(figureOf: (side: FightSide) => Object3D): void {
     if (human) settleObservedPose(fightRigOf(human))
   }
 }
+
+/** Read the actual striking joint or prop after final pose corrections. */
+export function presentedStrikePoint(rig: FightRig, fighter: ArcadeFighter) {
+  if (!fighter.attack) return undefined
+  const source = contactSource(fighter, rig.human.figure)
+  if (source.spear || source.weapon) return contactSourcePoint(rig, fighter, source)
+  const root = strikeRoot(rig, fighter, source.joint)
+  const arm = rig.human.arms.indexOf(root as (typeof rig.human.arms)[number])
+  const leg = rig.human.legs.indexOf(root as (typeof rig.human.legs)[number])
+  if (arm < 0 && leg < 0) return root.getWorldPosition(new Vector3())
+  return strikeParts(rig, {
+    fighter,
+    feet: leg >= 0,
+    index: Math.max(arm, leg),
+  }).end.getWorldPosition(new Vector3())
+}

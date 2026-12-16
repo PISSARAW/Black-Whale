@@ -1,4 +1,5 @@
 import { parsePathname } from '$lib/i18n/config'
+import { landingData } from './visits'
 
 type Properties = Record<string, string | number | boolean>
 type Payload = Record<string, unknown>
@@ -87,10 +88,11 @@ export function trackEvent(name: string, data: Properties = {}) {
 
 export function trackPage(pathname: string) {
   if (!enabled || excluded() || pathname === lastPath) return
+  const landing = !lastPath
   lastPath = pathname
   const context = analyticsContext(pathname)
   send({ path: context.path, locale: context.locale })
-  trackEvent('section_enter')
+  trackEvent('section_enter', landing ? landingData() : {})
 }
 
 export function trackHatsuUse(hatsu: string, kind: string, result: string) {

@@ -1,3 +1,4 @@
+import { appraising } from './tempoDecisions'
 import { MISSION_STEPS, missionChoices, missionNen } from './missionDecisions'
 import { seesCombatBody } from './fightCounterplay'
 import { PREDATOR_RANGE_SPREAD } from './predatorSheet'
@@ -66,6 +67,7 @@ const CHOICES: Partial<Record<FighterId, Choice>> = {
 export function encounterChoices(state: FightState, gap: number): readonly MoveSlot[] | null {
   const f = state.opponent
   if (f.y > 0 || !seesCombatBody(f) || f.nenTactics?.goal === 'recover') return []
+  if (appraising(f, gap)) return null
   if (watchingCompliance(f, state.player)) return afterWarning(state, gap)
   return missionChoices(state, gap) ?? CHOICES[f.id]?.(f, gap) ?? []
 }

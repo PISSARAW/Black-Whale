@@ -14,15 +14,15 @@ export const ROSTER_COMBAT_ROUTES: Record<
   RouteSlots
 > = {
   tserriednich: [
-    ['standingLight', 'standingHeavy', 'backHeavy'],
-    ['lowLight', 'lowHeavy', 'forwardHeavy'],
-    ['backHeavy', 'lowHeavy'],
+    ['standingLight', 'lowHeavy', 'forwardHeavy'],
+    ['lowLight', 'standingHeavy', 'lowHeavy'],
+    ['backHeavy', 'forwardHeavy'],
     ['airLight', 'airHeavy'],
   ],
   feitan: [
-    ['standingLight', 'forwardLight', 'lowHeavy'],
+    ['standingLight', 'forwardLight', 'forwardHeavy'],
     ['lowLight', 'standingHeavy', 'forwardLight'],
-    ['backHeavy', 'forwardHeavy'],
+    ['backHeavy', 'lowHeavy'],
     ['airLight', 'airHeavy'],
   ],
   saiyu: [
@@ -45,7 +45,7 @@ export const ROSTER_COMBAT_ROUTES: Record<
   ],
   phinks: [
     ['standingLight', 'standingHeavy', 'forwardHeavy'],
-    ['lowLight', 'forwardLight', 'standingHeavy'],
+    ['lowLight', 'forwardLight', 'forwardHeavy'],
     ['backHeavy', 'forwardLight'],
     ['airLight', 'airHeavy'],
   ],
@@ -56,9 +56,9 @@ export const ROSTER_COMBAT_ROUTES: Record<
     ['airLight', 'airHeavy'],
   ],
   machi: [
-    ['standingLight', 'standingHeavy', 'backHeavy'],
+    ['standingLight', 'standingHeavy', 'forwardLight'],
     ['lowLight', 'forwardLight', 'lowHeavy'],
-    ['backHeavy', 'forwardHeavy'],
+    ['backHeavy', 'lowHeavy'],
     ['airLight', 'airHeavy'],
   ],
   illumi: [

@@ -91,3 +91,22 @@ describe('projectile rendering resources stay bounded over long matches', () => 
     expect(dispose).toHaveBeenCalledOnce()
   })
 })
+
+it('traces visible travel, freezes and forgets concealed samples and rewinds', () => {
+  const { layer, scene } = setup()
+  const observer = createFight('bill', 'gel').player
+  function draw(age: number, concealed = false) {
+    layer.sync([{ ...shot, x: 50 - age * 0.2, age, concealed }], age / 60, observer)
+    return scene.getObjectByName('nen-flight-trace')!
+  }
+  expect(draw(0).visible).toBe(false)
+  expect(draw(1).visible).toBe(true)
+  expect(draw(1).scale.x).toBeCloseTo(0.2)
+  expect(draw(2, true).visible).toBe(false)
+  expect(draw(3).visible).toBe(false)
+  expect(draw(4).visible).toBe(true)
+  expect(draw(0).visible).toBe(false)
+  layer.sync([], 1, observer)
+  expect(scene.children).toHaveLength(0)
+  layer.dispose()
+})

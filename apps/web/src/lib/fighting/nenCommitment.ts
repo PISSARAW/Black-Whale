@@ -51,7 +51,8 @@ export function withNenCommitment(plan: BodyPlan | null, fighter: ArcadeFighter)
       ),
     }
   }
-  if (!fighter.attack || attackPhase(fighter) !== 'recovery') return plan
+  if (!fighter.attack) return plan
+  if (attackPhase(fighter) !== 'recovery') return castingPose(plan, fighter)
   const data = attackData(fighter.attack.kind, fighter)
   const remaining =
     Math.max(0, attackTotal(data) - fighter.attack.frame) / Math.max(1, data.recovery)
@@ -71,4 +72,33 @@ export function withNenCommitment(plan: BodyPlan | null, fighter: ArcadeFighter)
 
 function canAccent(fighter: ArcadeFighter): boolean {
   return !fighter.hitStun && !fighter.knockdownFrames && fighter.health > 0
+}
+
+/** Gather before release, then recoil only after the simulation has emitted a shot. */
+function castingPose(plan: BodyPlan, fighter: ArcadeFighter): BodyPlan {
+  const attack = fighter.attack!
+  if (attack.kind !== 'ranged' || attack.variant === 'throw') return plan
+  const data = attackData(attack.kind, fighter)
+  const windup = attack.frame < data.startup
+  if (!windup && !attack.projectileSpawned) return plan
+  const u = windup
+    ? attack.frame / Math.max(1, data.startup)
+    : (attack.frame - data.startup) / Math.max(1, data.active)
+  const weight = Math.sin(Math.PI * u) ** 2
+  if (weight === 0) return plan
+  const pitch = windup ? 0.065 : -0.085
+  return {
+    ...plan,
+    pose: addPoses(
+      plan.pose,
+      scalePose(
+        {
+          pelvis: [pitch, 0, 0],
+          chest: [-pitch * 0.65, 0, 0],
+          rearKnee: [windup ? 0.1 : 0.065, 0, 0],
+        },
+        weight,
+      ),
+    ),
+  }
 }

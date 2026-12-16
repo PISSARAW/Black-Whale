@@ -83,3 +83,23 @@ export function dominantCameraAccent(
   const push = Math.min(0.7, Math.max(0, direction.strength) * 0.5)
   return push > phrase.push ? { ...phrase, push, side: direction.side } : phrase
 }
+
+/** Inset cues never pull the main lens off the duel. Throws own a separate confirmed shot. */
+export function duelCameraAccent(
+  state: FightState,
+  phrase: CombatCameraAccent,
+  direction?: CinematicDirection,
+) {
+  const side = phrase.side
+  if (!side) return REST_CAMERA_ACCENT
+  const attack = state[side].attack
+  if (!attack?.confirmedHit || attack.variant === 'throw' || attack.confirmedBlock)
+    return REST_CAMERA_ACCENT
+  if (visibleFinisher(attack))
+    return dominantCameraAccent(phrase, direction?.side === side ? direction : undefined)
+  return { ...REST_CAMERA_ACCENT, push: Math.min(0.12, phrase.push) }
+}
+
+function visibleFinisher(attack: NonNullable<FightState['player']['attack']>) {
+  return attack.moveId?.endsWith(':finisher') && !attack.concealed
+}

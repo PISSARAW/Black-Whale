@@ -5,11 +5,7 @@ import type { ArcadeFighter, FightSide, FightState } from './types'
 import type { CameraDetailRect } from './cinematicDetailLayout'
 import type { FallenBodyBounds } from './fightCameraBodyBounds'
 import { previewLaunchSpeed } from './directionalComboCamera'
-import {
-  dominantCameraAccent,
-  REST_CAMERA_ACCENT,
-  type CombatCameraAccent,
-} from './combatCameraAccent'
+import { duelCameraAccent, REST_CAMERA_ACCENT, type CombatCameraAccent } from './combatCameraAccent'
 import { createCombatCameraPhrase } from './combatCameraPhrase'
 
 export interface CombatCameraFrame {
@@ -200,7 +196,7 @@ function mainCameraFrame(
 ) {
   const { state, base, span } = options
   const intensity = clamp(options.intensity, 0, 1)
-  const shot = dominantCameraAccent(options.accent ?? REST_CAMERA_ACCENT, options.direction)
+  const shot = duelCameraAccent(state, options.accent ?? REST_CAMERA_ACCENT, options.direction)
   const { bounds, insetOffset, lift } = layout
   const centre = span.centre
   const focusOffset = shot.side ? (fightWorldX(state[shot.side].x) - centre) * 0.025 : 0

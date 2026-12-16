@@ -1,3 +1,4 @@
+import { ROSTER_COMBAT_ROUTES } from './rosterCombatRoutes'
 import { describe, expect, it } from 'vitest'
 import { AI_CONFIRM_RATE, aiComboFollowUp } from './aiComboFollowUp'
 import { cancelGrammarFor } from './duelComboProfiles'
@@ -102,3 +103,25 @@ describe('AI combo follow-up', () => {
     expect(best).toBeGreaterThanOrEqual(3)
   })
 })
+
+it.each(Object.keys(ROSTER_COMBAT_ROUTES))(
+  '%s follows its own Academy confirm on two successful reads',
+  (id) => {
+    const fighter = id as keyof typeof ROSTER_COMBAT_ROUTES
+    const seed = seedWhere((c) => c < 0.1)
+    let state = confirmed(fighter, { blocked: false, seed })
+    for (const target of ROSTER_COMBAT_ROUTES[fighter][0].slice(1)) {
+      state = aiComboFollowUp({ ...state, rng: seed })!
+      expect(state.opponent.attack?.moveId).toBe(fighter + ':' + target)
+      for (let i = 0; i < 60; i++) {
+        if (state.opponent.attack?.confirmedHit && !state.hitstop) break
+        state = tickFight(state, EMPTY_INPUT, {
+          dt: FIXED_STEP,
+          opponentInput: EMPTY_INPUT,
+          ai: false,
+        })
+      }
+      expect(state.opponent.attack?.confirmedHit).toBe(true)
+    }
+  },
+)

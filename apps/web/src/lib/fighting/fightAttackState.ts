@@ -1,4 +1,4 @@
-import type { AttackKind, AttackVariant, FighterId } from './types'
+import type { AttackKind, AttackVariant, FighterId, MoveSlot } from './types'
 import type { ChrolloPage } from './chrolloBook'
 import type { GumSource } from './bungeeSource'
 import type { IllumiNeedleMode } from './illumiNeedleFaceTypes'
@@ -14,6 +14,7 @@ export interface FightAttack {
   confirmedBlock?: boolean
   /** The AI already rolled its follow-up for this contact (aiComboFollowUp.ts). */
   aiFollowUpRolled?: boolean
+  aiRouteFinish?: MoveSlot
   confirmedHit?: boolean
   comboOpening?: import('./comboOpenings').ComboOpening
   comboFollowup?: import('./comboOpenings').ComboOpening

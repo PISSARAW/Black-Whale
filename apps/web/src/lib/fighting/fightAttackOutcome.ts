@@ -1,3 +1,4 @@
+import { ROSTER_CHOREOGRAPHY, type RosterFighterId } from './rosterChoreography'
 import { addPoses, scalePose, type FightPose } from './fightPose'
 import type { PhaseFrames } from './keyPoseTimeline'
 import type { ArcadeFighter, MoveSlot } from './types'
@@ -85,7 +86,8 @@ export function physicalAttackOutcomePose(
   const low = attack.variant === 'low'
   const directional = ['forwardHeavy', 'backHeavy'].includes(input.slot) ? 1.12 : 1
   const semantic = outcomeLimbPose(outcome, air, low)
-  const pose = addPoses(OUTCOME_POSES[outcome], semantic)
+  const accent = recoveryAccent(fighter, outcome)
+  const pose = addPoses(addPoses(OUTCOME_POSES[outcome], semantic), scalePose(accent, 0.65))
   if (air) delete pose.root
   return scalePose(pose, power * directional * appears * release)
 }
@@ -116,4 +118,10 @@ function clamp(value: number): number {
 
 function smooth(value: number): number {
   return value * value * (3 - 2 * value)
+}
+
+function recoveryAccent(fighter: ArcadeFighter, outcome: PhysicalAttackOutcome): FightPose {
+  const style = ROSTER_CHOREOGRAPHY[fighter.id as RosterFighterId]
+  if (!style) return {}
+  return style[outcome === 'whiff' ? 'release' : outcome === 'block' ? 'load' : 'drive']
 }

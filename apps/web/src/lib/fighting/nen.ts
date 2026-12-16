@@ -1,3 +1,4 @@
+import { attackShares } from './exchangeStyle'
 import { defensiveKo } from './nenCombat/guardKo'
 import { requestsZetsu } from './fightInputTypes'
 import { regionalDefence } from './nenCombat/protection'
@@ -197,14 +198,7 @@ export function focusAttackRyu(fighter: ArcadeFighter, kind: AttackKind): Arcade
   if (!canRedistributeAura(fighter) || bodyGyoZone(fighter) || fighter.nen.ko) return fighter
   const zone = attackData(kind, fighter).auraZone
   const focus = biscuitRyuFocusShare(fighter)
-  const rest = (1 - focus) / 3
-  const distribution = {
-    head: rest,
-    torso: rest,
-    hands: rest,
-    feet: rest,
-    [zone]: focus,
-  }
+  const distribution = attackShares(fighter, zone, focus)
   return requestNenTransfer(fighter, { zone, shares: distribution })
 }
 

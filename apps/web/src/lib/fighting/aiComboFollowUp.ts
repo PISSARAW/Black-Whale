@@ -1,3 +1,4 @@
+import { ROSTER_COMBAT_ROUTES } from './rosterCombatRoutes'
 import { combatRouteAction, combatRouteInput } from './combatRouteFight'
 import { cancelGrammarFor } from './duelComboProfiles'
 import { performMove } from './engine'
@@ -19,6 +20,27 @@ function roll(state: FightState): [FightState, number] {
   return [{ ...state, rng }, rng / 0x100000000]
 }
 
+function openingRoute(state: FightState, move: FighterMove) {
+  if (state.player.comboHits !== 1) return
+  const routes = ROSTER_COMBAT_ROUTES[state.opponent.id as keyof typeof ROSTER_COMBAT_ROUTES]
+  return routes?.find((route) => route[0] === move.slot)
+}
+
+// Remember the third input only on the actual second attack. A dropped or
+// interrupted confirm must never carry a planned finisher into a new exchange.
+function rememberFinish(next: FightState, route: readonly MoveSlot[] | undefined) {
+  const attack = next.opponent.attack
+  if (!route?.[2] || !attack || moveById(attack.moveId)?.slot !== route[1]) return next
+  return { ...next, opponent: { ...next.opponent, attack: { ...attack, aiRouteFinish: route[2] } } }
+}
+
+// The derived grammar also classifies physical finishers as specials.
+// Look in the admitted targets before splitting chains from finishers.
+function preferredChain(state: FightState, move: FighterMove, targets: MoveSlot[]) {
+  const slot = state.opponent.attack?.aiRouteFinish ?? openingRoute(state, move)?.[1]
+  return slot && targets.includes(slot) ? slot : undefined
+}
+
 /** Hit confirm: chain while the combo is short, then the affordable super, else an ender. */
 function onHit(state: FightState, move: FighterMove): MoveSlot | null {
   const grammar = cancelGrammarFor(state.opponent.id)!
@@ -26,6 +48,8 @@ function onHit(state: FightState, move: FighterMove): MoveSlot | null {
   const targets = move.cancelInto
     .filter((id) => moveById(id)?.signatureDirection === undefined)
     .map(slotOf)
+  const preferred = preferredChain(state, move, targets)
+  if (preferred) return preferred
   const usable = (slot: MoveSlot) => {
     const next = moveById(`${state.opponent.id}:${slot}`)
     return Boolean(next && canUseMovesetMove(state, 'opponent', next))
@@ -83,5 +107,5 @@ export function aiComboFollowUp(state: FightState): FightState | null {
     input: combatRouteInput(slot, marked.opponent.facing),
   })
   // A command that is not admissible yet stays in the ordinary input buffer.
-  return next
+  return attack.confirmedHit ? rememberFinish(next, openingRoute(state, move)) : next
 }

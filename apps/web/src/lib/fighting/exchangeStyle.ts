@@ -1,0 +1,125 @@
+import type { RosterFighterId } from './rosterChoreography'
+import type { ArcadeFighter, FighterId, FightNenZone } from './types'
+
+// Fractions of the committed distance covered at 1/3 and 2/3 of the action.
+// A stop, a second impulse and a late commitment all keep the authored endpoint.
+const TEMPO = {
+  surge: [0.62, 0.92],
+  measured: [0.29, 0.66],
+  coil: [0.08, 0.44],
+  check: [0.47, 0.54],
+  glide: [0.34, 0.7],
+  brake: [0.4, 0.95],
+  chase: [0.23, 0.56],
+  flick: [0.71, 0.85],
+} as const
+
+type Tempo = keyof typeof TEMPO
+type Style = {
+  entry: Tempo
+  strike: Tempo
+  miss: number
+  cover: FightNenZone
+}
+function style(entry: Tempo, strike: Tempo, recovery: [number, FightNenZone]): Style {
+  return { entry, strike, miss: recovery[0], cover: recovery[1] }
+}
+
+// Signed miss travel in stage units for a heavy. Positive means giving up space
+// behind you, negative means breaking off. Cover is the secondary Ryu priority.
+const STYLES = {
+  mizaistom: style('brake', 'flick', [0, 'torso']),
+  rihan: style('check', 'measured', [-1.9, 'head']),
+  camilla: style('measured', 'check', [-1.35, 'torso']),
+  lynch: style('surge', 'chase', [1.25, 'head']),
+  bill: style('glide', 'measured', [0.42, 'torso']),
+  furykov: style('check', 'flick', [-0.62, 'head']),
+  cluck: style('surge', 'glide', [-2.4, 'feet']),
+  beyond: style('chase', 'chase', [1.65, 'torso']),
+  longhi: style('measured', 'coil', [-1.08, 'hands']),
+  musse: style('brake', 'surge', [-2.05, 'head']),
+  sayird: style('coil', 'surge', [0.36, 'head']),
+  terebellum: style('coil', 'check', [0.85, 'hands']),
+  yokotani: style('glide', 'brake', [1.12, 'torso']),
+  kurapika: style('measured', 'surge', [0, 'hands']),
+  hisoka: style('check', 'coil', [-1.28, 'feet']),
+  chrollo: style('glide', 'check', [0, 'hands']),
+  benjamin: style('surge', 'brake', [0, 'head']),
+  biscuit: style('flick', 'coil', [0.26, 'torso']),
+  bonolenov: style('check', 'glide', [-0.74, 'feet']),
+  franklin: style('measured', 'brake', [-1.55, 'torso']),
+  saiyu: style('glide', 'flick', [-1.17, 'feet']),
+  shizuku: style('chase', 'coil', [1.02, 'hands']),
+  padaille: style('coil', 'chase', [1.44, 'hands']),
+  gel: style('measured', 'flick', [-1.62, 'hands']),
+  leorio: style('chase', 'surge', [0.9, 'head']),
+  tserriednich: style('check', 'check', [-0.38, 'head']),
+  feitan: style('flick', 'surge', [-1.73, 'feet']),
+  theta: style('brake', 'chase', [0.68, 'head']),
+  phinks: style('coil', 'coil', [1.58, 'torso']),
+  machi: style('brake', 'check', [-0.44, 'hands']),
+  illumi: style('flick', 'brake', [0, 'hands']),
+  kalluto: style('glide', 'coil', [-1.78, 'feet']),
+  hinrigh: style('chase', 'check', [0.54, 'hands']),
+  hanzo: style('brake', 'measured', [-0.55, 'feet']),
+  zakuro: style('chase', 'brake', [-1.16, 'hands']),
+  melody: style('glide', 'glide', [-1.52, 'head']),
+  basho: style('coil', 'brake', [0.72, 'hands']),
+  luini: style('surge', 'flick', [-2.16, 'hands']),
+  voconte: style('coil', 'flick', [0, 'feet']),
+  halkenburg: style('measured', 'glide', [-1.66, 'torso']),
+} satisfies Record<RosterFighterId, Style>
+
+export function exchangeStyle(id: FighterId): Style | undefined {
+  return STYLES[id as RosterFighterId]
+}
+
+export function travelAt(tempo: Tempo, p: number): number {
+  const [a, b] = TEMPO[tempo]
+  const t = Math.max(0, Math.min(1, p)) * 3
+  if (t <= 1) return a * t
+  if (t <= 2) return a + (b - a) * (t - 1)
+  return b + (1 - b) * (t - 2)
+}
+
+export function groundStrike(fighter: ArcadeFighter) {
+  const attack = fighter.attack
+  if (!attack || fighter.y !== 0 || attack.variant === 'air' || attack.variant === 'throw') return
+  if (attack.kind === 'light' || attack.kind === 'heavy') return exchangeStyle(fighter.id)
+}
+
+export function missStep(
+  fighter: ArcadeFighter,
+  frames: { startup: number; active: number; recovery: number },
+) {
+  const attack = fighter.attack
+  if (!attack || attack.confirmedHit || attack.confirmedBlock || attack.impacted) return fighter
+  const tick = attack.frame - frames.startup - frames.active
+  if (tick < 0 || tick >= frames.recovery) return fighter
+  const profile = groundStrike(fighter)
+  if (!profile?.miss) return fighter
+  const distance = profile.miss * (attack.kind === 'heavy' ? 1 : 0.42)
+  const at = (i: number) => travelAt(profile.entry, i / frames.recovery)
+  const x = fighter.x + fighter.facing * distance * (at(tick + 1) - at(tick))
+  return { ...fighter, x: Math.max(7, Math.min(93, x)) }
+}
+
+// Preserve the sum of the old linearly decaying impulses (n + 1)/2.
+// Special slides, body crossings and retreat keep their own movement rules.
+export function dashImpulse(fighter: ArcadeFighter, dash: import('./types').FighterDash) {
+  const profile = exchangeStyle(fighter.id)
+  if (!profile || dash.direction !== fighter.facing || dash.through || dash.lowDodge)
+    return 1 - dash.frame / dash.frames
+  const at = (i: number) => travelAt(profile.entry, i / dash.frames)
+  return ((dash.frames + 1) / 2) * (at(dash.frame + 1) - at(dash.frame))
+}
+
+export function attackShares(fighter: ArcadeFighter, zone: FightNenZone, focus: number) {
+  const cover = exchangeStyle(fighter.nenOwner ?? fighter.id)?.cover
+  const guard = cover === zone ? (zone === 'torso' ? 'head' : 'torso') : cover
+  const rest = (1 - focus) / (guard ? 4 : 3)
+  const shares = { head: rest, torso: rest, hands: rest, feet: rest }
+  shares[zone] = focus
+  if (guard) shares[guard] = 2 * rest
+  return shares
+}

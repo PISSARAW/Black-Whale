@@ -1,7 +1,9 @@
 <script lang="ts">
   import { link } from '$lib/i18n'
   import { historicalSequenceFinished } from '$lib/fighting/heavensDeathMatch/library'
-  import { onMount } from 'svelte'
+  import FightReplayDirector from './FightReplayDirector.svelte'
+  import { createReplayDirector } from '$lib/fighting/replayDirector'
+  import { onMount, onDestroy } from 'svelte'
   import FightStage from './FightStage.svelte'
   import FightFullscreenButton from './FightFullscreenButton.svelte'
   import { enterFightFullscreen, mountFightViewport } from '$lib/fighting/fightFullscreen'
@@ -73,6 +75,10 @@
   let hudPreferenceLoaded = false
   let controlMode = 'auto'
   let touchDevice = false
+  const director = createReplayDirector()
+  onDestroy(director.destroy)
+  $: if (!$replays.playback || $replays.playback.error) director.end(true)
+  else if (paused || !$replays.playback.running) director.end()
   let pauseTab = 'overview'
   const bindings = useFightBindings()
   $: fr = language === 'fr'
@@ -153,6 +159,7 @@
   </header>
   <div class="battle-surface match-area" tabindex="-1">
     <FightStage
+      director={$replays.playback ? director : undefined}
       {state}
       {language}
       {comfort}
@@ -217,7 +224,13 @@
         quitFight={actions.quitFight}
       />{/if}
     {#if $replays.playback}<span class="battle-replay-label" role="status"
-        >REPLAY · {Math.floor($replays.playback.elapsed)} / {Math.ceil($replays.playback.duration)}s {#if $replays.playback.finished}·
+        >{#if $director.phase === 'recording'}REC ·
+        {:else if $director.take}{language === 'fr'
+            ? 'Vidéo prête · Pause → Replays'
+            : 'Video ready · Pause → Replays'} ·
+        {/if}REPLAY · {Math.floor($replays.playback.elapsed)} / {Math.ceil(
+          $replays.playback.duration,
+        )}s {#if $replays.playback.finished}·
           {fr ? 'Terminé' : 'Finished'}{/if}</span
       >{/if}
   </div>
@@ -277,12 +290,19 @@
           bind:hudModePreference
           bind:controlMode
         /><FightAudioSettings {language} bind:settings={audioSettings} inline />
-      {:else if pauseTab === 'replays'}<FightReplays
-          {replays}
-          {language}
-          {...replayActions}
-          expanded
-        />
+      {:else if pauseTab === 'replays'}
+        {#if $replays.playback}<FightReplayDirector
+            {director}
+            canRecord={!$replays.playback.finished &&
+              !$replays.playback.seeking &&
+              !$replays.playback.error}
+            {language}
+            resume={() => {
+              if (!$replays.playback?.running) replays.toggle()
+              actions.togglePause()
+            }}
+          />{/if}
+        <FightReplays {replays} {language} {...replayActions} expanded />
       {:else if pauseTab === 'training'}<FightPauseTraining
           bind:state
           {language}

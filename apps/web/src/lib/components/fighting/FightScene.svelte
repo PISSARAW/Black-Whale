@@ -1,4 +1,5 @@
 <script lang="ts">
+  export let director: import('$lib/fighting/replayDirector').ReplayDirector | undefined = undefined
   import { createFightStageEffects } from './fightStageEffects'
   import { fightGroundContact } from '$lib/fighting/fightGroundContact'
   import { createFinishedFallPresentation } from '$lib/fighting/finishedFallPresentation'
@@ -95,7 +96,6 @@
   export let onSceneReady: () => void = () => {}
   export let onSceneFailed: () => void = () => {}
   export let language: 'fr' | 'en' = 'fr'
-
   export let showRecovery = false
   let recovery: FightPursuitRecovery
   let canvas: HTMLCanvasElement
@@ -113,7 +113,6 @@
     let animationFrame = 0
     let resize: ResizeObserver | null = null
     let teardown: () => void = () => undefined
-
     async function mountScene() {
       try {
         const { buildFightFigure, fightFigureKey } = await import('$lib/fighting/fighterFigure')
@@ -135,7 +134,6 @@
         teardown = dispose
         const trackingSilhouettes = createFighterTrackingSilhouettes()
         const combatCamera = createCombatCamera()
-
         const { buildFighter, nenKey, buildReference, models } = presentedFigures({
           build: buildFightFigure,
           key: fightFigureKey,
@@ -198,7 +196,6 @@
           figureOf: (side) => models[side].model.root,
           comfort: visualComfort,
         })
-
         const impacts = createFightImpactScene({
           THREE,
           scene,
@@ -217,7 +214,6 @@
           }
         }
         fit()
-
         const reactionContext = createFightReactionPresentation()
         const finishedFall = createFinishedFallPresentation(presentation.throwFrame)
         const strideClock = createStrideClocks()
@@ -382,9 +378,11 @@
             detail = null
         }
         let drawnState: FightState | undefined
+        const idle = () =>
+          !active && !director?.requested && (!showRecovery || drawnState === state)
         const render = (now: number) => {
           if (disposed) return
-          if (!active && (!showRecovery || drawnState === state)) {
+          if (idle()) {
             lastFrameAt = null
             animationFrame = requestAnimationFrame(render)
             return
@@ -437,6 +435,7 @@
           scenery.update?.(seconds)
           markFightRender(scene, state)
           finishCombatFrame(now)
+          director?.draw(canvas)
           animationFrame = requestAnimationFrame(render)
         }
 

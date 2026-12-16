@@ -65,6 +65,8 @@ describe('Arcade', () => {
       const run = runOf(loadArenaProfile(storage).arcade)
       expect(run.wins).toBe((i + 1) % 5)
       expect(run.best).toBe(i + 1)
+      expect(summary?.reward).toContain('+25 XP')
+      expect(loadArenaProfile(storage).career?.streak).toBe(i + 1)
       expect(summary?.next).toBe(arcadeHref(run, 'feitan'))
       if (i === 4) expect(summary?.text).toContain('Champion')
       else expect(run.fighter).toBe('feitan')

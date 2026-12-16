@@ -1,3 +1,4 @@
+import { aboard, meet, paceOf, routineAt, type Routine } from './passengerLife'
 import { crowdShadows } from './crowdShadows'
 import { crowdEchoes, type Echo } from './nenEchoes'
 import { TourFoley, type SoundFrame } from './tourFoley'
@@ -11,6 +12,7 @@ import { crowdCircuits, passengerAt, type Circuit, type Passenger } from './crow
 import { CrowdFigures } from './crowdFigures'
 
 export interface CrowdFrame {
+  localHour?: number
   field?: { radius: number; floor: number; pressure: boolean; receive?: (e: Echo[]) => void }
   sound?: Pick<SoundFrame, 'eye' | 'room' | 'heading' | 'pitch' | 'extras' | 'phase'> & {
     live: boolean
@@ -47,6 +49,10 @@ function overlaps(person: Passenger, bodies: Three.Vector3[]) {
 
 /** Ambient extras never enter the canonical cast, targeting or navigation graph. */
 export class CrowdView {
+  private readonly from: Three.Vector3
+  private readonly to: Three.Vector3
+  routine: Routine = 'lunch'
+  pairs = 0
   private paths: Circuit[] = []
   private plan?: TierPlan
   private seconds = 0
@@ -62,6 +68,8 @@ export class CrowdView {
     tier: QualityTier,
   ) {
     this.limit = crowdLimit(tier)
+    this.from = new THREE.Vector3()
+    this.to = new THREE.Vector3()
   }
 
   private sinceSweep = Infinity
@@ -101,34 +109,54 @@ export class CrowdView {
 
   private paint(frame: CrowdFrame) {
     this.figures?.clear()
+    this.pairs = 0
+    this.routine = routineAt(frame.localHour ?? 13)
     this.count = 0
     if (!frame.enabled) return
     if (frame.plan !== this.plan) {
       this.plan = frame.plan
       this.paths = crowdCircuits(frame.plan)
     }
+    if (!frame.calm) this.seconds += Math.max(0, frame.delta) * paceOf(this.routine)
     if (!this.paths.length) return
-    if (!frame.calm) this.seconds += Math.max(0, frame.delta)
     const people = this.nearby(frame)
     if (!people.length) return
     this.figures ??= new CrowdFigures(this.THREE, this.scene, this.limit)
-    const rendered = people.filter((person) =>
+    const ready = this.figures.ready(people)
+    if (!frame.calm) this.pairs = this.socialise(ready, frame)
+    const rendered = ready.filter((person) =>
       this.figures!.draw(person, frame.calm, braces(frame, person)),
     )
     this.count = rendered.length
     return rendered
   }
 
-  private nearby(frame: CrowdFrame) {
-    const people: Passenger[] = []
+  private socialise(people: Passenger[], frame: CrowdFrame) {
+    return meet(people, {
+      room: frame.sound?.room?.id,
+      plan: frame.plan,
+      extras: frame.sound?.extras ?? [],
+      pressure: !!frame.field?.pressure,
+      visitor: frame.visitor,
+      from: this.from,
+      to: this.to,
+    })
+  }
+  private bodies(frame: CrowdFrame) {
     const bodies: Three.Vector3[] = []
     for (const actor of Object.values(frame.actors)) {
       if (actor?.root.visible) bodies.push(actor.root.position)
     }
-    const step = { seconds: this.seconds, visitor: frame.visitor }
+    return bodies
+  }
+  private nearby(frame: CrowdFrame) {
+    const people: Passenger[] = []
+    const bodies = this.bodies(frame)
+    const step = { seconds: this.seconds, visitor: frame.visitor, routine: this.routine }
     for (const path of this.paths) {
       if (!available(frame, path.spaceId)) continue
       for (let i = 0; i < path.count; i++) {
+        if (!aboard(path, i, this.routine)) continue
         const person = passengerAt(path, i, step)
         if (person.distance < 0.7 || person.distance > 38 || overlaps(person, bodies)) continue
         people.push(person)
@@ -143,6 +171,7 @@ export class CrowdView {
     this.figures?.dispose()
     this.figures = undefined
     this.paths = []
+    this.pairs = 0
     this.plan = undefined
     this.count = 0
   }

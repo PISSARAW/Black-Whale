@@ -1,3 +1,4 @@
+import { passengerSeed, routineStep, type Routine, type Stop } from './passengerLife'
 import { floorOf, type TierPlan } from './blueprint'
 import type { Space, Vec2 } from './types'
 
@@ -16,6 +17,7 @@ export interface Circuit {
 }
 export const PASSENGER_STRIDE_METRES = 1.36
 export interface Passenger {
+  stop?: Stop
   room: string
   at: Vec2
   floor: number
@@ -107,10 +109,13 @@ function laneOffset(path: Circuit, index: number, seed: number) {
 export function passengerAt(
   path: Circuit,
   index: number,
-  frame: { seconds: number; visitor: Vec2 },
+  frame: { seconds: number; visitor: Vec2; routine?: Routine },
 ): Passenger {
-  const seed = (path.seed + index * 2654435761) >>> 0
-  const time = Math.max(0, frame.seconds)
+  const seed = passengerSeed(path, index)
+  const seconds = Math.max(0, frame.seconds)
+  const { time, stop } = frame.routine
+    ? routineStep(path, index, { seconds, routine: frame.routine })
+    : { time: seconds, stop: undefined }
   const speed = 1.05 + (path.seed % 25) / 100
   const group = Math.floor(index / 2)
   const metres = time * speed + 0.65 * Math.sin(time * 0.49 + group)
@@ -131,6 +136,7 @@ export function passengerAt(
     z = p.z - Math.cos(p.angle) * shift
   return {
     room: path.spaceId,
+    stop,
     at: [x, z],
     floor: path.floor,
     heading: Math.PI / 2 - p.angle,

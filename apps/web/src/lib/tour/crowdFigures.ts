@@ -1,3 +1,4 @@
+import { socialMotion } from './passengerLife'
 import type * as Three from 'three'
 import { crowdVariant, passengerRig, type PassengerRig } from './crowdRig'
 import { HUMAN_LOD_DISTANCE } from './humanFigure'
@@ -49,6 +50,10 @@ export class CrowdFigures {
     return rig
   }
 
+  ready(people: Passenger[]) {
+    return people.filter((person) => Boolean(this.rig(person.seed)))
+  }
+
   private slot(body: PassengerRig['near']) {
     const T = this.THREE
     let actor = this.actors[this.count]
@@ -71,6 +76,13 @@ export class CrowdFigures {
     }
     this.count++
     return actor
+  }
+  private pose(rig: PassengerRig, person: Passenger, flags: { brace: boolean; calm: boolean }) {
+    const time = walkTime(person.stride, flags.calm)
+    if (person.stop && !flags.calm && !flags.brace)
+      rig.model.animate(time, 'idle', { motion: socialMotion(person.stop) })
+    else rig.model.animate(time, flags.brace ? 'brace' : flags.calm ? 'idle' : 'walk')
+    rig.model.root.updateMatrixWorld(true)
   }
   private needsPose(actor: Actor, person: Passenger, flags: { calm: boolean; brace: boolean }) {
     const previous = this.poses.get(actor)
@@ -98,12 +110,9 @@ export class CrowdFigures {
     actor.rotation.y = person.heading
     actor.scale.setScalar(0.96 + ((person.seed >>> 12) % 9) / 100)
     actor.visible = true
-    if (!this.needsPose(actor, person, { calm, brace })) return true
-    const time = walkTime(person.stride, calm)
-    if (close) {
-      rig.model.animate(time, brace ? 'brace' : calm ? 'idle' : 'walk')
-      rig.model.root.updateMatrixWorld(true)
-    }
+    if (person.stop && !calm) this.poses.delete(actor)
+    else if (!this.needsPose(actor, person, { calm, brace })) return true
+    if (close) this.pose(rig, person, { calm, brace })
     for (let i = 0; i < body.parts.length; i++) {
       actor.skeleton.bones[i].matrixWorld.copy(body.parts[i].matrixWorld)
     }

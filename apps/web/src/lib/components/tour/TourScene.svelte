@@ -4779,6 +4779,7 @@
         renderer.setScissorTest(false)
         renderer.setViewport(0, 0, width, height)
         crowd.update({
+          localHour: hourView.localHour,
           field: {
             floor: ground,
             radius: effectiveNen.en?.radius ?? 0,
@@ -4835,6 +4836,8 @@
           const reflected = convertHandsMirror?.trace()
           traceTourCamera(canvas, frame, {
             crowdCount: crowd.count,
+            crowdRoutine: crowd.routine,
+            crowdPairs: crowd.pairs,
             tierId: currentTierId,
             spaceId: standing?.id ?? null,
             ground,

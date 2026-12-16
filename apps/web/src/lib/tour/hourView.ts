@@ -83,6 +83,7 @@ export class TourHourView {
     this.applyAir()
   }
 
+  localHour: number = REFERENCE_HOUR
   private sky: Sky = skyOf(REFERENCE_HOUR)
   private regime: Regime = REFERENCE_REGIME
   private key = ''
@@ -119,6 +120,7 @@ export class TourHourView {
     if (key === this.key) return
     this.key = key
     const timeOfDay = shipTimeOfDay(choice, voyageHours)
+    this.localHour = timeOfDay
     this.sky = skyOf(timeOfDay)
     this.regime = regimeOf(timeOfDay)
     this.apply()

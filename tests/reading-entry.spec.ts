@@ -26,3 +26,14 @@ test('saved chapter limits the response even with an explicit future story', asy
   expect(response.headers()['cache-control']).toContain('no-store')
   expect(await response.text()).not.toContain('Morena’s negotiation')
 })
+
+test('build a two-minute French plan and retain the limit in archive links', async ({ page }) => {
+  await page.goto('/fr/recap')
+  const form = page.locator('form:has(select[name="minutes"])')
+  await form.locator('[name="chapter"]').selectOption('400')
+  await form.locator('[name="minutes"]').selectOption('2')
+  await form.locator('button').click()
+  const sources = page.locator('#road-results a')
+  await expect(sources).toHaveCount(2)
+  await expect(sources.last()).toHaveAttribute('href', '/fr/chapters/400?chapter=400')
+})

@@ -1,3 +1,4 @@
+import { roadPlan } from '$lib/server/road'
 import { parsePathname } from '$lib/i18n/config'
 import {
   MORENA_STORY,
@@ -28,6 +29,7 @@ export const load: PageServerLoad = async ({ url, cookies, setHeaders }) => {
     ? preferred
     : parallelLanes.find((id) => storylines[id].first <= limit) ?? parallelLanes[0]
   return {
+    road: roadPlan(url.searchParams, max, locale),
     parallelHref: parallelTimelinePath(selectedChapter),
     knowledgeHref: readingKnowledgePath(selectedChapter),
     active,

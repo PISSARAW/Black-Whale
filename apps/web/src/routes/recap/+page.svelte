@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Road from './Road.svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { link, locale } from '$lib/i18n'
   import { readingCopy } from '$lib/reading/copy'
@@ -23,6 +24,8 @@
     <h1>{copy.title}</h1>
     <p>{copy.intro}</p>
   </header>
+
+  <Road road={data.road} />
 
   <nav class="story-links" aria-label={copy.stories}>
     {#each data.stories as story (story.id)}

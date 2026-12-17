@@ -97,3 +97,13 @@ it('opens a reconstruction link and shares its certainty filter without losing t
   filtered.searchParams.set('certainty', 'invalid')
   expect(readShipUrlState(filtered, locations).positionFilter).toBe('ALL')
 })
+
+it('retains the certainty selection when temporarily hiding markers', () => {
+  const url = new URL(
+    'https://example.test/ship?positions=world&certainty=PROBABLE&moment=phase:373.2-0',
+  )
+  const state = { ...readShipUrlState(url, locations), showEntities: false }
+  const hidden = writeShipUrlState(url, state)
+  expect(readShipUrlState(hidden, locations)).toEqual(state)
+  expect(hidden.searchParams.get('moment')).toBe('phase:373.2-0')
+})

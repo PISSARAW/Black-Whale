@@ -1,15 +1,66 @@
 <script lang="ts">
-  import { t } from '$lib/i18n'
+  import { locale, t } from '$lib/i18n'
   import { mapState } from '$lib/state/mapState.svelte'
   import type { ShipController } from '../../../routes/ship/shipController.svelte'
   import type { PageData } from '../../../routes/ship/$types'
 
-  let { data, ship }: { data: PageData; ship: ShipController } = $props()
+  let {
+    data,
+    ship,
+    reconstructing,
+  }: { data: PageData; ship: ShipController; reconstructing: boolean } = $props()
+  let entries = $derived.by(() => {
+    const moments = reconstructing ? data.shipMoments : []
+    const catalog = data.events.map((event, index) => ({ ...event, index }))
+    const bySource = new Map(catalog.map((event) => [event.sourceId, event]))
+    const groups = new Map<number, typeof moments>()
+    for (const moment of moments) {
+      const event = bySource.get(moment.anchor)
+      if (!event) continue
+      const chapter = event.chapter.number
+      const group = groups.get(chapter) ?? []
+      group.push(moment)
+      groups.set(chapter, group)
+    }
+    // Preserve unmodeled events in their original slots. Replace modeled slots
+    // in the order of the clock, even when chapter narration is out of order.
+    const modeled = new Set(moments.map((m) => m.anchor))
+    return catalog.flatMap((event) => {
+      const ordinary = { ...event, moment: undefined as string | undefined }
+      if (!event.sourceId || !modeled.has(event.sourceId)) return [ordinary]
+      const group = groups.get(event.chapter.number)!
+      const entries: (typeof ordinary)[] = []
+      do {
+        const { anchor, step } = group.shift()!
+        const base = bySource.get(anchor)!
+        entries.push({
+          ...base,
+          moment: step?.id,
+          id: step?.id ?? base.id,
+          title: step ? ($locale === 'fr' ? step.title : step.titleEn) : base.title,
+        })
+        if (!step && group.some((m) => !m.step)) break
+      } while (group.length)
+      return entries
+    })
+  })
+  let cursor = $derived(
+    entries.findIndex(
+      (e) =>
+        e.index === data.selectedEventIndex &&
+        e.moment === (reconstructing ? (data.selectedMoment ?? undefined) : undefined),
+    ),
+  )
+  let active = $derived(entries[cursor])
+  let stepLabel = $derived($locale === 'fr' ? 'Étape' : 'Step')
+  let chapterEntries = $derived(entries.filter((e) => e.chapter.number === active?.chapter.number))
+  function navigate(index: number) {
+    const entry = entries[index]
+    if (entry) void ship.selectEventIndex(entry.index, entry.moment)
+  }
   let expanded = $state(false)
   let playing = $state(false)
-  let progress = $derived(
-    data.events.length < 2 ? 100 : (data.selectedEventIndex / (data.events.length - 1)) * 100,
-  )
+  let progress = $derived(entries.length < 2 ? 100 : (cursor / (entries.length - 1)) * 100)
 
   function stop() {
     playing = false
@@ -18,7 +69,7 @@
 
   function step(index: number) {
     stop()
-    void ship.selectEventIndex(index)
+    navigate(index)
   }
 
   function editableTarget(target: EventTarget | null) {
@@ -31,12 +82,12 @@
 
   function handleKeydown(event: KeyboardEvent) {
     if (editableTarget(event.target) || event.altKey || event.metaKey || event.ctrlKey) return
-    if (event.key === 'ArrowLeft' && data.selectedEventIndex > 0) {
+    if (event.key === 'ArrowLeft' && cursor > 0) {
       event.preventDefault()
-      step(data.selectedEventIndex - 1)
-    } else if (event.key === 'ArrowRight' && data.selectedEventIndex < data.events.length - 1) {
+      step(cursor - 1)
+    } else if (event.key === 'ArrowRight' && cursor < entries.length - 1) {
       event.preventDefault()
-      step(data.selectedEventIndex + 1)
+      step(cursor + 1)
     }
   }
 
@@ -47,12 +98,12 @@
   $effect(() => {
     mapState.playingTimeline = playing
     if (!playing) return
-    if (data.selectedEventIndex >= data.events.length - 1) {
+    if (cursor >= entries.length - 1) {
       stop()
       return
     }
     const timer = window.setTimeout(() => {
-      void ship.selectEventIndex(data.selectedEventIndex + 1)
+      navigate(cursor + 1)
     }, 2500)
     return () => window.clearTimeout(timer)
   })
@@ -70,74 +121,81 @@
       onclick={() => (expanded = !expanded)}
     >
       <span class="timeline-label"
-        >{$t.ship.timeline} <span aria-hidden="true">{expanded ? '−' : '+'}</span></span
+        >{$t.ship.timeline}{active?.moment ? ' · ' + stepLabel : ''}
+        <span aria-hidden="true">{expanded ? '−' : '+'}</span></span
       >
-      <span class="event-title">{ship.currentEvt?.title || $t.ship.currentState}</span>
+      <span class="event-title">{active?.title || $t.ship.currentState}</span>
     </button>
     <div class="event-navigation">
       <button
         class="step"
         aria-label={$t.ship.workspace.previous}
-        disabled={data.selectedEventIndex <= 0 || !data.events.length}
-        onclick={() => step(data.selectedEventIndex - 1)}>←</button
+        disabled={cursor <= 0 || !entries.length}
+        onclick={() => step(cursor - 1)}>←</button
       >
       <span class="event-meta">
         {$t.ship.chapterBadge} <strong>{ship.currentEvt?.chapter.number ?? '—'}</strong>
-        <span> · {$t.ship.eventBadge} {ship.currentEvt?.sequence ?? '—'}</span>
+        {#if active?.moment}
+          <span> · {stepLabel} {chapterEntries.indexOf(active) + 1}/{chapterEntries.length}</span>
+        {:else}
+          <span> · {$t.ship.eventBadge} {ship.currentEvt?.sequence ?? '—'}</span>
+        {/if}
       </span>
       <button
         class="step"
         aria-label={$t.ship.workspace.next}
-        disabled={data.selectedEventIndex >= data.events.length - 1 || !data.events.length}
-        onclick={() => step(data.selectedEventIndex + 1)}>→</button
+        disabled={cursor >= entries.length - 1 || !entries.length}
+        onclick={() => step(cursor + 1)}>→</button
       >
       <button
         class="play"
         aria-label={playing ? $t.ship.workspace.pause : $t.ship.workspace.play}
         aria-pressed={playing}
-        disabled={data.selectedEventIndex >= data.events.length - 1 || !data.events.length}
+        disabled={cursor >= entries.length - 1 || !entries.length}
         onclick={() => (playing ? stop() : (playing = true))}>{playing ? 'Ⅱ' : '▶'}</button
       >
       <button
         class="changes"
         aria-label={$t.ship.workspace.showChanges}
         aria-pressed={mapState.showEventChanges}
-        disabled={!data.nextEventDelta?.length}
+        disabled={!!active?.moment || !data.nextEventDelta?.length}
         onclick={() => (mapState.showEventChanges = !mapState.showEventChanges)}>△</button
       >
     </div>
   </div>
   {#if expanded}
     <div id="ship-timeline-events" class="timeline-events">
-      {#if data.events.length}
+      {#if entries.length}
         <label for="ship-event">{$t.ship.workspace.selectEvent}</label>
         <select
           id="ship-event"
-          value={data.selectedEventIndex}
+          value={cursor}
           onchange={(event) => step(Number(event.currentTarget.value))}
         >
-          {#each data.events as event, index (event.id)}
+          {#each entries as event, index (event.id)}
             <option value={index}
-              >{$t.common.chapterShort(event.chapter.number)} · {event.sequence} — {event.title}</option
+              >{$t.common.chapterShort(event.chapter.number)} · {event.moment
+                ? stepLabel
+                : event.sequence} — {event.title}</option
             >
           {/each}
         </select>
         <div class="range-row">
-          <span>{$t.common.chapterShort(data.events[0].chapter.number)}</span>
+          <span>{$t.common.chapterShort(entries[0].chapter.number)}</span>
           <input
             style={`--progress:${progress}%`}
             aria-label={$t.ship.timelineEvent}
             type="range"
             min="0"
-            max={data.events.length - 1}
-            value={data.selectedEventIndex}
+            max={entries.length - 1}
+            value={cursor}
             onchange={(event) => step(Number(event.currentTarget.value))}
           />
-          <span>{$t.common.chapterShort(data.events[data.events.length - 1].chapter.number)}</span>
+          <span>{$t.common.chapterShort(entries[entries.length - 1].chapter.number)}</span>
         </div>
         <p>
           {#if ship.currentEvt?.isFlashback}{$t.ship.flashbackBadge}
-          {/if}{ship.currentEvt?.occurredAtLabel || ''}
+          {/if}{active?.moment ? active.title : ship.currentEvt?.occurredAtLabel || ''}
         </p>
       {:else}
         <p>{$t.ship.noEvents}</p>

@@ -1,4 +1,5 @@
 import { readableEvent } from './eventReveals'
+import { shipMoments } from './shipMoments'
 import { synchronizedPositions } from './synchronizedPositions'
 import { characterStates } from './stateProjection'
 import {
@@ -17,6 +18,7 @@ import { readDataFile } from './data-files'
 import { type PositionCatalogue, type RouteRecord, type SceneChapter } from './worldObservations'
 
 interface ReaderView {
+  moment?: string | null
   allowedEvents?: ReadonlySet<string>
   selected: TimelineEvent
   maxChapter: number
@@ -85,19 +87,38 @@ function projectSnapshot(
 export async function readerReconstruction(world: SpoilerFilteredWorld, view: ReaderView) {
   const events = await readDataFile<WorldTimeEvent[]>('events/events.json')
   const timeline = clockFor(events, view)
-  if (!timeline) return { characterStates: [], worldPositions: [], routeWindows: {}, nenNotes: [] }
+  if (!timeline)
+    return {
+      shipMoments: [],
+      selectedMoment: null,
+      characterStates: [],
+      worldPositions: [],
+      routeWindows: {},
+      nenNotes: [],
+    }
   const data = await positionData(events, view.maxChapter)
   const { transits } = data
   const sync = synchronizedPositions(data, timeline)
+  const moments = shipMoments(sync, view.allowedEvents)
+  const selectedMoment = moments.find(
+    (m) => m.step?.id === view.moment && m.anchor === timeline.target.eventId,
+  )?.step
+  if (selectedMoment) sync.timeline.target = sync.frames.get(selectedMoment.id)!.moment
   const visible = new Map(world.characters.map((c) => [c.slug, c.canonicalName]))
   const nenNotes = transits.flatMap((t) => {
     const name = visible.get(t.characterId)
-    return name && t.eventId === timeline.target.eventId
+    return name && t.eventId === sync.timeline.target.eventId
       ? [{ name, abilityId: t.abilityId, status: t.status, chapter: t.chapter, kind: t.kind }]
       : []
   })
   return {
-    characterStates: await characterStates(events, timeline, visible),
+    shipMoments: moments,
+    selectedMoment: selectedMoment?.id ?? null,
+    characterStates: await characterStates(
+      events,
+      selectedMoment ? sync.timeline : timeline,
+      visible,
+    ),
     worldPositions: projectSnapshot(sync, world, view),
     routeWindows: Object.fromEntries(
       [...travelWindows(sync.timeline)].filter(

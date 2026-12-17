@@ -127,7 +127,7 @@ const observations: readonly Observation[] = [
     'consciousness',
     'host',
     'balsamilco-body',
-    'ch-406-halkenburg-s-body-dies',
+    'ch-404-halkenburg-s-body-dies',
   ],
   [
     'borksen',

@@ -21,23 +21,23 @@ const selected = {
 const view = { selected, locations, maxChapter: 369 }
 
 describe('ship reconstruction at the first Nen class', () => {
-  it('distinguishes a witness from the two guards seen on either side of the scene', async () => {
+  it('distinguishes a witness from the two guards whose previous sightings are too distant', async () => {
     const rows = await readerPositions(world, view)
     expect(rows.map((r) => [r.bodyId, r.locationId, r.status, r.chapters])).toEqual([
-      ['furykov', 'room', 'PROBABLE', [369]],
+      ['furykov', 'room', 'LAST_KNOWN', [369]],
       ['loberry', 'room', 'CONFIRMED', [369]],
-      ['belerainte', 'room', 'PROBABLE', [369]],
+      ['belerainte', 'room', 'LAST_KNOWN', [369]],
     ])
   })
-  it('uses the second sighting only once chapter 370 is visible', async () => {
+  it('does not bridge the class interval even after chapter 370', async () => {
     const point = {
       ...view,
       selected: { ...selected, sourceId: 'ch-369-kurapika-asks-who-already-knows-nen' },
     }
     const early = await readerPositions(world, point)
     const late = await readerPositions(world, { ...point, maxChapter: 370 })
-    expect(early[1]).toMatchObject({ status: 'POSSIBLE', chapters: [369] })
-    expect(late[1]).toMatchObject({ status: 'PROBABLE', chapters: [369, 370] })
+    expect(early[1]).toMatchObject({ status: 'LAST_KNOWN', chapters: [369] })
+    expect(late[1]).toMatchObject({ status: 'LAST_KNOWN', chapters: [369] })
     expect(await readerPositions(world, { ...point, maxChapter: 368 })).toEqual([])
   })
   it('does not expose hidden rooms, disguised bodies or clones', async () => {

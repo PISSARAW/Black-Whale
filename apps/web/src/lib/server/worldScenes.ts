@@ -8,7 +8,8 @@ import {
 } from '@black-whale/world-model'
 import { readDataFile } from './data-files'
 import { readableEvent } from './eventReveals'
-import { visibleObservations, type SceneChapter, type RouteRecord } from './worldObservations'
+import { synchronizedPositions } from './synchronizedPositions'
+import type { SceneChapter, RouteRecord } from './worldObservations'
 
 export interface SceneScope {
   chapter: number
@@ -48,13 +49,15 @@ export async function worldScenes(scope: SceneScope, people: string[], includeGa
     (e) => e.chapter >= Math.max(359, scope.since) && !e.isFlashback,
   )
   if (!events.length) return []
-  const timeline = buildWorldTimeline(data.events, {
+  const base = buildWorldTimeline(data.events, {
     targetEventId: events[0].id,
     revealedThroughChapter: scope.chapter,
   })
-  const index = visibleObservations(data, timeline)
+  const { index, timeline } = synchronizedPositions(data, base)
   const moments = new Map(timeline.moments.map((m) => [m.eventId, m]))
-  const allowed = new Set(events.map((e) => e.id))
+  const allowed = new Set(
+    timeline.moments.filter((m) => m.chapter >= scope.since).map((m) => m.eventId),
+  )
   const evidence = people.map((id) => (index.get(id) ?? []).filter((o) => allowed.has(o.eventId)))
   const anchors = new Set(evidence.flat().map((o) => o.eventId))
   const scenes: ScenePoint[][] = []

@@ -1,4 +1,4 @@
-import { withStages } from './positionStages'
+import { synchronizedPositions } from './synchronizedPositions'
 import { characterStates } from './stateProjection'
 import {
   buildWorldTimeline,
@@ -8,18 +8,12 @@ import {
   nenTransits,
   type WorldTimeEvent,
   type NenCatalogue,
-  type WorldTimeline,
 } from '@black-whale/world-model'
 import type { WorldPositionRow } from '$lib/worldPositions'
 import type { SpoilerFilteredWorld } from './spoilerWorld'
 import type { TimelineEvent } from './mapPayload'
 import { readDataFile } from './data-files'
-import {
-  visibleObservations,
-  type PositionCatalogue,
-  type RouteRecord,
-  type SceneChapter,
-} from './worldObservations'
+import { type PositionCatalogue, type RouteRecord, type SceneChapter } from './worldObservations'
 
 interface ReaderView {
   allowedEvents?: ReadonlySet<string>
@@ -56,16 +50,14 @@ export function projectPositions(
   view: ReaderView,
 ) {
   const timeline = clockFor(data.events, view)
-  return timeline ? projectSnapshot(data, world, { ...view, timeline }) : []
+  return timeline ? projectSnapshot(synchronizedPositions(data, timeline), world, view) : []
 }
 
 function projectSnapshot(
-  data: PositionCatalogue,
+  { timeline, index: observations }: ReturnType<typeof synchronizedPositions>,
   world: SpoilerFilteredWorld,
-  view: ReaderView & { timeline: WorldTimeline },
+  view: ReaderView,
 ) {
-  const observations = visibleObservations(data, view.timeline)
-  const timeline = withStages(view.timeline, observations)
   const chapters = new Map(timeline.moments.map((m) => [m.eventId, m.chapter]))
   const locations = new Map(view.locations.map((l) => [l.slug, l.id]))
   const rows: WorldPositionRow[] = []
@@ -96,6 +88,7 @@ export async function readerReconstruction(world: SpoilerFilteredWorld, view: Re
   ])
   const transits = nenTransits({ abilities, chapters }, view.maxChapter)
   const data = { events, chapters, characters, transits }
+  const sync = synchronizedPositions(data, timeline)
   const visible = new Map(world.characters.map((c) => [c.slug, c.canonicalName]))
   const nenNotes = transits.flatMap((t) => {
     const name = visible.get(t.characterId)
@@ -105,10 +98,10 @@ export async function readerReconstruction(world: SpoilerFilteredWorld, view: Re
   })
   return {
     characterStates: await characterStates(events, timeline, visible),
-    worldPositions: projectSnapshot(data, world, { ...view, timeline }),
+    worldPositions: projectSnapshot(sync, world, view),
     routeWindows: Object.fromEntries(
-      [...travelWindows(timeline)].filter(
-        ([id]) => !view.allowedEvents || view.allowedEvents.has(id),
+      [...travelWindows(sync.timeline)].filter(
+        ([id]) => id.startsWith('ch-') && (!view.allowedEvents || view.allowedEvents.has(id)),
       ),
     ),
     nenNotes,

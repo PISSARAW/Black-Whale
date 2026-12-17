@@ -1,0 +1,210 @@
+import type { WorldMoment, WorldTimeline, PositionObservation } from '@black-whale/world-model'
+import { visibleObservations, type PositionCatalogue } from './worldObservations'
+import { readableEvent } from './eventReveals'
+import { visiblePlace } from './positionStages'
+import { bodies, clockScenes, extra, type ClockScene, type Step } from './scenePositions'
+
+type Index = Map<string, PositionObservation[]>
+export interface Frame {
+  moment: WorldMoment
+  scenes: ClockScene[]
+  steps: Step[]
+  rank: number
+  after: string[]
+}
+const anchors: Record<string, string> = {
+  '359.0': 'ch-359-ship-departs',
+  '383.5': 'ch-383-kacho-dies-and-without-you-awakens',
+  '383.6': 'ch-383-without-you-rejoins-fugetsu-aboard-the-black-whale',
+  '410.1': 'ch-410-three-soldiers-vanish-in-room-3101',
+  '419.3': 'ch-419-the-royal-army-locks-down-tier-1-and-retracts-the-bridges',
+}
+// Keep successive actions apart even where a single event describes the whole sequence.
+const separate = new Set(
+  '359.3 362.3 365.0 365.1 372.0 373.0 376.2 376.6 382.0 384.1 384.2 390.4 398.1 411.5 413.3 415.1 415.3 415.5 415.6'.split(
+    ' ',
+  ),
+)
+const prior: Record<string, string> = {
+  '374.3': '374.2',
+  '381.1': '381.0',
+  '382.2': '382.1',
+  '382.3': '382.2',
+  '398.3': '398.2',
+  '399.0': '398.3',
+  '385.3': '387.2',
+  '415.1': '415.0',
+}
+function eventKey(s: ClockScene) {
+  return separate.has(s.id) ? 'scene:' + s.id : (anchors[s.id] ?? s.event ?? 'scene:' + s.id)
+}
+function windowFor(s: ClockScene, step?: Step): WorldMoment['time'] {
+  if (!s.day) return
+  const start = (s.day - 1) * 24 - 12
+  const lo = step?.clock ?? s.lo
+  const hi = step?.clock ?? s.hi
+  const exact = step?.clock != null || lo === hi
+  return {
+    basis: exact ? 'stated' : 'bracketed',
+    earliest: start + lo / 3600,
+    latest: start + hi / 3600,
+  }
+}
+function rowsFor(data: PositionCatalogue, base: WorldTimeline) {
+  const available = new Set(base.moments.map((m) => m.eventId))
+  const visibleChapters = new Set(base.moments.map((m) => m.chapter))
+  const chapters = new Map(data.chapters.map((c) => [c.number, c.timeline]))
+  return clockScenes
+    .filter(
+      (s) => visibleChapters.has(s.chapter) && s.day && s.chapter <= base.revealedThroughChapter,
+    )
+    .filter((s) => {
+      if (
+        s.event &&
+        (!available.has(s.event) || !readableEvent(s.event, base.revealedThroughChapter))
+      )
+        return false
+      if (s.id === '393.1' && base.revealedThroughChapter < 405) return false
+      const scene = chapters.get(s.chapter)?.[Number(s.id.split('.')[1])]
+      return (scene?.eventId ?? scene?.event) === s.ref
+    })
+    .sort(
+      (a, b) => a.chapter - b.chapter || Number(a.id.split('.')[1]) - Number(b.id.split('.')[1]),
+    )
+}
+function extend(frame: Frame, s: ClockScene) {
+  frame.scenes.push(s)
+  frame.steps.push(...bodies(s))
+  frame.after.push(...s.after)
+  if (prior[s.id]) frame.after.push(prior[s.id]!)
+  const t = frame.moment.time!,
+    next = windowFor(s)!
+  t.earliest = Math.min(t.earliest, next.earliest)
+  t.latest = Math.max(t.latest!, next.latest!)
+}
+function phases(s: ClockScene, frame: Frame, frames: Map<string, Frame>) {
+  for (const [i, step] of (extra[s.id] ?? []).entries()) {
+    const eventId = 'phase:' + s.id + '-' + i
+    const time = windowFor(s, step)!
+    // The discovery does not share the interval of Woody's death.
+    if (s.id === '359.1') time.latest = (s.day! - 1) * 24 + 2
+    const phase: Frame = {
+      moment: { eventId, chapter: s.chapter, time },
+      scenes: [s],
+      steps: [step],
+      rank: frame.rank + (step.before ? -0.1 : 0.1),
+      after: step.before ? [...frame.after] : [s.id],
+    }
+    if (step.before) frame.after.push(eventId)
+    frames.set(eventId, phase)
+  }
+}
+function makeFrames(rows: ClockScene[], base: WorldTimeline) {
+  const frames = new Map<string, Frame>()
+  for (const s of rows) {
+    const eventId = eventKey(s)
+    const rank = s.chapter * 100 + Number(s.id.split('.')[1])
+    const frame: Frame = frames.get(eventId) ?? {
+      moment: { eventId, chapter: s.chapter, time: windowFor(s) },
+      rank,
+      scenes: [],
+      steps: [],
+      after: [],
+    }
+    extend(frame, s)
+    frames.set(eventId, frame)
+    phases(s, frame, frames)
+  }
+  for (const moment of base.moments) {
+    if (!frames.has(moment.eventId))
+      frames.set(moment.eventId, {
+        moment,
+        rank: moment.chapter * 100 - 1,
+        scenes: [],
+        steps: [],
+        after: [],
+      })
+  }
+  return frames
+}
+function predecessors(frames: Map<string, Frame>) {
+  const mapped = new Map(clockScenes.map((s) => [s.id, eventKey(s)]))
+  const deps = new Map<string, Set<string>>()
+  for (const [id, f] of frames) {
+    const keys = new Set(
+      f.after.map((k) => mapped.get(k) ?? k).filter((k) => frames.has(k) && k !== id),
+    )
+    const earliest = f.moment.time?.earliest
+    if (earliest != null)
+      for (const [other, p] of frames) {
+        const end = p.moment.time?.latest
+        if (end != null && end < earliest) keys.add(other)
+      }
+    deps.set(id, keys)
+  }
+  return deps
+}
+// Narrative rank is a tie-breaker only. An overlapping window is not a departure time.
+function ordered(frames: Map<string, Frame>) {
+  const deps = predecessors(frames)
+  const pending = [...frames.values()].sort(
+    (a, b) => Number(!!a.moment.time) - Number(!!b.moment.time) || a.rank - b.rank,
+  )
+  const moments: WorldMoment[] = []
+  while (pending.length) {
+    const i = pending.findIndex((f) => !deps.get(f.moment.eventId)!.size)
+    if (i < 0)
+      throw new Error(
+        'Contradictory position clocks: ' + pending.map((f) => f.moment.eventId).join(', '),
+      )
+    const { moment } = pending.splice(i, 1)[0]!
+    moments.push(moment)
+    for (const set of deps.values()) set.delete(moment.eventId)
+  }
+  return moments
+}
+function addScene(index: Index, f: Frame, limit: number) {
+  for (const step of f.steps) {
+    const locationId = visiblePlace(step.place, limit)
+    for (const person of step.people) {
+      const rows = index.get(person) ?? []
+      const scene = f.scenes.find((s) => s.title === step.detail) ?? f.scenes[0]!
+      rows.push({
+        eventId: f.moment.eventId,
+        sourceId: scene.id,
+        locationId,
+        kind: locationId ? (step.kind ?? 'sighting') : 'break',
+        revealedAtChapter: scene.chapter,
+      })
+      index.set(person, rows)
+    }
+  }
+}
+function observations(data: PositionCatalogue, base: WorldTimeline, frames: Map<string, Frame>) {
+  const index = visibleObservations(data, base)
+  for (const [id, rows] of index) {
+    index.set(
+      id,
+      rows.filter((r) => {
+        const f = frames.get(r.eventId)
+        if (!readableEvent(r.eventId, base.revealedThroughChapter)) return false
+        if (!f?.scenes.length || r.sourceId.startsWith('trajectory-')) return true
+        if (r.sourceId.startsWith('route-change-'))
+          return !f.steps.some((s) => s.people.includes(id))
+        return (
+          r.kind === 'break' &&
+          data.transits?.some((t) => t.abilityId === r.sourceId && t.eventId === r.eventId)
+        )
+      }),
+    )
+  }
+  for (const f of frames.values()) addScene(index, f, base.revealedThroughChapter)
+  return index
+}
+export function synchronizedPositions(data: PositionCatalogue, base: WorldTimeline) {
+  const rows = rowsFor(data, base)
+  const frames = makeFrames(rows, base)
+  const moments = rows.length ? ordered(frames) : base.moments
+  const timeline = { ...base, moments, target: frames.get(base.target.eventId)!.moment }
+  return { timeline, frames, index: observations(data, base, frames) }
+}

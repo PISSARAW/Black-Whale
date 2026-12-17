@@ -21,14 +21,19 @@ function merge(rows: readonly Observation[], kind: Observation['kind']): Observa
 function resolveEvent(rows: readonly Observation[]): Observation {
   if (rows.some((row) => row.kind === 'conflict')) return merge(rows, 'conflict')
   const sightings = rows.filter((row) => row.kind === 'sighting')
-  const candidates = sightings.length ? sightings : rows.filter((row) => row.kind === 'hint')
+  const deductions = rows.filter((row) => row.kind === 'deduction')
+  const candidates = sightings.length
+    ? sightings
+    : deductions.length
+      ? deductions
+      : rows.filter((row) => row.kind === 'hint')
   const places = new Set(candidates.map((row) => row.locationId))
   if (places.size > 1) return merge(rows, 'conflict')
 
   // A discontinuity must still cut off interpolation even beside a position.
   const breaks = rows.filter((row) => row.kind === 'break')
   if (breaks.length) return merge(breaks, 'break')
-  return merge(candidates, sightings.length ? 'sighting' : 'hint')
+  return merge(candidates, candidates[0]!.kind)
 }
 
 /**

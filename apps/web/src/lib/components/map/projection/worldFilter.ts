@@ -13,9 +13,9 @@ export const positionCopy = {
     chapters: 'Ch.',
     labels: {
       ALL: 'Tous les niveaux',
-      CONFIRMED: 'Confirmée',
-      PROBABLE: 'Probable',
-      POSSIBLE: 'Possible',
+      CONFIRMED: 'Attestée',
+      PROBABLE: 'Déduite',
+      POSSIBLE: 'Supposée',
       LAST_KNOWN: 'Dernière position connue',
       UNKNOWN: 'Inconnue',
       CONFLICT: 'Contradiction',
@@ -40,7 +40,7 @@ export const positionCopy = {
     labels: {
       ALL: 'All levels',
       CONFIRMED: 'Confirmed',
-      PROBABLE: 'Probable',
+      PROBABLE: 'Inferred',
       POSSIBLE: 'Possible',
       LAST_KNOWN: 'Last known position',
       UNKNOWN: 'Unknown',
@@ -72,7 +72,12 @@ export function positionVisual(row: WorldPositionRow, locale: Locale) {
   return {
     color: colors[row.status],
     label: copy.labels[row.status],
-    detail: copy.reasons[row.method] + chapters,
+    detail:
+      (row.method === 'explicit' && row.status !== 'CONFIRMED'
+        ? locale === 'fr'
+          ? 'Les indices de la scène suggèrent ce lieu.'
+          : 'Scene evidence suggests this location.'
+        : copy.reasons[row.method]) + chapters,
   }
 }
 

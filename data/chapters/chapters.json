@@ -304,7 +304,7 @@
         "note": "A ship-wide temporal anchor, not a room-level co-presence event."
       },
       {
-        "event": "Woody is found exsanguinated on the bathroom floor of room 1014",
+        "event": "Woody dies between 12:15 and 12:30. His body is later found in the bathroom of room 1014.",
         "storyDate": "Day 1 · Sunday · 12:15-12:30",
         "charactersInvolved": ["woody", "kurapika", "bill", "kurton", "sayird"],
         "location": "Tier 1 - Room 1014 - Bathroom",
@@ -1109,11 +1109,11 @@
     "location": "Tier 1 - Royal Residential Sector",
     "keyEvents": [
       "The third time stamp of the voyage: 37 h 30 min out of port, so 01:30 on Day 3",
-      "A bedside clock reads TUESDAY 01:27 AM — the only weekday the arc ever shows, which makes the noon departure a Sunday",
+      "Fugetsu’s bedside clock reads Tuesday, 01:27, three minutes before the elapsed-time caption.",
       "Hanzo, gone into Marayam's quarters, is treated as alive and reachable rather than dead",
       "Fugetsu's beast turns out to open a passage rather than defend her, and its door is the entrance of the Magic Warm ride she played on with Kacho as a child"
     ],
-    "description": "A caption over the water counts 37 h 30 min since departure — 01:30 of the third day against the noon sailing of chapter 359, the small hours after the class that cost Barrigen his life. The chapter spends them quietly: the galley works, Oito holds Woble, and the Woble camp sorts what it knows, reading Hanzo's disappearance inside Marayam's quarters as a defensive act of the thirteenth prince's beast and treating the line to him as the thing to keep open. Fugetsu, woken three minutes earlier by a clock reading TUESDAY 01:27 AM, watches a door rise out of her wall — the entrance of the Magic Warm ride she and Kacho played on as children — and it opens onto her sister's room. The clock and the caption agree to within three minutes, and the weekday is the one the arc never gives anywhere else: counted back, the Black Whale sailed at noon on a Sunday, which is what the banquet hall's Sunday schedule assumes."
+    "description": "The caption places the discussion in room 1014 at 37 hours and 30 minutes after departure. The story then goes back three minutes to Tuesday at 01:27, when Fugetsu wakes and discovers a passage to Kacho’s room."
   },
   {
     "id": "ch-375",
@@ -1371,6 +1371,13 @@
         "note": "The military audience is visible but not individually identified."
       },
       {
+        "event": "The Cha-R show the Troupe their surveillance",
+        "storyDate": "≈ Day 4",
+        "charactersInvolved": ["keni-wang", "nobunaga-hazama", "phinks-magcub"],
+        "location": "Tier 5 - Cha-R Family Office",
+        "locationId": "tier-5-cha-r-family-office"
+      },
+      {
         "event": "Illumi and Kalluto hold the third-class observation post",
         "storyDate": "Day 4 · Wednesday · 10:00",
         "charactersInvolved": ["illumi", "kalluto-zoldyck"],
@@ -1467,13 +1474,6 @@
         ],
         "location": "Tier 3 - Observation Deck",
         "locationId": "tier-3-observation-deck"
-      },
-      {
-        "event": "The Cha-R show the Troupe their surveillance",
-        "storyDate": "≈ Day 4",
-        "charactersInvolved": ["keni-wang", "nobunaga-hazama", "phinks-magcub", "feitan-portor"],
-        "location": "Tier 5 - Cha-R Family Office",
-        "locationId": "tier-5-cha-r-family-office"
       }
     ],
     "location": "Tiers 3 to 5",
@@ -1482,10 +1482,10 @@
       "The cutaway is split into eleven room-level events so it does not create false co-presence across decks",
       "Fugetsu reaches Tier 3 through Magical Worm, then meets Mizaistom, Mizuri, Illumi and Kalluto in the observation area",
       "Mizaistom moves Royal Army strength toward Tier 3 and below",
-      "The Cha-R review warehouse surveillance with Nobunaga, Phinks and Feitan",
+      "Ken’i Wang reviews the warehouse footage with Nobunaga and Phinks",
       "Hisoka and Kurapika do not appear in this chapter"
     ],
-    "description": "Mizaistom first briefs Kakin personnel and changes the military deployment. At 10:00 on Day 4, a cutaway names separate posts across Tiers 3 to 5. Each room is recorded as its own event: sharing the cutaway timestamp does not mean sharing a scene. Fugetsu then appears alone on Tier 3 and subsequently meets Mizaistom, Mizuri, Illumi and Kalluto in the observation area. The Cha-R later review their camera footage with the three Spiders who visited the warehouse. Hisoka is not shown and receives no shipboard position."
+    "description": "Mizaistom briefs the authorities. Ken’i Wang shows the warehouse recording to Nobunaga and Phinks. At 10:00 on Day 4 the cutaway places them in the Cha-R office and Feitan at the hangar entrance. Mizaistom later meets Fugetsu on Tier 3."
   },
   {
     "id": "ch-381",
@@ -1578,21 +1578,21 @@
         "note": "Shikaku supplies the visible body; Sumidori is present as the transferred consciousness."
       },
       {
+        "eventId": "day8-salesale-assassination",
+        "event": "Salé-salé dies in his bed in room 1008",
+        "storyDate": "≈ Day 8",
+        "charactersInvolved": ["prince-salesale", "yushohi"],
+        "location": "Tier 1 - Room 1008 - Salé-salé Bedroom",
+        "locationId": "tier-1-royal-residential-sector-room-1008",
+        "note": "Benjamin orders the operation remotely and is not placed in the bedroom."
+      },
+      {
         "eventId": "day8-sunday-banquet-opens",
         "event": "The Sunday banquet begins",
         "storyDate": "Day 8 · Sunday · 20:00",
         "charactersInvolved": ["nasubi-hui-guo-rou", "prince-kacho", "prince-fugetsu", "melody"],
         "location": "Tier 1 - Banquet Hall",
         "locationId": "tier-1-banquet-hall"
-      },
-      {
-        "eventId": "day8-salesale-assassination",
-        "event": "Yushohi's Stand By Me kills Salé-salé in bed while the banquet proceeds",
-        "storyDate": "Day 8 · Sunday · 20:00",
-        "charactersInvolved": ["prince-salesale", "yushohi"],
-        "location": "Tier 1 - Room 1008 - Salé-salé Bedroom",
-        "locationId": "tier-1-royal-residential-sector-room-1008",
-        "note": "Benjamin orders the operation remotely and is not placed in the bedroom."
       },
       {
         "eventId": "day8-aura-disturbance-room-1014",
@@ -1606,11 +1606,11 @@
     "location": "Tier 1 - Royal Residential Sector",
     "keyEvents": [
       "Halkenburg enters the contest he had withdrawn from",
-      "The king's beast proves no participant can die before the ritual ends",
+      "Nasubi’s Guardian Spirit Beast intercepts Halkenburg’s bullet",
       "Salé-salé is the second prince killed aboard",
       "The Sunday banquet is set for 20:00 on the eighth day"
     ],
-    "description": "Halkenburg waits four days for the audience, then puts a bullet toward his father — and the king's Guardian Spirit Beast takes it, proof that no participant dies before the ritual closes. Nasubi answers with the prisoner's trolley problem: a king weighs the nation, not his siblings. Halkenburg leaves the room a participant, and his first arrow, paid for with one of his own men, cannot be blocked once drawn. In room 1008 Yushohi kills Salé-salé on Benjamin's order."
+    "description": "Nasubi’s Guardian Spirit Beast stops Halkenburg’s bullet. Halkenburg commits to the contest and his group’s arrow transfers Sumidori into Shikaku’s body. Salé-salé dies in his room. The banquet begins at 20:00."
   },
   {
     "id": "ch-383",
@@ -1683,7 +1683,7 @@
       "Magical Worm and Without You are named",
       "Kacho dies so Fugetsu can go on"
     ],
-    "description": "Melody's solo holds the banquet for three minutes while Keeney puts the twins in a lifeboat. Hands rise around the boat and Kacho understands that a prince who runs only finds death; the sisters go back to their room and change the plan. Fugetsu's Magical Worm opens the tunnels out, Kacho's return leg brings them home — and Without You, formless, takes whichever twin dies. Kacho stays on the boat."
+    "description": "Melody’s three-minute solo covers the twins’ escape. Kacho pushes Fugetsu through Magical Worm and dies in the lifeboat. Without You takes Kacho’s appearance and protects Fugetsu."
   },
   {
     "id": "ch-384",
@@ -1749,7 +1749,7 @@
       {
         "eventId": "day8-1935-theta-shot",
         "event": "Theta fires at Tserriednich while he is in Zetsu",
-        "storyDate": "Day 8 · Sunday · shortly after 19:35",
+        "storyDate": "Day 8 · Sunday · during the banquet",
         "charactersInvolved": ["prince-tserriednich", "theta"],
         "location": "Tier 1 - Room 1004 - Nen Training Salon",
         "locationId": "tier-1-royal-residential-sector-room-1004",
@@ -1758,7 +1758,7 @@
       {
         "eventId": "day8-1935-room1004-guards-enter",
         "event": "Salkov and the private guards enter after the gunshot",
-        "storyDate": "Day 8 · Sunday · shortly after 19:35",
+        "storyDate": "Day 8 · Sunday · during the banquet",
         "charactersInvolved": ["prince-tserriednich", "theta", "salkov", "danjin"],
         "location": "Tier 1 - Room 1004 - Nen Training Salon",
         "locationId": "tier-1-royal-residential-sector-room-1004",
@@ -1890,7 +1890,7 @@
       {
         "eventId": "day8-1935-theta-shot",
         "event": "Tserriednich sees Theta's shot ten seconds ahead and changes his real movement",
-        "storyDate": "Day 8 · Sunday · shortly after 19:35",
+        "storyDate": "Day 8 · Sunday · during the banquet",
         "charactersInvolved": ["prince-tserriednich", "theta"],
         "location": "Tier 1 - Room 1004 - Nen Training Salon",
         "locationId": "tier-1-royal-residential-sector-room-1004"
@@ -1898,7 +1898,7 @@
       {
         "eventId": "day8-1935-room1004-guards-enter",
         "event": "The guards enter the altered outcome perceived after the shot",
-        "storyDate": "Day 8 · Sunday · shortly after 19:35",
+        "storyDate": "Day 8 · Sunday · during the banquet",
         "charactersInvolved": ["prince-tserriednich", "theta", "salkov", "danjin"],
         "location": "Tier 1 - Room 1004 - Nen Training Salon",
         "locationId": "tier-1-royal-residential-sector-room-1004"
@@ -2405,7 +2405,7 @@
       },
       {
         "eventId": "day10-hinrigh-nobunaga-heilly-entry",
-        "event": "Hinrigh crosses room 3101's transfer boundary and plants the transmitter in the hideout",
+        "event": "Hinrigh enters the hideout with the transmitter disguised as an oyster",
         "storyDate": "Minutes later; no clock shown",
         "charactersInvolved": ["hinrigh-biganduffno", "nobunaga-hazama"],
         "location": "Black Whale 1 - Tier 2 - Heil-Ly Secret Hideout - Processing room",
@@ -2427,7 +2427,7 @@
       "Hinrigh's transmitter crosses into the actual hideout",
       "Phinks and Ken'i outside 3101 are not inside the hideout event"
     ],
-    "description": "The chapter distinguishes the decoy room from the base. Hinrigh and Nobunaga approach 3101 through the breach made from the neighbouring bathroom, avoiding the trapped front entrance, before deliberately crossing the transfer boundary into the tiled processing room. The transmitter later proves the destination is physically on Tier 2; room 3101 remains a Tier 3 entrance, not the hideout."
+    "description": "Hinrigh and Nobunaga reach room 3101 through the neighbouring bathroom. Hinrigh swallows the transmitter disguised as an oyster before crossing the trap. The destination’s floor is still unknown."
   },
   {
     "id": "ch-399",
@@ -2452,7 +2452,7 @@
       },
       {
         "eventId": "day10-yokotani-expulsion",
-        "event": "Yokotani's ability expels Hinrigh and Nobunaga from the hideout",
+        "event": "Yokotani’s guards expel Nobunaga. Hinrigh hides the transmitter before returning to room 3101.",
         "storyDate": "End of the confrontation",
         "charactersInvolved": ["hinrigh-biganduffno", "nobunaga-hazama", "yokotani"],
         "location": "Heil-Ly portal route from the Tier 2 hideout",
@@ -2463,7 +2463,7 @@
     "keyEvents": [
       "The industrial laundry/disposal room is shown in detail",
       "The communal room has a long table, at least eight chairs and exposed services",
-      "Yokotani removes both intruders through the legal Nen ability"
+      "Hinrigh leaves the transmitter in the processing room"
     ],
     "description": "Hinrigh, Nobunaga and the defending Heil-Ly members are technically together inside the same hideout sequence, moving from the tiled processing area into the equipment-heavy laundry and communal spaces. Morena is discussed but not physically shown in their confrontation and is therefore not added to that co-presence set."
   },
@@ -2475,11 +2475,12 @@
     "timeline": [
       {
         "eventId": "day10-transmitter-triangulation",
-        "event": "Nobunaga, Phinks and Feitan triangulate Hinrigh's transmitter from a Tier 3 public passage",
+        "event": "The Spiders check the signal on Tier 3, then confirm the hideout is on Tier 2 by descending to Tier 4",
         "storyDate": "Soon after the expulsion; no clock shown",
         "charactersInvolved": ["nobunaga-hazama", "phinks-magcub", "feitan-portor"],
         "location": "Black Whale 1 - Tier 3 - Commercial/public passage",
-        "locationId": "tier-3"
+        "locationId": "tier-3",
+        "movement": "Tier 3 → Tier 4"
       },
       {
         "eventId": "day10-justice-room1010-conference",
@@ -2524,7 +2525,8 @@
     "timeline": [
       {
         "event": "Longhi offers Kurapika a binding alliance",
-        "charactersInvolved": ["kurapika", "longhi"]
+        "charactersInvolved": ["kurapika", "longhi", "bill"],
+        "storyDate": "Day 10 · Tuesday · 11:45"
       }
     ],
     "description": "Longhi reveals Moonlight Act, her connection to Beyond and the plan to identify which prince may be his child."
@@ -2537,7 +2539,8 @@
     "timeline": [
       {
         "event": "Kacho's posthumous letters are distributed",
-        "charactersInvolved": ["prince-fugetsu"]
+        "charactersInvolved": ["prince-fugetsu"],
+        "storyDate": "Day 11 · Wednesday"
       }
     ],
     "description": "Fugetsu visits the princes under Justice Ministry escort to deliver the messages prepared by Kacho."
@@ -2550,10 +2553,11 @@
     "timeline": [
       {
         "event": "Balsamilco begins the TSK-17 assassination plan",
-        "charactersInvolved": ["balsamilco-might"]
+        "charactersInvolved": ["balsamilco-might"],
+        "storyDate": "Day 11 · Wednesday · 06:45"
       }
     ],
-    "description": "Balsamilco enters the Justice Bureau intending to infect Halkenburg during questioning, as Kacho's letter reveals Unma is Halkenburg's mother."
+    "description": "Balsamilco arrives at the courthouse on Tier 2 at 06:45 to use TSK-17 against Halkenburg. Halkenburg’s supporters are waiting for him."
   },
   {
     "id": "ch-404",
@@ -2565,28 +2569,34 @@
         "event": "Kurapika models the cumulative conjuration in Zhang Lei's coins",
         "storyDate": "Day 11 · Wednesday",
         "charactersInvolved": ["kurapika", "prince-zhanglei"],
-        "location": "Tier 1 - Room 1014"
+        "location": "Tier 1 - Room 1003"
       },
       {
         "event": "Halkenburg forces a mind swap into Balsamilco's body",
         "storyDate": "≈ Day 11",
         "charactersInvolved": ["prince-halkenburg", "balsamilco-might"],
-        "location": "Tier 1 - Room 1001"
+        "location": "Tier 2 - Justice Ministry courthouse"
+      },
+      {
+        "event": "Halkenburg's first body dies",
+        "storyDate": "Day 12 · Thursday · early morning",
+        "charactersInvolved": ["prince-halkenburg"],
+        "location": "Tier 3 - Central Hospital"
       },
       {
         "event": "Benjamin prepares Halkenburg's funeral procession",
-        "storyDate": "Day 11 · Wednesday · 12:00",
-        "charactersInvolved": ["prince-benjamin", "prince-halkenburg"],
+        "storyDate": "Day 12 · Thursday · morning",
+        "charactersInvolved": ["prince-benjamin"],
         "location": "Tier 1 - Room 1001"
       }
     ],
-    "location": "Tier 1",
+    "location": "Tiers 1 to 3",
     "keyEvents": [
       "Zhang Lei's coins are read as an ability handed out without training",
       "Halkenburg is shown to swap minds by force",
       "The second Nen class is set for Thursday morning"
     ],
-    "description": "Kurapika works out that Zhang Lei's coins carry a cumulative conjuration: held long enough, they would give their owners working abilities with no training at all. In the other camp Halkenburg's power is revealed for what it is — a forced mind swap, already used on Balsamilco, with only one of the two minds awake at a time and priority to the side staking its life. He means to die in Balsamilco's body and keep the ten hours that follow."
+    "description": "Kurapika examines Zhang Lei’s coins. Halkenburg explains the swap at the courthouse and plans to use a sleeping pill to delay Balsamilco’s return. His original body dies in hospital early on Day 12, before the procession."
   },
   {
     "id": "ch-405",
@@ -2603,12 +2613,12 @@
       {
         "event": "Bonolenov, wearing Hisoka, meets the real one",
         "storyDate": "≈ Day 12",
-        "charactersInvolved": ["bonolenov-ndongo", "hisoka", "chrollo-lucilfer"],
+        "charactersInvolved": ["bonolenov-ndongo", "hisoka"],
         "location": "Tier 1 - VIP Casino"
       },
       {
         "event": "Bonolenov kills Lynch Fullbokko and works Zakuro upward through the tiers",
-        "storyDate": "≈ Day 12",
+        "storyDate": "Earlier in the voyage",
         "charactersInvolved": ["bonolenov-ndongo", "lynch-fullbokko", "zakuro-custard"],
         "location": "Tier 4"
       },
@@ -2621,8 +2631,8 @@
       {
         "event": "Morena's people prepare to work Halkenburg's funeral",
         "storyDate": "≈ Day 12",
-        "charactersInvolved": ["morena-prudo", "dogman", "borksen"],
-        "location": "Tier 4"
+        "charactersInvolved": ["morena-prudo", "dogman", "sodom"],
+        "location": "Heil-Ly Secret Hideout"
       }
     ],
     "location": "Tiers 1 to 5",
@@ -2640,12 +2650,6 @@
     "title": "Regalia",
     "timeline": [
       {
-        "event": "Halkenburg's first body dies",
-        "storyDate": "≈ Day 12",
-        "charactersInvolved": ["prince-halkenburg"],
-        "location": "Tier 3 - Central Hospital"
-      },
-      {
         "event": "Tajao guides the Spiders through the lower decks",
         "storyDate": "≈ Day 12",
         "charactersInvolved": ["tajao", "nobunaga-hazama"],
@@ -2656,6 +2660,12 @@
         "storyDate": "≈ Day 12",
         "charactersInvolved": ["hinrigh-biganduffno", "lynch-fullbokko"],
         "location": "Tier 4"
+      },
+      {
+        "event": "Chrollo searches the funeral procession",
+        "storyDate": "≈ Day 12",
+        "charactersInvolved": ["chrollo-lucilfer"],
+        "location": "Tier 3"
       },
       {
         "event": "Chrollo names the three Kakin regalia as his target",
@@ -2678,6 +2688,12 @@
     "publicationOrder": 407,
     "title": "Negotiation",
     "timeline": [
+      {
+        "event": "Borksen’s friends report her missing",
+        "storyDate": "Day 12 · Thursday · 13:00",
+        "charactersInvolved": ["otocin"],
+        "location": "Tier 3"
+      },
       {
         "event": "Morena begins her negotiation game with Borksen",
         "charactersInvolved": ["morena-prudo", "borksen"]
@@ -2754,7 +2770,7 @@
     "title": "Negotiation: Part 4",
     "timeline": [
       {
-        "event": "Borksen accepts Morena's offer",
+        "event": "Borksen answers Yes under manipulation",
         "storyDate": "Day 12 · Thursday",
         "charactersInvolved": [
           "morena-prudo",
@@ -2774,18 +2790,18 @@
       },
       {
         "event": "Benjamin reaches the Justice Bureau",
-        "storyDate": "Day 12 · Thursday",
+        "storyDate": "≈ Day 12 · 14:55",
         "charactersInvolved": ["prince-benjamin", "mizaistom-nana", "botobai-gigante", "kaiser"],
         "location": "Black Whale 1 - Tier 2 - Ministry of Justice"
       }
     ],
     "location": "Black Whale 1 - Tiers 2 and 3",
     "keyEvents": [
-      "Borksen chooses Yes and joins Heil-Ly",
+      "Cheating restricts Borksen’s final choice to Yes or No",
       "Room 3101 is confirmed as a teleportation trap, not the hideout itself",
       "Benjamin begins turning the Justice Bureau into his command centre"
     ],
-    "description": "Borksen accepts Morena's offer in the Heil-Ly game room. On Tier 3, soldiers disappear through the room 3101 trap while other soldiers uncover the adjoining false wall. Benjamin then reaches the Ministry of Justice on Tier 2 and confronts Mizaistom, Botobai and Kaiser."
+    "description": "Morena explains how cheating restricted Borksen’s choice. Three soldiers vanish in room 3101. Benjamin reaches the Justice Bureau about forty minutes after martial law was declared."
   },
   {
     "id": "ch-411",
@@ -2820,7 +2836,7 @@
       },
       {
         "event": "Kurapika opens the second Nen class",
-        "storyDate": "Day 12 · Thursday",
+        "storyDate": "Day 12 · Thursday · 09:00",
         "charactersInvolved": [
           "kurapika",
           "sakata",
@@ -2897,7 +2913,7 @@
       },
       {
         "event": "Oito reveals that the baby is not Woble",
-        "storyDate": "Day 12 · Thursday",
+        "storyDate": "≈ Day 10",
         "charactersInvolved": [
           "kurapika",
           "queen-oito",
@@ -2921,7 +2937,7 @@
       "The real Woble's position remains unknown",
       "Cleapatro visits Beyond under Zodiac surveillance"
     ],
-    "description": "Kurapika postpones the class after the participants challenge his disclosure. In the bedroom of room 1014, Oito confirms that the boy aboard is her nephew and that she does not know the real Woble's location. Elsewhere on Tier 1, Cleapatro visits Beyond's cell while Kanzai and Saiyu maintain surveillance."
+    "description": "Kurapika pauses the second class until 10:00. A flashback shows Oito admitting the substitution about two days earlier. Cleapatro visits Beyond under guard."
   },
   {
     "id": "ch-413",
@@ -2931,7 +2947,7 @@
     "timeline": [
       {
         "event": "Nasubi sees Halkenburg's flame unlit at the burial",
-        "storyDate": "≈ Day 12",
+        "storyDate": "≈ Day 12 · 13:45",
         "charactersInvolved": ["nasubi-hui-guo-rou", "nugui", "prince-halkenburg"],
         "location": "Tier 1 - Princes' Burial Chamber"
       },
@@ -3041,13 +3057,13 @@
     "timeline": [
       {
         "event": "Kurapika and Oito prepare a message for the mainland",
-        "storyDate": "Day 12 · Thursday · 13:50",
+        "storyDate": "≈ Day 12 · 13:50",
         "charactersInvolved": ["kurapika", "queen-oito", "shimanu", "oito-nephew-fake-woble"],
         "location": "Black Whale 1 - Tier 1 - Room 1014"
       },
       {
         "event": "Kurapika gives the postcards to Babimyna for dispatch",
-        "storyDate": "Day 12 · Thursday · 13:50",
+        "storyDate": "≈ Day 12 · 13:50",
         "charactersInvolved": ["kurapika", "babimyna"],
         "location": "Black Whale 1 - Tier 1 - Room 1014"
       },
@@ -3107,7 +3123,7 @@
       },
       {
         "event": "Oito is confined to room 1014's bedroom",
-        "storyDate": "≈ Day 12",
+        "storyDate": "≈ Day 12 · 14:35",
         "charactersInvolved": [
           "queen-oito",
           "kurapika",
@@ -3125,7 +3141,7 @@
       "Ridge stops Kanjidol",
       "Oito is confined to the bedroom of room 1014"
     ],
-    "description": "At 13:50 Kurapika, Oito and Shimano prepare coded postcards in room 1014, then Babimyna hands them to the delivery network. After martial law is proclaimed, the chapter visits Camilla's detention room and rooms 1003, 1004, 1005, 1006, 1007, 1011, 1013 and 1014 separately. The Furykov and Beyond material occurs before the voyage and is excluded from the Black Whale chapter timeline."
+    "description": "The postcards are prepared about 25 minutes before martial law. Twenty minutes after the proclamation, Babimyna delivers the order confining Oito. The opening scene with Furykov and Beyond predates the voyage."
   },
   {
     "id": "ch-416",
@@ -3191,7 +3207,7 @@
     "date": "2026-08-09",
     "timeline": [
       {
-        "event": "Benjamin stages Tserriednich's execution and detains his guards",
+        "event": "Benjamin believes he has executed Tserriednich and detains his guards",
         "storyDate": "Day 12 · Thursday · after 14:15",
         "charactersInvolved": ["prince-benjamin", "prince-tserriednich", "salkov", "danjin"],
         "location": "Black Whale 1 - Tier 1 - Room 1004"
@@ -3221,7 +3237,7 @@
         "location": "Black Whale 1 - Tier 1 - VVIP Living Quarters"
       },
       {
-        "event": "Benjamin seizes the Justice Bureau and invokes emergency law",
+        "event": "Benjamin plans to use the emergency succession law",
         "storyDate": "Day 12 · Thursday · after 14:15",
         "charactersInvolved": ["prince-benjamin", "balsamilco-might", "coventoba"],
         "location": "Black Whale 1 - Ministry of Justice"
@@ -3236,7 +3252,7 @@
       "Benjamin orders the Justice Bureau converted into his military headquarters",
       "Bohemian Rhapsody reveals Benjamin's post-mortem succession plan"
     ],
-    "description": "Benjamin treats Tserriednich's apparent death as an extrajudicial execution and sends Salkov and Danjin to the Justice Bureau. Back in room 1001, he secretly exposes Tubeppa and Tyson to TSK-17 while presenting martial law as protection against a stolen biological weapon. He then tightens military control across the ship and invokes Kakin's emergency law: if every prince faces inevitable death, Nasubi may name a new line of succession. Benjamin plans to eliminate or infect the remaining princes, have his child named heir, and survive after death through Bohemian Rhapsody, the Guardian Spirit Beast that will merge with his Nen and pass between his blood relatives."
+    "description": "Benjamin believes he has killed Tserriednich. He exposes Tubeppa and Tyson to TSK-17 and seeks military control of the Justice Bureau. He hopes the emergency succession law will allow Nasubi to name his child as heir."
   },
   {
     "id": "ch-418",
@@ -3271,7 +3287,7 @@
         "location": "Black Whale 1 - Tier 1 - Room 1004"
       },
       {
-        "event": "Tserriednich leaves room 1004 through Route A",
+        "event": "Tserriednich leaves room 1004 and heads for Route A",
         "storyDate": "Day 12 · Thursday · after 14:15",
         "charactersInvolved": ["prince-tserriednich", "theta", "salkov"],
         "location": "Black Whale 1 - Tier 1 - Room 1004 / Route A"
@@ -3354,7 +3370,7 @@
         "location": "Black Whale 1 - Tier 1 - VIP Casino"
       },
       {
-        "event": "Hisoka kills the patrols while Tserriednich escapes the predicted death",
+        "event": "Tserriednich evades the death he foresees against Hisoka",
         "storyDate": "≈ Day 12",
         "charactersInvolved": ["prince-tserriednich", "hisoka"],
         "location": "Black Whale 1 - Tier 1 - VIP Casino"
@@ -3368,12 +3384,12 @@
     ],
     "location": "Black Whale 1 - Tier 1 - VIP Casino and Exterior Main Deck",
     "keyEvents": [
-      "Hisoka is confirmed to have remained in the Tier 1 casino since chapter 405",
-      "Hisoka's massacre of the casino patrols is discovered",
+      "Tserriednich finds Hisoka at a gaming machine in the Tier 1 casino",
+      "Tserriednich suspects Hisoka killed the patrols",
       "Laplace's Devil lets Tserriednich survive a lethal encounter and feed Hisoka a false corpse",
       "Tserriednich follows the bodies to the emergency room, descends the spiral stair and reaches the exterior deck",
       "The exterior deck is occupied by soldiers and the connecting bridges are gone"
     ],
-    "description": "The casino is empty except for dead royal patrols and Hisoka at a gaming machine. Tserriednich tests Laplace's Devil against him, sees a predicted death and survives while Hisoka attacks an illusion. He then follows the bodies to the emergency room, descends the spiral stair and reaches the exterior main deck, where soldiers and the missing bridges stop his escape and leave him with one deliberate use of the ability."
+    "description": "Tserriednich finds dead soldiers and encounters Hisoka at a gaming machine. He avoids the lethal attack he foresees and suspects Hisoka killed the patrols. The emergency staircase leads to the exterior deck, where soldiers block his escape."
   }
 ]

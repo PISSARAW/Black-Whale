@@ -6,8 +6,9 @@ import {
   type NenCatalogue,
 } from '@black-whale/world-model'
 import { readDataFile } from './data-files'
-import { visibleObservations, type PositionCatalogue } from './worldObservations'
-import { linkedScenes, stages, withStages } from './positionStages'
+import { type PositionCatalogue } from './worldObservations'
+import { synchronizedPositions } from './synchronizedPositions'
+import { linkedScenes, stages } from './positionStages'
 import links from './positionScenes.json'
 
 const events = await readDataFile<PositionCatalogue['events']>('events/events.json')
@@ -24,14 +25,16 @@ function snapshot(limit: number) {
     revealedThroughChapter: limit,
   })
   const transits = nenTransits({ chapters, abilities }, limit)
-  const index = visibleObservations({ events, chapters, characters, transits }, clock)
-  const timeline = withStages(clock, index)
+  const { index, timeline } = synchronizedPositions(
+    { events, chapters, characters, transits },
+    clock,
+  )
   return (person: string, ref: string) => {
-    const [chapter, sequence, stage] = ref.split('.').map(Number)
-    const id = events.find((e) => e.chapter === chapter && e.sequence === sequence)!.id
-    const target = timeline.moments.find(
-      (m) => m.eventId === (stage === undefined ? id : id + '#' + stage),
-    )!
+    const [chapter, sequence] = ref.split('.').map(Number)
+    const id = ref.includes(':')
+      ? ref
+      : events.find((e) => e.chapter === chapter && e.sequence === sequence)!.id
+    const target = timeline.moments.find((m) => m.eventId === id)!
     return positionAt({ ...timeline, target }, index.get(person) ?? [])
   }
 }
@@ -60,32 +63,74 @@ describe('voyage positions by physical body', () => {
       }
     }
   })
+  it('covers the entire dated catalogue with valid people, places and independent time bounds', () => {
+    const clock = buildWorldTimeline(events, {
+      targetEventId: events[0]!.id,
+      revealedThroughChapter: 420,
+    })
+    const { frames, timeline } = synchronizedPositions({ events, chapters, characters }, clock)
+    const covered = new Set<string>()
+    for (const f of frames.values()) {
+      for (const s of f.scenes) {
+        covered.add(s.id)
+        if (f.moment.eventId.startsWith('phase:')) continue
+        const start = (s.day! - 1) * 24 - 12
+        expect(f.moment.time, s.id).toMatchObject({
+          earliest: start + s.lo / 3600,
+          latest: start + s.hi / 3600,
+        })
+      }
+      for (const step of f.steps) {
+        if (step.place) expect(places.has(step.place), step.place).toBe(true)
+        for (const id of step.people) expect(people.has(id), id).toBe(true)
+      }
+    }
+    expect(covered.size).toBe(250)
+    expect(people.size).toBe(225)
+    expect(
+      timeline.moments.filter((m) => m.time).every((m) => ![396, 397].includes(m.chapter)),
+    ).toBe(true)
+  })
+  it('keeps a deduction distinct from a sighting and a hypothesis', () => {
+    const at = snapshot(420)
+    expect(at('prince-camilla', 'scene:373.0')).toMatchObject({
+      status: 'PROBABLE',
+      method: 'explicit',
+      locationId: 'tier-1-royal-residential-sector-room-1002',
+    })
+    expect(at('melody', 'scene:381.1').status).toBe('POSSIBLE')
+    expect(at('melody', 'phase:381.0-0').locationId).toContain('1010')
+    expect(at('prince-fugetsu', 'phase:381.0-0').status).not.toBe('CONFIRMED')
+    expect(at('prince-tserriednich', 'phase:420.3-0').locationId).toBe('tier-1')
+  })
   it('keeps the corridor apart from the two suites in 373', () => {
     const at = snapshot(373)
     expect(
-      ['373.1.0', '373.1', '373.2'].map((ref) => at('prince-camilla', ref).locationId),
+      ['phase:373.0-0', 'phase:373.2-0', '373.2'].map(
+        (ref) => at('prince-camilla', ref).locationId,
+      ),
     ).toEqual([
       'tier-1-royal-residential-sector-room-1002',
       'tier-1-royal-residential-sector',
       'tier-1-royal-residential-sector-room-1001',
     ])
-    expect(at('musse', '373.2').locationId).not.toContain('room-1001')
+    expect(at('musse', '373.2').locationId).toBeNull()
   })
   it('dates the alarm, not the arrival, and never brings Kacho’s body back', () => {
     const at = snapshot(420)
     expect(at('prince-fugetsu', '374.2').locationId).toContain('1011')
-    expect(at('prince-fugetsu', '374.2.0').locationId).toContain('1010')
-    expect(at('prince-kacho', '383.3.0').locationId).toBeNull()
-    expect(at('prince-fugetsu', '383.3.0').locationId).toBe('black-whale-1')
+    expect(at('prince-fugetsu', 'scene:374.3').locationId).toContain('1010')
+    expect(at('prince-kacho', '383.3').locationId).toBeNull()
+    expect(at('prince-fugetsu', '383.3').locationId).toBe('black-whale-1')
   })
   it('protects the floor of the hideout until triangulation', () => {
     const early = snapshot(399),
       later = snapshot(400)
-    for (const ref of ['398.1.0', '399.1']) {
+    for (const ref of ['scene:398.2', '399.1']) {
       expect(early('hinrigh-biganduffno', ref).locationId).toBeNull()
       expect(later('hinrigh-biganduffno', ref).locationId).toBe('tier-2-heilly-secret-hideout')
     }
-    expect(later('hinrigh-biganduffno', '399.1.0').locationId).toContain('3101')
+    expect(later('hinrigh-biganduffno', 'phase:399.1-0').locationId).toContain('3101')
   })
   it('keeps the two ends of the call and the original body separate', () => {
     const at = snapshot(420)

@@ -1,4 +1,5 @@
 import { rendezvous } from './rendezvous.mjs'
+import { writePositionFeed } from './position-feed.mjs'
 import { connections } from './connections.mjs'
 import { links } from './links.mjs'
 import { passages } from './passages.mjs'
@@ -493,3 +494,4 @@ console.log(
   list.filter((r) => r.tier !== '—').length,
   'niveaux',
 )
+writePositionFeed(list, edges)

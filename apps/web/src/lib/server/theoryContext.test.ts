@@ -19,12 +19,15 @@ describe('theory evidence', () => {
     expect(b.knowledge.every((k) => k.actorId === 'kurapika')).toBe(true)
     expect(a.states.some((s) => s.kind === 'possession' && s.sourceIds.length)).toBe(true)
     expect(result?.readerFacts.at(-1)?.eventId).toBe(result?.targetEventId)
-    expect(a.position).toMatchObject({ status: 'UNKNOWN', locationId: null })
+    expect(a.position).toMatchObject({
+      status: 'POSSIBLE',
+      locationId: 'tier-2-heilly-secret-hideout',
+    })
   })
-  it('distinguishes a sighting from a plausible stay and its historical trace', async () => {
+  it('distinguishes a sighting from a historical trace', async () => {
     const actors = ['furykov', 'loberry']
     const current = await theoryContext({ chapter: 369, actors })
-    expect(current?.characters.map((c) => c.position.status)).toEqual(['CONFIRMED', 'POSSIBLE'])
+    expect(current?.characters.map((c) => c.position.status)).toEqual(['CONFIRMED', 'LAST_KNOWN'])
     for (const actor of current!.characters) {
       expect(actor.position.locationId).toContain('room-1014')
       expect(actor.position.sourceIds.length).toBeGreaterThan(0)
@@ -66,6 +69,7 @@ it('resolves every voyage chapter with only visible citations', async () => {
     const dossier = await theoryContext({ chapter, actors: ['kurapika'] }, chapter)
     expect(dossier, 'chapter ' + chapter).toBeTruthy()
     const facts = dossier!.readerFacts
+    expect(facts.at(-1)?.eventId).toBe(dossier!.targetEventId)
     expect(facts.every((f) => f.chapter <= chapter)).toBe(true)
     const cited = new Set(facts.map((f) => f.eventId))
     for (const actor of dossier!.characters) {

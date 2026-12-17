@@ -77,7 +77,7 @@ describe('canon co-presence', () => {
     )
     expect(shot.map(({ chapter }) => chapter)).toEqual([385, 387])
     expect(new Set(shot.map(({ storyDate }) => storyDate))).toEqual(
-      new Set(['Day 8 · Sunday · shortly after 19:35']),
+      new Set(['Day 8 · Sunday · during the banquet']),
     )
   })
 

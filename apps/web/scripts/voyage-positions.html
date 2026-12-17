@@ -130,8 +130,9 @@
     <h1>Journal des positions</h1>
     <p>
       Reconstitution en ordre du voyage, révélations incluses jusqu’au chapitre 420. Les numéros
-      indiquent le chapitre et la séquence. Les étapes avant et après un repère n’en reprennent pas
-      l’heure.
+      indiquent le chapitre et la scène, à partir de zéro. Les étapes « avant » et « après »
+      précisent l’ordre des actions. Les horaires simulés sont indicatifs et ne servent jamais à
+      établir une présence.
     </p>
   </header>
   <main>
@@ -145,6 +146,12 @@
         </select></label
       >
       <label
+        >Jour<select id="day">
+          <option value="">Tous</option>
+        </select></label
+      >
+      <label>Heure de bord<input type="time" id="minute" /></label>
+      <label
         >Preuves<select id="status">
           <option value="active">Observations et indices</option>
           <option value="">Tous les résultats</option>
@@ -157,6 +164,10 @@
       >
       <button id="reset">Réinitialiser</button>
     </nav>
+    <p id="caution" hidden>
+      Le filtre affiche les scènes compatibles avec cet horaire. Une présence attestée dans une
+      scène à horaire incertain reste à confirmer pour la minute choisie.
+    </p>
     <details>
       <summary>Comment lire les résultats</summary>
       <p>
@@ -166,16 +177,15 @@
         datent pas la présence au moment de la publication.
       </p>
       <p>
-        Deux observations au même endroit ne garantissent pas une présence continue. Le modèle
-        propose un maintien probable entre deux observations proches ou possible après une seule,
-        dans une limite de cinq minutes. Le dernier lieu connu est historique.
+        Une position déduite repose sur des indices de lieu ou sur deux observations proches au même
+        endroit. Une position supposée repose sur un indice incertain ou prolonge une observation
+        isolée. Le maintien est limité à cinq minutes. Le dernier lieu connu reste historique.
       </p>
       <p>
-        Un changement montré correspond à un trajet décrit. Un changement déduit relie deux lieux
-        distincts sans fixer le trajet ni son heure. Les scènes isolées ont un lieu identifié sans
-        position certaine dans la chronologie. Ces scènes, les pistes de carte et les scènes à
-        recouper sont regroupées à la fin, hors chronologie. Un personnage cité dans une telle scène
-        peut se trouver ailleurs.
+        Un changement montré correspond à un déplacement décrit. Un changement déduit relie deux
+        lieux sans fixer le trajet ni son heure. Les pistes de carte sans horaire sont accessibles
+        sous « Supposée ». Les plages qui se chevauchent peuvent laisser l’ordre des scènes
+        incertain.
       </p>
       <p>
         Les heures encadrées sont des bornes. Les chapitres 396 et 397 racontent le passé de la
@@ -207,7 +217,7 @@
   </script>
   <script>
     const $ = (id) => document.getElementById(id),
-      { rows, names } = JSON.parse($('data').textContent)
+      { rows, names, windows } = JSON.parse($('data').textContent)
     const norm = (s) =>
       s
         .normalize('NFD')
@@ -220,6 +230,22 @@
     ])
       for (const v of [...new Set(rows.map((r) => r[n]))].filter(Boolean).sort())
         $(id).add(new Option(v, v))
+    const days = Math.max(
+      ...Object.values(windows).map(([lo, hi]) => Math.floor((hi ?? lo) / 86400) + 1),
+    )
+    for (let i = 1; i <= days; i++) $('day').add(new Option('J' + i, i))
+    function compatible(day, minute) {
+      if (!day && !minute) return null
+      const start = minute ? Number(minute.slice(0, 2)) * 3600 + Number(minute.slice(3)) * 60 : 0
+      const selected = new Set()
+      for (const [key, [lo, hi]] of Object.entries(windows)) {
+        for (let i = day || 1; i <= (day || days); i++) {
+          const from = (i - 1) * 86400 + start
+          if (lo < from + (minute ? 60 : 86400) && (hi === null || hi >= from)) selected.add(key)
+        }
+      }
+      return selected
+    }
     let results = [],
       start = 0
     function filter() {
@@ -227,20 +253,17 @@
         c = $('chapter').value,
         s = $('status').value,
         d = $('change').value
+      const matches = compatible(Number($('day').value), $('minute').value)
+      $('caution').hidden = !$('minute').value
       results = rows.filter(
         (r) =>
+          (!matches || matches.has(r[2])) &&
           (!c || r[0] === c) &&
           (!d || r[6] === d) &&
           (!s ||
             (s === 'active'
-              ? [
-                  'Attestée',
-                  'Scène isolée',
-                  'Probable',
-                  'Possible',
-                  'En transit',
-                  'Contradiction',
-                ].includes(r[4])
+              ? ['Attestée', 'Déduite', 'Supposée', 'En transit', 'Contradiction'].includes(r[4]) &&
+                !r[1].startsWith('Carte ·')
               : s === r[4])) &&
           (!q || norm((names[r[3]] || '') + ' ' + r[3]).includes(q)),
       )
@@ -253,10 +276,15 @@
       for (const r of results.slice(start, start + 100)) {
         const tr = body.insertRow()
         for (const [text, sub] of [
-          [r[1], r[2]],
+          [r[1], [r[2], r[9]].filter(Boolean).join(' · ')],
           [names[r[3]] || r[3]],
           [r[5]],
-          [r[4]],
+          [
+            r[4],
+            $('minute').value && windows[r[2]]?.[0] !== windows[r[2]]?.[1]
+              ? 'Heure non confirmée'
+              : '',
+          ],
           [r[6]],
           [r[7], r[8]],
         ]) {
@@ -299,6 +327,7 @@
     $('reset').onclick = () => {
       for (const el of document.querySelectorAll('select')) el.selectedIndex = 0
       $('person').value = ''
+      $('minute').value = ''
       filter()
     }
     filter()

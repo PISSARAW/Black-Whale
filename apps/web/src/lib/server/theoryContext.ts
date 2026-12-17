@@ -7,7 +7,7 @@ import {
 import { visiblePeople } from './warPeople'
 import { worldInformation } from './worldInformation'
 import { sourceData } from './worldScenes'
-import { visibleObservations } from './worldObservations'
+import { synchronizedPositions } from './synchronizedPositions'
 import { bodyEvidence } from './stateBody'
 import { socialEvidence } from './stateSocial'
 
@@ -56,8 +56,19 @@ export async function theoryContext({ chapter, actors }: TheoryQuery, cap?: numb
   const events = data.events.filter(sourced)
   const world = voyage(events, chapter)
   if (!world) return null
-  const { timeline, facts } = world
-  const observations = visibleObservations({ ...data, events }, timeline)
+  const sync = synchronizedPositions({ ...data, events }, world.timeline)
+  const target = sync.timeline.moments.findLast((m) => m.time)!
+  const timeline = { ...sync.timeline, target }
+  const originals = new Map(world.facts.map((f) => [f.eventId, f]))
+  const facts = sync.timeline.moments
+    .filter((m) => m.time)
+    .map(({ eventId, chapter, time }) => ({
+      eventId,
+      chapter,
+      time,
+      title: originals.get(eventId)?.title ?? 'Scene in chapter ' + chapter,
+      href: originals.get(eventId)?.href ?? '/chapters/' + chapter,
+    }))
   const allowed = new Set(facts.map((f) => f.eventId))
   const knowledge = await worldInformation('', chapter, allowed)
   const states = statesAt(
@@ -73,7 +84,7 @@ export async function theoryContext({ chapter, actors }: TheoryQuery, cap?: numb
     characters: ids.map((id) => ({
       id,
       name: visible.get(id)!,
-      position: positionAt(timeline, observations.get(id) ?? []),
+      position: positionAt(timeline, sync.index.get(id) ?? []),
       states: states.filter((s) => s.subjectId === id),
       knowledge: knowledge.filter((k) => k.actorId === id),
     })),

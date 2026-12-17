@@ -1077,3 +1077,42 @@ assert.match(elements.projection43.children[0].textContent, /incompatible/)
 assert(!find('12', '14:22', '', '', 'review43').includes('Ch. 416.3'))
 assert(find('12', '14:22', '', '', 'replay61').includes('Ch. 416.3'))
 console.log('43 scènes vérifiées, 31 intervalles resserrés, 3 minutes isolées et 40 scènes ouvertes.')
+
+const batch176 = catalogue.filter(r => r.refined)
+assert.equal(batch176.length, 176)
+const graph176 = runInNewContext('graph176', context)
+const results176 = new Map(graph176.clocks.map(([id,day,lo,hi])=>[id,{day,lo,hi}]))
+for (const [a,b,min,max=Infinity] of graph176.edges) {
+  const x = results176.get(a), y = results176.get(b)
+  assert.equal(x.day,y.day)
+  for(const t of [v=>v.lo,v=>v.hi,v=>Math.floor((v.lo+v.hi)/2)]){
+    const delay = t(y)-t(x)
+    assert(min<=delay && delay<=max,a+' → '+b)
+  }
+}
+for(const r of batch176){
+  const x=r.refined, w=r.review43??r.replay??r.model??r
+  assert(x.lo>=w.lo && x.hi<=w.hi && x.lo<=x.example && x.example<=x.hi,r.id)
+  assert(x.note.length>55,r.id)
+  assert.equal(x.gain,w.hi-w.lo-x.hi+x.lo,r.id)
+  elements.anchor176.value=r.id
+  elements.anchor176.onchange()
+  assert(elements.project176.children.some(c=>c.textContent.includes('(repère)')),r.id)
+}
+for(const [id,n] of Object.entries({review176:176,priority176:7,gain176:64,minute176:6,open176:170,wide176:4})){
+  elements[id].onclick()
+  assert.equal(elements.results.children.length,n,id)
+}
+assert.deepEqual([...find('','','','','minute176')].sort(),['369.5','376.1','376.3','376.5','385.1','387.1'].map(id=>'Ch. '+id))
+assert(!find('8','21:01','','','review176').includes('Ch. 385.1'))
+assert(find('8','21:00','','','review176').includes('Ch. 385.1'))
+assert(!find('2','14:59','','','priority176').includes('Ch. 373.0'))
+assert(find('2','15:00','','','priority176').includes('Ch. 373.0'))
+elements.anchor176.value='shot'
+elements.time176.value='15:01'
+elements.time176.oninput()
+assert(elements.project176.children.some(c=>c.textContent.includes('Camilla tire sur Benjamin')))
+elements.time176.value='13:00'
+elements.time176.oninput()
+assert.match(elements.project176.children[0].textContent,/incompatible/)
+console.log('176 fiches contrôlées, 7 priorités, 64 gains, 6 minutes conditionnelles et 4 fenêtres au-delà d’une heure.')

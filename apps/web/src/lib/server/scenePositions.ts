@@ -19,6 +19,7 @@ const places: Record<string, string | null> = {
   '373.1': room(1002),
   '375.0': room(1006),
   '380.13': 'tier-3',
+  '381.1': royal,
   '382.3': royal,
   '383.6': 'black-whale-1',
   '385.3': 'tier-1',
@@ -45,6 +46,7 @@ const inferred = new Set([
   '373.0',
   '373.1',
   '375.0',
+  '381.1',
   '382.3',
   '389.0',
   '389.1',
@@ -55,8 +57,9 @@ const inferred = new Set([
   '403.0',
   '417.5',
 ])
-const uncertain = new Set(['381.1', '405.4', '407.1', '408.0', '409.0', '409.1', '410.0'])
+const uncertain = new Set(['405.4', '407.1', '408.0', '409.0', '409.1', '410.0'])
 const only: Record<string, string[]> = {
+  '381.1': [fugetsu, 'kaiser'],
   '383.4': [fugetsu],
   '383.6': [fugetsu],
   '386.2': ['prince-halkenburg', 'shikaku'],
@@ -69,7 +72,7 @@ const only: Record<string, string[]> = {
 }
 const moves: Record<string, string[]> = {
   '359.4': ['kurapika', 'queen-oito', 'oito-nephew-fake-woble'],
-  '366.14': ['kurapika', 'queen-oito', 'oito-nephew-fake-woble'],
+  '366.14': ['sakata', 'hashito', 'kurapika', 'queen-oito', 'oito-nephew-fake-woble'],
   '373.2': [camilla],
   '374.3': [fugetsu],
   '377.2': ['chrollo-lucilfer', 'shizuku-murasaki', 'bonolenov-ndongo'],
@@ -129,10 +132,19 @@ export const extra: Record<string, Step[]> = {
   ],
   '381.0': [
     {
-      people: ['melody'],
+      people: ['melody', kacho, 'keeney'],
       place: room(1010),
-      detail: 'Melody reçoit l’appel en 1010',
+      detail: 'Appel à Melody en 1010, en présence de Kacho et Keeney · T. 37, p. 11–12',
       clock: 49440,
+    },
+  ],
+  '381.1': [
+    {
+      people: ['melody', kacho, 'kaiser'],
+      place: room(1010),
+      kind: 'deduction',
+      detail:
+        'Melody joue devant Kacho et Kaiser après la notification · T. 37, p. 14–15. Retour en 1010 déduit du décor et de la répétition.',
     },
   ],
   '399.1': [
@@ -180,8 +192,7 @@ export const extra: Record<string, Step[]> = {
 function present(s: ClockScene) {
   if (s.id === '388.1') return ['queen-oito', 'oito-nephew-fake-woble']
   const allowed = only[s.id] ?? s.only
-  const cast = s.id === '388.3' ? ['kurapika', 'bill', 'queen-oito'] : s.people
-  return cast.filter(
+  return s.people.filter(
     (id) => (!allowed || allowed.includes(id)) && !(id === kacho && s.chapter > 383),
   )
 }

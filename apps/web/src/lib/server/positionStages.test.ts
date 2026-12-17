@@ -9,6 +9,7 @@ import { readDataFile } from './data-files'
 import { type PositionCatalogue } from './worldObservations'
 import { synchronizedPositions } from './synchronizedPositions'
 import { linkedScenes, stages } from './positionStages'
+import { reviews } from './positionReview'
 import links from './positionScenes.json'
 
 const events = await readDataFile<PositionCatalogue['events']>('events/events.json')
@@ -98,10 +99,48 @@ describe('voyage positions by physical body', () => {
       method: 'explicit',
       locationId: 'tier-1-royal-residential-sector-room-1002',
     })
-    expect(at('melody', 'scene:381.1').status).toBe('POSSIBLE')
+    expect(at('melody', 'scene:381.1').status).toBe('LAST_KNOWN')
+    expect(at('kaiser', 'scene:381.1').status).toBe('PROBABLE')
+    expect(at('melody', 'phase:381.1-0').locationId).toContain('1010')
     expect(at('melody', 'phase:381.0-0').locationId).toContain('1010')
     expect(at('prince-fugetsu', 'phase:381.0-0').status).not.toBe('CONFIRMED')
     expect(at('prince-tserriednich', 'phase:420.3-0').locationId).toBe('tier-1')
+  })
+  it('replays the 119 original hypotheses and distinguishes the available sources', () => {
+    const base = buildWorldTimeline(events, {
+      targetEventId: events[0]!.id,
+      revealedThroughChapter: 420,
+    })
+    const transits = nenTransits({ chapters, abilities }, 420)
+    const { index, timeline, frames } = synchronizedPositions(
+      { events, chapters, characters, transits },
+      base,
+    )
+    const totals: Record<string, number> = {}
+    expect(reviews.size).toBe(119)
+    for (const key of reviews.keys()) {
+      const [ref, person] = key.split('/') as [string, string]
+      const target = [...frames.values()].find(
+        (f) => !f.moment.eventId.startsWith('phase:') && f.scenes[0]?.id === ref,
+      )!.moment
+      const result = positionAt({ ...timeline, target }, index.get(person) ?? [])
+      const k = (target.chapter <= 400 ? 'books-' : 'catalogue-') + result.status
+      totals[k] = (totals[k] ?? 0) + 1
+      if (person === 'sakata') expect(result.locationId).toContain('1014')
+      if (ref === '389.1') expect(result.sourceIds).toContain('388.3')
+    }
+    expect(totals).toEqual({
+      'books-CONFIRMED': 5,
+      'books-PROBABLE': 9,
+      'books-POSSIBLE': 39,
+      'books-LAST_KNOWN': 3,
+      'catalogue-PROBABLE': 13,
+      'catalogue-POSSIBLE': 50,
+    })
+  })
+  it('withholds the outcome of the fight until the second observation is available', () => {
+    expect(snapshot(414)('ridge', '414.2').status).toBe('POSSIBLE')
+    expect(snapshot(415)('ridge', '414.2').status).toBe('PROBABLE')
   })
   it('keeps the corridor apart from the two suites in 373', () => {
     const at = snapshot(373)

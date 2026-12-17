@@ -8,6 +8,8 @@ export interface PositionObservation {
   kind: 'sighting' | 'break' | 'hint' | 'deduction' | 'conflict'
   sourceId: string
   sourceIds?: readonly string[]
+  /** Cross-scene conclusion valid only at this target. Never seed subsequent persistence. */
+  supportedBy?: readonly string[]
   revealedAtChapter: number
 }
 
@@ -29,7 +31,7 @@ function result(
     method,
     locationId:
       status === 'UNKNOWN' || status === 'CONFLICT' ? null : (evidence[0]?.locationId ?? null),
-    eventIds: evidence.map((item) => item.eventId),
+    eventIds: [...new Set(evidence.flatMap((item) => [item.eventId, ...(item.supportedBy ?? [])]))],
     sourceIds: [...new Set(evidence.flatMap((item) => [item.sourceId, ...(item.sourceIds ?? [])]))],
   }
 }
@@ -112,7 +114,11 @@ function visibleObservations(
 ) {
   const ids = new Set(timeline.moments.map((moment) => moment.eventId))
   const visible = observations.filter(
-    (item) => ids.has(item.eventId) && item.revealedAtChapter <= timeline.revealedThroughChapter,
+    (item) =>
+      ids.has(item.eventId) &&
+      item.revealedAtChapter <= timeline.revealedThroughChapter &&
+      (!item.supportedBy ||
+        (item.eventId === timeline.target.eventId && item.supportedBy.every((id) => ids.has(id)))),
   )
   return new Map(resolveObservations(visible).map((item) => [item.eventId, item]))
 }

@@ -1,3 +1,4 @@
+import { applyReviews } from './positionReview'
 import type { WorldMoment, WorldTimeline, PositionObservation } from '@black-whale/world-model'
 import { visibleObservations, type PositionCatalogue } from './worldObservations'
 import { readableEvent } from './eventReveals'
@@ -199,6 +200,7 @@ function observations(data: PositionCatalogue, base: WorldTimeline, frames: Map<
     )
   }
   for (const f of frames.values()) addScene(index, f, base.revealedThroughChapter)
+  applyReviews(frames, index)
   return index
 }
 export function synchronizedPositions(data: PositionCatalogue, base: WorldTimeline) {

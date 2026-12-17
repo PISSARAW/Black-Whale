@@ -1,3 +1,4 @@
+import { review43, edges43 } from './review43.mjs'
 import { replay61 } from './replay61.mjs'
 import { nextChapters } from './next-chapters.mjs'
 import { fourth12 } from './fourth12.mjs'
@@ -523,6 +524,7 @@ third12(rows)
 fourth12(rows)
 nextChapters(rows, edges)
 replay61(rows)
+review43(rows)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,
@@ -535,7 +537,10 @@ const out = new URL('../../output/chronologie/', import.meta.url)
 mkdirSync(out, { recursive: true })
 writeFileSync(
   new URL('index.html', out),
-  read('view.html').replace('/*LINKED_TIMES*/', () => linkedTimes.toString()).replace('/*DATA*/', () => JSON.stringify(list).replaceAll('<', '\\u003c')),
+  read('view.html')
+    .replace('/*PROPAGATE43*/', () => propagate.toString())
+    .replace('/*EDGES43*/', () => JSON.stringify(edges43))
+    .replace('/*LINKED_TIMES*/', () => linkedTimes.toString()).replace('/*DATA*/', () => JSON.stringify(list).replaceAll('<', '\\u003c')),
 )
 console.log(
   list.length,

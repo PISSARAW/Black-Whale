@@ -1,3 +1,4 @@
+import { edges43 } from './review43.mjs'
 import { replayEdges } from './replay61.mjs'
 import './build.mjs'
 import { readFileSync } from 'node:fs'
@@ -1018,3 +1019,42 @@ assert(!find('12','15:13','','','replay61').includes('Ch. 420.3'))
 elements.simulate.checked = false
 assert(find('12','14:26','','','replay61').includes('Ch. 416.3'))
 console.log('61 horaires croisés, 23 fenêtres réduites et exemples compatibles.')
+
+const review43 = next.filter((r) => r.review43)
+assert.equal(review43.length, 43)
+const clock43 = new Map(next.map(({ id, day, replay: { lo, hi } }) => [id, { day, lo, hi, why: '' }]))
+propagate(clock43, edges43)
+for (const r of review43) {
+  const { lo, hi, example, note } = r.review43
+  assert(note.length > 60 && r.replay.lo <= lo && hi <= r.replay.hi, r.id)
+  assert.equal(example, Math.floor((lo + hi) / 2))
+  assert.equal(clock43.get(r.id).lo, lo)
+  assert.equal(clock43.get(r.id).hi, hi)
+}
+assert.equal(review43.filter(({ replay: a, review43: b }) => b.hi - b.lo < a.hi - a.lo).length, 31)
+for (const [a, b, low, high = Infinity] of edges43) {
+  const mid = (id) => Math.floor((clock43.get(id).lo + clock43.get(id).hi) / 2)
+  assert(mid(b) - mid(a) >= low && mid(b) - mid(a) <= high, a + ' / ' + b)
+}
+for (const [filter, count] of [['review43', 43], ['minute43', 3], ['open43', 40]]) {
+  elements[filter].onclick()
+  assert.equal(elements.results.children.length, count)
+}
+for (const [id, time] of [['414.3', '13:49'], ['414.1', '14:10'], ['415.5', '14:15']]) {
+  assert(find('12', time, '', '1', 'minute43').includes('Ch. ' + id))
+}
+for (const r of review43) {
+  elements.anchor43.value = r.id
+  elements.anchor43.onchange()
+  assert(elements.projection43.children.some((c) => c.textContent.startsWith(r.id + ' · ')), r.id)
+}
+elements.anchor43.value = '416.3'
+elements.time43.value = '14:19'
+elements.time43.oninput()
+assert(elements.projection43.children.some((c) => c.textContent.startsWith('418.1 · 14:19 ·')))
+elements.time43.value = '14:22'
+elements.time43.oninput()
+assert.match(elements.projection43.children[0].textContent, /incompatible/)
+assert(!find('12', '14:22', '', '', 'review43').includes('Ch. 416.3'))
+assert(find('12', '14:22', '', '', 'replay61').includes('Ch. 416.3'))
+console.log('43 scènes vérifiées, 31 intervalles resserrés, 3 minutes isolées et 40 scènes ouvertes.')

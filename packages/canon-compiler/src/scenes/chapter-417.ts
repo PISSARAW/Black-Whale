@@ -11,7 +11,7 @@ export const CHAPTER_417: ChapterScenes = {
   ],
   scenes: [
     {
-      event: "Benjamin stages Tserriednich's execution and detains his guards",
+      event: 'Benjamin believes he has executed Tserriednich and detains his guards',
       location: 'tier-1-royal-residential-sector-room-1004',
       participants: [
         ['prince-benjamin', 'ACTIVE'],
@@ -56,7 +56,7 @@ export const CHAPTER_417: ChapterScenes = {
       })),
     },
     {
-      event: 'Benjamin seizes the Justice Bureau and invokes emergency law',
+      event: 'Benjamin plans to use the emergency succession law',
       location: 'tier-2-ministry-of-justice',
       participants: [
         ['prince-benjamin', 'ACTIVE'],

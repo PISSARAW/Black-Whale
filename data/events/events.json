@@ -204,19 +204,19 @@
     "chapter": 359,
     "chapterTitle": "Departure",
     "sequence": 3,
-    "title": "Woody is found dead",
+    "title": "Woody dies in room 1014",
     "summary": "Woody dies between 12:15 and 12:30, minutes after the Black Whale leaves port, and is found exsanguinated on the bathroom floor of room 1014. Kurapika reaches the bathroom shortly afterwards with Bill, Kurton, Sayird and two more of the detail.",
     "occurredAtLabel": "Day 1 · Sunday · 12:15-12:30",
-    "legacyTitles": [],
+    "legacyTitles": ["Woody is found dead"],
     "occursAfterTitle": "Ship Departs",
-    "note": "The ship sails at noon and Woody dies between 12:15 and 12:30, so the death belongs to the departure chapter, not to the eve: chapter 358 is before the ship exists as a place, and the on-ship rule in the backfill turns every event under 359 off-ship. Filed at 358 the death was dropped from the ship timeline entirely, and the bathroom-floor spot `localSpotAnchors` reserves for the body could never be reached. `occursAfterTitle` is what keeps it ordered after the departure: the event already held an ordinal from when it sat at 358.2, and curated ordinals are preserved.",
+    "note": "The interval dates the death. Kurapika and the guards find the body later.",
     "occurredAt": {
       "basis": "stated",
       "hours": 0.25,
       "hoursUntil": 0.5
     },
     "id": "ch-359-woody-is-found-dead",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-359"
@@ -228,11 +228,11 @@
     "chapterTitle": "Departure",
     "sequence": 4,
     "title": "The inaugural banquet gathers the royal family",
-    "summary": "Nasubi receives the royal family in the Tier 1 banquet hall for the first dinner of the crossing. Queen Oito attends with the child in her care.",
+    "summary": "Queen Oito attends the inaugural reception with the child in her care. She asks to leave the Tier 1 banquet hall early.",
     "legacyTitles": [],
-    "occursAfterTitle": "Woody is found dead",
+    "occursAfterTitle": "Woody dies in room 1014",
     "id": "ch-359-the-inaugural-banquet-gathers-the-royal-family",
-    "modifiedAt": "2026-12-06",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-359"
@@ -468,9 +468,9 @@
     "chapter": 368,
     "chapterTitle": "Foul Play",
     "sequence": 2,
-    "title": "Emperor Time runs out on Kurapika",
-    "summary": "Emperor Time has been held for nearly three hours by the time the team reaches Momoze. The count costs Kurapika about 450 days of his life and he collapses from it.",
-    "legacyTitles": [],
+    "title": "Kurapika collapses while Emperor Time remains active",
+    "summary": "Kurapika collapses after nearly three hours of Emperor Time. Those three hours alone cost him about 450 days of his life.",
+    "legacyTitles": ["Emperor Time runs out on Kurapika"],
     "occursAfterTitle": "Momoze is assassinated",
     "occurredAt": {
       "basis": "derived",
@@ -478,7 +478,7 @@
     },
     "occurredAtLabel": "≈ Day 1 · 21:00",
     "id": "ch-368-emperor-time-runs-out-on-kurapika",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-368"
@@ -492,9 +492,9 @@
     "title": "The Nen class is agreed and Tserriednich presses Theta",
     "summary": "Momoze's six guards are detained, and Hanzo and Biscuit read the killing as the work of an off-duty guard using a copy of himself. Kurapika sets the first lesson for the next day; most princes agree to send two guards each. In his own quarters Tserriednich asks Theta how long learning Nen actually takes, and the scene closes on blood.",
     "legacyTitles": [],
-    "occursAfterTitle": "Emperor Time runs out on Kurapika",
+    "occursAfterTitle": "Kurapika collapses while Emperor Time remains active",
     "id": "ch-368-the-nen-class-is-agreed-and-tserriednich-presses-theta",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-368"
@@ -508,14 +508,14 @@
     "title": "Kurapika wakes from a nine-hour black-out",
     "summary": "Bill tells Kurapika he was unconscious for about nine hours and that the others were told he was on a mission. Oito went down at almost the same moment, since she was holding the borrowed ability with him.",
     "legacyTitles": [],
-    "occursAfterTitle": "Emperor Time runs out on Kurapika",
+    "occursAfterTitle": "Kurapika collapses while Emperor Time remains active",
     "occurredAt": {
       "basis": "stated",
       "hours": 18
     },
     "occurredAtLabel": "Day 2 · Monday · 06:00",
     "id": "ch-369-kurapika-wakes-from-a-nine-hour-black-out",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-369"
@@ -527,7 +527,7 @@
     "chapterTitle": "Limits",
     "sequence": 2,
     "title": "The limits of Emperor Time are spelled out",
-    "summary": "Continuous use of Emperor Time is capped at three hours; past that the user blacks out for three times the time spent — nine hours here — and whoever shares the ability blacks out with him. Kurapika suspects the power of the stolen ability moves the allotted time.",
+    "summary": "Emperor Time has been active for twelve hours, including the nine hours Kurapika spent unconscious. Oito also collapsed. Kurapika suspects that the borrowed ability affects how long he can stay conscious.",
     "legacyTitles": [],
     "occursAfterTitle": "Kurapika wakes from a nine-hour black-out",
     "occurredAt": {
@@ -536,7 +536,7 @@
     },
     "occurredAtLabel": "Day 2 · Monday · 06:00",
     "id": "ch-369-the-limits-of-emperor-time-are-spelled-out",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-369"
@@ -798,17 +798,23 @@
     "summary": "Onior and Brocco decide to let the Phantom Troupe and Heil-Ly weaken each other while their families search for Hisoka.",
     "legacyTitles": [],
     "id": "ch-384-the-mafia-bosses-set-the-spiders-against-heil-ly",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-384"
       }
-    ]
+    ],
+    "occurredAt": {
+      "basis": "derived",
+      "day": 8
+    },
+    "occurredAtLabel": "≈ Day 8",
+    "occursAfterTitle": "Salé-salé is assassinated"
   },
   {
     "chapter": 380,
     "chapterTitle": "Alarm",
-    "sequence": 0,
+    "sequence": 3,
     "title": "A cutaway of the ship places everyone at ten in the morning",
     "summary": "A double-page section of the hull, captioned fourth day of the crossing, 10:00, puts a name to every post that matters below Tier 2. Third-class observation post: Illumi and Kalluto. Ordinary third-class cabins: Cashew. The Level 3 governmental and political zone — the body that enforces political law, the central police, the local section of the Royal Army — holds Mizaistom, Botobai, Piyon, Cluck and Ginta. The special medical zone, central hospital and general laboratory, holds Cheadle, Leorio and Gel. Luini sits in the Ei-I family office. Chrollo, Bonolenov and Shizuku are in the central passage; Feitan at the hangar entrance; Hinrigh in the Xi-Yu office; Machi in the ordinary fifth-class cabins; Franklin in the fifth-class central canteen; and Ken'i Wang, Nobunaga and Phinks in the Cha-R office.",
     "legacyTitles": [],
@@ -819,7 +825,7 @@
       "hours": 70
     },
     "id": "ch-380-a-cutaway-of-the-ship-places-everyone-at-ten-in-the-morning",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-380"
@@ -829,7 +835,7 @@
   {
     "chapter": 380,
     "chapterTitle": "Alarm",
-    "sequence": 1,
+    "sequence": 4,
     "title": "Fugetsu emerges alone on Tier 3",
     "summary": "An uncontrolled use of Magical Worm takes Fugetsu to Tier 3, where the Hunters place her under Justice protection.",
     "legacyTitles": ["Début du chapitre 380"],
@@ -839,7 +845,7 @@
     },
     "occurredAtLabel": "≈ Day 4",
     "id": "ch-380-fugetsu-emerges-alone-on-tier-3",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-380"
@@ -853,35 +859,35 @@
     "title": "Thirty-seven and a half hours out of port",
     "summary": "A caption over the sea gives the elapsed time since the ship put out: 37 h 30 min. Against the noon departure of chapter 359 that lands at 01:30 on the third day, in the small hours of the night after the first Nen class. The panels around it are quiet: the galley at work, Oito holding Woble in her room, and the Woble camp taking stock — Hanzo's disappearance inside Marayam's quarters is read as a defensive act of the thirteenth prince's Nen beast, keeping a line open to him is called essential, and the results are to be reported back.",
     "legacyTitles": [],
-    "occurredAtLabel": "Day 3 · Tuesday · 01:27",
+    "occurredAtLabel": "Day 3 · Tuesday · 01:30",
     "occurredAt": {
       "basis": "stated",
-      "hours": 37.45
+      "hours": 37.5
     },
     "id": "ch-374-thirty-seven-and-a-half-hours-out-of-port",
-    "modifiedAt": "2026-12-06",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-374"
       }
-    ]
+    ],
+    "occursAfterTitle": "Fugetsu's Magical Worm opens"
   },
   {
     "chapter": 374,
     "chapterTitle": "Ability",
     "sequence": 2,
     "title": "Fugetsu's Magical Worm opens",
-    "summary": "Fugetsu wakes in her bed — the clock beside her reads TUESDAY 01:27 AM, the only weekday the arc ever puts on the page — and a door rises out of her wall: the entrance of the Magic Warm ride she and Kacho played on as small children. It opens onto Kacho's room, where her sister is awake with her phone. Her Guardian Spirit Beast turns out to make passages rather than defend her.",
+    "summary": "Fugetsu's bedside clock reads Tuesday, 01:27. A door appears in the wall and opens a passage to Kacho’s room. It resembles the entrance to a ride the sisters knew as children.",
     "legacyTitles": [],
     "occurredAtLabel": "Day 3 · Tuesday · 01:27",
-    "occursAfterTitle": "Thirty-seven and a half hours out of port",
     "note": "The clock and the chapter's 37 h 30 min caption agree to within three minutes, which fixes both against the noon departure — and makes the sailing day a Sunday, the weekday the banquet hall's Sunday schedule already assumed.",
     "occurredAt": {
       "basis": "stated",
       "hours": 37.45
     },
     "id": "ch-374-fugetsu-s-magical-worm-opens",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-374"
@@ -943,15 +949,15 @@
     "chapterTitle": "Awakening",
     "sequence": 2,
     "title": "Salé-salé is assassinated",
-    "summary": "Yushohi kills Salé-salé with Stand by Me; the death is concealed and attributed publicly to illness.",
+    "summary": "Salé-salé dies in his bed in room 1008. The scene gives no exact time for his death.",
     "legacyTitles": [],
     "occurredAt": {
-      "basis": "stated",
-      "hours": 176
+      "basis": "derived",
+      "day": 8
     },
-    "occurredAtLabel": "Day 8 · Sunday · 20:00",
+    "occurredAtLabel": "≈ Day 8",
     "id": "ch-382-sale-sale-is-assassinated",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-382"
@@ -959,12 +965,32 @@
     ]
   },
   {
+    "chapter": 382,
+    "chapterTitle": "Awakening",
+    "sequence": 3,
+    "title": "The Sunday banquet begins",
+    "summary": "The royal family opens the banquet on the eighth evening of the voyage. The musical performances follow.",
+    "legacyTitles": [],
+    "occurredAt": {
+      "basis": "stated",
+      "hours": 176
+    },
+    "occurredAtLabel": "Day 8 · Sunday · 20:00",
+    "id": "ch-382-sunday-banquet-begins",
+    "modifiedAt": "2026-12-17",
+    "sources": [
+      {
+        "chapterId": "ch-382"
+      }
+    ],
+    "occursAfterTitle": "Theta begins the Zetsu drill"
+  },
+  {
     "chapter": 380,
     "chapterTitle": "Alarm",
-    "sequence": 2,
+    "sequence": 1,
     "title": "Mizaistom redistributes the Royal Army",
     "summary": "At a conference with Kakin military officials, Mizaistom argues the Tier 3 killings serve the Succession Contest rather than stress, and has the soldiers redistributed so that more stand on the third deck and below.",
-    "occursAfterTitle": "Fugetsu emerges alone on Tier 3",
     "legacyTitles": [],
     "occurredAt": {
       "basis": "derived",
@@ -972,7 +998,7 @@
     },
     "occurredAtLabel": "≈ Day 4",
     "id": "ch-380-mizaistom-redistributes-the-royal-army",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-380"
@@ -982,11 +1008,10 @@
   {
     "chapter": 380,
     "chapterTitle": "Alarm",
-    "sequence": 3,
+    "sequence": 2,
     "title": "The Cha-R show the Troupe their surveillance",
-    "summary": "The three Troupe members are taken into the family's headquarters on Tier 5 — the clan emblem framed between two doors, sofas around a low table, a monitor room next door from which the Cha-R record the places that matter to them on the deck, the reception room included. The footage of the theft is played back: the man walks the hangar guard away, moves too much for his face to be readable, tries the back door in his panic, finds it locked and leaves the way he came. There are cameras at the warehouse entrance only, and apart from the family's own comings and goings the tape shows nobody but the three of them. They ask for a list of every non-mafia passenger going back to the previous day, on the reading that the thief came to scout the place first.",
+    "summary": "Ken’i Wang shows Nobunaga and Phinks footage of a man leading the guard away. Only the warehouse entrance is monitored. The Spiders ask for the previous day’s visitor list.",
     "legacyTitles": [],
-    "occursAfterTitle": "Luini empties the Tier 5 warehouse guardpost",
     "note": "The Cha-R surveillance is what makes the lower decks legible at all: the Royal Army holds Tiers 1 and 2, and on Tier 5 it is a mafia family that keeps the cameras and the tapes.",
     "occurredAt": {
       "basis": "derived",
@@ -994,7 +1019,7 @@
     },
     "occurredAtLabel": "≈ Day 4",
     "id": "ch-380-the-cha-r-show-the-troupe-their-surveillance",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-380"
@@ -1040,18 +1065,39 @@
   {
     "chapter": 383,
     "chapterTitle": "Escape",
+    "sequence": 0,
+    "title": "Melody’s flute solo covers the twins’ escape",
+    "summary": "The announcer blames Salé-salé’s absence on ill health. Later in the programme, Kacho and Fugetsu slip away while Melody holds the audience’s attention for three minutes.",
+    "legacyTitles": [],
+    "occursAfterTitle": "The Sunday banquet begins",
+    "occurredAt": {
+      "basis": "stated",
+      "day": 8
+    },
+    "occurredAtLabel": "Day 8 · Sunday",
+    "id": "ch-383-melody-covers-the-twins-escape",
+    "modifiedAt": "2026-12-17",
+    "sources": [
+      {
+        "chapterId": "ch-383"
+      }
+    ]
+  },
+  {
+    "chapter": 383,
+    "chapterTitle": "Escape",
     "sequence": 1,
     "title": "Kacho and Fugetsu attempt to escape",
-    "summary": "The twins leave the Black Whale in a lifeboat, triggering the succession ceremony trap.",
+    "summary": "During Melody’s flute solo, Keeney helps the twins board a lifeboat. Spectral hands surround them as they leave the ship.",
     "occursOnBlackWhale": false,
     "legacyTitles": [],
     "occurredAt": {
       "basis": "stated",
-      "hours": 176
+      "day": 8
     },
-    "occurredAtLabel": "Day 8 · Sunday · 20:00",
+    "occurredAtLabel": "Day 8 · Sunday",
     "id": "ch-383-kacho-and-fugetsu-attempt-to-escape",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-383"
@@ -1067,12 +1113,12 @@
     "occursOnBlackWhale": false,
     "legacyTitles": [],
     "occurredAt": {
-      "basis": "derived",
+      "basis": "stated",
       "day": 8
     },
-    "occurredAtLabel": "≈ Day 8",
+    "occurredAtLabel": "Day 8 · Sunday",
     "id": "ch-383-kacho-dies-and-without-you-awakens",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-383"
@@ -1084,16 +1130,21 @@
     "chapterTitle": "Escape",
     "sequence": 3,
     "title": "Without You rejoins Fugetsu aboard the Black Whale",
-    "summary": "The post-mortem Nen construct bearing Kacho's appearance returns through Magical Worm and remains beside Fugetsu.",
+    "summary": "Fugetsu escapes through Magical Worm. Kacho’s Guardian Spirit Beast, Without You, takes Kacho’s appearance and stays with Fugetsu.",
     "occursOnBlackWhale": true,
     "legacyTitles": [],
     "id": "ch-383-without-you-rejoins-fugetsu-aboard-the-black-whale",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-383"
       }
-    ]
+    ],
+    "occurredAt": {
+      "basis": "stated",
+      "day": 8
+    },
+    "occurredAtLabel": "Day 8 · Sunday"
   },
   {
     "chapter": 392,
@@ -1144,9 +1195,9 @@
     "chapter": 398,
     "chapterTitle": "Search",
     "sequence": 1,
-    "title": "The Heil-Ly hideout is traced to Tier 2",
-    "summary": "Hinrigh plants a transmitter beyond the room 3101 trap, allowing the Phantom Troupe to locate Morena's true base.",
-    "legacyTitles": [],
+    "title": "Hinrigh carries a transmitter through the trap in room 3101",
+    "summary": "Hinrigh turns the transmitter into an oyster and swallows it. He crosses the threshold of room 3101 and Nobunaga follows him into the hideout.",
+    "legacyTitles": ["The Heil-Ly hideout is traced to Tier 2"],
     "events": [
       {
         "type": "ENVIRONMENT_ALTERED",
@@ -1160,7 +1211,7 @@
       }
     ],
     "id": "ch-398-the-heil-ly-hideout-is-traced-to-tier-2",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-398"
@@ -1175,27 +1226,34 @@
     "summary": "Fugetsu visits the princes under Justice Ministry escort to deliver the messages prepared by Kacho.",
     "legacyTitles": [],
     "id": "ch-402-kacho-s-posthumous-letters-are-distributed",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-402"
       }
-    ]
+    ],
+    "occurredAt": {
+      "basis": "stated",
+      "day": 11,
+      "source": "community"
+    },
+    "occurredAtLabel": "Day 11 · Wednesday"
   },
   {
     "chapter": 405,
     "chapterTitle": "Performance",
-    "sequence": 1,
-    "title": "Dogman abducts Borksen",
-    "summary": "Using Halkenburg's funeral procession as cover, Dogman identifies and abducts the Specialist sought by Morena.",
-    "legacyTitles": [],
+    "sequence": 2,
+    "title": "Dogman and Sodom prepare to search the funeral crowd",
+    "summary": "Morena wants a Specialist. Dogman will identify a target among the mourners and Sodom will handle the abduction.",
+    "legacyTitles": ["Dogman abducts Borksen"],
     "occurredAt": {
       "basis": "derived",
-      "hours": 264.5
+      "day": 12,
+      "source": "community"
     },
-    "occurredAtLabel": "≈ Day 12 · 12:30",
+    "occurredAtLabel": "≈ Day 12",
     "id": "ch-405-dogman-abducts-borksen",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-405"
@@ -1203,9 +1261,9 @@
     ]
   },
   {
-    "chapter": 405,
-    "chapterTitle": "Performance",
-    "sequence": 3,
+    "chapter": 406,
+    "chapterTitle": "Regalia",
+    "sequence": 2,
     "title": "Chrollo searches the funeral procession",
     "summary": "Chrollo uses Love Dial 6700 among Halkenburg's mourners and concludes that the target he needs is on an upper tier.",
     "legacyTitles": ["Début du chapitre 405"],
@@ -1214,18 +1272,18 @@
       "day": 12
     },
     "occurredAtLabel": "≈ Day 12",
-    "id": "ch-405-chrollo-searches-the-funeral-procession",
-    "modifiedAt": "2026-11-13",
+    "id": "ch-406-chrollo-searches-the-funeral-procession",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
-        "chapterId": "ch-405"
+        "chapterId": "ch-406"
       }
     ]
   },
   {
     "chapter": 405,
     "chapterTitle": "Performance",
-    "sequence": 2,
+    "sequence": 1,
     "title": "The real Hisoka appears at the Tier 1 casino",
     "summary": "Hisoka plays SQ-X while Bonolenov, still disguised as him, spots him and immediately changes form to avoid detection.",
     "legacyTitles": [],
@@ -1235,7 +1293,7 @@
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-405-the-real-hisoka-appears-at-the-tier-1-casino",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-405"
@@ -1243,29 +1301,31 @@
     ]
   },
   {
-    "chapter": 406,
-    "chapterTitle": "Regalia",
-    "sequence": 1,
+    "chapter": 404,
+    "chapterTitle": "Speculation",
+    "sequence": 2,
     "title": "Halkenburg's body dies",
-    "summary": "Halkenburg's original body dies while his consciousness continues operating from Balsamilco's body.",
+    "summary": "Halkenburg’s original body dies in the hospital on Tier 3 in the early hours of Day 12. His consciousness survives in Balsamilco’s body. The funeral procession is announced for later that day.",
     "legacyTitles": [],
     "occurredAt": {
       "basis": "derived",
-      "day": 12
+      "day": 12,
+      "source": "community"
     },
     "occurredAtLabel": "≈ Day 12",
-    "id": "ch-406-halkenburg-s-body-dies",
-    "modifiedAt": "2026-11-13",
+    "id": "ch-404-halkenburg-s-body-dies",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
-        "chapterId": "ch-406"
+        "chapterId": "ch-404"
       }
-    ]
+    ],
+    "occursAfterTitle": "Halkenburg takes Balsamilco's body"
   },
   {
     "chapter": 406,
     "chapterTitle": "Regalia",
-    "sequence": 2,
+    "sequence": 3,
     "title": "Chrollo targets the Kakin regalia",
     "summary": "Chrollo identifies the three royal treasures as the key to strengthening Skill Hunter before his next fight with Hisoka.",
     "legacyTitles": [],
@@ -1275,7 +1335,7 @@
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-406-chrollo-targets-the-kakin-regalia",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-406"
@@ -1285,7 +1345,7 @@
   {
     "chapter": 406,
     "chapterTitle": "Regalia",
-    "sequence": 3,
+    "sequence": 1,
     "title": "The Spiders find the waste route between the tiers",
     "summary": "Guided by Tajao through the lower decks, Nobunaga learns that the Heil-Ly hold the waste processing that runs between Tiers 4 and 5 — a way to move as disposal contractors and take targets off the ship one at a time. Elsewhere the Xi-Yu find Lynch Fullbokko with a broken neck, and Hinrigh reads the double deception: someone wearing Hisoka manipulated a woman already manipulated, to put Hisoka where he is not.",
     "legacyTitles": [],
@@ -1295,10 +1355,31 @@
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-406-the-spiders-find-the-waste-route-between-the-tiers",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-406"
+      }
+    ]
+  },
+  {
+    "chapter": 407,
+    "chapterTitle": "Negotiation",
+    "sequence": 0,
+    "title": "Borksen’s friends report her missing",
+    "summary": "At 13:00, Otocin and the others compare notes. They last heard from Borksen about half an hour earlier. The exact time of her abduction is unknown.",
+    "legacyTitles": [],
+    "occurredAt": {
+      "basis": "stated",
+      "hours": 265.0,
+      "source": "community"
+    },
+    "occurredAtLabel": "Day 12 · Thursday · 13:00",
+    "id": "ch-407-borksen-reported-missing",
+    "modifiedAt": "2026-12-17",
+    "sources": [
+      {
+        "chapterId": "ch-407"
       }
     ]
   },
@@ -1358,19 +1439,20 @@
     },
     "occurredAtLabel": "Day 12 · Thursday",
     "id": "ch-409-borksen-fulfills-a-condition-of-contagion",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-409"
       }
-    ]
+    ],
+    "occursAfterTitle": "Benjamin proclaims martial law"
   },
   {
     "chapter": 413,
     "chapterTitle": "Loyalty",
     "sequence": 2,
     "title": "Benjamin discovers the body swap and his infection",
-    "summary": "Benjamin realizes that Halkenburg controls Balsamilco and learns that he has been infected with TSK-17.",
+    "summary": "Benjamin identifies the symptoms of TSK-17 and confronts Furykov. Furykov explains how Unma coerced him into poisoning Benjamin. The earlier courthouse ambush targeted Halkenburg.",
     "legacyTitles": [],
     "occurredAt": {
       "basis": "derived",
@@ -1378,7 +1460,7 @@
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-413-benjamin-discovers-the-body-swap-and-his-infection",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-413"
@@ -1389,47 +1471,67 @@
     "chapter": 410,
     "chapterTitle": "Negotiation: Part 4",
     "sequence": 1,
-    "title": "Borksen accepts Morena's offer",
-    "summary": "Borksen deliberately chooses Yes and joins Heil-Ly, remaining at level zero until Contagion's final condition is met.",
-    "legacyTitles": [],
+    "title": "Borksen answers Yes under manipulation",
+    "summary": "Borksen’s cheating triggers Morena’s manipulation, limiting her final answer to Yes or No. She answers Yes and joins Heil-Ly at level zero. She still needs to witness a murder.",
+    "legacyTitles": ["Borksen accepts Morena's offer"],
     "id": "ch-410-borksen-accepts-morena-s-offer",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-410"
       }
-    ]
+    ],
+    "occurredAt": {
+      "basis": "stated",
+      "day": 12,
+      "source": "community"
+    },
+    "occurredAtLabel": "Day 12 · Thursday",
+    "occursAfterTitle": "Borksen fulfills a condition of Contagion"
   },
   {
     "chapter": 410,
     "chapterTitle": "Negotiation: Part 4",
     "sequence": 2,
     "title": "Three soldiers vanish in room 3101",
-    "summary": "Soldiers sent into room 3101 on Tier 3 do not come back out. A hidden passage into the neighbouring room marks the place as a Heil-Ly hideout.",
+    "summary": "Three soldiers disappear on entering room 3101. The soldiers outside discover a breach in the adjoining wall. The room is an entrance to the trap, while the hideout lies elsewhere.",
     "legacyTitles": [],
     "id": "ch-410-three-soldiers-vanish-in-room-3101",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-410"
       }
-    ]
+    ],
+    "occurredAt": {
+      "basis": "stated",
+      "day": 12,
+      "source": "community"
+    },
+    "occurredAtLabel": "Day 12 · Thursday",
+    "occursAfterTitle": "Borksen answers Yes under manipulation"
   },
   {
     "chapter": 410,
     "chapterTitle": "Negotiation: Part 4",
     "sequence": 3,
-    "title": "Benjamin presses the Justice Bureau for martial law",
-    "summary": "Benjamin calls the disappearances a biological-weapons attack mounted by rival princes and pushes Mizaistom, Botobai and Kaiser to place the government under his command. He has about nine and a half hours before the infection puts him under.",
-    "legacyTitles": [],
-    "occursAfterTitle": "Three soldiers vanish in room 3101",
+    "title": "Benjamin demands witnesses to his martial law declaration",
+    "summary": "About forty minutes after the declaration, Benjamin confronts Mizaistom, Botobai and Kaiser at the Justice Bureau. He wants them to attest that his use of special martial law is legitimate.",
+    "legacyTitles": ["Benjamin presses the Justice Bureau for martial law"],
+    "occursAfterTitle": "Onior's private bridge explains Zhang Lei's escape",
     "id": "ch-410-benjamin-presses-the-justice-bureau-for-martial-law",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-410"
       }
-    ]
+    ],
+    "occurredAt": {
+      "basis": "derived",
+      "hours": 266.9166666666667,
+      "source": "community"
+    },
+    "occurredAtLabel": "≈ Day 12 · 14:55"
   },
   {
     "chapter": 413,
@@ -1441,11 +1543,12 @@
     "occursAfterTitle": "Kurapika and Oito prepare a message for the mainland",
     "occurredAt": {
       "basis": "derived",
-      "hours": 266
+      "hours": 266,
+      "source": "community"
     },
     "occurredAtLabel": "≈ Day 12 · 14:00",
     "id": "ch-413-benjamin-s-soldiers-take-their-pre-martial-law-posts",
-    "modifiedAt": "2026-12-14",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-413"
@@ -1461,11 +1564,12 @@
     "legacyTitles": [],
     "occurredAt": {
       "basis": "derived",
-      "hours": 266.25
+      "hours": 266.25,
+      "source": "community"
     },
     "occurredAtLabel": "≈ Day 12 · 14:15",
     "id": "ch-413-benjamin-proclaims-martial-law",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-413"
@@ -1486,33 +1590,35 @@
     },
     "occurredAtLabel": "Day 12 · Thursday",
     "id": "ch-412-kurapika-postpones-the-second-nen-class",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-412"
       }
-    ]
+    ],
+    "occursAfterTitle": "Kurapika opens the second Nen class"
   },
   {
     "chapter": 412,
     "chapterTitle": "Question",
     "sequence": 2,
     "title": "Oito reveals that the baby is not Woble",
-    "summary": "Confronted by Kurapika and Bill, Oito admits that the child in room 1014 is her nephew; the real Woble remains missing.",
+    "summary": "In a flashback roughly two days before martial law, Oito tells Kurapika and Bill that the boy in room 1014 is her nephew. She does not know where the real Woble is.",
     "legacyTitles": [],
     "occurredAt": {
-      "basis": "stated",
-      "day": 12,
+      "basis": "derived",
+      "day": 10,
       "source": "community"
     },
-    "occurredAtLabel": "Day 12 · Thursday",
+    "occurredAtLabel": "≈ Day 10",
     "id": "ch-412-oito-reveals-that-the-baby-is-not-woble",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-412"
       }
-    ]
+    ],
+    "occursAfterTitle": "Longhi offers Kurapika a binding alliance"
   },
   {
     "chapter": 340,
@@ -1915,47 +2021,85 @@
   {
     "chapter": 385,
     "chapterTitle": "Warning",
-    "sequence": 1,
-    "title": "Theta shoots Tserriednich during Zetsu",
-    "summary": "At the printed Sunday 19:35 drill in room 1004, Theta uses the disappearance of the Guardian Spirit Beast during Zetsu to shoot Tserriednich. Chapter 387 revisits this same physical event through Parallel Future.",
+    "sequence": 0,
+    "title": "Theta begins the Zetsu drill",
+    "summary": "In room 1004, Theta asks Tserriednich to close his eyes and maintain Zetsu. The clock marks the start of the exercise.",
     "legacyTitles": [],
-    "id": "ch-385-theta-shoots-tserriednich-during-zetsu",
-    "modifiedAt": "2026-11-13",
+    "occurredAt": {
+      "basis": "stated",
+      "hours": 175.58333333333334
+    },
+    "occurredAtLabel": "Day 8 · Sunday · 19:35",
+    "id": "ch-385-theta-begins-zetsu-drill",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-385"
       }
-    ]
+    ],
+    "occursAfterTitle": "The mafia bosses set the Spiders against Heil-Ly"
+  },
+  {
+    "chapter": 385,
+    "chapterTitle": "Warning",
+    "sequence": 1,
+    "title": "Theta fires at Tserriednich during Zetsu",
+    "summary": "Theta fires when the Guardian Spirit Beast vanishes. She sees the prince fall, hears the flute and then finds him standing unharmed.",
+    "legacyTitles": ["Theta shoots Tserriednich during Zetsu"],
+    "id": "ch-385-theta-shoots-tserriednich-during-zetsu",
+    "modifiedAt": "2026-12-17",
+    "sources": [
+      {
+        "chapterId": "ch-385"
+      }
+    ],
+    "occurredAt": {
+      "basis": "stated",
+      "day": 8
+    },
+    "occurredAtLabel": "Day 8 · Sunday",
+    "occursAfterTitle": "Melody’s flute solo covers the twins’ escape"
   },
   {
     "chapter": 386,
     "chapterTitle": "Hypothesis",
     "sequence": 1,
     "title": "Shikaku's occupied body dies outside room 1007",
-    "summary": "After leaving Halkenburg's room 1009, Shikaku's body, occupied by Sumidori, shoots itself in the royal corridor outside Luzurus's suite.",
+    "summary": "Sumidori, in Shikaku’s body, leaves room 1009 and shoots himself outside Luzurus’s suite. The guards discuss the incident on Monday morning.",
     "legacyTitles": [],
     "id": "ch-386-shikaku-s-occupied-body-dies-outside-room-1007",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-386"
       }
-    ]
+    ],
+    "occurredAt": {
+      "basis": "derived",
+      "day": 9
+    },
+    "occurredAtLabel": "≈ Day 9"
   },
   {
     "chapter": 387,
     "chapterTitle": "Recreation",
     "sequence": 1,
     "title": "Tserriednich understands Parallel Future",
-    "summary": "The narrative returns to Sunday's 19:35 drill. Tserriednich determines that Zetsu grants him a ten-second vision whose predicted outcome remains visible to everyone else; this is the chapter 385 shooting replayed, not a second attempt.",
+    "summary": "The scene in room 1004 replays from Tserriednich’s perspective. He sees the next ten seconds and evades Theta’s shot while she still sees the outcome he foresaw.",
     "legacyTitles": [],
     "id": "ch-387-tserriednich-understands-parallel-future",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-387"
       }
-    ]
+    ],
+    "occurredAt": {
+      "basis": "stated",
+      "day": 8
+    },
+    "occurredAtLabel": "Day 8 · Sunday",
+    "occursAfterTitle": "Theta fires at Tserriednich during Zetsu"
   },
   {
     "chapter": 388,
@@ -2117,11 +2261,11 @@
     "chapter": 399,
     "chapterTitle": "Expulsion",
     "sequence": 1,
-    "title": "Hinrigh and Nobunaga enter the Heil-Ly hideout",
-    "summary": "The pair crosses the trapped rooms and confronts Morena's followers before Yokotani expels them through his legal ability.",
-    "legacyTitles": [],
+    "title": "Hinrigh hides the transmitter before leaving",
+    "summary": "Yokotani’s guards expel Nobunaga. Hinrigh hides the transmitter in the processing room and returns to room 3101.",
+    "legacyTitles": ["Hinrigh and Nobunaga enter the Heil-Ly hideout"],
     "id": "ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-399"
@@ -2133,10 +2277,10 @@
     "chapterTitle": "Secrecy",
     "sequence": 1,
     "title": "The Phantom Troupe confirms the hideout is on Tier 2",
-    "summary": "Phinks, Feitan and Nobunaga use Hinrigh's transmitter to establish that Morena's Nen space lies above Tier 3.",
+    "summary": "On Tier 3, the signal puts the hideout above or below the Spiders. Moving down to Tier 4 takes them farther from the transmitter, confirming that the hideout is on Tier 2.",
     "legacyTitles": [],
     "id": "ch-400-the-phantom-troupe-confirms-the-hideout-is-on-tier-2",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-400"
@@ -2169,7 +2313,7 @@
     "chapterTitle": "Results",
     "sequence": 1,
     "title": "Balsamilco begins the TSK-17 assassination plan",
-    "summary": "Balsamilco enters the Justice Bureau intending to infect Halkenburg during questioning, as Kacho's letter reveals Unma is Halkenburg's mother.",
+    "summary": "Balsamilco arrives at the courthouse on Tier 2 at 06:45 to use TSK-17 against Halkenburg. Halkenburg’s supporters are waiting for him.",
     "legacyTitles": [],
     "occurredAt": {
       "basis": "stated",
@@ -2178,7 +2322,7 @@
     },
     "occurredAtLabel": "Day 11 · Wednesday · 06:45",
     "id": "ch-403-balsamilco-begins-the-tsk-17-assassination-plan",
-    "modifiedAt": "2026-12-14",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-403"
@@ -2212,7 +2356,7 @@
     "title": "Halkenburg calls Benjamin from Balsamilco's body",
     "summary": "At 08:00 Halkenburg, occupying Balsamilco, calls Benjamin from the Ministry of Justice and gives him the funeral schedule while preserving the impersonation.",
     "legacyTitles": [],
-    "occursAfterTitle": "Halkenburg takes Balsamilco's body",
+    "occursAfterTitle": "Halkenburg's body dies",
     "occurredAt": {
       "basis": "stated",
       "hours": 260,
@@ -2220,7 +2364,7 @@
     },
     "occurredAtLabel": "Day 12 · Thursday · 08:00",
     "id": "ch-411-halkenburg-calls-benjamin-from-balsamilco-s-body",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-411"
@@ -2252,12 +2396,18 @@
     "legacyTitles": [],
     "occursAfterTitle": "Sarahell leaves Camilla's detention room in disguise",
     "id": "ch-411-kurapika-opens-the-second-nen-class",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-411"
       }
-    ]
+    ],
+    "occurredAt": {
+      "basis": "stated",
+      "hours": 261.0,
+      "source": "community"
+    },
+    "occurredAtLabel": "Day 12 · Thursday · 09:00"
   },
   {
     "chapter": 412,
@@ -2273,12 +2423,13 @@
     },
     "occurredAtLabel": "Day 12 · Thursday",
     "id": "ch-412-beyond-meets-judge-cleapatro",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-412"
       }
-    ]
+    ],
+    "occursAfterTitle": "Kurapika postpones the second Nen class"
   },
   {
     "chapter": 413,
@@ -2289,11 +2440,12 @@
     "legacyTitles": [],
     "occurredAt": {
       "basis": "derived",
-      "day": 12
+      "hours": 265.75,
+      "source": "community"
     },
-    "occurredAtLabel": "≈ Day 12",
+    "occurredAtLabel": "≈ Day 12 · 13:45",
     "id": "ch-413-halkenburg-s-burial-confirms-his-soul-survives",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-413"
@@ -2307,14 +2459,20 @@
     "title": "Kanjidol attacks Luzurus's guards before martial law",
     "summary": "Inside room 1007's break room, Kanjidol begins killing Luzurus's guards five minutes before the declaration and Ridge catches him in the act.",
     "legacyTitles": ["Benjamin's soldiers begin their martial-law operations"],
-    "occursAfterTitle": "Kurapika and Oito prepare a message for the mainland",
+    "occursAfterTitle": "Tserriednich tests the limits of Parallel Future",
     "id": "ch-414-kanjidol-attacks-luzurus-s-guards-before-martial-law",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-414"
       }
-    ]
+    ],
+    "occurredAt": {
+      "basis": "derived",
+      "hours": 266.1666666666667,
+      "source": "community"
+    },
+    "occurredAtLabel": "≈ Day 12 · 14:10"
   },
   {
     "chapter": 414,
@@ -2355,9 +2513,9 @@
     "title": "Kurapika seeks his friends' help to protect Woble",
     "summary": "Kurapika proposes tracing the real Woble and dismantling Beyond's curse, trusting friends on the mainland to protect her.",
     "legacyTitles": [],
-    "occursAfterTitle": "Yushohi and Chiyamasi prepare to breach room 1009",
+    "occursAfterTitle": "Benjamin discovers the body swap and his infection",
     "id": "ch-414-kurapika-seeks-his-friends-help-to-protect-woble",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-414"
@@ -2369,17 +2527,17 @@
     "chapterTitle": "Truth or Falsehood",
     "sequence": 1,
     "title": "Kurapika and Oito prepare a message for the mainland",
-    "summary": "Kurapika and Oito discuss a letter intended for Oito's sister through a delivery service before the declaration of martial law interrupts them.",
+    "summary": "Kurapika and Oito prepare postcards for the mainland. The scene is placed about 25 minutes before martial law. Its printed weekday conflicts with the surrounding chronology.",
     "legacyTitles": [],
     "occurredAt": {
-      "basis": "stated",
+      "basis": "derived",
       "hours": 265.8333333333333,
       "source": "community"
     },
-    "occurredAtLabel": "Day 12 · Thursday · 13:50",
-    "occursAfterTitle": "Benjamin discovers the body swap and his infection",
+    "occurredAtLabel": "≈ Day 12 · 13:50",
+    "occursAfterTitle": "Kurapika seeks his friends' help to protect Woble",
     "id": "ch-415-kurapika-and-oito-prepare-a-message-for-the-mainland",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-415"
@@ -2470,14 +2628,20 @@
     "title": "Oito is confined to room 1014's bedroom",
     "summary": "Twenty minutes after the proclamation, Babimyna tells Oito that her indictment is deferred but that leaving the master bedroom will be treated as flight from custody.",
     "legacyTitles": [],
-    "occursAfterTitle": "Marayam's camp remains inside room 1013's Nen space",
+    "occursAfterTitle": "Benjamin infects Tubeppa and Tyson with TSK-17",
     "id": "ch-415-oito-is-confined-to-room-1014-s-bedroom",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-415"
       }
-    ]
+    ],
+    "occurredAt": {
+      "basis": "derived",
+      "hours": 266.5833333333333,
+      "source": "community"
+    },
+    "occurredAtLabel": "≈ Day 12 · 14:35"
   },
   {
     "chapter": 416,
@@ -2564,21 +2728,22 @@
     "chapter": 417,
     "chapterTitle": "Emergency",
     "sequence": 1,
-    "title": "Benjamin stages Tserriednich's execution and detains his guards",
+    "title": "Benjamin believes he has executed Tserriednich and detains his guards",
     "summary": "Benjamin crushes the body everyone else perceives, publicly claims responsibility for Tserriednich's execution and sends Salkov and Danjin to the Justice Bureau, while Salkov remains unsure where Parallel Future's illusion begins or ends.",
-    "legacyTitles": [],
+    "legacyTitles": ["Benjamin stages Tserriednich's execution and detains his guards"],
     "occurredAt": {
       "basis": "derived",
       "day": 12
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-417-benjamin-stages-tserriednich-s-execution-and-detains-his-guards",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-417"
       }
-    ]
+    ],
+    "occursAfterTitle": "Benjamin breaches room 1004 and shoots Tserriednich"
   },
   {
     "chapter": 417,
@@ -2644,21 +2809,22 @@
     "chapter": 417,
     "chapterTitle": "Emergency",
     "sequence": 5,
-    "title": "Benjamin seizes the Justice Bureau and invokes emergency law",
-    "summary": "Benjamin turns the Justice Bureau into a consolidated military headquarters and plans to trigger Kakin's emergency succession law by ensuring every prince faces death, allowing his child to be named heir before Bohemian Rhapsody merges with his Nen and continues through his bloodline.",
-    "legacyTitles": [],
+    "title": "Benjamin plans to use the emergency succession law",
+    "summary": "Benjamin intends to put every prince in mortal danger so that Nasubi can name his child as heir under the emergency succession law. The appointment is still part of his plan.",
+    "legacyTitles": ["Benjamin seizes the Justice Bureau and invokes emergency law"],
     "occurredAt": {
       "basis": "derived",
       "day": 12
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-417-benjamin-seizes-the-justice-bureau-and-invokes-emergency-law",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-417"
       }
-    ]
+    ],
+    "occursAfterTitle": "Benjamin demands witnesses to his martial law declaration"
   },
   {
     "chapter": 418,
@@ -2667,14 +2833,14 @@
     "title": "Tserriednich tests the limits of Parallel Future",
     "summary": "Before Benjamin enters room 1004, Tserriednich confirms that his Zetsu-and-closed-eyes ability shows the next ten seconds, cannot alter another person and can only move unheld objects without using them to harm anyone. His Guardian Spirit Beast appears to sustain the illusion within a limited area by consuming stored aura.",
     "legacyTitles": [],
-    "occursAfterTitle": "Martial law reaches Camilla and rooms 1003 through 1006",
+    "occursAfterTitle": "Benjamin's soldiers take their pre-martial-law posts",
     "occurredAt": {
       "basis": "derived",
       "day": 12
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-418-tserriednich-tests-the-limits-of-parallel-future",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-418"
@@ -2688,14 +2854,14 @@
     "title": "Tserriednich watches Benjamin execute his predicted double",
     "summary": "Tserriednich steps outside the prediction while remaining in Zetsu and watches Benjamin shoot and stomp the apparent body in room 1004. The soldiers and household retain the scripted perception of his death while he remains unseen beside them.",
     "legacyTitles": [],
-    "occursAfterTitle": "Benjamin breaches room 1004 and shoots Tserriednich",
+    "occursAfterTitle": "Benjamin believes he has executed Tserriednich and detains his guards",
     "occurredAt": {
       "basis": "derived",
       "day": 12
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-418-tserriednich-watches-benjamin-execute-his-predicted-double",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-418"
@@ -2709,7 +2875,7 @@
     "title": "Tserriednich stages his own sealed-coffin wake",
     "summary": "While the room remains inside Parallel Future, Tserriednich writes a false will, fills his coffin with confiscated guns and has Salkov read the will aloud. The military agrees that the sealed coffin will remain untouched until 06:00 on Day 13 and that Salkov alone will move it.",
     "legacyTitles": [],
-    "occursAfterTitle": "Tserriednich watches Benjamin execute his predicted double",
+    "occursAfterTitle": "Benjamin plans to use the emergency succession law",
     "occurredAt": {
       "basis": "derived",
       "day": 12
@@ -2727,9 +2893,9 @@
     "chapter": 418,
     "chapterTitle": "Hypothesis",
     "sequence": 4,
-    "title": "Tserriednich leaves room 1004 through Route A",
+    "title": "Tserriednich leaves room 1004 and heads for Route A",
     "summary": "With roughly three hours and forty-eight minutes of the illusion's stored aura remaining, Tserriednich disguises himself, chooses the Tier 1 royal Route A and leaves room 1004. Whether Theta briefly perceived him when she turned toward the coffin remains unresolved.",
-    "legacyTitles": [],
+    "legacyTitles": ["Tserriednich leaves room 1004 through Route A"],
     "occursAfterTitle": "Tserriednich stages his own sealed-coffin wake",
     "occurredAt": {
       "basis": "derived",
@@ -2737,7 +2903,7 @@
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-418-tserriednich-leaves-room-1004-through-route-a",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-418"
@@ -2756,9 +2922,9 @@
       "day": 12
     },
     "occurredAtLabel": "≈ Day 12",
-    "occursAfterTitle": "Tserriednich leaves room 1004 through Route A",
+    "occursAfterTitle": "Tserriednich leaves room 1004 and heads for Route A",
     "id": "ch-419-tserriednich-measures-the-range-of-laplace-s-devil",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-419"
@@ -2854,7 +3020,7 @@
     "chapterTitle": "Encounter",
     "sequence": 1,
     "title": "Tserriednich discovers the casino patrols killed without gunfire",
-    "summary": "The Tier 1 casino is empty except for royal patrols killed by sharp blades before they could fire.",
+    "summary": "Tserriednich finds dead soldiers in the casino. Their wounds suggest a sharp weapon. He sees no sign that they fired their guns.",
     "legacyTitles": [],
     "occurredAt": {
       "basis": "derived",
@@ -2863,7 +3029,7 @@
     "occurredAtLabel": "≈ Day 12",
     "occursAfterTitle": "Tserriednich reaches the VIP casino after Route A is retracted",
     "id": "ch-420-tserriednich-discovers-the-casino-patrols-killed-without-gunfire",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-420"
@@ -2895,9 +3061,9 @@
     "chapter": 420,
     "chapterTitle": "Encounter",
     "sequence": 3,
-    "title": "Hisoka kills the patrols while Tserriednich escapes the predicted death",
-    "summary": "Hisoka kills the arriving royal soldiers and attacks Tserriednich's predicted body. Tserriednich survives by moving outside the prediction while Hisoka perceives a false corpse.",
-    "legacyTitles": [],
+    "title": "Tserriednich evades the death he foresees against Hisoka",
+    "summary": "In his vision, Tserriednich sees Hisoka kill him. He changes his movements and survives. The matching wounds lead him to suspect Hisoka killed the patrols before he arrived.",
+    "legacyTitles": ["Hisoka kills the patrols while Tserriednich escapes the predicted death"],
     "occursAfterTitle": "Tserriednich encounters Hisoka in the VIP casino",
     "occurredAt": {
       "basis": "derived",
@@ -2905,7 +3071,7 @@
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-420-hisoka-kills-the-patrols-while-tserriednich-escapes-the-predicted-death",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-420"
@@ -2922,14 +3088,14 @@
       "The casino exit is surrounded and Tserriednich plans to recharge",
       "The casino exit is surrounded and Tserriednich drops Zetsu"
     ],
-    "occursAfterTitle": "Hisoka kills the patrols while Tserriednich escapes the predicted death",
+    "occursAfterTitle": "Tserriednich evades the death he foresees against Hisoka",
     "occurredAt": {
       "basis": "derived",
       "day": 12
     },
     "occurredAtLabel": "≈ Day 12",
     "id": "ch-420-tserriednich-descends-the-emergency-stair-and-reaches-the-exterior-deck",
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-17",
     "sources": [
       {
         "chapterId": "ch-420"

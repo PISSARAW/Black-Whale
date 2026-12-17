@@ -46,7 +46,7 @@ export const CHAPTER_418: ChapterScenes = {
       })),
     },
     {
-      event: 'Tserriednich leaves room 1004 through Route A',
+      event: 'Tserriednich leaves room 1004 and heads for Route A',
       location: 'tier-1-royal-residential-sector-room-1004',
       participants: [
         ['prince-tserriednich', 'ACTIVE'],

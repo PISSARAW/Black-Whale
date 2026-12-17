@@ -31,7 +31,7 @@
   {
     "id": "ch410-contagion-yes",
     "chapter": 410,
-    "eventTitle": "Borksen accepts Morena's offer",
+    "eventTitle": "Borksen answers Yes under manipulation",
     "abilityId": "contagion",
     "userId": "morena-prudo",
     "status": "ACTIVATED",
@@ -191,7 +191,7 @@
   {
     "id": "ch417-parallel-future-maintained",
     "chapter": 417,
-    "eventTitle": "Benjamin stages Tserriednich's execution and detains his guards",
+    "eventTitle": "Benjamin believes he has executed Tserriednich and detains his guards",
     "abilityId": "parallel-future",
     "userId": "prince-tserriednich",
     "status": "MAINTAINED",
@@ -211,7 +211,7 @@
   {
     "id": "ch417-bohemian-rhapsody-explained",
     "chapter": 417,
-    "eventTitle": "Benjamin seizes the Justice Bureau and invokes emergency law",
+    "eventTitle": "Benjamin plans to use the emergency succession law",
     "abilityId": "bohemian-rhapsody",
     "userId": "prince-benjamin",
     "status": "EXPLAINED",
@@ -221,7 +221,7 @@
   {
     "id": "ch417-benjamin-baton-explained",
     "chapter": 417,
-    "eventTitle": "Benjamin seizes the Justice Bureau and invokes emergency law",
+    "eventTitle": "Benjamin plans to use the emergency succession law",
     "abilityId": "benjamin-baton",
     "userId": "prince-benjamin",
     "status": "EXPLAINED",

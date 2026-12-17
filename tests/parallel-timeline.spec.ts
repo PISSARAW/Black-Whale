@@ -16,7 +16,9 @@ test('aligns the three storylines and links both sides of their documented cross
 
   const chapter407 = page.locator('#parallel-chapter-407')
   await expect(chapter407.getByText('Croisement documenté', { exact: true })).toHaveCount(1)
-  await chapter407.getByRole('link', { name: 'Chapitre 405 · Dogman enlève Borksen' }).click()
+  await chapter407
+    .getByRole('link', { name: 'Chapitre 405 · Dogman et Sodom préparent leur recherche' })
+    .click()
   await expect(page).toHaveURL(/#parallel-event-ch-405-dogman-abducts-borksen$/)
 
   await page

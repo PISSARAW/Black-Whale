@@ -87,9 +87,11 @@ export const load: PageServerLoad = localizedLoad(
         ? []
         : visibleUses.filter((use) => use.chapter === chapter.number && !use.eventTitle),
       events: chapter.events
-        .filter((event) =>
-          readableEvent(event.sourceId ?? curatedByTitle.get(event.title)?.id, maxChapter),
-        )
+        .filter((event) => {
+          // Older databases also contain chapter placeholders and superseded scene titles.
+          const sourceId = event.sourceId ?? curatedByTitle.get(event.title)?.id
+          return sourceId && curatedById.has(sourceId) && readableEvent(sourceId, maxChapter)
+        })
         .map((event) => {
           const source = event.sourceId
             ? curatedById.get(event.sourceId)

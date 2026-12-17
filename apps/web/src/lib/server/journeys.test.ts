@@ -76,6 +76,7 @@ describe('Black Whale journeys', () => {
   it('keeps off-ship events out of the map and lab and rejects invalid starting points', async () => {
     const events = (await voyageChapter('383', { locale: 'en' }))!.events
     expect(events.filter((e) => e.aboard).map((e) => e.id)).toEqual([
+      'ch-383-melody-covers-the-twins-escape',
       'ch-383-without-you-rejoins-fugetsu-aboard-the-black-whale',
     ])
     const rows = [{ id: 'db-key', sourceId: 'ch-393-bonolenov-kills-lynch' }]

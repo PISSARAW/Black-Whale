@@ -106,7 +106,7 @@
       "sources": [
         {
           "chapter": 398,
-          "scene": "Hinrigh crosses room 3101's transfer boundary and plants the transmitter in the hideout"
+          "scene": "Hinrigh enters the hideout with the transmitter disguised as an oyster"
         }
       ]
     },
@@ -130,8 +130,8 @@
     {
       "id": "q8",
       "question": {
-        "fr": "Quelles pièces les intrus traversent-ils avant leur expulsion par Yokotani ?",
-        "en": "Which rooms do the intruders cross before Yokotani expels them?"
+        "fr": "Quelles pièces Hinrigh et Nobunaga traversent-ils avant d’affronter Yokotani ?",
+        "en": "Which rooms do Hinrigh and Nobunaga cross before confronting Yokotani?"
       },
       "query": {
         "fr": "Yokotani expulsion itinéraire",
@@ -144,15 +144,15 @@
         },
         {
           "chapter": 399,
-          "scene": "Yokotani's ability expels Hinrigh and Nobunaga from the hideout"
+          "scene": "Yokotani’s guards expel Nobunaga. Hinrigh hides the transmitter before returning to room 3101."
         }
       ]
     },
     {
       "id": "q9",
       "question": {
-        "fr": "D’où la Brigade tente-t-elle de localiser l’émetteur ?",
-        "en": "Where do the Spiders triangulate the transmitter from?"
+        "fr": "Comment la Brigade détermine-t-elle à quel niveau se trouve l’émetteur ?",
+        "en": "How do the Spiders determine which tier contains the transmitter?"
       },
       "query": {
         "fr": "triangulation Brigade niveau",
@@ -161,7 +161,7 @@
       "sources": [
         {
           "chapter": 400,
-          "scene": "Nobunaga, Phinks and Feitan triangulate Hinrigh's transmitter from a Tier 3 public passage"
+          "scene": "The Spiders check the signal on Tier 3, then confirm the hideout is on Tier 2 by descending to Tier 4"
         }
       ]
     },

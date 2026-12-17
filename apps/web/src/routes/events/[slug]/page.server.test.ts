@@ -112,3 +112,15 @@ describe('event detail publication boundary', () => {
     })
   })
 })
+
+it('resolves old event links at the corrected spoiler limits', async () => {
+  findEvent.mockResolvedValue(null)
+  await expect(run('ch-406-halkenburg-s-body-dies', 404)).resolves.toMatchObject({
+    event: { id: 'ch-404-halkenburg-s-body-dies' },
+  })
+  const procession = 'ch-405-chrollo-searches-the-funeral-procession'
+  await expect(run(procession, 405)).rejects.toMatchObject({ status: 404 })
+  await expect(run(procession, 406)).resolves.toMatchObject({
+    event: { id: 'ch-406-chrollo-searches-the-funeral-procession' },
+  })
+})

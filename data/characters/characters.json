@@ -493,7 +493,7 @@
       "Before his death, Hisoka orders Bungee Gum to wrap his heart and lungs and then contract after the fight. His post-mortem Nen revives these organs and resurrects him. He reconstructs a hand, a foot and his face with Bungee Gum and Texture Surprise, recognizing that fighting Chrollo under the conditions Chrollo prepared was a mistake.",
       "Hisoka then changes the rules of his hunt: he will no longer wait for his opponents to choose the place or time. After immobilizing Machi and announcing that he will kill the entire Brigade, he assassinates Kortopi then Shalnark, whose bodies he exposes as a warning.",
       "On the Black Whale, the Brigade and the Xi-Yu and Cha-R families launch a vast search. Information about Hisoka circulates between floors, but several supposed apparitions are just Bonolenov transformed. He neutralizes Zakuro, kills Lynch when she discovers the imposture and accepts in this guise a VVIP pass offered by Hinrigh.",
-      "The real Hisoka only appears on the eleventh day, at the Tier 1 casino. He plays SQ-X, even abandons a jackpot and meditates on his desire for single combat to the death. He is unaware that Bonolenov, still disguised as him, has just spotted him and quickly transforms into Owl so as not to be discovered.",
+      "Bonolenov spots the real Hisoka playing SQ-X in the Tier 1 casino. Still disguised as Hisoka, he quickly takes Owl’s form to avoid detection. Hisoka walks away from a jackpot as he reflects on his taste for duels to the death.",
       "On the twelfth day, Hinrigh and Zakuro understand that the so-called Hisoka they met in Tier 3 was an impostor who murdered Lynch. They deduce that this staging was intended to push the mafias to open a route to the higher levels for members of the Brigade, without yet knowing all of Bonolenov's motivations."
     ],
     "abilitiesAndPowers": "Hisoka is a first-rate fighter, assassin and tactician. His strength, speed, reflexes, and stamina allow him to compete with the best Nen users. He constantly transforms the terrain into a trap, conceals his ties with In and strengthens his cards with Shu until he can cut through bones or concrete. His psychological reading, his taste for risk and his ability to improvise make his two Hatsu extremely dangerous despite their simple principle.",
@@ -949,7 +949,7 @@
       {
         "location": "tier-1-vip-casino",
         "fromChapterId": "ch-405",
-        "note": "Chapter 420 confirms that the real Hisoka remained in the casino and killed the royal patrols before confronting Tserriednich."
+        "note": "Bonolenov spots Hisoka at a gaming machine in the VIP casino."
       }
     ],
     "modifiedAt": "2026-12-14",
@@ -10213,12 +10213,12 @@
       },
       {
         "location": "tier-3-central-police-station",
-        "fromChapterId": "ch-380.2",
+        "fromChapterId": "ch-380.1",
         "note": "Conference with Kakin officials; orders the Royal Army redeployed"
       },
       {
         "location": "tier-3-observation-deck",
-        "fromChapterId": "ch-380.3",
+        "fromChapterId": "ch-380.4",
         "note": "Meets Fugetsu, Mizuri, Illumi and Kalluto in the observation area"
       },
       {
@@ -34509,7 +34509,7 @@
       },
       {
         "location": "tier-3-observation-deck",
-        "fromChapterId": "ch-380.3",
+        "fromChapterId": "ch-380.4",
         "note": "Intercepts Illumi and Kalluto while Mizaistom escorts Fugetsu"
       }
     ],
@@ -45265,11 +45265,6 @@
         "location": "tier-5-hangar-entrance",
         "fromChapterId": "ch-380",
         "note": "Day 4, 10:00 cutaway"
-      },
-      {
-        "location": "tier-5-cha-r-family-office",
-        "fromChapterId": "ch-380.3",
-        "note": "Reviews the warehouse surveillance with Ken'i Wang"
       },
       {
         "location": "tier-3-residential-standard",

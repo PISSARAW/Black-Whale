@@ -78,7 +78,7 @@ const files: Case[] = [
       'La mort du corps exclut-elle Halkenburg de la succession ?',
     ],
     evidence: [
-      ['ch-406-halkenburg-s-body-dies', 'His original body dies.', 'Son corps d’origine meurt.'],
+      ['ch-404-halkenburg-s-body-dies', 'His original body dies.', 'Son corps d’origine meurt.'],
       [
         'ch-413-halkenburg-s-burial-confirms-his-soul-survives',
         'Nasubi confirms his rights persist while his soul survives.',

@@ -184,11 +184,11 @@ export const readings: (Reading & { id: string })[] = [
   },
   {
     id: 'bw-051',
-    eventId: 'ch-405-chrollo-searches-the-funeral-procession',
+    eventId: 'ch-406-chrollo-searches-the-funeral-procession',
     effect: 'support',
     reason: {
-      fr: 'Dogman enlève Borksen dans le cortège même où Chrollo cherche sa cible. Leurs missions les placent au même endroit et rendent une rencontre possible. La cause du retard reste inconnue.',
-      en: 'Dogman abducts Borksen in the very procession where Chrollo seeks his target. Their assignments create an opportunity to meet. The cause of the delay remains unknown.',
+      fr: 'Dogman doit repérer un Spécialiste dans le cortège où Chrollo cherche sa cible. Leurs missions les placent au même endroit et rendent une rencontre possible. La cause du retard reste inconnue.',
+      en: 'Dogman is tasked with spotting a Specialist in the procession where Chrollo seeks his target. Their assignments create an opportunity to meet. The cause of the delay remains unknown.',
     },
     events: ['ch-405-dogman-abducts-borksen'],
   },

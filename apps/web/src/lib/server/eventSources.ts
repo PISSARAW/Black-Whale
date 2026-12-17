@@ -5,6 +5,14 @@ import { pageTranslations } from './localized-load'
 import { readDataFile } from './data-files'
 import { readableEvent } from './eventReveals'
 
+const legacyEventIds = new Map([
+  ['ch-406-halkenburg-s-body-dies', 'ch-404-halkenburg-s-body-dies'],
+  [
+    'ch-405-chrollo-searches-the-funeral-procession',
+    'ch-406-chrollo-searches-the-funeral-procession',
+  ],
+])
+
 export interface CuratedEvent {
   id: string
   chapter: number
@@ -25,7 +33,8 @@ function visible(event: CuratedEvent, limit?: number) {
 
 export async function eventSource(slug: string, limit?: number) {
   const events = await readDataFile<CuratedEvent[]>('events/events.json')
-  const event = events.find((item) => item.id === slug)
+  const id = legacyEventIds.get(slug) ?? slug
+  const event = events.find((item) => item.id === id)
   if (!event || !visible(event, limit)) error(404, 'Event not found')
   return event
 }

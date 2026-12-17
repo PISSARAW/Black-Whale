@@ -1,3 +1,4 @@
+import { synchrony } from './synchrony.mjs'
 import { anchors } from './anchors.mjs'
 import { intervals } from './intervals.mjs'
 import { witnesses } from './witnesses.mjs'
@@ -488,6 +489,7 @@ rendezvous(rows)
 witnesses(rows)
 intervals(rows)
 anchors(rows)
+synchrony(rows)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,

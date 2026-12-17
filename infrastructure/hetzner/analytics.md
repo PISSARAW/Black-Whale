@@ -31,23 +31,25 @@ The main application database and its backups are separate.
 
 ## Event definitions
 
-| Event              | Trigger                                                                                                                    |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| pageview           | Initial page and pathname navigation, without query strings, hash or page title                                            |
-| `section_enter`    | One per pathname entry; locale prefixes are combined                                                                       |
-| `mode_interaction` | First key/pointer interaction in page content per pathname entry                                                           |
-| `mode_start`       | Fighting changes from ready to fighting; Morena deals a new hand                                                           |
-| `mode_complete`    | Fighting match ends; Morena records a newly completed hand                                                                 |
-| `mode_action`      | A Morena command changes its game state                                                                                    |
-| `mode_active_30s`  | 30 seconds of visible time, after interaction, with input during the last minute                                           |
-| `hatsu_panel_open` | Hatsu picker changes from closed to open                                                                                   |
-| `hatsu_select`     | Explicit activation, excluding session restoration                                                                         |
-| `hatsu_blocked`    | Activation rejected by forced Zetsu or mode gate                                                                           |
-| `hatsu_attempt`    | Document/Ship interaction with an active Hatsu                                                                             |
-| `hatsu_use`        | First visual feedback per document/Ship interaction, a Tour cast result or body interaction, or a Morena technique command |
+| Event                 | Trigger                                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------------------ |
+| pageview              | Initial page and pathname navigation, without query strings, hash or page title                              |
+| `section_enter`       | One per pathname entry; locale prefixes are combined                                                         |
+| `mode_interaction`    | First key/pointer interaction in page content per pathname entry                                             |
+| `mode_start`          | Fighting changes from ready to fighting; Morena deals a new hand                                             |
+| `mode_complete`       | Fighting match ends; Morena records a newly completed hand                                                   |
+| `mode_action`         | A Morena command changes its game state                                                                      |
+| `mode_active_30s`     | 30 seconds of visible time, after interaction, with input during the last minute                             |
+| `hatsu_panel_open`    | Hatsu picker changes from closed to open                                                                     |
+| `hatsu_select_auto`   | Tour activation from a direct link                                                                           |
+| `hatsu_select_manual` | Explicit selection through the UI, excluding session restoration                                             |
+| `hatsu_blocked`       | Activation rejected by forced Zetsu or mode gate                                                             |
+| `hatsu_attempt`       | Document/Ship input, Tour cast or reached body, or Morena technique command                                  |
+| `hatsu_use`           | Non-alert document/Ship feedback, successful Tour result or body reach, or a state-changing Morena technique |
 
-`hatsu_use` carries Hatsu, kind, mode, locale, and result. Tour results include
-refusals and missing targets: a use is a cast attempt, not proof of success.
+`hatsu_use` carries Hatsu, kind, mode, locale, and result. A successful attempt emits both events.
+Legacy `hatsu_select` combined link and manual activations. Historical `hatsu_use`
+could include refused commands. Never infer a unique person from a selection.
 Morena's Hatsu key is its table technique. Fighting tracks starts/completions
 through its UI runtime, excluding replay playback; it does not count AI
 simulation frames or attacks as site Hatsu use. Active time is conservative:

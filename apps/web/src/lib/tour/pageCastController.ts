@@ -1,7 +1,7 @@
 import type { HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
 import { get } from 'svelte/store'
 import { activeHatsu } from '$lib/nen/hatsuState'
-import { trackHatsuUse } from '$lib/analytics/client'
+import { trackHatsuOutcome } from '$lib/analytics/client'
 import { turnTheBook, type TourReport, type TourWorld } from '$lib/tour/hatsu'
 import {
   advanceCastHand,
@@ -31,9 +31,60 @@ interface CastOptions {
   vowRules: (subjectId: string) => string[]
 }
 
-function recordCast(context: CastContext, hand: CastHand, result: string) {
+// A report can describe a failed cast even when spending a page changes the world.
+const failedCasts = new Set<TourReport['kind']>([
+  'no-target',
+  'inert',
+  'blast-solid-refused',
+  'console-locked',
+  'bag-empty',
+  'refused',
+  'flock-survey-refused',
+  'no-solid',
+  'mask-refused',
+  'in-forced-zetsu',
+  'unrecognised',
+  'no-lock',
+  'copy-out-of-reach',
+  'copy-needs-bookmark',
+  'copy-no-space',
+  'not-wound',
+  'nothing-there',
+  'fingers-intact-refused',
+  'no-packet',
+  'no-injury',
+  'nothing-in-the-cloth',
+  'arms-full',
+  'came-up-empty',
+  'punch-refused',
+  'nothing-to-stitch',
+  'growth-refused',
+  'jail-refused',
+  'hold-full',
+  'dance-needed',
+  'ear-refused',
+  'nothing-to-deduce',
+  'droplets-dry',
+  'nothing-to-steal',
+  'needs-two-pages',
+  'acquisition-failed',
+  'not-eligible',
+  'needs-emperor-time',
+  'nothing-to-lend',
+  'in-zetsu',
+  'jail-self-refused',
+])
+
+export function recordTourCast(kind: HatsuInteractionKind, result: TourReport['kind']) {
+  trackHatsuOutcome(get(activeHatsu)?.id ?? kind, kind, {
+    result,
+    applied: !failedCasts.has(result),
+  })
+}
+
+function recordCast(context: CastContext, hand: CastHand, result: TourReport['kind']) {
   const kind = context.pages?.[hand === 'second' ? 1 : 0] ?? context.activeKind
-  if (kind) trackHatsuUse(get(activeHatsu)?.id ?? kind, kind, result)
+  if (kind) recordTourCast(kind, result)
 }
 
 export class TourCastController {
@@ -90,8 +141,7 @@ export class TourCastController {
       now: Date.now(),
       rules: vowRulesFor(kind, targetId, this.options.vowRules),
     })
-    if (!this.options.isVision?.())
-      trackHatsuUse(get(activeHatsu)?.id ?? kind, kind, result.report.kind)
+    if (!this.options.isVision?.()) recordTourCast(kind, result.report.kind)
     this.finish(result.world, result.report)
     if (result.travelTo)
       this.options.goToSpace(context.ship.spaces.get(result.travelTo)!, result.landing)

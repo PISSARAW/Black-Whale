@@ -104,7 +104,7 @@
       >
     </section>
     <div class="columns">
-      {#each [{ title: 'Hatsu utilisés par section', rows: dashboard.hatsu }, { title: 'Hatsu sélectionnés', rows: dashboard.selected }, { title: 'Modes de partie lancés', rows: dashboard.variants }, { title: 'Pages consultées', rows: dashboard.pages }, { title: 'Provenance', rows: dashboard.referrers }, { title: 'Appareils', rows: dashboard.devices }] as group (group.title)}
+      {#each [{ title: 'Hatsu utilisés par section', rows: dashboard.hatsu }, { title: 'Sélections manuelles', rows: dashboard.selected }, { title: 'Sélections automatiques par lien', rows: dashboard.automatic }, { title: 'Tentatives de Hatsu', rows: dashboard.attempts }, { title: 'Modes de partie lancés', rows: dashboard.variants }, { title: 'Pages consultées', rows: dashboard.pages }, { title: 'Provenance', rows: dashboard.referrers }, { title: 'Appareils', rows: dashboard.devices }] as group (group.title)}
         <section>
           <h2>{group.title}</h2>
           <ol>
@@ -116,10 +116,10 @@
       {/each}
     </div>
     <p class="footnote">
-      Les tentatives de Hatsu dans Tour incluent leur résultat, même lorsqu’une cible ou une
-      condition manque. Sur les pages et Ship, une utilisation correspond au retour d’une
-      interaction ; sélectionner ou restaurer un Hatsu ne compte pas comme une utilisation. Les
-      visiteurs sont estimés, les bloqueurs peuvent réduire la mesure.
+      Une tentative réussie compte aussi comme utilisation. Sur la carte et les pages, le premier
+      retour visuel sans alerte indique une utilisation. Les sélections par lien et les choix
+      manuels sont séparés depuis le 17 décembre 2026. Avant cette mise à jour, les utilisations
+      pouvaient inclure des refus. Les bloqueurs peuvent réduire la mesure.
     </p>
     <p class="footnote">
       Actualisé le {new Date(dashboard.updatedAt).toLocaleString('fr-FR', {

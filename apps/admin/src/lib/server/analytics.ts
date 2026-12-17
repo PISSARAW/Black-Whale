@@ -89,6 +89,8 @@ export function createAnalyticsClient(config: AnalyticsConfig, fetcher: Fetch = 
         active,
         hatsu,
         selected,
+        automatic,
+        attempts,
         variants,
         events,
       ] = await Promise.all([
@@ -103,7 +105,9 @@ export function createAnalyticsClient(config: AnalyticsConfig, fetcher: Fetch = 
         values('mode_complete', 'mode'),
         values('mode_active_30s', 'mode'),
         values('hatsu_use', 'surface_hatsu'),
-        values('hatsu_select', 'hatsu'),
+        values('hatsu_select_manual', 'hatsu'),
+        values('hatsu_select_auto', 'hatsu'),
+        values('hatsu_attempt', 'hatsu'),
         values('mode_start', 'variant'),
         metrics('event'),
       ])
@@ -127,6 +131,8 @@ export function createAnalyticsClient(config: AnalyticsConfig, fetcher: Fetch = 
         modes,
         hatsu,
         selected,
+        automatic,
+        attempts,
         variants,
         hatsuUses: lookup(events, 'hatsu_use'),
         updatedAt: endAt,

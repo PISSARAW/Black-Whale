@@ -21,10 +21,16 @@ describe('Hatsu selection metrics', () => {
     expect(activateHatsu(HATSU_PROFILES[0], 'restore')).toBe(true)
     expect(trackEvent).not.toHaveBeenCalled()
     expect(activateHatsu(HATSU_PROFILES[0])).toBe(true)
-    expect(trackEvent).toHaveBeenCalledWith('hatsu_select', {
+    expect(trackEvent).toHaveBeenCalledWith('hatsu_select_manual', {
       hatsu: HATSU_PROFILES[0].id,
       kind: HATSU_PROFILES[0].kind,
     })
+  })
+  it('separates direct links from manual selection and use', () => {
+    const { id, kind } = HATSU_PROFILES[0]
+    expect(activateHatsu(HATSU_PROFILES[0], 'link')).toBe(true)
+    expect(trackEvent).toHaveBeenCalledTimes(1)
+    expect(trackEvent).toHaveBeenCalledWith('hatsu_select_auto', { hatsu: id, kind })
   })
   it('counts a refused activation without counting a selection', () => {
     openHatsuGate({ admits: () => false, reason: 'mode' })

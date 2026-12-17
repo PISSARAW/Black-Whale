@@ -99,8 +99,18 @@ export function trackHatsuUse(hatsu: string, kind: string, result: string) {
   trackEvent('hatsu_use', { hatsu, kind, result, surface_hatsu: `${mode} / ${hatsu}` })
 }
 
+// A successful command emits both stages. A rejected one emits only the attempt.
+export function trackHatsuOutcome(
+  hatsu: string,
+  kind: string,
+  { result, applied }: { result: string; applied: boolean },
+) {
+  trackEvent('hatsu_attempt', { hatsu, kind, result })
+  if (applied) trackHatsuUse(hatsu, kind, result)
+}
+
 /** Count an explicit body interaction; a miss is left to the room cast. */
 export function trackBodyReach(reached: boolean, hatsu: { id: string; kind: string } | null) {
-  if (reached && hatsu) trackHatsuUse(hatsu.id, hatsu.kind, 'body')
+  if (reached && hatsu) trackHatsuOutcome(hatsu.id, hatsu.kind, { result: 'body', applied: true })
   return reached
 }

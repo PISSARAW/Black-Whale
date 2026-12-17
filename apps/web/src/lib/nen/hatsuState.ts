@@ -113,9 +113,11 @@ export function refreshForcedZetsu() {
   return 0
 }
 
+const selectionEvents = { link: 'hatsu_select_auto', selection: 'hatsu_select_manual' } as const
+
 export function activateHatsu(
   profile: HatsuProfile,
-  source: 'selection' | 'restore' = 'selection',
+  source: 'selection' | 'link' | 'restore' = 'selection',
 ) {
   if (!canActivateHatsu(profile.id)) return false
   if (refreshForcedZetsu() > Date.now()) {
@@ -134,7 +136,10 @@ export function activateHatsu(
     return false
   }
   if (source !== 'restore' && get(tourFutureSeconds) === null)
-    trackEvent('hatsu_select', { hatsu: profile.id, kind: profile.kind })
+    trackEvent(selectionEvents[source], {
+      hatsu: profile.id,
+      kind: profile.kind,
+    })
   parallelFutureVisible.set(profile.id === 'parallel-future')
   activeHatsu.set(profile)
   hatsuPanelOpen.set(false)

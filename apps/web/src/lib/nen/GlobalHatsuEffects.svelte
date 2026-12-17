@@ -631,7 +631,7 @@
   function addPoint({ x, y }: ScreenPoint, label: string, extras: PointDetail = {}) {
     if (profile && !interactionTracked) {
       interactionTracked = true
-      trackHatsuUse(profile.id, profile.kind, extras.alert ? 'blocked' : 'feedback')
+      if (!extras.alert) trackHatsuUse(profile.id, profile.kind, 'feedback')
     }
     points = [...points.slice(-7), { x, y, label, id: ++sequence, ...extras }]
   }

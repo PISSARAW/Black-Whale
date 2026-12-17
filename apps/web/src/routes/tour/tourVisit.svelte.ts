@@ -259,7 +259,7 @@ export function createTourVisit(input: VisitInput) {
   onMount(() => {
     loadComfort()
     const requested = hatsuById(new URLSearchParams(window.location.search).get('hatsu'))
-    if (requested) activateHatsu(requested)
+    if (requested) activateHatsu(requested, 'link')
   })
   $effect(() => {
     chrome.calm = motion.current

@@ -58,7 +58,7 @@ assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
 assert.equal(find('', '', '', '', 'model').length, 160)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 13)
+assert.equal(find('', '', '', '', 'wide').length, 12)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -166,7 +166,7 @@ for (const [filter, n] of Object.entries({
   sixthgain: 5,
   seventh: 34,
   seventhgain: 2,
-  gained: 107,
+  gained: 108,
   relative: 3,
   eighth: 32,
   open: 0,
@@ -185,7 +185,9 @@ for (const [filter, n] of Object.entries({
   gain16: 2,
   batch14: 14,
   gain14: 1,
-  remaining: 13,
+  batch13: 13,
+  gain13: 1,
+  remaining: 12,
 })) {
   for (const simulation of [true, false]) {
     elements.simulate.checked = simulation
@@ -210,12 +212,12 @@ assert(scene('386.3').audit.example < scene('386.5').audit.example)
 assert(scene('420.3').audit.example > scene('419.4').audit.example)
 assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
 elements.reviewLeft.onclick()
-assert.equal(elements.results.children.length, 13)
+assert.equal(elements.results.children.length, 12)
 elements.origin.value = '398.2'
 elements.originTime.value = '11:30'
 elements.originTime.oninput()
 assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
-assert.equal(elements.results.children.length, 13)
+assert.equal(elements.results.children.length, 12)
 assert.equal(scene('398.2').lo, 0)
 const secondPass = reviewed.filter((r) => r.recheck)
 assert.equal(secondPass.length, 70)
@@ -791,4 +793,56 @@ assert(find('12', '10:04', 'Beyond', '1', 'gain14').includes('Ch. 412.2'))
 assert(!find('12', '10:05', 'Beyond', '1', 'gain14').length)
 elements.simulate.checked = false
 assert(!find('12', '10:04', 'Beyond', '1', 'gain14').length)
-console.log('14 fiches vérifiées, un raccord conditionnel, 13 plages restantes.')
+console.log('14 fiches vérifiées, un raccord avant la passe suivante.')
+elements.batch13.onclick()
+assert.equal(elements.results.children.length, 13)
+elements.gain13.onclick()
+assert.equal(elements.results.children.length, 1)
+const batch13 = catalogue.filter((r) => r.review13)
+assert.equal(batch13.filter((r) => r.reading).length, 9)
+for (const r of batch13) {
+  const v = r.review13
+  assert(
+    v.previous[1] - v.previous[0] > 3600 &&
+      v.source &&
+      v.text.length > 90 &&
+      v.parts.length + v.times.length,
+    r.id,
+  )
+  for (const [label, l, h] of [...v.parts, ...v.times])
+    assert(
+      label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
+      r.id,
+    )
+}
+const room302 = scene('378.0'),
+  test302 = room302.review13
+const [departure, begin, end, order, finish, report, interview, arrival] = test302.witness.map(
+  (x) => x[1],
+)
+const within13 = (x, l, h) => assert(l <= x && x <= h, [l, x, h].join(' '))
+within13(departure, ...scene('377.1').branch.times[0].slice(1))
+within13(arrival - departure, ...scene('377.1').branch.parts[0].slice(1))
+within13(begin - departure, 120, 180)
+within13(end - begin, room302.reading.min, room302.reading.max)
+within13(finish - order, ...test302.parts[2].slice(1))
+within13(interview - report, ...test302.parts[3].slice(1))
+within13(scene('380.0').audit.example - interview, 129, 1319)
+assert(end < order && finish < report && finish < arrival)
+for (const [id, t] of [
+  ['378.0', begin],
+  ['379.1', interview],
+  ['378.1', arrival],
+])
+  within13(t, scene(id).model.lo, scene(id).model.hi)
+assert.equal(room302.model.lo, 33680)
+assert.equal(room302.model.hi, 35451)
+assert.equal(test302.times.at(-1)[1], 0)
+assert.equal(room302.reading.clock.at(-1)[1], scene('379.1').model.hi - 63)
+elements.simulate.checked = true
+assert(!find('4', '09:20', 'Morena', '3', 'gain13').length)
+assert(find('4', '09:23', 'Morena', '3', 'gain13').includes('Ch. 378.0'))
+assert(!find('4', '09:53', 'Morena', '3', 'gain13').length)
+elements.simulate.checked = false
+assert(find('4', '07:00', 'Morena', '3', 'gain13').includes('Ch. 378.0'))
+console.log('13 scènes contrôlées, une hypothèse au J4 et 12 fenêtres encore larges.')

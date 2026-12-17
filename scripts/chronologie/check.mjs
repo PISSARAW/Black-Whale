@@ -58,7 +58,7 @@ assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
 assert.equal(find('', '', '', '', 'model').length, 157)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 21)
+assert.equal(find('', '', '', '', 'wide').length, 16)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -166,7 +166,7 @@ for (const [filter, n] of Object.entries({
   sixthgain: 5,
   seventh: 34,
   seventhgain: 2,
-  gained: 99,
+  gained: 104,
   relative: 3,
   eighth: 32,
   open: 3,
@@ -179,7 +179,9 @@ for (const [filter, n] of Object.entries({
   routesgain: 3,
   batch23: 23,
   split23: 2,
-  remaining: 21,
+  batch21: 21,
+  royal21: 5,
+  remaining: 16,
 })) {
   for (const simulation of [true, false]) {
     elements.simulate.checked = simulation
@@ -204,12 +206,12 @@ assert(scene('386.3').audit.example < scene('386.5').audit.example)
 assert(scene('420.3').audit.example > scene('419.4').audit.example)
 assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
 elements.reviewLeft.onclick()
-assert.equal(elements.results.children.length, 21)
+assert.equal(elements.results.children.length, 16)
 elements.origin.value = '398.2'
 elements.originTime.value = '11:30'
 elements.originTime.oninput()
 assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
-assert.equal(elements.results.children.length, 21)
+assert.equal(elements.results.children.length, 16)
 assert.equal(scene('398.2').lo, 0)
 const secondPass = reviewed.filter((r) => r.recheck)
 assert.equal(secondPass.length, 70)
@@ -449,7 +451,7 @@ assert(find('11', '13:04', 'Zhang Lei', '1').includes('Ch. 404.0'))
 assert(!find('11', '13:58', 'Zhang Lei', '1').includes('Ch. 404.0'))
 elements.simulate.checked = false
 assert(find('11', '13:58', 'Zhang Lei', '1').includes('Ch. 404.0'))
-assert.equal(scene('382.0').model.hi, 43199)
+assert.equal(scene('382.0').morning.previous[1], 43199)
 assert.equal(scene('382.6').model.hi, scene('382.3').model.hi + 1)
 assert.equal(scene('405.1').day, 12)
 assert.equal(
@@ -660,3 +662,49 @@ elements.simulate.checked = false
 assert.equal(find('3', '', '', '5', 'split23').length, 2)
 assert.equal(find('4', '', '', '5', 'split23').length, 0)
 console.log('23 scènes vérifiées, 2 variantes au J4 et 21 fenêtres restantes.')
+elements.batch21.onclick()
+assert.equal(elements.results.children.length, 21)
+const batch21 = catalogue.filter((r) => r.morning)
+assert.equal(batch21.filter((r) => r.reading).length, 16)
+for (const r of batch21) {
+  const v = r.morning
+  assert(
+    v.previous[1] - v.previous[0] > 3600 &&
+      v.source &&
+      v.text.length > 90 &&
+      v.parts.length + v.times.length,
+    r.id,
+  )
+  for (const [label, l, h] of [...v.parts, ...v.times])
+    assert(
+      label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
+      r.id,
+    )
+}
+elements.royal21.onclick()
+assert.equal(elements.results.children.length, 5)
+const royal21 = ['382.0', '382.1', '382.2', '382.3', '382.6'].map(scene)
+for (const [i, r] of royal21.entries()) {
+  const [fixed, selected, drift] = r.morning.times
+  assert.equal(r.model.lo, selected[1])
+  assert.equal(r.model.hi, selected[2])
+  assert(
+    drift[1] <= selected[1] &&
+      selected[1] <= fixed[1] &&
+      fixed[2] <= selected[2] &&
+      selected[2] <= drift[2],
+  )
+  assert(drift[2] - drift[1] > 3600 && selected[2] - selected[1] <= 3600)
+  assert(r.morning.previous[0] <= drift[1] && drift[2] <= r.morning.previous[1])
+  if (i) assert.equal(r.audit.example - royal21[i - 1].audit.example, [0, 105, 562, 22, 0][i])
+  for (const [lo, hi] of r.reading.clock ?? [])
+    assert(r.model.lo <= lo && lo <= hi && hi <= r.model.hi + r.reading.max, r.id)
+}
+assert.equal(royal21[4].model.lo, 9 * 3600)
+assert.equal(royal21[3].model.hi, royal21[2].model.hi + 32)
+assert(!find('8', '08:59', 'Kurapika', '1', 'royal21').length)
+assert(find('8', '09:00', 'Kurapika', '1', 'royal21').includes('Ch. 382.6'))
+assert(!find('8', '09:55', '', '1', 'royal21').length)
+elements.simulate.checked = false
+assert(!find('8', '09:00', 'Kurapika', '1', 'royal21').length)
+console.log('21 scènes vérifiées, 5 simulations liées, 16 plages restantes.')

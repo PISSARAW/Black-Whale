@@ -56,7 +56,7 @@ assert.throws(() => propagate(rows, [['b', 'a', 1]]), /impossible/)
 console.log('Filtres, propagation et contradictions vérifiés.')
 assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
-assert.equal(find('', '', '', '', 'model').length, 147)
+assert.equal(find('', '', '', '', 'model').length, 148)
 elements.simulate.checked = true
 assert.equal(find('', '', '', '', 'wide').length, 32)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
@@ -168,7 +168,8 @@ for (const [filter, n] of Object.entries({
   seventhgain: 2,
   gained: 88,
   relative: 5,
-  open: 11,
+  eighth: 32,
+  open: 10,
   past: 5,
   remaining: 32,
 })) {
@@ -313,7 +314,7 @@ elements.fifthgain.onclick()
 assert.equal(elements.results.children.length, 3)
 assert(find('11', '07:51', 'Benjamin', '1').includes('Ch. 402.0'))
 assert(!find('11', '07:48', 'Benjamin', '1').includes('Ch. 402.0'))
-assert.equal(scene('402.0').model, undefined)
+assert.equal(scene('402.0').model.hi, 7 * 3600 + 51 * 60 + 23)
 assert.equal(scene('393.0').model.lo, scene('392.1').model.lo + scene('392.1').reading.min + 19)
 for (const [id, n] of [
   ['382.3', 6],
@@ -388,3 +389,35 @@ assert.equal(scene('393.2').reading.clock[3][1], scene('393.3').model.hi)
 assert.equal(scene('393.2').audit.example - scene('392.2').audit.example, 110)
 assert(scene('393.2').audit.example + 38 < scene('393.3').audit.example)
 console.log('34 fiches, 27 repères relatifs, 2 simulations et 32 plages larges vérifiés.')
+
+const eighth = seventh.filter((r) => r.interval)
+elements.eighth.onclick()
+assert.equal(elements.results.children.length, 32)
+assert.equal(eighth.filter((r) => r.reading).length, 25)
+for (const r of eighth) {
+  const { previous, text, cue } = r.interval
+  const m = r.model ?? r
+  assert(previous[0] <= m.lo && m.hi <= previous[1] && text.length > 80, r.id)
+  assert(m.hi - m.lo > 3600, r.id)
+  if (!cue) continue
+  elements.origin.value = 'cue-' + r.id
+  elements.originTime.value = '00:00'
+  elements.originTime.oninput()
+  assert.equal(elements.projection.children.length, 2 + cue.lines.length)
+  for (const [name, l, h] of cue.lines) assert(name && l <= h, r.id)
+}
+elements.simulate.checked = true
+assert(find('11', '07:48', 'Butch', '1').includes('Ch. 402.0'))
+assert(!find('11', '07:47', 'Butch', '1').includes('Ch. 402.0'))
+assert(find('11', '07:53', 'Benjamin', '1').includes('Ch. 402.0'))
+assert(!find('11', '07:54', 'Benjamin', '1').includes('Ch. 402.0'))
+assert.equal(scene('402.0').hi, 31800)
+assert.equal(scene('402.0').model.lo, 22026)
+assert.equal(scene('389.3').interval.bells[0][0], 43291)
+assert.equal(scene('389.3').interval.bells[0][1], 43337)
+assert.equal(scene('386.1').reading.total, '54–85 s')
+assert.equal(scene('377.2').interval.variant.join(','), '134,202')
+assert(find('12', '', 'Phinks', '5').includes('Ch. 406.0'))
+console.log(
+  '32 fiches contrôlées, 25 passages de Livres et 7 nouveaux calculs relatifs. 32 plages restent supérieures à une heure.',
+)

@@ -316,16 +316,8 @@ export function crosscheck(rows) {
     389,
   )
   const surprise = get('389.3')
-  surprise.reading.lines[0] = surprise.reading.lines[0].replace(
-    'Tyson ouvre le livre',
-    'Giuliano lit le livre de Tyson',
-  )
-  surprise.reading.lines[1] = surprise.reading.lines[1].replace(
-    'Izunavi est abordé',
-    'Izunavi signale la relève',
-  )
-  surprise.recheck.part =
-    'Surprise au salon environ 1 min 42 s à 2 min 41 s après le début du relevé de relève.'
+  const [before, after, , burstDuration] = surprise.reading.offsets[8]
+  surprise.recheck.part = `Surprise au seuil entre +${Math.floor(before)} et +${Math.ceil(after + burstDuration)} s depuis le premier plan de lecture.`
   mark(
     '389.4',
     'Sarahell connaît déjà la mort de Shikaku (J9). Les cibles comprennent deux princes décédés. Sa préparation en 411.3 est antérieure au cours du J12. Ces deux éléments ne permettent pas de choisir entre le J9 et le J10.',

@@ -105,7 +105,7 @@ export function links(rows) {
   )
   note(
     '389.3',
-    'L’extinction puis le retour de la lumière synchronisent les participants à la surprise. Aucun indice ne les relie à l’heure de la réunion des autres gardes.',
+    'Les pétarades au seuil synchronisent les participants à la surprise. Aucun indice ne les relie à l’heure de la réunion des autres gardes.',
   )
   note(
     '389.4',

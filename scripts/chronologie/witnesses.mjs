@@ -119,7 +119,7 @@ export function witnesses(rows) {
   )
   cue(
     '386.1',
-    'Les demandes des princes sont déjà parvenues au Bureau lorsque Kaiser les évoque. La proposition de protection et la réponse de Melody se calent sur cette mention, sans transporter les heures des demandes.',
+    'Les demandes des princes sont déjà parvenues au Bureau lorsque Kaiser les évoque. La demande de récit et la question de Melody sur les deux sœurs se calent sur cette mention, sans transporter les heures des demandes.',
     2,
   )
   cue(
@@ -129,7 +129,7 @@ export function witnesses(rows) {
   )
   cue(
     '389.3',
-    'Prendre l’allumage et la surprise pour origine permet de dater l’annonce de relève en sens inverse. L’autre cadran, en 1013 au J2, n’établit pas l’heure du service dans la 1006 au J10.',
+    'Prendre les pétarades au seuil pour origine permet de dater l’annonce de relève en sens inverse. L’autre cadran, en 1013 au J2, n’établit pas l’heure du service dans la 1006 au J10.',
     8,
   )
   cue(

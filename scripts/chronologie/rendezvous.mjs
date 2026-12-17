@@ -87,7 +87,7 @@ export function rendezvous(rows) {
   )
   const shift = note(
     '389.3',
-    'T. 37, p. 173–174. La relève de Juliano est annoncée pendant sa lecture. Le cadran du t. 36, p. 33 concerne Hanzo et Biscuit en 1013, un autre jour. Tester la même relève vers 10 h 01 donne une surprise vers 10 h 03, sans établir un roulement commun.',
+    'T. 37, p. 173–174. La relève de Giuliano est annoncée pendant sa lecture. Le cadran du t. 36, p. 33 concerne Hanzo et Biscuit en 1013, un autre jour. Tester la même relève vers 10 h 01 donne une surprise vers 10 h 02 ou 10 h 03, sans établir un roulement commun.',
   )
   note(
     '389.4',
@@ -177,10 +177,10 @@ export function rendezvous(rows) {
   shot.unshift(['382.2 · Début du rapport si le groupe arrive aussitôt', -82, -34])
   const [l, h] = shift.passage.cue.slice(1)
   shift.connection.projection = {
-    title: 'Début de la relève de Juliano en 1006',
+    title: 'Premier plan de Giuliano avant la relève en 1006',
     lines: [
-      ['389.3 · Lumières et surprise', l, h],
-      ['389.3 · Fin de la remise du cadeau', shift.reading.min, shift.reading.max],
+      ['389.3 · Pétarades et surprise', l, h],
+      ['389.3 · Fin des vœux', shift.reading.min, shift.reading.max],
     ],
   }
 

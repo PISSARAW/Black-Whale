@@ -37,7 +37,14 @@ describe('timeline illustration', () => {
       [{ ...scene, locationId: 'unknown' }],
       new Map(),
     )
-    expect(art).toEqual({ category: 'story', scale: 'regular', cast: [], room: undefined })
+    expect(art).toEqual({
+      category: 'story',
+      scale: 'regular',
+      cast: [],
+      participants: [],
+      location: 'unknown',
+      room: undefined,
+    })
   })
   it('uses the public identifier for landmarks', () => {
     expect(treatment('ch-359-ship-departs')).toEqual({ category: 'travel', scale: 'landmark' })

@@ -846,3 +846,43 @@ assert(!find('4', '09:53', 'Morena', '3', 'gain13').length)
 elements.simulate.checked = false
 assert(find('4', '07:00', 'Morena', '3', 'gain13').includes('Ch. 378.0'))
 console.log('13 scènes contrôlées, une hypothèse au J4 et 12 fenêtres encore larges.')
+
+elements.batch12.onclick()
+assert.equal(elements.results.children.length, 12)
+const batch12 = catalogue.filter((r) => r.review12)
+assert.equal(batch12.filter((r) => r.reading).length, 8)
+for (const r of batch12) {
+  const v = r.review12
+  assert(v.previous[1] - v.previous[0] > 3600 && v.source && v.text.length > 90, r.id)
+  assert(v.parts.length + v.times.length)
+  for (const [label, l, h] of [...v.parts, ...v.times])
+    assert(label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400, r.id)
+}
+assert.equal(scene('373.1').reading.total, '8–37 s')
+assert.equal(scene('373.2').audit.offset.lo, 38)
+assert.equal(scene('373.2').audit.offset.hi, 91)
+assert.equal(scene('373.0').connection.projection.lines[1][1], 8)
+assert.equal(scene('373.0').connection.projection.lines[1][2], 37)
+elements.sweep.value = '11:45'
+elements.margin.value = '15'
+function testLinked(pin, time) {
+  elements.pin12.value = pin
+  elements.time12.value = time
+  elements.time12.oninput()
+  return elements.linked12.children.map((p) => p.textContent)
+}
+const all12 = testLinked('', '')
+assert.equal(all12.length, 6)
+assert(all12[0].startsWith('09:00 – 10:08:48'))
+assert(all12[5].startsWith('09:51:53 – 11:01:08'))
+const office12 = testLinked('office', '10:16')
+assert(office12[0].startsWith('09:00 – 09:52:22'))
+assert(office12[1].startsWith('09:00:04 – 09:52:54'))
+assert(office12[5].startsWith('10:20:40 – 10:32:29'))
+assert(testLinked('play', '10:00')[5].startsWith('10:29:17'))
+assert(testLinked('look', '10:00')[5].startsWith('10:28:45'))
+assert(testLinked('maze', '10:00')[0].includes('09:31:42'))
+assert(testLinked('office', '08:59')[0].includes('incompatible'))
+assert(testLinked('maze', '')[0].includes('Indiquez'))
+assert.deepEqual(testLinked('', ''), all12)
+console.log('12 scènes vérifiées, contraintes croisées du J12 et séquence de la 1002 contrôlées.')

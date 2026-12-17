@@ -98,7 +98,7 @@ export function passages(rows) {
   note(
     '373.2',
     '36 · 55–57',
-    'Le plan des suites du tome 35, p. 50–51 dans Livres, montre les appartements 1 et 2 face à face. Le passage dans le couloir est unique. Depuis l’ouverture en 1002, ajouter 44–97 s avant la réaction des gardes, puis 41–177 s jusqu’au contrôle opposé.',
+    'Le plan des suites du tome 35, p. 50–51 dans Livres, montre les appartements 1 et 2 face à face. Le passage dans le couloir est unique. Depuis l’ouverture en 1002, ajouter ' + get('373.2').audit.offset.lo + '–' + get('373.2').audit.offset.hi + ' s avant la réaction des gardes, puis 41–177 s jusqu’au contrôle opposé.',
   )
   mark('373.2', 8, 'Marche vers la 1001')
   note(

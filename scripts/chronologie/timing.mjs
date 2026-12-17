@@ -2002,9 +2002,9 @@ const pages = {
       ['52.8 · restauration des yeux', 0, 0.2, 1],
       ['52.9 · réveil', 0, 0.2, 1],
       ['53.1 · Camilla se redresse, cartouches explicatifs hors temps', 0, 1, 4],
-      ['53.2 · réaction à la douleur et constat', 15, 1, 3],
+      ['53.2 · Camilla s’adresse au chat, pensées en parallèle', 3, 1, 3],
       ['53.3 · disparition du chat', 0, 0, 1],
-      ['53.4 · Camilla reprend ses esprits', 10, 1, 3],
+      ['53.4 · Camilla reprend ses esprits, réflexion intérieure', 0, 1, 3],
     ],
   ],
   373.2: [

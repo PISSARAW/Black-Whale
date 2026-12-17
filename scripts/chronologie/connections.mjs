@@ -40,9 +40,10 @@ export function connections(rows) {
     '373.0',
     'Les gardes réagissent à la salve pendant la chute. Si l’on connaît l’instant de la chute, remonter de 30 à 54 s au début du face-à-face, sans ajouter le délai d’alerte.',
   )
+  const revivalTime = get('373.1').reading
   note(
     '373.1',
-    'Du corps à terre au retour de Camilla, le chat agit pendant 14 à 43 s dans le modèle. Le récit donné ensuite aux gardes porte sur les mêmes coups de feu.',
+    'Du corps à terre au retour de Camilla, le relevé dure ' + revivalTime.total + ' dans le modèle. Le récit donné ensuite aux gardes porte sur les mêmes coups de feu.',
   )
   note(
     '373.2',
@@ -318,11 +319,11 @@ export function connections(rows) {
   ])
   project('373.0', 'Chute de Camilla devant Musse', [
     ['373.0 · Confrontation', -54, -30],
-    ['373.1 · Fin de la résurrection', 14, 43],
+    ['373.1 · Fin de la résurrection', revivalTime.min, revivalTime.max],
     [
       '373.2 · Fin de l’avertissement en 1001',
-      14 + get('373.2').reading.min,
-      43 + get('373.2').reading.max,
+      revivalTime.min + get('373.2').reading.min,
+      revivalTime.max + get('373.2').reading.max,
     ],
   ])
   project(

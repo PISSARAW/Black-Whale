@@ -35,7 +35,7 @@ export function intervals(rows) {
   )
   note(
     '373.2',
-    'T. 36, p. 57–58. Le garde se tient le visage pendant que Camilla passe. Le gros plan ne suspend pas sa marche. Depuis le début de la confrontation en 1002, le franchissement de la 1001 se termine entre +108 et +320 s, trajet direct seulement.',
+    'T. 36, p. 57–58. Le garde se tient le visage pendant que Camilla passe. Le gros plan ne suspend pas sa marche. Le passage en 1001 suit la marche depuis la 1002. Les deux actions ne se chevauchent pas.',
   )
   note(
     '375.0',

@@ -923,3 +923,32 @@ assert.equal(scene('406.0').second12.times[2][2], 42952)
 assert(all12[0].endsWith('09:34:24') && all12[1].endsWith('09:34:42'))
 assert(all12[5].endsWith('10:26:30'))
 console.log('Deuxième lecture des 12 scènes et horaires de la 1001 vérifiés.')
+
+assert.equal(catalogue.filter((r) => r.third12).length, 12)
+for (const r of batch12) {
+  const { source, text, parts, times } = r.third12
+  assert(source && text && parts.length + times.length, r.id)
+  for (const [label, l, h] of [...parts, ...times])
+    assert(label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400, r.id)
+}
+elements.origin.value = 'post-373'
+elements.originTime.value = '15:00'
+elements.origin.onchange()
+const postLines = elements.projection.children.map((p) => p.textContent)
+assert.equal(postLines.length, 11)
+assert(postLines[1].startsWith('14:55:10 – 14:58:28'))
+assert(postLines[9].startsWith('15:00:30 – 15:01:01'))
+elements.lynch12.checked = true
+const afterLynch = testLinked('', '')
+assert.equal(afterLynch[0], all12[0])
+assert.equal(afterLynch[1], all12[1])
+assert(afterLynch[5].startsWith('09:56 – 11:01:08'))
+assert(testLinked('maze', '09:55')[0].includes('incompatible'))
+elements.sweep.value = '11:56'
+elements.lynch12.onchange()
+assert.equal(elements.linked12.children.length, 0)
+assert(elements.backward.textContent.includes('insuffisant'))
+elements.sweep.value = '11:45'
+elements.lynch12.checked = false
+assert.deepEqual(testLinked('', ''), all12)
+console.log('Troisième lecture des 12 scènes, tir au poste et dialogue sur Lynch vérifiés.')

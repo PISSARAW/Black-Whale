@@ -1,3 +1,4 @@
+import { fourth12 } from './fourth12.mjs'
 import { third12 } from './third12.mjs'
 import { second12 } from './second12.mjs'
 import { review12, linkedTimes } from './review12.mjs'
@@ -512,6 +513,7 @@ review13(rows)
 review12(rows)
 second12(rows)
 third12(rows)
+fourth12(rows)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,

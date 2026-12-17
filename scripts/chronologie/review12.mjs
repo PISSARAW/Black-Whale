@@ -94,8 +94,8 @@ export function review12(rows) {
   const [short, long] = get('398.1').recheck.reversion
   const nLo = get('406.2').lo - 900 - long - 900,
     nHi = get('406.2').lo - 1 - short + 900
-  const cam = get('395.0').model
-  const camera = [cam.lo - nLo, cam.hi - nHi],
+  const [wallLo, wallHi] = get('395.0').linkup.segment
+  const camera = [wallLo - 308 - nLo, wallHi - 32 - nHi],
     brief = [office.model.lo - nLo, office.model.hi - nHi]
   const passage = [maze.model.lo - office.model.lo, maze.model.hi - office.model.hi]
   const start = get('411.4').lo
@@ -110,7 +110,14 @@ export function review12(rows) {
   part(maze, 'Entrée de Nobunaga → dédale, hors attentes non figurées', ...sum(brief, passage))
   // Serialize only the relative constraints. The same solver runs at build
   // time and in the local viewer for user-supplied minute windows.
-  const network = { start, camera, brief, passage }
+  const network = {
+    start,
+    camera,
+    brief,
+    passage,
+    before: get('395.0').connection.before,
+    reversion: [short, long],
+  }
   maze.review12.network = network
   const trial = linkedTimes(network, nLo, nHi, 'office', Math.floor(office.audit.example / 60) * 60)
   for (const [r, id] of [
@@ -126,7 +133,7 @@ export function review12(rows) {
     time(
       r,
       'J12 · essai distinct si Nobunaga entre à la seconde de l’exemple en 3101',
-      ...linkedTimes(network, n, n)[id],
+      ...linkedTimes(network, n, n, undefined, undefined, false)[id],
     )
   }
   const gun = note(
@@ -184,11 +191,17 @@ export function review12(rows) {
 }
 
 // Bounds propagation for a single hypothesis, in seconds since midnight.
-export function linkedTimes(net, lo, hi, pin, minute) {
+export function linkedTimes(net, lo, hi, pin, minute, fromTransmitter = true) {
+  // When the user supplies only the entry instant, its uncertainty says
+  // nothing about the transmitter lifetime. Keep the relative edge below.
+  const [short, long] = net.reversion
+  const [fast, slow] = net.before
   const windows = {
     play: [net.start, 86399],
     look: [net.start, 86399],
-    camera: [0, 86399],
+    camera: fromTransmitter
+      ? [Math.max(0, lo + long - 7200 - slow), Math.min(86399, hi + short - 7200 - fast)]
+      : [0, 86399],
     entry: [lo, hi],
     office: [0, 86399],
     maze: [0, 86399],

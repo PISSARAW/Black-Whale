@@ -155,7 +155,7 @@ function varyDelay(){
 el('delay').onchange=varyDelay
 varyDelay()
 const readings=data.filter(r=>r.reading)
-el('coverage').textContent='Dernière passe · '+audit.filter(r=>r.third12).length+' scènes, dont 8 relues dans Livres et 4 sur traduction. Au J2, testez les trois scènes depuis le tir au poste de la 1001. Au J12, le simulateur permet de tenir compte du dialogue sur Lynch. Aucun nouvel horaire absolu confirmé. Sur les '+audit.length+' scènes réexaminées, '+audit.filter(r=>r.audit.kind==='bound').length+' ont un nouveau créneau d’une heure ou moins par recoupement et '+audit.filter(r=>r.audit.kind==='scenario'&&!wide(r)).length+' autres sous hypothèses. Il en reste '+audit.filter(wide).length+' au-delà d’une heure, dont '+audit.filter(r=>!r.day).length+' souvenirs hors voyage. '+readings.length+' extraits dans Livres, soit '+readings.reduce((n,r)=>n+r.reading.lines.length,0)+' cases ou groupes de cases.'
+el('coverage').textContent='Dernière passe · '+audit.filter(r=>r.fourth12).length+' scènes, dont 8 relues dans Livres et 4 sur traduction. Au J2, testez les trois scènes depuis le tir au poste de la 1001. Au J12, le calcul du casino remonte directement de la transformation de l’émetteur à la lecture de la caméra. Aucun nouvel horaire absolu confirmé. Sur les '+audit.length+' scènes réexaminées, '+audit.filter(r=>r.audit.kind==='bound').length+' ont un nouveau créneau d’une heure ou moins par recoupement et '+audit.filter(r=>r.audit.kind==='scenario'&&!wide(r)).length+' autres sous hypothèses. Il en reste '+audit.filter(wide).length+' au-delà d’une heure, dont '+audit.filter(r=>!r.day).length+' souvenirs hors voyage. '+readings.length+' extraits dans Livres, soit '+readings.reduce((n,r)=>n+r.reading.lines.length,0)+' cases ou groupes de cases.'
 const day=el('day'),minute=el('minute'),tier=el('tier'),query=el('query'),precision=el('precision')
 for(let i=1;i<=12;i++)day.add(new Option('Jour '+i,i))
 day.add(new Option('Hors séquence','x'))
@@ -198,6 +198,14 @@ function draw(){
  if(r.alternative)add(title,'em',' · Point à vérifier')
  add(a,'div',r.place.replaceAll(' - ',' · ').replace(/Room /g,'Suite '))
  const d=add(a,'details','');add(d,'summary','Justification et repères');add(d,'p',r.why)
+ if(r.fourth12){
+ const v=r.fourth12,b=add(d,'div','')
+ b.className='audit'
+ add(b,'strong','Quatrième lecture · '+v.source)
+ add(b,'p',v.text)
+ for(const [name,l,h] of v.parts)add(b,'p',name+' · '+l+(l===h?'':'–'+h)+' s')
+ for(const [name,l,h] of v.times)add(b,'p',name+' · '+fmt(l)+' – '+fmt(h))
+ }
  if(r.third12){
  const v=r.third12,b=add(d,'div','')
  b.className='audit'

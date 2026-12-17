@@ -43,7 +43,9 @@ export function connections(rows) {
   const revivalTime = get('373.1').reading
   note(
     '373.1',
-    'Du corps à terre au retour de Camilla, le relevé dure ' + revivalTime.total + ' dans le modèle. Le récit donné ensuite aux gardes porte sur les mêmes coups de feu.',
+    'Du corps à terre au retour de Camilla, le relevé dure ' +
+      revivalTime.total +
+      ' dans le modèle. Le récit donné ensuite aux gardes porte sur les mêmes coups de feu.',
   )
   note(
     '373.2',
@@ -206,13 +208,26 @@ export function connections(rows) {
   const sweep =
     'Sous les hypothèses du contrôle à partir de 11 h 45 et de la transformation de 2 h ± 15 min. Si le contrôle peut commencer à 11 h, avancer la borne basse de 45 min, dans les limites de la plage précédente. '
   const [wallLo, wallHi] = get('395.0').linkup.segment
+  // Stop at the transformation. Going on to Nobunaga's entry and back
+  // would allow two different durations for the same instructions.
+  const approach = [
+    ...get('395.0').reading.offsets.slice(7),
+    ...get('398.0').reading.offsets,
+    ...get('398.1').reading.offsets.slice(0, 5),
+  ]
+  const before = [
+    Math.floor(32 + approach.reduce((s, z) => s + z[2], 0)),
+    Math.ceil(308 + approach.reduce((s, z) => s + z[3], 0)),
+  ]
+  const noon = get('406.2').lo
+  get('395.0').connection.before = before
   const camera = fit(
     '395.0',
-    wallLo - 300 - 8,
-    wallHi - 30 - 2,
+    noon - 900 - 7200 - 900 - before[1],
+    noon - 1 - 7200 + 900 - before[0],
     'Lecture puis marche vers la 3101',
     sweep +
-      'Si les 2–8 s de consultation précèdent immédiatement le départ et si la marche dans le secteur dure 30 s à 5 min, briefing en parallèle. Sans ce raccord, seule l’attente devant la cloison est située.',
+      'Calcul direct depuis la transformation, sans repasser par l’entrée de Nobunaga. Si les 2–8 s de consultation précèdent immédiatement le départ et si la marche dans le secteur dure 30 s à 5 min, briefing en parallèle. Sans ce raccord, seule l’attente devant la cloison est située.',
   )
   const t = get('395.0').reading
   // Back-project the continuous wall sequence. The meeting can overlap the walk.

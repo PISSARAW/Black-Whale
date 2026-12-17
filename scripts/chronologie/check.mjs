@@ -873,7 +873,7 @@ function testLinked(pin, time) {
 }
 const all12 = testLinked('', '')
 assert.equal(all12.length, 6)
-assert(all12[0].startsWith('09:00 – 10:08:48'))
+assert(all12[0].startsWith('09:00 – 10:07:36'))
 assert(all12[5].startsWith('09:51:53 – 11:01:08'))
 const office12 = testLinked('office', '10:16')
 assert(office12[0].startsWith('09:00 – 09:52:22'))
@@ -901,7 +901,7 @@ assert.deepEqual(Array.from(scene('404.2').second12.times[0].slice(1)), [13500, 
 assert.deepEqual(Array.from(scene('404.2').second12.times[1].slice(1)), [12780, 16379])
 assert.equal(scene('406.0').second12.parts[2][1], 2340)
 assert.equal(scene('406.0').second12.times[2][2], 42952)
-assert(all12[0].endsWith('09:34:24') && all12[1].endsWith('09:34:42'))
+assert(all12[0].endsWith('09:33:48') && all12[1].endsWith('09:34:06'))
 assert(all12[5].endsWith('10:26:30'))
 console.log('Deuxième lecture des 12 scènes et horaires de la 1001 vérifiés.')
 
@@ -933,3 +933,27 @@ elements.sweep.value = '11:45'
 elements.lynch12.checked = false
 assert.deepEqual(testLinked('', ''), all12)
 console.log('Troisième lecture des 12 scènes, tir au poste et dialogue sur Lynch vérifiés.')
+
+assert.equal(catalogue.filter((r) => r.fourth12).length, 12)
+for (const r of batch12) {
+  const { source, text, parts, times } = r.fourth12
+  assert(source && text && parts.length + times.length, r.id)
+  for (const [label, l, h] of [...parts, ...times])
+    assert(label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400, r.id)
+}
+assert.deepEqual(Array.from(scene('395.0').connection.before), [411, 920])
+assert(all12[2].startsWith('09:14:40 – 10:08:08'))
+assert(testLinked('camera', '09:14')[2].startsWith('09:14:40 – 09:14:59'))
+assert(testLinked('camera', '09:13')[0].includes('incompatible'))
+assert(testLinked('camera', '10:09')[0].includes('incompatible'))
+assert(testLinked('play', '10:08')[0].includes('incompatible'))
+assert(testLinked('look', '10:08')[1].startsWith('10:08 – 10:08:08'))
+elements.simulate.checked = true
+assert(find('12', '10:07', '', '1', 'batch12').includes('Ch. 405.0'))
+assert(!find('12', '10:08', '', '1', 'batch12').includes('Ch. 405.0'))
+assert(find('12', '10:08', '', '1', 'batch12').includes('Ch. 405.1'))
+assert(!find('12', '10:09', '', '1', 'batch12').includes('Ch. 405.1'))
+elements.simulate.checked = false
+assert(!find('12', '10:08', '', '1', 'batch12').includes('Ch. 405.1'))
+assert(find('12', '', '', '1', 'batch12').includes('Ch. 405.1'))
+console.log('Quatrième lecture vérifiée, caméra et casino contrôlés aux minutes limites.')

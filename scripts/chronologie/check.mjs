@@ -56,9 +56,9 @@ assert.throws(() => propagate(rows, [['b', 'a', 1]]), /impossible/)
 console.log('Filtres, propagation et contradictions vérifiés.')
 assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
-assert.equal(find('', '', '', '', 'model').length, 157)
+assert.equal(find('', '', '', '', 'model').length, 159)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 16)
+assert.equal(find('', '', '', '', 'wide').length, 14)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -166,10 +166,10 @@ for (const [filter, n] of Object.entries({
   sixthgain: 5,
   seventh: 34,
   seventhgain: 2,
-  gained: 104,
+  gained: 106,
   relative: 3,
   eighth: 32,
-  open: 3,
+  open: 1,
   past: 5,
   sync: 31,
   montage: 30,
@@ -181,7 +181,9 @@ for (const [filter, n] of Object.entries({
   split23: 2,
   batch21: 21,
   royal21: 5,
-  remaining: 16,
+  batch16: 16,
+  gain16: 2,
+  remaining: 14,
 })) {
   for (const simulation of [true, false]) {
     elements.simulate.checked = simulation
@@ -206,12 +208,12 @@ assert(scene('386.3').audit.example < scene('386.5').audit.example)
 assert(scene('420.3').audit.example > scene('419.4').audit.example)
 assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
 elements.reviewLeft.onclick()
-assert.equal(elements.results.children.length, 16)
+assert.equal(elements.results.children.length, 14)
 elements.origin.value = '398.2'
 elements.originTime.value = '11:30'
 elements.originTime.oninput()
 assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
-assert.equal(elements.results.children.length, 16)
+assert.equal(elements.results.children.length, 14)
 assert.equal(scene('398.2').lo, 0)
 const secondPass = reviewed.filter((r) => r.recheck)
 assert.equal(secondPass.length, 70)
@@ -707,4 +709,43 @@ assert(find('8', '09:00', 'Kurapika', '1', 'royal21').includes('Ch. 382.6'))
 assert(!find('8', '09:55', '', '1', 'royal21').length)
 elements.simulate.checked = false
 assert(!find('8', '09:00', 'Kurapika', '1', 'royal21').length)
-console.log('21 scènes vérifiées, 5 simulations liées, 16 plages restantes.')
+elements.batch16.onclick()
+assert.equal(elements.results.children.length, 16)
+elements.gain16.onclick()
+assert.equal(elements.results.children.length, 2)
+const batch16 = catalogue.filter((r) => r.cuts)
+assert.equal(batch16.filter((r) => r.reading).length, 11)
+for (const r of batch16) {
+  assert(r.cuts.previous[1] - r.cuts.previous[0] > 3600)
+  assert(r.cuts.parts.length + r.cuts.times.length)
+  for (const [label, l, h] of [...r.cuts.parts, ...r.cuts.times])
+    assert(
+      label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
+      r.id,
+    )
+}
+for (const [id, next] of [
+  ['377.0', '377.1'],
+  ['386.1', '386.2'],
+]) {
+  const r = scene(id),
+    n = scene(next)
+  const [, a, b] = r.cuts.parts.at(-1)
+  assert.equal(r.model.lo + b, n.model.lo)
+  assert.equal(r.model.hi + a, n.model.hi)
+  assert(r.audit.example + a <= n.audit.example && n.audit.example <= r.audit.example + b)
+  const [, short, long] = r.cuts.times
+  assert(short[2] - short[1] <= 3600 && long[2] - long[1] > 3600)
+}
+assert.equal(scene('377.0').day, 3)
+assert.equal(scene('377.0').model.day, 4)
+console.log('16 scènes vérifiées, 2 raccords conditionnels, 14 plages restantes.')
+const beats = scene('386.1').cuts.beats
+assert.equal(beats[0][1], scene('386.1').model.lo)
+assert.equal(beats.at(-1)[2], scene('386.2').model.hi)
+assert.equal(scene('377.0').reading.clock.at(-1)[0], scene('377.1').model.lo)
+elements.simulate.checked = true
+assert(find('9', '09:56', 'remerciement', '2', 'gain16').includes('Ch. 386.1'))
+assert(!find('9', '09:56', 'Salut', '2', 'gain16').length)
+elements.simulate.checked = false
+assert(!find('9', '09:56', 'remerciement', '2', 'gain16').length)

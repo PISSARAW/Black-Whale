@@ -125,9 +125,9 @@
   }
   .view {
     width: 100%;
-    height: clamp(7rem, 32vh, 23rem);
-    object-fit: cover;
-    mask-image: linear-gradient(black 68%, transparent);
+    aspect-ratio: 16 / 9;
+    max-height: 51dvh;
+    object-fit: contain;
   }
   .portrait {
     display: inline-block;

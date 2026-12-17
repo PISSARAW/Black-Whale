@@ -886,3 +886,21 @@ assert(testLinked('office', '08:59')[0].includes('incompatible'))
 assert(testLinked('maze', '')[0].includes('Indiquez'))
 assert.deepEqual(testLinked('', ''), all12)
 console.log('12 scènes vérifiées, contraintes croisées du J12 et séquence de la 1002 contrôlées.')
+
+assert.equal(catalogue.filter((r) => r.second12).length, 12)
+for (const r of batch12) {
+  const { parts, times } = r.second12
+  assert(parts.length + times.length > 0)
+  for (const [label, l, h] of [...parts, ...times])
+    assert(label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400, r.id)
+}
+assert.equal(find('2', '14:00', 'Camilla', '1', 'batch12').length, 3)
+assert.equal(find('2', '19:00', 'Camilla', '1', 'batch12').length, 0)
+assert.deepEqual(Array.from(scene('373.0').second12.parts[0].slice(1)), [105, 324])
+assert.deepEqual(Array.from(scene('404.2').second12.times[0].slice(1)), [13500, 15659])
+assert.deepEqual(Array.from(scene('404.2').second12.times[1].slice(1)), [12780, 16379])
+assert.equal(scene('406.0').second12.parts[2][1], 2340)
+assert.equal(scene('406.0').second12.times[2][2], 42952)
+assert(all12[0].endsWith('09:34:24') && all12[1].endsWith('09:34:42'))
+assert(all12[5].endsWith('10:26:30'))
+console.log('Deuxième lecture des 12 scènes et horaires de la 1001 vérifiés.')

@@ -1,3 +1,4 @@
+import { second12 } from './second12.mjs'
 import { review12, linkedTimes } from './review12.mjs'
 import { review13 } from './review13.mjs'
 import { review14 } from './review14.mjs'
@@ -327,11 +328,11 @@ for (const r of rows.values()) {
   if (r.place.includes('portal route')) r.tier = '—'
   assert(r.lo <= r.hi, r.id)
 }
-hp(
+infer(
   '373',
   2,
-  '18:00-',
-  'Hunterpedia situe l’attaque en soirée. 18 h est une convention de recherche, sans horloge imprimée.',
+  '12:00-17:59:59',
+  'T. 36, p. 60, Benjamin situe la confrontation en 1001 dans l’après-midi du J2. Par convention, on cherche toute la séquence de midi à 18 h. Hunterpedia la place en soirée. Aucun cadran ne tranche la limite de fin.',
 )
 infer(
   '410.1',
@@ -508,6 +509,7 @@ cuts(rows)
 review14(rows)
 review13(rows)
 review12(rows)
+second12(rows)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,

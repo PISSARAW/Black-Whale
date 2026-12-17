@@ -72,11 +72,11 @@
   }
   line {
     stroke: #f2c75c;
-    stroke-width: 0.45;
-    stroke-dasharray: 1.2 1;
+    stroke-width: 1.35;
+    stroke-dasharray: 5 4;
     vector-effect: non-scaling-stroke;
     marker-end: url(#delta-arrow);
-    animation: trace 1.2s linear infinite;
+    animation: trace 1.2s linear 2;
   }
   marker path {
     fill: #f2c75c;
@@ -84,9 +84,9 @@
   circle {
     fill: rgba(242, 199, 92, 0.25);
     stroke: #f2c75c;
-    stroke-width: 0.45;
+    stroke-width: 1.35;
     vector-effect: non-scaling-stroke;
-    animation: delta-pulse 1.4s ease-out infinite;
+    animation: delta-pulse 1.4s ease-out 2;
   }
   circle.arrival {
     stroke: #65d6a1;
@@ -102,7 +102,7 @@
   p {
     position: absolute;
     left: 0.65rem;
-    bottom: 0.65rem;
+    bottom: 2.8rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;
@@ -114,12 +114,12 @@
     padding: 0.25rem 0.4rem;
     background: rgba(8, 14, 18, 0.88);
     color: var(--text-secondary);
-    font: 0.5rem var(--font-mono);
+    font: 0.65rem var(--font-mono);
     text-transform: uppercase;
   }
   @keyframes trace {
     to {
-      stroke-dashoffset: -4;
+      stroke-dashoffset: -18;
     }
   }
   @keyframes delta-pulse {
@@ -128,8 +128,6 @@
     }
     to {
       opacity: 0.15;
-      transform: scale(1.35);
-      transform-origin: center;
     }
   }
   @media (prefers-reduced-motion: reduce) {

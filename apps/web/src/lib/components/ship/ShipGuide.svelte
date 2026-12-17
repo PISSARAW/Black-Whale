@@ -1,6 +1,6 @@
 <script lang="ts">
   import { mapState } from '$lib/state/mapState.svelte'
-  import { t } from '$lib/i18n'
+  import { t, locale } from '$lib/i18n'
   import SpoilerFilter from '$lib/components/SpoilerFilter.svelte'
   import type { PageData } from '../../../routes/ship/$types'
 
@@ -38,6 +38,12 @@
 <p class="help">{$t.ship.workspace.mapHelp}</p>
 <section>
   <h3>{$t.ship.mapLegend}</h3>
+  <p>{$t.mapUi.canonNoteTitle}</p>
+  <p>
+    {$locale === 'fr'
+      ? 'Les contours gris en pointillés indiquent des espaces déduits. Les hachures signalent les ponts non reconstruits. Un trait fin relie un repère décalé à son emplacement sur le plan.'
+      : 'Dashed grey outlines mark inferred spaces. Hatching marks decks without a reconstruction. A fine line connects a displaced marker to its map anchor.'}
+  </p>
   <ul aria-label={$t.ship.legendLabel}>
     {#each legend as status (status.label)}
       <li><i style={`--status-color:${status.color}`}></i>{status.label}</li>

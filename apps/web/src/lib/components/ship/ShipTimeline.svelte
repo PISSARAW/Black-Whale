@@ -112,7 +112,7 @@
 <svelte:window onkeydown={handleKeydown} />
 <svelte:document onvisibilitychange={visibilityChanged} />
 
-<footer class="timeline">
+<footer class="timeline" style:--progress={Math.max(0, progress) + '%'}>
   <div class="timeline-bar">
     <button
       class="timeline-toggle"
@@ -120,10 +120,10 @@
       aria-controls="ship-timeline-events"
       onclick={() => (expanded = !expanded)}
     >
-      <span class="timeline-label"
-        >{$t.ship.timeline}{active?.moment ? ' · ' + stepLabel : ''}
-        <span aria-hidden="true">{expanded ? '−' : '+'}</span></span
-      >
+      <span class="timeline-label">
+        {$t.ship.timeline}{active?.moment ? ' · ' + stepLabel : ''}
+        <span aria-hidden="true">{expanded ? '−' : '+'}</span>
+      </span>
       <span class="event-title">{active?.title || $t.ship.currentState}</span>
     </button>
     <div class="event-navigation">
@@ -131,8 +131,10 @@
         class="step"
         aria-label={$t.ship.workspace.previous}
         disabled={cursor <= 0 || !entries.length}
-        onclick={() => step(cursor - 1)}>←</button
+        onclick={() => step(cursor - 1)}
       >
+        ←
+      </button>
       <span class="event-meta">
         {$t.ship.chapterBadge} <strong>{ship.currentEvt?.chapter.number ?? '—'}</strong>
         {#if active?.moment}
@@ -145,22 +147,28 @@
         class="step"
         aria-label={$t.ship.workspace.next}
         disabled={cursor >= entries.length - 1 || !entries.length}
-        onclick={() => step(cursor + 1)}>→</button
+        onclick={() => step(cursor + 1)}
       >
+        →
+      </button>
       <button
         class="play"
         aria-label={playing ? $t.ship.workspace.pause : $t.ship.workspace.play}
         aria-pressed={playing}
         disabled={cursor >= entries.length - 1 || !entries.length}
-        onclick={() => (playing ? stop() : (playing = true))}>{playing ? 'Ⅱ' : '▶'}</button
+        onclick={() => (playing ? stop() : (playing = true))}
       >
+        {playing ? 'Ⅱ' : '▶'}
+      </button>
       <button
         class="changes"
         aria-label={$t.ship.workspace.showChanges}
         aria-pressed={mapState.showEventChanges}
         disabled={!!active?.moment || !data.nextEventDelta?.length}
-        onclick={() => (mapState.showEventChanges = !mapState.showEventChanges)}>△</button
+        onclick={() => (mapState.showEventChanges = !mapState.showEventChanges)}
       >
+        △
+      </button>
     </div>
   </div>
   {#if expanded}
@@ -173,11 +181,11 @@
           onchange={(event) => step(Number(event.currentTarget.value))}
         >
           {#each entries as event, index (event.id)}
-            <option value={index}
-              >{$t.common.chapterShort(event.chapter.number)} · {event.moment
+            <option value={index}>
+              {$t.common.chapterShort(event.chapter.number)} · {event.moment
                 ? stepLabel
-                : event.sequence} — {event.title}</option
-            >
+                : event.sequence} — {event.title}
+            </option>
           {/each}
         </select>
         <div class="range-row">
@@ -206,8 +214,12 @@
 
 <style>
   .timeline {
+    min-width: 0;
     border-top: 1px solid var(--line);
-    background: var(--surface-deep);
+    background:
+      linear-gradient(to right, var(--accent-gold) var(--progress), transparent var(--progress)) top
+        left/100% 2px no-repeat,
+      var(--surface-deep);
   }
   .timeline-bar {
     display: flex;
@@ -232,7 +244,7 @@
   }
   .timeline-label {
     color: var(--accent-gold);
-    font: 0.6rem var(--font-mono);
+    font: 0.68rem var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -312,7 +324,7 @@
     align-items: center;
     margin-top: 0.8rem;
     color: var(--text-muted);
-    font: 0.6rem var(--font-mono);
+    font: 0.68rem var(--font-mono);
   }
   input {
     flex: 1;
@@ -333,17 +345,20 @@
   }
   @media (max-width: 600px) {
     .timeline-bar {
-      gap: 0.25rem;
-      padding: 0.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding: 0.25rem 0.5rem;
     }
     .timeline-toggle {
       flex: 1;
     }
     .event-navigation {
-      gap: 0.2rem;
+      gap: 0.1rem;
+      justify-content: space-between;
     }
     .event-meta {
-      display: none;
+      font-size: 0.6rem;
     }
   }
 </style>

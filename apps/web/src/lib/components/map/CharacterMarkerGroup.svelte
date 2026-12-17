@@ -4,12 +4,16 @@
   import type { MarkerGroup } from './markerGroups'
   import { markerInitials } from './markerGroups'
 
-  let {
-    group,
-    compact = false,
-    offsetBelowLabel = false,
-  }: { group: MarkerGroup; compact?: boolean; offsetBelowLabel?: boolean } = $props()
+  let { group, compact = false }: { group: MarkerGroup; compact?: boolean } = $props()
   let open = $state(false)
+  let dialog: HTMLDialogElement
+  const heading = $derived.by(() => {
+    const first = group.markers[0]
+    if (compact) return first?.tierLabel || $t.perspectiveUi.outsideTier
+    return group.markers.every((m) => m.locationId === first?.locationId)
+      ? first?.locationLabel || $t.perspectiveUi.unspecifiedLocation
+      : $t.mapUi.presenceList
+  })
   let touchHandled = false
   let touchReset: ReturnType<typeof setTimeout> | undefined
   let label = $derived(
@@ -19,7 +23,7 @@
   )
 
   function show(marker: MarkerGroup['markers'][number]) {
-    open = false
+    dialog.close()
     mapState.openExplainPanel({
       kind: 'character',
       subject: marker.perceivedIdentity,
@@ -27,7 +31,9 @@
       tier: marker.tierLabel || $t.perspectiveUi.outsideTier,
       certainty: marker.certainty || 'UNKNOWN',
       temporalLabel: marker.temporalLabel || $t.perspectiveUi.unknownStatus,
-      source: marker.sourceLabel || $t.mapUi.directObservation,
+      source: [marker.sourceLabel || $t.mapUi.directObservation, marker.spotLabel]
+        .filter(Boolean)
+        .join(' · '),
       observedAt: marker.temporalDetail || marker.sinceLabel || '—',
       knowledgeState: marker.knowledgeState,
       profileSlug: marker.profileSlug,
@@ -36,7 +42,10 @@
 
   function activate() {
     if (group.markers.length === 1 && group.markers[0]) show(group.markers[0])
-    else open = !open
+    else {
+      open = true
+      dialog.showModal()
+    }
   }
 
   function keepTouchFromPanning(event: PointerEvent) {
@@ -66,40 +75,55 @@
 <div
   class="marker-group"
   class:compact
-  class:offset-below-label={offsetBelowLabel}
+  data-follow-target={group.markers.some((m) => m.isFollowTarget) ? 'true' : undefined}
+  data-certainty={group.certainty}
   style={`left:${group.x}%;top:${group.y}%;--marker-color:${group.color};`}
 >
   <button
     type="button"
     class="group-badge"
+    aria-haspopup={group.markers.length > 1 ? 'dialog' : undefined}
     aria-expanded={group.markers.length > 1 ? open : undefined}
-    aria-label={$t.mapUi.presenceGroup(group.markers.length, group.markers[0]?.locationLabel || '')}
+    aria-label={$t.mapUi.presenceGroup(group.markers.length, heading)}
     onpointerdown={keepTouchFromPanning}
     onpointerup={(event) => runTouchAction(event, activate)}
-    onclick={() => runClickAction(activate)}>{label}</button
+    onclick={() => runClickAction(activate)}
   >
-  {#if open}
-    <section class="group-list" aria-label={$t.mapUi.presenceList}>
-      <header>
-        <strong>{group.markers[0]?.locationLabel}</strong>
-        <button type="button" aria-label={$t.common.close} onclick={() => (open = false)}>×</button>
-      </header>
-      {#each group.markers as marker (marker.id)}
-        <button
-          type="button"
-          class="person"
-          onpointerdown={keepTouchFromPanning}
-          onpointerup={(event) => runTouchAction(event, () => show(marker))}
-          onclick={() => runClickAction(() => show(marker))}
-        >
-          <span>{markerInitials(marker.perceivedIdentity)}</span>
-          <span
-            ><strong>{marker.perceivedIdentity}</strong><small>{marker.temporalLabel}</small></span
+    {label}
+  </button>
+  <dialog
+    class="group-dialog"
+    bind:this={dialog}
+    aria-label={heading}
+    onclose={() => (open = false)}
+  >
+    {#if open}
+      <section class="group-list" aria-label={$t.mapUi.presenceList}>
+        <header>
+          <strong>{heading}</strong>
+          <button type="button" aria-label={$t.common.close} onclick={() => dialog.close()}>
+            ×
+          </button>
+        </header>
+        {#each group.markers as marker (marker.id)}
+          <button
+            type="button"
+            class="person"
+            onpointerdown={keepTouchFromPanning}
+            onpointerup={(event) => runTouchAction(event, () => show(marker))}
+            onclick={() => runClickAction(() => show(marker))}
           >
-        </button>
-      {/each}
-    </section>
-  {/if}
+            <span>{markerInitials(marker.perceivedIdentity)}</span>
+            <span>
+              <strong>{marker.perceivedIdentity}</strong><small>
+                {[marker.locationLabel, marker.temporalLabel].filter(Boolean).join(' · ')}
+              </small>
+            </span>
+          </button>
+        {/each}
+      </section>
+    {/if}
+  </dialog>
 </div>
 
 <style>
@@ -109,11 +133,16 @@
     transform: translate(-50%, -50%);
     pointer-events: auto;
   }
-  .marker-group.offset-below-label {
-    transform: translate(
-      calc(-50% + var(--marker-nudge-x, 0px)),
-      calc(-50% + var(--marker-nudge-y, 0px))
-    );
+  .marker-group:is([data-certainty='PROBABLE'], [data-certainty='POSSIBLE']) .group-badge {
+    border-style: dashed;
+  }
+  .marker-group:is([data-certainty='UNKNOWN'], [data-certainty='LAST_KNOWN']) .group-badge {
+    border-style: dotted;
+  }
+  .group-badge:hover,
+  .marker-group[data-follow-target] .group-badge {
+    outline: 2px solid var(--accent-gold-bright);
+    outline-offset: 2px;
   }
   .group-badge {
     display: grid;
@@ -126,45 +155,51 @@
     background: var(--marker-color);
     color: #071015;
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--marker-color) 75%, white);
-    font: 700 0.55rem/1 var(--font-mono);
+    font: 700 0.64rem/1 var(--font-mono);
     cursor: pointer;
     touch-action: manipulation;
   }
   .compact .group-badge {
     min-width: 1.35rem;
     height: 1.35rem;
-    font-size: 0.5rem;
+    font-size: 0.6rem;
   }
   .group-badge:focus-visible {
     outline: 2px solid var(--accent-gold-bright);
     outline-offset: 3px;
   }
-  .group-list {
-    position: absolute;
-    z-index: 30;
-    bottom: calc(100% + 0.55rem);
-    left: 50%;
-    width: min(18rem, calc(100vw - 2rem));
-    max-height: 16rem;
+  .group-dialog::backdrop {
+    background: #04080a80;
+  }
+  .group-dialog {
+    position: fixed;
+    margin: auto;
+    color: var(--text-primary);
+    width: min(22rem, calc(100vw - 2rem));
+    max-height: min(28rem, 75dvh);
     overflow-y: auto;
+    overscroll-behavior: contain;
+    pointer-events: auto;
     border: 1px solid var(--line-strong);
     border-radius: 0.55rem;
     padding: 0.45rem;
     background: var(--surface-panel);
     box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
-    transform: translateX(-50%);
   }
   .group-list header {
+    position: sticky;
+    top: 0;
+    background: var(--surface-panel);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.6rem;
     padding: 0.2rem 0.3rem 0.45rem;
     color: var(--text-primary);
   }
   .group-list header button {
-    width: 2rem;
-    height: 2rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border: 0;
     background: transparent;
     color: var(--text-secondary);
@@ -205,7 +240,7 @@
   }
   .person small {
     color: var(--text-muted);
-    font-size: 0.58rem;
+    font-size: 0.68rem;
   }
   .person:hover {
     background: var(--surface-raised);

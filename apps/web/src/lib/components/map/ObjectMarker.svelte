@@ -64,12 +64,6 @@
     transform: translate(-50%, -50%);
     filter: drop-shadow(0 0 7px rgba(255, 196, 65, 0.7));
   }
-  .object-marker.tier-marker {
-    transform: translate(
-      calc(-50% + var(--marker-nudge-x, 0px)),
-      calc(-50% + var(--marker-nudge-y, 0px))
-    );
-  }
   .core {
     position: relative;
     z-index: 1;
@@ -90,7 +84,7 @@
     inset: -0.2rem;
     border: 1px solid #ffd96a;
     border-radius: 50%;
-    animation: object-pulse 1.7s ease-out infinite;
+    animation: object-pulse 1.7s ease-out 2;
   }
   .object-marker:focus-visible {
     outline: 2px solid #fff0ae;

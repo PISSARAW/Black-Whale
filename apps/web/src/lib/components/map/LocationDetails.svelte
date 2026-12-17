@@ -137,7 +137,10 @@
       {locationDetails.name}
     </h2>
     <p class="context">
-      {locationDetails.tier}{locationDetails.parent ? ` · ${locationDetails.parent}` : ''}
+      {locationDetails.tier}{locationDetails.parent &&
+      locationDetails.parent !== locationDetails.tier
+        ? ` · ${locationDetails.parent}`
+        : ''}
     </p>
 
     {#if photo}
@@ -151,24 +154,30 @@
       />
     {/if}
 
+    {#if walkHref}
+      <a href={walkHref} class="walk" data-hatsu-pass>
+        {$t.mapUi.walkThere} →
+      </a>
+    {/if}
+
     <section>
       <h3>
-        {$t.mapUi.charactersHere}
+        {$t.mapUi.charactersHere} · {locationDetails.presentCharacters.length}
       </h3>
       {#if locationDetails.presentCharacters.length > 0}
         <ul>
           {#each locationDetails.presentCharacters as character (character.id)}
-            <li>
+            <li class:uncertain={character.certainty !== 'CONFIRMED'}>
               <span class="person">
                 <span class="dot"></span>
                 {character.name}
               </span>
-              <span class="certainty"
-                >{character.certainty === 'POSSIBLE'
+              <span class="certainty">
+                {character.certainty === 'POSSIBLE'
                   ? positionCopy[$locale].labels.POSSIBLE
                   : ($t.mapUi.certainty as Record<string, string>)[character.certainty] ||
-                    $t.mapUi.certainty.UNKNOWN}</span
-              >
+                    $t.mapUi.certainty.UNKNOWN}
+              </span>
             </li>
           {/each}
         </ul>
@@ -176,12 +185,6 @@
         <p class="empty">{$t.mapUi.noCharacterHere}</p>
       {/if}
     </section>
-
-    {#if walkHref}
-      <a href={walkHref} class="walk" data-hatsu-pass>
-        {$t.mapUi.walkThere} →
-      </a>
-    {/if}
 
     <p class="source">
       {$t.mapUi.derivedFrom}
@@ -202,7 +205,7 @@
     flex-direction: column;
     overflow-y: auto;
     border-left: 1px solid var(--accent-gold);
-    padding: 1.5rem;
+    padding: 1.25rem 1.25rem 5rem;
     background: var(--surface-panel);
     color: var(--text-primary);
     box-shadow: -1rem 0 2.5rem rgba(0, 0, 0, 0.45);
@@ -242,6 +245,7 @@
     display: block;
     width: 100%;
     height: auto;
+    flex: none;
     margin-bottom: 1.25rem;
     border-radius: 3px;
   }
@@ -256,12 +260,14 @@
   }
   ul {
     display: grid;
-    gap: 0.45rem;
+    gap: 0;
     margin: 0;
     padding: 0;
     list-style: none;
   }
   li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -280,15 +286,19 @@
     border-radius: 50%;
     background: var(--state-known);
   }
+  .uncertain .dot {
+    background: transparent;
+    border: 1px dashed currentColor;
+  }
   .certainty {
-    color: var(--text-faint);
-    font: 0.52rem var(--font-mono);
+    color: var(--text-muted);
+    font: 0.63rem var(--font-mono);
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
   .walk {
     display: block;
-    margin-top: 1.5rem;
+    margin: 0 0 1rem;
     border: 1px solid var(--line-strong);
     border-radius: 0.35rem;
     padding: 0.55rem;
@@ -305,7 +315,7 @@
   .source {
     margin: auto 0 0;
     padding-top: 2rem;
-    color: var(--text-faint);
+    color: var(--text-muted);
     font-size: 0.62rem;
   }
   @media (max-width: 600px) {
@@ -313,7 +323,7 @@
       top: auto;
       bottom: 0;
       width: 100%;
-      height: 58%;
+      height: 46%;
       padding: 1rem;
       border-top: 1px solid var(--accent-gold);
       border-left: 0;

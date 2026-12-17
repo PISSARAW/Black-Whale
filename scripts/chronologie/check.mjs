@@ -54,11 +54,11 @@ assert.equal(rows.get('a').lo, 30)
 assert.equal(rows.get('a').hi, 50)
 assert.throws(() => propagate(rows, [['b', 'a', 1]]), /impossible/)
 console.log('Filtres, propagation et contradictions vérifiés.')
-assert.equal(find('', '', '', '', 'wide').length, 158)
+assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
-assert.equal(find('', '', '', '', 'model').length, 104)
+assert.equal(find('', '', '', '', 'model').length, 122)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 70)
+assert.equal(find('', '', '', '', 'wide').length, 59)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -140,7 +140,7 @@ for (const r of reviewed) {
   assert(previous[1] - previous[0] > 3600 && note.length > 40, r.id)
   if (offset) {
     assert(offset.lo <= offset.hi && scene(offset.origin).day === r.day, r.id)
-    assert(!r.model, r.id)
+    if (r.model) assert(r.recheck && r.audit.kind === 'scenario', r.id)
   }
   if (example != null) {
     const m = r.model ?? r
@@ -154,11 +154,13 @@ for (const r of reviewed) {
 for (const [filter, n] of Object.entries({
   audit: 123,
   bound: 3,
-  gained: 50,
-  relative: 32,
-  open: 27,
+  second: 70,
+  newgain: 11,
+  gained: 61,
+  relative: 22,
+  open: 19,
   past: 5,
-  remaining: 70,
+  remaining: 59,
 })) {
   for (const simulation of [true, false]) {
     elements.simulate.checked = simulation
@@ -183,13 +185,44 @@ assert(scene('386.3').audit.example < scene('386.5').audit.example)
 assert(scene('420.3').audit.example > scene('419.4').audit.example)
 assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
 elements.reviewLeft.onclick()
-assert.equal(elements.results.children.length, 70)
+assert.equal(elements.results.children.length, 59)
 elements.origin.value = '398.2'
 elements.originTime.value = '11:30'
 elements.originTime.oninput()
 assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
-assert.equal(elements.results.children.length, 70)
+assert.equal(elements.results.children.length, 59)
 assert.equal(scene('398.2').lo, 0)
+const secondPass = reviewed.filter((r) => r.recheck)
+assert.equal(secondPass.length, 70)
+for (const r of secondPass) {
+  const { previous, note, sources } = r.recheck
+  assert(previous[1] - previous[0] > 3600 && note.length > 60 && sources.length > 0, r.id)
+  assert(
+    sources.every((url) => new URL(url).protocol === 'https:'),
+    r.id,
+  )
+}
+assert.equal(scene('412.0').lo, scene('413.5').lo - 5 * 3600)
+assert.equal(scene('412.0').model.lo, 9 * 3600 + 15 * 60 + 39)
+assert.deepEqual([...scene('398.1').recheck.reversion], [6994, 7067])
+assert.equal(scene('398.2').audit.offset.lo, -48)
+assert.equal(scene('398.3').audit.offset.hi, 153)
+assert.equal(scene('419.3').model.lo - scene('419.2').model.lo, 102)
+assert.equal(scene('419.3').model.hi - scene('419.2').model.hi, 202)
+assert.equal(scene('420.3').model.hi, 55072)
+elements.second.onclick()
+assert.equal(elements.results.children.length, 70)
+elements.newgain.onclick()
+assert.equal(elements.results.children.length, 11)
 console.log(
-  '123 recoupements vérifiés, dont 3 repères, 50 simulations sous une heure et 70 fenêtres encore larges.',
+  '70 scènes vérifiées, 11 créneaux conditionnels supplémentaires, 59 fenêtres encore larges.',
 )
+
+for (const r of secondPass) {
+  const offset = r.audit.offset
+  if (!r.model || !offset) continue
+  const difference = r.audit.example - scene(offset.origin).audit.example
+  assert(offset.lo <= difference && difference <= offset.hi, r.id)
+}
+assert.equal(scene('400.3').model.lo, 13 * 3600 + 30 * 60 - 110)
+assert.equal(scene('400.3').model.lo - scene('400.2').model.lo, scene('400.2').reading.max + 600)

@@ -660,8 +660,8 @@ export function review(rows) {
     '411.5',
     '411.4',
     0,
-    600,
-    'Présence d’Oito et du bébé dans la chambre attenante pendant l’ouverture et le débat précédant le report. On retient les dix premières minutes du scénario 412.0, sans dater leur arrivée.',
+    959,
+    'Présence d’Oito et du bébé dans la chambre attenante pendant l’ouverture et le débat précédant le report. On retient l’ouverture et la minute de 9 h 15 en 412.0, sans dater leur arrivée.',
     'Chapter_411',
   )
   entry(
@@ -1029,7 +1029,7 @@ export function review(rows) {
     ['359.4', '360.0', 0, 120, 'Découverte puis interrogatoire dans le même secteur'],
     ['386.5', '389.0', 99, 1327, 'Réaction, convocation, déplacement de Kanjidol'],
     ['390.4', '391.1', 48, Infinity, 'Fin de l’interrogatoire du client avant le départ du duo'],
-    ['411.4', '411.5', 0, 600, 'Même séance, chambre attenante'],
+    ['411.4', '411.5', 0, 959, 'Même séance, chambre attenante'],
     ['415.3', '417.3', 60, Infinity, 'Coventoba quitte la 1003 avant la détention'],
     ['415.5', '417.1', 30, Infinity, 'Ordre en 1005 puis trajet de Tubeppa en 1001'],
     ['415.6', '417.1', 30, Infinity, 'Trajet de Tyson de la 1006 vers la 1001'],
@@ -1104,19 +1104,6 @@ export function review(rows) {
   get('405.2').tier = '3'
   get('375.1').basis = 'Borne indicative'
   get('404.1').basis = 'Recoupement'
-  for (const r of cohort) {
-    const audit = r.audit
-    audit.peers = []
-    if (r.day)
-      for (const person of r.people) {
-        const same = [...rows.values()].filter(
-          (p) => p.day === r.day && p !== r && p.people.includes(person),
-        )
-        const fixed = same.filter((p) => p.hi - p.lo <= 3600)
-        if (same.length)
-          audit.peers.push({ person, ids: same.map((p) => p.id), fixed: fixed.map((p) => p.id) })
-      }
-  }
   for (const r of cohort) {
     assert(r.audit, 'Fiche manquante ' + r.id)
     if (r.audit.kind === 'open' && r.model) r.audit.kind = 'scenario'

@@ -12,7 +12,7 @@
 <label>Minute compatible<input type="time" id="minute"></label>
 <label>Niveau<select id="tier"><option value="">Tous les niveaux</option></select></label>
 <label>Lieu, nom ou chapitre<input type="search" id="query" placeholder="1014, Theta…"></label>
-<label>Précision<select id="precision"><option value="">Toutes</option><option value="3600">Une heure ou moins</option><option value="59">Minute proposée</option><option value="audit">123 scènes réexaminées</option><option value="bound">Nouveaux repères ≤ 1 h</option><option value="gained">Nouvelles simulations ≤ 1 h</option><option value="relative">Minutage relatif</option><option value="open">Sans raccord chiffré</option><option value="past">Souvenirs hors voyage</option><option value="remaining">Restent au-delà de 1 h</option><option value="initial">166 scènes de départ</option><option value="pending">Sans relevé parmi les 166</option><option value="clock">Gestes minutés</option><option value="reading">Extraits relus</option><option value="model">Créneaux simulés</option><option value="wide">Plus d’une heure</option><option value="conflict">Désaccords</option><option value="unknown">Heure ouverte</option></select></label>
+<label>Précision<select id="precision"><option value="">Toutes</option><option value="3600">Une heure ou moins</option><option value="59">Minute proposée</option><option value="second">70 derniers recoupements</option><option value="newgain">Derniers créneaux ≤ 1 h</option><option value="audit">123 scènes réexaminées</option><option value="bound">Nouveaux repères ≤ 1 h</option><option value="gained">Nouvelles simulations ≤ 1 h</option><option value="relative">Minutage relatif</option><option value="open">Sans raccord chiffré</option><option value="past">Souvenirs hors voyage</option><option value="remaining">Restent au-delà de 1 h</option><option value="initial">166 scènes de départ</option><option value="pending">Sans relevé parmi les 166</option><option value="clock">Gestes minutés</option><option value="reading">Extraits relus</option><option value="model">Créneaux simulés</option><option value="wide">Plus d’une heure</option><option value="conflict">Désaccords</option><option value="unknown">Heure ouverte</option></select></label>
 <button type="reset">Effacer les filtres</button></form>
 <label><input id="simulate" type="checkbox" style="width:auto"> Utiliser les créneaux simulés pour la recherche par minute</label>
 <details id="lab"><summary>Tester une heure de départ pour les séquences sans horloge</summary>
@@ -20,7 +20,7 @@
 <label>Séquence<select id="origin"><option value="">Choisir un passage</option></select></label>
 <label>Départ supposé<input id="originTime" type="time"></label>
 <div id="projection" aria-live="polite"></div></details>
-<p class="hint">La minute d’exemple illustre un scénario au milieu de la plage. La recherche couvre toutes les minutes compatibles.</p><nav><button id="reviewAll" type="button">Les 123 fiches</button><button id="reviewLeft" type="button">Encore sans créneau</button><button data-preset="||Nobunaga">Infiltration</button><button data-preset="7|22:30|384">Cha-R</button><button data-preset="8|21:01|">Récital et tir</button><button data-preset="3|01:27|Fugetsu">Réveil de Fugetsu</button><button data-preset="12|14:15|">Loi martiale</button><button data-preset="||1014">Suite 1014</button></nav>
+<p class="hint">La minute d’exemple illustre un scénario au milieu de la plage. La recherche couvre toutes les minutes compatibles.</p><nav><button id="reviewAll" type="button">Les 123 fiches</button><button id="second" type="button">Les 70 fiches</button><button id="newgain" type="button">Créneaux affinés</button><button id="reviewLeft" type="button">Encore sans créneau</button><button data-preset="||Nobunaga">Infiltration</button><button data-preset="7|22:30|384">Cha-R</button><button data-preset="8|21:01|">Récital et tir</button><button data-preset="3|01:27|Fugetsu">Réveil de Fugetsu</button><button data-preset="12|14:15|">Loi martiale</button><button data-preset="||1014">Suite 1014</button></nav>
 <details><summary>Comment lire les résultats et vérifier les sources</summary><p class="hint">La minute d’exemple est le milieu d’une plage compatible, arrondi à la minute inférieure. Elle sert à tester un déroulé possible. Elle n’est pas plus probable que les autres minutes. Les résultats horaires utilisent la plage entière. Deux plages qui se chevauchent ne prouvent pas une présence simultanée.</p>
 <p>Les simulations supposent un enchaînement continu, sauf délais indiqués. Le détail distingue les calculs issus des cases relues des scénarios fondés sur les résumés. T marque le début de chaque extrait. Les durées portent sur les actions visibles, parfois regroupées, et les répliques estimées. Les ellipses inconnues sont exclues du cumul. Les relevés dans Livres donnent une durée relative pour le passage lu. Ils ne fixent pas son heure de départ.</p>
 <p>Chaque ligne représente une scène du catalogue, parfois une autre perspective du même fait. L’ordre suit la borne basse, sans départager les intervalles qui se chevauchent. Une minute compatible indique une possibilité, jamais une présence garantie. Le filtre horaire écarte les scènes sans aucune borne horaire. Une estimation ponctuelle reste fragile même si sa fenêtre affichée est courte.</p>
@@ -49,6 +49,12 @@ function project(){
  pane.replaceChildren()
  if(!origin.value||!originTime.value)return
  const [hh,mm]=originTime.value.split(':').map(Number),base=hh*3600+mm*60
+ if(origin.value==='398.2'){
+ const [lo,hi]=index.get('398.1').recheck.reversion
+ const p=document.createElement('p')
+ p.textContent='Si la transformation dure exactement deux heures, retour de l’émetteur à sa forme initiale entre '+shifted(base+lo)+' et '+shifted(base+hi)+'.'
+ pane.append(p)
+ }
  for(const r of audit.filter(r=>r.audit.offset?.origin===origin.value).sort((a,b)=>a.audit.offset.lo-b.audit.offset.lo)){
  const o=r.audit.offset,p=document.createElement('p'),l=base+o.lo,u=base+o.hi
  p.textContent='Ch. '+r.id+' · '+shifted(l)+(u===l?'':' – '+shifted(u))+' · '+(u<r.lo||l>r.hi?'Hors des bornes du jour · ':'')+(r.id==='400.0'?'Retrouvailles avec Nobunaga':r.title)
@@ -56,8 +62,9 @@ function project(){
  }
 }
 origin.onchange=originTime.oninput=project
+const second=audit.filter(r=>r.recheck)
 const readings=data.filter(r=>r.reading)
-el('coverage').textContent='Sur les '+audit.length+' scènes réexaminées, '+audit.filter(r=>r.audit.kind==='bound').length+' ont un nouveau créneau d’une heure ou moins par recoupement et '+audit.filter(r=>r.audit.kind==='scenario'&&!wide(r)).length+' autres sous hypothèses. Il en reste '+audit.filter(wide).length+' au-delà d’une heure, dont '+audit.filter(r=>!r.day).length+' souvenirs hors voyage. '+readings.length+' extraits dans Livres, soit '+readings.reduce((n,r)=>n+r.reading.lines.length,0)+' cases ou groupes de cases.'
+el('coverage').textContent='Dernière passe · '+second.filter(r=>!wide(r)).length+' des '+second.length+' scènes passent à une heure ou moins sous hypothèses. Sur les '+audit.length+' scènes réexaminées, '+audit.filter(r=>r.audit.kind==='bound').length+' ont un nouveau créneau d’une heure ou moins par recoupement et '+audit.filter(r=>r.audit.kind==='scenario'&&!wide(r)).length+' autres sous hypothèses. Il en reste '+audit.filter(wide).length+' au-delà d’une heure, dont '+audit.filter(r=>!r.day).length+' souvenirs hors voyage. '+readings.length+' extraits dans Livres, soit '+readings.reduce((n,r)=>n+r.reading.lines.length,0)+' cases ou groupes de cases.'
 const day=el('day'),minute=el('minute'),tier=el('tier'),query=el('query'),precision=el('precision')
 for(let i=1;i<=12;i++)day.add(new Option('Jour '+i,i))
 day.add(new Option('Hors séquence','x'))
@@ -75,7 +82,7 @@ function draw(){
  return norm(line).includes(q)&&(!span||!minute.value||!el('simulate').checked||(span[1]>=at&&span[0]<at+60))
  })
  }
- const selected=data.map(r=>el('simulate').checked&&r.model?{...r,lo:r.model.lo,hi:r.model.hi,original:label(r),basis:'Simulation sous hypothèses'}:r).sort((a,b)=>(a.day??99)-(b.day??99)||a.lo-b.lo).filter(r=>(!day.value||day.value===String(r.day??'x'))&&(!tier.value||(r.tiers??[r.tier]).includes(tier.value))&&(!minute.value||(r.hi-r.lo<86399&&((r.hi>=at&&r.lo<at+60)||(el('simulate').checked&&r.reading?.clock?.some(([lo,hi])=>hi>=at&&lo<at+60)))))&&(!p||(p==='audit'?r.audit:p==='remaining'?r.audit&&wide(r):p==='gained'?r.audit?.kind==='scenario'&&!wide(r):['bound','open','relative','past'].includes(p)?r.audit?.kind===p:p==='initial'?r.initialWide:p==='pending'?r.initialWide&&!r.reading:p==='clock'?r.reading?.clock:p==='model'?r.model:p==='reading'?r.reading:p==='wide'?r.hi-r.lo>3600:p==='conflict'?r.alternative:p==='unknown'?r.hi-r.lo===86399:r.hi-r.lo<=Number(p)))&&matches(r))
+ const selected=data.map(r=>el('simulate').checked&&r.model?{...r,lo:r.model.lo,hi:r.model.hi,original:label(r),basis:'Simulation sous hypothèses'}:r).sort((a,b)=>(a.day??99)-(b.day??99)||a.lo-b.lo).filter(r=>(!day.value||day.value===String(r.day??'x'))&&(!tier.value||(r.tiers??[r.tier]).includes(tier.value))&&(!minute.value||(r.hi-r.lo<86399&&((r.hi>=at&&r.lo<at+60)||(el('simulate').checked&&r.reading?.clock?.some(([lo,hi])=>hi>=at&&lo<at+60)))))&&(!p||(p==='second'?r.recheck:p==='newgain'?r.recheck&&!wide(r):p==='audit'?r.audit:p==='remaining'?r.audit&&wide(r):p==='gained'?r.audit?.kind==='scenario'&&!wide(r):['bound','open','relative','past'].includes(p)?r.audit?.kind===p:p==='initial'?r.initialWide:p==='pending'?r.initialWide&&!r.reading:p==='clock'?r.reading?.clock:p==='model'?r.model:p==='reading'?r.reading:p==='wide'?r.hi-r.lo>3600:p==='conflict'?r.alternative:p==='unknown'?r.hi-r.lo===86399:r.hi-r.lo<=Number(p)))&&matches(r))
  el('count').textContent=selected.length+' / '+data.length+' scènes'+(minute.value?' · heures ouvertes exclues':'')
  el('results').replaceChildren()
  for(const r of selected){
@@ -94,6 +101,23 @@ function draw(){
  if(r.alternative)add(title,'em',' · Point à vérifier')
  add(a,'div',r.place.replaceAll(' - ',' · ').replace(/Room /g,'Suite '))
  const d=add(a,'details','');add(d,'summary','Justification et repères');add(d,'p',r.why)
+ const rec=r.recheck??r.supplement
+ if(rec){
+ const b=add(d,'div','')
+ b.className='audit'
+ add(b,'strong',r.recheck?'Dernier recoupement · '+r.id:'Repère complémentaire · '+r.id)
+ add(b,'p',rec.note)
+ if(rec.part)add(b,'p',rec.part)
+ if(rec.shared)add(b,'p','Coup de Lynch en simulation · '+rec.shared.map(fmt).join(' – '))
+ if(rec.stops)for(const [name,l,u] of rec.stops)add(b,'div',fmt(l)+' – '+fmt(u)+' · '+name)
+ if(rec.previous&&(rec.previous[0]!==effective(r).lo||rec.previous[1]!==effective(r).hi))add(b,'p','Avant recoupement · '+label({lo:rec.previous[0],hi:rec.previous[1]}))
+ for(const url of rec.sources){
+ const name=url.split('/').filter(Boolean).at(-1)
+ const link=add(b,'a',url.includes('fandom.com')?'Hunterpedia · '+name.replaceAll('_',' '):'VoraciousDrake · '+(name.startsWith('hxh')?'traduction anglaise non officielle du ch. '+name.split('-')[1]:'chronologie commentée'))
+ link.href=url
+ add(b,'br','')
+ }
+ }
  if(r.audit){
  const x=r.audit,box=add(d,'div','')
  box.className='audit'
@@ -150,6 +174,7 @@ function draw(){
  }}
 function showAudit(value){day.value=minute.value=tier.value=query.value='';precision.value=value;el('simulate').checked=true;draw()}
 el('reviewAll').onclick=()=>showAudit('audit')
+for(const id of ['second','newgain'])el(id).onclick=()=>showAudit(id)
 el('reviewLeft').onclick=()=>showAudit('remaining')
 el('simulate').onchange=draw
 el('filters').oninput=draw

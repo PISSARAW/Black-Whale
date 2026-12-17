@@ -417,8 +417,15 @@ infer(
 get('381.0').place = 'Tier 3 - commissariat central → téléphone de la 1010 au Tier 1'
 get('381.0').tiers = ['3', '1']
 get('381.0').title = 'Mizaistom interroge Fugetsu. Melody reçoit ensuite un appel à 13 h 44.'
-get('381.1').place =
-  'Zone de protection judiciaire selon le catalogue · niveau non confirmé par le plan'
+// Livres, t. 35 p. 120–125 and 172–175. The escort reaches the door of 1014.
+get('366.10').people.push('hashito')
+get('366.14').people.push('sakata', 'hashito')
+get('366.14').title = 'Sakata et Hashito escortent la délégation de Woble jusqu’à la porte de la 1014.'
+get('369.2').people.push('queen-oito')
+get('381.1').place = 'Tier 1 probable · retour de Fugetsu sous escorte, puis répétition auprès de Kacho'
+get('381.1').tier = '1'
+get('381.1').why += ' T. 37, p. 11–15. Le statut de protection ne localise pas les cinq personnages au Bureau judiciaire. La notification et la répétition sont deux scènes distinctes.'
+get('388.3').people = ['kurapika','bill','queen-oito']
 get('375.0').title = 'Tyson salue ses gardes. Le récit présente plusieurs bêtes de Nen.'
 get('375.0').place = 'Tier 1 - suite de Tyson, 1006 probable'
 get('375.0').people = ['prince-tyson', 'izunavi']

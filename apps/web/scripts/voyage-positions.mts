@@ -1,3 +1,4 @@
+import { reviews } from '../src/lib/server/positionReview'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
@@ -147,7 +148,8 @@ function report(f: Frame, id: string) {
     : step?.place === null && step.moving?.includes(id)
       ? 'En transit'
       : statuses[r.status]
-  const evidence = [history, evidenceFor(r), step && !phase ? describe(scene) : '']
+  const review = reviews.get(ref + '/' + id)
+  const evidence = [history, evidenceFor(r), review?.reason, step && !phase ? describe(scene) : '']
     .filter(Boolean)
     .join(' / ')
   const place = step?.uncharted ?? (r.locationId ? location(r.locationId) : '—')
@@ -163,6 +165,7 @@ function report(f: Frame, id: string) {
     title,
     evidence,
     phase ? '' : scenario(scene),
+    review ? (m.chapter <= 400 ? 'Livres' : 'Catalogue') : '',
   ])
 }
 for (const m of timeline.moments.filter((m) => m.chapter >= 359)) {

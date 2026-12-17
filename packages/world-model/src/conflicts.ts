@@ -8,7 +8,9 @@ function merge(rows: readonly Observation[], kind: Observation['kind']): Observa
   const sourceId = sourceIds[0]
   const first = rows[0]
   if (!first || !sourceId) throw new Error('A position requires a source')
+  const supportedBy = rows.flatMap((r) => r.supportedBy ?? [])
   return {
+    ...(supportedBy.length ? { supportedBy } : {}),
     eventId: first.eventId,
     kind,
     locationId: kind === 'break' || kind === 'conflict' ? null : first.locationId,

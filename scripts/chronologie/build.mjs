@@ -1,3 +1,4 @@
+import { overlaps } from './overlaps.mjs'
 import { montage } from './montage.mjs'
 import { synchrony } from './synchrony.mjs'
 import { anchors } from './anchors.mjs'
@@ -492,6 +493,7 @@ intervals(rows)
 anchors(rows)
 synchrony(rows)
 montage(rows)
+overlaps(rows)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,

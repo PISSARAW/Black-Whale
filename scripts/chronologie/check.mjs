@@ -58,7 +58,7 @@ assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
 assert.equal(find('', '', '', '', 'model').length, 152)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 27)
+assert.equal(find('', '', '', '', 'wide').length, 26)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -166,7 +166,7 @@ for (const [filter, n] of Object.entries({
   sixthgain: 5,
   seventh: 34,
   seventhgain: 2,
-  gained: 93,
+  gained: 94,
   relative: 5,
   eighth: 32,
   open: 6,
@@ -174,7 +174,8 @@ for (const [filter, n] of Object.entries({
   sync: 31,
   montage: 30,
   montagegain: 3,
-  remaining: 27,
+  overlap: 27,
+  remaining: 26,
 })) {
   for (const simulation of [true, false]) {
     elements.simulate.checked = simulation
@@ -199,12 +200,12 @@ assert(scene('386.3').audit.example < scene('386.5').audit.example)
 assert(scene('420.3').audit.example > scene('419.4').audit.example)
 assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
 elements.reviewLeft.onclick()
-assert.equal(elements.results.children.length, 27)
+assert.equal(elements.results.children.length, 26)
 elements.origin.value = '398.2'
 elements.originTime.value = '11:30'
 elements.originTime.oninput()
 assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
-assert.equal(elements.results.children.length, 27)
+assert.equal(elements.results.children.length, 26)
 assert.equal(scene('398.2').lo, 0)
 const secondPass = reviewed.filter((r) => r.recheck)
 assert.equal(secondPass.length, 70)
@@ -424,7 +425,7 @@ assert(!find('11', '07:47', 'Butch', '1').includes('Ch. 402.0'))
 assert(find('11', '07:53', 'Benjamin', '1').includes('Ch. 402.0'))
 assert(!find('11', '07:54', 'Benjamin', '1').includes('Ch. 402.0'))
 assert.equal(scene('402.0').hi, 31800)
-assert.equal(scene('402.0').model.lo, 22026)
+assert.equal(scene('402.0').overlap.previous[0], 22026)
 assert.equal(scene('389.3').interval.bells[0][0], 43291)
 assert.equal(scene('389.3').interval.bells[0][1], 43337)
 assert.equal(scene('386.1').reading.total, '54–85 s')
@@ -536,3 +537,29 @@ elements.simulate.checked = false
 assert(!find('2', '09:51').includes('Ch. 371.1'))
 assert(!find('2', '09:57').includes('Ch. 371.2'))
 console.log('30 fiches contrôlées, 3 scénarios conditionnels et 27 plages encore larges.')
+elements.overlap.onclick()
+assert.equal(elements.results.children.length, 27)
+const batch27 = catalogue.filter((r) => r.overlap)
+assert.equal(batch27.filter((r) => r.overlap.source.includes('directe')).length, 11)
+assert.equal(batch27.filter((r) => r.reading).length, 21)
+for (const { id, overlap: v } of batch27) {
+  assert(
+    v.previous[1] - v.previous[0] > 3600 && v.text.length > 90 && v.parts.length + v.times.length,
+    id,
+  )
+  for (const [label, l, h] of [...v.parts, ...v.times])
+    assert(label && Number.isInteger(l) && Number.isInteger(h) && l <= h, id)
+  for (const [, l, h] of v.times) assert(l >= 0 && h < 86400, id)
+}
+assert.deepEqual([...scene('402.0').overlap.times.at(-1).slice(1)], [26324, 28103])
+assert.equal(scene('402.0').model.lo, 26324)
+assert.deepEqual([...scene('382.2').overlap.parts[0].slice(1)], [15, 24])
+for (const [minute, ok] of [
+  ['07:17', false],
+  ['07:18', true],
+  ['07:51', true],
+])
+  assert.equal(find('11', minute, '', '1', 'overlap').includes('Ch. 402.0'), ok)
+elements.simulate.checked = false
+assert(find('11', '07:17', '', '1', 'overlap').includes('Ch. 402.0'))
+console.log('27 recoupements, 26 plages encore larges sous hypothèses.')

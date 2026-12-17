@@ -142,7 +142,7 @@
     margin: 0;
     align-self: center;
     width: 100%;
-    min-height: 8rem;
+    aspect-ratio: 16/9;
     background: #10191e;
   }
   figure img {
@@ -151,7 +151,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: saturate(0.62);
+    filter: saturate(0.88);
   }
   figcaption {
     position: absolute;
@@ -163,7 +163,8 @@
     font-size: 0.73rem;
   }
   .landmark figure {
-    height: clamp(10rem, 19vw, 15rem);
+    aspect-ratio: 2.7;
+    min-height: 9rem;
   }
   .landmark h3 {
     font-family: var(--font-display);
@@ -280,9 +281,7 @@
     .illustrated:not(.landmark) {
       grid-template-columns: minmax(0, 1fr);
     }
-    figure {
-      min-height: 7rem;
-    }
+
     a {
       flex-direction: column;
       gap: 0.35rem;

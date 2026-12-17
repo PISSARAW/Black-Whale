@@ -1,5 +1,6 @@
 import { readDataFile, type CatalogCharacter } from '$lib/server/data-files'
-import { isApproximatePortrait, passengerPhoto, roomPhoto } from '$lib/photos'
+import { isApproximatePortrait, passengerPhoto } from '$lib/photos'
+import { interiorPhoto } from './interior.server'
 import { treatment } from './treatment.server'
 
 interface Scene {
@@ -7,6 +8,7 @@ interface Scene {
   worldEventId?: string
   charactersInvolved?: string[]
   locationId?: string
+  location?: string
 }
 interface Source {
   id: string
@@ -36,6 +38,16 @@ function sceneFor(scenes: Scene[], source: Source) {
 // Establishing shots for identified settings without a dedicated room link.
 // They illustrate places, never assert character co-presence.
 const settings = new Map([
+  ['ch-382-halkenburg-commits-to-the-succession-contest', 'tier-1-king-living-quarters-living'],
+  [
+    'ch-415-oito-is-confined-to-room-1014-s-bedroom',
+    'tier-1-royal-residential-sector-room-1014-bedroom',
+  ],
+  [
+    'ch-380-the-cha-r-show-the-troupe-their-surveillance',
+    'tier-5-cha-r-family-office-monitor-room',
+  ],
+  ['ch-404-halkenburg-s-body-dies', 'tier-3-central-hospital-clinic'],
   ['ch-359-ship-departs', 'kakin-departure-festival'],
   ['ch-359-woody-is-found-dead', 'tier-1-royal-residential-sector-room-1014-bathroom'],
   ['ch-366-chrollo-orders-the-hunt-for-hisoka', 'tier-5-area-37564'],
@@ -44,7 +56,6 @@ const settings = new Map([
   ['ch-383-melody-covers-the-twins-escape', 'tier-1-banquet-hall'],
   ['ch-383-without-you-rejoins-fugetsu-aboard-the-black-whale', 'magical-worm-tunnel'],
   ['ch-387-tserriednich-understands-parallel-future', 'tier-1-royal-residential-sector-room-1004'],
-  ['ch-404-halkenburg-s-body-dies', 'tier-3-central-hospital'],
   ['ch-405-the-real-hisoka-appears-at-the-tier-1-casino', 'tier-1-vip-casino'],
   ['ch-412-oito-reveals-that-the-baby-is-not-woble', 'tier-1-royal-residential-sector-room-1014'],
   [
@@ -80,7 +91,7 @@ export function illustrate(source: Source, scenes: Scene[], people: Map<string, 
     cast,
     participants,
     location: scene?.locationId,
-    room: roomPhoto(location),
+    room: interiorPhoto(location, scene?.location, source.id),
   }
 }
 

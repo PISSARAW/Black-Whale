@@ -20,7 +20,7 @@ describe('timeline illustration', () => {
     ])
     const art = illustrate(source, [scene], people)
     expect(art).toMatchObject({ category: 'loss', scale: 'major', cast: [{ name: 'Woody' }] })
-    expect(art.room).toContain('1014-bathroom.webp')
+    expect(art.room).toContain('woble-bathroom.webp')
   })
   it('withholds identities revealed after the event', () => {
     const people = new Map([['woody', { ...woody, identityRevealedInChapterId: 'ch-360' }]])

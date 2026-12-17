@@ -94,7 +94,7 @@ export function third12(rows) {
   const start = get('406.1').model.lo,
     end = get('406.2').lo - 1
   const net = maze.review12.network
-  const joint = linkedTimes(net, start + delay - long - 900, end - short + 900)
+  const joint = linkedTimes(net, [start + delay - long - 900, end - short + 900])
   maze.third12.times.push([
     'J12 · retour de l’émetteur après les 742 mots, au plus tôt à 3 mots/s, arrondi vers le bas',
     start + delay,

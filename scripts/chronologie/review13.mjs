@@ -13,8 +13,8 @@ export function review13(rows) {
     r.review13 = { source, text, previous: [m.lo, m.hi], parts: [], times: [] }
     return r
   }
-  const part = (r, label, a, b) => r.review13.parts.push([label, Math.floor(a), Math.ceil(b)])
-  const time = (r, label, a, b) => r.review13.times.push([label, a, b])
+  const part = (r, label, [a, b]) => r.review13.parts.push([label, Math.floor(a), Math.ceil(b)])
+  const time = (r, label, [a, b]) => r.review13.times.push([label, a, b])
   const span = (r, i = 0, j) =>
     [2, 3].map((k) => r.reading.offsets.slice(i, j).reduce((s, z) => s + z[k], 0))
   const speech = (n) => [Math.floor(n / 3), Math.ceil(n / 2)]
@@ -36,19 +36,17 @@ export function review13(rows) {
   )
   const before = [span(cat, 0, 8)[0], span(cat, 0, 11)[1]]
   const after = [span(cat, 11)[0], span(cat, 8)[1]]
-  part(shot, 'Première salve de Musse → transmission supposée', ...sum(span(shot, 14), before))
-  part(
-    cat,
-    'Transmission → premiers mots de Camilla après son réveil',
+  part(shot, 'Première salve de Musse → transmission supposée', sum(span(shot, 14), before))
+  part(cat, 'Transmission → premiers mots de Camilla après son réveil', [
     span(cat, 11, 17)[0],
     span(cat, 8, 17)[1],
-  )
+  ])
   part(
     attack,
     'Transmission → début du rapport au poste, trajet inclus',
-    ...sum(after, span(attack, 0, 12)),
+    sum(after, span(attack, 0, 12)),
   )
-  part(attack, 'Transmission → fin de la prise du bras en 1001', ...sum(after, span(attack, 0, 34)))
+  part(attack, 'Transmission → fin de la prise du bras en 1001', sum(after, span(attack, 0, 34)))
   const gang = note(
     '378.0',
     'T. 36 · 149–157, 166–167 et 169–175, ordre du J4 de Hunterpedia',
@@ -60,17 +58,17 @@ export function review13(rows) {
     orders = speech(120),
     instructions = speech(105),
     report = speech(84)
-  part(gang, 'Appel des chefs, environ 240 mots', ...call)
-  part(gang, 'Ordres aux adjoints, branche longue estimée à 120 mots', ...orders)
-  part(gang, 'Échange réel avec Cashew, environ 105 mots', ...instructions)
-  part(gang, 'Compte rendu au deuxième enquêteur, environ 84 mots', ...report)
+  part(gang, 'Appel des chefs, environ 240 mots', call)
+  part(gang, 'Ordres aux adjoints, branche longue estimée à 120 mots', orders)
+  part(gang, 'Échange réel avec Cashew, environ 105 mots', instructions)
+  part(gang, 'Compte rendu au deuxième enquêteur, environ 84 mots', report)
   const lo = depart + call[0] + orders[0]
   const hi = interview.model.hi - gang.reading.min - instructions[0] - report[0]
   // Outer bounds only. Unknown delays must be nonnegative and may overlap
   // on different branches. No killing rate is required for these bounds.
-  time(gang, 'J4 · début en 302 si l’appel suit la dispersion et précède la cérémonie', lo, hi)
-  time(gang, 'Si les chefs et Morena agissent en parallèle après la dispersion', depart, hi)
-  time(gang, 'Sans ordre entre les clans, seule la limite haute subsiste', 0, hi)
+  time(gang, 'J4 · début en 302 si l’appel suit la dispersion et précède la cérémonie', [lo, hi])
+  time(gang, 'Si les chefs et Morena agissent en parallèle après la dispersion', [depart, hi])
+  time(gang, 'Sans ordre entre les clans, seule la limite haute subsiste', [0, hi])
   const witness = [
     ['Dispersion de la Brigade', 33600],
     ['Morena commence en 302', 33780],
@@ -103,13 +101,11 @@ export function review13(rows) {
     'On remonte du dernier acte de Halkenburg et de la découverte de son corps emprunté vers les premiers vomissements, en passant par le décès. Le calcul porte sur deux durées approximatives successives. La tentative de Balsamilco à 6 h 45 ne peut servir directement de début des symptômes.',
   )
   const [, a, b] = death.branch.times[0]
-  time(death, 'J11 · vomissements si 12 h puis 10 h exactement', a + 43200, b + 43200)
-  time(
-    death,
-    'J11 · vomissements si chaque durée varie de ± 30 min',
+  time(death, 'J11 · vomissements si 12 h puis 10 h exactement', [a + 43200, b + 43200])
+  time(death, 'J11 · vomissements si chaque durée varie de ± 30 min', [
     a + 43200 - 3600,
     b + 43200 + 3600,
-  )
+  ])
   const player = note(
     '405.0',
     'Traduction · ch. 405 et T. 38 · 89',
@@ -121,25 +117,19 @@ export function review13(rows) {
     'Si le double reconnaît Hisoka pendant la réponse du spectateur et termine sa réaction avant la consultation de Hinrigh, les dernières secondes du commentaire peuvent couvrir cette réaction. On ne soustrait cinq secondes entières que si la réaction commence à la décision.',
   )
   const limit = player.model.hi
-  part(player, 'Deux demandes, question, explication et décision, environ 98 mots', ...speech(98))
-  time(
-    player,
-    'J12 · première demande si la décision est prononcée avant la caméra',
+  part(player, 'Deux demandes, question, explication et décision, environ 98 mots', speech(98))
+  time(player, 'J12 · première demande si la décision est prononcée avant la caméra', [
     player.model.lo,
     limit - speech(98)[0],
-  )
-  time(
-    double,
-    'J12 · regard à la décision, suivi de cinq secondes avant la caméra',
+  ])
+  time(double, 'J12 · regard à la décision, suivi de cinq secondes avant la caméra', [
     player.model.lo + speech(97)[0],
     limit - 5,
-  )
-  part(
-    double,
-    'Décalage maximal entre les deux hypothèses de regard pour 84 mots',
+  ])
+  part(double, 'Décalage maximal entre les deux hypothèses de regard pour 84 mots', [
     0,
     speech(84)[1],
-  )
+  ])
   const maze = note(
     '406.0',
     'Traduction · ch. 405–406 et T. 38 · 155–159',
@@ -148,25 +138,20 @@ export function review13(rows) {
   const office = get('405.3').model
   const talk = speech(679),
     walk = speech(475)
-  part(maze, 'Bureau, nouveau décompte anglais hors pensées, environ 679 mots', ...talk)
-  part(maze, 'De Phinks à la dernière réponse de Feitan, environ 475 mots', ...walk)
-  part(
-    maze,
-    'Dont la prise de congé et les précisions sur le piège, environ 125 mots',
-    ...speech(125),
-  )
+  part(maze, 'Bureau, nouveau décompte anglais hors pensées, environ 679 mots', talk)
+  part(maze, 'De Phinks à la dernière réponse de Feitan, environ 475 mots', walk)
+  part(maze, 'Dont la prise de congé et les précisions sur le piège, environ 125 mots', speech(125))
   time(
     maze,
     'J12 · fin des échanges si la marche vers le dédale dure 1 à 10 min et si le groupe parle ensuite sans pause',
-    office.lo + talk[0] + 60 + walk[0],
-    office.hi + talk[1] + 600 + walk[1],
+    [office.lo + talk[0] + 60 + walk[0], office.hi + talk[1] + 600 + walk[1]],
   )
   const gun = note(
     '394.2',
     'T. 38 · 82–84 et 88',
     'Le souvenir apparaît pendant une réflexion sur la réaction du prince. Le plan du trou puis les échanges sur Theta appartiennent à bord. Le passage à la page de fin ne mesure pas un temps de maintien de l’arme.',
   )
-  part(gun, 'Temps du récit à bord à additionner au geste passé', 0, 0)
+  part(gun, 'Temps du récit à bord à additionner au geste passé', [0, 0])
   const tape = note(
     '395.1',
     'T. 38 · 102–105',
@@ -175,18 +160,14 @@ export function review13(rows) {
   part(
     tape,
     'Couloir → fin du relevé devant le lecteur, hors commentaire des adultes',
-    ...span(tape, 14),
+    span(tape, 14),
   )
   const show = note(
     '396.0',
     'T. 38 · 120–124',
     'Après les applaudissements, Sarasa imite Uvo. Uvo questionne Kuroro sur la cassette et propose de jouer les monstres. Les huit épisodes déjà repérés ne sont pas huit projections à additionner avant cette demande.',
   )
-  part(
-    show,
-    'Question sur les épisodes, réponse et candidature d’Uvo, environ 35 mots',
-    ...speech(35),
-  )
+  part(show, 'Question sur les épisodes, réponse et candidature d’Uvo, environ 35 mots', speech(35))
   const bag = note(
     '397.0',
     'T. 38 · 134–137',
@@ -195,7 +176,7 @@ export function review13(rows) {
   part(
     bag,
     'Échange autour de la feuille avant la coupure de la corde, environ 50 mots, hors silences',
-    ...speech(50),
+    speech(50),
   )
   const group = note(
     '397.1',
@@ -205,7 +186,7 @@ export function review13(rows) {
   part(
     group,
     'De la promesse de sacrifier leur vie à l’annonce des meurtres, environ 20 mots',
-    ...speech(20),
+    speech(20),
   )
   assert(batch.every((r) => r.review13))
 }

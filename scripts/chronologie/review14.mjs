@@ -13,8 +13,8 @@ export function review14(rows) {
     r.review14 = { source, text, previous: [m.lo, m.hi], parts: [], times: [] }
     return r
   }
-  const part = (r, label, a, b) => r.review14.parts.push([label, Math.floor(a), Math.ceil(b)])
-  const time = (r, label, a, b) => r.review14.times.push([label, a, b])
+  const part = (r, label, [a, b]) => r.review14.parts.push([label, Math.floor(a), Math.ceil(b)])
+  const time = (r, label, [a, b]) => r.review14.times.push([label, a, b])
   const span = (r, i = 0, j) =>
     [2, 3].map((k) => r.reading.offsets.slice(i, j).reduce((s, z) => s + z[k], 0))
   const speech = (n) => [Math.floor(n / 3), Math.ceil(n / 2)]
@@ -23,7 +23,7 @@ export function review14(rows) {
     'T. 36 · 49–51',
     'L’enregistrement annoncé par Musse contient sa sommation, la provocation et le dernier avertissement. Ses calculs sur le Zetsu restent intérieurs. Si une bande horodatée apparaît, la fin de la sommation sera un meilleur repère que le début du chapitre.',
   )
-  part(shot, 'Fin du dernier avertissement → départ de la salve', ...span(shot, 10, 14))
+  part(shot, 'Fin du dernier avertissement → départ de la salve', span(shot, 10, 14))
   const cat = note(
     '373.1',
     'T. 36 · 51–55',
@@ -31,7 +31,7 @@ export function review14(rows) {
   )
   const sum = (...ranges) => [0, 1].map((i) => ranges.reduce((n, x) => n + x[i], 0))
   const fall = span(shot, 17)
-  part(cat, 'Réaction des gardes → yeux rouverts', ...sum(fall, span(cat, 0, 16)))
+  part(cat, 'Réaction des gardes → yeux rouverts', sum(fall, span(cat, 0, 16)))
   const queen = note(
     '373.2',
     'T. 36 · 56–63',
@@ -40,12 +40,12 @@ export function review14(rows) {
   part(
     queen,
     'Réaction à la salve de Musse → fin de l’ordre de la reine',
-    ...sum(fall, span(cat), span(queen, 0, 7)),
+    sum(fall, span(cat), span(queen, 0, 7)),
   )
   part(
     queen,
     'Même origine → bras saisi, ajouter seulement le trajet 1002–1001',
-    ...sum(fall, span(cat), span(queen, 0, 8), span(queen, 9, 34)),
+    sum(fall, span(cat), span(queen, 0, 8), span(queen, 9, 34)),
   )
   const gang = note(
     '378.0',
@@ -60,16 +60,14 @@ export function review14(rows) {
       'Temps moyen maximal par victime pour une file de ' +
         duration +
         ' s, tout autre délai ignoré',
-      0,
-      Math.floor(budget / 20),
+      [0, Math.floor(budget / 20)],
     )
     part(
       gang,
       'Temps restant pour les déplacements et consignes si 30 s par victime, file de ' +
         duration +
         ' s',
-      0,
-      budget - 20 * 30,
+      [0, budget - 20 * 30],
     )
   }
   const death = note(
@@ -79,12 +77,10 @@ export function review14(rows) {
   )
   const [, low, high] = death.branch.times[0]
   for (const h of [3.5, 4, 4.5])
-    part(
-      death,
-      'Contrôle requis pour un décès à ' + (h === 4 ? '4 h' : Math.floor(h) + ' h 30'),
+    part(death, 'Contrôle requis pour un décès à ' + (h === 4 ? '4 h' : Math.floor(h) + ' h 30'), [
       low + (10 - h) * 3600,
       high + (10 - h) * 3600,
-    )
+    ])
   const play = note(
     '405.0',
     'Traduction · ch. 405, T. 38 · 89 et 154–157',
@@ -100,14 +96,12 @@ export function review14(rows) {
     'T. 38 · 189–191 et traduction · ch. 405–406',
     'Le premier changement de niveau sert à tester la réception. La graduation indique la distance au signal, pas le trajet jusqu’au bureau. Au départ du bureau les laissez-passer sont déjà remis. La remise du sabre intervient dans le dédale et ne doit pas retarder la première remarque de Phinks.',
   )
-  part(play, 'Demandes et commentaire, environ 96 mots', ...speech(96))
-  part(look, 'Première demande → début de la réponse, environ 12 mots', ...speech(12))
-  part(
-    maze,
-    'Du bureau au premier mot de Phinks, 660 mots et marche de 1 à 10 min',
+  part(play, 'Demandes et commentaire, environ 96 mots', speech(96))
+  part(look, 'Première demande → début de la réponse, environ 12 mots', speech(12))
+  part(maze, 'Du bureau au premier mot de Phinks, 660 mots et marche de 1 à 10 min', [
     220 + 60,
     330 + 600,
-  )
+  ])
   // Keep the 11:45 inspection hypothesis. Shift the same transmitter clock
   // for all three events, never the independent 09:00 course boundary.
   const [short, long] = get('398.1').recheck.reversion
@@ -122,7 +116,7 @@ export function review14(rows) {
     for (const m of [0, 5, 15, 30]) {
       const l = lower ?? noon - 900 - long - m * 60 + deltaLo,
         h = noon - 1 - short + m * 60 + deltaHi
-      time(r, 'J12 · inspection à partir de 11 h 45, transformation de 2 h ± ' + m + ' min', l, h)
+      time(r, 'J12 · inspection à partir de 11 h 45, transformation de 2 h ± ' + m + ' min', [l, h])
     }
   }
   const judge = note(
@@ -132,19 +126,15 @@ export function review14(rows) {
   )
   const ten = 10 * 3600
   const thought = Math.ceil(380 / 2)
-  part(
-    judge,
-    'Réflexion de Kurapika, simultanée ou jusqu’à environ 380 mots à 2 mots/s',
+  part(judge, 'Réflexion de Kurapika, simultanée ou jusqu’à environ 380 mots à 2 mots/s', [
     0,
     thought,
-  )
+  ])
   for (const pause of [0, 15, 60])
-    time(
-      judge,
-      'J12 · premier salut si ellipse de 0 à ' + pause + ' min',
+    time(judge, 'J12 · premier salut si ellipse de 0 à ' + pause + ' min', [
       ten,
       ten + 59 + thought + pause * 60,
-    )
+    ])
   const [, lo, hi] = judge.review14.times[0]
   judge.model = {
     lo,
@@ -155,31 +145,29 @@ export function review14(rows) {
     ],
   }
   Object.assign(judge.audit, { kind: 'scenario', example: ten })
-  time(
-    judge,
-    'J12 · présentation du dossier après environ 358 mots, sans attente',
+  time(judge, 'J12 · présentation du dossier après environ 358 mots, sans attente', [
     lo + 119,
     hi + 179,
-  )
-  time(judge, 'J12 · début de lecture après environ 506 mots au total', lo + 168, hi + 253)
+  ])
+  time(judge, 'J12 · début de lecture après environ 506 mots au total', [lo + 168, hi + 253])
   const gun = note(
     '394.2',
     'T. 38 · 82–83 et 88',
     'Le prince tient son arme vers le sol au-dessus du soldat déjà tombé. Le dessin repris en fin de chapitre ne montre ni recul ni appel des secours. La scène visible peut être un seul instant après le tir supposé.',
   )
-  part(gun, 'Temps minimal entre les deux représentations du soldat', 0, 0)
+  part(gun, 'Temps minimal entre les deux représentations du soldat', [0, 0])
   const tape = note(
     '395.1',
     'T. 38 · 99–105',
     'La moto intervient après la bagarre. La cassette numérotée est montrée avant le plan de la ville. Le passage par le portail et la conversation du religieux suivent une coupe. On peut isoler les gestes menant à la seconde cassette sans y inclure le trajet vers le lecteur.',
   )
-  part(tape, 'Début de la fuite → seconde cassette montrée', ...span(tape, 5, 11))
+  part(tape, 'Début de la fuite → seconde cassette montrée', span(tape, 5, 11))
   const show = note(
     '396.0',
     'T. 38 · 113–117',
     'Après la panne, les enfants devant la scène réclament la suite avant que Kuroro prenne la parole au micro. Les cris peuvent accompagner sa mise en place. Les trois chiffres scandés marquent la reprise. Ils ne mesurent pas la panne.',
   )
-  part(show, 'Après le compte à rebours, jusqu’à la fin du relevé initial', ...span(show, 1))
+  part(show, 'Après le compte à rebours, jusqu’à la fin du relevé initial', span(show, 1))
   const search = note(
     '397.0',
     'T. 38 · 129–133',
@@ -189,13 +177,12 @@ export function review14(rows) {
   part(
     search,
     'Concertation, départ et consignes recensées, hors trajet chez la nourrice',
-    ...departure,
+    departure,
   )
   part(
     search,
     'Plafond du détour et des interventions omises si départ avant la séance et 90 mots après le repère',
-    0,
-    900 - speech(90)[0],
+    [0, 900 - speech(90)[0]],
   )
   const grave = note(
     '397.1',
@@ -205,7 +192,7 @@ export function review14(rows) {
   part(
     grave,
     'Cassettes puis échange de Machi, hors marche et préparation du corps',
-    ...sum(speech(15), span(grave, 2, 4)),
+    sum(speech(15), span(grave, 2, 4)),
   )
   assert(batch.every((r) => r.review14))
 }

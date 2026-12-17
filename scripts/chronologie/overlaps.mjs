@@ -28,7 +28,7 @@ export function overlaps(rows) {
   const sum = (...args) => [0, 1].map((k) => args.reduce((s, z) => s + z[k], 0))
   const back = ([a, b]) => [-b, -a]
   const line = (v, label, [a, b]) => v.parts.push([label, Math.floor(a), Math.ceil(b)])
-  const time = (v, label, a, b) => v.times.push([label, a, b])
+  const time = (v, label, [a, b]) => v.times.push([label, a, b])
   const fire = note(
     '373.0',
     'Les gardes réagissent aux impacts alors que Camilla tombe encore. On peut caler les deux points de vue sur le premier tir de Musse sans attendre la fin de la chute.',
@@ -127,12 +127,10 @@ export function overlaps(rows) {
   const delay = sum(concurrent, [-6, 1])
   line(classRoom, 'Du groupe en vue au signal en 1014, même hypothèse radio', delay)
   const signal = get('382.6').sync.times[0]
-  time(
-    radio,
-    'Groupe en vue si la 1014 réagit à 9 h 47 min 56 s (essai du J9 transposé)',
+  time(radio, 'Groupe en vue si la 1014 réagit à 9 h 47 min 56 s (essai du J9 transposé)', [
     signal[1] - Math.ceil(delay[1]),
     signal[1] - Math.floor(delay[0]),
-  )
+  ])
   const bureau = note(
     '386.1',
     'Kaiser évoque les convocations après avoir demandé un récit à Melody. La question sur le sommeil ne dit rien du délai depuis son réveil. On peut dater la question sur les sœurs relativement à la salutation.',
@@ -147,16 +145,14 @@ export function overlaps(rows) {
     'En supposant les scènes successives, la surprise en 1006 puis la conversation en 1007 précèdent la réunion en 1002. Il faut encore réserver les dernières consignes avant le rapport de 13 h 30. Si les suites sont montrées en parallèle, cette borne disparaît.',
   )
   for (const [i, [a, b]] of get('389.3').interval.bells.entries()) {
-    time(birthday, 'Surprise si relève à ' + (12 + i) + ' h', a, b)
+    time(birthday, 'Surprise si relève à ' + (12 + i) + ' h', [a, b])
     const [, lo, hi] = get('389.4').montage.times[i]
     const [prefix] = span('389.4', 0, 12),
       [rest] = span('389.4', 12)
-    time(
-      guards,
-      'Question sur l’accès si relève à ' + (12 + i) + ' h',
+    time(guards, 'Question sur l’accès si relève à ' + (12 + i) + ' h', [
       lo + Math.floor(prefix),
       hi + get('389.4').reading.min - Math.floor(rest),
-    )
+    ])
   }
   const memory = note(
     '394.2',
@@ -190,7 +186,10 @@ export function overlaps(rows) {
   const r = get('402.0'),
     [, first, last] = r.sync.times[0]
   for (let n = 0; n <= 3; n++)
-    time(tour, 'Première demande si ' + n + ' refus avant la 1001', first - 600 * n, last - 60 * n)
+    time(tour, 'Première demande si ' + n + ' refus avant la 1001', [
+      first - 600 * n,
+      last - 60 * n,
+    ])
   r.model = {
     lo: tour.times.at(-1)[1],
     hi: last,
@@ -208,12 +207,10 @@ export function overlaps(rows) {
     const lo = Math.max(get('404.2').model.lo + 37800, h * 3600 + 34200),
       hi = Math.min(get('404.2').model.hi + 34200, h * 3600 + 37800)
     if (lo <= hi)
-      time(
-        death,
-        'Perte de contrôle si décès à ' + (h === 4 ? '4 h' : Math.floor(h) + ' h 30'),
+      time(death, 'Perte de contrôle si décès à ' + (h === 4 ? '4 h' : Math.floor(h) + ' h 30'), [
         lo,
         hi,
-      )
+      ])
   }
   const player = note(
     '405.0',

@@ -1,3 +1,5 @@
+import { crosscheckDayTen } from './crosscheck-day-ten.mjs'
+import { crosscheckEarlyDays } from './crosscheck-early-days.mjs'
 import assert from 'node:assert/strict'
 
 // Second pass over the unresolved cohort of 37af087f1. All times are seconds.
@@ -41,7 +43,7 @@ export function crosscheck(rows) {
     r.supplement = { note, sources: sources.map(url) }
     return r
   }
-  function sim(id, lo, hi, anchor, detail, clock = false) {
+  function sim(id, [lo, hi], { anchor, detail, clock = false }) {
     const r = get(id),
       a = r.audit
     const m = { anchor, lo: Math.max(lo, r.lo), hi: Math.min(hi, r.hi), steps: [detail] }
@@ -52,421 +54,14 @@ export function crosscheck(rows) {
       a.example = Math.floor((m.lo + m.hi) / 2)
     }
     if (clock)
-      r.reading.clock = r.reading.offsets.map(([l, u, x, y]) => [
+      r.reading.clock = r.reading.offsets.map(([l, u, , y]) => [
         m.lo + Math.floor(l),
         m.hi + Math.ceil(u + y),
       ])
     return m
   }
-  // J1. The end of the banquet is linked by Benjamin, not by Camilla’s dinner.
-  mark(
-    '363.1',
-    'Benjamin intervient auprès de sa sœur et de Nasubi, sort de la fête et réclame Balsamilco. Le premier geste de 363.2 est déjà dans le couloir. Retrancher la question de Camilla et la dispute, pas le trajet complet jusqu’à la 1001.',
-    363,
-  )
-  const ben = effective(get('363.2')),
-    cam = get('363.1').reading
-  sim(
-    '363.1',
-    ben.lo - cam.max - 300,
-    ben.hi - cam.min - 30,
-    '363.2 · sortie de Benjamin',
-    '63 à 95 s pour Camilla et Nasubi. Ajouter 30 s à 5 min pour l’intervention de Benjamin, sa promesse et la sortie. Le scénario dépend du panorama de 16 h retenu pour le déploiement.',
-    true,
-  )
-  mark(
-    '362.2',
-    'Salé-Salé est encore en fête à 16 h (366.5). L’apparition de sa bête n’est ni une réponse à la radio ni un arrêt de la musique. Le plan de 9 à 17 s pourrait se trouver n’importe où dans cette fête.',
-    362,
-  )
-  const sleep = mark(
-    '362.4',
-    'Halkenburg rentre de la cérémonie puis s’effondre lui aussi. Le récit de ses gardes indique plusieurs heures avant le réveil de 16 h. La borne de 14 h supposait sans preuve que son retour suivait le bilan de Kurapika.',
-    'Shedule',
-    366,
-  )
-  sleep.lo = h(12)
-  sleep.hi = h(16) - 2
-  sleep.why =
-    'Entre le départ et le réveil de 16 h. Ni l’appel de la 1014 ni le bilan de 14 h ne datent le retour.'
-  sim(
-    '362.4',
-    h(12),
-    h(14),
-    '366.4 · réveil',
-    'Si « plusieurs heures » désigne au moins deux heures de perte de connaissance. Aucune durée plus précise n’est donnée.',
-  )
-  mark(
-    '368.4',
-    'Le prince cite le message de Zhang Lei sur les deux semaines. Le repère pertinent est la proposition de cours faite en 367.1, puis le retour de Bill au téléphone avant le malaise. Les deux appels ne sont pas forcément simultanés.',
-    368,
-    367,
-  )
-  const call = effective(get('367.1'))
-  sim(
-    '368.4',
-    call.lo + 130,
-    h(21) + 15 * 60,
-    '367.1 → appel de Zhang Lei → 368.4',
-    'Hypothèse d’une retransmission pendant la tournée d’appels, suivie de la question dans le quart d’heure. Le temps de la démonstration précède la proposition.',
-  )
-  // J2 and J3.
-  mark(
-    '371.1',
-    'Le couloir du réfectoire relie Franklin et les trois combattants à la réunion de 377.1. La réunion est située le lendemain et le combat est coupé. Ni le repas de Franklin ni la circulation dans le couloir ne donnent un horaire de service.',
-    371,
-    377,
-  )
-  mark(
-    '371.2',
-    'Nasubi et Nugui sont dans la chambre funéraire avec la dépouille. Le recueillement du groupe de Halkenburg en 1009 provoque une poussée d’aura distincte au J3. Il ne date pas la visite du roi.',
-    'Timeline',
-    371,
-  )
-  mark(
-    '373.0',
-    'Furykov, qui a assisté au cours du matin, ne rejoint la confrontation qu’en 1001. La version « après-midi » de la fiche de Musse et la soirée de la chronologie divergent. Pas de raccord au cadran de 10 h 01 de Hanzo.',
-    'Musse',
-    'Timeline',
-  )
-  mark(
-    '373.1',
-    'La chute de Musse et le retour de Camilla relient les deux points de vue. Le transfert de sa technique à Benjamin confirme la mort sans fournir une seconde horloge.',
-    373,
-  )
-  mark(
-    '373.2',
-    'Le ch. 376 confirme que la détention suit cette confrontation. La levée de séance du lendemain ne donne pas sa durée. Les premières secondes du relevé se passent encore en 1002, avant la 1001.',
-    373,
-    376,
-  )
-  get('373.2').place = 'Tier 1 - Room 1002 → couloir → Room 1001'
-  const morning = mark(
-    '375.0',
-    'Le salut de Tyson est présenté comme un sermon du matin. Izunavi reste en 1006. Aucun des participants ne doit aller au cours de 9 h. Le petit déjeuner de Zhang Lei n’est pas un repas commun.',
-    'Tyson_Hui_Guo_Rou',
-    375,
-  )
-  morning.hi = h(12) - 1
-  morning.basis = 'Matin · limite conventionnelle à midi'
-  mark(
-    '375.1',
-    'Belerainte vérifie le seuil en partant pour le deuxième cours. La sortie le relie à la 1014. Il faut distinguer ce test du réveil de Hanzo, dont on ignore la distance temporelle au départ.',
-    'Belerainte',
-    'Timeline',
-  )
-  const guard = get('375.1')
-  guard.recheck.part =
-    'Essai du seuil uniquement · départ possible entre 8 h 45 et 8 h 59 si Belerainte rejoint le cours de 9 h en 1 à 15 min, sans avance.'
-  sim(
-    '375.1',
-    h(8, 45) - guard.reading.max,
-    h(8, 59) - guard.reading.min,
-    'Départ de Belerainte pour la 1014',
-    'Si le réveil, la conversation et le test forment un passage continu de 202 à 317 s, puis que le trajet et l’entrée en classe prennent 1 à 15 min. Une ellipse au réveil annule ce calcul.',
-    true,
-  )
-  for (const span of guard.reading.clock) span[1] = Math.min(span[1], h(8, 59))
-  mark(
-    '377.0',
-    'Kacho emploie le signal convenu avec Melody et Keeney discute du tunnel. La porte de 1 h 27 a donc déjà été expérimentée. La date du concert demandé ne correspond pas à celle des préparatifs.',
-    374,
-    377,
-  )
-  get('377.0').lo = h(1, 27) + 11
-  get('377.0').people.push('melody')
-  mark(
-    '377.1',
-    'La réunion précède la récupération des armes par Phinks, Feitan et Nobunaga. Le premier horaire exploitable de leur fil est le lendemain, avec le dispositif des Cha-R à 10 h. Le temps de recherche de la nuit manque.',
-    377,
-    'Timeline',
-  )
-  mark(
-    '377.2',
-    'La présence des trois compagnons dans le passage central à 10 h au J4 (380.7) confirme la composition du groupe. Seule leur sortie commune après les 202 à 318 s au réfectoire est calculable.',
-    377,
-    380,
-  )
-  mark(
-    '378.0',
-    'Les victimes de Luini doivent précéder son pouvoir spatial et la fuite de 379.0. Les vingt crimes ne sont pas vingt trajets connus. Le décompte de la cabine est de 23 personnes avec Morena, donc 22 bénéficiaires.',
-    'Timeline',
-    378,
-  )
-  get('378.0').title = 'Morena transmet Contagion à 22 membres des Heil-Ly dans la chambre 302.'
-  // The Nen lesson provides a shared clock only if the usual hours were kept.
-  for (const [id, note] of [
-    [
-      '382.0',
-      'La lettre remise après le recueillement du J3 et les jours d’attente ne fixent pas la minute de l’audience. On remonte depuis la réaction de la 1014, en conservant le désaccord J6 ou J8.',
-    ],
-    [
-      '382.1',
-      'Le premier tir est bloqué dans le salon du roi. Les 73 à 135 s du contrôle et de la confrontation sont comptées avant cet instant.',
-    ],
-    [
-      '382.2',
-      'Shikaku surveille le groupe revenu dans le secteur de la 1009. L’appel et son souvenir de l’approche ne doivent pas être chronométrés deux fois.',
-    ],
-    [
-      '382.3',
-      'Deuxième secousse perçue au niveau 1. Le transfert de Sumidori précède le troisième signal et le suicide du J9. Le rapport du J9 ne dit pas combien de temps Sumidori est resté inerte.',
-    ],
-    [
-      '382.6',
-      'Kurapika perçoit la secousse en présence des élèves. Son intention de noter la date et l’heure est une pensée. Aucune valeur n’est montrée.',
-    ],
-  ]) {
-    mark(id, note, 'Timeline', 382)
-    const observed = get('382.6').audit.offset
-    const [lo, hi] =
-      id === '382.6'
-        ? [0, 0]
-        : id === '382.3'
-          ? [-14, 6]
-          : id === '382.2'
-            ? [-48, 0]
-            : id === '382.1'
-              ? [-103 - 900 - 34 - 14, -62 - 60]
-              : [-observed.hi, -observed.lo]
-    sim(
-      id,
-      h(9) + lo,
-      h(12, 30) + hi,
-      '382.6 · hypothèse d’un cours de 9 h à 12 h 30',
-      'Hypothèse valable pour le jour choisi par le catalogue uniquement. Les décalages du contrôle, de la sortie et du tir sont remontés depuis la 1014. Une pause chez le roi ou une leçon décalée invaliderait cette plage.',
-    )
-  }
-  mark(
-    '382.4',
-    'Tubeppa relève ensuite que Salé-Salé n’aurait pas manqué sa prestation au banquet. Cela appuie son indisponibilité avant la fête, sans distinguer le décès de l’incapacité. Yushohi a pris le relais de Rihan au J5.',
-    'Timeline',
-    388,
-  )
-  // J9. The conversation, the alarm and the class are not one uninterrupted take.
-  mark(
-    '386.1',
-    'L’arrivée des deux sœurs au Bureau judiciaire précède cet échange. La garde de 72 h imposée au J5 concernait l’incident précédent, pas la nouvelle audition après la fuite. Le rapport de 10 h est chez Benjamin.',
-    386,
-    'Timeline',
-  )
-  mark(
-    '386.2',
-    'Halkenburg demande le consentement avant l’essai. Si la dernière discussion de 1009 précède immédiatement la mobilisation perçue par Basho, on peut remonter depuis 386.4. Les expériences antérieures peuvent dater du J7.',
-    386,
-    'Timeline',
-  )
-  const aura = effective(get('386.4'))
-  sim(
-    '386.2',
-    aura.lo - 161 - 600,
-    aura.hi - 107,
-    '386.4 · troisième secousse',
-    'Scénario J9 seulement. Retrancher 107 à 161 s de discussion et 0 à 10 min de préparation. Une interruption entre le consentement et l’essai est possible.',
-  )
-  mark(
-    '386.7',
-    'Le retour en 1004 suit une discussion de Furykov et Babimyna en 1014. Aucun des deux ne passe dans la pièce du prince. Le changement de lieu coupe le minutage.',
-    386,
-    'Timeline',
-  )
-  mark(
-    '388.2',
-    'Ladiolus puis Maor passent chez Kurapika, avant Yuri et Satobi. Le retour de Maor en 1005 est une meilleure référence pour Rihan que la quatrième secousse du lendemain. Le temps nécessaire au deuxième test reste estimé.',
-    'Kurapika',
-    388,
-  )
-  get('388.2').audit.note =
-    'Maor doit achever son test puis retourner auprès de Tubeppa. La quatrième secousse date le plan suivant au J10.'
-  const test = effective(get('388.0')),
-    t = get('388.0').reading
-  sim(
-    '388.2',
-    test.lo + 2 * t.min + 30,
-    test.hi + 2 * t.max + 600,
-    '388.0 · Ladiolus puis Maor',
-    'Si les deux tests ont la durée de la démonstration et si Maor revient directement, ajouter deux fois 162 à 256 s puis 30 s à 10 min pour la relève, la marche et le rapport.',
-    true,
-  )
-  // J10. The arrest is not an inspection of the Seventh Prince's suite.
-  const arrest = extra(
-    '389.2',
-    'Après l’appel à Vict, l’équipe de Steiner et Peuckert emmène Halkenburg. La décision et l’exécution sont séparées par une coupe. Le scénario suppose un groupe déjà mobilisé.',
-    389,
-  )
-  arrest.title = 'Steiner et Peuckert interviennent pour arrêter Halkenburg.'
-  arrest.people = ['steiner', 'peuckert', 'prince-halkenburg']
-  arrest.place = 'Tier 1 - couloir royal · lieu exact de l’interpellation à confirmer'
-  arrest.reading.source =
-    'Tome 37 · p. 172 · passage des enquêteurs puis bilan à Benjamin. L’acheminement de l’équipe est hors champ.'
-  arrest.reading.lines = arrest.reading.lines.map((l) =>
-    l.replace('Réponse en 1007', 'Réponse après l’intervention'),
-  )
-  sim(
-    '389.2',
-    get('389.1').lo + 111,
-    get('389.1').hi + 59 + 172 + 900,
-    '389.1 · appel à Vict',
-    'Si les agents arrivent dans les quinze minutes suivant les 111 à 172 s de discussion. Le départ du service judiciaire n’est pas montré.',
-  )
-  delete arrest.reading.clock
-  mark(
-    '389.3',
-    'Izunavi annonce à Giuliano que son tour commence. La surprise est organisée à l’avance du véritable anniversaire. Le changement de quart donne un repère local, mais aucun tableau de service ne le relie au changement de garde de la 1012 du J1.',
-    389,
-  )
-  const surprise = get('389.3')
-  const [before, after, , burstDuration] = surprise.reading.offsets[8]
-  surprise.recheck.part = `Surprise au seuil entre +${Math.floor(before)} et +${Math.ceil(after + burstDuration)} s depuis le premier plan de lecture.`
-  mark(
-    '389.4',
-    'Sarahell connaît déjà la mort de Shikaku (J9). Les cibles comprennent deux princes décédés. Sa préparation en 411.3 est antérieure au cours du J12. Ces deux éléments ne permettent pas de choisir entre le J9 et le J10.',
-    389,
-    411,
-  )
-  get('389.4').alternative =
-    'Le ch. 389 montre la détention de Camilla et la réunion des gardes dans des plans distincts. La chronologie alternative de VoraciousDrake place la réunion au J9.'
-  // The expiry bounds detection, not the whole operation or the length of a search.
-  const blood = get('391.1'),
-    signal = blood.reading.clock[2],
-    search = effective(blood)
-  mark(
-    '392.0',
-    'Les gouttes de Zakuro ne restent actives que 30 à 40 min. Si le signal de Hanal vient de la projection vue au ch. 391, il arrive au plus tard 40 min après elle. Aucune attente minimale de 30 min. Un renouvellement du sang annulerait cette limite.',
-    391,
-    392,
-  )
-  const hanal = sim(
-    '392.0',
-    search.lo + blood.reading.min,
-    signal[1] + 2400,
-    '391.1 · projection de sang',
-    'Le duo doit avoir fini le premier échange. La fin de vie de la goutte limite l’instant du signal, pas la fin de l’interrogatoire. Les marges des déplacements depuis Onior restent incluses.',
-    true,
-  )
-  mark(
-    '392.1',
-    'Lynch atteint bien sa cible. Le ch. 405 révèle la réponse perçue par elle et Bonolenov, avant le contre. La durée du sang ne borne plus leur marche après le signal de Hanal.',
-    392,
-    405,
-  )
-  get('392.1').title =
-    'Lynch frappe Bonolenov déguisé en Hisoka et perçoit son mensonge avant le contre.'
-  sim(
-    '392.1',
-    hanal.lo + 32,
-    hanal.hi + 185,
-    '392.0 · après Hanal',
-    '32 à 65 s de contrôle, puis 0 à 120 s de marche si la silhouette est à proximité.',
-    true,
-  )
-  mark(
-    '405.2',
-    'Le souvenir rejoue la question de Lynch au ch. 392. Il montre ensuite la fausse apparence de Zakuro, la confirmation du mensonge et le meurtre. Ces événements tiennent dans la perte de conscience de Zakuro, de durée inconnue.',
-    405,
-    392,
-  )
-  const punch =
-    get('392.1').reading.clock.find((_, i) =>
-      get('392.1').reading.lines[i].includes('Lynch tente'),
-    ) ?? get('392.1').reading.clock[6]
-  get('392.1').reading.lines = get('392.1').reading.lines.map((l) =>
-    l.replace('Lynch tente de frapper', 'Lynch frappe et perçoit la réponse'),
-  )
-  get('405.2').recheck.part =
-    'Le coup partagé avec 392.1 est repérable dans la simulation. Les quelques répliques avant le meurtre ajoutent une quinzaine de secondes de parole, sans mesurer le temps du réveil.'
-  get('405.2').recheck.shared = punch
-  mark(
-    '393.0',
-    'Le premier échange après le réveil vient du faux visage de Lynch. L’information sur le cinéma est postérieure au meurtre, pas au seul coup reçu par Zakuro. La marche vers Hanal ne borne donc pas le réveil.',
-    405,
-    393,
-  )
-  mark(
-    '393.1',
-    'Deux branches se rejoignent. Hinrigh doit finir son combat et traiter avec Maizan. Zakuro doit se réveiller puis communiquer le cinéma. On retient la plus tardive des deux disponibilités, sans additionner les combats.',
-    393,
-    'Timeline',
-  )
-  mark(
-    '392.2',
-    'Le niveau 5 n’entend pas le signal de Zakuro. Seul le départ de Wang pour la rencontre du niveau 3 lie son bureau à 393.3. Sa présence lors du dialogue ne permet pas de reporter l’heure du combat de C31.',
-    392,
-    394,
-  )
-  mark(
-    '393.2',
-    'Wang sait déjà que Luini est tué quand il en parle à Hinrigh après la disparition de Tassi. Le délai jusqu’à cette annonce et le trajet de Wang rendent impossible un compte à rebours complet.',
-    393,
-    394,
-  )
-  mark(
-    '393.3',
-    'Wang et Maizan peuvent être en route pendant le cinéma. C’est l’arrivée de Hinrigh, sixième étape du relevé, qui suit la fin de son entretien. Le temps de déplacement depuis la salle est inconnu.',
-    393,
-  )
-  mark(
-    '394.0',
-    'Le couteau de Hinrigh est encore sur place. Tassi le cherche après la disparition de Maizan. Le déplacement dans le couloir est distinct de la première traversée. Wang confirme ensuite que Luini est déjà mort.',
-    394,
-  )
-  mark(
-    '394.1',
-    'La question de Tassi et la main sur son épaule précèdent le coup de Bille. Le dépôt du corps et les essais de divination viennent ensuite. Le niveau du repaire est déduit du signal, pas de la durée du transfert.',
-    394,
-  )
-  get('394.1').recheck.part =
-    'Depuis l’apparition devant la porte, environ 6 à 14 s jusqu’au coup au cou, bien avant la fin des 22 à 41 s du relevé.'
-  mark(
-    '400.1',
-    'Kaiser doit organiser le croisement des deux escortes. Le rendez-vous de Zhang Lei impose un ordre local. Sa disponibilité après la visite à Onior n’est pas une heure de convocation. Une autre reconstruction place cet entretien au J9.',
-    400,
-    'chronology',
-  )
-  mark(
-    '400.2',
-    'Le constat de Kacho sur les essais de Fugetsu est rappelé le lendemain lors de l’examen de 6 h. Le récit rétrospectif des essais ne chronomètre pas la sieste.',
-    400,
-    402,
-  )
-  mark(
-    '400.3',
-    'La remise d’une pièce à Melody intervient après que Tenftory se croit le premier bénéficiaire. Sous cette lecture au J10, le rapport en 1003 à 13 h 30 est un terminus possible. Le créneau de dix minutes mesure l’entretien autorisé, pas le trajet.',
-    400,
-    402,
-    'Coventoba',
-  )
-  get('400.3').people = ['melody', 'prince-fugetsu', 'prince-zhanglei']
-  const meeting = get('400.3').audit.offset
-  for (const id of ['400.1', '400.2', '400.3']) {
-    const o = get(id).audit.offset
-    sim(
-      id,
-      h(13, 30) - 110 - (meeting.hi - o.hi),
-      86399 - (meeting.lo - o.lo),
-      '389.5 · attribution de la première pièce',
-      'Si le parcours se termine le même jour et si la remise à Melody vient après celle de Tenftory au J10. On retranche au plus 110 s jusqu’à l’offre et les délais du parcours judiciaire. Le J9 alternatif n’est pas exclu.',
-    )
-  }
-  // The 48 h caption introduces a conversation, not the later line of dialogue.
-  mark(
-    '412.1',
-    'Le chapitre 412 situe le début de la conversation environ 48 h avant la proclamation de 14 h 15 au J12. Les soupçons apparaissent après la discussion de la prononciation du nom de Shimanu. La page passe ensuite au récit d’Oito devant les gardes.',
-    412,
-    413,
-  )
-  const origin = get('413.5').lo // same time of day, two days earlier
-  assert.equal(get('413.5').day - get('412.1').day, 2)
-  sim(
-    '412.1',
-    origin - 1800,
-    origin + 1799,
-    '413.5 − environ 48 h',
-    'Repère du début du souvenir au J10. Marge d’arrondi à l’heure la plus proche choisie pour tester le mot « environ ». Elle ne borne pas la durée réelle du décalage.',
-  )
-  get('412.1').title = 'Bill soulève le doute sur le bébé en 1014. Kurapika interroge Oito.'
-  get('412.1').recheck.part =
-    'Si la discussion débute à 14 h 15 pile, environ 400 mots anglais avant la question décisive donnent 14 h 17 à 14 h 18. Avec les 210 mots suivants, le récit de la substitution commence vers 14 h 18 à 14 h 20, hors pauses et chuchotements. Le raccord vers le présent ne date pas la réponse privée à la seconde.'
+  crosscheckEarlyDays({ mark, effective, get, sim, h })
+  crosscheckDayTen({ extra, sim, get, mark, effective, h, assert })
   // J11. A tour may span more than an hour, even if an individual stop is short.
   const letters = mark(
     '402.0',
@@ -497,13 +92,11 @@ export function crosscheck(rows) {
     413,
   )
   const down = effective(get('417.2'))
-  sim(
-    '404.2',
-    get('413.1').lo - h(10) - 1800,
-    down.hi - h(10) + 1800,
-    '413.1 et 417.2 · essai à dix heures ± 30 min',
-    'Seulement si la perte de contrôle se situe entre la dernière action et la découverte du corps et si le délai est de dix heures à une demi-heure près depuis le décès. La durée annoncée est approximative et la cause de l’inconscience reste incertaine.',
-  )
+  sim('404.2', [get('413.1').lo - h(10) - 1800, down.hi - h(10) + 1800], {
+    anchor: '413.1 et 417.2 · essai à dix heures ± 30 min',
+    detail:
+      'Seulement si la perte de contrôle se situe entre la dernière action et la découverte du corps et si le délai est de dix heures à une demi-heure près depuis le décès. La durée annoncée est approximative et la cause de l’inconscience reste incertaine.',
+  })
   get('404.2').recheck.part =
     'Sensibilité du calcul · à dix heures fixes, la plage se réduit à 3 h 45 – 4 h 20. L’appel de 8 h ne mesure pas directement le décès.'
   mark(
@@ -633,13 +226,11 @@ export function crosscheck(rows) {
   debate.why =
     'Le débat commence à 9 h 15 au J12. Kurapika reporte le cours avant la reprise de 10 h.'
   debate.basis = 'Repères du chapitre 412'
-  sim(
-    '412.0',
-    debate.lo + 39,
-    debate.lo + 119,
-    'Débat à 9 h 15',
-    'Si les interventions se suivent sans pause et que le cartouche couvre la minute de 9 h 15.',
-  )
+  sim('412.0', [debate.lo + 39, debate.lo + 119], {
+    anchor: 'Débat à 9 h 15',
+    detail:
+      'Si les interventions se suivent sans pause et que le cartouche couvre la minute de 9 h 15.',
+  })
   mark(
     '412.2',
     'Le cartouche de 10 h accompagne la reprise en 1014. Aucun participant ne relie celle-ci à la visite de Cleapatro. Environ 650 mots anglais avec Kanzai et Saiyu prennent 3 min 37 à 5 min 25, hors examen des dossiers. Les 1 047 cas ont déjà été étudiés.',
@@ -703,7 +294,10 @@ export function crosscheck(rows) {
     if (!r.recheck) extra(id, deadline, 413, 418, 419)
     lo += min
     hi += max
-    sim(id, lo, hi, 'Tir en 1004 supposé entre 14 h 17 et 14 h 30', deadline + ' ' + r.audit.note)
+    sim(id, [lo, hi], {
+      anchor: 'Tir en 1004 supposé entre 14 h 17 et 14 h 30',
+      detail: deadline + ' ' + r.audit.note,
+    })
     for (const edge of r.audit.routes ?? [])
       if (edge.left === '419.2' && edge.right === '419.3')
         Object.assign(edge, { min: 102, max: 202, detail: orders.recheck.note })

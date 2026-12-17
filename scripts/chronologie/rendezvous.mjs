@@ -194,7 +194,7 @@ export function rendezvous(rows) {
   const cashHi = fightHi + fight.max + 260 + 2 * (300 + route.max) + 300
   const assumptions =
     'Scénario du J10 sans attente supplémentaire. Même départ direct des Xi-Yu après 13 h 30 que pour 392.1. Après le combat, environ 350–400 mots utiles (foule en parallèle) à 2–3 mots/s et 5–60 s de mouvement donnent 121–260 s. Si l’avance est au bureau du niveau 4, compter deux fois le trajet de 390.3 (1–5 min et 54–107 s par sens), puis 1–5 min pour l’argent. On suppose que le signalement est prêt au retour de Hinrigh. Le manga ne précise ni le lieu de retrait ni la durée d’attente.'
-  function fit(id, lo, hi, detail) {
+  function fit(id, [lo, hi], detail) {
     const r = get(id),
       old = time(id)
     const m = (r.model = {
@@ -214,8 +214,7 @@ export function rendezvous(rows) {
   }
   const w = fit(
     '393.0',
-    time('393.0').lo,
-    cashHi - wake.min,
+    [time('393.0').lo, cashHi - wake.min],
     'La fin du dialogue doit précéder les consignes. Un réveil tardif oblige à ajouter une attente au scénario.',
   )
   // No part of Zakuro's exchange can run past the briefing in this branch.
@@ -225,7 +224,11 @@ export function rendezvous(rows) {
   })
   const hall =
     'Au cinéma, environ 125–140 mots de consignes (41–70 s) puis 1–5 min de recherche groupée. La marche peut se faire pendant les échanges.'
-  const cinema = fit('393.1', Math.max(cashLo, w.lo + wake.min) + 41 + 60, cashHi + 70 + 300, hall)
+  const cinema = fit(
+    '393.1',
+    [Math.max(cashLo, w.lo + wake.min) + 41 + 60, cashHi + 70 + 300],
+    hall,
+  )
   const joinLo = cinema.lo + film.min + 60,
     joinHi = cinema.hi + film.max + 300
   const walk = read('393.3'),
@@ -233,7 +236,7 @@ export function rendezvous(rows) {
   const [early, late] = walk.offsets[arrival]
   const path =
     hall + ' Ajouter 111–180 s en salle puis 1–5 min pour rejoindre le groupe au même niveau.'
-  fit('393.3', joinLo - Math.ceil(late), joinHi - Math.floor(early), path)
+  fit('393.3', [joinLo - Math.ceil(late), joinHi - Math.floor(early)], path)
   // Use the same first appearance for each panel. Do not count the approach twice.
   walk.clock = walk.offsets.map((_, i) =>
     i < arrival
@@ -247,16 +250,16 @@ export function rendezvous(rows) {
         ],
   )
   const [, toDoorMin, toDoorMax] = get('393.3').connection.projection.lines[1]
-  const door = fit('394.0', joinLo + toDoorMin, joinHi + toDoorMax, path)
-  const transfer = fit('394.1', door.lo + 2, door.hi + 10, path)
+  const door = fit('394.0', [joinLo + toDoorMin, joinHi + toDoorMax], path)
+  const transfer = fit('394.1', [door.lo + 2, door.hi + 10], path)
   // Wang mentions the killing after Tassi crosses. Only bound the latest possible strike.
   const report = transfer.hi + 40
   const limit = report - 30
   const news =
     path +
     ' Sans pause après la disparition de Tassi, Wang cite le meurtre sous 40 s. La frappe suit au moins 30 s de scène en 393.2. Aucun début de journée plus précis ne se déduit de ce seul témoignage.'
-  fit('393.2', 0, limit, news)
-  fit('392.2', 0, limit - read('392.2').min, news)
+  fit('393.2', [0, limit], news)
+  fit('392.2', [0, limit - read('392.2').min], news)
   // One feasible joint example, respecting the existing example for Lynch.
   const exampleWake = get('392.1').audit.example + read('392.1').max + 29 + 120
   const exampleFilm = exampleWake + 60 + 55 + 180

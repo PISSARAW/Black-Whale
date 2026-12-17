@@ -15,7 +15,7 @@ import { worldInformation, type WorldInformationRow } from './worldInformation'
 import { visiblePeople } from './warPeople'
 import { readDataFile } from './data-files'
 import { readableEvent } from './eventReveals'
-import { visibleObservations } from './worldObservations'
+import { synchronizedPositions } from './synchronizedPositions'
 import { roomNumber, sourceData } from './worldScenes'
 
 type Names = ReadonlyMap<string, string>
@@ -111,16 +111,21 @@ async function positions(timeline: WorldTimeline, names: Names) {
     { chapter: timeline.revealedThroughChapter, since: 0, locale: 'en' },
     [...names.keys()],
   )
-  const observations = visibleObservations(data, timeline)
+  const sync = synchronizedPositions(data, timeline)
   const sources = new Map(
-    timeline.moments.map((m) => [
+    sync.timeline.moments.map((m) => [
       m.eventId,
-      { chapter: m.chapter, href: '/events/' + encodeURIComponent(m.eventId) },
+      {
+        chapter: m.chapter,
+        href: m.eventId.includes(':')
+          ? '/chapters/' + m.chapter
+          : '/events/' + encodeURIComponent(m.eventId),
+      },
     ]),
   )
   const rows: StateRow[] = []
   for (const [slug, name] of names) {
-    const result = positionAt(timeline, observations.get(slug) ?? [])
+    const result = positionAt(sync.timeline, sync.index.get(slug) ?? [])
     const [textFr, text] = positionLabels(result)
     if (!textFr) continue
     const [labelFr, label] = stateNames.position

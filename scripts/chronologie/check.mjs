@@ -1,0 +1,390 @@
+import './build.mjs'
+import { readFileSync } from 'node:fs'
+import { runInNewContext } from 'node:vm'
+import assert from 'node:assert/strict'
+import { propagate } from './constraints.mjs'
+const html = readFileSync(new URL('../../output/chronologie/index.html', import.meta.url), 'utf8')
+const script = html.split('<script>')[1].split('</script>')[0]
+const elements = {}
+function element() {
+  return {
+    value: '',
+    children: [],
+    append(child) {
+      this.children.push(child)
+    },
+    replaceChildren() {
+      this.children = []
+    },
+    add() {},
+  }
+}
+const context = {
+  document: {
+    createElement: element,
+    getElementById: (id) => (elements[id] ??= element()),
+    querySelectorAll: () => [],
+  },
+  Option: class {},
+}
+runInNewContext(script, context)
+function find(day, minute, query = '', tier = '', precision = '') {
+  for (const [key, value] of Object.entries({ day, minute, query, tier, precision }))
+    elements[key].value = value
+  context.draw()
+  return elements.results.children.map((a) => a.children[1].children[1].textContent)
+}
+assert.equal(find('', '').length, 255)
+assert(find('3', '01:27', 'Fugetsu', '1', '59').includes('Ch. 374.2'))
+assert(!find('3', '01:27').includes('Ch. 374.0'))
+assert(!find('8', '20:00').includes('Ch. 382.4'))
+assert(!find('8', '20:59').includes('Ch. 383.1'))
+assert(find('8', '21:01', '1004', '1', '3600').includes('Ch. 385.1'))
+assert(find('8', '21:01', '', '1', '3600').includes('Ch. 383.2'))
+assert(!find('8', '21:04').includes('Ch. 383.2'))
+assert(find('12', '14:20', 'Borksen').includes('Ch. 410.0'))
+assert(!find('12', '14:36', 'Borksen').includes('Ch. 410.0'))
+assert(find('1', '', '', '', 'conflict').includes('Ch. 365.2'))
+const rows = new Map([
+  ['a', { day: 1, lo: 0, hi: 100 }],
+  ['b', { day: 1, lo: 50, hi: 60 }],
+])
+propagate(rows, [['a', 'b', 10, 20]])
+assert.equal(rows.get('a').lo, 30)
+assert.equal(rows.get('a').hi, 50)
+assert.throws(() => propagate(rows, [['b', 'a', 1]]), /impossible/)
+console.log('Filtres, propagation et contradictions vérifiés.')
+assert.equal(find('', '', '', '', 'wide').length, 157)
+assert.equal(find('', '', '', '', 'reading').length, 138)
+assert.equal(find('', '', '', '', 'model').length, 147)
+elements.simulate.checked = true
+assert.equal(find('', '', '', '', 'wide').length, 32)
+assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
+assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
+assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
+elements.simulate.checked = false
+assert(find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
+console.log('Simulations vérifiées, référence préservée.')
+const catalogue = runInNewContext('data', context)
+const scene = (id) => catalogue.find((r) => r.id === id)
+assert.equal(scene('370.2').model.lo - scene('370.1').model.lo, 11)
+assert.equal(scene('370.2').model.hi - scene('370.1').model.hi, 11)
+assert.equal(scene('370.2').hi, 9 * 3600 + 45 * 60)
+assert(scene('376.1').model.hi < scene('376.0').lo)
+assert(scene('373.0').place.includes('1002'))
+for (const r of catalogue.filter((r) => r.model)) {
+  assert(r.lo <= r.model.lo && r.model.lo <= r.model.hi && r.model.hi <= r.hi, r.id)
+}
+console.log(
+  catalogue.reduce((n, r) => n + (r.reading?.lines.length ?? 0), 0),
+  'entrées de relevé',
+)
+for (const r of catalogue.filter((r) => r.model && r.reading))
+  console.log(r.id, context.label(r.model))
+
+assert.equal(scene('361.0').reading.clock.at(-1)[1], 14 * 3600)
+assert.deepEqual(
+  scene('362.3').reading.clock[4],
+  scene('360.0').reading.clock[
+    scene('360.0').reading.lines.findIndex((x) => x.includes('appel radio de Kurapika'))
+  ],
+)
+assert(find('1', '', 'interphone').includes('Ch. 363.3'))
+for (const { reading: t } of catalogue)
+  if (t?.clock) {
+    assert.equal(t.clock.length, t.lines.length)
+    for (const [lo, hi] of t.clock) assert(lo >= 0 && hi >= lo && hi < 86400)
+  }
+
+assert(find('7', '22:30', '', '5').includes('Ch. 384.0'))
+assert(!find('8', '22:30', '', '5').includes('Ch. 384.0'))
+elements.simulate.checked = true
+assert(find('8', '21:02', '', '1').includes('Ch. 383.0'))
+assert(find('1', '13:50', 'radio').includes('Ch. 360.0'))
+assert(find('1', '13:50', 'radio').includes('Ch. 362.3'))
+assert(scene('383.2').model.hi <= scene('383.0').hi)
+assert.equal(scene('383.5').model.hi, scene('383.6').model.hi)
+assert.equal(scene('383.0').reading.max, 180)
+
+assert.equal(scene('400.0').lo, 0)
+assert.equal(scene('400.3').tier, '2')
+assert(scene('400.0').reading.relative[2].includes('12 min 00 s'))
+assert(scene('398.2').reading.relative[2].includes('N + 0 min 00 s'))
+console.log(scene('400.0').reading.relativeNote)
+
+assert.equal(find('', '', '', '', 'initial').length, 166)
+console.log(find('', '', '', '', 'pending').length, 'scènes initiales sans relevé')
+assert(find('10', '', 'Melody', '2').includes('Ch. 400.3'))
+assert(!find('10', '', 'Kurapika').includes('Ch. 400.3'))
+assert(!find('4', '', 'Fugetsu').includes('Ch. 380.14'))
+assert(find('12', '', '', '3').includes('Ch. 399.1'))
+assert(find('12', '', '', '4').includes('Ch. 400.0'))
+assert.equal(typeof elements.simulate.onchange, 'function')
+
+const pending = catalogue.filter((r) => r.initialWide && !r.reading)
+assert.equal(pending.length, 43)
+assert(pending.every((r) => Number(r.id) >= 401))
+assert.equal(scene('394.2').tier, '—')
+assert(!find('', '11:30').includes('Ch. 394.2'))
+assert(find('10', '11:30', '', '1').includes('Ch. 389.1'))
+assert.equal(scene('388.3').lo, scene('389.1').lo)
+assert(scene('389.2').model.lo > scene('389.1').lo)
+for (const { reading: t } of catalogue) if (t) assert.equal(t.elapsed.length, t.lines.length)
+console.log('Contrôle des 166 fiches terminé.')
+
+// Regression checks for the 123-scene review and its independent relative clocks.
+const reviewed = catalogue.filter((r) => r.audit)
+assert.equal(reviewed.length, 123)
+for (const r of reviewed) {
+  const { previous, offset, example, note } = r.audit
+  assert(previous[1] - previous[0] > 3600 && note.length > 40, r.id)
+  if (offset) {
+    assert(offset.lo <= offset.hi && scene(offset.origin).day === r.day, r.id)
+    if (r.model) assert(r.recheck && r.audit.kind === 'scenario', r.id)
+  }
+  if (example != null) {
+    const m = r.model ?? r
+    assert(m.lo <= example && example <= m.hi, r.id)
+  }
+  for (const p of r.audit.peers)
+    for (const id of p.ids) {
+      assert(scene(id).people.includes(p.person) && scene(id).day === r.day, r.id)
+    }
+}
+for (const [filter, n] of Object.entries({
+  audit: 123,
+  bound: 3,
+  second: 70,
+  newgain: 11,
+  third: 59,
+  thirdgain: 11,
+  fourth: 48,
+  fourthgain: 6,
+  fifth: 42,
+  fifthgain: 3,
+  sixth: 39,
+  sixthgain: 5,
+  seventh: 34,
+  seventhgain: 2,
+  gained: 88,
+  relative: 5,
+  open: 11,
+  past: 5,
+  remaining: 32,
+})) {
+  for (const simulation of [true, false]) {
+    elements.simulate.checked = simulation
+    assert.equal(find('', '', '', '', filter).length, n, filter)
+  }
+}
+assert(find('2', '09:45', 'Mushaho', '1').includes('Ch. 371.0'))
+assert(!find('2', '09:46', '', '1').includes('Ch. 371.0'))
+assert(find('10', '13:30', 'Tenftory', '1').includes('Ch. 389.5'))
+assert(!find('10', '13:31', 'Tenftory', '1').includes('Ch. 389.5'))
+assert(find('12', '12:59', 'Chrollo', '3').includes('Ch. 406.2'))
+assert(!find('12', '13:00', 'Chrollo', '3').includes('Ch. 406.2'))
+assert(!find('10', '11:30', '1007').includes('Ch. 389.1'))
+assert(find('10', '11:30', 'Benjamin').includes('Ch. 389.1'))
+elements.reviewAll.onclick()
+assert.equal(elements.results.children.length, 123)
+assert(find('2', '10:00', 'fermer les mains').includes('Ch. 371.0'))
+assert(!find('2', '09:45', 'fermer les mains').includes('Ch. 371.0'))
+assert(!find('10', '13:30', 'Lynch').includes('Ch. 390.5'))
+assert(scene('386.4').audit.example < scene('386.3').audit.example)
+assert(scene('386.3').audit.example < scene('386.5').audit.example)
+assert(scene('420.3').audit.example > scene('419.4').audit.example)
+assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
+elements.reviewLeft.onclick()
+assert.equal(elements.results.children.length, 32)
+elements.origin.value = '398.2'
+elements.originTime.value = '11:30'
+elements.originTime.oninput()
+assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
+assert.equal(elements.results.children.length, 32)
+assert.equal(scene('398.2').lo, 0)
+const secondPass = reviewed.filter((r) => r.recheck)
+assert.equal(secondPass.length, 70)
+for (const r of secondPass) {
+  const { previous, note, sources } = r.recheck
+  assert(previous[1] - previous[0] > 3600 && note.length > 60 && sources.length > 0, r.id)
+  assert(
+    sources.every((url) => new URL(url).protocol === 'https:'),
+    r.id,
+  )
+}
+assert.equal(scene('412.0').lo, scene('413.5').lo - 5 * 3600)
+assert.equal(scene('412.0').model.lo, 9 * 3600 + 15 * 60 + 39)
+assert.deepEqual([...scene('398.1').recheck.reversion], [6994, 7067])
+assert.equal(scene('398.2').audit.offset.lo, -48)
+assert.equal(scene('398.3').audit.offset.hi, 153)
+assert.equal(scene('419.3').model.lo - scene('419.2').model.lo, 102)
+assert.equal(scene('419.3').model.hi - scene('419.2').model.hi, 202)
+assert.equal(scene('420.3').model.hi, 55072)
+elements.second.onclick()
+assert.equal(elements.results.children.length, 70)
+elements.newgain.onclick()
+assert.equal(elements.results.children.length, 11)
+console.log('Passe précédente des 70 scènes vérifiée.')
+
+for (const r of secondPass) {
+  const offset = r.audit.offset
+  if (!r.model || !offset || r.audit.example == null) continue
+  const difference = r.audit.example - (r.passage?.nExample ?? scene(offset.origin).audit.example)
+  assert(offset.lo <= difference && difference <= offset.hi, r.id)
+}
+assert.equal(scene('400.3').linkup.previous[0], 13 * 3600 + 30 * 60 - 110)
+assert.equal(scene('400.3').model.lo - scene('400.2').model.lo, scene('400.2').reading.max + 600)
+
+const third = secondPass.filter((r) => r.passage)
+assert.equal(third.length, 59)
+assert.equal(third.filter((r) => r.reading).length, 48)
+for (const r of third) {
+  const { previous, pages, text } = r.passage
+  assert(previous[1] - previous[0] > 3600 && text.length > 60, r.id)
+  assert.equal(!!pages, !!r.reading, r.id)
+  const m = r.model ?? r
+  assert(m.lo >= previous[0] && m.hi <= previous[1], r.id)
+  if (r.passage.nExample) assert(r.passage.other[2] - r.passage.other[1] > 3600, r.id)
+}
+assert.equal(scene('378.0').reading.max, 223)
+assert.equal(scene('382.6').reading.max, 5)
+assert.equal(scene('386.7').reading.max, 49)
+assert(!scene('386.7').people.includes('danjin'))
+assert.equal(scene('392.1').model.hi, scene('391.1').reading.clock[2][1] + 2400 - 1610)
+assert.deepEqual(scene('405.2').recheck.shared, scene('392.1').reading.clock[6])
+assert.equal(scene('398.2').reading.clock[2][0], scene('398.2').model.lo + 48)
+assert.equal(scene('400.0').reading.clock[2][0], scene('400.0').model.lo)
+elements.third.onclick()
+assert.equal(elements.results.children.length, 59)
+elements.thirdgain.onclick()
+assert.equal(elements.results.children.length, 11)
+assert(find('12', '11:45', 'Lynch', '4').includes('Ch. 406.1'))
+assert(!find('12', '11:44', 'Lynch', '4').includes('Ch. 406.1'))
+elements.simulate.checked = false
+assert(!find('12', '11:45', 'Lynch', '4').includes('Ch. 406.1'))
+console.log(
+  '59 fiches contrôlées, 11 simulations supplémentaires, 48 fenêtres avant la passe suivante.',
+)
+
+elements.margin.value = '15'
+elements.sweep.value = '11:45'
+elements.sweep.oninput()
+assert.equal(elements.backward.children.length, 9)
+assert(elements.backward.children.at(-1).textContent.includes('09:42:01 – 10:30:25'))
+elements.sweep.value = '11:00'
+elements.sweep.oninput()
+assert(elements.backward.children.at(-1).textContent.includes('08:57:01 – 10:30:25'))
+assert.equal(scene('400.0').reading.clock[1][1], scene('400.0').model.hi)
+elements.sweep.value = '12:05'
+elements.sweep.oninput()
+assert.equal(elements.backward.children.length, 0)
+
+const fourth = third.filter((r) => r.linkup)
+assert.equal(fourth.length, 48)
+assert.equal(fourth.filter((r) => r.reading).length, 38)
+for (const r of fourth) {
+  const [lo, hi] = r.linkup.previous,
+    m = r.model ?? r
+  assert(hi - lo > 3600 && lo <= m.lo && m.hi <= hi && r.linkup.text.length > 60, r.id)
+  if (!r.connection && m.hi - m.lo <= 3600) assert(r.day === 10 && r.audit.example != null, r.id)
+}
+assert.deepEqual(Array.from(scene('395.0').linkup.segment), [33514, 36592])
+assert.equal(scene('394.0').audit.offset.hi, 314)
+assert.equal(scene('394.1').audit.offset.lo, 177)
+assert.equal(scene('400.3').model.hi, 50461)
+elements.fourth.onclick()
+assert.equal(elements.results.children.length, 48)
+elements.fourthgain.onclick()
+assert.equal(elements.results.children.length, 6)
+console.log('48 fiches vérifiées, 6 simulations supplémentaires et 42 fenêtres encore larges.')
+
+const fifth = fourth.filter((r) => r.connection)
+assert.equal(fifth.length, 42)
+assert.equal(fifth.filter((r) => r.reading).length, 33)
+for (const r of fifth) {
+  const [lo, hi] = r.connection.previous,
+    m = r.model ?? r
+  assert(hi - lo > 3600 && lo <= m.lo && m.hi <= hi && r.connection.text.length > 60, r.id)
+  if (!r.follow && m.hi - m.lo <= 3600) assert(r.day === 12 && r.audit.example != null, r.id)
+}
+elements.fifth.onclick()
+assert.equal(elements.results.children.length, 42)
+elements.fifthgain.onclick()
+assert.equal(elements.results.children.length, 3)
+assert(find('11', '07:51', 'Benjamin', '1').includes('Ch. 402.0'))
+assert(!find('11', '07:48', 'Benjamin', '1').includes('Ch. 402.0'))
+assert.equal(scene('402.0').model, undefined)
+assert.equal(scene('393.0').model.lo, scene('392.1').model.lo + scene('392.1').reading.min + 19)
+for (const [id, n] of [
+  ['382.3', 6],
+  ['393.3', 4],
+  ['373.0', 3],
+  ['402.0', 2],
+]) {
+  elements.origin.value = 'event-' + id
+  elements.originTime.value = '00:00'
+  elements.originTime.oninput()
+  assert.equal(elements.projection.children.length, n)
+  if (id !== '402.0') assert(elements.projection.children[0].textContent.startsWith('J−1'))
+}
+assert.equal(scene('395.0').reading.clock.at(-1)[1], scene('398.0').model.hi)
+console.log('42 scènes, 3 simulations du J12, 39 plages ouvertes. Quatre repères locaux vérifiés.')
+
+const sixth = fifth.filter((r) => r.follow)
+assert.equal(sixth.length, 39)
+assert.equal(sixth.filter((r) => r.reading).length, 32)
+for (const r of sixth) {
+  const [lo, hi] = r.follow.previous,
+    m = r.model ?? r
+  assert(hi - lo > 3600 && lo <= m.lo && m.hi <= hi && r.follow.text.length > 60, r.id)
+  assert.equal(!!r.follow.extra, !r.witness && m.hi - m.lo <= 3600, r.id)
+}
+elements.sixth.onclick()
+assert.equal(elements.results.children.length, 39)
+elements.sixthgain.onclick()
+assert.equal(elements.results.children.length, 5)
+assert.equal(scene('393.0').model.hi + scene('393.0').reading.min, scene('393.1').follow.cash[1])
+assert.equal(scene('393.1').model.lo + 111 + 60, scene('393.3').follow.join[0])
+assert.equal(scene('394.1').model.hi + 10, scene('393.2').witness.previous[1])
+assert.equal(scene('393.2').model.hi - scene('392.2').model.hi, 81)
+for (const delay of ['0', '10', '30', 'open']) {
+  elements.delay.value = delay
+  elements.delay.onchange()
+  assert.equal(elements.delayed.children.length, 5)
+  assert.equal(
+    elements.delayed.children.filter((e) => e.textContent.includes('plus d’une heure')).length,
+    ['0', '10'].includes(delay) ? 0 : 5,
+  )
+}
+console.log('39 fiches contrôlées, 5 simulations liées au J10 et 34 plages encore larges.')
+
+const seventh = sixth.filter((r) => r.witness)
+assert.equal(seventh.length, 34)
+assert.equal(seventh.filter((r) => r.witness.cue).length, 27)
+for (const r of seventh) {
+  const [lo, hi] = r.witness.previous,
+    m = r.model ?? r
+  assert(hi - lo > 3600 && lo <= m.lo && m.hi <= hi && r.witness.text.length > 60, r.id)
+  assert.equal(!!r.witness.strike, m.hi - m.lo <= 3600, r.id)
+  const cue = r.witness.cue
+  if (!cue) continue
+  assert(
+    cue.lines.some(([name, l, u]) => name === cue.title && l === 0 && u === 0),
+    r.id,
+  )
+  elements.origin.value = 'cue-' + r.id
+  elements.originTime.value = '23:50'
+  elements.originTime.oninput()
+  assert.equal(elements.projection.children.length, 2 + cue.lines.length)
+  for (const [name, l, u] of cue.lines) assert(name && l <= u, r.id)
+  if (r.id === '397.0')
+    assert(elements.projection.children.at(-1).textContent.includes('J+1 00:05'))
+}
+elements.seventh.onclick()
+assert.equal(elements.results.children.length, 34)
+elements.seventhgain.onclick()
+assert.equal(elements.results.children.length, 2)
+assert.equal(scene('393.2').reading.clock[3][1], scene('393.3').model.hi)
+assert.equal(scene('393.2').audit.example - scene('392.2').audit.example, 110)
+assert(scene('393.2').audit.example + 38 < scene('393.3').audit.example)
+console.log('34 fiches, 27 repères relatifs, 2 simulations et 32 plages larges vérifiés.')

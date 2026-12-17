@@ -5,7 +5,7 @@ import type { WorldMoment, WorldTimeline } from './temporal.js'
 export interface PositionObservation {
   eventId: string
   locationId: string | null
-  kind: 'sighting' | 'break' | 'hint' | 'conflict'
+  kind: 'sighting' | 'break' | 'hint' | 'deduction' | 'conflict'
   sourceId: string
   sourceIds?: readonly string[]
   revealedAtChapter: number
@@ -37,6 +37,7 @@ function result(
 function observed(item: PositionObservation) {
   if (item.kind === 'conflict') return result('CONFLICT', 'conflict', [item])
   if (item.kind === 'break' || !item.locationId) return result('UNKNOWN', 'unknown', [item])
+  if (item.kind === 'deduction') return result('PROBABLE', 'explicit', [item])
   return result(item.kind === 'sighting' ? 'CONFIRMED' : 'POSSIBLE', 'explicit', [item])
 }
 
@@ -67,6 +68,8 @@ function nearby(start: WorldMoment, end: WorldMoment, maxGapHours: number) {
   const earliest = start.time?.earliest
   const latest = end.time?.latest
   if (earliest == null || latest == null || latest < earliest) return false
+  // A wide source window may still lie in the future at the queried instant.
+  if (start.time?.latest == null || start.time.latest > end.time!.earliest) return false
   return latest <= earliest + maxGapHours
 }
 

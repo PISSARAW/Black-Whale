@@ -1,0 +1,915 @@
+{
+  "ch-359-woody-is-found-dead": [
+    {
+      "scene": "Woody dies between 12:15 and 12:30. His body is later found in the bathroom of room 1014.",
+      "only": ["woody"]
+    }
+  ],
+  "ch-359-the-inaugural-banquet-gathers-the-royal-family": [
+    {
+      "scene": "The inaugural banquet gathers the royal family"
+    },
+    {
+      "scene": "Kacho proposes an alliance to Fugetsu during the banquet"
+    }
+  ],
+  "ch-359-four-more-guards-are-found-exsanguinated": [
+    {
+      "scene": "Four more bodyguards are found drained of blood in a corridor"
+    }
+  ],
+  "ch-360-kurapika-interrogates-the-detail": [
+    {
+      "scene": "Kurapika interrogates the surviving room 1014 detail"
+    }
+  ],
+  "ch-360-sayird-is-manipulated": [
+    {
+      "scene": "Sayird kills Kurton and attacks Kurapika"
+    }
+  ],
+  "ch-361-kurapika-steals-sayird-s-ability": [
+    {
+      "scene": "Kurapika steals Sayird's ability"
+    }
+  ],
+  "ch-362-the-princes-take-stock-of-their-beasts-room-by-room": [
+    {
+      "scene": "Luzurus questions his Hunters about the Guardian Spirit Beasts"
+    },
+    {
+      "scene": "Tyson asks Izunavi what her beast looks like"
+    },
+    {
+      "scene": "Sale-sale ignores the beast hovering over his party"
+    },
+    {
+      "scene": "Theta and Salkov limit Tserriednich's Nen training"
+    }
+  ],
+  "ch-362-halkenburg-s-eleven-bodyguards-collapse": [
+    {
+      "scene": "Halkenburg finds his bodyguards unconscious"
+    }
+  ],
+  "ch-363-camilla-puts-the-drop-out-rule-to-the-king": [
+    {
+      "scene": "Camilla puts the drop-out rule to the king"
+    }
+  ],
+  "ch-363-balsamilco-talks-benjamin-down-in-room-1001": [
+    {
+      "scene": "Balsamilco talks Benjamin down"
+    }
+  ],
+  "ch-363-benjamin-deploys-his-soldiers-among-the-princes": [
+    {
+      "scene": "Benjamin's soldiers take their monitoring posts"
+    }
+  ],
+  "ch-363-vincent-stabs-a-servant-in-room-1014": [
+    {
+      "scene": "Vincent stabs Sandra at the entrance of room 1014"
+    }
+  ],
+  "ch-364-vincent-attacks-room-1014": [
+    {
+      "scene": "Vincent attacks room 1014"
+    }
+  ],
+  "ch-364-benjamin-hears-his-man-out-and-replaces-him": [
+    {
+      "scene": "Benjamin hears Vincent die and sends Babimyna"
+    }
+  ],
+  "ch-365-zhang-lei-and-tubeppa-approach-room-1014": [
+    {
+      "scene": "Benjamin calls room 1014"
+    },
+    {
+      "scene": "Tubeppa calls room 1014 to propose a truce"
+    },
+    {
+      "scene": "Zhang Lei receives the Woble camp"
+    }
+  ],
+  "ch-366-the-fourteen-suites-one-by-one": [
+    {
+      "scene": "Marayam eats with his room 1013 detail"
+    },
+    {
+      "scene": "Momoze sleeps while her guards rotate"
+    },
+    {
+      "scene": "Fugetsu looks through photographs in bed"
+    },
+    {
+      "scene": "Kacho eats with Melody"
+    },
+    {
+      "scene": "Halkenburg wakes among his recovered guards"
+    },
+    {
+      "scene": "Sale-sale remains at his party with Queen Swinko-swinko"
+    },
+    {
+      "scene": "Luzurus consults his lead Hunter"
+    },
+    {
+      "scene": "Tyson plays while Izunavi watches"
+    },
+    {
+      "scene": "Butch reports to Tubeppa"
+    },
+    {
+      "scene": "Theta trains Tserriednich"
+    },
+    {
+      "scene": "Zhang Lei hosts the Woble camp at his dining table"
+    },
+    {
+      "scene": "Camilla eats with Queen Duazul"
+    },
+    {
+      "scene": "Musse watches Camilla from the passage"
+    },
+    {
+      "scene": "Balsamilco holds Benjamin's telephone post"
+    }
+  ],
+  "ch-366-kurapika-brings-the-woble-camp-home": [
+    {
+      "scene": "Kurapika brings the Woble camp home"
+    }
+  ],
+  "ch-367-kurapika-explains-the-guardian-spirit-beasts": [
+    {
+      "scene": "Kurapika explains the Guardian Spirit Beasts"
+    }
+  ],
+  "ch-368-momoze-is-assassinated": [
+    {
+      "scene": "Oito watches room 1012 through Little Eye as Momoze is strangled"
+    },
+    {
+      "scene": "Momoze is assassinated in her own room"
+    }
+  ],
+  "ch-368-emperor-time-runs-out-on-kurapika": [
+    {
+      "scene": "Emperor Time collapses Kurapika after nearly three hours",
+      "location": "tier-1-royal-residential-sector-room-1014"
+    }
+  ],
+  "ch-368-the-nen-class-is-agreed-and-tserriednich-presses-theta": [
+    {
+      "scene": "Tserriednich asks Theta how long learning Nen takes",
+      "location": "tier-1-royal-residential-sector-room-1004"
+    }
+  ],
+  "ch-369-kurapika-wakes-from-a-nine-hour-black-out": [
+    {
+      "scene": "Kurapika wakes after about nine hours unconscious, Oito having gone down with him",
+      "location": "tier-1-royal-residential-sector-room-1014"
+    }
+  ],
+  "ch-369-the-limits-of-emperor-time-are-spelled-out": [
+    {
+      "scene": "Continuous Emperor Time is capped at three hours, and going past it costs a black-out three times as long",
+      "location": "tier-1-royal-residential-sector-room-1014"
+    }
+  ],
+  "ch-369-the-princes-send-their-guards-to-the-first-nen-class": [
+    {
+      "scene": "The sixteen envoys assemble for the first Nen class"
+    }
+  ],
+  "ch-369-kurapika-lays-down-the-rules-of-the-nen-class": [
+    {
+      "scene": "Kurapika sets the rules: a white line nobody crosses, force without warning, exclusion for anyone who breaks it"
+    }
+  ],
+  "ch-369-silent-majority-possesses-loberry": [
+    {
+      "scene": "Silent Majority possesses Loberry during Kurapika's first Nen class"
+    }
+  ],
+  "ch-369-kurapika-asks-who-already-knows-nen": [
+    {
+      "scene": "Asked who already knows Nen, only Furykov and Belerainte raise a hand"
+    }
+  ],
+  "ch-370-silent-majority-kills-barrigen": [
+    {
+      "scene": "Four tsuchibokko fasten onto Barrigen and drain him in front of the class"
+    }
+  ],
+  "ch-371-kurapika-sorts-the-class-and-reads-the-beasts": [
+    {
+      "scene": "Kurapika sorts the class and reads the beasts"
+    }
+  ],
+  "ch-371-the-phantom-troupe-subdues-the-buor-men": [
+    {
+      "scene": "The Phantom Troupe subdues the Buor men"
+    }
+  ],
+  "ch-371-momoze-is-laid-out-in-the-princes-burial-chamber": [
+    {
+      "scene": "Momoze is laid out in the princes' burial chamber"
+    }
+  ],
+  "ch-372-hanzo-avenges-momoze": [
+    {
+      "scene": "Hanzo obtains Tuffdy's confession",
+      "only": ["tuffdy"]
+    },
+    {
+      "scene": "Hanzo kills Tuffdy with Hanzo Skill 4",
+      "only": ["tuffdy"]
+    }
+  ],
+  "ch-373-camilla-resurrects-after-musse-kills-her": [
+    {
+      "scene": "Musse kills Camilla"
+    },
+    {
+      "scene": "Camilla's post-mortem beast kills Musse and resurrects her"
+    }
+  ],
+  "ch-373-camilla-attacks-benjamin": [
+    {
+      "scene": "Camilla attacks Benjamin"
+    }
+  ],
+  "ch-374-thirty-seven-and-a-half-hours-out-of-port": [
+    {
+      "scene": "The Woble camp takes stock: Hanzo's disappearance is read as a defence by Marayam's Nen beast, and keeping a line to him open is called essential"
+    }
+  ],
+  "ch-374-fugetsu-s-magical-worm-opens": [
+    {
+      "scene": "Fugetsu wakes in her bed; the clock at her bedside reads TUESDAY 01:27 AM"
+    }
+  ],
+  "ch-375-the-class-catalogues-the-princes-guardian-spirit-beasts": [
+    {
+      "scene": "The class catalogues the princes' Guardian Spirit Beasts"
+    }
+  ],
+  "ch-375-marayam-s-room-is-isolated": [
+    {
+      "scene": "Marayam's room is isolated from the corridor"
+    }
+  ],
+  "ch-376-the-two-camps-plead-before-the-supreme-court": [
+    {
+      "scene": "Camilla's camp pleads self-defence and demands Musse be handed over, charging Benjamin with ordering the killing"
+    },
+    {
+      "scene": "Benjamin's camp objects that ten rounds at an unarmed prince is disproportionate, and disowns Musse"
+    }
+  ],
+  "ch-376-cleapatro-confines-both-princes-and-orders-every-residence-searched": [
+    {
+      "scene": "Cleapatro confines both princes to the VIP zone under escort and has the Royal Army search every residence"
+    }
+  ],
+  "ch-376-silent-majority-kills-myuhan": [
+    {
+      "scene": "Myuhan is attacked the moment he enters the toilets and is dry ten seconds later"
+    }
+  ],
+  "ch-376-the-class-turns-on-kurapika-and-calls-for-the-army": [
+    {
+      "scene": "Kurapika seals the salon and the bedroom and reads the killer's pattern: only people without Nen",
+      "location": "tier-1-royal-residential-sector-room-1014"
+    },
+    {
+      "scene": "The class demands the Royal Army be called and calls the Nen lesson a fabrication",
+      "location": "tier-1-royal-residential-sector-room-1014"
+    }
+  ],
+  "ch-377-the-phantom-troupe-divides-the-search-for-hisoka": [
+    {
+      "scene": "The Phantom Troupe divides the search for Hisoka"
+    }
+  ],
+  "ch-378-morena-unleashes-contagion": [
+    {
+      "scene": "Morena gathers the twenty-three surviving Heil-Ly in room 302 and infects them one by one"
+    }
+  ],
+  "ch-378-luini-empties-the-tier-5-warehouse-guardpost": [
+    {
+      "scene": "Luini empties the Tier 5 warehouse guardpost"
+    }
+  ],
+  "ch-379-luini-escapes-the-tier-5-warehouse": [
+    {
+      "scene": "Luini escapes from the warehouse through his spatial ability"
+    }
+  ],
+  "ch-379-cashew-misleads-mizaistom": [
+    {
+      "scene": "Cashew misleads Mizaistom's murder investigation"
+    }
+  ],
+  "ch-380-mizaistom-redistributes-the-royal-army": [
+    {
+      "scene": "Mizaistom briefs Kakin personnel and redistributes the Royal Army"
+    }
+  ],
+  "ch-380-the-cha-r-show-the-troupe-their-surveillance": [
+    {
+      "scene": "The Cha-R show the Troupe their surveillance"
+    }
+  ],
+  "ch-380-a-cutaway-of-the-ship-places-everyone-at-ten-in-the-morning": [
+    {
+      "scene": "Illumi and Kalluto hold the third-class observation post"
+    },
+    {
+      "scene": "Cashew occupies an ordinary third-class cabin"
+    },
+    {
+      "scene": "The Zodiacs coordinate from the governmental and political zone"
+    },
+    {
+      "scene": "Cheadle, Leorio and Gel staff the central hospital"
+    },
+    {
+      "scene": "Luini returns to the Heil-Ly family office"
+    },
+    {
+      "scene": "Chrollo, Bonolenov and Shizuku search the central passage"
+    },
+    {
+      "scene": "Feitan watches the hangar entrance"
+    },
+    {
+      "scene": "Hinrigh works from the Xi-Yu family office"
+    },
+    {
+      "scene": "Machi searches the ordinary fifth-class cabins"
+    },
+    {
+      "scene": "Franklin waits in the central dining hall"
+    },
+    {
+      "scene": "Ken'i Wang receives Nobunaga and Phinks in the Cha-R office"
+    }
+  ],
+  "ch-380-fugetsu-emerges-alone-on-tier-3": [
+    {
+      "scene": "Fugetsu emerges alone on Tier 3"
+    }
+  ],
+  "ch-381-predator-devours-sale-sale-s-guardian-spirit-beast": [
+    {
+      "scene": "day5-predator-room-1008"
+    },
+    {
+      "scene": "day5-yushohi-surveillance"
+    }
+  ],
+  "ch-382-halkenburg-commits-to-the-succession-contest": [
+    {
+      "scene": "Halkenburg confronts Nasubi and fires on him"
+    },
+    {
+      "scene": "The king's Guardian Spirit Beast stops the bullet"
+    }
+  ],
+  "ch-382-sale-sale-is-assassinated": [
+    {
+      "scene": "day8-salesale-assassination"
+    }
+  ],
+  "ch-382-sunday-banquet-begins": [
+    {
+      "scene": "day8-sunday-banquet-opens"
+    }
+  ],
+  "ch-383-melody-covers-the-twins-escape": [
+    {
+      "scene": "day8-melody-banquet-solo"
+    }
+  ],
+  "ch-383-kacho-and-fugetsu-attempt-to-escape": [
+    {
+      "scene": "day8-lifeboat-launch"
+    }
+  ],
+  "ch-384-the-mafia-bosses-set-the-spiders-against-heil-ly": [
+    {
+      "scene": "day8-cha-r-strategy-meeting"
+    },
+    {
+      "scene": "day8-xi-yu-patriarch-briefing"
+    },
+    {
+      "scene": "day8-cha-r-patriarch-orders"
+    }
+  ],
+  "ch-385-theta-begins-zetsu-drill": [
+    {
+      "scene": "day8-1935-tserriednich-zetsu-drill"
+    }
+  ],
+  "ch-385-theta-shoots-tserriednich-during-zetsu": [
+    {
+      "scene": "day8-1935-theta-shot"
+    }
+  ],
+  "ch-386-shikaku-s-occupied-body-dies-outside-room-1007": [
+    {
+      "scene": "day9-shikaku-suicide",
+      "only": ["shikaku"],
+      "endpoint": true
+    },
+    {
+      "scene": "day9-room1007-aura-reaction"
+    }
+  ],
+  "ch-387-tserriednich-understands-parallel-future": [
+    {
+      "scene": "day8-1935-theta-shot"
+    }
+  ],
+  "ch-388-kurapika-rapidly-awakens-the-nen-students": [
+    {
+      "scene": "day10-1130-room1014-aura-exercise"
+    }
+  ],
+  "ch-389-camilla-s-have-nots-compare-their-curse-assignments": [
+    {
+      "scene": "day10-camilla-curse-meeting"
+    }
+  ],
+  "ch-390-coventoba-and-tenftory-continue-examining-zhang-lei-s-coin": [
+    {
+      "scene": "day10-zhanglei-coin-review"
+    }
+  ],
+  "ch-390-zhang-lei-travels-under-guard-to-speak-with-onior-longbao": [
+    {
+      "scene": "day10-zhanglei-visits-onior",
+      "endpoint": true
+    }
+  ],
+  "ch-390-xi-yu-clashes-with-heil-ly-on-tier-3": [
+    {
+      "scene": "day10-tier3-foodcourt-interrogations"
+    },
+    {
+      "scene": "day10-tier3-foodcourt-attack"
+    }
+  ],
+  "ch-391-hinrigh-begins-tracking-the-heil-ly-routes": [
+    {
+      "scene": "day10-hinrigh-heilly-ambush"
+    },
+    {
+      "scene": "day10-lynch-zakuro-search"
+    }
+  ],
+  "ch-392-lynch-tests-hanal-while-searching-for-hisoka": [
+    {
+      "scene": "day10-lynch-tests-hanal"
+    }
+  ],
+  "ch-392-lynch-exposes-the-false-hisoka": [
+    {
+      "scene": "day10-lynch-tests-bonolenov"
+    }
+  ],
+  "ch-393-bonolenov-kills-lynch": [
+    {
+      "scene": "day10-bonolenov-kills-lynch"
+    }
+  ],
+  "ch-394-the-room-3101-trap-claims-tassi": [
+    {
+      "scene": "day10-tassi-room3101-threshold",
+      "only": ["tassi"],
+      "endpoint": true
+    }
+  ],
+  "ch-395-the-phantom-troupe-probes-room-3101": [
+    {
+      "scene": "day10-room3101-probe"
+    }
+  ],
+  "ch-398-the-heil-ly-hideout-is-traced-to-tier-2": [
+    {
+      "scene": "day10-room3101-entry"
+    },
+    {
+      "scene": "day10-room3101-corridor-watch"
+    }
+  ],
+  "ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout": [
+    {
+      "scene": "day10-heilly-hideout-pursuit",
+      "endpoint": true
+    }
+  ],
+  "ch-400-the-phantom-troupe-confirms-the-hideout-is-on-tier-2": [
+    {
+      "scene": "day10-transmitter-triangulation",
+      "endpoint": true
+    }
+  ],
+  "ch-401-longhi-offers-kurapika-a-binding-alliance": [
+    {
+      "scene": "Longhi offers Kurapika a binding alliance",
+      "location": "tier-1-royal-residential-sector-room-1014",
+      "hint": true
+    }
+  ],
+  "ch-402-kacho-s-posthumous-letters-are-distributed": [
+    {
+      "scene": "Kacho's posthumous letters are distributed",
+      "location": "tier-1-royal-residential-sector",
+      "hint": true
+    }
+  ],
+  "ch-403-balsamilco-begins-the-tsk-17-assassination-plan": [
+    {
+      "scene": "Balsamilco begins the TSK-17 assassination plan",
+      "location": "tier-2-ministry-of-justice"
+    }
+  ],
+  "ch-404-halkenburg-takes-balsamilco-s-body": [
+    {
+      "scene": "Halkenburg forces a mind swap into Balsamilco's body",
+      "location": "tier-2-ministry-of-justice"
+    }
+  ],
+  "ch-404-halkenburg-s-body-dies": [
+    {
+      "scene": "Halkenburg's first body dies",
+      "location": "tier-3-central-hospital"
+    }
+  ],
+  "ch-405-the-real-hisoka-appears-at-the-tier-1-casino": [
+    {
+      "scene": "The real Hisoka gambles at the Tier 1 casino",
+      "location": "tier-1-vip-casino"
+    },
+    {
+      "scene": "Bonolenov, wearing Hisoka, meets the real one",
+      "location": "tier-1-vip-casino"
+    }
+  ],
+  "ch-405-dogman-abducts-borksen": [
+    {
+      "scene": "Morena's people prepare to work Halkenburg's funeral",
+      "location": "tier-2-heilly-secret-hideout"
+    }
+  ],
+  "ch-406-the-spiders-find-the-waste-route-between-the-tiers": [
+    {
+      "scene": "Tajao guides the Spiders through the lower decks",
+      "location": "tier-4"
+    }
+  ],
+  "ch-406-chrollo-searches-the-funeral-procession": [
+    {
+      "scene": "Chrollo searches the funeral procession",
+      "location": "tier-3"
+    }
+  ],
+  "ch-406-chrollo-targets-the-kakin-regalia": [
+    {
+      "scene": "Chrollo names the three Kakin regalia as his target",
+      "location": "tier-3"
+    }
+  ],
+  "ch-407-borksen-reported-missing": [
+    {
+      "scene": "Borksen’s friends report her missing",
+      "location": "tier-3"
+    }
+  ],
+  "ch-407-morena-begins-her-negotiation-game-with-borksen": [
+    {
+      "scene": "Morena begins her negotiation game with Borksen",
+      "location": "tier-2-heilly-secret-hideout",
+      "hint": true
+    }
+  ],
+  "ch-408-morena-reveals-her-goal-and-origins": [
+    {
+      "scene": "Morena reveals her goal and origins",
+      "location": "tier-2-heilly-secret-hideout"
+    }
+  ],
+  "ch-409-borksen-fulfills-a-condition-of-contagion": [
+    {
+      "scene": "Borksen fulfills a condition of Contagion",
+      "location": "tier-2-heilly-secret-hideout"
+    }
+  ],
+  "ch-410-borksen-accepts-morena-s-offer": [
+    {
+      "scene": "Borksen answers Yes under manipulation",
+      "location": "tier-2-heilly-secret-hideout"
+    }
+  ],
+  "ch-410-benjamin-presses-the-justice-bureau-for-martial-law": [
+    {
+      "scene": "Benjamin reaches the Justice Bureau",
+      "location": "tier-2-ministry-of-justice"
+    }
+  ],
+  "ch-411-halkenburg-calls-benjamin-from-balsamilco-s-body": [
+    {
+      "scene": "Halkenburg calls Benjamin from Balsamilco's body",
+      "location": "tier-2-ministry-of-justice",
+      "only": ["balsamilco-might"]
+    },
+    {
+      "scene": "Benjamin receives Halkenburg's call",
+      "location": "tier-1-royal-residential-sector-room-1001"
+    },
+    {
+      "scene": "Kaiser, Kacho and Melody watch over Fugetsu",
+      "location": "tier-2-vip-witness-protection-area",
+      "only": ["kaiser", "melody", "prince-fugetsu"]
+    }
+  ],
+  "ch-411-sarahell-leaves-camilla-s-detention-room-in-disguise": [
+    {
+      "scene": "Sarahell prepares to enter room 1014",
+      "location": "tier-1-vip-jail"
+    }
+  ],
+  "ch-411-kurapika-opens-the-second-nen-class": [
+    {
+      "scene": "Kurapika opens the second Nen class",
+      "location": "tier-1-royal-residential-sector-room-1014"
+    },
+    {
+      "scene": "Oito and the child remain in room 1014's bedroom",
+      "location": "tier-1-royal-residential-sector-room-1014"
+    }
+  ],
+  "ch-412-kurapika-postpones-the-second-nen-class": [
+    {
+      "scene": "Kurapika postpones the second Nen class",
+      "location": "tier-1-royal-residential-sector-room-1014"
+    }
+  ],
+  "ch-412-oito-reveals-that-the-baby-is-not-woble": [
+    {
+      "scene": "Oito reveals that the baby is not Woble",
+      "location": "tier-1-royal-residential-sector-room-1014"
+    }
+  ],
+  "ch-412-beyond-meets-judge-cleapatro": [
+    {
+      "scene": "Beyond meets Judge Cleapatro",
+      "location": "tier-1-vvip-prison-beyond"
+    }
+  ],
+  "ch-413-halkenburg-s-burial-confirms-his-soul-survives": [
+    {
+      "scene": "Nasubi sees Halkenburg's flame unlit at the burial",
+      "location": "tier-1-princes-burial-chamber-rotunda"
+    }
+  ],
+  "ch-413-benjamin-discovers-the-body-swap-and-his-infection": [
+    {
+      "scene": "Benjamin finds he carries TSK-17 and traces it back to his own mother",
+      "location": "tier-1-royal-residential-sector-room-1001"
+    },
+    {
+      "scene": "Furykov explains the mark under his tongue",
+      "location": "tier-1-royal-residential-sector-room-1001"
+    }
+  ],
+  "ch-413-benjamin-s-soldiers-take-their-pre-martial-law-posts": [
+    {
+      "scene": "Benjamin's soldiers take their pre-martial-law posts",
+      "location": "tier-1-royal-residential-sector"
+    }
+  ],
+  "ch-413-benjamin-proclaims-martial-law": [
+    {
+      "scene": "Benjamin proclaims special martial law at 14:15",
+      "location": "tier-1-royal-residential-sector-room-1001"
+    }
+  ],
+  "ch-414-kanjidol-attacks-luzurus-s-guards-before-martial-law": [
+    {
+      "scene": "Kanjidol attacks Luzurus's guards in the break room",
+      "location": "tier-1-royal-residential-sector-room-1007"
+    }
+  ],
+  "ch-414-luzurus-orders-his-guards-not-to-resist": [
+    {
+      "scene": "Rice warns Luzurus that martial law is imminent",
+      "location": "tier-1-royal-residential-sector-room-1007"
+    }
+  ],
+  "ch-414-yushohi-and-chiyamasi-prepare-to-breach-room-1009": [
+    {
+      "scene": "Yushohi and Chiyamasi prepare outside room 1009"
+    }
+  ],
+  "ch-414-kurapika-seeks-his-friends-help-to-protect-woble": [
+    {
+      "scene": "Kurapika seeks his friends' help to protect Woble",
+      "location": "tier-1-royal-residential-sector-room-1014"
+    }
+  ],
+  "ch-415-kurapika-and-oito-prepare-a-message-for-the-mainland": [
+    {
+      "scene": "Kurapika and Oito prepare a message for the mainland",
+      "location": "tier-1-royal-residential-sector-room-1014"
+    },
+    {
+      "scene": "Kurapika gives the postcards to Babimyna for dispatch",
+      "location": "tier-1-royal-residential-sector-room-1014"
+    }
+  ],
+  "ch-415-martial-law-reaches-camilla-and-rooms-1003-through-1006": [
+    {
+      "scene": "Camilla hears the martial-law announcement",
+      "location": "tier-1-vip-jail"
+    },
+    {
+      "scene": "Coventoba waits without Zhang Lei in room 1003",
+      "location": "tier-1-royal-residential-sector-room-1003"
+    },
+    {
+      "scene": "Tserriednich maintains Zetsu through the announcement",
+      "location": "tier-1-royal-residential-sector-room-1004"
+    },
+    {
+      "scene": "Rihan orders Tubeppa to room 1001",
+      "location": "tier-1-royal-residential-sector-room-1005"
+    },
+    {
+      "scene": "Tyson leaves room 1006 under escort",
+      "location": "tier-1-royal-residential-sector-room-1006"
+    }
+  ],
+  "ch-415-ridge-subdues-kanjidol-during-martial-law": [
+    {
+      "scene": "Ridge subdues Kanjidol during martial law",
+      "location": "tier-1-royal-residential-sector-room-1007"
+    }
+  ],
+  "ch-415-seiko-evacuates-room-1011-while-fugetsu-stays-under-justice-protection": [
+    {
+      "scene": "Seiko leaves room 1011 for the VVIP quarters",
+      "location": "tier-1-royal-residential-sector-room-1011"
+    }
+  ],
+  "ch-415-marayam-s-camp-remains-inside-room-1013-s-nen-space": [
+    {
+      "scene": "Marayam's camp refuses to leave its Nen space",
+      "location": "tier-1-royal-residential-sector-room-1013"
+    }
+  ],
+  "ch-415-oito-is-confined-to-room-1014-s-bedroom": [
+    {
+      "scene": "Oito is confined to room 1014's bedroom",
+      "location": "tier-1-royal-residential-sector-room-1014"
+    }
+  ],
+  "ch-416-benjamin-confronts-camilla-under-special-martial-law": [
+    {
+      "scene": "Benjamin confronts Camilla under special martial law",
+      "location": "tier-1-vip-jail"
+    }
+  ],
+  "ch-416-moswana-sacrifices-herself-and-curses-benjamin": [
+    {
+      "scene": "Moswana sacrifices herself and curses Benjamin",
+      "location": "tier-1-vip-jail"
+    }
+  ],
+  "ch-416-tserriednich-prepares-salkov-to-witness-his-false-death": [
+    {
+      "scene": "Tserriednich prepares Salkov to witness his false death",
+      "location": "tier-1-royal-residential-sector-room-1004"
+    }
+  ],
+  "ch-416-benjamin-breaches-room-1004-and-shoots-tserriednich": [
+    {
+      "scene": "Benjamin breaches room 1004 and shoots Tserriednich",
+      "location": "tier-1-royal-residential-sector-room-1004"
+    }
+  ],
+  "ch-417-benjamin-stages-tserriednich-s-execution-and-detains-his-guards": [
+    {
+      "scene": "Benjamin believes he has executed Tserriednich and detains his guards",
+      "location": "tier-1-royal-residential-sector-room-1004",
+      "only": ["prince-benjamin", "salkov", "danjin"]
+    }
+  ],
+  "ch-417-benjamin-infects-tubeppa-and-tyson-with-tsk-17": [
+    {
+      "scene": "Benjamin infects Tubeppa and Tyson with TSK-17",
+      "location": "tier-1-royal-residential-sector-room-1001"
+    }
+  ],
+  "ch-417-balsamilco-and-coventoba-are-held-under-surveillance": [
+    {
+      "scene": "Balsamilco and Coventoba are held in a dining room",
+      "location": "tier-1",
+      "only": ["balsamilco-might", "coventoba"]
+    }
+  ],
+  "ch-417-onior-s-private-bridge-explains-zhang-lei-s-escape": [
+    {
+      "scene": "Onior's private bridge explains Zhang Lei's escape",
+      "location": "tier-1-vvip-living-quarters"
+    }
+  ],
+  "ch-417-benjamin-seizes-the-justice-bureau-and-invokes-emergency-law": [
+    {
+      "scene": "Benjamin plans to use the emergency succession law",
+      "location": "tier-2-ministry-of-justice",
+      "only": ["prince-benjamin"]
+    }
+  ],
+  "ch-418-tserriednich-tests-the-limits-of-parallel-future": [
+    {
+      "scene": "Tserriednich tests the limits of Parallel Future",
+      "location": "tier-1-royal-residential-sector-room-1004"
+    }
+  ],
+  "ch-418-tserriednich-watches-benjamin-execute-his-predicted-double": [
+    {
+      "scene": "Tserriednich watches Benjamin execute his predicted double",
+      "location": "tier-1-royal-residential-sector-room-1004"
+    }
+  ],
+  "ch-418-tserriednich-stages-his-own-sealed-coffin-wake": [
+    {
+      "scene": "Tserriednich stages his own sealed-coffin wake",
+      "location": "tier-1-royal-residential-sector-room-1004"
+    }
+  ],
+  "ch-418-tserriednich-leaves-room-1004-through-route-a": [
+    {
+      "scene": "Tserriednich leaves room 1004 and heads for Route A",
+      "location": "tier-1-royal-residential-sector-room-1004",
+      "only": ["prince-tserriednich"]
+    }
+  ],
+  "ch-419-tserriednich-measures-the-range-of-laplace-s-devil": [
+    {
+      "scene": "Tserriednich measures the range of Laplace's Devil",
+      "location": "tier-1-royal-residential-sector"
+    }
+  ],
+  "ch-419-tserriednich-kills-the-first-four-soldiers-in-the-vvip-corridor": [
+    {
+      "scene": "Tserriednich kills the first four soldiers in the VVIP corridor",
+      "location": "tier-1",
+      "hint": true
+    }
+  ],
+  "ch-419-laplace-s-devil-is-named-and-tested-against-the-royal-soldiers": [
+    {
+      "scene": "Laplace's Devil is named and tested against the royal soldiers",
+      "location": "tier-1"
+    }
+  ],
+  "ch-419-tserriednich-reaches-the-vip-casino-after-route-a-is-retracted": [
+    {
+      "scene": "Tserriednich reaches the VIP casino after Route A is retracted",
+      "location": "tier-1-vip-casino"
+    }
+  ],
+  "ch-420-tserriednich-discovers-the-casino-patrols-killed-without-gunfire": [
+    {
+      "scene": "Tserriednich discovers the casino patrols killed without gunfire",
+      "location": "tier-1-vip-casino"
+    }
+  ],
+  "ch-420-tserriednich-encounters-hisoka-in-the-vip-casino": [
+    {
+      "scene": "Tserriednich encounters Hisoka in the VIP casino",
+      "location": "tier-1-vip-casino"
+    }
+  ],
+  "ch-420-hisoka-kills-the-patrols-while-tserriednich-escapes-the-predicted-death": [
+    {
+      "scene": "Tserriednich evades the death he foresees against Hisoka",
+      "location": "tier-1-vip-casino"
+    }
+  ],
+  "ch-420-tserriednich-descends-the-emergency-stair-and-reaches-the-exterior-deck": [
+    {
+      "scene": "Tserriednich descends the emergency stair and reaches the exterior deck",
+      "location": "tier-1-exterior-main-deck"
+    }
+  ]
+}

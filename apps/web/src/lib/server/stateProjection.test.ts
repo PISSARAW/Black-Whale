@@ -54,7 +54,7 @@ it('reconstructs the exact class scene without importing later events', async ()
     slugs,
   })
   expect(later).toContainEqual(
-    expect.objectContaining({ kind: 'position', slug: 'furykov', status: 'PROBABLE' }),
+    expect.objectContaining({ kind: 'position', slug: 'furykov', status: 'HISTORICAL' }),
   )
   expect(later).toContainEqual(
     expect.objectContaining({ kind: 'mission', slug: 'furykov', status: 'PERSISTING' }),

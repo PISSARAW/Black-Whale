@@ -63,6 +63,26 @@ describe('positionAt', () => {
     expect(positionAt(timeline, [last]).status).toBe('UNKNOWN')
   })
 
+  it('keeps a derived place below a sighting and above a hint', () => {
+    const direct = sighting(362)
+    const derived = { ...direct, kind: 'deduction' as const, locationId: 'room-a' }
+    const hint = { ...direct, kind: 'hint' as const }
+    expect(positionAt(timeline, [hint, derived])).toMatchObject({
+      status: 'PROBABLE',
+      method: 'explicit',
+      locationId: 'room-a',
+    })
+    expect(positionAt(timeline, [hint, derived, direct]).status).toBe('CONFIRMED')
+    expect(positionAt(timeline, [derived, { ...derived, locationId: 'room-d' }]).status).toBe(
+      'CONFLICT',
+    )
+  })
+  it('does not extend a sighting that might occur after the target', () => {
+    const moments = timeline.moments.map((m) =>
+      m.eventId === first.eventId ? { ...m, time: { ...m.time!, latest: 24 } } : m,
+    )
+    expect(positionAt({ ...timeline, moments }, [first]).status).toBe('LAST_KNOWN')
+  })
   it('prioritizes direct observations and does not promote a hint', () => {
     const direct = { ...sighting(362), locationId: 'room-c' }
     expect(positionAt(timeline, [first, direct, last])).toMatchObject({

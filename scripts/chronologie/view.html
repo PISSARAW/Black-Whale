@@ -1,0 +1,312 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Whale · Journal de bord</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#142e38;font:16px/1.5 system-ui}main{max-width:1180px;margin:auto;padding:14px 4vw}header{background:#102e39;color:#fff;padding:20px 5vw}header div{max-width:1080px;margin:auto}h1{font:normal clamp(36px,5vw,54px)/1.1 Georgia;margin:12px 0}small,b,a{color:#08685f}header small{color:#8fdbca;letter-spacing:3px}p{max-width:80ch}form,article{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}label,small{font-size:13px;font-weight:600}select,input,button{font:inherit;background:white;border:1px solid #c0ccc9;border-radius:6px;padding:10px;width:100%;color:inherit}button{cursor:pointer;background:#12675d;color:white}form{align-items:end}article{grid-template-columns:185px 1fr 30%;padding:18px 0;border-top:1px solid #ccd5d2}details{grid-column:1/-1;font-size:14px}summary{cursor:pointer;color:#43646d}strong{font-variant-numeric:tabular-nums}em{color:#99401e;font-style:normal}#count{margin:22px 0;font-weight:600}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav button{width:auto;padding:6px 12px;font-size:14px} @media(max-width:720px){article{grid-template-columns:1fr;gap:5px}}
+.audit{border-left:3px solid #197569;padding:8px 14px;background:#e8f1ed;margin:10px 0}.audit p{margin:4px 0}.hint{font-size:14px;color:#425962}#lab{background:#e8f1ed;padding:12px 16px;margin:16px 0}#lab label{display:block;margin:10px 0;max-width:660px}.audit a{display:inline-block;margin-top:8px}.pill{display:block;font-weight:650;color:#10685f}.peer{margin:6px 0;overflow-wrap:anywhere}#coverage{font-size:17px} #lab select{max-width:100%}article>div{min-width:0;overflow-wrap:anywhere}
+@media(min-width:1060px){form{grid-template-columns:1fr 1fr 1fr 1.3fr 1.7fr 1.1fr}}@media(max-width:1059px){form{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}}#filters label{min-width:0}#filters input,#filters select{min-width:0}
+</style>
+<header><div><small>BLACK WHALE 01　 /　 CH. 359 – 420</small><h1>Journal de bord</h1>Heure locale du navire · Dimanche, jour 1 à midi au départ · Spoilers jusqu’au chapitre 420</div></header>
+<main>
+<p id="coverage"></p><form id="filters">
+<label>Jour<select id="day"><option value="">Tous les jours</option></select></label>
+<label>Minute compatible<input type="time" id="minute"></label>
+<label>Niveau<select id="tier"><option value="">Tous les niveaux</option></select></label>
+<label>Lieu, nom ou chapitre<input type="search" id="query" placeholder="1014, Theta…"></label>
+<label>Précision<select id="precision"><option value="">Toutes</option><option value="3600">Une heure ou moins</option><option value="59">Minute proposée</option><option value="seventh">34 scènes réexaminées</option><option value="seventhgain">Luini et les Cha-R</option><option value="sixth">39 scènes réexaminées</option><option value="sixthgain">Rendez-vous du J10</option><option value="fifth">42 scènes réexaminées</option><option value="fifthgain">Simulations du J12 · passe des 42</option><option value="fourth">48 scènes réexaminées</option><option value="fourthgain">Trajets directs du J10</option><option value="third">59 scènes réexaminées</option><option value="thirdgain">Créneaux de la passe des 59</option><option value="second">70 recoupements précédents</option><option value="newgain">Créneaux de la passe des 70</option><option value="audit">123 scènes réexaminées</option><option value="bound">Nouveaux repères ≤ 1 h</option><option value="gained">Nouvelles simulations ≤ 1 h</option><option value="relative">Minutage relatif</option><option value="open">Sans raccord chiffré</option><option value="past">Souvenirs hors voyage</option><option value="remaining">Restent au-delà de 1 h</option><option value="initial">166 scènes de départ</option><option value="pending">Sans relevé parmi les 166</option><option value="clock">Gestes minutés</option><option value="reading">Extraits relus</option><option value="model">Créneaux simulés</option><option value="wide">Plus d’une heure</option><option value="conflict">Désaccords</option><option value="unknown">Heure ouverte</option></select></label>
+<button type="reset">Effacer les filtres</button></form>
+<label><input id="simulate" type="checkbox" style="width:auto"> Utiliser les créneaux simulés pour la recherche par minute</label>
+<details id="lab"><summary>Tester une heure de départ pour les séquences sans horloge</summary>
+<p>Choisissez un repère local et entrez une heure hypothétique. Les 27 repères de la passe des 34 datent les débuts de gestes avant et après le repère choisi, hors ellipses inconnues. Le calcul affiche le décalage de chaque scène. Il ne modifie ni les données ni les résultats des filtres.</p>
+<label>Séquence<select id="origin"><option value="">Choisir un passage</option></select></label>
+<label>Départ supposé<input id="originTime" type="time"></label>
+<div id="projection" aria-live="polite"></div></details>
+<details id="delayLab"><summary>J10 · Tester le retard de Hinrigh et le réveil de Zakuro</summary>
+<p>Le scénario suppose un aller-retour du niveau 3 au bureau des Xi-Yu au niveau 4. Le montant de l’avance est connu. Son lieu de retrait et le temps d’attente restent hypothétiques.</p>
+<label>Attente supplémentaire possible avant le briefing <select id="delay"><option value="0">Aucune</option><option value="10">Jusqu’à 10 min</option><option value="30">Jusqu’à 30 min</option><option value="60">Jusqu’à 1 h</option><option value="open">Sans plafond</option></select></label>
+<p class="hint">Les bornes tardives changent ici uniquement. Les filtres conservent le trajet sans attente supplémentaire. Sans plafond, les anciennes plages sont rétablies.</p>
+<div id="delayed" aria-live="polite"></div></details>
+<details id="reverse"><summary>J12 · Recalculer l’infiltration à partir de l’émetteur</summary>
+<p>On suppose que l’huître reprend sa forme initiale pendant le dernier contrôle, avant le cortège de midi. Ces réglages testent une hypothèse sans modifier les filtres.</p>
+<label>Début possible du contrôle<input type="time" value="11:45" max="11:59" id="sweep"></label>
+<label>Incertitude autour des deux heures<select id="margin"><option value="15">± 15 min</option><option value="30">± 30 min</option><option value="0">Deux heures fixes</option></select></label>
+<div id="backward" aria-live="polite"></div></details>
+<p class="hint">Les cinq exemples du rendez-vous suivent un même trajet possible. La recherche couvre toutes les minutes compatibles.</p><nav><button id="seventh" type="button">Les 34 fiches</button><button id="seventhgain" type="button">2 scènes chez les Cha-R</button><button id="sixth" type="button">Les 39 fiches</button><button id="sixthgain" type="button">5 scènes du rendez-vous</button><button id="fifth" type="button">Les 42 fiches</button><button id="fifthgain" type="button">3 simulations du J12</button><button id="fourth" type="button">Les 48 fiches</button><button id="fourthgain" type="button">6 simulations du J10</button><button id="third" type="button">Les 59 fiches</button><button id="thirdgain" type="button">11 simulations précédentes</button><button id="reviewAll" type="button">Les 123 fiches</button><button id="second" type="button">Les 70 fiches</button><button id="newgain" type="button">Gains précédents</button><button id="reviewLeft" type="button">Encore sans créneau</button><button data-preset="||Nobunaga">Infiltration</button><button data-preset="7|22:30|384">Cha-R</button><button data-preset="8|21:01|">Récital et tir</button><button data-preset="3|01:27|Fugetsu">Réveil de Fugetsu</button><button data-preset="12|14:15|">Loi martiale</button><button data-preset="||1014">Suite 1014</button></nav>
+<details><summary>Comment lire les résultats et vérifier les sources</summary><p class="hint">Sauf pour les exemples liés du J10, la minute d’exemple est le milieu d’une plage compatible, arrondi à la minute inférieure. Elle sert à tester un déroulé possible. Elle n’est pas plus probable que les autres minutes. Les résultats horaires utilisent la plage entière. Deux plages qui se chevauchent ne prouvent pas une présence simultanée.</p>
+<p>Les simulations supposent un enchaînement continu, sauf délais indiqués. Le détail distingue les calculs issus des cases relues des scénarios fondés sur les résumés. T marque le début de chaque extrait. Les durées portent sur les actions visibles, parfois regroupées, et les répliques estimées. Les ellipses inconnues sont exclues du cumul. Les relevés dans Livres donnent une durée relative pour le passage lu. Ils ne fixent pas son heure de départ.</p>
+<p>Chaque ligne représente une scène du catalogue, parfois une autre perspective du même fait. L’ordre suit la borne basse, sans départager les intervalles qui se chevauchent. Une minute compatible indique une possibilité, jamais une présence garantie. Le filtre horaire écarte les scènes sans aucune borne horaire. Une estimation ponctuelle reste fragile même si sa fenêtre affichée est courte.</p>
+<p>Les repères de scène et panoramas viennent du projet. Les relevés détaillés proviennent de la relecture des tomes 34 à 38. Les mentions « fil précédent » renvoient aux contrôles des tomes 34 à 38. Les autres recoupements proviennent de la <a href="https://hunterxhunter.fandom.com/wiki/Timeline">chronologie Hunterpedia</a>. Les chapitres 401 à 420 attendent une vérification directe. Les pièces et les lieux de passage reprennent le catalogue. Les fiches hors volumes indiquent les résumés et traductions non officielles utilisés. Le numéro suivant le point identifie la scène du chapitre à partir de zéro, sans rapport avec la page.</p>
+<p>Une borne « dès » ou « jusqu’à » vaut pour le jour proposé uniquement. Les scènes en parallèle peuvent être liées par une annonce, une communication ou une action observée à distance. Le temps de lecture des cases ne mesure pas leur durée.</p></details>
+<div id="count" aria-live="polite"></div><section id="results"></section>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id)
+const index=new Map(data.map(r=>[r.id,r]))
+const audit=data.filter(r=>r.audit)
+const effective=r=>r.model??r
+const wide=r=>effective(r).hi-effective(r).lo>3600
+const kinds={scenario:'Scénario conditionnel',bound:'Repère recoupé',open:'Raccord incomplet',past:'Hors voyage',relative:'Temps relatif'}
+const origin=el('origin'),originTime=el('originTime')
+const stampMinute=n=>fmt(n-n%60)
+const shifted=n=>(n<0?'J−1 ':n>=86400?'J+1 ':'')+fmt((n+86400)%86400)
+const delta=n=>(n<0?'−':'+')+Math.floor(Math.abs(n)/60)+' min '+String(Math.abs(n)%60).padStart(2,'0')+' s'
+function localLabel(o){return (o.label?'N':'Ch. '+o.origin)+' '+delta(o.lo)+(o.hi===o.lo?'':' à '+delta(o.hi))}
+for(const id of new Set(audit.map(r=>r.audit.offset?.origin).filter(Boolean))){
+ const r=index.get(id)
+ origin.add(new Option('J'+r.day+' · '+id+' · '+(r.audit.offset.label??r.title),id))
+}
+for(const r of audit.filter(r=>r.connection?.projection))origin.add(new Option('J'+r.day+' · '+r.connection.projection.title,'event-'+r.id))
+for(const r of audit.filter(r=>r.witness?.cue))origin.add(new Option((r.day?'J'+r.day:'Souvenir')+' · '+r.id+' · '+r.witness.cue.title,'cue-'+r.id))
+function add(parent,tag,s){const e=document.createElement(tag);e.textContent=s;parent.append(e);return e}
+function project(){
+ const pane=el('projection')
+ pane.replaceChildren()
+ if(!origin.value||!originTime.value)return
+ const [hh,mm]=originTime.value.split(':').map(Number),base=hh*3600+mm*60
+ if(origin.value.startsWith('cue-')){
+ const r=index.get(origin.value.slice(4))
+ const cue=r.witness.cue
+ add(pane,'strong','Heure testée au début du geste · '+cue.title)
+ add(pane,'p',r.witness.text)
+ for(const [name,l,u] of cue.lines)add(pane,'p',shifted(base+l)+(u===l?'':' – '+shifted(base+u))+' · '+name)
+ return
+ }
+ if(origin.value.startsWith('event-')){
+ for(const [label,l,u] of index.get(origin.value.slice(6)).connection.projection.lines){
+ const line=document.createElement('p')
+ line.textContent=shifted(base+l)+' – '+shifted(base+u)+' · '+label
+ pane.append(line)
+ }
+ return
+ }
+ if(origin.value==='398.2'){
+ const [lo,hi]=index.get('398.1').recheck.reversion
+ const p=document.createElement('p')
+ p.textContent='Si la transformation dure exactement deux heures, retour de l’émetteur à sa forme initiale entre '+shifted(base+lo)+' et '+shifted(base+hi)+'.'
+ pane.append(p)
+ }
+ for(const r of audit.filter(r=>r.audit.offset?.origin===origin.value).sort((a,b)=>a.audit.offset.lo-b.audit.offset.lo)){
+ const o=r.audit.offset,p=document.createElement('p'),l=base+o.lo,u=base+o.hi
+ p.textContent='Ch. '+r.id+' · '+shifted(l)+(u===l?'':' – '+shifted(u))+' · '+(u<r.lo||l>r.hi?'Hors des bornes du jour · ':'')+(r.id==='400.0'?'Retrouvailles avec Nobunaga':r.title)
+ pane.append(p)
+ }
+}
+origin.onchange=originTime.oninput=project
+function rewind(){
+ const out=el('backward')
+ out.replaceChildren()
+ const [hh,mm]=el('sweep').value.split(':').map(Number)
+ const start=hh*3600+mm*60,end=index.get('406.2').lo-1,margin=Number(el('margin').value)*60
+ if(!(start>=0&&start<=end)){out.textContent='Choisissez une heure avant midi.';return}
+ out.textContent=''
+ const [short,long]=index.get('398.1').recheck.reversion
+ const lo=start-long-margin,hi=end-short+margin
+ function line(title,l,u){const p=document.createElement('p');p.textContent=shifted(l)+' – '+shifted(u)+' · '+title;out.append(p)}
+ line('Transformation de l’émetteur',start-7200-margin,end-7200+margin)
+ line('N · entrée de Nobunaga',lo,hi)
+ for(const r of audit.filter(r=>r.passage?.nExample!=null).sort((a,b)=>a.audit.offset.lo-b.audit.offset.lo)){
+ const o=r.audit.offset
+ line(r.id+' · '+(r.id==='400.0'?'Retrouvailles avec Phinks et Feitan':r.title),lo+o.lo,hi+o.hi)
+ }
+}
+el('sweep').oninput=el('margin').onchange=rewind
+rewind()
+const seventh=audit.filter(r=>r.witness)
+const sixth=audit.filter(r=>r.follow)
+function varyDelay(){
+ const out=el('delayed'),delay=el('delay').value||'0'
+ out.replaceChildren()
+ for(const r of sixth.filter(r=>r.follow.extra)){
+ const [lo,hi]=delay==='open'?r.follow.previous:[r.model.lo,Math.min(r.follow.previous[1],r.model.hi+Number(delay)*60)]
+ const p=document.createElement('p')
+ p.textContent='Ch. '+r.id+' · '+label({lo,hi})+' · '+(hi-lo>3600?'plus d’une heure':'une heure ou moins')+' · '+r.title
+ out.append(p)
+ }
+}
+el('delay').onchange=varyDelay
+varyDelay()
+const readings=data.filter(r=>r.reading)
+el('coverage').textContent='Dernière passe · '+seventh.filter(r=>!wide(r)).length+' des '+seventh.length+' scènes passent à une heure ou moins sous hypothèses. Ces deux simulations dépendent du moment où Wang apprend la mort de Luini. La passe couvre 27 relevés de Livres et 7 fiches hors des tomes disponibles. Sur les '+audit.length+' scènes réexaminées, '+audit.filter(r=>r.audit.kind==='bound').length+' ont un nouveau créneau d’une heure ou moins par recoupement et '+audit.filter(r=>r.audit.kind==='scenario'&&!wide(r)).length+' autres sous hypothèses. Il en reste '+audit.filter(wide).length+' au-delà d’une heure, dont '+audit.filter(r=>!r.day).length+' souvenirs hors voyage. '+readings.length+' extraits dans Livres, soit '+readings.reduce((n,r)=>n+r.reading.lines.length,0)+' cases ou groupes de cases.'
+const day=el('day'),minute=el('minute'),tier=el('tier'),query=el('query'),precision=el('precision')
+for(let i=1;i<=12;i++)day.add(new Option('Jour '+i,i))
+day.add(new Option('Hors séquence','x'))
+for(const i of ['1','2','3','4','5','—'])tier.add(new Option(i==='—'?'Non attribué':'Tier '+i,i))
+function fmt(n){return [Math.floor(n/3600),Math.floor(n/60)%60,...(n%60?[n%60]:[])].map(v=>String(v).padStart(2,'0')).join(':')}
+function label(r){if(r.day===null)return 'Hors voyage';if(Math.floor(r.lo/60)===Math.floor(r.hi/60)&&r.hi-r.lo===59)return stampMinute(r.lo);return r.lo===r.hi?fmt(r.lo):!r.lo&&r.hi===86399?'Heure ouverte':!r.lo?'Jusqu’à '+fmt(r.hi):r.hi===86399?'Dès '+fmt(r.lo):fmt(r.lo)+' – '+fmt(r.hi)}
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function draw(){
+ const [h,m]=minute.value.split(':').map(Number),at=h*3600+m*60,p=precision.value
+ const matches=r=>{
+ const q=norm(query.value)
+ const visit=r.connection?.visit
+ if(q&&visit?.terms.some(term=>term.includes(q)))return !minute.value||!el('simulate').checked||(visit.hi>=at&&visit.lo<at+60)
+ if(norm([r.title,r.place,r.id,...(r.people??[])].join(' ')).includes(q))return true
+ return r.reading?.lines.some((line,i)=>{
+ const span=r.reading.clock?.[i]
+ return norm(line).includes(q)&&(!span||!minute.value||!el('simulate').checked||(span[1]>=at&&span[0]<at+60))
+ })
+ }
+ const selected=data.map(r=>el('simulate').checked&&r.model?{...r,lo:r.model.lo,hi:r.model.hi,original:label(r),basis:'Simulation sous hypothèses'}:r).sort((a,b)=>(a.day??99)-(b.day??99)||a.lo-b.lo).filter(r=>(!day.value||day.value===String(r.day??'x'))&&(!tier.value||(r.tiers??[r.tier]).includes(tier.value))&&(!minute.value||(r.hi-r.lo<86399&&((r.hi>=at&&r.lo<at+60)||(el('simulate').checked&&r.reading?.clock?.some(([lo,hi])=>hi>=at&&lo<at+60)))))&&(!p||(p==='seventh'?r.witness:p==='seventhgain'?r.witness&&!wide(r):p==='sixth'?r.follow:p==='sixthgain'?r.follow&&!r.witness&&!wide(r):p==='fifth'?r.connection:p==='fifthgain'?r.connection&&!r.follow&&!wide(r):p==='fourth'?r.linkup:p==='fourthgain'?r.linkup&&!r.connection&&!wide(r):p==='third'?r.passage:p==='thirdgain'?r.passage&&!r.linkup&&!wide(r):p==='second'?r.recheck:p==='newgain'?r.recheck&&!r.passage&&!wide(r):p==='audit'?r.audit:p==='remaining'?r.audit&&wide(r):p==='gained'?r.audit?.kind==='scenario'&&!wide(r):['bound','open','relative','past'].includes(p)?r.audit?.kind===p:p==='initial'?r.initialWide:p==='pending'?r.initialWide&&!r.reading:p==='clock'?r.reading?.clock:p==='model'?r.model:p==='reading'?r.reading:p==='wide'?r.hi-r.lo>3600:p==='conflict'?r.alternative:p==='unknown'?r.hi-r.lo===86399:r.hi-r.lo<=Number(p)))&&matches(r))
+ el('count').textContent=selected.length+' / '+data.length+' scènes'+(minute.value?' · heures ouvertes exclues':'')
+ el('results').replaceChildren()
+ for(const r of selected){
+ const a=document.createElement('article')
+ const t=add(a,'div','');add(t,'strong',(r.day?'J'+r.day+' · ':'')+label(r));add(t,'br','');add(t,'small',r.basis)
+ const title=add(a,'div',r.title);add(title,'br','');add(title,'small','Ch. '+r.id)
+ if(r.reading)add(title,'strong',!r.reading.max?' · Livres · durée inconnue':' · Livres · extrait estimé à '+r.reading.total)
+ if((r.passage?.timeline||r.connection&&r.day===12)&&!wide(r))add(title,'small',' · Hypothèse du contrôle à 11 h 45')
+ if(r.model&&!r.original)add(title,'small',' · Simulation ≈ '+label(r.model))
+ if(r.audit){
+ const x=r.audit
+ add(title,'small',kinds[x.kind]).className='pill'
+ if(x.offset)add(t,'small',localLabel(x.offset)).className='pill'
+ if(x.example!=null&&x.kind==='scenario'&&r.original)add(t,'small','Exemple · '+stampMinute(x.example)).className='pill'
+ }
+ if(r.alternative)add(title,'em',' · Point à vérifier')
+ add(a,'div',r.place.replaceAll(' - ',' · ').replace(/Room /g,'Suite '))
+ const d=add(a,'details','');add(d,'summary','Justification et repères');add(d,'p',r.why)
+ if(r.witness){
+ const v=r.witness,b=add(d,'div','')
+ b.className='audit'
+ add(b,'strong',r.reading?'Passe des 34 · relevé du tome '+r.passage.pages:'Passe des 34 · chapitre hors des tomes disponibles')
+ add(b,'p',v.text)
+ if(v.cue){
+ const test=add(b,'button','Tester ce repère · '+v.cue.title)
+ test.type='button'
+ test.onclick=()=>{
+ origin.value='cue-'+r.id
+ el('lab').open=true
+ project()
+ originTime.focus()
+ }
+ }
+ if(v.strike){
+ add(b,'p','Si Wang peut ignorer la mort pendant dix minutes, le début de scène redevient compatible avec '+label({lo:r.model.lo-600,hi:r.model.hi})+' (plus d’une heure).')
+ const watch=index.get('392.2').audit.example, proposal=index.get('393.2').audit.example
+ add(b,'p','Frappe compatible · '+v.strike.map(fmt).join(' – ')+'.')
+ add(b,'p','Exemple simulé · surveillance '+fmt(watch)+' → ouverture de Luini '+fmt(watch+70)+' → proposition '+fmt(proposal)+' → frappe '+fmt(proposal+38)+'. Les 70 secondes avant l’ouverture sont une estimation parmi les 49 à 91 secondes possibles.')
+ add(b,'p','Sans hypothèse de transmission rapide, avec bilan au seuil · '+label({lo:v.previous[0],hi:v.previous[1]}))
+ }
+ }
+ if(r.follow){
+ const v=r.follow,b=add(d,'div','')
+ b.className='audit'
+ add(b,'strong',r.reading?'Passe des 39 · Livres · tome '+r.passage.pages:'Passe des 39 · recoupement indirect')
+ add(b,'p',v.text)
+ if(v.extra)add(b,'p',v.extra)
+ if(v.exampleJoin)add(b,'p','Dans cet exemple, Hinrigh rejoint Wang à '+fmt(v.exampleJoin)+'.')
+ for(const [name,span] of [['Retour avec l’avance',v.cash],['Jonction avec Hinrigh',v.join],['Coup de Bille',v.strike]])if(span)add(b,'p',name+' · '+span.map(fmt).join(' – '))
+ if(r.model)add(b,'p','Avant la passe des 39 · '+label({lo:v.previous[0],hi:v.previous[1]}))
+ }
+ if(r.connection){
+ const v=r.connection,b=add(d,'div','')
+ b.className='audit'
+ add(b,'strong',r.reading?'Passe des 42 · Livres · tome '+r.passage.pages:'Passe des 42 · chapitre hors des tomes disponibles')
+ add(b,'p',v.text)
+ if(v.projection)add(b,'p','Repère disponible dans le calculateur · '+v.projection.title)
+ if(r.model)add(b,'p','Avant la passe des 42 · '+label({lo:v.previous[0],hi:v.previous[1]}))
+ }
+ if(r.linkup){
+ const v=r.linkup,b=add(d,'div','')
+ b.className='audit'
+ add(b,'strong',r.reading?'Passe des 48 · Livres · tome '+r.passage.pages:'Passe des 48 · recoupement indirect hors des tomes disponibles')
+ add(b,'p',v.text)
+ if(v.segment)add(b,'p','Attente devant la cloison uniquement · '+fmt(v.segment[0])+' – '+fmt(v.segment[1])+' si le raccord avec 398.0 est continu et si le dernier contrôle commence à 11 h 45.')
+ if(r.model)add(b,'p','Avant la passe des 48 · '+label({lo:v.previous[0],hi:v.previous[1]}))
+ }
+ if(r.passage){
+ const v=r.passage,b=add(d,'div','')
+ b.className='audit'
+ add(b,'strong',v.pages?'Livres · tome '+v.pages:'Recoupement hors des tomes 35 à 38')
+ add(b,'p',v.text)
+ if(v.cue)add(b,'div',v.cue[0]+' · depuis le début de l’extrait · '+delta(v.cue[1])+' à '+delta(v.cue[2]))
+ if(v.other)add(b,'div',v.other[0]+' · '+fmt(v.other[1])+' – '+fmt(v.other[2]))
+ if(v.source)add(b,'a','Hunterpedia · chapitre 386').href=v.source
+ if(v.timeline){
+ const link=add(b,'a','Hunterpedia · ordre proposé pour le J12')
+ link.href='https://hunterxhunter.fandom.com/wiki/Timeline'
+ }
+ if(r.model)add(b,'p','Avant la passe des 59 · '+label({lo:v.previous[0],hi:v.previous[1]}))
+ }
+ const rec=r.recheck??r.supplement
+ if(rec){
+ const b=add(d,'div','')
+ b.className='audit'
+ add(b,'strong',r.recheck?'Passe des 70 · '+r.id:'Repère complémentaire · '+r.id)
+ add(b,'p',rec.note)
+ if(rec.part)add(b,'p',rec.part)
+ if(rec.shared)add(b,'p','Coup de Lynch en simulation · '+rec.shared.map(fmt).join(' – '))
+ if(rec.stops)add(b,'p','Les deux étapes en 1001 sont simulées à partir de 7 h 50. Chercher Benjamin ou 1001 en mode simulation pour les isoler.')
+ if(rec.stops)for(const [name,l,u] of rec.stops)add(b,'div',fmt(l)+' – '+fmt(u)+' · '+name)
+ if(rec.previous&&(rec.previous[0]!==effective(r).lo||rec.previous[1]!==effective(r).hi))add(b,'p','Avant recoupement · '+label({lo:rec.previous[0],hi:rec.previous[1]}))
+ for(const url of rec.sources){
+ const name=url.split('/').filter(Boolean).at(-1)
+ const link=add(b,'a',url.includes('fandom.com')?'Hunterpedia · '+name.replaceAll('_',' '):'VoraciousDrake · '+(name.startsWith('hxh')?'traduction anglaise non officielle du ch. '+name.split('-')[1]:'chronologie commentée'))
+ link.href=url
+ add(b,'br','')
+ }
+ }
+ if(r.audit){
+ const x=r.audit,box=add(d,'div','')
+ box.className='audit'
+ add(box,'strong',kinds[x.kind]+' · ch. '+r.id)
+ add(box,'p',x.note)
+ if(x.offset)add(box,'p','Origine · '+(x.offset.label??index.get(x.offset.origin).title)+' · '+localLabel(x.offset))
+ if(x.kind==='scenario') add(box,'p','Plage simulée · '+label(r.model)+(x.example==null?'':' · Minute d’exemple · '+stampMinute(x.example)))
+ if(x.routes?.length)for(const edge of x.routes) add(box,'div',edge.left+' → '+edge.right+' · '+delta(edge.min)+(edge.max===null?' au minimum':edge.max===edge.min?'':' à '+delta(edge.max))+' · '+edge.detail)
+ if(+r.id>=401&&!r.reading)add(box,'p','Chapitre sans relevé de cases dans Livres. Les temps de parole et de trajet proposés ici sont des hypothèses.')
+ if(+r.id<411){
+ const link=add(box,'a','Fiche complémentaire · Hunterpedia · '+x.source.replaceAll('_',' '))
+ link.href='https://hunterxhunter.fandom.com/wiki/'+x.source
+ }else add(box,'p','Source · catalogue local du chapitre '+r.id.split('.')[0])
+ if(x.peers.length){
+ const pe=add(d,'details','')
+ add(pe,'summary','Autres scènes des mêmes personnages ce jour-là')
+ add(pe,'p','Les personnages associés peuvent être à distance ou évoqués. Les repères ci-dessous viennent de la chronologie de référence. Une mention commune ne suffit pas pour déduire un trajet.')
+ for(const person of x.peers){
+ const row=add(pe,'div','')
+ row.className='peer'
+ add(row,'strong',person.person.replaceAll('-',' '))
+ for(const id of person.ids){
+ const p=index.get(id)
+ add(row,'div',id+' · '+label(p)+' · '+p.place+' · '+p.title)
+ }
+ }
+ }
+ }
+ if(r.reading){
+ add(d,'strong',r.reading.source)
+ add(d,'p','Ordre de lecture de droite à gauche. D et G indiquent la page. Débit supposé de 120 à 180 mots par minute. Comptages approximatifs. Pour un geste accompagné de paroles, seule la durée la plus longue compte. T + indique la plage possible du geste entre son début au plus tôt et sa fin au plus tard. « Hors cumul » signale une image ou un délai sans durée ajoutée. Les bornes sont arrondies après le cumul. Sans heure de départ, la durée de cet extrait ne date pas la scène entière.')
+ if(r.reading.relativeNote)add(d,'p',r.reading.relativeNote)
+ if(r.reading.clock)add(d,'p','Les heures précédées de ≈ indiquent les minutes compatibles avec chaque geste sous les hypothèses de la simulation. La recherche inclut ces gestes lorsque la simulation est activée.')
+ r.reading.lines.forEach((line,i)=>{
+ const span=r.reading.clock?.[i]
+ const stamp=n=>fmt(n-n%60)
+ const entry=add(d,'div',(r.reading.relative?.[i]?r.reading.relative[i]+' · ':'')+r.reading.elapsed[i]+' · '+(span?'≈ '+stamp(span[0])+(stamp(span[1])===stamp(span[0])?'':' – '+stamp(span[1]))+' · ':'')+line.replace(/^T \+ [0-9–]+ s · /,'').replace(/ · 0–0 s$/,''))
+ if(span&&el('simulate').checked&&minute.value&&span[1]>=at&&span[0]<at+60)entry.style='background:#fff0bf'
+ })
+ }
+ if(r.model){
+ if(!r.reading&&!r.audit)add(d,'p','Simulation sans relevé de cases dans Livres.')
+ add(d,'strong','Simulation à partir de '+r.model.anchor+(r.model.reverse?' en remontant le temps':'')+' · '+label(r.model))
+ if(r.original)add(d,'p','Fenêtre de référence · '+r.original)
+ for(const line of r.model.steps)if(line!==r.audit?.note)add(d,'div',line)
+ }
+ if(r.alternative)add(d,'em',r.alternative)
+ for(const link of r.links??[])add(d,'p',link)
+ if(r.raw)add(d,'p','Fiche d’origine · '+r.raw)
+ if(r.note)add(d,'p',r.note)
+ if(r.certainty)add(d,'p','Certitude du catalogue · '+r.certainty)
+ if(r.people?.length)add(d,'p','Personnages associés · '+r.people.join(', '))
+ el('results').append(a)
+ }}
+function showAudit(value){day.value=minute.value=tier.value=query.value='';precision.value=value;el('simulate').checked=true;draw()}
+el('reviewAll').onclick=()=>showAudit('audit')
+for(const id of ['seventh','seventhgain','sixth','sixthgain','fifth','fifthgain','fourth','fourthgain','third','thirdgain','second','newgain'])el(id).onclick=()=>showAudit(id)
+el('reviewLeft').onclick=()=>showAudit('remaining')
+el('simulate').onchange=draw
+el('filters').oninput=draw
+el('filters').onsubmit=e=>e.preventDefault()
+el('filters').onreset=()=>{el('simulate').checked=false;queueMicrotask(draw)}
+for(const b of document.querySelectorAll('[data-preset]'))b.onclick=()=>{el('filters').reset();[day.value,minute.value,query.value]=b.dataset.preset.split('|');precision.value='3600';if(!minute.value)precision.value='';draw()}
+draw()
+</script></main></html>

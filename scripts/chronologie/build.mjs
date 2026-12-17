@@ -1,3 +1,4 @@
+import { review170 } from './review170.mjs'
 import { review176 } from './review176.mjs'
 import { review43, edges43 } from './review43.mjs'
 import { replay61 } from './replay61.mjs'
@@ -527,6 +528,7 @@ nextChapters(rows, edges)
 replay61(rows)
 review43(rows)
 const graph176 = review176(rows)
+const graph170 = review170(rows, graph176)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,
@@ -540,6 +542,7 @@ mkdirSync(out, { recursive: true })
 writeFileSync(
   new URL('index.html', out),
   read('view.html')
+    .replace('/*GRAPH170*/', () => JSON.stringify(graph170))
     .replace('/*GRAPH176*/', () => JSON.stringify(graph176))
     .replace('/*PROPAGATE43*/', () => propagate.toString())
     .replace('/*EDGES43*/', () => JSON.stringify(edges43))

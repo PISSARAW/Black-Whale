@@ -1,4 +1,4 @@
-import { trackEvent, trackHatsuUse } from '$lib/analytics/client'
+import { trackEvent, trackHatsuOutcome } from '$lib/analytics/client'
 import {
   EMPTY_INFECTION_PROGRESS,
   completeRecruitment,
@@ -219,7 +219,9 @@ export class MorenaSession {
     })
     if (command.kind === 'play-technique') {
       const kind = command.page === 'second' ? before.bookmark?.kind : before.technique
-      trackHatsuUse(kind ?? 'none', kind ?? 'none', this.game === before ? 'unchanged' : 'applied')
+      const applied = this.game !== before
+      if (kind)
+        trackHatsuOutcome(kind, kind, { result: applied ? 'applied' : 'unchanged', applied })
     }
     if (this.game !== before)
       trackEvent('mode_action', { action: command.kind, variant: this.currentMode })

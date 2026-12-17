@@ -6,6 +6,8 @@ import {
   safeReferrer,
   trackEvent,
   trackHatsuUse,
+  trackBodyReach,
+  trackHatsuOutcome,
   trackPage,
 } from './client'
 
@@ -75,6 +77,22 @@ describe('private usage collection', () => {
     vi.stubGlobal('localStorage', { getItem: () => '1' })
     trackEvent('mode_start')
     expect(track).toHaveBeenCalledTimes(2)
+  })
+
+  it('counts attempts once and only adds uses for applied actions', () => {
+    const names: unknown[] = []
+    enableAnalytics(true)
+    connectAnalytics({ track: (build) => names.push(build({}).name) })
+    trackHatsuOutcome('chain', 'dowsing', { result: 'unchanged', applied: false })
+    expect(names).toEqual(['hatsu_attempt'])
+    trackHatsuOutcome('chain', 'dowsing', { result: 'applied', applied: true })
+    expect(names).toEqual(['hatsu_attempt', 'hatsu_attempt', 'hatsu_use'])
+    names.length = 0
+    const technique = { id: 'chain', kind: 'dowsing' }
+    trackBodyReach(false, technique)
+    expect(names).toEqual([])
+    trackBodyReach(true, technique)
+    expect(names).toEqual(['hatsu_attempt', 'hatsu_use'])
   })
 
   it('ignores automation and collector failures without breaking play', () => {

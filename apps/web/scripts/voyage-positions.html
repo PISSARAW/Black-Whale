@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Black Whale · Journal des positions</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f5ee;
+      color: #142e38;
+      font: 15px/1.45 system-ui;
+    }
+    header {
+      background: #102e39;
+      color: white;
+      padding: 28px 4vw;
+    }
+    h1 {
+      font: normal clamp(30px, 4vw, 48px) Georgia;
+      margin: 8px 0;
+    }
+    strong {
+      letter-spacing: 3px;
+      color: #90dacc;
+      font-size: 12px;
+    }
+    p {
+      max-width: 950px;
+      margin: 6px 0;
+    }
+    main {
+      padding: 18px 4vw;
+    }
+    label {
+      font-weight: 600;
+      display: grid;
+      gap: 6px;
+    }
+    nav,
+    section {
+      display: flex;
+      align-items: end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    select,
+    input,
+    button {
+      padding: 10px;
+      border: 1px solid #acbbb9;
+      background: white;
+      border-radius: 5px;
+      font: inherit;
+      color: inherit;
+      max-width: 80vw;
+    }
+    button {
+      cursor: pointer;
+      background: #154e50;
+      color: white;
+    }
+    button:disabled {
+      opacity: 0.4;
+    }
+    section {
+      margin: 18px 0;
+      align-items: center;
+    }
+    #count {
+      margin-right: auto;
+    }
+    article {
+      overflow: auto;
+      max-height: 68vh;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      font-size: 14px;
+    }
+    th,
+    td {
+      text-align: left;
+      padding: 12px;
+      vertical-align: top;
+      min-width: 110px;
+      border-bottom: 1px solid #dfe5df;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #dce7e1;
+    }
+    td:last-child {
+      min-width: 230px;
+      max-width: 360px;
+      overflow-wrap: anywhere;
+    }
+    small {
+      display: block;
+      color: #546973;
+      margin-top: 5px;
+    }
+    td:nth-child(2) {
+      font-weight: 600;
+    }
+    tr:hover {
+      background: #eef6f1;
+    }
+    td[data-s='Attestée'] {
+      color: #00634f;
+      font-weight: 650;
+    }
+    summary {
+      cursor: pointer;
+      margin: 12px 0;
+    }
+    details {
+      max-width: 940px;
+    }
+    button:hover {
+      background: #126660;
+    }
+  </style>
+  <header>
+    <strong>BLACK WHALE &nbsp; / &nbsp; 359 — 420</strong>
+    <h1>Journal des positions</h1>
+    <p>
+      Reconstitution en ordre du voyage, révélations incluses jusqu’au chapitre 420. Les numéros
+      indiquent le chapitre et la séquence. Les étapes avant et après un repère n’en reprennent pas
+      l’heure.
+    </p>
+  </header>
+  <main>
+    <nav>
+      <label
+        >Personnage<input id="person" type="search" placeholder="Nom ou partie du nom"
+      /></label>
+      <label
+        >Chapitre<select id="chapter">
+          <option value="">Tous</option>
+        </select></label
+      >
+      <label
+        >Preuves<select id="status">
+          <option value="active">Observations et indices</option>
+          <option value="">Tous les résultats</option>
+        </select></label
+      >
+      <label
+        >Évolution<select id="change">
+          <option value="">Toutes</option>
+        </select></label
+      >
+      <button id="reset">Réinitialiser</button>
+    </nav>
+    <details>
+      <summary>Comment lire les résultats</summary>
+      <p>
+        Une position attestée provient d’une scène du catalogue ou d’une étape documentée. Les
+        vérifications directes dans Livres portent une référence de page. Les autres entrées restent
+        à contrôler sur les planches. Le suivi concerne le corps physique. Les retours en arrière ne
+        datent pas la présence au moment de la publication.
+      </p>
+      <p>
+        Deux observations au même endroit ne garantissent pas une présence continue. Le modèle
+        propose un maintien probable entre deux observations proches ou possible après une seule,
+        dans une limite de cinq minutes. Le dernier lieu connu est historique.
+      </p>
+      <p>
+        Un changement montré correspond à un trajet décrit. Un changement déduit relie deux lieux
+        distincts sans fixer le trajet ni son heure. Les scènes isolées ont un lieu identifié sans
+        position certaine dans la chronologie. Ces scènes, les pistes de carte et les scènes à
+        recouper sont regroupées à la fin, hors chronologie. Un personnage cité dans une telle scène
+        peut se trouver ailleurs.
+      </p>
+      <p>
+        Les heures encadrées sont des bornes. Les chapitres 396 et 397 racontent le passé de la
+        Brigade. Le filtre « Tous les résultats » inclut aussi les personnages sans position
+        attribuable et les chapitres hors voyage.
+      </p>
+    </details>
+    <section>
+      <span id="count"></span><button id="prev">Précédent</button><button id="next">Suivant</button>
+    </section>
+    <article>
+      <table>
+        <thead>
+          <tr>
+            <th>Repère</th>
+            <th>Personnage</th>
+            <th>Lieu</th>
+            <th>Position</th>
+            <th>Évolution</th>
+            <th>Scène et sources</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </article>
+  </main>
+  <script type="application/json" id="data">
+    /*DATA*/
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      { rows, names } = JSON.parse($('data').textContent)
+    const norm = (s) =>
+      s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+    for (let i = 359; i <= 420; i++) $('chapter').add(new Option(i, i))
+    for (const [id, n] of [
+      ['status', 4],
+      ['change', 6],
+    ])
+      for (const v of [...new Set(rows.map((r) => r[n]))].filter(Boolean).sort())
+        $(id).add(new Option(v, v))
+    let results = [],
+      start = 0
+    function filter() {
+      const q = norm($('person').value),
+        c = $('chapter').value,
+        s = $('status').value,
+        d = $('change').value
+      results = rows.filter(
+        (r) =>
+          (!c || r[0] === c) &&
+          (!d || r[6] === d) &&
+          (!s ||
+            (s === 'active'
+              ? [
+                  'Attestée',
+                  'Scène isolée',
+                  'Probable',
+                  'Possible',
+                  'En transit',
+                  'Contradiction',
+                ].includes(r[4])
+              : s === r[4])) &&
+          (!q || norm((names[r[3]] || '') + ' ' + r[3]).includes(q)),
+      )
+      start = 0
+      render()
+    }
+    function render() {
+      const body = document.querySelector('tbody')
+      body.replaceChildren()
+      for (const r of results.slice(start, start + 100)) {
+        const tr = body.insertRow()
+        for (const [text, sub] of [
+          [r[1], r[2]],
+          [names[r[3]] || r[3]],
+          [r[5]],
+          [r[4]],
+          [r[6]],
+          [r[7], r[8]],
+        ]) {
+          const cell = tr.insertCell()
+          cell.textContent = text
+          if (text === r[4]) cell.dataset.s = text
+          if (sub) {
+            const tag = document.createElement('small')
+            tag.textContent = sub
+            cell.append(tag)
+          }
+        }
+      }
+      $('count').textContent = results.length
+        ? start +
+          1 +
+          ' – ' +
+          Math.min(start + 100, results.length) +
+          ' sur ' +
+          results.length +
+          ' résultats'
+        : 'Aucun résultat pour ces filtres'
+      $('prev').disabled = start === 0
+      $('next').disabled = start + 100 >= results.length
+      document.querySelector('article').scrollTop = 0
+    }
+    for (const el of document.querySelectorAll('input,select')) el.oninput = filter
+    $('change').onchange = () => {
+      if ($('change').value) $('status').value = ''
+      filter()
+    }
+    $('prev').onclick = () => {
+      start -= 100
+      render()
+    }
+    $('next').onclick = () => {
+      start += 100
+      render()
+    }
+    $('reset').onclick = () => {
+      for (const el of document.querySelectorAll('select')) el.selectedIndex = 0
+      $('person').value = ''
+      filter()
+    }
+    filter()
+  </script>
+</html>

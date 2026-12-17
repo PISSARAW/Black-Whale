@@ -1,3 +1,4 @@
+import { linkedScenes, visiblePlace } from './positionStages'
 import { trajectoryEvidence, type TrajectoryLeg } from '@black-whale/contracts'
 import type {
   NenTransit,
@@ -37,19 +38,26 @@ function sceneKind(scene: CanonScene) {
 
 /** A chapter scene is not the nth event of the chapter. Never match by array index or fuzzy title. */
 function sceneEvidence(chapter: SceneChapter, events: WorldTimeEvent[], index: Observations) {
-  for (const [i, scene] of (chapter.timeline ?? []).entries()) {
-    const event = events.find((e) =>
-      scene.worldEventId ? e.id === scene.worldEventId : e.title === scene.event,
-    )
-    if (!event || (!scene.locationId && !scene.movement)) continue
-    for (const slug of scene.charactersInvolved ?? []) {
-      append(index, slug, {
-        eventId: event.id,
-        sourceId: 'scene-' + chapter.number + '-' + i,
-        revealedAtChapter: chapter.number,
-        locationId: scene.locationId ?? null,
-        kind: sceneKind(scene),
-      })
+  const scenes = chapter.timeline ?? []
+  for (const event of events) {
+    const linked = linkedScenes(event, scenes)
+    const fallback = scenes.flatMap((scene, i) => {
+      const match = scene.worldEventId
+        ? event.id === scene.worldEventId
+        : event.title === scene.event
+      return match ? [{ ...scene, source: 'scene-' + chapter.number + '-' + i }] : []
+    })
+    for (const scene of linked.length ? linked : fallback) {
+      if (!scene.locationId && !scene.movement) continue
+      for (const slug of scene.charactersInvolved ?? []) {
+        append(index, slug, {
+          eventId: event.id,
+          sourceId: scene.source,
+          revealedAtChapter: chapter.number,
+          locationId: scene.locationId ?? null,
+          kind: sceneKind(scene),
+        })
+      }
     }
   }
 }
@@ -126,14 +134,38 @@ export function visibleObservations(data: PositionCatalogue, timeline: WorldTime
       index,
     )
   }
+  for (const event of events) {
+    if (event.id === 'ch-366-chrollo-orders-the-hunt-for-hisoka')
+      append(index, 'chrollo-lucilfer', {
+        eventId: event.id,
+        sourceId: event.id,
+        locationId: 'tier-5-area-37564',
+        kind: 'sighting',
+        revealedAtChapter: 366,
+      })
+  }
   const clock = { timeline, refs: referenceIndex(events) }
   for (const person of data.characters) {
     routeEvidence(person, clock, index)
     routeBreaks(person, clock, index)
   }
+  transitEvidence(data, visible, index)
+  hideUnrevealedFloors(index, timeline.revealedThroughChapter)
+  return index
+}
+
+function transitEvidence(data: PositionCatalogue, visible: Set<string>, index: Observations) {
   // A known ability or activation alone never interrupts an observed stay.
   for (const transit of data.transits ?? []) {
     if (transit.status !== 'TRAVERSED' || !visible.has(transit.eventId)) continue
+    // The clock dates the door opening. The crossing follows the bedside sighting.
+    if (
+      transit.eventId === 'ch-374-fugetsu-s-magical-worm-opens' &&
+      index
+        .get(transit.characterId)
+        ?.some((o) => o.eventId === transit.eventId && o.kind === 'sighting')
+    )
+      continue
     append(index, transit.characterId, {
       eventId: transit.eventId,
       locationId: null,
@@ -142,5 +174,16 @@ export function visibleObservations(data: PositionCatalogue, timeline: WorldTime
       sourceId: transit.abilityId,
     })
   }
-  return index
+}
+
+function hideUnrevealedFloors(index: Observations, limit: number) {
+  // The signal fixes the floor only in 400. Do not expose it through the slug.
+  for (const rows of index.values()) {
+    for (const row of rows) {
+      if (row.locationId && !visiblePlace(row.locationId, limit)) {
+        row.locationId = null
+        row.kind = 'break'
+      }
+    }
+  }
 }

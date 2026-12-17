@@ -1,3 +1,4 @@
+import { withStages } from './positionStages'
 import { characterStates } from './stateProjection'
 import {
   buildWorldTimeline,
@@ -63,8 +64,8 @@ function projectSnapshot(
   world: SpoilerFilteredWorld,
   view: ReaderView & { timeline: WorldTimeline },
 ) {
-  const { timeline } = view
-  const observations = visibleObservations(data, timeline)
+  const observations = visibleObservations(data, view.timeline)
+  const timeline = withStages(view.timeline, observations)
   const chapters = new Map(timeline.moments.map((m) => [m.eventId, m.chapter]))
   const locations = new Map(view.locations.map((l) => [l.slug, l.id]))
   const rows: WorldPositionRow[] = []

@@ -10,8 +10,15 @@
     data,
     items,
     active,
-    person = $bindable(),
-  }: { data: PageData; items: Scene[]; active: Scene | undefined; person: string } = $props()
+    person,
+    onPersonChange,
+  }: {
+    data: PageData
+    items: Scene[]
+    active: Scene | undefined
+    person: string
+    onPersonChange: (value: string) => void
+  } = $props()
   let fr = $derived($locale === 'fr')
   let people = $derived(peopleIn(data.chapters))
   let chapters = $derived(
@@ -57,7 +64,11 @@
         </option>
       {/each}
     </select>
-    <select bind:value={person} aria-label={fr ? 'Suivre un personnage' : 'Follow a character'}>
+    <select
+      value={person}
+      onchange={(event) => onPersonChange(event.currentTarget.value)}
+      aria-label={fr ? 'Suivre un personnage' : 'Follow a character'}
+    >
       <option value="">
         {narrow ? (fr ? 'Tous' : 'All') : fr ? 'Tous les personnages' : 'All characters'}
       </option>

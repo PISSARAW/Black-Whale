@@ -54,11 +54,11 @@ assert.equal(rows.get('a').lo, 30)
 assert.equal(rows.get('a').hi, 50)
 assert.throws(() => propagate(rows, [['b', 'a', 1]]), /impossible/)
 console.log('Filtres, propagation et contradictions vérifiés.')
-assert.equal(find('', '', '', '', 'wide').length, 161)
+assert.equal(find('', '', '', '', 'wide').length, 158)
 assert.equal(find('', '', '', '', 'reading').length, 138)
-assert.equal(find('', '', '', '', 'model').length, 48)
+assert.equal(find('', '', '', '', 'model').length, 104)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 123)
+assert.equal(find('', '', '', '', 'wide').length, 70)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -131,3 +131,65 @@ assert.equal(scene('388.3').lo, scene('389.1').lo)
 assert(scene('389.2').model.lo > scene('389.1').lo)
 for (const { reading: t } of catalogue) if (t) assert.equal(t.elapsed.length, t.lines.length)
 console.log('Contrôle des 166 fiches terminé.')
+
+// Regression checks for the 123-scene review and its independent relative clocks.
+const reviewed = catalogue.filter((r) => r.audit)
+assert.equal(reviewed.length, 123)
+for (const r of reviewed) {
+  const { previous, offset, example, note } = r.audit
+  assert(previous[1] - previous[0] > 3600 && note.length > 40, r.id)
+  if (offset) {
+    assert(offset.lo <= offset.hi && scene(offset.origin).day === r.day, r.id)
+    assert(!r.model, r.id)
+  }
+  if (example != null) {
+    const m = r.model ?? r
+    assert(m.lo <= example && example <= m.hi, r.id)
+  }
+  for (const p of r.audit.peers)
+    for (const id of p.ids) {
+      assert(scene(id).people.includes(p.person) && scene(id).day === r.day, r.id)
+    }
+}
+for (const [filter, n] of Object.entries({
+  audit: 123,
+  bound: 3,
+  gained: 50,
+  relative: 32,
+  open: 27,
+  past: 5,
+  remaining: 70,
+})) {
+  for (const simulation of [true, false]) {
+    elements.simulate.checked = simulation
+    assert.equal(find('', '', '', '', filter).length, n, filter)
+  }
+}
+assert(find('2', '09:45', 'Mushaho', '1').includes('Ch. 371.0'))
+assert(!find('2', '09:46', '', '1').includes('Ch. 371.0'))
+assert(find('10', '13:30', 'Tenftory', '1').includes('Ch. 389.5'))
+assert(!find('10', '13:31', 'Tenftory', '1').includes('Ch. 389.5'))
+assert(find('12', '12:59', 'Chrollo', '3').includes('Ch. 406.2'))
+assert(!find('12', '13:00', 'Chrollo', '3').includes('Ch. 406.2'))
+assert(!find('10', '11:30', '1007').includes('Ch. 389.1'))
+assert(find('10', '11:30', 'Benjamin').includes('Ch. 389.1'))
+elements.reviewAll.onclick()
+assert.equal(elements.results.children.length, 123)
+assert(find('2', '10:00', 'fermer les mains').includes('Ch. 371.0'))
+assert(!find('2', '09:45', 'fermer les mains').includes('Ch. 371.0'))
+assert(!find('10', '13:30', 'Lynch').includes('Ch. 390.5'))
+assert(scene('386.4').audit.example < scene('386.3').audit.example)
+assert(scene('386.3').audit.example < scene('386.5').audit.example)
+assert(scene('420.3').audit.example > scene('419.4').audit.example)
+assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
+elements.reviewLeft.onclick()
+assert.equal(elements.results.children.length, 70)
+elements.origin.value = '398.2'
+elements.originTime.value = '11:30'
+elements.originTime.oninput()
+assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
+assert.equal(elements.results.children.length, 70)
+assert.equal(scene('398.2').lo, 0)
+console.log(
+  '123 recoupements vérifiés, dont 3 repères, 50 simulations sous une heure et 70 fenêtres encore larges.',
+)

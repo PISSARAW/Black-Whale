@@ -1,3 +1,4 @@
+import { review } from './review.mjs'
 import { attachTiming } from './timing.mjs'
 import { propagate } from './constraints.mjs'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
@@ -457,6 +458,8 @@ for (const r of rows.values()) {
       ['369.4', '369.5', '369.6', '370.0', '370.1', '370.2', '384.0'].includes(r.id))
 }
 
+review(rows)
+for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,
 )

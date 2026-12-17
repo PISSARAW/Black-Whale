@@ -121,17 +121,17 @@ const pages = {
       ['Appel à la porte 3101', 0, 1.0, 5.0],
       ['Ouverture par le vieil homme', 0, 3.0, 9.0],
       ['Discussion au seuil', 49, 0, 1],
-      ['Le volontaire avance', 0, 2.0, 8.0],
+      ['Maizan avance', 0, 2.0, 8.0],
       ['Disparition non montrée directement', 0, 0.0, 0.0],
       ['Échange avec l’occupant', 26, 0, 1],
     ],
   ],
   '394.0': [
-    'Tome 38 · p. 65–67 et 69–71 · le franchissement précède le constat de disparition. La lame de Hinrigh vise le vieil homme, pas Tassi. Départ au seuil.',
+    'Tome 38 · p. 69–71 · le franchissement précède le constat de disparition. La lame de Hinrigh vise le vieil homme, pas Tassi. Départ au seuil.',
     [
-      ['Tassi s’avance, reprise de la fin de 393.3', 0, 2.0, 8.0],
-      ['Franchissement supposé', 0, 0.0, 1.0],
-      ['Intervalle non représenté', 0, 0.0, 0.0],
+      ['Tassi s’avance pour récupérer le couteau', 0, 2.0, 8.0],
+      ['Tassi franchit la porte', 0, 0.0, 1.0],
+      ['Transfert, durée non mesurée', 0, 0.0, 0.0],
       ['Le groupe constate l’absence de Tassi plus tard', 0, 0.0, 0.0],
     ],
   ],
@@ -287,7 +287,7 @@ const pages = {
   '389.0': [
     'Tome 37 · p. 165–168 · le cartouche du lundi à 10 h identifie la réunion sans préciser la minute de chaque réplique.',
     [
-      ['Basho et les gardes reprennent les faits', 44, 0, 1],
+      ['Kanjidol reprend les faits devant Benjamin', 44, 0, 1],
       ['Hypothèse de manipulation', 62, 0, 1],
       ['Objection sur le suicide', 43, 0, 1],
       ['Hypothèses sur Shikaku', 67, 0, 1],
@@ -304,17 +304,17 @@ const pages = {
   389.1: [
     'Tome 37 · p. 169–171 · mardi 11 h 30. Départ au premier trouble perceptible, sans ajouter la réunion de la veille.',
     [
-      ['Luzurus se redresse', 0, 1.0, 3.0],
-      ['Question à Rikito', 19, 0, 1],
+      ['Réaction de Benjamin', 0, 1.0, 3.0],
+      ['Demande de contact avec Vict', 19, 0, 1],
       ['Retour sur Shikaku', 25, 0, 1],
-      ['Demande de liaison avec la 1009', 30, 0, 1],
+      ['Liaison avec Vict', 30, 0, 1],
       ['Réaction des gardes', 12, 0, 1],
       ['Grondement et perturbation de l’interphone', 0, 1.0, 5.0],
       ['Retour au calme', 40, 0, 1],
-      ['Explication de la technique de Shikaku', 49, 0, 1],
+      ['Discussion de la technique de Halkenburg', 49, 0, 1],
       ['Contact interrompu', 27, 0, 1],
-      ['Présomption de décès', 31, 0, 1],
-      ['Aparté entre gardes', 42, 0, 1],
+      ['Benjamin vérifie que Vict vit toujours', 31, 0, 1],
+      ['Concertation avec Balsamilco', 42, 0, 1],
       ['Mission de vérification', 53, 0, 1],
     ],
   ],
@@ -2658,6 +2658,5 @@ export function attachTiming(rows) {
       t.elapsed = t.offsets.map(([lo, hi, a, b]) =>
         b === 0 ? 'Hors cumul' : 'T + ' + mmss(Math.floor(lo)) + ' à ' + mmss(Math.ceil(hi + b)),
       )
-      delete t.offsets
     }
 }

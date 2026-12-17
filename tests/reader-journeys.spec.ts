@@ -96,7 +96,9 @@ for (const [language, copy] of Object.entries(languages)) {
       expect(target.searchParams.get('space')).toBe('tier-1-banquet-hall')
       await walk.click()
       await expect(page).toHaveURL(target.toString())
-      await expect(page.locator('#tour-stage-container canvas')).toBeVisible({ timeout: 35_000 })
+      await expect(page.locator('#tour-stage-container canvas[data-engine]')).toBeVisible({
+        timeout: 35_000,
+      })
       await expect(
         page.locator('#tour-stage-container').getByText(copy.room, { exact: true }),
       ).toBeVisible()

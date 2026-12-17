@@ -132,9 +132,14 @@ test('Double Face reopens in POV and teleports while Indoor Fish remains active'
     const book = window.tourCameraCapture.current?.skillHunter
     return book?.open === 'teleport' && book.coverOpen === 1 && book.ribbon === 'hidden'
   })
+  const placement = await page.evaluate(() => window.tourCameraCapture.frames.length)
   await page.keyboard.press('b')
   await page.waitForFunction(
-    () => window.tourCameraCapture.current?.skillHunter?.ribbon === 'in-hand',
+    (start) =>
+      window.tourCameraCapture.frames
+        .slice(start)
+        .some((frame) => frame.skillHunter?.ribbon === 'in-hand'),
+    placement,
   )
   await page.waitForFunction(() => {
     const book = window.tourCameraCapture.current?.skillHunter
@@ -207,7 +212,9 @@ test('Gallery Fake waits for the left-hand contact before creating a copy', asyn
     page.getByText('Get close enough to touch the original with your left hand.').first(),
   ).toBeVisible()
   await walkTour(page, [
-    { label: 'touching distance from the counter', at: [-150.65, 9.3], tolerance: 0.085 },
+    // Round the lounger before entering the one-metre aisle beside the bar.
+    { label: 'clear of the lounger', at: [-150.75, 6.25], tolerance: 0.08 },
+    { label: 'touching distance from the counter', at: [-150.75, 9.3], tolerance: 0.08 },
   ])
   await face(Math.PI / 2)
   await page.keyboard.press('Shift+h')

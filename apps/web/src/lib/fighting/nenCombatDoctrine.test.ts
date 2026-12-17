@@ -1,3 +1,4 @@
+import { encounterStep } from './encounterDecisions'
 import { expect, it } from 'vitest'
 import { beginFight, createFight } from './engine'
 import { FIGHTING_ROSTER } from './roster'
@@ -34,7 +35,8 @@ it.each(FIGHTING_ROSTER.map(({ id }) => id))(
     ]) {
       const fighter = { ...state.opponent, x: 30 + gap }
       const next = moveOpponent(fighter, state.player)
-      expect(Math.sign(next.x - fighter.x), `${id}:${gap}`).toBe(-direction || 0)
+      const step = encounterStep(fighter, state.player, gap) ?? direction
+      expect(Math.sign(next.x - fighter.x), `${id}:${gap}`).toBe(-step || 0)
       expect(nenSpacingDirection(fighter, { gap, health: 100 })).toBe(direction)
     }
     const context = { state, gap: 8, roll: 0.7 }

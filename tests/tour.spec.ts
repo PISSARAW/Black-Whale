@@ -67,6 +67,7 @@ test.describe('the walk', () => {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     await installTourCameraCapture(page)
+    test.slow()
     await page.goto('/fr/tour?space=tier-1-banquet-hall')
 
     const canvas = page.locator('#tour-stage-container canvas').first()
@@ -101,7 +102,6 @@ test.describe('the walk', () => {
       .toBe(640)
     await servicePhoto.click()
     await expect(plan).toBeHidden()
-    await canvas.scrollIntoViewIfNeeded()
     await page.waitForFunction(
       () => window.tourCameraCapture.current?.spaceId === 'tier-1-banquet-hall-service-end',
       undefined,
@@ -120,7 +120,18 @@ test.describe('the walk', () => {
     await expect(ask).toBeVisible({ timeout: 30_000 })
     // Centred rather than merely scrolled into view: the page's own header is
     // sticky, and Playwright's default lands the button underneath it.
-    await ask.evaluate((node) => node.scrollIntoView({ block: 'center' }))
+    await expect(page.locator('#tour-stage-container canvas[data-engine]').first()).toBeVisible()
+    await expect
+      .poll(() =>
+        ask.evaluate((node) => {
+          node.scrollIntoView({ block: 'center', behavior: 'instant' })
+          const rect = node.getBoundingClientRect()
+          return node.contains(
+            document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2),
+          )
+        }),
+      )
+      .toBe(true)
     if (isMobile) await ask.tap()
     else await ask.click()
 

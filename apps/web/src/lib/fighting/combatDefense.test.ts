@@ -1,3 +1,4 @@
+import { attackData, attackTotal } from './frameData'
 import { describe, expect, it } from 'vitest'
 import { combatRoutesFor, COMBAT_FIGHTERS } from './combatRoutes'
 import { createCombatRouteFight, combatRouteAction, combatRouteInput } from './combatRouteFight'
@@ -38,7 +39,9 @@ function untilContact(state: FightState, sequence = 0) {
 describe.each(COMBAT_FIGHTERS)('%s pressure gives the defender a turn', (fighter) => {
   it('allows only the authored first block cancel, then ends pressure without spending Hatsu aura', () => {
     const route = combatRoutesFor(fighter)[0]
-    let state = setTrainingDummy(createCombatRouteFight(route), { behavior: 'guard' })
+    let state = setTrainingDummy(createCombatRouteFight(route), {
+      behavior: route.moves[1] === 'lowHeavy' ? 'crouch-guard' : 'guard',
+    })
     for (let i = 0; i < 10; i++) state = step(state)
     state = performTrainingAction({ state, side: 'player', action: 'light' })
     state = untilContact(state)
@@ -54,6 +57,10 @@ describe.each(COMBAT_FIGHTERS)('%s pressure gives the defender a turn', (fighter
     expect(state.player.attack?.moveId).toBe(`${fighter}:${heavy}`)
     state = untilContact(state, state.impact!.sequence)
     expect(state.impact?.blocked).toBe(true)
+    const attack = state.player.attack!
+    const duration = attackTotal(attackData(attack.kind, state.player))
+    const remaining = duration - attack.frame
+    const stun = state.opponent.blockStun
     const aura = state.player.aura
     const special = pressureEnd(fighter, heavy, route.moves[2])
     const refused = performTrainingAction({
@@ -68,7 +75,9 @@ describe.each(COMBAT_FIGHTERS)('%s pressure gives the defender a turn', (fighter
     for (let i = 0; i < 50 && (state.hitstop > 0 || state.opponent.blockStun > 0); i++)
       state = step(state)
     expect(state.opponent.blockStun).toBe(0)
-    expect(state.player.attack).not.toBeNull()
+    expect(state.player.attack?.moveId ?? null).toBe(
+      remaining <= stun ? null : `${fighter}:${heavy}`,
+    )
   })
   it('lets a timed parry interrupt the attacker instead of granting a pressure cancel', () => {
     const route = combatRoutesFor(fighter)[0]

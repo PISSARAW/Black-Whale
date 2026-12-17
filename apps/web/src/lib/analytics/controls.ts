@@ -12,6 +12,10 @@ export function recordControl(event: Event) {
     return
   const choice = el.matches('select,input[type=checkbox],input[type=radio]')
   if (choice !== (event.type === 'change')) return
+  trackEvent(choice ? 'control_change' : 'control_click', controlDetails(el, control, choice))
+}
+
+function controlDetails(el: Element, control: string, choice: boolean) {
   const data: Record<string, string | number | boolean> = { control, kind: el.localName }
   // Distinguish repeated components without reading their labels, values or URLs.
   const peers = document.querySelectorAll('[data-bw-control="' + CSS.escape(control) + '"]')
@@ -21,5 +25,5 @@ export function recordControl(event: Event) {
   if (el instanceof HTMLAnchorElement) {
     data.destination = el.origin === location.origin ? el.pathname : 'external'
   }
-  trackEvent(choice ? 'control_change' : 'control_click', data)
+  return data
 }

@@ -2,7 +2,8 @@
   import EventCard from './EventCard.svelte'
   import './timeline.css'
   import type { PageData } from './$types'
-  import VoyageProgress from '$lib/components/VoyageProgress.svelte'
+  import ReadingBar from './ReadingBar.svelte'
+  import { followCards, followIndex } from './navigation'
   import Seo from '$lib/components/Seo.svelte'
   import Recommendations from '$lib/cinema/Recommendations.svelte'
   import { breadcrumbSchema, collectionSchema, publisherSchema } from '$lib/seo/schema'
@@ -10,6 +11,15 @@
   import TimelineIntro from '$lib/reading/TimelineIntro.svelte'
 
   let { data }: { data: PageData } = $props()
+  let selection = $state('')
+  let person = $derived(
+    data.chapters.some((c) =>
+      c.events.some((e) => e.art?.participants.some((p) => p.id === selection)),
+    )
+      ? selection
+      : '',
+  )
+  let activeId = $state('')
   let query = $state('')
   let order = $state<'story' | 'chronological'>('story')
   let scrollProgress = $state(0)
@@ -21,6 +31,7 @@
   }
 
   function handleShortcut(event: KeyboardEvent) {
+    if (document.querySelector('dialog[open]')) return
     if (event.key === '/' && document.activeElement?.tagName !== 'INPUT') {
       event.preventDefault()
       searchInput?.focus()
@@ -44,6 +55,7 @@
   }
 
   function matches(chapter: Chapter, event: Event) {
+    if (person && !event.art?.participants.some((p) => p.id === person)) return false
     if (!normalizedQuery) return true
     const hatsu = event.abilityUses.map((use) => `${use.abilityName} ${use.note}`).join(' ')
     return `${chapter.number} ${chapter.title || ''} ${event.title} ${event.summary} ${hatsu}`
@@ -66,22 +78,21 @@
   // Chronological order: a flat run over `ordinal`, the order in which the
   // events actually happened aboard the ship. Flashbacks move back to where
   // they belong instead of sitting in the chapter that reveals them.
+  let storyEvents = $derived(
+    chapters.flatMap((chapter) => chapter.events.map((event) => ({ event, chapter }))),
+  )
   let chronologicalEvents = $derived(
-    data.chapters
-      .flatMap((chapter) =>
-        chapter.events
-          .filter((event) => matches(chapter, event))
-          .map((event) => ({ event, chapter })),
-      )
-      .sort(
-        (a, b) =>
-          (a.event.ordinal ?? Number.MAX_SAFE_INTEGER) -
-            (b.event.ordinal ?? Number.MAX_SAFE_INTEGER) ||
-          a.chapter.number - b.chapter.number ||
-          a.event.sequence - b.event.sequence,
-      ),
+    [...storyEvents].sort(
+      (a, b) =>
+        (a.event.ordinal ?? Number.MAX_SAFE_INTEGER) -
+          (b.event.ordinal ?? Number.MAX_SAFE_INTEGER) ||
+        a.chapter.number - b.chapter.number ||
+        a.event.sequence - b.event.sequence,
+    ),
   )
 
+  let items = $derived(order === 'story' ? storyEvents : chronologicalEvents)
+  let active = $derived(items.find((i) => i.event.id === activeId) ?? items[0])
   // What the chip above an event title actually claims, spelled out on hover.
   // A label with no basis is the one time chapter dates itself outside the
   // voyage, so it keeps the older wording rather than claiming a precision.
@@ -195,11 +206,6 @@
     </dl>
   </header>
 
-  <details class="voyage-overview">
-    <summary>{$t.voyage.label}</summary>
-    <VoyageProgress compact />
-  </details>
-
   <div class="toolbar">
     <label class="search-field">
       <span class="sr-only">{$t.timeline.searchLabel}</span>
@@ -250,14 +256,25 @@
     {/if}
   </div>
 
+  {#key data}
+    <ReadingBar
+      {data}
+      {items}
+      {active}
+      bind:person={() => person, (value) => (selection = value)}
+    />
+  {/key}
   <div class="timeline-layout" class:no-index={order === 'chronological'}>
     {#if order === 'story'}
       <aside aria-label={$t.timeline.quickChapterAccess}>
         <p>{$t.timeline.index}</p>
-        <nav>
+        <nav use:followIndex>
           {#each chapters as chapter (chapter.id)}
-            <a href="#chapter-{chapter.number}">
-              <span>{$t.timeline.chapterAbbrev}</span>
+            <a
+              aria-current={active?.chapter.number === chapter.number ? 'location' : undefined}
+              href="#chapter-{chapter.number}"
+            >
+              <span>{chapter.title || $t.timeline.untitled} · {chapter.events.length}</span>
               <strong>{chapter.number}</strong>
             </a>
           {/each}
@@ -265,7 +282,7 @@
       </aside>
     {/if}
 
-    <main class="timeline" aria-live="polite">
+    <main use:followCards={(id) => (activeId = id)} class="timeline" aria-live="polite">
       {#if order === 'chronological' && chronologicalEvents.length > 0}
         <section class="chapter reveal-on-scroll">
           <div class="rail" aria-hidden="true">
@@ -364,9 +381,17 @@
           <span aria-hidden="true">⌁</span>
           <h2>{$t.timeline.emptyTitle}</h2>
           <p>{$t.timeline.emptyCopy}</p>
-          <button type="button" onclick={() => (query = '')}>{$t.common.resetSearch}</button>
+          <button
+            type="button"
+            onclick={() => {
+              query = ''
+              selection = ''
+            }}
+          >
+            {$t.common.resetSearch}
+          </button>
         </div>
-      {:else if normalizedQuery}
+      {:else if normalizedQuery || person}
         <p class="results-count">{$t.common.results(visibleEventCount, eventCount)}</p>
       {/if}
     </main>

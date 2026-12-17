@@ -15,16 +15,15 @@ interface Source {
   summary: string
 }
 
-function portrait(person: CatalogCharacter, source: Source) {
+function participant(person: CatalogCharacter, source: Source) {
   const first = Number(person.firstAppearanceChapterId?.replace('ch-', ''))
   const reveal = Number(person.identityRevealedInChapterId?.replace('ch-', '') ?? first)
   if (!(first <= source.chapter && reveal <= source.chapter)) return
   const name = person.canonicalName.split(' ')[0]
   // Only print the short name already disclosed in the visible scene.
   const words = new Set((source.title + ' ' + source.summary).split(/[^\p{L}-]+/u))
-  if (!words.has(name) || isApproximatePortrait(person.id)) return
-  const src = passengerPhoto(person.id)
-  if (src) return { name, src }
+  if (!name || !words.has(name)) return
+  return { name, id: person.id }
 }
 
 function sceneFor(scenes: Scene[], source: Source) {
@@ -64,15 +63,25 @@ const settings = new Map([
 
 export function illustrate(source: Source, scenes: Scene[], people: Map<string, CatalogCharacter>) {
   const scene = sceneFor(scenes, source)
-  const cast = [...new Set(scene?.charactersInvolved)]
-    .flatMap((id) => {
-      const person = people.get(id)
-      const photo = person && portrait(person, source)
-      return photo ? [photo] : []
+  const participants = [...new Set(scene?.charactersInvolved)].flatMap((id) => {
+    const person = people.get(id)
+    const photo = person && participant(person, source)
+    return photo ? [photo] : []
+  })
+  const cast = participants
+    .flatMap(({ id, name }) => {
+      const src = !isApproximatePortrait(id) && passengerPhoto(id)
+      return src ? [{ name, src }] : []
     })
     .slice(0, 3)
   const location = settings.get(source.id) ?? scene?.locationId
-  return { ...treatment(source.id), cast, room: roomPhoto(location) }
+  return {
+    ...treatment(source.id),
+    cast,
+    participants,
+    location: scene?.locationId,
+    room: roomPhoto(location),
+  }
 }
 
 export async function loadIllustrator() {

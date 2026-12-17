@@ -28,7 +28,9 @@
     story: ['◇', 'Récit', 'Story'],
     past: ['↶', 'Retour en arrière', 'Flashback'],
   }
-  let topic = $derived(event.isFlashback ? 'past' : (event.art?.category ?? 'story'))
+  let topic: keyof typeof topics = $derived(
+    event.isFlashback ? 'past' : (event.art?.category ?? 'story'),
+  )
   let scale = $derived(event.art?.scale ?? 'regular')
   let room = $derived(scale !== 'minor' && event.art?.room)
   let expanded = $state(false)
@@ -37,7 +39,7 @@
   let uid = $props.id()
 </script>
 
-<article class="{topic} {scale}" class:illustrated={!!room}>
+<article data-scene={event.id} tabindex="-1" class="{topic} {scale}" class:illustrated={!!room}>
   {#if room}
     <figure>
       <img src={room} alt="" width="640" height="360" loading="lazy" decoding="async" />
@@ -103,12 +105,11 @@
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    color: #f3efe3;
-    border: 1px solid #29353b;
-    border-left: 3px solid var(--tone);
-    border-radius: 0.6rem;
+    color: var(--text-primary);
+    border-top: 1px solid var(--line-default);
+    scroll-margin-top: calc(var(--header-height) + 7.5rem);
     overflow: hidden;
-    background: linear-gradient(110deg, #121c22, #0b1116);
+    transition: border-color 0.2s ease;
   }
   .royal {
     --tone: #e6c572;
@@ -129,16 +130,19 @@
     --tone: #c6adff;
   }
   .past {
-    border-style: dashed;
+    border-top-style: dashed;
     filter: grayscale(1);
   }
   .illustrated:not(.landmark) {
+    column-gap: 1.2rem;
     grid-template-columns: minmax(125px, 22%) minmax(0, 1fr);
   }
   figure {
     position: relative;
     margin: 0;
-    min-height: 9rem;
+    align-self: center;
+    width: 100%;
+    min-height: 8rem;
     background: #10191e;
   }
   figure img {
@@ -162,21 +166,23 @@
     height: clamp(10rem, 19vw, 15rem);
   }
   .landmark h3 {
-    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
   }
   .major h3 {
     font-size: 1.35rem;
   }
   .major,
   .landmark {
-    background: linear-gradient(105deg, color-mix(in srgb, var(--tone) 9%, #10171c), #0c1115);
+    border-top-color: var(--line-strong);
   }
   .minor .copy {
     padding-block: 0.7rem;
   }
   .copy {
     min-width: 0;
-    padding: clamp(0.9rem, 2vw, 1.4rem);
+    padding: 1.2rem 0;
     overflow-wrap: anywhere;
   }
   .meta,
@@ -193,9 +199,10 @@
     font: 600 0.75rem/1.35 var(--font-mono);
     letter-spacing: 0.055em;
     text-transform: uppercase;
-    color: var(--tone);
+    color: var(--text-secondary);
   }
   .topic b {
+    color: var(--tone);
     font-size: 1rem;
   }
   .number {
@@ -204,7 +211,7 @@
   }
   h3 {
     margin: 0.55rem 0 0;
-    font: 650 1.14rem/1.3 sans-serif;
+    font: 600 1.14rem/1.3 var(--font-sans);
     letter-spacing: -0.015em;
   }
   a {
@@ -226,14 +233,14 @@
   }
   article:focus-within,
   article:hover {
-    border-color: var(--tone);
+    border-color: var(--accent-gold);
   }
   a:focus-visible {
     outline: 2px solid var(--tone);
     outline-offset: 3px;
   }
   p {
-    color: #bac6ca;
+    color: var(--text-secondary);
     font-size: 0.96rem;
     line-height: 1.6;
     margin: 0.45rem 0 0;
@@ -242,6 +249,7 @@
   }
   p.short:not([hidden]) {
     display: -webkit-box;
+    line-clamp: 2;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
@@ -284,6 +292,37 @@
     }
     button {
       min-height: 44px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      figure {
+        animation: develop linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 75%;
+      }
+      @keyframes develop {
+        from {
+          opacity: 0.65;
+          transform: translateY(0.35rem);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    }
+    article:focus-within figure img,
+    article:hover figure img {
+      filter: saturate(0.95);
+    }
+    figure img {
+      transition: filter 0.3s ease;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    article {
+      transition: none;
     }
   }
 </style>

@@ -1,3 +1,4 @@
+import { visibleLanes } from './lanes.server'
 import { loadIllustrator } from './timelineArt.server'
 import { readableEvent } from '$lib/server/eventReveals'
 import { localizedLoad } from '$lib/server/localized-load'
@@ -112,7 +113,12 @@ export const load: PageServerLoad = localizedLoad(
         }),
     }))
 
+    const visibleIds = new Set<string>(
+      enrichedChapters.flatMap((c) => c.events.flatMap((e) => (e.publicId ? [e.publicId] : []))),
+    )
+    const last = enrichedChapters.at(-1)?.number ?? 0
     return {
+      parallel: await visibleLanes(last, parsePathname(url.pathname).locale, visibleIds),
       chapters: enrichedChapters,
       spoilerLimit: cap,
       storyline: story?.context ?? null,

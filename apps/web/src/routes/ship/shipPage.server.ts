@@ -294,6 +294,7 @@ export async function loadShipPage(event: Parameters<PageServerLoad>[0]) {
         })
       : {
           shipMoments: [],
+          sceneTimes: [],
           selectedMoment: null,
           characterStates: [],
           worldPositions: [],

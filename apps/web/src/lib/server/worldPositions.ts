@@ -84,12 +84,23 @@ function projectSnapshot(
   return rows
 }
 
+function selectedTimes(sync: ReturnType<typeof synchronizedPositions>) {
+  const id = sync.timeline.target.eventId
+  // A before/after phase can have its own time and must not inherit the entire scene.
+  if (id.startsWith('phase:')) return []
+  return (sync.frames.get(id)?.scenes ?? []).flatMap((scene) => {
+    const times = sync.sceneTimes.get(scene.id)
+    return times ? [times] : []
+  })
+}
+
 export async function readerReconstruction(world: SpoilerFilteredWorld, view: ReaderView) {
   const events = await readDataFile<WorldTimeEvent[]>('events/events.json')
   const timeline = clockFor(events, view)
   if (!timeline)
     return {
       shipMoments: [],
+      sceneTimes: [],
       selectedMoment: null,
       characterStates: [],
       worldPositions: [],
@@ -113,6 +124,7 @@ export async function readerReconstruction(world: SpoilerFilteredWorld, view: Re
   })
   return {
     shipMoments: moments,
+    sceneTimes: selectedTimes(sync),
     selectedMoment: selectedMoment?.id ?? null,
     characterStates: await characterStates(
       events,

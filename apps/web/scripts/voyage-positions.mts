@@ -1,3 +1,4 @@
+import { formatShipTime, type ShipTimeRange } from '../src/lib/positionTimes'
 import { movementReviews } from '../src/lib/server/movementReview'
 import { reviews, announcementReviews } from '../src/lib/server/positionReview'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
@@ -45,7 +46,7 @@ const base = buildWorldTimeline(events, {
   revealedThroughChapter: limit,
 })
 const transits = nenTransits({ chapters, abilities: read('abilities/abilities') }, limit)
-const { index, timeline, frames } = synchronizedPositions(
+const { index, timeline, frames, sceneTimes } = synchronizedPositions(
   { events, chapters, characters, transits },
   base,
 )
@@ -65,12 +66,12 @@ function date(m: WorldMoment) {
   if (t.latest === null) return 'Dès ' + clock(t.earliest)
   return clock(t.earliest) + (t.latest !== t.earliest ? ' – ' + clock(t.latest) : '')
 }
-function scenario(s?: ClockScene) {
-  if (!s?.model || !s.day) return ''
-  const start = (s.day - 1) * 24 - 12
-  return (
-    'Simulation · ' + clock(start + s.model.lo / 3600) + ' – ' + clock(start + s.model.hi / 3600)
-  )
+const sceneWindows: Record<string, [number, number]> = {}
+function windowLabel(range: ShipTimeRange) {
+  const offset = (range.day - 1) * 86400
+  const label = formatShipTime(range)
+  sceneWindows[label] = [offset + range.lo, offset + range.hi]
+  return label
 }
 const statuses = {
   CONFIRMED: 'Attestée',
@@ -138,6 +139,7 @@ function evidenceFor(result: PositionResult) {
 function report(f: Frame, id: string) {
   const m = f.moment
   const { ref, title, step, scene, phase } = rowInfo(f, id)
+  const times = scene && !phase ? sceneTimes.get(scene.id) : null
   const r = positionAt({ ...timeline, target: m }, index.get(id) ?? [])
   const last = previous.get(id)
   const inferred = change(id, r, ref)
@@ -166,14 +168,14 @@ function report(f: Frame, id: string) {
   rows.push([
     String(m.chapter),
     ref,
-    date(m),
+    times ? windowLabel(times.reference) : date(m),
     id,
     state,
     place,
     diff,
     title,
     evidence,
-    phase ? '' : scenario(scene),
+    times?.simulation ? windowLabel(times.simulation) : '',
     review ? (m.chapter <= 400 ? 'Livres' : 'Catalogue') : '',
     movement ? 'movement' : announcement ? 'announcement' : '',
   ])
@@ -228,7 +230,7 @@ const windows = Object.fromEntries(
       : [],
   ),
 )
-const data = { rows, names, windows }
+const data = { rows, names, windows: { ...windows, ...sceneWindows } }
 const dir = root + 'output/positions/'
 mkdirSync(dir, { recursive: true })
 const html = readFileSync(new URL('./voyage-positions.html', import.meta.url), 'utf8')

@@ -67,6 +67,25 @@ assert(find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 console.log('Simulations vérifiées, référence préservée.')
 const catalogue = runInNewContext('data', context)
 const scene = (id) => catalogue.find((r) => r.id === id)
+const positionFeed = JSON.parse(readFileSync(new URL('../../apps/web/src/lib/server/positionClock.json', import.meta.url), 'utf8'))
+assert.equal(positionFeed.length, catalogue.length)
+for (const row of positionFeed) {
+  const source = scene(row.id)
+  assert.deepEqual([row.day, row.lo, row.hi], [source.day, source.lo, source.hi], row.id)
+  assert.deepEqual(
+    row.model && [row.model.day ?? row.day, row.model.lo, row.model.hi],
+    source.model && [source.model.day ?? source.day, source.model.lo, source.model.hi],
+    row.id,
+  )
+}
+for (const simulated of [false, true]) {
+  elements.simulate.checked = simulated
+  const refs = ['Ch. 377.0', 'Ch. 377.1', 'Ch. 377.2']
+  const active = find(simulated ? '4' : '3', simulated ? '09:30' : '')
+  const other = find(simulated ? '3' : '4', '')
+  for (const ref of refs) assert(active.includes(ref) && !other.includes(ref), ref)
+}
+elements.simulate.checked = false
 assert.equal(scene('370.2').model.lo - scene('370.1').model.lo, 11)
 assert.equal(scene('370.2').model.hi - scene('370.1').model.hi, 11)
 assert.equal(scene('370.2').hi, 9 * 3600 + 45 * 60)

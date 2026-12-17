@@ -36,7 +36,7 @@ export function writePositionFeed(list, edges) {
       location: link?.location ?? scene.locationId,
       only: link?.only,
       hint: link?.hint || scene.certainty === 'PROBABLE',
-      model: model && { lo: model.lo, hi: model.hi },
+      model: model && { day: model.day, lo: model.lo, hi: model.hi },
       alternative,
       book: reading?.source,
       follow: r.follow?.text,

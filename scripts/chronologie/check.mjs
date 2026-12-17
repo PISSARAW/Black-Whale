@@ -56,9 +56,9 @@ assert.throws(() => propagate(rows, [['b', 'a', 1]]), /impossible/)
 console.log('Filtres, propagation et contradictions vérifiés.')
 assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
-assert.equal(find('', '', '', '', 'model').length, 155)
+assert.equal(find('', '', '', '', 'model').length, 157)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 23)
+assert.equal(find('', '', '', '', 'wide').length, 21)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -166,8 +166,8 @@ for (const [filter, n] of Object.entries({
   sixthgain: 5,
   seventh: 34,
   seventhgain: 2,
-  gained: 97,
-  relative: 5,
+  gained: 99,
+  relative: 3,
   eighth: 32,
   open: 3,
   past: 5,
@@ -177,7 +177,9 @@ for (const [filter, n] of Object.entries({
   overlap: 27,
   routes26: 26,
   routesgain: 3,
-  remaining: 23,
+  batch23: 23,
+  split23: 2,
+  remaining: 21,
 })) {
   for (const simulation of [true, false]) {
     elements.simulate.checked = simulation
@@ -202,12 +204,12 @@ assert(scene('386.3').audit.example < scene('386.5').audit.example)
 assert(scene('420.3').audit.example > scene('419.4').audit.example)
 assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
 elements.reviewLeft.onclick()
-assert.equal(elements.results.children.length, 23)
+assert.equal(elements.results.children.length, 21)
 elements.origin.value = '398.2'
 elements.originTime.value = '11:30'
 elements.originTime.oninput()
 assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
-assert.equal(elements.results.children.length, 23)
+assert.equal(elements.results.children.length, 21)
 assert.equal(scene('398.2').lo, 0)
 const secondPass = reviewed.filter((r) => r.recheck)
 assert.equal(secondPass.length, 70)
@@ -614,3 +616,47 @@ for (const [id, t, word, ok] of [
 elements.simulate.checked = false
 assert(!find('10', '11:34', 'pétarades', '1').includes('Ch. 389.3'))
 console.log('26 scènes contrôlées, 3 simulations supplémentaires, 23 plages encore larges.')
+elements.batch23.onclick()
+assert.equal(elements.results.children.length, 23)
+const batch23 = catalogue.filter((r) => r.branch)
+assert.equal(batch23.filter((r) => r.reading).length, 18)
+for (const r of batch23) {
+  const v = r.branch
+  assert(
+    v.previous[1] - v.previous[0] > 3600 &&
+      v.source &&
+      v.text.length > 90 &&
+      v.parts.length + v.times.length,
+    r.id,
+  )
+  for (const [label, l, h] of [...v.parts, ...v.times])
+    assert(
+      label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
+      r.id,
+    )
+}
+elements.split23.onclick()
+assert.equal(elements.results.children.length, 2)
+const table23 = scene('377.1'),
+  trio23 = scene('377.2'),
+  warehouse23 = scene('378.1')
+assert.equal(table23.model.lo + table23.reading.max + 945, warehouse23.model.lo)
+assert.equal(table23.model.hi + table23.reading.min + 60, warehouse23.model.hi)
+assert.equal(trio23.model.lo, table23.model.lo + table23.reading.max)
+assert.equal(trio23.model.hi + 30, warehouse23.model.hi)
+assert(trio23.reading.clock.at(-1)[1] < scene('380.7').lo)
+for (const r of [table23, trio23]) {
+  assert.equal(r.day, 3)
+  assert.equal(r.model.day, 4)
+  assert.equal(r.reading.clock.length, r.reading.lines.length)
+  for (const [l, h] of r.reading.clock)
+    assert(l <= h && l >= r.model.lo && h <= r.model.hi + r.reading.max, r.id)
+  assert(find('4', '09:38', '', '5', 'split23').includes('Ch. ' + r.id))
+  assert(!find('3', '', '', '5', 'split23').includes('Ch. ' + r.id))
+}
+assert(!find('4', '09:13', '', '5', 'split23').length)
+assert(!find('4', '10:00', '', '5', 'split23').length)
+elements.simulate.checked = false
+assert.equal(find('3', '', '', '5', 'split23').length, 2)
+assert.equal(find('4', '', '', '5', 'split23').length, 0)
+console.log('23 scènes vérifiées, 2 variantes au J4 et 21 fenêtres restantes.')

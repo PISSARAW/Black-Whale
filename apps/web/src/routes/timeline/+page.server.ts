@@ -1,3 +1,4 @@
+import { loadIllustrator } from './timelineArt.server'
 import { readableEvent } from '$lib/server/eventReveals'
 import { localizedLoad } from '$lib/server/localized-load'
 import { prisma } from '$lib/server/db'
@@ -25,6 +26,8 @@ interface AbilityRow {
 }
 
 interface CuratedEventRow {
+  chapter: number
+  summary: string
   id: string
   title: string
   modifiedAt: string
@@ -54,7 +57,7 @@ export const load: PageServerLoad = localizedLoad(
     }
 
     // Fetch all chapters with their events, filtered by spoiler limit
-    const [chapters, uses, abilities, curatedEvents] = await Promise.all([
+    const [chapters, uses, abilities, curatedEvents, illustrate] = await Promise.all([
       prisma.chapter.findMany({
         where: {
           ...(maxChapter !== undefined ? { number: { lte: maxChapter } } : {}),
@@ -71,6 +74,7 @@ export const load: PageServerLoad = localizedLoad(
       readDataFile<AbilityUseRow[]>('abilities/uses.json'),
       readDataFile<AbilityRow[]>('abilities/abilities.json'),
       readDataFile<CuratedEventRow[]>('events/events.json'),
+      loadIllustrator(),
     ])
 
     const abilityNames = new Map(abilities.map((ability) => [ability.id, ability.name]))
@@ -98,6 +102,7 @@ export const load: PageServerLoad = localizedLoad(
             : curatedByTitle.get(event.title)
           return {
             ...event,
+            art: illustrate(source),
             publicId: event.sourceId ?? source?.id ?? null,
             modifiedAt: source?.modifiedAt ?? '2026-11-13',
             abilityUses: visibleUses.filter(

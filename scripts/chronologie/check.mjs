@@ -56,9 +56,9 @@ assert.throws(() => propagate(rows, [['b', 'a', 1]]), /impossible/)
 console.log('Filtres, propagation et contradictions vérifiés.')
 assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
-assert.equal(find('', '', '', '', 'model').length, 148)
+assert.equal(find('', '', '', '', 'model').length, 149)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 32)
+assert.equal(find('', '', '', '', 'wide').length, 31)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -166,12 +166,12 @@ for (const [filter, n] of Object.entries({
   sixthgain: 5,
   seventh: 34,
   seventhgain: 2,
-  gained: 88,
+  gained: 89,
   relative: 5,
   eighth: 32,
-  open: 10,
+  open: 9,
   past: 5,
-  remaining: 32,
+  remaining: 31,
 })) {
   for (const simulation of [true, false]) {
     elements.simulate.checked = simulation
@@ -196,12 +196,12 @@ assert(scene('386.3').audit.example < scene('386.5').audit.example)
 assert(scene('420.3').audit.example > scene('419.4').audit.example)
 assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
 elements.reviewLeft.onclick()
-assert.equal(elements.results.children.length, 32)
+assert.equal(elements.results.children.length, 31)
 elements.origin.value = '398.2'
 elements.originTime.value = '11:30'
 elements.originTime.oninput()
 assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
-assert.equal(elements.results.children.length, 32)
+assert.equal(elements.results.children.length, 31)
 assert.equal(scene('398.2').lo, 0)
 const secondPass = reviewed.filter((r) => r.recheck)
 assert.equal(secondPass.length, 70)
@@ -366,7 +366,7 @@ for (const r of seventh) {
   const [lo, hi] = r.witness.previous,
     m = r.model ?? r
   assert(hi - lo > 3600 && lo <= m.lo && m.hi <= hi && r.witness.text.length > 60, r.id)
-  assert.equal(!!r.witness.strike, m.hi - m.lo <= 3600, r.id)
+  assert.equal(!!r.witness.strike, !r.interval && m.hi - m.lo <= 3600, r.id)
   const cue = r.witness.cue
   if (!cue) continue
   assert(
@@ -388,7 +388,7 @@ assert.equal(elements.results.children.length, 2)
 assert.equal(scene('393.2').reading.clock[3][1], scene('393.3').model.hi)
 assert.equal(scene('393.2').audit.example - scene('392.2').audit.example, 110)
 assert(scene('393.2').audit.example + 38 < scene('393.3').audit.example)
-console.log('34 fiches, 27 repères relatifs, 2 simulations et 32 plages larges vérifiés.')
+console.log('34 fiches, 27 repères relatifs, 2 simulations avant la reprise des 32 plages larges.')
 
 const eighth = seventh.filter((r) => r.interval)
 elements.eighth.onclick()
@@ -398,7 +398,16 @@ for (const r of eighth) {
   const { previous, text, cue } = r.interval
   const m = r.model ?? r
   assert(previous[0] <= m.lo && m.hi <= previous[1] && text.length > 80, r.id)
-  assert(m.hi - m.lo > 3600, r.id)
+  const v = r.anchorCheck
+  assert(
+    v.previous[1] - v.previous[0] > 3600 &&
+      v.previous[0] <= m.lo &&
+      v.previous[1] >= m.hi &&
+      v.text.length > 80,
+    r.id,
+  )
+  for (const [name, l, h] of [...(v.parts ?? []), ...(v.times ?? [])])
+    assert(name && Number.isInteger(l) && l <= h && h < 86400, r.id)
   if (!cue) continue
   elements.origin.value = 'cue-' + r.id
   elements.originTime.value = '00:00'
@@ -419,5 +428,20 @@ assert.equal(scene('386.1').reading.total, '54–85 s')
 assert.equal(scene('377.2').interval.variant.join(','), '134,202')
 assert(find('12', '', 'Phinks', '5').includes('Ch. 406.0'))
 console.log(
-  '32 fiches contrôlées, 25 passages de Livres et 7 nouveaux calculs relatifs. 32 plages restent supérieures à une heure.',
+  '32 fiches contrôlées, 25 passages de Livres et 7 nouveaux calculs relatifs. 31 plages restent supérieures à une heure.',
 )
+const inventory = scene('404.0')
+assert.equal(inventory.lo, 13 * 3600)
+assert.equal(inventory.hi, 86399)
+assert.equal(inventory.model.lo, 47028)
+assert.equal(inventory.model.hi, 50277)
+assert(inventory.anchorCheck.times[2][2] - inventory.model.lo > 3600)
+assert(!find('11', '13:02', 'Zhang Lei', '1').includes('Ch. 404.0'))
+assert(find('11', '13:04', 'Zhang Lei', '1').includes('Ch. 404.0'))
+assert(!find('11', '13:58', 'Zhang Lei', '1').includes('Ch. 404.0'))
+elements.simulate.checked = false
+assert(find('11', '13:58', 'Zhang Lei', '1').includes('Ch. 404.0'))
+assert.equal(scene('382.0').model.hi, 43199)
+assert.equal(scene('382.6').model.hi, scene('382.3').model.hi + 1)
+assert.equal(scene('405.1').day, 12)
+assert.equal(eighth.filter((r) => r.model && r.model.hi < r.anchorCheck.previous[1]).length, 6)

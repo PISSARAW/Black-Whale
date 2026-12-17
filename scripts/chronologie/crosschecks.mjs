@@ -312,7 +312,7 @@ export function crosscheck(rows) {
   delete arrest.reading.clock
   mark(
     '389.3',
-    'Izunavi vient relever Giuliano. La surprise est organisée à l’avance du véritable anniversaire. Le changement de quart donne un repère local, mais aucun tableau de service ne le relie au changement de garde de la 1012 du J1.',
+    'Izunavi annonce à Giuliano que son tour commence. La surprise est organisée à l’avance du véritable anniversaire. Le changement de quart donne un repère local, mais aucun tableau de service ne le relie au changement de garde de la 1012 du J1.',
     389,
   )
   const surprise = get('389.3')

@@ -126,7 +126,7 @@ export function passages(rows) {
   note(
     '378.0',
     '36 · 154–157',
-    'Vingt-deux portraits entourent Morena. Deux contacts sont dessinés, il en reste vingt à simuler. À 2–8 s par contact, on retire 2–8 s au cumul précédent. Les crimes de Luini restent hors champ.',
+    'Vingt-deux portraits entourent Morena. Un contact est dessiné sous deux angles, il en reste 21 à simuler. Le total de 22 inclut déjà la première personne. Les crimes de Luini restent hors champ.',
   )
   model(
     '378.0',

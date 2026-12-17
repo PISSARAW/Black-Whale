@@ -79,10 +79,10 @@ export function witnesses(rows) {
   )
   cue(
     '378.0',
-    'Les deux premiers contacts donnent un repère court. Le calcul local s’arrête avant les vingt contacts extrapolés. Le moment où Luini atteint le niveau requis ne se déduit pas de ces deux gestes.',
+    'Le portrait, la prise du visage puis le plan large montrent la même personne. Le calcul local s’arrête au premier contact. Le passage de Luini dans la file et le moment où il atteint le niveau requis restent inconnus.',
     3,
     0,
-    5,
+    4,
   )
   cue(
     '382.0',

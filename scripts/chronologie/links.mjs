@@ -129,6 +129,7 @@ export function links(rows) {
   const saved = 1200 - escort + (600 - call) + (600 - stairs)
   const route =
     'Tome 37, p. 186–192. Depuis le rapport de 13 h 30, escorte déjà disponible (30 s à 5 min), Onior assis et Hinrigh en marche au téléphone (environ 135 à 140 mots à 2–3 mots/s, soit 45–70 s, plus 0–2 min de liaison), puis 1–5 min vers l’escalier. Ces plafonds supposent un trajet direct. Même projection de sang pendant 40 min au plus, sans renouvellement. Toute attente supplémentaire décale la limite.'
+  get('391.0').audit.direct = [time('391.0').lo + 45 - 15, time('391.0').hi - saved]
   const expiry = get('391.1').reading.clock[2][1] - saved + 2400
   for (const [id, end] of [
     ['392.0', expiry - get('392.0').reading.min],

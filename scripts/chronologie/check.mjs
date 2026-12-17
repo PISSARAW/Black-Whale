@@ -56,9 +56,9 @@ assert.throws(() => propagate(rows, [['b', 'a', 1]]), /impossible/)
 console.log('Filtres, propagation et contradictions vérifiés.')
 assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
-assert.equal(find('', '', '', '', 'model').length, 145)
+assert.equal(find('', '', '', '', 'model').length, 147)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 39)
+assert.equal(find('', '', '', '', 'wide').length, 34)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -162,11 +162,13 @@ for (const [filter, n] of Object.entries({
   fourthgain: 6,
   fifth: 42,
   fifthgain: 3,
-  gained: 81,
-  relative: 7,
+  sixth: 39,
+  sixthgain: 5,
+  gained: 86,
+  relative: 5,
   open: 11,
   past: 5,
-  remaining: 39,
+  remaining: 34,
 })) {
   for (const simulation of [true, false]) {
     elements.simulate.checked = simulation
@@ -191,12 +193,12 @@ assert(scene('386.3').audit.example < scene('386.5').audit.example)
 assert(scene('420.3').audit.example > scene('419.4').audit.example)
 assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
 elements.reviewLeft.onclick()
-assert.equal(elements.results.children.length, 39)
+assert.equal(elements.results.children.length, 34)
 elements.origin.value = '398.2'
 elements.originTime.value = '11:30'
 elements.originTime.oninput()
 assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
-assert.equal(elements.results.children.length, 39)
+assert.equal(elements.results.children.length, 34)
 assert.equal(scene('398.2').lo, 0)
 const secondPass = reviewed.filter((r) => r.recheck)
 assert.equal(secondPass.length, 70)
@@ -301,7 +303,7 @@ for (const r of fifth) {
   const [lo, hi] = r.connection.previous,
     m = r.model ?? r
   assert(hi - lo > 3600 && lo <= m.lo && m.hi <= hi && r.connection.text.length > 60, r.id)
-  if (m.hi - m.lo <= 3600) assert(r.day === 12 && r.audit.example != null, r.id)
+  if (!r.follow && m.hi - m.lo <= 3600) assert(r.day === 12 && r.audit.example != null, r.id)
 }
 elements.fifth.onclick()
 assert.equal(elements.results.children.length, 42)
@@ -312,7 +314,7 @@ assert(!find('11', '07:48', 'Benjamin', '1').includes('Ch. 402.0'))
 assert.equal(scene('402.0').model, undefined)
 assert.equal(scene('393.0').model.lo, scene('392.1').model.lo + scene('392.1').reading.min + 19)
 for (const [id, n] of [
-  ['382.3', 5],
+  ['382.3', 6],
   ['393.3', 4],
   ['373.0', 3],
   ['402.0', 2],
@@ -325,3 +327,31 @@ for (const [id, n] of [
 }
 assert.equal(scene('395.0').reading.clock.at(-1)[1], scene('398.0').model.hi)
 console.log('42 scènes, 3 simulations du J12, 39 plages ouvertes. Quatre repères locaux vérifiés.')
+
+const sixth = fifth.filter((r) => r.follow)
+assert.equal(sixth.length, 39)
+assert.equal(sixth.filter((r) => r.reading).length, 32)
+for (const r of sixth) {
+  const [lo, hi] = r.follow.previous,
+    m = r.model ?? r
+  assert(hi - lo > 3600 && lo <= m.lo && m.hi <= hi && r.follow.text.length > 60, r.id)
+  assert.equal(!!r.follow.extra, m.hi - m.lo <= 3600, r.id)
+}
+elements.sixth.onclick()
+assert.equal(elements.results.children.length, 39)
+elements.sixthgain.onclick()
+assert.equal(elements.results.children.length, 5)
+assert.equal(scene('393.0').model.hi + scene('393.0').reading.min, scene('393.1').follow.cash[1])
+assert.equal(scene('393.1').model.lo + 111 + 60, scene('393.3').follow.join[0])
+assert.equal(scene('394.1').model.hi + 10, scene('393.2').model.hi)
+assert.equal(scene('393.2').model.hi - scene('392.2').model.hi, 81)
+for (const delay of ['0', '10', '30', 'open']) {
+  elements.delay.value = delay
+  elements.delay.onchange()
+  assert.equal(elements.delayed.children.length, 5)
+  assert.equal(
+    elements.delayed.children.filter((e) => e.textContent.includes('plus d’une heure')).length,
+    ['0', '10'].includes(delay) ? 0 : 5,
+  )
+}
+console.log('39 fiches contrôlées, 5 simulations liées au J10 et 34 plages encore larges.')

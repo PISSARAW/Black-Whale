@@ -1,3 +1,4 @@
+import { formatShipTime } from '../positionTimes'
 import { movementReviews, applyMovements } from './movementReview'
 import { describe, it, expect } from 'vitest'
 import {
@@ -92,6 +93,38 @@ describe('voyage positions by physical body', () => {
     expect(
       timeline.moments.filter((m) => m.time).every((m) => ![396, 397].includes(m.chapter)),
     ).toBe(true)
+  })
+  it('keeps all 19 revised simulations separate from reference times and position evidence', () => {
+    const clock = buildWorldTimeline(events, {
+      targetEventId: events[0]!.id,
+      revealedThroughChapter: 420,
+    })
+    const { sceneTimes, frames } = synchronizedPositions({ events, chapters, characters }, clock)
+    const refs =
+      '371.1 371.2 375.0 377.0 377.1 377.2 378.0 382.0 382.1 382.2 382.3 382.4 382.6 386.1 386.7 389.3 389.4 402.0 412.2'.split(
+        ' ',
+      )
+    const affected = new Set<string>()
+    let observations = 0
+    for (const ref of refs) {
+      const { reference, simulation } = sceneTimes.get(ref)!
+      const frame = [...frames.values()].find((f) => f.scenes.some((s) => s.id === ref))!
+      expect(simulation, ref).toBeTruthy()
+      expect(frame.moment.time!.earliest).toBe((reference.day - 1) * 24 - 12 + reference.lo / 3600)
+      for (const step of frame.steps)
+        for (const id of step.people) {
+          observations++
+          affected.add(id)
+        }
+      if (ref.startsWith('377.')) {
+        expect(reference.day).toBe(3)
+        expect(formatShipTime(simulation!)).toMatch(/^J4 09:/)
+      } else expect(simulation!.day).toBe(reference.day)
+    }
+    expect(observations).toBe(80)
+    expect(affected.size).toBe(62)
+    expect(formatShipTime(sceneTimes.get('378.0')!.simulation!)).toBe('J4 09:21:20 – 09:50:51')
+    expect(formatShipTime(sceneTimes.get('412.2')!.simulation!)).toBe('J12 10:00:00 – 10:04:09')
   })
   it('keeps a deduction distinct from a sighting and a hypothesis', () => {
     const at = snapshot(420)
@@ -203,15 +236,13 @@ describe('voyage positions by physical body', () => {
     original.set('yushohi', saved)
     const report = byRef.get('414.1')!.moment.time!
     report.earliest -= 1 / 60
-    original
-      .get('balsamilco-might')!
-      .push({
-        eventId: byRef.get('413.4')!.moment.eventId,
-        sourceId: 'departure',
-        revealedAtChapter: 413,
-        kind: 'break',
-        locationId: null,
-      })
+    original.get('balsamilco-might')!.push({
+      eventId: byRef.get('413.4')!.moment.eventId,
+      sourceId: 'departure',
+      revealedAtChapter: 413,
+      kind: 'break',
+      locationId: null,
+    })
     applyMovements({ index: original, byRef, timeline })
     expect(status('rice', '414.2')).toBe('POSSIBLE')
     expect(status('balsamilco-might', '415.0')).toBe('POSSIBLE')

@@ -1,3 +1,4 @@
+import { positionTimes } from '../positionTimes'
 import { applyReviews } from './positionReview'
 import type { WorldMoment, WorldTimeline, PositionObservation } from '@black-whale/world-model'
 import { visibleObservations, type PositionCatalogue } from './worldObservations'
@@ -40,10 +41,12 @@ function eventKey(s: ClockScene) {
   return separate.has(s.id) ? 'scene:' + s.id : (anchors[s.id] ?? s.event ?? 'scene:' + s.id)
 }
 function windowFor(s: ClockScene, step?: Step): WorldMoment['time'] {
-  if (!s.day) return
-  const start = (s.day - 1) * 24 - 12
-  const lo = step?.clock ?? s.lo
-  const hi = step?.clock ?? s.hi
+  // Conditional windows must never seed persistence, interpolation or ordering.
+  const reference = positionTimes(s)?.reference
+  if (!reference) return
+  const start = (reference.day - 1) * 24 - 12
+  const lo = step?.clock ?? reference.lo
+  const hi = step?.clock ?? reference.hi
   const exact = step?.clock != null || lo === hi
   return {
     basis: exact ? 'stated' : 'bracketed',
@@ -209,5 +212,11 @@ export function synchronizedPositions(data: PositionCatalogue, base: WorldTimeli
   const timeline = { ...base, moments, target: frames.get(base.target.eventId)!.moment }
   const index = observations(data, base, frames)
   applyReviews(frames, index, timeline)
-  return { timeline, frames, index }
+  const sceneTimes = new Map(
+    rows.flatMap((scene) => {
+      const times = positionTimes(scene)
+      return times ? [[scene.id, times] as const] : []
+    }),
+  )
+  return { timeline, frames, index, sceneTimes }
 }

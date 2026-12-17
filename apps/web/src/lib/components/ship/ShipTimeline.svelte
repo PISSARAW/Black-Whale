@@ -1,5 +1,6 @@
 <script lang="ts">
   import { SvelteMap } from 'svelte/reactivity'
+  import { formatShipTime } from '$lib/positionTimes'
   import { locale, t } from '$lib/i18n'
   import { mapState } from '$lib/state/mapState.svelte'
   import type { ShipController } from '../../../routes/ship/shipController.svelte'
@@ -205,10 +206,27 @@
           />
           <span>{$t.common.chapterShort(entries[entries.length - 1].chapter.number)}</span>
         </div>
-        <p>
-          {#if ship.currentEvt?.isFlashback}{$t.ship.flashbackBadge}
-          {/if}{active?.moment ? active.title : ship.currentEvt?.occurredAtLabel || ''}
-        </p>
+        {#if reconstructing && data.sceneTimes.length}
+          {#each data.sceneTimes as times (times.id)}
+            <p class="scene-time">
+              <strong>{times.id}</strong> · {$locale === 'fr' ? 'Référence' : 'Reference'}
+              {formatShipTime(times.reference, $locale)}
+              {#if times.simulation}
+                <span
+                  >{$locale === 'fr' ? 'Simulation sous hypothèse' : 'Conditional simulation'} · {formatShipTime(
+                    times.simulation,
+                    $locale,
+                  )}</span
+                >
+              {/if}
+            </p>
+          {/each}
+        {:else}
+          <p>
+            {#if ship.currentEvt?.isFlashback}{$t.ship.flashbackBadge}
+            {/if}{active?.moment ? active.title : ship.currentEvt?.occurredAtLabel || ''}
+          </p>
+        {/if}
       {:else}
         <p>{$t.ship.noEvents}</p>
       {/if}
@@ -217,6 +235,10 @@
 </footer>
 
 <style>
+  .scene-time span {
+    display: block;
+    color: var(--accent-gold);
+  }
   .timeline {
     min-width: 0;
     border-top: 1px solid var(--line);

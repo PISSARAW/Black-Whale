@@ -1,3 +1,4 @@
+import { passages } from './passages.mjs'
 import { crosscheck } from './crosschecks.mjs'
 import { review } from './review.mjs'
 import { attachTiming } from './timing.mjs'
@@ -461,6 +462,7 @@ for (const r of rows.values()) {
 
 review(rows)
 crosscheck(rows)
+passages(rows)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,

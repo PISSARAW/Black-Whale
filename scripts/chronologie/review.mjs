@@ -388,7 +388,7 @@ export function review(rows) {
   ).alternative = 'Le rapport du J9 borne la fin de la série, pas le jour du premier examen.'
   entry(
     '386.7',
-    'Salkov parle à Danjin du réveil de Theta la veille. Le Zetsu chronométré à 19 h 35 relève du J8 et ne donne pas l’heure de cette nouvelle séance.',
+    'Salkov répond au prince. La conversation antérieure avec Theta, au J8, est distincte de cette mesure demandée au J9.',
     'Chapter_386',
   )
   next(

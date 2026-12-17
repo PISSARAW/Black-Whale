@@ -56,9 +56,9 @@ assert.throws(() => propagate(rows, [['b', 'a', 1]]), /impossible/)
 console.log('Filtres, propagation et contradictions vérifiés.')
 assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
-assert.equal(find('', '', '', '', 'model').length, 122)
+assert.equal(find('', '', '', '', 'model').length, 145)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 59)
+assert.equal(find('', '', '', '', 'wide').length, 48)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -156,11 +156,13 @@ for (const [filter, n] of Object.entries({
   bound: 3,
   second: 70,
   newgain: 11,
-  gained: 61,
-  relative: 22,
-  open: 19,
+  third: 59,
+  thirdgain: 11,
+  gained: 72,
+  relative: 7,
+  open: 11,
   past: 5,
-  remaining: 59,
+  remaining: 48,
 })) {
   for (const simulation of [true, false]) {
     elements.simulate.checked = simulation
@@ -185,12 +187,12 @@ assert(scene('386.3').audit.example < scene('386.5').audit.example)
 assert(scene('420.3').audit.example > scene('419.4').audit.example)
 assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
 elements.reviewLeft.onclick()
-assert.equal(elements.results.children.length, 59)
+assert.equal(elements.results.children.length, 48)
 elements.origin.value = '398.2'
 elements.originTime.value = '11:30'
 elements.originTime.oninput()
 assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
-assert.equal(elements.results.children.length, 59)
+assert.equal(elements.results.children.length, 48)
 assert.equal(scene('398.2').lo, 0)
 const secondPass = reviewed.filter((r) => r.recheck)
 assert.equal(secondPass.length, 70)
@@ -214,15 +216,55 @@ elements.second.onclick()
 assert.equal(elements.results.children.length, 70)
 elements.newgain.onclick()
 assert.equal(elements.results.children.length, 11)
-console.log(
-  '70 scènes vérifiées, 11 créneaux conditionnels supplémentaires, 59 fenêtres encore larges.',
-)
+console.log('Passe précédente des 70 scènes vérifiée.')
 
 for (const r of secondPass) {
   const offset = r.audit.offset
-  if (!r.model || !offset) continue
-  const difference = r.audit.example - scene(offset.origin).audit.example
+  if (!r.model || !offset || r.audit.example == null) continue
+  const difference = r.audit.example - (r.passage?.nExample ?? scene(offset.origin).audit.example)
   assert(offset.lo <= difference && difference <= offset.hi, r.id)
 }
 assert.equal(scene('400.3').model.lo, 13 * 3600 + 30 * 60 - 110)
 assert.equal(scene('400.3').model.lo - scene('400.2').model.lo, scene('400.2').reading.max + 600)
+
+const third = secondPass.filter((r) => r.passage)
+assert.equal(third.length, 59)
+assert.equal(third.filter((r) => r.reading).length, 48)
+for (const r of third) {
+  const { previous, pages, text } = r.passage
+  assert(previous[1] - previous[0] > 3600 && text.length > 60, r.id)
+  assert.equal(!!pages, !!r.reading, r.id)
+  const m = r.model ?? r
+  assert(m.lo >= previous[0] && m.hi <= previous[1], r.id)
+  if (r.passage.nExample) assert(r.passage.other[2] - r.passage.other[1] > 3600, r.id)
+}
+assert.equal(scene('378.0').reading.max, 223)
+assert.equal(scene('382.6').reading.max, 5)
+assert.equal(scene('386.7').reading.max, 49)
+assert(!scene('386.7').people.includes('danjin'))
+assert.equal(scene('392.1').model.hi, scene('391.1').reading.clock[2][1] + 2400)
+assert.deepEqual(scene('405.2').recheck.shared, scene('392.1').reading.clock[6])
+assert.equal(scene('398.2').reading.clock[2][0], scene('398.2').model.lo + 48)
+assert.equal(scene('400.0').reading.clock[2][0], scene('400.0').model.lo)
+elements.third.onclick()
+assert.equal(elements.results.children.length, 59)
+elements.thirdgain.onclick()
+assert.equal(elements.results.children.length, 11)
+assert(find('12', '11:45', 'Lynch', '4').includes('Ch. 406.1'))
+assert(!find('12', '11:44', 'Lynch', '4').includes('Ch. 406.1'))
+elements.simulate.checked = false
+assert(!find('12', '11:45', 'Lynch', '4').includes('Ch. 406.1'))
+console.log('59 fiches contrôlées, 11 simulations supplémentaires, 48 fenêtres encore larges.')
+
+elements.margin.value = '15'
+elements.sweep.value = '11:45'
+elements.sweep.oninput()
+assert.equal(elements.backward.children.length, 9)
+assert(elements.backward.children.at(-1).textContent.includes('09:42:01 – 10:30:25'))
+elements.sweep.value = '11:00'
+elements.sweep.oninput()
+assert(elements.backward.children.at(-1).textContent.includes('08:57:01 – 10:30:25'))
+assert.equal(scene('400.0').reading.clock[1][1], scene('400.0').model.hi)
+elements.sweep.value = '12:05'
+elements.sweep.oninput()
+assert.equal(elements.backward.children.length, 0)

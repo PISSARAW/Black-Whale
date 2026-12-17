@@ -601,16 +601,16 @@ const pages = {
     ],
   ],
   386.7: [
-    'Tome 37 · fin du ch. 386 · échange entre gardes puis salle d’entraînement de la 1004. Dernier plan avant le retour au dimanche du chapitre 387.',
+    'Tome 37 · p. 123 · 1004. La page précédente se déroule encore en 1014. Les réflexions de Salkov ne sont pas un dialogue avec Danjin.',
     [
-      ['Salkov et Danjin évoquent le réveil de Theta', 41, 0, 1],
-      ['Bilan de l’apprentissage accéléré', 45, 0, 1],
-      ['Ils envisagent l’effet sur le prince', 72, 0, 1],
-      ['Dernier échange sur la réaction de Theta', 39, 0, 1],
-      ['Coupe vers le prince, transition inconnue', 0, 0, 0],
-      ['Tserriednich demande de vérifier le Zetsu', 30, 0, 1],
-      ['Consigne de mesure du délai', 40, 0, 1],
-      ['Réponse et changement de sujet', 19, 0, 1],
+      ['Salkov interroge le prince sur les quatre principes', 12, 0, 1],
+      ['Tserriednich veut accélérer son Zetsu', 16, 0, 1],
+      ['Surprise de Salkov, en pensée', 0, 0, 0],
+      ['Objectif de moins d’une seconde et mesure demandée', 40, 0, 1],
+      ['Consigne pour le futur combat', 10, 0, 1],
+      ['Réflexions de Salkov, sans durée distincte', 0, 0, 0],
+      ['Changement de sujet et réponse de Salkov', 11, 0, 1],
+      ['Remarque finale sur les filles', 8, 0, 1],
     ],
   ],
   387.1: [
@@ -796,14 +796,14 @@ const pages = {
     ],
   ],
   '378.0': [
-    'Tome 36 · ch. 378 · porte 302. Morena demande aux membres d’approcher un à un. Deux contacts sont illustrés. Les 21 autres sont extrapolés si tout le groupe passe à la suite.',
+    'Tome 36 · ch. 378 · porte 302. Morena demande aux membres d’approcher un à un. Deux contacts sont illustrés. Les 20 autres sont extrapolés si tout le groupe passe à la suite.',
     [
       ['Remerciements et décision de Morena', 48, 0, 1],
       ['Présentation du groupe', 11, 0, 1],
       ['Invitation à approcher', 14, 0, 1],
       ['Premier contact et dégagement', 0, 2, 8],
       ['Deuxième contact et dégagement', 0, 2, 8],
-      ['21 contacts supposés à 2–8 s chacun, mise en place comprise', 0, 42, 168],
+      ['20 contacts supposés à 2–8 s chacun, mise en place comprise', 0, 40, 160],
       ['Présentation des règles en encadré, hors dialogue', 0, 0, 0],
       ['Dernières indications et adieux', 21, 0, 1],
     ],
@@ -1181,7 +1181,7 @@ const pages = {
     'Tome 37 · ch. 382 · salle du cours en 1014. Kurapika reconnaît une seconde manifestation. Le lien avec une phase précise du tir demeure hypothétique.',
     [
       ['Kurapika fixe la source supposée et réfléchit', 0, 0.5, 3],
-      ['Il avertit le groupe', 45, 0, 1],
+      ['Pensée intérieure sur la date et l’heure, sans parole audible', 0, 0, 0],
       ['Les participants restent en place, réflexions', 0, 0, 2],
     ],
   ],
@@ -2425,6 +2425,7 @@ export function attachTiming(rows) {
   for (const id of ['398.2', '399.0', '399.1']) {
     const t = rows.get(id).reading
     t.relative = []
+    t.nBounds = []
     for (let i = id === '398.2' ? 2 : 0; i < t.lines.length; i++) {
       const [, , min, max] = t.offsets[i]
       path.push({ t, i, min, max })
@@ -2456,6 +2457,7 @@ export function attachTiming(rows) {
     prefixMax += max
     const hi = Math.min(prefixMax, upper - (fast - prefixMin))
     assert(lo <= hi + 1e-6)
+    t.nBounds[i] = [Math.floor(lo + 1e-6), Math.ceil(hi - 1e-6)]
     t.relative[i] =
       'N + ' + mmss(Math.max(0, Math.floor(lo + 1e-6))) + ' à ' + mmss(Math.ceil(hi - 1e-6))
     t.relativeNote = note
@@ -2535,6 +2537,11 @@ export function attachTiming(rows) {
   shot.title = 'Halkenburg franchit le contrôle puis tire sur Nasubi.'
   rows.get('382.2').title = 'Shikaku fait face à la garde de Halkenburg après l’audience.'
   rows.get('382.3').place = 'Tier 1 - secteur de la 1009 · seuil ou couloir, salon non confirmé'
+  const training = rows.get('386.7')
+  training.title = 'Tserriednich demande à Salkov de chronométrer son Zetsu.'
+  training.people = ['salkov', 'prince-tserriednich']
+  training.place = 'Tier 1 · suite 1004, salle d’entraînement'
+  rows.get('382.6').people = ['kurapika']
   rows.get('382.6').title = 'En 1014, Kurapika reconnaît une deuxième manifestation d’aura.'
   const solo = rows.get('383.0'),
     run = rows.get('383.1')

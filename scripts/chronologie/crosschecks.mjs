@@ -214,7 +214,7 @@ export function crosscheck(rows) {
     ],
     [
       '382.6',
-      'Kurapika interrompt une leçon en cours au moment de la deuxième secousse. Les horaires du premier cours permettent un essai, sans garantir le maintien des mêmes horaires.',
+      'Kurapika perçoit la secousse en présence des élèves. Son intention de noter la date et l’heure est une pensée. Aucune valeur n’est montrée.',
     ],
   ]) {
     mark(id, note, 'Timeline', 382)
@@ -266,7 +266,7 @@ export function crosscheck(rows) {
   )
   mark(
     '386.7',
-    'Danjin représente la 1004 au cours de Nen et parle à Salkov dans une autre pièce. On ne peut pas compter sa présence en classe et sa conversation comme simultanées. Son retour et son éventuelle relève ne sont pas montrés.',
+    'Le retour en 1004 suit une discussion de Furykov et Babimyna en 1014. Aucun des deux ne passe dans la pièce du prince. Le changement de lieu coupe le minutage.',
     386,
     'Timeline',
   )

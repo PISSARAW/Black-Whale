@@ -311,13 +311,8 @@ export function passages(rows) {
   note(
     '402.0',
     null,
-    'L’entretien chez Benjamin doit être terminé avant son appel si les deux scènes sont successives. Déduire au moins deux minutes de visite de 7 h 50 donne une arrivée au plus tard à 7 h 48. Cette borne ne vaut ni pour la première lettre ni pour la fin de la tournée.',
+    'Le chapitre 403 reprend la demande de Kaiser du chapitre 402 du point de vue de Benjamin. La réflexion de 7 h 50 précède la permission d’entrer. Les explications données aux gardes peuvent avoir commencé auparavant.',
   )
-  get('402.0').passage.other = [
-    'Entrée en 1001, sous les hypothèses du parcours',
-    h(6, 45),
-    h(7, 48),
-  ]
   note(
     '404.0',
     null,

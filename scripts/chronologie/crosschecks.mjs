@@ -478,7 +478,7 @@ export function crosscheck(rows) {
   // J11. A tour may span more than an hour, even if an individual stop is short.
   const letters = mark(
     '402.0',
-    'À 6 h, la marque est examinée. L’escorte profite de l’absence de Balsamilco, déjà au tribunal à 6 h 45. La visite à Benjamin précède, dans sa chronologie, l’appel de 7 h 50. À 8 h 50, Fugetsu est revenue. La scène de 8 h en 1004 n’est pas une visite.',
+    'À 6 h, la marque est examinée. L’escorte profite de l’absence de Balsamilco, déjà au tribunal à 6 h 45. Au ch. 403, Benjamin repense à l’appel à 7 h 50, donne ses ordres puis autorise la visite. À 8 h 50, Fugetsu est revenue. La scène de 8 h en 1004 n’est pas une visite.',
     402,
     'Benjamin_Hui_Guo_Rou',
     403,
@@ -488,7 +488,7 @@ export function crosscheck(rows) {
     'Si les échanges suivent sans ellipse, les quelque 1 280 mots précédant le départ représentent déjà 7 à 11 min. Chez Benjamin, la demande d’accès et la remise occupent environ deux à trois minutes de dialogue. Le contrôle des lettres et les trajets restent inconnus.'
   letters.recheck.stops = [
     ['Préparation au Bureau', h(6), h(6) + 59],
-    ['Visite de Benjamin, si Balsamilco a déjà atteint le tribunal', h(6, 45), h(7, 50)],
+    ['Autorisation de Benjamin et remise avant le retour', h(7, 50), h(8, 50)],
     ['Retour déjà effectué, discussion sans Fugetsu', h(8, 50), h(8, 50) + 59],
   ]
   mark(

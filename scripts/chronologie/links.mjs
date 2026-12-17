@@ -215,7 +215,7 @@ export function links(rows) {
   }
   note(
     '402.0',
-    'La visite à Benjamin peut précéder son appel tandis que les autres lettres circulent. L’heure de remise à un destinataire ne date pas le départ de tous les messagers.',
+    'La demande aux gardes peut commencer pendant les ordres de Benjamin. La remise en 1001 ne date pas le départ de Fugetsu pour la tournée.',
   )
   note(
     '404.0',

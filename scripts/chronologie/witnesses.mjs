@@ -198,9 +198,9 @@ export function witnesses(rows) {
   cue(
     '396.0',
     'T. 38, p. 116–119. Le changement de voix déclenche une réaction pendant la représentation. Le rassemblement où Sarasa manque se rapporte à une autre séance et reste exclu de ce temps local.',
-    5,
-    0,
-    7,
+    6,
+    1,
+    8,
   )
   const search = cue(
     '397.0',
@@ -213,9 +213,9 @@ export function witnesses(rows) {
   cue(
     '397.1',
     'T. 38, p. 136–142. La découverte et la discussion au cimetière sont distinctes. Les trois années demandées à Uvo ne concernent ni la durée de la recherche ni celle des funérailles.',
-    2,
-    2,
-    6,
+    5,
+    5,
+    9,
   )
   for (const r of batch) assert(r.witness, r.id)
 

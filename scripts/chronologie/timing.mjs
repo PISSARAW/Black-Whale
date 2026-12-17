@@ -207,8 +207,9 @@ const pages = {
     ],
   ],
   '396.0': [
-    'Tome 38 · p. 118–119 et 124–125 · extraits du doublage puis du rassemblement suivant. La durée du spectacle complet manque.',
+    'Tome 38 · p. 115–120 · reprise annoncée puis extraits du doublage. La durée du spectacle complet manque.',
     [
+      ['Reprise annoncée par Kuroro, question au public incluse', 0, 3, 3],
       ['Présentation des voix', 36, 0, 1],
       ['Réplique doublée', 26, 0, 1],
       ['Réponse des enfants', 43, 0, 1],
@@ -216,15 +217,12 @@ const pages = {
       ['Suite de l’interprétation', 49, 0, 1],
       ['Changement de voix', 45, 0, 1],
       ['Réaction du public', 38, 0, 1],
-      ['Ellipse entre représentations', 0, 0.0, 0.0],
-      ['Les enfants s’installent', 0, 3.0, 12.0],
-      ['Ils remarquent l’absence de Sarasa', 16, 0, 1],
     ],
   ],
   '397.0': [
     'Tome 38 · p. 128–129 et 136–137 · échantillon de la recherche. Les distances et la durée de l’absence de Sarasa sont exclues.',
     [
-      ['Les enfants se concertent', 24, 0, 1],
+      ['Les enfants constatent l’absence de Sarasa et se concertent', 24, 0, 1],
       ['Départ du groupe', 0, 4.0, 18.0],
       ['Recherche hors champ', 0, 0.0, 0.0],
       ['Approche du sac', 0, 2.0, 9.0],
@@ -234,17 +232,17 @@ const pages = {
     ],
   ],
   397.1: [
-    'Tome 38 · p. 136–137 et 144–148 · extraits séparés par des ellipses. Aucun temps de deuil déduit.',
+    'Tome 38 · p. 136–137, 140–141 et 144–148 · extraits séparés par des ellipses. Aucun temps de deuil déduit.',
     [
       ['Découverte déjà comptée en 397.0', 0, 0.0, 0.0],
-      ['Ellipse jusqu’à la discussion', 0, 0.0, 0.0],
+      ['Ellipse jusqu’aux funérailles', 0, 0.0, 0.0],
+      ['Machi s’adresse à la spécialiste', 21, 0, 1],
+      ['Réponse à Machi', 28, 0, 1],
+      ['Ellipse jusqu’à la discussion avec Uvo', 0, 0.0, 0.0],
       ['Chrollo explique son projet', 38, 0, 1],
       ['Réponse près de l’arbre', 25, 0, 1],
       ['Discussion de l’avenir du groupe', 44, 0, 1],
       ['Réactions des futurs membres', 35, 0, 1],
-      ['Changement d’interlocuteurs', 0, 0.0, 0.0],
-      ['Machi s’adresse à la spécialiste', 21, 0, 1],
-      ['Réponse à Machi', 28, 0, 1],
     ],
   ],
 

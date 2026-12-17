@@ -1,0 +1,89 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Whale · Journal de bord</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#142e38;font:16px/1.5 system-ui}main{max-width:1180px;margin:auto;padding:32px 4vw}header{background:#102e39;color:#fff;padding:34px 5vw}header div{max-width:1080px;margin:auto}h1{font:normal clamp(38px,6vw,68px)/1.1 Georgia;margin:12px 0}small,b,a{color:#08685f}header small{color:#8fdbca;letter-spacing:3px}p{max-width:80ch}form,article{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}label,small{font-size:13px;font-weight:600}select,input,button{font:inherit;background:white;border:1px solid #c0ccc9;border-radius:6px;padding:10px;width:100%;color:inherit}button{cursor:pointer;background:#12675d;color:white}form{align-items:end}article{grid-template-columns:185px 1fr 30%;padding:18px 0;border-top:1px solid #ccd5d2}details{grid-column:1/-1;font-size:14px}summary{cursor:pointer;color:#43646d}strong{font-variant-numeric:tabular-nums}em{color:#99401e;font-style:normal}#count{margin:22px 0;font-weight:600}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav button{width:auto;padding:6px 12px;font-size:14px} @media(max-width:720px){article{grid-template-columns:1fr;gap:5px}}
+</style>
+<header><div><small>BLACK WHALE 01　 /　 CH. 359 – 420</small><h1>Journal de bord</h1>Heure locale du navire · Dimanche, jour 1 à midi au départ · Spoilers jusqu’au chapitre 420</div></header>
+<main>
+<p id="coverage"></p><form id="filters">
+<label>Jour<select id="day"><option value="">Tous les jours</option></select></label>
+<label>Minute compatible<input type="time" id="minute"></label>
+<label>Niveau<select id="tier"><option value="">Tous les niveaux</option></select></label>
+<label>Lieu, nom ou chapitre<input type="search" id="query" placeholder="1014, Theta…"></label>
+<label>Précision<select id="precision"><option value="">Toutes</option><option value="3600">Une heure ou moins</option><option value="59">Minute proposée</option><option value="initial">166 scènes de départ</option><option value="pending">Sans relevé parmi les 166</option><option value="clock">Gestes minutés</option><option value="reading">Extraits relus</option><option value="model">Créneaux simulés</option><option value="wide">Plus d’une heure</option><option value="conflict">Désaccords</option><option value="unknown">Heure ouverte</option></select></label>
+<button type="reset">Effacer les filtres</button></form>
+<label><input id="simulate" type="checkbox" style="width:auto"> Utiliser les créneaux simulés pour la recherche par minute</label>
+<p>Les simulations supposent un enchaînement continu, sauf délais indiqués. Le détail distingue les calculs issus des cases relues des scénarios fondés sur les résumés. T marque le début de chaque extrait. Les durées portent sur les actions visibles, parfois regroupées, et les répliques estimées. Les ellipses inconnues sont exclues du cumul. Les relevés dans Livres donnent une durée relative pour le passage lu. Ils ne fixent pas son heure de départ.</p><nav><button data-preset="||Nobunaga">Infiltration</button><button data-preset="7|22:30|384">Cha-R</button><button data-preset="8|21:01|">Récital et tir</button><button data-preset="3|01:27|Fugetsu">Réveil de Fugetsu</button><button data-preset="12|14:15|">Loi martiale</button><button data-preset="||1014">Suite 1014</button></nav>
+<details><summary>Comment lire les résultats et vérifier les sources</summary>
+<p>Chaque ligne représente une scène du catalogue, parfois une autre perspective du même fait. L’ordre suit la borne basse, sans départager les intervalles qui se chevauchent. Une minute compatible indique une possibilité, jamais une présence garantie. Le filtre horaire écarte les scènes sans aucune borne horaire. Une estimation ponctuelle reste fragile même si sa fenêtre affichée est courte.</p>
+<p>Les repères de scène et panoramas viennent du projet. Les relevés détaillés proviennent de la relecture des tomes 34 à 38. Les mentions « fil précédent » renvoient aux contrôles des tomes 34 à 38. Les autres recoupements proviennent de la <a href="https://hunterxhunter.fandom.com/wiki/Timeline">chronologie Hunterpedia</a>. Les chapitres 401 à 420 attendent une vérification directe. Les pièces et les lieux de passage reprennent le catalogue. Le numéro suivant le point identifie la scène du chapitre à partir de zéro, sans rapport avec la page.</p>
+<p>Une borne « dès » ou « jusqu’à » vaut pour le jour proposé uniquement. Les scènes en parallèle peuvent être liées par une annonce, une communication ou une action observée à distance. Le temps de lecture des cases ne mesure pas leur durée.</p></details>
+<div id="count" aria-live="polite"></div><section id="results"></section>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id)
+const readings=data.filter(r=>r.reading)
+el('coverage').textContent=readings.filter(r=>r.initialWide).length+' des 166 scènes initiales ont un relevé · '+readings.length+' scènes relues au total · '+readings.reduce((n,r)=>n+r.reading.lines.length,0)+' relevés de cases ou de groupes de cases · '+data.filter(r=>r.hi-r.lo>3600).length+' scènes dépassent une heure en référence, '+data.filter(r=>(r.model??r).hi-(r.model??r).lo>3600).length+' avec les simulations.'
+const day=el('day'),minute=el('minute'),tier=el('tier'),query=el('query'),precision=el('precision')
+for(let i=1;i<=12;i++)day.add(new Option('Jour '+i,i))
+day.add(new Option('Hors séquence','x'))
+for(const i of ['1','2','3','4','5','—'])tier.add(new Option(i==='—'?'Non attribué':'Tier '+i,i))
+function fmt(n){return [Math.floor(n/3600),Math.floor(n/60)%60,...(n%60?[n%60]:[])].map(v=>String(v).padStart(2,'0')).join(':')}
+function label(r){return r.lo===r.hi?fmt(r.lo):!r.lo&&r.hi===86399?'Heure ouverte':!r.lo?'Jusqu’à '+fmt(r.hi):r.hi===86399?'Dès '+fmt(r.lo):fmt(r.lo)+' – '+fmt(r.hi)}
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function draw(){
+ const [h,m]=minute.value.split(':').map(Number),at=h*3600+m*60,p=precision.value
+ const matches=r=>{
+ const q=norm(query.value)
+ if(norm([r.title,r.place,r.id,...(r.people??[])].join(' ')).includes(q))return true
+ return r.reading?.lines.some((line,i)=>{
+ const span=r.reading.clock?.[i]
+ return norm(line).includes(q)&&(!span||!minute.value||!el('simulate').checked||(span[1]>=at&&span[0]<at+60))
+ })
+ }
+ const selected=data.map(r=>el('simulate').checked&&r.model?{...r,lo:r.model.lo,hi:r.model.hi,original:label(r),basis:'Simulation sous hypothèses'}:r).sort((a,b)=>(a.day??99)-(b.day??99)||a.lo-b.lo).filter(r=>(!day.value||day.value===String(r.day??'x'))&&(!tier.value||(r.tiers??[r.tier]).includes(tier.value))&&(!minute.value||(r.hi-r.lo<86399&&((r.hi>=at&&r.lo<at+60)||(el('simulate').checked&&r.reading?.clock?.some(([lo,hi])=>hi>=at&&lo<at+60)))))&&(!p||(p==='initial'?r.initialWide:p==='pending'?r.initialWide&&!r.reading:p==='clock'?r.reading?.clock:p==='model'?r.model:p==='reading'?r.reading:p==='wide'?r.hi-r.lo>3600:p==='conflict'?r.alternative:p==='unknown'?r.hi-r.lo===86399:r.hi-r.lo<=Number(p)))&&matches(r))
+ el('count').textContent=selected.length+' / '+data.length+' scènes'+(minute.value?' · heures ouvertes exclues':'')
+ el('results').replaceChildren()
+ for(const r of selected){
+ const a=document.createElement('article')
+ function add(parent,tag,s){const e=document.createElement(tag);e.textContent=s;parent.append(e);return e}
+ const t=add(a,'div','');add(t,'strong',(r.day?'J'+r.day+' · ':'')+label(r));add(t,'br','');add(t,'small',r.basis)
+ const title=add(a,'div',r.title);add(title,'br','');add(title,'small','Ch. '+r.id)
+ if(r.reading)add(title,'strong',!r.reading.max?' · Livres · durée inconnue':' · Livres · extrait estimé à '+r.reading.total)
+ if(r.model&&!r.original)add(title,'small',' · Simulation ≈ '+label(r.model))
+ if(r.alternative)add(title,'em',' · Point à vérifier')
+ add(a,'div',r.place.replaceAll(' - ',' · ').replace(/Room /g,'Suite '))
+ const d=add(a,'details','');add(d,'summary','Justification et repères');add(d,'p',r.why)
+ if(r.reading){
+ add(d,'strong',r.reading.source)
+ add(d,'p','Ordre de lecture de droite à gauche. D et G indiquent la page. Débit supposé de 120 à 180 mots par minute. Comptages approximatifs. Pour un geste accompagné de paroles, seule la durée la plus longue compte. T + indique la plage possible du geste entre son début au plus tôt et sa fin au plus tard. « Hors cumul » signale une image ou un délai sans durée ajoutée. Les bornes sont arrondies après le cumul. Sans heure de départ, la durée de cet extrait ne date pas la scène entière.')
+ if(r.reading.relativeNote)add(d,'p',r.reading.relativeNote)
+ if(r.reading.clock)add(d,'p','Les heures précédées de ≈ indiquent les minutes compatibles avec chaque geste sous les hypothèses de la simulation. La recherche inclut ces gestes lorsque la simulation est activée.')
+ r.reading.lines.forEach((line,i)=>{
+ const span=r.reading.clock?.[i]
+ const stamp=n=>fmt(n-n%60)
+ const entry=add(d,'div',(r.reading.relative?.[i]?r.reading.relative[i]+' · ':'')+r.reading.elapsed[i]+' · '+(span?'≈ '+stamp(span[0])+(stamp(span[1])===stamp(span[0])?'':' – '+stamp(span[1]))+' · ':'')+line.replace(/^T \+ [0-9–]+ s · /,'').replace(/ · 0–0 s$/,''))
+ if(span&&el('simulate').checked&&minute.value&&span[1]>=at&&span[0]<at+60)entry.style='background:#fff0bf'
+ })
+ }
+ if(r.model){
+ if(!r.reading)add(d,'p','Simulation fondée sur le résumé du catalogue, sans relevé de cases pour cette scène.')
+ add(d,'strong','Simulation à partir de '+r.model.anchor+(r.model.reverse?' en remontant le temps':'')+' · '+label(r.model))
+ if(r.original)add(d,'p','Fenêtre de référence · '+r.original)
+ for(const line of r.model.steps)add(d,'div',line)
+ }
+ if(r.alternative)add(d,'em',r.alternative)
+ for(const link of r.links??[])add(d,'p',link)
+ if(r.raw)add(d,'p','Fiche d’origine · '+r.raw)
+ if(r.note)add(d,'p',r.note)
+ if(r.certainty)add(d,'p','Certitude du catalogue · '+r.certainty)
+ if(r.people?.length)add(d,'p','Personnages associés · '+r.people.join(', '))
+ el('results').append(a)
+ }}
+el('simulate').onchange=draw
+el('filters').oninput=draw
+el('filters').onsubmit=e=>e.preventDefault()
+el('filters').onreset=()=>{el('simulate').checked=false;queueMicrotask(draw)}
+for(const b of document.querySelectorAll('[data-preset]'))b.onclick=()=>{el('filters').reset();[day.value,minute.value,query.value]=b.dataset.preset.split('|');precision.value='3600';if(!minute.value)precision.value='';draw()}
+draw()
+</script></main></html>

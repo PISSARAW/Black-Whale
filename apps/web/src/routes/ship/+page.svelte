@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import { pushState, replaceState } from '$app/navigation'
+  import { afterNavigate, pushState, replaceState } from '$app/navigation'
   import { tick, untrack } from 'svelte'
   import type { PageData } from './$types'
   import { createShipController } from './shipController.svelte'
@@ -137,6 +137,11 @@
     mapState.filters.beyondLineage = parsed.beyondLineage
     mapState.filters.showUnknownPositions = parsed.showUnknownPositions
     lastSpatialKey = `${parsed.tier || ''}|${parsed.location || ''}`
+  })
+
+  // Reading the initial URL is safe during hydration. Even reordering its
+  // parameters calls replaceState, which needs the mounted SvelteKit root.
+  afterNavigate(() => {
     urlStateReady = true
   })
 

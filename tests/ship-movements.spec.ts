@@ -55,3 +55,25 @@ test('the scene selector reaches both ends of the Magical Worm journey', async (
     await expect(page.locator('.group-badge[aria-label*="' + room + '"]')).toBeVisible()
   }
 })
+
+test('a direct map link can normalize its query after hydration without a page error', async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  // Deliberately put the map options before eventId to trigger URL normalization.
+  await page.goto(
+    '/fr/ship?positions=world&tier=tier-1&eventId=ch-373-camilla-resurrects-after-musse-kills-her',
+  )
+  await page.waitForLoadState('networkidle')
+  await expect(page.locator('.group-badge[aria-label*="1002"]')).toBeVisible()
+  expect(errors).toEqual([])
+  await page.getByRole('button', { name: 'Événement suivant', exact: true }).click()
+  await expect(page.locator('.event-title')).toContainText('Camilla gagne le couloir')
+  expect(Object.fromEntries(new URL(page.url()).searchParams)).toMatchObject({
+    tier: 'tier-1',
+    positions: 'world',
+    moment: 'phase:373.2-0',
+  })
+  expect(errors).toEqual([])
+})

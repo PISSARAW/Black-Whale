@@ -63,7 +63,7 @@
   </div>
   <a href={$link('/ship?eventId=' + active.event.id)} title={active.event.title}>
     <svg class="section" viewBox="0 0 100 48" aria-hidden="true">
-      {#each [1, 2, 3, 4, 5] as n}
+      {#each [1, 2, 3, 4, 5] as n (n)}
         <path
           class:lit={n === deck}
           d={[

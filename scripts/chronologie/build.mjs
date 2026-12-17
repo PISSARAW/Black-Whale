@@ -1,3 +1,4 @@
+import { review12, linkedTimes } from './review12.mjs'
 import { review13 } from './review13.mjs'
 import { review14 } from './review14.mjs'
 import { cuts } from './cuts.mjs'
@@ -506,6 +507,7 @@ mornings(rows)
 cuts(rows)
 review14(rows)
 review13(rows)
+review12(rows)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,
@@ -518,7 +520,7 @@ const out = new URL('../../output/chronologie/', import.meta.url)
 mkdirSync(out, { recursive: true })
 writeFileSync(
   new URL('index.html', out),
-  read('view.html').replace('/*DATA*/', () => JSON.stringify(list).replaceAll('<', '\\u003c')),
+  read('view.html').replace('/*LINKED_TIMES*/', () => linkedTimes.toString()).replace('/*DATA*/', () => JSON.stringify(list).replaceAll('<', '\\u003c')),
 )
 console.log(
   list.length,

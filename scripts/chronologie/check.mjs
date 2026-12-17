@@ -56,9 +56,9 @@ assert.throws(() => propagate(rows, [['b', 'a', 1]]), /impossible/)
 console.log('Filtres, propagation et contradictions vérifiés.')
 assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
-assert.equal(find('', '', '', '', 'model').length, 159)
+assert.equal(find('', '', '', '', 'model').length, 160)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 14)
+assert.equal(find('', '', '', '', 'wide').length, 13)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -166,10 +166,10 @@ for (const [filter, n] of Object.entries({
   sixthgain: 5,
   seventh: 34,
   seventhgain: 2,
-  gained: 106,
+  gained: 107,
   relative: 3,
   eighth: 32,
-  open: 1,
+  open: 0,
   past: 5,
   sync: 31,
   montage: 30,
@@ -183,7 +183,9 @@ for (const [filter, n] of Object.entries({
   royal21: 5,
   batch16: 16,
   gain16: 2,
-  remaining: 14,
+  batch14: 14,
+  gain14: 1,
+  remaining: 13,
 })) {
   for (const simulation of [true, false]) {
     elements.simulate.checked = simulation
@@ -208,12 +210,12 @@ assert(scene('386.3').audit.example < scene('386.5').audit.example)
 assert(scene('420.3').audit.example > scene('419.4').audit.example)
 assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
 elements.reviewLeft.onclick()
-assert.equal(elements.results.children.length, 14)
+assert.equal(elements.results.children.length, 13)
 elements.origin.value = '398.2'
 elements.originTime.value = '11:30'
 elements.originTime.oninput()
 assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
-assert.equal(elements.results.children.length, 14)
+assert.equal(elements.results.children.length, 13)
 assert.equal(scene('398.2').lo, 0)
 const secondPass = reviewed.filter((r) => r.recheck)
 assert.equal(secondPass.length, 70)
@@ -282,7 +284,7 @@ console.log(
 elements.margin.value = '15'
 elements.sweep.value = '11:45'
 elements.sweep.oninput()
-assert.equal(elements.backward.children.length, 9)
+assert.equal(elements.backward.children.length, 12)
 assert(elements.backward.children.at(-1).textContent.includes('09:42:01 – 10:30:25'))
 elements.sweep.value = '11:00'
 elements.sweep.oninput()
@@ -739,7 +741,7 @@ for (const [id, next] of [
 }
 assert.equal(scene('377.0').day, 3)
 assert.equal(scene('377.0').model.day, 4)
-console.log('16 scènes vérifiées, 2 raccords conditionnels, 14 plages restantes.')
+console.log('16 scènes vérifiées, 2 raccords conditionnels avant la passe suivante.')
 const beats = scene('386.1').cuts.beats
 assert.equal(beats[0][1], scene('386.1').model.lo)
 assert.equal(beats.at(-1)[2], scene('386.2').model.hi)
@@ -749,3 +751,44 @@ assert(find('9', '09:56', 'remerciement', '2', 'gain16').includes('Ch. 386.1'))
 assert(!find('9', '09:56', 'Salut', '2', 'gain16').length)
 elements.simulate.checked = false
 assert(!find('9', '09:56', 'remerciement', '2', 'gain16').length)
+elements.batch14.onclick()
+assert.equal(elements.results.children.length, 14)
+elements.gain14.onclick()
+assert.equal(elements.results.children.length, 1)
+const batch14 = catalogue.filter((r) => r.review14)
+assert.equal(batch14.filter((r) => r.reading).length, 9)
+for (const r of batch14) {
+  const v = r.review14
+  assert(
+    v.previous[1] - v.previous[0] > 3600 &&
+      v.source &&
+      v.text.length > 90 &&
+      v.parts.length + v.times.length,
+    r.id,
+  )
+  for (const [label, l, h] of [...v.parts, ...v.times])
+    assert(
+      label && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
+      r.id,
+    )
+}
+elements.sweep.value = '11:45'
+for (const margin of [0, 5, 15, 30]) {
+  elements.margin.value = String(margin)
+  elements.margin.onchange()
+  for (const id of ['405.0', '405.1', '406.0']) {
+    const row = scene(id).review14.times[[0, 5, 15, 30].indexOf(margin)]
+    const output = elements.backward.children.find((p) =>
+      p.textContent.includes(id + ' · '),
+    ).textContent
+    for (const t of row.slice(1))
+      assert(output.includes(new Date(t * 1000).toISOString().slice(11, t % 60 ? 19 : 16)), output)
+    assert.equal(row[2] - row[1] <= 3600, margin <= 5)
+  }
+}
+elements.simulate.checked = true
+assert(find('12', '10:04', 'Beyond', '1', 'gain14').includes('Ch. 412.2'))
+assert(!find('12', '10:05', 'Beyond', '1', 'gain14').length)
+elements.simulate.checked = false
+assert(!find('12', '10:04', 'Beyond', '1', 'gain14').length)
+console.log('14 fiches vérifiées, un raccord conditionnel, 13 plages restantes.')

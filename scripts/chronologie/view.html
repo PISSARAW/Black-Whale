@@ -12,7 +12,7 @@
 <label>Minute compatible<input type="time" id="minute"></label>
 <label>Niveau<select id="tier"><option value="">Tous les niveaux</option></select></label>
 <label>Lieu, nom ou chapitre<input type="search" id="query" placeholder="1014, Theta…"></label>
-<label>Précision<select id="precision"><option value="">Toutes</option><option value="3600">Une heure ou moins</option><option value="59">Minute proposée</option><option value="third">59 scènes réexaminées</option><option value="thirdgain">Créneaux de la dernière passe</option><option value="second">70 recoupements précédents</option><option value="newgain">Créneaux de la passe des 70</option><option value="audit">123 scènes réexaminées</option><option value="bound">Nouveaux repères ≤ 1 h</option><option value="gained">Nouvelles simulations ≤ 1 h</option><option value="relative">Minutage relatif</option><option value="open">Sans raccord chiffré</option><option value="past">Souvenirs hors voyage</option><option value="remaining">Restent au-delà de 1 h</option><option value="initial">166 scènes de départ</option><option value="pending">Sans relevé parmi les 166</option><option value="clock">Gestes minutés</option><option value="reading">Extraits relus</option><option value="model">Créneaux simulés</option><option value="wide">Plus d’une heure</option><option value="conflict">Désaccords</option><option value="unknown">Heure ouverte</option></select></label>
+<label>Précision<select id="precision"><option value="">Toutes</option><option value="3600">Une heure ou moins</option><option value="59">Minute proposée</option><option value="fourth">48 scènes réexaminées</option><option value="fourthgain">Trajets directs du J10</option><option value="third">59 scènes réexaminées</option><option value="thirdgain">Créneaux de la passe des 59</option><option value="second">70 recoupements précédents</option><option value="newgain">Créneaux de la passe des 70</option><option value="audit">123 scènes réexaminées</option><option value="bound">Nouveaux repères ≤ 1 h</option><option value="gained">Nouvelles simulations ≤ 1 h</option><option value="relative">Minutage relatif</option><option value="open">Sans raccord chiffré</option><option value="past">Souvenirs hors voyage</option><option value="remaining">Restent au-delà de 1 h</option><option value="initial">166 scènes de départ</option><option value="pending">Sans relevé parmi les 166</option><option value="clock">Gestes minutés</option><option value="reading">Extraits relus</option><option value="model">Créneaux simulés</option><option value="wide">Plus d’une heure</option><option value="conflict">Désaccords</option><option value="unknown">Heure ouverte</option></select></label>
 <button type="reset">Effacer les filtres</button></form>
 <label><input id="simulate" type="checkbox" style="width:auto"> Utiliser les créneaux simulés pour la recherche par minute</label>
 <details id="lab"><summary>Tester une heure de départ pour les séquences sans horloge</summary>
@@ -25,7 +25,7 @@
 <label>Début possible du contrôle<input type="time" value="11:45" max="11:59" id="sweep"></label>
 <label>Incertitude autour des deux heures<select id="margin"><option value="15">± 15 min</option><option value="30">± 30 min</option><option value="0">Deux heures fixes</option></select></label>
 <div id="backward" aria-live="polite"></div></details>
-<p class="hint">La minute d’exemple illustre un scénario au milieu de la plage. La recherche couvre toutes les minutes compatibles.</p><nav><button id="third" type="button">Les 59 fiches</button><button id="thirdgain" type="button">11 nouvelles simulations</button><button id="reviewAll" type="button">Les 123 fiches</button><button id="second" type="button">Les 70 fiches</button><button id="newgain" type="button">Gains précédents</button><button id="reviewLeft" type="button">Encore sans créneau</button><button data-preset="||Nobunaga">Infiltration</button><button data-preset="7|22:30|384">Cha-R</button><button data-preset="8|21:01|">Récital et tir</button><button data-preset="3|01:27|Fugetsu">Réveil de Fugetsu</button><button data-preset="12|14:15|">Loi martiale</button><button data-preset="||1014">Suite 1014</button></nav>
+<p class="hint">La minute d’exemple illustre un scénario au milieu de la plage. La recherche couvre toutes les minutes compatibles.</p><nav><button id="fourth" type="button">Les 48 fiches</button><button id="fourthgain" type="button">6 simulations du J10</button><button id="third" type="button">Les 59 fiches</button><button id="thirdgain" type="button">11 simulations précédentes</button><button id="reviewAll" type="button">Les 123 fiches</button><button id="second" type="button">Les 70 fiches</button><button id="newgain" type="button">Gains précédents</button><button id="reviewLeft" type="button">Encore sans créneau</button><button data-preset="||Nobunaga">Infiltration</button><button data-preset="7|22:30|384">Cha-R</button><button data-preset="8|21:01|">Récital et tir</button><button data-preset="3|01:27|Fugetsu">Réveil de Fugetsu</button><button data-preset="12|14:15|">Loi martiale</button><button data-preset="||1014">Suite 1014</button></nav>
 <details><summary>Comment lire les résultats et vérifier les sources</summary><p class="hint">La minute d’exemple est le milieu d’une plage compatible, arrondi à la minute inférieure. Elle sert à tester un déroulé possible. Elle n’est pas plus probable que les autres minutes. Les résultats horaires utilisent la plage entière. Deux plages qui se chevauchent ne prouvent pas une présence simultanée.</p>
 <p>Les simulations supposent un enchaînement continu, sauf délais indiqués. Le détail distingue les calculs issus des cases relues des scénarios fondés sur les résumés. T marque le début de chaque extrait. Les durées portent sur les actions visibles, parfois regroupées, et les répliques estimées. Les ellipses inconnues sont exclues du cumul. Les relevés dans Livres donnent une durée relative pour le passage lu. Ils ne fixent pas son heure de départ.</p>
 <p>Chaque ligne représente une scène du catalogue, parfois une autre perspective du même fait. L’ordre suit la borne basse, sans départager les intervalles qui se chevauchent. Une minute compatible indique une possibilité, jamais une présence garantie. Le filtre horaire écarte les scènes sans aucune borne horaire. Une estimation ponctuelle reste fragile même si sa fenêtre affichée est courte.</p>
@@ -86,9 +86,9 @@ function rewind(){
 }
 el('sweep').oninput=el('margin').onchange=rewind
 rewind()
-const third=audit.filter(r=>r.passage)
+const fourth=audit.filter(r=>r.linkup)
 const readings=data.filter(r=>r.reading)
-el('coverage').textContent='Dernière passe · '+third.filter(r=>!wide(r)).length+' des '+third.length+' scènes passent à une heure ou moins sous hypothèses. Huit dépendent du dernier contrôle supposé entre 11 h 45 et midi au J12. Sur les '+audit.length+' scènes réexaminées, '+audit.filter(r=>r.audit.kind==='bound').length+' ont un nouveau créneau d’une heure ou moins par recoupement et '+audit.filter(r=>r.audit.kind==='scenario'&&!wide(r)).length+' autres sous hypothèses. Il en reste '+audit.filter(wide).length+' au-delà d’une heure, dont '+audit.filter(r=>!r.day).length+' souvenirs hors voyage. '+readings.length+' extraits dans Livres, soit '+readings.reduce((n,r)=>n+r.reading.lines.length,0)+' cases ou groupes de cases.'
+el('coverage').textContent='Dernière passe · '+fourth.filter(r=>!wide(r)).length+' des '+fourth.length+' scènes passent à une heure ou moins sous hypothèses. Ces six simulations supposent des trajets directs au J10. La passe couvre 38 extraits de Livres et 10 fiches hors des tomes disponibles. Sur les '+audit.length+' scènes réexaminées, '+audit.filter(r=>r.audit.kind==='bound').length+' ont un nouveau créneau d’une heure ou moins par recoupement et '+audit.filter(r=>r.audit.kind==='scenario'&&!wide(r)).length+' autres sous hypothèses. Il en reste '+audit.filter(wide).length+' au-delà d’une heure, dont '+audit.filter(r=>!r.day).length+' souvenirs hors voyage. '+readings.length+' extraits dans Livres, soit '+readings.reduce((n,r)=>n+r.reading.lines.length,0)+' cases ou groupes de cases.'
 const day=el('day'),minute=el('minute'),tier=el('tier'),query=el('query'),precision=el('precision')
 for(let i=1;i<=12;i++)day.add(new Option('Jour '+i,i))
 day.add(new Option('Hors séquence','x'))
@@ -106,7 +106,7 @@ function draw(){
  return norm(line).includes(q)&&(!span||!minute.value||!el('simulate').checked||(span[1]>=at&&span[0]<at+60))
  })
  }
- const selected=data.map(r=>el('simulate').checked&&r.model?{...r,lo:r.model.lo,hi:r.model.hi,original:label(r),basis:'Simulation sous hypothèses'}:r).sort((a,b)=>(a.day??99)-(b.day??99)||a.lo-b.lo).filter(r=>(!day.value||day.value===String(r.day??'x'))&&(!tier.value||(r.tiers??[r.tier]).includes(tier.value))&&(!minute.value||(r.hi-r.lo<86399&&((r.hi>=at&&r.lo<at+60)||(el('simulate').checked&&r.reading?.clock?.some(([lo,hi])=>hi>=at&&lo<at+60)))))&&(!p||(p==='third'?r.passage:p==='thirdgain'?r.passage&&!wide(r):p==='second'?r.recheck:p==='newgain'?r.recheck&&!r.passage&&!wide(r):p==='audit'?r.audit:p==='remaining'?r.audit&&wide(r):p==='gained'?r.audit?.kind==='scenario'&&!wide(r):['bound','open','relative','past'].includes(p)?r.audit?.kind===p:p==='initial'?r.initialWide:p==='pending'?r.initialWide&&!r.reading:p==='clock'?r.reading?.clock:p==='model'?r.model:p==='reading'?r.reading:p==='wide'?r.hi-r.lo>3600:p==='conflict'?r.alternative:p==='unknown'?r.hi-r.lo===86399:r.hi-r.lo<=Number(p)))&&matches(r))
+ const selected=data.map(r=>el('simulate').checked&&r.model?{...r,lo:r.model.lo,hi:r.model.hi,original:label(r),basis:'Simulation sous hypothèses'}:r).sort((a,b)=>(a.day??99)-(b.day??99)||a.lo-b.lo).filter(r=>(!day.value||day.value===String(r.day??'x'))&&(!tier.value||(r.tiers??[r.tier]).includes(tier.value))&&(!minute.value||(r.hi-r.lo<86399&&((r.hi>=at&&r.lo<at+60)||(el('simulate').checked&&r.reading?.clock?.some(([lo,hi])=>hi>=at&&lo<at+60)))))&&(!p||(p==='fourth'?r.linkup:p==='fourthgain'?r.linkup&&!wide(r):p==='third'?r.passage:p==='thirdgain'?r.passage&&!r.linkup&&!wide(r):p==='second'?r.recheck:p==='newgain'?r.recheck&&!r.passage&&!wide(r):p==='audit'?r.audit:p==='remaining'?r.audit&&wide(r):p==='gained'?r.audit?.kind==='scenario'&&!wide(r):['bound','open','relative','past'].includes(p)?r.audit?.kind===p:p==='initial'?r.initialWide:p==='pending'?r.initialWide&&!r.reading:p==='clock'?r.reading?.clock:p==='model'?r.model:p==='reading'?r.reading:p==='wide'?r.hi-r.lo>3600:p==='conflict'?r.alternative:p==='unknown'?r.hi-r.lo===86399:r.hi-r.lo<=Number(p)))&&matches(r))
  el('count').textContent=selected.length+' / '+data.length+' scènes'+(minute.value?' · heures ouvertes exclues':'')
  el('results').replaceChildren()
  for(const r of selected){
@@ -126,6 +126,14 @@ function draw(){
  if(r.alternative)add(title,'em',' · Point à vérifier')
  add(a,'div',r.place.replaceAll(' - ',' · ').replace(/Room /g,'Suite '))
  const d=add(a,'details','');add(d,'summary','Justification et repères');add(d,'p',r.why)
+ if(r.linkup){
+ const v=r.linkup,b=add(d,'div','')
+ b.className='audit'
+ add(b,'strong',r.reading?'Passe des 48 · Livres · tome '+r.passage.pages:'Passe des 48 · recoupement indirect hors des tomes disponibles')
+ add(b,'p',v.text)
+ if(v.segment)add(b,'p','Attente devant la cloison uniquement · '+fmt(v.segment[0])+' – '+fmt(v.segment[1])+' si le raccord avec 398.0 est continu et si le dernier contrôle commence à 11 h 45.')
+ if(r.model)add(b,'p','Avant la passe des 48 · '+label({lo:v.previous[0],hi:v.previous[1]}))
+ }
  if(r.passage){
  const v=r.passage,b=add(d,'div','')
  b.className='audit'
@@ -138,7 +146,7 @@ function draw(){
  const link=add(b,'a','Hunterpedia · ordre proposé pour le J12')
  link.href='https://hunterxhunter.fandom.com/wiki/Timeline'
  }
- if(r.model)add(b,'p','Avant cette passe · '+label({lo:v.previous[0],hi:v.previous[1]}))
+ if(r.model)add(b,'p','Avant la passe des 59 · '+label({lo:v.previous[0],hi:v.previous[1]}))
  }
  const rec=r.recheck??r.supplement
  if(rec){
@@ -213,7 +221,7 @@ function draw(){
  }}
 function showAudit(value){day.value=minute.value=tier.value=query.value='';precision.value=value;el('simulate').checked=true;draw()}
 el('reviewAll').onclick=()=>showAudit('audit')
-for(const id of ['third','thirdgain','second','newgain'])el(id).onclick=()=>showAudit(id)
+for(const id of ['fourth','fourthgain','third','thirdgain','second','newgain'])el(id).onclick=()=>showAudit(id)
 el('reviewLeft').onclick=()=>showAudit('remaining')
 el('simulate').onchange=draw
 el('filters').oninput=draw

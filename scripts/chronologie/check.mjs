@@ -58,7 +58,7 @@ assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
 assert.equal(find('', '', '', '', 'model').length, 145)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 48)
+assert.equal(find('', '', '', '', 'wide').length, 42)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -158,11 +158,13 @@ for (const [filter, n] of Object.entries({
   newgain: 11,
   third: 59,
   thirdgain: 11,
-  gained: 72,
+  fourth: 48,
+  fourthgain: 6,
+  gained: 78,
   relative: 7,
   open: 11,
   past: 5,
-  remaining: 48,
+  remaining: 42,
 })) {
   for (const simulation of [true, false]) {
     elements.simulate.checked = simulation
@@ -187,12 +189,12 @@ assert(scene('386.3').audit.example < scene('386.5').audit.example)
 assert(scene('420.3').audit.example > scene('419.4').audit.example)
 assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
 elements.reviewLeft.onclick()
-assert.equal(elements.results.children.length, 48)
+assert.equal(elements.results.children.length, 42)
 elements.origin.value = '398.2'
 elements.originTime.value = '11:30'
 elements.originTime.oninput()
 assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
-assert.equal(elements.results.children.length, 48)
+assert.equal(elements.results.children.length, 42)
 assert.equal(scene('398.2').lo, 0)
 const secondPass = reviewed.filter((r) => r.recheck)
 assert.equal(secondPass.length, 70)
@@ -224,7 +226,7 @@ for (const r of secondPass) {
   const difference = r.audit.example - (r.passage?.nExample ?? scene(offset.origin).audit.example)
   assert(offset.lo <= difference && difference <= offset.hi, r.id)
 }
-assert.equal(scene('400.3').model.lo, 13 * 3600 + 30 * 60 - 110)
+assert.equal(scene('400.3').linkup.previous[0], 13 * 3600 + 30 * 60 - 110)
 assert.equal(scene('400.3').model.lo - scene('400.2').model.lo, scene('400.2').reading.max + 600)
 
 const third = secondPass.filter((r) => r.passage)
@@ -242,7 +244,7 @@ assert.equal(scene('378.0').reading.max, 223)
 assert.equal(scene('382.6').reading.max, 5)
 assert.equal(scene('386.7').reading.max, 49)
 assert(!scene('386.7').people.includes('danjin'))
-assert.equal(scene('392.1').model.hi, scene('391.1').reading.clock[2][1] + 2400)
+assert.equal(scene('392.1').model.hi, scene('391.1').reading.clock[2][1] + 2400 - 1610)
 assert.deepEqual(scene('405.2').recheck.shared, scene('392.1').reading.clock[6])
 assert.equal(scene('398.2').reading.clock[2][0], scene('398.2').model.lo + 48)
 assert.equal(scene('400.0').reading.clock[2][0], scene('400.0').model.lo)
@@ -254,7 +256,9 @@ assert(find('12', '11:45', 'Lynch', '4').includes('Ch. 406.1'))
 assert(!find('12', '11:44', 'Lynch', '4').includes('Ch. 406.1'))
 elements.simulate.checked = false
 assert(!find('12', '11:45', 'Lynch', '4').includes('Ch. 406.1'))
-console.log('59 fiches contrôlées, 11 simulations supplémentaires, 48 fenêtres encore larges.')
+console.log(
+  '59 fiches contrôlées, 11 simulations supplémentaires, 48 fenêtres avant la passe suivante.',
+)
 
 elements.margin.value = '15'
 elements.sweep.value = '11:45'
@@ -268,3 +272,22 @@ assert.equal(scene('400.0').reading.clock[1][1], scene('400.0').model.hi)
 elements.sweep.value = '12:05'
 elements.sweep.oninput()
 assert.equal(elements.backward.children.length, 0)
+
+const fourth = third.filter((r) => r.linkup)
+assert.equal(fourth.length, 48)
+assert.equal(fourth.filter((r) => r.reading).length, 38)
+for (const r of fourth) {
+  const [lo, hi] = r.linkup.previous,
+    m = r.model ?? r
+  assert(hi - lo > 3600 && lo <= m.lo && m.hi <= hi && r.linkup.text.length > 60, r.id)
+  if (m.hi - m.lo <= 3600) assert(r.day === 10 && r.audit.example != null, r.id)
+}
+assert.deepEqual(Array.from(scene('395.0').linkup.segment), [33514, 36592])
+assert.equal(scene('394.0').audit.offset.hi, 314)
+assert.equal(scene('394.1').audit.offset.lo, 177)
+assert.equal(scene('400.3').model.hi, 50461)
+elements.fourth.onclick()
+assert.equal(elements.results.children.length, 48)
+elements.fourthgain.onclick()
+assert.equal(elements.results.children.length, 6)
+console.log('48 fiches vérifiées, 6 simulations supplémentaires et 42 fenêtres encore larges.')

@@ -281,21 +281,7 @@ export function passages(rows) {
     '38 · 72–73',
     'Le contact à la porte et l’arrivée de Tassi sont les deux faces du même passage. La manipulation du corps et l’annonce aux autres viennent après le coup. Ne pas les ajouter au délai de disparition.',
   )
-  // The intervals below are one-sided. No upper bound on the loss of consciousness.
-  const wake = time('392.1').lo + get('392.1').reading.min
-  const meet = Math.max(
-    time('391.0').lo + get('391.0').reading.min,
-    wake + get('393.1').audit.offset.lo,
-  )
-  const join = get('393.3').reading.offsets[5]
-  const patrol = meet + get('393.1').reading.min - Math.ceil(join[1] + join[3])
-  for (const [id, lo] of [
-    ['393.0', wake],
-    ['393.1', meet],
-    ['393.3', patrol],
-    ['394.0', patrol + get('394.0').audit.offset.lo],
-    ['394.1', patrol + get('394.1').audit.offset.lo],
-  ]) {
+  for (const [id, lo] of afterSignal(rows)) {
     model(
       id,
       lo,
@@ -524,4 +510,24 @@ export function passages(rows) {
     assert(r.passage, r.id)
     if (r.model && r.model.hi - r.model.lo > 3600) delete r.audit.example
   }
+}
+
+export function afterSignal(rows) {
+  const get = (id) => rows.get(id),
+    time = (id) => get(id).model ?? get(id)
+  // The intervals below are one-sided. No upper bound on the loss of consciousness.
+  const wake = time('392.1').lo + get('392.1').reading.min
+  const meet = Math.max(
+    time('391.0').lo + get('391.0').reading.min,
+    wake + get('393.1').audit.offset.lo,
+  )
+  const join = get('393.3').reading.offsets[5]
+  const patrol = meet + get('393.1').reading.min - Math.ceil(join[1] + join[3])
+  return [
+    ['393.0', wake],
+    ['393.1', meet],
+    ['393.3', patrol],
+    ['394.0', patrol + get('394.0').audit.offset.lo],
+    ['394.1', patrol + get('394.1').audit.offset.lo],
+  ]
 }

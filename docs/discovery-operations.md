@@ -410,3 +410,16 @@ and on the referring page before counting a backlink.
 For the Arabic tour, use the [sharing guide and manual review log](arabic-community-links.md).
 Document referrals also recognise Telegram, X, Discord, Facebook, Instagram and
 YouTube short links. Filter the destination path for `/ar/` and check the response status.
+
+### Reading acquisition and returns
+
+Use Umami pageviews for traffic. Filter section_enter on source for document
+landings by section and locale. Internal navigation in the same document has
+no source. The hostname allowlist is approximate. Unknown includes direct
+visits and suppressed referrers. No campaign strings are collected.
+
+For each UTC day, divide events with gap 1d, 2-7d, 8-30d or 31d+ by those
+events plus first. Exclude same_day and missing gaps. This estimates the
+share of returning browsers, not cohort retention or unique people. Only the
+last UTC day is stored locally (ebw.visit.utcDay) after analytics gating.
+Clearing storage, concurrent tabs and blocked requests can skew counts.

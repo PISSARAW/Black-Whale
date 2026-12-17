@@ -25,7 +25,10 @@
   {#each entrances as entry (entry.href)}
     <a href={entry.href.startsWith('/') ? $link(entry.href) : entry.href}>
       <MangaIcon name={entry.icon} size="1.25rem" />
-      <span>{entry[$locale]}</span>
+      <span>
+        {entry[$locale]}
+        {#if entry.href === '/recap'}<small>Road to 421</small>{/if}
+      </span>
       <MangaIcon name="arrowUpRight" />
     </a>
   {/each}
@@ -43,7 +46,8 @@
 
   a {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    overflow-wrap: anywhere;
     align-items: center;
     gap: 0.6rem;
     min-height: 64px;
@@ -51,6 +55,11 @@
     color: inherit;
     font-size: 0.9rem;
     text-decoration: none;
+  }
+
+  small {
+    display: block;
+    color: var(--accent-gold-bright);
   }
 
   a:hover,

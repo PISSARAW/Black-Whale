@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Road from './Road.svelte'
   import Seo from '$lib/components/Seo.svelte'
   import { link, locale } from '$lib/i18n'
   import { readingCopy } from '$lib/reading/copy'
@@ -24,6 +25,8 @@
     <p>{copy.intro}</p>
   </header>
 
+  <Road road={data.road} />
+
   <nav class="story-links" aria-label={copy.stories}>
     {#each data.stories as story (story.id)}
       <a href={$link(story.href)} aria-current={story.id === data.active ? 'page' : undefined}>
@@ -47,8 +50,11 @@
           <select
             id="reading-chapter"
             name="chapter"
-            value={Math.max(data.first - 1, data.chapter)}
+            value={data.chapter}
           >
+            {#if data.chapter < data.first - 1}
+              <option value={data.chapter}>{copy.chapterName} {data.chapter}</option>
+            {/if}
             <option value={data.first - 1}>{copy.before(data.first)}</option>
             {#each data.options as chapter (chapter)}
               <option value={chapter}>{copy.chapterName} {chapter}</option>
@@ -146,7 +152,7 @@
       {#if recap.filmHref}<a href={$link(recap.filmHref)}>{copy.film}</a>{/if}
       {#if recap.gameHref}<a href={$link(recap.gameHref)}>{copy.game}</a>{/if}
     </footer>
-  {:else}
+  {:else if data.options.length}
     <p>{copy.empty(data.first)}</p>
   {/if}
 </div>
@@ -154,6 +160,7 @@
 <style>
   .recap-page {
     max-width: 62rem;
+    overflow-wrap: anywhere;
     margin-inline: auto;
     padding: clamp(1.25rem, 5vw, 4rem);
     color: var(--ink);
@@ -165,6 +172,9 @@
   }
 
   .story-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding-block: 0.45rem;
   }
 
@@ -225,6 +235,7 @@
 
   select,
   button {
+    max-width: 100%;
     background: var(--surface-void);
     color: inherit;
     border: 1px solid var(--line-default);

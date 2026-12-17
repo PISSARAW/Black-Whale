@@ -1,4 +1,5 @@
 import { assignReferenceTimes } from './assign-reference-times.mjs'
+import { replay61 } from './replay61.mjs'
 import { nextChapters } from './next-chapters.mjs'
 import { fourth12 } from './fourth12.mjs'
 import { third12 } from './third12.mjs'
@@ -269,6 +270,7 @@ second12(rows)
 third12(rows)
 fourth12(rows)
 nextChapters(rows, edges)
+replay61(rows)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,

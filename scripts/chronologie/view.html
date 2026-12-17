@@ -206,6 +206,8 @@
           <option value="">Toutes</option>
           <option value="3600">Une heure ou moins</option>
           <option value="59">Minute proposée</option>
+          <option value="replay61">61 horaires croisés</option>
+          <option value="narrow61">Créneaux resserrés</option>
           <option value="next420">Chapitres 407 à 420</option>
           <option value="game410">Négociation de Borksen</option>
           <option value="batch12">12 scènes réexaminées</option>
@@ -354,7 +356,9 @@
       les minutes compatibles.
     </p>
     <nav>
-      <button id="next420" type="button">Chapitres 407 à 420</button
+      <button id="replay61" type="button">61 horaires croisés</button
+      ><button id="narrow61" type="button">Créneaux resserrés</button
+      ><button id="next420" type="button">Chapitres 407 à 420</button
       ><button id="game410" type="button">Négociation de Borksen</button
       ><button id="batch12" type="button">Les 12 scènes</button
       ><button id="batch13" type="button">Les 13 scènes</button
@@ -570,8 +574,11 @@
        })
        }
        const atVisit=r=>{const v=visitFor(r);return v&&v.terms.some(term=>term.includes(norm(query.value)))&&v.hi>=at&&v.lo<at+60}
-       const selected=data.map(r=>el('simulate').checked&&r.sequence?.action?{...r,...r.sequence.action,basis:'Simulation · remise des cartes'}:el('simulate').checked&&r.model?{...r,day:r.model.day??r.day,lo:r.model.lo,hi:r.model.hi,original:(r.model.day?'J'+r.day+' · ':'')+label(r),basis:'Simulation sous hypothèses'}:r).sort((a,b)=>(a.day??99)-(b.day??99)||a.lo-b.lo).filter(r=>(!day.value||day.value===String(r.day??'x'))&&(!tier.value||(r.tiers??[r.tier]).includes(tier.value))&&(!minute.value||(r.hi-r.lo<86399&&((r.hi>=at&&r.lo<at+60)||(el('simulate').checked&&atVisit(r))||(el('simulate').checked&&(r.cuts?.beats?.some(([,l,h])=>h>=at&&l<at+60)))||(el('simulate').checked&&r.reading?.clock?.some(([lo,hi])=>hi>=at&&lo<at+60)))))&&(!p||(p==='next420'?r.sequence:p==='game410'?r.sequence?.game:p==='batch12'?r.review12:p==='batch13'?r.review13:p==='gain13'?r.review13&&!wide(r):p==='batch14'?r.review14:p==='gain14'?r.review14&&!r.review13&&!wide(r):p==='batch16'?r.cuts:p==='gain16'?r.cuts&&!r.review14&&!wide(r):p==='batch21'?r.morning:p==='royal21'?r.morning&&!r.cuts&&!wide(r):p==='batch23'?r.branch:p==='split23'?r.branch&&!r.morning&&!wide(r):p==='routes26'?r.routeCheck:p==='routesgain'?r.routeCheck&&!r.branch&&!r.morning&&!wide(r):p==='overlap'?r.overlap:p==='montage'?r.montage:p==='montagegain'?r.montage&&!r.overlap&&!wide(r):p==='sync'?r.sync:p==='eighth'?r.interval:p==='seventh'?r.witness:p==='seventhgain'?r.witness&&!r.interval&&!wide(r):p==='sixth'?r.follow:p==='sixthgain'?r.follow&&!r.witness&&!r.interval&&!wide(r):p==='fifth'?r.connection:p==='fifthgain'?r.connection&&!r.follow&&!wide(r):p==='fourth'?r.linkup:p==='fourthgain'?r.linkup&&!r.connection&&!wide(r):p==='third'?r.passage:p==='thirdgain'?r.passage&&!r.linkup&&!wide(r):p==='second'?r.recheck:p==='newgain'?r.recheck&&!r.passage&&!wide(r):p==='audit'?r.audit:p==='remaining'?r.audit&&wide(r):p==='gained'?r.audit?.kind==='scenario'&&!wide(r):['bound','open','relative','past'].includes(p)?r.audit?.kind===p:p==='initial'?r.initialWide:p==='pending'?r.initialWide&&!r.reading:p==='clock'?r.reading?.clock:p==='model'?r.model:p==='reading'?r.reading:p==='wide'?r.hi-r.lo>3600:p==='conflict'?r.alternative:p==='unknown'?r.hi-r.lo===86399:r.hi-r.lo<=Number(p)))&&matches(r))
+       const crossing=el('simulate').checked&&(p==='replay61'||p==='narrow61')
+       const narrower=x=>x.hi-x.lo<x.previous[1]-x.previous[0]
+       const selected=data.map(r=>crossing&&r.replay?{...r,lo:r.replay.lo,hi:r.replay.hi,original:label(r),basis:'Recoupement sous hypothèses'}:el('simulate').checked&&r.sequence?.action?{...r,...r.sequence.action,basis:'Simulation · remise des cartes'}:el('simulate').checked&&r.model?{...r,day:r.model.day??r.day,lo:r.model.lo,hi:r.model.hi,original:(r.model.day?'J'+r.day+' · ':'')+label(r),basis:'Simulation sous hypothèses'}:r).sort((a,b)=>(a.day??99)-(b.day??99)||a.lo-b.lo).filter(r=>(!day.value||day.value===String(r.day??'x'))&&(!tier.value||(r.tiers??[r.tier]).includes(tier.value))&&(!minute.value||(r.hi-r.lo<86399&&((r.hi>=at&&r.lo<at+60)||(el('simulate').checked&&atVisit(r))||(el('simulate').checked&&(r.cuts?.beats?.some(([,l,h])=>h>=at&&l<at+60)))||(el('simulate').checked&&r.reading?.clock?.some(([lo,hi])=>hi>=at&&lo<at+60)))))&&(!p||(p==='replay61'?r.replay:p==='narrow61'?r.replay&&narrower(r.replay):p==='next420'?r.sequence:p==='game410'?r.sequence?.game:p==='batch12'?r.review12:p==='batch13'?r.review13:p==='gain13'?r.review13&&!wide(r):p==='batch14'?r.review14:p==='gain14'?r.review14&&!r.review13&&!wide(r):p==='batch16'?r.cuts:p==='gain16'?r.cuts&&!r.review14&&!wide(r):p==='batch21'?r.morning:p==='royal21'?r.morning&&!r.cuts&&!wide(r):p==='batch23'?r.branch:p==='split23'?r.branch&&!r.morning&&!wide(r):p==='routes26'?r.routeCheck:p==='routesgain'?r.routeCheck&&!r.branch&&!r.morning&&!wide(r):p==='overlap'?r.overlap:p==='montage'?r.montage:p==='montagegain'?r.montage&&!r.overlap&&!wide(r):p==='sync'?r.sync:p==='eighth'?r.interval:p==='seventh'?r.witness:p==='seventhgain'?r.witness&&!r.interval&&!wide(r):p==='sixth'?r.follow:p==='sixthgain'?r.follow&&!r.witness&&!r.interval&&!wide(r):p==='fifth'?r.connection:p==='fifthgain'?r.connection&&!r.follow&&!wide(r):p==='fourth'?r.linkup:p==='fourthgain'?r.linkup&&!r.connection&&!wide(r):p==='third'?r.passage:p==='thirdgain'?r.passage&&!r.linkup&&!wide(r):p==='second'?r.recheck:p==='newgain'?r.recheck&&!r.passage&&!wide(r):p==='audit'?r.audit:p==='remaining'?r.audit&&wide(r):p==='gained'?r.audit?.kind==='scenario'&&!wide(r):['bound','open','relative','past'].includes(p)?r.audit?.kind===p:p==='initial'?r.initialWide:p==='pending'?r.initialWide&&!r.reading:p==='clock'?r.reading?.clock:p==='model'?r.model:p==='reading'?r.reading:p==='wide'?r.hi-r.lo>3600:p==='conflict'?r.alternative:p==='unknown'?r.hi-r.lo===86399:r.hi-r.lo<=Number(p)))&&matches(r))
        el('count').textContent=selected.length+' / '+data.length+' scènes'+(minute.value?' · heures ouvertes exclues':'')
+       if(crossing)el('count').textContent+=' · Exemple au milieu des intervalles compatibles, à 2–3 mots/s. La recherche couvre tout le créneau.'
        el('results').replaceChildren()
        for(const r of selected){
        const a=document.createElement('article')
@@ -585,8 +592,9 @@
        const x=r.audit
        add(title,'small',kinds[x.kind]).className='pill'
        if(x.offset)add(t,'small',localLabel(x.offset)).className='pill'
-       if(x.example!=null&&x.kind==='scenario'&&r.original)add(t,'small','Exemple · '+stampMinute(x.example)).className='pill'
+       if(!crossing&&x.example!=null&&x.kind==='scenario'&&r.original)add(t,'small','Exemple · '+stampMinute(x.example)).className='pill'
        }
+       if(crossing&&r.replay)add(t,'small','Exemple · '+stampMinute(r.replay.example)).className='pill'
        if(r.alternative)add(title,'em',' · Point à vérifier')
        add(a,'div',r.place.replaceAll(' - ',' · ').replace(/Room /g,'Suite '))
        const d=add(a,'details','');add(d,'summary','Justification et repères');add(d,'p',r.why)
@@ -594,6 +602,11 @@
        const b=add(d,'div','')
        b.className='audit'
        add(b,'strong','Recoupement · chapitre '+r.id.split('.')[0])
+       if(r.replay){
+       const x=r.replay,[l,h]=x.previous
+       add(b,'p',x.note)
+       add(b,'p','Scénario commun · '+stampMinute(x.example)+' · intervalle compatible de '+fmt(x.lo)+' à '+fmt(x.hi)+'. '+(narrower(x)?'Ancien intervalle de '+fmt(l)+' à '+fmt(h)+'.':r.id==='414.1'?'Le cartouche situe le début de la séquence.':''))
+       }
        add(b,'p',r.sequence.text)
        if(r.sequence.action)add(b,'p','Début de la séquence à 13 h 50 · remise simulée de '+fmt(r.sequence.action.lo)+' à '+fmt(r.sequence.action.hi))
        const link=add(b,'a','Traduction anglaise non officielle · VoraciousDrake')
@@ -883,7 +896,7 @@
        }}
       function showAudit(value){day.value=minute.value=tier.value=query.value='';precision.value=value;el('simulate').checked=true;draw()}
       el('reviewAll').onclick=()=>showAudit('audit')
-      for(const id of ['next420','game410','batch12','batch13','gain13','batch14','gain14','batch16','gain16','batch21','royal21','batch23','split23','routes26','routesgain','overlap','montage','montagegain','sync','eighth','seventh','seventhgain','sixth','sixthgain','fifth','fifthgain','fourth','fourthgain','third','thirdgain','second','newgain'])el(id).onclick=()=>showAudit(id)
+      for(const id of ['replay61','narrow61','next420','game410','batch12','batch13','gain13','batch14','gain14','batch16','gain16','batch21','royal21','batch23','split23','routes26','routesgain','overlap','montage','montagegain','sync','eighth','seventh','seventhgain','sixth','sixthgain','fifth','fifthgain','fourth','fourthgain','third','thirdgain','second','newgain'])el(id).onclick=()=>showAudit(id)
       el('reviewLeft').onclick=()=>showAudit('remaining')
       el('simulate').onchange=draw
       el('filters').oninput=draw

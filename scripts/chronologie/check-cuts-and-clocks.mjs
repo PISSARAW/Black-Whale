@@ -1,3 +1,4 @@
+import { replayEdges } from './replay61.mjs'
 export function checkCutsAndClocks({ scene, assert, elements, find, catalogue }) {
   for (const [id, next] of [
     ['377.0', '377.1'],
@@ -296,4 +297,33 @@ export function checkCutsAndClocks({ scene, assert, elements, find, catalogue })
   assert(!find('12', '14:14', { query: '', tier: '', precision: 'next420' }).includes('Ch. 409.0'))
   assert(scene('409.0').links.some((l) => l.includes('409.1 → 409.0')))
   console.log('61 scènes des chapitres 407 à 420, négociation et simultanéité du tir vérifiées.')
+
+  elements.replay61.onclick()
+  assert.equal(elements.results.children.length, 61)
+  for (const r of next) {
+    const { lo, hi, example, note, previous } = r.replay
+    assert(note.length > 50 && lo <= example && example <= hi, r.id)
+    if (r.id !== '414.1') assert(previous[0] <= lo && hi <= previous[1], r.id)
+  }
+  for (const [a, b, low, high = Infinity] of replayEdges) {
+    for (const key of ['lo', 'example', 'hi']) {
+      const delay = scene(b).replay[key] - scene(a).replay[key]
+      assert(delay >= low && delay <= high, [a, b, key, delay].join(' '))
+    }
+  }
+  elements.narrow61.onclick()
+  assert.equal(elements.results.children.length, 23)
+  assert.equal(scene('411.3').replay.hi, 32400 - 64 - 60)
+  assert.equal(scene('417.3').replay.hi + 86, scene('417.1').replay.hi)
+  assert.equal(scene('418.0').replay.hi, 51290)
+  assert.equal(scene('420.3').replay.hi, 54774)
+  for (const id of ['416.3', '418.1']) {
+    assert(find('12', '14:25', { precision: 'replay61' }).includes('Ch. ' + id))
+    assert(!find('12', '14:26', { precision: 'replay61' }).includes('Ch. ' + id))
+  }
+  assert(find('12', '15:12', { precision: 'replay61' }).includes('Ch. 420.3'))
+  assert(!find('12', '15:13', { precision: 'replay61' }).includes('Ch. 420.3'))
+  elements.simulate.checked = false
+  assert(find('12', '14:26', { precision: 'replay61' }).includes('Ch. 416.3'))
+  console.log('61 horaires croisés, 23 fenêtres réduites et exemples compatibles.')
 }

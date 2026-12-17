@@ -58,7 +58,7 @@ assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
 assert.equal(find('', '', '', '', 'model').length, 147)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 34)
+assert.equal(find('', '', '', '', 'wide').length, 32)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -164,11 +164,13 @@ for (const [filter, n] of Object.entries({
   fifthgain: 3,
   sixth: 39,
   sixthgain: 5,
-  gained: 86,
+  seventh: 34,
+  seventhgain: 2,
+  gained: 88,
   relative: 5,
   open: 11,
   past: 5,
-  remaining: 34,
+  remaining: 32,
 })) {
   for (const simulation of [true, false]) {
     elements.simulate.checked = simulation
@@ -193,12 +195,12 @@ assert(scene('386.3').audit.example < scene('386.5').audit.example)
 assert(scene('420.3').audit.example > scene('419.4').audit.example)
 assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
 elements.reviewLeft.onclick()
-assert.equal(elements.results.children.length, 34)
+assert.equal(elements.results.children.length, 32)
 elements.origin.value = '398.2'
 elements.originTime.value = '11:30'
 elements.originTime.oninput()
 assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
-assert.equal(elements.results.children.length, 34)
+assert.equal(elements.results.children.length, 32)
 assert.equal(scene('398.2').lo, 0)
 const secondPass = reviewed.filter((r) => r.recheck)
 assert.equal(secondPass.length, 70)
@@ -335,7 +337,7 @@ for (const r of sixth) {
   const [lo, hi] = r.follow.previous,
     m = r.model ?? r
   assert(hi - lo > 3600 && lo <= m.lo && m.hi <= hi && r.follow.text.length > 60, r.id)
-  assert.equal(!!r.follow.extra, m.hi - m.lo <= 3600, r.id)
+  assert.equal(!!r.follow.extra, !r.witness && m.hi - m.lo <= 3600, r.id)
 }
 elements.sixth.onclick()
 assert.equal(elements.results.children.length, 39)
@@ -343,7 +345,7 @@ elements.sixthgain.onclick()
 assert.equal(elements.results.children.length, 5)
 assert.equal(scene('393.0').model.hi + scene('393.0').reading.min, scene('393.1').follow.cash[1])
 assert.equal(scene('393.1').model.lo + 111 + 60, scene('393.3').follow.join[0])
-assert.equal(scene('394.1').model.hi + 10, scene('393.2').model.hi)
+assert.equal(scene('394.1').model.hi + 10, scene('393.2').witness.previous[1])
 assert.equal(scene('393.2').model.hi - scene('392.2').model.hi, 81)
 for (const delay of ['0', '10', '30', 'open']) {
   elements.delay.value = delay
@@ -355,3 +357,34 @@ for (const delay of ['0', '10', '30', 'open']) {
   )
 }
 console.log('39 fiches contrôlées, 5 simulations liées au J10 et 34 plages encore larges.')
+
+const seventh = sixth.filter((r) => r.witness)
+assert.equal(seventh.length, 34)
+assert.equal(seventh.filter((r) => r.witness.cue).length, 27)
+for (const r of seventh) {
+  const [lo, hi] = r.witness.previous,
+    m = r.model ?? r
+  assert(hi - lo > 3600 && lo <= m.lo && m.hi <= hi && r.witness.text.length > 60, r.id)
+  assert.equal(!!r.witness.strike, m.hi - m.lo <= 3600, r.id)
+  const cue = r.witness.cue
+  if (!cue) continue
+  assert(
+    cue.lines.some(([name, l, u]) => name === cue.title && l === 0 && u === 0),
+    r.id,
+  )
+  elements.origin.value = 'cue-' + r.id
+  elements.originTime.value = '23:50'
+  elements.originTime.oninput()
+  assert.equal(elements.projection.children.length, 2 + cue.lines.length)
+  for (const [name, l, u] of cue.lines) assert(name && l <= u, r.id)
+  if (r.id === '397.0')
+    assert(elements.projection.children.at(-1).textContent.includes('J+1 00:05'))
+}
+elements.seventh.onclick()
+assert.equal(elements.results.children.length, 34)
+elements.seventhgain.onclick()
+assert.equal(elements.results.children.length, 2)
+assert.equal(scene('393.2').reading.clock[3][1], scene('393.3').model.hi)
+assert.equal(scene('393.2').audit.example - scene('392.2').audit.example, 110)
+assert(scene('393.2').audit.example + 38 < scene('393.3').audit.example)
+console.log('34 fiches, 27 repères relatifs, 2 simulations et 32 plages larges vérifiés.')

@@ -1,3 +1,4 @@
+import { witnesses } from './witnesses.mjs'
 import { rendezvous } from './rendezvous.mjs'
 import { writePositionFeed } from './position-feed.mjs'
 import { connections } from './connections.mjs'
@@ -470,6 +471,7 @@ passages(rows)
 links(rows)
 connections(rows)
 rendezvous(rows)
+witnesses(rows)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,

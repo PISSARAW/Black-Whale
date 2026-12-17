@@ -29,6 +29,8 @@
 <p>On suppose que l’huître reprend sa forme initiale pendant le dernier contrôle, avant le cortège de midi. Ces réglages testent une hypothèse sans modifier les filtres.</p>
 <label>Début possible du contrôle<input type="time" value="11:45" max="11:59" id="sweep"></label>
 <label>Incertitude autour des deux heures<select id="margin"><option value="15">± 15 min</option><option value="5">± 5 min</option><option value="30">± 30 min</option><option value="0">Deux heures fixes</option></select></label>
+<label><input id="lynch12" type="checkbox"> Attendre la fin du dialogue sur Lynch avant le retour de l’émetteur</label>
+<p class="hint">Dans cette variante, la patrouille découvre le corps au plus tôt au début du contrôle. On réserve ensuite au moins 4 min 07 s pour 742 mots à 3 mots/s, sans délai de déplacement. L’ordre vient de Hunterpedia. Aucun signal commun ne le confirme.</p>
 <h3>Tester une minute commune aux calculs</h3>
 <p>Fixez une minute pour une scène. Les autres plages se recalculent à partir du même passage de Nobunaga. Le test suppose que le regard tombe pendant le commentaire et que la décision précède la consultation de Hinrigh. Aucune horloge ne relie le casino à la 3101. Les milieux des six plages donnent un exemple commun compatible avec ces contraintes. Les secondes servent à vérifier les écarts. Ce scénario n’est pas plus probable que les autres.</p>
 <label>Repère à tester<select id="pin12"><option value="">Aucun</option><option value="play">Hisoka demande une carte</option><option value="look">Bonolenov reconnaît Hisoka</option><option value="camera">Hinrigh consulte la caméra</option><option value="entry">Nobunaga entre dans le piège</option><option value="office">Réunion chez les Cha-R</option><option value="maze">Phinks parle dans le dédale</option></select></label>
@@ -62,11 +64,19 @@ for(const id of new Set(audit.map(r=>r.audit.offset?.origin).filter(Boolean))){
 for(const r of audit.filter(r=>r.connection?.projection))origin.add(new Option('J'+r.day+' · '+r.connection.projection.title,'event-'+r.id))
 for(const r of audit.filter(r=>r.witness?.cue||r.interval?.cue))origin.add(new Option((r.day?'J'+r.day:'Souvenir')+' · '+r.id+' · '+(r.interval?.cue??r.witness.cue).title,'cue-'+r.id))
 function add(parent,tag,s){const e=document.createElement(tag);e.textContent=s;parent.append(e);return e}
+const postCue=index.get('373.2').third12.cue
+origin.add(new Option('J2 · '+postCue.title,'post-373'))
 function project(){
  const pane=el('projection')
  pane.replaceChildren()
  if(!origin.value||!originTime.value)return
  const [hh,mm]=originTime.value.split(':').map(Number),base=hh*3600+mm*60
+ if(origin.value==='post-373'){
+ add(pane,'strong','J2 · '+postCue.title+' · simulation depuis la première seconde de la minute choisie')
+ if(hh<12||hh>=18)add(pane,'p','En dehors de l’après-midi retenu pour la scène.')
+ for(const [name,l,h] of postCue.lines)add(pane,'p',shifted(base+l)+(l===h?'':' – '+shifted(base+h))+' · '+name)
+ return
+ }
  if(origin.value.startsWith('cue-')){
  const r=index.get(origin.value.slice(4))
  const cue=r.interval?.cue??r.witness.cue
@@ -103,8 +113,9 @@ function rewind(){
  const out=el('backward')
  out.replaceChildren()
  const [hh,mm]=el('sweep').value.split(':').map(Number)
- const start=hh*3600+mm*60,end=index.get('406.2').lo-1,margin=Number(el('margin').value)*60
- if(!(start>=0&&start<=end)){out.textContent='Choisissez une heure avant midi.';return}
+ const earliest=hh*3600+mm*60,start=earliest+(el('lynch12').checked?index.get('406.0').third12.delay:0),end=index.get('406.2').lo-1,margin=Number(el('margin').value)*60
+ if(!(earliest>=0&&earliest<=end)){out.textContent='Choisissez une heure avant midi.';return}
+ if(start>end){out.textContent='Temps insuffisant pour le dialogue sur Lynch avant midi.';return}
  out.textContent=''
  const [short,long]=index.get('398.1').recheck.reversion
  const lo=start-long-margin,hi=end-short+margin
@@ -128,7 +139,7 @@ function rewind(){
  line(r.id+' · '+(r.id==='400.0'?'Retrouvailles avec Phinks et Feitan':r.title),lo+o.lo,hi+o.hi)
  }
 }
-el('pin12').onchange=el('time12').oninput=el('sweep').oninput=el('margin').onchange=rewind
+el('lynch12').onchange=el('pin12').onchange=el('time12').oninput=el('sweep').oninput=el('margin').onchange=rewind
 rewind()
 const sixth=audit.filter(r=>r.follow)
 function varyDelay(){
@@ -144,7 +155,7 @@ function varyDelay(){
 el('delay').onchange=varyDelay
 varyDelay()
 const readings=data.filter(r=>r.reading)
-el('coverage').textContent='Dernière passe · '+audit.filter(r=>r.review12).length+' scènes, dont 8 relues dans Livres et 4 sur traduction. Au J2, la réplique de Benjamin replace la visite de Camilla dans l’après-midi. Au J12, le calcul relie le casino, la 3101 et le trajet de Tajao. Aucun nouvel horaire absolu confirmé. Sur les '+audit.length+' scènes réexaminées, '+audit.filter(r=>r.audit.kind==='bound').length+' ont un nouveau créneau d’une heure ou moins par recoupement et '+audit.filter(r=>r.audit.kind==='scenario'&&!wide(r)).length+' autres sous hypothèses. Il en reste '+audit.filter(wide).length+' au-delà d’une heure, dont '+audit.filter(r=>!r.day).length+' souvenirs hors voyage. '+readings.length+' extraits dans Livres, soit '+readings.reduce((n,r)=>n+r.reading.lines.length,0)+' cases ou groupes de cases.'
+el('coverage').textContent='Dernière passe · '+audit.filter(r=>r.third12).length+' scènes, dont 8 relues dans Livres et 4 sur traduction. Au J2, testez les trois scènes depuis le tir au poste de la 1001. Au J12, le simulateur permet de tenir compte du dialogue sur Lynch. Aucun nouvel horaire absolu confirmé. Sur les '+audit.length+' scènes réexaminées, '+audit.filter(r=>r.audit.kind==='bound').length+' ont un nouveau créneau d’une heure ou moins par recoupement et '+audit.filter(r=>r.audit.kind==='scenario'&&!wide(r)).length+' autres sous hypothèses. Il en reste '+audit.filter(wide).length+' au-delà d’une heure, dont '+audit.filter(r=>!r.day).length+' souvenirs hors voyage. '+readings.length+' extraits dans Livres, soit '+readings.reduce((n,r)=>n+r.reading.lines.length,0)+' cases ou groupes de cases.'
 const day=el('day'),minute=el('minute'),tier=el('tier'),query=el('query'),precision=el('precision')
 for(let i=1;i<=12;i++)day.add(new Option('Jour '+i,i))
 day.add(new Option('Hors séquence','x'))
@@ -187,6 +198,19 @@ function draw(){
  if(r.alternative)add(title,'em',' · Point à vérifier')
  add(a,'div',r.place.replaceAll(' - ',' · ').replace(/Room /g,'Suite '))
  const d=add(a,'details','');add(d,'summary','Justification et repères');add(d,'p',r.why)
+ if(r.third12){
+ const v=r.third12,b=add(d,'div','')
+ b.className='audit'
+ add(b,'strong','Troisième lecture des 12 · '+v.source)
+ add(b,'p',v.text)
+ for(const [name,l,h] of v.parts)add(b,'p',name+' · '+l+(l===h?'':'–'+h)+' s')
+ for(const [name,l,h] of v.times)add(b,'p',name+' · '+fmt(l)+' – '+fmt(h))
+ if(r.id.startsWith('373.')){
+ const btn=add(b,'button','Recalculer depuis le tir au poste de la 1001')
+ btn.type='button'
+ btn.onclick=()=>{origin.value='post-373';el('lab').open=true;project();originTime.focus()}
+ }
+ }
  if(r.second12){
  const v=r.second12,b=add(d,'div','')
  b.className='audit'

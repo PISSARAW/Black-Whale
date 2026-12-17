@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { SvelteMap } from 'svelte/reactivity'
   import { locale, t } from '$lib/i18n'
   import { mapState } from '$lib/state/mapState.svelte'
   import type { ShipController } from '../../../routes/ship/shipController.svelte'
@@ -13,7 +14,7 @@
     const moments = reconstructing ? data.shipMoments : []
     const catalog = data.events.map((event, index) => ({ ...event, index }))
     const bySource = new Map(catalog.map((event) => [event.sourceId, event]))
-    const groups = new Map<number, typeof moments>()
+    const groups = new SvelteMap<number, typeof moments>()
     for (const moment of moments) {
       const event = bySource.get(moment.anchor)
       if (!event) continue
@@ -25,21 +26,24 @@
     // Preserve unmodeled events in their original slots. Replace modeled slots
     // in the order of the clock, even when chapter narration is out of order.
     const modeled = new Set(moments.map((m) => m.anchor))
+    function entryFor({ anchor, step }: (typeof moments)[number]) {
+      const base = bySource.get(anchor)!
+      return {
+        ...base,
+        moment: step?.id,
+        id: step?.id ?? base.id,
+        title: step ? ($locale === 'fr' ? step.title : step.titleEn) : base.title,
+      }
+    }
     return catalog.flatMap((event) => {
       const ordinary = { ...event, moment: undefined as string | undefined }
       if (!event.sourceId || !modeled.has(event.sourceId)) return [ordinary]
       const group = groups.get(event.chapter.number)!
       const entries: (typeof ordinary)[] = []
       do {
-        const { anchor, step } = group.shift()!
-        const base = bySource.get(anchor)!
-        entries.push({
-          ...base,
-          moment: step?.id,
-          id: step?.id ?? base.id,
-          title: step ? ($locale === 'fr' ? step.title : step.titleEn) : base.title,
-        })
-        if (!step && group.some((m) => !m.step)) break
+        const item = group.shift()!
+        entries.push(entryFor(item))
+        if (!item.step && group.some((m) => !m.step)) break
       } while (group.length)
       return entries
     })

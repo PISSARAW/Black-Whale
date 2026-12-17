@@ -3279,7 +3279,7 @@ Fichiers : 1550
 
 ## `apps/web/src/lib/server/tourPositions.test.ts`
 
-- tour reconstruction > matches the map for the first class and reaches the actual suite through the roster
+- tour reconstruction > keeps only direct evidence when the class spans 45 minutes
 
 ## `apps/web/src/lib/server/tourSearch.test.ts`
 

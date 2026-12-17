@@ -4,8 +4,8 @@
 
 Ouvrir `/fr/tour?world=free&route=lift&space=tier-4-central-passage` et regarder les deux côtés du couloir. Avec **J**, descendre au pont 5, puis tourner à gauche vers le réfectoire. Les figurants du P6 s’ajoutent aux deux routines déjà présentes sur ce parcours. Pour retrouver le même palier en visite canonique, retirer `world=free`.
 
-| Visite canonique | Vie libre |
-|---|---|
+| Visite canonique                                               | Vie libre                                                |
+| -------------------------------------------------------------- | -------------------------------------------------------- |
 | ![Passage central sans figurants](boat-p6/low-canon-start.jpg) | ![Passage central en vie libre](boat-p6/low-4-start.jpg) |
 
 ## Comportement
@@ -24,12 +24,12 @@ Deux maillages instanciés partagent un matériau. La scène retient les passage
 
 Captures locales sous Chromium avec SwiftShader. Les deux séries du pont 4 conservent une caméra fixe pour montrer les déplacements. Les mesures portent sur toute la scène à chaque instant. Sans `DATABASE_URL`, les personnages issus de la base ne sont pas chargés. Ces mesures ne permettent pas de conclure sur la fluidité sur téléphone.
 
-| Capture | Qualité | Figurants P6 | Triangles | Appels de rendu |
-|---|---|---:|---:|---:|
-| [Pont 3](boat-p6/low-3-start.jpg) | Légère | 12 | 60 177 | 80 |
-| [Pont 4 canonique](boat-p6/low-canon-start.jpg) | Légère | 0 | 44 753 | 68 |
-| [Pont 4 au départ](boat-p6/low-4-start.jpg) | Légère | 12 | 56 205 | 70 |
-| [Pont 4 ensuite](boat-p6/low-4-later.jpg) | Légère | 12 | 56 289 | 70 |
-| [Pont 4 au départ](boat-p6/high-4-start.jpg) | Élevée | 22 | 143 997 | 142 |
-| [Pont 4 ensuite](boat-p6/high-4-later.jpg) | Élevée | 22 | 143 969 | 142 |
-| [Pont 5](boat-p6/low-5-start.jpg) | Légère | 12 | 95 079 | 76 |
+| Capture                                         | Qualité | Figurants P6 | Triangles | Appels de rendu |
+| ----------------------------------------------- | ------- | -----------: | --------: | --------------: |
+| [Pont 3](boat-p6/low-3-start.jpg)               | Légère  |           12 |    60 177 |              80 |
+| [Pont 4 canonique](boat-p6/low-canon-start.jpg) | Légère  |            0 |    44 753 |              68 |
+| [Pont 4 au départ](boat-p6/low-4-start.jpg)     | Légère  |           12 |    56 205 |              70 |
+| [Pont 4 ensuite](boat-p6/low-4-later.jpg)       | Légère  |           12 |    56 289 |              70 |
+| [Pont 4 au départ](boat-p6/high-4-start.jpg)    | Élevée  |           22 |   143 997 |             142 |
+| [Pont 4 ensuite](boat-p6/high-4-later.jpg)      | Élevée  |           22 |   143 969 |             142 |
+| [Pont 5](boat-p6/low-5-start.jpg)               | Légère  |           12 |    95 079 |              76 |

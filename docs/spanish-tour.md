@@ -6,12 +6,12 @@ Après mise en ligne, vérifier la [visite](https://exploreblackwhale.com/es/bla
 
 Les panels sont facultatifs. Les requêtes réelles peuvent être facturées. Le panel général de 500 questions reste inchangé.
 
-| VISIBILITY_PANEL | Périmètre | Appels par fournisseur |
-| --- | --- | ---: |
-| spanish-tour | Requêtes communes | 12 |
-| spanish-variants | Espagne, Mexique, Argentine, Colombie, Chili et Pérou | 12 |
-| spanish-countries | 21 marchés, mêmes requêtes pour chacun | 252 |
-| spanish-countries:ES,MX | Deux marchés uniquement | 24 |
+| VISIBILITY_PANEL        | Périmètre                                             | Appels par fournisseur |
+| ----------------------- | ----------------------------------------------------- | ---------------------: |
+| spanish-tour            | Requêtes communes                                     |                     12 |
+| spanish-variants        | Espagne, Mexique, Argentine, Colombie, Chili et Pérou |                     12 |
+| spanish-countries       | 21 marchés, mêmes requêtes pour chacun                |                    252 |
+| spanish-countries:ES,MX | Deux marchés uniquement                               |                     24 |
 
 Pour les deux premiers panels, choisir parmi google, bing, openai et perplexity. Les six variantes régionales testent la formulation des questions. Seuls Google et Bing reçoivent un marché. Pour le panel par pays, utiliser uniquement les moteurs et fournir SERPAPI_KEY dans l’environnement. Un marché demandé peut ne pas être pris en charge.
 

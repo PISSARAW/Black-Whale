@@ -10,9 +10,9 @@
 
 ## Comparaison aux cadrages du P0
 
-| Lieu | Avant | Après |
-|---|---|---|
-| Salon | ![Salon P0](boat-p0/full-woble-living-display.jpg) | ![Salon P1](boat-p1/woble-living-display.jpg) |
+| Lieu     | Avant                                                          | Après                                                     |
+| -------- | -------------------------------------------------------------- | --------------------------------------------------------- |
+| Salon    | ![Salon P0](boat-p0/full-woble-living-display.jpg)             | ![Salon P1](boat-p1/woble-living-display.jpg)             |
 | Coursive | ![Coursive P0](boat-p0/full-princely-corridor-perspective.jpg) | ![Coursive P1](boat-p1/princely-corridor-perspective.jpg) |
 
 Le salon économise 132 172 triangles (−66,8 %) et passe de 33 à 35 appels. La coursive gagne des moulures et des appliques pour 50 544 triangles supplémentaires (+46,3 %), sans appel supplémentaire. Au hangar, l'économie nette atteint 48 752 triangles (−21,8 %). La marge de 4 863 triangles reste étroite avant ajout de personnages.
@@ -21,28 +21,28 @@ Le salon économise 132 172 triangles (−66,8 %) et passe de 33 à 35 appels. L
 
 Même profil low et même fenêtre de 920 × 540 que pour le P0. Pour rejouer une vue, ouvrir `/tour?frames&mangaView=woble-living-display` en remplaçant le dernier identifiant. Relevés ponctuels de l’image complète, avec les passes de rendu. Les seuils du projet sont de 180 000 triangles et 600 appels pour ce profil.
 
-| Vue | Triangles P0 | Triangles P1 | Appels P1 |
-|---|---:|---:|---:|
-| [woble-living-display](boat-p1/woble-living-display.jpg) | 197777 | 65605 | 35 |
-| [woble-living-phone-wall](boat-p1/woble-living-phone-wall.jpg) | 134121 | 43577 | 34 |
-| [woble-living-classroom](boat-p1/woble-living-classroom.jpg) | — | 102505 | 48 |
-| [woble-bedroom-bed](boat-p1/woble-bedroom-bed.jpg) | — | 64957 | 18 |
-| [woble-bedroom-curtains](boat-p1/woble-bedroom-curtains.jpg) | — | 64957 | 18 |
-| [woble-dining-guards](boat-p1/woble-dining-guards.jpg) | — | 73389 | 43 |
-| [woble-dining-trays](boat-p1/woble-dining-trays.jpg) | — | 63835 | 37 |
-| [woble-kitchen-counter](boat-p1/woble-kitchen-counter.jpg) | — | 32113 | 23 |
-| [woble-kitchen-glazing](boat-p1/woble-kitchen-glazing.jpg) | — | 27925 | 18 |
-| [woble-bathroom-wc](boat-p1/woble-bathroom-wc.jpg) | — | 34473 | 18 |
-| [tier-5-hangar-entrance-gate](boat-p1/tier-5-hangar-entrance-gate.jpg) | 223889 | 175137 | 83 |
-| [princely-corridor-perspective](boat-p1/princely-corridor-perspective.jpg) | 109121 | 159665 | 487 |
-| [cha-r-warehouse-crate-canyon](boat-p1/cha-r-warehouse-crate-canyon.jpg) | — | 64707 | 14 |
-| [woble-entrance-reconstruction](boat-p1/woble-entrance-reconstruction.jpg) | — | 33751 | 19 |
-| [woble-servants-reconstruction](boat-p1/woble-servants-reconstruction.jpg) | — | 39107 | 29 |
-| [woble-servants-wc-reconstruction](boat-p1/woble-servants-wc-reconstruction.jpg) | — | 10443 | 25 |
-| [prince-apartment-1014-aerial-plan](boat-p1/prince-apartment-1014-aerial-plan.jpg) | — | 120745 | 85 |
-| [royal-liner-prince-view](boat-p1/royal-liner-prince-view.jpg) | 49143 | 49143 | 26 |
-| [cineplex-concession-popcorn](boat-p1/cineplex-concession-popcorn.jpg) | 13329 | 13329 | 22 |
-| [xi-yu-office-aerial-plan](boat-p1/xi-yu-office-aerial-plan.jpg) | 2805 | 2805 | 23 |
+| Vue                                                                                | Triangles P0 | Triangles P1 | Appels P1 |
+| ---------------------------------------------------------------------------------- | -----------: | -----------: | --------: |
+| [woble-living-display](boat-p1/woble-living-display.jpg)                           |       197777 |        65605 |        35 |
+| [woble-living-phone-wall](boat-p1/woble-living-phone-wall.jpg)                     |       134121 |        43577 |        34 |
+| [woble-living-classroom](boat-p1/woble-living-classroom.jpg)                       |            — |       102505 |        48 |
+| [woble-bedroom-bed](boat-p1/woble-bedroom-bed.jpg)                                 |            — |        64957 |        18 |
+| [woble-bedroom-curtains](boat-p1/woble-bedroom-curtains.jpg)                       |            — |        64957 |        18 |
+| [woble-dining-guards](boat-p1/woble-dining-guards.jpg)                             |            — |        73389 |        43 |
+| [woble-dining-trays](boat-p1/woble-dining-trays.jpg)                               |            — |        63835 |        37 |
+| [woble-kitchen-counter](boat-p1/woble-kitchen-counter.jpg)                         |            — |        32113 |        23 |
+| [woble-kitchen-glazing](boat-p1/woble-kitchen-glazing.jpg)                         |            — |        27925 |        18 |
+| [woble-bathroom-wc](boat-p1/woble-bathroom-wc.jpg)                                 |            — |        34473 |        18 |
+| [tier-5-hangar-entrance-gate](boat-p1/tier-5-hangar-entrance-gate.jpg)             |       223889 |       175137 |        83 |
+| [princely-corridor-perspective](boat-p1/princely-corridor-perspective.jpg)         |       109121 |       159665 |       487 |
+| [cha-r-warehouse-crate-canyon](boat-p1/cha-r-warehouse-crate-canyon.jpg)           |            — |        64707 |        14 |
+| [woble-entrance-reconstruction](boat-p1/woble-entrance-reconstruction.jpg)         |            — |        33751 |        19 |
+| [woble-servants-reconstruction](boat-p1/woble-servants-reconstruction.jpg)         |            — |        39107 |        29 |
+| [woble-servants-wc-reconstruction](boat-p1/woble-servants-wc-reconstruction.jpg)   |            — |        10443 |        25 |
+| [prince-apartment-1014-aerial-plan](boat-p1/prince-apartment-1014-aerial-plan.jpg) |            — |       120745 |        85 |
+| [royal-liner-prince-view](boat-p1/royal-liner-prince-view.jpg)                     |        49143 |        49143 |        26 |
+| [cineplex-concession-popcorn](boat-p1/cineplex-concession-popcorn.jpg)             |        13329 |        13329 |        22 |
+| [xi-yu-office-aerial-plan](boat-p1/xi-yu-office-aerial-plan.jpg)                   |         2805 |         2805 |        23 |
 
 Les tirets indiquent une absence de mesure comparable au P0. SwiftShader exécute WebGL sur le processeur. Le serveur local fonctionne sans base de personnages et sans heure de voyage. Les temps par image de ces captures ne sont pas représentatifs des appareils des visiteurs. Restent à valider les deux profils sur GPU physique, les scènes peuplées et les trajets continus au clavier et au tactile.
 

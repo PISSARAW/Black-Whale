@@ -1,3 +1,4 @@
+import { negotiation } from './next-chapters.mjs'
 import { propagate } from './constraints.mjs'
 import assert from 'node:assert/strict'
 
@@ -773,7 +774,7 @@ export function review(rows) {
     'Si la pensée concernant les trésors accompagne l’usage du téléphone dans la foule, elle relève du même passage. La formulation du projet peut être antérieure.',
     'Chapter_406',
   )
-  // Card game. Keep 13:00 independent from the abduction. No dialogue count for unpublished volumes.
+  // The broadcast interrupts the game between chapters 408 and 409.
   const last = h(12, 20)
   for (const [id, note] of [
     [
@@ -784,39 +785,17 @@ export function review(rows) {
       '408.0',
       'Le récit des origines est prononcé à la table entre les règles et la déduction géographique. Les années racontées ne sont pas du temps de jeu.',
     ],
-    [
-      '409.0',
-      'La déduction précède l’interruption par la proclamation de 14 h 15. Aucun changement de salle ni trajet physique vers le niveau 2.',
-    ],
   ]) {
     const r = ref(id, last, h(14, 15), note, 'Chapter_407')
     r.basis = 'Dernier contact approximatif'
   }
-  // Illustrative turn budgets are independent of the 13:00 missing-person report.
-  step(
-    '409.0',
-    '413.5',
-    -600,
-    -10,
-    'Scénario de 10 s à 10 min pour les derniers échanges avant l’annonce. Aucun décompte de mots disponible.',
-    'Chapter_409',
-  )
-  step(
-    '408.0',
-    '409.0',
-    -1800,
-    -180,
-    'Si le récit et les réponses aux questions prennent 3 à 30 min sans interruption longue. Les pages originales manquent pour mesurer les tours.',
-    'Chapter_408',
-  )
-  step(
-    '407.1',
-    '408.0',
-    -1200,
-    -120,
-    'Si les règles et la première série de cartes prennent 2 à 20 min. Les temps de réflexion peuvent dépasser ce scénario.',
-    'Chapter_407',
-  )
+  // The actual counts are shared with the post-broadcast calculations.
+  const cards = negotiation()
+  for (const [id, source, note] of [
+    ['407.1', 'Chapter_407', 'Bienvenue de Morena jusqu’au récit de ses origines, puis jusqu’à la proclamation. Les silences prolongés déplaceraient le début vers une heure plus précoce.'],
+    ['408.0', 'Chapter_408', 'Le récit commence avec la première carte. Le dernier tour est interrompu par la proclamation à la fin du chapitre 408.'],
+    ['409.0', 'Chapter_409', 'Après le baiser, Borksen choisit les questions, élimine les cinq niveaux puis entend la fermeture de la porte centrale. Morena confirme sa déduction.'],
+  ]) step(id, '413.5', ...cards[id], note, source)
   // One broadcast, independent rooms. Do not accumulate successive reaction shots.
   step(
     '415.3',
@@ -861,9 +840,9 @@ export function review(rows) {
   step(
     '415.9',
     '413.5',
-    10,
-    359,
-    'L’ordre atteint la 1013. De 10 s à 5 min de délibération si la réponse est immédiate. Biscuit et Vergei refusent tout déplacement.',
+    -900,
+    -841,
+    'Si Biscuit réagit dans la minute du message de 14 h, elle décide de rester avant la proclamation. La durée de sa réflexion reste inconnue.',
     'Chapter_415',
   )
   step(

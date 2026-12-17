@@ -1,3 +1,4 @@
+import { nextChapters } from './next-chapters.mjs'
 import { fourth12 } from './fourth12.mjs'
 import { third12 } from './third12.mjs'
 import { second12 } from './second12.mjs'
@@ -294,11 +295,14 @@ infer(
 get('404.2').alternative =
   'La fiche événement du ch. 404 propose J11. Vérifier la distinction entre décès et annonce.'
 infer(
-  '407.1 408 409.0',
+  '407.1 408',
   12,
   '-14:15',
   'Le jeu est déjà engagé quand retentit la proclamation. Le signalement à 13 h ne date pas le début du jeu.',
 )
+infer('409.0', 12, '14:15-', 'Le choc de la fermeture suit le message aux passagers et la carte Marché. Morena confirme ensuite la localisation.')
+infer('415.9', 12, '-14:15', 'Le poste radio annonce encore la déclaration à venir. Le cartouche situe la réception à 14 h.')
+get('415.1').why = '13 h 50 situe le début de la séquence de la 1014. La demande à Babimyna suit la discussion sur le code et précède la diffusion.'
 infer('409.1 410.0', 12, '14:15-', 'Suite du jeu après l’annonce, selon l’ordre du catalogue.')
 infer('412.0', 12, '09:00-', 'Le report suit l’ouverture de la deuxième session.')
 infer(
@@ -309,7 +313,7 @@ infer(
 )
 infer('415.2 415.4', 12, '14:15', 'Réception supposée immédiate de la proclamation du ch. 413.')
 infer(
-  '415.3 415.5 415.6 415.7 415.8 415.9 416 417 418.1 418.2 418.3 419 420',
+  '415.3 415.5 415.6 415.7 415.8 416 417 418.1 418.2 418.3 419 420',
   12,
   '14:15-',
   'Séquence de la loi martiale. Le passage au Bureau de la justice à 14 h 55 ne borne pas les autres fils.',
@@ -403,7 +407,9 @@ const chains = [
   '413.4 414.2 413.5 417.2 417.3',
   '417.2 417.4',
   '413.5 417.5',
-  ...select('415.2 415.3 415.4 415.5 415.6 415.7 415.8 415.9 416.2').map(r=>'413.5 '+r.id),
+  ...select('415.2 415.3 415.4 415.5 415.6 415.7 415.8 416.2').map(r=>'413.5 '+r.id),
+  '415.0 415.1 413.5',
+  '415.9 413.5',
   '413.5 409.1 410.0 410.1 415.10',
   '413.5 416.0 416.1 416.3 417.0 417.1 410.2',
   '416.2 416.3',
@@ -514,6 +520,7 @@ review12(rows)
 second12(rows)
 third12(rows)
 fourth12(rows)
+nextChapters(rows, edges)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,

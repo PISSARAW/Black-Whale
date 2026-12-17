@@ -81,11 +81,22 @@ describe('Chapters 401–420, in voyage order', () => {
   })
 
   it('separates the message, proclamation and later reactions', () => {
-    const milestones = ['415.1', '418.1', '414.1', '413.4', '409.1', '410.1', '415.6', '410.3']
+    const milestones = ['415.1', '414.1', '418.1', '413.4', '409.1', '410.1', '415.6', '410.3']
     expect(order.filter((id) => milestones.includes(id))).toEqual(milestones)
     expect(label('415.1')).toBe('≈ Day 12 · 13:50')
     expect(label('413.4')).toBe('≈ Day 12 · 14:15')
     expect(label('415.6')).toBe('≈ Day 12 · 14:35')
     expect(label('410.3')).toBe('≈ Day 12 · 14:55')
   })
+})
+
+it('keeps voyage bounds feasible at every spoiler limit through chapter 420', () => {
+  for (let limit = 359; limit <= 420; limit++) {
+    const visible = curatedChronology(events.filter((event) => event.chapter <= limit))
+    const bounds = bracket(visible.map((event) => ({ ...event, onVoyage: hasVoyageTime(event) })))
+    for (const time of bounds) {
+      if (time && time.latest !== null)
+        expect(time.earliest, 'chapter ' + limit).toBeLessThanOrEqual(time.latest)
+    }
+  }
 })

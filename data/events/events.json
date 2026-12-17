@@ -1518,7 +1518,7 @@
     "title": "Benjamin demands witnesses to his martial law declaration",
     "summary": "About forty minutes after the declaration, Benjamin confronts Mizaistom, Botobai and Kaiser at the Justice Bureau. He wants them to attest that his use of special martial law is legitimate.",
     "legacyTitles": ["Benjamin presses the Justice Bureau for martial law"],
-    "occursAfterTitle": "Onior's private bridge explains Zhang Lei's escape",
+    "occursAfterTitle": "Benjamin proclaims martial law",
     "id": "ch-410-benjamin-presses-the-justice-bureau-for-martial-law",
     "modifiedAt": "2026-12-17",
     "sources": [
@@ -2459,7 +2459,7 @@
     "title": "Kanjidol attacks Luzurus's guards before martial law",
     "summary": "Inside room 1007's break room, Kanjidol begins killing Luzurus's guards five minutes before the declaration and Ridge catches him in the act.",
     "legacyTitles": ["Benjamin's soldiers begin their martial-law operations"],
-    "occursAfterTitle": "Tserriednich tests the limits of Parallel Future",
+    "occursAfterTitle": "Benjamin's soldiers take their pre-martial-law posts",
     "id": "ch-414-kanjidol-attacks-luzurus-s-guards-before-martial-law",
     "modifiedAt": "2026-12-17",
     "sources": [
@@ -2551,7 +2551,7 @@
     "title": "Martial law reaches Camilla and rooms 1003 through 1006",
     "summary": "Camilla hears the proclamation in detention; Coventoba remains in room 1003 without Zhang Lei; Salkov watches Tserriednich maintain Zetsu in room 1004; Rihan orders Tubeppa out of room 1005; and Tyson leaves room 1006 under escort.",
     "legacyTitles": ["The royal camps respond to special martial law"],
-    "occursAfterTitle": "Benjamin proclaims martial law",
+    "occursAfterTitle": "Three soldiers vanish in room 3101",
     "occurredAt": {
       "basis": "derived",
       "day": 12,
@@ -2628,7 +2628,7 @@
     "title": "Oito is confined to room 1014's bedroom",
     "summary": "Twenty minutes after the proclamation, Babimyna tells Oito that her indictment is deferred but that leaving the master bedroom will be treated as flight from custody.",
     "legacyTitles": [],
-    "occursAfterTitle": "Benjamin infects Tubeppa and Tyson with TSK-17",
+    "occursAfterTitle": "Three soldiers vanish in room 3101",
     "id": "ch-415-oito-is-confined-to-room-1014-s-bedroom",
     "modifiedAt": "2026-12-17",
     "sources": [
@@ -2650,7 +2650,7 @@
     "title": "Benjamin confronts Camilla under special martial law",
     "summary": "Benjamin forces his way into Camilla's VIP detention area, returns her fire and kills two attendants while refusing to kill Camilla directly and trigger Cat's Name.",
     "legacyTitles": [],
-    "occursAfterTitle": "Benjamin proclaims martial law",
+    "occursAfterTitle": "Marayam's camp remains inside room 1013's Nen space",
     "occurredAt": {
       "basis": "derived",
       "day": 12
@@ -2682,7 +2682,8 @@
       {
         "chapterId": "ch-416"
       }
-    ]
+    ],
+    "occursAfterTitle": "Benjamin confronts Camilla under special martial law"
   },
   {
     "chapter": 416,
@@ -2702,7 +2703,8 @@
       {
         "chapterId": "ch-416"
       }
-    ]
+    ],
+    "occursAfterTitle": "Moswana sacrifices herself and curses Benjamin"
   },
   {
     "chapter": 416,
@@ -2722,7 +2724,8 @@
       {
         "chapterId": "ch-416"
       }
-    ]
+    ],
+    "occursAfterTitle": "Tserriednich prepares Salkov to witness his false death"
   },
   {
     "chapter": 417,
@@ -2763,7 +2766,8 @@
       {
         "chapterId": "ch-417"
       }
-    ]
+    ],
+    "occursAfterTitle": "Benjamin breaches room 1004 and shoots Tserriednich"
   },
   {
     "chapter": 417,
@@ -2824,7 +2828,7 @@
         "chapterId": "ch-417"
       }
     ],
-    "occursAfterTitle": "Benjamin demands witnesses to his martial law declaration"
+    "occursAfterTitle": "Onior's private bridge explains Zhang Lei's escape"
   },
   {
     "chapter": 418,

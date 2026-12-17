@@ -65,7 +65,7 @@ export function intervals(rows) {
   ]
   note(
     '378.0',
-    'T. 36, p. 155–156. Morena donne ses consignes au groupe. Deux contacts sont visibles. Selon sa place dans la file, Luini peut déjà être contaminé avant les adieux. La fin des 22 passages ne constitue pas un préalable certain à son départ.',
+    'T. 36, p. 155–156. Morena donne ses consignes au groupe. Un seul contact est visible. Selon sa place dans la file, Luini peut déjà être contaminé avant les adieux. La fin des 22 passages ne constitue pas un préalable certain à son départ.',
   )
   note(
     '382.0',

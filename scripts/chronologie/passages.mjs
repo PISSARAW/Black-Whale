@@ -178,7 +178,7 @@ export function passages(rows) {
     '37 · 106–107',
     'Le cartouche situe le Bureau au niveau 2, au J9. Kaiser a reçu des demandes depuis le récital, mais la boisson servie ne prouve pas un petit déjeuner. Le retour en 1009 ne donne pas une heure commune.',
   )
-  mark('386.1', 5, 'Proposition de protection')
+  mark('386.1', 5, 'Question sur les deux sœurs et réponse de Kaiser')
   const lesson = time('386.6'),
     speech = get('386.6').reading
   const training = note(

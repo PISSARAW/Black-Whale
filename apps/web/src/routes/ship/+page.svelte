@@ -26,6 +26,7 @@
   import { PUBLIC_FEATURES } from '$lib/config/features'
   import { resolveRegionLocationSlug } from '$lib/map/mapAssetRegistry'
   import './ship.css'
+  import './cartography.css'
   import { readShipUrlState, writeShipUrlState } from './shipUrlState'
 
   let { data }: { data: PageData } = $props()
@@ -102,7 +103,7 @@
   }
 
   function handleEscape(event: KeyboardEvent) {
-    if (event.key !== 'Escape') return
+    if (event.key !== 'Escape' || document.querySelector('dialog.group-dialog[open]')) return
     if (panel) closePanel()
     else if (mapState.explainPanelOpen) mapState.closeExplainPanel()
     else if (mapState.filters.showUnknownPositions) mapState.filters.showUnknownPositions = false
@@ -169,19 +170,19 @@
     <div>
       <h1>Black Whale <em>01</em></h1>
       <p>{$t.ship.workspace.intro}</p>
+    </div>
+    <div class="ship-sources">
       {#if data.citationId}
-        <a data-hatsu-pass href={$link('/events/' + encodeURIComponent(data.citationId))}
-          >{$locale === 'fr' ? 'Citer cet événement' : 'Cite this event'} →</a
-        >
-        ·
+        <a data-hatsu-pass href={$link('/events/' + encodeURIComponent(data.citationId))}>
+          {$locale === 'fr' ? 'Citer cet événement' : 'Cite this event'} →
+        </a>
       {/if}
       {#if eventSourceId}
-        <a data-hatsu-pass href={$link(`/timeline#event-${eventSourceId}`)}
-          >{$t.discovery.event.openTimeline} →</a
-        >
+        <a data-hatsu-pass href={$link(`/timeline#event-${eventSourceId}`)}>
+          {$t.discovery.event.openTimeline} →
+        </a>
       {/if}
     </div>
-    <span class="ship-heading-caption">{$t.ship.breadcrumb}</span>
   </header>
   {#if PUBLIC_FEATURES.perspectives && ship.contextState.hasAnomaly}
     <ConsciousnessTransferTransition
@@ -202,39 +203,43 @@
     <div class="ship-toolbar">
       <nav class="ship-breadcrumb" aria-label={$t.ship.activeZone}>
         {#if mapState.selectedTier}
-          <button onclick={() => mapState.selectTier(null)} aria-label={$t.ship.overview}>BW</button
-          ><span aria-hidden="true">/</span>
+          <button onclick={() => mapState.selectTier(null)} aria-label={$t.ship.overview}>
+            Black Whale
+          </button><span aria-hidden="true">/</span>
         {/if}
         {#if mapState.currentZoomLevel === 'LOCAL'}
-          <button onclick={() => mapState.selectLocation(null)}
-            >{profiles[mapState.selectedTier || 'overview'].title}</button
-          ><span aria-hidden="true">/</span>
+          <button onclick={() => mapState.selectLocation(null)}>
+            {profiles[mapState.selectedTier || 'overview'].title}
+          </button><span aria-hidden="true">/</span>
         {/if}
         <strong title={mapTitle}>{mapTitle}</strong>
         <a
           style="flex:none;color:var(--accent-gold-bright)"
           href={$link('/my-maps?tier=' + (mapState.selectedTier ?? 'tier-1'))}
-          >{$locale === 'fr' ? 'Mes cartes' : 'My Maps'}</a
         >
+          {$locale === 'fr' ? 'Mes cartes' : 'My Maps'}
+        </a>
       </nav>
       <div class="ship-actions">
         <button
           class:active={mapState.showEntities}
           aria-pressed={mapState.showEntities}
           onclick={() => (mapState.showEntities = !mapState.showEntities)}
-          >{$t.ship.workspace.presences}</button
         >
+          {$t.ship.workspace.presences}
+        </button>
         <button
           class:active={panel === 'filters'}
           aria-expanded={panel === 'filters'}
           aria-controls="ship-panel"
           onclick={(event) => togglePanel('filters', event)}
         >
-          <svg viewBox="0 0 20 20" aria-hidden="true"
-            ><path d="M3 5h14M3 10h14M3 15h14M7 3v4m6 1v4m-6 1v4" /></svg
-          >
-          {$t.ship.workspace.filters}{#if filterCount}<span class="ship-count">{filterCount}</span
-            >{/if}
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 5h14M3 10h14M3 15h14M7 3v4m6 1v4m-6 1v4" />
+          </svg>
+          {$t.ship.workspace.filters}{#if filterCount}<span class="ship-count">
+              {filterCount}
+            </span>{/if}
         </button>
         <button
           class:active={panel === 'tracking'}
@@ -244,19 +249,21 @@
           title={trackingLabel}
           onclick={(event) => togglePanel('tracking', event)}
         >
-          <svg viewBox="0 0 20 20" aria-hidden="true"
-            ><circle cx="10" cy="10" r="6" /><circle cx="10" cy="10" r="2" /><path
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="6" /><circle cx="10" cy="10" r="2" /><path
               d="M10 1v3m0 12v3M1 10h3m12 0h3"
-            /></svg
-          >
+            />
+          </svg>
           {$t.ship.workspace.tracking}
         </button>
         <button
           class:active={panel === 'guide'}
           aria-expanded={panel === 'guide'}
           aria-controls="ship-panel"
-          onclick={(event) => togglePanel('guide', event)}>{$t.ship.workspace.guide}</button
+          onclick={(event) => togglePanel('guide', event)}
         >
+          {$t.ship.workspace.guide}
+        </button>
         <button
           bind:this={expandButton}
           class="ship-expand"
@@ -265,19 +272,19 @@
           aria-pressed={expanded}
           onclick={() => (expanded = !expanded)}
         >
-          <svg viewBox="0 0 20 20" aria-hidden="true"
-            ><path
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path
               d={expanded
                 ? 'M7 2v5H2m16 0h-5V2M2 13h5v5m6 0v-5h5'
                 : 'M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4'}
-            /></svg
-          >
+            />
+          </svg>
         </button>
       </div>
     </div>
     <div class="ship-map-body">
       <div class="ship-canvas">
-        <MapContainer {positions} />
+        <MapContainer {positions} {locationName} />
         {#if mapState.explainPanelOpen && mapState.explainTarget?.kind === 'character'}
           <CharacterDetails
             target={mapState.explainTarget}

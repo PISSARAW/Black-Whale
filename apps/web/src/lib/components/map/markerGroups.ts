@@ -61,3 +61,27 @@ export function groupMarkersForZoom(markers: MapMarker[], zoom: ZoomLevel): Mark
     }
   })
 }
+
+// Merge close anchors only within a single view. The list retains each source location.
+export function nearbyGroups(groups: MarkerGroup[], width: number, height: number) {
+  if (!width || !height) return groups
+  const result: MarkerGroup[] = []
+  for (const group of groups) {
+    const near = result.find(
+      (other) =>
+        (Math.abs(group.x - other.x) / 100) * width < 40 &&
+        (Math.abs(group.y - other.y) / 100) * height < 32,
+    )
+    if (!near) {
+      result.push({ ...group, markers: [...group.markers] })
+      continue
+    }
+    near.markers.push(...group.markers)
+  }
+  for (const near of result) {
+    near.certainty = aggregateCertainty(near.markers)
+    near.color =
+      near.markers.find((m) => m.certainty === near.certainty)?.positionColor || near.color
+  }
+  return result
+}

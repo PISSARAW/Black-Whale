@@ -1,0 +1,286 @@
+/* The blueprint generator owns the coordinates. Only style its drawings inside Ship. */
+.ship-page .ship-heading {
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+.ship-sources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.77rem;
+}
+.ship-sources a:hover,
+.ship-sources a:focus-visible {
+  color: var(--accent-gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.ship-workspace .deck-row:has(> p) {
+  display: none;
+}
+.ship-workspace .deck-row:has(.decks) {
+  min-height: 0;
+  padding-block: 0.15rem;
+}
+.ship-page .ship-workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ship-canvas {
+  container-type: inline-size;
+}
+.ship-canvas:has(.location-panel) .map-frame {
+  width: calc(100% - 22rem);
+}
+.ship-canvas .character-card {
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ship-canvas .drawing > svg .hull {
+  fill: #120f0e;
+  stroke: #d9b866;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.ship-canvas .drawing > svg :is(.zone, .hull, .room, .deck-rule, .waterline, .wall, .outline) {
+  vector-effect: non-scaling-stroke;
+}
+.ship-canvas .drawing > svg .zone {
+  stroke: #e1d7bc;
+  stroke-width: 1.15;
+  fill: #241b19;
+  stroke-linejoin: round;
+}
+.ship-canvas .drawing > svg .zone.through {
+  stroke: #b69c61;
+  stroke-opacity: 0.55;
+  stroke-width: 0.85;
+  fill: #141110;
+}
+.ship-canvas .drawing > svg :is(.zone, .room).inferred {
+  fill: #161a1c;
+  stroke: #aaafa9;
+  stroke-opacity: 0.75;
+  stroke-dasharray: 3 3;
+}
+.ship-canvas .drawing > svg :is(.label, .level-title, .note, .liner-name) {
+  font-family: var(--font-sans);
+  paint-order: stroke;
+  stroke: #080c10;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+.ship-canvas .drawing > svg .label {
+  fill: #efe9d8;
+}
+.ship-canvas .drawing > svg [role='button']:is(:hover, :focus-visible) .zone,
+.ship-canvas .drawing > svg .zone.selected {
+  fill: #493822;
+  stroke: var(--accent-gold-bright);
+  stroke-width: 2;
+  stroke-opacity: 1;
+}
+.ship-canvas .drawing > svg [role='button']:focus-visible {
+  outline: 2px solid var(--accent-gold-bright);
+  outline-offset: 3px;
+}
+.ship-canvas .overview > svg .sea {
+  fill: #0c141b;
+}
+.ship-canvas .overview > svg .waterline {
+  stroke: #8da5b3;
+  stroke-opacity: 0.6;
+  stroke-width: 1;
+}
+.ship-canvas .overview > svg .gap {
+  fill-opacity: 0.6;
+}
+.ship-canvas .overview > svg .deck-rule {
+  stroke: #dfc380;
+  stroke-opacity: 0.7;
+}
+.ship-canvas .overview > svg .level-title {
+  fill: #f1d38b;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+.ship-canvas .overview > svg .note {
+  fill-opacity: 0.8;
+  font-size: 11px;
+}
+.ship-canvas .overview > svg .liner-name {
+  fill: #e2c47e;
+  fill-opacity: 0.95;
+  font-size: 12px;
+}
+.ship-canvas .overview > svg .level-button:is(:hover, :focus-visible) .level-hit {
+  stroke: #f6dfa3;
+  fill: #d7b76b;
+  fill-opacity: 0.16;
+}
+.ship-canvas .drawing:not(.detail) > svg .room.behind {
+  opacity: 0.4;
+}
+.ship-canvas .drawing.detail > svg .room.behind {
+  stroke-opacity: 0.45;
+}
+.ship-canvas .drawing.detail > svg .note {
+  fill-opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ship-canvas .drawing > svg,
+  .ship-canvas .location-panel,
+  .ship-canvas .character-card {
+    animation: ship-reveal 0.18s ease-out;
+  }
+  .ship-canvas .drawing > svg :is(.zone, .level-hit, .room.behind) {
+    transition:
+      fill 0.14s,
+      stroke 0.14s,
+      opacity 0.14s;
+  }
+}
+@keyframes ship-reveal {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ship-canvas .drawing > svg *,
+  .ship-canvas .object-marker .pulse {
+    animation: none;
+    transition: none;
+  }
+}
+@container (max-width: 760px) {
+  .ship-canvas:has(.location-panel) .map-frame {
+    width: 100%;
+    height: 54%;
+  }
+  .ship-canvas .location-panel {
+    top: auto;
+    bottom: 0;
+    height: 46%;
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--accent-gold);
+    padding: 1rem;
+  }
+  .ship-canvas .keyboard-hint {
+    display: none;
+  }
+  .ship-canvas .cartographic-gap .gap-mark {
+    display: none;
+  }
+  .ship-canvas .cartographic-gap {
+    padding: 0.6rem;
+  }
+  .ship-canvas .cartographic-gap h2 {
+    font-size: 1.1rem;
+  }
+  .ship-canvas .cartographic-gap button {
+    margin-top: 0.5rem;
+  }
+  .ship-canvas .canon-note {
+    display: none;
+  }
+  .ship-canvas .back-to-tier {
+    top: 0.65rem;
+    left: 0.4rem;
+    padding: 0.25rem;
+    font-size: 0.7rem;
+    max-width: calc(100% - 12.5rem);
+  }
+}
+@media (max-width: 760px) {
+  .ship-page .ship-heading {
+    gap: 0.4rem;
+  }
+  .ship-sources {
+    display: grid;
+    gap: 0.2rem;
+    text-align: right;
+    font-size: 0.68rem;
+  }
+  .ship-workspace .ship-actions {
+    overflow-x: auto;
+  }
+  .ship-workspace .ship-breadcrumb {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .ship-workspace .ship-breadcrumb strong {
+    flex: none;
+  }
+  .ship-workspace .ship-map-body:has(.location-panel) {
+    min-height: min(65dvh, 34rem);
+  }
+  .ship-workspace.expanded .ship-map-body:has(.location-panel) {
+    min-height: 0;
+  }
+  .ship-canvas .drawing:not(.detail) > svg :is(.note, .liner-name, .liner-rail) {
+    visibility: hidden;
+  }
+  .ship-canvas .overview:not(.detail) > svg .level-title {
+    font-size: 19px;
+  }
+  .ship-canvas .marker-group .group-badge {
+    min-width: 2rem;
+    height: 2rem;
+    font-size: 0.68rem;
+  }
+}
+/* Leave the right-hand record and the timeline clear when Nen is idle. */
+body:has(.ship-canvas :is(.location-panel, .character-card), .ship-workspace.panel-open)
+  .hatsu-dock.on-ship:has(.launcher) {
+  right: auto;
+  left: 0.65rem;
+  bottom: max(5.5rem, calc(5rem + env(safe-area-inset-bottom)));
+}
+@media (max-width: 600px) {
+  body:has(.ship-canvas :is(.location-panel, .character-card), .ship-workspace.panel-open)
+    .hatsu-dock.on-ship:has(.launcher) {
+    bottom: max(8.5rem, calc(8rem + env(safe-area-inset-bottom)));
+  }
+}
+
+/* The blueprint places the route letters A and C over their passage names. */
+.ship-canvas #tier-1-zones ~ text.label[x='617.1'][y='125'] {
+  transform: translateY(-13px);
+}
+.ship-canvas #tier-1-zones ~ text.label[x='617.1'][y='455'] {
+  transform: translateY(17px);
+}
+.ship-canvas .map-frame:has(.back-to-tier) {
+  padding-top: 4rem;
+  box-sizing: border-box;
+}
+.ship-canvas .map-frame:has(.back-to-tier) .drawing {
+  overflow: visible;
+}
+.ship-canvas .drawing.detail > svg .zone {
+  stroke-width: 1.45;
+}
+.ship-canvas .drawing.detail > svg .zone.inferred {
+  stroke-dasharray: 4 4;
+}
+.ship-canvas .drawing.detail > svg .zone:is(.selected, :hover) {
+  stroke-width: 2;
+}
+.ship-canvas .drawing.detail > svg .label {
+  stroke-width: 1.2px;
+}
+@media (max-width: 360px) {
+  .ship-canvas .zoom-controls {
+    grid-template-columns: 2.5rem 2.4rem 2.5rem 2.5rem;
+  }
+  .ship-canvas .back-to-tier {
+    max-width: calc(100% - 11.25rem);
+  }
+}

@@ -328,3 +328,18 @@ test('mobile keeps at least half the viewport for the map', async ({ page }, tes
     .evaluate((node) => node.getBoundingClientRect().height)
   expect(height).toBeGreaterThanOrEqual(page.viewportSize()!.height * 0.5)
 })
+
+test('the uncharted royal sector retains its record without projecting a crowd onto the notice', async ({
+  page,
+}) => {
+  await page.goto('/fr/ship?tier=tier-1&location=tier-1-royal-residential-sector')
+  const gap = page.locator('.cartographic-gap')
+  await expect(gap).toBeVisible()
+  await expect(page.locator('.presence-layer')).toHaveCount(0)
+  await expect(page.locator('.zoom-controls')).toHaveCount(0)
+  await expect(page.locator('.location-panel')).toBeVisible()
+  await gap.getByRole('button').click()
+  await expect(page.locator('.drawing > svg')).toBeVisible()
+  await expect(page.locator('.presence-layer')).toBeVisible()
+  await expect(page.locator('.zoom-controls')).toBeVisible()
+})

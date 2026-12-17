@@ -1,6 +1,9 @@
 <script lang="ts">
   import type { MapPresence as ProjectedPosition } from './markerProjection'
-  let { positions = null }: { positions?: ProjectedPosition[] | null } = $props()
+  let {
+    positions = null,
+    locationName,
+  }: { locationName: string; positions?: ProjectedPosition[] | null } = $props()
   import { t } from '$lib/i18n'
   import panzoom from 'panzoom'
   import { tick } from 'svelte'
@@ -13,6 +16,7 @@
   let containerEl: HTMLElement | undefined = $state()
   let pz: ReturnType<typeof panzoom> | undefined
   let zoomPercent = $state(100)
+  let scale = $state(1)
   let fittedScale = 1
 
   $effect(() => {
@@ -21,11 +25,16 @@
 
   function syncZoom() {
     if (!pz) return
-    zoomPercent = Math.round((pz.getTransform().scale / fittedScale) * 100)
+    scale = pz.getTransform().scale
+    zoomPercent = Math.round((scale / fittedScale) * 100)
   }
 
   function zoomBy(factor: number) {
     if (!pz || !containerEl) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      pz.zoomTo(containerEl.clientWidth / 2, containerEl.clientHeight / 2, factor)
+      return
+    }
     pz.smoothZoom(containerEl.clientWidth / 2, containerEl.clientHeight / 2, factor)
     window.setTimeout(syncZoom, 180)
   }
@@ -103,7 +112,8 @@
     // Read both selections so switching plans also restores the framing.
     void mapState.selectedTier
     void mapState.selectedLocationId
-    if (pz && mapState.currentZoomLevel) {
+    void mapState.currentZoomLevel
+    if (pz) {
       void tick().then(resetView)
     }
   })
@@ -164,78 +174,84 @@
   )
   let MapAsset = $derived(getMapAsset(mapAssetKey))
   let hasDetailedMap = $derived(Boolean(isLocalZoom && MapAsset))
-  let selectedLocationLabel = $derived(
-    (mapState.selectedLocationId || $t.mapUi.unmappedArea).replaceAll('-', ' '),
-  )
 </script>
 
 <div class="map-frame" role="region" aria-label={$t.mapUi.regionLabel}>
-  <!-- Panzoom target -->
-  <div bind:this={containerEl} class="relative w-full h-full transform-origin-top-left">
-    <!-- SVG Map Render -->
-    {#if MapAsset}
+  {#if MapAsset}
+    <div
+      bind:this={containerEl}
+      class="drawing relative w-full h-full transform-origin-top-left"
+      class:overview={mapState.currentZoomLevel === 'OVERVIEW'}
+      class:detail={zoomPercent >= 150}
+    >
       <MapAsset />
-    {:else if isLocalZoom}
-      <section class="cartographic-gap" aria-live="polite">
-        <div class="gap-mark" aria-hidden="true"><span></span><i></i></div>
-        <p>{$t.mapUi.gapEyebrow}</p>
-        <h2 class="capitalize">{selectedLocationLabel}</h2>
-        <span>{$t.mapUi.gapCopy}</span>
-        <button type="button" onclick={() => mapState.selectLocation(null)}
-          >{$t.mapUi.returnToTierMap}</button
-        >
-      </section>
-    {:else}
-      <!-- Fallback for other tiers -->
-      <div class="flex items-center justify-center w-full h-full text-[#FFFFF0]">
-        <h2>{$t.mapUi.mapNotFound(mapState.selectedTier ?? '')}</h2>
-      </div>
-    {/if}
+      {#if mapState.showEntities}<MapOverlay {positions} {scale} />{/if}
+    </div>
+  {:else if isLocalZoom}
+    <section class="cartographic-gap" aria-live="polite">
+      <div class="gap-mark" aria-hidden="true"><span></span><i></i></div>
+      <p>{$t.mapUi.gapEyebrow}</p>
+      <h2>{locationName || $t.mapUi.unmappedArea}</h2>
+      <span>{$t.mapUi.gapCopy}</span>
+      <button type="button" onclick={() => mapState.selectLocation(null)}>
+        {$t.mapUi.returnToTierMap}
+      </button>
+    </section>
+  {:else}
+    <!-- Fallback for other tiers -->
+    <div class="flex items-center justify-center w-full h-full text-[#FFFFF0]">
+      <h2>{$t.mapUi.mapNotFound(mapState.selectedTier ?? '')}</h2>
+    </div>
+  {/if}
 
-    {#if isLocalZoom && hasDetailedMap}
+  {#if MapAsset}
+    {#if hasDetailedMap}
       <button class="back-to-tier" onclick={() => mapState.selectLocation(null)}>
         {$t.mapUi.backToTier}
       </button>
     {/if}
 
-    {#if MapAsset && mapState.currentZoomLevel !== 'OVERVIEW'}
+    {#if mapState.currentZoomLevel !== 'OVERVIEW'}
       <p class="canon-note" title={$t.mapUi.canonNoteTitle}>
         {$t.mapUi.canonNote}
       </p>
     {/if}
 
-    <!-- Dynamic Overlay for characters -->
-    {#if mapState.showEntities}<MapOverlay {positions} />{/if}
-  </div>
+    <div class="zoom-controls" data-hatsu-pass aria-label={$t.mapUi.zoomControls}>
+      <button
+        type="button"
+        onclick={() => zoomBy(1.25)}
+        onkeydown={handleMapKeydown}
+        aria-label={$t.mapUi.zoomIn}
+      >
+        +
+      </button>
+      <span aria-live="polite">{zoomPercent}%</span>
+      <button
+        type="button"
+        onclick={() => zoomBy(0.8)}
+        onkeydown={handleMapKeydown}
+        aria-label={$t.mapUi.zoomOut}
+      >
+        −
+      </button>
+      <button
+        class="reset"
+        type="button"
+        onclick={resetView}
+        onkeydown={handleMapKeydown}
+        aria-label={$t.mapUi.resetView}
+      >
+        ⌖
+      </button>
+    </div>
 
-  <div class="zoom-controls" data-hatsu-pass aria-label={$t.mapUi.zoomControls}>
-    <button
-      type="button"
-      onclick={() => zoomBy(1.25)}
-      onkeydown={handleMapKeydown}
-      aria-label={$t.mapUi.zoomIn}>+</button
-    >
-    <span aria-live="polite">{zoomPercent}%</span>
-    <button
-      type="button"
-      onclick={() => zoomBy(0.8)}
-      onkeydown={handleMapKeydown}
-      aria-label={$t.mapUi.zoomOut}>−</button
-    >
-    <button
-      class="reset"
-      type="button"
-      onclick={resetView}
-      onkeydown={handleMapKeydown}
-      aria-label={$t.mapUi.resetView}>⌖</button
-    >
-  </div>
-
-  <div class="keyboard-hint" aria-hidden="true">
-    <kbd>+</kbd><kbd>−</kbd>
-    {$t.mapUi.keyboardZoom} <kbd>0</kbd>
-    {$t.mapUi.keyboardReset}
-  </div>
+    <div class="keyboard-hint" aria-hidden="true">
+      <kbd>+</kbd><kbd>−</kbd>
+      {$t.mapUi.keyboardZoom} <kbd>0</kbd>
+      {$t.mapUi.keyboardReset}
+    </div>
+  {/if}
 </div>
 
 <style>
@@ -299,7 +315,7 @@
   }
   .zoom-controls span {
     color: var(--text-muted);
-    font: 0.5rem/1 var(--font-mono);
+    font: 0.72rem/1 var(--font-mono);
     text-align: center;
   }
   .zoom-controls .reset {
@@ -310,25 +326,25 @@
   .keyboard-hint {
     position: absolute;
     z-index: 15;
-    right: 1rem;
+    right: 5.75rem;
     bottom: 1rem;
     color: var(--text-faint);
-    font: 0.48rem/1 var(--font-mono);
+    font: 0.62rem/1 var(--font-mono);
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
   .canon-note {
     position: absolute;
     z-index: 15;
-    top: 3.55rem;
+    bottom: 0.75rem;
     left: 1rem;
     margin: 0;
-    padding: 0.34rem 0.48rem;
+    padding: 0.34rem 0.62rem;
     border: 1px solid rgba(200, 169, 86, 0.28);
     border-radius: 0.25rem;
     background: rgba(8, 14, 18, 0.86);
     color: var(--text-muted);
-    font: 0.46rem/1 var(--font-mono);
+    font: 0.61rem/1 var(--font-mono);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     backdrop-filter: blur(8px);
@@ -352,7 +368,9 @@
     height: fit-content;
     margin: auto;
     justify-items: center;
-    padding: 2rem;
+    max-height: 100%;
+    overflow: auto;
+    padding: 1rem;
     color: var(--text-secondary);
     text-align: center;
   }
@@ -395,7 +413,7 @@
   .cartographic-gap p {
     margin: 0 0 0.6rem;
     color: var(--accent-gold);
-    font: 0.52rem/1 var(--font-mono);
+    font: 0.63rem/1 var(--font-mono);
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }

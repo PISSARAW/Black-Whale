@@ -191,10 +191,22 @@ export function assignReferenceTimes({ prior, get, infer, select, set, hp, secon
   get('404.2').alternative =
     'La fiche événement du ch. 404 propose J11. Vérifier la distinction entre décès et annonce.'
   infer(
-    '407.1 408 409.0',
+    '407.1 408',
     [12, '-14:15'],
     'Le jeu est déjà engagé quand retentit la proclamation. Le signalement à 13 h ne date pas le début du jeu.',
   )
+  infer(
+    '409.0',
+    [12, '14:15-'],
+    'Le choc de la fermeture suit le message aux passagers et la carte Marché. Morena confirme ensuite la localisation.',
+  )
+  infer(
+    '415.9',
+    [12, '-14:15'],
+    'Le poste radio annonce encore la déclaration à venir. Le cartouche situe la réception à 14 h.',
+  )
+  get('415.1').why =
+    '13 h 50 situe le début de la séquence de la 1014. La demande à Babimyna suit la discussion sur le code et précède la diffusion.'
   infer('409.1 410.0', [12, '14:15-'], 'Suite du jeu après l’annonce, selon l’ordre du catalogue.')
   infer('412.0', [12, '09:00-'], 'Le report suit l’ouverture de la deuxième session.')
   infer(
@@ -204,7 +216,7 @@ export function assignReferenceTimes({ prior, get, infer, select, set, hp, secon
   )
   infer('415.2 415.4', [12, '14:15'], 'Réception supposée immédiate de la proclamation du ch. 413.')
   infer(
-    '415.3 415.5 415.6 415.7 415.8 415.9 416 417 418.1 418.2 418.3 419 420',
+    '415.3 415.5 415.6 415.7 415.8 416 417 418.1 418.2 418.3 419 420',
     [12, '14:15-'],
     'Séquence de la loi martiale. Le passage au Bureau de la justice à 14 h 55 ne borne pas les autres fils.',
   )
@@ -213,5 +225,4 @@ export function assignReferenceTimes({ prior, get, infer, select, set, hp, secon
     [12, '-14:15'],
     'Essai peu avant la proclamation. Durée de « peu avant » inconnue.',
   )
-  for (const r of select('413.4 413.5 407.0')) r.basis = 'Estimation'
 }

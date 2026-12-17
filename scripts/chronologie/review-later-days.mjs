@@ -1,4 +1,4 @@
-export function reviewLaterDays({ entry, ref, h, model, get, step, relative }) {
+export function reviewLaterDays({ entry, ref, h, model, get, step, relative, negotiation }) {
   // J11. The attack and the later administration of the poison are different events.
   entry(
     '402.0',
@@ -132,7 +132,7 @@ export function reviewLaterDays({ entry, ref, h, model, get, step, relative }) {
     note: 'Si la pensée concernant les trésors accompagne l’usage du téléphone dans la foule, elle relève du même passage. La formulation du projet peut être antérieure.',
     source: 'Chapter_406',
   })
-  // Card game. Keep 13:00 independent from the abduction. No dialogue count for unpublished volumes.
+  // The broadcast interrupts the game between chapters 408 and 409.
   const last = h(12, 20)
   for (const [id, note] of [
     [
@@ -143,33 +143,30 @@ export function reviewLaterDays({ entry, ref, h, model, get, step, relative }) {
       '408.0',
       'Le récit des origines est prononcé à la table entre les règles et la déduction géographique. Les années racontées ne sont pas du temps de jeu.',
     ],
-    [
-      '409.0',
-      'La déduction précède l’interruption par la proclamation de 14 h 15. Aucun changement de salle ni trajet physique vers le niveau 2.',
-    ],
   ]) {
     const r = ref(id, [last, h(14, 15)], { note, source: 'Chapter_407' })
     r.basis = 'Dernier contact approximatif'
   }
-  // Illustrative turn budgets are independent of the 13:00 missing-person report.
-  step('409.0', '413.5', {
-    min: -600,
-    max: -10,
-    note: 'Scénario de 10 s à 10 min pour les derniers échanges avant l’annonce. Aucun décompte de mots disponible.',
-    source: 'Chapter_409',
-  })
-  step('408.0', '409.0', {
-    min: -1800,
-    max: -180,
-    note: 'Si le récit et les réponses aux questions prennent 3 à 30 min sans interruption longue. Les pages originales manquent pour mesurer les tours.',
-    source: 'Chapter_408',
-  })
-  step('407.1', '408.0', {
-    min: -1200,
-    max: -120,
-    note: 'Si les règles et la première série de cartes prennent 2 à 20 min. Les temps de réflexion peuvent dépasser ce scénario.',
-    source: 'Chapter_407',
-  })
+  // The actual counts are shared with the post-broadcast calculations.
+  const cards = negotiation()
+  for (const [id, source, note] of [
+    [
+      '407.1',
+      'Chapter_407',
+      'Bienvenue de Morena jusqu’au récit de ses origines, puis jusqu’à la proclamation. Les silences prolongés déplaceraient le début vers une heure plus précoce.',
+    ],
+    [
+      '408.0',
+      'Chapter_408',
+      'Le récit commence avec la première carte. Le dernier tour est interrompu par la proclamation à la fin du chapitre 408.',
+    ],
+    [
+      '409.0',
+      'Chapter_409',
+      'Après le baiser, Borksen choisit les questions, élimine les cinq niveaux puis entend la fermeture de la porte centrale. Morena confirme sa déduction.',
+    ],
+  ])
+    step(id, '413.5', { min: cards[id][0], max: cards[id][1], note, source })
   // One broadcast, independent rooms. Do not accumulate successive reaction shots.
   step('415.3', '413.5', {
     min: 0,
@@ -202,9 +199,9 @@ export function reviewLaterDays({ entry, ref, h, model, get, step, relative }) {
     source: 'Chapter_415',
   })
   step('415.9', '413.5', {
-    min: 10,
-    max: 359,
-    note: 'L’ordre atteint la 1013. De 10 s à 5 min de délibération si la réponse est immédiate. Biscuit et Vergei refusent tout déplacement.',
+    min: -900,
+    max: -841,
+    note: 'Si Biscuit réagit dans la minute du message de 14 h, elle décide de rester avant la proclamation. La durée de sa réflexion reste inconnue.',
     source: 'Chapter_415',
   })
   step('417.2', '413.5', {

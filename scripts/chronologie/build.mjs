@@ -1,4 +1,5 @@
 import { assignReferenceTimes } from './assign-reference-times.mjs'
+import { nextChapters } from './next-chapters.mjs'
 import { fourth12 } from './fourth12.mjs'
 import { third12 } from './third12.mjs'
 import { second12 } from './second12.mjs'
@@ -68,6 +69,7 @@ const infer = (ids, [d, t], w) => set(ids, [d, t], { basis: 'Déduction', why: w
 const hp = (ids, [d, t], w) => set(ids, [d, t], { basis: 'Hunterpedia', why: w })
 const prior = (ids, [d, t], w) => set(ids, [d, t], { basis: 'Livres · fil précédent', why: w })
 assignReferenceTimes({ prior, get, infer, select, set, hp, seconds })
+for (const r of select('413.4 413.5 407.0')) r.basis = 'Estimation'
 for (const [id, place] of Object.entries({
   '401.0': 'Tier 1 - Room 1014 (probable)',
   '402.0': 'Tier 1 - tournée des suites (Hunterpedia)',
@@ -151,7 +153,9 @@ const chains = [
   '413.4 414.2 413.5 417.2 417.3',
   '417.2 417.4',
   '413.5 417.5',
-  ...select('415.2 415.3 415.4 415.5 415.6 415.7 415.8 415.9 416.2').map((r) => '413.5 ' + r.id),
+  ...select('415.2 415.3 415.4 415.5 415.6 415.7 415.8 416.2').map((r) => '413.5 ' + r.id),
+  '415.0 415.1 413.5',
+  '415.9 413.5',
   '413.5 409.1 410.0 410.1 415.10',
   '413.5 416.0 416.1 416.3 417.0 417.1 410.2',
   '416.2 416.3',
@@ -264,6 +268,7 @@ review12(rows)
 second12(rows)
 third12(rows)
 fourth12(rows)
+nextChapters(rows, edges)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,

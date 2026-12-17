@@ -253,4 +253,47 @@ export function checkCutsAndClocks({ scene, assert, elements, find, catalogue })
   assert(!find('12', '10:08', { query: '', tier: '1', precision: 'batch12' }).includes('Ch. 405.1'))
   assert(find('12', '', { query: '', tier: '1', precision: 'batch12' }).includes('Ch. 405.1'))
   console.log('Quatrième lecture vérifiée, caméra et casino contrôlés aux minutes limites.')
+
+  elements.next420.onclick()
+  assert.equal(elements.results.children.length, 61)
+  const next = catalogue.filter((r) => Number.parseInt(r.id) >= 407)
+  assert.equal(next.length, 61)
+  for (const r of next) {
+    assert(r.sequence.text.length > 50, r.id)
+    assert(r.sequence.url.includes('/hxh-' + r.id.split('.')[0] + '-'), r.id)
+  }
+  elements.game410.onclick()
+  assert.equal(elements.results.children.length, 5)
+  const turns = ['407.1', '408.0', '409.1', '409.0', '410.0'].map(scene)
+  for (const key of ['lo', 'hi']) {
+    for (let i = 1; i < turns.length; i++) assert(turns[i - 1].model[key] < turns[i].model[key])
+    assert.equal(scene('416.3').model[key], scene('418.1').model[key])
+  }
+  const signal = scene('413.5').lo
+  assert(scene('408.0').model.hi < signal && scene('409.1').model.lo > signal)
+  assert(scene('415.9').hi < signal)
+  assert(scene('415.1').sequence.action.lo > scene('415.0').hi)
+  assert(
+    !find('12', '13:50', { query: 'Babimyna', tier: '1', precision: 'next420' }).includes(
+      'Ch. 415.1',
+    ),
+  )
+  assert(
+    find('12', '13:52', { query: 'Babimyna', tier: '1', precision: 'next420' }).includes(
+      'Ch. 415.1',
+    ),
+  )
+  assert(
+    find('12', '14:00', { query: '1013', tier: '1', precision: 'next420' }).includes('Ch. 415.9'),
+  )
+  assert(
+    !find('12', '14:15', { query: '1013', tier: '1', precision: 'next420' }).includes('Ch. 415.9'),
+  )
+  assert(!find('12', '14:18', { query: '', tier: '2', precision: 'game410' }).includes('Ch. 409.0'))
+  assert(find('12', '14:19', { query: '', tier: '3', precision: 'game410' }).includes('Ch. 409.0'))
+  assert(find('12', '14:17', { query: '', tier: '1', precision: 'next420' }).includes('Ch. 416.3'))
+  elements.simulate.checked = false
+  assert(!find('12', '14:14', { query: '', tier: '', precision: 'next420' }).includes('Ch. 409.0'))
+  assert(scene('409.0').links.some((l) => l.includes('409.1 → 409.0')))
+  console.log('61 scènes des chapitres 407 à 420, négociation et simultanéité du tir vérifiées.')
 }

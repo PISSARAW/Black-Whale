@@ -1,6 +1,7 @@
 import { reviewLaterDays } from './review-later-days.mjs'
 import { reviewDaysNineTen } from './review-days-nine-ten.mjs'
 import { reviewOpening } from './review-opening.mjs'
+import { negotiation } from './next-chapters.mjs'
 import { propagate } from './constraints.mjs'
 import assert from 'node:assert/strict'
 
@@ -94,7 +95,7 @@ export function review(rows) {
     relative,
     local,
   })
-  reviewLaterDays({ entry, ref, h, model, get, step, relative })
+  reviewLaterDays({ entry, ref, h, model, get, step, relative, negotiation })
   // Bound the apparent shooting from both ends of Benjamin’s itinerary.
   const raid = get('418.1'),
     arrival = get('410.2')

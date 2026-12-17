@@ -1,4 +1,5 @@
-import type { PositionObservation } from '@black-whale/world-model'
+import { applyMovements } from './movementReview'
+import type { PositionObservation, WorldTimeline } from '@black-whale/world-model'
 import type { Frame } from './synchronizedPositions'
 
 // Fixed cohort from 2d9967628. Do not select by current status, which changes after review.
@@ -181,7 +182,8 @@ function usable(r: Review, anchors: PositionObservation[]) {
   )
 }
 function compatible(r: Review, source: Frame, target: Frame) {
-  if (r.kind === 'sighting' || r.source === '415.2') return exactPair(source, target)
+  if (r.kind === 'sighting' || r.source === '415.2' || r.source === '413.5')
+    return exactPair(source, target)
   const a = source.moment.time,
     b = target.moment.time
   return a && b && b.latest != null && a.earliest <= b.latest && b.latest <= a.earliest + 5 / 60
@@ -212,9 +214,23 @@ function addConclusion(
     revealedAtChapter: Math.max(target.moment.chapter, ...anchors.map((a) => a.revealedAtChapter)),
   })
 }
-export function applyReviews(frames: Map<string, Frame>, index: Index) {
+// Ordering the proclamation before its listeners exposes six further targets.
+export const announcementReviews = new Map<string, Review>()
+for (const id of ['kanjidol', 'ridge', 'basho', 'chiyamasi', 'yushohi']) {
+  announcementReviews.set('413.5/' + id, reviews.get('415.2/' + id)!)
+}
+announcementReviews.set('415.2/prince-benjamin', {
+  source: '413.5',
+  kind: 'deduction',
+  reason:
+    'Benjamin prononce le message depuis la 1001. La réaction de Camilla est placée à la même minute, sous réserve du délai de diffusion.',
+})
+
+export function applyReviews(frames: Map<string, Frame>, index: Index, timeline: WorldTimeline) {
   const byRef = new Map<string, Frame>()
   for (const f of frames.values())
     if (!f.moment.eventId.startsWith('phase:')) for (const s of f.scenes) byRef.set(s.id, f)
-  for (const [key, r] of reviews) addConclusion(key, r, { byRef, index })
+  for (const rows of [reviews, announcementReviews])
+    for (const [key, r] of rows) addConclusion(key, r, { byRef, index })
+  applyMovements({ timeline, byRef, index })
 }

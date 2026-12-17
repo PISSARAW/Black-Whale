@@ -1,3 +1,4 @@
+import { movementReviews, applyMovements } from './movementReview'
 import { describe, it, expect } from 'vitest'
 import {
   buildWorldTimeline,
@@ -134,8 +135,92 @@ describe('voyage positions by physical body', () => {
       'books-PROBABLE': 9,
       'books-POSSIBLE': 39,
       'books-LAST_KNOWN': 3,
-      'catalogue-PROBABLE': 13,
-      'catalogue-POSSIBLE': 50,
+      'catalogue-PROBABLE': 18,
+      'catalogue-POSSIBLE': 45,
+    })
+  })
+  it('checks the 89 remaining hypotheses separately from new proclamation targets', () => {
+    const base = buildWorldTimeline(events, {
+      targetEventId: events[0]!.id,
+      revealedThroughChapter: 420,
+    })
+    const { index, timeline, frames } = synchronizedPositions(
+      { events, chapters, characters },
+      base,
+    )
+    const byRef = new Map(
+      [...frames.values()]
+        .filter((f) => !f.moment.eventId.startsWith('phase:'))
+        .map((f) => [f.scenes[0]?.id ?? '', f]),
+    )
+    const promoted = []
+    expect(movementReviews.size).toBe(89)
+    for (const key of movementReviews.keys()) {
+      expect(reviews.has(key)).toBe(true)
+      const [ref, id] = key.split('/') as [string, string]
+      const target = byRef.get(ref)!.moment
+      const result = positionAt({ ...timeline, target }, index.get(id) ?? [])
+      if (result.status === 'PROBABLE') promoted.push(key)
+      else expect(result.status, key).toBe('POSSIBLE')
+    }
+    expect(promoted.sort()).toEqual([
+      '414.2/bharate',
+      '414.2/prince-luzurus',
+      '414.2/rice',
+      '415.0/balsamilco-might',
+      '415.1/balsamilco-might',
+    ])
+    const order = timeline.moments.map((m) => m.eventId)
+    for (const ref of ['415.2', '415.7', '417.2'])
+      expect(order.indexOf(byRef.get(ref)!.moment.eventId)).toBeGreaterThan(
+        order.indexOf(byRef.get('413.5')!.moment.eventId),
+      )
+  })
+  it('requires both guards, matching times and an uninterrupted stay', () => {
+    const base = buildWorldTimeline(events, {
+      targetEventId: events[0]!.id,
+      revealedThroughChapter: 420,
+    })
+    const { index, timeline, frames } = synchronizedPositions(
+      { events, chapters, characters },
+      base,
+    )
+    const byRef = new Map(
+      [...frames.values()]
+        .filter((f) => !f.moment.eventId.startsWith('phase:'))
+        .map((f) => [f.scenes[0]?.id ?? '', f]),
+    )
+    const original = new Map(
+      [...index].map(([id, rows]) => [id, rows.filter((r) => !r.supportedBy)]),
+    )
+    const status = (id: string, ref: string) =>
+      positionAt({ ...timeline, target: byRef.get(ref)!.moment }, original.get(id)!).status
+    const saved = original.get('yushohi')!
+    original.delete('yushohi')
+    applyMovements({ index: original, byRef, timeline })
+    expect(status('rice', '414.2')).toBe('POSSIBLE')
+    expect(status('balsamilco-might', '415.0')).toBe('POSSIBLE')
+    original.set('yushohi', saved)
+    const report = byRef.get('414.1')!.moment.time!
+    report.earliest -= 1 / 60
+    original
+      .get('balsamilco-might')!
+      .push({
+        eventId: byRef.get('413.4')!.moment.eventId,
+        sourceId: 'departure',
+        revealedAtChapter: 413,
+        kind: 'break',
+        locationId: null,
+      })
+    applyMovements({ index: original, byRef, timeline })
+    expect(status('rice', '414.2')).toBe('POSSIBLE')
+    expect(status('balsamilco-might', '415.0')).toBe('POSSIBLE')
+  })
+  it('does not disclose the discovery of Balsamilco before chapter 417', () => {
+    expect(snapshot(416)('balsamilco-might', 'scene:415.1').status).toBe('POSSIBLE')
+    expect(snapshot(417)('balsamilco-might', 'scene:415.1')).toMatchObject({
+      status: 'PROBABLE',
+      sourceIds: expect.arrayContaining(['414.2', '417.2']),
     })
   })
   it('withholds the outcome of the fight until the second observation is available', () => {

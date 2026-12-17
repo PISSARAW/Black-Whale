@@ -200,7 +200,6 @@ function observations(data: PositionCatalogue, base: WorldTimeline, frames: Map<
     )
   }
   for (const f of frames.values()) addScene(index, f, base.revealedThroughChapter)
-  applyReviews(frames, index)
   return index
 }
 export function synchronizedPositions(data: PositionCatalogue, base: WorldTimeline) {
@@ -208,5 +207,7 @@ export function synchronizedPositions(data: PositionCatalogue, base: WorldTimeli
   const frames = makeFrames(rows, base)
   const moments = rows.length ? ordered(frames) : base.moments
   const timeline = { ...base, moments, target: frames.get(base.target.eventId)!.moment }
-  return { timeline, frames, index: observations(data, base, frames) }
+  const index = observations(data, base, frames)
+  applyReviews(frames, index, timeline)
+  return { timeline, frames, index }
 }

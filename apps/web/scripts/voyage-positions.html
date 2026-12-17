@@ -165,6 +165,8 @@
       <label
         >Vérification<select id="review">
           <option value="">Toutes les lignes</option>
+          <option value="movement">89 positions recoupées</option>
+          <option value="announcement">6 cas liés à la proclamation</option>
           <option value="all">119 hypothèses initiales</option>
           <option value="Livres">Planches de Livres</option>
           <option value="Catalogue">Catalogue seul</option>
@@ -266,7 +268,9 @@
       results = rows.filter(
         (r) =>
           (!$('review').value ||
-            ($('review').value === 'all' ? !!r[10] : r[10] === $('review').value)) &&
+            ($('review').value === 'all'
+              ? !!r[10]
+              : r[10] === $('review').value || r[11] === $('review').value)) &&
           (!matches || matches.has(r[2])) &&
           (!c || r[0] === c) &&
           (!d || r[6] === d) &&
@@ -296,7 +300,10 @@
               : '',
           ],
           [r[6]],
-          [r[7], [r[10], r[8]].filter(Boolean).join(' · ')],
+          [
+            r[7],
+            [r[11] ? 'Recoupement des déplacements' : r[10], r[8]].filter(Boolean).join(' · '),
+          ],
         ]) {
           const cell = tr.insertCell()
           cell.textContent = text

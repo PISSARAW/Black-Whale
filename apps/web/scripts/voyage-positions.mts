@@ -1,4 +1,5 @@
-import { reviews } from '../src/lib/server/positionReview'
+import { movementReviews } from '../src/lib/server/movementReview'
+import { reviews, announcementReviews } from '../src/lib/server/positionReview'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
@@ -148,8 +149,16 @@ function report(f: Frame, id: string) {
     : step?.place === null && step.moving?.includes(id)
       ? 'En transit'
       : statuses[r.status]
-  const review = reviews.get(ref + '/' + id)
-  const evidence = [history, evidenceFor(r), review?.reason, step && !phase ? describe(scene) : '']
+  const key = ref + '/' + id
+  const review = reviews.get(key)
+  const movement = movementReviews.get(key)
+  const announcement = announcementReviews.get(key)
+  const evidence = [
+    history,
+    evidenceFor(r),
+    movement ?? announcement?.reason ?? review?.reason,
+    step && !phase ? describe(scene) : '',
+  ]
     .filter(Boolean)
     .join(' / ')
   const place = step?.uncharted ?? (r.locationId ? location(r.locationId) : '—')
@@ -166,6 +175,7 @@ function report(f: Frame, id: string) {
     evidence,
     phase ? '' : scenario(scene),
     review ? (m.chapter <= 400 ? 'Livres' : 'Catalogue') : '',
+    movement ? 'movement' : announcement ? 'announcement' : '',
   ])
 }
 for (const m of timeline.moments.filter((m) => m.chapter >= 359)) {

@@ -286,12 +286,20 @@ export async function loadShipPage(event: Parameters<PageServerLoad>[0]) {
     perspective: await perspectiveFor(perspectiveId, metadata.eventId, maxChapter),
     ...(selected && perspectiveId === 'reader'
       ? await readerReconstruction(present, {
+          moment: url.searchParams.get('moment'),
           allowedEvents: new Set(events.flatMap((e) => (e.sourceId ? [e.sourceId] : []))),
           selected,
           locations: catalog.locations,
           maxChapter: maxChapter ?? Math.max(...events.map((e) => e.chapter.number)),
         })
-      : { characterStates: [], worldPositions: [], routeWindows: {}, nenNotes: [] }),
+      : {
+          shipMoments: [],
+          selectedMoment: null,
+          characterStates: [],
+          worldPositions: [],
+          routeWindows: {},
+          nenNotes: [],
+        }),
     worldState: currentPayload(present, characters),
     nextEventDelta: buildShipEventDelta(present, nextEvent),
     nextChapterState: futurePayload(nextChapterWorld, chapter.number, maxChapter),

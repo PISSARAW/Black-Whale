@@ -29,11 +29,24 @@
   import { readShipUrlState, writeShipUrlState } from './shipUrlState'
 
   let { data }: { data: PageData } = $props()
+  function currentView() {
+    return {
+      tier: mapState.selectedTier,
+      location: mapState.selectedLocationId,
+      positionFilter: mapState.positionFilter,
+      showEntities: mapState.showEntities,
+      entityType: mapState.filters.entityType,
+      factions: [...mapState.filters.factions],
+      beyondLineage: mapState.filters.beyondLineage,
+      showUnknownPositions: mapState.filters.showUnknownPositions,
+    }
+  }
+
   const ship = createShipController({
     data: () => data,
     copy: () => $t,
     locale: () => $locale,
-    url: () => page.url,
+    url: () => writeShipUrlState(page.url, currentView()),
   })
   type Panel = 'filters' | 'tracking' | 'guide'
   let panel: Panel | null = $state(null)
@@ -128,16 +141,7 @@
 
   $effect(() => {
     if (!urlStateReady) return
-    const state = {
-      tier: mapState.selectedTier,
-      location: mapState.selectedLocationId,
-      positionFilter: mapState.positionFilter,
-      showEntities: mapState.showEntities,
-      entityType: mapState.filters.entityType,
-      factions: [...mapState.filters.factions],
-      beyondLineage: mapState.filters.beyondLineage,
-      showUnknownPositions: mapState.filters.showUnknownPositions,
-    }
+    const state = currentView()
     const current = untrack(() => page.url)
     const next = writeShipUrlState(current, state)
     const spatialKey = `${state.tier || ''}|${state.location || ''}`
@@ -334,6 +338,6 @@
         </aside>
       {/if}
     </div>
-    <ShipTimeline {data} {ship} />
+    <ShipTimeline {data} {ship} reconstructing={reader && !!mapState.positionFilter} />
   </section>
 </div>

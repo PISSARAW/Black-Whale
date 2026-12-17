@@ -1116,3 +1116,55 @@ elements.time176.value='13:00'
 elements.time176.oninput()
 assert.match(elements.project176.children[0].textContent,/incompatible/)
 console.log('176 fiches contrôlées, 7 priorités, 64 gains, 6 minutes conditionnelles et 4 fenêtres au-delà d’une heure.')
+
+const graph170 = runInNewContext('graph170', context)
+const clocks170 = new Map(graph170.clocks.map(([id,day,lo,hi])=>[id,{day,lo,hi}]))
+const batch170 = catalogue.filter(r=>r.detail170)
+assert.equal(batch170.length,170)
+for (const [a,b,min,max=Infinity] of graph170.edges) {
+  const x = clocks170.get(a), y = clocks170.get(b)
+  assert.equal(x.day,y.day)
+  for(const t of [v=>v.lo,v=>v.hi,v=>Math.floor((v.lo+v.hi)/2)]){
+    const delay = t(y)-t(x)
+    assert(min<=delay && delay<=max,a+' → '+b)
+  }
+}
+for (const r of batch170) {
+  const w=r.detail170
+  assert(w.note.length>55 && w.lo>=r.refined.lo && w.hi<=r.refined.hi,r.id)
+  assert.equal(w.example,Math.floor((w.lo+w.hi)/2))
+  assert.equal(w.gain,r.refined.hi-r.refined.lo-w.hi+w.lo,r.id)
+  for(const id of [r.id,w.reference].filter(Boolean)){
+    elements.anchor170.value=id
+    elements.anchor170.onchange()
+    assert(elements.project170.children.some(c=>c.textContent.includes('(repère)')),id)
+  }
+}
+for(const [id,n] of Object.entries({review170:170,priority170:4,gain170:31,minute170:4,open170:166})){
+  elements[id].onclick()
+  assert.equal(elements.results.children.length,n,id)
+}
+assert.deepEqual([...find('','','','','minute170')].sort(),['369.4','385.2','385.3','387.2'].map(id=>'Ch. '+id))
+assert.deepEqual([...find('','','','','priority170')].sort(),['373.0','373.1','373.2','404.2'].map(id=>'Ch. '+id))
+assert(find('12','04:20','','','priority170').includes('Ch. 404.2'))
+assert(!find('12','04:21','','','priority170').includes('Ch. 404.2'))
+assert(find('12','04:21','','','priority176').includes('Ch. 404.2'))
+assert(!find('8','21:04','','','minute170').includes('Ch. 387.2'))
+elements.anchor170.value='shot'
+elements.time170.value='15:01'
+elements.time170.oninput()
+assert(elements.project170.children.some(c=>c.textContent.includes('Camilla tire sur Benjamin')))
+elements.time170.value='13:00'
+elements.time170.oninput()
+assert.match(elements.project170.children[0].textContent,/incompatible/)
+console.log('170 fiches vérifiées, 31 gains sous hypothèses, 4 fiches dans une minute et 166 ouvertes.')
+elements.time170.value='16:00'
+elements.second170.checked=true
+elements.second170.onchange()
+const relative170 = elements.project170.children.map(c=>c.textContent).join(' ')
+assert(relative170.includes('16:00:05 – 16:00:29 · Camilla rouvre les yeux'))
+assert(relative170.includes('16:00:09 – 16:00:40 · 373.2'))
+assert(relative170.includes('16:01:32 – 16:05 · Camilla tire sur Benjamin'))
+elements.time170.value='16:00:15'
+elements.time170.oninput()
+assert(elements.project170.children.some(c=>c.textContent.includes('16:01:47 – 16:05:15')))

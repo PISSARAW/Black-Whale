@@ -30,7 +30,7 @@
 <label>Début possible du contrôle<input type="time" value="11:45" max="11:59" id="sweep"></label>
 <label>Incertitude autour des deux heures<select id="margin"><option value="15">± 15 min</option><option value="5">± 5 min</option><option value="30">± 30 min</option><option value="0">Deux heures fixes</option></select></label>
 <h3>Tester une minute commune aux calculs</h3>
-<p>Fixez une minute pour une scène. Les autres plages se recalculent à partir du même passage de Nobunaga. Le test suppose que le regard tombe pendant le commentaire et que la décision précède la consultation de Hinrigh. Aucune horloge ne relie le casino à la 3101.</p>
+<p>Fixez une minute pour une scène. Les autres plages se recalculent à partir du même passage de Nobunaga. Le test suppose que le regard tombe pendant le commentaire et que la décision précède la consultation de Hinrigh. Aucune horloge ne relie le casino à la 3101. Les milieux des six plages donnent un exemple commun compatible avec ces contraintes. Les secondes servent à vérifier les écarts. Ce scénario n’est pas plus probable que les autres.</p>
 <label>Repère à tester<select id="pin12"><option value="">Aucun</option><option value="play">Hisoka demande une carte</option><option value="look">Bonolenov reconnaît Hisoka</option><option value="camera">Hinrigh consulte la caméra</option><option value="entry">Nobunaga entre dans le piège</option><option value="office">Réunion chez les Cha-R</option><option value="maze">Phinks parle dans le dédale</option></select></label>
 <label>Minute supposée<input id="time12" type="time" value="10:16"></label>
 <div id="linked12" aria-live="polite"></div><h3>Calcul avec le seul émetteur</h3>
@@ -113,7 +113,7 @@ function rewind(){
  const joint=linkedTimes(index.get('406.0').review12.network,lo,hi,pin,hour12*3600+min12*60)
  const names={play:'405.0 · Première demande de carte',look:'405.1 · Regard de Bonolenov',camera:'395.0 · Lecture de la caméra',entry:'398.2 · Entrée de Nobunaga',office:'405.3 · Début de la réunion',maze:'406.0 · Première remarque de Phinks'}
  if(!joint)add(linked,'p',el('time12').value?'Minute incompatible avec ces hypothèses.':'Indiquez une minute à tester.')
- else for(const [id,[l,h]] of Object.entries(joint))add(linked,'p',fmt(l)+' – '+fmt(h)+' · '+names[id])
+ else for(const [id,[l,h]] of Object.entries(joint))add(linked,'p',fmt(l)+' – '+fmt(h)+' · '+names[id]+' · exemple central '+fmt(Math.floor((l+h)/2)))
  function line(title,l,u){const p=document.createElement('p');p.textContent=shifted(l)+' – '+shifted(u)+' · '+title;out.append(p)}
  line('Transformation de l’émetteur',start-7200-margin,end-7200+margin)
  line('N · entrée de Nobunaga',lo,hi)
@@ -144,7 +144,7 @@ function varyDelay(){
 el('delay').onchange=varyDelay
 varyDelay()
 const readings=data.filter(r=>r.reading)
-el('coverage').textContent='Dernière passe · '+audit.filter(r=>r.review12).length+' scènes, dont 8 relues dans Livres et 4 sur traduction. Le calcul du J12 relie le casino, la 3101 et le trajet de Tajao. Aucun nouvel horaire absolu confirmé. Sur les '+audit.length+' scènes réexaminées, '+audit.filter(r=>r.audit.kind==='bound').length+' ont un nouveau créneau d’une heure ou moins par recoupement et '+audit.filter(r=>r.audit.kind==='scenario'&&!wide(r)).length+' autres sous hypothèses. Il en reste '+audit.filter(wide).length+' au-delà d’une heure, dont '+audit.filter(r=>!r.day).length+' souvenirs hors voyage. '+readings.length+' extraits dans Livres, soit '+readings.reduce((n,r)=>n+r.reading.lines.length,0)+' cases ou groupes de cases.'
+el('coverage').textContent='Dernière passe · '+audit.filter(r=>r.review12).length+' scènes, dont 8 relues dans Livres et 4 sur traduction. Au J2, la réplique de Benjamin replace la visite de Camilla dans l’après-midi. Au J12, le calcul relie le casino, la 3101 et le trajet de Tajao. Aucun nouvel horaire absolu confirmé. Sur les '+audit.length+' scènes réexaminées, '+audit.filter(r=>r.audit.kind==='bound').length+' ont un nouveau créneau d’une heure ou moins par recoupement et '+audit.filter(r=>r.audit.kind==='scenario'&&!wide(r)).length+' autres sous hypothèses. Il en reste '+audit.filter(wide).length+' au-delà d’une heure, dont '+audit.filter(r=>!r.day).length+' souvenirs hors voyage. '+readings.length+' extraits dans Livres, soit '+readings.reduce((n,r)=>n+r.reading.lines.length,0)+' cases ou groupes de cases.'
 const day=el('day'),minute=el('minute'),tier=el('tier'),query=el('query'),precision=el('precision')
 for(let i=1;i<=12;i++)day.add(new Option('Jour '+i,i))
 day.add(new Option('Hors séquence','x'))
@@ -187,6 +187,14 @@ function draw(){
  if(r.alternative)add(title,'em',' · Point à vérifier')
  add(a,'div',r.place.replaceAll(' - ',' · ').replace(/Room /g,'Suite '))
  const d=add(a,'details','');add(d,'summary','Justification et repères');add(d,'p',r.why)
+ if(r.second12){
+ const v=r.second12,b=add(d,'div','')
+ b.className='audit'
+ add(b,'strong','Nouveaux recoupements · '+v.source)
+ add(b,'p',v.text)
+ for(const [name,l,h] of v.parts)add(b,'p',name+' · '+l+(l===h?'':'–'+h)+' s')
+ for(const [name,l,h] of v.times)add(b,'p',name+' · '+fmt(l)+(l===h?'':' – '+fmt(h)))
+ }
  if(r.review12){
  const v=r.review12,b=add(d,'div','')
  b.className='audit'

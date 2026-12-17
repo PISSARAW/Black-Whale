@@ -197,7 +197,7 @@ export function review(rows) {
     '373.0',
     0,
     0,
-    'Origine locale au début de la confrontation en 1002. Les aveux de Tuffdy à 10 h 01 et l’audience du lendemain ne datent pas la visite du soir.',
+    'Origine locale au début de la confrontation en 1002. Les aveux de Tuffdy à 10 h 01 et l’audience du lendemain ne datent pas la visite de Camilla.',
   )
   local(
     '373.1',

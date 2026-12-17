@@ -153,9 +153,9 @@ const pages = {
   394.2: [
     'Tome 38 · p. 77–83 · souvenir de tir et discussion des soldats. La narration présente ne donne pas la durée de l’entraînement ancien.',
     [
-      ['Détonation et recul', 0, 0.5, 2.0],
-      ['Réaction du militaire', 0, 1.0, 4.0],
-      ['Exclamation', 8, 0, 1],
+      ['Détonation et recul supposés, hors champ', 0, 0.5, 2.0],
+      ['Réaction supposée du militaire', 0, 1.0, 4.0],
+      ['Aucune exclamation attribuable avec certitude au souvenir', 0, 0, 0],
       ['Retour au groupe qui raconte les faits', 0, 0.0, 0.0],
       ['Image du prince armé, pas de deuxième tir déduit', 0, 0.0, 0.0],
     ],
@@ -1169,7 +1169,7 @@ const pages = {
     [
       ['Ouverture du banquet et plan de la salle', 0, 0, 0],
       ['Présentation des spectacles', 28, 0, 1],
-      ['Annonce de la retransmission', 42, 0, 1],
+      ['Désistement tardif de Salé-Salé pour raison de santé', 37, 0, 1],
       ['Réaction à table et discussion des jumelles', 50, 0, 1],
       ['Programme affiché et intentions de Melody, pensée', 0, 0, 0],
       ['Montage des numéros, durée des prestations exclue', 0, 0, 0],
@@ -1894,7 +1894,7 @@ const pages = {
     ],
   ],
   371.1: [
-    'Tome 36 · p. 17–19 · niveau 5, couloir du grand réfectoire. Les coups séparant le défi de la défaite sont élidés et exclus.',
+    'Tome 36 · folios 17–22 · niveau 5, couloir du grand réfectoire. Les coups séparant le défi de la défaite sont élidés et exclus.',
     [
       ['17.1 · prix du passage', 6, 0, 1],
       ['17.2 · justification du péage', 20, 0, 1],
@@ -1908,6 +1908,8 @@ const pages = {
       ['18.4 · transition vers l’interrogatoire', 14, 0, 1],
       ['19.1 · interrogatoire après la défaite', 78, 0, 1],
       ['19.2 · précisions sur les indépendants', 29, 0, 1],
+      ['20–21 · accès au niveau 1, militaires et laissez-passer', 88, 0, 3],
+      ['21–22 · collecte, consigne de Phinks et nouvelle mission', 66, 0, 3],
     ],
   ],
   371.2: [

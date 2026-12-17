@@ -56,9 +56,9 @@ assert.throws(() => propagate(rows, [['b', 'a', 1]]), /impossible/)
 console.log('Filtres, propagation et contradictions vérifiés.')
 assert.equal(find('', '', '', '', 'wide').length, 157)
 assert.equal(find('', '', '', '', 'reading').length, 138)
-assert.equal(find('', '', '', '', 'model').length, 150)
+assert.equal(find('', '', '', '', 'model').length, 152)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 30)
+assert.equal(find('', '', '', '', 'wide').length, 27)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -166,13 +166,15 @@ for (const [filter, n] of Object.entries({
   sixthgain: 5,
   seventh: 34,
   seventhgain: 2,
-  gained: 90,
+  gained: 93,
   relative: 5,
   eighth: 32,
-  open: 8,
+  open: 6,
   past: 5,
   sync: 31,
-  remaining: 30,
+  montage: 30,
+  montagegain: 3,
+  remaining: 27,
 })) {
   for (const simulation of [true, false]) {
     elements.simulate.checked = simulation
@@ -197,12 +199,12 @@ assert(scene('386.3').audit.example < scene('386.5').audit.example)
 assert(scene('420.3').audit.example > scene('419.4').audit.example)
 assert(scene('394.1').audit.offset.lo > scene('394.0').audit.offset.lo)
 elements.reviewLeft.onclick()
-assert.equal(elements.results.children.length, 30)
+assert.equal(elements.results.children.length, 27)
 elements.origin.value = '398.2'
 elements.originTime.value = '11:30'
 elements.originTime.oninput()
 assert(elements.projection.children.at(-1).textContent.includes('11:39:48 – 11:42'))
-assert.equal(elements.results.children.length, 30)
+assert.equal(elements.results.children.length, 27)
 assert.equal(scene('398.2').lo, 0)
 const secondPass = reviewed.filter((r) => r.recheck)
 assert.equal(secondPass.length, 70)
@@ -481,4 +483,56 @@ elements.simulate.checked = false
 // An undated scene is searchable without a time, never at every minute.
 assert(find('9', '', 'Salkov', '1', 'unknown').includes('Ch. 386.7'))
 assert(!find('9', '09:56', 'Salkov', '1').includes('Ch. 386.7'))
-console.log('31 scènes vérifiées, 30 plages au-delà d’une heure en simulation.')
+console.log('31 scènes vérifiées, 30 plages avant la passe suivante.')
+elements.montage.onclick()
+assert.equal(elements.results.children.length, 30)
+const batch30 = catalogue.filter((r) => r.montage)
+assert.equal(batch30.filter((r) => r.reading).length, 24)
+for (const r of batch30) {
+  const { previous, parts, times, text, source } = r.montage,
+    m = r.model ?? r
+  assert(source && text.length > 90 && previous[1] - previous[0] > 3600, r.id)
+  assert(previous[0] <= m.lo && m.hi <= previous[1], r.id)
+  assert(parts.length + times.length, r.id)
+  for (const [name, l, h] of [...parts, ...times])
+    assert(
+      name && Number.isInteger(l) && Number.isInteger(h) && 0 <= l && l <= h && h < 86400,
+      r.id,
+    )
+}
+elements.montagegain.onclick()
+assert.equal(elements.results.children.length, 3)
+const toll = scene('371.1'),
+  tomb = scene('371.2'),
+  bed = scene('382.4')
+assert(toll.model.lo >= scene('371.0').lo + scene('371.0').reading.min)
+assert.equal(toll.model.hi + toll.reading.min + 13, tomb.model.hi)
+assert(toll.audit.example + toll.reading.max + 20 <= tomb.audit.example)
+assert.equal(tomb.model.hi + tomb.reading.min + 30, scene('372.0').lo + 59)
+assert(toll.model.hi < 36000)
+assert.equal(bed.model.hi + bed.reading.min, scene('382.5').lo)
+assert.equal(bed.lo, 0)
+assert.equal(tomb.hi, 86399)
+assert.equal(toll.hi, 86399)
+elements.simulate.checked = true
+for (const [id, when, yes] of [
+  ['371.1', '09:47', true],
+  ['371.1', '09:46', false],
+  ['371.2', '09:49', true],
+  ['371.2', '09:48', false],
+  ['382.4', '19:29', false],
+  ['382.4', '19:30', true],
+  ['382.4', '19:59', true],
+  ['382.4', '20:00', false],
+]) {
+  const r = scene(id)
+  assert.equal(
+    find(String(r.day), when, '', r.tier, 'montagegain').includes('Ch. ' + id),
+    yes,
+    id + ' ' + when,
+  )
+}
+elements.simulate.checked = false
+assert(!find('2', '09:51').includes('Ch. 371.1'))
+assert(!find('2', '09:57').includes('Ch. 371.2'))
+console.log('30 fiches contrôlées, 3 scénarios conditionnels et 27 plages encore larges.')

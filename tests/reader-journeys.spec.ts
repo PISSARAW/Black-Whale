@@ -6,7 +6,6 @@ const film = '/cinema/morenas-game'
 const languages = {
   en: {
     prefix: '',
-    entrances: ['Follow the story', 'Explore the ship', 'Play', 'Watch'],
     cinema: 'Films through chapter 359',
     map: 'Open on the ship map',
     walk: 'Walk this room',
@@ -17,7 +16,6 @@ const languages = {
   },
   fr: {
     prefix: '/fr',
-    entrances: ['Suivre l’histoire', 'Explorer le navire', 'Jouer', 'Regarder'],
     cinema: 'Films jusqu’au chapitre 359',
     map: 'Ouvrir sur la carte du navire',
     walk: 'Y aller à pied',
@@ -38,16 +36,28 @@ for (const [language, copy] of Object.entries(languages)) {
       const destinations = ['/timeline', '/ship', '/tour/modes', '/cinema']
       const response = await page.goto(copy.prefix || '/')
       expect(response?.status()).toBe(200)
-      await expect(page.getByRole('main').getByText(/^359 · /)).toBeVisible()
-      for (const [index, title] of copy.entrances.entries()) {
-        const entry = page.getByRole('main').getByRole('link', { name: title, exact: true })
-        await expect(entry).toBeVisible()
-        await expect(entry).toHaveAttribute('href', copy.prefix + destinations[index])
+      const main = page.getByRole('main')
+      await expect(main.getByRole('heading', { level: 1 })).toBeVisible()
+      await expect(main.getByRole('search')).toBeVisible()
+      await expect(main.locator('.hero-actions').getByRole('button')).toHaveCount(2)
+      await expect(main.locator('.hero-actions a[href$="/discover"]')).toBeVisible()
+      await expect(main.locator('.scene video')).toHaveAttribute('poster', /la-traversee-affiche/)
+      await expect(page.locator('.hatsu-dock')).toBeVisible()
+      await expect(page.locator('footer.app-footer')).toHaveClass(/compact/)
+      await expect(main.getByText(/^359 · /)).toHaveCount(0)
+      const directory = page.locator('footer.app-footer details.footer-directory')
+      await expect(directory).not.toHaveAttribute('open', '')
+      for (const destination of destinations) {
+        const entry = directory.locator('a[href="' + copy.prefix + destination + '"]')
+        await expect(entry).toHaveCount(1)
+        await expect(entry).toBeHidden()
       }
-      await page
-        .getByRole('main')
-        .getByRole('link', { name: copy.entrances[3], exact: true })
-        .click()
+      await directory.locator('summary').click()
+      for (const destination of destinations) {
+        await expect(directory.locator('a[href="' + copy.prefix + destination + '"]')).toBeVisible()
+      }
+      await directory.locator('a[href="' + copy.prefix + '/cinema"]').click()
+      await expect(page.locator('footer.app-footer')).not.toHaveClass(/compact/)
       await expect(page.getByText(copy.cinema)).toBeVisible()
       for (const level of [2, 3]) {
         await expect(

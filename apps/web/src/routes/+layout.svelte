@@ -7,6 +7,7 @@
   import Analytics from '$lib/analytics/Analytics.svelte'
   import '../app.css'
   import './navigation-dialog.css'
+  import './layout-header.css'
   import { interludeActive, loadingInterlude } from '$lib/components/interludes/loading'
   import PageInterlude from '$lib/components/PageInterlude.svelte'
   import AppFooter from '$lib/components/AppFooter.svelte'
@@ -20,7 +21,16 @@
   import AmbientToggle from '$lib/audio/AmbientToggle.svelte'
   import LanguageSwitcher from '$lib/i18n/LanguageSwitcher.svelte'
   import SpoilerFilter from '$lib/components/SpoilerFilter.svelte'
-  import { portugueseWalk, spanishWalk, arabicWalk, link, locale, parsePathname, routePath, t } from '$lib/i18n'
+  import {
+    portugueseWalk,
+    spanishWalk,
+    arabicWalk,
+    link,
+    locale,
+    parsePathname,
+    routePath,
+    t,
+  } from '$lib/i18n'
   import { cinemaCopy } from '$lib/cinema/copy'
   import { onMount, tick } from 'svelte'
   import { sharedAudioContext, resumeSharedContext } from '$lib/audio/context'
@@ -169,7 +179,7 @@
 {#if localizedWalk}
   <ArabicShell portuguese={$portugueseWalk} spanish={$spanishWalk}><slot /></ArabicShell>
 {:else}
-  <div class="app-shell">
+  <div class="app-shell" class:home-shell={$routePath === '/'}>
     <a class="skip-link" href="#main-content">{$t.layout.skipToContent}</a>
 
     <header class="app-header" class:landing={$routePath === '/'} data-hatsu-pass>
@@ -320,7 +330,9 @@
         <span hidden use:loadingInterlude></span>
       {/if}
       {#if $interludeActive}
-        <PageInterlude language={parsePathname($navigating?.to?.url.pathname ?? $page.url.pathname).locale} />
+        <PageInterlude
+          language={parsePathname($navigating?.to?.url.pathname ?? $page.url.pathname).locale}
+        />
       {/if}
     </div>
 
@@ -332,7 +344,10 @@
       {/key}
     </main>
 
-    <AppFooter navigation={[...primaryNavigation, ...secondaryNavigation]} />
+    <AppFooter
+      navigation={[...primaryNavigation, ...secondaryNavigation]}
+      compact={$routePath === '/'}
+    />
 
     <!-- The Hatsu layer lives at the root so its state and mechanics survive navigation. -->
     <GlobalHatsuEffects />
@@ -341,92 +356,6 @@
 {/if}
 
 <style>
-  .app-shell {
-    min-height: 100vh;
-  }
-  .app-header {
-    position: sticky;
-    top: 0;
-    z-index: 80;
-    display: grid;
-    grid-template-columns: minmax(10rem, 1fr) auto minmax(8rem, 1fr) auto 3.5rem;
-    min-height: var(--header-height);
-    align-items: stretch;
-    border-bottom: 1px solid var(--line-subtle);
-    background: var(--surface-void);
-  }
-  .landing .primary-nav {
-    display: none;
-  }
-  .landing .header-meta {
-    grid-column: 2/4;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    padding: 0 var(--space-5);
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-  .brand strong {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-  }
-  .primary-nav {
-    display: flex;
-    align-items: stretch;
-  }
-  .primary-nav a {
-    display: flex;
-    align-items: center;
-    padding: 0 1rem;
-    border-bottom: 2px solid transparent;
-    color: var(--text-secondary);
-    font-size: 0.8rem;
-    text-decoration: none;
-  }
-  .primary-nav a:hover {
-    color: var(--text-primary);
-  }
-  .primary-nav a.active {
-    color: var(--text-primary);
-    border-bottom-color: var(--accent-gold);
-  }
-  .header-meta {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.75rem;
-    padding: 0 1rem;
-    font-size: 0.65rem;
-  }
-  .header-meta button {
-    display: flex;
-    min-height: 44px;
-    align-items: center;
-    gap: 0.6rem;
-    border: 0;
-    background: none;
-    color: var(--text-secondary);
-    cursor: pointer;
-    font: inherit;
-  }
-  .header-meta kbd {
-    color: var(--text-muted);
-    font-size: 0.6rem;
-  }
-  .menu-toggle {
-    display: grid;
-    min-width: 3.5rem;
-    place-content: center;
-    gap: 0.35rem;
-    border: 0;
-    background: none;
-    color: var(--text-primary);
-    cursor: pointer;
-  }
   .menu-scroll {
     display: flex;
     height: 100%;

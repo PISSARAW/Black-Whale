@@ -1,3 +1,4 @@
+import { concertSteps, sceneRank } from './concertPositions'
 import { applyReviews } from './positionReview'
 import type { WorldMoment, WorldTimeline, PositionObservation } from '@black-whale/world-model'
 import { visibleObservations, type PositionCatalogue } from './worldObservations'
@@ -75,7 +76,7 @@ function rowsFor(data: PositionCatalogue, base: WorldTimeline) {
 }
 function extend(frame: Frame, s: ClockScene) {
   frame.scenes.push(s)
-  frame.steps.push(...bodies(s))
+  frame.steps.push(...concertSteps(s, bodies(s)))
   frame.after.push(...s.after)
   if (prior[s.id]) frame.after.push(prior[s.id]!)
   const t = frame.moment.time!,
@@ -104,7 +105,7 @@ function makeFrames(rows: ClockScene[], base: WorldTimeline) {
   const frames = new Map<string, Frame>()
   for (const s of rows) {
     const eventId = eventKey(s)
-    const rank = s.chapter * 100 + Number(s.id.split('.')[1])
+    const rank = sceneRank(s)
     const frame: Frame = frames.get(eventId) ?? {
       moment: { eventId, chapter: s.chapter, time: windowFor(s) },
       rank,

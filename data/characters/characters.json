@@ -1842,6 +1842,11 @@
       {
         "location": "tier-1-king-living-quarters",
         "fromChapterId": "ch-363.2"
+      },
+      {
+        "location": "tier-1-banquet-hall",
+        "fromChapterId": "ch-382.3",
+        "untilChapterId": "ch-382.3"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -6850,14 +6855,13 @@
         "fromChapterId": "ch-359.5"
       },
       {
-        "location": "tier-1-lifeboats",
-        "fromChapterId": "ch-383",
-        "untilChapterId": "ch-383.2"
+        "location": "tier-1-banquet-hall",
+        "fromChapterId": "ch-382.3"
       },
       {
-        "location": "tier-2-vip-witness-protection-area",
-        "fromChapterId": "ch-400",
-        "note": "Without You in Kacho's form"
+        "location": "tier-1-lifeboats",
+        "fromChapterId": "ch-383.1",
+        "untilChapterId": "ch-383.1"
       }
     ],
     "modifiedAt": "2026-12-14",
@@ -7355,8 +7359,13 @@
         "certainty": "PROBABLE"
       },
       {
+        "location": "tier-1-banquet-hall",
+        "fromChapterId": "ch-382.3"
+      },
+      {
         "location": "tier-1-lifeboats",
-        "fromChapterId": "ch-383"
+        "fromChapterId": "ch-383.1",
+        "untilChapterId": "ch-383.1"
       },
       {
         "location": "tier-1-royal-residential-sector-room-1011",
@@ -11547,11 +11556,8 @@
       },
       {
         "location": "tier-1-banquet-hall",
-        "fromChapterId": "ch-383"
-      },
-      {
-        "location": "tier-1-royal-residential-sector-room-1011",
-        "fromChapterId": "ch-384"
+        "fromChapterId": "ch-382.3",
+        "untilChapterId": "ch-383.1"
       },
       {
         "location": "tier-2-ministry-of-justice",
@@ -17528,6 +17534,11 @@
       {
         "location": "black-whale-1",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-banquet-hall",
+        "fromChapterId": "ch-382.3",
+        "untilChapterId": "ch-383.1"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -17941,6 +17952,11 @@
       {
         "location": "black-whale-1",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-banquet-hall",
+        "fromChapterId": "ch-382.3",
+        "untilChapterId": "ch-383.1"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -24103,13 +24119,20 @@
       }
     ],
     "biography": [
-      "Keeney is a Hunter guarding Kacho and Fugetsu. He pilots the escape craft during their attempt to leave the Black Whale and sacrifices himself after the succession ritual prevents their departure.",
+      "Keeney is a Hunter guarding Kacho and Fugetsu. He guides the twins to the lifeboat during Melody’s solo, launches it from the Black Whale and dies aboard the ship.",
       "His plan gives the sisters a chance to flee, but Kacho is killed by the boundary and Fugetsu returns to the ship through her magical door."
     ],
+    "mapPresenceUntilChapterId": "ch-383.1",
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1010",
-        "fromChapterId": "ch-358"
+        "fromChapterId": "ch-358",
+        "untilChapterId": "ch-377"
+      },
+      {
+        "location": "tier-1-lifeboats",
+        "fromChapterId": "ch-383.1",
+        "untilChapterId": "ch-383.1"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -27401,7 +27424,7 @@
       {
         "chapter": 385,
         "title": "Warning",
-        "status": "absent"
+        "status": "appears"
       },
       {
         "chapter": 386,
@@ -27411,7 +27434,7 @@
       {
         "chapter": 387,
         "title": "Recreation",
-        "status": "absent"
+        "status": "appears"
       },
       {
         "chapter": 388,
@@ -30047,7 +30070,7 @@
       {
         "chapter": 387,
         "title": "Recreation",
-        "status": "absent"
+        "status": "appears"
       },
       {
         "chapter": 388,

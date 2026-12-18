@@ -643,7 +643,7 @@
   "ch-411-sarahell-leaves-camilla-s-detention-room-in-disguise": [
     {
       "scene": "Sarahell prepares to enter room 1014",
-      "location": "tier-1-vip-jail"
+      "location": "tier-1-vvip-living-quarters"
     }
   ],
   "ch-411-kurapika-opens-the-second-nen-class": [
@@ -738,7 +738,7 @@
   "ch-415-martial-law-reaches-camilla-and-rooms-1003-through-1006": [
     {
       "scene": "Camilla hears the martial-law announcement",
-      "location": "tier-1-vip-jail"
+      "location": "tier-1-vvip-living-quarters"
     },
     {
       "scene": "Coventoba waits without Zhang Lei in room 1003",
@@ -784,13 +784,13 @@
   "ch-416-benjamin-confronts-camilla-under-special-martial-law": [
     {
       "scene": "Benjamin confronts Camilla under special martial law",
-      "location": "tier-1-vip-jail"
+      "location": "tier-1-vvip-living-quarters"
     }
   ],
   "ch-416-moswana-sacrifices-herself-and-curses-benjamin": [
     {
       "scene": "Moswana sacrifices herself and curses Benjamin",
-      "location": "tier-1-vip-jail"
+      "location": "tier-1-vvip-living-quarters"
     }
   ],
   "ch-416-tserriednich-prepares-salkov-to-witness-his-false-death": [
@@ -821,7 +821,7 @@
   "ch-417-balsamilco-and-coventoba-are-held-under-surveillance": [
     {
       "scene": "Balsamilco and Coventoba are held in a dining room",
-      "location": "tier-1",
+      "location": "tier-1-royal-residential-sector-room-1001",
       "only": ["balsamilco-might", "coventoba"]
     }
   ],

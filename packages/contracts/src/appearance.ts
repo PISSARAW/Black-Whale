@@ -253,9 +253,7 @@ export const appearanceSchema = z
  *
  * Not an omission and not a `null`: a deferral is a statement that no usable
  * panel was found, kept beside the reason so the next reader can overturn it
- * with a page number rather than a guess. Four of the queens and one mafia boss
- * are here for that reason; `pyon` and `piyon` are here for another, which
- * their own notes give.
+ * with a page number rather than a guess. The catalogue records each reason alongside its character.
  */
 const deferredSchema = z
   .object({

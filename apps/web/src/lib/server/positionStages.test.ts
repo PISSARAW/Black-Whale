@@ -89,7 +89,7 @@ describe('voyage positions by physical body', () => {
       }
     }
     expect(covered.size).toBe(250)
-    expect(people.size).toBe(225)
+    expect(people.size).toBe(224)
     expect(
       timeline.moments.filter((m) => m.time).every((m) => ![396, 397].includes(m.chapter)),
     ).toBe(true)
@@ -121,8 +121,8 @@ describe('voyage positions by physical body', () => {
         expect(formatShipTime(simulation!)).toMatch(/^J4 09:/)
       } else expect(simulation!.day).toBe(reference.day)
     }
-    expect(observations).toBe(80)
-    expect(affected.size).toBe(62)
+    expect(observations).toBe(82)
+    expect(affected.size).toBe(64)
     expect(formatShipTime(sceneTimes.get('378.0')!.simulation!)).toBe('J4 09:21:20 – 09:50:51')
     expect(formatShipTime(sceneTimes.get('412.2')!.simulation!)).toBe('J12 10:00:00 – 10:04:09')
   })
@@ -271,7 +271,7 @@ describe('voyage positions by physical body', () => {
     ])
     expect(at('musse', '373.2').locationId).toBeNull()
   })
-  it('dates the alarm, not the arrival, and never brings Kacho’s body back', () => {
+  it('dates the alarm, not the arrival, and keeps Kacho off the ship during the escape', () => {
     const at = snapshot(420)
     expect(at('prince-fugetsu', '374.2').locationId).toContain('1011')
     expect(at('prince-fugetsu', 'scene:374.3').locationId).toContain('1010')

@@ -60,7 +60,7 @@ export const CHAPTER_415: ChapterScenes = {
       moves: [
         {
           slug: 'prince-camilla',
-          location: 'tier-1-vip-jail',
+          location: 'tier-1-vvip-living-quarters',
           id: 'ch415-presence-prince-camilla-vip-jail',
         },
         {

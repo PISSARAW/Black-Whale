@@ -94,7 +94,7 @@ check(
 check(
   '414.2',
   'prince-luzurus rice bharate',
-  'À 14 h 10, Rice et Bharate rendent compte à Luzurus et Basho en 1007 du déploiement devant la 1009. Yushohi et Chiyamasi y préparent ensemble leur entrée. Ce recoupement vaut pour le rapport, avant la dispersion possible.',
+  'À 14 h 10, Bharate observe les soldats depuis le seuil extérieur de la 1007. Rice va prévenir Luzurus et Basho à l’intérieur. Yushohi et Chiyamasi y préparent ensemble leur entrée. Ce recoupement vaut pour le rapport, avant la dispersion possible.',
 )
 check(
   '415.2 413.5',
@@ -188,7 +188,8 @@ export function applyMovements(c: Context) {
   const group = ['prince-luzurus', 'rice', 'bharate']
   if (
     point(c.byRef.get('414.1')) === point(c.byRef.get('414.2')) &&
-    witnessed(c, ['414.1', room7, [...group, 'basho']])
+    witnessed(c, ['414.1', room7, ['prince-luzurus', 'rice', 'basho']]) &&
+    witnessed(c, ['414.1', royal, ['bharate']])
   )
     for (const id of group) conclude(c, '414.2/' + id, ['414.1', '414.2'])
   if (!witnessed(c, ['413.1', room9, ['balsamilco-might']]) || !discovery(c) || !uninterrupted(c))

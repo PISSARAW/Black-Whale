@@ -233,4 +233,5 @@ export function applyReviews(frames: Map<string, Frame>, index: Index, timeline:
   for (const rows of [reviews, announcementReviews])
     for (const [key, r] of rows) addConclusion(key, r, { byRef, index })
   applyMovements({ timeline, byRef, index })
+  return byRef
 }

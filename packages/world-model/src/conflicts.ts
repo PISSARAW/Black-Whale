@@ -22,13 +22,11 @@ function merge(rows: readonly Observation[], kind: Observation['kind']): Observa
 
 function resolveEvent(rows: readonly Observation[]): Observation {
   if (rows.some((row) => row.kind === 'conflict')) return merge(rows, 'conflict')
-  const sightings = rows.filter((row) => row.kind === 'sighting')
-  const deductions = rows.filter((row) => row.kind === 'deduction')
-  const candidates = sightings.length
-    ? sightings
-    : deductions.length
-      ? deductions
-      : rows.filter((row) => row.kind === 'hint')
+  // An archived sighting is only a fallback, never a competing current location.
+  const candidates =
+    ['sighting', 'deduction', 'hint', 'history']
+      .map((kind) => rows.filter((row) => row.kind === kind))
+      .find((group) => group.length) ?? []
   const places = new Set(candidates.map((row) => row.locationId))
   if (places.size > 1) return merge(rows, 'conflict')
 

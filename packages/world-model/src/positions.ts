@@ -5,7 +5,7 @@ import type { WorldMoment, WorldTimeline } from './temporal.js'
 export interface PositionObservation {
   eventId: string
   locationId: string | null
-  kind: 'sighting' | 'break' | 'hint' | 'deduction' | 'conflict'
+  kind: 'sighting' | 'break' | 'hint' | 'deduction' | 'history' | 'conflict'
   sourceId: string
   sourceIds?: readonly string[]
   /** Cross-scene conclusion valid only at this target. Never seed subsequent persistence. */
@@ -39,6 +39,7 @@ function result(
 function observed(item: PositionObservation) {
   if (item.kind === 'conflict') return result('CONFLICT', 'conflict', [item])
   if (item.kind === 'break' || !item.locationId) return result('UNKNOWN', 'unknown', [item])
+  if (item.kind === 'history') return result('LAST_KNOWN', 'last-known', [item])
   if (item.kind === 'deduction') return result('PROBABLE', 'explicit', [item])
   return result(item.kind === 'sighting' ? 'CONFIRMED' : 'POSSIBLE', 'explicit', [item])
 }

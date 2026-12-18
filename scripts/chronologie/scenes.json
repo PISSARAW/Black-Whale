@@ -2657,7 +2657,7 @@
       "id": "411.3",
       "ref": "Sarahell prepares to enter room 1014",
       "title": "Sarahell se prépare à entrer dans la 1014.",
-      "place": "Tier 1 - VIP Detention Area",
+      "place": "Tier 1 - VVIP Living Quarters - Room 302",
       "people": ["sarahell", "fukataki"],
       "raw": "Day 12 · Thursday",
       "day": 12
@@ -2924,7 +2924,7 @@
       "id": "415.2",
       "ref": "Camilla hears the martial-law announcement",
       "title": "Camilla entend l’annonce de la loi martiale.",
-      "place": "Tier 1 - VIP Detention Area",
+      "place": "Tier 1 - VVIP Living Quarters - Room 302",
       "people": ["prince-camilla"],
       "raw": "≈ Day 12",
       "day": 12
@@ -3032,7 +3032,7 @@
       "id": "416.0",
       "ref": "Benjamin confronts Camilla under special martial law",
       "title": "Benjamin affronte Camilla sous la loi martiale spéciale.",
-      "place": "Tier 1 - VIP Detention Area",
+      "place": "Tier 1 - VVIP Living Quarters - Room 302",
       "people": ["prince-benjamin", "prince-camilla", "furykov", "butch", "mozbe", "fukataki"],
       "raw": "Day 12 · Thursday · after 14:15",
       "day": 12
@@ -3044,7 +3044,7 @@
       "id": "416.1",
       "ref": "Moswana sacrifices herself and curses Benjamin",
       "title": "Moswana se sacrifie et maudit Benjamin.",
-      "place": "Tier 1 - VIP Detention Area",
+      "place": "Tier 1 - VVIP Living Quarters - Room 302",
       "people": ["moswana", "prince-benjamin", "prince-camilla", "furykov"],
       "raw": "Day 12 · Thursday · after 14:15",
       "day": 12
@@ -3124,7 +3124,7 @@
       "id": "417.3",
       "ref": "Balsamilco and Coventoba are held in a dining room",
       "title": "Balsamilco et Coventoba sont retenus dans une salle à manger.",
-      "place": "exact detention room unconfirmed",
+      "place": "Tier 1 - Room 1001 - Dining Room",
       "people": ["balsamilco-might", "prince-halkenburg", "coventoba"],
       "raw": "Day 12 · Thursday · after 14:15",
       "day": 12

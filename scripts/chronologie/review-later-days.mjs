@@ -213,10 +213,10 @@ export function reviewLaterDays({ entry, ref, h, model, get, step, relative, neg
   step('417.3', '417.2', {
     min: 60,
     max: 1200,
-    note: 'Si le transport du corps occupé et le rassemblement avec Coventoba prennent 1 à 20 min. La salle à manger n’est pas identifiée. Cette hypothèse exige que Coventoba ait déjà quitté la 1003.',
+    note: 'Si le transport du corps occupé et le rassemblement avec Coventoba prennent 1 à 20 min. Hunterpedia situe la salle à manger dans la 1001. Cette hypothèse exige que Coventoba ait déjà quitté la 1003.',
     source: 'Chapter_417',
   })
-  get('417.3').place = 'Salle à manger de détention · pièce et niveau à confirmer'
+  get('417.3').place = 'Niveau 1 · salle à manger de la 1001'
   step('417.4', '417.2', {
     min: 30,
     max: 1200,

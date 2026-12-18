@@ -127,7 +127,12 @@ function rowInfo(f: Frame, id: string) {
   const ref = scene
     ? scene.id + (phase ? (f.steps[0]?.before ? ' avant' : ' après') : '')
     : 'Év. ' + event!.chapter + '.' + event!.sequence
-  const title = step?.detail ?? scene?.title ?? fr[event!.title] ?? event!.title
+  const title =
+    step?.detail ??
+    (phase ? f.steps[0]?.detail : undefined) ??
+    scene?.title ??
+    fr[event!.title] ??
+    event!.title
   return { ref, title, scene, phase, step }
 }
 function describe(s?: ClockScene) {

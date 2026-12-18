@@ -108,6 +108,8 @@ export function review170(rows, previous) {
   link('402.0', 'butch', [0, 1800])
   link('404.1', 'butch', [0])
   link('395.0', '398.0', [140])
+  // Tome 38, pp. 164–172. The wall test precedes the last door.
+  link('398.3', '399.0', [0])
   point('signal', 'Phinks et Feitan consultent le détecteur', [12])
   link('signal', '400.0', [40, 61])
   link('entry', 'signal', [0])

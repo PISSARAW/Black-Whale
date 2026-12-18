@@ -6905,9 +6905,9 @@
       "evidence": "Longhi asks Kurapika to investigate his hypothesis that Beyond fathered one of the fourteen princes."
     },
     "shipLocation": {
-      "tier": 1,
-      "room": "1011",
-      "status": "vivante — ordre d’escorte vers les quartiers VVIP",
+      "tier": 2,
+      "room": "Ministry of Justice",
+      "status": "vivante sous protection judiciaire",
       "role": "princesse sous protection judiciaire"
     },
     "biography": [
@@ -12495,8 +12495,8 @@
     "canonStatus": "canon",
     "replaceMapPresenceHistory": true,
     "shipLocation": {
-      "tier": 2,
-      "room": "Justice Bureau",
+      "tier": 1,
+      "room": "1001",
       "status": "actif",
       "role": "officier tactique"
     },
@@ -12918,8 +12918,11 @@
         "fromChapterId": "ch-404"
       },
       {
-        "location": "tier-2-ministry-of-justice",
-        "fromChapterId": "ch-417.5"
+        "location": "tier-1-royal-residential-sector-room-1001",
+        "fromChapterId": "ch-417.3",
+        "untilChapterId": "ch-417.3",
+        "presenceKind": "SIGHTING",
+        "note": "Dining room before the two guards rejoin Benjamin. No confirmed joint arrival at the ministry."
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -14744,11 +14747,8 @@
       },
       {
         "location": "tier-3-residential-standard",
-        "fromChapterId": "ch-394"
-      },
-      {
-        "location": "tier-3-residential-standard",
-        "fromChapterId": "ch-406"
+        "fromChapterId": "ch-394",
+        "untilChapterId": "ch-405"
       }
     ],
     "positionProvenance": "inferred",
@@ -16602,11 +16602,8 @@
       {
         "location": "tier-4-central-passage",
         "fromChapterId": "ch-380",
-        "note": "Accompagné de Shizuku et Bonolenov"
-      },
-      {
-        "location": "tier-3-residential-standard",
-        "fromChapterId": "ch-406"
+        "note": "Accompagné de Shizuku et Bonolenov",
+        "untilChapterId": "ch-405"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -27092,10 +27089,6 @@
       },
       {
         "location": "tier-2-heilly-secret-hideout",
-        "fromChapterId": "ch-405"
-      },
-      {
-        "location": "tier-2-heilly-secret-hideout",
         "fromChapterId": "ch-407"
       }
     ],
@@ -27552,7 +27545,8 @@
       },
       {
         "location": "tier-1-royal-residential-sector-room-1004",
-        "fromChapterId": "ch-416.4"
+        "fromChapterId": "ch-416.4",
+        "untilChapterId": "ch-418.2"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -30239,6 +30233,46 @@
     ]
   },
   {
+    "id": "unma-room-woman-01",
+    "canonicalName": "Unidentified woman by a cot in Room 01",
+    "aliases": [
+      "Femme près du berceau chez Unma"
+    ],
+    "description": "A woman stands beside the visible cot rails under a hanging mobile in the background of Unma’s phone call. Her dark patterned garment has a broad light sash. Her face is indistinct. Neither her role nor any family relationship is established.",
+    "factionId": null,
+    "firstAppearanceChapterId": "ch-403",
+    "canonStatus": "canon",
+    "shipLocation": {
+      "tier": 1,
+      "room": "Queen's Room 01",
+      "status": "inconnu",
+      "role": "femme aperçue près du berceau"
+    },
+    "mangaAppearances": [
+      {
+        "chapter": 403,
+        "title": "Results",
+        "status": "debut"
+      }
+    ],
+    "mapTrajectory": [
+      {
+        "location": "tier-1-queens-living-quarters-room-01",
+        "fromChapterId": "ch-403.2",
+        "untilChapterId": "ch-403.2",
+        "presenceKind": "SIGHTING",
+        "note": "Chapter 403, p. 10, background of the phone call only. No child is identifiable."
+      }
+    ],
+    "modifiedAt": "2026-12-18",
+    "sources": [
+      {
+        "chapterId": "ch-403",
+        "note": "Page 10 excluding credits. Figure immediately to the left of the cot rails, distinct from the attendants in the foreground."
+      }
+    ]
+  },
+  {
     "id": "unma-hui-guo-rou",
     "canonicalName": "Unma Hui Guo Rou",
     "aliases": [],
@@ -32767,8 +32801,11 @@
         "fromChapterId": "ch-359"
       },
       {
-        "location": "tier-1-vvip-living-quarters",
-        "fromChapterId": "ch-415.4"
+        "location": "tier-1-royal-residential-sector-room-1011",
+        "fromChapterId": "ch-415.4",
+        "untilChapterId": "ch-415.4",
+        "presenceKind": "SIGHTING",
+        "note": "Seiko leaves room 1011 under escort. Arrival in the VVIP area is not timed."
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -44919,7 +44956,7 @@
     "canonStatus": "canon",
     "shipLocation": {
       "tier": 1,
-      "room": "VVIP Living Quarters",
+      "room": "1009",
       "status": "actif",
       "role": "Private Soldier for Prince Benjamin Hui Guo Rou"
     },
@@ -44946,14 +44983,12 @@
       {
         "location": "tier-1-royal-residential-sector-room-1009",
         "fromChapterId": "ch-417.3",
-        "note": "The later account places the breach team with the discovery inside room 1009"
-      },
-      {
-        "location": "tier-1-vvip-living-quarters",
-        "fromChapterId": "ch-417.4"
+        "note": "The later account places the breach team with the discovery inside room 1009",
+        "untilChapterId": "ch-417.3",
+        "presenceKind": "SIGHTING"
       }
     ],
-    "modifiedAt": "2026-11-25",
+    "modifiedAt": "2026-12-18",
     "sources": [
       {
         "chapterId": "ch-358"
@@ -45010,8 +45045,8 @@
     "firstAppearanceChapterId": "ch-358",
     "canonStatus": "canon",
     "shipLocation": {
-      "tier": 2,
-      "room": "Justice Bureau",
+      "tier": 1,
+      "room": "1001",
       "status": "actif",
       "role": "soldat privé de Benjamin / garde du camp Zhang Lei"
     },
@@ -45040,13 +45075,11 @@
         "fromChapterId": "ch-361"
       },
       {
-        "location": "black-whale-unknown",
+        "location": "tier-1-royal-residential-sector-room-1001",
         "fromChapterId": "ch-417.3",
-        "note": "Held with Balsamilco in an exact detention room that the chapter does not identify"
-      },
-      {
-        "location": "tier-2-ministry-of-justice",
-        "fromChapterId": "ch-417.5"
+        "untilChapterId": "ch-417.3",
+        "presenceKind": "SIGHTING",
+        "note": "Dining room before the two guards rejoin Benjamin. No confirmed joint arrival at the ministry."
       }
     ],
     "modifiedAt": "2026-11-25",
@@ -46297,7 +46330,7 @@
     "firstAppearanceChapterId": "ch-390",
     "canonStatus": "canon",
     "shipLocation": {
-      "tier": 3,
+      "tier": 4,
       "room": "Unknown",
       "status": "mort",
       "role": "Mafioso"
@@ -46324,17 +46357,8 @@
       {
         "location": "tier-3-cineplex",
         "fromChapterId": "ch-392",
-        "note": "Rencontre Hisoka, mise KO"
-      },
-      {
-        "location": "tier-1-vip-casino",
-        "fromChapterId": "ch-405",
-        "note": "Killed by Bonolenov"
-      },
-      {
-        "location": "tier-3-residential-standard",
-        "fromChapterId": "ch-406",
-        "note": "Dead body discovered"
+        "note": "Rencontre Hisoka, mise KO",
+        "untilChapterId": "ch-392"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -48040,13 +48064,23 @@
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1012",
-        "fromChapterId": "ch-358"
+        "fromChapterId": "ch-366",
+        "untilChapterId": "ch-368"
+      },
+      {
+        "location": "tier-1-vip-jail",
+        "fromChapterId": "ch-372",
+        "untilChapterId": "ch-372",
+        "note": "Cellule de Tuffdy, dernier repère physique. Seul le double de Hanzo entre."
       }
     ],
     "modifiedAt": "2026-11-13",
     "sources": [
       {
         "chapterId": "ch-366"
+      },
+      {
+        "chapterId": "ch-372"
       }
     ]
   },
@@ -48547,11 +48581,8 @@
       {
         "location": "tier-3-cineplex",
         "fromChapterId": "ch-392",
-        "note": "Rencontre Hisoka"
-      },
-      {
-        "location": "tier-3-residential-standard",
-        "fromChapterId": "ch-406"
+        "note": "Rencontre Hisoka",
+        "untilChapterId": "ch-405"
       }
     ],
     "modifiedAt": "2026-11-13",

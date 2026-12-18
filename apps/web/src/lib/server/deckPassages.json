@@ -1,0 +1,946 @@
+[
+  {
+    "done": [
+      "410.0",
+      "410.1",
+      "415.8",
+      "415.10",
+      "417.1",
+      "417.4"
+    ],
+    "pending": [],
+    "lo": 52500,
+    "hi": 53200,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12511,
+      16067
+    ],
+    "stairToExit": [
+      13441,
+      17440
+    ],
+    "privateCrossingLowerBound": 1200,
+    "gameToSearch": [
+      -474,
+      755
+    ],
+    "doorToSearch": [
+      -219,
+      884
+    ],
+    "reportToExit": [
+      0,
+      1150
+    ],
+    "followUpToExit": [
+      -900,
+      250
+    ]
+  },
+  {
+    "done": [
+      "410.0",
+      "410.1",
+      "415.8",
+      "415.10",
+      "417.1"
+    ],
+    "pending": [
+      "417.4"
+    ],
+    "lo": 52500,
+    "hi": 52514,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12511,
+      16067
+    ],
+    "stairToExit": [
+      13441,
+      16754
+    ],
+    "privateCrossingLowerBound": 1200,
+    "gameToSearch": [
+      207,
+      755
+    ],
+    "doorToSearch": [
+      462,
+      884
+    ],
+    "reportToExit": [
+      -15,
+      -1
+    ],
+    "followUpToExit": [
+      -915,
+      -901
+    ]
+  },
+  {
+    "done": [
+      "410.0",
+      "410.1",
+      "415.8",
+      "417.1",
+      "417.4"
+    ],
+    "pending": [
+      "415.10"
+    ],
+    "lo": 51840,
+    "hi": 52499,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12511,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16739
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -474,
+      739
+    ],
+    "doorToSearch": [
+      -219,
+      868
+    ],
+    "reportToExit": [
+      0,
+      679
+    ],
+    "followUpToExit": [
+      -900,
+      -221
+    ]
+  },
+  {
+    "done": [
+      "410.0",
+      "410.1",
+      "415.8",
+      "417.1"
+    ],
+    "pending": [
+      "415.10",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 52499,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12511,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16739
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -211,
+      755
+    ],
+    "doorToSearch": [
+      -82,
+      884
+    ],
+    "reportToExit": [
+      -212,
+      -1
+    ],
+    "followUpToExit": [
+      -1112,
+      -901
+    ]
+  },
+  {
+    "done": [
+      "410.0",
+      "410.1",
+      "415.8"
+    ],
+    "pending": [
+      "415.10",
+      "417.1",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 52136,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12511,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16376
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -58,
+      437
+    ],
+    "doorToSearch": [
+      71,
+      566
+    ],
+    "reportToExit": [
+      -212,
+      -154
+    ],
+    "followUpToExit": [
+      -1112,
+      -1054
+    ]
+  },
+  {
+    "done": [
+      "410.0",
+      "410.1",
+      "417.1",
+      "417.4"
+    ],
+    "pending": [
+      "415.8",
+      "415.10"
+    ],
+    "lo": 51840,
+    "hi": 51958,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12511,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16198
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -350,
+      198
+    ],
+    "doorToSearch": [
+      -219,
+      327
+    ],
+    "reportToExit": [
+      0,
+      138
+    ],
+    "followUpToExit": [
+      -900,
+      -762
+    ]
+  },
+  {
+    "done": [
+      "410.0",
+      "410.1",
+      "417.1"
+    ],
+    "pending": [
+      "415.8",
+      "415.10",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 51958,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12511,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16198
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -211,
+      259
+    ],
+    "doorToSearch": [
+      -82,
+      388
+    ],
+    "reportToExit": [
+      -212,
+      -1
+    ],
+    "followUpToExit": [
+      -1112,
+      -901
+    ]
+  },
+  {
+    "done": [
+      "410.0",
+      "410.1"
+    ],
+    "pending": [
+      "415.8",
+      "415.10",
+      "417.1",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 51958,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12511,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16198
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -58,
+      259
+    ],
+    "doorToSearch": [
+      71,
+      388
+    ],
+    "reportToExit": [
+      -212,
+      -154
+    ],
+    "followUpToExit": [
+      -1112,
+      -1054
+    ]
+  },
+  {
+    "done": [
+      "410.0",
+      "415.8",
+      "417.1"
+    ],
+    "pending": [
+      "410.1",
+      "415.10",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 52453,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12511,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16693
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      1,
+      755
+    ],
+    "doorToSearch": [
+      130,
+      884
+    ],
+    "reportToExit": [
+      -675,
+      -62
+    ],
+    "followUpToExit": [
+      -1575,
+      -962
+    ]
+  },
+  {
+    "done": [
+      "410.0",
+      "415.8"
+    ],
+    "pending": [
+      "410.1",
+      "415.10",
+      "417.1",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 52136,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12511,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16376
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      1,
+      755
+    ],
+    "doorToSearch": [
+      130,
+      884
+    ],
+    "reportToExit": [
+      -675,
+      -154
+    ],
+    "followUpToExit": [
+      -1575,
+      -1054
+    ]
+  },
+  {
+    "done": [
+      "410.0",
+      "417.1"
+    ],
+    "pending": [
+      "410.1",
+      "415.8",
+      "415.10",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 51958,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12511,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16198
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      1,
+      755
+    ],
+    "doorToSearch": [
+      130,
+      884
+    ],
+    "reportToExit": [
+      -675,
+      -62
+    ],
+    "followUpToExit": [
+      -1575,
+      -962
+    ]
+  },
+  {
+    "done": [
+      "410.0"
+    ],
+    "pending": [
+      "410.1",
+      "415.8",
+      "415.10",
+      "417.1",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 51958,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12511,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16198
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      1,
+      755
+    ],
+    "doorToSearch": [
+      130,
+      884
+    ],
+    "reportToExit": [
+      -675,
+      -154
+    ],
+    "followUpToExit": [
+      -1575,
+      -1054
+    ]
+  },
+  {
+    "done": [
+      "410.1",
+      "415.8",
+      "417.1",
+      "417.4"
+    ],
+    "pending": [
+      "410.0",
+      "415.10"
+    ],
+    "lo": 51840,
+    "hi": 52081,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12527,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16321
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -474,
+      -62
+    ],
+    "doorToSearch": [
+      -219,
+      193
+    ],
+    "reportToExit": [
+      0,
+      261
+    ],
+    "followUpToExit": [
+      -900,
+      -639
+    ]
+  },
+  {
+    "done": [
+      "410.1",
+      "415.8",
+      "417.1"
+    ],
+    "pending": [
+      "410.0",
+      "415.10",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 52081,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12527,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16321
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -453,
+      -1
+    ],
+    "doorToSearch": [
+      -198,
+      254
+    ],
+    "reportToExit": [
+      -212,
+      -1
+    ],
+    "followUpToExit": [
+      -1112,
+      -901
+    ]
+  },
+  {
+    "done": [
+      "410.1",
+      "415.8"
+    ],
+    "pending": [
+      "410.0",
+      "415.10",
+      "417.1",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 52081,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12527,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16321
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -300,
+      -1
+    ],
+    "doorToSearch": [
+      -45,
+      254
+    ],
+    "reportToExit": [
+      -212,
+      -154
+    ],
+    "followUpToExit": [
+      -1112,
+      -1054
+    ]
+  },
+  {
+    "done": [
+      "410.1",
+      "417.1",
+      "417.4"
+    ],
+    "pending": [
+      "410.0",
+      "415.8",
+      "415.10"
+    ],
+    "lo": 51840,
+    "hi": 51958,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12527,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16198
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -474,
+      -62
+    ],
+    "doorToSearch": [
+      -219,
+      193
+    ],
+    "reportToExit": [
+      0,
+      138
+    ],
+    "followUpToExit": [
+      -900,
+      -762
+    ]
+  },
+  {
+    "done": [
+      "410.1",
+      "417.1"
+    ],
+    "pending": [
+      "410.0",
+      "415.8",
+      "415.10",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 51958,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12527,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16198
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -453,
+      -1
+    ],
+    "doorToSearch": [
+      -198,
+      254
+    ],
+    "reportToExit": [
+      -212,
+      -1
+    ],
+    "followUpToExit": [
+      -1112,
+      -901
+    ]
+  },
+  {
+    "done": [
+      "410.1"
+    ],
+    "pending": [
+      "410.0",
+      "415.8",
+      "415.10",
+      "417.1",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 51958,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12527,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16198
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -300,
+      -1
+    ],
+    "doorToSearch": [
+      -45,
+      254
+    ],
+    "reportToExit": [
+      -212,
+      -154
+    ],
+    "followUpToExit": [
+      -1112,
+      -1054
+    ]
+  },
+  {
+    "done": [
+      "415.8",
+      "417.1"
+    ],
+    "pending": [
+      "410.0",
+      "410.1",
+      "415.10",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 52081,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12527,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16321
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -241,
+      613
+    ],
+    "doorToSearch": [
+      14,
+      868
+    ],
+    "reportToExit": [
+      -675,
+      -62
+    ],
+    "followUpToExit": [
+      -1575,
+      -962
+    ]
+  },
+  {
+    "done": [
+      "415.8"
+    ],
+    "pending": [
+      "410.0",
+      "410.1",
+      "415.10",
+      "417.1",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 52081,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12527,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16321
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -241,
+      613
+    ],
+    "doorToSearch": [
+      14,
+      868
+    ],
+    "reportToExit": [
+      -675,
+      -154
+    ],
+    "followUpToExit": [
+      -1575,
+      -1054
+    ]
+  },
+  {
+    "done": [
+      "417.1"
+    ],
+    "pending": [
+      "410.0",
+      "410.1",
+      "415.8",
+      "415.10",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 51958,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12527,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16198
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -241,
+      613
+    ],
+    "doorToSearch": [
+      14,
+      868
+    ],
+    "reportToExit": [
+      -675,
+      -62
+    ],
+    "followUpToExit": [
+      -1575,
+      -962
+    ]
+  },
+  {
+    "done": [],
+    "pending": [
+      "410.0",
+      "410.1",
+      "415.8",
+      "415.10",
+      "417.1",
+      "417.4"
+    ],
+    "lo": 51840,
+    "hi": 51958,
+    "stairToAlarm": [
+      12241,
+      15540
+    ],
+    "stairToDoor": [
+      12527,
+      16067
+    ],
+    "stairToExit": [
+      12781,
+      16198
+    ],
+    "privateCrossingLowerBound": 540,
+    "gameToSearch": [
+      -241,
+      613
+    ],
+    "doorToSearch": [
+      14,
+      868
+    ],
+    "reportToExit": [
+      -675,
+      -154
+    ],
+    "followUpToExit": [
+      -1575,
+      -1054
+    ]
+  }
+]

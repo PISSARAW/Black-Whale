@@ -189,7 +189,7 @@ export function reviewLaterDays({ entry, ref, h, model, get, step, relative, neg
   step('415.7', '413.5', {
     min: 0,
     max: 359,
-    note: 'Kanjidol est déjà surpris par Ridge à 14 h 10. Maîtrise dans les cinq minutes après l’annonce si la confrontation se poursuit sans interruption.',
+    note: 'Ridge rejoint la salle de repos après le rapport de Rice. La fenêtre concerne son témoignage après la proclamation, une fois Kanjidol maîtrisé.',
     source: 'Chapter_415',
   })
   step('415.8', '413.5', {

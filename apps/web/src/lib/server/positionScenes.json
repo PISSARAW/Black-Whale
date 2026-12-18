@@ -541,6 +541,12 @@
       "location": "tier-2-ministry-of-justice"
     }
   ],
+  "ch-403-unma-phone-call-room-01": [
+    {
+      "scene": "ch-403-unma-phone-call-room-01",
+      "location": "tier-1-queens-living-quarters-room-01"
+    }
+  ],
   "ch-404-halkenburg-takes-balsamilco-s-body": [
     {
       "scene": "Halkenburg forces a mind swap into Balsamilco's body",
@@ -828,7 +834,7 @@
   "ch-417-onior-s-private-bridge-explains-zhang-lei-s-escape": [
     {
       "scene": "Onior's private bridge explains Zhang Lei's escape",
-      "location": "tier-1-vvip-living-quarters"
+      "location": "black-whale-1"
     }
   ],
   "ch-417-benjamin-seizes-the-justice-bureau-and-invokes-emergency-law": [

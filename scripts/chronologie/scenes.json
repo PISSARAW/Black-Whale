@@ -1310,10 +1310,10 @@
     "380.14",
     {
       "id": "380.14",
-      "ref": "Mizaistom and Fugetsu encounter Mizuri, Illumi and Kalluto",
-      "title": "Mizaistom et Fugetsu croisent Mizuri, Illumi et Kalluto.",
+      "ref": "Mizaistom and Botobai meet the Zoldycks on the observation deck",
+      "title": "Mizaistom et Botobai retrouvent les Zoldyck sur la terrasse.",
       "place": "Tier 3 - Observation Deck",
-      "people": ["mizaistom-nana", "prince-fugetsu", "mizuri", "illumi", "kalluto-zoldyck"],
+      "people": ["mizaistom-nana", "mizuri", "botobai-gigante", "illumi", "kalluto-zoldyck"],
       "raw": "Day 4 · Wednesday · after 10:00",
       "day": 4
     }
@@ -2034,7 +2034,7 @@
       "ref": "day10-luini-cha-r-entry",
       "title": "Nobunaga et Phinks reçoivent Luini au bureau des Cha-R.",
       "place": "Tier 5 - Cha-R Family Office",
-      "people": ["nobunaga-hazama", "phinks-magcub", "luini", "keni-wang"],
+      "people": ["nobunaga-hazama", "phinks-magcub", "luini", "feitan-portor"],
       "raw": "Parallel sequence; exact offset not printed",
       "day": null
     }
@@ -2070,7 +2070,7 @@
       "ref": "day10-nobunaga-kills-luini",
       "title": "Nobunaga tue Luini au bureau des Cha-R.",
       "place": "Tier 5 - Cha-R Family Office",
-      "people": ["nobunaga-hazama", "phinks-magcub", "luini", "keni-wang"],
+      "people": ["nobunaga-hazama", "phinks-magcub", "luini", "feitan-portor"],
       "raw": "Intercut with the Tier 3 sequence",
       "day": null
     }
@@ -2080,9 +2080,9 @@
     {
       "id": "393.3",
       "ref": "day10-hinrigh-heilly-office-inspection",
-      "title": "Hinrigh inspecte l’adresse officielle des Heil-Ly.",
-      "place": "Tier 3 - Heil-Ly Family Office",
-      "people": ["hinrigh-biganduffno", "maizan"],
+      "title": "Hinrigh et Wang voient Maizan entrer dans la 3101.",
+      "place": "Tier 3 - Corridor outside room 3101",
+      "people": ["hinrigh-biganduffno", "maizan", "keni-wang"],
       "raw": "Same investigation; exact offset not printed",
       "day": null
     }
@@ -2104,9 +2104,9 @@
     {
       "id": "394.1",
       "ref": "day10-tassi-heilly-transfer",
-      "title": "Tassi est transféré chez les Heil-Ly et tué.",
+      "title": "Bille tue Tassi devant la porte du repaire. Terebellum transporte le corps dans la laverie.",
       "place": "Tier 2 - Heil-Ly Secret Hideout - Processing room",
-      "people": ["tassi", "bille", "morena-prudo", "gipper", "momolly", "otocin"],
+      "people": ["tassi", "bille", "matvere", "gelato"],
       "raw": "Immediately after crossing the threshold",
       "day": null
     }
@@ -2273,7 +2273,7 @@
     {
       "id": "399.1",
       "ref": "day10-yokotani-expulsion",
-      "title": "Les gardes de Yokotani expulsent Nobunaga. Hinrigh cache l’émetteur avant de regagner la chambre 3101.",
+      "title": "Les gardes de Yokotani expulsent Nobunaga. Hinrigh cache l’émetteur sous un meuble de la laverie avant de regagner la chambre 3101.",
       "place": "Heil-Ly portal route from the Tier 2 hideout",
       "people": ["hinrigh-biganduffno", "nobunaga-hazama", "yokotani"],
       "raw": "End of the confrontation",
@@ -2297,9 +2297,9 @@
     {
       "id": "400.1",
       "ref": "day10-justice-room1010-conference",
-      "title": "Kaiser, Melody, le double de Kacho et Fugetsu se concertent dans la 1010.",
-      "place": "Tier 2 - Ministry of Justice - Judicial office / interrogation room 1010",
-      "people": ["kaiser", "melody", "prince-kacho", "prince-fugetsu", "steiner"],
+      "title": "Kaiser, Melody et le double de Kacho discutent de Fugetsu au Bureau judiciaire.",
+      "place": "Tier 2 - Ministry of Justice - Judicial office / interrogation room",
+      "people": ["kaiser", "melody", "prince-kacho"],
       "raw": "Later intercut sequence; exact offset not printed",
       "day": null
     }
@@ -2311,7 +2311,7 @@
       "ref": "day10-fugetsu-witness-suite",
       "title": "Fugetsu se repose et mène ses essais dans la suite protégée.",
       "place": "Tier 2 - VIP Witness Protection Area",
-      "people": ["prince-fugetsu", "prince-kacho", "melody"],
+      "people": ["prince-fugetsu", "prince-kacho"],
       "raw": "Same Justice sequence",
       "day": null
     }
@@ -2321,9 +2321,9 @@
     {
       "id": "400.3",
       "ref": "day10-fugetsu-room1014-visit",
-      "title": "Fugetsu approche de la 1014 sous escorte judiciaire.",
-      "place": "Tier 1 - Outside Room 1014",
-      "people": ["prince-fugetsu", "prince-kacho", "kaiser", "kurapika", "bill"],
+      "title": "Melody et Fugetsu se croisent sous escorte dans le couloir judiciaire.",
+      "place": "Tier 2 - Ministry of Justice - Corridor",
+      "people": ["melody", "prince-fugetsu"],
       "raw": "Later; no clock shown",
       "day": null
     }
@@ -2467,7 +2467,7 @@
       "ref": "Morena's people prepare to work Halkenburg's funeral",
       "title": "Le groupe de Morena prépare son intervention pendant les funérailles.",
       "place": "Heil-Ly Secret Hideout",
-      "people": ["morena-prudo", "dogman", "sodom"],
+      "people": ["morena-prudo", "dogman", "sodom", "bille", "gelato"],
       "raw": "≈ Day 12",
       "day": 12
     }
@@ -2479,7 +2479,7 @@
       "ref": "Tajao guides the Spiders through the lower decks",
       "title": "Tajao guide la Brigade dans les étages inférieurs.",
       "place": "Tier 4",
-      "people": ["tajao", "nobunaga-hazama"],
+      "people": ["tajao", "nobunaga-hazama", "phinks-magcub", "feitan-portor"],
       "raw": "≈ Day 12",
       "day": 12
     }
@@ -2491,7 +2491,7 @@
       "ref": "The Xi-Yu find Lynch Fullbokko with a broken neck",
       "title": "Les Xi-Yu trouvent Lynch morte, la nuque brisée.",
       "place": "Tier 4",
-      "people": ["hinrigh-biganduffno", "lynch-fullbokko"],
+      "people": ["hinrigh-biganduffno", "zakuro-custard", "lynch-fullbokko"],
       "raw": "≈ Day 12",
       "day": 12
     }
@@ -2527,7 +2527,7 @@
       "ref": "Borksen’s friends report her missing",
       "title": "Les amis de Borksen signalent sa disparition",
       "place": "Tier 3",
-      "people": ["otocin"],
+      "people": ["otocin", "momolly"],
       "raw": "Day 12 · Thursday · 13:00",
       "day": 12
     }
@@ -2539,7 +2539,7 @@
       "ref": "Morena begins her negotiation game with Borksen",
       "title": "Morena ouvre la négociation avec Borksen par un jeu de cartes.",
       "place": "Lieu indéterminé",
-      "people": ["morena-prudo", "borksen"],
+      "people": ["morena-prudo", "borksen", "voconte", "gelato", "yokotani", "orarge"],
       "day": null
     }
   ],
@@ -2644,7 +2644,7 @@
     {
       "id": "411.2",
       "ref": "Kaiser, Kacho and Melody watch over Fugetsu",
-      "title": "Kaiser, Kacho et Melody veillent sur Fugetsu.",
+      "title": "Le double de Kacho donne des nouvelles de Fugetsu à Kaiser et Melody.",
       "place": "Tier 2 - VIP Witness Protection Area",
       "people": ["kaiser", "prince-kacho", "melody", "prince-fugetsu"],
       "raw": "Day 12 · Thursday · 08:00",
@@ -2853,7 +2853,7 @@
       "ref": "Kanjidol attacks Luzurus's guards in the break room",
       "title": "Kanjidol attaque les gardes de Luzurus dans la salle de repos.",
       "place": "Tier 1 - Room 1007",
-      "people": ["kanjidol", "ridge"],
+      "people": ["kanjidol"],
       "raw": "Day 12 · Thursday · five minutes before 14:15",
       "day": 12
     }
@@ -2865,7 +2865,7 @@
       "ref": "Rice warns Luzurus that martial law is imminent",
       "title": "Rice prévient Luzurus de l’imminence de la loi martiale.",
       "place": "Tier 1 - Room 1007",
-      "people": ["prince-luzurus", "rice", "basho", "bharate"],
+      "people": ["prince-luzurus", "rice", "basho", "bharate", "ridge"],
       "raw": "Day 12 · Thursday · five minutes before 14:15",
       "day": 12
     }
@@ -2973,7 +2973,7 @@
       "ref": "Tyson leaves room 1006 under escort",
       "title": "Tyson quitte la 1006 sous escorte.",
       "place": "Tier 1 - Room 1006",
-      "people": ["prince-tyson", "orau"],
+      "people": ["prince-tyson", "orau", "giuliano", "izunavi", "madwig", "himonce"],
       "raw": "≈ Day 12",
       "day": 12
     }
@@ -2983,9 +2983,9 @@
     {
       "id": "415.7",
       "ref": "Ridge subdues Kanjidol during martial law",
-      "title": "Ridge maîtrise Kanjidol.",
+      "title": "Ridge fait son rapport en 1007. Luzurus et Rice manquent à l’appel.",
       "place": "Tier 1 - Room 1007",
-      "people": ["ridge", "kanjidol", "basho", "satobi"],
+      "people": ["ridge", "kanjidol", "basho", "satobi", "javietti", "macne", "odessa"],
       "raw": "≈ Day 12",
       "day": 12
     }
@@ -2997,7 +2997,7 @@
       "ref": "Seiko leaves room 1011 for the VVIP quarters",
       "title": "Seiko quitte la 1011 pour les quartiers VVIP.",
       "place": "Tier 1 - Room 1011 / VVIP Living Quarters",
-      "people": ["seiko-hui-guo-rou"],
+      "people": ["seiko-hui-guo-rou", "bachaem"],
       "raw": "≈ Day 12",
       "day": 12
     }
@@ -3045,7 +3045,7 @@
       "ref": "Moswana sacrifices herself and curses Benjamin",
       "title": "Moswana se sacrifie et maudit Benjamin.",
       "place": "Tier 1 - VVIP Living Quarters - Room 302",
-      "people": ["moswana", "prince-benjamin", "prince-camilla", "furykov"],
+      "people": ["moswana", "prince-benjamin", "prince-camilla", "furykov", "butch"],
       "raw": "Day 12 · Thursday · after 14:15",
       "day": 12
     }
@@ -3087,7 +3087,7 @@
     {
       "id": "417.0",
       "ref": "Benjamin believes he has executed Tserriednich and detains his guards",
-      "title": "Benjamin croit avoir exécuté Tserriednich et fait arrêter ses gardes",
+      "title": "Benjamin croit avoir exécuté Tserriednich et ordonne la détention de Danjin et Salkov",
       "place": "Tier 1 - Room 1004",
       "people": ["prince-benjamin", "prince-tserriednich", "salkov", "danjin"],
       "raw": "Day 12 · Thursday · after 14:15",
@@ -3136,8 +3136,8 @@
       "id": "417.4",
       "ref": "Onior's private bridge explains Zhang Lei's escape",
       "title": "Le passage privé d’Onior explique la fuite de Zhang Lei.",
-      "place": "Tier 1 - VVIP Living Quarters",
-      "people": ["onior-longbao", "chiyamasi"],
+      "place": "Black Whale 1",
+      "people": ["chiyamasi"],
       "raw": "Day 12 · Thursday · after 14:15",
       "day": 12
     }
@@ -3149,7 +3149,7 @@
       "ref": "Benjamin plans to use the emergency succession law",
       "title": "Benjamin compte recourir à la loi d’urgence sur la succession",
       "place": "Ministry of Justice",
-      "people": ["prince-benjamin", "balsamilco-might", "coventoba"],
+      "people": ["prince-benjamin"],
       "raw": "Day 12 · Thursday · after 14:15",
       "day": 12
     }
@@ -3185,7 +3185,7 @@
       "ref": "Tserriednich stages his own sealed-coffin wake",
       "title": "Tserriednich organise sa propre veillée funèbre à cercueil fermé.",
       "place": "Tier 1 - Room 1004",
-      "people": ["prince-tserriednich", "salkov", "theta", "vantine", "danjin"],
+      "people": ["prince-tserriednich", "salkov", "theta", "vantine"],
       "raw": "Day 12 · Thursday · after 14:15",
       "day": 12
     }

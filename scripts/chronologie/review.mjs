@@ -266,11 +266,10 @@ export function review(rows) {
   get('392.1').title = 'Lynch tente de frapper Bonolenov déguisé en Hisoka. Il la neutralise.'
   get('398.0').people.push('phinks-magcub', 'feitan-portor', 'keni-wang')
   get('398.2').place = 'Tier 2 supposé · pièce aux sept portes'
-  get('406.1').people.push('zakuro-custard')
   get('406.2').place = 'Tier 3 - place de l’escalier central'
   get('406.3').place = get('406.2').place
   get('418.3').people = ['prince-tserriednich']
-  get('417.4').place = 'Tier 1 · résidence d’Onior → passage vers le niveau 2 évoqué'
+  get('417.4').place = 'Rapport · trajet antérieur vers le niveau 2, lieu de transmission inconnu'
   get('386.5').people = [...ben, 'prince-luzurus', 'basho']
   get('405.2').tier = '3'
   get('375.1').basis = 'Borne indicative'

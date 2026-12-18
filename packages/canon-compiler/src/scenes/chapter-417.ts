@@ -1,4 +1,7 @@
+import { requiredEvent } from '../identity/writes.js'
 import type { ChapterScenes } from './apply.js'
+
+const bridgeReport = "Onior's private bridge explains Zhang Lei's escape"
 
 export const CHAPTER_417: ChapterScenes = {
   chapter: 417,
@@ -8,7 +11,35 @@ export const CHAPTER_417: ChapterScenes = {
   retiredPresenceIds: [
     'ch417-presence-salkov-justice-bureau',
     'ch417-presence-danjin-justice-bureau',
+    // The bridge is the subject of the report, not a meeting point.
+    'ch417-presence-onior-longbao-vvip-quarters',
+    'ch417-presence-chiyamasi-vvip-quarters',
+    'ch417-presence-balsamilco-might-justice-bureau',
+    'ch417-presence-coventoba-justice-bureau',
   ],
+  async repair(prisma) {
+    // The advance party meets Benjamin on Tier 3. His subsequent thoughts
+    // do not document a joint arrival at the ministry.
+    await prisma.eventParticipation.deleteMany({
+      where: {
+        id: {
+          in: [
+            'ch417-participation-3-prince-halkenburg',
+            'ch417-participation-5-balsamilco-might',
+            'ch417-participation-5-coventoba',
+          ],
+        },
+      },
+    })
+    const report = await requiredEvent(prisma, bridgeReport)
+    await prisma.narrativeEvent.update({
+      where: { id: report.id },
+      data: { locationId: null },
+    })
+    await prisma.eventParticipation.deleteMany({
+      where: { eventId: report.id, id: 'ch417-participation-4-onior-longbao' },
+    })
+  },
   scenes: [
     {
       event: 'Benjamin believes he has executed Tserriednich and detains his guards',
@@ -38,32 +69,18 @@ export const CHAPTER_417: ChapterScenes = {
       event: 'Balsamilco and Coventoba are held under surveillance',
       participants: [
         ['balsamilco-might', 'VICTIM'],
-        ['prince-halkenburg', 'ACTIVE'],
         ['coventoba', 'PASSIVE'],
       ],
     },
     {
-      event: "Onior's private bridge explains Zhang Lei's escape",
-      location: 'tier-1-vvip-living-quarters',
-      participants: [
-        ['onior-longbao', 'ACTIVE'],
-        ['chiyamasi', 'OBSERVER'],
-      ],
-      moves: ['onior-longbao', 'chiyamasi'].map((slug) => ({
-        slug,
-        location: 'tier-1-vvip-living-quarters',
-        id: `ch417-presence-${slug}-vvip-quarters`,
-      })),
+      event: bridgeReport,
+      participants: [['chiyamasi', 'ACTIVE']],
     },
     {
       event: 'Benjamin plans to use the emergency succession law',
       location: 'tier-2-ministry-of-justice',
-      participants: [
-        ['prince-benjamin', 'ACTIVE'],
-        ['balsamilco-might', 'ACTIVE'],
-        ['coventoba', 'ACTIVE'],
-      ],
-      moves: ['prince-benjamin', 'balsamilco-might', 'coventoba'].map((slug) => ({
+      participants: [['prince-benjamin', 'ACTIVE']],
+      moves: ['prince-benjamin'].map((slug) => ({
         slug,
         location: 'tier-2-ministry-of-justice',
         id: `ch417-presence-${slug}-justice-bureau`,

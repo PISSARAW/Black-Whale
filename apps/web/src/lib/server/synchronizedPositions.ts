@@ -34,7 +34,7 @@ const prior: Record<string, string> = {
   '381.1': '381.0',
   '382.2': '382.1',
   '382.3': '382.2',
-  '398.3': '398.2',
+  '398.3': 'phase:398.2-0',
   '399.0': '398.3',
   '385.3': '387.2',
   '415.1': '415.0',
@@ -97,11 +97,12 @@ function phases(s: ClockScene, frame: Frame, frames: Map<string, Frame>) {
     const phase: Frame = {
       moment: { eventId, chapter: s.chapter, time },
       scenes: [s],
-      steps: [step],
+      steps: [step, ...(step.simultaneous ?? [])],
       rank: frame.rank + (step.before ? -0.1 : 0.1),
       after: step.before ? [...frame.after] : [s.id],
     }
     if (step.before) frame.after.push(eventId)
+    if (s.id === '410.0' && i === 1) phase.after.push('phase:410.0-0')
     frames.set(eventId, phase)
   }
 }
@@ -175,7 +176,9 @@ function addScene(index: Index, f: Frame, limit: number) {
     const locationId = visiblePlace(step.place, limit)
     for (const person of step.people) {
       const rows = index.get(person) ?? []
-      const scene = f.scenes.find((s) => s.title === step.detail) ?? f.scenes[0]!
+      const scene =
+        f.scenes.find((s) => (step.sceneId ? s.id === step.sceneId : s.title === step.detail)) ??
+        f.scenes[0]!
       rows.push({
         eventId: f.moment.eventId,
         sourceId: scene.id,

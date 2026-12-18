@@ -2,13 +2,21 @@ import type { PrismaClient } from '@prisma/client'
 import { requiredCharacter, requiredEvent } from '../identity/writes.js'
 import type { ChapterScenes } from './apply.js'
 
-/** Everyone taken down to the VIP jail when Benjamin confronts Camilla. */
-const DETAINED = ['prince-benjamin', 'prince-camilla', 'furykov', 'butch', 'mozbe', 'fukataki']
+/** Room 302 is in the VVIP residences. Keep legacy presence IDs stable. */
+const DETAINED = [
+  'prince-benjamin',
+  'prince-camilla',
+  'furykov',
+  'butch',
+  'mozbe',
+  'taler',
+  'fukataki',
+]
 
 /**
  * A previous version of this chapter's script closed the detained camp's
  * room-1001 presence at the *breach* rather than at the confrontation, which
- * left room 1001 and the jail overlapping for the first three events of the
+ * left room 1001 and the residence overlapping for the first three events of the
  * chapter. Production has run that version, so the boundary is pulled back
  * here rather than only avoided going forward.
  */
@@ -46,25 +54,26 @@ export const CHAPTER_416: ChapterScenes = {
   scenes: [
     {
       event: 'Benjamin confronts Camilla under special martial law',
-      location: 'tier-1-vip-jail',
+      location: 'tier-1-vvip-living-quarters',
       participants: [
         ['prince-benjamin', 'ACTIVE'],
         ['prince-camilla', 'ACTIVE'],
         ['furykov', 'OBSERVER'],
         ['butch', 'OBSERVER'],
         ['mozbe', 'OBSERVER'],
+        ['taler', 'OBSERVER'],
         ['fukataki', 'VICTIM'],
       ],
       moves: DETAINED.map((slug) => ({
         slug,
-        location: 'tier-1-vip-jail',
+        location: 'tier-1-vvip-living-quarters',
         id: `ch416-presence-${slug}-vip-jail`,
       })),
       bodyStates: [{ slug: 'fukataki', state: 'DEAD', id: 'ch416-fukataki-dead' }],
     },
     {
       event: 'Moswana sacrifices herself and curses Benjamin',
-      location: 'tier-1-vip-jail',
+      location: 'tier-1-vvip-living-quarters',
       participants: [
         ['moswana', 'ACTIVE'],
         ['prince-benjamin', 'VICTIM'],
@@ -72,7 +81,11 @@ export const CHAPTER_416: ChapterScenes = {
         ['furykov', 'OBSERVER'],
       ],
       moves: [
-        { slug: 'moswana', location: 'tier-1-vip-jail', id: 'ch416-presence-moswana-vip-jail' },
+        {
+          slug: 'moswana',
+          location: 'tier-1-vvip-living-quarters',
+          id: 'ch416-presence-moswana-vip-jail',
+        },
       ],
       bodyStates: [{ slug: 'moswana', state: 'DEAD', id: 'ch416-moswana-dead' }],
     },

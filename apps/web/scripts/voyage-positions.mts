@@ -1,3 +1,4 @@
+import { deckNote } from '../src/lib/server/deckReview'
 import { formatShipTime, type ShipTimeRange } from '../src/lib/positionTimes'
 import { movementReviews } from '../src/lib/server/movementReview'
 import { reviews, announcementReviews } from '../src/lib/server/positionReview'
@@ -46,7 +47,7 @@ const base = buildWorldTimeline(events, {
   revealedThroughChapter: limit,
 })
 const transits = nenTransits({ chapters, abilities: read('abilities/abilities') }, limit)
-const { index, timeline, frames, sceneTimes } = synchronizedPositions(
+const { index, timeline, frames, sceneTimes, deckNotes, deckEvent } = synchronizedPositions(
   { events, chapters, characters, transits },
   base,
 )
@@ -155,7 +156,9 @@ function report(f: Frame, id: string) {
   const review = reviews.get(key)
   const movement = movementReviews.get(key)
   const announcement = announcementReviews.get(key)
+  const deck = m.eventId === deckEvent ? deckNotes.get(id) : undefined
   const evidence = [
+    deck && deckNote(deck),
     history,
     evidenceFor(r),
     movement ?? announcement?.reason ?? review?.reason,

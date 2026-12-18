@@ -1,4 +1,5 @@
 import { readableEvent } from './eventReveals'
+import { deckNote } from './deckReview'
 import { shipMoments } from './shipMoments'
 import { synchronizedPositions } from './synchronizedPositions'
 import { characterStates } from './stateProjection'
@@ -58,7 +59,7 @@ export function projectPositions(
 }
 
 function projectSnapshot(
-  { timeline, index: observations }: ReturnType<typeof synchronizedPositions>,
+  { timeline, index: observations, deckNotes, deckEvent }: ReturnType<typeof synchronizedPositions>,
   world: SpoilerFilteredWorld,
   view: ReaderView,
 ) {
@@ -73,7 +74,11 @@ function projectSnapshot(
     const result = positionAt(timeline, evidence)
     const locationId = locations.get(result.locationId ?? '') ?? null
     if (result.locationId && !locationId) continue
+    const review = timeline.target.eventId === deckEvent ? deckNotes.get(slug) : undefined
     rows.push({
+      ...(review
+        ? { review: deckNote(review), references: review.refs.split(' ').filter(Boolean) }
+        : {}),
       bodyId,
       locationId,
       status: result.status,

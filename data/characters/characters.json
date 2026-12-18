@@ -2374,7 +2374,7 @@
         "fromChapterId": "ch-413.2"
       },
       {
-        "location": "tier-1-vip-jail",
+        "location": "tier-1-vvip-living-quarters",
         "fromChapterId": "ch-416.1"
       },
       {
@@ -2912,7 +2912,7 @@
         "fromChapterId": "ch-373.2"
       },
       {
-        "location": "tier-1-vip-jail",
+        "location": "tier-1-vvip-living-quarters",
         "fromChapterId": "ch-376"
       }
     ],
@@ -17958,20 +17958,15 @@
     "firstAppearanceChapterId": "ch-351",
     "canonStatus": "canon",
     "shipLocation": {
-      "tier": 3,
-      "room": "Cineplex",
+      "tier": null,
+      "room": null,
       "status": "inconnu",
       "role": "annonceur"
     },
     "biography": [
       "The venue announcer presents Chrollo and Hisoka's death match at Heavens Arena, introducing the rules and addressing the audience before the fight turns the spectators into part of Chrollo's strategy."
     ],
-    "mapTrajectory": [
-      {
-        "location": "tier-3-cineplex",
-        "fromChapterId": "ch-358"
-      }
-    ],
+    "mapTrajectory": [],
     "modifiedAt": "2026-11-13",
     "sources": [
       {
@@ -19277,33 +19272,6 @@
     ]
   },
   {
-    "id": "piyon",
-    "canonicalName": "Piyon",
-    "aliases": ["Boar"],
-    "description": "Zodiac. The archive holds her from the chapter 380 cutaway, which posts her in the Level 3 governmental and political zone at ten on the morning of the fourth day, with Mizaistom, Botobai, Cluck and Ginta; her earlier appearances in the arc have not been catalogued.",
-    "factionId": "zodiacs",
-    "firstAppearanceChapterId": "ch-380",
-    "canonStatus": "canon",
-    "shipLocation": {
-      "tier": 3,
-      "room": "Political Ward",
-      "status": "actif",
-      "role": "zodiaque"
-    },
-    "mapTrajectory": [
-      {
-        "location": "tier-3-political-ward",
-        "fromChapterId": "ch-358"
-      }
-    ],
-    "modifiedAt": "2026-11-13",
-    "sources": [
-      {
-        "chapterId": "ch-380"
-      }
-    ]
-  },
-  {
     "id": "kanzai",
     "canonicalName": "Kanzai",
     "aliases": ["Tiger"],
@@ -20174,16 +20142,16 @@
     ]
   },
   {
-    "id": "pyon",
-    "canonicalName": "Pyon",
-    "aliases": ["Rabbit"],
+    "id": "piyon",
+    "canonicalName": "Piyon",
+    "aliases": ["Pyon", "Rabbit"],
     "description": "Zodiac. Intelligence team. Holds the Tier 3 first-class compartment, where she chairs the Association meeting shown at the departure.",
     "factionId": "zodiacs",
     "firstAppearanceChapterId": "ch-340",
     "canonStatus": "canon",
     "shipLocation": {
       "tier": 3,
-      "room": "First-Class Residential Block",
+      "room": "Political Ward",
       "status": "actif",
       "role": "zodiaque"
     },
@@ -20572,11 +20540,16 @@
     "mapLocationCorrection": true,
     "mapTrajectory": [
       {
+        "location": "tier-3-residential-first-class",
+        "fromChapterId": "ch-359",
+        "untilChapterId": "ch-379"
+      },
+      {
         "location": "tier-3-political-ward",
-        "fromChapterId": "ch-358"
+        "fromChapterId": "ch-380"
       }
     ],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-18",
     "sources": [
       {
         "chapterId": "ch-340"
@@ -29303,6 +29276,10 @@
       {
         "location": "tier-1-vip-jail",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-vvip-living-quarters",
+        "fromChapterId": "ch-416.1"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -44819,7 +44796,7 @@
         "fromChapterId": "ch-358"
       },
       {
-        "location": "tier-1-vip-jail",
+        "location": "tier-1-vvip-living-quarters",
         "fromChapterId": "ch-416.1"
       },
       {
@@ -45327,6 +45304,10 @@
       {
         "location": "tier-1-vip-jail",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-vvip-living-quarters",
+        "fromChapterId": "ch-411.2"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -45422,7 +45403,7 @@
         "fromChapterId": "ch-411.3"
       },
       {
-        "location": "tier-1-vip-jail",
+        "location": "tier-1-vvip-living-quarters",
         "fromChapterId": "ch-416.1"
       },
       {
@@ -46655,6 +46636,10 @@
       {
         "location": "tier-1-vip-jail",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-vvip-living-quarters",
+        "fromChapterId": "ch-416.2"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -47822,6 +47807,10 @@
       {
         "location": "tier-1-royal-residential-sector-room-1002",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-vvip-living-quarters",
+        "fromChapterId": "ch-416.1"
       }
     ],
     "modifiedAt": "2026-11-13",

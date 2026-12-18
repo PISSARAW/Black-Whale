@@ -172,6 +172,7 @@
       <label
         >Vérification<select id="review">
           <option value="">Toutes les lignes</option>
+          <option value="deck">Sortie sur le pont · 420.3</option>
           <option value="movement">89 positions recoupées</option>
           <option value="announcement">6 cas liés à la proclamation</option>
           <option value="all">119 hypothèses initiales</option>
@@ -196,7 +197,9 @@
       <p>
         Une position déduite repose sur des indices de lieu ou sur deux observations proches au même
         endroit. Une position supposée repose sur un indice incertain ou prolonge une observation
-        isolée. Le maintien est limité à cinq minutes. Le dernier lieu connu reste historique.
+        isolée. Le maintien automatique est limité à cinq minutes. Les hypothèses de la scène 420.3
+        sont examinées individuellement et ne se prolongent pas au-delà de cette scène. Le dernier
+        lieu connu reste historique.
       </p>
       <p>
         Un changement montré correspond à un déplacement décrit. Un changement déduit relie deux
@@ -277,6 +280,7 @@
       results = rows.filter(
         (r) =>
           (!$('review').value ||
+            ($('review').value === 'deck' && r[1] === '420.3') ||
             ($('review').value === 'all'
               ? !!r[10]
               : r[10] === $('review').value || r[11] === $('review').value)) &&
@@ -289,7 +293,8 @@
               ? ['Attestée', 'Déduite', 'Supposée', 'En transit', 'Contradiction'].includes(r[4]) &&
                 !r[1].startsWith('Carte ·')
               : s === r[4])) &&
-          (!q || norm((names[r[3]] || '') + ' ' + r[3]).includes(q)),
+          (!q ||
+            norm((names[r[3]] || '') + ' ' + r[3] + (r[3] === 'piyon' ? ' Pyon' : '')).includes(q)),
       )
       if (simulated) results.sort((a, b) => windows[a[9]][0] - windows[b[9]][0])
       start = 0

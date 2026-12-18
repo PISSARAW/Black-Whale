@@ -75,7 +75,7 @@
     "parentLocationId": "tier-1-queens-living-quarters",
     "deck": 1,
     "zoneType": "quarters",
-    "description": "One of the eight rooms of the queens' block. The plan gives the block eight queens; it does not say which room belongs to which queen, so any occupant here is placed by rank, not by a panel.",
+    "description": "First Queen Unma takes a call in Room 01 in chapter 403. Her residence does not establish her whereabouts during martial law.",
     "entrances": [],
     "exits": []
   },
@@ -235,7 +235,7 @@
     "parentLocationId": "tier-1",
     "deck": 1,
     "zoneType": "prison",
-    "description": "Supreme Court high security VVIP incarceration area. Camilla and Benjamin are both confined here from the morning of the third day, by Cleapatro's ruling, until Musse is caught: their own protection details stay with them, and a supervisor answering to the court accompanies either prince whenever they leave the zone.",
+    "description": "Tier 1 jail with first-class and standard cells. Camilla was held here before the court ordered residential confinement in the VVIP area.",
     "entrances": [],
     "exits": []
   },

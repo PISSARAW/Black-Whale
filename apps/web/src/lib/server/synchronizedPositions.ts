@@ -1,3 +1,5 @@
+import deckTiming from './deckTiming.json'
+import { applyDeckReviews } from './deckReview'
 import { positionTimes } from '../positionTimes'
 import { applyReviews } from './positionReview'
 import type { WorldMoment, WorldTimeline, PositionObservation } from '@black-whale/world-model'
@@ -169,6 +171,7 @@ function ordered(frames: Map<string, Frame>) {
 }
 function addScene(index: Index, f: Frame, limit: number) {
   for (const step of f.steps) {
+    if (step.revealedAtChapter && step.revealedAtChapter > limit) continue
     const locationId = visiblePlace(step.place, limit)
     for (const person of step.people) {
       const rows = index.get(person) ?? []
@@ -178,7 +181,7 @@ function addScene(index: Index, f: Frame, limit: number) {
         sourceId: scene.id,
         locationId,
         kind: locationId ? (step.kind ?? 'sighting') : 'break',
-        revealedAtChapter: scene.chapter,
+        revealedAtChapter: step.revealedAtChapter ?? scene.chapter,
       })
       index.set(person, rows)
     }
@@ -211,12 +214,20 @@ export function synchronizedPositions(data: PositionCatalogue, base: WorldTimeli
   const moments = rows.length ? ordered(frames) : base.moments
   const timeline = { ...base, moments, target: frames.get(base.target.eventId)!.moment }
   const index = observations(data, base, frames)
-  applyReviews(frames, index, timeline)
+  const byRef = applyReviews(frames, index, timeline)
+  const deckNotes = applyDeckReviews(byRef, index, new Set(data.characters.map((p) => p.id)))
+  const deckEvent = byRef.get('420.3')?.moment.eventId
   const sceneTimes = new Map(
     rows.flatMap((scene) => {
       const times = positionTimes(scene)
+      // Use the full graph only after its last chapter is visible. No change to
+      // reference times, ordering, persistence or the original chronology feed.
+      if (deckEvent && times?.simulation?.day === 12 && Object.hasOwn(deckTiming, scene.id)) {
+        const { lo, hi } = deckTiming[scene.id as keyof typeof deckTiming]
+        times.simulation = { day: 12, lo, hi }
+      }
       return times ? [[scene.id, times] as const] : []
     }),
   )
-  return { timeline, frames, index, sceneTimes }
+  return { timeline, frames, index, sceneTimes, deckNotes, deckEvent }
 }

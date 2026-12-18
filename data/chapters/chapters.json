@@ -2862,7 +2862,7 @@
         "event": "Sarahell prepares to enter room 1014",
         "storyDate": "Day 12 · Thursday",
         "charactersInvolved": ["sarahell", "fukataki"],
-        "location": "Black Whale 1 - Tier 1 - VIP Detention Area"
+        "location": "Black Whale 1 - Tier 1 - VVIP Living Quarters - Room 302"
       },
       {
         "event": "Kurapika opens the second Nen class",
@@ -3112,7 +3112,7 @@
         "event": "Camilla hears the martial-law announcement",
         "storyDate": "≈ Day 12",
         "charactersInvolved": ["prince-camilla"],
-        "location": "Black Whale 1 - Tier 1 - VIP Detention Area"
+        "location": "Black Whale 1 - Tier 1 - VVIP Living Quarters - Room 302"
       },
       {
         "event": "Coventoba waits without Zhang Lei in room 1003",
@@ -3208,13 +3208,13 @@
           "mozbe",
           "fukataki"
         ],
-        "location": "Black Whale 1 - Tier 1 - VIP Detention Area"
+        "location": "Black Whale 1 - Tier 1 - VVIP Living Quarters - Room 302"
       },
       {
         "event": "Moswana sacrifices herself and curses Benjamin",
         "storyDate": "Day 12 · Thursday · after 14:15",
         "charactersInvolved": ["moswana", "prince-benjamin", "prince-camilla", "furykov"],
-        "location": "Black Whale 1 - Tier 1 - VIP Detention Area"
+        "location": "Black Whale 1 - Tier 1 - VVIP Living Quarters - Room 302"
       },
       {
         "event": "Tserriednich prepares Salkov to witness his false death",
@@ -3279,7 +3279,7 @@
         "event": "Balsamilco and Coventoba are held in a dining room",
         "storyDate": "Day 12 · Thursday · after 14:15",
         "charactersInvolved": ["balsamilco-might", "prince-halkenburg", "coventoba"],
-        "location": "Black Whale 1 - exact detention room unconfirmed"
+        "location": "Tier 1 - Room 1001 - Dining Room"
       },
       {
         "event": "Onior's private bridge explains Zhang Lei's escape",

@@ -276,7 +276,7 @@ nextChapters(rows, edges)
 replay61(rows)
 review43(rows)
 const graph176 = review176(rows)
-const graph170 = review170(rows, graph176)
+export const graph170 = review170(rows, graph176)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
 const list = [...rows.values()].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,
@@ -307,4 +307,4 @@ console.log(
   list.filter((r) => r.tier !== '—').length,
   'niveaux',
 )
-writePositionFeed(list, edges)
+writePositionFeed(list, edges, graph170)

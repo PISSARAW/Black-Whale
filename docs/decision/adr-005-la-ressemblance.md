@@ -292,9 +292,7 @@ visage.
   confirmer)_.
 - **`beyond-netero`** — Vieillard hors gabarit : masse de vieux chêne, longue
   crinière et barbe, sourire du père — en cellule, mais la cellule se visite.
-- _Note de catalogue :_ `pyon` **et** `piyon` existent tous deux dans
-  `characters.json` — doublon probable (la Lapine), à statuer en phase 0 avant
-  toute entrée.
+- **`piyon`** — La Lapine, également appelée Pyon. Le plan du chapitre 380 la situe dans la zone politique du niveau 3.
 
 ### A.4 Gardes importants (17)
 
@@ -466,8 +464,7 @@ Le vocabulaire est fermé, donc l'étendre se fait ici et nulle part ailleurs.
 ## §7 — ce qui a été fait, et ce qui ne l'a pas été
 
 **Fait.** P0 à P4, plus la fiche de provenance de §6. Soixante-sept
-ressemblances déclarées, quatre différées, `pyon`/`piyon` statué (deux personnes,
-pas un doublon). Schéma zod et deux invariants dans `packages/contracts` ;
+ressemblances déclarées, quatre différées, décision initiale sur la Lapine révisée au point 4. Schéma zod et deux invariants dans `packages/contracts` ;
 `humanHair.ts` et `humanSignature.ts` créés, tous deux sous 500 lignes ; aucun
 fichier existant au-dessus de 500 ; aucun ajout aux exemptions d'ADR-002.
 
@@ -490,7 +487,4 @@ fichier existant au-dessus de 500 ; aucun ajout aux exemptions d'ADR-002.
    du vestiaire qui met une inconnue en robe la met toujours dans celle de
    Morena. C'est laid et c'est délibéré ; le lever demande d'accepter un diff de
    capture sur des corps anonymes.
-4. **Les alias de `pyon` et `piyon` restent en l'état.** `characters.json` donne
-   Rabbit à `pyon` et Boar à `piyon`, l'inverse de l'attribution habituelle des
-   douze signes. Cet ADR n'a pas autorité pour corriger un fait de
-   `characters.json` ; la réserve est écrite dans leurs motifs de différé.
+4. **Fusion du 18 décembre 2026.** La fiche `piyon` réunit les apparitions de la Lapine depuis le chapitre 340 et le plan du chapitre 380. Pyon reste un alias. Le signe du Sanglier a été retiré.

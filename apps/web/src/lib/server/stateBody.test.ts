@@ -14,7 +14,7 @@ function at(targetEventId: string, revealedThroughChapter: number) {
 describe('sourced body observations aboard the Black Whale', () => {
   it('resolves every reviewed subject, reference and bilingual label', async () => {
     const people = await readDataFile<{ id: string }[]>('characters/characters.json')
-    expect(evidence).toHaveLength(62)
+    expect(evidence).toHaveLength(63)
     expect([...new Set(evidence.map((e) => e.kind))].sort()).toEqual([
       'consciousness',
       'health',
@@ -143,4 +143,14 @@ it('records Owl only at the casino change, without extending the disguise to the
     at(id, limit).find((r) => r.subjectId === 'bonolenov-ndongo' && r.key === 'appearance')
   expect(owl(casino, 405)).toMatchObject({ value: 'mask-owl', status: 'CONFIRMED' })
   expect(owl(exit, 420)?.status).not.toBe('CONFIRMED')
+})
+
+it('records both sides of the contact without granting a borrowed ability or dating its release', () => {
+  const id = 'ch-414-yushohi-and-chiyamasi-prepare-to-breach-room-1009'
+  expect(
+    evidence.filter((e) => e.eventId === id).map((e) => [e.subjectId, e.key, e.value]),
+  ).toEqual([
+    ['chiyamasi', 'muteking', 'muteking-charge'],
+    ['yushohi', 'muteking', 'muteking-contact'],
+  ])
 })

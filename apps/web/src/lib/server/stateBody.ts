@@ -5,7 +5,14 @@ const labels = {
   'skill-four': ['Utilise Hanzo Skill 4', 'Uses Hanzo Skill 4'],
   predator: ['Predator neutralise la bête de Salé-Salé', 'Predator neutralizes Salé-Salé’s beast'],
   'stand-by-me': ['Utilise Stand By Me', 'Uses Stand By Me'],
-  loan: ['Reçoit temporairement Stand By Me de Yushohi', 'Borrows Stand By Me from Yushohi'],
+  'muteking-charge': [
+    'Charge Muteking au contact de Yushohi',
+    'Charges Muteking by touching Yushohi',
+  ],
+  'muteking-contact': [
+    'Contact avec Chiyamasi pendant la charge de Muteking',
+    'In contact with Chiyamasi while Muteking charges',
+  ],
   aerosol: [
     'Exposition à TSK-17, infection non établie',
     'Exposed to TSK-17, infection unconfirmed',
@@ -88,8 +95,15 @@ const observations: readonly Observation[] = [
   [
     'chiyamasi',
     'nen',
-    'stand-by-me',
-    'loan',
+    'muteking',
+    'muteking-charge',
+    'ch-414-yushohi-and-chiyamasi-prepare-to-breach-room-1009',
+  ],
+  [
+    'yushohi',
+    'nen',
+    'muteking',
+    'muteking-contact',
     'ch-414-yushohi-and-chiyamasi-prepare-to-breach-room-1009',
   ],
   ['moswana', 'nen', 'curse', 'curse', 'ch-416-moswana-sacrifices-herself-and-curses-benjamin'],

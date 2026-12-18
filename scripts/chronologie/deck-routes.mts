@@ -3,6 +3,7 @@ import { theShip } from '../../apps/web/src/lib/tour/blueprint'
 import { gangwayPaths } from '../../apps/web/src/lib/tour/gangwayNavigation'
 import { pointInPolygon, closestPointOnSegment } from '../../apps/web/src/lib/tour/geometry-math'
 import type { Vec2 } from '../../apps/web/src/lib/tour/types'
+import { collaborationWindows } from './deck-collaboration.mjs'
 import { specializationWindows } from './deck-specialization.mjs'
 import { transmutationWindows } from './deck-transmutation.mjs'
 import { speedWindows } from './deck-speed.mjs'
@@ -282,6 +283,10 @@ writeFileSync(
 writeFileSync(
   'apps/web/src/lib/server/deckSpecialization.json',
   JSON.stringify(specializationWindows(graph170)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckCollaboration.json',
+  JSON.stringify(collaborationWindows(graph170)) + '\n',
 )
 const gates = gateWindows(graph170, result)
 writeFileSync('apps/web/src/lib/server/deckGates.json', JSON.stringify(gates) + '\n')

@@ -35,7 +35,7 @@ export function relativeTimes(graph, target) {
   const backward = paths(arcs, true, target)
   const result = {}
   for (const [id, , lo, hi] of clocks) {
-    if (id !== 'gathered' && !/^\d+\.\d+$/.test(id)) continue
+    if (id !== 'gathered' && id !== 'escortReply' && !/^\d+\.\d+$/.test(id)) continue
     result[id] = { lo, hi, minElapsed: -forward.get(id), maxElapsed: backward.get(id) }
   }
   return result

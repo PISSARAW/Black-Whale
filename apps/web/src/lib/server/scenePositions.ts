@@ -234,6 +234,16 @@ export const extra: Record<string, Phase[]> = {
         'Hinrigh et Zakuro identifient le corps de Lynch au niveau 4. Hinrigh repart avec la housse.',
     },
   ],
+  '417.4': [
+    {
+      before: true,
+      people: ['prince-benjamin', 'balsamilco-might', 'coventoba', 'chiyamasi'],
+      place: 'tier-3',
+      kind: 'hint',
+      detail:
+        'Chiyamasi attend avec Balsamilco et Coventoba. Ils accueillent Benjamin avant le rapport sur Zhang Lei. Le N3 est supposé. Yushohi n’est pas identifié dans ce groupe.',
+    },
+  ],
   '416.3': [
     {
       before: true,

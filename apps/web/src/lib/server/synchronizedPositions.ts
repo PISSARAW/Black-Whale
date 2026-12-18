@@ -88,6 +88,10 @@ function extend(frame: Frame, s: ClockScene) {
   t.earliest = Math.min(t.earliest, next.earliest)
   t.latest = Math.max(t.latest!, next.latest!)
 }
+const phasePredecessors: Record<string, string[]> = {
+  'phase:410.0-1': ['phase:410.0-0'],
+  'phase:417.4-0': ['417.1', '417.3'],
+}
 function phases(s: ClockScene, frame: Frame, frames: Map<string, Frame>) {
   for (const [i, step] of (extra[s.id] ?? []).entries()) {
     const eventId = 'phase:' + s.id + '-' + i
@@ -101,8 +105,8 @@ function phases(s: ClockScene, frame: Frame, frames: Map<string, Frame>) {
       rank: frame.rank + (step.before ? -0.1 : 0.1),
       after: step.before ? [...frame.after] : [s.id],
     }
+    phase.after.push(...(phasePredecessors[eventId] ?? []))
     if (step.before) frame.after.push(eventId)
-    if (s.id === '410.0' && i === 1) phase.after.push('phase:410.0-0')
     frames.set(eventId, phase)
   }
 }

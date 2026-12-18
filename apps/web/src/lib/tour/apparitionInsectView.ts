@@ -90,6 +90,7 @@ function insect(seen: Apparition, { THREE, glow, root }: BasicApparitionContext)
     root.add(palp)
   }
   const sphere = new THREE.Mesh(new THREE.SphereGeometry(seen.size * 2.1, 10, 8), shell)
+  sphere.name = 'little-eye-shell'
   root.add(sphere)
   return legs
 }

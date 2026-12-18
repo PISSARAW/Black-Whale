@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { loadingInterlude } from '$lib/components/interludes/loading'
   import Seo from '$lib/components/Seo.svelte'
   import { portugueseWalk, spanishWalk, arabicWalk, link, t } from '$lib/i18n'
   import { breadcrumbSchema } from '$lib/seo/schema'
@@ -20,7 +21,7 @@
     ])}
   />
 
-  <main class="tour-loading" aria-busy="true" aria-live="polite">
+  <main class="tour-loading" use:loadingInterlude aria-busy="true" aria-live="polite">
     <p class="eyebrow">{$t.nav.virtualTour}</p>
     <h1>{$t.tour.title}</h1>
     {#if $portugueseWalk}<p>{$t.tour.seoDescription}</p>

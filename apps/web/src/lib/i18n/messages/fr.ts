@@ -2967,6 +2967,8 @@ export const fr: Messages = {
   },
 
   layout: {
+    issueNumber: 'N°',
+    pageLoading: 'Chargement…',
     skipToContent: 'Aller au contenu principal',
     brandHome: 'Explore Black Whale — Accueil',
     brandTagline: 'Archives de la succession',

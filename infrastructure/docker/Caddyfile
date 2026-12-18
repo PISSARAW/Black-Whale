@@ -24,6 +24,7 @@
 }
 
 {$DOMAIN} {
+	import /config/bw-robots/*.caddy
 	# Only the isolated creator widget can be framed by this site.
 	import security_headers
 	header /tiktok/profile >X-Frame-Options "SAMEORIGIN"

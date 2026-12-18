@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+base=/usr/local/lib/bw-robots
+volume=/var/lib/docker/volumes/black-whale_caddy_config/_data/bw-robots
+install -d -m 700 "$base" "$volume" "$volume/logs" "$volume/ranges"
+install -m 600 report.py refresh.py "$base/"
+install -m 600 privacy.caddy "$volume/"
+python3 "$base/refresh.py"
+test -n "$(find "$base" -name 'asn-*.csv.gz' -print -quit)"
+printf '%s\n' '21 3 * * * root /usr/bin/python3 /usr/local/lib/bw-robots/refresh.py' >/etc/cron.d/bw-robots
+chmod 644 /etc/cron.d/bw-robots

@@ -1,0 +1,55 @@
+# Public pages only. Map the user agent to a fixed label before logging.
+@nonpage not method GET
+log_skip @nonpage
+@assets path /_app/* /_analytics/* /api/* /fonts/* /admin/* /share/* *.js *.css *.png *.svg *.jpg *.webp *.woff2 *.glb *.mp4
+log_skip @assets
+map {header.User-Agent} {agent_class} {
+	~(?i)OAI-SearchBot OAI-SearchBot
+	~(?i)GPTBot GPTBot
+	~(?i)ChatGPT-User ChatGPT-User
+	~(?i)Claude-SearchBot Claude-SearchBot
+	~(?i)ClaudeBot ClaudeBot
+	~(?i)Claude-User Claude-User
+	~(?i)PerplexityBot PerplexityBot
+	~(?i)Perplexity-User Perplexity-User
+	~(?i)Googlebot Googlebot
+	~(?i)bingbot Bingbot
+	~(?i)Bytespider Bytespider
+	~(?i)TikTokSpider TikTokSpider
+	~(?i)facebookexternalhit FacebookPreview
+	~(?i)meta-externalagent Meta-ExternalAgent
+	~(?i)Twitterbot Twitterbot
+	~(?i)Amazonbot Amazonbot
+	~(?i)Applebot Applebot
+	~(?i)CCBot CCBot
+	~(?i)AhrefsBot AhrefsBot
+	~(?i)SemrushBot SemrushBot
+	~(?i)YandexBot YandexBot
+	~(?i)Baiduspider Baiduspider
+	~(?i)HeadlessChrome HeadlessChrome
+	~(?i)(bot|crawler|spider|scrapy|curl/|python-requests) OtherAutomation
+	default Unknown
+}
+log_append <agent {agent_class}
+log_append <network {remote_host}
+log_append <route_hash {http.request.uri.path}
+import /config/bw-robots/ranges/*.caddy
+log {
+	output file /config/bw-robots/logs/traffic.json {
+		mode 0600
+		roll_size 8MiB
+		roll_interval 24h
+		roll_keep 4
+		roll_keep_for 3d
+	}
+	format filter {
+		wrap json
+		fields {
+			request delete
+			resp_headers delete
+			user_id delete
+			network ip_mask 24 48
+			route_hash hash
+		}
+	}
+}

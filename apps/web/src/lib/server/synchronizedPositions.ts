@@ -31,10 +31,20 @@ const separate = new Set(
   ),
 )
 const prior: Record<string, string> = {
+  '373.1': '373.0',
+  '373.2': 'phase:373.1-1',
   '374.3': '374.2',
+  '416.1': 'phase:416.0-1',
+  '416.3': 'phase:416.1-1',
   '381.1': '381.0',
   '382.2': '382.1',
-  '382.3': '382.2',
+  '382.3': 'phase:382.2-0',
+  '391.0': 'phase:390.5-1',
+  '391.1': 'phase:390.5-1',
+  '392.0': 'phase:391.1-0',
+  '392.1': 'phase:392.0-0',
+  '393.1': 'phase:392.0-2',
+  '409.0': 'phase:409.1-0',
   '398.3': 'phase:398.2-0',
   '399.0': '398.3',
   '399.1': 'phase:399.0-2',
@@ -90,12 +100,26 @@ function extend(frame: Frame, s: ClockScene) {
   t.latest = Math.max(t.latest!, next.latest!)
 }
 const phasePredecessors: Record<string, string[]> = {
+  'phase:416.1-1': ['phase:416.1-0'],
   'phase:388.0-1': ['phase:388.0-0'],
   'phase:388.0-2': ['phase:388.0-1'],
   'phase:388.0-3': ['phase:388.0-2'],
   'phase:388.0-4': ['phase:388.0-3'],
   'phase:388.0-5': ['phase:388.0-4'],
   'phase:388.0-6': ['phase:388.0-5'],
+  'phase:390.4-1': ['phase:390.4-0'],
+  'phase:390.4-2': ['phase:390.4-1'],
+  'phase:390.5-0': ['phase:390.4-2'],
+  'phase:390.5-1': ['phase:390.5-0'],
+  'phase:392.1-0': ['phase:392.0-0'],
+  'phase:392.1-1': ['phase:392.1-0'],
+  'phase:391.0-0': ['phase:391.0-3'],
+  'phase:393.3-1': ['phase:392.0-2'],
+  'phase:391.0-1': ['phase:391.0-0'],
+  'phase:391.0-2': ['phase:391.0-1'],
+  'phase:394.1-0': ['phase:394.1-2'],
+  'phase:394.1-1': ['phase:394.1-0'],
+  'phase:399.1-0': ['phase:399.1-1'],
   'phase:399.0-1': ['phase:399.0-0'],
   'phase:399.0-2': ['phase:399.0-1'],
   'phase:402.0-1': ['phase:402.0-0'],
@@ -115,7 +139,7 @@ function phases(s: ClockScene, frame: Frame, frames: Map<string, Frame>) {
       scenes: [s],
       steps: [step, ...(step.simultaneous ?? [])],
       rank: frame.rank + (step.before ? -0.1 : 0.1),
-      after: step.before ? [...frame.after] : [s.id],
+      after: step.parallelAfter ? [step.parallelAfter] : step.before ? [...frame.after] : [s.id],
     }
     phase.after.push(...(phasePredecessors[eventId] ?? []))
     if (step.before) frame.after.push(eventId)

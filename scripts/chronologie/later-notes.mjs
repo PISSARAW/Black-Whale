@@ -31,7 +31,7 @@ On laisse finir les 9 à 19 s d’examen et au moins 30 s de mobilisation. Le pr
 L’ordre de mission peut passer par téléphone après la rencontre avec Onior. L’attente des Xi-Yu ne dure pas le temps de la descente du prince.
 Les consignes prennent 18 à 33 s avant une marche de 1 à 5 min jusqu’aux restaurants. La surveillance se poursuit en mouvement.
 Lynch et Zakuro interrogent le client après le repérage. La séparation avec Hinrigh ouvre deux recherches parallèles.
-La transformation des menottes peut se produire pendant l’interrogatoire du duo. On la place avant le combat prolongé de Hinrigh.`,
+Hinrigh rejoint le duo après l’interrogatoire. Il touche les armes des soldats avant de s’éloigner. Les canons transformés tirent ensuite.`,
   )
   chapter(
     391,

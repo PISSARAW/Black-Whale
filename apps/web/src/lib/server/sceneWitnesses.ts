@@ -7,7 +7,8 @@ export const witnesses: Record<string, string[]> = {
   '359.0': ['kakin-announcer'],
   '366.3': ['loberry'],
   '370.1': ['sakata'],
-  '370.2': ['yuri'],
+  '370.2': ['yuri', 'sakata'],
+  '376.4': ['sakata'],
   '371.0': ['sakata', 'hashito'],
   '380.1': ['tsudonke', 'feitan-portor'],
   '380.14': ['botobai-gigante', 'mizuri'],
@@ -58,7 +59,6 @@ export const witnesses: Record<string, string[]> = {
   '412.1': ['sakata'],
   '415.1': ['sakata'],
   '415.5': ['longhi', 'maor', 'mizaurouno', 'momiita', 'beeta', 'pitakusu', 'ryubihhi'],
-  '416.0': ['taler'],
   '416.3': ['butch', 'furykov'],
   '418.3': ['salkov', 'theta'],
 }

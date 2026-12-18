@@ -1,3 +1,7 @@
+import { automaticPhases, waiting } from './automaticPhases'
+import { counterPhases } from './counterPhases'
+import { offensePhases } from './offensePhases'
+import { defensePhases } from './defensePhases'
 import { supportPhases } from './supportPhases'
 import { pallbearers, symbiosisPhases } from './symbiosisPhases'
 import { hideoutPhases } from './hideoutPhases'
@@ -65,6 +69,7 @@ const inferred = new Set([
 const uncertain = new Set(['405.4', '407.1', '408.0', '409.1', '417.4'])
 const only: Record<string, string[]> = {
   '368.1': ['prince-momoze'],
+  '373.2': [camilla, 'prince-benjamin', 'balsamilco-might', 'furykov'],
   '381.1': [fugetsu, 'kaiser'],
   '383.4': [fugetsu],
   '383.6': [fugetsu],
@@ -73,6 +78,7 @@ const only: Record<string, string[]> = {
   '400.3': ['melody', fugetsu],
   '406.1': [hin, 'zakuro-custard'],
   '413.1': ['balsamilco-might'],
+  '416.0': ['prince-benjamin', camilla, 'furykov', 'butch', 'fukataki'],
   '417.2': ['balsamilco-might', 'yushohi', 'chiyamasi'],
   // Danjin has been led away. Salkov reads the will and speaks to Theta.
   '418.2': [fourth, 'salkov', 'theta', 'vantine'],
@@ -117,7 +123,10 @@ export interface Step {
 }
 // Each endpoint has its own body list. Never move a caller, witness or Nen proxy with the traveller.
 // A phase can include witnesses and inferred participants at the same instant.
-export type Phase = Step & { simultaneous?: Pick<Step, 'people' | 'place' | 'detail' | 'kind'>[] }
+export type Phase = Step & {
+  parallelAfter?: string
+  simultaneous?: Pick<Step, 'people' | 'place' | 'detail' | 'kind'>[]
+}
 export const extra: Record<string, Phase[]> = {
   '381.2': [
     {
@@ -154,15 +163,7 @@ export const extra: Record<string, Phase[]> = {
       before: true,
     },
   ],
-  '373.2': [
-    {
-      people: [camilla],
-      place: royal,
-      detail: 'Camilla gagne le couloir après sa résurrection',
-      moving: [camilla],
-      before: true,
-    },
-  ],
+  ...counterPhases,
   '381.0': [
     {
       people: ['melody', kacho, 'keeney'],
@@ -205,14 +206,9 @@ export const extra: Record<string, Phase[]> = {
         'Voconte interroge Morena après le départ de Dogman et Sodom. Le trio en salle de traitement apparaît dans un autre plan.',
     },
   ],
-  '399.1': [
-    {
-      people: [hin],
-      place: 'tier-3-residential-room-3101',
-      detail: 'Hinrigh revient en 3101 sans l’émetteur, laissé sous un meuble de la laverie',
-      moving: [hin],
-    },
-  ],
+  ...automaticPhases,
+  ...offensePhases,
+  ...defensePhases,
   '393.3': [
     {
       people: ['maizan'],
@@ -221,6 +217,7 @@ export const extra: Record<string, Phase[]> = {
       revealedAtChapter: 400,
       detail: 'Arrivée déduite par la porte de la 3101, après les essais des ch. 394 et 398–400',
     },
+    { ...waiting, before: true },
   ],
   ...hideoutPhases,
   ...supportPhases,

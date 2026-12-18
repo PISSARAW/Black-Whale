@@ -2122,7 +2122,7 @@
       },
       {
         "eventId": "day10-tier3-foodcourt-interrogations",
-        "event": "Rinchi questions suspects while Zakuro and Hinrigh cover the food court",
+        "event": "Lynch questions Perigord while Zakuro subdues Bille at the food court",
         "storyDate": "Day 10 · Tuesday",
         "charactersInvolved": ["hinrigh-biganduffno", "lynch-fullbokko", "zakuro-custard"],
         "location": "Tier 3 - Food Court",
@@ -2130,7 +2130,7 @@
       },
       {
         "eventId": "day10-tier3-foodcourt-attack",
-        "event": "Heil-Ly attackers open fire and Hinrigh converts restraints into snakes",
+        "event": "Hinrigh touches the soldiers’ guns and turns their barrels into snakes",
         "worldEventId": "ch-390-xi-yu-clashes-with-heil-ly-on-tier-3",
         "storyDate": "Day 10 · Tuesday",
         "charactersInvolved": ["hinrigh-biganduffno", "lynch-fullbokko", "zakuro-custard"],

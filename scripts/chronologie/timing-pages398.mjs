@@ -85,7 +85,7 @@ export const pages398 = {
       ['174 · bris de la lame', 0, 0.3, 1],
       ['175 · observation du transfert, pensée simultanée', 0, 0, 2],
       ['175 · reproche et réponse', 21, 0, 1],
-      ['176 · seconde attaque et transfert vers un objet', 17, 1, 3],
+      ['176 · deuxième couteau arrêté par Orarge avec sa revue', 17, 1, 3],
       ['177 · constats et discussion à la table', 58, 0, 1],
       ['177 · Yokotani se lève et intervient', 53, 1, 4],
       ['178 · présentation et demande de départ', 52, 0, 1],

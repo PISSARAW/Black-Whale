@@ -1,3 +1,4 @@
+import { linkProclamation } from './proclamationPositions'
 import { applyMovements } from './movementReview'
 import type { PositionObservation, WorldTimeline } from '@black-whale/world-model'
 import type { Frame } from './synchronizedPositions'
@@ -196,7 +197,7 @@ function usable(r: Review, anchors: PositionObservation[]) {
   )
 }
 function compatible(r: Review, source: Frame, target: Frame) {
-  if (r.kind === 'sighting' || r.source === '415.2' || r.source === '413.5')
+  if (r.kind === 'sighting' || r.source === '415.2' || r.source === '415.4' || r.source === '413.5')
     return exactPair(source, target)
   const a = source.moment.time,
     b = target.moment.time
@@ -233,6 +234,13 @@ export const announcementReviews = new Map<string, Review>()
 for (const id of ['kanjidol', 'ridge', 'basho', 'chiyamasi', 'yushohi']) {
   announcementReviews.set('413.5/' + id, reviews.get('415.2/' + id)!)
 }
+for (const id of ['prince-tserriednich', 'salkov']) {
+  announcementReviews.set('413.5/' + id, {
+    source: '415.4',
+    kind: 'deduction',
+    reason: 'Ch. 415 · Salkov observe le Zetsu du prince en 1004 pendant la diffusion.',
+  })
+}
 announcementReviews.set('415.2/prince-benjamin', {
   source: '413.5',
   kind: 'deduction',
@@ -244,6 +252,7 @@ export function applyReviews(frames: Map<string, Frame>, index: Index, timeline:
   const byRef = new Map<string, Frame>()
   for (const f of frames.values())
     if (!f.moment.eventId.startsWith('phase:')) for (const s of f.scenes) byRef.set(s.id, f)
+  linkProclamation(byRef, index)
   for (const rows of [reviews, announcementReviews])
     for (const [key, r] of rows) addConclusion(key, r, { byRef, index })
   applyMovements({ timeline, byRef, index })

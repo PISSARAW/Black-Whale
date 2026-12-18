@@ -181,11 +181,11 @@ export interface RebaseHistory {
 }
 
 /**
- * Move a body's whole history to a new opening event.
+ * Move only the opening records. A later transfer, return or death has its own date.
  *
  * `replaceMapPresenceHistory` is how the catalogue says a previous run dated an
  * identity wrongly — usually because the entry was merged out of a seed record
- * that boarded at 358. Two entries carry it.
+ * that boarded at 358.
  */
 export async function rebaseIdentityHistory({
   prisma,
@@ -195,11 +195,16 @@ export async function rebaseIdentityHistory({
   await prisma.$transaction([
     prisma.body.update({ where: { id: identity.bodyId }, data: { firstVisibleEventId: event.id } }),
     prisma.bodyState.updateMany({
-      where: { bodyId: identity.bodyId },
+      where: { bodyId: identity.bodyId, state: 'ALIVE' },
       data: { fromEventId: event.id },
     }),
     prisma.bodyOccupancy.updateMany({
-      where: { bodyId: identity.bodyId },
+      where: {
+        bodyId: identity.bodyId,
+        consciousnessId: identity.consciousnessId,
+        occupancyType: 'ORIGINAL',
+        certainty: 'CONFIRMED',
+      },
       data: { fromEventId: event.id },
     }),
     prisma.consciousness.update({

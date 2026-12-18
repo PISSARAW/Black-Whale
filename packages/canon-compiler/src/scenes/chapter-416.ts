@@ -4,7 +4,6 @@ import type { ChapterScenes } from './apply.js'
 
 /** Room 302 is in the VVIP residences. Keep legacy presence IDs stable. */
 const DETAINED = [
-  'prince-benjamin',
   'prince-camilla',
   'furykov',
   'butch',
@@ -44,6 +43,10 @@ export const CHAPTER_416: ChapterScenes = {
   // The first version of this backfill read Camilla's detention scene as room
   // 1002. It is the VIP jail.
   retiredPresenceIds: [
+    // Replaying earlier moves would close the later ch. 410 hearing.
+    'ch416-presence-prince-benjamin-room1002',
+    'ch416-presence-prince-benjamin-vip-jail',
+    'ch416-presence-prince-benjamin-room1004',
     ...DETAINED.map((slug) => `ch416-presence-${slug}-room1002`),
     'ch416-presence-moswana-room1002',
     // He never moved in this scene. The catalogue owns his room-1004 stay
@@ -114,7 +117,7 @@ export const CHAPTER_416: ChapterScenes = {
         ['salkov', 'OBSERVER'],
         ['danjin', 'PASSIVE'],
       ],
-      moves: ['prince-benjamin', 'furykov', 'butch'].map((slug) => ({
+      moves: ['furykov', 'butch'].map((slug) => ({
         slug,
         location: 'tier-1-royal-residential-sector-room-1004',
         id: `ch416-presence-${slug}-room1004`,

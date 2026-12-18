@@ -1,6 +1,7 @@
 import { requiredEvent } from '../identity/writes.js'
 import type { ChapterScenes } from './apply.js'
 
+const successionPlan = 'Benjamin plans to use the emergency succession law'
 const bridgeReport = "Onior's private bridge explains Zhang Lei's escape"
 
 export const CHAPTER_417: ChapterScenes = {
@@ -9,6 +10,8 @@ export const CHAPTER_417: ChapterScenes = {
   // Chapter 418 reveals that this transfer was part of Parallel Future's
   // prediction, not a physical move by either guard.
   retiredPresenceIds: [
+    'ch417-presence-prince-benjamin-room1001',
+    'ch417-presence-prince-benjamin-justice-bureau',
     'ch417-presence-salkov-justice-bureau',
     'ch417-presence-danjin-justice-bureau',
     // The bridge is the subject of the report, not a meeting point.
@@ -31,6 +34,9 @@ export const CHAPTER_417: ChapterScenes = {
         },
       },
     })
+    // The location of this thought is inferred from 410, not a second sighting.
+    const plan = await requiredEvent(prisma, successionPlan)
+    await prisma.narrativeEvent.update({ where: { id: plan.id }, data: { locationId: null } })
     const report = await requiredEvent(prisma, bridgeReport)
     await prisma.narrativeEvent.update({
       where: { id: report.id },
@@ -59,7 +65,7 @@ export const CHAPTER_417: ChapterScenes = {
         ['prince-tubeppa', 'VICTIM'],
         ['prince-tyson', 'VICTIM'],
       ],
-      moves: ['prince-benjamin', 'prince-tubeppa', 'prince-tyson'].map((slug) => ({
+      moves: ['prince-tubeppa', 'prince-tyson'].map((slug) => ({
         slug,
         location: 'tier-1-royal-residential-sector-room-1001',
         id: `ch417-presence-${slug}-room1001`,
@@ -77,14 +83,8 @@ export const CHAPTER_417: ChapterScenes = {
       participants: [['chiyamasi', 'ACTIVE']],
     },
     {
-      event: 'Benjamin plans to use the emergency succession law',
-      location: 'tier-2-ministry-of-justice',
+      event: successionPlan,
       participants: [['prince-benjamin', 'ACTIVE']],
-      moves: ['prince-benjamin'].map((slug) => ({
-        slug,
-        location: 'tier-2-ministry-of-justice',
-        id: `ch417-presence-${slug}-justice-bureau`,
-      })),
     },
   ],
 }

@@ -1,5 +1,6 @@
 import type { PrismaClient } from '@prisma/client'
 import { applyChapterScenes } from './apply.js'
+import { JUSTICE_HEARING } from './chapter-410.js'
 import { CHAPTER_415 } from './chapter-415.js'
 import { CHAPTER_416 } from './chapter-416.js'
 import { CHAPTER_417 } from './chapter-417.js'
@@ -10,6 +11,7 @@ import { CHAPTER_420 } from './chapter-420.js'
 export async function compileChapters(prisma: PrismaClient) {
   const applied = []
   for (const declaration of [
+    JUSTICE_HEARING,
     CHAPTER_415,
     CHAPTER_416,
     CHAPTER_417,

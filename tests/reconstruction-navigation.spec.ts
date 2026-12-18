@@ -19,6 +19,8 @@ async function drawer(page: Page, name: string) {
 }
 async function open(page: Page) {
   await page.goto('/fr/reconstruction')
+  // The event title is server-rendered. The URL is synced only after Svelte mounts.
+  await expect(page).toHaveURL((url) => Boolean(url.searchParams.get('event')))
   await expect(page.locator('.event-strip strong')).not.toBeEmpty()
   const panel = await drawer(page, 'Chronologie')
   await panel.getByRole('searchbox').fill('359')

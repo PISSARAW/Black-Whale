@@ -1,3 +1,4 @@
+import { shortLesson } from './classClock.fixture'
 import { describe, it, expect } from 'vitest'
 import type { WorldSnapshot } from '@black-whale/canon-engine'
 import { tourPositions, modelPresences } from './tourPositions'
@@ -50,7 +51,21 @@ const words = {
   drawnFrom: () => '',
 }
 describe('tour reconstruction', () => {
-  it('matches the map for the first class and reaches the actual suite through the roster', async () => {
+  it('keeps only direct evidence when the class spans 45 minutes', async () => {
+    expect((await readerPositions(world, view)).map((r) => r.status)).toEqual([
+      'LAST_KNOWN',
+      'CONFIRMED',
+      'LAST_KNOWN',
+    ])
+    expect((await tourPositions(world, view))?.map((p) => p.entityId)).toEqual(['body-loberry'])
+  })
+  it('matches the map for the first class and reaches the actual suite through the roster', async ({
+    onTestFinished,
+  }) => {
+    const clock = shortLesson()
+    onTestFinished(() => {
+      clock.mockRestore()
+    })
     const rows = await readerPositions(world, view)
     const presences = (await tourPositions(world, view))!
     expect(presences.map((p) => p.evidence?.status)).toEqual(rows.map((r) => r.status))
@@ -79,7 +94,11 @@ describe('tour reconstruction', () => {
   it('keeps the original timeline by default', async () => {
     expect(await tourPositions(world, { ...view, mode: 'timeline' })).toBeUndefined()
   })
-  it('uses the second anchor only once it is unlocked', async () => {
+  it('uses the second anchor only once it is unlocked', async ({ onTestFinished }) => {
+    const clock = shortLesson()
+    onTestFinished(() => {
+      clock.mockRestore()
+    })
     const point = {
       ...view,
       selected: { ...selected, sourceId: 'ch-369-kurapika-asks-who-already-knows-nen' },
@@ -92,7 +111,11 @@ describe('tour reconstruction', () => {
     expect(await evidence(369)).toMatchObject({ status: 'POSSIBLE', chapters: [369] })
     expect(await evidence(370)).toMatchObject({ status: 'PROBABLE', chapters: [369, 370] })
   })
-  it('excludes borrowed faces and cloned bodies', async () => {
+  it('excludes borrowed faces and cloned bodies', async ({ onTestFinished }) => {
+    const clock = shortLesson()
+    onTestFinished(() => {
+      clock.mockRestore()
+    })
     const masked = {
       ...world,
       bodies: [...world.bodies.slice(0, 2), { ...world.bodies[2], bodyType: 'CLONE' }],

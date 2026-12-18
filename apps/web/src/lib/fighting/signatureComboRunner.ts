@@ -208,7 +208,7 @@ function moveBlocked(
   utility: boolean,
 ): boolean {
   if (move.variant === 'air' && state.player.y <= 0) return true
-  if (closingDash(state) || (!utility && waitingForPuppetApproach(state))) return true
+  if (closingDash(state, move.id) || (!utility && waitingForPuppetApproach(state))) return true
   if (state.player.attack && !state.player.attack.confirmedHit) return true
   return !canStartFighterAttack(comboAdmissionBody(state, 'player', move), move.kind, move.id)
 }
@@ -330,14 +330,20 @@ const freeToDash = (state: FightState) => !state.player.attack && !state.player.
 
 const tapReady = (state: FightState) => dashWindowOpen(state.player) && state.hitstop === 0
 
-const CONTACT_GAP = 6
+// Begin long-reaching follow-ups before the defender recovers from the opener.
+const DASH_LINK_RANGE: Record<string, number> = {
+  'franklin:standingLight': 7.5,
+  'padaille:forwardSpecial': 8.5,
+}
 
-function closingDash(state: FightState): boolean {
+function closingDash(state: FightState, moveId: string): boolean {
   const dash = state.player.motion?.dash
   const gap = Math.abs(state.opponent.x - state.player.x)
   // A crossing dash runs until the body is past the opponent and facing it again.
   if (dash?.through) return dash.direction === state.player.facing
-  return Boolean(dash?.accel && dash.direction === state.player.facing && gap > CONTACT_GAP)
+  return Boolean(
+    dash?.accel && dash.direction === state.player.facing && gap > (DASH_LINK_RANGE[moveId] ?? 6),
+  )
 }
 
 /** A projectile is credited to the move that fired it, even once a later move has started. */

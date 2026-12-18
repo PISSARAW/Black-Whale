@@ -80,6 +80,8 @@ export class SkillHunterView {
   private readonly leafFront: Three.MeshBasicMaterial
   private readonly leafBack: Three.MeshBasicMaterial
   private mode: BookMode | null = null
+  private lastFrame = 0
+  private elapsed = 0
   private sinceOpened = 0
   private sincePlaced = -Infinity
   private sinceStolen = -Infinity
@@ -162,6 +164,7 @@ export class SkillHunterView {
     }: BookFrame,
   ) {
     this.setIdentity(identity)
+    time = this.animationTime(time)
     this.trackBook(time, mode, state)
     const { lift, coverOpen, pinAge, turning, leafTilt, close, settle, tuck } = this.bookMotion({
       time,
@@ -209,6 +212,15 @@ export class SkillHunterView {
       ribbonSlide: slide,
       turning: this.turningLeaf.visible,
     }
+  }
+
+  private animationTime(time: number) {
+    // Keep the ribbon landing and the page turn on separate rendered frames
+    // even when a software renderer takes longer than the pause between them.
+    const delta = time - this.lastFrame
+    this.lastFrame = time
+    this.elapsed = this.mode === null ? 0 : this.elapsed + Math.min(delta, 0.3)
+    return this.elapsed
   }
 
   private bookMotion({

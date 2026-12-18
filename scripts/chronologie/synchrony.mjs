@@ -156,28 +156,27 @@ export function synchrony(rows) {
     )
   const part = (id, name, ...range) => at(id).parts.push([name, ...range])
   const time = (id, name, ...range) => at(id).times.push([name, ...range])
-  const segment = (id, name, i, j) => part(id, name, ...span(id, i, j))
-  segment('371.1', 'Paroles et actions visibles, combat exclu', 0)
-  segment('371.2', 'Des condoléances à la vue d’ensemble', 2)
-  segment('373.0', 'Avant la salve de Musse', 0, 14)
-  segment('373.1', 'De la chute à la saisie', 0, 7)
-  segment('373.2', 'Entre le début des tirs du poste et ceux du salon', 15, 27)
-  segment('375.0', 'Du salut à la fin des acclamations', 0, 4)
-  segment('377.0', 'Du geste de Kacho à la réponse de Melody', 5, 9)
-  segment('377.1', 'Dernières consignes, marche en parallèle', 14, 16)
-  segment('377.2', 'De la demande à la proposition de Bonolenov', 0, 4)
+  const segment = (id, name, [i, j]) => part(id, name, ...span(id, i, j))
+  segment('371.1', 'Paroles et actions visibles, combat exclu', [0])
+  segment('371.2', 'Des condoléances à la vue d’ensemble', [2])
+  segment('373.0', 'Avant la salve de Musse', [0, 14])
+  segment('373.1', 'De la chute à la saisie', [0, 7])
+  segment('373.2', 'Entre le début des tirs du poste et ceux du salon', [15, 27])
+  segment('375.0', 'Du salut à la fin des acclamations', [0, 4])
+  segment('377.0', 'Du geste de Kacho à la réponse de Melody', [5, 9])
+  segment('377.1', 'Dernières consignes, marche en parallèle', [14, 16])
+  segment('377.2', 'De la demande à la proposition de Bonolenov', [0, 4])
   segment(
     '378.0',
     'Écart entre le premier et le dernier bénéficiaire si le rythme reste constant',
-    5,
-    6,
+    [5, 6],
   )
-  segment('386.1', 'Du salut à la réponse sur la convocation des sœurs', 0, 6)
+  segment('386.1', 'Du salut à la réponse sur la convocation des sœurs', [0, 6])
   part('396.0', 'Reprise annoncée après l’annonce de Kuroro', 3, 3)
   part('397.0', 'Jusqu’à la séance prévue, avant le report', 900, 900)
-  segment('394.2', 'Détonation et réaction, sans les commentaires à bord', 0, 2)
-  segment('395.1', 'Du passage de la moto à la révélation de la seconde cassette', 8, 11)
-  segment('397.1', 'Questions et réponses auprès du cercueil, hors préparation du corps', 2, 4)
+  segment('394.2', 'Détonation et réaction, sans les commentaires à bord', [0, 2])
+  segment('395.1', 'Du passage de la moto à la révélation de la seconde cassette', [8, 11])
+  segment('397.1', 'Questions et réponses auprès du cercueil, hors préparation du corps', [2, 4])
   const pulse = get('386.6').audit.example
   // Reverse the travel chain from a single hypothetical clock reading.
   let low = pulse - 1,

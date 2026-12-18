@@ -10,7 +10,7 @@ export function second12(rows) {
   function part(r, label, [a, b]) {
     r.second12.parts.push([label, Math.floor(a), Math.ceil(b)])
   }
-  function time(r, label, a, b) {
+  function time(r, label, [a, b]) {
     r.second12.times.push([label, a, b])
   }
   const speech = (n) => [Math.floor(n / 3), Math.ceil(n / 2)]
@@ -51,8 +51,7 @@ export function second12(rows) {
     time(
       r,
       'J2 · début si Furykov reste en cours jusqu’à 12 h 30 et si Benjamin parle avant 18 h',
-      45000 - Math.ceil(prior[1] + post[1]),
-      64799 - Math.floor(prior[0] + salon[0]),
+      [45000 - Math.ceil(prior[1] + post[1]), 64799 - Math.floor(prior[0] + salon[0])],
     )
   }
   const death = note(
@@ -63,12 +62,11 @@ export function second12(rows) {
   const l = get('413.1').lo - 36000,
     h = get('417.2').model.hi - 36000
   const tolerance = Math.floor((3600 - (h - l)) / 2)
-  time(death, 'J12 · contrôle de dix heures exactement', l, h)
+  time(death, 'J12 · contrôle de dix heures exactement', [l, h])
   time(
     death,
     'J12 · seuil pour une plage d’une heure, écart maximal de ' + tolerance + ' s de chaque côté',
-    l - tolerance,
-    h + tolerance,
+    [l - tolerance, h + tolerance],
   )
   const player = note(
     '405.0',
@@ -94,16 +92,16 @@ export function second12(rows) {
   const [short, long] = get('398.1').recheck.reversion
   const noon = get('406.2').lo,
     discovery = get('406.1').model.lo
-  const windows = linkedTimes(network, discovery - long - 900, noon - 1 - short + 900)
+  const windows = linkedTimes(network, [discovery - long - 900, noon - 1 - short + 900])
   for (const [r, id] of [
     [player, 'play'],
     [look, 'look'],
     [maze, 'maze'],
   ]) {
     const [a, b] = windows[id]
-    time(r, 'J12 · plage commune avec le casino, la caméra et le trajet', a, b)
+    time(r, 'J12 · plage commune avec le casino, la caméra et le trajet', [a, b])
     const mid = Math.floor((a + b) / 2)
-    time(r, 'Exemple au milieu de la plage, sans préférence statistique', mid, mid)
+    time(r, 'Exemple au milieu de la plage, sans préférence statistique', [mid, mid])
   }
   // English translation, whitespace tokens without speaker labels or notes.
   // Crowd to Connelly, then patrol to handover, then Zakuro to final answer.
@@ -118,12 +116,10 @@ export function second12(rows) {
     'Temps minimal hors dialogues entre Feitan et Connelly, variante du bureau à 679 mots',
     [gap, gap],
   )
-  time(
-    maze,
-    'J12 · découverte de Lynch si rapport et discussion se terminent avant midi',
+  time(maze, 'J12 · découverte de Lynch si rapport et discussion se terminent avant midi', [
     discovery,
     noon - 1 - report[0],
-  )
+  ])
   const gun = note(
     '394.2',
     'Livres · T. 38, p. 83, 86–87',

@@ -8,15 +8,15 @@ Le réglage de mouvement de tête module le pas, la respiration et l’inclinais
 
 Dans Chromium, ouvrir `/tour?frames&mangaView=princely-corridor-perspective` avec le profil léger et un champ de 72°. Activer `data-observe-tour-camera` sur le canevas de la scène et écouter `tour-camera-frame`. Le détail de chaque événement expose désormais `fov` en degrés, en plus de la position. Avancer avec Maj et la touche de marche avant, puis relâcher les deux.
 
-| Phase | Distance depuis le départ | Champ vertical |
-|---|---:|---:|
-| Départ | 0 m | 72° |
-| Accélération | 0,18 m | 72° |
-| Accélération | 1,62 m | 73,63° |
-| Sprint | 14,20 m | 76,00° |
-| Freinage | 15,37 m | 74,75° |
-| Première image à la position finale | 15,70 m | 72,83° |
-| Après stabilisation | 15,70 m | 72° |
+| Phase                               | Distance depuis le départ | Champ vertical |
+| ----------------------------------- | ------------------------: | -------------: |
+| Départ                              |                       0 m |            72° |
+| Accélération                        |                    0,18 m |            72° |
+| Accélération                        |                    1,62 m |         73,63° |
+| Sprint                              |                   14,20 m |         76,00° |
+| Freinage                            |                   15,37 m |         74,75° |
+| Première image à la position finale |                   15,70 m |         72,83° |
+| Après stabilisation                 |                   15,70 m |            72° |
 
 Les valeurs sont arrondies. La distance dépend de la durée de pression. Le rendu logiciel SwiftShader à 920 × 540 sans base de personnages a affiché environ 2,5 images par seconde. Ce relevé vérifie la trajectoire et le retour du champ de vision. La fluidité sur GPU physique et téléphone reste à mesurer.
 

@@ -8,27 +8,27 @@ Le téléphone mural reçoit un combiné courbe, un clavier, une grille et un co
 
 Mesures en profil léger sur les mêmes cadrages. Les triangles et les appels concernent toute la scène affichée.
 
-| Lieu | P2 | P3 | Triangles | Appels |
-|---|---|---|---:|---:|
-| Salle à manger | ![P2](boat-p2/low-woble-dining-guards.jpg) | ![P3](boat-p3/low-woble-dining-guards.jpg) | 73 397 → 85 721 | 46 → 48 |
+| Lieu             | P2                                          | P3                                          |       Triangles |  Appels |
+| ---------------- | ------------------------------------------- | ------------------------------------------- | --------------: | ------: |
+| Salle à manger   | ![P2](boat-p2/low-woble-dining-guards.jpg)  | ![P3](boat-p3/low-woble-dining-guards.jpg)  | 73 397 → 85 721 | 46 → 48 |
 | Vitrine du salon | ![P2](boat-p2/low-woble-living-display.jpg) | ![P3](boat-p3/low-woble-living-display.jpg) | 65 613 → 76 641 | 38 → 38 |
-| Chambre | ![P2](boat-p2/low-woble-bedroom-bed.jpg) | ![P3](boat-p3/low-woble-bedroom-bed.jpg) | 64 963 → 67 331 | 20 → 20 |
+| Chambre          | ![P2](boat-p2/low-woble-bedroom-bed.jpg)    | ![P3](boat-p3/low-woble-bedroom-bed.jpg)    | 64 963 → 67 331 | 20 → 20 |
 
 ## Relevés
 
 Ouvrir `/tour?frames&mangaView=woble-dining-guards` et choisir le profil dans les options. Pour les autres vues, remplacer la valeur de `mangaView` par le nom de la capture sans le préfixe de qualité ni l’extension.
 
-| Vue | Profil | Triangles | Appels |
-|---|---|---:|---:|
-| [Salle à manger](boat-p3/low-woble-dining-guards.jpg) | low | 85 721 | 48 |
-| [Plateaux](boat-p3/low-woble-dining-trays.jpg) | low | 76 169 | 43 |
-| [Vitrine du salon](boat-p3/low-woble-living-display.jpg) | low | 76 641 | 38 |
-| [Téléphone mural](boat-p3/low-woble-living-phone-wall.jpg) | low | 44 497 | 37 |
-| [Chambre](boat-p3/low-woble-bedroom-bed.jpg) | low | 67 331 | 20 |
-| [Cuisine](boat-p3/low-woble-kitchen-counter.jpg) | low | 43 533 | 27 |
-| [Vitrage des placards](boat-p3/low-woble-kitchen-glazing.jpg) | low | 39 345 | 22 |
-| [Vue aérienne](boat-p3/low-prince-apartment-1014-aerial-plan.jpg) | low | 134 551 | 95 |
-| [Salle à manger](boat-p3/high-woble-dining-guards.jpg) | high | 121 981 | 86 |
+| Vue                                                               | Profil | Triangles | Appels |
+| ----------------------------------------------------------------- | ------ | --------: | -----: |
+| [Salle à manger](boat-p3/low-woble-dining-guards.jpg)             | low    |    85 721 |     48 |
+| [Plateaux](boat-p3/low-woble-dining-trays.jpg)                    | low    |    76 169 |     43 |
+| [Vitrine du salon](boat-p3/low-woble-living-display.jpg)          | low    |    76 641 |     38 |
+| [Téléphone mural](boat-p3/low-woble-living-phone-wall.jpg)        | low    |    44 497 |     37 |
+| [Chambre](boat-p3/low-woble-bedroom-bed.jpg)                      | low    |    67 331 |     20 |
+| [Cuisine](boat-p3/low-woble-kitchen-counter.jpg)                  | low    |    43 533 |     27 |
+| [Vitrage des placards](boat-p3/low-woble-kitchen-glazing.jpg)     | low    |    39 345 |     22 |
+| [Vue aérienne](boat-p3/low-prince-apartment-1014-aerial-plan.jpg) | low    |   134 551 |     95 |
+| [Salle à manger](boat-p3/high-woble-dining-guards.jpg)            | high   |   121 981 |     86 |
 
 Les neuf vues restent sous les plafonds de 180 000 triangles et 600 appels en léger, 240 000 et 800 en élevé. Les mesures proviennent de Chromium avec SwiftShader dans une fenêtre de 920 × 540, sans base de personnages ni heure de voyage. La fluidité sur téléphone reste à mesurer.
 

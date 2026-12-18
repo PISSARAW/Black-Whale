@@ -257,12 +257,7 @@
   </div>
 
   {#key data}
-    <ReadingBar
-      {data}
-      {items}
-      {active}
-      bind:person={() => person, (value) => (selection = value)}
-    />
+    <ReadingBar {data} {items} {active} {person} onPersonChange={(value) => (selection = value)} />
   {/key}
   <div class="timeline-layout" class:no-index={order === 'chronological'}>
     {#if order === 'story'}

@@ -144,7 +144,7 @@ export function nextChapters(rows, edges) {
 
   const zero = get('413.5').lo
   const cards = negotiation()
-  function simulate(id, base, range, anchor, detail) {
+  function simulate(id, { base, range, anchor, detail }) {
     const r = get(id)
     assert(!r.model)
     r.model = {
@@ -156,13 +156,12 @@ export function nextChapters(rows, edges) {
     assert(r.model.lo <= r.model.hi, id)
   }
   for (const id of ['409.1', '410.0'])
-    simulate(
-      id,
-      zero,
-      cards[id],
-      'Proclamation à 14 h 15',
-      'Même négociation que 409.0. Les attentes et les gestes ne sont pas chronométrés.',
-    )
+    simulate(id, {
+      base: zero,
+      range: cards[id],
+      anchor: 'Proclamation à 14 h 15',
+      detail: 'Même négociation que 409.0. Les attentes et les gestes ne sont pas chronométrés.',
+    })
   // The scene clock is the opening caption shared with 415.0. The handover
   // is a later action, not an interval of presence for every witness.
   const start = get('415.0').lo
@@ -181,28 +180,28 @@ export function nextChapters(rows, edges) {
   const raid = [120, 900]
   const raidNote =
     'Deux minutes au minimum pour le passage chez Camilla et la marche. Fin avant 14 h 30 seulement si Benjamin tient son objectif de quinze minutes. Les consignes à Salkov se superposent à son approche.'
-  simulate(
-    '416.0',
-    zero,
-    [0, 59],
-    'Cartouche du chapitre 416',
-    'Si le premier ordre de Benjamin à Camilla appartient à la minute de la proclamation.',
-  )
-  simulate(
-    '416.1',
-    zero,
-    plus([0, 59], speech(84, 30)),
-    'Première confrontation en détention',
-    'Environ 84 mots entre l’ordre de ne plus bouger et le geste de Moswana. On réserve jusqu’à 30 s aux tirs et aux réactions.',
-  )
-  for (const id of ['416.3', '418.1']) simulate(id, zero, raid, 'Tir unique dans la 1004', raidNote)
-  simulate(
-    '417.0',
-    zero,
-    plus(raid, [0, 5]),
-    'Réaction au tir en 1004',
-    'Le premier commentaire de Benjamin suit immédiatement le tir dans cette lecture. Les quelque 168 mots avant l’ordre d’arrestation viennent ensuite.',
-  )
+  simulate('416.0', {
+    base: zero,
+    range: [0, 59],
+    anchor: 'Cartouche du chapitre 416',
+    detail: 'Si le premier ordre de Benjamin à Camilla appartient à la minute de la proclamation.',
+  })
+  simulate('416.1', {
+    base: zero,
+    range: plus([0, 59], speech(84, 30)),
+    anchor: 'Première confrontation en détention',
+    detail:
+      'Environ 84 mots entre l’ordre de ne plus bouger et le geste de Moswana. On réserve jusqu’à 30 s aux tirs et aux réactions.',
+  })
+  for (const id of ['416.3', '418.1'])
+    simulate(id, { base: zero, range: raid, anchor: 'Tir unique dans la 1004', detail: raidNote })
+  simulate('417.0', {
+    base: zero,
+    range: plus(raid, [0, 5]),
+    anchor: 'Réaction au tir en 1004',
+    detail:
+      'Le premier commentaire de Benjamin suit immédiatement le tir dans cette lecture. Les quelque 168 mots avant l’ordre d’arrestation viennent ensuite.',
+  })
   const gate = get('409.0'),
     room = get('415.9')
   gate.hi = get('410.0').hi

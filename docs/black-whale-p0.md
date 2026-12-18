@@ -6,15 +6,15 @@
 
 Le moteur assemble 48 plans, dont 11 niveaux de pont et 37 intérieurs. Les 511 ouvertures horizontales sont calculées par le moteur. Les 55 liens entre plans relèvent d'un autre décompte. La suite 1014 est incluse dans le pont 1.
 
-| Pont | Plans | Espaces | Ouvertures | Structures | Espaces issus de cases | Cadrages | Espaces cadrés |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 24 | 247 | 260 | 942 | 139 | 259 | 146 |
-| 2 | 3 | 25 | 35 | 96 | 10 | 17 | 13 |
-| 3 | 11 | 79 | 95 | 293 | 12 | 23 | 16 |
-| 4 | 5 | 42 | 59 | 39 | 6 | 11 | 5 |
-| 5 | 5 | 41 | 62 | 158 | 10 | 12 | 7 |
-| Total | 48 | 434 | 511 | 1 528 | 177 | 322 | 187 |
-| Détail 1014 | 1 | 8 | 7 | 27 | 5 | 14 | 8 |
+| Pont        | Plans | Espaces | Ouvertures | Structures | Espaces issus de cases | Cadrages | Espaces cadrés |
+| ----------- | ----: | ------: | ---------: | ---------: | ---------------------: | -------: | -------------: |
+| 1           |    24 |     247 |        260 |        942 |                    139 |      259 |            146 |
+| 2           |     3 |      25 |         35 |         96 |                     10 |       17 |             13 |
+| 3           |    11 |      79 |         95 |        293 |                     12 |       23 |             16 |
+| 4           |     5 |      42 |         59 |         39 |                      6 |       11 |              5 |
+| 5           |     5 |      41 |         62 |        158 |                     10 |       12 |              7 |
+| Total       |    48 |     434 |        511 |      1 528 |                    177 |      322 |            187 |
+| Détail 1014 |     1 |       8 |          7 |         27 |                      5 |       14 |              8 |
 
 Mesure reproductible depuis `apps/web` avec `SHIP_AUDIT=1 pnpm exec vitest run src/lib/tour/shipCoverage.test.ts`. Le test utilise `theShip()`, rattache les intérieurs à leur pont via `deckOf` et compte la position principale de chaque vue de `MANGA_VIEWS`. Les pièces permettant de déclencher la même vue ne sont pas recomptées.
 
@@ -34,15 +34,15 @@ L'absence de DATABASE_URL déclenche le repli de `routes/tour/+page.server.ts` s
 
 Les budgets existants de `frameBudget.ts` sont de 180 000 triangles, 600 appels et 22 ms en low, contre 240 000 triangles, 800 appels et 16,7 ms en high. Le profil léger limite la visibilité à une porte de distance, contre deux en high. L'occlusion ambiante est réservée au profil high. Les reflets écran, le flou de mouvement, la profondeur de champ et l'anticrénelage temporel sont désactivés dans les deux profils. Garder les protections documentées dans `quality.ts` pendant les changements d'architecture.
 
-| Pont | Cadrage | Triangles | Appels |
-|---|---|---:|---:|
-| 1 | woble-living-display | 197 777 | 33 |
-| 1 | woble-living-phone-wall | 134 121 | 34 |
-| 1 | princely-corridor-perspective | 109 121 | 487 |
-| 2 | royal-liner-prince-view | 49 143 | 26 |
-| 3 | cineplex-concession-popcorn | 13 329 | 22 |
-| 4 | xi-yu-office-aerial-plan | 2 805 | 23 |
-| 5 | tier-5-hangar-entrance-gate | 223 889 | 83 |
+| Pont | Cadrage                       | Triangles | Appels |
+| ---- | ----------------------------- | --------: | -----: |
+| 1    | woble-living-display          |   197 777 |     33 |
+| 1    | woble-living-phone-wall       |   134 121 |     34 |
+| 1    | princely-corridor-perspective |   109 121 |    487 |
+| 2    | royal-liner-prince-view       |    49 143 |     26 |
+| 3    | cineplex-concession-popcorn   |    13 329 |     22 |
+| 4    | xi-yu-office-aerial-plan      |     2 805 |     23 |
+| 5    | tier-5-hangar-entrance-gate   |   223 889 |     83 |
 
 ## Priorités pour le P1
 

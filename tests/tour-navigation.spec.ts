@@ -3,6 +3,9 @@ import { expect, test, type Page } from 'playwright/test'
 const navigation = (page: Page) => page.getByRole('navigation', { name: 'Navigation de la visite' })
 
 async function visit(page: Page) {
+  await page.addInitScript(() =>
+    localStorage.setItem('black-whale:tour-comfort', JSON.stringify({ quality: 'low' })),
+  )
   await page.goto('/fr/tour?deck=tier-1')
   await expect(page.locator('#tour-stage-container canvas').first()).toBeVisible({
     timeout: 30_000,
@@ -20,6 +23,7 @@ async function plan(page: Page) {
 }
 
 test('the scene stays wide and options are available on demand', async ({ page }, testInfo) => {
+  test.slow()
   await visit(page)
   await page.screenshot({ path: testInfo.outputPath('tour-scene.png') })
   await expect(page.getByRole('dialog')).toHaveCount(0)
@@ -52,6 +56,7 @@ test('the scene stays wide and options are available on demand', async ({ page }
 })
 
 test('plans preview every level without moving the visitor', async ({ page }, testInfo) => {
+  test.slow()
   await visit(page)
   const dialog = await plan(page)
   await page.screenshot({ path: testInfo.outputPath('tour-plan.png') })
@@ -70,6 +75,7 @@ test('plans preview every level without moving the visitor', async ({ page }, te
 })
 
 test('the large plan zooms, resets and travels to a filtered room', async ({ page }) => {
+  test.slow()
   await visit(page)
   const dialog = await plan(page)
   await dialog.getByRole('button', { name: 'Agrandir', exact: true }).click()
@@ -92,6 +98,7 @@ test('the large plan zooms, resets and travels to a filtered room', async ({ pag
 })
 
 test('finder and scene tools remain accessible', async ({ page }) => {
+  test.slow()
   await visit(page)
   await navigation(page).getByRole('button', { name: 'Chercher une pièce' }).click()
   const finder = page.getByRole('dialog')

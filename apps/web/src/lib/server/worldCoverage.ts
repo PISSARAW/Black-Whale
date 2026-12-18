@@ -1,3 +1,4 @@
+import { curatedChronology } from '@black-whale/domain'
 import {
   buildWorldTimeline,
   compareHiddenPosition,
@@ -49,7 +50,13 @@ async function prefix(event: WorldTimeEvent, subjects: string[]) {
   const people = await visiblePeople(chapter)
   const allowed = new Set(people.map((person) => person.id))
   const data = await sourceData({ chapter, since: 0, locale: 'en' }, subjects)
-  data.events = data.events.filter((e) => e.chapter < chapter || e.sequence <= event.sequence)
+  // Cut the story before removing later pages. Otherwise a flash-forward whose
+  // parent is on a hidden page becomes a root and can reverse the clock bounds.
+  const story = curatedChronology(data.events)
+  const target = story.findIndex((e) => e.id === event.id)
+  data.events = story
+    .slice(0, target + 1)
+    .filter((e) => e.chapter < chapter || e.sequence <= event.sequence)
   const timeline = clock(data.events, event.id, chapter)
   const end = timeline.moments.findIndex((m) => m.eventId === event.id)
   const early = { ...timeline, moments: timeline.moments.slice(0, end + 1) }

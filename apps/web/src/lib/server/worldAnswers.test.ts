@@ -1,3 +1,4 @@
+import { shortLesson } from './classClock.fixture'
 import { expect, it } from 'vitest'
 import { answer } from './answers'
 import { parseQuestion } from './question'
@@ -26,7 +27,11 @@ it('tests room claims only at attested scenes', async () => {
   expect(other?.[0]?.text).toContain('contredite à cet instant')
   expect(await ask('Alibi de Kurapika en chambre 9999 au chapitre 369')).toEqual([])
 })
-it('keeps estimates separate from confirmed sightings', async () => {
+it('keeps estimates separate from confirmed sightings', async ({ onTestFinished }) => {
+  const clock = shortLesson()
+  onTestFinished(() => {
+    clock.mockRestore()
+  })
   const rows = await ask('Position reconstruite de Furykov au chapitre 369')
   expect(rows?.[0]?.text).toContain('chambre 1014 (confirmée)')
   const en = await answer(parseQuestion('Theory: Furykov met Loberry in chapter 369'), 'en')
@@ -41,14 +46,18 @@ it('does not turn a partial ship plan into proof of exclusion', async () => {
   expect(rows?.[0]?.text).toContain('indéterminée')
   expect(await ask('Accès entre les chambres 1009 et 1014 au chapitre 380', 362)).toEqual([])
 })
-it('cites both surrounding observations for interpolation', async () => {
+it('cites both surrounding observations for interpolation', async ({ onTestFinished }) => {
+  const clock = shortLesson()
+  onTestFinished(() => {
+    clock.mockRestore()
+  })
   const rows = await ask('Position reconstruite de Furykov au chapitre 369')
   expect(rows).toContainEqual(
     expect.objectContaining({
       text: expect.stringContaining('(probable)'),
       sources: [
+        '/events/ch-369-the-princes-send-their-guards-to-the-first-nen-class',
         '/events/ch-369-kurapika-lays-down-the-rules-of-the-nen-class',
-        '/events/ch-369-kurapika-asks-who-already-knows-nen',
       ],
     }),
   )

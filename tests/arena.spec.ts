@@ -179,10 +179,17 @@ test.describe('Arena playable journey', () => {
     isMobile,
   }) => {
     test.skip(isMobile, 'configuration semantics only need one browser viewport')
-    await page.goto('/arena?opponent=custom&doctrine=binder&difficulty=master&enemy=hisoka')
+    test.slow()
+    await page.addLocatorHandler(
+      page.getByRole('alertdialog', { name: 'Duel paused' }),
+      async (dialog) => {
+        await dialog.getByRole('button', { name: 'Recenter and resume' }).click()
+      },
+    )
+    await page.goto('/arena?opponent=custom&doctrine=binder&difficulty=master&enemy=chrollo')
     await page.getByRole('button', { name: 'Enter the arena' }).click()
-    await page.getByRole('button', { name: 'Status', exact: true }).click()
-    await expect(page.locator('.opponent-card strong')).toHaveText('Hisoka')
+    await page.getByRole('button', { name: 'Status and opponent Hatsu', exact: true }).click()
+    await expect(page.locator('.opponent-card strong')).toHaveText('Chrollo')
 
     await activate(page.getByRole('button', { name: 'Map' }), false)
     await expect(page.locator('.arena-map-panel')).toBeVisible()
@@ -196,12 +203,13 @@ test.describe('Arena playable journey', () => {
       /terrain=.*challenge=.*doctrine=.*difficulty=.*format=.*opponent=.*mission=/,
     )
 
+    // A campaign preset owns the opponent and difficulty, even with conflicting URL options.
     await page.goto(
-      '/arena?terrain=tier-2-screening-room&challenge=in-gyo&doctrine=deceiver&difficulty=fighter&format=first-to-three&opponent=in-examiner&mission=hidden-aura&enemy=chrollo',
+      '/arena?terrain=tier-2-screening-room&challenge=in-gyo&doctrine=deceiver&difficulty=master&format=first-to-three&opponent=in-examiner&mission=hidden-aura&enemy=chrollo',
     )
     await page.getByRole('button', { name: 'Enter the arena' }).click()
-    await page.getByRole('button', { name: 'Status', exact: true }).click()
-    await expect(page.locator('.opponent-card strong')).toHaveText('Chrollo')
+    await page.getByRole('button', { name: 'Status and opponent Hatsu', exact: true }).click()
+    await expect(page.locator('.opponent-card strong')).toHaveText('Hisoka')
     await expect(page.getByLabel('Difficulty')).toHaveValue('fighter')
   })
 

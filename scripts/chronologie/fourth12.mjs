@@ -10,7 +10,7 @@ export function fourth12(rows) {
   const speech = (n) => [n / 3, n / 2]
   const add = (...ranges) => [0, 1].map((i) => ranges.reduce((a, v) => a + v[i], 0))
   const part = (r, label, [l, h]) => r.fourth12.parts.push([label, Math.floor(l), Math.ceil(h)])
-  const time = (r, label, l, h) => r.fourth12.times.push([label, l, h])
+  const time = (r, label, [l, h]) => r.fourth12.times.push([label, l, h])
   const shot = note(
     '373.0',
     'Livres · T. 36, p. 50–51, 56',
@@ -67,20 +67,16 @@ export function fourth12(rows) {
     'Lecture de la caméra → transformation, trajet et dialogues compris',
     cam.connection.before,
   )
-  time(
-    look,
-    'J12 · consultation de Hinrigh recalculée directement depuis la transformation',
+  time(look, 'J12 · consultation de Hinrigh recalculée directement depuis la transformation', [
     cam.model.lo,
     cam.model.hi,
-  )
+  ])
   for (const r of [play, look]) {
     const [, lo, hi] = r.second12.times[0]
-    time(
-      r,
-      'J12 · scénario du casino, contrôle à partir de 11 h 45 et autonomie de 2 h ± 15 min',
+    time(r, 'J12 · scénario du casino, contrôle à partir de 11 h 45 et autonomie de 2 h ± 15 min', [
       lo,
       hi,
-    )
+    ])
     r.model.lo = lo
     r.model.hi = hi
     r.model.steps.push(r.fourth12.text)
@@ -96,8 +92,7 @@ export function fourth12(rows) {
   time(
     maze,
     'J12 · avec le dialogue sur Lynch, si le rappel de Phinks intervient avant 12 min d’absence comptées depuis le seuil',
-    lo,
-    hi - Math.floor(speech(30)[0]) + Math.ceil(speech(151)[1]) - 75,
+    [lo, hi - Math.floor(speech(30)[0]) + Math.ceil(speech(151)[1]) - 75],
   )
   const gun = note(
     '394.2',

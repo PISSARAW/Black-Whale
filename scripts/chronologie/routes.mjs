@@ -17,13 +17,13 @@ export function routes(rows) {
     r.routeCheck = { text, previous: [m.lo, m.hi], parts: [], times: [] }
     return r
   }
-  const part = (r, label, a, b) => r.routeCheck.parts.push([label, Math.floor(a), Math.ceil(b)])
-  const time = (r, label, a, b) => r.routeCheck.times.push([label, a, b])
+  const part = (r, label, [a, b]) => r.routeCheck.parts.push([label, Math.floor(a), Math.ceil(b)])
+  const time = (r, label, [a, b]) => r.routeCheck.times.push([label, a, b])
   const span = (r, i = 0, j) =>
     [2, 3].map((k) => r.reading.offsets.slice(i, j).reduce((s, z) => s + z[k], 0))
   // Earliest start and latest finish are independent constraints. Reserve the
   // minimum duration of the remaining panels at the right boundary.
-  function fit(r, start, end, example, anchor, steps) {
+  function fit(r, [start, end], { example, anchor, steps }) {
     const hi = end - r.reading.min
     assert(r.lo <= start && start <= example && example <= hi && end <= r.hi, r.id)
     r.model = { lo: start, hi, anchor, steps }
@@ -37,30 +37,26 @@ export function routes(rows) {
     '373.0',
     'Le premier signal partagé est la salve en 1002. Un témoignage daté de la réaction des gardes permettrait de remonter à l’arrivée de Camilla. Les impacts sont compris dans ce délai.',
   )
-  part(shot, 'Du début en 1002 à la réaction à distance', ...span(shot, 0, 17))
+  part(shot, 'Du début en 1002 à la réaction à distance', span(shot, 0, 17))
   const cat = note(
     '373.1',
     'Le chat apparaît après la vérification de Musse. Si les gardes commencent à courir au bruit des coups, la vérification et le transfert ont lieu pendant leur approche. Il ne faut pas ajouter une seconde course.',
   )
   const run = span(shot, 18)
-  part(
-    cat,
-    'De l’alerte au retour des gardes, sans pause après la résurrection',
+  part(cat, 'De l’alerte au retour des gardes, sans pause après la résurrection', [
     run[0] + cat.reading.min,
     run[1] + cat.reading.max,
-  )
+  ])
   const door = note(
     '373.2',
     'Le déplacement vers la 1001 domine l’incertitude. On peut le remplacer par une durée mesurée si le plan du couloir devient disponible. Le reste comprend les ordres et les deux salves de Camilla.',
   )
   const approach = span(door, 0, 8),
     rest = span(door, 9, 35)
-  part(
-    door,
-    'Du retour des gardes à l’immobilisation, hors marche entre suites',
+  part(door, 'Du retour des gardes à l’immobilisation, hors marche entre suites', [
     approach[0] + rest[0],
     approach[1] + rest[1],
-  )
+  ])
   const morning = note(
     '375.0',
     'Yuhirai est identifié parmi les gardes en 1009 puis parmi les élèves en 1014 après la mort de Myuhan à 10 h 05. On teste son arrivée dès le début du cours, comme la veille. Le lien avec Tyson dépend de la succession des plans, sans trajet de Tyson vers la 1009.',
@@ -70,24 +66,21 @@ export function routes(rows) {
   )
   const lesson = get('375.1').hi
   const silence = [lesson - 900 - 60, lesson - 60 - 60]
-  time(morning, 'Début du silence en 1009 si départ direct pour le cours', ...silence)
-  fit(
-    morning,
-    silence[0] - morning.reading.max - 60,
-    silence[1],
-    lesson - 600,
-    'J3 · Yuhirai de la 1009 à la 1014 pour 9 h',
-    [
+  time(morning, 'Début du silence en 1009 si départ direct pour le cours', silence)
+  fit(morning, [silence[0] - morning.reading.max - 60, silence[1]], {
+    example: lesson - 600,
+    anchor: 'J3 · Yuhirai de la 1009 à la 1014 pour 9 h',
+    steps: [
       'Après le salut, prévoir 0 à 60 s pour la transition et la consigne en 1009, une minute de silence puis 1 à 15 min de trajet et d’entrée, comme pour Belerainte. Ces délais sont des hypothèses.',
       'Cette variante place le silence avant 9 h, contrairement à l’ordre de la liste Hunterpedia. Une arrivée tardive, une sortie du cours, une attente ou des plans parallèles invalident le raccord.',
     ],
-  )
+  })
   const plan = note(
     '377.0',
     'Hunterpedia place la proposition au J4 après les essais de Fugetsu avant le lever du soleil. Le catalogue garde le J3. Le geste de Kacho et la réponse de Keeney restent utilisables sur les deux jours, indépendamment de la visite nocturne.',
     'Timeline',
   )
-  part(plan, 'De la réponse de Keeney à la fin de l’extrait', ...span(plan, 12))
+  part(plan, 'De la réponse de Keeney à la fin de l’extrait', span(plan, 12))
   const table = note(
     '377.1',
     'Au J4 à 10 h, Franklin est au réfectoire tandis que Nobunaga et Phinks sont chez les Cha-R. Pour la variante J4 de Hunterpedia, la découverte à l’entrepôt borne déjà la dispersion. Franklin peut rester sur place.',
@@ -99,18 +92,14 @@ export function routes(rows) {
     'Timeline',
   )
   const warehouse = get('378.1').model.hi
-  time(
-    table,
-    'Variante J4, dernier début possible avant dispersion et entrepôt, trajet ignoré',
+  time(table, 'Variante J4, dernier début possible avant dispersion et entrepôt, trajet ignoré', [
     warehouse - table.reading.min,
     warehouse - table.reading.min,
-  )
-  time(
-    trio,
-    'Variante J4, départ au plus tard 30 s après dispersion, trajet des autres ignoré',
+  ])
+  time(trio, 'Variante J4, départ au plus tard 30 s après dispersion, trajet des autres ignoré', [
     warehouse + 30,
     warehouse + 30,
-  )
+  ])
   const line = note(
     '378.0',
     'Cashew doit avoir reçu les instructions de Luini avant de tromper Mizaistom. Cette branche précède la découverte à l’entrepôt dans le calcul de la borne haute. Les victimes de Luini et la marche de Cashew demanderaient encore du temps.',
@@ -120,8 +109,7 @@ export function routes(rows) {
   time(
     line,
     'Début au plus tard si tous attendent les adieux avant l’action de Cashew, autres délais ignorés',
-    limit - line.reading.min,
-    limit - line.reading.min,
+    [limit - line.reading.min, limit - line.reading.min],
   )
   // Compare two dates without importing the time of the J9 shock as an anchor.
   const phase = get('386.4').model
@@ -156,8 +144,7 @@ export function routes(rows) {
       r,
       'Variante J6 ou J8 si même plage horaire que le J9' +
         (id === '382.2' ? ' · groupe en vue' : ''),
-      phase.lo - late,
-      phase.hi - early,
+      [phase.lo - late, phase.hi - early],
     )
   }
   const kaiser = note(
@@ -167,7 +154,7 @@ export function routes(rows) {
     'Timeline',
   )
   const last = get('386.2').model.hi - kaiser.reading.min
-  time(kaiser, 'Dernier début si les plans se suivent sans chevauchement, J9', last, last)
+  time(kaiser, 'Dernier début si les plans se suivent sans chevauchement, J9', [last, last])
   const cake = note(
     '389.3',
     'La quatrième secousse à 11 h 30 déclenche l’appel à Vict. Après l’intervention de la Justice, Izunavi vient chercher Giuliano. La 1007 et la réunion de Sarahell doivent encore tenir avant Longhi si on suit cet ordre. Une relève à midi ou 13 h est alors exclue.',
@@ -191,28 +178,19 @@ export function routes(rows) {
     'Réserver au minimum 111 s pour l’appel et les ordres, 41 s pour l’intervention, puis le dialogue en 1006, au moins 30 s de paroles en 1007 et la réunion en 1002. Les déplacements et pauses doivent tenir dans le temps restant.',
   ]
   const example = start + Math.floor(slack / 3)
-  fit(cake, start, end - bridge - meeting.reading.min, example, anchor, steps)
-  fit(
-    meeting,
-    start + cake.reading.min + bridge,
-    end,
-    example + cake.reading.max + 60,
+  fit(cake, [start, end - bridge - meeting.reading.min], { example, anchor, steps })
+  fit(meeting, [start + cake.reading.min + bridge, end], {
+    example: example + cake.reading.max + 60,
     anchor,
     steps,
-  )
+  })
   for (const r of [cake, meeting])
-    part(
-      r,
-      'Marge commune maximale pour les trajets, les coupes et les paroles supplémentaires',
+    part(r, 'Marge commune maximale pour les trajets, les coupes et les paroles supplémentaires', [
       0,
       slack,
-    )
-  time(cake, 'Pétarades au seuil sous cette hypothèse', ...cake.reading.clock[8])
-  time(
-    meeting,
-    'Dernières consignes de Sarahell sous cette hypothèse',
-    ...meeting.reading.clock[13],
-  )
+    ])
+  time(cake, 'Pétarades au seuil sous cette hypothèse', cake.reading.clock[8])
+  time(meeting, 'Dernières consignes de Sarahell sous cette hypothèse', meeting.reading.clock[13])
   const past = [
     [
       '394.2',
@@ -252,7 +230,7 @@ export function routes(rows) {
   ]
   for (const [id, text, i, j, label] of past) {
     const r = note(id, text)
-    part(r, label, ...span(r, i, j))
+    part(r, label, span(r, i, j))
   }
   const death = note(
     '404.2',
@@ -260,12 +238,10 @@ export function routes(rows) {
     'Timeline',
   )
   for (const n of [5, 15])
-    time(
-      death,
-      'Si prise ' + n + ' min avant la mort et durée de 10 h ± 30 min',
+    time(death, 'Si prise ' + n + ' min avant la mort et durée de 10 h ± 30 min', [
       death.model.lo + 60 * n,
       death.model.hi + 60 * n,
-    )
+    ])
   const player = note(
     '405.0',
     'La consultation de la caméra par Hinrigh fournit une limite si elle suit la décision de jeu. On retire alors au minimum les 32 secondes du dialogue des spectateurs. Le reportage ne donne pas une heure commune.',
@@ -277,29 +253,28 @@ export function routes(rows) {
     'Timeline',
   )
   const camera = get('395.0').model.hi
-  time(
-    player,
-    'Demande de carte si décision avant la caméra au J12',
+  time(player, 'Demande de carte si décision avant la caméra au J12', [
     player.model.lo,
     camera - player.interval.cue.lines.at(-1)[1],
-  )
-  time(look, 'Regard pendant le commentaire et avant la caméra au J12', player.model.lo + 1, camera)
+  ])
+  time(look, 'Regard pendant le commentaire et avant la caméra au J12', [
+    player.model.lo + 1,
+    camera,
+  ])
   const guide = note(
     '406.0',
     'La remise du sabre vient après les autorisations. Même si Phinks parle dès la sortie du bureau, les bornes du briefing et le débit des échanges laissent plus d’une heure. Une marche inconnue élargit encore cette plage.',
   )
   const office = get('405.3').model
-  time(
-    guide,
-    'Limite théorique sans aucun délai pour rejoindre le dédale',
+  time(guide, 'Limite théorique sans aucun délai pour rejoindre le dédale', [
     office.lo + 220,
     office.hi + 330,
-  )
+  ])
   const judge = note(
     '412.2',
     'Si le créneau du juge doit inclure la consultation du dossier, la durée de lecture vient après les 506 mots avant la pause. La disponibilité entre les reports du procès ne précise ni cette durée ni le jour.',
   )
   for (const n of [1, 5])
-    part(judge, 'Jusqu’à la reprise si lecture de ' + n + ' min', 168 + 60 * n, 253 + 60 * n)
+    part(judge, 'Jusqu’à la reprise si lecture de ' + n + ' min', [168 + 60 * n, 253 + 60 * n])
   assert(batch.every((r) => r.routeCheck))
 }

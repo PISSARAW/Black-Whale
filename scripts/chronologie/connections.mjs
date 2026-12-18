@@ -13,7 +13,7 @@ export function connections(rows) {
     r.connection = { text, previous: [m.lo, m.hi] }
     return r
   }
-  function fit(id, lo, hi, anchor, detail) {
+  function fit(id, [lo, hi], { anchor, detail }) {
     const r = get(id),
       m = time(id)
     const model = (r.model = {
@@ -141,14 +141,12 @@ export function connections(rows) {
   )
   for (const [id, lo] of afterSignal(rows)) {
     const m = time(id)
-    fit(
-      id,
-      lo + 19,
-      m.hi,
-      m.anchor,
-      m.steps[0] +
+    fit(id, [lo + 19, m.hi], {
+      anchor: m.anchor,
+      detail:
+        m.steps[0] +
         ' Ajouter au minimum 19 s pour la réponse de Lynch au faux Zakuro et leurs deux brèves répliques, dans la traduction du chapitre 405.',
-    )
+    })
   }
   const letters = note(
     '402.0',
@@ -223,11 +221,13 @@ export function connections(rows) {
   get('395.0').connection.before = before
   const camera = fit(
     '395.0',
-    noon - 900 - 7200 - 900 - before[1],
-    noon - 1 - 7200 + 900 - before[0],
-    'Lecture puis marche vers la 3101',
-    sweep +
-      'Calcul direct depuis la transformation, sans repasser par l’entrée de Nobunaga. Si les 2–8 s de consultation précèdent immédiatement le départ et si la marche dans le secteur dure 30 s à 5 min, briefing en parallèle. Sans ce raccord, seule l’attente devant la cloison est située.',
+    [noon - 900 - 7200 - 900 - before[1], noon - 1 - 7200 + 900 - before[0]],
+    {
+      anchor: 'Lecture puis marche vers la 3101',
+      detail:
+        sweep +
+        'Calcul direct depuis la transformation, sans repasser par l’entrée de Nobunaga. Si les 2–8 s de consultation précèdent immédiatement le départ et si la marche dans le secteur dure 30 s à 5 min, briefing en parallèle. Sans ce raccord, seule l’attente devant la cloison est située.',
+    },
   )
   const t = get('395.0').reading
   // Back-project the continuous wall sequence. The meeting can overlap the walk.
@@ -247,14 +247,12 @@ export function connections(rows) {
           ],
   )
   for (const id of ['405.0', '405.1'])
-    fit(
-      id,
-      time(id).lo,
-      camera.hi,
-      'Casino avant la consultation',
-      sweep +
+    fit(id, [time(id).lo, camera.hi], {
+      anchor: 'Casino avant la consultation',
+      detail:
+        sweep +
         'Uniquement si l’ordre proposé par Hunterpedia est retenu et si la consultation précède immédiatement la marche.',
-    )
+    })
   const reunion = time('400.0'),
     talk = get('400.0').reading.offsets.slice(2)
   const start = reunion.lo + Math.ceil(sum(talk, 2)),
@@ -262,30 +260,24 @@ export function connections(rows) {
   const announcement =
     sweep +
     'Si le message de la p. 191 est celui du ch. 404, compter 20–30 s pour environ 60 mots à 2–3 mots/s. '
-  const office = fit(
-    '405.3',
-    start + 20 + 50 + 120,
-    end + 30 + 75 + 600,
-    'Du haut-parleur au bureau des Cha-R',
-    announcement +
+  const office = fit('405.3', [start + 20 + 50 + 120, end + 30 + 75 + 600], {
+    anchor: 'Du haut-parleur au bureau des Cha-R',
+    detail:
+      announcement +
       'Puis environ 150 mots (50–75 s) et 2–10 min de trajet direct vers le niveau 5, sans attente. Une annonce différente ou un contrôle prolongé annule ce raccord.',
-  )
-  fit(
-    '405.4',
-    start + 20,
-    end + 30 + 300,
-    'Réaction de Morena au message',
-    announcement +
+  })
+  fit('405.4', [start + 20, end + 30 + 300], {
+    anchor: 'Réaction de Morena au message',
+    detail:
+      announcement +
       'Hypothèse supplémentaire de 0 à 5 min pour recevoir la nouvelle et réunir les présents. Une rediffusion ou un briefing différé rend la borne haute inapplicable.',
-  )
-  fit(
-    '406.0',
-    office.lo + 220 + 60,
-    office.hi + 330 + 600,
-    'Du bureau de Tajao au dédale',
-    office.steps[0] +
+  })
+  fit('406.0', [office.lo + 220 + 60, office.hi + 330 + 600], {
+    anchor: 'Du bureau de Tajao au dédale',
+    detail:
+      office.steps[0] +
       ' Ajouter environ 660 mots (220–330 s, traduction anglaise, pensées exclues) et 1–10 min pour sortir et gagner le passage. Le trajet reste mal contraint.',
-  )
+  })
   note(
     '394.2',
     'T. 38, p. 80–81. Le tir est un exemple raconté pendant la discussion des soldats. On peut en mesurer le geste, mais déplacer la scène au jour du récit confondrait la formation passée et la patrouille.',

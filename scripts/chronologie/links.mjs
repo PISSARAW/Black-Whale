@@ -13,7 +13,7 @@ export function links(rows) {
     assert(batch.includes(r) && !r.linkup, id)
     r.linkup = { previous: [m.lo, m.hi], text }
   }
-  function fit(id, lo, hi, anchor, detail) {
+  function fit(id, [lo, hi], { anchor, detail }) {
     const r = get(id),
       old = time(id)
     const m = (r.model = {
@@ -135,11 +135,11 @@ export function links(rows) {
     ['392.0', expiry - get('392.0').reading.min],
     ['392.1', expiry],
   ]) {
-    fit(id, time(id).lo + 45 - 15, end, 'Trajet direct des Xi-Yu', route)
+    fit(id, [time(id).lo + 45 - 15, end], { anchor: 'Trajet direct des Xi-Yu', detail: route })
   }
   const punch = get('392.1').reading.clock[6]
   get('405.2').recheck.shared = punch
-  fit('405.2', ...punch, 'Coup de Lynch en 392.1', route)
+  fit('405.2', punch, { anchor: 'Coup de Lynch en 392.1', detail: route })
   note(
     '392.2',
     'Wang évoque ensuite le départ de la Brigade. Si le départ suit la mort de Luini, leur rencontre a commencé au moins 81 + 72 secondes avant le compte rendu, hors marche.',
@@ -181,13 +181,11 @@ export function links(rows) {
   }
   for (const [id, lo] of afterSignal(rows)) {
     const old = time(id)
-    fit(
-      id,
-      lo,
-      86399,
-      old.anchor,
-      old.steps[0] + ' Minimum recalculé avec l’appel de 45 s au moins entre Onior et Hinrigh.',
-    )
+    fit(id, [lo, 86399], {
+      anchor: old.anchor,
+      detail:
+        old.steps[0] + ' Minimum recalculé avec l’appel de 45 s au moins entre Onior et Hinrigh.',
+    })
   }
   note(
     '400.1',
@@ -212,7 +210,10 @@ export function links(rows) {
     ['400.2', get('400.2').reading.min + 30, get('400.2').reading.max + 600],
     ['400.1', get('400.3').audit.offset.lo, get('400.3').audit.offset.hi],
   ]) {
-    fit(id, meetLo - max, meetHi - min, 'Trajet direct de Zhang Lei', judicial)
+    fit(id, [meetLo - max, meetHi - min], {
+      anchor: 'Trajet direct de Zhang Lei',
+      detail: judicial,
+    })
   }
   note(
     '402.0',

@@ -19,13 +19,13 @@ Ouvrir `/fr/tour?world=free&route=lift&space=tier-4-central-passage`. Activer le
 
 Chromium, OfflineAudioContext stéréo à 48 kHz, bruit reproductible, même appui sur une seconde. Valeurs efficaces du signal direct avant le mixage général. Les positions horizontales sont relatives au visiteur, avec le pas à 1,6 m sous les oreilles et 0,8 m devant elles avant rotation.
 
-| Essai | Gauche | Droite |
-|---|---:|---:|
-| Acier, 2 m à gauche | 0,002112 | 0,001661 |
-| Acier, 2 m à droite | 0,001659 | 0,002110 |
+| Essai                          |   Gauche |   Droite |
+| ------------------------------ | -------: | -------: |
+| Acier, 2 m à gauche            | 0,002112 | 0,001661 |
+| Acier, 2 m à droite            | 0,001659 | 0,002110 |
 | Même source après un demi-tour | 0,001910 | 0,001234 |
-| Acier, 8 m à droite | 0,000465 | 0,000781 |
-| Acier, 2 m à droite, obstacle | 0,000422 | 0,000507 |
-| Moquette, 2 m à droite | 0,000420 | 0,000523 |
+| Acier, 8 m à droite            | 0,000465 | 0,000781 |
+| Acier, 2 m à droite, obstacle  | 0,000422 | 0,000507 |
+| Moquette, 2 m à droite         | 0,000420 | 0,000523 |
 
 Le canal dominant s’inverse au demi-tour. Le niveau du canal droit baisse d’environ 12,4 dB derrière l’obstacle. Ces mesures ne couvrent pas les différences entre casques ni les performances sur mobile.

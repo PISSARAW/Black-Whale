@@ -22,8 +22,8 @@ export function anchors(rows) {
     'T. 36 · ch. 371',
     'Le prix est demandé avant que la Brigade ne soit identifiée. Reprendre le dernier échange avant le combat et le premier après la coupe donne deux durées séparées. Toute estimation continue doit encore ajouter la durée du combat.',
   )
-  const sum = (r, i, j, k) => r.reading.offsets.slice(i, j).reduce((s, z) => s + z[k], 0)
-  const span = (r, i, j) => [Math.floor(sum(r, i, j, 2)), Math.ceil(sum(r, i, j, 3))]
+  const sum = (r, i, [j, k]) => r.reading.offsets.slice(i, j).reduce((s, z) => s + z[k], 0)
+  const span = (r, i, j) => [Math.floor(sum(r, i, [j, 2])), Math.ceil(sum(r, i, [j, 3]))]
   access.anchorCheck.parts = [
     ['Du tarif à la dernière réplique avant la coupe', ...span(access, 0, 9)],
     ['Après la coupe, interrogation comprise', ...span(access, 9)],
@@ -88,7 +88,7 @@ export function anchors(rows) {
     'Dans cette variante continue, les trois reprennent la parole dès la fin des consignes. Leur marche recouvre le dialogue. La variante longue du ch. 405 remplace la consigne brève seulement si le souvenir appartient à cette marche.',
   )
   const walk = [2, 3].map((k, i) =>
-    (i ? Math.ceil : Math.floor)(sum(group, 0, 4, k) + sum(group, 5, 16, k)),
+    (i ? Math.ceil : Math.floor)(sum(group, 0, [4, k]) + sum(group, 5, [16, k])),
   )
   group.anchorCheck.parts = [
     ['Fin de la consigne depuis la réunion, mouvements simultanés', ...walk],

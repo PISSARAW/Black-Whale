@@ -239,26 +239,19 @@ test('keyboard, playback and adjacent changes drive the timeline', async ({ page
     name: 'Afficher les changements vers l’événement suivant',
     exact: true,
   })
-  const changeEventCount = await eventSelect.locator('option').count()
-  let eventWithChanges = -1
-  for (let index = 0; index < changeEventCount - 1; index += 1) {
-    await eventSelect.selectOption(String(index))
-    await expect.poll(async () => Number(await eventSelect.inputValue())).toBe(index)
-    if (await changes.isEnabled()) {
-      eventWithChanges = index
-      break
-    }
-  }
-  if (eventWithChanges >= 0) {
-    await changes.click()
-    await expect(page.locator('.delta-overlay')).toBeVisible()
-    await changes.click()
-  } else {
-    // Canon data can legitimately contain no visible movement between adjacent
-    // events after spoiler filtering. In that state the control must stay inert.
-    await expect(changes).toBeDisabled()
-    await expect(page.locator('.delta-overlay')).toHaveCount(0)
-  }
+  // The select changes before SvelteKit loads the corresponding map. Go directly
+  // to the transition into the voyage and wait for its server-computed delta.
+  await expect(changes).toBeDisabled()
+  await expect(page.locator('.delta-overlay')).toHaveCount(0)
+  const options = await eventSelect.locator('option').allTextContents()
+  const departure = options.findIndex((title) => title.includes('Départ du navire'))
+  expect(departure).toBeGreaterThan(0)
+  await eventSelect.selectOption(String(departure - 1))
+  await expect(changes).toBeEnabled()
+  await changes.click()
+  await expect(page.locator('.delta-overlay')).toBeVisible()
+  await changes.click()
+  await expect(page.locator('.delta-overlay')).toHaveCount(0)
 
   await eventSelect.selectOption('0')
   await expect.poll(() => new URL(page.url()).searchParams.get('eventId')).toBe(firstEvent)

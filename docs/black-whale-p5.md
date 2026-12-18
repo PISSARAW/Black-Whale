@@ -8,12 +8,12 @@ Le chapitre 380 identifie le passage central reliant les ponts 4 et 5. La positi
 
 Le déplacement à pied est suspendu pendant le trajet. Le chargement du pont utilise le mécanisme de l’escalier. Le trajet est annulé si la liaison devient indisponible. La réduction des mouvements supprime le délai et l’animation des panneaux, tout en attendant que le pont soit prêt.
 
-| Départ au clavier | Descente |
-|---|---|
+| Départ au clavier            | Descente                                                 |
+| ---------------------------- | -------------------------------------------------------- |
 | ![Pont 4](boat-p5/start.jpg) | ![Indicateur et commande d’annulation](boat-p5/ride.jpg) |
 
-| Arrivée au pont 5 | Retour par le bouton |
-|---|---|
+| Arrivée au pont 5              | Retour par le bouton                  |
+| ------------------------------ | ------------------------------------- |
 | ![Pont 5](boat-p5/arrived.jpg) | ![Retour au pont 4](boat-p5/back.jpg) |
 
 ## Portes
@@ -28,6 +28,6 @@ Captures locales dans Chromium avec SwiftShader en 920 × 540, sans base de pers
 
 Dans la suite 1014, ouvrir `/fr/tour?mangaView=woble-living-phone-wall`, tourner de 60° vers la droite puis actionner deux fois la commande en laissant les battants se stabiliser. La caméra reste au même endroit pendant les trois captures.
 
-| Avant | Maintien | Après relâchement |
-|---|---|---|
+| Avant                       | Maintien                     | Après relâchement                 |
+| --------------------------- | ---------------------------- | --------------------------------- |
 | ![Fermée](boat-p5/door.jpg) | ![Ouverte](boat-p5/held.jpg) | ![Refermée](boat-p5/released.jpg) |

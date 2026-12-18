@@ -2,14 +2,15 @@ import type { Locale } from '$lib/i18n/config'
 import { foldSearch } from '$lib/search/text'
 import { worldAnswers } from './worldAnswers'
 import { worldInformation } from './worldInformation'
-import { movements } from './warPeople'
+import { worldScenes } from './worldScenes'
+import { movements, positionLabel, shipSpaces } from './warPeople'
 import { warView } from './warWindow'
 import { readDataFile } from './data-files'
 import { publicText } from '$lib/i18n/publicText'
 import translations from './public-content.json'
 import type { Question } from './question'
 import { loadSearchCatalog } from './siteSearchCatalog'
-import { visibleSearchDocuments } from './siteSearchRanking'
+import { characterSubject, visibleSearchDocuments } from './siteSearchRanking'
 
 interface Citation {
   chapter: number
@@ -38,16 +39,58 @@ function matches(value: string, terms: string[]) {
   const normalized = foldSearch(value).split(' ')
   return terms.every((t) => normalized.includes(t))
 }
+async function subject(scope: Scope, terms: string[]) {
+  const { documents } = await loadSearchCatalog()
+  return characterSubject(visibleSearchDocuments(documents, scope.chapter), terms)
+}
+
+function positionPrefix(locale: Locale) {
+  return locale === 'fr' ? 'Dernière étape documentée' : 'Last recorded stop'
+}
+
 async function position(scope: Scope, terms: string[]): Promise<Citation[]> {
-  if (!terms.length) return []
-  const data = await movements(scope)
-  const found = data.hits.filter((h) => matches(h.name, terms))
-  const people = new Set(found.map((h) => h.id))
-  if (people.size !== 1) return []
-  const hit = found[0]
-  if (!hit) return []
+  const person = await subject(scope, terms)
+  if (!person) return []
+  const id = person.id.slice('character:'.length)
+  const spaces = await shipSpaces()
+  const data = await movements({ ...scope, query: person.titleEn }, spaces)
+  const hit = data.hits.find((row) => row.id === id)
+  const prefix = positionPrefix(scope.locale)
+  const scenes = await worldScenes(scope, [id])
+  const scene = scenes
+    .flat()
+    .filter(
+      (point) =>
+        point.position.status === 'CONFIRMED' &&
+        point.position.method === 'explicit' &&
+        point.position.eventIds.includes(point.eventId) &&
+        point.position.locationId,
+    )
+    .sort((a, b) => b.chapter - a.chapter || b.sequence - a.sequence)[0]
+  if (
+    scene?.position.locationId &&
+    (!hit ||
+      scene.chapter > Math.floor(hit.chapter) ||
+      (scene.chapter === hit.chapter && scene.position.locationId !== hit.space && !hit.door))
+  ) {
+    const place = positionLabel(scene.position.locationId, spaces, scope.locale)
+    return [
+      {
+        chapter: scene.chapter,
+        href: '/events/' + encodeURIComponent(scene.eventId),
+        text: prefix + ' · ' + person.titleEn + ' — ' + place,
+      },
+    ]
+  }
+  return hit ? [movementCitation(hit, scope, prefix)] : []
+}
+
+function movementCitation(
+  hit: Awaited<ReturnType<typeof movements>>['hits'][number],
+  scope: Scope,
+  prefix: string,
+): Citation {
   const fr = scope.locale === 'fr'
-  const prefix = fr ? 'Dernière étape documentée' : 'Last recorded stop'
   const door = hit.door ? (fr ? ' devant la chambre ' : ' outside room ') + hit.door : ''
   const qualifier = hit.probable ? ' (probable)' : ''
   const params = new URLSearchParams({
@@ -55,13 +98,11 @@ async function position(scope: Scope, terms: string[]): Promise<Citation[]> {
     q: hit.name,
     chapter: String(scope.chapter),
   })
-  return [
-    {
-      chapter: hit.chapter,
-      href: '/war?' + params,
-      text: prefix + ' · ' + hit.name + ' — ' + hit.place + door + qualifier,
-    },
-  ]
+  return {
+    chapter: hit.chapter,
+    href: '/war?' + params,
+    text: prefix + ' · ' + hit.name + ' — ' + hit.place + door + qualifier,
+  }
 }
 async function knowledge(scope: Scope, q: Question): Promise<Citation[]> {
   const { terms } = q
@@ -114,11 +155,8 @@ async function profile(scope: Scope, q: Question): Promise<Citation[]> {
   if (!q.terms.length) return []
   const { documents } = await loadSearchCatalog()
   const visible = visibleSearchDocuments(documents, scope.chapter)
-  const people = visible.filter(
-    (d) => d.kind === 'character' && matches(d.titleEn + ' ' + d.titleFr, q.terms),
-  )
-  if (people.length !== 1) return []
-  const person = people[0]
+  const person = characterSubject(visible, q.terms)
+  if (!person) return []
   const fr = scope.locale === 'fr'
   if (q.kind === 'power') {
     const abilities = await readDataFile<{ id: string; ownerId?: string }[]>(

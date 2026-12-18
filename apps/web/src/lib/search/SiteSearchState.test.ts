@@ -56,3 +56,17 @@ it('discards late responses after a new search or closing the palette', async ()
   expect(search.response).toBeNull()
   expect(search.pending).toBe(false)
 })
+
+it('invalidates results when the active deck changes', async () => {
+  let nav = 'place|1-A|394'
+  const fetcher = vi.fn(
+    async (_url: string, _init: RequestInit) => new Response(JSON.stringify(result(null))),
+  )
+  vi.stubGlobal('fetch', fetcher)
+  const search = new SiteSearchState(false, () => nav)
+  await search.run('corridor', 'en', null)
+  expect(JSON.parse(String(fetcher.mock.calls[0][1].body))).toMatchObject({ nav })
+  expect(search.responseFor('corridor', 'en', null)?.nav).toBe(nav)
+  nav = 'place|1-B|394'
+  expect(search.responseFor('corridor', 'en', null)).toBeNull()
+})

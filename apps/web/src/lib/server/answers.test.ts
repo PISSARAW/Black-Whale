@@ -179,3 +179,34 @@ it.each(['ch. 12-13', 'chapitres 12–13', 'from ch. 12 to chapter 13'])(
     ])
   },
 )
+
+it.each(['Où est Tserridnich ?', 'Où est Tserriednich ?', 'Where is Tserriednich?'])(
+  'ranks the subject first and cites his last confirmed scene for %s',
+  async (query) => {
+    const search = createSiteSearch({
+      catalogue: loadSearchCatalog,
+      interpret: async () => ({ kind: 'place', category: 'none', terms: [] }),
+    })
+    for (const semantic of [true, false]) {
+      const result = await search({ query, locale: 'fr', cap: 420, semantic })
+      expect(result.results[0]?.href).toBe('/characters/prince-tserriednich')
+    }
+    const result = await answer(parseQuestion(query, 420), 'fr')
+    expect(result?.citations[0]).toMatchObject({
+      chapter: 420,
+      href: '/events/ch-420-tserriednich-descends-the-emergency-stair-and-reaches-the-exterior-deck',
+      text: expect.stringContaining('Pont extérieur principal du niveau 1'),
+    })
+  },
+)
+
+it('keeps the prince and his latest scene behind their respective reading limits', async () => {
+  const query = 'Où est Tserridnich ?'
+  const search = createSiteSearch({ catalogue: loadSearchCatalog, interpret: async () => null })
+  const early = await search({ query, locale: 'fr', cap: 340, semantic: true })
+  expect(early.results.some((r) => r.id === 'character:prince-tserriednich')).toBe(false)
+  expect((await answer(parseQuestion(query, 340), 'fr'))?.citations).toEqual([])
+  const before = await answer(parseQuestion(query, 419), 'fr')
+  expect(before?.citations[0]?.chapter).toBe(419)
+  expect(before?.citations[0]?.text).toContain('Casino VIP')
+})

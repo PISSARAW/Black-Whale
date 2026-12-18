@@ -49,3 +49,16 @@ describe('global search boundary', () => {
     expect(response.headers.get('cache-control')).toBe('private, no-store')
   })
 })
+
+it('uses navigation only within visible alternatives in the palette', async () => {
+  const response = await POST(event({ query: 'Hypotheiss', locale: 'fr', nav: 'chapter:394||394' }))
+  const body = await response.json()
+  expect(body.results[0].id).toBe('chapter:394')
+  expect(body.ambiguousCount).toBe(0)
+  const capped = await POST(
+    event({ query: 'Hypotheiss', locale: 'fr', nav: 'chapter:418||418' }, '400'),
+  )
+  expect(
+    (await capped.json()).results.some((item: { chapter: number }) => item.chapter === 418),
+  ).toBe(false)
+})

@@ -1,5 +1,8 @@
 import { searchMatches } from '$lib/server/theories/searchMatches'
-import { parseQuestion } from '$lib/server/question'
+import { validNavigation } from '$lib/search/navigation'
+import { foldSearch } from '$lib/search/text'
+import { refine } from '$lib/search/choice'
+import { parseQuestion, type Question } from '$lib/server/question'
 import { answer } from '$lib/server/answers'
 import { resourceIndex } from '$lib/server/resourceIndex'
 import { error } from '@sveltejs/kit'
@@ -26,16 +29,27 @@ function requestOptions(url: URL, address: string) {
     error(429, locale === 'fr' ? 'Réessayez dans une minute' : 'Try again in one minute')
   return { query, section, current, locale }
 }
+function showAnswer(section: string, page: number, kind?: string) {
+  return section === 'all' && page === 1 && (!kind || kind === 'character')
+}
+
+function withSubject(question: Question, title?: string) {
+  if (!title) return question
+  const subject = foldSearch(title)
+  return { ...question, subject, terms: subject.split(' ') }
+}
+
 export const load = (async ({ url, cookies, setHeaders, getClientAddress }) => {
   setHeaders({ 'cache-control': 'private, no-store', vary: 'Cookie', 'x-robots-tag': 'noindex' })
   const address = getClientAddress()
   const { query, section, current, locale } = requestOptions(url, address)
+  const nav = validNavigation(url.searchParams.get('nav'))
   const limit = readSpoilerLimit(cookies)
   const question = parseQuestion(query, limit)
-  const overview = section === 'all' && current === 1
-  const response = query
+  const matches = query
     ? await search({
         query,
+        nav,
         locale,
         section,
         offset: (current - 1) * 20,
@@ -44,13 +58,19 @@ export const load = (async ({ url, cookies, setHeaders, getClientAddress }) => {
         allowInference: () => rateLimit('site:search:' + address, 20, 60_000).allowed,
       })
     : null
+  const { response, selected } = refine(matches, url.searchParams.get('choice'))
   return {
+    selected,
+    neutral: url.searchParams.get('neutral') === '1',
+    nav,
     query,
     section,
     current,
     response,
-    theories: overview && query ? await searchMatches(question) : [],
-    assistant: overview ? await answer(question, locale) : null,
-    resources: query ? resourceIndex(locale, query) : [],
+    theories: section === 'all' && current === 1 && query ? await searchMatches(question) : [],
+    assistant: showAnswer(section, current, selected?.kind)
+      ? await answer(withSubject(question, selected?.title), locale)
+      : null,
+    resources: query ? resourceIndex(locale, selected?.title ?? query) : [],
   }
 }) satisfies PageServerLoad

@@ -2,9 +2,9 @@ import { foldSearch } from '$lib/search/text'
 import { parseWorldQuestion, protectRooms } from './worldQuestion'
 
 const chapterPattern =
-  /\b(?:(?:au|in|at|during|dans le) )?(?:chapitres?|chapters?|ch)\s*(\d{1,5})\b/
+  /\b(?:(?:au|in|at|during|dans le) )?(?:chapitres?|chapters?|chap|ch)\s*(\d{1,5})\b/
 const rangePattern =
-  /\b(?:(?:entre|from|between|du) )?(?:(?:les? |the )?(?:chapitres?|chapters?|ch) *)?(\d{1,5}) (?:a|et|and|to|au|through) (?:(?:le |the )?(?:chapitre|chapter|ch) *)?(\d{1,5})\b/
+  /\b(?:(?:entre|from|between|du) )?(?:(?:les? |the )?(?:chapitres?|chapters?|chap|ch) *)?(\d{1,5}) (?:a|et|and|to|au|through) (?:(?:le |the )?(?:chapitre|chapter|chap|ch) *)?(\d{1,5})\b/
 const intents = [
   [
     'position',
@@ -28,10 +28,9 @@ function intentFor(body: string, span: boolean, rooms: string[]) {
   const world = parseWorldQuestion(body, rooms)
   const match = intents.find(([, pattern]) => pattern.test(body))
   const kind = world ? ('world' as const) : (match?.[0] ?? (span ? ('event' as const) : null))
-  const terms = (match ? body.replace(match[1], ' ') : body)
-    .split(' ')
-    .filter((term) => term && !filler.has(term))
-  return { kind, world, terms }
+  const subject = match ? body.replace(match[1], ' ').trim() : body
+  const terms = subject.split(' ').filter((term) => term && !filler.has(term))
+  return { kind, world, terms, subject }
 }
 
 export function parseQuestion(query: string, limit?: number) {
@@ -46,12 +45,13 @@ export function parseQuestion(query: string, limit?: number) {
   const stripped = masked.replace(rangePattern, ' ').replace(chapterPattern, ' ').trim()
   let index = 0
   const body = stripped.replace(/#/g, () => rooms[index++]!).replace(/ +/g, ' ')
-  const { kind, world, terms } = intentFor(body, Boolean(span), rooms)
+  const { kind, world, terms, subject } = intentFor(body, Boolean(span), rooms)
   const aboutFact = /^(qui sait|who knows)\b/.test(text)
   return {
     kind,
     world,
     aboutFact,
+    subject,
     range: Boolean(span),
     terms,
     requested,

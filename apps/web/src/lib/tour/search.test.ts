@@ -146,3 +146,12 @@ describe('findPlaces', () => {
     expect(levels.size).toBeGreaterThan(1)
   })
 })
+
+it('ranks a misspelled room first in the finder and the sources', () => {
+  const query = 'Sale du banqeu'
+  expect(findPlaces(ship, french, { text: query }).shown[0]?.spaceId).toBe('tier-1-banquet-hall')
+  const rows = filterSpaces(ship.blueprint.spaces, { query, evidence: 'all' }, (s) =>
+    textOfSpace(ship, s, french),
+  )
+  expect(rows[0]?.id).toBe('tier-1-banquet-hall')
+})

@@ -31,11 +31,22 @@ export interface SearchResult {
   title: string
   href: string
   chapter: number | null
+  deck?: string
+  area?: string
+  parentPlace?: string
+  relatedId?: string
   excerpt: string
 }
 
 export interface SearchResponse {
+  nav?: string
+  contextUsed?: boolean
+  identified?: boolean
+  historyUsed?: boolean
   results: SearchResult[]
+  ambiguousCount?: number
+  otherChoiceIds?: string[]
+  choiceLinks?: Record<string, string[]>
   total: number
   mode: 'literal' | 'ai' | 'fallback'
   spoilerLimit: number | null

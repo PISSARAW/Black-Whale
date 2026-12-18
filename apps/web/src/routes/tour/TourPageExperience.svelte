@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { trackView } from '$lib/search/currentView'
   import { grimmelBodyIsInCast, type GrimmelPossession } from '$lib/tour/grimmel'
   import TourSectorEntry from './TourSectorEntry.svelte'
   import { createTouristControls } from './touristControls'
@@ -175,6 +176,13 @@
   const aimedSolidAt = $derived(visit.aimedSolidAt)
   const plan = $derived(visit.plan)
   const deck = $derived(visit.deck)
+  $effect(() => {
+    return trackView($page.url, {
+      tier: deck?.id,
+      space: currentSpace?.id,
+      chapter: cast.chapterNumber,
+    })
+  })
   const french = $derived(visit.french)
   const sectorSituation = $derived(visit.sectorSituation)
   const sortedSpaces = $derived(visit.sortedSpaces)

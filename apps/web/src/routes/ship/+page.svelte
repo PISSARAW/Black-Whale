@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { trackView } from '$lib/search/currentView'
   import { page } from '$app/state'
   import { afterNavigate, pushState, replaceState } from '$app/navigation'
   import { tick, untrack } from 'svelte'
@@ -48,6 +49,13 @@
     copy: () => $t,
     locale: () => $locale,
     url: () => writeShipUrlState(page.url, currentView()),
+  })
+  $effect(() => {
+    return trackView(page.url, {
+      tier: mapState.selectedTier,
+      space: mapState.selectedLocationId,
+      chapter: ship.currentEvt?.chapter.number,
+    })
   })
   type Panel = 'filters' | 'tracking' | 'guide'
   let panel: Panel | null = $state(null)

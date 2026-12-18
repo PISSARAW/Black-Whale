@@ -1,3 +1,4 @@
+import { validNavigation } from '$lib/search/navigation'
 import { search } from '$lib/server/searchService'
 import { json, type RequestHandler } from '@sveltejs/kit'
 import { DEFAULT_LOCALE, isLocale } from '$lib/i18n/config'
@@ -26,6 +27,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
   return json(
     await search({
       query: body.query.trim(),
+      nav: validNavigation(body.nav),
       locale: isLocale(body.locale) ? body.locale : DEFAULT_LOCALE,
       cap: readSpoilerLimit(cookies),
       semantic: body.semantic !== false,

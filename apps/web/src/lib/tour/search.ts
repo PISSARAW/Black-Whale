@@ -13,6 +13,8 @@ import { placeKey } from '$lib/search/arabic'
  * makes "banquet 1" and "1 banquet" both find the banquet hall on tier 1,
  * which `includes` on the whole string does not.
  */
+import { spellingDistance } from '$lib/search/spelling'
+import { foldSearch } from '$lib/search/text'
 import { deckOf, entrySpace, type Ship } from './blueprint'
 import type { Provenance, Space, Tier } from './types'
 
@@ -75,10 +77,15 @@ export function filterSpaces(
   textOf: (space: Space) => string,
 ): Space[] {
   const terms = searchTerms(filter.query)
-  return spaces.filter((space) => {
+  const query = foldSearch(filter.query)
+  const scores = new Map<Space, number>()
+  const found = spaces.filter((space) => {
     if (filter.evidence !== 'all' && space.provenance !== filter.evidence) return false
-    return matchesTerms(textOf(space), terms)
+    const score = Math.min(labelDistance(query, space.nameFr), labelDistance(query, space.name))
+    scores.set(space, score)
+    return Number.isFinite(score) || matchesTerms(textOf(space), terms)
   })
+  return found.sort((a, b) => scores.get(a)! - scores.get(b)!)
 }
 
 /**
@@ -100,6 +107,11 @@ export interface FoundPlace {
   place: string
   provenance: Provenance
   source: string
+}
+
+function labelDistance(query: string, label: string) {
+  if (!query) return Infinity
+  return spellingDistance(query, foldSearch(label))
 }
 
 /** A name that starts with the query is what the visitor almost always meant. */
@@ -132,6 +144,13 @@ export function findPlaces(
 ): { shown: FoundPlace[]; total: number } {
   const terms = searchTerms(text)
   const found: FoundPlace[] = []
+  const query = foldSearch(text)
+  const scores = new Map<string, number>()
+  function matches(label: string, description: string) {
+    const score = labelDistance(query, label)
+    scores.set(label, score)
+    return Number.isFinite(score) || matchesTerms(description, terms)
+  }
 
   for (const tier of ship.tiers) {
     if (tier.kind !== 'interior') continue
@@ -142,7 +161,7 @@ export function findPlaces(
     const place = words.nameOf(deck ?? (tier as Tier))
     const label = words.nameOf(tier)
     const text = `${label} ${place} ${words.sourceOf(tier)} ${parent ? words.nameOf(parent) : ''}`
-    if (!matchesTerms(text, terms)) continue
+    if (!matches(label, text)) continue
     found.push({
       kind: 'level',
       id: `level:${tier.id}`,
@@ -155,7 +174,7 @@ export function findPlaces(
   }
 
   for (const space of ship.blueprint.spaces) {
-    if (!matchesTerms(textOfSpace(ship, space, words), terms)) continue
+    if (!matches(words.nameOf(space), textOfSpace(ship, space, words))) continue
     found.push({
       kind: 'space',
       id: `space:${space.id}`,
@@ -171,6 +190,7 @@ export function findPlaces(
   // being handed its seven rooms before the apartment itself is backwards.
   found.sort(
     (a, b) =>
+      scores.get(a.label)! - scores.get(b.label)! ||
       rank(a.label, terms) - rank(b.label, terms) ||
       Number(a.kind === 'space') - Number(b.kind === 'space') ||
       a.label.localeCompare(b.label),

@@ -79,26 +79,29 @@ function zone(space: Space | undefined, locale: Locale) {
   if (!space) return locale === 'fr' ? 'Lieu non précisé' : 'Unspecified location'
   return locale === 'fr' ? (space.nameFr ?? space.name) : space.name
 }
-function position(stop: Stop, spaces: Map<string, Space>, locale: Locale) {
-  const space = spaces.get(stop.location)
+export function positionLabel(location: string, spaces: Map<string, Space>, locale: Locale) {
+  const space = spaces.get(location)
   // Current room names can include later occupants. Only expose the physical code.
-  const room = stop.location.match(/room-(\d+)/)?.[1]
+  const room = location.match(/room-(\d+)/)?.[1]
   if (room) return (locale === 'fr' ? 'Chambre ' : 'Room ') + room
-  const deck = stop.location.match(/^tier-(\d+)/)?.[1]
-  if (space && !/prison-beyond|warehouse/.test(stop.location)) return zone(space, locale)
+  const deck = location.match(/^tier-(\d+)/)?.[1]
+  if (space && !/prison-beyond|warehouse/.test(location)) return zone(space, locale)
   if (deck) return (locale === 'fr' ? 'Niveau ' : 'Tier ') + deck
   return zone(undefined, locale)
 }
-export async function movements(filters: WindowFilters) {
-  const people = await visiblePeople(filters.chapter)
+export async function shipSpaces() {
   const plan = await readDataFile<{ spaces: Space[] }>('ship/blueprint.json')
-  const spaces = new Map(plan.spaces.map((s) => [s.id, s]))
+  return new Map(plan.spaces.map((s) => [s.id, s]))
+}
+export async function movements(filters: WindowFilters, plan?: Map<string, Space>) {
+  const people = await visiblePeople(filters.chapter)
+  const spaces = plan ?? (await shipSpaces())
   const rows = people.flatMap((person) =>
     (person.mapTrajectory ?? []).flatMap((stop) => {
       const chapter = chapterNumber(stop.fromChapterId)
       if (chapter < filters.since || chapter > filters.chapter) return []
       const name = person.canonicalName
-      const place = position(stop, spaces, filters.locale)
+      const place = positionLabel(stop.location, spaces, filters.locale)
       const door = stop.outsideDoorOf?.match(/room-(\d+)/)?.[1]
       return [
         {

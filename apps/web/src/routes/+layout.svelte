@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { trackNavigation } from '$lib/search/currentView'
   import AlertBadge from '$lib/alerts/AlertBadge.svelte'
   import ArabicShell from '$lib/i18n/tour/ArabicShell.svelte'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
@@ -26,6 +27,7 @@
   import { loadComfort } from '$lib/tour/comfort'
 
   export let data: LayoutData
+  trackNavigation()
 
   // Resume a saved audio preference even while its menu control is unmounted.
   onMount(() => {

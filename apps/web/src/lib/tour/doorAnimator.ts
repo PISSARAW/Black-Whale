@@ -79,7 +79,8 @@ export function createAnimatedDoor(config: AnimatedDoorConfig): AnimatedDoor {
     if (!targetProgress) held = false
     const blend = -Math.expm1(-Math.max(0, dt) * DOOR_SWING_RATE)
     // Keep the passage clear even on a fast approach or when spawning at the sill.
-    const clearance = targetProgress * Math.min(1, Math.max(0, (DOOR_OPEN_RADIUS - distance) / 1.6))
+    const clearance =
+      targetProgress * Math.min(1, Math.max(0, (DOOR_OPEN_RADIUS - distance) / 1.05))
     const start = Math.max(clearance, openProgress)
     const next = start + (targetProgress - start) * blend
     const progress = Math.abs(next - targetProgress) < 0.0001 ? targetProgress : next

@@ -125,3 +125,23 @@ describe('door interaction', () => {
     expect(run(30)).toBeCloseTo(run(144), 9)
   })
 })
+it('recognises an oblique approach and clears the sill from either side even on release', () => {
+  const door = doorAt()
+  const deck = {
+    rooms: [{ mesh: { visible: true }, doors: { animatedDoors: [door] } }],
+  } as unknown as BuiltTierView
+  for (const sign of [-1, 1]) {
+    const space = sign === 1 ? 'a' : 'b'
+    const visitor = {
+      space,
+      at: [2 * sign, 3 * sign] as [number, number],
+      eye: 2,
+      yaw: sign === 1 ? 0 : Math.PI,
+    }
+    expect(aimedDoor(deck, visitor)).toBe(door)
+    door.hold(true)
+    door.hold(false)
+    door.update({ x: 0, z: sign * 1.3, y: 2 }, 0.01)
+    expect(door.openProgress).toBe(1)
+  }
+})

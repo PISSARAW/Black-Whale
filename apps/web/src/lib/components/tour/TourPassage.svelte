@@ -48,6 +48,12 @@
 {/if}
 {#if (control.deck || control.door) && control.phase !== 'opening'}
   <button type="button" class:cancel={control.busy} onclick={() => control.activate()}>
+    {#if control.door && !control.busy}
+      <span class="threshold">
+        {french ? (control.destination?.nameFr ?? 'Porte') : (control.destination?.name ?? 'Door')} ·
+        {control.opening} %
+      </span>
+    {/if}
     <kbd>J</kbd>
     {control.busy
       ? labels[3]
@@ -72,12 +78,17 @@
     color: #f6dfa9;
     padding: 0.6rem 0.9rem;
     font-size: 0.8rem;
-    white-space: nowrap;
+    max-width: min(90%, 28rem);
     pointer-events: auto;
   }
   button {
     top: 3.6rem;
     min-height: 44px;
+  }
+  .threshold {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
   }
   button:hover,
   button:focus-visible {

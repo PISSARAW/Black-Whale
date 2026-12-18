@@ -126,10 +126,10 @@ export function createTourVisit(input: VisitInput) {
   const named = (space: Space) => identityOf(ship, input.world, space)
   const provenanceLabel = (thing: { provenance: Provenance }) =>
     copyStore.current.tour.provenance[thing.provenance]
-  const promptFor = (words: LinkWords) =>
-    describeLink({ available: availableLink, ship, nameOf, words })
+  const promptFor = (words: LinkWords, touch = false) =>
+    describeLink({ available: availableLink, ship, nameOf, words, french, touch })
   const linkPrompt = $derived(promptFor(copyStore.current.tour))
-  const touchUseLabel = $derived(promptFor(copyStore.current.tour.touch))
+  const touchUseLabel = $derived(promptFor(copyStore.current.tour.touch, true))
   const { goToSpace, selectTier } = navigation
   const restartTserriednichRoute = () => {
     const start = ship.spaces.get(TSERRIEDNICH_ROUTE_START)

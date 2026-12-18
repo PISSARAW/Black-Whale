@@ -1,7 +1,7 @@
 import { DINING_VISIT_SPACES, DINING_VISIT_STAIR } from './diningVisit'
 import type { AnimatedDoor } from './doorAnimator'
 import type { BuiltTierView } from './TierView'
-import type { Link, Vec2 } from './types'
+import type { Link, Vec2, Space } from './types'
 
 const { passage, landing } = DINING_VISIT_SPACES
 type Crossing = { link: Link; to: string }
@@ -30,7 +30,7 @@ interface Observer {
 
 export function aimedDoor(deck: BuiltTierView | null, visitor: Observer) {
   let nearest: AnimatedDoor | null = null
-  let reach = 4.5
+  let reach = 5
   for (const room of deck?.rooms ?? []) {
     if (!room.mesh.visible || !room.doors) continue
     for (const door of room.doors.animatedDoors ?? []) {
@@ -50,7 +50,7 @@ function facingDistance(door: AnimatedDoor, { at, yaw, eye, space }: Observer) {
     dz = at[1] - door.center[1]
   const distance = Math.hypot(dx, dz)
   const forward = dx * Math.sin(yaw) + dz * Math.cos(yaw)
-  return distance > 0.4 && forward > distance * 0.94 ? distance : Infinity
+  return distance < 0.45 || forward > distance * (distance < 2 ? 0.3 : 0.72) ? distance : Infinity
 }
 
 export class Passage {
@@ -58,6 +58,14 @@ export class Passage {
   deck = $state<number | null>(null)
   door = $state.raw<AnimatedDoor | null>(null)
   held = $state(false)
+  destination = $state.raw<Space | undefined>()
+  opening = $state(0)
+
+  describe(spaces: Map<string, Space>, here?: string) {
+    const id = this.door?.rooms?.find((room) => room !== here)
+    this.destination = id ? spaces.get(id) : undefined
+    this.opening = Math.round((this.door?.openProgress ?? 0) * 10) * 10
+  }
   private elapsed = 0
   private crossing: Crossing | null = null
   private ride: Crossing | null = null

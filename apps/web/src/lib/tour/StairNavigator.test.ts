@@ -1,6 +1,7 @@
+import { nearWall } from './walkAudit'
 import { describe, expect, it } from 'vitest'
-import { theShip } from './blueprint'
-import { StairNavigator } from './StairNavigator'
+import { theShip, spaceAt } from './blueprint'
+import { StairNavigator, isDeckCrossing, stairInteractionArrival } from './StairNavigator'
 import { isCasinoSpiralLink } from './casinoSpiralLayout'
 import { SurfaceWalker } from './SurfaceWalker'
 import type { Vec2 } from './types'
@@ -135,4 +136,23 @@ describe('automatic stair landings', () => {
       expect(walker.floor(plan, lower)).toBe(128)
     },
   )
+})
+
+it('keeps the bulkhead and all primary deck links on their actual endpoints', () => {
+  const routes = ship.links.filter(isDeckCrossing)
+  expect(routes).toHaveLength(4)
+  expect(ship.links.filter((l) => l.retractable).filter(isDeckCrossing)).toHaveLength(0)
+  const view = { facing: 1, looking: 0 }
+  for (const link of routes) {
+    for (const to of [link.from, link.to]) {
+      const at = to === link.from ? link.at : (link.atTo ?? link.at)
+      expect(stairInteractionArrival({ link, to }, view)).toEqual({ at, ...view })
+      const plan = ship.plans.get(ship.spaces.get(to)!.tierId)!
+      expect(spaceAt(plan, at)?.id).toBe(to)
+      expect(
+        plan.walls.filter((w) => nearWall(at, w)),
+        to,
+      ).toEqual([])
+    }
+  }
 })

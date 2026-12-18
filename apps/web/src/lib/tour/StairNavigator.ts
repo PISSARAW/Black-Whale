@@ -1,5 +1,4 @@
 import { floorOf, type Ship } from './blueprint'
-import { DINING_VISIT_SPACES } from './diningVisit'
 import { CASINO_APPROACH } from './casinoLayout'
 import { isCasinoSpiralLink } from './casinoSpiralLayout'
 import type { Link, Structure, Vec2 } from './types'
@@ -93,12 +92,9 @@ export class StairNavigator {
 
   /** Give a visitor room to turn across the marked landing after changing decks. */
   arrived(from: string, to: string): void {
-    const { passage, landing } = DINING_VISIT_SPACES
-    if ((from === passage && to === landing) || (from === landing && to === passage)) {
-      this.returnLanding = this.ends.find((end) => end.spaceId === to && end.to === from)
-    } else {
-      this.returnLanding = undefined
-    }
+    this.returnLanding = this.ends.find(
+      (end) => !end.direction && end.spaceId === to && end.to === from,
+    )
   }
 
   cross(request: {
@@ -135,8 +131,18 @@ export function stairInteractionArrival(
   if (link.kind === 'door' && link.from === CASINO_APPROACH) {
     return { at: to === link.to ? link.atTo : link.at, facing: Math.PI / 2, looking: 0 }
   }
-  const dining =
-    link.from === DINING_VISIT_SPACES.passage && link.to === DINING_VISIT_SPACES.landing
-  if (link.kind !== 'stair' || !dining) return undefined
+  if (!isDeckCrossing(link)) return undefined
   return { at: to === link.to ? (link.atTo ?? link.at) : link.at, ...view }
+}
+
+/** Public deck stairs and the bulkhead. Physical gallery stairs have their own tread heights. */
+export function isDeckCrossing(link: Link) {
+  const deck = (id: string) => /^tier-([1-5])-/.exec(id)?.[1]
+  return (
+    !link.retractable &&
+    (link.kind === 'stair' || link.kind === 'bulkhead') &&
+    !!deck(link.from) &&
+    !!deck(link.to) &&
+    deck(link.from) !== deck(link.to)
+  )
 }

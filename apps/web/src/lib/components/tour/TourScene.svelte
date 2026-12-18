@@ -454,6 +454,11 @@
     let cleanup: (() => void) | null = null
 
     ;(async () => {
+      const diagnostic =
+        import.meta.env.DEV && new URLSearchParams(location.search).has('walkAudit')
+          ? await import('$lib/tour/walkMonitor')
+          : null
+      if (disposed || !container) return
       let THREE: typeof import('three')
       try {
         THREE = await import('three')
@@ -821,7 +826,7 @@
         },
       })
 
-      /** State the render loop owns; Svelte state is only mirrored out of it. */
+      const monitor = diagnostic?.mountMonitor(ship, container)
       const GRIMMEL_SETTLE_SECONDS = 1.15
       const GRIMMEL_FALL_SECONDS = 0.62
       let grimmelShot: { targetId: string; tierId: string; age: number } | null = null
@@ -953,6 +958,7 @@
       }
 
       const crossStair = (to: string, arrival?: JumpArrival, ride?: { link: Link; to: string }) => {
+        if (!linkIsOpen(world, to)) return
         const origin = currentTierId
         const from = spaceAt(ship.plans.get(origin)!, pointer)?.id ?? ''
         const start = pointer
@@ -967,6 +973,7 @@
           (laplace?.phase === 'vision') === inVision &&
           currentTierId === origin &&
           linkIsOpen(world, from) &&
+          linkIsOpen(world, to) &&
           Math.hypot(pointer[0] - start[0], pointer[1] - start[1]) < 6
         if (!prepareLandings.cross({ from, to, arrive, valid })) arrive()
       }
@@ -3249,7 +3256,7 @@
           event.preventDefault()
           return
         }
-        if (event.code === 'KeyE' || event.code === 'Enter') takeLink()
+        if (!event.repeat && (event.code === 'KeyE' || event.code === 'Enter')) takeLink()
         // The Nen vocabulary is one alphabet across the whole ship — the same
         // letters in the walk, in the arena and in the hunt — and every letter
         // in it is spoken for: R is Ren, C is Ko, G is Gyo, F is the physical
@@ -3284,6 +3291,7 @@
           return
         }
         const found = untrack(() => availableLink)
+        if (!linkIsOpen(world, spaceAt(ship.plans.get(currentTierId)!, pointer)?.id ?? null)) return
         if (found?.link.retractable && (!retractableGangwayOpen || !gangwayView?.passable)) return
         if (found?.link.retractable && !$comfort.jumpOnly) {
           beginGangway(found.link)
@@ -4055,9 +4063,15 @@
               ghost: walksThroughWalls(world),
             })
           }
-          // Ground actually covered, which is not what was asked for: a visitor
-          // pushing into a bulkhead has stopped walking, and their gait and their
-          // footsteps both have to know it.
+          monitor?.sample({
+            tier: currentTierId,
+            room: stepSpace?.id,
+            from,
+            target,
+            at: pointer,
+            yaw,
+            mode: walksThroughWalls(world) ? 'ghost' : 'walk',
+          })
           covered = [pointer[0] - from[0], pointer[1] - from[1]]
           travelledOnFoot += Math.hypot(...covered)
           const stair = spiralStep
@@ -4577,12 +4591,14 @@
             ? aimedDoor(visible, { at: pointer, eye, yaw, space: standing?.id ?? null })
             : null,
         )
+        passage.describe(ship.spaces, standing?.id)
         const liftPhase = passage.phase
         const ride = passage.tick(crossing, delta, $reducedMotion)
         if (ride) {
           crossStair(ride.to, stairInteractionArrival(ride, { facing: yaw, looking: pitch }), ride)
           return
         }
+        monitor?.sample({ tier: currentTierId, room: standing?.id, at: pointer, yaw, mode: 'idle' })
         const stepped = worth.stepped(pointer)
         const turned = worth.turned(yaw)
         const tilted = worth.tilted(pitch)
@@ -4927,6 +4943,7 @@
         blackVoiceView?.dispose()
         hanzoContact?.dispose()
         if (hatsuHoldTimer !== null) window.clearTimeout(hatsuHoldTimer)
+        monitor?.dispose()
         stopAnimating()
         passage.reset()
         crowd.dispose()

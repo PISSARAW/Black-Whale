@@ -1,4 +1,5 @@
 import { HemisphereLight, Line, Mesh, OrthographicCamera, Scene, WebGLRenderer } from 'three'
+import { frameInterlude } from './framing'
 import { playSound } from './sound'
 import { createPerformance } from './performances'
 
@@ -37,9 +38,10 @@ export function play(
     function resize() {
       const width = Math.max(canvas.clientWidth, 1)
       const height = Math.max(canvas.clientHeight, 1)
-      camera.right = width / height
-      camera.left = -camera.right
-      camera.updateProjectionMatrix()
+      frameInterlude(camera, slug, {
+        aspect: width / height,
+        mobile: matchMedia('(max-width: 1024px), (max-height: 500px)').matches,
+      })
       renderer.setSize(width, height, false)
     }
     canvas.hidden = false

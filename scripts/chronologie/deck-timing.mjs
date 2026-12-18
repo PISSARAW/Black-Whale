@@ -20,7 +20,9 @@ function paths(arcs, reverse, target) {
 }
 
 export function relativeTimes(graph, target) {
-  const clocks = graph.clocks.filter(([, day]) => day === 12)
+  const targetDay = graph.clocks.find(([id]) => id === target)?.[1]
+  assert(targetDay != null, 'Unknown clock ' + target)
+  const clocks = graph.clocks.filter(([, day]) => day === targetDay)
   const ids = new Set(clocks.map(([id]) => id))
   const arcs = clocks.flatMap(([id, , lo, hi]) => [
     ['midnight', id, hi],

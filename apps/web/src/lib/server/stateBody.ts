@@ -2,6 +2,19 @@ import type { StateEvidence, WorldTimeEvent } from '@black-whale/world-model'
 import { readableEvent } from './eventReveals'
 
 const labels = {
+  'agency-restored': [
+    'Reprend le contrôle après le retrait du parasite',
+    'Regains control after the parasite detaches',
+  ],
+  'doll-visible': ['Voit la poupée de Silent Majority', 'Sees the Silent Majority doll'],
+  'doll-gone': [
+    'Ne voit plus la poupée après la mort de Barrigen',
+    'No longer sees the doll after Barrigen dies',
+  ],
+  'smoke-cleared': [
+    'Retrouve son jugement après la disparition du double de fumée',
+    'Regains his judgment when the smoke clone disappears',
+  ],
   'skill-four': ['Utilise Hanzo Skill 4', 'Uses Hanzo Skill 4'],
   predator: ['Predator neutralise la bête de Salé-Salé', 'Predator neutralizes Salé-Salé’s beast'],
   'stand-by-me': ['Utilise Stand By Me', 'Uses Stand By Me'],
@@ -82,6 +95,22 @@ const sandra = 'ch-364-vincent-attacks-room-1014'
 // Only observations supported by the event text. A possession or an activation
 // does not assert an indefinite inventory slot or an ongoing effect.
 const observations: readonly Observation[] = [
+  [
+    'sayird',
+    'consciousness',
+    'agency',
+    'agency-restored',
+    'ch-361-kurapika-steals-sayird-s-ability',
+  ],
+  ['loberry', 'nen', 'silent-majority', 'doll-visible', 'ch-369-silent-majority-possesses-loberry'],
+  ['loberry', 'nen', 'silent-majority', 'doll-gone', 'ch-370-silent-majority-kills-barrigen'],
+  [
+    'koroabde',
+    'nen',
+    'smoke-clone',
+    'smoke-cleared',
+    'ch-381-predator-devours-sale-sale-s-guardian-spirit-beast',
+  ],
   ['hanzo', 'nen', 'skill-four', 'skill-four', 'ch-372-hanzo-avenges-momoze'],
   [
     'rihan',

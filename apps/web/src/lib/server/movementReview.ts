@@ -105,7 +105,7 @@ check(
 check(
   '414.2',
   'prince-luzurus rice bharate',
-  'À 14 h 10, Bharate observe les soldats depuis le seuil extérieur de la 1007. Rice va prévenir Luzurus et Basho à l’intérieur. Yushohi et Chiyamasi y préparent ensemble leur entrée. Ce recoupement vaut pour le rapport, avant la dispersion possible.',
+  'À 14 h 10, Bharate observe les soldats depuis le seuil extérieur de la 1007. Rice va prévenir Luzurus et Basho à l’intérieur. Yushohi et Chiyamasi se préparent devant la 1009. Ce recoupement vaut pour le rapport, avant la dispersion possible.',
 )
 check(
   '415.2 413.5',

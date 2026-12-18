@@ -3142,8 +3142,15 @@
       {
         "event": "Tyson leaves room 1006 under escort",
         "storyDate": "≈ Day 12",
-        "charactersInvolved": ["prince-tyson", "orau", "giuliano", "izunavi", "madwig", "himonce"],
-        "location": "Black Whale 1 - Tier 1 - Room 1006"
+        "charactersInvolved": [
+          "prince-tyson",
+          "orau",
+          "giuliano",
+          "izunavi",
+          "madwig",
+          "himonce"
+        ],
+        "location": "Black Whale 1 - Tier 1 - Royal Residential Sector - Corridor outside Room 1006"
       },
       {
         "event": "Ridge subdues Kanjidol during martial law",

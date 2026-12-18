@@ -409,7 +409,7 @@
       {
         "chapter": 415,
         "title": "Truth or Falsehood",
-        "status": "absent"
+        "status": "appears"
       }
     ],
     "battles": ["Kurapika vs. Sayird", "Kurapika and Bill vs. Vincent"],
@@ -1842,6 +1842,16 @@
       {
         "location": "tier-1-king-living-quarters",
         "fromChapterId": "ch-363.2"
+      },
+      {
+        "location": "tier-1-banquet-hall",
+        "fromChapterId": "ch-382.3",
+        "untilChapterId": "ch-382.3"
+      },
+      {
+        "location": "tier-1-princes-burial-chamber-rotunda",
+        "fromChapterId": "ch-413.1",
+        "untilChapterId": "ch-413.1"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -2363,7 +2373,8 @@
       },
       {
         "location": "tier-2-ministry-of-justice",
-        "fromChapterId": "ch-410.3"
+        "fromChapterId": "ch-410.3",
+        "note": "The Justice Bureau scene follows the proclamation by forty minutes, despite its earlier chapter."
       },
       {
         "location": "tier-1-royal-residential-sector-room-1001",
@@ -2914,6 +2925,11 @@
       {
         "location": "tier-1-vvip-living-quarters",
         "fromChapterId": "ch-376"
+      },
+      {
+        "location": "tier-1-vvip-living-quarters",
+        "fromChapterId": "ch-415.2",
+        "note": "Camilla receives the broadcast in VVIP room 302."
       }
     ],
     "guardianBeast": {
@@ -3409,6 +3425,12 @@
       {
         "location": "tier-1-royal-residential-sector-room-1003",
         "fromChapterId": "ch-390.2"
+      },
+      {
+        "location": "black-whale-unknown",
+        "fromChapterId": "ch-413.4",
+        "certainty": "LAST_KNOWN",
+        "note": "Already gone from 1003 at the proclamation. The later account of his passage does not locate him at 14:15."
       }
     ],
     "guardianBeast": {
@@ -4907,6 +4929,11 @@
         "fromChapterId": "ch-363"
       },
       {
+        "location": "tier-1-royal-residential-sector",
+        "fromChapterId": "ch-415.2",
+        "untilChapterId": "ch-415.2"
+      },
+      {
         "location": "tier-1-royal-residential-sector-room-1001",
         "fromChapterId": "ch-417.2"
       }
@@ -5385,7 +5412,8 @@
       },
       {
         "location": "tier-1-royal-residential-sector-room-1007",
-        "fromChapterId": "ch-363"
+        "fromChapterId": "ch-363",
+        "untilChapterId": "ch-414.2"
       }
     ],
     "guardianBeast": {
@@ -6365,15 +6393,8 @@
       },
       {
         "location": "tier-2-ministry-of-justice",
-        "fromChapterId": "ch-403"
-      },
-      {
-        "location": "tier-1-royal-residential-sector-room-1009",
-        "fromChapterId": "ch-413.2"
-      },
-      {
-        "location": "tier-2-ministry-of-justice",
-        "fromChapterId": "ch-417.5"
+        "fromChapterId": "ch-403",
+        "untilChapterId": "ch-403.1"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -6850,14 +6871,13 @@
         "fromChapterId": "ch-359.5"
       },
       {
-        "location": "tier-1-lifeboats",
-        "fromChapterId": "ch-383",
-        "untilChapterId": "ch-383.2"
+        "location": "tier-1-banquet-hall",
+        "fromChapterId": "ch-382.3"
       },
       {
-        "location": "tier-2-vip-witness-protection-area",
-        "fromChapterId": "ch-400",
-        "note": "Without You in Kacho's form"
+        "location": "tier-1-lifeboats",
+        "fromChapterId": "ch-383.1",
+        "untilChapterId": "ch-383.1"
       }
     ],
     "modifiedAt": "2026-12-14",
@@ -7346,16 +7366,22 @@
       {
         "location": "tier-1-royal-residential-sector-room-1010",
         "fromChapterId": "ch-374.4",
-        "note": "Crosses Magical Worm and remains with Kacho through the planning scene in chapter 377"
+        "note": "Crosses Magical Worm and remains with Kacho through the planning scene in chapter 377",
+        "untilChapterId": "ch-377"
       },
       {
         "location": "tier-3-residential-first-class",
-        "fromChapterId": "ch-380",
+        "fromChapterId": "ch-380.4",
         "certainty": "PROBABLE"
       },
       {
+        "location": "tier-1-banquet-hall",
+        "fromChapterId": "ch-382.3"
+      },
+      {
         "location": "tier-1-lifeboats",
-        "fromChapterId": "ch-383"
+        "fromChapterId": "ch-383.1",
+        "untilChapterId": "ch-383.1"
       },
       {
         "location": "tier-1-royal-residential-sector-room-1011",
@@ -8833,6 +8859,11 @@
         "chapter": 414,
         "title": "Friends",
         "status": "appears"
+      },
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
       }
     ],
     "mapTrajectory": [
@@ -10217,9 +10248,15 @@
         "note": "Conference with Kakin officials; orders the Royal Army redeployed"
       },
       {
+        "location": "tier-3-political-ward",
+        "fromChapterId": "ch-380.3",
+        "presenceKind": "SIGHTING",
+        "note": "Day 4, 10:00 cutaway with Botobai, Piyon, Cluck and Ginta"
+      },
+      {
         "location": "tier-3-observation-deck",
         "fromChapterId": "ch-380.4",
-        "note": "Meets Fugetsu, Mizuri, Illumi and Kalluto in the observation area"
+        "note": "Checks the Zoldycks with Botobai and Mizuri before leaving to meet Fugetsu"
       },
       {
         "location": "tier-3-residential-first-class",
@@ -11540,11 +11577,8 @@
       },
       {
         "location": "tier-1-banquet-hall",
-        "fromChapterId": "ch-383"
-      },
-      {
-        "location": "tier-1-royal-residential-sector-room-1011",
-        "fromChapterId": "ch-384"
+        "fromChapterId": "ch-382.3",
+        "untilChapterId": "ch-383.1"
       },
       {
         "location": "tier-2-ministry-of-justice",
@@ -15660,7 +15694,9 @@
       },
       {
         "location": "tier-2-heilly-secret-hideout",
-        "fromChapterId": "ch-407"
+        "fromChapterId": "ch-407.1",
+        "certainty": "PROBABLE",
+        "note": "The game is interrupted by the proclamation. Its location between tiers 2 and 3 is approximate."
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -17518,6 +17554,11 @@
       {
         "location": "black-whale-1",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-banquet-hall",
+        "fromChapterId": "ch-382.3",
+        "untilChapterId": "ch-383.1"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -17931,6 +17972,11 @@
       {
         "location": "black-whale-1",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-banquet-hall",
+        "fromChapterId": "ch-382.3",
+        "untilChapterId": "ch-383.1"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -21848,6 +21894,11 @@
         "chapter": 414,
         "title": "Friends",
         "status": "appears"
+      },
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
       }
     ],
     "mapTrajectory": [
@@ -23198,6 +23249,11 @@
         "chapter": 414,
         "title": "Friends",
         "status": "absent"
+      },
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
       }
     ],
     "biography": [
@@ -23207,6 +23263,11 @@
       {
         "location": "tier-1-royal-residential-sector-room-1006",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-royal-residential-sector",
+        "fromChapterId": "ch-415.2",
+        "untilChapterId": "ch-415.2"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -23638,12 +23699,22 @@
         "chapter": 414,
         "title": "Friends",
         "status": "absent"
+      },
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
       }
     ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1006",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-royal-residential-sector",
+        "fromChapterId": "ch-415.2",
+        "untilChapterId": "ch-415.2"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -24066,13 +24137,20 @@
       }
     ],
     "biography": [
-      "Keeney is a Hunter guarding Kacho and Fugetsu. He pilots the escape craft during their attempt to leave the Black Whale and sacrifices himself after the succession ritual prevents their departure.",
+      "Keeney is a Hunter guarding Kacho and Fugetsu. He guides the twins to the lifeboat during Melody’s solo, launches it from the Black Whale and dies aboard the ship.",
       "His plan gives the sisters a chance to flee, but Kacho is killed by the boundary and Fugetsu returns to the ship through her magical door."
     ],
+    "mapPresenceUntilChapterId": "ch-383.1",
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1010",
-        "fromChapterId": "ch-358"
+        "fromChapterId": "ch-358",
+        "untilChapterId": "ch-377"
+      },
+      {
+        "location": "tier-1-lifeboats",
+        "fromChapterId": "ch-383.1",
+        "untilChapterId": "ch-383.1"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -27089,7 +27167,9 @@
       },
       {
         "location": "tier-2-heilly-secret-hideout",
-        "fromChapterId": "ch-407"
+        "fromChapterId": "ch-407.1",
+        "certainty": "PROBABLE",
+        "note": "The game is interrupted by the proclamation. Its location between tiers 2 and 3 is approximate."
       }
     ],
     "modifiedAt": "2026-12-14",
@@ -27360,7 +27440,7 @@
       {
         "chapter": 385,
         "title": "Warning",
-        "status": "absent"
+        "status": "appears"
       },
       {
         "chapter": 386,
@@ -27370,7 +27450,7 @@
       {
         "chapter": 387,
         "title": "Recreation",
-        "status": "absent"
+        "status": "appears"
       },
       {
         "chapter": 388,
@@ -30011,7 +30091,7 @@
       {
         "chapter": 387,
         "title": "Recreation",
-        "status": "absent"
+        "status": "appears"
       },
       {
         "chapter": 388,
@@ -34517,14 +34597,10 @@
     ],
     "mapTrajectory": [
       {
-        "location": "tier-1-soldiers-living-quarters",
-        "fromChapterId": "ch-359",
-        "certainty": "PROBABLE"
-      },
-      {
         "location": "tier-3-observation-deck",
         "fromChapterId": "ch-380.4",
-        "note": "Intercepts Illumi and Kalluto while Mizaistom escorts Fugetsu"
+        "note": "Checks the Zoldycks on the observation deck after the 10:00 cutaway",
+        "presenceKind": "SIGHTING"
       }
     ],
     "positionProvenance": "inferred",
@@ -37890,6 +37966,11 @@
       {
         "location": "tier-1-king-living-quarters",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-princes-burial-chamber-rotunda",
+        "fromChapterId": "ch-413.1",
+        "untilChapterId": "ch-413.1"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -39147,6 +39228,11 @@
       {
         "chapter": 414,
         "title": "Friends",
+        "status": "appears"
+      },
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
         "status": "appears"
       }
     ],
@@ -44505,6 +44591,11 @@
     "mapPresenceUntilChapterId": null,
     "mangaAppearances": [
       {
+        "chapter": 413,
+        "title": "Loyalty",
+        "status": "appears"
+      },
+      {
         "chapter": 415,
         "title": "Truth or Falsehood",
         "status": "appears"
@@ -44569,11 +44660,18 @@
     },
     "mapPresenceFromChapterId": "ch-366",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1011",
-        "fromChapterId": "ch-358"
+        "fromChapterId": "ch-358",
+        "untilChapterId": "ch-415.4"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -44668,11 +44766,24 @@
     },
     "mapPresenceFromChapterId": "ch-386",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 414,
+        "title": "Friends",
+        "status": "appears"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1007",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-royal-residential-sector",
+        "fromChapterId": "ch-414.2",
+        "untilChapterId": "ch-414.2",
+        "outsideDoorOf": "tier-1-royal-residential-sector-room-1007",
+        "note": "Bharate alerts Rice at the door before the group disperses."
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -44867,7 +44978,23 @@
     },
     "mapPresenceFromChapterId": "ch-378",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 378,
+        "title": "Balance",
+        "status": "debut"
+      },
+      {
+        "chapter": 379,
+        "title": "Collaboration",
+        "status": "appears"
+      },
+      {
+        "chapter": 380,
+        "title": "Alarm",
+        "status": "pictured"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-3-heilly-family-office",
@@ -44875,7 +45002,7 @@
       },
       {
         "location": "tier-3-residential-standard",
-        "fromChapterId": "ch-380",
+        "fromChapterId": "ch-380.3",
         "note": "Day 4, 10:00 cutaway: ordinary third-class cabins"
       }
     ],
@@ -44963,6 +45090,16 @@
     "mapPresenceFromChapterId": "ch-358",
     "mapPresenceUntilChapterId": null,
     "mangaAppearances": [
+      {
+        "chapter": 413,
+        "title": "Loyalty",
+        "status": "appears"
+      },
+      {
+        "chapter": 414,
+        "title": "Friends",
+        "status": "appears"
+      },
       {
         "chapter": 417,
         "title": "Emergency",
@@ -45053,6 +45190,11 @@
     "mapPresenceFromChapterId": "ch-358",
     "mapPresenceUntilChapterId": null,
     "mangaAppearances": [
+      {
+        "chapter": 413,
+        "title": "Loyalty",
+        "status": "appears"
+      },
       {
         "chapter": 415,
         "title": "Truth or Falsehood",
@@ -45250,6 +45392,26 @@
         "status": "appears"
       },
       {
+        "chapter": 377,
+        "title": "Scheme",
+        "status": "appears"
+      },
+      {
+        "chapter": 378,
+        "title": "Balance",
+        "status": "appears"
+      },
+      {
+        "chapter": 379,
+        "title": "Collaboration",
+        "status": "appears"
+      },
+      {
+        "chapter": 380,
+        "title": "Alarm",
+        "status": "pictured"
+      },
+      {
         "chapter": 395,
         "title": "Founding: Part 1",
         "status": "appears"
@@ -45273,8 +45435,9 @@
       },
       {
         "location": "tier-5-hangar-entrance",
-        "fromChapterId": "ch-380",
-        "note": "Day 4, 10:00 cutaway"
+        "fromChapterId": "ch-380.3",
+        "note": "Day 4, 10:00 cutaway",
+        "presenceKind": "SIGHTING"
       },
       {
         "location": "tier-3-residential-standard",
@@ -45406,6 +45569,11 @@
     "mapPresenceUntilChapterId": null,
     "mangaAppearances": [
       {
+        "chapter": 413,
+        "title": "Loyalty",
+        "status": "appears"
+      },
+      {
         "chapter": 415,
         "title": "Truth or Falsehood",
         "status": "absent"
@@ -45434,6 +45602,10 @@
       {
         "location": "tier-1-royal-residential-sector-room-1014",
         "fromChapterId": "ch-411.3"
+      },
+      {
+        "location": "tier-1-royal-residential-sector-room-1001",
+        "fromChapterId": "ch-413.2"
       },
       {
         "location": "tier-1-vvip-living-quarters",
@@ -45547,7 +45719,9 @@
       },
       {
         "location": "tier-2-heilly-secret-hideout",
-        "fromChapterId": "ch-407"
+        "fromChapterId": "ch-408.1",
+        "certainty": "PROBABLE",
+        "note": "The game is interrupted by the proclamation. Its location between tiers 2 and 3 is approximate."
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -45663,7 +45837,13 @@
     },
     "mapPresenceFromChapterId": "ch-388",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1005",
@@ -45723,11 +45903,22 @@
     },
     "mapPresenceFromChapterId": "ch-375",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1006",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-royal-residential-sector",
+        "fromChapterId": "ch-415.2",
+        "untilChapterId": "ch-415.2"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -45849,7 +46040,13 @@
     },
     "mapPresenceFromChapterId": "ch-386",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1007",
@@ -45858,6 +46055,10 @@
       {
         "location": "tier-1-royal-residential-sector-room-1014",
         "fromChapterId": "ch-411.3"
+      },
+      {
+        "location": "tier-1-royal-residential-sector-room-1007",
+        "fromChapterId": "ch-415.3"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -45945,6 +46146,16 @@
     "mapPresenceUntilChapterId": null,
     "mangaAppearances": [
       {
+        "chapter": 413,
+        "title": "Loyalty",
+        "status": "appears"
+      },
+      {
+        "chapter": 414,
+        "title": "Friends",
+        "status": "appears"
+      },
+      {
         "chapter": 415,
         "title": "Truth or Falsehood",
         "status": "appears"
@@ -45955,6 +46166,10 @@
       {
         "location": "tier-1-royal-residential-sector-room-1001",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-royal-residential-sector",
+        "fromChapterId": "ch-413.3"
       },
       {
         "location": "tier-1-royal-residential-sector-room-1007",
@@ -46049,7 +46264,13 @@
     },
     "mapPresenceFromChapterId": "ch-415",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1005",
@@ -46387,7 +46608,13 @@
     },
     "mapPresenceFromChapterId": "ch-389",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1007",
@@ -46417,11 +46644,22 @@
     },
     "mapPresenceFromChapterId": "ch-375",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1006",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-royal-residential-sector",
+        "fromChapterId": "ch-415.2",
+        "untilChapterId": "ch-415.2"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -47002,7 +47240,13 @@
     },
     "mapPresenceFromChapterId": "ch-389",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1007",
@@ -47040,7 +47284,9 @@
       },
       {
         "location": "tier-2-heilly-secret-hideout",
-        "fromChapterId": "ch-407"
+        "fromChapterId": "ch-408.1",
+        "certainty": "PROBABLE",
+        "note": "The game is interrupted by the proclamation. Its location between tiers 2 and 3 is approximate."
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -47066,11 +47312,27 @@
     },
     "mapPresenceFromChapterId": "ch-358",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 413,
+        "title": "Loyalty",
+        "status": "appears"
+      },
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1006",
         "fromChapterId": "ch-358"
+      },
+      {
+        "location": "tier-1-royal-residential-sector",
+        "fromChapterId": "ch-415.2",
+        "untilChapterId": "ch-415.2"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -47291,11 +47553,18 @@
     },
     "mapPresenceFromChapterId": "ch-386",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 414,
+        "title": "Friends",
+        "status": "appears"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1007",
-        "fromChapterId": "ch-358"
+        "fromChapterId": "ch-358",
+        "untilChapterId": "ch-414.2"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -47446,7 +47715,18 @@
     },
     "mapPresenceFromChapterId": "ch-358",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 413,
+        "title": "Loyalty",
+        "status": "appears"
+      },
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector-room-1013",
@@ -47506,7 +47786,13 @@
     },
     "mapPresenceFromChapterId": "ch-369",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 415,
+        "title": "Truth or Falsehood",
+        "status": "appears"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-1-royal-residential-sector",
@@ -48024,17 +48310,22 @@
     },
     "mapPresenceFromChapterId": "ch-380",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 380,
+        "title": "Alarm",
+        "status": "debut"
+      }
+    ],
     "positionProvenance": "inferred",
     "mapLocationCorrection": true,
     "mapTrajectory": [
       {
         "location": "tier-5-cha-r-family-office",
-        "fromChapterId": "ch-358"
-      },
-      {
-        "location": "tier-5-standard-cabins",
-        "fromChapterId": "ch-377"
+        "fromChapterId": "ch-380.2",
+        "presenceKind": "SIGHTING",
+        "note": "Explains how to order food from Tier 4 during the surveillance review",
+        "untilChapterId": "ch-380.2"
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -48278,7 +48569,9 @@
       },
       {
         "location": "tier-2-heilly-secret-hideout",
-        "fromChapterId": "ch-407"
+        "fromChapterId": "ch-408.1",
+        "certainty": "PROBABLE",
+        "note": "The game is interrupted by the proclamation. Its location between tiers 2 and 3 is approximate."
       }
     ],
     "modifiedAt": "2026-11-16",
@@ -48354,7 +48647,9 @@
       },
       {
         "location": "tier-2-heilly-secret-hideout",
-        "fromChapterId": "ch-407"
+        "fromChapterId": "ch-408.1",
+        "certainty": "PROBABLE",
+        "note": "The game is interrupted by the proclamation. Its location between tiers 2 and 3 is approximate."
       }
     ],
     "modifiedAt": "2026-11-13",
@@ -48445,6 +48740,11 @@
     "mapPresenceFromChapterId": "ch-358",
     "mapPresenceUntilChapterId": null,
     "mangaAppearances": [
+      {
+        "chapter": 413,
+        "title": "Loyalty",
+        "status": "appears"
+      },
       {
         "chapter": 414,
         "title": "Friends",

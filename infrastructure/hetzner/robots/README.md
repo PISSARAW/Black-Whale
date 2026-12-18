@@ -24,3 +24,9 @@ Only a unique 200 response on the same path finishing between 10 seconds before
 and one second after a page view is reported as a possible match. Cached pages,
 locale normalization, hash collisions and simultaneous visits limit attribution.
 Do not publish individual network data or equate HTTP counts with Umami visits.
+
+Each bot_pages entry lists [agent, evidence, ASN, public path, HTTP status]
+and a request count. Group by status to distinguish served content from redirects
+and errors. Use the live sitemap, its alternates and public source endpoints.
+Unresolved or conflicting short hashes stay unassigned. If catalogue_error is
+set, the crawler totals are still available but the page mapping is incomplete.

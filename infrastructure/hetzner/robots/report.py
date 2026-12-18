@@ -10,6 +10,8 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
 
 BASE = Path('/usr/local/lib/bw-robots')
 ROOT = Path('/var/lib/docker/volumes/black-whale_caddy_config/_data/bw-robots')
@@ -17,6 +19,61 @@ UTC = timezone.utc
 
 def route(path):
     return hashlib.sha256(path.encode()).hexdigest()[:8]
+
+def public_routes(xml):
+    # Only resolve hashes against published URLs. Never log the original request URI.
+    paths = {'/', '/robots.txt', '/sitemap.xml', '/sitemap-video.xml', '/llms.txt', '/llms-full.txt'}
+    root = ET.fromstring(xml)
+    if not root.tag.endswith('urlset'):
+        raise ValueError('unexpected sitemap')
+    for item in root:
+        for node in item:
+            if node.tag == '{http://www.sitemaps.org/schemas/sitemap/0.9}loc':
+                url = node.text
+            elif node.tag == '{http://www.w3.org/1999/xhtml}link':
+                url = node.get('href')
+            else:
+                continue
+            parts = urlsplit(url or '')
+            if parts.netloc == 'exploreblackwhale.com' and parts.path.startswith('/'):
+                paths.add(parts.path)
+    # Public machine-readable versions are not all listed in the sitemap.
+    for path in list(paths):
+        if any(f'/{section}/' in path for section in ('events','cinema','theories')):
+            paths.add(path.rstrip('/') + '/source.md')
+    for locale in ('','/fr','/ar','/pt-br','/es','/zh','/ja','/de','/id','/it','/ko','/pl','/ru'):
+        for suffix in ('/recap','/llms.txt','/llms-full.txt','/theories/graph.jsonld',
+                       '/theories/answers.json','/theories/feed.xml','/theories/sources.md',
+                       '/theories/catalog.json','/cite/answers.md','/cite/answers.json',
+                       '/cinema.rss','/site.webmanifest'):
+            paths.add(locale + suffix)
+    return paths
+
+def index_routes(paths):
+    index = {}
+    for path in paths:
+        for variant in {path, path.rstrip('/') + '/'}:
+            key = route(variant)
+            if index.setdefault(key, path) != path:
+                index[key] = None
+    return index
+
+def catalogue():
+    # Get the live sitemap over loopback without creating a public crawler hit.
+    xml = subprocess.check_output(['docker','exec','black-whale-web-1','node','-e',
+        "fetch('http://127.0.0.1:3000/sitemap.xml').then(async r=>{"
+        "if(!r.ok)throw Error('sitemap');process.stdout.write(await r.text())})"],timeout=25)
+    return index_routes(public_routes(xml))
+
+def pages_by_bot(hits, index, label):
+    pages = collections.Counter()
+    for hit in hits:
+        _, _, agent, proof, key, status = hit
+        if (agent, proof) == ('Unknown', 'non identifié'):
+            continue
+        path = index.get(key, '[hors catalogue]') or '[empreinte ambiguë]'
+        pages[(*label(hit), path, status)] += 1
+    return pages.most_common()
 
 def operators(networks, database):
     # Only use a mapping if a single DB-IP range covers the entire masked prefix.
@@ -80,7 +137,7 @@ def report(start, end):
                 mask = 48 if ':' in row['network'] else 24
                 network = ipaddress.ip_network(f"{row['network']}/{mask}", strict=True)
                 ts = row['ts'] + row.get('duration',0)
-                hit = (ts, network, *evidence(row))
+                hit = (ts, network, *evidence(row), row['route_hash'], row['status'])
                 if row['ts'] >= start.timestamp():
                     hits.append(hit)
                 if row['status'] == 200:
@@ -92,15 +149,21 @@ def report(start, end):
         urls = {route(path),route(path.rstrip('/')+'/')}
         found = [h for key in urls for h in by_path[key] if -1 <= ts-h[0] <= 10]
         candidates.append((country,path,found))
-    networks = {h[1] for h in hits if h[2:] != ('Unknown','non identifié')}
+    networks = {h[1] for h in hits if h[2:4] != ('Unknown','non identifié')}
     networks.update(h[1] for _,_,found in candidates for h in found)
     names = operators(networks,db) if networks else {}
     def label(hit):
-        _,net,agent,proof = hit
+        _,net,agent,proof = hit[:4]
         return agent,proof,names.get((net.version,int(net.network_address)), 'ASN indéterminé')
-    bots = collections.Counter(label(h) for h in hits if h[2:] != ('Unknown','non identifié'))
+    bots = collections.Counter(label(h) for h in hits if h[2:4] != ('Unknown','non identifié'))
     linked = collections.Counter((country,path,*label(found[0])) for country,path,found in candidates if len(found)==1)
-    print(json.dumps(dict(source='DB-IP Lite https://db-ip.com/ '+db.name,
+    try:
+        index = catalogue() if bots else {}
+        catalogue_error = None
+    except (OSError, ValueError, ET.ParseError, subprocess.SubprocessError) as exc:
+        index, catalogue_error = {}, type(exc).__name__
+    print(json.dumps(dict(bot_pages=pages_by_bot(hits, index, label), catalogue_error=catalogue_error,
+        source='DB-IP Lite https://db-ip.com/ '+db.name,
         ranges_checked=(BASE/'ranges-checked').read_text().strip(), skipped=skipped,
         requests=len(hits), pageviews=len(matches), unmatched=sum(not f for _,_,f in candidates),
         ambiguous=sum(len(f)>1 for _,_,f in candidates), signals=bots.most_common(),

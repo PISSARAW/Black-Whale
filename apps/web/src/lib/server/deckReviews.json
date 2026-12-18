@@ -3,9 +3,9 @@
     "people": "anesuto deruboro furichosefu gihoruto guerimori kontasutin kobihi naikeru reuen",
     "kind": "hint",
     "location": "tier-1",
-    "refs": "404.3 406.2 407.0 413.0 417.2 413.1 414.2",
+    "refs": "404.3 406.2 407.0 413.0 417.2 413.1 414.2 409.0 415.8",
     "zone": "N1 · cortège jusqu’au seuil des quartiers du roi",
-    "reason": "Les gardes personnels portent le cercueil dans l’escalier. Les prêtres prennent le relais à la porte du roi avant 13 h 45. La liste des porteurs à cet instant et le retour de chacun en 1009 restent inconnus. Le placement de Balsamilco ne s’étend pas à son entourage. Le tir en 1009 mobilise l’aura de partisans marqués. La marque ne permet pas de reconnaître chaque porteur du cercueil parmi eux. À 14 h 10, Yushohi ne détecte plus qu’une personne à l’intérieur. Environ 93 m relient le seuil royal à la 1009 sur le plan. Le délai autorise un retour avant 14 h 10, sans identifier les personnes qui l’ont effectué."
+    "reason": "Les gardes personnels portent le cercueil dans l’escalier. Les prêtres prennent le relais à la porte du roi avant 13 h 45. La liste des porteurs à cet instant et le retour de chacun en 1009 restent inconnus. Le placement de Balsamilco ne s’étend pas à son entourage. Le tir en 1009 mobilise l’aura de partisans marqués. La marque ne permet pas de reconnaître chaque porteur du cercueil parmi eux. À 14 h 10, Yushohi ne détecte plus qu’une personne à l’intérieur. Environ 93 m relient le seuil royal à la 1009 sur le plan. Le délai autorise un retour avant 14 h 10, sans identifier les personnes qui l’ont effectué. La consigne générale de retour ne rouvre pas la 1009 après l’assaut. Les suites des princes absents sont visées par les scellés."
   },
   {
     "people": "anzel hyuga",
@@ -21,7 +21,7 @@
     "location": "tier-1-royal-residential-sector-room-1014",
     "refs": "414.3 415.0 415.10",
     "zone": "N1 · suite 1014",
-    "reason": "Shimanu participe à la préparation du message dans la chambre à 13 h 50. La consigne de confinement vise Oito. Elle ne permet pas de savoir si Shimanu est restée en permanence."
+    "reason": "Shimanu participe à la préparation du message dans la chambre à 13 h 50. La consigne de confinement vise Oito. Elle ne permet pas de savoir si Shimanu est restée en permanence. À 14 h 35, seule Oito est avertie que quitter la chambre constituerait une fuite. La sortie sur le pont peut précéder cet avertissement."
   },
   {
     "people": "babimyna kurapika",
@@ -37,7 +37,7 @@
     "location": "tier-1",
     "refs": "415.8",
     "zone": "N1 · abords de la 1011 ou quartiers VVIP",
-    "reason": "La fermeture de la suite interdit de prolonger une affectation intérieure. La protection de Fugetsu relève de la Justice. Le couloir VVIP se trouve à environ 185 m de la 1011. La consigne de Seiko ne constitue pas un ordre de l’accompagner."
+    "reason": "La fermeture de la suite interdit de prolonger une affectation intérieure. La protection de Fugetsu relève de la Justice. Le couloir VVIP se trouve à environ 185 m de la 1011. La consigne de Seiko ne constitue pas un ordre de l’accompagner. Si les scellés sont déjà posés, le contrôle se fait depuis l’extérieur. Le texte ne désigne aucun accompagnateur civil pour le transfert de Seiko."
   },
   {
     "people": "bachaem",
@@ -45,23 +45,23 @@
     "location": "tier-1-royal-residential-sector",
     "refs": "415.8 419.3",
     "zone": "N1 · contrôle des accès de la 1011",
-    "reason": "Seiko confie à Bachaem et au personnel la consigne de ne laisser entrer personne après son départ. Elle exige aussi que Fugetsu reste à la Justice. Cela ne montre pas Bachaem en déplacement au ministère. Les scellés portent sur la suite. Ils ne prouvent pas que Bachaem reste personnellement devant la porte. Le couloir VVIP se trouve à environ 185 m de la 1011. La consigne de Seiko ne constitue pas un ordre de l’accompagner."
+    "reason": "Seiko confie à Bachaem et au personnel la consigne de ne laisser entrer personne après son départ. Elle exige aussi que Fugetsu reste à la Justice. Cela ne montre pas Bachaem en déplacement au ministère. Les scellés portent sur la suite. Ils ne prouvent pas que Bachaem reste personnellement devant la porte. Le couloir VVIP se trouve à environ 185 m de la 1011. La consigne de Seiko ne constitue pas un ordre de l’accompagner. Si les scellés sont déjà posés, le contrôle se fait depuis l’extérieur. Le texte ne désigne aucun accompagnateur civil pour le transfert de Seiko."
   },
   {
     "people": "balsamilco-might",
     "kind": "hint",
     "location": "tier-3",
-    "refs": "417.3 417.1 417.4 410.2 413.1 419.3",
+    "refs": "417.3 417.1 417.4 410.2 413.1 419.3 409.0",
     "zone": "1001 puis N3 possible · départ en recherche",
-    "reason": "Les fiches de Balsamilco et Benjamin situent les retrouvailles au N3. Balsamilco quitte ensuite le groupe pour diriger les recherches sur Halkenburg. Ni la jonction ni son détachement ne sont datés par rapport à la sortie. Aucune arrivée au ministère déduite. Grimmel échange des consciences. La flèche dirigée vers Benjamin ne déplace pas le corps de Balsamilco. La 1009 et la 1003 se trouvent à environ 28 et 8 m de la 1001. La première détention est compatible avec ces trajets. La descente au N3 suppose encore de traverser le N2 et la cloison."
+    "reason": "Les fiches de Balsamilco et Benjamin situent les retrouvailles au N3. Balsamilco quitte ensuite le groupe pour diriger les recherches sur Halkenburg. Ni la jonction ni son détachement ne sont datés par rapport à la sortie. Aucune arrivée au ministère déduite. Grimmel échange des consciences. La flèche dirigée vers Benjamin ne déplace pas le corps de Balsamilco. La 1009 et la 1003 se trouvent à environ 28 et 8 m de la 1001. La première détention est compatible avec ces trajets. La descente au N3 suppose encore de traverser le N2 et la cloison. La consigne de rester contre le mur au N3 vise les passagers. Elle ne bloque pas la progression des unités de Benjamin."
   },
   {
     "people": "coventoba",
     "kind": "hint",
     "location": "tier-3",
-    "refs": "417.3 417.1 417.4 410.2 415.3 419.3",
+    "refs": "417.3 417.1 417.4 410.2 415.3 419.3 409.0",
     "zone": "1001 puis première unité au N3 possible",
-    "reason": "Envoyé en avant avec Balsamilco, Coventoba retrouve Benjamin au N3 et reprend les armes. Seul Balsamilco est ensuite signalé comme détaché. La date de la jonction reste incertaine par rapport à la sortie. Conserver la pièce de Zhang Lei ne suppose aucun contact continu avec son émetteur. La 1009 et la 1003 se trouvent à environ 28 et 8 m de la 1001. La première détention est compatible avec ces trajets. La descente au N3 suppose encore de traverser le N2 et la cloison."
+    "reason": "Envoyé en avant avec Balsamilco, Coventoba retrouve Benjamin au N3 et reprend les armes. Seul Balsamilco est ensuite signalé comme détaché. La date de la jonction reste incertaine par rapport à la sortie. Conserver la pièce de Zhang Lei ne suppose aucun contact continu avec son émetteur. La 1009 et la 1003 se trouvent à environ 28 et 8 m de la 1001. La première détention est compatible avec ces trajets. La descente au N3 suppose encore de traverser le N2 et la cloison. La consigne de rester contre le mur au N3 vise les passagers. Elle ne bloque pas la progression des unités de Benjamin."
   },
   {
     "people": "barrigen",
@@ -72,12 +72,12 @@
     "reason": "Décès indiqué par la fiche personnage. Le dernier lieu ou le poste de service ne localise pas la dépouille. Une intervention de Nen ne prouve aucun déplacement du corps."
   },
   {
-    "people": "erikkusu kitokattamu konattsu muhahahasare zomeesa",
+    "people": "kitokattamu konattsu",
     "kind": "hint",
     "location": "tier-1-royal-residential-sector",
     "refs": "415.5 417.1 419.3",
     "zone": "N1 · secteur royal, entre la 1005 et la 1001",
-    "reason": "Les deux portes impaires sont à environ 14 m par le couloir. L’ordre de rester disponible en 1005 et le départ de l’escorte vers la 1001 favorisent le même secteur. La composition de cette escorte ne permet pas de choisir une chambre pour chacun."
+    "reason": "Les deux portes impaires sont à environ 14 m par le couloir. L’ordre de rester disponible en 1005 et le départ de l’escorte vers la 1001 favorisent le même secteur. La composition de cette escorte ne permet pas de choisir une chambre pour chacun. Leur titre de garde royal ne prouve ni leur présence à cet instant ni leur sélection par Rihan."
   },
   {
     "people": "heisen komiya",
@@ -88,12 +88,12 @@
     "reason": "Rihan ordonne au personnel de rester dans la suite. Avant de partir, Tubeppa charge explicitement les deux scientifiques d’analyser les prélèvements. Le scénario place cet ordre au moins 8 min 14 s avant la sortie. Leur présence découle de ces deux consignes concordantes."
   },
   {
-    "people": "beeta pitakusu ryubihhi",
-    "kind": "hint",
-    "location": "tier-1-royal-residential-sector-room-1005",
-    "refs": "415.5 417.1",
-    "zone": "1005 · personnel placé sous contrôle",
-    "reason": "Ces trois personnes obéissent à Rihan sous la menace de son arme. Les fiches ne disent pas si elles ont ensuite rejoint l’escorte. La 1005 reste le dernier poste plausible. La porte de la 1001 se trouve à environ 14 m. Même le délai minimal du scénario autorise aussi un départ. Le maintien dans la suite reste une hypothèse."
+    "people": "beeta ryubihhi",
+    "kind": "deduction",
+    "location": "tier-1-royal-residential-sector",
+    "refs": "415.5 417.1 419.3",
+    "zone": "N1 · secteur royal, 1005 ou escorte vers la 1001",
+    "reason": "Beeta et Ryubihhi obéissent à Rihan sous la menace de son arme en 1005. Les gardes doivent attendre sur place, sauf ceux de l’armée royale autorisés à escorter Tubeppa en 1001. Les deux consignes les maintiennent dans le secteur royal. À la sortie, le rassemblement des princes a déjà été signalé dans le scénario. Rien ne précise quels gardes ont franchi les 14 m entre les portes ni si une relève a eu lieu."
   },
   {
     "people": "belerainte naipei",
@@ -141,7 +141,7 @@
     "location": "tier-1-royal-residential-sector-room-1014",
     "refs": "412.1 414.3 415.10",
     "zone": "N1 · 1014, dernier échange avec Kurapika",
-    "reason": "Bill assiste à la vérification par la chaîne de divination. Il suggère ensuite de négocier avec Beyond. Ce projet ne le situe pas dans la cellule. Le confinement d’Oito ne fixe pas le poste de Bill."
+    "reason": "Bill assiste à la vérification par la chaîne de divination. Il suggère ensuite de négocier avec Beyond. Ce projet ne le situe pas dans la cellule. Le confinement d’Oito ne fixe pas le poste de Bill. À 14 h 35, seule Oito est avertie que quitter la chambre constituerait une fuite. La sortie sur le pont peut précéder cet avertissement."
   },
   {
     "people": "bille matvere",
@@ -149,7 +149,7 @@
     "location": "tier-2-heilly-secret-hideout",
     "refs": "394.1 399.0 400.0 405.4 409.0",
     "zone": "N2 · repaire Heil-Ly possible",
-    "reason": "Bille réapparaît au repaire au ch. 405. Les portraits du jeu ne prouvent pas la présence de Matvere. La cachette entre N2 et N3 reste un point de retour possible pour chacun."
+    "reason": "Bille réapparaît au repaire au ch. 405. Les portraits du jeu ne prouvent pas la présence de Matvere. La cachette entre N2 et N3 reste un point de retour possible pour chacun. Les annonces de plusieurs niveaux sont audibles dans la cache. La fermeture de la cloison situe le repaire entre N2 et N3 sans imposer à ses occupants de rejoindre une cabine."
   },
   {
     "people": "biscuit-krueger prince-marayam sevanti-hui-guo-rou vergei",
@@ -171,9 +171,9 @@
     "people": "bonolenov-ndongo",
     "kind": "hint",
     "location": "tier-1",
-    "refs": "405.1 419.4 420.1",
+    "refs": "405.1 419.4 420.1 409.0",
     "zone": "N1 · casino ou environs",
-    "reason": "Bonolenov change d’apparence en voyant Hisoka. L’évacuation et le retour sur le casino ne permettent pas de le reconnaître. Le casino VIP est distinct du cinéma du N3 où il avait pris l’apparence d’Hisoka. Métamorphosen limite la durée de l’emprunt à celle du contact antérieur. Son déguisement ne fournit donc pas de repère continu jusqu’au passage de Tserriednich."
+    "reason": "Bonolenov change d’apparence en voyant Hisoka. L’évacuation et le retour sur le casino ne permettent pas de le reconnaître. Le casino VIP est distinct du cinéma du N3 où il avait pris l’apparence d’Hisoka. Métamorphosen limite la durée de l’emprunt à celle du contact antérieur. Son déguisement ne fournit donc pas de repère continu jusqu’au passage de Tserriednich. L’ordre de regagner sa chambre fragilise l’hypothèse d’une attente au casino. Aucune cabine ne peut être attribuée à son identité d’emprunt."
   },
   {
     "people": "borksen",
@@ -181,7 +181,7 @@
     "location": "tier-2-heilly-secret-hideout",
     "refs": "407.1 408.0 409.1 409.0 410.0",
     "zone": "Entre N2 et N3 · table de jeu ou visite du repaire",
-    "reason": "Le baiser requis par Contagion impose un contact avec Morena au moins 4 min 29 s avant la sortie dans le scénario. La réponse forcée peut encore survenir 4 min 02 s après la sortie. Borksen demande à visiter les lieux avant de rentrer. La faculté de Morena de la suivre à distance ne révèle aucune destination au lecteur."
+    "reason": "Le baiser requis par Contagion impose un contact avec Morena au moins 4 min 29 s avant la sortie dans le scénario. La réponse forcée peut encore survenir 4 min 02 s après la sortie. Borksen demande à visiter les lieux avant de rentrer. La faculté de Morena de la suivre à distance ne révèle aucune destination au lecteur. Les annonces de plusieurs niveaux sont audibles dans la cache. La fermeture de la cloison situe le repaire entre N2 et N3 sans imposer à ses occupants de rejoindre une cabine."
   },
   {
     "people": "gelato orarge",
@@ -189,7 +189,7 @@
     "location": "tier-2-heilly-secret-hideout",
     "refs": "409.0 410.0 410.1",
     "zone": "Repaire entre N2 et N3 · rattaché au N2 sur la carte",
-    "reason": "Gelato et Orarge participent au jeu pendant la proclamation. Le ch. 409 précise l’entre-pont. La fin du jeu peut précéder ou suivre la sortie et les disparitions de la 3101 ne situent aucun participant dans cette cabine. Les cinq entrées du repaire et les raccourcis de Nen empêchent d’assimiler le verrouillage des passerelles à un confinement du groupe."
+    "reason": "Gelato et Orarge participent au jeu pendant la proclamation. Le ch. 409 précise l’entre-pont. La fin du jeu peut précéder ou suivre la sortie et les disparitions de la 3101 ne situent aucun participant dans cette cabine. Les cinq entrées du repaire et les raccourcis de Nen empêchent d’assimiler le verrouillage des passerelles à un confinement du groupe. Les annonces de plusieurs niveaux sont audibles dans la cache. La fermeture de la cloison situe le repaire entre N2 et N3 sans imposer à ses occupants de rejoindre une cabine."
   },
   {
     "people": "botobai-gigante",
@@ -203,9 +203,9 @@
     "people": "kaiser",
     "kind": "hint",
     "location": "tier-2-ministry-of-justice",
-    "refs": "411.2 410.2 420.3",
+    "refs": "411.2 410.2 420.3 409.0",
     "zone": "N2 · ministère de la Justice",
-    "reason": "Kaiser reçoit Melody et le double de Kacho dans son bureau à 8 h, puis accueille Benjamin à 14 h 55. Les deux repères encadrent la sortie dans le scénario, sans exclure une mission intermédiaire."
+    "reason": "Kaiser reçoit Melody et le double de Kacho dans son bureau à 8 h, puis accueille Benjamin à 14 h 55. Les deux repères encadrent la sortie dans le scénario, sans exclure une mission intermédiaire. L’annonce aux passagers du N2 ne précise pas le régime des agents de la Justice en service."
   },
   {
     "people": "mizaistom-nana",
@@ -219,9 +219,9 @@
     "people": "bucket burvena gidal hignori",
     "kind": "hint",
     "location": "tier-1",
-    "refs": "373.2 416.0",
+    "refs": "373.2 416.0 409.0",
     "zone": "N1 · 1002 ou service de détention VIP",
-    "reason": "La détention de Camilla sépare son ancienne suite de son lieu de garde. Les gardes ne l’accompagnent pas nécessairement. Le couloir VVIP est à environ 152 m du seuil de la 1002, en passant par le poste princier. Les deux lieux de service restent distincts."
+    "reason": "La détention de Camilla sépare son ancienne suite de son lieu de garde. Les gardes ne l’accompagnent pas nécessairement. Le couloir VVIP est à environ 152 m du seuil de la 1002, en passant par le poste princier. Les deux lieux de service restent distincts. La consigne de regagner sa chambre ne donne pas accès à la résidence surveillée de Camilla."
   },
   {
     "people": "cavic nukuocon",
@@ -235,9 +235,9 @@
     "people": "butch",
     "kind": "history",
     "location": "tier-1-royal-residential-sector-room-1004",
-    "refs": "416.3 417.0 418.2 419.3",
+    "refs": "416.3 417.0 418.2 419.3 409.0",
     "zone": "1004 · prise en charge de Danjin",
-    "reason": "Butch accompagne Benjamin dans la suite puis prend Danjin en charge. La fiche de Furykov les associe au transfert judiciaire. L’heure de départ et le niveau atteint à la sortie ne sont pas établis. Le trajet direct par B est compatible avec le délai de Danjin. Rien ne garantit que Butch garde le détenu après la prise en charge."
+    "reason": "Butch accompagne Benjamin dans la suite puis prend Danjin en charge. La fiche de Furykov les associe au transfert judiciaire. L’heure de départ et le niveau atteint à la sortie ne sont pas établis. Le trajet direct par B est compatible avec le délai de Danjin. Rien ne garantit que Butch garde le détenu après la prise en charge. Le transfert militaire relève d’un ordre particulier. La consigne générale de retour en chambre au N2 ne l’annule pas et ne garantit pas son arrivée."
   },
   {
     "people": "prince-camilla",
@@ -251,25 +251,25 @@
     "people": "cashew",
     "kind": "hint",
     "location": "tier-3-residential-standard",
-    "refs": "379.1 380.3",
+    "refs": "379.1 380.3 409.0",
     "zone": "N3 · secteur résidentiel ordinaire",
-    "reason": "Après son témoignage trompeur, Cashew décide de progresser discrètement. Le plan du J4 situe sa cabine ordinaire. Le contact avec Luini ne la place pas dans le bureau ou le repaire des Heil-Ly."
+    "reason": "Après son témoignage trompeur, Cashew décide de progresser discrètement. Le plan du J4 situe sa cabine ordinaire. Le contact avec Luini ne la place pas dans le bureau ou le repaire des Heil-Ly. Au N3, l’ordre est de s’agenouiller contre le mur le plus proche et d’attendre l’armée. Il ne prescrit aucun retour en cabine et le point où l’annonce a été entendue reste inconnu."
   },
   {
     "people": "gel",
     "kind": "hint",
     "location": "tier-3",
-    "refs": "380.5 404.2",
+    "refs": "380.5 404.2 409.0",
     "zone": "N3 · service médico-légal possible",
-    "reason": "Cheadle demande l’envoi à Gel d’un prélèvement pour analyse médico-légale. Sa fiche distingue ce service de la prise en charge du patient. Faute de local spécifique sur la carte, le marqueur reste au niveau du service médical du J4. Le quartier médical du N3 comprend plusieurs services. La clinique de Cheadle ne peut être retenue automatiquement."
+    "reason": "Cheadle demande l’envoi à Gel d’un prélèvement pour analyse médico-légale. Sa fiche distingue ce service de la prise en charge du patient. Faute de local spécifique sur la carte, le marqueur reste au niveau du service médical du J4. Le quartier médical du N3 comprend plusieurs services. La clinique de Cheadle ne peut être retenue automatiquement. L’arrêt contre le mur vise les passagers du N3. Aucune instruction individuelle ne confirme le maintien du personnel à son ancien poste."
   },
   {
     "people": "cheadle-yorkshire leorio-paradinight",
     "kind": "hint",
     "location": "tier-3-central-hospital",
-    "refs": "380.5 404.2",
+    "refs": "380.5 404.2 409.0",
     "zone": "N3 · service médical, hors de la chambre de Halkenburg",
-    "reason": "Cheadle et Leorio prennent en charge Halkenburg. Les équipes royale et militaire les écartent avant sa mort. Le poste hospitalier reste plausible, sans présence au chevet ni indication de garde au moment de la sortie. La clinique centrale est bien au N3. L’hôpital général où le prince a été traité pourrait être distinct."
+    "reason": "Cheadle et Leorio prennent en charge Halkenburg. Les équipes royale et militaire les écartent avant sa mort. Le poste hospitalier reste plausible, sans présence au chevet ni indication de garde au moment de la sortie. La clinique centrale est bien au N3. L’hôpital général où le prince a été traité pourrait être distinct. L’arrêt contre le mur vise les passagers du N3. Aucune instruction individuelle ne confirme le maintien du personnel à son ancien poste."
   },
   {
     "people": "chiffon-toto montblanc-toto",
@@ -277,7 +277,7 @@
     "location": "tier-2-heilly-secret-hideout",
     "refs": "394.1 399.0 400.0 409.0",
     "zone": "Repaire · table commune après la laverie",
-    "reason": "Les deux sœurs reçoivent le corps de Tassi à la laverie. Leurs fiches les situent ensuite ensemble à la grande table lors de l’intrusion de Hinrigh et Nobunaga. Le repaire reste plausible au J12, sans permanence dans la laverie."
+    "reason": "Les deux sœurs reçoivent le corps de Tassi à la laverie. Leurs fiches les situent ensuite ensemble à la grande table lors de l’intrusion de Hinrigh et Nobunaga. Le repaire reste plausible au J12, sans permanence dans la laverie. Les annonces de plusieurs niveaux sont audibles dans la cache. La fermeture de la cloison situe le repaire entre N2 et N3 sans imposer à ses occupants de rejoindre une cabine."
   },
   {
     "people": "perigord",
@@ -285,7 +285,7 @@
     "location": "tier-2-heilly-secret-hideout",
     "refs": "399.0 400.0 409.0",
     "zone": "Entre N2 et N3 · repaire des Heil-Ly",
-    "reason": "Hinrigh lance un couteau vers Perigord. Orarge le protège et lui rappelle que Morena lui a demandé de rester discret. Cette consigne et son rôle dans le groupe rendent le repaire plausible après le départ des intrus."
+    "reason": "Hinrigh lance un couteau vers Perigord. Orarge le protège et lui rappelle que Morena lui a demandé de rester discret. Cette consigne et son rôle dans le groupe rendent le repaire plausible après le départ des intrus. Les annonces de plusieurs niveaux sont audibles dans la cache. La fermeture de la cloison situe le repaire entre N2 et N3 sans imposer à ses occupants de rejoindre une cabine."
   },
   {
     "people": "notre",
@@ -293,7 +293,7 @@
     "location": "tier-2-heilly-secret-hideout",
     "refs": "394.1 399.0 400.0 409.0",
     "zone": "Entre N2 et N3 · repaire ou accès par la laverie",
-    "reason": "Dans le bureau de Morena au ch. 394, Notre décrit son retour par la 3131 et la laverie. La mobilité entre les accès interdit de le fixer dans la 3131. Le repaire reste une hypothèse. La fiche des Heil-Ly ne permet pas d’identifier la 3131 à la porte C."
+    "reason": "Dans le bureau de Morena au ch. 394, Notre décrit son retour par la 3131 et la laverie. La mobilité entre les accès interdit de le fixer dans la 3131. Le repaire reste une hypothèse. La fiche des Heil-Ly ne permet pas d’identifier la 3131 à la porte C. Les annonces de plusieurs niveaux sont audibles dans la cache. La fermeture de la cloison situe le repaire entre N2 et N3 sans imposer à ses occupants de rejoindre une cabine."
   },
   {
     "people": "gateaume",
@@ -315,73 +315,73 @@
     "people": "chiyamasi",
     "kind": "hint",
     "location": "tier-3",
-    "refs": "417.2 417.1 417.4 410.2 414.2 419.3",
+    "refs": "417.2 417.1 417.4 410.2 414.2 419.3 409.0",
     "zone": "1009 puis escorte vers le N3",
-    "reason": "Sa fiche le nomme dans l’escorte de Benjamin vers le N3 après l’entretien. Le rapport sur Zhang Lei peut suivre la sortie de 11 min 15 s ou la précéder de 19 min 10 s. Le N3 reste une possibilité. Muteking exige le contact avec Yushohi pendant la charge devant la 1009. Leur déplacement commun n’est plus requis après celle-ci. La route C rejoint le seuil du ministère sur le plan. Une jonction au N3 impose une étape supplémentaire à la cloison. Le signalement ne suffit pas à dater ces franchissements."
+    "reason": "Sa fiche le nomme dans l’escorte de Benjamin vers le N3 après l’entretien. Le rapport sur Zhang Lei peut suivre la sortie de 11 min 15 s ou la précéder de 19 min 10 s. Le N3 reste une possibilité. Muteking exige le contact avec Yushohi pendant la charge devant la 1009. Leur déplacement commun n’est plus requis après celle-ci. La route C rejoint le seuil du ministère sur le plan. Une jonction au N3 impose une étape supplémentaire à la cloison. Le signalement ne suffit pas à dater ces franchissements. La consigne de rester contre le mur au N3 vise les passagers. Elle ne bloque pas la progression des unités de Benjamin."
   },
   {
     "people": "chrollo-lucilfer",
     "kind": null,
     "location": null,
-    "refs": "406.2 419.3 406.3",
+    "refs": "406.2 419.3 406.3 409.0",
     "zone": "N3 ou montée vers les niveaux supérieurs",
-    "reason": "La recherche vise plus haut. Le retrait des passerelles gêne une montée ultérieure sans établir qu’elle a réussi. Le téléphone de Chrollo renseigne sur la cible recherchée. Une recherche infructueuse au N3 ne prouve aucune montée de son utilisateur."
+    "reason": "La recherche vise plus haut. Le retrait des passerelles gêne une montée ultérieure sans établir qu’elle a réussi. Le téléphone de Chrollo renseigne sur la cible recherchée. Une recherche infructueuse au N3 ne prouve aucune montée de son utilisateur. Au N3, l’ordre est de s’agenouiller contre le mur le plus proche et d’attendre l’armée. Il ne prescrit aucun retour en cabine et le point où l’annonce a été entendue reste inconnu."
   },
   {
     "people": "cleapatro",
     "kind": "hint",
     "location": "tier-1-supreme-court",
-    "refs": "412.2",
+    "refs": "412.2 409.0",
     "zone": "N1 · retour possible à la Cour suprême",
-    "reason": "Cleapatro rend visite à Beyond vers 10 h. La fiche du ministère situe sa résidence et son tribunal au N1. Plus de quatre heures permettent un retour, sans l’établir. Son titre ne la situe pas au ministère du N2. Les portes de la cellule et de la Cour sont reliées sur le même pont 1-B par environ 76 m de couloirs. La visite ne nécessite pas de passerelle entre niveaux."
+    "reason": "Cleapatro rend visite à Beyond vers 10 h. La fiche du ministère situe sa résidence et son tribunal au N1. Plus de quatre heures permettent un retour, sans l’établir. Son titre ne la situe pas au ministère du N2. Les portes de la cellule et de la Cour sont reliées sur le même pont 1-B par environ 76 m de couloirs. La visite ne nécessite pas de passerelle entre niveaux. L’ordre adressé aux passagers ne précise pas les relèves de la garde de Beyond ni le sort des visites judiciaires."
   },
   {
     "people": "cluck",
     "kind": "hint",
     "location": "tier-3-political-ward",
-    "refs": "380.4",
+    "refs": "380.4 409.0",
     "zone": "N3 · zone gouvernementale et politique",
-    "reason": "Le plan de J4 à 10 h donne ce poste aux Zodiaques concernés. Huit jours de rotations sont possibles. La réunion avec Gel, Piyon et Ginta au départ est antérieure à ce poste."
+    "reason": "Le plan de J4 à 10 h donne ce poste aux Zodiaques concernés. Huit jours de rotations sont possibles. La réunion avec Gel, Piyon et Ginta au départ est antérieure à ce poste. L’arrêt contre le mur vise les passagers du N3. Aucune instruction individuelle ne confirme le maintien du personnel à son ancien poste."
   },
   {
     "people": "ginta",
     "kind": "hint",
     "location": "tier-3-central-police-station",
-    "refs": "380.4 380.14 380.13",
+    "refs": "380.4 380.14 380.13 409.0",
     "zone": "N3 · escorte vers le commissariat",
-    "reason": "Ginta et Botobai sont chargés de conduire les frères Zoldyck au quartier général de la police. Ce trajet est plus précis que le seul secteur politique. La fin de la mission reste inconnue. Le plan relie la terrasse au commissariat en environ 181 m au N3, sans changement de niveau. Le trajet du J4 n’établit pas le poste du J12."
+    "reason": "Ginta et Botobai sont chargés de conduire les frères Zoldyck au quartier général de la police. Ce trajet est plus précis que le seul secteur politique. La fin de la mission reste inconnue. Le plan relie la terrasse au commissariat en environ 181 m au N3, sans changement de niveau. Le trajet du J4 n’établit pas le poste du J12. L’arrêt contre le mur vise les passagers du N3. Aucune instruction individuelle ne confirme le maintien du personnel à son ancien poste."
   },
   {
     "people": "piyon",
     "kind": "hint",
     "location": "tier-3-political-ward",
-    "refs": "380.4 414.3",
+    "refs": "380.4 414.3 409.0",
     "zone": "N3 · quartier politique, poste du J4",
-    "reason": "Au ch. 414, Kurapika rapporte le résultat de la recherche confiée à Pyon. Cette mention ne situe pas Piyon en 1014 et ne permet pas d’actualiser son poste du J4. La réunion en cabine au départ précède le poste politique du J4."
+    "reason": "Au ch. 414, Kurapika rapporte le résultat de la recherche confiée à Pyon. Cette mention ne situe pas Piyon en 1014 et ne permet pas d’actualiser son poste du J4. La réunion en cabine au départ précède le poste politique du J4. L’arrêt contre le mur vise les passagers du N3. Aucune instruction individuelle ne confirme le maintien du personnel à son ancien poste."
   },
   {
     "people": "connelly",
     "kind": "hint",
     "location": "tier-3",
-    "refs": "393.3 394.0 406.1",
+    "refs": "393.3 394.0 406.1 409.0",
     "zone": "N3 · opération autour de la 3101",
-    "reason": "Connelly apporte les fonds avant que Maizan guide les mafieux. La présence de son groupe au N3 est plus récente que l’affectation au bureau Xi-Yu du N4. Le retour au bureau reste possible."
+    "reason": "Connelly apporte les fonds avant que Maizan guide les mafieux. La présence de son groupe au N3 est plus récente que l’affectation au bureau Xi-Yu du N4. Le retour au bureau reste possible. Au N3, l’ordre est de s’agenouiller contre le mur le plus proche et d’attendre l’armée. Il ne prescrit aucun retour en cabine et le point où l’annonce a été entendue reste inconnu."
   },
   {
     "people": "danjin",
     "kind": "hint",
     "location": "tier-2-ministry-of-justice",
-    "refs": "418.2 417.0 416.3 419.3 410.2",
+    "refs": "418.2 417.0 416.3 419.3 410.2 409.0",
     "zone": "N2 · ministère de la Justice possible après l’évacuation de la 1004",
-    "reason": "Dernier lieu vu en 1004. Danjin sort sous escorte avant la lecture du testament. Dans le scénario, celle-ci précède de 275 s au moins le constat du retrait de la voie A et de 328 s la sortie sur le pont. Par la voie militaire B, compter environ 162 m jusqu’au N2 puis 94 m jusqu’au ministère. Un transfert direct est compatible avec ce délai si B est ouverte. Les contrôles, une fermeture anticipée ou une autre destination judiciaire restent possibles."
+    "reason": "Dernier lieu vu en 1004. Danjin sort sous escorte avant la lecture du testament. Dans le scénario, celle-ci précède de 275 s au moins le constat du retrait de la voie A et de 328 s la sortie sur le pont. Par la voie militaire B, compter environ 162 m jusqu’au N2 puis 94 m jusqu’au ministère. Un transfert direct est compatible avec ce délai si B est ouverte. Les contrôles, une fermeture anticipée ou une autre destination judiciaire restent possibles. Le transfert militaire relève d’un ordre particulier. La consigne générale de retour en chambre au N2 ne l’annule pas et ne garantit pas son arrivée."
   },
   {
     "people": "dogman",
     "kind": "hint",
     "location": "tier-3",
-    "refs": "405.4 406.2 407.0 408.0",
+    "refs": "405.4 406.2 407.0 408.0 409.0",
     "zone": "N3 · recherche parmi les passagers",
-    "reason": "La fiche de Dogman précise qu’il poursuit sa recherche et pose avec des fans après la remise de Borksen. La rencontre avec Chrollo dans la foule du cortège favorise le N3. Sa présence au repaire pendant la partie n’est pas établie. Son odorat identifie le type de Nen à 5 m et l’apprentissage du Nen à 2 m. Ces distances ne valent que lors du repérage, sans lien persistant avec Borksen ou Chrollo."
+    "reason": "La fiche de Dogman précise qu’il poursuit sa recherche et pose avec des fans après la remise de Borksen. La rencontre avec Chrollo dans la foule du cortège favorise le N3. Sa présence au repaire pendant la partie n’est pas établie. Son odorat identifie le type de Nen à 5 m et l’apprentissage du Nen à 2 m. Ces distances ne valent que lors du repérage, sans lien persistant avec Borksen ou Chrollo. Au N3, l’ordre est de s’agenouiller contre le mur le plus proche et d’attendre l’armée. Il ne prescrit aucun retour en cabine et le point où l’annonce a été entendue reste inconnu."
   },
   {
     "people": "sodom",
@@ -389,39 +389,39 @@
     "location": "tier-2-heilly-secret-hideout",
     "refs": "405.4 407.0 408.0 409.0",
     "zone": "Repaire possible après le transfert de Borksen",
-    "reason": "Sodom doit assurer le transfert de la cible désignée par Dogman. Ce dernier poursuit seul ses recherches. La livraison de Borksen rend un retour au repaire plausible sans préciser le lieu de Sodom pendant le jeu. Son pouvoir vise les personnes non initiées au Nen. Le trajet précis et la présence du ravisseur après la remise ne sont pas établis."
+    "reason": "Sodom doit assurer le transfert de la cible désignée par Dogman. Ce dernier poursuit seul ses recherches. La livraison de Borksen rend un retour au repaire plausible sans préciser le lieu de Sodom pendant le jeu. Son pouvoir vise les personnes non initiées au Nen. Le trajet précis et la présence du ravisseur après la remise ne sont pas établis. Les annonces de plusieurs niveaux sont audibles dans la cache. La fermeture de la cloison situe le repaire entre N2 et N3 sans imposer à ses occupants de rejoindre une cabine."
   },
   {
     "people": "duazul-hui-guo-rou",
     "kind": "hint",
-    "location": "tier-1",
-    "refs": "366.14 382.1 417.2",
-    "zone": "N1 · quartiers royaux",
-    "reason": "Les liens avec Camilla et Halkenburg ouvrent plusieurs suites. La prise de la 1009 empêche de reconduire automatiquement cette adresse."
+    "location": "tier-1-queens-living-quarters",
+    "refs": "366.14 382.1 417.2 409.0",
+    "zone": "N1 · résidence des reines, chambre indéterminée",
+    "reason": "Les liens avec Camilla et Halkenburg ouvrent plusieurs suites. La prise de la 1009 empêche de reconduire automatiquement cette adresse. Au N1, les passagers doivent regagner leurs quartiers pour l’enquête. Le secteur de résidence de la reine est donc privilégié, sans constat de retour."
   },
   {
     "people": "feitan-portor phinks-magcub",
     "kind": null,
     "location": null,
-    "refs": "406.0 405.3",
+    "refs": "406.0 405.3 409.0",
     "zone": "Escalier technique entre N4 et N5 · montée possible",
-    "reason": "Tajao ouvre le passage depuis le bureau des Cha-R. L’escalier peut mener au N2. Phinks et Feitan se renseignent sur la défense du repaire. Aucun palier supérieur atteint n’est montré. Le plan relie le bureau Cha-R à l’accès technique du N5 en environ 98 m. Cette variante ne mesure ni le conduit secret ni la montée vers le N2."
+    "reason": "Tajao ouvre le passage depuis le bureau des Cha-R. L’escalier peut mener au N2. Phinks et Feitan se renseignent sur la défense du repaire. Aucun palier supérieur atteint n’est montré. Le plan relie le bureau Cha-R à l’accès technique du N5 en environ 98 m. Cette variante ne mesure ni le conduit secret ni la montée vers le N2. La fermeture annoncée au N4 ne précise pas le sort de l’escalier technique. On ne peut en déduire ni blocage à son entrée ni passage réussi."
   },
   {
     "people": "franklin-bordeau",
     "kind": "hint",
     "location": "tier-5-central-dining-hall",
-    "refs": "380.11 392.2 400.0",
+    "refs": "380.11 392.2 400.0 409.0",
     "zone": "N5 · réfectoire central",
-    "reason": "Franklin annonce à Ittoku qu’il attendra Hisoka. Les discussions de la Brigade aux ch. 392 et 400 proposent de le recruter. Elles ne montrent pas sa venue au bureau ni sa montée avec le trio. Le réfectoire et le bureau Cha-R ont des accès proches sur le plan. La séparation après l’entretien ne prouve pas une entrée au bureau."
+    "reason": "Franklin annonce à Ittoku qu’il attendra Hisoka. Les discussions de la Brigade aux ch. 392 et 400 proposent de le recruter. Elles ne montrent pas sa venue au bureau ni sa montée avec le trio. Le réfectoire et le bureau Cha-R ont des accès proches sur le plan. La séparation après l’entretien ne prouve pas une entrée au bureau. Au N5, les consignes relèvent de la police militaire et des chefs locaux. Aucun retour général en cabine n’est ordonné."
   },
   {
     "people": "melody",
     "kind": "hint",
     "location": "tier-2-ministry-of-justice",
-    "refs": "411.2 415.8",
+    "refs": "411.2 415.8 409.0",
     "zone": "N2 · ministère de la Justice",
-    "reason": "À 8 h, Melody parle dans le bureau de Kaiser au sujet de Fugetsu endormie. La protection de la princesse rend le ministère plausible sans attester une présence continue à son chevet. La zone de protection VIP est interne au ministère, mais aucune pièce précise n’est attestée à la sortie. Le projet de transporter Luzurus avec la porte de Fugetsu ne prouve pas que Melody ait rejoint la 1007."
+    "reason": "À 8 h, Melody parle dans le bureau de Kaiser au sujet de Fugetsu endormie. La protection de la princesse rend le ministère plausible sans attester une présence continue à son chevet. La zone de protection VIP est interne au ministère, mais aucune pièce précise n’est attestée à la sortie. Le projet de transporter Luzurus avec la porte de Fugetsu ne prouve pas que Melody ait rejoint la 1007. Au N2, les passagers doivent rejoindre leurs chambres et laisser les portes ouvertes. L’ordre ne localise que ceux dont le logement et le retour sont établis."
   },
   {
     "people": "fukataki",
@@ -435,25 +435,25 @@
     "people": "furykov",
     "kind": "hint",
     "location": "tier-3",
-    "refs": "416.3 417.0 417.1 417.4 410.2 413.3 419.3",
+    "refs": "416.3 417.0 417.1 417.4 410.2 413.3 419.3 409.0",
     "zone": "N3 possible · jonction avec la première unité",
-    "reason": "Les fiches de Benjamin, Furykov et Chiyamasi situent le regroupement au N3. Le rapport suivant peut tomber avant ou après la sortie. La mention du Bureau au N3 dans la fiche de Furykov ne justifie pas de déplacer le ministère cartographié au N2. La marque de Beyond est ancienne. Son activation éventuelle n’exige pas que Furykov rejoigne la cellule. La route C rejoint le seuil du ministère sur le plan. Une jonction au N3 impose une étape supplémentaire à la cloison. Le signalement ne suffit pas à dater ces franchissements."
+    "reason": "Les fiches de Benjamin, Furykov et Chiyamasi situent le regroupement au N3. Le rapport suivant peut tomber avant ou après la sortie. La mention du Bureau au N3 dans la fiche de Furykov ne justifie pas de déplacer le ministère cartographié au N2. La marque de Beyond est ancienne. Son activation éventuelle n’exige pas que Furykov rejoigne la cellule. La route C rejoint le seuil du ministère sur le plan. Une jonction au N3 impose une étape supplémentaire à la cloison. Le signalement ne suffit pas à dater ces franchissements. La consigne de rester contre le mur au N3 vise les passagers. Elle ne bloque pas la progression des unités de Benjamin."
   },
   {
     "people": "gadeau",
     "kind": "hint",
-    "location": "tier-1-royal-residential-sector-room-1007",
-    "refs": "412.0",
-    "zone": "N1 · secteur 1007 possible",
-    "reason": "Kurapika renvoie les participants avant le cours prévu à 10 h. La séance ne justifie plus leur maintien en 1014. Un retour ultérieur reste possible. Depuis la 1014, environ 59 m suffisent pour regagner la porte de la 1007. Le temps disponible permet plusieurs allers-retours avant la proclamation."
+    "location": "tier-1-royal-residential-sector",
+    "refs": "412.0 415.7 415.8",
+    "zone": "N1 · secteur de la 1007, accès intérieur incertain",
+    "reason": "Kurapika renvoie les participants avant le cours prévu à 10 h. La séance ne justifie plus leur maintien en 1014. Un retour ultérieur reste possible. Depuis la 1014, environ 59 m suffisent pour regagner la porte de la 1007. Le temps disponible permet plusieurs allers-retours avant la proclamation. Les soldats annoncent en 1011 la mise sous scellés des suites des princes absents. Luzurus manque à l’appel. La fermeture effective de la 1007 n’est pas datée et la garde peut se tenir au seuil."
   },
   {
     "people": "javietti famule macne odessa basho ridge satobi",
     "kind": "hint",
-    "location": "tier-1-royal-residential-sector-room-1007",
-    "refs": "415.7 414.0 417.1",
-    "zone": "N1 · 1007 après la fuite de Luzurus",
-    "reason": "Hunterpedia, ch. 415, distingue les gardes présents lors du constat de disparition de Luzurus et Rice. Le rapport ultérieur à Benjamin ne permet pas de suivre les gardes individuellement. La constatation en 1007 précède le constat du retrait des passerelles d’au moins 128 s dans le scénario. La proximité de la 1009 ne prouve aucun redéploiement."
+    "location": "tier-1-royal-residential-sector",
+    "refs": "415.7 414.0 417.1 415.8",
+    "zone": "N1 · secteur de la 1007, accès intérieur incertain",
+    "reason": "Hunterpedia, ch. 415, distingue les gardes présents lors du constat de disparition de Luzurus et Rice. Le rapport ultérieur à Benjamin ne permet pas de suivre les gardes individuellement. La constatation en 1007 précède le constat du retrait des passerelles d’au moins 128 s dans le scénario. La proximité de la 1009 ne prouve aucun redéploiement. Les soldats annoncent en 1011 la mise sous scellés des suites des princes absents. Luzurus manque à l’appel. La fermeture effective de la 1007 n’est pas datée et la garde peut se tenir au seuil. Satobi demande à Javietti de téléphoner à Brocco. Cet ordre ne les envoie pas chez lui."
   },
   {
     "people": "kakin-announcer",
@@ -461,7 +461,7 @@
     "location": "tier-2-screening-room",
     "refs": "359.0 409.0 413.5 420.0",
     "zone": "N2 · salle de projection, départ du J1",
-    "reason": "Au départ, l’annonceur de Kakin présente les deux mois de traversée au public du niveau 2. Les diffusions de la loi martiale ne l’identifient pas. Aucun poste permanent en régie n’est établi."
+    "reason": "Au départ, l’annonceur de Kakin présente les deux mois de traversée au public du niveau 2. Les diffusions de la loi martiale ne l’identifient pas. Aucun poste permanent en régie n’est établi. Au N2, les passagers doivent rejoindre leurs chambres et laisser les portes ouvertes. L’ordre ne localise que ceux dont le logement et le retour sont établis."
   },
   {
     "people": "gipper",
@@ -509,7 +509,7 @@
     "location": "tier-1-royal-residential-sector-room-1014",
     "refs": "411.4 415.1 415.10",
     "zone": "N1 · suite 1014",
-    "reason": "Le service auprès d’Oito et le contrôle de sortie favorisent la suite. La consigne de chambre ne s’applique pas nécessairement à chaque garde."
+    "reason": "Le service auprès d’Oito et le contrôle de sortie favorisent la suite. La consigne de chambre ne s’applique pas nécessairement à chaque garde. À 14 h 35, seule Oito est avertie que quitter la chambre constituerait une fuite. La sortie sur le pont peut précéder cet avertissement."
   },
   {
     "people": "sakata",
@@ -523,9 +523,9 @@
     "people": "hinrigh-biganduffno zakuro-custard",
     "kind": null,
     "location": null,
-    "refs": "406.1 399.1 406.0",
+    "refs": "406.1 399.1 406.0 409.0",
     "zone": "N3 puis identification de Lynch · dépôt inconnu",
-    "reason": "Le bureau Xi-Yu se trouve à la proue du N4, dans les dents du navire. Le groupe emporte Lynch, mais ni un retour au bureau ni le lieu du dépôt ne sont montrés. Le retour de l’huître à sa forme d’émetteur ne nécessite pas le retour physique de Hinrigh à la laverie."
+    "reason": "Le bureau Xi-Yu se trouve à la proue du N4, dans les dents du navire. Le groupe emporte Lynch, mais ni un retour au bureau ni le lieu du dépôt ne sont montrés. Le retour de l’huître à sa forme d’émetteur ne nécessite pas le retour physique de Hinrigh à la laverie. Au N3, l’ordre est de s’agenouiller contre le mur le plus proche et d’attendre l’armée. Il ne prescrit aucun retour en cabine et le point où l’annonce a été entendue reste inconnu."
   },
   {
     "people": "hisoka",
@@ -541,39 +541,39 @@
     "location": "tier-1",
     "refs": "412.0 415.8",
     "zone": "N1 · service de Fugetsu, hors 1011 après fermeture",
-    "reason": "Kurapika renvoie les participants avant le cours prévu à 10 h. La séance ne justifie plus leur maintien en 1014. Un retour ultérieur reste possible. La 1011 est ensuite scellée. Les 47 m depuis la 1014 aboutissent au seuil de la 1011. Après mise sous scellés, cette distance ne rend pas la suite accessible."
+    "reason": "Kurapika renvoie les participants avant le cours prévu à 10 h. La séance ne justifie plus leur maintien en 1014. Un retour ultérieur reste possible. La 1011 est ensuite scellée. Les 47 m depuis la 1014 aboutissent au seuil de la 1011. Après mise sous scellés, cette distance ne rend pas la suite accessible. Si les scellés sont déjà posés, le contrôle se fait depuis l’extérieur. Le texte ne désigne aucun accompagnateur civil pour le transfert de Seiko."
   },
   {
     "people": "illumi kalluto-zoldyck",
     "kind": "hint",
     "location": "tier-3-central-police-station",
-    "refs": "380.14 380.13 381.0",
+    "refs": "380.14 380.13 381.0 409.0",
     "zone": "N3 · logements de la police possibles",
-    "reason": "Mizaistom propose les logements des forces de l’ordre avec sanitaires communs. Ginta et Botobai reprennent l’escorte vers le commissariat au J4. Les fiches ne prouvent ni un emprisonnement ni un maintien jusqu’au J12. La fiche du ministère confirme que le dortoir fait partie du commissariat central. Le plan relie la terrasse au commissariat en environ 181 m au N3, sans changement de niveau. Le trajet du J4 n’établit pas le poste du J12."
+    "reason": "Mizaistom propose les logements des forces de l’ordre avec sanitaires communs. Ginta et Botobai reprennent l’escorte vers le commissariat au J4. Les fiches ne prouvent ni un emprisonnement ni un maintien jusqu’au J12. La fiche du ministère confirme que le dortoir fait partie du commissariat central. Le plan relie la terrasse au commissariat en environ 181 m au N3, sans changement de niveau. Le trajet du J4 n’établit pas le poste du J12. Au N3, l’ordre est de s’agenouiller contre le mur le plus proche et d’attendre l’armée. Il ne prescrit aucun retour en cabine et le point où l’annonce a été entendue reste inconnu."
   },
   {
     "people": "sun-bin",
     "kind": "hint",
     "location": "tier-5",
-    "refs": "380.1 406.0",
+    "refs": "380.1 406.0 409.0",
     "zone": "N5 · secteur Cha-R",
-    "reason": "Le bureau sert de base au groupe. Les opérations aux niveaux inférieurs permettent des déplacements hors du bureau."
+    "reason": "Le bureau sert de base au groupe. Les opérations aux niveaux inférieurs permettent des déplacements hors du bureau. Au N5, les consignes relèvent de la police militaire et des chefs locaux. Aucun retour général en cabine n’est ordonné."
   },
   {
     "people": "tsudonke",
     "kind": "hint",
     "location": "tier-5-cha-r-family-office",
-    "refs": "392.2 393.2 405.3",
+    "refs": "392.2 393.2 405.3 409.0",
     "zone": "N5 · bureau des Cha-R après les recherches",
-    "reason": "Ken’i l’envoie recueillir des renseignements puis faire son rapport. Au ch. 393, Nobunaga ouvre la porte à son équipe de retour au bureau. La suite de sa recherche d’Hisoka reste inconnue."
+    "reason": "Ken’i l’envoie recueillir des renseignements puis faire son rapport. Au ch. 393, Nobunaga ouvre la porte à son équipe de retour au bureau. La suite de sa recherche d’Hisoka reste inconnue. Au N5, les consignes relèvent de la police militaire et des chefs locaux. Aucun retour général en cabine n’est ordonné."
   },
   {
     "people": "ittoku",
     "kind": "hint",
     "location": "tier-5",
-    "refs": "380.11 392.2",
+    "refs": "380.11 392.2 409.0",
     "zone": "N5 · après l’entretien avec Franklin",
-    "reason": "Ittoku interroge Franklin au réfectoire puis le quitte au ch. 379. Ken’i se souvient de ses propos au ch. 392. Ce souvenir ne localise pas Ittoku au bureau. Le réfectoire et le bureau Cha-R ont des accès proches sur le plan. La séparation après l’entretien ne prouve pas une entrée au bureau."
+    "reason": "Ittoku interroge Franklin au réfectoire puis le quitte au ch. 379. Ken’i se souvient de ses propos au ch. 392. Ce souvenir ne localise pas Ittoku au bureau. Le réfectoire et le bureau Cha-R ont des accès proches sur le plan. La séparation après l’entretien ne prouve pas une entrée au bureau. Au N5, les consignes relèvent de la police militaire et des chefs locaux. Aucun retour général en cabine n’est ordonné."
   },
   {
     "people": "prince-kacho",
@@ -587,9 +587,9 @@
     "people": "kako",
     "kind": "hint",
     "location": "tier-1",
-    "refs": "389.4 411.3 411.4 416.0",
+    "refs": "389.4 411.3 411.4 416.0 409.0",
     "zone": "N1 · relève conditionnelle de Sarahell",
-    "reason": "La fiche de Kako précise que la relève dépend du sacrifice de Sarahell. Sa participation au cours ne vaut pas accomplissement de la malédiction. Aucun transfert de Kako auprès de Camilla n’est établi. Le déclenchement de la malédiction de Sarahell exigerait son sacrifice. Le passage au cours ne confirme aucune relève."
+    "reason": "La fiche de Kako précise que la relève dépend du sacrifice de Sarahell. Sa participation au cours ne vaut pas accomplissement de la malédiction. Aucun transfert de Kako auprès de Camilla n’est établi. Le déclenchement de la malédiction de Sarahell exigerait son sacrifice. Le passage au cours ne confirme aucune relève. La consigne de regagner sa chambre ne donne pas accès à la résidence surveillée de Camilla."
   },
   {
     "people": "kanjidol",
@@ -603,25 +603,25 @@
     "people": "kanzai saccho-kobayakawa saiyu",
     "kind": "hint",
     "location": "tier-1-vvip-prison-beyond",
-    "refs": "412.2",
+    "refs": "412.2 409.0",
     "zone": "N1 · côté des gardes de la cellule de Beyond",
-    "reason": "Le poste est surveillé en continu. Kanzai et Saiyu refusent de laisser le juge seul avec Beyond. Saccho a proposé une rotation. Le service reste assuré, mais aucune liste de relève ne fixe la présence individuelle à la sortie. La fiche des Zodiaques confirme l’équipe de surveillance du N1, sans calendrier de garde individuel."
+    "reason": "Le poste est surveillé en continu. Kanzai et Saiyu refusent de laisser le juge seul avec Beyond. Saccho a proposé une rotation. Le service reste assuré, mais aucune liste de relève ne fixe la présence individuelle à la sortie. La fiche des Zodiaques confirme l’équipe de surveillance du N1, sans calendrier de garde individuel. L’ordre adressé aux passagers ne précise pas les relèves de la garde de Beyond ni le sort des visites judiciaires."
   },
   {
     "people": "katrono-hui-guo-rou tang-zhao-li-hui-guo-rou",
     "kind": "hint",
     "location": "tier-1-queens-living-quarters",
-    "refs": "419.3",
+    "refs": "419.3 409.0",
     "zone": "N1 · quartiers des reines",
-    "reason": "La carte donne un secteur de résidence. Le verrouillage limite les déplacements ultérieurs sans prouver un retour au domicile."
+    "reason": "La carte donne un secteur de résidence. Le verrouillage limite les déplacements ultérieurs sans prouver un retour au domicile. Au N1, les passagers doivent regagner leurs quartiers pour l’enquête. Le secteur de résidence de la reine est donc privilégié, sans constat de retour."
   },
   {
     "people": "koroabde",
     "kind": "hint",
     "location": "tier-1",
-    "refs": "381.2 382.4 419.3",
+    "refs": "381.2 382.4 419.3 415.8",
     "zone": "N1 · ancienne affectation en 1008",
-    "reason": "Garde de Tang Zhao Li, Koroabde parle à Rihan dans la suite de Salé-Salé au ch. 381. La mort du prince rend cette affectation caduque. Aucun retour auprès de la reine n’est montré."
+    "reason": "Garde de Tang Zhao Li, Koroabde parle à Rihan dans la suite de Salé-Salé au ch. 381. La mort du prince rend cette affectation caduque. Aucun retour auprès de la reine n’est montré. Les scellés annoncés pour les princes absents rendent incertain tout accès à l’ancienne suite. Le lieu de relève reste inconnu."
   },
   {
     "people": "keeney",
@@ -635,9 +635,9 @@
     "people": "keni-wang",
     "kind": "history",
     "location": "tier-5-cha-r-family-office",
-    "refs": "405.3 406.0 398.1",
+    "refs": "405.3 406.0 398.1 409.0",
     "zone": "N5 · bureau des Cha-R, porte de service",
-    "reason": "La fiche des Cha-R situe la réunion dans leur bureau près de l’hélice. Ken’i regarde Tajao ouvrir la porte. Seul Tajao accompagne les trois membres de la Brigade dans l’escalier."
+    "reason": "La fiche des Cha-R situe la réunion dans leur bureau près de l’hélice. Ken’i regarde Tajao ouvrir la porte. Seul Tajao accompagne les trois membres de la Brigade dans l’escalier. Au N5, les consignes relèvent de la police militaire et des chefs locaux. Aucun retour général en cabine n’est ordonné."
   },
   {
     "people": "kurton",
@@ -651,9 +651,9 @@
     "people": "lisamsetta meshush",
     "kind": "hint",
     "location": "tier-1",
-    "refs": "389.4 373.2 416.0",
+    "refs": "389.4 373.2 416.0 409.0",
     "zone": "N1 · 1002 ou service de détention VIP",
-    "reason": "La détention de Camilla sépare son ancienne suite de son lieu de garde. Les gardes ne l’accompagnent pas nécessairement. Le couloir VVIP est à environ 152 m du seuil de la 1002, en passant par le poste princier. Les deux lieux de service restent distincts."
+    "reason": "La détention de Camilla sépare son ancienne suite de son lieu de garde. Les gardes ne l’accompagnent pas nécessairement. Le couloir VVIP est à environ 152 m du seuil de la 1002, en passant par le poste princier. Les deux lieux de service restent distincts. La consigne de regagner sa chambre ne donne pas accès à la résidence surveillée de Camilla."
   },
   {
     "people": "lizlura roccoli yuri",
@@ -667,17 +667,17 @@
     "people": "mushaho",
     "kind": "hint",
     "location": "tier-1",
-    "refs": "371.0 382.4 383.5",
+    "refs": "371.0 382.4 383.5 415.8",
     "zone": "N1 · service royal ou quartiers des reines",
-    "reason": "La scène ancienne et le décès du prince servi ou protégé par le camp rendent une réaffectation plausible."
+    "reason": "La scène ancienne et le décès du prince servi ou protégé par le camp rendent une réaffectation plausible. Les scellés annoncés pour les princes absents rendent incertain tout accès à l’ancienne suite. Le lieu de relève reste inconnu."
   },
   {
     "people": "loberry",
     "kind": "history",
     "location": "tier-1-royal-residential-sector-room-1014",
-    "refs": "371.0 370.1 372.0",
+    "refs": "371.0 370.1 372.0 409.0",
     "zone": "1014 · arrestation après la mort de Barrigen",
-    "reason": "Au ch. 371, Sakata et Hashito font arrêter Loberry. Sa manipulation explique pourquoi elle voyait la marionnette. Ni sa destination sous escorte ni un retour au service de Kacho ne sont établis."
+    "reason": "Au ch. 371, Sakata et Hashito font arrêter Loberry. Sa manipulation explique pourquoi elle voyait la marionnette. Ni sa destination sous escorte ni un retour au service de Kacho ne sont établis. La consigne de retour au N1 ne vaut pas ordre de libération des personnes emmenées sous escorte."
   },
   {
     "people": "luini",
@@ -699,17 +699,17 @@
     "people": "machi-komacine",
     "kind": null,
     "location": null,
-    "refs": "380.10 380.7 419.3",
+    "refs": "380.10 380.7 419.3 409.0",
     "zone": "N5 · pont supérieur des cabines standard",
-    "reason": "La fiche de la Brigade situe Machi seule sur le pont supérieur des cabines standard au J4. Les recherches des autres groupes ne prouvent aucun déplacement commun depuis."
+    "reason": "La fiche de la Brigade situe Machi seule sur le pont supérieur des cabines standard au J4. Les recherches des autres groupes ne prouvent aucun déplacement commun depuis. L’annonce du N5 renvoie aux autorités locales sans imposer de retour au dernier lieu où Machi a été vue."
   },
   {
     "people": "maizan",
     "kind": "history",
     "location": "tier-2-heilly-secret-hideout",
-    "refs": "393.3 394.0 394.1 398.0 398.2 399.1 410.1",
+    "refs": "393.3 394.0 394.1 398.0 398.2 399.1 410.1 409.0",
     "zone": "Repaire des Heil-Ly · arrivée déduite après la 3101",
-    "reason": "Maizan disparaît en entrant par la porte. Les essais suivants distinguent ce sens de passage du retour par la même porte et du passage par le mur. Le trajet de Tassi puis celui de Hinrigh permettent de déduire une arrivée au repaire. Dernier point vu au seuil de la 3101. Aucun indice sur la suite du trajet ou sur sa survie.",
+    "reason": "Maizan disparaît en entrant par la porte. Les essais suivants distinguent ce sens de passage du retour par la même porte et du passage par le mur. Le trajet de Tassi puis celui de Hinrigh permettent de déduire une arrivée au repaire. Dernier point vu au seuil de la 3101. Aucun indice sur la suite du trajet ou sur sa survie. Les annonces de plusieurs niveaux sont audibles dans la cache. La fermeture de la cloison situe le repaire entre N2 et N3 sans imposer à ses occupants de rejoindre une cabine.",
     "historicalEvidence": "deduction"
   },
   {
@@ -740,9 +740,9 @@
     "people": "mizuri",
     "kind": "hint",
     "location": "tier-3",
-    "refs": "380.14 380.13",
+    "refs": "380.14 380.13 409.0",
     "zone": "N3 · patrouille après la terrasse",
-    "reason": "Mizuri vérifie les titres des Zoldyck. Les militaires se retirent lorsque les Zodiaques interviennent. La découverte de Fugetsu ne prouve pas que le caporal entre dans la salle d’interrogatoire."
+    "reason": "Mizuri vérifie les titres des Zoldyck. Les militaires se retirent lorsque les Zodiaques interviennent. La découverte de Fugetsu ne prouve pas que le caporal entre dans la salle d’interrogatoire. Les soldats chargés de faire appliquer les ordres au N3 ne sont pas immobilisés avec les passagers."
   },
   {
     "people": "momolly otocin",
@@ -750,7 +750,7 @@
     "location": "tier-3",
     "refs": "407.0 409.0",
     "zone": "N3 · périmètre de sécurité du cortège",
-    "reason": "À 13 h, Momolly et Otocin discutent de Borksen au N3. Un supérieur leur ordonne de reprendre leurs distances. La fin du service et leur poste après 14 h 15 restent inconnus."
+    "reason": "À 13 h, Momolly et Otocin discutent de Borksen au N3. Un supérieur leur ordonne de reprendre leurs distances. La fin du service et leur poste après 14 h 15 restent inconnus. Les soldats chargés de faire appliquer les ordres au N3 ne sont pas immobilisés avec les passagers."
   },
   {
     "people": "prince-momoze",
@@ -812,9 +812,9 @@
     "people": "nikoraurusu",
     "kind": "hint",
     "location": "tier-1",
-    "refs": "404.3 406.2 407.0 413.0 417.2 413.1 414.2",
+    "refs": "404.3 406.2 407.0 413.0 417.2 413.1 414.2 409.0 415.8",
     "zone": "N1 · cortège jusqu’au seuil des quartiers du roi",
-    "reason": "Les gardes personnels portent le cercueil dans l’escalier. Les prêtres prennent le relais à la porte du roi avant 13 h 45. La liste des porteurs à cet instant et le retour de chacun en 1009 restent inconnus. Le placement de Balsamilco ne s’étend pas à son entourage. Le tir en 1009 mobilise l’aura de partisans marqués. La marque ne permet pas de reconnaître chaque porteur du cercueil parmi eux. À 14 h 10, Yushohi ne détecte plus qu’une personne à l’intérieur. Environ 93 m relient le seuil royal à la 1009 sur le plan. Le délai autorise un retour avant 14 h 10, sans identifier les personnes qui l’ont effectué."
+    "reason": "Les gardes personnels portent le cercueil dans l’escalier. Les prêtres prennent le relais à la porte du roi avant 13 h 45. La liste des porteurs à cet instant et le retour de chacun en 1009 restent inconnus. Le placement de Balsamilco ne s’étend pas à son entourage. Le tir en 1009 mobilise l’aura de partisans marqués. La marque ne permet pas de reconnaître chaque porteur du cercueil parmi eux. À 14 h 10, Yushohi ne détecte plus qu’une personne à l’intérieur. Environ 93 m relient le seuil royal à la 1009 sur le plan. Le délai autorise un retour avant 14 h 10, sans identifier les personnes qui l’ont effectué. La consigne générale de retour ne rouvre pas la 1009 après l’assaut. Les suites des princes absents sont visées par les scellés."
   },
   {
     "people": "queen-oito oito-nephew-fake-woble",
@@ -828,9 +828,9 @@
     "people": "onior-longbao brocco-li",
     "kind": "hint",
     "location": "tier-2-ministry-of-justice",
-    "refs": "417.4 419.3 410.2",
+    "refs": "417.4 419.3 410.2 409.0",
     "zone": "Sous escorte vers le ministère · arrivée incertaine",
-    "reason": "Hunterpedia, ch. 417, montre les deux chefs pris en charge par l’armée. Leur escorte vers la Justice peut précéder ou suivre la sortie sur le pont. Le marqueur indique la destination possible, sans attester le franchissement des passerelles. La passerelle d’Onior et la liaison du bureau Cha-R vers Brocco sont deux accès distincts. Aucune de ces voies n’est identifiée comme trajet de l’escorte. Sur le plan, la voie B relie le couloir VVIP au palier du N2 en environ 320 m, avant les 94 m vers la Justice. Le lieu de prise en charge et l’accès à une liaison privée ne sont pas connus."
+    "reason": "Hunterpedia, ch. 417, montre les deux chefs pris en charge par l’armée. Leur escorte vers la Justice peut précéder ou suivre la sortie sur le pont. Le marqueur indique la destination possible, sans attester le franchissement des passerelles. La passerelle d’Onior et la liaison du bureau Cha-R vers Brocco sont deux accès distincts. Aucune de ces voies n’est identifiée comme trajet de l’escorte. Sur le plan, la voie B relie le couloir VVIP au palier du N2 en environ 320 m, avant les 94 m vers la Justice. Le lieu de prise en charge et l’accès à une liaison privée ne sont pas connus. Le transfert militaire relève d’un ordre particulier. La consigne générale de retour en chambre au N2 ne l’annule pas et ne garantit pas son arrivée."
   },
   {
     "people": "orau",
@@ -852,17 +852,17 @@
     "people": "peuckert",
     "kind": "history",
     "location": "tier-1",
-    "refs": "402.0 389.2",
+    "refs": "402.0 389.2 409.0",
     "zone": "N1 · tournée de Fugetsu",
-    "reason": "Au ch. 402, Peuckert escorte Fugetsu et Kaiser pour la remise des lettres. Le déplacement ultérieur de Steiner au tribunal ne permet pas de suivre son collègue. Son détachement auprès du ministère ne prouve pas un retour au N2 après la tournée."
+    "reason": "Au ch. 402, Peuckert escorte Fugetsu et Kaiser pour la remise des lettres. Le déplacement ultérieur de Steiner au tribunal ne permet pas de suivre son collègue. Son détachement auprès du ministère ne prouve pas un retour au N2 après la tournée. Au N2, les passagers doivent rejoindre leurs chambres et laisser les portes ouvertes. L’ordre ne localise que ceux dont le logement et le retour sont établis."
   },
   {
     "people": "steiner",
     "kind": "hint",
     "location": "tier-2-ministry-of-justice",
-    "refs": "402.0 403.0 410.2",
+    "refs": "402.0 403.0 410.2 409.0",
     "zone": "N2 · parquet et tribunal de la Justice",
-    "reason": "Après l’escorte de Fugetsu au N1, Steiner marche avec Kaiser dans le secteur judiciaire au ch. 403. Sa mission permet d’autres déplacements. Il n’est pas identifié à l’accueil de Benjamin. Le détachement auprès des enquêteurs du ministère est temporaire."
+    "reason": "Après l’escorte de Fugetsu au N1, Steiner marche avec Kaiser dans le secteur judiciaire au ch. 403. Sa mission permet d’autres déplacements. Il n’est pas identifié à l’accueil de Benjamin. Le détachement auprès des enquêteurs du ministère est temporaire. L’annonce aux passagers du N2 ne précise pas le régime des agents de la Justice en service."
   },
   {
     "people": "rihan",
@@ -900,9 +900,9 @@
     "people": "sanbica-norton tokarine",
     "kind": "hint",
     "location": "tier-3-residential-first-class",
-    "refs": "359.0 380.5",
+    "refs": "359.0 380.5 409.0",
     "zone": "N3 · cabine de première classe au départ",
-    "reason": "Le ch. 359 situe les deux Hunters en réunion dans une cabine de première classe. Leur profession et le poste de Cheadle ne suffisent pas à les affecter à l’hôpital. La cabine reste une piste ancienne, sans permanence établie. La réunion avec les Zodiaques au départ ne vaut pas affectation à la clinique centrale."
+    "reason": "Le ch. 359 situe les deux Hunters en réunion dans une cabine de première classe. Leur profession et le poste de Cheadle ne suffisent pas à les affecter à l’hôpital. La cabine reste une piste ancienne, sans permanence établie. La réunion avec les Zodiaques au départ ne vaut pas affectation à la clinique centrale. L’arrêt contre le mur vise les passagers du N3. Aucune instruction individuelle ne confirme le maintien du personnel à son ancien poste."
   },
   {
     "people": "sandra vincent",
@@ -932,17 +932,17 @@
     "people": "sayird",
     "kind": null,
     "location": null,
-    "refs": "361.0",
+    "refs": "361.0 409.0",
     "zone": "1014 · départ sous escorte",
-    "reason": "L’armée royale emmène Sayird après la neutralisation par Kurapika au ch. 361. Le lieu de détention n’est pas indiqué. Aucune reprise de service auprès d’Oito n’est établie. L’utilisation ultérieure de Little Eye par le biais de la chaîne de Kurapika ne nécessite pas la présence de Sayird."
+    "reason": "L’armée royale emmène Sayird après la neutralisation par Kurapika au ch. 361. Le lieu de détention n’est pas indiqué. Aucune reprise de service auprès d’Oito n’est établie. L’utilisation ultérieure de Little Eye par le biais de la chaîne de Kurapika ne nécessite pas la présence de Sayird. La consigne de retour au N1 ne vaut pas ordre de libération des personnes emmenées sous escorte."
   },
   {
     "people": "scairt",
     "kind": "hint",
-    "location": "tier-1-royal-residential-sector-room-1007",
-    "refs": "362.0 414.0",
-    "zone": "N1 · secteur 1007 possible",
-    "reason": "L’attaque contre la garde remet en cause le poste initial. Le sort individuel reste à vérifier."
+    "location": "tier-1-royal-residential-sector",
+    "refs": "362.0 414.0 415.7 415.8",
+    "zone": "N1 · secteur de la 1007, accès intérieur incertain",
+    "reason": "L’attaque contre la garde remet en cause le poste initial. Le sort individuel reste à vérifier. Les soldats annoncent en 1011 la mise sous scellés des suites des princes absents. Luzurus manque à l’appel. La fermeture effective de la 1007 n’est pas datée et la garde peut se tenir au seuil."
   },
   {
     "people": "seiko-hui-guo-rou",
@@ -956,9 +956,9 @@
     "people": "shedule yuhirai",
     "kind": "hint",
     "location": "tier-1",
-    "refs": "404.3 406.2 407.0 413.0 417.2 413.1 414.2",
+    "refs": "404.3 406.2 407.0 413.0 417.2 413.1 414.2 409.0 415.8",
     "zone": "N1 · cortège jusqu’au seuil des quartiers du roi",
-    "reason": "Les gardes personnels portent le cercueil dans l’escalier. Les prêtres prennent le relais à la porte du roi avant 13 h 45. La liste des porteurs à cet instant et le retour de chacun en 1009 restent inconnus. Le placement de Balsamilco ne s’étend pas à son entourage. Le tir en 1009 mobilise l’aura de partisans marqués. La marque ne permet pas de reconnaître chaque porteur du cercueil parmi eux. À 14 h 10, Yushohi ne détecte plus qu’une personne à l’intérieur. Environ 93 m relient le seuil royal à la 1009 sur le plan. Le délai autorise un retour avant 14 h 10, sans identifier les personnes qui l’ont effectué."
+    "reason": "Les gardes personnels portent le cercueil dans l’escalier. Les prêtres prennent le relais à la porte du roi avant 13 h 45. La liste des porteurs à cet instant et le retour de chacun en 1009 restent inconnus. Le placement de Balsamilco ne s’étend pas à son entourage. Le tir en 1009 mobilise l’aura de partisans marqués. La marque ne permet pas de reconnaître chaque porteur du cercueil parmi eux. À 14 h 10, Yushohi ne détecte plus qu’une personne à l’intérieur. Environ 93 m relient le seuil royal à la 1009 sur le plan. Le délai autorise un retour avant 14 h 10, sans identifier les personnes qui l’ont effectué. La consigne générale de retour ne rouvre pas la 1009 après l’assaut. Les suites des princes absents sont visées par les scellés."
   },
   {
     "people": "shikaku",
@@ -980,33 +980,33 @@
     "people": "silent-majority-user",
     "kind": null,
     "location": null,
-    "refs": "370.1 371.0 376.4 411.4",
+    "refs": "370.1 371.0 376.4 411.4 409.0",
     "zone": "1014 · intervention à distance possible",
-    "reason": "Kurapika envisage une commande à distance guidée visuellement. La marionnette vue par Loberry et l’inquiétude de Naipei au J12 ne désignent ni le corps ni la position de l’utilisateur. Le plan des suites ne permet pas de choisir entre un opérateur dans la salle et une commande extérieure. Silent Majority limite la cible à dix personnes à portée. Les onze secondes de l’attaque simultanée mesurent la durée de l’effet, sans donner de rayon ni identifier l’opérateur parmi les élèves."
+    "reason": "Kurapika envisage une commande à distance guidée visuellement. La marionnette vue par Loberry et l’inquiétude de Naipei au J12 ne désignent ni le corps ni la position de l’utilisateur. Le plan des suites ne permet pas de choisir entre un opérateur dans la salle et une commande extérieure. Silent Majority limite la cible à dix personnes à portée. Les onze secondes de l’attaque simultanée mesurent la durée de l’effet, sans donner de rayon ni identifier l’opérateur parmi les élèves. Aucun ordre nominatif, contrôle physique ou transfert sous escorte ne donne de point de départ pour ce corps."
   },
   {
     "people": "slakka",
     "kind": "history",
     "location": "tier-1-royal-residential-sector-room-1014",
-    "refs": "412.0 411.4",
+    "refs": "412.0 411.4 409.0 415.8",
     "zone": "1014 · sortie imposée après l’appel à Duazul",
-    "reason": "Slakka est écarté du cours après avoir contacté sa reine. Sa double affiliation ne permet de choisir ni la suite de Zhang Lei ni les quartiers de Duazul. La 1014 est un lieu quitté. Environ 72 m séparent la 1014 de la 1003 et 159 m du couloir des reines. Les deux trajets tiennent dans la matinée."
+    "reason": "Slakka est écarté du cours après avoir contacté sa reine. Sa double affiliation ne permet de choisir ni la suite de Zhang Lei ni les quartiers de Duazul. La 1014 est un lieu quitté. Environ 72 m séparent la 1014 de la 1003 et 159 m du couloir des reines. Les deux trajets tiennent dans la matinée. La consigne de retour ne tranche pas entre ses deux affectations, et la 1003 risque la mise sous scellés."
   },
   {
     "people": "tenftory",
     "kind": "hint",
-    "location": "tier-1-royal-residential-sector-room-1014",
-    "refs": "411.4 412.0 415.3",
-    "zone": "1014 · maintien au cours après la déclaration de Kurapika",
-    "reason": "Tenftory reste dans la salle malgré la contestation de Slakka. Sa recommandation à Zhang Lei de ne plus y envoyer de gardes ne le ramène pas lui-même en 1003. La fin de son service reste ouverte. Les 72 m entre les deux portes permettent un retour avant 14 h 15, sans prouver une entrée en 1003 ni une présence aux côtés de Zhang Lei."
+    "location": "tier-1-royal-residential-sector",
+    "refs": "411.4 412.0 415.3 409.0 415.8",
+    "zone": "N1 · entre le lieu du cours et le poste de Zhang Lei",
+    "reason": "Tenftory reste dans la salle malgré la contestation de Slakka. Sa recommandation à Zhang Lei de ne plus y envoyer de gardes ne le ramène pas lui-même en 1003. La fin de son service reste ouverte. Les 72 m entre les deux portes permettent un retour avant 14 h 15, sans prouver une entrée en 1003 ni une présence aux côtés de Zhang Lei. Le cours est suspendu. L’ordre de rentrer ne désigne pas la 1014 comme résidence. La 1003, dont le prince est absent, est à son tour susceptible d’être fermée."
   },
   {
     "people": "souffle terebellum",
     "kind": "hint",
     "location": "tier-2-heilly-secret-hideout",
-    "refs": "399.0 400.0 399.1",
-    "zone": "N2 · repaire Heil-Ly possible",
-    "reason": "Le repaire est un point de retour possible. L’activité du groupe et ses passages de Nen empêchent d’y fixer chacun de ses membres. Sweet Home impose un contact à Terebellum lors du transfert de dégâts. La confrontation situe le duo au repaire à cet instant uniquement."
+    "refs": "399.0 400.0 399.1 409.0",
+    "zone": "Entre N2 et N3 · repaire Heil-Ly possible",
+    "reason": "Le repaire est un point de retour possible. L’activité du groupe et ses passages de Nen empêchent d’y fixer chacun de ses membres. Sweet Home impose un contact à Terebellum lors du transfert de dégâts. La confrontation situe le duo au repaire à cet instant uniquement. Les annonces de plusieurs niveaux sont audibles dans la cache. La fermeture de la cloison situe le repaire entre N2 et N3 sans imposer à ses occupants de rejoindre une cabine."
   },
   {
     "people": "sumidori",
@@ -1019,10 +1019,10 @@
   {
     "people": "swinko-swinko-hui-guo-rou",
     "kind": "hint",
-    "location": "tier-1",
-    "refs": "366.14 382.4 383.5",
-    "zone": "N1 · service royal ou quartiers des reines",
-    "reason": "La scène ancienne et le décès du prince servi ou protégé par le camp rendent une réaffectation plausible."
+    "location": "tier-1-queens-living-quarters",
+    "refs": "366.14 382.4 383.5 409.0",
+    "zone": "N1 · résidence des reines, chambre indéterminée",
+    "reason": "Après le décès de Salé-Salé, aucun service en 1008 ne peut être présumé. Au N1, les passagers doivent regagner leurs quartiers pour l’enquête. Le secteur de résidence de la reine est donc privilégié, sans constat de retour."
   },
   {
     "people": "tagenpaku",
@@ -1038,24 +1038,24 @@
     "location": "tier-2-heilly-secret-hideout",
     "refs": "394.1 394.0 398.2 399.0 400.0 409.0",
     "zone": "Laverie des Heil-Ly · dernière position déduite du corps",
-    "reason": "La fiche de Tassi nomme la laverie où Terebellum dépose son corps sur une table. Hinrigh y laisse ensuite un émetteur. Le rapprochement avec le repaire entre N2 et N3 reste une déduction. Aucun dépôt ultérieur n’est connu.",
+    "reason": "La fiche de Tassi nomme la laverie où Terebellum dépose son corps sur une table. Hinrigh y laisse ensuite un émetteur. Le rapprochement avec le repaire entre N2 et N3 reste une déduction. Aucun dépôt ultérieur n’est connu. Le son de la cloison situe la pièce du jeu. Il ne prouve aucun transfert de la dépouille depuis la laverie.",
     "historicalEvidence": "deduction"
   },
   {
     "people": "tserriednich-tattoo-artist",
     "kind": "hint",
-    "location": "tier-1",
+    "location": "tier-1-royal-residential-sector-room-1004",
     "refs": "416.3 418.2",
-    "zone": "N1 · dernière piste en 1004",
-    "reason": "Les fiches de Borksen et Tserriednich documentent l’ancien lien avec les Heil-Ly. Elles ne prouvent aucun retour au repaire. Le catalogue le situe en 1004 pendant l’irruption, sans rôle établi à la veillée."
+    "zone": "N1 · 1004 sous contrôle militaire",
+    "reason": "Les fiches de Borksen et Tserriednich documentent l’ancien lien avec les Heil-Ly. Elles ne prouvent aucun retour au repaire. Le catalogue le situe en 1004 pendant l’irruption, sans rôle établi à la veillée. Après la fouille, les soldats autorisent les mouvements internes et exigent une déclaration avant toute sortie. Le contrôle de la liste favorise le maintien en 1004, sans identifier le tatoueur parmi les personnes contrôlées."
   },
   {
     "people": "theater-venue-announcer",
     "kind": null,
     "location": null,
-    "refs": "",
+    "refs": "409.0",
     "zone": "Tour Céleste · embarquement inconnu",
-    "reason": "Les ch. 351 et 355 situent la présentation du combat de Hisoka et Chrollo à la Tour Céleste. Aucun lien établi avec le cinéma du N3 ou avec l’annonceur de Kakin du ch. 359. La fiche du navire distingue aussi l’auditorium du N2, où un autre présentateur décrit le voyage. Les techniques de combat et de substitution observées à la Tour ne relient pas cette voix au navire."
+    "reason": "Les ch. 351 et 355 situent la présentation du combat de Hisoka et Chrollo à la Tour Céleste. Aucun lien établi avec le cinéma du N3 ou avec l’annonceur de Kakin du ch. 359. La fiche du navire distingue aussi l’auditorium du N2, où un autre présentateur décrit le voyage. Les techniques de combat et de substitution observées à la Tour ne relient pas cette voix au navire. Aucun ordre nominatif, contrôle physique ou transfert sous escorte ne donne de point de départ pour ce corps."
   },
   {
     "people": "prince-tubeppa prince-tyson",
@@ -1077,17 +1077,17 @@
     "people": "vict",
     "kind": null,
     "location": null,
-    "refs": "403.0 404.1 413.3",
+    "refs": "403.0 404.1 413.3 409.0",
     "zone": "N2 · couloir de la Justice",
-    "reason": "Vict apparaît derrière Balsamilco et communique par signes au ch. 403. Les explications ultérieures sur la possession et les souvenirs de Benjamin ne constituent pas une nouvelle apparition physique. La flèche peut traverser les murs. Son effet ne suppose pas que Vict soit entré dans la pièce du tireur."
+    "reason": "Vict apparaît derrière Balsamilco et communique par signes au ch. 403. Les explications ultérieures sur la possession et les souvenirs de Benjamin ne constituent pas une nouvelle apparition physique. La flèche peut traverser les murs. Son effet ne suppose pas que Vict soit entré dans la pièce du tireur. Au N2, les passagers doivent rejoindre leurs chambres et laisser les portes ouvertes. L’ordre ne localise que ceux dont le logement et le retour sont établis."
   },
   {
     "people": "prince-woble",
     "kind": null,
     "location": null,
-    "refs": "412.1 414.3 415.10 417.4",
+    "refs": "412.1 414.3 415.10 417.4 409.0",
     "zone": "Lieu inconnu après le rituel et la substitution",
-    "reason": "La fiche de Woble distingue le dépôt de sang dans l’urne, antérieur à la substitution, du départ de la sœur d’Oito avec la véritable princesse. Le bébé de la 1014 est le neveu d’Oito. La recherche de Piyon ne confirme ni la terre ferme ni le navire. L’affectation des gardes de la 1014 concerne le bébé présenté à bord. La chaîne de divination vérifie le récit d’Oito. Elle ne suit pas la princesse à distance. Le rituel de l’urne est antérieur à la substitution."
+    "reason": "La fiche de Woble distingue le dépôt de sang dans l’urne, antérieur à la substitution, du départ de la sœur d’Oito avec la véritable princesse. Le bébé de la 1014 est le neveu d’Oito. La recherche de Piyon ne confirme ni la terre ferme ni le navire. L’affectation des gardes de la 1014 concerne le bébé présenté à bord. La chaîne de divination vérifie le récit d’Oito. Elle ne suit pas la princesse à distance. Le rituel de l’urne est antérieur à la substitution. Aucun ordre nominatif, contrôle physique ou transfert sous escorte ne donne de point de départ pour ce corps."
   },
   {
     "people": "wolfe",
@@ -1109,9 +1109,9 @@
     "people": "worio-bay",
     "kind": "hint",
     "location": "tier-2-ministry-of-justice",
-    "refs": "403.0 410.2 413.1",
+    "refs": "403.0 410.2 413.1 409.0",
     "zone": "Justice · logement E-6",
-    "reason": "Au ch. 403, Steiner signale Worio en observation dans ses quartiers, E-6. Kaiser l’y interroge. Le rattachement au secteur judiciaire reste une hypothèse et la durée de l’observation est inconnue. La plume signale le lien avec Halkenburg. Elle ne démontre pas une présence en 1009 lors du nouveau tir."
+    "reason": "Au ch. 403, Steiner signale Worio en observation dans ses quartiers, E-6. Kaiser l’y interroge. Le rattachement au secteur judiciaire reste une hypothèse et la durée de l’observation est inconnue. La plume signale le lien avec Halkenburg. Elle ne démontre pas une présence en 1009 lors du nouveau tir. Au N2, les passagers doivent rejoindre leurs chambres et laisser les portes ouvertes. L’ordre ne localise que ceux dont le logement et le retour sont établis."
   },
   {
     "people": "yushohi",
@@ -1141,25 +1141,25 @@
     "people": "gantai tamazo",
     "kind": "history",
     "location": "tier-1-banquet-hall",
-    "refs": "383.0 382.5",
+    "refs": "383.0 382.5 409.0",
     "zone": "N1 · scène du banquet, juste avant le solo de Melody",
-    "reason": "Leurs deux biographies confirment la présentation des artistes, puis leur intervention après le piano de Keeney, au moment d’introduire Melody. Le repère du solo est plus tardif que l’ouverture de 20 h. Il ne prouve aucune affectation au J12."
+    "reason": "Leurs deux biographies confirment la présentation des artistes, puis leur intervention après le piano de Keeney, au moment d’introduire Melody. Le repère du solo est plus tardif que l’ouverture de 20 h. Il ne prouve aucune affectation au J12. L’ordre de regagner ses quartiers ne désigne pas la salle de spectacle comme lieu de rassemblement."
   },
   {
     "people": "misha-hao",
     "kind": null,
     "location": null,
-    "refs": "391.0 392.0 406.1",
+    "refs": "391.0 392.0 406.1 409.0",
     "zone": "N3 · manifestation post mortem",
-    "reason": "La fiche de Misha précise que la silhouette qui emporte Padaille est une manifestation du Nen de la défunte. Elle ne renseigne ni sur son corps ni sur son lieu d’inhumation. Le bureau Xi-Yu du N4 est une base de la famille, sans lien établi avec la dépouille. La Vie en rose disparaît après la prise en charge du corps de la victime. Elle ne révèle aucun point de départ physique de Misha."
+    "reason": "La fiche de Misha précise que la silhouette qui emporte Padaille est une manifestation du Nen de la défunte. Elle ne renseigne ni sur son corps ni sur son lieu d’inhumation. Le bureau Xi-Yu du N4 est une base de la famille, sans lien établi avec la dépouille. La Vie en rose disparaît après la prise en charge du corps de la victime. Elle ne révèle aucun point de départ physique de Misha. Aucun ordre nominatif, contrôle physique ou transfert sous escorte ne donne de point de départ pour ce corps."
   },
   {
     "people": "unma-hui-guo-rou",
     "kind": "hint",
     "location": "tier-1-queens-living-quarters-room-01",
-    "refs": "419.3",
+    "refs": "419.3 409.0",
     "zone": "N1 · chambre 01 de la première reine",
-    "reason": "La fiche du navire identifie la chambre d’Unma au ch. 403. La résidence est connue, sa présence au verrouillage ne l’est pas. Les souvenirs de Benjamin ne la localisent pas."
+    "reason": "La fiche du navire identifie la chambre d’Unma au ch. 403. La résidence est connue, sa présence au verrouillage ne l’est pas. Les souvenirs de Benjamin ne la localisent pas. Au N1, les passagers doivent regagner leurs quartiers pour l’enquête. Le secteur de résidence de la reine est donc privilégié, sans constat de retour."
   },
   {
     "people": "umanma",
@@ -1173,17 +1173,17 @@
     "people": "nobunaga-hazama",
     "kind": null,
     "location": null,
-    "refs": "406.0 405.3",
+    "refs": "406.0 405.3 409.0",
     "zone": "Escalier technique N4–N5 · demi-tour",
-    "reason": "Nobunaga fait demi-tour après avoir évoqué les sous-traitants de la station. Il confie la suite à Phinks et Feitan. Aucun retour au bureau des Cha-R ni accès au repaire n’est établi. Le plan relie le bureau Cha-R à l’accès technique du N5 en environ 98 m. Cette variante ne mesure ni le conduit secret ni la montée vers le N2."
+    "reason": "Nobunaga fait demi-tour après avoir évoqué les sous-traitants de la station. Il confie la suite à Phinks et Feitan. Aucun retour au bureau des Cha-R ni accès au repaire n’est établi. Le plan relie le bureau Cha-R à l’accès technique du N5 en environ 98 m. Cette variante ne mesure ni le conduit secret ni la montée vers le N2. La fermeture annoncée au N4 ne précise pas le sort de l’escalier technique. On ne peut en déduire ni blocage à son entrée ni passage réussi."
   },
   {
     "people": "tajao",
     "kind": null,
     "location": null,
-    "refs": "406.0 405.3",
+    "refs": "406.0 405.3 409.0",
     "zone": "Escalier technique N4–N5 · guide de la Brigade",
-    "reason": "Tajao explique le circuit des déchets pendant la montée. Sa fonction de guide ne dit pas s’il suit le demi-tour de Nobunaga ou poursuit avec les deux autres. Le plan relie le bureau Cha-R à l’accès technique du N5 en environ 98 m. Cette variante ne mesure ni le conduit secret ni la montée vers le N2."
+    "reason": "Tajao explique le circuit des déchets pendant la montée. Sa fonction de guide ne dit pas s’il suit le demi-tour de Nobunaga ou poursuit avec les deux autres. Le plan relie le bureau Cha-R à l’accès technique du N5 en environ 98 m. Cette variante ne mesure ni le conduit secret ni la montée vers le N2. La fermeture annoncée au N4 ne précise pas le sort de l’escalier technique. On ne peut en déduire ni blocage à son entrée ni passage réussi."
   },
   {
     "people": "morena-prudo",
@@ -1191,7 +1191,7 @@
     "location": "tier-2-heilly-secret-hideout",
     "refs": "399.1 409.1 409.0 410.0",
     "zone": "Entre N2 et N3 · repaire, table de négociation",
-    "reason": "LSDF impose sa présence au repaire lors de l’expulsion des intrus, plus de 3 h 54 avant la sortie dans le scénario. Le baiser puis le jeu avec Borksen donnent un repère plus récent. La surveillance à distance par Contagion ne garantit pas que Morena reste ensuite au même endroit."
+    "reason": "LSDF impose sa présence au repaire lors de l’expulsion des intrus, plus de 3 h 54 avant la sortie dans le scénario. Le baiser puis le jeu avec Borksen donnent un repère plus récent. La surveillance à distance par Contagion ne garantit pas que Morena reste ensuite au même endroit. Les annonces de plusieurs niveaux sont audibles dans la cache. La fermeture de la cloison situe le repaire entre N2 et N3 sans imposer à ses occupants de rejoindre une cabine."
   },
   {
     "people": "yokotani",
@@ -1199,7 +1199,7 @@
     "location": "tier-2-heilly-secret-hideout",
     "refs": "399.1 408.0 409.0 410.0 410.1",
     "zone": "Entre N2 et N3 · repaire, près de la table au dernier contact",
-    "reason": "LSDF exige la présence de Morena et l’identification de Yokotani aux intrus. Les gardes conjurés traversent le seuil sans être transportés. L’expulsion vers la 3101 ne déplace donc pas Yokotani. Sa présence au jeu est plus récente, sans nouvelle activation attestée."
+    "reason": "LSDF exige la présence de Morena et l’identification de Yokotani aux intrus. Les gardes conjurés traversent le seuil sans être transportés. L’expulsion vers la 3101 ne déplace donc pas Yokotani. Sa présence au jeu est plus récente, sans nouvelle activation attestée. Les annonces de plusieurs niveaux sont audibles dans la cache. La fermeture de la cloison situe le repaire entre N2 et N3 sans imposer à ses occupants de rejoindre une cabine."
   },
   {
     "people": "voconte",
@@ -1207,7 +1207,7 @@
     "location": "tier-2-heilly-secret-hideout",
     "refs": "398.0 398.2 409.0 410.0 410.1",
     "zone": "Entre N2 et N3 · repaire, extrémité du passage possible",
-    "reason": "La porte d’entrée de la 3101 déclenche le transfert sans le double de Gateaume. La proximité de l’opérateur avec une extrémité est une hypothèse de Phinks. Les disparitions militaires peuvent précéder ou suivre la sortie et ne prouvent pas que Voconte se trouve au N3."
+    "reason": "La porte d’entrée de la 3101 déclenche le transfert sans le double de Gateaume. La proximité de l’opérateur avec une extrémité est une hypothèse de Phinks. Les disparitions militaires peuvent précéder ou suivre la sortie et ne prouvent pas que Voconte se trouve au N3. Les annonces de plusieurs niveaux sont audibles dans la cache. La fermeture de la cloison situe le repaire entre N2 et N3 sans imposer à ses occupants de rejoindre une cabine."
   },
   {
     "people": "nadaasu",
@@ -1215,6 +1215,22 @@
     "location": "tier-1-royal-residential-sector-room-1005",
     "refs": "415.5 417.1 419.3",
     "zone": "N1 · service de Tubeppa en 1005",
-    "reason": "Nadaasu est domestique de Tubeppa. L’ordre de rester disponible concerne le personnel de la 1005. Seuls les gardes choisis sont appelés à accompagner la princesse. Le court déplacement possible vers la 1001 ne suffit pas à lui attribuer cette escorte."
+    "reason": "Nadaasu sert Tubeppa. L’exception réservée aux gardes de l’armée royale ne concerne pas les domestiques. À la différence de Pitakusu, sa présence en 1005 au moment de l’ordre d’attendre n’est pas établie."
+  },
+  {
+    "people": "pitakusu",
+    "kind": "deduction",
+    "location": "tier-1-royal-residential-sector-room-1005",
+    "refs": "415.5 417.1 419.3",
+    "zone": "N1 · personnel en attente en 1005",
+    "reason": "Pitakusu obéit sous la menace de Rihan en 1005. Comme domestique, il relève de la consigne d’attendre sur place jusqu’à nouvel ordre. L’exception pour l’escorte vers la 1001 est réservée aux gardes de l’armée royale. Aucun contre-ordre individuel n’est rapporté entre la scène et la sortie."
+  },
+  {
+    "people": "erikkusu muhahahasare zomeesa",
+    "kind": "hint",
+    "location": "tier-1-royal-residential-sector-room-1005",
+    "refs": "415.5 417.1 419.3",
+    "zone": "N1 · poste possible en 1005, hors escorte militaire",
+    "reason": "Les trois Hunters provisoires travaillent pour Tubeppa. Rien ne les identifie comme militaires de l’armée royale, seule catégorie autorisée par Rihan à suivre la princesse en 1001. S’ils étaient de service en 1005 à la proclamation, la consigne était d’y attendre. Leur présence initiale reste à vérifier."
   }
 ]

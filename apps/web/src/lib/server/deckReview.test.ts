@@ -63,7 +63,7 @@ it('accounts for every body exactly once and only maps comparable places', () =>
           : 'POSSIBLE',
     )
   }
-  expect(totals).toEqual({ CONFIRMED: 1, PROBABLE: 36, POSSIBLE: 133, LAST_KNOWN: 50, UNKNOWN: 4 })
+  expect(totals).toEqual({ CONFIRMED: 1, PROBABLE: 39, POSSIBLE: 130, LAST_KNOWN: 50, UNKNOWN: 4 })
   expect(at('prince-tserriednich').status).toBe('CONFIRMED')
   expect(at('prince-woble').locationId).toBeNull()
   expect(at('prince-zhanglei')).toMatchObject({ status: 'POSSIBLE', locationId: 'tier-2' })
@@ -289,7 +289,7 @@ it('bounds the escort before the deck without assigning a return room or an arri
     }),
   )
   expect(at('nadaasu').locationId).toContain('1005')
-  expect(at('erikkusu').locationId).toBe('tier-1-royal-residential-sector')
+  expect(at('erikkusu').locationId).toContain('1005')
   expect(at('dogman').locationId).toBe('tier-3')
 })
 
@@ -368,4 +368,17 @@ it('separates Nen conditions from the current location of a body', () => {
   expect(timing['420.3'].lo).toBeLessThan(14.5 * 3600)
   expect(timing['420.3'].hi).toBeGreaterThan(14.5 * 3600)
   expect(at('rihan')).toMatchObject({ status: 'POSSIBLE', locationId: 'tier-1' })
+})
+
+it('distinguishes orders obeyed in 1005 from assignments and possible seals', () => {
+  const sector = 'tier-1-royal-residential-sector'
+  expect(at('pitakusu')).toMatchObject({ status: 'PROBABLE', locationId: sector + '-room-1005' })
+  for (const id of ['beeta', 'ryubihhi'])
+    expect(at(id)).toMatchObject({ status: 'PROBABLE', locationId: sector })
+  for (const id of ['nadaasu', 'erikkusu', 'zomeesa', 'muhahahasare'])
+    expect(at(id)).toMatchObject({ status: 'POSSIBLE', locationId: sector + '-room-1005' })
+  for (const id of ['ridge', 'basho', 'javietti', 'tenftory']) {
+    expect(at(id)).toMatchObject({ status: 'POSSIBLE', locationId: sector })
+    expect(deckNotes.get(id)?.refs.split(' ')).toContain('415.8')
+  }
 })

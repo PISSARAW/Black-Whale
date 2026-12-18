@@ -21,7 +21,7 @@ export function travelWindows(graph, routes) {
     return [lo, hi]
   }
   const tests = {}
-  function leg(key, start, route, delay = 0, deadline = exit) {
+  function leg(key, { start, delay = 0, deadline = exit }, route) {
     for (const pace of ['fast', 'walk']) {
       const seconds = delay + route.reduce((t, k) => t + routes[k][pace], 0)
       tests[key + '-' + pace] = { start, route, seconds, deadline, delay }
@@ -29,26 +29,26 @@ export function travelWindows(graph, routes) {
   }
   for (const gate of ['b', 'c']) {
     // 75 words after spraying at up to three words per second.
-    leg('escorte-' + gate, '417.1', ['1001-' + gate], 25)
-    leg('cloison-' + gate, '417.1', ['1001-' + gate, gate + '-cloison'], 25)
-    leg('retrait-' + gate, '417.1', ['1001-' + gate], 25, '419.3')
-    leg('danjin-' + gate, '418.2', ['1004-' + gate, gate + '-justice'])
-    leg('chefs-' + gate, '417.4', ['VVIP-' + gate, gate + '-justice'])
+    leg('escorte-' + gate, { start: '417.1', delay: 25 }, ['1001-' + gate])
+    leg('cloison-' + gate, { start: '417.1', delay: 25 }, ['1001-' + gate, gate + '-cloison'])
+    leg('retrait-' + gate, { start: '417.1', delay: 25, deadline: '419.3' }, ['1001-' + gate])
+    leg('danjin-' + gate, { start: '418.2' }, ['1004-' + gate, gate + '-justice'])
+    leg('chefs-' + gate, { start: '417.4' }, ['VVIP-' + gate, gate + '-justice'])
   }
-  leg('seiko', '415.8', ['1011-VVIP'])
-  leg('tyson', '415.6', ['1006-1001'], 0, 'gathered')
-  leg('tubeppa', '415.5', ['1005-1001'], 92, 'gathered')
-  leg('yushohi', '417.2', ['1009-1001'])
-  leg('rihan5', '413.5', ['1005-1013'], 900)
-  leg('rihan1', '413.5', ['1001-1013'], 900)
+  leg('seiko', { start: '415.8' }, ['1011-VVIP'])
+  leg('tyson', { start: '415.6', delay: 0, deadline: 'gathered' }, ['1006-1001'])
+  leg('tubeppa', { start: '415.5', delay: 92, deadline: 'gathered' }, ['1005-1001'])
+  leg('yushohi', { start: '417.2' }, ['1009-1001'])
+  leg('rihan5', { start: '413.5', delay: 900 }, ['1005-1013'])
+  leg('rihan1', { start: '413.5', delay: 900 }, ['1001-1013'])
   for (const dest of ['mafia', 'VVIP', 'a', 'b', 'c'])
-    leg('luzurus-' + dest, '414.1', ['1007-' + dest], 57, '413.5')
-  leg('soins', '416.1', ['1002-VVIP'])
-  leg('garde', '415.7', ['1007-1009'])
-  leg('tribunal', '412.2', ['cellule-cour'])
-  leg('protection', '411.2', ['N2-protection'])
+    leg('luzurus-' + dest, { start: '414.1', delay: 57, deadline: '413.5' }, ['1007-' + dest])
+  leg('soins', { start: '416.1' }, ['1002-VVIP'])
+  leg('garde', { start: '415.7' }, ['1007-1009'])
+  leg('tribunal', { start: '412.2' }, ['cellule-cour'])
+  leg('protection', { start: '411.2' }, ['N2-protection'])
   for (const dest of ['1003', '1011', '1013', '1007', 'poste', '1010', 'reines'])
-    leg('cours-' + dest, '411.4', ['1014-' + dest], 3600)
+    leg('cours-' + dest, { start: '411.4', delay: 3600 }, ['1014-' + dest])
   const approach = ['416.1', '416.3', 49 + routes['1004-VVIP'].fast + 24]
   const results = cases.map(({ done, pending, lo, hi }) => {
     const order = [...done.map((id) => [id, exit, 0]), ...pending.map((id) => [exit, id, 1])]

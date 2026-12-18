@@ -42,7 +42,7 @@ export function gateWindows(graph, routes) {
   const tests = {}
   for (const gate of ['a', 'b', 'c']) {
     const deadline = gate === 'a' ? '419.3' : exit
-    function add(name, start, end, delay, ...legs) {
+    function add(name, { start, end, delay }, legs) {
       const metres = legs.reduce((m, key) => m + routes[key].metres, 0)
       const fast = legs.reduce((s, k) => s + routes[k].fast, 0)
       const walk = legs.reduce((s, k) => s + routes[k].walk, 0)
@@ -57,13 +57,13 @@ export function gateWindows(graph, routes) {
         metres: Math.round(metres * 100) / 100,
       }
     }
-    add('palier', '417.1', deadline, 25, '1001-' + gate)
-    add('cloison', '417.1', '409.0', 25, '1001-' + gate, gate + '-cloison')
-    add('fuite', '414.1', '413.5', 57, '1007-' + gate)
+    add('palier', { start: '417.1', end: deadline, delay: 25 }, ['1001-' + gate])
+    add('cloison', { start: '417.1', end: '409.0', delay: 25 }, ['1001-' + gate, gate + '-cloison'])
+    add('fuite', { start: '414.1', end: '413.5', delay: 57 }, ['1007-' + gate])
     if (gate !== 'a') {
-      add('retrait', '417.1', '419.3', 25, '1001-' + gate)
-      add('danjin', '418.2', deadline, 0, '1004-' + gate)
-      add('chefs', '417.4', deadline, 0, 'VVIP-' + gate)
+      add('retrait', { start: '417.1', end: '419.3', delay: 25 }, ['1001-' + gate])
+      add('danjin', { start: '418.2', end: deadline, delay: 0 }, ['1004-' + gate])
+      add('chefs', { start: '417.4', end: deadline, delay: 0 }, ['VVIP-' + gate])
     }
   }
   return {

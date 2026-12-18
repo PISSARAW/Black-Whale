@@ -34,7 +34,7 @@ export function speedWindows(graph, routes) {
     const times = relativeTimes(cut, exit)
     const span = (t) => [t.minElapsed, t.maxElapsed]
     const elapsed = Object.fromEntries(refs.map((k) => [k, span(times[k])]))
-    function threshold(gate, end, fixedApproach = false, extra = 0) {
+    function threshold(gate, end, { fixedApproach = false, extra = 0 } = {}) {
       const first = '1001-' + gate,
         second = gate + '-cloison'
       function fits(speed) {
@@ -85,8 +85,8 @@ export function speedWindows(graph, routes) {
         {
           exit: threshold(g, exit),
           withdrawal: threshold(g, '419.3'),
-          afterWalk: threshold(g, exit, true),
-          extra30: threshold(g, exit, false, 30),
+          afterWalk: threshold(g, exit, { fixedApproach: true }),
+          extra30: threshold(g, exit, { extra: 30 }),
         },
       ]),
     )

@@ -59,7 +59,7 @@ export function deckCuts(graph, timing = deckTiming(graph)) {
   )
   const distances = new Map(ids.map((id) => [id, relativeTimes(graph, id)]))
   const cases = []
-  function visit(done, pending, lo, hi) {
+  function visit(done, pending, [lo, hi]) {
     if (lo > hi) return
     const id = ids[done.length + pending.length]
     if (!id) {
@@ -70,10 +70,10 @@ export function deckCuts(graph, timing = deckTiming(graph)) {
     // uses integer seconds, so a pending observation is at least 1 s later.
     const delta = distances.get(id)
     if (pending.every((other) => delta[other].minElapsed <= -1))
-      visit([...done, id], pending, Math.max(lo, timing[id].lo), hi)
+      visit([...done, id], pending, [Math.max(lo, timing[id].lo), hi])
     if (done.every((other) => delta[other].maxElapsed >= 1))
-      visit(done, [...pending, id], lo, Math.min(hi, timing[id].hi - 1))
+      visit(done, [...pending, id], [lo, Math.min(hi, timing[id].hi - 1)])
   }
-  visit([], [], timing[exit].lo, timing[exit].hi)
+  visit([], [], [timing[exit].lo, timing[exit].hi])
   return { ids, cases }
 }

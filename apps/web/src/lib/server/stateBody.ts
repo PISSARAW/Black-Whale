@@ -2,6 +2,19 @@ import type { StateEvidence, WorldTimeEvent } from '@black-whale/world-model'
 import { readableEvent } from './eventReveals'
 
 const labels = {
+  'seed-demo': [
+    'Approche les mains de la graine pour montrer Erigeron',
+    'Brings his hands near the seed to demonstrate Erigeron',
+  ],
+  'seed-loan': [
+    'Utilise Erigeron autour du verre par le prêt de Kurapika',
+    'Uses Erigeron around the glass on loan from Kurapika',
+  ],
+  'damage-transfer': [
+    'Touche Yokotani pour détourner le coup de sabre',
+    'Touches Yokotani to redirect the sword strike',
+  ],
+  'haiku-gift': ['Remet un haïku de protection à Fugetsu', 'Hands Fugetsu a protective haiku'],
   'agency-restored': [
     'Reprend le contrôle après le retrait du parasite',
     'Regains control after the parasite detaches',
@@ -95,6 +108,16 @@ const sandra = 'ch-364-vincent-attacks-room-1014'
 // Only observations supported by the event text. A possession or an activation
 // does not assert an indefinite inventory slot or an ongoing effect.
 const observations: readonly Observation[] = [
+  ['bill', 'nen', 'erigeron', 'seed-demo', 'ch-388-kurapika-rapidly-awakens-the-nen-students'],
+  ['yuri', 'nen', 'erigeron', 'seed-loan', 'ch-388-kurapika-rapidly-awakens-the-nen-students'],
+  [
+    'terebellum',
+    'nen',
+    'damage-transfer',
+    'damage-transfer',
+    'ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout',
+  ],
+  ['basho', 'nen', 'haiku', 'haiku-gift', 'ch-402-kacho-s-posthumous-letters-are-distributed'],
   [
     'sayird',
     'consciousness',

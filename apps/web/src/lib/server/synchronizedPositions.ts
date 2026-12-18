@@ -37,6 +37,7 @@ const prior: Record<string, string> = {
   '382.3': '382.2',
   '398.3': 'phase:398.2-0',
   '399.0': '398.3',
+  '399.1': 'phase:399.0-2',
   '385.3': '387.2',
   '415.1': '415.0',
 }
@@ -48,10 +49,7 @@ function windowFor(s: ClockScene, step?: Step): WorldMoment['time'] {
   const reference = positionTimes(s)?.reference
   if (!reference) return
   const start = (reference.day - 1) * 24 - 12
-  const [lo, hi] = step?.clockRange ?? [
-    step?.clock ?? reference.lo,
-    step?.clock ?? reference.hi,
-  ]
+  const [lo, hi] = step?.clockRange ?? [step?.clock ?? reference.lo, step?.clock ?? reference.hi]
   const exact = lo === hi
   return {
     basis: exact ? 'stated' : 'bracketed',
@@ -92,6 +90,15 @@ function extend(frame: Frame, s: ClockScene) {
   t.latest = Math.max(t.latest!, next.latest!)
 }
 const phasePredecessors: Record<string, string[]> = {
+  'phase:388.0-1': ['phase:388.0-0'],
+  'phase:388.0-2': ['phase:388.0-1'],
+  'phase:388.0-3': ['phase:388.0-2'],
+  'phase:388.0-4': ['phase:388.0-3'],
+  'phase:388.0-5': ['phase:388.0-4'],
+  'phase:388.0-6': ['phase:388.0-5'],
+  'phase:399.0-1': ['phase:399.0-0'],
+  'phase:399.0-2': ['phase:399.0-1'],
+  'phase:402.0-1': ['phase:402.0-0'],
   'phase:410.0-1': ['phase:410.0-0'],
   'phase:413.0-0': ['406.2'],
   'phase:413.0-1': ['phase:413.0-0'],

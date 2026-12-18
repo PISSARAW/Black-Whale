@@ -1,3 +1,4 @@
+import { pallbearers } from './symbiosisPhases'
 import type { Step } from './scenePositions'
 
 // Hunterpedia, chapter synopses. Add only named bodies witnessed in the same scene.
@@ -13,6 +14,8 @@ export const witnesses: Record<string, string[]> = {
   '381.2': ['koroabde'],
   '382.5': ['gantai', 'tamazo'],
   '383.0': ['gantai', 'tamazo'],
+  '383.1': ['keeney'],
+  '406.2': pallbearers,
   '386.2': [
     'anesuto',
     'deruboro',

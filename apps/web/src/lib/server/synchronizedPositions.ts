@@ -48,9 +48,11 @@ function windowFor(s: ClockScene, step?: Step): WorldMoment['time'] {
   const reference = positionTimes(s)?.reference
   if (!reference) return
   const start = (reference.day - 1) * 24 - 12
-  const lo = step?.clock ?? reference.lo
-  const hi = step?.clock ?? reference.hi
-  const exact = step?.clock != null || lo === hi
+  const [lo, hi] = step?.clockRange ?? [
+    step?.clock ?? reference.lo,
+    step?.clock ?? reference.hi,
+  ]
+  const exact = lo === hi
   return {
     basis: exact ? 'stated' : 'bracketed',
     earliest: start + lo / 3600,
@@ -91,6 +93,8 @@ function extend(frame: Frame, s: ClockScene) {
 }
 const phasePredecessors: Record<string, string[]> = {
   'phase:410.0-1': ['phase:410.0-0'],
+  'phase:413.0-0': ['406.2'],
+  'phase:413.0-1': ['phase:413.0-0'],
   'phase:417.4-0': ['417.1', '417.3'],
 }
 function phases(s: ClockScene, frame: Frame, frames: Map<string, Frame>) {

@@ -1,3 +1,4 @@
+import { pallbearers, symbiosisPhases } from './symbiosisPhases'
 import { hideoutPhases } from './hideoutPhases'
 import { remoteBodies, witnesses } from './sceneWitnesses'
 import feed from './positionClock.json'
@@ -83,7 +84,7 @@ const moves: Record<string, string[]> = {
   '377.2': ['chrollo-lucilfer', 'shizuku-murasaki', 'bonolenov-ndongo'],
   '380.13': ['mizaistom-nana'],
   '382.2': ['prince-halkenburg'],
-  '383.1': [fugetsu, kacho],
+  '383.1': [fugetsu, kacho, 'keeney'],
   '383.2': [fugetsu, kacho],
   '383.3': [fugetsu, kacho],
   '383.4': [fugetsu],
@@ -92,6 +93,7 @@ const moves: Record<string, string[]> = {
   '385.3': ['theta', 'salkov', 'danjin'],
   '386.3': ['shikaku'],
   '390.1': ['prince-zhanglei'],
+  '406.2': pallbearers,
   '390.3': [hin, 'lynch-fullbokko', 'zakuro-custard'],
   '394.1': ['tassi'],
   '398.2': [hin],
@@ -110,6 +112,7 @@ export interface Step {
   before?: boolean
   revealedAtChapter?: number
   clock?: number
+  clockRange?: [number, number]
 }
 // Each endpoint has its own body list. Never move a caller, witness or Nen proxy with the traveller.
 // A phase can include witnesses and inferred participants at the same instant.
@@ -219,6 +222,7 @@ export const extra: Record<string, Phase[]> = {
     },
   ],
   ...hideoutPhases,
+  ...symbiosisPhases,
   '400.0': [
     {
       people: [nobu, 'phinks-magcub', 'feitan-portor'],

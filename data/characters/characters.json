@@ -7346,11 +7346,12 @@
       {
         "location": "tier-1-royal-residential-sector-room-1010",
         "fromChapterId": "ch-374.4",
-        "note": "Crosses Magical Worm and remains with Kacho through the planning scene in chapter 377"
+        "note": "Crosses Magical Worm and remains with Kacho through the planning scene in chapter 377",
+        "untilChapterId": "ch-377"
       },
       {
         "location": "tier-3-residential-first-class",
-        "fromChapterId": "ch-380",
+        "fromChapterId": "ch-380.4",
         "certainty": "PROBABLE"
       },
       {
@@ -10217,9 +10218,15 @@
         "note": "Conference with Kakin officials; orders the Royal Army redeployed"
       },
       {
+        "location": "tier-3-political-ward",
+        "fromChapterId": "ch-380.3",
+        "presenceKind": "SIGHTING",
+        "note": "Day 4, 10:00 cutaway with Botobai, Piyon, Cluck and Ginta"
+      },
+      {
         "location": "tier-3-observation-deck",
         "fromChapterId": "ch-380.4",
-        "note": "Meets Fugetsu, Mizuri, Illumi and Kalluto in the observation area"
+        "note": "Checks the Zoldycks with Botobai and Mizuri before leaving to meet Fugetsu"
       },
       {
         "location": "tier-3-residential-first-class",
@@ -34503,14 +34510,10 @@
     ],
     "mapTrajectory": [
       {
-        "location": "tier-1-soldiers-living-quarters",
-        "fromChapterId": "ch-359",
-        "certainty": "PROBABLE"
-      },
-      {
         "location": "tier-3-observation-deck",
         "fromChapterId": "ch-380.4",
-        "note": "Intercepts Illumi and Kalluto while Mizaistom escorts Fugetsu"
+        "note": "Checks the Zoldycks on the observation deck after the 10:00 cutaway",
+        "presenceKind": "SIGHTING"
       }
     ],
     "positionProvenance": "inferred",
@@ -44853,7 +44856,23 @@
     },
     "mapPresenceFromChapterId": "ch-378",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 378,
+        "title": "Balance",
+        "status": "debut"
+      },
+      {
+        "chapter": 379,
+        "title": "Collaboration",
+        "status": "appears"
+      },
+      {
+        "chapter": 380,
+        "title": "Alarm",
+        "status": "pictured"
+      }
+    ],
     "mapTrajectory": [
       {
         "location": "tier-3-heilly-family-office",
@@ -44861,7 +44880,7 @@
       },
       {
         "location": "tier-3-residential-standard",
-        "fromChapterId": "ch-380",
+        "fromChapterId": "ch-380.3",
         "note": "Day 4, 10:00 cutaway: ordinary third-class cabins"
       }
     ],
@@ -45240,6 +45259,26 @@
         "status": "appears"
       },
       {
+        "chapter": 377,
+        "title": "Scheme",
+        "status": "appears"
+      },
+      {
+        "chapter": 378,
+        "title": "Balance",
+        "status": "appears"
+      },
+      {
+        "chapter": 379,
+        "title": "Collaboration",
+        "status": "appears"
+      },
+      {
+        "chapter": 380,
+        "title": "Alarm",
+        "status": "pictured"
+      },
+      {
         "chapter": 395,
         "title": "Founding: Part 1",
         "status": "appears"
@@ -45263,8 +45302,9 @@
       },
       {
         "location": "tier-5-hangar-entrance",
-        "fromChapterId": "ch-380",
-        "note": "Day 4, 10:00 cutaway"
+        "fromChapterId": "ch-380.3",
+        "note": "Day 4, 10:00 cutaway",
+        "presenceKind": "SIGHTING"
       },
       {
         "location": "tier-3-residential-standard",
@@ -48011,17 +48051,22 @@
     },
     "mapPresenceFromChapterId": "ch-380",
     "mapPresenceUntilChapterId": null,
-    "mangaAppearances": [],
+    "mangaAppearances": [
+      {
+        "chapter": 380,
+        "title": "Alarm",
+        "status": "debut"
+      }
+    ],
     "positionProvenance": "inferred",
     "mapLocationCorrection": true,
     "mapTrajectory": [
       {
         "location": "tier-5-cha-r-family-office",
-        "fromChapterId": "ch-358"
-      },
-      {
-        "location": "tier-5-standard-cabins",
-        "fromChapterId": "ch-377"
+        "fromChapterId": "ch-380.2",
+        "presenceKind": "SIGHTING",
+        "note": "Explains how to order food from Tier 4 during the surveillance review",
+        "untilChapterId": "ch-380.2"
       }
     ],
     "modifiedAt": "2026-11-13",

@@ -610,18 +610,18 @@
     "categoryAudit": {
       "reviewedAt": "2026-11-13",
       "conclusion": "canon-unrevealed",
-      "sourceChapterId": "ch-387",
-      "note": "Chapter 387 demonstrates the post-mortem counterattack without explicitly naming its natural category."
+      "sourceChapterId": "ch-373",
+      "note": "Chapter 373 demonstrates the post-mortem counterattack without explicitly naming its natural category."
     },
     "abilityType": "counteractive-post-mortem",
     "description": "When Musse kills Camilla, a feline Nen beast appears, takes his life and uses it to revive her. The scene does not establish whether Zetsu is required or whether the ability can affect several killers at once.",
     "canonStatus": "canon",
     "moduleKey": "cats-name",
-    "firstVisibleChapterId": "ch-387",
-    "modifiedAt": "2026-12-14",
+    "firstVisibleChapterId": "ch-373",
+    "modifiedAt": "2026-12-18",
     "sources": [
       {
-        "chapterId": "ch-387"
+        "chapterId": "ch-373"
       }
     ]
   },

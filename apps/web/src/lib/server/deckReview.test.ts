@@ -909,7 +909,6 @@ it('separates projected bodies from witnesses and the destination of expulsion',
   for (const [id, sourceId, locationId] of [
     ['tuffdy', '368.1', 'tier-1-royal-residential-sector'],
     ['hanzo', '372.0', 'tier-1-royal-residential-sector-room-1013'],
-    ['nobunaga-hazama', '399.1', 'tier-3-residential-room-3101'],
     ['yokotani', '399.1', 'tier-2-heilly-secret-hideout'],
   ] as const) {
     expect(
@@ -919,6 +918,16 @@ it('separates projected bodies from witnesses and the destination of expulsion',
         .map((o) => o.locationId),
     ).toEqual([locationId])
   }
+  // The expulsion and the parallel view during Hinrigh’s retreat both show room 3101.
+  expect(
+    index
+      .get('nobunaga-hazama')
+      ?.filter((o) => o.sourceId === '399.1')
+      .map((o) => [o.eventId, o.locationId]),
+  ).toEqual([
+    ['scene:399.1', 'tier-3-residential-room-3101'],
+    ['phase:399.1-1', 'tier-3-residential-room-3101'],
+  ])
   expect(index.get('hanzo')?.some((o) => o.locationId === 'tier-1-vip-jail')).toBe(false)
 })
 it('separates the origin of the arrow from the presumed target and maps the VVIP firing area', () => {

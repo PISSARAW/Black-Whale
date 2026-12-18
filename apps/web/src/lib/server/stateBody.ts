@@ -1,93 +1,6 @@
 import type { StateEvidence, WorldTimeEvent } from '@black-whale/world-model'
 import { readableEvent } from './eventReveals'
-
-const labels = {
-  'seed-demo': [
-    'Approche les mains de la graine pour montrer Erigeron',
-    'Brings his hands near the seed to demonstrate Erigeron',
-  ],
-  'seed-loan': [
-    'Utilise Erigeron autour du verre par le prêt de Kurapika',
-    'Uses Erigeron around the glass on loan from Kurapika',
-  ],
-  'damage-transfer': [
-    'Touche Yokotani pour détourner le coup de sabre',
-    'Touches Yokotani to redirect the sword strike',
-  ],
-  'haiku-gift': ['Remet un haïku de protection à Fugetsu', 'Hands Fugetsu a protective haiku'],
-  'agency-restored': [
-    'Reprend le contrôle après le retrait du parasite',
-    'Regains control after the parasite detaches',
-  ],
-  'doll-visible': ['Voit la poupée de Silent Majority', 'Sees the Silent Majority doll'],
-  'doll-gone': [
-    'Ne voit plus la poupée après la mort de Barrigen',
-    'No longer sees the doll after Barrigen dies',
-  ],
-  'smoke-cleared': [
-    'Retrouve son jugement après la disparition du double de fumée',
-    'Regains his judgment when the smoke clone disappears',
-  ],
-  'skill-four': ['Utilise Hanzo Skill 4', 'Uses Hanzo Skill 4'],
-  predator: ['Predator neutralise la bête de Salé-Salé', 'Predator neutralizes Salé-Salé’s beast'],
-  'stand-by-me': ['Utilise Stand By Me', 'Uses Stand By Me'],
-  'muteking-charge': [
-    'Charge Muteking au contact de Yushohi',
-    'Charges Muteking by touching Yushohi',
-  ],
-  'muteking-contact': [
-    'Contact avec Chiyamasi pendant la charge de Muteking',
-    'In contact with Chiyamasi while Muteking charges',
-  ],
-  aerosol: [
-    'Exposition à TSK-17, infection non établie',
-    'Exposed to TSK-17, infection unconfirmed',
-  ],
-  curse: ['Active la malédiction Yomotsu Hegui', 'Activates the Yomotsu Hegui curse'],
-  disguise: ['Quitte la chambre 1004 sous un déguisement', 'Leaves room 1004 in disguise'],
-  parallel: ['Teste les limites de Parallel Future', 'Tests the limits of Parallel Future'],
-  'laplace-devil': [
-    'Active Laplace’s Devil face à Hisoka',
-    'Activates Laplace’s Devil against Hisoka',
-  ],
-
-  'level-zero': ['Contagion · niveau 0', 'Contagion · level 0'],
-  'love-dial': ['Utilise Love Dial', 'Uses Love Dial'],
-  'double-1012': ['Double au chevet de Momoze', 'Double at Momoze’s bedside'],
-  'double-cell': ['Double dans la cellule de Tuffdy', 'Double in Tuffdy’s cell'],
-  lsdf: ['Gardes matérialisés au repaire', 'Conjured guards at the hideout'],
-  'predicted-body': [
-    'Exécution apparente dans la prévision',
-    'Apparent execution in the prediction',
-  ],
-  dead: ['Décès constaté', 'Confirmed death'],
-  'body-death': ['Mort du corps constatée', 'Physical death observed'],
-  alive: ['Retour à la vie', 'Restored to life'],
-  injured: ['Blessure constatée', 'Injury observed'],
-  infected: ['Infection confirmée', 'Infection confirmed'],
-  unconscious: ['Perte de connaissance', 'Loss of consciousness'],
-  awake: ['Reprise de conscience', 'Regained consciousness'],
-  asleep: ['Sommeil observé', 'Observed asleep'],
-  'response-card': ['Carte de réponse récupérée', 'Response card recovered'],
-  phone: ['Téléphone à disposition', 'Phone at hand'],
-  'without-you': ['Without You prend les traits de Kacho', 'Without You takes Kacho’s form'],
-  'post-mortem': ['Activation du Nen post mortem', 'Post-mortem Nen activated'],
-  'steal-chain': ['Utilisation de Steal Chain', 'Steal Chain used'],
-  'stealth-dolphin': ['Utilisation de Stealth Dolphin', 'Stealth Dolphin used'],
-  'magical-worm': ['Ouverture de Magical Worm', 'Magical Worm opened'],
-  'collective-nen': ['Éveil de la capacité collective', 'Collective ability awakened'],
-  'mask-hisoka': ['Apparence de Hisoka', 'Appears as Hisoka'],
-  'mask-owl': ['Apparence de la Chouette au casino', 'Owl disguise at the casino'],
-  'mask-lynch': ['Apparence de Lynch', 'Appears as Lynch'],
-  maid: ['Déguisement de domestique', 'Disguised as a maid'],
-  'shikaku-body': ['Conscience dans le corps de Shikaku', 'Consciousness in Shikaku’s body'],
-  'restricted-answer': ['Choix limité à oui ou non', 'Choice restricted to Yes or No'],
-  'controlled-action': ['Actes sous manipulation', 'Actions under manipulation'],
-  'balsamilco-body': [
-    'Conscience dans le corps de Balsamilco',
-    'Consciousness in Balsamilco’s body',
-  ],
-} satisfies Record<string, [string, string]>
+import { labels } from './stateBodyLabels'
 
 export const bodyLabels: Record<string, [string, string]> = labels
 
@@ -107,7 +20,65 @@ const sandra = 'ch-364-vincent-attacks-room-1014'
 
 // Only observations supported by the event text. A possession or an activation
 // does not assert an indefinite inventory slot or an ongoing effect.
+const clash = 'ch-390-xi-yu-clashes-with-heil-ly-on-tier-3'
 const observations: readonly Observation[] = [
+  [
+    'zakuro-custard',
+    'nen',
+    'bloody-mary',
+    'wall-search',
+    'ch-391-hinrigh-begins-tracking-the-heil-ly-routes',
+  ],
+  ['padaille', 'life', 'life', 'dead', 'ch-392-lynch-tests-hanal-while-searching-for-hisoka'],
+  [
+    'padaille',
+    'nen',
+    'la-vie-en-rose',
+    'post-mortem-carrier',
+    'ch-392-lynch-tests-hanal-while-searching-for-hisoka',
+  ],
+  ['borksen', 'nen', 'negotiation', 'automatic-choice', 'ch-410-borksen-accepts-morena-s-offer'],
+  ['wolfe', 'life', 'life', 'dead', 'ch-373-camilla-attacks-benjamin'],
+  ['furykov', 'nen', 'ken', 'ken-post', 'ch-373-camilla-attacks-benjamin'],
+  [
+    'prince-benjamin',
+    'nen',
+    'ken',
+    'ken-302',
+    'ch-416-benjamin-confronts-camilla-under-special-martial-law',
+  ],
+  ['zakuro-custard', 'nen', 'bloody-mary', 'blood-restraint', clash],
+  ['lynch-fullbokko', 'nen', 'body-and-soul', 'perigord-question', clash],
+  ['hinrigh-biganduffno', 'nen', 'biohazard', 'gun-snakes', clash],
+  [
+    'lynch-fullbokko',
+    'nen',
+    'body-and-soul',
+    'hanal-question',
+    'ch-392-lynch-tests-hanal-while-searching-for-hisoka',
+  ],
+  [
+    'lynch-fullbokko',
+    'nen',
+    'body-and-soul',
+    'double-question',
+    'ch-392-lynch-exposes-the-false-hisoka',
+    405,
+  ],
+  [
+    'shikaku',
+    'nen',
+    'culdcept',
+    'card-screen',
+    'ch-382-halkenburg-commits-to-the-succession-contest',
+  ],
+  [
+    'hinrigh-biganduffno',
+    'nen',
+    'biohazard',
+    'cuff-defense',
+    'ch-391-hinrigh-begins-tracking-the-heil-ly-routes',
+  ],
   ['bill', 'nen', 'erigeron', 'seed-demo', 'ch-388-kurapika-rapidly-awakens-the-nen-students'],
   ['yuri', 'nen', 'erigeron', 'seed-loan', 'ch-388-kurapika-rapidly-awakens-the-nen-students'],
   [

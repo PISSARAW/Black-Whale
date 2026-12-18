@@ -3,6 +3,10 @@ import { theShip } from '../../apps/web/src/lib/tour/blueprint'
 import { gangwayPaths } from '../../apps/web/src/lib/tour/gangwayNavigation'
 import { pointInPolygon, closestPointOnSegment } from '../../apps/web/src/lib/tour/geometry-math'
 import type { Vec2 } from '../../apps/web/src/lib/tour/types'
+import { automaticWindows } from './deck-automatic.mjs'
+import { counterWindows } from './deck-counter.mjs'
+import { offenseWindows } from './deck-offense.mjs'
+import { defenseWindows } from './deck-defense.mjs'
 import { supportWindows } from './deck-support.mjs'
 import { symbiosisWindows } from './deck-symbiosis.mjs'
 import { parasiteWindows } from './deck-parasites.mjs'
@@ -302,6 +306,22 @@ writeFileSync(
 writeFileSync(
   'apps/web/src/lib/server/deckSupport.json',
   JSON.stringify(supportWindows(graph170)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckDefense.json',
+  JSON.stringify(defenseWindows(graph170, result)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckOffense.json',
+  JSON.stringify(offenseWindows(graph170)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckCounter.json',
+  JSON.stringify(counterWindows(graph170)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckAutomatic.json',
+  JSON.stringify(automaticWindows(graph170)) + '\n',
 )
 const gates = gateWindows(graph170, result)
 writeFileSync('apps/web/src/lib/server/deckGates.json', JSON.stringify(gates) + '\n')

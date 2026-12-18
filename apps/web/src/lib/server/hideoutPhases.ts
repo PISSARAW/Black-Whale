@@ -25,6 +25,13 @@ export const hideoutPhases: Record<string, Phase[]> = {
       detail:
         'Morena donne ses ordres. Notre décrit à Soufflé le retour vers la 3131, puis Dogman reçoit sa mission. Aucun départ pour la 3131 n’est montré.',
     },
+    {
+      people: ['bille', 'tassi'],
+      place: base,
+      kind: 'deduction',
+      detail:
+        'Devant la porte intérieure du repaire, Bille frappe Tassi au cou par-derrière après son passage depuis la 3101. Le coup précède le transport du corps.',
+    },
   ],
   '398.2': [
     {

@@ -36,9 +36,13 @@ describe('ship reconstruction timeline', () => {
     expect(visible.map((m) => m.step?.id ?? m.anchor)).toEqual([
       'phase:373.0-0',
       'scene:373.0',
+      'phase:373.1-0',
       resurrection,
+      'phase:373.1-1',
       'phase:373.2-0',
+      'phase:373.2-1',
       attack,
+      'phase:373.2-2',
     ])
     expect(
       shipMoments(sync, new Set([resurrection])).some((m) => m.step?.id === 'phase:373.2-0'),

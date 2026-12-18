@@ -3071,7 +3071,7 @@
         "event": "Camilla hears the martial-law announcement",
         "storyDate": "≈ Day 12",
         "charactersInvolved": ["prince-camilla"],
-        "location": "Black Whale 1 - Tier 1 - VIP Detention Area"
+        "location": "Black Whale 1 - Tier 1 - VVIP Living Quarters - Room 302"
       },
       {
         "event": "Coventoba waits without Zhang Lei in room 1003",
@@ -3094,19 +3094,34 @@
       {
         "event": "Tyson leaves room 1006 under escort",
         "storyDate": "≈ Day 12",
-        "charactersInvolved": ["prince-tyson", "orau"],
-        "location": "Black Whale 1 - Tier 1 - Room 1006"
+        "charactersInvolved": [
+          "prince-tyson",
+          "orau",
+          "giuliano",
+          "izunavi",
+          "madwig",
+          "himonce"
+        ],
+        "location": "Black Whale 1 - Tier 1 - Royal Residential Sector - Corridor outside Room 1006"
       },
       {
         "event": "Ridge subdues Kanjidol during martial law",
         "storyDate": "≈ Day 12",
-        "charactersInvolved": ["ridge", "kanjidol", "basho", "satobi"],
+        "charactersInvolved": [
+          "ridge",
+          "kanjidol",
+          "basho",
+          "satobi",
+          "javietti",
+          "macne",
+          "odessa"
+        ],
         "location": "Black Whale 1 - Tier 1 - Room 1007"
       },
       {
         "event": "Seiko leaves room 1011 for the VVIP quarters",
         "storyDate": "≈ Day 12",
-        "charactersInvolved": ["seiko-hui-guo-rou"],
+        "charactersInvolved": ["seiko-hui-guo-rou", "bachaem"],
         "location": "Black Whale 1 - Tier 1 - Room 1011 / VVIP Living Quarters"
       },
       {

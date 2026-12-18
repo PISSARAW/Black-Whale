@@ -97,3 +97,21 @@ export function dropZeroWidthLegs(legs: readonly ResolvedLeg[]): ResolvedLeg[] {
     return !next || next.fromEventId !== leg.fromEventId
   })
 }
+
+/** Chapter order can jump backwards in time (Benjamin at 14:55 in ch. 410).
+ * Keep catalogue indices for stable IDs, but hand off to the next physical stop.
+ * A log still being numbered cannot establish a different order.
+ */
+export function orderMapLegs(
+  legs: ResolvedLeg[],
+  plan: PlannedLeg[],
+  ordinals: ReadonlyMap<string, number>,
+): ResolvedLeg[] {
+  const rank = (leg: ResolvedLeg) => ordinals.get(leg.fromEventId) ?? Number.MAX_SAFE_INTEGER
+  if (legs.some((leg) => rank(leg) === Number.MAX_SAFE_INTEGER)) return legs
+  const sorted = [...legs].sort((a, b) => rank(a) - rank(b))
+  return sorted.map((leg, i) => {
+    if (plan[leg.index]?.until?.exclusive) return leg
+    return { ...leg, untilEventId: sorted[i + 1]?.fromEventId ?? null }
+  })
+}

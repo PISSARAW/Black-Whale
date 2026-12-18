@@ -197,6 +197,12 @@ function present(s: ClockScene) {
   )
 }
 const participantPlaces: Record<string, Record<string, string>> = {
+  '413.4': {
+    coventoba: room(1003),
+    yushohi: royal + '-corridor-outside-room-1009',
+    chiyamasi: royal + '-corridor-outside-room-1009',
+  },
+  '414.1': { bharate: royal },
   '365.1': { kurapika: room(1014) },
   '386.5': { 'prince-luzurus': room(1007), basho: room(1007) },
   '398.0': { 'keni-wang': landing, 'phinks-magcub': landing },

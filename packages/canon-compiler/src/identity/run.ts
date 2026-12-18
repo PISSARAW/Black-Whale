@@ -1,3 +1,4 @@
+import { halkenburgPresences, locateRemains } from './halkenburg.js'
 import type { PrismaClient } from '@prisma/client'
 import { EventIndex } from '../map/events.js'
 import {
@@ -116,7 +117,7 @@ async function halkenburgTransfer({
     fromEventId: scene.strike.id,
   })
 
-  const managed = ['presence-halkenburg-hospital', 'presence-halkenburg-corpse']
+  const managed = halkenburgPresences
   const prior = await prisma.presence.findMany({
     where: { entityId: halkenburg.originalBody.id, id: { notIn: managed } },
     select: { id: true, untilEventId: true },
@@ -346,6 +347,7 @@ export async function compileIdentities(prisma: PrismaClient): Promise<CompileId
       ordinals,
     },
   })
+  await locateRemains(prisma, halkenburg.originalBody.id)
   await kachoDies({ prisma, kacho, scene: { death: kachoDeath, ordinals } })
   const withoutYouBodyId = await withoutYouReturns({
     prisma,

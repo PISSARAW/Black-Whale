@@ -1,8 +1,14 @@
+import { halkenburgPresences } from '../identity/halkenburg.js'
 import type { PrismaClient } from '@prisma/client'
 import type { Character } from '@black-whale/contracts'
 import { certaintyFor } from '../characters.js'
 import { precisionFor } from '../rooms.js'
-import { dropZeroWidthLegs, planMapTrajectory, type ResolvedLeg } from '../trajectory.js'
+import {
+  dropZeroWidthLegs,
+  orderMapLegs,
+  planMapTrajectory,
+  type ResolvedLeg,
+} from '../trajectory.js'
 import type { EventIndex, EventRef } from './events.js'
 import { UNKNOWN_LOCATION_SLUG, type LocationIndex } from './locations.js'
 import { pickExistingPresence, type PresenceCandidate } from './presence-choice.js'
@@ -68,7 +74,7 @@ export async function syncTrajectory({
     })
   }
 
-  const kept = dropZeroWidthLegs(resolved)
+  const kept = dropZeroWidthLegs(orderMapLegs(resolved, planned, await world.events.ordinals()))
   const keptIds: string[] = []
   let tally = NO_CHANGES
 
@@ -89,6 +95,8 @@ export async function syncTrajectory({
     keptIds.push(id)
   }
 
+  // A map-only refresh must preserve the identity pass's hospital and burial records.
+  if (entry.id === 'prince-halkenburg') keptIds.push(...halkenburgPresences)
   await prisma.presence.deleteMany({
     where: { entityId: world.bodyId, id: { notIn: keptIds } },
   })

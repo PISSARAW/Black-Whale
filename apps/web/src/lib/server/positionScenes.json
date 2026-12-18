@@ -738,7 +738,7 @@
   "ch-415-martial-law-reaches-camilla-and-rooms-1003-through-1006": [
     {
       "scene": "Camilla hears the martial-law announcement",
-      "location": "tier-1-vip-jail"
+      "location": "tier-1-vvip-living-quarters"
     },
     {
       "scene": "Coventoba waits without Zhang Lei in room 1003",
@@ -754,7 +754,7 @@
     },
     {
       "scene": "Tyson leaves room 1006 under escort",
-      "location": "tier-1-royal-residential-sector-room-1006"
+      "location": "tier-1-royal-residential-sector"
     }
   ],
   "ch-415-ridge-subdues-kanjidol-during-martial-law": [

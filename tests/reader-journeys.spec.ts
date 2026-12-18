@@ -71,11 +71,18 @@ for (const [language, copy] of Object.entries(languages)) {
     })
 
     test('timeline to map to 3D and back at the same event', async ({ page }) => {
+      // Keep the hash jump and the subsequent scroll to the map link synchronous.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(copy.prefix + '/timeline#event-' + banquet)
       await page.locator(`#event-${banquet} a`).first().click()
-      await page.getByRole('link', { name: new RegExp(copy.map) }).click()
-      await expect(page).toHaveURL(/location=tier-1-banquet-hall/)
-      const map = new URL(page.url())
+      await expect(page).toHaveURL((url) => url.pathname === copy.prefix + '/events/' + banquet)
+      const openMap = page.getByRole('link', { name: new RegExp(copy.map) })
+      await expect(openMap).toHaveAttribute('href', /location=tier-1-banquet-hall/)
+      const map = new URL((await openMap.getAttribute('href'))!, page.url())
+      await openMap.scrollIntoViewIfNeeded()
+      await expect(openMap).toBeInViewport()
+      await openMap.click()
+      await expect(page).toHaveURL(map.toString())
       const event = map.searchParams.get('eventId')
       expect(event).toBeTruthy()
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { trackView } from '$lib/search/currentView'
   import {
     grimmelBodyIsInCast,
     grimmelPracticeActors,
@@ -198,6 +199,13 @@
   const aimedDetailAt = $derived(navigation.aimedDetailAt)
   const plan = $derived(ship.plans.get(tierId)!)
   const deck = $derived(deckOf(ship, tierId))
+  $effect(() => {
+    return trackView($page.url, {
+      tier: deck?.id,
+      space: currentSpace?.id,
+      chapter: cast.chapterNumber,
+    })
+  })
   const insideInterior = $derived(plan.tier.kind === 'interior')
   const french = $derived($locale === 'fr')
   const sectorSituation = $derived(arenaSector ? arenaSectorSituation(arenaSector) : null)

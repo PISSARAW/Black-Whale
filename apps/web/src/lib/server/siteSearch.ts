@@ -1,3 +1,5 @@
+import { phraseCandidates, seeksPosition, subjectScope } from './searchPhrase'
+import { landmarkLabel } from '$lib/search/resultMeta'
 import { parseQuestion } from './question'
 import { effectiveLimit } from './effectiveLimit'
 import type { Section } from '$lib/search/sections'
@@ -6,6 +8,8 @@ import { foldSearch, searchWords } from '$lib/search/text'
 import type { SearchIntent, SearchResponse } from '$lib/search/types'
 import { normalizeSearchIntent } from './siteSearchFacets'
 import {
+  closestSubjects,
+  closeQuestionTitle,
   exactTitle,
   partialAlias,
   rankSearchDocuments,
@@ -14,6 +18,7 @@ import {
 } from './siteSearchRanking'
 
 export interface SearchContext {
+  nav?: string
   query: string
   locale: Locale
   cap: number | undefined
@@ -51,10 +56,137 @@ function resolvedIntent(
   if (resolved.kind === 'event' && question.kind !== 'event') resolved.kind = 'all'
   return resolved
 }
-function resolvedMatch(visible: SearchDocument[], query: string) {
-  const exact = visible.find((doc) => exactTitle(doc, query))
-  if (exact) return exact.id.startsWith('question:') ? 'literal' : 'exact'
-  return visible.some((doc) => partialAlias(doc, query)) ? 'literal' : 'none'
+function activeTab(section?: Section) {
+  return section === 'all' ? undefined : section
+}
+
+function queryCandidates(context: SearchContext, question: ReturnType<typeof parseQuestion>) {
+  const normalized = foldSearch(context.query)
+  const direct = question.kind === 'position' || question.kind === 'person'
+  const raw = direct ? question.subject : normalized
+  const tab = activeTab(context.section)
+  const { name, scope } = subjectScope(raw, tab)
+  const candidates = new Set([raw, normalized])
+  if (question.since !== undefined && question.subject) candidates.add(question.subject)
+  candidates.add(name)
+  if (direct) candidates.add(question.terms.join(' '))
+  // The first word can be part of a title ("Ability archive").
+  const choices = [...candidates].map((query) => ({ query, section: query === raw ? tab : scope }))
+  if (question.kind === 'person' && !scope) choices.unshift({ query: name, section: 'character' })
+  const phrases = phraseCandidates(normalized, tab)
+  if (question.since !== undefined) phrases.push(...phraseCandidates(question.subject, tab))
+  return [...phrases, ...choices]
+}
+
+const deckPattern =
+  /\b(?:(?:au|du|sur le|on|on the|of|of the) )?(?:niveau|pont|tier|deck|level) ([1-5])(?: ?([abc]))?\b/
+
+function onDeck(doc: SearchDocument, deck: RegExpMatchArray | null) {
+  if (!deck) return true
+  const code = deck[2] ? deck[1] + '-' + deck[2].toUpperCase() : deck[1]
+  return doc.deck === code || doc.deck?.startsWith(code + '-')
+}
+
+// Restrict qualifiers to the same visible metadata as the choice cards.
+const areaIntro = / (?:du|au|de|dans|in|by|at|of|near)(?: le| la| the| l)? /
+
+function areaScope(places: SearchDocument[], text: string, locale: Locale) {
+  const pattern = new RegExp(areaIntro.source, 'g')
+  for (const intro of text.matchAll(pattern)) {
+    const label = text.slice(intro.index + intro[0].length)
+    const documents = places.filter((doc) => {
+      const area = doc.areaNames?.[locale]
+      const landmark = landmarkLabel(doc, locale)
+      return (area && foldSearch(area) === label) || (landmark && foldSearch(landmark) === label)
+    })
+    if (documents.length) return { documents, query: text.slice(0, intro.index) }
+  }
+}
+
+function placeMatches(visible: SearchDocument[], context: SearchContext) {
+  if (activeTab(context.section) && context.section !== 'place') return
+  const text = foldSearch(context.query)
+  const deck = text.match(deckPattern)
+  if (!deck && !areaIntro.test(text)) return
+  const stripped = text.replace(deckPattern, ' ').replace(/ +/g, ' ').trim()
+  const places = visible.filter((doc) => doc.kind === 'place' && onDeck(doc, deck))
+  const scope =
+    areaScope(places, stripped, context.locale) ??
+    (deck ? { documents: places, query: stripped } : undefined)
+  if (!scope?.query) return
+  const { documents, query } = scope
+  const scoped = { ...context, query, section: 'place' as const }
+  return matchCandidates(documents, scoped, parseQuestion(query, context.cap))
+}
+
+// "Where is …?" can refer to a passenger or a location. A similarly
+// spelled chapter or film is still searchable below the plausible subjects.
+function positionMatch(match: ReturnType<typeof closestSubjects>) {
+  const group = match.subjects.slice(0, match.groupSize)
+  const physical = group.filter((doc) => doc.kind === 'place' || doc.kind === 'character')
+  if (!physical.length || physical.length === group.length) return match
+  return {
+    subjects: [...physical, ...match.subjects.filter((doc) => !physical.includes(doc))],
+    groupSize: physical.length,
+  }
+}
+
+function matchCandidates(
+  visible: SearchDocument[],
+  context: SearchContext,
+  question: ReturnType<typeof parseQuestion>,
+) {
+  for (const { query, section } of queryCandidates(context, question)) {
+    const match = closestSubjects(visible, query, { section, locale: context.locale })
+    if (!match.subjects.length) continue
+    if (!section && match.groupSize > 1 && seeksPosition(foldSearch(context.query)))
+      return positionMatch(match)
+    return match
+  }
+  return { subjects: [], groupSize: 0 }
+}
+
+function querySubjects(
+  visible: SearchDocument[],
+  context: SearchContext,
+  question: ReturnType<typeof parseQuestion>,
+) {
+  const full = foldSearch(context.query)
+  const tab = activeTab(context.section)
+  if ((!tab || tab === 'page') && visible.some((doc) => closeQuestionTitle(doc, full))) {
+    return closestSubjects(visible, full, { section: tab, locale: context.locale })
+  }
+  const place = placeMatches(visible, context)
+  if (place?.subjects.length) return place
+  return matchCandidates(visible, context, question)
+}
+
+function localMatch(
+  visible: SearchDocument[],
+  context: SearchContext,
+  question: ReturnType<typeof parseQuestion>,
+) {
+  const normalized = foldSearch(context.query)
+  // Check literal titles across all sections before correcting within a tab.
+  // A search for Morena in Games must not be rewritten as Arena.
+  const exact = visible.filter((doc) => exactTitle(doc, normalized))
+  const { subjects, groupSize } = exact.length
+    ? { subjects: exact, groupSize: exact.length }
+    : querySubjects(visible, context, question)
+  const alias = !subjects.length && visible.some((doc) => partialAlias(doc, normalized))
+  let literal: SearchIntent | undefined
+  if (subjects.length || alias) {
+    const terms =
+      exact.length || alias
+        ? [normalized]
+        : searchWords([...question.terms, subjects[0].titleEn].join(' '))
+    literal = { kind: 'all', category: 'none', terms }
+  }
+  return { subjects, groupSize, literal, matched: !!literal }
+}
+
+function shouldInterpret(context: SearchContext, matched: boolean) {
+  return context.semantic && !matched && (context.allowInference?.() ?? true)
 }
 
 export function createSiteSearch(ports: {
@@ -71,22 +203,21 @@ export function createSiteSearch(ports: {
         : visibleSearchDocuments(documents, cap).filter(
             (doc) => doc.chapter !== null && doc.chapter >= since,
           )
-    const normalized = foldSearch(context.query)
-    const match = resolvedMatch(visible, normalized)
-    const interpret = context.semantic && match === 'none' && (context.allowInference?.() ?? true)
+    const { subjects, groupSize, literal, matched } = localMatch(visible, context, question)
+    const interpret = shouldInterpret(context, matched)
     let intent: SearchIntent | null = null
     if (interpret) {
       intent = await ports.interpret(context.query, context.locale)
     }
     return {
       ...rankSearchDocuments(visible, {
+        subjects,
+        groupSize,
         query: context.query,
         locale: context.locale,
-        intent:
-          match === 'literal'
-            ? { kind: 'all', category: 'none', terms: [normalized] }
-            : resolvedIntent(context, intent, question),
+        intent: literal ?? resolvedIntent(context, intent, question),
         section: context.section,
+        nav: context.nav,
         chapterRange: since !== undefined,
         offset: context.offset,
       }),

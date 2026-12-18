@@ -1,6 +1,9 @@
 <script lang="ts">
-  import { t } from '$lib/i18n'
-  import type { SearchResponse } from '$lib/search/types'
+  import { clearRecent } from '$lib/search/recent'
+  import { choicePrompt } from '$lib/search/choice'
+  import { t, locale } from '$lib/i18n'
+  import { resultMeta } from '$lib/search/resultMeta'
+  import type { SearchResponse, SearchResult } from '$lib/search/types'
   import { searchResultId, searchResultsId } from '$lib/search/resultFocus'
 
   let {
@@ -16,7 +19,7 @@
     error: boolean
     cursor: number
     onSearch: () => void
-    onPick: (href: string) => void
+    onPick: (item: SearchResult) => void
   } = $props()
 </script>
 
@@ -34,6 +37,17 @@
     {/if}
   </div>
   {#if response?.results.length}
+    {#if response.historyUsed}
+      <p class="policy">
+        {$locale === 'fr' ? 'Historique récent utilisé.' : 'Recent history used.'}
+        <button type="button" class="forget" onclick={clearRecent}
+          >{$locale === 'fr' ? 'Effacer l’historique' : 'Clear history'}</button
+        >
+      </p>
+    {/if}
+    {#if response.ambiguousCount}<p>
+        {choicePrompt(response.results.slice(0, response.ambiguousCount), $locale)}
+      </p>{/if}
     <ol id={searchResultsId} role="listbox" aria-label={$t.palette.site.title}>
       {#each response.results as result, index (result.id)}
         <li role="presentation">
@@ -43,15 +57,15 @@
             id={searchResultId(index)}
             aria-selected={index === cursor}
             tabindex="-1"
+            class:choice={index < (response.ambiguousCount ?? 0)}
             class:current={index === cursor}
-            onclick={() => onPick(result.href)}
+            onclick={() => onPick(result)}
           >
             <span class="label">{result.title}</span>
-            <span class="meta"
-              >{$t.palette.site.kinds[result.kind]}{#if result.chapter !== null}
-                · ch. {result.chapter}{/if}</span
-            >
-            {#if result.excerpt}<span class="excerpt">{result.excerpt}</span>{/if}
+            <span class="meta">{resultMeta(result, $locale)}</span>
+            {#if result.excerpt && index >= (response.ambiguousCount ?? 0)}<span class="excerpt"
+                >{result.excerpt}</span
+              >{/if}
           </button>
         </li>
       {/each}
@@ -60,6 +74,14 @@
 </section>
 
 <style>
+  .site-search button.forget {
+    display: inline;
+    width: auto;
+    padding: 0;
+    color: var(--accent-gold-bright);
+    font: inherit;
+    text-decoration: underline;
+  }
   .site-search {
     padding: 0.7rem;
     border-bottom: 1px solid var(--line-default);
@@ -102,6 +124,11 @@
     border-radius: 0.4rem;
     color: var(--text-primary);
     cursor: pointer;
+  }
+  li > button.choice {
+    border-left: 2px solid var(--accent-gold);
+    background: rgba(200, 169, 86, 0.06);
+    margin-bottom: 2px;
   }
   li > button:hover,
   li > button.current {

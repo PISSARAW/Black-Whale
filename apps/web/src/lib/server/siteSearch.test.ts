@@ -140,7 +140,7 @@ describe('site-wide spoiler-safe search', () => {
       catalogue: loadSearchCatalog,
       interpret: vi.fn(async () => null),
     })
-    const result = await search({ ...context, query: 'find Kurapika' })
+    const result = await search({ ...context, query: 'mentions involving Kurapika' })
     expect(result.mode).toBe('fallback')
     expect(result.results.some((doc) => doc.id === 'character:kurapika')).toBe(true)
     expect(

@@ -23,6 +23,7 @@ interface EventRecord {
   chapter: number
 }
 interface SpaceRecord {
+  tierId: string
   id: string
   name: string
   nameFr: string
@@ -76,6 +77,7 @@ function charactersIndex(characters: CatalogCharacterRecord[]): SearchDocument[]
         title: character.canonicalName ?? character.id,
         href: `/characters/${encodeURIComponent(character.id)}`,
         chapter: directoryChapter(character),
+        relatedId: character.factionId ? 'faction:' + character.factionId : undefined,
       },
       {
         aliases: nameVariants(character.id),
@@ -96,14 +98,16 @@ function abilitiesIndex(
     names: Map<string, string>
   },
 ): SearchDocument[] {
-  return abilities.map((ability) =>
-    document(
+  return abilities.map((ability) => ({
+    uncappedAliases: ability.alternateNames,
+    ...document(
       {
         id: `ability:${ability.id}`,
         kind: 'ability',
         title: ability.name ?? ability.id,
         href: `/abilities/${encodeURIComponent(ability.id)}`,
         chapter: options.firstChapter(ability.id),
+        relatedId: ability.ownerId ? 'character:' + ability.ownerId : undefined,
       },
       {
         text: [
@@ -117,7 +121,7 @@ function abilitiesIndex(
         category: categoryOf(ability.category),
       },
     ),
-  )
+  }))
 }
 
 function eventsIndex(events: EventRecord[]): SearchDocument[] {
@@ -139,23 +143,61 @@ function eventsIndex(events: EventRecord[]): SearchDocument[] {
   )
 }
 
-function placesIndex(spaces: SpaceRecord[]): SearchDocument[] {
+interface SearchBlueprint {
+  doors: { a: string; b: string }[]
+  links: { from: string; to: string }[]
+  spaces: SpaceRecord[]
+  tiers: { id: string; name: string; nameFr: string; parentSpaceId: string | null }[]
+}
+
+function placeChapter(space: SpaceRecord) {
+  const chapters = [...(space.source ?? '').matchAll(/(?:ch\.?|chap\.?|chapter)\s*(\d+)/gi)].map(
+    (match) => Number(match[1]),
+  )
+  // Every referenced chapter must be readable before this current room label is searchable.
+  return space.provenance === 'panel' && chapters.length ? Math.max(...chapters) : null
+}
+
+function placesIndex({ spaces, tiers, doors, links }: SearchBlueprint): SearchDocument[] {
+  const adjacent = new Map<string, Set<string>>()
+  function connect(a: string, b: string) {
+    const neighbors = adjacent.get(a) ?? new Set<string>()
+    neighbors.add('place:' + b)
+    adjacent.set(a, neighbors)
+  }
+  for (const [a, b] of [...doors.map((d) => [d.a, d.b]), ...links.map((l) => [l.from, l.to])]) {
+    connect(a, b)
+    connect(b, a)
+  }
+  const neighborsOf = (id: string) => [...(adjacent.get(id) ?? [])]
+  const decks = new Map(spaces.map((space) => [space.id, space.tierId]))
+  const levels = new Map(tiers.map((tier) => [tier.id, tier]))
   return spaces.map((space) => {
-    const chapters = [...(space.source ?? '').matchAll(/(?:ch\.?|chap\.?|chapter)\s*(\d+)/gi)].map(
-      (match) => Number(match[1]),
-    )
-    // Every referenced chapter must be readable before this current room label is searchable.
-    const chapter = space.provenance === 'panel' && chapters.length ? Math.max(...chapters) : null
-    return document(
-      {
-        id: `place:${space.id}`,
-        kind: 'place',
-        title: space.name,
-        href: `/tour?space=${encodeURIComponent(space.id)}`,
-        chapter,
-      },
-      { titleFr: space.nameFr },
-    )
+    const tier = levels.get(space.tierId)
+    const interior = tier?.parentSpaceId ? tier : undefined
+    const parent = tier?.parentSpaceId ? decks.get(tier.parentSpaceId) : space.tierId
+    const deck = parent ? levels.get(parent)?.name.match(/\d+(?:-[A-Z])?/)?.[0] : undefined
+    return {
+      adjacentPlaces: neighborsOf(space.id),
+      parentPlace: interior ? 'place:' + interior.parentSpaceId : undefined,
+      areaNames: interior ? { fr: interior.nameFr, en: interior.name } : undefined,
+      ...document(
+        {
+          deck,
+          id: `place:${space.id}`,
+          kind: 'place',
+          title: space.name,
+          href: `/tour?space=${encodeURIComponent(space.id)}`,
+          chapter: placeChapter(space),
+        },
+        {
+          titleFr: space.nameFr,
+          aliases: [space.name, space.nameFr].flatMap(
+            (title) => title.match(/^(?:Room|Chambre) \d+\b/i)?.[0] ?? [],
+          ),
+        },
+      ),
+    }
   })
 }
 
@@ -166,7 +208,7 @@ async function buildSearchCatalog() {
       readDataFile<AbilityRecord[]>('abilities/abilities.json'),
       readDataFile<EventRecord[]>('events/events.json'),
       readDataFile<CatalogFaction[]>('factions/factions.json'),
-      readDataFile<{ spaces: SpaceRecord[] }>('ship/blueprint.json'),
+      readDataFile<SearchBlueprint>('ship/blueprint.json'),
       readDataFile<Array<{ number: number; title: string }>>('chapters/chapters.json'),
       loadAbilityVisibility(),
     ])
@@ -194,6 +236,7 @@ async function buildSearchCatalog() {
       ),
       ...chapters.map(({ number, title }) => {
         const note = voyageNotes.get(number)
+        const titleFr = note?.titleFr ?? publicText(title, 'fr', contentTexts.fr)
         const entry = document(
           {
             id: 'chapter:' + number,
@@ -203,18 +246,14 @@ async function buildSearchCatalog() {
             chapter: number,
           },
           {
-            titleFr:
-              'Chapitre ' +
-              number +
-              ' · ' +
-              (note?.titleFr ?? publicText(title, 'fr', contentTexts.fr)),
+            titleFr: 'Chapitre ' + number + ' · ' + titleFr,
             text: note ? note.en + ' ' + note.fr : '',
             aliases: translatedQueries(number),
             excerpt: note?.en,
             dated: true,
           },
         )
-        return { ...entry, excerptFr: note?.fr }
+        return { ...entry, chapterTitles: [title, titleFr], excerptFr: note?.fr }
       }),
       ...FILMS.map((film) => ({
         ...document(
@@ -243,7 +282,7 @@ async function buildSearchCatalog() {
       ...charactersIndex(characters),
       ...abilitiesIndex(abilities, { firstChapter: visibility.firstVisibleChapter, names }),
       ...eventsIndex(events),
-      ...placesIndex(blueprint.spaces),
+      ...placesIndex(blueprint),
       // No chapter-bound faction catalogue exists: withhold these entries under a cap.
       ...factions.map((faction) =>
         document(

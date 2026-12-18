@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { trackNavigation } from '$lib/search/currentView'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import AppGrid from '$lib/search/AppGrid.svelte'
   import Analytics from '$lib/analytics/Analytics.svelte'
@@ -24,6 +25,7 @@
   import { loadComfort } from '$lib/tour/comfort'
 
   export let data: LayoutData
+  trackNavigation()
 
   // Resume a saved audio preference even while its menu control is unmounted.
   onMount(() => {

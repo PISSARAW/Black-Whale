@@ -1,26 +1,40 @@
 <script lang="ts">
+  import { recent, withRecent, remember } from '$lib/search/recent'
+  import { liveView, homeOrigin, currentNavigation } from '$lib/search/currentView'
+  import { choicePrompt, suggestionHref } from '$lib/search/choice'
   import { page } from '$app/stores'
   import { goto } from '$app/navigation'
   import { link, locale } from '$lib/i18n'
   import { SiteSearchState } from './SiteSearchState.svelte'
-  import { sectionOf, sections } from './sections'
+  import { resultMeta } from './resultMeta'
   let { initial = '' }: { initial?: string } = $props()
   let query = $derived(initial)
   let active = $state(-1)
   let open = $state(false)
-  const search = new SiteSearchState(false)
+  const nav = $derived(currentNavigation($page.url, $liveView, $homeOrigin))
+  const search = new SiteSearchState(false, () => nav)
   const cap = $derived($page.data.spoilerFilter?.limit ?? null)
   const fr = $derived($locale === 'fr')
   const label = $derived(fr ? 'Rechercher' : 'Search')
-  const matches = $derived(search.responseFor(query, $locale, cap)?.results.slice(0, 5) ?? [])
+  const response = $derived(
+    withRecent(
+      search.responseFor(query, $locale, cap),
+      $page.url.searchParams.get('neutral') === '1' ? [] : $recent,
+    ),
+  )
+  const groupSize = $derived(response?.ambiguousCount ?? 0)
+  const matches = $derived(response?.results.slice(0, Math.max(5, groupSize)) ?? [])
 
   $effect(() => {
     const value = query.trim(),
       language = $locale,
-      limit = cap
+      limit = cap,
+      origin = nav
     active = -1
     if (!open || value.length < 2) return
-    const timeout = setTimeout(() => void search.run(value, language, limit), 300)
+    const timeout = setTimeout(() => {
+      if (origin === nav) void search.run(value, language, limit)
+    }, 300)
     return () => {
       clearTimeout(timeout)
       search.clear()
@@ -55,7 +69,9 @@
     const selected = open && matches[active]
     if (selected) {
       event.preventDefault()
-      void goto($link(selected.href))
+      const href = suggestionHref(query, response, selected)
+      remember(selected.id)
+      void goto($link(href))
     }
     open = false
   }}
@@ -63,6 +79,7 @@
     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) open = false
   }}
 >
+  {#if nav}<input type="hidden" name="nav" value={nav} />{/if}
   <input
     type="search"
     role="combobox"
@@ -95,10 +112,19 @@
     ></button
   >
   <ul id="bw-list" role="listbox" aria-label={label} hidden={!open || !matches.length}>
+    {#if groupSize}<li role="presentation" class="hint">
+        {choicePrompt(matches.slice(0, groupSize), $locale)}
+      </li>{/if}
     {#each matches as item, i (item.id)}
-      <li role="option" aria-selected={i === active} id={'bw-' + i}>
-        <a href={$link(item.href)} tabindex="-1" onmousedown={(e) => e.preventDefault()}
-          >{item.title}<small>{sections[sectionOf(item)][fr ? 1 : 0]}</small></a
+      <li class:choice={i < groupSize} role="option" aria-selected={i === active} id={'bw-' + i}>
+        <a
+          href={$link(suggestionHref(query, response, item))}
+          onclick={() => {
+            if (i >= groupSize) remember(item.id)
+          }}
+          tabindex="-1"
+          onmousedown={(e) => e.preventDefault()}
+          >{item.title}<small>{resultMeta(item, $locale)}</small></a
         >
       </li>
     {/each}
@@ -177,6 +203,20 @@
     overflow-wrap: anywhere;
     border-radius: 0.65rem;
   }
+  .hint {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    padding: 0.5rem 0.8rem;
+  }
+  .choice a {
+    background: rgba(200, 169, 86, 0.06);
+    margin-bottom: 2px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .choice a:hover,
+  .choice[aria-selected='true'] a,
   a:hover,
   [aria-selected='true'] a {
     background: #30404a;

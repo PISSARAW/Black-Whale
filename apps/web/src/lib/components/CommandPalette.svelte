@@ -1,4 +1,8 @@
 <script lang="ts">
+  import type { SearchResult } from '$lib/search/types'
+  import { recent, withRecent, remember } from '$lib/search/recent'
+  import { liveView, homeOrigin, currentNavigation } from '$lib/search/currentView'
+  import { suggestionHref } from '$lib/search/choice'
   import MangaIcon from '$lib/components/icons/MangaIcon.svelte'
   import { goto } from '$app/navigation'
   import { onDestroy, tick } from 'svelte'
@@ -11,14 +15,20 @@
 
   let { onClose }: { onClose: (restoreFocus?: boolean) => void } = $props()
   let query = $state('')
-  const search = new SiteSearchState()
+  const nav = $derived(currentNavigation($page.url, $liveView, $homeOrigin))
+  const search = new SiteSearchState(true, () => nav)
   const cap = $derived($page.data.spoilerFilter?.limit ?? null)
-  const response = $derived(search.responseFor(query, $locale, cap))
+  const response = $derived(
+    withRecent(
+      search.responseFor(query, $locale, cap),
+      $page.url.searchParams.get('neutral') === '1' ? [] : $recent,
+    ),
+  )
   const activeResult = $derived(response?.results[search.cursor])
   const activeResultId = $derived(activeResult ? searchResultId(search.cursor) : undefined)
 
   $effect(() => {
-    const scope = `${$locale}:${cap}`
+    const scope = search.scopeFor($locale, cap)
     if (search.scope && search.scope !== scope) search.clear()
   })
 
@@ -98,9 +108,15 @@
     void goto($link(href))
   }
 
+  function pick(item: SearchResult) {
+    const href = suggestionHref(query, response, item)
+    remember(item.id)
+    navigate(href)
+  }
+
   function activateInput() {
     if (!query.trim() && results[0]) return navigate(results[0].href)
-    if (activeResult) navigate(activeResult.href)
+    if (activeResult) pick(activeResult)
     else submitSearch()
   }
 
@@ -154,7 +170,7 @@
         error={search.error}
         cursor={search.cursor}
         onSearch={submitSearch}
-        onPick={navigate}
+        onPick={pick}
       />
     {/if}
     {#if results.length}

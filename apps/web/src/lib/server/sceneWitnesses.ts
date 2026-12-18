@@ -6,6 +6,7 @@ export const witnesses: Record<string, string[]> = {
   '359.0': ['kakin-announcer'],
   '366.3': ['loberry'],
   '370.1': ['sakata'],
+  '370.2': ['yuri'],
   '371.0': ['sakata', 'hashito'],
   '380.1': ['tsudonke', 'feitan-portor'],
   '380.14': ['botobai-gigante', 'mizuri'],

@@ -14,7 +14,7 @@ function at(targetEventId: string, revealedThroughChapter: number) {
 describe('sourced body observations aboard the Black Whale', () => {
   it('resolves every reviewed subject, reference and bilingual label', async () => {
     const people = await readDataFile<{ id: string }[]>('characters/characters.json')
-    expect(evidence).toHaveLength(63)
+    expect(evidence).toHaveLength(67)
     expect([...new Set(evidence.map((e) => e.kind))].sort()).toEqual([
       'consciousness',
       'health',
@@ -153,4 +153,24 @@ it('records both sides of the contact without granting a borrowed ability or dat
     ['chiyamasi', 'muteking', 'muteking-charge'],
     ['yushohi', 'muteking', 'muteking-contact'],
   ])
+})
+
+it('ends each observed effect on its own host and only after the relevant chapter', () => {
+  for (const [subject, id, key, value] of [
+    ['sayird', 'ch-361-kurapika-steals-sayird-s-ability', 'agency', 'agency-restored'],
+    ['loberry', 'ch-369-silent-majority-possesses-loberry', 'silent-majority', 'doll-visible'],
+    ['loberry', 'ch-370-silent-majority-kills-barrigen', 'silent-majority', 'doll-gone'],
+    [
+      'koroabde',
+      'ch-381-predator-devours-sale-sale-s-guardian-spirit-beast',
+      'smoke-clone',
+      'smoke-cleared',
+    ],
+  ] as const) {
+    const chapter = Number(id.split('-')[1])
+    const match = (n: number) =>
+      at(id, n).filter((row) => row.subjectId === subject && row.key === key)
+    expect(match(chapter)).toMatchObject([{ value }])
+    expect(() => match(chapter - 1)).toThrow('Target unavailable')
+  }
 })

@@ -115,6 +115,15 @@ export interface Step {
 // A phase can include witnesses and inferred participants at the same instant.
 export type Phase = Step & { simultaneous?: Pick<Step, 'people' | 'place' | 'detail' | 'kind'>[] }
 export const extra: Record<string, Phase[]> = {
+  '381.2': [
+    {
+      before: true,
+      people: ['koroabde', 'rihan'],
+      place: room(1008),
+      detail:
+        'Koroabde parle à voix basse à Rihan. Predator dévore le double au-dessus du garde avant de se retourner vers la gardienne près du lit.',
+    },
+  ],
   // Playback only dates the viewers. Neither recorded passage has a known time.
   '395.0': [
     {

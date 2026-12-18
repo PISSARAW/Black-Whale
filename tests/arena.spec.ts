@@ -27,6 +27,8 @@ test.describe('Arena playable journey', () => {
   })
 
   test('opens Arena modes from the menu and preserves the locale', async ({ page }) => {
+    // Panel changes scroll the heading into view. Keep the link still during the click.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/fr/arena')
     const briefing = page.getByRole('dialog', { name: /Touchez votre adversaire/ })
 
@@ -46,7 +48,10 @@ test.describe('Arena playable journey', () => {
     await expect(page.getByText('Verrouillée').first()).toBeVisible()
 
     await page.getByRole('button', { name: 'Défis du Nen' }).click()
-    await page.getByRole('link', { name: 'Déplacer le Ryu' }).click()
+    await expect(page.getByRole('heading', { name: 'Défis du Nen', exact: true })).toBeFocused()
+    const ryu = page.getByRole('link', { name: 'Déplacer le Ryu', exact: true })
+    await expect(ryu).toHaveAttribute('href', '/fr/arena?challenge=ryu')
+    await ryu.click()
     await expect(page).toHaveURL(/\/fr\/arena\?challenge=ryu$/)
     await expect(briefing).toBeVisible()
 

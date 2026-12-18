@@ -1047,7 +1047,7 @@
     "chapterTitle": "Awakening",
     "sequence": 1,
     "title": "Halkenburg commits to the Succession Contest",
-    "summary": "After failing to shoot Nasubi or himself, Halkenburg accepts the fight and awakens his collective Nen ability.",
+    "summary": "After failing to shoot Nasubi or himself, Halkenburg accepts the contest. His marked supporters amplify their aura when they gather with a shared purpose. Halkenburg fires a Nen arrow at Shikaku.",
     "legacyTitles": ["Halkenburg Collapse"],
     "occurredAt": {
       "basis": "derived",
@@ -1088,7 +1088,7 @@
     "chapterTitle": "Escape",
     "sequence": 1,
     "title": "Kacho and Fugetsu attempt to escape",
-    "summary": "During Melody’s flute solo, Keeney helps the twins board a lifeboat. Spectral hands surround them as they leave the ship.",
+    "summary": "During Melody’s solo, Keeney leads the twins down the emergency corridor. He stays by the launch door and takes his own life after the lifeboat departs. Spectral hands surround the twins outside the ship.",
     "occursOnBlackWhale": false,
     "legacyTitles": [],
     "occurredAt": {
@@ -1130,7 +1130,7 @@
     "chapterTitle": "Escape",
     "sequence": 3,
     "title": "Without You rejoins Fugetsu aboard the Black Whale",
-    "summary": "Fugetsu escapes through Magical Worm. Kacho’s Guardian Spirit Beast, Without You, takes Kacho’s appearance and stays with Fugetsu.",
+    "summary": "Fugetsu enters Magical Worm alone. Without You takes Kacho’s form and joins her in the tunnel. They return to a bedroom on board while Kacho’s body remains in the lifeboat.",
     "occursOnBlackWhale": true,
     "legacyTitles": [],
     "id": "ch-383-without-you-rejoins-fugetsu-aboard-the-black-whale",
@@ -2452,7 +2452,7 @@
     "chapterTitle": "Loyalty",
     "sequence": 1,
     "title": "Halkenburg's burial confirms his soul survives",
-    "summary": "Nasubi observes that Halkenburg's flame is unlit and confirms that his succession rights remain while his soul inhabits another body.",
+    "summary": "Ten priests relieve the guards at the gate to the king’s quarters. In the burial chamber Nasubi notes that Halkenburg’s flame remains unlit. His rights survive while his soul occupies another body.",
     "legacyTitles": [],
     "occurredAt": {
       "basis": "derived",

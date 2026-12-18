@@ -281,6 +281,13 @@ const observations: readonly Observation[] = [
   ['prince-kacho', 'life', 'life', 'dead', kacho],
   ['prince-kacho', 'nen', 'guardian', 'without-you', kacho],
   [
+    'prince-fugetsu',
+    'nen',
+    'magical-worm',
+    'magical-worm',
+    'ch-383-without-you-rejoins-fugetsu-aboard-the-black-whale',
+  ],
+  [
     'kurapika',
     'nen',
     'stealth-dolphin',

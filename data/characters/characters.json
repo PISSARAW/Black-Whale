@@ -927,32 +927,21 @@
         "note": "Aboard, but never shown in volumes 34–36; the Troupe only discusses and searches for him"
       },
       {
-        "location": "tier-3-residential-standard",
-        "fromChapterId": "ch-392",
-        "note": "Promenade dans le Secteur Passager du Pont 3"
-      },
-      {
-        "location": "tier-3-cineplex",
-        "fromChapterId": "ch-392",
-        "note": "Séance de cinéma, rencontre avec Zakuro et Lynch"
-      },
-      {
-        "location": "tier-3-cineplex",
-        "fromChapterId": "ch-393",
-        "note": "Discussion avec Hinrigh Biganduffno"
-      },
-      {
-        "location": "tier-1-royal-residential-sector",
-        "fromChapterId": "ch-393",
-        "note": "Accepte de monter au Pont 1 à la demande de Hinrigh"
+        "location": "tier-1-vip-casino",
+        "fromChapterId": "ch-405.1",
+        "untilChapterId": "ch-405.1",
+        "presenceKind": "SIGHTING",
+        "note": "Bonolenov spots the real Hisoka at a gaming machine. The earlier cinema visitor was Bonolenov."
       },
       {
         "location": "tier-1-vip-casino",
-        "fromChapterId": "ch-405",
-        "note": "Bonolenov spots Hisoka at a gaming machine in the VIP casino."
+        "fromChapterId": "ch-420.2",
+        "untilChapterId": "ch-420.3",
+        "presenceKind": "CONTINUOUS",
+        "note": "From the encounter to the actual dodge. Only Tserriednich is seen leaving by the emergency stair."
       }
     ],
-    "modifiedAt": "2026-12-14",
+    "modifiedAt": "2026-12-18",
     "sources": [
       {
         "chapterId": "ch-340"
@@ -42227,10 +42216,13 @@
       },
       {
         "location": "tier-1-vip-casino",
-        "fromChapterId": "ch-405"
+        "fromChapterId": "ch-405.1",
+        "untilChapterId": "ch-405.1",
+        "presenceKind": "SIGHTING",
+        "note": "Crosses the casino in the Owl's guise. No later sighting establishes his presence during the confrontation."
       }
     ],
-    "modifiedAt": "2026-11-13",
+    "modifiedAt": "2026-12-18",
     "sources": [
       {
         "chapterId": "ch-377"

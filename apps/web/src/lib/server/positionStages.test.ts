@@ -316,7 +316,22 @@ describe('voyage positions by physical body', () => {
     expect(at('prince-benjamin', '411.1').locationId).toContain('1001')
     expect(at('balsamilco-might', '411.1').locationId).toContain('justice')
     expect(at('prince-halkenburg', '411.1').locationId).not.toBe('tier-2-ministry-of-justice')
-    expect(at('hisoka', '420.1').status).not.toBe('CONFIRMED')
+  })
+  it('separates the casino patrols, the encounter, the dodge and the exit', () => {
+    const at = snapshot(420)
+    const casino = { status: 'CONFIRMED', locationId: 'tier-1-vip-casino' }
+    for (const ref of ['419.5', '420.1', '420.2', '420.3']) {
+      expect(at('prince-tserriednich', ref), ref).toMatchObject(casino)
+      expect(at('bonolenov-ndongo', ref), ref).not.toMatchObject(casino)
+      if (ref === '420.2' || ref === '420.3') expect(at('hisoka', ref), ref).toMatchObject(casino)
+      else expect(at('hisoka', ref), ref).not.toMatchObject(casino)
+    }
+    expect(at('hisoka', '420.4')).toMatchObject({ status: 'PROBABLE', locationId: 'tier-1' })
+    expect(at('bonolenov-ndongo', '420.4')).toMatchObject({
+      status: 'POSSIBLE',
+      locationId: 'tier-1',
+    })
+    expect(at('hisoka', 'phase:420.3-0')).not.toMatchObject(casino)
     expect(at('prince-tserriednich', '420.4').locationId).toBe('tier-1-exterior-main-deck')
   })
 })

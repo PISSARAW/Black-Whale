@@ -38,7 +38,7 @@ describe('the 411–420 publication batch', () => {
     }
   })
 
-  it('moves Tserriednich from the casino to the exterior deck, with Hisoka left inside', () => {
+  it('moves Tserriednich from the casino to the exterior deck, without extending either earlier sighting', () => {
     const prince = catalogue.characters.find(({ id }) => id === 'prince-tserriednich')!
     const hisoka = catalogue.characters.find(({ id }) => id === 'hisoka')!
     const route = planTrajectory(prince.mapTrajectory!)
@@ -48,9 +48,26 @@ describe('the 411–420 publication batch', () => {
       { location: 'tier-1-vip-casino', from: 'ch-419.5' },
       { location: 'tier-1-exterior-main-deck', from: 'ch-420.4' },
     ])
+    const impostor = catalogue.characters.find((c) => c.id === 'bonolenov-ndongo')!
+    const casino = 'tier-1-vip-casino'
+    for (const person of [hisoka, impostor]) {
+      expect(person.mapTrajectory).toContainEqual(
+        expect.objectContaining({
+          location: casino,
+          fromChapterId: 'ch-405.1',
+          untilChapterId: 'ch-405.1',
+          presenceKind: 'SIGHTING',
+        }),
+      )
+    }
+    expect(impostor.mapTrajectory?.at(-1)?.untilChapterId).toBe('ch-405.1')
+    expect(hisoka.mapTrajectory?.some((l) => l.location.startsWith('tier-3'))).toBe(false)
+    expect(impostor.mapTrajectory?.some((l) => l.location === 'tier-3-cineplex')).toBe(true)
     expect(hisoka.mapTrajectory?.at(-1)).toMatchObject({
-      location: 'tier-1-vip-casino',
-      fromChapterId: 'ch-405',
+      location: casino,
+      fromChapterId: 'ch-420.2',
+      untilChapterId: 'ch-420.3',
+      presenceKind: 'CONTINUOUS',
     })
   })
 

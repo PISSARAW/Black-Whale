@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { loadingInterlude } from '$lib/components/interludes/loading'
   import { CabinVents } from '$lib/tour/cabinVent'
   import { InspectionBeam } from '$lib/tour/roomInspection'
   import { createPhotoStudio } from '$lib/tour/photoStudio'
@@ -5126,7 +5127,7 @@
   ></canvas>
 
   {#if !ready && !unavailable}
-    <div class="absolute inset-0 grid place-items-center text-sm text-[#FFFFF0]/60">
+    <div class="absolute inset-0 grid place-items-center text-sm text-[#FFFFF0]/60" use:loadingInterlude>
       {loadingLabel}
     </div>
   {/if}

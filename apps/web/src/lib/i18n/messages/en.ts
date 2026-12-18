@@ -3161,6 +3161,8 @@ export const en = {
   },
 
   layout: {
+    issueNumber: 'No.',
+    pageLoading: 'Loading…',
     skipToContent: 'Skip to main content',
     brandHome: 'Explore Black Whale — Home',
     brandTagline: 'Succession Archive',

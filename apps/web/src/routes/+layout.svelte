@@ -7,10 +7,12 @@
   import Analytics from '$lib/analytics/Analytics.svelte'
   import '../app.css'
   import './navigation-dialog.css'
+  import { interludeActive, loadingInterlude } from '$lib/components/interludes/loading'
+  import PageInterlude from '$lib/components/PageInterlude.svelte'
   import AppFooter from '$lib/components/AppFooter.svelte'
   import { routeTransitionKey } from '$lib/fighting/fightNavigation'
   import { beforeNavigate } from '$app/navigation'
-  import { page } from '$app/stores'
+  import { navigating, page } from '$app/stores'
   import GlobalHatsuController from '$lib/nen/GlobalHatsuController.svelte'
   import GlobalHatsuEffects from '$lib/nen/GlobalHatsuEffects.svelte'
   import CommandPalette from '$lib/components/CommandPalette.svelte'
@@ -18,9 +20,11 @@
   import AmbientToggle from '$lib/audio/AmbientToggle.svelte'
   import LanguageSwitcher from '$lib/i18n/LanguageSwitcher.svelte'
   import SpoilerFilter from '$lib/components/SpoilerFilter.svelte'
-  import { portugueseWalk, spanishWalk, arabicWalk, link, locale, routePath, t } from '$lib/i18n'
+  import { portugueseWalk, spanishWalk, arabicWalk, link, locale, parsePathname, routePath, t } from '$lib/i18n'
   import { cinemaCopy } from '$lib/cinema/copy'
   import { onMount, tick } from 'svelte'
+  import { sharedAudioContext, resumeSharedContext } from '$lib/audio/context'
+  import { audioLevel } from '$lib/audio/output'
   import { ambientWasEnabled, startAmbient } from '$lib/audio/ambient'
   import type { LayoutData } from './$types'
   import { PUBLIC_FEATURES } from '$lib/config/features'
@@ -136,7 +140,16 @@
     else void openOverlay('palette')
   }
 
-  beforeNavigate(() => closeOverlay(false))
+  beforeNavigate(({ from, to }) => {
+    closeOverlay(false)
+    if (to && from?.url.pathname !== to.url.pathname) {
+      // Unlock during the initiating gesture, before the delayed WebGL import.
+      if (audioLevel('effects') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sharedAudioContext()
+        resumeSharedContext()
+      }
+    }
+  })
 </script>
 
 <svelte:head>
@@ -302,7 +315,16 @@
       {/if}
     </dialog>
 
-    <main id="main-content">
+    <div role="status">
+      {#if $navigating?.to && $navigating.from?.url.pathname !== $navigating.to.url.pathname}
+        <span hidden use:loadingInterlude></span>
+      {/if}
+      {#if $interludeActive}
+        <PageInterlude language={parsePathname($navigating?.to?.url.pathname ?? $page.url.pathname).locale} />
+      {/if}
+    </div>
+
+    <main id="main-content" aria-busy={!!$navigating}>
       {#key routeTransitionKey($page.url.pathname)}
         <div class="route-shell">
           <slot />

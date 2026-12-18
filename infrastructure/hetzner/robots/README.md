@@ -1,9 +1,14 @@
 # Public crawler signals
 
-On the production host run `sh infrastructure/hetzner/robots/install.sh` as root,
-then validate and reload the production Caddyfile as in the deployment script.
-The optional import is inactive on other hosts. Caddy uses its existing /config
-volume. The cron job refreshes official address lists daily and downloads the new
+Production deploys install the tracking files before migrations and validate the
+Caddyfile with the production volume. The first install needs network access.
+Later deploys reuse the saved ranges and ASN data. The daily cron refreshes both.
+After reload, check_active.py checks the public hostname, log file and masking.
+For a manual repair, run `sh infrastructure/hetzner/robots/install.sh` as root
+on the production host, then validate, reload and check as in deploy.sh.
+Incomplete access records are counted under `skipped` in the report.
+
+The cron job refreshes official address lists daily and downloads the new
 monthly [DB-IP Lite](https://db-ip.com/db/download/ip-to-asn-lite) CSV locally
 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). No visitor address
 is submitted to a lookup service. The source URLs are in refresh.py.

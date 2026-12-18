@@ -116,6 +116,13 @@ def views(start, end):
         '-X','-qAt','-U','umami','-d','umami','-v','ON_ERROR_STOP=1'],input=sql,text=True)
     return [json.loads(line) for line in rows.splitlines()]
 
+def parse_hit(row):
+    mask = 48 if ':' in row['network'] else 24
+    network = ipaddress.ip_network(f"{row['network']}/{mask}", strict=True)
+    ts = row['ts'] + row.get('duration', 0)
+    return ts, network, *evidence(row), row['route_hash'], row['status']
+
+
 def report(start, end):
     assert start.tzinfo and end.tzinfo and start < end
     files = sorted((ROOT/'logs').glob('traffic*.json*'))
@@ -129,15 +136,13 @@ def report(start, end):
             for line in f:
                 try:
                     row = json.loads(line)
-                except ValueError:
+                    if not start.timestamp()-12 <= row['ts'] < end.timestamp():
+                        continue
+                    hit = parse_hit(row)
+                except (KeyError, TypeError, ValueError):
+                    # Some early Caddy errors bypass the log_append handlers.
                     skipped += 1
                     continue
-                if not start.timestamp()-12 <= row['ts'] < end.timestamp():
-                    continue
-                mask = 48 if ':' in row['network'] else 24
-                network = ipaddress.ip_network(f"{row['network']}/{mask}", strict=True)
-                ts = row['ts'] + row.get('duration',0)
-                hit = (ts, network, *evidence(row), row['route_hash'], row['status'])
                 if row['ts'] >= start.timestamp():
                     hits.append(hit)
                 if row['status'] == 200:

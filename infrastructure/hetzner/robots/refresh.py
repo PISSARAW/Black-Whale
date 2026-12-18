@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import urllib.request
 
 ROOT = Path('/var/lib/docker/volumes/black-whale_caddy_config/_data/bw-robots')
@@ -55,13 +56,13 @@ def refresh():
     data = '\n'.join(lines) + '\n'
     path = ROOT / 'ranges/official.caddy'
     old = path.read_text() if path.exists() else ''
-    config = Path('/opt/black-whale/infrastructure/docker/Caddyfile').read_bytes()
     if data != old:
         tmp = path.with_suffix('.tmp')
         tmp.write_text(data)
         tmp.replace(path)
         try:
-            if b'import /config/bw-robots/' in config:
+            if '--install' not in sys.argv:
+                config = Path('/opt/black-whale/infrastructure/docker/Caddyfile').read_bytes()
                 for action in ('validate', 'reload'):
                     subprocess.run(['docker','exec','-i','black-whale-caddy-1','caddy',action,
                                     '--config','-','--adapter','caddyfile'],input=config,check=True)

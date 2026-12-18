@@ -27,6 +27,7 @@ jobs:
           # Building the production images from scratch can exceed ten minutes.
           command_timeout: 20m
           script: |
+            set -eu
             cd /opt/black-whale
             git fetch origin main
             candidate='${{ github.event.workflow_run.head_sha }}'
@@ -41,5 +42,10 @@ jobs:
               echo 'This commit or a newer release is already healthy; skipping stale deployment.'
               exit 0
             fi
+            # A delayed CI run must not remove the production logging hook.
+            git show "$candidate:infrastructure/docker/Caddyfile" | grep -Fq 'import /config/bw-robots/privacy.caddy' || {
+              echo 'Skipping release without mandatory crawler logging.'
+              exit 0
+            }
             git reset --hard "$candidate"
             ./infrastructure/hetzner/deploy.sh

@@ -33,7 +33,7 @@ map {header.User-Agent} {agent_class} {
 log_append <agent {agent_class}
 log_append <network {remote_host}
 log_append <route_hash {http.request.uri.path}
-import /config/bw-robots/ranges/*.caddy
+import /config/bw-robots/ranges/official.caddy
 log {
 	output file /config/bw-robots/logs/traffic.json {
 		mode 0600

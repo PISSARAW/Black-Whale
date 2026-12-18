@@ -44,6 +44,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Check production crawler tracking
+        working-directory: infrastructure/hetzner/robots
+        run: |
+          sh -n ../deploy.sh
+          sh -n install.sh
+          grep -Fxq 'import /config/bw-robots/ranges/official.caddy' privacy.caddy
+          grep -Eq '^[[:space:]]+import /config/bw-robots/privacy[.]caddy$' ../../docker/Caddyfile
+          python3 -B -m unittest
+
       # No `version:` here on purpose. The action reads the `packageManager`
       # field in package.json, and pinning a second version makes it refuse to
       # run at all rather than pick one.

@@ -126,6 +126,12 @@ reclaim_build_space() {
 echo "Deploying $IMAGE_TAG"
 chmod 600 "$env_file"
 compose config --quiet
+# Initialize the named volume on a fresh host without starting the proxy.
+if ! docker volume inspect black-whale_caddy_config >/dev/null 2>&1; then
+  compose run --rm --no-deps --entrypoint true caddy
+fi
+sh "$project_dir/infrastructure/hetzner/robots/install.sh"
+compose run --rm --no-deps -T --entrypoint caddy caddy validate --config - --adapter caddyfile < "$project_dir/infrastructure/docker/Caddyfile"
 prune_old_release_images
 reclaim_build_space
 compose build --pull
@@ -152,6 +158,8 @@ compose up -d --remove-orphans
 # otherwise left serving the old routes after an application deployment. Feed
 # the host file through stdin because Git can replace a file bind mount’s inode.
 compose exec -T caddy caddy reload --config - --adapter caddyfile < "$project_dir/infrastructure/docker/Caddyfile"
+compose exec -T caddy wget -qO- http://127.0.0.1:2019/config/ |
+  python3 "$project_dir/infrastructure/hetzner/robots/check_active.py"
 compose ps
 
 # Discovery submission is deliberately after the healthy stack is live. The

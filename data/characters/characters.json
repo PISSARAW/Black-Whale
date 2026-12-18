@@ -2395,10 +2395,6 @@
       {
         "location": "tier-1-royal-residential-sector-room-1001",
         "fromChapterId": "ch-417.2"
-      },
-      {
-        "location": "tier-2-ministry-of-justice",
-        "fromChapterId": "ch-417.5"
       }
     ],
     "modifiedAt": "2026-11-13",

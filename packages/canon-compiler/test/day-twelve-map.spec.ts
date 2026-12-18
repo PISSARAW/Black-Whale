@@ -1,3 +1,6 @@
+import { JUSTICE_HEARING } from '../src/scenes/chapter-410'
+import { CHAPTER_416 } from '../src/scenes/chapter-416'
+import { CHAPTER_417 } from '../src/scenes/chapter-417'
 import { expect, it, vi } from 'vitest'
 import type { PrismaClient } from '@prisma/client'
 import { loadCatalogue } from '../src/catalogue'
@@ -74,4 +77,23 @@ it('does not pin the card table to a confirmed deck or backdate the abduction', 
       ['morena-prudo', 'borksen'].includes(id) ? 'ch-407.1' : 'ch-408.1',
     )
   }
+})
+
+it('records the four participants once and leaves the succession plan unlocated', () => {
+  const hearing = JUSTICE_HEARING.scenes[0]!
+  const { chapters, events } = loadCatalogue()
+  const scene = chapters.find((c) => c.number === 410)!.timeline![2]!
+  expect(hearing.event).toBe(events.find((e) => e.chapter === 410 && e.sequence === 3)?.title)
+  expect(hearing.participants.map(([id]) => id)).toEqual(scene.charactersInvolved)
+  expect(hearing.location).toBe('tier-2-ministry-of-justice')
+  expect(
+    route('prince-benjamin')
+      .filter((l) => l.location === hearing.location)
+      .map((l) => l.fromChapterId),
+  ).toEqual(['ch-410.3'])
+  expect(CHAPTER_417.scenes.at(-1)?.location).toBeUndefined()
+  for (const chapter of [CHAPTER_416, CHAPTER_417])
+    expect(
+      chapter.scenes.flatMap((s) => s.moves ?? []).some((m) => m.slug === 'prince-benjamin'),
+    ).toBe(false)
 })

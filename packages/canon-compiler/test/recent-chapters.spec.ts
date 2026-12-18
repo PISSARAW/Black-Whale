@@ -94,7 +94,7 @@ it('does not turn a departure or an escort assignment into a confirmed arrival',
   expect(evacuation.location).toContain('room-1011')
   expect(evacuation.participants.map(([id]) => id)).toEqual(['seiko-hui-guo-rou', 'bachaem'])
   expect(evacuation.moves).toBeUndefined()
-  expect(CHAPTER_417.scenes.at(-1)?.moves?.map((m) => m.slug)).toEqual(['prince-benjamin'])
+  expect(CHAPTER_417.scenes.at(-1)?.moves).toBeUndefined()
   for (const id of ['coventoba', 'balsamilco-might']) {
     const guard = catalogue.characters.find((c) => c.id === id)!
     expect(planTrajectory(guard.mapTrajectory!).at(-1)?.location).toContain('room-1001')

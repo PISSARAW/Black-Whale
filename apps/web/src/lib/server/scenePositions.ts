@@ -1,3 +1,4 @@
+import { supportPhases } from './supportPhases'
 import { pallbearers, symbiosisPhases } from './symbiosisPhases'
 import { hideoutPhases } from './hideoutPhases'
 import { remoteBodies, witnesses } from './sceneWitnesses'
@@ -222,6 +223,7 @@ export const extra: Record<string, Phase[]> = {
     },
   ],
   ...hideoutPhases,
+  ...supportPhases,
   ...symbiosisPhases,
   '400.0': [
     {
@@ -406,21 +408,12 @@ export function bodies(s: ClockScene): Step[] {
   // The letter tour covers several suites. Only the residents and observers
   // of this stop are pinned here, not the whole party for the entire tour.
   if (s.id === '402.0') {
-    steps.push(
-      {
-        people: ['prince-luzurus', 'kanjidol'],
-        place: room(1007),
-        kind: 'sighting',
-        detail: 'Luzurus reçoit la lettre de Kacho devant Basho et Kanjidol en 1007.',
-      },
-      {
-        people: ['scairt', 'basho'],
-        place: room(1007),
-        kind: 'sighting',
-        detail:
-          'À l’entrée de la 1007, Kaiser voit Basho rejoindre Scairt après la remise du talisman à Fugetsu.',
-      },
-    )
+    steps.push({
+      people: ['prince-luzurus', 'kanjidol'],
+      place: room(1007),
+      kind: 'sighting',
+      detail: 'Luzurus reçoit la lettre de Kacho devant Basho et Kanjidol en 1007.',
+    })
   }
   // Kanjidol only identifies the off-duty guards in the later account.
   // They cannot be identified with the unnamed sleepers attacked on day 12.

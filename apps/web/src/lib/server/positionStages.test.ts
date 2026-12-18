@@ -127,7 +127,11 @@ describe('voyage positions by physical body', () => {
       const frame = [...frames.values()].find((f) => f.scenes.some((s) => s.id === ref))!
       expect(simulation, ref).toBeTruthy()
       expect(frame.moment.time!.earliest).toBe((reference.day - 1) * 24 - 12 + reference.lo / 3600)
-      for (const step of frame.steps)
+      const visits =
+        ref === '402.0'
+          ? [frame, frames.get('phase:402.0-0')!, frames.get('phase:402.0-1')!]
+          : [frame]
+      for (const step of visits.flatMap((visit) => visit.steps))
         for (const id of step.people) {
           observations++
           affected.add(id)
@@ -140,7 +144,7 @@ describe('voyage positions by physical body', () => {
     // The 1007 stop during the letter tour adds four distinct witnesses.
     for (const id of ['prince-luzurus', 'kanjidol', 'basho', 'scairt'])
       expect(affected.has(id)).toBe(true)
-    expect(observations).toBe(86)
+    expect(observations).toBe(89)
     expect(affected.size).toBe(68)
     expect(formatShipTime(sceneTimes.get('378.0')!.simulation!)).toBe('J4 09:21:20 – 09:50:51')
     expect(formatShipTime(sceneTimes.get('412.2')!.simulation!)).toBe('J12 10:00:00 – 10:04:09')

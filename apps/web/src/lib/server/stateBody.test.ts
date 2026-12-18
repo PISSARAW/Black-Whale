@@ -14,7 +14,7 @@ function at(targetEventId: string, revealedThroughChapter: number) {
 describe('sourced body observations aboard the Black Whale', () => {
   it('resolves every reviewed subject, reference and bilingual label', async () => {
     const people = await readDataFile<{ id: string }[]>('characters/characters.json')
-    expect(evidence).toHaveLength(69)
+    expect(evidence).toHaveLength(73)
     expect([...new Set(evidence.map((e) => e.kind))].sort()).toEqual([
       'consciousness',
       'health',

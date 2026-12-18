@@ -277,8 +277,16 @@ const observations: readonly Observation[] = [
     'collective-nen',
     'ch-382-halkenburg-commits-to-the-succession-contest',
   ],
+  ['keeney', 'life', 'life', 'dead', 'ch-383-kacho-and-fugetsu-attempt-to-escape'],
   ['prince-kacho', 'life', 'life', 'dead', kacho],
   ['prince-kacho', 'nen', 'guardian', 'without-you', kacho],
+  [
+    'prince-fugetsu',
+    'nen',
+    'magical-worm',
+    'magical-worm',
+    'ch-383-without-you-rejoins-fugetsu-aboard-the-black-whale',
+  ],
   [
     'kurapika',
     'nen',

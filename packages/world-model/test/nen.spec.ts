@@ -91,3 +91,31 @@ it('projects each reviewed transit once at the reader limit', () => {
   ])
   expect(visible.some((t) => t.characterId === 'prince-marayam')).toBe(false)
 })
+
+it('attributes Door to Voconte without moving the owner or treating all witnesses as travellers', () => {
+  const transfers = (limit: number) =>
+    nenTransits(catalogue, limit).filter((t) => t.abilityId === 'voconte-hideout-doors')
+  expect(transfers(408)).toEqual([])
+  expect(transfers(409).map((t) => [t.chapter, t.characterId])).toEqual([
+    [394, 'tassi'],
+    [398, 'hinrigh-biganduffno'],
+    [398, 'nobunaga-hazama'],
+    [399, 'nobunaga-hazama'],
+    [399, 'hinrigh-biganduffno'],
+  ])
+  expect(transfers(420)).toEqual(transfers(409))
+  const query = {
+    eventId: 'day10-tassi-heilly-transfer',
+    characterId: 'tassi',
+    revealedThroughChapter: 420,
+  }
+  expect(nenTransitAt(catalogue, query)?.status).toBe('TRAVERSED')
+  for (const characterId of ['maizan', 'bille', 'voconte', 'gipper'])
+    expect(nenTransitAt(catalogue, { ...query, characterId })).toBeNull()
+  expect(
+    nenTransitAt(
+      { ...catalogue, abilities: catalogue.abilities.filter((a) => a.ownerId !== 'voconte') },
+      query,
+    ),
+  ).toBeNull()
+})

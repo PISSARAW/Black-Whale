@@ -398,7 +398,7 @@ export const hatsuFr: Record<HatsuId, HatsuTextOverride> = {
     action: 'Projeter le double',
     instruction:
       'Envoyez le double hors d’une section et il traverse tout ; toucher le corps endormi qu’il a laissé derrière lui le ramène aussitôt.',
-    rule: 'La conscience de Hanzo quitte son corps endormi sous forme de double invisible, mais doit revenir si l’on dérange ce corps.',
+    rule: 'Hanzo contrôle un double capable de traverser les murs et de maîtriser une personne. Déranger son corps endormi interrompt la projection.',
     cost: 'Un corps inconscient et immobile',
   },
   'biohazard-hinrigh': {

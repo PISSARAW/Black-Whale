@@ -225,6 +225,7 @@ describe('room appearance evidence', () => {
     expect(room3101).toContain('Bathroom-side bypass')
     expect(cineplex).toContain('Unidentified auditorium')
     expect(heillyHideout).toContain('at least eight chairs')
-    expect(justiceBureau).toContain('Room 1010 · judicial interrogation office')
+    expect(justiceBureau).toContain('Judicial interrogation office')
+    expect(justiceBureau).not.toContain('1010')
   })
 })

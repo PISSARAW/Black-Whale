@@ -8,6 +8,10 @@ import type { ChapterScenes } from './apply.js'
 export const CHAPTER_418: ChapterScenes = {
   chapter: 418,
   idPrefix: 'ch418',
+  retiredPresenceIds: ['ch418-presence-danjin-room1004'],
+  async repair(prisma) {
+    await prisma.eventParticipation.deleteMany({ where: { id: 'ch418-participation-3-danjin' } })
+  },
   scenes: [
     {
       event: 'Tserriednich tests the limits of Parallel Future',
@@ -37,9 +41,8 @@ export const CHAPTER_418: ChapterScenes = {
         ['salkov', 'ACTIVE'],
         ['theta', 'OBSERVER'],
         ['vantine', 'OBSERVER'],
-        ['danjin', 'OBSERVER'],
       ],
-      moves: ['salkov', 'danjin'].map((slug) => ({
+      moves: ['salkov'].map((slug) => ({
         slug,
         location: 'tier-1-royal-residential-sector-room-1004',
         id: `ch418-presence-${slug}-room1004`,

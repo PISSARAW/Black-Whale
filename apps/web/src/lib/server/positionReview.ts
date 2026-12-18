@@ -100,9 +100,12 @@ group('407.1 409.1', 'morena-prudo borksen', {
   reason:
     'Ch. 407–410 · La négociation se poursuit dans le même local, sans lien établi avec la pièce où Hinrigh a caché son émetteur. Le niveau 2 reste hypothétique.',
 })
-group('408.0 409.0 410.0', 'morena-prudo borksen gelato orarge voconte yokotani', {
+group('408.0', 'morena-prudo borksen gelato orarge voconte yokotani', {
+  reason: 'Ch. 408 · Les témoins entourent la table. Le niveau du local reste incertain.',
+})
+group('409.0 410.0', 'morena-prudo borksen gelato orarge voconte yokotani', {
   reason:
-    'Ch. 408–410 · La déduction de Borksen situe le local entre les niveaux 2 et 3. La continuité du jeu ne confirme ni l’étage exact ni la position de chacun à chaque instant.',
+    'Ch. 409–410 · Le bruit de la porte centrale et la réponse de Morena situent le local entre les niveaux 2 et 3. Le rattachement au N2 sur la carte est approximatif.',
 })
 group('413.1 413.2 414.3 415.0 415.1', 'nasubi-hui-guo-rou nugui', {
   reason:
@@ -129,12 +132,23 @@ group('415.1', 'queen-oito shimanu oito-nephew-fake-woble', {
   reason:
     'Ch. 415 · Le groupe reste dans la suite 1014 entre la préparation du message et le confinement. Seul Kurapika remet les cartes à Babimyna.',
 })
-group('414.1 414.2 415.2', 'ridge kanjidol', {
+group('414.1 414.2 415.2', 'kanjidol', {
   source: '414.0',
   corroboration: '415.7',
   kind: 'deduction',
   reason:
     'Ch. 414–415 · Ridge surprend Kanjidol en 1007 puis le maîtrise dans cette suite. Les scènes intercalées recouvrent le même affrontement.',
+})
+group('414.1', 'ridge', {
+  reason:
+    'Ch. 414 · Ridge reçoit Rice dans la chambre de Luzurus avant de rejoindre la salle de repos.',
+})
+group('414.2 415.2', 'ridge', {
+  source: '414.1',
+  corroboration: '415.7',
+  kind: 'deduction',
+  reason:
+    'Ch. 414–415 · Ridge entend Rice avant de rejoindre la salle de repos. Il témoigne ensuite dans la même suite.',
 })
 group('414.2 415.2', 'basho', {
   source: '414.1',

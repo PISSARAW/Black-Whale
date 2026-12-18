@@ -44,7 +44,7 @@ describe('the Justice Bureau reconstructed from chapter 400', () => {
     expect(isJusticeBureauSpace('tier-2-bulkhead')).toBe(false)
   })
 
-  it('builds high-fidelity 3D details for room 1010, visitation, lobby and hall', () => {
+  it('builds high-fidelity 3D details for judicial office, visitation, lobby and hall', () => {
     const officeGroup = buildJusticeBureauDetails({
       THREE,
       plan,
@@ -165,7 +165,7 @@ describe('the Justice Bureau reconstructed from chapter 400', () => {
     expect(visitationView.spaceId).toBe(JUSTICE_VISITATION)
   })
 
-  it('anchors Melody and Kaiser at the visitor chairs in room 1010', () => {
+  it('anchors Melody and Kaiser at the visitor chairs in the judicial office', () => {
     expect(justiceSpotAnchors.occupants.melody.x).toBeCloseTo(45.8, 1)
     expect(justiceSpotAnchors.occupants.melody.y).toBeCloseTo(35.6, 1)
     expect(justiceSpotAnchors.occupants.kaiser.x).toBeCloseTo(52.2, 1)

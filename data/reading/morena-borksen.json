@@ -91,10 +91,7 @@
     },
     {
       "event": "ch-410-borksen-accepts-morena-s-offer",
-      "title": {
-        "en": "Borksen answers Yes under manipulation",
-        "fr": "Borksen, sous manipulation, répond « Oui »"
-      },
+      "title": { "en": "Borksen answers Yes under manipulation", "fr": "Borksen, sous manipulation, répond « Oui »" },
       "recap": {
         "en": "Cheating triggers a Manipulation effect that limits Borksen’s choice to Yes or No. She answers Yes and joins Heil-Ly. She remains at level zero pending the final condition of Contagion.",
         "fr": "En trichant, Borksen déclenche un effet de Manipulation qui limite son choix à « Oui » ou « Non ». Elle répond « Oui » et rejoint les Heil-Ly. Elle reste au niveau zéro en attendant que la dernière condition de Contagion soit remplie."

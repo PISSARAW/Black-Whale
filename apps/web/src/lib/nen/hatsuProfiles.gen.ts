@@ -756,7 +756,7 @@ export const HATSU_PROFILES: HatsuProfile[] = [
     kind: 'projection',
     instruction:
       'Send the double out of a section and it passes through anything; touching the sleeping body it left behind pulls it straight back.',
-    rule: 'Hanzo’s consciousness leaves his sleeping body as an invisible double but must return if the body is disturbed.',
+    rule: 'Hanzo controls a double that can pass through walls and restrain someone. Disturbing his sleeping body ends the projection.',
     cost: 'Motionless unconscious body',
     color: '#8bd1cf',
     action: 'Project the double',

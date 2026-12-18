@@ -352,3 +352,31 @@ assert(relative170.includes('16:01:32 – 16:05 · Camilla tire sur Benjamin'))
 elements.time170.value = '16:00:15'
 elements.time170.oninput()
 assert(elements.project170.children.some((c) => c.textContent.includes('16:01:47 – 16:05:15')))
+
+// Independently replay each assignment against the complete timing graph.
+const cuts = JSON.parse(
+  readFileSync(new URL('../../apps/web/src/lib/server/deckCuts.json', import.meta.url)),
+)
+assert.deepEqual(cuts.ids, ['410.0', '410.1', '415.8', '415.10', '417.1', '417.4'])
+assert.equal(cuts.cases.length, 22)
+for (let mask = 0; mask < 2 ** cuts.ids.length; mask++) {
+  const rows = new Map(graph170.clocks.map(([id, day, lo, hi]) => [id, { day, lo, hi, why: '' }]))
+  const done = cuts.ids.filter((_, i) => mask & (1 << i))
+  const pending = cuts.ids.filter((id) => !done.includes(id))
+  const match = cuts.cases.find((c) => c.done.join() === done.join())
+  const bounds = [...done.map((id) => [id, '420.3', 0]), ...pending.map((id) => ['420.3', id, 1])]
+  const simulate = () =>
+    propagate(rows, [
+      ...graph170.edges.map(([a, b, min, max]) => [a, b, min, max ?? Infinity]),
+      ...bounds,
+    ])
+  if (!match) {
+    assert.throws(simulate, /Intervalle impossible|Cycle temporel incompatible/)
+    continue
+  }
+  simulate()
+  assert.deepEqual(match.pending, pending)
+  const { lo, hi } = rows.get('420.3')
+  assert.deepEqual([match.lo, match.hi], [lo, hi], done.join())
+}
+console.log('64 combinaisons vérifiées, 22 compatibles avec la sortie sur le pont.')

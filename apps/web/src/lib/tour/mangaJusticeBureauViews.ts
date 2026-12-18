@@ -28,9 +28,9 @@ export const MANGA_JUSTICE_BUREAU_VIEWS: MangaView[] = [
     pages: '194–199',
     staging: interrogationStaging,
     label:
-      'Judicial office 1010: magistrate desk facing visitor chairs against full-height legal bookcases',
+      'Judicial office: magistrate desk facing visitor chairs against full-height legal bookcases',
     labelFr:
-      'Bureau judiciaire 1010 : bureau de magistrat face aux chaises visiteurs devant les bibliothèques juridiques toute hauteur',
+      'Bureau judiciaire : bureau de magistrat face aux chaises visiteurs devant les bibliothèques juridiques toute hauteur',
   }),
   view({
     id: 'justice-visitation-partition',

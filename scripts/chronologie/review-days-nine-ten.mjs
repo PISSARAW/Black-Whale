@@ -210,8 +210,7 @@ export function reviewDaysNineTen({
     note: 'Si le transfert est instantané à une seconde près, Tassi apparaît derrière une autre porte. Bille frappe après le regard et la question. Aucun trajet par escalier.',
     source: 'Chapter_394',
   })
-  get('394.1').people = ['tassi', 'bille', 'matvere']
-  get('394.1').place = 'Tier 2 supposé · arrivée devant la porte → salle de traitement'
+  get('394.1').place = 'Repaire · arrivée devant la porte → corps transporté dans la laverie'
   relative('400.1', '400.1', {
     lo: 0,
     hi: 0,

@@ -65,7 +65,7 @@
     "parentLocationId": "tier-1",
     "deck": 1,
     "zoneType": "residential",
-    "description": "Residential block assigned to the eight queens of Kakin. The deck plan places it on Tier 1, but no scene has yet been shown inside it: the queens who matter to the contest are quartered with their sons, Oito in room 1014 and Sevanti in room 1013.",
+    "description": "The eight queens have quarters on Tier 1. Chapter 403 identifies Room 01 as Unma's. The other room numbers cannot be assigned by rank alone. Oito stays in 1014 and Sevanti in 1013.",
     "entrances": [],
     "exits": []
   },
@@ -425,7 +425,7 @@
     "parentLocationId": "tier-2",
     "deck": 2,
     "zoneType": "mafia",
-    "description": "Morena's secret base, reached through five entrances whose rooms are connected by Nen teleportation. Hinrigh's transmitter, planted beyond the room 3101 trap, places it on Tier 2. Chapters 398-399 show the tiled seven-door processing/shower room and its Nen-protected walls, then an industrial laundry/disposal room and a communal room packed with exposed services, storage and furniture.",
+    "description": "Morena's secret base, reached through five entrances whose rooms are connected by Nen teleportation. Hinrigh’s transmitter points toward Tier 2. The map uses that level as an approximate anchor. Chapters 398-399 show the tiled seven-door processing/shower room and its Nen-protected walls, then an industrial laundry/disposal room and a communal room packed with exposed services, storage and furniture.",
     "entrances": [],
     "exits": []
   },
@@ -435,7 +435,7 @@
     "parentLocationId": "tier-2",
     "deck": 2,
     "zoneType": "administrative",
-    "description": "Five-story structure constituting the ship's most neutral jurisdiction. Chapter 400 labels door 1010 as its judicial office/interrogation room and shows a guarded corridor, a formal desk with visitor seating and walls of full-height bookcases.",
+    "description": "Five-story structure constituting the ship's most neutral jurisdiction. Chapter 400 shows a guarded corridor, a formal desk with visitor seating and walls of full-height bookcases.",
     "entrances": [],
     "exits": []
   },
@@ -535,7 +535,7 @@
     "parentLocationId": "tier-3",
     "deck": 3,
     "zoneType": "quarters",
-    "description": "Ordinary Tier 3 passenger room used as a teleportation trap leading intruders to the Heil-Ly secret hideout; it is not the hideout itself. Chapter 398 shows a broad clear central floor, tall wall storage and the bathroom doorway: crossing that threshold transfers the victim instead of simply entering the washroom.",
+    "description": "Ordinary Tier 3 passenger room used as a teleportation trap leading intruders to the Heil-Ly secret hideout; it is not the hideout itself. The front entrance triggers the transfer. The breach through the neighbouring bathroom bypasses it (chapters 395 and 398).",
     "entrances": [],
     "exits": []
   },

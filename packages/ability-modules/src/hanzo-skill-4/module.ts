@@ -33,7 +33,7 @@ export const hanzoSkill4 = defineAbility({
     kind: 'projection',
     instruction:
       'Send the double out of a section and it passes through anything; touching the sleeping body it left behind pulls it straight back.',
-    rule: 'Hanzo’s consciousness leaves his sleeping body as an invisible double but must return if the body is disturbed.',
+    rule: 'Hanzo controls a double that can pass through walls and restrain someone. Disturbing his sleeping body ends the projection.',
     cost: 'Motionless unconscious body',
     color: '#8bd1cf',
     action: 'Project the double',
@@ -57,8 +57,8 @@ export const hanzoSkill4 = defineAbility({
       label: 'Projeter le double',
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — le double veille pendant que le corps dort',
+        chapter: 372,
+        label: 'ch. 372 — le double veille pendant que le corps dort',
       }),
       conditions: [
         requiresParameter('consciousnessId', 'La conscience projetée est identifiée'),
@@ -86,7 +86,7 @@ export const hanzoSkill4 = defineAbility({
             mentalState: 'SLEEPING',
             rules: [
               'Parler au corps ou le toucher interrompt la projection.',
-              'Le double traverse la matière mais ne peut pas agir physiquement.',
+              'Le double peut saisir une personne sans déplacer le corps endormi.',
             ],
           },
         }),
@@ -100,8 +100,8 @@ export const hanzoSkill4 = defineAbility({
       // walls of the room he is guarding.
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — le double passe là où le corps ne peut pas',
+        chapter: 372,
+        label: 'ch. 372 — le double passe là où le corps ne peut pas',
       }),
       conditions: [requiresParameter('locationId', 'Une pièce est traversée')],
       effects: [
@@ -116,19 +116,26 @@ export const hanzoSkill4 = defineAbility({
       label: 'Être interrompu (parole ou contact)',
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — parler au corps ou le toucher rompt la projection',
+        chapter: 372,
+        label: 'ch. 372 — parler au corps ou le toucher rompt la projection',
       }),
       effects: [setEffectState({ state: 'ENDED', attributes: { reason: 'body-disturbed' } })],
     },
 
     'act-physically': {
       label: 'Agir physiquement avec le double',
-      refusal: 'Le double traverse la matière : il observe, il ne frappe pas',
+      effects: [
+        effect({
+          kind: 'CONSTRAINT',
+          discriminator: 'double-contact',
+          targets: (ctx) => [{ id: doubleId(ctx.actorId), kind: 'AURA_ENTITY' }],
+          attributes: { physicalContact: true, bodyMoves: false },
+        }),
+      ],
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — la limite énoncée avec la projection',
+        chapter: 372,
+        label: 'ch. 372 — le double maîtrise Tuffdy dans sa cellule',
       }),
     },
 
@@ -136,8 +143,8 @@ export const hanzoSkill4 = defineAbility({
       label: 'Rappeler le double',
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — le retour dans le corps',
+        chapter: 375,
+        label: 'ch. 375 — le retour dans le corps',
       }),
       conditions: [requiresParameter('consciousnessId', 'La conscience projetée est identifiée')],
       effects: [

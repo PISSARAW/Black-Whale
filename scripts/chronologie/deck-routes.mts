@@ -3,6 +3,30 @@ import { theShip } from '../../apps/web/src/lib/tour/blueprint'
 import { gangwayPaths } from '../../apps/web/src/lib/tour/gangwayNavigation'
 import { pointInPolygon, closestPointOnSegment } from '../../apps/web/src/lib/tour/geometry-math'
 import type { Vec2 } from '../../apps/web/src/lib/tour/types'
+import { specializationWindows } from './deck-specialization.mjs'
+import { transmutationWindows } from './deck-transmutation.mjs'
+import { speedWindows } from './deck-speed.mjs'
+import { emissionWindows } from './deck-emissions.mjs'
+import { doubleWindows } from './deck-doubles.mjs'
+import { controlWindows } from './deck-control.mjs'
+import { curseWindows } from './deck-curses.mjs'
+import { guardianWindows } from './deck-guardians.mjs'
+import { concealmentWindows } from './deck-concealment.mjs'
+import { detectionWindows } from './deck-detection.mjs'
+import { auraWindows } from './deck-aura.mjs'
+import { sleepWindows } from './deck-sleep.mjs'
+import { mealWindows } from './deck-meals.mjs'
+import { lodgingWindows } from './deck-lodging.mjs'
+import { registerWindows } from './deck-registers.mjs'
+import { videoWindows } from './deck-video.mjs'
+import { traceWindows } from './deck-traces.mjs'
+import { remainsWindows } from './deck-remains.mjs'
+import { custodyWindows } from './deck-custody.mjs'
+import { careWindows } from './deck-care.mjs'
+import { identityWindows } from './deck-identities.mjs'
+import { escapeWindows } from './deck-escape.mjs'
+import { gateWindows } from './deck-gates.mjs'
+import { travelWindows } from './deck-travel.mjs'
 import { graph170 } from './build.mjs'
 import { relativeTimes } from './deck-timing.mjs'
 import { writeFileSync, mkdirSync } from 'node:fs'
@@ -146,6 +170,9 @@ for (const [a, b] of [
   pairs[a + '-' + b] = [room(a), room(b)]
 for (const n of [1007, 1011, 1004, 1002, 1014, 1003]) pairs[n + '-VVIP'] = [room(n), vvip]
 pairs['roi-1009'] = [king, room(1009)]
+const jail = 'tier-1-vip-jail' // Outer threshold only. No path through a cell.
+pairs['prison-cour'] = [jail, 'tier-1-supreme-court']
+pairs['prison-cellule'] = [jail, 'tier-1-vvip-prison-beyond']
 pairs['cellule-cour'] = ['tier-1-vvip-prison-beyond', 'tier-1-supreme-court']
 pairs['N3-police'] = ['tier-3-observation-deck', 'tier-3-central-police-station']
 pairs['N3-port'] = ['tier-3-central-police-station', 'tier-3-bulkhead-access']
@@ -168,6 +195,7 @@ pairs['N3-medical'] = ['tier-3-central-hospital', 'tier-3-central-police-station
 for (const b of ['a', 'b', 'c']) {
   const entry = 'landing:' + (b === 'a' ? 'tier-2-tier-1-access' : 'tier-2-tier-1-route-' + b)
   for (const n of [1001, 1004, 1007]) pairs[n + '-' + b] = [room(n), entry, b]
+  pairs['mafia-' + b] = ['tier-1-vvip-mafia-suite', entry, b]
   pairs['VVIP-' + b] = [vvip, entry, b]
   pairs[b + '-justice'] = [entry, justice]
   pairs[b + '-cloison'] = [entry, bulk]
@@ -222,4 +250,197 @@ mkdirSync('output/positions', { recursive: true })
 writeFileSync(
   'output/positions/trajets-420.json',
   JSON.stringify({ routes: result, beforeClosure, scenarios }, null, 2) + '\n',
+)
+
+const travel = travelWindows(graph170, result)
+assert.equal(travel.cases.length, 22)
+for (const cut of travel.cases) {
+  assert(cut.direct)
+  for (const gate of ['b', 'c']) assert.equal(Boolean(cut.via[gate]), cut.done.includes('417.1'))
+  for (const { fits, short } of Object.values(cut.legs) as {
+    fits: number[] | null
+    short: number[] | null
+  }[]) {
+    const spans = [fits, short]
+      .filter((x): x is number[] => x !== null)
+      .sort((a, b) => a[0]! - b[0]!)
+    assert.equal(spans[0]?.[0], cut.lo)
+    assert.equal(Math.max(...spans.map((s) => s[1]!)), cut.hi)
+    if (spans.length === 2) assert(spans[0]![1]! + 1 >= spans[1]![0]!)
+  }
+}
+writeFileSync('apps/web/src/lib/server/deckTravel.json', JSON.stringify(travel) + '\n')
+
+writeFileSync(
+  'apps/web/src/lib/server/deckSpeed.json',
+  JSON.stringify(speedWindows(graph170, result)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckTransmutation.json',
+  JSON.stringify(transmutationWindows(graph170)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckSpecialization.json',
+  JSON.stringify(specializationWindows(graph170)) + '\n',
+)
+const gates = gateWindows(graph170, result)
+writeFileSync('apps/web/src/lib/server/deckGates.json', JSON.stringify(gates) + '\n')
+
+const escapes = escapeWindows(graph170, result)
+writeFileSync('apps/web/src/lib/server/deckEscapes.json', JSON.stringify(escapes) + '\n')
+
+writeFileSync(
+  'apps/web/src/lib/server/deckIdentities.json',
+  JSON.stringify(identityWindows(graph170)) + '\n',
+)
+
+writeFileSync(
+  'apps/web/src/lib/server/deckCare.json',
+  JSON.stringify(careWindows(graph170, result)) + '\n',
+)
+
+writeFileSync(
+  'apps/web/src/lib/server/deckCustody.json',
+  JSON.stringify(custodyWindows(graph170, result)) + '\n',
+)
+
+writeFileSync(
+  'apps/web/src/lib/server/deckRemains.json',
+  JSON.stringify(remainsWindows(graph170)) + '\n',
+)
+
+writeFileSync(
+  'apps/web/src/lib/server/deckTraces.json',
+  JSON.stringify(traceWindows(graph170)) + '\n',
+)
+
+writeFileSync(
+  'apps/web/src/lib/server/deckVideo.json',
+  JSON.stringify(videoWindows(graph170)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckRegisters.json',
+  JSON.stringify(registerWindows(graph170)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckLodging.json',
+  JSON.stringify(lodgingWindows(graph170, result)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckMeals.json',
+  JSON.stringify(mealWindows(graph170)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckSleep.json',
+  JSON.stringify(sleepWindows(graph170)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckDoubles.json',
+  JSON.stringify(doubleWindows(graph170)) + '\n',
+)
+// No bed coordinates are available. Bound the Euclidean separation between
+// any two points in the rectangular footprints, independently of doors.
+const rectangle = (n: number) => {
+  const vertices = ship.spaces.get(room(n))!.footprint
+  const axes = ([0, 1] as const).map((axis) =>
+    [...new Set(vertices.map((v) => v[axis]))].sort((a, b) => a - b),
+  )
+  assert(
+    axes.every((axis) => axis.length === 2) && new Set(vertices.map((v) => v.join(','))).size === 4,
+  )
+  return axes
+}
+function separation(from: number, to: number) {
+  const target = rectangle(from)
+  const other = rectangle(to)
+  const min = Math.hypot(
+    ...target.map(([l, h], j) => Math.max(0, l! - other[j]![1]!, other[j]![0]! - h!)),
+  )
+  const max = Math.hypot(
+    ...target.map(([l, h], j) =>
+      Math.max(Math.abs(h! - other[j]![0]!), Math.abs(l! - other[j]![1]!)),
+    ),
+  )
+  return { min, max }
+}
+const aim = [
+  [1009, 1001],
+  [1004, 1006],
+  [1004, 1001],
+  [1004, 1005],
+].map(([from, to]) => {
+  const { min, max } = separation(from!, to!)
+  const doors = rooms.get(room(to!))!.map((i) => points[i]!)
+  const origin = rectangle(from!)
+  const farthestDoor = Math.max(
+    ...doors.map((pt) =>
+      Math.hypot(
+        ...origin.map(([l, h], j) => Math.max(Math.abs(pt[j]! - l!), Math.abs(pt[j]! - h!))),
+      ),
+    ),
+  )
+  assert(Number.isFinite(farthestDoor) && min <= farthestDoor && farthestDoor <= max + 1e-8)
+  return { from, to, min, max, farthestDoor }
+})
+writeFileSync('output/positions/portees-emission-420.json', JSON.stringify(aim, null, 2) + '\n')
+writeFileSync(
+  'apps/web/src/lib/server/deckEmissions.json',
+  JSON.stringify(emissionWindows(graph170)) + '\n',
+)
+const extent = Array.from({ length: 14 }, (_, i) => {
+  const { min, max } = separation(1012, 1001 + i)
+  return { room: 1001 + i, min, max, within20: min <= 20, entirelyWithin20: max <= 20 }
+})
+assert.deepEqual(
+  extent.filter((r) => !r.within20).map((r) => r.room),
+  [1001, 1002, 1003, 1004],
+)
+assert.deepEqual(
+  extent.filter((r) => r.entirelyWithin20).map((r) => r.room),
+  [1012],
+)
+writeFileSync('output/positions/distance-1012.json', JSON.stringify(extent, null, 2) + '\n')
+writeFileSync(
+  'apps/web/src/lib/server/deckControl.json',
+  JSON.stringify(controlWindows(graph170)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckCurses.json',
+  JSON.stringify(curseWindows(graph170)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckGuardians.json',
+  JSON.stringify(guardianWindows(graph170, result)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckConcealment.json',
+  JSON.stringify(concealmentWindows(graph170, result)) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckDetection.json',
+  JSON.stringify(detectionWindows(graph170)) + '\n',
+)
+// Straight-line sensitivity check between door centres, independent of walkable routes.
+const doorDistances = (origin: number) =>
+  Object.fromEntries(
+    Array.from({ length: 14 }, (_, i) => {
+      const other = 1001 + i
+      const distances = rooms.get(room(origin))!.flatMap((a) =>
+        rooms.get(room(other))!.map((b) => {
+          const [x, y] = points[a]!,
+            [u, v] = points[b]!
+          return Math.hypot(u - x, v - y)
+        }),
+      )
+      assert(distances.length)
+      return [other, Math.round(Math.min(...distances) * 10) / 10]
+    }),
+  )
+writeFileSync(
+  'output/positions/portees-420.json',
+  JSON.stringify({ 1004: doorDistances(1004), 1009: doorDistances(1009) }, null, 2) + '\n',
+)
+writeFileSync(
+  'apps/web/src/lib/server/deckAura.json',
+  JSON.stringify(auraWindows(graph170, result)) + '\n',
 )

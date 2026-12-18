@@ -700,7 +700,7 @@
     "chapterTitle": "Disappearance",
     "sequence": 1,
     "title": "Hanzo avenges Momoze",
-    "summary": "Hanzo identifies Tuffdy, obtains his confession in detention and kills him with Hanzo Skill 4.",
+    "summary": "Hanzo’s double enters Tuffdy’s cell, obtains his confession and kills him. Hanzo’s own body remains under Biscuit’s watch.",
     "legacyTitles": [],
     "id": "ch-372-hanzo-avenges-momoze",
     "modifiedAt": "2026-11-13",
@@ -1196,7 +1196,7 @@
     "chapterTitle": "Search",
     "sequence": 1,
     "title": "Hinrigh carries a transmitter through the trap in room 3101",
-    "summary": "Hinrigh turns the transmitter into an oyster and swallows it. He crosses the threshold of room 3101 and Nobunaga follows him into the hideout.",
+    "summary": "Hinrigh swallows the transmitter disguised as an oyster and enters alone. Nobunaga checks the signal with Phinks and Feitan before following. His sword cuts vanish from the wall in the seven-door room. The user remains unidentified.",
     "legacyTitles": ["The Heil-Ly hideout is traced to Tier 2"],
     "events": [
       {
@@ -1265,7 +1265,7 @@
     "chapterTitle": "Regalia",
     "sequence": 2,
     "title": "Chrollo searches the funeral procession",
-    "summary": "Chrollo uses Love Dial 6700 among Halkenburg's mourners and concludes that the target he needs is on an upper tier.",
+    "summary": "Chrollo uses Love Dial in the Tier 3 funeral procession. The second call places the unnamed target outside its range. Chrollo considers a higher tier, but no ascent is shown.",
     "legacyTitles": ["Début du chapitre 405"],
     "occurredAt": {
       "basis": "derived",
@@ -1285,7 +1285,7 @@
     "chapterTitle": "Performance",
     "sequence": 1,
     "title": "The real Hisoka appears at the Tier 1 casino",
-    "summary": "Hisoka plays SQ-X while Bonolenov, still disguised as him, spots him and immediately changes form to avoid detection.",
+    "summary": "Hisoka leaves the Square-X table and plays the slots. Bonolenov spots him while wearing his likeness, changes into Owl in a nearby restroom and walks back through the casino.",
     "legacyTitles": [],
     "occurredAt": {
       "basis": "derived",
@@ -1472,7 +1472,7 @@
     "chapterTitle": "Negotiation: Part 4",
     "sequence": 1,
     "title": "Borksen answers Yes under manipulation",
-    "summary": "Borksen’s cheating triggers Morena’s manipulation, limiting her final answer to Yes or No. She answers Yes and joins Heil-Ly at level zero. She still needs to witness a murder.",
+    "summary": "Cheating restricts Borksen’s answer to Yes or No. She joins at level zero. After the witnesses approach, she steps away from the table and turns back to ask Morena for a tour. No exit is shown.",
     "legacyTitles": ["Borksen accepts Morena's offer"],
     "id": "ch-410-borksen-accepts-morena-s-offer",
     "modifiedAt": "2026-12-17",
@@ -2065,7 +2065,7 @@
     "chapterTitle": "Hypothesis",
     "sequence": 1,
     "title": "Shikaku's occupied body dies outside room 1007",
-    "summary": "Sumidori, in Shikaku’s body, leaves room 1009 and shoots himself outside Luzurus’s suite. The guards discuss the incident on Monday morning.",
+    "summary": "Sumidori leaves room 1009 in Shikaku’s body and shoots himself outside Luzurus’s suite. In room 1009, Sumidori’s own body later wakes up strapped to a chair. Halkenburg asks for a post and service number to check who is awake. The guards discuss the incident on Monday morning.",
     "legacyTitles": [],
     "id": "ch-386-shikaku-s-occupied-body-dies-outside-room-1007",
     "modifiedAt": "2026-12-17",
@@ -2202,7 +2202,7 @@
     "chapterTitle": "Hypothesis",
     "sequence": 1,
     "title": "The room 3101 trap claims Tassi",
-    "summary": "Tassi crosses the threshold, is teleported into the Heil-Ly base and killed so Bille can reach level 21.",
+    "summary": "Bille kills Tassi after the crossing and Matvere hands him a cup to test his Nen. Later, in Morena’s office, Notre explains the route back to room 3131 to Soufflé. Morena then calls Dogman over.",
     "legacyTitles": ["Début du chapitre 394"],
     "id": "ch-394-the-room-3101-trap-claims-tassi",
     "modifiedAt": "2026-11-13",
@@ -2262,7 +2262,7 @@
     "chapterTitle": "Expulsion",
     "sequence": 1,
     "title": "Hinrigh hides the transmitter before leaving",
-    "summary": "Yokotani’s guards expel Nobunaga. Hinrigh hides the transmitter in the processing room and returns to room 3101.",
+    "summary": "Yokotani’s conjured guards expel Nobunaga into room 3101. Hinrigh hides the transmitter under a cabinet in the laundry room before returning to 3101.",
     "legacyTitles": ["Hinrigh and Nobunaga enter the Heil-Ly hideout"],
     "id": "ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout",
     "modifiedAt": "2026-12-17",
@@ -2313,7 +2313,7 @@
     "chapterTitle": "Results",
     "sequence": 1,
     "title": "Balsamilco begins the TSK-17 assassination plan",
-    "summary": "Balsamilco arrives at the courthouse on Tier 2 at 06:45 to use TSK-17 against Halkenburg. Halkenburg’s supporters are waiting for him.",
+    "summary": "At 06:45 Balsamilco arrives at the Tier 2 courthouse. Vict signals from behind him. A man at a laptop relays the distance to Halkenburg, who shoots through the wall from around the corner.",
     "legacyTitles": [],
     "occurredAt": {
       "basis": "stated",
@@ -2326,6 +2326,22 @@
     "sources": [
       {
         "chapterId": "ch-403"
+      }
+    ]
+  },
+  {
+    "chapter": 403,
+    "chapterTitle": "Results",
+    "sequence": 2,
+    "title": "Unma takes a call in Room 01 with a woman beside the cot",
+    "summary": "Unma is on the phone in Room 01. A woman stands beside what appears to be a cot beneath a mobile. No occupant can be identified.",
+    "legacyTitles": [],
+    "id": "ch-403-unma-phone-call-room-01",
+    "modifiedAt": "2026-12-18",
+    "sources": [
+      {
+        "chapterId": "ch-403",
+        "note": "Page 10, excluding credits. The time of the call is not specified."
       }
     ]
   },
@@ -2457,7 +2473,7 @@
     "chapterTitle": "Friends",
     "sequence": 1,
     "title": "Kanjidol attacks Luzurus's guards before martial law",
-    "summary": "Inside room 1007's break room, Kanjidol begins killing Luzurus's guards five minutes before the declaration and Ridge catches him in the act.",
+    "summary": "Kanjidol attacks two sleeping guards in the break room of suite 1007 five minutes before the declaration.",
     "legacyTitles": ["Benjamin's soldiers begin their martial-law operations"],
     "occursAfterTitle": "Benjamin's soldiers take their pre-martial-law posts",
     "id": "ch-414-kanjidol-attacks-luzurus-s-guards-before-martial-law",
@@ -2479,7 +2495,7 @@
     "chapterTitle": "Friends",
     "sequence": 2,
     "title": "Luzurus orders his guards not to resist",
-    "summary": "Rice and Bharate warn Luzurus and Basho that Benjamin's soldiers have deployed outside room 1009. Luzurus predicts martial law, orders every weapon lowered and has the drugs in his bedroom destroyed.",
+    "summary": "Bharate alerts Rice at the door. Rice warns Luzurus in front of Basho and Ridge. Luzurus orders his guards to disarm and sends Ridge to stop Kanjidol. Ridge finds the victims in the break room.",
     "legacyTitles": [],
     "occursAfterTitle": "Kanjidol attacks Luzurus's guards before martial law",
     "id": "ch-414-luzurus-orders-his-guards-not-to-resist",
@@ -2549,7 +2565,7 @@
     "chapterTitle": "Truth or Falsehood",
     "sequence": 2,
     "title": "Martial law reaches Camilla and rooms 1003 through 1006",
-    "summary": "Camilla hears the proclamation in detention; Coventoba remains in room 1003 without Zhang Lei; Salkov watches Tserriednich maintain Zetsu in room 1004; Rihan orders Tubeppa out of room 1005; and Tyson leaves room 1006 under escort.",
+    "summary": "Camilla hears the proclamation in detention. Coventoba remains in room 1003 without Zhang Lei. Salkov watches Tserriednich maintain Zetsu in room 1004. Rihan orders Tubeppa out of room 1005. Tyson skips down the corridor outside room 1006 with Orau and her guards.",
     "legacyTitles": ["The royal camps respond to special martial law"],
     "occursAfterTitle": "Three soldiers vanish in room 3101",
     "occurredAt": {
@@ -2572,7 +2588,7 @@
     "chapterTitle": "Truth or Falsehood",
     "sequence": 3,
     "title": "Ridge subdues Kanjidol during martial law",
-    "summary": "After Kanjidol arms part of Luzurus's guard detail, Hunter Ridge defeats, injures and detains him in the royal residential sector.",
+    "summary": "Ridge reports that Kanjidol had already killed the guards in the break room before martial law. After their fight, Kanjidol is sitting nearby, bruised and bound in room 1007.",
     "legacyTitles": [],
     "occurredAt": {
       "basis": "derived",
@@ -2711,7 +2727,7 @@
     "chapterTitle": "Proclamation",
     "sequence": 4,
     "title": "Benjamin breaches room 1004 and shoots Tserriednich",
-    "summary": "Benjamin's team forces entry into room 1004, where Tserriednich's unnamed tattoo artist is also present, orders Nen student Danjin taken for questioning and shoots Tserriednich while the Fourth Prince is in Zetsu.",
+    "summary": "Benjamin kicks down the door of room 1004. Furykov and Butch follow him inside. The tattoo artist is present. Benjamin has Butch take Danjin for questioning and shoots at Tserriednich while the prince is in Zetsu.",
     "legacyTitles": [],
     "occurredAt": {
       "basis": "derived",
@@ -2774,7 +2790,7 @@
     "chapterTitle": "Emergency",
     "sequence": 3,
     "title": "Balsamilco and Coventoba are held under surveillance",
-    "summary": "Yushohi and Chiyamasi find Balsamilco, still occupied by Halkenburg, unconscious in room 1009; he is later held with Coventoba before both are brought into Benjamin's consolidated command structure.",
+    "summary": "Yushohi and Chiyamasi find Balsamilco unconscious in room 1009. He passes the identity check after waking. Benjamin suspects that Halkenburg has transferred out, but the new host is unknown. Balsamilco and Coventoba are held in room 1001 before rejoining Benjamin.",
     "legacyTitles": [],
     "occurredAt": {
       "basis": "derived",
@@ -2794,7 +2810,7 @@
     "chapterTitle": "Emergency",
     "sequence": 4,
     "title": "Onior's private bridge explains Zhang Lei's escape",
-    "summary": "Onior remains in his Tier 1 VVIP residence while Chiyamasi reports that Zhang Lei used the private connecting passage from those quarters to reach Tier 2 before martial law.",
+    "summary": "Chiyamasi reports that Zhang Lei reached Tier 2 via Onior's private bridge before martial law. The report does not place Chiyamasi or Onior at the bridge.",
     "legacyTitles": [],
     "occurredAt": {
       "basis": "derived",
@@ -2919,7 +2935,7 @@
     "chapterTitle": "Implementation",
     "sequence": 1,
     "title": "Tserriednich measures the range of Laplace's Devil",
-    "summary": "The ability's field reaches roughly 36 metres; ending Zetsu or crossing its boundary resets the illusion.",
+    "summary": "Outside room 1004, the prince estimates a radius of about 36 metres from activation. Two soldiers outside room 1006 see him. This estimate concerns the illusion, not firearm range.",
     "legacyTitles": [],
     "occurredAt": {
       "basis": "derived",
@@ -3045,7 +3061,7 @@
     "chapterTitle": "Encounter",
     "sequence": 2,
     "title": "Tserriednich encounters Hisoka in the VIP casino",
-    "summary": "Tserriednich finds Hisoka playing at a machine and activates Laplace's Devil to test himself against him.",
+    "summary": "Tserriednich considers shooting the pachinko player near the estimated edge of his ability. Hisoka moves behind him before he fires, prompting him to activate Laplace’s Devil.",
     "legacyTitles": [],
     "occursAfterTitle": "Tserriednich discovers the casino patrols killed without gunfire",
     "occurredAt": {

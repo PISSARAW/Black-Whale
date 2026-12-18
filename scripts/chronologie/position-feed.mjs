@@ -1,4 +1,5 @@
-import { deckTiming } from './deck-timing.mjs'
+import { passageWindows } from './deck-passages.mjs'
+import { deckCuts, deckTiming } from './deck-timing.mjs'
 import { writeFileSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const server = new URL('../../apps/web/src/lib/server/', import.meta.url)
@@ -6,7 +7,15 @@ const read = (path) => JSON.parse(readFileSync(new URL(path, server), 'utf8'))
 // Same source as the timeline viewer. Never parse rendered HTML or infer links by title similarity.
 export function writePositionFeed(list, edges, graph) {
   const timing = deckTiming(graph)
+  writeFileSync(
+    new URL('deckPassages.json', server),
+    JSON.stringify(passageWindows(graph), null, 2) + '\n',
+  )
   writeFileSync(new URL('deckTiming.json', server), JSON.stringify(timing, null, 2) + '\n')
+  writeFileSync(
+    new URL('deckCuts.json', server),
+    JSON.stringify(deckCuts(graph, timing), null, 2) + '\n',
+  )
   const links = read('positionScenes.json')
   const chapters = read('../../../../../data/chapters/chapters.json')
   const rows = list.map((r) => {

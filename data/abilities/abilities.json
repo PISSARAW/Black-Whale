@@ -1263,11 +1263,14 @@
     "description": "Hanzo projects a hovering double able to pass through matter while his consciousness leaves his sleeping body. He controls it precisely, but speech or touch directed at the body immediately cancels the projection.",
     "canonStatus": "canon",
     "moduleKey": "hanzo-skill-4",
-    "firstVisibleChapterId": "ch-390",
+    "firstVisibleChapterId": "ch-372",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-390"
+        "chapterId": "ch-372"
+      },
+      {
+        "chapterId": "ch-375"
       }
     ]
   },

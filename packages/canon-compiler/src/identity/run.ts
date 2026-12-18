@@ -34,14 +34,16 @@ export interface CompileIdentitiesReport {
 }
 
 /** Grimmel the Dissonance swaps the selected supporter and the target. */
-async function grimmelSwap({
+export async function grimmelSwap({
   prisma,
   pair,
   strike,
+  bodyDeath,
 }: {
   prisma: PrismaClient
   pair: { sumidori: CharacterIdentity; shikaku: CharacterIdentity }
   strike: EventRow
+  bodyDeath: EventRow
 }): Promise<void> {
   const { sumidori, shikaku } = pair
   await endOriginalOccupancy({ prisma, character: sumidori, untilEventId: strike.id })
@@ -52,12 +54,14 @@ async function grimmelSwap({
     bodyId: shikaku.originalBody.id,
     consciousnessId: sumidori.originalConsciousness.id,
     fromEventId: strike.id,
+    untilEventId: bodyDeath.id,
   })
   await upsertOccupancy(prisma, {
     id: 'occupancy-shikaku-in-sumidori',
     bodyId: sumidori.originalBody.id,
     consciousnessId: shikaku.originalConsciousness.id,
     fromEventId: strike.id,
+    untilEventId: bodyDeath.id,
   })
   for (const [id, consciousnessId] of [
     ['consciousness-state-sumidori-transferred', sumidori.originalConsciousness.id],
@@ -68,8 +72,25 @@ async function grimmelSwap({
       consciousnessId,
       state: 'TRANSFERRED',
       fromEventId: strike.id,
+      untilEventId: bodyDeath.id,
     })
   }
+  // The body wakes up in 1009. No answer to the identity check is shown.
+  await upsertOccupancy(prisma, {
+    id: 'occupancy-sumidori-after-waking',
+    bodyId: sumidori.originalBody.id,
+    consciousnessId: null,
+    occupancyType: 'UNKNOWN',
+    certainty: 'UNKNOWN',
+    fromEventId: bodyDeath.id,
+  })
+  await endAliveState({ prisma, bodyId: shikaku.originalBody.id, untilEventId: bodyDeath.id })
+  await upsertBodyState(prisma, {
+    id: 'body-state-shikaku-dead',
+    bodyId: shikaku.originalBody.id,
+    state: 'DEAD',
+    fromEventId: bodyDeath.id,
+  })
 }
 
 /**
@@ -79,7 +100,7 @@ async function grimmelSwap({
  * one closed presence in the ward and one open last-known record afterwards —
  * a corpse is not on the map, but it is not nowhere either.
  */
-async function halkenburgTransfer({
+export async function halkenburgTransfer({
   prisma,
   pair,
   scene,
@@ -88,6 +109,7 @@ async function halkenburgTransfer({
   pair: { halkenburg: CharacterIdentity; balsamilco: CharacterIdentity }
   scene: {
     strike: EventRow
+    check: EventRow
     death: EventRow
     hospitalId: string
     unknownId: string
@@ -102,18 +124,37 @@ async function halkenburgTransfer({
     bodyId: balsamilco.originalBody.id,
     consciousnessId: halkenburg.originalConsciousness.id,
     fromEventId: scene.strike.id,
+    untilEventId: scene.check.id,
   })
   await upsertConsciousnessState(prisma, {
     id: 'consciousness-state-halkenburg-transferred',
     consciousnessId: halkenburg.originalConsciousness.id,
     state: 'TRANSFERRED',
     fromEventId: scene.strike.id,
+    untilEventId: scene.check.id,
   })
   await upsertConsciousnessState(prisma, {
     id: 'consciousness-state-balsamilco-suppressed',
     consciousnessId: balsamilco.originalConsciousness.id,
     state: 'SUPPRESSED',
     fromEventId: scene.strike.id,
+    untilEventId: scene.check.id,
+  })
+
+  // The check ends our evidence of the transfer, not necessarily the transfer itself.
+  await upsertOccupancy(prisma, {
+    id: 'occupancy-balsamilco-after-check',
+    bodyId: balsamilco.originalBody.id,
+    consciousnessId: balsamilco.originalConsciousness.id,
+    occupancyType: 'ORIGINAL',
+    certainty: 'PROBABLE',
+    fromEventId: scene.check.id,
+  })
+  await upsertConsciousnessState(prisma, {
+    id: 'consciousness-state-halkenburg-host-unknown',
+    consciousnessId: halkenburg.originalConsciousness.id,
+    state: 'UNKNOWN',
+    fromEventId: scene.check.id,
   })
 
   const managed = ['presence-halkenburg-hospital', 'presence-halkenburg-corpse']
@@ -311,6 +352,8 @@ export async function compileIdentities(prisma: PrismaClient): Promise<CompileId
   ])
   const [
     shikakuStrike,
+    shikakuDeath,
+    identityCheck,
     balsamilcoStrike,
     halkenburgBodyDeath,
     kachoDeath,
@@ -320,6 +363,8 @@ export async function compileIdentities(prisma: PrismaClient): Promise<CompileId
     fugetsuProtected,
   ] = await Promise.all([
     event('Halkenburg commits to the Succession Contest'),
+    event("Shikaku's occupied body dies outside room 1007"),
+    event('Balsamilco and Coventoba are held under surveillance'),
     event("Halkenburg takes Balsamilco's body"),
     event("Halkenburg's body dies"),
     event('Kacho dies and Without You awakens'),
@@ -334,12 +379,18 @@ export async function compileIdentities(prisma: PrismaClient): Promise<CompileId
   ])
   const ordinals = await new EventIndex(prisma).ordinals()
 
-  await grimmelSwap({ prisma, pair: { sumidori, shikaku }, strike: shikakuStrike })
+  await grimmelSwap({
+    prisma,
+    pair: { sumidori, shikaku },
+    strike: shikakuStrike,
+    bodyDeath: shikakuDeath,
+  })
   await halkenburgTransfer({
     prisma,
     pair: { halkenburg, balsamilco },
     scene: {
       strike: balsamilcoStrike,
+      check: identityCheck,
       death: halkenburgBodyDeath,
       hospitalId: centralHospital.id,
       unknownId: unknownLocation.id,

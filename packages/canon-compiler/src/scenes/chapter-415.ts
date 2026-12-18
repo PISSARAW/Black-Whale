@@ -18,12 +18,18 @@ export const CHAPTER_415: ChapterScenes = {
   idPrefix: 'ch415',
   retiredPresenceIds: [
     ...retiredCampPresenceIds,
+    'ch415-presence-seiko-vvip-quarters',
     'ch415-presence-bill-room1014',
     'ch415-presence-ridge-royal-sector',
     'ch415-presence-kanjidol-royal-sector',
     // His stay is already bounded by mapTrajectory, including the Route A exit.
     'ch415-presence-prince-tserriednich-room1004',
   ],
+  async repair(prisma) {
+    await prisma.eventParticipation.deleteMany({
+      where: { id: 'ch415-participation-4-prince-fugetsu' },
+    })
+  },
   scenes: [
     {
       event: 'Kurapika and Oito prepare a message for the mainland',
@@ -103,17 +109,12 @@ export const CHAPTER_415: ChapterScenes = {
     },
     {
       event: 'Seiko evacuates room 1011 while Fugetsu stays under Justice protection',
-      location: 'tier-1-vvip-living-quarters',
+      // The soldiers collect Seiko at 1011. Fugetsu is the subject of
+      // her instructions, not a fellow traveller.
+      location: 'tier-1-royal-residential-sector-room-1011',
       participants: [
         ['seiko-hui-guo-rou', 'ACTIVE'],
-        ['prince-fugetsu', 'PASSIVE'],
-      ],
-      moves: [
-        {
-          slug: 'seiko-hui-guo-rou',
-          location: 'tier-1-vvip-living-quarters',
-          id: 'ch415-presence-seiko-vvip-quarters',
-        },
+        ['bachaem', 'OBSERVER'],
       ],
     },
     {

@@ -17,7 +17,18 @@ const labels = {
     'Active Laplace’s Devil face à Hisoka',
     'Activates Laplace’s Devil against Hisoka',
   ],
+
+  'level-zero': ['Contagion · niveau 0', 'Contagion · level 0'],
+  'love-dial': ['Utilise Love Dial', 'Uses Love Dial'],
+  'double-1012': ['Double au chevet de Momoze', 'Double at Momoze’s bedside'],
+  'double-cell': ['Double dans la cellule de Tuffdy', 'Double in Tuffdy’s cell'],
+  lsdf: ['Gardes matérialisés au repaire', 'Conjured guards at the hideout'],
+  'predicted-body': [
+    'Exécution apparente dans la prévision',
+    'Apparent execution in the prediction',
+  ],
   dead: ['Décès constaté', 'Confirmed death'],
+  'body-death': ['Mort du corps constatée', 'Physical death observed'],
   alive: ['Retour à la vie', 'Restored to life'],
   injured: ['Blessure constatée', 'Injury observed'],
   infected: ['Infection confirmée', 'Infection confirmed'],
@@ -33,8 +44,12 @@ const labels = {
   'magical-worm': ['Ouverture de Magical Worm', 'Magical Worm opened'],
   'collective-nen': ['Éveil de la capacité collective', 'Collective ability awakened'],
   'mask-hisoka': ['Apparence de Hisoka', 'Appears as Hisoka'],
+  'mask-owl': ['Apparence de la Chouette au casino', 'Owl disguise at the casino'],
   'mask-lynch': ['Apparence de Lynch', 'Appears as Lynch'],
   maid: ['Déguisement de domestique', 'Disguised as a maid'],
+  'shikaku-body': ['Conscience dans le corps de Shikaku', 'Consciousness in Shikaku’s body'],
+  'restricted-answer': ['Choix limité à oui ou non', 'Choice restricted to Yes or No'],
+  'controlled-action': ['Actes sous manipulation', 'Actions under manipulation'],
   'balsamilco-body': [
     'Conscience dans le corps de Balsamilco',
     'Consciousness in Balsamilco’s body',
@@ -60,9 +75,7 @@ const sandra = 'ch-364-vincent-attacks-room-1014'
 // Only observations supported by the event text. A possession or an activation
 // does not assert an indefinite inventory slot or an ongoing effect.
 const observations: readonly Observation[] = [
-  ['kurton', 'life', 'life', 'dead', 'ch-360-sayird-is-manipulated'],
   ['hanzo', 'nen', 'skill-four', 'skill-four', 'ch-372-hanzo-avenges-momoze'],
-  ['tuffdy', 'life', 'life', 'dead', 'ch-372-hanzo-avenges-momoze'],
   [
     'rihan',
     'nen',
@@ -70,7 +83,6 @@ const observations: readonly Observation[] = [
     'predator',
     'ch-381-predator-devours-sale-sale-s-guardian-spirit-beast',
   ],
-  ['prince-salesale', 'life', 'life', 'dead', 'ch-382-sale-sale-is-assassinated'],
   ['yushohi', 'nen', 'stand-by-me', 'stand-by-me', 'ch-382-sale-sale-is-assassinated'],
   ['tassi', 'life', 'life', 'dead', 'ch-394-the-room-3101-trap-claims-tassi'],
   [
@@ -80,7 +92,6 @@ const observations: readonly Observation[] = [
     'loan',
     'ch-414-yushohi-and-chiyamasi-prepare-to-breach-room-1009',
   ],
-  ['moswana', 'life', 'life', 'dead', 'ch-416-moswana-sacrifices-herself-and-curses-benjamin'],
   ['moswana', 'nen', 'curse', 'curse', 'ch-416-moswana-sacrifices-herself-and-curses-benjamin'],
   [
     'prince-tyson',
@@ -117,6 +128,69 @@ const observations: readonly Observation[] = [
     'laplace-devil',
     'ch-420-tserriednich-encounters-hisoka-in-the-vip-casino',
   ],
+
+  ['tuffdy', 'nen', 'double', 'double-1012', 'ch-368-momoze-is-assassinated', 372],
+  ['hanzo', 'nen', 'double', 'double-cell', 'ch-372-hanzo-avenges-momoze'],
+  ['yokotani', 'nen', 'lsdf', 'lsdf', 'ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout'],
+  [
+    'prince-tserriednich',
+    'nen',
+    'prediction',
+    'predicted-body',
+    'ch-418-tserriednich-watches-benjamin-execute-his-predicted-double',
+  ],
+  ['borksen', 'nen', 'contagion', 'level-zero', 'ch-410-borksen-accepts-morena-s-offer'],
+  [
+    'chrollo-lucilfer',
+    'nen',
+    'love-dial',
+    'love-dial',
+    'ch-406-chrollo-searches-the-funeral-procession',
+  ],
+  // These snapshots describe actions, never a second physical position for the controller.
+  ['sayird', 'consciousness', 'agency', 'controlled-action', 'ch-360-sayird-is-manipulated'],
+  [
+    'sumidori',
+    'consciousness',
+    'host',
+    'shikaku-body',
+    'ch-386-shikaku-s-occupied-body-dies-outside-room-1007',
+  ],
+  [
+    'prince-halkenburg',
+    'consciousness',
+    'host',
+    'balsamilco-body',
+    'ch-411-halkenburg-calls-benjamin-from-balsamilco-s-body',
+  ],
+  // The identity check does not reveal who now hosts Halkenburg.
+  [
+    'prince-halkenburg',
+    'consciousness',
+    'host',
+    null,
+    'ch-417-balsamilco-and-coventoba-are-held-under-surveillance',
+  ],
+  [
+    'borksen',
+    'consciousness',
+    'choice',
+    'restricted-answer',
+    'ch-410-borksen-accepts-morena-s-offer',
+  ],
+  ['kurton', 'life', 'life', 'dead', 'ch-360-sayird-is-manipulated'],
+  ['tuffdy', 'life', 'life', 'dead', 'ch-372-hanzo-avenges-momoze'],
+  ['prince-salesale', 'life', 'life', 'dead', 'ch-382-sale-sale-is-assassinated'],
+  // These observations concern the original bodies, independently of
+  // the identities of the occupants or the survival of a displaced mind.
+  [
+    'shikaku',
+    'health',
+    'body',
+    'body-death',
+    'ch-386-shikaku-s-occupied-body-dies-outside-room-1007',
+  ],
+  ['prince-halkenburg', 'health', 'body', 'body-death', 'ch-404-halkenburg-s-body-dies'],
   ['woody', 'life', 'life', 'dead', 'ch-359-woody-is-found-dead'],
   ['kurapika', 'nen', 'steal-chain', 'steal-chain', 'ch-361-kurapika-steals-sayird-s-ability'],
   ['sandra', 'health', 'injury', 'injured', 'ch-363-vincent-stabs-a-servant-in-room-1014'],
@@ -183,7 +257,7 @@ const observations: readonly Observation[] = [
     'bonolenov-ndongo',
     'identity',
     'appearance',
-    null,
+    'mask-owl',
     'ch-405-the-real-hisoka-appears-at-the-tier-1-casino',
   ],
   // The original body's death does not establish the death of the displaced consciousness.
@@ -221,6 +295,31 @@ const observations: readonly Observation[] = [
     'infection',
     'infected',
     'ch-413-benjamin-discovers-the-body-swap-and-his-infection',
+  ],
+  // The cut on Terebellum's arm follows the attack on Yokotani (ch. 399).
+  // It does not establish a head injury or an inability to walk.
+  [
+    'terebellum',
+    'health',
+    'injury',
+    'injured',
+    'ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout',
+  ],
+  [
+    'fukataki',
+    'life',
+    'life',
+    'dead',
+    'ch-416-benjamin-confronts-camilla-under-special-martial-law',
+  ],
+  ['moswana', 'life', 'life', 'dead', 'ch-416-moswana-sacrifices-herself-and-curses-benjamin'],
+  // The report covers both discovery and awakening. At detention the latter is known.
+  [
+    'balsamilco-might',
+    'consciousness',
+    'awareness',
+    'awake',
+    'ch-417-balsamilco-and-coventoba-are-held-under-surveillance',
   ],
   ['kanjidol', 'health', 'injury', 'injured', 'ch-415-ridge-subdues-kanjidol-during-martial-law'],
 ]

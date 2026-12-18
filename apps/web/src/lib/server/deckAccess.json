@@ -1,0 +1,80 @@
+[
+  {
+    "scene": "415.7",
+    "kind": "absence",
+    "people": "prince-luzurus rice bharate javietti macne odessa basho ridge satobi gadeau scairt famule",
+    "finding": "La recherche en 1007 établit l’absence de Luzurus et de Rice à cet instant. Elle ne permet pas de situer les autres gardes absents de l’image ni de dater les scellés."
+  },
+  {
+    "scene": "415.3",
+    "kind": "absence",
+    "people": "prince-zhanglei tenftory slakka coventoba",
+    "finding": "Zhang Lei manque à l’appel en 1003. Coventoba y parle à deux hommes dont l’identité reste inconnue. La suite est donc encore occupée à l’alerte."
+  },
+  {
+    "scene": "414.2",
+    "kind": "détection",
+    "people": "sumidori tagenpaku yushohi anesuto deruboro furichosefu gihoruto guerimori kontasutin kobihi naikeru reuen nikoraurusu shedule yuhirai",
+    "finding": "Yushohi ne détecte qu’une présence en 1009. La découverte de Balsamilco en 417.2 explique ce signal. On ne peut y ajouter un second occupant détectable à 14 h 10, ni exclure un corps indétectable."
+  },
+  {
+    "scene": "415.8",
+    "kind": "accès",
+    "people": "ryoji bachaem illardia ladiolus toneaster lizlura roccoli yuri",
+    "finding": "L’interdiction d’entrer en 1011 s’applique une fois les scellés posés. La consigne peut encore être à venir lors de la sortie. Elle ne date pas la fermeture de la 1010."
+  },
+  {
+    "scene": "418.2",
+    "kind": "fouille",
+    "people": "tserriednich-tattoo-artist butch danjin gipper",
+    "finding": "En 1004, les soldats vérifient les occupants présents sur la liste. Cela ne prouve pas que tous les inscrits sont là. Les déplacements intérieurs restent libres et toute sortie doit être annoncée."
+  },
+  {
+    "scene": "420.0",
+    "kind": "fouille",
+    "people": "bonolenov-ndongo chrollo-lucilfer",
+    "finding": "Le premier constat au casino porte sur l’absence de patrouille visible. La découverte des corps puis d’Hisoka montre les limites de ce constat. Aucun relevé exhaustif des clients n’est donné."
+  },
+  {
+    "scene": "419.3",
+    "kind": "accès",
+    "people": "bharate ryoji bachaem mozbe taler nasubi-hui-guo-rou nugui morrissey unma-hui-guo-rou katrono-hui-guo-rou tang-zhao-li-hui-guo-rou duazul-hui-guo-rou swinko-swinko-hui-guo-rou umanma bucket burvena gidal hignori lisamsetta meshush kako cleapatro",
+    "finding": "La voie A est relevée. Les couloirs déserts et les rubans sur le trajet du prince ne prouvent pas que chaque chambre des trois secteurs est fermée ou vide."
+  },
+  {
+    "scene": "410.1",
+    "kind": "fouille",
+    "people": "connelly maizan tassi notre daemon quorolle tevelares bille matvere gelato chiffon-toto montblanc-toto perigord sodom souffle terebellum morena-prudo yokotani voconte orarge borksen dogman momolly otocin mizuri cashew gipper",
+    "finding": "La patrouille trouve la 3101 barricadée et gardée. La cache reliée à la salle de bains doit être distinguée du repaire de Morena. Le signalement d’une pièce vide ne couvre ni tout le niveau ni les espaces reliés par le Nen."
+  },
+  {
+    "scene": "409.0",
+    "kind": "accès",
+    "people": "borksen gelato morena-prudo yokotani voconte orarge prince-zhanglei chiyamasi furykov balsamilco-might coventoba prince-benjamin",
+    "finding": "La fermeture entendue concerne la porte centrale entre N2 et N3. Elle ne date pas le dernier passage individuel et ne renseigne pas sur les accès privés ou de Nen."
+  },
+  {
+    "scene": "412.0",
+    "kind": "absence",
+    "people": "silent-majority-user",
+    "finding": "Seul Slakka ne revient pas au cours. Ce décompte concerne les participants inscrits et ne localise pas l’opérateur de Silent Majority."
+  },
+  {
+    "scene": "415.10",
+    "kind": "absence",
+    "people": "prince-woble",
+    "finding": "La consigne de confinement en 1014 vise le bébé présenté à bord. L’absence de localisation de Woble ne prouve pas son absence du navire."
+  },
+  {
+    "scene": "409.0",
+    "kind": "absence",
+    "people": "theater-venue-announcer",
+    "finding": "Les annonces ne nomment pas le présentateur de la Tour Céleste. Aucun contrôle des passagers ne permet de conclure à son embarquement ou à son absence."
+  },
+  {
+    "scene": "410.1",
+    "kind": "fouille",
+    "people": "misha-hao",
+    "finding": "Le contrôle du centre du N3 ne constitue pas un inventaire des dépouilles. Il n’apporte aucun renseignement sur celle de Misha."
+  }
+]

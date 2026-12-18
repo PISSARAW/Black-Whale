@@ -48,3 +48,32 @@ export function deckTiming(graph) {
   assert.equal(result['420.2'].maxElapsed, 300)
   return result
 }
+
+// Project the day-12 constraints onto the exit and events that can straddle it.
+// Every added bound touches the exit, so any new simple negative cycle uses
+// at most two such bounds. Pairwise distances suffice, including via midnight.
+export function deckCuts(graph, timing = deckTiming(graph)) {
+  const exit = '420.3'
+  const ids = Object.keys(timing).filter(
+    (id) => timing[id].minElapsed < 0 && timing[id].maxElapsed >= 0,
+  )
+  const distances = new Map(ids.map((id) => [id, relativeTimes(graph, id)]))
+  const cases = []
+  function visit(done, pending, [lo, hi]) {
+    if (lo > hi) return
+    const id = ids[done.length + pending.length]
+    if (!id) {
+      cases.push({ done, pending, lo, hi })
+      return
+    }
+    // A simultaneous observation belongs to the completed side. The clock
+    // uses integer seconds, so a pending observation is at least 1 s later.
+    const delta = distances.get(id)
+    if (pending.every((other) => delta[other].minElapsed <= -1))
+      visit([...done, id], pending, [Math.max(lo, timing[id].lo), hi])
+    if (done.every((other) => delta[other].maxElapsed >= 1))
+      visit(done, [...pending, id], [lo, Math.min(hi, timing[id].hi - 1)])
+  }
+  visit([], [], [timing[exit].lo, timing[exit].hi])
+  return { ids, cases }
+}

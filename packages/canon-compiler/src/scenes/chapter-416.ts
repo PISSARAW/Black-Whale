@@ -79,6 +79,7 @@ export const CHAPTER_416: ChapterScenes = {
         ['prince-benjamin', 'VICTIM'],
         ['prince-camilla', 'OBSERVER'],
         ['furykov', 'OBSERVER'],
+        ['butch', 'OBSERVER'],
       ],
       moves: [
         {

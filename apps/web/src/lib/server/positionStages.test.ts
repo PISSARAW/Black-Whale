@@ -42,6 +42,22 @@ function snapshot(limit: number) {
   }
 }
 describe('voyage positions by physical body', () => {
+  it('places the unidentified woman only at Unma’s call, without assigning a child', () => {
+    const at = snapshot(403)
+    const woman = 'unma-room-woman-01'
+    expect(at(woman, '403.1').status).not.toBe('CONFIRMED')
+    for (const id of [woman, 'unma-hui-guo-rou']) {
+      expect(at(id, '403.2')).toMatchObject({
+        status: 'CONFIRMED',
+        locationId: 'tier-1-queens-living-quarters-room-01',
+      })
+    }
+    for (const id of ['prince-woble', 'oito-nephew-fake-woble']) {
+      expect(at(id, '403.2').locationId).not.toBe('tier-1-queens-living-quarters-room-01')
+    }
+    expect(snapshot(420)(woman, '420.4').status).not.toBe('CONFIRMED')
+  })
+
   it('resolves every reviewed scene, person and place against the current catalogue', () => {
     for (const [id, entries] of Object.entries(links)) {
       const event = events.find((e) => e.id === id)!
@@ -89,7 +105,7 @@ describe('voyage positions by physical body', () => {
       }
     }
     expect(covered.size).toBe(250)
-    expect(people.size).toBe(224)
+    expect(people.size).toBe(225)
     expect(
       timeline.moments.filter((m) => m.time).every((m) => ![396, 397].includes(m.chapter)),
     ).toBe(true)
@@ -121,8 +137,11 @@ describe('voyage positions by physical body', () => {
         expect(formatShipTime(simulation!)).toMatch(/^J4 09:/)
       } else expect(simulation!.day).toBe(reference.day)
     }
-    expect(observations).toBe(82)
-    expect(affected.size).toBe(64)
+    // The 1007 stop during the letter tour adds four distinct witnesses.
+    for (const id of ['prince-luzurus', 'kanjidol', 'basho', 'scairt'])
+      expect(affected.has(id)).toBe(true)
+    expect(observations).toBe(86)
+    expect(affected.size).toBe(68)
     expect(formatShipTime(sceneTimes.get('378.0')!.simulation!)).toBe('J4 09:21:20 – 09:50:51')
     expect(formatShipTime(sceneTimes.get('412.2')!.simulation!)).toBe('J12 10:00:00 – 10:04:09')
   })
@@ -168,8 +187,9 @@ describe('voyage positions by physical body', () => {
       'books-PROBABLE': 9,
       'books-POSSIBLE': 39,
       'books-LAST_KNOWN': 3,
-      'catalogue-PROBABLE': 18,
-      'catalogue-POSSIBLE': 45,
+      'catalogue-CONFIRMED': 1,
+      'catalogue-PROBABLE': 29,
+      'catalogue-POSSIBLE': 33,
     })
   })
   it('checks the 89 remaining hypotheses separately from new proclamation targets', () => {
@@ -196,7 +216,10 @@ describe('voyage positions by physical body', () => {
       if (result.status === 'PROBABLE') promoted.push(key)
       else expect(result.status, key).toBe('POSSIBLE')
     }
+    const players = ['borksen', 'gelato', 'morena-prudo', 'orarge', 'voconte', 'yokotani']
     expect(promoted.sort()).toEqual([
+      ...players.map((id) => '409.0/' + id),
+      ...players.map((id) => '410.0/' + id),
       '414.2/bharate',
       '414.2/prince-luzurus',
       '414.2/rice',
@@ -255,8 +278,9 @@ describe('voyage positions by physical body', () => {
     })
   })
   it('withholds the outcome of the fight until the second observation is available', () => {
-    expect(snapshot(414)('ridge', '414.2').status).toBe('POSSIBLE')
-    expect(snapshot(415)('ridge', '414.2').status).toBe('PROBABLE')
+    expect(snapshot(414)('ridge', '414.2').status).toBe('CONFIRMED')
+    expect(snapshot(414)('ridge', '414.3').status).toBe('POSSIBLE')
+    expect(snapshot(415)('ridge', '414.3').status).toBe('PROBABLE')
   })
   it('keeps the corridor apart from the two suites in 373', () => {
     const at = snapshot(373)

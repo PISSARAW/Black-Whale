@@ -83,7 +83,10 @@ for (const [id, place] of Object.entries({
   get(id).place = place
 for (const r of rows.values()) {
   if (r.place.includes('Heil-Ly Secret Hideout') && !r.place.includes('Tier'))
-    r.place += ' · secteur entre niveaux 2 et 3 à vérifier (ch. 409)'
+    r.place +=
+      r.id === '409.0' || Number(r.id.split('.')[0]) >= 410
+        ? ' · entre niveaux 2 et 3, proximité du centre supposée (ch. 409)'
+        : ' · secteur entre niveaux 2 et 3 à vérifier (ch. 409)'
   r.tier = r.place.match(/Tier (\d)/)?.[1] ?? '—'
   if (r.place.includes('portal route')) r.tier = '—'
   assert(r.lo <= r.hi, r.id)
@@ -115,8 +118,15 @@ for (const r of select('395.0 398 399 400.0'))
     'Les identifiants de scènes du projet suggèrent J10. Vérifier le saut de jour avant la visite de Nobunaga. Le retour en arrière à Meteor City reste séparé.'
 get('398.0').title =
   'Nobunaga et ses compagnons inspectent la 3101 par la salle de bains. Hinrigh les rejoint ensuite.'
-get('398.3').title = 'Hinrigh et Nobunaga envisagent une surveillance de la salle aux sept portes.'
-get('399.1').place = 'Tier 2 supposé · repaire → Tier 3 · palier de la 3101'
+get('398.2').title =
+  'Hinrigh arrive seul avec l’émetteur transformé en huître. Nobunaga vérifie le signal avec Phinks et Feitan avant de le rejoindre.'
+get('398.2').place = 'N3 · seuil de la 3101 et repaire · salle aux sept portes'
+get('398.3').title =
+  'Les entailles du sabre de Nobunaga disparaissent du mur. Hinrigh et lui envisagent une surveillance de la salle aux sept portes.'
+get('398.3').place = 'Repaire · salle aux sept portes, devant la paroi à porte unique'
+get('405.1').title =
+  'Bonolenov, déguisé en Hisoka, aperçoit le véritable joueur. Il prend les traits de la Chouette aux toilettes et retraverse le casino.'
+get('399.1').place = 'Tier 2 supposé · repaire → Tier 3 · intérieur de la 3101'
 get('399.1').tier = '2'
 get('399.1').why +=
   ' La sortie de Nobunaga précède celle de Hinrigh. Le niveau du repaire est déduit du signal.'
@@ -130,7 +140,7 @@ get('400.3').title = 'Melody croise Fugetsu sous escorte avant son entretien ave
 get('400.3').place = 'Couloir judiciaire → salle vitrée · Tier 2 probable'
 get('400.3').tier = '2'
 get('400.3').why +=
-  ' Tome 38, p. 202–205. Les escortes sont coordonnées. La destination 1014 du catalogue n’est pas établie par ces pages. Dix minutes sont allouées à l’entretien.'
+  ' Tome 38, p. 202–205. Les escortes sont coordonnées. Ces pages ne montrent aucun trajet vers la 1014. Dix minutes sont allouées à l’entretien.'
 get('410.2').why =
   'Estimation du ch. 410, environ quarante minutes après la proclamation de 14 h 15 au ch. 413.'
 get('417.5').place = 'Tier 2 - Ministry of Justice (niveau déduit du ch. 410)'
@@ -219,27 +229,81 @@ for (const r of select('384.1 384.2'))
 get('388.3').title = 'Kurapika, Bill et Oito ressentent une nouvelle poussée d’aura en 1014.'
 get('389.1').title = 'La garde de la 1007 perçoit la poussée d’aura également ressentie en 1014.'
 get('389.3').title = 'Tyson et son entourage organisent un anniversaire surprise pour un garde.'
-get('390.3').title = 'Le trio des Xi-Yu rejoint les restaurants du niveau 3.'
-get('390.4').title = 'Lynch interroge un client avec Zakuro pendant que Hinrigh s’éloigne.'
+get('390.3').title = 'Au niveau 3, Perigord repère le trio des Xi-Yu depuis le restaurant.'
+get('390.4').title =
+  'Lynch interroge Perigord au restaurant. Bille attaque Zakuro pendant que Hinrigh s’éloigne.'
 get('390.5').place = 'Tier 3 - passage à proximité des restaurants'
 get('391.0').place = 'Tier 3 - galerie commerciale · secteur C31'
-get('393.3').title = 'Wang et Hinrigh inspectent l’adresse des Heil-Ly et font tester la 3101.'
-get('393.3').people.push('keni-wang')
+get('393.3').title = 'Hinrigh et Wang voient Maizan entrer dans la 3101.'
 get('393.3').place = 'Tier 3 - couloir et seuil de la 3101'
 get('394.2').title = 'Les soldats évoquent un incident de tir pendant la formation de Tserriednich.'
 get('394.2').place = 'Lieu de formation non identifié · souvenir'
 get('394.2').tier = '—'
 get('394.2').people = ['prince-tserriednich']
 get('395.0').title =
-  'Hinrigh examine les images. Nobunaga, Phinks et Feitan inspectent une cabine voisine de la 3101.'
+  'Hinrigh revoit Bille et Perigord sur un enregistrement antérieur du couloir. Nobunaga, Phinks et Feitan inspectent une cabine voisine de la 3101.'
 attachTiming(rows)
 get('400.3').people = ['melody', 'prince-fugetsu', 'prince-zhang-lei']
 get('400.1').people = ['kaiser', 'melody', 'prince-kacho']
-get('380.13').people = ['prince-fugetsu', 'mizaistom-nana', 'mizuri']
-get('380.14').people = ['mizaistom-nana', 'illumi', 'kalluto-zoldyck']
+get('380.13').people = ['prince-fugetsu', 'mizaistom-nana']
+get('380.14').people = ['mizaistom-nana', 'illumi', 'kalluto-zoldyck', 'mizuri', 'botobai-gigante']
+get('380.1').title =
+  'Les Cha-R présentent la surveillance au N5. Tsudonke explique comment commander un repas du N4.'
+get('386.2').title =
+  'Halkenburg et ses gardes examinent Sumidori endormi en 1009 et envisagent un test du transfert.'
+get('414.0').title = 'Kanjidol attaque deux gardes endormis dans les lits superposés de la 1007.'
+get('414.1').title =
+  'Luzurus répond à Rice. Ridge rejoint la salle de repos et Basho gagne la chambre principale.'
+get('398.1').title =
+  'Dans le couloir de la 3101, Hinrigh transforme la balise en huître et confie le récepteur à Phinks.'
+get('391.1').title =
+  'Zakuro déploie les gouttes de Bloody Mary pendant la recherche avec Lynch au N3.'
+get('410.0').title =
+  'Le jeu limite le choix de Borksen à oui ou non. Elle répond oui devant Morena.'
+get('417.2').title =
+  'Yushohi et Chiyamasi trouvent Balsamilco inconscient, attaché à une chaise en 1009.'
+get('417.3').title =
+  'Après le contrôle d’identité de Balsamilco, il est retenu avec Coventoba dans la salle à manger de la 1001.'
+get('381.2').title =
+  'En 1008, Koroabde parle à Rihan. Predator dévore la gardienne de Salé-Salé près du lit.'
+get('415.5').title =
+  'En 1005, Rihan ordonne à Tubeppa de rejoindre la 1001 et observe sa gardienne inactive.'
+get('414.2').title =
+  'Au seuil de la 1009, Chiyamasi commence à charger Muteking. Yushohi se rappelle avoir détecté une seule présence à l’intérieur.'
+get('415.2').title =
+  'Camilla fait couper l’annonce de la loi martiale sans interrompre son massage.'
+get('380.14').title =
+  'Mizuri contrôle les titres VVIP des Zoldyck sur la terrasse du N3. Botobai et Mizaistom interviennent.'
+get('418.2').title =
+  'Les soldats contrôlent les présents en 1004. Tserriednich organise sa veillée à cercueil fermé.'
 get('365.1').people = ['maor', 'kurapika']
 get('365.1').place = 'Tier 1 - ligne de la 1005 → salon de la 1014'
 get('365.0').place = 'Tier 1 - appel de la 1001 → salon de la 1014'
+get('415.6').title =
+  'Tyson avance en sautillant dans le couloir avec Orau et ses gardes, après avoir quitté la 1006.'
+get('415.6').place = 'N1 · couloir royal au départ de la 1006'
+get('416.3').title =
+  'Benjamin enfonce la porte de la 1004. Furykov et Butch entrent avec lui. Benjamin tire sur Tserriednich.'
+get('415.7').title =
+  'Ridge rapporte les ordres de Luzurus après son affrontement avec Kanjidol, désormais ligoté dans la 1007. Luzurus et Rice manquent à l’appel.'
+get('404.1').title =
+  'Vict fait diversion derrière Balsamilco. Guidé par les signes de l’homme à l’ordinateur, Halkenburg tire à travers le mur et prend possession de Balsamilco.'
+get('404.1').place = 'N2 · tribunal, couloir étroit et angle hors de vue'
+get('413.1').title =
+  'Depuis la 1009, Halkenburg dans le corps de Balsamilco tire vers Benjamin. Benjamin donne ses ordres, vraisemblablement en 1001.'
+get('413.1').place = 'N1 · tir depuis la 1009 vers la 1001 présumée, impact inconnu'
+get('419.0').title =
+  'À la sortie de la 1004, Tserriednich estime le rayon de son effet à environ 36 m. Deux soldats devant la 1006 le voient.'
+get('419.0').place = 'N1 · entre le seuil de la 1004 et le couloir commun VVIP'
+get('419.1').place = 'N1 · entrée du couloir commun VVIP'
+get('419.2').place = 'N1 · angle du couloir VVIP, côté accès au banquet'
+get('419.2').title =
+  'À la cinquième seconde, Tserriednich tourne au coin du couloir derrière les soldats. Un soldat entré après l’activation voit ses mouvements réels.'
+get('420.1').title =
+  'Au casino, Tserriednich envisage un tir à la limite des 36 m. Hisoka passe derrière lui avant qu’il tire.'
+get('372.0').title = 'Le double de Hanzo interroge Tuffdy dans sa cellule et obtient ses aveux.'
+get('399.1').title =
+  'Les gardes matérialisés de Yokotani expulsent Nobunaga vers la 3101. Hinrigh cache la balise dans la laverie avant de le rejoindre.'
 get('368.1').place = 'Tier 1 - lit de la 1012 · observation à distance depuis la 1014'
 get('399.1').tiers = ['2', '3']
 get('400.0').tiers = ['3', '4']

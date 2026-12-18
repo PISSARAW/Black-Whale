@@ -1483,12 +1483,12 @@
         "certainty": "PROBABLE"
       },
       {
-        "event": "Mizaistom and Fugetsu encounter Mizuri, Illumi and Kalluto",
+        "event": "Mizaistom and Botobai meet the Zoldycks on the observation deck",
         "storyDate": "Day 4 · Wednesday · after 10:00",
         "charactersInvolved": [
           "mizaistom-nana",
-          "prince-fugetsu",
           "mizuri",
+          "botobai-gigante",
           "illumi",
           "kalluto-zoldyck"
         ],
@@ -1500,7 +1500,7 @@
     "keyEvents": [
       "The fifth time stamp of the voyage: fourth day of the crossing, 10:00 — and the only one attached to a map",
       "The cutaway is split into eleven room-level events so it does not create false co-presence across decks",
-      "Fugetsu reaches Tier 3 through Magical Worm, then meets Mizaistom, Mizuri, Illumi and Kalluto in the observation area",
+      "Mizaistom leaves the Zoldycks with Botobai and Ginta to meet Fugetsu at headquarters on Tier 3",
       "Mizaistom moves Royal Army strength toward Tier 3 and below",
       "Ken’i Wang reviews the warehouse footage with Nobunaga and Phinks",
       "Hisoka and Kurapika do not appear in this chapter"
@@ -1553,7 +1553,7 @@
     "location": "Black Whale 1 - Tiers 1 to 3",
     "keyEvents": [
       "13:44 and 20:00 are separate temporal anchors on the fifth day",
-      "Justice room 1010 must not be confused with royal suite 1010",
+      "The protection interview takes place in the VIP area on Tier 2",
       "Rihan and Yushohi support the same operation from different rooms"
     ],
     "description": "The chapter first separates a Tier 3 police review from the protected interview on Tier 2. At 20:00, Predator reaches Salé-salé in the bedroom of room 1008 while Yushohi monitors from room 1011. Operational coordination and simultaneity do not create physical co-presence."
@@ -2203,7 +2203,7 @@
         "eventId": "day10-luini-cha-r-entry",
         "event": "Nobunaga and Phinks receive Luini inside the Cha-R office",
         "storyDate": "Parallel sequence; exact offset not printed",
-        "charactersInvolved": ["nobunaga-hazama", "phinks-magcub", "luini", "keni-wang"],
+        "charactersInvolved": ["nobunaga-hazama", "phinks-magcub", "luini", "feitan-portor"],
         "location": "Black Whale 1 - Tier 5 - Cha-R Family Office",
         "locationId": "tier-5-cha-r-family-office"
       }
@@ -2214,7 +2214,7 @@
       "Bonolenov's Hisoka disguise is detected",
       "The Cha-R office scene is separate from the Tier 3 search"
     ],
-    "description": "Two locations are intercut. Lynch, Zakuro, Hanal and disguised Bonolenov share the Tier 3 search scene; Nobunaga, Phinks, Luini and Ken'i occupy the Cha-R office on Tier 5. Mentioned characters and Hisoka's borrowed appearance do not place the real Hisoka at either event."
+    "description": "Two locations are intercut. Lynch, Zakuro, Hanal and disguised Bonolenov share the Tier 3 search scene; Nobunaga, Phinks, Luini and Feitan occupy the Cha-R office on Tier 5. Mentioned characters and Hisoka's borrowed appearance do not place the real Hisoka at either event."
   },
   {
     "id": "ch-393",
@@ -2242,17 +2242,17 @@
         "eventId": "day10-nobunaga-kills-luini",
         "event": "Nobunaga kills Luini inside the Cha-R office",
         "storyDate": "Intercut with the Tier 3 sequence",
-        "charactersInvolved": ["nobunaga-hazama", "phinks-magcub", "luini", "keni-wang"],
+        "charactersInvolved": ["nobunaga-hazama", "phinks-magcub", "luini", "feitan-portor"],
         "location": "Black Whale 1 - Tier 5 - Cha-R Family Office",
         "locationId": "tier-5-cha-r-family-office"
       },
       {
         "eventId": "day10-hinrigh-heilly-office-inspection",
-        "event": "Hinrigh inspects the registered Heil-Ly premises",
+        "event": "Hinrigh and Wang watch Maizan enter room 3101",
         "storyDate": "Same investigation; exact offset not printed",
-        "charactersInvolved": ["hinrigh-biganduffno", "maizan"],
-        "location": "Black Whale 1 - Tier 3 - Heil-Ly Family Office",
-        "locationId": "tier-3-heilly-family-office"
+        "charactersInvolved": ["hinrigh-biganduffno", "maizan", "keni-wang"],
+        "location": "Black Whale 1 - Tier 3 - Corridor outside room 3101",
+        "locationId": "tier-3-residential-standard"
       }
     ],
     "location": "Black Whale 1 - Tiers 3 and 5",
@@ -2261,7 +2261,7 @@
       "The manga shows a padded cineplex auditorium but never gives its screen number",
       "Luini dies in a physically separate Tier 5 event"
     ],
-    "description": "The chapter intercuts three places. Bonolenov's street encounter and later cineplex wait are on Tier 3, Hinrigh investigates the registered Heil-Ly office, and Luini's death occurs with Nobunaga, Phinks and Ken'i in the Tier 5 Cha-R office. These are not one co-presence event."
+    "description": "The chapter intercuts three places. Bonolenov's street encounter and later cineplex wait are on Tier 3, Hinrigh and Wang watch Maizan disappear at the entrance to room 3101, and Luini dies in front of Nobunaga, Phinks and Feitan in the Tier 5 Cha-R office. These are not one co-presence event."
   },
   {
     "id": "ch-394",
@@ -2281,12 +2281,12 @@
       },
       {
         "eventId": "day10-tassi-heilly-transfer",
-        "event": "Tassi is transferred into the Heil-Ly processing room and killed",
+        "event": "Bille kills Tassi at the hideout door and Terebellum carries the body to the laundry room",
         "storyDate": "Immediately after crossing the threshold",
-        "charactersInvolved": ["tassi", "bille", "morena-prudo", "gipper", "momolly", "otocin"],
-        "location": "Black Whale 1 - Tier 2 - Heil-Ly Secret Hideout - Processing room",
+        "charactersInvolved": ["tassi", "bille", "matvere", "gelato"],
+        "location": "Black Whale 1 - Tier 2 - Heil-Ly Secret Hideout",
         "locationId": "tier-2-heilly-secret-hideout",
-        "movement": "Tier 3 room 3101 threshold → Tier 2 Heil-Ly processing room"
+        "movement": "Room 3101 threshold → hideout door → laundry room"
       },
       {
         "eventId": "day8-room1004-training-recollection",
@@ -2303,7 +2303,7 @@
       "The victim's room-3101 presence ends before the hideout killing begins",
       "The Tserriednich panels are a flashback, not shared space"
     ],
-    "description": "The trap supplies a clean before-and-after position: Tassi crosses the ordinary-looking entrance into room 3101 and appears inside the Heil-Ly processing room with Morena's group. The bathroom threshold is not the trigger. The Tserriednich training material is explicitly treated as a flashback and cannot establish co-presence with either location."
+    "description": "The trap supplies a clean before-and-after position: Tassi crosses the ordinary-looking entrance into room 3101 and appears in front of a door where Bille attacks him. The bathroom threshold is not the trigger. The Tserriednich training material is explicitly treated as a flashback and cannot establish co-presence with either location."
   },
   {
     "id": "ch-395",
@@ -2492,7 +2492,7 @@
     "keyEvents": [
       "The industrial laundry/disposal room is shown in detail",
       "The communal room has a long table, at least eight chairs and exposed services",
-      "Hinrigh leaves the transmitter in the processing room"
+      "Hinrigh leaves the transmitter under a cabinet in the laundry room"
     ],
     "description": "Hinrigh, Nobunaga and the defending Heil-Ly members are technically together inside the same hideout sequence, moving from the tiled processing area into the equipment-heavy laundry and communal spaces. Morena is discussed but not physically shown in their confrontation and is therefore not added to that co-presence set."
   },
@@ -2514,38 +2514,38 @@
       },
       {
         "eventId": "day10-justice-room1010-conference",
-        "event": "Kaiser, Melody, Kacho's post-mortem double and Fugetsu confer in Justice room 1010",
+        "event": "Kaiser, Melody and Kacho's post-mortem double discuss Fugetsu at the Justice Bureau",
         "storyDate": "Later intercut sequence; exact offset not printed",
-        "charactersInvolved": ["kaiser", "melody", "prince-kacho", "prince-fugetsu", "steiner"],
-        "location": "Black Whale 1 - Tier 2 - Ministry of Justice - Judicial office / interrogation room 1010",
+        "charactersInvolved": ["kaiser", "melody", "prince-kacho"],
+        "location": "Black Whale 1 - Tier 2 - Ministry of Justice - Judicial office / interrogation room",
         "locationId": "tier-2-ministry-of-justice"
       },
       {
         "eventId": "day10-fugetsu-witness-suite",
         "event": "Fugetsu rests and experiments inside the VIP witness-protection suite",
         "storyDate": "Same Justice sequence",
-        "charactersInvolved": ["prince-fugetsu", "prince-kacho", "melody"],
+        "charactersInvolved": ["prince-fugetsu", "prince-kacho"],
         "location": "Black Whale 1 - Tier 2 - VIP Witness Protection Area",
         "locationId": "tier-2-vip-witness-protection-area"
       },
       {
         "eventId": "day10-fugetsu-room1014-visit",
-        "event": "Fugetsu approaches room 1014 under Justice escort",
+        "event": "Melody and Fugetsu cross paths under escort in the judicial corridor",
         "storyDate": "Later; no clock shown",
-        "charactersInvolved": ["prince-fugetsu", "prince-kacho", "kaiser", "kurapika", "bill"],
-        "location": "Black Whale 1 - Tier 1 - Outside Room 1014",
-        "locationId": "tier-1-royal-residential-sector-room-1014",
-        "movement": "Tier 2 Justice protection area → Tier 1 royal corridor → outside room 1014"
+        "charactersInvolved": ["melody", "prince-fugetsu"],
+        "location": "Black Whale 1 - Tier 2 - Ministry of Justice - Corridor",
+        "locationId": "tier-2-ministry-of-justice",
+        "movement": "The two escorts pass each other before Melody meets Zhang Lei"
       }
     ],
     "location": "Black Whale 1 - Tiers 1 to 3",
     "keyEvents": [
       "The transmitter geometry places the hideout above Tier 3, on Tier 2",
-      "Justice's room 1010 is not Kacho's royal apartment 1010",
+      "The cut from suite 1010 to the Justice Bureau separates two locations",
       "Fugetsu's protected suite is richly furnished",
       "Prince portraits, letters and proposed audiences do not by themselves prove co-presence"
     ],
-    "description": "Four separate locations are intercut. The three Spiders compare the transmitter reading in a Tier 3 public passage. The Justice discussion takes place behind the separately signed office/interrogation door 1010 on Tier 2, not in Kacho's Tier 1 apartment of the same number. Fugetsu then occupies the lavish VIP protection suite and later reaches the door of room 1014 under escort. Portraits and recalled figures are not promoted to physical attendance."
+    "description": "The chapter alternates between several locations. The three Spiders compare the transmitter reading in a Tier 3 public passage. The view of suite 1010 on Tier 1 cuts to the Justice Bureau on Tier 2. The office number is not established. Fugetsu then occupies the lavish VIP protection suite and later passes Melody in the corridor under escort. Portraits and recalled figures are not promoted to physical attendance."
   },
   {
     "id": "ch-401",
@@ -2585,6 +2585,13 @@
         "event": "Balsamilco begins the TSK-17 assassination plan",
         "charactersInvolved": ["balsamilco-might"],
         "storyDate": "Day 11 · Wednesday · 06:45"
+      },
+      {
+        "eventId": "ch-403-unma-phone-call-room-01",
+        "event": "Unma takes a call in Room 01 with a woman beside the cot",
+        "charactersInvolved": ["unma-hui-guo-rou", "unma-room-woman-01"],
+        "location": "Tier 1 - Queen’s Room 01",
+        "locationId": "tier-1-queens-living-quarters-room-01"
       }
     ],
     "description": "Balsamilco arrives at the courthouse on Tier 2 at 06:45 to use TSK-17 against Halkenburg. Halkenburg’s supporters are waiting for him."
@@ -2661,7 +2668,7 @@
       {
         "event": "Morena's people prepare to work Halkenburg's funeral",
         "storyDate": "≈ Day 12",
-        "charactersInvolved": ["morena-prudo", "dogman", "sodom"],
+        "charactersInvolved": ["morena-prudo", "dogman", "sodom", "bille", "gelato"],
         "location": "Heil-Ly Secret Hideout"
       }
     ],
@@ -2682,13 +2689,13 @@
       {
         "event": "Tajao guides the Spiders through the lower decks",
         "storyDate": "≈ Day 12",
-        "charactersInvolved": ["tajao", "nobunaga-hazama"],
+        "charactersInvolved": ["tajao", "nobunaga-hazama", "phinks-magcub", "feitan-portor"],
         "location": "Tier 4"
       },
       {
         "event": "The Xi-Yu find Lynch Fullbokko with a broken neck",
         "storyDate": "≈ Day 12",
-        "charactersInvolved": ["hinrigh-biganduffno", "lynch-fullbokko"],
+        "charactersInvolved": ["hinrigh-biganduffno", "zakuro-custard", "lynch-fullbokko"],
         "location": "Tier 4"
       },
       {
@@ -2721,12 +2728,12 @@
       {
         "event": "Borksen’s friends report her missing",
         "storyDate": "Day 12 · Thursday · 13:00",
-        "charactersInvolved": ["otocin"],
+        "charactersInvolved": ["otocin", "momolly"],
         "location": "Tier 3"
       },
       {
         "event": "Morena begins her negotiation game with Borksen",
-        "charactersInvolved": ["morena-prudo", "borksen"]
+        "charactersInvolved": ["morena-prudo", "borksen", "voconte", "gelato", "yokotani", "orarge"]
       }
     ],
     "description": "Morena asks Borksen to join Heil-Ly and uses a card game that forces both sides to reveal information and narrow the answer."
@@ -2787,11 +2794,11 @@
     ],
     "location": "Black Whale 1 - Heil-Ly Secret Hideout",
     "keyEvents": [
-      "The martial-law announcements prove the room is above Tier 3",
+      "The announcements alone do not pinpoint the room",
       "Morena confirms five Nen-linked entrances",
       "Borksen's kiss satisfies one condition of Contagion"
     ],
-    "description": "The same six people remain in the negotiation room. By comparing the tier-specific announcements with the sound of the central gate, Borksen places the hideout in the inter-tier structure above Tier 3. The manga does not provide a mappable room number, so the canonical position remains the Heil-Ly secret hideout rather than room 3101 or a generic tier."
+    "description": "Borksen hears announcements for several tiers, then hears and feels the central gate close. Morena confirms the hideout lies between Tiers 2 and 3. Borksen suspects a location near the center, but the exact room remains unknown."
   },
   {
     "id": "ch-410",
@@ -3044,7 +3051,7 @@
         "worldEventId": "ch-414-kanjidol-attacks-luzurus-s-guards-before-martial-law",
         "locationId": "tier-1-royal-residential-sector-room-1007",
         "storyDate": "Day 12 · Thursday · five minutes before 14:15",
-        "charactersInvolved": ["kanjidol", "ridge"],
+        "charactersInvolved": ["kanjidol"],
         "location": "Black Whale 1 - Tier 1 - Room 1007"
       },
       {
@@ -3052,7 +3059,7 @@
         "worldEventId": "ch-414-luzurus-orders-his-guards-not-to-resist",
         "locationId": "tier-1-royal-residential-sector-room-1007",
         "storyDate": "Day 12 · Thursday · five minutes before 14:15",
-        "charactersInvolved": ["prince-luzurus", "rice", "basho", "bharate"],
+        "charactersInvolved": ["prince-luzurus", "rice", "basho", "bharate", "ridge"],
         "location": "Black Whale 1 - Tier 1 - Room 1007"
       },
       {
@@ -3085,7 +3092,7 @@
       "Benjamin's soldiers prepare to breach room 1009",
       "Kurapika chooses to involve trusted friends in the search for Woble"
     ],
-    "description": "Five minutes before martial law, Kanjidol attacks Luzurus's detail inside room 1007 and Ridge intercepts him. Rice and Bharate warn Luzurus and Basho about Benjamin's movement, while Yushohi and Chiyamasi deploy outside room 1009. In room 1014, Kurapika, Oito, Bill and Shimano decide how to find and protect the real Woble. The closing images of Gon and Killua do not establish a mappable shipboard position."
+    "description": "Five minutes before martial law, Kanjidol attacks two guards in room 1007. Alerted by Bharate, Rice reports to Luzurus in front of Basho and Ridge. Ridge then discovers the victims, while Yushohi and Chiyamasi deploy outside room 1009. In room 1014, Kurapika, Oito, Bill and Shimano decide how to find and protect the real Woble. The closing images of Gon and Killua do not establish a mappable shipboard position."
   },
   {
     "id": "ch-415",
@@ -3135,7 +3142,7 @@
       {
         "event": "Tyson leaves room 1006 under escort",
         "storyDate": "≈ Day 12",
-        "charactersInvolved": ["prince-tyson", "orau"],
+        "charactersInvolved": ["prince-tyson", "orau", "giuliano", "izunavi", "madwig", "himonce"],
         "location": "Black Whale 1 - Tier 1 - Room 1006"
       },
       {
@@ -3143,13 +3150,21 @@
         "worldEventId": "ch-415-ridge-subdues-kanjidol-during-martial-law",
         "locationId": "tier-1-royal-residential-sector-room-1007",
         "storyDate": "≈ Day 12",
-        "charactersInvolved": ["ridge", "kanjidol", "basho", "satobi"],
+        "charactersInvolved": [
+          "ridge",
+          "kanjidol",
+          "basho",
+          "satobi",
+          "javietti",
+          "macne",
+          "odessa"
+        ],
         "location": "Black Whale 1 - Tier 1 - Room 1007"
       },
       {
         "event": "Seiko leaves room 1011 for the VVIP quarters",
         "storyDate": "≈ Day 12",
-        "charactersInvolved": ["seiko-hui-guo-rou"],
+        "charactersInvolved": ["seiko-hui-guo-rou", "bachaem"],
         "location": "Black Whale 1 - Tier 1 - Room 1011 / VVIP Living Quarters"
       },
       {
@@ -3213,7 +3228,7 @@
       {
         "event": "Moswana sacrifices herself and curses Benjamin",
         "storyDate": "Day 12 · Thursday · after 14:15",
-        "charactersInvolved": ["moswana", "prince-benjamin", "prince-camilla", "furykov"],
+        "charactersInvolved": ["moswana", "prince-benjamin", "prince-camilla", "furykov", "butch"],
         "location": "Black Whale 1 - Tier 1 - VVIP Living Quarters - Room 302"
       },
       {
@@ -3284,13 +3299,13 @@
       {
         "event": "Onior's private bridge explains Zhang Lei's escape",
         "storyDate": "Day 12 · Thursday · after 14:15",
-        "charactersInvolved": ["onior-longbao", "chiyamasi"],
-        "location": "Black Whale 1 - Tier 1 - VVIP Living Quarters"
+        "charactersInvolved": ["chiyamasi"],
+        "location": "Black Whale 1"
       },
       {
         "event": "Benjamin plans to use the emergency succession law",
         "storyDate": "Day 12 · Thursday · after 14:15",
-        "charactersInvolved": ["prince-benjamin", "balsamilco-might", "coventoba"],
+        "charactersInvolved": ["prince-benjamin"],
         "location": "Black Whale 1 - Ministry of Justice"
       }
     ],
@@ -3336,7 +3351,7 @@
       {
         "event": "Tserriednich stages his own sealed-coffin wake",
         "storyDate": "Day 12 · Thursday · after 14:15",
-        "charactersInvolved": ["prince-tserriednich", "salkov", "theta", "vantine", "danjin"],
+        "charactersInvolved": ["prince-tserriednich", "salkov", "theta", "vantine"],
         "location": "Black Whale 1 - Tier 1 - Room 1004"
       },
       {

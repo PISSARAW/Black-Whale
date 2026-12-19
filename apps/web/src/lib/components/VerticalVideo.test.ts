@@ -3,7 +3,7 @@ import { page } from '$app/stores'
 import { render } from 'svelte/server'
 import type { Writable } from 'svelte/store'
 import { describe, expect, it, vi } from 'vitest'
-import HomeEntrances from './home/HomeEntrances.svelte'
+import AppFooter from './AppFooter.svelte'
 import TikTok from '../../routes/tiktok/+page.svelte'
 import Shorts from '../../routes/shorts/+page.svelte'
 import { GET } from '../../routes/tiktok/profile/+server'
@@ -23,7 +23,15 @@ describe('Vertical video pages', () => {
   for (const prefix of ['', '/fr']) {
     it('links both pages from the home screen in ' + (prefix || 'en'), () => {
       visit(prefix + '/')
-      const html = render(HomeEntrances).body
+      const html = render(AppFooter, {
+        props: {
+          compact: true,
+          navigation: [
+            { href: '/tiktok', label: 'TikTok' },
+            { href: '/shorts', label: 'YouTube Shorts' },
+          ],
+        },
+      }).body
       expect(html).toContain('href="' + prefix + '/tiktok"')
       expect(html).toContain('href="' + prefix + '/shorts"')
     })

@@ -114,7 +114,7 @@
   }
   .playback {
     position: absolute;
-    right: clamp(1.25rem, 5vw, 5rem);
+    left: clamp(1.25rem, 5vw, 5rem);
     bottom: 1.65rem;
     display: grid;
     width: 2.75rem;

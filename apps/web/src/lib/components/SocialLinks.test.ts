@@ -36,13 +36,17 @@ describe('Explore Black Whale profiles', () => {
       }
       ;(page as Writable<unknown>).set({ url, data })
       const footer = render(AppFooter, { props: { navigation: [] } }).body
+      const compactFooter = render(AppFooter, { props: { navigation: [], compact: true } }).body
       const about = render(About, { props: { data } })
+      expect(compactFooter).toContain('footer-directory')
+      expect(compactFooter).toContain('CC BY 4.0')
       expect(footer).toContain(locale === 'fr' ? 'Réseaux sociaux' : 'Social media')
       expect(about.body).toContain(
         locale === 'fr' ? 'Suivre Explore Black Whale' : 'Follow Explore Black Whale',
       )
       for (const [url, handle] of accounts) {
         expect(footer).toContain(`href="${url}"`)
+        expect(compactFooter).toContain(`href="${url}"`)
         expect(about.body).toContain(`href="${url}"`)
         expect(about.body).toContain(handle)
         expect(about.head).toContain(url)

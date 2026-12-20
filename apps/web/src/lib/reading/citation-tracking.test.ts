@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { citation } from '../reading/citation'
-import { connectAnalytics, enableAnalytics } from './client'
-import { copyCitation, formats, recordCitationVisit, recordOpening } from './citations'
+import { citation } from './citation'
+import { connectAnalytics, enableAnalytics } from '../analytics/client'
+import { copyCitation, formats, recordCitationVisit, recordOpening } from '../analytics/citations'
 
 const writeText = vi.fn()
 const events: Record<string, unknown>[] = []

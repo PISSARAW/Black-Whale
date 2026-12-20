@@ -2,7 +2,7 @@
 
 # Graphe des dépendances
 
-Nœuds : 33 · Arêtes uniques : 91
+Nœuds : 34 · Arêtes uniques : 92
 
 ## Arêtes
 
@@ -53,6 +53,7 @@ Nœuds : 33 · Arêtes uniques : 91
 | `lib:investigation` | `lib:tour` | 8 |
 | `lib:nen` | `package:@black-whale/ability-modules` | 1 |
 | `lib:nen` | `package:@black-whale/nen-engine` | 12 |
+| `lib:reading` | `lib:analytics` | 4 |
 | `lib:reconstruction` | `package:@black-whale/canon-engine` | 1 |
 | `lib:reconstruction` | `package:@black-whale/database` | 1 |
 | `lib:seo` | `lib:cinema` | 1 |

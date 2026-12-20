@@ -45,7 +45,7 @@ combat ni de compensation rétroactive des touches.
 
 ## Vérifications du combat
 
-`pvp/impactNetwork.test.ts` vérifie **1 600 scénarios** : les 160 routes de combos
+`pvp/impactNetwork.*ms.test.ts` vérifie **2 944 scénarios** couvrant les 328 routes de combos
 et les 40 exercices garde/punition, sur les deux places, avec RTT de
 0/50/100/150 ms, jitter, envois perdus, reçus supprimés et vues manquées.
 

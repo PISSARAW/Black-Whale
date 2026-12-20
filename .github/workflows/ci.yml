@@ -177,27 +177,8 @@ jobs:
             src/lib/server/competition/persistence.test.ts \
             src/lib/server/competition/restore.test.ts
 
-      # Test failures block deployment. Keep the report available for diagnosis.
-      - name: Run tests with coverage
-        # The two uninstrumented suites have their own required jobs below.
-        run: |
-          pnpm test:coverage -- \
-            --exclude src/lib/fighting/pvp/rollback/session.long.test.ts \
-            --exclude src/lib/fighting/clashQualification.test.ts
-        env:
-          DATABASE_URL: postgresql://${{ env.POSTGRES_USER }}:${{ env.POSTGRES_PASSWORD }}@localhost:5432/${{ env.POSTGRES_DB }}
-
-      - name: Verify web coverage report
-        if: always()
-        run: test -s apps/web/coverage/lcov.info && test -s apps/web/coverage/coverage-summary.json
-
-      - name: Publish coverage
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage
-          path: apps/*/coverage
-          if-no-files-found: warn
+  coverage:
+    uses: ./.github/workflows/coverage.yml
 
   # These CPU-heavy suites run outside the instrumented web suite. Neither
   # job may pass if its opt-in flag is missing or the suite is silently skipped.

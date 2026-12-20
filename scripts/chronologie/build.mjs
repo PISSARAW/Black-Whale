@@ -1,3 +1,4 @@
+import { splitScenes } from './undated.mjs'
 import { review170 } from './review170.mjs'
 import { review176 } from './review176.mjs'
 import { review43, edges43 } from './review43.mjs'
@@ -33,7 +34,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 // Scene IDs depend on the ordering of each chapter. Pin the reviewed entries.
-const rows = new Map(JSON.parse(read('./scenes.json')))
+const { rows, undated } = splitScenes(JSON.parse(read('./scenes.json')))
 const get = (id) => {
   assert(rows.has(id), id)
   return rows.get(id)
@@ -115,7 +116,7 @@ hp(
 )
 for (const r of select('395.0 398 399 400.0'))
   r.alternative =
-    'Les identifiants de scènes du projet suggèrent J10. Vérifier le saut de jour avant la visite de Nobunaga. Le retour en arrière à Meteor City reste séparé.'
+    'Tome 38, p. 149–157. La visite se poursuit après le souvenir de Meteor City. J12 reste une hypothèse sans cartouche daté.'
 get('398.0').title =
   'Nobunaga et ses compagnons inspectent la 3101 par la salle de bains. Hinrigh les rejoint ensuite.'
 get('398.2').title =
@@ -342,7 +343,7 @@ review43(rows)
 const graph176 = review176(rows)
 export const graph170 = review170(rows, graph176)
 for (const r of rows.values()) if (r.reading) delete r.reading.offsets
-const list = [...rows.values()].sort(
+const list = [...rows.values(), ...undated].sort(
   (a, b) => (a.day ?? 99) - (b.day ?? 99) || a.lo - b.lo || a.hi - b.hi,
 )
 assert.equal(get('385.1').lo - get('387.1').lo, 10)

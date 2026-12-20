@@ -801,15 +801,16 @@
     "modifiedAt": "2026-12-17",
     "sources": [
       {
-        "chapterId": "ch-384"
+        "chapterId": "ch-384",
+        "note": "Vol. 37, ch. 384 opens on Saturday, Day 7 at 22:30. Later cutaways have no separate clock."
       }
     ],
     "occurredAt": {
       "basis": "derived",
-      "day": 8
+      "day": 7
     },
-    "occurredAtLabel": "≈ Day 8",
-    "occursAfterTitle": "Salé-salé is assassinated"
+    "occurredAtLabel": "≈ Day 7",
+    "occursAfterTitle": "Predator devours Salé-salé's Guardian Spirit Beast"
   },
   {
     "chapter": 380,
@@ -1210,6 +1211,12 @@
         }
       }
     ],
+    "occurredAt": {
+      "basis": "derived",
+      "day": 12,
+      "source": "community"
+    },
+    "occurredAtLabel": "≈ Day 12",
     "id": "ch-398-the-heil-ly-hideout-is-traced-to-tier-2",
     "modifiedAt": "2026-12-17",
     "sources": [
@@ -1237,7 +1244,8 @@
       "day": 11,
       "source": "community"
     },
-    "occurredAtLabel": "Day 11 · Wednesday"
+    "occurredAtLabel": "Day 11 · Wednesday",
+    "occursAfterTitle": "The room 3101 trap claims Tassi"
   },
   {
     "chapter": 405,
@@ -1540,7 +1548,7 @@
     "title": "Benjamin's soldiers take their pre-martial-law posts",
     "summary": "At 14:00 Benjamin's embedded soldiers hold their pre-breach posts across the royal residential sector: Coventoba remains in room 1003, while Yushohi and Chiyamasi stage in the corridor outside room 1009.",
     "legacyTitles": [],
-    "occursAfterTitle": "Kurapika and Oito prepare a message for the mainland",
+    "occursAfterTitle": "Marayam's camp remains inside room 1013's Nen space",
     "occurredAt": {
       "basis": "derived",
       "hours": 266,
@@ -2037,7 +2045,7 @@
         "chapterId": "ch-385"
       }
     ],
-    "occursAfterTitle": "The mafia bosses set the Spiders against Heil-Ly"
+    "occursAfterTitle": "Salé-salé is assassinated"
   },
   {
     "chapter": 385,
@@ -2219,6 +2227,12 @@
     "title": "The Phantom Troupe probes room 3101",
     "summary": "Nobunaga, Phinks and Feitan use neighbouring rooms and unwilling test subjects to investigate the Heil-Ly teleportation trap.",
     "legacyTitles": [],
+    "occurredAt": {
+      "basis": "derived",
+      "day": 12,
+      "source": "community"
+    },
+    "occurredAtLabel": "≈ Day 12",
     "id": "ch-395-the-phantom-troupe-probes-room-3101",
     "modifiedAt": "2026-11-13",
     "sources": [
@@ -2264,6 +2278,12 @@
     "title": "Hinrigh hides the transmitter before leaving",
     "summary": "Terebellum touches Yokotani’s shoulder to redirect Nobunaga’s sword strike. Yokotani’s conjured guards expel Nobunaga into room 3101. Hinrigh hides the transmitter under a cabinet in the laundry room before returning to 3101.",
     "legacyTitles": ["Hinrigh and Nobunaga enter the Heil-Ly hideout"],
+    "occurredAt": {
+      "basis": "derived",
+      "day": 12,
+      "source": "community"
+    },
+    "occurredAtLabel": "≈ Day 12",
     "id": "ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout",
     "modifiedAt": "2026-12-17",
     "sources": [
@@ -2279,6 +2299,12 @@
     "title": "The Phantom Troupe confirms the hideout is on Tier 2",
     "summary": "On Tier 3, the signal puts the hideout above or below the Spiders. Moving down to Tier 4 takes them farther from the transmitter, confirming that the hideout is on Tier 2.",
     "legacyTitles": [],
+    "occurredAt": {
+      "basis": "derived",
+      "day": 12,
+      "source": "community"
+    },
+    "occurredAtLabel": "≈ Day 12",
     "id": "ch-400-the-phantom-troupe-confirms-the-hideout-is-on-tier-2",
     "modifiedAt": "2026-12-17",
     "sources": [
@@ -2306,7 +2332,8 @@
       {
         "chapterId": "ch-401"
       }
-    ]
+    ],
+    "occursAfterTitle": "Camilla's Have-Nots compare their curse assignments"
   },
   {
     "chapter": 403,
@@ -2327,7 +2354,8 @@
       {
         "chapterId": "ch-403"
       }
-    ]
+    ],
+    "occursAfterTitle": "Kacho's posthumous letters are distributed"
   },
   {
     "chapter": 403,
@@ -2343,7 +2371,8 @@
         "chapterId": "ch-403",
         "note": "Page 10, excluding credits. The time of the call is not specified."
       }
-    ]
+    ],
+    "occursAfterTitle": "Balsamilco begins the TSK-17 assassination plan"
   },
   {
     "chapter": 404,
@@ -2363,7 +2392,8 @@
       {
         "chapterId": "ch-404"
       }
-    ]
+    ],
+    "occursAfterTitle": "Balsamilco begins the TSK-17 assassination plan"
   },
   {
     "chapter": 411,
@@ -2628,12 +2658,19 @@
     "title": "Marayam's camp remains inside room 1013's Nen space",
     "summary": "Biscuit, Vergei and Saquelle decide that moving Marayam out of the isolated room risks destroying its protection and refuse the military evacuation order.",
     "legacyTitles": [],
-    "occursAfterTitle": "Seiko evacuates room 1011 while Fugetsu stays under Justice protection",
+    "occursAfterTitle": "Kurapika and Oito prepare a message for the mainland",
+    "occurredAt": {
+      "basis": "derived",
+      "hours": 266,
+      "source": "community"
+    },
+    "occurredAtLabel": "≈ Day 12 · 14:00",
     "id": "ch-415-marayam-s-camp-remains-inside-room-1013-s-nen-space",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-415"
+        "chapterId": "ch-415",
+        "note": "14:00 dates reception of the advance order in the room. The refusal follows before the 14:15 broadcast."
       }
     ]
   },
@@ -2666,7 +2703,7 @@
     "title": "Benjamin confronts Camilla under special martial law",
     "summary": "Mozbe and Taler open the door to room 302. Benjamin blocks Camilla’s shots with Ken and kills Fukataki and another attendant. He avoids killing Camilla directly to prevent Cat’s Name from activating.",
     "legacyTitles": [],
-    "occursAfterTitle": "Marayam's camp remains inside room 1013's Nen space",
+    "occursAfterTitle": "Seiko evacuates room 1011 while Fugetsu stays under Justice protection",
     "occurredAt": {
       "basis": "derived",
       "day": 12

@@ -188,8 +188,7 @@ export function assignReferenceTimes({ prior, get, infer, select, set, hp, secon
     [12, '-12:00'],
     'Matin du J12 dans les fiches de scènes. Midi est une limite conventionnelle.',
   )
-  get('404.2').alternative =
-    'La fiche événement du ch. 404 propose J11. Vérifier la distinction entre décès et annonce.'
+  get('404.2').why += ' Le décès du corps précède l’appel de 8 h et l’annonce du cortège.'
   infer(
     '407.1 408',
     [12, '-14:15'],

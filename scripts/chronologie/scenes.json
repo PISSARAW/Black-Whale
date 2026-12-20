@@ -1550,8 +1550,8 @@
       "title": "Ken’i Wang explique à Nobunaga et Phinks le partage des territoires et la disparition de Morena.",
       "place": "Tier 5 - Cha-R Family Office",
       "people": ["keni-wang", "nobunaga-hazama", "phinks-magcub", "tajao"],
-      "raw": "≈ Day 8 · before 19:35",
-      "day": 8
+      "raw": "Day 7 · Saturday · 22:30",
+      "day": 7
     }
   ],
   [
@@ -1562,8 +1562,8 @@
       "title": "Onior Longbao évalue les rapports de force entre les trois familles.",
       "place": "Tier 1 - Xi-Yu Patriarch Apartment",
       "people": ["onior-longbao"],
-      "raw": "≈ Day 8 · before 19:35",
-      "day": 8
+      "raw": "≈ Day 7 · after 22:30",
+      "day": 7
     }
   ],
   [
@@ -1574,9 +1574,9 @@
       "title": "Brocco Li ordonne de retrouver Morena.",
       "place": "Tier 1 - VVIP Living Quarters",
       "people": ["brocco-li"],
-      "raw": "≈ Day 8 · before 19:35",
+      "raw": "≈ Day 7 · after 22:30",
       "note": "This is a separate patriarchal residence, not the Tier 5 Cha-R office.",
-      "day": 8
+      "day": 7
     }
   ],
   [
@@ -1587,8 +1587,8 @@
       "title": "Theta teste la maîtrise de l’aura de Tserriednich et commence le Zetsu.",
       "place": "Tier 1 - Room 1004 - Nen Training Salon",
       "people": ["prince-tserriednich", "theta"],
-      "raw": "≈ Day 8 · before 19:35",
-      "day": 8
+      "raw": "≈ Day 7 · after 22:30",
+      "day": 7
     }
   ],
   [
@@ -2362,6 +2362,17 @@
       "people": ["balsamilco-might"],
       "raw": "Day 11 · Wednesday · 06:45",
       "day": 11
+    }
+  ],
+  [
+    "403.1",
+    {
+      "id": "403.1",
+      "ref": "ch-403-unma-phone-call-room-01",
+      "title": "Unma téléphone dans la chambre 01. Une femme se tient près du berceau en arrière-plan.",
+      "place": "Tier 1 - Queen’s Room 01",
+      "people": ["unma-hui-guo-rou", "unma-room-woman-01"],
+      "day": null
     }
   ],
   [

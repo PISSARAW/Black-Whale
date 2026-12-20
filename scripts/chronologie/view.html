@@ -795,10 +795,10 @@
       el('coverage').textContent='Chapitres 407 à 420 · '+data.filter(r=>r.sequence).length+' scènes vérifiées sur traduction. La proclamation de 14 h 15 sépare le récit de Morena des questions de Borksen. En 1013, la radio prévient les gardes dès 14 h. Dans le bilan initial des '+audit.length+' scènes réexaminées, '+audit.filter(r=>r.audit.kind==='bound').length+' ont un nouveau créneau d’une heure ou moins par recoupement et '+audit.filter(r=>r.audit.kind==='scenario'&&!wide(r)).length+' autres sous hypothèses. Il en reste '+audit.filter(wide).length+' au-delà d’une heure, dont '+audit.filter(r=>!r.day).length+' souvenirs hors voyage. '+readings.length+' extraits dans Livres, soit '+readings.reduce((n,r)=>n+r.reading.lines.length,0)+' cases ou groupes de cases.'
       const day=el('day'),minute=el('minute'),tier=el('tier'),query=el('query'),precision=el('precision')
       for(let i=1;i<=12;i++)day.add(new Option('Jour '+i,i))
-      day.add(new Option('Hors séquence','x'))
+      day.add(new Option('Sans jour attribué','x'))
       for(const i of ['1','2','3','4','5','—'])tier.add(new Option(i==='—'?'Non attribué':'Tier '+i,i))
       function fmt(n){return [Math.floor(n/3600),Math.floor(n/60)%60,...(n%60?[n%60]:[])].map(v=>String(v).padStart(2,'0')).join(':')}
-      function label(r){if(r.day===null)return 'Hors voyage';if(Math.floor(r.lo/60)===Math.floor(r.hi/60)&&r.hi-r.lo===59)return stampMinute(r.lo);return r.lo===r.hi?fmt(r.lo):!r.lo&&r.hi===86399?'Heure ouverte':!r.lo?'Jusqu’à '+fmt(r.hi):r.hi===86399?'Dès '+fmt(r.lo):fmt(r.lo)+' – '+fmt(r.hi)}
+      function label(r){if(r.day===null)return r.basis==='Non daté'?'Jour inconnu':'Hors voyage';if(Math.floor(r.lo/60)===Math.floor(r.hi/60)&&r.hi-r.lo===59)return stampMinute(r.lo);return r.lo===r.hi?fmt(r.lo):!r.lo&&r.hi===86399?'Heure ouverte':!r.lo?'Jusqu’à '+fmt(r.hi):r.hi===86399?'Dès '+fmt(r.lo):fmt(r.lo)+' – '+fmt(r.hi)}
       function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
       function draw(){
        const [h,m]=minute.value.split(':').map(Number),at=h*3600+m*60,p=precision.value

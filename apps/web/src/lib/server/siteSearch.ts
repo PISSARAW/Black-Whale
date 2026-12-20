@@ -146,6 +146,35 @@ function matchCandidates(
   return { subjects: [], groupSize: 0 }
 }
 
+// A misspelled question may identify both a FAQ and the ability it describes.
+// Keep the full question first and let the reader choose the ability directly.
+function questionChoices(visible: SearchDocument[], context: SearchContext, full: string) {
+  const match = closestSubjects(visible, full, {
+    section: activeTab(context.section),
+    locale: context.locale,
+  })
+  if (activeTab(context.section) || !/^(?:how does |comment fonctionne )/.test(full)) return match
+  const phrase = phraseCandidates(full)[0]
+  if (!phrase) return match
+  const abilities = closestSubjects(visible, phrase.query, {
+    section: 'ability',
+    locale: context.locale,
+  })
+  const group = new Set(match.subjects.slice(0, match.groupSize))
+  for (const ability of abilities.subjects.slice(0, abilities.groupSize)) {
+    const title = foldSearch(context.locale === 'fr' ? ability.titleFr : ability.titleEn)
+    if (
+      match.subjects
+        .slice(0, match.groupSize)
+        .some((doc) =>
+          foldSearch(context.locale === 'fr' ? doc.titleFr : doc.titleEn).includes(title),
+        )
+    )
+      group.add(ability)
+  }
+  return { subjects: [...new Set([...group, ...match.subjects])], groupSize: group.size }
+}
+
 function querySubjects(
   visible: SearchDocument[],
   context: SearchContext,
@@ -154,7 +183,7 @@ function querySubjects(
   const full = foldSearch(context.query)
   const tab = activeTab(context.section)
   if ((!tab || tab === 'page') && visible.some((doc) => closeQuestionTitle(doc, full))) {
-    return closestSubjects(visible, full, { section: tab, locale: context.locale })
+    return questionChoices(visible, context, full)
   }
   const place = placeMatches(visible, context)
   if (place?.subjects.length) return place

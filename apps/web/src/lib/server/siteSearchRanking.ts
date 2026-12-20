@@ -113,7 +113,10 @@ function matchScore(
     const score = nameScore(matchingTitles, input, best)
     // A word in a longer label is weaker than a complete name. A character
     // can still be addressed by a given name without their family name.
-    return score === 1 && doc.kind !== 'character' && input.terms.length === 1 ? 5 : score
+    if (score !== 1 || input.terms.length !== 1) return score
+    // A three-letter surname fragment can match an entire royal family.
+    // Keep complete short names in the suggestions, without changing citations.
+    return doc.kind === 'character' && (!input.suggest || input.query.length > 3) ? 1 : 5
   }
   let score = Infinity
   for (const title of matchingTitles) {
@@ -174,7 +177,7 @@ function choiceCount(
   // A single extra edit is significant for a longer complete name. On
   // short fragments and aliases, one extra edit can hide the intended name.
   const full = titleDistance(query, localTitle(best.doc, locale), Math.floor(best.score / 2))
-  const narrow = query.length > 6 && full * 2 === best.score
+  const narrow = query.length > 7 && full * 2 === best.score
   const limit = best.score + (narrow || best.score < 2 ? 0 : 2)
   return rows.filter((row) => row.score <= limit).length
 }

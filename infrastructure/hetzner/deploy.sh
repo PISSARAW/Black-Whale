@@ -160,6 +160,8 @@ compose up -d --remove-orphans
 compose exec -T caddy caddy reload --config - --adapter caddyfile < "$project_dir/infrastructure/docker/Caddyfile"
 compose exec -T caddy wget -qO- http://127.0.0.1:2019/config/ |
   python3 "$project_dir/infrastructure/hetzner/robots/check_active.py"
+python3 "$project_dir/infrastructure/hetzner/robots/sitemap.py" ||
+  echo "Warning: sitemap refresh failed, retaining the last valid copy until the next retry." >&2
 compose ps
 
 # Discovery submission is deliberately after the healthy stack is live. The

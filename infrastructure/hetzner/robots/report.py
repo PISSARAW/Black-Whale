@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 
@@ -58,12 +59,23 @@ def index_routes(paths):
                 index[key] = None
     return index
 
-def catalogue():
+CACHE = ROOT.parent / 'public-sitemap' / 'sitemap.xml'
+
+def fetch_sitemap():
     # Get the live sitemap over loopback without creating a public crawler hit.
     xml = subprocess.check_output(['docker','exec','black-whale-web-1','node','-e',
         "fetch('http://127.0.0.1:3000/sitemap.xml').then(async r=>{"
         "if(!r.ok)throw Error('sitemap');process.stdout.write(await r.text())})"],timeout=25)
-    return index_routes(public_routes(xml))
+    return xml
+
+def catalogue():
+    # Use the same validated snapshot as Caddy, without depending on SSR.
+    try:
+        if time.time() - CACHE.stat().st_mtime < 3600:
+            return index_routes(public_routes(CACHE.read_bytes()))
+    except (OSError, ET.ParseError, ValueError):
+        pass
+    return index_routes(public_routes(fetch_sitemap()))
 
 def pages_by_bot(hits, index, label):
     pages = collections.Counter()

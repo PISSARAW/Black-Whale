@@ -41,6 +41,23 @@
 	header /og-default.png Cache-Control "public, max-age=604800"
 
 	encode zstd gzip
+	# Only expose this exact public file. A fresh installation can use the app.
+	@sitemap {
+		method GET HEAD
+		path /sitemap.xml
+		file {
+			root /config/public-sitemap
+			try_files /sitemap.xml
+		}
+	}
+	handle @sitemap {
+		header Content-Type "application/xml; charset=utf-8"
+		header Cache-Control "public, max-age=3600"
+		rewrite * /sitemap.xml
+		file_server {
+			root /config/public-sitemap
+		}
+	}
 	# Only the collector and tracker are public. The Umami UI and read APIs
 	# stay on the Docker network; statistics are served by the authenticated admin.
 	handle /_analytics/script.js {

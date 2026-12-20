@@ -87,6 +87,8 @@ echo "Rolling back from $current to $target"
 echo "The database schema is kept. The target's catalogue is recompiled."
 compose run --rm --pull never migrate
 compose up -d --no-build --remove-orphans
+python3 "$project_dir/infrastructure/hetzner/robots/sitemap.py" ||
+  echo "Warning: sitemap refresh failed, retaining the last valid copy until the next retry." >&2
 compose ps
 
 if [ "$target" != "$current" ]; then

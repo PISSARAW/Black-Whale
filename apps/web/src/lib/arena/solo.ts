@@ -1,3 +1,4 @@
+import { reward } from './career'
 import {
   ARENA_CAMPAIGN,
   arenaMissionSearch,
@@ -25,6 +26,7 @@ export function requirements(mission: CampaignMission, profile: ArenaProfile, fr
 
 export interface SoloVerdict {
   text: string
+  reward?: string
   next?: string
   action?: string
   arcade?: boolean
@@ -42,9 +44,11 @@ export function saveBout(
         ? 'Progression non enregistrée · stockage indisponible'
         : 'Progress not saved · storage unavailable',
     }
-  if (replay.match.arcade)
-    return arcadeVerdict({ before, after }, replay.match.fighterId ?? 'kurapika', fr)
-  return missionVerdict({ before, after }, { replay, result }, fr)
+  const verdict = replay.match.arcade
+    ? arcadeVerdict({ before, after }, replay.match.fighterId ?? 'kurapika', fr)
+    : missionVerdict({ before, after }, { replay, result }, fr)
+  const gain = reward(before, after, fr)
+  return verdict ? { ...verdict, reward: gain } : { text: gain }
 }
 
 function missionVerdict(

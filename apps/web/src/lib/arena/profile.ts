@@ -1,3 +1,4 @@
+import { advanceCareer, count, readCareer, type Career } from './career'
 import type { ArenaReplay } from './replay/types'
 import type { ChallengeResult } from './challenges/types'
 import { playReplay } from './replay/player'
@@ -21,6 +22,7 @@ export type NenMastery = (typeof NEN_MASTERIES)[number]
 export interface ArenaProfile {
   version: typeof ARENA_PROFILE_VERSION
   arcade?: ArcadeRun
+  career?: Career
   bouts: number
   wins: number
   bestGrades: Record<string, ChallengeResult['grade']>
@@ -76,7 +78,13 @@ export function loadArenaProfile(storage: ProfileStorage): ArenaProfile {
     }
     if (!Array.isArray(value.unlocked) || !Array.isArray(value.replayIds))
       return freshArenaProfile()
-    return value
+    const bouts = count(value.bouts)
+    return {
+      ...value,
+      bouts,
+      wins: Math.min(bouts, count(value.wins)),
+      career: readCareer(value.career),
+    }
   } catch {
     return freshArenaProfile()
   }
@@ -117,6 +125,7 @@ export function recordArenaResult(
     bestGrades[challengeId] = betterGrade(bestGrades[challengeId], result.grade)
   return {
     ...profile,
+    career: advanceCareer(profile.career, outcome === 'won', replay.match.objective),
     bouts: profile.bouts + 1,
     wins: profile.wins + (outcome === 'won' ? 1 : 0),
     arcade: advanceRun(runOf(profile.arcade), replay, outcome),

@@ -10,6 +10,7 @@
   import { link, locale, t } from '$lib/i18n'
   import { breadcrumbSchema } from '$lib/seo/schema'
 
+  import ArenaCareer from './ArenaCareer.svelte'
   import ArenaObjectives from './ArenaObjectives.svelte'
   import ArenaArcade from './ArenaArcade.svelte'
   import ArenaDuelSetup from './ArenaDuelSetup.svelte'
@@ -138,6 +139,7 @@
       </div>
     </header>
 
+    <ArenaCareer />
     <section aria-labelledby="arena-mode-heading">
       <h2 id="arena-mode-heading" class="mode-heading">
         {fr ? 'Choisis ton mode' : 'Choose your mode'}

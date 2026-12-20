@@ -52,6 +52,7 @@
       {$t.arena.action.restart}
     </button>{/if}<a href={$link('/arena')}>{fr ? 'Changer de mode' : 'Change mode'}</a>
 </nav>
+{#if solo?.reward}<p>{solo.reward}</p>{/if}
 {#if game.lastEvent && game.lastEvent.points > 0}
   <p>
     {game.lastEvent.attacker === 'player' ? (fr ? 'Toi' : 'You') : fr ? 'Adversaire' : 'Opponent'} · {$t

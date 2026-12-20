@@ -146,3 +146,14 @@ it('records a precise search in each section and ignores an unresolved follow-up
     ).toEqual([doc.id])
   }
 })
+
+it('distinguishes the full game title from the shared Clash shortcut', async () => {
+  const full = await find('Black Whale Clash')
+  expect(full.results[0].id).toBe('page:/clash')
+  expect(full.identified).toBe(true)
+  const shortcut = await find('Clash')
+  expect(shortcut.identified).toBeFalsy()
+  expect(shortcut.results.slice(0, 2).map((item) => item.id)).toEqual(
+    expect.arrayContaining(['page:/clash', 'page:/fighting']),
+  )
+})

@@ -319,7 +319,7 @@ tier-1-vip-jail-cell-vip,plan,350,1,0,2,2,1,1,0,,e238ce2992b61cf67a76,03f05a70c6
 tier-1-vip-jail-cell-standard,panel,350|372,1,0,5,2,1,1,0,,1017fa4f183f628dd23e,6ab90b9c70b9a9212161,6f9ded481d828c8f417c,a84ee842d10ce226df4c,5a75cf5eb7de245aeb97
 tier-1-vip-jail-cell-standard-2,plan,350,1,0,2,2,1,1,0,,30f1b0eec6ab1bec6c82,aed0f003d0df08d85842,6f9ded481d828c8f417c,b69004f952c7f3d8c8f1,bf4a73816bdba8584a03
 tier-2-ministry-of-justice-lobby,plan,400,1,1,1,1,4,0,4,,70854c4d31e5d5410ea7,0483f08b17a3ac32d1ec,bddd069d1372cc0ade3f,dc36567df0bd9cb4b5d3,0ec2eedbe67b2ed94604
-tier-2-ministry-of-justice-deputy-office,panel,400,1,1,5,0,4,0,4,,a86d32a20159342e0352,15858af44e32fe74e66a,6ace8ba3829f27ff507d,82c99b019111fe92cfa6,710b0f4bf150692d126e
+tier-2-ministry-of-justice-deputy-office,panel,400,1,1,5,0,4,0,4,,a86d32a20159342e0352,15858af44e32fe74e66a,5f494831a2987e74e880,a1011c3235ed2a8e7077,710b0f4bf150692d126e
 tier-2-ministry-of-justice-interrogation,plan,386,1,0,6,2,5,0,5,,028b5ccb0fa4399252a6,2dd051bfc19cb2dcdbf8,f4e3ef56827474d8d004,55afb31cc8053f29a5ad,0ec2eedbe67b2ed94604
 tier-2-ministry-of-justice-witness-protection,panel,400|411,2,1,13,0,5,0,5,,67535e8d35d3f4d9c2f2,7383c26ef94084d2afcf,493bd05a402a22cade2b,1fb409f9dfe4d32eb0e9,d5a10f67b852e8c54b14
 tier-2-ministry-of-justice-visitation,panel,400,1,1,7,0,6,0,6,,61d30280400ee9ff45c0,7b6b4daec3270f923e38,b1ee668b815d9c840bfe,07ccdcda8f06bdf4bcd3,61a1331743200630ff62

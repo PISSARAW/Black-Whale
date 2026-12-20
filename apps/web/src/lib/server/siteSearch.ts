@@ -190,6 +190,16 @@ function querySubjects(
   return matchCandidates(visible, context, question)
 }
 
+// A page can share its full title with a shortcut for another page.
+// Keep shared aliases ambiguous unless a page bears the requested name.
+function pageTitles(matches: SearchDocument[], query: string) {
+  if (matches.length < 2 || matches.some((doc) => doc.kind !== 'page')) return matches
+  const titles = matches.filter(
+    (doc) => foldSearch(doc.titleEn) === query || foldSearch(doc.titleFr) === query,
+  )
+  return titles.length ? titles : matches
+}
+
 function localMatch(
   visible: SearchDocument[],
   context: SearchContext,
@@ -198,7 +208,10 @@ function localMatch(
   const normalized = foldSearch(context.query)
   // Check literal titles across all sections before correcting within a tab.
   // A search for Morena in Games must not be rewritten as Arena.
-  const exact = visible.filter((doc) => exactTitle(doc, normalized))
+  const exact = pageTitles(
+    visible.filter((doc) => exactTitle(doc, normalized)),
+    normalized,
+  )
   const { subjects, groupSize } = exact.length
     ? { subjects: exact, groupSize: exact.length }
     : querySubjects(visible, context, question)

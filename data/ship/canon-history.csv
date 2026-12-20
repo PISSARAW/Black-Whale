@@ -117,3 +117,44 @@ date,target,field,from,to,reason
 2026-12-17,chapter-418,catalog,1966db8f205c970b81e4,f3e5e0286a3919ecf84c,Review voyage timings and event order through chapter 420 against unchanged room inventory
 2026-12-17,chapter-419,catalog,8d2a1f825b029ac1fcae,8a78a37628f58eb75ef2,Review voyage timings and event order through chapter 420 against unchanged room inventory
 2026-12-17,chapter-420,catalog,734095086ddb9baf9fd6,fa488d284f39f930b6cb,Review voyage timings and event order through chapter 420 against unchanged room inventory
+2026-12-20,tier-2-ministry-of-justice-deputy-office,viewsHash,6ace8ba3829f27ff507d,5f494831a2987e74e880,Judicial office no longer attributed to room 1010 - removed number plaque and corrected view label
+2026-12-20,tier-2-ministry-of-justice-deputy-office,detailHash,82c99b019111fe92cfa6,a1011c3235ed2a8e7077,Judicial office no longer attributed to room 1010 - removed number plaque and corrected view label
+2026-12-20,chapter-361,catalog,f6689a86f348b3c5aa29,dca4be3e8f0cbf35ed8c,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-370,catalog,26337ba65aa99023010b,0269d564d7db594ac0ac,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-372,catalog,a8077cb3a1d1718a99bb,3b7d1dd3e85527cf9e40,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-373,catalog,3106d6d04ca7106b8c63,cd7fc377183bfbe8a271,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-380,catalog,773e2a56750a42128454,8ea240c33abbadbde836,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-381,catalog,0fddac9a2b883090ad10,6e4bcaac778b93f49b74,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-382,catalog,94eee6f1502c63d73eef,cdb5e750d7e7ebe7e0b1,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-383,catalog,a8a0aa4b715770409255,f96adc6d41a09cb15874,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-384,catalog,39e475bb0faa11785d0f,5a8e160e3de3ae5c01fb,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-385,catalog,4ed87e6d48c432bf5c5e,4427cb3a1cd7b454a2ac,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-386,catalog,27d218b9305dff05a75f,e0e74a79619b4d95406b,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-388,catalog,ea3a22f807639f74c057,fcdbf4d9271a9508ae42,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-390,catalog,443f7b47f0b8533dbb69,e96b79a7e7a9c2805fdc,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-391,catalog,47d1c034bd8426a84117,900d32c9f6f6a3c7c2d7,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-392,catalog,fc7fa22f71c5e86f0049,bf5b580d2c1d34c8b310,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-393,catalog,bd5292cc9c9a6812a0a5,956b10f9226f9ccb0fa0,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-394,catalog,f33160ee786425900427,dc1c8c16d447ef12a167,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-395,catalog,67797cb85e30ab4bcca3,d1c6a6d5f6eb1c9422b6,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-398,catalog,8af0e2dfab1b6e2c7401,4af2ea4768055cf6723f,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-399,catalog,f0ef38cc79f78ecd5e61,73cf5b37022ca3c6cac0,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-400,catalog,7c2be34d035c7a8714ce,2195ead8a33d8ef7ad2f,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-401,catalog,c64bef03219f44dccad7,97a73aa86e7abbdda83c,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-402,catalog,b87fbf9c5ffc5e2838e9,8b5f7b503e7f935c0536,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-403,catalog,0686f602375148b1b39f,995caba70dc20af8777e,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-404,catalog,6d151bfd76b0978297f9,90f1f6015b6961026978,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-405,catalog,1c1563fc92c94d07fb74,f96bf957584057b2ee0f,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-406,catalog,9de64441bf3b0155c6cd,297e877bcadcaa7ceffa,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-407,catalog,61ea770ab73ab3a8777b,1ad3c00b57339be3b8db,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-409,catalog,708f6566b8ea27eb45f4,a8de10f5c4ee3a8dc167,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-410,catalog,205186c22a306bfcf11d,fabab30bc77255246f15,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-411,catalog,044adcf2cc4b01c1eb70,821c18da3ec78c11563e,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-413,catalog,3b79bc1864b56fceea0e,4719b24ca93d59c9f829,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-414,catalog,ebc5fb5bb03f7021cc29,94b5244ed142f3fe4c9e,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-415,catalog,54305b293591e4ae2cab,73a037976dd956d2a0e1,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-416,catalog,f6d08958e3aea272d770,ecd51cbf9a0534b0d10d,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-417,catalog,af60ceb12ae88f40dd24,fcb33a8417271ac692c8,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-418,catalog,f3e5e0286a3919ecf84c,dd9a97967f51eb03b013,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-419,catalog,8a78a37628f58eb75ef2,9e2074da9d4855bdaea3,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420
+2026-12-20,chapter-420,catalog,fa488d284f39f930b6cb,1cd4b6245478643b7604,Reviewed voyage timing and split locations against the reconciled chapter and event records through 420

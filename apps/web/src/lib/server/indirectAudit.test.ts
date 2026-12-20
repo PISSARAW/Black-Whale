@@ -18,135 +18,154 @@ const hash = (key: string) =>
     .readUInt32LE()
 const search = createSiteSearch({ catalogue: loadSearchCatalog, interpret: async () => null })
 const input = process.env.BW_INDIRECT
-it.skipIf(!input)(
-  'replays indirect histories without a visit or search for any candidate',
-  async () => {
-    const trials: Trial[] = JSON.parse(readFileSync(input!, 'utf8'))
-    const { documents } = await loadSearchCatalog()
-    const ship = await readDataFile<{
-      doors: { a: string; b: string }[]
-      links: { from: string; to: string }[]
-    }>('ship/blueprint.json')
-    const edges = [...ship.doors.map((d) => [d.a, d.b]), ...ship.links.map((l) => [l.from, l.to])]
-    // Fixed sessions selected independently of the intended result.
-    const controls = []
-    for (const [name, ...paths] of [
-      ['Kurapika', '/characters/kurapika', '/timeline#chapter-358'],
-      ['Bill', '/characters/bill', '/ship?deck=1-A'],
-      ['Hisoka Morrow', '/timeline#chapter-357', '/cinema/hisoka-vs-chrollo'],
-      ['Emperor Time', '/abilities', '/characters/kurapika'],
-      ['Faction Woble', '/relationships', '/ship?deck=2'],
-      ['Visitor guide', '/guide', '/timeline'],
-    ]) {
-      clearRecent()
-      rememberSearch(await search({ query: name, locale: 'en', cap: undefined, semantic: true }))
-      paths.forEach(visit)
-      controls.push({ name, paths, entries: get(recent) })
-    }
-    const rows = []
-    for (const trial of trials) {
-      const { query, section, locale, id, count } = trial
-      const base = await search({ query, section, locale, cap: undefined, semantic: !!id })
-      expect(base.ambiguousCount, query).toBe(count)
-      const group = base.results.slice(0, count)
-      const candidates = new Set([...group.map((x) => x.id), ...(base.otherChoiceIds ?? [])])
-      const seed = hash(JSON.stringify([section, locale, query, id]))
-      const target = id
-        ? group.find((x) => x.id === id)!
-        : [...group].sort((a, b) => (a.id < b.id ? -1 : 1))[seed % count]
-      const trail: string[] = []
-      const open = (path: string) => {
-        if (path === target.href || group.some((x) => x.href === path)) return
-        visit(path)
-        trail.push(path)
-      }
-      clearRecent()
-      open('/guide')
-      const related = (match: (d: SearchResult) => boolean) => {
-        const pool = documents.filter(
-          (d) => match(d) && !candidates.has(d.id) && !group.some((x) => x.href === d.href),
-        )
-        return pool[seed % pool.length]
-      }
-      const source = (item: SearchResult) => {
-        const type = item.id.split(':')[0]
-        if (type === 'place') {
-          if (item.deck) open('/ship?deck=' + item.deck)
-          const neighbors = edges
-            .filter((pair) => pair.includes(item.id.slice(6)))
-            .flat()
-            .map((x) => 'place:' + x)
-          return (
-            related((d) => neighbors.includes(d.id)) ?? related((d) => d.id === item.parentPlace)
-          )
-        }
-        if (type === 'chapter')
-          return related((d) => d.kind === 'event' && d.chapter === item.chapter)
-        if (type === 'character' || type === 'faction') {
-          const member = related((d) => d.relatedId === item.id)
-          if (member) return member
-        }
-        if (item.relatedId) return related((d) => d.id === item.relatedId)
-        if (item.chapter) return related((d) => d.id === 'chapter:' + item.chapter)
-        if (type === 'page' && item.href.split('/').length > 2)
-          return related((d) => d.href === '/' + item.href.split('/')[1])
-        return undefined
-      }
-      const doc = source(target)
-      if (doc) {
-        const name = locale === 'fr' ? doc.titleFr : doc.titleEn
-        if (seed % 2 && name.length <= 160 && !group.some((x) => x.title === name)) {
-          const found = await search({ query: name, locale, cap: undefined, semantic: true })
-          if (found.identified && found.results[0].id === doc.id) {
-            rememberSearch(found)
-            trail.push('search:' + name)
-          }
-        }
-        if (doc.kind !== 'faction') open(doc.href)
-      }
-      const entries = get(recent)
-      expect(
-        entries.some((e) => candidates.has(e.id)),
-        JSON.stringify([query, trail, target.id]),
-      ).toBe(false)
-      const result = withRecent(base, entries)!
-      const control: (typeof controls)[number] = controls
-        .slice(rows.length % controls.length)
-        .concat(controls)
-        .find(
-          (c) =>
-            !c.entries.some((e) => candidates.has(e.id)) &&
-            !group.some((x) => x.title === c.name || c.paths.includes(x.href)),
-        )!
-      const independent = withRecent(base, control.entries)!
-      const rank = (items: SearchResult[]) => items.findIndex((item) => item.id === target.id) + 1
-      rows.push({
-        control: control.name,
-        controlIds: control.entries.map((e) => e.id),
-        baseRank: rank(base.results),
-        controlRank: rank(independent.results),
-        relatedRank: rank(result.results),
+// Keep a reproducible sample in the repository. BW_INDIRECT still accepts a larger audit.
+const sample: Trial[] = [
+  { query: 'cha', section: 'chapter', locale: 'fr', count: 20, id: 'chapter:350' },
+  {
+    query: 'クラヒ',
+    section: 'character',
+    locale: 'fr',
+    count: 2,
+    id: 'character:chrollo-lucilfer',
+  },
+  { query: 'fa', section: 'faction', locale: 'fr', count: 17, id: 'faction:prince-salesale' },
+  {
+    query: 'bur',
+    section: 'place',
+    locale: 'fr',
+    count: 11,
+    id: 'place:tier-4-ei-i-family-office',
+  },
+  { query: 'wh', section: 'page', locale: 'en', count: 20 },
+  { query: 'Who is vil?', section: 'all', locale: 'en', count: 4 },
+  { query: 'Clash', section: 'game', locale: 'en', count: 2 },
+  { query: 'the', section: 'all', locale: 'en', count: 19 },
+]
 
-        controlWinner: independent.results[0].id,
-        controlPromoted: !!independent.historyUsed,
-        controlResolved: !!independent.historyUsed && !independent.ambiguousCount,
-        ...trial,
-        target: target.id,
-        trail,
-        ids: entries.map((e) => e.id),
-        first: base.results[0].id,
-        winner: result.results[0].id,
-        promoted: !!result.historyUsed,
-        resolved: !!result.historyUsed && !result.ambiguousCount,
-      })
+it('replays indirect histories without a visit or search for any candidate', async () => {
+  const trials: Trial[] = input ? JSON.parse(readFileSync(input, 'utf8')) : sample
+  expect(trials.length).toBeGreaterThan(0)
+  const { documents } = await loadSearchCatalog()
+  const ship = await readDataFile<{
+    doors: { a: string; b: string }[]
+    links: { from: string; to: string }[]
+  }>('ship/blueprint.json')
+  const edges = [...ship.doors.map((d) => [d.a, d.b]), ...ship.links.map((l) => [l.from, l.to])]
+  // Fixed sessions selected independently of the intended result.
+  const controls = []
+  for (const [name, ...paths] of [
+    ['Kurapika', '/characters/kurapika', '/timeline#chapter-358'],
+    ['Bill', '/characters/bill', '/ship?deck=1-A'],
+    ['Hisoka Morrow', '/timeline#chapter-357', '/cinema/hisoka-vs-chrollo'],
+    ['Emperor Time', '/abilities', '/characters/kurapika'],
+    ['Faction Woble', '/relationships', '/ship?deck=2'],
+    ['Visitor guide', '/guide', '/timeline'],
+  ]) {
+    clearRecent()
+    rememberSearch(await search({ query: name, locale: 'en', cap: undefined, semantic: true }))
+    paths.forEach(visit)
+    controls.push({ name, paths, entries: get(recent) })
+  }
+  const rows = []
+  for (const trial of trials) {
+    const { query, section, locale, id, count } = trial
+    const base = await search({ query, section, locale, cap: undefined, semantic: !!id })
+    expect(base.ambiguousCount, query).toBe(count)
+    const group = base.results.slice(0, count)
+    const candidates = new Set([...group.map((x) => x.id), ...(base.otherChoiceIds ?? [])])
+    const seed = hash(JSON.stringify([section, locale, query, id]))
+    const target = id
+      ? group.find((x) => x.id === id)!
+      : [...group].sort((a, b) => (a.id < b.id ? -1 : 1))[seed % count]
+    const trail: string[] = []
+    const open = (path: string) => {
+      if (path === target.href || group.some((x) => x.href === path)) return
+      visit(path)
+      trail.push(path)
     }
     clearRecent()
-    writeFileSync(input + '.out', JSON.stringify(rows))
-    const drops = rows.filter((row) => row.controlRank < 1 || row.controlRank > row.baseRank)
-    expect(drops.slice(0, 5), drops.length + ' targets demoted by independent history').toEqual([])
-  },
-  180000,
-)
+    open('/guide')
+    const related = (match: (d: SearchResult) => boolean) => {
+      const pool = documents.filter(
+        (d) => match(d) && !candidates.has(d.id) && !group.some((x) => x.href === d.href),
+      )
+      return pool[seed % pool.length]
+    }
+    const source = (item: SearchResult) => {
+      const type = item.id.split(':')[0]
+      if (type === 'place') {
+        if (item.deck) open('/ship?deck=' + item.deck)
+        const neighbors = edges
+          .filter((pair) => pair.includes(item.id.slice(6)))
+          .flat()
+          .map((x) => 'place:' + x)
+        return related((d) => neighbors.includes(d.id)) ?? related((d) => d.id === item.parentPlace)
+      }
+      if (type === 'chapter')
+        return related((d) => d.kind === 'event' && d.chapter === item.chapter)
+      if (type === 'character' || type === 'faction') {
+        const member = related((d) => d.relatedId === item.id)
+        if (member) return member
+      }
+      if (item.relatedId) return related((d) => d.id === item.relatedId)
+      if (item.chapter) return related((d) => d.id === 'chapter:' + item.chapter)
+      if (type === 'page' && item.href.split('/').length > 2)
+        return related((d) => d.href === '/' + item.href.split('/')[1])
+      return undefined
+    }
+    const doc = source(target)
+    if (doc) {
+      const name = locale === 'fr' ? doc.titleFr : doc.titleEn
+      if (seed % 2 && name.length <= 160 && !group.some((x) => x.title === name)) {
+        const found = await search({ query: name, locale, cap: undefined, semantic: true })
+        if (found.identified && found.results[0].id === doc.id) {
+          rememberSearch(found)
+          trail.push('search:' + name)
+        }
+      }
+      if (doc.kind !== 'faction') open(doc.href)
+    }
+    const entries = get(recent)
+    expect(
+      entries.some((e) => candidates.has(e.id)),
+      JSON.stringify([query, trail, target.id]),
+    ).toBe(false)
+    const result = withRecent(base, entries)!
+    const control: (typeof controls)[number] = controls
+      .slice(rows.length % controls.length)
+      .concat(controls)
+      .find(
+        (c) =>
+          !c.entries.some((e) => candidates.has(e.id)) &&
+          !group.some((x) => x.title === c.name || c.paths.includes(x.href)),
+      )!
+    const independent = withRecent(base, control.entries)!
+    const rank = (items: SearchResult[]) => items.findIndex((item) => item.id === target.id) + 1
+    rows.push({
+      control: control.name,
+      controlIds: control.entries.map((e) => e.id),
+      baseRank: rank(base.results),
+      controlRank: rank(independent.results),
+      relatedRank: rank(result.results),
+
+      controlWinner: independent.results[0].id,
+      controlPromoted: !!independent.historyUsed,
+      controlResolved: !!independent.historyUsed && !independent.ambiguousCount,
+      ...trial,
+      target: target.id,
+      trail,
+      ids: entries.map((e) => e.id),
+      first: base.results[0].id,
+      winner: result.results[0].id,
+      promoted: !!result.historyUsed,
+      resolved: !!result.historyUsed && !result.ambiguousCount,
+    })
+  }
+  clearRecent()
+  if (input) writeFileSync(input + '.out', JSON.stringify(rows))
+  const drops = rows.filter((row) => row.controlRank < 1 || row.controlRank > row.baseRank)
+  expect(drops.slice(0, 5), drops.length + ' targets demoted by independent history').toEqual([])
+}, 180000)
 
 it.each([
   [

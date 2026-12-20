@@ -6,15 +6,23 @@ import { longDuel, script } from './sessionFixture'
 import type { FighterId } from '../../types'
 
 // Lot L2 acceptance (docs/clash-netcode-rollback.md): 10 000 frames per fighter at 0, 100 and
-// 150 ms round trip. Minutes long, so opt-in:
+// 150 ms round trip. Required in CI, opt-in for local runs:
 //   ROLLBACK_LONG=1 ROLLBACK_LONG_REPORT=/tmp/rollback-long.jsonl pnpm exec vitest run \
 //     src/lib/fighting/pvp/rollback/session.long.test.ts
 const ROSTER = Object.keys(ROSTER_TECHNIQUES) as FighterId[]
 const ONE_WAY_MS = [0, 50, 75]
 const FRAMES = 10_020
 
+// Pair against the full roster before splitting so sharding never changes a duel.
+const pairs = ROSTER.map((id, index) => [id, ROSTER[(index + 7) % ROSTER.length]] as const)
+const shard = Number(process.env.ROLLBACK_SHARD ?? 0)
+const total = Number(process.env.ROLLBACK_SHARDS ?? 1)
+if (!Number.isInteger(total) || !Number.isInteger(shard) || shard < 0 || shard >= total)
+  throw new Error('Invalid rollback shard')
+const duels = pairs.filter((_, index) => index % total === shard)
+
 describe.runIf(process.env.ROLLBACK_LONG === '1')('rollback session, 10 000 frames', () => {
-  it.each(ROSTER.map((id, index) => [id, ROSTER[(index + 7) % ROSTER.length]] as const))(
+  it.each(duels)(
     '%s against %s',
     (player, opponent) => {
       for (const delayMs of ONE_WAY_MS) {

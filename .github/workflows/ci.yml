@@ -161,7 +161,6 @@ jobs:
 
       # Gate the standard transport and the deterministic core of the
       # experimental simulation independently of the broader combat matrices.
-      # Run session.long.test.ts separately with ROLLBACK_LONG=1 for release validation.
       - name: Test Clash PvP transport and rollback simulation
         run: |
           pnpm --filter "@black-whale/web" exec vitest run \
@@ -178,11 +177,13 @@ jobs:
             src/lib/server/competition/persistence.test.ts \
             src/lib/server/competition/restore.test.ts
 
-      # Publish coverage even when the combat matrices report test failures.
-      # Rollback netcode and the presence of the web report are hard gates.
-      - name: Collect coverage
-        continue-on-error: true
-        run: pnpm test:coverage
+      # Test failures block deployment. Keep the report available for diagnosis.
+      - name: Run tests with coverage
+        # The two uninstrumented suites have their own required jobs below.
+        run: |
+          pnpm test:coverage -- \
+            --exclude src/lib/fighting/pvp/rollback/session.long.test.ts \
+            --exclude src/lib/fighting/clashQualification.test.ts
         env:
           DATABASE_URL: postgresql://${{ env.POSTGRES_USER }}:${{ env.POSTGRES_PASSWORD }}@localhost:5432/${{ env.POSTGRES_DB }}
 
@@ -197,6 +198,59 @@ jobs:
           name: coverage
           path: apps/*/coverage
           if-no-files-found: warn
+
+  # These CPU-heavy suites run outside the instrumented web suite. Neither
+  # job may pass if its opt-in flag is missing or the suite is silently skipped.
+  clash-qualification:
+    name: Clash qualification (${{ matrix.suite }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [balance, rollback-0, rollback-1, rollback-2, rollback-3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter "@black-whale/database" generate
+      - run: pnpm build --filter "./packages/*"
+      - run: pnpm --filter "@black-whale/web" exec svelte-kit sync
+
+      - name: Test all grounded exchanges
+        if: matrix.suite == 'balance'
+        working-directory: apps/web
+        env:
+          CLASH_MATRIX: ${{ runner.temp }}/matrix.json
+        run: |
+          pnpm exec vitest run src/lib/fighting/clashQualification.test.ts
+          jq -e '.report.pass and (.rows | length == 3120)' "$CLASH_MATRIX"
+
+      - name: Test rollback at three latencies per fighter
+        if: startsWith(matrix.suite, 'rollback-')
+        working-directory: apps/web
+        env:
+          ROLLBACK_LONG: '1'
+          ROLLBACK_LONG_REPORT: ${{ runner.temp }}/rollback.jsonl
+          ROLLBACK_SHARDS: '4'
+          SUITE: ${{ matrix.suite }}
+        run: |
+          export ROLLBACK_SHARD="${SUITE#rollback-}"
+          pnpm exec vitest run src/lib/fighting/pvp/rollback/session.long.test.ts
+          jq -se 'group_by(.player) | length == 10 and all(.[]; map(.delayMs) | sort == [0,50,75])' "$ROLLBACK_LONG_REPORT"
+
+      - name: Publish qualification results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clash-${{ matrix.suite }}
+          path: |
+            ${{ runner.temp }}/matrix.json
+            ${{ runner.temp }}/rollback.jsonl
+          if-no-files-found: error
 
   e2e:
     name: End to end (${{ matrix.project }}, ${{ matrix.shard }})

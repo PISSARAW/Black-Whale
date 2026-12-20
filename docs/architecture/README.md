@@ -74,7 +74,7 @@ Les [cinq missions d’architecture web et leurs dossiers de recherche](expertis
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Packages                  | 1 522 tests réussis dans 48 fichiers.                                                                                                                          |
 | Admin                     | 35 tests réussis dans cinq fichiers.                                                                                                                           |
-| Rollback Clash            | 92 tests réussis. Les 40 scénarios de la suite longue sont désactivés sans `ROLLBACK_LONG=1`.                                                                  |
+| Rollback Clash            | La CI exécute les 40 scénarios longs en quatre groupes. En local, utiliser `ROLLBACK_LONG=1`.                                                                  |
 | Canon et génération Hatsu | `canon-lint` réussi. Le contrôle Hatsu a confirmé 85 profils, 85 manifestes, 85 présentations et 37 contrats d’arène avec la condition Node `development`.     |
 | Documentation             | Les liens du dossier et son inventaire ont été contrôlés. `pnpm doc-lint` passe depuis que les exports locaux de `output/` sont exclus du relevé documentaire. |
 

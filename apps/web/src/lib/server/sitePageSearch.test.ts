@@ -47,7 +47,10 @@ it('matches localized titles in the full catalogue and in their own tabs', async
         // Some translated atlas entries share a title, e.g. Tribunal in ES and PT-BR.
         expect(foldSearch(first.title), query).toBe(name)
         const choices = result.results.slice(0, result.ambiguousCount ?? 0)
-        expect(choices.map((item) => item.id), query).toContain(page.id)
+        expect(
+          choices.map((item) => item.id),
+          query,
+        ).toContain(page.id)
         expect(resultMeta(first, locale)).not.toBe(resultMeta(page, locale))
       }
     }

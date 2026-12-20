@@ -30300,9 +30300,7 @@
   {
     "id": "unma-room-woman-01",
     "canonicalName": "Unidentified woman by a cot in Room 01",
-    "aliases": [
-      "Femme près du berceau chez Unma"
-    ],
+    "aliases": ["Femme près du berceau chez Unma"],
     "description": "A woman stands beside the visible cot rails under a hanging mobile in the background of Unma’s phone call. Her dark patterned garment has a broad light sash. Her face is indistinct. Neither her role nor any family relationship is established.",
     "factionId": null,
     "firstAppearanceChapterId": "ch-403",

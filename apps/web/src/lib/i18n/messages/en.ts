@@ -318,7 +318,8 @@ export const en = {
       meteor: {
         title: 'Meteor City',
         tag: '3D tour',
-        description: 'Explore the streets of Meteor City, follow the forest trail and fly over the scrapyard. Visit twelve locations at your own pace.',
+        description:
+          'Explore the streets of Meteor City, follow the forest trail and fly over the scrapyard. Visit twelve locations at your own pace.',
       },
       clash: {
         title: 'Black Whale Clash',

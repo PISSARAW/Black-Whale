@@ -3,14 +3,7 @@ import { requiredCharacter, requiredEvent } from '../identity/writes.js'
 import type { ChapterScenes } from './apply.js'
 
 /** Room 302 is in the VVIP residences. Keep legacy presence IDs stable. */
-const DETAINED = [
-  'prince-camilla',
-  'furykov',
-  'butch',
-  'mozbe',
-  'taler',
-  'fukataki',
-]
+const DETAINED = ['prince-camilla', 'furykov', 'butch', 'mozbe', 'taler', 'fukataki']
 
 /**
  * A previous version of this chapter's script closed the detained camp's

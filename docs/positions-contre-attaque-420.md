@@ -6,11 +6,11 @@ Parmi les 182 positions réexaminées, 16 suppositions et 7 derniers lieux connu
 
 ## Ce qui déclenche la riposte
 
-| Déclencheur | Indice spatial | Limite |
-| --- | --- | --- |
-| Musse tue Camilla au J2 | Le chat apparaît derrière Musse pendant la vérification du corps. Le décor suggère la 1002. | Le cas observé ne donne ni rayon maximal, ni règle démontrée pour plusieurs meurtriers ou une maladie. |
-| Camilla tire à l’entrée de la 1001 | Wolfe tombe au poste. Furykov résiste grâce au Ken, puis suit Camilla dans le salon. | Le tir de Camilla ne déclenche pas son propre chat. Furykov l’arrête vivante. |
-| Camilla tire dans la 302 au J12 | Le Ken de Benjamin arrête les balles. Benjamin abat les deux servantes, dont Fukataki. | Mozbe et Taler ont ouvert la porte. Leur présence dans la pièce au moment des tirs reste inconnue. |
+| Déclencheur                         | Indice spatial                                                                                                  | Limite                                                                                                             |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Musse tue Camilla au J2             | Le chat apparaît derrière Musse pendant la vérification du corps. Le décor suggère la 1002.                     | Le cas observé ne donne ni rayon maximal, ni règle démontrée pour plusieurs meurtriers ou une maladie.             |
+| Camilla tire à l’entrée de la 1001  | Wolfe tombe au poste. Furykov résiste grâce au Ken, puis suit Camilla dans le salon.                            | Le tir de Camilla ne déclenche pas son propre chat. Furykov l’arrête vivante.                                      |
+| Camilla tire dans la 302 au J12     | Le Ken de Benjamin arrête les balles. Benjamin abat les deux servantes, dont Fukataki.                          | Mozbe et Taler ont ouvert la porte. Leur présence dans la pièce au moment des tirs reste inconnue.                 |
 | Moswana se sacrifie devant Benjamin | La malédiction vise Benjamin. Il reste dans la 302 pendant la fin de l’échange puis part avec Furykov et Butch. | La marque ne suit pas le corps de Moswana. Aucun exorcisme de Camilla ni aucune relève de Sarahell ne s’en déduit. |
 
 Cat’s Name est montré au [chapitre 373](https://hunterxhunter.fandom.com/wiki/Chapter_373). Le [chapitre 416](https://hunterxhunter.fandom.com/wiki/Chapter_416) montre Benjamin éviter de tuer Camilla directement. Les pages en ligne étant inaccessibles pendant la vérification, les résumés et fiches conservés localement ont été croisés avec les relevés du tome 36, pages 45 à 59, et la chronologie du projet.

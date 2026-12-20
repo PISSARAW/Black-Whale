@@ -159,6 +159,7 @@
 | `timeline/parallel` | `+page.server.ts`, `+page.svelte` |
 | `tour` | `+page.server.ts`, `+page.svelte`, `TourPageExperience.svelte`, `TourSectorEntry.svelte`, `tourReadouts.svelte.ts`, `tourVisit.svelte.ts`, `touristControls.ts` |
 | `tour/ask` | `+server.ts` |
+| `tour/meteor-city` | `+page.svelte`, `AudioButtons.svelte`, `Chatter.svelte`, `CityPlan.svelte`, `Conversation.svelte`, `Group.svelte`, `PlayerSelect.svelte`, `VisitHelp.svelte`, `VisitToolbar.svelte`, `WaySigns.svelte`, `chatter.test.ts`, `chatter.ts`, `childMotion.ts`, `city.ts`, `climbing.test.ts`, `climbing.ts`, `companions.test.ts`, `companions.ts`, `conversationLines.ts`, `crossings.ts`, `dialogueAudio.ts`, `encounters.test.ts`, `encounters.ts`, `exchanges.ts`, `footfalls.test.ts`, `footfalls.ts`, `itinerary.test.ts`, `itinerary.ts`, `language.test.ts`, `memorial.ts`, `passage.ts`, `pedestrian.ts`, `placeLines.ts`, `placeNames.ts`, `players.ts`, `roaming.ts`, `score.test.ts`, `score.ts`, `soundscape.ts`, `soundtrack.ts`, `spatialVoice.test.ts`, `spatialVoice.ts`, `speakingFace.test.ts`, `speakingFace.ts`, `terrain.ts`, `thirdPerson.test.ts`, `thirdPerson.ts`, `tourSpeech.ts`, `viewer.ts`, `voiceKey.ts`, `walking.test.ts`, `walking.ts` |
 | `tour/modes` | `+page.svelte` |
 | `tour/morena` | `+page.server.ts`, `+page.svelte` |
 | `tour/search` | `+server.ts` |

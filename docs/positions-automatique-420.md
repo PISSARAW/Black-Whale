@@ -6,11 +6,11 @@ Au repère 420.3, 25 des 182 dossiers ont gagné une précision sur le lieu, l�
 
 ## Jour 10 au niveau 3
 
-| Observation | Conséquence pour la position |
-| --- | --- |
-| Hinrigh met en marche la caméra transformée en chat. | La fontaine renseigne sur le champ de surveillance. Elle ne situe ni Hinrigh ni les personnes recherchées après son départ. |
-| Zakuro disperse les gouttes devant Lynch. Une goutte détecte Hanal. | L’activité est établie à la première détection. Le sang que Wang remarque au sol ne suffit pas à prolonger cette piste. |
-| Après la mort de Padaille, La Vie en rose anime son corps. | Il se relève auprès de Hinrigh, répond aux soldats puis quitte la place du secteur E. Le lieu de dépôt et la position du corps de Misha restent inconnus. |
+| Observation                                                         | Conséquence pour la position                                                                                                                              |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hinrigh met en marche la caméra transformée en chat.                | La fontaine renseigne sur le champ de surveillance. Elle ne situe ni Hinrigh ni les personnes recherchées après son départ.                               |
+| Zakuro disperse les gouttes devant Lynch. Une goutte détecte Hanal. | L’activité est établie à la première détection. Le sang que Wang remarque au sol ne suffit pas à prolonger cette piste.                                   |
+| Après la mort de Padaille, La Vie en rose anime son corps.          | Il se relève auprès de Hinrigh, répond aux soldats puis quitte la place du secteur E. Le lieu de dépôt et la position du corps de Misha restent inconnus. |
 
 Les deux séquences du chapitre 392 ont des précédents distincts. Aucune simultanéité précise entre le départ du corps et la détection de Hanal n’est requise.
 

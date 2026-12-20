@@ -9,7 +9,7 @@ RUN pnpm --filter @black-whale/database generate
 RUN pnpm --filter @black-whale/web exec svelte-kit sync
 # Bound V8 separately from native compression, esbuild and Turbo. Total RSS
 # can still exceed 4 GiB, so retain swap on small production hosts.
-ARG WEB_BUILD_HEAP_MIB=3584
+ARG WEB_BUILD_HEAP_MIB=5632
 RUN NODE_OPTIONS="--max-old-space-size=${WEB_BUILD_HEAP_MIB}" pnpm turbo build --filter=@black-whale/web
 
 FROM node:20-alpine AS runner

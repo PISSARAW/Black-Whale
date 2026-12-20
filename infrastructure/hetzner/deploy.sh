@@ -134,7 +134,7 @@ sh "$project_dir/infrastructure/hetzner/robots/install.sh"
 compose run --rm --no-deps -T --entrypoint caddy caddy validate --config - --adapter caddyfile < "$project_dir/infrastructure/docker/Caddyfile"
 prune_old_release_images
 reclaim_build_space
-compose build --pull
+IMAGE_TAG="$IMAGE_TAG" sh "$project_dir/infrastructure/hetzner/build-images.sh" "$env_file" "$compose_file"
 check_clash_cutover
 # A full four-image build can fill the host before the migration container gets
 # its first writable layer. The final tagged images are kept; only build cache

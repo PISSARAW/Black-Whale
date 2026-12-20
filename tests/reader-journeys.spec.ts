@@ -145,6 +145,12 @@ for (const [language, copy] of Object.entries(languages)) {
 
       await page.addInitScript(() => sessionStorage.setItem('black-whale:hatsu', 'contagion'))
       await page.goto(copy.prefix + '/tour?hatsu=contagion')
+      // The server renders the launcher before it can handle clicks. On mount,
+      // the dock must discard the remembered technique above the reading cap.
+      await expect
+        .poll(() => page.evaluate(() => sessionStorage.getItem('black-whale:hatsu')))
+        .toBeNull()
+      await expect(page.locator('.interlude')).toHaveCount(0)
       const launcher = page.locator('.hatsu-dock button.launcher')
       await expect(launcher).toBeVisible()
       await launcher.click()

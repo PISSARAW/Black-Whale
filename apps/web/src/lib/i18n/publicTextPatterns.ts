@@ -9,16 +9,31 @@ const escapePattern = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\
 export function textPatterns(table: Readonly<Record<string, string>>) {
   return Object.entries(table)
     .filter(([source]) => source.includes('ZXARG'))
-    .map(([source, target]) => ({
-      pattern: new RegExp(
-        `^${source
-          .split(/ZXARG\d+ZX/)
-          .map(escapePattern)
-          .join('(.*?)')}$`,
-        'i',
-      ),
-      target,
-    }))
+    .map(([source, target]) => {
+      const literals = source.split(/ZXARG\d+ZX/).map(escapePattern)
+      const prefix = new RegExp('^' + literals[0], 'i')
+      const separators = literals
+        .slice(1)
+        .map((part, i) => new RegExp(part + (i === literals.length - 2 ? '$' : ''), 'i'))
+      return { prefix, separators, target }
+    })
+}
+
+// A placeholder may contain any text. Taking the first available separator
+// leaves the most room for later arguments. Anchor the final literal at the
+// end, so repeated spaces cannot trigger combinatorial backtracking on SSR.
+function argumentsFor(text: string, template: ReturnType<typeof textPatterns>[number]) {
+  const start = template.prefix.exec(text)
+  if (!start) return null
+  let offset = start[0].length
+  const values: string[] = []
+  for (const separator of template.separators) {
+    const next = separator.exec(text.slice(offset))
+    if (!next) return null
+    values.push(text.slice(offset, offset + next.index))
+    offset += next.index + next[0].length
+  }
+  return offset === text.length ? values : null
 }
 
 export function matchTextPattern(
@@ -26,11 +41,11 @@ export function matchTextPattern(
   patterns: ReturnType<typeof textPatterns>,
   translateArgument: (value: string) => string = (value) => value,
 ): string | null {
-  for (const { pattern, target } of patterns) {
-    const match = text.match(pattern)
+  for (const template of patterns) {
+    const match = argumentsFor(text, template)
     if (match)
-      return target.replace(/ZXARG(\d+)ZX/g, (_, index) =>
-        translateArgument(match[Number(index) + 1] ?? ''),
+      return template.target.replace(/ZXARG(\d+)ZX/g, (_, index) =>
+        translateArgument(match[Number(index)] ?? ''),
       )
   }
   return null

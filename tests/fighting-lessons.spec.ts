@@ -39,6 +39,9 @@ test('Ren is action-gated, pauses safely, retries, and returns to free training'
 }) => {
   await lesson(page, '6. Ren : maintenir son aura')
   await expect(panel(page).locator('strong')).toContainText('1/1')
+  // The paused clock must render the frame that dismisses the navigation overlay.
+  await page.clock.runFor(17)
+  await expect(page.locator('.interlude')).toHaveCount(0)
   await openPauseTab(page, 'Entraînement')
   await expect(page.getByRole('button', { name: 'Exercice suivant' })).toBeDisabled()
   await page.locator('.clash-pause-menu').focus()

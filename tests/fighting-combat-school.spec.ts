@@ -139,6 +139,10 @@ test('defense exercise confirms the guard and explains a missed punish opening',
   await school(page)
     .getByRole('button', { name: 'Défense · bloquer puis punir', exact: true })
     .click()
+  await expect(page.locator('.fight-scene canvas')).toHaveAttribute('data-engine', /three\.js/)
+  // The paused clock must render the frame that dismisses the navigation overlay.
+  await page.clock.runFor(17)
+  await expect(page.locator('.interlude')).toHaveCount(0)
   await openPauseTab(page, 'Entraînement')
   const key = CONTROL_KEYS.playerGuard === ' ' ? 'Space' : CONTROL_KEYS.playerGuard
   await resumeFight(page)

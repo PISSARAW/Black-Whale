@@ -1,0 +1,123 @@
+name: Test coverage
+
+on:
+  workflow_call:
+
+env:
+  NODE_OPTIONS: --max-old-space-size=5632
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.suite }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [1, 2, 3, 4, other]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: black_whale_test
+          POSTGRES_USER: bw_user
+          POSTGRES_PASSWORD: bw_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bw_user -d black_whale_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter "@black-whale/database" generate
+      - run: pnpm build --filter "./packages/*"
+
+      - name: Test admin and all other workspace packages
+        if: matrix.suite == 'other'
+        env:
+          DATABASE_URL: postgresql://bw_user:bw_password@localhost:5432/black_whale_test
+        run: |
+          pnpm --filter @black-whale/admin exec svelte-kit sync
+          pnpm test:coverage --filter='!@black-whale/web'
+
+      # The two uninstrumented suites still run in the required Clash jobs.
+      - name: Run web shard with V8 coverage
+        if: matrix.suite != 'other'
+        working-directory: apps/web
+        env:
+          DATABASE_URL: postgresql://bw_user:bw_password@localhost:5432/black_whale_test
+        run: |
+          pnpm exec svelte-kit sync
+          pnpm exec vitest run --shard=${{ matrix.suite }}/4 --coverage \
+            --exclude src/lib/fighting/pvp/rollback/session.long.test.ts \
+            --exclude src/lib/fighting/clashQualification.test.ts \
+            --reporter=default --reporter=blob --outputFile=reports/web-${{ matrix.suite }}.json
+
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.suite != 'other'
+        with:
+          name: vitest-web-${{ matrix.suite }}
+          path: apps/web/reports/web-${{ matrix.suite }}.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.suite == 'other'
+        with:
+          name: vitest-admin
+          path: apps/admin/coverage
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  merge:
+    name: Merge coverage
+    needs: tests
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: vitest-web-*
+          merge-multiple: true
+          path: apps/web/reports
+
+      # Merge execution counters, including uncovered files, before generating
+      # LCOV and the summary. A partial set must never look like full coverage.
+      - name: Merge all web shards and verify the reports
+        working-directory: apps/web
+        run: |
+          for shard in 1 2 3 4; do test -s "reports/web-$shard.json"; done
+          pnpm exec svelte-kit sync
+          pnpm exec vitest run --mergeReports=reports --coverage
+          test -s coverage/lcov.info && test -s coverage/coverage-summary.json
+
+      - uses: actions/download-artifact@v4
+        if: always()
+        with:
+          name: vitest-admin
+          path: apps/admin/coverage
+
+      - name: Publish coverage even on test failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: apps/*/coverage
+          if-no-files-found: error
+          overwrite: true

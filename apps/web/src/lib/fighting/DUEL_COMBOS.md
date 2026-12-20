@@ -338,7 +338,7 @@ de LSDF et les nouvelles liaisons de Kurapika et Benjamin avec leurs coûts.
 `combatRoutes.test.ts` vérifie les exemples dans les deux sens, à deux distances,
 au centre et au coin, face à la garde après la première touche.
 `combatSchool.test.ts` couvre les démonstrations à plusieurs cadences et leurs
-replays ; `pvp/impactNetwork.test.ts` vérifie les commandes et impacts sous latence.
+replays ; `pvp/impactNetwork.*ms.test.ts` vérifie les commandes et impacts sous latence.
 
 Le ruleset des replays passe à `clash-combat-23` (lot 1 de la grammaire) : les
 anciens enregistrements

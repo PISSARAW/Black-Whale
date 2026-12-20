@@ -1,17 +1,23 @@
 <script lang="ts">
+  import {
+    copyCitation,
+    formats as keys,
+    recordOpening,
+    type CitationFormat,
+  } from '../analytics/citations'
   import { locale } from '$lib/i18n'
   import { citation, type Reference } from './citation'
   let { reference }: { reference: Reference } = $props()
   const fr = $derived($locale === 'fr')
-  const formats = $derived(citation(reference, $locale))
+  const formats = $derived(citation(reference, $locale, true))
   let copied = $state('')
   let failed = $state(false)
 
-  async function copy(value: string) {
+  async function copy(key: CitationFormat, value: string) {
     failed = false
     copied = ''
     try {
-      await navigator.clipboard.writeText(value)
+      await copyCitation(reference.path, key, value)
       copied = value
     } catch {
       failed = true
@@ -19,9 +25,13 @@
   }
 </script>
 
-<details class="citation">
+<details
+  class="citation"
+  ontoggle={(event) => recordOpening(reference.path, event.currentTarget.open)}
+>
   <summary>{fr ? 'Citer cette référence' : 'Cite this source'}</summary>
-  {#each Object.entries(formats) as [key, value] (key)}
+  {#each keys as key (key)}
+    {@const value = formats[key]}
     <div>
       <strong
         >{key === 'text'
@@ -34,7 +44,7 @@
               ? 'HTML'
               : 'Markdown'}</strong
       >
-      <button type="button" onclick={() => copy(value)}
+      <button type="button" onclick={() => copy(key, value)}
         >{copied === value ? (fr ? 'Copié' : 'Copied') : fr ? 'Copier' : 'Copy'}</button
       >
     </div>

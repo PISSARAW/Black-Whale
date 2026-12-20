@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { recordCitationVisit } from './citations'
   import { recordControl } from './controls'
   import { onMount } from 'svelte'
   import { afterNavigate } from '$app/navigation'
@@ -18,6 +19,7 @@
     interacted = false
     activeSeconds = 0
     trackPage(path)
+    recordCitationVisit(window.location.search)
   }
 
   afterNavigate(() => {

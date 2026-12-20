@@ -21,7 +21,7 @@ import { installTourCameraCapture } from './helpers/tour-camera'
  */
 
 const ready = async (page: import('playwright/test').Page) => {
-  const canvas = page.locator('canvas').first()
+  const canvas = page.locator('#tour-stage-container canvas[data-engine]').first()
   await expect(canvas).toBeAttached({ timeout: 30_000 })
   // Attached is not sized: the scene is built after a dynamic import of
   // three.js, and the renderer only takes the container's size once it exists.
@@ -51,6 +51,7 @@ async function readyNenScene(page: import('playwright/test').Page) {
   // Let the renderer publish the actual interior/visitor position while the
   // one-second aura beat stays paused.
   await page.clock.runFor(34)
+  await expect(page.locator('.interlude')).toHaveCount(0)
 }
 
 test.describe('the walk', () => {

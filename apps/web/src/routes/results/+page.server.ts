@@ -29,6 +29,10 @@ function requestOptions(url: URL, address: string) {
     error(429, locale === 'fr' ? 'Réessayez dans une minute' : 'Try again in one minute')
   return { query, section, current, locale }
 }
+function showTheories(section: string, page: number, query: string) {
+  return section === 'all' && page === 1 && query.length > 0
+}
+
 function showAnswer(section: string, page: number, kind?: string) {
   return section === 'all' && page === 1 && (!kind || kind === 'character')
 }
@@ -67,7 +71,7 @@ export const load = (async ({ url, cookies, setHeaders, getClientAddress }) => {
     section,
     current,
     response,
-    theories: section === 'all' && current === 1 && query ? await searchMatches(question) : [],
+    theories: showTheories(section, current, query) ? await searchMatches(question) : [],
     assistant: showAnswer(section, current, selected?.kind)
       ? await answer(withSubject(question, selected?.title), locale)
       : null,

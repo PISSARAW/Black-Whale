@@ -100,7 +100,12 @@ interface Tree {
   seed: number
 }
 
-function buttresses(into: BanquetDetailBuilder, tree: Tree, base: number, groundAt: typeof level) {
+function buttresses(
+  into: BanquetDetailBuilder,
+  tree: Tree,
+  terrain: { base: number; groundAt: typeof level },
+) {
+  const { base, groundAt } = terrain
   const count = tree.radius > 0.52 ? 7 : 4
   for (let i = 0; i < count; i += 1) {
     const a = (i * Math.PI * 2) / count + random(tree.seed + i)
@@ -190,7 +195,7 @@ function crown(into: BanquetDetailBuilder, tree: Tree, base: number) {
 
 export function addTree(into: BanquetDetailBuilder, tree: Tree, groundAt = level) {
   const base = groundAt(tree.x, tree.z)
-  buttresses(into, tree, base, groundAt)
+  buttresses(into, tree, { base, groundAt })
   bole(into, tree, base)
   crown(into, tree, base)
   if (tree.radius >= 0.5) barkRidges(into, tree, base)

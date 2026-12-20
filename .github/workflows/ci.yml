@@ -14,7 +14,7 @@ env:
   # The Clash catalogues now push ESLint and Vite beyond Node's ~2 GiB
   # default heap on Linux runners. Keep the limit below the runner's memory
   # ceiling while giving both tools enough room to finish.
-  NODE_OPTIONS: --max-old-space-size=4096
+  NODE_OPTIONS: --max-old-space-size=5632
 
 jobs:
   build-and-test:
@@ -95,6 +95,11 @@ jobs:
       # the workspace declarations before running its Svelte type check.
       - name: Build packages
         run: pnpm build --filter "./packages/*"
+
+      - name: Verify generated voyage clocks and deck data
+        run: |
+          pnpm exec tsx scripts/chronologie/deck-routes.mts
+          git diff --exit-code -- 'apps/web/src/lib/server/deck*.json' apps/web/src/lib/server/positionClock.json
 
       - name: Type check
         run: pnpm typecheck
@@ -243,9 +248,6 @@ jobs:
       ADMIN_PASSWORD: e2e-password-not-a-secret
       SESSION_SECRET: e2e-session-secret-at-least-32-characters-long
       CANON_REVISION: e2e-${{ github.sha }}
-      # Playwright builds the same web app as production, which needs more
-      # than Node 20's observed 2 GB default heap on these runners.
-      NODE_OPTIONS: --max-old-space-size=4096
 
     steps:
       - uses: actions/checkout@v4

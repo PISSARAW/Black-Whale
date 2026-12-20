@@ -102,11 +102,7 @@
   import type { PageData } from './$types'
   let { data }: { data: PageData } = $props()
   const cast = $derived(data?.cast ?? NO_CAST)
-  /**
-   * And what time that event happens at, which two windows in three hundred and
-   * fourteen spaces read. Arbitrated on the server — see `$lib/tour/hour` — so
-   * the sky behind the bay and the people in the rooms come from one answer.
-   */
+  // The server clock synchronizes the sky and the passengers in every space.
   const hour = $derived(data?.hour ?? NO_HOUR)
 
   const ship = theShip()
@@ -287,15 +283,8 @@
   const tunes = $derived(hatsuView.tunes)
   const twoHanded = $derived(hatsuView.twoHanded)
   const selfCastable = $derived(hatsuView.selfCastable)
-  /**
-   * The word the wheel offers to whatever this technique has already sent out.
-   *
-   * Only the three that leave something standing in a room have one — the
-   * double, the owl, the insect — and for them the second place on the wheel
-   * changes its orders rather than casting again. `null` everywhere else,
-   * which is what keeps the wheel from opening on a technique that is only
-   * ever cast.
-   */
+  // The second wheel slot changes orders for an existing double, owl or insect.
+  // A null label keeps this slot hidden for abilities that only cast.
   const orders = $derived(
     !technique || !TAKES_ORDERS.has(technique.kind)
       ? null

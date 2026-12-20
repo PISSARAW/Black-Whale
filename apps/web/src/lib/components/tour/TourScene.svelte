@@ -5127,7 +5127,10 @@
   ></canvas>
 
   {#if !ready && !unavailable}
-    <div class="absolute inset-0 grid place-items-center text-sm text-[#FFFFF0]/60" use:loadingInterlude>
+    <div
+      class="absolute inset-0 grid place-items-center text-sm text-[#FFFFF0]/60"
+      use:loadingInterlude
+    >
       {loadingLabel}
     </div>
   {/if}

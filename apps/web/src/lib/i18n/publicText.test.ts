@@ -107,3 +107,16 @@ describe('public text localization', () => {
     })
   })
 })
+
+it('matches adjacent arguments and repeated suffixes without backtracking on ship data', () => {
+  const patterns = textPatterns({
+    'ZXARG000ZX ZXARG001ZX ZXARG002ZX in ZXARG003ZX turns with ZXARG004ZX influence points.':
+      'ZXARG002ZX / ZXARG003ZX / ZXARG004ZX',
+    'ZXARG000ZXZXARG001ZX end': 'ZXARG001ZX-ZXARG000ZX',
+  })
+  expect(matchTextPattern('a b c d IN 3 turns with 4 influence points.', patterns)).toBe(
+    'c d / 3 / 4',
+  )
+  expect(matchTextPattern('one end two end', patterns)).toBe('one end two-')
+  expect(matchTextPattern('Room 1014 in '.repeat(4000), patterns)).toBeNull()
+})

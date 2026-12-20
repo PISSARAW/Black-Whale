@@ -4,12 +4,12 @@
 
 Les 22 chronologies donnent la même répartition à la sortie sur le pont. Parmi les 182 positions réexaminées, 34 fiches reçoivent une précision. Aucune ne change de catégorie. Quatre descriptions de lieu distinguent plus précisément les corps et les manifestations.
 
-| Personnage | Ce que la scène situe | Limite de l’inférence |
-| --- | --- | --- |
-| Sayird | En 1014, il reprend le contrôle après le retrait du parasite et parle à Kurapika avant son départ avec l’armée. | Les 43 à 75 secondes séparent les repères des chapitres 360 et 361. Elles ne datent pas le transfert. |
-| Loberry | En 1014, elle répond à Yuri après la disparition de la poupée. Sakata et Hashito la retiennent ensuite. | Sa prise en charge par l’armée ne donne pas sa destination. La surveillance de 72 heures concerne Seiko. |
-| Utilisateur de Silent Majority | Loberry voit la poupée, Barrigen subit les morsures. | Ni les onze secondes de l’attaque ni la disparition de la poupée ne situent l’utilisateur. Le classement de cette capacité parmi les parasites demeure incertain. |
-| Koroabde | En 1008, Predator dévore le double au-dessus de lui avant d’atteindre la gardienne près du lit. | Les 48 heures sans Nen concernent Rihan. Elles ne mesurent pas la durée de présence de Koroabde. |
+| Personnage                     | Ce que la scène situe                                                                                           | Limite de l’inférence                                                                                                                                             |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sayird                         | En 1014, il reprend le contrôle après le retrait du parasite et parle à Kurapika avant son départ avec l’armée. | Les 43 à 75 secondes séparent les repères des chapitres 360 et 361. Elles ne datent pas le transfert.                                                             |
+| Loberry                        | En 1014, elle répond à Yuri après la disparition de la poupée. Sakata et Hashito la retiennent ensuite.         | Sa prise en charge par l’armée ne donne pas sa destination. La surveillance de 72 heures concerne Seiko.                                                          |
+| Utilisateur de Silent Majority | Loberry voit la poupée, Barrigen subit les morsures.                                                            | Ni les onze secondes de l’attaque ni la disparition de la poupée ne situent l’utilisateur. Le classement de cette capacité parmi les parasites demeure incertain. |
+| Koroabde                       | En 1008, Predator dévore le double au-dessus de lui avant d’atteindre la gardienne près du lit.                 | Les 48 heures sans Nen concernent Rihan. Elles ne mesurent pas la durée de présence de Koroabde.                                                                  |
 
 ## Contrôle au jour 12
 

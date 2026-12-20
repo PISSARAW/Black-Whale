@@ -271,7 +271,6 @@
     <circle cx={visitorChair2.point.x} cy={visitorChair2.point.y} r="8" class="leather-seat" />
   {/if}
 
-
   <text x={justicePoint([-0.5, -9.2]).x} y={justicePoint([-0.5, -9.2]).y} class="label">
     {french ? 'Bureau du vice-ministre' : "Deputy Minister's Office"}
   </text>

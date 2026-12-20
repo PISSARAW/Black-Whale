@@ -316,7 +316,8 @@ export const fr: Messages = {
       meteor: {
         title: 'Meteor City',
         tag: 'Visite 3D',
-        description: 'Explorez les rues de Meteor City, traversez la forêt et survolez la grande décharge. Douze lieux à visiter librement.',
+        description:
+          'Explorez les rues de Meteor City, traversez la forêt et survolez la grande décharge. Douze lieux à visiter librement.',
       },
       clash: {
         title: 'Black Whale Clash',

@@ -20,39 +20,27 @@
   import AmbientToggle from '$lib/audio/AmbientToggle.svelte'
   import LanguageSwitcher from '$lib/i18n/LanguageSwitcher.svelte'
   import SpoilerFilter from '$lib/components/SpoilerFilter.svelte'
-  import { portugueseWalk, spanishWalk, arabicWalk, link, locale, parsePathname, routePath, t } from '$lib/i18n'
-  import { cinemaCopy } from '$lib/cinema/copy'
+  import {
+    portugueseWalk,
+    spanishWalk,
+    arabicWalk,
+    link,
+    locale,
+    parsePathname,
+    routePath,
+    t,
+  } from '$lib/i18n'
+  import { siteNavigation } from '$lib/components/siteNavigation'
   import { onMount, tick } from 'svelte'
   import { sharedAudioContext, resumeSharedContext } from '$lib/audio/context'
   import { audioLevel } from '$lib/audio/output'
-  import { ambientWasEnabled, startAmbient } from '$lib/audio/ambient'
   import type { LayoutData } from './$types'
-  import { PUBLIC_FEATURES } from '$lib/config/features'
-  import { loadComfort } from '$lib/tour/comfort'
+  import { restorePreferences } from '$lib/restorePreferences'
 
   export let data: LayoutData
   trackNavigation()
 
-  // Resume a saved audio preference even while its menu control is unmounted.
-  onMount(() => {
-    // One reactive system preference for the dock, catalogue and tour. The tour
-    // may call this again when it mounts; the watcher replaces itself cleanly.
-    loadComfort()
-    if (!ambientWasEnabled()) return
-    // Autoplay is blocked until the visitor interacts, so a returning listener's
-    // preference is honoured on their first click or key press, not on load.
-    const resume = () => {
-      void startAmbient()
-      teardown()
-    }
-    const teardown = () => {
-      window.removeEventListener('pointerdown', resume)
-      window.removeEventListener('keydown', resume)
-    }
-    window.addEventListener('pointerdown', resume, { once: true })
-    window.addEventListener('keydown', resume, { once: true })
-    return teardown
-  })
+  onMount(restorePreferences)
 
   type Overlay = 'menu' | 'palette'
   let overlay: Overlay | null = null
@@ -60,33 +48,7 @@
   let menuButton: HTMLButtonElement
   let returnFocus: HTMLElement | null = null
 
-  // `href` is the unprefixed route; `$link` turns it into the URL for the
-  // locale being rendered.
-  $: primaryNavigation = [
-    { href: '/ship', label: $t.nav.explore },
-    { href: '/timeline', label: $t.nav.timeline },
-    { href: '/characters', label: $t.nav.characters },
-    { href: '/tour', label: $t.nav.tour },
-    { href: '/fighting', label: $t.nav.clash },
-    { href: '/cinema', label: cinemaCopy[$locale].nav },
-    { href: '/tiktok', label: 'TikTok' },
-    ...(PUBLIC_FEATURES.perspectives ? [{ href: '/perspectives', label: $t.nav.knowledge }] : []),
-  ]
-
-  $: secondaryNavigation = [
-    { href: '/community', label: $locale === 'fr' ? 'Communauté' : 'Community' },
-    { href: '/shorts', label: 'YouTube Shorts' },
-    { href: '/abilities', label: $t.nav.abilityArchive },
-    { href: '/nen-archive', label: $t.nav.nenArchive },
-    ...(PUBLIC_FEATURES.compare ? [{ href: '/compare', label: $t.nav.comparePerspectives }] : []),
-    { href: '/relationships', label: $t.nav.factionNetwork },
-    { href: '/simulations', label: $t.nav.simulations },
-    { href: '/tour/modes', label: $t.nav.tourModes },
-    { href: '/tour/sources', label: $t.nav.shipSources },
-    { href: '/about', label: $t.discovery.about.nav },
-    { href: '/arena', label: $t.nav.arena },
-    { href: '/reconstruction', label: $t.nav.reconstruction },
-  ]
+  $: ({ primaryNavigation, secondaryNavigation } = siteNavigation($t, $locale))
 
   // Compared against the locale-stripped path, so a section stays highlighted
   // in every language.
@@ -320,7 +282,9 @@
         <span hidden use:loadingInterlude></span>
       {/if}
       {#if $interludeActive}
-        <PageInterlude language={parsePathname($navigating?.to?.url.pathname ?? $page.url.pathname).locale} />
+        <PageInterlude
+          language={parsePathname($navigating?.to?.url.pathname ?? $page.url.pathname).locale}
+        />
       {/if}
     </div>
 

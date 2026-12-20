@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1551
+Fichiers : 1621
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -407,6 +407,10 @@ Fichiers : 1551
 ## `apps/web/src/lib/components/home/bungeeSimulation.test.ts`
 
 - Bungee Gum launch bay > changes the actual course, yaw and wake in the direction of the selected buoy
+
+## `apps/web/src/lib/components/interludes/performances.test.ts`
+
+- page interludes > lights the actual pupils and returns to the initial colour
 
 ## `apps/web/src/lib/components/map/mapViewport.test.ts`
 
@@ -3154,7 +3158,7 @@ Fichiers : 1551
 
 ## `apps/web/src/lib/server/positionStages.test.ts`
 
-- voyage positions by physical body > resolves every reviewed scene, person and place against the current catalogue
+- voyage positions by physical body > places the unidentified woman only at Unma’s call, without assigning a child
 
 ## `apps/web/src/lib/server/reading-knowledge.test.ts`
 
@@ -4603,6 +4607,15 @@ Fichiers : 1551
 
 - timeline illustration > emphasizes an identified event with a room and named cast only
 
+## `apps/web/src/routes/tour/meteor-city/thirdPerson.test.ts`
+
+- child avatar > uses the physical state before ground speed
+
+## `apps/web/src/routes/tour/meteor-city/walking.test.ts`
+
+- Meteor City on foot > connects every model to the market street
+- off-trail collisions on the actual models > walks ten metres into the trees and follows uneven ground
+
 ## `apps/web/ui-tests/fighting-hisoka-machi-video/demo.test.ts`
 
 - Hisoka versus Machi video choreography > records the confirmed routes used in the vertical edit
@@ -4739,6 +4752,10 @@ Fichiers : 1551
 
 - French volumes 34–38, in voyage order > keeps printed times distinct from the events they help date
 - Chapters 401–420, in voyage order > places the flashback and the morning class before the procession
+
+## `packages/canon-compiler/test/voyage-concordance.spec.ts`
+
+- voyage clock and chapter concordance > covers each chapter scene once, including undated scenes, and preserves its links
 
 ## `packages/canon-engine/src/timeline/affiliations.test.ts`
 

@@ -108,9 +108,9 @@ for (const narrow of [false, true]) {
       )
       await expect(list).toMatchAriaSnapshot(`
         - listbox "Search the entire site":
-          - option "First keyboard result Page"
-          - option "Second keyboard result Page" [selected]
-          - option "Third keyboard result Page"
+          - option "First keyboard result Tool"
+          - option "Second keyboard result Tool" [selected]
+          - option "Third keyboard result Tool"
       `)
       await expect(query).toBeFocused()
       await query.press('Enter')

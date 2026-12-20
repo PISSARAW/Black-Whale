@@ -172,7 +172,9 @@
       <div class="lettering" class:sewn={slug === 'machi-komacine'}>
         <div class="issue">
           <div class="brand">Black Whale</div>
-          <b>×</b> {copy.issueNumber} {String(position + 1).padStart(2, '0')}
+          <b>×</b>
+          {copy.issueNumber}
+          {String(position + 1).padStart(2, '0')}
         </div>
         <strong class:long={name.length > 10}>{name}</strong>
         <span lang="ja">{kana}</span>

@@ -80,3 +80,17 @@ it('names only documented speakers and distinguishes reports from deductions', a
   expect(rows?.[0]?.text).toContain('Rapporté par Morena')
   expect(rows?.[2]?.text).not.toContain('Rapporté par')
 })
+
+it('uses the recorded classroom sightings without inferring an interaction', async () => {
+  const rows = await ask('Position reconstruite de Furykov au chapitre 369')
+  expect(rows?.map((row) => row.href)).toEqual([
+    '/events/ch-369-kurapika-asks-who-already-knows-nen',
+    '/events/ch-369-kurapika-lays-down-the-rules-of-the-nen-class',
+    '/events/ch-369-the-princes-send-their-guards-to-the-first-nen-class',
+  ])
+  for (const row of rows!) expect(row.text).toContain('chambre 1014 (confirmée)')
+  const result = await answer(parseQuestion('Theory: Furykov met Loberry in chapter 369'), 'en')
+  expect(result?.citations).toHaveLength(2)
+  for (const row of result!.citations)
+    expect(row.text).toContain('room 1014 — Confirmed co-presence. Interaction unconfirmed.')
+})

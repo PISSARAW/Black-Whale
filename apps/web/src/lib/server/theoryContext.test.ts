@@ -21,6 +21,7 @@ describe('theory evidence', () => {
     expect(result?.readerFacts.at(-1)?.eventId).toBe(result?.targetEventId)
     expect(a.position).toMatchObject({
       status: 'PROBABLE',
+      sourceIds: ['409.0'],
       locationId: 'tier-2-heilly-secret-hideout',
     })
   })

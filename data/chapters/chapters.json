@@ -1717,7 +1717,7 @@
       {
         "eventId": "day8-cha-r-strategy-meeting",
         "event": "Ken'i Wang briefs Nobunaga and Phinks on mafia territory and Morena's disappearance",
-        "storyDate": "≈ Day 8 · before 19:35",
+        "storyDate": "Day 7 · Saturday · 22:30",
         "charactersInvolved": ["keni-wang", "nobunaga-hazama", "phinks-magcub", "tajao"],
         "location": "Tier 5 - Cha-R Family Office",
         "locationId": "tier-5-cha-r-family-office"
@@ -1725,7 +1725,7 @@
       {
         "eventId": "day8-xi-yu-patriarch-briefing",
         "event": "Onior Longbao reviews the balance between the three mafia families",
-        "storyDate": "≈ Day 8 · before 19:35",
+        "storyDate": "≈ Day 7 · after 22:30",
         "charactersInvolved": ["onior-longbao"],
         "location": "Tier 1 - Xi-Yu Patriarch Apartment",
         "locationId": "tier-1-vvip-living-quarters"
@@ -1733,7 +1733,7 @@
       {
         "eventId": "day8-cha-r-patriarch-orders",
         "event": "Brocco Li orders his people to locate Morena",
-        "storyDate": "≈ Day 8 · before 19:35",
+        "storyDate": "≈ Day 7 · after 22:30",
         "charactersInvolved": ["brocco-li"],
         "location": "Tier 1 - VVIP Living Quarters",
         "locationId": "tier-1-vvip-living-quarters",
@@ -1742,7 +1742,7 @@
       {
         "eventId": "day8-tserriednich-training-prelude",
         "event": "Theta tests Tserriednich's aura control and begins Zetsu instruction",
-        "storyDate": "≈ Day 8 · before 19:35",
+        "storyDate": "≈ Day 7 · after 22:30",
         "charactersInvolved": ["prince-tserriednich", "theta"],
         "location": "Tier 1 - Room 1004 - Nen Training Salon",
         "locationId": "tier-1-royal-residential-sector-room-1004"
@@ -3142,14 +3142,7 @@
       {
         "event": "Tyson leaves room 1006 under escort",
         "storyDate": "≈ Day 12",
-        "charactersInvolved": [
-          "prince-tyson",
-          "orau",
-          "giuliano",
-          "izunavi",
-          "madwig",
-          "himonce"
-        ],
+        "charactersInvolved": ["prince-tyson", "orau", "giuliano", "izunavi", "madwig", "himonce"],
         "location": "Black Whale 1 - Tier 1 - Royal Residential Sector - Corridor outside Room 1006"
       },
       {

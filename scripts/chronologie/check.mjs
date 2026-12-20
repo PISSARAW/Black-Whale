@@ -2,7 +2,7 @@ import { edges43 } from './review43.mjs'
 import { checkCutsAndClocks } from './check-cuts-and-clocks.mjs'
 import { checkMontage } from './check-montage.mjs'
 import { checkReviews } from './check-reviews.mjs'
-import './build.mjs'
+import './check-concordance.mjs'
 import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import assert from 'node:assert/strict'
@@ -38,7 +38,7 @@ function find(day, minute, { query = '', tier = '', precision = '' } = {}) {
   context.draw()
   return elements.results.children.map((a) => a.children[1].children[1].textContent)
 }
-assert.equal(find('', '').length, 255)
+assert.equal(find('', '').length, 256)
 assert(find('3', '01:27', { query: 'Fugetsu', tier: '1', precision: '59' }).includes('Ch. 374.2'))
 assert(!find('3', '01:27').includes('Ch. 374.0'))
 assert(!find('8', '20:00').includes('Ch. 382.4'))
@@ -58,11 +58,11 @@ assert.equal(rows.get('a').lo, 30)
 assert.equal(rows.get('a').hi, 50)
 assert.throws(() => propagate(rows, [['b', 'a', 1]]), /impossible/)
 console.log('Filtres, propagation et contradictions vérifiés.')
-assert.equal(find('', '', { query: '', tier: '', precision: 'wide' }).length, 155)
+assert.equal(find('', '', { query: '', tier: '', precision: 'wide' }).length, 156)
 assert.equal(find('', '', { query: '', tier: '', precision: 'reading' }).length, 138)
 assert.equal(find('', '', { query: '', tier: '', precision: 'model' }).length, 167)
 elements.simulate.checked = true
-assert.equal(find('', '', { query: '', tier: '', precision: 'wide' }).length, 12)
+assert.equal(find('', '', { query: '', tier: '', precision: 'wide' }).length, 13)
 assert(find('3', '01:28', { query: 'Fugetsu' }).includes('Ch. 374.3'))
 assert(!find('3', '01:34', { query: 'Fugetsu' }).includes('Ch. 374.3'))
 assert(!find('2', '09:40', { query: '', tier: '', precision: 'model' }).includes('Ch. 370.1'))

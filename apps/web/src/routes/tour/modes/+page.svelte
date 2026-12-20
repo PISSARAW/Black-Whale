@@ -17,6 +17,11 @@
       copy: $t.tour.modes.free,
     },
     {
+      key: 'meteor',
+      href: TOUR_MODE_PATHS.meteor,
+      copy: $t.tour.modes.meteor,
+    },
+    {
       key: 'clash',
       href: TOUR_MODE_PATHS.clash,
       number: '02',

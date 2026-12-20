@@ -100,7 +100,7 @@ interface Tree {
   seed: number
 }
 
-function buttresses(into: BanquetDetailBuilder, tree: Tree, base: number) {
+function buttresses(into: BanquetDetailBuilder, tree: Tree, base: number, groundAt: typeof level) {
   const count = tree.radius > 0.52 ? 7 : 4
   for (let i = 0; i < count; i += 1) {
     const a = (i * Math.PI * 2) / count + random(tree.seed + i)
@@ -109,7 +109,7 @@ function buttresses(into: BanquetDetailBuilder, tree: Tree, base: number) {
     const z = tree.z + Math.sin(a) * reach
     limb(into, {
       from: [tree.x, base + tree.radius * (1.13 + random(i) * 0.5), tree.z],
-      to: [x, level(x, z) - 0.05, z],
+      to: [x, groundAt(x, z) - 0.05, z],
       bottom: tree.radius * 0.5,
       top: tree.radius * 0.1,
       colour: swatch(BARK, tree.seed + i),
@@ -188,9 +188,9 @@ function crown(into: BanquetDetailBuilder, tree: Tree, base: number) {
   })
 }
 
-function addTree(into: BanquetDetailBuilder, tree: Tree) {
-  const base = level(tree.x, tree.z)
-  buttresses(into, tree, base)
+export function addTree(into: BanquetDetailBuilder, tree: Tree, groundAt = level) {
+  const base = groundAt(tree.x, tree.z)
+  buttresses(into, tree, base, groundAt)
   bole(into, tree, base)
   crown(into, tree, base)
   if (tree.radius >= 0.5) barkRidges(into, tree, base)
@@ -300,7 +300,7 @@ function deadwood() {
   return wood
 }
 
-function grassTuft(into: BanquetDetailBuilder, at: Point3, seed: number) {
+export function grassTuft(into: BanquetDetailBuilder, at: Point3, seed: number) {
   const vertices: number[] = []
   for (let i = 0; i < 6; i += 1) {
     const angle = i * 1.047 + random(seed - i) * 0.62

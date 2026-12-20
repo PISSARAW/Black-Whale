@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { settleOn } from '../../succession-opening/onirique/contact'
 import { addHumanHandRig, humanHandRig } from '../../../src/lib/tour/humanHandRig'
-import { buildMourningFlowers } from './cast/ensembleSupporting'
+import { burialOfferings, grave, positionTree } from './graveSetting'
 import { buildCemetery } from './cemetery'
 import { buildSearchForest } from './searchForest'
 import { accent, pacePaku } from './openingInvitationMotion'
@@ -13,7 +13,6 @@ import { portrait } from './openingTroupeBeginningsCamera'
 type Voice = readonly (number | undefined)[]
 type Route = Parameters<typeof pacePaku>[2]['route']
 const { smoothstep, lerp } = THREE.MathUtils
-const grave = new THREE.Vector3(2.56, 0.05, -0.13)
 const uvoRoute: Route = {
   keys: [
     [4.05, -0.19, 0.62, -0.08, -1.08],
@@ -101,8 +100,7 @@ function prepareGraveScene() {
   woods.add(distant, reverse)
   scene.add(woods)
   const tree = cemetery.getObjectByName('cemetery-old-tree')!
-  tree.position.set(3.77, 0.023, -0.9)
-  tree.scale.setScalar(1.13)
+  positionTree(tree)
   scene.add(cemetery, new THREE.HemisphereLight(0xb9c9cc, 0x5c544d, 1.4))
   const key = new THREE.DirectionalLight(0xf4ddc3, 1.55)
   key.position.set(-5.41, 5.36, -4.21)
@@ -115,25 +113,8 @@ function prepareGraveScene() {
   })
   const edge = new THREE.DirectionalLight(0x9fb7bd, 0.55)
   edge.position.set(5.4, 3.8, 2.4)
-  const mound = new THREE.Mesh(
-    new THREE.SphereGeometry(1, 25, 12),
-    new THREE.MeshStandardMaterial({ color: 0x555044, roughness: 1.0 }),
-  )
-  mound.position.set(grave.x, 0.048, 0.43)
-  mound.scale.set(0.51, 0.104, 0.9)
-  scene.add(mound, key, edge)
-  const flowers = [
-    [0.13, 0.31],
-    [-0.1, 0.45],
-    [0.22, 0.58],
-  ].map(([dx, dz], index) => {
-    const bunch = buildMourningFlowers()
-    bunch.rotation.set(1.36, 0.35 * index, -0.23 * index)
-    bunch.position.set(grave.x + dx, 0.176, grave.z + dz)
-    bunch.scale.setScalar(1.12)
-    scene.add(bunch)
-    return bunch
-  })
+  const { mound, flowers } = burialOfferings()
+  scene.add(mound, key, edge, ...flowers)
   const troupe = makeTroupe(scene)
   troupe.salassa.cast.model.root.visible = false
   const fist = addHumanHandRig({

@@ -12,6 +12,8 @@
   // The switch reloads instead of navigating client-side: `<html lang>` is
   // stamped by the server hook, so a soft navigation would leave the document
   // declaring the language the visitor just left.
+  // Meteor City synchronizes html.lang itself so its WebGL scene can stay mounted.
+  const keepScene = $derived($routePath === '/tour/meteor-city')
   let targets = $derived(
     LOCALES.map((candidate) => ({
       code: candidate,
@@ -39,7 +41,8 @@
       aria-current={!$arabicWalk && !$spanishWalk && !$portugueseWalk && $locale === target.code
         ? 'true'
         : undefined}
-      data-sveltekit-reload
+      data-sveltekit-reload={keepScene ? 'off' : 'true'}
+      data-sveltekit-noscroll={keepScene}
     >
       <abbr title={target.label}>{target.code.toUpperCase()}</abbr>
     </a>

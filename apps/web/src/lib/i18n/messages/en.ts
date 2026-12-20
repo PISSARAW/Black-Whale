@@ -315,6 +315,11 @@ export const en = {
         description:
           'Walk the reconstructed ship at your own pace, from room to room and deck to deck.',
       },
+      meteor: {
+        title: 'Meteor City',
+        tag: '3D tour',
+        description: 'Explore the streets of Meteor City, follow the forest trail and fly over the scrapyard. Visit twelve locations at your own pace.',
+      },
       clash: {
         title: 'Black Whale Clash',
         tag: 'Real-time combat · 40 fighters',

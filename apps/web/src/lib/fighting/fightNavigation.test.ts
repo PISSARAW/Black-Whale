@@ -21,3 +21,9 @@ describe('Clash preparation navigation', () => {
     expect(fightScreen('/fr/fighting')).toBe('menu')
   })
 })
+
+it('preserves the Meteor City scene only between its two localized URLs', () => {
+  const key = routeTransitionKey('/fr/tour/meteor-city')
+  expect(routeTransitionKey('/tour/meteor-city')).toBe(key)
+  expect(routeTransitionKey('/fr/tour')).not.toBe(key)
+})

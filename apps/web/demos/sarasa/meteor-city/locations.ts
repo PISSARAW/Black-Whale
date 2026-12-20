@@ -131,7 +131,7 @@ export const LOCATIONS: readonly Location[] = [
     shots: [
       { label: 'Ensemble du cimetière', from: [12.4, 6.6, 13.2], target: [1.8, 1.3, -1.7] },
       {
-        label: 'Pierre fleurie',
+        label: 'Tombe de Salassa',
         from: [-0.36, 1.38, 4.4],
         target: [2.7, 0.42, -0.55],
         fieldOfView: 35,

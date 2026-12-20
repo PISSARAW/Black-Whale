@@ -5,7 +5,7 @@ let pending = 0
 let finish: number | undefined
 
 // Bridge the handoff from the router to a lazy module and then its 3D canvas.
-export function loadingInterlude() {
+export function loadingInterlude(_node?: HTMLElement) {
   if (finish !== undefined) cancelAnimationFrame(finish)
   finish = undefined
   pending++

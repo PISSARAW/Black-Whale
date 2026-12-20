@@ -110,7 +110,7 @@ it.skipIf(!input)(
         JSON.stringify([query, trail, target.id]),
       ).toBe(false)
       const result = withRecent(base, entries)!
-      const control = controls
+      const control: (typeof controls)[number] = controls
         .slice(rows.length % controls.length)
         .concat(controls)
         .find(

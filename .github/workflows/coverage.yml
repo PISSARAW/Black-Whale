@@ -39,6 +39,9 @@ jobs:
       - run: pnpm --filter "@black-whale/database" generate
       - run: pnpm build --filter "./packages/*"
 
+      # Admin discovery imports web server modules, so it needs both tsconfigs.
+      - run: pnpm --filter @black-whale/web exec svelte-kit sync
+
       - name: Test admin and all other workspace packages
         if: matrix.suite == 'other'
         env:
@@ -54,7 +57,6 @@ jobs:
         env:
           DATABASE_URL: postgresql://bw_user:bw_password@localhost:5432/black_whale_test
         run: |
-          pnpm exec svelte-kit sync
           pnpm exec vitest run --shard=${{ matrix.suite }}/4 --coverage \
             --exclude src/lib/fighting/pvp/rollback/session.long.test.ts \
             --exclude src/lib/fighting/clashQualification.test.ts \

@@ -105,7 +105,7 @@ ${
 <p>قد تكشف الجولة تفاصيل من فصول لاحقة. لتجنّب الحرق، اضبط حدّ القراءة في <a href="/ar/black-whale">دليل الرحلة بالعربية</a> حتى الفصل الذي وصلت إليه.</p>
 ${dialectLinks()}
 <p><a href="${sharePath}#tour">${shareTitle}</a></p>
-${citeLinks}</main><footer dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · Explore Black Whale</footer></body></html>`
+<p><a href="/ar/guides">أدلة هنتر بالعربية</a></p>${citeLinks}</main><footer dir="ltr">Hunter × Hunter © Yoshihiro Togashi / Shueisha · Explore Black Whale</footer></body></html>`
 
 export function GET(event?: { cookies: Cookies }) {
   const cap = event ? readSpoilerLimit(event.cookies) : undefined

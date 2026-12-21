@@ -1,3 +1,4 @@
+import { arabicGuides } from './arabic-guides.mjs'
 import { portugueseTour, portugueseVariants } from './portuguese-tour.mjs'
 import { spanishTour, spanishVariants } from './spanish-tour.mjs'
 import { countryPanel } from './arabic-countries.mjs'
@@ -82,6 +83,7 @@ export async function campaign(mode, fetcher, countries) {
   if (mode === 'arabic-countries') return countryPanel(countries)
   if (mode?.startsWith('arabic-countries:'))
     return countryPanel(mode.slice('arabic-countries:'.length))
+  if (mode === 'arabic-guides') return arabicGuides
   if (mode === 'arabic-tour') return arabicTour
   if (mode === 'arabic-variants') return arabicVariants
   if (!mode || mode === 'questions') return panel

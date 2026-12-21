@@ -1,3 +1,4 @@
+import { paths as arabicGuides } from '$lib/server/arabicGuides/discovery'
 import {
   pages as ptPages,
   floors as ptFloors,
@@ -167,6 +168,7 @@ const guideUrls = [
     (p) =>
       `<url><loc>${SITE_URL}${p.path}</loc>${'image' in p ? `<image:image><image:loc>${SITE_URL}${p.image}</image:loc></image:image>` : ''}</url>`,
   ),
+  ...arabicGuides.map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`),
   ...atlasPages.map(
     (page) =>
       `  <url><loc>${SITE_URL}${page.path}</loc>${'image' in page ? `<image:image><image:loc>${SITE_URL}${page.image}</image:loc></image:image>` : ''}</url>`,

@@ -1,3 +1,4 @@
+import { guideDocuments } from './arabicGuides/discovery'
 import { clashDocuments } from './clashIndex'
 import { portugueseDocuments } from './portugueseAtlas/catalog'
 import { spanishDocuments } from './spanishAtlas/catalog'
@@ -232,6 +233,7 @@ async function buildSearchCatalog() {
       ...faqDocuments(),
       ...mediaDocuments(),
       ...atlasDocuments(),
+      ...guideDocuments(),
       ...spanishDocuments(),
       ...portugueseDocuments(),
       {

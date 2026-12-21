@@ -100,7 +100,7 @@ export function guideHtml(guide: Guide) {
   return `<!doctype html><html lang="${tag}" dir="${tag === 'ar' ? 'rtl' : 'ltr'}">
  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
  ${metadata(guide)}<style>${styles}</style></head>
- <body>${navigation(guide)}${directory(guide)}${chapterList(guide)}</main>
+ <body>${navigation(guide)}${tag === 'ar' ? '<p><a href="/ar/guides">أدلة هنتر بالعربية</a></p>' : ''}${directory(guide)}${chapterList(guide)}</main>
  <footer><a href="${esc(copy.url)}" rel="noreferrer">${esc(copy.reference)}</a>
  <p dir="ltr">${credit} · <a href="${repo}">Ginks</a> · <a href="${license}" rel="license">CC BY 4.0</a></p></footer></body></html>`
 }

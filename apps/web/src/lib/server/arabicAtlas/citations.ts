@@ -56,6 +56,7 @@ function index(limit?: number) {
     '',
     scope,
     '',
+    '- ' + link('أدلة هنتر', '/ar/guides') + ' · ' + link('JSON', '/ar/guides/answers.json'),
     '## الزيارة',
     '- ' + link('دليل الجولة', arabicTourPath),
     '- ' + link('ابدأ التجوّل الحر', walk),

@@ -1,3 +1,4 @@
+import { comparison, competitionReport } from './arabic-guides.mjs'
 import { countryReport, countryMarkdown } from './arabic-countries.mjs'
 import { appendFileSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -26,7 +27,7 @@ export function plan(env, items = panel) {
 }
 
 // Never serialise a request, response body or transport error. SerpApi uses a query credential.
-async function measure(request, provider, { fetcher, target, country }) {
+async function measure(request, provider, { fetcher, target, country, compare }) {
   try {
     const res = await fetcher(request.url, {
       ...request.init,
@@ -36,9 +37,11 @@ async function measure(request, provider, { fetcher, target, country }) {
     if (!res.ok) return { error: 'HTTP ' + res.status }
     try {
       const data = await res.json()
-      return country
+      const result = country
         ? countryResult(provider, data, country)
         : parseResponse(provider, data, target)
+      if (compare && result.kind === 'search') return { ...result, competition: comparison(data) }
+      return result
     } catch {
       return { error: 'invalid-or-incomplete-response' }
     }
@@ -50,6 +53,7 @@ async function measure(request, provider, { fetcher, target, country }) {
 function measurementOptions(item, fetcher) {
   return {
     fetcher,
+    compare: item.topic?.startsWith('ar-guides-'),
     country: item.topic?.endsWith('-countries')
       ? { country: item.country, locale: item.locale }
       : undefined,
@@ -166,6 +170,8 @@ async function main() {
   const state = await collect({ items, env: process.env, fetcher: fetch, delay: 1000, checkpoint })
   const summary = report(state)
   save('summary', summary)
+  if (process.env.VISIBILITY_PANEL === 'arabic-guides')
+    save('competition', competitionReport(state.rows))
   save('panel', state.items)
   const countries = state.items[0]?.topic?.endsWith('-countries') ? countryReport(state) : null
   if (countries) save(state.items[0].topic, countries)

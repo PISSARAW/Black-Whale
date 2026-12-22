@@ -1,11 +1,19 @@
 <script lang="ts">
-  import type { AssessedHypothesis } from '$lib/server/theories/feasibility/world'
+  import type { ConnectedHypothesis } from '$lib/server/theories/crosschecks'
   let {
     points,
     fr,
     chapterHref,
-  }: { points: AssessedHypothesis[]; fr: boolean; chapterHref: (path: string) => string } = $props()
+  }: { points: ConnectedHypothesis[]; fr: boolean; chapterHref: (path: string) => string } =
+    $props()
   const lang = $derived(fr ? 'fr' : 'en')
+  const relations = {
+    conflict: { fr: 'Contradiction sous condition', en: 'Conditional conflict' },
+    requires: { fr: 'Nécessite', en: 'Requires' },
+    neededBy: { fr: 'Prérequis pour', en: 'Required by' },
+    reinforces: { fr: 'Renforcement mutuel', en: 'Mutual support' },
+    same: { fr: 'Même hypothèse', en: 'Same claim' },
+  }
   const outcomes = {
     compatible: { fr: 'Condition compatible', en: 'Compatible condition' },
     excluded: { fr: 'Condition exclue', en: 'Condition excluded' },
@@ -86,12 +94,74 @@
             >
           {/if}
         </div>
+        {#if point.links.length}
+          <details>
+            <summary
+              >{fr ? 'Liens entre hypothèses' : 'Related claims'} · {point.links.length}</summary
+            >
+            <p>
+              {fr
+                ? 'Ces rapprochements décrivent des scénarios possibles. Le verdict affiché concerne la piste liée. Aucun lien ne modifie les scores.'
+                : 'These links describe possible scenarios. The verdict applies to the linked claim. Links do not change scores.'}
+            </p>
+            <ul>
+              {#each point.links as link (link.id)}
+                <li>
+                  <strong>{relations[link.kind][lang]}</strong>
+                  <a href={chapterHref(link.path) + '#' + link.id}
+                    >{link.theory.toUpperCase()} · {link.claim[lang]}</a
+                  >
+                  <small>{labels[link.verdict][lang]}</small>
+                  <p>{link.reason[lang]}</p>
+                  {#if link.common.length}
+                    <small
+                      >{fr ? 'Références communes' : 'Shared references'} · {link.common
+                        .map((n) => (n === 'volume-0' ? 'Vol. 0' : 'Ch. ' + n))
+                        .join(', ')}</small
+                    >
+                  {/if}
+                </li>
+              {/each}
+            </ul>
+          </details>
+        {:else}
+          <small
+            >{fr
+              ? 'Aucun lien direct retenu à ce chapitre.'
+              : 'No direct link identified at this chapter.'}</small
+          >
+        {/if}
+        {#if point.distinction}<p>{point.distinction[lang]}</p>{/if}
       </li>
     {/each}
   </ol>
 </section>
 
 <style>
+  details {
+    margin: 0.8rem 0;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  details ul {
+    list-style: none;
+    padding: 0;
+  }
+  details li {
+    border-inline-start: 2px solid var(--line-subtle);
+    padding-inline-start: 0.9rem;
+    margin-block: 1rem;
+    overflow-wrap: anywhere;
+  }
+  details a {
+    display: block;
+    margin-block: 0.35rem;
+  }
+  details p {
+    margin-block: 0.4rem;
+  }
   ol {
     padding-inline-start: 1.75rem;
   }

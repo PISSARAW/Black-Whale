@@ -44,11 +44,11 @@ describe('chapter replay', () => {
     const archive = await replay(theories, [369, 370, 375, 376, 377])
     const [entry] = registryAt(theories, 370, 'OneEyedKing')
     const before = historyAt(archive, entry, 375)
-    expect(before.history.map((h) => h.score)).toEqual([60])
+    expect(before.history.map((h) => h.score)).toEqual([53])
     expect(JSON.stringify(before)).not.toContain('Myuhan')
     const after = historyAt(archive, entry, 377)
     expect(after.history.map((h) => [h.chapter, h.delta])).toEqual([
-      [376, -10],
+      [376, -5],
       [370, null],
     ])
     expect(after.history[0].added).toMatchObject([{ chapter: 376, effect: 'objection' }])
@@ -64,8 +64,8 @@ describe('chapter replay', () => {
     const [entry] = registryAt(rows, 411, 'OneEyedKing')
     const { history } = historyAt(archive, entry, 411)
     expect(history[1]).toMatchObject({
-      direct: 50,
-      score: 40,
+      direct: 48,
+      score: 45,
       prerequisites: [{ id: 'beyond-no-royal-child' }],
     })
     expect(history[0]).toMatchObject({ version: 2, score: null, delta: null })

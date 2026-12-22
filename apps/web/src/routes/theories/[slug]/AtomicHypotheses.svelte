@@ -1,12 +1,23 @@
 <script lang="ts">
   import type { ConnectedHypothesis } from '$lib/server/theories/crosschecks'
+  import type { Rating } from '$lib/server/theories/credibility'
   let {
+    ratings = {},
     points,
     fr,
     chapterHref,
-  }: { points: ConnectedHypothesis[]; fr: boolean; chapterHref: (path: string) => string } =
-    $props()
+  }: {
+    ratings?: Record<string, Rating>
+    points: ConnectedHypothesis[]
+    fr: boolean
+    chapterHref: (path: string) => string
+  } = $props()
   const lang = $derived(fr ? 'fr' : 'en')
+  const costs = {
+    limit: { fr: 'Limite de portée', en: 'Scope limitation' },
+    alternative: { fr: 'Explication concurrente', en: 'Alternative explanation' },
+    challenge: { fr: 'Obstacle concret', en: 'Specific obstacle' },
+  }
   const relations = {
     conflict: { fr: 'Contradiction sous condition', en: 'Conditional conflict' },
     requires: { fr: 'Nécessite', en: 'Requires' },
@@ -44,9 +55,41 @@
   <ol>
     {#each points as point (point.id)}
       {@const result = point.feasibility}
+      {@const rating = ratings[point.id]}
       <li id={point.id}>
         <small>{fr ? 'Dès le chapitre' : 'From chapter'} {point.since}</small>
         <h3><a href={'#' + point.id}>{point.claim[lang]} <span aria-hidden="true">#</span></a></h3>
+        {#if rating}
+          <details class="calculation">
+            <summary
+              >{fr ? 'Crédibilité' : 'Credibility'} · {rating.score}/100{rating.central
+                ? fr
+                  ? ' · Hypothèse centrale'
+                  : ' · Central claim'
+                : ''}</summary
+            >
+            <p>
+              {fr ? 'Base manga' : 'Manga baseline'}
+              {rating.base} · {costs[rating.objection][lang]} −{rating.deduction}
+              {#if rating.spatial}
+                · {fr ? 'Condition exclue' : 'Excluded condition'} −{rating.spatial}{/if}
+              {#if rating.support}
+                · {fr ? 'Renfort' : 'Support'} +3{/if}
+            </p>
+            {#each point.links.filter((l) => l.id === rating.support || l.id === rating.ceiling) as l (l.id)}
+              <p>
+                {l.id === rating.ceiling
+                  ? fr
+                    ? 'Plafond imposé par'
+                    : 'Capped by'
+                  : fr
+                    ? 'Renfort apporté par'
+                    : 'Supported by'}
+                <a href={chapterHref(l.path) + '#' + l.id}>{l.claim[lang]}</a>
+              </p>
+            {/each}
+          </details>
+        {/if}
         {#if point.review}
           <div class="finding">
             <strong class={point.review.verdict}>{labels[point.review.verdict][lang]}</strong>
@@ -101,8 +144,8 @@
             >
             <p>
               {fr
-                ? 'Ces rapprochements décrivent des scénarios possibles. Le verdict affiché concerne la piste liée. Aucun lien ne modifie les scores.'
-                : 'These links describe possible scenarios. The verdict applies to the linked claim. Links do not change scores.'}
+                ? 'Ces rapprochements décrivent des scénarios possibles. Le verdict affiché concerne la piste liée. Un prérequis peut plafonner le score. Un renfort étayé peut ajouter trois points une seule fois.'
+                : 'These links describe possible scenarios. The verdict applies to the linked claim. A prerequisite can cap the score. Supporting evidence can add three points once.'}
             </p>
             <ul>
               {#each point.links as link (link.id)}

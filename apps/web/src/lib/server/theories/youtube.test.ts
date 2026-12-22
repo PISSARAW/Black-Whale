@@ -59,6 +59,9 @@ it('keeps the Silent Majority investigation separate from the later panel predic
   const channel = registryAt(theories, 420, '@TheHunterSociety')
   const investigation = channel.find((row) => row.id === 'bw-138')!
   expect(investigation.previous).toEqual([])
+  expect(investigation.current.summary.fr).toContain('Shimanu dirigerait la poupée')
+  expect(investigation.current.summary.en).toContain('royal maids share Silent Majority')
+  expect(investigation.current.hypotheses[0].test.fr).toContain('indépendamment de Shimanu')
   expect(investigation.current.sources).toMatchObject([
     {
       author: 'The Hunter Society',

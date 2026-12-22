@@ -11,12 +11,12 @@ export const videoChapters = [
         en: 'Shimanu and the other maids could control Silent Majority',
       },
       summary: {
-        fr: 'Après avoir comparé les attaques et éliminé plusieurs suspects, The Hunter Society avance que Shimanu et les autres servantes seraient derrière la poupée apparue pendant le cours de Kurapika.',
-        en: 'After comparing the attacks and ruling out several suspects, The Hunter Society proposes that Shimanu and the other maids are behind the doll that appeared during Kurapika’s class.',
+        fr: 'Selon The Hunter Society, les servantes royales partageraient Silent Majority et Shimanu dirigerait la poupée dans la chambre 1014 pour protéger Oito et Woble. Le nom de la capacité évoquerait ces femmes nombreuses que la cour réduit au silence. La chaîne de Kurapika aurait pu laisser passer une réponse sincère : Shimanu pourrait utiliser le Nen sans en connaître le nom.',
+        en: 'The Hunter Society argues that the royal maids share Silent Majority and that Shimanu directs the doll in room 1014 to protect Oito and Woble. The ability’s name could refer to the many women the court keeps silent. Shimanu might truthfully tell Kurapika she had never heard of Nen while still using it, so his chain would detect no lie.',
       },
       test: {
-        fr: 'Une scène montre-t-elle Shimanu et au moins une autre servante donner des ordres à Silent Majority ?',
-        en: 'Does a scene show Shimanu and at least one other maid giving orders to Silent Majority?',
+        fr: 'Qui dirige la poupée dans la chambre 1014 ? Une autre servante peut-elle activer la même capacité indépendamment de Shimanu ?',
+        en: 'Who directs the doll in room 1014? Can another maid activate the same ability independently of Shimanu?',
       },
       source: {
         platform: 'YouTube',
@@ -25,8 +25,8 @@ export const videoChapters = [
         url: 'https://www.youtube.com/watch?v=DuVv9ya4wjY',
         originalTitle: 'What is Silent Majority? | (HxH 2025)',
         credit: {
-          fr: 'Résumé fourni à la rédaction · 18:44 · vidéo non vérifiée directement',
-          en: 'Timecoded summary supplied to the editors · 18:44 · video not independently verified',
+          fr: 'Résumé de Gemini · pouvoir collectif à 18:44 · interrogatoire à 26:47 · parallèle avec Ils étaient onze à 28:39',
+          en: 'Gemini summary · shared ability at 18:44 · questioning at 26:47 · They Were Eleven comparison at 28:39',
         },
       },
     },

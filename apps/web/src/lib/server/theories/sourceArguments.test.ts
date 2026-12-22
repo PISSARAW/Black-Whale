@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { withWrittenPassages } from './writtenPassages'
 import { withRedditPassages } from './redditPassages'
 import { theories } from './catalog'
 import { fanTheory } from './fans/entry'
@@ -161,4 +162,39 @@ it('rejects a video supplement without attribution or with an unrelated link', (
   review.note = note
   review.supplement![0].sourceUrl = first.sources[0].url
   expect(check).toThrow('Invalid revision')
+})
+
+const written = registryAt(theories, 420).filter((r) =>
+  ['note', 'Forums Mangas France'].includes(r.current.sources[0].platform),
+)
+
+it('covers written claims with the right publication, text location and spoiler boundary', () => {
+  expect(written).toHaveLength(33)
+  expect(new Set(written.map((r) => r.current.sources[0].url)).size).toBe(25)
+  expect(written.flatMap((r) => r.current.sourceArguments ?? [])).toHaveLength(89)
+  for (const { id, current } of written) {
+    expect(registryAt([theories.find((t) => t.id === id)!], current.chapter - 1)).toEqual([])
+    expect(current.sourceArguments?.length).toBeGreaterThan(0)
+    for (const a of current.sourceArguments ?? []) {
+      expect(a.sourceUrl).toBe(current.sources[0].url)
+      expect(a.passage.kind).toBe('text')
+    }
+  }
+  const find = (id: string) => written.find((r) => r.id === id)!.current
+  expect(find('bw-063').sources[0].credit?.en).toContain('paywall')
+  expect(find('bw-051').sourceArguments?.[0].premise.fr).toContain('Nobunaga')
+  expect(find('bw-062').sourceArguments?.[0].premise.fr).toContain('Zenobi')
+  expect(find('bw-064').sourceArguments).not.toEqual(find('bw-070').sourceArguments)
+})
+
+it('rejects reassignment of written passages and leaves subsequent revisions alone', () => {
+  const first = structuredClone(written.find((r) => r.id === 'bw-001')!.current)
+  delete first.sourceArguments
+  const later = structuredClone(first)
+  const theory = { id: 'bw-001', versions: [first, later] }
+  const result = withWrittenPassages(theory)
+  expect(result.versions[0].sourceArguments?.length).toBeGreaterThan(0)
+  expect(result.versions[1].sourceArguments).toBeUndefined()
+  first.sources[0].url = written.find((r) => r.id === 'bw-002')!.current.sources[0].url
+  expect(() => withWrittenPassages(theory)).toThrow('Mismatched written source')
 })

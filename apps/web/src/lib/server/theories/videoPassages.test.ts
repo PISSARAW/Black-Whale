@@ -5,7 +5,9 @@ import { withVideoPassages } from './videoPassages'
 
 const rows = registryAt(theories, 420)
 const videos = rows.filter((r) => r.current.sources[0].platform === 'YouTube')
-const covered = videos.filter((r) => r.current.sourceArguments?.length)
+const covered = videos.filter((r) =>
+  r.current.sourceArguments?.some((a) => a.passage.kind === 'transcript'),
+)
 const countVideos = (entries: typeof videos) =>
   new Set(entries.map((r) => r.current.sources[0].url)).size
 
@@ -19,7 +21,7 @@ describe('YouTube passage review', () => {
         .filter((r) => !r.current.sourceArguments?.length)
         .map((r) => r.id)
         .sort(),
-    ).toEqual(['bw-090', 'bw-132', 'bw-133'])
+    ).toEqual(['bw-090'])
     expect(covered).toHaveLength(58)
   })
   it('keeps linked times chronological, tied to the video and behind the spoiler limit', () => {
@@ -61,4 +63,25 @@ describe('YouTube passage review', () => {
       validateRegistry([withVideoPassages({ id: 'bw-125', versions: [first] })]),
     ).toThrow('Invalid revision')
   })
+})
+
+it('separates two supplied accounts from direct caption readings', () => {
+  const summaries = videos.filter((r) =>
+    r.current.sourceArguments?.some((a) => a.passage.kind === 'timed-summary'),
+  )
+  expect(summaries.map((r) => r.id).sort()).toEqual(['bw-132', 'bw-133'])
+  const times = summaries.flatMap(({ id, current }) => {
+    expect(registryAt([theories.find((t) => t.id === id)!], current.chapter - 1)).toEqual([])
+    expect(current.sources[0].credit?.en).toContain('summary')
+    let previous = -1
+    return (current.sourceArguments ?? []).map((a) => {
+      if (a.passage.kind !== 'timed-summary') throw new Error(id)
+      expect(a.sourceUrl).toBe(current.sources[0].url)
+      expect(a.passage.startSeconds).toBeGreaterThan(previous)
+      previous = a.passage.startSeconds
+      return previous
+    })
+  })
+  expect(times).toHaveLength(20)
+  expect(times).toEqual(expect.arrayContaining([25, 491, 79, 621]))
 })

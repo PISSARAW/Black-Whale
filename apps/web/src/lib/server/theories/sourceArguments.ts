@@ -1,7 +1,7 @@
 import type { Revision } from './registry'
 
 type Passage =
-  | { kind: 'video' | 'transcript'; startSeconds: number; endSeconds?: number }
+  | { kind: 'video' | 'transcript' | 'timed-summary'; startSeconds: number; endSeconds?: number }
   | { kind: 'text' | 'description'; section: string }
 
 /** A paraphrase of reasoning in the cited publication, never an editorial score. */
@@ -29,6 +29,7 @@ function validTime(passage: Extract<Passage, { startSeconds: number }>) {
 function validPassage(passage: Passage, youtube: boolean) {
   switch (passage.kind) {
     case 'video':
+    case 'timed-summary':
     case 'transcript': {
       return youtube && validTime(passage)
     }

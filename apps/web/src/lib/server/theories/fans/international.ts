@@ -106,8 +106,8 @@ export const internationalTheories = [
       en: 'Pariston may have been involved in the Kurta massacre',
     },
     summary: {
-      fr: 'HiNoMe relaie une hypothèse publiée sur Reddit qui relie Pariston au massacre du clan de Kurapika. Le titre interroge également son rôle dans la mort de Netero.',
-      en: 'HiNoMe discusses a Reddit theory linking Pariston to the massacre of Kurapika’s clan. The title also raises his role in Netero’s death.',
+      fr: 'HiNoMe relaie une hypothèse publiée sur Reddit qui relie Pariston au massacre du clan de Kurapika. Selon le résumé fourni, la mort de Netero rouvrirait la route du Continent caché et la survie de Kurapika servirait le même projet.',
+      en: 'HiNoMe discusses a Reddit theory linking Pariston to the massacre of Kurapika’s clan. In the supplied account, Netero’s death would reopen the Dark Continent route and Kurapika’s survival would serve the same plan.',
     },
     test: {
       fr: 'Un témoin ou une archive relie-t-il Pariston aux responsables du massacre ?',

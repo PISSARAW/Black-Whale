@@ -1,4 +1,5 @@
 <script lang="ts">
+  import WrittenPassages from './WrittenPassages.svelte'
   import RedditPassages from './RedditPassages.svelte'
   import VideoPassages from './VideoPassages.svelte'
   import Scenario from './Scenario.svelte'
@@ -23,10 +24,18 @@
   const fr = $derived($locale === 'fr')
   const row = $derived(data.entry.current)
   const source = $derived(row.sources[0])
+  const written = $derived(
+    row.sourceArguments?.filter(
+      (point) =>
+        point.passage.kind === 'text' &&
+        point.sourceUrl === source.url &&
+        (source.platform === 'note' || source.platform === 'Forums Mangas France'),
+    ),
+  )
   const passages = $derived(
     row.sourceArguments?.filter(
       (point) =>
-        point.passage.kind === 'transcript' &&
+        (point.passage.kind === 'transcript' || point.passage.kind === 'timed-summary') &&
         row.sources.some((item) => item.platform === 'YouTube' && item.url === point.sourceUrl),
     ),
   )
@@ -103,6 +112,7 @@
     <p class="lead">{row.summary[$locale]}</p>
     <nav class="jump" aria-label={fr ? 'Sommaire' : 'Contents'}>
       <a href="#assessment">{fr ? 'Évaluation' : 'Assessment'}</a>
+      {#if written?.length}<a href="#written-passages">Arguments</a>{/if}
       {#if row.redditReview}<a href="#reddit-passages">Reddit</a>{/if}
       {#if passages?.length}<a href="#video-passages">{fr ? 'Vidéo' : 'Video'}</a>{/if}
       <a href="#evidence">{fr ? 'Arguments' : 'Evidence'}</a>
@@ -143,6 +153,7 @@
     >
   </section>
 
+  {#if written?.length}<WrittenPassages points={written} {source} {fr} />{/if}
   {#if row.redditReview}<RedditPassages {row} {fr} />{/if}
   {#if passages?.length}<VideoPassages points={passages} {fr} />{/if}
   <h2 id="evidence">{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>

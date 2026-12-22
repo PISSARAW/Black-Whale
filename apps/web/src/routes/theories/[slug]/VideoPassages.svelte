@@ -2,6 +2,7 @@
   import type { SourceArgument } from '$lib/server/theories/sourceArguments'
 
   let { points, fr }: { points: SourceArgument[]; fr: boolean } = $props()
+  const summary = $derived(points.some((p) => p.passage.kind === 'timed-summary'))
   const labels = {
     support: ['Argument', 'Argument'],
     objection: ['Objection', 'Objection'],
@@ -14,14 +15,22 @@
 
 <section aria-labelledby="video-passages">
   <h2 id="video-passages">{fr ? 'Raisonnement de la vidéo' : 'Reasoning in the video'}</h2>
-  <p>
-    {fr
-      ? 'Sélection de passages reformulés à partir des sous-titres automatiques. Les minutages sont approximatifs. Ces arguments ne modifient pas le score éditorial.'
-      : 'Selected passages paraphrased from automatic captions. Timestamps are approximate. These arguments do not affect the editorial score.'}
-  </p>
+  {#if summary}
+    <p>
+      {fr
+        ? 'Ces arguments et minutages viennent d’un résumé fourni à la rédaction. Nous n’avons pas pu vérifier directement la vidéo. Le score éditorial reste inchangé.'
+        : 'These arguments and timestamps come from a supplied summary. We could not independently verify the video. The editorial score is unchanged.'}
+    </p>
+  {:else}
+    <p>
+      {fr
+        ? 'Sélection de passages reformulés à partir des sous-titres automatiques. Les minutages sont approximatifs. Ces arguments ne modifient pas le score éditorial.'
+        : 'Selected passages paraphrased from automatic captions. Timestamps are approximate. These arguments do not affect the editorial score.'}
+    </p>
+  {/if}
   <ol>
     {#each points as point (point.id)}
-      {#if point.passage.kind === 'transcript'}
+      {#if point.passage.kind === 'transcript' || point.passage.kind === 'timed-summary'}
         {@const seconds = point.passage.startSeconds}
         <li>
           <a

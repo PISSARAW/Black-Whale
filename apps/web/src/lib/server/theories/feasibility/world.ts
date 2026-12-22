@@ -14,7 +14,7 @@ import { synchronizedPositions } from '../../synchronizedPositions'
 import { readDataFile } from '../../data-files'
 import type { ReviewedHypothesis } from '../hypothesisReviews'
 import { checks, type CheckName } from './checks'
-import { plans } from './plans'
+import { policyFor } from './policy'
 import type { Rule, Result, Status } from './model'
 
 async function snapshot(chapter: number) {
@@ -33,13 +33,13 @@ async function snapshot(chapter: number) {
     revealedThroughChapter: chapter,
     allowedLocationIds: new Set(plan.spaces.flatMap((s) => (s.locationId ? [s.locationId] : []))),
   })
-  const sourced = new Set(
+  const sourced = new Map(
     data.events
       .filter(
         (e: { chapter: number; sources?: { chapterId: string }[] }) =>
           e.chapter > 420 && e.sources?.some((s) => s.chapterId === 'ch-' + e.chapter),
       )
-      .map((e) => e.id),
+      .map((e) => [e.id, e] as const),
   )
   return { ...sync, sourced, topology, transits: data.transits, memo: new Map<CheckName, Result>() }
 }
@@ -113,25 +113,45 @@ function search(w: World, rule: Rule, until?: WorldMoment): Result {
   // Only scenes with an observation for every participant. Absence is no alibi.
   const observed = rule.args.map((id) => new Set(w.index.get(id)?.map((row) => row.eventId)))
   let compatible: Result | undefined
+  let verified: WorldMoment | undefined
   for (const m of w.timeline.moments) {
     if (!eligible(m, observed, until)) continue
     if (together(w, m, rule.args) !== 'compatible') continue
     compatible ??= { status: 'compatible', label: rule.label, anchors: [anchor(m)] }
-    if (!until && verifiedRoom(w, m, rule.args))
-      return {
-        ...compatible,
-        anchors: [anchor(m)],
-        encounter: { eventId: m.eventId, chapter: m.chapter },
-      }
+    if (verifiedRoom(w, m, rule.args)) verified = latest(verified, m)
   }
+  if (verified)
+    return {
+      status: 'compatible',
+      label: rule.label,
+      anchors: [anchor(verified)],
+      encounter: { eventId: verified.eventId, chapter: verified.chapter },
+    }
   return (
     compatible ?? { status: 'unknown', label: rule.label, anchors: until ? [anchor(until)] : [] }
   )
 }
 
+// Compare publication order, even when the chapter revisits an earlier scene.
+function latest(previous: WorldMoment | undefined, m: WorldMoment) {
+  return !previous || previous.chapter < m.chapter ? m : previous
+}
 // A shared tier, inferred position or an unsourced scene cannot change a score.
 function verifiedRoom(w: World, m: WorldMoment, ids: string[]) {
-  if (!w.sourced.has(m.eventId) || ids.length < 2) return false
+  if (w.sourced.get(m.eventId)?.chapter !== m.chapter || ids.length < 2) return false
+  if (
+    !ids.every((id) =>
+      w.index
+        .get(id)
+        ?.some(
+          (r) =>
+            r.eventId === m.eventId &&
+            r.kind === 'sighting' &&
+            r.revealedAtChapter <= w.timeline.revealedThroughChapter,
+        ),
+    )
+  )
+    return false
   const [first, ...rest] = ids.map((id) => observe(w, m, id))
   return (
     [first, ...rest].every((p) => p.exact && p.position.status === 'CONFIRMED') &&
@@ -218,6 +238,40 @@ export async function withFeasibility(
   return Promise.all(
     points
       .filter((p) => p.since <= chapter)
-      .map(async (p) => ({ ...p, feasibility: await assess(plans[p.id], chapter) })),
+      .map(async (p) => ({ ...p, feasibility: await assess(policyFor(p.id).plan, chapter) })),
   )
+}
+
+// For open questions, retain only dated, explicit observations of the relevant
+// body. Scene keywords may prompt review but cannot establish a fact.
+export async function sightingsAt(chapter: number) {
+  if (chapter <= 420) return []
+  const w = await worldAt(chapter)
+  const subjects = new Map<string, Set<string>>()
+  for (const [actor, rows] of w.index) {
+    for (const row of rows) {
+      if (row.kind !== 'sighting' || row.revealedAtChapter > chapter) continue
+      if (w.sourced.get(row.eventId)?.chapter !== chapter) continue
+      const actors = subjects.get(row.eventId) ?? new Set<string>()
+      actors.add(actor)
+      subjects.set(row.eventId, actors)
+    }
+  }
+  const moments = new Map(w.timeline.moments.map((m) => [m.eventId, m]))
+  return [...moments.values()].flatMap((m) => {
+    const event = w.sourced.get(m.eventId)
+    const actors = subjects.get(m.eventId)
+    if (!m.time || m.chapter !== chapter || !event || !actors) return []
+    const present = [...actors].filter((id) => observe(w, m, id).position.status === 'CONFIRMED')
+    if (!present.length) return []
+    return [
+      {
+        key: m.eventId,
+        title: event.title,
+        actors: present,
+        text: event.title,
+        href: '/events/' + encodeURIComponent(m.eventId),
+      },
+    ]
+  })
 }

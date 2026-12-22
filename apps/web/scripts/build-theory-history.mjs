@@ -34,9 +34,13 @@ try {
     )
     const atoms = await atomicForecastsAt(theories, { chapter: history.through, archive: history })
     const { reviewBatch } = await server.ssrLoadModule('/src/lib/server/theories/reviewQueue.ts')
-    const reviews = await reviewBatch(theories, history)
+    const world = []
+    const reviews = await reviewBatch(theories, history, (chapter, audit) =>
+      world.push({ chapter, checks: [...audit.values()] }),
+    )
     const report = prospectiveAt(theories, { chapter: history.through, archive: history, locks })
     await mkdir(out, { recursive: true })
+    await writeFile(resolve(out, 'theory-world-review.json'), JSON.stringify(world, null, 2) + '\n')
     await writeFile(resolve(out, 'theory-history.json'), JSON.stringify(history))
     await writeFile(resolve(out, 'theory-prospective.json'), JSON.stringify(report, null, 2) + '\n')
     await writeFile(

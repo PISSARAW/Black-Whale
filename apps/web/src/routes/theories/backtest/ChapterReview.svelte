@@ -22,7 +22,15 @@
       ? ['', 'Preuve ou évaluation', 'Scène à vérifier', 'Lien indirect']
       : ['', 'Evidence or assessment', 'Scene to check', 'Indirect link'],
   )
+  const worldLabels = $derived({
+    compatible: fr ? 'Compatible' : 'Compatible',
+    excluded: fr ? 'Condition exclue' : 'Condition excluded',
+    unknown: fr ? 'Indéterminé' : 'Unknown',
+    outside: fr ? 'Hors périmètre' : 'Outside scope',
+  })
   const labels = $derived({
+    world: fr ? 'Condition du World Model modifiée' : 'World Model condition changed',
+    observation: fr ? 'Présence datée à vérifier' : 'Dated sighting to review',
     anchor: fr ? 'Scène du World Model' : 'World Model scene',
     reading: fr ? 'Chapitre cité dans l’analyse' : 'Chapter cited in the review',
     rating: fr ? 'Évaluation individuelle modifiée' : 'Individual rating changed',
@@ -94,6 +102,16 @@
     {fr ? 'théories' : 'theories'} · {review.flagged}/{review.hypotheses}
     {fr ? 'hypothèses' : 'hypotheses'}
   </p>
+  {#if review.world}
+    <p>
+      World Model · {review.world.test}
+      {fr ? 'tests directs' : 'direct tests'} · {review.world.gap}
+      {fr ? 'données insuffisantes' : 'insufficient data'} · {review.world.outside}
+      {fr ? 'hors périmètre' : 'outside scope'} · {review.world.changed}
+      {fr ? 'réévaluations modifiées' : 'changed assessments'} · {review.world.affected}
+      {fr ? 'notes influencées' : 'scores affected'}
+    </p>
+  {/if}
   <p>
     {#if automatic}
       {fr ? 'Notes modifiées' : 'Changed scores'} · {changed} / {outcomes.length}
@@ -122,6 +140,21 @@
             {@render reasons(item.signals)}
             {#each item.atoms as atom (atom.id)}
               <p><strong>{atom.claim[$locale]}</strong> · {atom.test[$locale]}</p>
+              {#if atom.world}
+                {@const check = atom.world.feasibility}
+                <p>
+                  World Model · {worldLabels[check.status]} · {check.label[$locale]}
+                  {#if atom.world.impact}
+                    · {fr ? 'Effet sur la note' : 'Score impact'}
+                    {atom.world.impact > 0 ? '+' : ''}{atom.world.impact}
+                  {/if}
+                  {#if check.encounter}
+                    <a href={$link('/events/' + encodeURIComponent(check.encounter.eventId))}
+                      >Ch. {check.encounter.chapter}</a
+                    >
+                  {/if}
+                </p>
+              {/if}
               {@render result(atom.outcome)}
               {@render reasons(atom.signals)}
             {/each}

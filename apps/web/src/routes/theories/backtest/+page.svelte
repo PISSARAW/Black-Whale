@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ChapterReview from './ChapterReview.svelte'
   import AtomicValidation from './AtomicValidation.svelte'
   import { link, locale } from '$lib/i18n'
   import type { PageData } from './$types'
@@ -122,6 +123,7 @@
         : 'Changed signatures'} · {data.changed}
     </p>
   {/if}
+  {#if data.review}<ChapterReview review={data.review} />{/if}
   {#if data.prospective}
     {@const audit = data.prospective}
     <h2>{fr ? 'Validation prospective' : 'Prospective validation'} · Ch. {audit.baseline}</h2>

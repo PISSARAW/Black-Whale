@@ -1,0 +1,109 @@
+<script lang="ts">
+  import { link, locale } from '$lib/i18n'
+  import type { PageData } from './$types'
+  type Report = NonNullable<PageData['review']>
+  type Signals = Report['candidates'][number]['signals']
+  let { review }: { review: Report } = $props()
+  const fr = $derived($locale === 'fr')
+  const levels = $derived(
+    fr
+      ? ['', 'Preuve ou évaluation', 'Scène à vérifier', 'Lien indirect']
+      : ['', 'Evidence or assessment', 'Scene to check', 'Indirect link'],
+  )
+  const labels = $derived({
+    anchor: fr ? 'Scène du World Model' : 'World Model scene',
+    reading: fr ? 'Chapitre cité dans l’analyse' : 'Chapter cited in the review',
+    rating: fr ? 'Évaluation individuelle modifiée' : 'Individual rating changed',
+    decision: fr ? 'Décision enregistrée' : 'Outcome recorded',
+    scene: fr ? 'Indices communs' : 'Matching clues',
+    pair: fr ? 'Personnages dans la même scène' : 'Characters in the same scene',
+    assessment: fr ? 'Preuves ou note de la théorie modifiées' : 'Theory evidence or score changed',
+    related: fr ? 'Hypothèse liée' : 'Related hypothesis',
+    requires: fr ? 'Théorie requise' : 'Required theory',
+  })
+  const relations = $derived(
+    new Map([
+      ['requires', fr ? 'dépend de' : 'requires'],
+      ['reinforces', fr ? 'renforce' : 'reinforces'],
+      ['conflict', fr ? 'contredit' : 'conflicts with'],
+      ['same', fr ? 'équivaut à' : 'equivalent to'],
+    ]),
+  )
+</script>
+
+{#snippet reasons(signals: Signals)}
+  {#if signals.length}
+    <ul>
+      {#each signals as signal, i (i)}
+        <li>
+          {labels[signal.kind]}
+          {#if signal.source}
+            · <a href={$link(signal.source.href)}>{signal.source.title}</a>{/if}
+          {#if signal.actors?.length}
+            · {signal.actors.join(', ')}{/if}
+          {#if signal.terms?.length}
+            · {signal.terms.join(', ')}{/if}
+          {#if signal.via}
+            · {relations.get(signal.relation ?? '') ?? ''} {signal.via}{/if}
+        </li>
+      {/each}
+    </ul>
+  {/if}
+{/snippet}
+<section>
+  <h2>{fr ? 'À réévaluer' : 'Review queue'} · Ch. {review.chapter}</h2>
+  <p>
+    {review.candidates.length}/{review.theories}
+    {fr ? 'théories' : 'theories'} · {review.flagged}/{review.hypotheses}
+    {fr ? 'hypothèses' : 'hypotheses'}
+  </p>
+  <p>
+    {fr
+      ? 'Ces rapprochements automatiques servent à orienter la relecture. Ils ne changent aucune note ni aucun verdict.'
+      : 'These automatic matches guide review. They do not change scores or verdicts.'}
+  </p>
+  {#each [1, 2, 3] as level (level)}
+    {@const items = review.candidates.filter((x) => x.priority === level)}
+    {#if items.length}
+      <details>
+        <summary>{levels[level]} · {items.length}</summary>
+        {#each items as item (item.id)}
+          <article>
+            <h3><a href={$link(item.href)}>{item.id} · {item.title[$locale]}</a></h3>
+            {@render reasons(item.signals)}
+            {#each item.atoms as atom (atom.id)}
+              <p><strong>{atom.claim[$locale]}</strong> · {atom.test[$locale]}</p>
+              {@render reasons(atom.signals)}
+            {/each}
+          </article>
+        {/each}
+      </details>
+    {/if}
+  {/each}
+  {#if !review.scenes}<p>
+      {fr
+        ? 'Aucune scène indexée pour ce chapitre. Vérifier les données du chapitre.'
+        : 'No scenes indexed for this chapter. Check chapter data.'}
+    </p>{/if}
+</section>
+
+<style>
+  section {
+    overflow-wrap: anywhere;
+  }
+  summary {
+    cursor: pointer;
+    padding: 0.6rem 0;
+  }
+  article {
+    border-top: 1px solid var(--line-subtle);
+    padding: 0.5rem 0;
+  }
+  ul {
+    color: var(--text-secondary);
+    padding-left: 1.2rem;
+  }
+  li {
+    margin-block: 0.35rem;
+  }
+</style>

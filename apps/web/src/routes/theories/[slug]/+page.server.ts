@@ -1,3 +1,4 @@
+import { withFeasibility } from '$lib/server/theories/feasibility/world'
 import { reviewedHypothesesAt } from '$lib/server/theories/hypothesisReviews'
 import { voyagePath } from '$lib/server/voyageNotes'
 import { editorialReviewAt } from '$lib/server/theories/editorialReviews'
@@ -25,7 +26,10 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
   if (!entry) error(404, 'Theory unavailable')
   const source = entry.current.sources[0]
   return {
-    atomicHypotheses: reviewedHypothesesAt(entry, chapter, voyagePath),
+    atomicHypotheses: await withFeasibility(
+      reviewedHypothesesAt(entry, chapter, voyagePath),
+      chapter,
+    ),
     editorialReview: editorialReviewAt(entry, chapter),
     scenario:
       url.searchParams.get('whatif') === '1'

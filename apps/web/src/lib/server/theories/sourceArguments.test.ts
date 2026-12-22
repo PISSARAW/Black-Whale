@@ -1,3 +1,6 @@
+import { withFeasibility } from './feasibility/world'
+import { plans } from './feasibility/plans'
+import { checks } from './feasibility/checks'
 import { reviewedHypothesesAt, readingAt } from './hypothesisReviews'
 import { readings } from './readings'
 import { atomicHypothesesAt } from './atomicHypotheses'
@@ -419,4 +422,60 @@ it('distinguishes infection from recruitment and confrontation from individual k
   expect(find('bw-031', 'deduction').verdict).toBe('contradicted')
   expect(find('bw-062', 'sync').verdict).toBe('contradicted')
   expect(find('bw-024', 'sighting').verdict).toBe('contradicted')
+})
+
+const assessed = (id: string, n = 420) => withFeasibility(reviewPoints(id, n), n)
+it('maps all 352 claims exactly once without changing the manga assessments', async () => {
+  const points = catalogue.flatMap(({ id }) => reviewPoints(id, 420))
+  expect(Object.keys(plans).sort()).toEqual(points.map((p) => p.id).sort())
+  expect(new Set(Object.values(plans))).toEqual(new Set(Object.keys(checks)))
+  const rows = await withFeasibility(points, 420)
+  expect(rows).toMatchObject(points)
+  const results = rows.map((r) => r.feasibility)
+  expect(results.every((r) => r.label.fr && r.label.en && !r.label.fr.startsWith('Repères'))).toBe(
+    true,
+  )
+  expect(
+    ['compatible', 'excluded', 'unknown', 'outside'].map(
+      (status) => results.filter((r) => r.status === status).length,
+    ),
+  ).toEqual([49, 2, 120, 181])
+})
+it('excludes only the documented late visit and guard order, without inferring identity', async () => {
+  const [visit, trigger] = await assessed('bw-035')
+  expect(visit.feasibility.status).toBe('excluded')
+  expect(visit.feasibility.anchors.map((a) => a.chapter)).toEqual([402, 400])
+  expect(trigger.feasibility.status).toBe('unknown')
+  const host = await assessed('bw-090')
+  expect(host[0].feasibility.seconds).toBeGreaterThan(0)
+  expect(host[3].feasibility.status).toBe('excluded')
+  expect(host[5].feasibility.status).toBe('outside')
+})
+it('distinguishes confirmed, probable, absent and overlapping observations', async () => {
+  expect((await assessed('bw-008'))[0].feasibility.status).toBe('compatible')
+  expect((await assessed('bw-052'))[1].feasibility.status).toBe('unknown')
+  expect((await assessed('bw-033'))[0].feasibility.status).toBe('unknown')
+  expect((await assessed('bw-063'))[1].feasibility.status).toBe('unknown')
+  expect((await assessed('bw-071'))[0].feasibility.status).toBe('compatible')
+})
+it('does not expose later anchors across chapter changes', async () => {
+  expect((await assessed('bw-024', 405))[1].feasibility.anchors).toHaveLength(1)
+  expect((await assessed('bw-024', 404))[1].feasibility.anchors).toHaveLength(0)
+  expect((await assessed('bw-024', 405))[1].feasibility.anchors).toHaveLength(1)
+  expect(await assessed('bw-132', NaN)).toEqual([])
+})
+it('separates executable checks from missing inputs and out-of-scope claims', () => {
+  const rules = Object.values(plans).map((name) => checks[name])
+  expect(rules.filter((rule) => rule.kind === 'gap')).toHaveLength(72)
+  const executable = rules.filter((rule) => rule.kind !== 'gap' && rule.kind !== 'outside')
+  expect(executable).toHaveLength(99)
+  for (const rule of executable) {
+    if (rule.kind === 'scan') {
+      expect(rule.args.length).toBeGreaterThanOrEqual(2)
+      continue
+    }
+    const two = ['before', 'duration', 'leg', 'both'].includes(rule.kind)
+    expect(rule.events).toHaveLength(two ? 2 : 1)
+    if (rule.kind === 'pair') expect(new Set(rule.args).size).toBe(2)
+  }
 })

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EditorialReview from './EditorialReview.svelte'
   import WrittenPassages from './WrittenPassages.svelte'
   import RedditPassages from './RedditPassages.svelte'
   import VideoPassages from './VideoPassages.svelte'
@@ -115,6 +116,7 @@
       {#if written?.length}<a href="#written-passages">Arguments</a>{/if}
       {#if row.redditReview}<a href="#reddit-passages">Reddit</a>{/if}
       {#if passages?.length}<a href="#video-passages">{fr ? 'Vidéo' : 'Video'}</a>{/if}
+      {#if data.editorialReview}<a href="#editorial-review">{fr ? 'Analyse' : 'Analysis'}</a>{/if}
       <a href="#evidence">{fr ? 'Arguments' : 'Evidence'}</a>
       <a href="#whatif">{fr ? 'Et si…' : 'What if…'}</a>
       <a href="#investigate">{fr ? 'Enquêter' : 'Investigate'}</a>
@@ -156,6 +158,7 @@
   {#if written?.length}<WrittenPassages points={written} {source} {fr} />{/if}
   {#if row.redditReview}<RedditPassages {row} {fr} />{/if}
   {#if passages?.length}<VideoPassages points={passages} {fr} />{/if}
+  {#if data.editorialReview}<EditorialReview review={data.editorialReview} {fr} />{/if}
   <h2 id="evidence">{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>
   {#key data.entry}<EvidenceReview entry={data.entry} {suffix} />{/key}
   {#each groups as group (group.title)}

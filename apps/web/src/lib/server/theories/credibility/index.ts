@@ -41,15 +41,26 @@ export function isolatedScore(signal: Signal, extra: Extra, objection: Objection
   })
 }
 
-function evidenceFor(id: string, chapters: readonly (string | number)[]) {
+// Reclassify only the reviewed citation sets. Later readings get their own profiles.
+const revised: Readonly<Partial<Record<string, Signal>>> = {
+  'bw-041-1-claim-lie@385,418,420': 'absent',
+  'bw-079-1-claim-gum@420': 'absent',
+  'bw-100-1-claim-trap@405,420': 'context',
+  'bw-109-1-claim-prevent@418,420': 'precedent',
+  'bw-128-1-claim-prince@420': 'absent',
+  'bw-128-1-claim-final@420': 'context',
+}
+export type Edition = 'current' | 'p15'
+function evidenceFor(id: string, chapters: readonly (string | number)[], edition: Edition) {
   const key = id + '@' + chapters.join(',')
   const profile = profiles[key]
   if (!profile) throw new Error('Unclassified evidence for ' + key)
-  const [signal, extra] = profile
+  const [original, extra] = profile
+  const signal = edition === 'current' ? (revised[key] ?? original) : original
   return { signal, extra, points: signalPoints[signal], cost: extraCost[extra] }
 }
 
-function local(point: ConnectedHypothesis, chapter: number): Rating | undefined {
+function local(point: ConnectedHypothesis, chapter: number, edition: Edition): Rating | undefined {
   const reading = readingAt(point.id, chapter)
   if (!reading) return
   const index = readings[point.id].indexOf(reading)
@@ -60,7 +71,7 @@ function local(point: ConnectedHypothesis, chapter: number): Rating | undefined 
   const deduction = reading.verdict === 'contradicted' ? 0 : costs[objection]
   // A failed condition caps this interpretation. Compatibility proves no action.
   const evidence =
-    reading.verdict === 'undecided' ? evidenceFor(point.id, reading.chapters) : undefined
+    reading.verdict === 'undecided' ? evidenceFor(point.id, reading.chapters, edition) : undefined
   const after = localScore(base, deduction, evidence)
   const spatial = point.feasibility.status === 'excluded' ? Math.max(0, after - 35) : 0
   return {
@@ -131,7 +142,11 @@ function resolveRatings(rows: Map<string, Input>) {
   return result
 }
 
-export async function credibilityAt(entries: Entry[], chapter: number) {
+export async function credibilityAt(
+  entries: Entry[],
+  chapter: number,
+  edition: Edition = 'current',
+) {
   const rows = new Map<string, Input>()
   const groups = new Map<string, string[]>()
   const points = entries.flatMap((entry) => {
@@ -148,7 +163,7 @@ export async function credibilityAt(entries: Entry[], chapter: number) {
   for (const [theory, ids] of groups) {
     for (const id of ids) {
       const point = byId.get(id)!
-      const rating = local(point, chapter)
+      const rating = local(point, chapter, edition)
       if (!rating) continue
       rating.central = focus[theory].ids.includes(id)
       rows.set(id, { point, rating, source: sources.get(theory)! })

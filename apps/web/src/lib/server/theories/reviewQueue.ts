@@ -1,3 +1,4 @@
+import { review420 } from './review420'
 import { theoryPath } from './paths'
 import { atomicHypothesesAt } from './atomicHypotheses'
 import { decisions } from './atomicDecisions'
@@ -159,6 +160,17 @@ function rank(signals: Signal[]) {
   return 3
 }
 
+function assessmentAt420(archive: Archive, id: string) {
+  return archive.series[id]?.filter((p) => p.chapter <= 420).at(-1)?.assessment
+}
+function reviewResult(context: Context, id: string, atom?: string) {
+  if (context.chapter !== 420) return null
+  const note = review420[atom ?? id]
+  const assessment = assessmentAt420(context.archive, id)
+  const after = atom ? assessment?.credibility?.ratings[atom]?.score : assessment?.score
+  return note && after != null ? { ...note, after } : null
+}
+
 export function scanChapter(
   theories: Theory[],
   context: Omit<Context, 'scenes'> & { scenes: Scene[] },
@@ -180,7 +192,8 @@ export function scanChapter(
         priority,
         href: theoryPath(id) + '?chapter=' + chapter,
         signals,
-        atoms: flagged,
+        outcome: reviewResult(prepared, id),
+        atoms: flagged.map((a) => ({ ...a, outcome: reviewResult(prepared, id, a.id) })),
       }
     })
     .filter((r) => r.signals.length || r.atoms.length)

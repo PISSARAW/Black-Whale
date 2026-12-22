@@ -1,4 +1,4 @@
-import { combine, credibilityAt } from './credibility'
+import { combine, credibilityAt, type Edition } from './credibility'
 import { readDataFile } from '../data-files'
 import { theories } from './catalog'
 import { propagate } from './dependencies'
@@ -34,11 +34,11 @@ function snapshot(
   }
 }
 
-async function replayChapter(rows: Theory[], chapter: number) {
+async function replayChapter(rows: Theory[], chapter: number, edition: Edition) {
   const visible = registryAt(rows, chapter)
   const [direct, ratings] = await Promise.all([
     evaluateEntries(visible, chapter),
-    credibilityAt(visible, chapter),
+    credibilityAt(visible, chapter, edition),
   ])
   const entries = direct.map((entry) => ({
     ...entry,
@@ -63,7 +63,11 @@ async function replayChapter(rows: Theory[], chapter: number) {
 }
 
 // Store changes, not repeated copies. The next point ends the previous interval.
-export async function replay(rows: Theory[], chapters: number[]): Promise<Archive> {
+export async function replay(
+  rows: Theory[],
+  chapters: number[],
+  edition: Edition = 'current',
+): Promise<Archive> {
   const series: Archive['series'] = Object.create(null)
   const signatures = new Map<string, string>()
   let through = 0
@@ -71,7 +75,7 @@ export async function replay(rows: Theory[], chapters: number[]): Promise<Archiv
     if (!Number.isSafeInteger(chapter) || chapter <= through)
       throw new Error('Invalid chapter order')
     through = chapter
-    for (const { id, point } of await replayChapter(rows, chapter)) {
+    for (const { id, point } of await replayChapter(rows, chapter, edition)) {
       const signature = JSON.stringify({ ...point, chapter: 0 })
       if (signatures.get(id) === signature) continue
       signatures.set(id, signature)

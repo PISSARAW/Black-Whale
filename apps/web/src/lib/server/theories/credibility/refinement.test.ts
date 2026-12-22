@@ -63,6 +63,6 @@ it('reconciles all published scores with the visible breakdown at 420', async ()
       (r.support ? 3 : 0)
     expect(r.score).toBe(r.ceiling ? Math.min(direct, atoms[r.ceiling].score) : direct)
   }
-  expect(theoriesAt420.filter((t) => t.score === 45)).toHaveLength(12)
+  expect(theoriesAt420.filter((t) => t.score === 45)).toHaveLength(13)
   expect(Object.values(atoms).filter((r) => r.score === 45)).toHaveLength(43)
 })

@@ -5,7 +5,7 @@ import { locks } from './forecasts'
 import { prospectiveAt } from './prospective'
 import { captureAtoms, evaluateAtoms, verifyAtoms, type AtomicLock } from './atomicForecasts'
 import type { AtomicDecision } from './atomicDecisions'
-import type { Archive } from './history'
+import { replay, type Archive } from './history'
 import snapshot from './atomic-420.json'
 import { load } from '../../../routes/theories/backtest/+page.server'
 
@@ -43,7 +43,7 @@ describe('Individual prospective cohort', () => {
     const rows = snapshot as AtomicLock[]
     expect(new Set(rows.map((r) => r.id)).size).toBe(352)
     expect(new Set(rows.map((r) => r.theory)).size).toBe(139)
-    expect(captureAtoms(theories, { ...archive, through: 420 })).toEqual(rows)
+    expect(captureAtoms(theories, await replay(theories, [420], 'p15'))).toEqual(rows)
     expect(() => verifyAtoms(rows.slice(1))).toThrow(/cohort/)
     expect(() => verifyAtoms([{ ...rows[0], adjusted: 99 }, ...rows.slice(1)])).toThrow(/cohort/)
     const r = audit(archive, [], 420)

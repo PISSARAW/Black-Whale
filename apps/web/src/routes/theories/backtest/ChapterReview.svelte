@@ -5,6 +5,10 @@
   type Signals = Report['candidates'][number]['signals']
   let { review }: { review: Report } = $props()
   const fr = $derived($locale === 'fr')
+  const reviewed = $derived(
+    review.candidates.length > 0 &&
+      review.candidates.every((x) => x.outcome && x.atoms.every((a) => a.outcome)),
+  )
   const levels = $derived(
     fr
       ? ['', 'Preuve ou évaluation', 'Scène à vérifier', 'Lien indirect']
@@ -50,17 +54,33 @@
     </ul>
   {/if}
 {/snippet}
+{#snippet result(note: Report['candidates'][number]['outcome'])}
+  {#if note}<p><b>{note.before} → {note.after}/100</b> · {note[$locale]}</p>{/if}
+{/snippet}
 <section>
-  <h2>{fr ? 'À réévaluer' : 'Review queue'} · Ch. {review.chapter}</h2>
+  <h2>
+    {reviewed
+      ? fr
+        ? 'Réévaluation terminée'
+        : 'Review complete'
+      : fr
+        ? 'À réévaluer'
+        : 'Review queue'} · Ch. {review.chapter}
+  </h2>
   <p>
     {review.candidates.length}/{review.theories}
     {fr ? 'théories' : 'theories'} · {review.flagged}/{review.hypotheses}
     {fr ? 'hypothèses' : 'hypotheses'}
   </p>
   <p>
-    {fr
-      ? 'Ces rapprochements automatiques servent à orienter la relecture. Ils ne changent aucune note ni aucun verdict.'
-      : 'These automatic matches guide review. They do not change scores or verdicts.'}
+    {#if reviewed}
+      {fr
+        ? 'Notes avant et après relecture du chapitre. Les prévisions initiales restent gelées.'
+        : 'Scores before and after chapter review. Original forecasts remain locked.'}
+    {:else}
+      {fr
+        ? 'Ces rapprochements automatiques servent à orienter la relecture. Ils ne changent aucune note ni aucun verdict.'
+        : 'These automatic matches guide review. They do not change scores or verdicts.'}{/if}
   </p>
   {#each [1, 2, 3] as level (level)}
     {@const items = review.candidates.filter((x) => x.priority === level)}
@@ -70,9 +90,11 @@
         {#each items as item (item.id)}
           <article>
             <h3><a href={$link(item.href)}>{item.id} · {item.title[$locale]}</a></h3>
+            {@render result(item.outcome)}
             {@render reasons(item.signals)}
             {#each item.atoms as atom (atom.id)}
               <p><strong>{atom.claim[$locale]}</strong> · {atom.test[$locale]}</p>
+              {@render result(atom.outcome)}
               {@render reasons(atom.signals)}
             {/each}
           </article>

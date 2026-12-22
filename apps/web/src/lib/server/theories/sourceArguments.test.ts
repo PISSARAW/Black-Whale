@@ -1,3 +1,4 @@
+import { atomicHypothesesAt } from './atomicHypotheses'
 import { describe, expect, it } from 'vitest'
 import { editorialReviewAt } from './editorialReviews'
 import { withWrittenPassages } from './writtenPassages'
@@ -258,4 +259,53 @@ it('does not reuse editorial work for changed sources or subsequent revisions', 
   expect(editorialReviewAt({ ...entry, previous: [entry.current] }, 420)).toBeNull()
   entry.current.sources[0].url = itemFor('bw-042').current.sources[0].url
   expect(editorialReviewAt(entry, 420)).toBeNull()
+})
+
+it('provides independent bilingual checks for every reviewed first edition without mutating scores or sources', () => {
+  const before = structuredClone(catalogue)
+  const ids = new Set<string>()
+  expect(catalogue).toHaveLength(139)
+  for (const entry of catalogue) {
+    const points = atomicHypothesesAt(entry, 420)
+    expect(points.length, entry.id).toBeGreaterThanOrEqual(2)
+    expect(atomicHypothesesAt(entry, entry.current.chapter - 1)).toEqual([])
+    for (const point of points) {
+      expect(point.id).toMatch(/^[a-z0-9-]+$/)
+      expect(ids.has(point.id)).toBe(false)
+      ids.add(point.id)
+      expect(entry.current.hypotheses.some((h) => h.id === point.parentId)).toBe(true)
+      expect(atomicHypothesesAt(entry, point.since)).toContainEqual(point)
+      expect(atomicHypothesesAt(entry, point.since - 1)).not.toContainEqual(point)
+    }
+    for (const lang of ['fr', 'en'] as const) {
+      for (const field of ['claim', 'test'] as const) {
+        const labels = points.map((p) => p[field][lang].trim())
+        expect(labels).not.toContain('')
+        expect(new Set(labels).size).toBe(points.length)
+      }
+    }
+  }
+  expect(ids.size).toBe(352)
+  expect(catalogue).toEqual(before)
+})
+
+it('only adds later readings at their chapter without renumbering earlier anchors', () => {
+  const at = (id: string, n: number) => atomicHypothesesAt(itemFor(id), n)
+  expect(at('bw-132', 417)).toHaveLength(7)
+  expect(at('bw-132', 418)).toHaveLength(8)
+  expect(at('bw-132', 419)).toHaveLength(10)
+  expect(JSON.stringify(at('bw-132', 418))).not.toContain('36 m')
+  expect(at('bw-133', 397)).toEqual([...at('bw-133', 396), expect.objectContaining({ since: 397 })])
+  expect(at('bw-090', 419)).toEqual([])
+  expect(at('bw-090', 420)).toHaveLength(8)
+})
+
+it('rejects invalid limits, changed primary sources, unknown parents and later editions', () => {
+  const entry = structuredClone(itemFor('bw-090'))
+  expect(atomicHypothesesAt(entry, NaN)).toEqual([])
+  expect(atomicHypothesesAt({ ...entry, previous: [entry.current] }, 420)).toEqual([])
+  const current = { ...entry.current, hypotheses: [] }
+  expect(atomicHypothesesAt({ ...entry, current }, 420)).toEqual([])
+  entry.current.sources[0].url = url
+  expect(atomicHypothesesAt(entry, 420)).toEqual([])
 })

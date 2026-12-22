@@ -1,3 +1,4 @@
+import { atomicHypothesesAt } from '$lib/server/theories/atomicHypotheses'
 import { editorialReviewAt } from '$lib/server/theories/editorialReviews'
 import { scenario } from './scenario.server'
 import { discussionFor } from '$lib/server/theories/xDiscussion'
@@ -23,6 +24,7 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
   if (!entry) error(404, 'Theory unavailable')
   const source = entry.current.sources[0]
   return {
+    atomicHypotheses: atomicHypothesesAt(entry, chapter),
     editorialReview: editorialReviewAt(entry, chapter),
     scenario:
       url.searchParams.get('whatif') === '1'

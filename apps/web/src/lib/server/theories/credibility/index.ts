@@ -1,3 +1,4 @@
+import { policyFor } from '../feasibility/policy'
 import type { Evidence as DecisionEvidence } from '../atomicForecasts'
 import { crosscheck, type ConnectedHypothesis } from '../crosschecks'
 import { withFeasibility } from '../feasibility/world'
@@ -63,15 +64,6 @@ function evidenceFor(id: string, chapters: readonly (string | number)[], edition
   return { signal, extra, points: signalPoints[signal], cost: extraCost[extra] }
 }
 
-// Only future encounters relevant to the specific test qualify. In particular,
-// a later meeting cannot explain a past trap or establish intent to kill.
-const roomEvidence: Readonly<Partial<Record<string, Signal>>> = {
-  'bw-051-1-claim-delay': 'context',
-  'bw-070-1-claim-team': 'context',
-  'bw-089-1-claim-access': 'partial',
-}
-// A necessary, sourced encounter can supply context for a missing prerequisite.
-// Only a test of direct access itself gets partial evidence. Never infer an action.
 function encounterRating(point: ConnectedHypothesis, rating: Rating, chapter: number): Rating {
   const seen = point.feasibility.encounter
   const e = rating.evidence
@@ -79,8 +71,8 @@ function encounterRating(point: ConnectedHypothesis, rating: Rating, chapter: nu
     return rating
   const reading = readingAt(point.id, chapter)!
   if (reading.chapters.some((n) => typeof n === 'number' && n >= seen.chapter)) return rating
-  const signal = roomEvidence[point.id]
-  if (!signal) return rating
+  const signal = policyFor(point.id).effect
+  if (signal !== 'context' && signal !== 'partial') return rating
   const points = signalPoints[signal]
   if (e.points >= points) return rating
   return {
@@ -212,7 +204,12 @@ export async function credibilityAt(
   {
     edition = 'current',
     outcomes = new Map(),
-  }: { edition?: Edition; outcomes?: ReadonlyMap<string, DecisionEvidence> } = {},
+    ignoreWorld = false,
+  }: {
+    ignoreWorld?: boolean
+    edition?: Edition
+    outcomes?: ReadonlyMap<string, DecisionEvidence>
+  } = {},
 ) {
   const rows = new Map<string, Input>()
   const groups = new Map<string, string[]>()
@@ -224,7 +221,13 @@ export async function credibilityAt(
     )
     return atoms
   })
-  const nodes = crosscheck(await withFeasibility(points, chapter), chapter)
+  const assessed = ignoreWorld
+    ? points.map((p) => ({
+        ...p,
+        feasibility: { status: 'unknown' as const, anchors: [], label: { fr: '', en: '' } },
+      }))
+    : await withFeasibility(points, chapter)
+  const nodes = crosscheck(assessed, chapter)
   const sources = new Map(entries.map((e) => [e.id, e.current.sources[0].url]))
   const byId = new Map(nodes.map((p) => [p.id, p]))
   for (const [theory, ids] of groups) {

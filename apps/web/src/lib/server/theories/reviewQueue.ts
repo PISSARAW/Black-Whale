@@ -1,3 +1,10 @@
+import {
+  compareWorld,
+  coverage,
+  evaluateWorld,
+  type Evaluation,
+  type WorldAudit,
+} from './feasibility/audit'
 import { reassess } from './reassessment'
 import { review420 } from './review420'
 import { theoryPath } from './paths'
@@ -15,6 +22,8 @@ type Entry = ReturnType<typeof registryAt>[number]
 type Atom = ReturnType<typeof atomicHypothesesAt>[number]
 type Signal = {
   kind:
+    | 'world'
+    | 'observation'
     | 'scene'
     | 'pair'
     | 'anchor'
@@ -30,7 +39,12 @@ type Signal = {
   via?: string
   relation?: string
 }
-type Context = { chapter: number; archive: Archive; scenes: ReturnType<typeof prepare>[] }
+type Context = {
+  world?: WorldAudit
+  chapter: number
+  archive: Archive
+  scenes: ReturnType<typeof prepare>[]
+}
 
 function sceneSignals(
   target: ReturnType<typeof criteria>,
@@ -74,12 +88,25 @@ function changed(entry: Entry, context: Context, id?: string) {
   )
 }
 
+function worldSignals(context: Context, id: string): Signal[] {
+  const row = context.world?.get(id)
+  if (!row) return []
+  const signals: Signal[] = row.observations.map(({ actors, terms, ...source }) => ({
+    kind: 'observation',
+    source,
+    actors,
+    terms,
+  }))
+  if (row.changed) signals.push({ kind: 'world' })
+  return signals
+}
 function atomSignals(entry: Entry, atom: Atom, context: Context) {
   const actors = entry.current.hypotheses.find((h) => h.id === atom.parentId)?.actors ?? []
   const target = criteria(atom.claim.en + ' ' + atom.test.en, actors)
   const rule = checks[plans[atom.id]]
   const signals = sceneSignals(target, context, rule?.events)
   if (changed(entry, context, atom.id)) signals.push({ kind: 'rating' })
+  signals.push(...worldSignals(context, atom.id))
   addAnchors(signals, context, atom.id)
   return signals
 }
@@ -154,7 +181,9 @@ function related(rows: Candidate[]) {
 }
 function rank(signals: Signal[]) {
   if (
-    signals.some((s) => ['assessment', 'decision', 'rating', 'reading', 'anchor'].includes(s.kind))
+    signals.some((s) =>
+      ['assessment', 'decision', 'rating', 'reading', 'anchor', 'world'].includes(s.kind),
+    )
   )
     return 1
   if (signals.some((s) => s.source)) return 2
@@ -185,7 +214,7 @@ export function scanChapter(
   if (chapter < 420) return null
   if (!Number.isSafeInteger(chapter)) throw new Error('Invalid review chapter')
   if (chapter > archive.through) throw new Error('Theory history is stale')
-  const prepared = { chapter, archive, scenes: context.scenes.map(prepare) }
+  const prepared = { world: context.world, chapter, archive, scenes: context.scenes.map(prepare) }
   const rows = registryAt(theories, chapter).map((entry) => inspect(entry, prepared))
   related(rows)
   const candidates = rows
@@ -204,6 +233,7 @@ export function scanChapter(
         }),
         atoms: flagged.map((a) => ({
           ...a,
+          world: context.world?.get(a.id),
           outcome: reviewResult(prepared, id, { signals: a.signals, atom: a.id }),
         })),
       }
@@ -212,6 +242,7 @@ export function scanChapter(
     .sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id, 'en'))
   return {
     chapter,
+    world: context.world ? coverage(context.world) : undefined,
     scenes: context.scenes.length,
     theories: rows.length,
     hypotheses: rows.reduce((n, r) => n + r.atoms.length, 0),
@@ -223,17 +254,36 @@ export function scanChapter(
 export async function reviewsAt(theories: Theory[], archive: Archive, chapter: number) {
   if (chapter < 420) return null
   const { chapters, events } = await reviewData()
-  const row = chapters.find((c) => c.number === chapter)
-  if (!row) return null
-  return scanChapter(theories, { archive, chapter, scenes: scenesFor(row, events) })
+  const visible = chapters
+    .filter((c) => c.number >= 420 && c.number <= chapter)
+    .sort((a, b) => a.number - b.number)
+  const row = visible.at(-1)
+  if (row?.number !== chapter) return null
+  const prior = visible.at(-2)
+  const before = prior ? await evaluateWorld(theories, archive, prior.number) : []
+  const world = compareWorld(await evaluateWorld(theories, archive, chapter), before)
+  return scanChapter(theories, { archive, chapter, world, scenes: scenesFor(row, events) })
 }
 
-export async function reviewBatch(theories: Theory[], archive: Archive) {
+export async function reviewBatch(
+  theories: Theory[],
+  archive: Archive,
+  record?: (chapter: number, audit: WorldAudit) => void,
+) {
   const { chapters, events } = await reviewData()
-  return chapters
+  const reports = []
+  let before: Evaluation = []
+  for (const row of chapters
     .filter((c) => c.number >= 420 && c.number <= archive.through)
-    .sort((a, b) => a.number - b.number)
-    .map((row) =>
-      scanChapter(theories, { archive, chapter: row.number, scenes: scenesFor(row, events) })!,
+    .sort((a, b) => a.number - b.number)) {
+    const chapter = row.number
+    const current = await evaluateWorld(theories, archive, chapter)
+    const world = compareWorld(current, before)
+    record?.(chapter, world)
+    reports.push(
+      scanChapter(theories, { archive, chapter, world, scenes: scenesFor(row, events) })!,
     )
+    before = current
+  }
+  return reports
 }

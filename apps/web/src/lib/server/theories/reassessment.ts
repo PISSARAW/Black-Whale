@@ -56,7 +56,9 @@ function explanation(rating: Rating | undefined, signals: Trigger[], changed: bo
 function needsReview(rating: Rating | undefined, signals: Trigger[], state: string) {
   if (state === 'unrated') return true
   if (rating?.decision) return false
-  return signals.some((s) => ['scene', 'pair', 'decision', 'anchor'].includes(s.kind))
+  return signals.some((s) =>
+    ['scene', 'pair', 'decision', 'anchor', 'world', 'observation'].includes(s.kind),
+  )
 }
 function score(row: Point | undefined, atom?: string) {
   return atom ? row?.assessment.credibility?.ratings[atom]?.score : row?.assessment.score

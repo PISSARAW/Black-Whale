@@ -2,6 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import * as context from '../theoryContext'
 import * as scenes from '../worldScenes'
 import * as positions from '../synchronizedPositions'
+import { evaluateWorld, compareWorld } from './feasibility/audit'
 import { theories } from './catalog'
 import { replay, type Archive } from './history'
 import { scanChapter } from './reviewQueue'
@@ -113,7 +114,7 @@ it('scores exact sourced room access once, without inferring a duel from presenc
       .map((ch) => ({
         ...data.events.at(-1)!,
         id: 'room-' + ch,
-        title: 'Room ' + ch,
+        title: 'Chrollo dies in test ' + ch,
         chapter: ch,
         sequence: 1,
         sources: ch === 421 ? [] : [{ chapterId: 'ch-422' }],
@@ -125,7 +126,7 @@ it('scores exact sourced room access once, without inferring a duel from presenc
     const result = sync(data, base)
     for (const m of base.moments.filter((m) => m.eventId.startsWith('room-'))) {
       result.timeline.moments = [...result.timeline.moments, m]
-      for (const person of ['chrollo-lucilfer', 'prince-tserriednich', 'dogman']) {
+      for (const person of ['chrollo-lucilfer', 'prince-tserriednich', 'dogman', 'kurapika']) {
         const rows = result.index.get(person) ?? []
         result.index.set(person, [
           ...rows,
@@ -142,6 +143,14 @@ it('scores exact sourced room access once, without inferring a duel from presenc
     return result
   })
   const archive = await replay(theories, [420, 421, 422, 423])
+  const previous = await evaluateWorld(theories, archive, 421)
+  const checks = compareWorld(await evaluateWorld(theories, archive, 422), previous)
+  expect(previous.every((r) => !r.observations.length)).toBe(true)
+  expect(checks.get('bw-088-1-claim-need')).toMatchObject({ adjustment: 'encounter', impact: 4 })
+  expect(checks.get('bw-103-1-claim-kill')).toMatchObject({ effect: 'watch', impact: 0 })
+  const death = checks.get('bw-080-1-claim-death')!
+  expect(death.observations.map((o) => o.key)).toEqual(['room-422'])
+  expect(death).toMatchObject({ scope: 'gap', impact: 0 })
   const points = archive.series['bw-089']
   const access = 'bw-089-1-claim-access'
   const ratings = points.at(-1)!.assessment.credibility!.ratings

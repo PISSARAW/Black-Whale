@@ -31,10 +31,7 @@ function specific(rating: Rating, signals: Trigger[]): Copy | undefined {
       'Prerequisite ceiling from ' + rating.ceiling,
     )
   if (rating.spatial)
-    return copy(
-      'Condition spatiale ou temporelle exclue.',
-      'Spatial or temporal condition ruled out.',
-    )
+    return copy('Condition exclue par le World Model.', 'Condition ruled out by the World Model.')
 }
 function explanation(rating: Rating | undefined, signals: Trigger[], changed: boolean): Copy {
   const detail = rating && specific(rating, signals)

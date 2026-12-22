@@ -1,5 +1,6 @@
 import { readableEvent } from '../../eventReveals'
 import { measurements } from './measurements'
+import { canonQueries } from './canonQueries'
 import { queries } from './queries'
 import type { Label, Result } from './model'
 
@@ -79,7 +80,11 @@ function inputs(query: Query, index: Index) {
   const conflicts: string[] = []
   const sources = new Map<string, number>()
   for (const key of keys) {
-    const rows = index.get(key) ?? []
+    const rows = (index.get(key) ?? []).filter(
+      ({ value }) =>
+        typeof value !== 'string' ||
+        !/^(?:unknown|unidentified|undetermined|inconnu|n\/a)?$/i.test(value.trim()),
+    )
     for (const row of rows) sources.set(row.eventId, row.chapter)
     if (!rows.length) missing.push(key)
     else if (new Set(rows.map((r) => r.value)).size > 1) conflicts.push(key)
@@ -89,6 +94,26 @@ function inputs(query: Query, index: Index) {
 }
 // These labels describe only observations. They never assign a theory verdict.
 const findings: Readonly<Record<string, Label>> = {
+  'bw-031-1-claim-deduction': {
+    fr: 'Benjamin cite la secousse et les précédents de Shikaku et Vict.',
+    en: 'Benjamin cites the rumbling and the precedents of Shikaku and Vict.',
+  },
+  'bw-058-1-claim-secret': {
+    fr: 'Longhi ignore la cible précise du sort.',
+    en: 'Longhi lacks the precise target of the curse.',
+  },
+  'bw-029-1-claim-limit': {
+    fr: 'Au niveau 100, un nouveau foyer peut former son propre groupe. Le plafond local subsiste.',
+    en: 'At level 100 a new carrier can form a group. The local cap remains.',
+  },
+  'bw-133-1-claim-ban': {
+    fr: 'Isaac limite la durée de l’interdiction à sa propre vie.',
+    en: 'Isaac limits the ban to his own lifetime.',
+  },
+  'bw-137-1-claim-rate': {
+    fr: 'Environ trois heures pour 450 jours perdus correspondent à une heure par seconde.',
+    en: 'Roughly three hours for 450 days lost is consistent with an hour per second.',
+  },
   'bw-132-1-claim-window': {
     fr: 'La durée annoncée pour une vision est de dix secondes.',
     en: 'The stated duration of one prediction is ten seconds.',
@@ -107,19 +132,26 @@ const findings: Readonly<Record<string, Label>> = {
   },
 }
 export function measure(id: string, index: Index, test: Label): Result {
-  const query = queries[id]
+  const query = queries[id] ?? canonQueries[id]
   if (!query?.test.length) throw new Error('Missing measurement test ' + id)
   const { values, missing, conflicts, sources } = inputs(query, index)
   const status = conflicts.length ? 'unknown' : resolve(query, values)
   const applicable = query.when.every((c) => match(c, values) === true)
   const anchors = [...sources]
-    .map(([eventId, chapter]) => ({ eventId, chapter, clock: '' }))
+    .map(([eventId, chapter]) => ({
+      eventId: eventId.startsWith('chapter:') ? undefined : eventId,
+      chapter,
+      clock: '',
+    }))
     .sort((a, b) => a.chapter - b.chapter)
   return {
     status,
     anchors,
     label:
-      status === (id === 'bw-062-1-claim-sync' ? 'excluded' : 'compatible') && findings[id]
+      status ===
+        (['bw-062-1-claim-sync', 'bw-031-1-claim-deduction'].includes(id)
+          ? 'excluded'
+          : 'compatible') && findings[id]
         ? findings[id]
         : test,
     measurement: { values: Object.fromEntries(values), missing, conflicts, applicable },

@@ -78,11 +78,11 @@ export const measurements: Readonly<Record<string, Sample>> = {
   },
   'ch-401-longhi-offers-kurapika-a-binding-alliance': {
     chapter: 401,
-    values: { curseSource: 'Beyond', testimonyAuthor: 'Longhi' },
+    values: { curseSource: 'Beyond', testimonyAuthor: 'Longhi', longhiKnowsCurseTarget: false },
   },
   'ch-375-the-class-catalogues-the-princes-guardian-spirit-beasts': {
     chapter: 375,
-    values: { beastCatalogued: 'Camilla', trapOwner: 'Luzurus' },
+    values: { tysonReaderAttachment: true, beastCatalogued: 'Camilla', trapOwner: 'Luzurus' },
   },
   'ch-389-camilla-s-have-nots-compare-their-curse-assignments': {
     chapter: 389,

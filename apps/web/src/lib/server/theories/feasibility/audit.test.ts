@@ -12,13 +12,13 @@ it('accounts for every atomic test and isolates the indirect effect of spatial e
   const audit = compareWorld(rows, [])
   expect(rows).toHaveLength(352)
   expect([...audit.keys()].sort()).toEqual(Object.keys(plans).sort())
-  expect(coverage(audit)).toEqual({ test: 171, gap: 68, outside: 181, changed: 0, affected: 3 })
+  expect(coverage(audit)).toEqual({ test: 352, gap: 292, outside: 0, changed: 0, affected: 3 })
   expect(rows.filter((r) => r.score === null || r.neutral === null)).toEqual([])
   expect(
     rows.filter((r) => r.scope === 'test' && r.feasibility.status === 'compatible'),
-  ).toHaveLength(52)
+  ).toHaveLength(56)
   expect(rows.filter((r) => r.scope === 'test' && r.feasibility.status === 'unknown')).toHaveLength(
-    116,
+    292,
   )
   expect(audit.get('bw-035-1-claim-trigger')).toMatchObject({
     scope: 'test',
@@ -28,11 +28,8 @@ it('accounts for every atomic test and isolates the indirect effect of spatial e
   })
   expect(audit.get('bw-090-1-claim-relay')).toMatchObject({ impact: -9, adjustment: 'excluded' })
   expect(audit.get('bw-035-1-claim-access')).toMatchObject({ impact: -10, adjustment: 'excluded' })
-  expect(
-    rows
-      .filter((r) => r.scope === 'outside')
-      .every((r) => r.effect === 'abstain' && r.feasibility.status === 'outside'),
-  ).toBe(true)
+  expect(rows.filter((r) => r.kind === 'canon')).toHaveLength(181)
+  expect(rows.every((r) => r.scope === 'test' && r.feasibility.status !== 'outside')).toBe(true)
   expect(coverage(compareWorld(rows, rows)).changed).toBe(0)
   await expect(evaluateWorld(theories, archive, 421)).rejects.toThrow(/horizon/)
   expect(() => policyFor('unregistered')).toThrow(/Missing/)

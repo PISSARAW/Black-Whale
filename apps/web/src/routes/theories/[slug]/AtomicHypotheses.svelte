@@ -64,8 +64,8 @@
   </p>
   <p>
     {fr
-      ? 'Le World Model teste la condition indiquée, à partir des positions et des horaires depuis le départ. Un lieu commun ne prouve ni rencontre ni action. Une condition exclue laisse ouvertes les autres versions.'
-      : 'The World Model checks the stated condition using positions and times since departure. A shared place proves neither interaction nor action. An excluded condition leaves other variants open.'}
+      ? 'Le World Model teste la condition indiquée, à partir des positions, des horaires et des faits documentés dans le manga. Un lieu commun ne prouve ni rencontre ni action. Une condition exclue laisse ouvertes les autres versions.'
+      : 'The World Model checks the stated condition using positions, times and documented manga facts. A shared place proves neither interaction nor action. An excluded condition leaves other variants open.'}
   </p>
   <ol>
     {#each points as point (point.id)}
@@ -176,14 +176,24 @@
                   >Ch. {ref.chapter}</a
                 ></small
               >
+            {:else if result.measurement}<small
+                ><a href={chapterHref('/chapters/' + ref.chapter)}>Ch. {ref.chapter}</a></small
+              >
             {:else}<small>Ch. {ref.chapter} {ref.clock}</small>{/if}
           {/each}
           {#if result.measurement && result.status === 'unknown'}
-            <small
-              >{fr ? 'Mesures manquantes ou incompatibles' : 'Missing or conflicting inputs'} · {result
-                .measurement.missing.length + result.measurement.conflicts.length}</small
-            >
-          {/if}
+            {#if !result.measurement.applicable && !result.measurement.missing.length && !result.measurement.conflicts.length}
+              <small
+                >{fr
+                  ? 'Conditions du scénario non réunies'
+                  : 'Scenario prerequisites not met'}</small
+              >
+            {:else}
+              <small
+                >{fr ? 'Données manquantes ou incompatibles' : 'Missing or conflicting inputs'} · {result
+                  .measurement.missing.length + result.measurement.conflicts.length}</small
+              >
+            {/if}{/if}
           {#if result.seconds !== undefined}
             <small
               >{fr ? 'Temps disponible au maximum' : 'Maximum available time'} · {result.seconds} s. {result.status ===

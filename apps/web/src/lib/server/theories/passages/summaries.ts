@@ -5,16 +5,94 @@ export const summaries: PassageSet = {
     video: 'DuVv9ya4wjY',
     points: [
       {
+        startSeconds: 790,
+        hypothesisId: 'claim',
+        stance: 'alternative',
+        premise: {
+          fr: 'La vidéo rapproche l’apparence de Yuri de celle de la poupée.',
+          en: 'The video notes a resemblance between Yuri and the doll.',
+        },
+        reasoning: {
+          fr: 'Ce détail fait de Yuri une candidate sans établir qui donne les ordres.',
+          en: 'This makes Yuri a candidate but does not identify who gives the orders.',
+        },
+      },
+      {
+        startSeconds: 1005,
+        hypothesisId: 'claim',
+        stance: 'alternative',
+        premise: {
+          fr: 'Satobi pourrait avoir intérêt à affaiblir les camps rivaux de Duazul.',
+          en: 'Satobi might benefit from weakening Duazul’s rivals.',
+        },
+        reasoning: {
+          fr: 'La vidéo examine ce mobile avant de privilégier la piste des servantes.',
+          en: 'The video considers this motive before favoring the maids.',
+        },
+      },
+      {
         startSeconds: 1124,
         hypothesisId: 'claim',
         stance: 'support',
         premise: {
-          fr: 'Après l’examen des attaques, la vidéo passe en revue les suspects encore en lice.',
-          en: 'After reviewing the attacks, the video compares the remaining suspects.',
+          fr: 'La vidéo distingue la personne qui agit dans la chambre 1014 du groupe qui partage la capacité.',
+          en: 'The video distinguishes the operator in room 1014 from the group sharing the ability.',
         },
         reasoning: {
-          fr: 'La piste retenue implique plusieurs servantes, dont Shimanu. Le rôle précis de chacune reste à établir.',
-          en: 'The proposed explanation implicates several maids, including Shimanu. Their individual roles remain unclear.',
+          fr: 'Shimanu dirigerait la poupée sur place et les autres servantes auraient accès au même pouvoir.',
+          en: 'Shimanu would direct the doll there while other maids would have access to the same ability.',
+        },
+      },
+      {
+        startSeconds: 1202,
+        hypothesisId: 'claim',
+        stance: 'support',
+        premise: {
+          fr: 'Shimanu prend des initiatives pour protéger Oito et Woble.',
+          en: 'Shimanu takes the initiative to protect Oito and Woble.',
+        },
+        reasoning: {
+          fr: 'La chaîne y voit un mobile pour éliminer les espions présents dans la chambre.',
+          en: 'The channel sees a motive to eliminate spies in the room.',
+        },
+      },
+      {
+        startSeconds: 1408,
+        hypothesisId: 'claim',
+        stance: 'support',
+        premise: {
+          fr: 'Les servantes sont nombreuses et la cour attend leur silence.',
+          en: 'The maids are numerous and the court expects them to remain silent.',
+        },
+        reasoning: {
+          fr: 'Le nom Silent Majority pourrait désigner ce groupe. Cet indice repose sur une lecture du nom.',
+          en: 'The name Silent Majority could refer to that group. This clue depends on interpreting the name.',
+        },
+      },
+      {
+        startSeconds: 1607,
+        hypothesisId: 'claim',
+        stance: 'objection',
+        premise: {
+          fr: 'La chaîne de Kurapika ne détecte aucun mensonge de Shimanu.',
+          en: 'Kurapika’s chain detects no lie from Shimanu.',
+        },
+        reasoning: {
+          fr: 'Selon la vidéo, ignorer le mot Nen resterait compatible avec un usage inconscient de l’aura.',
+          en: 'The video argues that someone unfamiliar with the term Nen could still use aura unconsciously.',
+        },
+      },
+      {
+        startSeconds: 1719,
+        hypothesisId: 'claim',
+        stance: 'support',
+        premise: {
+          fr: 'La vidéo rapproche le sous-titre du pouvoir du manga Ils étaient onze.',
+          en: 'The video connects the ability’s subtitle to the manga They Were Eleven.',
+        },
+        reasoning: {
+          fr: 'Un test de sincérité contourné dans cette histoire invite à reconsidérer l’interrogatoire de Shimanu. Le parallèle ne prouve pas sa culpabilité.',
+          en: 'A deception test in that story invites a second look at Shimanu’s questioning. The parallel does not prove her guilt.',
         },
       },
     ],

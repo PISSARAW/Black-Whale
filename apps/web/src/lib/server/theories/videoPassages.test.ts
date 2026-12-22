@@ -82,6 +82,6 @@ it('separates three supplied accounts from direct caption readings', () => {
       return previous
     })
   })
-  expect(times).toHaveLength(21)
+  expect(times).toHaveLength(27)
   expect(times).toEqual(expect.arrayContaining([25, 491, 79, 621, 1124]))
 })

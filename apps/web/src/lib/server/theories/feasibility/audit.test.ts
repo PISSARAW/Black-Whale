@@ -12,16 +12,17 @@ it('accounts for every atomic test and isolates the indirect effect of spatial e
   const audit = compareWorld(rows, [])
   expect(rows).toHaveLength(352)
   expect([...audit.keys()].sort()).toEqual(Object.keys(plans).sort())
-  expect(coverage(audit)).toEqual({ test: 99, gap: 72, outside: 181, changed: 0, affected: 3 })
+  expect(coverage(audit)).toEqual({ test: 171, gap: 68, outside: 181, changed: 0, affected: 3 })
   expect(rows.filter((r) => r.score === null || r.neutral === null)).toEqual([])
   expect(
     rows.filter((r) => r.scope === 'test' && r.feasibility.status === 'compatible'),
-  ).toHaveLength(49)
+  ).toHaveLength(52)
   expect(rows.filter((r) => r.scope === 'test' && r.feasibility.status === 'unknown')).toHaveLength(
-    48,
+    116,
   )
   expect(audit.get('bw-035-1-claim-trigger')).toMatchObject({
-    scope: 'gap',
+    scope: 'test',
+    kind: 'measurement',
     impact: -7,
     ceiling: 'bw-035-1-claim-access',
   })

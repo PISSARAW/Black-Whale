@@ -105,8 +105,9 @@
   {#if review.world}
     <p>
       World Model · {review.world.test}
-      {fr ? 'tests directs' : 'direct tests'} · {review.world.gap}
-      {fr ? 'données insuffisantes' : 'insufficient data'} · {review.world.outside}
+      {fr ? 'tests exécutés' : 'tests run'} · {review.world.gap}
+      {fr ? 'des 72 nouveaux tests en attente' : 'of 72 new checks pending'} · {review.world
+        .outside}
       {fr ? 'hors périmètre' : 'outside scope'} · {review.world.changed}
       {fr ? 'réévaluations modifiées' : 'changed assessments'} · {review.world.affected}
       {fr ? 'notes influencées' : 'scores affected'}
@@ -144,6 +145,13 @@
                 {@const check = atom.world.feasibility}
                 <p>
                   World Model · {worldLabels[check.status]} · {check.label[$locale]}
+                  {#if check.measurement}
+                    {#each check.anchors as ref (ref.eventId)}
+                      {#if ref.eventId}<a href={$link('/events/' + encodeURIComponent(ref.eventId))}
+                          >Ch. {ref.chapter}</a
+                        >{/if}
+                    {/each}
+                  {/if}
                   {#if atom.world.impact}
                     · {fr ? 'Effet sur la note' : 'Score impact'}
                     {atom.world.impact > 0 ? '+' : ''}{atom.world.impact}

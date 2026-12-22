@@ -287,7 +287,7 @@ export const laterCases = {
     },
   },
   cycle: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -296,7 +296,7 @@ export const laterCases = {
     },
   },
   contaminated: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {

@@ -65,7 +65,7 @@ export const scopeAndEarlyCases = {
     },
   },
   future: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -74,7 +74,7 @@ export const scopeAndEarlyCases = {
     },
   },
   range: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -83,7 +83,7 @@ export const scopeAndEarlyCases = {
     },
   },
   message: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -92,7 +92,7 @@ export const scopeAndEarlyCases = {
     },
   },
   blind: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -101,7 +101,7 @@ export const scopeAndEarlyCases = {
     },
   },
   swap: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -110,7 +110,7 @@ export const scopeAndEarlyCases = {
     },
   },
   crib: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -119,7 +119,7 @@ export const scopeAndEarlyCases = {
     },
   },
   network: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -128,7 +128,7 @@ export const scopeAndEarlyCases = {
     },
   },
   hull: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -137,7 +137,7 @@ export const scopeAndEarlyCases = {
     },
   },
   casualty: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -146,7 +146,7 @@ export const scopeAndEarlyCases = {
     },
   },
   search: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -155,7 +155,7 @@ export const scopeAndEarlyCases = {
     },
   },
   sync: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -164,7 +164,7 @@ export const scopeAndEarlyCases = {
     },
   },
   exits: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -173,7 +173,7 @@ export const scopeAndEarlyCases = {
     },
   },
   retreat: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -182,7 +182,7 @@ export const scopeAndEarlyCases = {
     },
   },
   jail: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -191,7 +191,7 @@ export const scopeAndEarlyCases = {
     },
   },
   barrier: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -278,7 +278,7 @@ export const scopeAndEarlyCases = {
     },
   },
   bites: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {

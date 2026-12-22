@@ -19,6 +19,7 @@ export function difference(previous: Result | undefined, now: Result) {
   if (!previous) return false
   return (
     previous.status !== now.status ||
+    JSON.stringify(previous.measurement) !== JSON.stringify(now.measurement) ||
     previous.seconds !== now.seconds ||
     previous.encounter?.eventId !== now.encounter?.eventId ||
     JSON.stringify(previous.anchors) !== JSON.stringify(now.anchors)
@@ -109,6 +110,7 @@ export function coverage(audit: WorldAudit) {
   const total = { test: 0, gap: 0, outside: 0, changed: 0, affected: 0 }
   for (const row of audit.values()) {
     total[row.scope]++
+    if (row.kind === 'measurement' && row.feasibility.status === 'unknown') total.gap++
     if (row.changed) total.changed++
     if (row.impact) total.affected++
   }

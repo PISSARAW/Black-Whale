@@ -170,8 +170,20 @@
           <strong>World Model · {outcomes[result.status][lang]}</strong>
           <p>{result.label[lang]}</p>
           {#each result.anchors as ref, index (index)}
-            <small>Ch. {ref.chapter} {ref.clock}</small>
+            {#if ref.eventId}
+              <small
+                ><a href={chapterHref('/events/' + encodeURIComponent(ref.eventId))}
+                  >Ch. {ref.chapter}</a
+                ></small
+              >
+            {:else}<small>Ch. {ref.chapter} {ref.clock}</small>{/if}
           {/each}
+          {#if result.measurement && result.status === 'unknown'}
+            <small
+              >{fr ? 'Mesures manquantes ou incompatibles' : 'Missing or conflicting inputs'} · {result
+                .measurement.missing.length + result.measurement.conflicts.length}</small
+            >
+          {/if}
           {#if result.seconds !== undefined}
             <small
               >{fr ? 'Temps disponible au maximum' : 'Maximum available time'} · {result.seconds} s. {result.status ===

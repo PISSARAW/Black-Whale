@@ -150,7 +150,7 @@ it('scores exact sourced room access once, without inferring a duel from presenc
   expect(checks.get('bw-103-1-claim-kill')).toMatchObject({ effect: 'watch', impact: 0 })
   const death = checks.get('bw-080-1-claim-death')!
   expect(death.observations.map((o) => o.key)).toEqual(['room-422'])
-  expect(death).toMatchObject({ scope: 'gap', impact: 0 })
+  expect(death).toMatchObject({ scope: 'test', kind: 'measurement', impact: 0 })
   const points = archive.series['bw-089']
   const access = 'bw-089-1-claim-access'
   const ratings = points.at(-1)!.assessment.credibility!.ratings

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import AtomicValidation from './AtomicValidation.svelte'
   import { link, locale } from '$lib/i18n'
   import type { PageData } from './$types'
   import '../community.css'
@@ -209,6 +210,7 @@
       {/each}
     </details>
   {/if}
+  {#if data.atoms}<AtomicValidation audit={data.atoms} />{/if}
   <h2>{fr ? 'Registre complet des prévisions' : 'Full forecast ledger'}</h2>
   <p>
     {fr

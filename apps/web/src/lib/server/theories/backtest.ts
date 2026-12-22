@@ -141,7 +141,7 @@ function evaluate(rows: Case[], mode: 'first' | 'frozen') {
   return { ...metrics(results), results }
 }
 
-function casesAt(rows: Theory[], scope: Scope) {
+export function casesAt(rows: Theory[], scope: Scope) {
   if (scope.chapter > scope.archive.through) throw new Error('Theory history is stale')
   return rows.flatMap((row) => versions(row, scope))
 }

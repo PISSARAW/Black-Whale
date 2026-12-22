@@ -5,6 +5,7 @@ import { theoryArchive } from '$lib/server/theories/archive'
 import { theories } from '$lib/server/theories/catalog'
 import { backtest } from '$lib/server/theories/backtest'
 import { historicalAt } from '$lib/server/theories/historical'
+import { prospectiveAt } from '$lib/server/theories/prospective'
 import { locks } from '$lib/server/theories/forecasts'
 
 export const load = (async ({ url, cookies, setHeaders }) => {
@@ -20,6 +21,7 @@ export const load = (async ({ url, cookies, setHeaders }) => {
   return {
     chapter,
     max,
+    prospective: prospectiveAt(theories, { chapter, archive, locks }),
     historical: historicalAt(chapter),
     ...backtest(theories, { chapter, archive, locks }),
   }

@@ -1,9 +1,13 @@
+import { timing } from './historical/pacing'
+import { early } from './historical/early'
+import { late } from './historical/late'
 import { calibrate, metrics } from './backtest'
 import { isolatedScore } from './credibility'
 
 const label = (fr: string, en: string) => ({ fr, en })
 type Text = ReturnType<typeof label>
-type Case = {
+export type HistoricalCase = {
+  kind?: 'story' | 'pacing'
   source: string
   date: string
   chapter: number
@@ -17,7 +21,7 @@ type Case = {
 
 // Date of the discussion, not a certified timestamp of the last edit.
 // One falsifiable proposition per reveal. Never use these rows to issue locks.
-const cases: Case[] = [
+const cases: HistoricalCase[] = [
   {
     source: '9phjvn/comment/e81ysyz',
     date: '2018-10-19',
@@ -157,16 +161,54 @@ const cases: Case[] = [
   },
 ]
 
-export function historicalAt(chapter: number) {
-  const visible = cases
-    .filter((row) => row.resolved <= chapter)
-    .map((row) => ({ ...row, score: isolatedScore(...row.profile) }))
-  const results = visible.map((row) => {
-    const prior = visible
-      .filter((other) => other.resolved < row.chapter)
-      .map((other) => ({ ...other, adjusted: other.score }))
+const corpus = [...cases, ...early, ...late, ...timing].sort((a, b) => a.chapter - b.chapter)
+type Scored = HistoricalCase & { score: number }
+
+// Sensitivity check: first prediction by reading chapter, then stable source
+// order for ties. Never choose by outcome, error or popularity.
+function firstPerChapter(rows: Scored[]) {
+  const seen = new Set<number>()
+  return rows.filter((row) => {
+    if (seen.has(row.resolved)) return false
+    seen.add(row.resolved)
+    return true
+  })
+}
+
+function replay(rows: Scored[], training = rows) {
+  return rows.map((row) => {
+    const past = training.filter(
+      (other) => other.resolved < row.chapter && other.score === row.score,
+    )
+    const prior = firstPerChapter(past).map((other) => ({ ...other, adjusted: other.score }))
     return { ...row, ...calibrate(row.score, prior) }
   })
-  const trained = results.filter((row) => row.training > 0)
-  return { ...metrics(results), results, trained: metrics(trained) }
+}
+
+function scoredAt(rows: HistoricalCase[], chapter: number) {
+  return rows
+    .filter((row) => row.resolved <= chapter)
+    .map((row) => ({ ...row, score: isolatedScore(...row.profile) }))
+}
+
+export function historicalAt(chapter: number) {
+  const visible = scoredAt(corpus, chapter)
+  const story = visible.filter((row) => row.kind !== 'pacing')
+  const results = replay(story)
+  const pacing = replay(visible.filter((row) => row.kind === 'pacing'))
+  const balanced = replay(firstPerChapter(story))
+  return {
+    ...metrics(results),
+    results,
+    trained: metrics(results.filter((row) => row.training > 0)),
+    balanced: metrics(balanced),
+    pacing: { ...metrics(pacing), results: pacing },
+    original: metrics(replay(scoredAt(cases, chapter))),
+    later: metrics(
+      replay(
+        story.filter((row) => row.chapter >= 391),
+        story.filter((row) => row.resolved < 391),
+      ),
+    ),
+  }
 }

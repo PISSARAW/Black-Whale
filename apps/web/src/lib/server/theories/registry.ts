@@ -1,3 +1,4 @@
+import { validSourceArguments, type SourceArgument } from './sourceArguments'
 import { discussionFor } from './xDiscussion'
 import { accountsFor } from '../community/identity'
 import { foldSearch } from '../../search/text'
@@ -22,6 +23,7 @@ export interface Revision {
   title: Copy
   summary: Copy
   sources: Source[]
+  sourceArguments?: SourceArgument[]
   hypotheses: { id: string; claim: Copy; test: Copy; actors: string[] }[]
 }
 
@@ -69,6 +71,7 @@ function validRevision(row: Revision) {
   if (!sources.length || !sources.every(validSource)) return false
   if (!complete(row.title) || !complete(row.summary)) return false
   if (!hypotheses.length || !unique(hypotheses.map((h) => h.id))) return false
+  if (!validSourceArguments(row)) return false
   return hypotheses.every(
     (h) =>
       complete(h.claim) &&

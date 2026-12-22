@@ -1,0 +1,1148 @@
+{
+  "kurapika voluntarily leaves the eyes within reach to protect woble": {
+    "eyesStillAccessible": true,
+    "kurapikaDepartureVoluntary": true,
+    "departureGoal": "Woble"
+  },
+  "morena leads a ritual separate from the succession contest": {
+    "secondaryRitualLeader": "Morena",
+    "secondaryRitualRulesDistinct": true
+  },
+  "morena's separate ritual binds the prince": {
+    "secondaryRitualLeader": "Morena",
+    "secondaryRitualPrinceBound": true
+  },
+  "aura remains on momoze's body after death": {
+    "momozeVitalState": "dead",
+    "momozeResidualAuraPresent": true
+  },
+  "aura flows out of momoze's coffin": {
+    "coffinAuraDirection": "out"
+  },
+  "beyond issued instructions for his own capture before surrendering": {
+    "captureInstructionsBeforeSurrender": true
+  },
+  "beyond's curse activates during his captivity": {
+    "curseActivatedInCustody": true
+  },
+  "chrollo refuses an offer of help": {
+    "chrolloHelpOffered": true,
+    "chrolloHelpResponse": "refused"
+  },
+  "chrollo accepts an offer of help": {
+    "chrolloHelpOffered": true,
+    "chrolloHelpResponse": "accepted"
+  },
+  "the spiders appoint a successor under their leader's death protocol": {
+    "leaderDeathProtocol": "succession"
+  },
+  "the troupe adopted its succession rule in response to its losses": {
+    "protocolMotive": "losses"
+  },
+  "marione removes her disguise": {
+    "marioneAppearanceSource": "disguise"
+  },
+  "sarasa's abductors supplied tserriednich's collection": {
+    "collectionSupplierNetwork": "SarasaAbductors"
+  },
+  "sarasa's abductors sold the scarlet eyes": {
+    "eyesSupplierNetwork": "SarasaAbductors"
+  },
+  "tserriednich commissioned the crimes": {
+    "crimeCommissioner": "Tserriednich"
+  },
+  "the tie pattern is exclusive to the maids": {
+    "tieWearerRole": "maid",
+    "staffPatternExclusive": true
+  },
+  "hisoka is the decisive opponent of the voyage after the fight with the spiders": {
+    "voyageDecisiveOpponent": "Hisoka",
+    "beyondSpiderFight": true
+  },
+  "the second soul takes priority": {
+    "prioritySoul": "second"
+  },
+  "the first soul takes priority": {
+    "prioritySoul": "first"
+  },
+  "a guard occupies luzurus's body": {
+    "luzurusOccupantRole": "guard"
+  },
+  "the ritual consumes the aura of the sacrificed passengers": {
+    "passengerAuraDestination": "ritual",
+    "passengerSacrifice": true
+  },
+  "tubeppa's partner selects the resulting compound": {
+    "productVariesWithPartner": true
+  },
+  "tubeppa's refusal triggers manipulation": {
+    "tubeppaRefused": true,
+    "refusalAuraEffect": "manipulation"
+  },
+  "tyson's beast punishes a reader for refusing the group order as a first offence": {
+    "tysonReader": true,
+    "tysonFirstOffence": "groupRefusal",
+    "tysonPenalty": true
+  },
+  "tyson's beast affects a nonreader": {
+    "tysonNonreaderExposed": true
+  },
+  "tyson's beast affects only readers": {
+    "tysonReaderAttachment": true,
+    "tysonNonreaderExposed": false
+  },
+  "camilla dies from a curse": {
+    "camillaDeathCause": "curse",
+    "curseDeathVictim": "Camilla"
+  },
+  "camilla's cat appears after her death by curse": {
+    "camillaDeathCause": "curse",
+    "catAppears": true
+  },
+  "the curse leaves its victim alive but incapacitated": {
+    "curseResolved": true,
+    "curseVictimAlive": true,
+    "curseVictimIncapacitated": true
+  },
+  "tserriednich's aura attack ends the illusion": {
+    "visionUser": "Tserriednich",
+    "attackAuraReleased": true,
+    "illusionPersistsAfterAttack": false
+  },
+  "tserriednich's illusion persists through his aura attack": {
+    "visionUser": "Tserriednich",
+    "attackAuraReleased": true,
+    "illusionPersistsAfterAttack": true
+  },
+  "togashi identifies the omens as deliberate misdirection": {
+    "omenAuthorPurpose": "misdirection"
+  },
+  "the arrow's soul pool locks at impact": {
+    "soulPoolLockedAt": "impact"
+  },
+  "the arrow's soul pool locks at release": {
+    "soulPoolLockedAt": "release"
+  },
+  "tserriednich dies despite active protection": {
+    "princeProtectionActive": true,
+    "princeDeathPrevented": false,
+    "princeRealBodyDeath": true
+  },
+  "tserriednich's real body returns to life after death": {
+    "princeRealBodyDeath": true,
+    "princeRealBodyRecovered": true,
+    "princeDeathPrevented": false
+  },
+  "the mistaken death improves the prince's succession prospects while he remains eligible": {
+    "mistakenDeath": true,
+    "stillEligible": true,
+    "successionGainFromMistake": true
+  },
+  "the maids receive their power upon appointment": {
+    "maidPowerAtAppointment": true
+  },
+  "the maid loses all memory of the witnessed use": {
+    "maidWitnessedUse": true,
+    "maidRecallAfterUse": false
+  },
+  "the beast acquires the vanished liar's power": {
+    "liarDisappeared": true,
+    "acquiredPowerSource": "liar"
+  },
+  "the second creature originates from the interviewee": {
+    "secondCreatureSource": "interviewee"
+  },
+  "sheila warns the troupe about the kurta village": {
+    "villageWarningSender": "Sheila"
+  },
+  "kakin holds a carnival in the kurta village during the massacre": {
+    "kurtaFestivalSponsor": "Kakin",
+    "kurtaFestivalType": "Carnival"
+  },
+  "the phantom troupe killed no kurta": {
+    "troupeKurtaKillCount": 0
+  },
+  "hashito alone shares the snake's lip pattern": {
+    "snakeLipsMatch": "Hashito",
+    "lipsUniqueToGuard": true
+  },
+  "beyond arranged tserriednich's royal registration": {
+    "fourthRegistrationSponsor": "Beyond"
+  },
+  "hisoka bears a curse mark under his tongue": {
+    "hisokaTongueMark": "curse"
+  },
+  "hisoka's death at the arena triggers a curse independent of his resuscitation": {
+    "arenaDeathTrigger": "curse",
+    "independentOfMassage": true
+  },
+  "the empty slot blocks the coronation": {
+    "inactiveSlot": true,
+    "coronationBlockedByAbsence": true
+  },
+  "the coronation proceeds despite the empty slot": {
+    "inactiveSlot": true,
+    "coronationBlockedByAbsence": false
+  },
+  "camilla revives despite her killer dying before retaliation": {
+    "killerDeadBeforeCat": true,
+    "camillaRevived": true
+  },
+  "oito met beyond before the voyage": {
+    "oitoContactBeforeVoyage": "Beyond"
+  },
+  "cleapatro and fugetsu share exactly one parent": {
+    "cleapatroSharedParentsWithFugetsu": 1
+  },
+  "beyond recruited oito's family before her marriage": {
+    "oitoFamilyHandler": "Beyond",
+    "contactBeforeMarriage": true
+  },
+  "chrollo uses love dial to find a security specialist": {
+    "loveDialCriterion": "security"
+  },
+  "oito enters the seed urn ritual": {
+    "oitoUrnParticipant": true
+  },
+  "oito did not enter the seed urn ritual": {
+    "oitoUrnParticipant": false
+  },
+  "the king acts against his own interests on beyond's orders": {
+    "royalOrderSource": "Beyond",
+    "royalComplianceAgainstInterest": true
+  },
+  "the throne alone can authorize the expedition": {
+    "travelAuthority": "throne",
+    "internationalVetoBinding": false
+  },
+  "the international veto remains binding on kakin": {
+    "internationalVetoBinding": true
+  },
+  "tserriednich repeatedly selects promising youths for his collection": {
+    "collectionSelection": "youthPotential",
+    "repeatedSelection": true
+  },
+  "the troupe tracked sheila's phone before the raid": {
+    "villageTracker": "SheilaPhone",
+    "trackerUser": "Troupe",
+    "trackingBeforeRaid": true
+  },
+  "sheila returned for the head after the killers left": {
+    "sheilaReturnPurpose": "head",
+    "killersGoneBeforeReturn": true
+  },
+  "sheila handed pairo to the mafia": {
+    "pairoTransferSender": "Sheila",
+    "pairoTransferRecipient": "mafia"
+  },
+  "sheila infiltrated the hei-ly": {
+    "heiLyInfiltrator": "Sheila"
+  },
+  "theta loses her human form after being marked": {
+    "thetaMarked": true,
+    "thetaStatusAfterPenalty": "nonhuman"
+  },
+  "machi retrieves the antennas with her thread": {
+    "antennaRemovalThreadOwner": "Machi"
+  },
+  "the regalia require the leader's life": {
+    "regaliaPrice": "leaderLife"
+  },
+  "chrollo chooses his own survival over saving his companions": {
+    "chrolloChoice": "self",
+    "companionsCouldBeSaved": true
+  },
+  "kurapika and chrollo agree to target tserriednich": {
+    "kurapikaChrolloCommonTarget": "Tserriednich"
+  },
+  "at level 100 a new carrier can start a group": {
+    "contagionLevel": 100,
+    "newCarrierCanFoundGroup": true
+  },
+  "killing alone awakens nen without exposure to a carrier": {
+    "unexposedKillerAwakens": true,
+    "killAloneSufficient": true
+  },
+  "the beast misses a lie tserriednich believes": {
+    "acceptedAnswerFalse": true,
+    "beastDetectsAcceptedLie": false
+  },
+  "the beast punishes a truthful answer tserriednich doubts": {
+    "doubtedAnswerTrue": true,
+    "beastPunishesDoubt": true
+  },
+  "hisoka spares the exposed chrollo to kill him last while other spiders live": {
+    "chrolloExposed": true,
+    "otherSpidersAlive": true,
+    "hisokaDelaysForLast": true
+  },
+  "hisoka sends chrollo proof of each attack to make him witness the losses": {
+    "attackProofRecipient": "Chrollo",
+    "hisokaPurpose": "witness"
+  },
+  "illumi delays to keep hisoka close": {
+    "illumiDelayReason": "keepHisokaClose"
+  },
+  "borksen modifies another user's active ability": {
+    "borksenEditTarget": "activeThirdPartyPower"
+  },
+  "the revised rules admit a previously ineligible recruit": {
+    "recruitAdmitted": true,
+    "oldRestrictionViolated": true,
+    "restrictionChanged": true
+  },
+  "the toys move independently as a nen beast": {
+    "toyAutonomous": true,
+    "toyNature": "NenBeast"
+  },
+  "the father's posthumous aura powers the doll": {
+    "dollAuraSource": "father",
+    "fatherDead": true
+  },
+  "the rivals give marayam low priority": {
+    "rivalPriorityForMarayam": "low"
+  },
+  "borksen returns the borrowed ability to the recruit": {
+    "borksenUsesRecruitPower": true,
+    "recruitPowerReturned": true
+  },
+  "a new carrier inherits the change without borrowing": {
+    "newCarrierInheritsChange": true,
+    "newCarrierBorrowed": false
+  },
+  "borksen involuntarily broadcasts a secret thought": {
+    "borksenSecretRevealed": true,
+    "disclosureVoluntary": false,
+    "disclosureChannel": "thought"
+  },
+  "nasubi embodies a royal treasure": {
+    "regaliaEmbodiment": "Nasubi"
+  },
+  "chrollo records nasubi's nen in skill hunter": {
+    "skillHunterEntry": "NasubiNen"
+  },
+  "the urn recognizes chrollo after the theft": {
+    "theftComplete": true,
+    "urnRecognizesChrollo": true
+  },
+  "the same attack fails against chrollo before coronation and succeeds afterwards": {
+    "attackRepeated": true,
+    "chrolloProtectedBeforeCoronation": true,
+    "chrolloProtectedAfterCoronation": false
+  },
+  "stealing camilla's cat requires a skill hunter upgrade": {
+    "catTheftRequiresUpgrade": true
+  },
+  "chrollo makes an unintended mistake": {
+    "deviationIntentional": false
+  },
+  "hisoka sets the casino trap": {
+    "trapCreator": "Hisoka"
+  },
+  "the contract requires fugetsu's protection": {
+    "fugetsuProtectionRequired": true
+  },
+  "benjamin deduces the swap from the mark on his palm": {
+    "benjaminSwapClue": "palm"
+  },
+  "longhi knows the exact target of her curse": {
+    "longhiKnowsCurseTarget": true
+  },
+  "moonlight act enforces an undisclosed term": {
+    "moonlightUndisclosedTermBinding": true
+  },
+  "moonlight act requires explicit terms": {
+    "moonlightUndisclosedTermBinding": false
+  },
+  "morena kills the former hei-ly boss": {
+    "predecessorKiller": "Morena"
+  },
+  "the operator reacts to a stimulus only the doll sees": {
+    "stimulusOnlyDollSees": true,
+    "userRespondsToStimulus": true
+  },
+  "the beast compels kaiser to isolate melody": {
+    "melodyIsolationCause": "beastCompulsion"
+  },
+  "sarasa's abductor belongs to the prince's mafia": {
+    "sarasaAbductorAffiliation": "princeMafia"
+  },
+  "chrollo impersonates hisoka during the encounter": {
+    "chrolloMaskAvailableAtEncounter": true,
+    "maskTarget": "Hisoka"
+  },
+  "beyond contracted zobae during the expedition": {
+    "beyondReturnDiagnosis": "Zobae"
+  },
+  "interrupting beyond's nen causes him to lose his personality": {
+    "beyondNenInterrupted": true,
+    "beyondPersonalityRetained": false,
+    "lossCausedByInterruption": true
+  },
+  "zobae slows beyond's aging": {
+    "agingCause": "Zobae"
+  },
+  "beyond brought back the chimera ants": {
+    "antImporter": "Beyond"
+  },
+  "pariston coordinated the chimera ant crisis with beyond before the outbreak": {
+    "antCrisisCoordinator": "Pariston",
+    "antCrisisPartner": "Beyond",
+    "coordinationBeforeSpread": true
+  },
+  "the chimera ant plan targeted isaac netero": {
+    "antPlanTarget": "Isaac"
+  },
+  "beyond and nasubi planned the revolution together before the regime change": {
+    "revolutionPlanners": "BeyondAndNasubi",
+    "agreementBeforeChange": true
+  },
+  "the name change released kakin from its treaties": {
+    "kakinTreatiesReleased": true,
+    "releaseGround": "nameChange"
+  },
+  "beyond helped nasubi win the previous succession contest": {
+    "nasubiSuccessionHelper": "Beyond"
+  },
+  "nasubi promised reform in exchange for aid before his coronation": {
+    "reformPromisor": "Nasubi",
+    "reformInExchangeForAid": true,
+    "promiseBeforeCoronation": true
+  },
+  "isaac imposed the ban as a challenge": {
+    "isaacBanPurpose": "challenge"
+  },
+  "beyond sought an opponent for isaac after the ban": {
+    "beyondFighterSearchFor": "Isaac",
+    "searchAfterBan": true
+  },
+  "beyond sponsored pariston's appointment": {
+    "paristonNominationSponsor": "Beyond"
+  },
+  "pariston coordinated the diversion to buy beyond time": {
+    "paristonDelayBeneficiary": "Beyond",
+    "coordinatedDiversion": true
+  },
+  "beyond proposed the ship as the venue": {
+    "shipVenueProposer": "Beyond"
+  },
+  "beyond targeted the troupe in his announcement": {
+    "announcementIntendedAudience": "Troupe"
+  },
+  "the announcement prompted the spiders to board": {
+    "spiderBoardingReason": "announcement"
+  },
+  "the displayed head belongs to pairo": {
+    "displayedHeadIdentity": "Pairo"
+  },
+  "tserriednich commissioned the kurta raid": {
+    "kurtaOrderCommissioner": "Tserriednich"
+  },
+  "the manga ends with the crossing": {
+    "mangaLastArc": "crossing"
+  },
+  "the association's founding charter names finding don as its goal": {
+    "hunterCharterGoal": "findDon"
+  },
+  "don's book inspired the first expedition": {
+    "firstExpeditionInspiration": "DonBook"
+  },
+  "nen was developed for survival on the dark continent": {
+    "nenOriginalPurpose": "continentSurvival"
+  },
+  "nen was kept secret to deter travel": {
+    "nenSecrecyMotive": "deterTravel"
+  },
+  "isaac's death lifts beyond's ban": {
+    "beyondBanEnd": "IsaacDeath"
+  },
+  "pariston arranged the queen's arrival": {
+    "queenArrivalOrganizer": "Pariston"
+  },
+  "pariston blocked morel and knov's request for reinforcements": {
+    "reinforcementBlocker": "Pariston",
+    "reinforcementRequest": "MorelAndKnov"
+  },
+  "pariston ordered isaac's death before the duel": {
+    "paristonDesiredOutcome": "IsaacDeath",
+    "instructionBeforeDuel": true
+  },
+  "sheila's book contains a tracker": {
+    "giftBookDevice": "tracker"
+  },
+  "sheila disclosed the village coordinates": {
+    "villageCoordinatesSender": "Sheila"
+  },
+  "pariston sent sheila before the trip": {
+    "sheilaAssignmentIssuer": "Pariston",
+    "assignmentBeforeTrip": true
+  },
+  "sheila and pariston are the same person": {
+    "sheilaIdentity": "Pariston",
+    "paristonIdentity": "Pariston"
+  },
+  "sheila and pariston are distinct people": {
+    "sheilaIdentity": "Sheila",
+    "paristonIdentity": "Pariston"
+  },
+  "the kurta originated on the dark continent": {
+    "kurtaOrigin": "DarkContinent"
+  },
+  "the gatekeepers recognize the kurta's right of access": {
+    "gatekeepersRecognizeKurtaAccess": true
+  },
+  "the feud between meteor city and the kurta predates chrollo": {
+    "meteorKurtaConflict": true,
+    "feudBeforeChrollo": true
+  },
+  "chrollo attacked the kurta to avenge the feud": {
+    "kurtaRaidMotive": "feudRevenge"
+  },
+  "pariston ordered the troupe to attack the kurta before the raid": {
+    "kurtaRaidCommander": "Pariston",
+    "ordersBeforeRaid": true
+  },
+  "the attackers received orders to spare kurapika before departure": {
+    "kurapikaSpareOrder": true,
+    "orderBeforeDeparture": true
+  },
+  "pariston steered kurapika toward the hunters before his quest for revenge": {
+    "kurapikaCareerInfluencer": "Pariston",
+    "interventionBeforeRevenge": true
+  },
+  "kurapika met pariston before the election": {
+    "kurapikaParistonMetByElection": true
+  },
+  "kurapika first met pariston after the election": {
+    "kurapikaParistonMetByElection": false
+  },
+  "sheila contacted the troupe independently of pariston about sarasa": {
+    "sheilaTroupeSubject": "Sarasa",
+    "contactIndependentOfPariston": true
+  },
+  "kikyo left feitan in meteor city": {
+    "meteorCitySeparationParent": "Kikyo"
+  },
+  "silva left feitan in meteor city": {
+    "meteorCitySeparationParent": "Silva"
+  },
+  "kalluto identifies feitan as his missing brother": {
+    "kallutoMissingBrother": "Feitan"
+  },
+  "kalluto joined the troupe to retrieve his brother": {
+    "kallutoJoiningMotive": "retrieveBrother"
+  },
+  "the 2005 draft names feitan as the brother": {
+    "draft2005Brother": "Feitan"
+  },
+  "beyond surrenders to the zodiacs": {
+    "prisoner": "Beyond"
+  },
+  "the zodiacs learn about the five threats before beyond voluntarily places himself in their custody": {
+    "prisoner": "Beyond"
+  },
+  "tserriednich encounters hisoka in the vip casino": {
+    "casinoOpponent": "Hisoka"
+  },
+  "tserriednich descends the emergency stair and reaches the exterior deck": {
+    "deckArrival": "Tserriednich"
+  },
+  "chrollo identifies the three royal treasures as the key to strengthening skill hunter before his next fight with hisoka": {
+    "regaliaCount": 3,
+    "rematchTarget": "Hisoka"
+  },
+  "marayam's guardian spirit beast moves room 1013 into a protected nen space that cannot be re-entered from outside": {
+    "isolatedRoom": 1013
+  },
+  "leorio sets out for the dark continent to find a medicinal plant for kurapika": {
+    "plantRecipient": "Kurapika",
+    "namedRemedyType": "plant",
+    "missionDestination": "darkContinent"
+  },
+  "hisoka deploys his net over every casino exit": {
+    "netDeployed": true,
+    "exitsSurveyed": true,
+    "uncoveredExits": 0
+  },
+  "chrollo orders a retreat during the rematch": {
+    "retreatOrderedBy": "Chrollo"
+  },
+  "chrollo dies after his rematch with hisoka": {
+    "leaderDeathIdentity": "Chrollo"
+  },
+  "hisoka survives his rematch with chrollo": {
+    "survivorIdentity": "Hisoka"
+  },
+  "tserriednich dies from the collapse of the ritual": {
+    "princeFatalCause": "ritualCollapse"
+  },
+  "milluki controls marione's body": {
+    "controller": "Milluki",
+    "controlledBody": "Marione"
+  },
+  "milluki receives the expedition report on beyond": {
+    "expeditionReportRecipient": "Milluki",
+    "expeditionReportSubject": "Beyond"
+  },
+  "bill dies transferring his lifespan to kurapika": {
+    "giftRecipient": "Kurapika",
+    "billFatalCause": "lifeGift"
+  },
+  "gyro returns in the present": {
+    "gyroSceneFlashback": false,
+    "gyroSceneActor": "Gyro"
+  },
+  "gyro returns because of the hei-ly": {
+    "gyroSceneFlashback": false,
+    "gyroSceneActor": "Gyro",
+    "gyroMotive": "HeiLy"
+  },
+  "kalluto's paper is found on all five tiers": {
+    "tierSurveyComplete": true,
+    "paperTier1": true,
+    "paperTier2": true,
+    "paperTier3": true,
+    "paperTier4": true,
+    "paperTier5": true
+  },
+  "woble is positively identified ashore": {
+    "authenticatedChild": "Woble",
+    "childLocation": "ashore"
+  },
+  "sakata receives a separate assignment to search for woble": {
+    "searchAssignee": "Sakata",
+    "assignmentSubject": "Woble",
+    "assignmentSeparateFromGuard": true
+  },
+  "the detached yacht moves under its own power": {
+    "yachtPropulsion": "independent"
+  },
+  "kurapika survives the landing": {
+    "landingSurvivor": "Kurapika"
+  },
+  "the yacht sinks": {
+    "yachtFinalState": "submerged"
+  },
+  "the yacht remains afloat at the end of the voyage": {
+    "yachtFinalState": "afloat"
+  },
+  "the lower decks remain afloat after separation": {
+    "lowerDeckState": "afloat"
+  },
+  "the black whale sinks": {
+    "hullState": "submerged"
+  },
+  "beyond survives the evacuation": {
+    "beyondSurvivor": "Beyond"
+  },
+  "nasubi survives the evacuation": {
+    "monarch": "Nasubi",
+    "royalSurvivor": "Nasubi"
+  },
+  "hisoka survives the evacuation": {
+    "authenticatedSurvivor": "Hisoka"
+  },
+  "kurapika is rescued after the disaster": {
+    "rescuedHunter": "Kurapika"
+  },
+  "the final expedition log records no departures beyond the substitute continent": {
+    "expeditionLogComplete": true,
+    "finalPort": "substituteContinent",
+    "onwardDepartures": 0
+  },
+  "tserriednich maintains zetsu continuously between visions": {
+    "zetsuContinuous": true
+  },
+  "tserriednich breaks zetsu between visions": {
+    "zetsuContinuous": false
+  },
+  "tserriednich leaves the field in zetsu while insiders see the prediction and outsiders see reality": {
+    "zetsuAtExit": true,
+    "insidePerception": "prediction",
+    "outsidePerception": "actual"
+  },
+  "halkenburg is the only consciousness in room 1009": {
+    "room1009CensusComplete": true,
+    "consciousnessIn1009": "Halkenburg",
+    "othersIn1009": 0
+  },
+  "fugetsu is the marked prince": {
+    "markedPrince": "Fugetsu"
+  },
+  "oito's nephew is identified as the cursed child": {
+    "identifiedCursedChild": "OitoNephew"
+  },
+  "the child in room 1014 is oito's nephew": {
+    "childIn1014": "OitoNephew"
+  },
+  "oito's nephew was transferred from benjamin's faction": {
+    "transferChild": "OitoNephew",
+    "birthFaction": "Benjamin"
+  },
+  "praise is the only stimulus": {
+    "noOtherStimulus": true
+  },
+  "fugetsu's wish is fulfilled": {
+    "wishOwner": "Fugetsu"
+  },
+  "camilla sends meshush the execution order": {
+    "executionSender": "Camilla",
+    "executionRecipient": "Meshush"
+  },
+  "the second visitor repeats the exposure under controlled conditions": {
+    "exposureControlled": true
+  },
+  "a shot strikes during the snake drain": {
+    "shotDuringDrain": true
+  },
+  "beyond signs the agreement with the target of chrollo's second call": {
+    "agreementPartner": "Beyond",
+    "agreementParty": "secondTarget",
+    "callTarget": "secondTarget"
+  },
+  "seiko orders her guard to attack barrigen": {
+    "attackOrderSender": "Seiko",
+    "attackOrderTarget": "Barrigen",
+    "attackOrderRecipient": "SeikoGuard"
+  },
+  "the operator watches the doll alone under continuous observation": {
+    "operatorViewing": true,
+    "observerCensusComplete": true,
+    "operatorCompanions": 0
+  },
+  "sheila reports to chrollo about morena": {
+    "reportSender": "Sheila",
+    "reportRecipient": "Chrollo",
+    "reportSubject": "Morena"
+  },
+  "an informant tells hisoka about the undetectable tremor": {
+    "insideRecipient": "Hisoka",
+    "detailSource": "informant",
+    "tremorDetectable": false
+  },
+  "borksen destabilizes kakin's government": {
+    "policyTriggerActor": "Borksen",
+    "policyDomain": "Kakin",
+    "politicalEffect": "destabilisation"
+  },
+  "borksen breaches the hull at the origin of the flood": {
+    "breachActor": "Borksen",
+    "breachSite": "floodOrigin",
+    "floodOrigin": "floodOrigin"
+  },
+  "the complete survey finds no other suspect in range during both waves": {
+    "suspectSurveyComplete": true,
+    "otherSuspectsInRangeBothWaves": 0
+  },
+  "the relay is in the corridor at the moment of the bite": {
+    "relayAtBite": "corridor"
+  },
+  "the baby in unma's cot is identified as woble": {
+    "identifiedCotChild": "Woble"
+  },
+  "halkenburg sends unma the exchange agreement": {
+    "swapSender": "Halkenburg",
+    "swapRecipient": "Unma"
+  },
+  "morena injects the substance into the water supply": {
+    "injectionActor": "Morena"
+  },
+  "moving the isolated regalia deactivates the active barrier": {
+    "isolatedObject": true,
+    "barrierBeforeMove": "active",
+    "barrierAfterMove": "inactive",
+    "movedObject": "regalia"
+  },
+  "benjamin counts four missing princes and then three": {
+    "initialCount": 4,
+    "initialMissing": 4,
+    "remainingCount": 3,
+    "remainingMissing": 3
+  },
+  "borksen receives the intelligence": {
+    "intelligenceRecipient": "Borksen"
+  },
+  "the disclosure provokes the hostility": {
+    "hostileMotive": "disclosure"
+  },
+  "morena's plan kills tserriednich": {
+    "princeFatalCause": "MorenaPlan"
+  },
+  "chrollo's mistake causes the troupe to disband": {
+    "breakupCause": "leaderMistake"
+  },
+  "kacho offers to spy and requests instructions": {
+    "serviceOffered": "espionage",
+    "serviceProvider": "Kacho",
+    "requestInstructions": true
+  },
+  "makaha causes longhi to change her account": {
+    "changeSource": "Makaha"
+  },
+  "kurapika dies after emperor time exhausts his remaining lifespan": {
+    "remainingLifespanSec": 0,
+    "kurapikaFatalCause": "EmperorTime"
+  },
+  "wang informs luzurus of the troupe's objectives": {
+    "mafiaRecipient": "Luzurus",
+    "mafiaSubject": "TroupeObjectives"
+  },
+  "beyond escapes through an unguarded route": {
+    "escapeRoute": "unguarded"
+  },
+  "the doll's origin remains at the measured centre across both attacks": {
+    "dollOriginA": "centre",
+    "dollOriginB": "centre",
+    "measuredCentre": "centre"
+  },
+  "all eight queens were sampled for framing": {
+    "allQueensSampled": true
+  },
+  "the constraint on hisoka is involuntary": {
+    "constraintInvoluntary": true
+  },
+  "a third party makes copies during the duel": {
+    "duelCopiesConcurrent": true,
+    "duelCopyMaker": "thirdParty"
+  },
+  "another spider actively directs the puppets during the duel": {
+    "puppetCommander": "anotherSpider",
+    "commanderIsSpider": true,
+    "activeCommand": true
+  },
+  "the operation is cooperative": {
+    "operationCooperative": true
+  },
+  "the same ability strikes a second victim": {
+    "sameAbilityUsed": true
+  },
+  "the hei-ly boss fathered the patron prince": {
+    "patronFatherHeiLy": true
+  },
+  "the cha-r boss fathered the patron prince": {
+    "patronFatherChaR": true
+  },
+  "the xi-yu boss fathered the patron prince": {
+    "patronFatherXiYu": true
+  },
+  "the first hunter exam took place exactly eleven years after don wrote the book": {
+    "bookDatingExact": true,
+    "firstExamDatingExact": true,
+    "yearsBetweenBookAndExam": 11
+  },
+  "hisoka acts after his rematch with chrollo": {
+    "survivorIdentity": "Hisoka"
+  },
+  "fugetsu emerges alone on tier 3": {
+    "fugetsuExitTier": 3
+  },
+  "momoze is laid out in the princes' burial chamber": {
+    "burialOccupant": "Momoze"
+  },
+  "beyond meets judge cleapatro": {
+    "cellVisitor": "Cleapatro"
+  },
+  "the black whale sounds its horn and leaves the port of kakin for the new continent, at noon on a sunday": {
+    "departureHour": 0,
+    "departureSignal": "horn"
+  },
+  "camilla's post-mortem nen beast kills musse and uses his life force to restore her body": {
+    "catFirstTarget": "Musse"
+  },
+  "the hidden assassin uses loberry as the only witness to the masked doll observing kurapika's nen class": {
+    "dollWitness": "Loberry"
+  },
+  "the king stands over momoze's open coffin in the funerary hall and is offered condolences": {
+    "burialOccupant": "Momoze"
+  },
+  "chrollo disperses the spiders across the lower tiers while shizuku and bonolenov choose to accompany him": {
+    "troupeLeader": "Chrollo"
+  },
+  "third-class observation post: illumi and kalluto": {
+    "kallutoPostTier": 3
+  },
+  "ken'i wang shows nobunaga and phinks footage of a man leading the guard away": {
+    "warehouseContact": "Wang"
+  },
+  "fugetsu visits the princes under justice ministry escort to deliver kacho's letters": {
+    "letterCourier": "Fugetsu"
+  },
+  "hisoka leaves the square-x table and plays the slots": {
+    "casinoPlayer": "Hisoka"
+  },
+  "cheadle recruits leorio for the expedition, and his recommendation brings kurapika back into contact with the association": {
+    "expeditionRecruit": "Leorio"
+  },
+  "mizaistom reveals that tserriednich owns the remaining scarlet eyes, giving kurapika a route into the expedition": {
+    "eyesOwner": "Tserriednich"
+  },
+  "tserriednich owns the remaining scarlet eyes": {
+    "eyesOwner": "Tserriednich"
+  },
+  "halkenburg fires through the courthouse wall and transfers his consciousness into balsamilco before his original body succumbs": {
+    "courtShooter": "Halkenburg"
+  },
+  "cleapatro visits beyond in his vvip cell to review the more than one thousand lawsuits he filed against kakin": {
+    "cellVisitor": "Cleapatro"
+  },
+  "kurapika proposes tracing the real woble and dismantling beyond's curse, trusting friends on the mainland to protect her": {
+    "wobleSearchProposedBy": "Kurapika"
+  },
+  "in a flashback roughly two days before martial law, oito tells kurapika and bill that the boy in room 1014 is her nephew": {
+    "briefingWitness": "Bill",
+    "childIn1014": "OitoNephew"
+  },
+  "chiyamasi reports that zhang lei reached tier 2 via onior's private bridge before martial law": {
+    "escapedPrince": "ZhangLei"
+  },
+  "tserriednich follows the dead patrols to the casino emergency room, descends the spiral stair and emerges on tier 1's exterior main deck": {
+    "deckArrival": "Tserriednich"
+  },
+  "an uncontrolled use of magical worm takes fugetsu to tier 3, where the hunters place her under justice protection": {
+    "fugetsuExitTier": 3
+  },
+  "hisoka's constraint in the arena is silence": {
+    "arenaConstraint": "silence"
+  },
+  "hisoka's constraint in the arena is paralysis": {
+    "arenaConstraint": "paralysis"
+  },
+  "hisoka's constraint on the ship is silence": {
+    "shipConstraint": "silence"
+  },
+  "hisoka's constraint on the ship is paralysis": {
+    "shipConstraint": "paralysis"
+  },
+  "the cursed child dies on tier 1": {
+    "childZone": "tier 1"
+  },
+  "the cursed child dies on tier 2": {
+    "childZone": "tier 2"
+  },
+  "the cursed child dies on tier 3": {
+    "childZone": "tier 3"
+  },
+  "the cursed child dies on tier 4": {
+    "childZone": "tier 4"
+  },
+  "the cursed child dies on tier 5": {
+    "childZone": "tier 5"
+  },
+  "the curse activates on tier 1": {
+    "targetZone": "tier 1"
+  },
+  "the curse activates on tier 2": {
+    "targetZone": "tier 2"
+  },
+  "the curse activates on tier 3": {
+    "targetZone": "tier 3"
+  },
+  "the curse activates on tier 4": {
+    "targetZone": "tier 4"
+  },
+  "the curse activates on tier 5": {
+    "targetZone": "tier 5"
+  },
+  "chrollo's actual outcome is victory": {
+    "chrolloActualOutcome": "victory"
+  },
+  "chrollo's actual outcome is defeat": {
+    "chrolloActualOutcome": "defeat"
+  },
+  "chrollo's actual outcome is escape": {
+    "chrolloActualOutcome": "escape"
+  },
+  "chrollo's actual outcome is capture": {
+    "chrolloActualOutcome": "capture"
+  },
+  "chrollo's intended outcome is victory": {
+    "chrolloIntendedOutcome": "victory"
+  },
+  "chrollo's intended outcome is defeat": {
+    "chrolloIntendedOutcome": "defeat"
+  },
+  "chrollo's intended outcome is escape": {
+    "chrolloIntendedOutcome": "escape"
+  },
+  "chrollo's intended outcome is capture": {
+    "chrolloIntendedOutcome": "capture"
+  },
+  "the dead child's mark is a star": {
+    "deadChildMark": "star"
+  },
+  "the dead child's mark is a cross": {
+    "deadChildMark": "cross"
+  },
+  "the dead child's mark is a circle": {
+    "deadChildMark": "circle"
+  },
+  "the dead child's mark is a spiral": {
+    "deadChildMark": "spiral"
+  },
+  "fugetsu's mark is a star": {
+    "fugetsuMark": "star"
+  },
+  "fugetsu's mark is a cross": {
+    "fugetsuMark": "cross"
+  },
+  "fugetsu's mark is a circle": {
+    "fugetsuMark": "circle"
+  },
+  "fugetsu's mark is a spiral": {
+    "fugetsuMark": "spiral"
+  },
+  "fugetsu develops fever": {
+    "fugetsuSymptoms": "fever"
+  },
+  "fugetsu develops paralysis": {
+    "fugetsuSymptoms": "paralysis"
+  },
+  "fugetsu develops exhaustion": {
+    "fugetsuSymptoms": "exhaustion"
+  },
+  "the second visitor develops fever": {
+    "secondVisitorSymptoms": "fever"
+  },
+  "the second visitor develops paralysis": {
+    "secondVisitorSymptoms": "paralysis"
+  },
+  "the second visitor develops exhaustion": {
+    "secondVisitorSymptoms": "exhaustion"
+  },
+  "morena injects tsk-17 into the water supply": {
+    "injectedSubstance": "tsk-17",
+    "injectionActor": "Morena"
+  },
+  "morena injects poison into the water supply": {
+    "injectedSubstance": "poison",
+    "injectionActor": "Morena"
+  },
+  "morena injects sedative into the water supply": {
+    "injectedSubstance": "sedative",
+    "injectionActor": "Morena"
+  },
+  "the outbreak is caused by tsk-17": {
+    "outbreakAgent": "tsk-17"
+  },
+  "the outbreak is caused by poison": {
+    "outbreakAgent": "poison"
+  },
+  "the outbreak is caused by sedative": {
+    "outbreakAgent": "sedative"
+  },
+  "the tap water contains tsk-17": {
+    "tapSubstance": "tsk-17"
+  },
+  "the tap water contains poison": {
+    "tapSubstance": "poison"
+  },
+  "the tap water contains sedative": {
+    "tapSubstance": "sedative"
+  },
+  "longhi initially identifies woble as the target": {
+    "priorAccount": "woble"
+  },
+  "longhi initially identifies fugetsu as the target": {
+    "priorAccount": "fugetsu"
+  },
+  "longhi initially identifies tserriednich as the target": {
+    "priorAccount": "tserriednich"
+  },
+  "longhi subsequently identifies woble as the target": {
+    "laterAccount": "woble"
+  },
+  "longhi subsequently identifies fugetsu as the target": {
+    "laterAccount": "fugetsu"
+  },
+  "longhi subsequently identifies tserriednich as the target": {
+    "laterAccount": "tserriednich"
+  },
+  "the first maid gains telepathy upon appointment": {
+    "maidPowerFirst": "telepathy",
+    "maidPowerAtAppointment": true
+  },
+  "the first maid gains clairvoyance upon appointment": {
+    "maidPowerFirst": "clairvoyance",
+    "maidPowerAtAppointment": true
+  },
+  "the first maid gains manipulation upon appointment": {
+    "maidPowerFirst": "manipulation",
+    "maidPowerAtAppointment": true
+  },
+  "the second maid gains telepathy upon appointment": {
+    "maidPowerSecond": "telepathy",
+    "maidPowerAtAppointment": true
+  },
+  "the second maid gains clairvoyance upon appointment": {
+    "maidPowerSecond": "clairvoyance",
+    "maidPowerAtAppointment": true
+  },
+  "the second maid gains manipulation upon appointment": {
+    "maidPowerSecond": "manipulation",
+    "maidPowerAtAppointment": true
+  },
+  "fugetsu obtains the key": {
+    "obtainedObject": "key"
+  },
+  "fugetsu obtains the ticket": {
+    "obtainedObject": "ticket"
+  },
+  "fugetsu obtains the boat": {
+    "obtainedObject": "boat"
+  },
+  "fugetsu obtains the door": {
+    "obtainedObject": "door"
+  },
+  "fugetsu wishes for the key": {
+    "wishObject": "key",
+    "wishOwner": "Fugetsu"
+  },
+  "fugetsu wishes for the ticket": {
+    "wishObject": "ticket",
+    "wishOwner": "Fugetsu"
+  },
+  "fugetsu wishes for the boat": {
+    "wishObject": "boat",
+    "wishOwner": "Fugetsu"
+  },
+  "fugetsu wishes for the door": {
+    "wishObject": "door",
+    "wishOwner": "Fugetsu"
+  },
+  "the first victim develops fever": {
+    "originalSymptoms": "fever"
+  },
+  "the first victim develops paralysis": {
+    "originalSymptoms": "paralysis"
+  },
+  "the first victim develops exhaustion": {
+    "originalSymptoms": "exhaustion"
+  },
+  "the second victim develops fever": {
+    "secondVictimSymptoms": "fever"
+  },
+  "the second victim develops paralysis": {
+    "secondVictimSymptoms": "paralysis"
+  },
+  "the second victim develops exhaustion": {
+    "secondVictimSymptoms": "exhaustion"
+  },
+  "tubeppa produces the antidote": {
+    "tubeppaOutput": "antidote"
+  },
+  "tubeppa produces the poison": {
+    "tubeppaOutput": "poison"
+  },
+  "tubeppa produces the sedative": {
+    "tubeppaOutput": "sedative"
+  },
+  "tubeppa's partner requests the antidote": {
+    "tubeppaRequestedProduct": "antidote"
+  },
+  "tubeppa's partner requests the poison": {
+    "tubeppaRequestedProduct": "poison"
+  },
+  "tubeppa's partner requests the sedative": {
+    "tubeppaRequestedProduct": "sedative"
+  }
+}

@@ -28,7 +28,10 @@ export const bw053To065: Index = {
     points: [
       {
         id: 'card',
-        claim: { fr: 'La carte D suffit à infecter', en: 'Card D suffices for infection' },
+        claim: {
+          fr: 'Le baiser de la carte D suffit à infecter Borksen',
+          en: 'The kiss from card D suffices to infect Borksen',
+        },
         test: { fr: 'Marque avant le choix final', en: 'Mark before the final choice' },
       },
       {
@@ -251,8 +254,8 @@ export const bw053To065: Index = {
       {
         id: 'sync',
         claim: {
-          fr: 'Benjamin attend pour frapper simultanément',
-          en: 'Benjamin waits for a coordinated strike',
+          fr: 'Benjamin attend de localiser tous les princes pour frapper simultanément',
+          en: 'Benjamin waits to locate all princes before striking simultaneously',
         },
         test: {
           fr: 'Heure des ordres par rapport à la dernière localisation',

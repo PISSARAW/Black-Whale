@@ -11,6 +11,14 @@ const server = await createServer({
   optimizeDeps: { noDiscovery: true },
 })
 try {
+  const useModel = process.argv.includes('--llm')
+  const root = process.env.BLACK_WHALE_WEB_OUTPUT ?? 'build'
+  const out = useModel ? resolve(root, 'llm-preview') : root
+  if (useModel) {
+    if (process.argv.includes('--freeze')) throw new Error('Cannot freeze model proposals')
+    const { preview } = await import('./theory-llm.mjs')
+    await preview(server, out)
+  }
   const { buildHistory } = await server.ssrLoadModule('/src/lib/server/theories/history.ts')
   const history = await buildHistory()
   if (process.argv.includes('--freeze')) {
@@ -25,7 +33,6 @@ try {
     }
     console.log('New forecasts at chapter', history.through, rows.length)
   } else {
-    const out = process.env.BLACK_WHALE_WEB_OUTPUT ?? 'build'
     const { prospectiveAt } = await server.ssrLoadModule('/src/lib/server/theories/prospective.ts')
     const { theories } = await server.ssrLoadModule('/src/lib/server/theories/catalog.ts')
     const { locks } = await server.ssrLoadModule('/src/lib/server/theories/forecasts.ts')

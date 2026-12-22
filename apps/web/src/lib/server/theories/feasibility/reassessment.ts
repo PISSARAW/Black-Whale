@@ -4,7 +4,7 @@ import type { extract } from './extract'
 
 // Additional context is kept apart from proof. For instance, a decoy's
 // identity says nothing about another person's ability to imitate him.
-const context: Record<string, string[]> = {
+export const context: Record<string, string[]> = {
   'bw-017-1-claim-count': ['announcedPrinces'],
   'bw-064-1-claim-extra': ['announcedPrinces'],
   'bw-093-1-claim-alone': ['departureCompanions'],
@@ -28,6 +28,7 @@ export function reassessment(batch: Batch | undefined, reports: ReturnType<typeo
   if (!batch || batch.chapter < 420) return null
   const checks = new Map(batch.checks.map((row) => [row.id, row]))
   const facts = reports.filter((r) => r.chapter <= batch.chapter).flatMap((r) => r.facts)
+  const notes = reports.filter((r) => r.chapter <= batch.chapter).flatMap((r) => r.semantic ?? [])
   const rows = Object.entries(pending).map(([id, previous]) => {
     const row = checks.get(id)
     if (!row) throw new Error('Missing P22 hypothesis ' + id)
@@ -47,6 +48,7 @@ export function reassessment(batch: Batch | undefined, reports: ReturnType<typeo
       impact: row.impact,
       addedFields,
       context: evidence,
+      semantic: notes.filter((note) => note.target === id),
       anchors,
       measurement,
     }
@@ -57,6 +59,7 @@ export function reassessment(batch: Batch | undefined, reports: ReturnType<typeo
     total: rows.length,
     stillUnknown: rows.filter((r) => r.status === 'unknown').length,
     enriched: rows.filter((r) => r.addedFields.length || r.context.length).length,
+    semanticTargets: rows.filter((r) => r.semantic.length).length,
     rows,
   }
 }

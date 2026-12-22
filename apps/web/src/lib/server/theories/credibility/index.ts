@@ -29,6 +29,18 @@ export interface Breakdown {
 const bases = { supported: 75, undecided: 50, contradicted: 15 }
 const costs = { limit: 0, alternative: 5, challenge: 10 }
 
+function localScore(base: number, deduction: number, evidence?: { points: number; cost: number }) {
+  return base - deduction + (evidence ? evidence.points - evidence.cost : 0)
+}
+
+// A standalone, undecided claim with no graph or spatial modifiers.
+export function isolatedScore(signal: Signal, extra: Extra, objection: Objection) {
+  return localScore(bases.undecided, costs[objection], {
+    points: signalPoints[signal],
+    cost: extraCost[extra],
+  })
+}
+
 function evidenceFor(id: string, chapters: readonly (string | number)[]) {
   const key = id + '@' + chapters.join(',')
   const profile = profiles[key]
@@ -49,7 +61,7 @@ function local(point: ConnectedHypothesis, chapter: number): Rating | undefined 
   // A failed condition caps this interpretation. Compatibility proves no action.
   const evidence =
     reading.verdict === 'undecided' ? evidenceFor(point.id, reading.chapters) : undefined
-  const after = base - deduction + (evidence ? evidence.points - evidence.cost : 0)
+  const after = localScore(base, deduction, evidence)
   const spatial = point.feasibility.status === 'excluded' ? Math.max(0, after - 35) : 0
   return {
     base,

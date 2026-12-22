@@ -4,6 +4,7 @@ import { readSpoilerLimit, parseSpoilerChapter } from '$lib/server/spoiler'
 import { theoryArchive } from '$lib/server/theories/archive'
 import { theories } from '$lib/server/theories/catalog'
 import { backtest } from '$lib/server/theories/backtest'
+import { historicalAt } from '$lib/server/theories/historical'
 import { locks } from '$lib/server/theories/forecasts'
 
 export const load = (async ({ url, cookies, setHeaders }) => {
@@ -16,5 +17,10 @@ export const load = (async ({ url, cookies, setHeaders }) => {
   if (requested.length > 1 || (requested.length && !limit)) error(400, 'Invalid chapter')
   const chapter = Math.min(max, limit ?? max)
   const archive = await theoryArchive()
-  return { chapter, max, ...backtest(theories, { chapter, archive, locks }) }
+  return {
+    chapter,
+    max,
+    historical: historicalAt(chapter),
+    ...backtest(theories, { chapter, archive, locks }),
+  }
 }) satisfies ServerLoad

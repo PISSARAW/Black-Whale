@@ -1,3 +1,4 @@
+import { atomicForecastsAt } from '$lib/server/theories/atomicForecasts'
 import { error, type ServerLoad } from '@sveltejs/kit'
 import { readChapterBounds } from '$lib/server/effectiveLimit'
 import { readSpoilerLimit, parseSpoilerChapter } from '$lib/server/spoiler'
@@ -21,6 +22,7 @@ export const load = (async ({ url, cookies, setHeaders }) => {
   return {
     chapter,
     max,
+    atoms: await atomicForecastsAt(theories, { chapter, archive }),
     prospective: prospectiveAt(theories, { chapter, archive, locks }),
     historical: historicalAt(chapter),
     ...backtest(theories, { chapter, archive, locks }),

@@ -29,10 +29,28 @@ try {
     const { prospectiveAt } = await server.ssrLoadModule('/src/lib/server/theories/prospective.ts')
     const { theories } = await server.ssrLoadModule('/src/lib/server/theories/catalog.ts')
     const { locks } = await server.ssrLoadModule('/src/lib/server/theories/forecasts.ts')
+    const { atomicForecastsAt } = await server.ssrLoadModule(
+      '/src/lib/server/theories/atomicForecasts.ts',
+    )
+    const atoms = await atomicForecastsAt(theories, { chapter: history.through, archive: history })
     const report = prospectiveAt(theories, { chapter: history.through, archive: history, locks })
     await mkdir(out, { recursive: true })
     await writeFile(resolve(out, 'theory-history.json'), JSON.stringify(history))
     await writeFile(resolve(out, 'theory-prospective.json'), JSON.stringify(report, null, 2) + '\n')
+    await writeFile(
+      resolve(out, 'theory-atomic-prospective.json'),
+      JSON.stringify(atoms, null, 2) + '\n',
+    )
+    if (atoms)
+      console.log(
+        'Atomic forecasts:',
+        atoms.count,
+        'resolved,',
+        atoms.pending,
+        'pending,',
+        atoms.excluded,
+        'excluded',
+      )
     if (report) {
       console.log(
         'Prospective cohort:',

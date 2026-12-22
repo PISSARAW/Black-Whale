@@ -1,0 +1,2818 @@
+[
+  {
+    "id": "beyond-no-royal-child-1-all-princes",
+    "theory": "beyond-no-royal-child",
+    "signature": "2531c5823510f2ef6ba6015ed57bd0f25f8841c06e3284ff20e9b2a33bee7117",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "beyond-no-royal-child-1-fourth-prince",
+    "theory": "beyond-no-royal-child",
+    "signature": "ea19e1edf32f677811afd5b9a50e024510ac7e5f87a398c5ff5d67cb3be7345b",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-001-1-claim-angle",
+    "theory": "bw-001",
+    "signature": "6c67759862eaa8d80deafb4fc2d16d1bdd35b2b440a0641c7015eff69ae0f677",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-001-1-claim-knowledge",
+    "theory": "bw-001",
+    "signature": "8e280124added47b14a16a5555e652f71096903df00a56e762dfec52d1936761",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-002-1-claim-feed",
+    "theory": "bw-002",
+    "signature": "89f961ad438fa0e0b21cd8ca048f65f293a2f9ce79858208da042c60c7e3d69c",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-002-1-claim-remote",
+    "theory": "bw-002",
+    "signature": "fb84f6b675801becbe115ee76bbf4c521ea7d6ed43f23f2284a30b3f62bb65a3",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-003-1-claim-class",
+    "theory": "bw-003",
+    "signature": "42da9e50739db4e66b0bd81339a90d52bec2e50fbdf0d856a97a1a948263d88b",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-003-1-claim-guards",
+    "theory": "bw-003",
+    "signature": "36d058c63eef682b0330836aec262f00ec72b78f5f1291db8d44e19f74dcbb40",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-004-1-claim-energy",
+    "theory": "bw-004",
+    "signature": "4516db4b53ffcf4a358423ba237174af5f2d080596d848dfcde07ed7e869870e",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-004-1-claim-father",
+    "theory": "bw-004",
+    "signature": "8aaad4373a04a85225148ee8045f0ae5cc471d4067516133e2cd7eaa5bf4ca2a",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-005-1-claim-access",
+    "theory": "bw-005",
+    "signature": "14aeda4b9fc01881677a9d1fa683c11de41f29de87d134529bae97a55ae314c5",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-005-1-claim-only",
+    "theory": "bw-005",
+    "signature": "d48a813109c59bcd16e31d42019b794971836493060917c276de417af4354e9f",
+    "initial": "undecided",
+    "score": 37,
+    "adjusted": 37
+  },
+  {
+    "id": "bw-006-1-claim-alone",
+    "theory": "bw-006",
+    "signature": "e735ac014db4d2027879c3a361ddd7d113aae4fb90cc5a671d4103fb27d185a1",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-006-1-claim-order",
+    "theory": "bw-006",
+    "signature": "928051726069cefa30cbb229efefaf395f343fb4b0ddf664b0f25345e45e6a16",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-007-1-claim-duazul",
+    "theory": "bw-007",
+    "signature": "04f581cf9a422cfa7d6ef9999b5de0268f0128542359ba175b2d76183ad963ba",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-007-1-claim-voice",
+    "theory": "bw-007",
+    "signature": "1730b13c2e862b3958a56961f395b86f934fd236e81530d44b772fa4850953a6",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-008-1-claim-aim",
+    "theory": "bw-008",
+    "signature": "1eaa44d29d6e8a18c52cdfbecf0380fc00543fc2e62d452662863dc97c306190",
+    "initial": "undecided",
+    "score": 40,
+    "adjusted": 40
+  },
+  {
+    "id": "bw-008-1-claim-timing",
+    "theory": "bw-008",
+    "signature": "1a88e7af3b32ccaa4f5ad89396e06db391aa4e8b07e3ccbf0a9e15efb1e2abef",
+    "initial": "undecided",
+    "score": 40,
+    "adjusted": 40
+  },
+  {
+    "id": "bw-009-1-claim-lips",
+    "theory": "bw-009",
+    "signature": "c5e9d0c789546c4fe6cb7a568ce5e6a974f454265774d0efd765051d3c7e2e8b",
+    "initial": "undecided",
+    "score": 37,
+    "adjusted": 37
+  },
+  {
+    "id": "bw-009-1-claim-view",
+    "theory": "bw-009",
+    "signature": "77d4be67a4f84a9c113753b93338320b621a3eb9a933f81f39d8bb4a7d5fe812",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-010-1-claim-control",
+    "theory": "bw-010",
+    "signature": "bd1906d9b96d8f8b45fd2d5ecefefb065a8a0f1d9f4b40ff15115db071b2daea",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-010-1-claim-heir",
+    "theory": "bw-010",
+    "signature": "6e4542f1fa4128b17164e3126ea922863bce74fd8fe6d812e8cffd1d025b3288",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-010-1-claim-permit",
+    "theory": "bw-010",
+    "signature": "e6d957ee0c80ecea6f925e271c71a478368e711a98c82601725536937b4da792",
+    "initial": "undecided",
+    "score": 40,
+    "adjusted": 40
+  },
+  {
+    "id": "bw-011-1-claim-agents",
+    "theory": "bw-011",
+    "signature": "87e099709479605e3cc3b73bc753716b2da546ff316fb19ee8fefbeb5abb6723",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-011-1-claim-capture",
+    "theory": "bw-011",
+    "signature": "edbc6256dbd8c41020c2b62149650ff7fad003a5e562860733857595ac2bca1a",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-011-1-claim-curses",
+    "theory": "bw-011",
+    "signature": "c396c8fa4dfbd04882be9e12623b5130cf4d01efccc65526c47c3e83e7736bba",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-012-1-claim-father",
+    "theory": "bw-012",
+    "signature": "f13b28452c43bc0757567f8c81e353891113e9d49e9eedf6deb05522baf0daaf",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-012-1-claim-placement",
+    "theory": "bw-012",
+    "signature": "ad53b300935b41d0372d78d3f19e7e531d3555a985ee374fd85f5c505c4d78ca",
+    "initial": "undecided",
+    "score": 37,
+    "adjusted": 37
+  },
+  {
+    "id": "bw-013-1-claim-father",
+    "theory": "bw-013",
+    "signature": "6e191d2fde0d8c8320175d0f4b091b84059bfc9a661a34033af140e017ff2b27",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-013-1-claim-kaiser",
+    "theory": "bw-013",
+    "signature": "38b6acacacd941c09c7ea0da5e0f018da4812f90555f847d17113e0023e212a9",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-013-1-claim-sister",
+    "theory": "bw-013",
+    "signature": "3ed4373e00879552b33c524c2c6cd0d50fb0d5953954066b887a69d5b083b777",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-014-1-claim-benjamin",
+    "theory": "bw-014",
+    "signature": "384c00d50163343316c019bceb00a1681bf47ab657816615286cbb4294a1c16f",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-014-1-claim-line",
+    "theory": "bw-014",
+    "signature": "030bea16960333ef6953454f8551d100cad2e4922c9e623702541212a0219ff5",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-014-1-claim-swap",
+    "theory": "bw-014",
+    "signature": "3939530bcdb44cd789793f63c212b0568a439f9ccf8b91b38e74e58b9339f7f0",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-015-1-claim-birth",
+    "theory": "bw-015",
+    "signature": "2c955b5faa78400f6fef0a6fe7fcca10332a0a01ce382869557ffec03d1a8a2d",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-015-1-claim-switch",
+    "theory": "bw-015",
+    "signature": "b125790627ab9109739337eca47321fddfc41d8f7b7524de8a0e20fd2eadb1a0",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-015-1-claim-target",
+    "theory": "bw-015",
+    "signature": "b19a47985d641fd56fa8bedf0431fda5e82d7078260b78d33ad0c5fa5044d92a",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-016-1-claim-agreement",
+    "theory": "bw-016",
+    "signature": "0516cdd5889d91ccf4e60150c64e3ab189b68e0e5598c44e60067290ce5ec259",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-016-1-claim-crib",
+    "theory": "bw-016",
+    "signature": "5d46c93f2b6935732d33602f5afcaf162310c606e303831f8726a6041e853fdf",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-016-1-claim-toys",
+    "theory": "bw-016",
+    "signature": "3361f12b634b5d80e74a2777179d6ab844eb2469de2e00e7daece0121ebfecda",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-017-1-claim-count",
+    "theory": "bw-017",
+    "signature": "231c0aabb458ee8819cd64ca434f1777716674576e764c19d01c4f437e9329b0",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-017-1-claim-oito",
+    "theory": "bw-017",
+    "signature": "c826348d5291b3d209ae9a380432b579faa80a13989b04004ebf60266b06448f",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-018-1-claim-head",
+    "theory": "bw-018",
+    "signature": "0a0fd38761aa191271b118af4d7a5f93f0149f4c4fb11d86e3c4a8a03b3d2a7f",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-018-1-claim-order",
+    "theory": "bw-018",
+    "signature": "8ec2c22cba67da008be727535a7b9a2070cbf09ada590fc861831b44a7f4a75e",
+    "initial": "undecided",
+    "score": 33,
+    "adjusted": 33
+  },
+  {
+    "id": "bw-019-1-claim-delivery",
+    "theory": "bw-019",
+    "signature": "680011cb63fe55799f04d9f05f37a0f01b066dfa021c36337122efada9eee6e5",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-019-1-claim-phone",
+    "theory": "bw-019",
+    "signature": "71c42af2e4f68f65eab39b22a65cf433cfd71414d7f51fa8df1251956846a75e",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-019-1-claim-return",
+    "theory": "bw-019",
+    "signature": "544f618c5b8792cf0e810a694868f45aba886fe75a0c88952037f4f4ea67381d",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-020-1-claim-recruit",
+    "theory": "bw-020",
+    "signature": "ff7ecc943f261851181cdf02847ce9a02e26eb5f44a78cbb25e0827f2b0689fd",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-020-1-claim-report",
+    "theory": "bw-020",
+    "signature": "d32953d29c8719abe42ef123d9220f322a1c3f04565a0414b9e0070089ea1830",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-021-1-claim-pairo",
+    "theory": "bw-021",
+    "signature": "e520b98e6acff33aa45b9da04848340bc04209b362333491fc1742a4018dd893",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-021-1-claim-selection",
+    "theory": "bw-021",
+    "signature": "c0742865edc319ff7746e6cfbe54307e79d811d7f481fd16fcaed39a85682025",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-022-1-claim-fight",
+    "theory": "bw-022",
+    "signature": "d7574314f358016f48f483951a3f935c44c6ecffb91a6f011c0589b3231a0684",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-022-1-claim-pact",
+    "theory": "bw-022",
+    "signature": "d205e1dfeafea1faddd8455341f4b6cee74f7aed09e508025404cd2b7c277560",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-023-1-claim-intent",
+    "theory": "bw-023",
+    "signature": "7be517877c1744cf2f959ecc4aeacd9f27adb35f626cdfb66b71571761968ce9",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-023-1-claim-survival",
+    "theory": "bw-023",
+    "signature": "49d40ba0c31243de8c4386e7d25f7081f0b6989f702cd1186fa316c5a8f75ebc",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-024-1-claim-mask",
+    "theory": "bw-024",
+    "signature": "482dbf20606e24b4be4c0e9c7701bd36834de7675099c3b400b3ce18deb65fa0",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-024-1-claim-sighting",
+    "theory": "bw-024",
+    "signature": "1e21e37f4b8b1b37b93261bedf7de1a4db21b45f7cf1b07167a19ea19e41fafe",
+    "initial": "contradicted",
+    "score": 15,
+    "adjusted": 15
+  },
+  {
+    "id": "bw-025-1-claim-ally",
+    "theory": "bw-025",
+    "signature": "3b172985acdd26d27007270a34204d0fc3e8f3ed6091506b9f9b39b3a7c62a15",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-025-1-claim-security",
+    "theory": "bw-025",
+    "signature": "5367752a4b884a4ca3570667ecca1be66129f930afeaadc179f97baadb840d5b",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-026-1-claim-needles",
+    "theory": "bw-026",
+    "signature": "0762fe96f72754a095b5a1af6334cc39a4d53aca3cfec5307047c7209e7f83cc",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-026-1-claim-paper",
+    "theory": "bw-026",
+    "signature": "f27e62accd71aad84a10813ca9cecbc84faa0568dfed29af343ea107d2ad4e3f",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-027-1-claim-grief",
+    "theory": "bw-027",
+    "signature": "4cd1d379b4f5ff4900c9d1d7f7cc4f18f30db499c46b6138c8922f82bd3f4820",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-027-1-claim-succession",
+    "theory": "bw-027",
+    "signature": "16222e73b2aae0623c39594e3d7d9cef6171924d4b7b4c8775cfd2fddb3b360f",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-028-1-claim-edit",
+    "theory": "bw-028",
+    "signature": "228bbe83b65f07b41fe1202d184f57d1dcca727b1e53d4857c7a520bba4133ae",
+    "initial": "undecided",
+    "score": 43,
+    "adjusted": 43
+  },
+  {
+    "id": "bw-028-1-claim-recruit",
+    "theory": "bw-028",
+    "signature": "0d27bff08d78317998ee3b8bde6ecf2bbb6b41e0df75dd84f4b3eb052f613332",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-029-1-claim-limit",
+    "theory": "bw-029",
+    "signature": "1b0ff3687df10adbd6ed86fc1ee35ce6cc54270ca8a63a4d0730f491a72c9a82",
+    "initial": "supported",
+    "score": 75,
+    "adjusted": 75
+  },
+  {
+    "id": "bw-029-1-claim-universal",
+    "theory": "bw-029",
+    "signature": "2c7c1c337152c525ac9e99510911fc8ab2a086d9baf63e39b70be268caa01cde",
+    "initial": "undecided",
+    "score": 34,
+    "adjusted": 34
+  },
+  {
+    "id": "bw-030-1-claim-kakin",
+    "theory": "bw-030",
+    "signature": "819f1f2cc5553340a96249205780d4792e7a9333ba290eea4d501e5ae71efa3e",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-030-1-claim-wreck",
+    "theory": "bw-030",
+    "signature": "876ed390f858a9f52c63d937fba26ef9044c9097b1892d784652d23e1e31d76a",
+    "initial": "undecided",
+    "score": 30,
+    "adjusted": 30
+  },
+  {
+    "id": "bw-031-1-claim-deduction",
+    "theory": "bw-031",
+    "signature": "64254cbc2342194f8d59e8de4f005509b7af53d7a1936627dc4bddc4da202b20",
+    "initial": "contradicted",
+    "score": 15,
+    "adjusted": 15
+  },
+  {
+    "id": "bw-031-1-claim-hand",
+    "theory": "bw-031",
+    "signature": "cd0da313999f184188d1837b11a8495b9797abaab02d3ea1588bb9de620cf349",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-032-1-claim-alone",
+    "theory": "bw-032",
+    "signature": "4a9400fc0d472f1540e4d13da62472833c1b8cdf319a52bdfc16c984298f949f",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-032-1-claim-pool",
+    "theory": "bw-032",
+    "signature": "fe47a08e390e64269835990369ee000647210ed471bd23fe4b9690007748fc10",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-032-1-claim-window",
+    "theory": "bw-032",
+    "signature": "159682744124832064004c0838160bad84124265bd0a3cb31aa2459007e7af6a",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-033-1-claim-effect",
+    "theory": "bw-033",
+    "signature": "0d1e1c498aa0ec4269830062fb51a5361986a16559c0290ed2a19460839c0160",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-033-1-claim-wang",
+    "theory": "bw-033",
+    "signature": "d223b28e8adbfff77a697bae8b465a7735417c82be5da8acfb23f97786640ca5",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-034-1-claim-death",
+    "theory": "bw-034",
+    "signature": "59749efdf60090e8dcbba2cc538ce591261f8acd294eba9056a3f29b8c7263cf",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-034-1-claim-range",
+    "theory": "bw-034",
+    "signature": "80769e5a77cc10491a4cc612017264441f303170d2f46b7cc9bdb044b51ad4f6",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-035-1-claim-access",
+    "theory": "bw-035",
+    "signature": "277f5973f4929509312825a567b3a8bae5c037cb8cd2f7312b0b08078c680d12",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-035-1-claim-trigger",
+    "theory": "bw-035",
+    "signature": "d04d1ae850f1532dfd1ccc953d7a6cdb761c1158099e1219f53b333cc67d057b",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-036-1-claim-gap",
+    "theory": "bw-036",
+    "signature": "c4e0bc41c2a3e61f535de1515f7614266c7f4ef44c02af1b7bf48149b9b0eea2",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-036-1-claim-method",
+    "theory": "bw-036",
+    "signature": "8ecaad708efd3d3c2325610e7d77435c126eed3b4e10bedc6773ca3d88c906b5",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-037-1-claim-caster",
+    "theory": "bw-037",
+    "signature": "1753c0e612efaafd9f3973bfbe1e6e8fad7cf92e79f1ad4ef8590c00c3722dcf",
+    "initial": "undecided",
+    "score": 49,
+    "adjusted": 53.63636363636363
+  },
+  {
+    "id": "bw-037-1-claim-orders",
+    "theory": "bw-037",
+    "signature": "9fbe05fe576982035d4b5426a44db63121aecd383898f77800324b4140fefb40",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-038-1-claim-room",
+    "theory": "bw-038",
+    "signature": "bf8e9bf1301df6ae4c619cdf59aafb225f6924e2b0b9aadf3db03fb04ab281a7",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-038-1-claim-visit",
+    "theory": "bw-038",
+    "signature": "086d877229a7bce136a6d42e191c3ee71e2f40d4ffbae3cfda8cc7ea3525a0f8",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-039-1-claim-doubt",
+    "theory": "bw-039",
+    "signature": "41ffcb15d7ed366fb047710fda17773b9a2b220b7cf261a0cb579929e7740236",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-039-1-claim-truth",
+    "theory": "bw-039",
+    "signature": "8aada980cebb48facdc06e04dee82c64bc9a117ed2154a85cbf36e1d12b3047f",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-040-1-claim-conversion",
+    "theory": "bw-040",
+    "signature": "888e2b1ce6312a2e7326830f150387eda181400e940260c56faa74edbba7d46f",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-040-1-claim-second",
+    "theory": "bw-040",
+    "signature": "2ced0c0ec7bd5c1e3d2a7b2c8533e08d35a2f34748ff6c9c2bc7eee09ac08bf8",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-041-1-claim-change",
+    "theory": "bw-041",
+    "signature": "c28f9973053fd1ef0b3a3f1294b13b8360859069f73dcd23163284370d7b74b7",
+    "initial": "undecided",
+    "score": 40,
+    "adjusted": 40
+  },
+  {
+    "id": "bw-041-1-claim-lie",
+    "theory": "bw-041",
+    "signature": "85186031aa8756298e6fb70a0c6ea86b0f56ad4b615bd99850bc009d0f7b1dd9",
+    "initial": "undecided",
+    "score": 40,
+    "adjusted": 40
+  },
+  {
+    "id": "bw-042-1-claim-beyond",
+    "theory": "bw-042",
+    "signature": "42580b5bbbd3a3f4dfdbf9e2e4107f99af80e602f10e0798377047b0575ad908",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-042-1-claim-failure",
+    "theory": "bw-042",
+    "signature": "9251b73e97f6fbd015d87119dd5be44e31f20397b9bb3a7f154c9f5c64a0abf7",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-042-1-claim-hisoka",
+    "theory": "bw-042",
+    "signature": "37a5aae79bee3a9772bb53236e3c1ac241a7d8d6a387a06cf5eefeab702f5026",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-042-1-claim-king",
+    "theory": "bw-042",
+    "signature": "6ab15fbfa259a10d1aea372c21a613acf0000b0e51d6b793e34c4fc0d7390849",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-042-1-claim-kurapika",
+    "theory": "bw-042",
+    "signature": "a96c551c6ac49c6ce378482cad4ec4697a2339d75d32e036223c980d319262b6",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-042-1-claim-sinking",
+    "theory": "bw-042",
+    "signature": "d259a0f7fd61b4a35c63b48d4153afe171ffd7f174aba9bc1695fbbfb06fd37d",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-043-1-claim-sacrifice",
+    "theory": "bw-043",
+    "signature": "aba604d9168f3cbcddafcfc4487e6be0252deb42e1ca7556e5e9c0a4d06bfd30",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-043-1-claim-yacht",
+    "theory": "bw-043",
+    "signature": "665ee217f35af37d697c5ce78c656d5ea79dc1a584a141a6e1d22e4ea58defd2",
+    "initial": "undecided",
+    "score": 37,
+    "adjusted": 37
+  },
+  {
+    "id": "bw-044-1-claim-lower",
+    "theory": "bw-044",
+    "signature": "f1d47812c2f5a6fab6b9c63a87b01411cc214fb21f4148fbe68411264d58a8e1",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-044-1-claim-upper",
+    "theory": "bw-044",
+    "signature": "a9f9f897c68006ee7beb6b167032eb3434241dd12fd4a7a14588aa7caafa3e76",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-045-1-claim-bodies",
+    "theory": "bw-045",
+    "signature": "97b351f0e8c47b7ac870e4f737e66b3baece9eab28100914ccd151bc583ba24e",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-045-1-claim-veto",
+    "theory": "bw-045",
+    "signature": "b7f384b23a8b177a8ccff97c9d8e628a69891ced8e2d6cf2c17d42b162d6d1e8",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-046-1-claim-entry",
+    "theory": "bw-046",
+    "signature": "9b4aef07d614b64d6438c16e13d510c2823315d7c5bb6fc53d4934818d1c7a1c",
+    "initial": "undecided",
+    "score": 34,
+    "adjusted": 34
+  },
+  {
+    "id": "bw-046-1-claim-shield",
+    "theory": "bw-046",
+    "signature": "496da811df86a5265b331adac985c3f4454825b620dbd28c69f972491957d257",
+    "initial": "undecided",
+    "score": 34,
+    "adjusted": 34
+  },
+  {
+    "id": "bw-046-1-claim-theft",
+    "theory": "bw-046",
+    "signature": "a004ab1347ac58f7f8ccfc52244ad6445b162a0aa24abbf8df42fee6fa824b8f",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-046-1-claim-treasure",
+    "theory": "bw-046",
+    "signature": "12ed855b7bc49b9868ffa46d0f73bc110deeb8d10a6ebdc9c27e56bb090da279",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-047-1-claim-target",
+    "theory": "bw-047",
+    "signature": "b0d1f2c446aa8ef89d7bbb11d7f107cb8a08d9f338f3409eda3e1e4626b89ff5",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-047-1-claim-upgrade",
+    "theory": "bw-047",
+    "signature": "ab2b7616af2851e8dd6337c6e8f40a49b1388d6eb83e92cc98bf6f5e4f4d8ff1",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-048-1-claim-order",
+    "theory": "bw-048",
+    "signature": "65e0d932e3071796009f858f8c6722e0d71754817438d51c5a35f447ec121468",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-048-1-claim-witness",
+    "theory": "bw-048",
+    "signature": "627203369dd28fd9a33aa6c719a176a5f94ded8658c2ddb1c4415aa468307ec5",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-049-1-claim-delay",
+    "theory": "bw-049",
+    "signature": "90a34f3a0634676d6717cb044d9f4e19037a6860fb9e753d271518d19a962450",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-049-1-claim-motive",
+    "theory": "bw-049",
+    "signature": "d2ab65c8b43cc26fbb97615438d8ade8140cea8b6860c04038dff70c1e860d1f",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-050-1-claim-leak",
+    "theory": "bw-050",
+    "signature": "bdd0ad21916fe2e597b76c82df8e25c1a7e653f342c6b89d54d674ab5dbc6318",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-050-1-claim-source",
+    "theory": "bw-050",
+    "signature": "a4cc0da3f00897552f2ff0c85ca5d3e1e7ba47664afadddba5472e378101eab3",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-051-1-claim-deal",
+    "theory": "bw-051",
+    "signature": "e8ddd5fd894995e46793976c7475085b3cf70343a5614a7aafb7d9949598e773",
+    "initial": "undecided",
+    "score": 37,
+    "adjusted": 37
+  },
+  {
+    "id": "bw-051-1-claim-delay",
+    "theory": "bw-051",
+    "signature": "55c24f696064e59b8078daaf22abf1bb67f15e8bad1f359d094e195183b05112",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-052-1-claim-inherit",
+    "theory": "bw-052",
+    "signature": "2e927e4811e8d956e5a4e393fb5027b208c04e44c4d649ccbafe6dc6c5799246",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-052-1-claim-kiss",
+    "theory": "bw-052",
+    "signature": "8d6ec1206f036f66ffe4f1df5739f4accd476f0d70325b08a04e5528744eddd3",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-052-1-claim-loan",
+    "theory": "bw-052",
+    "signature": "700f1c340d6e723eb496107c8fd3f58c283c42658abb5fd18db1e29068638e01",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-053-1-claim-conflict",
+    "theory": "bw-053",
+    "signature": "1def8cfb06e17867f9e1ed9b9498e423f1726448b09c0b995b873571bb2f4392",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-053-1-claim-mind",
+    "theory": "bw-053",
+    "signature": "93fef40d0540e1ecd649bda47348f1376647445d46d06c5589a24d1b45a27d54",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-054-1-claim-card",
+    "theory": "bw-054",
+    "signature": "16d07bf5b29252f2d484a4af22927f95274696efb32c5546757584ff8e62ab95",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-054-1-claim-exit",
+    "theory": "bw-054",
+    "signature": "b61aee898e846c3224d5409a45c3471249b4f2c0558ffa56541001c14ccafeed",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-055-1-claim-father",
+    "theory": "bw-055",
+    "signature": "6de95e470050d1dfdf40ffad18c4321c99736d5d5b3e7e4b584ddc4dc71e7057",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-055-1-claim-killer",
+    "theory": "bw-055",
+    "signature": "b3de8946a9a71f1bf9bf4b32b690089d96ece0bfd9c14f9813386b64e4acfa77",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-055-1-claim-rule",
+    "theory": "bw-055",
+    "signature": "7d740ff1ebfe8ed13d6289e325ec0d5233e5de49d6cc63675b4ca234d4c7be17",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-056-1-claim-father",
+    "theory": "bw-056",
+    "signature": "1c6aad4b7d250cda314f527a4e2fe970bf9746c9452303e263d4171e3840fe8a",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-056-1-claim-framing",
+    "theory": "bw-056",
+    "signature": "2e9bfb7acd7a99f4ea1e9829811e3b41fff31ddcf1b02f96ff9d3c97a49eed25",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-057-1-claim-makaha",
+    "theory": "bw-057",
+    "signature": "db2b995666ccf94a00211ba4554106be891012893d55ae9a88185d6fd1b0a8ae",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-057-1-claim-scope",
+    "theory": "bw-057",
+    "signature": "a2e6569f12588aa39c124bcc98b4f3dcdfea055c9e81fad7f6f53218addc0f47",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-058-1-claim-secret",
+    "theory": "bw-058",
+    "signature": "be635b6ca245f03fd55ed7016e9be0e0012b10f186af523d396bb23f7c22ac0d",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-058-1-claim-terms",
+    "theory": "bw-058",
+    "signature": "c0c9863a8a94cb17196d901506ac1c1be0588113e2007235e71119c6041e3a86",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-059-1-claim-afterlife",
+    "theory": "bw-059",
+    "signature": "f42fa5c85a62529bbeb902c9cb47a68017717372a448a44d4cd47b7e54fbcfc5",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-059-1-claim-mark",
+    "theory": "bw-059",
+    "signature": "977f6deb33021a51e1a6312bcaf18da27fe00331e95669cc7dcd2f914c0f3bf9",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-060-1-claim-offer",
+    "theory": "bw-060",
+    "signature": "736a0464f2845dd6bcd9ee63971a45b40ac905803041c085971ff6d220a09c29",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-060-1-claim-price",
+    "theory": "bw-060",
+    "signature": "43f5ed74c3c3d8868ab86222d32591315be4aca9ddfd9653b9d5099a11086845",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-061-1-claim-control",
+    "theory": "bw-061",
+    "signature": "d5046b366383e732118c70eb625c8bf93ac5435146263c8df5a9c43dc72f44b2",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-061-1-claim-virus",
+    "theory": "bw-061",
+    "signature": "64be27867ad976ff8ee3681b948e611e251e0785e9a5dbe10d596a33be0390e8",
+    "initial": "supported",
+    "score": 75,
+    "adjusted": 75
+  },
+  {
+    "id": "bw-062-1-claim-count",
+    "theory": "bw-062",
+    "signature": "f2c185aeecf6e920a779dc2fe316eec043224fb9f458bd6d2d71d3370c3aa697",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-062-1-claim-sync",
+    "theory": "bw-062",
+    "signature": "145a3424af5c3208658d42da401bbf2cfb2d0d81e19daf232710631b44592467",
+    "initial": "contradicted",
+    "score": 15,
+    "adjusted": 15
+  },
+  {
+    "id": "bw-063-1-claim-duration",
+    "theory": "bw-063",
+    "signature": "b7907223246dae0bc530728c26d1ac37f6cc5c3adc4d5027573b1ee7fcff6c86",
+    "initial": "supported",
+    "score": 73,
+    "adjusted": 73
+  },
+  {
+    "id": "bw-063-1-claim-escape",
+    "theory": "bw-063",
+    "signature": "922cb6e80bbc0c16614898ad746edf7db1e87b74fa261ddc3048b38a610b865b",
+    "initial": "supported",
+    "score": 78,
+    "adjusted": 78
+  },
+  {
+    "id": "bw-064-1-claim-extra",
+    "theory": "bw-064",
+    "signature": "12ad053dde258e11b268772b1ad9f9c88b2745a076bf0935347bb8b331c77057",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-064-1-claim-land",
+    "theory": "bw-064",
+    "signature": "6afd865ce5420c03d753927b5ee8376d08c317787fcde3c06ec2ba8c1c7025fd",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-065-1-claim-deal",
+    "theory": "bw-065",
+    "signature": "6ede91be28f1b06de67c3c10a5560fe11b9a8ca8b2c713dc604d44aefbbb8eab",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-065-1-claim-search",
+    "theory": "bw-065",
+    "signature": "6846b6af5d4ca58114d9dbf4752cf5b22559dcf838af03b06119511bb894b330",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-066-1-claim-drug",
+    "theory": "bw-066",
+    "signature": "5d857cf79404b138fdf401ef7c146353c8a8e21add66de008714a4c5d2361278",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-066-1-claim-partner",
+    "theory": "bw-066",
+    "signature": "78be9d570f437c536f430c6f94c4288b3155edc0871705a56d2717a4770a9b56",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-067-1-claim-refusal",
+    "theory": "bw-067",
+    "signature": "5038108c08754fdb1783fe37145a58a35d695353610961ee32910032877bd044",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-067-1-claim-share",
+    "theory": "bw-067",
+    "signature": "c968d1dc5c06b76c449574bdd953f4db9484d33bf8eca0a5c726f452067b9442",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-068-1-claim-drain",
+    "theory": "bw-068",
+    "signature": "f47a0e49a896bcf80bc695292809246aaf60cf99d233251476c78ea354f7ed74",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-068-1-claim-exit",
+    "theory": "bw-068",
+    "signature": "28b98ae9e20f86e889c3ea3ae509f6cd490764421cf78bc57b86b8df251ebdab",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-069-1-claim-reader",
+    "theory": "bw-069",
+    "signature": "c26d7b12fcac3d63481f9f6d460fb88e7fabb13fd7e6024510427700078a4089",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-069-1-claim-taboo",
+    "theory": "bw-069",
+    "signature": "062545b135c8285ab0957cf1f9b16ba4c79c3ff9943e5f30817619512983e351",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-070-1-claim-levels",
+    "theory": "bw-070",
+    "signature": "7b03848af9ab63c0e7063becb0e5babb81e736f53f73ee96b324b6d3131c5a2a",
+    "initial": "undecided",
+    "score": 30,
+    "adjusted": 30
+  },
+  {
+    "id": "bw-070-1-claim-team",
+    "theory": "bw-070",
+    "signature": "72280848d6502187ab50aa6fba92c0691fca8dd5f647226b7de0f8b09f58223e",
+    "initial": "undecided",
+    "score": 33,
+    "adjusted": 33
+  },
+  {
+    "id": "bw-070-1-claim-trap",
+    "theory": "bw-070",
+    "signature": "ec0ce9113ab06f2f1720262fcf26b58b3b86918893fd52b42b534d2bdb416621",
+    "initial": "undecided",
+    "score": 33,
+    "adjusted": 33
+  },
+  {
+    "id": "bw-071-1-claim-priority",
+    "theory": "bw-071",
+    "signature": "23d43c7e5864923df85a0f1c0f0d0f37296292b140aba2a99214442f13775065",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-071-1-claim-room",
+    "theory": "bw-071",
+    "signature": "e808d11f155ad91df9c72d97dbc47ea246163c90723979243d73a85417b8bc50",
+    "initial": "supported",
+    "score": 75,
+    "adjusted": 75
+  },
+  {
+    "id": "bw-071-1-claim-winner",
+    "theory": "bw-071",
+    "signature": "6602c9ef07ef87d478305ff8d231e179494607683d7aee41cc689399aa6ee39a",
+    "initial": "undecided",
+    "score": 34,
+    "adjusted": 34
+  },
+  {
+    "id": "bw-072-1-claim-command",
+    "theory": "bw-072",
+    "signature": "adb366d6d6e24cf8bc406add3aa73986683b678b601e3fb7c17c1df6061f67dd",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-072-1-claim-praise",
+    "theory": "bw-072",
+    "signature": "3b0a4ff6be62d26f00704aa27aecf36b4bca515741ec465ca70ac0f601745406",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-073-1-claim-dead",
+    "theory": "bw-073",
+    "signature": "68f5b1dc62fbbfab362393d9abe2e90907342793922d9065d73500bf6b617286",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-073-1-claim-life",
+    "theory": "bw-073",
+    "signature": "b34171183d9da3755edef528a443731d700a4f8c36ba4fdd0629edd672b50fab",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-074-1-claim-creator",
+    "theory": "bw-074",
+    "signature": "541e7fc1214a4765ae9c3d85a840bd919fe9ec7b4f5a88870fe1e6784bffa9a3",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-074-1-claim-curse",
+    "theory": "bw-074",
+    "signature": "3d611ecd3b0cbe255214077fcf70f80fb723d28e769181a423c5c5d9c30815da",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-075-1-claim-knowledge",
+    "theory": "bw-075",
+    "signature": "6bddc0b510813351e46280ccc48a4fa9bfa45664b0342164ff8214767e0239f4",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-075-1-claim-nonlethal",
+    "theory": "bw-075",
+    "signature": "6bff4050563de8074c831a3fb63b6c29e7e760c4703caf3359544b262458b2ca",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-076-1-claim-answer",
+    "theory": "bw-076",
+    "signature": "4b91a96b49dfe18e758e78bd09b0a6174bf3f645c3dc3faaa82311bd8c17de73",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-076-1-claim-ties",
+    "theory": "bw-076",
+    "signature": "e5a009113db3146f44b05cdcb564dd4c512043b3ac140e14900c26d94ce12a2a",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-077-1-claim-grant",
+    "theory": "bw-077",
+    "signature": "f5a7257cf780ff3d40dc37baaa849218d96c61e70576080596a7186af78e0efb",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-077-1-claim-memory",
+    "theory": "bw-077",
+    "signature": "49cbadc31fea9a7ba2fbb2526c66e0251ee9f4161fc2ccb82f48bd3b5a1307e4",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-078-1-claim-hall",
+    "theory": "bw-078",
+    "signature": "b7000ef92a716416eb0c4b85f304380f1bd5e400c2819cfdb17354240cadbe0f",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-078-1-claim-relay",
+    "theory": "bw-078",
+    "signature": "6de72ecfefda45afda7c2d812b7cb29733f1f9c79c96b1fa8318b0dff54be391",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-079-1-claim-gum",
+    "theory": "bw-079",
+    "signature": "205bc41c2ae8ab334b145acf77c03c7ffd2e1c86dd0715bf3bb6191f3825bd13",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-079-1-claim-vision",
+    "theory": "bw-079",
+    "signature": "8a703dc87074664e79fc23e9215359fe6de14de4ab885519679daf8f920376b5",
+    "initial": "supported",
+    "score": 75,
+    "adjusted": 75
+  },
+  {
+    "id": "bw-080-1-claim-death",
+    "theory": "bw-080",
+    "signature": "b4646c7970acff5c5091a0ba4a59b4f71d2fe52ca46c90c15eb73b65ed48eb59",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-080-1-claim-duel",
+    "theory": "bw-080",
+    "signature": "e9d2872735648c55c65e70391935c815e3bc1ea486773c2a1b9420e1c7f8d203",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-080-1-claim-escape",
+    "theory": "bw-080",
+    "signature": "5b4800336b09f1f4b6e7c188912cc27a044cd1371591a215071bc4f07bfbfbc2",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-080-1-claim-survival",
+    "theory": "bw-080",
+    "signature": "dd87977952069e616f76ca61e0f5975cf74bada31c7361838b2436de32c5637b",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-081-1-claim-flow",
+    "theory": "bw-081",
+    "signature": "4c3ffb26888f99654549d3ffe52641806c203d35c332dd13e7645cf8330d7fe2",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-081-1-claim-persist",
+    "theory": "bw-081",
+    "signature": "dd9c0c0cb75d8b5686f9f87f237afabaaa62cb8866e0a59bcc4e49eb819ecea8",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-081-1-claim-pool",
+    "theory": "bw-081",
+    "signature": "db5b6fcddb67ebd2df72d12a1388bb1e67b26e746f75fadae36549cea3addd4e",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-082-1-claim-choice",
+    "theory": "bw-082",
+    "signature": "c1caacb30a56ac91e566e0722043972624d4f9af526e1c810b0b41dd36c56784",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-082-1-claim-timing",
+    "theory": "bw-082",
+    "signature": "179329dd51184a4c13eee78146fbee62a7593ef306ee4bd4cca5b9303a2c69a2",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-083-1-claim-cost",
+    "theory": "bw-083",
+    "signature": "65a964a75959aef916c4feba86875fb9850ad60673d5b4b2f1ce0cf547c42f9a",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-083-1-claim-plant",
+    "theory": "bw-083",
+    "signature": "d9c6f4eb745721752acde8c87aeb23fc1f11d357b920fae0c1ac1749064cbaa2",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-084-1-claim-bound",
+    "theory": "bw-084",
+    "signature": "4cb581a348509037ef8487fd5f7cec9bbab86d09767c32b350e67a439e95f191",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-084-1-claim-collapse",
+    "theory": "bw-084",
+    "signature": "a452eced5c92b8b91c956af9b0248c352274e77b16cb818507e3c8804026b77d",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-084-1-claim-ritual",
+    "theory": "bw-084",
+    "signature": "b351674774c16e2ab6103a102a58875ed1b8f55eb27fc239ebd26b325b601425",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-084-1-claim-survive",
+    "theory": "bw-084",
+    "signature": "5833c9cce2095d41c813acc01be8e129989ab35ae343f2ab2b530603f6be3ff3",
+    "initial": "supported",
+    "score": 78,
+    "adjusted": 78
+  },
+  {
+    "id": "bw-085-1-claim-finale",
+    "theory": "bw-085",
+    "signature": "0d3e9458d3758f307662fd00d20796b6a9dedc17187d2b0e0c03a44b8b56f6b3",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-085-1-claim-stop",
+    "theory": "bw-085",
+    "signature": "9c705276b8cf388b5f821b879baeb813f2d5d9e78ad7533bcb6cc1fd1342ba14",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-086-1-claim-father",
+    "theory": "bw-086",
+    "signature": "fb9de52f6dcce72bfe2de663a746469386c7798cb06565f60574a66c5b9cc706",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-086-1-claim-mother",
+    "theory": "bw-086",
+    "signature": "04ec61a98bdf0e9d7f6f0f135d2e05097fb3a6a6d0271834faaef2046580f79b",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-087-1-claim-choice",
+    "theory": "bw-087",
+    "signature": "90c0b4203bbd7d334e8249fdc7009356847229afe8c0827d2bcb1c2bfa4d5dfc",
+    "initial": "undecided",
+    "score": 37,
+    "adjusted": 37
+  },
+  {
+    "id": "bw-087-1-claim-price",
+    "theory": "bw-087",
+    "signature": "51127dc2df151b0a2f3f478860d5eeba680a7bc66bd49328e969ba3c50885a82",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-088-1-claim-cause",
+    "theory": "bw-088",
+    "signature": "c8c8b05c91e0415dd19f6d2e92fa684406b854591b57a69d2091bd255385c795",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-088-1-claim-need",
+    "theory": "bw-088",
+    "signature": "0c71e5b0d6306025c119aca627691e95038e346cd90800d5b4c54af974035095",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-089-1-claim-access",
+    "theory": "bw-089",
+    "signature": "543a8f5f764aa3316959edb54a0c604a64d12f14eaccb30d49fe82b36b1989a6",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-089-1-claim-duel",
+    "theory": "bw-089",
+    "signature": "d310d6ce80d23ba0326c7e93ca976f8c796f9835200f8f6f974fd82a4fd29aa5",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-090-1-claim-diversion",
+    "theory": "bw-090",
+    "signature": "f1f0884ad0e8c19aaf0ed14af8f2f3c9d7063d800c3fb55bf23f31ad0965c3e4",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-090-1-claim-guard",
+    "theory": "bw-090",
+    "signature": "f5bae8a9c7f4e88fa08fb5d729e59a228d92134d38294ffffcb85b3343efddaa",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-090-1-claim-host",
+    "theory": "bw-090",
+    "signature": "788a130b5f458c46f7639f72920ef04d3873c93b83a847b68e3b618d0ec11e52",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-090-1-claim-identity",
+    "theory": "bw-090",
+    "signature": "ec698961edb63226f9d22f6260f104d20e33e7b6fd804c48fd5f7fc98b475723",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-090-1-claim-priority",
+    "theory": "bw-090",
+    "signature": "6992f8f0f6817a7f4536cc978c9f0c380ef19b75198858eb46a2c97ff76c342b",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-090-1-claim-relay",
+    "theory": "bw-090",
+    "signature": "3cd374257cc0df964164785375a41e63d6cdba94528091bbe6beb2693388f314",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-090-1-claim-rice",
+    "theory": "bw-090",
+    "signature": "bff21e258a3d8e3124053630aca930fd36945786c0529e46294a6b9da2506da4",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-090-1-claim-target",
+    "theory": "bw-090",
+    "signature": "d3c227112dadd0aa9e96fa87ffc6badafd1d53989f48c6d4828a1fb3c71a6d47",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-091-1-claim-advantage",
+    "theory": "bw-091",
+    "signature": "82f8dbc54a37ca23e8446da53d91a21d33f515c63761bb8a34b4dbae9a612ff3",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-091-1-claim-deception",
+    "theory": "bw-091",
+    "signature": "0dc3299192377d8528c30e94538811f31bf2f2df677bf3286bfbd6f2a01ba2d3",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-092-1-claim-cleapatro",
+    "theory": "bw-092",
+    "signature": "43fc663356dadc7cba670cff7b7cda1f4bde46d8db539c411360cc1a6e517aed",
+    "initial": "undecided",
+    "score": 48,
+    "adjusted": 48
+  },
+  {
+    "id": "bw-092-1-claim-kaiser",
+    "theory": "bw-092",
+    "signature": "e0cbc81318e25363dedecfc303e970441d2e32484c446770f5d3475d48685954",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-092-1-claim-mizaistom",
+    "theory": "bw-092",
+    "signature": "21240a80883c215b6dca864d3bd084a891a6f92562ba84ad2116406a93df5322",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-093-1-claim-alone",
+    "theory": "bw-093",
+    "signature": "65810795082ce6166191d7a17e8782611887b39eff937754df3e4c587a087267",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-093-1-claim-rush",
+    "theory": "bw-093",
+    "signature": "c046fc085071fac42185e89d71536aef258a17bdd66f92783bce367b90c97a47",
+    "initial": "undecided",
+    "score": 40,
+    "adjusted": 40
+  },
+  {
+    "id": "bw-094-1-claim-father",
+    "theory": "bw-094",
+    "signature": "2ea256500836bddc8f00c6b68163e5d46e80c2397e31071c8d2c3673d467549b",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-094-1-claim-mark",
+    "theory": "bw-094",
+    "signature": "b5f6500a32b51d5c3afaa78a81f8f784786d07d80de3a63696d116055fde95b2",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-095-1-claim-persist",
+    "theory": "bw-095",
+    "signature": "5f8070acac3c6574bea614048a499e08c6ac2010df80e44f6b522fa712f1a8d6",
+    "initial": "undecided",
+    "score": 37,
+    "adjusted": 37
+  },
+  {
+    "id": "bw-095-1-claim-trigger",
+    "theory": "bw-095",
+    "signature": "33bdc0acd1d1affdcdb3317ea173455433d95d17031a13922c82266cd1ed9769",
+    "initial": "undecided",
+    "score": 37,
+    "adjusted": 37
+  },
+  {
+    "id": "bw-096-1-claim-cause",
+    "theory": "bw-096",
+    "signature": "f5fec5a8602669ae2adbbbe0607dfda3daf22765b4904ec76711f98063958809",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-096-1-claim-return",
+    "theory": "bw-096",
+    "signature": "c2617f90a4af490daf0b663e115617a4648287450b62e934594159cf1fc5ef6d",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-097-1-claim-festival",
+    "theory": "bw-097",
+    "signature": "5dc09dd976f39559b9a53f5cc5ec141b9a791e4fad27e306d921dbfd09b752bd",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-097-1-claim-warning",
+    "theory": "bw-097",
+    "signature": "256cc072e2e5cb0a2eec5936a0d5a8cf4f1f33daae832f8c41c8d5475b169b5e",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-098-1-claim-control",
+    "theory": "bw-098",
+    "signature": "d1b2d2f33020e451c5eefd391201156e0f1027b31970be39e431f9f9b4596174",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-098-1-claim-death",
+    "theory": "bw-098",
+    "signature": "ecda952c1afc7d74aeedfbc1c948413bb813a212c8c1676c167fe3486b8eda06",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-098-1-claim-guards",
+    "theory": "bw-098",
+    "signature": "1a486a3550d2f695820caad79b9a0584a9b37f51f7f97333b47e9988e61ccb1a",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-099-1-claim-error",
+    "theory": "bw-099",
+    "signature": "f42d4ce0a9ab730afd33faa8a99e9c4af6331752250d9b638b1571c96af6e1b0",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-099-1-claim-fall",
+    "theory": "bw-099",
+    "signature": "9718bd23c329ee17349aad4cbd2bf68ad9a505e093a176fb3a49d4fd7b6c2c85",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-100-1-claim-identity",
+    "theory": "bw-100",
+    "signature": "43175e8ea190a1b1f20090fad8692e95a905cc4d3367d416fe85468c97a86238",
+    "initial": "supported",
+    "score": 75,
+    "adjusted": 75
+  },
+  {
+    "id": "bw-100-1-claim-trap",
+    "theory": "bw-100",
+    "signature": "541c71daab443fd7629598e7cf3b9f5788f458087b03ea51bb9e69899c2f6f10",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-101-1-claim-contact",
+    "theory": "bw-101",
+    "signature": "d10ac24092db6754d8ac595a0e011c7a825e78e48d8fc940e4ec17fc2ba82b80",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-101-1-claim-control",
+    "theory": "bw-101",
+    "signature": "c0d51516d22f5dbbb7ec261df2a3ee0b39586d073b27df148bb89e6927b12de8",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-102-1-claim-channel",
+    "theory": "bw-102",
+    "signature": "4af5ff739c3972dda8695ac504a84f0a20e238150b56871f8634b8d70c130e04",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-102-1-claim-pact",
+    "theory": "bw-102",
+    "signature": "99286b67b44fff5321fc4e145c26443cbe951c7cbf8c68329d4bf8a024cab902",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-103-1-claim-kill",
+    "theory": "bw-103",
+    "signature": "ec5e965070b42dbb1032e609cec8bd9c376e571a9c27684dc8845a7ffc7d9543",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-103-1-claim-motive",
+    "theory": "bw-103",
+    "signature": "520674cf6f8ca95a2f3dd7ad92a102c5e4bd442e4bcb9159195685fa8dbff171",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-104-1-claim-death",
+    "theory": "bw-104",
+    "signature": "800611e66c15e411caafe5891f408e2829e26850dc4e79c9ea88d3cc1ee733d8",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-104-1-claim-pact",
+    "theory": "bw-104",
+    "signature": "93bd7c27d8cd18c13a00fa9c677e5600c68c8a495c1b3bdf3d528b2f4429c432",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-105-1-claim-death",
+    "theory": "bw-105",
+    "signature": "d7a07f05d65aa9278afeff2646cfdc731d45301ce442259ce6abf276f0582ebb",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-105-1-claim-role",
+    "theory": "bw-105",
+    "signature": "4a3eb37b93cf9891a42af875e5fc06c1d486e39e716b4719b42c41a9670e6d88",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-106-1-claim-effect",
+    "theory": "bw-106",
+    "signature": "05227d51d8156df575f25b9527208f4f4894121173125dbd4322832c573c3770",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-106-1-claim-water",
+    "theory": "bw-106",
+    "signature": "8e2bd35b1309bf49133bde67b1bffefbfdaeeee94d6cd116b8262898f480246a",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-107-1-claim-barrier",
+    "theory": "bw-107",
+    "signature": "8f9b1753a263576b92f53bf419ef6d4932a1ec3f557f4a060d647ac30f932ed0",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-107-1-claim-contract",
+    "theory": "bw-107",
+    "signature": "ccfd42b66a01af391bec19deabddc73758470a4aeebe3fcf93bea4f0443cef94",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-107-1-claim-pact",
+    "theory": "bw-107",
+    "signature": "bba125d9606e532ae0892a84f0815de9cf04cb07468426f908f20e996dd48ab5",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-108-1-claim-mizaistom",
+    "theory": "bw-108",
+    "signature": "89bfbd5be1bc0698cfa16d1a52f070d9989c56170c2b98abe05b17fde80d4c37",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-108-1-claim-saiyu",
+    "theory": "bw-108",
+    "signature": "bbc6a7cdbb350792fa56933153e0e1fa801e41219723980a4e4ff7c2f91f1c88",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-109-1-claim-prevent",
+    "theory": "bw-109",
+    "signature": "b6f12da4c5b654bbaeac294948d9d7401788d879509da4f3dff6ad7d47e686b0",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-109-1-claim-revive",
+    "theory": "bw-109",
+    "signature": "ac6ddd5a55dfa92dcf42f2d84513d06f13ea1f19180b3ae5cc3feeb8fb09cf75",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-110-1-claim-city",
+    "theory": "bw-110",
+    "signature": "a1d5d27c4e9bcdf8791c10775440e05dae62b1f7f701eab7458ce774de3c751d",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-110-1-claim-date",
+    "theory": "bw-110",
+    "signature": "3c28a470a4152596a857f3ef99ac8392aa9e4be0d0600554f18ebf4193e5feed",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-110-1-claim-mother",
+    "theory": "bw-110",
+    "signature": "cf6ccae77ce8fe6ee74d9d77215902e6a65ef32533e23d3ca3c1ca1343d2a3e2",
+    "initial": "undecided",
+    "score": 46,
+    "adjusted": 46
+  },
+  {
+    "id": "bw-111-1-claim-city",
+    "theory": "bw-111",
+    "signature": "e73c1d46730c110974445185cca6297a75e3ec799a8d8a42b7c248630515bd7f",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-111-1-claim-father",
+    "theory": "bw-111",
+    "signature": "ac6c7668bbb6dda90d761002b85eebca12cc445c8ea1910a8108c2478591c790",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-111-1-claim-first",
+    "theory": "bw-111",
+    "signature": "048dd60bb5676999d77c2bac7f1268ea791e1f7b8bf45536b85cdc4ecf62835e",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-111-1-claim-mother",
+    "theory": "bw-111",
+    "signature": "2966cf800ee8e17502e7070bceaf964c04a0e9fc11b1244309420c6d91527afe",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-112-1-claim-brother",
+    "theory": "bw-112",
+    "signature": "007d1fc451e095e516fc1198e3e509b54a5477e4e7200cbeeb67bb63606bc01f",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-112-1-claim-join",
+    "theory": "bw-112",
+    "signature": "a586de96590732c4335629b11779d5aa76a731c093f60ef6f6a75123d044a435",
+    "initial": "supported",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-113-1-claim-draft",
+    "theory": "bw-113",
+    "signature": "7ca07ee8aa7c4ec47c9a728f64eea8640731defe12b8a5113a1adf557580af3c",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-113-1-claim-rewrite",
+    "theory": "bw-113",
+    "signature": "4e0a67b01f569d429ff0cbc4dabf721c7216da9aaf8e1dabc670553a8863c2f1",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-114-1-claim-age",
+    "theory": "bw-114",
+    "signature": "a22078acd1d8d45b50f6e2b8e870ad160ec058656930f021fea95d2de1f181a3",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-114-1-claim-infection",
+    "theory": "bw-114",
+    "signature": "8e07d535b642abc19ab5bcc153e853d41216825b836cf3b01127df85cd91e41e",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-114-1-claim-mind",
+    "theory": "bw-114",
+    "signature": "a5a5ae439834887647107519226b656033920930a139512a188abf7ca5a1c868",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-115-1-claim-import",
+    "theory": "bw-115",
+    "signature": "da5707abfa0f39376e41be2861320c1e8429621738bf2162a4071afe8a3f4e37",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-115-1-claim-isaac",
+    "theory": "bw-115",
+    "signature": "7d355fe18ca653762aabbcfc84cb1e83cbd834bb42a68c4d81c111a4fe9c3d48",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-115-1-claim-plot",
+    "theory": "bw-115",
+    "signature": "ad3ee356e1ed040b5a89a5787a2a4b5742d69afcee24db9e6f6b807476dfa3fc",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-116-1-claim-plan",
+    "theory": "bw-116",
+    "signature": "6ac2cab85eb51a5127c063437a97b0a1e03268d88e84f1a6340d67cf315ce833",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-116-1-claim-treaties",
+    "theory": "bw-116",
+    "signature": "d338a8f3034fdde45dd14775aecacfa3ba5c9fbf6ed010cd1b42c932b313aeac",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-117-1-claim-aid",
+    "theory": "bw-117",
+    "signature": "f7b8b1c717e63af078e252be08c1d50d7a9e15134110fbdf82b0899616d40f57",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-117-1-claim-promise",
+    "theory": "bw-117",
+    "signature": "0ed284e62ddef869c49936c14a7ca6d6bbcebb73f290cf84a61a99800df78c90",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-118-1-claim-challenge",
+    "theory": "bw-118",
+    "signature": "2a25eac6a0427c591785e521ddc32ba92ef90bc360f2555e44afdb464183c927",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-118-1-claim-search",
+    "theory": "bw-118",
+    "signature": "72f5a94f3b2b20a1e7a153da67a5a9a97ebb7dd1e79c1ad8048159bf465e6df6",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-119-1-claim-delay",
+    "theory": "bw-119",
+    "signature": "c4d367b2ce5c736a2bca02acf6b47cdd819eee9f04acd5b80611ab8ab66eb0c6",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-119-1-claim-nomination",
+    "theory": "bw-119",
+    "signature": "77dcb48a5337e05be4540f5b28b2ffe6f55cde5a90961062f7076b9755d6bc59",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-120-1-claim-escape",
+    "theory": "bw-120",
+    "signature": "a79f5807ea763751ac84a404609bb276dcfff6cff7a6ced0f6512bdba3237e62",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-120-1-claim-venue",
+    "theory": "bw-120",
+    "signature": "278ffe8d5ab393ea5cb2d706ef5857f2979d3b138e4f0e71ef2d4531a970b575",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-121-1-claim-bait",
+    "theory": "bw-121",
+    "signature": "612d66f8546707558b2a61b955a3d0a80eff629e51fd97127d6996b40af49c62",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-121-1-claim-response",
+    "theory": "bw-121",
+    "signature": "ec302fe7c79e001352e3a7d97b2d5b54b0ed12d2a064eaa02261284507b642f9",
+    "initial": "undecided",
+    "score": 37,
+    "adjusted": 37
+  },
+  {
+    "id": "bw-122-1-claim-chrollo",
+    "theory": "bw-122",
+    "signature": "7c55d0a97c537550bfd9b1896c36f6c601468ade4c116bc7883e50fd55821d7b",
+    "initial": "undecided",
+    "score": 34,
+    "adjusted": 34
+  },
+  {
+    "id": "bw-122-1-claim-hisoka",
+    "theory": "bw-122",
+    "signature": "ac523ad236e6a2501f09bc8f84a23325376c3bb43737c58802217dcaf1225681",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-122-1-claim-pariston",
+    "theory": "bw-122",
+    "signature": "5f35ecc9c2618bf299037092cbd3069ca717a126cdfcd4149d79b860c0821742",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-123-1-claim-festival",
+    "theory": "bw-123",
+    "signature": "adc144806b55d1c8d3d5904101cb774376c3463c5ca670aed446a81ce0f3f83e",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-123-1-claim-innocence",
+    "theory": "bw-123",
+    "signature": "98942eaad9263b316914715fc103a88f1627d2c7d1046e4fb21f030cc24870c7",
+    "initial": "undecided",
+    "score": 40,
+    "adjusted": 40
+  },
+  {
+    "id": "bw-123-1-claim-warning",
+    "theory": "bw-123",
+    "signature": "2d51469b8432f7debf3b1bb036d9ac3bfc6fe9fd557df7d20945c05fff9c1ecd",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-124-1-claim-alliance",
+    "theory": "bw-124",
+    "signature": "5f78afc02a447064e420c7c8db8d8a096494f96d1822082eb38a1ef9c0292383",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-124-1-claim-bridge",
+    "theory": "bw-124",
+    "signature": "b36042c2b26844db1c78f01d73315238d62b5e42299f766699a30335bdad3c29",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-125-1-claim-attempt",
+    "theory": "bw-125",
+    "signature": "d36c0a69caf902d864d21d6b1a3ee929ad35a1060eeae94a459298caa05f2e5e",
+    "initial": "undecided",
+    "score": 40,
+    "adjusted": 40
+  },
+  {
+    "id": "bw-125-1-claim-break",
+    "theory": "bw-125",
+    "signature": "635443bd39d36aff7ac0d2aec85c22c89ce4a0f40bd5e4aaafa4c48e5d0dc267",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-125-1-claim-woble",
+    "theory": "bw-125",
+    "signature": "4a6fc958a94cd6d5681a747739448ada321b3cdbb806ee19de64469714b64445",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-126-1-claim-death",
+    "theory": "bw-126",
+    "signature": "79425f02246c4ddb7671907684377a8b6bafa34e46ad8e5f3daf0969b46b5524",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-126-1-claim-gift",
+    "theory": "bw-126",
+    "signature": "61b9580dd452f999b274e42d6def1c864f101425e9f6ae1a585da05a279daddd",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-127-1-claim-attack",
+    "theory": "bw-127",
+    "signature": "721f504f7ae09d2e380f0ff1f8729d8f00b17c5fd0bb4935715ac93d3badab43",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-127-1-claim-return",
+    "theory": "bw-127",
+    "signature": "8e4d806220a4b485fb7ad97254c0f057ab4acafc6771699900863830ba39c57b",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-128-1-claim-final",
+    "theory": "bw-128",
+    "signature": "4bedb167fcfccc325538caf95e6658c0f10bc423dee05c497dbd3d3e6a4f1529",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-128-1-claim-prince",
+    "theory": "bw-128",
+    "signature": "5aa9f69aa5dfc55201f9194b63156d41ad9d74eb3017239c5e2ab2197aea01de",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-129-1-claim-father",
+    "theory": "bw-129",
+    "signature": "31467792edc346978c264701b924340cac5a33f015212a42f06c45ee7e6c565c",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-129-1-claim-oito",
+    "theory": "bw-129",
+    "signature": "78d2909cbdc827186a1683b18ccc4df91eee8b94e99dd17db7ea64427c48ae13",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-130-1-claim-control",
+    "theory": "bw-130",
+    "signature": "9396927933b0e8f11657898e36bd931f5c90c4c50db1b2bd106e64ec9a9088c5",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-130-1-claim-copies",
+    "theory": "bw-130",
+    "signature": "5777cf60da45401f2aadedaf74ee23ed4105aa51b7828a3158e74283876cfcd6",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-130-1-claim-thread",
+    "theory": "bw-130",
+    "signature": "6a2f2df7155a137491a68019be4528acfaae71d5acdedb945e32bed4d1f55671",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-131-1-claim-guise",
+    "theory": "bw-131",
+    "signature": "d53d0126384d985dd2d01c8dfd5b0a35efee5c5572e84aa9cf68f6934d95d3bb",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-131-1-claim-mission",
+    "theory": "bw-131",
+    "signature": "12b6b54e264347aa3463d10a62ec1ed2b3a4b559dff3bd3a35cae2a2048d6a0a",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-131-1-claim-remote",
+    "theory": "bw-131",
+    "signature": "a06aa922b365e607f62bf63be54030c66f86b915cccbe184f6e1041138048fb7",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-132-1-claim-attack",
+    "theory": "bw-132",
+    "signature": "5535da3a855656802b98a3e48b42dfd14207be9ce810806cd41a92966b5102f7",
+    "initial": "supported",
+    "score": 75,
+    "adjusted": 75
+  },
+  {
+    "id": "bw-132-1-claim-body",
+    "theory": "bw-132",
+    "signature": "4692da3854c8fc9b020c2841f2c20493b18b51c5d034889ba5cc6ccbf03f9c63",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-132-1-claim-break",
+    "theory": "bw-132",
+    "signature": "5774b23d77d2310cd98306fff79cbc527d1852a370d408a99837705b7d309ae6",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-132-1-claim-chain",
+    "theory": "bw-132",
+    "signature": "0c4a0257814a4abdcbe93ef05408a6fa5b21503abe2fab7a1c02c2888686a9c4",
+    "initial": "supported",
+    "score": 78,
+    "adjusted": 78
+  },
+  {
+    "id": "bw-132-1-claim-double",
+    "theory": "bw-132",
+    "signature": "a58e7ad319364860278774656ee25f619acced0857904c939d6f18c50cb9ea12",
+    "initial": "supported",
+    "score": 75,
+    "adjusted": 75
+  },
+  {
+    "id": "bw-132-1-claim-exit",
+    "theory": "bw-132",
+    "signature": "9c8f3a3b9d8df97ef3e69591c4fe9f2bc40944728b3b8da579b8bdcae8a5b7ca",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-132-1-claim-eyes",
+    "theory": "bw-132",
+    "signature": "45f0b31bd83a82eda0167c5c8368e2c3c18047cde5b405cd66087ab71e0b23db",
+    "initial": "supported",
+    "score": 75,
+    "adjusted": 75
+  },
+  {
+    "id": "bw-132-1-claim-radius",
+    "theory": "bw-132",
+    "signature": "52e6e2c8c46064e6d197bd5679a931d326fe1c26cf98bbf458d2da86db946b04",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-132-1-claim-risk",
+    "theory": "bw-132",
+    "signature": "eaa067fd0a819e8eb8fb039b0cf58bc2a7c189f14d1c3af32ef0696e1ec1a07b",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-132-1-claim-window",
+    "theory": "bw-132",
+    "signature": "0e6256300b033c2d103950644fe6a3c01ba13db7ed60e914394e95ab60e84262",
+    "initial": "supported",
+    "score": 75,
+    "adjusted": 75
+  },
+  {
+    "id": "bw-133-1-claim-agent",
+    "theory": "bw-133",
+    "signature": "5c8e782265fc850a8f3bb6e3df63a7e722dd2739d4cce04afd24aa4528ac32a3",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-133-1-claim-aid",
+    "theory": "bw-133",
+    "signature": "e7e1436cd47c521c56cb863f1765d39eac80dd9ee7e3926848f34f078fb0f363",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-133-1-claim-ban",
+    "theory": "bw-133",
+    "signature": "4bbc332645408a52d5f8ba14d72ac07271a614c82067e5d5c81ef2f4532eaf80",
+    "initial": "supported",
+    "score": 75,
+    "adjusted": 75
+  },
+  {
+    "id": "bw-133-1-claim-book",
+    "theory": "bw-133",
+    "signature": "948d6c7c4a93b7f7956d0d8eabed10c7e1f3c6d8f0d84272ed3e932d1d135763",
+    "initial": "undecided",
+    "score": 44,
+    "adjusted": 52.5
+  },
+  {
+    "id": "bw-133-1-claim-career",
+    "theory": "bw-133",
+    "signature": "ef46594b82e35f065cf2e2877a2661a542c678d59702290ab27fc75deac86ac7",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-133-1-claim-dates",
+    "theory": "bw-133",
+    "signature": "d6fd0081ccb8b0ed96debe8acd9153d45286e1d982862b8a01f34f92c41a55a5",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-133-1-claim-death",
+    "theory": "bw-133",
+    "signature": "f0d2e65beb75cfae8586a2a3c32891d57aa1226578a6ede2df45f6c8cb6261b1",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-133-1-claim-don",
+    "theory": "bw-133",
+    "signature": "428c79eeba0b183aa8630e234f2de66e254e21485bb270b47be834e485d42b69",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-133-1-claim-feud",
+    "theory": "bw-133",
+    "signature": "e7cf8fc831c9ffe214bf028699cb642ac619bd197504f248a315667090dad2f6",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-133-1-claim-gate",
+    "theory": "bw-133",
+    "signature": "15e3d2772ed5545134f1c4340674eb7d159d70f45e1f0b90c39bd7747076fe25",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-133-1-claim-identity",
+    "theory": "bw-133",
+    "signature": "dc49405d05419054fd5220ceb220e9b104ec92b5ffe659042c6a7a6d3a481f52",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-133-1-claim-leak",
+    "theory": "bw-133",
+    "signature": "807430bf457b48df729928d703ccafa0c723cfbd6b93ab1c5850d1d9be433b00",
+    "initial": "undecided",
+    "score": 50,
+    "adjusted": 53.84615384615385
+  },
+  {
+    "id": "bw-133-1-claim-meeting",
+    "theory": "bw-133",
+    "signature": "cf9c9cdf826ef5a07e1b9e01ef89b5c867668138ec48d9f8844609703914601d",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "bw-133-1-claim-nen",
+    "theory": "bw-133",
+    "signature": "70632e964ce96c0d859a35c4d952bb0422d6c516011bfb16859c38a09de9e779",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-133-1-claim-order",
+    "theory": "bw-133",
+    "signature": "aa99b9b1b3c9f0a3f6ca80be56e1eb37785ada113b3fb12d8ac95d69b4d23c12",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-133-1-claim-origin",
+    "theory": "bw-133",
+    "signature": "bed8dfc77247ffcdb0e25ff1e989a0938eec28c01ba79ef6721ed815e6bd91bd",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-133-1-claim-queen",
+    "theory": "bw-133",
+    "signature": "7cf0d4abaae96c0dfa8f5e96773b949245be5548149699e06efc43085e477a2e",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-133-1-claim-revenge",
+    "theory": "bw-133",
+    "signature": "faac0425e887bd36572a24b74d14c8387c0537a7617cee3b7bf97a40590ad710",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-133-1-claim-sarasa",
+    "theory": "bw-133",
+    "signature": "e502a3155e2a996ad7cba4b5570ee28ee6bd9c506911e1a075925e695f7617e5",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-133-1-claim-secret",
+    "theory": "bw-133",
+    "signature": "d5737a89a2493e59422a2b24b490c190b64d3c7c447f840a2ed033917515bc9c",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-133-1-claim-survivor",
+    "theory": "bw-133",
+    "signature": "fda9769bf387a5e621fd705681b001bf1c351ae81ae644f4a55e99e2bd139ec7",
+    "initial": "undecided",
+    "score": 42,
+    "adjusted": 31
+  },
+  {
+    "id": "bw-133-1-claim-tracker",
+    "theory": "bw-133",
+    "signature": "1ee04e8d21e540b30d4bb2b9ee12a69e4b9dc4a1c76737938524ba1948ef23b8",
+    "initial": "undecided",
+    "score": 38,
+    "adjusted": 34.54545454545455
+  },
+  {
+    "id": "bw-134-1-claim-final",
+    "theory": "bw-134",
+    "signature": "a3bd8bfcfb9e88f8f8a1020cc28dbd1514a64f2904820a206c37aa01378f8f76",
+    "initial": "undecided",
+    "score": 47,
+    "adjusted": 53.888888888888886
+  },
+  {
+    "id": "bw-134-1-claim-oito",
+    "theory": "bw-134",
+    "signature": "0bf6fafe456d516e61dc6c6dffd8d4c7bb69ec59bb49d6f7afbb468cbda634f0",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-134-1-claim-prince",
+    "theory": "bw-134",
+    "signature": "f6b1be6638011664c3cd1ed778fa8c1e8b35593f808a4266b27396d927964f40",
+    "initial": "undecided",
+    "score": 41,
+    "adjusted": 37.27272727272727
+  },
+  {
+    "id": "bw-135-1-claim-eyes",
+    "theory": "bw-135",
+    "signature": "2c02954d42ef5fa311e1cc845d11f86de9873dbde090b1c6c7cc2974527fe73c",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-135-1-claim-order",
+    "theory": "bw-135",
+    "signature": "abf7dc6451ad595806b99b0525af6e94258f63bc833eb84b54fae98f58328b0d",
+    "initial": "undecided",
+    "score": 39,
+    "adjusted": 27.857142857142858
+  },
+  {
+    "id": "bw-135-1-claim-sarasa",
+    "theory": "bw-135",
+    "signature": "e1c90fc09f51327cdb36b1ed813bb583ccad0ee6f0f2f6202297a919982a040b",
+    "initial": "undecided",
+    "score": 35,
+    "adjusted": 26.923076923076923
+  },
+  {
+    "id": "bw-136-1-claim-alive",
+    "theory": "bw-136",
+    "signature": "918a92b4d8d8dbe1cef6d413efe7ec86d509172d232f8cbfa9ccd7020c2413e3",
+    "initial": "supported",
+    "score": 75,
+    "adjusted": 75
+  },
+  {
+    "id": "bw-136-1-claim-vision",
+    "theory": "bw-136",
+    "signature": "e2bc179f440444534baf5b62ff62cbbe44c30a06de9be931a204462ae8f2fe60",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-136-1-claim-witness",
+    "theory": "bw-136",
+    "signature": "de045b964a9fd16415a00cba299b40129e33b8eebe11742ed7e9e1fa49bb6d05",
+    "initial": "supported",
+    "score": 70,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-137-1-claim-death",
+    "theory": "bw-137",
+    "signature": "97347c58d07f34b4a4a033570963b9fc06a227e0e34153233e3998dee19b894b",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  },
+  {
+    "id": "bw-137-1-claim-rate",
+    "theory": "bw-137",
+    "signature": "ed2e9b6c03e2eb10118c8e22a2bf47cbbfc48124aaf4691437525b9e67832033",
+    "initial": "supported",
+    "score": 75,
+    "adjusted": 75
+  },
+  {
+    "id": "silent-majority-kurapika-1-operator-guard",
+    "theory": "silent-majority-kurapika",
+    "signature": "72d4ef27229ad7a01d239103a0b3c345f6e4a7fe7e61b7eed811990c48646fc9",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "silent-majority-kurapika-1-operator-operator",
+    "theory": "silent-majority-kurapika",
+    "signature": "bd27e7d371bc53976dd1aad7e506a2edfd5edcad865f4ed0f2956662f4f48b27",
+    "initial": "undecided",
+    "score": 45,
+    "adjusted": 45.833333333333336
+  },
+  {
+    "id": "silent-majority-kurapika-1-operator-range",
+    "theory": "silent-majority-kurapika",
+    "signature": "4b807fc81ec3693d2385312cec3cabd4e347cbf13a083b862115e8fb0edcd6f4",
+    "initial": "undecided",
+    "score": 52,
+    "adjusted": 70
+  }
+]

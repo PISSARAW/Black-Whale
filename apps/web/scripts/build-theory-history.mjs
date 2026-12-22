@@ -33,6 +33,8 @@ try {
       '/src/lib/server/theories/atomicForecasts.ts',
     )
     const atoms = await atomicForecastsAt(theories, { chapter: history.through, archive: history })
+    const { reviewBatch } = await server.ssrLoadModule('/src/lib/server/theories/reviewQueue.ts')
+    const reviews = await reviewBatch(theories, history)
     const report = prospectiveAt(theories, { chapter: history.through, archive: history, locks })
     await mkdir(out, { recursive: true })
     await writeFile(resolve(out, 'theory-history.json'), JSON.stringify(history))
@@ -41,6 +43,20 @@ try {
       resolve(out, 'theory-atomic-prospective.json'),
       JSON.stringify(atoms, null, 2) + '\n',
     )
+    await writeFile(
+      resolve(out, 'theory-review-queue.json'),
+      JSON.stringify(reviews, null, 2) + '\n',
+    )
+    for (const review of reviews)
+      console.log(
+        'Chapter',
+        review.chapter,
+        'review candidates:',
+        review.candidates.length,
+        'theories,',
+        review.flagged,
+        'hypotheses',
+      )
     if (atoms)
       console.log(
         'Atomic forecasts:',

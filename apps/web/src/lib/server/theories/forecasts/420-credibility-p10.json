@@ -1,0 +1,974 @@
+[
+  {
+    "id": "bw-001",
+    "version": 1,
+    "signature": "f66d5a9e0aaba885c9b22dbde3a6d31983791f6ee23843d7574e5855b0e5fc3a",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-002",
+    "version": 1,
+    "signature": "5dd754fbdf12a941ce655b86ff9294a84788ee2ebe66d2409658e2c7dab54b5f",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-004",
+    "version": 1,
+    "signature": "dcc2c96df09d089efca878ec3a8bc8cdeec3da4ed5c5abd1b213b461191032da",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-005",
+    "version": 1,
+    "signature": "0446ec46ba34a4245e2448471788ea2e7f11a4767e2bbd6f1a3cb7f4bf70f660",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-006",
+    "version": 1,
+    "signature": "f09f15c5e0964144f1155225caa365fa5d36e9c2ff3a5c0aa2e9498b18538a37",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-007",
+    "version": 1,
+    "signature": "df60c9adf362d0a1ad51459833703e6e2e594be239739235c34a77e2e135cd32",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-009",
+    "version": 1,
+    "signature": "18e40fc9054fe8ac9e8d03d73b61eb059a03e2520304e6a0e40bc7fe7bcde087",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-012",
+    "version": 1,
+    "signature": "4d9efbc2ed666b15b855a747cdee91d0f87653c3814fbbc4458a8d72a0c09b70",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-013",
+    "version": 1,
+    "signature": "79be0b08251d0671686b02f35686d6afd01756b5cac11b04045bf230578b2dcd",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-014",
+    "version": 1,
+    "signature": "7cbdf1939add1d64c76058d4e0fee354c064ee07f1d4eab4699a84079e8795c5",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-015",
+    "version": 1,
+    "signature": "8d84d357a622d6d19d35f55a1033c63d91e874fff2ad319970aa5c144d73f8d5",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-018",
+    "version": 1,
+    "signature": "365ba7d7783bff3169086a21fc1c618f0d86bf7de5610f22f2506e8dfce97594",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-019",
+    "version": 1,
+    "signature": "d5df3f020050d3eec21499284c04dd52eae31f440233e421a5e2bca28da8b4cf",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-020",
+    "version": 1,
+    "signature": "909473f95d3e23dd249cc766422fa3b5b6ff8f89534fe2b0db72d89830b92bda",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-021",
+    "version": 1,
+    "signature": "d00963ee90de518743454f2bc3a3dcb0c7c8eb29f93f5d6a18569d99f418faba",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-022",
+    "version": 1,
+    "signature": "07ee1fad58063ddcc3b310f4f0e33f13e36684f8c02ba98562c9f3e3dc5bcbb6",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-025",
+    "version": 1,
+    "signature": "d8d68b98537bc5f096885f6f0eae79dd9f2350254b281fd909af42b91ae79c1c",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-027",
+    "version": 1,
+    "signature": "4275b28c1e3c91c31f334301c3a8eb0a4b00d2fc3eb4a0551001131d7762c4d5",
+    "chapter": 420,
+    "score": 70,
+    "adjusted": 70,
+    "training": 0
+  },
+  {
+    "id": "bw-028",
+    "version": 1,
+    "signature": "b5e0f75e7607319e54523b86e979b06344076b66c73e991bddd1da3f3632e0a2",
+    "chapter": 420,
+    "score": 50,
+    "adjusted": 50,
+    "training": 0
+  },
+  {
+    "id": "bw-030",
+    "version": 1,
+    "signature": "6643bfac22639c459cb53ada368197963e5db71dde245ec08bdc0248a8766f91",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-033",
+    "version": 1,
+    "signature": "6dc9e5f92cb4c34524dc2bac8d1c483424b981a5292696f30835cab2fed08d10",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-035",
+    "version": 1,
+    "signature": "0fc9eb83a1cca0642a37109cb4576986a2a697eeb5b6213fe935a83bad0269ed",
+    "chapter": 420,
+    "score": 35,
+    "adjusted": 35,
+    "training": 0
+  },
+  {
+    "id": "bw-036",
+    "version": 1,
+    "signature": "2776f3b5a1460f392886bd027e69c757209783af6d71f23dc5e1a71cfdccb683",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-037",
+    "version": 1,
+    "signature": "ed2091b93012e21ca9acaf00796becef23526aeabfe537a1b1cb0f50f573602c",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-039",
+    "version": 1,
+    "signature": "62e594b0c68d1f81d2b63699bf3516d8db290f35a90c3ca42a198f302ad4c839",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-040",
+    "version": 1,
+    "signature": "9d8f7798b4e5f9cb93ed8af36143c591336f1db796a963dec61e30a2e0cf669c",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-042",
+    "version": 1,
+    "signature": "3884e4a82a22ea6c2e968c847e5641b8bc576cac5243a8d446bcbda8453b22a7",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-043",
+    "version": 1,
+    "signature": "ca52bbd6339e398e5492d8e8371fa8dbfa3a28341c30ab5dab406d400e59cb6b",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-044",
+    "version": 1,
+    "signature": "bd6e29633c9c5ca31932903e1c110f2a38a83b66b81ab501f9dc69ba66417f8c",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-046",
+    "version": 1,
+    "signature": "5f3508296d67b4f3b3243daf80a5edff51f52399e2617cb7b04a81c33d606696",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-048",
+    "version": 1,
+    "signature": "b788da17fdcea335ac7502957fca2c785124908a3808c6bb2ff7e602d1c0a36a",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-049",
+    "version": 1,
+    "signature": "76f89de60074bf701c07cba7fac653a5cb495c5105b5251a40b5befb515c90eb",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-052",
+    "version": 1,
+    "signature": "9bdbf2cc0e34689458c66e6b4bf40626010df348d1033846ce8a9231f6ee5978",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-053",
+    "version": 1,
+    "signature": "c894b4a5c111bd04fc0e0524da86099c16519dfa43a495968b7baf29c0f2753d",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-055",
+    "version": 1,
+    "signature": "748bf3fc915fedf30c50449c8d6651e2a90d1523c0437f7cad61258c4b8d6bfb",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-056",
+    "version": 1,
+    "signature": "34b67c837636bc49c44641741fc7876fc11b46783658b968e9c60a77891ff038",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-057",
+    "version": 1,
+    "signature": "258f239765512916906c94b99fee9c2f3fd8393020364819f56e5e6736ceca5b",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-058",
+    "version": 1,
+    "signature": "d1d79b9f489f64f10cd03219806da6f8e934f9baea95f47c6e351541e060e2b4",
+    "chapter": 420,
+    "score": 70,
+    "adjusted": 70,
+    "training": 0
+  },
+  {
+    "id": "bw-059",
+    "version": 1,
+    "signature": "a702b60fc2e916a2ee6e458e82bbcdfb26c81624e2787e2a1c67d54d46b487a5",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-060",
+    "version": 1,
+    "signature": "ed90c33d5931fa483591fb1c99510e49fd3f74a496426d90ca4bd312e954b13f",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-065",
+    "version": 1,
+    "signature": "9e6af2559f6943e421f2438852f7ae2c3c48122e18bb8e0ce5b1b26b78e7416f",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-067",
+    "version": 1,
+    "signature": "c70a78f82b09cdf916190b891fc17f68bf4a145f87a692622a9214a322a8775b",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-068",
+    "version": 1,
+    "signature": "9f6066ace10053755c402600cd807ef1d822b5fa75e00532542420f714622e1e",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-069",
+    "version": 1,
+    "signature": "d0bbfcb42edc3adb3c373377bd59aa8e082efaabebcb2cd7110dafcc5de3cf6c",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-070",
+    "version": 1,
+    "signature": "d7ca356ea45ef0aa4271becf18eb56266b7321196f21c5ee42c8ad07cd02db37",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-072",
+    "version": 1,
+    "signature": "16f34ce6b24cc8b164c9fa74761559453712e10375e40251a61da9153d03eca5",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-074",
+    "version": 1,
+    "signature": "f0f7e43c060cbb28c79804962377bd03e10e11953a3b85f222ef2ef2cb40c55d",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-075",
+    "version": 1,
+    "signature": "799dbfac1f5dc94dc93050cebbca146be9ba9e79a35f8687c54aef78f5b3716f",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-076",
+    "version": 1,
+    "signature": "c8a9933b0165f742a9db8e43d3cdb7f67e7eb0c2193f26b1b5bd1ef0aa0c0d5c",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-077",
+    "version": 1,
+    "signature": "93b5014aa6b83ba919eb2e5f9ceda2d5e7f5fefa669bda85268f2c9baff2a1a0",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-078",
+    "version": 1,
+    "signature": "1bc281bb92fe2de2ee059f85715b47a38cfe3bbf159dfdbc074b6bbd91edca22",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-080",
+    "version": 1,
+    "signature": "c10882c413ddaf92e6630d3280bc3933496016b84b0d96668ef86d8764a5a9c2",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-081",
+    "version": 1,
+    "signature": "969bf23634c496821219df662611fa99b5950ad2e5ed22edbc636839da59b39d",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-082",
+    "version": 1,
+    "signature": "e0988731b7497397364fb09b176ab4e6a06748c5fbb6ba3a0c516820aa07a00a",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-083",
+    "version": 1,
+    "signature": "228cdcfec1bfbe4ae1ed045b83f7f6c83e0283c12de6ef2c202c22e85f819b28",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-085",
+    "version": 1,
+    "signature": "d56db3e09f766bd41f6cd9f42b807a928f31a784528dcc4b7c29c22f72ae3e63",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-086",
+    "version": 1,
+    "signature": "4b6523e6b7be4fc112a877c38b6b3cba6b3892a0c8d3f235e562a1ee119ab0a2",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-087",
+    "version": 1,
+    "signature": "e9705b7afcefa32e2285aef2cebfe7547089851c53c1354cd982e767a82acdc5",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-088",
+    "version": 1,
+    "signature": "3d6bb19ea4e7fdea58baaa2b2460fa53638f880cade03aae44bb4b08bd3c46e8",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-089",
+    "version": 1,
+    "signature": "3ce7ff07930947a684384a2928d01c50f4d8dc9b96bf9c6d70ebace451b2c21e",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-090",
+    "version": 1,
+    "signature": "6c8e0b5f3484654a36b21d9e10b5c0858208d5975203ef4dc3ec424eb327921a",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-091",
+    "version": 1,
+    "signature": "ad371d81587e5bade052bbcd436178f29b455aeff875b494b3e79511eb5da388",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-092",
+    "version": 1,
+    "signature": "473ae328134798eb32cf107a0a7c0f98bc0ddd0bc9ae0385e1711a4bf8f0feb2",
+    "chapter": 420,
+    "score": 48,
+    "adjusted": 48,
+    "training": 0
+  },
+  {
+    "id": "bw-093",
+    "version": 1,
+    "signature": "4c45c8a797ca1f686dc0e25e133a5c8f9156981cca8f79cd1b85b074ce8b6f94",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-094",
+    "version": 1,
+    "signature": "9147fa759c2c794ec5239e321071b3602dc948d26823b4f6a63c218ad2a67b2a",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-095",
+    "version": 1,
+    "signature": "9eb12456daeec4ed132a3d72113369985422c13480812953a8c7d8c735b3c448",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-096",
+    "version": 1,
+    "signature": "2e69f01d513150d9d7b806db974a1a739d38e059feb998d1a9455c6c1c311ace",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-097",
+    "version": 1,
+    "signature": "d5697cfdf81f459a6911879114047e280408e47ca2ad49fa00c28e8e9f317cea",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-098",
+    "version": 1,
+    "signature": "bcf7816f1bfca365d3d6dd50452888bcd7767ff9667ae1f9f87ae73c814ace38",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-099",
+    "version": 1,
+    "signature": "f0a31134567696b98bc44846073e271b3fadc0c572a23e7ea8e9a5b19387153f",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-100",
+    "version": 1,
+    "signature": "f39d62cf362b5ac52ba07a0ba8befc005989c13f3f0f8fe86b71ffe72df5a6ea",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-101",
+    "version": 1,
+    "signature": "ec57781f8d13cef86651eac335c643593d07819cd9e99b1fcaa136e776273c6b",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-102",
+    "version": 1,
+    "signature": "788cd42a6924ff55670ca5a57e88013d022ebbdb3082ecbf4844261327b6c643",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-103",
+    "version": 1,
+    "signature": "85ad06a84f59e2f0c2deed07cdc3271220beb50c180abab8bec1353a9cefd3e3",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-104",
+    "version": 1,
+    "signature": "0b88bb3b9226f4f5f03d749622d081766ccb292cd5e1a70399d90f966eace921",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-105",
+    "version": 1,
+    "signature": "3ae8cc4194fd90f4e715f6ec34cc132693ef58e6086d645c462357d26f6d89c0",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-106",
+    "version": 1,
+    "signature": "737410abe80bddda5a39a5cc4e02aa1e60897273976a0ab37b5bacf97c6322ad",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-107",
+    "version": 1,
+    "signature": "62239270e7941f545d90f18309fa49c1ecafa2c6dc51f5290ac4043fa79ea60f",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-108",
+    "version": 1,
+    "signature": "6dd5b10ccf9a9986849b35b2476446607ebf43fca28746436edf98db81fa4f4e",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-109",
+    "version": 1,
+    "signature": "0cc6f9853f13dea2dd75e1e48fc3ab1e74312272a3a4aebf708e7a624df26ea6",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-110",
+    "version": 1,
+    "signature": "c0c1b78659ba3c05be2a620010adf8206da439ce12dd8fd6ed07894ca9dc2d68",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-111",
+    "version": 1,
+    "signature": "1ac8ec8b19a5d6d866e32584738070ecd436854160766e5df836f56a8d6599bf",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-112",
+    "version": 1,
+    "signature": "7e6090bb5ba7b8cf7f0771ddfc0b70f8ffac14ce30398cdcf57dc22c0c54c5ea",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-113",
+    "version": 1,
+    "signature": "e42fc8d419dc49cc0696247f202c059a15c73f9d71d1ea9339d6e553828427a5",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-114",
+    "version": 1,
+    "signature": "a7586a95660a2eeaeacab05735831554cf14fcdb83844d48b198d04b5508c080",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-115",
+    "version": 1,
+    "signature": "4151d32b465f6ff88080a96a4be3253547894f126fa6bd7cf6bcdea3829a9039",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-116",
+    "version": 1,
+    "signature": "1ec831e4a4cebc81dbafd6688c902cbd116e8dd48395b4c3f2e319d8fa935527",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-117",
+    "version": 1,
+    "signature": "e0903aba5c5f1ee29879a704b9b595335bf90b1785a31d36e797cb326e8a95c6",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-118",
+    "version": 1,
+    "signature": "f9e1f5b398251cf5b47d67f4710f86e2379ace2c63ac3d86604fcf92d7cabe3f",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-119",
+    "version": 1,
+    "signature": "0b24a715fd7d8e41540a19b865c401670cbab53a5f4c3b8310d5da219bbede13",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-120",
+    "version": 1,
+    "signature": "23aa144039b689be65f2625d3f9e3dc0e49bf8912867041c69e9dfa8bfe0bde2",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-121",
+    "version": 1,
+    "signature": "e8797f535e0c876c91306474dad997c64aaa1802c0a5cb9fac895908d9217e27",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-122",
+    "version": 1,
+    "signature": "15aa81941d9740140e1578a2c45b19380c1ea9719dfa029bea40ce00146e1660",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-123",
+    "version": 1,
+    "signature": "56412280a87557c375f51a920a7a3e3139800a243b3a820b10de36bbb4eb0393",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-124",
+    "version": 1,
+    "signature": "c7951b43d9ad9d5dfd70bc4b75857d721cf90b6cefe14a1542e47a3d4dcfec54",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-125",
+    "version": 1,
+    "signature": "8bd1566fa2b834cc15a1c5542103458d70aeccad84a74597d21930c145dbbb53",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-126",
+    "version": 1,
+    "signature": "90661b92556a83e11c7b354dad54dfe8809ebd999d8df0b9ac813a932ac2356c",
+    "chapter": 420,
+    "score": 40,
+    "adjusted": 40,
+    "training": 0
+  },
+  {
+    "id": "bw-127",
+    "version": 1,
+    "signature": "4c381aa6f3afd9d81edd1edff8be09bbcabe6968df4bfb143c0f59867ddf95a5",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-128",
+    "version": 1,
+    "signature": "27b8b6bc569e16dd256be5f0ad2cef624e465be4d54a9d3abb2f0385fc273bc6",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-129",
+    "version": 1,
+    "signature": "c7ea48844cbdf3175213d345f996de634e0e1f849ff2fc0bd8e70e44a3e6690b",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-130",
+    "version": 1,
+    "signature": "928f4d050f557a179da018d36d3c4d6cf588313f4378222dc7d30ab38bb7b14f",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-131",
+    "version": 1,
+    "signature": "93657eba32cfb20c3d6b2e0fd92496dd0bac15516f271e4c4c7df5867f57a15e",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-132",
+    "version": 1,
+    "signature": "a03b7137df6533d0b006ee55b789a0b5466d08bce186cd7064fec16cc57c3fd4",
+    "chapter": 420,
+    "score": 75,
+    "adjusted": 75,
+    "training": 0
+  },
+  {
+    "id": "bw-133",
+    "version": 1,
+    "signature": "5881302d3084575619f6f62bf5f53f29493b90b1c59083ec3f09ac4e95a6cc7e",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-134",
+    "version": 1,
+    "signature": "7bcd429be2ec9bcdebf746e5914d4af63fba84770af26eb4e107c27e2640aac7",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-135",
+    "version": 1,
+    "signature": "118fad01d5d42e5cdab637f9b5d2dd5ba0f6cac27ab48d4c94b4418fbca373de",
+    "chapter": 420,
+    "score": 45,
+    "adjusted": 45,
+    "training": 0
+  },
+  {
+    "id": "bw-136",
+    "version": 1,
+    "signature": "33c048487e9fae99dcde27edabf61db70a37f469613aa8e917f47c303535a204",
+    "chapter": 420,
+    "score": 70,
+    "adjusted": 70,
+    "training": 0
+  },
+  {
+    "id": "bw-137",
+    "version": 1,
+    "signature": "c1510c96149e5d1dcc0accbe27a6ebddccfcd64ceebf5f030ed4de3acc74061a",
+    "chapter": 420,
+    "score": 50,
+    "adjusted": 50,
+    "training": 0
+  }
+]

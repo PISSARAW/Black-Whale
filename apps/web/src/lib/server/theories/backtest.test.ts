@@ -99,16 +99,17 @@ describe('Chapter prediction audit', () => {
     expect(r).toMatchObject({
       total: 139,
       settled: 1,
-      unrated: 108,
+      unrated: 0,
       frozen: { count: 0 },
-      replay: { count: 0 },
+      replay: { count: 1 },
     })
-    expect(r.pending.filter((p) => p.forecast)).toHaveLength(30)
-    expect(r.abstentions).toMatchObject([
-      { id: 'bw-024', chapter: 405, reasons: [{ chapter: 392 }] },
+    expect(r.pending.filter((p) => p.forecast)).toHaveLength(138)
+    expect(r.abstentions).toEqual([])
+    expect(r.replay.results).toMatchObject([
+      { id: 'bw-024', chapter: 400, score: 45, resolved: 405, reasons: [{ chapter: 392 }] },
     ])
     expect(r.pending.find((p) => p.id === 'silent-majority-kurapika')).toMatchObject({
-      first: { chapter: 370, score: 60 },
+      first: { chapter: 370, score: 53 },
       forecast: { chapter: 420, score: 50 },
     })
     if (archive.through === 420) expect(newForecasts(archive)).toEqual([])

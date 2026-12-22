@@ -1,3 +1,4 @@
+import { combine, credibilityAt } from './credibility'
 import { readDataFile } from '../data-files'
 import { theories } from './catalog'
 import { propagate } from './dependencies'
@@ -15,7 +16,10 @@ interface ChapterContext {
   scores: ReturnType<typeof propagate>
 }
 
-function snapshot(entry: Evaluated, { chapter, scores, titles }: ChapterContext) {
+function snapshot(
+  entry: Evaluated & { assessment: ReturnType<typeof combine> & Evaluated['assessment'] },
+  { chapter, scores, titles }: ChapterContext,
+) {
   const prerequisites = (entry.current.requires ?? []).map((id) => ({
     id,
     title: titles.get(id)!,
@@ -31,7 +35,18 @@ function snapshot(entry: Evaluated, { chapter, scores, titles }: ChapterContext)
 }
 
 async function replayChapter(rows: Theory[], chapter: number) {
-  const entries = await evaluateEntries(registryAt(rows, chapter), chapter)
+  const visible = registryAt(rows, chapter)
+  const [direct, ratings] = await Promise.all([
+    evaluateEntries(visible, chapter),
+    credibilityAt(visible, chapter),
+  ])
+  const entries = direct.map((entry) => ({
+    ...entry,
+    assessment: {
+      ...entry.assessment,
+      ...combine(entry.id, entry.assessment, ratings.get(entry.id)!),
+    },
+  }))
   const scores = propagate(
     entries.map(({ id, current, assessment }) => ({
       id,

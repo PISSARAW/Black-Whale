@@ -225,13 +225,18 @@
       >
       <p>
         {fr
-          ? 'Ce score éditorial ne mesure pas une probabilité. Sans indice orienté, le score reste vide. Sinon, le calcul part de 50. Chaque scène favorable ajoute 10 points, chaque objection en retire 10. Les lectures opposées d’une même scène s’annulent. Les éléments de contexte ne comptent pas.'
-          : 'This editorial score is not a probability. Without directional evidence, the score stays blank. Otherwise it starts at 50. Each supporting scene adds 10 points and each objection subtracts 10. Opposing readings of one scene cancel. Context adds no points.'}
+          ? 'Ce score éditorial ne mesure pas une probabilité. Le bilan des scènes reste vide sans indice orienté. Sinon, il part de 50. Chaque scène favorable ajoute 10 points, chaque objection en retire 10. Les lectures opposées d’une même scène s’annulent. Les éléments de contexte ne comptent pas.'
+          : 'This editorial score is not a probability. The scene assessment stays blank without directional evidence. Otherwise it starts at 50. Each supporting scene adds 10 points and each objection subtracts 10. Opposing readings of one scene cancel. Context adds no points.'}
       </p>
       <p>
         {fr
-          ? 'Le total compte chaque scène une seule fois et reste entre 10 et 90 tant que la théorie est ouverte. Une hypothèse nécessaire réfutée suffit pour obtenir 0. Il faut toutes les confirmer pour obtenir 100. Des preuves directes incompatibles suspendent le score de l’hypothèse concernée.'
-          : 'Each scene counts once overall. Open theories stay between 10 and 90. One refuted requirement gives 0. All claims must be confirmed for 100. Conflicting direct evidence suspends the affected claim’s score.'}
+          ? 'Le bilan compte chaque scène une seule fois et reste entre 10 et 90 tant que la théorie est ouverte. Une hypothèse nécessaire réfutée suffit pour obtenir 0. Il faut toutes les confirmer pour obtenir 100. Des preuves directes incompatibles suspendent le score de l’hypothèse concernée.'
+          : 'Each scene counts once in this assessment. Open theories stay between 10 and 90. One refuted requirement gives 0. All claims must be confirmed for 100. Conflicting direct evidence suspends the affected claim’s score.'}
+      </p>
+      <p>
+        {fr
+          ? 'Les hypothèses centrales tiennent compte du manga, des objections, du World Model et de leurs liens. Pour les théories ouvertes, leur note et le bilan des scènes ont le même poids. Si une seule note existe, elle suffit. Le détail figure sur chaque fiche.'
+          : 'Central claims reflect manga evidence, objections, the World Model and related claims. For open theories their rating and the scene assessment have equal weight. If only one exists it stands alone. Each page explains the calculation.'}
       </p>
     </details>
     <details>

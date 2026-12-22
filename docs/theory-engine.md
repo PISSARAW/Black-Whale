@@ -434,3 +434,51 @@ utiliser un suffixe inédit, par exemple `pnpm --filter @black-whale/web
 theories:freeze --batch=p10`. Le fichier `420-p10.json` complète les huit
 prévisions de `420.json`. Une version déjà enregistrée est ignorée à la
 génération et tout doublon entre lots est rejeté à la lecture.
+
+## Crédibilité des hypothèses décomposées (P10 après les croisements)
+
+Le rejeu du chapitre 359 au chapitre 420 recalcule les 352 hypothèses de
+139 fiches avec les seules lectures visibles au chapitre demandé. Cette section
+actualise les résultats historiques des étapes précédentes. Les points sont
+une convention éditoriale. Ils ne mesurent pas une fréquence de réussite.
+
+- **P6.** La lecture du manga donne 75 pour une hypothèse étayée, 50 pour une
+  piste indécidable ou 15 pour une piste contredite. Les valeurs 0 et 100
+  restent réservées aux verdicts décisifs du registre.
+- **P7.** Chaque version datée de l’objection reçoit un classement dans
+  `credibility/objections.ts`, dans le même ordre que les lectures. Une limite
+  de portée coûte 0, une explication concurrente 5 et un obstacle concret 10.
+  Une contradiction du manga ne reçoit pas une deuxième pénalité.
+- **P8.** Une condition exclue plafonne la note à 35. Cela laisse ouverte
+  une variante de la théorie. Une présence compatible, un trajet incertain
+  et une question hors du champ du modèle conservent la note.
+- **P9.** Un seul renfort peut apporter 3 points. Il faut une autre URL de
+  source, aucune référence de chapitre commune, une lecture étayée et une
+  note supérieure à 50 après plafonnement par les prérequis, avant bonus.
+  Ces filtres limitent le risque de double compte sans garantir l’indépendance.
+  Les doublons et incompatibilités conditionnelles ne modifient pas les notes.
+  La contradiction entre deux scénarios ne permet pas de choisir le vrai.
+  Les prérequis orientés plafonnent ensuite la note à celle du plus faible.
+  Un cycle de dépendances bloque le calcul. Les renforts ne se propagent pas.
+
+Le fichier `credibility/focus.ts` identifie ce que la proposition centrale
+exige. On prend le minimum des conditions nécessaires ou le maximum des
+branches alternatives. Par exemple, la thèse centrale de BW-090 porte sur
+l’identité de Halkenburg. Un garde de substitution ou une diversion volontaire
+du prince sont évalués séparément. La présence d’un signal tardif n’élimine
+pas tous les scénarios de transfert.
+
+Pour une théorie ouverte, on arrondit la moyenne de la note centrale et du
+bilan des scènes du registre. Si un seul des deux existe, il est conservé.
+Les verdicts décisifs et les conflits de preuves restent prioritaires.
+Les conditions entre théories s’appliquent en dernier. Les fiches donnent
+le détail du calcul dans la langue du lecteur. Chaque nouvelle version
+éditoriale doit être évaluée séparément.
+
+Au chapitre 420, 108 théories obtiennent leur première note numérique.
+Parmi les 31 déjà notées, 13 montent, 15 baissent et 3 restent stables.
+Le lot `420-credibility-p10.json` complète les 30 prévisions conservées
+sans les réécrire. La reconstitution de BW-024 donne 45 au chapitre 400,
+puis 0 à la révélation du chapitre 405. Aucune prévision de cette fiche
+n’avait été enregistrée avant la révélation. Son résultat rétrospectif
+ne permet donc pas de mesurer une performance prédictive en conditions réelles.

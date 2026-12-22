@@ -141,6 +141,38 @@
         ? 'Évaluation éditoriale des indices disponibles à ce chapitre. Ce score ne mesure pas une probabilité.'
         : 'An editorial assessment of the evidence available at this chapter. The score is not a probability.'}
     </p>
+    {#if result.credibility}
+      {@const audit = result.credibility}
+      <details>
+        <summary>{fr ? 'Calcul de la crédibilité' : 'Credibility calculation'}</summary>
+        <p>
+          {fr ? 'Bilan des scènes' : 'Scene assessment'} · {audit.original ?? '—'} / 100<br />
+          {fr ? 'Hypothèses centrales' : 'Central claims'} · {audit.core} / 100 ({audit.mode ===
+          'all'
+            ? fr
+              ? 'minimum requis'
+              : 'weakest requirement'
+            : fr
+              ? 'meilleure alternative'
+              : 'strongest alternative'})
+        </p>
+        <p>
+          {fr
+            ? 'Pour une théorie ouverte, on prend la moyenne arrondie des deux notes, ou la note centrale seule si le bilan des scènes est vide. Une preuve décisive prime. Les prérequis de la théorie peuvent ensuite limiter le résultat.'
+            : 'Open theories use the rounded mean of both ratings, or the central rating alone when the scene assessment is empty. Decisive evidence takes priority. Theory prerequisites may then cap the result.'}
+        </p>
+        <p>
+          {fr
+            ? 'Une hypothèse étayée part de 75, une piste indécidable de 50 et une piste contredite de 15. Une limite de portée coûte 0, une autre explication 5 et un obstacle concret 10. Une contradiction déjà comptée ne subit aucune déduction supplémentaire.'
+            : 'Supported claims start at 75, undecided ones at 50 and contradicted ones at 15. Scope limits cost 0, competing explanations 5 and specific obstacles 10. Contradictions incur no second deduction.'}
+        </p>
+        <p>
+          {fr
+            ? 'Une condition exclue plafonne la note à 35. Une simple compatibilité ne rapporte rien. Un renfort étayé provenant d’une autre source sans chapitre cité en commun vaut au plus 3 points. Le prérequis le plus faible fixe ensuite le plafond.'
+            : 'An excluded condition caps the rating at 35. Compatibility earns no points. Supported links from a different source with no shared cited chapter add at most 3 points. The weakest prerequisite then caps the result.'}
+        </p>
+      </details>
+    {/if}
     <ScoreHistory history={data.entry.history} chapter={data.chapter} assessment={result} />
     {#if data.votes}
       <p>
@@ -165,6 +197,7 @@
   {#if data.editorialReview}<EditorialReview review={data.editorialReview} {fr} />{/if}
   {#if data.atomicHypotheses.length}<AtomicHypotheses
       points={data.atomicHypotheses}
+      ratings={result.credibility?.ratings}
       {fr}
       chapterHref={(path: string) => $localLink(path + suffix)}
     />{/if}

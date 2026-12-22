@@ -1,3 +1,4 @@
+import { lookup, type Note, type Passage } from './llmLedger'
 import { readableEvent } from '../../eventReveals'
 import { observation } from './observations'
 import { recognize, exactStatement } from './recognize'
@@ -24,10 +25,13 @@ type Report = {
   chapter: number
   examined: number
   facts: Fact[]
+  semantic?: Note[]
   unmatched: string[]
   blocked: string[]
 }
 
+// Keep eligible input off the serialized report and away from browser payloads.
+const eligibleText = new WeakMap<Report, Passage[]>()
 function safe(text: string) {
   // Some reviewed statements explicitly describe a mistaken death or a
   // lie detector. The exception only applies to a whole, exact statement.
@@ -51,7 +55,23 @@ function inspect(
   }
   const facts = parse(text)
   for (const fact of facts) report.facts.push({ chapter: report.chapter, eventId, source, ...fact })
-  if (!facts.length) report.unmatched.push(source)
+  if (!facts.length) {
+    report.unmatched.push(source)
+    const inputs = eligibleText.get(report) ?? []
+    inputs.push({ chapter: report.chapter, text, eventId, source })
+    eligibleText.set(report, inputs)
+    for (const { note, values } of lookup({ chapter: report.chapter, source, text, eventId })) {
+      ;(report.semantic ??= []).push(note)
+      if (values)
+        report.facts.push({
+          chapter: report.chapter,
+          eventId,
+          source,
+          statement: note.quote,
+          values,
+        })
+    }
+  }
 }
 function parse(text: string) {
   const facts = []
@@ -161,4 +181,10 @@ export function integrate(index: Index, reports: Report[]) {
     }
   joinMistake(index)
   return index
+}
+
+// Limit outgoing material to already gated, unrecognized catalogue passages.
+// Use the original text so a correction invalidates the digest on next replay.
+export function passages(reports: Report[]) {
+  return reports.flatMap((report) => eligibleText.get(report) ?? [])
 }

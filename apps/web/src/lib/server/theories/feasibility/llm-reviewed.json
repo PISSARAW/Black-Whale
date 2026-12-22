@@ -1,0 +1,332 @@
+[
+  {
+    "source": "event:ch-340-kakin-announces-the-dark-continent-expedition",
+    "target": "bw-010-1-claim-permit",
+    "quote": "Nasubi appoints Beyond Netero to lead Kakin toward the Dark Continent, and the V5 orders the Zodiacs to capture him.",
+    "statement": "Nasubi donne la direction de l’expédition à Beyond. Cela ne fixe pas les pouvoirs de veto internationaux.",
+    "kind": "context",
+    "chapter": 340,
+    "digest": "962576a9e4906736478aa0347618ce75a883a226d14c44488bf38e7f0bd91b3f",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-342-the-v5-brings-kakin-into-the-v6",
+    "target": "bw-010-1-claim-permit",
+    "quote": "Beyond challenges the Zodiacs, while the international powers decide to support Kakin and make the Hunters escort him.",
+    "statement": "Le soutien international est attesté. Son caractère obligatoire reste inconnu.",
+    "kind": "context",
+    "chapter": 342,
+    "digest": "e7961d5ea9ab018c6ee5d3192249faa4873c0e3310c2672cf2909a70a36171d6",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "timeline:2",
+    "target": "bw-011-1-claim-capture",
+    "quote": "Kurapika and Mizaistom trace Beyond's escape plan to Saiyu",
+    "statement": "La piste de Saiyu concerne une évasion. Il manque des instructions antérieures à la reddition.",
+    "kind": "context",
+    "chapter": 349,
+    "digest": "7c5fad0170f1bda9fc2a89a45d606a728a3346161eaeeb23c9a122ff66cf1460",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "description",
+    "target": "bw-130-1-claim-copies",
+    "quote": "Chrollo demonstrates how copied bodies can be turned into puppets while concealing his movements among the audience.",
+    "statement": "Chrollo démontre l’usage de copies. La participation d’un autre fabricant reste à établir.",
+    "kind": "context",
+    "chapter": 352,
+    "digest": "9100abc621d67d2a555b8324ea974c5f314af655f96c4aa7f486a5db7c677d19",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-355-chrollo-prepares-the-explosive-final-assault",
+    "target": "bw-130-1-claim-control",
+    "quote": "Post-mortem Sun and Moon marks preserve copied puppets, allowing Chrollo to assemble an explosive swarm.",
+    "statement": "La persistance des copies peut expliquer leur accumulation sans identifier un second manipulateur.",
+    "kind": "context",
+    "chapter": 355,
+    "digest": "b9491e6f5de4467d11fa288c99f0e3775c24fa518484b527b7aad393e8afeae3",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-356-chrollo-kills-hisoka",
+    "target": "bw-095-1-claim-trigger",
+    "quote": "More than two hundred manipulated puppets overwhelm Hisoka; the final explosions leave him dead beneath the bodies.",
+    "statement": "La mort à l’Arène est établie. La scène ne décrit aucun déclenchement de malédiction.",
+    "kind": "context",
+    "chapter": 356,
+    "digest": "29f43a13b1dd8a0860439a17c7d0822118040b205c53073930b72a147c1102d5",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-357-hisoka-resurrects-and-changes-the-hunt",
+    "target": "bw-095-1-claim-trigger",
+    "quote": "Hisoka’s post-mortem Nen restarts his heart and lungs. He tells Machi that he will hunt the Spiders, then kills Kortopi and Shalnark.",
+    "statement": "Le Nen post mortem relance les fonctions vitales. Une malédiction distincte exigerait un autre effet.",
+    "kind": "context",
+    "chapter": 357,
+    "digest": "7bef74bd1a50a68616a77b0e63888e1e6baadac746fd125a641a5c9a5be1db2c",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-357-hisoka-resurrects-and-changes-the-hunt",
+    "target": "bw-048-1-claim-order",
+    "quote": "Hisoka’s post-mortem Nen restarts his heart and lungs. He tells Machi that he will hunt the Spiders, then kills Kortopi and Shalnark.",
+    "statement": "Deux meurtres suivent l’annonce de la chasse. Le passage ne donne pas l’ordre prévu pour Chrollo.",
+    "kind": "context",
+    "chapter": 357,
+    "digest": "7bef74bd1a50a68616a77b0e63888e1e6baadac746fd125a641a5c9a5be1db2c",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "timeline:2",
+    "target": "bw-137-1-claim-death",
+    "quote": "Continuous Emperor Time is capped at three hours, and going past it costs a black-out three times as long",
+    "statement": "Le dépassement entraîne une perte de conscience. Ce seuil ne mesure pas la durée de vie restante.",
+    "kind": "context",
+    "chapter": 369,
+    "digest": "6a130d16a47fd79b7b791474468e4b8877dc1abd20a2366e092d99d6f7053386",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "keyEvent:0",
+    "target": "bw-006-1-claim-alone",
+    "quote": "Loberry, the only one the doll is visible to, is made to point at it in front of everyone",
+    "statement": "La visibilité de la poupée pour Loberry ne renseigne pas sur les compagnons de l’opérateur.",
+    "kind": "context",
+    "chapter": 370,
+    "digest": "c70fe746de977eb9e1451206efbf8995e8bdcfd9331fa467e7d2265c23405b24",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "keyEvent:3",
+    "target": "bw-002-1-claim-remote",
+    "quote": "Barrigen dies among sixteen witnesses and a Nen teacher, none of whom can see the weapon",
+    "statement": "La présence de témoins incapables de voir l’arme ne localise pas Ryoji.",
+    "kind": "context",
+    "chapter": 370,
+    "digest": "02632427936aa1da4f074a8178832d5b47857505a14234e1e1ab26df353e4373",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "keyEvent:1",
+    "target": "bw-049-1-claim-delay",
+    "quote": "Illumi explains that Hisoka hired him to join the Troupe and kill him",
+    "statement": "Illumi rapporte le contrat. Aucun renoncement à une occasion de le remplir ne figure dans ce passage.",
+    "kind": "context",
+    "chapter": 377,
+    "digest": "e9aa0f9e31a4aad18cc02294ba679db463a67440ee5523f66ef49c64b37abbcd",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-397-sarasa-s-murder-shapes-the-phantom-troupe",
+    "target": "bw-135-1-claim-sarasa",
+    "quote": "The children find Sarasa murdered; Chrollo commits to mastering technology and building a group that will hunt her killers.",
+    "statement": "Le projet de traquer les meurtriers de Sarasa est explicite. Aucun fournisseur de la collection n’est identifié.",
+    "kind": "context",
+    "chapter": 397,
+    "digest": "5ea9fcbb7823430ff95b846241a42ed4034b1e5ab240b3b12e2c33258ce278c8",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-403-balsamilco-begins-the-tsk-17-assassination-plan",
+    "target": "bw-032-1-claim-window",
+    "quote": "At 06:45 Balsamilco arrives at the Tier 2 courthouse. Vict signals from behind him. A man at a laptop relays the distance to Halkenburg, who shoots through the wall from around the corner.",
+    "statement": "Le tir suit la transmission de la distance. Aucun décès de partisan n’est situé entre le tir et l’impact.",
+    "kind": "context",
+    "chapter": 403,
+    "digest": "8ed54256364a51a7a73a473f1fe61f850bba7b5293bd6f57e52e3858625fc035",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-403-unma-phone-call-room-01",
+    "target": "bw-016-1-claim-crib",
+    "quote": "Unma is on the phone in Room 01. A woman stands beside what appears to be a cot beneath a mobile. No occupant can be identified.",
+    "statement": "La présence d’Unma est établie. Le récit interdit d’identifier l’occupant du berceau.",
+    "kind": "context",
+    "chapter": 403,
+    "digest": "a95e04dfc7c8a3cd9bb5fd78b197de67515a016cb4feb6dea5b186cf1b6c9884",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-404-halkenburg-s-body-dies",
+    "target": "bw-090-1-claim-priority",
+    "quote": "Halkenburg’s original body dies in the hospital on Tier 3 in the early hours of Day 12.",
+    "statement": "Halkenburg's original body dies in the hospital on Tier 3.",
+    "kind": "fact",
+    "chapter": 404,
+    "digest": "ffdd1163dbee9a24712d5c9a205834af95cb1e7c9acb3e8703815f0c1e981408",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "description",
+    "target": "bw-090-1-claim-priority",
+    "quote": "Kurapika examines Zhang Lei’s coins. Halkenburg explains the swap at the courthouse and plans to use a sleeping pill to delay Balsamilco’s return. His original body dies in hospital early on Day 12, before the procession.",
+    "statement": "Le somnifère est envisagé pour retarder le retour de Balsamilco. Cette intention ne démontre pas la priorité naturelle des âmes.",
+    "kind": "context",
+    "chapter": 404,
+    "digest": "e37a9279bef5a3e4590e3c9ac216e4107adf1528bda538b134a9459a24e33b01",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-405-dogman-abducts-borksen",
+    "target": "bw-051-1-claim-delay",
+    "quote": "Morena wants a Specialist. Dogman will identify a target among the mourners and Sodom will handle the abduction.",
+    "statement": "La mission de Dogman consiste à trouver une cible parmi les participants au deuil. Le texte ne décrit aucun retard imposé à Chrollo.",
+    "kind": "context",
+    "chapter": 405,
+    "digest": "d07c757fad8c8974939efab58495b7c117b16a36c75eb6155d24112db1b14e87",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-406-chrollo-searches-the-funeral-procession",
+    "target": "bw-025-1-claim-security",
+    "quote": "Chrollo uses Love Dial in the Tier 3 funeral procession. The second call places the unnamed target outside its range. Chrollo considers a higher tier, but no ascent is shown.",
+    "statement": "Le deuxième appel ne révèle ni le nom ni les compétences de la personne recherchée.",
+    "kind": "context",
+    "chapter": 406,
+    "digest": "cfa506c5e111da4e256a9f747d1cc5eff99aa40b35ebacdb0096e01b0e39cdf3",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-406-the-spiders-find-the-waste-route-between-the-tiers",
+    "target": "bw-106-1-claim-water",
+    "quote": "Guided by Tajao through the lower decks, Nobunaga learns that the Heil-Ly hold the waste processing that runs between Tiers 4 and 5 — a way to move as disposal contractors and take targets off the ship one at a time.",
+    "statement": "The Heil-Ly control the waste processing between tiers 4 and 5.",
+    "kind": "fact",
+    "chapter": 406,
+    "digest": "0369301bd301313799555578fa25fb9b2443c22a9ff21f60c42ea0feee19b8ad",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-407-morena-begins-her-negotiation-game-with-borksen",
+    "target": "bw-053-1-claim-mind",
+    "quote": "Morena asks Borksen to join Heil-Ly and uses a card game that forces both sides to reveal information and narrow the answer.",
+    "statement": "La négociation oblige les deux camps à révéler des informations. Une lecture involontaire des pensées reste à démontrer.",
+    "kind": "context",
+    "chapter": 407,
+    "digest": "e82f22b4f5104b9445109ea9e79c07836857ed4b3df43cf322f03361bc0f50f9",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-411-halkenburg-calls-benjamin-from-balsamilco-s-body",
+    "target": "bw-090-1-claim-host",
+    "quote": "At 08:00 Halkenburg, occupying Balsamilco, calls Benjamin from the Ministry of Justice and gives him the funeral schedule while preserving the impersonation.",
+    "statement": "Halkenburg passe un appel dans le corps emprunté. Cela ne montre pas un second tir.",
+    "kind": "context",
+    "chapter": 411,
+    "digest": "5d8c7745f93406df392e182ef80ff11a9a93a33e1171600e08ec8811a8715739",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-411-kurapika-opens-the-second-nen-class",
+    "target": "bw-064-1-claim-extra",
+    "quote": "Kurapika expands the lessons, explains how the succession ritual can fail and announces that Woble is not an eligible participant.",
+    "statement": "Kurapika annonce que Woble est inéligible. Il ne désigne aucun remplaçant.",
+    "kind": "context",
+    "chapter": 411,
+    "digest": "822971630110d7079396c22e03f2237c5e456bd4b63274e7cdc2bcf25af22202",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-413-halkenburg-s-burial-confirms-his-soul-survives",
+    "target": "bw-045-1-claim-veto",
+    "quote": "Ten priests relieve the guards at the gate to the king’s quarters. In the burial chamber Nasubi notes that Halkenburg’s flame remains unlit. His rights survive while his soul occupies another body.",
+    "statement": "Le maintien des droits dépend ici de la survie de l’âme. La scène ne montre pas un couronnement avec un emplacement inactif.",
+    "kind": "context",
+    "chapter": 413,
+    "digest": "551cdd6defe687d76fd414042ea519b599c45f04d7839b3b1ed3123fe9c3c192",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-414-luzurus-orders-his-guards-not-to-resist",
+    "target": "bw-090-1-claim-identity",
+    "quote": "Bharate alerts Rice at the door. Rice warns Luzurus in front of Basho and Ridge. Luzurus orders his guards to disarm and sends Ridge to stop Kanjidol.",
+    "statement": "Luzurus donne des instructions devant ses gardes. Aucune mémoire propre à Halkenburg n’est révélée.",
+    "kind": "context",
+    "chapter": 414,
+    "digest": "dc9036e97ac527a9ada125bc52252605d16ed21cbdaa58a7158018208ac79c04",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-415-marayam-s-camp-remains-inside-room-1013-s-nen-space",
+    "target": "bw-071-1-claim-winner",
+    "quote": "Biscuit, Vergei and Saquelle decide that moving Marayam out of the isolated room risks destroying its protection and refuse the military evacuation order.",
+    "statement": "Les protecteurs refusent l’évacuation pour conserver le refuge. La victoire de Marayam reste ouverte.",
+    "kind": "context",
+    "chapter": 415,
+    "digest": "5a5d5bd65fb506d22ee1b21061de93485f362cf7e4430a0af1b2fc6fdf04ed43",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-416-benjamin-confronts-camilla-under-special-martial-law",
+    "target": "bw-074-1-claim-curse",
+    "quote": "Mozbe and Taler open the door to room 302. Benjamin blocks Camilla’s shots with Ken and kills Fukataki and another attendant. He avoids killing Camilla directly to prevent Cat’s Name from activating.",
+    "statement": "Benjamin évite le meurtre direct. La réaction du chat à une mort par malédiction reste inconnue.",
+    "kind": "context",
+    "chapter": 416,
+    "digest": "f4330255ba15ccff2cc940c7395aa0d23459feb059e444bdba9481f3cdd89ec0",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-417-benjamin-stages-tserriednich-s-execution-and-detains-his-guards",
+    "target": "bw-091-1-claim-advantage",
+    "quote": "Benjamin crushes the body everyone else perceives, publicly claims responsibility for Tserriednich's execution and sends Salkov and Danjin to the Justice Bureau, while Salkov remains unsure where Parallel Future's illusion begins or ends.",
+    "statement": "Benjamin assume publiquement l’exécution apparente. Cette déclaration ne démontre aucun bénéfice successoral.",
+    "kind": "context",
+    "chapter": 417,
+    "digest": "9c4b4417c1500b276a4267e6bda105c514b7d8bde392e46aae0127330e180ca6",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-418-tserriednich-tests-the-limits-of-parallel-future",
+    "target": "bw-132-1-claim-attack",
+    "quote": "Before Benjamin enters room 1004, Tserriednich confirms that his Zetsu-and-closed-eyes ability shows the next ten seconds, cannot alter another person and can only move unheld objects without using them to harm anyone.",
+    "statement": "La restriction sur les objets ne teste pas le comportement des témoins après une émission de Nen.",
+    "kind": "context",
+    "chapter": 418,
+    "digest": "f82de15c78f53942557e8f001ed440d11ec10ca861feb5ad69be9e2015fef0dc",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "keyEvent:2",
+    "target": "bw-132-1-claim-chain",
+    "quote": "A sealed coffin preserves the deception after the illusion ends",
+    "statement": "Le cercueil prolonge la tromperie après la fin de l’illusion. Sa persistance ne suffit donc pas à établir des cycles sans interruption.",
+    "kind": "context",
+    "chapter": 418,
+    "digest": "968a5de68e5272fd46790ffc66b2a376b0e29aaad2c35e2711ff9df991b29fd6",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-419-tserriednich-kills-the-first-four-soldiers-in-the-vvip-corridor",
+    "target": "bw-132-1-claim-attack",
+    "quote": "Tserriednich leaves four real casualties before activating Laplace's Devil against the remaining royal soldiers.",
+    "statement": "Les quatre victimes précèdent l’activation. Elles ne prouvent pas qu’une attaque de Nen reste possible pendant l’effet.",
+    "kind": "context",
+    "chapter": 419,
+    "digest": "93cea8c52ce9ff0bab913ef19f6ca9d603bd447626259b76bf01cd7a6359761f",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "event:ch-420-tserriednich-encounters-hisoka-in-the-vip-casino",
+    "target": "bw-079-1-claim-gum",
+    "quote": "Tserriednich considers shooting the pachinko player near the estimated edge of his ability. Hisoka moves behind him before he fires, prompting him to activate Laplace’s Devil.",
+    "statement": "Hisoka se déplace avant le tir. Le passage ne décrit ni filet ni contrôle des issues.",
+    "kind": "context",
+    "chapter": 420,
+    "digest": "dc8a75d8d8f1bc98440e6bc289dd1daeeb6289f3dcff29375b1afdd971eaa1e9",
+    "model": "Codex / GPT-6 (session)"
+  },
+  {
+    "source": "keyEvent:3",
+    "target": "bw-084-1-claim-collapse",
+    "quote": "Tserriednich follows the bodies to the emergency room, descends the spiral stair and reaches the exterior deck",
+    "statement": "Tserriednich descends the emergency stair and reaches the exterior deck.",
+    "kind": "fact",
+    "chapter": 420,
+    "digest": "5e0dc386c789b6c40b55a8aed2a82097667e4bbbcb003a16077c2060a459e038",
+    "model": "Codex / GPT-6 (session)"
+  }
+]

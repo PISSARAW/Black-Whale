@@ -23,3 +23,16 @@ Une théorie apparaît une fois, à sa priorité la plus élevée. Les hypothès
 ## Contrôle sur le chapitre 420
 
 Sur 139 théories et 352 hypothèses examinées, le rejeu signale 23 théories et 41 hypothèses. Quatorze théories relèvent de la première priorité, quatre de la deuxième et cinq de la troisième. Ce volume inclut des rapprochements indirects et des analyses déjà mises à jour. Il ne mesure pas la précision du détecteur.
+
+## P18 · Réévaluation automatique après le chapitre 420
+
+La même commande de construction rejoue les scores de tout le catalogue dans l’ordre des chapitres. Elle recalcule aussi les dépendances avant de sélectionner les dossiers signalés. Ainsi, un changement de plafond peut faire apparaître une hypothèse sans nouvelle mention dans le texte. Le chapitre 420 conserve les notes éditoriales et la comparaison P17.
+
+Pour chaque théorie et hypothèse signalée après le 420, `outcome` contient les notes avant et après le chapitre, le motif en français et en anglais, une référence éventuelle et un indicateur `needsReview`. Le champ `state` distingue les notes modifiées (`changed`), stables (`stable`), initiales (`initial`) ou absentes (`unrated`). Une nouvelle version repart sans note antérieure comparable. Une valeur nulle ne vaut jamais zéro.
+
+### Preuves et décisions
+
+- Les notes utilisent les lectures datées, les objections, les contraintes spatiales, les liens et les citations visibles au chapitre demandé. Les rapprochements lexicaux, les paires et les liens indirects ne rapportent aucun point à eux seuls.
+- Pour les recherches de rencontre sans échéance, deux positions confirmées dans la même chambre royale à un même événement daté et sourcé peuvent préciser le contexte. Pour BW-051 (retard) et BW-070 (équipe), cela permet de passer d’une absence d’indice au contexte. Pour BW-089 (accès), il s’agit d’un indice partiel. Ces règles ne s’additionnent pas au fil des apparitions. Elles ne prouvent ni retard, ni alliance, ni duel. Une lecture plus récente ou de même date prime.
+- Une décision P15 valide et non contestée donne 100 ou 0 à l’hypothèse concernée. Le moteur vérifie l’identité de la prévision et la source de l’événement. Un retrait ou un conflit rétablit le calcul ordinaire. Les prérequis, renforts et hypothèses centrales transmettent les effets aux autres notes. Le score d’une théorie encore ouverte reste entre 10 et 90. Seules ses propres preuves peuvent la trancher.
+- Les décisions P15 et les interprétations de scènes ambiguës restent éditoriales. Pour trancher un cas signalé, compléter la lecture datée ou le registre de décisions avec sa source, puis reconstruire. Les prévisions initiales P14 et P15 restent inchangées.

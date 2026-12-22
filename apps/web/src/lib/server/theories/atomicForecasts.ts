@@ -70,7 +70,7 @@ export function verifyAtoms(batch: AtomicLock[]) {
 }
 
 type Fact = Pick<Awaited<ReturnType<typeof readerFactsAt>>[number], 'eventId' | 'chapter'>
-type Evidence = AtomicDecision & { href: string }
+export type Evidence = AtomicDecision & { href: string }
 type Scope = { chapter: number; archive: Archive }
 type Journal = { entries: readonly AtomicDecision[]; facts: readonly Fact[] }
 

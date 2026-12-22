@@ -10,5 +10,6 @@ export type Result = {
   status: Status
   label: Label
   anchors: { chapter: number; clock: string }[]
+  encounter?: { chapter: number; eventId: string }
   seconds?: number
 }

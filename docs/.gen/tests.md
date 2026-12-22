@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1625
+Fichiers : 1627
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -3273,9 +3273,17 @@ Fichiers : 1625
 - public share assets > renders every public revision and creator in both locales
 - public share assets > keeps verdicts, scores and changes out of both share formats
 
+## `apps/web/src/lib/server/theories/sourceArguments.test.ts`
+
+- source arguments > accepts the existing catalogue without inferring arguments from summaries
+
 ## `apps/web/src/lib/server/theories/sourceDocuments.test.ts`
 
 - Citable Markdown > preserves the stricter reading cap across links and gates individual documents
+
+## `apps/web/src/lib/server/theories/videoPassages.test.ts`
+
+- YouTube passage review > distinguishes videos from individual claims and leaves missing transcripts empty
 
 ## `apps/web/src/lib/server/theoryContext.test.ts`
 

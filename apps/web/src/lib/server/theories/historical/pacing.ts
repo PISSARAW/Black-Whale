@@ -1,0 +1,193 @@
+import type { HistoricalCase } from '../historical'
+
+export const timing: HistoricalCase[] = [
+  {
+    source: '4j0znz/comment/d32qv9a',
+    date: '2016-05',
+    chapter: 353,
+    resolved: 354,
+    outcome: 1,
+    profile: ['clue', 'step', 'alternative'],
+    kind: 'pacing',
+    claim: {
+      fr: 'Hisoka contre-attaquera au chapitre suivant.',
+      en: 'Hisoka will counterattack next chapter.',
+    },
+    rationale: {
+      fr: 'Les marionnettes le pressent de toutes parts.',
+      en: 'Puppets are closing in.',
+    },
+    verdict: { fr: 'Il riposte avec des têtes coupées.', en: 'He fights back with severed heads.' },
+  },
+  {
+    source: '4odf12/comment/d4bla4y',
+    date: '2016-06-16',
+    chapter: 358,
+    resolved: 359,
+    outcome: 0,
+    profile: ['context', 'step', 'alternative'],
+    kind: 'pacing',
+    claim: {
+      fr: 'Le départ attendra encore plusieurs chapitres.',
+      en: 'Departure is still several chapters away.',
+    },
+    rationale: { fr: 'Les embarquements semblent inachevés.', en: 'Boarding looks incomplete.' },
+    verdict: {
+      fr: 'Le navire appareille dès le chapitre suivant.',
+      en: 'The ship sails in the very next chapter.',
+    },
+  },
+  {
+    source: '9ldjhx/comment/e75zz66',
+    date: '2018-10',
+    chapter: 383,
+    resolved: 384,
+    outcome: 0,
+    profile: ['context', 'step', 'alternative'],
+    kind: 'pacing',
+    claim: {
+      fr: 'Le prochain chapitre montrera un combat entre Hunters.',
+      en: 'The next chapter will show a battle between Hunters.',
+    },
+    rationale: {
+      fr: 'La fuite a mobilisé plusieurs Hunters.',
+      en: 'The escape involved several Hunters.',
+    },
+    verdict: {
+      fr: 'Le récit suit les mafias et l’entraînement du prince sans duel de Hunters.',
+      en: 'The story follows the mafia and the prince’s training without a Hunter duel.',
+    },
+  },
+  {
+    source: '9niovq',
+    date: '2018-10-12',
+    chapter: 384,
+    resolved: 385,
+    outcome: 0,
+    profile: ['context', 'step', 'alternative'],
+    kind: 'pacing',
+    claim: {
+      fr: 'Le récit reviendra à Silent Majority avant de montrer le plan de Theta.',
+      en: 'The narrative will revisit Silent Majority before showing Theta’s plan.',
+    },
+    rationale: { fr: 'L’enquête est suspendue.', en: 'The investigation is unresolved.' },
+    verdict: {
+      fr: 'Le chapitre suivant montre directement la tentative de Theta.',
+      en: 'The next chapter shows Theta’s attempt directly.',
+    },
+  },
+  {
+    source: 'y9mduu/comment/it6lod4',
+    date: '2022-10-21',
+    chapter: 391,
+    resolved: 392,
+    outcome: 1,
+    profile: ['context', 'none', 'alternative'],
+    kind: 'pacing',
+    claim: {
+      fr: 'Le prochain chapitre suivra les deux partenaires de Hinrigh.',
+      en: 'The next chapter will follow Hinrigh’s two partners.',
+    },
+    rationale: { fr: 'La recherche a été répartie.', en: 'The search has been divided up.' },
+    verdict: {
+      fr: 'Lynch et Zakuro poursuivent la recherche.',
+      en: 'Lynch and Zakuro pursue the search.',
+    },
+  },
+  {
+    source: 'z067p8/comment/ix3tzsi',
+    date: '2022-11-20',
+    chapter: 395,
+    resolved: 396,
+    outcome: 1,
+    profile: ['precedent', 'step', 'alternative'],
+    kind: 'pacing',
+    claim: {
+      fr: 'Le jeune Nobunaga apparaîtra au chapitre suivant.',
+      en: 'Young Nobunaga will appear next chapter.',
+    },
+    rationale: {
+      fr: 'Il figure dans le souvenir de Yorknew.',
+      en: 'He appears in the Yorknew memory.',
+    },
+    verdict: { fr: 'Il assiste à la représentation.', en: 'He attends the performance.' },
+  },
+  {
+    source: '1g2rky9/comment/lrq7u8v',
+    date: '2024-10-13',
+    chapter: 402,
+    resolved: 403,
+    outcome: 1,
+    profile: ['clue', 'none', 'alternative'],
+    kind: 'pacing',
+    claim: {
+      fr: 'Le chapitre suivant montrera la tentative de Balsamilco.',
+      en: 'The next chapter will show Balsamilco’s attempt.',
+    },
+    rationale: {
+      fr: 'La préparation du TSK-17 précède une ellipse.',
+      en: 'The TSK-17 preparation precedes a narrative gap.',
+    },
+    verdict: {
+      fr: 'Le récit revient à l’opération au tribunal.',
+      en: 'The story returns to the courthouse operation.',
+    },
+  },
+  {
+    source: '1g80nze/comment/lsuw8ut',
+    date: '2024-10-20',
+    chapter: 403,
+    resolved: 404,
+    outcome: 1,
+    profile: ['clue', 'none', 'alternative'],
+    kind: 'pacing',
+    claim: {
+      fr: 'Zhang Lei poursuivra son entretien avec Kurapika au chapitre suivant.',
+      en: 'Zhang Lei will continue his conversation with Kurapika next chapter.',
+    },
+    rationale: { fr: 'Le prince sollicite son aide.', en: 'The prince asks for his help.' },
+    verdict: { fr: 'Ils examinent les pièces.', en: 'They examine the coins.' },
+  },
+  {
+    source: '1gxx9gn',
+    date: '2024-11-23',
+    chapter: 408,
+    resolved: 409,
+    outcome: 0,
+    profile: ['context', 'step', 'alternative'],
+    kind: 'pacing',
+    claim: {
+      fr: 'Le chapitre suivant déplacera l’action au pont 1.',
+      en: 'The next chapter will move the action to Tier 1.',
+    },
+    rationale: {
+      fr: 'La loi martiale laisse attendre un retour aux princes.',
+      en: 'Martial law suggests a return to the princes.',
+    },
+    verdict: {
+      fr: 'La négociation continue dans la cachette.',
+      en: 'The negotiation continues in the hideout.',
+    },
+  },
+  {
+    source: '1h453ig/comment/lzxr71u',
+    date: '2024-12-01',
+    chapter: 409,
+    resolved: 410,
+    outcome: 0,
+    profile: ['context', 'step', 'alternative'],
+    kind: 'pacing',
+    claim: {
+      fr: 'Le chapitre suivant reviendra dix heures en arrière.',
+      en: 'The next chapter will jump back ten hours.',
+    },
+    rationale: {
+      fr: 'Les causes de l’annonce restent à éclaircir.',
+      en: 'The announcement still needs explaining.',
+    },
+    verdict: {
+      fr: 'Le récit poursuit les conséquences du jeu et de la loi martiale sans ce retour de dix heures.',
+      en: 'The chapter follows the game and martial law without that ten-hour rewind.',
+    },
+  },
+]

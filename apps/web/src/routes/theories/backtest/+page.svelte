@@ -182,6 +182,35 @@
       {#if audit.trained.count}
         · Brier {number(audit.trained.brier)} → {number(audit.trained.adjustedBrier)}{/if}
     </p>
+    <p>
+      {fr
+        ? 'Chaque chapitre passé compte au plus une fois par note pour l’ajustement. Les dates indiquent le fil de discussion ou, au mois près, la publication du chapitre. Des commentaires peuvent avoir été modifiés.'
+        : 'For adjustment, each earlier chapter counts at most once per score. Dates identify the thread or, at month precision, chapter publication. Comments may have been edited.'}
+    </p>
+    <p>
+      {fr
+        ? 'Une seule hypothèse par chapitre de verdict, la plus ancienne'
+        : 'Earliest hypothesis per outcome chapter'} · {audit.balanced.count} · Brier {number(
+        audit.balanced.brier,
+      )} → {number(audit.balanced.adjustedBrier)}
+    </p>
+    {#if audit.later.count}
+      <p>
+        {fr
+          ? 'À partir du chapitre 391, ajustement figé au chapitre 390'
+          : 'From chapter 391, adjustment frozen at chapter 390'} · {audit.later.count} · Brier {number(
+          audit.later.brier,
+        )} → {number(audit.later.adjustedBrier)}
+      </p>
+    {/if}
+    {#if audit.original.count}
+      <p>
+        {fr ? 'Sous-ensemble P12 rejoué seul' : 'Original P12 subset in isolation'} · {audit
+          .original.count} · Brier {number(audit.original.brier)} → {number(
+          audit.original.adjustedBrier,
+        )}
+      </p>
+    {/if}
     <table>
       <caption
         >{fr
@@ -205,32 +234,50 @@
         {/each}</tbody
       >
     </table>
-    {#each audit.results as row (row.source)}
+    {#snippet cases(rows: typeof audit.results)}
+      {#each rows as row (row.claim.en)}
+        <details>
+          <summary
+            >{row.claim[$locale]} · {row.outcome
+              ? fr
+                ? 'Confirmée'
+                : 'Confirmed'
+              : fr
+                ? 'Réfutée'
+                : 'Refuted'}</summary
+          >
+          <a
+            href={'https://www.reddit.com/r/HunterXHunter/comments/' + row.source + '/'}
+            rel="noreferrer"
+            >{fr
+              ? 'Discussion externe avec spoilers possibles'
+              : 'External discussion with possible spoilers'} · {row.date}</a
+          >
+          <p>Ch. {row.chapter} · {row.rationale[$locale]}</p>
+          <p>
+            {row.score}/100 → {number(row.adjusted)}/100 · {row.training}
+            {fr ? 'verdict(s) antérieur(s) au même score' : 'prior result(s) at this score'}
+          </p>
+          <p>Ch. {row.resolved} · {row.verdict[$locale]}</p>
+        </details>
+      {/each}
+    {/snippet}
+    <details>
+      <summary
+        >{fr ? 'Consulter les hypothèses et leurs sources' : 'Inspect hypotheses and sources'} ({audit.count})</summary
+      >
+      {@render cases(audit.results)}
+    </details>
+    {#if audit.pacing.count}
       <details>
         <summary
-          >{row.claim[$locale]} · {row.outcome
-            ? fr
-              ? 'Confirmée'
-              : 'Confirmed'
-            : fr
-              ? 'Réfutée'
-              : 'Refuted'}</summary
+          >{fr ? 'Hors bilan · Paris sur le rythme du récit' : 'Separate sample · Narrative pacing'} ({audit
+            .pacing.count})</summary
         >
-        <a
-          href={'https://www.reddit.com/r/HunterXHunter/comments/' + row.source + '/'}
-          rel="noreferrer"
-          >{fr
-            ? 'Discussion externe avec spoilers possibles'
-            : 'External discussion with possible spoilers'} · {row.date}</a
-        >
-        <p>Ch. {row.chapter} · {row.rationale[$locale]}</p>
-        <p>
-          {row.score}/100 → {number(row.adjusted)}/100 · {row.training}
-          {fr ? 'verdict(s) antérieur(s) au même score' : 'prior result(s) at this score'}
-        </p>
-        <p>Ch. {row.resolved} · {row.verdict[$locale]}</p>
+        <p>Brier {number(audit.pacing.brier)} → {number(audit.pacing.adjustedBrier)}</p>
+        {@render cases(audit.pacing.results)}
       </details>
-    {/each}
+    {/if}
   {/if}
   <h2>{fr ? 'Prédictions en attente' : 'Pending predictions'}</h2>
   {#each data.pending as item (item.id + '/' + item.version)}

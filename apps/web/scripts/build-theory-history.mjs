@@ -26,8 +26,24 @@ try {
     console.log('New forecasts at chapter', history.through, rows.length)
   } else {
     const out = process.env.BLACK_WHALE_WEB_OUTPUT ?? 'build'
+    const { prospectiveAt } = await server.ssrLoadModule('/src/lib/server/theories/prospective.ts')
+    const { theories } = await server.ssrLoadModule('/src/lib/server/theories/catalog.ts')
+    const { locks } = await server.ssrLoadModule('/src/lib/server/theories/forecasts.ts')
+    const report = prospectiveAt(theories, { chapter: history.through, archive: history, locks })
     await mkdir(out, { recursive: true })
     await writeFile(resolve(out, 'theory-history.json'), JSON.stringify(history))
+    await writeFile(resolve(out, 'theory-prospective.json'), JSON.stringify(report, null, 2) + '\n')
+    if (report) {
+      console.log(
+        'Prospective cohort:',
+        report.count,
+        'resolved,',
+        report.pending,
+        'pending,',
+        report.excluded,
+        'excluded',
+      )
+    }
     console.log('Theory history through chapter', history.through)
   }
 } finally {

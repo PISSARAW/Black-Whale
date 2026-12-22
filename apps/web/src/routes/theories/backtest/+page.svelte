@@ -12,6 +12,16 @@
   function href(id: string, chapter: number) {
     return $link('/theories?chapter=' + chapter + '&q=' + id + '#' + id)
   }
+  const statusLabels = {
+    pending: { fr: 'En attente', en: 'Pending' },
+    superseded: { fr: 'Version remplacée sans verdict', en: 'Superseded without outcome' },
+    missing: { fr: 'Version absente', en: 'Missing version' },
+    edited: { fr: 'Contenu modifié', en: 'Edited content' },
+    retroactive: { fr: 'Verdict antérieur ou simultané', en: 'Outcome at or before registration' },
+    unsupported: { fr: 'Preuve décisive manquante', en: 'Missing decisive evidence' },
+    reversed: { fr: 'Verdict retiré ou inversé', en: 'Withdrawn or reversed outcome' },
+    conflict: { fr: 'Preuves contradictoires', en: 'Conflicting evidence' },
+  }
 </script>
 
 <svelte:head><title>{title} · Explore Black Whale</title></svelte:head>
@@ -111,7 +121,95 @@
         : 'Changed signatures'} · {data.changed}
     </p>
   {/if}
-  <h2>{fr ? 'Prédictions enregistrées' : 'Recorded predictions'}</h2>
+  {#if data.prospective}
+    {@const audit = data.prospective}
+    <h2>{fr ? 'Validation prospective' : 'Prospective validation'} · Ch. {audit.baseline}</h2>
+    <p>
+      {fr
+        ? 'Les notes enregistrées sont comparées à une variante figée selon P13. Seuls les verdicts stables appuyés par une preuve après le chapitre de départ entrent dans le bilan.'
+        : 'Recorded scores are compared with a fixed P13 variant. Only stable, evidenced outcomes after the starting chapter count.'}
+    </p>
+    <div class="stats">
+      <div><b>{audit.count}/{audit.total}</b>{fr ? 'Évaluées' : 'Evaluated'}</div>
+      <div><b>{audit.pending}</b>{fr ? 'En attente' : 'Pending'}</div>
+      <div>
+        <b>{audit.confirmed} / {audit.refuted}</b>{fr
+          ? 'Confirmées / réfutées'
+          : 'Confirmed / refuted'}
+      </div>
+      <div><b>{audit.excluded}</b>{fr ? 'Écartées du calcul' : 'Excluded'}</div>
+    </div>
+    <p>
+      {audit.adjustedCount}/{audit.total}
+      {fr
+        ? 'notes diffèrent dans la variante. Les autres gardent la note enregistrée faute de précédent au même score.'
+        : 'scores differ in the variant. The rest keep their recorded score because no matching score was available.'}
+    </p>
+    {#if audit.count}
+      <table>
+        <caption
+          >{fr
+            ? 'Erreur de Brier · plus bas = meilleur · référence à 50/100'
+            : 'Brier error · lower is better · 50/100 baseline'}
+          {number(0.25)}</caption
+        >
+        <thead
+          ><tr
+            ><th>{fr ? 'Verdicts' : 'Outcomes'}</th><th>{fr ? 'Note enregistrée' : 'Recorded'}</th
+            ><th>P13</th></tr
+          ></thead
+        >
+        <tbody>
+          <tr
+            ><td>{fr ? 'Tous' : 'All'} ({audit.count})</td><td>{number(audit.brier)}</td><td
+              >{number(audit.adjustedBrier)}</td
+            ></tr
+          >
+          <tr
+            ><td>{fr ? 'Notes différentes' : 'Different scores'} ({audit.affected.count})</td><td
+              >{number(audit.affected.brier)}</td
+            ><td>{number(audit.affected.adjustedBrier)}</td></tr
+          >
+        </tbody>
+      </table>
+    {:else}
+      <p>
+        {fr
+          ? 'Aucun verdict évaluable à ce chapitre. La fiabilité prospective reste inconnue.'
+          : 'No eligible outcome by this chapter. Prospective reliability remains unknown.'}
+      </p>
+    {/if}
+    <details>
+      <summary
+        >{fr
+          ? 'Comparer les notes figées et vérifier les verdicts'
+          : 'Compare fixed scores and inspect outcomes'}</summary
+      >
+      {#each audit.rows as row (row.id + '/' + row.version)}
+        <article>
+          <a href={href(row.id, audit.baseline)}>{row.id} · V{row.version}</a>
+          <p>{fr ? 'Enregistrée' : 'Recorded'} {row.score}/100 · P13 {number(row.adjusted)}/100</p>
+          {#if row.state === 'resolved'}
+            <strong
+              >Ch. {row.resolved} · {row.outcome
+                ? fr
+                  ? 'Confirmée'
+                  : 'Confirmed'
+                : fr
+                  ? 'Réfutée'
+                  : 'Refuted'}</strong
+            >
+            {#each row.evidence as proof, i (i)}
+              <p><a href={$link(proof.href)}>Ch. {proof.chapter}</a> · {proof.reason[$locale]}</p>
+            {/each}
+          {:else}
+            <small>{statusLabels[row.state][$locale]}</small>
+          {/if}
+        </article>
+      {/each}
+    </details>
+  {/if}
+  <h2>{fr ? 'Registre complet des prévisions' : 'Full forecast ledger'}</h2>
   <p>
     {fr
       ? 'Chaque version compte une fois. Le score doit avoir été enregistré avant le chapitre du verdict.'

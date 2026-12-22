@@ -1,3 +1,4 @@
+import { editorialReviewAt } from '$lib/server/theories/editorialReviews'
 import { scenario } from './scenario.server'
 import { discussionFor } from '$lib/server/theories/xDiscussion'
 import { parsePathname } from '$lib/i18n/config'
@@ -22,6 +23,7 @@ export const load = (async ({ params, url, cookies, setHeaders }) => {
   if (!entry) error(404, 'Theory unavailable')
   const source = entry.current.sources[0]
   return {
+    editorialReview: editorialReviewAt(entry, chapter),
     scenario:
       url.searchParams.get('whatif') === '1'
         ? scenario(entry.id, chapter, parsePathname(url.pathname).locale)

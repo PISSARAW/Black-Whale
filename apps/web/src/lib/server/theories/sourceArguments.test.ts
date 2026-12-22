@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { editorialReviewAt } from './editorialReviews'
 import { withWrittenPassages } from './writtenPassages'
 import { withRedditPassages } from './redditPassages'
 import { theories } from './catalog'
@@ -197,4 +198,64 @@ it('rejects reassignment of written passages and leaves subsequent revisions alo
   expect(result.versions[1].sourceArguments).toBeUndefined()
   first.sources[0].url = written.find((r) => r.id === 'bw-002')!.current.sources[0].url
   expect(() => withWrittenPassages(theory)).toThrow('Mismatched written source')
+})
+
+const catalogue = registryAt(theories, 420)
+const itemFor = (id: string) => catalogue.find((r) => r.id === id)!
+const reviewFor = (id: string, chapter = 420) => editorialReviewAt(itemFor(id), chapter)
+
+it('reviews the seven references and two supplied summaries without changing the source record', () => {
+  const snapshot = structuredClone(catalogue)
+  const entries = catalogue.filter((r) => editorialReviewAt(r, 420))
+  expect(entries.map((r) => r.id).sort()).toEqual([
+    'bw-012',
+    'bw-041',
+    'bw-042',
+    'bw-080',
+    'bw-081',
+    'bw-084',
+    'bw-090',
+    'bw-132',
+    'bw-133',
+  ])
+  for (const entry of entries) {
+    const review = editorialReviewAt(entry, 420)!
+    expect(reviewFor(entry.id, entry.current.chapter - 1)).toBeNull()
+    expect(new Set(review.notes.map((note) => note.title.en)).size).toBe(review.notes.length)
+    for (const note of review.notes) {
+      expect(note.since).toBeGreaterThanOrEqual(entry.current.chapter)
+      for (const copy of [note.title, note.reading, note.limit])
+        expect(copy.fr.trim() && copy.en.trim()).toBeTruthy()
+      for (const link of note.links) expect(new URL(link.url).protocol).toBe('https:')
+    }
+  }
+  expect(catalogue).toEqual(snapshot)
+  expect(reviewFor('bw-090')?.origin).toBe('parallel')
+  expect(itemFor('bw-090').current.sourceArguments).toBeUndefined()
+  expect(
+    reviewFor('bw-090')
+      ?.notes.flatMap((n) => n.links)
+      .map((l) => l.label),
+  ).toContain('N-Man · Reddit')
+  expect(reviewFor('bw-012')?.origin).toBe('post')
+  expect(reviewFor('bw-133')?.origin).toBe('summary')
+})
+
+it('keeps reevaluations and their external references behind the chapter limit', () => {
+  for (const chapter of [417, 418, 419]) {
+    const notes = reviewFor('bw-132', chapter)!.notes
+    expect(notes.map((n) => n.since)).toEqual([417, 418, 419].filter((n) => n <= chapter))
+    if (chapter < 419) expect(JSON.stringify(notes)).not.toMatch(/36 m|VoraciousDrake|51146/)
+  }
+  expect(reviewFor('bw-132', 419)?.notes[2].links).toHaveLength(2)
+  expect(JSON.stringify(reviewFor('bw-133', 396))).not.toContain('Sarasa')
+  expect(JSON.stringify(reviewFor('bw-133', 397))).toContain('Sarasa')
+  expect(reviewFor('bw-133', NaN)).toBeNull()
+})
+
+it('does not reuse editorial work for changed sources or subsequent revisions', () => {
+  const entry = structuredClone(itemFor('bw-041'))
+  expect(editorialReviewAt({ ...entry, previous: [entry.current] }, 420)).toBeNull()
+  entry.current.sources[0].url = itemFor('bw-042').current.sources[0].url
+  expect(editorialReviewAt(entry, 420)).toBeNull()
 })

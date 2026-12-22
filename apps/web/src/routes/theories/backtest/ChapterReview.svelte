@@ -106,8 +106,7 @@
     <p>
       World Model · {review.world.test}
       {fr ? 'tests exécutés' : 'tests run'} · {review.world.gap}
-      {fr ? 'des 72 nouveaux tests en attente' : 'of 72 new checks pending'} · {review.world
-        .outside}
+      {fr ? 'résultats indéterminés' : 'undetermined results'} · {review.world.outside}
       {fr ? 'hors périmètre' : 'outside scope'} · {review.world.changed}
       {fr ? 'réévaluations modifiées' : 'changed assessments'} · {review.world.affected}
       {fr ? 'notes influencées' : 'scores affected'}
@@ -146,9 +145,10 @@
                 <p>
                   World Model · {worldLabels[check.status]} · {check.label[$locale]}
                   {#if check.measurement}
-                    {#each check.anchors as ref (ref.eventId)}
+                    {#each check.anchors as ref (ref.eventId ?? ref.chapter)}
                       {#if ref.eventId}<a href={$link('/events/' + encodeURIComponent(ref.eventId))}
                           >Ch. {ref.chapter}</a
+                        >{:else}<a href={$link('/chapters/' + ref.chapter)}>Ch. {ref.chapter}</a
                         >{/if}
                     {/each}
                   {/if}

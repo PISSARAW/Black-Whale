@@ -2,7 +2,7 @@ import type { Rule } from './model'
 
 export const scopeAndEarlyCases = {
   family: {
-    kind: 'outside',
+    kind: 'canon',
     events: [],
     args: [],
     label: {
@@ -11,7 +11,7 @@ export const scopeAndEarlyCases = {
     },
   },
   past: {
-    kind: 'outside',
+    kind: 'canon',
     events: [],
     args: [],
     label: {
@@ -20,7 +20,7 @@ export const scopeAndEarlyCases = {
     },
   },
   mind: {
-    kind: 'outside',
+    kind: 'canon',
     events: [],
     args: [],
     label: {
@@ -29,7 +29,7 @@ export const scopeAndEarlyCases = {
     },
   },
   politics: {
-    kind: 'outside',
+    kind: 'canon',
     events: [],
     args: [],
     label: {
@@ -38,7 +38,7 @@ export const scopeAndEarlyCases = {
     },
   },
   power: {
-    kind: 'outside',
+    kind: 'canon',
     events: [],
     args: [],
     label: {
@@ -47,16 +47,16 @@ export const scopeAndEarlyCases = {
     },
   },
   art: {
-    kind: 'outside',
+    kind: 'canon',
     events: [],
     args: [],
     label: {
-      fr: 'Ce choix de narration ou de dessin échappe au modèle du navire.',
-      en: 'Storytelling and artwork fall outside the ship model.',
+      fr: 'Un choix de narration ou de dessin exige une comparaison ou une source explicite.',
+      en: 'Narrative and visual claims need a comparison or an explicit source.',
     },
   },
   soul: {
-    kind: 'outside',
+    kind: 'canon',
     events: [],
     args: [],
     label: {

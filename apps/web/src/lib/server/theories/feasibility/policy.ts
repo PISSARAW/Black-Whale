@@ -48,7 +48,7 @@ export function policyFor(id: string) {
   const rule = checks[plan]
   if (!rule) throw new Error('Missing World Model rule ' + id)
   const kind = rule.kind
-  const scope = kind === 'outside' ? kind : 'test'
-  const effect = kind === 'scan' ? contact(id) : scope === 'test' ? 'constraint' : 'abstain'
+  const scope = 'test'
+  const effect = kind === 'scan' ? contact(id) : 'constraint'
   return { plan, kind, scope, effect } as const
 }

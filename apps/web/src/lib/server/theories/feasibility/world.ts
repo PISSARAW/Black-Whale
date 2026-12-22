@@ -15,6 +15,7 @@ import { readDataFile } from '../../data-files'
 import type { ReviewedHypothesis } from '../hypothesisReviews'
 import { checks, type CheckName } from './checks'
 import { indexMeasurements, measure } from './evaluate'
+import { canonIndex } from './canonIndex'
 import { policyFor } from './policy'
 import type { Rule, Result, Status } from './model'
 
@@ -45,6 +46,7 @@ async function snapshot(chapter: number) {
   return {
     ...sync,
     measurements: indexMeasurements(data.events, chapter),
+    canon: canonIndex(data, chapter),
     sourced,
     topology,
     transits: data.transits,
@@ -230,12 +232,7 @@ async function assess(point: ReviewedHypothesis, chapter: number): Promise<Resul
   const rule = checks[name]
   if (rule.kind === 'measurement')
     return measure(point.id, (await worldAt(chapter)).measurements, point.test)
-  if (rule.kind === 'outside')
-    return {
-      status: 'outside',
-      anchors: [],
-      label: rule.label,
-    }
+  if (rule.kind === 'canon') return measure(point.id, (await worldAt(chapter)).canon, rule.label)
   const w = await worldAt(chapter)
   const result = w.memo.get(name) ?? evaluate(w, rule)
   w.memo.set(name, result)

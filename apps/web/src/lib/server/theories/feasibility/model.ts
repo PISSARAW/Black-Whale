@@ -2,7 +2,7 @@ export type Label = { fr: string; en: string }
 export type Status = 'compatible' | 'excluded' | 'unknown' | 'outside'
 export interface Rule {
   kind:
-    | 'outside'
+    | 'canon'
     | 'measurement'
     | 'pair'
     | 'scan'

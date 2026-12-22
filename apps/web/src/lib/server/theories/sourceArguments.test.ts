@@ -439,7 +439,7 @@ it('maps all 352 claims exactly once without changing the manga assessments', as
     ['compatible', 'excluded', 'unknown', 'outside'].map(
       (status) => results.filter((r) => r.status === status).length,
     ),
-  ).toEqual([52, 3, 116, 181])
+  ).toEqual([56, 4, 292, 0])
 })
 it('checks the documented late visit and guard order without inferring identity', async () => {
   const [visit, trigger] = await assessed('bw-035')
@@ -449,7 +449,7 @@ it('checks the documented late visit and guard order without inferring identity'
   const host = await assessed('bw-090')
   expect(host[0].feasibility.seconds).toBeGreaterThan(0)
   expect(host[3].feasibility.status).toBe('excluded')
-  expect(host[5].feasibility.status).toBe('outside')
+  expect(host[5].feasibility.status).toBe('unknown')
 })
 it('distinguishes confirmed, probable, absent and overlapping observations', async () => {
   expect((await assessed('bw-008'))[0].feasibility.status).toBe('compatible')
@@ -464,10 +464,10 @@ it('does not expose later anchors across chapter changes', async () => {
   expect((await assessed('bw-024', 405))[1].feasibility.anchors).toHaveLength(1)
   expect(await assessed('bw-132', NaN)).toEqual([])
 })
-it('separates executable checks from missing inputs and out-of-scope claims', () => {
+it('distinguishes location checks from measurements and canonical facts', () => {
   const rules = Object.values(plans).map((name) => checks[name])
   expect(rules.filter((rule) => rule.kind === 'measurement')).toHaveLength(72)
-  const executable = rules.filter((rule) => rule.kind !== 'measurement' && rule.kind !== 'outside')
+  const executable = rules.filter((rule) => rule.kind !== 'measurement' && rule.kind !== 'canon')
   expect(executable).toHaveLength(99)
   for (const rule of executable) {
     if (rule.kind === 'scan') {

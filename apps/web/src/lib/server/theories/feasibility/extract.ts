@@ -1,4 +1,5 @@
 import { readableEvent } from '../../eventReveals'
+import { observation } from './observations'
 import { recognize, exactStatement } from './recognize'
 import type { indexMeasurements, Sample } from './evaluate'
 
@@ -30,8 +31,8 @@ type Report = {
 function safe(text: string) {
   // Some reviewed statements explicitly describe a mistaken death or a
   // lie detector. The exception only applies to a whole, exact statement.
-  if (exactStatement(text)) return true
-  return !/[?"“”«»]|\b(?:rumou?rs?|may|hypothetical|uncertain|unreliable|fabricated|fake|incorrect|mistaken|retracted|disproved|debunked|conjecture|speculation|lie|lies|alibi|speculates?|suspects?|alleges?|allegedly|might|could|perhaps|probably|possibly|hypothesis|theory|dreams?|imagines?|visions?|hallucination|prediction|unconfirmed|disputed|false|denies|doubts?|if|rumeur|suppose|serait|pourrait|hypothèse|imagine|prédit|dément)\b/i.test(
+  if (exactStatement(text) || observation(text.toLowerCase().trim().replace(/\.$/, ''))) return true
+  return !/[?"“”«»]|\b(?:allegation|hypothetically|pretends?|claimed|unverified|untrue|retracted|hoax|disputed|supposedly|misleading|conjecture|selon|aurait|auraient|seraient|peut-être|rumeurs?|mensonge|rumou?rs?|may|hypothetical|uncertain|unreliable|fabricated|fake|incorrect|mistaken|retracted|disproved|debunked|conjecture|speculation|lie|lies|alibi|speculates?|suspects?|alleges?|allegedly|might|could|perhaps|probably|possibly|hypothesis|theory|dreams?|imagines?|visions?|hallucination|prediction|unconfirmed|disputed|false|denies|doubts?|if|rumeur|suppose|serait|pourrait|hypothèse|imagine|prédit|dément)\b/i.test(
     text
       .replaceAll('’', "'")
       .replace(/Tserriednich's (?:first|second) vision (?:ends|begins)|between visions/gi, ''),
@@ -132,6 +133,18 @@ export function extract(data: Catalogue, through: number) {
     .sort((a, b) => a.number - b.number)
     .map((c) => scan(c, byChapter.get(c.number) ?? [], through))
 }
+function joinMistake(index: Index) {
+  // Benjamin's belief and the disclosure that the execution was an illusion
+  // must both be visible. No assumption about succession rights follows.
+  const belief = index.get('benjaminBelievesDeath') ?? []
+  const illusion = index.get('executionIllusory') ?? []
+  if (!belief.length || !illusion.length) return
+  const rows = [...(index.get('mistakenDeath') ?? [])]
+  for (const fact of [...belief, ...illusion]) {
+    if (!rows.some((r) => r.eventId === fact.eventId && r.value === fact.value)) rows.push(fact)
+  }
+  index.set('mistakenDeath', rows)
+}
 export function integrate(index: Index, reports: Report[]) {
   for (const report of reports)
     for (const fact of report.facts) {
@@ -146,5 +159,6 @@ export function integrate(index: Index, reports: Report[]) {
         index.set(key, rows)
       }
     }
+  joinMistake(index)
   return index
 }

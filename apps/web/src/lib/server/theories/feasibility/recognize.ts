@@ -1,3 +1,5 @@
+import { paraphrase } from './paraphrase'
+import { observation } from './observations'
 import statements from './statements.json'
 import patterns from './patterns.json'
 import type { Sample } from './evaluate'
@@ -193,7 +195,18 @@ function normalize(text: string) {
     .trim()
     .replace(/\.$/, '')
 }
+// Replaying every chapter revisits the same clauses. Only cache the pure
+// parse. Source validation and disclosure checks always run before integration.
+const cache = new Map<string, Values | undefined>()
 export function recognize(text: string): Values | undefined {
+  if (text.length > 1000) return
+  if (cache.has(text)) return cache.get(text)
+  const result = parseStatement(text)
+  if (cache.size >= 4096) cache.clear()
+  cache.set(text, result)
+  return result
+}
+function parseStatement(text: string): Values | undefined {
   const s = normalize(text)
     .replace(
       /^(?:it is confirmed that |the narrator confirms that |the narrator reveals that |le narrateur confirme que )/,
@@ -217,7 +230,10 @@ export function recognize(text: string): Values | undefined {
         lifeHoursLost: Number(cost[2]) * 24,
       }
   }
-  return literal(s) ?? timed(s) ?? linked(s)
+  return read(s) ?? paraphrase(s, read)
+}
+function read(s: string) {
+  return literal(s) ?? timed(s) ?? linked(s) ?? observation(s)
 }
 // Bind a quantity to its episode and subject. A standalone number, weapon
 // range or different speaker in an adjacent scene is insufficient.

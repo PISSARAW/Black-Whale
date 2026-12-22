@@ -43,11 +43,19 @@ try {
     const reviews = await reviewBatch(theories, history, (chapter, audit) =>
       world.push({ chapter, checks: [...audit.values()] }),
     )
+    const { reassessment } = await server.ssrLoadModule(
+      '/src/lib/server/theories/feasibility/reassessment.ts',
+    )
+    const pending = reassessment(world.at(-1), extraction)
     const report = prospectiveAt(theories, { chapter: history.through, archive: history, locks })
     await mkdir(out, { recursive: true })
     await writeFile(
       resolve(out, 'theory-extraction.json'),
       JSON.stringify(extraction, null, 2) + '\n',
+    )
+    await writeFile(
+      resolve(out, 'theory-pending-review.json'),
+      JSON.stringify(pending, null, 2) + '\n',
     )
     await writeFile(resolve(out, 'theory-world-review.json'), JSON.stringify(world, null, 2) + '\n')
     await writeFile(resolve(out, 'theory-history.json'), JSON.stringify(history))

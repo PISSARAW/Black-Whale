@@ -1,9 +1,10 @@
 import { internationalTheories } from './fans/international'
 import { youtubeTheories } from './fans/youtube'
 import { fanTheories } from './fans'
-import { validateRegistry } from './registry'
+import { validateRegistry, type Theory } from './registry'
+import { withVideoPassages } from './videoPassages'
 
-export const theories = validateRegistry([
+const entries: Theory[] = [
   {
     id: 'silent-majority-kurapika',
     versions: [
@@ -14,8 +15,8 @@ export const theories = validateRegistry([
           en: 'Could Kurapika control Silent Majority?',
         },
         summary: {
-          fr: 'OneEyedKing envisage que le professeur de Nen soit lui-même à l’origine des attaques pendant le cours.',
-          en: 'OneEyedKing considers whether the Nen instructor himself is behind the attacks during class.',
+          fr: 'OneEyedKing écarte Kurapika au cours de son raisonnement par élimination. Il privilégie un garde de Luzurus. La fiche teste la piste écartée.',
+          en: 'OneEyedKing eliminates Kurapika and favors one of Luzurus’s guards. This entry tests the discarded possibility.',
         },
         sources: [
           {
@@ -52,8 +53,8 @@ export const theories = validateRegistry([
           en: 'Does Beyond really have a child among the princes?',
         },
         summary: {
-          fr: 'RVANIME conteste la filiation supposée de Tserriednich et étend cette objection à tous les candidats à la succession.',
-          en: 'RVANIME questions Tserriednich’s presumed parentage and extends that objection to every succession candidate.',
+          fr: 'RVANIME doute surtout de la filiation de Tserriednich. Il reste moins catégorique sur les autres princes et examine notamment Luzurus.',
+          en: 'RVANIME especially doubts Tserriednich’s paternity. He is less certain about the other princes and considers Luzurus.',
         },
         sources: [
           {
@@ -95,4 +96,6 @@ export const theories = validateRegistry([
   ...fanTheories,
   ...youtubeTheories,
   ...internationalTheories,
-])
+]
+
+export const theories = validateRegistry(entries.map(withVideoPassages))

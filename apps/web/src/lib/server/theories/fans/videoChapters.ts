@@ -11,8 +11,8 @@ export const videoChapters = [
         en: 'Hisoka might be the real fourteenth prince',
       },
       summary: {
-        fr: 'Au chapitre 411, Nrick21 propose de réattribuer à Hisoka le rang royal reconnu à Woble. La prédiction est conservée à son point de publication.',
-        en: 'At chapter 411, Nrick21 proposes that the royal rank attributed to Woble belongs to Hisoka. This records the prediction as originally published.',
+        fr: 'Nrick21 envisage plusieurs candidats pour le rang attribué à Woble, dont Hisoka, Chrollo et Pariston.',
+        en: 'Nrick21 considers several candidates for the rank attributed to Woble, including Hisoka, Chrollo and Pariston.',
       },
       test: {
         fr: 'Un acte royal identifie-t-il Hisoka comme quatorzième héritier ?',
@@ -42,8 +42,8 @@ export const videoChapters = [
         en: 'The Troupe might not have killed the Kurta clan',
       },
       summary: {
-        fr: 'Nrick21 remet en cause la responsabilité directe des Araignées dans la mort du clan de Kurapika. Le titre n’identifie aucun autre coupable.',
-        en: 'Nrick21 disputes the Spiders’ direct responsibility for the deaths of Kurapika’s clan. The title names no alternative culprit.',
+        fr: 'Nrick21 envisage que Sheila ait prévenu la Brigade d’un Carnaval de Kakin visant les Kurta.',
+        en: 'Nrick21 considers whether Sheila warned the Troupe about a Kakin Carnival targeting the Kurta.',
       },
       test: {
         fr: 'Un témoignage de première main identifie-t-il les auteurs du massacre ?',
@@ -73,8 +73,8 @@ export const videoChapters = [
         en: 'The Troupe might ally with a Kakin prince',
       },
       summary: {
-        fr: 'Nrick21 prévoit une alliance de l’Araignée avec un héritier de Kakin. L’identité du prince reste à vérifier dans la vidéo.',
-        en: 'Nrick21 predicts a pact between the Spider and a royal heir. The prince’s identity still needs verification in the video.',
+        fr: 'Nrick21 désigne Zhang Lei comme bénéficiaire possible des liens entre sa mafia et la Brigade.',
+        en: 'Nrick21 names Zhang Lei as a possible beneficiary of the ties between his mafia and the Troupe.',
       },
       test: {
         fr: 'Quel prince accepte une coopération avec la Brigade en tant que groupe ?',
@@ -102,8 +102,8 @@ export const videoChapters = [
       actors: ['babimyna', 'prince-benjamin'],
       title: { fr: 'Babimyna pourrait changer de camp', en: 'Babimyna might switch sides' },
       summary: {
-        fr: 'The Hunter Society demande à quel moment Babimyna changerait de camp. La description ne désigne aucun nouvel allié.',
-        en: 'The Hunter Society asks when Babimyna might switch sides. The description names no new ally.',
+        fr: 'The Hunter Society imagine que Babimyna rejoigne le camp de Woble. Une tentative de Yushohi pour emmener Kurapika pourrait déclencher sa rupture avec Benjamin.',
+        en: 'The Hunter Society suggests Babimyna may join Woble’s side. An attempt by Yushohi to take Kurapika away could trigger a break with Benjamin.',
       },
       test: {
         fr: 'Babimyna choisit-il ouvertement un autre camp contre les ordres de Benjamin ?',
@@ -133,8 +133,8 @@ export const videoChapters = [
         en: 'Bill might die during the succession contest',
       },
       summary: {
-        fr: 'La vidéo consacre une section à la mort éventuelle de Bill. Le sommaire n’en précise ni la cause ni les circonstances.',
-        en: 'The video devotes a section to Bill’s possible death. Its chapter listing does not specify the cause or circumstances.',
+        fr: 'The Hunter Society envisage que Bill sacrifie son énergie vitale pour sauver Kurapika épuisé par Emperor Time.',
+        en: 'The Hunter Society suggests Bill might sacrifice his life energy to save Kurapika from exhaustion caused by Emperor Time.',
       },
       test: {
         fr: 'Bill survit-il jusqu’au terme de la succession ?',
@@ -164,8 +164,8 @@ export const videoChapters = [
         en: 'Silent Majority could return after chapter 410',
       },
       summary: {
-        fr: 'La discussion avec SuccWarCentral et La Taberna del Cazador envisage le retour de Silent Majority. Le sommaire ne permet pas d’attribuer cette piste à un intervenant précis.',
-        en: 'The discussion with SuccWarCentral and La Taberna del Cazador considers a return for Silent Majority. The chapter list does not identify the speaker.',
+        fr: 'Dans ce débat collectif, une tentative contre Woble pendant les cours pourrait provoquer le retour de Silent Majority. L’intervenant précis reste à identifier.',
+        en: 'In this panel discussion an attempt on Woble during class could prompt Silent Majority’s return. The individual speaker remains unidentified.',
       },
       test: {
         fr: 'Une nouvelle utilisation de la poupée est-elle attestée après le chapitre 410 ?',

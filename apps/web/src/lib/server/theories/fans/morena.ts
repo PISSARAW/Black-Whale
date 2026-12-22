@@ -51,8 +51,8 @@ export const morena: FanEntry[] = [
     chapter: 410,
     title: { fr: 'Borksen provoquerait le naufrage', en: 'Borksen will sink the ship' },
     summary: {
-      fr: 'Le jeu de Morena aurait enfermé Borksen dans un choix impossible. La recrue deviendrait le facteur qui précipite la perte du Black Whale.',
-      en: 'Morena’s game might force the recruit into a decision that dooms the vessel.',
+      fr: 'La vidéo présente Borksen comme une menace ou un salut possible pour Kakin. Un naufrage au sens littéral est une extrapolation de cette fiche.',
+      en: 'The video presents Borksen as a possible threat or savior for Kakin. A literal shipwreck is an extrapolation in this entry.',
     },
     source: {
       platform: 'YouTube',

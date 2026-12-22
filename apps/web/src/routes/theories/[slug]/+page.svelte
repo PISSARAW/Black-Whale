@@ -1,4 +1,5 @@
 <script lang="ts">
+  import VideoPassages from './VideoPassages.svelte'
   import Scenario from './Scenario.svelte'
   import Favorite from '../Favorite.svelte'
   import Investigation from './Investigation.svelte'
@@ -21,6 +22,13 @@
   const fr = $derived($locale === 'fr')
   const row = $derived(data.entry.current)
   const source = $derived(row.sources[0])
+  const passages = $derived(
+    row.sourceArguments?.filter(
+      (point) =>
+        point.passage.kind === 'transcript' &&
+        row.sources.some((item) => item.platform === 'YouTube' && item.url === point.sourceUrl),
+    ),
+  )
   const result = $derived(data.entry.assessment)
   const meta = $derived(theoryMetadata(data, $locale))
   const chapter = $derived('?chapter=' + data.chapter)
@@ -94,6 +102,7 @@
     <p class="lead">{row.summary[$locale]}</p>
     <nav class="jump" aria-label={fr ? 'Sommaire' : 'Contents'}>
       <a href="#assessment">{fr ? 'Évaluation' : 'Assessment'}</a>
+      {#if passages?.length}<a href="#video-passages">{fr ? 'Vidéo' : 'Video'}</a>{/if}
       <a href="#evidence">{fr ? 'Arguments' : 'Evidence'}</a>
       <a href="#whatif">{fr ? 'Et si…' : 'What if…'}</a>
       <a href="#investigate">{fr ? 'Enquêter' : 'Investigate'}</a>
@@ -132,6 +141,7 @@
     >
   </section>
 
+  {#if passages?.length}<VideoPassages points={passages} {fr} />{/if}
   <h2 id="evidence">{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>
   {#key data.entry}<EvidenceReview entry={data.entry} {suffix} />{/key}
   {#each groups as group (group.title)}

@@ -151,8 +151,8 @@ export const yollix = [
         en: 'Morena might poison the Black Whale',
       },
       summary: {
-        fr: 'Yollix envisage un empoisonnement à l’échelle du navire dans son analyse des projets de Morena. La cible exacte reste à déterminer.',
-        en: 'Yollix considers shipwide poisoning in his analysis of Morena’s plans. The precise target remains open.',
+        fr: 'Yollix examine le réseau d’eau des étages inférieurs et privilégie un effet qui provoquerait le chaos plutôt qu’une intoxication mortelle immédiate.',
+        en: 'Yollix examines lower-tier water infrastructure and favors a chaos-inducing effect over immediate lethal poisoning.',
       },
       test: {
         fr: 'Des cas d’empoisonnement à bord remontent-ils aux Hei-Ly ?',

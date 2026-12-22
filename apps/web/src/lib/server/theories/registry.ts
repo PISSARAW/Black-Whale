@@ -24,6 +24,7 @@ export interface Revision {
   summary: Copy
   sources: Source[]
   sourceArguments?: SourceArgument[]
+  redditReview?: { note?: Copy; supplement?: SourceArgument[] }
   hypotheses: { id: string; claim: Copy; test: Copy; actors: string[] }[]
 }
 

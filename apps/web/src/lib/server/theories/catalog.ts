@@ -2,6 +2,7 @@ import { internationalTheories } from './fans/international'
 import { youtubeTheories } from './fans/youtube'
 import { fanTheories } from './fans'
 import { validateRegistry, type Theory } from './registry'
+import { withRedditPassages } from './redditPassages'
 import { withVideoPassages } from './videoPassages'
 
 const entries: Theory[] = [
@@ -98,4 +99,4 @@ const entries: Theory[] = [
   ...internationalTheories,
 ]
 
-export const theories = validateRegistry(entries.map(withVideoPassages))
+export const theories = validateRegistry(entries.map(withVideoPassages).map(withRedditPassages))

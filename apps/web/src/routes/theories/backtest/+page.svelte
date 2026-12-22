@@ -160,6 +160,78 @@
       </article>
     {/each}
   {/if}
+  {#if data.historical.count}
+    {@const audit = data.historical}
+    <h2>{fr ? 'Hypothèses de fans datées' : 'Dated fan hypotheses'}</h2>
+    <p>
+      {fr
+        ? 'Les discussions précèdent les révélations. Nous avons attribué les notes après coup avec le barème des hypothèses isolées. Cet échantillon choisi à la main ne mesure pas la fiabilité en conditions réelles. Il reste séparé du catalogue, car certaines révélations se recoupent.'
+        : 'Discussions predate the reveals. We reconstructed standalone hypothesis scores after the fact. This handpicked sample cannot establish live reliability. It is separate from the catalogue because some reveals overlap.'}
+    </p>
+    <p>
+      {audit.count}
+      {fr ? 'cas' : 'cases'} · Brier {number(audit.brier)} → {number(audit.adjustedBrier)} · {fr
+        ? 'Référence à 50/100'
+        : '50/100 baseline'}
+      {number(0.25)}
+    </p>
+    <p>
+      {fr
+        ? 'Cas avec un verdict antérieur au même score'
+        : 'Cases with an earlier outcome at the same score'} · {audit.trained.count}
+      {#if audit.trained.count}
+        · Brier {number(audit.trained.brier)} → {number(audit.trained.adjustedBrier)}{/if}
+    </p>
+    <table>
+      <caption
+        >{fr
+          ? 'Confirmations par note reconstituée'
+          : 'Confirmations by reconstructed score'}</caption
+      >
+      <thead
+        ><tr
+          ><th>Score</th><th>{fr ? 'Confirmations' : 'Confirmed'}</th><th
+            >{fr ? 'Fréquence' : 'Rate'}</th
+          ></tr
+        ></thead
+      >
+      <tbody
+        >{#each audit.bands as band (band.score)}
+          <tr
+            ><td>{band.score}/100</td><td>{band.hits}/{band.count}</td><td
+              >{number(band.observed)} %</td
+            ></tr
+          >
+        {/each}</tbody
+      >
+    </table>
+    {#each audit.results as row (row.source)}
+      <details>
+        <summary
+          >{row.claim[$locale]} · {row.outcome
+            ? fr
+              ? 'Confirmée'
+              : 'Confirmed'
+            : fr
+              ? 'Réfutée'
+              : 'Refuted'}</summary
+        >
+        <a
+          href={'https://www.reddit.com/r/HunterXHunter/comments/' + row.source + '/'}
+          rel="noreferrer"
+          >{fr
+            ? 'Discussion externe avec spoilers possibles'
+            : 'External discussion with possible spoilers'} · {row.date}</a
+        >
+        <p>Ch. {row.chapter} · {row.rationale[$locale]}</p>
+        <p>
+          {row.score}/100 → {number(row.adjusted)}/100 · {row.training}
+          {fr ? 'verdict(s) antérieur(s) au même score' : 'prior result(s) at this score'}
+        </p>
+        <p>Ch. {row.resolved} · {row.verdict[$locale]}</p>
+      </details>
+    {/each}
+  {/if}
   <h2>{fr ? 'Prédictions en attente' : 'Pending predictions'}</h2>
   {#each data.pending as item (item.id + '/' + item.version)}
     <article>

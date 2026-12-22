@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RedditPassages from './RedditPassages.svelte'
   import VideoPassages from './VideoPassages.svelte'
   import Scenario from './Scenario.svelte'
   import Favorite from '../Favorite.svelte'
@@ -102,6 +103,7 @@
     <p class="lead">{row.summary[$locale]}</p>
     <nav class="jump" aria-label={fr ? 'Sommaire' : 'Contents'}>
       <a href="#assessment">{fr ? 'Évaluation' : 'Assessment'}</a>
+      {#if row.redditReview}<a href="#reddit-passages">Reddit</a>{/if}
       {#if passages?.length}<a href="#video-passages">{fr ? 'Vidéo' : 'Video'}</a>{/if}
       <a href="#evidence">{fr ? 'Arguments' : 'Evidence'}</a>
       <a href="#whatif">{fr ? 'Et si…' : 'What if…'}</a>
@@ -141,6 +143,7 @@
     >
   </section>
 
+  {#if row.redditReview}<RedditPassages {row} {fr} />{/if}
   {#if passages?.length}<VideoPassages points={passages} {fr} />{/if}
   <h2 id="evidence">{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>
   {#key data.entry}<EvidenceReview entry={data.entry} {suffix} />{/key}

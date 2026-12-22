@@ -20,7 +20,7 @@ describe('YouTube passage review', () => {
         .map((r) => r.id)
         .sort(),
     ).toEqual(['bw-090', 'bw-132', 'bw-133'])
-    expect(rows.filter((r) => r.current.sourceArguments?.length)).toHaveLength(58)
+    expect(covered).toHaveLength(58)
   })
   it('keeps linked times chronological, tied to the video and behind the spoiler limit', () => {
     for (const { id, current } of covered) {

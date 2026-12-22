@@ -123,6 +123,17 @@ export const videoScenes: { ids: string[]; citation: Citation }[] = [
     },
   },
   {
+    ids: ['bw-138'],
+    citation: {
+      eventId: 'ch-369-silent-majority-possesses-loberry',
+      effect: 'context',
+      reason: {
+        fr: 'La poupée apparaît auprès de Loberry. Cette proximité ne suffit pas à identifier la personne qui la dirige.',
+        en: 'The doll appears beside Loberry. Proximity alone does not identify its operator.',
+      },
+    },
+  },
+  {
     ids: ['bw-127'],
     citation: {
       eventId: 'ch-369-silent-majority-possesses-loberry',

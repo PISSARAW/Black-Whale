@@ -15,7 +15,7 @@ export const mysteries: Mystery[] = [
       fr: 'Pendant le cours de Nen, qui peut voir la poupée et qui peut lui donner des ordres ? Distinguer ces deux rôles change la liste des suspects.',
       en: 'Who can see the doll during Nen class, and who can give it orders? Separating those roles changes the list of suspects.',
     },
-    ids: ['silent-majority-kurapika', ...bw(5, 1, 2, 3, 4, 6, 7, 8, 9, 76, 77, 78)],
+    ids: ['silent-majority-kurapika', ...bw(5, 1, 2, 3, 4, 6, 7, 8, 9, 138, 76, 77, 78)],
   },
   {
     slug: 'beyond-netero-child',

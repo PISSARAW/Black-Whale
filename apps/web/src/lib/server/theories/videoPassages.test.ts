@@ -13,8 +13,8 @@ const countVideos = (entries: typeof videos) =>
 
 describe('YouTube passage review', () => {
   it('distinguishes videos from individual claims and leaves missing transcripts empty', () => {
-    expect(videos).toHaveLength(61)
-    expect(countVideos(videos)).toBe(43)
+    expect(videos).toHaveLength(62)
+    expect(countVideos(videos)).toBe(44)
     expect(countVideos(covered)).toBe(40)
     expect(
       videos
@@ -65,11 +65,11 @@ describe('YouTube passage review', () => {
   })
 })
 
-it('separates two supplied accounts from direct caption readings', () => {
+it('separates three supplied accounts from direct caption readings', () => {
   const summaries = videos.filter((r) =>
     r.current.sourceArguments?.some((a) => a.passage.kind === 'timed-summary'),
   )
-  expect(summaries.map((r) => r.id).sort()).toEqual(['bw-132', 'bw-133'])
+  expect(summaries.map((r) => r.id).sort()).toEqual(['bw-132', 'bw-133', 'bw-138'])
   const times = summaries.flatMap(({ id, current }) => {
     expect(registryAt([theories.find((t) => t.id === id)!], current.chapter - 1)).toEqual([])
     expect(current.sources[0].credit?.en).toContain('summary')
@@ -82,6 +82,6 @@ it('separates two supplied accounts from direct caption readings', () => {
       return previous
     })
   })
-  expect(times).toHaveLength(20)
-  expect(times).toEqual(expect.arrayContaining([25, 491, 79, 621]))
+  expect(times).toHaveLength(21)
+  expect(times).toEqual(expect.arrayContaining([25, 491, 79, 621, 1124]))
 })

@@ -8,7 +8,8 @@ import { combine, credibilityAt } from './index'
 import { historyAt, replay } from '../history'
 import { reviewedHypothesesAt } from '../hypothesisReviews'
 
-const entries = registryAt(theories, 420)
+const catalogue = registryAt(theories, 420)
+const entries = catalogue.filter((entry) => entry.id !== 'bw-138')
 const ratings = credibilityAt(entries, 420)
 describe('chapter-scoped credibility', () => {
   it('classifies every dated objection and binds each central claim to its own theory', async () => {
@@ -28,6 +29,7 @@ describe('chapter-scoped credibility', () => {
   })
   it('replays 139 theories and 352 claims without erasing direct evidence', async () => {
     const archive = await replay(theories, [420])
+    expect(archive.series['bw-138'].at(-1)?.assessment).toMatchObject({ score: null })
     const assessments = entries.map((e) => historyAt(archive, e, 420).assessment)
     expect(assessments).toHaveLength(139)
     expect(assessments.filter((a) => a.score === null)).toHaveLength(0)

@@ -1,6 +1,24 @@
 import type { PassageSet } from './types'
 
 export const summaries: PassageSet = {
+  'bw-138': {
+    video: 'DuVv9ya4wjY',
+    points: [
+      {
+        startSeconds: 1124,
+        hypothesisId: 'claim',
+        stance: 'support',
+        premise: {
+          fr: 'Après l’examen des attaques, la vidéo passe en revue les suspects encore en lice.',
+          en: 'After reviewing the attacks, the video compares the remaining suspects.',
+        },
+        reasoning: {
+          fr: 'La piste retenue implique plusieurs servantes, dont Shimanu. Le rôle précis de chacune reste à établir.',
+          en: 'The proposed explanation implicates several maids, including Shimanu. Their individual roles remain unclear.',
+        },
+      },
+    ],
+  },
   'bw-132': {
     video: '9gwao6BpfVA',
     points: [

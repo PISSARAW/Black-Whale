@@ -50,7 +50,7 @@ it('reconciles all published scores with the visible breakdown at 420', async ()
   const theoriesAt420 = Object.values(a.series).map((rows) => rows[0].assessment)
   const atoms = Object.assign(
     {},
-    ...theoriesAt420.map((t) => t.credibility!.ratings),
+    ...theoriesAt420.map((t) => t.credibility?.ratings ?? {}),
   ) as NonNullable<(typeof theoriesAt420)[number]['credibility']>['ratings']
   expect(Object.values(atoms).filter((r) => r.evidence)).toHaveLength(309)
   for (const r of Object.values(atoms)) {

@@ -3,6 +3,37 @@ import { fanTheory } from './entry'
 export const videoChapters = [
   fanTheory(
     {
+      id: 'bw-138',
+      chapter: 410,
+      actors: ['shimanu', 'loberry'],
+      title: {
+        fr: 'Shimanu et les autres servantes contrôleraient Silent Majority',
+        en: 'Shimanu and the other maids could control Silent Majority',
+      },
+      summary: {
+        fr: 'Après avoir comparé les attaques et éliminé plusieurs suspects, The Hunter Society avance que Shimanu et les autres servantes seraient derrière la poupée apparue pendant le cours de Kurapika.',
+        en: 'After comparing the attacks and ruling out several suspects, The Hunter Society proposes that Shimanu and the other maids are behind the doll that appeared during Kurapika’s class.',
+      },
+      test: {
+        fr: 'Une scène montre-t-elle Shimanu et au moins une autre servante donner des ordres à Silent Majority ?',
+        en: 'Does a scene show Shimanu and at least one other maid giving orders to Silent Majority?',
+      },
+      source: {
+        platform: 'YouTube',
+        author: 'The Hunter Society',
+        published: '2025-08-16',
+        url: 'https://www.youtube.com/watch?v=DuVv9ya4wjY',
+        originalTitle: 'What is Silent Majority? | (HxH 2025)',
+        credit: {
+          fr: 'Description et chapitrage YouTube · 18:44 · transcription indisponible',
+          en: 'YouTube description and chapters · 18:44 · transcript unavailable',
+        },
+      },
+    },
+    { fr: 'Silent Majority', en: 'Silent Majority' },
+  ),
+  fanTheory(
+    {
       id: 'bw-122',
       chapter: 411,
       actors: ['hisoka', 'prince-woble'],

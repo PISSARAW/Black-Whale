@@ -6,9 +6,9 @@ import { registryAt } from './registry'
 
 it('indexes each video claim by channel only at its spoiler threshold', async () => {
   const rows = registryAt(youtubeTheories, 420)
-  expect(rows).toHaveLength(44)
+  expect(rows).toHaveLength(45)
   const sources = rows.map((row) => row.current.sources[0])
-  expect(new Set(sources.map((source) => source.url)).size).toBe(26)
+  expect(new Set(sources.map((source) => source.url)).size).toBe(27)
   // Pre-departure scenes and the Meteor City flashback have no shipboard timestamp.
   const outsideTimeline = [
     'bw-095',
@@ -53,4 +53,21 @@ it('resolves channel handles even when the display name differs', () => {
   })) {
     expect(registryAt(theories, 420, handle).map((row) => row.id)).toContain(id)
   }
+})
+
+it('keeps the Silent Majority investigation separate from the later panel prediction', () => {
+  const channel = registryAt(theories, 420, '@TheHunterSociety')
+  const investigation = channel.find((row) => row.id === 'bw-138')!
+  expect(investigation.previous).toEqual([])
+  expect(investigation.current.sources).toMatchObject([
+    {
+      author: 'The Hunter Society',
+      url: 'https://www.youtube.com/watch?v=DuVv9ya4wjY',
+      published: '2025-08-16',
+      originalTitle: 'What is Silent Majority? | (HxH 2025)',
+    },
+  ])
+  expect(channel.find((row) => row.id === 'bw-127')?.current.sources[0].url).toBe(
+    'https://www.youtube.com/watch?v=u8zSdQ4-4_o',
+  )
 })

@@ -1,3 +1,4 @@
+import { reassess } from './reassessment'
 import { review420 } from './review420'
 import { theoryPath } from './paths'
 import { atomicHypothesesAt } from './atomicHypotheses'
@@ -163,7 +164,12 @@ function rank(signals: Signal[]) {
 function assessmentAt420(archive: Archive, id: string) {
   return archive.series[id]?.filter((p) => p.chapter <= 420).at(-1)?.assessment
 }
-function reviewResult(context: Context, id: string, atom?: string) {
+function reviewResult(context: Context, id: string, target: { signals: Signal[]; atom?: string }) {
+  if (context.chapter > 420)
+    return reassess(context.archive.series[id] ?? [], context.chapter, target)
+  return editorial(context, id, target.atom)
+}
+function editorial(context: Context, id: string, atom?: string) {
   if (context.chapter !== 420) return null
   const note = review420[atom ?? id]
   const assessment = assessmentAt420(context.archive, id)
@@ -185,15 +191,21 @@ export function scanChapter(
   const candidates = rows
     .map(({ id, title, atoms, signals }) => {
       const flagged = atoms.filter((a) => a.signals.length)
-      const priority = rank([...signals, ...flagged.flatMap((a) => a.signals)])
+      const triggers = [...signals, ...flagged.flatMap((a) => a.signals)]
+      const priority = rank(triggers)
       return {
         id,
         title,
         priority,
         href: theoryPath(id) + '?chapter=' + chapter,
         signals,
-        outcome: reviewResult(prepared, id),
-        atoms: flagged.map((a) => ({ ...a, outcome: reviewResult(prepared, id, a.id) })),
+        outcome: reviewResult(prepared, id, {
+          signals: triggers,
+        }),
+        atoms: flagged.map((a) => ({
+          ...a,
+          outcome: reviewResult(prepared, id, { signals: a.signals, atom: a.id }),
+        })),
       }
     })
     .filter((r) => r.signals.length || r.atoms.length)

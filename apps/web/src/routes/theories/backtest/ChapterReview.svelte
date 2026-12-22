@@ -5,6 +5,14 @@
   type Signals = Report['candidates'][number]['signals']
   let { review }: { review: Report } = $props()
   const fr = $derived($locale === 'fr')
+  const automatic = $derived(review.chapter > 420)
+  const outcomes = $derived(
+    review.candidates.flatMap((t) => [t.outcome, ...t.atoms.map((a) => a.outcome)]),
+  )
+  const changed = $derived(
+    outcomes.filter((o) => o && 'state' in o && o.state === 'changed').length,
+  )
+  const unrated = $derived(outcomes.filter((o) => o?.after == null).length)
   const reviewed = $derived(
     review.candidates.length > 0 &&
       review.candidates.every((x) => x.outcome && x.atoms.every((a) => a.outcome)),
@@ -55,17 +63,31 @@
   {/if}
 {/snippet}
 {#snippet result(note: Report['candidates'][number]['outcome'])}
-  {#if note}<p><b>{note.before} → {note.after}/100</b> · {note[$locale]}</p>{/if}
+  {#if note}<p>
+      <b>{note.before ?? '—'} → {note.after == null ? '—' : note.after + '/100'}</b> · {note[
+        $locale
+      ]}
+      {#if 'source' in note && note.source}
+        <a href={$link(note.source.href)}>Ch. {note.source.chapter}</a>
+      {/if}
+      {#if 'needsReview' in note && note.needsReview}
+        <strong> · {fr ? 'À vérifier' : 'Check evidence'}</strong>
+      {/if}
+    </p>{/if}
 {/snippet}
 <section>
   <h2>
-    {reviewed
+    {automatic
       ? fr
-        ? 'Réévaluation terminée'
-        : 'Review complete'
-      : fr
-        ? 'À réévaluer'
-        : 'Review queue'} · Ch. {review.chapter}
+        ? 'Réévaluation automatique'
+        : 'Automatic reassessment'
+      : reviewed
+        ? fr
+          ? 'Réévaluation terminée'
+          : 'Review complete'
+        : fr
+          ? 'À réévaluer'
+          : 'Review queue'} · Ch. {review.chapter}
   </h2>
   <p>
     {review.candidates.length}/{review.theories}
@@ -73,7 +95,13 @@
     {fr ? 'hypothèses' : 'hypotheses'}
   </p>
   <p>
-    {#if reviewed}
+    {#if automatic}
+      {fr ? 'Notes modifiées' : 'Changed scores'} · {changed} / {outcomes.length}
+      · {fr ? 'Sans note' : 'Unrated'} · {unrated}.
+      {fr
+        ? 'Les indices textuels restent à vérifier. Les prévisions initiales sont conservées.'
+        : 'Text matches still need review. Original forecasts are preserved.'}
+    {:else if reviewed}
       {fr
         ? 'Notes avant et après relecture du chapitre. Les prévisions initiales restent gelées.'
         : 'Scores before and after chapter review. Original forecasts remain locked.'}

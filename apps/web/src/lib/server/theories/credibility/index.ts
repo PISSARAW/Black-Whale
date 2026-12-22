@@ -1,3 +1,4 @@
+import type { Evidence as DecisionEvidence } from '../atomicForecasts'
 import { crosscheck, type ConnectedHypothesis } from '../crosschecks'
 import { withFeasibility } from '../feasibility/world'
 import { readingAt, reviewedHypothesesAt } from '../hypothesisReviews'
@@ -10,6 +11,8 @@ import { objections, type Objection } from './objections'
 
 type Entry = ReturnType<typeof registryAt>[number]
 export interface Rating {
+  decision?: DecisionEvidence
+  encounter?: { eventId: string; chapter: number }
   evidence?: { signal: Signal; extra: Extra; points: number; cost: number }
   base: number
   objection: Objection
@@ -60,6 +63,58 @@ function evidenceFor(id: string, chapters: readonly (string | number)[], edition
   return { signal, extra, points: signalPoints[signal], cost: extraCost[extra] }
 }
 
+// Only future encounters relevant to the specific test qualify. In particular,
+// a later meeting cannot explain a past trap or establish intent to kill.
+const roomEvidence: Readonly<Partial<Record<string, Signal>>> = {
+  'bw-051-1-claim-delay': 'context',
+  'bw-070-1-claim-team': 'context',
+  'bw-089-1-claim-access': 'partial',
+}
+// A necessary, sourced encounter can supply context for a missing prerequisite.
+// Only a test of direct access itself gets partial evidence. Never infer an action.
+function encounterRating(point: ConnectedHypothesis, rating: Rating, chapter: number): Rating {
+  const seen = point.feasibility.encounter
+  const e = rating.evidence
+  if (!seen || !e || seen.chapter <= 420 || seen.chapter > chapter || seen.chapter < point.since)
+    return rating
+  const reading = readingAt(point.id, chapter)!
+  if (reading.chapters.some((n) => typeof n === 'number' && n >= seen.chapter)) return rating
+  const signal = roomEvidence[point.id]
+  if (!signal) return rating
+  const points = signalPoints[signal]
+  if (e.points >= points) return rating
+  return {
+    ...rating,
+    encounter: seen,
+    evidence: { ...e, signal, points },
+    score: rating.score + points - e.points,
+  }
+}
+
+function updated(
+  point: ConnectedHypothesis,
+  rating: Rating,
+  { chapter, decision }: { chapter: number; decision?: DecisionEvidence },
+): Rating {
+  if (
+    !decision ||
+    decision.chapter > chapter ||
+    decision.verdict === 'withdrawn' ||
+    decision.id !== point.id
+  )
+    return encounterRating(point, rating, chapter)
+  const score = decision.verdict === 'confirmed' ? 100 : 0
+  return {
+    base: score,
+    score,
+    decision,
+    central: rating.central,
+    objection: rating.objection,
+    deduction: 0,
+    spatial: 0,
+  }
+}
+
 function local(point: ConnectedHypothesis, chapter: number, edition: Edition): Rating | undefined {
   const reading = readingAt(point.id, chapter)
   if (!reading) return
@@ -92,7 +147,7 @@ function supportingClaim(row: Input, rows: Map<string, Input>, initial: Map<stri
     if (link.kind !== 'reinforces' || link.common.length) continue
     const other = rows.get(link.id)
     if (!other || other.source === row.source) continue
-    if (other.rating.base === 75 && initial.get(link.id)! > 50) return link.id
+    if ([75, 100].includes(other.rating.base) && initial.get(link.id)! > 50) return link.id
   }
 }
 
@@ -104,6 +159,11 @@ function resolveRatings(rows: Map<string, Input>) {
   function bound(id: string): number {
     const memo = initial.get(id)
     if (memo !== undefined) return memo
+    if (rows.get(id)!.rating.decision) {
+      const score = rows.get(id)!.rating.score
+      initial.set(id, score)
+      return score
+    }
     if (active.has(id)) throw new Error('Cyclic atomic prerequisite ' + id)
     active.add(id)
     const { point, rating } = rows.get(id)!
@@ -122,6 +182,10 @@ function resolveRatings(rows: Map<string, Input>) {
     if (existing) return existing
     const row = rows.get(id)!
     const rating = { ...row.rating }
+    if (rating.decision) {
+      result.set(id, rating)
+      return rating
+    }
     const support = supportingClaim(row, rows, initial)
     if (support) {
       rating.support = support
@@ -145,7 +209,10 @@ function resolveRatings(rows: Map<string, Input>) {
 export async function credibilityAt(
   entries: Entry[],
   chapter: number,
-  edition: Edition = 'current',
+  {
+    edition = 'current',
+    outcomes = new Map(),
+  }: { edition?: Edition; outcomes?: ReadonlyMap<string, DecisionEvidence> } = {},
 ) {
   const rows = new Map<string, Input>()
   const groups = new Map<string, string[]>()
@@ -166,7 +233,11 @@ export async function credibilityAt(
       const rating = local(point, chapter, edition)
       if (!rating) continue
       rating.central = focus[theory].ids.includes(id)
-      rows.set(id, { point, rating, source: sources.get(theory)! })
+      rows.set(id, {
+        point,
+        rating: updated(point, rating, { chapter, decision: outcomes.get(id) }),
+        source: sources.get(theory)!,
+      })
     }
   }
   const scores = resolveRatings(rows)
@@ -192,6 +263,8 @@ export function combine(
   if (assessment.verdict !== 'unknown' && assessment.verdict !== 'open')
     return { ...assessment, credibility }
   // Blend two assessments instead of awarding the underlying scenes twice.
-  const score = original === null ? core : Math.round((original + core) / 2)
+  // A resolved atom alone cannot settle the theory or create a 0/100 forecast.
+  const blend = original === null ? core : Math.round((original + core) / 2)
+  const score = Math.max(10, Math.min(90, blend))
   return { score, verdict: 'open', credibility }
 }

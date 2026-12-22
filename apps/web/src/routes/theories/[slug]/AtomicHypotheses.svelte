@@ -84,21 +84,31 @@
                 : ''}</summary
             >
             <p>
-              {fr ? 'Base manga' : 'Manga baseline'}
-              {rating.base}
-              {#if rating.evidence}
-                {@const e = rating.evidence}
-                · {signals[e.signal][lang]}
-                {e.points > 0 ? '+' : ''}{e.points}
-                · {assumptions[e.extra][lang]}
-                {e.cost ? '−' + e.cost : '0'}
+              {#if rating.decision}
+                <a href={chapterHref(rating.decision.href)}>Ch. {rating.decision.chapter}</a> · {rating
+                  .decision.reason[lang]}
+              {:else}
+                {fr ? 'Base manga' : 'Manga baseline'}
+                {rating.base}
+                {#if rating.evidence}
+                  {@const e = rating.evidence}
+                  · {signals[e.signal][lang]}
+                  {e.points > 0 ? '+' : ''}{e.points}
+                  · {assumptions[e.extra][lang]}
+                  {e.cost ? '−' + e.cost : '0'}
+                {/if}
+                · {costs[rating.objection][lang]}
+                {rating.deduction ? '−' + rating.deduction : '0'}
+                {#if rating.spatial}
+                  · {fr ? 'Condition exclue' : 'Excluded condition'} −{rating.spatial}{/if}
+                {#if rating.support}
+                  · {fr ? 'Renfort' : 'Support'} +3{/if}
+                {#if rating.encounter}
+                  · <a href={chapterHref('/events/' + encodeURIComponent(rating.encounter.eventId))}
+                    >{fr ? 'Même pièce' : 'Same room'} · Ch. {rating.encounter.chapter}</a
+                  >
+                {/if}
               {/if}
-              · {costs[rating.objection][lang]}
-              {rating.deduction ? '−' + rating.deduction : '0'}
-              {#if rating.spatial}
-                · {fr ? 'Condition exclue' : 'Excluded condition'} −{rating.spatial}{/if}
-              {#if rating.support}
-                · {fr ? 'Renfort' : 'Support'} +3{/if}
             </p>
             {#each point.links.filter((l) => l.id === rating.support || l.id === rating.ceiling) as l (l.id)}
               <p>
@@ -114,7 +124,21 @@
             {/each}
           </details>
         {/if}
-        {#if point.review}
+        {#if rating?.decision}
+          <div class="finding">
+            <strong
+              >{rating.decision.verdict === 'confirmed'
+                ? fr
+                  ? 'Confirmée'
+                  : 'Confirmed'
+                : fr
+                  ? 'Réfutée'
+                  : 'Refuted'}</strong
+            >
+            <a href={chapterHref(rating.decision.href)}>Ch. {rating.decision.chapter}</a>
+          </div>
+          <p>{rating.decision.reason[lang]}</p>
+        {:else if point.review}
           <div class="finding">
             <strong class={point.review.verdict}>{labels[point.review.verdict][lang]}</strong>
             {#each point.review.references as ref (ref.number)}

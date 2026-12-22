@@ -33,7 +33,15 @@ async function snapshot(chapter: number) {
     revealedThroughChapter: chapter,
     allowedLocationIds: new Set(plan.spaces.flatMap((s) => (s.locationId ? [s.locationId] : []))),
   })
-  return { ...sync, topology, transits: data.transits, memo: new Map<CheckName, Result>() }
+  const sourced = new Set(
+    data.events
+      .filter(
+        (e: { chapter: number; sources?: { chapterId: string }[] }) =>
+          e.chapter > 420 && e.sources?.some((s) => s.chapterId === 'ch-' + e.chapter),
+      )
+      .map((e) => e.id),
+  )
+  return { ...sync, sourced, topology, transits: data.transits, memo: new Map<CheckName, Result>() }
 }
 type World = Awaited<ReturnType<typeof snapshot>>
 let cached: { chapter: number; promise: Promise<World> } | undefined
@@ -98,16 +106,37 @@ function together(w: World, m: WorldMoment, ids: string[]): Status {
     ? 'compatible'
     : 'unknown'
 }
+function eligible(m: WorldMoment, observed: Set<string>[], until?: WorldMoment) {
+  return m.time && (!until || earlier(m, until)) && observed.every((set) => set.has(m.eventId))
+}
 function search(w: World, rule: Rule, until?: WorldMoment): Result {
   // Only scenes with an observation for every participant. Absence is no alibi.
   const observed = rule.args.map((id) => new Set(w.index.get(id)?.map((row) => row.eventId)))
+  let compatible: Result | undefined
   for (const m of w.timeline.moments) {
-    if (!m.time || (until && !earlier(m, until))) continue
-    if (!observed.every((set) => set.has(m.eventId))) continue
-    if (together(w, m, rule.args) === 'compatible')
-      return { status: 'compatible', label: rule.label, anchors: [anchor(m)] }
+    if (!eligible(m, observed, until)) continue
+    if (together(w, m, rule.args) !== 'compatible') continue
+    compatible ??= { status: 'compatible', label: rule.label, anchors: [anchor(m)] }
+    if (!until && verifiedRoom(w, m, rule.args))
+      return {
+        ...compatible,
+        anchors: [anchor(m)],
+        encounter: { eventId: m.eventId, chapter: m.chapter },
+      }
   }
-  return { status: 'unknown', label: rule.label, anchors: until ? [anchor(until)] : [] }
+  return (
+    compatible ?? { status: 'unknown', label: rule.label, anchors: until ? [anchor(until)] : [] }
+  )
+}
+
+// A shared tier, inferred position or an unsourced scene cannot change a score.
+function verifiedRoom(w: World, m: WorldMoment, ids: string[]) {
+  if (!w.sourced.has(m.eventId) || ids.length < 2) return false
+  const [first, ...rest] = ids.map((id) => observe(w, m, id))
+  return (
+    [first, ...rest].every((p) => p.exact && p.position.status === 'CONFIRMED') &&
+    rest.every((p) => encounterAt(first, p).status === 'NECESSARY')
+  )
 }
 function locations(w: World, rule: Rule, ms: WorldMoment[]): Status {
   const [a] = ms

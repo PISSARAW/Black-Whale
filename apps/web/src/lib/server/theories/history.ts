@@ -1,5 +1,7 @@
 import { combine, credibilityAt, type Edition } from './credibility'
 import { readDataFile } from '../data-files'
+import { atomicForecastsAt, type Evidence as DecisionEvidence } from './atomicForecasts'
+import { decisions } from './atomicDecisions'
 import { theories } from './catalog'
 import { propagate } from './dependencies'
 import { evaluateEntries, type evaluateEntry } from './evidence'
@@ -34,11 +36,24 @@ function snapshot(
   }
 }
 
-async function replayChapter(rows: Theory[], chapter: number, edition: Edition) {
+async function resolutions(rows: Theory[], archive: Archive) {
+  const chapter = archive.through
+  const outcomes = new Map<string, DecisionEvidence>()
+  if (!decisions.some((row) => row.chapter <= chapter)) return outcomes
+  // Reuse P15 signature, chapter, source, conflict and withdrawal checks.
+  const journal = await atomicForecastsAt(rows, { archive, chapter })
+  for (const row of journal?.rows ?? []) {
+    if (row.state === 'resolved') outcomes.set(row.id, row.history[0])
+  }
+  return outcomes
+}
+async function replayChapter(rows: Theory[], archive: Archive, edition: Edition) {
+  const chapter = archive.through
+  const outcomes = await resolutions(rows, archive)
   const visible = registryAt(rows, chapter)
   const [direct, ratings] = await Promise.all([
     evaluateEntries(visible, chapter),
-    credibilityAt(visible, chapter, edition),
+    credibilityAt(visible, chapter, { edition, outcomes }),
   ])
   const entries = direct.map((entry) => ({
     ...entry,
@@ -75,7 +90,7 @@ export async function replay(
     if (!Number.isSafeInteger(chapter) || chapter <= through)
       throw new Error('Invalid chapter order')
     through = chapter
-    for (const { id, point } of await replayChapter(rows, chapter, edition)) {
+    for (const { id, point } of await replayChapter(rows, { through, series }, edition)) {
       const signature = JSON.stringify({ ...point, chapter: 0 })
       if (signatures.get(id) === signature) continue
       signatures.set(id, signature)

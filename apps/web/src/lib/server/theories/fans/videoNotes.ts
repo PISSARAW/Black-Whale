@@ -19,8 +19,8 @@ export const videoNotes = [
         en: 'Chrollo’s plan to kill Hisoka may have a flaw',
       },
       summary: {
-        fr: 'Chrollo chercherait à éliminer Hisoka définitivement. BlackWhale01 annonce un danger pour Chrollo lui-même, sans préciser dans la description ce qui pourrait se retourner contre lui.',
-        en: 'Chrollo wants Hisoka gone for good. BlackWhale01 points to a risk for Chrollo himself, leaving the nature of the flaw unspecified in the description.',
+        fr: 'Pour BlackWhale01, la faille est l’obsession de Chrollo. Le désir de venger seul ses compagnons risque de le pousser à agir trop vite.',
+        en: 'BlackWhale01 identifies Chrollo’s obsession as the flaw. The urge to avenge his companions alone risks making him rush.',
       },
       test: {
         fr: 'Quelle étape du plan expose Chrollo à une riposte ?',
@@ -166,8 +166,8 @@ export const videoNotes = [
         en: 'Morena’s strategy could kill the fourth prince',
       },
       summary: {
-        fr: 'À la lecture du chapitre 407, Nrick21 prédit que le plan de Morena coûtera la vie à Tserriednich. Le titre laisse le mécanisme ouvert.',
-        en: 'Reading chapter 407, Nrick21 predicts that Morena’s plan will cost Tserriednich his life. The title leaves the mechanism open.',
+        fr: 'Nrick21 envisage que Borksen revienne sous manipulation et confronte les gardes du prince. Le décès de Tserriednich annoncé par le titre reste une extrapolation de ce scénario.',
+        en: 'Nrick21 imagines Borksen returning under manipulation to confront the guards. The death predicted in the title remains an extrapolation from that scenario.',
       },
       test: {
         fr: 'Une décision de Morena cause-t-elle directement la mort de Tserriednich ?',

@@ -80,8 +80,8 @@ export const troupe: FanEntry[] = [
       en: 'Chrollo is planning for his own death',
     },
     summary: {
-      fr: 'La chasse à Hisoka et le vol des trésors constitueraient une dernière mission où Chrollo accepterait de mourir pour assurer la continuité du groupe fondé à Meteor City.',
-      en: 'The heist and hunt may protect the Spider’s continuity even if its leader dies.',
+      fr: 'La vidéo examine la perte de sens du projet de Chrollo après la mort de proches. La règle qui permet à la Brigade de survivre à son chef prolongerait ce deuil.',
+      en: 'The video explores the loss of purpose in Chrollo’s project after personal losses. The rule that lets the Spider outlive its head would perpetuate that grief.',
     },
     source: {
       platform: 'YouTube',

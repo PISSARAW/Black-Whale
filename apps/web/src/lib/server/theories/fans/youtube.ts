@@ -200,8 +200,8 @@ export const youtubeTheories = [
         en: 'Tserriednich’s apparent death could bring him closer to the throne',
       },
       summary: {
-        fr: 'Yollix demande si mourir pourrait constituer une étape vers le pouvoir. Appliquée au quatrième prince, cette lecture donnerait un avantage politique à sa mort apparente sous la loi martiale.',
-        en: 'Yollix asks whether death could be a step toward the throne. Applied to the fourth prince, this reading gives his apparent death under martial law a political purpose.',
+        fr: 'Yollix examine comment une exécution apparente pourrait tromper Benjamin. Le bénéfice politique pour la succession reste une interprétation éditoriale.',
+        en: 'Yollix examines how an apparent execution might fool Benjamin. The political benefit in the contest remains an editorial interpretation.',
       },
       test: {
         fr: 'Le prince exploite-t-il l’annonce de sa mort pour écarter un rival ?',
@@ -231,8 +231,8 @@ export const youtubeTheories = [
         en: 'Beyond may have hidden allies in the succession contest',
       },
       summary: {
-        fr: 'À 36 min 19, Yollix ouvre un volet sur les soutiens cachés de Beyond. La question est de savoir qui agirait de concert avec lui en marge de ses alliances déclarées.',
-        en: 'At 36:19, Yollix turns to Beyond’s hidden allies. Who might be coordinating with him outside his declared partnerships?',
+        fr: 'Yollix examine les rôles possibles de Cleapatro, Kaiser et Mizaistom dans les projets de Beyond, notamment une évasion.',
+        en: 'Yollix considers how Cleapatro, Kaiser and Mizaistom could help Beyond, particularly with an escape.',
       },
       test: {
         fr: 'Un échange révèle-t-il un accord secret antérieur à une intervention dans la succession ?',

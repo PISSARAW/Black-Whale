@@ -38,8 +38,8 @@ export const internationalTheories = [
     actors: ['beyond-netero', 'prince-woble'],
     title: { fr: 'Beyond serait le père de Woble', en: 'Beyond might be Woble’s father' },
     summary: {
-      fr: 'La chaîne japonaise examine une filiation directe entre Beyond et Woble pour expliquer la situation du quatorzième prince dans la succession.',
-      en: 'The channel considers a direct link between Beyond and Woble to explain the fourteenth prince’s status in the contest.',
+      fr: 'La vidéo rapproche Oito et Beyond par le dessin et le montage. La paternité de Woble est une hypothèse éditoriale plus précise que le lien évoqué dans le passage.',
+      en: 'The video links Oito and Beyond through visual composition and sequencing. Woble’s paternity is an editorial inference beyond the link suggested in the passage.',
     },
     test: {
       fr: 'Une révélation sur les parents de Woble désigne-t-elle Beyond comme père ?',
@@ -72,8 +72,8 @@ export const internationalTheories = [
       en: 'Milluki Zoldyck could have infiltrated Beyond’s expedition team',
     },
     summary: {
-      fr: 'La vidéo interroge le rôle de Milluki dans les projets des Zoldyck pour le Continent obscur. Il aurait déjà rejoint l’équipe de Beyond sous couverture.',
-      en: 'The video explores Milluki’s part in the Zoldycks’ plans for the Dark Continent. He may already have joined Beyond’s team undercover.',
+      fr: 'La chaîne envisage que Milluki contrôle Marione à distance afin de suivre Beyond. L’apparence de Marione pourrait aussi être trompeuse.',
+      en: 'The channel considers Milluki remotely controlling Marione to track Beyond. Marione’s appearance could also be misleading.',
     },
     test: {
       fr: 'Une recrue de l’expédition est-elle identifiée comme Milluki ?',

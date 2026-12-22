@@ -1,3 +1,4 @@
+import { relationKey, relative } from './order'
 import { readableEvent } from '../../eventReveals'
 import { measurements } from './measurements'
 import { canonQueries } from './canonQueries'
@@ -59,12 +60,20 @@ function compare(a: Value, b: Value, op: Condition[1]) {
   if (op === 'before') return a < b
   return op === 'atMost' ? a <= b : a >= b
 }
-function match(rule: Condition, values: Map<string, Value>) {
+function absolute(rule: Condition, values: Map<string, Value>) {
   const [left, right] = fields(rule)
   const a = values.get(left)
   const b = right ? values.get(right) : rule[2]
   if (a === undefined || b === undefined) return undefined
   return compare(a, b, rule[1])
+}
+function ordered(rule: Condition, values: Map<string, Value>) {
+  const key = relationKey(rule)
+  const n = key && values.get(key)
+  return typeof n === 'number' ? relative(rule, n) : undefined
+}
+function match(rule: Condition, values: Map<string, Value>) {
+  return absolute(rule, values) ?? ordered(rule, values)
 }
 function resolve(query: Query, values: Map<string, Value>) {
   if (!query.when.every((c) => match(c, values) === true)) return 'unknown'
@@ -73,8 +82,32 @@ function resolve(query: Query, values: Map<string, Value>) {
   if (tests.includes(false)) return 'excluded'
   return tests.every(Boolean) ? 'compatible' : 'unknown'
 }
+function inconsistentOrders(terms: Condition[], values: Map<string, Value>) {
+  const conflicts: string[] = []
+  for (const term of terms) {
+    const key = relationKey(term)
+    if (!key) continue
+    const [, first, last] = key.split(':')
+    const a = values.get(first),
+      b = values.get(last),
+      direction = values.get(key)
+    if (
+      typeof a === 'number' &&
+      typeof b === 'number' &&
+      typeof direction === 'number' &&
+      Math.sign(a - b) !== direction
+    )
+      conflicts.push(key)
+  }
+  return conflicts
+}
 function inputs(query: Query, index: Index) {
-  const keys = new Set([...query.when, ...query.test].flatMap(fields))
+  const terms = [...query.when, ...query.test]
+  const keys = new Set(terms.flatMap(fields))
+  for (const term of terms) {
+    const key = relationKey(term)
+    if (key && index.has(key)) keys.add(key)
+  }
   const values = new Map<string, Value>()
   const missing: string[] = []
   const conflicts: string[] = []
@@ -90,7 +123,15 @@ function inputs(query: Query, index: Index) {
     else if (new Set(rows.map((r) => r.value)).size > 1) conflicts.push(key)
     else values.set(key, rows[0].value)
   }
-  return { values, missing, conflicts, sources }
+  conflicts.push(...inconsistentOrders(terms, values))
+  return {
+    values,
+    missing: missing.filter((k) =>
+      terms.some((term) => fields(term).includes(k) && ordered(term, values) === undefined),
+    ),
+    conflicts,
+    sources,
+  }
 }
 // These labels describe only observations. They never assign a theory verdict.
 const findings: Readonly<Record<string, Label>> = {

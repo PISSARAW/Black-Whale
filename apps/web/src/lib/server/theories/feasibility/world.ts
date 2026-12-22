@@ -15,6 +15,7 @@ import { readDataFile } from '../../data-files'
 import type { ReviewedHypothesis } from '../hypothesisReviews'
 import { checks, type CheckName } from './checks'
 import { indexMeasurements, measure } from './evaluate'
+import { extract, integrate } from './extract'
 import { canonIndex } from './canonIndex'
 import { policyFor } from './policy'
 import type { Rule, Result, Status } from './model'
@@ -43,10 +44,11 @@ async function snapshot(chapter: number) {
       )
       .map((e) => [e.id, e] as const),
   )
+  const reports = extract(data, chapter)
   return {
     ...sync,
-    measurements: indexMeasurements(data.events, chapter),
-    canon: canonIndex(data, chapter),
+    measurements: integrate(indexMeasurements(data.events, chapter), reports),
+    canon: integrate(canonIndex(data, chapter), reports),
     sourced,
     topology,
     transits: data.transits,

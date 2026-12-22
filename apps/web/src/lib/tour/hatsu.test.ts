@@ -412,22 +412,18 @@ describe('the isolated room', () => {
 })
 
 describe('Air Blow', () => {
-  it('strips every hold another technique put on the room, and moves nothing', () => {
+  it('keeps isolation and surveillance intact after the interrupted gesture', () => {
     let world = cast(EMPTY_WORLD, 'room-isolation', furnished.id).world
     world = cast(world, 'paper-spy', furnished.id).world
     world = cast(world, 'scout', furnished.id).world
 
     const result = cast(world, 'blast', furnished.id)
     if (result.report.kind !== 'stripped') throw new Error('unreachable')
-    // Four rather than three: the isolation is a boundary and the beast holding
-    // it, and the blast takes both off. The room nobody may leave goes with the
-    // beast without being counted — it is the beast's refusal, not a hold of
-    // its own.
-    expect(result.report.count).toBe(4)
-    expect(worldIsQuiet(result.world)).toBe(true)
+    expect(result.report.count).toBe(0)
+    expect(result.world).toEqual(world)
   })
 
-  it('says plainly when there was nothing on the room to strip', () => {
+  it('reports no dispelled effect in an empty room', () => {
     const result = cast(EMPTY_WORLD, 'blast', furnished.id)
     expect(result.report).toEqual({ kind: 'stripped', spaceId: furnished.id, count: 0 })
   })
@@ -1011,7 +1007,7 @@ describe('the solids as the walk has to draw and collide with them', () => {
     expect(later).not.toEqual(still)
   })
 
-  it('blows every hold in a room off in one blast', () => {
+  it('leaves the states of objects in a room intact', () => {
     let world = hit(EMPTY_WORLD, 'impact', solidA.id).world
     world = hit(world, 'serpent', solidB.id).world
     const cleared = castInTour(world, 'blast', {
@@ -1021,8 +1017,8 @@ describe('the solids as the walk has to draw and collide with them', () => {
       at: [0, 0],
     })
     if (cleared.report.kind !== 'stripped') throw new Error('unreachable')
-    expect(cleared.report.count).toBe(2)
-    expect(worldIsQuiet(cleared.world)).toBe(true)
+    expect(cleared.report.count).toBe(0)
+    expect(cleared.world.solids).toEqual(world.solids)
   })
 })
 
@@ -1236,7 +1232,7 @@ describe('what waits at a threshold', () => {
 })
 
 describe("Fugetsu's tunnel", () => {
-  it('opens on the second end and collapses on the third crossing', () => {
+  it('opens on the second end and closes after Kacho’s return trip', () => {
     const set = door(EMPTY_WORLD, 'portal', roomA.id)
     expect(set.report).toMatchObject({ kind: 'worm-set' })
     let world = door(set.world, 'portal', roomB.id).world
@@ -1245,11 +1241,11 @@ describe("Fugetsu's tunnel", () => {
     const first = wormExit(world, roomA.id, null)!
     expect(first.to).toBe(roomB.id)
     world = first.world
-    const second = wormExit(world, roomA.id, null)!
-    world = second.world
-    const third = wormExit(world, roomA.id, null)!
-    expect(third.report).toEqual({ kind: 'worm-spent' })
-    expect(third.world.worm).toBeNull()
+    expect(wormExit(world, roomA.id, null)).toBeNull()
+    const back = wormExit(world, roomB.id, null)!
+    expect(back.to).toBe(roomA.id)
+    expect(back.report).toEqual({kind:'worm-spent'})
+    expect(back.world.worm).toBeNull()
   })
 
   it('does nothing for someone walking past, or just delivered', () => {
@@ -1606,7 +1602,7 @@ describe('the music, the chain and the deduction', () => {
     expect(enhanced.world.solids[far.id]).toBeDefined()
   })
 
-  it('gets stronger by naming a hold it has not named before, and runs out', () => {
+  it('deduces holds without granting a physical enhancement', () => {
     // Two holds, from two techniques that each put exactly one on the ship.
     // Not the isolation: Marayam's beast puts a boundary *and* a room nobody
     // may leave on it, which is two, and this test is about running out.
@@ -1616,7 +1612,7 @@ describe('the music, the chain and the deduction', () => {
     const first = on(world, 'predator')
     if (first.report.kind !== 'deduced') throw new Error('unreachable')
     expect(first.report.strength).toBe(1)
-    expect(first.world.body.enhance).toBe(1)
+    expect(first.world.body.enhance).toBe(world.body.enhance)
 
     const second = on(first.world, 'predator')
     expect(second.report).toMatchObject({ kind: 'deduced', strength: 2 })
@@ -1624,15 +1620,15 @@ describe('the music, the chain and the deduction', () => {
     expect(on(second.world, 'predator').report).toEqual({ kind: 'nothing-to-deduce' })
   })
 
-  it('rests the exhaustion the walk wrote down', () => {
+  it('starts Cookie without cancelling techniques or resetting a tunnel', () => {
     let world = on(EMPTY_WORLD, 'enhance').world
     world = on(world, 'rhythm').world
     world = { ...world, worm: { a: 'a', b: 'b', crossings: 2 } }
 
     const rested = on(world, 'restoration')
-    expect(rested.world.body.enhance).toBe(0)
-    expect(rested.world.body.dance).toBe(0)
-    expect(rested.world.worm?.crossings).toBe(0)
+    expect(rested.report.kind).toBe('massage')
+    expect(rested.world.body).toEqual(world.body)
+    expect(rested.world.worm).toEqual(world.worm)
   })
 })
 
@@ -2423,49 +2419,22 @@ describe('the Guardian Spirit Beasts', () => {
     }))
     .sort((a, b) => b.solids.length - a.solids.length)[0]
 
-  describe("Camilla's, which takes the floor out of a room", () => {
-    it('lifts everything standing in the room and puts it all back when dismissed', () => {
-      const up = cast(EMPTY_WORLD, 'coercive-beast', busy.space.id)
-      expect(up.world.medusa).toBe(busy.space.id)
-      expect(up.report).toMatchObject({ kind: 'beast-raised', solids: busy.solids.length })
-      expect(adriftSolidIds(up.world).sort()).toEqual(busy.solids.map((s) => s.id).sort())
-
-      const down = cast(up.world, 'coercive-beast', busy.space.id)
-      expect(down.world.medusa).toBeNull()
-      expect(adriftSolidIds(down.world)).toEqual([])
-      // Nothing is left holding the solids: an empty hold would keep them out
-      // of the deck's own mesh for good.
-      expect(worldIsQuiet(down.world)).toBe(true)
-    })
-
-    it('is one beast, so raising it elsewhere sets the last room back down', () => {
-      const first = cast(EMPTY_WORLD, 'coercive-beast', busy.space.id).world
-      const moved = cast(first, 'coercive-beast', elsewhere.id)
-      expect(moved.world.medusa).toBe(elsewhere.id)
-      for (const solid of busy.solids) expect(moved.world.solids[solid.id]?.adrift).toBeUndefined()
-    })
-
-    it('keeps what another technique did to a thing it lifted', () => {
-      // The beast raised it; it did not repair it. A crushed coffin two metres
-      // in the air is still crushed when it comes down.
+  describe("Camilla's guardian, whose trigger is unrevealed", () => {
+    it('appears without lifting scenery, clearing collisions or manipulating occupants', () => {
       const solid = busy.solids[0]
-      const crushed = { ...EMPTY_WORLD, solids: { [solid.id]: { squash: 0.3 } } }
-      const up = cast(crushed, 'coercive-beast', busy.space.id).world
-      expect(up.solids[solid.id]).toMatchObject({ squash: 0.3, adrift: true })
-      const down = settleTheRoom(up, ship, busy.space.id)
-      expect(down.solids[solid.id]).toEqual({ squash: 0.3 })
-    })
-
-    it('takes the floor out from under the collision test as well', () => {
-      // The whole feel of the technique from inside the room: there is nothing
-      // on the deck to walk into, because none of it is on the deck.
-      // Something in that room blocks the floor before the beast has it, and
-      // nothing of it does afterwards: the walls the aura's own solids
-      // contribute are gone, because none of those solids is on the floor.
-      const pushed = { ...EMPTY_WORLD, solids: { [busy.solids[0].id]: { squash: 0.9 } } }
-      expect(solidWalls(ship, pushed, { tierId: busy.space.tierId }).length).toBeGreaterThan(0)
-      const lifted = cast(pushed, 'coercive-beast', busy.space.id).world
-      expect(solidWalls(ship, lifted, { tierId: busy.space.tierId })).toEqual([])
+      const before = { ...EMPTY_WORLD, solids: { [solid.id]: { squash: 0.3 } } }
+      const up = cast(before, 'coercive-beast', busy.space.id)
+      expect(up.world.medusa).toBe(busy.space.id)
+      expect(up.report).toMatchObject({ kind: 'beast-raised', solids: 0 })
+      expect(adriftSolidIds(up.world)).toEqual([])
+      expect(up.world.solids).toEqual(before.solids)
+      const tier = { tierId: busy.space.tierId }
+      expect(solidWalls(ship, up.world, tier)).toEqual(solidWalls(ship, before, tier))
+      const moved = cast(up.world, 'coercive-beast', elsewhere.id)
+      expect(moved.world.medusa).toBe(elsewhere.id)
+      const down = cast(moved.world, 'coercive-beast', elsewhere.id)
+      expect(down.world.medusa).toBeNull()
+      expect(down.world.solids).toEqual(before.solids)
     })
 
     it('climbs, drifts and turns, and the same thing does it the same way twice', () => {
@@ -2480,7 +2449,7 @@ describe('the Guardian Spirit Beasts', () => {
   })
 
   describe("Zhang Lei's, which mints a coin and waits", () => {
-    it('hangs a coin at its mouth, worth ten times the last, and only when taken', () => {
+    it('issues a single coin during the visit', () => {
       const up = cast(EMPTY_WORLD, 'coin-growth', furnished.id)
       expect(up.world.wheel).toEqual({ spaceId: furnished.id, coin: 1 })
       // Standing next to it is not taking it: nothing is on the visitor yet.
@@ -2488,17 +2457,14 @@ describe('the Guardian Spirit Beasts', () => {
 
       const first = takeTheCoin(up.world)!
       expect(first.report).toMatchObject({ kind: 'coin-taken', value: 1, gilded: 1 })
-      expect(first.world.wheel?.coin).toBe(10)
-
-      const second = takeTheCoin(first.world)!
-      expect(second.report).toMatchObject({ kind: 'coin-taken', value: 10, gilded: 11 })
-      expect(second.world.wheel?.coin).toBe(100)
+      expect(first.world.wheel).toBeNull()
+      expect(takeTheCoin(first.world)).toBeNull()
+      expect(cast(first.world,'coin-growth',elsewhere.id).world.wheel).toBeNull()
     })
 
-    it('carries the coin with it when the wheel is sent somewhere else', () => {
-      const taken = takeTheCoin(cast(EMPTY_WORLD, 'coin-growth', furnished.id).world)!.world
-      const moved = cast(taken, 'coin-growth', elsewhere.id)
-      expect(moved.world.wheel).toEqual({ spaceId: elsewhere.id, coin: 10 })
+    it('moves an unclaimed coin without increasing its value',()=>{
+      const up=cast(EMPTY_WORLD,'coin-growth',furnished.id)
+      expect(cast(up.world,'coin-growth',elsewhere.id).world.wheel).toEqual({spaceId:elsewhere.id,coin:1})
     })
 
     it('has nothing to take once the wheel is put down', () => {
@@ -2979,10 +2945,7 @@ describe('Air Blow, which the catalogue follows exactly one sentence', () => {
       heading: 0,
     })
 
-  // The gust still sweeps a room: that much the walk has always done, and the
-  // count it reports is its own bookkeeping of aura let go of, not a measure of
-  // force — the archive gives none and the walk asserts none.
-  it('still sweeps the room it is aimed at', () => {
+  it('aims at the room without determining the force of the gust', () => {
     expect(blow(null).report).toMatchObject({ kind: 'stripped', spaceId: busiest.space.id })
   })
 

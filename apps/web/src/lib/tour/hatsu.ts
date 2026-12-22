@@ -1,3 +1,4 @@
+import {startTreatment} from './cookieTreatment'
 export * from './cast/kinds'
 export * from './cast/types'
 export { arriveInTour, type TourArrival } from './hatsuArrival'
@@ -352,23 +353,15 @@ export function settleTheRoom(world: TourWorld, ship: Ship, spaceId: string): To
   return { ...world, solids }
 }
 
-/**
- * The coin off Zhang Lei's wheel, taken by walking into it.
- *
- * Not a cast: the coin is a thing hanging in a room, and what the ability asks
- * is whether anybody goes and picks it up. What it is worth goes onto the
- * visitor as aura, and the wheel immediately has the next one at its mouth,
- * worth ten times this one — which is the ability's own arithmetic, and the
- * reason the second coin is worth going back for.
- */
+// A visit represents one day. Picking up a coin cannot mature or mint another.
 export function takeTheCoin(world: TourWorld): TourCastResult | null {
   const wheel = world.wheel
-  if (!wheel) return null
+  if (!wheel || world.body.gilded>0) return null
   const gilded = world.body.gilded + wheel.coin
   return {
     world: {
       ...world,
-      wheel: { ...wheel, coin: wheel.coin * 10 },
+      wheel: null,
       body: { ...world.body, gilded },
     },
     report: { kind: 'coin-taken', spaceId: wheel.spaceId, value: wheel.coin, gilded },
@@ -828,7 +821,7 @@ const SOLID_CASTS: Partial<Record<HatsuInteractionKind, SolidCast>> = {
     const metres = ripperReach(turns)
     const landing = shove(ship, { structure, hold }, away(metres))
 
-    // Ch. 92's one figure: fifteen turns, and what fifteen turns did to a body
+    // Ch. 226's one figure: fifteen turns, and what fifteen turns did to a body
     // that was not going to be moved by being pushed. At or over it the thing
     // is broken rather than relocated, and the arm is empty either way — the
     // charge does not divide, which is the whole reason guessing wrong is
@@ -1750,17 +1743,7 @@ const BODY_CASTS: Partial<Record<HatsuInteractionKind, BodyCast>> = {
     return { world: withBody({ eyes }), report: { kind: 'reshaped', metres: eyes ?? 1.7 } }
   },
 
-  // Cookie compresses hours of rest into a short treatment. What the walk has
-  // to be rested of is the exhaustion its own techniques wrote down: the
-  // tunnel that has been asked too often, and the aura committed to force.
-  restoration: ({ world, body }) => ({
-    world: {
-      ...world,
-      worm: world.worm ? { ...world.worm, crossings: 0 } : null,
-      body: { ...body, enhance: 0, dance: 0 },
-    },
-    report: { kind: 'rested', hours: 24 },
-  }),
+  restoration: startTreatment,
 
   healing: mendWhatWasHurt,
 
@@ -1857,7 +1840,7 @@ const BODY_CASTS: Partial<Record<HatsuInteractionKind, BodyCast>> = {
     if (!unnamed) return { world, report: { kind: 'nothing-to-deduce' } }
     const deduced = [...body.deduced, unnamed]
     return {
-      world: withBody({ deduced, enhance: Math.min(6, body.enhance + 1) }),
+      world: withBody({ deduced }),
       report: { kind: 'deduced', what: unnamed, strength: deduced.length },
     }
   },
@@ -1902,9 +1885,8 @@ const BODY_CASTS: Partial<Record<HatsuInteractionKind, BodyCast>> = {
       }
     }
     if (!input.standingIn) return { world, report: { kind: 'no-target' } }
-    // As long as the reading it answers, which is the archive's own phrasing
-    // and the reason no second number is invented for the bench.
-    const needs = daysNeeded(world.decipher.reading)
+    const reading = world.decipher.reading
+    const needs = daysNeeded(reading === 'decodeCurse' ? 'counterCurse' : reading)
     return {
       world: {
         ...world,
@@ -2337,127 +2319,9 @@ type RoomCastContext = {
 
 type RoomCast = (ctx: RoomCastContext) => TourCastResult
 
-/**
- * Air Blow strips what another technique put on a room, from any distance, and
- * moves nothing: the room comes back as the blueprint has it.
- */
-function stripTheRoom({ world, ship, target }: RoomCastContext): TourCastResult {
-  let count = 0
-  const next = { ...world }
-  if (next.isolated?.spaceId === target.id) {
-    next.isolated = null
-    count++
-  }
-  if (next.doors.includes(target.id)) {
-    next.doors = without(next.doors, (id) => id === target.id)
-    count++
-  }
-  if (next.emptied.includes(target.id)) {
-    next.emptied = without(next.emptied, (id) => id === target.id)
-    count++
-  }
-  if (next.watched.some((doll) => doll.spaceId === target.id)) {
-    next.watched = without(next.watched, (doll) => doll.spaceId === target.id)
-    count++
-  }
-  if (next.eye === target.id) {
-    next.eye = null
-    count++
-  }
-  if (next.dowsing === target.id) {
-    next.dowsing = null
-    count++
-  }
-  // What the later waves hung in a room is hung on it just as much as a doll
-  // is: the bird is blown off its perch, the cards off the table, the star off
-  // the ceiling, the double out of the corner, the mark off the victim and the
-  // near mouth of the tunnel shut.
-  if (next.owl === target.id) {
-    next.owl = null
-    count++
-  }
-  if (next.stars.includes(target.id)) {
-    next.stars = without(next.stars, (id) => id === target.id)
-    count++
-  }
-  if (next.cards[target.id]) {
-    const cards = { ...next.cards }
-    delete cards[target.id]
-    next.cards = cards
-    next.pinned = next.pinned === target.id ? null : next.pinned
-    count++
-  }
-  if (next.double === target.id) {
-    next.double = null
-    count++
-  }
-  if (next.curse?.victim === target.id) {
-    next.curse = null
-    count++
-  }
-  if (next.worm && (next.worm.a === target.id || next.worm.b === target.id)) {
-    next.worm = null
-    count++
-  }
-  // And any Guardian Spirit Beast standing in it. A blast that put out a beast
-  // and left the room floating would be a blast that had not finished: the
-  // solids below are cleared wholesale, which takes the levitation and the melt
-  // off with everything else.
-  if (next.medusa === target.id) {
-    next.medusa = null
-    count++
-  }
-  if (next.chimera === target.id) {
-    next.chimera = null
-    count++
-  }
-  if (next.toad === target.id) {
-    next.toad = null
-    count++
-  }
-  if (next.centipede === target.id) {
-    next.centipede = null
-    count++
-  }
-  if (next.smoke?.spaceId === target.id) {
-    next.smoke = null
-    count++
-  }
-  if (next.cat === target.id) {
-    next.cat = null
-    count++
-  }
-  if (next.dragon === target.id) {
-    next.dragon = null
-    next.pinned = next.pinned === target.id ? null : next.pinned
-    count++
-  }
-  if (next.menagerie.includes(target.id)) {
-    next.menagerie = without(next.menagerie, (id) => id === target.id)
-    count++
-  }
-  if (next.wheel?.spaceId === target.id) {
-    next.wheel = null
-    count++
-  }
-  if (next.lit.includes(target.id)) {
-    next.lit = without(next.lit, (id) => id === target.id)
-    count++
-  }
-  // And every solid in the room that another technique was holding: the
-  // blast is what puts a crushed coffin or a bound bed back where it was.
-  const inside = Object.keys(next.solids).filter(
-    (id) => solidById(ship, next, id)?.spaceId === target.id,
-  )
-  if (inside.length) {
-    const solids = { ...next.solids }
-    for (const id of inside) delete solids[id]
-    next.solids = solids
-    next.hoover = next.hoover.filter((held) => !inside.includes(held))
-    next.copies = next.copies.filter((copy) => !inside.includes(copy.id))
-    count += inside.length
-  }
-  return { world: next, report: { kind: 'stripped', spaceId: target.id, count } }
+// Chapter 364 stops before impact. Keep the visual cue without dispelling other Nen.
+function aimPalm({ world, target }: RoomCastContext): TourCastResult {
+  return { world, report: { kind: 'stripped', spaceId: target.id, count: 0 } }
 }
 
 /**
@@ -2610,7 +2474,7 @@ const ROOM_CASTS: Partial<Record<HatsuInteractionKind, RoomCast>> = {
     }
   },
 
-  blast: stripTheRoom,
+  blast: aimPalm,
 
   // ── The doors ────────────────────────────────────────────────────────
   //
@@ -2619,19 +2483,12 @@ const ROOM_CASTS: Partial<Record<HatsuInteractionKind, RoomCast>> = {
   // derivation to treat those walls as blind. The opening stops being drawn
   // and stops being walkable in the same pass.
 
-  // Chain Jail is absolute, and it is only ever used on a Spider. In the
-  // walk the Spider is the technique: a room nothing is holding is a room
-  // Kurapika has no business chaining, and the chain refuses it.
-  'chain-bind': ({ world, ship, target }) => {
-    if (!nenHeld(world).includes(target.id) && !world.emptied.includes(target.id)) {
-      return { world, report: { kind: 'jail-refused', spaceId: target.id } }
-    }
-    const doors = ship.adjacency.get(target.id)?.length ?? 0
-    return {
-      world: { ...world, shut: [...new Set([...world.shut, target.id])] },
-      report: { kind: 'jailed', spaceId: target.id, doors },
-    }
-  },
+  // The body adapter verifies actual Troupe membership. A held room
+  // cannot substitute for a Spider, even when it contains another ability.
+  'chain-bind': ({world,target})=>({
+    world,
+    report:{kind:'jail-refused',spaceId:target.id},
+  }),
 
   // The fish only eat inside a closed room, and the room they are loosed in is
   // the room they stay in — which is how the walk keeps that rule. It is not
@@ -2763,30 +2620,12 @@ const ROOM_CASTS: Partial<Record<HatsuInteractionKind, RoomCast>> = {
   // is written on the solids standing in it, and what it leaves behind when it
   // goes is exactly as much as the ability says it leaves.
 
-  // Camilla's, which is the whole room at once: it hangs under the deckhead,
-  // works its tentacles, and everything standing on the floor stops standing on
-  // it. Dismissed, the room settles — the floating was the beast's doing and
-  // there is nothing left of it once the beast is not there.
-  'coercive-beast': ({ world, ship, target, at, input, standingIn: here }) => {
-    const lifted = standingIn(ship, world, target.id).length
-
-    if (world.medusa === target.id) {
-      return {
-        world: { ...settleTheRoom(world, ship, target.id), medusa: null, summoned: null },
-        report: { kind: 'beast-dismissed', spaceId: target.id, solids: lifted },
-      }
-    }
-
-    // Raised somewhere new: whatever the last room had in the air comes down,
-    // because there is one beast and it has left.
-    const settled = world.medusa ? settleTheRoom(world, ship, world.medusa) : world
-    const solids = { ...settled.solids }
-    for (const solid of standingIn(ship, settled, target.id)) {
-      solids[solid.id] = { ...solids[solid.id], adrift: true }
-    }
+  // Only the guardian's appearance is known. Its coercion has no revealed trigger.
+  'coercive-beast': ({ world, target, at, input, standingIn: here }) => {
+    const dismiss = world.medusa === target.id
     return {
-      world: { ...settled, solids, medusa: target.id, summoned: calledUp(here, at, input.heading) },
-      report: { kind: 'beast-raised', spaceId: target.id, solids: lifted },
+      world: { ...world, medusa: dismiss ? null : target.id, summoned: dismiss ? null : calledUp(here, at, input.heading) },
+      report: { kind: dismiss ? 'beast-dismissed' : 'beast-raised', spaceId: target.id, solids: 0 },
     }
   },
 
@@ -2804,7 +2643,8 @@ const ROOM_CASTS: Partial<Record<HatsuInteractionKind, RoomCast>> = {
     }
     // Moved rather than minted afresh: the coin at its mouth is worth what it
     // was worth in the last room, because it is the same wheel and the same
-    // day's coin. Only taking one advances the value.
+    // day's coin.
+    if(world.body.gilded>0)return {world,report:{kind:'no-target'}}
     const coin = world.wheel?.coin ?? 1
     return {
       world: {

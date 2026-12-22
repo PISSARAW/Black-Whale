@@ -1,5 +1,10 @@
 import {
-  attributeCounter,
+  asserted,
+  effect,
+  effectAttribute,
+  numberParam,
+  positiveAmount,
+  declaredFlag,
   buildManifest,
   canUseNen,
   condition,
@@ -10,8 +15,6 @@ import {
   object,
   param,
   person,
-  requiresParameter,
-  requiresTarget,
   self,
   setEffectState,
   shown,
@@ -42,10 +45,34 @@ import {
  * zero the moment he leaves or is disturbed. Leaving costs everything, and only
  * on one side of the menu.
  *
- * And the lock. While either is running Furykov casts nothing at all — his own
- * last arc has him held by his own decipher, 365 days deep in Beyond's curse.
- * The refusal is permanent, and it is the character rather than a gap.
  */
+const consoleReady = effectIsLive('effectId', 'Le portable est invoqué')
+const currentSubject = condition(
+  'subject',
+  'La manifestation étudiée est active et identifiée',
+  (ctx) => {
+    const id = param(ctx, 'subjectEffectId')
+    if (!id) return 'UNKNOWN'
+    const subject = ctx.worldState?.effects[id]
+    if (!subject || subject.state === 'ENDED') return 'UNMET'
+    const saved = effectAttribute(ctx, 'subjectEffectId')
+    if (saved && saved !== id) return 'UNMET'
+    if (subject.abilityId === 'beyond-sacrificial-curse')
+      return subject.kind === 'CURSE' && subject.state !== 'TRIGGERED' ? 'MET' : 'UNMET'
+    return subject.abilityId.includes('-guardian-') ? 'MET' : 'UNKNOWN'
+  },
+)
+const decoded = condition('decoded', 'Le déchiffrage est achevé', (ctx) =>
+  effectAttribute(ctx, 'decoded') === true ? 'MET' : 'UNMET',
+)
+const idle = condition('idle', 'Pas de second portable', (ctx) =>
+  Object.values(ctx.worldState?.effects ?? {}).some(
+    (e) => e.source.id === ctx.actorId && e.abilityId === ctx.abilityId && e.state === 'ACTIVE',
+  )
+    ? 'UNMET'
+    : 'MET',
+)
+
 export const comboMaster = defineAbility({
   id: 'combo-master',
   name: 'Combo Master',
@@ -82,9 +109,15 @@ export const comboMaster = defineAbility({
         chapter: 413,
         label: 'ch. 413 — le portable conjuré, ses menus et son « ブーン »',
       }),
+      conditions: [idle],
       effects: [
+        effect({
+          kind: 'CUSTOM',
+          discriminator: 'console',
+          attributes: { coPresenceDays: 0, fabricationDays: 0 },
+        }),
         spawnNenEntity({
-          id: 'combo-master-console',
+          id: (ctx) => 'combo-master-console-' + ctx.actorId + '-' + ctx.eventId,
           kind: 'CONSTRUCT',
           label: 'Portable de Furykov',
         }),
@@ -101,11 +134,34 @@ export const comboMaster = defineAbility({
       }),
       // Cumulative, and it survives interruption: the counter is on the
       // console and the console does not forget when he walks out.
-      conditions: [requiresTarget('Une capacité est visée')],
+      conditions: [
+        consoleReady,
+        currentSubject,
+        declaredFlag('coPresent', true, 'Présence auprès du porteur'),
+        positiveAmount('days', 'Durée de présence'),
+        condition('not-decoded', 'Déchiffrage en cours', (ctx) =>
+          effectAttribute(ctx, 'decoded') ? 'UNMET' : 'MET',
+        ),
+      ],
       effects: [
-        attributeCounter({
-          effectId: 'combo-master-decipher',
-          increments: { coPresenceDays: 1 },
+        setEffectState({
+          state: 'ACTIVE',
+          attributes: (ctx) => {
+            const subjectEffectId = param(ctx, 'subjectEffectId')!
+            const targetAbilityId = ctx.worldState!.effects[subjectEffectId]!.abilityId
+            const days = Number(effectAttribute(ctx, 'coPresenceDays')) + numberParam(ctx, 'days')!
+            const limit =
+              targetAbilityId === 'beyond-sacrificial-curse'
+                ? COMBO_MASTER_DAYS.decodeCurse
+                : COMBO_MASTER_DAYS.guardianBeast
+            return {
+              subjectEffectId,
+              targetAbilityId,
+              coPresenceDays: days,
+              decoded: days >= limit,
+              blocksOtherNen: days < limit,
+            }
+          },
         }),
       ],
       cost: { label: 'Jours de co-présence', unit: 'day' },
@@ -119,10 +175,10 @@ export const comboMaster = defineAbility({
         chapter: 413,
         label: 'ch. 413 — les jours restants s’affichent',
       }),
-      conditions: [effectIsLive('combo-master-decipher', 'Un déchiffrage est en cours')],
+      conditions: [consoleReady, decoded],
       effects: [
         knowledgeGrant({
-          factId: (ctx) => `decipher:${param(ctx, 'targetAbilityId') ?? 'unknown'}`,
+          factId: (ctx) => `decipher:${effectAttribute(ctx, 'targetAbilityId')}`,
           state: 'KNOWN',
         }),
       ],
@@ -138,15 +194,39 @@ export const comboMaster = defineAbility({
       // The asymmetry, declared rather than described: staying is the
       // condition, and there is no such condition on deciphering.
       conditions: [
-        requiresParameter('slot', 'WEAPON, ARMOR ou TOOL est choisi'),
-        condition('stays-in-room', 'Furykov ne quitte pas la pièce', (ctx) =>
-          param(ctx, 'left') === 'true' ? 'UNMET' : 'MET',
-        ),
+        consoleReady,
+        decoded,
+        currentSubject,
+        positiveAmount('days', 'Durée ininterrompue'),
+        condition('slot', 'Choix d’équipement valide', (ctx) => {
+          const slot = param(ctx, 'slot')
+          if (effectAttribute(ctx, 'finished')) return 'UNMET'
+          if (effectAttribute(ctx, 'targetAbilityId') === 'beyond-sacrificial-curse')
+            return slot === 'TOOL' ? 'MET' : 'UNMET'
+          return ['WEAPON', 'ARMOR', 'TOOL'].includes(slot ?? '') ? 'MET' : 'UNMET'
+        }),
       ],
       effects: [
-        attributeCounter({
-          effectId: 'combo-master-fabrication',
-          increments: { fabricationDays: 1 },
+        setEffectState({
+          state: 'ACTIVE',
+          attributes: (ctx) => {
+            const slot = param(ctx, 'slot')
+            const previous =
+              effectAttribute(ctx, 'slot') === slot
+                ? Number(effectAttribute(ctx, 'fabricationDays'))
+                : 0
+            const days = previous + numberParam(ctx, 'days')!
+            const limit =
+              effectAttribute(ctx, 'targetAbilityId') === 'beyond-sacrificial-curse'
+                ? COMBO_MASTER_DAYS.counterCurse
+                : COMBO_MASTER_DAYS.guardianBeast
+            return {
+              slot,
+              fabricationDays: days,
+              finished: days >= limit,
+              blocksOtherNen: days < limit,
+            }
+          },
         }),
       ],
       cost: { label: 'Jours de fabrication', unit: 'day' },
@@ -163,19 +243,51 @@ export const comboMaster = defineAbility({
       // The two attested numbers, carried as numbers and not as a rate. What
       // sits between them the manga does not say, and neither does this.
       conditions: [
-        requiresTarget('La malédiction visée est choisie'),
-        effectIsLive('combo-master-decipher', 'Le décodage est terminé'),
+        consoleReady,
+        decoded,
+        currentSubject,
+        condition('tool', 'Contre-mesure achevée pour cette malédiction', (ctx) =>
+          effectAttribute(ctx, 'targetAbilityId') === 'beyond-sacrificial-curse' &&
+          effectAttribute(ctx, 'slot') === 'TOOL' &&
+          effectAttribute(ctx, 'finished') === true
+            ? 'MET'
+            : 'UNMET',
+        ),
       ],
       effects: [
-        setEffectState({
-          state: 'ACTIVE',
-          attributes: { slot: 'TOOL', decodeDays: 365, counterDays: 700 },
-        }),
+        setEffectState({ state: 'ENDED', effectId: (ctx) => param(ctx, 'subjectEffectId') }),
+        setEffectState({ state: 'ENDED' }),
       ],
       cost: { label: 'Jours de contre-mesure', unit: 'day' },
       hint: 'Décodage 365 j · contre-mesure 700 j — les seules durées données',
     },
 
+    interrupt: {
+      label: 'Interrompre le travail',
+      evidence: shown({
+        kind: 'chapter',
+        chapter: 413,
+        label: 'ch. 413 — la fabrication repart de zéro',
+      }),
+      conditions: [
+        consoleReady,
+        condition('unfinished', 'Le travail est en cours', (ctx) =>
+          effectAttribute(ctx, 'blocksOtherNen') === true ? 'MET' : 'UNMET',
+        ),
+      ],
+      effects: [
+        setEffectState({
+          state: 'ACTIVE',
+          attributes: { blocksOtherNen: false, fabricationDays: 0 },
+        }),
+      ],
+    },
+    close: {
+      label: 'Ranger la console',
+      evidence: asserted({ kind: 'other', label: 'Fin de la session de travail' }),
+      conditions: [consoleReady],
+      effects: [setEffectState({ state: 'ENDED' })],
+    },
     'affected-users': {
       label: 'Alarme AFFECTED USERS',
       evidence: shown({

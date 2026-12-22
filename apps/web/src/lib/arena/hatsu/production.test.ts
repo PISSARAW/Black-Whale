@@ -1,3 +1,5 @@
+import { ARENA_CONTRACTS } from './contracts.gen'
+import { requiresScene } from '../sceneRequirements'
 import { describe, expect, it } from 'vitest'
 import { combatReducer, initialCombatState } from '../../combat/reducer'
 import type { CombatState } from '../../combat/types'
@@ -18,26 +20,60 @@ describe('production treatment for 32 Black Whale Hatsu', () => {
     expect(sounds.size).toBe(32)
   })
 
-  it('executes a specialized state interaction for every contract', () => {
-    for (const contract of BLACK_WHALE_ARENA_CONTRACTS) {
+  it.each(ARENA_CONTRACTS)(
+    '$id succeeds for either prepared duellist or requires a separate scene',
+    (contract) => {
+      const base = scenario(contract.id)
+      for (const side of ['player', 'opponent'] as const) {
+        const initial =
+          side === 'player'
+            ? base
+            : {
+                ...base,
+                player: base.opponent,
+                opponent: base.player,
+                lastHatsuBySide: { player: base.lastHatsuBySide?.opponent ?? null, opponent: null },
+              }
+        const next = combatReducer(initial, {
+          type: 'HATSU',
+          side,
+          effect: contract.effect,
+          zone: 'torso',
+          hatsuId: contract.id,
+          cost: 0,
+        })
+        if (requiresScene(contract.id)) expect(next).toBe(initial)
+        else expect(next[side]).not.toEqual(initial[side])
+      }
+    },
+  )
+
+  it.each(ARENA_CONTRACTS)(
+    '$id refuses both fighters under forced Zetsu or insufficient aura',
+    (contract) => {
       const initial = scenario(contract.id)
-      const next = combatReducer(initial, {
-        type: 'HATSU',
-        side: 'player',
-        effect: contract.effect,
-        zone: 'torso',
-        hatsuId: contract.id,
-        cost: 0,
-      })
-      expect(next, contract.id).not.toEqual(initial)
-    }
-  })
+      for (const side of ['player', 'opponent'] as const) {
+        for (const reason of [{ forcedZetsu: 1 }, { aura: 0 }]) {
+          const state = { ...initial, [side]: { ...initial[side], ...reason } }
+          const next = combatReducer(state, {
+            type: 'HATSU',
+            side,
+            effect: contract.effect,
+            zone: 'torso',
+            hatsuId: contract.id,
+            cost: 0,
+          })
+          expect(next).toEqual(state)
+        }
+      }
+    },
+  )
 
   it('preserves signature tactical differences', () => {
     const base = scenario('base')
     const future = cast(scenario('parallel-future'), 'parallel-future')
     const predator = cast(scenario('rihan-predator'), 'rihan-predator')
-    const steal = cast(base, 'steal-chain')
+    const steal = cast(scenario('steal-chain'), 'steal-chain')
     expect(future.player.position).not.toEqual(base.player.position)
     expect(future.player.mode).toBe('zetsu')
     expect(predator.opponent.empowered).toBe(0)
@@ -49,7 +85,12 @@ describe('production treatment for 32 Black Whale Hatsu', () => {
     const emperor = cast(scenario('emperor-time'), 'emperor-time')
     const chain = cast(scenario('chain-jail'), 'chain-jail')
     const melody = cast(scenario('melody-enchanting-music'), 'melody-enchanting-music')
-    const paper = cast(scenario('dance-of-the-serpents-bite'), 'dance-of-the-serpents-bite')
+    const dance = 'dance-of-the-serpents-bite'
+    const mark = cast(scenario(dance), dance)
+    expect(mark.lastEvent).toBeNull()
+    expect(mark.player.hatsuSequence?.id).toBe(dance)
+    const paper = cast({ ...mark, player: { ...mark.player, cooldown: 0 } }, dance)
+    expect(paper.player.hatsuSequence).toBeNull()
     const weapon = cast(
       scenario('padaille-weapon-transformation'),
       'padaille-weapon-transformation',
@@ -64,13 +105,19 @@ describe('production treatment for 32 Black Whale Hatsu', () => {
     expect(paper.lastEvent?.technique).toBe('hatsu')
     expect(weapon.lastEvent?.technique).toBe('hatsu')
     expect(snake.opponent.bound).toBe(2.8)
-    expect(arrow.lastEvent?.technique).toBe('hatsu')
+    expect(arrow.lastEvent).toBeNull()
   })
 
   it('requires Cross Game to warn before restraining', () => {
     const warning = cast(scenario('cross-game'), 'cross-game')
     const ready = { ...warning, player: { ...warning.player, cooldown: 0 } }
-    const restraint = cast(ready, 'cross-game')
+    expect(cast(ready, 'cross-game')).toEqual(ready)
+    const moved = (x: number): CombatState => ({
+      ...ready,
+      opponent: { ...ready.opponent, position: [x, 0] },
+    })
+    expect(cast(moved(3), 'cross-game')).toEqual(moved(3))
+    const restraint = cast(moved(1.5), 'cross-game')
     expect(warning.player.hatsuSequence?.id).toBe('cross-game')
     expect(warning.opponent.bound).toBe(0)
     expect(restraint.player.hatsuSequence).toBeNull()
@@ -135,9 +182,13 @@ function scenario(id: string): CombatState {
       walls: [],
     },
   })
+  if (id === 'chain-jail') return { ...state, fighters: { player: 'phinks', opponent: 'feitan' } }
   if (id === 'cats-name')
     return { ...state, player: { ...state.player, condition: 'down', recovery: 2, aura: 10 } }
-  if (id === 'pain-packer') return { ...state, player: { ...state.player, aura: 35 } }
+  if (id === 'pain-packer' || id === 'holy-chain')
+    return { ...state, player: { ...state.player, receivedDamage: 3 } }
+  if (id === 'steal-chain')
+    return { ...state, lastHatsuBySide: { player: null, opponent: 'bungee-gum' } }
   if (id === 'parallel-future')
     return {
       ...state,
@@ -168,3 +219,71 @@ function scenario(id: string): CombatState {
     }
   return state
 }
+
+const contact = new Set([
+  'chain-jail',
+  'steal-chain',
+  'illumi-needle-people',
+  'body-and-soul',
+  'snake-arm',
+  'secret-window',
+])
+const bounded = new Set([
+  ...contact,
+  'bloody-mary',
+  'cross-game',
+  'dance-of-the-serpents-bite',
+  'melody-enchanting-music',
+])
+const terrains = ['open', 'wall', 'off-axis', 'remote'] as const
+function preparedDuel(
+  id: string,
+  side: 'player' | 'opponent',
+  terrain: (typeof terrains)[number],
+): CombatState {
+  const s = scenario(id)
+  if (terrain === 'remote') s.opponent = { ...s.opponent, position: [16, 0] }
+  if (terrain === 'wall' || terrain === 'off-axis') {
+    const offset = terrain === 'wall' ? 0 : 5
+    s.terrain = {
+      ...s.terrain,
+      walls: [{ spaceId: 'test', start: [1, offset - 2], end: [1, offset + 2] }],
+    }
+  }
+  return side === 'player'
+    ? s
+    : {
+        ...s,
+        player: s.opponent,
+        opponent: s.player,
+        lastHatsuBySide: { player: s.lastHatsuBySide.opponent, opponent: null },
+      }
+}
+it.each(ARENA_CONTRACTS)(
+  '$id obeys target range and terrain on every zone and side',
+  ({ id, effect }) => {
+    for (const side of ['player', 'opponent'] as const)
+      for (const terrain of terrains)
+        for (const zone of ['head', 'torso', 'arms', 'legs'] as const) {
+          const start = preparedDuel(id, side, terrain)
+          const target = side === 'player' ? 'opponent' : 'player'
+          const next = combatReducer(start, {
+            type: 'HATSU',
+            side,
+            zone,
+            effect,
+            hatsuId: id,
+            targetAt: start[target].position,
+          })
+          const blocked =
+            requiresScene(id) ||
+            (terrain === 'wall' && contact.has(id)) ||
+            (terrain === 'remote' && bounded.has(id))
+          if (blocked) expect(next).toBe(start)
+          else {
+            expect(next[side]).not.toEqual(start[side])
+            expect(next[side].aura).toBeGreaterThanOrEqual(0)
+          }
+        }
+  },
+)

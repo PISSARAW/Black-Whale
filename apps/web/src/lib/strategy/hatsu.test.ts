@@ -45,8 +45,21 @@ describe('Strategy Hatsu adapters', () => {
   it('enforces position, observation and inheritance requirements', () => {
     expect(resolve('biohazard-hinrigh', { targetLocationId: 'room-b' }).accepted).toBe(false)
     expect(resolve('steal-chain').accepted).toBe(false)
-    expect(resolve('steal-chain', { confirmedHostilesAtTarget: 1 }).accepted).toBe(true)
+    expect(resolve('steal-chain', { confirmedHostilesAtTarget: 1 }).accepted).toBe(false)
+    expect(
+      resolve('steal-chain', { confirmedHostilesAtTarget: 1, targetUsesNen: true }).accepted,
+    ).toBe(true)
+    expect(
+      resolve('steal-chain', {
+        confirmedHostilesAtTarget: 1,
+        targetUsesNen: true,
+        targetLocationId: 'far',
+      }).accepted,
+    ).toBe(false)
     expect(resolve('benjamin-baton').accepted).toBe(false)
-    expect(resolve('benjamin-baton', { eliminatedAllies: 1 }).accepted).toBe(true)
+    expect(resolve('benjamin-baton', { eliminatedAllies: 1 }).accepted).toBe(false)
+    expect(
+      resolve('benjamin-baton', { eliminatedAllies: 1, inheritedAbility: 'secret-window' }).effects,
+    ).toEqual(['RECON'])
   })
 })

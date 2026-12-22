@@ -23,7 +23,11 @@ export const catalogue04 = {
       crew: 0,
       relief: 0.58,
     }),
-    a('Laisser le temps au soin~Allow the treatment to finish', { charge: 1 }, 2.6),
+    a(
+      'Achever trente minutes simulées de massage~Complete thirty simulated minutes of massage',
+      { charge: 1 },
+      2.6,
+    ),
     a(
       'Rendre la barre au pilote reposé~Return the helm to the rested pilot',
       { crew: 1, relief: 0, rudder: -0.04, assistance: 0.84 },

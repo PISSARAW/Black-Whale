@@ -40,14 +40,21 @@ export const catalogue03 = {
   ),
   'silent-majority': e(
     { suspended: 3.2, brake: 0.65, thrust: 0 },
-    a('Rassembler dix personnes au poste~Assemble ten people at the station', { charge: 1 }),
+    a(
+      'Choisir l’hôte parmi dix personnes au poste~Select the host among ten people at the station',
+      { charge: 1 },
+    ),
     [
       a(
-        'Cibler l’opérateur du treuil~Target the winch operator',
+        'Quatre serpents sur un autre opérateur pendant onze secondes simulées~Four snakes on a different operator for eleven simulated seconds',
         { crew: 0, brake: 1, pressure: 0.5 },
         1.35,
       ),
-      a('Interrompre la mobilisation~Call off the summons', { charge: 0, brake: 0.65 }),
+      a('Interrompre et subir le contrecoup~Interrupt and suffer the backlash', {
+        charge: 0,
+        brake: 0.65,
+        pressure: 0.5,
+      }),
     ],
   ),
   'battle-cantabile-prologue': e(
@@ -120,10 +127,7 @@ export const catalogue03 = {
     [
       a('Charger quatre tours~Wind up four turns', { charge: 4 / 7 }, 1.4),
       a('Charger sept tours~Wind up seven turns', { charge: 1 }, 2.4),
-      r(
-        a('S’arrêter à trois tours~Stop after three turns', { charge: 3 / 7 }),
-        'Trois tours ne suffisent pas à transmettre le choc.~Three turns cannot transmit the blow.',
-      ),
+      a('Charger trois tours~Wind up three turns', { charge: 3 / 7 }, 1.05),
     ],
     a(
       'Frapper la défense contre le canot~Strike the fender against the lifeboat',

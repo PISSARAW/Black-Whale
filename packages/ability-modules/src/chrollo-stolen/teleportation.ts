@@ -1,21 +1,33 @@
 import {
   buildManifest,
+  condition,
+  param,
   canUseNen,
   defineAbility,
   hypothesis,
   isConscious,
   moveEntity,
   person,
-  requiresParameter,
   requiresTarget,
   shown,
   unrevealed,
 } from '@black-whale/ability-sdk'
 
+const destination = condition('destination', 'Lieu de destination valide', (ctx) =>
+  ctx.worldState?.entities[param(ctx, 'locationId') ?? '']?.kind === 'LOCATION' ? 'MET' : 'UNMET',
+)
+const otherPerson = condition('other', 'Déplacer une autre personne', (ctx) =>
+  ctx.targets.length === 1 &&
+  ctx.targets[0] !== ctx.actorId &&
+  ctx.targetRefs?.[0]?.kind === 'CHARACTER'
+    ? 'MET'
+    : 'UNMET',
+)
+
 /**
  * Teleportation — an unnamed stolen ability
  *
- * Moving somebody who did not agree to move, without line of sight (Nobunaga,
+ * Moving somebody who did not agree to move, under unknown conditions (Nobunaga,
  * pushed aside). Unnamed in canon, so the module names nothing.
  */
 export const chrolloTeleportation = defineAbility({
@@ -43,8 +55,8 @@ export const chrolloTeleportation = defineAbility({
   targets: [person()],
 
   cost: {
-    label: 'Deux destinations valides et la page volée en main',
-    amount: 2,
+    label: 'Une destination valide',
+    amount: 1,
     unit: 'destinations',
   },
 
@@ -53,17 +65,11 @@ export const chrolloTeleportation = defineAbility({
       label: 'Déplacer une personne',
       evidence: shown({
         kind: 'chapter',
-        chapter: 357,
-        label: 'ch. 357 — Nobunaga écarté sans ligne de vue',
+        chapter: 106,
+        label: 'ch. 106 — Nobunaga écarté de Hisoka',
       }),
-      conditions: [
-        requiresTarget('Une personne est déplacée'),
-        requiresParameter('locationId', 'Une destination est choisie'),
-      ],
-      effects: [
-        // No line of sight required, and no consent either.
-        moveEntity({ certainty: 'CONFIRMED', precision: 'EXACT_ROOM' }),
-      ],
+      conditions: [requiresTarget('Une personne est déplacée'), destination, otherPerson],
+      effects: [moveEntity({ certainty: 'CONFIRMED', precision: 'EXACT_ROOM' })],
     },
 
     'displace-self': {
@@ -71,6 +77,7 @@ export const chrolloTeleportation = defineAbility({
       evidence: hypothesis(
         'la capacité tournée vers son porteur — le manga ne la montre que sur autrui',
       ),
+      conditions: [destination],
       effects: [
         moveEntity({
           entity: (ctx) => ctx.actor ?? { id: ctx.actorId, kind: 'CHARACTER' },
@@ -81,12 +88,8 @@ export const chrolloTeleportation = defineAbility({
 
     'displace-through-a-wall': {
       label: 'Déplacer sans ligne de vue',
-      evidence: shown({
-        kind: 'chapter',
-        chapter: 357,
-        label: 'ch. 357 — la cible part sans que rien ne la relie à Chrollo',
-      }),
-      conditions: [requiresTarget('Une personne est déplacée')],
+      evidence: hypothesis('Le passage à travers un mur reste inconnu.'),
+      conditions: [destination, otherPerson],
       effects: [moveEntity({ certainty: 'CONFIRMED', precision: 'EXACT_ROOM' })],
     },
 
@@ -94,10 +97,10 @@ export const chrolloTeleportation = defineAbility({
       label: 'Déplacer sans accord',
       evidence: shown({
         kind: 'chapter',
-        chapter: 357,
-        label: 'ch. 357 — la cible n’a rien à dire',
+        chapter: 106,
+        label: 'ch. 106 — la cible n’a rien à dire',
       }),
-      conditions: [requiresTarget('Une personne est déplacée')],
+      conditions: [destination, otherPerson],
       effects: [moveEntity({ certainty: 'CONFIRMED', precision: 'EXACT_ROOM' })],
     },
   },

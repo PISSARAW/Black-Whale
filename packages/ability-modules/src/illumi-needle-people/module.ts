@@ -1,4 +1,5 @@
 import {
+  condition,
   buildManifest,
   canUseNen,
   controlLink,
@@ -56,8 +57,8 @@ export const illumiNeedlePeople = defineAbility({
       label: 'Planter une aiguille',
       evidence: shown({
         kind: 'chapter',
-        chapter: 288,
-        label: 'ch. 288 — l’aiguille plantée, le corps devient jetable',
+        chapter: 328,
+        label: 'ch. 328 — l’aiguille plantée, le corps devient jetable',
       }),
       gyo: 'l’aiguille et le lien de contrôle qui remonte vers Illumi',
       conditions: [requiresTarget('Une cible est piquée')],
@@ -99,8 +100,8 @@ export const illumiNeedlePeople = defineAbility({
       // makes his puppets a threat on a ship he is not standing on.
       evidence: shown({
         kind: 'chapter',
-        chapter: 288,
-        label: 'ch. 288 — la consigne tient sans lui',
+        chapter: 328,
+        label: 'ch. 328 — la consigne tient sans lui',
       }),
       conditions: [effectIsLive('effectId', 'Une aiguille est plantée')],
       effects: [
@@ -120,9 +121,17 @@ export const illumiNeedlePeople = defineAbility({
       label: 'Retirer l’aiguille',
       evidence: shown({
         kind: 'chapter',
-        chapter: 288,
-        label: 'ch. 288 — l’aiguille retirée rend le corps à lui-même',
+        chapter: 328,
+        label: 'ch. 328 — retirer l’aiguille ne répare pas les lésions',
       }),
+      conditions: [
+        effectIsLive('effectId', 'Une aiguille est en place'),
+        condition('needle', 'Lien de contrôle par aiguille', (ctx) =>
+          ctx.worldState?.effects[param(ctx, 'effectId') ?? '']?.attributes.vector === 'needle'
+            ? 'MET'
+            : 'UNMET',
+        ),
+      ],
       effects: [setEffectState({ state: 'ENDED' })],
     },
   },

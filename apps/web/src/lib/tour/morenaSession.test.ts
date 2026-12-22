@@ -126,3 +126,20 @@ describe('Morena session', () => {
     expect(restored.progress.member?.memberId).toBe('local-player')
   })
 })
+
+it('keeps an earlier witness separate until the consent and kiss are both recorded', () => {
+  const session = new MorenaSession()
+  session.deal({ tableKind: null, carryingBook: false })
+  session.observeMurder()
+  expect(session.progress.member).toBeNull()
+  expect(session.epilogue).toBeNull()
+  session.replaceGame({
+    ...session.game,
+    phase: 'over',
+    verdict: 'infected',
+    kissed: true,
+    ending: 'played',
+  })
+  expect(session.progress.member?.level).toBe(0)
+  expect(session.epilogue).toBe('completed')
+})

@@ -139,7 +139,7 @@ const closeGame: PrepareCommand = (context) => {
 
 const witnessMurder: PrepareCommand = (context) => {
   const { game, effectId, targets } = activeGame(context)
-  assertCommand(game.phase === 'over', 'The murder cannot be recorded now.')
+  assertCommand(!game.proxied, 'A proxy cannot witness the murder for a candidate.')
   assertCommand(!context.state.witnessed, 'The murder cannot be recorded now.')
   assertCommand(context.state.gameEffectState !== 'ENDED', 'The murder cannot be recorded now.')
   return { targets, parameters: { gameEffectId: effectId } }

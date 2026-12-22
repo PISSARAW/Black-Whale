@@ -1,4 +1,6 @@
 import {
+  condition,
+  bodyStateOf,
   bodyState,
   buildManifest,
   canUseNen,
@@ -21,7 +23,7 @@ import {
  * demo the engine has: ask "what happens if X kills Camilla?" and the answer is
  * that X dies and Camilla comes back. The curse is masked, so the "Why?" panel
  * warns about it in the omniscient view and says nothing in a naive one — which
- * is precisely the trap Benjamin walked into at ch. 387.
+ * is precisely the trap Musse walked into in chapter 373.
  */
 export const catsName = defineAbility({
   id: 'cats-name',
@@ -48,7 +50,7 @@ export const catsName = defineAbility({
     mechanic: 'post-mortem',
   },
 
-  conditions: [canUseNen()],
+  conditions: [canUseNen({ automaticTrigger: 'trigger' })],
 
   targets: [self()],
 
@@ -57,8 +59,8 @@ export const catsName = defineAbility({
       label: 'Armer la contre-attaque',
       evidence: shown({
         kind: 'chapter',
-        chapter: 387,
-        label: 'ch. 387 — la contre-attaque déjà en place, invisible',
+        chapter: 373,
+        label: 'ch. 373 — la contre-attaque déjà en place, invisible',
       }),
       gyo: 'la malédiction dormante posée sur Camilla elle-même',
       effects: [
@@ -86,19 +88,32 @@ export const catsName = defineAbility({
       label: 'Un agresseur tue Camilla',
       evidence: shown({
         kind: 'chapter',
-        chapter: 387,
-        label: 'ch. 387 — le meurtrier meurt, Camilla revient',
+        chapter: 373,
+        label: 'ch. 373 — le meurtrier meurt, Camilla revient',
       }),
       conditions: [
         effectIsLive('effectId', 'La contre-attaque est armée'),
         requiresParameter('killerId', 'Le meurtrier est identifié'),
+        condition('direct-kill', 'Le porteur est mort et son meurtrier est vivant', (ctx) => {
+          const body = ctx.worldState?.entities[param(ctx, 'bodyId') ?? '']
+          const killer = param(ctx, 'killerId')
+          if (!body || !killer) return 'UNKNOWN'
+          if (body.kind !== 'BODY' || body.originalCharacterId !== ctx.actorId) return 'UNMET'
+          if (bodyStateOf(ctx, body.id) !== 'DEAD' || killer === body.id) return 'UNMET'
+          const curse = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+          if (curse?.state !== 'DORMANT' || curse.attributes.trigger !== 'owner-killed')
+            return 'UNMET'
+          return ['ALIVE', 'INJURED'].includes(ctx.worldState?.bodyStates[killer] ?? '')
+            ? 'MET'
+            : 'UNMET'
+        }),
       ],
       effects: [
         setEffectState({ state: 'TRIGGERED' }),
         bodyState({ bodyId: (ctx) => param(ctx, 'killerId'), state: 'DEAD' }),
         // The resurrection, as a body-state transition like any other.
         bodyState({
-          bodyId: (ctx) => param(ctx, 'bodyId') ?? 'prince-camilla',
+          bodyId: (ctx) => param(ctx, 'bodyId'),
           state: 'ALIVE',
         }),
       ],
@@ -112,9 +127,10 @@ export const catsName = defineAbility({
       // an armour: whoever declines to kill her takes nothing.
       evidence: shown({
         kind: 'chapter',
-        chapter: 387,
-        label: 'ch. 387 — la parade est de ne pas la tuer',
+        chapter: 416,
+        label: 'ch. 416 — Benjamin évite de tuer Camilla directement',
       }),
+      conditions: [effectIsLive()],
       effects: [setEffectState({ state: 'DORMANT', attributes: { defused: true } })],
     },
 
@@ -123,8 +139,8 @@ export const catsName = defineAbility({
       refusal: 'La contre-attaque veut un agresseur : sans meurtrier, rien ne part',
       evidence: shown({
         kind: 'chapter',
-        chapter: 387,
-        label: 'ch. 387 — la condition énoncée avec la capacité',
+        chapter: 373,
+        label: 'ch. 373 — la condition énoncée avec la capacité',
       }),
     },
   },

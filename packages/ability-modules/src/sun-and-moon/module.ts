@@ -1,5 +1,8 @@
 import {
-  bodyState,
+  condition,
+  declaredFlag,
+  param,
+  effect,
   buildManifest,
   canUseNen,
   curse,
@@ -49,8 +52,8 @@ export const sunAndMoon = defineAbility({
     'mark-sun': {
       evidence: shown({
         kind: 'chapter',
-        chapter: 371,
-        label: 'ch. 371 — la marque du soleil posée au contact',
+        chapter: 351,
+        label: 'ch. 351 — la marque du soleil posée au contact',
       }),
       label: 'Poser une marque solaire',
       conditions: [requiresTarget('Une cible est marquée')],
@@ -71,8 +74,8 @@ export const sunAndMoon = defineAbility({
     'mark-moon': {
       evidence: shown({
         kind: 'chapter',
-        chapter: 371,
-        label: 'ch. 371 — la marque de la lune, l’autre moitié du piège',
+        chapter: 351,
+        label: 'ch. 351 — la marque de la lune, l’autre moitié du piège',
       }),
       label: 'Poser une marque lunaire',
       conditions: [requiresTarget('Une cible est marquée')],
@@ -93,14 +96,44 @@ export const sunAndMoon = defineAbility({
     detonate: {
       evidence: shown({
         kind: 'chapter',
-        chapter: 371,
-        label: 'ch. 371 — soleil et lune se rejoignent, la charge part',
+        chapter: 351,
+        label: 'ch. 351 — soleil et lune se rejoignent, la charge part',
       }),
       label: 'Mise en contact',
-      conditions: [effectIsLive('effectId', 'Une marque est en place')],
+      conditions: [
+        effectIsLive('effectId', 'Première marque'),
+        effectIsLive('otherEffectId', 'Seconde marque'),
+        declaredFlag('marksTouching', true, 'Les signes se touchent'),
+        condition('opposite', 'Un soleil et une lune intacts', (ctx) => {
+          const marks = ['effectId', 'otherEffectId'].map(
+            (key) => ctx.worldState?.effects[param(ctx, key) ?? ''],
+          )
+          if (marks.some((mark) => !mark)) return 'UNKNOWN'
+          if (marks.some((mark) => mark?.state === 'TRIGGERED' || mark?.attributes.detonated))
+            return 'UNMET'
+          return marks
+            .map((mark) => mark?.attributes.mark)
+            .sort()
+            .join() === 'moon,sun'
+            ? 'MET'
+            : 'UNMET'
+        }),
+      ],
       effects: [
         setEffectState({ state: 'TRIGGERED', attributes: { detonated: true } }),
-        bodyState({ state: 'DEAD' }),
+        setEffectState({
+          effectId: (ctx) => param(ctx, 'otherEffectId'),
+          state: 'TRIGGERED',
+          attributes: { detonated: true },
+        }),
+        effect({
+          kind: 'CUSTOM',
+          discriminator: 'explosion',
+          attributes: (ctx) => ({
+            explosion: true,
+            marks: [param(ctx, 'effectId'), param(ctx, 'otherEffectId')],
+          }),
+        }),
       ],
       hint: 'Requiert le contact d’une marque solaire et d’une marque lunaire',
     },
@@ -111,10 +144,11 @@ export const sunAndMoon = defineAbility({
       // holds the ability, which is what makes them a standing threat.
       evidence: shown({
         kind: 'chapter',
-        chapter: 371,
-        label: 'ch. 371 — les marques posées survivent à la page rendue',
+        chapter: 351,
+        label: 'ch. 351 — les marques posées survivent à la page rendue',
       }),
-      effects: [setEffectState({ state: 'DORMANT', attributes: { postMortem: true } })],
+      conditions: [effectIsLive('effectId', 'La marque persiste')],
+      effects: [],
     },
 
     'detonate-a-single-mark': {
@@ -122,8 +156,8 @@ export const sunAndMoon = defineAbility({
       refusal: 'Il faut le soleil et la lune : une marque seule ne fait rien',
       evidence: shown({
         kind: 'chapter',
-        chapter: 371,
-        label: 'ch. 371 — c’est le contact des deux qui déclenche',
+        chapter: 351,
+        label: 'ch. 351 — c’est le contact des deux qui déclenche',
       }),
     },
 

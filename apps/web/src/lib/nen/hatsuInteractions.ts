@@ -1,8 +1,8 @@
-import { goto } from '$app/navigation'
+import {readPoem} from '@black-whale/ability-modules'
+import { canBindSpider } from './cast'
 import type { Page } from '@sveltejs/kit'
 
 import { playHatsuNote, setAmbientMuffled } from '$lib/audio/ambient.js'
-import { mapState } from '$lib/state/mapState.svelte'
 import { deactivateHatsu } from './hatsuState.js'
 import { loadProphecySheets, prophecySheetsReady, prophecySubjectFor } from './prophecySheets.js'
 import type { HatsuInteractionKind, HatsuProfile } from './hatsuRegistry.js'
@@ -376,14 +376,14 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
     // takes one ability with it, and the owner stays in Zetsu until it is given
     // back. Stealth Dolphin is what does something with what it took.
     const techniques = ctx.profilesFromTarget(target)
-    const drained = ctx.remember(target)
-    drained.classList.add('hatsu-aura-drained')
-    drained.style.filter = 'saturate(.25)'
     if (!techniques.length) {
       ctx.status = ctx.m['chain-rule'].nothingToTake(label)
       ctx.addPoint({ x, y }, label, { alert: true })
       return true
     }
+    const drained = ctx.remember(target)
+    drained.classList.add('hatsu-aura-drained')
+    drained.style.filter = 'saturate(.25)'
     ctx.capturedTechniques = techniques.slice(0, 1)
     drained.setAttribute('aria-disabled', 'true')
     for (const control of controlsOf(drained)) {
@@ -396,9 +396,8 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
   },
   'chain-bind': (ctx, { target, x, y, label }) => {
     const name = target.dataset.hatsuCharacterName || label
-    const spiders =
-      /chrollo|nobunaga|feitan|phinks|franklin|machi|shizuku|bonolenov|kalluto|illumi/i
-    if (!spiders.test(name)) {
+    const factions = target.dataset.hatsuFactions?.split('|') ?? []
+    if (!canBindSpider(factions.includes('spider'))) {
       ctx.remember(target).classList.add('hatsu-invalid-chain-target')
       ctx.status = ctx.m['chain-bind'].vowViolated(name)
       ctx.addPoint({ x, y }, ctx.m.tokens.fatalVow, { alert: true })
@@ -613,27 +612,9 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
     return true
   },
   blast: (ctx, { target, x, y, label }) => {
-    // Vincent aimed it at someone stopping bullets with their aura. The point
-    // is the guard, not the knockback, and it never needed to touch anything.
-    const guarded = [target, ...target.querySelectorAll<HTMLElement>('[class*="hatsu-"]')]
-    let broken = 0
-    for (const element of guarded) {
-      if (!(element instanceof HTMLElement)) continue
-      const guards = Array.from(element.classList).filter(
-        (name) => name.startsWith('hatsu-') && name !== 'hatsu-air-blown',
-      )
-      if (!guards.length && element.style.pointerEvents !== 'none') continue
-      ctx.remember(element)
-      for (const guard of guards) element.classList.remove(guard)
-      element.style.pointerEvents = 'auto'
-      element.removeAttribute('aria-disabled')
-      broken += 1
-    }
     ctx.remember(target).classList.add('hatsu-air-blown')
-    ctx.status = ctx.m['blast'].fired(broken, label)
-    ctx.addPoint({ x, y }, broken ? ctx.m.tokens.guardsBroken(broken) : ctx.m.tokens.noGuard, {
-      alert: !broken,
-    })
+    ctx.status = ctx.m['blast'].fired(0, label)
+    ctx.addPoint({ x, y }, label)
     return true
   },
   surveillance: (ctx, { target, x, y, label }) => {
@@ -666,7 +647,7 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
     return true
   },
   poetry: (ctx, { target, x, y, label }) => {
-    // Whatever Basho writes becomes real, and *which* real thing depends on the
+    // The effect depends on the
     // word of invocation in it: "light" purifies, fire burns. A seasonal word
     // makes it stronger, and a poem with neither stays a piece of paper.
     ctx.addPoint({ x, y }, label)
@@ -681,9 +662,9 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
       .slice(-3)
       .map((point) => point.label)
       .join(' / ')
-    const seasonal = /spring|summer|autumn|winter|snow|frost|tide|storm|dawn|bloom/i.test(poem)
+    const { enhanced: seasonal, invocation } = readPoem(poem)
     document.body.classList.add('hatsu-haiku-weather')
-    if (/light|clear|pure|holy|bright|glitter/i.test(poem)) {
+    if (invocation === 'purification') {
       const purified = target.closest<HTMLElement>('section, article') || target
       let cleared = 0
       for (const sealed of [
@@ -699,7 +680,7 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
       ctx.addPoint({ x, y }, seasonal ? ctx.m.tokens.lightSeasonal : ctx.m.tokens.light)
       return true
     }
-    if (/fire|burn|flame|ash|blood|death|kill|break/i.test(poem)) {
+    if (invocation === 'fire') {
       const burnt = ctx.remember(target)
       burnt.classList.add('hatsu-haiku-burnt')
       burnt.style.pointerEvents = 'none'
@@ -716,41 +697,16 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
     return true
   },
   restoration: (ctx, { target, x, y, label }) => {
-    // A massage, not a reset button: Cookie works on the thing under her hands
-    // and what it can no longer do. Whatever the section holds shut — a control
-    // that answers to nothing, a fold nobody opened, a body kept out of reach —
-    // is what hours of rest would have given back, so that is what she gives.
-    const scope = target.closest<HTMLElement>('article, section, main') ?? target
-    // Only what the section can no longer *do* counts as tired: a control that
-    // answers to nothing, a fold nobody opened. Decorative `aria-hidden` markup
-    // is not exhaustion — counting it reported hundreds of things restored.
-    const tiredControls = Array.from(
-      scope.querySelectorAll<HTMLElement>(`${CONTROL_SELECTOR},details`),
-    )
-    let relieved = 0
-    for (const tired of tiredControls) {
-      if (tired.hasAttribute('hidden') || tired.matches('[disabled],[aria-disabled="true"]')) {
-        ctx.remember(tired)
-        liftRestriction(tired)
-        relieved += 1
-      }
-      if (tired instanceof HTMLDetailsElement && !tired.open) {
-        ctx.remember(tired)
-        tired.open = true
-        relieved += 1
-      }
-    }
-    ctx.remember(target).classList.add('hatsu-restored')
-    mapState.currentZoomLevel = 'OVERVIEW'
-    mapState.selectedTier = null
-    mapState.selectedLocationId = null
-    mapState.currentEventIndex = 0
-    const cleanUrl = ctx.page.url.pathname
-    if (ctx.page.url.search)
-      void goto(cleanUrl, { replaceState: true, noScroll: true, keepFocus: true })
-    target.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    ctx.status = ctx.m['restoration'].restored(relieved, label)
-    ctx.addPoint({ x, y }, relieved ? ctx.m.tokens.rested(relieved) : label)
+    if (ctx.selectedElements.length) return true
+    ctx.selectedElements = [target]
+    ctx.status = ctx.m['restoration'].restored(0, label)
+    ctx.schedule(() => {
+      ctx.selectedElements = []
+      if (!target.isConnected) return
+      ctx.remember(target).classList.add('hatsu-restored')
+      ctx.status = ctx.m['restoration'].restored(1, label)
+      ctx.addPoint({ x, y }, ctx.m.tokens.rested(1))
+    }, 3000)
     return true
   },
   transformation: (ctx, { target, x, y, label }) => {
@@ -917,7 +873,7 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
     target.style.top = `${5 + held.length * 5}rem`
     target.style.zIndex = String(35 - held.length)
     target.classList.add('hatsu-bookmarked')
-    ctx.status = ctx.m['bookmark'].pinned(held.length === 0, ctx.targetLabel(held[0]), label)
+    ctx.status = ctx.m['bookmark'].pinned(held.length === 0, held[0] ? ctx.targetLabel(held[0]) : '', label)
     ctx.addPoint({ x, y }, label)
     return true
   },
@@ -1183,17 +1139,16 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
       return true
     }
     ctx.studyCount += 1
-    if (ctx.studyCount > 6) {
+    if (ctx.studyCount > 4) {
       ctx.status = ctx.m['divination'].noCalls()
       ctx.addPoint({ x, y }, ctx.m.tokens.noCalls, { alert: true })
       return true
     }
     ctx.studyTarget = area
     const affinity = 50 + Math.abs(Math.round(Math.sin((x + y + label.length) * 0.01) * 50))
-    const digits = String(Math.abs(Math.round(Math.sin((x + y) * 0.017) * 1e14))).slice(
-      0,
-      6 + (label.length % 15),
-    )
+    const digits = String(Math.abs(Math.round(Math.sin(label.length * 0.017) * 1e14)))
+      .padStart(6, '0')
+      .slice(0, 6 + (label.length % 15))
     const band =
       affinity > 80
         ? 'somewhere in this very area'
@@ -1308,32 +1263,26 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
     return true
   },
   puppet: (ctx, { target, x, y }) => {
-    // Two antennae leave the phone: one is in the target and the other is there
-    // to be seen. The order goes to one of them and never says which.
     const control = target.closest<HTMLElement>('a, button')
     const planted = ctx.selectedElements.filter((element) => element.isConnected)
-    if (planted.length < 2) {
-      if (!control) {
-        ctx.status = ctx.m['puppet'].needsControl()
+    if (!control || ctx.puppetExecuting) {
+      ctx.status = ctx.m['puppet'].needsControl()
+      return true
+    }
+    if (!planted.includes(control)) {
+      if (planted.length === 2) {
+        ctx.status = ctx.m['puppet'].bothPlanted()
         return true
       }
       ctx.selectedElements = [...planted, control]
       ctx.remember(control).classList.add('hatsu-antenna')
-      if (planted.length) {
-        ctx.puppetTarget = ctx.selectedElements[ctx.points.length % 2]
-        ctx.status = ctx.m['puppet'].bothPlanted()
-      } else ctx.status = ctx.m['puppet'].planted(ctx.targetLabel(control))
+      ctx.status = ctx.m['puppet'].planted(ctx.targetLabel(control))
       ctx.addPoint({ x, y }, ctx.targetLabel(control))
       return true
     }
-    if (!ctx.puppetTarget || ctx.puppetExecuting) return true
+    ctx.puppetTarget = control
     ctx.puppetExecuting = true
-    const feint = planted.find((element) => element !== ctx.puppetTarget)
-    if (feint) ctx.remember(feint).classList.add('hatsu-antenna-feint')
-    ctx.status = ctx.m['puppet'].ordered(
-      ctx.targetLabel(ctx.puppetTarget),
-      feint ? ctx.targetLabel(feint) : null,
-    )
+    ctx.status = ctx.m['puppet'].ordered(ctx.targetLabel(control), null)
     ctx.puppetTarget.click()
     ctx.schedule(() => {
       ctx.puppetExecuting = false
@@ -1750,9 +1699,6 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
     return true
   },
   windup: (ctx, { target, x, y, label }) => {
-    // Winding is free and unbounded; the problem is that Phinks cannot
-    // calibrate. Too few rotations and it stands, too many and so does everyone
-    // standing next to it. The punch lands on whatever you hit afterwards.
     const arm = ctx.selectedElements[0]
     if (!arm?.isConnected || arm === target) {
       if (!arm?.isConnected) ctx.selectedElements = [target]
@@ -1768,26 +1714,9 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
     const power = ctx.windupPower
     const struck = ctx.remember(target)
     struck.classList.add('hatsu-cyclotron-release')
-    if (power < 4) {
-      ctx.applyTransform(struck, 'translateX(24px)')
-      ctx.status = ctx.m['windup'].tooFew(power, label)
-    } else {
-      struck.style.pointerEvents = 'none'
-      struck.style.maxHeight = '0'
-      struck.style.overflow = 'hidden'
-      const splash =
-        power > 7
-          ? Array.from(target.parentElement?.children || []).filter(
-              (body): body is HTMLElement => body instanceof HTMLElement && body !== target,
-            )
-          : []
-      for (const bystander of splash) {
-        ctx.remember(bystander).classList.add('hatsu-cyclotron-splash')
-        bystander.style.opacity = '.35'
-      }
-      ctx.status = ctx.m['windup'].landed(power > 7, power, label, splash.length)
-    }
-    ctx.addPoint({ x, y }, ctx.m.tokens.hit(power), { alert: power > 7 || power < 4 })
+    ctx.applyTransform(struck, `translateX(${Math.min(240, power * 12)}px)`)
+    ctx.status = ctx.m['windup'].landed(false, power, label, 0)
+    ctx.addPoint({ x, y }, ctx.m.tokens.hit(power))
     ctx.windupPower = 0
     ctx.selectedElements = []
     return true
@@ -1818,15 +1747,8 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
       ctx.addPoint({ x, y }, ctx.m.tokens.read(ctx.studyCount), { details: [studied.rule] })
       return true
     }
-    const prey = Array.from(
-      document.querySelectorAll<HTMLElement>(`[data-hatsu-list*="${studied.id}"]`),
-    )
-    for (const carrier of prey) {
-      ctx.remember(carrier).classList.add('hatsu-predated')
-      carrier.style.pointerEvents = 'none'
-    }
-    ctx.capturedTechniques = [studied]
-    ctx.status = ctx.m['predator'].countered(studied.name, prey.length)
+    ctx.remember(target).classList.add('hatsu-predated')
+    ctx.status = ctx.m['predator'].countered(studied.name, 1)
     ctx.addPoint({ x, y }, ctx.m.tokens.countered, { details: [studied.name] })
     ctx.schedule(() => deactivateHatsu(), 1600)
     return true
@@ -2311,51 +2233,14 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
     ctx.addPoint({ x, y }, `斧 ${label}`)
     return true
   },
-  'coercive-beast': (ctx, { target, x, y, label }) => {
-    // Nobody has ever been told what Camilla's beast requires. The condition is
-    // real and it is checked — it is simply never named, not even here.
-    if (ctx.puppetTarget?.isConnected && target !== ctx.puppetTarget) {
-      ctx.executeSiteTarget(ctx.puppetTarget)
-      ctx.status = ctx.m['coercive-beast'].obeyed(ctx.targetLabel(ctx.puppetTarget))
-      ctx.addPoint({ x, y }, ctx.m.tokens.obeyed)
-      return true
-    }
-    const conditions = [
-      (element: HTMLElement) => element.querySelectorAll('a[href]').length >= 2,
-      (element: HTMLElement) => /^h[1-6]$/i.test(element.tagName),
-      (element: HTMLElement) => (element.textContent || '').trim().length > 120,
-      (element: HTMLElement) => Boolean(element.closest('[data-hatsu-character]')),
-    ]
-    const controlled = ctx.remember(target)
-    const met = conditions[(label.length + target.tagName.length) % conditions.length](target)
-    const contacts = counterOn(controlled, met ? 1 : 0)
-    controlled.classList.add('hatsu-coercion-probe')
-    if (met && contacts >= 3) {
-      ctx.puppetTarget = controlled
-      controlled.classList.add('hatsu-coercion-total')
-      ctx.status = ctx.m['coercive-beast'].taken(label)
-      ctx.addPoint({ x, y }, ctx.m.tokens.taken)
-      return true
-    }
-    ctx.status = ctx.m['coercive-beast'].probed(met, label, contacts)
-    ctx.addPoint({ x, y }, met ? ctx.m.tokens.met(contacts) : ctx.m.tokens.unmet, { alert: !met })
-    return true
-  },
+  'coercive-beast': () => false,
   'coin-growth': (ctx, { target, x, y, label }) => {
-    // The value multiplies by ten for every ten days it stays put and drops back
-    // to one the instant it changes hands. Holding it long enough awakens you.
     const holder = ctx.selectedElements[0]
     if (holder === target) {
-      const days = counterOn(target)
-      const value = 10 ** Math.min(3, days - 1)
+      const value = 10
+      target.dataset.hatsuLevel = String(value)
       target.dataset.hatsuForgery = `₵ ${value}`
-      if (days >= 4) {
-        const dormant = target.querySelector<HTMLElement>(RESTRICTED_SELECTOR) || target
-        ctx.remember(dormant)
-        liftRestriction(dormant)
-        target.classList.add('hatsu-coin-awakened')
-        ctx.status = ctx.m['coin-growth'].awakened(label)
-      } else ctx.status = ctx.m['coin-growth'].kept(label, value)
+      ctx.status = ctx.m['coin-growth'].kept(label, value)
       ctx.addPoint({ x, y }, `₵ ${value}`)
       return true
     }
@@ -2371,7 +2256,7 @@ export const HATSU_INTERACTION_BY_KIND: Partial<
     target.dataset.hatsuForgery = '₵ 1'
     ctx.status = ctx.m['coin-growth'].transferred(
       holder?.isConnected,
-      ctx.targetLabel(holder),
+      holder ? ctx.targetLabel(holder) : '',
       label,
     )
     ctx.addPoint({ x, y }, '₵ 1')

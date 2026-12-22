@@ -1,15 +1,14 @@
+import { readPoem } from './poem.js'
 import {
   asserted,
+  condition,
+  effectAttribute,
   buildManifest,
   canUseNen,
-  controlLink,
   defineAbility,
   effect,
   effectIsLive,
   isConscious,
-  knowledgeGrant,
-  listParam,
-  moveEntity,
   numberParam,
   param,
   person,
@@ -18,7 +17,6 @@ import {
   self,
   setEffectState,
   shown,
-  spawnNenEntity,
   zone,
 } from '@black-whale/ability-sdk'
 
@@ -31,6 +29,19 @@ export { SAIYU_MONKEYS, saiyuPriestStaff, saiyuThreeMonkeys } from './saiyu.js'
  * and both are stored so the effect can explain itself in the terms the manga
  * uses.
  */
+const writePoem = {
+  conditions: [requiresParameter('haiku', 'Un haïku est écrit')],
+  effects: [
+    effect({
+      kind: 'CUSTOM',
+      discriminator: 'haiku',
+      attributes: (ctx) => {
+        const haiku = param(ctx, 'haiku')!
+        return { haiku, ...readPoem(haiku), quality: numberParam(ctx, 'quality') }
+      },
+    }),
+  ],
+}
 export const greatHaiku = defineAbility({
   id: 'great-haiku',
   name: 'Great Hiker',
@@ -57,25 +68,23 @@ export const greatHaiku = defineAbility({
     compose: {
       label: 'Écrire un haïku',
       evidence: asserted({ kind: 'other', label: 'trois vers, dont la qualité fixe la puissance' }),
-      conditions: [requiresParameter('haiku', 'Un haïku est écrit')],
-      effects: [
-        effect({
-          kind: 'CUSTOM',
-          discriminator: 'haiku',
-          attributes: (ctx) => ({
-            haiku: param(ctx, 'haiku'),
-            seasonWord: param(ctx, 'seasonWord'),
-            // Better poetry, stronger effect: the canon is explicit about it.
-            quality: numberParam(ctx, 'quality'),
-          }),
-        }),
-      ],
+      ...writePoem,
     },
 
     'compose-without-a-season-word': {
       label: 'Écrire sans mot de saison',
-      refusal: 'Le haïku obéit à sa forme : trois vers et le mot de saison',
-      evidence: asserted({ kind: 'other', label: 'la forme est la condition de la capacité' }),
+      ...writePoem,
+      conditions: [
+        ...writePoem.conditions,
+        condition('no-season', 'Le poème ne contient pas de mot de saison', (ctx) =>
+          readPoem(param(ctx, 'haiku') ?? '').enhanced ? 'UNMET' : 'MET',
+        ),
+      ],
+      evidence: shown({
+        kind: 'chapter',
+        chapter: 402,
+        label: 'ch. 402 — le mot de saison amplifie la protection',
+      }),
     },
 
     'invoke-twice': {
@@ -86,11 +95,19 @@ export const greatHaiku = defineAbility({
     invoke: {
       label: 'Invoquer l’effet',
       evidence: asserted({ kind: 'other', label: 'l’effet suit le poème une fois écrit' }),
-      conditions: [effectIsLive('effectId', 'Un haïku est écrit')],
+      conditions: [
+        effectIsLive('effectId', 'Un haïku est écrit'),
+        condition('unspent', 'Le poème porte une invocation encore disponible', (ctx) =>
+          ctx.worldState?.effects[param(ctx, 'effectId') ?? '']?.state === 'ACTIVE' &&
+          effectAttribute(ctx, 'invocation')
+            ? 'MET'
+            : 'UNMET',
+        ),
+      ],
       effects: [
         setEffectState({
           state: 'TRIGGERED',
-          attributes: (ctx) => ({ invokedEffect: param(ctx, 'invokedEffect') }),
+          attributes: (ctx) => ({ invokedEffect: effectAttribute(ctx, 'invocation') }),
         }),
       ],
     },
@@ -108,106 +125,7 @@ export const greatHaiku = defineAbility({
   }),
 })
 
-/**
- * Bird manipulation — Cluck
- *
- * A mass control link over a cohort of birds, precise enough to deliver ballots.
- * Off the Black Whale, but it is the catalogue's other example of a controlled
- * flock, and it shares the cohort component.
- */
-export const birdManipulation = defineAbility({
-  id: 'bird-manipulation',
-  name: 'Bird Manipulation',
-  owner: 'cluck',
-  category: 'manipulator',
-
-  site: {
-    kind: 'flock',
-    instruction:
-      'Assign birds to page elements; each pigeon carries a readable dispatch into the flock’s delivery panel.',
-    rule: 'Hundreds of controlled birds can deliver documents accurately over a vast area.',
-    cost: 'One controlled bird per dispatch',
-    color: '#b9d8e8',
-    action: 'Give a dispatch to the flock',
-  },
-
-  conditions: [canUseNen(), isConscious()],
-
-  targets: [zone()],
-
-  cost: { label: 'Un lien d’aura par oiseau contrôlé', amount: 1, unit: 'lien/oiseau' },
-
-  actions: {
-    'gather-flock': {
-      label: 'Rassembler la volée',
-      evidence: shown({
-        kind: 'chapter',
-        chapter: 320,
-        label: 'ch. 320 — la volée rassemblée autour de Cheadle',
-      }),
-      effects: [
-        spawnNenEntity({ id: 'cluck-flock', kind: 'COHORT', label: 'Volée de Cluck' }),
-        controlLink({
-          vector: 'flock',
-          mode: 'control',
-          targets: () => [{ id: 'cluck-flock', kind: 'COHORT' }],
-          attributes: (ctx) => ({ memberIds: listParam(ctx, 'memberIds'), species: 'pigeons' }),
-        }),
-      ],
-    },
-
-    'scout-with-the-flock': {
-      label: 'Faire observer par la volée',
-      evidence: asserted({
-        kind: 'other',
-        label: 'des oiseaux menés en nuée voient ce qui se passe en dessous',
-      }),
-      effects: [
-        knowledgeGrant({
-          factId: (ctx) => `seen-by-flock:${param(ctx, 'locationId') ?? 'zone'}`,
-          state: 'BELIEVED',
-          confidence: 0.6,
-        }),
-      ],
-    },
-
-    'control-a-person': {
-      label: 'Contrôler une personne',
-      refusal: 'La capacité mène des oiseaux, pas des gens',
-    },
-
-    deliver: {
-      label: 'Livrer un pli',
-      evidence: shown({
-        kind: 'chapter',
-        chapter: 320,
-        label: 'ch. 320 — les oiseaux portent les plis',
-      }),
-      conditions: [
-        effectIsLive('effectId', 'La volée est rassemblée'),
-        requiresParameter('locationId', 'Une destination est choisie'),
-      ],
-      effects: [
-        moveEntity({ entity: () => ({ id: 'cluck-flock', kind: 'COHORT' }) }),
-        knowledgeGrant({
-          factId: (ctx) => `delivered:${param(ctx, 'parcelId') ?? 'parcel'}`,
-          state: 'KNOWN',
-        }),
-      ],
-    },
-  },
-
-  ui: { componentKey: 'FlockView' },
-
-  interactionManifest: buildManifest('bird-manipulation', {
-    inputMode: 'TARGET_SELECTION',
-    allowedTargets: ['LOCATION', 'CHARACTER'],
-    overlays: ['CONTROL_LINK', 'TRAJECTORY'],
-    entryActions: ['gather-flock'],
-    requiredState: ['isConscious', 'canUseNen'],
-    customComponent: 'FlockView',
-  }),
-})
+export { birdManipulation } from './birdManipulation.js'
 
 /**
  * Remote punch — Leorio Paradinight
@@ -243,8 +161,8 @@ export const leorioRemotePunch = defineAbility({
       label: 'Frapper hors de vue',
       evidence: shown({
         kind: 'chapter',
-        chapter: 385,
-        label: 'ch. 385 — Leorio frappe ce qu’il ne voit pas directement',
+        chapter: 325,
+        label: 'ch. 325 — Leorio frappe ce qu’il ne voit pas directement',
       }),
       conditions: [requiresParameter('surfaceId', 'Une surface est frappée')],
       effects: [
@@ -261,8 +179,8 @@ export const leorioRemotePunch = defineAbility({
       refusal: 'Il faut une surface continue : l’aura ne traverse pas le vide',
       evidence: shown({
         kind: 'chapter',
-        chapter: 385,
-        label: 'ch. 385 — le coup passe par la matière, pas par l’air',
+        chapter: 325,
+        label: 'ch. 325 — le coup passe par la matière, pas par l’air',
       }),
     },
 
@@ -270,8 +188,8 @@ export const leorioRemotePunch = defineAbility({
       label: 'Choisir le point de sortie',
       evidence: shown({
         kind: 'chapter',
-        chapter: 385,
-        label: 'ch. 385 — le poing ressort là où Leorio l’a décidé',
+        chapter: 325,
+        label: 'ch. 325 — le poing ressort là où Leorio l’a décidé',
       }),
       conditions: [requiresParameter('exitPoint', 'Un point de sortie est choisi')],
       effects: [
@@ -287,8 +205,8 @@ export const leorioRemotePunch = defineAbility({
       label: 'Frapper à travers une surface',
       evidence: shown({
         kind: 'chapter',
-        chapter: 385,
-        label: 'ch. 385 — l’uppercut qui traverse la cloison',
+        chapter: 325,
+        label: 'ch. 325 — l’uppercut qui traverse la cloison',
       }),
       conditions: [
         requiresTarget('Une cible est visée'),

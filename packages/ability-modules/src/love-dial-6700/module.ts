@@ -1,7 +1,10 @@
 import {
   asserted,
   attributeCounter,
-  auraModifier,
+  condition,
+  effect,
+  effectAttribute,
+  declaredFlag,
   belowCapacity,
   buildManifest,
   canUseNen,
@@ -9,7 +12,7 @@ import {
   effectIsLive,
   isConscious,
   knowledgeGrant,
-  moveEntity,
+  setEffectState,
   numberParam,
   param,
   person,
@@ -17,30 +20,39 @@ import {
   shown,
 } from '@black-whale/ability-sdk'
 
-/** Canon: the dial answers a limited number of times per day. */
+// Chapter 406 establishes a daily limit without specifying the number.
 const DAILY_QUOTA = 4
+const activePhone = effectIsLive('effectId', 'Le combiné est en service')
+function dialNumber(criteria: string) {
+  // A simulated six-digit number. Keep leading zeros when calling back.
+  let value = 0
+  for (const ch of criteria) value = (value * 31 + ch.charCodeAt(0)) % 1000000
+  return String(value).padStart(6, '0')
+}
+const reading = knowledgeGrant({
+  factId: (ctx) =>
+    `dial-range:${ctx.actorId}:${ctx.eventId}:${ctx.parameters?.inRange === true ? 'near' : 'outside'}`,
+  state: 'BELIEVED',
+  confidence: 0.5,
+})
+const range = condition('range', 'La réponse de proximité est renseignée', (ctx) =>
+  typeof ctx.parameters?.inRange === 'boolean' ? 'MET' : 'UNKNOWN',
+)
 
-/**
- * Love Dial 6700 — Chrollo Lucilfer
- *
- * A search by criteria that answers with a number, not an address. Its whole
- * point on the map is the `probability` field of a spatial estimate: the search
- * circle tightens call after call instead of jumping to a room.
- */
 export const loveDial6700 = defineAbility({
   id: 'love-dial-6700',
   name: 'Love Dial 6700',
   owner: 'chrollo-lucilfer',
-  category: 'specialist',
+  category: 'conjurer',
 
   site: {
     kind: 'divination',
     instruction:
-      'Dial from an area to learn only whether the ideal partner is in range; the handset then refuses until you move, and it has six calls a day.',
-    rule: 'The phone-like divination tool guides its user toward a desired person through changing compatibility readings.',
-    cost: 'Repeated readings improve direction',
+      'Enter your criteria and call the generated number. Change area before retrying in this exercise.',
+    rule: 'The handset gives guidance about proximity without revealing an address.',
+    cost: 'Four calls per game day',
     color: '#f08db6',
-    action: 'Take an affinity reading',
+    action: 'Call the generated number',
   },
 
   conditions: [canUseNen(), isConscious()],
@@ -54,50 +66,57 @@ export const loveDial6700 = defineAbility({
       label: 'Composer',
       evidence: shown({
         kind: 'chapter',
-        chapter: 366,
-        label: 'ch. 366 — la recherche par critères, chiffre après chiffre',
+        chapter: 406,
+        label: 'ch. 406 — la recherche par critères, chiffre après chiffre',
       }),
       conditions: [
         requiresParameter('criteria', 'Des critères de recherche sont fournis'),
-        belowCapacity(
-          'callsToday',
-          DAILY_QUOTA,
-          `Moins de ${DAILY_QUOTA} appels passés aujourd’hui`,
+        range,
+        belowCapacity('callsToday', DAILY_QUOTA, 'Appels encore disponibles'),
+        condition('phone', 'Réutiliser le combiné en cours', (ctx) =>
+          Object.values(ctx.worldState?.effects ?? {}).some(
+            (e) =>
+              e.abilityId === ctx.abilityId && e.source.id === ctx.actorId && e.state !== 'ENDED',
+          )
+            ? 'UNMET'
+            : 'MET',
         ),
       ],
       effects: [
-        auraModifier({ mode: 'SEARCH', criteria: 'declared', dailyQuota: DAILY_QUOTA }),
-        knowledgeGrant({
-          factId: (ctx) => `position:${param(ctx, 'searchTargetId') ?? 'unknown'}`,
-          state: 'BELIEVED',
-          confidence: 0.5,
+        effect({
+          kind: 'AURA_MODIFIER',
+          attributes: (ctx) => ({
+            mode: 'SEARCH',
+            dailyQuota: DAILY_QUOTA,
+            callsToday: (numberParam(ctx, 'callsToday') ?? 0) + 1,
+            guidingNumber: dialNumber(String(param(ctx, 'criteria'))),
+          }),
         }),
-        // A tier, a probability — never a confirmed room.
-        moveEntity({
-          precision: 'TIER',
-          certainty: 'PROBABLE',
-          probability: 0.5,
-        }),
+        reading,
       ],
     },
 
     'narrow-down': {
-      label: 'Resserrer la recherche',
+      label: 'Rappeler après un déplacement ou une attente',
       evidence: shown({
         kind: 'chapter',
-        chapter: 366,
-        label: 'ch. 366 — le nombre guide resserre le cercle',
+        chapter: 406,
+        label: 'ch. 406 — rappeler le même numéro',
       }),
-      conditions: [effectIsLive('effectId', 'Une recherche est en cours')],
-      effects: [
-        attributeCounter({
-          increments: { callsToday: 1 },
-          attributes: (ctx) => ({
-            // Each call is one more guiding number: the circle shrinks.
-            lastGuidingNumber: numberParam(ctx, 'guidingNumber'),
-          }),
-        }),
+      conditions: [
+        activePhone,
+        range,
+        declaredFlag('retryReady', true, 'Déplacement ou attente avant le rappel'),
+        condition('number', 'Composer le numéro obtenu', (ctx) =>
+          String(param(ctx, 'guidingNumber') ?? '') === effectAttribute(ctx, 'guidingNumber')
+            ? 'MET'
+            : 'UNMET',
+        ),
+        condition('remaining', 'Le quota journalier le permet', (ctx) =>
+          Number(effectAttribute(ctx, 'callsToday')) < DAILY_QUOTA ? 'MET' : 'UNMET',
+        ),
       ],
+      effects: [attributeCounter({ increments: { callsToday: 1 } }), reading],
     },
 
     'dial-for-an-address': {
@@ -117,7 +136,8 @@ export const loveDial6700 = defineAbility({
         kind: 'other',
         label: 'le quota est journalier : il revient avec le jour',
       }),
-      effects: [attributeCounter({ increments: { callsToday: 0 }, attributes: { day: 'next' } })],
+      conditions: [activePhone, declaredFlag('nextDay', true, 'Le jour suivant est arrivé')],
+      effects: [setEffectState({ state: 'ENDED' })],
     },
   },
 

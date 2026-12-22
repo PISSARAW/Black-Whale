@@ -1,30 +1,5 @@
-/**
- * Ripper Cyclotron's arithmetic: what a turn of the arm buys, and what it takes
- * to break something.
- *
- * A leaf, like `gum.ts` and `decipher.ts`, and for the same reason: `hatsu.ts`
- * reads it and it reads nothing back, so neither can drag the other into a
- * cycle. No three.js, no ship, no clock.
- *
- * **One figure, and it is the manga's.** Ch. 92 gives exactly one number for
- * this ability — fifteen rotations, and what fifteen rotations did to a Chimera
- * Ant. Everything else about the charge is drawn rather than stated: the arm
- * turns, the winding is visible, the blow is one blow. So fifteen is the only
- * threshold here, and there is no curve between nought and it. A solid under
- * fifteen turns is shoved, a solid at fifteen or more is broken, and the walk
- * makes no claim about the difference between eleven and twelve.
- *
- * **The charge does not divide.** Everything wound goes into one blow, and the
- * arm is empty afterwards. That is not a simplification: it is the ability, and
- * it is why its own bearer names calibration as the weak point — you cannot
- * spend nine of fifteen turns, so guessing wrong costs the whole winding.
- */
-
-/**
- * The one number ch. 92 puts on the ability: the rotations that went into the
- * blow that killed a Chimera Ant, and so the point at which the walk is willing
- * to say a thing has been broken rather than moved.
- */
+// Chapter 226 shows fifteen rotations and Phinks says fewer would have
+// sufficed. Breaking scenery at that value is a Tour balance choice.
 export const RIPPER_ANT_TURNS = 15
 
 /**
@@ -37,7 +12,7 @@ export const RIPPER_ANT_TURNS = 15
  */
 export const ripperReach = (turns: number): number => 3 + turns * 4
 
-/** Whether this winding breaks what it hits, at ch. 92's own figure. */
+/** Whether this winding breaks what it hits, in the walk. */
 export const ripperShatters = (turns: number): boolean => turns >= RIPPER_ANT_TURNS
 
 /**

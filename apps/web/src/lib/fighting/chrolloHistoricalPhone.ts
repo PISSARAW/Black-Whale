@@ -59,7 +59,7 @@ function callPhone(state: FightState, side: FightSide): FightState {
     ? { kind: 'absent' as const }
     : gap > 45
       ? { kind: 'nearby' as const }
-      : { kind: 'located' as const, x: state[other].x, y: state[other].y }
+      : { kind: 'located' as const }
   return {
     ...state,
     [side]: {

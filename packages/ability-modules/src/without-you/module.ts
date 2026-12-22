@@ -1,4 +1,6 @@
 import {
+  condition,
+  bodyStateOf,
   asserted,
   beliefBroadcast,
   buildManifest,
@@ -42,7 +44,20 @@ export const withoutYou = defineAbility({
     action: 'Command the guardian',
   },
 
-  conditions: [canUseNen(), requiresParameter('deceasedTwinId', 'La première jumelle est morte')],
+  conditions: [
+    canUseNen(),
+    requiresParameter('deceasedTwinId', 'La première jumelle est morte'),
+    condition('one-twin', 'Une seule jumelle est morte', (ctx) => {
+      const twins = ['prince-kacho', 'prince-fugetsu']
+      const dead = param(ctx, 'deceasedTwinId')
+      if (!dead) return 'UNKNOWN'
+      if (!twins.includes(dead)) return 'UNMET'
+      const survivor = twins.find((id) => id !== dead)!
+      const states = [bodyStateOf(ctx, dead), bodyStateOf(ctx, survivor)]
+      if (states.includes(undefined)) return 'UNKNOWN'
+      return states[0] === 'DEAD' && states[1] !== 'DEAD' ? 'MET' : 'UNMET'
+    }),
+  ],
 
   targets: [person()],
 

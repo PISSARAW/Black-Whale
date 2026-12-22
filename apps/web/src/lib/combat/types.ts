@@ -118,7 +118,12 @@ export interface FighterState {
   intent: AttackIntent | null
   bound: number
   empowered: number
-  hatsuSequence: { id: string; count: number; lastAt: number } | null
+  hatsuSequence: {
+    id: string
+    count: number
+    lastAt: number
+    warning?: { origin: Vec2; gap: number }
+  } | null
   hatsuPreparation: {
     id: 'parallel-future' | 'rihan-predator'
     observations: number
@@ -128,6 +133,11 @@ export interface FighterState {
   skillHunterBook: ArenaSkillHunterBook | null
   /** Real, uncovered injuries that Blinky can draw blood through. */
   openWounds: number
+  receivedDamage?: number
+  packedDamage?: number
+  forcedZetsu?: number
+  emperorSeconds?: number
+  lifespanSpentHours?: number
   /** Both hands are occupied covering at most two open wounds. */
   pluggingWounds: boolean
   /** Deterministic amount of blood already extracted by Blinky. */
@@ -156,6 +166,8 @@ export interface CombatEvent {
 }
 
 export interface CombatState {
+  /** Roster identity at the start of the match, also reconstructed during replay. */
+  fighters?: Partial<Record<CombatSide, import('../fighting/types').FighterId>>
   player: FighterState
   opponent: FighterState
   clock: number

@@ -1,31 +1,47 @@
+import type { AbilityContext } from '@black-whale/nen-engine'
 import {
   asserted,
-  belowCapacity,
+  condition,
+  param,
+  unrevealed,
   buildManifest,
   canUseNen,
   controlLink,
   defineAbility,
   isConscious,
   knowledgeGrant,
-  listParam,
   moveEntity,
-  numberParam,
   requiresParameter,
   shown,
   spawnNenEntity,
   zone,
+  person,
 } from '@black-whale/ability-sdk'
 
-const OWL_IDS = ['secret-window-owl']
+const OWL_IDS = ['secret-window-owl', 'secret-window-follow', 'secret-window-third'] as const
+function deployed(ctx: AbilityContext, id: string) {
+  return Object.values(ctx.worldState?.effects ?? {}).some(
+    (e) =>
+      e.abilityId === ctx.abilityId &&
+      e.source.id === ctx.actorId &&
+      e.kind === 'CONTROL_LINK' &&
+      e.state === 'ACTIVE' &&
+      e.targets.some((t) => t.id === id),
+  )
+}
+function available(id: string) {
+  return condition('owl-free', 'Ce hibou est disponible', (ctx) =>
+    deployed(ctx, id) ? 'UNMET' : 'MET',
+  )
+}
+function observations(ctx: AbilityContext) {
+  const id = param(ctx, 'owlId')
+  if (!id || !deployed(ctx, id)) return []
+  return Object.values(ctx.worldState?.knowledgeByObserver[id] ?? {}).filter(
+    (record) => record.state === 'KNOWN',
+  )
+}
 
-/**
- * Secret Window — Musse, then Benjamin
- *
- * Three owls that hear through walls, and a replay that the site already knows
- * how to do: "reviewing the recordings" is a timeline query restricted to what
- * an owl observed. Benjamin's wall of screens is a grid of filtered
- * perspectives, one per owl.
- */
 export const secretWindow = defineAbility({
   id: 'secret-window',
   name: 'Secret Window',
@@ -35,9 +51,9 @@ export const secretWindow = defineAbility({
   site: {
     kind: 'surveillance',
     instruction:
-      'Attach one owl to a page location or event to retain a live feed and expose movement or death recorded in the next chapter. Press R to choose which owl is sent: working the ship, on your shoulder, or let go unaimed.',
-    rule: 'The owl eavesdrops through barriers, follows by touch and retains earlier footage for later review.',
-    cost: 'One attached surveillance owl',
+      'Listen through a barrier or touch a target to follow them. The third owl’s function remains unknown.',
+    rule: 'Only observations made by the selected owl can be replayed. Timers and random deployment are game adaptations.',
+    cost: 'Touch for the tracking owl',
     color: '#a8b7d8',
     action: 'Attach the owl',
   },
@@ -53,141 +69,83 @@ export const secretWindow = defineAbility({
 
   conditions: [canUseNen(), isConscious()],
 
-  targets: [zone()],
+  targets: [zone(), person()],
 
   actions: {
     'deploy-wandering': {
-      label: 'Hibou Libre',
-      evidence: shown({
-        kind: 'chapter',
-        chapter: 363,
-        label: 'ch. 363 — le hibou qui va où il veut',
-      }),
-      conditions: [belowCapacity('secret-window-owls', 1, 'Un seul hibou autorisé à la fois')],
+      label: 'Écouter à travers une cloison',
+      evidence: shown({ kind: 'chapter', chapter: 373, label: 'Écoute à travers les obstacles' }),
+      conditions: [available(OWL_IDS[0])],
       effects: [
         spawnNenEntity({
-          id: OWL_IDS[0]!,
+          id: OWL_IDS[0],
           kind: 'NEN_ENTITY',
-          label: `Hibou (Libre)`,
-          metadata: { hearsThroughWalls: true, records: true, duration: 20, type: 'wandering' },
+          label: 'Hibou d’écoute',
+          metadata: { hearsThroughWalls: true },
         }),
         controlLink({
           vector: 'owl',
           mode: 'listen',
-          targets: () => [{ id: OWL_IDS[0]!, kind: 'NEN_ENTITY' }],
+          targets: () => [{ id: OWL_IDS[0], kind: 'NEN_ENTITY' }],
         }),
       ],
-      cost: { label: 'Hibou libre', amount: 1, unit: 'capacité' },
-      hint: 'Se balade librement dans tout le bateau (disparaît après 20s)',
     },
-
     'deploy-shoulder': {
-      label: "Hibou d'Épaule",
-      evidence: shown({
-        kind: 'chapter',
-        chapter: 363,
-        label: 'ch. 363 — le hibou posté sur l’épaule',
-      }),
-      conditions: [belowCapacity('secret-window-owls', 1, 'Un seul hibou autorisé à la fois')],
+      label: 'Suivre une personne au toucher',
+      evidence: shown({ kind: 'chapter', chapter: 373, label: 'Musse touche Camilla' }),
+      conditions: [
+        available(OWL_IDS[1]),
+        condition('touch', 'Une personne a été touchée', (ctx) =>
+          ctx.parameters?.touched === true &&
+          ctx.targets.length === 1 &&
+          ctx.worldState?.entities[ctx.targets[0]!]?.kind === 'CHARACTER' &&
+          ctx.targets[0] !== ctx.actorId
+            ? 'MET'
+            : 'UNMET',
+        ),
+      ],
       effects: [
-        spawnNenEntity({
-          id: OWL_IDS[0]!,
-          kind: 'NEN_ENTITY',
-          label: `Hibou (Épaule)`,
-          metadata: { hearsThroughWalls: true, records: true, duration: 20, type: 'shoulder' },
-        }),
+        spawnNenEntity({ id: OWL_IDS[1], kind: 'NEN_ENTITY', label: 'Hibou de suivi' }),
         controlLink({
           vector: 'owl',
-          mode: 'listen',
-          targets: () => [{ id: OWL_IDS[0]!, kind: 'NEN_ENTITY' }],
+          mode: 'observe',
+          attributes: (ctx) => ({ subjectId: ctx.targets[0] }),
+          targets: () => [{ id: OWL_IDS[1], kind: 'NEN_ENTITY' }],
         }),
       ],
-      cost: { label: 'Hibou sur épaule', amount: 1, unit: 'capacité' },
-      hint: "Se pose sur l'épaule de l'utilisateur (disparaît après 20s)",
     },
-
     'deploy-random': {
-      label: 'Hibou Aléatoire',
-      evidence: shown({
-        kind: 'chapter',
-        chapter: 363,
-        label: 'ch. 363 — le hibou qui surgit ailleurs',
-      }),
-      conditions: [belowCapacity('secret-window-owls', 1, 'Un seul hibou autorisé à la fois')],
-      effects: [
-        spawnNenEntity({
-          id: OWL_IDS[0]!,
-          kind: 'NEN_ENTITY',
-          label: `Hibou (Aléatoire)`,
-          metadata: { hearsThroughWalls: true, records: true, duration: 20, type: 'random' },
-        }),
-        controlLink({
-          vector: 'owl',
-          mode: 'listen',
-          targets: () => [{ id: OWL_IDS[0]!, kind: 'NEN_ENTITY' }],
-        }),
-      ],
-      cost: { label: 'Hibou aléatoire', amount: 1, unit: 'capacité' },
-      hint: 'Apparaît dans un lieu aléatoire (disparaît après 20s)',
+      label: 'Troisième hibou',
+      evidence: asserted({ kind: 'other', label: 'Sa fonction reste inconnue' }),
+      conditions: [unrevealed('third-owl', 'Fonction du troisième hibou inconnue')],
+      effects: [],
     },
-
     perch: {
-      label: 'Poster le hibou',
-      evidence: shown({
-        kind: 'chapter',
-        chapter: 363,
-        label: 'ch. 363 — le hibou écoute à travers la cloison',
-      }),
-      conditions: [requiresParameter('locationId', 'Une pièce est choisie')],
-      effects: [
-        moveEntity({
-          entity: () => ({ id: OWL_IDS[0]!, kind: 'NEN_ENTITY' }),
-        }),
+      label: 'Poster le hibou d’écoute',
+      evidence: asserted({ kind: 'other', label: 'Position d’écoute' }),
+      conditions: [
+        condition('deployed', 'Hibou d’écoute actif', (ctx) =>
+          deployed(ctx, OWL_IDS[0]) ? 'MET' : 'UNMET',
+        ),
+        requiresParameter('locationId', 'Une pièce est choisie'),
       ],
+      effects: [moveEntity({ entity: () => ({ id: OWL_IDS[0], kind: 'NEN_ENTITY' }) })],
     },
-
     replay: {
-      label: 'Revoir les enregistrements',
-      evidence: shown({
-        kind: 'chapter',
-        chapter: 363,
-        label: 'ch. 363 — les observations revues après coup',
-      }),
-      conditions: [requiresParameter('owlId', 'Un hibou est choisi')],
+      label: 'Revoir les observations',
+      evidence: asserted({ kind: 'other', label: 'Consultation des observations de la scène' }),
+      conditions: [
+        requiresParameter('owlId', 'Un hibou est choisi'),
+        condition('recorded', 'Ce hibou a recueilli des informations', (ctx) =>
+          observations(ctx).length ? 'MET' : 'UNMET',
+        ),
+      ],
       effects: [
-        // The replay grants what the owl observed (limited to last 10 seconds), dated to when it observed it:
-        // the timeline engine does the rest.
         (ctx) =>
-          listParam(ctx, 'recordedFactIds').flatMap((factId) =>
-            knowledgeGrant({ factId, state: 'KNOWN' })(ctx).map((event) => ({
-              ...event,
-              sourceIds: [OWL_IDS[0]!],
-              ...(numberParam(ctx, 'recordedAtChapter') === undefined
-                ? {}
-                : { revealedAtChapter: numberParam(ctx, 'recordedAtChapter') }),
-            })),
+          observations(ctx).flatMap(({ factId }) =>
+            knowledgeGrant({ factId, state: 'KNOWN' })(ctx),
           ),
       ],
-      hint: "Récupère uniquement les 10 dernières secondes d'enregistrement avant disparition",
-    },
-
-    'deploy-second-owl': {
-      label: 'Déployer un deuxième hibou',
-      refusal: 'Un seul hibou tient l’air à la fois : il faut attendre sa disparition',
-      evidence: asserted({
-        kind: 'other',
-        label: 'la capacité en compte trois, jamais deux en vol',
-      }),
-    },
-
-    'replay-beyond-the-window': {
-      label: 'Remonter plus loin que la fenêtre',
-      refusal: 'L’enregistrement ne rend que ses dix dernières secondes',
-      evidence: shown({
-        kind: 'chapter',
-        chapter: 363,
-        label: 'ch. 363 — la fenêtre d’écoute est courte',
-      }),
     },
   },
 
@@ -195,7 +153,7 @@ export const secretWindow = defineAbility({
 
   interactionManifest: buildManifest('secret-window', {
     inputMode: 'TARGET_SELECTION',
-    allowedTargets: ['LOCATION', 'EVENT'],
+    allowedTargets: ['LOCATION', 'EVENT', 'CHARACTER'],
     overlays: ['CONTROL_LINK', 'RANGE'],
     entryActions: ['deploy-wandering', 'deploy-shoulder', 'deploy-random'],
     requiredState: ['isConscious', 'canUseNen'],

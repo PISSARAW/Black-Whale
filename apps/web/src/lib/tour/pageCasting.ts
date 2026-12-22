@@ -31,9 +31,11 @@ const castKind = (options: CastOptions): HatsuInteractionKind | null => {
   return options.hand === 'second' ? options.pages[1] : options.pages[0]
 }
 
+export const pageHand = (hand: CastHand) => (hand === 'third' ? 'first' : hand)
+
 const handMark = (options: CastOptions, kind: HatsuInteractionKind): NenHand | undefined => {
   if (!TWO_HANDED_KINDS.has(kind)) return undefined
-  if (options.pages) return options.hands[options.hand === 'third' ? 'first' : options.hand]
+  if (options.pages) return options.hands[pageHand(options.hand)]
   return options.hand === 'second' ? 'moon' : 'sun'
 }
 

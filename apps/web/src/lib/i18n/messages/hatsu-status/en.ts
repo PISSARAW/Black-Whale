@@ -95,10 +95,7 @@ export const hatsuStatusEn = {
   },
 
   blast: {
-    fired: (a0: number, a1: string) =>
-      a0
-        ? `The palm blast broke ${a0} guard${a0 > 1 ? 's' : ''} off ${a1} from across the page, without touching it`
-        : `${a1} had no guard up · the blast went straight through and did nothing`,
+    fired: (_count: number, label: string) => `Left palm aimed at ${label}. Outcome unknown.`,
   },
 
   surveillance: {
@@ -133,10 +130,10 @@ export const hatsuStatusEn = {
   },
 
   restoration: {
-    restored: (a0: number, a1: string) =>
-      a0
-        ? `${a1} rested · ${a0} thing${a0 > 1 ? 's it' : ' it'} could no longer do ${a0 > 1 ? 'are' : 'is'} back, and the map is at its baseline`
-        : `${a1} was not tired · the treatment still returned the map to its baseline`,
+    restored: (done: number, label: string) =>
+      done
+        ? `Treatment of ${label} complete. Eight simulated hours of rest.`
+        : `Cookie starts treating ${label}. Thirty simulated minutes in three seconds.`,
   },
 
   transformation: {
@@ -252,7 +249,7 @@ export const hatsuStatusEn = {
     sameArea: () =>
       'The dial will not take another call from this area · move somewhere else first',
     noCalls: () => 'No calls left today · the handset has its allowance and that was it',
-    guideTitle: (a0: number) => `Love Dial 6700 · call ${a0}/6`,
+    guideTitle: (a0: number) => `Love Dial 6700 · call ${a0}/4`,
     reading: (a0: string, a1: string, a2: number) =>
       `Dialled ${a0} · the ideal partner is ${a1} (${a2}%) · that is all the handset will say`,
   },
@@ -280,10 +277,8 @@ export const hatsuStatusEn = {
 
   puppet: {
     needsControl: () => 'Black Voice needs a button or link for its antenna',
-    bothPlanted: () =>
-      'Both antennae are out · one of them answers the phone and the other is for you to look at',
-    planted: (a0: string) =>
-      `${a0} has an antenna in it · plant the second before giving any order`,
+    bothPlanted: () => 'Both antennae are in use. Select a marked target.',
+    planted: (label: string) => `Antenna planted on ${label}. Click again to issue an order.`,
     ordered: (a0: string, a1: string | null) =>
       `The order went into ${a0}${a1 ? `, not into ${a1}` : ''}`,
   },
@@ -382,10 +377,8 @@ export const hatsuStatusEn = {
       `Rotation ${a0} · ×${a0} in the fist · hit something else to let it go`,
     tooFew: (a0: number, a1: string) =>
       `×${a0} into ${a1} and it is still standing · not enough rotations, and now the arm is empty`,
-    landed: (a0: boolean, a1: number, a2: string, a3: number) =>
-      a0
-        ? `×${a1} was far more than ${a2} needed · ${a3} bystander${a3 === 1 ? '' : 's'} went with it`
-        : `×${a1} · ${a2} destroyed, and nothing else was`,
+    landed: (_a: boolean, power: number, label: string, _b: number) =>
+      `Hit ${label} after ${power} rotation(s).`,
   },
 
   predator: {
@@ -568,8 +561,7 @@ export const hatsuStatusEn = {
   'coin-growth': {
     awakened: (a0: string) =>
       `${a0} has held the same coin long enough to be awakened by it · what was dormant in it is open`,
-    kept: (a0: string, a1: number) =>
-      `${a0} kept the coin another ten days · value ${a1}, and it keeps climbing while nobody moves it`,
+    kept: (a0: string, a1: number) => `${a0} keeps the coin · observed value after ten days, ${a1}`,
     transferred: (a0: unknown, a1: string, a2: string) =>
       a0
         ? `The coin was given to ${a2} · its back changed, its value fell to 1, and ${a1} kept none of it`

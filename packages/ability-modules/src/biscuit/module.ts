@@ -1,5 +1,8 @@
 import {
   asserted,
+  condition,
+  effectAttribute,
+  declaredFlag,
   auraModifier,
   buildManifest,
   canUseNen,
@@ -16,6 +19,20 @@ import {
   shown,
   spawnNenEntity,
 } from '@black-whale/ability-sdk'
+
+const cookieReady = [
+  effectIsLive('effectId', 'Cookie est invoquée'),
+  condition('masseuse', 'Le soin est assuré par Cookie', (ctx) =>
+    effectAttribute(ctx, 'mode') === 'COOKIE' ? 'MET' : 'UNMET',
+  ),
+]
+const session = [
+  ...cookieReady,
+  declaredFlag('uninterrupted', true, 'Séance continue'),
+  condition('duration', 'Trente minutes de massage', (ctx) =>
+    (numberParam(ctx, 'elapsedMinutes') ?? 0) >= TREATMENT_MINUTES ? 'MET' : 'UNMET',
+  ),
+]
 
 /** Canon: half an hour of treatment is worth eight hours of sleep. */
 const TREATMENT_MINUTES = 30
@@ -37,7 +54,7 @@ export const magicalEstheticianCookie = defineAbility({
   site: {
     kind: 'restoration',
     instruction:
-      'Click a tired section to restore it while Cookie resets chapter filters, map depth and event progress to a rested baseline.',
+      'Select a section and keep Cookie active for three seconds to simulate a thirty-minute massage.',
     rule: 'Cookie relieves exhaustion and compresses hours of rest into a short treatment.',
     cost: 'One treatment at a time',
     color: '#f3b6d2',
@@ -62,11 +79,26 @@ export const magicalEstheticianCookie = defineAbility({
       label: 'Invoquer Cookie',
       evidence: shown({
         kind: 'chapter',
-        chapter: 149,
-        label: 'ch. 149 — Cookie invoquée pour le soin',
+        chapter: 171,
+        label: 'ch. 171 — Cookie invoquée pour le soin',
       }),
+      conditions: [
+        condition('single-cookie', 'Une seule masseuse à la fois', (ctx) =>
+          Object.values(ctx.worldState?.effects ?? {}).some(
+            (e) =>
+              e.abilityId === ctx.abilityId &&
+              e.source.id === ctx.actorId &&
+              e.attributes.mode === 'COOKIE' &&
+              e.state !== 'ENDED',
+          )
+            ? 'UNMET'
+            : 'MET',
+        ),
+      ],
       effects: [
+        auraModifier({ mode: 'COOKIE' }),
         spawnNenEntity({
+          reuseExisting: true,
           id: (ctx) => `cookie-${ctx.actorId}`,
           kind: 'NEN_ENTITY',
           label: 'Cookie',
@@ -77,12 +109,18 @@ export const magicalEstheticianCookie = defineAbility({
 
     'treat-self': {
       label: 'Se faire masser',
-      evidence: shown({
-        kind: 'chapter',
-        chapter: 149,
-        label: 'ch. 149 — Biscuit se soigne elle-même',
+      evidence: asserted({
+        kind: 'other',
+        label: 'Soin personnel adapté du massage du chapitre 201',
       }),
+      conditions: [
+        ...session,
+        condition('self', 'Le soin personnel ne vise pas un tiers', (ctx) =>
+          ctx.targets.every((id) => id === ctx.actorId) ? 'MET' : 'UNMET',
+        ),
+      ],
       effects: [
+        setEffectState({ state: 'ENDED', attributes: { sessionCompleted: true } }),
         auraModifier({
           mode: 'RECOVERY',
           treatmentMinutes: TREATMENT_MINUTES,
@@ -95,7 +133,7 @@ export const magicalEstheticianCookie = defineAbility({
     dismiss: {
       label: 'Renvoyer Cookie',
       evidence: asserted({ kind: 'other', label: 'la masseuse se range comme elle est venue' }),
-      conditions: [effectIsLive('effectId', 'Cookie est invoquée')],
+      conditions: cookieReady,
       effects: [setEffectState({ state: 'ENDED' })],
     },
 
@@ -109,11 +147,12 @@ export const magicalEstheticianCookie = defineAbility({
       label: 'Masser',
       evidence: shown({
         kind: 'chapter',
-        chapter: 149,
-        label: 'ch. 149 — trente minutes de soin pour huit heures de sommeil',
+        chapter: 201,
+        label: 'ch. 201 — trente minutes de soin pour huit heures de sommeil',
       }),
-      conditions: [requiresTarget('Une personne est massée')],
+      conditions: [...session, requiresTarget('Une personne est massée')],
       effects: [
+        setEffectState({ state: 'ENDED', attributes: { sessionCompleted: true } }),
         auraModifier({
           mode: 'RECOVERY',
           treatmentMinutes: TREATMENT_MINUTES,
@@ -194,19 +233,24 @@ export const biscuitBodyTransformation = defineAbility({
       label: 'Révéler la forme réelle',
       evidence: shown({
         kind: 'chapter',
-        chapter: 154,
-        label: 'ch. 154 — la forme réelle, le temps d’un coup',
+        chapter: 177,
+        label: 'ch. 177 — la forme réelle, le temps d’un coup',
       }),
-      conditions: [effectIsLive('effectId', 'La forme juvénile est maintenue')],
+      conditions: [
+        effectIsLive('effectId', 'La forme juvénile est maintenue'),
+        condition('youth', 'Seule la forme réduite est levée', (ctx) =>
+          effectAttribute(ctx, 'inverted') === true ? 'MET' : 'UNMET',
+        ),
+      ],
       effects: [
         setEffectState({ state: 'ENDED', attributes: { revealedBy: 'choice' } }),
         effect({
           kind: 'AURA_MODIFIER',
           discriminator: 'true-form',
-          attributes: (ctx) => ({
+          attributes: {
             form: 'true',
-            strengthFactor: numberParam(ctx, 'strengthFactor') ?? 1,
-          }),
+            fullStrength: true,
+          },
         }),
       ],
     },
@@ -223,13 +267,13 @@ export const biscuitBodyTransformation = defineAbility({
         kind: 'other',
         label: 'la forme juvénile est un choix maintenu, pas une contrainte',
       }),
-      effects: [
-        effect({
-          kind: 'AURA_MODIFIER',
-          discriminator: 'true-form-sustained',
-          attributes: { form: 'true', sustained: true },
-        }),
+      conditions: [
+        effectIsLive('effectId', 'La forme réelle est révélée'),
+        condition('form', 'Forme réelle', (ctx) =>
+          effectAttribute(ctx, 'form') === 'true' ? 'MET' : 'UNMET',
+        ),
       ],
+      effects: [setEffectState({ state: 'ACTIVE', attributes: { sustained: true } })],
     },
   },
 

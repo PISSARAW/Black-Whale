@@ -29,6 +29,7 @@
     "test:phinks": "svelte-kit sync && node scripts/check-phinks.mjs",
     "clean": "rimraf .svelte-kit build",
     "test:coverage": "vitest run --coverage",
+    "test:nen-matrix": "NEN_UI=1 vitest run --pool=threads --no-cache --maxWorkers=1 --minWorkers=1 src/lib/nen/renderedFacts.test.ts src/lib/nen/tacticalMatrix.test.ts src/lib/infiltration/hudMatrix.test.ts src/lib/tour/commandMatrix.test.ts src/lib/arena/chainTargets.test.ts src/lib/arena/hatsu/production.test.ts src/lib/voyage/hatsu/bayCommands.test.ts",
     "test:nen-ui": "svelte-kit sync && node scripts/check-fighting-nen.mjs",
     "test:preparation-ui": "svelte-kit sync && node scripts/check-fighting-preparation.mjs"
   },

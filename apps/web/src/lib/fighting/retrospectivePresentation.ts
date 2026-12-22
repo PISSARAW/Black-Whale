@@ -18,7 +18,8 @@ export function phoneGuidance(state: FightState, side: FightSide, language: 'fr'
     language === 'fr' ? `${phone.calls} appel(s) utilisé(s).` : `${phone.calls} call(s) used.`
   const guidance = phone.guidance
   if (!guidance) return `${phone.number} · ${suffix}`
-  if (guidance.kind === 'located') return `${locatedGuidance(guidance, language)} ${suffix}`
+  if (guidance.kind === 'located')
+    return language === 'fr' ? `Cible à portée. ${suffix}` : `Target in range. ${suffix}`
   if (guidance.kind === 'nearby')
     return language === 'fr'
       ? `Cible dans la zone, position trop éloignée pour être précisée. ${suffix}`
@@ -26,12 +27,4 @@ export function phoneGuidance(state: FightState, side: FightSide, language: 'fr'
   return language === 'fr'
     ? `Aucun profil correspondant ici. ${suffix}`
     : `No matching profile here. ${suffix}`
-}
-
-function locatedGuidance(point: { x?: number; y?: number }, language: 'fr' | 'en'): string {
-  const x = point.x?.toFixed(1),
-    y = point.y?.toFixed(1)
-  return language === 'fr'
-    ? `Cible repérée · x ${x}, hauteur ${y}.`
-    : `Target located · x ${x}, height ${y}.`
 }

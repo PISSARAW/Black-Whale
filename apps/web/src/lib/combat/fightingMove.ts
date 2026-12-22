@@ -125,7 +125,7 @@ export function releaseBufferedMove(state: CombatState, side: CombatSide): Comba
   const hatsu = fightingHatsuAction(cleared, action)
   if (!hatsu) return prepareFightingMove(cleared, action, { buffer: false })
   if (hatsu.type === 'PREPARE_HATSU') return prepareHatsu(cleared, hatsu.side, hatsu.hatsuId)
-  const cast = castHatsu(cleared, hatsu)
+  const cast = castHatsu(cleared, hatsu, 'move')
   return cast === cleared ? cleared : reactEnvironment(cast, hatsu)
 }
 

@@ -285,3 +285,5 @@ export const abilityModules: NenAbilityModule[] = [
   risingSun,
   erigeron,
 ]
+
+export { readPoem } from './zodiacs/poem.js'

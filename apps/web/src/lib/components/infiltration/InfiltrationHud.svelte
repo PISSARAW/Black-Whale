@@ -2,6 +2,7 @@
   import { locale, t } from '$lib/i18n'
   import type { Space } from '$lib/tour/types'
   import type { InfiltrationAction, InfiltrationState } from '$lib/infiltration/state'
+  import { selectableWitnesses, currentAcquisition } from '$lib/infiltration/hatsuTargets'
   import { hatsuIntel, INFILTRATION_HATSU, planHatsu } from '$lib/infiltration/hatsu'
   import InfiltrationChoices from './InfiltrationChoices.svelte'
   import ModeCommand from '$lib/components/game/ModeCommand.svelte'
@@ -52,15 +53,28 @@
     !actionBlocked && (objectiveId === 'gain-trust' || objectiveId === 'assess-intelligence'),
   )
   const fr = $derived($locale === 'fr')
+  const steps = $derived(
+    game.hatsu.id === 'skill-hunter'
+      ? fr
+        ? [
+            'Observer le hibou',
+            'Interroger le garde',
+            'Écouter sa réponse',
+            'Poser sa paume sur le livre',
+          ]
+        : ['Observe the owl', 'Ask the guard', 'Hear the answer', 'Touch palm to book']
+      : fr
+        ? ['Drainer avec Steal Chain', 'Activer Emperor Time', 'Charger le prêt unique']
+        : ['Drain with Steal Chain', 'Activate Emperor Time', 'Load the one-use loan'],
+  )
+  const actionLabel = $derived(
+    game.social?.borrowSelection && !game.social.borrowed
+      ? steps[currentAcquisition(game)?.stage ?? 0]
+      : $t.infiltration.castHatsu,
+  )
   const ability = $derived(INFILTRATION_HATSU.find((candidate) => candidate.id === game.hatsu.id))
   const plan = $derived(planHatsu(game))
-  const targets = $derived(
-    ['secret-window', 'bloody-mary', 'body-and-soul', 'skill-hunter', 'stealth-dolphin'].includes(
-      game.hatsu.id,
-    )
-      ? game.witnesses.filter((witness) => witness.spaceId === game.player.spaceId)
-      : [],
-  )
+  const targets = $derived(selectableWitnesses(game))
   const intel = $derived(hatsuIntel(game))
   const borrowed = $derived(
     INFILTRATION_HATSU.find((candidate) => candidate.id === game.social?.borrowed?.abilityId),
@@ -252,7 +266,7 @@
       onclick={() => send({ type: 'DIVERT' })}
     />
     <ModeCommand
-      label={$t.infiltration.castHatsu}
+      label={actionLabel}
       shortcut="L H"
       keyLabel="L"
       disabled={!plan.available}

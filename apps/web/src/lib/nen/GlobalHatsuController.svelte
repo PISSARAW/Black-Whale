@@ -21,12 +21,12 @@
   import { localizeHatsu, localizeHatsuList } from '$lib/i18n/hatsu'
   import GlobalHatsuActiveDetails from './GlobalHatsuActiveDetails.svelte'
   import { page } from '$app/stores'
-  import { parsePathname } from '$lib/i18n'
+  import { nenSurface, surfaceHint } from './surface'
+  import NenPractice from './NenPractice.svelte'
 
   let query = ''
   let now = Date.now()
 
-  // Searching the visitor's own names, not the English ones behind them.
   $: readableIds = $page.data.playable?.hatsus ?? null
   $: if (browser) setReadableHatsus(readableIds)
   $: readableProfiles = HATSU_PROFILES.filter(
@@ -38,10 +38,9 @@
   )
   $: activeProfile = $activeHatsu ? localizeHatsu($activeHatsu, $locale) : null
   $: zetsuRemaining = Math.max(0, $forcedZetsuUntil - now)
-  $: onShip = parsePathname($page.url.pathname).path === '/ship'
+  let surface: ReturnType<typeof nenSurface>
+  $: surface = nenSurface($page.url.pathname)
 
-  // What the room in charge still admits. The dock does not know what that
-  // room is — it shows the sentence the room handed it and disables the rest.
   $: blockedIds = new Set(
     localizedProfiles.filter((profile) => hatsuIsBlocked(profile, $hatsuGate)).map(({ id }) => id),
   )
@@ -86,7 +85,7 @@
   })
 </script>
 
-<div class="hatsu-dock" class:on-ship={onShip} data-hatsu-ui>
+<div class="hatsu-dock" class:on-ship={surface === 'map'} data-hatsu-ui>
   {#if zetsuRemaining > 0}
     <section class="zetsu-card" aria-live="polite">
       <span class="zetsu-mark">絶</span>
@@ -112,8 +111,9 @@
         <!-- Still in hand, and still doing nothing: the room said so, and it
              is better said here than left for the visitor to work out. -->
         <span class="instruction" class:sealed={activeIsBlocked}>
-          {activeIsBlocked && $hatsuGate ? $hatsuGate.reason : activeProfile.instruction}
+          {activeIsBlocked && $hatsuGate ? $hatsuGate.reason : surfaceHint(surface, activeProfile, $locale === 'fr', !!$hatsuGate?.equip)}
         </span>
+        <NenPractice />
         <GlobalHatsuActiveDetails
           abilityId={activeProfile.id}
           name={activeProfile.name}
@@ -328,7 +328,7 @@
     font-size: 0.65rem;
     line-height: 1.25;
     text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
   }
   .release {
     flex: none;

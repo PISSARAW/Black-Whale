@@ -1,4 +1,7 @@
 import {
+  condition,
+  effectAttributeAtLeast,
+  effectAttribute,
   asserted,
   attributeCounter,
   auraModifier,
@@ -73,7 +76,18 @@ export const blinky = defineAbility({
         chapter: 76,
         label: 'ch. 76 — la matière non vivante aspirée',
       }),
-      conditions: [requiresTarget('Un objet est aspiré')],
+      conditions: [
+        requiresTarget('Un objet est aspiré'),
+        condition('inert', 'Matière inerte non créée par le Nen', (ctx) => {
+          const entity = ctx.worldState?.entities[ctx.targets[0] ?? '']
+          if (!entity) return 'UNKNOWN'
+          return entity.kind === 'OBJECT' &&
+            !entity.metadata?.living &&
+            !entity.metadata?.createdByNen
+            ? 'MET'
+            : 'UNMET'
+        }),
+      ],
       effects: [
         effect({
           kind: 'CONSTRAINT',
@@ -101,12 +115,13 @@ export const blinky = defineAbility({
     },
 
     'medical-use': {
+      allowedTargets: ['CHARACTER', 'BODY'],
       label: 'Aspirer un fluide sur un blessé',
       // The one canon exception in spirit: what is drawn out is not the person.
       evidence: shown({
         kind: 'chapter',
-        chapter: 316,
-        label: 'ch. 316 — le sang retiré à un blessé',
+        chapter: 228,
+        label: 'ch. 228 — le sang retiré à un blessé',
       }),
       conditions: [requiresTarget('Un blessé est traité')],
       effects: [effect({ kind: 'CUSTOM', discriminator: 'medical-suction' })],
@@ -129,7 +144,18 @@ export const blinky = defineAbility({
         chapter: 76,
         label: 'ch. 76 — ce qui a été aspiré ressort par sa seule main',
       }),
-      conditions: [effectIsLive('effectId', 'Quelque chose est stocké')],
+      conditions: [
+        effectIsLive('effectId', 'Quelque chose est stocké'),
+        condition('last-absorbed', 'Seule la dernière aspiration peut ressortir', (ctx) => {
+          const last = Object.values(ctx.worldState?.effects ?? {})
+            .filter(
+              (e) =>
+                e.source.id === ctx.actorId && e.abilityId === 'blinky' && e.attributes.containedIn,
+            )
+            .sort((a, b) => b.startedAt.ordinal - a.startedAt.ordinal)[0]
+          return last && last.id === ctx.parameters?.effectId ? 'MET' : 'UNMET'
+        }),
+      ],
       effects: [setEffectState({ state: 'ENDED' })],
     },
   },
@@ -191,6 +217,7 @@ export const doubleMachineGun = defineAbility({
     'hold-the-fire': {
       label: 'Interrompre le barrage',
       evidence: asserted({ kind: 'other', label: 'le tir s’arrête quand il cesse de projeter' }),
+      conditions: [effectIsLive()],
       effects: [setEffectState({ state: 'ENDED', attributes: { reason: 'ceasefire' } })],
     },
 
@@ -200,8 +227,8 @@ export const doubleMachineGun = defineAbility({
         'La puissance vient de la restriction : sans les phalanges sectionnées, il n’y a pas de capacité',
       evidence: shown({
         kind: 'chapter',
-        chapter: 353,
-        label: 'ch. 353 — la restriction volontaire est la capacité',
+        chapter: 76,
+        label: 'ch. 76 — la restriction volontaire est la capacité',
       }),
     },
 
@@ -209,8 +236,8 @@ export const doubleMachineGun = defineAbility({
       label: 'Balayer une zone',
       evidence: shown({
         kind: 'chapter',
-        chapter: 353,
-        label: 'ch. 353 — le barrage couvre tout un secteur',
+        chapter: 76,
+        label: 'ch. 76 — le barrage couvre tout un secteur',
       }),
       conditions: [requiresParameter('locationId', 'Une zone est balayée')],
       effects: [auraModifier({ mode: 'BARRAGE', scope: 'zone' })],
@@ -220,8 +247,8 @@ export const doubleMachineGun = defineAbility({
       label: 'Ouvrir le feu',
       evidence: shown({
         kind: 'chapter',
-        chapter: 353,
-        label: 'ch. 353 — le barrage qui fauche les soldats',
+        chapter: 76,
+        label: 'ch. 76 — le barrage qui fauche les soldats',
       }),
       conditions: [requiresTarget('Une cible est visée')],
       effects: [
@@ -255,6 +282,20 @@ export const doubleMachineGun = defineAbility({
  * to calibrate in canon, which is exactly why the number is stored rather than
  * assumed.
  */
+const releasePunch = {
+  conditions: [
+    requiresTarget('Une cible est frappée'),
+    effectIsLive('effectId', 'Le bras est armé'),
+    effectAttributeAtLeast({ key: 'charge', threshold: 1, label: 'Au moins une rotation' }),
+  ],
+  effects: [
+    constraint({
+      rules: ['Toute la charge accumulée part dans un seul coup.'],
+      attributes: (ctx) => ({ rotations: effectAttribute(ctx, 'charge') }),
+    }),
+    setEffectState({ state: 'ENDED', attributes: { released: true } }),
+  ],
+}
 export const ripperCyclotron = defineAbility({
   id: 'ripper-cyclotron',
   name: 'Ripper Cyclotron',
@@ -264,7 +305,7 @@ export const ripperCyclotron = defineAbility({
   site: {
     kind: 'windup',
     instruction:
-      'Wind the arm on one target, then punch a different one; under four rotations does nothing and over seven takes the bystanders too.',
+      'Wind up on one element, then hit another. Each rotation increases the impact of the next punch.',
     rule: 'Every full arm rotation increases the aura concentrated in the next punch.',
     cost: 'Visible wind-up time',
     color: '#f2c34f',
@@ -288,20 +329,40 @@ export const ripperCyclotron = defineAbility({
       label: 'Armer le bras',
       evidence: shown({
         kind: 'chapter',
-        chapter: 92,
-        label: 'ch. 92 — le bras armé par la rotation',
+        chapter: 226,
+        label: 'ch. 226 — le bras armé par la rotation',
       }),
-      effects: [auraModifier({ charge: 0, rotationDirection: 'clockwise' })],
+      conditions: [
+        condition('free-arm', 'Une seule charge à la fois', (ctx) =>
+          Object.values(ctx.worldState?.effects ?? {}).some(
+            (e) =>
+              e.source.id === ctx.actorId &&
+              e.abilityId === ctx.abilityId &&
+              e.state === 'ACTIVE' &&
+              e.kind === 'AURA_MODIFIER',
+          )
+            ? 'UNMET'
+            : 'MET',
+        ),
+      ],
+      effects: [auraModifier({ charge: 0, arm: 'right' })],
     },
 
     rotate: {
       label: 'Tourner',
       evidence: shown({
         kind: 'chapter',
-        chapter: 92,
-        label: 'ch. 92 — la charge monte tour après tour',
+        chapter: 226,
+        label: 'ch. 226 — la charge monte tour après tour',
       }),
-      conditions: [effectIsLive('effectId', 'Le bras est armé')],
+      conditions: [
+        effectIsLive('effectId', 'Le bras est armé'),
+        condition('rotations', 'Tours complets du bras droit', (ctx) => {
+          if (typeof effectAttribute(ctx, 'charge') !== 'number') return 'UNMET'
+          const n = ctx.parameters?.rotations ?? 1
+          return typeof n === 'number' && Number.isInteger(n) && n > 0 ? 'MET' : 'UNMET'
+        }),
+      ],
       effects: [
         attributeCounter({
           increments: (ctx) => ({ charge: numberParam(ctx, 'rotations') ?? 1 }),
@@ -311,30 +372,23 @@ export const ripperCyclotron = defineAbility({
     },
 
     'release-early': {
-      label: 'Relâcher avant d’être calibré',
-      refusal: 'La charge est difficile à calibrer : relâchée trop tôt, elle part de travers',
-      evidence: shown({
+      label: 'Frapper après une charge courte',
+      evidence: asserted({
         kind: 'chapter',
-        chapter: 92,
-        label: 'ch. 92 — la calibration est le point faible du hatsu',
+        chapter: 226,
+        label: 'ch. 226 — moins de tours auraient suffi',
       }),
+      ...releasePunch,
     },
 
     strike: {
       label: 'Frapper',
       evidence: shown({
         kind: 'chapter',
-        chapter: 92,
-        label: 'ch. 92 — toute la charge dans un seul coup',
+        chapter: 226,
+        label: 'ch. 226 — toute la charge dans un seul coup',
       }),
-      conditions: [
-        requiresTarget('Une cible est frappée'),
-        effectIsLive('effectId', 'Le bras est armé'),
-      ],
-      effects: [
-        constraint({ rules: ['Toute la charge accumulée part dans un seul coup.'] }),
-        setEffectState({ state: 'ENDED', attributes: { released: true } }),
-      ],
+      ...releasePunch,
     },
   },
 

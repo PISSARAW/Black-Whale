@@ -1,4 +1,8 @@
 import {
+  condition,
+  positiveAmount,
+  requiresParameter,
+  effectIsLive,
   asserted,
   buildManifest,
   canUseNen,
@@ -58,6 +62,16 @@ export const moonlightAct = defineAbility({
         requiresTarget('Un cocontractant est présent'),
         // Consent is the ability: without it there is no contract at all.
         declaredFlag('consented', true, 'Le cocontractant accepte librement'),
+        positiveAmount('durationDays', 'Durée convenue'),
+        requiresParameter('reward', 'Récompense convenue'),
+        requiresParameter('penalty', 'Pénalité convenue'),
+        condition('terms', 'Clauses explicites entre deux personnes distinctes', (ctx) =>
+          ctx.targets.length === 1 &&
+          ctx.targets[0] !== ctx.actorId &&
+          listParam(ctx, 'terms').some((t) => t.trim())
+            ? 'MET'
+            : 'UNMET',
+        ),
       ],
       effects: [
         (ctx) =>
@@ -101,6 +115,7 @@ export const moonlightAct = defineAbility({
         chapter: 401,
         label: 'ch. 401 — la récompense suit l’exécution',
       }),
+      conditions: [effectIsLive('effectId', 'Contrat en vigueur')],
       effects: [setEffectState({ state: 'ENDED', attributes: { outcome: 'fulfilled' } })],
     },
 
@@ -130,7 +145,8 @@ export const moonlightAct = defineAbility({
         chapter: 401,
         label: 'ch. 401 — la pénalité inscrite s’applique',
       }),
-      effects: [setEffectState({ state: 'TRIGGERED', attributes: { outcome: 'breached' } })],
+      conditions: [effectIsLive('effectId', 'Contrat en vigueur')],
+      effects: [setEffectState({ state: 'ENDED', attributes: { outcome: 'breached' } })],
       hint: 'Applique la pénalité inscrite au contrat',
     },
   },

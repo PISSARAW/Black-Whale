@@ -1,5 +1,6 @@
 import {
-  bodyState,
+  condition,
+  bodyStateOf,
   buildManifest,
   canUseNen,
   curse,
@@ -37,13 +38,13 @@ export const beyondSacrificialCurse = defineAbility({
     kind: 'curse',
     instruction:
       'Choose the distant victim; the sacrifice among its own is chosen with it and hidden, so use Gyo to find the mark before spending it.',
-    rule: 'The dormant mark awakens its carrier from birth and kills the preselected target only when that sacrifice dies.',
+    rule: 'Longhi suspects the death of a marked child triggers a curse against a designated target. The precise outcome is unknown.',
     cost: 'Prepared child sacrifice · death · post-mortem Nen',
     color: '#9d65d0',
     action: 'Mark the intended victim',
   },
 
-  conditions: [canUseNen()],
+  conditions: [canUseNen({ automaticTrigger: 'trigger' })],
 
   targets: [person()],
 
@@ -71,7 +72,7 @@ export const beyondSacrificialCurse = defineAbility({
                 rules: [
                   'La marque de naissance n’est visible qu’en Gyo.',
                   'Le porteur est éveillé au Nen dès la naissance.',
-                  'La mort du sacrifice tue la cible désignée, malgré son gardien et à grande distance.',
+                  'La mort du porteur est le déclencheur supposé. Le résultat sur une cible protégée reste incertain.',
                 ],
                 attributes: (ctx) => ({
                   // Sealed until the reveal: the target is part of the mystery.
@@ -91,31 +92,29 @@ export const beyondSacrificialCurse = defineAbility({
       label: 'Déclencher le sacrifice',
       evidence: shown({
         kind: 'chapter',
-        chapter: 415,
-        label: 'ch. 415, scène avant le voyage — la mort emporte la cible désignée',
+        chapter: 401,
+        label: 'ch. 401 — hypothèse de Longhi sur le sacrifice',
       }),
       conditions: [
-        effectIsLive('effectId', 'La marque est encore en place'),
-        requiresParameter('curseTargetId', 'La cible désignée est connue'),
+        effectIsLive('effectId', 'La marque est en place'),
+        condition('sacrifice', 'Le porteur marqué est mort', (ctx) => {
+          const mark = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+          const child = mark?.targets[0]?.id
+          if (!child || mark?.state !== 'DORMANT') return 'UNMET'
+          return bodyStateOf(ctx, child) === 'DEAD' ? 'MET' : 'UNMET'
+        }),
       ],
       effects: [
-        setEffectState({ state: 'TRIGGERED', attributes: { firedAt: 'sacrifice-death' } }),
-        bodyState({ bodyId: (ctx) => param(ctx, 'curseTargetId'), state: 'DEAD' }),
+        setEffectState({
+          state: 'TRIGGERED',
+          attributes: { firedAt: 'sacrifice-death', outcome: 'unrevealed' },
+        }),
       ],
-      hint: 'La mort du porteur tue la cible, quel que soit son gardien',
     },
 
     'kill-at-any-distance': {
-      label: 'Frapper à l’autre bout du monde',
-      // The reason Furykov calls it the strongest curse ever observed: neither
-      // distance nor a guardian beast changes the outcome.
-      evidence: shown({
-        kind: 'chapter',
-        chapter: 415,
-        label: 'ch. 415, scène avant le voyage — distance et gardien sont ignorés',
-      }),
-      effects: [setEffectState({ state: 'TRIGGERED', attributes: { ignoresDistance: true } })],
-      cost: { label: 'La vie du sacrifice', unit: 'vie' },
+      label: 'Supposer une mort certaine à distance',
+      refusal: 'La portée et le résultat exact ne sont pas établis.',
     },
 
     'see-the-mark-without-gyo': {

@@ -303,6 +303,7 @@ export type TourReport =
   | { kind: 'returned'; spaceId: string }
   | { kind: 'body-disturbed'; spaceId: string }
   | { kind: 'reshaped'; metres: number }
+  | { kind: 'massage'; interrupted: boolean }
   | { kind: 'rested'; hours: number }
   | { kind: 'mended'; spaceId: string | null; solids: number; healed?: number; solidId?: string }
   | { kind: 'dance-played'; bars: number }

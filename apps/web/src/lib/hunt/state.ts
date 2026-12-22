@@ -53,7 +53,7 @@ import { DEFAULT_HUNT_HATSU, initialHatsu, type HuntHatsuId, type HuntHatsuState
 import type { ArenaHandoffResult } from '../arena/bridge'
 import { accountAction } from './auraSpend'
 import { resolveArenaDuel } from './arenaOutcome'
-import { useHatsu } from './useHatsu'
+import { canUseHuntAbility, useHatsu } from './useHatsu'
 import { prepareDiversion } from './royalCrossing'
 export { resolveArenaDuel } from './arenaOutcome'
 
@@ -327,6 +327,10 @@ function changeNen(state: HuntState): HuntState {
   return {
     ...state,
     player: { ...state.player, nen },
+    hatsu:
+      nen !== 'zetsu' && state.hatsu.id === 'parallel-future'
+        ? { ...state.hatsu, window: 0, forecastSpaceId: null, forecastAt: undefined }
+        : state.hatsu,
     advancedNen:
       nen === 'zetsu'
         ? { ...state.advancedNen, ren: false, gyo: false, shuItem: null }
@@ -339,11 +343,17 @@ function changeNen(state: HuntState): HuntState {
   }
 }
 
+export function canLayEntrave(state: HuntState) {
+  return (
+    state.hatsu.id === 'bungee-gum' &&
+    !!state.player.spaceId &&
+    canUseHuntAbility(state) &&
+    state.ledger.pool.available >= entraveCost(state)
+  )
+}
+
 function lay(state: HuntState): HuntState {
-  // Bungee Gum requires usable Nen and a surface. The current room's attested
-  // floor is that surface; Zetsu makes the first condition false.
-  if (state.hatsu.id !== 'bungee-gum' || !state.player.spaceId || state.player.nen === 'zetsu')
-    return state
+  if (!state.player.spaceId || !canLayEntrave(state)) return state
   const cost = entraveCost(state)
   const { ledger, placed } = placeAura(state.ledger, {
     id: `entrave-${state.nextId}`,

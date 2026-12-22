@@ -61,10 +61,8 @@ const COMMAND_RESOLVERS: Record<string, CommandResolver> = {
   'witness-murder': (state) => {
     const { game, progress } = state
     const eligibleVerdict = game.verdict === 'infected' || game.verdict === 'forced'
-    return game.phase === 'over' &&
-      !game.proxied &&
-      game.kissed &&
-      eligibleVerdict &&
+    return !game.proxied &&
+      (game.phase !== 'over' || (game.kissed && eligibleVerdict)) &&
       !progress.witnessedMurder
       ? { kind: 'witness-murder' }
       : null

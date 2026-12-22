@@ -217,7 +217,7 @@ export const INTERACTION_MANIFESTS: AbilityInteractionManifest[] = [
       requiredState: ['isConscious', 'canUseNen'],
     },
     inputMode: 'TARGET_SELECTION',
-    allowedTargets: ['LOCATION', 'EVENT'],
+    allowedTargets: ['LOCATION', 'EVENT', 'CHARACTER'],
     overlays: ['CONTROL_LINK', 'RANGE'],
     perspectiveTransition: {
       canChangeBody: false,
@@ -303,7 +303,7 @@ export const INTERACTION_MANIFESTS: AbilityInteractionManifest[] = [
       requiredState: ['isConscious', 'canUseNen'],
     },
     inputMode: 'TARGET_SELECTION',
-    allowedTargets: ['LOCATION'],
+    allowedTargets: ['LOCATION', 'CHARACTER'],
     overlays: ['TRAJECTORY', 'RANGE'],
     perspectiveTransition: {
       canChangeBody: false,

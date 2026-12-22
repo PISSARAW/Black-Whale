@@ -78,13 +78,15 @@ describe('Free targeting in the launch bay', () => {
     expect(game.targets).toEqual(targets)
   })
 
-  it('Air Blow can target the crew at any time and the real interlock controls launch', () => {
+  it('Air Blow signals the crew without opening a Nen lock', () => {
     const game = start('air-blow')
     expect(game.cast('crew')).toBe(false)
     hit(game, 'winch')
-    expect(game.world.systems.nenLock).toBe(1)
+    expect(game.world.systems.signal).toBe(0)
+    const lock = game.world.systems.nenLock
     hit(game, 'lock')
-    expect(game.world.systems.nenLock).toBe(0)
+    expect(game.world.systems.signal).toBe(1)
+    expect(game.world.systems.nenLock).toBe(lock)
     expect(game.world.boat.height).toBe(2.6)
     hit(game, 'crew')
     advance(game, 2.2)

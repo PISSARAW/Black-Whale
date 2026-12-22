@@ -1,5 +1,11 @@
 import {
   asserted,
+  condition,
+  hypothesis,
+  positiveAmount,
+  effectAttribute,
+  declaredFlag,
+  effectIsLive,
   buildManifest,
   canUseNen,
   constraint,
@@ -13,6 +19,14 @@ import {
   shown,
   spawnNenEntity,
 } from '@black-whale/ability-sdk'
+
+const staffReady = [
+  effectIsLive('effectId', 'Le bâton est matérialisé'),
+  condition('staff', 'Le bâton est tenu', (ctx) =>
+    effectAttribute(ctx, 'staff') === true ? 'MET' : 'UNMET',
+  ),
+  positiveAmount('lengthMeters', 'Longueur positive'),
+]
 
 /**
  * Priest's staff — Saiyu
@@ -46,9 +60,11 @@ export const saiyuPriestStaff = defineAbility({
   actions: {
     conjure: {
       label: 'Matérialiser le bâton',
-      evidence: shown({ kind: 'chapter', chapter: 349, label: 'ch. 349 — le bâton matérialisé' }),
+      evidence: shown({ kind: 'chapter', chapter: 321, label: 'ch. 321 — le bâton matérialisé' }),
       effects: [
+        effect({ kind: 'AURA_MODIFIER', attributes: { staff: true } }),
         spawnNenEntity({
+          reuseExisting: true,
           id: (ctx) => `saiyu-staff-${ctx.actorId}`,
           kind: 'CONSTRUCT',
           label: 'Bâton du prêtre',
@@ -61,10 +77,15 @@ export const saiyuPriestStaff = defineAbility({
       label: 'Allonger le bâton',
       evidence: shown({
         kind: 'chapter',
-        chapter: 349,
-        label: 'ch. 349 — la longueur est ce qui se règle',
+        chapter: 321,
+        label: 'ch. 321 — la longueur est ce qui se règle',
       }),
+      conditions: staffReady,
       effects: [
+        setEffectState({
+          state: 'ACTIVE',
+          attributes: (ctx) => ({ lengthMeters: numberParam(ctx, 'lengthMeters') }),
+        }),
         constraint({
           rules: ['La longueur du bâton se règle à volonté.'],
           attributes: (ctx) => ({ lengthMeters: numberParam(ctx, 'lengthMeters') }),
@@ -76,10 +97,10 @@ export const saiyuPriestStaff = defineAbility({
       label: 'Retenir un allié',
       evidence: shown({
         kind: 'chapter',
-        chapter: 349,
-        label: 'ch. 349 — le bâton retient sans blesser',
+        chapter: 321,
+        label: 'ch. 321 — le bâton retient sans blesser',
       }),
-      conditions: [requiresTarget('Un allié est retenu')],
+      conditions: [...staffReady, requiresTarget('Un allié est retenu')],
       effects: [
         constraint({
           rules: ['Le bâton immobilise sans blesser.'],
@@ -90,16 +111,12 @@ export const saiyuPriestStaff = defineAbility({
 
     strike: {
       label: 'Frapper à distance',
-      evidence: shown({
-        kind: 'chapter',
-        chapter: 349,
-        label: 'ch. 349 — le bâton s’allonge jusqu’à la cible',
-      }),
-      conditions: [requiresTarget('Un adversaire est frappé')],
+      evidence: hypothesis('Le chapitre 321 montre une retenue, sans établir de frappe létale.'),
+      conditions: [...staffReady, requiresTarget('Un adversaire est frappé')],
       effects: [
         constraint({
           rules: ['Le bâton s’allonge pour atteindre une cible éloignée.'],
-          attributes: (ctx) => ({ lengthMeters: numberParam(ctx, 'lengthMeters'), lethal: true }),
+          attributes: (ctx) => ({ lengthMeters: numberParam(ctx, 'lengthMeters') }),
         }),
       ],
     },
@@ -162,6 +179,7 @@ export const saiyuThreeMonkeys = defineAbility({
           kind: 'other',
           label: 'ce que les singes retirent, ils peuvent le rendre',
         }),
+        conditions: [effectIsLive()],
         effects: [setEffectState({ state: 'ENDED' })],
       },
     ],
@@ -188,10 +206,14 @@ export const saiyuThreeMonkeys = defineAbility({
           chapter: 349,
           label: 'ch. 349 — les trois singes coupent chacun leur canal',
         }),
-        conditions: [requiresTarget('Une cible est visée')],
+        conditions: [
+          requiresTarget('Une cible est visée'),
+          declaredFlag('hit', true, 'La frappe du singe a touché'),
+        ],
         effects: [
           spawnNenEntity({
-            id: `saiyu-${monkey.id}`,
+            reuseExisting: true,
+            id: (ctx) => `saiyu-${monkey.id}-${ctx.eventId}`,
             kind: 'NEN_ENTITY',
             label: monkey.label,
             metadata: { sense: monkey.sense },

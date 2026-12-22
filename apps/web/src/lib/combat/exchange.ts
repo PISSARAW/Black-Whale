@@ -214,7 +214,13 @@ export function strike(request: StrikeRequest): CombatState {
     impact: result.event.impact,
     walls: state.terrain.walls,
   })
-  const interrupted = connected ? { ...pushed, intent: null } : pushed
+  const interrupted = connected
+    ? {
+        ...pushed,
+        intent: null,
+        receivedDamage: (pushed.receivedDamage ?? 0) + Math.max(1, result.event.points),
+      }
+    : pushed
   const defender = recordArenaWound(interrupted, request.moveId, result.event.impact)
   const outcome = outcomeOf(side, scored, defender)
   return ringOut({

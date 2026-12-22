@@ -1,4 +1,8 @@
 import {
+  effectAttribute,
+  effectAttributeAtLeast,
+  condition,
+  positiveAmount,
   attributeCounter,
   bodyState,
   buildManifest,
@@ -56,8 +60,8 @@ export const yomotsuHegui = defineAbility({
       label: 'Commencer la préparation',
       evidence: shown({
         kind: 'chapter',
-        chapter: 394,
-        label: 'ch. 394 — des mois de préparation rituelle',
+        chapter: 389,
+        label: 'ch. 389 — des mois de préparation rituelle',
       }),
       gyo: 'le rituel en cours, que seule la vue omnisciente suivait jusque-là',
       conditions: [requiresParameter('curseTargetId', 'Une cible est désignée')],
@@ -86,10 +90,13 @@ export const yomotsuHegui = defineAbility({
       label: 'Poursuivre le rituel',
       evidence: shown({
         kind: 'chapter',
-        chapter: 394,
-        label: 'ch. 394 — la haine mûrit avec les jours',
+        chapter: 389,
+        label: 'ch. 389 — la haine mûrit avec les jours',
       }),
-      conditions: [effectIsLive('effectId', 'Une préparation est en cours')],
+      conditions: [
+        effectIsLive('effectId', 'Une préparation est en cours'),
+        positiveAmount('days', 'Jours de préparation'),
+      ],
       effects: [
         attributeCounter({
           increments: (ctx) => ({ preparationDays: numberParam(ctx, 'days') ?? 1 }),
@@ -107,9 +114,19 @@ export const yomotsuHegui = defineAbility({
       conditions: [
         effectIsLive('effectId', 'Une préparation est en cours'),
         declaredFlag('ritualCompleted', true, 'Objet brûlé, cendres bues, poignard prêt'),
+        effectAttributeAtLeast({
+          key: 'preparationDays',
+          threshold: 1,
+          label: 'Une préparation a bien précédé le rituel',
+        }),
+        condition('own-sacrifice', 'Le sacrifice concerne le porteur du rituel', (ctx) =>
+          ctx.worldState?.entities[param(ctx, 'bodyId') ?? '']?.originalCharacterId === ctx.actorId
+            ? 'MET'
+            : 'UNMET',
+        ),
       ],
       effects: [
-        setEffectState({ state: 'TRIGGERED' }),
+        setEffectState({ state: 'ENDED' }),
         // The suicide is the activation, not a side effect.
         bodyState({ bodyId: (ctx) => param(ctx, 'bodyId') ?? ctx.actorId, state: 'DEAD' }),
         postMortem(
@@ -121,11 +138,11 @@ export const yomotsuHegui = defineAbility({
               'La force dépend de la proximité, du contact visuel, de la préparation et de la résolution.',
             ],
             attributes: (ctx) => ({
-              curseTargetId: param(ctx, 'curseTargetId'),
+              curseTargetId: effectAttribute(ctx, 'curseTargetId'),
               strengthFactors: {
                 proximity: numberParam(ctx, 'proximity'),
                 eyeContact: ctx.parameters?.['eyeContact'] === true,
-                preparationDays: numberParam(ctx, 'preparationDays'),
+                preparationDays: effectAttribute(ctx, 'preparationDays'),
                 resolve: numberParam(ctx, 'resolve'),
               },
             }),
@@ -143,11 +160,17 @@ export const yomotsuHegui = defineAbility({
         chapter: 416,
         label: 'ch. 416 — proximité et contact visuel renforcent la malédiction',
       }),
+      conditions: [
+        effectIsLive(),
+        condition('distance', 'Distance positive ou nulle', (ctx) =>
+          (numberParam(ctx, 'proximityMeters') ?? -1) >= 0 ? 'MET' : 'UNMET',
+        ),
+      ],
       effects: [
         attributeCounter({
           attributes: (ctx) => ({
             proximityMeters: numberParam(ctx, 'proximityMeters'),
-            eyeContact: true,
+            eyeContact: ctx.parameters?.eyeContact === true,
           }),
         }),
       ],
@@ -158,8 +181,8 @@ export const yomotsuHegui = defineAbility({
       refusal: 'Le suicide est l’activation : sans lui, la malédiction ne part pas',
       evidence: shown({
         kind: 'chapter',
-        chapter: 394,
-        label: 'ch. 394 — le rituel se conclut au poignard',
+        chapter: 389,
+        label: 'ch. 389 — le rituel se conclut au poignard',
       }),
     },
 

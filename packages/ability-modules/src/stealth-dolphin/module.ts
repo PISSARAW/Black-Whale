@@ -1,4 +1,7 @@
 import {
+  type ConditionFn,
+  type EffectBuilder,
+  condition,
   abilityGrant,
   asserted,
   abilityRevoke,
@@ -21,12 +24,57 @@ import {
 } from '@black-whale/ability-sdk'
 
 /**
- * Stealth Dolphin — Kurapika, ring finger (loan)
+ * Stealth Dolphin — Kurapika, index finger (loan)
  *
  * Lending a stolen ability to somebody who cannot use Nen. The loan is what
  * turns Oito into a Nen user in the world state: the grant opens her aura nodes,
  * and using the ability consumes the loan back.
  */
+const loaded = condition(
+  'loaded',
+  'Emperor Time est actif et l’index détient cette capacité',
+  (ctx) => {
+    const effects = Object.values(ctx.worldState?.effects ?? {}).filter(
+      (e) => e.source.id === ctx.actorId && e.state === 'ACTIVE',
+    )
+    const id = param(ctx, 'targetAbilityId')
+    if (!id || !ctx.worldState) return 'UNKNOWN'
+    if (!effects.some((e) => e.abilityId === 'emperor-time')) return 'UNMET'
+    if (effects.some((e) => e.abilityId === 'stealth-dolphin' && e.attributes.loan)) return 'UNMET'
+    if (!ctx.worldState.abilitiesByOwner[ctx.actorId]?.includes(id)) return 'UNMET'
+    return effects.some((e) => e.abilityId === 'steal-chain' && e.attributes.storedAbilityId === id)
+      ? 'MET'
+      : 'UNMET'
+  },
+)
+
+const loan = {
+  conditions: [
+    loaded,
+    requiresTarget('Un emprunteur est désigné'),
+    requiresParameter('targetAbilityId', 'La capacité prêtée est identifiée'),
+  ],
+  effects: [
+    abilityRevoke({ ownerId: (ctx) => ctx.actorId, reason: 'loan' }),
+    abilityGrant({ ownerId: (ctx) => targetRefs(ctx)[0]?.id }),
+    effect({
+      kind: 'ABILITY_GRANT',
+      discriminator: 'loan',
+      attributes: (ctx) => ({
+        loan: true,
+        storedAbilityId: param(ctx, 'targetAbilityId'),
+        borrowerId: targetRefs(ctx)[0]?.id,
+        uses: 1,
+      }),
+    }),
+  ],
+  cost: { label: 'Un doigt immobilisé pendant le prêt', amount: 1, unit: 'doigt' },
+} satisfies {
+  conditions: ConditionFn[]
+  effects: EffectBuilder[]
+  cost: { label: string; amount: number; unit: string }
+}
+
 export const stealthDolphin = defineAbility({
   id: 'stealth-dolphin',
   name: 'Stealth Dolphin',
@@ -66,7 +114,7 @@ export const stealthDolphin = defineAbility({
         chapter: 369,
         label: 'ch. 369 — le dauphin détaille Little Eye à Oito',
       }),
-      conditions: [requiresParameter('targetAbilityId', 'Une capacité volée est chargée')],
+      conditions: [loaded, requiresParameter('targetAbilityId', 'Une capacité volée est chargée')],
       effects: [
         knowledgeGrant({
           factId: (ctx) => `mechanics:${param(ctx, 'targetAbilityId') ?? 'ability'}`,
@@ -79,30 +127,10 @@ export const stealthDolphin = defineAbility({
       label: 'Prêter la capacité',
       evidence: shown({
         kind: 'chapter',
-        chapter: 369,
-        label: 'ch. 369 — Little Eye prêté à Oito',
+        chapter: 364,
+        label: 'ch. 364 — Little Eye prêté à Oito',
       }),
-      conditions: [
-        requiresTarget('Un emprunteur est désigné'),
-        requiresParameter('targetAbilityId', 'La capacité prêtée est identifiée'),
-      ],
-      effects: [
-        abilityGrant({ ownerId: (ctx) => targetRefs(ctx)[0]?.id }),
-        effect({
-          kind: 'ABILITY_GRANT',
-          discriminator: 'loan',
-          attributes: (ctx) => ({
-            loan: true,
-            storedAbilityId: param(ctx, 'targetAbilityId'),
-            borrowerId: targetRefs(ctx)[0]?.id,
-            uses: 1,
-          }),
-        }),
-        // Canon: the borrower's aura nodes are opened for the duration of the
-        // loan. Oito shows up in the world state as a Nen user because of this.
-        auraModifier({ nenNodesOpened: true, byLoan: true }),
-      ],
-      cost: { label: 'Un doigt immobilisé pendant le prêt', amount: 1, unit: 'doigt' },
+      ...loan,
     },
 
     'lend-to-non-user': {
@@ -113,32 +141,51 @@ export const stealthDolphin = defineAbility({
         chapter: 369,
         label: 'ch. 369 — les nœuds d’aura d’Oito s’ouvrent',
       }),
-      conditions: [requiresTarget('Un emprunteur non-utilisateur est désigné')],
-      effects: [auraModifier({ nenNodesOpened: true, byLoan: true, awakened: true })],
+      ...loan,
     },
 
     consume: {
       label: 'Consommer le prêt',
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — Oito exécute la ronde des cafards',
+        chapter: 368,
+        label: 'ch. 368 — Oito exécute la ronde des cafards',
       }),
-      conditions: [effectIsLive('effectId', 'Le prêt est encore actif')],
+      conditions: [
+        effectIsLive('effectId', 'Le prêt est encore actif'),
+        condition('loan', 'Le bénéficiaire utilise la charge', (ctx) =>
+          effectAttribute(ctx, 'loan') === true &&
+          effectAttribute(ctx, 'borrowerId') === ctx.targets[0]
+            ? 'MET'
+            : 'UNMET',
+        ),
+      ],
       effects: [
         abilityRevoke({
           // The loan effect knows which ability it holds; the caller only has to
           // point at it.
-          abilityId: (ctx) =>
-            param(ctx, 'targetAbilityId') ??
-            (effectAttribute(ctx, 'storedAbilityId') as string | undefined),
+          abilityId: (ctx) => effectAttribute(ctx, 'storedAbilityId') as string | undefined,
           ownerId: (ctx) =>
-            param(ctx, 'borrowerId') ??
-            (effectAttribute(ctx, 'borrowerId') as string | undefined) ??
-            targetRefs(ctx)[0]?.id,
+            (effectAttribute(ctx, 'borrowerId') as string | undefined) ?? targetRefs(ctx)[0]?.id,
           reason: 'loan-consumed',
         }),
+        auraModifier({ nenNodesOpened: true, byLoan: true, awakened: true }),
         setEffectState({ state: 'ENDED' }),
+        (ctx) => {
+          const id = effectAttribute(ctx, 'storedAbilityId') as string
+          const held = Object.values(ctx.worldState?.effects ?? {}).find(
+            (e) =>
+              e.source.id === ctx.actorId &&
+              e.abilityId === 'steal-chain' &&
+              e.state === 'ACTIVE' &&
+              e.attributes.storedAbilityId === id,
+          )
+          if (!held || typeof held.attributes.victimId !== 'string') return []
+          return [
+            ...setEffectState({ effectId: held.id, state: 'ENDED' })(ctx),
+            ...abilityGrant({ ownerId: held.attributes.victimId, abilityId: id })(ctx),
+          ]
+        },
       ],
       hint: 'Requiert un prêt en cours',
     },

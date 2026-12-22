@@ -1,5 +1,9 @@
 import {
   attributeCounter,
+  condition,
+  person,
+  effectAttribute,
+  effectId,
   buildManifest,
   canUseNen,
   defineAbility,
@@ -27,6 +31,16 @@ import {
  * After Kacho's death Fugetsu repeats the trips, which the module flags as
  * suspicious rather than silently normalising.
  */
+const entrance = [
+  effectIsLive(),
+  condition('entrance', 'Le trajet aller est encore ouvert', (ctx) =>
+    effectAttribute(ctx, 'role') === 'entrance' ? 'MET' : 'UNMET',
+  ),
+]
+const closePair = [
+  setEffectState({ state: 'ENDED' }),
+  setEffectState({ state: 'ENDED', effectId: (ctx) => effectAttribute(ctx, 'returnId') as string }),
+]
 export const magicalWorm = defineAbility({
   id: 'magical-worm',
   name: 'Magical Worm',
@@ -45,7 +59,7 @@ export const magicalWorm = defineAbility({
 
   conditions: [canUseNen(), isConscious()],
 
-  targets: [zone()],
+  targets: [zone(), person()],
 
   cost: { label: 'Épuisement — un trajet par nuit à l’origine', amount: 1, unit: 'trajet/nuit' },
 
@@ -54,15 +68,28 @@ export const magicalWorm = defineAbility({
       label: 'Creuser le tunnel',
       evidence: shown({
         kind: 'chapter',
-        chapter: 379,
-        label: 'ch. 379 — la porte, le tunnel, la trappe de sortie',
+        chapter: 383,
+        label: 'ch. 383 — la porte, le tunnel, la trappe de sortie',
       }),
       conditions: [
         requiresParameter('locationId', 'Une destination est choisie'),
+        condition('endpoints', 'Deux lieux distincts et une destination connue', (ctx) => {
+          const from = param(ctx, 'fromLocationId')
+          const to = param(ctx, 'locationId')
+          if (!from || !to || !ctx.worldState) return 'UNKNOWN'
+          return from !== to &&
+            ctx.worldState.entities[from]?.kind === 'LOCATION' &&
+            ctx.worldState.entities[to]?.kind === 'LOCATION'
+            ? 'MET'
+            : 'UNMET'
+        }),
         locationAlreadyVisited('La destination fait partie des lieux connus de Fugetsu'),
       ],
       effects: [
-        portal({ discriminator: 'entrance' }),
+        portal({
+          discriminator: 'entrance',
+          attributes: (ctx) => ({ role: 'entrance', returnId: effectId(ctx, 'exit') }),
+        }),
         portal({
           discriminator: 'exit',
           fromLocationId: (ctx) => param(ctx, 'locationId'),
@@ -77,11 +104,21 @@ export const magicalWorm = defineAbility({
       label: 'Faire demi-tour',
       evidence: shown({
         kind: 'chapter',
-        chapter: 379,
-        label: 'ch. 379 — le retour tant qu’on n’est pas complètement sorti',
+        chapter: 383,
+        label: 'ch. 383 — le retour tant qu’on n’est pas complètement sorti',
       }),
-      conditions: [effectIsLive('effectId', 'Le tunnel est encore ouvert')],
+      conditions: [
+        ...entrance,
+        condition('return-door', 'Kacho ouvre le retour avant la sortie complète', (ctx) => {
+          if (ctx.parameters?.kachoOpensReturn !== true || ctx.parameters?.fullyExited !== false)
+            return 'UNMET'
+          return effectAttribute(ctx, 'fromLocationId') === param(ctx, 'fromLocationId')
+            ? 'MET'
+            : 'UNMET'
+        }),
+      ],
       effects: [
+        ...closePair,
         moveEntity({
           entity: (ctx) => ctx.actor ?? { id: ctx.actorId, kind: 'CHARACTER' },
           locationId: (ctx) => param(ctx, 'fromLocationId'),
@@ -95,11 +132,19 @@ export const magicalWorm = defineAbility({
       // The escape only works because the tunnel takes two.
       evidence: shown({
         kind: 'chapter',
-        chapter: 379,
-        label: 'ch. 379 — les jumelles passent ensemble',
+        chapter: 383,
+        label: 'ch. 383 — les jumelles passent ensemble',
       }),
       conditions: [
-        effectIsLive('effectId', 'Le tunnel est encore ouvert'),
+        ...entrance,
+        condition('passenger', 'Un passager suit le trajet ouvert', (ctx) =>
+          ctx.targets.length === 1 &&
+          ctx.targets[0] !== ctx.actorId &&
+          ctx.worldState?.entities[ctx.targets[0]!]?.kind === 'CHARACTER' &&
+          param(ctx, 'locationId') === effectAttribute(ctx, 'toLocationId')
+            ? 'MET'
+            : 'UNMET',
+        ),
         requiresTarget('Un passager est emmené'),
       ],
       effects: [moveEntity({ locationId: (ctx) => param(ctx, 'locationId') })],
@@ -110,8 +155,8 @@ export const magicalWorm = defineAbility({
       refusal: 'La sortie se choisit parmi les lieux que Fugetsu connaît déjà',
       evidence: shown({
         kind: 'chapter',
-        chapter: 379,
-        label: 'ch. 379 — la destination est un endroit vu',
+        chapter: 383,
+        label: 'ch. 383 — la destination est un endroit vu',
       }),
     },
 
@@ -120,8 +165,8 @@ export const magicalWorm = defineAbility({
       refusal: 'Le retour n’est possible que tant qu’on n’a pas complètement quitté le tunnel',
       evidence: shown({
         kind: 'chapter',
-        chapter: 379,
-        label: 'ch. 379 — la règle énoncée par Kacho',
+        chapter: 383,
+        label: 'ch. 383 — la règle énoncée par Kacho',
       }),
     },
 
@@ -129,21 +174,21 @@ export const magicalWorm = defineAbility({
       label: 'Refermer le tunnel',
       evidence: shown({
         kind: 'chapter',
-        chapter: 379,
-        label: 'ch. 379 — le passage se referme derrière elles',
+        chapter: 383,
+        label: 'ch. 383 — le passage se referme derrière elles',
       }),
-      conditions: [effectIsLive('effectId', 'Le tunnel est encore ouvert')],
-      effects: [setEffectState({ state: 'ENDED' })],
+      conditions: entrance,
+      effects: closePair,
     },
 
     'flag-repetition': {
       label: 'Marquer un trajet suspect',
       evidence: shown({
         kind: 'chapter',
-        chapter: 398,
-        label: 'ch. 398+ — les trajets se répètent, l’épuisement n’arrive plus',
+        chapter: 400,
+        label: 'ch. 400+ — les trajets se répètent et Fugetsu s’affaiblit',
       }),
-      conditions: [effectIsLive('effectId', 'Le tunnel est encore ouvert')],
+      conditions: entrance,
       effects: [
         // Post-Kacho, the trips repeat without the expected exhaustion. The manga
         // treats this as a red flag; so does the module.
@@ -159,7 +204,7 @@ export const magicalWorm = defineAbility({
 
   interactionManifest: buildManifest('magical-worm', {
     inputMode: 'TARGET_SELECTION',
-    allowedTargets: ['LOCATION'],
+    allowedTargets: ['LOCATION', 'CHARACTER'],
     overlays: ['TRAJECTORY', 'RANGE'],
     entryActions: ['dig'],
     requiredState: ['isConscious', 'canUseNen'],

@@ -20,7 +20,7 @@ export const otherLayouts = {
     ['float', 'buoyStarboard'],
     ['floatAft', 'bench'],
   ],
-  'ripper-cyclotron': [['port', 'starboard', 'bench'], at('fender', { charge: { min: 4 / 7 } })],
+  'ripper-cyclotron': [['port', 'starboard', 'bench'], at('fender', { charge: { min: 3 / 7 } })],
   'pain-packer': ['rail', at('crew', { charge: 0.65 }), at('winch', { obstruction: 0 })],
   'rising-sun': [
     at('bench', { ignition: 0 }, { unless: ['heat-spent'] }),
@@ -170,12 +170,7 @@ export const otherLayouts = {
     at('gate', {}, { needs: ['far-side-reached'] }),
   ],
   'padaille-weapon-transformation': [at('kit', { charge: 0 }), at('rail', { charge: 1 })],
-  'camilla-guardian-coercion': [
-    at('crew', { charge: 0 }),
-    at('crew', { charge: 1 / 3 }),
-    at('crew', { charge: 2 / 3 }),
-    [at('winch', { charge: 1 }), at('partition', { charge: 1 })],
-  ],
+  'camilla-guardian-coercion': ['lookout', [at('winch', { signal: 1 }), at('crew', { signal: 1 })]],
   'zhanglei-guardian-coins': [
     'crew',
     [at('pilot', { charge: { min: 0.2 } }), at('relief', { charge: { min: 0.2 } })],

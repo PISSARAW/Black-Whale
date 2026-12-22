@@ -1,3 +1,4 @@
+import { canBindSpider } from '../nen/cast'
 import { messagesFor } from '$lib/i18n'
 import type { Locale } from '$lib/i18n/config'
 import { abilityModules } from '@black-whale/ability-modules'
@@ -23,6 +24,8 @@ export interface StrategyHatsuContext {
   targetLocationId: string
   confirmedHostilesAtTarget: number
   eliminatedAllies: number
+  inheritedAbility?: string
+  targetUsesNen?: boolean
   targetHasSpider: boolean
   locale?: Locale
 }
@@ -72,10 +75,10 @@ const SUCCESS_REPORTS: Record<Locale, Record<string, string>> = {
       "Emperor Time strengthens the local response at the cost of Kurapika's lifespan.",
     'steal-chain': 'Steal Chain drains an observed user and hinders their aura.',
     'chain-jail': 'Chain Jail forces a confirmed Spider into Zetsu.',
-    erigeron: 'Erigeron accelerates recovery and consolidates the local unit.',
+    erigeron: 'Erigeron stimulates the development of a local ally’s Nen.',
     'benjamin-aura': 'Benjamin focuses his Ren to strengthen the local defense.',
     'benjamin-baton': 'Benjamin Baton mobilizes the legacy of an eliminated loyal soldier.',
-    'air-blow': 'Air Blow strikes an already identified hostile presence at range.',
+    'air-blow': 'Air Blow targets a known threat. Area denial is a scenario rule.',
     culdcept: 'Culdcept temporarily neutralizes an observed opposing ability.',
     'biohazard-hinrigh': 'Biohazard animates objects in the area to control access.',
     contagion: "Contagion extends the Heil-Ly network from Morena's position.",
@@ -88,10 +91,10 @@ const SUCCESS_REPORTS: Record<Locale, Record<string, string>> = {
       'Emperor Time renforce la réponse locale, au prix de la durée de vie de Kurapika.',
     'steal-chain': 'Steal Chain draine un utilisateur observé et entrave son aura.',
     'chain-jail': 'Chain Jail impose le Zetsu à une Araignée confirmée.',
-    erigeron: 'Erigeron accélère la récupération et consolide l’unité locale.',
+    erigeron: 'Erigeron stimule le développement du Nen d’un allié sur place.',
     'benjamin-aura': 'Benjamin concentre son Ren pour renforcer la défense locale.',
     'benjamin-baton': 'Benjamin Baton mobilise l’héritage d’un soldat loyal éliminé.',
-    'air-blow': 'Air Blow frappe à distance une présence hostile déjà identifiée.',
+    'air-blow': 'Air Blow vise une menace identifiée. Le blocage de zone est une règle de ce scénario.',
     culdcept: 'Culdcept neutralise temporairement une capacité adverse observée.',
     'biohazard-hinrigh': 'Biohazard anime les objets de la zone pour en contrôler les accès.',
     contagion: 'Contagion étend le réseau Heil-Ly depuis la position de Morena.',
@@ -101,6 +104,11 @@ const SUCCESS_REPORTS: Record<Locale, Record<string, string>> = {
 const successReport = (context: StrategyHatsuContext, abilityId: string) =>
   SUCCESS_REPORTS[context.locale ?? 'en'][abilityId]
 
+export const BATON_PAGES: Record<string, string> = {
+  musse: 'secret-window',
+  vincent: 'air-blow',
+  shikaku: 'culdcept',
+}
 const ADAPTERS: Record<string, Adapter> = {
   'dowsing-chain': (context) => accepted(['RECON'], 1, successReport(context, 'dowsing-chain')),
   'little-eye': (context) => accepted(['RECON'], 2, successReport(context, 'little-eye')),
@@ -109,10 +117,18 @@ const ADAPTERS: Record<string, Adapter> = {
     currentLocation(context, 'Emperor Time') ??
     accepted(['GUARD'], 3, successReport(context, 'emperor-time')),
   'steal-chain': (context) =>
+    currentLocation(context, 'Steal Chain') ??
     confirmedTarget(context, 'Steal Chain') ??
+    (context.targetUsesNen
+      ? null
+      : refused(
+          context.locale === 'fr'
+            ? 'Aucune capacité identifiée au contact.'
+            : 'No known ability within reach.',
+        )) ??
     accepted(['DENIAL'], 3, successReport(context, 'steal-chain')),
   'chain-jail': (context) =>
-    context.targetHasSpider
+    canBindSpider(context.targetHasSpider) && context.targetLocationId === context.sourceLocationId
       ? accepted(['DENIAL'], 3, successReport(context, 'chain-jail'))
       : refused(strategyMsg(context.locale ?? 'en').hatsu.chainJailRequiresSpider),
   erigeron: (context) =>
@@ -122,22 +138,32 @@ const ADAPTERS: Record<string, Adapter> = {
     currentLocation(context, 'Aura Manipulation') ??
     accepted(['GUARD'], 2, successReport(context, 'benjamin-aura')),
   'benjamin-baton': (context) =>
-    context.eliminatedAllies > 0
-      ? accepted(['DENIAL'], 3, successReport(context, 'benjamin-baton'))
+    context.eliminatedAllies > 0 &&
+    context.inheritedAbility &&
+    Object.values(BATON_PAGES).includes(context.inheritedAbility)
+      ? ADAPTERS[context.inheritedAbility]!({ ...context, abilityId: context.inheritedAbility })
       : refused(strategyMsg(context.locale ?? 'en').hatsu.benjaminBatonRequiresDeath),
   'air-blow': (context) =>
     confirmedTarget(context, 'Air Blow') ??
     accepted(['DENIAL'], 2, successReport(context, 'air-blow')),
   culdcept: (context) =>
     confirmedTarget(context, 'Culdcept') ??
+    (context.targetUsesNen
+      ? null
+      : refused(
+          context.locale === 'fr' ? 'Aucune capacité à capturer.' : 'No ability to capture.',
+        )) ??
     accepted(['DENIAL'], 3, successReport(context, 'culdcept')),
   'cats-name': (context) => refused(strategyMsg(context.locale ?? 'en').hatsu.catsNamePassive),
   'biohazard-hinrigh': (context) =>
     currentLocation(context, 'Biohazard') ??
     accepted(['DENIAL'], 2, successReport(context, 'biohazard-hinrigh')),
   contagion: (context) =>
-    currentLocation(context, 'Contagion') ??
-    accepted(['INFLUENCE', 'DENIAL'], 3, successReport(context, 'contagion')),
+    refused(
+      context.locale === 'fr'
+        ? 'Jouez la négociation à la table de Morena.'
+        : 'Play the negotiation at Morena’s table.',
+    ),
 }
 
 export function strategyHatsuResolution(

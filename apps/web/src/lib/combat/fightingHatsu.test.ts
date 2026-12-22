@@ -43,7 +43,10 @@ describe('per-fighter Arena Hatsu routes', () => {
 
   it('executes each routed fighter identity instead of a generic special hit', () => {
     const base = initialCombatState(setup)
-    const kurapika = cast(base, 'kurapika')
+    const kurapika = cast(
+      { ...base, fighters: { player: 'kurapika', opponent: 'phinks' } },
+      'kurapika',
+    )
     const hisoka = cast(base, 'hisoka')
     const franklin = cast(base, 'franklin')
     const machi = cast(base, 'machi')
@@ -58,7 +61,15 @@ describe('per-fighter Arena Hatsu routes', () => {
     expect(hinrigh.nenEffects[0]).toMatchObject({ sourceHatsuId: 'biohazard-hinrigh' })
   })
 
-  it('counts Cyclotron rotations and releases only on the third command', () => {
+  it.each([1, 2])('can release Cyclotron with a punch after %i rotations', (count) => {
+    let state = initialCombatState(setup)
+    for (let i = 0; i < count; i++) state = recover(cast(state, 'phinks'))
+    const hit = combatReducer(state, { type: 'STRIKE', side: 'player', zone: 'torso' })
+    expect(hit.lastEvent?.technique).toBe('hatsu')
+    expect(hit.player.hatsuSequence).toBeNull()
+  })
+
+  it('counts Cyclotron rotations and releases automatically on the third command', () => {
     let state = cast(initialCombatState(setup), 'phinks')
     expect(state.player.hatsuSequence).toMatchObject({ id: 'ripper-cyclotron', count: 1 })
     expect(state.lastEvent).toBeNull()

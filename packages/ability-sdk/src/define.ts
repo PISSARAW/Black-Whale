@@ -10,6 +10,7 @@ import type {
   AbilityUIComponent,
   ActionAvailability,
   NenAbilityModule,
+  NenAllowedTarget,
   NenActionWheelEntry,
   PerspectiveModifier,
   ProjectedEffect,
@@ -52,6 +53,7 @@ export interface AbilityAction {
   effects?: EffectBuilder[]
   cost?: Resolvable<AbilityCost | undefined>
   targetTypes?: TargetType[]
+  allowedTargets?: NenAllowedTarget[]
   hint?: string
   /** Kept off the wheel until the world state makes it reachable. */
   locked?: boolean
@@ -290,6 +292,7 @@ export function defineAbility(def: AbilityDefinition): NenAbilityModule {
         id,
         label: action.label,
         targetTypes: action.targetTypes ?? def.targets ?? [],
+        ...(action.allowedTargets ? { allowedTargets: action.allowedTargets } : {}),
         conditions: [],
       }))
     },

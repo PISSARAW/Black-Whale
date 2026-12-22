@@ -144,7 +144,7 @@ function usePage(options: {
   if (page === 'blinky') return useBlinkyPage(withBook, action)
   const move = moveForSlot(action.fighterId, action.slot)
   const cast = pageCast(page, action, move?.auraCost)
-  return castHatsu(withBook, cast)
+  return castHatsu(withBook, cast, 'move')
 }
 
 function useBlinkyPage(state: CombatState, action: FightingMoveAction): CombatState {

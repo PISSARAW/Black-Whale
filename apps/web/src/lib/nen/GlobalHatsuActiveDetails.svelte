@@ -1,6 +1,6 @@
 <script lang="ts">
   import { reducedMotion } from '$lib/tour/comfort'
-  import { locale, t } from '$lib/i18n'
+  import { link, locale, t } from '$lib/i18n'
   import AbilityActionWheel from './AbilityActionWheel.svelte'
   import AbilityViewHost from './AbilityViewHost.svelte'
   import NenWhyPanel from './NenWhyPanel.svelte'
@@ -33,6 +33,11 @@
       selected={selectedAction.entry.id}
       onSelect={(actionId) => (selectedActionId = actionId)}
     />
+    {#if selectedAction.entry.visibility === 'available'}
+      <a href={$link(`/simulations?ability=${encodeURIComponent(abilityId)}&action=${encodeURIComponent(selectedAction.entry.id)}`)}>
+        {$locale === 'fr' ? 'Vérifier cette action dans une simulation' : 'Check this action in a simulation'}
+      </a>
+    {/if}
     <NenWhyPanel plan={selectedAction.plan} text={selectedAction.text[$locale]} compact />
     {#if model}<AbilityViewHost {model} />{/if}
   </details>

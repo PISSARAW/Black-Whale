@@ -1,4 +1,6 @@
+import type { AbilityContext } from '@black-whale/nen-engine'
 import {
+  condition,
   buildManifest,
   canUseNen,
   controlLink,
@@ -23,6 +25,14 @@ import {
  * Combined with Gallery Fake (ch. 357) it is the engine's load test: two hundred
  * constructs standing on one arena map.
  */
+function puppet(ctx: AbilityContext, id: string) {
+  const t = ctx.worldState?.entities[id]
+  if (!t || t.metadata?.hasHead === undefined) return 'UNKNOWN'
+  if (!['CONSTRUCT', 'OBJECT'].includes(t.kind) || t.metadata.living || t.metadata.corpse)
+    return 'UNMET'
+  return t.metadata.hasHead === true ? 'MET' : 'UNMET'
+}
+const order = requiresParameter('order', 'Un ordre vocal simple est donné')
 export const orderStamp = defineAbility({
   id: 'order-stamp',
   name: 'Order Stamp',
@@ -50,10 +60,17 @@ export const orderStamp = defineAbility({
       label: 'Animer un objet',
       evidence: shown({
         kind: 'chapter',
-        chapter: 357,
-        label: 'ch. 357 — les objets à tête animés dans l’arène',
+        chapter: 352,
+        label: 'ch. 352 — les objets à tête animés dans l’arène',
       }),
-      conditions: [requiresTarget('Un objet à tête est visé')],
+      allowedTargets: ['OBJECT'],
+      conditions: [
+        requiresTarget('Un objet à tête est visé'),
+        order,
+        condition('puppet', 'Un pantin avec une tête, jamais un vrai cadavre', (ctx) =>
+          puppet(ctx, ctx.targets[0] ?? ''),
+        ),
+      ],
       effects: [
         controlLink({
           vector: 'stamp',
@@ -74,10 +91,23 @@ export const orderStamp = defineAbility({
       label: 'Animer une foule',
       evidence: shown({
         kind: 'chapter',
-        chapter: 357,
-        label: 'ch. 357 — plus de deux cents pantins en même temps',
+        chapter: 352,
+        label: 'ch. 352 — plus de deux cents pantins en même temps',
       }),
-      conditions: [requiresParameter('cohortId', 'Une cohorte de copies est visée')],
+      conditions: [
+        order,
+        requiresParameter('cohortId', 'Identifiant du groupe'),
+        condition('copies', 'Chaque membre est un pantin à tête distinct', (ctx) => {
+          const ids = listParam(ctx, 'memberIds')
+          if (
+            !ids.length ||
+            new Set(ids).size !== ids.length ||
+            ctx.worldState?.entities[param(ctx, 'cohortId') ?? '']
+          )
+            return 'UNMET'
+          return ids.every((id) => puppet(ctx, id) === 'MET') ? 'MET' : 'UNMET'
+        }),
+      ],
       effects: [
         spawnNenEntity({
           id: (ctx) => param(ctx, 'cohortId') ?? 'order-stamp-puppets',

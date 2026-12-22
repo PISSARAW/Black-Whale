@@ -1,4 +1,9 @@
 import {
+  bodyRef,
+  condition,
+  targetRefs,
+  bodyStateOf,
+  param,
   asserted,
   bodyState,
   buildManifest,
@@ -13,7 +18,7 @@ import {
 } from '@black-whale/ability-sdk'
 
 /**
- * Holy Chain — Kurapika, little finger
+ * Holy Chain — Kurapika, thumb
  *
  * Healing typed as a body-state transition rather than as a number: the site
  * tracks whether a body is ALIVE, INJURED or DEAD, so a cure is INJURED → ALIVE.
@@ -45,7 +50,25 @@ export const holyChain = defineAbility({
     mechanic: 'healing',
   },
 
-  conditions: [canUseNen(), isConscious(), requiresTarget('Un blessé est soigné')],
+  conditions: [
+    canUseNen(),
+    isConscious(),
+    requiresTarget('Un blessé est soigné'),
+    condition('living-body', 'Un corps blessé, encore vivant', (ctx) => {
+      const target = targetRefs(ctx)[0]
+      const body = bodyRef(ctx, target)
+      if (!body || !ctx.worldState) return 'UNKNOWN'
+      if (ctx.targets.length !== 1 || (param(ctx, 'bodyId') ?? body.id) !== body.id) return 'UNMET'
+      if (
+        ctx.actionId === 'heal-self' &&
+        ctx.worldState.entities[body.id]?.originalCharacterId !== ctx.actorId
+      )
+        return 'UNMET'
+      const state = bodyStateOf(ctx, body.id)
+      if (!state) return 'UNKNOWN'
+      return ['INJURED', 'STABILIZED'].includes(state) ? 'MET' : 'UNMET'
+    }),
+  ],
 
   targets: [person(), self()],
 
@@ -63,8 +86,8 @@ export const holyChain = defineAbility({
       label: 'Soigner un blessé',
       evidence: shown({
         kind: 'chapter',
-        chapter: 380,
-        label: 'ch. 380 — Kurapika referme les blessures autour de lui',
+        chapter: 84,
+        label: 'ch. 84 — Kurapika soigne son bras brisé',
       }),
       conditions: [requiresTarget('Un blessé est soigné')],
       effects: [bodyState({ state: 'ALIVE' })],
@@ -74,7 +97,7 @@ export const holyChain = defineAbility({
       label: 'Se soigner',
       evidence: asserted({
         kind: 'other',
-        label: 'l’auriculaire se retourne sur son porteur comme sur autrui',
+        label: 'la chaîne du pouce soigne son porteur',
       }),
       effects: [bodyState({ state: 'ALIVE' })],
     },
@@ -83,12 +106,12 @@ export const holyChain = defineAbility({
       label: 'Soigner sous Emperor Time',
       evidence: shown({
         kind: 'chapter',
-        chapter: 373,
-        label: 'ch. 373 — pleine efficacité de toutes les catégories',
+        chapter: 84,
+        label: 'ch. 84 — pleine efficacité de toutes les catégories',
       }),
       conditions: [
         requiresTarget('Un blessé est soigné'),
-        effectIsLive('emperorTimeEffectId', 'Emperor Time est actif'),
+        effectIsLive('emperorTimeEffectId', 'Emperor Time est actif', 'emperor-time'),
       ],
       effects: [bodyState({ state: 'ALIVE' })],
       cost: { label: 'Espérance de vie consommée pendant le soin', unit: 'heures' },

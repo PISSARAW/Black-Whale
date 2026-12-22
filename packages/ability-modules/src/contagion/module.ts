@@ -1,3 +1,4 @@
+import { eligibleGame, recruitment, memberOnly, personalAbility } from './recruitment.js'
 import {
   abilityGrant,
   attributeCounter,
@@ -19,7 +20,7 @@ import {
   shown,
   spawnNenEntity,
 } from '@black-whale/ability-sdk'
-import { contagionManifest, isEligibleInfectionGame } from './presentation.js'
+import { contagionManifest } from './presentation.js'
 export { CONTAGION_LIMITS } from './presentation.js'
 
 import {
@@ -94,8 +95,8 @@ export const contagion = defineAbility({
       label: 'Ouvrir le réseau',
       evidence: shown({
         kind: 'chapter',
-        chapter: 375,
-        label: 'ch. 375 — le réseau ouvert, vingt-deux places au plus',
+        chapter: 378,
+        label: 'ch. 378 — le réseau ouvert, vingt-deux places au plus',
       }),
       effects: [
         spawnNenEntity({ id: COHORT_ID, kind: 'COHORT', label: 'Infectés Heil-Ly' }),
@@ -121,24 +122,12 @@ export const contagion = defineAbility({
       label: 'Infecter',
       evidence: shown({
         kind: 'chapter',
-        chapter: 375,
-        label: 'ch. 375 — la triple condition : jeu gagné, baiser, meurtre observé',
+        chapter: 378,
+        label: 'ch. 378 — la triple condition : jeu gagné, baiser, meurtre observé',
       }),
       conditions: [
         requiresTarget('Une cible est embrassée'),
-        condition(
-          'checklist-infection',
-          'Les trois conditions d’infection sont remplies (jeu gagné en « Yes », baiser, meurtre observé)',
-          (ctx) => {
-            const gameEffectId = param(ctx, 'gameEffectId')
-            const steps = gameEffectId
-              ? ctx.worldState?.effects[gameEffectId]?.attributes['completedSteps']
-              : undefined
-            return Array.isArray(steps) && INFECTION_STEPS.every((step) => steps.includes(step))
-              ? 'MET'
-              : 'UNMET'
-          },
-        ),
+        recruitment,
         condition('capacity-memberCount', 'Le réseau compte moins de 22 infectés', (ctx) => {
           const id = param(ctx, 'effectId')
           const members = id ? ctx.worldState?.effects[id]?.attributes['memberIds'] : undefined
@@ -260,8 +249,8 @@ export const contagion = defineAbility({
       label: 'Refuser le baiser',
       evidence: shown({
         kind: 'chapter',
-        chapter: 375,
-        label: 'ch. 375 — le refus met fin à la partie',
+        chapter: 378,
+        label: 'ch. 378 — le refus met fin à la partie',
       }),
       conditions: [effectIsLive('effectId', 'La partie est en cours')],
       effects: [moveTheGame((game) => refuseTheDeal(game))],
@@ -274,8 +263,8 @@ export const contagion = defineAbility({
       label: 'Jouer l’aura',
       evidence: shown({
         kind: 'chapter',
-        chapter: 375,
-        label: 'ch. 375 — l’aura jouée à la table',
+        chapter: 378,
+        label: 'ch. 378 — l’aura jouée à la table',
       }),
       conditions: [effectIsLive('effectId', 'La partie est en cours')],
       effects: [moveAndCatch((game, ctx) => playTechnique(game, { random: seededRandom(ctx) }))],
@@ -287,8 +276,8 @@ export const contagion = defineAbility({
       label: 'Quitter la table',
       evidence: shown({
         kind: 'chapter',
-        chapter: 375,
-        label: 'ch. 375 — quitter la table est une réponse',
+        chapter: 378,
+        label: 'ch. 378 — quitter la table est une réponse',
       }),
       conditions: [effectIsLive('effectId', 'La partie est en cours')],
       effects: [moveAndCatch((game) => leaveTheTable(game))],
@@ -345,22 +334,24 @@ export const contagion = defineAbility({
       label: 'Observer le meurtre',
       evidence: shown({
         kind: 'chapter',
-        chapter: 410,
-        label: 'ch. 410 — la troisième condition est un meurtre observé après la partie',
+        chapter: 409,
+        label: 'ch. 409 — présence lors du meurtre, sans ordre imposé aux trois conditions',
       }),
-      conditions: [
-        condition('eligible-game', 'La partie a produit Oui et le baiser', (ctx) => {
-          const id = param(ctx, 'gameEffectId')
-          const held = id ? ctx.worldState?.effects[id] : undefined
-          const game = held?.attributes['game'] as ReturnType<typeof dealTheGame> | undefined
-          return isEligibleInfectionGame(game, held?.state !== 'ENDED') ? 'MET' : 'UNMET'
-        }),
-      ],
+      conditions: [eligibleGame],
       effects: [
         (ctx) => {
           const id = param(ctx, 'gameEffectId')
           if (!id) return []
           const effect = ctx.worldState?.effects[id]
+          const hand = effect?.attributes.game as ReturnType<typeof dealTheGame>
+          if (hand.phase !== 'over')
+            return [
+              {
+                type: 'EFFECT_ATTRIBUTE_CHANGED' as const,
+                payload: { effectId: id, attributes: { witnessedMurder: true } },
+                revealedAtChapter: GAME_REVEALED_AT,
+              },
+            ]
           const existing = effect?.attributes['completedSteps']
           const completedSteps = Array.isArray(existing)
             ? (existing.filter((step): step is InfectionStep =>
@@ -395,11 +386,12 @@ export const contagion = defineAbility({
       label: 'Enregistrer un meurtre',
       evidence: shown({
         kind: 'chapter',
-        chapter: 384,
-        label: 'ch. 384 — un niveau par quidam, dix par utilisateur, cinquante par prince',
+        chapter: 378,
+        label: 'ch. 378 — un niveau par quidam, dix par utilisateur, cinquante par prince',
       }),
       conditions: [
         effectIsLive('effectId', 'Le membre est toujours infecté'),
+        memberOnly,
         requiresParameter('victimStatus', 'Le statut de la victime est connu'),
       ],
       effects: [
@@ -423,18 +415,28 @@ export const contagion = defineAbility({
       label: 'Générer la capacité unique (niveau 20)',
       evidence: shown({
         kind: 'chapter',
-        chapter: 384,
-        label: 'ch. 384 — la capacité propre gagnée au niveau 20',
+        chapter: 378,
+        label: 'ch. 378 — la capacité propre gagnée au niveau 20',
       }),
       conditions: [
         effectIsLive('effectId', 'Le membre est toujours infecté'),
+        memberOnly,
+        personalAbility,
         effectAttributeAtLeast({
           key: 'level',
           threshold: UNIQUE_ABILITY_LEVEL,
           label: `Le membre a atteint le niveau ${UNIQUE_ABILITY_LEVEL}`,
         }),
       ],
-      effects: [abilityGrant({ ownerId: (ctx) => param(ctx, 'memberId') ?? ctx.targets[0] })],
+      effects: [
+        abilityGrant({
+          ownerId: (ctx) => ctx.worldState?.effects[param(ctx, 'effectId') ?? '']?.targets[0]?.id,
+          abilityId: (ctx) =>
+            'contagion-awakening:' +
+            ctx.worldState?.effects[param(ctx, 'effectId') ?? '']?.attributes.memberId,
+        }),
+        attributeCounter({ attributes: { awakened: true } }),
+      ],
       hint: `Requiert le niveau ${UNIQUE_ABILITY_LEVEL}`,
     },
 
@@ -443,8 +445,8 @@ export const contagion = defineAbility({
       refusal: 'Le réseau ne tient que vingt-deux infectés : au-delà, la salive ne prend pas',
       evidence: shown({
         kind: 'chapter',
-        chapter: 375,
-        label: 'ch. 375 — le plafond énoncé avec la capacité',
+        chapter: 378,
+        label: 'ch. 378 — le plafond énoncé avec la capacité',
       }),
     },
 
@@ -454,8 +456,8 @@ export const contagion = defineAbility({
         'Les trois conditions sont indissociables : partie gagnée en « oui », baiser, meurtre observé',
       evidence: shown({
         kind: 'chapter',
-        chapter: 375,
-        label: 'ch. 375 — les trois conditions posées ensemble',
+        chapter: 378,
+        label: 'ch. 378 — les trois conditions posées ensemble',
       }),
     },
 
@@ -464,8 +466,8 @@ export const contagion = defineAbility({
       refusal: 'Morena voit en permanence la position et l’état de chaque infecté',
       evidence: shown({
         kind: 'chapter',
-        chapter: 384,
-        label: 'ch. 384 — le suivi permanent du réseau',
+        chapter: 378,
+        label: 'ch. 378 — le suivi permanent du réseau',
       }),
     },
 
@@ -473,8 +475,8 @@ export const contagion = defineAbility({
       label: 'Clore le jeu',
       evidence: shown({
         kind: 'chapter',
-        chapter: 375,
-        label: 'ch. 375 — le jeu finit à la mort de Morena, à celle de la cible, ou accompli',
+        chapter: 378,
+        label: 'ch. 378 — le jeu finit à la mort de Morena, à celle de la cible, ou accompli',
       }),
       conditions: [effectIsLive('effectId', 'Le réseau est ouvert')],
       effects: [setEffectState({ state: 'ENDED', attributes: { reason: 'game-completed' } })],

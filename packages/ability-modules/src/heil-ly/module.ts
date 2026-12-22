@@ -1,4 +1,5 @@
 import {
+  condition,
   asserted,
   bodyState,
   buildManifest,
@@ -8,6 +9,7 @@ import {
   defineAbility,
   effect,
   effectIsLive,
+  effectAttribute,
   hypothesis,
   isConscious,
   knowledgeGrant,
@@ -78,7 +80,10 @@ export const voconteHideoutDoors = defineAbility({
       }),
       conditions: [effectIsLive('effectId', 'La porte existe')],
       effects: [
-        moveEntity({ entity: (ctx) => ctx.actor ?? { id: ctx.actorId, kind: 'CHARACTER' } }),
+        moveEntity({
+          entity: (ctx) => ctx.actor ?? { id: ctx.actorId, kind: 'CHARACTER' },
+          locationId: (ctx) => effectAttribute(ctx, 'toLocationId') as string,
+        }),
       ],
     },
 
@@ -160,8 +165,18 @@ export const bloodyMary = defineAbility({
         chapter: 390,
         label: 'ch. 390 — le sang versé pour servir',
       }),
+      conditions: [
+        condition('own-blood', 'Seul le corps vivant du lanceur peut fournir son sang', (ctx) => {
+          const body = ctx.worldState?.entities[param(ctx, 'bodyId') ?? '']
+          if (!body || !ctx.worldState) return 'UNKNOWN'
+          if (body.kind !== 'BODY' || body.originalCharacterId !== ctx.actorId) return 'UNMET'
+          return ['ALIVE', 'INJURED'].includes(ctx.worldState.bodyStates[body.id] ?? '')
+            ? 'MET'
+            : 'UNMET'
+        }),
+      ],
       effects: [
-        bodyState({ bodyId: (ctx) => param(ctx, 'bodyId') ?? ctx.actorId, state: 'INJURED' }),
+        bodyState({ bodyId: (ctx) => param(ctx, 'bodyId'), state: 'INJURED' }),
         effect({
           kind: 'CUSTOM',
           discriminator: 'blood',
@@ -248,10 +263,9 @@ export const padailleWeaponTransformation = defineAbility({
 
   site: {
     kind: 'weapon-body',
-    instruction:
-      'Strike a target and see what the arm became: a hammer drives it into the floor, a drill bores a hole through it, an axe cuts it in two.',
-    rule: 'The arm takes one of the three shapes at random — Padaille transforms his own body into tools he knows rather than conjuring equipment, but he does not pick which one answers.',
-    cost: 'Transformed limb · no say in the shape',
+    instruction: 'Transform the right hand into a hammer, drill or axe.',
+    rule: 'The scene selects a tool for play. Random selection and a guaranteed hit are unconfirmed.',
+    cost: 'Right hand transformed',
     color: '#c6925e',
     action: 'Swing whatever the arm became',
   },
@@ -261,7 +275,7 @@ export const padailleWeaponTransformation = defineAbility({
     cost: 12,
     persistent: true,
     condition: 'transformed-limb',
-    risk: 'random-weapon-shape',
+    risk: 'occupied-hand',
     mechanic: 'body-weapon',
   },
 
@@ -276,22 +290,25 @@ export const padailleWeaponTransformation = defineAbility({
       label: 'Transformer un membre',
       evidence: shown({
         kind: 'chapter',
-        chapter: 383,
-        label: 'ch. 383 — le corps armé par la transformation',
+        chapter: 391,
+        label: 'ch. 391 — le corps armé par la transformation',
       }),
-      conditions: [requiresParameter('tool', 'La forme prise par le membre est connue')],
+      conditions: [
+        requiresParameter('tool', 'La forme prise par la main est connue'),
+        condition('shown-tool', 'Formes montrées de la main droite', (ctx) =>
+          ['hammer', 'drill', 'axe'].includes(param(ctx, 'tool') ?? '') &&
+          (param(ctx, 'limb') ?? 'right-hand') === 'right-hand'
+            ? 'MET'
+            : 'UNMET',
+        ),
+      ],
       effects: [
         effect({
           kind: 'CUSTOM',
           discriminator: 'weapon',
           attributes: (ctx) => ({
             tool: param(ctx, 'tool'),
-            limb: param(ctx, 'limb') ?? 'right-arm',
-            rules: [
-              'Padaille ne peut transformer un membre qu’en un outil qu’il connaît.',
-              'Marteau, perceuse ou hache : la forme est tirée au sort, Padaille ne la choisit pas.',
-              'Le marteau enfonce la cible dans le sol, la perceuse y perce un trou, la hache la coupe en deux.',
-            ],
+            limb: 'right-hand',
           }),
         }),
       ],
@@ -301,10 +318,13 @@ export const padailleWeaponTransformation = defineAbility({
       label: 'Frapper avec l’arme',
       evidence: shown({
         kind: 'chapter',
-        chapter: 383,
-        label: 'ch. 383 — le membre transformé sert d’arme',
+        chapter: 391,
+        label: 'ch. 391 — le membre transformé sert d’arme',
       }),
-      conditions: [requiresTarget('Une cible est frappée')],
+      conditions: [
+        requiresTarget('Une cible est frappée'),
+        effectIsLive('effectId', 'La main est transformée'),
+      ],
       effects: [bodyState({ state: 'INJURED' })],
     },
 
@@ -380,8 +400,8 @@ export const snakeArm = defineAbility({
       label: 'Transformer le bras',
       evidence: shown({
         kind: 'chapter',
-        chapter: 383,
-        label: 'ch. 383 — le bras devient serpent',
+        chapter: 319,
+        label: 'ch. 319 — le bras devient serpent',
       }),
       effects: [
         spawnNenEntity({
@@ -403,12 +423,13 @@ export const snakeArm = defineAbility({
     'bite-through-armour': {
       label: 'Mordre à travers une armure',
       evidence: hypothesis('la morsure opposée à une protection d’aura'),
+      conditions: [requiresTarget('Une personne est visée')],
       effects: [bodyState({ state: 'INJURED' })],
     },
 
     bite: {
       label: 'Mordre',
-      evidence: shown({ kind: 'chapter', chapter: 383, label: 'ch. 383 — le bras-serpent mord' }),
+      evidence: hypothesis('Ni morsure venimeuse ni effet de poison confirmés'),
       conditions: [requiresTarget('Une cible est mordue')],
       effects: [
         effect({

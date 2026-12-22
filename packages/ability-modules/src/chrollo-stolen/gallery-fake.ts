@@ -41,7 +41,33 @@ export const galleryFake = defineAbility({
   actions: {
     'copy-a-person': {
       label: 'Copier une personne',
-      refusal: 'La capacité copie des objets, pas des êtres vivants',
+      allowedTargets: ['BODY', 'CHARACTER'],
+      evidence: shown({
+        kind: 'chapter',
+        chapter: 352,
+        label: 'ch. 352 — une réplique humaine inerte',
+      }),
+      conditions: [requiresTarget('La main gauche touche le modèle')],
+      effects: [
+        spawnNenEntity({
+          id: (ctx) => 'gallery-fake-' + ctx.targets[0] + '-' + ctx.eventId,
+          kind: 'CONSTRUCT',
+          label: 'Réplique inerte',
+          metadata: (ctx) => ({
+            originalId: ctx.targets[0],
+            hasHead: true,
+            living: false,
+            copiedAbilities: false,
+            lifespanHours: 24,
+            createdByNen: true,
+          }),
+        }),
+        effect({
+          kind: 'CUSTOM',
+          discriminator: 'replica',
+          attributes: { lifespanHours: 24, inert: true },
+        }),
+      ],
     },
 
     'outlive-the-creator': {
@@ -49,8 +75,8 @@ export const galleryFake = defineAbility({
       refusal: 'Les copies disparaissent avec leur créateur',
       evidence: shown({
         kind: 'chapter',
-        chapter: 371,
-        label: 'ch. 371 — la mort de Kortopi emporte ce qu’il avait copié',
+        chapter: 352,
+        label: 'ch. 352 — la mort de Kortopi emporte ce qu’il avait copié',
       }),
     },
 
@@ -62,20 +88,24 @@ export const galleryFake = defineAbility({
 
     copy: {
       label: 'Copier un objet',
+      allowedTargets: ['OBJECT'],
       evidence: shown({
         kind: 'chapter',
-        chapter: 357,
-        label: 'ch. 357 — les copies produites à la chaîne',
+        chapter: 352,
+        label: 'ch. 352 — les copies produites à la chaîne',
       }),
       conditions: [requiresTarget('Un objet est touché')],
       effects: [
         spawnNenEntity({
-          id: (ctx) => `gallery-fake-${ctx.targets[0] ?? 'object'}`,
+          id: (ctx) => `gallery-fake-${ctx.targets[0] ?? 'object'}-${ctx.eventId}`,
           kind: 'CONSTRUCT',
           label: 'Copie',
           metadata: (ctx) => ({
             originalId: ctx.targets[0],
-            // Twenty-four hours, and gone with its creator.
+            hasHead: ctx.worldState?.entities[ctx.targets[0] ?? '']?.metadata?.hasHead === true,
+            living: false,
+            copiedAbilities: false,
+            createdByNen: true,
             lifespanHours: 24,
             diesWithCreator: 'kortopi',
           }),

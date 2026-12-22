@@ -217,12 +217,16 @@ export const catalogue01 = {
     ),
   ),
   'air-blow': e(
-    { suspended: 2.6, brake: 1, thrust: 0, nenLock: 1 },
+    { suspended: 2.6, brake: 1, thrust: 0 },
     [
-      a('Dissiper le verrou Nen du bossoir~Dispel the davit’s Nen lock', { nenLock: 0 }, 0.5),
+      a(
+        'Viser de la paume gauche, geste interrompu~Aim the left palm, attempt interrupted',
+        { signal: 1 },
+        0.5,
+      ),
       r(
-        a('Viser le levier nu~Aim at the bare lever', {}),
-        'L’émission ne libère que le verrou de Nen.~The emission only releases the Nen lock.',
+        a('Tenter de dissiper le verrou~Attempt to dispel the lock', {}),
+        'Aucune dissipation démontrée.~No dispelling effect has been established.',
       ),
     ],
     a(

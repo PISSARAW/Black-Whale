@@ -76,8 +76,8 @@ export const textureSurprise = defineAbility({
       label: 'Camoufler un objet',
       evidence: shown({
         kind: 'chapter',
-        chapter: 61,
-        label: 'ch. 61 — le faux bras contre Kastro',
+        chapter: 55,
+        label: 'ch. 55 — le faux bras contre Kastro',
       }),
       conditions: [requiresTarget('Un objet est visé')],
       effects: [
@@ -95,8 +95,8 @@ export const textureSurprise = defineAbility({
       label: 'Simuler une blessure',
       evidence: shown({
         kind: 'chapter',
-        chapter: 61,
-        label: 'ch. 61 — la blessure jouée pour tromper l’adversaire',
+        chapter: 55,
+        label: 'ch. 55 — la blessure jouée pour tromper l’adversaire',
       }),
       conditions: [requiresTarget('Une personne est visée')],
       effects: [
@@ -155,8 +155,8 @@ export const textureSurprise = defineAbility({
       label: 'Révéler au toucher',
       evidence: shown({
         kind: 'chapter',
-        chapter: 61,
-        label: 'ch. 61 — le contact met fin à la supercherie',
+        chapter: 55,
+        label: 'ch. 55 — le contact met fin à la supercherie',
       }),
       conditions: [effectIsLive('effectId', 'Un masque est en place')],
       effects: [setEffectState({ state: 'ENDED', attributes: { revealedBy: 'touch' } })],

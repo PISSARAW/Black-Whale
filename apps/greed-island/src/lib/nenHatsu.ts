@@ -1,5 +1,5 @@
 import { places, type Expedition } from './island'
-import { distance, walkable, type Point } from './terrain'
+import { continuousSurface, distance, type Point } from './terrain'
 
 const hatsu = {
   'biscuit-krueger': { name: 'Cookie', kind: 'rest', cost: 12, duration: 3 },
@@ -66,7 +66,11 @@ export function castHatsu(hatsu: Hatsu, expedition: Expedition, heading: number)
   const cast: NenCast = { hatsu, origin, target: origin, elapsed: 0 }
 
   if (hatsu.kind === 'rest') {
-    return { cast, message: 'Cookie restaure ton aura. Reste immobile pendant le soin.' }
+    return {
+      cast,
+      message:
+        'Reste immobile trois secondes pour achever les trente minutes simulées de massage et récupérer ton aura.',
+    }
   }
   if (hatsu.kind === 'seek') {
     const site = soughtCard(expedition)
@@ -79,7 +83,7 @@ export function castHatsu(hatsu: Hatsu, expedition: Expedition, heading: number)
   }
   if (hatsu.kind === 'strike') {
     const target = { x: origin.x + 8 * Math.sin(heading), y: origin.y + 12 * Math.cos(heading) }
-    if (!walkable(target, expedition.bridgeOpen))
+    if (!continuousSurface(origin, target, expedition.bridgeOpen))
       return { message: 'Vise un point au sol à portée du poing.' }
     return {
       cast: { ...cast, target },

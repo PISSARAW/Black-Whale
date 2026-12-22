@@ -336,7 +336,7 @@ export const ARENA_CONTRACTS: ArenaContract[] = [
     cost: 12,
     persistent: true,
     condition: 'transformed-limb',
-    risk: 'random-weapon-shape',
+    risk: 'occupied-hand',
     mechanic: 'body-weapon',
   },
 ]

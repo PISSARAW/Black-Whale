@@ -1,5 +1,6 @@
 import {
   asserted,
+  condition,
   attributeCounter,
   auraModifier,
   buildManifest,
@@ -46,12 +47,11 @@ export const camillaGuardianCoercion = defineAbility({
 
   site: {
     kind: 'coercive-beast',
-    instruction:
-      'Fulfil three unknown-condition contacts on one target; the third contact captures its control for remote command.',
+    instruction: 'Observe the guardian. Its trigger is unknown, so no command can be issued.',
     rule: 'The Beast’s total Manipulation is confirmed, but its actual activation conditions remain deliberately unknown.',
-    cost: 'Unknown conditions · represented as three unresolved contacts',
+    cost: 'Unrevealed activation conditions',
     color: '#d98cae',
-    action: 'Probe the first unknown condition',
+    action: 'Observe the guardian',
   },
 
   conditions: [
@@ -88,8 +88,8 @@ export const camillaGuardianCoercion = defineAbility({
       // shown so far: armed, masked, and waiting for a rule nobody has read.
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — le gardien attend, sans qu’on sache quoi',
+        chapter: 375,
+        label: 'ch. 375 — le gardien attend, sans qu’on sache quoi',
       }),
       effects: [setEffectState({ state: 'DORMANT' })],
     },
@@ -98,8 +98,8 @@ export const camillaGuardianCoercion = defineAbility({
       label: 'Préparer la coercition',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — le gardien est là, ses conditions ne le sont pas',
+        chapter: 375,
+        label: 'ch. 375 — le gardien est là, ses conditions ne le sont pas',
       }),
       gyo: 'le gardien lui-même ; ce qui le déclenche reste inconnu',
       effects: [
@@ -169,7 +169,16 @@ export const tubeppaGuardianSynthesis = defineAbility({
         kind: 'other',
         label: 'ce qui est synthétisé passe ensuite de main en main',
       }),
-      conditions: [requiresParameter('compound', 'Un composé est demandé')],
+      conditions: [
+        requiresParameter('compound', 'Un composé est demandé'),
+        declaredFlag('partnerConsented', true, 'Un partenaire collabore'),
+        requiresParameter('locationId', 'Lieu de remise'),
+        condition('batch', 'Le composé est déjà synthétisé', (ctx) =>
+          ctx.worldState?.entities['tubeppa-compound-' + param(ctx, 'compound')]?.kind === 'OBJECT'
+            ? 'MET'
+            : 'UNMET',
+        ),
+      ],
       effects: [
         moveEntity({
           entity: (ctx) => ({
@@ -185,8 +194,8 @@ export const tubeppaGuardianSynthesis = defineAbility({
       refusal: 'La capacité demande deux composants coopérants : seule, elle ne produit rien',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — la coopération est la condition',
+        chapter: 375,
+        label: 'ch. 375 — la coopération est la condition',
       }),
     },
 
@@ -196,7 +205,10 @@ export const tubeppaGuardianSynthesis = defineAbility({
         kind: 'other',
         label: 'la limite exacte des composés possibles n’est pas donnée',
       }),
-      conditions: [requiresParameter('compound', 'Un composé est demandé')],
+      conditions: [
+        requiresParameter('compound', 'Un composé est demandé'),
+        declaredFlag('partnerConsented', true, 'Un partenaire collabore'),
+      ],
       effects: [
         effect({
           kind: 'CUSTOM',
@@ -210,8 +222,8 @@ export const tubeppaGuardianSynthesis = defineAbility({
       label: 'Synthétiser',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — la synthèse demande un partenaire consentant',
+        chapter: 375,
+        label: 'ch. 375 — la synthèse demande un partenaire consentant',
       }),
       conditions: [
         requiresParameter('compound', 'Un composé est demandé'),
@@ -280,8 +292,8 @@ export const tysonGuardianEyeWogs = defineAbility({
       label: 'Rassembler les lecteurs',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — les lecteurs du Livre rassemblés',
+        chapter: 375,
+        label: 'ch. 375 — les lecteurs du Livre rassemblés',
       }),
       effects: [
         spawnNenEntity({ id: 'tyson-readers', kind: 'COHORT', label: 'Lecteurs du Livre' }),
@@ -306,10 +318,13 @@ export const tysonGuardianEyeWogs = defineAbility({
       label: 'Fixer un Eye-wog',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — l’Eye-wog se fixe au lecteur',
+        chapter: 375,
+        label: 'ch. 375 — l’Eye-wog se fixe au lecteur',
       }),
-      conditions: [requiresTarget('Un lecteur est visé')],
+      conditions: [
+        requiresTarget('Un lecteur est visé'),
+        declaredFlag('readBook', true, 'La cible a lu le livre de Tyson'),
+      ],
       effects: [auraModifier({ levy: true, returns: 'happiness', proportionalTo: 'adherence' })],
       cost: { label: 'Aura prélevée sur le lecteur', unit: 'aura' },
     },
@@ -320,8 +335,8 @@ export const tysonGuardianEyeWogs = defineAbility({
         'Le bonheur rendu est proportionnel à l’adhésion : sans elle, il n’y a rien à prélever',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — la règle énoncée avec la capacité',
+        chapter: 375,
+        label: 'ch. 375 — la règle énoncée avec la capacité',
       }),
     },
 
@@ -334,8 +349,8 @@ export const tysonGuardianEyeWogs = defineAbility({
       label: 'Punir la violation du tabou',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — la violation du tabou est punie',
+        chapter: 375,
+        label: 'ch. 375 — la violation du tabou est punie',
       }),
       conditions: [effectIsLive('effectId', 'Un Eye-wog est fixé')],
       effects: [setEffectState({ state: 'TRIGGERED', attributes: { taboo: 'violated' } })],
@@ -387,8 +402,8 @@ export const luzurusGuardianDesireTrap = defineAbility({
       label: 'Matérialiser le désir',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — la Bête donne au piégé ce qu’il désire',
+        chapter: 375,
+        label: 'ch. 375 — la Bête donne au piégé ce qu’il désire',
       }),
       conditions: [
         requiresTarget('Une cible est appâtée'),
@@ -410,8 +425,8 @@ export const luzurusGuardianDesireTrap = defineAbility({
       label: 'Refermer le piège',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — le piège se referme sur le désir satisfait',
+        chapter: 375,
+        label: 'ch. 375 — le piège se referme sur le désir satisfait',
       }),
       conditions: [
         effectIsLive('effectId', 'Un appât est en place'),
@@ -429,8 +444,8 @@ export const luzurusGuardianDesireTrap = defineAbility({
       refusal: 'La satisfaction volontaire du désir est le déclencheur : rien avant',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — le piège attend que l’appât soit pris',
+        chapter: 375,
+        label: 'ch. 375 — le piège attend que l’appât soit pris',
       }),
     },
 

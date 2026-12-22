@@ -33,6 +33,7 @@
   import type { Heard } from '$lib/tour/cast/hearing'
   import TourPainPackerControls from './TourPainPackerControls.svelte'
   import type { Space, Structure } from '$lib/tour/types'
+  import { treatmentMessage } from '$lib/tour/cookieTreatment'
   import { locale, t } from '$lib/i18n'
   import { localizeHatsu } from '$lib/i18n/hatsu'
   import {
@@ -562,8 +563,8 @@
         return say.bodyDisturbed(roomName(report.spaceId))
       case 'reshaped':
         return say.reshaped(report.metres)
-      case 'rested':
-        return say.rested(report.hours)
+      case 'massage': return treatmentMessage(report.interrupted, $locale)
+      case 'rested': return say.rested(report.hours)
       case 'mended':
         if (report.healed) return say.bodyMended(report.healed)
         return say.mended(report.spaceId ? roomName(report.spaceId) : '', report.solids)

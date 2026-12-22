@@ -20,6 +20,7 @@ import type { SolidHold, TourBook, TourBody, VowState } from './worldPieces'
  * the tests assert on it, and releasing the aura is `EMPTY_WORLD` again.
  */
 export interface TourWorld {
+  treatment?: import('../cookieTreatment').Treatment
   /** Authored reveal for scenarios that expose the full ship. */
   laidOpen: boolean
   /** The current activation and its owner. */

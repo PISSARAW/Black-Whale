@@ -1,5 +1,5 @@
 import {
-  asserted,
+  shown,
   bodyState,
   buildManifest,
   canUseNen,
@@ -47,8 +47,9 @@ export const indoorFish = defineAbility({
   actions: {
     release: {
       label: 'Lâcher les poissons',
-      evidence: asserted({
-        kind: 'other',
+      evidence: shown({
+        kind: 'chapter',
+        chapter: 97,
         label: 'les poissons ne survivent que dans une pièce close',
       }),
       conditions: [
@@ -57,6 +58,7 @@ export const indoorFish = defineAbility({
       ],
       effects: [
         spawnNenEntity({
+          reuseExisting: true,
           id: (ctx) => `indoor-fish-${param(ctx, 'locationId') ?? 'room'}`,
           kind: 'CONSTRUCT',
           label: 'Poissons squelettiques',
@@ -85,15 +87,24 @@ export const indoorFish = defineAbility({
 
     'room-opened': {
       label: 'La pièce s’ouvre',
-      evidence: asserted({
-        kind: 'other',
+      evidence: shown({
+        kind: 'chapter',
+        chapter: 97,
         label: 'l’ouverture met fin à la capacité et rend les blessures',
       }),
       conditions: [effectIsLive('effectId', 'Les poissons sont lâchés')],
       effects: [
         setEffectState({ state: 'ENDED', attributes: { reason: 'room-opened' } }),
-        // The damage lands all at once when the effect ends.
-        bodyState({ state: 'INJURED' }),
+        (ctx) => {
+          const victims = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']?.targets ?? []
+          return victims.flatMap((victim) => {
+            const body = Object.values(ctx.worldState?.entities ?? {}).find(
+              (e) => e.kind === 'BODY' && e.originalCharacterId === victim.id,
+            )
+            if (!body || ctx.worldState?.bodyStates[body.id] === 'DEAD') return []
+            return bodyState({ bodyId: body.id, state: 'INJURED' })(ctx)
+          })
+        },
       ],
       hint: 'Les blessures différées deviennent effectives',
     },

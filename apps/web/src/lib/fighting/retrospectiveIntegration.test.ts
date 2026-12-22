@@ -38,7 +38,7 @@ function ready(state: FightState): FightState {
 }
 
 describe('retrospective utility admission, clocks and network boundaries', () => {
-  it('requires entering criteria before dialing, consumes a limited allowance, and reports actual coordinates privately', () => {
+  it('requires entering criteria before dialing, consumes a limited allowance, and reports proximity privately without disclosing coordinates', () => {
     const state = phone()
     expect(performArsenalCommand(state, 'player', { action: 'history-phone-call' })).toBe(state)
     const criteria = ready(
@@ -48,11 +48,7 @@ describe('retrospective utility admission, clocks and network boundaries', () =>
       }),
     )
     const first = performArsenalCommand(criteria, 'player', { action: 'history-phone-call' })
-    expect(first.player.chrolloHistorical?.phone?.guidance).toMatchObject({
-      kind: 'located',
-      x: 52,
-      y: 0,
-    })
+    expect(first.player.chrolloHistorical?.phone?.guidance).toEqual({ kind: 'located' })
     const second = performArsenalCommand(ready(first), 'player', { action: 'history-phone-call' })
     expect(second.player.chrolloHistorical?.phone?.calls).toBe(2)
     const exhausted = ready(second)

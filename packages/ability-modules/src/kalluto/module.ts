@@ -1,4 +1,6 @@
 import {
+  condition,
+  effectIsLive,
   asserted,
   bodyState,
   buildManifest,
@@ -58,17 +60,18 @@ export const surveillancePaperDolls = defineAbility({
       label: 'Poser une poupée',
       evidence: shown({
         kind: 'chapter',
-        chapter: 358,
-        label: 'ch. 358 — la poupée posée là où l’on parle',
+        chapter: 225,
+        label: 'ch. 225 — un fragment sur la cible, la figurine sert de récepteur',
       }),
       gyo: 'la figurine de papier et le lien d’écoute qui remonte vers Kalluto',
       conditions: [requiresTarget('Une cible est suivie')],
       effects: [
         spawnNenEntity({
+          reuseExisting: true,
           id: (ctx) => dollId(ctx.targets[0] ?? 'target'),
           kind: 'NEN_ENTITY',
           label: 'Poupée de papier',
-          metadata: { undetectable: true },
+          metadata: { receiver: true },
         }),
         // Listening, never controlling: the distinction matters for the action
         // wheel, since the target keeps their own agency.
@@ -80,10 +83,21 @@ export const surveillancePaperDolls = defineAbility({
       label: 'Écouter',
       evidence: shown({
         kind: 'chapter',
-        chapter: 358,
-        label: 'ch. 358 — Kalluto rapporte ce que la poupée a entendu',
+        chapter: 225,
+        label: 'ch. 225 — Kalluto rapporte ce que la poupée a entendu',
       }),
-      conditions: [requiresParameter('locationId', 'Une pièce est écoutée')],
+      conditions: [
+        effectIsLive('effectId', 'Une poupée écoute'),
+        condition('receiver', 'Fragment posé sur cette cible', (ctx) =>
+          ctx.targets.length === 1 &&
+          ctx.worldState?.effects[param(ctx, 'effectId') ?? '']?.targets[0]?.id === ctx.targets[0]
+            ? 'MET'
+            : 'UNMET',
+        ),
+        condition('heard', 'Un fait a été entendu', (ctx) =>
+          listParam(ctx, 'overheardFactIds').length ? 'MET' : 'UNMET',
+        ),
+      ],
       effects: [
         (ctx) =>
           listParam(ctx, 'overheardFactIds').flatMap((factId) =>
@@ -97,13 +111,22 @@ export const surveillancePaperDolls = defineAbility({
     },
 
     'plant-on-a-person': {
-      label: 'Poser la poupée sur quelqu’un',
+      label: 'Poser un fragment sur quelqu’un',
+      gyo: 'Le fragment relié à la figurine de papier',
       evidence: asserted({
         kind: 'other',
         label: 'la figurine suit une cible aussi bien qu’une pièce',
       }),
       conditions: [requiresTarget('Une personne est suivie')],
-      effects: [controlLink({ vector: 'paper-doll', mode: 'listen' })],
+      effects: [
+        spawnNenEntity({
+          reuseExisting: true,
+          id: (ctx) => dollId(ctx.targets[0]!),
+          kind: 'NEN_ENTITY',
+          label: 'Poupée de papier',
+        }),
+        masked(controlLink({ vector: 'paper-doll', mode: 'listen' })),
+      ],
     },
 
     'act-through-the-doll': {
@@ -114,6 +137,7 @@ export const surveillancePaperDolls = defineAbility({
     dismiss: {
       label: 'Retirer la poupée',
       evidence: asserted({ kind: 'other', label: 'la figurine se reprend sans laisser de trace' }),
+      conditions: [effectIsLive('effectId', 'Une poupée écoute')],
       effects: [setEffectState({ state: 'ENDED' })],
     },
   },
@@ -141,6 +165,13 @@ export const surveillancePaperDolls = defineAbility({
  * Confetti that marks before it cuts. The marker is an effect in its own right,
  * so a target can be tagged long before anything happens to them.
  */
+const marked = condition('marked-target', 'Le fragment est planté dans cette cible', (ctx) => {
+  const mark = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+  return mark?.attributes.marker === 'confetti' && mark.targets.some((t) => t.id === ctx.targets[0])
+    ? 'MET'
+    : 'UNMET'
+})
+
 export const danceOfTheSerpentsBite = defineAbility({
   id: 'dance-of-the-serpents-bite',
   name: "Dance of the Serpent's Bite",
@@ -177,8 +208,8 @@ export const danceOfTheSerpentsBite = defineAbility({
       label: 'Marquer de confettis',
       evidence: shown({
         kind: 'chapter',
-        chapter: 358,
-        label: 'ch. 358 — les confettis déposés avant la frappe',
+        chapter: 226,
+        label: 'ch. 226 — les confettis déposés avant la frappe',
       }),
       conditions: [requiresTarget('Une cible est marquée')],
       effects: [
@@ -194,10 +225,14 @@ export const danceOfTheSerpentsBite = defineAbility({
       label: 'Frapper en nuée',
       evidence: shown({
         kind: 'chapter',
-        chapter: 358,
-        label: 'ch. 358 — l’essaim de papier tranche',
+        chapter: 226,
+        label: 'ch. 226 — l’essaim de papier tranche',
       }),
-      conditions: [requiresTarget('Une cible est prise dans la nuée')],
+      conditions: [
+        effectIsLive('effectId', 'Le fragment est en place'),
+        marked,
+        requiresTarget('Une cible est prise dans la nuée'),
+      ],
       effects: [bodyState({ state: 'INJURED' })],
     },
 
@@ -211,10 +246,14 @@ export const danceOfTheSerpentsBite = defineAbility({
       label: 'Frapper',
       evidence: shown({
         kind: 'chapter',
-        chapter: 358,
-        label: 'ch. 358 — la cible marquée est atteinte',
+        chapter: 226,
+        label: 'ch. 226 — la cible marquée est atteinte',
       }),
-      conditions: [requiresTarget('Une cible marquée est frappée')],
+      conditions: [
+        effectIsLive('effectId', 'Le fragment est en place'),
+        marked,
+        requiresTarget('Une cible marquée est frappée'),
+      ],
       effects: [
         constraint({
           rules: ['Les confettis guident l’attaque vers la cible marquée.'],

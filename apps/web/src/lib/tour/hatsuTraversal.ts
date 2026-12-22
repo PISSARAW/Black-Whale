@@ -19,13 +19,12 @@ export function wormExit(
 ): { to: string; world: TourWorld; report: TourReport } | null {
   const worm = world.worm
   if (!worm?.b || !spaceId || spaceId === arrivedFrom) return null
-  const to = spaceId === worm.a ? worm.b : spaceId === worm.b ? worm.a : null
-  if (!to) return null
-
-  const crossings = worm.crossings + 1
-  if (crossings >= 3) {
-    return { to, world: { ...world, worm: null }, report: { kind: 'worm-spent' } }
-  }
+  // The outward frame and the return hatch each open once, in that order.
+  if (worm.crossings === 1 && spaceId === worm.b)
+    return { to: worm.a, world: { ...world, worm: null }, report: { kind: 'worm-spent' } }
+  if (worm.crossings !== 0 || spaceId !== worm.a) return null
+  const to = worm.b
+  const crossings = 1
   return {
     to,
     world: { ...world, worm: { ...worm, crossings } },

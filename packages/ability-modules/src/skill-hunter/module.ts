@@ -1,4 +1,8 @@
 import {
+  condition,
+  effectAttribute,
+  bodyStateOf,
+  declaredFlag,
   abilityGrant,
   abilityRevoke,
   buildManifest,
@@ -67,11 +71,14 @@ export const skillHunter = defineAbility({
       label: 'Voler une capacité',
       evidence: shown({
         kind: 'chapter',
-        chapter: 106,
-        label: 'ch. 106 — les quatre conditions, en moins d’une heure',
+        chapter: 98,
+        label: 'ch. 98 — les quatre conditions, en moins d’une heure',
       }),
       conditions: [
         requiresTarget('Une victime est au contact'),
+        condition('living-creator', 'Le créateur est encore vivant', (ctx) =>
+          bodyStateOf(ctx, ctx.targets[0] ?? '') === 'DEAD' ? 'UNMET' : 'MET',
+        ),
         requiresParameter('targetAbilityId', 'La capacité volée est identifiée'),
         checklist(
           'skill-hunter',
@@ -100,16 +107,33 @@ export const skillHunter = defineAbility({
       label: 'Le créateur est mort',
       evidence: shown({
         kind: 'chapter',
-        chapter: 371,
-        label: 'ch. 371 — Gallery Fake s’éteint avec Kortopi',
+        chapter: 357,
+        label: 'ch. 357 — Gallery Fake s’éteint avec Kortopi',
       }),
-      conditions: [effectIsLive('effectId', 'La page existe encore')],
+      conditions: [
+        effectIsLive('effectId', 'La page existe encore'),
+        condition(
+          'creator-dead',
+          'Le créateur de cette page est mort, sans Nen post mortem',
+          (ctx) => {
+            const creator = effectAttribute(ctx, 'creatorId')
+            if (typeof creator !== 'string') return 'UNKNOWN'
+            if (
+              effectAttribute(ctx, 'storedAbilityId') === 'sun-and-moon' ||
+              effectAttribute(ctx, 'postMortem')
+            )
+              return 'UNMET'
+            return bodyStateOf(ctx, creator) === 'DEAD' ? 'MET' : 'UNMET'
+          },
+        ),
+      ],
       // A page whose creator died stops working — unless it was post-mortem, in
       // which case the world-engine invariant keeps it alive and this action is
       // simply never taken for it.
       effects: [
         abilityRevoke({
-          ownerId: 'chrollo-lucilfer',
+          ownerId: (ctx) => ctx.actorId,
+          abilityId: (ctx) => effectAttribute(ctx, 'storedAbilityId') as string,
           reason: 'creator-died',
         }),
         setEffectState({ state: 'ENDED', attributes: { reason: 'creator-died' } }),
@@ -123,8 +147,8 @@ export const skillHunter = defineAbility({
       // outlives its creator, and the timeline shows the difference.
       evidence: shown({
         kind: 'chapter',
-        chapter: 371,
-        label: 'ch. 371 — les marques posées continuent d’exister',
+        chapter: 354,
+        label: 'ch. 354 — les marques posées continuent d’exister',
       }),
       conditions: [effectIsLive('effectId', 'La page existe encore')],
       effects: [setEffectState({ state: 'ACTIVE', attributes: { postMortem: true } })],
@@ -136,8 +160,8 @@ export const skillHunter = defineAbility({
         'Voir la capacité, interroger, obtenir la réponse, toucher paume contre couverture — les quatre, en moins d’une heure',
       evidence: shown({
         kind: 'chapter',
-        chapter: 106,
-        label: 'ch. 106 — les conditions énoncées par Chrollo',
+        chapter: 98,
+        label: 'ch. 98 — les conditions énoncées par Chrollo',
       }),
     },
 
@@ -190,11 +214,31 @@ export const doubleFace = defineAbility({
       label: 'Employer les deux capacités',
       evidence: shown({
         kind: 'chapter',
-        chapter: 372,
-        label: 'ch. 372 — les deux pages actives dans le même combat',
+        chapter: 351,
+        label: 'ch. 351 — les deux pages actives dans le même combat',
       }),
-      conditions: [effectIsLive('effectId', 'Le marque-page est posé')],
-      effects: [setEffectState({ state: 'ACTIVE', attributes: { simultaneous: 2 } })],
+      conditions: [
+        effectIsLive('effectId', 'Le marque-page est posé'),
+        condition('second-page', 'Une seconde page distincte est ouverte', (ctx) => {
+          const id = param(ctx, 'targetAbilityId')
+          if (!id) return 'UNKNOWN'
+          return ctx.worldState?.abilitiesByOwner[ctx.actorId]?.includes(id) &&
+            effectAttribute(ctx, 'bookmarkedAbilityId') !== id &&
+            !['skill-hunter', 'double-face'].includes(id)
+            ? 'MET'
+            : 'UNMET'
+        }),
+      ],
+      effects: [
+        setEffectState({
+          state: 'ACTIVE',
+          attributes: (ctx) => ({
+            simultaneous: 2,
+            handsFree: false,
+            secondAbilityId: param(ctx, 'targetAbilityId'),
+          }),
+        }),
+      ],
     },
 
     'bookmark-a-third': {
@@ -202,18 +246,27 @@ export const doubleFace = defineAbility({
       refusal: 'Deux capacités au plus : le marque-page n’en tient pas davantage',
       evidence: shown({
         kind: 'chapter',
-        chapter: 372,
-        label: 'ch. 372 — la limite énoncée avec la capacité',
+        chapter: 351,
+        label: 'ch. 351 — la limite énoncée avec la capacité',
       }),
     },
 
     'keep-the-hands-free': {
       label: 'Garder les mains libres',
-      refusal: 'Le livre occupe les deux mains tant que les pages tournent',
+      conditions: [
+        effectIsLive('effectId', 'Une page est marquée'),
+        declaredFlag('bookClosed', true, 'Le livre est fermé'),
+      ],
+      effects: [
+        setEffectState({
+          state: 'ACTIVE',
+          attributes: { handsFree: true, simultaneous: 1, secondAbilityId: null },
+        }),
+      ],
       evidence: shown({
         kind: 'chapter',
-        chapter: 372,
-        label: 'ch. 372 — les mains prises par la lecture',
+        chapter: 351,
+        label: 'ch. 351 — le marque-page libère les mains une fois le livre fermé',
       }),
     },
 
@@ -221,10 +274,18 @@ export const doubleFace = defineAbility({
       label: 'Poser le marque-page',
       evidence: shown({
         kind: 'chapter',
-        chapter: 372,
-        label: 'ch. 372 — le marque-page tient deux capacités à la fois',
+        chapter: 351,
+        label: 'ch. 351 — le marque-page tient deux capacités à la fois',
       }),
-      conditions: [requiresParameter('targetAbilityId', 'Une page est marquée')],
+      conditions: [
+        requiresParameter('targetAbilityId', 'Une page est marquée'),
+        condition('owned-page', 'La page existe dans le livre', (ctx) => {
+          const id = param(ctx, 'targetAbilityId')
+          if (!id || !ctx.worldState) return 'UNKNOWN'
+          if (['double-face', 'skill-hunter'].includes(id)) return 'UNMET'
+          return ctx.worldState.abilitiesByOwner[ctx.actorId]?.includes(id) ? 'MET' : 'UNMET'
+        }),
+      ],
       effects: [
         effect({
           kind: 'ABILITY_GRANT',

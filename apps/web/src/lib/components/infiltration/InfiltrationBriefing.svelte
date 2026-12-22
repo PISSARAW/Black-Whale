@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { equipNen } from '$lib/nen/loadout'
   import { onMount } from 'svelte'
   import { locale, t } from '$lib/i18n'
   import { INFILTRATION_HATSU, type ForgerySurface } from '$lib/infiltration/hatsu'
@@ -170,7 +171,7 @@
             aria-pressed={game.hatsu.id === ability.id}
             aria-keyshortcuts={index < 9 ? String(index + 1) : undefined}
             class="rounded border border-slate-700 p-3 text-left aria-pressed:border-fuchsia-400"
-            onclick={() => send({ type: 'SELECT_HATSU', id: ability.id })}
+            onclick={() => equipNen(ability.id)}
           >
             <strong class="block text-sm">{ability.name}</strong>
             <span class="text-xs text-fuchsia-200">{$t.infiltration.hatsuRoles[ability.role]}</span>

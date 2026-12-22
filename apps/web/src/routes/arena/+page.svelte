@@ -23,7 +23,7 @@
     type ArenaDifficulty,
     type OpponentDoctrine,
   } from '$lib/arena/ai'
-  import { arenaHatsuEffect, worksInArena } from '$lib/arena/hatsu'
+  import { arenaHatsuEffect } from '$lib/arena/hatsu'
   import { arenaDefinition } from '$lib/arena/hatsu/contract'
   import { zoneFromPitch } from '$lib/arena/targeting'
   import { playArenaHatsu, playArenaImpact } from '$lib/arena/audio'
@@ -89,7 +89,7 @@
   import { loadTourSimulation, saveTourSimulation } from '$lib/tour/simulation/persistence'
   import { localizeHatsu } from '$lib/i18n/hatsu'
   import TourMinimapPanel from '$lib/components/tour/TourMinimapPanel.svelte'
-  import { activeHatsu, closeHatsuGate, hatsuPanelOpen, openHatsuGate } from '$lib/nen/hatsuState'
+  import { activeHatsu, hatsuPanelOpen } from '$lib/nen/hatsuState'
   import { ModeNenState } from '$lib/nen/modeState.svelte'
   import type { Apparition } from '$lib/tour/apparitions'
   import type { Space, Structure, Vec2 } from '$lib/tour/types'
@@ -1028,13 +1028,6 @@
     }
     bestGrade = safeStorageGet(localStorage, 'black-whale:arena-best-grade')
     clashBindings = readBindings(localStorage)
-    openHatsuGate({
-      admits: worksInArena,
-      reason:
-        $locale === 'fr'
-          ? 'Arena ne propose que les Hatsu dont les règles s’appliquent à un duel direct.'
-          : 'Arena only offers Hatsu whose rules apply to a direct duel.',
-    })
     document.addEventListener('keydown', onKeyDown, true)
     document.addEventListener('keyup', onKeyUp, true)
     window.addEventListener('blur', onKeyUp)
@@ -1048,7 +1041,6 @@
     window.removeEventListener('blur', onKeyUp)
     cancelAnimationFrame(frame)
     for (const timer of motionTimers) window.clearTimeout(timer)
-    closeHatsuGate()
   })
 </script>
 

@@ -148,6 +148,7 @@ const STATIC_SOUND: Partial<Record<TourReport['kind'], () => void>> = {
   reinforced: landAPunch,
   projected: skipThroughTime,
   reshaped: grindThroughSpace,
+  massage: skipThroughTime,
   rested: skipThroughTime,
   returned: skipThroughTime,
   'body-disturbed': skipThroughTime,

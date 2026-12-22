@@ -115,7 +115,7 @@ describe('Body and Soul', () => {
         actionId: 'interrogate',
         targets: ['soldier-1'],
         targetRefs: [{ id: 'soldier-1', kind: 'CHARACTER' }],
-        parameters: { question: 'who-sent-you', bodyId: 'soldier-1' },
+        parameters: { question: 'who-sent-you', punchLanded: true, bodyId: 'soldier-1' },
       }),
     )
     const knowledge = (result.events ?? []).filter((event) => event.type === 'KNOWLEDGE_GRANTED')
@@ -133,6 +133,7 @@ describe('Saiyu — three monkeys', () => {
           actorId: 'saiyu',
           actor: { id: 'saiyu', kind: 'CHARACTER' },
           actionId: `send-${monkey}`,
+          parameters: { hit: true },
           targets: ['soldier-1'],
           targetRefs: [{ id: 'soldier-1', kind: 'CHARACTER' }],
         }),

@@ -19,7 +19,7 @@ export interface ChrolloHistoricalState {
     dayFrame: number
     number: string
     criterion?: string
-    guidance?: { kind: 'absent' | 'nearby' | 'located'; x?: number; y?: number }
+    guidance?: { kind: 'absent' | 'nearby' | 'located' }
   }
   appearance?: { owner: FightSide; model: FighterId }
 }

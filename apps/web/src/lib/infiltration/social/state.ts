@@ -35,6 +35,12 @@ export interface SocialState {
   observations?: Partial<Record<WitnessId, { at: number; reason: SuspicionReason }>>
   statements?: { witnessId: WitnessId; facts: CoverClaimV3[] }[]
   exposure?: { alert: number; integrityLoss: number; until: number }
+  acquisition?: {
+    witnessId: WitnessId
+    abilityId: BorrowableHatsuId
+    started: number
+    stage: number
+  }
   borrowSelection?: BorrowableHatsuId
   borrowed?: { abilityId: BorrowableHatsuId; witnessId: WitnessId; remainingUses: number }
   surveillanceOrigin?: Vec2

@@ -1313,10 +1313,7 @@ export const en = {
           `${attack} · ${affected} affected user${affected === 1 ? '' : 's'}${unreadable ? ` · ${unreadable} signature${unreadable === 1 ? '' : 's'} it cannot read` : ''}`,
         blastSolidRefused: (solid: string) =>
           `You hold the palm on ${solid} and nothing follows. Air Blow's rate and reach are not given: the catalogue concedes an emission from the left palm and says the precise functioning remains unknown, so the walk will not draw you a second gust it has no authority for.`,
-        stripped: (room: string, count: number) =>
-          count
-            ? `${count} hold${count > 1 ? 's' : ''} blown off ${room} · nothing was moved`
-            : `Nothing was holding ${room}`,
+        stripped: (room: string, _count: number) => `Left palm aimed at ${room}. The outcome remains unknown.`,
         laidOpen: (spaces: number, decks: number) =>
           `Every category at 100% · ${spaces} rooms across ${decks} levels held open at once`,
         eyesTurned: (who: string | null) =>
@@ -1453,7 +1450,7 @@ export const en = {
         beastRaised: (room: string, solids: number) =>
           solids
             ? `The beast hangs over ${room} · ${solids} thing${solids === 1 ? '' : 's'} off the deck and turning`
-            : `The beast hangs over ${room} · nothing in it to lift`,
+            : `Camilla’s guardian in ${room} · trigger unknown`,
         beastDismissed: (room: string, solids: number) =>
           solids
             ? `The beast lets ${room} go · ${solids} thing${solids === 1 ? '' : 's'} back on the floor`
@@ -1462,7 +1459,7 @@ export const en = {
           `The wheel is turning over ${room} · a coin worth ${coin} at its mouth, and worth nothing until somebody takes it`,
         wheelDismissed: (room: string) => `The wheel goes out of ${room}, coin and all`,
         coinTaken: (value: number, gilded: number) =>
-          `Taken: ${value} · you carry ${gilded} of it now, and the next one out is worth ten times this`,
+          `Taken: ${value} · you carry ${gilded} of it now, the next coin is due tomorrow`,
         liePushed: (solid: string, metres: number) =>
           metres
             ? `First contact · ${solid} is shoved, and marked for a second`

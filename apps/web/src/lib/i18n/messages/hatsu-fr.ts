@@ -166,7 +166,7 @@ export const hatsuFr: Record<HatsuId, HatsuTextOverride> = {
     action: 'Marquer la victime visée',
     instruction:
       'Choisissez la victime lointaine ; le sacrifié est choisi avec elle parmi les siens, puis dissimulé — utilisez le Gyo pour trouver la marque avant de la dépenser.',
-    rule: 'La marque dormante s’éveille chez son porteur dès la naissance et ne tue la cible présélectionnée qu’à la mort de ce sacrifié.',
+    rule: 'La mort du porteur déclenche la malédiction préparée. Son effet précis et la mort de la cible ne sont pas confirmés.',
     cost: 'Enfant sacrifié préparé · mort · Nen post-mortem',
   },
   'benjamin-baton': {
@@ -181,8 +181,8 @@ export const hatsuFr: Record<HatsuId, HatsuTextOverride> = {
     name: 'Air Blow',
     action: 'Tirer le souffle de la paume',
     instruction:
-      'Cliquez un élément à n’importe quelle distance pour lui retirer les protections qu’une autre technique y a posées ; rien n’est déplacé, rien n’est touché.',
-    rule: 'L’attaque d’émission héritée frappe sans contact direct ; ses conditions complètes restent inconnues.',
+      'Visez un élément de la paume gauche pour reproduire le geste interrompu.',
+    rule: 'La tentative de Vincent est interrompue. Son effet et sa portée restent inconnus.',
     cost: 'Aura émise inconnue',
   },
   'secret-window': {
@@ -190,7 +190,7 @@ export const hatsuFr: Record<HatsuId, HatsuTextOverride> = {
     action: 'Attacher la chouette',
     instruction:
       'Attachez une chouette à un personnage de la carte pour garder un flux en direct et révéler les déplacements ou la mort consignés au chapitre suivant. Appuyez sur R pour choisir le hibou envoyé : libre dans le vaisseau, sur votre épaule, ou lâché sans visée.',
-    rule: 'La chouette écoute à travers les cloisons, suit sa cible au toucher et conserve les images antérieures pour un examen ultérieur.',
+    rule: 'Un hibou écoute à travers les cloisons, un autre suit une personne après contact. La fonction du troisième reste inconnue. Le tirage et les durées sont propres au jeu.',
     cost: 'Une chouette de surveillance attachée',
   },
   culdcept: {
@@ -253,7 +253,7 @@ export const hatsuFr: Record<HatsuId, HatsuTextOverride> = {
     name: 'Magical Esthetician Cookie',
     action: 'Choisir une section à restaurer',
     instruction:
-      'Cliquez une section fatiguée pour la restaurer, tandis que Cookie ramène les filtres de chapitre, la profondeur de carte et l’avancement des événements à un état reposé.',
+      'Sélectionnez une section et gardez Cookie active trois secondes pour simuler trente minutes de massage.',
     rule: 'Cookie soulage l’épuisement et comprime des heures de repos en un court soin.',
     cost: 'Un seul soin à la fois',
   },
@@ -357,9 +357,9 @@ export const hatsuFr: Record<HatsuId, HatsuTextOverride> = {
     name: 'Love Dial 6700',
     action: 'Prendre un relevé d’affinité',
     instruction:
-      'Composez depuis une zone pour savoir seulement si le partenaire idéal est à portée ; le combiné refuse ensuite jusqu’à ce que vous bougiez, et il n’a que six appels par jour.',
+      'Composez le numéro obtenu selon vos critères. Dans cet exercice, changez de zone avant de rappeler.',
     rule: 'L’outil de divination en forme de téléphone guide son utilisateur vers la personne désirée à travers des relevés de compatibilité changeants.',
-    cost: 'Les relevés répétés affinent la direction',
+    cost: 'Quatre appels par journée de jeu',
   },
   'lovely-ghostwriter': {
     name: 'Lovely Ghostwriter',
@@ -381,7 +381,7 @@ export const hatsuFr: Record<HatsuId, HatsuTextOverride> = {
     name: 'Black Voice',
     action: 'Planter une antenne',
     instruction:
-      'Plantez les deux antennes dans des boutons ou des liens, puis cliquez n’importe où ; l’ordre part dans l’une des deux et ne dit jamais laquelle.',
+      'Posez une antenne sur un bouton ou un lien. Cliquez à nouveau pour le commander. La seconde antenne permet de contrôler une autre cible.',
     rule: 'L’antenne accorde un contrôle total à distance jusqu’à son retrait ou la destruction de la cible.',
     cost: 'Une antenne et un contrôleur',
   },
@@ -398,7 +398,7 @@ export const hatsuFr: Record<HatsuId, HatsuTextOverride> = {
     action: 'Projeter le double',
     instruction:
       'Envoyez le double hors d’une section et il traverse tout ; toucher le corps endormi qu’il a laissé derrière lui le ramène aussitôt.',
-    rule: 'La conscience de Hanzo quitte son corps endormi sous forme de double invisible, mais doit revenir si l’on dérange ce corps.',
+    rule: 'Hanzo contrôle un double capable de traverser les murs et de maîtriser une personne. Déranger son corps endormi interrompt la projection.',
     cost: 'Un corps inconscient et immobile',
   },
   'biohazard-hinrigh': {
@@ -477,7 +477,7 @@ export const hatsuFr: Record<HatsuId, HatsuTextOverride> = {
     name: 'Ripper Cyclotron',
     action: 'Choisir une cible et armer le bras',
     instruction:
-      'Enroulez le bras sur une cible, puis frappez-en une autre ; en dessous de quatre tours il ne se passe rien, au-delà de sept les passants sont emportés aussi.',
+      'Tournez le bras sur un élément puis frappez-en un autre. Chaque tour renforce le prochain coup.',
     rule: 'Chaque tour complet du bras augmente l’aura concentrée dans le coup suivant.',
     cost: 'Temps d’armement visible',
   },
@@ -501,9 +501,9 @@ export const hatsuFr: Record<HatsuId, HatsuTextOverride> = {
     name: 'Prédateur',
     action: 'Commencer l’analyse d’une cible',
     instruction:
-      'Consultez trois fois un même Hatsu répertorié par vous-même ; Prédateur le contre ensuite partout où il est porté, au prix de tout votre Nen pendant quarante-huit heures.',
+      'Étudiez seul une manifestation. Prédateur dévore cette manifestation et le succès prive Rihan de Nen pendant quarante-huit heures.',
     rule: 'Prédateur devient plus fort et plus spécialisé à mesure que Rihan déduit correctement les conditions d’un pouvoir ennemi.',
-    cost: 'Analyse juste · faible face à l’inconnu',
+    cost: 'Analyse personnelle · inefficace si le pouvoir est déjà connu',
   },
   'saiyu-priest-staff': {
     name: 'Bâton du moine',
@@ -652,27 +652,26 @@ export const hatsuFr: Record<HatsuId, HatsuTextOverride> = {
   },
   'padaille-weapon-transformation': {
     name: 'Je viens te chercher',
-    action: 'Frapper avec ce que le bras est devenu',
-    instruction:
-      'Frappez une cible et voyez ce qu’est devenu le bras : un marteau l’enfonce dans le sol, une perceuse y perce un trou, une hache la coupe en deux.',
-    rule: 'Le bras prend l’une des trois formes au hasard — Padaille change son propre corps en outils qu’il connaît plutôt que d’invoquer un équipement, mais il ne choisit pas laquelle répond.',
-    cost: 'Membre transformé · aucun mot à dire sur la forme',
+    action: 'Frapper avec la main transformée',
+    instruction: 'La main droite prend la forme d’un marteau, d’une perceuse ou d’une hache.',
+    rule: 'Le tirage de l’outil et les dégâts sur le décor sont des choix de jeu. Le chapitre 391 montre les trois formes.',
+    cost: 'Main droite transformée',
   },
   'camilla-guardian-coercion': {
     name: 'Coercition de la bête gardienne de Camilla',
-    action: 'Sonder la première condition inconnue',
+    action: 'Observer la bête gardienne',
     instruction:
-      'Réalisez trois contacts à condition inconnue sur une même cible ; le troisième contact capture son contrôle et permet de la commander à distance.',
+      'Observez la bête. Son déclencheur reste inconnu et aucune commande ne peut être donnée.',
     rule: 'La manipulation totale de la bête est confirmée, mais ses conditions réelles d’activation restent volontairement inconnues.',
-    cost: 'Conditions inconnues · représentées par trois contacts non résolus',
+    cost: 'Conditions d’activation inconnues',
   },
   'zhanglei-guardian-coins': {
     name: 'Pièces de la bête gardienne',
     action: 'Frapper une pièce de valeur un',
     instruction:
-      'Revenez sur le même détenteur pour multiplier la pièce par dix et finir par l’éveiller ; donner la pièce à quelqu’un d’autre la remet à 1 et efface ce qui était accumulé.',
+      'Revenez sur le détenteur pour simuler dix jours de garde. La pièce passe de 1 à 10. Les pouvoirs ultérieurs restent inconnus.',
     rule: 'Une pièce est produite chaque jour, accumule du Nen au fil du temps et retombe à la valeur un dès que son propriétaire change.',
-    cost: 'Longue accumulation · le transfert remet la valeur à zéro',
+    cost: 'Longue accumulation · le transfert ramène la valeur à un',
   },
   'tserriednich-guardian-lie-marks': {
     name: 'Transformation aux trois mensonges',

@@ -1,3 +1,4 @@
+import { canBindSpider } from '../../nen/cast'
 /**
  * A held technique, aimed at the person in front of you.
  *
@@ -338,7 +339,7 @@ const REFUSED: Partial<Record<BodyKind, ReachRefusal>> = {
 const CONDITIONS: Partial<Record<BodyKind, (input: ReachInput) => ReachRefusal | null>> = {
   // The vow. Kurapika's chain closes on the Troupe and, if he turned it on
   // anyone else, on his own heart — so the walk refuses rather than performs.
-  'chain-bind': (input) => (input.dossier?.factionId === CHAIN_JAIL_FACTION ? null : 'oath'),
+  'chain-bind': (input) => (canBindSpider(input.dossier?.factionId === CHAIN_JAIL_FACTION) ? null : 'oath'),
   'heart-vow': (input) => (input.emperorTime ? null : 'emperor-time'),
 
   // Theta fires to see whether a student can hold Zetsu under pressure. There

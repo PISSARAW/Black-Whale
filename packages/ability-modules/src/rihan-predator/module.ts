@@ -1,9 +1,11 @@
 import {
-  abilityRevoke,
+  condition,
+  effectAttribute,
+  setEffectState,
+  requiresTarget,
   attributeCounter,
   buildManifest,
   canUseNen,
-  constraint,
   defineAbility,
   effect,
   effectAttributeAtLeast,
@@ -13,9 +15,7 @@ import {
   numberParam,
   param,
   person,
-  requiresParameter,
   shown,
-  soleObserverOf,
   spawnNenEntity,
 } from '@black-whale/ability-sdk'
 
@@ -24,26 +24,56 @@ const SEAL_HOURS = 48
 /** Analysis is complete at a hundred percent, and not before. */
 const COMPLETE = 100
 
-/**
- * Predator — Rihan
- *
- * The only ability in the catalogue whose activation condition is the knowledge
- * engine itself: the analysis counts only if Rihan is the sole observer of what
- * he learned. Information handed to him by somebody else voids it, so the
- * condition checks that no other observer holds the same facts.
- */
+const independent = condition(
+  'independent',
+  'Déduction personnelle sur une capacité inconnue',
+  (ctx) => {
+    const id = param(ctx, 'targetAbilityId')
+    if (!id || !ctx.worldState) return 'UNKNOWN'
+    const known = ctx.worldState.knowledgeByObserver[ctx.actorId] ?? {}
+    if (known['mechanics:' + id]?.state === 'KNOWN' || ctx.parameters?.informed === true)
+      return 'UNMET'
+    return ctx.worldState.abilitiesByOwner[ctx.actorId]?.includes(id) ? 'UNMET' : 'MET'
+  },
+)
+const sameAnalysis = [
+  effectIsLive('effectId', 'Une analyse est en cours'),
+  independent,
+  condition('same-prey', 'Même capacité et même porteur', (ctx) => {
+    const id = param(ctx, 'targetAbilityId')
+    const owner = effectAttribute(ctx, 'subjectId')
+    return !!id &&
+      typeof owner === 'string' &&
+      ctx.targets.length === 1 &&
+      ctx.targets[0] === owner &&
+      effectAttribute(ctx, 'targetAbilityId') === id &&
+      ctx.worldState?.effects[param(ctx, 'effectId') ?? '']?.state === 'ACTIVE'
+      ? 'MET'
+      : 'UNMET'
+  }),
+]
+const prey = condition('manifestation', 'Manifestation active de la capacité étudiée', (ctx) => {
+  const e = ctx.worldState?.effects[param(ctx, 'preyEffectId') ?? '']
+  if (!e) return 'UNKNOWN'
+  return e.source.id === ctx.targets[0] &&
+    e.abilityId === param(ctx, 'targetAbilityId') &&
+    e.state === 'ACTIVE'
+    ? 'MET'
+    : 'UNMET'
+})
+
 export const rihanPredator = defineAbility({
   id: 'rihan-predator',
   name: 'Predator',
   owner: 'rihan',
-  category: 'specialist',
+  category: 'conjurer',
 
   site: {
     kind: 'predator',
     instruction:
-      'Read one registered Hatsu three times on your own; Predator then counters it everywhere it is carried, and costs all Nen for forty-eight hours.',
+      'Study one manifestation independently. Consuming it seals your own Nen for forty-eight hours.',
     rule: 'Predator becomes stronger and more specialized as Rihan correctly deduces an enemy ability’s conditions.',
-    cost: 'Accurate analysis · weak against unknowns',
+    cost: 'Accurate analysis · ineffective with prior knowledge',
     color: '#7bb66c',
     action: 'Begin analyzing a target',
   },
@@ -57,7 +87,7 @@ export const rihanPredator = defineAbility({
     mechanic: 'analysis',
   },
 
-  conditions: [canUseNen(), isConscious()],
+  conditions: [canUseNen({ automaticTrigger: 'finish-seal' }), isConscious()],
 
   targets: [person()],
 
@@ -72,16 +102,32 @@ export const rihanPredator = defineAbility({
       label: 'Analyser une capacité',
       evidence: shown({
         kind: 'chapter',
-        chapter: 396,
-        label: 'ch. 396 — l’analyse menée seul, de bout en bout',
+        chapter: 381,
+        label: 'ch. 381 — l’analyse menée seul, de bout en bout',
       }),
-      conditions: [requiresParameter('targetAbilityId', 'Une capacité cible est désignée')],
+      conditions: [
+        requiresTarget('Un porteur est désigné'),
+        independent,
+        condition('observed', 'La cible présente cette capacité', (ctx) => {
+          const id = param(ctx, 'targetAbilityId'),
+            owner = ctx.targets[0]
+          if (!id || !owner || !ctx.worldState) return 'UNKNOWN'
+          if (owner === ctx.actorId || ctx.targets.length !== 1) return 'UNMET'
+          return ctx.worldState.abilitiesByOwner[owner]?.includes(id) ||
+            Object.values(ctx.worldState.effects).some(
+              (e) => e.source.id === owner && e.abilityId === id && e.state === 'ACTIVE',
+            )
+            ? 'MET'
+            : 'UNMET'
+        }),
+      ],
       effects: [
         effect({
           kind: 'CUSTOM',
           discriminator: 'analysis',
           attributes: (ctx) => ({
             targetAbilityId: param(ctx, 'targetAbilityId'),
+            subjectId: ctx.targets[0],
             progress: 0,
             rules: [
               'L’analyse doit être menée seul.',
@@ -100,13 +146,13 @@ export const rihanPredator = defineAbility({
       label: 'Poursuivre l’analyse',
       evidence: shown({
         kind: 'chapter',
-        chapter: 396,
-        label: 'ch. 396 — l’analyse avance avec le temps passé sur la cible',
+        chapter: 381,
+        label: 'ch. 381 — l’analyse avance avec le temps passé sur la cible',
       }),
-      conditions: [effectIsLive('effectId', 'Une analyse est en cours')],
+      conditions: sameAnalysis,
       effects: [
         attributeCounter({
-          increments: (ctx) => ({ progress: numberParam(ctx, 'progressDelta') ?? 10 }),
+          increments: { progress: 10 },
         }),
       ],
     },
@@ -115,32 +161,52 @@ export const rihanPredator = defineAbility({
       label: 'Lâcher la contre-mesure',
       evidence: shown({
         kind: 'chapter',
-        chapter: 396,
-        label: 'ch. 396 — la contre-mesure lâchée sur la capacité étudiée',
+        chapter: 381,
+        label: 'ch. 381 — la contre-mesure lâchée sur la capacité étudiée',
       }),
       conditions: [
-        effectIsLive('effectId', 'Une analyse est en cours'),
+        ...sameAnalysis,
+        prey,
         effectAttributeAtLeast({
           key: 'progress',
           threshold: COMPLETE,
           label: 'L’analyse est complète',
         }),
-        soleObserverOf('ability-analysis:', 'Rihan est le seul à détenir cette analyse'),
       ],
       effects: [
         spawnNenEntity({
-          id: (ctx) => `predator-${param(ctx, 'targetAbilityId') ?? 'prey'}`,
+          id: (ctx) => `predator-${ctx.eventId}-${ctx.actorId}`,
           kind: 'CONSTRUCT',
           label: 'Créature contre-mesure',
           metadata: (ctx) => ({ preyAbilityId: param(ctx, 'targetAbilityId') }),
         }),
-        abilityRevoke({ reason: 'devoured-by-predator' }),
-        // The price is paid by Rihan, immediately and on the timeline.
-        constraint({
-          rules: [`Nen de Rihan scellé pendant ${SEAL_HOURS} heures.`],
-          attributes: { sealHours: SEAL_HOURS, appliesTo: 'self' },
+        setEffectState({ state: 'ENDED', effectId: (ctx) => param(ctx, 'preyEffectId') }),
+        setEffectState({ state: 'ENDED' }),
+        effect({
+          kind: 'CONSTRAINT',
+          discriminator: 'seal',
+          targets: (ctx) => [{ id: ctx.actorId, kind: 'CHARACTER' }],
+          attributes: { sealHours: SEAL_HOURS, suppressesNen: true },
         }),
       ],
+    },
+    'finish-seal': {
+      label: 'Constater la fin des 48 heures',
+      evidence: shown({
+        kind: 'chapter',
+        chapter: 381,
+        label: 'ch. 381 — quarante-huit heures sans Nen',
+      }),
+      conditions: [
+        effectIsLive(),
+        condition('expired', 'Les 48 heures de scellement sont écoulées', (ctx) =>
+          effectAttribute(ctx, 'sealHours') === SEAL_HOURS &&
+          (numberParam(ctx, 'elapsedHours') ?? 0) >= SEAL_HOURS
+            ? 'MET'
+            : 'UNMET',
+        ),
+      ],
+      effects: [setEffectState({ state: 'ENDED' })],
     },
 
     'analyse-with-help': {
@@ -149,15 +215,15 @@ export const rihanPredator = defineAbility({
         'Une information fournie par autrui rend l’analyse inopérante : la solitude est la condition',
       evidence: shown({
         kind: 'chapter',
-        chapter: 396,
-        label: 'ch. 396 — la contrainte énoncée avec la capacité',
+        chapter: 381,
+        label: 'ch. 381 — la contrainte énoncée avec la capacité',
       }),
     },
 
     'act-during-the-seal': {
       label: 'Utiliser son Nen pendant le scellement',
       refusal: 'Le succès coûte quarante-huit heures sans Nen : rien ne se lance pendant',
-      evidence: shown({ kind: 'chapter', chapter: 396, label: 'ch. 396 — le prix du succès' }),
+      evidence: shown({ kind: 'chapter', chapter: 381, label: 'ch. 381 — le prix du succès' }),
     },
   },
 

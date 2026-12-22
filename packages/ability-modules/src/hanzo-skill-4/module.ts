@@ -1,4 +1,6 @@
 import {
+  effectIsLive,
+  condition,
   buildManifest,
   canUseNen,
   defineAbility,
@@ -23,6 +25,20 @@ const doubleId = (actorId: string): string => `${actorId}-astral-double`
  * identity engine needs before Grimmel: one mind, two vessels, and a body left
  * asleep that anybody can wake by speaking to it or touching it.
  */
+const projection = effectIsLive('effectId', 'Le double est projeté')
+const returnToBody: import('@black-whale/ability-sdk').EffectBuilder = (ctx) => {
+  const sleep = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+  const body = sleep?.targets[0]
+  const consciousnessId = sleep?.attributes.consciousnessId
+  if (!body || body.kind !== 'BODY' || typeof consciousnessId !== 'string') return []
+  return transferConsciousness()({
+    ...ctx,
+    targets: [body.id],
+    targetRefs: [body],
+    parameters: { consciousnessId, fromBodyId: doubleId(ctx.actorId) },
+  })
+}
+
 export const hanzoSkill4 = defineAbility({
   id: 'hanzo-skill-4',
   name: 'Hanzo Skill 4',
@@ -33,7 +49,7 @@ export const hanzoSkill4 = defineAbility({
     kind: 'projection',
     instruction:
       'Send the double out of a section and it passes through anything; touching the sleeping body it left behind pulls it straight back.',
-    rule: 'Hanzo’s consciousness leaves his sleeping body as an invisible double but must return if the body is disturbed.',
+    rule: 'Hanzo controls a double that can pass through walls and restrain someone. Disturbing his sleeping body ends the projection.',
     cost: 'Motionless unconscious body',
     color: '#8bd1cf',
     action: 'Project the double',
@@ -57,18 +73,35 @@ export const hanzoSkill4 = defineAbility({
       label: 'Projeter le double',
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — le double veille pendant que le corps dort',
+        chapter: 372,
+        label: 'ch. 372 — le double veille pendant que le corps dort',
       }),
       conditions: [
         requiresParameter('consciousnessId', 'La conscience projetée est identifiée'),
         requiresParameter('fromBodyId', 'Le corps laissé derrière est identifié'),
+        condition('mind-in-body', 'La conscience occupe encore le corps', (ctx) => {
+          const mind = param(ctx, 'consciousnessId')
+          const body = param(ctx, 'fromBodyId')
+          if (!mind || !body || !ctx.worldState) return 'UNKNOWN'
+          return ctx.worldState.entities[mind]?.kind === 'CONSCIOUSNESS' &&
+            ctx.worldState.entities[body]?.kind === 'BODY' &&
+            ctx.worldState.consciousnessByBody[body] === mind
+            ? 'MET'
+            : 'UNMET'
+        }),
+        condition('own-body', 'Le corps est celui de Hanzo', (ctx) =>
+          ctx.worldState?.entities[param(ctx, 'fromBodyId') ?? '']?.originalCharacterId ===
+          ctx.actorId
+            ? 'MET'
+            : 'UNMET',
+        ),
       ],
       effects: [
         spawnNenEntity({
           id: (ctx) => doubleId(ctx.actorId),
           kind: 'AURA_ENTITY',
           label: 'Double astral',
+          reuseExisting: true,
           metadata: (ctx) => ({ ownerId: ctx.actorId, passesThroughMatter: true }),
         }),
         // The double is the vessel; the body stays behind, asleep.
@@ -82,13 +115,14 @@ export const hanzoSkill4 = defineAbility({
           kind: 'CONSTRAINT',
           discriminator: 'sleeping-body',
           targets: (ctx) => [{ id: param(ctx, 'fromBodyId') ?? ctx.actorId, kind: 'BODY' }],
-          attributes: {
+          attributes: (ctx) => ({
+            consciousnessId: param(ctx, 'consciousnessId'),
             mentalState: 'SLEEPING',
             rules: [
               'Parler au corps ou le toucher interrompt la projection.',
-              'Le double traverse la matière mais ne peut pas agir physiquement.',
+              'Le double peut saisir une personne sans déplacer le corps endormi.',
             ],
-          },
+          }),
         }),
       ],
       cost: { label: 'Le corps reste sans défense pendant la projection', unit: 'vulnérabilité' },
@@ -100,10 +134,10 @@ export const hanzoSkill4 = defineAbility({
       // walls of the room he is guarding.
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — le double passe là où le corps ne peut pas',
+        chapter: 372,
+        label: 'ch. 372 — le double passe là où le corps ne peut pas',
       }),
-      conditions: [requiresParameter('locationId', 'Une pièce est traversée')],
+      conditions: [projection, requiresParameter('locationId', 'Une pièce est traversée')],
       effects: [
         moveEntity({
           entity: (ctx) => ({ id: doubleId(ctx.actorId), kind: 'AURA_ENTITY' }),
@@ -116,19 +150,31 @@ export const hanzoSkill4 = defineAbility({
       label: 'Être interrompu (parole ou contact)',
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — parler au corps ou le toucher rompt la projection',
+        chapter: 372,
+        label: 'ch. 372 — parler au corps ou le toucher rompt la projection',
       }),
-      effects: [setEffectState({ state: 'ENDED', attributes: { reason: 'body-disturbed' } })],
+      conditions: [projection],
+      effects: [
+        returnToBody,
+        setEffectState({ state: 'ENDED', attributes: { reason: 'body-disturbed' } }),
+      ],
     },
 
     'act-physically': {
       label: 'Agir physiquement avec le double',
-      refusal: 'Le double traverse la matière : il observe, il ne frappe pas',
+      conditions: [projection],
+      effects: [
+        effect({
+          kind: 'CONSTRAINT',
+          discriminator: 'double-contact',
+          targets: (ctx) => [{ id: doubleId(ctx.actorId), kind: 'AURA_ENTITY' }],
+          attributes: { physicalContact: true, bodyMoves: false },
+        }),
+      ],
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — la limite énoncée avec la projection',
+        chapter: 372,
+        label: 'ch. 372 — le double maîtrise Tuffdy dans sa cellule',
       }),
     },
 
@@ -136,20 +182,11 @@ export const hanzoSkill4 = defineAbility({
       label: 'Rappeler le double',
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — le retour dans le corps',
+        chapter: 375,
+        label: 'ch. 375 — le retour dans le corps',
       }),
-      conditions: [requiresParameter('consciousnessId', 'La conscience projetée est identifiée')],
-      effects: [
-        (ctx) =>
-          transferConsciousness()({
-            ...ctx,
-            parameters: { ...ctx.parameters, fromBodyId: doubleId(ctx.actorId) },
-            targets: [param(ctx, 'toBodyId') ?? ctx.actorId],
-            targetRefs: [{ id: param(ctx, 'toBodyId') ?? ctx.actorId, kind: 'BODY' }],
-          }),
-        setEffectState({ state: 'ENDED' }),
-      ],
+      conditions: [projection],
+      effects: [returnToBody, setEffectState({ state: 'ENDED' })],
     },
   },
 

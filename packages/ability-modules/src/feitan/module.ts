@@ -1,6 +1,5 @@
 import {
   attributeCounter,
-  auraModifier,
   buildManifest,
   canUseNen,
   constraint,
@@ -10,7 +9,9 @@ import {
   effectIsLive,
   isConscious,
   numberParam,
-  requiresParameter,
+  positiveAmount,
+  effectAttribute,
+  param,
   self,
   setEffectState,
   shown,
@@ -69,10 +70,10 @@ export const painPacker = defineAbility({
       label: 'Enfiler l’armure',
       evidence: shown({
         kind: 'chapter',
-        chapter: 258,
-        label: 'ch. 258 — l’armure enfilée après les coups encaissés',
+        chapter: 229,
+        label: 'ch. 229 — l’armure enfilée après les coups encaissés',
       }),
-      conditions: [requiresParameter('damageTaken', 'Des dégâts ont déjà été encaissés')],
+      conditions: [positiveAmount('damageTaken', 'Des dégâts ont déjà été encaissés')],
       effects: [
         spawnNenEntity({
           id: (ctx) => `pain-packer-armour-${ctx.actorId}`,
@@ -100,10 +101,13 @@ export const painPacker = defineAbility({
       label: 'Empaqueter un nouveau coup',
       evidence: shown({
         kind: 'chapter',
-        chapter: 258,
-        label: 'ch. 258 — chaque coup encaissé s’ajoute au paquet',
+        chapter: 229,
+        label: 'ch. 229 — chaque coup encaissé s’ajoute au paquet',
       }),
-      conditions: [effectIsLive('effectId', 'L’armure est en place')],
+      conditions: [
+        effectIsLive('effectId', 'L’armure est en place'),
+        positiveAmount('damage', 'Dégâts reçus'),
+      ],
       effects: [
         attributeCounter({
           increments: (ctx) => ({ packedDamage: numberParam(ctx, 'damage') ?? 1 }),
@@ -121,8 +125,8 @@ export const painPacker = defineAbility({
       refusal: 'L’armure garde les dégâts : elle ne les annule ni ne les soigne',
       evidence: shown({
         kind: 'chapter',
-        chapter: 258,
-        label: 'ch. 258 — rien n’est rendu avant l’ouverture',
+        chapter: 229,
+        label: 'ch. 229 — rien n’est rendu avant l’ouverture',
       }),
     },
 
@@ -130,8 +134,8 @@ export const painPacker = defineAbility({
       label: 'Ouvrir l’emballage',
       evidence: shown({
         kind: 'chapter',
-        chapter: 258,
-        label: 'ch. 258 — l’emballage s’ouvre sur Rising Sun',
+        chapter: 229,
+        label: 'ch. 229 — l’emballage s’ouvre sur Rising Sun',
       }),
       conditions: [
         effectIsLive('effectId', 'L’armure est en place'),
@@ -141,7 +145,7 @@ export const painPacker = defineAbility({
           label: 'L’armure garde au moins un coup',
         }),
       ],
-      effects: [setEffectState({ state: 'ENDED', attributes: { released: true } })],
+      effects: [setEffectState({ state: 'TRIGGERED', attributes: { released: true } })],
       hint: 'Rising Sun dépense ce que l’armure a gardé',
     },
   },
@@ -182,16 +186,7 @@ export const risingSun = defineAbility({
     action: 'Release the stored heat',
   },
 
-  conditions: [
-    canUseNen(),
-    isConscious(),
-    effectAttributeAtLeast({
-      key: 'packedDamage',
-      threshold: MINIMUM_PACKED_DAMAGE,
-      label: 'Pain Packer a empaqueté des dégâts',
-      parameterKey: 'painPackerEffectId',
-    }),
-  ],
+  conditions: [canUseNen(), isConscious()],
 
   targets: [self(), zone()],
 
@@ -200,7 +195,16 @@ export const risingSun = defineAbility({
   actions: {
     ignite: {
       label: 'Devenir un soleil',
-      evidence: shown({ kind: 'chapter', chapter: 258, label: 'ch. 258 — le soleil se lève' }),
+      conditions: [
+        effectAttributeAtLeast({
+          key: 'packedDamage',
+          threshold: MINIMUM_PACKED_DAMAGE,
+          label: 'Pain Packer a empaqueté des dégâts',
+          parameterKey: 'painPackerEffectId',
+          sourceAbility: 'pain-packer',
+        }),
+      ],
+      evidence: shown({ kind: 'chapter', chapter: 229, label: 'ch. 229 — le soleil se lève' }),
       effects: [
         spawnNenEntity({
           id: (ctx) => `rising-sun-${ctx.actorId}`,
@@ -208,10 +212,18 @@ export const risingSun = defineAbility({
           label: 'Rising Sun',
           metadata: { form: 'sphere', emits: 'heat' },
         }),
-        auraModifier({
-          form: 'sphere',
-          emission: 'heat',
-          rules: ['La puissance dégagée est proportionnelle aux dégâts empaquetés.'],
+        effect({
+          kind: 'AURA_MODIFIER',
+          attributes: (ctx) => ({
+            form: 'sphere',
+            emission: 'heat',
+            packedDamage: effectAttribute(ctx, 'packedDamage', 'painPackerEffectId'),
+          }),
+        }),
+        setEffectState({
+          effectId: (ctx) => param(ctx, 'painPackerEffectId'),
+          state: 'ENDED',
+          attributes: { released: true },
         }),
       ],
     },
@@ -221,8 +233,8 @@ export const risingSun = defineAbility({
       refusal: 'La chaleur ne distingue personne : les alliés doivent se mettre à couvert',
       evidence: shown({
         kind: 'chapter',
-        chapter: 258,
-        label: 'ch. 258 — l’avertissement lancé aux siens',
+        chapter: 229,
+        label: 'ch. 229 — l’avertissement lancé aux siens',
       }),
     },
 
@@ -231,8 +243,8 @@ export const risingSun = defineAbility({
       refusal: 'La puissance vient de ce que Pain Packer a gardé : sans paquet, rien à dépenser',
       evidence: shown({
         kind: 'chapter',
-        chapter: 258,
-        label: 'ch. 258 — les deux capacités vont ensemble',
+        chapter: 229,
+        label: 'ch. 229 — les deux capacités vont ensemble',
       }),
     },
 
@@ -240,8 +252,8 @@ export const risingSun = defineAbility({
       label: 'Carboniser la zone',
       evidence: shown({
         kind: 'chapter',
-        chapter: 258,
-        label: 'ch. 258 — la chaleur ne distingue pas les alliés',
+        chapter: 229,
+        label: 'ch. 229 — la chaleur ne distingue pas les alliés',
       }),
       conditions: [effectIsLive('effectId', 'Le soleil est levé')],
       effects: [
@@ -252,7 +264,7 @@ export const risingSun = defineAbility({
           ],
           attributes: (ctx) => ({
             radiusMeters: numberParam(ctx, 'radiusMeters'),
-            spentDamage: numberParam(ctx, 'packedDamage'),
+            spentDamage: effectAttribute(ctx, 'packedDamage'),
           }),
         }),
         setEffectState({ state: 'ENDED', attributes: { released: true } }),

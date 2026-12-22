@@ -5,6 +5,7 @@ import { trackHatsuUse } from '$lib/analytics/client'
 import { turnTheBook, type TourReport, type TourWorld } from '$lib/tour/hatsu'
 import {
   advanceCastHand,
+  pageHand,
   performPageCast,
   performTourCast,
   type CastHand,
@@ -31,8 +32,11 @@ interface CastOptions {
   vowRules: (subjectId: string) => string[]
 }
 
+const selectedKind = (context: CastContext, hand: CastHand) =>
+  context.pages?.[hand === 'second' ? 1 : 0] ?? context.activeKind
+
 function recordCast(context: CastContext, hand: CastHand, result: string) {
-  const kind = context.pages?.[hand === 'second' ? 1 : 0] ?? context.activeKind
+  const kind = selectedKind(context, hand)
   if (kind) trackHatsuUse(get(activeHatsu)?.id ?? kind, kind, result)
 }
 
@@ -54,7 +58,7 @@ export class TourCastController {
       at: context.position,
       heading: context.heading,
       now: Date.now(),
-      rules: vowRulesFor(context.activeKind, spaceId, this.options.vowRules),
+      rules: vowRulesFor(selectedKind(context, hand), spaceId, this.options.vowRules),
     })
     if (!cast) return null
     const { result, mark } = cast
@@ -63,7 +67,7 @@ export class TourCastController {
     this.options.updateHands(
       advanceCastHand({
         hands: context.hands,
-        hand,
+        hand: context.pages ? pageHand(hand) : hand,
         mark,
         marked: result.report?.kind === 'marked',
       }),

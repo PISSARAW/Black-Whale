@@ -5,7 +5,8 @@ import {
   defineAbility,
   effect,
   knowledgeGrant,
-  numberParam,
+  condition,
+  requiresParameter,
   person,
   requiresTarget,
   shown,
@@ -55,8 +56,8 @@ export const lovelyGhostwriter = defineAbility({
       // the site has to keep that difference visible.
       evidence: shown({
         kind: 'chapter',
-        chapter: 143,
-        label: 'ch. 143 — le poème se lit, il ne se prouve pas',
+        chapter: 96,
+        label: 'ch. 96 — le poème se lit, il ne se prouve pas',
       }),
       conditions: [requiresTarget('Un sujet est visé')],
       effects: [
@@ -82,8 +83,8 @@ export const lovelyGhostwriter = defineAbility({
       refusal: 'La capacité a disparu avec sa propriétaire : la fiche est historique',
       evidence: shown({
         kind: 'chapter',
-        chapter: 143,
-        label: 'ch. 143 — la capacité est perdue lorsqu’elle est volée',
+        chapter: 96,
+        label: 'ch. 96 — la capacité est perdue lorsqu’elle est volée',
       }),
     },
 
@@ -91,10 +92,18 @@ export const lovelyGhostwriter = defineAbility({
       label: 'Écrire la prédiction',
       evidence: shown({
         kind: 'chapter',
-        chapter: 143,
-        label: 'ch. 143 — les prédictions en quatrains',
+        chapter: 96,
+        label: 'ch. 96 — les prédictions en quatrains',
       }),
-      conditions: [requiresTarget('Un sujet est visé')],
+      conditions: [
+        requiresTarget('Un sujet est visé'),
+        condition('other-person', 'Impossible de prédire son propre avenir', (ctx) =>
+          ctx.targets.length === 1 && ctx.targets[0] !== ctx.actorId ? 'MET' : 'UNMET',
+        ),
+        requiresParameter('fullName', 'Nom du sujet'),
+        requiresParameter('birthDate', 'Date de naissance'),
+        requiresParameter('bloodType', 'Groupe sanguin'),
+      ],
       effects: [
         knowledgeGrant({
           factId: (ctx) => `prophecy:${ctx.targets[0] ?? 'subject'}`,
@@ -106,7 +115,7 @@ export const lovelyGhostwriter = defineAbility({
           discriminator: 'prophecy',
           attributes: (ctx) => ({
             form: 'poem',
-            coversMonths: numberParam(ctx, 'coversMonths') ?? 1,
+            coversMonths: 1,
             subjectId: ctx.targets[0],
           }),
         }),

@@ -1,7 +1,8 @@
+import { arenaCastPlan, breaksJailVow } from './nenPlan'
 import type { Vec2 } from '../tour/types'
 import { resolveNamedHatsu } from './hatsu'
 import { strike } from './exchange'
-import { distance, HATSU_COST, replace } from './fighter'
+import { distance, replace } from './fighter'
 import {
   otherSide,
   type ArenaHatsuEffect,
@@ -29,7 +30,7 @@ export function prepareHatsu(
   if (capturedAbility(state, side, hatsuId)) return state
   if (fighter.condition !== 'ready' || fighter.cooldown > 0) return state
   if (hatsuId === 'parallel-future') {
-    if (fighter.mode !== 'zetsu') return state
+    if (fighter.mode !== 'zetsu' || fighter.forcedZetsu) return state
     return replace(state, side, {
       ...fighter,
       hatsuPreparation: {
@@ -43,10 +44,12 @@ export function prepareHatsu(
     })
   }
   const targetHatsuId = state.lastHatsuBySide[otherSide(side)]
-  if (!targetHatsuId) return state
+  if (!targetHatsuId || fighter.mode === 'zetsu' || fighter.forcedZetsu) return state
   const previous = fighter.hatsuPreparation
   const observations =
-    previous?.id === hatsuId && previous.targetHatsuId === targetHatsuId
+    previous?.id === hatsuId &&
+    previous.targetHatsuId === targetHatsuId &&
+    previous.expiresAt >= state.clock
       ? previous.observations + 1
       : 1
   return replace(state, side, {
@@ -75,16 +78,23 @@ function capturedAbility(
 
 export function castHatsu(
   state: CombatState,
-  { side, effect, zone, hatsuId, targetAt, cost: requestedCost }: HatsuCast,
+  cast: HatsuCast,
+  source: 'move' | 'direct' = 'direct',
 ): CombatState {
+  const { side, zone, hatsuId, targetAt } = cast
   const fighter = state[side]
   if (capturedAbility(state, side, hatsuId)) return state
   if (!prepared(state, side, hatsuId)) return state
-  const sequenceCost = requestedCost ?? sequenceAuraCost(hatsuId)
-  if (!canCast(fighter, hatsuId, sequenceCost)) return state
+  const { allowed, cost, effect } = arenaCastPlan(state, cast, source)
+  if (!allowed || fighter.cooldown > 0) return state
+  if (fighter.condition !== 'ready') return state
+  if (breaksJailVow(state, cast)) {
+    const fallen = replace(state, side, { ...fighter, condition: 'ko', aura: 0 })
+    return { ...fallen, outcome: side === 'player' ? 'lost' : 'won' }
+  }
   const paid = {
     ...fighter,
-    aura: fighter.aura - sequenceCost,
+    aura: Math.max(0, fighter.aura - cost),
     intent: null,
     hatsuPreparation: null,
   }
@@ -163,24 +173,41 @@ function prepared(state: CombatState, side: CombatSide, hatsuId?: string): boole
   return Boolean(
     preparation?.id === hatsuId &&
     preparation.observations >= 3 &&
+    preparation.targetHatsuId === state.lastHatsuBySide[otherSide(side)] &&
     preparation.expiresAt >= state.clock,
   )
 }
 
-function canCast(fighter: CombatState['player'], hatsuId: string | undefined, cost: number) {
-  return (
-    (fighter.condition === 'ready' || hatsuId === 'cats-name') &&
-    fighter.cooldown <= 0 &&
-    fighter.aura >= cost
-  )
-}
-
-function sequenceAuraCost(hatsuId?: string): number {
-  return sequenced(hatsuId) ? 6 : HATSU_COST
-}
-
 function sequenced(hatsuId?: string): boolean {
   return hatsuId === 'ripper-cyclotron' || hatsuId === 'battle-cantabile-jupiter'
+}
+
+// A regular strike releases the stored rotations. Three presses auto-release in the arena.
+export function releaseCyclotron(
+  state: CombatState,
+  action: { side: CombatSide; zone: BodyZone; targetAt?: Vec2 },
+) {
+  const fighter = state[action.side]
+  const sequence = fighter.hatsuSequence
+  if (sequence?.id !== 'ripper-cyclotron' || state.clock - sequence.lastAt > 1.2) return null
+  if (
+    fighter.cooldown > 0 ||
+    fighter.condition !== 'ready' ||
+    fighter.mode === 'zetsu' ||
+    fighter.forcedZetsu ||
+    fighter.ko
+  )
+    return state
+  const ready = replace(state, action.side, { ...fighter, hatsuSequence: null })
+  return strike({
+    state: ready,
+    side: action.side,
+    zone: action.zone,
+    targetAt: action.targetAt,
+    technique: 'hatsu',
+    range: 2.4,
+    power: 1 + sequence.count * 0.4,
+  })
 }
 
 function castSequence(
@@ -221,8 +248,8 @@ function castBungee(options: {
   const { state, current, side, targetAt, paid, rivalSide } = options
   const anchor = targetAt ?? state[rivalSide].position
   const subject = targetAt ? side : rivalSide
-  const gap = distance(state[subject].position, anchor)
-  if (gap > 10) return state
+  const gap = distance(state[side].position, anchor)
+  if (!Number.isFinite(gap)) return state
   return {
     ...replace(current, side, { ...paid, cooldown: 0.8 }),
     tethers: [

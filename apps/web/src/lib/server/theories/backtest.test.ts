@@ -106,7 +106,7 @@ describe('Chapter prediction audit', () => {
     expect(r.pending.filter((p) => p.forecast)).toHaveLength(138)
     expect(r.abstentions).toEqual([])
     expect(r.replay.results).toMatchObject([
-      { id: 'bw-024', chapter: 400, score: 45, resolved: 405, reasons: [{ chapter: 392 }] },
+      { id: 'bw-024', chapter: 400, score: 50, resolved: 405, reasons: [{ chapter: 392 }] },
     ])
     expect(r.pending.find((p) => p.id === 'silent-majority-kurapika')).toMatchObject({
       first: { chapter: 370, score: 53 },

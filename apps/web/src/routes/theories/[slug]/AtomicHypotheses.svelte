@@ -13,6 +13,21 @@
     chapterHref: (path: string) => string
   } = $props()
   const lang = $derived(fr ? 'fr' : 'en')
+  const signals = {
+    absent: { fr: 'Aucun indice propre à la piste', en: 'No claim-specific clue' },
+    context: { fr: 'Contexte seulement', en: 'Context only' },
+    precedent: { fr: 'Précédent comparable', en: 'Comparable precedent' },
+    partial: { fr: 'Une étape observée', en: 'One observed step' },
+    clue: { fr: 'Indice ciblé mais ambigu', en: 'Specific but ambiguous clue' },
+  }
+  const assumptions = {
+    none: { fr: 'Aucune étape supplémentaire', en: 'No additional step' },
+    step: { fr: 'Une étape supplémentaire non démontrée', en: 'One additional unproven step' },
+    chain: {
+      fr: 'Plusieurs étapes supplémentaires non démontrées',
+      en: 'Several additional unproven steps',
+    },
+  }
   const costs = {
     limit: { fr: 'Limite de portée', en: 'Scope limitation' },
     alternative: { fr: 'Explication concurrente', en: 'Alternative explanation' },
@@ -70,7 +85,16 @@
             >
             <p>
               {fr ? 'Base manga' : 'Manga baseline'}
-              {rating.base} · {costs[rating.objection][lang]} −{rating.deduction}
+              {rating.base}
+              {#if rating.evidence}
+                {@const e = rating.evidence}
+                · {signals[e.signal][lang]}
+                {e.points > 0 ? '+' : ''}{e.points}
+                · {assumptions[e.extra][lang]}
+                {e.cost ? '−' + e.cost : '0'}
+              {/if}
+              · {costs[rating.objection][lang]}
+              {rating.deduction ? '−' + rating.deduction : '0'}
               {#if rating.spatial}
                 · {fr ? 'Condition exclue' : 'Excluded condition'} −{rating.spatial}{/if}
               {#if rating.support}

@@ -4,11 +4,13 @@ import { readingAt, reviewedHypothesesAt } from '../hypothesisReviews'
 import { readings } from '../readings'
 import type { Assessment } from '../plausibility'
 import type { registryAt } from '../registry'
+import { profiles, signalPoints, extraCost, type Signal, type Extra } from './profiles'
 import { focus } from './focus'
 import { objections, type Objection } from './objections'
 
 type Entry = ReturnType<typeof registryAt>[number]
 export interface Rating {
+  evidence?: { signal: Signal; extra: Extra; points: number; cost: number }
   base: number
   objection: Objection
   deduction: number
@@ -27,6 +29,14 @@ export interface Breakdown {
 const bases = { supported: 75, undecided: 50, contradicted: 15 }
 const costs = { limit: 0, alternative: 5, challenge: 10 }
 
+function evidenceFor(id: string, chapters: readonly (string | number)[]) {
+  const key = id + '@' + chapters.join(',')
+  const profile = profiles[key]
+  if (!profile) throw new Error('Unclassified evidence for ' + key)
+  const [signal, extra] = profile
+  return { signal, extra, points: signalPoints[signal], cost: extraCost[extra] }
+}
+
 function local(point: ConnectedHypothesis, chapter: number): Rating | undefined {
   const reading = readingAt(point.id, chapter)
   if (!reading) return
@@ -37,9 +47,19 @@ function local(point: ConnectedHypothesis, chapter: number): Rating | undefined 
   // The rebuttal to a contradiction is not evidence against the claim a second time.
   const deduction = reading.verdict === 'contradicted' ? 0 : costs[objection]
   // A failed condition caps this interpretation. Compatibility proves no action.
-  const after = base - deduction
+  const evidence =
+    reading.verdict === 'undecided' ? evidenceFor(point.id, reading.chapters) : undefined
+  const after = base - deduction + (evidence ? evidence.points - evidence.cost : 0)
   const spatial = point.feasibility.status === 'excluded' ? Math.max(0, after - 35) : 0
-  return { base, objection, deduction, spatial, score: after - spatial, central: false }
+  return {
+    base,
+    objection,
+    deduction,
+    spatial,
+    score: after - spatial,
+    central: false,
+    ...(evidence ? { evidence } : {}),
+  }
 }
 
 type Input = { point: ConnectedHypothesis; source: string; rating: Rating }

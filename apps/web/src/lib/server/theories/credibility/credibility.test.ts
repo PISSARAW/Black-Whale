@@ -51,12 +51,12 @@ describe('chapter-scoped credibility', () => {
     })
     const host = all.get('bw-090')!
     expect(host['bw-090-1-claim-relay']).toMatchObject({ score: 35, central: false })
-    expect(host['bw-090-1-claim-identity']).toMatchObject({ score: 45, central: true })
+    expect(host['bw-090-1-claim-identity']).toMatchObject({ score: 42, central: true })
     expect(host['bw-090-1-claim-rice'].spatial).toBe(0)
   })
   it('does not count a duplicate, a conditional opponent or a shared chapter as new support', async () => {
     const all = await ratings
-    expect(all.get('bw-012')!['bw-012-1-claim-father'].score).toBe(45)
+    expect(all.get('bw-012')!['bw-012-1-claim-father'].score).toBe(41)
     expect(all.get('bw-132')!['bw-132-1-claim-chain']).toMatchObject({
       score: 78,
       support: 'bw-063-1-claim-duration',
@@ -70,6 +70,7 @@ describe('chapter-scoped credibility', () => {
     const alternatives = (await ratings).get('bw-086')!
     const options = structuredClone(alternatives)
     Object.values(options)[0].score = 15
+    Object.values(options)[1].score = 45
     const open = { score: null, verdict: 'unknown' } as const
     expect(combine('bw-086', open, options).score).toBe(45)
     for (const base of [
@@ -87,7 +88,7 @@ describe('chapter-scoped credibility', () => {
     expect(row['bw-132-1-claim-radius']).toBeUndefined()
     expect(JSON.stringify(early.get('bw-063'))).not.toContain('bw-084')
     const before = await credibilityAt(registryAt(theories, 404), 404)
-    expect(before.get('bw-024')!['bw-024-1-claim-sighting'].score).toBe(45)
+    expect(before.get('bw-024')!['bw-024-1-claim-sighting'].score).toBe(50)
     expect((await ratings).get('bw-024')!['bw-024-1-claim-sighting'].score).toBe(15)
   })
 })

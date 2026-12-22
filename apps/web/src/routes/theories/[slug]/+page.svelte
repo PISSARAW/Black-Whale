@@ -168,6 +168,11 @@
         </p>
         <p>
           {fr
+            ? 'Pour une piste indécidable, on distingue l’absence d’indice propre à la piste (−4), le simple contexte (0), un précédent comparable (+2), une étape observée (+5) et un indice ciblé mais ambigu (+7). Si le scénario exige en plus une étape non démontrée, on retire 3 points, ou 6 pour plusieurs étapes. Deux pistes de même force peuvent garder la même note.'
+            : 'For undecided claims we distinguish no claim-specific clue (−4), context alone (0), a comparable precedent (+2), an observed step (+5) and a specific but ambiguous clue (+7). We subtract 3 points for one additional unproven step or 6 for several. Equally strong claims can remain tied.'}
+        </p>
+        <p>
+          {fr
             ? 'Une condition exclue plafonne la note à 35. Une simple compatibilité ne rapporte rien. Un renfort étayé provenant d’une autre source sans chapitre cité en commun vaut au plus 3 points. Le prérequis le plus faible fixe ensuite le plafond.'
             : 'An excluded condition caps the rating at 35. Compatibility earns no points. Supported links from a different source with no shared cited chapter add at most 3 points. The weakest prerequisite then caps the result.'}
         </p>

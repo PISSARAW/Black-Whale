@@ -482,3 +482,49 @@ sans les réécrire. La reconstitution de BW-024 donne 45 au chapitre 400,
 puis 0 à la révélation du chapitre 405. Aucune prévision de cette fiche
 n’avait été enregistrée avant la révélation. Son résultat rétrospectif
 ne permet donc pas de mesurer une performance prédictive en conditions réelles.
+
+## P11 — Distinguer les hypothèses indécidables
+
+Le [comparatif P10 et P11 au chapitre 420](theory-credibility-p11-420.md)
+recense chaque note avant et après le changement de barème. Les prévisions
+déjà enregistrées restent inchangées. Le rejeu rétrospectif applique le
+nouveau barème à chaque chapitre, uniquement avec les lectures alors visibles.
+
+P11 s’applique à toutes les lectures indécidables, quelle que soit leur note
+antérieure. Les 344 évaluations datées couvrent 309 hypothèses encore
+indécidables au chapitre 420 et les lectures antérieures du catalogue.
+Chaque entrée de `credibility/profiles.ts` correspond à un identifiant
+d’hypothèse et aux références de la lecture P6 dans leur ordre d’origine.
+Pour une nouvelle lecture, revoir le profil et l’objection en même temps.
+Le test de couverture refuse une clé absente, orpheline ou ambiguë.
+
+### Comment noter une lecture
+
+Choisir une seule catégorie pour l’indice le plus informatif de la lecture.
+Le nombre de chapitres, la popularité de la source et le nombre de liens
+entre fiches ne rapportent aucun point.
+
+| Indice | Points | Critère |
+| --- | ---: | --- |
+| Aucun indice propre | −4 | Aucune trace du lien précis, par exemple la filiation de Tserriednich dans BW-012. |
+| Contexte | 0 | La scène situe les personnages sans favoriser cette explication. |
+| Précédent comparable | +2 | Un cas analogue montre le mécanisme dans une autre situation. |
+| Étape observée | +5 | Une partie vérifiable du scénario se réalise, comme le premier accès de Belerainte au cours dans BW-005. |
+| Indice ciblé | +7 | Un détail précis favorise cette lecture tout en admettant une autre explication, comme la pensée de Kalluto pendant le combat de Feitan dans BW-112. |
+
+Estimer ensuite ce qu’il faut supposer en plus de la proposition elle-même.
+Aucune étape supplémentaire coûte 0, une étape coûte 3 et plusieurs coûtent
+6. On ne pénalise pas la seule absence de conclusion. Par exemple, pour
+attribuer à Pariston la direction du massacre dans BW-133, il faudrait
+expliquer comment il donne ses instructions à la Brigade et pourquoi elle
+les exécute. Le calcul donne 50 − 4 − 6 − 5 = 35, objection P7 comprise.
+
+Le plafond spatial P8, le renfort indépendant et les prérequis P9 sont
+appliqués ensuite selon les règles P10. Une lecture étayée ou contredite
+ne reçoit aucun ajustement local P11. Son score peut néanmoins évoluer
+si un prérequis change. Pour BW-112, l’identité du frère passe de 45 à
+52 et relève à 52 le plafond de la piste sur le recrutement de Kalluto.
+
+Les notes demeurent éditoriales et ne constituent pas une estimation
+statistique. Le rejeu de BW-024 passe à 50 au chapitre 400 et reste à
+0 au chapitre 405. Aucune prévision antérieure n’est créée par ce rejeu.

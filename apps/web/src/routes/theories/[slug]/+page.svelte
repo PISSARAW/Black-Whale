@@ -163,7 +163,11 @@
   {#if row.redditReview}<RedditPassages {row} {fr} />{/if}
   {#if passages?.length}<VideoPassages points={passages} {fr} />{/if}
   {#if data.editorialReview}<EditorialReview review={data.editorialReview} {fr} />{/if}
-  {#if data.atomicHypotheses.length}<AtomicHypotheses points={data.atomicHypotheses} {fr} />{/if}
+  {#if data.atomicHypotheses.length}<AtomicHypotheses
+      points={data.atomicHypotheses}
+      {fr}
+      chapterHref={(path: string) => $localLink(path + suffix)}
+    />{/if}
   <h2 id="evidence">{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>
   {#key data.entry}<EvidenceReview entry={data.entry} {suffix} />{/key}
   {#each groups as group (group.title)}

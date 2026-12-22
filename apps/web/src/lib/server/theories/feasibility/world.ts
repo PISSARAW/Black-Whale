@@ -14,6 +14,7 @@ import { synchronizedPositions } from '../../synchronizedPositions'
 import { readDataFile } from '../../data-files'
 import type { ReviewedHypothesis } from '../hypothesisReviews'
 import { checks, type CheckName } from './checks'
+import { indexMeasurements, measure } from './evaluate'
 import { policyFor } from './policy'
 import type { Rule, Result, Status } from './model'
 
@@ -41,7 +42,14 @@ async function snapshot(chapter: number) {
       )
       .map((e) => [e.id, e] as const),
   )
-  return { ...sync, sourced, topology, transits: data.transits, memo: new Map<CheckName, Result>() }
+  return {
+    ...sync,
+    measurements: indexMeasurements(data.events, chapter),
+    sourced,
+    topology,
+    transits: data.transits,
+    memo: new Map<CheckName, Result>(),
+  }
 }
 type World = Awaited<ReturnType<typeof snapshot>>
 let cached: { chapter: number; promise: Promise<World> } | undefined
@@ -216,12 +224,15 @@ function evaluate(w: World, rule: Rule): Result {
     : { status: locations(w, rule, ms) }
   return { ...detail, label: rule.label, anchors: ms.map(anchor) }
 }
-async function assess(name: CheckName, chapter: number): Promise<Result> {
+async function assess(point: ReviewedHypothesis, chapter: number): Promise<Result> {
+  const name = policyFor(point.id).plan
   if (!name || !Number.isSafeInteger(chapter) || chapter < 359) return missing
   const rule = checks[name]
-  if (rule.kind === 'outside' || rule.kind === 'gap')
+  if (rule.kind === 'measurement')
+    return measure(point.id, (await worldAt(chapter)).measurements, point.test)
+  if (rule.kind === 'outside')
     return {
-      status: rule.kind === 'outside' ? 'outside' : 'unknown',
+      status: 'outside',
       anchors: [],
       label: rule.label,
     }
@@ -238,7 +249,7 @@ export async function withFeasibility(
   return Promise.all(
     points
       .filter((p) => p.since <= chapter)
-      .map(async (p) => ({ ...p, feasibility: await assess(policyFor(p.id).plan, chapter) })),
+      .map(async (p) => ({ ...p, feasibility: await assess(p, chapter) })),
   )
 }
 

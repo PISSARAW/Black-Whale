@@ -23,7 +23,7 @@ export const voyageCases = {
     },
   },
   flight: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -32,7 +32,7 @@ export const voyageCases = {
     },
   },
   alone: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -47,7 +47,7 @@ export const voyageCases = {
     label: { fr: 'Wang et Fugetsu avant les symptômes.', en: 'Wang and Fugetsu before symptoms.' },
   },
   trigger: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {
@@ -167,7 +167,7 @@ export const voyageCases = {
     },
   },
   makaha: {
-    kind: 'gap',
+    kind: 'measurement',
     events: [],
     args: [],
     label: {

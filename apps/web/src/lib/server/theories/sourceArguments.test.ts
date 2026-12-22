@@ -439,9 +439,9 @@ it('maps all 352 claims exactly once without changing the manga assessments', as
     ['compatible', 'excluded', 'unknown', 'outside'].map(
       (status) => results.filter((r) => r.status === status).length,
     ),
-  ).toEqual([49, 2, 120, 181])
+  ).toEqual([52, 3, 116, 181])
 })
-it('excludes only the documented late visit and guard order, without inferring identity', async () => {
+it('checks the documented late visit and guard order without inferring identity', async () => {
   const [visit, trigger] = await assessed('bw-035')
   expect(visit.feasibility.status).toBe('excluded')
   expect(visit.feasibility.anchors.map((a) => a.chapter)).toEqual([402, 400])
@@ -466,8 +466,8 @@ it('does not expose later anchors across chapter changes', async () => {
 })
 it('separates executable checks from missing inputs and out-of-scope claims', () => {
   const rules = Object.values(plans).map((name) => checks[name])
-  expect(rules.filter((rule) => rule.kind === 'gap')).toHaveLength(72)
-  const executable = rules.filter((rule) => rule.kind !== 'gap' && rule.kind !== 'outside')
+  expect(rules.filter((rule) => rule.kind === 'measurement')).toHaveLength(72)
+  const executable = rules.filter((rule) => rule.kind !== 'measurement' && rule.kind !== 'outside')
   expect(executable).toHaveLength(99)
   for (const rule of executable) {
     if (rule.kind === 'scan') {

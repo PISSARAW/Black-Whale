@@ -1,0 +1,433 @@
+{
+  "bw-082-1-claim-timing": { "eyesOwner": "Tserriednich", "eyesAccessSec": 4, "wobleAlarmSec": 4 },
+  "bw-083-1-claim-plant": {
+    "expeditionRecruit": "Leorio",
+    "plantRecipient": "Kurapika",
+    "namedRemedyType": "plant",
+    "missionDestination": "darkContinent"
+  },
+  "bw-079-1-claim-gum": {
+    "casinoOpponent": "Hisoka",
+    "netDeployed": true,
+    "exitsSurveyed": true,
+    "uncoveredExits": 0
+  },
+  "bw-080-1-claim-escape": {
+    "rematchTarget": "Hisoka",
+    "retreatOrderedBy": "Chrollo",
+    "duelStartSec": 10,
+    "retreatSec": 12,
+    "duelEndSec": 22
+  },
+  "bw-080-1-claim-death": {
+    "rematchTarget": "Hisoka",
+    "duelEndSec": 9,
+    "leaderDeathSec": 10,
+    "leaderDeathIdentity": "Chrollo"
+  },
+  "bw-080-1-claim-survival": {
+    "rematchTarget": "Hisoka",
+    "duelEndSec": 9,
+    "survivorActionSec": 11,
+    "survivorIdentity": "Hisoka"
+  },
+  "bw-084-1-claim-collapse": {
+    "deckArrival": "Tserriednich",
+    "ritualCollapseSec": 15,
+    "princeDeathSec": 17,
+    "princeFatalCause": "ritualCollapse"
+  },
+  "bw-081-1-claim-pool": {
+    "burialOccupant": "Momoze",
+    "burialAuraSources": 2,
+    "auraSiteBefore": "altar",
+    "auraSiteAfter": "altar",
+    "auraBefore": 20,
+    "auraAfter": 45
+  },
+  "bw-131-1-claim-remote": {
+    "teamOpponent": "Ging",
+    "controlledBody": "Marione",
+    "controller": "Milluki",
+    "commandSec": 10,
+    "movementSec": 10
+  },
+  "bw-131-1-claim-mission": {
+    "surveillanceSubject": "Beyond",
+    "expeditionReportRecipient": "Milluki",
+    "expeditionReportSubject": "Beyond"
+  },
+  "bw-126-1-claim-death": {
+    "briefingWitness": "Bill",
+    "giftRecipient": "Kurapika",
+    "lifeGiftSec": 0,
+    "billDeathSec": 1,
+    "billFatalCause": "lifeGift"
+  },
+  "bw-096-1-claim-return": {
+    "destroyKakinIntent": "Morena",
+    "gyroSceneActor": "Gyro",
+    "gyroSceneFlashback": false
+  },
+  "bw-096-1-claim-cause": {
+    "destroyKakinIntent": "Morena",
+    "gyroSceneActor": "Gyro",
+    "gyroSceneFlashback": false,
+    "gyroMotive": "HeiLy",
+    "heiLyActionSec": 1,
+    "gyroReturnSec": 9
+  },
+  "bw-026-1-claim-paper": {
+    "kallutoPostTier": 3,
+    "tierSurveyComplete": true,
+    "paperTier1": true,
+    "paperTier2": true,
+    "paperTier3": true,
+    "paperTier4": true,
+    "paperTier5": true
+  },
+  "bw-064-1-claim-land": {
+    "childIn1014": "OitoNephew",
+    "authenticatedChild": "Woble",
+    "departureHour": 0,
+    "childSightingHour": 1,
+    "childLocation": "ashore"
+  },
+  "bw-065-1-claim-search": {
+    "wobleSearchProposedBy": "Kurapika",
+    "searchAssignee": "Sakata",
+    "assignmentSubject": "Woble",
+    "assignmentSeparateFromGuard": true
+  },
+  "bw-043-1-claim-yacht": {
+    "departureHour": 0,
+    "separationSec": 13,
+    "yachtMovementSec": 15,
+    "yachtPropulsion": "independent"
+  },
+  "bw-074-1-claim-creator": {
+    "catFirstTarget": "Musse",
+    "curseDeathVictim": "Camilla",
+    "retaliationTarget": "Beyond",
+    "curseDesigner": "Beyond",
+    "curseCarrier": "guard"
+  },
+  "bw-132-1-claim-window": { "visionUser": "Tserriednich", "visionSeconds": 10 },
+  "bw-132-1-claim-chain": {
+    "visionUser": "Tserriednich",
+    "zetsuContinuous": true,
+    "firstWindowEndSec": 10,
+    "secondWindowStartSec": 10
+  },
+  "bw-132-1-claim-radius": { "radiusOrigin": "activation", "estimatedRadiusMetres": 36 },
+  "bw-132-1-claim-exit": {
+    "radiusOrigin": "activation",
+    "zetsuAtExit": true,
+    "insidePerception": "prediction",
+    "outsidePerception": "actual"
+  },
+  "bw-023-1-claim-survival": {
+    "departureHour": 0,
+    "landingSec": 1,
+    "kurapikaActionSec": 2,
+    "landingSurvivor": "Kurapika"
+  },
+  "bw-032-1-claim-window": {
+    "courtShooter": "Halkenburg",
+    "arrowReleaseSec": 1,
+    "firstSupporterDeathSec": 2,
+    "lastSupporterDeathSec": 3,
+    "impactSec": 4
+  },
+  "bw-032-1-claim-alone": {
+    "foundBody": "Balsamilco",
+    "room1009CensusComplete": true,
+    "consciousnessIn1009": "Halkenburg",
+    "othersIn1009": 0
+  },
+  "bw-034-1-claim-range": {
+    "curseSource": "Beyond",
+    "childDeathSec": 1,
+    "curseActivationSec": 2,
+    "childZone": "port",
+    "targetZone": "ship",
+    "markedPrince": "Fugetsu"
+  },
+  "bw-034-1-claim-death": {
+    "curseSource": "Beyond",
+    "deadChildMark": "sun",
+    "fugetsuMark": "sun",
+    "childDeathSec": 1,
+    "fugetsuSymptomsSec": 5
+  },
+  "bw-015-1-claim-switch": {
+    "childBefore": "Woble",
+    "childIn1014": "OitoNephew",
+    "identifiedCursedChild": "OitoNephew"
+  },
+  "bw-072-1-claim-praise": {
+    "beastCatalogued": "Camilla",
+    "noOtherStimulus": true,
+    "praiseSec": 1,
+    "controlSec": 2,
+    "praiseListener": "A",
+    "controlledPerson": "A"
+  },
+  "bw-035-1-claim-trigger": {
+    "trapOwner": "Luzurus",
+    "wishOwner": "Fugetsu",
+    "wishObject": "item",
+    "obtainedObject": "item",
+    "wishFulfilledSec": 1,
+    "trapActivationSec": 2
+  },
+  "bw-037-1-claim-orders": {
+    "curseGroupRoom": 1002,
+    "executionSender": "Camilla",
+    "executionRecipient": "Meshush",
+    "executionReceiptSec": 3,
+    "fugetsuSymptomsSec": 4
+  },
+  "bw-038-1-claim-room": {
+    "fugetsuExitTier": 3,
+    "exposureControlled": true,
+    "firstVisitor": "A",
+    "secondVisitor": "B",
+    "affectedRoom": 1007,
+    "secondVisitorRoom": 1007,
+    "secondVisitorSymptoms": "fever",
+    "fugetsuSymptoms": "fever"
+  },
+  "bw-008-1-claim-timing": {
+    "snakeCount": 4,
+    "shotDuringDrain": true,
+    "drainWithShotSeconds": 7,
+    "fourSnakeBaselineSeconds": 11
+  },
+  "bw-014-1-claim-swap": { "childBefore": "Woble", "childIn1014": "OitoNephew" },
+  "bw-014-1-claim-benjamin": {
+    "childIn1014": "OitoNephew",
+    "transferChild": "OitoNephew",
+    "birthFaction": "Benjamin"
+  },
+  "bw-025-1-claim-ally": {
+    "callNumber": 2,
+    "callTarget": "A",
+    "agreementParty": "A",
+    "agreementPartner": "Beyond",
+    "agreementSec": 1,
+    "callSec": 2
+  },
+  "bw-006-1-claim-order": {
+    "classVictim": "Barrigen",
+    "attackOrderSender": "Seiko",
+    "attackOrderTarget": "Barrigen",
+    "attackOrderRecipient": "SeikoGuard"
+  },
+  "bw-006-1-claim-alone": {
+    "dollWitness": "Loberry",
+    "operatorViewing": true,
+    "observerCensusComplete": true,
+    "operatorCompanions": 0
+  },
+  "bw-020-1-claim-report": {
+    "callNumber": 2,
+    "reportSender": "Sheila",
+    "reportRecipient": "Chrollo",
+    "reportSubject": "Morena"
+  },
+  "bw-050-1-claim-leak": {
+    "casinoPlayer": "Hisoka",
+    "insideRecipient": "Hisoka",
+    "detailSource": "informant",
+    "tremorDetectable": false
+  },
+  "bw-030-1-claim-kakin": {
+    "destroyKakinIntent": "Morena",
+    "gameChoice": "Yes",
+    "policyTriggerActor": "Borksen",
+    "policyDomain": "Kakin",
+    "politicalEffect": "destabilisation"
+  },
+  "bw-030-1-claim-wreck": {
+    "gameChoice": "Yes",
+    "breachActor": "Borksen",
+    "breachSite": "A",
+    "floodOrigin": "A",
+    "breachSec": 1,
+    "floodSec": 3
+  },
+  "bw-005-1-claim-only": {
+    "classVictim": "Barrigen",
+    "suspectSurveyComplete": true,
+    "otherSuspectsInRangeBothWaves": 0
+  },
+  "bw-044-1-claim-upper": { "departureHour": 0, "yachtFinalState": "submerged" },
+  "bw-044-1-claim-lower": {
+    "departureHour": 0,
+    "separationSec": 7,
+    "lowerDeckObservationSec": 8,
+    "lowerDeckState": "afloat"
+  },
+  "bw-042-1-claim-failure": { "departureHour": 0, "propulsionFailureHour": 3, "arrivalHour": 4 },
+  "bw-042-1-claim-sinking": {
+    "departureHour": 0,
+    "sinkingHour": 3,
+    "arrivalHour": 5,
+    "hullState": "submerged"
+  },
+  "bw-042-1-claim-beyond": {
+    "prisoner": "Beyond",
+    "evacuationSec": 15,
+    "beyondActionSec": 45,
+    "beyondSurvivor": "Beyond"
+  },
+  "bw-042-1-claim-king": {
+    "departureSignal": "horn",
+    "monarch": "A",
+    "royalSurvivor": "A",
+    "evacuationSec": 2,
+    "royalSightingSec": 6
+  },
+  "bw-042-1-claim-hisoka": {
+    "casinoPlayer": "Hisoka",
+    "evacuationSec": 7,
+    "hisokaActionSec": 8,
+    "authenticatedSurvivor": "Hisoka"
+  },
+  "bw-042-1-claim-kurapika": {
+    "awakenedHunter": "Kurapika",
+    "disasterSec": 1,
+    "kurapikaRescueSec": 2,
+    "rescuedHunter": "Kurapika"
+  },
+  "bw-078-1-claim-hall": {
+    "classVictim": "Barrigen",
+    "relayAtBite": "corridor",
+    "relayDistanceMetres": 9,
+    "dollRangeMetres": 12
+  },
+  "bw-016-1-claim-crib": { "cotRoom": 1, "cotAdult": "Unma", "identifiedCotChild": "Woble" },
+  "bw-016-1-claim-agreement": {
+    "childIn1014": "OitoNephew",
+    "swapSender": "Halkenburg",
+    "swapRecipient": "Unma",
+    "swapReceiptSec": 1,
+    "handoverSec": 2
+  },
+  "bw-106-1-claim-water": {
+    "wasteOperator": "HeiLy",
+    "injectionActor": "Morena",
+    "injectedSubstance": "A",
+    "tapSubstance": "A",
+    "tapTier": 5,
+    "injectionSec": 1,
+    "tapSec": 4
+  },
+  "bw-106-1-claim-effect": {
+    "wasteOperator": "HeiLy",
+    "outbreakAgent": "agent",
+    "injectedSubstance": "agent",
+    "firstDisorderSec": 1,
+    "firstPoisonDeathSec": 6
+  },
+  "bw-107-1-claim-barrier": {
+    "regaliaCount": 3,
+    "isolatedObject": true,
+    "barrierBeforeMove": "active",
+    "barrierAfterMove": "inactive",
+    "movedObject": "regalia"
+  },
+  "bw-062-1-claim-count": {
+    "escapedPrince": "ZhangLei",
+    "initialCount": 4,
+    "initialMissing": 4,
+    "remainingCount": 3,
+    "remainingMissing": 3
+  },
+  "bw-062-1-claim-sync": {
+    "raidCommander": "Benjamin",
+    "escapedPrince": "ZhangLei",
+    "camillaRaidStep": 2,
+    "tserriednichRaidStep": 2,
+    "finalLocationStep": 1
+  },
+  "bw-071-1-claim-winner": { "isolatedRoom": 1013, "officialWinner": "Marayam" },
+  "bw-054-1-claim-exit": {
+    "gameChoice": "X",
+    "gameExitSec": 1,
+    "intelligenceSec": 2,
+    "intelligenceRecipient": "Borksen"
+  },
+  "bw-053-1-claim-conflict": {
+    "destroyKakinIntent": "Morena",
+    "disclosureSec": 4,
+    "hostilitySec": 5,
+    "hostileMotive": "disclosure"
+  },
+  "bw-098-1-claim-death": {
+    "deckArrival": "Tserriednich",
+    "princeFatalCause": "MorenaPlan",
+    "morenaOrderSec": 1,
+    "princeDeathSec": 3
+  },
+  "bw-099-1-claim-fall": {
+    "troupeLeader": "Chrollo",
+    "breakupCause": "leaderMistake",
+    "errorSec": 1,
+    "disbandSec": 8
+  },
+  "bw-060-1-claim-offer": {
+    "letterCourier": "Fugetsu",
+    "serviceOffered": "espionage",
+    "serviceProvider": "Kacho",
+    "requestInstructions": true
+  },
+  "bw-057-1-claim-makaha": {
+    "testimonyAuthor": "Longhi",
+    "priorAccount": "A",
+    "laterAccount": "B",
+    "priorAccountSec": 1,
+    "makahaTalkSec": 2,
+    "laterAccountSec": 3,
+    "changeSource": "Makaha"
+  },
+  "bw-137-1-claim-death": {
+    "awakenedHunter": "Kurapika",
+    "remainingLifespanSec": 0,
+    "kurapikaFatalCause": "EmperorTime"
+  },
+  "bw-002-1-claim-remote": {
+    "classVictim": "Barrigen",
+    "ryojiRoomBarrigen": 1004,
+    "ryojiRoomMyuhan": 1007
+  },
+  "bw-102-1-claim-channel": {
+    "warehouseContact": "Wang",
+    "mafiaRecipient": "Luzurus",
+    "mafiaSubject": "TroupeObjectives"
+  },
+  "bw-120-1-claim-escape": {
+    "cellVisitor": "Cleapatro",
+    "redeployStartSec": 1,
+    "beyondExitSec": 2,
+    "redeployEndSec": 3,
+    "escapeRoute": "unguarded"
+  },
+  "bw-085-1-claim-stop": {
+    "departureHour": 0,
+    "expeditionLogComplete": true,
+    "finalPort": "substituteContinent",
+    "onwardDepartures": 0
+  },
+  "silent-majority-kurapika-1-operator-range": {
+    "dollWitness": "Loberry",
+    "classVictim": "Barrigen",
+    "dollOriginA": "A",
+    "dollOriginB": "A",
+    "distanceA": 1,
+    "distanceB": 2,
+    "dollRangeMetres": 3,
+    "measuredCentre": "A"
+  }
+}

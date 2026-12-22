@@ -335,7 +335,7 @@ it('covers every P5 anchor with dated, bilingual evidence and no orphan reviews'
     }
     tally[readingAt(id, 420)!.verdict]++
   }
-  expect(tally).toEqual({ supported: 40, contradicted: 5, undecided: 307 })
+  expect(tally).toEqual({ supported: 40, contradicted: 3, undecided: 309 })
 })
 
 it('only sends the latest fully visible reading and preserves the published hypotheses', () => {
@@ -351,6 +351,7 @@ it('only sends the latest fully visible reading and preserves the published hypo
         )
         const latest = visible.at(-1)!
         expect(point.review?.reason, point.id).toEqual(latest.reason)
+        expect(point.review?.objection, point.id).toEqual(latest.objection)
         expect(point.review?.verdict).toBe(latest.verdict)
         expect(point.review?.references.map((r) => r.number)).toEqual(latest.chapters)
       }
@@ -365,7 +366,7 @@ it('distinguishes a later contradiction, a supported mechanism and an untested a
   expect(JSON.stringify(reviewPoints('bw-024', 404))).not.toContain('Bonolenov')
   expect(status('bw-024', 405, 'sighting')).toBe('contradicted')
   expect(status('bw-054', 409, 'card')).toBe('undecided')
-  expect(status('bw-054', 410, 'card')).toBe('contradicted')
+  expect(status('bw-054', 410, 'card')).toBe('undecided')
   expect(status('bw-132', 418, 'chain')).toBe('undecided')
   expect(status('bw-132', 419, 'chain')).toBe('supported')
   expect(status('bw-132', 420, 'body')).toBe('undecided')
@@ -378,4 +379,44 @@ it('distinguishes a later contradiction, a supported mechanism and an untested a
   expect(reviewPoints('bw-132', NaN)).toEqual([])
   expect(readingAt('constructor', 420)).toBeNull()
   expect(readingAt('bw-001-1-claim-angle', Infinity)).toBeNull()
+})
+
+it('includes a distinct bilingual counterargument at each evidence horizon', () => {
+  const steps = Object.values(readings).flat()
+  expect(steps).toHaveLength(388)
+  for (const lang of ['fr', 'en'] as const) {
+    const texts = steps.map((s) => s.objection[lang].trim())
+    expect(texts).not.toContain('')
+    expect(new Set(texts).size).toBe(steps.length)
+    for (const step of steps) {
+      expect(step.objection[lang]).not.toBe(step.reason[lang])
+      expect(step.objection.fr).not.toBe(step.objection.en)
+    }
+  }
+})
+
+it('keeps later objections out of earlier responses and drops them on a new edition', () => {
+  const item = itemFor('bw-132')
+  const early = JSON.stringify(reviewPoints(item.id, 418))
+  const late = JSON.stringify(reviewPoints(item.id, 419))
+  expect(early).not.toMatch(/late entrant|soldat entré|36 m/)
+  expect(late).toMatch(/late entrant/)
+  expect(late).toMatch(/soldat entré/)
+  expect(
+    reviewPoints(item.id, 418).find((p) => p.id.endsWith('-chain'))?.review?.objection.en,
+  ).toContain('first vision')
+  expect(late).not.toContain('Maintaining the first vision')
+  expect(reviewedHypothesesAt({ ...item, previous: [item.current] }, 420, () => null)).toEqual([])
+})
+
+it('distinguishes infection from recruitment and confrontation from individual killings', () => {
+  const find = (id: string, key: string) =>
+    reviewPoints(id, 420).find((p) => p.id.endsWith('-' + key))!.review!
+  expect(find('bw-054', 'card').verdict).toBe('undecided')
+  expect(find('bw-054', 'card').reason.en).toContain('incomplete recruitment')
+  expect(find('bw-123', 'innocence').verdict).toBe('undecided')
+  expect(find('bw-123', 'innocence').objection.en).toContain('resistance')
+  expect(find('bw-031', 'deduction').verdict).toBe('contradicted')
+  expect(find('bw-062', 'sync').verdict).toBe('contradicted')
+  expect(find('bw-024', 'sighting').verdict).toBe('contradicted')
 })

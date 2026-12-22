@@ -19,8 +19,8 @@
   </h2>
   <p>
     {fr
-      ? 'Explore Black Whale examine chaque piste séparément à votre chapitre de lecture. Un indice peut étayer une hypothèse sans la prouver. Une question reste indécidable si les scènes disponibles ne permettent pas de trancher.'
-      : 'Explore Black Whale checks each claim separately up to your reading limit. Evidence can support a claim without proving it. A question remains undecided when available scenes cannot settle it.'}
+      ? 'Explore Black Whale examine chaque piste séparément à votre chapitre de lecture. Un indice peut étayer une hypothèse sans la prouver. Les objections sont celles de la rédaction. Une question reste indécidable si les scènes disponibles ne permettent pas de trancher.'
+      : 'Explore Black Whale checks each claim separately up to your reading limit. Evidence can support a claim without proving it. The counterarguments are our editorial assessments. A question remains undecided when available scenes cannot settle it.'}
   </p>
   <ol>
     {#each points as point (point.id)}
@@ -43,6 +43,10 @@
             {/each}
           </div>
           <p>{point.review.reason[lang]}</p>
+          <div class="objection">
+            <strong>{fr ? 'Objection ou limite' : 'Counterargument or limitation'}</strong>
+            <p>{point.review.objection[lang]}</p>
+          </div>
         {:else}
           <p>
             {fr
@@ -81,6 +85,14 @@
   h3 {
     font-size: 1.05rem;
     margin: 0.25rem 0;
+  }
+  .objection {
+    border-inline-start: 3px solid var(--line-subtle);
+    padding-inline-start: 0.9rem;
+    margin: 0.9rem 0;
+  }
+  .objection strong {
+    font-size: 0.9rem;
   }
   .finding {
     display: flex;

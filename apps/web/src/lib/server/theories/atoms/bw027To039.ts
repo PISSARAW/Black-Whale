@@ -120,10 +120,13 @@ export const bw027To039: Index = {
       },
       {
         id: 'deduction',
-        claim: { fr: 'Benjamin en déduit l’échange', en: 'Benjamin infers the swap' },
+        claim: {
+          fr: 'Benjamin déduit l’échange de la marque sur sa main',
+          en: 'Benjamin infers the swap from the mark on his hand',
+        },
         test: {
-          fr: 'Conclusion formulée avant tout rapport extérieur',
-          en: 'Conclusion before any outside report',
+          fr: 'Indice invoqué par Benjamin au moment de sa déduction',
+          en: 'Clue Benjamin cites when he reaches his conclusion',
         },
       },
     ],

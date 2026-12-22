@@ -6,14 +6,22 @@ type Reading = {
   verdict: Verdict
   chapters: Reference[]
   reason: AtomicHypothesis['claim']
+  objection: AtomicHypothesis['claim']
 }
 export type ReadingIndex = Record<string, Reading[]>
 
+// Both sides refer to the same scenes. A later objection needs a new dated
+// reading so it cannot change the case visible at an earlier chapter.
 function reading(verdict: Verdict) {
-  return (chapters: Reference[], fr: string, en: string): Reading => ({
-    verdict,
-    chapters,
-    reason: { fr, en },
+  return (chapters: Reference[], fr: string, en: string) => ({
+    withObjection(objectionFr: string, objectionEn: string): Reading {
+      return {
+        verdict,
+        chapters,
+        reason: { fr, en },
+        objection: { fr: objectionFr, en: objectionEn },
+      }
+    },
   })
 }
 export const supported = reading('supported')

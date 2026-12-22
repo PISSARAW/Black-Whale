@@ -31,6 +31,7 @@ export function reviewedHypothesesAt(entry: Entry, chapter: number, chapterPath:
         ? {
             verdict: reading.verdict,
             reason: reading.reason,
+            objection: reading.objection,
             references: reading.chapters.map(reference),
           }
         : null,

@@ -1,3 +1,5 @@
+import { reviewedHypothesesAt, readingAt } from './hypothesisReviews'
+import { readings } from './readings'
 import { atomicHypothesesAt } from './atomicHypotheses'
 import { describe, expect, it } from 'vitest'
 import { editorialReviewAt } from './editorialReviews'
@@ -308,4 +310,72 @@ it('rejects invalid limits, changed primary sources, unknown parents and later e
   expect(atomicHypothesesAt({ ...entry, current }, 420)).toEqual([])
   entry.current.sources[0].url = url
   expect(atomicHypothesesAt(entry, 420)).toEqual([])
+})
+
+const reviewPoints = (id: string, n: number) =>
+  reviewedHypothesesAt(itemFor(id), n, (c) => (c >= 359 ? '/chapters/' + c : null))
+
+it('covers every P5 anchor with dated, bilingual evidence and no orphan reviews', () => {
+  const ids = catalogue.flatMap(({ id }) => reviewPoints(id, 420).map((p) => p.id))
+  expect(Object.keys(readings).sort()).toEqual(ids.sort())
+  const tally = { supported: 0, contradicted: 0, undecided: 0 }
+  for (const id of ids) {
+    const steps = readings[id]
+    let previous = -1
+    for (const step of steps) {
+      expect(step.reason.fr.trim()).not.toBe('')
+      expect(step.reason.en.trim()).not.toBe('')
+      expect(step.reason.en).not.toEqual(step.reason.fr)
+      expect(new Set(step.chapters).size).toBe(step.chapters.length)
+      const dates = step.chapters.map((n) => (n === 'volume-0' ? 0 : n))
+      expect(dates.every((n) => Number.isSafeInteger(n) && n >= 0 && n <= 420)).toBe(true)
+      const last = Math.max(...dates)
+      expect(last, id).toBeGreaterThan(previous)
+      previous = last
+    }
+    tally[readingAt(id, 420)!.verdict]++
+  }
+  expect(tally).toEqual({ supported: 40, contradicted: 5, undecided: 307 })
+})
+
+it('only sends the latest fully visible reading and preserves the published hypotheses', () => {
+  for (const entry of catalogue) {
+    for (let chapter = entry.current.chapter; chapter <= 420; chapter++) {
+      const points = reviewPoints(entry.id, chapter)
+      expect(points.map(({ review: _review, ...point }) => point)).toEqual(
+        atomicHypothesesAt(entry, chapter),
+      )
+      for (const point of points) {
+        const visible = readings[point.id].filter((r) =>
+          r.chapters.every((n) => n === 'volume-0' || n <= chapter),
+        )
+        const latest = visible.at(-1)!
+        expect(point.review?.reason, point.id).toEqual(latest.reason)
+        expect(point.review?.verdict).toBe(latest.verdict)
+        expect(point.review?.references.map((r) => r.number)).toEqual(latest.chapters)
+      }
+    }
+  }
+})
+
+it('distinguishes a later contradiction, a supported mechanism and an untested alternative', () => {
+  const status = (id: string, n: number, key: string) =>
+    reviewPoints(id, n).find((p) => p.id.endsWith('-' + key))?.review?.verdict
+  expect(status('bw-024', 404, 'sighting')).toBe('undecided')
+  expect(JSON.stringify(reviewPoints('bw-024', 404))).not.toContain('Bonolenov')
+  expect(status('bw-024', 405, 'sighting')).toBe('contradicted')
+  expect(status('bw-054', 409, 'card')).toBe('undecided')
+  expect(status('bw-054', 410, 'card')).toBe('contradicted')
+  expect(status('bw-132', 418, 'chain')).toBe('undecided')
+  expect(status('bw-132', 419, 'chain')).toBe('supported')
+  expect(status('bw-132', 420, 'body')).toBe('undecided')
+  expect(status('bw-136', 417, 'alive')).toBe('undecided')
+  expect(status('bw-136', 418, 'alive')).toBe('supported')
+  expect(JSON.stringify(reviewPoints('bw-133', 396))).not.toContain('Sarasa')
+  expect(
+    reviewPoints('bw-133', 390).find((p) => p.id.endsWith('-tracker'))?.review?.references,
+  ).toEqual([{ number: 'volume-0', path: null }])
+  expect(reviewPoints('bw-132', NaN)).toEqual([])
+  expect(readingAt('constructor', 420)).toBeNull()
+  expect(readingAt('bw-001-1-claim-angle', Infinity)).toBeNull()
 })

@@ -184,4 +184,82 @@ export const beyond: FanEntry[] = [
       en: 'Look for her explanation of the contract terms.',
     },
   },
+  {
+    id: 'bw-140',
+    chapter: 420,
+    title: {
+      fr: 'Beyond chercherait à faire tomber la dynastie',
+      en: 'Beyond may want the dynasty to fall',
+    },
+    summary: {
+      fr: 'Les enfants maudits répartis dans l’armée donnent à Beyond plusieurs moyens de perturber la succession. Une crise sans héritier pourrait lui ouvrir les portes du pouvoir.',
+      en: 'Cursed children across the army give Beyond several ways to disrupt the succession. A crisis without an heir might let him seize power.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1xvkg48/beyond_wants_nasubi_to_lose_the_succession_contest/',
+      author: 'Inevitable_Egg_8248',
+      originalTitle: 'Beyond wants Nasubi to lose the succession contest.',
+      published: '2026-11-13',
+    },
+    actors: ['beyond-netero', 'nasubi-hui-guo-rou', 'longhi', 'furykov', 'kurapika'],
+    test: {
+      fr: 'Vérifier ses ordres concernant le dernier héritier.',
+      en: 'Check his orders about the last heir.',
+    },
+  },
+  {
+    id: 'bw-141',
+    chapter: 415,
+    title: { fr: 'Et si Unma était la fille de Beyond ?', en: 'Could Unma be Beyond’s daughter?' },
+    summary: {
+      fr: 'Des lecteurs rapprochent les traits d’Unma de ceux de Furykov et de Longhi. Une filiation par la reine ferait de plusieurs princes les petits-fils de Beyond.',
+      en: 'Readers see a family resemblance between Unma, Furykov and Longhi. Through the queen, several princes could be Beyond’s grandsons.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1uvjq8k/so_is_furykov/',
+      author: 'Yobolay',
+      originalTitle: 'So is Furykov...',
+      published: '2026-07-13',
+      credit: { fr: 'Commentaire dans le fil', en: 'Reader comment in the discussion' },
+    },
+    actors: [
+      'unma-hui-guo-rou',
+      'beyond-netero',
+      'furykov',
+      'longhi',
+      'prince-benjamin',
+      'prince-tserriednich',
+      'prince-halkenburg',
+    ],
+    test: {
+      fr: 'Rechercher une filiation explicite de la première reine.',
+      en: 'Seek explicit parentage for the first queen.',
+    },
+  },
+  {
+    id: 'bw-144',
+    chapter: 410,
+    title: {
+      fr: 'Les malédictions de Beyond viseraient les Zodiaques',
+      en: 'Could Beyond’s curses target the Zodiacs?',
+    },
+    summary: {
+      fr: 'Beyond se livre à ses geôliers tout en prédisant sa libération. Des malédictions déclenchées à distance pourraient neutraliser les responsables de sa garde.',
+      en: 'Beyond surrenders while predicting his release. Remotely triggered curses could incapacitate the Hunters guarding him.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1r8qyim/are_beyonds_curses_actually_intended_to_kill_the/',
+      author: 'bigtibba45',
+      originalTitle: "Are Beyond's curses actually intended to kill the Zodiacs?",
+      published: '2026-02-19',
+    },
+    actors: ['beyond-netero', 'longhi', 'cheadle-yorkshire', 'mizaistom-nana', 'botobai-gigante'],
+    test: {
+      fr: 'Identifier une cible parmi les geôliers de Beyond.',
+      en: 'Identify a target among Beyond’s guards.',
+    },
+  },
 ]

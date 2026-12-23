@@ -1,3 +1,4 @@
+import { bw138To153 } from './bw138To153'
 import type { ReadingIndex } from './model'
 import { other } from './other'
 import { bw001To015 } from './bw001To015'
@@ -22,4 +23,5 @@ export const readings: ReadingIndex = {
   ...bw106To120,
   ...bw121To135,
   ...bw136To137,
+  ...bw138To153,
 }

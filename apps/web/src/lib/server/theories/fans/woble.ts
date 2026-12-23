@@ -112,4 +112,35 @@ export const woble: FanEntry[] = [
       en: 'Look for a bargain tying protection to political support.',
     },
   },
+  {
+    id: 'bw-145',
+    chapter: 420,
+    title: {
+      fr: 'La véritable Woble se cacherait au niveau 5',
+      en: 'Is the real Woble hiding on Tier 5?',
+    },
+    summary: {
+      fr: 'La substitution permettrait de dissimuler Woble parmi les passagers. Les Araignées pourraient alors la croiser en cherchant Hisoka.',
+      en: 'The substitution could hide Woble among ordinary passengers. The Spiders might run into her while hunting Hisoka.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1wik7xk/prince_wobble_location/',
+      author: 'Kawoi123',
+      originalTitle: 'Prince Wobble location?',
+      published: '2026-09-17',
+    },
+    actors: [
+      'prince-woble',
+      'queen-oito',
+      'kurapika',
+      'oito-nephew-fake-woble',
+      'hisoka',
+      'chrollo-lucilfer',
+    ],
+    test: {
+      fr: 'Localiser l’enfant avec une personne capable de l’identifier.',
+      en: 'Locate the child with a witness who can identify her.',
+    },
+  },
 ]

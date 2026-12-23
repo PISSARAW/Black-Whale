@@ -97,13 +97,13 @@ describe('Chapter prediction audit', () => {
     const archive = await theoryArchive()
     const r = backtest(theories, { chapter: 420, archive, locks })
     expect(r).toMatchObject({
-      total: 139,
+      total: 155,
       settled: 1,
       unrated: 0,
       frozen: { count: 0 },
       replay: { count: 1 },
     })
-    expect(r.pending.filter((p) => p.forecast)).toHaveLength(138)
+    expect(r.pending.filter((p) => p.forecast)).toHaveLength(154)
     expect(r.abstentions).toEqual([])
     expect(r.replay.results).toMatchObject([
       { id: 'bw-024', chapter: 400, score: 50, resolved: 405, reasons: [{ chapter: 392 }] },

@@ -97,9 +97,9 @@ describe('source arguments', () => {
 const reddit = registryAt(theories, 420).filter((r) => r.current.sources[0].platform === 'Reddit')
 const reviewed = (id: string) => reddit.find((r) => r.id === id)!.current
 
-it('reviews 35 posts across 45 claims with separate reader attribution', () => {
-  expect(reddit).toHaveLength(45)
-  expect(new Set(reddit.map((r) => r.current.sources[0].url)).size).toBe(35)
+it('reviews 47 posts across 61 claims with separate reader attribution', () => {
+  expect(reddit).toHaveLength(61)
+  expect(new Set(reddit.map((r) => r.current.sources[0].url)).size).toBe(47)
   const readers: string[] = []
   let written = 0
   for (const { id, current } of reddit) {
@@ -117,8 +117,13 @@ it('reviews 35 posts across 45 claims with separate reader attribution', () => {
       }
     }
   }
-  expect(written).toBe(90)
-  expect(readers.sort()).toEqual(['u/Condoriano-sensei', 'u/InariiSieg'])
+  expect(written).toBe(100)
+  expect(readers.sort()).toEqual([
+    'u/Condoriano-sensei',
+    'u/InariiSieg',
+    'u/No_Park_6256',
+    'u/reChrawnus',
+  ])
 })
 
 it('keeps predictions and the same-title video separate from post evidence', () => {
@@ -127,7 +132,7 @@ it('keeps predictions and the same-title video separate from post evidence', () 
       .filter((r) => !r.current.sourceArguments?.length)
       .map((r) => r.id)
       .sort(),
-  ).toEqual(['bw-041', 'bw-080', 'bw-081', 'bw-084'])
+  ).toEqual(['bw-041', 'bw-080', 'bw-081', 'bw-084', 'bw-138', 'bw-139', 'bw-142', 'bw-150'])
   for (const id of ['bw-012', 'bw-041', 'bw-042', 'bw-080', 'bw-081', 'bw-084']) {
     expect(reviewed(id).redditReview?.note?.fr).toBeTruthy()
     expect(reviewed(id).redditReview?.note?.en).toBeTruthy()
@@ -210,7 +215,7 @@ const catalogue = registryAt(theories, 420)
 const itemFor = (id: string) => catalogue.find((r) => r.id === id)!
 const reviewFor = (id: string, chapter = 420) => editorialReviewAt(itemFor(id), chapter)
 
-it('reviews the seven references and two supplied summaries without changing the source record', () => {
+it('reviews editorial references and supplied summaries without changing the source record', () => {
   const snapshot = structuredClone(catalogue)
   const entries = catalogue.filter((r) => editorialReviewAt(r, 420))
   expect(entries.map((r) => r.id).sort()).toEqual([
@@ -223,6 +228,8 @@ it('reviews the seven references and two supplied summaries without changing the
     'bw-090',
     'bw-132',
     'bw-133',
+    'bw-142',
+    'bw-150',
   ])
   for (const entry of entries) {
     const review = editorialReviewAt(entry, 420)!
@@ -269,7 +276,7 @@ it('does not reuse editorial work for changed sources or subsequent revisions', 
 it('provides independent bilingual checks for every reviewed first edition without mutating scores or sources', () => {
   const before = structuredClone(catalogue)
   const ids = new Set<string>()
-  expect(catalogue).toHaveLength(139)
+  expect(catalogue).toHaveLength(155)
   for (const entry of catalogue) {
     const points = atomicHypothesesAt(entry, 420)
     expect(points.length, entry.id).toBeGreaterThanOrEqual(2)
@@ -290,7 +297,7 @@ it('provides independent bilingual checks for every reviewed first edition witho
       }
     }
   }
-  expect(ids.size).toBe(352)
+  expect(ids.size).toBe(384)
   expect(catalogue).toEqual(before)
 })
 
@@ -338,7 +345,7 @@ it('covers every P5 anchor with dated, bilingual evidence and no orphan reviews'
     }
     tally[readingAt(id, 420)!.verdict]++
   }
-  expect(tally).toEqual({ supported: 40, contradicted: 3, undecided: 309 })
+  expect(tally).toEqual({ supported: 40, contradicted: 3, undecided: 341 })
 })
 
 it('only sends the latest fully visible reading and preserves the published hypotheses', () => {
@@ -386,7 +393,7 @@ it('distinguishes a later contradiction, a supported mechanism and an untested a
 
 it('includes a distinct bilingual counterargument at each evidence horizon', () => {
   const steps = Object.values(readings).flat()
-  expect(steps).toHaveLength(388)
+  expect(steps).toHaveLength(420)
   for (const lang of ['fr', 'en'] as const) {
     const texts = steps.map((s) => s.objection[lang].trim())
     expect(texts).not.toContain('')
@@ -425,7 +432,7 @@ it('distinguishes infection from recruitment and confrontation from individual k
 })
 
 const assessed = (id: string, n = 420) => withFeasibility(reviewPoints(id, n), n)
-it('maps all 352 claims exactly once without changing the manga assessments', async () => {
+it('maps all 384 claims exactly once without changing the manga assessments', async () => {
   const points = catalogue.flatMap(({ id }) => reviewPoints(id, 420))
   expect(Object.keys(plans).sort()).toEqual(points.map((p) => p.id).sort())
   expect(new Set(Object.values(plans))).toEqual(new Set(Object.keys(checks)))
@@ -439,7 +446,7 @@ it('maps all 352 claims exactly once without changing the manga assessments', as
     ['compatible', 'excluded', 'unknown', 'outside'].map(
       (status) => results.filter((r) => r.status === status).length,
     ),
-  ).toEqual([56, 4, 292, 0])
+  ).toEqual([56, 4, 324, 0])
 })
 it('checks the documented late visit and guard order without inferring identity', async () => {
   const [visit, trigger] = await assessed('bw-035')

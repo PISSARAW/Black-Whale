@@ -1,3 +1,4 @@
+import { december } from './december'
 import { unlinked } from './unlinked'
 import { theories } from '../catalog'
 import { registryAt } from '../registry'
@@ -22,6 +23,7 @@ export const comparisons: readonly Comparison[] = [
   ...rivals,
   ...voyage,
   ...outcomes,
+  ...december,
 ]
 
 type Node = {

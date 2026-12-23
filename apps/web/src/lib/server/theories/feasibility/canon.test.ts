@@ -29,7 +29,7 @@ function status(id: string, ...records: Values[]) {
 }
 it('has one independent query per non-spatial hypothesis', () => {
   const expected = Object.keys(plans).filter((id) => policyFor(id).kind === 'canon')
-  expect(expected).toHaveLength(181)
+  expect(expected).toHaveLength(213)
   expect(Object.keys(canonQueries).sort()).toEqual(expected.sort())
 })
 // Exercise both branches of every necessary condition, independently of live facts.

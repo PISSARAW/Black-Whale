@@ -195,4 +195,29 @@ export const fugetsu: FanEntry[] = [
       en: 'Look for an intelligence request sent through Fugetsu.',
     },
   },
+  {
+    id: 'bw-153',
+    chapter: 420,
+    title: {
+      fr: 'Le bouton de Steiner serait le dernier recours de Kaiser',
+      en: 'Is Steiner’s button Kaiser’s last resort?',
+    },
+    summary: {
+      fr: 'Au chapitre 400, Kaiser confie un bouton à Steiner en prévision d’une intervention militaire. Au chapitre 410, face à Benjamin, il pense encore disposer d’un dernier rempart.',
+      en: 'In chapter 400 Kaiser gives Steiner a button in case of military intervention. Facing Benjamin in chapter 410, he still thinks he has one last stronghold.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1yn42ob/succession_contest_theories_you_indulge_in/',
+      author: 'stephmode',
+      originalTitle: 'Succession Contest theories you indulge in',
+      published: '2026-12-17',
+      credit: { fr: 'Commentaire de u/reChrawnus', en: 'Comment by u/reChrawnus' },
+    },
+    actors: ['kaiser', 'steiner', 'prince-benjamin', 'melody'],
+    test: {
+      fr: 'Identifier le dispositif auquel Kaiser fait allusion.',
+      en: 'Identify the device Kaiser alludes to.',
+    },
+  },
 ]

@@ -94,6 +94,10 @@ export const curses: Threads = {
   },
   'bw-034': {
     post: '1v7s253',
+    note: {
+      fr: 'Des lecteurs évoquent Shikaku ou Tuffdy, tué par Hanzo. Aucun des deux n’est identifié comme enfant de Beyond. Le lien avec Luzurus reste à établir.',
+      en: 'Readers suggest Shikaku or Tuffdy, killed by Hanzo. Neither is known to be Beyond’s child. The link to Luzurus remains open.',
+    },
     points: [
       {
         stance: 'support',

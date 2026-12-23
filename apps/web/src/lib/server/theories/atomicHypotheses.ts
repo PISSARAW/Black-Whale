@@ -1,3 +1,4 @@
+import { bw138To153 } from './atoms/bw138To153'
 import type { Revision } from './registry'
 import type { AtomicHypothesis, Index } from './atoms/model'
 import { bw001To013 } from './atoms/bw001To013'
@@ -26,6 +27,7 @@ const index: Index = {
   ...bw105To117,
   ...bw118To131,
   ...bw132To137,
+  ...bw138To153,
 }
 type Entry = { id: string; current: Revision; previous: Revision[] }
 

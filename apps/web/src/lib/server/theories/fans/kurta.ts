@@ -199,4 +199,35 @@ export const kurta: FanEntry[] = [
       en: 'Check Leorio’s stated reason for continuing.',
     },
   },
+  {
+    id: 'bw-150',
+    chapter: 420,
+    title: {
+      fr: 'Le tatoueur de Tserriednich aurait participé à l’enlèvement de Sarasa',
+      en: 'Was Tserriednich’s tattoo artist involved in Sarasa’s abduction?',
+    },
+    summary: {
+      fr: 'TextureSurprised soupçonne le tatoueur du quatrième prince d’être l’un des trois ravisseurs de Sarasa.',
+      en: 'TextureSurprised suspects the fourth prince’s tattoo artist was one of Sarasa’s three abductors.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1yn42ob/succession_contest_theories_you_indulge_in/',
+      author: 'stephmode',
+      originalTitle: 'Succession Contest theories you indulge in',
+      published: '2026-12-18',
+      credit: { fr: 'Commentaire de u/TextureSurprised', en: 'Comment by u/TextureSurprised' },
+    },
+    actors: [
+      'tserriednich-tattoo-artist',
+      'prince-tserriednich',
+      'chrollo-lucilfer',
+      'madwig',
+      'prince-tyson',
+    ],
+    test: {
+      fr: 'Identifier le tatoueur dans les souvenirs de la décharge.',
+      en: 'Identify the tattoo artist in the junkyard memories.',
+    },
+  },
 ]

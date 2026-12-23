@@ -21,7 +21,7 @@ it('has unique, bilingual, direct comparisons between existing claims', () => {
     expect(en.trim().length).toBeGreaterThan(20)
     seen.add(key(a, b))
   }
-  expect(seen.size).toBe(301)
+  expect(seen.size).toBe(319)
 })
 
 function prerequisites(rows: ConnectedHypothesis[]) {
@@ -48,8 +48,8 @@ it('checks every pair without promoting common evidence to corroboration', async
     across = 0,
     indirect = 0
   const violations: string[] = []
-  expect(rows).toHaveLength(352)
-  expect(rows.filter((p) => p.links.length)).toHaveLength(341)
+  expect(rows).toHaveLength(384)
+  expect(rows.filter((p) => p.links.length)).toHaveLength(373)
   for (const [i, a] of rows.entries()) {
     expect(needs[i].has(a.id)).toBe(false)
     for (let j = i + 1; j < rows.length; j++) {
@@ -78,9 +78,9 @@ it('checks every pair without promoting common evidence to corroboration', async
     }
   }
   expect(violations).toEqual([])
-  expect(pairs).toBe(61776)
-  expect(across).toBe(138)
-  expect(counts).toEqual({ requires: 56, conflict: 46, reinforces: 196, same: 3 })
+  expect(pairs).toBe(73536)
+  expect(across).toBe(140)
+  expect(counts).toEqual({ requires: 56, conflict: 46, reinforces: 214, same: 3 })
   expect(unlinkedOverlap).toBeGreaterThan(0)
   expect(indirect).toBeGreaterThan(0)
 })

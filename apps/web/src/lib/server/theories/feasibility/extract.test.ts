@@ -139,7 +139,7 @@ it('validates vocabulary output against the real comparison fields', () => {
     expect(fields.has(key), key).toBe(true)
   }
 })
-it('runs prose through all 352 checks and the score graph, rolling back a cap on conflict', async () => {
+it('runs prose through all 384 checks and the score graph, rolling back a cap on conflict', async () => {
   const source = scenes.sourceData
   const spy = vi.spyOn(scenes, 'sourceData').mockImplementation(async (scope, people) => {
     const data = await source(scope, people)
@@ -157,7 +157,7 @@ it('runs prose through all 352 checks and the score graph, rolling back a cap on
     const before = await evaluateWorld(theories, archive, 420)
     const after = await evaluateWorld(theories, archive, 431)
     const audit = compareWorld(after, before)
-    expect(audit.size).toBe(352)
+    expect(audit.size).toBe(384)
     const negative = 'beyond-no-royal-child-1-fourth-prince'
     expect(audit.get(negative)).toMatchObject({ score: 35, impact: -15, changed: true })
     expect(audit.get(father)?.feasibility.status).toBe('compatible')
@@ -172,7 +172,7 @@ it('runs prose through all 352 checks and the score graph, rolling back a cap on
     spy.mockRestore()
   }
 }, 15000)
-it('connects each of the 253 non-geometric checks to a readable field or an existing source', async () => {
+it('connects each of the 285 non-geometric checks to a readable field or an existing source', async () => {
   const data = await reviewData()
   const { canonIndex } = await import('./canonIndex')
   const known = canonIndex(data, 420)

@@ -26,7 +26,7 @@ describe('editorial creator directory', () => {
   })
   it('distinguishes accounts, original publications and individual theories', async () => {
     const profiles = profilesAt(420, await theoryArchive())
-    expect(profiles).toHaveLength(69)
+    expect(profiles).toHaveLength(81)
     for (const p of profiles) {
       expect(p.accounts.length, p.author).toBeGreaterThan(0)
       expect(p.first <= p.last).toBe(true)

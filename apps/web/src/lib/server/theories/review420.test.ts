@@ -1,10 +1,13 @@
 import { expect, it } from 'vitest'
-import { theories } from './catalog'
+import { theories as catalogue } from './catalog'
+import snapshot from './atomic-420.json'
 import { replay } from './history'
 import { reviewsAt } from './reviewQueue'
 import { review420 } from './review420'
 
 it('accounts for exactly the original P16 alerts and preserves earlier chapters', async () => {
+  const participants = new Set(snapshot.map((row) => row.theory))
+  const theories = catalogue.filter((row) => participants.has(row.id))
   const original = await replay(theories, [419, 420], 'p15')
   const current = await replay(theories, [419, 420])
   const alerts = (await reviewsAt(theories, original, 420))!.candidates

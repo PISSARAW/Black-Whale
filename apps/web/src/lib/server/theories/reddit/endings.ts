@@ -121,6 +121,10 @@ export const endings: Threads = {
   },
   'bw-076': {
     post: '1witz8f',
+    note: {
+      fr: 'Le fil attribue Silent Majority à Shimano. Des lecteurs contestent la traduction de sa réponse à Kurapika. Le secret de Woble suffit à expliquer sa discrétion.',
+      en: 'The thread proposes Shimano as the operator. Readers dispute the translation of her answer to Kurapika. Woble’s secret alone could explain her discretion.',
+    },
     points: [
       {
         stance: 'support',

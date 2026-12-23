@@ -238,4 +238,85 @@ export const princes: FanEntry[] = [
       en: 'Compare curse effects across different princes.',
     },
   },
+  {
+    id: 'bw-138',
+    chapter: 420,
+    title: { fr: 'Trois princes pour un seul roi ?', en: 'Three princes, one king?' },
+    summary: {
+      fr: 'Halkenburg conserve ses droits après la mort de son corps. Son esprit pourrait régner dans le corps de Zhang Lei ou de Tserriednich, avec la Bête de Benjamin.',
+      en: 'Halkenburg retains his claim after his body dies. His mind could rule in the body of Zhang Lei or Tserriednich alongside Benjamin’s beast.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1yn42ob/succession_contest_theories_you_indulge_in/',
+      author: 'stephmode',
+      originalTitle: 'Succession Contest theories you indulge in',
+      published: '2026-12-17',
+      credit: { fr: 'Commentaire de u/AcceptableWish731', en: 'Comment by u/AcceptableWish731' },
+    },
+    actors: ['prince-benjamin', 'prince-halkenburg', 'prince-zhanglei', 'prince-tserriednich'],
+    test: { fr: 'Identifier la conscience couronnée.', en: 'Identify the mind crowned.' },
+  },
+  {
+    id: 'bw-146',
+    chapter: 420,
+    title: {
+      fr: 'Les sorts de Greed Island annonceraient le destin des princes',
+      en: 'Do Greed Island spells foreshadow the princes’ fates?',
+    },
+    summary: {
+      fr: 'Les cartes 1001 à 1014 reprennent les numéros des chambres. Mimic (1010) rappelle le double de Kacho, et Leave (1014) l’absence de Woble. Fake (1020) évoque la substitution.',
+      en: 'Cards 1001 to 1014 match the room numbers. Mimic (1010) recalls Kacho’s double, Leave (1014) Woble’s absence, and Fake (1020) the substitution.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1xxqtyc/do_the_greed_island_spell_cards_foreshadow_the_14/',
+      author: 'NeedGirlfriend',
+      originalTitle: 'Do the Greed Island Spell Cards Foreshadow the 14 Kakin Princes?',
+      published: '2026-11-16',
+    },
+    actors: [
+      'prince-kacho',
+      'prince-fugetsu',
+      'prince-woble',
+      'queen-oito',
+      'oito-nephew-fake-woble',
+    ],
+    test: {
+      fr: 'Comparer le rôle du double à la carte 1010.',
+      en: 'Compare the double’s role with card 1010.',
+    },
+  },
+  {
+    id: 'bw-151',
+    chapter: 420,
+    title: {
+      fr: 'Luzurus recruterait Phinks et Feitan',
+      en: 'Could Luzurus recruit Phinks and Feitan?',
+    },
+    summary: {
+      fr: 'Le verrouillage du niveau 1 rend les accès précieux. Grâce aux Cha-R, Luzurus pourrait offrir des plans et des laissez-passer aux deux Araignées en échange de leur protection.',
+      en: 'The Tier 1 lockdown makes access valuable. Through the Cha-R, Luzurus could offer maps and passes to the two Spiders in exchange for protection.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1wwnrwx/do_you_guys_buy_this_theory_that_prince_luzurus/',
+      author: 'Straight_Eye_5796',
+      originalTitle:
+        'Do you guys buy this theory that Prince Luzurus is about to hijack Phinks and Feitan?',
+      published: '2026-10-03',
+    },
+    actors: [
+      'prince-luzurus',
+      'rice',
+      'phinks-magcub',
+      'feitan-portor',
+      'nobunaga-hazama',
+      'brocco-li',
+    ],
+    test: {
+      fr: 'Vérifier la validité des accès proposés sous la loi martiale.',
+      en: 'Verify the passes under martial law.',
+    },
+  },
 ]

@@ -5,14 +5,17 @@ import { fanTheories } from './fans'
 import { registryAt, validateRegistry } from './registry'
 
 describe('Black Whale fan import', () => {
-  it('keeps stable references for all 84 claims, including shared sources', () => {
+  it('keeps stable references for all 100 claims, including shared sources', () => {
     const rows = registryAt(fanTheories, 420)
     expect(rows.map((r) => r.id).sort()).toEqual(
-      Array.from({ length: 84 }, (_, i) => 'bw-' + String(i + 1).padStart(3, '0')),
+      [
+        ...Array.from({ length: 16 }, (_, i) => 'bw-' + (138 + i)),
+        ...Array.from({ length: 84 }, (_, i) => 'bw-' + String(i + 1).padStart(3, '0')),
+      ].sort(),
     )
     const sources = rows.map((r) => r.current.sources[0])
-    expect(new Set(sources.map((s) => s.url)).size).toBe(66)
-    expect(new Set(sources.map((s) => s.author)).size).toBe(53)
+    expect(new Set(sources.map((s) => s.url)).size).toBe(78)
+    expect(new Set(sources.map((s) => s.author)).size).toBe(65)
     expect(sources.every((s) => s.originalTitle?.trim())).toBe(true)
     expect(registryAt(theories, 420, 'BW-033')[0].current.sources[0].author).toBe('LeGorosei')
     expect(registryAt(fanTheories, 420, 'Silent Majority')).toHaveLength(12)

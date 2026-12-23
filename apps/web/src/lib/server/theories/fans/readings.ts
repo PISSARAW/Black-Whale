@@ -254,4 +254,148 @@ export const readings: (Reading & { id: string })[] = [
     },
     events: ['ch-420-hisoka-kills-the-patrols-while-tserriednich-escapes-the-predicted-death'],
   },
+  {
+    id: 'bw-138',
+    eventId: 'ch-413-halkenburg-s-burial-confirms-his-soul-survives',
+    effect: 'context',
+    reason: {
+      fr: 'Le sort de l’âme détermine encore les droits du neuvième prince.',
+      en: 'The ninth prince’s rights still follow his soul.',
+    },
+  },
+  {
+    id: 'bw-139',
+    eventId: 'ch-371-momoze-is-laid-out-in-the-princes-burial-chamber',
+    effect: 'context',
+    reason: {
+      fr: 'Les corps sont disposés autour d’un même dispositif funéraire.',
+      en: 'The bodies surround one funerary apparatus.',
+    },
+  },
+  {
+    id: 'bw-140',
+    eventId: 'ch-401-longhi-offers-kurapika-a-binding-alliance',
+    effect: 'context',
+    reason: {
+      fr: 'Les enfants de Beyond se trouvent dans plusieurs camps.',
+      en: 'Beyond’s children serve multiple factions.',
+    },
+  },
+  {
+    id: 'bw-141',
+    eventId: 'ch-401-longhi-offers-kurapika-a-binding-alliance',
+    effect: 'context',
+    reason: {
+      fr: 'Longhi révèle que Beyond a dissimulé des filiations dans plusieurs familles.',
+      en: 'Longhi reveals that Beyond concealed paternity in several families.',
+    },
+  },
+  {
+    id: 'bw-142',
+    eventId: 'ch-386-shikaku-s-occupied-body-dies-outside-room-1007',
+    effect: 'context',
+    reason: {
+      fr: 'La chambre de Luzurus est liée à la scène de Shikaku.',
+      en: 'Shikaku’s scene connects to Luzurus’s quarters.',
+    },
+  },
+  {
+    id: 'bw-143',
+    eventId: 'ch-404-halkenburg-takes-balsamilco-s-body',
+    effect: 'context',
+    reason: {
+      fr: 'Les essais avec Vict permettent de varier la position des participants.',
+      en: 'Trials with Vict allow participants to change positions.',
+    },
+  },
+  {
+    id: 'bw-144',
+    eventId: 'ch-401-longhi-offers-kurapika-a-binding-alliance',
+    effect: 'context',
+    reason: {
+      fr: 'Longhi décrit le déclenchement du sort par la mort d’un enfant de Beyond. Elle ne désigne aucun Zodiaque.',
+      en: 'Longhi describes a curse triggered by the death of a child of Beyond. She names no Zodiac.',
+    },
+  },
+  {
+    id: 'bw-145',
+    eventId: 'ch-412-oito-reveals-that-the-baby-is-not-woble',
+    effect: 'context',
+    reason: {
+      fr: 'Oito confirme que l’enfant présenté à Kurapika est son neveu.',
+      en: 'Oito confirms the child shown to Kurapika is her nephew.',
+    },
+  },
+  {
+    id: 'bw-146',
+    eventId: 'ch-383-kacho-dies-and-without-you-awakens',
+    effect: 'context',
+    reason: {
+      fr: 'Le double de Kacho reprend son apparence et son numéro correspond à Mimic.',
+      en: 'Kacho’s double copies her appearance and her number matches Mimic.',
+    },
+  },
+  {
+    id: 'bw-147',
+    eventId: 'ch-419-tserriednich-measures-the-range-of-laplace-s-devil',
+    effect: 'context',
+    reason: {
+      fr: 'La portée estimée du pouvoir laisse une zone extérieure dans le casino.',
+      en: 'The estimated range leaves space outside the field in the casino.',
+    },
+  },
+  {
+    id: 'bw-148',
+    eventId: 'ch-420-tserriednich-encounters-hisoka-in-the-vip-casino',
+    effect: 'context',
+    reason: {
+      fr: 'Tous deux ont intérêt à affaiblir les princes.',
+      en: 'Both have an interest in weakening the princes.',
+    },
+  },
+  {
+    id: 'bw-149',
+    eventId: 'ch-405-the-real-hisoka-appears-at-the-tier-1-casino',
+    effect: 'context',
+    reason: {
+      fr: 'Le véritable Hisoka est au casino du niveau 1. Il faut donc distinguer ses actes de ceux de son double.',
+      en: 'The real Hisoka is in the Tier 1 casino. His actions must be distinguished from the impostor’s.',
+    },
+  },
+  {
+    id: 'bw-150',
+    eventId: 'ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout',
+    effect: 'context',
+    reason: {
+      fr: 'Nobunaga explore le repaire des Heil-Ly avec Hinrigh. Cette piste sur la mafia actuelle ne permet pas de relier le tatoueur aux ravisseurs du chapitre 397.',
+      en: 'Nobunaga explores the Heil-Ly hideout with Hinrigh. This lead on the current mafia does not link the artist to the abductors in chapter 397.',
+    },
+  },
+  {
+    id: 'bw-151',
+    eventId: 'ch-419-the-royal-army-locks-down-tier-1-and-retracts-the-bridges',
+    effect: 'context',
+    reason: {
+      fr: 'Les ponts retirés compliquent la progression vers les quartiers royaux.',
+      en: 'Retracted bridges hamper access to the royal quarters.',
+    },
+  },
+  {
+    id: 'bw-152',
+    eventId: 'ch-409-borksen-fulfills-a-condition-of-contagion',
+    effect: 'context',
+    reason: {
+      fr: 'Morena obtient un baiser avant le dernier choix.',
+      en: 'Morena secures a kiss before the final choice.',
+    },
+  },
+  {
+    id: 'bw-153',
+    eventId: 'ch-410-benjamin-presses-the-justice-bureau-for-martial-law',
+    effect: 'context',
+    reason: {
+      fr: 'Benjamin fait pression sur le Bureau de la Justice. Le dispositif confié à Steiner pourrait servir si l’armée intervient.',
+      en: 'Benjamin pressures the Justice Bureau. Steiner’s device could be useful if the army intervenes.',
+    },
+  },
 ]

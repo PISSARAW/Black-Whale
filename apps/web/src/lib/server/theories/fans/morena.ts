@@ -191,4 +191,25 @@ export const morena: FanEntry[] = [
       en: 'Establish the cause and timing of any death.',
     },
   },
+  {
+    id: 'bw-152',
+    chapter: 420,
+    title: { fr: 'Morena aurait triché la première', en: 'Did Morena cheat first?' },
+    summary: {
+      fr: 'Le baiser négocié pendant la partie pourrait conditionner Borksen. Lorsqu’elle tente de récupérer le X, elle semble lutter contre son propre choix et prend le Oui.',
+      en: 'The kiss negotiated during the game might prime Borksen for manipulation. When she tries to retrieve X, she seems to fight her own hand and takes Yes.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1ypihoi/morena_cheated_first/',
+      author: 'Antique-Archer-5905',
+      originalTitle: 'Morena cheated first.',
+      published: '2026-12-20',
+    },
+    actors: ['morena-prudo', 'borksen'],
+    test: {
+      fr: 'Distinguer la condition de Manipulation de celle de Contagion.',
+      en: 'Distinguish the manipulation trigger from Contagion.',
+    },
+  },
 ]

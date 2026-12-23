@@ -36,7 +36,9 @@ function definitions(theories: Theory[]) {
 export function captureAtoms(theories: Theory[], archive: Archive) {
   if (archive.through !== baseline) throw new Error('Expected the chapter 420 archive')
   const sample = historicalAt(baseline).results
+  const participants = new Set(snapshot.map((row) => row.id))
   return definitions(theories)
+    .filter((point) => participants.has(point.id))
     .map(({ id, theory, signature }) => {
       const rating = archive.series[theory].at(-1)?.assessment.credibility?.ratings[id]
       const initial = readingAt(id, baseline)?.verdict

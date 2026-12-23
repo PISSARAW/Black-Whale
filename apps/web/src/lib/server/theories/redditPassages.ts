@@ -1,3 +1,4 @@
+import { december } from './reddit/december'
 import type { Theory } from './registry'
 import type { SourceArgument } from './sourceArguments'
 import type { Threads } from './reddit/types'
@@ -6,7 +7,7 @@ import { alliances } from './reddit/alliances'
 import { curses } from './reddit/curses'
 import { endings } from './reddit/endings'
 
-const threads: Threads = { ...suspects, ...alliances, ...curses, ...endings }
+const threads: Threads = { ...suspects, ...alliances, ...curses, ...endings, ...december }
 
 export function withRedditPassages(theory: Theory): Theory {
   if (!Object.hasOwn(threads, theory.id)) return theory

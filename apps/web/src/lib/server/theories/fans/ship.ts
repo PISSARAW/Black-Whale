@@ -121,4 +121,26 @@ export const ship: FanEntry[] = [
       en: 'Trace where aura goes after each death.',
     },
   },
+  {
+    id: 'bw-139',
+    chapter: 420,
+    title: {
+      fr: 'Le vainqueur servirait de réceptacle à un roi ancestral',
+      en: 'Could the winner host an ancestral ruler?',
+    },
+    summary: {
+      fr: 'Les cercueils réunis dans la chambre funéraire et les flammes liées aux princes suggèrent un rituel commun qui pourrait alimenter une même entité à chaque génération.',
+      en: 'The coffins in the burial chamber and the flames tied to the princes suggest a collective ritual that could sustain one entity across generations.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1yn42ob/succession_contest_theories_you_indulge_in/',
+      author: 'stephmode',
+      originalTitle: 'Succession Contest theories you indulge in',
+      published: '2026-12-17',
+      credit: { fr: 'Commentaire dans le fil', en: 'Reader comment in the discussion' },
+    },
+    actors: ['nasubi-hui-guo-rou', 'nugui', 'prince-halkenburg'],
+    test: { fr: 'Suivre l’aura après la mise au tombeau.', en: 'Trace aura after entombment.' },
+  },
 ]

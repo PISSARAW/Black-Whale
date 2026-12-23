@@ -1,6 +1,42 @@
 import type { ReviewIndex } from './editorialReviews'
 
 export const editorialNotes: ReviewIndex = {
+  'bw-142': {
+    url: 'https://www.reddit.com/r/HunterXHunter/comments/1yn42ob/succession_contest_theories_you_indulge_in/',
+    notes: [
+      {
+        since: 420,
+        title: { fr: 'Rice auprès de Luzurus', en: 'Rice beside Luzurus' },
+        reading: {
+          fr: 'La décharge de Nen au moment du suicide de Shikaku attire l’attention sur la chambre 1007. Rice aurait ensuite un accès direct à Luzurus.',
+          en: 'The Nen surge around Shikaku’s suicide draws attention to room 1007. Rice would give an infiltrator direct access to Luzurus.',
+        },
+        limit: {
+          fr: 'Même en situant le tir dans la chambre, on ne connaît pas sa cible. Rice avait déjà de bonnes raisons de rester auprès de son prince.',
+          en: 'Even if the shot reached the room, its target remains unknown. Rice already had good reason to stay by his prince.',
+        },
+        refs: ['chaR'],
+      },
+    ],
+  },
+  'bw-150': {
+    url: 'https://www.reddit.com/r/HunterXHunter/comments/1yn42ob/succession_contest_theories_you_indulge_in/',
+    notes: [
+      {
+        since: 420,
+        title: { fr: 'Le troisième ravisseur', en: 'The third abductor' },
+        reading: {
+          fr: 'Des lecteurs rapprochent les ravisseurs de Sarasa du milieu des collectionneurs de chair. Ils imaginent un réseau où Risnorth organisait le trafic et le tatoueur conditionnait les victimes.',
+          en: 'Readers connect Sarasa’s abductors to flesh collectors. They imagine a network where Risnorth handled trafficking while the tattoo artist conditioned victims.',
+        },
+        limit: {
+          fr: 'Aucun souvenir ne nomme le tatoueur. La piste de Madwig comme troisième homme repose surtout sur une analogie entre des rôles de tueurs.',
+          en: 'No flashback names the artist. The suggestion that Madwig was the third man rests mostly on a parallel between hitmen’s roles.',
+        },
+        refs: ['thirdMan'],
+      },
+    ],
+  },
   'bw-012': {
     url: 'https://www.reddit.com/r/HunterXHunter/comments/1v22w2f/tserreidnich_is_beyond_neteros_son_and_i_can/',
     notes: [

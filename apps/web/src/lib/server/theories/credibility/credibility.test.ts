@@ -26,14 +26,14 @@ describe('chapter-scoped credibility', () => {
       expect(core.sort()).toEqual([...focus[entry.id].ids].sort())
     }
   })
-  it('replays 139 theories and 352 claims without erasing direct evidence', async () => {
+  it('replays 155 theories and 384 claims without erasing direct evidence', async () => {
     const archive = await replay(theories, [420])
     const assessments = entries.map((e) => historyAt(archive, e, 420).assessment)
-    expect(assessments).toHaveLength(139)
+    expect(assessments).toHaveLength(155)
     expect(assessments.filter((a) => a.score === null)).toHaveLength(0)
-    expect(assessments.filter((a) => a.credibility?.original === null)).toHaveLength(108)
+    expect(assessments.filter((a) => a.credibility?.original === null)).toHaveLength(124)
     const all = assessments.flatMap((a) => Object.values(a.credibility!.ratings))
-    expect(all).toHaveLength(352)
+    expect(all).toHaveLength(384)
     expect(all.every((r) => r.score >= 10 && r.score <= 90)).toBe(true)
     expect(archive.series['bw-024'][0].assessment).toMatchObject({ score: 0, verdict: 'refuted' })
     expect(archive.series['bw-031'][0].assessment).toMatchObject({

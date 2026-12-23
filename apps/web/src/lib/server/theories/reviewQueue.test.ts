@@ -17,7 +17,7 @@ describe('Chapter review candidates', () => {
     const archive = await theoryArchive()
     const before = JSON.stringify(archive)
     const result = await reviewsAt(theories, archive, 420)
-    expect(result).toMatchObject({ chapter: 420, theories: 139, hypotheses: 352 })
+    expect(result).toMatchObject({ chapter: 420, theories: 155, hypotheses: 384 })
     const items = result!.candidates
     const atoms = items.flatMap((item) => item.atoms)
     expect(new Set(items.map((x) => x.id)).size).toBe(items.length)

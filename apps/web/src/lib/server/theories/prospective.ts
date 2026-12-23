@@ -3,6 +3,12 @@ import { casesAt, metrics, type Lock } from './backtest'
 import type { Archive } from './history'
 import type { Theory } from './registry'
 
+import original from './forecasts/420.json'
+import p10 from './forecasts/420-p10.json'
+import credibility from './forecasts/420-credibility-p10.json'
+
+// Later batches at the same chapter are outside the original prospective study.
+const participants = new Set([...original, ...p10, ...credibility].map((row) => row.id))
 const baseline = 420
 const fingerprint = 'ea83f639cdc7747f38f8fd6ffc757b912fbaeed21606d26d3b3054973d6eaaf0'
 
@@ -20,7 +26,7 @@ function challenger(score: number) {
 
 function cohort(locks: Lock[]) {
   const rows = locks
-    .filter((l) => l.chapter === baseline)
+    .filter((l) => l.chapter === baseline && participants.has(l.id))
     .sort((a, b) => a.id.localeCompare(b.id, 'en'))
   const canonical = rows.map(({ id, version, signature, chapter, score, adjusted, training }) => ({
     id,

@@ -40,8 +40,8 @@ export const earlyConflicts: PassageSet = {
         hypothesisId: 'claim',
         stance: 'support',
         premise: {
-          fr: 'Métamorphose permet à Bonolenov de se transformer.',
-          en: 'Bonolenov can transform through Metamorphosen.',
+          fr: 'La Brigade compte un pouvoir de transformation, Métamorphose.',
+          en: 'The Troupe has a transformation ability called Metamorphosen.',
         },
         reasoning: {
           fr: 'La vidéo envisage que Chrollo emprunte ce pouvoir pour reproduire même la voix.',

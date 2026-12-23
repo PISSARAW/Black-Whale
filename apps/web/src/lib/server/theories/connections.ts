@@ -26,6 +26,10 @@ export type TheoryLink = { path: string; title: Revision['title']; author: strin
 
 // Subjects of the first published revision, independent of evidence and scoring.
 // Only add a technique when the proposal actually discusses it.
+const relatedActors = new Map<string, string[]>([
+  ['bw-034', ['shikaku', 'tuffdy', 'hanzo', 'prince-luzurus', 'melody', 'kaiser', 'prince-kacho']],
+  ['bw-076', ['prince-woble', 'furykov', 'silent-majority-user']],
+])
 const subjects = new Map<string, string[]>([
   [
     'silent-majority',
@@ -46,10 +50,14 @@ const subjects = new Map<string, string[]>([
       'bw-127',
     ],
   ],
-  ['contagion', ['bw-028', 'bw-029', 'bw-052']],
+  ['beyond-sacrificial-curse', ['bw-034', 'bw-140', 'bw-144']],
+  ['without-you', ['bw-146']],
+  ['bungee-gum', ['bw-147']],
+  ['battle-cantabile-metamorphosen', ['bw-149']],
+  ['contagion', ['bw-028', 'bw-029', 'bw-052', 'bw-152']],
   ['cats-name', ['bw-047', 'bw-072', 'bw-073', 'bw-074', 'bw-075']],
   ['emperor-time', ['bw-023', 'bw-083', 'bw-137']],
-  ['parallel-future', ['bw-063', 'bw-079', 'bw-132', 'bw-136']],
+  ['parallel-future', ['bw-063', 'bw-079', 'bw-132', 'bw-136', 'bw-147']],
   ['tserriednich-guardian-lie-marks', ['bw-039', 'bw-040', 'bw-041']],
   ['marayam-guardian-isolation', ['bw-068', 'bw-071']],
   ['luzurus-guardian-desire-trap', ['bw-035', 'bw-070']],
@@ -111,6 +119,9 @@ async function buildConnections(chapter: number) {
     const { assessment } = historyAt(history, entry, chapter)
     const { paths, numbers, techniques } = evidenceTargets(entry, assessment, scenes)
     const actors = new Set(current.hypotheses.flatMap((h) => h.actors))
+    if (!entry.previous.length) {
+      for (const actor of relatedActors.get(id) ?? []) actors.add(actor)
+    }
     const characters = [...actors].flatMap((actor) => {
       const label = names.get(actor)
       return label ? [{ path: '/characters/' + encodeURIComponent(actor), label }] : []

@@ -1,3 +1,4 @@
+import { decemberQueries } from './decemberQueries'
 import type { Query } from './evaluate'
 import { given, requireAll } from './conditions'
 // Only explicit values belong in this ledger. A missing parent, unreported
@@ -6,6 +7,7 @@ import { given, requireAll } from './conditions'
 import { historyQueries } from './historyQueries'
 export const canonQueries: Readonly<Record<string, Query>> = {
   ...historyQueries,
+  ...decemberQueries,
   'bw-082-1-claim-choice': given(
     [['eyesStillAccessible', 'is', true]],
     ['kurapikaDepartureVoluntary', 'is', true],

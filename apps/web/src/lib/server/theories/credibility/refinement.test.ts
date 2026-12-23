@@ -52,7 +52,7 @@ it('reconciles all published scores with the visible breakdown at 420', async ()
     {},
     ...theoriesAt420.map((t) => t.credibility!.ratings),
   ) as NonNullable<(typeof theoriesAt420)[number]['credibility']>['ratings']
-  expect(Object.values(atoms).filter((r) => r.evidence)).toHaveLength(309)
+  expect(Object.values(atoms).filter((r) => r.evidence)).toHaveLength(341)
   for (const r of Object.values(atoms)) {
     const direct =
       r.base -

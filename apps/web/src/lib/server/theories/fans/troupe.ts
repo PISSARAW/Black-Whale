@@ -291,4 +291,89 @@ export const troupe: FanEntry[] = [
       en: 'Compare the survivors’ departure with the final duel.',
     },
   },
+  {
+    id: 'bw-147',
+    chapter: 420,
+    title: {
+      fr: 'Hisoka aurait tendu une toile de Bungee Gum au casino',
+      en: 'Did Hisoka weave a Bungee Gum web in the casino?',
+    },
+    summary: {
+      fr: 'Hisoka regarde vers le prince malgré la mort qu’il vient de percevoir. Un fil s’étendant au-delà des quelque 36 mètres du Démon de Laplace pourrait lui transmettre une tension inattendue.',
+      en: 'Hisoka looks towards the prince despite seeing him die. A strand stretching beyond Laplace’s Devil’s roughly 36-metre range could relay unexpected tension.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1w9acnu/theres_no_bungee_gum_web_probably/',
+      author: 'Fluffy_Reply_9757',
+      originalTitle: "There's no Bungee Gum web (probably)",
+      published: '2026-09-06',
+      credit: {
+        fr: 'Le billet présente cette piste pour la contester.',
+        en: 'The post presents this theory to challenge it.',
+      },
+    },
+    actors: ['hisoka', 'prince-tserriednich'],
+    test: {
+      fr: 'Repérer les deux extrémités du fil pendant la vision.',
+      en: 'Locate both endpoints during the vision.',
+    },
+  },
+  {
+    id: 'bw-148',
+    chapter: 420,
+    title: {
+      fr: 'Hisoka aurait conclu un accord avec Morena',
+      en: 'Has Hisoka made a deal with Morena?',
+    },
+    summary: {
+      fr: 'Au casino, Hisoka s’amuse du titre de tueur de princes. Éliminer Tserriednich servirait Morena, dont le réseau pourrait en retour faciliter la chasse aux Araignées.',
+      en: 'Hisoka toys with the title of prince killer. Killing Tserriednich would suit Morena, whose network could help Hisoka hunt the Spiders in return.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1wetk3h/hisoka_420/',
+      author: 'abysmooous',
+      originalTitle: 'Hisoka 420',
+      published: '2026-09-13',
+    },
+    actors: ['hisoka', 'morena-prudo', 'prince-tserriednich', 'chrollo-lucilfer'],
+    test: {
+      fr: 'Chercher une rencontre ou un intermédiaire identifié.',
+      en: 'Find a meeting or an identified intermediary.',
+    },
+  },
+  {
+    id: 'bw-149',
+    chapter: 420,
+    title: {
+      fr: 'La ruse de Chrollo coûterait la vie à une Araignée',
+      en: 'Chrollo’s decoy could cost a Spider their life',
+    },
+    summary: {
+      fr: 'En imitant Hisoka, Bonolenov a attiré les soupçons de Lynch. Sa mort donne à Hinrigh et Zakuro un mobile pour tendre un piège à la Brigade, par exemple à Franklin isolé.',
+      en: 'Disguised as Hisoka, Bonolenov drew Lynch’s suspicion. Her death gives Hinrigh and Zakuro a motive to ambush the Troupe, perhaps targeting an isolated Franklin.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1xkrmbz/chrollo_lost_it_and_will_be_the_reason_why_the/',
+      author: 'Meryey',
+      originalTitle: 'Chrollo lost it and will be the reason why the next Troupe member dies',
+      published: '2026-11-01',
+    },
+    actors: [
+      'chrollo-lucilfer',
+      'bonolenov-ndongo',
+      'hisoka',
+      'lynch-fullbokko',
+      'hinrigh-biganduffno',
+      'zakuro-custard',
+      'franklin-bordeau',
+      'nobunaga-hazama',
+    ],
+    test: {
+      fr: 'Identifier la cible choisie par Hinrigh et Zakuro.',
+      en: 'Identify the target chosen by Hinrigh and Zakuro.',
+    },
+  },
 ]

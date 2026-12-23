@@ -2,6 +2,14 @@ import type { Revision } from './registry'
 import { editorialNotes } from './editorialNotes'
 
 const references = {
+  thirdMan: {
+    label: 'KevinDurantsDurag · The Third Man',
+    url: 'https://www.reddit.com/r/HunterXHunter/comments/1xysd3m/crack_theory_the_third_man/',
+  },
+  chaR: {
+    label: 'Straight_Eye_5796 · Luzurus',
+    url: 'https://www.reddit.com/r/HunterXHunter/comments/1wwnrwx/do_you_guys_buy_this_theory_that_prince_luzurus/',
+  },
   matsuri: { label: 'Matsuri++ · note', url: 'https://note.com/matsur1/n/n4ff39d9f9239' },
   reddit: {
     label: 'N-Man · Reddit',

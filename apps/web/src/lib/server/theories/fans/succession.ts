@@ -94,4 +94,53 @@ export const succession: FanEntry[] = [
       en: 'Compare his count with locations known to his side.',
     },
   },
+  {
+    id: 'bw-142',
+    chapter: 420,
+    title: {
+      fr: 'Un partisan d’Halkenburg aurait pris le corps de Rice',
+      en: 'A follower of Halkenburg may occupy Rice’s body',
+    },
+    summary: {
+      fr: 'Un fidèle aurait pris le contrôle de Rice lors du tir associé au suicide de Shikaku, accédant ainsi à l’entourage de Luzurus.',
+      en: 'A follower may have taken over Rice during the shot linked to Shikaku’s suicide, gaining access to Luzurus.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1yn42ob/succession_contest_theories_you_indulge_in/',
+      author: 'stephmode',
+      originalTitle: 'Succession Contest theories you indulge in',
+      published: '2026-12-18',
+      credit: { fr: 'Commentaire de u/TextureSurprised', en: 'Comment by u/TextureSurprised' },
+    },
+    actors: ['rice', 'prince-halkenburg', 'prince-luzurus', 'shikaku', 'sumidori'],
+    test: {
+      fr: 'Identifier qui répond dans le corps de Rice.',
+      en: 'Identify who answers in Rice’s body.',
+    },
+  },
+  {
+    id: 'bw-143',
+    chapter: 420,
+    title: {
+      fr: 'Halkenburg pourrait choisir quelle âme envoyer',
+      en: 'Can Halkenburg choose which soul to send?',
+    },
+    summary: {
+      fr: 'Pour magickirua, la position déciderait du tirage. Halkenburg pourrait choisir le voyageur en plaçant un fidèle plus près de lui que les autres.',
+      en: 'For magickirua, position determines selection. Halkenburg could choose a traveller by placing one follower closer than the rest.',
+    },
+    source: {
+      platform: 'Reddit',
+      url: 'https://www.reddit.com/r/HunterXHunter/comments/1ygmcj8/ch413_halkenburgs_arrow/',
+      author: 'magickirua',
+      originalTitle: "Ch.413 - Halkenburg's arrow",
+      published: '2026-12-09',
+    },
+    actors: ['prince-halkenburg', 'vict', 'balsamilco-might', 'prince-benjamin'],
+    test: {
+      fr: 'Comparer les distances et l’identité de chaque âme transférée.',
+      en: 'Compare distances with the soul transferred on each shot.',
+    },
+  },
 ]

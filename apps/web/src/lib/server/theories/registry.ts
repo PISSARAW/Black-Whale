@@ -42,14 +42,18 @@ const links = {
   Discord: /^https:\/\/discord\.com\/channels\/\d+\/\d+\/\d+$/,
 }
 
+function validTimestamp({ platform, startSeconds }: Source) {
+  return (
+    startSeconds === undefined ||
+    (platform === 'YouTube' && Number.isSafeInteger(startSeconds) && startSeconds >= 0)
+  )
+}
+
 function validSource(source: Source) {
   const { platform, published, author, url } = source
   const date = new Date(published)
   return (
-    (source.startSeconds === undefined ||
-      (platform === 'YouTube' &&
-        Number.isSafeInteger(source.startSeconds) &&
-        source.startSeconds >= 0)) &&
+    validTimestamp(source) &&
     author.trim() &&
     (!source.credit || complete(source.credit)) &&
     links[platform]?.test(url) &&

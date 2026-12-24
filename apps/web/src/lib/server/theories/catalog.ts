@@ -1,3 +1,4 @@
+import { succWarCentralTheories } from './fans/succWarCentral'
 import { coinTheories } from './coins'
 import { internationalTheories } from './fans/international'
 import { youtubeTheories } from './fans/youtube'
@@ -97,4 +98,5 @@ export const theories = validateRegistry([
   ...youtubeTheories,
   ...internationalTheories,
   ...coinTheories,
+  ...succWarCentralTheories,
 ])

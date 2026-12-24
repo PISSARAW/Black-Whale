@@ -66,7 +66,7 @@ export const mysteries: Mystery[] = [
       fr: 'Un lien avec la famille royale suffit-il à prouver une filiation directe ? Examinez ce que chaque piste suppose du plan de Beyond et de la succession.',
       en: 'Would a connection to the royal family prove direct parentage? Examine what each theory assumes about Beyond’s plans for the succession.',
     },
-    ids: ['beyond-no-royal-child', ...bw(12, 13, 14, 56, 10, 57, 129, 134)],
+    ids: ['beyond-no-royal-child', ...bw(12, 13, 14, 56, 10, 57, 129, 134, 179)],
   },
   {
     slug: 'real-woble',
@@ -117,7 +117,7 @@ export const mysteries: Mystery[] = [
       fr: 'Rester hors d’atteinte suffit-il pour accéder au trône ? La protection des princes et les conditions du rituel pourraient conduire à deux issues très différentes.',
       en: 'Is staying out of reach enough to claim the throne? The princes’ defenses and the rules of the ritual could lead to very different outcomes.',
     },
-    ids: bw(71, 68, 45, 62, 73, 84, 91),
+    ids: bw(71, 68, 45, 62, 73, 84, 91, 184),
   },
   {
     slug: 'beyond-expedition',
@@ -165,7 +165,7 @@ export const mysteries: Mystery[] = [
       fr: 'À la Tour Céleste, Chrollo avait choisi le terrain. À bord, les alliances et les pièges pourraient décider du sort de toute la Brigade.',
       en: 'Chrollo chose the battlefield at Heavens Arena. On board, alliances and traps could decide the fate of the entire Troupe.',
     },
-    ids: bw(48, 80, 24, 27, 87, 93, 95, 99, 100, 104, 105, 130),
+    ids: bw(48, 80, 24, 27, 87, 93, 95, 99, 100, 104, 105, 130, 180, 181, 182, 183, 187),
   },
 ]
 

@@ -2,7 +2,7 @@ import type { Citation } from './citations'
 
 export const videoScenes: { ids: string[]; citation: Citation }[] = [
   {
-    ids: ['bw-093', 'bw-099', 'bw-107'],
+    ids: ['bw-093', 'bw-099', 'bw-107', 'bw-182', 'bw-183'],
     citation: {
       eventId: 'ch-406-chrollo-targets-the-kakin-regalia',
       effect: 'context',
@@ -79,7 +79,7 @@ export const videoScenes: { ids: string[]; citation: Citation }[] = [
     },
   },
   {
-    ids: ['bw-102', 'bw-103', 'bw-104', 'bw-105', 'bw-124'],
+    ids: ['bw-102', 'bw-103', 'bw-104', 'bw-105', 'bw-124', 'bw-180', 'bw-181'],
     citation: {
       eventId: 'ch-377-the-phantom-troupe-divides-the-search-for-hisoka',
       effect: 'context',
@@ -152,6 +152,51 @@ export const videoScenes: { ids: string[]; citation: Citation }[] = [
       reason: {
         fr: 'La rencontre au casino laisse ouvert le rôle de Hisoka dans le dénouement.',
         en: 'The casino encounter leaves Hisoka’s final role open.',
+      },
+    },
+  },
+
+  {
+    ids: ['bw-179'],
+    citation: {
+      eventId: 'ch-401-longhi-offers-kurapika-a-binding-alliance',
+      effect: 'context',
+      reason: {
+        fr: 'Longhi explique son lien avec Beyond sans identifier Camilla comme sa fille.',
+        en: 'Longhi explains her connection to Beyond without identifying Camilla as his daughter.',
+      },
+    },
+  },
+  {
+    ids: ['bw-184'],
+    citation: {
+      eventId: 'ch-373-camilla-attacks-benjamin',
+      effect: 'context',
+      reason: {
+        fr: 'Camilla affronte le premier prince. Le duel ne décide pas de la succession.',
+        en: 'Camilla confronts the first prince. Their duel does not decide the succession.',
+      },
+    },
+  },
+  {
+    ids: ['bw-185', 'bw-188'],
+    citation: {
+      eventId: 'ch-404-halkenburg-takes-balsamilco-s-body',
+      effect: 'context',
+      reason: {
+        fr: 'Le cas de Balsamilco établit un précédent sans prouver un transfert chez un prince.',
+        en: 'Balsamilco sets a precedent without proving a transfer into a prince.',
+      },
+    },
+  },
+  {
+    ids: ['bw-187'],
+    citation: {
+      eventId: 'ch-405-the-real-hisoka-appears-at-the-tier-1-casino',
+      effect: 'context',
+      reason: {
+        fr: 'La présence d’Hisoka au casino ne révèle pas pour qui il travaille.',
+        en: 'Hisoka’s presence at the casino does not reveal who he works for.',
       },
     },
   },

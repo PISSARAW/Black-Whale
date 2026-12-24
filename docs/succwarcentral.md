@@ -1,0 +1,109 @@
+# SuccWarCentral · 24 décembre 2026
+
+[Chaîne YouTube](https://www.youtube.com/@SuccWarCentral/videos). Les fiches s’appuient sur les titres et les descriptions. Les vidéos sans numéro restent à examiner pour identifier des propositions précises. Une fiche ne couvre pas forcément toute la vidéo. Les sketches SuccPost Sunday sont signalés à part. BW-127 reste une discussion collective publiée par The Hunter Society.
+
+La [liste des mises en ligne](https://www.youtube.com/playlist?list=UU-ButU5P-mpxN9j3-aPvXXw) contient 99 vidéos distinctes. Dix ont une fiche, neuf sont des sketches et 80 restent à examiner. La chaîne affiche également [The secret war between Morena and Beyond](https://www.youtube.com/watch?v=o4jKA6z8-a0). Sa date et le détail de son argument restent à vérifier.
+
+Pour la suite, commencer par [la compilation des théories](https://www.youtube.com/watch?v=Sq16EKMY-0k) et [les prédictions 2026](https://www.youtube.com/watch?v=FD0M9SIhaXc). Relever le minutage de chaque proposition et vérifier les doublons avec les vidéos individuelles. La description de la critique du chapitre 419 renvoie à [la vidéo sur Hisoka](https://www.youtube.com/watch?v=3YVL97ufvV4), ce qui explique le choix de la première comme source explicite de BW-187.
+
+| Vidéo                                                                                                                                            | Fiche ou état |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
+| [Baby On Board - SuccPost Sunday](https://www.youtube.com/watch?v=y9RjdDPP1hM)                                                                   | Sketch        |
+| [The Kaleidoscopic Kerfuffle of Kacho & Fugetsu - Hunter x Hunter](https://www.youtube.com/watch?v=gkUGYfsvNks)                                  | À examiner    |
+| [FugetsuPosting - SuccPost Sunday](https://www.youtube.com/watch?v=lJkh3LgtBag)                                                                  | Sketch        |
+| [Benjamin swallowed shampoo - SuccPost Sunday](https://www.youtube.com/watch?v=nVlgDOko360)                                                      | Sketch        |
+| [Hisoka has no idea what he's talking about - Hunter x Hunter](https://www.youtube.com/watch?v=ni3r8QDAkfY)                                      | À examiner    |
+| [The Harrowing Horrors of Halkenburg - Hunter x Hunter](https://www.youtube.com/watch?v=6PwOpFnzwcI)                                             | À examiner    |
+| [This boat is full of idiots - Hunter x Hunter](https://www.youtube.com/watch?v=XcL5hZcuHbs)                                                     | À examiner    |
+| [The Sordid Sanctimony of Sale-Sale - Hunter x Hunter](https://www.youtube.com/watch?v=5iimMWTKxxw)                                              | À examiner    |
+| [The Luzenburg Video - Hunter x Hunter](https://www.youtube.com/watch?v=RbrRYDeMKiE)                                                             | BW-188        |
+| [The Languid Lackadaisicality of Luzurus - Hunter x Hunter](https://www.youtube.com/watch?v=wukyACyO0yM)                                         | À examiner    |
+| [Where did everybody go? - Hunter x Hunter](https://www.youtube.com/watch?v=Zzvrh9RzjIg)                                                         | À examiner    |
+| [The Tumultuous Trepidations of Tyson - Hunter x Hunter](https://www.youtube.com/watch?v=np7vTApb_Ps)                                            | À examiner    |
+| [Solving TSK-17 - Hunter x Hunter](https://www.youtube.com/watch?v=IueP2sAQ444)                                                                  | À examiner    |
+| [The Tepid Turbulations of Tubeppa - Hunter x Hunter](https://www.youtube.com/watch?v=DRoNgy-flk4)                                               | À examiner    |
+| [What nen abilities are the Spiders hiding? - Hunter x Hunter](https://www.youtube.com/watch?v=gzWtDMtQGmQ)                                      | À examiner    |
+| [Brotherly Chat - SuccPost Sunday](https://www.youtube.com/watch?v=OtyKpWKVeoE)                                                                  | Sketch        |
+| [The Transformative Trauma of Tserriednich - Hunter x Hunter](https://www.youtube.com/watch?v=XUHD1EyCFDw)                                       | À examiner    |
+| [Tserriednich's dating struggles - SuccPost Sunday](https://www.youtube.com/watch?v=Lp0qQ7RlXSA)                                                 | Sketch        |
+| [Furykov has been here the whole time - Hunter x Hunter](https://www.youtube.com/watch?v=T42lFjxlBOo)                                            | À examiner    |
+| [Hisoka reminisces - SuccPost Sunday](https://www.youtube.com/watch?v=gMNYHNcRPdw)                                                               | Sketch        |
+| [The Zealous Zeitgeist of Zhang Lei - Hunter x Hunter](https://www.youtube.com/watch?v=Yp0kz4tcgWQ)                                              | À examiner    |
+| [Casino Joke - SuccPost Sunday](https://www.youtube.com/watch?v=jYKsmJlzuD0)                                                                     | Sketch        |
+| [One last drink before we fight... - Hunter x Hunter: Chapter 420 review](https://www.youtube.com/watch?v=ivWJtEVcOAE)                           | À examiner    |
+| [26 Succession War characters to watch out for - Hunter x Hunter](https://www.youtube.com/watch?v=pcHL6XkNSQE)                                   | À examiner    |
+| [I'll be your yesterday, your tomorrow... Hunter x Hunter: Chapter 419 review](https://www.youtube.com/watch?v=fFNrluFqDwU)                      | BW-187        |
+| [The Childish Comedy(?) of Camilla - Hunter x Hunter](https://www.youtube.com/watch?v=HnRsL_e04NM)                                               | À examiner    |
+| [My heart is... - Hunter x Hunter: Chapter 418 review](https://www.youtube.com/watch?v=3TXc5ARHlKg)                                              | À examiner    |
+| [HxH Succession War Dot mp4 - SuccPost Sunday](https://www.youtube.com/watch?v=udEYk7pRgfs)                                                      | Sketch        |
+| [Fixing bad nen abilities - Hunter x Hunter](https://www.youtube.com/watch?v=WlGcsK1KClI)                                                        | À examiner    |
+| [The Bellicose Benevolence of Benjamin - Hunter x Hunter](https://www.youtube.com/watch?v=lbZXzPHMlnM)                                           | À examiner    |
+| [Is this the real life? - Hunter x Hunter: Chapter 417 review](https://www.youtube.com/watch?v=Lzo15h-MO3U)                                      | À examiner    |
+| [Who is Beyond Netero really? - Hunter x Hunter](https://www.youtube.com/watch?v=u5yU-ka5QJw)                                                    | À examiner    |
+| [We are Camilla's guards... - Hunter x Hunter: Chapter 416 review](https://www.youtube.com/watch?v=hB1ZEyZ8z4o)                                  | À examiner    |
+| [Who's gonna survive Martial Law? - Hunter x Hunter](https://www.youtube.com/watch?v=Wx-ZeiONKUk)                                                | À examiner    |
+| [Got a secret, can you keep it... Hunter x Hunter: Chapter 415 review](https://www.youtube.com/watch?v=Kj39RFHCPCA)                              | À examiner    |
+| [What do these nen beasts do, anyway? - Hunter x Hunter](https://www.youtube.com/watch?v=A2Qw9HH560s)                                            | À examiner    |
+| [Well it rains and it pours... Hunter x Hunter: Chapter 414 review](https://www.youtube.com/watch?v=t1k585-I_HA)                                 | À examiner    |
+| [The Amazing Dark Continent (And You!) - Hunter x Hunter](https://www.youtube.com/watch?v=nvtP7WG08PY)                                           | À examiner    |
+| [They gave us what we wished for... Hunter x Hunter: Chapter 413 review](https://www.youtube.com/watch?v=SnO7X9Yb02o)                            | À examiner    |
+| [Which spiders can actually kill Hisoka? - Hunter x Hunter](https://www.youtube.com/watch?v=k38OFnc40rE)                                         | À examiner    |
+| [You should have raised a baby girl... Hunter x Hunter: Chapter 412 review](https://www.youtube.com/watch?v=-plLH-GbBlY)                         | À examiner    |
+| [Everyone is Hisoka - Hunter x Hunter](https://www.youtube.com/watch?v=F1IohVzmaLc)                                                              | À examiner    |
+| [It's Not A Fashion Statement... Hunter x Hunter: Chapter 411 review](https://www.youtube.com/watch?v=97R8_aAOqKo)                               | À examiner    |
+| [Who even is Morena? - Hunter x Hunter](https://www.youtube.com/watch?v=88Tb3aYb1xc)                                                             | À examiner    |
+| [HxH is back so here's my best theories](https://www.youtube.com/watch?v=Sq16EKMY-0k)                                                            | À examiner    |
+| [We need to talk about Alluka - Hunter x Hunter](https://www.youtube.com/watch?v=MfHZfGfXofI)                                                    | À examiner    |
+| [THEY MADE KAKIN WOKE - Hunter x Hunter](https://www.youtube.com/watch?v=CzNyfIl_EWk)                                                            | À examiner    |
+| [We need to talk about Kalluto - Hunter x Hunter](https://www.youtube.com/watch?v=yfZQGQK3Oy0)                                                   | À examiner    |
+| [Reviving the Feitan Zoldyck theory just to kill it again - Hunter x Hunter](https://www.youtube.com/watch?v=7I7iNFhMjlE)                        | BW-186        |
+| [Ranking every nen affinity - Hunter x Hunter](https://www.youtube.com/watch?v=3TkSLwUL9xY)                                                      | À examiner    |
+| [Morena's right about the world of Hunter x Hunter](https://www.youtube.com/watch?v=4JosG-3gNyw)                                                 | À examiner    |
+| [Clocking closeted Hunter x Hunter characters](https://www.youtube.com/watch?v=jr3ObIVMwrs)                                                      | À examiner    |
+| [Benjamin isn't Benjamin - Hunter x Hunter](https://www.youtube.com/watch?v=fPQ8F5YzUrU)                                                         | BW-185        |
+| [Which Princes will survive? - Hunter x Hunter](https://www.youtube.com/watch?v=hMBAeR1qPuI)                                                     | À examiner    |
+| [Who does Beyond want to meet with? - Hunter x Hunter](https://www.youtube.com/watch?v=pzy0B6VQILg)                                              | À examiner    |
+| [THE LAST SILENT MAJORITY VIDEO! - Hunter x Hunter](https://www.youtube.com/watch?v=w_3IfShKFXI)                                                 | À examiner    |
+| [NASUBI FILES DROPPED (LINK IN DESCRIPTION!) - Hunter x Hunter April Fool's Event](https://www.youtube.com/watch?v=vPNxfO1Ft80)                  | À examiner    |
+| [RELEASE THE NASUBI FILES! - Hunter x Hunter: April Fools event](https://www.youtube.com/watch?v=uBmra0bZylQ)                                    | À examiner    |
+| [The truth about Beyond's children - Hunter x Hunter](https://www.youtube.com/watch?v=KMOq9606u-c)                                               | À examiner    |
+| [Why YOU, a Hunter x Hunter fan, should read Umineko](https://www.youtube.com/watch?v=pugVvx_fW7s)                                               | À examiner    |
+| [GOD FORBID WOMEN DO ANYTHING! - Hunter x Hunter: Tyson nen beast analysis](https://www.youtube.com/watch?v=7pEkzZwabNg)                         | À examiner    |
+| [Yet another Silent Majority video - Hunter x Hunter](https://www.youtube.com/watch?v=2ip9_j6Ha2A)                                               | À examiner    |
+| [Mizaistom sucks, actually - Hunter x Hunter](https://www.youtube.com/watch?v=hS5zlSgP-Jc)                                                       | À examiner    |
+| [GIVEAWAY BINGO! - Hunter x Hunter 2026 predictions](https://www.youtube.com/watch?v=FD0M9SIhaXc)                                                | À examiner    |
+| [Questions YOU should be asking about Hunter x Hunter](https://www.youtube.com/watch?v=zxKai3Qp2Qs)                                              | À examiner    |
+| [HAIL KING CAMILLA! - Hunter x Hunter](https://www.youtube.com/watch?v=BeKbY3NfK78)                                                              | BW-184        |
+| [The Hunter x Hunter Youtuber that's wrong about everything](https://www.youtube.com/watch?v=JnwdaBg5sZM)                                        | À examiner    |
+| [Inside Pariston there are two dolls... - Hunter x Hunter](https://www.youtube.com/watch?v=8yzvbPJUtWA)                                          | À examiner    |
+| [Killua has issues - SuccPost Sunday](https://www.youtube.com/watch?v=YMFxQoCu3Cc)                                                               | Sketch        |
+| [Pariston is in the walls and I am not crazy - Hunter x Hunter](https://www.youtube.com/watch?v=LOWVa1fqWvg)                                     | À examiner    |
+| [Gon Freecss est de retour et son nom est Fugetsu - Hunter x Hunter](https://www.youtube.com/watch?v=CZ3JWDfGxR0)                                | À examiner    |
+| [Martial law is worse than you think - Hunter x Hunter](https://www.youtube.com/watch?v=cqYfE3Y3kww)                                             | À examiner    |
+| [It doesn't matter who wins the Succession War - Hunter x Hunter](https://www.youtube.com/watch?v=1Ob_DzGYC-s)                                   | À examiner    |
+| [We're a Danganronpa channel now.](https://www.youtube.com/watch?v=BPDp5bWXRMg)                                                                  | À examiner    |
+| [Cooking the books - Chrollo's upgrade to Skill Hunter](https://www.youtube.com/watch?v=vPbctBS8z_g)                                             | BW-183        |
+| [Ranking the Phantom Troupe in the most unhinged manner - Hunter x Hunter](https://www.youtube.com/watch?v=GEGSlMNmPos)                          | À examiner    |
+| [Why does Morena need a specialist? - Hunter x Hunter](https://www.youtube.com/watch?v=A4giRcRxGfM)                                              | À examiner    |
+| [Secrets of the specialists - Hunter x Hunter](https://www.youtube.com/watch?v=spScTzU7dEs)                                                      | À examiner    |
+| [How Chrollo DOOMED his comrades - Hunter x Hunter](https://www.youtube.com/watch?v=Ghr29Fc2U3Q)                                                 | BW-182        |
+| [10 CHAPTERS IN THE BLINK OF AN EYE! - Hunter x Hunter: Chapter 401-410 roundup](https://www.youtube.com/watch?v=uar30dOKOEA)                    | À examiner    |
+| [Where are all the princes? - Hunter x Hunter](https://www.youtube.com/watch?v=l5nch-20I-g)                                                      | À examiner    |
+| [THE END OF AN ERA! - Hunter x Hunter: Chapter 410 review](https://www.youtube.com/watch?v=onFROrpXTKg)                                          | À examiner    |
+| [We need to talk about Illumi - Hunter x Hunter](https://www.youtube.com/watch?v=pkUH0L3HEEo)                                                    | À examiner    |
+| [GIRL WHAT ARE YOU THINKING? - Hunter x Hunter: Chapter 409 review](https://www.youtube.com/watch?v=YR9xxga4WpQ)                                 | À examiner    |
+| [Hunter x Hunter - 12 Quick and dirty nen-based character analyses](https://www.youtube.com/watch?v=4GCEXhQE55I)                                 | À examiner    |
+| [I was WRONG about Morena! - Hunter x Hunter: Chapter 408 review](https://www.youtube.com/watch?v=DrCouQ5QY5Y)                                   | À examiner    |
+| [How cooked are the Phantom Troupe? - Hunter x Hunter](https://www.youtube.com/watch?v=DDsgwQdp0NA)                                              | BW-181        |
+| [JUST KISS ALREADY! - Hunter x Hunter: Chapter 407 review](https://www.youtube.com/watch?v=_YNLrZqcMPQ)                                          | À examiner    |
+| [Forces of Anarchy: Macabre parallels between the Phantom Troupe and the Heil-Ly - Hunter x Hunter](https://www.youtube.com/watch?v=56YSp9zPRd4) | À examiner    |
+| [THE CALM BEFORE THE STORM... Hunter x Hunter - Chapter 406 review](https://www.youtube.com/watch?v=vcFoi8bk3_g)                                 | À examiner    |
+| [Why is Hisoka just chilling? - Hunter x Hunter](https://www.youtube.com/watch?v=3YVL97ufvV4)                                                    | À examiner    |
+| [BIENVENUE AU CIRQUE ! - Critique du chapitre 405 de Hunter x Hunter](https://www.youtube.com/watch?v=cCpCA95_O6o)                               | À examiner    |
+| [How to beat Terrorsandwich, Camilla, and Halkenburg - Hunter x Hunter](https://www.youtube.com/watch?v=Ze6khMeNtVA)                             | À examiner    |
+| [LEORIO MY BELOVED! - Hunter x Hunter chapter 404 review](https://www.youtube.com/watch?v=AK5QADFEQac)                                           | À examiner    |
+| [The entire Phantom Troupe vs one effeminate lawyer - Hunter x Hunter](https://www.youtube.com/watch?v=19a-3mXghok)                              | À examiner    |
+| [Hunter x Hunter - Chapter 403 review](https://www.youtube.com/watch?v=WKFCNJw0zho)                                                              | À examiner    |
+| [Who cursed Fugetsu? - Hunter x Hunter](https://www.youtube.com/watch?v=N3e0T92IVlM)                                                             | À examiner    |
+| [Hunter x Hunter - Who's going to die next?](https://www.youtube.com/watch?v=BJB_M7OSIpk)                                                        | BW-180        |
+| [Beyond Netero's princely child - Hunter x Hunter](https://www.youtube.com/watch?v=PehbG9_I8GQ)                                                  | BW-179        |

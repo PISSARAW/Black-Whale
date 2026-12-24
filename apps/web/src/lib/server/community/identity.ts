@@ -29,6 +29,7 @@ const channels = new Map<string, Account[]>([
   ['Gouste', channel('@goustee')],
   ['Yollix', channel('@yollix4')],
   ['The Hunter Society', channel('@TheHunterSociety')],
+  ['SuccWarCentral', channel('@SuccWarCentral')],
   ['NewWorldReview', channel('@NewWorldReview')],
   [
     'Canal MangaQ',

@@ -26,7 +26,17 @@ describe('editorial creator directory', () => {
   })
   it('distinguishes accounts, original publications and individual theories', async () => {
     const profiles = profilesAt(420, await theoryArchive())
-    expect(profiles).toHaveLength(88)
+    expect(profiles).toHaveLength(89)
+    const swc = profiles.find((p) => p.author === 'SuccWarCentral')!
+    expect(swc.items).toHaveLength(10)
+    expect(swc.accounts.map((account) => account.url)).toContain(
+      'https://www.youtube.com/@SuccWarCentral',
+    )
+    expect(swc.items.map((item) => item.id)).not.toContain('bw-127')
+    expect(registryAt(theories, 400, '@SuccWarCentral')).toEqual([])
+    expect(registryAt(theories, 401, '@SuccWarCentral').map((entry) => entry.id)).toEqual([
+      'bw-179',
+    ])
     for (const p of profiles) {
       expect(p.accounts.length, p.author).toBeGreaterThan(0)
       expect(p.first <= p.last).toBe(true)

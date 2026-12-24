@@ -61,7 +61,12 @@ export async function knowledgeGraph({ chapter, locale, link }: Context, edition
     const id = graph + '#publication-' + publicationKey(source)
     const author = profiles.has(slug)
       ? ref(profile + '#creator')
-      : { '@type': 'Thing', name: source.author }
+      : add({
+          '@id': graph + '#contributor-' + slug,
+          '@type': 'Thing',
+          url: source.url,
+          name: source.author,
+        })
     return add({
       '@id': id,
       '@type': 'CreativeWork',

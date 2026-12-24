@@ -21,6 +21,9 @@
   const fr = $derived($locale === 'fr')
   const row = $derived(data.entry.current)
   const source = $derived(row.sources[0])
+  const arenaPath = $derived(
+    row.coinReview && data.chapter >= 403 ? '/theories/arena/zhang-lei-coins' : '/theories/arena',
+  )
   const result = $derived(data.entry.assessment)
   const meta = $derived(theoryMetadata(data, $locale))
   const chapter = $derived('?chapter=' + data.chapter)
@@ -122,17 +125,19 @@
         {fr ? 'contre' : 'against'}
       </p>
     {/if}
-    <a href={$localLink('/theories/arena' + chapter + '&a=' + data.entry.id)}
+    <a href={$localLink(arenaPath + chapter + '&a=' + data.entry.id)}
       >{fr ? 'Comparer cette théorie' : 'Compare this theory'} →</a
     >
-    <a
-      class="explore"
-      href={$localLink('/theories/arena' + chapter + '&a=' + data.entry.id + '#graph')}
+    <a class="explore" href={$localLink(arenaPath + chapter + '&a=' + data.entry.id + '#graph')}
       >{fr ? 'Explorer le graphe' : 'Explore graph'} →</a
     >
   </section>
 
   <h2 id="evidence">{fr ? 'Comment vérifier cette théorie ?' : 'How can we test this theory?'}</h2>
+  {#if row.coinReview}
+    <p><strong>{row.coinReview.condition[$locale]}</strong> · {row.coinReview.check[$locale]}</p>
+    <p>{row.coinReview.limit[$locale]} {row.coinReview.objection[$locale]}</p>
+  {/if}
   {#key data.entry}<EvidenceReview entry={data.entry} {suffix} />{/key}
   {#each groups as group (group.title)}
     {#if group.links?.length}
@@ -151,8 +156,15 @@
     <p>
       <bdi>{item.author}</bdi> · {item.platform} · {item.published}<br />
       {#if item.credit}<span>{item.credit[$locale]}</span><br />{/if}
-      <a href={item.url} rel="noreferrer"
-        ><bdi>{item.originalTitle ?? (fr ? 'Publication originale' : 'Original post')}</bdi> ↗</a
+      <a
+        href={item.startSeconds ? item.url + '&t=' + item.startSeconds + 's' : item.url}
+        rel="noreferrer"
+        ><bdi>{item.originalTitle ?? (fr ? 'Publication originale' : 'Original post')}</bdi
+        >{#if item.startSeconds}
+          · {Math.floor(item.startSeconds / 60)}:{String(item.startSeconds % 60).padStart(
+            2,
+            '0',
+          )}{/if} ↗</a
       >
     </p>
   {/each}

@@ -22,6 +22,8 @@ function channel(handle: string): Account[] {
 
 // Editorial references only. Account ownership is checked separately by the claims workflow.
 const channels = new Map<string, Account[]>([
+  ['manganimist', channel('@ManganimistYT')],
+  ['boutanimes', channel('@boutanimes')],
   ['BlackWhale01', channel('@BlackWhale01x')],
   ['Nrick21', channel('@nrick21')],
   ['Gouste', channel('@goustee')],
@@ -135,17 +137,23 @@ const forum = new Map([
   ['bretzeloid', '34941-bretzeloid'],
 ])
 
+function redditAccounts(author: string, url: string): Account[] {
+  const network = 'Reddit'
+  if (author === '[deleted]') return [{ network, url, origin: 'publication' }]
+  if (!/^[a-zA-Z0-9_-]{1,20}$/.test(author)) return []
+  return [
+    {
+      network,
+      url: 'https://www.reddit.com/user/' + author + '/',
+      alias: 'u/' + author,
+      origin: 'publication',
+    },
+  ]
+}
+
 export function accountsFor({ author, platform: network, url }: Source): Account[] {
+  if (network === 'Reddit') return redditAccounts(author, url)
   if (network === 'YouTube') return youtubeAccounts(author)
-  if (network === 'Reddit' && /^[a-zA-Z0-9_-]{1,20}$/.test(author))
-    return [
-      {
-        network,
-        url: 'https://www.reddit.com/user/' + author + '/',
-        alias: 'u/' + author,
-        origin: 'publication',
-      },
-    ]
   if (network === 'note') {
     const handle = /^https:\/\/note\.com\/([\w-]+)\/n\/n[a-f0-9]{12}$/.exec(url)?.[1]
     if (handle)

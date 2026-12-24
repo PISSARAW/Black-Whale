@@ -1,3 +1,4 @@
+import { coinIds } from './coins'
 import type { Locale } from '../../i18n/config'
 import { publicText } from '../../i18n/publicText'
 import content from '../public-content.json'
@@ -27,6 +28,8 @@ export type TheoryLink = { path: string; title: Revision['title']; author: strin
 // Subjects of the first published revision, independent of evidence and scoring.
 // Only add a technique when the proposal actually discusses it.
 const subjects = new Map<string, string[]>([
+  ['zhanglei-guardian-coins', coinIds],
+  ['erigeron', ['bw-159']],
   [
     'silent-majority',
     [
@@ -47,7 +50,7 @@ const subjects = new Map<string, string[]>([
       'bw-127',
     ],
   ],
-  ['contagion', ['bw-028', 'bw-029', 'bw-052']],
+  ['contagion', ['bw-172', 'bw-028', 'bw-029', 'bw-052']],
   ['cats-name', ['bw-047', 'bw-072', 'bw-073', 'bw-074', 'bw-075']],
   ['emperor-time', ['bw-023', 'bw-083', 'bw-137']],
   ['parallel-future', ['bw-063', 'bw-079', 'bw-132', 'bw-136']],

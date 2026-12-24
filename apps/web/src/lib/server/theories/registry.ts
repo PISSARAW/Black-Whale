@@ -4,6 +4,7 @@ import { foldSearch } from '../../search/text'
 
 type Copy = { en: string; fr: string }
 type Source = {
+  startSeconds?: number
   originalTitle?: string
   credit?: Copy
   author: string
@@ -18,6 +19,7 @@ export interface Revision {
   /** Other theories that must hold for this revision to be true. */
   requires?: string[]
   chapter: number
+  coinReview?: { condition: Copy; check: Copy; limit: Copy; objection: Copy }
   topic?: Copy
   title: Copy
   summary: Copy
@@ -44,6 +46,10 @@ function validSource(source: Source) {
   const { platform, published, author, url } = source
   const date = new Date(published)
   return (
+    (source.startSeconds === undefined ||
+      (platform === 'YouTube' &&
+        Number.isSafeInteger(source.startSeconds) &&
+        source.startSeconds >= 0)) &&
     author.trim() &&
     (!source.credit || complete(source.credit)) &&
     links[platform]?.test(url) &&

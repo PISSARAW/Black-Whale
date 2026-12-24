@@ -64,6 +64,13 @@ export const comparisons: Comparison[] = [
     fr: 'Tubeppa pourrait-elle créer et partager un remède au TSK-17 ?',
     en: 'Could Tubeppa make and share a TSK-17 remedy?',
   },
+  {
+    slug: 'zhang-lei-coins',
+    left: 'bw-154',
+    right: 'bw-170',
+    fr: 'Les monnaies de Zhang Lei',
+    en: 'Zhang Lei’s coins',
+  },
 ]
 export function comparisonPath(item: Comparison) {
   return '/theories/arena/' + item.slug

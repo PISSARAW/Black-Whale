@@ -42,7 +42,14 @@
     </nav>
   {/if}
   {#if data.cards.length > 1}
-    <form method="GET" action={$link('/theories/arena')}>
+    <form
+      method="GET"
+      action={$link(
+        data.path === '/mysteries/zhang-lei-coins'
+          ? '/theories/arena/zhang-lei-coins'
+          : '/theories/arena',
+      )}
+    >
       <input type="hidden" name="chapter" value={data.chapter} />
       <label
         >{fr ? 'Première piste' : 'First theory'}

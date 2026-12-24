@@ -22,7 +22,7 @@ describe('Black Whale mysteries', () => {
   it('resolves every comparison and links back from each theory', async () => {
     const ids = new Set(theories.map((t) => t.id))
     const profiles = new Set(profileRoutes())
-    expect(new Set(mysteries.map((m) => m.slug)).size).toBe(11)
+    expect(new Set(mysteries.map((m) => m.slug)).size).toBe(12)
     for (let n = 129; n <= 137; n++) {
       expect(mysteryLinks(420, 'bw-' + n).length).toBeGreaterThan(0)
     }

@@ -16,7 +16,11 @@ export function creatorSlug(source: Source) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
   const key = createHash('sha256')
-    .update(JSON.stringify([source.platform, name]))
+    .update(
+      JSON.stringify(
+        name === '[deleted]' ? [source.platform, source.url] : [source.platform, name],
+      ),
+    )
     .digest('hex')
     .slice(0, 12)
   return (label || 'creator') + '-' + key

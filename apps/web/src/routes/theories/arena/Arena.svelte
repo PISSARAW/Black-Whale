@@ -54,7 +54,10 @@
     refuted: ['Réfutée', 'Refuted'],
     conflict: ['Preuves contradictoires', 'Conflicting evidence'],
   }
-  const base = $derived('/theories/arena?chapter=' + data.chapter)
+  const route = $derived(
+    data.collection.length && data.feature ? data.feature.path : '/theories/arena',
+  )
+  const base = $derived(route + '?chapter=' + data.chapter)
   function pair(a: string, b: string) {
     return $link(base + '&a=' + a + '&b=' + b)
   }
@@ -92,14 +95,44 @@
     >← {fr ? 'Registre des théories' : 'Theory registry'}</a
   >
   <h1>{heading}</h1>
-  {#if data.feature}<a href={$link(base)}>Theory Arena →</a>{/if}
+  {#if data.feature}<a href={$link('/theories/arena?chapter=' + data.chapter)}>Theory Arena →</a
+    >{/if}
+  {#if data.collection.length}
+    <p>
+      {fr
+        ? 'Coventoba a ramassé une pièce. Melody a reçu la sienne du prince. La Bête fera-t-elle une différence entre eux ?'
+        : 'Coventoba picked up a coin. Melody received hers from the prince. Will the beast treat them differently?'}
+    </p>
+    <a href={$link('/mysteries/zhang-lei-coins?chapter=' + data.chapter)}
+      >{fr ? 'Voir les fiches et leurs sources' : 'Explore the theories and their sources'} →</a
+    >
+  {/if}
   <p>
     {fr
       ? 'Confrontez deux théories avec les seuls indices disponibles à votre chapitre.'
       : 'Compare two theories using only the evidence available at your chapter.'}
   </p>
+  {#if data.collection.length}
+    <details class="coin-list">
+      <summary>{fr ? 'Parcourir les pistes' : 'Browse theories'} · {data.collection.length}</summary
+      >
+      <ol>
+        {#each data.collection as item (item.id)}
+          <li>
+            <small>{item.id.toUpperCase()} · {item.author}</small>
+            <a href={$link(item.path + '?chapter=' + data.chapter)}>{item.title[$locale]}</a>
+            {#if item.id !== left}
+              <a class="versus" href={pair(left, item.id)}
+                >{fr ? 'Comparer à' : 'Compare with'} {left.toUpperCase()} ↗</a
+              >
+            {/if}
+          </li>
+        {/each}
+      </ol>
+    </details>
+  {/if}
   {#if data.max >= 359}
-    <form method="get" action={$link('/theories/arena')}>
+    <form method="get" action={$link(route)}>
       {#if match}
         {#key data}
           <Picker choices={data.choices} name="a" bind:selected={left} other={right} />
@@ -111,7 +144,7 @@
         <input
           type="number"
           name="chapter"
-          min="359"
+          min={data.collection.length ? 403 : 359}
           max={data.max}
           value={data.chapter}
           required
@@ -265,7 +298,7 @@
         : 'Conflicts and complementary explanations rely on editorial annotations. Shared subjects and characters help you browse the registry.'}
     </p>
     <a class="swap" href={pair(b.id, a.id)}>B ⇄ A · {fr ? 'Inverser' : 'Swap'}</a>
-    {#key match}<TheoryGraph {match} chapter={data.chapter} {labels} />{/key}
+    {#key match}<TheoryGraph {route} {match} chapter={data.chapter} {labels} />{/key}
   {:else}
     <p role="status">
       {fr
@@ -292,6 +325,37 @@
 </section>
 
 <style>
+  .coin-list {
+    margin: 1rem 0;
+    border-block: 1px solid var(--line);
+    padding: 0.9rem 0;
+  }
+  .coin-list summary {
+    cursor: pointer;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .coin-list ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+  }
+  .coin-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    border-top: 1px solid var(--line);
+    padding-top: 0.75rem;
+  }
+  .coin-list .versus {
+    font-size: 0.82rem;
+    color: inherit;
+    margin-top: auto;
+  }
+
   .comparisons {
     display: grid;
     gap: 0.8rem;

@@ -38,6 +38,14 @@ const points: Point[] = [
 // The two proposals describe different parts of a possible explanation.
 const complements: [string, string, Copy][] = [
   [
+    'bw-154/1',
+    'bw-170/1',
+    {
+      fr: 'La première piste explique qui la Bête jugerait. La seconde propose un moyen de récompenser ou de punir le porteur en modifiant sa chance.',
+      en: 'The first theory identifies whom the beast judges. The second proposes luck as a way to reward or punish the holder.',
+    },
+  ],
+  [
     'bw-066/1',
     'bw-067/1',
     {

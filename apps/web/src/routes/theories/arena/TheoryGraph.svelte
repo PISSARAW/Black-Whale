@@ -2,7 +2,12 @@
   import { locale, link } from '$lib/i18n'
   import type { PageData } from './$types'
   type Match = NonNullable<PageData['match']>
-  let { match, chapter, labels }: { match: Match; chapter: number; labels: string[][] } = $props()
+  let {
+    route,
+    match,
+    chapter,
+    labels,
+  }: { route: string; match: Match; chapter: number; labels: string[][] } = $props()
   const fr = $derived($locale === 'fr')
   const [a, b] = $derived(match.sides)
   const lang = $derived(fr ? 0 : 1)
@@ -15,7 +20,7 @@
   const kinds = $derived([...new Set(match.links.map((n) => n.rank))])
   const evidence = $derived(match.scenes.filter((s) => s.a.length))
   function path(left: string, right: string) {
-    return $link('/theories/arena?chapter=' + chapter + '&a=' + left + '&b=' + right)
+    return $link(route + '?chapter=' + chapter + '&a=' + left + '&b=' + right)
   }
   function choose(value: number) {
     rank = value

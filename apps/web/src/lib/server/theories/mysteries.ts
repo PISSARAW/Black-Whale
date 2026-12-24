@@ -9,6 +9,45 @@ const bw = (...ids: number[]) => ids.map((id) => 'bw-' + String(id).padStart(3, 
 // question does not by itself imply that two answers contradict one another.
 export const mysteries: Mystery[] = [
   {
+    slug: 'zhang-lei-coins',
+    question: {
+      fr: 'Que valent les monnaies de Zhang Lei ?',
+      en: 'What are Zhang Lei’s coins worth?',
+    },
+    intro: {
+      fr: 'Coventoba a ramassé une pièce. Melody a reçu la sienne du prince. Leur mode d’acquisition changera-t-il la récompense ou le risque encouru ?',
+      en: 'Coventoba picked up a coin. Melody received hers from the prince. Will the way they obtained their coins change the reward or the risk?',
+    },
+    ids: bw(
+      154,
+      170,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+    ),
+  },
+
+  {
     slug: 'silent-majority',
     question: { fr: 'Qui contrôle Silent Majority ?', en: 'Who controls Silent Majority?' },
     intro: {

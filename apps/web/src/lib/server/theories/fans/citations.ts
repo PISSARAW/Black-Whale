@@ -1,3 +1,4 @@
+import { coinEvidence } from '../coins'
 import type { Evidence } from '../plausibility'
 import { videoScenes } from './videoScenes'
 import { readings, type Reading } from './readings'
@@ -418,4 +419,5 @@ cite(['bw-132', 'bw-136'], {
     en: 'The prince watches Benjamin execute his double. This shows he survived but does not isolate the role of Zetsu.',
   },
 })
+for (const { id, ...rule } of coinEvidence) cite([id], rule)
 export { citations }

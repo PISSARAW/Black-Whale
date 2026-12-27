@@ -213,6 +213,28 @@ function placesIndex({ spaces, tiers, doors, links }: SearchBlueprint): SearchDo
   })
 }
 
+// Distinguish atlas destinations from homonymous chapters and tools, while
+// keeping their original map labels searchable in either language.
+function appendEarth(documents: SearchDocument[], latest: number) {
+  const titles = new Set(
+    documents.flatMap((doc) =>
+      [doc.titleEn, doc.titleFr, ...(doc.chapterTitles ?? [])].map(foldSearch),
+    ),
+  )
+  for (const place of earthDocuments(latest)) {
+    const labels = [place.titleEn, place.titleFr]
+    if (labels.some((label) => titles.has(foldSearch(label)))) {
+      documents.push({
+        ...place,
+        title: place.title + ' · Hunter Earth',
+        titleEn: place.titleEn + ' · Hunter Earth',
+        titleFr: place.titleFr + ' · Hunter Earth',
+        aliases: labels,
+      })
+    } else documents.push(place)
+  }
+}
+
 async function buildSearchCatalog() {
   const [characters, abilities, events, factions, blueprint, chapters, visibility] =
     await Promise.all([
@@ -225,7 +247,7 @@ async function buildSearchCatalog() {
       loadAbilityVisibility(),
     ])
   const names = new Map(characters.map((person) => [person.id, person.canonicalName ?? person.id]))
-  return {
+  const catalog: { latestChapter: number; documents: SearchDocument[] } = {
     latestChapter: chapterBounds(chapters)?.last ?? 0,
     documents: [
       ...searchPages(),
@@ -318,7 +340,6 @@ async function buildSearchCatalog() {
       ...abilitiesIndex(abilities, { firstChapter: visibility.firstVisibleChapter, names }),
       ...eventsIndex(events),
       ...placesIndex(blueprint),
-      ...earthDocuments(Math.max(...events.map((e) => e.chapter))),
       // No chapter-bound faction catalogue exists: withhold these entries under a cap.
       ...factions.map((faction) =>
         document(
@@ -334,6 +355,8 @@ async function buildSearchCatalog() {
       ),
     ],
   }
+  appendEarth(catalog.documents, Math.max(...events.map((e) => e.chapter)))
+  return catalog
 }
 
 let catalogue: ReturnType<typeof buildSearchCatalog> | undefined

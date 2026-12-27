@@ -18,7 +18,7 @@ let expiry: ReturnType<typeof setTimeout> | undefined
 function validId(id: unknown): id is string {
   if (typeof id !== 'string' || id.length > 180) return false
   if (id.startsWith('page:')) return knownPage(id)
-  return /^(?:arabic-faq:|question:[a-z0-9_-]+:|[a-z]+:)[a-z0-9_-]+$/i.test(id)
+  return /^(?:place:earth:|arabic-faq:|question:[a-z0-9_-]+:|[a-z]+:)[a-z0-9_-]+$/i.test(id)
 }
 
 function fresh(entries: RecentEntry[], now: number) {

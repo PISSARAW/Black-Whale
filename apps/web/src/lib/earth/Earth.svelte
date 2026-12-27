@@ -1,5 +1,6 @@
 <script lang="ts">
   import { pickPlace } from './bridge/selection'
+  import Bookmark from './bridge/Bookmark.svelte'
   import Explorer from './journey/Explorer.svelte'
   import type { Bundle } from './journey/bundle.server'
   export let journey: Bundle
@@ -190,6 +191,10 @@
         aria-label={tr('Find a place', 'Rechercher un lieu')}
       />
       <div aria-live="polite">
+        {#if record || chosen}{#key record?.id ?? chosen?.id}<Bookmark
+              id={record?.id ?? chosen!.id}
+              {fr}
+            />{/key}{/if}
         {#if record}
           <article>
             <small>{categories[record.kind]}</small>

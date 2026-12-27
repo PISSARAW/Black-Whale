@@ -1,0 +1,46 @@
+<script lang="ts">
+  import { onMount } from 'svelte'
+  import { edit, readBook, save, type Book } from './book'
+  export let id: string
+  export let fr: boolean
+  let b: Book = { favorites: [], recent: [], trail: [] }
+  let ok = true
+  function update(list: keyof Book) {
+    b = edit(readBook(), list, id)
+    ok = save(b)
+  }
+  onMount(() => update('recent'))
+</script>
+
+<div>
+  <button aria-pressed={b.favorites.includes(id)} on:click={() => update('favorites')}
+    >{b.favorites.includes(id) ? '★' : '☆'} {fr ? 'Favori' : 'Favorite'}</button
+  >
+  <button aria-pressed={b.trail.includes(id)} on:click={() => update('trail')}
+    >{b.trail.includes(id) ? '−' : '+'} {fr ? 'Parcours' : 'Route'}</button
+  >
+  <a href={(fr ? '/fr' : '') + '/hunter#earth-book'}>Hunter ID ↗</a>
+  {#if !ok}<small>{fr ? 'Stockage indisponible' : 'Storage unavailable'}</small>{/if}
+</div>
+
+<style>
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 0.85rem;
+    margin: 0.5rem 0;
+  }
+  button {
+    background: #10232d;
+    border: 1px solid #41565f;
+    color: inherit;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+  button[aria-pressed='true'] {
+    color: #edcf83;
+  }
+</style>

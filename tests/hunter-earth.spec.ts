@@ -157,6 +157,7 @@ for (const [place, zoom, street, source] of [
   test('descente depuis le globe · ' + place, async ({ page, isMobile }) => {
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(e.message))
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/fr/earth')
     const panel = page.locator('.earth'),
       globe = panel.locator('.stage > canvas')
@@ -234,6 +235,8 @@ for (const [id, room, source] of [
 }
 
 test('Black Whale · de la coque à la chambre 1001 et au pont inférieur', async ({ page }) => {
+  // Two deck crossings plus the first render of the hull and the suite.
+  test.setTimeout(120_000)
   await page.setViewportSize({ width: 1060, height: 690 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/fr/earth?place=he-115')
@@ -269,6 +272,7 @@ test('Black Whale · de la coque à la chambre 1001 et au pont inférieur', asyn
   await page.keyboard.press('e')
   await expect(panel.locator('footer')).toContainText('Marche automatique')
   await page.keyboard.press('e')
+  await expect(panel.locator('footer')).toContainText('Pause')
   await expect(canvas).toHaveAttribute('data-source', /^tour\/tier-2-/, { timeout: 25000 })
   await page.keyboard.press('PageUp')
   await expect(canvas).toHaveAttribute('data-source', 'stairs/tier-2/tier-1')

@@ -122,6 +122,7 @@ export function navigation(scene: T.Scene, id: number, hull: T.Group) {
       },
       { plan: next, ...destination },
     )
+    lastTime = performance.now()
   }
   function level(direction: number) {
     if (flight) return
@@ -149,7 +150,10 @@ export function navigation(scene: T.Scene, id: number, hull: T.Group) {
     Object.assign(visitor, { x: -94, z: 47, yaw: Math.PI / 2 + 0.52 })
   }
   function through() {
-    if (flight) return flight.toggle()
+    if (flight) {
+      lastTime = performance.now()
+      return flight.toggle()
+    }
     if (!current) return exterior()
     const link = passages(current.id, visitor)[0]
     if (!link) return exterior()
@@ -251,15 +255,17 @@ export function navigation(scene: T.Scene, id: number, hull: T.Group) {
   }
   function frame(cam: T.PerspectiveCamera, v: Eye) {
     const time = performance.now()
-    const dt = Math.max(0.001, Math.min(0.06, (time - lastTime) / 1000))
+    const elapsed = Math.max(0, (time - lastTime) / 1000)
     lastTime = time
     camera = cam
     ready = true
     h = v.height
-    const step = climb(dt)
+    // Automatic travel follows elapsed time even on slow GPUs. Limit the
+    // catch-up after a suspended tab, and keep camera smoothing independent.
+    const step = climb(Math.min(elapsed, 0.75))
     if (!step) {
       returnToDeck()
-      settle(dt)
+      settle(Math.min(elapsed, 0.06))
       updateInterior()
     }
     chart.show(plan, h, fr)

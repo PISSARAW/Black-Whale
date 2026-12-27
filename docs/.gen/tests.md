@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1701
+Fichiers : 1708
 
 ## `apps/admin/src/hooks.server.test.ts`
 

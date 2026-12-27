@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { departure } from './expedition/port'
 import { navigation } from './deckNavigation'
 import { traverseeHull } from '../../voyage/traverseeHull'
 import { mangaSky } from '../../voyage/sky'
@@ -149,20 +150,35 @@ export function shipSite(scene: THREE.Scene, id: number, free = true): Original 
   sun.position.set(-16, 29, 17)
   scene.add(sun, new THREE.HemisphereLight(0xd2e5f4, 0x526467, 1.75))
   if (id === 115 || (id !== 114 && free)) return bridge(scene, id, free)
+  return shipRoom(scene, id)
+}
+function shipRoom(scene: THREE.Scene, id: number): Original {
   const room = roomAt(scene, id)
+  const quay = id === 114 ? departure() : undefined
+  const sky = room.root.getObjectByName('departure-sky')
+  if (quay) scene.add(quay)
+  sky?.scale.setScalar(3)
   const hull = id === 114 ? undefined : vessel(scene, room.floor)
   return {
     source: room.source,
     names: [room.space.name, room.space.nameFr],
     at: id === 116 ? room.at : arrival(id),
     extent: hull ? 5200 : 66,
-    look: id === 117 ? -0.09 : 0,
+    look: id === 114 ? -0.31 : id === 117 ? -0.09 : 0,
+    stops: quay
+      ? [
+          { label: ['Ceremony', 'Estrade'], x: 0, z: 11, yaw: Math.PI, look: -0.31 },
+          { label: ['Quayside', 'Quai'], x: -14, z: -8, yaw: Math.PI + 0.06, look: -0.41 },
+        ]
+      : undefined,
     accepts: room.accepts,
     frame(camera, v) {
+      if (sky instanceof THREE.Mesh) sky.material.color.setScalar(v.night ? 0.065 : 1)
       hull?.update(camera, v, true)
       room.update(v.height)
     },
     dispose() {
+      if (quay) releaseHull(quay)
       hull?.dispose()
       room.dispose()
     },

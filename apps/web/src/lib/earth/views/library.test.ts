@@ -45,3 +45,9 @@ it('distinguishes the three towers and keeps their geometry finite', () => {
   })
   expect(new Set(heights).size).toBe(3)
 })
+
+it('separates Knov’s staging island from the mineral deposits near Pap', () => {
+  expect(gallery('he-119', null)?.article).toBe('Chapter_359')
+  expect(gallery('he-119', 344)).toBeNull()
+  expect(gallery('he-122', null)?.frames.some((f) => f.credit === 'Unmanned_Rock')).toBe(true)
+})

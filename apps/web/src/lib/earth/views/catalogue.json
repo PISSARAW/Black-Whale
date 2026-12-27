@@ -2305,14 +2305,14 @@
     ]
   },
   "he-119": {
-    "article": "Unmanned_Rock",
+    "article": "Chapter_359",
     "frames": [
       {
         "media": "Manga",
-        "kind": "map",
-        "path": "4/4d/Chap_344_-_Unmanned_Rock_location.png/revision/latest?cb=20210829052538",
-        "credit": "Unmanned_Rock",
-        "number": "Ch. 344"
+        "kind": "context",
+        "path": "9/96/Chap_359_-_Map_of_New_Continent.png/revision/latest/scale-to-width-down/536?cb=20240802023052",
+        "credit": "New_Continent",
+        "number": "Ch. 359"
       }
     ]
   },
@@ -2356,6 +2356,13 @@
         "path": "e/e7/Pap.png/revision/latest?cb=20210829050827",
         "credit": "Pap",
         "number": "Ch. 341"
+      },
+      {
+        "media": "Manga",
+        "kind": "map",
+        "path": "4/4d/Chap_344_-_Unmanned_Rock_location.png/revision/latest?cb=20210829052538",
+        "credit": "Unmanned_Rock",
+        "number": "Ch. 344"
       }
     ]
   },

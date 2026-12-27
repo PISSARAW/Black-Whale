@@ -160,7 +160,9 @@ export function indoor(id: number, key: string, v: { x: number; z: number }) {
   if ([23, 24, 32, 33].includes(id)) return withinRoom(7.9, 2.5, 19.5)
   return (
     (id === 115 && !!key) ||
-    [25, 31, 41, 42, 43, 48, 50, 55, 57, 59, 93, 100, 101, 104, 105, 116, 117, 131].includes(id) ||
+    [
+      25, 31, 41, 42, 43, 48, 50, 55, 57, 59, 93, 100, 101, 104, 105, 112, 113, 116, 117, 131,
+    ].includes(id) ||
     ['audiovisuel', 'auditorium', 'repetition', 'eglise'].includes(key)
   )
 }

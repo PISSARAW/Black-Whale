@@ -82,6 +82,7 @@ function sky(THREE: typeof Three, floor: number) {
       fog: false,
     }),
   )
+  dome.name = 'departure-sky'
   dome.position.y = floor - 1
   return dome
 }

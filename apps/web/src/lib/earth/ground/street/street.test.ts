@@ -19,10 +19,12 @@ it('records transformed buildings but excludes suspended signs and paving', () =
   boxes.setMatrixAt(2, new Matrix4().makeScale(20, 0.1, 20))
   scene.add(boxes)
   const map = streetBlocks(scene)
+  const pixels = map.image.data
+  if (!pixels) throw new Error('Missing street block texture data')
   const row = 256 * 512 + 256
-  expect(map.image.data[row + 20]).toBe(48)
-  expect(map.image.data[row + 36]).toBe(0)
-  expect(map.image.data[row]).toBe(0)
+  expect(pixels[row + 20]).toBe(48)
+  expect(pixels[row + 36]).toBe(0)
+  expect(pixels[row]).toBe(0)
   map.dispose()
   boxes.dispose()
   boxes.geometry.dispose()

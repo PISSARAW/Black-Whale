@@ -19,7 +19,9 @@
   <button aria-pressed={b.trail.includes(id)} on:click={() => update('trail')}
     >{b.trail.includes(id) ? '−' : '+'} {fr ? 'Parcours' : 'Route'}</button
   >
-  <a href={(fr ? '/fr' : '') + '/hunter#earth-book'}>Hunter ID ↗</a>
+  <a href={'?place=' + encodeURIComponent(id)}>{fr ? 'Lien du lieu' : 'Place link'} ↗</a><a
+    href={(fr ? '/fr' : '') + '/hunter#earth-book'}>Hunter ID ↗</a
+  >
   {#if !ok}<small>{fr ? 'Stockage indisponible' : 'Storage unavailable'}</small>{/if}
 </div>
 

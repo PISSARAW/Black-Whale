@@ -113,7 +113,11 @@
 <section class="earth">
   <div class="top">
     <div>
-      <small>Explore Black Whale / {tr('Atlas', 'Atlas')}</small>
+      <small
+        >Explore Black Whale / <a href={(fr ? '/fr' : '') + '/earth/guide'}
+          >{tr('Atlas guide', 'Guide de l’atlas')} ↗</a
+        ></small
+      >
       <h1>Hunter Earth</h1>
     </div>
     <div class="modes">

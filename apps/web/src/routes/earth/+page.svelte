@@ -13,7 +13,14 @@
   }
 </script>
 
-<svelte:head><title>Hunter Earth · Explore Black Whale</title></svelte:head>
+<svelte:head
+  ><title>Hunter Earth · Explore Black Whale</title><meta
+    name="description"
+    content={data.atlas.fr
+      ? 'Explore la géographie de Hunter × Hunter, ses villes et la traversée du Black Whale, chapitre par chapitre.'
+      : 'Explore the geography of Hunter × Hunter, its cities and the Black Whale voyage chapter by chapter.'}
+  /></svelte:head
+>
 {#if !data.available}<p role="status">
     {data.atlas.fr
       ? 'Ce repère est indisponible pour cette lecture.'

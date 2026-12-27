@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Feedback from '$lib/earth/bridge/Feedback.svelte'
   import type { Bundle } from '$lib/earth/journey/bundle.server'
   import Lab from '$lib/earth/lab/Lab.svelte'
   import type { Audit } from '$lib/earth/lab/audit.server'
@@ -31,3 +32,5 @@
       rows={data.report}
       cap={data.cap}
     />{/if}{/key}
+
+<Feedback fr={data.atlas.fr} />

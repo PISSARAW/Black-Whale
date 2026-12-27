@@ -1,3 +1,4 @@
+import { pixelRatio } from './budget'
 import { overlay, type Overlay } from './journey/overlay'
 import { nature, type LayerMode } from './nature/client'
 import { camera, grid, radius } from './sphere'
@@ -130,7 +131,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   const motion = flight(update)
   function resize() {
     size = el.getBoundingClientRect()
-    const d = Math.min(devicePixelRatio || 1, 2)
+    const d = pixelRatio(size.width, size.height, devicePixelRatio)
     el.width = Math.max(1, Math.round(size.width * d))
     el.height = Math.max(1, Math.round(size.height * d))
     ctx.setTransform(d, 0, 0, d, 0, 0)

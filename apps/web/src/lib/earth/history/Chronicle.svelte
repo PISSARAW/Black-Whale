@@ -19,7 +19,16 @@
     sea: tr('Sea', 'Mer'),
     nen: 'Nen',
   }
+  import { onMount } from 'svelte'
   let index = 0
+  onMount(() => {
+    const q = new URLSearchParams(location.search)
+    const scene = q.get('scene') ?? q.get('eventId')
+    index = Math.max(
+      0,
+      rows.findIndex((r) => r.id === scene),
+    )
+  })
   $: row = rows[index]!
   $: entry = atlas.directory?.find((e) => e.id === row.site && e.kind === 'city')
   $: focus = places.find((p) => p.nodes.some((n) => n.id === row.site))?.focus
@@ -60,7 +69,9 @@
       >{tr('Locate region', 'Cadrer la région')}</button
     >{/if}
   {#if entry}<button on:click={() => city(entry!)}>{tr('Street map', 'Plan urbain')}</button>{/if}
-  {#if row.event}<a href={path('timeline') + '#event-' + row.event}>Timeline ↗</a>{/if}
+  {#if row.event}<a href={path('earth') + '?scene=' + encodeURIComponent(row.id)}
+      >{tr('Scene link', 'Lien de scène')} ↗</a
+    > <a href={path('timeline') + '#event-' + row.event}>Timeline ↗</a>{/if}
   {#if row.hours != null}<a href={path('earth') + eventQuery}>Black Whale ↗</a><a
       href={path('ship') + eventQuery}>Ship ↗</a
     ><a href={path('tour') + eventQuery}>Tour ↗</a>{/if}

@@ -151,12 +151,13 @@ export const load: PageServerLoad = localizedLoad(async (event: Parameters<PageS
     log.error('Failed to load the cast for the tour', describeError(error))
     const cast = empty(readSpoilerLimit(event.cookies) ?? null)
     const fallback = canBrowseVoyage(event.url) ? catalogueVoyage(event.url, cast) : undefined
-    return fallback ?? { cast, hour: NO_HOUR }
+    return { earthSource: fallback?.cast.eventId, ...(fallback ?? { cast, hour: NO_HOUR }) }
   }
 })
 
 /** The cast at the projected event, and the hour that event happens at. */
 interface Aboard {
+  earthSource?: string | null
   cast: CastPayload
   /**
    * Arbitrated here rather than in the browser — see `$lib/tour/hour`. The
@@ -257,6 +258,7 @@ const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promis
   const vestiges = voyageChanges(event, cap)
 
   return {
+    earthSource: event.sourceId,
     cast: {
       voyage: canBrowseVoyage(url) ? voyageLog(events, event, cap) : undefined,
       eventId: event.id,

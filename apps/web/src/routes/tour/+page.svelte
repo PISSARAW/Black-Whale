@@ -36,10 +36,19 @@
   </main>
 {:then module}
   {@const Experience = module.default}
-  <Experience {data} />
+  <Experience {data} />{#if data.earthSource}<a
+      class="earth-return"
+      data-hatsu-pass
+      href={$link('/earth?eventId=' + encodeURIComponent(data.earthSource))}>Hunter Earth ↗</a
+    >{/if}
 {/await}
 
 <style>
+  .earth-return {
+    display: inline-block;
+    padding: 12px;
+    color: var(--accent-gold);
+  }
   .tour-loading {
     display: grid;
     min-height: 55vh;

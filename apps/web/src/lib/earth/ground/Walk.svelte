@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { frameInterval } from '../budget'
   import { SvelteSet } from 'svelte/reactivity'
   import { onMount } from 'svelte'
   import { WalkingCamera, easeWalkingGround } from '../../walking/camera'
@@ -102,7 +103,12 @@
       last = performance.now(),
       seconds = 0
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const interval = frameInterval(navigator.hardwareConcurrency, innerWidth)
     function frame(now: number) {
+      if (document.hidden || now - last < interval - 1) {
+        raf = requestAnimationFrame(frame)
+        return
+      }
       const dt = Math.max(0, Math.min(0.08, (now - last) / 1000))
       seconds += dt
       last = now
@@ -156,6 +162,7 @@
   }
   canvas {
     width: 100%;
+    height: 53vh;
     height: min(53svh, 600px);
     display: block;
     border-radius: 10px;
@@ -180,7 +187,8 @@
     background: #162933;
     border: 1px solid #38505c;
     padding: 10px;
-    min-width: 40px;
+    min-width: 44px;
+    min-height: 44px;
     border-radius: 8px;
     touch-action: none;
     cursor: pointer;

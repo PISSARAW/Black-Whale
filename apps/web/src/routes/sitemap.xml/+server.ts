@@ -89,6 +89,8 @@ const staticRoutes: SitemapEntry[] = [
   { path: '/', changefreq: 'weekly', priority: '1.0', lastmod: '2026-12-14' },
   ...DISCOVERY_ROUTES.analyses.map(({ path }) => ({ path, changefreq: 'weekly', priority: '0.8' })),
   { path: '/greed-island', changefreq: 'monthly', priority: '0.6' },
+  { path: '/earth', changefreq: 'weekly', priority: '0.9', lastmod: EVENT_LASTMOD },
+  { path: '/earth/guide', changefreq: 'monthly', priority: '0.7', lastmod: EDITORIAL_LASTMOD },
   { path: '/ship', changefreq: 'weekly', priority: '0.9', lastmod: EVENT_LASTMOD },
   { path: '/tour', changefreq: 'monthly', priority: '0.8', lastmod: EDITORIAL_LASTMOD },
   { path: '/tour/modes', changefreq: 'monthly', priority: '0.7', lastmod: EDITORIAL_LASTMOD },

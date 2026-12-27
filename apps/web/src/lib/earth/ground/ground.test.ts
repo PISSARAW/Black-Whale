@@ -1,3 +1,4 @@
+import { visibleEvents } from '../history/events.server'
 import { describe, it, expect } from 'vitest'
 import { catalogue } from '../catalogue.server'
 import { generate } from '../urban/city'
@@ -44,7 +45,7 @@ describe('Walking and time', () => {
   it('protects late revelations and separates sighting from stay', () => {
     const data = bundle(full, null)
     expect(data.history?.[0]?.chapter).toBe(1)
-    expect(data.history?.filter((e) => e.archive)).toHaveLength(168)
+    expect(data.history?.filter((e) => e.archive)).toHaveLength(visibleEvents(Infinity).length)
     expect(data.history?.some((e) => e.stays.some((s) => s.continuous))).toBe(true)
     const partial = bundle(catalogue(393, true), 393)
     expect(JSON.stringify(partial)).not.toContain('ch-392-lynch-exposes')

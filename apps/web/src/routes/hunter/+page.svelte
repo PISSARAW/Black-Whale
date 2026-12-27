@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Notebook from '$lib/earth/bridge/Notebook.svelte'
   import License from './License.svelte'
   import { onMount } from 'svelte'
   import { locale, link } from '$lib/i18n'
@@ -92,6 +93,7 @@
 <main>
   <small>BLACK WHALE 01 / {fr ? 'PASSAGER' : 'PASSENGER'}</small>
   <h1>Hunter ID</h1>
+  {#key data.earthLabels}<Notebook {fr} labels={data.earthLabels} />{/key}
   <p>
     {fr
       ? 'Retrouve tes favoris et ta limite de lecture sur un autre appareil.'

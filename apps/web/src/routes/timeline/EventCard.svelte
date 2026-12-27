@@ -52,7 +52,10 @@
         <b aria-hidden="true">{topics[topic][0]}</b>
         {topics[topic][fr ? 1 : 2]}
       </span>
-      {@render clock()}
+      {@render clock()}{#if event.publicId}<a
+          data-hatsu-pass
+          href={$link('/earth?scene=' + encodeURIComponent(event.publicId))}>Hunter Earth ↗</a
+        >{/if}
       <span class="number">{index}</span>
     </div>
     <h3>

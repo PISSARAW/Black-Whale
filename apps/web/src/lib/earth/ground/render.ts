@@ -16,6 +16,12 @@ import type { Visitor } from './arrival'
 import { software } from './software'
 export type Eye = Visitor & { height: number; pitch: number; roll: number; rain: boolean }
 export function renderStreet(canvas: HTMLCanvasElement, solids: Solid[]) {
+  solids = solids.filter((s) => s.height > 0 && s.w > 0 && s.d > 0)
+  const colors = new Map<string, Color>()
+  function tint(name: string) {
+    if (!colors.has(name)) colors.set(name, new Color(name))
+    return colors.get(name)!
+  }
   const gl = canvas.getContext('webgl2', { antialias: true })
   if (!gl) return software(canvas, solids)
   const renderer = new WebGLRenderer({ canvas, context: gl, antialias: true })
@@ -29,15 +35,14 @@ export function renderStreet(canvas: HTMLCanvasElement, solids: Solid[]) {
   const town = new InstancedMesh(geometry, material, solids.length),
     people = new InstancedMesh(geometry, material, 140)
   scene.add(town, people)
-  const matrix = new Matrix4(),
-    paint = new Color()
+  const matrix = new Matrix4()
   function upload(mesh: InstancedMesh, items: Solid[]) {
     mesh.count = items.length
     items.forEach((s, i) => {
       matrix.makeScale(s.w, s.height, s.d)
       matrix.setPosition(s.x + s.w / 2, s.base + s.height / 2, s.z + s.d / 2)
       mesh.setMatrixAt(i, matrix)
-      mesh.setColorAt(i, paint.set(s.color))
+      mesh.setColorAt(i, tint(s.color))
     })
     mesh.frustumCulled = false
     mesh.instanceMatrix.needsUpdate = true
@@ -68,6 +73,7 @@ export function renderStreet(canvas: HTMLCanvasElement, solids: Solid[]) {
       renderer.render(scene, eye)
     },
     destroy() {
+      colors.clear()
       town.dispose()
       people.dispose()
       geometry.dispose()

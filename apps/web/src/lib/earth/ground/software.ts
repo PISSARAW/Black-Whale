@@ -42,8 +42,11 @@ export function software(canvas: HTMLCanvasElement, items: Solid[]) {
   if (!c) throw Error('Canvas unavailable')
   return {
     paint(v: Eye, actors: Solid[]) {
-      const w = (canvas.width = canvas.clientWidth),
-        h = (canvas.height = canvas.clientHeight)
+      const w = canvas.clientWidth,
+        h = canvas.clientHeight
+      if (canvas.width !== w) canvas.width = w
+      if (canvas.height !== h) canvas.height = h
+      c.resetTransform()
       c.fillStyle = v.rain ? '#85939c' : '#aed3dd'
       c.fillRect(0, 0, w, h)
       c.fillStyle = '#748377'
@@ -58,6 +61,7 @@ export function software(canvas: HTMLCanvasElement, items: Solid[]) {
       for (const box of visible) draw(c, v, box)
     },
     destroy() {
+      c.resetTransform()
       c.clearRect(0, 0, canvas.width, canvas.height)
     },
   }

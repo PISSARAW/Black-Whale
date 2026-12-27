@@ -1,4 +1,7 @@
 <script lang="ts">
+  import References from '../bridge/References.svelte'
+  import Bookmark from '../bridge/Bookmark.svelte'
+  import { pickPlace } from '../bridge/selection'
   import { onMount } from 'svelte'
   import Chronicle from '../history/Chronicle.svelte'
   import Chart from './Chart.svelte'
@@ -78,7 +81,19 @@
     if (tab === 'lake') showZone(zone)
   }
   onMount(() => {
-    if (log.length && new URLSearchParams(location.search).has('eventId')) tab = 'ship'
+    const selected = pickPlace(new URLSearchParams(location.search).get('place'), atlas, data)
+    if (selected.zone >= 0) {
+      zone = selected.zone
+      tab = 'lake'
+    } else if (selected.region >= 0) {
+      region = selected.region
+      node = selected.node
+      tab = 'places'
+    }
+    const q = new URLSearchParams(location.search)
+    if (data.history?.some((r) => r.id === q.get('scene'))) tab = 'history'
+    if (log.some((e) => e.id === q.get('eventId'))) tab = 'ship'
+    else if (data.history?.some((r) => r.id === q.get('eventId'))) tab = 'history'
   })
 </script>
 
@@ -103,6 +118,7 @@
           >{tr('Geography lab', 'Laboratoire géographique')} ↗</a
         >{/if}
     </nav>
+    {#if data.records}<References records={data.records} fr={atlas.fr} />{/if}
     {#if tab === 'history' && data.history}
       <Chronicle rows={data.history} {atlas} {places} {viewer} city={openCity} />
     {:else if tab === 'places' && area && point}
@@ -119,6 +135,7 @@
           <select aria-label={tr('Stop', 'Étape')} bind:value={node}>
             {#each area.nodes as n, i (n.id)}<option value={i}>{i + 1} · {n.label}</option>{/each}
           </select>
+          {#key point.id}<Bookmark id={point.id} fr={atlas.fr} />{/key}
           {#if city}<button on:click={() => openCity(city)}
               >{tr('City plan', 'Plan urbain')} ↗</button
             >{/if}
@@ -149,6 +166,7 @@
               ? tr('Lift fog', 'Lever le brouillard')
               : tr('Restore fog', 'Rétablir le brouillard')}</button
           >
+          {#key sector.id}<Bookmark id={'sector-' + sector.id} fr={atlas.fr} />{/key}
           {#if sector.scene === 'wild'}<button on:click={() => seed++}
               >{tr('Next ecosystem', 'Autre écosystème')}</button
             >{/if}

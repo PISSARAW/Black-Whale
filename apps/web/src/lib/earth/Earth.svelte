@@ -1,8 +1,10 @@
 <script lang="ts">
+  import { pickPlace } from './bridge/selection'
+  import Bookmark from './bridge/Bookmark.svelte'
   import Explorer from './journey/Explorer.svelte'
   import type { Bundle } from './journey/bundle.server'
   export let journey: Bundle
-  import City from './urban/City.svelte'
+  const cityModule = () => import('./urban/City.svelte')
   import type { Entry } from './urban/powers.server'
   import { onMount } from 'svelte'
   import type { Atlas, Pin, Pose } from './types'
@@ -30,21 +32,8 @@
     }
     record = e
   }
-  const categories = fr
-    ? {
-        country: 'Pays',
-        power: 'Grande puissance',
-        member: 'État de Mitene',
-        district: 'District',
-        city: 'Ville',
-      }
-    : {
-        country: 'Country',
-        power: 'World power',
-        member: 'Mitene member',
-        district: 'District',
-        city: 'City',
-      }
+  import { categoryLabels } from './bridge/categories'
+  const categories = categoryLabels(fr)
   let query = ''
   let failed = false
   let unavailable = false
@@ -79,7 +68,15 @@
             },
             state: (p) => (pose = p),
           })
+        if (!active) return
+        const target = pickPlace(new URLSearchParams(location.search).get('place'), atlas, journey)
         if (chosen) viewer?.choose(chosen)
+        else if (target.record) selectRecord(target.record)
+        else if (target.pin) choose(target.pin)
+        else if (target.region >= 0) {
+          const focus = atlas.pins.find((p) => p.id === journey.places[target.region]?.focus)
+          if (focus) choose(focus)
+        }
       })
       .catch(() => {
         if (active) failed = true
@@ -103,7 +100,11 @@
 <section class="earth">
   <div class="top">
     <div>
-      <small>Explore Black Whale / {tr('Atlas', 'Atlas')}</small>
+      <small
+        >Explore Black Whale / <a href={(fr ? '/fr' : '') + '/earth/guide'}
+          >{tr('Atlas guide', 'Guide de l’atlas')} ↗</a
+        ></small
+      >
       <h1>Hunter Earth</h1>
     </div>
     <div class="modes">
@@ -181,6 +182,10 @@
         aria-label={tr('Find a place', 'Rechercher un lieu')}
       />
       <div aria-live="polite">
+        {#if record || chosen}{#key record?.id ?? chosen?.id}<Bookmark
+              id={record?.id ?? chosen!.id}
+              {fr}
+            />{/key}{/if}
         {#if record}
           <article>
             <small>{categories[record.kind]}</small>
@@ -255,12 +260,32 @@
       'Reconstitution hypothétique. Côtes, échelle et forme de la planète restent incertaines. Glisse pour tourner, utilise la molette ou pince pour zoomer.',
     )}
   </p>
-  {#if opened}<City entry={opened} {fr} close={() => (opened = undefined)} />{/if}
+  {#if opened}{#await cityModule()}<p role="status">
+        {tr('Loading city…', 'Chargement du plan…')}
+      </p>{:then mod}<svelte:component
+        this={mod.default}
+        entry={opened}
+        {fr}
+        close={() => (opened = undefined)}
+      />{:catch}<button on:click={() => (opened = undefined)}
+        >{tr('Plan unavailable · Close', 'Plan indisponible · Fermer')}</button
+      >{/await}{/if}
 </section>
 
 <style>
+  .earth :global(:focus-visible) {
+    outline: 2px solid var(--accent-gold, #e2c979);
+    outline-offset: 2px;
+  }
+  .earth :global(a) {
+    color: var(--accent-gold, #e2c979);
+    text-underline-offset: 0.2em;
+  }
+  .earth :global(button:hover:not(:disabled)) {
+    border-color: var(--accent-gold, #e2c979);
+  }
   .earth {
-    color: #f0eee6;
+    color: var(--text-primary, #f0eee6);
     max-width: 1520px;
     margin: auto;
     padding: clamp(12px, 3vw, 40px);
@@ -279,7 +304,7 @@
   }
   h1,
   h2 {
-    font-family: Georgia, serif;
+    font-family: var(--font-display, Georgia), serif;
     line-height: 1.15;
     font-weight: 400;
     margin: 4px 0;
@@ -295,7 +320,7 @@
     font: 11px/1.5 monospace;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #e2c979;
+    color: var(--accent-gold, #e2c979);
   }
   .body {
     display: grid;
@@ -305,7 +330,7 @@
   .stage,
   aside {
     background: #0b141a;
-    border: 1px solid #29383d;
+    border: 1px solid var(--line-subtle, #29383d);
     border-radius: 16px;
     overflow: hidden;
   }
@@ -366,8 +391,8 @@
     cursor: pointer;
     padding-right: 32px;
     background-image:
-      linear-gradient(45deg, transparent 50%, #e2c979 50%),
-      linear-gradient(135deg, #e2c979 50%, transparent 50%);
+      linear-gradient(45deg, transparent 50%, var(--accent-gold, #e2c979) 50%),
+      linear-gradient(135deg, var(--accent-gold, #e2c979) 50%, transparent 50%);
     background-position:
       right 17px center,
       right 12px center;
@@ -379,11 +404,11 @@
   }
   button:hover,
   button[aria-pressed='true'] {
-    color: #e2c979;
+    color: var(--accent-gold, #e2c979);
     border-color: #967e45;
   }
   :focus-visible {
-    outline: 2px solid #e2c979;
+    outline: 2px solid var(--accent-gold, #e2c979);
     outline-offset: -3px;
   }
   .tools button {
@@ -427,8 +452,24 @@
     margin-top: 14px;
   }
   @media (max-width: 800px) {
+    .earth :global(select),
+    .earth :global(input) {
+      font-size: 16px;
+      max-width: 100%;
+    }
+    .earth :global(button) {
+      min-height: 44px;
+    }
+    .earth :global(*) {
+      min-width: 0;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
+    }
+    .modes {
+      max-width: 100%;
+    }
     .body {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .stage {
       min-height: clamp(320px, 57svh, 540px);

@@ -4,7 +4,20 @@
   export let rows: Audit
   export let fr: boolean
   let filter = rows.some((r) => r.status === 'excluded') ? 'excluded' : 'all'
+  import { onMount } from 'svelte'
   let chosen = 0
+  let missing = false
+  onMount(() => {
+    const q = new URLSearchParams(location.search)
+    if (!q.has('theory') && !q.has('claim')) return
+    const i = rows.findIndex((r) => r.id === q.get('claim') || r.path === q.get('theory'))
+    if (i < 0) {
+      missing = true
+      return
+    }
+    filter = 'all'
+    chosen = i
+  })
   const tr = (a: string, b: string) => (fr ? b : a)
   const href = (path: string) => localizePath(path, fr ? 'fr' : 'en')
   const labels = {
@@ -18,6 +31,13 @@
   $: row = options[chosen]
 </script>
 
+<div id="evidence"></div>
+{#if missing}<p role="status">
+    {tr(
+      'No visible assessment for this reference.',
+      'Aucune évaluation visible pour cette référence.',
+    )}
+  </p>{/if}
 {#if rows.length}
   <h3>
     {tr('World Model · hypothesis checks', 'World Model · contrôle des hypothèses')} · {rows.length}
@@ -39,6 +59,9 @@
         >Ch. {a.chapter} · {a.clock} ↗</a
       >
     {/each}
+    <a href={'?lab=1&claim=' + encodeURIComponent(row.id) + '#evidence'}
+      >{tr('Claim link', 'Lien de l’hypothèse')} ↗</a
+    >
     <a href={href(row.path)}>{row.theory} ↗</a>
   {/if}
   <p>

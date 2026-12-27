@@ -1,0 +1,7 @@
+export function pixelRatio(w: number, h: number, dpr: number) {
+  return Math.min(dpr || 1, 2, Math.sqrt(2400000 / Math.max(1, w * h)))
+}
+export function frameInterval(cores: number, width: number) {
+  if (cores > 0 && cores <= 4) return 1000 / 24
+  return width <= 640 ? 1000 / 30 : 1000 / 60
+}

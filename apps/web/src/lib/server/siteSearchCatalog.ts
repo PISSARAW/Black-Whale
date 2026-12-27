@@ -1,3 +1,4 @@
+import { earthDocuments } from '$lib/earth/bridge/index.server'
 import { clashDocuments } from './clashIndex'
 import { portugueseDocuments } from './portugueseAtlas/catalog'
 import { spanishDocuments } from './spanishAtlas/catalog'
@@ -317,6 +318,7 @@ async function buildSearchCatalog() {
       ...abilitiesIndex(abilities, { firstChapter: visibility.firstVisibleChapter, names }),
       ...eventsIndex(events),
       ...placesIndex(blueprint),
+      ...earthDocuments(Math.max(...events.map((e) => e.chapter))),
       // No chapter-bound faction catalogue exists: withhold these entries under a cap.
       ...factions.map((faction) =>
         document(

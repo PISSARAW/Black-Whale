@@ -1,3 +1,4 @@
+import { formatShipTime } from '../positionTimes'
 import { movementReviews, applyMovements } from './movementReview'
 import { describe, it, expect } from 'vitest'
 import {
@@ -41,6 +42,22 @@ function snapshot(limit: number) {
   }
 }
 describe('voyage positions by physical body', () => {
+  it('places the unidentified woman only at Unma’s call, without assigning a child', () => {
+    const at = snapshot(403)
+    const woman = 'unma-room-woman-01'
+    expect(at(woman, '403.1').status).not.toBe('CONFIRMED')
+    for (const id of [woman, 'unma-hui-guo-rou']) {
+      expect(at(id, '403.2')).toMatchObject({
+        status: 'CONFIRMED',
+        locationId: 'tier-1-queens-living-quarters-room-01',
+      })
+    }
+    for (const id of ['prince-woble', 'oito-nephew-fake-woble']) {
+      expect(at(id, '403.2').locationId).not.toBe('tier-1-queens-living-quarters-room-01')
+    }
+    expect(snapshot(420)(woman, '420.4').status).not.toBe('CONFIRMED')
+  })
+
   it('resolves every reviewed scene, person and place against the current catalogue', () => {
     for (const [id, entries] of Object.entries(links)) {
       const event = events.find((e) => e.id === id)!
@@ -93,6 +110,45 @@ describe('voyage positions by physical body', () => {
       timeline.moments.filter((m) => m.time).every((m) => ![396, 397].includes(m.chapter)),
     ).toBe(true)
   })
+  it('keeps all 19 revised simulations separate from reference times and position evidence', () => {
+    const clock = buildWorldTimeline(events, {
+      targetEventId: events[0]!.id,
+      revealedThroughChapter: 420,
+    })
+    const { sceneTimes, frames } = synchronizedPositions({ events, chapters, characters }, clock)
+    const refs =
+      '371.1 371.2 375.0 377.0 377.1 377.2 378.0 382.0 382.1 382.2 382.3 382.4 382.6 386.1 386.7 389.3 389.4 402.0 412.2'.split(
+        ' ',
+      )
+    const affected = new Set<string>()
+    let observations = 0
+    for (const ref of refs) {
+      const { reference, simulation } = sceneTimes.get(ref)!
+      const frame = [...frames.values()].find((f) => f.scenes.some((s) => s.id === ref))!
+      expect(simulation, ref).toBeTruthy()
+      expect(frame.moment.time!.earliest).toBe((reference.day - 1) * 24 - 12 + reference.lo / 3600)
+      const visits =
+        ref === '402.0'
+          ? [frame, frames.get('phase:402.0-0')!, frames.get('phase:402.0-1')!]
+          : [frame]
+      for (const step of visits.flatMap((visit) => visit.steps))
+        for (const id of step.people) {
+          observations++
+          affected.add(id)
+        }
+      if (ref.startsWith('377.')) {
+        expect(reference.day).toBe(3)
+        expect(formatShipTime(simulation!)).toMatch(/^J4 09:/)
+      } else expect(simulation!.day).toBe(reference.day)
+    }
+    // The 1007 stop during the letter tour adds four distinct witnesses.
+    for (const id of ['prince-luzurus', 'kanjidol', 'basho', 'scairt'])
+      expect(affected.has(id)).toBe(true)
+    expect(observations).toBe(89)
+    expect(affected.size).toBe(68)
+    expect(formatShipTime(sceneTimes.get('378.0')!.simulation!)).toBe('J4 09:21:20 – 09:50:51')
+    expect(formatShipTime(sceneTimes.get('412.2')!.simulation!)).toBe('J12 10:00:00 – 10:04:09')
+  })
   it('keeps a deduction distinct from a sighting and a hypothesis', () => {
     const at = snapshot(420)
     expect(at('prince-camilla', 'scene:373.0')).toMatchObject({
@@ -135,8 +191,9 @@ describe('voyage positions by physical body', () => {
       'books-PROBABLE': 9,
       'books-POSSIBLE': 39,
       'books-LAST_KNOWN': 3,
-      'catalogue-PROBABLE': 18,
-      'catalogue-POSSIBLE': 45,
+      'catalogue-CONFIRMED': 1,
+      'catalogue-PROBABLE': 29,
+      'catalogue-POSSIBLE': 33,
     })
   })
   it('checks the 89 remaining hypotheses separately from new proclamation targets', () => {
@@ -163,7 +220,10 @@ describe('voyage positions by physical body', () => {
       if (result.status === 'PROBABLE') promoted.push(key)
       else expect(result.status, key).toBe('POSSIBLE')
     }
+    const players = ['borksen', 'gelato', 'morena-prudo', 'orarge', 'voconte', 'yokotani']
     expect(promoted.sort()).toEqual([
+      ...players.map((id) => '409.0/' + id),
+      ...players.map((id) => '410.0/' + id),
       '414.2/bharate',
       '414.2/prince-luzurus',
       '414.2/rice',
@@ -203,15 +263,13 @@ describe('voyage positions by physical body', () => {
     original.set('yushohi', saved)
     const report = byRef.get('414.1')!.moment.time!
     report.earliest -= 1 / 60
-    original
-      .get('balsamilco-might')!
-      .push({
-        eventId: byRef.get('413.4')!.moment.eventId,
-        sourceId: 'departure',
-        revealedAtChapter: 413,
-        kind: 'break',
-        locationId: null,
-      })
+    original.get('balsamilco-might')!.push({
+      eventId: byRef.get('413.4')!.moment.eventId,
+      sourceId: 'departure',
+      revealedAtChapter: 413,
+      kind: 'break',
+      locationId: null,
+    })
     applyMovements({ index: original, byRef, timeline })
     expect(status('rice', '414.2')).toBe('POSSIBLE')
     expect(status('balsamilco-might', '415.0')).toBe('POSSIBLE')
@@ -224,8 +282,9 @@ describe('voyage positions by physical body', () => {
     })
   })
   it('withholds the outcome of the fight until the second observation is available', () => {
-    expect(snapshot(414)('ridge', '414.2').status).toBe('POSSIBLE')
-    expect(snapshot(415)('ridge', '414.2').status).toBe('PROBABLE')
+    expect(snapshot(414)('ridge', '414.2').status).toBe('CONFIRMED')
+    expect(snapshot(414)('ridge', '414.3').status).toBe('POSSIBLE')
+    expect(snapshot(415)('ridge', '414.3').status).toBe('PROBABLE')
   })
   it('keeps the corridor apart from the two suites in 373', () => {
     const at = snapshot(373)
@@ -240,7 +299,7 @@ describe('voyage positions by physical body', () => {
     ])
     expect(at('musse', '373.2').locationId).toBeNull()
   })
-  it('dates the alarm, not the arrival, and never brings Kacho’s body back', () => {
+  it('dates the alarm, not the arrival, and keeps Kacho off the ship during the escape', () => {
     const at = snapshot(420)
     expect(at('prince-fugetsu', '374.2').locationId).toContain('1011')
     expect(at('prince-fugetsu', 'scene:374.3').locationId).toContain('1010')

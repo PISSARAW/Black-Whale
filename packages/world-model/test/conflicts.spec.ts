@@ -43,6 +43,17 @@ describe('resolveObservations for one body', () => {
     expect(resolveObservations([hint, { ...a, kind: 'hint' }])[0]?.kind).toBe('conflict')
   })
 
+  it('uses archived positions only when no current evidence is available', () => {
+    const history = { ...a, kind: 'history' as const }
+    expect(resolveObservations([history])[0]?.kind).toBe('history')
+    for (const kind of ['hint', 'deduction', 'sighting'] as const)
+      expect(resolveObservations([history, { ...b, kind }])[0]).toMatchObject({
+        kind,
+        locationId: 'room-b',
+        sourceIds: ['panel-b'],
+      })
+  })
+
   it('retains a break even beside a sighting and preserves an existing conflict', () => {
     const stop = { ...b, kind: 'break' as const, locationId: null }
     expect(resolveObservations([a, stop])).toEqual([{ ...stop, sourceIds: ['panel-b'] }])

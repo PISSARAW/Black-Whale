@@ -19,7 +19,7 @@ export const CHAPTER_420: ChapterScenes = {
       ],
     },
     {
-      event: 'Hisoka kills the patrols while Tserriednich escapes the predicted death',
+      event: 'Tserriednich evades the death he foresees against Hisoka',
       location: 'tier-1-vip-casino',
       participants: [
         ['prince-tserriednich', 'ACTIVE'],

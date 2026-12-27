@@ -118,7 +118,7 @@ export function nextChapters(rows, edges) {
     'Le tir d’ouverture reprend celui du chapitre 416. Les ordres et les gestes qui suivent sont postérieurs à ce tir unique.',
     'La présence conjointe de Tubeppa et Tyson nécessite leurs deux trajets et le retour de Benjamin. La plus tardive des trois arrivées commande la rencontre.',
     'Les soldats de la 1009 attendaient déjà devant la porte à 14 h 10. Seuls l’accès et la recherche restent à compter après le signal.',
-    'Le réveil et la conversation dans la salle à manger suivent la découverte en 1009. Le texte ne donne pas le numéro de cette salle.',
+    'Le réveil et la conversation dans la salle à manger suivent la découverte en 1009. Hunterpedia, ch. 417, rattache cette salle à la 1001. La sortie des deux hommes précède l’entretien avec les princes.',
     'Le passage de Zhang Lei précède la déclaration. Le rapport le racontant vient après. Sa formulation rappelle le chapitre 410, mais les ordres aux escadrons divergent.',
     'Benjamin envisage la procédure de succession. Les conditions juridiques qu’il énumère concernent l’avenir et ne mesurent pas la durée de son déplacement.',
   ])

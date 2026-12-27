@@ -1,3 +1,5 @@
+import { deckNote } from './deckReview'
+import { shipMoments } from './shipMoments'
 import { synchronizedPositions } from './synchronizedPositions'
 import { characterStates } from './stateProjection'
 import {
@@ -16,6 +18,7 @@ import { readDataFile } from './data-files'
 import { type PositionCatalogue, type RouteRecord, type SceneChapter } from './worldObservations'
 
 interface ReaderView {
+  moment?: string | null
   allowedEvents?: ReadonlySet<string>
   selected: TimelineEvent
   maxChapter: number
@@ -54,7 +57,7 @@ export function projectPositions(
 }
 
 function projectSnapshot(
-  { timeline, index: observations }: ReturnType<typeof synchronizedPositions>,
+  { timeline, index: observations, deckNotes, deckEvent }: ReturnType<typeof synchronizedPositions>,
   world: SpoilerFilteredWorld,
   view: ReaderView,
 ) {
@@ -66,7 +69,11 @@ function projectSnapshot(
     const result = positionAt(timeline, observations.get(slug) ?? [])
     const locationId = locations.get(result.locationId ?? '') ?? null
     if (result.locationId && !locationId) continue
+    const review = timeline.target.eventId === deckEvent ? deckNotes.get(slug) : undefined
     rows.push({
+      ...(review
+        ? { review: deckNote(review), references: review.refs.split(' ').filter(Boolean) }
+        : {}),
       bodyId,
       locationId,
       status: result.status,
@@ -77,10 +84,29 @@ function projectSnapshot(
   return rows
 }
 
+function selectedTimes(sync: ReturnType<typeof synchronizedPositions>) {
+  const id = sync.timeline.target.eventId
+  // A before/after phase can have its own time and must not inherit the entire scene.
+  if (id.startsWith('phase:')) return []
+  return (sync.frames.get(id)?.scenes ?? []).flatMap((scene) => {
+    const times = sync.sceneTimes.get(scene.id)
+    return times ? [times] : []
+  })
+}
+
 export async function readerReconstruction(world: SpoilerFilteredWorld, view: ReaderView) {
   const events = await readDataFile<WorldTimeEvent[]>('events/events.json')
   const timeline = clockFor(events, view)
-  if (!timeline) return { characterStates: [], worldPositions: [], routeWindows: {}, nenNotes: [] }
+  if (!timeline)
+    return {
+      shipMoments: [],
+      sceneTimes: [],
+      selectedMoment: null,
+      characterStates: [],
+      worldPositions: [],
+      routeWindows: {},
+      nenNotes: [],
+    }
   const [chapters, characters, abilities] = await Promise.all([
     readDataFile<SceneChapter[]>('chapters/chapters.json'),
     readDataFile<RouteRecord[]>('characters/characters.json'),
@@ -89,15 +115,27 @@ export async function readerReconstruction(world: SpoilerFilteredWorld, view: Re
   const transits = nenTransits({ abilities, chapters }, view.maxChapter)
   const data = { events, chapters, characters, transits }
   const sync = synchronizedPositions(data, timeline)
+  const moments = shipMoments(sync, view.allowedEvents)
+  const selectedMoment = moments.find(
+    (m) => m.step?.id === view.moment && m.anchor === timeline.target.eventId,
+  )?.step
+  if (selectedMoment) sync.timeline.target = sync.frames.get(selectedMoment.id)!.moment
   const visible = new Map(world.characters.map((c) => [c.slug, c.canonicalName]))
   const nenNotes = transits.flatMap((t) => {
     const name = visible.get(t.characterId)
-    return name && t.eventId === timeline.target.eventId
+    return name && t.eventId === sync.timeline.target.eventId
       ? [{ name, abilityId: t.abilityId, status: t.status, chapter: t.chapter, kind: t.kind }]
       : []
   })
   return {
-    characterStates: await characterStates(events, timeline, visible),
+    shipMoments: moments,
+    sceneTimes: selectedTimes(sync),
+    selectedMoment: selectedMoment?.id ?? null,
+    characterStates: await characterStates(
+      events,
+      selectedMoment ? sync.timeline : timeline,
+      visible,
+    ),
     worldPositions: projectSnapshot(sync, world, view),
     routeWindows: Object.fromEntries(
       [...travelWindows(sync.timeline)].filter(

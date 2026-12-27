@@ -132,7 +132,8 @@
       Reconstitution en ordre du voyage, révélations incluses jusqu’au chapitre 420. Les numéros
       indiquent le chapitre et la scène, à partir de zéro. Les étapes « avant » et « après »
       précisent l’ordre des actions. Les horaires simulés sont indicatifs et ne servent jamais à
-      établir une présence.
+      établir une présence. Le mode simulation filtre les scènes selon leur créneau hypothétique.
+      Les lieux et les niveaux de certitude restent ceux de référence.
     </p>
   </header>
   <main>
@@ -150,6 +151,12 @@
           <option value="">Tous</option>
         </select></label
       >
+      <label
+        >Horaires<select id="clock">
+          <option value="reference">Référence</option>
+          <option value="simulation">Simulations uniquement</option>
+        </select></label
+      >
       <label>Heure de bord<input type="time" id="minute" /></label>
       <label
         >Preuves<select id="status">
@@ -165,6 +172,7 @@
       <label
         >Vérification<select id="review">
           <option value="">Toutes les lignes</option>
+          <option value="deck">Sortie sur le pont · 420.3</option>
           <option value="movement">89 positions recoupées</option>
           <option value="announcement">6 cas liés à la proclamation</option>
           <option value="all">119 hypothèses initiales</option>
@@ -175,8 +183,8 @@
       <button id="reset">Réinitialiser</button>
     </nav>
     <p id="caution" hidden>
-      Le filtre affiche les scènes compatibles avec cet horaire. Une présence attestée dans une
-      scène à horaire incertain reste à confirmer pour la minute choisie.
+      Le filtre par minute exclut les horaires ouverts et les journées sans heure précise. Une
+      présence attestée dans une scène à horaire incertain reste à confirmer pour la minute choisie.
     </p>
     <details>
       <summary>Comment lire les résultats</summary>
@@ -189,7 +197,9 @@
       <p>
         Une position déduite repose sur des indices de lieu ou sur deux observations proches au même
         endroit. Une position supposée repose sur un indice incertain ou prolonge une observation
-        isolée. Le maintien est limité à cinq minutes. Le dernier lieu connu reste historique.
+        isolée. Le maintien automatique est limité à cinq minutes. Les hypothèses de la scène 420.3
+        sont examinées individuellement et ne se prolongent pas au-delà de cette scène. Le dernier
+        lieu connu reste historique.
       </p>
       <p>
         Un changement montré correspond à un déplacement décrit. Un changement déduit relie deux
@@ -249,6 +259,7 @@
       const start = minute ? Number(minute.slice(0, 2)) * 3600 + Number(minute.slice(3)) * 60 : 0
       const selected = new Set()
       for (const [key, [lo, hi]] of Object.entries(windows)) {
+        if (minute && (hi === null || hi - lo >= 86399)) continue
         for (let i = day || 1; i <= (day || days); i++) {
           const from = (i - 1) * 86400 + start
           if (lo < from + (minute ? 60 : 86400) && (hi === null || hi >= from)) selected.add(key)
@@ -263,15 +274,18 @@
         c = $('chapter').value,
         s = $('status').value,
         d = $('change').value
+      const simulated = $('clock').value === 'simulation'
       const matches = compatible(Number($('day').value), $('minute').value)
-      $('caution').hidden = !$('minute').value
+      $('caution').hidden = !simulated && !$('minute').value
       results = rows.filter(
         (r) =>
           (!$('review').value ||
+            ($('review').value === 'deck' && r[1] === '420.3') ||
             ($('review').value === 'all'
               ? !!r[10]
               : r[10] === $('review').value || r[11] === $('review').value)) &&
-          (!matches || matches.has(r[2])) &&
+          (!simulated || r[9]) &&
+          (!matches || matches.has(simulated ? r[9] : r[2])) &&
           (!c || r[0] === c) &&
           (!d || r[6] === d) &&
           (!s ||
@@ -279,8 +293,10 @@
               ? ['Attestée', 'Déduite', 'Supposée', 'En transit', 'Contradiction'].includes(r[4]) &&
                 !r[1].startsWith('Carte ·')
               : s === r[4])) &&
-          (!q || norm((names[r[3]] || '') + ' ' + r[3]).includes(q)),
+          (!q ||
+            norm((names[r[3]] || '') + ' ' + r[3] + (r[3] === 'piyon' ? ' Pyon' : '')).includes(q)),
       )
+      if (simulated) results.sort((a, b) => windows[a[9]][0] - windows[b[9]][0])
       start = 0
       render()
     }
@@ -290,14 +306,16 @@
       for (const r of results.slice(start, start + 100)) {
         const tr = body.insertRow()
         for (const [text, sub] of [
-          [r[1], [r[2], r[9]].filter(Boolean).join(' · ')],
+          [r[1], r[9] ? 'Référence · ' + r[2] + ' / Simulation · ' + r[9] : r[2]],
           [names[r[3]] || r[3]],
           [r[5]],
           [
             r[4],
-            $('minute').value && windows[r[2]]?.[0] !== windows[r[2]]?.[1]
-              ? 'Heure non confirmée'
-              : '',
+            $('clock').value === 'simulation'
+              ? 'Horaire hypothétique'
+              : $('minute').value && windows[r[2]]?.[0] !== windows[r[2]]?.[1]
+                ? 'Heure non confirmée'
+                : '',
           ],
           [r[6]],
           [

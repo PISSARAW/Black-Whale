@@ -434,12 +434,12 @@ const pages = {
       ['Lynch et Zakuro rejoignent le client', 0, 4.0, 12.0],
       ['Demande de discuter', 9, 0, 1],
       ['Réponse du client', 26, 0, 1],
-      ['Lynch esquive', 0, 0.5, 2.0],
-      ['Coup et recul du client', 0, 0.5, 2.0],
+      ['Bille attaque Zakuro par-derrière', 0, 0.5, 2.0],
+      ['Perigord frappe Lynch', 0, 0.5, 2.0],
       ['Réaction des témoins', 0, 1.0, 4.0],
       ['Zakuro interpelle Lynch', 17, 0, 1],
       ['Fil de sang et traction', 0, 1.0, 3.0],
-      ['Chute du client', 0, 1.0, 3.0],
+      ['Zakuro projette Bille au sol', 0, 1.0, 3.0],
       ['Réaction de Zakuro', 13, 0, 1],
       ['Lynch reprend l’interrogatoire', 14, 0, 1],
       ['Nouveau coup', 0, 0.5, 2.0],
@@ -458,12 +458,12 @@ const pages = {
       ['Coupe vers Lynch, durée inconnue', 0, 0.0, 0.0],
       ['Reprise du dialogue face aux soldats', 28, 0, 1],
       ['Discussion du paiement', 52, 0, 1],
-      ['Présentation des menottes', 26, 0, 1],
+      ['Armes des deux soldats', 26, 0, 1],
       ['Négociation', 58, 0, 1],
       ['Réponse de Hinrigh', 41, 0, 1],
-      ['Serpents autour des poignets', 0, 1.0, 3.0],
-      ['Tirs et morsures', 0, 0.5, 3.0],
-      ['Ordre de départ', 12, 0, 1],
+      ['Les canons deviennent des serpents', 0, 1.0, 3.0],
+      ['Les armes retournées tirent sur les soldats', 0, 0.5, 3.0],
+      ['Réaction de Hinrigh après les tirs', 12, 0, 1],
     ],
   ],
   '391.0': [
@@ -999,7 +999,7 @@ const pages = {
       ['174 · bris de la lame', 0, 0.3, 1],
       ['175 · observation du transfert, pensée simultanée', 0, 0, 2],
       ['175 · reproche et réponse', 21, 0, 1],
-      ['176 · seconde attaque et transfert vers un objet', 17, 1, 3],
+      ['176 · deuxième couteau arrêté par Orarge avec sa revue', 17, 1, 3],
       ['177 · constats et discussion à la table', 58, 0, 1],
       ['177 · Yokotani se lève et intervient', 53, 1, 4],
       ['178 · présentation et demande de départ', 52, 0, 1],
@@ -1848,7 +1848,7 @@ const pages = {
   370.2: [
     'Tome 35 · p. 205–207 · après la ponction',
     [
-      ['205 · Loberry tire', 0, 0.5, 2],
+      ['205 · Sakata tire sur les serpents', 0, 0.5, 2],
       ['206 · le groupe regarde le corps', 0, 0.5, 2],
       ['206 · disparition et vérification', 8, 1, 4],
       ['206 · constat du témoin', 9, 0, 1],
@@ -2167,14 +2167,28 @@ const pages = {
     ],
   ],
 }
+function readingTime(words, min, max) {
+  return [Math.max(words / 3, min), Math.max(words / 2, max)]
+}
+
+// Keep intra-scene constraints on the same reading model as the full scene.
+export function panelDuration(id, first, end) {
+  let lo = 0, hi = 0
+  for (const [, words, min, max] of pages[id][1].slice(first, end)) {
+    const [a, b] = readingTime(words, min, max)
+    lo += a
+    hi += b
+  }
+  return [Math.floor(lo), Math.ceil(hi)]
+}
+
 export function attachTiming(rows) {
   for (const [id, [source, panels]] of Object.entries(pages)) {
     let lo = 0,
       hi = 0
     const offsets = []
     const lines = panels.map(([name, words, min, max]) => {
-      const a = Math.max(words / 3, min),
-        b = Math.max(words / 2, max)
+      const [a, b] = readingTime(words, min, max)
       offsets.push([lo, hi, a, b])
       lo += a
       hi += b

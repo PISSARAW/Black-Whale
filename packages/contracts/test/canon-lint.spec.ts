@@ -367,7 +367,7 @@ describe('what the schemas are allowed to drop', () => {
   it('keeps the fields the voyage clock reads', () => {
     const ranged = catalogue!.events.find((event) => event.occurredAt?.hours !== undefined)
     expect(ranged?.occurredAt).toBeDefined()
-    const woody = catalogue!.events.find((event) => event.title === 'Woody is found dead')
+    const woody = catalogue!.events.find((event) => event.id === 'ch-359-woody-is-found-dead')
     expect(woody?.occurredAt).toMatchObject({ hours: 0.25, hoursUntil: 0.5 })
   })
 })

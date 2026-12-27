@@ -8,34 +8,34 @@
     {
       "id": "q1",
       "question": {
-        "fr": "Qui interroge les suspects pendant que Hinrigh couvre les restaurants ?",
-        "en": "Who questions suspects while Hinrigh covers the food court?"
+        "fr": "Qui interroge Perigord pendant que Zakuro maîtrise Bille ?",
+        "en": "Who questions Perigord while Zakuro subdues Bille?"
       },
       "query": {
-        "fr": "Hinrigh interrogatoire restaurants",
-        "en": "Hinrigh food court questioning"
+        "fr": "Perigord interrogatoire restaurant",
+        "en": "Perigord food court questioning"
       },
       "sources": [
         {
           "chapter": 390,
-          "scene": "Rinchi questions suspects while Zakuro and Hinrigh cover the food court"
+          "scene": "Lynch questions Perigord while Zakuro subdues Bille at the food court"
         }
       ]
     },
     {
       "id": "q2",
       "question": {
-        "fr": "En quoi Hinrigh transforme-t-il les menottes ?",
-        "en": "What does Hinrigh turn the restraints into?"
+        "fr": "Que deviennent les canons des armes touchées par Hinrigh ?",
+        "en": "What does Hinrigh turn the soldiers’ gun barrels into?"
       },
       "query": {
-        "fr": "Hinrigh transformation menottes",
-        "en": "Hinrigh handcuff transformation"
+        "fr": "Hinrigh transformation armes soldats",
+        "en": "Hinrigh soldiers gun transformation"
       },
       "sources": [
         {
           "chapter": 390,
-          "scene": "Heil-Ly attackers open fire and Hinrigh converts restraints into snakes"
+          "scene": "Hinrigh touches the soldiers’ guns and turns their barrels into snakes"
         }
       ]
     },

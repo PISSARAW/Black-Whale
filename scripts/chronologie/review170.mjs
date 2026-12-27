@@ -1069,6 +1069,9 @@ export function review170(rows, previous) {
   link('402.0', 'butch', 0, 1800)
   link('404.1', 'butch', 0)
   link('395.0', '398.0', 140)
+  // Tome 38, pp. 164–172. The wall test and surveillance discussion
+  // precede opening the last door. Do not invent a minimum walking time.
+  link('398.3', '399.0', 0)
   point('signal', 12, 'Phinks et Feitan consultent le détecteur')
   link('signal', '400.0', 40, 61)
   link('entry', 'signal', 0)

@@ -1,6 +1,6 @@
 import { edges43 } from './review43.mjs'
 import { replayEdges } from './replay61.mjs'
-import './build.mjs'
+import './check-concordance.mjs'
 import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import assert from 'node:assert/strict'
@@ -36,7 +36,7 @@ function find(day, minute, query = '', tier = '', precision = '') {
   context.draw()
   return elements.results.children.map((a) => a.children[1].children[1].textContent)
 }
-assert.equal(find('', '').length, 255)
+assert.equal(find('', '').length, 256)
 assert(find('3', '01:27', 'Fugetsu', '1', '59').includes('Ch. 374.2'))
 assert(!find('3', '01:27').includes('Ch. 374.0'))
 assert(!find('8', '20:00').includes('Ch. 382.4'))
@@ -56,11 +56,11 @@ assert.equal(rows.get('a').lo, 30)
 assert.equal(rows.get('a').hi, 50)
 assert.throws(() => propagate(rows, [['b', 'a', 1]]), /impossible/)
 console.log('Filtres, propagation et contradictions vérifiés.')
-assert.equal(find('', '', '', '', 'wide').length, 155)
+assert.equal(find('', '', '', '', 'wide').length, 156)
 assert.equal(find('', '', '', '', 'reading').length, 138)
 assert.equal(find('', '', '', '', 'model').length, 167)
 elements.simulate.checked = true
-assert.equal(find('', '', '', '', 'wide').length, 12)
+assert.equal(find('', '', '', '', 'wide').length, 13)
 assert(find('3', '01:28', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 assert(!find('2', '09:40', '', '', 'model').includes('Ch. 370.1'))
@@ -69,6 +69,25 @@ assert(find('3', '01:34', 'Fugetsu').includes('Ch. 374.3'))
 console.log('Simulations vérifiées, référence préservée.')
 const catalogue = runInNewContext('data', context)
 const scene = (id) => catalogue.find((r) => r.id === id)
+const positionFeed = JSON.parse(readFileSync(new URL('../../apps/web/src/lib/server/positionClock.json', import.meta.url), 'utf8'))
+assert.equal(positionFeed.length, catalogue.length)
+for (const row of positionFeed) {
+  const source = scene(row.id)
+  assert.deepEqual([row.day, row.lo, row.hi], [source.day, source.lo, source.hi], row.id)
+  assert.deepEqual(
+    row.model && [row.model.day ?? row.day, row.model.lo, row.model.hi],
+    source.model && [source.model.day ?? source.day, source.model.lo, source.model.hi],
+    row.id,
+  )
+}
+for (const simulated of [false, true]) {
+  elements.simulate.checked = simulated
+  const refs = ['Ch. 377.0', 'Ch. 377.1', 'Ch. 377.2']
+  const active = find(simulated ? '4' : '3', simulated ? '09:30' : '')
+  const other = find(simulated ? '3' : '4', '')
+  for (const ref of refs) assert(active.includes(ref) && !other.includes(ref), ref)
+}
+elements.simulate.checked = false
 assert.equal(scene('370.2').model.lo - scene('370.1').model.lo, 11)
 assert.equal(scene('370.2').model.hi - scene('370.1').model.hi, 11)
 assert.equal(scene('370.2').hi, 9 * 3600 + 45 * 60)
@@ -1149,3 +1168,25 @@ assert(relative170.includes('16:01:32 – 16:05 · Camilla tire sur Benjamin'))
 elements.time170.value='16:00:15'
 elements.time170.oninput()
 assert(elements.project170.children.some(c=>c.textContent.includes('16:01:47 – 16:05:15')))
+
+// Independently replay each assignment against the complete timing graph.
+const cuts = JSON.parse(readFileSync(new URL('../../apps/web/src/lib/server/deckCuts.json', import.meta.url)))
+assert.deepEqual(cuts.ids, ['410.0', '410.1', '415.8', '415.10', '417.1', '417.4'])
+assert.equal(cuts.cases.length, 22)
+for (let mask = 0; mask < 2 ** cuts.ids.length; mask++) {
+  const rows = new Map(graph170.clocks.map(([id,day,lo,hi])=>[id,{day,lo,hi,why:''}]))
+  const done = cuts.ids.filter((_, i) => mask & (1 << i))
+  const pending = cuts.ids.filter(id => !done.includes(id))
+  const match = cuts.cases.find(c => c.done.join() === done.join())
+  const bounds = [...done.map(id=>[id,'420.3',0]), ...pending.map(id=>['420.3',id,1])]
+  const simulate = () => propagate(rows, [...graph170.edges.map(([a,b,min,max])=>[a,b,min,max??Infinity]), ...bounds])
+  if (!match) {
+    assert.throws(simulate, /Intervalle impossible|Cycle temporel incompatible/)
+    continue
+  }
+  simulate()
+  assert.deepEqual(match.pending,pending)
+  const {lo,hi} = rows.get('420.3')
+  assert.deepEqual([match.lo,match.hi],[lo,hi],done.join())
+}
+console.log('64 combinaisons vérifiées, 22 compatibles avec la sortie sur le pont.')

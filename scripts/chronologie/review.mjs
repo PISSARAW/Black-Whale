@@ -575,8 +575,7 @@ export function review(rows) {
     'Si le transfert est instantané à une seconde près, Tassi apparaît derrière une autre porte. Bille frappe après le regard et la question. Aucun trajet par escalier.',
     'Chapter_394',
   )
-  get('394.1').people = ['tassi', 'bille', 'matvere']
-  get('394.1').place = 'Tier 2 supposé · arrivée devant la porte → salle de traitement'
+  get('394.1').place = 'Repaire · arrivée devant la porte → corps transporté dans la laverie'
   relative(
     '400.1',
     '400.1',
@@ -826,7 +825,7 @@ export function review(rows) {
     '413.5',
     0,
     359,
-    'Kanjidol est déjà surpris par Ridge à 14 h 10. Maîtrise dans les cinq minutes après l’annonce si la confrontation se poursuit sans interruption.',
+    'Ridge rejoint la salle de repos après le rapport de Rice. La fenêtre concerne son témoignage après la proclamation, une fois Kanjidol maîtrisé.',
     'Chapter_415',
   )
   step(
@@ -858,10 +857,10 @@ export function review(rows) {
     '417.2',
     60,
     1200,
-    'Si le transport du corps occupé et le rassemblement avec Coventoba prennent 1 à 20 min. La salle à manger n’est pas identifiée. Cette hypothèse exige que Coventoba ait déjà quitté la 1003.',
+    'Si le transport du corps occupé et le rassemblement avec Coventoba prennent 1 à 20 min. Hunterpedia situe la salle à manger dans la 1001. Cette hypothèse exige que Coventoba ait déjà quitté la 1003.',
     'Chapter_417',
   )
-  get('417.3').place = 'Salle à manger de détention · pièce et niveau à confirmer'
+  get('417.3').place = 'Niveau 1 · salle à manger de la 1001'
   step(
     '417.4',
     '417.2',
@@ -1074,11 +1073,10 @@ export function review(rows) {
   get('392.1').title = 'Lynch tente de frapper Bonolenov déguisé en Hisoka. Il la neutralise.'
   get('398.0').people.push('phinks-magcub', 'feitan-portor', 'keni-wang')
   get('398.2').place = 'Tier 2 supposé · pièce aux sept portes'
-  get('406.1').people.push('zakuro-custard')
   get('406.2').place = 'Tier 3 - place de l’escalier central'
   get('406.3').place = get('406.2').place
   get('418.3').people = ['prince-tserriednich']
-  get('417.4').place = 'Tier 1 · résidence d’Onior → passage vers le niveau 2 évoqué'
+  get('417.4').place = 'Rapport · trajet antérieur vers le niveau 2, lieu de transmission inconnu'
   get('386.5').people = [...ben, 'prince-luzurus', 'basho']
   get('405.2').tier = '3'
   get('375.1').basis = 'Borne indicative'

@@ -116,9 +116,9 @@
     "eventTitle": "Yushohi and Chiyamasi prepare to breach room 1009",
     "abilityId": "stand-by-me",
     "userId": "yushohi",
-    "status": "ACTIVATED",
+    "status": "EXPLAINED",
     "occursOnBlackWhale": true,
-    "note": "Yushohi lends Stand By Me to Chiyamasi; the borrowed effect itself remains unrevealed."
+    "note": "Yushohi considers the limits of Stand By Me. Chiyamasi activates Muteking by touching Yushohi outside room 1009."
   },
   {
     "id": "ch415-parallel-future-maintained",

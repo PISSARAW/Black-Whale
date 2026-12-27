@@ -79,8 +79,8 @@
     {
       "id": "q5",
       "question": {
-        "fr": "Que devient Salé-Salé pendant le banquet ?",
-        "en": "What happens to Salé-Salé during the banquet?"
+        "fr": "Quel événement est daté de 20 h au chapitre 382 ?",
+        "en": "Which event is timed at 20:00 in chapter 382?"
       },
       "query": {
         "fr": "Salé-Salé banquet décès",
@@ -93,7 +93,7 @@
         },
         {
           "chapter": 382,
-          "scene": "Yushohi's Stand By Me kills Salé-salé in bed while the banquet proceeds"
+          "scene": "Salé-salé dies in his bed in room 1008"
         }
       ]
     },

@@ -95,6 +95,7 @@ export async function endOriginalOccupancy({
       bodyId: character.originalBody.id,
       consciousnessId: character.originalConsciousness.id,
       occupancyType: 'ORIGINAL',
+      certainty: 'CONFIRMED',
     },
     orderBy: { id: 'asc' },
     select: { id: true },
@@ -106,7 +107,8 @@ export async function endOriginalOccupancy({
 export interface OccupancyWrite {
   id: string
   bodyId: string
-  consciousnessId: string
+  consciousnessId: string | null
+  untilEventId?: string | null
   fromEventId: string
   occupancyType?: OccupancyType
   certainty?: Certainty
@@ -114,12 +116,18 @@ export interface OccupancyWrite {
 
 export async function upsertOccupancy(
   prisma: PrismaClient,
-  { id, occupancyType = 'TRANSFERRED', certainty = 'CONFIRMED', ...rest }: OccupancyWrite,
+  {
+    id,
+    untilEventId = null,
+    occupancyType = 'TRANSFERRED',
+    certainty = 'CONFIRMED',
+    ...rest
+  }: OccupancyWrite,
 ): Promise<void> {
-  const shape = { ...rest, occupancyType, certainty }
+  const shape = { ...rest, occupancyType, certainty, untilEventId }
   await prisma.bodyOccupancy.upsert({
     where: { id },
-    update: { ...shape, untilEventId: null },
+    update: shape,
     create: { id, ...shape },
   })
 }
@@ -131,12 +139,17 @@ export interface StateWrite {
 
 export async function upsertConsciousnessState(
   prisma: PrismaClient,
-  write: StateWrite & { consciousnessId: string; state: ConsciousnessStateType },
+  write: StateWrite & {
+    consciousnessId: string
+    state: ConsciousnessStateType
+    untilEventId?: string | null
+  },
 ): Promise<void> {
-  const { id, ...shape } = write
+  const { id, untilEventId = null, ...rest } = write
+  const shape = { ...rest, untilEventId }
   await prisma.consciousnessState.upsert({
     where: { id },
-    update: { ...shape, untilEventId: null },
+    update: shape,
     create: { id, ...shape },
   })
 }

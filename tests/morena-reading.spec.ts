@@ -18,7 +18,9 @@ test('uses the selected French chapter and keeps future facts out of the respons
   await expect(
     page.getByRole('link', { name: 'Jouer au Jeu de Morena', exact: true }),
   ).toBeVisible()
-  await expect(page.getByRole('heading', { name: '410 Borksen choisit « Oui »' })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: '410 Borksen, sous manipulation, répond « Oui »' }),
+  ).toBeVisible()
   await page.getByRole('link', { name: 'Voir l’intrigue dans la chronologie' }).click()
   await expect(page.getByRole('heading', { name: 'Morena et Borksen' })).toBeVisible()
   await expect(page.locator('[id^="chapter-"]')).toHaveCount(4)
@@ -49,7 +51,9 @@ test('applies the cookie limit to direct SSR requests and navigation data', asyn
   await page.goto(pilot)
   await expect(page.getByRole('combobox', { name: 'Dernier chapitre lu' })).toHaveValue('407')
   await expect(page.getByRole('heading', { name: '407 La proposition' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: /Borksen choisit/ })).toHaveCount(0)
+  await expect(
+    page.getByRole('heading', { name: /Borksen, sous manipulation, répond/ }),
+  ).toHaveCount(0)
 })
 
 test('shows deductions before the resolution in English', async ({ page }) => {

@@ -165,12 +165,12 @@
     {
       "event": "ch-399-hinrigh-and-nobunaga-enter-the-heil-ly-hideout",
       "title": {
-        "en": "Hinrigh and Nobunaga infiltrate the base",
-        "fr": "Hinrigh et Nobunaga infiltrent la base"
+        "en": "Hinrigh hides the transmitter",
+        "fr": "Hinrigh cache l’émetteur"
       },
       "recap": {
-        "en": "Hinrigh and Nobunaga enter the hideout together. They confront its defenders before Yokotani expels them with his ability.",
-        "fr": "Hinrigh et Nobunaga pénètrent ensemble dans la planque. Ils affrontent ses défenseurs avant que Yokotani ne les expulse grâce à sa capacité."
+        "en": "After Yokotani’s guards expel Nobunaga, Hinrigh hides the transmitter and returns to room 3101.",
+        "fr": "Une fois Nobunaga expulsé par les gardes de Yokotani, Hinrigh cache l’émetteur et regagne la chambre 3101."
       },
       "relation": {
         "from": "mafia-xiyu",
@@ -207,12 +207,12 @@
     {
       "event": "ch-405-dogman-abducts-borksen",
       "title": {
-        "en": "Dogman abducts Borksen",
-        "fr": "Dogman enlève Borksen"
+        "en": "Dogman and Sodom plan their search",
+        "fr": "Dogman et Sodom préparent leur recherche"
       },
       "recap": {
-        "en": "Dogman uses Halkenburg’s funeral procession as cover to identify and abduct the Specialist Morena is looking for.",
-        "fr": "Dogman profite du cortège funèbre de Halkenburg pour identifier et enlever la Spécialiste que recherche Morena."
+        "en": "Dogman plans to identify a Specialist in Halkenburg’s funeral procession. Sodom will capture the target.",
+        "fr": "Dogman doit repérer une personne du type Spécialisation dans le cortège funèbre de Halkenburg. Sodom se chargera de la capturer."
       },
       "intersection": "ch-407-morena-begins-her-negotiation-game-with-borksen",
       "parallelStory": "morena-borksen"

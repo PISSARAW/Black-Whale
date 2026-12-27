@@ -727,14 +727,14 @@
 - **Sources de la pièce :**
   - Plan des ponts, chap. 349
   - Plan du bureau de la Justice ; une institution de cinq étages, schématisée à partir des pièces confirmées
-  - Chap. 400, p. 194-199 et 206 — le bureau judiciaire / salle d'interrogatoire 1010, signalé sur la porte, avec bureau formel, sièges visiteurs et bibliothèques toute hauteur sur les murs du fond et latéraux.
+  - Chap. 400, p. 194-199 et 206 — la salle d'interrogatoire du Bureau judiciaire, avec bureau formel, sièges visiteurs et bibliothèques toute hauteur sur les murs du fond et latéraux.
   - Chap. 400, p. 194-195 — le parloir : une enceinte vitrée ouverte en L, un long comptoir, deux tabourets ronds côté visiteurs, une chaise côté protégé et un poste de greffe latéral.
   - Les pièces sont dessinées, aucun passage entre elles ne l'est ; cette circulation est reconstruite.
 - **Sources du mobilier et des détails :**
   - Plan du bureau de la Justice ; une institution de cinq étages, schématisée à partir des pièces confirmées
-  - Chap. 400, p. 194-199 et 206 — le bureau utilisé pour l'interrogatoire judiciaire dans la pièce 1010 signalée.
+  - Chap. 400, p. 194-199 et 206 — le bureau utilisé pour l'interrogatoire judiciaire dans la salle d’interrogatoire.
   - Chap. 400, p. 194-199 et 206 — des bibliothèques toute hauteur, chargées de dossiers et volumes, bordent le bureau judiciaire derrière et à côté de la table.
-  - Chap. 400, p. 194-199 et 206 — la pièce 1010 signalée contient un bureau face aux chaises visiteurs et des murs de bibliothèques toute hauteur.
+  - Chap. 400, p. 194-199 et 206 — la salle d’interrogatoire contient un bureau face aux chaises visiteurs et des murs de bibliothèques toute hauteur.
   - Chap. 400, p. 194-195 — long comptoir sous la paroi vitrée principale.
   - Chap. 400, p. 194-195 — deux tabourets ronds sont placés côté visiteurs devant le comptoir vitré.
   - Chap. 400, p. 194-195 — une chaise pivotante fait face au comptoir depuis l'intérieur de l'enceinte vitrée.

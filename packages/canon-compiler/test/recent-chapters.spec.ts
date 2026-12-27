@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { loadCatalogue } from '../src/catalogue'
 import { CHAPTER_415 } from '../src/scenes/chapter-415'
 import { CHAPTER_416 } from '../src/scenes/chapter-416'
+import { CHAPTER_417 } from '../src/scenes/chapter-417'
 import { CHAPTER_418 } from '../src/scenes/chapter-418'
 import { CHAPTER_419 } from '../src/scenes/chapter-419'
 import { CHAPTER_420 } from '../src/scenes/chapter-420'
@@ -53,6 +54,20 @@ describe('the 411–420 publication batch', () => {
     })
   })
 
+  it('keeps the route reported by Chiyamasi separate from his own trajectory', () => {
+    const report = CHAPTER_417.scenes.find(({ event }) => event.startsWith("Onior's private"))
+    expect(report?.participants).toEqual([['chiyamasi', 'ACTIVE']])
+    expect(report?.moves).toBeUndefined()
+    expect(report?.location).toBeUndefined()
+    for (const id of ['onior-longbao', 'chiyamasi'])
+      expect(CHAPTER_417.retiredPresenceIds).toContain(`ch417-presence-${id}-vvip-quarters`)
+    const guard = catalogue.characters.find(({ id }) => id === 'chiyamasi')!
+    expect(planTrajectory(guard.mapTrajectory!).at(-1)).toMatchObject({
+      location: 'tier-1-royal-residential-sector-room-1009',
+      until: { chapterId: 'ch-417.3', exclusive: true },
+    })
+  })
+
   it('does not turn the predicted executions into real deaths', () => {
     for (const declaration of declarations) {
       expect(declaration.scenes.flatMap(({ bodyStates = [] }) => bodyStates)).toEqual([])
@@ -72,4 +87,17 @@ describe('the 411–420 publication batch', () => {
       )
     }
   })
+})
+
+it('does not turn a departure or an escort assignment into a confirmed arrival', () => {
+  const evacuation = CHAPTER_415.scenes.find((s) => s.event.startsWith('Seiko evacuates'))!
+  expect(evacuation.location).toContain('room-1011')
+  expect(evacuation.participants.map(([id]) => id)).toEqual(['seiko-hui-guo-rou', 'bachaem'])
+  expect(evacuation.moves).toBeUndefined()
+  expect(CHAPTER_417.scenes.at(-1)?.moves?.map((m) => m.slug)).toEqual(['prince-benjamin'])
+  for (const id of ['coventoba', 'balsamilco-might']) {
+    const guard = catalogue.characters.find((c) => c.id === id)!
+    expect(planTrajectory(guard.mapTrajectory!).at(-1)?.location).toContain('room-1001')
+  }
+  expect(CHAPTER_418.scenes[2]?.participants.some(([id]) => id === 'danjin')).toBe(false)
 })

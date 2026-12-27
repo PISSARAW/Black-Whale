@@ -36,6 +36,8 @@ export interface NenTransit {
 
 interface ReviewedScene extends NenTransit {
   characterId: string
+  ownerId?: string
+  revealedAt?: number
   /** Older chapters have no scene ids. Require the exact catalogue entry. */
   source: { id: string } | { title: string }
 }
@@ -51,6 +53,22 @@ const worm = {
  * alone never identify a traveller. In particular Kacho remains in the pod.
  * No use of simulation permissions or category guesses as narrative proof.
  */
+// The person crossing Door need not be its owner. Wait for the explanation
+// of the network before attributing these earlier transfers to Voconte.
+function door(chapter: number, eventId: string, characterId: string): ReviewedScene {
+  return {
+    chapter,
+    eventId,
+    characterId,
+    source: { id: eventId },
+    ownerId: 'voconte',
+    revealedAt: 409,
+    abilityId: 'voconte-hideout-doors',
+    kind: 'TELEPORTATION',
+    status: 'TRAVERSED',
+  }
+}
+
 const scenes: readonly ReviewedScene[] = [
   {
     ...worm,
@@ -91,10 +109,18 @@ const scenes: readonly ReviewedScene[] = [
     source: { id: 'day8-magical-worm-return' },
     status: 'TRAVERSED',
   },
+  door(394, 'day10-tassi-heilly-transfer', 'tassi'),
+  door(398, 'day10-hinrigh-nobunaga-heilly-entry', 'hinrigh-biganduffno'),
+  door(398, 'day10-hinrigh-nobunaga-heilly-entry', 'nobunaga-hazama'),
+  door(399, 'day10-yokotani-expulsion', 'nobunaga-hazama'),
+  door(399, 'day10-yokotani-expulsion', 'hinrigh-biganduffno'),
 ]
 
 function matchesEvent(scene: ReviewedScene, query: NenTransitQuery) {
-  if (scene.characterId !== query.characterId || scene.chapter > query.revealedThroughChapter)
+  if (
+    scene.characterId !== query.characterId ||
+    (scene.revealedAt ?? scene.chapter) > query.revealedThroughChapter
+  )
     return false
   return (
     scene.eventId === query.eventId || ('id' in scene.source && scene.source.id === query.eventId)
@@ -117,7 +143,8 @@ export function nenTransitAt(catalogue: NenCatalogue, query: NenTransitQuery): N
   if (!scene || !verifiedScene(catalogue, scene)) return null
 
   const ability = catalogue.abilities.find(
-    (entry) => entry.id === scene.abilityId && entry.ownerId === query.characterId,
+    (entry) =>
+      entry.id === scene.abilityId && entry.ownerId === (scene.ownerId ?? query.characterId),
   )
   const match = /^ch-([1-9]\d*)$/.exec(ability?.firstVisibleChapterId ?? '')
   if (!match || Number(match[1]) > query.revealedThroughChapter) return null

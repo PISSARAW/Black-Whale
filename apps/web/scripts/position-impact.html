@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Black Whale · Incidence du minutage</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #16323d;
+      background: #f6f5ef;
+      font: 15px/1.5 system-ui;
+    }
+    header {
+      background: #102e39;
+      color: #fff;
+      padding: 26px 5vw;
+    }
+    header b {
+      letter-spacing: 3px;
+      color: #90dacc;
+      font-size: 12px;
+    }
+    h1 {
+      font: normal clamp(30px, 4vw, 48px) Georgia;
+      margin: 8px 0;
+    }
+    main {
+      padding: 18px 5vw;
+    }
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    select,
+    input {
+      font: inherit;
+      background: white;
+      border: 1px solid #96b0ad;
+      border-radius: 6px;
+      padding: 10px;
+      max-width: 100%;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 125px 1.1fr 1fr 1fr;
+      gap: 18px;
+      padding: 16px;
+      background: white;
+      border-bottom: 1px solid #d6dfdd;
+      overflow-wrap: anywhere;
+    }
+    p {
+      margin: 5px 0 12px;
+      max-width: 1040px;
+    }
+    small {
+      display: block;
+      color: #506874;
+      font-size: 13px;
+      margin: 6px 0;
+    }
+    strong {
+      color: #00634f;
+    }
+    details {
+      margin: 14px 0;
+    }
+    summary {
+      cursor: pointer;
+    }
+    h2 {
+      font-size: 17px;
+    }
+    em {
+      color: #874317;
+      font-style: normal;
+    }
+    a {
+      color: inherit;
+    }
+    @media (max-width: 800px) {
+      article {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+    }
+  </style>
+  <header>
+    <b>BLACK WHALE &nbsp; / &nbsp; CH. 359 – 420</b>
+    <h1>Ce que le minutage change</h1>
+    <div id="stats"></div>
+  </header>
+  <main>
+    <nav>
+      <select id="mode" aria-label="Comparaison">
+        <option>Scènes révisées</option>
+        <option>Bornes</option>
+        <option>Simulation</option>
+        <option>Toutes les scènes</option></select
+      ><input id="q" type="search" aria-label="Recherche" placeholder="Nom, chapitre ou lieu" /><a
+        href="../chronologie/index.html"
+        >Chronologie détaillée</a
+      >
+    </nav>
+    <p id="note"></p>
+    <details>
+      <summary>Méthode et limites</summary>
+      <p>
+        Le numéro de scène commence à zéro dans chaque chapitre. Un repère du world model peut
+        regrouper plusieurs scènes. Un changement de libellé peut simplement préciser le lieu. Une
+        personne citée, au téléphone ou déguisée ne prouve aucune présence commune.
+      </p>
+      <p>
+        Les deux essais conservent les observations et l’ordre du journal initial pour isoler
+        l’effet de l’horloge. Les bornes englobent les scènes reliées à chaque événement. La
+        simulation remplace les bornes par les créneaux hypothétiques lorsqu’ils existent. Le modèle
+        autorise cinq minutes de maintien. Les deux essais sont comparés séparément au journal
+        initial.
+      </p>
+      <p>
+        Le calcul écarte les appuis non reliés, les lieux reformulés, les participants retirés et
+        les inversions certaines entre les appuis comparés. Des fenêtres qui se chevauchent peuvent
+        encore inverser l’ordre réel. Un gain de confiance dans ces conditions reste à vérifier. Les
+        horaires indiquent quand la scène peut se produire et ne garantissent pas la présence
+        pendant tout l’intervalle.
+      </p>
+    </details>
+    <h2 id="count"></h2>
+    <section></section>
+  </main>
+  <script type="application/json" id="data">
+    /*DATA*/
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      { stats, report, effects } = JSON.parse($('data').textContent)
+    $('stats').textContent =
+      stats.scenes +
+      ' scènes · ' +
+      stats.liees +
+      ' reliées au journal · ' +
+      stats.lieux +
+      ' lieux reformulés · ' +
+      stats.participants +
+      ' listes de participants modifiées'
+    const norm = (s) =>
+      s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+    function add(parent, type, text) {
+      const el = document.createElement(type)
+      el.textContent = text
+      parent.append(el)
+      return el
+    }
+    function block(parent, title, ...lines) {
+      const d = add(parent, 'div', '')
+      add(d, 'strong', title)
+      for (const l of lines) if (l) add(d, 'small', l)
+    }
+    function scene(el, r) {
+      block(el, 'Scène ' + r[0], r[1])
+      block(el, r[2], r[8], r[9] && 'Ajouts · ' + r[9], r[10] && 'Retraits · ' + r[10])
+      block(el, r[7], r[6] !== r[7] ? 'Avant · ' + r[6] : '', r[11])
+      block(el, r[4], 'Journal · ' + r[3], r[5] !== '—' ? 'Simulation · ' + r[5] : '')
+    }
+    function effect(el, r) {
+      block(el, 'Repère ' + r[1], r[0])
+      block(el, r[2], r[3].replace('tier-1-royal-residential-sector-room-', 'Chambre '))
+      block(el, r[4] + ' → ' + r[5], 'Scènes utilisées · ' + r[8])
+      block(el, r[7], 'Journal · ' + r[6])
+    }
+    function render() {
+      const mode = $('mode').value,
+        q = norm($('q').value),
+        test = ['Bornes', 'Simulation'].includes(mode)
+      const list = (
+        test
+          ? effects.filter((r) => r[0] === mode)
+          : report.filter((r) => mode === 'Toutes les scènes' || /Lieu|Participants/.test(r[1]))
+      ).filter((r) => norm(r.join(' ')).includes(q))
+      $('note').textContent = test
+        ? 'Test de sensibilité à ordre et observations constants. Chaque ligne représente un personnage à un repère. Les deux essais ne s’additionnent pas.'
+        : 'Les participants et les lieux sont comparés au catalogue de départ. Le créneau simulé reste une hypothèse. Les horaires sont ceux du navire.'
+      $('count').textContent =
+        list.length +
+        (test
+          ? ' changements de statut pour ' + new Set(list.map((r) => r[2])).size + ' personnages'
+          : ' scènes')
+      const section = document.querySelector('section')
+      section.replaceChildren()
+      for (const r of list) (test ? effect : scene)(add(section, 'article', ''), r)
+    }
+    $('mode').onchange = render
+    $('q').oninput = render
+    render()
+  </script>
+</html>

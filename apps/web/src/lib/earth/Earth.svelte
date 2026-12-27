@@ -465,8 +465,24 @@
     margin-top: 14px;
   }
   @media (max-width: 800px) {
+    .earth :global(select),
+    .earth :global(input) {
+      font-size: 16px;
+      max-width: 100%;
+    }
+    .earth :global(button) {
+      min-height: 44px;
+    }
+    .earth :global(*) {
+      min-width: 0;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
+    }
+    .modes {
+      max-width: 100%;
+    }
     .body {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .stage {
       min-height: clamp(320px, 57svh, 540px);

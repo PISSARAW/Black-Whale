@@ -162,6 +162,7 @@
   }
   canvas {
     width: 100%;
+    height: 53vh;
     height: min(53svh, 600px);
     display: block;
     border-radius: 10px;
@@ -186,7 +187,8 @@
     background: #162933;
     border: 1px solid #38505c;
     padding: 10px;
-    min-width: 40px;
+    min-width: 44px;
+    min-height: 44px;
     border-radius: 8px;
     touch-action: none;
     cursor: pointer;

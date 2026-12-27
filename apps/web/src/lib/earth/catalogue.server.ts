@@ -1,3 +1,4 @@
+import { directory } from './urban/sites.server'
 import { mainlands } from '../../../../../packages/canon-compiler/src/geography/atlas/mainlands'
 import { islands } from '../../../../../packages/canon-compiler/src/geography/atlas/islands'
 import { powers } from '../../../../../packages/canon-compiler/src/geography/atlas/powers'
@@ -105,5 +106,13 @@ export function catalogue(limit: number | null, fr: boolean): Atlas {
   })
   for (const l of landmarks)
     pin(l.place, convert(l.point), { group: 'site', zoom: 5 * factor, chapter: gates[l.place]! })
-  return { fr, outer, inset: outer ? outerAtlas.inset : undefined, patches, pins, home: factor }
+  const atlas = {
+    fr,
+    outer,
+    inset: outer ? outerAtlas.inset : undefined,
+    patches,
+    pins,
+    home: factor,
+  }
+  return { ...atlas, directory: directory(atlas, cap) }
 }

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import City from './urban/City.svelte'
+  import type { Entry } from './urban/powers.server'
   import { onMount } from 'svelte'
   import type { Atlas, Pin, Pose } from './types'
   import type { LayerMode } from './nature/client'
@@ -9,6 +11,37 @@
   let canvas: HTMLCanvasElement
   let viewer: Viewer | undefined
   let chosen: Pin | null = null
+  let record: Entry | undefined
+  let opened: Entry | undefined
+  const entries = atlas.directory ?? []
+  const extras = entries.filter((e) => !atlas.pins.some((p) => p.id === e.id))
+  const entryFor = (id: string) => entries.find((e) => e.id === id)
+  const title = (id: string) => entryFor(id)?.name ?? atlas.pins.find((p) => p.id === id)?.label
+  function selectRecord(e: Entry) {
+    const pin = atlas.pins.find((p) => p.id === e.focus)
+    if (pin) choose(pin)
+    else {
+      viewer?.choose(null)
+      chosen = null
+      query = ''
+    }
+    record = e
+  }
+  const categories = fr
+    ? {
+        country: 'Pays',
+        power: 'Grande puissance',
+        member: 'État de Mitene',
+        district: 'District',
+        city: 'Ville',
+      }
+    : {
+        country: 'Country',
+        power: 'World power',
+        member: 'Mitene member',
+        district: 'District',
+        city: 'City',
+      }
   let query = ''
   let failed = false
   let unavailable = false
@@ -16,9 +49,14 @@
   $: viewer?.layers(layer)
   let pose: Pose = { x: 0.5, y: 0.5, zoom: atlas.home, flat: true }
   const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-  $: results = atlas.pins.filter((p) => fold(p.label).includes(fold(query.trim())))
+  $: needle = fold(query.trim())
+  $: results = atlas.pins.filter((p) =>
+    fold(p.label + ' ' + (entryFor(p.id)?.name ?? '')).includes(needle),
+  )
+  $: others = extras.filter((e) => fold(e.name).includes(needle))
   function choose(p: Pin) {
     chosen = p
+    record = entryFor(p.id)
     viewer?.choose(p)
     query = ''
   }
@@ -32,7 +70,10 @@
               unavailable = true
               layer = 'political'
             },
-            pick: (p) => (chosen = p),
+            pick: (p) => {
+              chosen = p
+              record = p ? entryFor(p.id) : undefined
+            },
             state: (p) => (pose = p),
           })
         if (chosen) viewer?.choose(chosen)
@@ -128,7 +169,7 @@
       {:else if failed}<span class="meter">{tr('Static map', 'Carte statique')}</span>{/if}
     </div>
     <aside>
-      <small>{tr('Place index', 'Index des lieux')} · {atlas.pins.length}</small>
+      <small>{tr('Place index', 'Index des lieux')} · {atlas.pins.length + extras.length}</small>
       <input
         type="search"
         bind:value={query}
@@ -136,7 +177,33 @@
         aria-label={tr('Find a place', 'Rechercher un lieu')}
       />
       <div aria-live="polite">
-        {#if chosen}
+        {#if record}
+          <article>
+            <small>{categories[record.kind]}</small>
+            <h2>{record.name}</h2>
+            {#if record.parent}<p>{title(record.parent)}</p>{/if}
+            {#if record.adjacent?.length}<p>
+                {tr('Borders', 'Frontières')} · {record.adjacent.map(title).join(' · ')}
+              </p>{/if}
+            {#if record.focus === record.id}
+              <p>
+                {tr('Approximate location', 'Position approximative')} · {tr('Ch.', 'Ch.')}
+                {chosen?.chapter}
+              </p>
+            {:else}
+              <p>
+                {tr('Unmapped', 'Position indéterminée')}{#if record.focus}
+                  · {tr('View centred on', 'Vue centrée sur')} {title(record.focus)}{/if}
+              </p>
+            {/if}
+            {#each entries.filter((e) => e.parent === record?.id) as child (child.id)}<button
+                on:click={() => selectRecord(child)}>{child.name} ↗</button
+              >{/each}
+            {#if record.kind === 'city'}<button on:click={() => (opened = record)}
+                >{tr('Explore simulated city', 'Explorer la ville simulée')} ↗</button
+              >{/if}
+          </article>
+        {:else if chosen}
           <article>
             <small>{groups[chosen.group]}</small>
             <h2>{chosen.label}</h2>
@@ -149,12 +216,18 @@
       </div>
       <div class="list">
         {#each results as pin (pin.id)}
-          <button aria-pressed={chosen?.id === pin.id} on:click={() => choose(pin)}
+          <button aria-pressed={(record?.id ?? chosen?.id) === pin.id} on:click={() => choose(pin)}
             >{pin.label}<span>↗</span></button
           >
-        {:else}<p>
+        {/each}
+        {#each others as item (item.id)}
+          <button aria-pressed={record?.id === item.id} on:click={() => selectRecord(item)}
+            >{item.name}<span>{categories[item.kind]}</span></button
+          >
+        {/each}
+        {#if !results.length && !others.length}<p>
             {tr('No match within your reading limit.', 'Aucun résultat dans ta limite de lecture.')}
-          </p>{/each}
+          </p>{/if}
       </div>
     </aside>
   </div>
@@ -178,6 +251,7 @@
       'Reconstitution hypothétique. Côtes, échelle et forme de la planète restent incertaines. Glisse pour tourner, utilise la molette ou pince pour zoomer.',
     )}
   </p>
+  {#if opened}<City entry={opened} {fr} close={() => (opened = undefined)} />{/if}
 </section>
 
 <style>

@@ -1,3 +1,4 @@
+import type { Entry } from './urban/powers.server'
 export type XY = readonly [number, number]
 export type Band = 'ocean' | 'land' | 'nation' | 'member' | 'isle'
 export type Patch = { id: string; ring: XY[]; band: Band }
@@ -10,6 +11,7 @@ export type Pin = {
   chapter: number
 }
 export type Atlas = {
+  directory?: Entry[]
   fr: boolean
   outer: boolean
   inset?: { start: XY; end: XY }

@@ -150,10 +150,11 @@
     return { rise, lag, pitch, yaw: v.yaw + offset * smooth(110, 510, rise) }
   }
   function indoor(id: number, key: string) {
+    if ([51, 52].includes(id)) return Math.abs(v.x) < 14 && v.z > 3 && v.z < 34
     if ([23, 24, 32, 33].includes(id)) return Math.abs(v.x) < 7.9 && v.z > 2.5 && v.z < 19.5
     return (
       (id === 115 && !!key) ||
-      [25, 31, 41, 42, 43, 116, 117, 131].includes(id) ||
+      [25, 31, 41, 42, 43, 48, 50, 55, 57, 59, 116, 117, 131].includes(id) ||
       ['audiovisuel', 'auditorium', 'repetition', 'eglise'].includes(key)
     )
   }

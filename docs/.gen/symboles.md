@@ -2,7 +2,7 @@
 
 # Index des symboles publics
 
-Entrées analysées : 12
+Entrées analysées : 13
 
 ## `apps/web/src/lib/i18n/index.ts`
 
@@ -31,10 +31,13 @@ Entrées analysées : 12
 | Symbole | Définition |
 | ------- | ---------- |
 | `ABILITY_PRESENTATION_BY_ID` | `apps/web/src/lib/nen/abilityPresentation.ts:8` |
+| `AbilityActionWheel` | `apps/web/src/lib/nen/index.ts:2` |
 | `AbilitySurfaceActionAvailability` | `apps/web/src/lib/nen/abilityPresentation.ts:38` |
 | `AbilitySurfaceAdapter` | `apps/web/src/lib/nen/abilityPresentation.ts:30` |
 | `AbilitySurfaceSnapshot` | `apps/web/src/lib/nen/abilityPresentation.ts:43` |
+| `AbilityViewHost` | `apps/web/src/lib/nen/index.ts:3` |
 | `AbilityViewModel` | `apps/web/src/lib/nen/abilityPresentation.ts:16` |
+| `NenWhyPanel` | `apps/web/src/lib/nen/index.ts:1` |
 | `liveSurfaceAdapter` | `apps/web/src/lib/nen/abilityPresentation.ts:102` |
 | `presentationFor` | `apps/web/src/lib/nen/abilityPresentation.ts:12` |
 | `previewSurfaceAdapter` | `apps/web/src/lib/nen/abilityPresentation.ts:82` |
@@ -215,6 +218,7 @@ Entrées analysées : 12
 | `AbilityUseRefusal` | `packages/ability-sdk/src/uses.ts:58` |
 | `AttributeThreshold` | `packages/ability-sdk/src/conditions.ts:183` |
 | `BodyStateOptions` | `packages/ability-sdk/src/effects.ts:375` |
+| `CanonSourceRef` | `packages/nen-engine/dist/engine.d.ts:158` |
 | `ConditionFn` | `packages/ability-sdk/src/conditions.ts:4` |
 | `ConditionOutcome` | `packages/ability-sdk/src/conditions.ts:17` |
 | `ConstraintOptions` | `packages/ability-sdk/src/effects.ts:141` |
@@ -440,6 +444,7 @@ Entrées analysées : 12
 | `buildCanonicalPositions` | `packages/canon-engine/src/timeline/snapshot.ts:93` |
 | `cloneValue` | `packages/canon-engine/src/world/state.ts:115` |
 | `cloneWorld` | `packages/canon-engine/src/world/state.ts:111` |
+| `compareEventOrder` | `packages/domain/dist/ordering.d.ts:30` |
 | `comparePerspectiveFacts` | `packages/canon-engine/src/perspective/index.ts:265` |
 | `compareStoryPosition` | `packages/canon-engine/src/world/cursor.ts:18` |
 | `createEmptyWorld` | `packages/canon-engine/src/world/state.ts:96` |
@@ -450,6 +455,7 @@ Entrées analysées : 12
 | `filterVisible` | `packages/canon-engine/src/spoiler/index.ts:34` |
 | `getSpoilerFilter` | `packages/canon-engine/src/spoiler/index.ts:16` |
 | `isFactVisibleAt` | `packages/canon-engine/src/knowledge/index.ts:24` |
+| `isRevealed` | `packages/domain/dist/ordering.d.ts:32` |
 | `listCanonicalEvents` | `packages/canon-engine/src/timeline/index.ts:451` |
 | `maskFutureEnds` | `packages/canon-engine/src/spoiler/index.ts:63` |
 | `projectMapScene` | `packages/canon-engine/src/world/projections.ts:83` |
@@ -536,6 +542,79 @@ Entrées analysées : 12
 | `slug` | `packages/contracts/src/primitives.ts:18` |
 | `sourceRefSchema` | `packages/contracts/src/schemas.ts:109` |
 | `trajectoryEvidence` | `packages/contracts/src/trajectory.ts:39` |
+
+## `packages/database/src/index.ts`
+
+| Symbole | Définition |
+| ------- | ---------- |
+| `$Enums` | `packages/database/src/index.ts:215` |
+| `AcademyDojo` | `packages/database/src/index.ts:200` |
+| `AcademyMember` | `packages/database/src/index.ts:205` |
+| `AcademyPost` | `packages/database/src/index.ts:210` |
+| `AcquisitionMethod` | `packages/database/src/index.ts:583` |
+| `AdminSession` | `packages/database/src/index.ts:20` |
+| `AffiliationMembership` | `packages/database/src/index.ts:40` |
+| `AffiliationType` | `packages/database/src/index.ts:507` |
+| `AppearanceCause` | `packages/database/src/index.ts:567` |
+| `AppearanceState` | `packages/database/src/index.ts:110` |
+| `Belief` | `packages/database/src/index.ts:125` |
+| `BodyOccupancy` | `packages/database/src/index.ts:75` |
+| `BodyStateType` | `packages/database/src/index.ts:559` |
+| `BodyState` | `packages/database/src/index.ts:100` |
+| `BodyType` | `packages/database/src/index.ts:527` |
+| `Body` | `packages/database/src/index.ts:65` |
+| `CanonPublication` | `packages/database/src/index.ts:160` |
+| `Certainty` | `packages/database/src/index.ts:539` |
+| `Chapter` | `packages/database/src/index.ts:85` |
+| `CharacterAssignment` | `packages/database/src/index.ts:50` |
+| `CharacterRole` | `packages/database/src/index.ts:45` |
+| `Character` | `packages/database/src/index.ts:25` |
+| `CohortProfile` | `packages/database/src/index.ts:519` |
+| `ConsciousnessStateType` | `packages/database/src/index.ts:563` |
+| `ConsciousnessState` | `packages/database/src/index.ts:105` |
+| `ConsciousnessType` | `packages/database/src/index.ts:531` |
+| `Consciousness` | `packages/database/src/index.ts:70` |
+| `EpistemicState` | `packages/database/src/index.ts:579` |
+| `EventParticipation` | `packages/database/src/index.ts:60` |
+| `FactSubjectType` | `packages/database/src/index.ts:571` |
+| `Fact` | `packages/database/src/index.ts:115` |
+| `Faction` | `packages/database/src/index.ts:35` |
+| `HunterSession` | `packages/database/src/index.ts:195` |
+| `Hunter` | `packages/database/src/index.ts:190` |
+| `InformationTransferEvent` | `packages/database/src/index.ts:130` |
+| `KnowledgeState` | `packages/database/src/index.ts:120` |
+| `LocationType` | `packages/database/src/index.ts:543` |
+| `Location` | `packages/database/src/index.ts:80` |
+| `MembershipRole` | `packages/database/src/index.ts:511` |
+| `MembershipStatus` | `packages/database/src/index.ts:515` |
+| `NarrativeEvent` | `packages/database/src/index.ts:90` |
+| `NarrativeImportance` | `packages/database/src/index.ts:503` |
+| `NenAbility` | `packages/database/src/index.ts:30` |
+| `OccupancyType` | `packages/database/src/index.ts:535` |
+| `ParticipationType` | `packages/database/src/index.ts:523` |
+| `PopulationCohort` | `packages/database/src/index.ts:55` |
+| `PresenceCertainty` | `packages/database/src/index.ts:555` |
+| `PresencePrecision` | `packages/database/src/index.ts:551` |
+| `Presence` | `packages/database/src/index.ts:95` |
+| `PrismaClient` | `packages/database/src/index.ts:3` |
+| `PrismaPromise` | `packages/database/src/index.ts:13` |
+| `Prisma` | `packages/database/src/index.ts:1117` |
+| `Reliability` | `packages/database/src/index.ts:591` |
+| `Source` | `packages/database/src/index.ts:135` |
+| `SpatialEntityType` | `packages/database/src/index.ts:547` |
+| `TheoryCandidate` | `packages/database/src/index.ts:180` |
+| `TheoryClaim` | `packages/database/src/index.ts:175` |
+| `TheoryFollow` | `packages/database/src/index.ts:170` |
+| `TheoryScan` | `packages/database/src/index.ts:185` |
+| `TheoryVote` | `packages/database/src/index.ts:165` |
+| `TransmissionType` | `packages/database/src/index.ts:587` |
+| `TruthStatus` | `packages/database/src/index.ts:575` |
+| `WorldBranchKind` | `packages/database/src/index.ts:595` |
+| `WorldBranchPolicy` | `packages/database/src/index.ts:599` |
+| `WorldBranch` | `packages/database/src/index.ts:140` |
+| `WorldEffectRecord` | `packages/database/src/index.ts:155` |
+| `WorldEventRecord` | `packages/database/src/index.ts:145` |
+| `WorldProjectionSnapshot` | `packages/database/src/index.ts:150` |
 
 ## `packages/domain/src/index.ts`
 

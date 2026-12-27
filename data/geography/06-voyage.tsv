@@ -1,0 +1,82 @@
+chapter	source	leads
+340	data/chapters/chapters.json#ch-340	kakin|dark continent
+341	data/chapters/chapters.json#ch-341	-
+342	data/chapters/chapters.json#ch-342	kakin
+343	data/chapters/chapters.json#ch-343	-
+344	data/chapters/chapters.json#ch-344	-
+345	data/chapters/chapters.json#ch-345	-
+346	data/chapters/chapters.json#ch-346	-
+347	data/chapters/chapters.json#ch-347	-
+348	data/chapters/chapters.json#ch-348	-
+349	data/chapters/chapters.json#ch-349	black whale|kakin|dark continent
+350	data/chapters/chapters.json#ch-350	-
+351	data/chapters/chapters.json#ch-351	-
+352	data/chapters/chapters.json#ch-352	-
+353	data/chapters/chapters.json#ch-353	-
+354	data/chapters/chapters.json#ch-354	-
+355	data/chapters/chapters.json#ch-355	-
+356	data/chapters/chapters.json#ch-356	-
+357	data/chapters/chapters.json#ch-357	-
+358	data/chapters/chapters.json#ch-358	kakin|port|tier 1|room 1014|black whale|tier 2|tier 3
+359	data/chapters/chapters.json#ch-359	black whale|port|kakin|new continent|room 1014|tier 1
+360	data/chapters/chapters.json#ch-360	room 1014|tier 1
+361	data/chapters/chapters.json#ch-361	tier 1|room 1014
+362	data/chapters/chapters.json#ch-362	tier 1|room 1007|room 1006|room 1008|room 1004|room 1009
+363	data/chapters/chapters.json#ch-363	tier 1|room 1003|room 1001|room 1014
+364	data/chapters/chapters.json#ch-364	room 1014|tier 1|room 1001
+365	data/chapters/chapters.json#ch-365	room 1014|tier 1|room 1001|room 1005|room 1003
+366	data/chapters/chapters.json#ch-366	room 1013|tier 1|room 1012|room 1011|room 1010|room 1009|room 1008|room 1007|room 1006|room 1005|room 1004|room 1003|room 1002|room 1001|room 1014|tier 5
+367	data/chapters/chapters.json#ch-367	tier 1|room 1014
+368	data/chapters/chapters.json#ch-368	room 1012|tier 1|room 1014|room 1004
+369	data/chapters/chapters.json#ch-369	black whale|sea|tier 1|room 1014|kakin
+370	data/chapters/chapters.json#ch-370	tier 1|room 1014
+371	data/chapters/chapters.json#ch-371	tier 1|room 1014|tier 5|kakin
+372	data/chapters/chapters.json#ch-372	tier 1
+373	data/chapters/chapters.json#ch-373	tier 1|room 1001
+374	data/chapters/chapters.json#ch-374	sea|black whale|tier 1|room 1014|room 1011|room 1010|port
+375	data/chapters/chapters.json#ch-375	tier 1|room 1014|room 1013
+376	data/chapters/chapters.json#ch-376	tier 1|room 1014|deck
+377	data/chapters/chapters.json#ch-377	tier 1|room 1010|tier 5
+378	data/chapters/chapters.json#ch-378	tier 3|tier 5|warehouse|kakin
+379	data/chapters/chapters.json#ch-379	warehouse|tier 5|tier 3
+380	data/chapters/chapters.json#ch-380	kakin|tier 3|tier 5|deck|hospital|tier 4|map|warehouse|tier 2|tier 1
+381	data/chapters/chapters.json#ch-381	tier 3|tier 2|tier 1|room 1008|room 1011|black whale
+382	data/chapters/chapters.json#ch-382	tier 1|room 1009|room 1008|room 1014
+383	data/chapters/chapters.json#ch-383	tier 1|deck|black whale|tunnel
+384	data/chapters/chapters.json#ch-384	tier 5|tier 1|room 1004|black whale
+385	data/chapters/chapters.json#ch-385	tier 1|room 1004
+386	data/chapters/chapters.json#ch-386	tier 1|room 1004|tier 2|room 1009|room 1007|room 1001|room 1014|black whale
+387	data/chapters/chapters.json#ch-387	tier 1|room 1004
+388	data/chapters/chapters.json#ch-388	tier 1|room 1014|room 1005
+389	data/chapters/chapters.json#ch-389	tier 1|room 1007|room 1006|room 1002|room 1003
+390	data/chapters/chapters.json#ch-390	tier 1|room 1003|tier 4|tier 3|black whale
+391	data/chapters/chapters.json#ch-391	tier 3|black whale
+392	data/chapters/chapters.json#ch-392	black whale|tier 3|tier 5
+393	data/chapters/chapters.json#ch-393	black whale|tier 3|tier 5
+394	data/chapters/chapters.json#ch-394	black whale|tier 3|tier 2|tier 1|room 1004
+395	data/chapters/chapters.json#ch-395	black whale|tier 3|meteor city
+396	data/chapters/chapters.json#ch-396	meteor city|black whale
+397	data/chapters/chapters.json#ch-397	meteor city|black whale
+398	data/chapters/chapters.json#ch-398	black whale|tier 3|tier 2
+399	data/chapters/chapters.json#ch-399	black whale|tier 2
+400	data/chapters/chapters.json#ch-400	tier 3|tier 2|tier 4|black whale|tier 1
+401	data/chapters/chapters.json#ch-401	-
+402	data/chapters/chapters.json#ch-402	room 1007
+403	data/chapters/chapters.json#ch-403	tier 1|courthouse|tier 2
+404	data/chapters/chapters.json#ch-404	tier 1|room 1003|tier 2|courthouse|tier 3|hospital|room 1001
+405	data/chapters/chapters.json#ch-405	tier 1|tier 4|tier 5
+406	data/chapters/chapters.json#ch-406	tier 4|tier 3|kakin|tier 1
+407	data/chapters/chapters.json#ch-407	tier 3
+408	data/chapters/chapters.json#ch-408	black whale|kakin
+409	data/chapters/chapters.json#ch-409	black whale
+410	data/chapters/chapters.json#ch-410	black whale|tier 3|tier 2
+411	data/chapters/chapters.json#ch-411	black whale|tier 2|tier 1|room 1001|room 1014
+412	data/chapters/chapters.json#ch-412	black whale|tier 1|room 1014|kakin
+413	data/chapters/chapters.json#ch-413	tier 1|room 1009|room 1001|courthouse|room 1003|room 1013
+414	data/chapters/chapters.json#ch-414	black whale|tier 1|room 1007|room 1009|room 1014
+415	data/chapters/chapters.json#ch-415	black whale|tier 1|room 1014|room 1003|room 1004|room 1001|room 1005|room 1006|room 1007|room 1011|room 1013
+416	data/chapters/chapters.json#ch-416	black whale|tier 1|room 1004|room 1011
+417	data/chapters/chapters.json#ch-417	black whale|tier 1|room 1004|room 1001|room 1009|tier 2
+418	data/chapters/chapters.json#ch-418	black whale|tier 1|room 1004
+419	data/chapters/chapters.json#ch-419	black whale|tier 1|room 1004|room 1006
+420	data/chapters/chapters.json#ch-420	black whale|tier 1|deck

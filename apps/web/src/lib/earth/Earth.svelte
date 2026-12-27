@@ -4,7 +4,7 @@
   import Explorer from './journey/Explorer.svelte'
   import type { Bundle } from './journey/bundle.server'
   export let journey: Bundle
-  import City from './urban/City.svelte'
+  const cityModule = () => import('./urban/City.svelte')
   import type { Entry } from './urban/powers.server'
   import { onMount } from 'svelte'
   import type { Atlas, Pin, Pose } from './types'
@@ -273,7 +273,16 @@
       'Reconstitution hypothétique. Côtes, échelle et forme de la planète restent incertaines. Glisse pour tourner, utilise la molette ou pince pour zoomer.',
     )}
   </p>
-  {#if opened}<City entry={opened} {fr} close={() => (opened = undefined)} />{/if}
+  {#if opened}{#await cityModule()}<p role="status">
+        {tr('Loading city…', 'Chargement du plan…')}
+      </p>{:then mod}<svelte:component
+        this={mod.default}
+        entry={opened}
+        {fr}
+        close={() => (opened = undefined)}
+      />{:catch}<button on:click={() => (opened = undefined)}
+        >{tr('Plan unavailable · Close', 'Plan indisponible · Fermer')}</button
+      >{/await}{/if}
 </section>
 
 <style>

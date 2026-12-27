@@ -8,13 +8,13 @@
     Walk = (await import('../ground/Walk.svelte')).default
     walking = true
   }
-  import { generate } from './city'
+  import { plan } from './cache'
   import { draw, marker, flags } from './draw'
   import type { Entry } from './powers.server'
   export let entry: Entry
   export let fr: boolean
   export let close: () => void
-  const city = generate(entry.id)
+  const city = plan(entry.id)
   const labels = fr
     ? { station: 'Gare', airport: 'Aéroport', industry: 'Industrie', port: 'Port' }
     : { station: 'Station', airport: 'Airport', industry: 'Industry', port: 'Port' }

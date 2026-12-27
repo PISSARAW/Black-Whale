@@ -1,3 +1,4 @@
+import { sectorName } from '../terrain'
 import type { Scene } from 'three'
 import type { Original } from './originals'
 export type SiteBuilder = ((scene: Scene, id: number, late: boolean) => Original) & {
@@ -6,6 +7,7 @@ export type SiteBuilder = ((scene: Scene, id: number, late: boolean) => Original
 
 // Keep the ship blueprint and the stadium crowd out of unrelated destinations.
 export function prepareSite(id: number, room = '', free = true): Promise<SiteBuilder> | undefined {
+  if (sectorName(id)) return import('./sectors/site').then((m) => m.sectorSite)
   if (expeditionPlace(id)) return import('./expedition/site').then((m) => m.expeditionSite)
   if (id === 60 && room) return import('./meteorVisit').then((m) => m.meteorVisit(room))
   if ([114, 115, 116, 117].includes(id))

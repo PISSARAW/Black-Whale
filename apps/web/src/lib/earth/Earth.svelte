@@ -14,7 +14,7 @@
   $: selectedRoom = arenaView || (city?.pin.id === destination ? room : '')
   import { prepareSite } from './ground/shared'
   $: if (chosen && typeof window !== 'undefined')
-    prepareSite(Number(chosen.id.slice(3)))?.catch(() => {})
+    prepareSite(Number(seedId(chosen.id).slice(3)))?.catch(() => {})
   import { seedId, terrain } from './terrain'
   import { streetName, locationNote } from './region-labels'
   import type Walker from './ground/Walk.svelte'

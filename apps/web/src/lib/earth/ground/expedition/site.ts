@@ -7,7 +7,7 @@ import { agency, archive, hotel } from './agency'
 import { lake, boundary, relay, landing } from './water'
 import { dark, forest, gate, pap, swamp, spring, harvest } from './wild'
 import { ruins } from './ruins'
-type Site = [
+export type Site = [
   name: string,
   build: (p: District) => void,
   z: number,
@@ -53,7 +53,18 @@ const sites: Record<number, Site> = {
   127: ['metallion', harvest, -5, -0.05, 155],
 }
 export function expeditionSite(scene: Scene, id: number): Original {
-  const [name, build, z, look, extent, stops] = sites[id]!
+  return landscapeView(scene, sites[id]!, {
+    prefix: 'expedition',
+    overcast: [118, 123, 125].includes(id),
+    center: id === 119 || id === 124,
+  })
+}
+export function landscapeView(
+  scene: Scene,
+  site: Site,
+  options: { prefix: string; overcast?: boolean; center?: boolean },
+): Original {
+  const [name, build, z, look, extent, stops] = site
   const p = new District()
   build(p)
   p.skyline()
@@ -63,17 +74,17 @@ export function expeditionSite(scene: Scene, id: number): Original {
   const animate =
     clock instanceof Mesh && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const model = sceneryView(scene, p, {
-    source: 'expedition/' + name,
+    source: options.prefix + '/' + name,
     at: [0, z, 0],
     look,
     extent,
-    overcast: [118, 123, 125].includes(id),
+    overcast: options.overcast ?? false,
     onFrame: (v) => {
       p.night.value = Number(!!v.night)
       if (animate) clock.material.uniforms.time.value = performance.now() * 0.001
     },
   })
-  if (id === 119 || id === 124) centerFlyover(model)
+  if (options.center) centerFlyover(model)
   return { ...model, stops }
 }
 // Centre the whole site from either end of the maze or the pier.

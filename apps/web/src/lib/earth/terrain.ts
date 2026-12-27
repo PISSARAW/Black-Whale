@@ -26,6 +26,12 @@ const sectors: Record<string, GroundKind> = {
   ai: 'marsh',
   zobae: 'desert',
 }
+// The local scene range sits between registered places and free-roam hashes.
+const sectorBase = 900
+const sectorNames = Object.keys(sectors)
+export function sectorName(seed: number) {
+  return sectorNames[seed - sectorBase]
+}
 export function terrain(id: string): GroundKind {
   if (id.startsWith('sector-')) return sectors[id.slice(7)] ?? 'woods'
   if (id.startsWith('free-')) return id.split('-')[1] as GroundKind
@@ -34,7 +40,8 @@ export function terrain(id: string): GroundKind {
   return 'town'
 }
 export function seedId(id: string) {
-  if (id === 'sector-coast' || id === 'sector-landing') return 'he-119'
+  const sector = sectorNames.indexOf(id.slice(7))
+  if (id.startsWith('sector-') && sector !== -1) return 'he-' + (sectorBase + sector)
   if (id.startsWith('he-')) return id
   let hash = 0
   for (const c of id) hash = (hash * 31 + c.charCodeAt(0)) % 999983

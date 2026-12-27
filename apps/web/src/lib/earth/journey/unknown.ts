@@ -17,8 +17,8 @@ export function unlocated(fr: boolean): Sector[] {
       scene: 'ore',
       name: 'Zobae · Kukan’yu',
       note: fr
-        ? 'Recherche du Metallion. Une déviation précède la contamination. Le site minier et celui de l’exposition ne sont pas assimilés.'
-        : 'Search for Metallion. Exposure followed a detour. The mine and the exposure site are kept separate.',
+        ? 'Recherche du Metallion. Une déviation précède la contamination. Le lieu de récolte de la plante et celui de l’exposition sont distincts.'
+        : 'Search for Metallion. Exposure followed a detour. The harvesting and exposure sites are distinct.',
     },
   ]
 }

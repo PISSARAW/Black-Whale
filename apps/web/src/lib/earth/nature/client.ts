@@ -63,12 +63,12 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     }
     const context = buffer.getContext('2d')
     if (!context) return fallback()
-    buffer.width = data.width
-    buffer.height = data.height
+    if (buffer.width !== data.width) buffer.width = data.width
+    if (buffer.height !== data.height) buffer.height = data.height
     context.putImageData(new ImageData(data.pixels, data.width, data.height), 0, 0)
     current = buffer
     refresh()
-    if (!calm.matches) schedule(220)
+    if (!calm.matches && mode === 'clouds') schedule(300)
   }
   function init() {
     try {
@@ -101,6 +101,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
       invalidate()
     },
     mode(value: LayerMode) {
+      if (mode === value) return
       mode = value
       invalidate()
       refresh()

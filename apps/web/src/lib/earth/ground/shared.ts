@@ -7,6 +7,7 @@ export type SiteBuilder = ((scene: Scene, id: number, late: boolean) => Original
 
 // Keep the ship blueprint and the stadium crowd out of unrelated destinations.
 export function prepareSite(id: number, room = '', free = true): Promise<SiteBuilder> | undefined {
+  if (greedPlace(id)) return import('./greed/site').then((m) => m.greedSite)
   if (sectorName(id)) return import('./sectors/site').then((m) => m.sectorSite)
   if (expeditionPlace(id)) return import('./expedition/site').then((m) => m.expeditionSite)
   if (id === 60 && room) return import('./meteorVisit').then((m) => m.meteorVisit(room))
@@ -14,6 +15,10 @@ export function prepareSite(id: number, room = '', free = true): Promise<SiteBui
     return import('./ship').then((m) => (scene) => m.shipSite(scene, id, free))
   if ([44, 45, 46].includes(id)) return arenaSite(id, room)
   return district(id)
+}
+
+function greedPlace(id: number) {
+  return id >= 66 && id <= 81
 }
 
 function expeditionPlace(id: number) {

@@ -19,7 +19,7 @@
   import { streetName, locationNote } from './region-labels'
   import type Walker from './ground/Walk.svelte'
   import { plan } from './urban/cache'
-  import { smooth, type Approach } from './urban/approach'
+  import { regionalZoom, smooth, type Approach } from './urban/approach'
   let Walk: typeof Walker | undefined
   let walker: Walker | undefined
   let city: Approach | undefined
@@ -30,7 +30,7 @@
       (1 - smooth(0.06, 0.14, Math.hypot(city.dx, city.dy) / Math.min(width, height)))
     : 0
   function zoomTo(z: number) {
-    const level = (city?.pin.island || city?.pin.id.startsWith('free-')) && z === 45 ? 56 : z
+    const level = regionalZoom(city?.pin) && z === 45 ? 56 : z
     viewer?.zoom(level / pose.zoom)
     canvas.focus()
   }
@@ -455,9 +455,8 @@
           </p>
           {#if chosen.id === 'he-066'}<button on:click={visitIsland}
               >{tr('Descend to Masadora', 'Descendre à Masadora')} ↗</button
-            >{:else}<button on:click={descend}
-              >{tr('Descend to ground', 'Descendre au sol')} ↗</button
-            >{/if}
+            >{/if}<button on:click={descend}>{tr('Descend to ground', 'Descendre au sol')} ↗</button
+          >
         </article>
       {/if}
       {#if chosen?.id === 'he-115' && cap === null}<ShipHint {fr} />{/if}

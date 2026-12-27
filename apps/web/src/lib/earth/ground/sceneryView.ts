@@ -56,7 +56,8 @@ export function sceneryView(scene: T.Scene, p: SetPiece, options: View): Origina
         if (o instanceof T.InstancedMesh) o.dispose()
         if (o instanceof T.Mesh) {
           o.geometry.dispose()
-          materials.add(o.material)
+          if (Array.isArray(o.material)) o.material.forEach((m) => materials.add(m))
+          else materials.add(o.material)
         }
       })
       for (const m of materials) {

@@ -2,13 +2,13 @@ import { greed } from './journey/greed.server'
 import { code } from './journey/region'
 import type { Atlas, XY } from './types'
 
-// Speculative atlas positions in human-map pixels. The island's existing
-// landmark doubles as the arrival point in Masadora. No canon data is edited.
+// Speculative atlas positions in human-map pixels. Keep Masadora separate
+// from the island's coastal arrival so both can be visited independently.
 const island: Record<number, XY> = {
   67: [103.7, 139.1],
   68: [104.45, 139.85],
   69: [104.1, 138.3],
-  70: [105, 138],
+  70: [105.45, 138.16],
   71: [105.1, 139],
   72: [104.65, 137.25],
   73: [105.9, 136.78],

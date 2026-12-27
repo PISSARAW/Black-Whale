@@ -13,18 +13,20 @@ export function smooth(a: number, b: number, x: number) {
   return t * t * (3 - 2 * t)
 }
 // Delay the street layer over the island to leave room for its regional roads.
-export function streetZoom(pin: Pick<Pin, 'island'>, zoom: number) {
-  return pin.island ? 20 + (zoom - 36) * 1.25 : zoom
+type ZoomPin = Partial<Pick<Pin, 'id' | 'island'>>
+export function regionalZoom(pin?: ZoomPin) {
+  return pin?.island || pin?.id === 'he-066' || pin?.id?.startsWith('free-')
+}
+export function streetZoom(pin: ZoomPin, zoom: number) {
+  return regionalZoom(pin) ? 20 + (zoom - 36) * 1.25 : zoom
 }
 export function approach(atlas: Atlas) {
-  // Greed Island shares its arrival point with Masadora.
-  const cities = atlas.pins.filter((p) => p.id !== 'he-066')
   return (project: Project, view: { pose: Pose; size: Size }) => {
     const { pose, size } = view
     if (pose.zoom < 15) return
     let nearest: { pin: Pin; dx: number; dy: number; zoom: number } | undefined
     let radius = Math.min(size.width, size.height) * 0.14
-    for (const pin of cities) {
+    for (const pin of atlas.pins) {
       const zoom = streetZoom(pin, pose.zoom)
       if (zoom < 15 && pose.zoom < 20) continue
       const p = project(pin.at)

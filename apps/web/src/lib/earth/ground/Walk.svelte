@@ -384,7 +384,7 @@
           (room || ['quartier', 'abords', 'decharge'][city.s.seed - 60])}
         >{fr ? 'Visite complète' : 'Full tour'} ↗</a
       >
-    {:else if extent && city.s.seed >= 67 && city.s.seed <= 71}
+    {:else if extent && city.s.seed >= 66 && city.s.seed <= 81}
       <a href={(fr ? '/fr' : '') + '/greed-island'}>Greed Island ↗</a>
     {:else if canPlan && !extent}<button on:click={back}>{fr ? 'Plan urbain' : 'City plan'}</button
       >{/if}

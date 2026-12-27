@@ -34,9 +34,7 @@ it('lands at every published destination on both projections', () => {
     ).toBe(true)
     for (const flat of [true, false]) {
       const pose = { x: p.at[0], y: p.at[1], zoom: 100, flat }
-      expect(near(camera(size, pose), { pose, size })?.pin.id, p.id).toBe(
-        p.id === 'he-066' ? 'he-070' : p.id,
-      )
+      expect(near(camera(size, pose), { pose, size })?.pin.id, p.id).toBe(p.id)
     }
     expect(local(plan(seedId(p.id))).length, p.label).toBeGreaterThan(0)
   }

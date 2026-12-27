@@ -103,11 +103,6 @@ function inSection(doc: SearchDocument, section?: Section) {
   return !section || section === 'all' || sectionOf(doc) === section
 }
 
-// A two-edit guess at a three-letter place name should not displace literal prefixes.
-function weakPlaceMatch(doc: SearchDocument, query: string, score: number) {
-  return doc.kind === 'place' && query.length === 3 && score >= 4
-}
-
 function matchScore(
   doc: SearchDocument,
   input: { query: string; terms: string[]; suggest: boolean },
@@ -116,7 +111,6 @@ function matchScore(
   const { matchingTitles } = searchFields(doc)
   if (doc.kind !== 'event' && doc.kind !== 'page') {
     const score = nameScore(matchingTitles, input, best)
-    if (weakPlaceMatch(doc, input.query, score)) return Infinity
     // A word in a longer label is weaker than a complete name. A character
     // can still be addressed by a given name without their family name.
     if (score !== 1 || input.terms.length !== 1) return score

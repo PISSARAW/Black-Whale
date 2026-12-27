@@ -185,6 +185,17 @@ function querySubjects(
   if ((!tab || tab === 'page') && visible.some((doc) => closeQuestionTitle(doc, full))) {
     return questionChoices(visible, context, full)
   }
+  // Preserve literal suggestions for short prefixes in the Places tab.
+  if (
+    tab === 'place' &&
+    full.length === 3 &&
+    visible.some(
+      (doc) =>
+        doc.kind === 'place' &&
+        foldSearch(context.locale === 'fr' ? doc.titleFr : doc.titleEn).startsWith(full),
+    )
+  )
+    return { subjects: [], groupSize: 0 }
   const place = placeMatches(visible, context)
   if (place?.subjects.length) return place
   return matchCandidates(visible, context, question)

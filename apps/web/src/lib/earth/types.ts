@@ -1,0 +1,14 @@
+export type XY = readonly [number, number]
+export type Band = 'ocean' | 'land' | 'nation' | 'member' | 'isle'
+export type Patch = { id: string; ring: XY[]; band: Band }
+export type Pin = {
+  id: string
+  label: string
+  at: XY
+  group: 'world' | 'country' | 'site' | 'continent'
+  zoom: number
+  chapter: number
+}
+export type Atlas = { fr: boolean; outer: boolean; patches: Patch[]; pins: Pin[]; home: number }
+export type Pose = { x: number; y: number; zoom: number; flat: boolean }
+export type Size = { width: number; height: number }

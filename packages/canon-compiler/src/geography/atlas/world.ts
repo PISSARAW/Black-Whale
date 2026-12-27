@@ -30,6 +30,7 @@ const exterior = polygon(
   vertices('0,0 1000,0 1000,600 0,600', 'lake'),
 )
 const inset = { start: plot([420, 244], 'lake'), end: plot([580, 355.875], 'lake') }
+export const outerAtlas = { lake, destination, inset }
 export function toLake(p: Point): Point {
   checkPoint(frame('human'), p)
   const [x, y] = inset.start

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EarthLink from '$lib/earth/bridge/EarthLink.svelte'
   import { loadingInterlude } from '$lib/components/interludes/loading'
   import Seo from '$lib/components/Seo.svelte'
   import { portugueseWalk, spanishWalk, arabicWalk, link, t } from '$lib/i18n'
@@ -36,19 +37,11 @@
   </main>
 {:then module}
   {@const Experience = module.default}
-  <Experience {data} />{#if data.earthSource}<a
-      class="earth-return"
-      data-hatsu-pass
-      href={$link('/earth?eventId=' + encodeURIComponent(data.earthSource))}>Hunter Earth ↗</a
-    >{/if}
+  <Experience {data} />
+  <EarthLink source={data.earthSource} parameter="eventId" />
 {/await}
 
 <style>
-  .earth-return {
-    display: inline-block;
-    padding: 12px;
-    color: var(--accent-gold);
-  }
   .tour-loading {
     display: grid;
     min-height: 55vh;

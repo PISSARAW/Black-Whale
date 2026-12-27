@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EarthLink from '$lib/earth/bridge/EarthLink.svelte'
   import { locale, link } from '$lib/i18n'
   import type { Snippet } from 'svelte'
   import type { PageData } from './$types'
@@ -52,10 +53,7 @@
         <b aria-hidden="true">{topics[topic][0]}</b>
         {topics[topic][fr ? 1 : 2]}
       </span>
-      {@render clock()}{#if event.publicId}<a
-          data-hatsu-pass
-          href={$link('/earth?scene=' + encodeURIComponent(event.publicId))}>Hunter Earth ↗</a
-        >{/if}
+      {@render clock()}
       <span class="number">{index}</span>
     </div>
     <h3>
@@ -82,6 +80,7 @@
         {expanded ? (fr ? 'Réduire' : 'Show less') : fr ? 'Lire le résumé' : 'Read summary'}
       </button>
     {/if}
+    <EarthLink source={event.publicId} parameter="scene" />
     {@render powers()}
     {#if event.art?.cast.length}
       <div class="cast">
@@ -226,7 +225,7 @@
     color: inherit;
     text-decoration: none;
   }
-  a::after {
+  h3 a::after {
     content: '';
     position: absolute;
     inset: 0;

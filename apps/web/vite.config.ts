@@ -16,6 +16,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   server: {
     fs: {
       allow: [
+        './demos/hisoka-chrollo-master/set.ts',
         './demos/sarasa/meteor-city',
         './demos/succession-opening/foundingWardrobe.ts',
         './demos/succession-opening/foundingWardrobeDetails.ts',

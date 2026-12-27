@@ -12,10 +12,17 @@
   import { district, activity } from './scene'
   import { renderStreet } from './render'
   import { ambience } from './ambience'
+  import { originalView } from './originalView'
+  import type { SiteBuilder } from './shared'
+  export let site: SiteBuilder | undefined
+  export let room: string
+  export let switchArena: (next: string) => void
   export let city: City
   export let target: number
   export let fr: boolean
   export let back: () => void
+  const inRing = room === 'ring' || (!room && city.s.seed === 45)
+  let look = 0
   const homes = local(city),
     v = arrive(homes, node(target)),
     space = streetscape(homes, city.s.maritime)
@@ -80,13 +87,13 @@
       enabled: !calm,
     })
     height = easeWalkingGround(height, space.floor(v), dt)
-    inside = homes.some((h) => contains(h.box, v))
+    inside = site ? inRing : homes.some((h) => contains(h.box, v))
     metres = Math.floor(v.walked)
-    const rise = descent(seconds, calm)
+    const rise = site ? 0 : descent(seconds, calm)
     return {
       ...v,
       height: 1.65 + height + head.bob.rise + head.breath + rise,
-      pitch: Math.atan(rise / 14),
+      pitch: look + Math.atan(rise / 14),
       roll: head.bob.roll,
       rain,
     }
@@ -94,7 +101,9 @@
   onMount(() => {
     let view: ReturnType<typeof renderStreet>
     try {
-      view = renderStreet(canvas, district(city, homes))
+      const original = site && originalView(canvas, city.s.seed, { late: false, v, space, site })
+      look = original?.look ?? 0
+      view = original ?? renderStreet(canvas, district(city, homes))
     } catch {
       failed = true
       return
@@ -112,7 +121,7 @@
       const dt = Math.max(0, Math.min(0.08, (now - last) / 1000))
       seconds += dt
       last = now
-      view.paint(step(dt, seconds, calm), activity(agents(calm ? 0 : seconds)))
+      view.paint(step(dt, seconds, calm), site ? [] : activity(agents(calm ? 0 : seconds)))
       raf = requestAnimationFrame(frame)
     }
     raf = requestAnimationFrame(frame)
@@ -136,6 +145,11 @@
 {#if failed}<p>{fr ? 'Rendu indisponible' : 'Rendering unavailable'}</p>{/if}
 <footer>
   <button on:click={back}>{fr ? 'Plan urbain' : 'City plan'}</button>
+  {#if site}
+    <button on:click={() => switchArena(inRing ? 'outside' : 'ring')}>
+      {inRing ? (fr ? 'Voir la tour' : 'View tower') : fr ? 'Entrer dans l’arène' : 'Enter arena'}
+    </button>
+  {/if}
   {#each ['Left', 'Up', 'Down', 'Right'] as axis, i (axis)}
     <button
       aria-label={['←', '↑', '↓', '→'][i]}

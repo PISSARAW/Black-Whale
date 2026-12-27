@@ -14,7 +14,13 @@ import {
 import type { Solid } from './scene'
 import type { Visitor } from './arrival'
 import { software } from './software'
-export type Eye = Visitor & { height: number; pitch: number; roll: number; rain: boolean }
+export type Eye = Visitor & {
+  height: number
+  pitch: number
+  roll: number
+  rain: boolean
+  night?: boolean
+}
 export function renderStreet(canvas: HTMLCanvasElement, solids: Solid[]) {
   solids = solids.filter((s) => s.height > 0 && s.w > 0 && s.d > 0)
   const colors = new Map<string, Color>()

@@ -1,8 +1,14 @@
 import { SPRINT_SPEED, WALK_SPEED, VISITOR_RADIUS } from '../../walking/gait'
 import type { Visitor } from './arrival'
 import { scale, type Point, type Box } from './metres'
-export type Space = { walls: Box[]; shore: number; floor: (p: Point) => number }
+export type Space = {
+  accepts?: (p: Point) => boolean
+  walls: Box[]
+  shore: number
+  floor: (p: Point) => number
+}
 export function clear(s: Space, p: Point) {
+  if (s.accepts) return s.accepts(p)
   const r = VISITOR_RADIUS
   if (p.x < s.shore + r || p.z < r || Math.max(p.x, p.z) > 10 * scale - r) return false
   return !s.walls.some(

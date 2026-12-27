@@ -2,6 +2,8 @@
   import { onMount } from 'svelte'
   import type Walker from '../ground/Walk.svelte'
   let Walk: typeof Walker | undefined
+  import { prepareSite } from '../ground/shared'
+  let room = ''
   let walking = false,
     target = 60
   async function descend() {
@@ -92,13 +94,19 @@
       ? 'Simulation locale. Relief, rues et bâtiments imaginés.'
       : 'Local simulation. Terrain, streets and buildings are illustrative.'}
   </p>
-  {#if Walk && walking}<svelte:component
-      this={Walk}
-      {city}
-      {target}
-      {fr}
-      back={() => (walking = false)}
-    />{/if}
+  {#if Walk && walking}
+    {#key room}{#await prepareSite(city.s.seed, room) then site}
+        <svelte:component
+          this={Walk}
+          {room}
+          {site}
+          switchArena={(next) => (room = next)}
+          {city}
+          {target}
+          {fr}
+          back={() => (walking = false)}
+        />
+      {:catch}<p>{fr ? 'Rendu indisponible' : 'Rendering unavailable'}</p>{/await}{/key}{/if}
   <div hidden={walking}>
     <canvas
       bind:this={el}

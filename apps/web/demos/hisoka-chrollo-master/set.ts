@@ -39,8 +39,8 @@ const rows = heightByRow.map((height, index) => ({
       : { start: 0, length: fullTurn },
 }))
 type Row = (typeof rows)[number]
-const ringWidth = 14
-const ringDepth = 7.4
+export const ringWidth = 14
+export const ringDepth = 7.4
 const entranceSteps = [
   [5.5, -0.7],
   [6.45, -0.7],

@@ -1,0 +1,9 @@
+import type { Atlas } from '../types'
+import { local } from './guide.server'
+import { expeditions } from './expeditions.server'
+import { logbook } from './log.server'
+export function bundle(a: Atlas, limit: number | null) {
+  const cap = limit === null ? Infinity : Number.isSafeInteger(limit) ? limit : 0
+  return { places: local(a, cap), sectors: cap >= 344 ? expeditions(a) : [], log: logbook(cap) }
+}
+export type Bundle = ReturnType<typeof bundle>

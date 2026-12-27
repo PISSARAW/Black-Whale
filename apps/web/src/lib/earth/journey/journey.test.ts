@@ -1,3 +1,4 @@
+import { readableEvent } from '../../server/eventReveals'
 import { describe, it, expect } from 'vitest'
 import events from '../../../../../../data/events/events.json'
 import { hasVoyageTime } from '../../../../../../packages/domain/src/voyage-clock'
@@ -127,7 +128,10 @@ describe('Voyage', () => {
     for (let cap = 359; cap <= 420; cap++) {
       const log = logbook(cap)
       expect(log.every((e) => e.chapter <= cap && e.from <= (e.to ?? duration))).toBe(true)
-      expect(log.length).toBe(events.filter((e) => hasVoyageTime(e) && e.chapter <= cap).length)
+      expect(log.length).toBe(
+        events.filter((e) => hasVoyageTime(e) && e.chapter <= cap && readableEvent(e.id, cap))
+          .length,
+      )
     }
   })
 })

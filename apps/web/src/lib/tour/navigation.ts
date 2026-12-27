@@ -1,3 +1,16 @@
+import { STRIDE, VISITOR_RADIUS } from '../walking/gait'
+export {
+  VISITOR_RADIUS,
+  WALK_SPEED,
+  SPRINT_SPEED,
+  STRIDE,
+  BOB_RISE,
+  BOB_ROLL,
+  bobOf,
+  BREATH_RISE,
+  BREATH_HZ,
+  breathOf,
+} from '../walking/gait'
 /**
  * Moving the visitor through the reconstruction.
  *
@@ -12,7 +25,6 @@ import { isCasinoSpiralLink } from './casinoSpiralLayout'
 import { CASINO_APPROACH } from './casinoLayout'
 
 /** Shoulder width of the visitor, in metres. */
-export const VISITOR_RADIUS = 0.4
 
 /** How close to a stairwell you have to stand for it to offer the other deck. */
 export const LINK_REACH = 6
@@ -31,8 +43,6 @@ export const LINK_REACH = 6
  * So: 2,1 m/s, a brisk walk, and 6 m/s for the run, which is a hard run and
  * still the pace the whole ship can be crossed at in a couple of minutes.
  */
-export const WALK_SPEED = 2.1
-export const SPRINT_SPEED = 6
 
 /**
  * How hard the visitor can start and stop, in metres per second squared.
@@ -101,13 +111,10 @@ export function glide(velocity: Vec2, wanted: Vec2, delta: number): Vec2 {
  * the footsteps are both counted in, so the two cannot drift apart: they are
  * the same number read twice.
  */
-export const STRIDE = 0.78
 
 /** How far the eye rises and falls over one pace, in metres. */
-export const BOB_RISE = 0.022
 
 /** How far the head leans at the far end of a pace, in radians. */
-export const BOB_ROLL = 0.006
 
 /**
  * Where the head is within the pace, given the distance walked.
@@ -123,13 +130,6 @@ export const BOB_ROLL = 0.006
  * camera reaching the bottom of its dip are the same instant. The lean has
  * twice the period, because a person leans on alternate feet.
  */
-export function bobOf(walked: number, amplitude = 1): { rise: number; roll: number } {
-  const pace = walked / STRIDE
-  return {
-    rise: -BOB_RISE * amplitude * Math.cos(2 * Math.PI * pace),
-    roll: BOB_ROLL * amplitude * Math.sin(Math.PI * pace),
-  }
-}
 
 /**
  * How far the chest lifts the eye, in metres, and how often.
@@ -140,13 +140,8 @@ export function bobOf(walked: number, amplitude = 1): { rise: number; roll: numb
  * a caption is otherwise looking through a tripod, and every other cue the walk
  * has built stops at the same moment.
  */
-export const BREATH_RISE = 0.008
-export const BREATH_HZ = 0.22
 
 /** Where in the breath the visitor is, given the clock. */
-export function breathOf(seconds: number, amplitude = 1): number {
-  return Math.sin(seconds * BREATH_HZ * 2 * Math.PI) * BREATH_RISE * amplitude
-}
 
 /** How many paces the given distance is, for the footstep the last one made. */
 export function stepsIn(walked: number): number {

@@ -1,0 +1,95 @@
+<script lang="ts">
+  import type { History } from './snapshot.server'
+  import type { Viewer } from '../viewer'
+  import type { Atlas } from '../types'
+  import type { Entry } from '../urban/powers.server'
+  import type { Guide } from '../journey/guide.server'
+  import { localizePath } from '../../i18n/config'
+  import { instant } from '../journey/story'
+  export let rows: History
+  export let atlas: Atlas
+  export let viewer: Viewer | undefined
+  export let places: Guide
+  export let city: (entry: Entry) => void
+  const tr = (en: string, fr: string) => (atlas.fr ? fr : en)
+  const path = (s: string) => localizePath('/' + s, atlas.fr ? 'fr' : 'en')
+  const modes = {
+    walk: tr('Land', 'Terre'),
+    air: tr('Air', 'Air'),
+    sea: tr('Sea', 'Mer'),
+    nen: 'Nen',
+  }
+  let index = 0
+  $: row = rows[index]!
+  $: entry = atlas.directory?.find((e) => e.id === row.site && e.kind === 'city')
+  $: focus = places.find((p) => p.nodes.some((n) => n.id === row.site))?.focus
+  $: pin = atlas.pins.find((p) => p.id === row.site || p.id === focus)
+  $: eventQuery = '?eventId=' + encodeURIComponent(row.id)
+</script>
+
+<article>
+  <button disabled={index === 0} on:click={() => index--} aria-label={tr('Previous', 'Précédent')}
+    >←</button
+  >
+  <select aria-label={tr('World event', 'Événement mondial')} bind:value={index}>
+    {#each rows as r, i (r.id)}<option value={i}>Ch. {r.chapter} · {r.title}</option>{/each}
+  </select>
+  <button
+    disabled={index === rows.length - 1}
+    on:click={() => index++}
+    aria-label={tr('Next', 'Suivant')}>→</button
+  >
+  <p>
+    <strong>{row.label}</strong> · {row.archive
+      ? tr('Archive', 'Archives')
+      : tr('Editorial landmark, not an arrival date', 'Repère éditorial, date d’arrivée inconnue')}
+    {#if row.hours != null}
+      · {instant(row.hours, atlas.fr)}{#if row.until == null}
+        +{/if}{#if row.until != null && row.until !== row.hours}
+        – {instant(row.until, atlas.fr)}{/if}{/if}
+  </p>
+  {#if row.state}<p>{row.state.label} · Ch. {row.state.chapter}</p>{/if}
+  {#each row.stays as stay, i (i)}<p>
+      {stay.actor} · {stay.continuous ? tr('Stay', 'Séjour') : tr('Sighting', 'Observation')} · {stay.start}–{stay.end}
+    </p>{/each}
+  {#each row.legs as leg, i (i)}<p>
+      {leg.origin} → {leg.destination} · {modes[leg.mode]}
+      {leg.via ?? ''} · Ch. {leg.chapter}
+    </p>{/each}
+  {#if pin && viewer}<button on:click={() => viewer?.choose(pin!)}
+      >{tr('Locate region', 'Cadrer la région')}</button
+    >{/if}
+  {#if entry}<button on:click={() => city(entry!)}>{tr('Street map', 'Plan urbain')}</button>{/if}
+  {#if row.event}<a href={path('timeline') + '#event-' + row.event}>Timeline ↗</a>{/if}
+  {#if row.hours != null}<a href={path('earth') + eventQuery}>Black Whale ↗</a><a
+      href={path('ship') + eventQuery}>Ship ↗</a
+    ><a href={path('tour') + eventQuery}>Tour ↗</a>{/if}
+  {#if row.actor}<a href={path('characters/' + row.actor)}>{row.actor} ↗</a>{/if}
+</article>
+
+<style>
+  article {
+    border-left: 2px solid #dcb967;
+    padding: 6px 12px;
+    color: #c5d2cd;
+  }
+  p {
+    margin: 6px 0;
+  }
+  a {
+    color: #8ed8cc;
+    margin-right: 12px;
+  }
+  select,
+  button {
+    background: #102129;
+    color: #f2e7ca;
+    border: 1px solid #38505c;
+    padding: 8px;
+    max-width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 3px;
+    color-scheme: dark;
+  }
+</style>

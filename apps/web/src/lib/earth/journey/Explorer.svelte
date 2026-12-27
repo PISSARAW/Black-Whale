@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte'
+  import Chronicle from '../history/Chronicle.svelte'
   import Chart from './Chart.svelte'
   import Crossing from './Crossing.svelte'
   import type { Bundle } from './bundle.server'
@@ -94,8 +95,17 @@
           aria-pressed={tab === 'ship'}
           on:click={() => toggle('ship')}>Black Whale</button
         >{/if}
+      {#if data.history?.length}<button
+          aria-pressed={tab === 'history'}
+          on:click={() => toggle('history')}>{tr('World history', 'Chronologie mondiale')}</button
+        >{/if}
+      {#if places.some((p) => p.nodes.some((n) => n.id === 'he-058'))}<a href="?lab=1#lab"
+          >{tr('Geography lab', 'Laboratoire géographique')} ↗</a
+        >{/if}
     </nav>
-    {#if tab === 'places' && area && point}
+    {#if tab === 'history' && data.history}
+      <Chronicle rows={data.history} {atlas} {places} {viewer} city={openCity} />
+    {:else if tab === 'places' && area && point}
       <div class="sheet">
         <Chart {atlas} {area} bind:active={node} />
         <div>
@@ -158,6 +168,11 @@
 {/if}
 
 <style>
+  a {
+    color: #8ed8cc;
+    display: inline-block;
+    padding: 8px;
+  }
   section {
     font-size: 14px;
     margin-bottom: 12px;

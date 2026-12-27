@@ -1,5 +1,13 @@
 <script lang="ts">
   import { onMount } from 'svelte'
+  import type Walker from '../ground/Walk.svelte'
+  let Walk: typeof Walker | undefined
+  let walking = false,
+    target = 60
+  async function descend() {
+    Walk = (await import('../ground/Walk.svelte')).default
+    walking = true
+  }
   import { generate } from './city'
   import { draw, marker, flags } from './draw'
   import type { Entry } from './powers.server'
@@ -30,6 +38,7 @@
     draw(c, city, zoom)
   }
   function focus(i?: number) {
+    target = i ?? 60
     zoom = i === undefined ? 1 : 3
     ;[dx, dy] = i === undefined ? [0, 0] : marker(city, i)
     paint()
@@ -83,23 +92,33 @@
       ? 'Simulation locale. Relief, rues et bâtiments imaginés.'
       : 'Local simulation. Terrain, streets and buildings are illustrative.'}
   </p>
-  <canvas
-    bind:this={el}
-    tabindex="0"
-    aria-label={fr ? 'Plan urbain, flèches pour naviguer' : 'City plan, use arrows to pan'}
-    on:keydown={keyboard}
-    on:pointerdown={start}
-    on:pointermove={move}
-    on:lostpointercapture={() => (drag = undefined)}
-  ></canvas>
-  <footer>
-    <button on:click={() => adjust(1 / 1.65)} aria-label={fr ? 'Réduire' : 'Zoom out'}>−</button>
-    <button on:click={() => focus()}>{fr ? 'Ensemble' : 'Full plan'} ×{zoom.toFixed(1)}</button>
-    <button on:click={() => adjust(1.65)} aria-label={fr ? 'Agrandir' : 'Zoom in'}>+</button>
-    {#each [...city.hubs] as [i, f] (i)}<button on:click={() => focus(i)}
-        >{flags[f]} · {labels[f]}</button
-      >{/each}
-  </footer>
+  {#if Walk && walking}<svelte:component
+      this={Walk}
+      {city}
+      {target}
+      {fr}
+      back={() => (walking = false)}
+    />{/if}
+  <div hidden={walking}>
+    <canvas
+      bind:this={el}
+      tabindex="0"
+      aria-label={fr ? 'Plan urbain, flèches pour naviguer' : 'City plan, use arrows to pan'}
+      on:keydown={keyboard}
+      on:pointerdown={start}
+      on:pointermove={move}
+      on:lostpointercapture={() => (drag = undefined)}
+    ></canvas>
+    <footer>
+      <button on:click={descend}>{fr ? 'Descendre dans la rue' : 'Street level'} ↓</button>
+      <button on:click={() => adjust(1 / 1.65)} aria-label={fr ? 'Réduire' : 'Zoom out'}>−</button>
+      <button on:click={() => focus()}>{fr ? 'Ensemble' : 'Full plan'} ×{zoom.toFixed(1)}</button>
+      <button on:click={() => adjust(1.65)} aria-label={fr ? 'Agrandir' : 'Zoom in'}>+</button>
+      {#each [...city.hubs] as [i, f] (i)}<button on:click={() => focus(i)}
+          >{flags[f]} · {labels[f]}</button
+        >{/each}
+    </footer>
+  </div>
 </dialog>
 
 <style>

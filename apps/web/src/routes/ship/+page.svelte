@@ -190,7 +190,10 @@
           {$locale === 'fr' ? 'Citer cet événement' : 'Cite this event'} →
         </a>
       {/if}
-      {#if eventSourceId}
+      {#if eventSourceId}<a
+          data-hatsu-pass
+          href={$link('/earth?eventId=' + encodeURIComponent(eventSourceId))}>Hunter Earth ↗</a
+        >
         <a data-hatsu-pass href={$link(`/timeline#event-${eventSourceId}`)}>
           {$t.discovery.event.openTimeline} →
         </a>

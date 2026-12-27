@@ -22,7 +22,8 @@
   import { onMount } from 'svelte'
   let index = 0
   onMount(() => {
-    const scene = new URLSearchParams(location.search).get('scene')
+    const q = new URLSearchParams(location.search)
+    const scene = q.get('scene') ?? q.get('eventId')
     index = Math.max(
       0,
       rows.findIndex((r) => r.id === scene),

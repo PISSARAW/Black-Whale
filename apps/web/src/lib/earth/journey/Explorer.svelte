@@ -91,6 +91,7 @@
     const q = new URLSearchParams(location.search)
     if (data.history?.some((r) => r.id === q.get('scene'))) tab = 'history'
     if (log.some((e) => e.id === q.get('eventId'))) tab = 'ship'
+    else if (data.history?.some((r) => r.id === q.get('eventId'))) tab = 'history'
   })
 </script>
 

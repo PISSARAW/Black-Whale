@@ -80,8 +80,8 @@ export function landscapeView(
     extent,
     overcast: options.overcast ?? false,
     onFrame: (v) => {
-      p.night.value = Number(!!v.night)
-      if (animate) clock.material.uniforms.time.value = performance.now() * 0.001
+      p.night.value = v.darkness ?? Number(!!v.night)
+      if (animate) clock.material.uniforms.time.value = v.seconds ?? 0
     },
   })
   if (options.center) centerFlyover(model)

@@ -1,24 +1,20 @@
-import {
-  ACESFilmicToneMapping,
-  Color,
-  Fog,
-  Light,
-  PerspectiveCamera,
-  Scene,
-  WebGLRenderer,
-} from 'three'
+import { resize } from './resolution'
+import { environment } from './environment'
+import type { LocatedCity } from '../urban/cache'
+import { Color, Fog, Light, PerspectiveCamera, Scene, WebGLRenderer } from 'three'
 import type { SiteBuilder } from './shared'
 import { builder } from './originals'
 import type { Eye } from './render'
 import type { Space } from './move'
 import type { Visitor } from './arrival'
-import { smooth } from '../urban/approach'
+import { smooth, descentView } from '../urban/approach'
 
 export function originalView(
   canvas: HTMLCanvasElement,
-  id: number,
+  city: LocatedCity,
   options: { late: boolean; v: Visitor; space: Space; site?: SiteBuilder },
 ) {
+  const id = city.s.seed
   const build = options.site ?? builder(id)
   if (!build) return
   const gl = canvas.getContext('webgl2', { antialias: true })
@@ -42,26 +38,27 @@ export function originalView(
     renderer.shadowMap.autoUpdate = false
     renderer.shadowMap.needsUpdate = true
   }
-  if (model.source.startsWith('meteor-city')) {
-    renderer.toneMapping = ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.17
-  }
+  const world = environment(scene, city, model)
   const lights = scene.children
     .filter((l): l is Light => l instanceof Light)
     .map((l) => ({ l, intensity: l.intensity }))
   const sky = (scene.background as Color).clone()
   const fog = new Fog(sky, 25, 150)
   scene.fog = fog
+  const dusk = new Color(0x14233b),
+    cloud = new Color(0x8c999d)
   function weather(v: Eye) {
-    fog.color.copy(sky)
-    if (v.night) fog.color.set(0x14233b)
-    else if (v.rain) fog.color.set(0x8c999d)
+    const wet = v.mist ?? Number(v.rain)
+    fog.color
+      .copy(sky)
+      .lerp(cloud, v.mist ?? Number(v.rain))
+      .lerp(dusk, v.darkness ?? Number(!!v.night))
     scene.background = fog.color
     fog.near = v.height * 0.95 + 10
-    fog.far = v.height * 2 + (v.rain ? 42 : Math.min(860, model.extent * 1.6))
+    fog.far = v.height * 2 + (42 * wet + (1 - wet) * Math.min(860, model.extent * 1.6))
     if (model.extent > 4000) {
       fog.near = v.height * 1.25 + 75
-      fog.far = v.height * 4 + (v.rain ? 180 : 900)
+      fog.far = v.height * 4 + (900 - 720 * wet)
     }
   }
   return {
@@ -71,23 +68,20 @@ export function originalView(
     nav: model.nav,
     look: model.look,
     paint(v: Eye) {
-      const w = canvas.clientWidth,
-        h = canvas.clientHeight
-      if (!w || !h) return
-      if (canvas.width !== w || canvas.height !== h) {
-        renderer.setSize(w, h, false)
-        camera.aspect = w / h
-        camera.updateProjectionMatrix()
-      }
-      for (const { l, intensity } of lights) l.intensity = intensity * (v.night ? 0.22 : 1)
+      if (!resize(renderer, camera, v.level)) return
+      for (const { l, intensity } of lights)
+        l.intensity = intensity * (1 - 0.78 * (v.darkness ?? Number(!!v.night)))
       weather(v)
       camera.position.set(v.x, v.height, v.z)
       camera.rotation.set(-v.pitch, v.yaw + Math.PI, v.roll, 'YXZ')
       model.frame?.(camera, v)
+      world.frame(renderer, v)
       renderer.render(scene, camera)
+      world.overlay(renderer, v)
       model.nav?.after()
     },
     destroy() {
+      world.dispose()
       model.dispose()
       renderer.dispose()
     },
@@ -96,4 +90,9 @@ export function originalView(
 export function originalFlight(rise: number, extent: number) {
   const height = Math.expm1((Math.log1p(rise) * Math.log1p(extent)) / Math.log(1401))
   return { rise: height, lag: 0, pitch: Math.atan2(height, 5 + smooth(0, 40, height) * 2) }
+}
+
+export function cameraPath(level: number, span: number) {
+  const curve = descentView(level)
+  return span ? originalFlight(curve.rise, span) : curve
 }

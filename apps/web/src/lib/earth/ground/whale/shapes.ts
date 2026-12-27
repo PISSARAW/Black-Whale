@@ -38,16 +38,18 @@ export class Scenery {
   build(group: T.Group) {
     const geometries = {
       box: new T.BoxGeometry(),
-      leaf: new T.IcosahedronGeometry(1),
+      leaf: new T.IcosahedronGeometry(1, this.parts.leaf.length < 2800 ? 1 : 0),
       round: new T.DodecahedronGeometry(1),
       pole: new T.CylinderGeometry(1, 1, 1, 9),
       cone: new T.CylinderGeometry(0.13, 1, 1, 7),
     }
-    const mat = new T.MeshLambertMaterial({ flatShading: true })
     const o = new T.Object3D()
     for (const key of Object.keys(geometries) as (keyof typeof geometries)[]) {
-      const items = this.parts[key],
-        mesh = new T.InstancedMesh(geometries[key], mat, items.length)
+      const items = this.parts[key]
+      if (!items.length) continue
+      const mat = new T.MeshLambertMaterial({ flatShading: key === 'box' })
+      mat.userData.earthShape = key
+      const mesh = new T.InstancedMesh(geometries[key], mat, items.length)
       items.forEach(({ pos, size, color, rotation }, i) => {
         o.position.set(...pos)
         o.scale.set(...size)

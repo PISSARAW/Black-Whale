@@ -256,11 +256,12 @@ export function heavens(scene: T.Scene): Original {
     look: -0.48,
     accepts: ({ x, z }) => Math.hypot(x, z) > 186 && Math.abs(x) < 78 && z >= -820 && z < 0,
     frame(camera, v) {
-      sky.material.uniforms.night!.value = Number(!!v.night)
-      sky.material.uniforms.mist!.value = Number(v.rain)
+      sky.material.uniforms.night!.value = v.darkness ?? Number(!!v.night)
+      sky.material.uniforms.mist!.value = v.mist ?? Number(v.rain)
       const fog = scene.fog as T.Fog
-      fog.near = v.rain ? 240 : 900
-      fog.far = (v.rain ? 1650 : 3300) + v.height
+      const wet = v.mist ?? Number(v.rain)
+      fog.near = 900 - 660 * wet
+      fog.far = 3300 - 1650 * wet + v.height
       const t = smooth(12, 1250, v.height)
       camera.position.z = T.MathUtils.lerp(v.z, -195, t)
       sky.position.copy(camera.position)

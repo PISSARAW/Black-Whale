@@ -1,3 +1,4 @@
+import { commute } from './commute'
 import type { Scene } from 'three'
 import type { Original } from '../originals'
 import { sceneryView } from '../sceneryView'
@@ -30,6 +31,7 @@ export function yorkSite(scene: Scene, id: number): Original {
   const p = new District()
   build(p)
   p.skyline()
+  const animate = [47, 53, 54].includes(id) ? commute(p.root) : undefined
   return sceneryView(scene, p, {
     source: 'york-shin/' + name,
     at: [x, z, yaw],
@@ -37,7 +39,8 @@ export function yorkSite(scene: Scene, id: number): Original {
     extent,
     fovWide: id === 54 ? 80 : 67,
     onFrame: (v) => {
-      p.night.value = Number(!!v.night)
+      p.night.value = v.darkness ?? Number(!!v.night)
+      animate?.(v.seconds ?? 0, p.night.value)
     },
   })
 }

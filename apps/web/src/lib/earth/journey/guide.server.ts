@@ -9,6 +9,7 @@ import { ngl } from './ngl.server'
 import { east } from './east.server'
 import { election } from './election.server'
 import { memory } from './memory.server'
+import { additions } from './additions.server'
 import { code } from './region'
 import type { Atlas, XY } from '../types'
 export type Sector = {
@@ -20,18 +21,29 @@ export type Sector = {
   chapter: number
 }
 export function local(a: Atlas, cap: number) {
-  return [whale, exam, estate, tower, york, greed, balsa, ngl, east, election, memory].flatMap(
-    (area) => {
-      const nodes = area.nodes
-        .filter(([, ch]) => (ch ? ch <= cap : cap === Infinity))
-        .map(([id, ch, x, y, en, fr]) => ({ id: code(id), ch, x, y, label: a.fr ? fr : en }))
-      const focus = a.pins.find((p) => p.id === code(area.focus))?.id
-      const extra = nodes.some((n) => n.id === 'he-063') ? ' · Lukso' : ''
-      return nodes.length
-        ? [{ name: (a.fr ? area.fr : area.en) + extra, kind: area.kind, focus, nodes }]
-        : []
-    },
-  )
+  return [
+    whale,
+    exam,
+    estate,
+    tower,
+    york,
+    greed,
+    balsa,
+    ngl,
+    east,
+    election,
+    memory,
+    ...additions,
+  ].flatMap((area) => {
+    const nodes = area.nodes
+      .filter(([, ch]) => (ch ? ch <= cap : cap === Infinity))
+      .map(([id, ch, x, y, en, fr]) => ({ id: code(id), ch, x, y, label: a.fr ? fr : en }))
+    const focus = a.pins.find((p) => p.id === code(area.focus))?.id
+    const extra = nodes.some((n) => n.id === 'he-063') ? ' · Lukso' : ''
+    return nodes.length
+      ? [{ name: (a.fr ? area.fr : area.en) + extra, kind: area.kind, focus, nodes }]
+      : []
+  })
 }
 export function lake(a: Atlas): Sector[] {
   if (!a.outer) return []

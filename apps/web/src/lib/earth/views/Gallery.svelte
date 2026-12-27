@@ -23,8 +23,9 @@
   $: frame = data?.frames[index]
   onMount(() => {
     const controller = new AbortController()
-    const params = new URLSearchParams({ place: id })
-    if (cap !== null) params.set('chapter', String(cap))
+    const params = new URLSearchParams(
+      cap === null ? { place: id } : { place: id, chapter: String(cap) },
+    )
     fetch('/earth/views?' + params, { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw Error()

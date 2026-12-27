@@ -56,7 +56,10 @@ export function software(canvas: HTMLCanvasElement, items: Solid[]) {
       if (canvas.width !== w) canvas.width = w
       if (canvas.height !== h) canvas.height = h
       c.resetTransform()
-      c.fillStyle = v.night ? '#09162e' : v.rain ? '#85939c' : '#aed3dd'
+      const wet = v.mist ?? Number(v.rain),
+        dark = v.darkness ?? Number(!!v.night)
+      c.fillStyle =
+        'rgb(' + (174 - 41 * wet) + ',' + (211 - 64 * wet) + ',' + (221 - 65 * wet) + ')'
       c.fillRect(0, 0, w, h)
       c.fillStyle = '#748377'
       c.fillRect(0, Math.max(0, h / 2 - Math.tan(v.pitch) * h * 0.72), w, h)
@@ -65,14 +68,14 @@ export function software(canvas: HTMLCanvasElement, items: Solid[]) {
       const dist = (s: Solid) => Math.hypot(s.x + s.w / 2 - v.x, s.z + s.d / 2 - v.z)
       const visible = items
         .concat(actors)
-        .filter((s) => s.height > 0.05 && dist(s) < (v.rain ? 52 : 92) + v.height * 2)
+        .filter((s) => s.height > 0.05 && dist(s) < 92 - 40 * wet + v.height * 2)
       visible.sort(
         (a, b) => Number(a.base >= 0) - Number(b.base >= 0) || dist(b) - dist(a) || a.base - b.base,
       )
       for (const box of visible) draw(c, v, box)
-      if (v.night) {
+      if (dark > 0) {
         c.resetTransform()
-        c.fillStyle = '#04173788'
+        c.fillStyle = 'rgba(4,23,55,' + dark * 0.54 + ')'
         c.fillRect(0, 0, w, h)
       }
     },

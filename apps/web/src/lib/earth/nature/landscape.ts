@@ -22,7 +22,7 @@ export function landscape(width: number, patches: Patch[], outer: boolean) {
     const density = 0.53 * noise(u, v) + 0.27 * noise(u * 3, v * 4) + 0.2 * noise(u * 11, v * 15)
     clouds[i] = Math.round(155 * unit((density - 0.54) * 3.3) ** 2)
   }
-  return { ...texture({ f, c, rivers, weather }), clouds }
+  return { ...texture({ f, c, rivers, weather }), clouds, elevation: f.elevation }
 }
 export type Tile = ReturnType<typeof landscape>
 export function layers(atlas: Atlas, width = 768) {

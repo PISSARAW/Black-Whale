@@ -71,13 +71,15 @@ export function whaleIsland(scene: T.Scene, id: number): Original {
         camera.updateProjectionMatrix()
       }
       sky.position.copy(camera.position)
-      sky.material.uniforms.night!.value = Number(!!v.night)
-      sky.material.uniforms.mist!.value = Number(v.rain)
+      const dark = v.darkness ?? Number(!!v.night),
+        wet = v.mist ?? Number(v.rain)
+      sky.material.uniforms.night!.value = dark
+      sky.material.uniforms.mist!.value = wet
       for (const m of [sea, lake])
-        m.material.uniforms.light!.value = v.night ? 0.28 : v.rain ? 0.78 : 1
+        m.material.uniforms.light!.value = (1 - 0.22 * wet) * (1 - dark) + 0.28 * dark
       const fog = scene.fog as T.Fog
       fog.near = v.height + 9
-      fog.far = v.height * 2 + (v.rain ? 53 : 205)
+      fog.far = v.height * 2 + 205 - 152 * wet
     },
     dispose() {
       const materials = new Set<T.Material>()

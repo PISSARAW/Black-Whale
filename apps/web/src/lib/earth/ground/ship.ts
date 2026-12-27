@@ -84,8 +84,8 @@ function vessel(scene: THREE.Scene, floor: number, anchor?: Original['at']) {
         const altitude = -55 + 245 * smooth(22, 151, h)
         cut.constant = -cut.normal.dot(new THREE.Vector3(v.x, altitude, v.z))
       } else cut.constant = 600
-      sky.daylight.value = v.night ? 0.12 : 1
-      phase.value = performance.now() * 0.00012
+      sky.daylight.value = 1 - 0.88 * (v.darkness ?? Number(!!v.night))
+      phase.value = (v.seconds ?? 0) * 0.12
       const orbit = smooth(160, 340, h)
       const tilt = orbit * (1 - smooth(500, 1450, h))
       camera.position.x -= tilt * h * 1.65
@@ -173,7 +173,8 @@ function shipRoom(scene: THREE.Scene, id: number): Original {
       : undefined,
     accepts: room.accepts,
     frame(camera, v) {
-      if (sky instanceof THREE.Mesh) sky.material.color.setScalar(v.night ? 0.065 : 1)
+      if (sky instanceof THREE.Mesh)
+        sky.material.color.setScalar(1 - 0.935 * (v.darkness ?? Number(!!v.night)))
       hull?.update(camera, v, true)
       room.update(v.height)
     },

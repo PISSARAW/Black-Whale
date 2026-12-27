@@ -62,3 +62,29 @@ it.each([
   expect(model.accepts({ x, z })).toBe(false)
   model.dispose()
 })
+
+it.each(['preview-market', 'castor', 'lipa', 'tarsetol', 'battera'])(
+  'opens all stops at %s',
+  async (name) => {
+    const id = 148 + ['preview-market', 'castor', 'lipa', 'tarsetol', 'battera'].indexOf(name)
+    const { scene, model } = await load(id)
+    expect(model.source).toBe('york-shin/' + name)
+    expect(model.stops).toHaveLength(id === 152 ? 4 : 2)
+    for (const stop of model.stops!) {
+      expect(model.accepts(stop), stop.label[0]).toBe(true)
+      expect(model.accepts({ ...stop, z: stop.z + 0.5 })).toBe(true)
+    }
+    model.dispose()
+    expect(scene.children).toHaveLength(0)
+  },
+)
+it('keeps visitors on the causeway and outside the 32 console desks', async () => {
+  const { model } = await load(152)
+  expect(model.accepts({ x: 4, z: -35 })).toBe(false)
+  for (let z = -45; z < 14; z++) expect(model.accepts({ x: 0, z })).toBe(true)
+  for (const s of [-1, 1])
+    for (let i = 0; i < 4; i++)
+      for (let j = 0; j < 4; j++)
+        expect(model.accepts({ x: 260 + s * (2.2 + i * 2.22), z: -5 + j * 4.55 })).toBe(false)
+  model.dispose()
+})

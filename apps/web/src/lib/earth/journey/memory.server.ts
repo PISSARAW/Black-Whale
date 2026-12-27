@@ -12,5 +12,8 @@ export const memory: Region = {
     [64, 0, 65, 45, 'Kurta village', 'Village des Kurta'],
     [65, 0, 84, 64, 'Nancha City', 'Nancha City'],
     [131, 0, 60, 78, 'Elder’s house', 'Maison du doyen'],
+    [160, 396, 12, 66, 'Uga Forest', 'Forêt d’Uga'],
+    [161, 397, 37, 30, 'Kirimori Valley', 'Vallée de Kirimori'],
+    [162, 224, 17, 86, "Zazan's Palace", 'Palais de Zazan'],
   ],
 }

@@ -20,5 +20,6 @@ export const exam: Region = {
     [31, 39, 89, 47, 'Exam hotel', 'Hôtel de l’examen'],
     [32, 148, 81, 16, 'Beeskafmarro', 'Beeskafmarro'],
     [33, 148, 92, 21, 'Dick Sakura', 'Dick Sakura'],
+    [153, 5, 31, 84, 'Tsubashi Street', 'Rue Tsubashi'],
   ],
 }

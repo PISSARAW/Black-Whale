@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { evidence } from '$lib/earth/evidence.server'
   import Feedback from '$lib/earth/bridge/Feedback.svelte'
   import type { Bundle } from '$lib/earth/journey/bundle.server'
   import Lab from '$lib/earth/lab/Lab.svelte'
@@ -6,6 +7,7 @@
   import Earth from '$lib/earth/Earth.svelte'
   import type { Atlas } from '$lib/earth/types'
   export let data: {
+    refs: ReturnType<typeof evidence>
     available: boolean
     atlas: Atlas
     journey: Bundle
@@ -29,6 +31,7 @@
       : 'This reference is unavailable for this reading limit.'}
   </p>{/if}
 {#key data.atlas}<Earth
+    refs={data.refs}
     cap={data.cap}
     edition={data.edition}
     journey={data.journey}

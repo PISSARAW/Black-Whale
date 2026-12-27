@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Evidence from '../Evidence.svelte'
   import { SvelteMap } from 'svelte/reactivity'
   import { onMount } from 'svelte'
   import type Walker from '../ground/Walk.svelte'
@@ -117,6 +118,7 @@
       >{fr ? 'Retour à la carte' : 'Back to map'} ×</button
     >
   </header>
+  <Evidence id={entry.id} label={entry.name} />
   <p>
     {fr
       ? 'Simulation locale. Relief, rues et bâtiments imaginés.'

@@ -1,0 +1,147 @@
+import {
+  Material,
+  Mesh,
+  MeshLambertMaterial,
+  MeshStandardMaterial,
+  MeshPhongMaterial,
+  type Object3D,
+} from 'three'
+import type { Eye } from './render'
+
+// Preserve authored maps, cut planes, animations and material hooks. Detail
+// is in world units so adjacent instances share the same scale and lighting.
+const vertex = `
+  heDimensions=vec3(0.);
+  vec4 heWorld=vec4(transformed,1.);
+  #ifdef USE_INSTANCING
+    heWorld=instanceMatrix*heWorld;
+    heDimensions=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+  #endif
+  hePosition=(modelMatrix*heWorld).xyz;
+`
+const grain = `
+  float heNoise(vec3 p){
+    vec3 q=fract(p*vec3(.1031,.103,.0973));
+    q+=dot(q,q.yzx+33.33);
+    return fract((q.x+q.y)*q.z);
+  }
+  float heStone(vec3 p){
+    vec3 a=floor(p),f=fract(p);
+    f=f*f*(3.-2.*f);
+    vec3 d=vec3(1.,0.,0.);
+    return mix(mix(mix(heNoise(a),heNoise(a+d.xyy),f.x),
+                   mix(heNoise(a+d.yxy),heNoise(a+d.xxy),f.x),f.y),
+               mix(mix(heNoise(a+d.yyx),heNoise(a+d.xyx),f.x),
+                   mix(heNoise(a+d.yxx),heNoise(a+1.),f.x),f.y),f.z);
+  }
+`
+const finish = `
+  vec3 heDelta=cameraPosition-hePosition;
+  float heDist=length(heDelta);
+  vec3 heDx=dFdx(hePosition),heDy=dFdy(hePosition);
+  float hePixel=max(length(heDx),length(heDy));
+  float heFine=1.-smoothstep(.035,.22,hePixel);
+  if(heFine>.001 && heDist<155.){
+    vec3 heN=normalize(cross(heDx,heDy));
+    vec3 heView=heDelta/max(.001,heDist);
+    float heGrazing=pow(1.-clamp(abs(dot(heView,heN)),0.,1.),4.);
+    float heSurface=heStone(hePosition*2.7+heSeed);
+    float heSpeck=(heNoise(floor(hePosition*64.))-.5)*(1.-smoothstep(.006,.026,hePixel));
+    float heWet=heDamp*smoothstep(.55,.98,heN.y);
+    float heFade=heFine*(1.-smoothstep(70.,155.,heDist));
+    float heShade=1.+(heSurface-.5)*.24+heSpeck*.23-heWet*.18;
+    bool heWall=heKind==1. && heDimensions.y>2.3 && max(heDimensions.x,heDimensions.z)>2.4;
+    bool heGlass=diffuseColor.b>diffuseColor.r*1.35 && diffuseColor.g>diffuseColor.r*1.1;
+    if(heKind==2.){
+      float heLeaf=heStone(hePosition*8.+heSeed);
+      heShade*=.7+.58*heLeaf+.23*(heSurface-.5);
+      diffuseColor.rgb+=vec3(.055,.078,.013)*smoothstep(.59,.87,heLeaf)*heFade;
+    }else if(heKind==3. && diffuseColor.r>diffuseColor.g*1.26){
+      float heBark=heStone(hePosition*vec3(17.,1.4,17.)+heSurface);
+      heShade*=.68+.62*heBark;
+    }else if(heKind==1. && heGlass && abs(heN.y)<.04){
+      vec3 reflected=reflect(-heView,heN);
+      float heSky=smoothstep(-.23,.51,reflected.y);
+      vec3 heReflect=mix(vec3(.026,.043,.053),vec3(.31,.52,.67),heSky);
+      diffuseColor.rgb=mix(diffuseColor.rgb,heReflect,.28+.56*heGrazing);
+    }else if(heWall && abs(heN.y)<.04 && hePixel<.09){
+      float heSide=dot(hePosition.xz,vec2(-heN.z,heN.x));
+      vec2 heSize=mix(vec2(.66,.32),vec2(1.65,.78),fract(heSeed));
+      vec2 heUV=vec2(heSide,hePosition.y)/heSize;
+      heUV.x+=mod(floor(heUV.y),2.)*.5;
+      vec2 heJoint=abs(fract(heUV)-.5)*heSize;
+      float heEdge=min(heSize.x*.5-heJoint.x,heSize.y*.5-heJoint.y);
+      float heGap=1.-smoothstep(.003,.009+hePixel,heEdge);
+      float heTile=heNoise(vec3(floor(heUV),heSeed));
+      heShade+=((heTile-.5)*.084-.23*heGap)*(1.-smoothstep(.012,.09,hePixel));
+    }
+    diffuseColor.rgb*=mix(1.,heShade,heFade);
+    diffuseColor.rgb+=vec3(.48,.66,.85)*heFade*heGrazing*(.024+.24*heWet);
+  }
+`
+function shapeCode(shape: string) {
+  if (shape === 'box') return 1
+  if (shape === 'leaf') return 2
+  return shape === 'pole' || shape === 'cone' ? 3 : 0
+}
+function eligible(mat: Material) {
+  return (
+    (mat instanceof MeshLambertMaterial ||
+      mat instanceof MeshStandardMaterial ||
+      mat instanceof MeshPhongMaterial) &&
+    !mat.transparent &&
+    !mat.map
+  )
+}
+export function finishes(root: Object3D, seed: number) {
+  const wet = { value: 0 },
+    place = { value: (seed % 97) * 0.37 }
+  const restore = new Map<Material, () => void>()
+  function attach(mat: Material) {
+    if (restore.has(mat) || !eligible(mat)) return
+    const hook = mat.onBeforeCompile,
+      key = mat.customProgramCacheKey
+    const signature = key.call(mat)
+    mat.customProgramCacheKey = () => signature + '-earth-surface-v1'
+    mat.onBeforeCompile = function (shader, renderer) {
+      hook.call(this, shader, renderer)
+      if (!shader.vertexShader.includes('#include <project_vertex>')) return
+      shader.uniforms.heDamp = wet
+      shader.uniforms.heSeed = place
+      shader.uniforms.heKind = { value: shapeCode(mat.userData.earthShape) }
+      shader.vertexShader =
+        'varying vec3 hePosition,heDimensions;\n' +
+        shader.vertexShader.replace(
+          '#include <project_vertex>',
+          vertex + '\n#include <project_vertex>',
+        )
+      shader.fragmentShader =
+        'varying vec3 hePosition,heDimensions; uniform float heDamp,heSeed,heKind;\n' +
+        grain +
+        shader.fragmentShader.replace(
+          '#include <color_fragment>',
+          '#include <color_fragment>\n' + finish,
+        )
+    }
+    mat.needsUpdate = true
+    restore.set(mat, () => {
+      mat.onBeforeCompile = hook
+      mat.customProgramCacheKey = key
+      mat.needsUpdate = true
+    })
+  }
+  root.traverse((o) => {
+    if (!(o instanceof Mesh)) return
+    if (Array.isArray(o.material)) o.material.forEach(attach)
+    else attach(o.material)
+  })
+  return {
+    frame(v: Eye, inside: boolean) {
+      wet.value = inside ? 0 : (v.mist ?? Number(v.rain))
+    },
+    dispose() {
+      restore.forEach((fn) => fn())
+      restore.clear()
+    },
+  }
+}

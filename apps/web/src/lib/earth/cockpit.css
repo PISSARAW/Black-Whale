@@ -293,7 +293,7 @@ body:has(.earth.immersive) {
 }
 .earth .descent .street {
   mask-image: radial-gradient(
-    circle closest-side,
+    circle farthest-corner,
     black calc(var(--radius) * 0.68),
     transparent var(--radius)
   );
@@ -320,4 +320,62 @@ body:has(.earth.immersive) {
 .earth .tools button:disabled {
   opacity: 0.35;
   cursor: default;
+}
+.earth .launch,
+.earth .mobile-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 18px;
+  background: var(--glass);
+  border: 1px solid #a3cce52b;
+  bottom: 46px;
+  width: max-content;
+  max-width: calc(100% - 150px);
+}
+.earth .launch .york {
+  color: #18232a;
+  background: #edcf91;
+}
+.earth .mobile-nav,
+.earth .launch:empty {
+  display: none;
+}
+@media (max-width: 680px) {
+  .earth .mobile-nav {
+    display: flex;
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    width: calc(100% - 16px);
+    max-width: none;
+  }
+  .earth .mobile-nav button,
+  .earth .launch button {
+    flex: 1;
+    min-height: 44px;
+    padding: 6px;
+    font-size: 13px;
+  }
+  .earth .launch {
+    bottom: calc(70px + env(safe-area-inset-bottom));
+    width: calc(100% - 80px);
+    max-width: none;
+    left: 8px;
+    transform: none;
+  }
+  .earth:has(.mobile-nav) .tools {
+    bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+  .earth:has(.mobile-nav) :is(.meter, .readout) {
+    display: none;
+  }
+  .earth:has(.mobile-nav) .card {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  .earth:has(.mobile-nav) :is(.panel, .list) {
+    max-height: calc(100% - 148px - env(safe-area-inset-bottom));
+  }
 }

@@ -1,0 +1,305 @@
+.earth {
+  --paper: #f8fafd;
+  --ink: #263238;
+  --lift: 0 2px 6px #0004, 0 1px 2px #0003;
+  background: #020305;
+  font: 14px/1.4 system-ui;
+}
+.earth .stage {
+  background-image: url('./stars.svg');
+  background-size: 563px 431px;
+  background-position: center;
+}
+.earth :is(.finder, .dock, .tools, .launch, .mobile-nav) {
+  border: none;
+  border-radius: 30px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--lift);
+  padding: 3px;
+  gap: 2px;
+}
+.earth :is(.finder, .dock, .tools, .launch, .mobile-nav) button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 24px;
+  color: inherit;
+}
+.earth :is(.finder, .dock, .tools, .launch, .mobile-nav) button:hover,
+.earth .dock button[aria-pressed='true'] {
+  background: #dce9ff;
+  color: #094ca6;
+}
+.earth :is(.finder, .dock, .tools, .launch, .mobile-nav, .layers):focus-within {
+  outline: 2px solid #78adff;
+}
+.earth :is(.finder, .dock, .tools, .launch, .mobile-nav) :focus-visible {
+  outline: 2px solid #2568bb;
+}
+.earth .finder input {
+  color-scheme: light;
+  padding: 4px 8px;
+  color: var(--ink);
+  outline: none;
+}
+.earth .finder input::placeholder {
+  color: #59636d;
+}
+.earth .finder input::-webkit-search-cancel-button {
+  display: none;
+}
+.earth .atlas-menu {
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  box-shadow:
+    0 -6px,
+    0 6px;
+}
+.earth .screen-icon {
+  width: 18px;
+  height: 18px;
+  --edge: linear-gradient(currentColor 0 0);
+  background:
+    var(--edge) left top,
+    var(--edge) right top,
+    var(--edge) left bottom,
+    var(--edge) right bottom;
+  background-size: 7px 7px;
+  background-repeat: no-repeat;
+  mask:
+    linear-gradient(90deg, black 2px, transparent 2px 16px, black 16px),
+    linear-gradient(black 2px, transparent 2px 16px, black 16px);
+}
+.earth .screen-icon.restore {
+  mask:
+    linear-gradient(90deg, transparent 5px, black 5px 13px, transparent 13px),
+    linear-gradient(transparent 5px, black 5px 13px, transparent 13px);
+}
+.earth .ruler-icon {
+  width: 22px;
+  height: 11px;
+  border: 2px solid;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, transparent 0 3px, currentColor 3px 4px) top / 100%
+    4px no-repeat;
+  transform: rotate(-35deg);
+}
+.earth .tools {
+  display: flex;
+  gap: 7px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.earth .tools button {
+  background: var(--paper);
+  box-shadow: var(--lift);
+  font-size: 23px;
+}
+.earth .tools button:first-child {
+  font: 600 15px system-ui;
+}
+.earth .tools button:nth-last-child(2) {
+  border-radius: 24px 0 0 24px;
+}
+.earth .tools button:last-child {
+  border-radius: 0 24px 24px 0;
+  margin-left: -7px;
+}
+.earth .compass {
+  width: 14px;
+  height: 30px;
+  background: linear-gradient(#df3931 50%, #85909b 50%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.earth .layers {
+  position: absolute;
+  left: 16px;
+  bottom: 48px;
+  display: grid;
+  align-content: end;
+  width: 74px;
+  height: 68px;
+  overflow: hidden;
+  border: 2px solid white;
+  border-radius: 12px;
+  box-shadow: var(--lift);
+  background:
+    linear-gradient(35deg, transparent 58%, white 59% 61%, transparent 62%),
+    linear-gradient(115deg, #89caff 35%, #e0efe3 36% 50%, #b4dba4 50%);
+}
+.earth .layers span {
+  background: #142638dd;
+  color: white;
+  font: 500 12px/22px system-ui;
+  text-align: center;
+}
+.earth .layers select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.earth .launch {
+  left: 398px;
+  top: 16px;
+  bottom: auto;
+  transform: none;
+}
+.earth .launch .york {
+  background: #d5e7ff;
+  color: #07458e;
+}
+.earth :is(.readout, .meter) {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  bottom: 3px;
+  color: white;
+  text-shadow:
+    0 1px 3px black,
+    0 0 4px black;
+}
+.earth .notice {
+  bottom: 128px;
+}
+.earth .list {
+  background: var(--paper);
+  color: var(--ink);
+  width: min(370px, calc(100% - 96px));
+  top: 70px;
+  padding: 12px;
+}
+.earth .list :is(small, span, p) {
+  color: #526579;
+}
+.earth .list button {
+  border-color: #dde4ee;
+}
+.earth .list button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  color: #094ca6;
+  background: #e4efff;
+  border-radius: 8px;
+}
+.earth :is(.card, .panel, .list) {
+  z-index: 1;
+}
+.earth :is(.card, .panel) :is(h1, h2) {
+  font: 500 24px/1.25 system-ui;
+}
+.earth:has(:is(.panel, .list, .card):not([hidden])) .layers {
+  display: none;
+}
+@media (min-width: 681px) and (max-width: 950px) {
+  .earth .launch {
+    top: 74px;
+    left: 16px;
+  }
+}
+@media (max-width: 680px), (max-height: 440px) {
+  .earth .tools,
+  .earth.local .tools {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .earth .tools button:nth-last-child(2) {
+    border-radius: 0 0 24px 24px;
+    order: 4;
+    margin-top: -5px;
+  }
+  .earth .tools button:last-child {
+    border-radius: 24px 24px 0 0;
+    margin: 0;
+    order: 3;
+  }
+  .earth .launch {
+    top: 64px;
+    left: 8px;
+    width: auto;
+    max-width: calc(100% - 16px);
+  }
+  .earth .launch button {
+    flex: auto;
+    padding: 6px 10px;
+  }
+  .earth .list {
+    top: 62px;
+    width: calc(100% - 68px);
+  }
+  .earth .layers {
+    left: 10px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    width: 65px;
+    height: 60px;
+  }
+  .earth .mobile-nav {
+    width: auto;
+    min-width: calc(100% - 16px);
+  }
+  .earth .mobile-nav button {
+    flex: 1;
+  }
+}
+@media (max-height: 440px) {
+  .earth .launch {
+    display: none;
+  }
+  .earth .tools {
+    gap: 0;
+  }
+  .earth .tools button {
+    min-height: 36px;
+  }
+}
+.earth .card {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--lift);
+}
+.earth .card article {
+  margin: 0 0 14px;
+}
+.earth .card :is(p, small, .references) {
+  color: #526579;
+}
+.earth .card :is(a, summary, strong) {
+  color: #1558a1;
+}
+.earth .card .references {
+  border-color: #d1dce8;
+}
+.earth .card :is(button, article button, .strip button) {
+  background: #e8eff8;
+  color: #174e8b;
+  border: 1px solid #d6e0ed;
+  border-radius: 22px;
+}
+.earth .card :is(article > button:last-child, button[aria-pressed='true'], button:hover) {
+  background: #175cb9;
+  color: white;
+  border-color: #175cb9;
+}
+.earth .card :focus-visible {
+  outline-color: #518df3;
+}
+.earth.local .tools {
+  flex-direction: column;
+  gap: 5px;
+}
+.earth.local .tools button {
+  margin: 0;
+  border-radius: 50%;
+}
+@media (max-width: 680px) {
+  .earth:not(.immersive) .mobile-nav {
+    left: 8px;
+    transform: none;
+    min-width: calc(100% - 88px);
+  }
+}

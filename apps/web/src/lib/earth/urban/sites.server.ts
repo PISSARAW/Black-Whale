@@ -26,8 +26,12 @@ const cities = [
   [143, 235, 'Luonton City'],
   [144, 243, 'Mandai City'],
   [145, 234, 'Taba City'],
+  [173, Infinity, 'Shanha City'],
+  [175, Infinity, 'Glam Gas Land'],
+  [178, Infinity, 'Sunaka'],
 ] as const
 function parentOf(n: number) {
+  if (n === 175) return 'he-005'
   if (n >= 133 && n <= 139) return 'he-085'
   if (n >= 143 && n <= 145) return 'he-088'
   return n === 97 ? 'he-088' : n >= 68 && n <= 80 ? 'he-066' : undefined

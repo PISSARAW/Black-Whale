@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Evidence from '../Evidence.svelte'
   import { onMount } from 'svelte'
   import Bookmark from './Bookmark.svelte'
   import type { Bundle } from '../journey/bundle.server'
@@ -23,6 +24,7 @@
   >
   {#if place}
     <h2>{place.label}</h2>
+    <Evidence id={place.id} label={place.label} chapter={place.chapter} />
     <p>
       {fr ? 'Position exacte inconnue' : 'Exact position unknown'}{#if place.chapter}
         · {fr ? 'Repère de lecture' : 'Reading checkpoint'} · Ch. {place.chapter}{/if}

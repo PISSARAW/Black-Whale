@@ -36,7 +36,23 @@ export class District extends SetPiece {
  float window=step(.16,f.x)*step(f.x,.84)*step(.18,f.y)*step(f.y,.86)*(1.-abs(face.y));
  vec3 base=pow(tint,vec3(.4545))*(.84+.16*face.x-.08*face.z);
  vec3 pane=mix(vec3(.12,.22,.33),vec3(.56,.74,.83),.2+seed*.29+.4*smoothstep(5.,80.,pos.y));
- vec3 day=mix(base,pane,window);
+ vec3 view=normalize(cameraPosition-pos);
+ vec3 ray=reflect(-view,face);
+ float horizon=.10+.19*rand(vec2(floor(atan(ray.x,ray.z)*15.),3.));
+ float sky=smoothstep(horizon-.025,horizon+.025,ray.y);
+ float shade=1.-.32*(1.-smoothstep(.17,.32,f.y));
+ float fresnel=pow(1.-clamp(abs(dot(view,face)),0.,1.),3.);
+ float detail=1.-smoothstep(.035,.28,max(fwidth(grid.x),fwidth(grid.y)));
+ float mullion=1.-smoothstep(.009,.028,abs(f.x-.5));
+ float blind=step(.73,seed)*step(.69-seed*.18,f.y);
+ vec3 reflection=mix(vec3(.13,.185,.23),vec3(.67,.84,.96),sky);
+ pane=mix(pane,reflection,.32+.43*fresnel);
+ pane=mix(pane,vec3(.66,.62,.53),.5*blind);
+ pane*=1.-.48*mullion*detail;
+ float ledge=smoothstep(.84,.89,f.y)*(1.-smoothstep(.89,.94,f.y));
+ base*=1.+detail*(ledge*.18-.15*step(.96,f.y));
+ base*=.78+.22*smoothstep(0.,19.,pos.y);
+ vec3 day=mix(base,pane*mix(1.,shade,detail),window);
  vec3 light=mix(vec3(.99,.78,.45),vec3(.58,.88,1.),step(.82,seed));
  vec3 dark=mix(base*.2,light*(.63+.32*seed),window*step(.61,seed));
  vec3 c=mix(day,dark,night);
@@ -70,6 +86,17 @@ export function horizon(p: District) {
       [0x587488, 0x75889b, 0x8e807e, 0x4c6676][j % 4]!,
     )
     if (j % 3 === 0) p.high([x, h + 4, z], [11, 8, 11], 0x52677c)
+    if (j % 3 === 1) {
+      for (let k = 0; k < 4; k++) {
+        const w = 11 - k * 2
+        p.high([x, h + 2 + k * 4, z], [w, 4, w], 0xb8a684)
+        p.box([x, h + 4 + k * 4, z], [w + 0.4, 0.3, w + 0.4], gilt)
+      }
+    }
+    if (j % 3 === 2) {
+      p.add('pole', [x, h + 1, z], [5, 2, 5], ink)
+      p.add('round', [x, h + 2, z], [4.8, 5.3, 4.8], jade)
+    }
     if (j % 5 === 0) p.beam([x, h, z], [x, h + 17, z], 0.22, iron)
   }
 }

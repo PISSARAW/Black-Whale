@@ -1,0 +1,175 @@
+import {
+  type SetPiece,
+  hash,
+  cream,
+  wood,
+  iron,
+  glass,
+  red,
+  tree,
+  tiles,
+  hills,
+  tau,
+} from '../exam/kit'
+import { ink, jade, claret, gilt } from '../york/city'
+import { avenue, clock } from '../ants/streets'
+import { hall } from './shops'
+
+const labels: Record<number, string> = {
+  165: 'LAPET',
+  167: 'FĀNLĪN',
+  168: 'VARVARD',
+  169: 'MIWAL',
+  184: 'ZEGIN',
+}
+export function campus(p: SetPiece, id: number) {
+  const wall = id === 167 ? 0xe4ebe5 : id === 169 ? 0xd4bf8e : 0x9b5140
+  hills(p)
+  p.base(0x77965b)
+  p.limit = (x, z) => Math.abs(x) < 26 && z > -36 && z < 5.4
+  p.box([0, 0.01, -20], [7.5, 0.05, 63], 0xc1ac91)
+  for (const s of [-1, 1])
+    for (let i = -5; i <= 0; i++) tree(p, [s * 9, 0, i * 6], id === 184 ? 13 : 8)
+  p.box([0, 7, 17], [40, 14, 14], wall)
+  for (let j = 0; j < 4; j++) {
+    const y = 2 + j * 3.4
+    p.box([0, y + 1.54, 17], [41, 0.32, 14.4], cream)
+    for (let i = -6; i <= 6; i++) {
+      p.box([i * 3, y, 9.91], [1.76, 2.38, 0.24], glass)
+      p.box([i * 3, y, 9.71], [0.12, 2.38, 0.17], cream)
+    }
+  }
+  p.box([0, 2.4, 9.5], [5, 4.8, 0.68], wood)
+  for (const x of [-7, -4, 4, 7]) {
+    p.add('pole', [x, 3.8, 6.6], [0.52, 7.6, 0.52], cream)
+    p.add('pole', [x, 0.42, 6.6], [0.84, 0.85, 0.84], cream)
+  }
+  p.box([0, 7.83, 8], [17, 0.84, 5.1], cream)
+  p.sign([0, 6.79, 5.47], labels[id]!, 7.6, '#233a42', '#fbe3af')
+  top(p, id)
+}
+function top(p: SetPiece, id: number) {
+  if (id === 167) {
+    p.box([0, 16, 14], [1.64, 6, 1.3], red)
+    p.box([0, 16.9, 14], [5, 1.64, 1.31], red)
+    return
+  }
+  if (id === 184) {
+    for (const s of [-1, 1]) {
+      p.box([0, 16, 17 + s * 4], [42, 0.46, 9.9], ink, [s * 0.49, 0, 0])
+      for (let i = 0; i < 20; i++) p.box([s * (4 + i), 1.45, 5.9], [0.11, 2.9, 0.13], iron)
+      p.box([s * 13.4, 2, 5.9], [19, 0.15, 0.13], iron)
+    }
+    return
+  }
+  if (id === 168) {
+    p.box([0, 17, 14], [6, 9, 7], 0x974737)
+    clock(p, 18, 10.43)
+    p.add('cone', [0, 25, 14], [5.3, 8, 5.3], ink)
+    return
+  }
+  p.add('round', [0, 14, 17], [8, 7.5, 7.5], id === 165 ? jade : gilt)
+  p.beam([0, 20, 17], [0, 26, 17], 0.13, iron)
+  p.box([2, 24, 17], [4, 2, 0.1], id === 165 ? claret : jade)
+}
+export function shanha(p: SetPiece, id: number) {
+  tiles(p, [42, 40], 0xb79e80)
+  hills(p)
+  p.limit = (x, z) => Math.abs(x) < 10 && Math.abs(z) < 31
+  for (const s of [-1, 1])
+    for (let j = -4; j <= 4; j++) {
+      const z = j * 8,
+        x = s * 15,
+        h = 5 + hash(j, s) * 4
+      p.box([x, h / 2, z], [8, h, 7.67], j % 2 ? 0xf5c598 : 0xe6d4ae)
+      for (const a of [-1, 1]) {
+        p.box([x + a * 2.08, h + 0.9, z], [4.92, 0.3, 8.52], 0x9b5036, [0, 0, -a * 0.42])
+        p.box([s * 10.91, 3.4, z + a * 2], [0.21, 2.31, 2.2], jade)
+        p.box([s * 10.76, 3.4, z + a * 2], [0.16, 2.3, 0.15], cream)
+      }
+      p.box([s * 10.9, 1.45, z], [0.23, 2.9, 1.72], wood)
+      if (j % 2 === 0) tree(p, [s * 8.6, 0, z], 7)
+    }
+  if (id === 174) totoria(p)
+  else square(p)
+}
+function square(p: SetPiece) {
+  for (let j = -15; j <= 15; j++)
+    for (let i = -4; i <= 4; i++)
+      p.box([i * 1.5, 0.04, j * 2], [1.47, 0.08, 1.94], (i + j) % 2 ? 0xbbada0 : 0xc9bbab)
+  for (const x of [-6, 6]) p.box([x, 3.6, 24], [0.35, 7.2, 0.35], wood)
+  p.sign([0, 6, 24], 'SHANHA', 12, '#275e5a', '#ffeccd')
+}
+function totoria(p: SetPiece) {
+  p.block(0, 7, 3.8, 3.8)
+  p.box([0, 8, 7], [5.7, 16, 5.7], 0xc08d60)
+  for (const y of [0.6, 9.4, 14.8, 16]) p.box([0, y, 7], [6.62, 0.52, 6.62], cream)
+  clock(p, 12, 4.09)
+  p.add('cone', [0, 19, 7], [5, 6.41, 5], jade)
+  for (let j = 0; j < 12; j++) {
+    const x = Math.sin((j * tau) / 12) * 5,
+      z = 7 + Math.cos((j * tau) / 12) * 5
+    p.add('pole', [x, 0.51, z], [0.17, 1.02, 0.17], iron)
+    p.block(x, z, 0.4, 0.4)
+  }
+}
+export function glam(p: SetPiece) {
+  avenue(p, 175, claret)
+  for (let i = 0; i < 6; i++) {
+    const z = i * 8 - 8
+    for (const s of [-1, 1]) {
+      p.box([s * 7, 6, z], [0.38, 12, 0.4], gilt)
+      p.block(s * 7, z, 0.5, 0.5)
+      p.box([s * 6, 7.6, z], [1.9, 4.5, 0.22], i % 2 ? jade : claret)
+      for (let j = 0; j < 8; j++)
+        p.add('round', [s * 6.86, 5.6 + j * 0.57, z - 0.18], [0.16, 0.16, 0.16], 0xffda73)
+    }
+    p.beam([-7, 11, z], [7, 11, z], 0.034, iron)
+    for (let j = -8; j <= 8; j++)
+      p.add('round', [j * 0.81, 10.8, z], [0.19, 0.24, 0.19], j % 2 ? 0xff7396 : 0xffe399)
+  }
+  p.sign([0, 7.3, 0], 'GLAM GAS LAND', 10, '#672040', '#ffdc88')
+}
+export function show(p: SetPiece, id: number) {
+  const royal = id === 177,
+    c = royal ? claret : 0x353964
+  hall(p, c, 10)
+  p.box([0, 0.03, -3], [3, 0.06, 20], c)
+  p.box([0, 0.62, 9], [19, 1.24, 7], wood)
+  p.limit = (x, z) => Math.abs(x) < 9.36 && z > -12.4 && z < 5.1
+  for (const s of [-1, 1]) {
+    for (let j = 0; j < 5; j++)
+      p.add('pole', [s * (5.6 + j * 0.76), 5, 7], [0.65, 10, 0.65], j % 2 ? c : 0x601f37)
+    for (let j = 0; j < 8; j++)
+      for (let i = 0; i < (royal ? 6 : 4); i++) {
+        const x = s * (2.3 + i * 1.15),
+          z = j * 1.72 - 10
+        p.box([x, 0.52, z], [1, 0.64, 0.94], c)
+        p.box([x, 1.04, z - 0.46], [1, 1.4, 0.18], c)
+        p.box([x, 1.76, z - 0.46], [1, 0.07, 0.19], gilt)
+        p.block(x, z, 0.73, 0.71)
+      }
+  }
+  stage(p, c, royal)
+}
+function stage(p: SetPiece, c: number, royal: boolean) {
+  p.box([0, 8.6, 7], [19, 2.8, 0.72], c)
+  for (let i = -12; i <= 12; i++)
+    p.add('round', [i * 0.65, 7.2, 6.57], [0.16, 0.16, 0.16], 0xffedb5)
+  p.sign([0, 5.2, 12.71], royal ? 'ROYAL GLAM' : 'BAR JACK PRINCESS', 9, '#301a32', '#ffdc84')
+  if (!royal)
+    for (const y of [1.32, 1.8, 2.26])
+      p.add('pole', [0, y, 9], [2.5 - y * 0.58, 0.5, 2.5 - y * 0.58], y === 1.8 ? cream : claret)
+}
+export function sunaka(p: SetPiece) {
+  avenue(p, 178, 0xcc8242)
+  p.block(0, 16, 9, 4)
+  for (const s of [-1, 1]) {
+    p.add('pole', [s * 6, 6, 16], [2.3, 12, 2.3], 0xc99157)
+    p.add('cone', [s * 6, 15, 16], [3.3, 6, 3.3], jade)
+    for (let i = 0; i < 4; i++) p.box([s * (2 + i), 6.8, 15], [0.6, 1.48, 2], cream)
+  }
+  p.box([0, 3.3, 16], [12, 6.6, 3.1], 0xcfad7d)
+  p.box([0, 2.52, 14.33], [4, 5.04, 0.29], wood)
+  p.sign([0, 5.85, 14.27], 'SUNAKA', 5.7, '#683b28', '#ffe2ad')
+}

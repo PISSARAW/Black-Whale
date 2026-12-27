@@ -26,7 +26,7 @@ it('lands at every published destination on both projections', () => {
   const atlas = build(null)
   const near = approach(atlas)
   const size = { width: 390, height: 844 }
-  expect(atlas.pins.filter((p) => p.id.startsWith('he-'))).toHaveLength(147)
+  expect(atlas.pins.filter((p) => p.id.startsWith('he-'))).toHaveLength(185)
   for (const p of atlas.pins) {
     expect(
       p.at.every((n) => n >= 0 && n <= 1),
@@ -69,9 +69,9 @@ import { landmarks, orient } from './ground/landmarks'
 import { streetscape } from './ground/doors'
 import { clear } from './ground/move'
 
-it('starts on traversable ground for all 158 destinations', () => {
+it('starts on traversable ground for all 196 destinations', () => {
   const atlas = build(null)
-  expect(atlas.pins).toHaveLength(158)
+  expect(atlas.pins).toHaveLength(196)
   for (const p of atlas.pins) {
     const city = plan(seedId(p.id)),
       kind = terrain(p.id),
@@ -140,5 +140,39 @@ it('keeps the new mainland stops inside their countries', () => {
     const id = p.id < 'he-143' ? 'he-085' : 'he-088'
     const country = patches.find((r) => r.id === id && r.band === 'member')!
     expect(inside(p.at, country.ring), p.label).toBe(true)
+  }
+})
+it('reveals the markets, Castor railway and Battera route in reading order', () => {
+  for (const [id, ch] of [
+    ['he-051', 85],
+    ['he-148', 87],
+    ['he-149', 110],
+    ['he-150', 110],
+    ['he-151', 126],
+    ['he-152', 126],
+  ] as const) {
+    expect(
+      build(ch - 1).pins.some((p) => p.id === id),
+      id,
+    ).toBe(false)
+    expect(
+      build(ch).pins.some((p) => p.id === id),
+      id,
+    ).toBe(true)
+  }
+})
+it('keeps adaptations out of chapter-limited maps, including the last chapter', () => {
+  const full = build(null),
+    limited = build(420)
+  for (let i = 153; i <= 185; i++) {
+    const id = 'he-' + i
+    expect(
+      full.pins.some((p) => p.id === id),
+      id,
+    ).toBe(true)
+    expect(
+      limited.pins.some((p) => p.id === id),
+      id,
+    ).toBe(i < 170)
   }
 })

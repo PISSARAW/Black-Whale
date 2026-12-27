@@ -25,10 +25,10 @@ function disk(ctx: CanvasRenderingContext2D, s: Size, r: number) {
     y = s.height / 2
   ctx.beginPath()
   ctx.arc(x, y, r, 0, Math.PI * 2)
-  ctx.strokeStyle = '#6fb2ba'
-  ctx.shadowColor = '#468f9e'
-  ctx.shadowBlur = 35
-  ctx.lineWidth = 4
+  ctx.strokeStyle = '#95c6ff'
+  ctx.shadowColor = '#377bc9'
+  ctx.shadowBlur = 19
+  ctx.lineWidth = 2
   ctx.stroke()
   ctx.lineWidth = 1
   ctx.shadowBlur = 10
@@ -54,14 +54,14 @@ function shade(ctx: CanvasRenderingContext2D, size: Size, r: number) {
   const x = size.width / 2,
     y = size.height / 2
   const sun = ctx.createLinearGradient(x - r * 0.7, y - r * 0.7, x + r * 0.7, y + r * 0.7)
-  sun.addColorStop(0, '#fff4d529')
-  sun.addColorStop(0.5, '#30567a00')
+  sun.addColorStop(0, '#d6e8ff40')
+  sun.addColorStop(0.5, '#5087d21c')
   sun.addColorStop(1, '#010619cd')
   ctx.fillStyle = sun
   ctx.fillRect(0, 0, size.width, size.height)
   const g = ctx.createRadialGradient(x, y, r * 0.54, x, y, r)
   g.addColorStop(0, 'rgba(4,11,14,0)')
-  g.addColorStop(0.95, 'rgba(4,11,14,.46)')
+  g.addColorStop(0.95, 'rgba(6,23,56,.29)')
   g.addColorStop(1, 'rgba(127,199,255,.68)')
   ctx.fillStyle = g
   ctx.fillRect(0, 0, size.width, size.height)
@@ -149,7 +149,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     if (!world.image) grid(ctx, project)
     if (!pose.flat) shade(ctx, size, r)
     ctx.restore()
-    ctx.font = '600 12px system-ui'
+    ctx.font = '500 13px system-ui'
     labels = layout(atlas, {
       size,
       pose,
@@ -251,6 +251,10 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     choose,
     home,
     zoom: (factor: number) => zoom({ factor }),
+    zoomTo(level: number) {
+      travel.stop()
+      zoom({ factor: level / pose.zoom })
+    },
     toggle: () => {
       travel.stop()
       motion.stop()

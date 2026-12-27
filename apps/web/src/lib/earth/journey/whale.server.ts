@@ -7,7 +7,7 @@ export const whale: Region = {
   nodes: [
     [15, 1, 16, 72, 'Harbour', 'Port'],
     [16, 1, 36, 53, 'Mito’s house', 'Maison de Mito'],
-    [17, 1, 53, 30, 'Forest', 'Forêt'],
+    [17, 1, 53, 30, 'Snakebeech Forest', 'Forêt de Snakebeech'],
     [18, 1, 74, 40, 'Swamp Lord pond', 'Étang du maître du marais'],
   ],
 }

@@ -1,3 +1,5 @@
+import { spatial } from './spatial'
+import { VISITOR_RADIUS } from '../../walking/gait'
 import type { Home, Point, Box } from './metres'
 import type { Space } from './move'
 const width = 1.9
@@ -30,13 +32,16 @@ export function contains(b: Box, p: Point) {
 }
 export function streetscape(homes: Home[], coastal: boolean): Space {
   const plans = homes.map(layout)
+  const floors = spatial(plans, (plan) => plan.box, 1.5)
+  const walls = plans.flatMap((p) => p.walls)
+  const nearbyWalls = spatial(walls, (b) => b, VISITOR_RADIUS)
   function floor(p: Point) {
-    for (const plan of plans) {
+    for (const plan of floors(p)) {
       if (contains(plan.box, p)) return 0.54
       const j = plan.stairs.findIndex((b) => contains(b, p))
       if (j >= 0) return (j + 1) * 0.18
     }
     return 0
   }
-  return { walls: plans.flatMap((p) => p.walls), floor, shore: coastal ? 80 : 0 }
+  return { walls, nearbyWalls, floor, shore: coastal ? 80 : 0 }
 }

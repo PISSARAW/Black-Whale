@@ -14,7 +14,7 @@ export function prepareSite(id: number, room = '', free = true): Promise<SiteBui
   if ([114, 115, 116, 117].includes(id))
     return import('./ship').then((m) => (scene) => m.shipSite(scene, id, free))
   if ([44, 45, 46].includes(id)) return arenaSite(id, room)
-  return district(id)
+  return extra(id)
 }
 
 function worldPlace(id: number) {
@@ -34,7 +34,7 @@ function antPlace(id: number) {
 }
 
 function yorkPlace(id: number) {
-  return (id >= 47 && id <= 59) || [128, 129].includes(id)
+  return (id >= 148 && id <= 152) || (id >= 47 && id <= 59) || [128, 129].includes(id)
 }
 
 function district(id: number): Promise<SiteBuilder> | undefined {
@@ -42,7 +42,7 @@ function district(id: number): Promise<SiteBuilder> | undefined {
   if (worldPlace(id)) return import('./world/site').then((m) => m.worldSite)
   if (id >= 103 && id <= 108) return import('./election/site').then((m) => m.electionSite)
   if (antPlace(id)) return import('./ants/site').then((m) => m.antSite)
-  if (yorkPlace(id)) return import('./york/site').then((m) => m.yorkSite)
+  if (yorkPlace(id)) return yorkBuilder(id)
   if (estatePlace(id)) return import('./zoldik/site').then((m) => m.estateSite)
   if (examPlace(id)) return import('./exam/site').then((m) => m.examSite)
   if ([14, 15, 16, 17, 18].includes(id)) return import('./whale/island').then((m) => m.whaleIsland)
@@ -60,4 +60,15 @@ function examPlace(id: number) {
 
 function estatePlace(id: number) {
   return id >= 34 && id <= 43
+}
+
+function yorkBuilder(id: number) {
+  return id >= 148
+    ? import('./york/railway').then((m) => m.railwaySite)
+    : import('./york/site').then((m) => m.yorkSite)
+}
+
+function extra(id: number) {
+  if (id >= 153 && id <= 185) return import('./atlas/site').then((m) => m.atlasSite)
+  return district(id)
 }

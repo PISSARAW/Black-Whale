@@ -1,3 +1,4 @@
+import { region } from './region'
 import { gpu } from './gpu'
 import { preview } from './preview'
 import type { Layers } from './landscape'
@@ -73,6 +74,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     timer = window.setTimeout(send, delay)
   }
   function prepare(layers: Layers) {
+    region(atlas).layers = layers
     quick = preview(layers)
     try {
       live = gpu(layers)
@@ -153,6 +155,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
       if (image) ctx.drawImage(image, 0, 0, size.width, size.height)
     },
     view(pose: Pose, size: Size) {
+      region(atlas).flat = pose.flat
       last = { pose, size }
       invalidate()
     },

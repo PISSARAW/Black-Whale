@@ -22,13 +22,13 @@ describe('Political atlas', () => {
   })
   it('keeps unresolved borders unlocated and links district to landmark', () => {
     const countries = entries.filter((e) => e.kind === 'country')
-    expect(countries).toHaveLength(6)
+    expect(countries).toHaveLength(8)
     expect(countries.every((e) => !e.focus)).toBe(true)
     expect(entries.find((e) => e.id === 'he-035')).toMatchObject({
       parent: 'he-034',
       focus: 'he-036',
     })
-    expect(cities).toHaveLength(25)
+    expect(cities).toHaveLength(28)
     expect(new Set(entries.map((e) => e.id)).size).toBe(entries.length)
   })
   it('does not disclose records before chapter gates or emit dangling links', () => {

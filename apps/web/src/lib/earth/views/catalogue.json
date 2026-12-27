@@ -238,8 +238,15 @@
     ]
   },
   "he-017": {
-    "article": "Chapter_64",
+    "article": "Snakebeech_Forest",
     "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "8/8e/Chap_01_-_Foxbear.png/revision/latest/scale-to-width-down/536?cb=20170912112837",
+        "credit": "Snakebeech_Forest",
+        "number": "Ch. 1"
+      },
       {
         "media": "Manga",
         "kind": "scene",
@@ -248,18 +255,25 @@
         "number": "Ch. 64"
       },
       {
+        "media": "2011",
+        "kind": "view",
+        "path": "3/3c/76_-_Kite_meets_young_Gon.png/revision/latest/scale-to-width-down/536?cb=20180909031233",
+        "credit": "Snakebeech_Forest",
+        "number": "Ep. 76"
+      },
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "d/d0/Snakebeechforest1999.png/revision/latest/scale-to-width-down/536?cb=20221226234217",
+        "credit": "Snakebeech_Forest",
+        "number": "Ep. 1"
+      },
+      {
         "media": "1999",
         "kind": "scene",
         "path": "a/ae/HxH99_EP46_Gon_and_Killua_sending_aura_to_save_a_foxbear_cub.png/revision/latest/scale-to-width-down/536?cb=20221117035518",
         "credit": "Episode_46_(1999)",
         "number": "Ep. 46"
-      },
-      {
-        "media": "2011",
-        "kind": "scene",
-        "path": "3/3c/76_-_Kite_meets_young_Gon.png/revision/latest/scale-to-width-down/536?cb=20180909031233",
-        "credit": "Kite",
-        "number": "Ep. 76"
       }
     ]
   },
@@ -413,14 +427,35 @@
     ]
   },
   "he-024": {
-    "article": "Chapter_5",
+    "article": "287th_Hunter_Exam_Site_Restaurant",
     "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "0/07/Chap5_-_287th_Hunter_Exam_Site_Restaurant.png/revision/latest/scale-to-width-down/536?cb=20230129055027",
+        "credit": "287th_Hunter_Exam_Site_Restaurant",
+        "number": "Ch. 5"
+      },
       {
         "media": "Manga",
         "kind": "scene",
         "path": "0/06/Chap_5_-_The_Navigator_revealing_the_location_of_the_Hunter_Exam.png/revision/latest/scale-to-width-down/536?cb=20211205053149",
         "credit": "Chapter_5",
         "number": "Ch. 5"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "5/59/HxH2011_EP3_287th_Hunter_Exam_Site_Restaurant.png/revision/latest/scale-to-width-down/536?cb=20230129055240",
+        "credit": "287th_Hunter_Exam_Site_Restaurant",
+        "number": "Ep. 3"
+      },
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "a/ad/HxH99_RM_EP6_Article_IMG1.png/revision/latest/scale-to-width-down/536?cb=20221115060237",
+        "credit": "287th_Hunter_Exam_Site_Restaurant",
+        "number": "Ep. 6"
       },
       {
         "media": "2011",
@@ -2900,6 +2935,597 @@
         "path": "9/95/2011_EP107_Underground_Clinic.png/revision/latest/scale-to-width-down/536?cb=20230716004712",
         "credit": "Underground_Clinic",
         "number": "Ep. 107"
+      }
+    ]
+  },
+  "he-148": {
+    "article": "Preview_Market",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "4/46/Preview_Market_88.png/revision/latest/scale-to-width-down/536?cb=20210407000016",
+        "credit": "Preview_Market",
+        "number": "Ch. 88"
+      },
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "a/a8/Preview_market_anime.png/revision/latest/scale-to-width-down/536?cb=20240105010356",
+        "credit": "Preview_Market",
+        "number": "Ep. 57"
+      }
+    ]
+  },
+  "he-149": {
+    "article": "Castor_Line",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "9/95/Castor_Line_Manga.png/revision/latest/scale-to-width-down/536?cb=20191007121243",
+        "credit": "Castor_Line",
+        "number": "Ch. 110"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "9/9d/Castor_Line_Anime.png/revision/latest/scale-to-width-down/536?cb=20191012104314",
+        "credit": "Castor_Line",
+        "number": "Ep. 56"
+      },
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "0/02/Castorline1999.png/revision/latest/scale-to-width-down/536?cb=20220503140737",
+        "credit": "Castor_Line",
+        "number": "Ep. 65"
+      }
+    ]
+  },
+  "he-150": {
+    "article": "Lipa_Station",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "c/c6/Lipa_Station_Manga.png/revision/latest/scale-to-width-down/536?cb=20191012124904",
+        "credit": "Lipa_Station",
+        "number": "Ch. 110"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "c/c5/Lipa_Station_2011.png/revision/latest/scale-to-width-down/536?cb=20191020123922",
+        "credit": "Lipa_Station",
+        "number": "Ep. 56"
+      },
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "7/73/Lipastation1999.png/revision/latest/scale-to-width-down/536?cb=20220503140816",
+        "credit": "Lipa_Station",
+        "number": "Ep. 65"
+      }
+    ]
+  },
+  "he-151": {
+    "article": "Tarsetol_Station",
+    "frames": [
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "a/aa/Tarsetol_Station_%282011_Anime%29.png/revision/latest/scale-to-width-down/536?cb=20220430193233",
+        "credit": "Tarsetol_Station",
+        "number": "Ep. 60"
+      },
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "f/f7/Tarsetolstation1999.png/revision/latest/scale-to-width-down/536?cb=20220502212932",
+        "credit": "Tarsetol_Station",
+        "number": "Ep. 73"
+      }
+    ]
+  },
+  "he-152": {
+    "article": "Battera's_Castle",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "9/9a/Battera%27s_Castle.png/revision/latest/scale-to-width-down/536?cb=20191025213719",
+        "credit": "Battera's_Castle",
+        "number": "Ch. 126"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "6/61/Battera%27s_Castle_%282011_Anime%29.png/revision/latest/scale-to-width-down/536?cb=20220430193110",
+        "credit": "Battera's_Castle",
+        "number": "Ep. 60"
+      },
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "c/cf/Batteracastle1999.png/revision/latest/scale-to-width-down/536?cb=20220502204248",
+        "credit": "Battera's_Castle",
+        "number": "Ep. 73"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "d/d3/HxH2011_EP60_Game_console_room.png/revision/latest/scale-to-width-down/536?cb=20221228045325",
+        "credit": "Battera's_Castle",
+        "number": "Ep. 60"
+      }
+    ]
+  },
+  "he-153": {
+    "article": "Tsubashi_Street",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "d/d3/Tsubashi_Street.png/revision/latest/scale-to-width-down/536?cb=20230307020338",
+        "credit": "Tsubashi_Street",
+        "number": "Ch. 5"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "1/18/Tsunashistreet2011.png/revision/latest/scale-to-width-down/536?cb=20220505001319",
+        "credit": "Tsubashi_Street",
+        "number": "Ep. 3"
+      },
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "e/e9/Tsunashistreet1999.png/revision/latest/scale-to-width-down/536?cb=20220505001347",
+        "credit": "Tsubashi_Street",
+        "number": "Ep. 6"
+      }
+    ]
+  },
+  "he-154": {
+    "article": "Sengi_Guild",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "c/ce/Sengi_Guild_Manga.png/revision/latest/scale-to-width-down/536?cb=20230209014209",
+        "credit": "Sengi_Guild",
+        "number": "Ch. 51"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "a/a3/HxH2011_EP39_Kurapika_at_the_Sengi_Guild.png/revision/latest/scale-to-width-down/536?cb=20230510201459",
+        "credit": "Sengi_Guild",
+        "number": "Ep. 39"
+      },
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "a/a8/Epis_40_%281999%29_-_Sengi_Guild_building_-08.58~09.01-.png/revision/latest/scale-to-width-down/536?cb=20230124201301",
+        "credit": "Sengi_Guild",
+        "number": "Ep. 40"
+      }
+    ]
+  },
+  "he-155": {
+    "article": "Caveau_de_Riquewihr",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "3/34/Caveau_de_Bique_Wihb_Sign_Manga.png/revision/latest/scale-to-width-down/536?cb=20191010011118",
+        "credit": "Caveau_de_Riquewihr",
+        "number": "Ch. 129"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "b/bc/Caveau_Anime.png/revision/latest/scale-to-width-down/536?cb=20191012104219",
+        "credit": "Caveau_de_Riquewihr",
+        "number": "Ep. 61"
+      },
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "e/e8/Caveauderiquewihr1999.png/revision/latest/scale-to-width-down/536?cb=20220502194432",
+        "credit": "Caveau_de_Riquewihr",
+        "number": "Ep. 74"
+      }
+    ]
+  },
+  "he-156": {
+    "article": "Wig_%26_Pen",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "8/8d/Wig_%26_Pen_Manga.png/revision/latest/scale-to-width-down/536?cb=20191010034937",
+        "credit": "Wig_%26_Pen",
+        "number": "Ch. 129"
+      }
+    ]
+  },
+  "he-157": {
+    "article": "Trade_Shops",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "3/3f/Trade_Shop_Manga.png/revision/latest/scale-to-width-down/536?cb=20220422193208",
+        "credit": "Trade_Shops",
+        "number": "Ch. 135"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "8/81/Tradeshops2011.png/revision/latest/scale-to-width-down/536?cb=20220505005040",
+        "credit": "Trade_Shops",
+        "number": "Ep. 62"
+      },
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "2/2e/Tradeshops1999.png/revision/latest/scale-to-width-down/536?cb=20220505004959",
+        "credit": "Trade_Shops",
+        "number": "Ep. 76"
+      }
+    ]
+  },
+  "he-158": {
+    "article": "Spell_Card_Shop",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "c/c4/Spell_Card_Shop_Manga.png/revision/latest/scale-to-width-down/536?cb=20191025013446",
+        "credit": "Spell_Card_Shop",
+        "number": "Ch. 172"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "0/08/Spell_Card_Store.png/revision/latest/scale-to-width-down/536?cb=20221107010351",
+        "credit": "Spell_Card_Shop",
+        "number": "Ep. 72"
+      },
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "3/38/Epis_80_%281999%29_-_Spell_Card_Shop_-14.38-.png/revision/latest/scale-to-width-down/536?cb=20191025060503",
+        "credit": "Spell_Card_Shop",
+        "number": "Ep. 80"
+      }
+    ]
+  },
+  "he-159": {
+    "article": "Trade_Shops",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "context",
+        "path": "3/3f/Trade_Shop_Manga.png/revision/latest/scale-to-width-down/536?cb=20220422193208",
+        "credit": "Trade_Shops",
+        "number": "Ch. 135"
+      },
+      {
+        "media": "2011",
+        "kind": "context",
+        "path": "8/81/Tradeshops2011.png/revision/latest/scale-to-width-down/536?cb=20220505005040",
+        "credit": "Trade_Shops",
+        "number": "Ep. 62"
+      },
+      {
+        "media": "1999",
+        "kind": "context",
+        "path": "2/2e/Tradeshops1999.png/revision/latest/scale-to-width-down/536?cb=20220505004959",
+        "credit": "Trade_Shops",
+        "number": "Ep. 76"
+      }
+    ]
+  },
+  "he-160": {
+    "article": "Uga_Forest",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "9/9f/Chap_397_-_Uga_Forest.png/revision/latest/scale-to-width-down/536?cb=20261210022924",
+        "credit": "Uga_Forest",
+        "number": "Ch. 397"
+      }
+    ]
+  },
+  "he-161": {
+    "article": "Kirimori_Valley",
+    "frames": []
+  },
+  "he-162": {
+    "article": "Zazan's_Palace",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "a/ae/Chap_224_-_Zazan%27s_Palace_%28p10-1%29.png/revision/latest/scale-to-width-down/536?cb=20191228144248",
+        "credit": "Zazan's_Palace",
+        "number": "Ch. 224"
+      },
+      {
+        "media": "2011",
+        "kind": "view",
+        "path": "7/7e/Epis_96_%282011%29_-_Zazan%27s_Palace_-06.03-.png/revision/latest/scale-to-width-down/536?cb=20191228154126",
+        "credit": "Zazan's_Palace",
+        "number": "Ep. 96"
+      }
+    ]
+  },
+  "he-163": {
+    "article": "Congo_Gold_Vein",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "context",
+        "path": "1/10/Chap_07_-_Kite_and_young_Gon.png/revision/latest/scale-to-width-down/536?cb=20170922060823",
+        "credit": "Congo_Gold_Vein",
+        "number": "Ch. 7"
+      }
+    ]
+  },
+  "he-164": {
+    "article": "Lurka_Ruins",
+    "frames": [
+      {
+        "media": "1999",
+        "kind": "context",
+        "path": "8/85/Ep29_1999_Ging.png/revision/latest/scale-to-width-down/536?cb=20240917234640",
+        "credit": "Lurka_Ruins",
+        "number": "Ep. 29"
+      }
+    ]
+  },
+  "he-165": {
+    "article": "Lapet_Republic",
+    "frames": []
+  },
+  "he-166": {
+    "article": "Yul_National_Treasury",
+    "frames": []
+  },
+  "he-167": {
+    "article": "F%C4%81nl%C4%ABn_Medical_College",
+    "frames": []
+  },
+  "he-168": {
+    "article": "Varvard",
+    "frames": []
+  },
+  "he-169": {
+    "article": "Miwal_University",
+    "frames": [
+      {
+        "media": "Manga",
+        "kind": "view",
+        "path": "8/8d/Miwal_University.png/revision/latest/scale-to-width-down/536?cb=20210204011331",
+        "credit": "Miwal_University",
+        "number": "Ch. 350"
+      }
+    ]
+  },
+  "he-170": {
+    "article": "Raoul_Mountain",
+    "frames": [
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "1/19/Raoulmountain1999.png/revision/latest/scale-to-width-down/536?cb=20220504153200",
+        "credit": "Raoul_Mountain",
+        "number": "Ep. 10"
+      }
+    ]
+  },
+  "he-171": {
+    "article": "Episode_18_(1999)",
+    "frames": [
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "9/96/Main_Four_arrive_at_the_shipyard_HxH99_RM_EP18.png/revision/latest/scale-to-width-down/536?cb=20240610212425",
+        "credit": "Episode_18_(1999)",
+        "number": "Ep. 18"
+      }
+    ]
+  },
+  "he-172": {
+    "article": "Episode_19_(1999)",
+    "frames": [
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "b/b0/HxH99_EP19_IMG1.png/revision/latest/scale-to-width-down/536?cb=20221115235019",
+        "credit": "Episode_19_(1999)",
+        "number": "Ep. 19"
+      },
+      {
+        "media": "1999",
+        "kind": "view",
+        "path": "9/94/Kurapika_and_Hanzo_logbook_HxH99_EP19.png/revision/latest/scale-to-width-down/536?cb=20221115235030",
+        "credit": "Episode_19_(1999)",
+        "number": "Ep. 19"
+      }
+    ]
+  },
+  "he-173": {
+    "article": "Shanha_City",
+    "frames": [
+      {
+        "media": "Phantom Rouge",
+        "kind": "view",
+        "path": "0/02/HxH_PR_Shanha_City.png/revision/latest/scale-to-width-down/536?cb=20230415223831",
+        "credit": "Shanha_City",
+        "number": "Phantom Rouge"
+      },
+      {
+        "media": "Phantom Rouge",
+        "kind": "view",
+        "path": "d/d5/HxH_PR_Hospital_in_Shanha_City.png/revision/latest/scale-to-width-down/536?cb=20230415224205",
+        "credit": "Shanha_City",
+        "number": "Phantom Rouge"
+      }
+    ]
+  },
+  "he-174": {
+    "article": "Totoria_District",
+    "frames": [
+      {
+        "media": "Phantom Rouge",
+        "kind": "view",
+        "path": "0/00/Overview_of_the_totoria_district.png/revision/latest/scale-to-width-down/536?cb=20230217233929",
+        "credit": "Totoria_District",
+        "number": "Phantom Rouge"
+      }
+    ]
+  },
+  "he-175": {
+    "article": "Glam_Gas_Land",
+    "frames": [
+      {
+        "media": "One-shot",
+        "kind": "view",
+        "path": "3/39/Glam_Gas_Land.png/revision/latest/scale-to-width-down/536?cb=20171130223625",
+        "credit": "Glam_Gas_Land",
+        "number": "Hisoka’s Past"
+      },
+      {
+        "media": "One-shot",
+        "kind": "map",
+        "path": "2/2f/Glam_Gas_Land%27s_location_on_the_Yorbian_map.png/revision/latest/scale-to-width-down/536?cb=20171130223658",
+        "credit": "Glam_Gas_Land",
+        "number": "Hisoka’s Past"
+      }
+    ]
+  },
+  "he-176": {
+    "article": "Bar_Jack_Princess_Hotel",
+    "frames": [
+      {
+        "media": "One-shot",
+        "kind": "view",
+        "path": "5/57/Bar_Jack_Princess_Hotel.png/revision/latest/scale-to-width-down/536?cb=20220422171900",
+        "credit": "Bar_Jack_Princess_Hotel",
+        "number": "Hisoka’s Past"
+      }
+    ]
+  },
+  "he-177": {
+    "article": "Royal_Glam_Hotel",
+    "frames": [
+      {
+        "media": "One-shot",
+        "kind": "view",
+        "path": "b/b7/Royal_Glam_Hotel_building.png/revision/latest/scale-to-width-down/536?cb=20220626015148",
+        "credit": "Royal_Glam_Hotel",
+        "number": "Hisoka’s Past"
+      }
+    ]
+  },
+  "he-178": {
+    "article": "Sunaka",
+    "frames": [
+      {
+        "media": "Game",
+        "kind": "map",
+        "path": "1/1d/Each_One%27s_Determination_Sunaka_Map.png/revision/latest/scale-to-width-down/536?cb=20210804153523",
+        "credit": "Sunaka",
+        "number": "Each One’s Determination"
+      }
+    ]
+  },
+  "he-179": {
+    "article": "Midonite",
+    "frames": [
+      {
+        "media": "Game",
+        "kind": "map",
+        "path": "2/2a/Midonitemap.png/revision/latest/scale-to-width-down/536?cb=20220507010839",
+        "credit": "Midonite",
+        "number": "Altar of Dragon Vein"
+      }
+    ]
+  },
+  "he-180": {
+    "article": "Wollow_Forest",
+    "frames": [
+      {
+        "media": "Game",
+        "kind": "view",
+        "path": "2/22/Wollowforest.png/revision/latest/scale-to-width-down/536?cb=20220505101701",
+        "credit": "Wollow_Forest",
+        "number": "Altar of Dragon Vein"
+      }
+    ]
+  },
+  "he-181": {
+    "article": "Forest_Ruins",
+    "frames": [
+      {
+        "media": "Game",
+        "kind": "view",
+        "path": "d/d2/Forestruins.png/revision/latest/scale-to-width-down/536?cb=20220505143428",
+        "credit": "Forest_Ruins",
+        "number": "Altar of Dragon Vein"
+      }
+    ]
+  },
+  "he-182": {
+    "article": "Crystal_Cave",
+    "frames": [
+      {
+        "media": "Game",
+        "kind": "view",
+        "path": "9/90/Crystalcave.png/revision/latest/scale-to-width-down/536?cb=20220508094215",
+        "credit": "Crystal_Cave",
+        "number": "Altar of Dragon Vein"
+      }
+    ]
+  },
+  "he-183": {
+    "article": "Underground_Ruins",
+    "frames": [
+      {
+        "media": "Game",
+        "kind": "view",
+        "path": "4/4a/Undergroundruins.png/revision/latest/scale-to-width-down/536?cb=20220506011415",
+        "credit": "Underground_Ruins",
+        "number": "Altar of Dragon Vein"
+      }
+    ]
+  },
+  "he-184": {
+    "article": "Zegin's_Mansion",
+    "frames": [
+      {
+        "media": "Game",
+        "kind": "view",
+        "path": "7/72/Zeginmansion.png/revision/latest/scale-to-width-down/536?cb=20220507225510",
+        "credit": "Zegin's_Mansion",
+        "number": "Altar of Dragon Vein"
+      }
+    ]
+  },
+  "he-185": {
+    "article": "Altar_of_Dragon_Vein_(Location)",
+    "frames": [
+      {
+        "media": "Game",
+        "kind": "view",
+        "path": "7/75/Altarofdragonveinlocation.png/revision/latest/scale-to-width-down/536?cb=20220509165506",
+        "credit": "Altar_of_Dragon_Vein_(Location)",
+        "number": "Altar of Dragon Vein"
       }
     ]
   }

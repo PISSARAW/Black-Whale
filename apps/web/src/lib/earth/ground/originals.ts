@@ -21,6 +21,7 @@ import type { Eye } from './render'
 import type { DeckNavigation } from './deckNavigation'
 export type ViewStop = { label: [string, string]; x: number; z: number; yaw: number; look: number }
 export type Original = {
+  indoor?: boolean
   stops?: ViewStop[]
   nav?: DeckNavigation
   frame?: (camera: PerspectiveCamera, v: Eye) => void

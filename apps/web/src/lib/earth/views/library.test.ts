@@ -7,7 +7,7 @@ import type { Solid } from '../ground/scene'
 it('matches every visible destination with the Hunterpedia inventory', () => {
   const files = new Set<string>()
   const places = lookup(null, true)
-  expect(places.size).toBe(158)
+  expect(places.size).toBe(196)
   let empty = 0
   for (const id of places.keys()) {
     const item = gallery(id, null)!
@@ -18,8 +18,8 @@ it('matches every visible destination with the Hunterpedia inventory', () => {
       files.add(f.path.split('/')[2]!)
     }
   }
-  expect(files.size).toBe(270)
-  expect(empty).toBe(7)
+  expect(files.size).toBe(330)
+  expect(empty).toBe(12)
   expect(gallery('__proto__', null)).toBeNull()
 })
 it('omits undated material, external articles and later panels in limited editions', () => {
@@ -50,4 +50,11 @@ it('separates Knov’s staging island from the mineral deposits near Pap', () =>
   expect(gallery('he-119', null)?.article).toBe('Chapter_359')
   expect(gallery('he-119', 344)).toBeNull()
   expect(gallery('he-122', null)?.frames.some((f) => f.credit === 'Unmanned_Rock')).toBe(true)
+})
+it('keeps anime-only station images and later Greed Island panels out of early chapters', () => {
+  expect(gallery('he-151', 126)).toBeNull()
+  expect(gallery('he-152', 126)?.frames.map((f) => f.media)).toEqual(['Manga'])
+  expect(gallery('he-158', 147)).toBeNull()
+  expect(gallery('he-158', 172)?.frames).toHaveLength(1)
+  for (let i = 170; i <= 185; i++) expect(gallery('he-' + i, 420)).toBeNull()
 })

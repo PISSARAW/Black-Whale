@@ -34,7 +34,7 @@ export function electionSite(scene: Scene, id: number): Original {
     look: start?.look ?? look,
     extent,
     onFrame: (v) => {
-      p.night.value = Number(!!v.night)
+      p.night.value = v.darkness ?? Number(!!v.night)
     },
   })
   return { ...model, stops }

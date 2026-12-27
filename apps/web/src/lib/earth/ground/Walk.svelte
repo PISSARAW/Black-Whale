@@ -1,5 +1,8 @@
 <script lang="ts">
-  import { originalView, originalFlight } from './originalView'
+  import { frameGuard } from './frameGuard'
+  import Weather from './Weather.svelte'
+  import { localWeather, approachLevel } from './daylight'
+  import { originalView, cameraPath } from './originalView'
 
   import { prepareSite, type SiteBuilder } from './shared'
   import type { DeckNavigation } from './deckNavigation'
@@ -19,13 +22,13 @@
   export let canPlan = true
   export let switchArena: ((view: string) => void) | undefined = undefined
   export let onViews: (() => void) | undefined = undefined
-  import { descentView, smooth } from '../urban/approach'
+  import { smooth } from '../urban/approach'
   import type { XY } from '../types'
   import { frameInterval } from '../budget'
   import { SvelteSet } from 'svelte/reactivity'
   import { onMount } from 'svelte'
   import { WalkingCamera, easeWalkingGround } from '../../walking/camera'
-  import type { City } from '../urban/city'
+  import type { LocatedCity } from '../urban/cache'
   import { local, node } from './metres'
   import { orient } from './landmarks'
   import { arrive, descent } from './arrival'
@@ -37,7 +40,7 @@
   import { district, activity } from './scene'
   import { renderStreet } from './render'
   import { ambience } from './ambience'
-  export let city: City
+  export let city: LocatedCity
   export let target: number
   export let aerial = false
   export let zoom = 0
@@ -45,6 +48,8 @@
   export let paused = false
   export let name = ''
   export let room = ''
+  const climate = city.anchor?.region
+  let auto = climate?.auto ?? false
   const arena = [44, 45, 46].includes(city.s.seed)
   const inRing = arena && (room === 'ring' || (!room && city.s.seed === 45))
   let cabin = ''
@@ -75,7 +80,7 @@
   const keys = new SvelteSet<string>()
   let canvas: HTMLCanvasElement,
     inside = false,
-    rain = false,
+    rain = climate?.rain ?? false,
     run = false,
     failed = false
   let audio: ReturnType<typeof ambience> | undefined
@@ -88,7 +93,7 @@
           : city.s.seed === 60 && historicSites
             ? -0.32
             : 0,
-    night = false
+    night = climate?.night ?? false
   function rotate(e: PointerEvent) {
     if (drag === undefined) return
     v.yaw -= (e.clientX - drag) * 0.005
@@ -103,7 +108,8 @@
       audio = undefined
     } else audio = ambience()
   }
-  $: audio?.set(rain, inside)
+  let humid = false
+  $: audio?.set(auto ? humid : rain, inside)
   import type { ViewStop } from './originals'
   import { movementKeys } from './move'
   let stops: ViewStop[] = []
@@ -135,10 +141,6 @@
   }
   function held(...names: string[]) {
     return Number(names.some((k) => keys.has(k)))
-  }
-  function cameraPath(level: number, span: number) {
-    const curve = descentView(level)
-    return span ? originalFlight(curve.rise, span) : curve
   }
   $: towerFlight = arena && !inRing && extent
   function position(dt: number, seconds: number, calm: boolean) {
@@ -176,6 +178,8 @@
     inside = extent ? inRing || indoor(city.s.seed, room, v) : homes.some((h) => contains(h.box, v))
     metres = Math.floor(v.walked)
     const { rise, lag, pitch, yaw } = position(dt, seconds, calm)
+    const weather = localWeather(city, { seconds, dt }, { night, rain, auto })
+    humid = weather.rain
     return {
       ...v,
       yaw,
@@ -183,14 +187,15 @@
       z: v.z - Math.cos(yaw) * lag,
       height: 1.65 + height + head.bob.rise + head.breath + rise,
       pitch,
-      night,
+      ...weather,
+      seconds: calm ? 0 : seconds,
+      level: integrated ? approachZoom : 100,
+      inside,
       roll: head.bob.roll,
-      rain,
     }
   }
   function createView(site?: SiteBuilder) {
-    const original =
-      zoomTo && originalView(canvas, city.s.seed, { late: historicSites, v, space, site })
+    const original = zoomTo && originalView(canvas, city, { late: historicSites, v, space, site })
     if (original) {
       stops = original.stops ?? []
       nav = original.nav
@@ -243,35 +248,16 @@
       last = performance.now(),
       seconds = 0
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-    // A cold import may finish after the globe has already reached its target.
-    // Keep the remaining descent on screen, even for a very fast wheel gesture.
-    approachZoom = site && !calm ? Math.min(zoom, 28) : zoom
+    approachZoom = integrated && !calm ? Math.min(zoom, 28) : zoom
     const interval = frameInterval(navigator.hardwareConcurrency, innerWidth)
-    let previous = -1,
-      lastWidth = 0,
-      lastHeight = 0
-    function idle(now: number) {
-      if (document.hidden || paused) return true
-      if (
-        approachZoom !== zoom ||
-        previous !== zoom ||
-        canvas.clientWidth !== lastWidth ||
-        canvas.clientHeight !== lastHeight
-      )
-        return false
-      if (integrated && zoom < 40) return true
-      return now - last < interval - 1
-    }
+    const idle = frameGuard(canvas, interval, climate)
     function frame(now: number) {
-      if (idle(now)) {
+      if (idle({ now, last, paused }, { integrated, zoom, approachZoom })) {
         raf = requestAnimationFrame(frame)
         return
       }
       const dt = Math.max(0, Math.min(0.08, (now - last) / 1000))
-      lastWidth = canvas.clientWidth
-      lastHeight = canvas.clientHeight
-      approachZoom = site && !calm ? Math.min(zoom, approachZoom + dt * 90) : zoom
-      previous = zoom
+      approachZoom = integrated && !calm ? approachLevel(approachZoom, zoom, dt) : zoom
       seconds += dt
       last = now
       view.paint(
@@ -401,8 +387,7 @@
     {/each}
     {#if onViews}<button on:click={onViews}>Images</button>{/if}
     <button aria-pressed={run} on:click={() => (run = !run)}>{fr ? 'Courir' : 'Sprint'}</button>
-    <button aria-pressed={night} on:click={() => (night = !night)}>{fr ? 'Nuit' : 'Night'}</button>
-    <button aria-pressed={rain} on:click={() => (rain = !rain)}>{fr ? 'Brume' : 'Mist'}</button>
+    <Weather {fr} bind:auto bind:night bind:rain />
     <button aria-pressed={!!audio} on:click={sound}>{fr ? 'Son' : 'Sound'}</button>
   </footer>
   {#if !integrated}<p>
@@ -440,7 +425,7 @@
   }
   footer {
     display: flex;
-    gap: 6px;
+    gap: 4px;
     flex-wrap: wrap;
     position: absolute;
     bottom: 46px;
@@ -458,18 +443,18 @@
     text-decoration: none;
   }
   footer a,
-  button {
+  footer :global(button) {
     color: #f2e5b7;
     background: #162933;
     border: 1px solid #38505c;
-    padding: 10px;
+    padding: 6px;
     min-width: 44px;
     min-height: 44px;
     border-radius: 8px;
     touch-action: none;
     cursor: pointer;
   }
-  button[aria-pressed='true'] {
+  footer :global(button[aria-pressed='true']) {
     border-color: #edc56e;
   }
   p {
@@ -490,7 +475,7 @@
       max-width: calc(100% - 88px);
       bottom: 50px;
     }
-    footer.arena button {
+    footer.arena :global(button) {
       white-space: nowrap;
       flex: none;
     }

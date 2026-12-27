@@ -39,17 +39,26 @@ export function layout(atlas: Atlas, v: Layout) {
   return keep
 }
 export function drawLabels(ctx: CanvasRenderingContext2D, labels: Label[], selected?: string) {
+  ctx.save()
+  ctx.lineJoin = 'round'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   for (const { pin, x, y, w } of labels) {
     const active = pin.id === selected
-    ctx.fillStyle = active ? '#e2c979' : 'rgba(7,19,24,.88)'
-    ctx.beginPath()
-    ctx.roundRect(x - w / 2, y - 12, w, 24, 12)
-    ctx.fill()
-    ctx.strokeStyle = active ? '#fff5cd' : '#557877'
-    ctx.stroke()
-    ctx.fillStyle = active ? '#0b1417' : '#f2eddb'
-    ctx.fillText(pin.label, x, y + 1)
+    ctx.lineWidth = 3
+    ctx.strokeStyle = '#07121bd9'
+    ctx.strokeText(pin.label, x, y)
+    ctx.fillStyle = active ? '#ffe49a' : '#fff'
+    ctx.fillText(pin.label, x, y)
+    if (active || pin.group === 'site') {
+      ctx.beginPath()
+      ctx.arc(x - w / 2 + 5, y, active ? 5 : 3, 0, Math.PI * 2)
+      ctx.lineWidth = 1.5
+      ctx.strokeStyle = active ? '#fff' : '#142434'
+      ctx.fillStyle = active ? '#ea4335' : '#fff'
+      ctx.fill()
+      ctx.stroke()
+    }
   }
+  ctx.restore()
 }

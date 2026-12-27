@@ -261,3 +261,23 @@ test('Black Whale · de la coque à la chambre 1001 et au pont inférieur', asyn
   expect(await ref!.evaluate((el) => el.isConnected)).toBe(true)
   await expect(page).toHaveURL(/place=he-115$/)
 })
+
+test('York Shin restores manual weather and interrupts the flyover at the globe', async ({
+  page,
+}) => {
+  await page.goto('/fr/earth?place=he-047')
+  const panel = page.locator('.earth')
+  await expect(panel.locator('.meter')).toHaveText(/31.3/)
+  const globe = panel.locator('.stage > canvas')
+  for (let i = 0; i < 5; i++) await globe.press('+')
+  await expect(panel.getByText(/York Shin · Rue · 0 m/)).toBeVisible({ timeout: 20000 })
+  const cycle = panel.getByRole('button', { name: 'Cycle météo' })
+  await cycle.click()
+  await expect(cycle).toHaveAttribute('aria-pressed', 'true')
+  await panel.getByRole('button', { name: 'Nuit', exact: true }).click()
+  await expect(cycle).toHaveAttribute('aria-pressed', 'false')
+  await panel.getByRole('button', { name: 'Survol 3D' }).click()
+  await expect(panel.getByText(/York Shin · Survol/)).toBeVisible()
+  await panel.getByRole('button', { name: 'Globe', exact: true }).click()
+  await expect(panel.locator('.meter')).toHaveText(/Globe ×22.0/)
+})

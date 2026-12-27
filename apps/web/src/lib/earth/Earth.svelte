@@ -1,9 +1,29 @@
 <script lang="ts">
-  import './cockpit.css'
+  import Navigation from './Navigation.svelte'
+  import { setContext } from 'svelte'
+  import Evidence from './Evidence.svelte'
+  import type { evidence } from './evidence.server'
+  import Stories from './history/Stories.svelte'
+  import { stories } from './history/stories'
+  export let refs: ReturnType<typeof evidence> = {}
+  let finder: HTMLInputElement
+  import Explorer from './journey/Explorer.svelte'
+  let plansOpen = false
+  let storyOpen = false
+  let panel: HTMLDivElement
+  function quick(mode: string) {
+    if (measuring) measure()
+    searching = false
+    query = ''
+    viewer?.show()
+    storyOpen = mode === 'stories'
+    plansOpen = mode === 'plans'
+    menu = true
+    panel.scrollTop = 0
+  }
   import Gallery from './views/Gallery.svelte'
   let showViews = false
-  import ShipHint from './ground/ShipHint.svelte'
-  import ArrivalChoice from './ground/ArrivalChoice.svelte'
+  import PlaceCard from './PlaceCard.svelte'
   let room = ''
   export let cap: number | null = null
   $: destination = chosen?.id
@@ -16,9 +36,9 @@
   $: if (chosen && typeof window !== 'undefined')
     prepareSite(Number(seedId(chosen.id).slice(3)))?.catch(() => {})
   import { seedId, terrain } from './terrain'
-  import { streetName, locationNote } from './region-labels'
+  import { streetName } from './region-labels'
   import type Walker from './ground/Walk.svelte'
-  import { plan } from './urban/cache'
+  import { located } from './urban/cache'
   import { regionalZoom, smooth, type Approach } from './urban/approach'
   let Walk: typeof Walker | undefined
   let walker: Walker | undefined
@@ -31,7 +51,7 @@
     : 0
   function zoomTo(z: number) {
     const level = regionalZoom(city?.pin) && z === 45 ? 56 : z
-    viewer?.zoom(level / pose.zoom)
+    viewer?.zoomTo(level)
     canvas.focus()
   }
   function descend() {
@@ -94,7 +114,6 @@
   }
 
   import { pickPlace } from './bridge/selection'
-  import Bookmark from './bridge/Bookmark.svelte'
   import MapOptions from './MapOptions.svelte'
   import type { Bundle } from './journey/bundle.server'
   export let journey: Bundle
@@ -107,6 +126,11 @@
   import type { Viewer } from './viewer'
   export let atlas: Atlas
   const fr = atlas.fr
+  setContext('earth-evidence', { fr, refs })
+  const paths = stories(journey.places, fr)
+  const york = atlas.directory?.find(
+    (e) => e.id === 'he-047' && atlas.pins.some((p) => p.id === e.id),
+  )
   const tr = (en: string, french: string) => (fr ? french : en)
   let canvas: HTMLCanvasElement
   let viewer: Viewer | undefined
@@ -116,7 +140,6 @@
   const entries = atlas.directory ?? []
   const extras = entries.filter((e) => !atlas.pins.some((p) => p.id === e.id))
   const entryFor = (id: string) => entries.find((e) => e.id === id)
-  const title = (id: string) => entryFor(id)?.name ?? atlas.pins.find((p) => p.id === id)?.label
   function selectRecord(e: Entry) {
     searching = menu = false
     const pin = atlas.pins.find((p) => p.id === e.focus)
@@ -211,12 +234,6 @@
       viewer?.destroy()
     }
   })
-  const groups = {
-    world: tr('World', 'Monde'),
-    country: tr('Country', 'Pays'),
-    site: tr('Landmark', 'Repère'),
-    continent: tr('Region', 'Région'),
-  }
   function points(ring: Atlas['patches'][number]['ring']) {
     return ring.map(([x, y]) => [x * 1000, y * 600].join(',')).join(' ')
   }
@@ -230,7 +247,13 @@
     }
   }}
 />
-<section class="earth" class:immersive bind:clientWidth={width} bind:clientHeight={height}>
+<section
+  class="earth"
+  class:local
+  class:immersive
+  bind:clientWidth={width}
+  bind:clientHeight={height}
+>
   <div class="stage">
     {#if !viewer}
       <svg viewBox="0 0 1000 600" role="img" aria-label={tr('Map', 'Carte')}>
@@ -263,7 +286,7 @@
           class="descent"
           style:opacity={blend}
           style:transform={'translate(' + city.dx + 'px,' + city.dy + 'px)'}
-          style:--radius={Math.round(10 + smooth(20, 54, city.zoom) * 360) + '%'}
+          style:--radius={8 + smooth(20, 44, city.zoom) * 145 + '%'}
         >
           <svelte:component
             this={Walk}
@@ -276,7 +299,7 @@
                   zoomTo(100)
                 }
               : undefined}
-            city={plan(seedId(city.pin.id))}
+            city={located(atlas, city.pin)}
             kind={terrain(city.pin.id)}
             canPlan={entryFor(city.pin.id)?.kind === 'city' || city.pin.id === 'he-063'}
             historicSites={journey.places.some((r) => r.nodes.some((n) => n.id === 'he-061'))}
@@ -313,24 +336,6 @@
             ? tr('Select two points · angular distance', 'Choisis deux points · distance angulaire')
             : '≈ ' + distance.toFixed(3) + '°'}
         </div>{/if}
-      <div class="tools">
-        <button
-          title={tr('North up · Recenter', 'Nord en haut · Recentrer')}
-          aria-label={tr('Recenter', 'Recentrer')}
-          on:click={() => viewer?.home()}>↑</button
-        >
-        <button
-          disabled={local}
-          title={tr('Measure', 'Mesurer')}
-          aria-label={tr('Measure', 'Mesurer')}
-          aria-pressed={measuring}
-          on:click={measure}>⟷</button
-        >
-        <button aria-label={tr('Zoom in', 'Agrandir')} on:click={() => viewer?.zoom(1.6)}>+</button>
-        <button aria-label={tr('Zoom out', 'Réduire')} on:click={() => viewer?.zoom(1 / 1.6)}
-          >−</button
-        >
-      </div>
     {:else if failed}<span class="meter">{tr('Static map', 'Carte statique')}</span>{/if}
   </div>
 
@@ -345,10 +350,13 @@
       aria-expanded={menu}
       on:click={() => {
         menu = !menu
+        storyOpen = plansOpen = false
         searching = false
-      }}>☰</button
+      }}
+      title={tr('Atlas menu', 'Menu de l’atlas')}><span class="atlas-menu"></span></button
     >
     <input
+      bind:this={finder}
       type="search"
       bind:value={query}
       on:focus={() => {
@@ -362,34 +370,73 @@
           else if (others[0]) selectRecord(others[0])
         }
       }}
-      placeholder={tr('Search Hunter Earth', 'Rechercher un lieu')}
+      placeholder={width < 380
+        ? tr('Search', 'Chercher')
+        : tr('Search Hunter Earth', 'Rechercher un lieu')}
       aria-label={tr('Find a place', 'Rechercher un lieu')}
     />
     {#if searching || record || chosen}<button aria-label={tr('Close', 'Fermer')} on:click={dismiss}
         >×</button
       >{/if}
   </div>
-  <div class="dock">
-    <button
-      disabled={!viewer}
-      title={tr('Projection', 'Projection')}
-      aria-label={pose.flat ? 'Globe' : tr('Flat map', 'Carte plane')}
-      on:click={() => viewer?.toggle()}>{pose.flat ? '3D' : '2D'}</button
-    >
-    <button
-      aria-label={immersive
-        ? tr('Exit full screen', 'Quitter le plein écran')
-        : tr('Full screen', 'Plein écran')}
-      title={tr('Full screen', 'Plein écran')}
-      on:click={() => (immersive = !immersive)}>{immersive ? '↙' : '⛶'}</button
-    >
-  </div>
-  <div class="panel" hidden={!menu}>
+  <Navigation
+    {viewer}
+    {fr}
+    {local}
+    {measuring}
+    {measure}
+    flat={pose.flat}
+    bind:immersive
+    layers={!!atlas.patches.length && !unavailable}
+    bind:layer
+  />
+  {#if !local && !menu && !searching && !opened && !measuring && !chosen && !record}
+    <nav class="launch" aria-label={tr('Quick access', 'Accès rapides')}>
+      {#if york}<button class="york" on:click={() => york && enter(york)}
+          >{tr('Explore Yorknew', 'Explorer York Shin')} ↗</button
+        >{/if}
+      {#if paths.length}<button on:click={() => quick('stories')}
+          >{tr('Follow a character', 'Suivre un personnage')}</button
+        >{/if}
+    </nav>
+  {/if}
+  {#if !local && !opened && !measuring}
+    <nav class="mobile-nav" aria-label={tr('Explore', 'Explorer')}>
+      <button
+        on:click={() => {
+          menu = false
+          searching = true
+          finder.focus()
+        }}>{tr('Search', 'Recherche')}</button
+      >
+      {#if journey.places.length}<button on:click={() => quick('plans')}
+          >{tr('Maps', 'Plans')}</button
+        >{/if}
+      {#if paths.length}<button on:click={() => quick('stories')}>{tr('Stories', 'Récits')}</button
+        >{/if}
+    </nav>
+  {/if}
+  <div class="panel" bind:this={panel} hidden={!menu}>
     <div class="bar">
-      <h1>Hunter Earth</h1>
+      <h1>
+        {storyOpen
+          ? tr('Follow a character', 'Suivre un personnage')
+          : plansOpen
+            ? tr('Local maps', 'Plans locaux')
+            : 'Hunter Earth'}
+      </h1>
+      <button aria-label={tr('Close panel', 'Fermer le panneau')} on:click={() => (menu = false)}
+        >×</button
+      >
       <a href={(fr ? '/fr' : '') + '/earth/guide'}>{tr('Atlas guide', 'Guide de l’atlas')} ↗</a>
     </div>
-    <MapOptions {atlas} {journey} {viewer} {unavailable} {locate} {enter} bind:layer />
+    {#if storyOpen}
+      <Stories {paths} {viewer} {atlas} />
+    {:else if plansOpen}
+      <Explorer plansOnly {atlas} data={journey} {viewer} {locate} openCity={enter} />
+    {:else}
+      <MapOptions {atlas} {journey} {viewer} {unavailable} {locate} {enter} bind:layer />
+    {/if}
   </div>
   {#if showViews && local && city}
     <div class="panel">
@@ -397,6 +444,11 @@
         <h2>{city.pin.label}</h2>
         <button on:click={() => (showViews = false)}>{tr('Close', 'Fermer')}</button>
       </div>
+      <Evidence
+        id={city.pin.id}
+        label={city.pin.label}
+        chapter={atlas.pins.find((p) => p.id === city?.pin.id)?.chapter}
+      />
       {#key city.pin.id}<Gallery id={city.pin.id} label={city.pin.label} {fr} {cap} />{/key}
       {#if cap !== null}<p>
           {tr(
@@ -406,67 +458,18 @@
         </p>{/if}
     </div>
   {/if}
-  <aside class="card" hidden={local || menu || searching || !(record || chosen)}>
-    <div aria-live="polite">
-      {#if record || chosen}{#key record?.id ?? chosen?.id}<Bookmark
-            id={record?.id ?? chosen!.id}
-            {fr}
-          />{/key}{/if}
-      {#if record}
-        <article>
-          <small>{categories[record.kind]}</small>
-          <h2>{record.name}</h2>
-          {#if record.parent}<p>{title(record.parent)}</p>{/if}
-          {#if record.adjacent?.length}<p>
-              {tr('Borders', 'Frontières')} · {record.adjacent.map(title).join(' · ')}
-            </p>{/if}
-          {#if record.focus === record.id}
-            <p>
-              {chosen ? locationNote(chosen, fr) : ''}
-            </p>
-          {:else}
-            <p>
-              {tr('Unmapped', 'Position indéterminée')}{#if record.focus}
-                · {tr('View centred on', 'Vue centrée sur')} {title(record.focus)}{/if}
-            </p>
-          {/if}
-          {#each entries.filter((e) => e.parent === record?.id) as child (child.id)}<button
-              on:click={() => selectRecord(child)}>{child.name} ↗</button
-            >{/each}
-          {#if record.id === 'he-060' && (cap === null || cap >= 397)}<ArrivalChoice
-              {fr}
-              bind:room
-            />{/if}
-          {#if record.kind === 'city' || record.id === 'he-063'}<button
-              on:click={() => record && enter(record)}
-              >{record.id === 'he-063'
-                ? tr('Explore Lukso forest', 'Explorer la forêt de Lukso')
-                : tr('Explore simulated city', 'Explorer la ville simulée')} ↗</button
-            >{:else}<button on:click={descend}
-              >{tr('Descend to ground', 'Descendre au sol')} ↗</button
-            >{/if}
-        </article>
-      {:else if chosen}
-        <article>
-          <small>{groups[chosen.group]}</small>
-          <h2>{chosen.label}</h2>
-          <p>
-            {locationNote(chosen, fr)}
-          </p>
-          {#if chosen.id === 'he-066'}<button on:click={visitIsland}
-              >{tr('Descend to Masadora', 'Descendre à Masadora')} ↗</button
-            >{/if}<button on:click={descend}>{tr('Descend to ground', 'Descendre au sol')} ↗</button
-          >
-        </article>
-      {/if}
-      {#if chosen?.id === 'he-115' && cap === null}<ShipHint {fr} />{/if}
-      {#if !local && !menu && !searching && (record || chosen) && !(record?.id ?? chosen?.id)?.startsWith('free-')}
-        {#key record?.id ?? chosen?.id}
-          <Gallery id={record?.id ?? chosen!.id} label={record?.name ?? chosen!.label} {fr} {cap} />
-        {/key}
-      {/if}
-    </div>
-  </aside>
+  <PlaceCard
+    {atlas}
+    {record}
+    {chosen}
+    {cap}
+    {enter}
+    {selectRecord}
+    {descend}
+    {visitIsland}
+    bind:room
+    hidden={local || menu || searching}
+  />
   <div class="list" hidden={!searching}>
     <small>{tr('Place index', 'Index des lieux')} · {results.length + others.length}</small>
     {#each results as pin (pin.id)}

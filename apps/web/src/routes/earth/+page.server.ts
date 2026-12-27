@@ -1,3 +1,4 @@
+import { evidence } from '$lib/earth/evidence.server'
 import { explorable } from '$lib/earth/exploration.server'
 import { edition } from '$lib/earth/history/edition'
 import { names } from '$lib/earth/bridge/index.server'
@@ -19,10 +20,12 @@ export const load: PageServerLoad = async ({ parent, url, setHeaders }) => {
     : null
   const journey = bundle(atlas, cap)
   const available = isAvailable(url.searchParams, names(atlas, journey), journey)
+  const world = explorable(atlas, journey)
   return {
+    refs: evidence(world, journey, cap),
     report,
     cap,
-    atlas: explorable(atlas, journey),
+    atlas: world,
     journey,
     available,
     edition: cap !== spoilerFilter.limit ? cap : null,

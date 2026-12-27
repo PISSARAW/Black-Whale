@@ -15,14 +15,14 @@ he-013	country	-	-	Lubo / ルボ	Monde connu	Non situé	Territoire évoqué pour
 he-014	island	-	-	Île de la Baleine / Whale Island	Baleine et examens	Non situé	Départ de Gon. Le trajet maritime vers Dôllé ne fixe ni cap ni coordonnées.	1–5	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
 he-015	transport	inside	he-014	Port de l’île de la Baleine	Baleine et examens	Relatif	Embarcadère de Gon.	1	https://animapverse.com/en/hunter-x-hunter/locations
 he-016	building	inside	he-014	Maison de Mito	Baleine et examens	Relatif	Île de la Baleine, lieu de vie de Gon.	1, 64–66	https://animapverse.com/en/hunter-x-hunter/locations
-he-017	landmark	inside	he-014	Forêt de l’île	Baleine et examens	Relatif	Île de la Baleine, rencontre avec Kaito.	1	https://animapverse.com/en/hunter-x-hunter/locations
+he-017	landmark	inside	he-014	Forêt de l’île / Snakebeech Forest	Baleine et examens	Relatif	Île de la Baleine, rencontre avec Kaito.	1	https://hunterxhunter.fandom.com/wiki/Snakebeech_Forest
 he-018	landmark	inside	he-014	Étang du maître du marais	Baleine et examens	Relatif	Île de la Baleine, lieu de pêche de Gon.	1	https://animapverse.com/en/hunter-x-hunter/locations
 he-019	transport	-	-	Port de Dôllé / Dolle	Baleine et examens	Non situé	Débarquement avant Zaban. Côte non identifiée.	2–3	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
 he-020	landmark	near	he-019	Colline au grand cèdre	Baleine et examens	Relatif	Repère visible depuis les environs de Dôllé.	2–4	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
 he-021	settlement	-	-	Village de l’épreuve du choix	Baleine et examens	Relatif	Sur le chemin du cèdre, après Dôllé.	3	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
 he-022	building	-	-	Maison des Kiriko	Baleine et examens	Relatif	Au voisinage du cèdre, avant le trajet aérien.	4	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
 he-023	city	-	-	Zaban / Zaban City	Baleine et examens	Non situé	Ville du départ du 287e examen. Attribution à Kukan’yu à vérifier.	5–6	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
-he-024	building	inside	he-023	Restaurant de Zaban	Baleine et examens	Relatif	Accès par ascenseur à la salle des candidats.	5–6	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-024	building	inside	he-023	Restaurant de Zaban	Baleine et examens	Relatif	Accès par ascenseur à la salle des candidats.	5–6	https://hunterxhunter.fandom.com/wiki/287th_Hunter_Exam_Site_Restaurant
 he-025	landmark	startsAt	he-023	Tunnel de la première épreuve	Baleine et examens	Relatif	Sous Zaban puis vers le marais.	6–7	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
 he-026	region	-	-	Marais de Numelle / Milsy	Baleine et examens	Relatif	À la sortie du tunnel, avant Biska.	7–9	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
 he-027	region	-	-	Parc forestier de Biska / Visca	Baleine et examens	Relatif	Arrivée de la première épreuve.	10–12	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
@@ -146,3 +146,41 @@ he-144	city	inside	he-088	Mandai City	Fourmis-chimères	Relatif	Point de rendez-
 he-145	city	inside	he-088	Taba City	Fourmis-chimères	Relatif	Ville mentionnée par Kirua.	234	https://hunterxhunter.fandom.com/wiki/Taba_City
 he-146	water	inside	he-088	Lac souterrain / Underground Lake	Fourmis-chimères	Relatif	Lieu de la rencontre avec Ikalgo.	237	https://hunterxhunter.fandom.com/wiki/Underground_Lake
 he-147	building	inside	he-088	Clinique souterraine / Underground Clinic	Fourmis-chimères	Relatif	Clinique clandestine.	255	https://hunterxhunter.fandom.com/wiki/Underground_Clinic
+he-148	building	inside	he-047	Marché des estimations / Preview Market	York Shin et origines	Relatif	Marché de Taloon, expertise des objets avant la vente.	87	https://hunterxhunter.fandom.com/wiki/Preview_Market
+he-149	transport	inside	he-047	Ligne Castor / Castor Line	York Shin et origines	Relatif	Ligne ferroviaire qui dessert le centre-ville.	110	https://hunterxhunter.fandom.com/wiki/Castor_Line
+he-150	transport	inside	he-047	Gare de Lipa / Lipa Station	York Shin et origines	Relatif	Au centre-ville, sortie vers Saloma.	110	https://hunterxhunter.fandom.com/wiki/Lipa_Station
+he-151	transport	inside	he-047	Gare de Tarsetol / Tarsetol Station	York Shin et origines	Relatif	Rassemblement des recrues de Battera.	126	https://hunterxhunter.fandom.com/wiki/Tarsetol_Station
+he-152	building	reachableFrom	he-151	Château de Battera / Battera's Castle	York Shin et origines	Relatif	Sur une hauteur accessible en train depuis Tarsetol. Position exacte inconnue.	126	https://hunterxhunter.fandom.com/wiki/Battera's_Castle
+he-153	landmark	inside	he-023	Rue Tsubashi / Tsubashi Street	Examen Hunter	Relatif	Rue du restaurant de l’examen à Zaban.	5	https://hunterxhunter.fandom.com/wiki/Tsubashi_Street
+he-154	building	-	-	Guilde Sengi / Sengi Guild	Monde connu	Non situé	Agence qui recrute des utilisateurs du Nen.	51	https://hunterxhunter.fandom.com/wiki/Sengi_Guild
+he-155	building	inside	he-068	Caveau de Riquewihr	Greed Island · Commerces	Relatif	Restaurant du défi des spaghettis.	129	https://hunterxhunter.fandom.com/wiki/Caveau_de_Riquewihr
+he-156	building	inside	he-068	Wig & Pen	Greed Island · Commerces	Relatif	Boutique aux affiches d’Antokiba.	129	https://hunterxhunter.fandom.com/wiki/Wig_%26_Pen
+he-157	building	inside	he-068	Comptoir d’échange d’Antokiba / Antokiba Trade Shop	Greed Island · Commerces	Relatif	Échange de cartes à Antokiba.	134	https://hunterxhunter.fandom.com/wiki/Trade_Shops
+he-158	building	inside	he-070	Boutique de sorts / Spell Card Shop	Greed Island · Commerces	Relatif	Vente de sorts par paquets de trois.	147	https://hunterxhunter.fandom.com/wiki/Spell_Card_Shop
+he-159	building	inside	he-070	Comptoir d’échange de Masadora / Masadora Trade Shop	Greed Island · Commerces	Relatif	Échange de cartes à Masadora.	146	https://hunterxhunter.fandom.com/wiki/Trade_Shops
+he-160	region	inside	he-060	Forêt d’Uga / Uga Forest	Meteor City	Relatif	Forêt de Meteor City explorée par Sarasa.	396	https://hunterxhunter.fandom.com/wiki/Uga_Forest
+he-161	region	inside	he-060	Vallée de Kirimori / Kirimori Valley	Meteor City	Relatif	Lieu cité par Renko.	397	https://hunterxhunter.fandom.com/wiki/Kirimori_Valley
+he-162	building	inside	he-060	Palais de Zazan / Zazan's Palace	Meteor City	Relatif	Palais couvert de toiles dans Meteor City.	224	https://hunterxhunter.fandom.com/wiki/Zazan's_Palace
+he-163	landmark	-	-	Filon d’or du Congo / Congo Gold Vein	Monde connu	Non situé	Site fouillé par Ging.	7	https://hunterxhunter.fandom.com/wiki/Congo_Gold_Vein
+he-164	landmark	-	-	Ruines de Lurka / Lurka Ruins	Monde connu	Non situé	Site restauré par Ging.	7	https://hunterxhunter.fandom.com/wiki/Lurka_Ruins
+he-165	country	-	-	République de Lapet / Lapet Republic	Monde connu	Non situé	Pays dont la superficie est comparée à celle de Meteor City.	102	https://hunterxhunter.fandom.com/wiki/Lapet_Republic
+he-166	building	inside	he-012	Trésor national de Yul / Yul National Treasury	Monde connu	Relatif	Ancienne collection de l’épée du bourreau.	100	https://hunterxhunter.fandom.com/wiki/Yul_National_Treasury
+he-167	building	-	-	Faculté de médecine de Fānlīn / Fānlīn Medical College	Monde connu	Non situé	Établissement de formation médicale.	215	https://hunterxhunter.fandom.com/wiki/F%C4%81nl%C4%ABn_Medical_College
+he-168	building	-	-	Université de Varvard / Varvard University	Monde connu	Non situé	Université du professeur Curly.	346	https://hunterxhunter.fandom.com/wiki/Varvard
+he-169	building	-	-	Université de Miwal / Miwal University	Monde connu	Non situé	Université fréquentée par Halkenburg.	350	https://hunterxhunter.fandom.com/wiki/Miwal_University
+he-170	region	inside	he-004	Mont Raoul / Raoul Mountain	Examen · Anime 1999	Relatif	1999 · Montagne où Menchi part à la chasse.	Examen · Anime 1999	https://hunterxhunter.fandom.com/wiki/Raoul_Mountain
+he-171	region	-	-	Île aux épaves / Shipwreck Island	Examen · Anime 1999	Non situé	1999 · Île en croissant de l’épreuve supplémentaire.	Examen · Anime 1999	https://hunterxhunter.fandom.com/wiki/Episode_18_(1999)
+he-172	transport	inside	he-171	Cuirassé-hôtel / Battleship Hotel	Examen · Anime 1999	Relatif	1999 · Ancien navire transformé en hôtel.	Examen · Anime 1999	https://hunterxhunter.fandom.com/wiki/Episode_19_(1999)
+he-173	city	-	-	Shanha City	Phantom Rouge	Non situé	Phantom Rouge · Ville chaude et humide du sud.	Phantom Rouge	https://hunterxhunter.fandom.com/wiki/Shanha_City
+he-174	region	near	he-173	District de Totoria / Totoria District	Phantom Rouge	Relatif	Phantom Rouge · Près de Shanha.	Phantom Rouge	https://hunterxhunter.fandom.com/wiki/Totoria_District
+he-175	city	inside	he-005	Glam Gas Land	Le passé d’Hisoka	Relatif	Le passé d’Hisoka · Ville de spectacles de Saherta.	Le passé d’Hisoka	https://hunterxhunter.fandom.com/wiki/Glam_Gas_Land
+he-176	building	inside	he-175	Hôtel Bar Jack Princess / Bar Jack Princess Hotel	Le passé d’Hisoka	Relatif	Le passé d’Hisoka · Spectacle de la troupe de Moritonio.	Le passé d’Hisoka	https://hunterxhunter.fandom.com/wiki/Bar_Jack_Princess_Hotel
+he-177	building	inside	he-175	Hôtel Royal Glam / Royal Glam Hotel	Le passé d’Hisoka	Relatif	Le passé d’Hisoka · Grande salle de spectacle.	Le passé d’Hisoka	https://hunterxhunter.fandom.com/wiki/Royal_Glam_Hotel
+he-178	city	-	-	Sunaka	Jeux vidéo	Non situé	Jeux WonderSwan · Ville de la famille royale.	Jeux vidéo	https://hunterxhunter.fandom.com/wiki/Sunaka
+he-179	country	-	-	Midonite	Jeux vidéo	Non situé	Altar of Dragon Vein · Continent inconnu.	Jeux vidéo	https://hunterxhunter.fandom.com/wiki/Midonite
+he-180	region	inside	he-179	Forêt de Wollow / Wollow Forest	Jeux vidéo	Relatif	Altar of Dragon Vein · Forêt abritant les ruines.	Jeux vidéo	https://hunterxhunter.fandom.com/wiki/Wollow_Forest
+he-181	landmark	inside	he-180	Ruines forestières / Forest Ruins	Jeux vidéo	Relatif	Altar of Dragon Vein · Vestiges de Wollow.	Jeux vidéo	https://hunterxhunter.fandom.com/wiki/Forest_Ruins
+he-182	landmark	inside	he-179	Grotte de cristal / Crystal Cave	Jeux vidéo	Relatif	Altar of Dragon Vein · Au nord-est des ruines forestières.	Jeux vidéo	https://hunterxhunter.fandom.com/wiki/Crystal_Cave
+he-183	landmark	inside	he-179	Ruines souterraines / Underground Ruins	Jeux vidéo	Relatif	Altar of Dragon Vein · Site souterrain de Midonite.	Jeux vidéo	https://hunterxhunter.fandom.com/wiki/Underground_Ruins
+he-184	building	inside	he-179	Manoir de Zegin / Zegin's Mansion	Jeux vidéo	Relatif	Altar of Dragon Vein · Ancienne base de Zegin.	Jeux vidéo	https://hunterxhunter.fandom.com/wiki/Zegin's_Mansion
+he-185	landmark	inside	he-179	Autel de la Veine du Dragon / Altar of Dragon Vein	Jeux vidéo	Relatif	Altar of Dragon Vein · Autel antique de Midonite.	Jeux vidéo	https://hunterxhunter.fandom.com/wiki/Altar_of_Dragon_Vein_(Location)

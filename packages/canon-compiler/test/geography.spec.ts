@@ -19,8 +19,8 @@ describe('Hunter Earth editorial import', () => {
     for (let n = 1; n <= 127; n++)
       expect(ids.has(('he-' + String(n).padStart(3, '0')) as `he-${number}`)).toBe(true)
     expect(db.summary).toMatchObject({
-      places: 147,
-      relations: 101,
+      places: 185,
+      relations: 128,
       chapters: 420,
       specials: 2,
       pendingMaps: 12,

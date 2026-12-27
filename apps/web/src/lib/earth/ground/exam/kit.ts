@@ -1,3 +1,4 @@
+import { valley } from '../valley'
 import * as T from 'three'
 import { Scenery, type XYZ } from '../whale/shapes'
 import { hash } from '../../nature/field'
@@ -90,15 +91,7 @@ export function lawn(p: SetPiece, clear: (x: number, z: number) => boolean) {
   }
 }
 export function hills(p: SetPiece) {
-  for (let i = 0; i < 27; i++) {
-    const a = (i * tau) / 27
-    p.add(
-      'leaf',
-      [Math.cos(a) * 82, -5, Math.sin(a) * 82],
-      [24, 12 + hash(i, 5) * 24, 26],
-      i % 2 ? 0x609479 : 0x537b6f,
-    )
-  }
+  p.root.add(valley(hash(p.parts.box.length, p.parts.leaf.length) * 23))
 }
 export function tiles(p: SetPiece, [w, d]: [number, number], color: number) {
   p.base(color)

@@ -1,3 +1,5 @@
+import { resize } from './resolution'
+import { environment } from './environment'
 import {
   BoxGeometry,
   Color,
@@ -14,7 +16,7 @@ import {
 import { streetscapeMaterial } from './material'
 import { landscape } from './landscape'
 import type { GroundKind } from '../terrain'
-import type { City } from '../urban/city'
+import type { LocatedCity } from '../urban/cache'
 import type { Solid } from './scene'
 import type { Visitor } from './arrival'
 import { software } from './software'
@@ -24,11 +26,16 @@ export type Eye = Visitor & {
   roll: number
   rain: boolean
   night?: boolean
+  seconds?: number
+  darkness?: number
+  mist?: number
+  level?: number
+  inside?: boolean
 }
 export function renderStreet(
   canvas: HTMLCanvasElement,
   solids: Solid[],
-  city?: City & { kind?: GroundKind },
+  city?: LocatedCity & { kind?: GroundKind },
 ) {
   solids = solids.filter((s) => s.height > 0 && s.w > 0 && s.d > 0)
   const colors = new Map<string, Color>()
@@ -92,36 +99,37 @@ export function renderStreet(
     solids.filter((s) => s.color !== '#ffe19a'),
   )
   upload(lamps, lights)
+  const world = city ? environment(scene, city) : undefined
   const sky = new Color()
   scene.background = sky
   const mist = new Fog(0xffffff, 20, 190)
   scene.fog = mist
+  const cloud = new Color('#7b919b'),
+    dusk = new Color('#09162e')
   function lighting(v: Eye) {
-    ambient.intensity = v.night ? 0.64 : 1.8
-    sky.set(v.night ? '#09162e' : v.rain ? '#7b919b' : '#aad4df')
+    const dark = v.darkness ?? Number(!!v.night),
+      wet = v.mist ?? Number(v.rain)
+    ambient.intensity = 1.8 - 1.16 * dark
+    sky.set('#aad4df').lerp(cloud, wet).lerp(dusk, dark)
     mist.color.copy(sky)
     mist.near = v.height * 0.92 + 18
-    mist.far = (v.rain ? 85 : 340) + v.height * 3.8
-    scenery?.light(!!v.night, v.rain)
-    sun.intensity = v.night ? 0.23 : v.rain ? 0.5 : 2
+    mist.far = 340 - 255 * wet + v.height * 3.8
+    scenery?.light(dark, wet)
+    sun.intensity = (2 - 1.5 * wet) * (1 - dark) + 0.23 * dark
   }
   return {
     paint(v: Eye, actors: Solid[]) {
-      const w = canvas.clientWidth,
-        h = canvas.clientHeight
-      if (!w || !h) return
-      if (canvas.width !== w || canvas.height !== h) {
-        renderer.setSize(w, h, false)
-        eye.aspect = w / h
-        eye.updateProjectionMatrix()
-      }
+      if (!resize(renderer, eye, v.level)) return
       lighting(v)
       eye.position.set(v.x, v.height, v.z)
       eye.rotation.set(-v.pitch, v.yaw + Math.PI, v.roll, 'YXZ')
       upload(people, actors)
+      world?.frame(renderer, v)
       renderer.render(scene, eye)
+      world?.overlay(renderer, v)
     },
     destroy() {
+      world?.dispose()
       scenery?.dispose()
       sun.shadow.dispose()
       colors.clear()

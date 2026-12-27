@@ -1,3 +1,4 @@
+import { nearby } from './nearby'
 import * as T from 'three'
 import type { Original } from './originals'
 import type { Eye } from './render'
@@ -13,6 +14,7 @@ type View = Pick<Original, 'source' | 'at' | 'look' | 'extent'> & {
 export function sceneryView(scene: T.Scene, p: SetPiece, options: View): Original {
   const { source, at, look, extent, overcast = false, fovWide = 67, onFrame } = options
   const { root, barriers, limit, floor, indoor, mist } = p
+  const updateDetail = nearby(root, p)
   p.build(root)
   const atmosphere = root.children.filter(
     (o): o is T.Mesh<T.BufferGeometry, T.ShaderMaterial> =>
@@ -28,6 +30,7 @@ export function sceneryView(scene: T.Scene, p: SetPiece, options: View): Origina
   scene.add(root, sun, fill)
   return {
     source,
+    indoor,
     at,
     look,
     extent,
@@ -35,20 +38,23 @@ export function sceneryView(scene: T.Scene, p: SetPiece, options: View): Origina
     accepts: ({ x, z }) =>
       limit(x, z) && !barriers.some((b) => Math.abs(x - b.x) < b.w && Math.abs(z - b.z) < b.d),
     frame(camera, v) {
+      updateDetail(v)
       onFrame?.(v)
       const fov = camera.aspect < 0.72 ? 94 : fovWide
       if (camera.fov !== fov) {
         camera.fov = fov
         camera.updateProjectionMatrix()
       }
+      const dark = v.darkness ?? Number(!!v.night),
+        wet = v.mist ?? Number(v.rain)
       for (const o of atmosphere)
-        o.material.uniforms.light!.value = v.night ? 0.28 : v.rain ? 0.78 : 1
+        o.material.uniforms.light!.value = (1 - 0.22 * wet) * (1 - dark) + 0.28 * dark
       sky.position.copy(camera.position)
-      sky.material.uniforms.night!.value = Number(!!v.night)
-      sky.material.uniforms.mist!.value = Number(v.rain || overcast)
+      sky.material.uniforms.night!.value = dark
+      sky.material.uniforms.mist!.value = overcast ? 1 : wet
       const fog = scene.fog as T.Fog
       fog.near = overcast ? 2 : Math.max(7, v.height)
-      fog.far = v.height * 1.6 + (v.rain ? mist * 0.51 : mist)
+      fog.far = v.height * 1.6 + mist * (1 - 0.49 * wet)
     },
     dispose() {
       const materials = new Set<T.Material>()
@@ -85,7 +91,7 @@ function shadows(root: T.Group, sun: T.DirectionalLight) {
   sun.shadow.bias = -0.0002
   root.traverse((o) => {
     if (o instanceof T.InstancedMesh) {
-      o.castShadow = true
+      o.castShadow = o.name !== 'continental-avenue'
       o.receiveShadow = true
     }
   })

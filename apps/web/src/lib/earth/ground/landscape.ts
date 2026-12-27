@@ -12,7 +12,8 @@ import {
   ShaderMaterial,
   BackSide,
 } from 'three'
-import { hash, noise, unit } from '../nature/field'
+import { hash, noise } from '../nature/field'
+import { smooth } from '../urban/approach'
 import type { City } from '../urban/city'
 import { grove as wildTrees, openAir } from './exterior'
 import type { GroundKind } from '../terrain'
@@ -36,6 +37,9 @@ function palette(city: City, kind: GroundKind) {
 function foothills(city: City, kind: GroundKind) {
   const { low, high, relief, coastal, seed } = palette(city, kind)
   const shift = hash(seed, 23) * 90
+  const snow = new Color('#e1e9ed'),
+    bank = new Color('#c6bc90')
+  const river = kind !== 'desert' && kind !== 'deck'
   const mesh = new PlaneGeometry(4000, 4000, 180, 180)
   mesh.rotateX(-Math.PI / 2)
   mesh.translate(200, 0, 200)
@@ -45,16 +49,27 @@ function foothills(city: City, kind: GroundKind) {
     const x = pos.getX(i),
       z = pos.getZ(i)
     const edge = Math.max(Math.abs(x - 200), Math.abs(z - 200))
-    const rise = unit((edge - 252) / 580)
-    const wet = coastal && x < 80 + rise * 170 * (noise(z / 185, 14) - 0.5)
+    const rise = smooth(252, 832, edge)
+    const shore = coastal ? x - 80 - rise * 230 * (noise(z / 185, 14) - 0.5) : Infinity
+    const channel = river
+      ? Math.abs(z - 840 - 120 * Math.sin(x / 280 + shift) - 37 * Math.sin(x / 97)) - 24
+      : Infinity
+    const water = Math.min(shore, channel)
+    const wet = water < 0
     const h =
       noise(x / 340 + shift, z / 340) * 0.58 +
       noise(x / 95, z / 95 + shift) * 0.32 +
-      hash(i, 6) * 0.1
-    pos.setY(i, wet ? -1.5 : rise * rise * h * relief - 1.1)
+      noise(x / 47 + shift, z / 47) * 0.1
+    const ridge = 1 - Math.abs(2 * noise(x / 230, z / 230 + shift) - 1)
+    const y = rise * (h * 0.62 + ridge ** 3 * 0.38) * relief * smooth(0, 170, water) - 1.1
+    pos.setY(i, wet ? -1.5 : y)
     const c = wet
       ? new Color('#14536a').lerp(new Color('#358d98'), h * 0.6)
-      : low.clone().lerp(high, h)
+      : low
+          .clone()
+          .lerp(high, h)
+          .lerp(bank, 1 - smooth(0, 32, water))
+          .lerp(snow, smooth(320, 460, y))
     colors.push(c.r, c.g, c.b)
   }
   mesh.setAttribute('color', new Float32BufferAttribute(colors, 3))
@@ -110,7 +125,7 @@ export function landscape(scene: Scene, city: City & { kind?: GroundKind }) {
   land.visible = kind !== 'deck' && city.s.seed !== 77
   scene.add(land, grove, sky)
   return {
-    light(night: boolean, rain: boolean) {
+    light(night: number, rain: number) {
       sky.material.uniforms.night!.value = Number(night)
       sky.material.uniforms.rain!.value = Number(rain)
     },

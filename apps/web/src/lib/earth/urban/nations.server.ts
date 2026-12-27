@@ -8,6 +8,8 @@ const unplaced = [
   ['he-012', Infinity, 'Yul', 'Yul'],
   ['he-013', Infinity, 'Lubo', 'Lubo'],
   ['he-034', 43, 'Republic of Padokea', 'République de Padokia'],
+  ['he-165', 102, 'Lapet Republic', 'République de Lapet'],
+  ['he-179', Infinity, 'Midonite', 'Midonite'],
 ] as const
 export function nations(a: Atlas, cap: number) {
   const entries = powersIndex(a)

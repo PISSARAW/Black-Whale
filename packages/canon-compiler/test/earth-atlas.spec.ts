@@ -1,3 +1,4 @@
+import { compileDirectory } from '../src/geography/compile.js'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { plot, pixels, polygon, vertices, shore } from '../src/geography/atlas/projection.js'
@@ -28,7 +29,8 @@ describe('Hunter Earth editorial atlas', () => {
       expect.arrayContaining(['he-014', 'he-060', 'he-063', 'he-114', 'he-115']),
     )
     expect(Object.keys(atlas.labels)).toHaveLength(22)
-    expect(atlas.unresolved.length + Object.keys(atlas.labels).length).toBe(131)
+    const registered = compileDirectory(root).catalogue.map((place) => place.id)
+    expect([...atlas.unresolved, ...Object.keys(atlas.labels)].sort()).toEqual(registered.sort())
     expect(buildAtlas(root)).toEqual(atlas)
   })
   it('uses distinct frames and preserves aspect ratio', () => {

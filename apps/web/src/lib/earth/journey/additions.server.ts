@@ -1,0 +1,80 @@
+import type { Region } from './region'
+export const additions: Region[] = [
+  {
+    en: 'Known world',
+    fr: 'Monde connu',
+    kind: 'trail',
+    focus: 0,
+    nodes: [
+      [154, 51, 14, 32, 'Sengi Guild', 'Guilde Sengi'],
+      [163, 7, 38, 32, 'Congo Gold Vein', 'Filon d’or du Congo'],
+      [164, 7, 62, 32, 'Lurka Ruins', 'Ruines de Lurka'],
+      [165, 102, 86, 32, 'Lapet Republic', 'République de Lapet'],
+      [166, 100, 14, 69, 'Yul National Treasury', 'Trésor national de Yul'],
+      [167, 215, 38, 69, 'Fānlīn Medical College', 'Faculté de médecine de Fānlīn'],
+      [168, 346, 62, 69, 'Varvard University', 'Université de Varvard'],
+      [169, 350, 86, 69, 'Miwal University', 'Université de Miwal'],
+    ],
+  },
+  {
+    en: 'Greed Island · Shops',
+    fr: 'Greed Island · Commerces',
+    kind: 'island',
+    focus: 0,
+    nodes: [
+      [155, 129, 15, 38, 'Caveau de Riquewihr', 'Caveau de Riquewihr'],
+      [156, 129, 24, 75, 'Wig & Pen', 'Wig & Pen'],
+      [157, 134, 40, 53, 'Antokiba Trade Shop', 'Comptoir d’échange d’Antokiba'],
+      [158, 147, 71, 31, 'Spell Card Shop', 'Boutique de sorts'],
+      [159, 146, 82, 64, 'Masadora Trade Shop', 'Comptoir d’échange de Masadora'],
+    ],
+  },
+  {
+    en: 'Exam · 1999 anime',
+    fr: 'Examen · Anime 1999',
+    kind: 'trail',
+    focus: 0,
+    nodes: [
+      [170, 0, 17, 35, 'Raoul Mountain', 'Mont Raoul'],
+      [171, 0, 46, 69, 'Shipwreck Island', 'Île aux épaves'],
+      [172, 0, 75, 35, 'Battleship Hotel', 'Cuirassé-hôtel'],
+    ],
+  },
+  {
+    en: 'Phantom Rouge',
+    fr: 'Phantom Rouge',
+    kind: 'trail',
+    focus: 0,
+    nodes: [
+      [173, 0, 17, 35, 'Shanha City', 'Shanha City'],
+      [174, 0, 46, 69, 'Totoria District', 'District de Totoria'],
+    ],
+  },
+  {
+    en: 'Hisoka’s Past',
+    fr: 'Le passé d’Hisoka',
+    kind: 'trail',
+    focus: 0,
+    nodes: [
+      [175, 0, 17, 35, 'Glam Gas Land', 'Glam Gas Land'],
+      [176, 0, 46, 69, 'Bar Jack Princess Hotel', 'Hôtel Bar Jack Princess'],
+      [177, 0, 75, 35, 'Royal Glam Hotel', 'Hôtel Royal Glam'],
+    ],
+  },
+  {
+    en: 'Video games',
+    fr: 'Jeux vidéo',
+    kind: 'trail',
+    focus: 0,
+    nodes: [
+      [178, 0, 14, 32, 'Sunaka', 'Sunaka'],
+      [179, 0, 38, 32, 'Midonite', 'Midonite'],
+      [180, 0, 62, 32, 'Wollow Forest', 'Forêt de Wollow'],
+      [181, 0, 86, 32, 'Forest Ruins', 'Ruines forestières'],
+      [182, 0, 14, 69, 'Crystal Cave', 'Grotte de cristal'],
+      [183, 0, 38, 69, 'Underground Ruins', 'Ruines souterraines'],
+      [184, 0, 62, 69, "Zegin's Mansion", 'Manoir de Zegin'],
+      [185, 0, 86, 69, 'Altar of Dragon Vein', 'Autel de la Veine du Dragon'],
+    ],
+  },
+]

@@ -11,7 +11,20 @@ export function prism(box: Box, span: [number, number], color: string): Solid {
 }
 function finishRoof(h: Home, city: City, solids: Solid[]) {
   const finish = city.s.village ? timber : roof
-  finish(h, 3.74 + 3 * (h.floors - 1), solids)
+  const top = 3.74 + 3 * (h.floors - 1)
+  finish(h, top, solids)
+  if (city.s.village) return
+  const { x, z, w, d } = h.box
+  const choice = Math.floor(city.s.random(Math.floor(x * 401 + z)) * 3)
+  const tiers = city.style.tier ? 3 : 1
+  for (let i = 0; i < tiers; i++) {
+    const scale = 0.8 - i * 0.2
+    const rise = choice === 0 ? 1.1 : choice === 1 ? 0.42 : 0.72
+    const width = w * scale,
+      depth = d * (choice === 2 ? 0.44 : scale)
+    const cap = { x: x + (w - width) / 2, z: z + (d - depth) / 2, w: width, d: depth }
+    solids.push(prism(cap, [top + 0.35 + i * rise, rise], i % 2 ? city.style.lit : city.style.roof))
+  }
 }
 function facade(h: Home, city: City) {
   const { box, walls, stairs } = layout(h),

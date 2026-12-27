@@ -3,7 +3,7 @@ import type { Atlas, Pin, Pose, Size } from '../types'
 import type { Project } from '../sphere'
 
 export type Approach = {
-  pin: Pick<Pin, 'id' | 'label' | 'estimated' | 'island'>
+  pin: Pick<Pin, 'at' | 'id' | 'label' | 'estimated' | 'island'>
   dx: number
   dy: number
   zoom: number

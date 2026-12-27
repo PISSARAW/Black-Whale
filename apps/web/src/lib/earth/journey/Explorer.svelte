@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Evidence from '../Evidence.svelte'
   import References from '../bridge/References.svelte'
   import Bookmark from '../bridge/Bookmark.svelte'
   import { pickPlace } from '../bridge/selection'
@@ -18,8 +19,9 @@
   export let openCity: (e: Entry) => void
   const tr = (en: string, fr: string) => (atlas.fr ? fr : en)
   const { places, sectors, log } = data
-  let tab = '',
-    region = 0,
+  export let plansOnly = false
+  let tab = plansOnly ? 'places' : ''
+  let region = 0,
     node = 0,
     zone = 0,
     seed = 1,
@@ -82,6 +84,7 @@
     if (tab === 'lake') showZone(zone)
   }
   onMount(() => {
+    if (plansOnly) return
     const selected = pickPlace(new URLSearchParams(location.search).get('place'), atlas, data)
     if (selected.zone >= 0) {
       zone = selected.zone
@@ -100,26 +103,28 @@
 
 {#if places.length}
   <section>
-    <nav>
-      <button aria-pressed={tab === 'places'} on:click={() => toggle('places')}
-        >{tr('Local maps', 'Plans locaux')}</button
-      >
-      {#if sectors.length}<button aria-pressed={tab === 'lake'} on:click={() => toggle('lake')}
-          >{tr('Expeditions', 'Expéditions')}</button
-        >{/if}
-      {#if log.length && viewer}<button
-          aria-pressed={tab === 'ship'}
-          on:click={() => toggle('ship')}>Black Whale</button
-        >{/if}
-      {#if data.history?.length}<button
-          aria-pressed={tab === 'history'}
-          on:click={() => toggle('history')}>{tr('World history', 'Chronologie mondiale')}</button
-        >{/if}
-      {#if places.some((p) => p.nodes.some((n) => n.id === 'he-058'))}<a href="?lab=1#lab"
-          >{tr('Geography lab', 'Laboratoire géographique')} ↗</a
-        >{/if}
-    </nav>
-    {#if data.records}<References {locate} records={data.records} fr={atlas.fr} />{/if}
+    {#if !plansOnly}
+      <nav>
+        <button aria-pressed={tab === 'places'} on:click={() => toggle('places')}
+          >{tr('Local maps', 'Plans locaux')}</button
+        >
+        {#if sectors.length}<button aria-pressed={tab === 'lake'} on:click={() => toggle('lake')}
+            >{tr('Expeditions', 'Expéditions')}</button
+          >{/if}
+        {#if log.length && viewer}<button
+            aria-pressed={tab === 'ship'}
+            on:click={() => toggle('ship')}>Black Whale</button
+          >{/if}
+        {#if data.history?.length}<button
+            aria-pressed={tab === 'history'}
+            on:click={() => toggle('history')}>{tr('World history', 'Chronologie mondiale')}</button
+          >{/if}
+        {#if places.some((p) => p.nodes.some((n) => n.id === 'he-058'))}<a href="?lab=1#lab"
+            >{tr('Geography lab', 'Laboratoire géographique')} ↗</a
+          >{/if}
+      </nav>
+      {#if data.records}<References {locate} records={data.records} fr={atlas.fr} />{/if}
+    {/if}
     {#if tab === 'history' && data.history}
       <Chronicle rows={data.history} {atlas} {places} {viewer} city={openCity} />
     {:else if tab === 'places' && area && point}
@@ -154,6 +159,7 @@
             </p>{/if}
         </div>
       </div>
+      <Evidence id={point.id} label={point.label} chapter={point.ch} />
     {:else if tab === 'lake' && sector}
       <div class="sheet">
         <Chart {atlas} {sector} {seed} {fog} />
@@ -186,6 +192,12 @@
           </p>
         </div>
       </div>
+      <Evidence
+        id={'sector-' + sector.id}
+        label={sector.name}
+        chapter={sector.chapter}
+        route={!!history(sector.id)}
+      />
     {:else if tab === 'ship' && viewer}
       <Crossing {atlas} {viewer} {log} />
     {/if}

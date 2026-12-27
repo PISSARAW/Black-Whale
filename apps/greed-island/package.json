@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "svelte-kit sync",
     "dev": "vite dev --port 3004 --strictPort",
     "build": "vite build",
     "check:cards": "svelte-kit sync && node scripts/check-card-play.mjs",

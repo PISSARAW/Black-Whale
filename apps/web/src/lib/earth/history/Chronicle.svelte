@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Evidence from '../Evidence.svelte'
   import Trail from './Trail.svelte'
   import type { History } from './snapshot.server'
   import type { Viewer } from '../viewer'
@@ -67,6 +68,7 @@
   {#each row.stays as stay, i (i)}<p>
       {stay.actor} · {stay.continuous ? tr('Stay', 'Séjour') : tr('Sighting', 'Observation')} · {stay.start}–{stay.end}
     </p>{/each}
+  <Evidence id={row.site} label={row.label} chapter={row.chapter} route={!!row.legs.length} />
   {#key row.id}<Trail {row} {places} fr={atlas.fr} />{/key}
   {#each row.legs as leg, i (i)}<p>
       {leg.origin} → {leg.destination} · {modes[leg.mode]}

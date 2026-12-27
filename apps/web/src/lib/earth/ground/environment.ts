@@ -1,0 +1,37 @@
+import { horizon } from './horizon'
+import { ACESFilmicToneMapping, type Scene, type WebGLRenderer } from 'three'
+import type { LocatedCity } from '../urban/cache'
+import type { Eye } from './render'
+import type { Original } from './originals'
+import { approachTerrain } from './approachTerrain'
+import { finishes } from './finish'
+import { localLife } from './life'
+import { air } from './air'
+
+export function environment(scene: Scene, city: LocatedCity, model?: Original) {
+  const backdrop = horizon(scene, city.anchor, model)
+  const approach = approachTerrain(city.anchor)
+  const surfaces = finishes(scene, city.s.seed)
+  const people = localLife(scene, city, model)
+  const particles = air(scene, city.s.seed)
+  return {
+    frame(renderer: WebGLRenderer, v: Eye) {
+      const inside = !!(model?.indoor || v.inside || (model?.nav && !model.nav.outside))
+      const dark = v.darkness ?? Number(!!v.night)
+      renderer.toneMapping = ACESFilmicToneMapping
+      renderer.toneMappingExposure = 1.13 + 0.16 * dark
+      backdrop.frame()
+      surfaces.frame(v, inside)
+      people.frame(v)
+      particles.frame(v, inside)
+    },
+    overlay: approach.paint,
+    dispose() {
+      backdrop.dispose()
+      particles.dispose()
+      people.dispose()
+      surfaces.dispose()
+      approach.dispose()
+    },
+  }
+}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Evidence from '../Evidence.svelte'
   import { onMount } from 'svelte'
   import { localizePath } from '../../i18n/config'
   import type { Atlas } from '../types'
@@ -73,6 +74,7 @@
   })
 </script>
 
+<Evidence id="he-115" label="Black Whale 1" chapter={event.chapter} route />
 <div class="line">
   <select
     aria-label={tr('Scene', 'Scène')}

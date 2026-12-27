@@ -80,7 +80,9 @@
     padding: 0 var(--page-gutter) 3rem;
   }
   .scene-frame {
-    height: clamp(400px, 70svh, 900px);
+    /* Reserve the first row for the canvas and let navigation below it occupy its own space. */
+    display: grid;
+    grid-template-rows: clamp(400px, 70svh, 900px);
     min-width: 0;
   }
   .immersive {
@@ -95,6 +97,7 @@
     background: #050505;
   }
   .immersive .scene-frame {
+    display: block;
     flex: 1;
     min-height: 0;
     height: auto;
@@ -163,7 +166,7 @@
       padding: 0;
     }
     .scene-frame {
-      height: max(420px, calc(100svh - 250px));
+      grid-template-rows: max(420px, calc(100svh - 250px));
     }
   }
 </style>

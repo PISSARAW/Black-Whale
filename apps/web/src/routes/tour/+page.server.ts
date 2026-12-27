@@ -157,7 +157,7 @@ export const load: PageServerLoad = localizedLoad(async (event: Parameters<PageS
 
 /** The cast at the projected event, and the hour that event happens at. */
 interface Aboard {
-  earthSource?: string
+  earthSource?: string | null
   cast: CastPayload
   /**
    * Arbitrated here rather than in the browser — see `$lib/tour/hour`. The
@@ -258,7 +258,7 @@ const aboardAt = async ({ url, cookies }: Parameters<PageServerLoad>[0]): Promis
   const vestiges = voyageChanges(event, cap)
 
   return {
-    earthSource: event.sourceId ?? undefined,
+    earthSource: event.sourceId,
     cast: {
       voyage: canBrowseVoyage(url) ? voyageLog(events, event, cap) : undefined,
       eventId: event.id,

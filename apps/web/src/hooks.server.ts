@@ -102,6 +102,10 @@ function stampLanguage(response: Response, path: string) {
   if (isArabicWalk(path)) response.headers.set('content-language', 'ar')
 }
 
+function applyReferrerPolicy(headers: Headers) {
+  if (!headers.has('referrer-policy'))
+    headers.set('referrer-policy', 'strict-origin-when-cross-origin')
+}
 export const handle: Handle = async ({ event, resolve }) => {
   // The locale prefix is not part of the route, so the budget has to be keyed
   // on the stripped path — otherwise `/fr/simulations` would sidestep it.
@@ -168,8 +172,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   // deployment that terminates TLS somewhere other than the bundled Caddy.
   response.headers.set('x-content-type-options', 'nosniff')
   response.headers.set('x-frame-options', framePolicy(event.route.id))
-  if (!response.headers.has('referrer-policy'))
-    response.headers.set('referrer-policy', 'strict-origin-when-cross-origin')
+  applyReferrerPolicy(response.headers)
   response.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()')
   if (process.env.NODE_ENV === 'production') {
     response.headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains')

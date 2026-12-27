@@ -8,8 +8,18 @@
   function update(list: keyof Book) {
     b = edit(readBook(), list, id)
     ok = save(b)
+    if (ok) window.dispatchEvent(new Event('earth-book-changed'))
   }
-  onMount(() => update('recent'))
+  onMount(() => {
+    const refresh = () => (b = readBook())
+    update('recent')
+    window.addEventListener('earth-book-changed', refresh)
+    window.addEventListener('storage', refresh)
+    return () => {
+      window.removeEventListener('earth-book-changed', refresh)
+      window.removeEventListener('storage', refresh)
+    }
+  })
 </script>
 
 <div>

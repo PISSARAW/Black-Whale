@@ -61,6 +61,7 @@
 | `consciousness/[id]` | `+page.server.ts`, `+page.svelte` |
 | `discover` | `+server.ts` |
 | `discover/feed` | `+page.server.ts`, `+page.svelte`, `feed.css`, `feed.test.ts`, `feed.ts` |
+| `earth` | `+page.server.ts`, `+page.svelte` |
 | `es` | `spanish.test.ts` |
 | `es/black-whale/tour/[...page]` | `+server.ts` |
 | `es/llms.txt` | `+server.ts` |
@@ -139,12 +140,12 @@
 | `spoiler-limit` | `+server.ts`, `spoiler-limit.test.ts` |
 | `strategy` | `+page.server.ts`, `+page.svelte`, `strategy.css` |
 | `theories` | `+page.server.ts`, `+page.svelte`, `Catalogue.svelte`, `CatalogueSeo.svelte`, `EvidenceLinks.svelte`, `Favorite.svelte`, `Filters.svelte`, `ScoreHistory.svelte`, `Spotlight.svelte`, `community.css`, `favorites.test.ts`, `favorites.ts`, `scoreHistory.test.ts`, `scoreHistory.ts` |
-| `theories/[slug]` | `+page.server.ts`, `+page.svelte`, `EvidenceReview.svelte`, `Investigation.svelte`, `Scenario.svelte`, `scenario.server.ts`, `scenario.test.ts` |
+| `theories/[slug]` | `+page.server.ts`, `+page.svelte`, `AtomicHypotheses.svelte`, `EditorialReview.svelte`, `EvidenceReview.svelte`, `Investigation.svelte`, `RedditPassages.svelte`, `Scenario.svelte`, `VideoPassages.svelte`, `WrittenPassages.svelte`, `scenario.server.ts`, `scenario.test.ts` |
 | `theories/[slug]/source.md` | `+server.ts` |
 | `theories/answers.json` | `+server.ts` |
 | `theories/arena` | `+page.server.ts`, `+page.svelte`, `Arena.svelte`, `Picker.svelte`, `TheoryGraph.svelte`, `arena.css` |
 | `theories/arena/[comparison]` | `+page.server.ts`, `+page.svelte` |
-| `theories/backtest` | `+page.server.ts`, `+page.svelte` |
+| `theories/backtest` | `+page.server.ts`, `+page.svelte`, `AtomicValidation.svelte`, `ChapterReview.svelte` |
 | `theories/catalog.json` | `+server.ts` |
 | `theories/community` | `+page.server.ts`, `+page.svelte`, `International.svelte` |
 | `theories/context` | `+server.ts` |

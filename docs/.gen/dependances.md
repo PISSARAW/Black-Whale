@@ -2,17 +2,17 @@
 
 # Graphe des dépendances
 
-Nœuds : 34 · Arêtes uniques : 92
+Nœuds : 35 · Arêtes uniques : 105
 
 ## Arêtes
 
 | Source | Cible | Occurrences |
 | ------ | ----- | ----------- |
 | `lib:arena` | `lib:audio` | 10 |
-| `lib:arena` | `lib:combat` | 157 |
+| `lib:arena` | `lib:combat` | 159 |
 | `lib:arena` | `lib:components` | 2 |
-| `lib:arena` | `lib:fighting` | 45 |
-| `lib:arena` | `lib:nen` | 11 |
+| `lib:arena` | `lib:fighting` | 47 |
+| `lib:arena` | `lib:nen` | 12 |
 | `lib:arena` | `lib:tour` | 48 |
 | `lib:arena` | `package:@black-whale/nen-engine` | 7 |
 | `lib:assets` | `lib:components` | 1 |
@@ -23,8 +23,9 @@ Nœuds : 34 · Arêtes uniques : 92
 | `lib:audio` | `package:@black-whale/nen-engine` | 4 |
 | `lib:cinema` | `lib:components` | 2 |
 | `lib:cinema` | `lib:fighting` | 1 |
-| `lib:combat` | `lib:arena` | 13 |
+| `lib:combat` | `lib:arena` | 16 |
 | `lib:combat` | `lib:fighting` | 21 |
+| `lib:combat` | `lib:nen` | 2 |
 | `lib:combat` | `lib:tour` | 20 |
 | `lib:combat` | `package:@black-whale/nen-engine` | 2 |
 | `lib:components` | `lib:audio` | 21 |
@@ -35,6 +36,7 @@ Nœuds : 34 · Arêtes uniques : 92
 | `lib:components` | `package:@black-whale/domain` | 11 |
 | `lib:components` | `package:@black-whale/nen-engine` | 5 |
 | `lib:components` | `package:@black-whale/world-model` | 1 |
+| `lib:earth` | `package:@black-whale/canon-compiler` | 7 |
 | `lib:fighting` | `lib:arena` | 2 |
 | `lib:fighting` | `lib:components` | 8 |
 | `lib:fighting` | `lib:tour` | 89 |
@@ -42,17 +44,26 @@ Nœuds : 34 · Arêtes uniques : 92
 | `lib:fighting` | `package:@black-whale/nen-engine` | 29 |
 | `lib:hunt` | `lib:arena` | 5 |
 | `lib:hunt` | `lib:combat` | 1 |
-| `lib:hunt` | `lib:nen` | 1 |
+| `lib:hunt` | `lib:nen` | 2 |
 | `lib:hunt` | `lib:tour` | 41 |
-| `lib:hunt` | `package:@black-whale/ability-modules` | 3 |
+| `lib:hunt` | `package:@black-whale/ability-modules` | 4 |
 | `lib:hunt` | `package:@black-whale/nen-engine` | 3 |
 | `lib:infiltration` | `lib:arena` | 5 |
+| `lib:infiltration` | `lib:components` | 1 |
 | `lib:infiltration` | `lib:hunt` | 30 |
-| `lib:infiltration` | `lib:nen` | 2 |
+| `lib:infiltration` | `lib:nen` | 3 |
 | `lib:infiltration` | `lib:tour` | 23 |
+| `lib:investigation` | `lib:nen` | 1 |
 | `lib:investigation` | `lib:tour` | 8 |
-| `lib:nen` | `package:@black-whale/ability-modules` | 1 |
-| `lib:nen` | `package:@black-whale/nen-engine` | 12 |
+| `lib:nen` | `lib:combat` | 1 |
+| `lib:nen` | `lib:i18n` | 2 |
+| `lib:nen` | `lib:infiltration` | 5 |
+| `lib:nen` | `lib:investigation` | 4 |
+| `lib:nen` | `lib:strategy` | 3 |
+| `lib:nen` | `lib:tour` | 4 |
+| `lib:nen` | `lib:voyage` | 1 |
+| `lib:nen` | `package:@black-whale/ability-modules` | 9 |
+| `lib:nen` | `package:@black-whale/nen-engine` | 14 |
 | `lib:reading` | `lib:analytics` | 4 |
 | `lib:reconstruction` | `package:@black-whale/canon-engine` | 1 |
 | `lib:reconstruction` | `package:@black-whale/database` | 1 |
@@ -64,7 +75,7 @@ Nœuds : 34 · Arêtes uniques : 92
 | `lib:seo` | `lib:tour` | 2 |
 | `lib:server` | `lib:components` | 1 |
 | `lib:server` | `lib:i18n` | 6 |
-| `lib:server` | `lib:search` | 2 |
+| `lib:server` | `lib:search` | 3 |
 | `lib:server` | `lib:seo` | 38 |
 | `lib:server` | `package:@black-whale/ability-modules` | 4 |
 | `lib:server` | `package:@black-whale/canon-engine` | 14 |
@@ -73,20 +84,22 @@ Nœuds : 34 · Arêtes uniques : 92
 | `lib:server` | `package:@black-whale/domain` | 6 |
 | `lib:server` | `package:@black-whale/nen-engine` | 3 |
 | `lib:server` | `package:@black-whale/simulation-engine` | 3 |
-| `lib:server` | `package:@black-whale/world-model` | 30 |
+| `lib:server` | `package:@black-whale/world-model` | 32 |
+| `lib:strategy` | `lib:nen` | 1 |
 | `lib:strategy` | `package:@black-whale/ability-modules` | 1 |
-| `lib:strategy` | `package:@black-whale/canon-engine` | 12 |
+| `lib:strategy` | `package:@black-whale/canon-engine` | 14 |
 | `lib:strategy` | `package:@black-whale/simulation-engine` | 6 |
 | `lib:tour` | `lib:audio` | 3 |
 | `lib:tour` | `lib:components` | 3 |
 | `lib:tour` | `lib:fighting` | 38 |
+| `lib:tour` | `lib:nen` | 2 |
 | `lib:tour` | `package:@black-whale/ability-modules` | 13 |
 | `lib:tour` | `package:@black-whale/domain` | 4 |
 | `lib:tour` | `package:@black-whale/nen-engine` | 41 |
 | `lib:utils` | `lib:state` | 1 |
 | `lib:voyage` | `lib:tour` | 5 |
-| `package:@black-whale/ability-modules` | `package:@black-whale/ability-sdk` | 68 |
-| `package:@black-whale/ability-modules` | `package:@black-whale/nen-engine` | 2 |
+| `package:@black-whale/ability-modules` | `package:@black-whale/ability-sdk` | 69 |
+| `package:@black-whale/ability-modules` | `package:@black-whale/nen-engine` | 7 |
 | `package:@black-whale/ability-sdk` | `package:@black-whale/canon-engine` | 3 |
 | `package:@black-whale/ability-sdk` | `package:@black-whale/nen-engine` | 6 |
 | `package:@black-whale/canon-compiler` | `package:@black-whale/ability-modules` | 1 |
@@ -95,7 +108,7 @@ Nœuds : 34 · Arêtes uniques : 92
 | `package:@black-whale/canon-compiler` | `package:@black-whale/nen-engine` | 13 |
 | `package:@black-whale/canon-engine` | `package:@black-whale/database` | 4 |
 | `package:@black-whale/canon-engine` | `package:@black-whale/domain` | 8 |
-| `package:@black-whale/nen-engine` | `package:@black-whale/canon-engine` | 2 |
+| `package:@black-whale/nen-engine` | `package:@black-whale/canon-engine` | 4 |
 | `package:@black-whale/nen-engine` | `package:@black-whale/domain` | 2 |
 | `package:@black-whale/simulation-engine` | `package:@black-whale/canon-engine` | 3 |
 | `package:@black-whale/simulation-engine` | `package:@black-whale/database` | 1 |
@@ -103,20 +116,28 @@ Nœuds : 34 · Arêtes uniques : 92
 
 ## Cycles
 
+- `lib:combat` → `lib:tour` → `lib:nen` → `lib:combat`
+- `lib:tour` → `lib:nen` → `lib:voyage` → `lib:tour`
+- `lib:tour` → `lib:nen` → `lib:tour`
+- `lib:tour` → `lib:nen` → `lib:investigation` → `lib:tour`
+- `lib:nen` → `lib:investigation` → `lib:nen`
+- `lib:nen` → `lib:strategy` → `lib:nen`
+- `lib:arena` → `lib:combat` → `lib:tour` → `lib:nen` → `lib:infiltration` → `lib:arena`
+- `lib:tour` → `lib:nen` → `lib:infiltration` → `lib:hunt` → `lib:tour`
+- `lib:arena` → `lib:combat` → `lib:tour` → `lib:nen` → `lib:infiltration` → `lib:hunt` → `lib:arena`
+- `lib:combat` → `lib:tour` → `lib:nen` → `lib:infiltration` → `lib:hunt` → `lib:combat`
+- `lib:nen` → `lib:infiltration` → `lib:hunt` → `lib:nen`
+- `lib:tour` → `lib:nen` → `lib:infiltration` → `lib:tour`
+- `lib:nen` → `lib:infiltration` → `lib:nen`
 - `lib:components` → `lib:seo` → `lib:components`
 - `lib:components` → `lib:seo` → `lib:server` → `lib:components`
 - `lib:seo` → `lib:server` → `lib:seo`
 - `lib:components` → `lib:seo` → `lib:cinema` → `lib:components`
-- `lib:fighting` → `lib:components` → `lib:seo` → `lib:cinema` → `lib:fighting`
-- `lib:tour` → `lib:fighting` → `lib:components` → `lib:seo` → `lib:tour`
-- `lib:tour` → `lib:fighting` → `lib:components` → `lib:tour`
-- `lib:arena` → `lib:combat` → `lib:tour` → `lib:fighting` → `lib:components` → `lib:audio` → `lib:infiltration` → `lib:arena`
-- `lib:tour` → `lib:fighting` → `lib:components` → `lib:audio` → `lib:infiltration` → `lib:hunt` → `lib:tour`
-- `lib:arena` → `lib:combat` → `lib:tour` → `lib:fighting` → `lib:components` → `lib:audio` → `lib:infiltration` → `lib:hunt` → `lib:arena`
-- `lib:combat` → `lib:tour` → `lib:fighting` → `lib:components` → `lib:audio` → `lib:infiltration` → `lib:hunt` → `lib:combat`
-- `lib:tour` → `lib:fighting` → `lib:components` → `lib:audio` → `lib:infiltration` → `lib:tour`
-- `lib:tour` → `lib:fighting` → `lib:components` → `lib:audio` → `lib:tour`
-- `lib:fighting` → `lib:components` → `lib:fighting`
-- `lib:tour` → `lib:fighting` → `lib:tour`
-- `lib:arena` → `lib:combat` → `lib:tour` → `lib:fighting` → `lib:arena`
+- `lib:components` → `lib:seo` → `lib:cinema` → `lib:fighting` → `lib:components`
+- `lib:tour` → `lib:nen` → `lib:infiltration` → `lib:components` → `lib:seo` → `lib:cinema` → `lib:fighting` → `lib:tour`
+- `lib:arena` → `lib:combat` → `lib:tour` → `lib:nen` → `lib:infiltration` → `lib:components` → `lib:seo` → `lib:cinema` → `lib:fighting` → `lib:arena`
+- `lib:tour` → `lib:nen` → `lib:infiltration` → `lib:components` → `lib:seo` → `lib:tour`
+- `lib:tour` → `lib:nen` → `lib:infiltration` → `lib:components` → `lib:tour`
+- `lib:infiltration` → `lib:components` → `lib:audio` → `lib:infiltration`
+- `lib:tour` → `lib:nen` → `lib:infiltration` → `lib:components` → `lib:audio` → `lib:tour`
 - `lib:arena` → `lib:combat` → `lib:arena`

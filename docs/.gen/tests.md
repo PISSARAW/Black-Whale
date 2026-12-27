@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1627
+Fichiers : 1670
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -448,6 +448,19 @@ Fichiers : 1627
 ## `apps/web/src/lib/components/tour/apparitionBuilder.test.ts`
 
 - tour scene assembly > reuses materials within a scene and keeps different opacity levels separate
+
+## `apps/web/src/lib/earth/earth.test.ts`
+
+- Hunter Earth > exposes an allowlist, not the editorial database
+
+## `apps/web/src/lib/earth/nature/nature.test.ts`
+
+- Synthetic landscapes > rasterizes coastlines without political polygons or row wrap
+
+## `apps/web/src/lib/earth/urban/urban.test.ts`
+
+- Political atlas > retains the six mapped powers and five contiguous Mitene territories
+- Local plans > keeps the same geometry across detail levels and repeated visits
 
 ## `apps/web/src/lib/fighting/accelCancel.test.ts`
 
@@ -2060,7 +2073,7 @@ Fichiers : 1627
 
 ## `apps/web/src/lib/fighting/retrospectiveIntegration.test.ts`
 
-- retrospective utility admission, clocks and network boundaries > requires entering criteria before dialing, consumes a limited allowance, and reports actual coordinates privately
+- retrospective utility admission, clocks and network boundaries > requires entering criteria before dialing, consumes a limited allowance, and reports proximity privately without disclosing coordinates
 
 ## `apps/web/src/lib/fighting/retrospectiveScenarioReplay.test.ts`
 
@@ -2868,6 +2881,14 @@ Fichiers : 1627
 
 - the map from a componentKey to the thing that draws it > resolves all seventy declared composed views, and nothing else
 
+## `apps/web/src/lib/nen/chapterInteractions.test.ts`
+
+- site adaptations > one antenna suffices and each order goes to the selected control
+
+## `apps/web/src/lib/nen/commonCast.test.ts`
+
+- arena contracts > uses the real price and the rival identity, including the false Spider
+
 ## `apps/web/src/lib/nen/controls.test.ts`
 
 - canonical Arena Nen controls > keeps direct, Mac-safe technique keys
@@ -2887,6 +2908,10 @@ Fichiers : 1627
 ## `apps/web/src/lib/nen/hatsuRegistry.test.ts`
 
 - global Hatsu interaction registry > provides an interaction for every catalogued Hatsu
+
+## `apps/web/src/lib/nen/modeVariants.test.ts`
+
+- Strategy > gates the interrupted attempt at chapter 364
 
 ## `apps/web/src/lib/nen/siteHatsuTargets.test.ts`
 
@@ -3210,6 +3235,10 @@ Fichiers : 1627
 - Theory Arena > distinguishes a denial from two lineage proposals that can coexist
 - Theory Arena > distinguishes incompatible locations, complements and common actors
 
+## `apps/web/src/lib/server/theories/atomicForecasts.test.ts`
+
+- Individual prospective cohort > reproduces all original scores and tests from 139 theories without inheriting outcomes
+
 ## `apps/web/src/lib/server/theories/backtest.test.ts`
 
 - Chapter prediction audit > excludes the outcome chapter and never converts an abstention to a 50
@@ -3223,6 +3252,10 @@ Fichiers : 1627
 
 - reciprocal theory links > links all visible actors, techniques, chapters and cited events back exactly once
 - reciprocal theory links > includes additional chapters and keeps editorial subjects separate from evidence
+
+## `apps/web/src/lib/server/theories/credibility/credibility.test.ts`
+
+- chapter-scoped credibility > classifies every dated objection and binds each central claim to its own theory
 
 ## `apps/web/src/lib/server/theories/discovery.test.ts`
 
@@ -3243,7 +3276,11 @@ Fichiers : 1627
 
 ## `apps/web/src/lib/server/theories/fans.test.ts`
 
-- Black Whale fan import > keeps stable references for all 84 claims, including shared sources
+- Black Whale fan import > keeps stable references for all 100 claims, including shared sources
+
+## `apps/web/src/lib/server/theories/historical.test.ts`
+
+- Historical standalone hypotheses > retains the original seven cases as a reproducible subset
 
 ## `apps/web/src/lib/server/theories/history.test.ts`
 
@@ -3264,9 +3301,17 @@ Fichiers : 1627
 - plausibility > reserves an empty score for insufficient evidence
 - visible dossiers > uses the positions at the scene and withholds the later objection entirely
 
+## `apps/web/src/lib/server/theories/prospective.test.ts`
+
+- Chapter 420 prospective validation > starts with the original 138 locks and reproduces the P13 comparison independently
+
 ## `apps/web/src/lib/server/theories/registry.test.ts`
 
 - fan theory registry > filters before search, count, attribution and version history
+
+## `apps/web/src/lib/server/theories/reviewQueue.test.ts`
+
+- Chapter review candidates > runs from a real chapter with no mutation and no duplicate theory or hypothesis
 
 ## `apps/web/src/lib/server/theories/shareCards.test.ts`
 
@@ -3441,7 +3486,7 @@ Fichiers : 1627
 - the paper dolls > sticks one to everything standing in the room, and throws a few more besides
 - the relay > shows the cargo only while the relay is the aura being held
 - the two that happen rather than stand > blows the gust from the visitor to the room the blast was aimed at
-- Air Blow > blows off what the later waves hung on a room, not only the early ones
+- Air Blow > leaves all three existing manifestations intact
 
 ## `apps/web/src/lib/tour/atmosphere.test.ts`
 
@@ -3860,7 +3905,7 @@ Fichiers : 1627
 - the hideout doors > arms one frame, then pairs the second
 - Blinky and what refuses to be swallowed > empties a room of what stands in it
 - the isolated room > is cast from anywhere and leaves you inside it, with the beast in the doorway
-- Air Blow > strips every hold another technique put on the room, and moves nothing
+- Air Blow > keeps isolation and surveillance intact after the interrupted gesture
 - the senses > seals sight, then hearing, then speech, and the fourth releases
 - what the aura draws through the hull > starts Emperor Time without revealing the ship or concealed aura
 - planWithout > takes both the solid and the faces the visitor would have walked around
@@ -4212,7 +4257,7 @@ Fichiers : 1627
 
 ## `apps/web/src/lib/tour/prisonView.test.ts`
 
-- Beyond’s prison, chapter 359 > keeps the reconstructed fixtures inside the rooms without introducing blueprint errors
+- Beyond’s prison, chapter 359 > fits a swinging barred gate between the fixed runs and keeps sightlines clear
 
 ## `apps/web/src/lib/tour/punch.test.ts`
 
@@ -4250,7 +4295,7 @@ Fichiers : 1627
 
 ## `apps/web/src/lib/tour/ripper.test.ts`
 
-- the one figure ch. 92 gives > carries fifteen, which is what the blow that killed an ant was wound to
+- the one figure ch. 226 gives > carries fifteen, which is what the blow that killed an ant was wound to
 - the calibration, which its own bearer calls the weak point > has nothing to let go of before the arm has turned
 
 ## `apps/web/src/lib/tour/room3101View.test.ts`
@@ -4632,6 +4677,10 @@ Fichiers : 1627
 
 - motion lab timeline > maps every frame to the authored combat phase
 
+## `packages/ability-modules/test/action-matrix.spec.ts`
+
+- each action in the catalogue, on canon and simulation branches > exercises all 85 modules
+
 ## `packages/ability-modules/test/bungee-gum.spec.ts`
 
 - Bungee Gum ability contract > uses the same conditions to plan and execute an activation
@@ -4639,6 +4688,19 @@ Fichiers : 1627
 ## `packages/ability-modules/test/canon-limits.spec.ts`
 
 - Bungee Gum, as the module enforces it > lets a detached filament hold at ten metres
+
+## `packages/ability-modules/test/catalogue-canon.spec.ts`
+
+- one canonical action per Hatsu > covers exactly the catalogue once
+
+## `packages/ability-modules/test/chapter-variants.spec.ts`
+
+- chapter-specific variants > ch. 406 — retries use the same number and spend the daily balance
+- target continuity across variants > keeps the original scout and only records confirmed subjects in its room
+
+## `packages/ability-modules/test/common-engine.spec.ts`
+
+- active constraints and surveillance > prevents a bound actor from casting until released
 
 ## `packages/ability-modules/test/contagion-progression.spec.ts`
 
@@ -4673,11 +4735,10 @@ Fichiers : 1627
 ## `packages/ability-modules/test/p2-modules.spec.ts`
 
 - Benjamin Baton > declares a roster the world engine inherits from without a further action
-- Predator > refuses to devour when somebody else shares the analysis
 - Cross Game > will not restrain somebody who was never warned
 - Sun and Moon > keeps its marks alive after their creator dies
 - Guardian coins > resets the accrued value when the coin changes hands
-- Love Dial 6700 > answers with a probable tier, never a confirmed room
+- Love Dial 6700 > reports proximity without moving the target
 - Silent Majority > says its user is unknown without blocking the ability
 
 ## `packages/ability-modules/test/p3-modules.spec.ts`
@@ -4687,6 +4748,14 @@ Fichiers : 1627
 - Gallery Fake > creates a copy that dies with the day and with its creator
 - Body and Soul > separates what the body answers from what the mouth claimed
 - Saiyu — three monkeys > cuts one perception channel per monkey
+
+## `packages/ability-modules/test/positiveTransitions.spec.ts`
+
+- target continuity and cost of a successful variant > Phinks can release one full rotation once
+
+## `packages/ability-modules/test/references.spec.ts`
+
+- Chapter references and sequenced casts > 364 — Air Blow cannot dispel another effect
 
 ## `packages/ability-sdk/test/ability-sdk.spec.ts`
 
@@ -4713,6 +4782,17 @@ Fichiers : 1627
 - how firmly a position may be drawn > marks a databook room as a deduction
 - the shape of a record > grades importance by canon status
 - resolving a room name > numbers the princes by their sector rooms
+
+## `packages/canon-compiler/test/earth-atlas.spec.ts`
+
+- Hunter Earth editorial atlas > retains unresolved places and never fabricates ship coordinates
+- coastline regression checks > round trips the southern edge
+- coastline regression checks > separates boundary from interior
+
+## `packages/canon-compiler/test/geography.spec.ts`
+
+- Hunter Earth editorial import > retains the original identifiers plus discoveries
+- geography primitives > checks image dimensions and extent
 
 ## `packages/canon-compiler/test/hatsu-registry.spec.ts`
 

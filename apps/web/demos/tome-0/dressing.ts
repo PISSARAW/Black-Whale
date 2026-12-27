@@ -88,7 +88,7 @@ export function villageDetail(p: T.Object3D, opening = false) {
           at: [x, 0.43 + i * 0.021, z],
           colour: 0xc49f6f,
         })
-      if (j === 0 || (opening && j>=3 && j<=7)) continue
+      if (j === 0 || (opening && j >= 3 && j <= 7)) continue
       const a = new T.Vector3(s * 2.34 + 0.42 * Math.sin((j - 1) * 0.5), 0.44, z - 0.9)
       const c = new T.Vector3(x, 0.44, z)
       const rope = new T.CatmullRomCurve3([a, a.clone().lerp(c, 0.5).setY(0.33), c])

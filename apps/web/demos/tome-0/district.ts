@@ -47,7 +47,9 @@ function outskirts(p: Parent, meadow = false) {
     )
   b.mount(p, 'Bassin de Nancha · contreforts')
 }
-export function block(p: Parent, x: number, z: number, yaw: number, i: number) {
+export function block(
+  ...[p, x, z, yaw, i]: [p: Parent, x: number, z: number, yaw: number, i: number]
+) {
   const b = new B(),
     w = 9 + (i % 3),
     h = 6 + (i % 4) * 2.15,
@@ -72,7 +74,7 @@ export function block(p: Parent, x: number, z: number, yaw: number, i: number) {
   if (i % 2) sign(b, 0, h + 0.84, 0, 4)
   b.mount(p, 'Immeuble à toit plat', x, 0, z, yaw)
 }
-function sign(b: B, x: number, y: number, z: number, w: number) {
+function sign(...[b, x, y, z, w]: [b: B, x: number, y: number, z: number, w: number]) {
   b.block(pine, x, y, z, w, 1.4, 0.22)
   b.block(linen, x, y, z + 0.12, w - 0.18, 1.22, 0.04)
   for (let j = -3; j <= 3; j++) {
@@ -81,7 +83,16 @@ function sign(b: B, x: number, y: number, z: number, w: number) {
     b.block(ink, u + 0.09, y + 0.09 * (j % 3), z + 0.16, w * 0.058, 0.105, 0.05)
   }
 }
-export function car(p: Parent, x: number, z: number, a: number, c: number, truck = false) {
+export function car(
+  ...[p, x, z, a, c, truck = false]: [
+    p: Parent,
+    x: number,
+    z: number,
+    a: number,
+    c: number,
+    truck?: boolean,
+  ]
+) {
   const b = new B()
   b.block(c, 0, 0.63, 0, 1.84, 0.69, 4.14)
   b.block(ink, 0, 1.23, truck ? 1 : -0.21, 1.65, 0.84, truck ? 1.12 : 2.33)
@@ -102,7 +113,7 @@ export function car(p: Parent, x: number, z: number, a: number, c: number, truck
   b.block(0xbab9a8, 0, 0.41, 2.12, 1.87, 0.14, 0.12)
   b.mount(p, 'Véhicule', x, 0, z, a)
 }
-export function tent(p: Parent, x: number, z: number, a: number, i: number) {
+export function tent(...[p, x, z, a, i]: [p: Parent, x: number, z: number, a: number, i: number]) {
   const b = new B(),
     c = [0xe9c690, 0xd6ac81, 0xd8d1ad, 0xb37957, 0x92a497][i % 5]
   // Canvas strips sag between the ridge and the guy ropes.
@@ -165,7 +176,17 @@ export function tent(p: Parent, x: number, z: number, a: number, i: number) {
   }
   b.mount(p, 'Toile et denrées', x, 0, z, a)
 }
-export function beast(p: Parent, x: number, z: number, a: number, long: boolean, i: number, pivot?: T.Group) {
+export function beast(
+  ...[p, x, z, a, long, i, pivot]: [
+    p: Parent,
+    x: number,
+    z: number,
+    a: number,
+    long: boolean,
+    i: number,
+    pivot?: T.Group,
+  ]
+) {
   const b = new B(),
     c = [0xe5ca9e, 0x98653d, 0xf2e5c7, 0xbda47d][i % 4],
     h = long ? 1.35 : 1

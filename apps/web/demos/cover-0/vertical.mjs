@@ -15,7 +15,7 @@ try {
   await p.evaluate(() => (window.exportCover = true))
   await p.addScriptTag({ content: output[0].code })
   await p.waitForFunction(() => window.done, null, { timeout: 15000 })
-  const out = process.env.V+'/ages'
+  const out = process.env.V + '/ages'
   const video = spawn(
     'ffmpeg',
     [

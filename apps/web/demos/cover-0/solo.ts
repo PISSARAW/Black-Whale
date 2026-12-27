@@ -5,7 +5,7 @@ import * as T from 'three'
 import { actor } from '../tome-0/cast'
 import { buildHumanFigure } from '$lib/tour/humanFigure'
 import { flat, receiveLight } from '../succession-opening/stage'
-import { paintedText } from '../cover-38/lettering'
+import { paintedText as _paintedText } from '../cover-38/lettering'
 import forest from './forest.png'
 async function draw() {
   const c = document.querySelector('canvas')!.getContext('2d')!
@@ -63,7 +63,7 @@ async function draw() {
     }
     const torso = root.getObjectByName('torso')!
     const gold = 0xffc442
-    function disc(x: number, y: number, z: number, radius: number) {
+    function disc(...[x, y, z, radius]: [x: number, y: number, z: number, radius: number]) {
       for (const [k, col] of [gold, 0x86412d, 0x39ada2, 0xf5bd46, 0x632638].entries()) {
         const m = new T.Mesh(
           new T.SphereGeometry(radius * (1 - k * 0.19), 40, 20),
@@ -92,7 +92,16 @@ async function draw() {
         }
       })
       if (i === 1) {
-        function panel(w: number, h: number, x: number, y: number, z: number, color: number) {
+        function panel(
+          ...[w, h, x, y, z, color]: [
+            w: number,
+            h: number,
+            x: number,
+            y: number,
+            z: number,
+            color: number,
+          ]
+        ) {
           const m = new T.Mesh(new T.BoxGeometry(w, h, 0.012), new T.MeshLambertMaterial({ color }))
           m.position.set(x, y, z)
           torso.add(m)
@@ -200,19 +209,26 @@ async function draw() {
           }
         }
       }
-      const blink = i===0 && t>4 ? ease((t-5.3)/.45)*(1-ease((t-6.7)/.24)) : humanBlink(t + (i === 1 ? 0.62 : 0), identity)
+      const blink =
+        i === 0 && t > 4
+          ? ease((t - 5.3) / 0.45) * (1 - ease((t - 6.7) / 0.24))
+          : humanBlink(t + (i === 1 ? 0.62 : 0), identity)
       for (const { node, rest } of lids) node.scale.y = rest * (1 - 0.94 * blink)
       for (const { rest, mat } of pupils) mat.color.copy(rest).lerp(scarlet, red)
-      if(i===0){
- head.rotation.y = t<4 ? -.47+.46*ease(t/2.5) : .24-.28*ease((t-4)/3)
- head.rotation.x += t<4 ? .19-.22*ease(t/2.25) : .21*ease((t-4)/1.9)-.23*ease((t-6.44)/.6)
- torso.rotation.y = head.rotation.y*.33
- cam.zoom= t<4 ? 1.65+.95*ease(t/3) : 1.28+.47*ease((t-4)/4)
- cam.position.y=box.max.y-(t<4 ? 245:335)/scale
- cam.updateProjectionMatrix()
- sun.intensity=1.1;rim.intensity=3
- }
- SKIN_TIME.value = t
+      if (i === 0) {
+        head.rotation.y = t < 4 ? -0.47 + 0.46 * ease(t / 2.5) : 0.24 - 0.28 * ease((t - 4) / 3)
+        head.rotation.x +=
+          t < 4
+            ? 0.19 - 0.22 * ease(t / 2.25)
+            : 0.21 * ease((t - 4) / 1.9) - 0.23 * ease((t - 6.44) / 0.6)
+        torso.rotation.y = head.rotation.y * 0.33
+        cam.zoom = t < 4 ? 1.65 + 0.95 * ease(t / 3) : 1.28 + 0.47 * ease((t - 4) / 4)
+        cam.position.y = box.max.y - (t < 4 ? 245 : 335) / scale
+        cam.updateProjectionMatrix()
+        sun.intensity = 1.1
+        rim.intensity = 3
+      }
+      SKIN_TIME.value = t
       if (opacity) opacity.value = base * red
       for (const shell of shells) shell.visible = red > 0
       r.render(s, cam)
@@ -227,17 +243,23 @@ async function draw() {
   const shade = document.createElement('canvas')
   shade.width = 1080
   shade.height = 1620
-  const sc = shade.getContext('2d')!
+  const _sc = shade.getContext('2d')!
   const ease = (x: number) => T.MathUtils.smoothstep(x, 0, 1)
   function frame(t: number) {
-    const g=c.createLinearGradient(0,0,1080,1620)
- g.addColorStop(0,'#1b4754');g.addColorStop(.52,'#061222');g.addColorStop(1,'#180e19')
- c.fillStyle=g;c.fillRect(0,0,1080,1620)
- for(let i=0;i<8;i++){c.fillStyle='rgba(100,185,225,.09)'; c.fillRect(i*210-115-t*14,0,34,1620)}
- const red=t<4?ease((t-1.6)/.48):ease((t-6.6)/.35)
- cast[0].pose(t,red)
- c.drawImage(r.domElement,0,0)
- }
+    const g = c.createLinearGradient(0, 0, 1080, 1620)
+    g.addColorStop(0, '#1b4754')
+    g.addColorStop(0.52, '#061222')
+    g.addColorStop(1, '#180e19')
+    c.fillStyle = g
+    c.fillRect(0, 0, 1080, 1620)
+    for (let i = 0; i < 8; i++) {
+      c.fillStyle = 'rgba(100,185,225,.09)'
+      c.fillRect(i * 210 - 115 - t * 14, 0, 34, 1620)
+    }
+    const red = t < 4 ? ease((t - 1.6) / 0.48) : ease((t - 6.6) / 0.35)
+    cast[0].pose(t, red)
+    c.drawImage(r.domElement, 0, 0)
+  }
   Object.assign(window, { renderCover0: frame, done: true })
   frame(0)
   if (!new URLSearchParams(location.search).has('render') && !('exportCover' in window)) {

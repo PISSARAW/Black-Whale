@@ -63,7 +63,7 @@ async function draw() {
     }
     const torso = root.getObjectByName('torso')!
     const gold = 0xffc442
-    function disc(x: number, y: number, z: number, radius: number) {
+    function disc(...[x, y, z, radius]: [x: number, y: number, z: number, radius: number]) {
       for (const [k, col] of [gold, 0x86412d, 0x39ada2, 0xf5bd46, 0x632638].entries()) {
         const m = new T.Mesh(
           new T.SphereGeometry(radius * (1 - k * 0.19), 40, 20),
@@ -92,7 +92,16 @@ async function draw() {
         }
       })
       if (i === 1) {
-        function panel(w: number, h: number, x: number, y: number, z: number, color: number) {
+        function panel(
+          ...[w, h, x, y, z, color]: [
+            w: number,
+            h: number,
+            x: number,
+            y: number,
+            z: number,
+            color: number,
+          ]
+        ) {
           const m = new T.Mesh(new T.BoxGeometry(w, h, 0.012), new T.MeshLambertMaterial({ color }))
           m.position.set(x, y, z)
           torso.add(m)
@@ -302,13 +311,15 @@ async function draw() {
     c.scale(1 - 0.38 * move, 1 - 0.38 * move)
     c.translate(-540, -1370)
     const label = (
-      t: string,
-      y: number,
-      size: number,
-      width: number,
-      fill: string,
-      edge: string,
-      x = 540,
+      ...[t, y, size, width, fill, edge, x = 540]: [
+        t: string,
+        y: number,
+        size: number,
+        width: number,
+        fill: string,
+        edge: string,
+        x?: number,
+      ]
     ) => paintedText(c, t, { x, y, size, width, fill, edge })
     label('BLACK', 1290, 220, 932, '#fff8ed', '#ed7026')
     label('WHALE', 1465, 220, 932, '#255795', '#ed9026')

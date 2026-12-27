@@ -5,7 +5,7 @@ import * as T from 'three'
 import { actor } from '../tome-0/cast'
 import { buildHumanFigure } from '$lib/tour/humanFigure'
 import { flat, receiveLight } from '../succession-opening/stage'
-import { paintedText } from '../cover-38/lettering'
+import { paintedText as _paintedText } from '../cover-38/lettering'
 import forest from './forest.png'
 async function draw() {
   const c = document.querySelector('canvas')!.getContext('2d')!
@@ -63,7 +63,7 @@ async function draw() {
     }
     const torso = root.getObjectByName('torso')!
     const gold = 0xffc442
-    function disc(x: number, y: number, z: number, radius: number) {
+    function disc(...[x, y, z, radius]: [x: number, y: number, z: number, radius: number]) {
       for (const [k, col] of [gold, 0x86412d, 0x39ada2, 0xf5bd46, 0x632638].entries()) {
         const m = new T.Mesh(
           new T.SphereGeometry(radius * (1 - k * 0.19), 40, 20),
@@ -92,7 +92,16 @@ async function draw() {
         }
       })
       if (i === 1) {
-        function panel(w: number, h: number, x: number, y: number, z: number, color: number) {
+        function panel(
+          ...[w, h, x, y, z, color]: [
+            w: number,
+            h: number,
+            x: number,
+            y: number,
+            z: number,
+            color: number,
+          ]
+        ) {
           const m = new T.Mesh(new T.BoxGeometry(w, h, 0.012), new T.MeshLambertMaterial({ color }))
           m.position.set(x, y, z)
           torso.add(m)

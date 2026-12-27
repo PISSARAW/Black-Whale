@@ -1,10 +1,42 @@
 [
- ["Le col des échos",0,"À douze ans, Dino avait vendu son lit pour acheter une carte du monde. À vingt ans, il dormait toujours par terre. Mais il avait vu la moitié des pays de la carte, et deux qui n’y figuraient pas.\nAu pied du col, une vieille femme lui proposa un marché.\n— Rapporte-moi la cloche du temple et je te donne de quoi acheter un bateau.\n— Quelle taille, la cloche ?\nElle rapprocha le pouce et l’index.\nDino accepta. Il avait toujours rêvé de dormir dans un hamac."],
- ["La sentinelle",1,"Un dragon barrait le col. À son cou pendait un fil rouge, coupé net.\nDino posa son sac. La bête posa le menton. Il leva un pied. Une patte énorme se leva aussi. Il tira la langue.\nLe dragon éternua si fort que le chasseur perdit son chapeau.\nTous deux le regardèrent descendre la pente. La bête écarta enfin son aile pour le laisser passer.\n— Merci, dit Dino.\nIl avait déjà fait cent pas quand une voix qui ressemblait à la sienne lui répondit, tout bas, merci."],
- ["Une seconde paire de pas",3,"La nuit tombe. Derrière lui, des pas ! Le chasseur se retourne.\nIl fait trois pas, très lents. Trois petits coups lui répondent. Il saute à pieds joints. Un grand boum secoue les branches.\nDino braque sa lanterne sur le sentier. Les seules empreintes sont les siennes et celles, larges comme des barques, du dragon.\nIl s’accroupit. Au fond de chaque empreinte géante, une petite semelle a laissé la marque d’un talon usé."],
- ["À la porte du temple",2,"— Qui ose entrer ici ? gronda Dino en imitant le gardien d’un château.\n— Je suis perdue !\nUne fillette sortit de l’ombre. Elle tenait son chapeau.\n— Tu me suis depuis le col ?\n— Oui. Vous marchez beaucoup trop vite.\nElle s’appelait Nin. Ses trois compagnons étaient descendus au temple chercher la cloche. Depuis, la montagne répétait tout ce qu’ils disaient. À présent, elle répétait surtout « Au secours ! »\nCette fois, Dino courut. Nin le dépassa."],
- ["Le géant de craie",4,"Dans la cour, un géant de craie levait le poing sur un chevalier. Une archère tirait sur ses doigts. Un mage criait des ordres et le dragon, perché sur le mur, les lui criait en retour.\n— Halte ! Qui va là ? hurla le géant.\n— C’est le vent ! répondit Nin.\nLe géant s’immobilisa.\n— Il dort debout, souffla Nin. Chaque fois qu’il entend un bruit, il frappe à l’endroit d’où vient le son.\nDino ramassa un caillou. Il visa la grande porte de pierre."],
- ["Le coffre qui sonnait",5,"Le poing traversa la porte. Dans la salle au trésor, un coffre tinta.\nLe dragon se précipita dans la brèche. Une poutre s’abattit sur son aile. Le mage glissa son bâton sous le bois pendant que les autres poussaient.\nDino ouvrit le coffre. Sur un coussin reposait une clochette au bout d’un fil rouge.\nIl la fit sonner.\n— Maman ? dit la clochette.\nLe dragon cessa de se débattre. Il répondit d’une voix si douce que, pour la première fois, la montagne ne répéta rien."],
- ["Un pas de plus",3,"Le chasseur avance sur la pointe des pieds. Il fait encore un pas.\nSous sa veste, la clochette frémit. À travers sa coquille dorée, il distingue deux ailes repliées et une dent minuscule. Un œuf ! Dehors, le géant dresse déjà l’oreille.\nLa poutre cède. La mère se relève.\nDing !\nNin lance aussitôt une poignée de pièces dans l’escalier. Le géant se met à courir après la fortune du temple, marche par marche, jusqu’au fond de la montagne."],
- ["Le prix du voyage",1,"Au village, la vieille femme les attendait.\n— Alors, ma cloche ?\nDino ouvrit la main. Il n’y restait qu’une moitié de coquille. Sur son épaule, un tout petit dragon mâchait le bord de son chapeau.\n— Et mon bateau ? demanda-t-il, sans grand espoir.\nLa vieille femme éclata de rire. Elle lui offrit tout de même un hamac.\nLe soir, Dino l’attacha entre deux pins. Le petit dragon s’y endormit aussitôt.\nDino étendit sa carte sur le sol, choisit une île pour le lendemain et s’allongea sur la mer."]
+  [
+    "Le col des échos",
+    0,
+    "À douze ans, Dino avait vendu son lit pour acheter une carte du monde. À vingt ans, il dormait toujours par terre. Mais il avait vu la moitié des pays de la carte, et deux qui n’y figuraient pas.\nAu pied du col, une vieille femme lui proposa un marché.\n— Rapporte-moi la cloche du temple et je te donne de quoi acheter un bateau.\n— Quelle taille, la cloche ?\nElle rapprocha le pouce et l’index.\nDino accepta. Il avait toujours rêvé de dormir dans un hamac."
+  ],
+  [
+    "La sentinelle",
+    1,
+    "Un dragon barrait le col. À son cou pendait un fil rouge, coupé net.\nDino posa son sac. La bête posa le menton. Il leva un pied. Une patte énorme se leva aussi. Il tira la langue.\nLe dragon éternua si fort que le chasseur perdit son chapeau.\nTous deux le regardèrent descendre la pente. La bête écarta enfin son aile pour le laisser passer.\n— Merci, dit Dino.\nIl avait déjà fait cent pas quand une voix qui ressemblait à la sienne lui répondit, tout bas, merci."
+  ],
+  [
+    "Une seconde paire de pas",
+    3,
+    "La nuit tombe. Derrière lui, des pas ! Le chasseur se retourne.\nIl fait trois pas, très lents. Trois petits coups lui répondent. Il saute à pieds joints. Un grand boum secoue les branches.\nDino braque sa lanterne sur le sentier. Les seules empreintes sont les siennes et celles, larges comme des barques, du dragon.\nIl s’accroupit. Au fond de chaque empreinte géante, une petite semelle a laissé la marque d’un talon usé."
+  ],
+  [
+    "À la porte du temple",
+    2,
+    "— Qui ose entrer ici ? gronda Dino en imitant le gardien d’un château.\n— Je suis perdue !\nUne fillette sortit de l’ombre. Elle tenait son chapeau.\n— Tu me suis depuis le col ?\n— Oui. Vous marchez beaucoup trop vite.\nElle s’appelait Nin. Ses trois compagnons étaient descendus au temple chercher la cloche. Depuis, la montagne répétait tout ce qu’ils disaient. À présent, elle répétait surtout « Au secours ! »\nCette fois, Dino courut. Nin le dépassa."
+  ],
+  [
+    "Le géant de craie",
+    4,
+    "Dans la cour, un géant de craie levait le poing sur un chevalier. Une archère tirait sur ses doigts. Un mage criait des ordres et le dragon, perché sur le mur, les lui criait en retour.\n— Halte ! Qui va là ? hurla le géant.\n— C’est le vent ! répondit Nin.\nLe géant s’immobilisa.\n— Il dort debout, souffla Nin. Chaque fois qu’il entend un bruit, il frappe à l’endroit d’où vient le son.\nDino ramassa un caillou. Il visa la grande porte de pierre."
+  ],
+  [
+    "Le coffre qui sonnait",
+    5,
+    "Le poing traversa la porte. Dans la salle au trésor, un coffre tinta.\nLe dragon se précipita dans la brèche. Une poutre s’abattit sur son aile. Le mage glissa son bâton sous le bois pendant que les autres poussaient.\nDino ouvrit le coffre. Sur un coussin reposait une clochette au bout d’un fil rouge.\nIl la fit sonner.\n— Maman ? dit la clochette.\nLe dragon cessa de se débattre. Il répondit d’une voix si douce que, pour la première fois, la montagne ne répéta rien."
+  ],
+  [
+    "Un pas de plus",
+    3,
+    "Le chasseur avance sur la pointe des pieds. Il fait encore un pas.\nSous sa veste, la clochette frémit. À travers sa coquille dorée, il distingue deux ailes repliées et une dent minuscule. Un œuf ! Dehors, le géant dresse déjà l’oreille.\nLa poutre cède. La mère se relève.\nDing !\nNin lance aussitôt une poignée de pièces dans l’escalier. Le géant se met à courir après la fortune du temple, marche par marche, jusqu’au fond de la montagne."
+  ],
+  [
+    "Le prix du voyage",
+    1,
+    "Au village, la vieille femme les attendait.\n— Alors, ma cloche ?\nDino ouvrit la main. Il n’y restait qu’une moitié de coquille. Sur son épaule, un tout petit dragon mâchait le bord de son chapeau.\n— Et mon bateau ? demanda-t-il, sans grand espoir.\nLa vieille femme éclata de rire. Elle lui offrit tout de même un hamac.\nLe soir, Dino l’attacha entre deux pins. Le petit dragon s’y endormit aussitôt.\nDino étendit sa carte sur le sol, choisit une île pour le lendemain et s’allongea sur la mer."
+  ]
 ]

@@ -18,7 +18,7 @@ import {
 } from './scenery'
 import { actor } from './cast'
 
-function openBook(b: SetBuilder, x: number, y: number, z: number) {
+function openBook(...[b, x, y, z]: [b: SetBuilder, x: number, y: number, z: number]) {
   for (const s of [-1, 1]) {
     b.block(pine, x + s * 0.176, y, z, 0.358, 0.024, 0.432, [0, 0, s * 0.14])
     b.block(linen, x + s * 0.171, y + 0.038, z, 0.344, 0.065, 0.411, [0, 0, s * 0.14])
@@ -127,7 +127,10 @@ export function hideout(p: T.Object3D, includeNovel = true, bare = false) {
       () => 0,
     )
   for (let i = 0; i < 250; i++) grassTuft(b, [b.rand() * 14 - 7, 0, 2.6 + b.rand() * 5], i)
-  if (bare) { b.mount(p, "Grotte de Lukso"); return }
+  if (bare) {
+    b.mount(p, 'Grotte de Lukso')
+    return
+  }
   b.block(0x9d573f, 0, 0.012, -1.56, 3.5, 0.053, 2.29)
   for (const s of [-1, 1]) {
     for (let i = 0; i < 3; i++)
@@ -345,9 +348,10 @@ export function exam(p: T.Object3D, revision = false) {
     b.block(0x935f38, x, y, z, 1.56, 0.09, 0.79)
     b.block(wood, x, y - 0.16, z - 0.28, 1.47, 0.28, 0.09)
     if (!revision || j !== 3) {
-    b.block(linen, x, y + 0.05, z, 0.41, 0.01, 0.5)
-    for (let k = 0; k < 8; k++) b.block(ink, x, y + 0.057, z - 0.18 + k * 0.04, 0.29, 0.003, 0.006)
-    b.post(ink, x + 0.52, y + 0.065, z, 0.016, 0.32, 0.016, [1.57, 0, 0.17])
+      b.block(linen, x, y + 0.05, z, 0.41, 0.01, 0.5)
+      for (let k = 0; k < 8; k++)
+        b.block(ink, x, y + 0.057, z - 0.18 + k * 0.04, 0.29, 0.003, 0.006)
+      b.post(ink, x + 0.52, y + 0.065, z, 0.016, 0.32, 0.016, [1.57, 0, 0.17])
     }
     b.block(wood, x, y - 0.29, z + 0.64, 0.7, 0.08, 0.54)
     for (const s of [-1, 1])

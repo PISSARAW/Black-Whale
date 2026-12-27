@@ -2,7 +2,9 @@ import * as T from 'three'
 export type XYZ = [number, number, number]
 export type Parent = T.Object3D
 export const pi = Math.PI
-export function group(p: Parent, name: string, x = 0, y = 0, z = 0) {
+export function group(
+  ...[p, name, x = 0, y = 0, z = 0]: [p: Parent, name: string, x?: number, y?: number, z?: number]
+) {
   const g = new T.Group()
   g.name = name
   g.position.set(x, y, z)
@@ -20,15 +22,17 @@ const shapes = {
 }
 const paints = new Map<number, T.MeshStandardMaterial>()
 export function form(
-  p: Parent,
-  type: keyof typeof shapes,
-  c: number,
-  x: number,
-  y: number,
-  z: number,
-  a: number,
-  b: number,
-  d: number,
+  ...[p, type, c, x, y, z, a, b, d]: [
+    p: Parent,
+    type: keyof typeof shapes,
+    c: number,
+    x: number,
+    y: number,
+    z: number,
+    a: number,
+    b: number,
+    d: number,
+  ]
 ) {
   if (!paints.has(c))
     paints.set(
@@ -46,7 +50,16 @@ export function form(
   p.add(m)
   return m
 }
-export function line(p: Parent, c: number, a: XYZ, b: XYZ, r: number, taper = false) {
+export function line(
+  ...[p, c, a, b, r, taper = false]: [
+    p: Parent,
+    c: number,
+    a: XYZ,
+    b: XYZ,
+    r: number,
+    taper?: boolean,
+  ]
+) {
   const v = new T.Vector3(...b).sub(new T.Vector3(...a))
   const m = form(
     p,
@@ -62,7 +75,7 @@ export function line(p: Parent, c: number, a: XYZ, b: XYZ, r: number, taper = fa
   m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), v.normalize())
   return m
 }
-export function arc(p: Parent, c: number, path: XYZ[], r: number) {
+export function arc(...[p, c, path, r]: [p: Parent, c: number, path: XYZ[], r: number]) {
   for (let i = 1; i < path.length; i++) line(p, c, path[i - 1], path[i], r)
 }
 export function batch(p: T.Group) {

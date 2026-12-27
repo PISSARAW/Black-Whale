@@ -98,7 +98,16 @@ const designs: SupportingDesign[] = [
   },
   ...supporting,
 ]
-export function actor(parent: T.Object3D, index: number, x: number, z: number, yaw = 0, floor = 0) {
+export function actor(
+  ...[parent, index, x, z, yaw = 0, floor = 0]: [
+    parent: T.Object3D,
+    index: number,
+    x: number,
+    z: number,
+    yaw?: number,
+    floor?: number,
+  ]
+) {
   const design = designs[index]
   const { model, rig, profile } = buildSupporting(design)
   const root = model.root

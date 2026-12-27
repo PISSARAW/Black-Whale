@@ -1,7 +1,10 @@
 // Evaluate all poses, including camera and actor corrections, before encoding.
-const fs=require('fs'),p=__dirname
-process.env.MEASURE='1'
-const js=fs.readFileSync(p+'/render-v3.cjs','utf8').replace('if(window.measure)return;r.render',`if(window.measure){
+const fs = require('fs'),
+  p = __dirname
+process.env.MEASURE = '1'
+const js = fs.readFileSync(p + '/render-v3.cjs', 'utf8').replace(
+  'if(window.measure)return;r.render',
+  `if(window.measure){
  const birds=world.children.filter(o=>o.visible&&['bat','selle'].includes(o.userData.role))
  if(birds.length){
   let q=window.stats.find(a=>a.birdReport)
@@ -15,5 +18,6 @@ const js=fs.readFileSync(p+'/render-v3.cjs','utf8').replace('if(window.measure)r
   if(birds.length>1)q.minGap=Math.min(q.minGap,locations[0].distanceTo(locations[1]))
  }
  return
-};r.render`)
-new Function('require','__dirname',js)(require,p)
+};r.render`,
+)
+new Function('require', '__dirname', js)(require, p)

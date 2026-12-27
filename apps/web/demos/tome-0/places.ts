@@ -14,7 +14,16 @@ function rand() {
   return seed / 4294967296
 }
 const pick = (a: number[]) => a[Math.floor(rand() * a.length)]
-export function home(p: Parent, x: number, z: number, size: number, yaw: number, roof: number) {
+export function home(
+  ...[p, x, z, size, yaw, roof]: [
+    p: Parent,
+    x: number,
+    z: number,
+    size: number,
+    yaw: number,
+    roof: number,
+  ]
+) {
   const g = group(p, 'Maison', x, 0, z)
   g.rotation.y = yaw
   g.scale.setScalar(size)
@@ -166,7 +175,7 @@ export function place(p: Parent, id: number, opening = false) {
           'rock',
           pick([0x7e806e, 0xaca78c, 0x667364]),
           x,
-          opening && x < bend(z) && z > -4 && z < 3 ? -.38 : .005,
+          opening && x < bend(z) && z > -4 && z < 3 ? -0.38 : 0.005,
           z,
           0.28 + rand() * 0.42,
           0.09 + rand() * 0.29,
@@ -189,8 +198,8 @@ export function place(p: Parent, id: number, opening = false) {
           land,
           'rock',
           0x878675,
-          bend(1) + (j - 2) * (opening ? 1.07 : .81),
-          opening && (j===2 || j===0 || j===4) ? -.35 : .062,
+          bend(1) + (j - 2) * (opening ? 1.07 : 0.81),
+          opening && (j === 2 || j === 0 || j === 4) ? -0.35 : 0.062,
           1 + Math.sin(j) * 0.25,
           0.44,
           0.158,
@@ -229,7 +238,7 @@ export function place(p: Parent, id: number, opening = false) {
       actor(p, 1, -3.66, 0.58, -0.54)
       actor(p, 2, -4.85, -4.52, 0.4)
     } else {
-      villageDetail(p,opening)
+      villageDetail(p, opening)
       castGroup(p, 0, [
         [4, -1.54, 2.81, 1.38],
         [5, -0.88, 2.41, -0.89],

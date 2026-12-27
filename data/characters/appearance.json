@@ -4813,9 +4813,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-362"
-        ],
+        "chapterIds": ["ch-362"],
         "status": "partial"
       },
       "note": "Mèches claires effilées de part et d’autre du front, grands yeux."
@@ -4856,13 +4854,9 @@
         }
       },
       "attire": "uniform",
-      "signatures": [
-        "lips-full"
-      ],
+      "signatures": ["lips-full"],
       "verified": {
-        "chapterIds": [
-          "ch-383"
-        ],
+        "chapterIds": ["ch-383"],
         "status": "partial"
       },
       "note": "Crête sombre, tempes rasées et deux traits verticaux sous les yeux."
@@ -4905,9 +4899,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-362"
-        ],
+        "chapterIds": ["ch-362"],
         "status": "partial"
       },
       "note": "Grande mèche ondulée et pommettes saillantes, bouche large."
@@ -4950,9 +4942,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-unknown"
-        ],
+        "chapterIds": ["ch-unknown"],
         "status": "partial"
       },
       "note": "Coupe courte, sourcils anguleux et bas du visage large."
@@ -4995,9 +4985,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-389"
-        ],
+        "chapterIds": ["ch-389"],
         "status": "partial"
       },
       "note": "Frange sombre dentelée, arcade basse et mâchoire large."
@@ -5040,9 +5028,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-389"
-        ],
+        "chapterIds": ["ch-389"],
         "status": "partial"
       },
       "note": "Masse claire rejetée en arrière et menton anguleux."
@@ -5085,9 +5071,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-389"
-        ],
+        "chapterIds": ["ch-389"],
         "status": "partial"
       },
       "note": "Arcades tombantes, nez long et large menton."
@@ -5130,9 +5114,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-389"
-        ],
+        "chapterIds": ["ch-389"],
         "status": "partial"
       },
       "note": "Coupe claire très courte, paupières tombantes et visage long."
@@ -5173,13 +5155,9 @@
         }
       },
       "attire": "suit",
-      "signatures": [
-        "glasses-round"
-      ],
+      "signatures": ["glasses-round"],
       "verified": {
-        "chapterIds": [
-          "ch-unknown"
-        ],
+        "chapterIds": ["ch-unknown"],
         "status": "partial"
       },
       "note": "Raie latérale sombre, joues creuses et lunettes."
@@ -5222,9 +5200,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-unknown"
-        ],
+        "chapterIds": ["ch-unknown"],
         "status": "partial"
       },
       "note": "Cheveux courts déportés sur le côté et petits yeux."
@@ -5267,9 +5243,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-349"
-        ],
+        "chapterIds": ["ch-349"],
         "status": "partial"
       },
       "note": "Petite silhouette, cheveux plaqués en vagues et nez rond."
@@ -5312,9 +5286,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-366"
-        ],
+        "chapterIds": ["ch-366"],
         "status": "partial"
       },
       "note": "Mèche blanche relevée, rides et nez très proéminent."
@@ -5357,9 +5329,7 @@
       "attire": "gown",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-358"
-        ],
+        "chapterIds": ["ch-358"],
         "status": "partial"
       },
       "note": "Carré clair court, paupières fines et sourcils relevés."
@@ -5402,9 +5372,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-362"
-        ],
+        "chapterIds": ["ch-362"],
         "status": "partial"
       },
       "note": "Visage rectangulaire, coupe claire courte et yeux étroits."
@@ -5447,9 +5415,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-400"
-        ],
+        "chapterIds": ["ch-400"],
         "status": "partial"
       },
       "note": "Mèche bicolore couvrant un œil, sourire très large."
@@ -5492,9 +5458,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-366"
-        ],
+        "chapterIds": ["ch-366"],
         "status": "partial"
       },
       "note": "Raie médiane, côtés courts et nez cassé."
@@ -5537,9 +5501,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-366"
-        ],
+        "chapterIds": ["ch-366"],
         "status": "partial"
       },
       "note": "Cheveux sombres plaqués, sourcils hauts et regard oblique."
@@ -5582,9 +5544,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-386"
-        ],
+        "chapterIds": ["ch-386"],
         "status": "partial"
       },
       "note": "Plateau clair, tempes striées, très hautes pommettes."
@@ -5627,9 +5587,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-361"
-        ],
+        "chapterIds": ["ch-361"],
         "status": "partial"
       },
       "note": "Cheveux séparés au centre et taches de rousseur sur les joues."
@@ -5670,13 +5628,9 @@
         }
       },
       "attire": "uniform",
-      "signatures": [
-        "lips-full"
-      ],
+      "signatures": ["lips-full"],
       "verified": {
-        "chapterIds": [
-          "ch-373"
-        ],
+        "chapterIds": ["ch-373"],
         "status": "partial"
       },
       "note": "Boucles serrées claires, nez rond et lèvres épaisses."
@@ -5719,9 +5673,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-389"
-        ],
+        "chapterIds": ["ch-389"],
         "status": "partial"
       },
       "note": "Front haut, pointes claires en couronne et petit nez."
@@ -5764,9 +5716,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-358"
-        ],
+        "chapterIds": ["ch-358"],
         "status": "partial"
       },
       "note": "Crâne glabre, tête massive et petite bouche."
@@ -5809,9 +5759,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-389"
-        ],
+        "chapterIds": ["ch-389"],
         "status": "partial"
       },
       "note": "Mèche claire retombante et grands yeux inquiets."
@@ -5854,9 +5802,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-358"
-        ],
+        "chapterIds": ["ch-358"],
         "status": "partial"
       },
       "note": "Front bombé et plissé, crâne glabre et mâchoire massive."
@@ -5899,9 +5845,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-375"
-        ],
+        "chapterIds": ["ch-375"],
         "status": "partial"
       },
       "note": "Joues creuses, cheveux clairs et traits marqués."
@@ -5944,9 +5888,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-386"
-        ],
+        "chapterIds": ["ch-386"],
         "status": "partial"
       },
       "note": "Cheveux clairs courts ondulés et arête nasale marquée."
@@ -5989,9 +5931,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-389"
-        ],
+        "chapterIds": ["ch-389"],
         "status": "partial"
       },
       "note": "Chignon bas volumineux, rides et paupières lourdes."
@@ -6034,9 +5974,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-362"
-        ],
+        "chapterIds": ["ch-362"],
         "status": "partial"
       },
       "note": "Boucles claires serrées et menton arrondi."
@@ -6077,13 +6015,9 @@
         }
       },
       "attire": "suit",
-      "signatures": [
-        "mutton-chops"
-      ],
+      "signatures": ["mutton-chops"],
       "verified": {
-        "chapterIds": [
-          "ch-389"
-        ],
+        "chapterIds": ["ch-389"],
         "status": "partial"
       },
       "note": "Favoris épais, cheveux courts hérissés et petits yeux."
@@ -6126,9 +6060,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-375"
-        ],
+        "chapterIds": ["ch-375"],
         "status": "partial"
       },
       "note": "Joues pleines et chevelure claire aux épaules."
@@ -6171,9 +6103,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-375"
-        ],
+        "chapterIds": ["ch-375"],
         "status": "partial"
       },
       "note": "Raie de côté claire et menton étroit."
@@ -6214,13 +6144,9 @@
         }
       },
       "attire": "suit",
-      "signatures": [
-        "glasses-rectangular"
-      ],
+      "signatures": ["glasses-rectangular"],
       "verified": {
-        "chapterIds": [
-          "ch-388"
-        ],
+        "chapterIds": ["ch-388"],
         "status": "partial"
       },
       "note": "Calvitie frontale, tempes sombres et lunettes rectangulaires."
@@ -6263,9 +6189,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-373"
-        ],
+        "chapterIds": ["ch-373"],
         "status": "partial"
       },
       "note": "Cheveux clairs dégagés derrière les oreilles et pommettes larges."
@@ -6308,9 +6232,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-375"
-        ],
+        "chapterIds": ["ch-375"],
         "status": "partial"
       },
       "note": "Frange oblique claire sur le front, sourire et menton fin."
@@ -6351,13 +6273,9 @@
         }
       },
       "attire": "suit",
-      "signatures": [
-        "glasses-rectangular"
-      ],
+      "signatures": ["glasses-rectangular"],
       "verified": {
-        "chapterIds": [
-          "ch-400"
-        ],
+        "chapterIds": ["ch-400"],
         "status": "partial"
       },
       "note": "Mèche noire en diagonale et lunettes rectangulaires basses."
@@ -6400,9 +6318,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-386"
-        ],
+        "chapterIds": ["ch-386"],
         "status": "partial"
       },
       "note": "Raie latérale soignée, mâchoire carrée et petit regard."
@@ -6445,9 +6361,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-389"
-        ],
+        "chapterIds": ["ch-389"],
         "status": "partial"
       },
       "note": "Boucles sur le sommet, taches de rousseur et visage long."
@@ -6490,9 +6404,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-unknown"
-        ],
+        "chapterIds": ["ch-unknown"],
         "status": "partial"
       },
       "note": "Chevelure claire asymétrique et joues rondes."
@@ -6535,9 +6447,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-362"
-        ],
+        "chapterIds": ["ch-362"],
         "status": "partial"
       },
       "note": "Cheveux clairs ramassés au sommet, sourcils hauts et nez large."
@@ -6578,13 +6488,9 @@
         }
       },
       "attire": "suit",
-      "signatures": [
-        "glasses-round"
-      ],
+      "signatures": ["glasses-round"],
       "verified": {
-        "chapterIds": [
-          "ch-415"
-        ],
+        "chapterIds": ["ch-415"],
         "status": "partial"
       },
       "note": "Deux couettes basses et grandes lunettes rondes noires."
@@ -6627,9 +6533,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-366"
-        ],
+        "chapterIds": ["ch-366"],
         "status": "partial"
       },
       "note": "Frange courte irrégulière sur un visage triangulaire."
@@ -6672,9 +6576,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-362"
-        ],
+        "chapterIds": ["ch-362"],
         "status": "partial"
       },
       "note": "Petite silhouette, coupe claire plaquée en arrière."
@@ -6717,9 +6619,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-374"
-        ],
+        "chapterIds": ["ch-374"],
         "status": "partial"
       },
       "note": "Front carré, nez bulbeux et cheveux clairs courts."
@@ -6762,9 +6662,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-366"
-        ],
+        "chapterIds": ["ch-366"],
         "status": "partial"
       },
       "note": "Très large front, mèches dressées et bouche large."
@@ -6807,9 +6705,7 @@
       "attire": "gown",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-411"
-        ],
+        "chapterIds": ["ch-411"],
         "status": "partial"
       },
       "note": "Cheveux sombres courts tirés sur le côté et visage rond."
@@ -6852,9 +6748,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-389"
-        ],
+        "chapterIds": ["ch-389"],
         "status": "partial"
       },
       "note": "Volume clair évasé vers les tempes, yeux ronds et menton pointu."
@@ -6895,14 +6789,9 @@
         }
       },
       "attire": "suit",
-      "signatures": [
-        "beard-full",
-        "moustache"
-      ],
+      "signatures": ["beard-full", "moustache"],
       "verified": {
-        "chapterIds": [
-          "ch-375"
-        ],
+        "chapterIds": ["ch-375"],
         "status": "partial"
       },
       "note": "Longs cheveux ondulés, barbe claire et moustache."
@@ -6943,13 +6832,9 @@
         }
       },
       "attire": "suit",
-      "signatures": [
-        "goatee"
-      ],
+      "signatures": ["goatee"],
       "verified": {
-        "chapterIds": [
-          "ch-366"
-        ],
+        "chapterIds": ["ch-366"],
         "status": "partial"
       },
       "note": "Coupe en brosse claire, barbe courte et pommettes creusées."
@@ -6992,9 +6877,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-415"
-        ],
+        "chapterIds": ["ch-415"],
         "status": "partial"
       },
       "note": "Cheveux courts et mâchoire anguleuse, dessin de petite taille."
@@ -7037,9 +6920,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-363"
-        ],
+        "chapterIds": ["ch-363"],
         "status": "partial"
       },
       "note": "Chevelure claire rejetée derrière les oreilles, pointes retournées."
@@ -7080,13 +6961,9 @@
         }
       },
       "attire": "suit",
-      "signatures": [
-        "moustache"
-      ],
+      "signatures": ["moustache"],
       "verified": {
-        "chapterIds": [
-          "ch-unknown"
-        ],
+        "chapterIds": ["ch-unknown"],
         "status": "partial"
       },
       "note": "Cheveux courts dressés, joues pleines et moustache fine."
@@ -7129,9 +7006,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-366"
-        ],
+        "chapterIds": ["ch-366"],
         "status": "partial"
       },
       "note": "Cou large, petites pupilles et sourcils triangulaires."
@@ -7174,9 +7049,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-375"
-        ],
+        "chapterIds": ["ch-375"],
         "status": "partial"
       },
       "note": "Front dégagé, cheveux clairs dressés vers l’arrière."
@@ -7217,13 +7090,9 @@
         }
       },
       "attire": "gown",
-      "signatures": [
-        "glasses-rectangular"
-      ],
+      "signatures": ["glasses-rectangular"],
       "verified": {
-        "chapterIds": [
-          "ch-366"
-        ],
+        "chapterIds": ["ch-366"],
         "status": "partial"
       },
       "note": "Frange noire crantée et lunettes rectangulaires."
@@ -7266,9 +7135,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-362"
-        ],
+        "chapterIds": ["ch-362"],
         "status": "partial"
       },
       "note": "Coupe sombre très courte et forts sourcils anguleux."
@@ -7309,14 +7176,9 @@
         }
       },
       "attire": "uniform",
-      "signatures": [
-        "mutton-chops",
-        "goatee"
-      ],
+      "signatures": ["mutton-chops", "goatee"],
       "verified": {
-        "chapterIds": [
-          "ch-358"
-        ],
+        "chapterIds": ["ch-358"],
         "status": "partial"
       },
       "note": "Barbe épaisse sur les joues, coupe rase et sourcils fournis."
@@ -7357,13 +7219,9 @@
         }
       },
       "attire": "suit",
-      "signatures": [
-        "glasses-thin"
-      ],
+      "signatures": ["glasses-thin"],
       "verified": {
-        "chapterIds": [
-          "ch-361"
-        ],
+        "chapterIds": ["ch-361"],
         "status": "partial"
       },
       "note": "Plateau clair bombé sur côtés rasés et lunettes fines."
@@ -7406,9 +7264,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-373"
-        ],
+        "chapterIds": ["ch-373"],
         "status": "partial"
       },
       "note": "Cheveux clairs plaqués en arrière, yeux ronds et menton carré."
@@ -7451,9 +7307,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-389"
-        ],
+        "chapterIds": ["ch-389"],
         "status": "partial"
       },
       "note": "Courte frange claire de biais et mâchoire effilée."
@@ -7494,13 +7348,9 @@
         }
       },
       "attire": "uniform",
-      "signatures": [
-        "lips-full"
-      ],
+      "signatures": ["lips-full"],
       "verified": {
-        "chapterIds": [
-          "ch-unknown"
-        ],
+        "chapterIds": ["ch-unknown"],
         "status": "partial"
       },
       "note": "Sommet dressé en V, lèvres épaisses et regard étroit."
@@ -7543,9 +7393,7 @@
       "attire": "gown",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-415"
-        ],
+        "chapterIds": ["ch-415"],
         "status": "partial"
       },
       "note": "Chevelure claire épaisse déportée, plis nasogéniens marqués."
@@ -7586,13 +7434,9 @@
         }
       },
       "attire": "suit",
-      "signatures": [
-        "glasses-rectangular"
-      ],
+      "signatures": ["glasses-rectangular"],
       "verified": {
-        "chapterIds": [
-          "ch-375"
-        ],
+        "chapterIds": ["ch-375"],
         "status": "partial"
       },
       "note": "Raie centrale claire et lunettes sombres anguleuses."
@@ -7633,13 +7477,9 @@
         }
       },
       "attire": "suit",
-      "signatures": [
-        "lips-full"
-      ],
+      "signatures": ["lips-full"],
       "verified": {
-        "chapterIds": [
-          "ch-386"
-        ],
+        "chapterIds": ["ch-386"],
         "status": "partial"
       },
       "note": "Cheveux noirs séparés sur le côté, regard rond et lèvres épaisses."
@@ -7682,9 +7522,7 @@
       "attire": "gown",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-366"
-        ],
+        "chapterIds": ["ch-366"],
         "status": "partial"
       },
       "note": "Grand front, carré clair rejeté en arrière et petit nez rond."
@@ -7727,9 +7565,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-366"
-        ],
+        "chapterIds": ["ch-366"],
         "status": "partial"
       },
       "note": "Chevelure noire lissée et menton massif."
@@ -7772,9 +7608,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-415"
-        ],
+        "chapterIds": ["ch-415"],
         "status": "partial"
       },
       "note": "Carré court à longue mèche latérale."
@@ -7817,9 +7651,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-362"
-        ],
+        "chapterIds": ["ch-362"],
         "status": "partial"
       },
       "note": "Cheveux très courts et clairs, narines marquées."
@@ -7862,9 +7694,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-375"
-        ],
+        "chapterIds": ["ch-375"],
         "status": "partial"
       },
       "note": "Coiffure sombre avec raie latérale et sourcils relevés."
@@ -7907,9 +7737,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-389"
-        ],
+        "chapterIds": ["ch-389"],
         "status": "partial"
       },
       "note": "Carré clair mi-long, front large et bouche tombante."
@@ -7952,9 +7780,7 @@
       "attire": "gown",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-411"
-        ],
+        "chapterIds": ["ch-411"],
         "status": "partial"
       },
       "note": "Raie latérale et boucles basses claires, visage étroit."
@@ -7997,9 +7823,7 @@
       "attire": "suit",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-366"
-        ],
+        "chapterIds": ["ch-366"],
         "status": "partial"
       },
       "note": "Large carrure, coupe en brosse et menton marqué."
@@ -8042,9 +7866,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-373"
-        ],
+        "chapterIds": ["ch-373"],
         "status": "partial"
       },
       "note": "Cheveux sombres aux pointes ondulées et grands yeux cernés."
@@ -8085,14 +7907,9 @@
         }
       },
       "attire": "suit",
-      "signatures": [
-        "moustache",
-        "goatee"
-      ],
+      "signatures": ["moustache", "goatee"],
       "verified": {
-        "chapterIds": [
-          "ch-363"
-        ],
+        "chapterIds": ["ch-363"],
         "status": "partial"
       },
       "note": "Cheveux grisonnants en arrière, moustache et mouche."
@@ -8135,9 +7952,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-373"
-        ],
+        "chapterIds": ["ch-373"],
         "status": "partial"
       },
       "note": "Cheveux plaqués clairs et deux lignes noires sous les yeux."
@@ -8180,9 +7995,7 @@
       "attire": "uniform",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-358"
-        ],
+        "chapterIds": ["ch-358"],
         "status": "partial"
       },
       "note": "Cheveux clairs ras, pommettes hautes et joues creuses."
@@ -8223,13 +8036,9 @@
         }
       },
       "attire": "uniform",
-      "signatures": [
-        "mutton-chops"
-      ],
+      "signatures": ["mutton-chops"],
       "verified": {
-        "chapterIds": [
-          "ch-380"
-        ],
+        "chapterIds": ["ch-380"],
         "status": "partial"
       },
       "note": "Casque sombre évasé, favoris frisés et haut col clair."
@@ -8262,9 +8071,7 @@
       "attire": "kimono",
       "signatures": [],
       "verified": {
-        "chapterIds": [
-          "ch-403"
-        ],
+        "chapterIds": ["ch-403"],
         "status": "partial"
       },
       "note": "Silhouette près des barreaux, robe sombre à motifs et large ceinture claire. Coiffure et proportions de rendu indicatives, aucun trait individuel identifiable."

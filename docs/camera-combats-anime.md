@@ -86,10 +86,10 @@ Dans les [fichiers de plans](../apps/web/demos/hisoka-chrollo-master/shots/) num
 
 Pour comparer les variantes du [découpage existant](hisoka-chrollo-plans-cinema.md), conserver les poses, la durée et les effets. Ne changer que la caméra.
 
-| Plan | Variante à essayer | Question à poser après une lecture sans son |
-| --- | --- | --- |
-| **351.02 — l’arbitre masque Chrollo** | Garder le déplacement latéral. Retarder le pivot vers Chrollo jusqu’au moment où son bras dépasse de l’épaule de l’arbitre. | Découvre-t-on la main en même temps qu’Hisoka ou la caméra annonce-t-elle la ruse ? |
-| **351.04 — feinte haute** | Poser la caméra de profil à hauteur de ceinture. Garder les pieds et le torse dans le champ pendant les deux frappes, avec un joint de dalle entre les adversaires. | Peut-on dire qui a gagné du terrain malgré la parade ? |
-| **353.01 — rangée de copies** | Remplacer le travelling par un cadre fixe sur les dossiers. Laisser les trois têtes tourner ensemble et le regard du spectateur suivre la sortie. | Peut-on désigner l’humain parmi les copies avant le plan suivant ? |
+| Plan                                  | Variante à essayer                                                                                                                                                  | Question à poser après une lecture sans son                                         |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| **351.02 — l’arbitre masque Chrollo** | Garder le déplacement latéral. Retarder le pivot vers Chrollo jusqu’au moment où son bras dépasse de l’épaule de l’arbitre.                                         | Découvre-t-on la main en même temps qu’Hisoka ou la caméra annonce-t-elle la ruse ? |
+| **351.04 — feinte haute**             | Poser la caméra de profil à hauteur de ceinture. Garder les pieds et le torse dans le champ pendant les deux frappes, avec un joint de dalle entre les adversaires. | Peut-on dire qui a gagné du terrain malgré la parade ?                              |
+| **353.01 — rangée de copies**         | Remplacer le travelling par un cadre fixe sur les dossiers. Laisser les trois têtes tourner ensemble et le regard du spectateur suivre la sortie.                   | Peut-on désigner l’humain parmi les copies avant le plan suivant ?                  |
 
 Pour un premier essai, choisir **351.04**. Dans une copie du plan, fixer `to` à `from` et `endLook` à `look`, puis ajuster le recul initial si les pieds sortent du cadre. Vérifier le résultat après correction par `clearLens`. Comparer les images du premier appui et de la fin de la parade en regardant le même joint de dalle. Si l’avancée se lit mieux en plan fixe, réserver le prochain mouvement au moment où un nouvel adversaire entre dans l’axe.

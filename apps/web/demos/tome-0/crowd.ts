@@ -95,13 +95,15 @@ const tones = [0xe9bb91, 0xb97855, 0xf2ccaa, 0xcc9469, 0xb5805f, 0xe6b28c]
 function accessory({ model, rig, profile }: CostumeContext, prop: Accessory, id: string) {
   const hand = model.joints.hands[0]
   const shape = (
-    into: T.Object3D,
-    geom: T.BufferGeometry,
-    c: number,
-    x: number,
-    y: number,
-    z: number,
-    name: string,
+    ...[into, geom, c, x, y, z, name]: [
+      into: T.Object3D,
+      geom: T.BufferGeometry,
+      c: number,
+      x: number,
+      y: number,
+      z: number,
+      name: string,
+    ]
   ) => {
     const m = new T.Mesh(geom, new T.MeshLambertMaterial({ color: c, side: T.DoubleSide }))
     m.name = name
@@ -321,7 +323,14 @@ function design(entry: Entry, i: number, section: number): SupportingDesign {
 }
 const catalogue = groups.map((list, s) => list.map((entry, i) => design(entry, i, s)))
 export type Mark = [index: number, x: number, z: number, yaw: number, level?: number]
-export function castGroup(p: T.Object3D, section: number, marks: Mark[], studio = false) {
+export function castGroup(
+  ...[p, section, marks, studio = false]: [
+    p: T.Object3D,
+    section: number,
+    marks: Mark[],
+    studio?: boolean,
+  ]
+) {
   for (const [index, x, z, yaw, level = 0] of marks) {
     const spec = catalogue[section][index],
       prop = groups[section][index][5]

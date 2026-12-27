@@ -105,16 +105,18 @@ const outline = new T.BufferGeometry().setFromPoints(
   }),
 )
 export function speak(
-  head: T.Object3D,
-  old: T.Object3D | undefined,
-  ref: string,
-  code: string,
-  seconds: number,
-  smile: boolean,
-  tense: boolean,
-  loud: boolean,
-  override?: (u: number, t: number) => Mouth,
-  silent?: (u: number) => Partial<typeof EXPRESSION_REST>,
+  ...[head, old, ref, code, seconds, smile, tense, loud, override, silent]: [
+    head: T.Object3D,
+    old: T.Object3D | undefined,
+    ref: string,
+    code: string,
+    seconds: number,
+    smile: boolean,
+    tense: boolean,
+    loud: boolean,
+    override?: (u: number, t: number) => Mouth,
+    silent?: (u: number) => Partial<typeof EXPRESSION_REST>,
+  ]
 ) {
   const sample = override ?? speechCurve(ref, code, seconds)
   const pivot = new T.Group()

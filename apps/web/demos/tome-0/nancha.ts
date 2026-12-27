@@ -3,7 +3,16 @@ import * as T from 'three'
 import { SetBuilder, wood, brass, linen, ink, pine, red, palette, windowFrame } from './scenery'
 import { castGroup } from './crowd'
 import { actor } from './cast'
-function facade(p: T.Object3D, x: number, z: number, yaw: number, i: number, store = false) {
+function facade(
+  ...[p, x, z, yaw, i, store = false]: [
+    p: T.Object3D,
+    x: number,
+    z: number,
+    yaw: number,
+    i: number,
+    store?: boolean,
+  ]
+) {
   const b = new SetBuilder(),
     w = store ? 13 : 5.8,
     h = store ? 10.3 : 5.8 + (i % 3) * 1.31
@@ -49,7 +58,7 @@ function facade(p: T.Object3D, x: number, z: number, yaw: number, i: number, sto
   }
   b.mount(p, store ? 'Grand magasin de Nancha' : 'Façade ' + i, x, 0, z, yaw)
 }
-function stall(p: T.Object3D, x: number, z: number, i: number) {
+function stall(...[p, x, z, i]: [p: T.Object3D, x: number, z: number, i: number]) {
   const b = new SetBuilder(),
     dye = palette[i % 6]
   for (const s of [-1, 1])
@@ -206,10 +215,10 @@ export function shop(p: T.Object3D, reverse = false, openDoor = false) {
     }
   }
   if (reverse) {
-    if (!openDoor) b.block(0x9a8d75, 0, 2, 6.7, 14, 4, .18)
-    if (!openDoor) for (let k=-3;k<=3;k++) windowFrame(b, k*1.89, 2, 6.53, 1.56, 2.93, true)
-    b.block(0xe3dccd,0,3.83,0,14,.12,14)
-    b.mount(p,'Nancha · architecture')
+    if (!openDoor) b.block(0x9a8d75, 0, 2, 6.7, 14, 4, 0.18)
+    if (!openDoor) for (let k = -3; k <= 3; k++) windowFrame(b, k * 1.89, 2, 6.53, 1.56, 2.93, true)
+    b.block(0xe3dccd, 0, 3.83, 0, 14, 0.12, 14)
+    b.mount(p, 'Nancha · architecture')
     b = new SetBuilder()
   }
   const x = -0.94,

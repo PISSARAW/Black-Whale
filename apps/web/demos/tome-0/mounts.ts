@@ -44,7 +44,9 @@ function taper(m: T.Mesh, axis: 'y' | 'z') {
   }
   m.geometry.computeVertexNormals()
 }
-export function mount(p: T.Object3D, pack: boolean, x: number, z: number, yaw: number) {
+export function mount(
+  ...[p, pack, x, z, yaw]: [p: T.Object3D, pack: boolean, x: number, z: number, yaw: number]
+) {
   const root = group(p, pack ? 'Monture de bât' : 'Monture de selle', x, 0, z)
   root.rotation.y = yaw
   root.userData = { role: pack ? 'bat' : 'selle', rig: 'Tour · oiseau', height: 3.05 }
@@ -59,14 +61,41 @@ export function mount(p: T.Object3D, pack: boolean, x: number, z: number, yaw: n
   const plumage = pack
     ? [0x92725e, 0xb69977, 0xd3b789, 0xe2caa0]
     : [0xad673c, 0xcf854b, 0xe4ac61, 0xf2cc87]
-  const oval = (into: T.Object3D, name: string, colour: number, at: Point, radii: Point) =>
-    kit.oval({ into, name, colour, at, radii })
-  const cord = (into: T.Object3D, name: string, colour: number, radius: number, points: Point[]) =>
-    kit.tube({ into, name, colour, radius, points })
-  const box = (into: T.Object3D, name: string, colour: number, at: Point, dimensions: Point) =>
-    kit.box({ into, name, colour, at, dimensions })
-  const surface = (into: T.Object3D, name: string, colour: number, geometry: T.BufferGeometry) =>
-    kit.add({ into, name, colour, geometry, at: [0, 0, 0] })
+  const oval = (
+    ...[into, name, colour, at, radii]: [
+      into: T.Object3D,
+      name: string,
+      colour: number,
+      at: Point,
+      radii: Point,
+    ]
+  ) => kit.oval({ into, name, colour, at, radii })
+  const cord = (
+    ...[into, name, colour, radius, points]: [
+      into: T.Object3D,
+      name: string,
+      colour: number,
+      radius: number,
+      points: Point[],
+    ]
+  ) => kit.tube({ into, name, colour, radius, points })
+  const box = (
+    ...[into, name, colour, at, dimensions]: [
+      into: T.Object3D,
+      name: string,
+      colour: number,
+      at: Point,
+      dimensions: Point,
+    ]
+  ) => kit.box({ into, name, colour, at, dimensions })
+  const surface = (
+    ...[into, name, colour, geometry]: [
+      into: T.Object3D,
+      name: string,
+      colour: number,
+      geometry: T.BufferGeometry,
+    ]
+  ) => kit.add({ into, name, colour, geometry, at: [0, 0, 0] })
   oval(body, 'Poitrine', base, [0, 0, 0], [0.614, 0.59, 1.01])
   oval(body, 'Plastron', pale, [0, 0.02, 0.56], [0.49, 0.511, 0.5])
   surface(

@@ -69,11 +69,13 @@ const v = (x: number, y: number, z: number) => new T.Vector3(x, y, z)
 const protectedPoses =
   /^(P(08.05|09.02|09.05|10.02|17.03|18.05|20.01|21.01|23.05|24.0[89]|26.0[3457]|27.0[56]|31.0[34]|34.0[567]|35.0[235]|37.06|40.05|41.0[127]|42.0[123]|4[4567]\.|48.01|50.04|51.0[12]|52.02|53.0[14]|55.0[134]|56.02|57.0[237]|59.08|63\.))/
 export function filmMotion(
-  world: T.Object3D,
-  id: string,
-  shot: Frame,
-  board: string[],
-  seconds: number,
+  ...[world, id, shot, board, seconds]: [
+    world: T.Object3D,
+    id: string,
+    shot: Frame,
+    board: string[],
+    seconds: number,
+  ]
 ) {
   const move: ((u: number, t: number) => void)[] = []
   const kind = board[0].slice(-1),

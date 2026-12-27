@@ -4,14 +4,18 @@ import type { CostumeContext, SupportingDesign } from '../sarasa/meteor-city/cas
 import { mangaChestSurface } from '../../src/lib/tour/mangaBody'
 import { profileFrameShape } from '../../src/lib/tour/humanProfiles'
 type V = [number, number, number]
-function piece(p: T.Object3D, name: string, c: number, g: T.BufferGeometry, at: V) {
+function piece(
+  ...[p, name, c, g, at]: [p: T.Object3D, name: string, c: number, g: T.BufferGeometry, at: V]
+) {
   const m = new T.Mesh(g, new T.MeshLambertMaterial({ color: c, side: T.DoubleSide }))
   m.name = name
   m.position.set(...at)
   p.add(m)
   return m
 }
-function cord(p: T.Object3D, name: string, c: number, r: number, pts: V[]) {
+function cord(
+  ...[p, name, c, r, pts]: [p: T.Object3D, name: string, c: number, r: number, pts: V[]]
+) {
   return piece(
     p,
     name,
@@ -20,7 +24,15 @@ function cord(p: T.Object3D, name: string, c: number, r: number, pts: V[]) {
     [0, 0, 0],
   )
 }
-function wrap(p: T.Object3D, name: string, c: number, stops: number[][], width = 1.2) {
+function wrap(
+  ...[p, name, c, stops, width = 1.2]: [
+    p: T.Object3D,
+    name: string,
+    c: number,
+    stops: number[][],
+    width?: number,
+  ]
+) {
   const m = piece(
     p,
     name,
@@ -34,7 +46,9 @@ function wrap(p: T.Object3D, name: string, c: number, stops: number[][], width =
   m.scale.set(width, 1, 0.91)
   return m
 }
-function stitch({ rig, profile }: CostumeContext, c: number, r: number, xy: number[][]) {
+function stitch(
+  ...[{ rig, profile }, c, r, xy]: [arg0: CostumeContext, c: number, r: number, xy: number[][]]
+) {
   const n = profileFrameShape(profile).neck
   const pts: V[] = xy.map(([x, y]) => [
     x,
@@ -121,7 +135,15 @@ export function clanTunic(ctx: CostumeContext, mother: boolean) {
       )
   }
 }
-function panel(ctx: CostumeContext, name: string, c: number, pts: number[][], lift = 0.013) {
+function panel(
+  ...[ctx, name, c, pts, lift = 0.013]: [
+    ctx: CostumeContext,
+    name: string,
+    c: number,
+    pts: number[][],
+    lift?: number,
+  ]
+) {
   const { rig, profile } = ctx,
     n = profileFrameShape(profile).neck
   const geometry = kurapikaSurfacePanel(T, {

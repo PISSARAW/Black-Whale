@@ -7,17 +7,17 @@ Le fichier Exposition.json répertorie les 2 103 images. La numérotation commen
 L’archive contient les 38 clés et 177 intervalles des onze cadrages disponibles. Les deux inserts C043 et C044A sont des tenues. Le montage muet rassemble uniquement ces extraits, sans les lacunes du film. Pour retrouver les coupes, voici leurs plages dans le montage, bornes incluses.
 
 | Cadrage | Images de l’extrait | Images du film |
-|---|---|---|
-| C001 | 0–95 | 0–95 |
-| C002 | 96–182 | 96–182 |
-| C003 | 183–250 | 183–250 |
-| C004 | 251–297 | 251–297 |
-| C009A | 298–347 | 716–765 |
-| C018 | 348–363 | 1096–1111 |
-| C019 | 364–371 | 1112–1119 |
-| C032A | 372–388 | 1525–1541 |
-| C036 | 389–422 | 1727–1760 |
-| C043 | 423–452 | 2023–2052 |
-| C044A | 453–483 | 2053–2083 |
+| ------- | ------------------- | -------------- |
+| C001    | 0–95                | 0–95           |
+| C002    | 96–182              | 96–182         |
+| C003    | 183–250             | 183–250        |
+| C004    | 251–297             | 251–297        |
+| C009A   | 298–347             | 716–765        |
+| C018    | 348–363             | 1096–1111      |
+| C019    | 364–371             | 1112–1119      |
+| C032A   | 372–388             | 1525–1541      |
+| C036    | 389–422             | 1727–1760      |
+| C043    | 423–452             | 2023–2052      |
+| C044A   | 453–483             | 2053–2083      |
 
 Les vues du décor et les inserts de la pierre, de la cassette isolée et de la roue proviennent de la scène 3D remise au trait. Les mains sont interpolées à partir des groupes vectoriels du Nigen, avec des arcs de poignet et des corrections de prise. Les 41 cadrages restants disposent de leur feuille d’exposition seule.

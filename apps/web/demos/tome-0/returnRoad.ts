@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { SetBuilder as B, wood, ink, linen, pine, brass, red } from './scenery'
+import { SetBuilder as B, wood, ink, linen, pine, brass as _brass, red } from './scenery'
 import { elder, gang, loaded, traveller, women, part, pos, reach } from './returnCast'
 import { car, beast } from './district'
 import { actor } from './cast'

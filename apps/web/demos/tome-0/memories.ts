@@ -6,7 +6,11 @@ import {
   playFirstScriptStreet,
   firstScriptStreetCamera,
 } from '../sarasa/meteor-city/openingFirstScriptStreet'
-import { prepareRecordingRoom, playRecordingRoom, recordingRoomCamera } from '../sarasa/meteor-city/openingRecordingRoom'
+import {
+  prepareRecordingRoom,
+  playRecordingRoom,
+  recordingRoomCamera,
+} from '../sarasa/meteor-city/openingRecordingRoom'
 let street: ReturnType<typeof prepareFirstScriptStreet> | undefined
 let room: ReturnType<typeof prepareRecordingRoom> | undefined
 let dream: ReturnType<typeof speak>

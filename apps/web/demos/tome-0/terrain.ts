@@ -119,15 +119,26 @@ export function terrain(p: T.Object3D, water: boolean) {
 // Extend the visible trail beyond the clearing for the departure cameras.
 export function departureGrove(p: T.Object3D) {
   const b = new BanquetDetailBuilder(T)
-  const height = (x: number,z: number) => T.MathUtils.smoothstep(Math.hypot(x,z),8,17) *
-    (.85+.65*Math.sin(x*.52+z*.28)+.28*Math.sin(z*1.17))
-  for(let i=0;i<36;i++){
-    const z=8.5+Math.floor(i/2)*1.13
-    const x=(i%2?1:-1)*(3.45+1.23*Math.sin(i*9.7)+.75*Math.cos(2.6*i))
-    addTree(b,{x,z,radius:.29+.14*(1+Math.sin(i*5)),seed:732+i,height:8.25+Math.sin(i)*1.7},height)
-    for(let k=0;k<11;k++){
-      const a=(i%2?1:-1)*(1.55+.18*k)+path(z)
-      grassTuft(b,[a,height(a,z),z],i*32+k)
+  const height = (x: number, z: number) =>
+    T.MathUtils.smoothstep(Math.hypot(x, z), 8, 17) *
+    (0.85 + 0.65 * Math.sin(x * 0.52 + z * 0.28) + 0.28 * Math.sin(z * 1.17))
+  for (let i = 0; i < 36; i++) {
+    const z = 8.5 + Math.floor(i / 2) * 1.13
+    const x = (i % 2 ? 1 : -1) * (3.45 + 1.23 * Math.sin(i * 9.7) + 0.75 * Math.cos(2.6 * i))
+    addTree(
+      b,
+      {
+        x,
+        z,
+        radius: 0.29 + 0.14 * (1 + Math.sin(i * 5)),
+        seed: 732 + i,
+        height: 8.25 + Math.sin(i) * 1.7,
+      },
+      height,
+    )
+    for (let k = 0; k < 11; k++) {
+      const a = (i % 2 ? 1 : -1) * (1.55 + 0.18 * k) + path(z)
+      grassTuft(b, [a, height(a, z), z], i * 32 + k)
     }
   }
   p.add(b.finish('Lukso · au-delà du virage'))

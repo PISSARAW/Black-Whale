@@ -1,3 +1,4 @@
+/* global qa */
 const { chromium } = require('playwright'),
   fs = require('fs')
 const cinema = !!process.env.CINEMA
@@ -129,7 +130,7 @@ async function capture(i) {
         'P57.07',
         'P63.03-A',
       ]
-      let dark = Math.max(
+      const dark = Math.max(
         first.includes(ref) ? 1 - j / (ref === 'P03.05' ? 36 : 14) : 0,
         last.includes(ref) ? 1 - (n - 1 - j) / 19 : 0,
         0,
@@ -161,7 +162,7 @@ async function capture(i) {
         ctx.lineWidth = 3
         ctx.lineJoin = 'round'
         text.forEach((line, k) => {
-          let y = 653 - (text.length - k - 1) * 46
+          const y = 653 - (text.length - k - 1) * 46
           ctx.strokeText(line, place ? 80 : 640, y, 1120)
           ctx.fillText(line, place ? 80 : 640, y, 1120)
         })
@@ -181,7 +182,7 @@ async function capture(i) {
   enc.close()
   if (count !== n) throw Error(ref + ' ' + count + '/' + n)
   const data = await new Promise((resolve) => {
-    let reader = new FileReader()
+    const reader = new FileReader()
     reader.onload = () => resolve(reader.result.split(',')[1])
     reader.readAsDataURL(new Blob(parts))
   })
@@ -196,7 +197,7 @@ async function capture(i) {
     const p = await b.newPage({ viewport: { width: 1280, height: 720 } })
     p.on('pageerror', (e) => console.log(e.message))
     if (cinema)
-      await p.route('**/panels.ts*', async (route) => {
+      await p.route('**/panels*.ts*', async (route) => {
         const response = await route.fetch()
         const body = (await response.text())
           .replace(/isolate\(root, \[focus\d*\], true\);/, '')
@@ -205,7 +206,7 @@ async function capture(i) {
             'const black = actions.includes("black") || actions.includes("ink");',
             'const black = false;',
           )
-          .replace('isolate(root, selected, true);','isolate(root, selected, false);')
+          .replace('isolate(root, selected, true);', 'isolate(root, selected, false);')
           .replace('[p, jar], !spill);', '[p, jar], false);')
           .replace(
             'isolate(root, [leader, child, handset], true);',
@@ -330,7 +331,7 @@ async function capture(i) {
     await p.goto(process.env.FILM_URL || 'http://127.0.0.1:3062/')
     await p.waitForFunction(() => window.qa)
     const list = await p.evaluate(() =>
-      qa.rows.map(([ref, file, , action], i) => ({ ref, n: qa.frames[i], action })),
+      qa.rows.map(([ref, _file, , action], i) => ({ ref, n: qa.frames[i], action })),
     )
     if (cinema) {
       for (const row of edit)

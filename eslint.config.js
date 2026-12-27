@@ -43,6 +43,12 @@ export default tseslint.config(
 
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  {
+    // The offline renderers run directly in Node's CommonJS loader.
+    files: ['apps/web/demos/**/*.cjs'],
+    languageOptions: { sourceType: 'commonjs' },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
 
   {
     languageOptions: {
@@ -199,6 +205,7 @@ export default tseslint.config(
       'packages/canon-compiler/src/cli/**/*.ts',
       'apps/*/bench/**/*.ts',
       'apps/*/scripts/**/*.{ts,mjs}',
+      'apps/web/demos/**/*.{mjs,cjs}',
       'scripts/**/*.{ts,mjs}',
     ],
     rules: {

@@ -32,3 +32,12 @@ export function move(
     v.walked += Math.abs(d / count)
   }
 }
+
+export const movementKeys = new Set([
+  'ArrowUp',
+  'ArrowDown',
+  'ArrowLeft',
+  'ArrowRight',
+  ...'wsadzq',
+  'Shift',
+])

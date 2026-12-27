@@ -104,14 +104,17 @@
     } else audio = ambience()
   }
   $: audio?.set(rain, inside)
-  const movementKeys = new Set([
-    'ArrowUp',
-    'ArrowDown',
-    'ArrowLeft',
-    'ArrowRight',
-    ...'wsadzq',
-    'Shift',
-  ])
+  import type { ViewStop } from './originals'
+  import { movementKeys } from './move'
+  let stops: ViewStop[] = []
+  let index = 1
+  function visit(stop: ViewStop) {
+    const { x, z, yaw } = stop
+    Object.assign(v, { x, z, yaw, walked: 0 })
+    height = space.floor(v)
+    look = stop.look
+    index = (index + 1) % stops.length
+  }
   function deckKey(key: string) {
     if (key.toLowerCase() === 'e') nav?.through()
     else nav?.level(key === 'PageUp' ? -1 : 1)
@@ -188,6 +191,7 @@
     const original =
       zoomTo && originalView(canvas, city.s.seed, { late: historicSites, v, space, site })
     if (original) {
+      stops = original.stops ?? []
       nav = original.nav
       nav?.setLanguage(fr)
       extent = original.extent
@@ -333,6 +337,9 @@
       >{above ? (fr ? 'Descendre' : 'Land') : fr ? 'Survol 3D' : '3D flyover'}</button
     >
     {#if zoomTo}<button on:click={() => zoomTo?.(22)}>Globe</button>{/if}
+    {#if !above && stops[index]}<button on:click={() => visit(stops[index]!)}
+        >{stops[index]?.label[fr ? 1 : 0]}</button
+      >{/if}
     {#if arena && switchArena && extent}
       <button on:click={() => switchArena?.(inRing ? 'outside' : 'ring')}
         >{inRing

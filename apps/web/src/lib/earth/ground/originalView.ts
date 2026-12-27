@@ -67,6 +67,7 @@ export function originalView(
   return {
     extent: model.extent,
     names: model.names,
+    stops: model.stops,
     nav: model.nav,
     look: model.look,
     paint(v: Eye) {

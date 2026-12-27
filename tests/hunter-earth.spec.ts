@@ -1,4 +1,17 @@
-import { expect, test } from 'playwright/test'
+import { expect, test, type Locator, type Page } from 'playwright/test'
+
+// Mobile WebKit has no mouse wheel. Exercise the globe's keyboard controls
+// there, keeping native wheel input on desktop and the same final zoom.
+async function zoomGlobe(page: Page, globe: Locator, mobile: boolean, delta: number) {
+  if (mobile) {
+    for (let i = 0; i < 5; i++) await globe.press(delta < 0 ? '+' : '-')
+    return
+  }
+  const box = await globe.boundingBox()
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2)
+  for (let i = 0; i < (delta < 0 ? 5 : 4); i++) await page.mouse.wheel(0, delta)
+}
+
 for (const width of [390, 768, 1280]) {
   test('Hunter Earth navigation at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 840 })
@@ -57,8 +70,9 @@ test('historical edition scopes the atlas and can be reset', async ({ page }) =>
   await expect(earth.getByRole('button', { name: /York Shin/ })).toBeVisible()
 })
 
-test('one continuous wheel gesture reaches the street and reverses without a dialog', async ({
+test('continuous zoom reaches the street and reverses without a dialog', async ({
   page,
+  isMobile,
 }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -71,16 +85,14 @@ test('one continuous wheel gesture reaches the street and reverses without a dia
   const meter = panel.locator('.meter')
   await expect(meter).toHaveText(/31.3/)
   const globe = panel.locator('.stage > canvas')
-  const box = await globe.boundingBox()
-  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2)
   const before = await panel.locator('.descent canvas').elementHandle()
-  for (let i = 0; i < 5; i++) await page.mouse.wheel(0, -220)
+  await zoomGlobe(page, globe, isMobile, -220)
   await expect(meter).toHaveText(/100.0/, { timeout: 20000 })
   await expect(panel.getByText(/Street · 0 m/)).toBeVisible()
   expect(errors).toEqual([])
   await expect(page.getByRole('dialog')).toHaveCount(0)
   expect(await before!.evaluate((el) => el.isConnected)).toBe(true)
-  for (let i = 0; i < 4; i++) await page.mouse.wheel(0, 200)
+  await zoomGlobe(page, globe, isMobile, 200)
   await expect(meter).toHaveText(/Globe ×23.7/, { timeout: 20000 })
   expect(await before!.evaluate((el) => el.isConnected)).toBe(true)
 })
@@ -142,7 +154,7 @@ for (const [place, zoom, street, source] of [
   ],
   ['Zaban', '27.0', 'Zaban · Position hypothétique · Au sol', 'hunter-exam/zaban'],
 ] as const) {
-  test('descente depuis le globe · ' + place, async ({ page }) => {
+  test('descente depuis le globe · ' + place, async ({ page, isMobile }) => {
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(e.message))
     await page.goto('/fr/earth')
@@ -153,14 +165,12 @@ for (const [place, zoom, street, source] of [
     await panel.getByRole('button', { name: place + ' ↗', exact: true }).click()
     const meter = panel.locator('.meter')
     await expect(meter).toHaveText('Globe ×' + zoom)
-    const box = await globe.boundingBox()
-    await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2)
-    for (let i = 0; i < 5; i++) await page.mouse.wheel(0, -230)
+    await zoomGlobe(page, globe, isMobile, -230)
     await expect(panel.locator('.street small')).toHaveText(street + ' · 0 m', { timeout: 20000 })
     await expect(page.getByRole('dialog')).toHaveCount(0)
     await expect(panel.locator('.street canvas')).toHaveAttribute('data-source', source)
     await expect(panel.getByText(/Rendu indisponible/)).toHaveCount(0)
-    for (let i = 0; i < 4; i++) await page.mouse.wheel(0, 200)
+    await zoomGlobe(page, globe, isMobile, 200)
     await expect(meter).toHaveText(/Globe ×23.7/)
     expect(errors).toEqual([])
   })
@@ -233,9 +243,12 @@ test('Black Whale · de la coque à la chambre 1001 et au pont inférieur', asyn
   const ref = await canvas.elementHandle()
   await expect(panel.locator('.card select')).toHaveCount(0)
   const globe = panel.locator('.stage > canvas')
+  const meter = panel.locator('.meter')
+  await expect(meter).toHaveText('Globe ×27.0')
   await globe.press('+')
+  await expect(meter).toHaveText('Globe ×36.0')
   await globe.press('+')
-  await expect(panel.locator('.meter')).toHaveText(/×48.0/)
+  await expect(meter).toHaveText(/×48\.0/)
   await expect(panel.locator('.street small')).toContainText('Survol · 260 m')
   await page.mouse.click(540, 370)
   await expect(panel.locator('.meter')).toHaveText(/×54.0/)

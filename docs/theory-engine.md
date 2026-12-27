@@ -504,17 +504,16 @@ Choisir une seule catégorie pour l’indice le plus informatif de la lecture.
 Le nombre de chapitres, la popularité de la source et le nombre de liens
 entre fiches ne rapportent aucun point.
 
-| Indice | Points | Critère |
-| --- | ---: | --- |
-| Aucun indice propre | −4 | Aucune trace du lien précis, par exemple la filiation de Tserriednich dans BW-012. |
-| Contexte | 0 | La scène situe les personnages sans favoriser cette explication. |
-| Précédent comparable | +2 | Un cas analogue montre le mécanisme dans une autre situation. |
-| Étape observée | +5 | Une partie vérifiable du scénario se réalise, comme le premier accès de Belerainte au cours dans BW-005. |
-| Indice ciblé | +7 | Un détail précis favorise cette lecture tout en admettant une autre explication, comme la pensée de Kalluto pendant le combat de Feitan dans BW-112. |
+| Indice               | Points | Critère                                                                                                                                              |
+| -------------------- | -----: | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Aucun indice propre  |     −4 | Aucune trace du lien précis, par exemple la filiation de Tserriednich dans BW-012.                                                                   |
+| Contexte             |      0 | La scène situe les personnages sans favoriser cette explication.                                                                                     |
+| Précédent comparable |     +2 | Un cas analogue montre le mécanisme dans une autre situation.                                                                                        |
+| Étape observée       |     +5 | Une partie vérifiable du scénario se réalise, comme le premier accès de Belerainte au cours dans BW-005.                                             |
+| Indice ciblé         |     +7 | Un détail précis favorise cette lecture tout en admettant une autre explication, comme la pensée de Kalluto pendant le combat de Feitan dans BW-112. |
 
 Estimer ensuite ce qu’il faut supposer en plus de la proposition elle-même.
-Aucune étape supplémentaire coûte 0, une étape coûte 3 et plusieurs coûtent
-6. On ne pénalise pas la seule absence de conclusion. Par exemple, pour
+Aucune étape supplémentaire coûte 0, une étape coûte 3 et plusieurs coûtent 6. On ne pénalise pas la seule absence de conclusion. Par exemple, pour
 attribuer à Pariston la direction du massacre dans BW-133, il faudrait
 expliquer comment il donne ses instructions à la Brigade et pourquoi elle
 les exécute. Le calcul donne 50 − 4 − 6 − 5 = 35, objection P7 comprise.

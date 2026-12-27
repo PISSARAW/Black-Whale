@@ -8,12 +8,12 @@ La première série utilise les notes réellement enregistrées dans les trois f
 
 La seconde série, expérimentale, est définie en P14 à partir de P13. Elle ne modifie aucun fichier de prévisions. Le champ « ajusté » du registre général conserve sa signification d’origine. Pour ces 138 entrées il est identique à la note initiale.
 
-| Note initiale | Prévisions | Confirmations P13 / précédents | Variante sur 100 |
-| ---: | ---: | ---: | ---: |
-| 35 | 1 | 0 / 3 | 26,9231 |
-| 45 | 86 | 1 / 2 | 45,8333 |
-| 50 | 3 | 2 / 3 | 53,8462 |
-| 40, 48, 60, 70 ou 75 | 48 | Aucun | Inchangée |
+|        Note initiale | Prévisions | Confirmations P13 / précédents | Variante sur 100 |
+| -------------------: | ---------: | -----------------------------: | ---------------: |
+|                   35 |          1 |                          0 / 3 |          26,9231 |
+|                   45 |         86 |                          1 / 2 |          45,8333 |
+|                   50 |          3 |                          2 / 3 |          53,8462 |
+| 40, 48, 60, 70 ou 75 |         48 |                          Aucun |        Inchangée |
 
 La variante utilise (10 × note initiale + 100 × confirmations) / (10 + précédents), sans arrondi avant le calcul des erreurs. Les précédents sont les hypothèses historiques de P13 à note identique, hors paris narratifs et avec une seule observation par chapitre de verdict. Ces coefficients restent fixes même si le corpus historique s’enrichit ensuite. Le transfert des hypothèses isolées aux théories complètes est lui-même une hypothèse à tester.
 

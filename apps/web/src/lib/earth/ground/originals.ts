@@ -1,3 +1,5 @@
+import { landscape } from './meteor/landscape'
+import { itinerary, street, panorama } from './meteor/visit'
 import { Color, Group, Scene, HemisphereLight, DirectionalLight, InstancedMesh } from 'three'
 import { disposeBanquetDetails } from '../../tour/banquetDetailBuilder'
 import { buildNeighborhood } from '../../../../demos/sarasa/meteor-city/neighborhood'
@@ -5,7 +7,7 @@ import { buildChurchApproach } from '../../../../demos/sarasa/meteor-city/church
 import { buildDump } from '../../../../demos/sarasa/meteor-city/dump'
 import { createLighting } from '../../../../demos/sarasa/meteor-city/lighting'
 import { clip } from '../../../routes/tour/meteor-city/clip'
-import { placements, starts, lanes, inside } from '../../../routes/tour/meteor-city/walking'
+import { placements, starts } from '../../../routes/tour/meteor-city/walking'
 import { addCrossings } from '../../../routes/tour/meteor-city/crossings'
 import { terrain } from '../../../../demos/tome-0/terrain'
 import { homes, study, villageHomes } from '../../../../demos/tome-0/villageHomes'
@@ -41,8 +43,9 @@ function release(model: Group) {
   })
   disposeBanquetDetails(model)
 }
-function meteor(scene: Scene, id: number, late: boolean): Original {
+export function meteor(scene: Scene, id: number, late: boolean): Original {
   const model = new Group()
+  model.name = 'meteor-streets'
   function add(name: string, part: Group) {
     const at = placements[name]!
     part.position.set(at.x, 0, at.z)
@@ -58,21 +61,21 @@ function meteor(scene: Scene, id: number, late: boolean): Original {
     addCrossings(model)
   }
   const key = id === 61 ? 'abords' : id === 62 ? 'decharge' : 'quartier'
+  const stops = itinerary(key, late)
   const [x, z, turn] = starts[key]!
   const light = createLighting(scene)
   light.shadeModel(model)
   light.setLighting('exterior', model)
+  model.add(landscape(late))
   scene.add(model)
   return {
     source: 'meteor-city/' + key,
-    look: id === 61 ? -0.19 : 0,
-    at: [x, z, Math.PI + (turn * Math.PI) / 2],
+    stops,
+    frame: panorama,
+    look: stops[0]?.look ?? 0,
+    at: stops[0] ? [stops[0].x, stops[0].z, stops[0].yaw] : [x, z, Math.PI + (turn * Math.PI) / 2],
     extent: late ? 93 : 37,
-    accepts: (p) =>
-      Math.abs(p.x) < 9 &&
-      p.z >= (late ? -36 : -13) &&
-      p.z <= (late ? 44 : 13) &&
-      lanes.city.some((r) => inside(p, r)),
+    accepts: (p) => street(p, late),
     dispose() {
       light.dispose()
       release(model)

@@ -113,6 +113,7 @@
     Object.assign(v, { x, z, yaw, walked: 0 })
     height = space.floor(v)
     look = stop.look
+    if (city.s.seed === 61) cabin = stop.label[fr ? 1 : 0]
     index = (index + 1) % stops.length
   }
   function deckKey(key: string) {

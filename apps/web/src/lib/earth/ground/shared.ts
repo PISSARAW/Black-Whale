@@ -17,6 +17,10 @@ export function prepareSite(id: number, room = '', free = true): Promise<SiteBui
   return district(id)
 }
 
+function worldPlace(id: number) {
+  return id >= 1 && id <= 13
+}
+
 function greedPlace(id: number) {
   return id >= 66 && id <= 81
 }
@@ -34,7 +38,8 @@ function yorkPlace(id: number) {
 }
 
 function district(id: number): Promise<SiteBuilder> | undefined {
-  if (id >= 1 && id <= 13) return import('./world/site').then((m) => m.worldSite)
+  if (id === 61) return import('./meteor/church').then((m) => m.church)
+  if (worldPlace(id)) return import('./world/site').then((m) => m.worldSite)
   if (id >= 103 && id <= 108) return import('./election/site').then((m) => m.electionSite)
   if (antPlace(id)) return import('./ants/site').then((m) => m.antSite)
   if (yorkPlace(id)) return import('./york/site').then((m) => m.yorkSite)

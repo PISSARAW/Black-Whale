@@ -116,12 +116,31 @@ test('free zoom reaches open water and returns without a dialog', async ({ page 
   await panel.getByRole('button', { name: 'Globe', exact: true }).click()
   await expect(panel.locator('.meter')).toHaveText(/Globe ×22.0/)
 })
-for (const [place, street] of [
-  ['Greed Island', 'Masadora'],
-  ['Lukso', 'Village des Kurta'],
-  ['Meteor City', 'Meteor City'],
-  ['Soufrabi', 'Soufrabi'],
-  ['Zaban', 'Zaban'],
+// The island shore and Lukso forest have their own models, distinct from
+// the town and village that used to stand in for the entire region.
+for (const [place, zoom, street, source] of [
+  ['Greed Island', '31.3', 'Greed Island · Rue', 'greed-island/shore'],
+  [
+    'Masadora',
+    '35.0',
+    'Greed Island · Masadora · Position hypothétique · Rue',
+    'greed-island/masadora',
+  ],
+  ['Lukso', '28.0', 'Lukso · Forêt · Position hypothétique · Au sol', 'tome-0/lukso'],
+  [
+    'Village des Kurta',
+    '27.0',
+    'Village des Kurta · Position hypothétique · Au sol',
+    'tome-0/village',
+  ],
+  ['Meteor City', '28.0', 'Meteor City · Position hypothétique · Rue', 'meteor-city/quartier'],
+  [
+    'Soufrabi',
+    '35.0',
+    'Greed Island · Soufrabi · Position hypothétique · Rue',
+    'greed-island/soufrabi',
+  ],
+  ['Zaban', '27.0', 'Zaban · Position hypothétique · Au sol', 'hunter-exam/zaban'],
 ] as const) {
   test('descente depuis le globe · ' + place, async ({ page }) => {
     const errors: string[] = []
@@ -131,32 +150,15 @@ for (const [place, street] of [
       globe = panel.locator('.stage > canvas')
     await expect(globe).toHaveClass(/ready/)
     await panel.getByRole('searchbox').fill(place)
-    await panel.getByRole('button', { name: new RegExp(place) }).click()
+    await panel.getByRole('button', { name: place + ' ↗', exact: true }).click()
     const meter = panel.locator('.meter')
-    await expect(meter).toHaveText(
-      place === 'Greed Island'
-        ? /31.3/
-        : place === 'Soufrabi'
-          ? /35.0/
-          : place === 'Zaban'
-            ? /27.0/
-            : /28.0/,
-    )
+    await expect(meter).toHaveText('Globe ×' + zoom)
     const box = await globe.boundingBox()
     await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2)
     for (let i = 0; i < 5; i++) await page.mouse.wheel(0, -230)
-    await expect(
-      panel.getByText(new RegExp(street + ' · Position hypothétique · Rue · 0 m')),
-    ).toBeVisible({ timeout: 20000 })
+    await expect(panel.locator('.street small')).toHaveText(street + ' · 0 m', { timeout: 20000 })
     await expect(page.getByRole('dialog')).toHaveCount(0)
-    const sources = {
-      'Greed Island': 'greed-island/masadora',
-      Lukso: 'tome-0/village',
-      'Meteor City': 'meteor-city/quartier',
-      Soufrabi: 'generated',
-      Zaban: 'generated',
-    }
-    await expect(panel.locator('.street canvas')).toHaveAttribute('data-source', sources[place])
+    await expect(panel.locator('.street canvas')).toHaveAttribute('data-source', source)
     await expect(panel.getByText(/Rendu indisponible/)).toHaveCount(0)
     for (let i = 0; i < 4; i++) await page.mouse.wheel(0, 200)
     await expect(meter).toHaveText(/Globe ×23.7/)
@@ -165,7 +167,7 @@ for (const [place, street] of [
 }
 
 for (const [id, title, level] of [
-  ['he-014', 'Île de la Baleine', 'Rue'],
+  ['he-014', 'Île de la Baleine', 'Au sol'],
   ['he-084', 'NGL', 'Au sol'],
   ['he-108', 'Arbre-Monde', 'Au sol'],
   ['he-115', 'Black Whale 1', 'Pont'],

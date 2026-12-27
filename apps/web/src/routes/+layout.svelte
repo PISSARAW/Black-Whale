@@ -296,11 +296,11 @@
       {/key}
     </main>
 
-    <AppFooter navigation={[...primaryNavigation, ...secondaryNavigation]} />
-
     <!-- The Hatsu layer lives at the root so its state and mechanics survive navigation. -->
     <GlobalHatsuEffects />
     <GlobalHatsuController />
+
+    <AppFooter navigation={[...primaryNavigation, ...secondaryNavigation]} />
   </div>
 {/if}
 

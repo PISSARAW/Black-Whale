@@ -241,6 +241,23 @@ body:has(.ship-workspace) .hatsu-dock.on-ship:has(.active-card) {
   bottom: clamp(1rem, calc(var(--ship-timeline-inset, 4.5rem) + 0.5rem), 60dvh);
 }
 
+/* Keep the 37rem card beside the 22rem room sheet, or below the map when
+   both no longer fit. The open picker still needs its viewport anchor. */
+body:has(.ship-workspace .location-panel) .hatsu-dock.on-ship:has(.active-card):not(:has(.picker)) {
+  right: auto;
+  left: 1rem;
+}
+@media (max-width: 62rem) {
+  body:has(.ship-workspace:not(.expanded) .location-panel)
+    .hatsu-dock.on-ship:has(.active-card):not(:has(.picker)) {
+    position: relative;
+    inset: auto;
+    width: fit-content;
+    margin: 1rem auto;
+    z-index: auto;
+  }
+}
+
 /* Leave the right-hand record and the timeline clear when Nen is idle. */
 body:has(.ship-canvas :is(.location-panel, .character-card), .ship-workspace.panel-open)
   .hatsu-dock.on-ship:has(.launcher) {

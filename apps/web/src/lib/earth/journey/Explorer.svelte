@@ -88,7 +88,9 @@
       node = selected.node
       tab = 'places'
     }
-    if (log.length && new URLSearchParams(location.search).has('eventId')) tab = 'ship'
+    const q = new URLSearchParams(location.search)
+    if (data.history?.some((r) => r.id === q.get('scene'))) tab = 'history'
+    if (log.some((e) => e.id === q.get('eventId'))) tab = 'ship'
   })
 </script>
 

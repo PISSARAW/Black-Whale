@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import type { Atlas, Pin, Pose } from './types'
+  import type { LayerMode } from './nature/client'
   import type { Viewer } from './viewer'
   export let atlas: Atlas
   const fr = atlas.fr
@@ -10,6 +11,9 @@
   let chosen: Pin | null = null
   let query = ''
   let failed = false
+  let unavailable = false
+  let layer: LayerMode = 'clouds'
+  $: viewer?.layers(layer)
   let pose: Pose = { x: 0.5, y: 0.5, zoom: atlas.home, flat: true }
   const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
   $: results = atlas.pins.filter((p) => fold(p.label).includes(fold(query.trim())))
@@ -23,7 +27,14 @@
     import('./viewer')
       .then(({ attach }) => {
         if (active)
-          viewer = attach(canvas, atlas, { pick: (p) => (chosen = p), state: (p) => (pose = p) })
+          viewer = attach(canvas, atlas, {
+            unavailable: () => {
+              unavailable = true
+              layer = 'political'
+            },
+            pick: (p) => (chosen = p),
+            state: (p) => (pose = p),
+          })
         if (chosen) viewer?.choose(chosen)
       })
       .catch(() => {
@@ -52,6 +63,17 @@
       <h1>Hunter Earth</h1>
     </div>
     <div class="modes">
+      {#if viewer && atlas.patches.length}
+        <select
+          aria-label={tr('Map layer', 'Couche cartographique')}
+          bind:value={layer}
+          disabled={unavailable}
+        >
+          <option value="clouds">{tr('Relief and clouds', 'Relief et nuages')}</option>
+          <option value="terrain">{tr('Relief', 'Relief')}</option>
+          <option value="political">{tr('Political map', 'Carte politique')}</option>
+        </select>
+      {/if}
       {#if atlas.outer}<button disabled={!viewer} on:click={() => viewer?.home(1)}
           >{tr('World', 'Monde')}</button
         >{/if}
@@ -136,6 +158,20 @@
       </div>
     </aside>
   </div>
+  {#if unavailable}<p role="status">
+      {tr(
+        'Terrain unavailable. Political map active.',
+        'Relief indisponible. Carte politique active.',
+      )}
+    </p>{/if}
+  {#if viewer && layer !== 'political' && atlas.patches.length}
+    <p class="note">
+      {tr(
+        'Simulated landscape. Mountains, rivers, vegetation and weather are illustrative.',
+        'Paysage simulé. Montagnes, rivières, végétation et météo sont imaginées.',
+      )}
+    </p>
+  {/if}
   <p class="note">
     {tr(
       'Hypothetical reconstruction. Coastlines, scale and planetary shape are uncertain. Drag to rotate, scroll or pinch to zoom.',
@@ -235,6 +271,7 @@
     gap: 4px;
   }
   button,
+  select,
   input {
     font: inherit;
     font-size: 14px;
@@ -244,6 +281,20 @@
     border-radius: 9px;
     min-height: 42px;
     padding: 8px 13px;
+  }
+  select {
+    appearance: none;
+    color-scheme: dark;
+    cursor: pointer;
+    padding-right: 32px;
+    background-image:
+      linear-gradient(45deg, transparent 50%, #e2c979 50%),
+      linear-gradient(135deg, #e2c979 50%, transparent 50%);
+    background-position:
+      right 17px center,
+      right 12px center;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
   }
   button {
     cursor: pointer;

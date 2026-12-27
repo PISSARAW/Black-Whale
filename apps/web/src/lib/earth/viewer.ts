@@ -1,3 +1,4 @@
+import { nature, type LayerMode } from './nature/client'
 import { camera, grid, radius } from './sphere'
 import { controls, normalize } from './input'
 import { flight } from './motion'
@@ -48,7 +49,7 @@ function shade(ctx: CanvasRenderingContext2D, size: Size, r: number) {
   ctx.fillStyle = g
   ctx.fillRect(0, 0, size.width, size.height)
 }
-type Events = { pick: (p: Pin | null) => void; state: (p: Pose) => void }
+type Events = { unavailable: () => void; pick: (p: Pin | null) => void; state: (p: Pose) => void }
 export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   if (
     typeof Path2D === 'undefined' ||
@@ -66,6 +67,25 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     targets: { path: Path2D; pin: Pin }[] = []
   const visible = zones(atlas)
   let raf = 0
+  const world = nature(
+    atlas,
+    () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(paint)
+    },
+    events.unavailable,
+  )
+  function paintRegion(path: Path2D, patch: Atlas['patches'][number]) {
+    const active = chosen?.id === patch.id && patch.band !== 'ocean'
+    if (!world.image || active) {
+      ctx.fillStyle = active ? (world.image ? '#ffcd6044' : '#b99654') : palette[patch.band]
+      ctx.fill(path)
+    }
+    const border = ['nation', 'member'].includes(patch.band)
+    ctx.strokeStyle = border ? '#ead6a4bb' : world.image ? '#b3e1d04d' : '#93c4b1'
+    ctx.lineWidth = active ? 1.6 : 0.85
+    ctx.stroke(path)
+  }
   function drawZones(r: number, project: ReturnType<typeof camera>) {
     targets = []
     for (const patch of visible(pose, size, project)) {
@@ -73,12 +93,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       if (!path) continue
       const pin = atlas.pins.find((p) => p.id === patch.id)
       if (pin && patch.band !== 'ocean') targets.push({ path, pin })
-      ctx.fillStyle =
-        chosen?.id === patch.id && patch.band !== 'ocean' ? '#b99654' : palette[patch.band]
-      ctx.fill(path)
-      ctx.strokeStyle = patch.band === 'nation' ? '#d4c28a' : '#93c4b1'
-      ctx.lineWidth = 0.85
-      ctx.stroke(path)
+      paintRegion(path, patch)
     }
   }
   function paint() {
@@ -87,6 +102,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     ctx.clearRect(0, 0, size.width, size.height)
     ctx.save()
     sea(ctx, size, { pose, outer: atlas.outer, r })
+    if (world.image) ctx.drawImage(world.image, 0, 0, size.width, size.height)
     drawZones(r, project)
     grid(ctx, project)
     if (!pose.flat) shade(ctx, size, r)
@@ -103,6 +119,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   }
   function update(p: Pose) {
     pose = p
+    world.view(p, size)
     events.state(p)
     cancelAnimationFrame(raf)
     raf = requestAnimationFrame(paint)
@@ -144,6 +161,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   })
   resize()
   return {
+    layers: (mode: LayerMode) => world.mode(mode),
     choose,
     home,
     zoom: (k: number) => motion.start(pose, { ...pose, zoom: pose.zoom * k }),
@@ -152,6 +170,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       update(normalize({ ...pose, flat: !pose.flat }))
     },
     destroy() {
+      world.destroy()
       off()
       observer.disconnect()
       motion.stop()

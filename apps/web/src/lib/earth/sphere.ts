@@ -1,11 +1,7 @@
 import { Vector3 } from 'three'
 import type { Pose, Size, XY } from './types'
-// The lake drawing spans a window on a unit sphere, never a full planet.
-export const span = 2.6,
-  vertical = 1.56
-export function radius(size: Size, pose: Pose) {
-  return Math.min(size.width, size.height) * 0.45 * pose.zoom
-}
+import { span, vertical, radius } from './projection-scale'
+export { span, vertical, radius }
 export function camera(size: Size, pose: Pose) {
   const r = radius(size, pose)
   const cos = Math.cos((0.5 - pose.y) * vertical)

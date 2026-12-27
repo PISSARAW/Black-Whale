@@ -113,7 +113,7 @@
     Object.assign(v, { x, z, yaw, walked: 0 })
     height = space.floor(v)
     look = stop.look
-    if (city.s.seed === 61) cabin = stop.label[fr ? 1 : 0]
+    if ([61, 63, 64, 65, 131].includes(city.s.seed)) cabin = stop.label[fr ? 1 : 0]
     index = (index + 1) % stops.length
   }
   function deckKey(key: string) {
@@ -323,7 +323,7 @@
           ? fr
             ? 'Intérieur'
             : 'Indoors'
-          : city.s.seed >= 14 && city.s.seed <= 43
+          : (city.s.seed >= 14 && city.s.seed <= 43) || [63, 64].includes(city.s.seed)
             ? fr
               ? 'Au sol'
               : 'On foot'

@@ -6,7 +6,7 @@ it.each([
   [60, 'meteor-city/quartier'],
   [61, 'meteor-city/abords'],
   [62, 'meteor-city/decharge'],
-  [63, 'tome-0/village'],
+  [63, 'tome-0/lukso'],
   [64, 'tome-0/village'],
   [65, 'tome-0/nancha'],
   [131, 'tome-0/study'],

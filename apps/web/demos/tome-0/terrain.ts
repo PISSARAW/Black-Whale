@@ -4,6 +4,12 @@ import { addTree, grassTuft } from '../sarasa/meteor-city/searchForest'
 
 export const bend = (z: number) => 0.88 * Math.sin(z * 0.54) + 0.35 * Math.sin(z * 1.04)
 const path = (z: number) => 0.45 * Math.sin(z * 0.63) + 0.25
+export function trailHeight(x: number, z: number) {
+  return (
+    T.MathUtils.smoothstep(Math.hypot(x, z), 8, 17) *
+    (0.85 + 0.65 * Math.sin(x * 0.52 + z * 0.28) + 0.28 * Math.sin(z * 1.17))
+  )
+}
 export function terrain(p: T.Object3D, water: boolean) {
   let seed = 8144
   const rand = () => {
@@ -11,12 +17,10 @@ export function terrain(p: T.Object3D, water: boolean) {
     return seed / 4294967296
   }
   const distance = (x: number, z: number) => Math.abs(x - (water ? bend(z) : path(z)))
-  const height = (x: number, z: number) => {
-    const d = distance(x, z)
-    if (water && d < 2.1) return -0.43 * (1 - T.MathUtils.smoothstep(d, 1.51, 2.1))
-    const edge = T.MathUtils.smoothstep(Math.hypot(x, z), 8, 17)
-    return edge * (0.85 + 0.65 * Math.sin(x * 0.52 + z * 0.28) + 0.28 * Math.sin(z * 1.17))
-  }
+  const height = (x: number, z: number) =>
+    water && distance(x, z) < 2.1
+      ? -0.43 * (1 - T.MathUtils.smoothstep(distance(x, z), 1.51, 2.1))
+      : trailHeight(x, z)
   const ground = new T.PlaneGeometry(60, 60, 280, 280).rotateX(-Math.PI / 2)
   const pos = ground.getAttribute('position'),
     colors = []
@@ -119,9 +123,7 @@ export function terrain(p: T.Object3D, water: boolean) {
 // Extend the visible trail beyond the clearing for the departure cameras.
 export function departureGrove(p: T.Object3D) {
   const b = new BanquetDetailBuilder(T)
-  const height = (x: number, z: number) =>
-    T.MathUtils.smoothstep(Math.hypot(x, z), 8, 17) *
-    (0.85 + 0.65 * Math.sin(x * 0.52 + z * 0.28) + 0.28 * Math.sin(z * 1.17))
+  const height = trailHeight
   for (let i = 0; i < 36; i++) {
     const z = 8.5 + Math.floor(i / 2) * 1.13
     const x = (i % 2 ? 1 : -1) * (3.45 + 1.23 * Math.sin(i * 9.7) + 0.75 * Math.cos(2.6 * i))

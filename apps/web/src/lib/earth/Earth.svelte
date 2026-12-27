@@ -440,7 +440,7 @@
           {#if record.kind === 'city' || record.id === 'he-063'}<button
               on:click={() => record && enter(record)}
               >{record.id === 'he-063'
-                ? tr('Enter Kurta village', 'Entrer au village des Kurta')
+                ? tr('Explore Lukso forest', 'Explorer la forêt de Lukso')
                 : tr('Explore simulated city', 'Explorer la ville simulée')} ↗</button
             >{:else}<button on:click={descend}
               >{tr('Descend to ground', 'Descendre au sol')} ↗</button

@@ -155,7 +155,7 @@ export function indoor(id: number, key: string, v: { x: number; z: number }) {
   }
 
   if ([60, 61, 62].includes(id) && !key) return v.x > 150 || withinRoom(5, -52, -36.73)
-  if ([77, 81].includes(id)) return v.x > 150
+  if ([65, 77, 81].includes(id)) return v.x > 150
   if ([106, 107].includes(id)) return withinRoom(33, -2, 18)
   if ([90, 130].includes(id)) return v.z > 3 && Math.abs(v.x) < 10
   if ([51, 52].includes(id)) return withinRoom(14, 3, 34)

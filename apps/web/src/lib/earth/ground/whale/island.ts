@@ -76,6 +76,8 @@ export function whaleIsland(scene: T.Scene, id: number): Original {
       sky.position.copy(camera.position)
       const dark = v.darkness ?? Number(!!v.night),
         wet = v.mist ?? Number(v.rain)
+      sun.shadow.intensity = 0.86 - 0.45 * wet
+      sun.shadow.radius = 2 + 2.4 * wet
       sky.material.uniforms.night!.value = dark
       sky.material.uniforms.mist!.value = wet
       for (const m of [sea, lake])

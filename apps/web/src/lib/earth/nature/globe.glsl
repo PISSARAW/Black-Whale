@@ -1,5 +1,7 @@
 #version 300 es
 precision highp float;
+uniform sampler2D detailMap;
+uniform vec3 detailBox;
 uniform sampler2D innerMap;
 uniform sampler2D outerMap;
 uniform sampler2D innerCloud;
@@ -93,6 +95,26 @@ vec3 surface(vec2 p, bool local, float density) {
   }
   return rgb;
 }
+// Shared, georeferenced relief. Blend the outermost tile back into the
+// resident base, so the camera never encounters an unloaded edge.
+vec3 refine(vec3 base,vec2 p){
+  vec2 uv=(p*detailBox.z-detailBox.xy)/3.;
+  float fade=smoothstep(.002,.15,edge(uv))*smoothstep(4.,8.,zoom);
+  if(fade<.001) return base;
+  vec4 t=texture(detailMap,uv);
+  vec2 texel=1./vec2(textureSize(detailMap,0));
+  vec2 sun=texel*vec2(.8,.6);
+  float slope=texture(detailMap,uv+sun).r-texture(detailMap,uv-sun).r;
+  float foam=1.-smoothstep(.06,.32,abs(t.g-.55));
+  float river=smoothstep(.38,.93,t.b)*(1.-t.g);
+  float shelf=smoothstep(.28,.65,t.g)*(1.-smoothstep(.65,.97,t.g));
+  vec3 bank=mix(vec3(.25,.36,.19),vec3(.11,.35,.41),river);
+  vec3 land=base*(1.+clamp(slope*1.35,-.24,.25)+.27*(t.a-.5));
+  land=mix(land,bank,.72*smoothstep(.14,.73,t.b));
+  vec3 water=mix(base,vec3(.10,.52,.56),.52*shelf);
+  water+=vec3(.37,.40,.34)*foam*(.8+.2*sin(clockTime*1.2+t.a*27.));
+  return mix(base,mix(land,water,t.g),fade);
+}
 void main() {
   vec2 uv=(gl_FragCoord.xy-size*.5)/r;
   if(!flatMap && dot(uv,uv)>1.) discard;
@@ -105,6 +127,7 @@ void main() {
   vec3 rgb=vec3(0.);
   if(weight<1.) rgb=surface(p,false,density);
   if(weight>0.) rgb=mix(rgb,surface(q,true,density*box.z),weight);
+  rgb=refine(rgb,p);
   float alpha=smoothstep(0.,nested?.084:.036,margin);
   pixel=vec4(rgb*alpha,alpha);
 }

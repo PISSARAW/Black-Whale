@@ -1,3 +1,4 @@
+import { waterLight } from '../atmosphere'
 import * as T from 'three'
 import { type SetPiece, hash, tree, wood, cream, iron, tau } from '../exam/kit'
 
@@ -5,8 +6,8 @@ import { type SetPiece, hash, tree, wood, cream, iron, tau } from '../exam/kit'
 export function water(p: SetPiece, y: number, marsh = false) {
   const mat = new T.ShaderMaterial({
     uniforms: {
+      earthTime: { value: 0 },
       light: { value: 1 },
-      time: { value: 0 },
       tint: { value: new T.Color(marsh ? 0x647447 : 0x14798c) },
     },
     vertexShader: `
@@ -16,7 +17,8 @@ export function water(p: SetPiece, y: number, marsh = false) {
    gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
  }`,
     fragmentShader: `
- uniform float light,time;
+ uniform float light,earthTime;
+ ${waterLight}
  uniform vec3 tint;
  varying vec3 pos;
  float hash(vec2 p){return fract(sin(dot(p,vec2(17.37,49.12)))*43247.32);}
@@ -25,11 +27,13 @@ export function water(p: SetPiece, y: number, marsh = false) {
    return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);
  }
  void main(){
+   float time=earthTime;
    vec2 uv=pos.xz*vec2(.55,2.1);
    float d=distance(pos,cameraPosition);
    float w=noise(uv+time*.42)*.5+noise(uv*2.7-time*.65)*.3+noise(uv*.15+time*.1)*.2;
    vec3 col=pow(tint,vec3(.4545))*(.73+.54*w);
    col+=vec3(.52,.63,.66)*smoothstep(.72,.85,w)*(1.-smoothstep(15.,120.,d));
+   col=waterLight(col,pos,time,.062);
    col=mix(col,vec3(.76,.88,.94),smoothstep(25.,700.,d));
    gl_FragColor=vec4(col*light,1.);
  }`,

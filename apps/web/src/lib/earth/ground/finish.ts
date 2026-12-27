@@ -1,4 +1,7 @@
+import { photographs, photoUniforms, photoFinish } from './photos'
 import {
+  Scene,
+  ShaderMaterial,
   Material,
   Mesh,
   MeshLambertMaterial,
@@ -6,6 +9,9 @@ import {
   MeshPhongMaterial,
   type Object3D,
 } from 'three'
+import { streetBlocks } from './street/blocks'
+import { glazing, pavement, streetUniforms } from './street/surfaces'
+import { isCity } from './neighborhood/profiles'
 import type { Eye } from './render'
 
 // Preserve authored maps, cut planes, animations and material hooks. Detail
@@ -52,7 +58,8 @@ const grain = `
                    mix(heNoise(a+d.yxx),heNoise(a+1.),f.x),f.y),f.z);
   }
 `
-const finish = `
+function finish(city: boolean, photos: boolean) {
+  return `
   float heBump=0.;
   float hePolish=0.;
   vec3 heDelta=cameraPosition-hePosition;
@@ -69,7 +76,7 @@ const finish = `
     float grit=heStone(vec3(uv*1.6,heSeed))-.5;
     float fade=1.-smoothstep(.14,.55,hePixel);
     float wear=.26*stain+.19*grit*fade;
-    if(diffuseColor.r>.23){
+    if(diffuseColor.r>.23 ${city ? '&& hePosition.y>.45' : ''}){
       vec2 tile=uv/1.65;
       vec2 seam=abs(fract(tile)-.5);
       float joint=1.-smoothstep(.004,.012+hePixel,(.5-max(seam.x,seam.y))*1.65);
@@ -91,10 +98,11 @@ const finish = `
     float heShade=1.+(heSurface-.5)*.24+heSpeck*.23-heWet*.18;
     bool heWall=heKind==1. && heDimensions.y>2.3 && max(heDimensions.x,heDimensions.z)>2.4;
     bool heGlass=diffuseColor.b>diffuseColor.r*1.35 && diffuseColor.g>diffuseColor.r*1.1;
+    ${city ? 'if(heKind==1.) heGlass=heGlass && min(heDimensions.x,heDimensions.z)<.34 && heDimensions.y>.42;' : ''}
     if(heKind==2.){
       float heLeaf=heStone(hePosition*8.+heSeed);
       float fringe=heStone(hePosition*2.35+heSeed);
-      if(heDimensions.y>.4 && heLeaf+.53*fringe<heFade*(.32+.28*heGrazing)) discard;
+      if(heDimensions.y>.4 && heLeaf+.53*fringe<heFade*(${city ? '.46+.40*heGrazing' : '.32+.28*heGrazing'})) discard;
       heShade*=.64+.62*fringe;
       heBump+=.009*heLeaf*heFade;
       heShade*=.7+.58*heLeaf+.23*(heSurface-.5);
@@ -102,7 +110,7 @@ const finish = `
     }else if(heKind==3. && diffuseColor.r>diffuseColor.g*1.26){
       float heBark=heStone(hePosition*vec3(17.,1.4,17.)+heSurface);
       heShade*=.68+.62*heBark;
-    }else if(heKind==1. && heGlass && abs(heN.y)<.04){
+    }else if((heKind==1. ${city ? '|| heKind==0.' : ''}) && heGlass && abs(heN.y)<.04){
       float pane=abs(fract(dot(hePosition.xz,vec2(-heN.z,heN.x))/(1.15+heLot))-.5);
       float frame=smoothstep(.462,.491,pane)*(1.-smoothstep(.02,.085,hePixel));
       heShade*=1.-.61*frame;
@@ -111,6 +119,7 @@ const finish = `
       vec3 reflected=reflect(-heView,heN);
       float heSky=smoothstep(-.23,.51,reflected.y);
       vec3 heReflect=mix(vec3(.026,.043,.053),vec3(.31,.52,.67),heSky);
+      ${city ? glazing : ''}
       diffuseColor.rgb=mix(diffuseColor.rgb,heReflect,.28+.56*heGrazing);
     }else if(heWall && abs(heN.y)<.04 && hePixel<.09){
       float heSide=dot(hePosition.xz,vec2(-heN.z,heN.x));
@@ -126,10 +135,13 @@ const finish = `
       heBump-=.008*heGap*heFade;
       heShade+=((heTile-.5)*.084-.23*heGap)*(1.-smoothstep(.012,.09,hePixel));
     }
+    ${photos ? photoFinish : ''}
+    ${city ? pavement : ''}
     diffuseColor.rgb*=mix(1.,heShade,heFade);
     diffuseColor.rgb+=vec3(.48,.66,.85)*heFade*heGrazing*(.024+.24*heWet);
   }
 `
+}
 // Perturb the physical lighting normal with the same height field as the albedo.
 // Derivatives are evaluated outside per-surface branches.
 const relief = `
@@ -143,6 +155,7 @@ const relief = `
 function shapeCode(shape: string) {
   if (shape === 'box') return 1
   if (shape === 'leaf') return 2
+  if (shape === 'round') return 5
   if (shape === 'grass') return 4
   return shape === 'pole' || shape === 'cone' ? 3 : 0
 }
@@ -156,19 +169,36 @@ function eligible(mat: Material) {
   )
 }
 export function finishes(root: Object3D, seed: number) {
+  const blocks = root instanceof Scene && isCity(seed) ? streetBlocks(root) : undefined
+  const night = { value: 0 }
+  const photos = root instanceof Scene ? photographs(!!blocks) : undefined
+  const detail = finish(!!blocks, !!photos)
   const clock = { value: 0 },
     wet = { value: 0 },
     place = { value: (seed % 97) * 0.37 }
   const restore = new Map<Material, () => void>()
   function attach(mat: Material) {
+    if (mat instanceof ShaderMaterial && mat.userData.earthFacade && photos) {
+      Object.assign(mat.uniforms, photos.uniforms, {
+        heStreet: { value: !!blocks },
+        heBlocks: { value: blocks ?? null },
+      })
+      return
+    }
     if (restore.has(mat) || !eligible(mat)) return
     const hook = mat.onBeforeCompile,
       key = mat.customProgramCacheKey
     const signature = key.call(mat)
-    mat.customProgramCacheKey = () => signature + '-earth-surface-v2'
+    mat.customProgramCacheKey = () =>
+      signature + (photos ? '-photos' : '') + (blocks ? '-earth-street-v1' : '-earth-surface-v2')
     mat.onBeforeCompile = function (shader, renderer) {
       hook.call(this, shader, renderer)
       if (!shader.vertexShader.includes('#include <project_vertex>')) return
+      if (blocks) {
+        shader.uniforms.heBlocks = { value: blocks }
+        shader.uniforms.heNight = night
+      }
+      if (photos) Object.assign(shader.uniforms, photos.uniforms)
       shader.uniforms.heClock = clock
       shader.uniforms.heDamp = wet
       shader.uniforms.heSeed = place
@@ -182,9 +212,11 @@ export function finishes(root: Object3D, seed: number) {
       shader.fragmentShader =
         'varying float heLot; varying vec3 hePosition,heDimensions; uniform float heDamp,heSeed,heKind;\n' +
         grain +
+        (photos ? photoUniforms : '') +
+        (blocks ? streetUniforms : '') +
         shader.fragmentShader.replace(
           '#include <color_fragment>',
-          '#include <color_fragment>\n' + finish,
+          '#include <color_fragment>\n' + detail,
         )
       if (mat instanceof MeshStandardMaterial) {
         shader.fragmentShader = shader.fragmentShader.replace(
@@ -207,10 +239,14 @@ export function finishes(root: Object3D, seed: number) {
   })
   return {
     frame(v: Eye, inside: boolean) {
+      if ((v.level ?? 100) >= 40) photos?.request()
+      night.value = v.darkness ?? Number(!!v.night)
       clock.value = inside ? 0 : (v.seconds ?? 0)
       wet.value = inside ? 0 : (v.mist ?? Number(v.rain))
     },
     dispose() {
+      photos?.dispose()
+      blocks?.dispose()
       restore.forEach((fn) => fn())
       restore.clear()
     },

@@ -1,3 +1,4 @@
+import { extent, type Mosaic } from './tiles'
 import fragment from './globe.glsl?raw'
 import type { Layers } from './landscape'
 import type { Pose, Size } from '../types'
@@ -65,8 +66,21 @@ export function gpu(world: Layers) {
   const { start, end } = world.box ?? { start: [0, 0], end: [1, 1] }
   gl.uniform4f(uniform('box'), start[0], start[1], end[0] - start[0], end[1] - start[1])
   gl.uniform1i(uniform('nested'), Number(!!world.outer))
+  const detail = gl.createTexture()!
+  gl.activeTexture(gl.TEXTURE0 + textures.length)
+  gl.uniform1i(uniform('detailMap'), textures.length)
+  textures.push(detail)
+  gl.bindTexture(gl.TEXTURE_2D, detail)
+  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, extent, extent)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  for (const axis of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T])
+    gl.texParameteri(gl.TEXTURE_2D, axis, gl.CLAMP_TO_EDGE)
   let previous = 0
   return {
+    detail({ pixels, at }: Mosaic) {
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, extent, extent, gl.RGBA, gl.UNSIGNED_BYTE, pixels)
+      gl.uniform3f(uniform('detailBox'), at.x, at.y, at.n)
+    },
     draw(p: Pose, size: Size, options: { cloud: boolean; time: number }) {
       if (gl.isContextLost()) return
       const now = performance.now()

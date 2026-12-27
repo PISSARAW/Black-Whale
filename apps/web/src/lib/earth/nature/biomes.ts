@@ -37,7 +37,16 @@ function landColor(s: Surface, i: number) {
   const kind = s.c.kind[i]!
   if (kind === shore.beach) return colors.sand
   if (kind === shore.cliff) return colors.cliff
-  return colors[biome(s.f.elevation[i]!, s.weather.heat[i]!, s.weather.moisture[i]!)]
+  const z = s.f.elevation[i]!,
+    heat = s.weather.heat[i]!,
+    wet = s.weather.moisture[i]!
+  // Integrate a narrow band around climate boundaries instead of a hard
+  // switch from desert to steppe or from bare rock to permanent snow.
+  const centre = colors[biome(z, heat, wet)]
+  const low = colors[biome(z - 0.025, heat + 0.022, wet - 0.036)]
+  const high = colors[biome(z + 0.025, heat - 0.022, wet + 0.036)]
+  if (low === high && high === centre) return centre
+  return centre.map((value, k) => 0.5 * value + 0.25 * (low[k]! + high[k]!))
 }
 function light(f: Field, i: number) {
   const z = f.elevation,

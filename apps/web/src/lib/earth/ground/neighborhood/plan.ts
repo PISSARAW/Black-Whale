@@ -1,3 +1,4 @@
+import { furniture } from './streetscape'
 import { hash } from '../../nature/field'
 import { District } from '../york/city'
 import { building } from './architecture'
@@ -6,6 +7,7 @@ import type { Profile } from './profiles'
 function park(p: District, at: [number, number], c: Profile) {
   const [x, z] = at
   p.box([x, 0.11, z], [17, 0.18, 16], c.style === 'scrap' ? 0x79614b : 0x688454)
+  if (c.style !== 'scrap') furniture(p, x + 2.6, z + 6.6)
   p.box([x, 0.22, z], [2, 0.06, 16], 0xb9a889)
   for (const side of [-1, 1])
     for (let i = 0; i < 3; i++) {
@@ -32,7 +34,8 @@ function lot(p: District, at: [number, number], c: Profile) {
   const seed = hash(x + c.id * 29, z)
   if (seed < c.parks) return park(p, at, c)
   const w = 10 + hash(x, z + c.id) * 5.8
-  const h = 3.15 * (1 + Math.floor(hash(z, c.id + x) ** 1.4 * c.floors))
+  const density = 1 - 0.6 * Math.max(0, Math.min(1, (Math.hypot(x, z) - 100) / 96))
+  const h = 3.15 * (1 + Math.floor(hash(z, c.id + x) ** 1.4 * c.floors * density))
   p.box([x, 0.03, z], [18, 0.14, 17], 0xada597)
   building(p, { x, z, w, h, seed: hash(x - c.id, z * 3) }, c)
   if (seed > 0.78) {

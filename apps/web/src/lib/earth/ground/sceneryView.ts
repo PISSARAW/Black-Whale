@@ -47,6 +47,8 @@ export function sceneryView(scene: T.Scene, p: SetPiece, options: View): Origina
       }
       const dark = v.darkness ?? Number(!!v.night),
         wet = v.mist ?? Number(v.rain)
+      sun.shadow.intensity = 0.84 - 0.48 * wet
+      sun.shadow.radius = 2.25 + 2.2 * wet
       for (const o of atmosphere)
         o.material.uniforms.light!.value = (1 - 0.22 * wet) * (1 - dark) + 0.28 * dark
       sky.position.copy(camera.position)
@@ -87,7 +89,8 @@ function shadows(root: T.Group, sun: T.DirectionalLight) {
   })
   sun.shadow.camera.updateProjectionMatrix()
   sun.shadow.mapSize.set(2048, 2048)
-  sun.shadow.normalBias = 0.06
+  sun.shadow.radius = 2.25
+  sun.shadow.normalBias = 0.045
   sun.shadow.bias = -0.0002
   root.traverse((o) => {
     if (o instanceof T.InstancedMesh) {

@@ -1,3 +1,4 @@
+import { bays, furniture } from '../neighborhood/streetscape'
 import { hash } from '../../nature/field'
 import type { District } from './city'
 
@@ -76,11 +77,16 @@ function lot(p: District, x: number, z: number) {
   p.box([x, 0.04, z], [28, 0.08, 32], 0xaaa79e)
   for (const side of [-1, 1]) {
     const v = z + side * 7.7
-    const h = 9 + Math.floor(hash(x, v) ** 2 * 22) * 3.15
+    const density = 1 - 0.72 * Math.max(0, Math.min(1, (Math.hypot(x, v) - 120) / 210))
+    const h = 9 + Math.floor(hash(x, v) ** 2 * 22 * density) * 3.15
     const width = 17 + hash(v, x) * 9
     const tint = stone[Math.floor(hash(x + 3, v) * stone.length)]!
     p.high([x, h / 2, v], [width, h, 14.4], tint)
-    if (Math.abs(x) < 100 && Math.abs(v) < 120) roof(p, [x, h, v], width)
+    if (Math.abs(x) < 100 && Math.abs(v) < 120) {
+      roof(p, [x, h, v], width)
+      if (side * v < 0) bays(p, { x, z: v, h, w: width, seed: hash(x, v + 17) }, tint)
+      if (Math.abs(x) > 50 && side > 0) furniture(p, x + 3, z + 15.52)
+    }
   }
 }
 

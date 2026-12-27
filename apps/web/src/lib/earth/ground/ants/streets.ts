@@ -1,3 +1,4 @@
+import { kerbs, storefront } from '../street/fixtures'
 import { fixtures } from '../neighborhood/fixtures'
 import { type SetPiece, hash, hills, iron, cream, wood, glass, tree, tiles, tau } from '../exam/kit'
 
@@ -9,6 +10,7 @@ export function avenue(p: SetPiece, seed: number, accent: number) {
   tiles(p, [44, 48], sandy ? 0xcbae85 : 0xbab5a8)
   p.limit = (x, z) => Math.abs(x) < 10 && Math.abs(z) < 40
   if (![144, 139].includes(seed)) {
+    kerbs(p, 5.5, 0.028)
     p.box([0, 0.015, 0], [11, 0.025, 110], sandy ? 0xb09173 : 0x62676c)
     for (let i = -9; i <= 9; i++) p.box([0, 0.034, i * 5], [0.12, 0.015, 2.4], cream)
   }
@@ -37,6 +39,7 @@ function facade(
   [s, i]: [number, number],
   { seed, accent }: { seed: number; accent: number },
 ) {
+  storefront(p, [s, i * 8.6], accent)
   const east = seed >= 143
   const x = s * 14,
     z = i * 8.6,
@@ -77,6 +80,7 @@ export function clock(p: SetPiece, y: number, z: number) {
   p.beam([0, y, z - 0.23], [-0.41, y + 0.88, z - 0.23], 0.046, iron)
 }
 export function bus(p: SetPiece, x: number, c: number) {
+  coachwork(p, x)
   p.block(x, 2, 1.69, 4.85)
   p.box([x, 1.85, 2], [2.98, 2.7, 9], cream)
   p.box([x, 1.03, 2], [3, 0.9, 9.12], c)
@@ -103,4 +107,22 @@ function skyline(p: SetPiece, seed: number) {
       for (let y = 2; y < h - 1; y += 3)
         for (const u of [-2.6, 0, 2.6]) p.box([x + u, y, z - s * 4.35], [1.67, 1.68, 0.17], glass)
     }
+}
+
+function coachwork(p: SetPiece, x: number) {
+  const rubber = 0x23292c
+  p.box([x, 2.26, -2.576], [0.048, 1.38, 0.032], rubber)
+  p.box([x, 0.53, -2.61], [3.02, 0.17, 0.22], rubber)
+  p.box([x, 0.56, -2.73], [0.55, 0.14, 0.026], 0xd4c29a)
+  p.box([x, 3.04, -2.56], [2.67, 0.26, 0.12], rubber)
+  p.box([x, 3.25, 1.8], [1.84, 0.26, 3.8], 0xb8b5a8)
+  for (let i = 0; i < 6; i++) p.box([x, 0.81 + i * 0.077, -2.575], [1.19, 0.042, 0.038], rubber)
+  for (const s of [-1, 1]) {
+    p.box([x + s * 1.29, 1.02, -2.651], [0.13, 0.22, 0.036], 0xbc5417)
+    p.box([x + s * 1.59, 2.83, -2.56], [0.46, 0.06, 0.12], rubber)
+    p.box([x + s * 1.78, 2.55, -2.56], [0.21, 0.56, 0.14], rubber)
+    p.box([x + s * 0.61, 1.8, -2.59], [0.98, 0.039, 0.037], rubber, [0, 0, 0.14])
+    p.box([x + s * 1.511, 1.4, 2], [0.044, 0.067, 9.04], cream)
+    p.box([x + s * 1.516, 1.69, 2], [0.041, 0.082, 9], rubber)
+  }
 }

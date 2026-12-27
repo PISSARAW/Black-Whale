@@ -1,3 +1,4 @@
+import { waterLight } from '../atmosphere'
 import * as T from 'three'
 import { hash, mix, noise } from '../../nature/field'
 import { smooth } from '../../urban/approach'
@@ -89,7 +90,7 @@ export function surface() {
 export function water(lake: boolean) {
   const g = new T.PlaneGeometry(lake ? 29 : 3000, lake ? 24 : 3000).rotateX(-Math.PI / 2)
   const m = new T.ShaderMaterial({
-    uniforms: { lake: { value: lake }, light: { value: 1 } },
+    uniforms: { earthTime: { value: 0 }, lake: { value: lake }, light: { value: 1 } },
     vertexShader: `
  varying vec3 p;
  void main(){p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}
@@ -97,14 +98,16 @@ export function water(lake: boolean) {
     fragmentShader: `
  varying vec3 p;
  uniform bool lake;
- uniform float light;
+ uniform float light,earthTime;
+ ${waterLight}
  void main(){
- vec2 q=p.xz;
+ vec2 q=p.xz+vec2(.12,-.17)*earthTime*(lake?.26:1.);
  float d=distance(cameraPosition,p);
  float waves=sin(q.y*13.+sin(q.x*4.+q.y)*1.4)+sin(q.x*1.6+q.y*18.)+sin(q.y*29.-q.x*.65);
  float v=.5+.13*sin(q.x*.38+q.y*.77+sin(q.y*.7))+.13*sin(q.y*2.+q.x*.5+sin(q.x*.71+q.y*.4));
  vec3 c=lake?mix(vec3(.09,.32,.28),vec3(.39,.66,.53),v):mix(vec3(.035,.38,.62),vec3(.13,.74,.77),v);
  c=mix(c,vec3(.85,.96,1.),smoothstep(2.36,2.89,waves)*(1.-smoothstep(13.,83.,d)));
+ c=waterLight(c,p,earthTime,lake?.025:.087);
  c=mix(c,vec3(.23,.52,.76),smoothstep(55.,220.,d));
  gl_FragColor=vec4(mix(c,vec3(.85,.95,1.),smoothstep(170.,720.,d))*light,1.);
  }`,

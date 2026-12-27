@@ -1,3 +1,5 @@
+import { facadeLight, facadeUniforms } from '../neighborhood/facade'
+import { kerbs } from '../street/fixtures'
 import { blocks, roof } from './blocks'
 import * as T from 'three'
 import { SetPiece, hash, iron, cream, tree } from '../exam/kit'
@@ -29,6 +31,7 @@ export class District extends SetPiece {
       fragmentShader: `
  varying vec3 pos,face,tint; varying vec2 parcel;
  uniform float night;
+ ${facadeUniforms}
  float rand(vec2 p){return fract(sin(dot(p,vec2(23.61,78.233)))*43758.54);}
  void main(){
  float u=abs(face.x)>.5?pos.z:pos.x;
@@ -61,6 +64,7 @@ export class District extends SetPiece {
  float ledge=smoothstep(.84,.89,f.y)*(1.-smoothstep(.89,.94,f.y));
  base*=1.+detail*(ledge*.18-.15*step(.96,f.y));
  base*=.78+.22*smoothstep(0.,19.,pos.y);
+ ${facadeLight}
  vec3 day=mix(base,pane*mix(1.,shade,detail),window);
  vec3 light=mix(vec3(.99,.78,.45),vec3(.58,.88,1.),step(.82,seed));
  vec3 dark=mix(base*.2,light*(.63+.32*seed),window*step(.61,seed));
@@ -82,6 +86,7 @@ export class District extends SetPiece {
  gl_FragColor=vec4(mix(c,mix(vec3(.75,.85,.92),vec3(.08,.14,.23),night),smoothstep(32.,365.,d)*.79),1.);
  }`,
     })
+    mat.userData.earthFacade = true
     const mesh = new T.InstancedMesh(new T.BoxGeometry(), mat, this.blocks.length)
     const tmp = new T.Object3D()
     this.blocks.forEach(({ at, size, color }, i) => {
@@ -135,6 +140,7 @@ function cab(p: District, x: number, z: number) {
   p.block(x, z, 1.35, 2.65)
 }
 function avenue(p: District) {
+  kerbs(p, 7.5, 0.014)
   p.base(0xb7b2aa, 0, 210)
   p.box([0, 0.007, 0], [15, 0.014, 157], 0x49515b)
   for (const i of [-1, 1]) {

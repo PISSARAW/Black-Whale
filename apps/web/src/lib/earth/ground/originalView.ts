@@ -1,9 +1,10 @@
+import { isCity } from './neighborhood/profiles'
 import { align } from './geography'
 import { mappedExterior } from './horizon'
 import { resize } from './resolution'
 import { environment } from './environment'
 import type { LocatedCity } from '../urban/cache'
-import { Color, Fog, Light, PerspectiveCamera, Scene, WebGLRenderer } from 'three'
+import { PCFShadowMap, Color, Fog, Light, PerspectiveCamera, Scene, WebGLRenderer } from 'three'
 import type { SiteBuilder } from './shared'
 import { builder } from './originals'
 import type { Eye } from './render'
@@ -26,6 +27,7 @@ export function originalView(
   }
   const scene = new Scene()
   const model = build(scene, id, options.late)
+  const street = isCity(id) && !model.indoor
   const [x, z, yaw] = model.at
   Object.assign(options.v, { x, z, yaw })
   options.space.accepts = model.accepts
@@ -36,6 +38,7 @@ export function originalView(
   model.nav?.bind(options.v, renderer, camera)
   renderer.localClippingEnabled = true
   if (scene.children.some((o) => o instanceof Light && o.castShadow)) {
+    renderer.shadowMap.type = PCFShadowMap
     renderer.shadowMap.enabled = true
     renderer.shadowMap.autoUpdate = false
     renderer.shadowMap.needsUpdate = true
@@ -88,7 +91,8 @@ export function originalView(
         l.intensity = intensity * (1 - 0.78 * (v.darkness ?? Number(!!v.night)))
       weather(v)
       camera.position.set(v.x, v.height, v.z)
-      camera.rotation.set(-v.pitch, v.yaw + Math.PI, v.roll, 'YXZ')
+      const ground = streetLens(camera, v, street)
+      camera.rotation.set(-v.pitch, v.yaw + Math.PI, v.roll * (1 - 0.68 * ground), 'YXZ')
       model.frame?.(camera, v)
       registerTerrain(v)
       world.frame(renderer, v)
@@ -120,4 +124,14 @@ export function cameraPath(level: number, span: number, avenue = false) {
   if (avenue && span) return avenueFlight(level, span)
   const curve = descentView(level)
   return span ? originalFlight(curve.rise, span) : curve
+}
+
+function streetLens(camera: PerspectiveCamera, v: Eye, street: boolean) {
+  const ground = street && !v.inside ? smooth(78, 100, v.level ?? 100) : 0
+  const zoom = 1 + ground * (camera.aspect < 0.72 ? 0.12 : 0.045)
+  if (camera.zoom !== zoom) {
+    camera.zoom = zoom
+    camera.updateProjectionMatrix()
+  }
+  return ground
 }

@@ -1,3 +1,4 @@
+import { bays } from './streetscape'
 import type { District } from '../york/city'
 import { roof } from '../york/blocks'
 import type { Profile } from './profiles'
@@ -89,7 +90,10 @@ export function building(p: District, b: Lot, c: Profile) {
   const { x, z, h, w, seed } = b
   const wall = seed < 0.52 ? c.wall : seed < 0.72 ? 0xc2b7a5 : 0xb09b83
   p.high([x, h / 2, z], [w, h, 14.4], wall)
-  if (Math.hypot(x, z) < 126) frontage(p, b, c)
+  if (Math.hypot(x, z) < 126) {
+    frontage(p, b, c)
+    bays(p, b, c.accent)
+  }
   if (Math.hypot(x, z) < 152 || seed < 0.32) crown(p, b, c)
   else p.box([x, h + 0.23, z], [w + 0.54, 0.46, 15], c.roof)
 }

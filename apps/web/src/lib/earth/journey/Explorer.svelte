@@ -73,8 +73,8 @@
       trace,
       route: sea ? corridors(atlas)[0] : undefined,
     })
-    if (sea) viewer?.track([0.586, 0.424], 3.7)
-    else if (s.at) viewer?.track(s.at, ['mobius', 'coast'].includes(s.id) ? 1 : 2.5)
+    if (sea) viewer?.flyTo([0.586, 0.424], 3.7)
+    else if (s.at) viewer?.flyTo(s.at, ['mobius', 'coast'].includes(s.id) ? 1 : 2.5)
     else viewer?.home(1)
   }
   function toggle(name: string) {

@@ -1,3 +1,4 @@
+import { terrainPoint } from '../nature/tiles'
 import { profile } from './neighborhood/profiles'
 import {
   BufferGeometry,
@@ -25,11 +26,13 @@ export function foothillMesh(
     colors: number[] = [],
     indices: number[] = []
   const color = new Color(),
-    segments = 120
+    river = new Color(0x267d89),
+    sand = new Color(0xb9ad80),
+    segments = 176
   // The central apron sits below the authored floor. Extra rings cover the
   // entire approach frustum, including wide screens, without an empty annulus.
-  for (let row = 0; row <= 56; row++) {
-    const t = row / 56
+  for (let row = 0; row <= 84; row++) {
+    const t = row / 84
     const r = row === 0 ? 0 : 6 * Math.expm1(t * Math.log1p(14500 / 6))
     for (let i = 0; i < segments; i++) {
       const a = (i / segments) * Math.PI * 2
@@ -37,12 +40,15 @@ export function foothillMesh(
         z = r * Math.sin(a)
       const [u, v] = coordinates(anchor, x - origin[0]!, z - origin[1]!)
       const ground = sample(world, u, v)
-      const ridge = 1 - Math.abs(2 * noise(u * 1100, v * 1100) - 1)
-      const height = (0.04 + ground.height * 0.74 + ridge ** 3 * 0.17) * (1 - ground.water)
+      const detail = terrainPoint(world, u, v)
+      const height = 0.04 * (1 - detail.water) + detail.rise * 0.95
       const edge = radius * (0.91 + 0.23 * noise(u * 713, v * 713))
       const y = -2 + smooth(edge, edge * 2.35, r) * height * 148
       pos.push(x, y, z)
       color.setRGB(ground.r, ground.g, ground.b).convertSRGBToLinear()
+      color.lerp(sand, 0.54 * (1 - smooth(0.03, 0.43, Math.abs(detail.water - 0.4))))
+      color.lerp(river, 0.79 * detail.wet)
+      color.multiplyScalar(0.87 + 0.26 * detail.patch)
       colors.push(color.r, color.g, color.b)
       if (!row) continue
       const b = row * segments + i,

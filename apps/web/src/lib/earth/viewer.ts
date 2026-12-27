@@ -231,7 +231,16 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   })
   resize()
   return {
+    reveal() {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const globe = center(false, 1)
+        const opening = { ...globe, x: 0.28, y: 0.39, zoom: 2.4 }
+        update(opening)
+        motion.start(opening, globe)
+      }
+    },
     measure(enabled: boolean) {
+      motion.stop()
       measuring = enabled
       points = []
       events.distance(null)
@@ -241,6 +250,10 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       layer = value
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(paint)
+    },
+    flyTo([x, y]: XY, zoom: number) {
+      travel.stop()
+      motion.start(pose, { ...pose, x, y, zoom })
     },
     track([x, y]: XY, zoom: number) {
       travel.stop()
@@ -253,7 +266,9 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     zoom: (factor: number) => zoom({ factor }),
     zoomTo(level: number) {
       travel.stop()
-      zoom({ factor: level / pose.zoom })
+      if (chosen && Math.hypot(pose.x - chosen.at[0], pose.y - chosen.at[1]) < 1e-8)
+        motion.start(pose, { ...pose, zoom: level })
+      else zoom({ factor: level / pose.zoom })
     },
     toggle: () => {
       travel.stop()

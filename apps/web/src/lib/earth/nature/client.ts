@@ -1,3 +1,4 @@
+import { address, requests, type Mosaic } from './tiles'
 import { region } from './region'
 import { gpu } from './gpu'
 import { preview } from './preview'
@@ -23,6 +24,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
   let current: HTMLCanvasElement | undefined
   let live: ReturnType<typeof gpu>
   let quick: ReturnType<typeof preview> | undefined
+  const stream = requests((tiles) => worker?.postMessage({ tiles }))
   let fine = false
   let last: { pose: Pose; size: Size } | undefined
   const buffer = document.createElement('canvas')
@@ -83,15 +85,26 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
       live = undefined
     }
     ready = true
+    if (live && last) stream.view(address(last.pose, last.size))
     refresh()
     schedule(0)
   }
-  function receive({ data }: MessageEvent<Frame>) {
+  function receive({ data }: MessageEvent<Frame | { mosaic: Mosaic }>) {
     if (closed) return
+    if ('mosaic' in data) {
+      if (live && stream.receive(data.mosaic.at)) {
+        live.detail(data.mosaic)
+        refresh()
+      }
+      return
+    }
     if (data.ready) {
       prepare(data.ready)
       return
     }
+    paintFrame(data)
+  }
+  function paintFrame(data: Frame) {
     busy = false
     if (token !== data.token) {
       schedule(30)
@@ -158,6 +171,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     view(pose: Pose, size: Size) {
       region(atlas).flat = pose.flat
       last = { pose, size }
+      if (live) stream.view(address(pose, size))
       invalidate()
     },
     mode(value: LayerMode) {

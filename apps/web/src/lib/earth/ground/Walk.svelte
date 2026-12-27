@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { flyby } from './flyby'
   import { returnPoint } from './geography'
   let resume: ReturnType<typeof returnPoint> | undefined
   import { streetFlight } from './neighborhood/profiles'
@@ -35,7 +36,7 @@
   import { orient } from './landmarks'
   import { arrive, descent } from './arrival'
   import { streetscape, contains } from './doors'
-  import { move } from './move'
+  import { move, movementKeys } from './move'
   import { traffic } from './traffic'
   import { landmarks } from './landmarks'
   export let historicSites = false
@@ -114,7 +115,6 @@
   let humid = false
   $: audio?.set(auto ? humid : rain, inside)
   import type { ViewStop } from './originals'
-  import { movementKeys } from './move'
   let stops: ViewStop[] = []
   let index = 1
   function visit(stop: ViewStop) {
@@ -161,6 +161,12 @@
     const offset = northOffset(v.yaw)
     return { rise, lag, pitch, yaw: v.yaw + offset * smooth(110, 510, rise) }
   }
+  function flightView(dt: number, seconds: number, calm: boolean) {
+    const view = position(dt, seconds, calm)
+    return integrated && !calm && !towerFlight && !nav && !room
+      ? flyby(view, approachZoom, zoom - approachZoom)
+      : { ...view, roll: 0, offset: 0 }
+  }
   function step(dt: number, seconds: number, calm: boolean) {
     const old = { ...v }
     if (keys.size) nav?.manual()
@@ -183,21 +189,21 @@
     height = easeWalkingGround(height, space.floor(v), dt)
     inside = extent ? inRing || indoor(city.s.seed, room, v) : homes.some((h) => contains(h.box, v))
     metres = Math.floor(v.walked)
-    const { rise, lag, pitch, yaw } = position(dt, seconds, calm)
+    const { rise, lag, pitch, yaw, roll, offset } = flightView(dt, seconds, calm)
     const weather = localWeather(city, { seconds, dt }, { night, rain, auto })
     humid = weather.rain
     return {
       ...v,
       yaw,
-      x: v.x - Math.sin(yaw) * lag,
-      z: v.z - Math.cos(yaw) * lag,
+      x: v.x - Math.sin(yaw + offset) * lag,
+      z: v.z - Math.cos(yaw + offset) * lag,
       height: 1.65 + height + head.bob.rise + head.breath + rise,
       pitch,
       ...weather,
       seconds: calm ? 0 : weather.seconds,
       level: integrated ? approachZoom : 100,
       inside,
-      roll: head.bob.roll,
+      roll: head.bob.roll + roll,
     }
   }
   function restoreWalk(original: NonNullable<ReturnType<typeof originalView>>) {

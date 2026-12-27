@@ -1,4 +1,4 @@
-import { type Scene, Mesh, ShaderMaterial } from 'three'
+import { type Scene } from 'three'
 import { smooth } from '../../urban/approach'
 import type { Original, ViewStop } from '../originals'
 import { sceneryView } from '../sceneryView'
@@ -68,11 +68,6 @@ export function landscapeView(
   const p = new District()
   build(p)
   p.skyline()
-  const clock = p.root.children.find(
-    (o) => o instanceof Mesh && o.material instanceof ShaderMaterial && o.material.uniforms.time,
-  )
-  const animate =
-    clock instanceof Mesh && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const model = sceneryView(scene, p, {
     source: options.prefix + '/' + name,
     at: [0, z, 0],
@@ -81,7 +76,6 @@ export function landscapeView(
     overcast: options.overcast ?? false,
     onFrame: (v) => {
       p.night.value = v.darkness ?? Number(!!v.night)
-      if (animate) clock.material.uniforms.time.value = v.seconds ?? 0
     },
   })
   if (options.center) centerFlyover(model)

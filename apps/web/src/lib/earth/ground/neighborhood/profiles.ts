@@ -53,3 +53,7 @@ export function streetFlight(id: number) {
   // Greed Island, Meteor City and Nancha move their cameras around their own landmarks.
   return [47, 53, 54].includes(id) || (!!plans[id] && (id < 60 || id > 80))
 }
+
+export function isCity(id: number) {
+  return id === 47 || !!plans[id]
+}

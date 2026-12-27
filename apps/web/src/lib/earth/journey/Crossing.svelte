@@ -46,7 +46,7 @@
   }
   function reset() {
     follow = false
-    viewer.track([0.586, 0.424], 3.7)
+    viewer.flyTo([0.586, 0.424], 3.7)
   }
   function tick(seconds: number, calm: boolean) {
     if (document.hidden) return

@@ -31,7 +31,8 @@ export function sample(layers: Layers, x: number, y: number) {
   const r = a < w - 1 ? 1 : 0,
     d = b < h - 1 ? w : 0
   function channel(k: number) {
-    const read = (n: number) => (k === 4 ? elevation[n]! : rgba[n * 4 + k]! / 255)
+    const read = (n: number) =>
+      k === 5 ? tile.runoff[n]! / 255 : k === 4 ? elevation[n]! : rgba[n * 4 + k]! / 255
     return mix(mix(read(i), read(i + r), a % 1), mix(read(i + d), read(i + d + r), a % 1), b % 1)
   }
   return {
@@ -40,5 +41,6 @@ export function sample(layers: Layers, x: number, y: number) {
     b: channel(2),
     water: channel(3),
     height: unit(channel(4)),
+    runoff: channel(5),
   }
 }

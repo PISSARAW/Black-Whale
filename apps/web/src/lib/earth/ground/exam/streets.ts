@@ -1,7 +1,9 @@
+import { blade } from '../street/fixtures'
 import { fixtures } from '../neighborhood/fixtures'
 import { type SetPiece, wood, cream, red, glass, iron, hash, tiles } from './kit'
 const jade = 0x26695f
 function building(p: SetPiece, [x, z]: [number, number], level: number) {
+  if ((z / 9.5) % 2 !== 0) blade(p, [Math.sign(x) * 10.55, z + 3.65], x > 0 ? jade : red)
   const h = level * 3.4 + 1
   p.block(x, z, 4.6, 4.5)
   p.box([x, h / 2, z], [8.8, h, 8.5], [0xe7ba86, 0xf5dfb9, 0xc88e71, 0xd2ccb4][level % 4]!)

@@ -224,7 +224,7 @@
         else if (target.region >= 0) {
           const focus = atlas.pins.find((p) => p.id === journey.places[target.region]?.focus)
           if (focus) choose(focus)
-        }
+        } else viewer?.reveal()
       })
       .catch(() => {
         if (active) failed = true

@@ -25,6 +25,11 @@ export function originalView(
   canvas.dataset.source = model.source
   const camera = new PerspectiveCamera(65, 1, 0.045, 18000)
   const renderer = new WebGLRenderer({ canvas, context: gl, antialias: true })
+  if (scene.children.some((o) => o instanceof Light && o.castShadow)) {
+    renderer.shadowMap.enabled = true
+    renderer.shadowMap.autoUpdate = false
+    renderer.shadowMap.needsUpdate = true
+  }
   const lights = scene.children
     .filter((l): l is Light => l instanceof Light)
     .map((l) => ({ l, intensity: l.intensity }))

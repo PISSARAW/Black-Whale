@@ -21,6 +21,8 @@
   export let target: number
   export let fr: boolean
   export let back: () => void
+  const arena = [44, 45, 46].includes(city.s.seed)
+  const island = city.s.seed >= 14 && city.s.seed <= 18
   const inRing = room === 'ring' || (!room && city.s.seed === 45)
   let look = 0
   const homes = local(city),
@@ -102,6 +104,7 @@
     let view: ReturnType<typeof renderStreet>
     try {
       const original = site && originalView(canvas, city.s.seed, { late: false, v, space, site })
+      if (original) height = space.floor(v)
       look = original?.look ?? 0
       view = original ?? renderStreet(canvas, district(city, homes))
     } catch {
@@ -140,12 +143,24 @@
 />
 <div class="street">
   <canvas bind:this={canvas} aria-label={fr ? 'Marche en ville' : 'Street walk'}></canvas>
-  <small>{inside ? (fr ? 'Intérieur' : 'Indoors') : fr ? 'Rue' : 'Street'} · {metres} m</small>
+  <small
+    >{inside
+      ? fr
+        ? 'Intérieur'
+        : 'Indoors'
+      : island
+        ? fr
+          ? 'Au sol'
+          : 'On foot'
+        : fr
+          ? 'Rue'
+          : 'Street'} · {metres} m</small
+  >
 </div>
 {#if failed}<p>{fr ? 'Rendu indisponible' : 'Rendering unavailable'}</p>{/if}
 <footer>
   <button on:click={back}>{fr ? 'Plan urbain' : 'City plan'}</button>
-  {#if site}
+  {#if site && arena}
     <button on:click={() => switchArena(inRing ? 'outside' : 'ring')}>
       {inRing ? (fr ? 'Voir la tour' : 'View tower') : fr ? 'Entrer dans l’arène' : 'Enter arena'}
     </button>

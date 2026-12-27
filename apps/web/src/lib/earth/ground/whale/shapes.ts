@@ -1,0 +1,63 @@
+import * as T from 'three'
+export type XYZ = [number, number, number]
+type Item = { pos: XYZ; size: XYZ; color: number; rotation: XYZ | T.Quaternion }
+export class Scenery {
+  parts = {
+    box: [] as Item[],
+    leaf: [] as Item[],
+    round: [] as Item[],
+    pole: [] as Item[],
+    cone: [] as Item[],
+  }
+  barriers: { x: number; z: number; w: number; d: number }[] = []
+  block(...[x, z, w, d]: [x: number, z: number, halfWidth: number, halfDepth: number]) {
+    this.barriers.push({ x, z, w, d })
+  }
+  add(
+    kind: keyof Scenery['parts'],
+    pos: XYZ,
+    ...[size, color, rotation = [0, 0, 0]]: [
+      size: XYZ,
+      color: number,
+      rotation?: XYZ | T.Quaternion,
+    ]
+  ) {
+    this.parts[kind].push({ pos, size, color, rotation })
+  }
+  beam(a: XYZ, b: XYZ, ...[r, c, end = r]: [radius: number, color: number, tip?: number]) {
+    const dir = new T.Vector3(...b).sub(new T.Vector3(...a))
+    const q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), dir.clone().normalize())
+    this.add(
+      end === r ? 'pole' : 'cone',
+      [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2],
+      [r, dir.length(), r],
+      c,
+      q,
+    )
+  }
+  build(group: T.Group) {
+    const geometries = {
+      box: new T.BoxGeometry(),
+      leaf: new T.IcosahedronGeometry(1),
+      round: new T.DodecahedronGeometry(1),
+      pole: new T.CylinderGeometry(1, 1, 1, 9),
+      cone: new T.CylinderGeometry(0.13, 1, 1, 7),
+    }
+    const mat = new T.MeshLambertMaterial({ flatShading: true })
+    const o = new T.Object3D()
+    for (const key of Object.keys(geometries) as (keyof typeof geometries)[]) {
+      const items = this.parts[key],
+        mesh = new T.InstancedMesh(geometries[key], mat, items.length)
+      items.forEach(({ pos, size, color, rotation }, i) => {
+        o.position.set(...pos)
+        o.scale.set(...size)
+        if (Array.isArray(rotation)) o.rotation.set(...rotation, 'YXZ')
+        else o.quaternion.copy(rotation)
+        o.updateMatrix()
+        mesh.setMatrixAt(i, o.matrix)
+        mesh.setColorAt(i, new T.Color(color))
+      })
+      group.add(mesh)
+    }
+  }
+}

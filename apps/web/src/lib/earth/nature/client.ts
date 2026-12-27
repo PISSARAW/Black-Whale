@@ -1,0 +1,111 @@
+import type { Atlas, Pose, Size } from '../types'
+export type LayerMode = 'terrain' | 'clouds' | 'political'
+type Frame = {
+  ready?: boolean
+  token: number
+  width: number
+  height: number
+  pixels: Uint8ClampedArray<ArrayBuffer>
+}
+export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
+  let worker: Worker | undefined,
+    ready = false,
+    busy = false,
+    closed = false
+  let token = 0,
+    timer = 0
+  let mode: LayerMode = 'clouds'
+  let current: HTMLCanvasElement | undefined
+  let last: { pose: Pose; size: Size } | undefined
+  const buffer = document.createElement('canvas')
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  function stop() {
+    window.clearTimeout(timer)
+    worker?.terminate()
+    worker = undefined
+    current = undefined
+  }
+  function fallback() {
+    stop()
+    if (!closed) failed()
+  }
+  function send() {
+    if (!worker || !ready || busy || !last || document.hidden || mode === 'political') return
+    const { size, pose } = last
+    const scale = Math.min(1, Math.sqrt(360000 / (size.width * size.height)))
+    const width = Math.max(1, Math.round(size.width * scale)),
+      height = Math.max(1, Math.round(size.height * scale))
+    busy = true
+    worker.postMessage({
+      token,
+      pose,
+      width,
+      height,
+      clouds: mode === 'clouds',
+      time: calm.matches ? 0 : performance.now() / 500,
+    })
+  }
+  function schedule(delay: number) {
+    window.clearTimeout(timer)
+    timer = window.setTimeout(send, delay)
+  }
+  function receive({ data }: MessageEvent<Frame>) {
+    if (closed) return
+    if (data.ready) {
+      ready = true
+      schedule(0)
+      return
+    }
+    busy = false
+    if (token !== data.token) {
+      schedule(30)
+      return
+    }
+    const context = buffer.getContext('2d')
+    if (!context) return fallback()
+    buffer.width = data.width
+    buffer.height = data.height
+    context.putImageData(new ImageData(data.pixels, data.width, data.height), 0, 0)
+    current = buffer
+    refresh()
+    if (!calm.matches) schedule(220)
+  }
+  function init() {
+    try {
+      worker = new Worker(new URL('./terrain.worker.ts', import.meta.url), { type: 'module' })
+      worker.onmessage = receive
+      worker.onerror = fallback
+      worker.onmessageerror = fallback
+      worker.postMessage({ atlas })
+    } catch {
+      queueMicrotask(fallback)
+    }
+  }
+  function invalidate() {
+    current = undefined
+    token++
+    schedule(80)
+  }
+  if (atlas.patches.length) init()
+  const resume = () => schedule(0)
+  document.addEventListener('visibilitychange', resume)
+  return {
+    get image() {
+      return current
+    },
+    view(pose: Pose, size: Size) {
+      last = { pose, size }
+      invalidate()
+    },
+    mode(value: LayerMode) {
+      mode = value
+      invalidate()
+      refresh()
+    },
+    destroy() {
+      closed = true
+      stop()
+      document.removeEventListener('visibilitychange', resume)
+    },
+  }
+}

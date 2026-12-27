@@ -9,6 +9,13 @@ export type Pin = {
   zoom: number
   chapter: number
 }
-export type Atlas = { fr: boolean; outer: boolean; patches: Patch[]; pins: Pin[]; home: number }
+export type Atlas = {
+  fr: boolean
+  outer: boolean
+  inset?: { start: XY; end: XY }
+  patches: Patch[]
+  pins: Pin[]
+  home: number
+}
 export type Pose = { x: number; y: number; zoom: number; flat: boolean }
 export type Size = { width: number; height: number }

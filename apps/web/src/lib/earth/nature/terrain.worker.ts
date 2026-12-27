@@ -2,9 +2,9 @@ import type { Atlas } from '../types'
 import { layers, type Layers } from './landscape'
 import { render, type RequestFrame } from './render'
 let world: Layers | undefined
-self.onmessage = ({ data }: MessageEvent<{ atlas: Atlas } | RequestFrame>) => {
+self.onmessage = ({ data }: MessageEvent<{ atlas: Atlas; resolution: number } | RequestFrame>) => {
   if ('atlas' in data) {
-    world = layers(data.atlas)
+    world = layers(data.atlas, data.resolution)
     self.postMessage({ ready: true })
     return
   }

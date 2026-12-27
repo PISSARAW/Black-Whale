@@ -76,7 +76,10 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
       worker.onmessage = receive
       worker.onerror = fallback
       worker.onmessageerror = fallback
-      worker.postMessage({ atlas })
+      worker.postMessage({
+        atlas: { ...atlas, directory: undefined, pins: [] },
+        resolution: matchMedia('(max-width: 640px)').matches ? 384 : 768,
+      })
     } catch {
       queueMicrotask(fallback)
     }

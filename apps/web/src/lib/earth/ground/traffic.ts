@@ -7,7 +7,7 @@ export function traffic(city: City) {
   const stops = city.pads.filter((p) => p.facility).map((p) => p.block.front.a)
   const line = g.path(stops[0]!, stops.at(-1)!)
   const fleet = people
-    .slice(0, 6)
+    .slice(0, city.s.village ? 0 : 6)
     .map((a, i) => ({ ...a, path: i === 0 && line.length > 1 ? line : a.path, speed: 6 + i * 0.6 }))
   return (t: number) => ({
     walkers: people.map((a, i) => ({ ...position(a, t, i % 2 ? 2 : -2), color: a.color })),

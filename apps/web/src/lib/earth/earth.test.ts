@@ -10,9 +10,9 @@ const pose = { x: 0.5, y: 0.5, zoom: 1, flat: false }
 const size = { width: 1024, height: 660 }
 describe('Hunter Earth', () => {
   it('exposes an allowlist, not the editorial database', () => {
-    expect(full.pins).toHaveLength(22)
+    expect(full.pins).toHaveLength(39)
     expect(JSON.stringify(full)).not.toMatch(/https:|he-115|reading|source|hypothesis/)
-    expect(new Set(full.pins.map((p) => p.id)).size).toBe(22)
+    expect(new Set(full.pins.map((p) => p.id)).size).toBe(39)
   })
   it('withholds geometry before a reveal', () => {
     for (const limit of [0, 38, -1, NaN, Infinity, 359.4]) {

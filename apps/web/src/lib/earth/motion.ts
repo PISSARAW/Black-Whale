@@ -12,6 +12,28 @@ export function between(a: Pose, b: Pose, t: number): Pose {
     zoom: a.zoom * (b.zoom / a.zoom) ** k,
   })
 }
+// Leave the current street before crossing the atlas. Centre the destination
+// before its buildings begin to appear, even on a long intercontinental flight.
+export function itinerary(a: Pose, b: Pose) {
+  const legs = [a]
+  if (Math.hypot(a.x - b.x, a.y - b.y) > 1e-7) {
+    if (a.zoom > 20) legs.push({ ...a, zoom: 18 })
+    if (b.zoom > 20) legs.push({ ...b, zoom: 18 })
+  }
+  legs.push(b)
+  const durations = legs
+    .slice(1)
+    .map((p, i) => Math.max(260, Math.abs(Math.log(p.zoom / legs[i]!.zoom)) * 365))
+  const duration = durations.reduce((sum, n) => sum + n, 0)
+  function at(time: number) {
+    for (const [i, d] of durations.entries()) {
+      if (time < d) return between(legs[i]!, legs[i + 1]!, time / d)
+      time -= d
+    }
+    return b
+  }
+  return { duration, at }
+}
 export function flight(update: (p: Pose) => void) {
   let raf = 0
   const stop = () => cancelAnimationFrame(raf)
@@ -22,11 +44,12 @@ export function flight(update: (p: Pose) => void) {
       update(end)
       return
     }
-    const begin = performance.now()
+    const begin = performance.now(),
+      route = itinerary(a, end)
     function frame(time: number) {
-      const t = (time - begin) / 560
-      update(t >= 1 ? end : between(a, end, t))
-      if (t < 1) raf = requestAnimationFrame(frame)
+      const elapsed = time - begin
+      update(route.at(elapsed))
+      if (elapsed < route.duration) raf = requestAnimationFrame(frame)
     }
     raf = requestAnimationFrame(frame)
   }

@@ -1,3 +1,8 @@
+import { islandRoads } from './island'
+import { navigatorZoom } from './zoom'
+import { approach, type Approach, smooth } from './urban/approach'
+import { inverse } from './nature/render'
+import { ruler, angle } from './navigation'
 import { pixelRatio } from './budget'
 import { overlay, type Overlay } from './journey/overlay'
 import { nature, type LayerMode } from './nature/client'
@@ -22,7 +27,11 @@ function disk(ctx: CanvasRenderingContext2D, s: Size, r: number) {
   ctx.arc(x, y, r, 0, Math.PI * 2)
   ctx.strokeStyle = '#6fb2ba'
   ctx.shadowColor = '#468f9e'
-  ctx.shadowBlur = 22
+  ctx.shadowBlur = 35
+  ctx.lineWidth = 4
+  ctx.stroke()
+  ctx.lineWidth = 1
+  ctx.shadowBlur = 10
   ctx.stroke()
   ctx.shadowBlur = 0
   ctx.clip()
@@ -44,14 +53,28 @@ function sea(
 function shade(ctx: CanvasRenderingContext2D, size: Size, r: number) {
   const x = size.width / 2,
     y = size.height / 2
+  const sun = ctx.createLinearGradient(x - r * 0.7, y - r * 0.7, x + r * 0.7, y + r * 0.7)
+  sun.addColorStop(0, '#fff4d529')
+  sun.addColorStop(0.5, '#30567a00')
+  sun.addColorStop(1, '#010619cd')
+  ctx.fillStyle = sun
+  ctx.fillRect(0, 0, size.width, size.height)
   const g = ctx.createRadialGradient(x, y, r * 0.54, x, y, r)
   g.addColorStop(0, 'rgba(4,11,14,0)')
   g.addColorStop(0.95, 'rgba(4,11,14,.46)')
-  g.addColorStop(1, 'rgba(125,201,206,.3)')
+  g.addColorStop(1, 'rgba(127,199,255,.68)')
   ctx.fillStyle = g
   ctx.fillRect(0, 0, size.width, size.height)
 }
-type Events = { unavailable: () => void; pick: (p: Pin | null) => void; state: (p: Pose) => void }
+type Events = {
+  proximity: (p: Approach | undefined) => void
+  turn: (delta: XY) => void
+  target?: (at: XY, tap: boolean) => void
+  distance: (n: number | null) => void
+  unavailable: () => void
+  pick: (p: Pin | null) => void
+  state: (p: Pose) => void
+}
 export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   if (
     typeof Path2D === 'undefined' ||
@@ -67,7 +90,12 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   let size: Size = { width: 1, height: 1 }
   let labels: Label[] = [],
     targets: { path: Path2D; pin: Pin }[] = []
+  const roads = islandRoads(atlas)
   const visible = zones(atlas)
+  const approachCity = approach(atlas)
+  let local = false
+  let measuring = false
+  let points: XY[] = []
   let raf = 0
   let layer: Overlay | undefined
   const world = nature(
@@ -99,15 +127,26 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       paintRegion(path, patch)
     }
   }
+  function insideCity(city?: Approach) {
+    local =
+      !!city &&
+      city.zoom >= 40 &&
+      Math.hypot(city.dx, city.dy) < Math.min(size.width, size.height) * 0.06
+    events.proximity(city)
+    return local && city!.zoom > 53 && Math.hypot(city!.dx, city!.dy) < 1
+  }
   function paint() {
     const r = radius(size, pose),
       project = camera(size, pose)
+    const city = measuring ? undefined : approachCity(project, { pose, size })
+    if (insideCity(city)) return
     ctx.clearRect(0, 0, size.width, size.height)
     ctx.save()
     sea(ctx, size, { pose, outer: atlas.outer, r })
-    if (world.image) ctx.drawImage(world.image, 0, 0, size.width, size.height)
+    world.draw(ctx, pose, size)
     drawZones(r, project)
-    grid(ctx, project)
+    roads(ctx, project, pose.zoom)
+    if (!world.image) grid(ctx, project)
     if (!pose.flat) shade(ctx, size, r)
     ctx.restore()
     ctx.font = '600 12px system-ui'
@@ -118,17 +157,26 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       selected: chosen?.id,
       measure: (s) => ctx.measureText(s).width,
     })
+    ctx.globalAlpha = city ? 1 - smooth(26, 39, city.zoom) : 1
     drawLabels(ctx, labels, chosen?.id)
+    ctx.globalAlpha = 1
+    ruler(ctx, points, project)
     if (layer) overlay(ctx, layer, { project, pose, atlas })
   }
   function update(p: Pose) {
     pose = p
     world.view(p, size)
-    events.state(p)
+    events.state(pose)
     cancelAnimationFrame(raf)
     raf = requestAnimationFrame(paint)
   }
   const motion = flight(update)
+  const travel = navigatorZoom(atlas, () => ({ pose, size, measuring, chosen }), update)
+  function zoom(change: { factor: number; at?: XY }) {
+    motion.stop()
+    if (local && change.at && change.factor > 1) events.target?.(change.at, false)
+    travel.zoom(change)
+  }
   function resize() {
     size = el.getBoundingClientRect()
     const d = pixelRatio(size.width, size.height, devicePixelRatio)
@@ -138,12 +186,23 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     update(pose)
   }
   function choose(pin: Pin | null) {
+    travel.stop()
+    motion.stop()
     chosen = pin
     events.pick(pin)
     if (pin) motion.start(pose, { x: pin.at[0], y: pin.at[1], zoom: pin.zoom, flat: pose.flat })
     else update(pose)
   }
   function pick(p: XY) {
+    if (local) return events.target?.(p, true)
+    if (measuring) {
+      const at = inverse(size, pose)(p[0], p[1])
+      if (!at) return
+      points = points.length === 1 ? [...points, at] : [at]
+      events.distance(points.length === 2 ? angle(points[0]!, at) : null)
+      paint()
+      return
+    }
     const d = ctx.getTransform().a
     const hit = [...targets].reverse().find((t) => ctx.isPointInPath(t.path, p[0] * d, p[1] * d))
     choose(selectLabel(labels, p) ?? hit?.pin ?? null)
@@ -156,7 +215,14 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   observer.observe(el)
   const off = controls(el, {
     read: () => pose,
+    zoom,
+    local: () => local,
+    turn: (delta) => {
+      if (local) events.turn(delta)
+      return local
+    },
     move: (p) => {
+      travel.stop()
       motion.stop()
       update(p)
     },
@@ -165,20 +231,28 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   })
   resize()
   return {
+    measure(enabled: boolean) {
+      measuring = enabled
+      points = []
+      events.distance(null)
+      paint()
+    },
     show(value?: Overlay) {
       layer = value
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(paint)
     },
     track([x, y]: XY, zoom: number) {
+      travel.stop()
       motion.stop()
       update(normalize({ ...pose, x, y, zoom }))
     },
     layers: (mode: LayerMode) => world.mode(mode),
     choose,
     home,
-    zoom: (k: number) => motion.start(pose, { ...pose, zoom: pose.zoom * k }),
+    zoom: (factor: number) => zoom({ factor }),
     toggle: () => {
+      travel.stop()
       motion.stop()
       update(normalize({ ...pose, flat: !pose.flat }))
     },
@@ -186,6 +260,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       world.destroy()
       off()
       observer.disconnect()
+      travel.stop()
       motion.stop()
       cancelAnimationFrame(raf)
     },

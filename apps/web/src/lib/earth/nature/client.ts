@@ -1,7 +1,10 @@
+import { gpu } from './gpu'
+import { preview } from './preview'
+import type { Layers } from './landscape'
 import type { Atlas, Pose, Size } from '../types'
 export type LayerMode = 'terrain' | 'clouds' | 'political'
 type Frame = {
-  ready?: boolean
+  ready?: Layers
   token: number
   width: number
   height: number
@@ -16,6 +19,9 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     timer = 0
   let mode: LayerMode = 'clouds'
   let current: HTMLCanvasElement | undefined
+  let live: ReturnType<typeof gpu>
+  let quick: ReturnType<typeof preview> | undefined
+  let fine = false
   let last: { pose: Pose; size: Size } | undefined
   const buffer = document.createElement('canvas')
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
@@ -24,15 +30,32 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     worker?.terminate()
     worker = undefined
     current = undefined
+    live?.destroy()
+    live = undefined
+    quick = undefined
   }
   function fallback() {
     stop()
     if (!closed) failed()
   }
+  function animate(zoom: number) {
+    refresh()
+    if (!calm.matches && mode === 'clouds' && zoom < 31) schedule(450)
+  }
+  function resolution(size: Size) {
+    return Math.min(
+      fine ? devicePixelRatio : 1,
+      Math.sqrt((fine ? 1800000 : 210000) / (size.width * size.height)),
+    )
+  }
   function send() {
     if (!worker || !ready || busy || !last || document.hidden || mode === 'political') return
+    if (live) {
+      animate(last.pose.zoom)
+      return
+    }
     const { size, pose } = last
-    const scale = Math.min(1, Math.sqrt(360000 / (size.width * size.height)))
+    const scale = resolution(size)
     const width = Math.max(1, Math.round(size.width * scale)),
       height = Math.max(1, Math.round(size.height * scale))
     busy = true
@@ -49,11 +72,21 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     window.clearTimeout(timer)
     timer = window.setTimeout(send, delay)
   }
+  function prepare(layers: Layers) {
+    quick = preview(layers)
+    try {
+      live = gpu(layers)
+    } catch {
+      live = undefined
+    }
+    ready = true
+    refresh()
+    schedule(0)
+  }
   function receive({ data }: MessageEvent<Frame>) {
     if (closed) return
     if (data.ready) {
-      ready = true
-      schedule(0)
+      prepare(data.ready)
       return
     }
     busy = false
@@ -67,8 +100,12 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     if (buffer.height !== data.height) buffer.height = data.height
     context.putImageData(new ImageData(data.pixels, data.width, data.height), 0, 0)
     current = buffer
+
     refresh()
-    if (!calm.matches && mode === 'clouds') schedule(300)
+    if (!fine) {
+      fine = true
+      schedule(90)
+    } else if (!calm.matches && mode === 'clouds') schedule(1800)
   }
   function init() {
     try {
@@ -86,15 +123,34 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
   }
   function invalidate() {
     current = undefined
+    fine = false
     token++
-    schedule(80)
+    schedule(live ? 450 : 60)
   }
   if (atlas.patches.length) init()
   const resume = () => schedule(0)
   document.addEventListener('visibilitychange', resume)
   return {
     get image() {
-      return current
+      return mode !== 'political' && !!(current || quick)
+    },
+    draw(ctx: CanvasRenderingContext2D, pose: Pose, size: Size) {
+      if (mode === 'political') return
+      if (live) {
+        const surface = live.draw(pose, size, {
+          cloud: mode === 'clouds',
+          time: calm.matches ? 0 : performance.now() / 1000,
+        })
+        if (surface) {
+          ctx.drawImage(surface, 0, 0, size.width, size.height)
+          return
+        }
+        live.destroy()
+        live = undefined
+        schedule(0)
+      }
+      const image = current ?? quick?.(pose, size)
+      if (image) ctx.drawImage(image, 0, 0, size.width, size.height)
     },
     view(pose: Pose, size: Size) {
       last = { pose, size }
@@ -103,6 +159,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     mode(value: LayerMode) {
       if (mode === value) return
       mode = value
+      current = undefined
       invalidate()
       refresh()
     },

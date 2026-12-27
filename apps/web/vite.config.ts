@@ -18,6 +18,12 @@ export default defineConfig(({ isSsrBuild }) => ({
       allow: [
         './demos/hisoka-chrollo-master/set.ts',
         './demos/sarasa/meteor-city',
+        './demos/tome-0/villageHomes.ts',
+        './demos/tome-0/forms.ts',
+        './demos/tome-0/marketSquare.ts',
+        './demos/tome-0/scenery.ts',
+        './demos/tome-0/terrain.ts',
+        './demos/tome-0/dressing.ts',
         './demos/succession-opening/foundingWardrobe.ts',
         './demos/succession-opening/foundingWardrobeDetails.ts',
       ],

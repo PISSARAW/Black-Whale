@@ -1,34 +1,76 @@
 <script lang="ts">
+  import { originalView, originalFlight } from './originalView'
+
+  import { prepareSite, type SiteBuilder } from './shared'
+  import type { DeckNavigation } from './deckNavigation'
+  export let freeShip = false
+  let nav: DeckNavigation | undefined
+  let status: ReturnType<DeckNavigation['status']> | undefined
+  export function targetShip([x, y]: XY, tap: boolean) {
+    if (nav?.aim([x / canvas.clientWidth, y / canvas.clientHeight], tap) && tap)
+      zoomTo?.(zoom < 53 ? 54 : 100)
+  }
+  import ShipHover from './ShipHover.svelte'
+  let extent = 0
+  let painted = false
+  import { openAir, outdoors, start, groundLabel } from './exterior'
+  import type { GroundKind } from '../terrain'
+  export let kind: GroundKind = 'town'
+  export let canPlan = true
+  export let switchArena: ((view: string) => void) | undefined = undefined
+  export let onViews: (() => void) | undefined = undefined
+  import { descentView, smooth } from '../urban/approach'
+  import type { XY } from '../types'
   import { frameInterval } from '../budget'
   import { SvelteSet } from 'svelte/reactivity'
   import { onMount } from 'svelte'
   import { WalkingCamera, easeWalkingGround } from '../../walking/camera'
   import type { City } from '../urban/city'
   import { local, node } from './metres'
+  import { orient } from './landmarks'
   import { arrive, descent } from './arrival'
   import { streetscape, contains } from './doors'
   import { move } from './move'
   import { traffic } from './traffic'
+  import { landmarks } from './landmarks'
+  export let historicSites = false
   import { district, activity } from './scene'
   import { renderStreet } from './render'
   import { ambience } from './ambience'
-  import { originalView } from './originalView'
-  import type { SiteBuilder } from './shared'
-  export let site: SiteBuilder | undefined
-  export let room: string
-  export let switchArena: (next: string) => void
   export let city: City
   export let target: number
+  export let aerial = false
+  export let zoom = 0
+  export let zoomTo: ((z: number) => void) | undefined = undefined
+  export let paused = false
+  export let name = ''
+  export let room = ''
+  const arena = [44, 45, 46].includes(city.s.seed)
+  const inRing = arena && (room === 'ring' || (!room && city.s.seed === 45))
+  let cabin = ''
+  let approachZoom = zoom
+  $: integrated = !!zoomTo
+  $: active = !paused && (!integrated || zoom >= 40)
+  $: above = integrated ? approachZoom < 99.9 : aerial
+  $: if (!active) keys.clear()
+  export function turn([dx, dy]: XY) {
+    if (nav?.pan([dx / canvas.clientWidth, dy / canvas.clientHeight])) return
+    v.yaw -= dx * 0.005
+    look = Math.max(-1.1, Math.min(0.9, look + dy * 0.004))
+  }
+  let altitude = aerial ? 145 : 0
+  function fly() {
+    if (zoomTo) zoomTo(above ? 100 : 45)
+    else aerial = !aerial
+    look = arena ? (inRing ? 0.08 : -0.48) : 0
+  }
   export let fr: boolean
   export let back: () => void
-  const arena = [44, 45, 46].includes(city.s.seed)
-  const island = city.s.seed >= 14 && city.s.seed <= 18
-  const inRing = room === 'ring' || (!room && city.s.seed === 45)
-  let look = 0
-  const homes = local(city),
-    v = arrive(homes, node(target)),
+  const wild = openAir(kind),
+    homes = wild ? [] : local(city),
+    v = wild ? start(kind) : arrive(homes, node(target)),
     space = streetscape(homes, city.s.maritime)
-  const agents = traffic(city),
+  const agents = wild ? undefined : traffic(city),
     camera = new WalkingCamera()
   const keys = new SvelteSet<string>()
   let canvas: HTMLCanvasElement,
@@ -37,6 +79,22 @@
     run = false,
     failed = false
   let audio: ReturnType<typeof ambience> | undefined
+  let drag: number | undefined
+  let look =
+      city.s.seed === 77
+        ? -0.19
+        : ['tree', 'tower', 'palace'].includes(kind)
+          ? -0.42
+          : city.s.seed === 60 && historicSites
+            ? -0.32
+            : 0,
+    night = false
+  function rotate(e: PointerEvent) {
+    if (drag === undefined) return
+    v.yaw -= (e.clientX - drag) * 0.005
+    drag = e.clientX
+    look = Math.max(-1.1, Math.min(0.9, look + e.movementY * 0.004))
+  }
   let height = 0,
     metres = 0
   function sound() {
@@ -46,23 +104,27 @@
     } else audio = ambience()
   }
   $: audio?.set(rain, inside)
+  const movementKeys = new Set([
+    'ArrowUp',
+    'ArrowDown',
+    'ArrowLeft',
+    'ArrowRight',
+    ...'wsadzq',
+    'Shift',
+  ])
+  function deckKey(key: string) {
+    if (key.toLowerCase() === 'e') nav?.through()
+    else nav?.level(key === 'PageUp' ? -1 : 1)
+  }
   function key(e: KeyboardEvent, down: boolean) {
-    if (
-      ![
-        'ArrowUp',
-        'ArrowDown',
-        'ArrowLeft',
-        'ArrowRight',
-        'w',
-        's',
-        'a',
-        'd',
-        'z',
-        'q',
-        'Shift',
-      ].includes(e.key)
-    )
+    if (!active || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement)
       return
+    if (nav && ['PageUp', 'PageDown', 'e', 'E'].includes(e.key)) {
+      e.preventDefault()
+      if (down && !e.repeat) deckKey(e.key)
+      return
+    }
+    if (!movementKeys.has(e.key)) return
     e.preventDefault()
     if (down) keys.add(e.key)
     else keys.delete(e.key)
@@ -70,8 +132,34 @@
   function held(...names: string[]) {
     return Number(names.some((k) => keys.has(k)))
   }
+  function cameraPath(level: number, span: number) {
+    const curve = descentView(level)
+    return span ? originalFlight(curve.rise, span) : curve
+  }
+  $: towerFlight = arena && !inRing && extent
+  function position(dt: number, seconds: number, calm: boolean) {
+    const goal = aerial ? 145 : 0
+    altitude += (goal - altitude) * (calm ? 1 : 1 - Math.exp(-dt * 4))
+    const flight = integrated ? cameraPath(approachZoom, extent) : undefined
+    const rise = flight?.rise ?? Math.max(altitude, descent(seconds, calm))
+    if (towerFlight) return { rise, lag: 0, pitch: look, yaw: v.yaw }
+    const lag = flight ? flight.lag : rise * 0.74
+    const pitch =
+      (flight?.pitch ?? Math.atan(rise / (14 + lag))) + look * (1 - smooth(24, 145, rise))
+    const offset = Math.atan2(Math.sin(Math.PI - v.yaw), Math.cos(Math.PI - v.yaw))
+    return { rise, lag, pitch, yaw: v.yaw + offset * smooth(110, 510, rise) }
+  }
+  function indoor(id: number, key: string) {
+    if ([23, 24, 32, 33].includes(id)) return Math.abs(v.x) < 7.9 && v.z > 2.5 && v.z < 19.5
+    return (
+      (id === 115 && !!key) ||
+      [25, 31, 116, 117, 131].includes(id) ||
+      ['audiovisuel', 'auditorium', 'repetition', 'eglise'].includes(key)
+    )
+  }
   function step(dt: number, seconds: number, calm: boolean) {
     const old = { ...v }
+    if (keys.size) nav?.manual()
     move(space, v, {
       dt,
       run: run || keys.has('Shift'),
@@ -89,24 +177,67 @@
       enabled: !calm,
     })
     height = easeWalkingGround(height, space.floor(v), dt)
-    inside = site ? inRing : homes.some((h) => contains(h.box, v))
+    inside = extent ? inRing || indoor(city.s.seed, room) : homes.some((h) => contains(h.box, v))
     metres = Math.floor(v.walked)
-    const rise = site ? 0 : descent(seconds, calm)
+    const { rise, lag, pitch, yaw } = position(dt, seconds, calm)
     return {
       ...v,
+      yaw,
+      x: v.x - Math.sin(yaw) * lag,
+      z: v.z - Math.cos(yaw) * lag,
       height: 1.65 + height + head.bob.rise + head.breath + rise,
-      pitch: look + Math.atan(rise / 14),
+      pitch,
+      night,
       roll: head.bob.roll,
       rain,
     }
   }
+  function createView(site?: SiteBuilder) {
+    const original =
+      zoomTo && originalView(canvas, city.s.seed, { late: historicSites, v, space, site })
+    if (original) {
+      nav = original.nav
+      nav?.setLanguage(fr)
+      extent = original.extent
+      if (room && original.names) cabin = original.names[fr ? 1 : 0]
+      height = space.floor(v)
+      look = original.look ?? 0
+      return original
+    }
+    return generated()
+  }
+  function generated() {
+    canvas.dataset.source = 'generated'
+
+    if (zoomTo && !wild) orient(city, v, historicSites)
+    const extra = historicSites ? landmarks(city) : []
+    const scenery = wild ? outdoors(city, kind) : extra
+    space.walls.push(...scenery.filter((s) => s.base === 0))
+    const solids = wild ? scenery : district(city, homes).concat(extra)
+    return renderStreet(canvas, solids, { ...city, kind })
+  }
   onMount(() => {
-    let view: ReturnType<typeof renderStreet>
+    const pending = zoomTo && prepareSite(city.s.seed, room, freeShip)
+    if (!pending) return begin()
+    let alive = true
+    let dispose: ReturnType<typeof begin>
+    pending
+      .then((site) => {
+        if (alive) dispose = begin(site)
+        else site.cancel?.()
+      })
+      .catch(() => {
+        if (alive) failed = true
+      })
+    return () => {
+      alive = false
+      dispose?.()
+    }
+  })
+  function begin(site?: SiteBuilder) {
+    let view: ReturnType<typeof createView>
     try {
-      const original = site && originalView(canvas, city.s.seed, { late: false, v, space, site })
-      if (original) height = space.floor(v)
-      look = original?.look ?? 0
-      view = original ?? renderStreet(canvas, district(city, homes))
+      view = createView(site)
     } catch {
       failed = true
       return
@@ -115,16 +246,48 @@
       last = performance.now(),
       seconds = 0
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+    // A cold import may finish after the globe has already reached its target.
+    // Keep the remaining descent on screen, even for a very fast wheel gesture.
+    approachZoom = site && !calm ? Math.min(zoom, 28) : zoom
     const interval = frameInterval(navigator.hardwareConcurrency, innerWidth)
+    let previous = -1,
+      lastWidth = 0,
+      lastHeight = 0
+    function idle(now: number) {
+      if (document.hidden || paused) return true
+      if (
+        approachZoom !== zoom ||
+        previous !== zoom ||
+        canvas.clientWidth !== lastWidth ||
+        canvas.clientHeight !== lastHeight
+      )
+        return false
+      if (integrated && zoom < 40) return true
+      return now - last < interval - 1
+    }
     function frame(now: number) {
-      if (document.hidden || now - last < interval - 1) {
+      if (idle(now)) {
         raf = requestAnimationFrame(frame)
         return
       }
       const dt = Math.max(0, Math.min(0.08, (now - last) / 1000))
+      lastWidth = canvas.clientWidth
+      lastHeight = canvas.clientHeight
+      approachZoom = site && !calm ? Math.min(zoom, approachZoom + dt * 90) : zoom
+      previous = zoom
       seconds += dt
       last = now
-      view.paint(step(dt, seconds, calm), site ? [] : activity(agents(calm ? 0 : seconds)))
+      view.paint(
+        step(dt, seconds, calm),
+        agents && !extent ? activity(agents(calm ? 0 : seconds)) : [],
+      )
+      if (nav) {
+        status = nav.status()
+        cabin = status.title
+        inside = status.inside
+        canvas.dataset.source = status.source
+      }
+      painted = true
       raf = requestAnimationFrame(frame)
     }
     raf = requestAnimationFrame(frame)
@@ -133,7 +296,7 @@
       view.destroy()
       audio?.stop()
     }
-  })
+  }
 </script>
 
 <svelte:window
@@ -142,63 +305,133 @@
   on:blur={() => keys.clear()}
 />
 <div class="street">
-  <canvas bind:this={canvas} aria-label={fr ? 'Marche en ville' : 'Street walk'}></canvas>
-  <small
-    >{inside
-      ? fr
-        ? 'Intérieur'
-        : 'Indoors'
-      : island
+  <canvas
+    class:painted
+    on:pointerdown={(e) => {
+      canvas.setPointerCapture(e.pointerId)
+      drag = e.clientX
+    }}
+    on:pointermove={rotate}
+    on:lostpointercapture={() => (drag = undefined)}
+    bind:this={canvas}
+    aria-label={fr ? 'Marche en ville' : 'Street walk'}
+  ></canvas>
+  {#if nav && active && above}<ShipHover {nav} {canvas} />{/if}
+  {#if active}<small
+      >{name ? name + ' · ' : ''}{cabin ? cabin + ' · ' : ''}{above
         ? fr
-          ? 'Au sol'
-          : 'On foot'
-        : fr
-          ? 'Rue'
-          : 'Street'} · {metres} m</small
-  >
+          ? 'Survol'
+          : 'Flyover'
+        : inside
+          ? fr
+            ? 'Intérieur'
+            : 'Indoors'
+          : city.s.seed >= 14 && city.s.seed <= 33
+            ? fr
+              ? 'Au sol'
+              : 'On foot'
+            : groundLabel(kind, fr)} · {above && integrated
+        ? Math.round(cameraPath(approachZoom, extent).rise)
+        : metres} m</small
+    >{/if}
 </div>
 {#if failed}<p>{fr ? 'Rendu indisponible' : 'Rendering unavailable'}</p>{/if}
-<footer>
-  <button on:click={back}>{fr ? 'Plan urbain' : 'City plan'}</button>
-  {#if site && arena}
-    <button on:click={() => switchArena(inRing ? 'outside' : 'ring')}>
-      {inRing ? (fr ? 'Voir la tour' : 'View tower') : fr ? 'Entrer dans l’arène' : 'Enter arena'}
-    </button>
-  {/if}
-  {#each ['Left', 'Up', 'Down', 'Right'] as axis, i (axis)}
-    <button
-      aria-label={['←', '↑', '↓', '→'][i]}
-      on:pointerdown={(e) => {
-        e.currentTarget.setPointerCapture(e.pointerId)
-        keys.add('Arrow' + axis)
-      }}
-      on:lostpointercapture={() => keys.delete('Arrow' + axis)}>{['←', '↑', '↓', '→'][i]}</button
+{#if active}<footer class:arena>
+    <button on:click={fly}
+      >{above ? (fr ? 'Descendre' : 'Land') : fr ? 'Survol 3D' : '3D flyover'}</button
     >
-  {/each}
-  <button aria-pressed={run} on:click={() => (run = !run)}>{fr ? 'Courir' : 'Sprint'}</button>
-  <button aria-pressed={rain} on:click={() => (rain = !rain)}>{fr ? 'Brume' : 'Mist'}</button>
-  <button aria-pressed={!!audio} on:click={sound}>{fr ? 'Son' : 'Sound'}</button>
-</footer>
-<p>
-  {fr
-    ? 'Flèches pour marcher et tourner. Maj pour courir. Avance dans l’ouverture pour entrer.'
-    : 'Arrows to walk and turn. Shift to run. Walk through the doorway to enter.'}
-</p>
+    {#if zoomTo}<button on:click={() => zoomTo?.(22)}>Globe</button>{/if}
+    {#if arena && switchArena && extent}
+      <button on:click={() => switchArena?.(inRing ? 'outside' : 'ring')}
+        >{inRing
+          ? fr
+            ? 'Voir la tour'
+            : 'View tower'
+          : fr
+            ? 'Entrer dans l’arène'
+            : 'Enter arena'}</button
+      >
+    {/if}
+    {#if nav && status}
+      <button disabled={!status.up} on:click={() => nav?.level(-1)}
+        >{fr ? 'Pont supérieur' : 'Deck up'}</button
+      >
+      <button disabled={!status.down} on:click={() => nav?.level(1)}
+        >{fr ? 'Pont inférieur' : 'Deck down'}</button
+      >
+      {#if !above}<button on:click={() => nav?.through()}
+          >E · {status.link ||
+            (status.outside
+              ? fr
+                ? 'Entrer'
+                : 'Enter'
+              : fr
+                ? 'Pont extérieur'
+                : 'Foredeck')}</button
+        >{/if}
+    {/if}
+    {#if extent && city.s.seed >= 114 && city.s.seed <= 117}
+      <a
+        href={(fr ? '/fr' : '') +
+          '/tour' +
+          ((status?.source ?? canvas.dataset.source)?.startsWith('tour/')
+            ? '?space=' + (status?.source ?? canvas.dataset.source ?? '').slice(5)
+            : '?deck=tier-1')}>{fr ? 'Visite complète' : 'Full tour'} ↗</a
+      >
+    {:else if extent && city.s.seed >= 60 && city.s.seed <= 62}
+      <a
+        href={(fr ? '/fr' : '') +
+          '/tour/meteor-city?lieu=' +
+          (room || ['quartier', 'abords', 'decharge'][city.s.seed - 60])}
+        >{fr ? 'Visite complète' : 'Full tour'} ↗</a
+      >
+    {:else if extent && city.s.seed >= 67 && city.s.seed <= 71}
+      <a href={(fr ? '/fr' : '') + '/greed-island'}>Greed Island ↗</a>
+    {:else if canPlan && !extent}<button on:click={back}>{fr ? 'Plan urbain' : 'City plan'}</button
+      >{/if}
+    {#each ['Left', 'Up', 'Down', 'Right'] as axis, i (axis)}
+      <button
+        aria-label={['←', '↑', '↓', '→'][i]}
+        on:pointerdown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId)
+          keys.add('Arrow' + axis)
+        }}
+        on:lostpointercapture={() => keys.delete('Arrow' + axis)}>{['←', '↑', '↓', '→'][i]}</button
+      >
+    {/each}
+    {#if onViews}<button on:click={onViews}>Images</button>{/if}
+    <button aria-pressed={run} on:click={() => (run = !run)}>{fr ? 'Courir' : 'Sprint'}</button>
+    <button aria-pressed={night} on:click={() => (night = !night)}>{fr ? 'Nuit' : 'Night'}</button>
+    <button aria-pressed={rain} on:click={() => (rain = !rain)}>{fr ? 'Brume' : 'Mist'}</button>
+    <button aria-pressed={!!audio} on:click={sound}>{fr ? 'Son' : 'Sound'}</button>
+  </footer>
+  {#if !integrated}<p>
+      {fr
+        ? 'Flèches pour marcher et tourner. Maj pour courir. Avance dans l’ouverture pour entrer.'
+        : 'Arrows to walk and turn. Shift to run. Walk through the doorway to enter.'}
+    </p>{/if}{/if}
 
 <style>
   .street {
     position: relative;
   }
+  canvas:not(.painted) {
+    opacity: 0;
+  }
+  canvas.painted {
+    transition: opacity 0.16s ease-out;
+  }
   canvas {
     width: 100%;
-    height: 53vh;
-    height: min(53svh, 600px);
+    height: 100dvh;
+    touch-action: none;
+    cursor: grab;
     display: block;
     border-radius: 10px;
   }
   small {
     position: absolute;
-    top: 10px;
+    top: 120px;
     left: 10px;
     background: #102129dc;
     padding: 8px;
@@ -209,8 +442,22 @@
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
-    margin-top: 8px;
+    position: absolute;
+    bottom: 46px;
+    left: 10px;
+    right: 10px;
+    padding: 6px;
+    border-radius: 14px;
+    background: #08121bd9;
+    width: fit-content;
+    max-width: calc(100% - 20px);
   }
+  footer a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  footer a,
   button {
     color: #f2e5b7;
     background: #162933;
@@ -227,6 +474,25 @@
   }
   p {
     font-size: 13px;
-    color: #b1bfbe;
+    color: #e4ecef;
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    padding: 4px 8px;
+    background: #08121bd9;
+    border-radius: 8px;
+    margin: 0;
+  }
+  @media (max-width: 700px) {
+    footer.arena {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: calc(100% - 88px);
+      bottom: 50px;
+    }
+    footer.arena button {
+      white-space: nowrap;
+      flex: none;
+    }
   }
 </style>

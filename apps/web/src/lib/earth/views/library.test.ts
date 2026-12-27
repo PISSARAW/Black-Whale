@@ -1,0 +1,47 @@
+import { expect, it } from 'vitest'
+import { lookup } from '../bridge/index.server'
+import { gallery } from './library.server'
+import { features } from '../ground/profiles'
+import type { Solid } from '../ground/scene'
+
+it('matches every visible destination with the Hunterpedia inventory', () => {
+  const files = new Set<string>()
+  const places = lookup(null, true)
+  expect(places.size).toBe(142)
+  let empty = 0
+  for (const id of places.keys()) {
+    const item = gallery(id, null)!
+    expect(item.article, id).toBeTruthy()
+    if (!item.frames.length) empty++
+    for (const f of item.frames) {
+      expect(f.path).toMatch(/^[a-f0-9]\/[a-f0-9]{2}\/[^/]+\/revision\/latest/)
+      files.add(f.path.split('/')[2]!)
+    }
+  }
+  expect(files.size).toBe(252)
+  expect(empty).toBe(7)
+  expect(gallery('__proto__', null)).toBeNull()
+})
+it('omits undated material, external articles and later panels in limited editions', () => {
+  expect(gallery('he-014', 1)?.frames.map((f) => f.media)).toEqual(['Manga'])
+  expect(gallery('he-014', 0)).toBeNull()
+  for (const id of lookup(null, false).keys()) {
+    const item = gallery(id, 120)
+    if (!item) continue
+    expect(item.article).toBe('')
+    for (const f of item.frames) {
+      expect(f.credit).toBe('')
+      expect(f.media).toBe('Manga')
+      expect(Number(f.number.slice(4))).toBeLessThanOrEqual(120)
+    }
+  }
+})
+it('distinguishes the three towers and keeps their geometry finite', () => {
+  const heights = [29, 77, 79].map((n) => {
+    const solids: Solid[] = []
+    expect(features(n, solids)).toBe(true)
+    for (const s of solids) expect(Math.min(s.w, s.d, s.height)).toBeGreaterThan(0)
+    return Math.max(...solids.map((s) => s.base + s.height))
+  })
+  expect(new Set(heights).size).toBe(3)
+})

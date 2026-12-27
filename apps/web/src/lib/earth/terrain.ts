@@ -1,0 +1,61 @@
+import { inside } from './journey/coasts'
+import type { Atlas, Pin, Pose, XY } from './types'
+
+export type GroundKind =
+  'town' | 'woods' | 'desert' | 'deck' | 'tower' | 'palace' | 'tree' | 'port' | 'marsh'
+const themes: Partial<Record<GroundKind, number[]>> = {
+  woods: [1, 2, 17, 20, 27, 28, 36, 82, 84, 91, 92, 110, 120, 121, 122, 123, 126, 127, 129, 130],
+  desert: [58, 71],
+  deck: [109, 115, 116, 117, 118],
+  tower: [29, 44, 45, 46, 77, 79],
+  palace: [37, 41, 81, 98, 99, 100, 101],
+  tree: [108],
+  port: [14, 15, 19, 30, 78, 90, 114, 119],
+  marsh: [18, 26, 125],
+}
+const sectors: Record<string, GroundKind> = {
+  sea: 'deck',
+  mobius: 'deck',
+  coast: 'port',
+  landing: 'port',
+  wood: 'woods',
+  wild: 'woods',
+  pap: 'woods',
+  brion: 'town',
+  hellbell: 'marsh',
+  ai: 'marsh',
+  zobae: 'desert',
+}
+export function terrain(id: string): GroundKind {
+  if (id.startsWith('sector-')) return sectors[id.slice(7)] ?? 'woods'
+  if (id.startsWith('free-')) return id.split('-')[1] as GroundKind
+  const n = Number(id.slice(3))
+  for (const [key, ids] of Object.entries(themes)) if (ids.includes(n)) return key as GroundKind
+  return 'town'
+}
+export function seedId(id: string) {
+  if (id === 'sector-coast' || id === 'sector-landing') return 'he-119'
+  if (id.startsWith('he-')) return id
+  let hash = 0
+  for (const c of id) hash = (hash * 31 + c.charCodeAt(0)) % 999983
+  return 'he-' + (1000 + hash)
+}
+function land(a: Atlas, p: XY) {
+  const ocean = a.patches.find((r) => r.band === 'ocean')
+  if (ocean && !inside(p, ocean.ring)) return true
+  return a.patches.some((r) => (r.band === 'land' || r.band === 'isle') && inside(p, r.ring))
+}
+export function everywhere(a: Atlas, p: Pose): Pin {
+  const at: XY = [p.x, p.y]
+  const dry = land(a, at)
+  const kind = dry ? 'woods' : 'deck'
+  const label = dry
+    ? a.fr
+      ? 'Terres libres'
+      : 'Open countryside'
+    : a.fr
+      ? 'Pleine eau'
+      : 'Open water'
+  const id = ['free', kind, Math.round(p.x * 10000), Math.round(p.y * 10000)].join('-')
+  return { id, label, at, estimated: true, group: 'site', zoom: 35, chapter: 0 }
+}

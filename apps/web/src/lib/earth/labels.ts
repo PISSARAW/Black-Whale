@@ -8,6 +8,8 @@ export function selectLabel(labels: Label[], [x, y]: XY) {
   return labels.find((l) => Math.abs(x - l.x) <= l.w / 2 + 4 && Math.abs(y - l.y) < 16)?.pin
 }
 function eligible(pin: Pin, zoom: number) {
+  if (pin.island) return zoom >= pin.zoom * 0.78
+  if (pin.estimated && !['he-060', 'he-063'].includes(pin.id)) return zoom >= 12
   if (pin.group === 'world') return zoom <= pin.zoom * 2
   if (pin.group === 'continent') return zoom >= pin.zoom * 0.25 && zoom <= pin.zoom
   if (pin.group === 'country') return zoom >= pin.zoom * 0.36

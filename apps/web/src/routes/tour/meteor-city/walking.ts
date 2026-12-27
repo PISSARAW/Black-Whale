@@ -37,7 +37,7 @@ export function inside(p: Point, [left, right, north, south]: Rect) {
 }
 
 // Guidance only. Manual walking uses the surfaces of the rendered models.
-const lanes: Record<Area, Rect[]> = {
+export const lanes: Record<Area, Rect[]> = {
   city: [
     [-2.85, 2.85, -23, 14],
     [-1.85, 1.85, 13, 46],

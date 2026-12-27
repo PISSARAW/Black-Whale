@@ -2,6 +2,7 @@
   import { onMount } from 'svelte'
   import Bookmark from './Bookmark.svelte'
   import type { Bundle } from '../journey/bundle.server'
+  export let locate: (id: string) => void
   export let records: NonNullable<Bundle['records']>
   export let fr: boolean
   let selected = ''
@@ -26,6 +27,8 @@
       {fr ? 'Position exacte inconnue' : 'Exact position unknown'}{#if place.chapter}
         · {fr ? 'Repère de lecture' : 'Reading checkpoint'} · Ch. {place.chapter}{/if}
     </p>
+    <button on:click={() => locate(place.id)}>{fr ? 'Voir sur le globe' : 'View on globe'} ↗</button
+    >
     {#if place.related}<a href={'?place=' + encodeURIComponent(place.related)}
         >{fr ? 'Lieu ou plan associé' : 'Related location or map'} ↗</a
       >{/if}

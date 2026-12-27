@@ -1,3 +1,5 @@
+import { explorable } from '$lib/earth/exploration.server'
+import { edition } from '$lib/earth/history/edition'
 import { names } from '$lib/earth/bridge/index.server'
 import { headers, isAvailable } from '$lib/earth/bridge/links'
 import { bundle } from '$lib/earth/journey/bundle.server'
@@ -7,8 +9,8 @@ import { catalogue } from '$lib/earth/catalogue.server'
 export const load: PageServerLoad = async ({ parent, url, setHeaders }) => {
   const { spoilerFilter } = await parent()
   setHeaders(headers(Boolean(url.search)))
-  const atlas = catalogue(spoilerFilter.limit, parsePathname(url.pathname).locale === 'fr')
-  const cap = spoilerFilter.limit
+  const cap = edition(spoilerFilter.limit, url.searchParams.get('chapter'))
+  const atlas = catalogue(cap, parsePathname(url.pathname).locale === 'fr')
   const lab =
     url.searchParams.get('lab') === '1' &&
     (cap === null || (Number.isSafeInteger(cap) && cap >= 119))
@@ -17,5 +19,12 @@ export const load: PageServerLoad = async ({ parent, url, setHeaders }) => {
     : null
   const journey = bundle(atlas, cap)
   const available = isAvailable(url.searchParams, names(atlas, journey), journey)
-  return { report, cap, atlas, journey, available }
+  return {
+    report,
+    cap,
+    atlas: explorable(atlas, journey),
+    journey,
+    available,
+    edition: cap !== spoilerFilter.limit ? cap : null,
+  }
 }

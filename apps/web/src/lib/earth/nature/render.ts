@@ -1,5 +1,6 @@
 import type { Pose, Size, XY } from '../types'
 import type { Layers, Tile } from './landscape'
+import { relief } from './detail'
 import { reflection } from './water'
 import { mix, unit } from './field'
 import { span, vertical, radius } from '../projection-scale'
@@ -26,14 +27,22 @@ export function inverse(view: Size, pose: Pose) {
     ]
   }
 }
-type Sample = { tile: Tile; u: number; v: number }
+type Sample = { tile: Tile; u: number; v: number; extent?: number }
 export function lookup(l: Layers, x: number, y: number): Sample {
   if (!l.box || !l.outer) return { tile: l.local, u: x, v: y }
   const { start, end } = l.box
   const u = (x - start[0]) / (end[0] - start[0]),
     v = (y - start[1]) / (end[1] - start[1])
-  if (u >= 0 && v >= 0 && u <= 1 && v <= 1) return { tile: l.local, u, v }
+  if (u >= 0 && v >= 0 && u <= 1 && v <= 1)
+    return { tile: l.local, u, v, extent: end[0] - start[0] }
   return { tile: l.outer, u: x, v: y }
+}
+function cloud({ tile: t, u, v }: Sample, time: number) {
+  const x = ((u + 1 - ((time * 0.00009) % 1)) % 1) * (t.width - 1)
+  const y = unit(v) * (t.height - 1.001)
+  const i = Math.floor(y) * t.width + Math.floor(x)
+  const row = (n: number) => mix(t.clouds[n]!, t.clouds[n + 1]!, x % 1)
+  return mix(row(i), row(i + t.width), y % 1) / 255
 }
 function color(s: Sample, frame: RequestFrame, out: Uint8ClampedArray) {
   const { tile: t, u, v } = s
@@ -44,8 +53,11 @@ function color(s: Sample, frame: RequestFrame, out: Uint8ClampedArray) {
     below = y < t.height - 1 ? t.width : 0
   const a = x % 1,
     b = y % 1
-  const haze = frame.clouds ? t.clouds[i]! / 255 : 0
-  const wave = t.rgba[i * 4 + 3] ? reflection(u, v, frame.time) : 0
+  const density = radius(frame, frame.pose) * span * (frame.pose.flat ? 1 / 1.3 : 1)
+  const detail = relief(u, v, density * (s.extent ?? 1))
+  const haze = frame.clouds ? cloud(s, frame.time) * unit(1.25 - frame.pose.zoom / 32) : 0
+  const water = t.rgba[i * 4 + 3]
+  const wave = water ? reflection(u, v, frame.time) + detail * 0.24 : detail
   for (let k = 0; k < 3; k++) {
     const j = 4 * i + k,
       m = j + below * 4

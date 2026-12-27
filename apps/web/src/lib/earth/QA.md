@@ -7,3 +7,25 @@
 5. Ouvrir une scène depuis Timeline et revenir depuis Ship ou Tour. Comparer les identifiants source. Vérifier les liens du laboratoire après modification des deux scénarios.
 
 Contrôle local WebKitGTK à 447 px sur la route isolée en anglais. La sélection de Yorknew et le favori ont fonctionné. Le passage de la rue à l’intérieur a été observé à 8 m, sans débordement horizontal. Les essais sur iOS physique et le parcours interapplications en production restent à faire.
+
+## Navigation immersive
+
+- Ouvrir `/fr/earth`. Vérifier le cadrage du globe et la barre d’échelle. Tester le zoom à la molette sur une côte, puis mesurer l’angle entre deux points. Les coordonnées sont simulées.
+- Chercher « Yorknew » ou « York Shin ». Zoomer sur le repère centré jusqu’à ×100. La caméra doit traverser le quartier et atteindre la rue sans ouvrir de dialogue. Inverser le geste pour remonter. Tester la même descente sur Greed Island (Masadora), Soufrabi, Meteor City et Lukso (sans limite de lecture). Vérifier la mention « Position hypothétique ». Vérifier Zaban, l’Arbre-Monde, le NGL, le pont du Black Whale et les secteurs d’expédition. Zoomer sans sélection en mer puis à terre et contrôler la remontée.
+- Choisir « Survol 3D », tourner par glissement, puis descendre, activer la nuit et entrer dans le bâtiment. Tester « Plan urbain » séparément, fermer le plan puis revenir au globe à ×22.
+- Dans le menu, choisir la chronologie mondiale et le chapitre 4, maison des Kiriko. Lancer le trajet indicatif sur le schéma local.
+- Ouvrir `/fr/earth?chapter=39`. York Shin doit être absente. Restaurer l’atlas et vérifier que la limite de lecture personnelle reste inchangée.
+- Sur écran étroit, vérifier que les commandes restent accessibles. Échap ferme les panneaux puis quitte le plein écran. Vérifier la carte statique sans contexte Canvas.
+
+## Décors partagés avec les visites du site
+
+- Avec WebGL 2, vérifier les maisons rondes des Kurta à Lukso, la place de Nancha et les trois secteurs de Meteor City. Marcher du quartier vers le parvis et la décharge sans limite de lecture. Avant le chapitre 397, vérifier que les deux derniers secteurs sont absents.
+- Sur Greed Island, vérifier le pavillon de départ, le portique d’Antokiba, la boutique de sorts à Masadora et la piste des Badlands. Survoler puis redescendre et comparer les bâtiments avec les visites d’origine.
+- Sans WebGL 2, vérifier que la descente reste accessible avec le décor de simulation. Les quêtes et personnages interactifs restent dans les visites complètes.
+
+## Arrivées du Black Whale et de la Tour céleste
+
+- Sans limite de lecture, ouvrir `/fr/earth?place=he-115`. À ×48, viser la coque puis cliquer ou zoomer. À ×54, déplacer le plan et survoler une pièce pour lire son nom. Cliquer sur la chambre 1001 et vérifier l’arrivée dans le vestibule de l’appartement, sans sélecteur ni changement de page.
+- Marcher avec les flèches à travers les portes turquoise. Suivre les passages dorés ou appuyer sur E pour franchir la liaison indiquée. À pied, monter au pont 1-C puis descendre au 5 et remonter au 1-C avec les boutons de pont ou Page précédente et Page suivante. Chaque trajet doit montrer les marches en 3D. Appuyer sur E pour suspendre ou reprendre la marche automatique. Avancer puis reculer avec les flèches et vérifier le retour au même palier. Remonter au globe. Vérifier la réapparition de la coque et la continuité du canevas.
+- Vérifier les accès directs au quai de Kakin, aux quartiers des princes et au théâtre avec les repères he-114, he-116 et he-117. Vérifier également l’arène de Clash (he-045), le bureau du doyen (he-131) et les arrivées de Meteor City (he-060).
+- Avec une limite de lecture, la liste complète des pièces reste masquée. Les espaces de Meteor City sont proposés à partir du chapitre 397.

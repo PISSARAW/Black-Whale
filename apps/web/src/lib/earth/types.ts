@@ -8,9 +8,12 @@ export type Pin = {
   at: XY
   group: 'world' | 'country' | 'site' | 'continent'
   zoom: number
+  estimated?: boolean
+  island?: boolean
   chapter: number
 }
 export type Atlas = {
+  roam?: boolean
   directory?: Entry[]
   fr: boolean
   outer: boolean

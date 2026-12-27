@@ -1,12 +1,13 @@
 <script lang="ts">
+  import { SvelteMap } from 'svelte/reactivity'
   import { onMount } from 'svelte'
   import type Walker from '../ground/Walk.svelte'
   let Walk: typeof Walker | undefined
-  import { prepareSite } from '../ground/shared'
-  let room = ''
   let walking = false,
     target = 60
-  async function descend() {
+  let aerial = false
+  async function descend(fromSky = false) {
+    aerial = fromSky
     Walk = (await import('../ground/Walk.svelte')).default
     walking = true
   }
@@ -26,7 +27,7 @@
     dx = 0,
     dy = 0,
     k = 1
-  let drag: [number, number] | undefined
+  const touches = new SvelteMap<number, [number, number]>()
   function paint() {
     const c = el.getContext('2d')
     if (!c) return
@@ -45,6 +46,15 @@
     ;[dx, dy] = i === undefined ? [0, 0] : marker(city, i)
     paint()
   }
+  let lastWheel = performance.now()
+  function wheel(e: WheelEvent) {
+    e.preventDefault()
+    const paused = performance.now() - lastWheel > 260
+    lastWheel = performance.now()
+    if (zoom === 1 && e.deltaY > 0 && paused) modal.close()
+    else if (zoom >= 5 && e.deltaY < 0 && paused) descend()
+    else adjust(Math.exp(Math.max(-0.4, Math.min(0.4, -e.deltaY * 0.003))))
+  }
   function adjust(n: number) {
     zoom = Math.max(1, Math.min(5, zoom * n))
     if (zoom === 1) focus()
@@ -52,13 +62,20 @@
   }
   function start(e: PointerEvent) {
     el.setPointerCapture(e.pointerId)
-    drag = [e.clientX, e.clientY]
+    touches.set(e.pointerId, [e.clientX, e.clientY])
   }
   function move(e: PointerEvent) {
+    const drag = touches.get(e.pointerId)
     if (!drag || !k) return
+    touches.set(e.pointerId, [e.clientX, e.clientY])
+    const other = [...touches].find(([id]) => id !== e.pointerId)?.[1]
+    if (other) {
+      const before = Math.hypot(drag[0] - other[0], drag[1] - other[1])
+      adjust(Math.hypot(e.clientX - other[0], e.clientY - other[1]) / Math.max(1, before))
+      return
+    }
     dx = Math.max(-410, Math.min(410, dx + (drag[0] - e.clientX) / k))
     dy = Math.max(-230, Math.min(230, dy + (drag[1] - e.clientY) / k))
-    drag = [e.clientX, e.clientY]
     paint()
   }
   function keyboard(e: KeyboardEvent) {
@@ -67,6 +84,12 @@
       ArrowRight: [40, 0],
       ArrowUp: [0, -40],
       ArrowDown: [0, 40],
+    }
+    if (['+', '=', '-'].includes(e.key)) {
+      if (e.key === '-' && zoom === 1) modal.close()
+      else if (e.key !== '-' && zoom >= 5) descend()
+      else adjust(e.key === '-' ? 1 / 1.65 : 1.65)
+      return
     }
     const pair = delta[e.key]
     if (!pair) return
@@ -77,9 +100,14 @@
   }
   onMount(() => {
     modal.showModal()
+    el.focus()
+    el.addEventListener('wheel', wheel, { passive: false })
     const observer = new ResizeObserver(paint)
     observer.observe(el)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      el.removeEventListener('wheel', wheel)
+    }
   })
 </script>
 
@@ -94,20 +122,15 @@
       ? 'Simulation locale. Relief, rues et bâtiments imaginés.'
       : 'Local simulation. Terrain, streets and buildings are illustrative.'}
   </p>
-  {#if Walk && walking}
-    {#key room}{#await prepareSite(city.s.seed, room) then site}
-        <svelte:component
-          this={Walk}
-          {room}
-          {site}
-          switchArena={(next) => (room = next)}
-          {city}
-          {target}
-          {fr}
-          back={() => (walking = false)}
-        />
-      {:catch}<p>{fr ? 'Rendu indisponible' : 'Rendering unavailable'}</p>{/await}{/key}{/if}
-  <div hidden={walking}>
+  {#if Walk && walking}<svelte:component
+      this={Walk}
+      {city}
+      {target}
+      {aerial}
+      {fr}
+      back={() => (walking = false)}
+    />{/if}
+  <div class="plan" hidden={walking}>
     <canvas
       bind:this={el}
       tabindex="0"
@@ -115,10 +138,11 @@
       on:keydown={keyboard}
       on:pointerdown={start}
       on:pointermove={move}
-      on:lostpointercapture={() => (drag = undefined)}
+      on:lostpointercapture={(e) => touches.delete(e.pointerId)}
     ></canvas>
     <footer>
-      <button on:click={descend}>{fr ? 'Descendre dans la rue' : 'Street level'} ↓</button>
+      <button on:click={() => descend(true)}>{fr ? 'Survol 3D' : '3D flyover'}</button>
+      <button on:click={() => descend()}>{fr ? 'Descendre dans la rue' : 'Street level'} ↓</button>
       <button on:click={() => adjust(1 / 1.65)} aria-label={fr ? 'Réduire' : 'Zoom out'}>−</button>
       <button on:click={() => focus()}>{fr ? 'Ensemble' : 'Full plan'} ×{zoom.toFixed(1)}</button>
       <button on:click={() => adjust(1.65)} aria-label={fr ? 'Agrandir' : 'Zoom in'}>+</button>
@@ -132,16 +156,45 @@
 <style>
   dialog {
     box-sizing: border-box;
-    background: #0a151d;
+    background: #07152099;
     color: #f0eee6;
-    border: 1px solid #39515c;
-    padding: 16px;
-    border-radius: 16px;
-    width: min(94vw, 1100px);
-    max-height: 96svh;
+    border: none;
+    padding: 0;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    overflow: auto;
   }
   dialog::backdrop {
-    background: #02090dd9;
+    background: #02090d55;
+    backdrop-filter: blur(8px);
+  }
+  header,
+  dialog > p,
+  footer {
+    position: absolute;
+    z-index: 2;
+    left: 12px;
+    right: 12px;
+    padding: 8px 12px;
+    background: #071520ed;
+    border-radius: 14px;
+  }
+  header {
+    top: 10px;
+  }
+  dialog > p {
+    top: 73px;
+    width: fit-content;
+    max-width: 90%;
+    pointer-events: none;
+  }
+  footer {
+    bottom: 12px;
+    width: fit-content;
+    max-width: calc(100% - 24px);
   }
   header,
   footer {
@@ -165,11 +218,28 @@
   canvas {
     display: block;
     width: 100%;
-    height: min(58svh, 650px);
+    height: 100dvh;
     touch-action: none;
     cursor: grab;
-    background: radial-gradient(#20353e, #061016);
-    margin: 10px 0;
+    background: transparent;
+    margin: 0;
+  }
+  @media (max-width: 600px) {
+    strong {
+      font-size: 18px;
+    }
+    dialog > p {
+      font-size: 11px;
+      top: 66px;
+    }
+    footer {
+      padding: 6px;
+      gap: 4px;
+    }
+    footer button {
+      font-size: 12px;
+      padding: 6px;
+    }
   }
   button {
     color: #edd39c;

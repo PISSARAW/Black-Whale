@@ -25,7 +25,7 @@ const config = {
         'script-src': ['self'],
         'style-src': ['self', 'unsafe-inline'],
         'style-src-attr': ['unsafe-inline'],
-        'img-src': ['self', 'data:', 'blob:'],
+        'img-src': ['self', 'data:', 'blob:', 'https://static.wikia.nocookie.net/hunterxhunter/images/'],
         'font-src': ['self', 'data:'],
         'connect-src': ['self'],
         'object-src': ['none'],

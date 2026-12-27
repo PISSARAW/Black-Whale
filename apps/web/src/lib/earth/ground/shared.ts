@@ -4,8 +4,12 @@ export type SiteBuilder = ((scene: Scene, id: number, late: boolean) => Original
   cancel?: () => void
 }
 
-export function prepareSite(id: number, room = ''): Promise<SiteBuilder> | undefined {
-  if (id >= 14 && id <= 18) return import('./whale/island').then((m) => m.whaleIsland)
+// Keep the ship blueprint and the stadium crowd out of unrelated destinations.
+export function prepareSite(id: number, room = '', free = true): Promise<SiteBuilder> | undefined {
+  if ([14, 15, 16, 17, 18].includes(id)) return import('./whale/island').then((m) => m.whaleIsland)
+  if (id === 60 && room) return import('./meteorVisit').then((m) => m.meteorVisit(room))
+  if ([114, 115, 116, 117].includes(id))
+    return import('./ship').then((m) => (scene) => m.shipSite(scene, id, free))
   if ([44, 45, 46].includes(id)) return arenaSite(id, room)
 }
 

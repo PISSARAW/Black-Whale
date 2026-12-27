@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Trail from './Trail.svelte'
   import type { History } from './snapshot.server'
   import type { Viewer } from '../viewer'
   import type { Atlas } from '../types'
@@ -37,6 +38,11 @@
 </script>
 
 <article>
+  <label
+    >{tr('Chapter', 'Chapitre')}
+    {row.chapter}
+    <input type="range" min="0" max={rows.length - 1} bind:value={index} />
+  </label>
   <button disabled={index === 0} on:click={() => index--} aria-label={tr('Previous', 'Précédent')}
     >←</button
   >
@@ -61,10 +67,14 @@
   {#each row.stays as stay, i (i)}<p>
       {stay.actor} · {stay.continuous ? tr('Stay', 'Séjour') : tr('Sighting', 'Observation')} · {stay.start}–{stay.end}
     </p>{/each}
+  {#key row.id}<Trail {row} {places} fr={atlas.fr} />{/key}
   {#each row.legs as leg, i (i)}<p>
       {leg.origin} → {leg.destination} · {modes[leg.mode]}
       {leg.via ?? ''} · Ch. {leg.chapter}
     </p>{/each}
+  <a href={path('earth') + '?chapter=' + row.chapter}
+    >{tr('View atlas at this chapter', 'Voir l’atlas à ce chapitre')} ↗</a
+  >
   {#if pin && viewer}<button on:click={() => viewer?.choose(pin!)}
       >{tr('Locate region', 'Cadrer la région')}</button
     >{/if}
@@ -79,6 +89,12 @@
 </article>
 
 <style>
+  label,
+  input {
+    display: block;
+    width: 100%;
+    accent-color: #edcd87;
+  }
   article {
     border-left: 2px solid #dcb967;
     padding: 6px 12px;

@@ -43,9 +43,13 @@ export function streets(s: Site) {
     for (let j = i; j !== center; j = parent[j]!) add(j, parent[j]!, radius > 5.3)
   }
   const nodes = new Set([...links.values()].flatMap((l) => [l.a, l.b]))
+  if (s.village) return [...links.values()]
   for (const a of nodes)
     for (const b of around(a)) {
-      if (nodes.has(b) && cost(s, a, b) <= 3.4 && s.random(a * 131 + b) < 0.68) add(a, b, false)
+      if (nodes.has(b) && connect(s, a, b)) add(a, b, false)
     }
   return [...links.values()]
+}
+function connect(s: Site, a: number, b: number) {
+  return cost(s, a, b) <= 3.4 && s.random(a * 131 + b) < 0.68
 }

@@ -18,14 +18,19 @@ const cities = [
   [103, 339, 'Swardani City'],
   [106, 339, 'Parasta'],
 ] as const
+function parentOf(n: number) {
+  return n === 97 ? 'he-088' : n >= 68 && n <= 80 ? 'he-066' : undefined
+}
 export function directory(a: Atlas, cap: number) {
   const items = divisions(a, cap)
   for (const [n, gate, label] of cities) {
     if (cap < gate) continue
     const id = 'he-' + String(n).padStart(3, '0')
-    const parent = n === 97 ? 'he-088' : n >= 68 && n <= 80 ? 'he-066' : undefined
+    const parent = parentOf(n)
     const pin = a.pins.find((p) => p.id === id)
     items.push({ id, kind: 'city', name: pin?.label ?? label, focus: pin?.id ?? parent, parent })
   }
+  if (a.pins.some((p) => p.id === 'he-063'))
+    items.push({ id: 'he-063', name: 'Lukso', kind: 'district', focus: 'he-063' })
   return items
 }

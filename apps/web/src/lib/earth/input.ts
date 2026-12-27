@@ -1,3 +1,4 @@
+import { inverse } from './nature/render'
 import { radius, span, vertical } from './sphere'
 import type { Pose, Size, XY } from './types'
 export const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
@@ -11,7 +12,22 @@ export function pan(p: Pose, size: Size, [dx, dy]: XY) {
   const k = p.flat ? 1.3 : 1
   return normalize({ ...p, x: p.x - (dx * k) / (r * span), y: p.y - (dy * k) / (r * vertical) })
 }
+export function zoomAt(pose: Pose, size: Size, change: { at: XY; factor: number }) {
+  const { at, factor } = change
+  const focus = inverse(size, pose)(...at)
+  let next = normalize({ ...pose, zoom: pose.zoom * factor })
+  if (!focus) return next
+  for (let i = 0; i < 4; i++) {
+    const after = inverse(size, next)(...at)
+    if (!after) break
+    next = normalize({ ...next, x: next.x + focus[0] - after[0], y: next.y + focus[1] - after[1] })
+  }
+  return next
+}
 type Controls = {
+  zoom: (change: { factor: number; at?: XY }) => void
+  turn: (delta: XY) => boolean
+  local: () => boolean
   read: () => Pose
   move: (p: Pose) => void
   select: (p: XY) => void
@@ -27,9 +43,9 @@ function keyboard(e: KeyboardEvent, c: Controls, size: Size) {
   }
   const d = delta[e.key],
     p = c.read()
+  if (d && c.local()) return
   if (d) c.move(pan(p, size, d))
-  else if (['+', '=', '-'].includes(e.key))
-    c.move(normalize({ ...p, zoom: p.zoom * (e.key === '-' ? 0.75 : 1.333) }))
+  else if (['+', '=', '-'].includes(e.key)) c.zoom({ factor: e.key === '-' ? 0.75 : 1.333 })
   else if (e.key === 'Home') c.reset()
   else return
   e.preventDefault()
@@ -44,9 +60,13 @@ export function controls(el: HTMLCanvasElement, c: Controls) {
     'wheel',
     (e) => {
       e.preventDefault()
-      const p = c.read()
-      const step = e.deltaY * (e.deltaMode ? 16 : 1)
-      c.move(normalize({ ...p, zoom: p.zoom * Math.exp(clamp(-step * 0.0018, -0.4, 0.4)) }))
+      // Browsers can merge several pixel deltas into one event during a heavy frame.
+      const step = e.deltaMode ? clamp(e.deltaY * 16, -222, 222) : e.deltaY
+      const rect = el.getBoundingClientRect()
+      c.zoom({
+        at: [e.clientX - rect.left, e.clientY - rect.top],
+        factor: Math.exp(clamp(-step * 0.0018, -1.8, 1.8)),
+      })
     },
     { signal, passive: false },
   )
@@ -70,14 +90,14 @@ export function controls(el: HTMLCanvasElement, c: Controls) {
       points.set(e.pointerId, after)
       travel += dist(before, after)
       const p = c.read()
-      if (other)
-        c.move(
-          normalize({
-            ...p,
-            zoom: (p.zoom * dist(after, other)) / Math.max(1, dist(before, other)),
-          }),
-        )
-      else c.move(pan(p, el.getBoundingClientRect(), [after[0] - before[0], after[1] - before[1]]))
+      if (other) {
+        const rect = el.getBoundingClientRect()
+        const at: XY = [(other[0] + after[0]) / 2 - rect.left, (other[1] + after[1]) / 2 - rect.top]
+        c.zoom({ at, factor: dist(after, other) / Math.max(1, dist(before, other)) })
+      } else {
+        const delta: XY = [after[0] - before[0], after[1] - before[1]]
+        if (!c.turn(delta)) c.move(pan(p, el.getBoundingClientRect(), delta))
+      }
     },
     { signal },
   )

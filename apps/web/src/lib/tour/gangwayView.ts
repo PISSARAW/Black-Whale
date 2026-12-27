@@ -27,6 +27,27 @@ export interface GangwayView {
   dispose: () => void
 }
 
+export function royalOutline(): Polygon {
+  return toClockwise([
+    [-145, 0],
+    [-121, -40],
+    [-87.5, -70],
+    [70, -70],
+    [88.9, -66.08],
+    [103.6, -55.44],
+    [114.1, -39.76],
+    [120.4, -20.72],
+    [122.5, 0],
+    [120.4, 20.72],
+    [114.1, 39.76],
+    [103.6, 55.44],
+    [88.9, 66.08],
+    [70, 70],
+    [-87.5, 70],
+    [-121, 40],
+  ])
+}
+
 /** Clip a schematic upper deck to its convex supporting hull. */
 export function clipRoyalDeck(outline: Polygon, hull: Polygon): Polygon {
   const winding =
@@ -76,24 +97,7 @@ export function buildGangwayView(
   if (!sourceTier || !royalTier) return null
   const tier = sourceTier
   const royal = royalTier
-  const royalHull: Polygon = toClockwise([
-    [-145, 0],
-    [-121, -40],
-    [-87.5, -70],
-    [70, -70],
-    [88.9, -66.08],
-    [103.6, -55.44],
-    [114.1, -39.76],
-    [120.4, -20.72],
-    [122.5, 0],
-    [120.4, 20.72],
-    [114.1, 39.76],
-    [103.6, 55.44],
-    [88.9, 66.08],
-    [70, 70],
-    [-87.5, 70],
-    [-121, 40],
-  ])
+  const royalHull = royalOutline()
   const routes = ship.links.filter(
     (link) => link.retractable && ship.spaces.get(link.from)?.tierId === tier.id,
   )

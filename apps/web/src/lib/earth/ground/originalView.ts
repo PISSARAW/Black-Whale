@@ -1,15 +1,25 @@
-import { Color, Fog, Light, PerspectiveCamera, Scene, WebGLRenderer } from 'three'
+import {
+  ACESFilmicToneMapping,
+  Color,
+  Fog,
+  Light,
+  PerspectiveCamera,
+  Scene,
+  WebGLRenderer,
+} from 'three'
 import type { SiteBuilder } from './shared'
+import { builder } from './originals'
 import type { Eye } from './render'
 import type { Space } from './move'
 import type { Visitor } from './arrival'
+import { smooth } from '../urban/approach'
 
 export function originalView(
   canvas: HTMLCanvasElement,
   id: number,
   options: { late: boolean; v: Visitor; space: Space; site?: SiteBuilder },
 ) {
-  const build = options.site
+  const build = options.site ?? builder(id)
   if (!build) return
   const gl = canvas.getContext('webgl2', { antialias: true })
   if (!gl) {
@@ -25,10 +35,16 @@ export function originalView(
   canvas.dataset.source = model.source
   const camera = new PerspectiveCamera(65, 1, 0.045, 18000)
   const renderer = new WebGLRenderer({ canvas, context: gl, antialias: true })
+  model.nav?.bind(options.v, renderer, camera)
+  renderer.localClippingEnabled = true
   if (scene.children.some((o) => o instanceof Light && o.castShadow)) {
     renderer.shadowMap.enabled = true
     renderer.shadowMap.autoUpdate = false
     renderer.shadowMap.needsUpdate = true
+  }
+  if (model.source.startsWith('meteor-city')) {
+    renderer.toneMapping = ACESFilmicToneMapping
+    renderer.toneMappingExposure = 1.17
   }
   const lights = scene.children
     .filter((l): l is Light => l instanceof Light)
@@ -51,6 +67,7 @@ export function originalView(
   return {
     extent: model.extent,
     names: model.names,
+    nav: model.nav,
     look: model.look,
     paint(v: Eye) {
       const w = canvas.clientWidth,
@@ -67,10 +84,15 @@ export function originalView(
       camera.rotation.set(-v.pitch, v.yaw + Math.PI, v.roll, 'YXZ')
       model.frame?.(camera, v)
       renderer.render(scene, camera)
+      model.nav?.after()
     },
     destroy() {
       model.dispose()
       renderer.dispose()
     },
   }
+}
+export function originalFlight(rise: number, extent: number) {
+  const height = Math.expm1((Math.log1p(rise) * Math.log1p(extent)) / Math.log(1401))
+  return { rise: height, lag: 0, pitch: Math.atan2(height, 5 + smooth(0, 40, height) * 2) }
 }

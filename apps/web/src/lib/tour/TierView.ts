@@ -212,7 +212,7 @@ const DETAIL_BUILDERS: readonly RoomDetailBuilder[] = [
 ]
 
 /** Builds and disposes the shared-buffer visual representation of a deck. */
-function* roomDetails(options: RoomDetailOptions): Generator<void, Three.Group | null> {
+export function* roomDetails(options: RoomDetailOptions): Generator<void, Three.Group | null> {
   for (const builder of DETAIL_BUILDERS) {
     const prepared = builder(options)
     const group = prepared && 'next' in prepared ? yield* prepared : prepared

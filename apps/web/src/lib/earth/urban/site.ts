@@ -8,7 +8,8 @@ export const center = (side * side - 1) / 2
 // A separate local frame, never used to place a town in the atlas.
 export function site(id: string) {
   const seed = Number(id.slice(3))
-  const maritime = seed === 47 || seed === 76
+  const maritime = [14, 15, 19, 30, 47, 76, 78, 90, 114, 119].includes(seed)
+  const village = [14, 15, 16, 21, 22, 30, 38, 39, 40, 63, 64, 72, 90, 94, 119, 131].includes(seed)
   const relief = Array.from({ length: side * side }, (_, i) => {
     const a = x(i),
       b = y(i)
@@ -17,6 +18,6 @@ export function site(id: string) {
     const slope = maritime ? Math.min(1, (a - 1) / 4) : 1
     return Math.round(18 * hills * slope)
   })
-  return { seed, maritime, relief, random: (i: number) => hash(seed, i) }
+  return { seed, maritime, village, relief, random: (i: number) => hash(seed, i) }
 }
 export type Site = ReturnType<typeof site>

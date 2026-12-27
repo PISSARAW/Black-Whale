@@ -5,7 +5,7 @@ let world: Layers | undefined
 self.onmessage = ({ data }: MessageEvent<{ atlas: Atlas; resolution: number } | RequestFrame>) => {
   if ('atlas' in data) {
     world = layers(data.atlas, data.resolution)
-    self.postMessage({ ready: true })
+    self.postMessage({ ready: world })
     return
   }
   if (!world) return

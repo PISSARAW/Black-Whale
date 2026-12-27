@@ -14,6 +14,7 @@
   export let atlas: Atlas
   export let data: Bundle
   export let viewer: Viewer | undefined
+  export let locate: (id: string) => void
   export let openCity: (e: Entry) => void
   const tr = (en: string, fr: string) => (atlas.fr ? fr : en)
   const { places, sectors, log } = data
@@ -118,7 +119,7 @@
           >{tr('Geography lab', 'Laboratoire géographique')} ↗</a
         >{/if}
     </nav>
-    {#if data.records}<References records={data.records} fr={atlas.fr} />{/if}
+    {#if data.records}<References {locate} records={data.records} fr={atlas.fr} />{/if}
     {#if tab === 'history' && data.history}
       <Chronicle rows={data.history} {atlas} {places} {viewer} city={openCity} />
     {:else if tab === 'places' && area && point}
@@ -135,6 +136,9 @@
           <select aria-label={tr('Stop', 'Étape')} bind:value={node}>
             {#each area.nodes as n, i (n.id)}<option value={i}>{i + 1} · {n.label}</option>{/each}
           </select>
+          <button on:click={() => locate(point.id)}
+            >{tr('View on globe', 'Voir sur le globe')} ↗</button
+          >
           {#key point.id}<Bookmark id={point.id} fr={atlas.fr} />{/key}
           {#if city}<button on:click={() => openCity(city)}
               >{tr('City plan', 'Plan urbain')} ↗</button
@@ -165,6 +169,9 @@
             >{fog
               ? tr('Lift fog', 'Lever le brouillard')
               : tr('Restore fog', 'Rétablir le brouillard')}</button
+          >
+          <button on:click={() => locate('sector-' + sector.id)}
+            >{tr('View on globe', 'Voir sur le globe')} ↗</button
           >
           {#key sector.id}<Bookmark id={'sector-' + sector.id} fr={atlas.fr} />{/key}
           {#if sector.scene === 'wild'}<button on:click={() => seed++}

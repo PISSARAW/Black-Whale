@@ -1,3 +1,4 @@
+import { regions } from './regions.server'
 import { directory } from './urban/sites.server'
 import { mainlands } from '../../../../../packages/canon-compiler/src/geography/atlas/mainlands'
 import { islands } from '../../../../../packages/canon-compiler/src/geography/atlas/islands'
@@ -114,5 +115,6 @@ export function catalogue(limit: number | null, fr: boolean): Atlas {
     pins,
     home: factor,
   }
+  regions(atlas, cap, convert)
   return { ...atlas, directory: directory(atlas, cap) }
 }

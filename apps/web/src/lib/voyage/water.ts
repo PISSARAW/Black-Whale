@@ -71,6 +71,7 @@ export function openSea(phase: { value: number }, settings?: SeaSettings) {
   const material = new THREE.ShaderMaterial({
     side: THREE.DoubleSide,
     uniforms: {
+      worldToSea: { value: new THREE.Matrix4() },
       phase,
       waveScale,
       wakeScale,
@@ -108,6 +109,7 @@ export function openSea(phase: { value: number }, settings?: SeaSettings) {
       uniform float wakeScale;
       varying vec3 sea;
       ${swell}
+      uniform mat4 worldToSea;
       uniform float daylight;
       uniform vec3 horizon;
       uniform vec3 air;
@@ -132,8 +134,9 @@ export function openSea(phase: { value: number }, settings?: SeaSettings) {
           mix(hash(i+vec2(0.,1.)), hash(i+vec2(1.,1.)), f.x), f.y);
       }
       void main() {
+        vec3 localEye = (worldToSea * vec4(cameraPosition, 1.)).xyz;
         vec2 p = sea.xz;
-        vec3 view = normalize(cameraPosition - sea);
+        vec3 view = normalize(localEye - sea);
         vec3 wave = waves(p);
         if (submerged > 0. && !gl_FrontFacing) {
           float sheet = noise(p*1.35 + vec2(0.,-.73*phase));
@@ -156,7 +159,7 @@ export function openSea(phase: { value: number }, settings?: SeaSettings) {
           sin(dot(p, vec2(1.63, 1.15)) - 11.*phase) * cos(dot(p, vec2(.93, -2.05)) - 8.*phase),
           cos(dot(p, vec2(1.86, -.97)) - 9.*phase)
         );
-        float nearWater = 1.-smoothstep(24.,82.,length(cameraPosition-sea));
+        float nearWater = 1.-smoothstep(24.,82.,length(localEye-sea));
         vec2 smallChop = vec2(
           noise(p*1.65 + vec2(0.,-.43*phase)),
           noise(p*1.91 + vec2(-.38*phase,0.))
@@ -174,7 +177,7 @@ export function openSea(phase: { value: number }, settings?: SeaSettings) {
         vec3 farSea = mix(mix(vec3(.089, .152, .190), vec3(.34,.36,.4), daylight), horizon, tint);
         vec3 light = normalize(vec3(-.72, .29, -.62));
         float shimmer = pow(max(0., dot(reflected, light)), 22.);
-        float distanceToEye = length(cameraPosition - sea);
+        float distanceToEye = length(localEye - sea);
         vec3 deep = mix(vec3(.010, .037, .054) + vec3(.055,.058,.060)*daylight, water, tint);
         vec3 color = mix(deep, farSea, mix(.91, .54, tint)*sky);
         color += vec3(.15, .16, .15)*shimmer;

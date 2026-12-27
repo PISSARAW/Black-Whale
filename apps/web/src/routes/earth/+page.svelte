@@ -11,6 +11,7 @@
     journey: Bundle
     report: Audit | null
     cap: number | null
+    edition: number | null
   }
 </script>
 
@@ -27,11 +28,12 @@
       ? 'Ce repère est indisponible pour cette lecture.'
       : 'This reference is unavailable for this reading limit.'}
   </p>{/if}
-{#key data.atlas}<Earth journey={data.journey} atlas={data.atlas} />{#if data.report}<Lab
-      atlas={data.atlas}
-      rows={data.report}
-      cap={data.cap}
-    />{/if}{/key}
+{#key data.atlas}<Earth
+    cap={data.cap}
+    edition={data.edition}
+    journey={data.journey}
+    atlas={data.atlas}
+  />{#if data.report}<Lab atlas={data.atlas} rows={data.report} cap={data.cap} />{/if}{/key}
 
 {#if data.journey.history?.length}<p class="edition">
     {data.atlas.fr ? 'Dernier repère visible' : 'Latest visible checkpoint'} · Ch. {data.journey.history.at(

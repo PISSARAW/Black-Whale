@@ -50,16 +50,23 @@ function surface(anchor: Anchor, layers: Layers) {
     transparent: true,
     depthWrite: false,
     depthTest: false,
-    uniforms: { scale: { value: [1, 1] }, progress: { value: 0 }, dark: { value: 0 } },
+    uniforms: {
+      scale: { value: [1, 1] },
+      progress: { value: 0 },
+      dark: { value: 0 },
+      cloudLayer: { value: 1 },
+    },
     vertexShader: `
     attribute vec3 tint;
     varying vec3 albedo;
     varying vec3 ground;
+    varying vec2 atlasUV;
     uniform vec2 scale;
     uniform float progress;
     void main(){
       vec2 xy=position.xy*scale;
-      float rise=position.z*.16*smoothstep(0.,.45,progress);
+      float rise=position.z*.045*sin(progress*3.14159);
+      atlasUV=position.xy;
       ground=vec3(xy,rise);
       albedo=tint;
       gl_Position=vec4(xy.x,xy.y+rise,0.,1.);
@@ -67,14 +74,30 @@ function surface(anchor: Anchor, layers: Layers) {
     fragmentShader: `
     varying vec3 albedo;
     varying vec3 ground;
-    uniform float progress,dark;
+    varying vec2 atlasUV;
+    uniform float progress,dark,cloudLayer;
+    float vapor(vec2 p){
+      vec2 f=fract(p);
+      f=f*f*(3.-2.*f);
+      vec2 a=floor(p);
+      vec4 v=fract(sin(dot(a,vec2(13.71,37.31))+vec4(0.,13.71,37.31,51.02))*1249.17);
+      return mix(mix(v.x,v.y,f.x),mix(v.z,v.w,f.x),f.y);
+    }
     void main(){
       vec3 n=normalize(cross(dFdx(ground),dFdy(ground)));
       float light=.78+.38*max(0.,dot(n,normalize(vec3(-.6,.6,.65))));
-      float radius=length(ground.xy);
-      float aperture=mix(-.42,1.92,progress);
-      float a=smoothstep(aperture-.38,aperture+.38,radius);
-      vec3 rgb=mix(albedo*light,vec3(.69,.78,.85),.13*progress);
+      // Vary the handoff along topographic features, fixed in atlas space.
+      float ridge=clamp(ground.z*16.,0.,1.);
+      float coast=clamp((albedo.b-albedo.r)*2.,0.,1.);
+      vec2 uv=atlasUV*310.;
+      float clouds=.52*vapor(uv)+.32*vapor(uv*3.1)+.16*vapor(uv*9.7);
+      float delay=.06*ridge+.09*coast+.13*clouds;
+      // Obscure the atlas coastline before exposing the local geometry.
+      float clearAir=smoothstep(.59+delay*.34,.68+delay*.34,progress);
+      float a=1.-mix(clearAir,smoothstep(.59+delay,.81+delay*.66,progress),cloudLayer);
+      float veil=smoothstep(.35,.68,progress)*cloudLayer;
+      vec3 haze=mix(vec3(.48,.60,.69),vec3(.94,.97,.99),clouds);
+      vec3 rgb=mix(albedo*light,haze,veil);
       gl_FragColor=vec4(rgb*(1.-.66*dark),a);
     }`,
   })
@@ -91,15 +114,16 @@ export function approachTerrain(anchor?: Anchor) {
     paint(renderer: WebGLRenderer, v: Eye) {
       const level = v.level ?? 100,
         layers = anchor?.region.layers
-      if (!anchor || !layers || level < 20 || level >= 43) return
+      if (!anchor || !layers || level < 20 || level >= 31) return
       map ??= surface(anchor, layers)
       const { width, height } = renderer.domElement
       const zoom = regionalZoom(anchor) ? 36 + (level - 20) / 1.25 : level
       const r = radius({ width, height }, { zoom, x: 0, y: 0, flat: false })
       const u = map.material.uniforms
       u.scale!.value = terrainScale(anchor, r, { width, height })
-      u.progress!.value = smooth(21, 43, level)
+      u.progress!.value = smooth(22, 31, level)
       u.dark!.value = v.darkness ?? 0
+      u.cloudLayer!.value = Number(anchor.region.clouds !== false)
       const clear = renderer.autoClear
       renderer.autoClear = false
       try {

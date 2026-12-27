@@ -1,8 +1,16 @@
+import { finishes } from './finish'
 import { Group, InstancedMesh } from 'three'
 import { Scenery } from './whale/shapes'
 import type { Eye } from './render'
 
-type Cell = { x: number; y: number; z: number; items: Scenery; group?: Group }
+type Cell = {
+  x: number
+  y: number
+  z: number
+  items: Scenery
+  group?: Group
+  surface?: ReturnType<typeof finishes>
+}
 function partition(source: Scenery) {
   const cells = new Map<string, Cell>()
   for (const kind of Object.keys(source.parts) as (keyof Scenery['parts'])[]) {
@@ -23,6 +31,8 @@ function partition(source: Scenery) {
   return [...cells.values()]
 }
 function release(cell: Cell) {
+  cell.surface?.dispose()
+  cell.surface = undefined
   cell.group?.removeFromParent()
   cell.group?.children.forEach((mesh) => {
     if (mesh instanceof InstancedMesh) {
@@ -35,15 +45,22 @@ function release(cell: Cell) {
 }
 export function nearby(root: Group, source: Scenery) {
   const cells = partition(source)
+  root.userData.streamsDetails = true
   return (v: Eye) => {
+    const yaw = v.yaw ?? 0
     let next: Cell | undefined,
       best = 88
     for (const cell of cells) {
       const d = Math.hypot(v.x - cell.x, v.height - cell.y, v.z - cell.z)
       if (cell.group) {
         if (d > 112) release(cell)
-      } else if (d < best) {
-        best = d
+        else cell.surface?.frame(v, !!v.inside)
+      } else if (d < 88) {
+        // Prefer visible cells, but always bring in the immediate surroundings.
+        const along = (cell.x - v.x) * Math.sin(yaw) + (cell.z - v.z) * Math.cos(yaw)
+        const rank = d - Math.max(0, along) * 0.32
+        if (rank >= best) continue
+        best = rank
         next = cell
       }
     }
@@ -52,6 +69,8 @@ export function nearby(root: Group, source: Scenery) {
     const group = new Group()
     group.name = 'street-detail'
     next.items.build(group)
+    next.surface = finishes(group, root.userData.earthSeed ?? 0)
+    next.surface.frame(v, !!v.inside)
     next.group = group
     root.add(group)
   }

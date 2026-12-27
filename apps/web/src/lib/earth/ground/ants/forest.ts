@@ -21,7 +21,16 @@ function trail(p: SetPiece, river = false) {
   lawn(p, (x, z) => Math.abs(x) < 4 || (river && Math.abs(z + 6) < 2.6))
 }
 function roots(p: SetPiece, x: number, z: number) {
-  p.add('pole', [x, 8, z], [2.12, 16, 2.12], bark)
+  const height = 13 + hash(x, z) * 7
+  const fork = x + hash(z, x) * 1.8 - 0.9
+  p.beam([x, -0.55, z], [fork, height, z], 2.08, bark)
+  for (let i = 0; i < 5; i++) {
+    const a = hash(i, x + z) * tau
+    const u = fork + Math.cos(a) * 3.2,
+      v = z + Math.sin(a) * 3.2
+    p.beam([fork, height * 0.51 + i * 0.51, z], [u, height * 0.87, v], 0.48, bark, 0)
+    p.add('leaf', [u, height * 0.87, v], [2.5, 2.1, 2.8], i % 2 ? 0x395d30 : 0x516f32)
+  }
   p.block(x, z, 2.31, 2.31)
   for (let j = 0; j < 7; j++) {
     const a = (j * tau) / 7
@@ -34,7 +43,7 @@ function roots(p: SetPiece, x: number, z: number) {
     )
     p.add(
       'leaf',
-      [x + 3 * Math.cos(a), 13 + hash(j, x) * 6, z + 3 * Math.sin(a)],
+      [x + 3 * Math.cos(a), height - 2 + hash(j, x) * 6, z + 3 * Math.sin(a)],
       [5, 4, 5],
       j % 2 ? 0x37613c : 0x639044,
     )
@@ -44,7 +53,8 @@ export function ngl(p: SetPiece) {
   trail(p)
   grove(p, (x) => Math.abs(x) < 13)
   for (const s of [-1, 1])
-    for (let i = 0; i < 8; i++) roots(p, s * (7 + hash(i, s) * 4), i * 12 - 42)
+    for (let i = 0; i < 8; i++)
+      roots(p, s * (7 + hash(i, s) * 4), i * 12 - 42 + (hash(s, i) - 0.5) * 7)
 }
 export function clearing(p: SetPiece) {
   p.base(0x869d52)

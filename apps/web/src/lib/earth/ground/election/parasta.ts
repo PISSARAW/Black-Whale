@@ -1,3 +1,4 @@
+import { fixtures } from '../neighborhood/fixtures'
 import * as T from 'three'
 import { type District, ink } from '../york/city'
 import { hills, tree, iron, glass, cream, hash } from '../exam/kit'
@@ -96,6 +97,7 @@ export function parasta(p: District) {
       tree(p, [side * 9, 0, z], 7.2)
       p.high([side * 22, h / 2, z], [15, h, 9.81], i % 2 ? 0xb7b5a6 : 0x95afb9)
       p.block(side * 22, z, 7.77, 5)
+      fixtures(p, [side * 22, h, z], 0x59686c)
       p.box([side * 14, 3.4, z], [2, 0.29, 9.7], i % 2 ? 0x7b474c : 0x3c7779)
     }
     for (let i = 0; i < 7; i++) p.box([side * 7, 0.04, -10 - i * 1.12], [13, 0.05, 0.52], cream)

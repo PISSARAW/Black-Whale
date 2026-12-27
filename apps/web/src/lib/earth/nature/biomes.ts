@@ -47,7 +47,7 @@ function light(f: Field, i: number) {
   const slope = dx + dy * 0.82
   return 0.56 + 0.85 * unit(0.53 + 2.7 * slope) + 0.16 * (hash(i % w, Math.floor(i / w)) - 0.5)
 }
-const channel: RGB = [68, 163, 168]
+const channel: RGB = [49, 112, 121]
 export function texture(s: Surface) {
   const { width, height, mask, elevation } = s.f
   const rgba = new Uint8ClampedArray(mask.length * 4)
@@ -56,7 +56,7 @@ export function texture(s: Surface) {
       ? landColor(s, i)
       : seabed(-elevation[i]!, i % width, Math.floor(i / width))
     const brightness = mask[i] ? light(s.f, i) : 1
-    const river = mask[i] ? unit((s.rivers.flow[i]! - 65) / 220) * 0.85 : 0
+    const river = mask[i] ? unit((s.rivers.flow[i]! - 95) / 360) * 0.67 : 0
     for (let k = 0; k < 3; k++) rgba[4 * i + k] = mix(color[k]! * brightness, channel[k]!, river)
     // Alpha is an internal water flag, never sent directly to the display.
     rgba[4 * i + 3] = mask[i] ? 0 : 255

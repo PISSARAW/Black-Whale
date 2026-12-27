@@ -1,3 +1,4 @@
+import { nearby } from '../nearby'
 import * as T from 'three'
 import { heavensSky } from '../heavensSky'
 import type { Original } from '../originals'
@@ -20,6 +21,7 @@ export function whaleIsland(scene: T.Scene, id: number): Original {
   village(p)
   forest(p)
   const obstacles = p.barriers
+  const updateDetail = nearby(group, p)
   p.build(group)
   const sky = heavensSky(),
     sea = water(false),
@@ -65,6 +67,7 @@ export function whaleIsland(scene: T.Scene, id: number): Original {
       (pier(x, z) || (coast(x, z) > 0.056 && pond(x, z) > 11.9)) &&
       !obstacles.some((b) => Math.abs(x - b.x) < b.w && Math.abs(z - b.z) < b.d),
     frame(camera, v) {
+      updateDetail(v)
       const fov = camera.aspect < 0.72 ? 91 : 65
       if (camera.fov !== fov) {
         camera.fov = fov

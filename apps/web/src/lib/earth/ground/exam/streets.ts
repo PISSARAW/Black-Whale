@@ -1,3 +1,4 @@
+import { fixtures } from '../neighborhood/fixtures'
 import { type SetPiece, wood, cream, red, glass, iron, hash, tiles } from './kit'
 const jade = 0x26695f
 function building(p: SetPiece, [x, z]: [number, number], level: number) {
@@ -18,6 +19,7 @@ function building(p: SetPiece, [x, z]: [number, number], level: number) {
     }
   }
   p.box([x, h, z], [9.45, 0.46, 9.12], 0x83564a)
+  fixtures(p, [x, h + 0.23, z], 0x83564a)
 }
 function street(p: SetPiece, city: boolean) {
   tiles(p, [46, 46], city ? 0xe4c498 : 0xc2bdb2)

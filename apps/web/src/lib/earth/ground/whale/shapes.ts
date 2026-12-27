@@ -1,8 +1,10 @@
+import { grass } from './grass'
 import * as T from 'three'
 export type XYZ = [number, number, number]
 type Item = { pos: XYZ; size: XYZ; color: number; rotation: XYZ | T.Quaternion }
 export class Scenery {
   parts = {
+    grass: [] as Item[],
     box: [] as Item[],
     leaf: [] as Item[],
     round: [] as Item[],
@@ -37,19 +39,28 @@ export class Scenery {
   }
   build(group: T.Group) {
     const geometries = {
-      box: new T.BoxGeometry(),
-      leaf: new T.IcosahedronGeometry(1, this.parts.leaf.length < 2800 ? 1 : 0),
-      round: new T.DodecahedronGeometry(1),
-      pole: new T.CylinderGeometry(1, 1, 1, 9),
-      cone: new T.CylinderGeometry(0.13, 1, 1, 7),
+      grass,
+      box: () => new T.BoxGeometry(),
+      leaf: () =>
+        new T.IcosahedronGeometry(
+          1,
+          this.parts.leaf.length < 650 ? 2 : this.parts.leaf.length < 2800 ? 1 : 0,
+        ),
+      round: () => new T.DodecahedronGeometry(1),
+      pole: () => new T.CylinderGeometry(1, 1, 1, 9),
+      cone: () => new T.CylinderGeometry(0.13, 1, 1, 7),
     }
     const o = new T.Object3D()
     for (const key of Object.keys(geometries) as (keyof typeof geometries)[]) {
       const items = this.parts[key]
       if (!items.length) continue
-      const mat = new T.MeshLambertMaterial({ flatShading: key === 'box' })
+      const mat = new T.MeshStandardMaterial({ roughness: key === 'leaf' ? 0.74 : 0.86 })
+      if (key === 'grass') {
+        mat.side = T.DoubleSide
+        mat.vertexColors = true
+      }
       mat.userData.earthShape = key
-      const mesh = new T.InstancedMesh(geometries[key], mat, items.length)
+      const mesh = new T.InstancedMesh(geometries[key](), mat, items.length)
       items.forEach(({ pos, size, color, rotation }, i) => {
         o.position.set(...pos)
         o.scale.set(...size)

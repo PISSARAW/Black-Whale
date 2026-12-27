@@ -46,7 +46,7 @@
   $: local = !!city && city.zoom >= 40 && blend > 0.99
   $: if (!local || searching || menu) showViews = false
   $: blend = city
-    ? smooth(21, 32, city.zoom) *
+    ? smooth(24, 27, city.zoom) *
       (1 - smooth(0.06, 0.14, Math.hypot(city.dx, city.dy) / Math.min(width, height)))
     : 0
   function zoomTo(z: number) {
@@ -286,7 +286,6 @@
           class="descent"
           style:opacity={blend}
           style:transform={'translate(' + city.dx + 'px,' + city.dy + 'px)'}
-          style:--radius={8 + smooth(20, 44, city.zoom) * 145 + '%'}
         >
           <svelte:component
             this={Walk}

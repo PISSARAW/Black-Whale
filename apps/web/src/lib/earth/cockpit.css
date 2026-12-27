@@ -291,14 +291,6 @@ body:has(.earth.immersive) {
   inset: 0;
   pointer-events: none;
 }
-.earth .descent .street {
-  mask-image: radial-gradient(
-    circle farthest-corner,
-    black calc(var(--radius) * 0.68),
-    transparent var(--radius)
-  );
-}
-
 .earth .descent .street,
 .earth .descent .street canvas {
   width: 100%;

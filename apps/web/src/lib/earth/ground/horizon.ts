@@ -1,3 +1,4 @@
+import { profile } from './neighborhood/profiles'
 import {
   BufferGeometry,
   Color,
@@ -11,31 +12,35 @@ import { smooth } from '../urban/approach'
 import { noise } from '../nature/field'
 import type { Layers } from '../nature/landscape'
 import type { Original } from './originals'
+import { coordinates } from './geography'
 import { terrain } from '../terrain'
 
-export function foothillMesh(anchor: Anchor, world: Layers, radius: number) {
+export function foothillMesh(
+  anchor: Anchor,
+  world: Layers,
+  site: { radius: number; origin: readonly number[] },
+) {
+  const { radius, origin } = site
   const pos: number[] = [],
     colors: number[] = [],
     indices: number[] = []
   const color = new Color(),
     segments = 120
-  // Local scenes use metres. Convert the distant ring back into atlas space,
-  // accounting for the globe's 5:3 drawing and the local latitude.
-  const [lon, lat] = anchor.at
-  const aspect = 0.6 / Math.cos((lat - 0.5) * 1.56)
-  for (let row = 0; row <= 28; row++) {
-    const t = row / 28,
-      r = radius * (0.68 + 3.1 * t * t)
+  // The central apron sits below the authored floor. Extra rings cover the
+  // entire approach frustum, including wide screens, without an empty annulus.
+  for (let row = 0; row <= 56; row++) {
+    const t = row / 56
+    const r = row === 0 ? 0 : 6 * Math.expm1(t * Math.log1p(14500 / 6))
     for (let i = 0; i < segments; i++) {
       const a = (i / segments) * Math.PI * 2
       const x = r * Math.cos(a),
         z = r * Math.sin(a)
-      const u = lon + (x * aspect) / 130000,
-        v = lat + z / 130000
+      const [u, v] = coordinates(anchor, x - origin[0]!, z - origin[1]!)
       const ground = sample(world, u, v)
       const ridge = 1 - Math.abs(2 * noise(u * 1100, v * 1100) - 1)
       const height = (0.04 + ground.height * 0.74 + ridge ** 3 * 0.17) * (1 - ground.water)
-      const y = radius * (height * smooth(0, 0.52, t) - 0.025)
+      const edge = radius * (0.91 + 0.23 * noise(u * 713, v * 713))
+      const y = -2 + smooth(edge, edge * 2.35, r) * height * 148
       pos.push(x, y, z)
       color.setRGB(ground.r, ground.g, ground.b).convertSRGBToLinear()
       colors.push(color.r, color.g, color.b)
@@ -54,14 +59,38 @@ export function foothillMesh(anchor: Anchor, world: Layers, radius: number) {
   mesh.name = 'atlas-horizon'
   return mesh
 }
+export function mappedExterior(model: Original, anchor: Anchor) {
+  return (
+    !model.indoor &&
+    !model.nav &&
+    model.extent >= 48 &&
+    model.extent < 4000 &&
+    terrain(anchor.id) !== 'deck'
+  )
+}
+function footprint(model: Original, anchor: Anchor) {
+  const urban = ['york-shin/york-shin', 'york-shin/continental', 'york-shin/motoba'].includes(
+    model.source,
+  )
+  return urban ? 360 : profile(Number(anchor.id.slice(3))) ? 255 : Math.max(85, model.extent * 0.72)
+}
 export function horizon(scene: Scene, anchor?: Anchor, model?: Original) {
   let mesh: ReturnType<typeof foothillMesh> | undefined
-  const outside = model && !model.indoor && !model.nav && model.extent >= 48
-  const enabled = outside && anchor && terrain(anchor.id) !== 'deck'
+  let layers: Layers | undefined, flat: boolean | undefined
+  const enabled = model && anchor && mappedExterior(model, anchor)
   return {
     frame() {
-      if (!enabled || mesh || !anchor.region.layers) return
-      mesh = foothillMesh(anchor, anchor.region.layers, Math.max(105, model.extent * 0.84))
+      if (!enabled || !anchor.region.layers) return
+      if (mesh && layers === anchor.region.layers && flat === anchor.region.flat) return
+      mesh?.removeFromParent()
+      mesh?.material.dispose()
+      mesh?.geometry.dispose()
+      layers = anchor.region.layers
+      flat = anchor.region.flat
+      mesh = foothillMesh(anchor, anchor.region.layers, {
+        radius: footprint(model, anchor),
+        origin: model.at,
+      })
       scene.add(mesh)
     },
     dispose() {

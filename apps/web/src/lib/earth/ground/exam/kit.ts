@@ -80,12 +80,12 @@ export function lawn(p: SetPiece, clear: (x: number, z: number) => boolean) {
       z = hash(i, 44) * 66 - 33
     if (clear(x, z)) continue
     const y = p.floor(x, z)
-    for (let j = -1; j < 2; j++)
-      p.add('leaf', [x + j * 0.1, y + 0.14, z], [0.09, 0.32, 0.06], i % 2 ? 0x789836 : 0xaabc54, [
-        0,
-        0,
-        j * 0.57,
-      ])
+    const h = 0.21 + hash(x, z) * 0.32
+    p.add('grass', [x, y - 0.012, z], [0.32, h, 0.32], i % 2 ? 0x789836 : 0xaabc54, [
+      0,
+      hash(i, 32) * tau,
+      0,
+    ])
     if (i % 11 === 0)
       p.add('round', [x, y + 0.38, z], [0.1, 0.09, 0.1], i % 2 ? 0xffdda1 : 0xfff8d3)
   }

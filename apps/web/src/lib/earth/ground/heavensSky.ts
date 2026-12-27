@@ -2,7 +2,7 @@ import { BackSide, Mesh, ShaderMaterial, SphereGeometry } from 'three'
 
 // A distant cloud layer projected along each view ray, independent of walk speed.
 export function heavensSky() {
-  return new Mesh(
+  const sky = new Mesh(
     new SphereGeometry(8000, 32, 20),
     new ShaderMaterial({
       side: BackSide,
@@ -42,4 +42,6 @@ export function heavensSky() {
    `,
     }),
   )
+  sky.name = 'earth-sky'
+  return sky
 }

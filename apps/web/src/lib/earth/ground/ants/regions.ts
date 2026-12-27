@@ -1,3 +1,4 @@
+import { fixtures } from '../neighborhood/fixtures'
 import { type SetPiece, hash, hills, tree, wood, cream, iron, glass, tau, tiles } from '../exam/kit'
 import { hut } from './forest'
 function sea(p: SetPiece) {
@@ -124,6 +125,7 @@ function block(p: SetPiece, x: number, z: number) {
   p.block(x, z, 4.75, 5.12)
   const u = x - Math.sign(x) * 4.54
   p.box([x, h, z], [9.6, 0.39, 10], iron)
+  fixtures(p, [x, h + 0.2, z], iron)
   for (let j = 0; j < 3; j++)
     for (let y = 2; y < h - 1; y += 3) {
       p.box([u, y, z + (j - 1) * 3], [0.17, 1.95, 1.6], glass)

@@ -19,6 +19,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
   let token = 0,
     timer = 0
   let mode: LayerMode = 'clouds'
+  region(atlas).clouds = true
   let current: HTMLCanvasElement | undefined
   let live: ReturnType<typeof gpu>
   let quick: ReturnType<typeof preview> | undefined
@@ -162,6 +163,7 @@ export function nature(atlas: Atlas, refresh: () => void, failed: () => void) {
     mode(value: LayerMode) {
       if (mode === value) return
       mode = value
+      region(atlas).clouds = mode === 'clouds'
       current = undefined
       invalidate()
       refresh()

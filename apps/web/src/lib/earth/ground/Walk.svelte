@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { returnPoint } from './geography'
+  let resume: ReturnType<typeof returnPoint> | undefined
+  import { streetFlight } from './neighborhood/profiles'
   import { frameGuard } from './frameGuard'
   import Weather from './Weather.svelte'
   import { localWeather, approachLevel } from './daylight'
   import { originalView, cameraPath } from './originalView'
-
   import { prepareSite, type SiteBuilder } from './shared'
   import type { DeckNavigation } from './deckNavigation'
   export let freeShip = false
@@ -41,6 +43,7 @@
   import { renderStreet } from './render'
   import { ambience } from './ambience'
   export let city: LocatedCity
+  const avenue = streetFlight(city.s.seed)
   export let target: number
   export let aerial = false
   export let zoom = 0
@@ -143,16 +146,19 @@
     return Number(names.some((k) => keys.has(k)))
   }
   $: towerFlight = arena && !inRing && extent
+  function northOffset(yaw: number) {
+    return avenue ? 0 : Math.atan2(Math.sin(Math.PI - yaw), Math.cos(Math.PI - yaw))
+  }
   function position(dt: number, seconds: number, calm: boolean) {
     const goal = aerial ? 145 : 0
     altitude += (goal - altitude) * (calm ? 1 : 1 - Math.exp(-dt * 4))
-    const flight = integrated ? cameraPath(approachZoom, extent) : undefined
+    const flight = integrated ? cameraPath(approachZoom, extent, avenue) : undefined
     const rise = flight?.rise ?? Math.max(altitude, descent(seconds, calm))
     if (towerFlight) return { rise, lag: 0, pitch: look, yaw: v.yaw }
     const lag = flight ? flight.lag : rise * 0.74
     const pitch =
       (flight?.pitch ?? Math.atan(rise / (14 + lag))) + look * (1 - smooth(24, 145, rise))
-    const offset = Math.atan2(Math.sin(Math.PI - v.yaw), Math.cos(Math.PI - v.yaw))
+    const offset = northOffset(v.yaw)
     return { rise, lag, pitch, yaw: v.yaw + offset * smooth(110, 510, rise) }
   }
   function step(dt: number, seconds: number, calm: boolean) {
@@ -188,11 +194,15 @@
       height: 1.65 + height + head.bob.rise + head.breath + rise,
       pitch,
       ...weather,
-      seconds: calm ? 0 : seconds,
+      seconds: calm ? 0 : weather.seconds,
       level: integrated ? approachZoom : 100,
       inside,
       roll: head.bob.roll,
     }
+  }
+  function restoreWalk(original: NonNullable<ReturnType<typeof originalView>>) {
+    if (city.anchor && !nav) resume = returnPoint(city.anchor, canvas.dataset.source ?? room)
+    look = resume?.restore(v, original) ?? original.look ?? 0
   }
   function createView(site?: SiteBuilder) {
     const original = zoomTo && originalView(canvas, city, { late: historicSites, v, space, site })
@@ -202,8 +212,8 @@
       nav?.setLanguage(fr)
       extent = original.extent
       if (room && original.names) cabin = original.names[fr ? 1 : 0]
+      restoreWalk(original)
       height = space.floor(v)
-      look = original.look ?? 0
       return original
     }
     return generated()
@@ -276,6 +286,7 @@
     raf = requestAnimationFrame(frame)
     return () => {
       cancelAnimationFrame(raf)
+      resume?.save(v, look)
       view.destroy()
       audio?.stop()
     }
@@ -314,7 +325,7 @@
               ? 'Au sol'
               : 'On foot'
             : groundLabel(kind, fr)} · {above && integrated
-        ? Math.round(cameraPath(approachZoom, extent).rise)
+        ? Math.round(cameraPath(approachZoom, extent, avenue).rise)
         : metres} m</small
     >{/if}
 </div>

@@ -157,7 +157,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       selected: chosen?.id,
       measure: (s) => ctx.measureText(s).width,
     })
-    ctx.globalAlpha = city ? 1 - smooth(26, 39, city.zoom) : 1
+    ctx.globalAlpha = city ? 1 - smooth(23, 30, city.zoom) : 1
     drawLabels(ctx, labels, chosen?.id)
     ctx.globalAlpha = 1
     ruler(ctx, points, project)

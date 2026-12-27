@@ -1,4 +1,5 @@
-import { type District, horizon, ink, claret, gilt } from '../york/city'
+import { fixtures } from '../neighborhood/fixtures'
+import { type District, ink, claret, gilt } from '../york/city'
 import { cream, tiles, wood, tree, iron, glass, tau, hash } from '../exam/kit'
 const paper = 0xefe9dc,
   aqua = 0x80b9bb
@@ -48,7 +49,6 @@ function national(p: District) {
   for (const a of [0, tau / 4]) p.box([x, 6.53, 18.26], [1.2, 3.91, 0.16], 0xb43549, [0, 0, a])
 }
 export function city(p: District) {
-  horizon(p)
   tiles(p, [68, 57], 0xb6b8b7)
   p.limit = (x, z) => x > -64 && x < 43 && Math.abs(z) < 52
   headquarters(p)
@@ -61,6 +61,7 @@ export function city(p: District) {
     for (const z of [-20, 4]) tree(p, [x, 0, z], 7.5)
     const h = 21 + hash(x, 4) * 38
     p.high([x, h / 2, -44], [10, h, 14], 0x8c939a)
+    fixtures(p, [x, h, -44], ink)
     p.block(x, -44, 5.32, 7.36)
   }
   for (const x of [-22, 22, 35]) {

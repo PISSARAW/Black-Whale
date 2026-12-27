@@ -1,3 +1,4 @@
+import { blocks, roof } from './blocks'
 import * as T from 'three'
 import { SetPiece, hash, iron, cream, tree } from '../exam/kit'
 import type { XYZ } from '../whale/shapes'
@@ -18,23 +19,31 @@ export class District extends SetPiece {
     const mat = new T.ShaderMaterial({
       uniforms: { night: this.night },
       vertexShader: `
- varying vec3 pos,face,tint;
+ varying vec3 pos,face,tint; varying vec2 parcel;
  void main(){
  vec4 world=modelMatrix*instanceMatrix*vec4(position,1.);
+ parcel=instanceMatrix[3].xz;
  pos=world.xyz;face=normal;tint=instanceColor;
  gl_Position=projectionMatrix*viewMatrix*world;
  }`,
       fragmentShader: `
- varying vec3 pos,face,tint;
+ varying vec3 pos,face,tint; varying vec2 parcel;
  uniform float night;
  float rand(vec2 p){return fract(sin(dot(p,vec2(23.61,78.233)))*43758.54);}
  void main(){
  float u=abs(face.x)>.5?pos.z:pos.x;
- vec2 grid=vec2(u/2.1,pos.y/3.15);
+ float style=rand(floor(parcel*11.));
+ float bay=mix(1.48,2.95,style);
+ vec2 grid=vec2((u-dot(parcel,abs(face.zx)))/bay,pos.y/3.15);
  vec2 f=fract(grid);
  float seed=rand(floor(grid)+floor(pos.xz*.025));
- float window=step(.16,f.x)*step(f.x,.84)*step(.18,f.y)*step(f.y,.86)*(1.-abs(face.y));
+ float reveal=mix(.055,.24,style);
+ float sill=mix(.08,.31,style);
+ float window=step(reveal,f.x)*step(f.x,1.-reveal)*step(sill,f.y)*step(f.y,.86)*(1.-abs(face.y));
+ float pier=step(.67,style)*step(.79,fract(grid.x/4.));
+ window*=1.-pier;
  vec3 base=pow(tint,vec3(.4545))*(.84+.16*face.x-.08*face.z);
+ base*=mix(vec3(.94,.97,1.05),vec3(1.07,1.,.88),style);
  vec3 pane=mix(vec3(.12,.22,.33),vec3(.56,.74,.83),.2+seed*.29+.4*smoothstep(5.,80.,pos.y));
  vec3 view=normalize(cameraPosition-pos);
  vec3 ray=reflect(-view,face);
@@ -55,9 +64,22 @@ export class District extends SetPiece {
  vec3 day=mix(base,pane*mix(1.,shade,detail),window);
  vec3 light=mix(vec3(.99,.78,.45),vec3(.58,.88,1.),step(.82,seed));
  vec3 dark=mix(base*.2,light*(.63+.32*seed),window*step(.61,seed));
+ // Average unresolved window rows instead of letting the pattern shimmer.
+ float coverage=smoothstep(.22,.85,max(fwidth(grid.x),fwidth(grid.y)));
+ if(abs(face.y)<.5){
+   day=mix(day,mix(base,reflection,(1.-2.*reveal)*(.86-sill)*.83),coverage);
+   dark=mix(dark,base*.18+vec3(.12,.095,.07),coverage);
+ }else{
+   vec2 tile=pos.xz*.42;
+   vec2 seam=abs(fract(tile)-.5);
+   float wear=rand(floor(tile));
+   float joints=smoothstep(.46,.5,max(seam.x,seam.y));
+   float fine=1.-smoothstep(.06,.45,max(fwidth(tile.x),fwidth(tile.y)));
+   day=mix(base,vec3(.42,.43,.42),.63)*(1.+fine*(.14*(wear-.5)-.12*joints));
+ }
  vec3 c=mix(day,dark,night);
- float d=distance(pos,cameraPosition);
- gl_FragColor=vec4(mix(c,mix(vec3(.75,.85,.92),vec3(.08,.14,.23),night),smoothstep(20.,245.,d)*.87),1.);
+ float d=max(0.,distance(pos,cameraPosition)-max(0.,cameraPosition.y-15.)*.86);
+ gl_FragColor=vec4(mix(c,mix(vec3(.75,.85,.92),vec3(.08,.14,.23),night),smoothstep(32.,365.,d)*.79),1.);
  }`,
     })
     const mesh = new T.InstancedMesh(new T.BoxGeometry(), mat, this.blocks.length)
@@ -158,7 +180,7 @@ function motoba(p: District) {
   for (let i = -3; i <= 3; i++) p.box([i * 1.13, 2.36, 45.21], [1.02, 4.69, 0.2], 0x4a747e)
 }
 export function downtown(p: District) {
-  horizon(p)
+  blocks(p)
   avenue(p)
   motoba(p)
   p.limit = (x, z) => Math.abs(x) < 44 && z > -70 && z < 61
@@ -168,6 +190,7 @@ export function downtown(p: District) {
         h = 17 + hash(i, j) * 47,
         x = i * 21
       p.high([x, h / 2, z], [15, h, 14.4], j % 2 ? 0x997d6b : 0x8396a0)
+      roof(p, [x, h, z], 15)
       p.block(x, z, 7.8, 7.44)
       p.box([i * 13.4, 2.15, z], [0.39, 4.3, 14], ink)
       p.box([i * 12.69, 4.5, z], [1.94, 0.37, 14.2], j % 2 ? claret : jade)

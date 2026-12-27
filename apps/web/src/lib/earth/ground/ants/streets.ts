@@ -1,3 +1,4 @@
+import { fixtures } from '../neighborhood/fixtures'
 import { type SetPiece, hash, hills, iron, cream, wood, glass, tree, tiles, tau } from '../exam/kit'
 
 // These streets interpret the dots on the regional map, not surveyed city plans.
@@ -45,6 +46,7 @@ function facade(
   ]!
   p.box([x, h / 2, z], [8, h, 8.35], color)
   p.box([x, h, z], [8.6, 0.42, 8.6], east ? 0x495753 : accent)
+  if (!east) fixtures(p, [x, h + 0.21, z], accent)
   p.box([x - s * 4.04, 1.35, z], [0.18, 2.7, 5.9], glass)
   p.box([x - s * 4.5, 2.95, z], [1.68, 0.23, 7.3], i % 2 ? accent : cream, [0, 0, s * 0.17])
   for (const dz of [-2.4, 0, 2.4])

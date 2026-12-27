@@ -1,4 +1,5 @@
-import { horizon } from './horizon'
+import { neighborhood } from './neighborhood/scenery'
+import { horizon, mappedExterior } from './horizon'
 import { ACESFilmicToneMapping, type Scene, type WebGLRenderer } from 'three'
 import type { LocatedCity } from '../urban/cache'
 import type { Eye } from './render'
@@ -9,8 +10,12 @@ import { localLife } from './life'
 import { air } from './air'
 
 export function environment(scene: Scene, city: LocatedCity, model?: Original) {
+  const blocks = model && !model.indoor ? neighborhood(scene, city.s.seed) : undefined
   const backdrop = horizon(scene, city.anchor, model)
   const approach = approachTerrain(city.anchor)
+  scene.traverse((o) => {
+    if (o.userData.streamsDetails) o.userData.earthSeed = city.s.seed
+  })
   const surfaces = finishes(scene, city.s.seed)
   const people = localLife(scene, city, model)
   const particles = air(scene, city.s.seed)
@@ -20,13 +25,17 @@ export function environment(scene: Scene, city: LocatedCity, model?: Original) {
       const dark = v.darkness ?? Number(!!v.night)
       renderer.toneMapping = ACESFilmicToneMapping
       renderer.toneMappingExposure = 1.13 + 0.16 * dark
+      blocks?.frame(v)
       backdrop.frame()
       surfaces.frame(v, inside)
       people.frame(v)
       particles.frame(v, inside)
     },
-    overlay: approach.paint,
+    overlay(renderer: WebGLRenderer, v: Eye) {
+      if (!model || !city.anchor || !mappedExterior(model, city.anchor)) approach.paint(renderer, v)
+    },
     dispose() {
+      blocks?.dispose()
       backdrop.dispose()
       particles.dispose()
       people.dispose()

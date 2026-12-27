@@ -1,3 +1,5 @@
+import { align } from './geography'
+import { mappedExterior } from './horizon'
 import { resize } from './resolution'
 import { environment } from './environment'
 import type { LocatedCity } from '../urban/cache'
@@ -39,6 +41,7 @@ export function originalView(
     renderer.shadowMap.needsUpdate = true
   }
   const world = environment(scene, city, model)
+  const skyMesh = scene.getObjectByName('earth-sky')
   const lights = scene.children
     .filter((l): l is Light => l instanceof Light)
     .map((l) => ({ l, intensity: l.intensity }))
@@ -61,7 +64,19 @@ export function originalView(
       fog.far = v.height * 4 + (900 - 720 * wet)
     }
   }
+  function registerTerrain(v: Eye) {
+    const anchor = city.anchor
+    if (anchor?.region.layers && mappedExterior(model, anchor) && (v.level ?? 100) < 36) {
+      const previous = camera.position.y
+      align(camera, anchor, { model, level: v.level ?? 100 })
+      const lift = camera.position.y - previous
+      fog.near += lift
+      fog.far += lift * 2
+      skyMesh?.position.copy(camera.position)
+    }
+  }
   return {
+    accepts: model.accepts,
     extent: model.extent,
     names: model.names,
     stops: model.stops,
@@ -75,6 +90,7 @@ export function originalView(
       camera.position.set(v.x, v.height, v.z)
       camera.rotation.set(-v.pitch, v.yaw + Math.PI, v.roll, 'YXZ')
       model.frame?.(camera, v)
+      registerTerrain(v)
       world.frame(renderer, v)
       renderer.render(scene, camera)
       world.overlay(renderer, v)
@@ -92,7 +108,16 @@ export function originalFlight(rise: number, extent: number) {
   return { rise: height, lag: 0, pitch: Math.atan2(height, 5 + smooth(0, 40, height) * 2) }
 }
 
-export function cameraPath(level: number, span: number) {
+// Keep the avenue in view from above the roofs down to the pedestrian overlook.
+// Both ends share the street camera, so reversing at any altitude follows the same path.
+export function avenueFlight(level: number, extent: number) {
+  const t = Math.max(0, Math.min(1, (level - 20) / 80))
+  const rise = Math.expm1(Math.log1p(extent * 2.25) * (1 - t))
+  const lookAhead = 33 + 32 * smooth(0, 115, rise)
+  return { rise, lag: 0, pitch: Math.atan2(rise, lookAhead) }
+}
+export function cameraPath(level: number, span: number, avenue = false) {
+  if (avenue && span) return avenueFlight(level, span)
   const curve = descentView(level)
   return span ? originalFlight(curve.rise, span) : curve
 }

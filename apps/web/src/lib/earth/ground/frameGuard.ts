@@ -5,12 +5,14 @@ import type { Region } from '../nature/region'
 export function frameGuard(canvas: HTMLCanvasElement, interval: number, region?: Region) {
   let previous = -1,
     layers = region?.layers,
+    clouds = region?.clouds,
     width = 0,
     height = 0
   function hasChanged(zoom: number) {
     return (
       previous !== zoom ||
       layers !== region?.layers ||
+      clouds !== region?.clouds ||
       width !== canvas.clientWidth ||
       height !== canvas.clientHeight
     )
@@ -23,6 +25,7 @@ export function frameGuard(canvas: HTMLCanvasElement, interval: number, region?:
     const changed = hasChanged(view.zoom)
     previous = view.zoom
     layers = region?.layers
+    clouds = region?.clouds
     width = canvas.clientWidth
     height = canvas.clientHeight
     if (changed || view.zoom !== view.approachZoom) return false

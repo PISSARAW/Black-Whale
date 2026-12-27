@@ -5,6 +5,7 @@ import { mix, unit } from './field'
 
 export type Region = {
   flat?: boolean
+  clouds?: boolean
   layers?: Layers
   auto: boolean
   night: boolean

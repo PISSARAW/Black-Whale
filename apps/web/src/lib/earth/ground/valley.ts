@@ -48,5 +48,7 @@ export function valley(seed: number) {
   geo.setAttribute('color', new Float32BufferAttribute(colors, 3))
   geo.setIndex(indices)
   geo.computeVertexNormals()
-  return new Mesh(geo, new MeshLambertMaterial({ vertexColors: true }))
+  const mesh = new Mesh(geo, new MeshLambertMaterial({ vertexColors: true }))
+  mesh.name = 'earth-valley'
+  return mesh
 }

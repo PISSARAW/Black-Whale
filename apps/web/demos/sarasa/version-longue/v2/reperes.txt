@@ -1,0 +1,52 @@
+001|49 54 54 74|cam|Brume proche, crêtes dans la profondeur. Laisser le ciel se retirer en haut du cadre.
+002|31 55 56 48|cam|Pneu à gauche, fumée derrière. Réserver la trouée centrale aux silhouettes.
+003|45 30 54 56|cam|Épaves sur les bords. Éviter un fondu qui effacerait la piste.
+004|51 42 61 53|jeu|Fond sable uniforme. La diagonale du boîtier doit rester lisible en miniature.
+005|51 22 45 42|reg|Sharl à gauche, Franklin au centre, Kuroro en retrait à droite. Détacher les cheveux de la ferraille.
+006A|45 24 33 55|reg|Conserver trois hauteurs de tête. Garder la bande sur la chemise claire.
+006B|25 39 48 30|reg|Éviter que le coude de Franklin n’entre dans la bouche de Sharl.
+007|51 36 80 37|reg|Poignet de Franklin à droite. Pente mate derrière les cheveux clairs.
+008|49 35 73 17|reg|Dégager la pupille du côté du talus. Laisser le pneu à droite du menton.
+009A|31 72 46 72|jeu|Caisse à gauche, chaussures fixes au fond. Réserver une bande de sol clair à la pierre.
+009B|42 24 15 13|reg|Bras au centre, enfants sur les bords. Garder la trouée du ciel ouverte.
+010|54 65 64 44|jeu|Crête sombre devant, ciel derrière. Laisser une largeur de pied sur le pneu.
+011|54 66 64 73|jeu|Machi en hauteur à gauche. Séparer sa silhouette du dos d’Uvô et préserver l’ombre au sol.
+012A|44 31 37 61|reg|Uvô devant, Machi à droite en retrait. Conserver une bande de ciel entre leurs têtes.
+012B|54 28 35 14|reg|Sharl au centre, main et cassette en amorce droite. Le regard vise la crête.
+013A|44 31 39 61|reg|Conserver l’angle de C012A. Uvô au premier plan, Machi sur la pente.
+013B|33 14 51 35|jeu|Isoler le projectile sur terre claire. Écarter le bras de Franklin de la joue de Sharl.
+014|47 52 54 30|jeu|Distinguer Machi de l’impulsion d’Uvô. Poussière au point de départ.
+015|44 45 68 64|jeu|La crête quitte le bas gauche. Laisser une longueur de corps libre à droite.
+016|38 47 40 71|jeu|Caisse en bas à gauche. Garder la poussière derrière les chevilles et le sol visible.
+017|52 26 10 25|reg|Épaule sombre en amorce gauche. Franklin au milieu et les deux enfants en retrait.
+018|54 62 45 58|jeu|Deux poignets opposés. La main de Kuroro passe sous le bord du boîtier.
+019|57 54 41 45|jeu|Ouvrir la paume à droite. La manche reste fixe pendant la sortie de la bande.
+020|60 63 83 62|jeu|Kuroro devant Sharl. Uvô à gauche en arrière. Sol dégagé sous les chaussures.
+021|59 57 85 56|cam|Cailloux proches rapides. Garder la cassette contre le corps sur la foulée.
+022|33 26 68 26|reg|Uvô à gauche, Franklin à droite, Sharl derrière lui. Garder la route entre les torses.
+023|59 28 23 25|reg|Ne pas inverser les positions. Écarter les mains du bord inférieur du cadre.
+024A|49 45 62 37|jeu|Séparer les quatre appuis du bord de la caisse. La silhouette blanche s’éloigne au fond.
+024B|49 31 25 25|reg|Kuroro isolé, bras et bande à droite. Garder la route claire devant la main.
+025|42 38 25 31|jeu|Avant-bras clair sur le torse sombre. Retrouver la position de C024A.
+026|50 55 70 34|jeu|Franklin passe à gauche. Ciel clair entre les têtes, bras croisés sous les bouches.
+027|38 51 38 80|cam|Couloir ouvert derrière Kuroro. Les bords de piste défilent sans masquer les deux autres.
+028|41 79 48 60|cam|Épaves latérales comme en C002. Éclaircir seulement la chemise sur le sol sombre.
+029|31 23 72 22|reg|La bande se détache dans le quart bas droit. Garder la moto hors champ.
+030|42 51 45 74|jeu|Les deux parois guident le regard. Garder la poussière derrière la roue.
+031|46 34 21 24|reg|Contour du visage sur le ciel. La poutre ne doit pas barrer les yeux.
+032A|39 61 24 61|jeu|Bas du pneu sur la piste. Dissocier roue et châssis par un filet de lumière.
+032B|51 50 80 38|cam|Roue devant, passagers à gauche. Les chaussures de Kuroro touchent le même sol.
+033|46 33 19 24|reg|Profil de référence alternatif. Ne pas reprendre le dos de tête visible dans le rendu actuel.
+034|40 37 28 68|reg|Même taille de profil que C033. Lire la syllabe finale avant le mouvement du bras.
+035A|46 47 72 65|reg|Garder Feitan derrière le pilote. Distinguer sa coiffure sombre du bonnet.
+035B|63 38 28 67|reg|Phinks en amorce gauche. Laisser de la place à la bande au bas du cadre.
+036|48 55 32 54|jeu|Une seule main sur chaque bord. Contrôler les doigts sur les images 1742, 1745 et 1754.
+037|46 44 71 50|reg|Lunettes lisibles sur le front. Maintenir un espace entre les deux visages.
+038|80 56 31 51|jeu|Kuroro fixe au premier plan. La moto passe derrière lui avant la poussière.
+039|54 48 37 35|jeu|Échelonner épaule, roue et ligne de fuite. La poussière retombe en dernier.
+040|52 35 50 71|reg|Cheveux sur ciel clair. Le col blanc prépare la descente du cadre.
+041|47 33 52 72|cam|Main devant la chemise. N’introduire le coin noir qu’en fin de mouvement.
+042|53 65 50 38|jeu|Garder l’arête du boîtier vers l’objectif. La main masque la face verte.
+043|50 63 50 43|cam|Cibles à 33,3 % et 66,7 % de largeur, hauteur 41,5 %. Le guidon identifie le souvenir.
+044A|50 63 50 43|cam|Mêmes cibles que C043. Garder les doigts sous les bobines, contre le bord droit.
+044B|64 68 57 87|jeu|La piste reste neutre derrière les mains. Conserver de l’air sous le poignet.

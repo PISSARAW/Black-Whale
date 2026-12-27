@@ -64,6 +64,7 @@ export type PropKind =
   | 'body'
   | 'exit'
 export interface PropCue {
+  targetActor?: number
   kind: PropKind
   at: Point
   end?: Point

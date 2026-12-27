@@ -75,6 +75,31 @@ function needlePose(a: T.Vector3, b: T.Vector3, t: number) {
   return { axis, grip: tip.addScaledVector(axis, -0.091), draw, recoil }
 }
 
+// Only the sewing rig uses this light. Keep the ink contours and the glowing thread unlit.
+export function lightSewingHands(arms: T.Object3D[]) {
+  const finishes = new Map<T.MeshBasicMaterial, T.MeshLambertMaterial>()
+  for (const arm of arms) {
+    arm.traverse((part) => {
+      if (!(part instanceof T.Mesh)) return
+      const surface = part.material
+      if (!(surface instanceof T.MeshBasicMaterial) || surface.side === T.BackSide) return
+      if (surface.transparent || surface.map) return
+      let finish = finishes.get(surface)
+      if (!finish) {
+        finish = new T.MeshLambertMaterial({ color: surface.color, side: surface.side })
+        finishes.set(surface, finish)
+      }
+      part.material = finish
+    })
+  }
+}
+
+export function lightSewingScene(root: T.Scene) {
+  const key = new T.DirectionalLight(0xfff4ea, 1.55)
+  key.position.set(-1.3, 3.2, 1.6)
+  root.add(key, new T.HemisphereLight(0xf5f8ff, 0xb9a7ba, 2.45))
+}
+
 export function makeMachiStitches(root: T.Group, sideView = false) {
   const needle = makeNeedle(root)
   const feed = ribbon(30, pink, sideView ? 0.49 : 0.73)

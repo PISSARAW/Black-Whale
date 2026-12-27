@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { attachment, type Performer } from './actors'
+import { makeFilmFigure } from './filmCast'
 import { block, flat } from './set'
 import { smooth } from './motion'
 import { makeCombatStamp, makePuppetHead } from './puppetPropModels'
@@ -64,11 +65,22 @@ function dust() {
 
 function personShape() {
   const root = new T.Group()
-  root.add(block([0.34, 0.54, 0.23], [0, 0.15, 0], 0x6c655d))
-  root.add(block([0.21, 0.49, 0.19], [0, -0.34, 0], 0x484750))
-  const face = makePuppetHead()
-  face.position.y = 0.55
-  root.add(face)
+  const model = makeFilmFigure('puppet', 3)
+  model.root.position.y = -0.88
+  model.lod.near.visible = true
+  model.lod.far.visible = false
+  root.add(model.root)
+  root.userData.follow = (t: number, phase: number) => {
+    const swing = Math.sin(t * 4 + phase)
+    model.rig.head.rotation.z = 0.25 * swing
+    model.rig.arms.forEach((arm, i) => {
+      const side = i ? 1 : -1
+      arm.rotation.set(0.52 + side * 0.36 * swing, 0, side * (0.39 + 0.21 * swing))
+      model.joints.elbows[i].rotation.x = -0.48 + 0.27 * side * swing
+      model.rig.legs[i].rotation.x = -0.32 + 0.29 * side * swing
+      model.rig.knees[i].rotation.x = 0.55 + 0.38 * side * swing
+    })
+  }
   return root
 }
 
@@ -128,8 +140,15 @@ function placeSolid(
   if (cue.kind === 'flash') object.scale.setScalar(0.3 + 2.8 * smooth(progress))
   if (cue.kind === 'dust')
     animateDust(object as T.Points<T.BufferGeometry, T.PointsMaterial>, progress)
-  if (cue.kind === 'body')
-    object.rotation.set(0.25 + 0.5 * progress, 1.2 * progress, 0.45 + progress)
+  if (cue.kind === 'body') {
+    const phase = cue.at[0] * 2.3
+    object.rotation.set(
+      0.35 * Math.cos(phase + progress * 3),
+      0.6 * progress + phase,
+      1.3 + 0.32 * Math.sin(phase + progress * 4),
+    )
+    object.userData.follow(progress, phase)
+  }
   if (cue.kind === 'head' && cue.end) object.rotation.set(progress * 3.7, 0.5, progress * 3.3)
   if (cue.kind === 'card' && cue.end) object.rotation.set(0.28, progress * 8, 0.48)
   if (cue.kind === 'plaque') object.rotation.z = 0.44 + 0.83 * smooth(progress)
@@ -150,7 +169,11 @@ export function placeProp(prop: StageProp, actors: Performer[], t: number) {
   const performer = cue.actor === undefined ? undefined : actors[cue.actor]
   const hand = performer ? attachment(performer, { hand: cue.hand, progress: t }) : undefined
   if (cue.kind === 'gum') {
-    drawGum(object, hand ?? position, cue.tip ? new T.Vector3(...cue.tip) : position)
+    const anchor =
+      cue.targetActor === undefined
+        ? undefined
+        : attachment(actors[cue.targetActor], { hand: 'foot', progress: t })
+    drawGum(object, hand ?? position, anchor ?? (cue.tip ? new T.Vector3(...cue.tip) : position))
     return
   }
   placeSolid(object, cue, { position: hand ?? position, progress })

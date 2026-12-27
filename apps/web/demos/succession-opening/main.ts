@@ -1,3 +1,4 @@
+import { seaCels } from './seaCels'
 import * as T from 'three'
 import {
   burials,
@@ -330,6 +331,7 @@ function render(index: number, time: number, progress: number) {
   }
   const scene = sceneAt(index)
   picture(scene, { time, progress }, ctx)
+  if (index === 0 && new URLSearchParams(location.search).has('anime')) seaCels(ctx, frame)
   if (cut === firstKurapika || cut === adultKurapika) chain(scene.hand, progress)
   if (cut === firstHisoka) gum(time, { frame, progress })
   if (cut === hisokaPuppetsCut || cut === hisokaTableCut) {

@@ -18,7 +18,7 @@ const demo = laVeille
   : onirique
     ? 'succession-opening/onirique'
     : 'succession-opening'
-const query = edition === '--onirique-berceau' ? '?berceau' : ''
+const query = edition === '--onirique-berceau' ? '?berceau' : edition === '--anime' ? '?anime' : ''
 if (!destination) throw new Error('Provide an output directory.')
 await mkdir(destination, { recursive: true })
 const server = await createServer({

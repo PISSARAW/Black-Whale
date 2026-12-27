@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { clearLens } from './performance'
 import { makeSet, placeArena } from './set'
 import { makePerformer, placePerformer, type Performer } from './actors'
 import { makeProp, placeProp, type StageProp } from './props'
@@ -38,7 +39,35 @@ const shadows: ReturnType<typeof contactShadow>[] = []
 let hundred: ReturnType<typeof buildCombat> | undefined
 let crowd: ReturnType<typeof buildCrowd> | undefined
 scene.add(previous)
+const keyLight = new T.DirectionalLight(0xfff0df, 1.65)
+keyLight.position.set(-4, 7, 3)
+const rim = new T.DirectionalLight(0xbcdcff, 0.84)
+rim.position.set(3, 3, -5)
+scene.add(keyLight, rim, new T.HemisphereLight(0xf5f8ff, 0xb9a7ba, 2.52))
 
+function encircle(index: number) {
+  const angle = 1.28 + index * 0.244
+  const offset = 0.25 * Math.sin(index * 3.71)
+  const spot = (radius: number): [number, number, number] => [
+    Math.sin(angle) * radius,
+    0,
+    Math.cos(angle) * radius - 1,
+  ]
+  return makePerformer(
+    {
+      role: 'puppet',
+      at: spot(5.1 + offset),
+      end: spot(4.05 + offset),
+      action: 'step',
+      endAction: 'reach',
+      switchAt: 0.53 + 0.15 * Math.sin(index * 1.7),
+      face: [0, 1, -1],
+    },
+    index + 11,
+  )
+}
+const press = Array.from({ length: 16 }, (_, i) => encircle(i))
+const surrounded = new Set(['353.07', '353-C07', '354.03', '355-C04', '355.05', '356.04'])
 function load(authoredShot: Shot) {
   const shot = fitArena(authoredShot)
   if (chapter !== shot.chapter || !set) {
@@ -72,6 +101,7 @@ function load(authoredShot: Shot) {
     cast.set(key, actor)
     return actor
   })
+  if (surrounded.has(shot.id)) previous.add(...press.map((actor) => actor.root))
   props = (shot.props ?? []).map(makeProp)
   previous.add(
     ...actors.map((actor, i) => {
@@ -116,6 +146,16 @@ function render(frame: number) {
   if (active.hundredStart !== undefined) {
     const beat = active.hundredStart + frame
     crowd?.update(beat, markAt(beat), { camera: camera.position, look: cameraLook })
+  }
+  clearLens(
+    camera,
+    actors.map((actor) => actor.root),
+    active,
+  )
+  if (surrounded.has(active.id)) press.forEach((actor) => placePerformer(actor, time, active))
+  if (active.id === '356.04') {
+    cameraLook.copy(actors[0].root.position)
+    cameraLook.y += 0.95
   }
   camera.lookAt(cameraLook)
   camera.fov = mark.fov ?? 39

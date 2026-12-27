@@ -10,6 +10,15 @@ const require = createRequire(import.meta.url)
 const threeSource = require.resolve('three/src/Three.js')
 
 export default defineConfig(({ isSsrBuild }) => ({
+  server: {
+    fs: {
+      allow: [
+        './demos/sarasa/meteor-city',
+        './demos/succession-opening/foundingWardrobe.ts',
+        './demos/succession-opening/foundingWardrobeDetails.ts',
+      ],
+    },
+  },
   test: {
     // Keep complete combat matrices within the memory budget of development machines.
     maxWorkers: 3,

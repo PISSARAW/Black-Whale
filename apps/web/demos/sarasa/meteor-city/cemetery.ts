@@ -110,7 +110,7 @@ function addMarker(into: BanquetDetailBuilder, { x, z, seed, featured }: Marker)
   })
 }
 
-function graveRows() {
+function graveRows(memorial: boolean) {
   const stones = new BanquetDetailBuilder(THREE)
   const rows = [8.2, 5.85, 3.5, 1.15, -1.2, -3.55, -5.9, -8.25]
   const columns = [-9.3, -7, -4.7, -2.4, 2.45, 4.65, 6.85, 9.05]
@@ -126,7 +126,7 @@ function graveRows() {
       })
     })
   })
-  addMarker(stones, { x: 2.55, z: -0.55, seed: 319, featured: true })
+  if (!memorial) addMarker(stones, { x: 2.55, z: -0.55, seed: 319, featured: true })
   return stones.finish('cemetery-aligned-graves')
 }
 
@@ -261,12 +261,13 @@ function oldTree() {
   return group
 }
 
-function vergeDressing() {
+function vergeDressing(memorial: boolean) {
   const verge = new BanquetDetailBuilder(THREE)
   for (let index = 0; index < 670; index += 1) {
     const x = (noise(index + 2000) - 0.5) * 30
     const z = (noise(index * 3 + 2700) - 0.5) * 32
     if (pathDistance(x, z) < 1.29) continue
+    if (memorial && Math.abs(x - 2.56) < 0.6 && Math.abs(z - 0.43) < 1) continue
     const height = 0.076 + noise(index + 302) * 0.134
     const colour = palette(GRASS, index + 19)
     const ground = elevation(x, z)
@@ -281,14 +282,14 @@ function vergeDressing() {
       )
     }
   }
-  addFlowers(verge)
+  if (!memorial) addFlowers(verge)
   return verge.finish('cemetery-verge-and-flowers')
 }
 
-export function buildCemetery(): THREE.Group {
+export function buildCemetery(memorial = false): THREE.Group {
   const group = new THREE.Group()
   group.name = 'meteor-city-cemetery'
-  group.add(terrain(), graveRows(), oldTree(), vergeDressing())
+  group.add(terrain(), graveRows(memorial), oldTree(), vergeDressing(memorial))
   return group
 }
 

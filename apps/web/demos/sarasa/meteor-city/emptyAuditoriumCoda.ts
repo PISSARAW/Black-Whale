@@ -3,7 +3,8 @@ import { buildAuditorium } from './auditorium'
 import { box, tape } from './openingSet'
 
 const fps = 24
-const duration = 26
+const pilot = new URLSearchParams(location.search).has('anime')
+const duration = pilot ? 8 : 26
 const width = Number(new URLSearchParams(location.search).get('width') ?? 1280)
 const height = (width * 9) / 16
 const { smoothstep, lerp } = THREE.MathUtils
@@ -120,17 +121,44 @@ function render(index: number) {
   const y = lerp(3.21, 2.14, settle) + 2.02 * crossing
   camera.position.set(x, y, z)
   camera.lookAt(-0.1 * (1 - approach), 2.76 + 1.41 * crossing, -13.69)
+  if (pilot) {
+    // Exposure sheet at 24 fps. Camera on ones, airborne dust on threes.
+    const pose = (eye: THREE.Vector3Tuple, target: THREE.Vector3Tuple, fov: number) => {
+      camera.position.set(...eye)
+      camera.lookAt(...target)
+      camera.fov = fov
+      camera.updateProjectionMatrix()
+    }
+    const off = smoothstep(index, 137, 142)
+    if (index < 72) {
+      pose([-1.5, 3.6, 3 - 1.8 * smoothstep(index, 8, 68)], [0, 2.6, -10], 36)
+    } else if (index < 120) {
+      pose([-1.01, 2.36, -8.58], [-1.17, 1.91, -9.08], 25)
+    } else {
+      pose([1.98, 1.98, -6.68], [0.42, 1.77, -9.39], 32)
+    }
+    stageLight.color.setHex(0xffda9b)
+    stageLight.intensity = (305 + (index % 8 < 4 ? 5 : 0)) * (1 - off)
+    hollow.color.setHex(0x99b9ed)
+    hollow.intensity = 0.78 - 0.35 * off
+    screen.material.emissiveIntensity = 0.26 * (1 - off)
+    driftingDust.material.size = 0.024
+    driftingDust.material.opacity = 0.6 * (1 - off)
+  }
+  const dustTime = pilot ? (Math.floor(index / 3) * 3) / fps : t
   const positions = particles.getAttribute('position') as THREE.BufferAttribute
   for (let i = 0; i < positions.count; i++) {
     positions.setXYZ(
       i,
-      -3.1 + ((i * 0.849) % 6.24) + 0.114 * Math.sin(i + 0.29 * t),
-      1.02 + ((i * 0.415) % 3.78) - 0.11 * Math.sin(i * 3.2 + t * 0.38),
-      -12.85 + ((i * 0.528) % 7.1) + 0.095 * Math.cos(i * 7.13 + 0.22 * t),
+      -3.1 + ((i * 0.849) % 6.24) + 0.114 * Math.sin(i + 0.29 * dustTime),
+      1.02 + ((i * 0.415) % 3.78) - 0.11 * Math.sin(i * 3.2 + dustTime * 0.38),
+      -12.85 + ((i * 0.528) % 7.1) + 0.095 * Math.cos(i * 7.13 + 0.22 * dustTime),
     )
   }
   positions.needsUpdate = true
-  renderer.toneMappingExposure = 0.84 * (1 - smoothstep(t, 22.53, 23.93))
+  renderer.toneMappingExposure = pilot
+    ? 1.06 * (1 - smoothstep(index, 168, 190))
+    : 0.84 * (1 - smoothstep(t, 22.53, 23.93))
   renderer.render(scene, camera)
 }
 

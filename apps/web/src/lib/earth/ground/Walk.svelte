@@ -13,7 +13,7 @@
   import ShipHover from './ShipHover.svelte'
   let extent = 0
   let painted = false
-  import { openAir, outdoors, start, groundLabel } from './exterior'
+  import { openAir, outdoors, indoor, start, groundLabel } from './exterior'
   import type { GroundKind } from '../terrain'
   export let kind: GroundKind = 'town'
   export let canPlan = true
@@ -149,15 +149,6 @@
     const offset = Math.atan2(Math.sin(Math.PI - v.yaw), Math.cos(Math.PI - v.yaw))
     return { rise, lag, pitch, yaw: v.yaw + offset * smooth(110, 510, rise) }
   }
-  function indoor(id: number, key: string) {
-    if ([51, 52].includes(id)) return Math.abs(v.x) < 14 && v.z > 3 && v.z < 34
-    if ([23, 24, 32, 33].includes(id)) return Math.abs(v.x) < 7.9 && v.z > 2.5 && v.z < 19.5
-    return (
-      (id === 115 && !!key) ||
-      [25, 31, 41, 42, 43, 48, 50, 55, 57, 59, 116, 117, 131].includes(id) ||
-      ['audiovisuel', 'auditorium', 'repetition', 'eglise'].includes(key)
-    )
-  }
   function step(dt: number, seconds: number, calm: boolean) {
     const old = { ...v }
     if (keys.size) nav?.manual()
@@ -178,7 +169,7 @@
       enabled: !calm,
     })
     height = easeWalkingGround(height, space.floor(v), dt)
-    inside = extent ? inRing || indoor(city.s.seed, room) : homes.some((h) => contains(h.box, v))
+    inside = extent ? inRing || indoor(city.s.seed, room, v) : homes.some((h) => contains(h.box, v))
     metres = Math.floor(v.walked)
     const { rise, lag, pitch, yaw } = position(dt, seconds, calm)
     return {

@@ -148,3 +148,18 @@ function jetty(items: Solid[]) {
 function railings(items: Solid[]) {
   for (const x of [196.7, 203]) items.push(prism({ x, z: 0, w: 0.3, d: 400 }, [0, 0.8], '#604b38'))
 }
+
+export function indoor(id: number, key: string, v: { x: number; z: number }) {
+  function withinRoom(width: number, start: number, end: number) {
+    return Math.abs(v.x) < width && v.z > start && v.z < end
+  }
+
+  if ([90, 130].includes(id)) return v.z > 3 && Math.abs(v.x) < 10
+  if ([51, 52].includes(id)) return withinRoom(14, 3, 34)
+  if ([23, 24, 32, 33].includes(id)) return withinRoom(7.9, 2.5, 19.5)
+  return (
+    (id === 115 && !!key) ||
+    [25, 31, 41, 42, 43, 48, 50, 55, 57, 59, 93, 100, 101, 116, 117, 131].includes(id) ||
+    ['audiovisuel', 'auditorium', 'repetition', 'eglise'].includes(key)
+  )
+}

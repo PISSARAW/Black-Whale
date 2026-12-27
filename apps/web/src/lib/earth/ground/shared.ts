@@ -14,7 +14,8 @@ export function prepareSite(id: number, room = '', free = true): Promise<SiteBui
 }
 
 function district(id: number): Promise<SiteBuilder> | undefined {
-  if ((id >= 47 && id <= 59) || id === 128 || id === 129)
+  if ((id >= 82 && id <= 102) || id === 130) return import('./ants/site').then((m) => m.antSite)
+  if ((id >= 47 && id <= 59) || [128, 129].includes(id))
     return import('./york/site').then((m) => m.yorkSite)
   if (estatePlace(id)) return import('./zoldik/site').then((m) => m.estateSite)
   if (examPlace(id)) return import('./exam/site').then((m) => m.examSite)

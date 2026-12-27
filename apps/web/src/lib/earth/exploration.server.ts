@@ -5,6 +5,8 @@ import { islands } from '../../../../../packages/canon-compiler/src/geography/at
 import { west } from '../../../../../packages/canon-compiler/src/geography/atlas/mainlands'
 import { toLake } from '../../../../../packages/canon-compiler/src/geography/atlas/world'
 import { port } from './journey/port'
+import { corridors } from './journey/corridors'
+import { sail } from './journey/sail'
 
 // Speculative arrival points, in pixels of the human-world drawing. Preserve
 // the reviewed catalogue and diagrams as independent sources of visibility.
@@ -90,9 +92,6 @@ const local: Record<number, XY> = {
   130: [40.3, 162.6],
 }
 const outer: Record<string, XY> = {
-  115: [0.566, 0.536],
-  116: [0.567, 0.535],
-  117: [0.568, 0.536],
   118: [0.615, 0.504],
   119: [0.656, 0.461],
   121: [0.527, 0.23],
@@ -110,6 +109,15 @@ const outer: Record<string, XY> = {
 const gates: Record<number, number> = { 9: 12, 10: 185, 11: 119, 34: 43, 35: 43 }
 function positions(atlas: Atlas, b: Bundle) {
   const fixed = new Map(b.sectors.map((s) => ['sector-' + s.id, s.at]))
+  // Match the default crossing and the latest event allowed by the reading cap.
+  // Space the three entrances along the course so zooming can distinguish
+  // them from each other and from the quay, even at departure.
+  const route = corridors(atlas)[0]
+  if (route) {
+    const hours = Math.max(1, b.log.at(-1)?.from ?? 0)
+    for (const [offset, id] of ['he-115', 'he-116', 'he-117'].entries())
+      fixed.set(id, sail(route, hours + offset).at)
+  }
   const convert = atlas.outer ? toLake : (p: XY) => p
   return (id: string): XY => {
     const n = Number(id.slice(3))

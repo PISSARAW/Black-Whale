@@ -5,7 +5,9 @@ import { names } from './bridge/index.server'
 import { explorable } from './exploration.server'
 import { approach } from './urban/approach'
 import { camera } from './sphere'
-import { inside } from './journey/coasts'
+import { inside, shoreline } from './journey/coasts'
+import { corridors } from './journey/corridors'
+import { sail } from './journey/sail'
 import { seedId, terrain } from './terrain'
 import { plan } from './urban/cache'
 import { local } from './ground/metres'
@@ -94,4 +96,28 @@ it('rises above the street before moving to another region', () => {
     if (p.zoom > 20) expect(p.x === a.x || p.x === b.x).toBe(true)
   }
   expect(route.at(route.duration + 1)).toEqual(b)
+})
+
+it('keeps the Black Whale and its entrances at sea on the visible crossing', () => {
+  for (const cap of [359, 360, 370, 390, null]) {
+    const source = catalogue(cap, true)
+    const journey = bundle(source, cap)
+    const atlas = explorable(source, journey)
+    const route = corridors(source)[0]!
+    const hours = journey.log.at(-1)!.from
+    const ship = atlas.pins.find((p) => p.id === 'he-115')!
+    if (hours >= 1) expect(ship.at).toEqual(sail(route, hours).at)
+    else expect(ship.at).toEqual(sail(route, 1).at)
+    const entrances = atlas.pins.filter((p) => ['he-115', 'he-116', 'he-117'].includes(p.id))
+    expect(entrances).toHaveLength(cap === 359 ? 2 : 3)
+    const points = [route[0]!, ...entrances.map((p) => p.at)]
+    expect(new Set(points.map((p) => p.join(','))).size).toBe(points.length)
+    for (const { at } of entrances) {
+      expect(inside(at, shoreline(source))).toBe(true)
+      expect(
+        source.patches.some((p) => ['land', 'isle'].includes(p.band) && inside(at, p.ring)),
+      ).toBe(false)
+      expect(Math.hypot(at[0] - ship.at[0], at[1] - ship.at[1])).toBeLessThan(0.001)
+    }
+  }
 })

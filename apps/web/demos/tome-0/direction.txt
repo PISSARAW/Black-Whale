@@ -1,0 +1,63 @@
+01 iK3 h6 lK5
+02 rK4 sK5 cD4 iD3 lD4 o6
+03 b5 rY3 l4 u6 r5
+04 d4 lP3 iP6 h3 o5
+05 rK4 h5 iK5 lK4 s3 iK4 hP6 o2
+06 iK3 aPK4 bP5 s4 oP4 r3 o6
+07 o4 r6 h3 d4 l5
+08 d5 i4 hS6 a4 lS5 u6 i5 oS4
+09 b5 i6 h3 rS4 lS5 oK3 u6
+10 a6 h4 r5 d5 o7
+11 l6 i4 s3 r4 cK4
+12 b5 hK6 iK3 u5 s5 h6 h5 i7 l6
+13 aK3 u5 iK5 h6 r4 l3 d5 iK4
+14 iK4 hD6 oK5 r4 sD7
+15 d4 l5 aM5 rF4 iM5 oK3
+16 h5 lF4 iM5 h6 o5 aFM4 bF4 u6
+17 d6 r5 i3 lD4
+18 iA4 sK3 oA6 aD5 h4 rK4 iA6
+19 iD5 o4 l6 bD4 s4 iD6 h5
+20 aD4 hK5 rD5 i6 s5
+21 bD4 oK4 i6 sD3 r5
+22 l5 h4 rK4 s5 oD6 u4 iK3
+23 aK4 iP5 lK5 iK4 s5 d5 hP6 d4
+24 d4 r3 iK4 h5 sP5 oK6 d5 h4 h6
+25 o4 iD4 hK4 r3
+26 a5 l4 d5 iP5 rK3 u6 i6
+27 lK5 h6 d6 s5 i5 o7 h6
+28 sK5 i5 u6 o3
+29 iK4 l5 r5 sK3 o5 h5
+30 d6 oK4 i6 aP4
+31 rK3 u5 lK4 aP4 i5 b6 rP4
+32 l4 s5 a6 c3 d4 iL6
+33 oK3 dK4 a5 rW4 cT3 lT4 iT3 dK5 sL5
+34 d5 aK5 iL4 rP3 sP6 lK3 i4 h6 o5
+35 oLTJ4 d4 c5 i4 lP4
+36 rP4 bP5 sK6 o5 aL4
+37 l5 d5 aQ4 bG5 oKP5 u6 iW6 u5
+38 r5 lK4 aP4 bKP5 h6 o5 c3
+39 i5 r5 bK4 lT3 sT4 aK5 iK4
+40 iL4 bK4 hK6 rL4 d5 s3 o6
+41 lP4 iP5 h4 o5 rL6 s5 d4 i3
+42 c4 d5 iK3 oL5 aP5 l4
+43 bL6 h5 iL4
+44 a4 c5
+45 r3 d5 s3
+46 c5 oK6 iK3
+47 iL5 c5 dL4 hK5
+48 sP3 oP4 iL5 h3 aL6 s4 oL6
+49 d4 h6 iK4 bL3 aP4 sP5 iK3 oL4
+50 l6 s4 rP4 iL4 hP5 r5 dL6
+51 iL4 l4 dK5 o6 aP5 c4 r4
+52 o4 i5 h4 cW3 d6
+53 lW3 iH4 h6 b5 o5 r6
+54 aP4 sP6 u5 lP4 bK5 iP6 o6
+55 hP5 iK4 r5 s5 i4 aP5 lP4 d4 b5 h6 u5
+56 d6 i5 hD5
+57 s5 a5 d6 iD4 hD6 i7 o6
+58 d6 aFM4 lPK4 o5 iK4 s6 u5
+59 rP4 d6 iP5 h6 sK4 l6 bP5 i5 h6
+60 iP6 s7
+61 u5 l4 o6
+62 o6 i5 h6
+63 h5 h5 h5 h5

@@ -1,0 +1,190 @@
+03.05 8 @Forêt de Lukso
+08.01 5
+08.02 3.5 Pairo… elle respire encore.
+08.05 3
+08.05-A 3 Elle veut de l’eau !
+10.02 3.5
+09.01 5 Je m’appelle Sheila.|Vous m’avez sauvé la vie.
+09.04 5 Tenez. C’est le livre que je préfère.
+09.02-A 3.5
+09.02-B 6 @Meteor City · Souvenir de Sheila
+10.04-B 5.5 Petite, je jouais tous les rôles|avec mes amis.
+10.04-C 4.5 Vous voulez que je vous lise le début ?
+10.04-D 5
+10.01 6
+10.05 5.5
+11.01 6 « Ma jambe va mieux. Je reprends la route. »
+11.02 6 « Gardez le livre. Merci pour tout. Sheila. »
+05.01 5.5 @Un an plus tard
+05.04 5 Tu crois qu’un jour on pourra|partir comme elle ?
+05.06 6 Dès qu’on se met en colère,|nos yeux deviennent écarlates.
+06.02 5 Et si quelqu’un nous voyait ?
+06.05 4.5
+06.06 3
+07.02 2.5
+02.06 4
+01.03 7 Je veux sortir du village.|Laissez-moi passer l’épreuve !
+02.01 5 Je suis prêt, je vous le jure.
+12.09 5 Tu sais ce que valent nos yeux|pour les collectionneurs ?
+13.01 5.5 Je saurai garder mon calme.
+13.07 5
+14.04 5
+15.03 6 Maman, il doit bien y avoir un médecin|qui puisse soigner Pairo.
+15.04 5 Et c’est toi qui vas le trouver ?
+15.01 5
+15.02 6
+17.01 5 @Le jour de l’examen
+17.02 4
+18.01 4 Tu peux commencer, Kurapika.
+18.02 4
+18.03 4.5 Aucune faute.
+18.06 4.5
+18.07 5 Il a réussi les deux premières épreuves.
+19.03 5.5 Il reste la plus difficile.|La maîtrise de soi.
+19.04 5 Tu iras faire nos achats à Nancha.
+20.01 6 Ces gouttes empêcheront tes yeux|de retrouver leur couleur normale.
+20.03 6 Si tu reviens avec les yeux rouges,|tu auras échoué.
+21.03 3
+21.05 4.5 Choisis quelqu’un pour t’accompagner.
+22.03 3.5 Je choisis Pairo.
+22.03-A 2.5
+23.03 4 Tu es sûr de toi ?
+23.05 4.5 On part ensemble.
+23.06 4
+24.01 3.5
+24.03 3 Je t’aide ?
+24.05 3.5 Ça va. Je l’ai.
+24.08 3
+24.09 3
+25.01 4
+25.02 5 Vous devez être rentrés demain.|Tous les deux.
+25.04 4
+26.01 6
+26.03 4.5 On suivra la rivière jusqu’à Nancha.
+26.04-A 3
+26.02 5
+26.06 5
+26.07-A 5.5
+27.01 4 Tu dors, Pairo ?
+27.03 4
+27.05 3
+27.05-A 1.8
+27.06 4
+27.07 5.5 C’est moi qui ai glissé.|C’est toi qui as voulu me retenir.
+26.07 6 Depuis ce jour, tes yeux et tes jambes|vont de plus en plus mal.
+28.04 6 Je trouverai quelqu’un pour te soigner.
+30.01 6 @Nancha · Le lendemain matin
+30.01-A 5
+30.02 4.5 Tu as vu la taille de ce marché ?
+30.04-A 4 D’abord, les courses.
+31.01 4
+31.02 3.5
+31.06 5
+31.07 4.5 Je peux me débrouiller tout seul, Kurapika.
+32.01 5
+32.04 2
+32.05 3
+33.02 3 Pairo ! Ça va ?
+33.03 4.5
+33.04 4 Je vous ai vus le bousculer !
+33.06 4 Tu veux payer à sa place ?
+33.07 3
+34.02 5 Combien pour le nettoyage ?
+34.04 4.5 J’ai mes économies sur moi.
+34.06 3
+34.07 2
+35.03 4
+35.04 2.5
+35.05 4 Kurapika, regarde-moi.|Pense à l’épreuve.
+36.04 4.5
+37.01 4
+37.02 4
+37.04 4 Tiens, j’en ai retrouvé une autre.
+37.06-A 2.5
+37.07 4.5 J’aurais dû insister. Excusez-moi.
+37.07-A 3.5
+38.01 5
+38.02 4.5 On a tout ! Ils nous ont bien aidés.
+38.03-A 5
+39.01 5
+39.02 4.5 Vous avez oublié de nous payer.
+39.03 3.5 Encore eux…
+40.04 4.5 Laissez-nous vos sacs et on est quittes.
+40.05 2.5
+41.01 4 Je vais appeler la police.
+41.02 3.5
+41.05 3.5
+41.07 1.8
+42.01 0.65
+42.02 1.1
+42.03 3
+42.05 3.5 Je vais bien. Viens.
+42.06 4.5 Tu vas traîner ce boulet toute ta vie ?
+43.02 1.5
+44.01 0.83
+44.02 0.5
+45.01 0.8
+45.02 0.92
+46.01 0.85
+46.02 2.5
+47.03 2.5
+48.01 3.5 Kurapika, arrête !
+48.02 4
+48.05 5 On nous a payés pour vous mettre en colère !
+49.04 4.5 Un vieux avec une pointe sur la tête ?
+49.02 2.5 Oui, votre doyen !
+49.03 4.5 Et ce que tu as dit sur Pairo ?
+49.08 4 Ça… c’était moi.
+50.01 5
+50.03 5 Rappelle-le. Dis-lui ce qui s’est passé.
+51.01 5.5 On a dépassé les bornes.|Gardez votre argent.
+51.02 2.5
+51.04 4
+51.06 1.5
+51.07 2
+52.01 4
+52.02 4.5 Éloignez-vous de ces garçons !
+52.04 3.5 Ces yeux rouges… Des démons !
+53.03 4
+53.04-A 4.5 Viens, Kurapika. On rentre.
+53.05 5
+53.06 5.5
+54.07 5
+54.01 5 Elle nous avait aidés, au magasin.
+54.04 6 Elle m’a vu comme ça…|J’ai tout gâché.
+55.01 4 Tu devrais te regarder.
+55.05 4 Mes yeux… Ils sont redevenus normaux !
+55.06 5 J’ai remplacé ses gouttes par les miennes.
+55.08 4.5
+55.08-A 4 J’avais entendu le doyen au téléphone.
+55.07 5.5 S’il pouvait tricher, moi aussi.
+55.11 5.5
+56.03-A 6 @Lukso
+57.02 6 Kurapika, tu as réussi.|Tu peux quitter le village.
+57.01 3
+57.03 3.5
+57.04 5.5 Voici le dossier médical de Pairo.
+57.04-A 4.5 Vous saviez…
+57.05 5.5 Donne-le au médecin que tu trouveras.
+57.07 6
+58.01 5.5 @Le jour du départ
+58.02 5 Mange à ta faim. Et écris-nous.
+58.02-A 4
+58.04 5
+58.03 4 Pairo !
+59.01 5 Dès que j’aurai trouvé un médecin,|je reviendrai te chercher.
+59.03-A 5 Et toutes les aventures de notre livre ?
+59.05 3.5 On les vivra ensemble.
+59.07 5 Promets-moi juste une chose.
+60.02 3.5
+60.01 6 Quand tu rentreras et que je te demanderai|si tu t’es bien amusé…
+59.06 4.5 … je veux que tu puisses me dire oui.
+62.02 4 Promis.
+61.02 6
+61.03 8
+62.03 7
+63.01 7
+63.02 5
+63.03 6
+63.03-A 8
+63.04 9

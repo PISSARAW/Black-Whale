@@ -1,0 +1,380 @@
+repère	vue_source	séquence	début_image	fin_exclusive	durée_s	action	indication
+P01.01	2	A	0	72	3	Kurapika proteste	Attaque à sec
+P01.02	2	A	72	144	3	Le doyen tranche	Contrechamp serré
+P01.03	2	A	144	384	10	Les deux au bureau	Élargir pour révéler la distance
+P02.01	3	A	384	552	7	Kurapika argumente	Le doyen le congédie
+P02.02	3	A	552	600	2	Visage crispé	Suspendre
+P02.03	3	A	600	672	3	Silhouette en négatif	Laisser monter la menace
+P02.04	3	A	672	816	6	Le doyen engage la famille	Appuyer son regard
+P02.05	3	A	816	888	3	Kurapika cède en se bouchant les oreilles	—
+P02.06	3	A	888	1032	6	Extérieur de la maison	Voix entendue de loin
+P03.01	4	A	1032	1200	7	Les femmes commentent la dispute	—
+P03.02	4	A	1200	1320	5	Les hommes évoquent les pupilles	—
+P03.03	4	A	1320	1440	5	Dos des témoins	Suivre l’enfant au loin
+P03.04	4	A	1440	1632	8	Traversée du village	Laisser entrer la narration
+P03.05	4	A	1632	1728	4	Horizon forestier	Prolonger la voix intérieure
+P04.01	5	A	1728	1896	7	Canopée et horizon	Ouvrir le son
+P04.02	5	A	1896	1992	4	Appel de Pairo derrière Kurapika	—
+P04.03	5	A	1992	2040	2	Portrait souriant de Pairo en insert	—
+P04.04	5	A	2040	2064	1	Regard de Kurapika en bande étroite	—
+P04.05	5	A	2064	2232	7	Les deux au ruisseau	Poser leur désaccord
+P05.01	6	A	2232	2352	5	Les amis de dos au bord de l’eau	—
+P05.02	6	A	2352	2496	6	Fond noir	Faire alterner leurs raisons
+P05.03	6	A	2496	2568	3	Profil de Kurapika	Ménager un doute
+P05.04	6	A	2568	2712	6	Colère devant les arbres	Élargir
+P05.05	6	A	2712	2736	1	Pairo se retourne	—
+P05.06	6	A	2736	2832	4	Kurapika désigne leurs yeux	—
+P05.07	6	A	2832	2880	2	Pairo de profil sur noir	Baisser la voix
+P05.08	6	A	2880	2952	3	Un cri coupe la conversation	—
+P06.01	7	A	2952	3192	10	Kurapika sur noir	Développer sa théorie
+P06.02	7	A	3192	3264	3	Échange de profils	—
+P06.03	7	A	3264	3384	5	Pairo allongé se rappelle les adultes	—
+P06.04	7	A	3384	3600	9	Gros plan inquiet sur Pairo	—
+P06.05	7	A	3600	3648	2	Pairo appelle dans le vide	—
+P06.06	7	A	3648	3696	2	Kurapika file entre les troncs	—
+P06.07	7	A	3696	3744	2	Retour sur Pairo seul	Temps comique
+P07.01	8	B	3744	3792	2	Course de face	Accélérer
+P07.02	8	B	3792	3840	2	Plongée sur le chemin	Garder l’élan
+P07.03	8	B	3840	3864	1	Œil de profil	Couper le souffle
+P07.04	8	B	3864	4080	9	Village en plan large	Narration sur les 128 habitants
+P07.05	8	B	4080	4200	5	Bande de paysage	Basculer dans le souvenir
+P08.01	9	B	4200	4344	6	Sheila à terre et les deux enfants derrière elle	—
+P08.02	9	B	4344	4392	2	Deux visages penchés	—
+P08.03	9	B	4392	4440	2	Lèvres de Sheila	Voix faible
+P08.04	9	B	4440	4536	4	Les garçons cherchent à comprendre devant la blessée	—
+P08.05	9	B	4536	4632	4	Sheila indique la gourde	—
+P08.06	9	B	4632	4704	3	Cime des arbres	Réponse hors champ
+P08.07	9	B	4704	4776	3	Gourde levée	Eau audible
+P08.08	9	B	4776	4872	4	Sheila redressée	Relâcher la tension
+P09.01	10	B	4872	4968	4	Sheila assise face aux garçons	—
+P09.02	10	B	4968	5064	4	Livre présenté sur noir	Lire la couverture
+P09.03	10	B	5064	5112	2	Regards des garçons derrière le livre	—
+P09.04	10	B	5112	5304	8	Les trois de profil	Hésitation sur le cadeau
+P09.05	10	B	5304	5448	6	Gestes pour demander de l’eau	Pause comique
+P09.06	10	B	5448	5496	2	Kurapika se lève	—
+P09.07	10	B	5496	5616	5	Voix des enfants sous la canopée	—
+P10.01	11	B	5616	5976	15	Abri et dictionnaire	Installer leur langue commune
+P10.02	11	B	5976	6048	3	Sheila boit	Laisser retomber le dialogue
+P10.03	11	B	6048	6120	3	Les garçons de profil	Tenir leur silence
+P10.04	11	B	6120	6336	9	Pages ouvertes	Faire glisser le regard vers l’illustration
+P10.05	11	B	6336	6504	7	Lecture dans la cachette	Ambiance feutrée
+P11.01	12	B	6504	6768	11	Chemin vide	Lettre de départ en voix off
+P11.02	12	B	6768	6912	6	Les garçons dans l’abri désert	—
+P11.03	12	B	6912	6936	1	Pied qui démarre	—
+P11.04	12	B	6936	6984	2	Course vers le village	—
+P11.05	12	B	6984	7080	4	Entrée fracassante chez le doyen	Reprendre le cri
+P12.01	13	B	7080	7200	5	Bureau	Kurapika réclame le livre
+P12.02	13	B	7200	7272	3	Profil sur noir	Marquer la valeur du roman
+P12.03	13	B	7272	7344	3	Protestation frontale	—
+P12.04	13	B	7344	7560	9	Toit et feuillage	Dispute hors champ
+P12.05	13	B	7560	7632	3	Sourire soudain de Kurapika	—
+P12.06	13	B	7632	7680	2	Face-à-face silencieux	—
+P12.07	13	B	7680	7776	4	Pensée isolée	Ralentir
+P12.08	13	B	7776	7824	2	Doyen pensif en bande étroite	—
+P12.09	13	B	7824	7920	4	Main à la barbe	Aveu du lecteur
+P13.01	14	B	7920	8040	5	Enthousiasme et réserve dans le même cadre	—
+P13.02	14	B	8040	8136	4	Toit de la maison	Objection hors champ
+P13.03	14	B	8136	8256	5	Profil de l’enfant	Réplique posée
+P13.04	14	B	8256	8304	2	Yeux du doyen	Tenir
+P13.05	14	B	8304	8376	3	Rue commerçante évoquée	—
+P13.06	14	B	8376	8448	3	Danger en forêt	Éclair bref
+P13.07	14	B	8448	8544	4	Retour en plongée au bureau	—
+P13.08	14	B	8544	8640	4	Kurapika se rapproche et invoque le héros	—
+P14.01	15	B	8640	8784	6	Kurapika de face	Pousser la voix
+P14.02	15	B	8784	8832	2	Fixité du doyen	—
+P14.03	15	B	8832	8904	3	Profil de l’enfant	Demande d’examen
+P14.04	15	B	8904	9120	9	Pairo attend dehors	Le pari s’entend à travers les murs
+P14.05	15	B	9120	9216	4	Le doyen consent	Laisser son soupir finir
+P15.01	16	C	9216	9336	5	Kurapika étudie entre les piles de livres	Plume seule
+P15.02	16	C	9336	9480	6	Vie familiale autour de l’enfant	—
+P15.03	16	C	9480	9600	5	Mère et fils de profil	—
+P15.04	16	C	9600	9672	3	Le père répond à sa femme	—
+P15.05	16	C	9672	9864	8	La mère rappelle l’exil	—
+P15.06	16	C	9864	10032	7	Kurapika bondit	Recul du père
+P16.01	17	C	10032	10200	7	Questions sur les téléphones en voix sur noir	—
+P16.02	17	C	10200	10368	7	Les parents discutent derrière Kurapika	—
+P16.03	17	C	10368	10464	4	La mère sourit en évoquant le dehors	—
+P16.04	17	C	10464	10536	3	Réaction du père	—
+P16.05	17	C	10536	10608	3	Réserve sur fond noir	—
+P16.06	17	C	10608	10728	5	Parents autour de l’enfant	Doute sur le monde
+P16.07	17	C	10728	10824	4	Le père interroge sa femme de dos	—
+P16.08	17	C	10824	10968	6	Répartie hors champ sur le village	—
+P17.01	18	C	10968	11112	6	Attroupement devant la maison	Kurapika au premier plan
+P17.02	18	C	11112	11208	4	Intérieur	Placer les parents au fond
+P17.03	18	C	11208	11328	5	Trois doigts en insert	—
+P17.04	18	C	11328	11424	4	Le doyen lève l’index	Lancer la première épreuve
+P18.01	19	C	11424	11544	5	Examinateur aux lunettes	Consignes
+P18.02	19	C	11544	11592	2	Copie déjà finie	Coupe brusque
+P18.03	19	C	11592	11736	6	Note parfaite	Réaction au fond
+P18.04	19	C	11736	11832	4	Deux adultes se concertent	—
+P18.05	19	C	11832	11976	6	Deux doigts pour la culture générale	—
+P18.06	19	C	11976	12168	8	Kurapika discute la réponse	Interrompre sur la validation
+P18.07	19	C	12168	12288	5	Examinateur se penche vers le doyen	—
+P19.01	20	C	12288	12408	5	Le doyen annonce la maîtrise de soi	—
+P19.02	20	C	12408	12456	2	Les deux enfants sur noir	—
+P19.03	20	C	12456	12552	4	Public vu derrière le doyen	—
+P19.04	20	C	12552	12648	4	Kurapika debout devant lui	—
+P19.05	20	C	12648	12864	9	Taches d’encre	Mémoire des persécutions
+P19.06	20	C	12864	12960	4	Poings du doyen serrés	—
+P19.07	20	C	12960	13056	4	Profil attentif de Kurapika	—
+P20.01	21	C	13056	13104	2	Flacon levé	—
+P20.02	21	C	13104	13128	1	Regard interrogatif	—
+P20.03	21	C	13128	13344	9	Salle en profondeur	Expliquer le collyre
+P20.04	21	C	13344	13560	9	Visage de Kurapika	Rythmer les durées
+P20.05	21	C	13560	13800	10	Insert du flacon sur noir	Finir l’explication
+P21.01	22	C	13800	13944	6	Profil et flacon	Annoncer la ville
+P21.02	22	C	13944	14016	3	Enfant qui exulte	—
+P21.03	22	C	14016	14160	6	Porte entrouverte et silhouettes	Préciser la condition
+P21.04	22	C	14160	14256	4	Index du doyen	Choix du partenaire
+P21.05	22	C	14256	14520	11	Trois candidats alignés	Tenir sur l’enjeu commun
+P22.01	23	C	14520	14568	2	Les adultes attendent	—
+P22.02	23	C	14568	14592	1	Profil de Kurapika	Inspiration
+P22.03	23	C	14592	14688	4	Il désigne Pairo au fond	—
+P22.04	23	C	14688	14736	2	Pairo seul sur noir	—
+P22.05	23	C	14736	14784	2	Doyen en sueur et candidats figés	—
+P22.06	23	C	14784	14976	8	Protestations sur le toit	—
+P22.07	23	C	14976	15072	4	Kurapika défend son choix	Poings levés
+P23.01	24	D	15072	15168	4	Accord du doyen	Bras levés de Kurapika
+P23.02	24	D	15168	15216	2	Pairo se désigne	Battement
+P23.03	24	D	15216	15288	3	Pairo hésite devant son ami	—
+P23.04	24	D	15288	15384	4	Main tendue vers l’objectif	—
+P23.05	24	D	15384	15456	3	Mains jointes	Promesse de coopération
+P23.06	24	D	15456	15576	5	Doyen et garçons au bureau	—
+P23.07	24	D	15576	15600	1	Pairo tend la main	—
+P23.08	24	D	15600	15624	1	Flacon en chute	Isoler le petit bruit
+P24.01	25	D	15624	15672	2	Pairo cherche au pied du meuble	—
+P24.02	25	D	15672	15696	1	Il tourne la tête	—
+P24.03	25	D	15696	15768	3	Kurapika propose son aide	—
+P24.04	25	D	15768	15792	1	Réaction muette de Kurapika	—
+P24.05	25	D	15792	15936	6	Pairo sourit	Insister sur son autonomie
+P24.06	25	D	15936	15984	2	Kurapika accepte	—
+P24.07	25	D	15984	16032	2	Plongée	Pairo annonce avoir retrouvé le flacon
+P24.08	25	D	16032	16080	2	Pairo met ses gouttes	—
+P24.09	25	D	16080	16128	2	Même geste chez Kurapika	—
+P25.01	26	D	16128	16248	5	Garçons sur leur monture	Révéler sa taille
+P25.02	26	D	16248	16416	7	Dernier avertissement du doyen	—
+P25.03	26	D	16416	16488	3	Réponse assurée de Kurapika	—
+P25.04	26	D	16488	16608	5	Départ au galop	Porter le cri sur la coupe
+P26.01	27	D	16608	16752	6	Cavaliers minuscules dans la forêt	—
+P26.02	27	D	16752	16848	4	Course latérale	Pas réguliers
+P26.03	27	D	16848	16968	5	Kurapika lit l’itinéraire	—
+P26.04	27	D	16968	17112	6	Pairo calcule le délai	—
+P26.05	27	D	17112	17232	5	Kurapika accélère le programme	—
+P26.06	27	D	17232	17352	5	Ciel nocturne	Ellipse
+P26.07	27	D	17352	17448	4	Pairo endormi dans le dos de son ami	—
+P27.01	28	D	17448	17520	3	Kurapika l’appelle à mi-voix	—
+P27.02	28	D	17520	17568	2	Profil	Écouter la respiration
+P27.03	28	D	17568	17664	4	Plongée sur le dormeur	—
+P27.04	28	D	17664	17736	3	Œil de Kurapika	Amorcer le souvenir
+P27.05	28	D	17736	17856	5	Pairo tente de retenir Kurapika au bord de la falaise	Rupture sonore
+P27.06	28	D	17856	17976	5	Les corps au pied de la paroi	Tenir à distance
+P27.07	28	D	17976	18096	5	Retour au profil	Souffle contenu
+P28.01	29	D	18096	18240	6	Promesse sur la nuit	—
+P28.02	29	D	18240	18336	4	Regard déterminé	Voix intérieure
+P28.03	29	D	18336	18504	7	Ciel noir	Espacer les deux pensées
+P28.04	29	D	18504	18624	5	Monture de face en pleine course	Fin du premier volet
+P29.01	30	E	18624	18624	0	Frontispice avec les enfants	Hors durée
+P29.02	30	E	18624	18624	0	Vignette du village	Rappel
+P29.03	30	E	18624	18624	0	Bande forestière sous la vignette	Rappel
+P29.04	30	E	18624	18624	0	Kurapika en gros plan	Rappel
+P29.05	30	E	18624	18624	0	Départ à dos d’oiseau	Rappel
+P29.06	30	E	18624	18624	0	Cartouche récapitulatif	Omettre au montage continu
+P30.01	31	E	18624	18768	6	Panorama du marché	Faire gonfler la foule
+P30.02	31	E	18768	18912	6	Kurapika émerveillé et Pairo prudent	—
+P30.03	31	E	18912	18984	3	Kurapika se calme	Expiration
+P30.04	31	E	18984	19128	6	Enfants au pied des bêtes de somme	Fixer le temps disponible
+P31.01	32	E	19128	19248	5	Traversée des étals	Chercher le magasin
+P31.02	32	E	19248	19344	4	Façade en contre-plongée	—
+P31.03	32	E	19344	19416	3	Pairo sort un objet	—
+P31.04	32	E	19416	19584	7	Bocal de pièces entre eux	Tintement
+P31.05	32	E	19584	19680	4	Entrée du magasin	—
+P31.06	32	E	19680	19824	6	Séparation dans l’allée	—
+P31.07	32	E	19824	19968	6	Pairo réclame la confiance de Kurapika	—
+P32.01	33	E	19968	20088	5	Kurapika au rayon des jouets	—
+P32.02	33	E	20088	20136	2	Vérification dans le miroir	—
+P32.03	33	E	20136	20232	4	Les passants derrière lui	Pensée inquiète
+P32.04	33	E	20232	20280	2	Il se retourne au cri	—
+P32.05	33	E	20280	20376	4	Pairo à terre	Trois hommes devant lui
+P32.06	33	E	20376	20472	4	Visages des trois hommes	Rapprocher les voix
+P33.01	34	F	20472	20520	2	Kurapika accourt	—
+P33.02	34	F	20520	20592	3	Il se penche vers Pairo	—
+P33.03	34	F	20592	20736	6	Plongée sur le groupe et le chariot	—
+P33.04	34	F	20736	20808	3	Une témoin proteste	—
+P33.05	34	F	20808	20856	2	Le voyou la fait taire	—
+P33.06	34	F	20856	20952	4	Il la menace de lui faire payer	—
+P33.07	34	F	20952	21000	2	La femme recule	—
+P33.08	34	F	21000	21096	4	Kurapika s’incline	—
+P33.09	34	F	21096	21192	4	Le meneur tend la main sur noir	—
+P34.01	35	F	21192	21312	5	Plongée sur le vêtement taché	—
+P34.02	35	F	21312	21384	3	Kurapika demande le prix	—
+P34.03	35	F	21384	21480	4	Bouche du meneur	Exigence
+P34.04	35	F	21480	21504	1	Pairo intervient	—
+P34.05	35	F	21504	21624	5	Le bocal offert	Isoler le verre
+P34.06	35	F	21624	21672	2	Kurapika veut l’arrêter	—
+P34.07	35	F	21672	21696	1	Main qui saisit le bocal	—
+P34.08	35	F	21696	21744	2	Le complice examine la monnaie	—
+P34.09	35	F	21744	21816	3	Les trois retiennent leur rire	—
+P35.01	36	F	21816	21888	3	Éclat de rire en très gros plan	—
+P35.02	36	F	21888	21936	2	Bocal retourné	Amorcer le mouvement
+P35.03	36	F	21936	22056	5	Pluie de pièces entre le voyou et Pairo	Prolonger le son
+P35.04	36	F	22056	22080	1	Visage tendu de Kurapika	—
+P35.05	36	F	22080	22128	2	Pairo le retient	—
+P36.01	37	F	22128	22224	4	Pairo lève la main pour calmer Kurapika	—
+P36.02	37	F	22224	22296	3	Il s’excuse devant le meneur	—
+P36.03	37	F	22296	22344	2	Kurapika baisse la tête	Voix contenue
+P36.04	37	F	22344	22440	4	Les deux s’inclinent ensemble	Contre-plongée
+P36.05	37	F	22440	22560	5	Le meneur se retourne	Murmures de la foule
+P37.01	38	F	22560	22656	4	Les hommes s’éloignent entre les clients	—
+P37.02	38	F	22656	22752	4	Ramassage au sol à deux	—
+P37.03	38	F	22752	22800	2	Deux habitants face à Kurapika	Réaction surprise
+P37.04	38	F	22800	22848	2	Même secours côté Pairo	—
+P37.05	38	F	22848	22920	3	Les deux remercient	Fond noir
+P37.06	38	F	22920	23064	6	Clients autour des enfants	—
+P37.07	38	F	23064	23184	5	La témoin présente ses excuses	—
+P37.08	38	F	23184	23280	4	Sur l’enseigne	Remerciements hors champ
+P38.01	39	F	23280	23400	5	Monture chargée dans la rue	—
+P38.02	39	F	23400	23496	4	Kurapika sourit en parlant des habitants	—
+P38.03	39	F	23496	23616	5	Pairo désigne la route du retour	—
+P38.04	39	F	23616	23712	4	Les amis se renvoient le mérite	—
+P38.05	39	F	23712	23784	3	Ciel vide	Bref silence
+P38.06	39	F	23784	23856	3	Chemin à la sortie de ville	—
+P38.07	39	F	23856	23904	2	Double réaction sur noir	Suspendre
+P39.01	40	G	23904	24000	4	Trois silhouettes barrent la route	—
+P39.02	40	G	24000	24048	2	Portrait de groupe menaçant	—
+P39.03	40	G	24048	24096	2	Les garçons décident de passer	—
+P39.04	40	G	24096	24144	2	Un bras les arrête	—
+P39.05	40	G	24144	24240	4	Bouche du complice	Annonce du péage
+P39.06	40	G	24240	24264	1	Regards des garçons	—
+P39.07	40	G	24264	24360	4	Kurapika montre le détour	Le meneur refuse
+P40.01	41	G	24360	24456	4	Meneur furieux en gros plan	—
+P40.02	41	G	24456	24528	3	Kurapika conteste la règle	—
+P40.03	41	G	24528	24576	2	Il annonce qu’il ne reste rien	—
+P40.04	41	G	24576	24696	5	Les trois réclament les courses sous le regard de Pairo	—
+P40.05	41	G	24696	24744	2	Téléphone sorti du sac	Éclair de l’écran
+P40.06	41	G	24744	24768	1	Profil surpris du meneur	—
+P40.07	41	G	24768	24864	4	Les deux groupes face à face	Nouvelle exigence
+P41.01	42	G	24864	24936	3	Pairo annonce son appel	—
+P41.02	42	G	24936	25032	4	Téléphone à l’oreille	Voix égale
+P41.03	42	G	25032	25080	2	Yeux du meneur	Silence
+P41.04	42	G	25080	25176	4	Interpellation depuis la rue	Élargir aux témoins
+P41.05	42	G	25176	25248	3	Les hommes cèdent le passage	—
+P41.06	42	G	25248	25272	1	Kurapika observe le meneur	—
+P41.07	42	G	25272	25320	2	Pieds qui avancent	—
+P41.08	42	G	25320	25344	1	Œil en insert	Couper le bruit de rue
+P42.01	43	G	25344	25368	1	Croc-en-jambe	Coupe sur le contact
+P42.02	43	G	25368	25392	1	Pairo bascule	Étirer la chute
+P42.03	43	G	25392	25464	3	Kurapika à genoux près de lui	—
+P42.04	43	G	25464	25560	4	Protestations autour du garçon au sol	—
+P42.05	43	G	25560	25632	3	Pairo sourit pour repartir	—
+P42.06	43	G	25632	25680	2	Les enfants passent devant le meneur	Silence
+P43.01	44	G	25680	25824	6	Insulte dans le dos des enfants	Assécher l’ambiance
+P43.02	44	G	25824	25872	2	Yeux de Kurapika en bande étroite	Arrêt
+P43.03	44	G	25872	25944	3	Le meneur insiste	Laisser finir la phrase
+P44.01	45	G	25944	25968	1	Pivot de Kurapika	Pairo témoin au premier plan
+P44.02	45	G	25968	25992	1	Poing au visage	Impact unique
+P45.01	46	G	25992	26016	1	Fin du coup en diagonale	—
+P45.02	46	G	26016	26064	2	Meneur plié en deux entre ses complices	—
+P45.03	46	G	26064	26088	1	Les complices se tournent vers Kurapika	—
+P46.01	47	G	26088	26112	1	Double frappe en un mouvement	Deux impacts
+P46.02	47	G	26112	26184	3	Les hommes à terre	Ordre calme de Kurapika
+P46.03	47	G	26184	26232	2	Visage frontal	Répéter l’ordre en criant
+P47.01	48	G	26232	26280	2	Le meneur reprend son souffle	—
+P47.02	48	G	26280	26304	1	Coup de pied	Couper dans le geste
+P47.03	48	G	26304	26376	3	Excuses au ras du sol	—
+P47.04	48	G	26376	26472	4	Kurapika domine le cadre sur noir	Menace à voix basse
+P48.01	49	H	26472	26544	3	Pairo retient Kurapika par le bras	—
+P48.02	49	H	26544	26640	4	Les garçons entourés des blessés	Protestation
+P48.03	49	H	26640	26736	4	Bouche du meneur	Aveu du contrat
+P48.04	49	H	26736	26784	2	Regard de Kurapika	Couper net
+P48.05	49	H	26784	26928	6	Le meneur décrit le commanditaire	—
+P48.06	49	H	26928	26952	1	Profil de Kurapika dans l’ombre	—
+P48.07	49	H	26952	27072	5	Vue éloignée	Finir le portrait du doyen
+P49.01	50	H	27072	27120	2	Kurapika baisse le visage	—
+P49.02	50	H	27120	27144	1	Le meneur se fige	—
+P49.03	50	H	27144	27216	3	Kurapika interroge sur la santé de Pairo	—
+P49.04	50	H	27216	27312	4	Défense du meneur vu de dos	—
+P49.05	50	H	27312	27384	3	Pairo l’accuse de mentir	—
+P49.06	50	H	27384	27504	5	Profil de Pairo	Préciser le délai
+P49.07	50	H	27504	27552	2	Kurapika menace à nouveau	—
+P49.08	50	H	27552	27768	9	Le meneur corrige sa version	—
+P50.01	51	H	27768	27984	9	Rue vue de loin	Laisser porter l’aveu de l’insulte
+P50.02	51	H	27984	28032	2	Kurapika réagit	—
+P50.03	51	H	28032	28056	1	Pairo s’avance	—
+P50.04	51	H	28056	28128	3	Téléphone devant le visage du meneur	—
+P50.05	51	H	28128	28296	7	Pairo dicte le compte rendu	Cadrage frontal
+P50.06	51	H	28296	28368	3	Paysage	Hésitation au bout du fil
+P50.07	51	H	28368	28464	4	Meneur assis devant les garçons	Dernière consigne
+P51.01	52	H	28464	28608	6	Le meneur refuse l’argent au téléphone	—
+P51.02	52	H	28608	28656	2	Appareil rendu	Fin d’appel
+P51.03	52	H	28656	28776	5	Kurapika présente ses excuses	—
+P51.04	52	H	28776	28872	4	Les adultes s’inclinent devant les enfants vus de dos	—
+P51.05	52	H	28872	28920	2	Pairo propose le départ	—
+P51.06	52	H	28920	28944	1	Petit projectile contre la tête de Kurapika	—
+P51.07	52	H	28944	29016	3	Il se retourne	—
+P52.01	53	H	29016	29160	6	Révéler le cercle des habitants	Laisser le vide au centre
+P52.02	53	H	29160	29232	3	La vieille dame retenue par une femme	—
+P52.03	53	H	29232	29280	2	Kurapika la reconnaît	—
+P52.04	53	H	29280	29352	3	Gros plan sur les lunettes	Cri de rejet
+P52.05	53	H	29352	29472	5	Plongée	Les voix se multiplient
+P53.01	54	H	29472	29544	3	Une femme tente de contenir la vieille dame	—
+P53.02	54	H	29544	29616	3	Avertissement lancé à la foule	—
+P53.03	54	H	29616	29664	2	Kurapika sidéré	—
+P53.04	54	H	29664	29736	3	Pairo se rapproche de lui	—
+P53.05	54	H	29736	29880	6	Les enfants partent entre les oiseaux chargés	—
+P53.06	54	H	29880	30024	6	Silhouettes dans la forêt	Dissoudre les cris dans les pas
+P54.01	55	I	30024	30144	5	Pairo parle derrière Kurapika	Nuit tombante
+P54.02	55	I	30144	30264	5	Profil de Pairo	Expliquer la perte de contrôle
+P54.03	55	I	30264	30432	7	Étoiles	Voix sur la peur des autres
+P54.04	55	I	30432	30600	7	Les amis en selle	Rire forcé de Kurapika
+P54.05	55	I	30600	30672	3	Deux profils	Le sourire tombe
+P54.06	55	I	30672	30744	3	Même axe assombri	Pairo reprend
+P54.07	55	I	30744	30936	8	Forêt de nuit	Révéler la réussite à distance
+P55.01	56	I	30936	31032	4	Profil de Pairo	Leçon retenue
+P55.02	56	I	31032	31104	3	Kurapika perplexe	—
+P55.03	56	I	31104	31224	5	Chevauchée sous les arbres	Il croit avoir échoué
+P55.04	56	I	31224	31272	2	Miroir tendu sur noir	—
+P55.05	56	I	31272	31344	3	Kurapika découvre ses yeux	Silence
+P55.06	56	I	31344	31488	6	Pairo explique la substitution	—
+P55.07	56	I	31488	31584	4	Il avoue sa ruse en souriant	—
+P55.08	56	I	31584	31632	2	Souvenir du flacon au sol	—
+P55.09	56	I	31632	31680	2	Regard de Pairo au bureau	—
+P55.10	56	I	31680	31752	3	Kurapika écoute sur noir	—
+P55.11	56	I	31752	31920	7	Ciel étoilé	Révéler l’appel surpris
+P56.01	57	I	31920	32016	4	Clairière dans le ciel	Annonce joyeuse
+P56.02	57	I	32016	32112	4	Poings des amis au-dessus du village	Retour de l’ambiance
+P56.03	57	I	32112	32280	7	Doyen de face	Autorisation sans limite
+P57.01	58	I	32280	32424	6	Kurapika stupéfait	Voix des parents en retrait
+P57.02	58	I	32424	32520	4	À l’écart du groupe devant la maison	—
+P57.03	58	I	32520	32592	3	Enveloppe tendue	Insert
+P57.04	58	I	32592	32736	6	Le doyen précise le contenu des notes médicales	—
+P57.05	58	I	32736	32832	4	Profil du doyen	Mots ralentis
+P57.06	58	I	32832	32880	2	Kurapika ému	—
+P57.07	58	I	32880	33048	7	Les deux à distance	Le doyen avoue sa réticence
+P58.01	59	J	33048	33192	6	Jour du départ	Monture et paquetage
+P58.02	59	J	33192	33336	6	Les parents donnent leurs conseils	—
+P58.03	59	J	33336	33408	3	Les garçons s’appellent	—
+P58.04	59	J	33408	33528	5	Groupe dans la forêt	Salut des parents
+P58.05	59	J	33528	33720	8	Kurapika promet un médecin	—
+P58.06	59	J	33720	33768	2	Pairo écoute	—
+P58.07	59	J	33768	33888	5	Cimes	Promesse du prochain voyage
+P59.01	60	J	33888	33936	2	Kurapika se tourne vers Pairo	—
+P59.02	60	J	33936	34032	4	Leurs pieds	Gratitude de Pairo
+P59.03	60	J	34032	34176	6	Pairo rappelle le roman	Voix plus forte
+P59.04	60	J	34176	34320	6	Kurapika de face	Laisser Pairo parler
+P59.05	60	J	34320	34368	2	Kurapika acquiesce	—
+P59.06	60	J	34368	34416	2	Sourire de Pairo	—
+P59.07	60	J	34416	34512	4	Profil rapproché	Demande de promesse
+P59.08	60	J	34512	34608	4	Un doigt levé	Annoncer la question
+P59.09	60	J	34608	34680	3	Kurapika écoute	Couper l’ambiance
+P60.01	61	J	34680	34824	6	Pairo sourit	Il veut savoir si le voyage aura été heureux
+P60.02	61	J	34824	35016	8	Kurapika de face	La voix de Pairo continue sur sa réaction
+P61.01	62	J	35016	35112	4	Cimes	Réponse de Kurapika
+P61.02	62	J	35112	35232	5	Départ au galop	Famille au loin
+P61.03	62	J	35232	35352	5	Main levée de Pairo au premier plan	Prolonger le salut
+P62.01	63	J	35352	35448	4	Pairo seul au loin	Conserver l’axe
+P62.02	63	J	35448	35520	3	Kurapika se retourne en souriant	—
+P62.03	63	J	35520	35760	10	Groupe dans la forêt	Couper les pas à l’annonce du massacre six semaines plus tard
+P63.01	64	K	35760	36048	12	Noir et texte	Découverte par une voyageuse et bilan de 128 morts
+P63.02	64	K	36048	36432	16	Deuxième bande	Constat sur les victimes et hypothèse sur le déroulement
+P63.03	64	K	36432	36744	13	Troisième bande	Valeur des yeux et hypothèse sur les sévices
+P63.04	64	K	36744	36984	10	Dernière bande	Message laissé sur place et écho à Meteor City, finir en silence

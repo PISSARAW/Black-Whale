@@ -1,5 +1,9 @@
 import {
   attributeCounter,
+  condition,
+  param,
+  declaredFlag,
+  effectAttribute,
   buildManifest,
   canUseNen,
   curse,
@@ -23,6 +27,18 @@ const FATAL_LIE_COUNT = 3
  * she can see her own tally, so the module publishes it in her perspective — the
  * dread is that she knows exactly how many lies she has left.
  */
+const sameMark = [
+  effectIsLive(),
+  condition('same-liar', 'Même personne interrogée', (ctx) => {
+    const mark = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+    return ctx.targets.length === 1 &&
+      mark?.targets[0]?.id === ctx.targets[0] &&
+      mark?.state === 'DORMANT'
+      ? 'MET'
+      : 'UNMET'
+  }),
+]
+const lie = declaredFlag('liedToPrince', true, 'Mensonge adressé au prince')
 export const tserriednichGuardianLieMarks = defineAbility({
   id: 'tserriednich-guardian-lie-marks',
   name: 'Three-Lie Transformation',
@@ -48,10 +64,24 @@ export const tserriednichGuardianLieMarks = defineAbility({
       label: 'Marquer un interrogé',
       evidence: shown({
         kind: 'chapter',
-        chapter: 391,
-        label: 'ch. 391 — la marque posée sur l’interrogé',
+        chapter: 386,
+        label: 'ch. 386 — la marque posée sur l’interrogé',
       }),
-      conditions: [requiresTarget('Un interrogé est marqué')],
+      conditions: [
+        lie,
+        requiresTarget('Un interrogé est marqué'),
+        condition('first', 'Première marque sur cet interlocuteur', (ctx) =>
+          ctx.targets.length === 1 &&
+          !Object.values(ctx.worldState?.effects ?? {}).some(
+            (e) =>
+              e.abilityId === ctx.abilityId &&
+              e.state !== 'ENDED' &&
+              e.targets[0]?.id === ctx.targets[0],
+          )
+            ? 'MET'
+            : 'UNMET',
+        ),
+      ],
       effects: [
         curse({
           trigger: 'third-lie',
@@ -59,7 +89,12 @@ export const tserriednichGuardianLieMarks = defineAbility({
             'Chaque mensonge ajoute une marque.',
             'La troisième marque déclenche la transformation.',
           ],
-          attributes: { lieCount: 0, fatalLieCount: FATAL_LIE_COUNT, visibleToBearer: true },
+          attributes: {
+            wound: true,
+            lieCount: 1,
+            fatalLieCount: FATAL_LIE_COUNT,
+            visibleToBearer: true,
+          },
         }),
       ],
     },
@@ -68,11 +103,22 @@ export const tserriednichGuardianLieMarks = defineAbility({
       label: 'Compter un mensonge',
       evidence: shown({
         kind: 'chapter',
-        chapter: 391,
-        label: 'ch. 391 — chaque mensonge ajoute sa marque',
+        chapter: 386,
+        label: 'ch. 386 — chaque mensonge ajoute sa marque',
       }),
-      conditions: [effectIsLive('effectId', 'Une marque est en place')],
-      effects: [attributeCounter({ increments: { lieCount: 1 } })],
+      conditions: [
+        ...sameMark,
+        lie,
+        condition('limit', 'Seuil non atteint', (ctx) =>
+          Number(effectAttribute(ctx, 'lieCount')) < 3 ? 'MET' : 'UNMET',
+        ),
+      ],
+      effects: [
+        attributeCounter({
+          increments: { lieCount: 1 },
+          attributes: { infected: true, warningIssued: true },
+        }),
+      ],
       cost: { label: 'Une marque de plus', amount: 1, unit: 'marque' },
     },
 
@@ -80,18 +126,20 @@ export const tserriednichGuardianLieMarks = defineAbility({
       label: 'Troisième mensonge',
       evidence: shown({
         kind: 'chapter',
-        chapter: 391,
-        label: 'ch. 391 — au troisième mensonge, la transformation',
+        chapter: 386,
+        label: 'ch. 386 — au troisième mensonge, la transformation annoncée',
       }),
       conditions: [
-        effectIsLive('effectId', 'Une marque est en place'),
+        ...sameMark,
         effectAttributeAtLeast({
           key: 'lieCount',
           threshold: FATAL_LIE_COUNT,
           label: `Trois mensonges ont été comptés`,
         }),
       ],
-      effects: [setEffectState({ state: 'TRIGGERED', attributes: { transformed: true } })],
+      effects: [
+        setEffectState({ state: 'TRIGGERED', attributes: { transformationThreatened: true } }),
+      ],
     },
 
     'show-the-count-to-the-bearer': {
@@ -100,12 +148,13 @@ export const tserriednichGuardianLieMarks = defineAbility({
       // that sword, and her perspective has to show it.
       evidence: shown({
         kind: 'chapter',
-        chapter: 391,
-        label: 'ch. 391 — la porteuse sait où elle en est',
+        chapter: 386,
+        label: 'ch. 386 — la porteuse sait où elle en est',
       }),
-      conditions: [effectIsLive('effectId', 'Une marque est en place')],
+      conditions: sameMark,
       effects: [
         knowledgeGrant({
+          observerId: (ctx) => ctx.targets[0]!,
           factId: (ctx) => `lie-count:${ctx.targets[0] ?? 'bearer'}`,
           state: 'KNOWN',
         }),

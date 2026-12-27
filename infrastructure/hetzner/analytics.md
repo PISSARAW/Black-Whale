@@ -78,3 +78,17 @@ then use `pg_restore --no-owner --no-acl` with the selected custom-format dump.
 Check website and event counts there before planning a replacement. To disable
 collection, clear `UMAMI_WEBSITE_ID` and recreate web/admin. Keep the analytics
 volumes to retain statistics. Never use `docker compose down -v` for rollback.
+
+### Control activity
+
+The public Svelte build marks controls with a source component, line and static
+label or translation key. Look up ambiguous labels in the deployed revision.
+Umami records trusted activations as `control_click` and changes to checkboxes,
+radio buttons and selects as `control_change`. Join `event_data.website_event_id`
+to `website_event.event_id`. Properties include `control`, `kind`, optional
+one-based `position` among repeated controls, `option` or `checked`, and
+`destination` (same-origin path only, otherwise external). Positions may change
+with filtering. A click does not prove a navigation or game action succeeded.
+Compare pageviews and mode events in the same visit. No text inputs, runtime
+labels, option values, embedded player controls or canvas internals are read.
+Use `data-private` to exclude a subtree. Run `node --test apps/web/control-tags.test.mjs`.

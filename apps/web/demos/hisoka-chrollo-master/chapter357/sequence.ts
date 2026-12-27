@@ -1,6 +1,8 @@
 import * as T from 'three'
 import { makeFilmGrade } from '../lighting'
 import { act357, makeActor357, type Cast357 } from './cast'
+import { lightSewingScene } from './machiStitches'
+import { floorContact } from './floorContact'
 import { makeEffects } from './effects'
 import { measureHisoka } from './hisokaBlocking'
 import { buildSets } from './sets'
@@ -44,6 +46,7 @@ const rooms = new Map<Room, BuiltRoom>()
 const cast = new Map<string, Cast357>()
 let room: BuiltRoom
 let actors: Cast357[]
+let shadows: ReturnType<typeof floorContact>[] = []
 let effects: ReturnType<typeof makeEffects>
 let active: Shot357
 let performance: Shot357
@@ -118,6 +121,9 @@ async function load(shot: Shot357) {
   effects = makeEffects(performance)
   coverage = await makeCoverage(shot, coverageArchives)
   scene.add(room.root, effects.root, ...actors.map((actor) => actor.built.root))
+  if (actors.some((actor) => actor.cue.pose === 'sew')) lightSewingScene(scene)
+  shadows = place === 'morgue' ? actors.map(floorContact) : []
+  for (const shadow of shadows) scene.add(shadow.root)
   if (coverage) scene.add(coverage.root)
   if (shot.address) {
     const { makeShipAccess } = await import('./shipBriefing')
@@ -211,6 +217,7 @@ function render(frame: number) {
   pose(frame)
   if (active.revision === 7) stageV7(actors, { shot: performance, t: phase })
   for (const actor of actors) actor.articulate?.()
+  for (const shadow of shadows) shadow.move(phase)
   effects.frame(actors, phase)
   presentNen(actors, performance, phase)
   if (coverage?.move) {
@@ -426,7 +433,10 @@ Object.assign(window, {
         if (active.revision === 7)
           stageV7(actors, { shot: performance, t: performanceTime(shotTime(frame)) })
         const pelvis = built.rig.pelvis.getWorldPosition(new T.Vector3()).toArray()
-        return { ...support, frame, pelvis, bodyGap: measureHisoka(built, cue, active.place) }
+        const feet = built.joints.feet.map((foot) =>
+          foot.getWorldPosition(new T.Vector3()).toArray(),
+        )
+        return { ...support, frame, pelvis, feet, bodyGap: measureHisoka(built, cue, active.place) }
       })
     },
     positions: (frame: number) => {

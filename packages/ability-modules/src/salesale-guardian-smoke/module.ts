@@ -1,5 +1,8 @@
 import {
   attributeCounter,
+  condition,
+  effectAttribute,
+  positiveAmount,
   auraModifier,
   buildManifest,
   canUseNen,
@@ -25,6 +28,19 @@ const COHORT_ID = 'salesale-converted'
  * the smoke further, and holding one's breath is the only defence — a condition,
  * not a saving throw.
  */
+const exposure = [
+  effectIsLive(),
+  declaredFlag('holdingBreath', false, 'La cible respire la fumée'),
+  positiveAmount('exposureSeconds', 'Exposition mesurée'),
+  declaredFlag('exposureComplete', true, 'Exposition suffisante pour cette personne'),
+  condition('new-convert', 'Nouvel occupant exposé', (ctx) => {
+    const members = effectAttribute(ctx, 'memberIds')
+    const id = ctx.targets[0]
+    if (!id || ctx.targets.length !== 1 || !Array.isArray(members) || members.includes(id))
+      return 'UNMET'
+    return ctx.worldState?.entities[id]?.kind === 'CHARACTER' ? 'MET' : 'UNMET'
+  }),
+]
 export const salesaleGuardianSmoke = defineAbility({
   id: 'salesale-guardian-smoke',
   name: 'Diffusive Aura Smoke',
@@ -55,8 +71,8 @@ export const salesaleGuardianSmoke = defineAbility({
       label: 'Diffuser la fumée',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — la fumée de bienveillance emplit la pièce',
+        chapter: 381,
+        label: 'ch. 381 — la fumée de bienveillance emplit la pièce',
       }),
       conditions: [requiresParameter('locationId', 'Une pièce est enfumée')],
       effects: [
@@ -74,7 +90,12 @@ export const salesaleGuardianSmoke = defineAbility({
           kind: 'CUSTOM',
           discriminator: 'contagion',
           targets: () => [{ id: COHORT_ID, kind: 'COHORT' }],
-          attributes: { cohortId: COHORT_ID, memberIds: [], spread: 'spatial-proximity' },
+          attributes: (ctx) => ({
+            cohortId: COHORT_ID,
+            locationId: param(ctx, 'locationId'),
+            memberIds: [],
+            spread: 'spatial-proximity',
+          }),
         }),
       ],
     },
@@ -83,12 +104,14 @@ export const salesaleGuardianSmoke = defineAbility({
       label: 'Convertir un occupant',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — la conversion vient avec le temps d’exposition',
+        chapter: 381,
+        label: 'ch. 381 — la conversion vient avec le temps d’exposition',
       }),
       conditions: [
-        effectIsLive('effectId', 'La fumée est encore active'),
-        declaredFlag('holdingBreath', false, 'La cible ne retient pas son souffle'),
+        ...exposure,
+        condition('same-room', 'Exposition dans la pièce enfumée', (ctx) =>
+          effectAttribute(ctx, 'locationId') === param(ctx, 'locationId') ? 'MET' : 'UNMET',
+        ),
       ],
       effects: [
         attributeCounter({
@@ -107,10 +130,16 @@ export const salesaleGuardianSmoke = defineAbility({
       // Each convert carries a copy: the cohort grows without the guardian.
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — les convertis portent des copies qui propagent',
+        chapter: 381,
+        label: 'ch. 381 — les convertis portent des copies qui propagent',
       }),
-      conditions: [effectIsLive('effectId', 'Des convertis existent')],
+      conditions: [
+        ...exposure,
+        condition('carrier', 'Le relais est déjà converti', (ctx) => {
+          const ids = effectAttribute(ctx, 'memberIds')
+          return Array.isArray(ids) && ids.includes(param(ctx, 'carrierId')) ? 'MET' : 'UNMET'
+        }),
+      ],
       effects: [
         attributeCounter({
           append: (ctx) => ({ memberIds: ctx.targets }),
@@ -124,8 +153,8 @@ export const salesaleGuardianSmoke = defineAbility({
       refusal: 'Retenir son souffle protège : la fumée ne prend pas',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — la parade est énoncée dans la scène',
+        chapter: 381,
+        label: 'ch. 381 — la parade est énoncée dans la scène',
       }),
     },
 

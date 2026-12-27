@@ -5,6 +5,7 @@ import { trackHatsuOutcome } from '$lib/analytics/client'
 import { turnTheBook, type TourReport, type TourWorld } from '$lib/tour/hatsu'
 import {
   advanceCastHand,
+  pageHand,
   performPageCast,
   performTourCast,
   type CastHand,
@@ -30,6 +31,9 @@ interface CastOptions {
   /** The two rules spoken aloud by Judgment Chain for the given subject. */
   vowRules: (subjectId: string) => string[]
 }
+
+const selectedKind = (context: CastContext, hand: CastHand) =>
+  context.pages?.[hand === 'second' ? 1 : 0] ?? context.activeKind
 
 // A report can describe a failed cast even when spending a page changes the world.
 const failedCasts = new Set<TourReport['kind']>([
@@ -83,7 +87,7 @@ export function recordTourCast(kind: HatsuInteractionKind, result: TourReport['k
 }
 
 function recordCast(context: CastContext, hand: CastHand, result: TourReport['kind']) {
-  const kind = context.pages?.[hand === 'second' ? 1 : 0] ?? context.activeKind
+  const kind = selectedKind(context, hand)
   if (kind) recordTourCast(kind, result)
 }
 
@@ -105,7 +109,7 @@ export class TourCastController {
       at: context.position,
       heading: context.heading,
       now: Date.now(),
-      rules: vowRulesFor(context.activeKind, spaceId, this.options.vowRules),
+      rules: vowRulesFor(selectedKind(context, hand), spaceId, this.options.vowRules),
     })
     if (!cast) return null
     const { result, mark } = cast
@@ -114,7 +118,7 @@ export class TourCastController {
     this.options.updateHands(
       advanceCastHand({
         hands: context.hands,
-        hand,
+        hand: context.pages ? pageHand(hand) : hand,
         mark,
         marked: result.report?.kind === 'marked',
       }),

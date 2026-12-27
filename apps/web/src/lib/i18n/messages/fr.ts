@@ -1209,10 +1209,7 @@ export const fr: Messages = {
           `${attack} · ${affected} utilisateur${affected === 1 ? '' : 's'} affecté${affected === 1 ? '' : 's'}${unreadable ? ` · ${unreadable} signature${unreadable === 1 ? '' : 's'} illisible${unreadable === 1 ? '' : 's'}` : ''}`,
         blastSolidRefused: (solid) =>
           `Vous tenez la paume sur ${solid} et rien ne suit. La cadence et la portée d'Air Blow ne sont pas données : le catalogue concède une émission depuis la paume gauche et dit que le fonctionnement précis reste inconnu, alors la visite ne vous dessinera pas une seconde bourrasque dont elle n'a pas le titre.`,
-        stripped: (room, count) =>
-          count
-            ? `${count} emprise${count > 1 ? 's' : ''} soufflée${count > 1 ? 's' : ''} sur ${room} · rien n'a été déplacé`
-            : `Rien ne retenait ${room}`,
+        stripped: (room) => `Paume gauche dirigée vers ${room}. Le résultat de la technique reste inconnu.`,
         laidOpen: (spaces, decks) =>
           `Toutes les catégories à 100 % · ${spaces} pièces sur ${decks} niveaux ouvertes d'un coup`,
         eyesTurned: (who) =>
@@ -1341,7 +1338,7 @@ export const fr: Messages = {
         beastRaised: (room, solids) =>
           solids
             ? `La bête est suspendue au-dessus de ${room} · ${solids} chose${solids === 1 ? '' : 's'} décollée${solids === 1 ? '' : 's'} du pont et qui tourne${solids === 1 ? '' : 'nt'}`
-            : `La bête est suspendue au-dessus de ${room} · rien à soulever`,
+            : `Gardienne de Camilla dans ${room} · déclencheur inconnu`,
         beastDismissed: (room, solids) =>
           solids
             ? `La bête lâche ${room} · ${solids} chose${solids === 1 ? '' : 's'} de retour au sol`
@@ -1350,7 +1347,7 @@ export const fr: Messages = {
           `La roue tourne au-dessus de ${room} · une pièce de ${coin} à sa bouche, et qui ne vaut rien tant que personne ne la prend`,
         wheelDismissed: (room) => `La roue quitte ${room}, la pièce avec`,
         coinTaken: (value, gilded) =>
-          `Prise : ${value} · vous en portez ${gilded} désormais, et la suivante vaudra dix fois celle-ci`,
+          `Prise : ${value} · vous en portez ${gilded} désormais, la prochaine pièce attendra demain`,
         liePushed: (solid, metres) =>
           metres
             ? `Premier contact · ${solid} est poussé, et marqué pour un deuxième`

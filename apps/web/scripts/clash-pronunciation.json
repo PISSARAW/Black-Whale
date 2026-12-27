@@ -1,0 +1,800 @@
+{
+  "en": {
+    "Balsamilco": {
+      "Bal-sah-mil-ko": ["furykov/furykov--rihan", "benjamin/benjamin--kurapika"]
+    },
+    "Belerainte": {
+      "Bell-eh-rain-tay": [
+        "kurapika/furykov--kurapika",
+        "furykov/furykov--kurapika",
+        "longhi/furykov--longhi"
+      ]
+    },
+    "Botobai": {
+      "Boh-toh-bye": ["mizaistom/gel--mizaistom", "gel/gel--saiyu"],
+      "Boto-bye": ["mizaistom/beyond--mizaistom"]
+    },
+    "Buor": {
+      "Boo Orr": ["franklin/feitan--franklin"],
+      "Boo-or": ["feitan/feitan--luini"]
+    },
+    "Cheadle": {
+      "Cheedle": ["mizaistom/gel--mizaistom", "cluck/cluck--gel"]
+    },
+    "Cleapatro": {
+      "Kleh-ah-pah-tro": ["mizaistom/benjamin--mizaistom"]
+    },
+    "Dalzollene": {
+      "Dal-zoh-len": ["kurapika/basho--kurapika"]
+    },
+    "Duazul": {
+      "Doo-ah-zool": ["camilla/camilla--tserriednich"]
+    },
+    "Feitan": {
+      "Fay-tahn": [
+        "chrollo/chrollo--feitan",
+        "narrator/description-feitan-0",
+        "narrator/description-feitan-1"
+      ]
+    },
+    "Furykov": {
+      "Fury Koff": ["narrator/description-furykov-0"],
+      "Fyoo-ri-kov": ["narrator/description-beyond-curse-furykov-1"]
+    },
+    "Ging": {
+      "Gene": ["mizaistom/leorio--mizaistom"]
+    },
+    "Gittarackur": {
+      "Gee-tah-rah-koor": ["illumi/illumi--kurapika"]
+    },
+    "Gon": {
+      "Ghohn": ["leorio/hanzo--leorio", "leorio/illumi--leorio"],
+      "Goan": ["hisoka/hanzo--hisoka"],
+      "Gohn": [
+        "kurapika/kurapika--leorio",
+        "kurapika/hanzo--kurapika",
+        "leorio/hisoka--leorio",
+        "melody/leorio--melody",
+        "hanzo/hanzo--illumi"
+      ]
+    },
+    "Goreinu": {
+      "Goh-ray-noo": ["biscuit/biscuit--hisoka"]
+    },
+    "Hanal": {
+      "Hah-nahl": ["lynch/lynch--zakuro", "lynch/bonolenov--lynch"]
+    },
+    "Hinrigh": {
+      "Hin-ree-ghee": ["narrator/description-hinrigh-0"]
+    },
+    "Hisoka": {
+      "Hee-soh-kah": ["narrator/description-hisoka-0"]
+    },
+    "Illumi": {
+      "Ee-loo-mee": ["narrator/description-illumi-0"]
+    },
+    "Jang Lay": {
+      "Jahng Lay": [
+        "kurapika/call-zhanglei",
+        "saiyu/call-zhanglei",
+        "theta/call-zhanglei",
+        "biscuit/call-zhanglei",
+        "phinks/call-zhanglei",
+        "melody/call-zhanglei",
+        "basho/call-zhanglei",
+        "lynch/call-zhanglei",
+        "cluck/call-zhanglei",
+        "terebellum/call-zhanglei"
+      ],
+      "Jang Lei": ["benjamin/call-zhanglei"]
+    },
+    "Kalluto": {
+      "Kah-loo-toh": ["phinks/kalluto--phinks"]
+    },
+    "Kikyo": {
+      "Kee Kyo": ["illumi/illumi--machi"]
+    },
+    "Killua": {
+      "Kill oo ah": ["kalluto/illumi--kalluto", "kurapika/biscuit--kurapika"],
+      "Kill-oo-ah": ["leorio/illumi--leorio"]
+    },
+    "Kortopi": {
+      "Kor-toh-pee": ["franklin/franklin--shizuku"]
+    },
+    "Kurapika": {
+      "Koo-rah-pee-kah": [
+        "melody/kurapika--melody",
+        "narrator/description-kurapika-0",
+        "narrator/description-kurapika-1",
+        "narrator/description-kurapika-judgment-0",
+        "narrator/description-kurapika-troupe-0",
+        "narrator/description-kurapika-troupe-1"
+      ]
+    },
+    "Kurton": {
+      "Koor Tonn": ["sayird/kurapika--sayird"],
+      "Koor-ton": ["kurapika/kurapika--sayird", "sayird/bill--sayird"]
+    },
+    "Leorio": {
+      "Lay-oh-ree-oh": ["narrator/description-leorio-0"]
+    },
+    "Longhi": {
+      "Long-ghee": [
+        "narrator/description-longhi-0",
+        "narrator/description-longhi-1",
+        "narrator/description-beyond-curse-longhi-0",
+        "narrator/description-beyond-curse-longhi-1"
+      ]
+    },
+    "Loozooroos": {
+      "Loo zoo roos": [
+        "reserve/call-luzurus",
+        "kurapika/call-luzurus",
+        "hisoka/call-luzurus",
+        "benjamin/call-luzurus",
+        "tserriednich/call-luzurus",
+        "saiyu/call-luzurus",
+        "theta/call-luzurus",
+        "biscuit/call-luzurus",
+        "phinks/call-luzurus",
+        "franklin/call-luzurus",
+        "machi/call-luzurus",
+        "illumi/call-luzurus",
+        "bonolenov/call-luzurus",
+        "shizuku/call-luzurus",
+        "mizaistom/call-luzurus",
+        "leorio/call-luzurus",
+        "hanzo/call-luzurus",
+        "rihan/call-luzurus",
+        "zakuro/call-luzurus",
+        "melody/call-luzurus",
+        "basho/call-luzurus",
+        "halkenburg/call-luzurus",
+        "lynch/call-luzurus",
+        "furykov/call-luzurus",
+        "cluck/call-luzurus",
+        "beyond/call-luzurus",
+        "longhi/call-luzurus",
+        "musse/call-luzurus",
+        "padaille/call-luzurus",
+        "sayird/call-luzurus",
+        "terebellum/call-luzurus",
+        "voconte/call-luzurus",
+        "yokotani/call-luzurus"
+      ],
+      "Loo-zoo-roos": [
+        "feitan/call-luzurus",
+        "kalluto/call-luzurus",
+        "camilla/call-luzurus",
+        "luini/call-luzurus"
+      ]
+    },
+    "Machi": {
+      "Mah-chee": ["narrator/description-machi-0", "narrator/description-machi-1"]
+    },
+    "Marayam": {
+      "Mah-rah-yahm": [
+        "reserve/call-marayam",
+        "feitan/call-marayam",
+        "theta/call-marayam",
+        "franklin/call-marayam",
+        "machi/call-marayam",
+        "kalluto/call-marayam",
+        "shizuku/call-marayam",
+        "mizaistom/call-marayam",
+        "rihan/call-marayam",
+        "melody/call-marayam",
+        "camilla/call-marayam",
+        "halkenburg/call-marayam",
+        "luini/call-marayam",
+        "cluck/call-marayam",
+        "longhi/call-marayam",
+        "musse/call-marayam",
+        "padaille/call-marayam",
+        "sayird/call-marayam",
+        "yokotani/call-marayam",
+        "hanzo/biscuit--hanzo",
+        "kurapika/biscuit--kurapika"
+      ],
+      "Mara Yam": ["tserriednich/call-marayam", "hinrigh/call-marayam"]
+    },
+    "Meteor City": {
+      "Meeteor City": ["phinks/machi--phinks"]
+    },
+    "Mizaistom": {
+      "Mee-zai-stom": ["kurapika/kurapika--saiyu", "narrator/description-mizaistom-0"]
+    },
+    "Morena": {
+      "Moh-reh-nah": [
+        "reserve/call-morena",
+        "kurapika/call-morena",
+        "benjamin/call-morena",
+        "theta/call-morena",
+        "franklin/call-morena",
+        "machi/call-morena",
+        "illumi/call-morena",
+        "kalluto/call-morena",
+        "shizuku/call-morena",
+        "mizaistom/call-morena",
+        "luini/call-morena",
+        "furykov/call-morena",
+        "cluck/call-morena",
+        "longhi/call-morena",
+        "musse/call-morena",
+        "voconte/call-morena",
+        "yokotani/call-morena",
+        "luini/luini--padaille",
+        "luini/luini--voconte",
+        "yokotani/padaille--yokotani",
+        "yokotani/voconte--yokotani"
+      ]
+    },
+    "Musse": {
+      "Moo-seh": ["benjamin/benjamin--camilla", "camilla/camilla--furykov"]
+    },
+    "Nasubi": {
+      "Nah-soo-bee": ["halkenburg/halkenburg--tserriednich"]
+    },
+    "Netero": {
+      "Neh-teh-roh": ["hanzo/hanzo--leorio"],
+      "Net Eh Row": ["illumi/hanzo--illumi"]
+    },
+    "Nobunaga": {
+      "Noh-boo-nah-gah": [
+        "chrollo/chrollo--feitan",
+        "phinks/franklin--phinks",
+        "franklin/franklin--kalluto",
+        "hinrigh/hinrigh--phinks",
+        "feitan/feitan--hinrigh",
+        "luini/luini--phinks"
+      ]
+    },
+    "Nostrade": {
+      "Noh-strahd": ["kurapika/kurapika--mizaistom", "melody/basho--melody"]
+    },
+    "Oito": {
+      "Oy-toh": ["kurapika/bill--kurapika", "longhi/kurapika--longhi"]
+    },
+    "Onior": {
+      "Oh-nee-or": ["hinrigh/hinrigh--hisoka", "hinrigh/hinrigh--lynch"],
+      "Oni Oar": ["hinrigh/hinrigh--zakuro", "hinrigh/chrollo--hinrigh"]
+    },
+    "Pairo": {
+      "Pie-roh": ["melody/kurapika--melody"]
+    },
+    "Pakunoda": {
+      "Pah-koo-noh-dah": [
+        "kurapika/chrollo--kurapika",
+        "kurapika/kurapika--phinks",
+        "chrollo/chrollo--kalluto",
+        "machi/machi--shizuku"
+      ]
+    },
+    "Pyon": {
+      "Pee Yonn": ["kurapika/cluck--kurapika"],
+      "Pee-yon": ["cluck/cluck--saiyu"]
+    },
+    "Quorolle": {
+      "Koo Oh Roll": ["padaille/padaille--terebellum"],
+      "Kwah roll": ["padaille/luini--padaille"],
+      "Kwo roll": ["padaille/hinrigh--padaille"]
+    },
+    "Renko": {
+      "Ren-koh": ["chrollo/chrollo--machi", "bonolenov/bonolenov--machi"]
+    },
+    "Saiyu": {
+      "Sigh-yoo": ["narrator/description-saiyu-1"]
+    },
+    "Sale-Sale": {
+      "Sah-leh Sah-leh": ["benjamin/benjamin--rihan"]
+    },
+    "Saleh Saleh": {
+      "Sah-leh Sah-leh": [
+        "chrollo/call-salesale",
+        "saiyu/call-salesale",
+        "biscuit/call-salesale",
+        "illumi/call-salesale",
+        "hinrigh/call-salesale",
+        "rihan/call-salesale",
+        "basho/call-salesale",
+        "luini/call-salesale",
+        "cluck/call-salesale",
+        "beyond/call-salesale"
+      ]
+    },
+    "Salkov": {
+      "Sal-kov": [
+        "tserriednich/hisoka--tserriednich",
+        "tserriednich/benjamin--tserriednich",
+        "theta/theta--tserriednich"
+      ]
+    },
+    "Sarasa": {
+      "Sah-rah-sah": ["chrollo/chrollo--phinks", "chrollo/chrollo--machi", "machi/machi--phinks"],
+      "Sarah Sah": ["machi/chrollo--machi"]
+    },
+    "Shalnark": {
+      "Shahl-nark": ["hisoka/bonolenov--hisoka", "phinks/bonolenov--phinks"]
+    },
+    "Shizuku": {
+      "Shee-zoo-koo": ["narrator/description-shizuku-0"]
+    },
+    "Sumidori": {
+      "Soo-mee-doh-ree": ["halkenburg/basho--halkenburg", "kurapika/halkenburg--kurapika"]
+    },
+    "Theta": {
+      "Tay Tah": ["narrator/description-theta-0"]
+    },
+    "Too-beppa": {
+      "Tsoo Beppa": [
+        "reserve/call-tubeppa",
+        "benjamin/call-tubeppa",
+        "franklin/call-tubeppa",
+        "bonolenov/call-tubeppa",
+        "shizuku/call-tubeppa",
+        "hinrigh/call-tubeppa",
+        "rihan/call-tubeppa",
+        "melody/call-tubeppa",
+        "bill/call-tubeppa",
+        "sayird/call-tubeppa"
+      ],
+      "Tsu-beppa": [
+        "hisoka/call-tubeppa",
+        "saiyu/call-tubeppa",
+        "kalluto/call-tubeppa",
+        "gel/call-tubeppa",
+        "musse/call-tubeppa"
+      ]
+    },
+    "Tubeppa": {
+      "Tsoo Beppa": ["kurapika/kurapika--longhi", "furykov/furykov--longhi"]
+    },
+    "Uvogin": {
+      "Oo-voh-ghin": [
+        "kurapika/hisoka--kurapika",
+        "franklin/franklin--hisoka",
+        "machi/feitan--machi"
+      ]
+    },
+    "Woble": {
+      "Wah Bool": ["kurapika/benjamin--kurapika"],
+      "Wah-bool": ["kurapika/bill--kurapika", "kurapika/halkenburg--kurapika"],
+      "Wah-bull": ["kurapika/camilla--kurapika"]
+    },
+    "Yorknew": {
+      "York New": ["franklin/franklin--shizuku"]
+    },
+    "Zakuro": {
+      "Zah-koo-roh": ["narrator/description-zakuro-0"]
+    },
+    "Zazan": {
+      "Zah-zahn": [
+        "feitan/feitan--phinks",
+        "feitan/bonolenov--feitan",
+        "phinks/kalluto--phinks",
+        "bonolenov/bonolenov--kalluto"
+      ]
+    }
+  },
+  "fr": {
+    "Balsamilco": {
+      "Balsamilko": ["benjamin/benjamin--halkenburg"]
+    },
+    "Belerainte": {
+      "Bélé reine té": [
+        "kurapika/furykov--kurapika",
+        "furykov/furykov--kurapika",
+        "longhi/furykov--longhi"
+      ]
+    },
+    "Blinky": {
+      "Blinneki": ["feitan/feitan--shizuku"]
+    },
+    "Botobai": {
+      "Botobaï": [
+        "mizaistom/gel--mizaistom",
+        "mizaistom/cluck--mizaistom",
+        "mizaistom/beyond--mizaistom",
+        "gel/gel--saiyu"
+      ]
+    },
+    "Buor": {
+      "Bou ore": ["feitan/feitan--luini"],
+      "Bouor": ["franklin/feitan--franklin"]
+    },
+    "Camilla": {
+      "Kamilla": [
+        "camilla/selection",
+        "camilla/benjamin--camilla",
+        "narrator/description-camilla-0",
+        "narrator/description-camilla-1"
+      ]
+    },
+    "Cheadle": {
+      "Tchi Deul": [
+        "leorio/leorio--mizaistom",
+        "gel/gel--leorio",
+        "mizaistom/gel--mizaistom",
+        "gel/beyond--gel",
+        "leorio/halkenburg--leorio",
+        "kurapika/gel--kurapika"
+      ],
+      "Tchideul": ["cluck/cluck--gel"],
+      "Tchideule": ["leorio/cluck--leorio"]
+    },
+    "Chrollo": {
+      "Kou-ro-ro": [
+        "bonolenov/bonolenov--hisoka",
+        "narrator/description-chrollo-0",
+        "narrator/description-chrollo-1"
+      ]
+    },
+    "Cleapatro": {
+      "Cléapatro": ["mizaistom/benjamin--mizaistom", "saiyu/beyond--saiyu"]
+    },
+    "Duazul": {
+      "Douazoul": ["camilla/camilla--halkenburg"]
+    },
+    "Feitan": {
+      "Féïtane": [
+        "chrollo/chrollo--feitan",
+        "narrator/description-feitan-0",
+        "narrator/description-feitan-1"
+      ]
+    },
+    "Fugetsu": {
+      "Fouguétsou": ["melody/melody--mizaistom", "mizaistom/kalluto--mizaistom"]
+    },
+    "Furykov": {
+      "Fiourikov": ["narrator/description-beyond-curse-furykov-0"]
+    },
+    "Ging": {
+      "Djine": ["mizaistom/leorio--mizaistom"]
+    },
+    "Gittarackur": {
+      "Guitaracour": ["illumi/illumi--kurapika"]
+    },
+    "Gon": {
+      "Gonn": ["hisoka/hanzo--hisoka"],
+      "Gonne": [
+        "kurapika/kurapika--leorio",
+        "kurapika/hanzo--kurapika",
+        "leorio/hisoka--leorio",
+        "leorio/illumi--leorio",
+        "melody/leorio--melody",
+        "hanzo/hanzo--illumi"
+      ],
+      "Gonn’": ["leorio/hanzo--leorio"]
+    },
+    "Goreinu": {
+      "Go Réï Nou": ["biscuit/biscuit--hisoka"]
+    },
+    "Halkenburg": {
+      "Halkenbourg": ["narrator/description-halkenburg-0"]
+    },
+    "Hanal": {
+      "Annal": ["lynch/lynch--zakuro"],
+      "Hanale": ["lynch/bonolenov--lynch"]
+    },
+    "Hanzo": {
+      "Anzo": ["narrator/description-hanzo-0"],
+      "Hannzo": ["narrator/description-hanzo-1"]
+    },
+    "Hinrigh": {
+      "Hinnrigui": ["narrator/description-hinrigh-0"]
+    },
+    "Hisoka": {
+      "Hissoka": ["narrator/description-hisoka-0"]
+    },
+    "Jang Léï": {
+      "Djang Ley": [
+        "reserve/call-zhanglei",
+        "kurapika/call-zhanglei",
+        "feitan/call-zhanglei",
+        "phinks/call-zhanglei",
+        "franklin/call-zhanglei",
+        "hinrigh/call-zhanglei",
+        "basho/call-zhanglei",
+        "luini/call-zhanglei",
+        "beyond/call-zhanglei"
+      ],
+      "Djang Leï": [
+        "hisoka/call-zhanglei",
+        "benjamin/call-zhanglei",
+        "tserriednich/call-zhanglei",
+        "saiyu/call-zhanglei",
+        "mizaistom/call-zhanglei",
+        "melody/call-zhanglei",
+        "lynch/call-zhanglei",
+        "cluck/call-zhanglei",
+        "longhi/call-zhanglei",
+        "padaille/call-zhanglei"
+      ],
+      "Djang Lèy": [
+        "biscuit/call-zhanglei",
+        "illumi/call-zhanglei",
+        "bonolenov/call-zhanglei",
+        "bill/call-zhanglei",
+        "voconte/call-zhanglei"
+      ],
+      "Djangue Leille": [
+        "chrollo/call-zhanglei",
+        "machi/call-zhanglei",
+        "shizuku/call-zhanglei",
+        "rihan/call-zhanglei"
+      ],
+      "Djangue Leï": [
+        "kalluto/call-zhanglei",
+        "zakuro/call-zhanglei",
+        "camilla/call-zhanglei",
+        "gel/call-zhanglei",
+        "terebellum/call-zhanglei"
+      ]
+    },
+    "Kacho": {
+      "Katcho": ["mizaistom/melody--mizaistom"]
+    },
+    "Kalluto": {
+      "Kallouto": ["phinks/kalluto--phinks"]
+    },
+    "Kanzai": {
+      "Kanne Zaï": ["gel/cluck--gel", "leorio/leorio--saiyu"],
+      "Kanzaï": ["mizaistom/mizaistom--saiyu"]
+    },
+    "Killua": {
+      "Ki Roua": ["kalluto/illumi--kalluto"],
+      "Kiroua": ["kurapika/illumi--kurapika", "leorio/illumi--leorio", "kurapika/biscuit--kurapika"]
+    },
+    "Kurapika": {
+      "Kou-ra-pika": ["narrator/description-kurapika-1"],
+      "Koura Pika": ["narrator/description-kurapika-troupe-1"],
+      "Kourapika": [
+        "melody/kurapika--melody",
+        "narrator/description-kurapika-judgment-0",
+        "narrator/description-kurapika-troupe-0"
+      ]
+    },
+    "Kurton": {
+      "Kour Tone": ["sayird/bill--sayird"],
+      "Kourtone": ["kurapika/kurapika--sayird"]
+    },
+    "Leorio": {
+      "Léorio": ["narrator/description-leorio-0"]
+    },
+    "Louzourous": {
+      "Lou Zou Rousse": [
+        "tserriednich/call-luzurus",
+        "feitan/call-luzurus",
+        "saiyu/call-luzurus",
+        "hanzo/call-luzurus",
+        "beyond/call-luzurus",
+        "sayird/call-luzurus"
+      ],
+      "Louzourousse": [
+        "hisoka/call-luzurus",
+        "chrollo/call-luzurus",
+        "theta/call-luzurus",
+        "biscuit/call-luzurus",
+        "franklin/call-luzurus",
+        "machi/call-luzurus",
+        "kalluto/call-luzurus",
+        "bonolenov/call-luzurus",
+        "shizuku/call-luzurus",
+        "rihan/call-luzurus",
+        "melody/call-luzurus",
+        "basho/call-luzurus",
+        "halkenburg/call-luzurus",
+        "gel/call-luzurus",
+        "lynch/call-luzurus",
+        "bill/call-luzurus",
+        "furykov/call-luzurus",
+        "longhi/call-luzurus",
+        "musse/call-luzurus",
+        "padaille/call-luzurus"
+      ]
+    },
+    "Lynch": {
+      "Lintch": ["narrator/description-lynch-0"]
+    },
+    "Machi": {
+      "Matchi": ["narrator/description-machi-0"]
+    },
+    "Marayam": {
+      "Mara-yam": [
+        "hisoka/call-marayam",
+        "chrollo/call-marayam",
+        "tserriednich/call-marayam",
+        "illumi/call-marayam",
+        "shizuku/call-marayam",
+        "hanzo/call-marayam",
+        "basho/call-marayam",
+        "cluck/call-marayam",
+        "beyond/call-marayam",
+        "kurapika/biscuit--kurapika"
+      ]
+    },
+    "Mizaistom": {
+      "Mizaïstome": ["kurapika/kurapika--saiyu", "narrator/description-mizaistom-0"]
+    },
+    "Morena": {
+      "Morèna": ["luini/luini--terebellum"]
+    },
+    "Moréna": {
+      "Mo Réna": ["reserve/call-morena", "saiyu/call-morena", "biscuit/call-morena"],
+      "Morèna": [
+        "kurapika/call-morena",
+        "benjamin/call-morena",
+        "feitan/call-morena",
+        "kalluto/call-morena",
+        "shizuku/call-morena",
+        "mizaistom/call-morena",
+        "rihan/call-morena",
+        "luini/call-morena",
+        "furykov/call-morena",
+        "beyond/call-morena",
+        "voconte/call-morena"
+      ]
+    },
+    "Musse": {
+      "Moussé": ["benjamin/benjamin--camilla", "camilla/camilla--furykov"]
+    },
+    "Nasubi": {
+      "Nassoubi": [
+        "camilla/benjamin--camilla",
+        "camilla/camilla--halkenburg",
+        "camilla/camilla--musse"
+      ]
+    },
+    "Nen": {
+      "Nène": [
+        "narrator/description-camilla-0",
+        "narrator/description-machi-0",
+        "narrator/description-biscuit-1"
+      ]
+    },
+    "Neon": {
+      "Néone": [
+        "hisoka/hisoka--kurapika",
+        "hisoka/feitan--hisoka",
+        "hisoka/hisoka--shizuku",
+        "basho/basho--melody"
+      ]
+    },
+    "Nobunaga": {
+      "Nobounaga": [
+        "chrollo/chrollo--feitan",
+        "hinrigh/hinrigh--phinks",
+        "feitan/feitan--hinrigh",
+        "hinrigh/hinrigh--terebellum"
+      ]
+    },
+    "Oito": {
+      "Oïto": ["kurapika/bill--kurapika", "longhi/kurapika--longhi"]
+    },
+    "Onior": {
+      "Oniore": ["hinrigh/hinrigh--zakuro"]
+    },
+    "Pairo": {
+      "Paille Ro": ["kurapika/kurapika--tserriednich"],
+      "Paï-ro": ["melody/kurapika--melody"]
+    },
+    "Pakunoda": {
+      "Pakounoda": ["leorio/leorio--phinks"]
+    },
+    "Phinks": {
+      "Finks": ["narrator/description-phinks-0"]
+    },
+    "Pike": {
+      "Paille-ke": ["kalluto/kalluto--shizuku"],
+      "Païke": ["feitan/feitan--shizuku", "shizuku/phinks--shizuku"]
+    },
+    "Power Cleaners": {
+      "Paoueur Clineurs": ["chrollo/chrollo--franklin"]
+    },
+    "Pyon": {
+      "Pionne": ["cluck/cluck--saiyu", "kurapika/cluck--kurapika"]
+    },
+    "Quorolle": {
+      "Kouorolle": [
+        "padaille/hinrigh--padaille",
+        "padaille/luini--padaille",
+        "padaille/padaille--voconte"
+      ]
+    },
+    "Renko": {
+      "Rènko": ["chrollo/chrollo--machi", "bonolenov/bonolenov--machi"]
+    },
+    "Rihan": {
+      "Rihane": [
+        "narrator/description-rihan-0",
+        "narrator/description-rihan-1",
+        "narrator/description-rihan-physical-0"
+      ]
+    },
+    "Saiyu": {
+      "Saï You": ["narrator/description-saiyu-1"]
+    },
+    "Salé Salé": {
+      "Salé-Salé": [
+        "benjamin/call-salesale",
+        "tserriednich/call-salesale",
+        "hinrigh/call-salesale",
+        "leorio/call-salesale",
+        "zakuro/call-salesale",
+        "halkenburg/call-salesale",
+        "gel/call-salesale",
+        "bill/call-salesale",
+        "cluck/call-salesale",
+        "sayird/call-salesale",
+        "terebellum/call-salesale"
+      ]
+    },
+    "Sarasa": {
+      "Sarassa": ["chrollo/chrollo--machi", "machi/chrollo--machi", "machi/machi--phinks"]
+    },
+    "Sayird": {
+      "Saïrde": ["narrator/description-sayird-0"]
+    },
+    "Sumidori": {
+      "Soumidori": ["kurapika/halkenburg--kurapika"]
+    },
+    "Theta": {
+      "Têta": ["narrator/description-theta-0"]
+    },
+    "Toubéppa": {
+      "Tsou Béppa": [
+        "reserve/call-tubeppa",
+        "kurapika/call-tubeppa",
+        "chrollo/call-tubeppa",
+        "yokotani/call-tubeppa"
+      ],
+      "Tsoubépa": [
+        "saiyu/call-tubeppa",
+        "theta/call-tubeppa",
+        "machi/call-tubeppa",
+        "zakuro/call-tubeppa",
+        "halkenburg/call-tubeppa",
+        "gel/call-tubeppa",
+        "lynch/call-tubeppa",
+        "luini/call-tubeppa",
+        "bill/call-tubeppa",
+        "longhi/call-tubeppa",
+        "musse/call-tubeppa"
+      ]
+    },
+    "Tubeppa": {
+      "Tsoubépa": ["kurapika/kurapika--longhi", "furykov/furykov--longhi"]
+    },
+    "Uvogin": {
+      "Ouvoguine": [
+        "kurapika/hisoka--kurapika",
+        "franklin/franklin--hisoka",
+        "machi/feitan--machi",
+        "bonolenov/bonolenov--franklin"
+      ]
+    },
+    "Voconte": {
+      "Vokonté": ["narrator/description-voconte-0"]
+    },
+    "Woble": {
+      "Waboul": [
+        "kurapika/bill--kurapika",
+        "kurapika/benjamin--kurapika",
+        "kurapika/camilla--kurapika",
+        "kurapika/halkenburg--kurapika"
+      ]
+    },
+    "Yorknew": {
+      "York Niou": ["feitan/chrollo--feitan"]
+    },
+    "Zazan": {
+      "Zazane": ["feitan/feitan--kalluto", "phinks/phinks--shizuku", "phinks/kalluto--phinks"]
+    },
+    "Zeno": {
+      "Zéno": ["illumi/chrollo--illumi"]
+    },
+    "Zoldyck": {
+      "Zoldik": ["feitan/feitan--illumi"]
+    }
+  }
+}

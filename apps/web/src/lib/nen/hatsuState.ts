@@ -1,6 +1,6 @@
 import { get, writable } from 'svelte/store'
 import { trackEvent } from '$lib/analytics/client'
-import type { HatsuInteractionKind, HatsuProfile } from './hatsuRegistry.js'
+import { hatsuById, type HatsuInteractionKind, type HatsuProfile } from './hatsuRegistry.js'
 
 /**
  * All three keys live in sessionStorage so an activation and the penalties it
@@ -26,6 +26,7 @@ export function setReadableHatsus(ids: readonly string[] | null) {
 export const canActivateHatsu = (id: string) => readableHatsus === null || readableHatsus.has(id)
 
 export const activeHatsu = writable<HatsuProfile | null>(null)
+export const practiceOpen = writable(false)
 export const hatsuPanelOpen = writable(false)
 export const emperorTimeLifeHours = writable(0)
 export const forcedZetsuUntil = writable(0)
@@ -57,6 +58,7 @@ function writableHatsuSession(): Storage | undefined {
  * them shopping for something the room was never going to let them use.
  */
 export interface HatsuGate {
+  equip?: (profile: HatsuProfile) => void
   /** True when a technique of this kind still has something to do here. */
   admits: (kind: HatsuInteractionKind) => boolean
   /** Why the rest do not, in the reader's language, ready to be shown. */
@@ -119,7 +121,7 @@ export function activateHatsu(
   profile: HatsuProfile,
   source: 'selection' | 'link' | 'restore' = 'selection',
 ) {
-  if (!canActivateHatsu(profile.id)) return false
+  if (!canActivateHatsu(profile.id) || hatsuById(profile.id)?.kind !== profile.kind) return false
   if (refreshForcedZetsu() > Date.now()) {
     if (source !== 'restore')
       trackEvent('hatsu_blocked', { hatsu: profile.id, reason: 'forced-zetsu' })
@@ -140,6 +142,7 @@ export function activateHatsu(
       hatsu: profile.id,
       kind: profile.kind,
     })
+  if (source === 'selection') get(hatsuGate)?.equip?.(profile)
   parallelFutureVisible.set(profile.id === 'parallel-future')
   activeHatsu.set(profile)
   hatsuPanelOpen.set(false)
@@ -181,17 +184,7 @@ export function spendEmperorTimeHours(hours: number) {
 }
 
 export function consumeEmperorTimeHour() {
-  const next = get(emperorTimeLifeHours) + 1
-  if (next < EMPEROR_TIME_LIFE_LIMIT_HOURS) {
-    emperorTimeLifeHours.set(next)
-    writableHatsuSession()?.setItem(EMPEROR_TIME_HOURS_KEY, String(next))
-    return false
-  }
-
-  emperorTimeLifeHours.set(0)
-  writableHatsuSession()?.setItem(EMPEROR_TIME_HOURS_KEY, '0')
-  enterForcedZetsu()
-  return true
+  return spendEmperorTimeHours(1)
 }
 
 export function enterForcedZetsu() {

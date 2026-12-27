@@ -1,3 +1,4 @@
+import { scenarioParameters } from '$lib/nen/scenarioFields'
 import { readableEvent } from '$lib/server/eventReveals'
 import { forkEvent } from '$lib/server/forkEvent'
 import { localizedLoad } from '$lib/server/localized-load'
@@ -33,6 +34,7 @@ import {
   sceneMarkers,
   simulationPlan,
   visibleSimulationActions,
+  visibleScenarioFacts,
   type SimulationSelection,
 } from '$lib/server/simulation-presentation'
 import morenaAction from './morena.server'
@@ -107,7 +109,7 @@ export const load: PageServerLoad = localizedLoad(
 
     const selection: SimulationSelection = {
       abilityId: ability?.id ?? '',
-      actionId: null,
+      actionId: url.searchParams.get('action')?.slice(0, 128) || null,
       actorId: ability?.owner ?? '',
       targetId: null,
     }
@@ -150,7 +152,8 @@ export const load: PageServerLoad = localizedLoad(
         ...available,
         actionId: actions.find(({ id }) => id === requestedAction)?.id ?? actions[0]?.id ?? null,
       }
-      const plan = await simulationPlan(snapshot, resolved, visibility)
+      const parameters = scenarioParameters(resolved.abilityId, resolved.actionId, url.searchParams)
+      const plan = await simulationPlan(snapshot, { ...resolved, parameters }, visibility)
       const scene = projectMapScene(snapshot, { assetKey: 'black-whale-overview' })
       const { markers, tier } = sceneMarkers(scene, snapshot, locations)
       return {
@@ -212,7 +215,12 @@ export const actions: Actions = {
     } catch (error) {
       return fail(400, { message: message(error, 'Unable to create branch.') })
     }
-    throw redirect(303, `/simulations?branch=${branchId}`)
+    const query = new URLSearchParams({ branch: branchId })
+    for (const key of ['ability', 'action']) {
+      const value = data.get(key)
+      if (typeof value === 'string' && value && value.length <= 128) query.set(key, value)
+    }
+    throw redirect(303, `/simulations?${query}`)
   },
 
   /**
@@ -240,18 +248,17 @@ export const actions: Actions = {
 
     const cap = readSpoilerLimit(cookies)
     try {
-      if (cap !== undefined) {
-        const visibility = await loadSimulationVisibility(cap)
-        const { snapshot } = await loadVisibleSimulationBranch(branchId, visibility)
-        const selection = { abilityId, actorId, actionId, targetId: targetId || null }
-        if (
-          !(await visibleSimulationActions(snapshot, selection, visibility)).some(
-            ({ id }) => id === actionId,
-          )
-        ) {
-          return fail(400, { message: 'Unknown or hidden ability action.' })
-        }
+      const visibility = cap === undefined ? null : await loadSimulationVisibility(cap)
+      const { snapshot } = await loadVisibleSimulationBranch(branchId, visibility)
+      const selection = { abilityId, actorId, actionId, targetId: targetId || null }
+      const actions = await visibleSimulationActions(snapshot, selection, visibility)
+      const selected = actions.find(({ id }) => id === actionId)
+      if (!selected || selected.visibility === 'hidden' || selected.visibility === 'locked') {
+        return fail(400, { message: 'Unknown or hidden ability action.' })
       }
+      const parameters = scenarioParameters(abilityId, actionId, data)
+      if (!visibleScenarioFacts(snapshot, visibility, parameters))
+        return fail(400, { message: 'Unknown scenario reference.' })
       await simulationStore.applyAction(
         branchId,
         parseSimulationActionInput({
@@ -260,6 +267,7 @@ export const actions: Actions = {
             abilityId,
             actorId,
             interaction: actionId,
+            parameters,
             actionId,
             targets: targetId ? [targetId] : [],
           },

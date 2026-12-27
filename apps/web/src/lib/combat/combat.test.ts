@@ -244,7 +244,7 @@ describe('qualitative exchanges', () => {
     expect(state.tethers[0].remaining).toBe(7)
   })
 
-  it('requires three explicit rotations before Ripper Cyclotron lands', () => {
+  it('automatically releases Ripper Cyclotron on the third rotation', () => {
     let state = initialCombatState()
     state = {
       ...state,

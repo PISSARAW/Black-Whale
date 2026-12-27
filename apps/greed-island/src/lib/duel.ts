@@ -1,7 +1,7 @@
 import { nenDefenceFactor } from '../../../../packages/nen-engine/src/techniques'
 import type { IslandNen } from './islandNen'
 import type { Hatsu, NenCast } from './nenHatsu'
-import { distance, stepToward, walk, walkable, type Point } from './terrain'
+import { distance, stepToward, walk, continuousSurface, type Point } from './terrain'
 
 import { practiceField, practiceOpponent } from './placeLayout'
 
@@ -150,12 +150,12 @@ export function makeDuel(
     if (hatsu.kind === 'rest')
       return {
         cast: { hatsu, origin: at, target: at, elapsed: 0, combat: true },
-        message: `Cookie restaure ton aura. Un coup de ${arena.name} interrompt le soin.`,
+        message: `Cookie restaure ton aura après trois secondes immobiles. Un coup de ${arena.name} interrompt le soin.`,
       }
 
     const kind = hatsu.kind === 'seek' ? 'chain' : hatsu.kind
     const endpoint = hatsuTarget(kind, frame, enemy)
-    if (kind === 'strike' && !walkable(endpoint, bridgeOpen))
+    if (kind === 'strike' && !continuousSurface(at, endpoint, bridgeOpen))
       return { message: 'Vise un point au sol à portée du poing.' }
     queue(kind, { yaw, target: endpoint })
     const cast: NenCast = { hatsu, origin: at, target: endpoint, elapsed: 0, combat: true }

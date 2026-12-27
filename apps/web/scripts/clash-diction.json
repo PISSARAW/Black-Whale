@@ -1,0 +1,2321 @@
+{
+  "fr": {
+    "kurapika": {
+      "call-marayam": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-salesale": {
+        "pauses": true
+      },
+      "chrollo--kurapika": {
+        "pauses": true
+      },
+      "basho--kurapika": {
+        "tempo": 0.885
+      },
+      "furykov--kurapika": {
+        "pauses": true
+      },
+      "kurapika--longhi": {
+        "pauses": true
+      },
+      "hanzo--kurapika": {
+        "pauses": true
+      },
+      "illumi--kurapika": {
+        "tempo": 0.885
+      },
+      "feitan--kurapika": {
+        "tempo": 0.9103
+      },
+      "biscuit--kurapika": {
+        "pauses": true
+      },
+      "kurapika--saiyu": {
+        "pauses": true
+      },
+      "cluck--kurapika": {
+        "pauses": true,
+        "tempo": 0.885
+      },
+      "benjamin--kurapika": {
+        "tempo": 0.9007
+      },
+      "camilla--kurapika": {
+        "pauses": true
+      },
+      "kurapika--tserriednich": {
+        "pauses": true,
+        "tempo": 0.9031
+      }
+    },
+    "hisoka": {
+      "selection": {
+        "tempo": 1.0842
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "tempo": 1.09
+      },
+      "call-morena": {
+        "tempo": 1.09
+      },
+      "hisoka--machi": {
+        "pauses": true
+      },
+      "biscuit--hisoka": {
+        "pauses": true
+      },
+      "hisoka--leorio": {
+        "pauses": true
+      },
+      "bonolenov--hisoka": {
+        "pauses": true
+      },
+      "hisoka--phinks": {
+        "pauses": true
+      },
+      "hisoka--shizuku": {
+        "tempo": 0.9448
+      }
+    },
+    "chrollo": {
+      "call-tubeppa": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-marayam": {
+        "batch": "chrollo-fr",
+        "measured": true
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-morena": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-luzurus": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-salesale": {
+        "batch": "chrollo-fr",
+        "measured": true
+      },
+      "chrollo--kurapika": {
+        "tempo": 0.9271,
+        "batch": "chrollo-fr",
+        "measured": true
+      },
+      "chrollo--hisoka": {
+        "batch": "chrollo-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "chrollo--feitan": {
+        "batch": "chrollo-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "chrollo--machi": {
+        "tempo": 0.9445,
+        "batch": "chrollo-fr",
+        "measured": true
+      },
+      "bonolenov--chrollo": {
+        "batch": "chrollo-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "chrollo--shizuku": {
+        "batch": "chrollo-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "chrollo--illumi": {
+        "batch": "chrollo-fr",
+        "measured": true
+      },
+      "chrollo--kalluto": {
+        "pauses": true,
+        "measured": true
+      },
+      "chrollo--melody": {
+        "tempo": 0.9411,
+        "batch": "chrollo-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "chrollo--hinrigh": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "benjamin": {
+      "selection": {
+        "pauses": true
+      },
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-marayam": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "tempo": 1.09
+      },
+      "call-morena": {
+        "pauses": true
+      },
+      "call-luzurus": {
+        "pauses": true
+      },
+      "benjamin--tserriednich": {
+        "pauses": true
+      },
+      "benjamin--camilla": {
+        "tempo": 1.0755
+      },
+      "benjamin--halkenburg": {
+        "pauses": true
+      },
+      "benjamin--musse": {
+        "pauses": true
+      },
+      "benjamin--rihan": {
+        "pauses": true
+      }
+    },
+    "tserriednich": {
+      "selection": {
+        "batch": "tserriednich-fr",
+        "measured": true
+      },
+      "call-zhanglei": {
+        "batch": "tserriednich-fr",
+        "measured": true
+      },
+      "hisoka--tserriednich": {
+        "batch": "tserriednich-fr",
+        "measured": true
+      },
+      "camilla--tserriednich": {
+        "batch": "tserriednich-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "halkenburg--tserriednich": {
+        "batch": "tserriednich-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "furykov--tserriednich": {
+        "batch": "tserriednich-steady",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "kurapika--tserriednich": {
+        "batch": "tserriednich-fr",
+        "measured": true,
+        "suffix": "#2"
+      }
+    },
+    "feitan": {
+      "selection": {
+        "pauses": true,
+        "tempo": 1.09
+      },
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-marayam": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-morena": {
+        "pauses": true
+      },
+      "call-luzurus": {
+        "tempo": 1.09
+      },
+      "call-salesale": {
+        "pauses": true
+      },
+      "feitan--franklin": {
+        "pauses": true
+      },
+      "feitan--shizuku": {
+        "pauses": true
+      },
+      "feitan--kalluto": {
+        "tempo": 1.09
+      },
+      "feitan--illumi": {
+        "pauses": true
+      },
+      "feitan--hinrigh": {
+        "pauses": true
+      }
+    },
+    "saiyu": {
+      "selection": {
+        "pauses": true
+      },
+      "call-marayam": {
+        "pauses": true,
+        "tempo": 1.09
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "tempo": 1.09
+      },
+      "call-morena": {
+        "batch": "saiyu-fr"
+      },
+      "call-luzurus": {
+        "tempo": 1.09
+      },
+      "call-salesale": {
+        "batch": "saiyu-fr"
+      },
+      "beyond--saiyu": {
+        "batch": "saiyu-fr"
+      },
+      "gel--saiyu": {
+        "batch": "saiyu-fr",
+        "suffix": "#2"
+      },
+      "kurapika--saiyu": {
+        "tempo": 1.0888,
+        "batch": "saiyu-fr",
+        "suffix": "#2"
+      }
+    },
+    "theta": {
+      "selection": {
+        "pauses": true
+      },
+      "call-marayam": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "theta--tserriednich": {
+        "pauses": true
+      }
+    },
+    "biscuit": {
+      "selection": {
+        "pauses": true,
+        "tempo": 1.09
+      },
+      "call-zhanglei": {
+        "batch": "biscuit-fr",
+        "suffix": "#2"
+      },
+      "biscuit--kurapika": {
+        "tempo": 1.09
+      }
+    },
+    "phinks": {
+      "selection": {
+        "batch": "phinks-fr"
+      },
+      "call-tubeppa": {
+        "batch": "phinks-fr"
+      },
+      "call-marayam": {
+        "batch": "phinks-fr"
+      },
+      "call-zhanglei": {
+        "batch": "phinks-fr"
+      },
+      "call-morena": {
+        "batch": "phinks-fr",
+        "suffix": "#2"
+      },
+      "call-luzurus": {
+        "batch": "phinks-fr",
+        "suffix": "#2"
+      },
+      "call-salesale": {
+        "tempo": 1.09
+      },
+      "machi--phinks": {
+        "pauses": true,
+        "tempo": 1.0646
+      },
+      "phinks--shizuku": {
+        "tempo": 1.083
+      },
+      "bonolenov--phinks": {
+        "pauses": true
+      },
+      "kalluto--phinks": {
+        "pauses": true
+      },
+      "leorio--phinks": {
+        "pauses": true
+      }
+    },
+    "franklin": {
+      "selection": {
+        "tempo": 1.09
+      },
+      "franklin--machi": {
+        "tempo": 1.09
+      }
+    },
+    "machi": {
+      "selection": {
+        "pauses": true
+      },
+      "call-tubeppa": {
+        "pauses": true,
+        "tempo": 0.8983
+      },
+      "call-marayam": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "tempo": 0.8922
+      },
+      "call-morena": {
+        "pauses": true
+      },
+      "call-salesale": {
+        "pauses": true
+      },
+      "kalluto--machi": {
+        "pauses": true
+      },
+      "bonolenov--machi": {
+        "pauses": true
+      }
+    },
+    "illumi": {
+      "call-marayam": {
+        "tempo": 0.9111
+      },
+      "call-luzurus": {
+        "tempo": 0.885
+      },
+      "illumi--kurapika": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.918
+      },
+      "chrollo--illumi": {
+        "tempo": 0.9135
+      },
+      "illumi--shizuku": {
+        "pauses": true,
+        "measured": true
+      },
+      "illumi--leorio": {
+        "pauses": true,
+        "measured": true
+      },
+      "illumi--mizaistom": {
+        "tempo": 0.9022
+      }
+    },
+    "kalluto": {
+      "call-tubeppa": {
+        "tempo": 0.885
+      },
+      "call-salesale": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.9155
+      },
+      "chrollo--kalluto": {
+        "tempo": 0.9206
+      },
+      "feitan--kalluto": {
+        "tempo": 0.9391
+      },
+      "kalluto--machi": {
+        "tempo": 0.8869
+      },
+      "bonolenov--kalluto": {
+        "tempo": 0.885
+      },
+      "kalluto--mizaistom": {
+        "tempo": 0.885
+      }
+    },
+    "bonolenov": {
+      "call-tubeppa": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.8964
+      },
+      "call-marayam": {
+        "batch": "bonolenov-fr",
+        "measured": true
+      },
+      "bonolenov--hisoka": {
+        "batch": "bonolenov-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "bonolenov--chrollo": {
+        "batch": "bonolenov-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "bonolenov--feitan": {
+        "batch": "bonolenov-fr",
+        "measured": true
+      },
+      "bonolenov--phinks": {
+        "batch": "bonolenov-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "bonolenov--franklin": {
+        "batch": "bonolenov-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "bonolenov--machi": {
+        "batch": "bonolenov-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "bonolenov--lynch": {
+        "batch": "bonolenov-fr",
+        "measured": true
+      },
+      "bonolenov--zakuro": {
+        "batch": "bonolenov-fr",
+        "measured": true,
+        "suffix": "#2"
+      }
+    },
+    "shizuku": {
+      "call-tubeppa": {
+        "pauses": true,
+        "tempo": 0.899
+      },
+      "call-luzurus": {
+        "pauses": true
+      },
+      "hisoka--shizuku": {
+        "pauses": true
+      },
+      "chrollo--shizuku": {
+        "pauses": true
+      },
+      "illumi--shizuku": {
+        "pauses": true
+      }
+    },
+    "hinrigh": {
+      "call-marayam": {
+        "pauses": true,
+        "tempo": 0.8972
+      },
+      "hinrigh--hisoka": {
+        "pauses": true
+      },
+      "hinrigh--lynch": {
+        "pauses": true
+      },
+      "hinrigh--zakuro": {
+        "pauses": true
+      },
+      "hinrigh--phinks": {
+        "pauses": true
+      }
+    },
+    "mizaistom": {
+      "call-marayam": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.9228
+      },
+      "call-luzurus": {
+        "batch": "mizaistom-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "call-salesale": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.8997
+      },
+      "kurapika--mizaistom": {
+        "pauses": true,
+        "measured": true
+      },
+      "melody--mizaistom": {
+        "batch": "mizaistom-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "gel--mizaistom": {
+        "pauses": true,
+        "measured": true
+      },
+      "cluck--mizaistom": {
+        "batch": "mizaistom-fr",
+        "measured": true
+      },
+      "beyond--mizaistom": {
+        "batch": "mizaistom-fr",
+        "measured": true
+      },
+      "illumi--mizaistom": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "leorio": {
+      "selection": {
+        "batch": "leorio-fr",
+        "suffix": "#2"
+      },
+      "call-tubeppa": {
+        "batch": "leorio-fr"
+      },
+      "call-marayam": {
+        "tempo": 0.885
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-morena": {
+        "batch": "leorio-fr",
+        "suffix": "#2"
+      },
+      "call-salesale": {
+        "batch": "leorio-fr",
+        "suffix": "#2"
+      },
+      "kurapika--leorio": {
+        "pauses": true,
+        "tempo": 0.888
+      },
+      "illumi--leorio": {
+        "pauses": true
+      },
+      "leorio--melody": {
+        "tempo": 0.9385
+      },
+      "leorio--mizaistom": {
+        "pauses": true
+      },
+      "gel--leorio": {
+        "batch": "leorio-fr"
+      },
+      "halkenburg--leorio": {
+        "batch": "leorio-fr",
+        "suffix": "#2"
+      },
+      "leorio--saiyu": {
+        "tempo": 0.8991
+      },
+      "cluck--leorio": {
+        "pauses": true
+      },
+      "leorio--phinks": {
+        "pauses": true
+      }
+    },
+    "hanzo": {
+      "selection": {
+        "tempo": 0.9117
+      },
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-morena": {
+        "pauses": true
+      },
+      "hanzo--hisoka": {
+        "pauses": true
+      },
+      "hanzo--leorio": {
+        "tempo": 0.933
+      },
+      "hanzo--illumi": {
+        "pauses": true
+      }
+    },
+    "rihan": {
+      "call-tubeppa": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.885
+      },
+      "call-marayam": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.885
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-morena": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-luzurus": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-salesale": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "zakuro": {
+      "selection": {
+        "pauses": true
+      },
+      "call-marayam": {
+        "tempo": 0.9167
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-morena": {
+        "tempo": 0.8945
+      },
+      "hinrigh--zakuro": {
+        "tempo": 0.885
+      },
+      "lynch--zakuro": {
+        "tempo": 0.885
+      },
+      "bonolenov--zakuro": {
+        "pauses": true
+      }
+    },
+    "melody": {
+      "call-tubeppa": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "measured": true
+      },
+      "kurapika--melody": {
+        "pauses": true,
+        "measured": true
+      },
+      "basho--melody": {
+        "pauses": true,
+        "measured": true
+      },
+      "melody--mizaistom": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "basho": {
+      "call-marayam": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.967
+      },
+      "basho--melody": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "camilla": {
+      "selection": {
+        "tempo": 0.885
+      },
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-morena": {
+        "pauses": true
+      },
+      "call-luzurus": {
+        "pauses": true
+      },
+      "camilla--tserriednich": {
+        "pauses": true
+      },
+      "camilla--kurapika": {
+        "pauses": true
+      }
+    },
+    "halkenburg": {
+      "call-tubeppa": {
+        "batch": "halkenburg-fr",
+        "measured": true
+      },
+      "call-zhanglei": {
+        "batch": "halkenburg-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "call-morena": {
+        "tempo": 1.09,
+        "batch": "halkenburg-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "halkenburg--tserriednich": {
+        "batch": "halkenburg-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "halkenburg--leorio": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "gel": {
+      "call-tubeppa": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-morena": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-luzurus": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "lynch": {
+      "selection": {
+        "pauses": true
+      },
+      "call-salesale": {
+        "pauses": true
+      },
+      "bonolenov--lynch": {
+        "pauses": true,
+        "tempo": 0.9205
+      }
+    },
+    "luini": {
+      "call-tubeppa": {
+        "batch": "luini-fr",
+        "suffix": "#2"
+      },
+      "call-zhanglei": {
+        "batch": "luini-fr"
+      },
+      "call-luzurus": {
+        "batch": "luini-fr",
+        "suffix": "#2"
+      },
+      "luini--phinks": {
+        "batch": "luini-fr"
+      },
+      "feitan--luini": {
+        "tempo": 0.9088
+      },
+      "luini--terebellum": {
+        "batch": "luini-fr"
+      }
+    },
+    "bill": {
+      "bill--sayird": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "furykov": {
+      "selection": {
+        "pauses": true,
+        "tempo": 0.9294
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-salesale": {
+        "pauses": true
+      },
+      "camilla--furykov": {
+        "pauses": true,
+        "tempo": 0.9127
+      },
+      "furykov--tserriednich": {
+        "tempo": 0.8954
+      },
+      "furykov--rihan": {
+        "pauses": true
+      }
+    },
+    "cluck": {
+      "selection": {
+        "pauses": true
+      },
+      "call-morena": {
+        "pauses": true
+      },
+      "cluck--gel": {
+        "pauses": true
+      }
+    },
+    "beyond": {
+      "call-marayam": {
+        "batch": "beyond-fr",
+        "measured": true
+      },
+      "call-morena": {
+        "batch": "beyond-fr",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "call-luzurus": {
+        "batch": "beyond-fr",
+        "measured": true
+      },
+      "call-salesale": {
+        "batch": "beyond-fr",
+        "measured": true,
+        "suffix": "#2"
+      }
+    },
+    "longhi": {
+      "call-salesale": {
+        "pauses": true,
+        "measured": true
+      },
+      "kurapika--longhi": {
+        "pauses": true,
+        "measured": true
+      },
+      "furykov--longhi": {
+        "pauses": true,
+        "measured": true
+      },
+      "longhi--rihan": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.8966
+      }
+    },
+    "musse": {
+      "selection": {
+        "tempo": 0.885
+      },
+      "call-tubeppa": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-marayam": {
+        "tempo": 0.9044
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "measured": true
+      },
+      "benjamin--musse": {
+        "tempo": 0.885
+      }
+    },
+    "padaille": {
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-morena": {
+        "tempo": 1.0685
+      },
+      "call-luzurus": {
+        "tempo": 1.0773
+      },
+      "padaille--terebellum": {
+        "tempo": 1.0806
+      },
+      "padaille--voconte": {
+        "pauses": true
+      }
+    },
+    "sayird": {
+      "selection": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-luzurus": {
+        "pauses": true
+      }
+    },
+    "terebellum": {
+      "selection": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-tubeppa": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-morena": {
+        "tempo": 0.885
+      },
+      "call-luzurus": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-salesale": {
+        "tempo": 0.9408
+      },
+      "hinrigh--terebellum": {
+        "tempo": 0.885
+      },
+      "luini--terebellum": {
+        "tempo": 0.885
+      },
+      "padaille--terebellum": {
+        "pauses": true,
+        "measured": true
+      },
+      "terebellum--yokotani": {
+        "tempo": 0.885
+      }
+    },
+    "voconte": {
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-luzurus": {
+        "pauses": true
+      }
+    },
+    "yokotani": {
+      "call-tubeppa": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.9175
+      },
+      "call-luzurus": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.9432
+      }
+    }
+  },
+  "en": {
+    "kurapika": {
+      "selection": {
+        "batch": "kurapika-light"
+      },
+      "call-marayam": {
+        "batch": "kurapika-en",
+        "suffix": "#2"
+      },
+      "call-zhanglei": {
+        "batch": "kurapika-en",
+        "suffix": "#2"
+      },
+      "call-morena": {
+        "tempo": 1.09,
+        "batch": "kurapika-en"
+      },
+      "call-luzurus": {
+        "tempo": 1.09,
+        "batch": "kurapika-light",
+        "suffix": "#2"
+      },
+      "chrollo--kurapika": {
+        "batch": "kurapika-light",
+        "suffix": "#2"
+      },
+      "kurapika--leorio": {
+        "batch": "kurapika-english"
+      },
+      "basho--kurapika": {
+        "tempo": 0.8913,
+        "batch": "kurapika-english",
+        "suffix": "#2"
+      },
+      "bill--kurapika": {
+        "batch": "kurapika-light"
+      },
+      "furykov--kurapika": {
+        "batch": "kurapika-light",
+        "suffix": "#2"
+      },
+      "kurapika--longhi": {
+        "batch": "kurapika-light",
+        "suffix": "#2"
+      },
+      "hanzo--kurapika": {
+        "tempo": 0.885
+      },
+      "illumi--kurapika": {
+        "tempo": 0.9428
+      },
+      "kurapika--phinks": {
+        "batch": "kurapika-english"
+      },
+      "feitan--kurapika": {
+        "batch": "kurapika-light",
+        "suffix": "#2"
+      },
+      "biscuit--kurapika": {
+        "batch": "kurapika-light",
+        "suffix": "#2"
+      },
+      "kurapika--saiyu": {
+        "batch": "kurapika-light"
+      },
+      "cluck--kurapika": {
+        "batch": "kurapika-light",
+        "suffix": "#2"
+      },
+      "benjamin--kurapika": {
+        "batch": "kurapika-light"
+      },
+      "camilla--kurapika": {
+        "pauses": true
+      },
+      "halkenburg--kurapika": {
+        "batch": "kurapika-light"
+      },
+      "kurapika--tserriednich": {
+        "pauses": true,
+        "tempo": 0.9004
+      }
+    },
+    "hisoka": {
+      "call-zhanglei": {
+        "batch": "hisoka-en",
+        "suffix": "#2"
+      },
+      "call-morena": {
+        "batch": "hisoka-en",
+        "suffix": "#2"
+      },
+      "hisoka--illumi": {
+        "batch": "hisoka-en",
+        "suffix": "#2"
+      },
+      "biscuit--hisoka": {
+        "pauses": true
+      },
+      "bonolenov--hisoka": {
+        "pauses": true
+      },
+      "hisoka--phinks": {
+        "tempo": 1.0776
+      },
+      "feitan--hisoka": {
+        "batch": "hisoka-en",
+        "suffix": "#2"
+      }
+    },
+    "chrollo": {
+      "selection": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-tubeppa": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-morena": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-luzurus": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-salesale": {
+        "pauses": true,
+        "measured": true
+      },
+      "chrollo--hisoka": {
+        "tempo": 0.8893
+      },
+      "chrollo--feitan": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 1.0896
+      }
+    },
+    "benjamin": {
+      "selection": {
+        "pauses": true
+      },
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-marayam": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-morena": {
+        "pauses": true
+      },
+      "benjamin--tserriednich": {
+        "pauses": true
+      },
+      "benjamin--camilla": {
+        "tempo": 1.0728
+      },
+      "benjamin--halkenburg": {
+        "pauses": true
+      },
+      "benjamin--rihan": {
+        "pauses": true
+      }
+    },
+    "tserriednich": {
+      "call-marayam": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-salesale": {
+        "pauses": true,
+        "measured": true
+      },
+      "benjamin--tserriednich": {
+        "pauses": true,
+        "measured": true
+      },
+      "halkenburg--tserriednich": {
+        "pauses": true,
+        "measured": true
+      },
+      "theta--tserriednich": {
+        "pauses": true,
+        "measured": true
+      },
+      "kurapika--tserriednich": {
+        "tempo": 0.916
+      }
+    },
+    "feitan": {
+      "selection": {
+        "pauses": true,
+        "tempo": 1.09
+      },
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-marayam": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-morena": {
+        "pauses": true
+      },
+      "call-luzurus": {
+        "pauses": true
+      },
+      "call-salesale": {
+        "pauses": true
+      },
+      "feitan--franklin": {
+        "tempo": 0.885
+      },
+      "feitan--illumi": {
+        "pauses": true
+      },
+      "feitan--hinrigh": {
+        "pauses": true
+      }
+    },
+    "saiyu": {
+      "selection": {
+        "pauses": true
+      },
+      "call-luzurus": {
+        "tempo": 1.09
+      },
+      "call-salesale": {
+        "tempo": 1.09
+      },
+      "kurapika--saiyu": {
+        "pauses": true
+      }
+    },
+    "theta": {
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-marayam": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-salesale": {
+        "pauses": true
+      },
+      "theta--tserriednich": {
+        "pauses": true
+      }
+    },
+    "biscuit": {
+      "selection": {
+        "pauses": true
+      },
+      "call-luzurus": {
+        "tempo": 1.09
+      }
+    },
+    "phinks": {
+      "kurapika--phinks": {
+        "tempo": 1.09
+      },
+      "franklin--phinks": {
+        "tempo": 1.09
+      },
+      "machi--phinks": {
+        "pauses": true
+      },
+      "phinks--shizuku": {
+        "pauses": true,
+        "tempo": 1.09
+      },
+      "bonolenov--phinks": {
+        "pauses": true
+      },
+      "kalluto--phinks": {
+        "pauses": true
+      },
+      "hinrigh--phinks": {
+        "tempo": 1.09
+      },
+      "leorio--phinks": {
+        "tempo": 1.09
+      }
+    },
+    "franklin": {
+      "selection": {
+        "tempo": 1.09
+      },
+      "call-salesale": {
+        "pauses": true,
+        "measured": true
+      },
+      "chrollo--franklin": {
+        "tempo": 1.09
+      },
+      "franklin--machi": {
+        "tempo": 1.09
+      },
+      "franklin--shizuku": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "machi": {
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-morena": {
+        "pauses": true
+      },
+      "call-luzurus": {
+        "pauses": true
+      },
+      "illumi--machi": {
+        "pauses": true
+      }
+    },
+    "illumi": {
+      "call-marayam": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.936
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.9386
+      },
+      "call-morena": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-salesale": {
+        "pauses": true,
+        "measured": true
+      },
+      "feitan--illumi": {
+        "tempo": 0.885
+      },
+      "franklin--illumi": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.9378
+      }
+    },
+    "kalluto": {
+      "selection": {
+        "tempo": 0.885
+      },
+      "call-luzurus": {
+        "pauses": true,
+        "measured": true
+      },
+      "feitan--kalluto": {
+        "tempo": 0.8876
+      },
+      "franklin--kalluto": {
+        "tempo": 0.8941
+      },
+      "kalluto--machi": {
+        "tempo": 0.885
+      },
+      "bonolenov--kalluto": {
+        "pauses": true,
+        "measured": true
+      },
+      "kalluto--shizuku": {
+        "tempo": 0.9167
+      },
+      "kalluto--mizaistom": {
+        "tempo": 0.9148
+      }
+    },
+    "bonolenov": {
+      "bonolenov--shizuku": {
+        "pauses": true,
+        "measured": true
+      },
+      "bonolenov--zakuro": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "shizuku": {
+      "selection": {
+        "tempo": 0.885
+      },
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-salesale": {
+        "pauses": true
+      },
+      "chrollo--shizuku": {
+        "pauses": true
+      },
+      "feitan--shizuku": {
+        "pauses": true
+      },
+      "phinks--shizuku": {
+        "tempo": 0.901
+      },
+      "bonolenov--shizuku": {
+        "tempo": 0.885
+      },
+      "kalluto--shizuku": {
+        "tempo": 0.946
+      },
+      "illumi--shizuku": {
+        "pauses": true,
+        "tempo": 0.9195
+      }
+    },
+    "hinrigh": {
+      "selection": {
+        "pauses": true
+      },
+      "call-tubeppa": {
+        "pauses": true,
+        "tempo": 0.885
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "call-morena": {
+        "tempo": 0.885
+      },
+      "chrollo--hinrigh": {
+        "pauses": true
+      },
+      "hinrigh--padaille": {
+        "tempo": 0.9122
+      },
+      "hinrigh--phinks": {
+        "pauses": true
+      },
+      "feitan--hinrigh": {
+        "tempo": 0.9187
+      },
+      "hinrigh--yokotani": {
+        "pauses": true
+      }
+    },
+    "mizaistom": {
+      "selection": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-tubeppa": {
+        "batch": "mizaistom-en",
+        "measured": true
+      },
+      "call-morena": {
+        "batch": "mizaistom-en",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "kurapika--mizaistom": {
+        "pauses": true,
+        "measured": true
+      },
+      "benjamin--mizaistom": {
+        "batch": "mizaistom-en",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "cluck--mizaistom": {
+        "tempo": 0.885
+      },
+      "mizaistom--saiyu": {
+        "tempo": 0.885
+      }
+    },
+    "leorio": {
+      "selection": {
+        "pauses": true
+      },
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-marayam": {
+        "pauses": true
+      },
+      "call-luzurus": {
+        "pauses": true
+      },
+      "call-salesale": {
+        "tempo": 0.927
+      },
+      "kurapika--leorio": {
+        "tempo": 0.9163
+      },
+      "hisoka--leorio": {
+        "pauses": true
+      },
+      "illumi--leorio": {
+        "pauses": true
+      },
+      "leorio--melody": {
+        "tempo": 0.885
+      },
+      "leorio--mizaistom": {
+        "pauses": true
+      },
+      "gel--leorio": {
+        "pauses": true
+      },
+      "halkenburg--leorio": {
+        "pauses": true
+      },
+      "leorio--saiyu": {
+        "tempo": 0.885
+      },
+      "cluck--leorio": {
+        "pauses": true
+      },
+      "leorio--phinks": {
+        "pauses": true
+      }
+    },
+    "hanzo": {
+      "call-marayam": {
+        "pauses": true
+      },
+      "call-luzurus": {
+        "pauses": true
+      },
+      "call-salesale": {
+        "pauses": true,
+        "tempo": 0.8944
+      },
+      "hanzo--leorio": {
+        "pauses": true
+      },
+      "hanzo--illumi": {
+        "pauses": true
+      }
+    },
+    "rihan": {
+      "call-tubeppa": {
+        "batch": "rihan-en",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "call-marayam": {
+        "batch": "rihan-en",
+        "measured": true
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-morena": {
+        "batch": "rihan-en",
+        "measured": true,
+        "suffix": "#2"
+      },
+      "call-salesale": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.885
+      }
+    },
+    "zakuro": {
+      "selection": {
+        "pauses": true
+      },
+      "call-luzurus": {
+        "pauses": true
+      },
+      "hinrigh--zakuro": {
+        "tempo": 0.9192
+      }
+    },
+    "melody": {
+      "selection": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.9669
+      },
+      "call-morena": {
+        "pauses": true,
+        "measured": true
+      },
+      "kurapika--melody": {
+        "pauses": true,
+        "measured": true
+      },
+      "melody--mizaistom": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "basho": {},
+    "camilla": {
+      "call-salesale": {
+        "pauses": true
+      }
+    },
+    "halkenburg": {
+      "call-tubeppa": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-luzurus": {
+        "pauses": true,
+        "measured": true
+      },
+      "benjamin--halkenburg": {
+        "pauses": true,
+        "measured": true
+      },
+      "camilla--halkenburg": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.9365
+      },
+      "basho--halkenburg": {
+        "pauses": true,
+        "measured": true
+      },
+      "halkenburg--kurapika": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "gel": {
+      "call-tubeppa": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-morena": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-luzurus": {
+        "pauses": true,
+        "measured": true
+      },
+      "gel--leorio": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.9488
+      }
+    },
+    "lynch": {
+      "selection": {
+        "pauses": true
+      },
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-marayam": {
+        "pauses": true
+      },
+      "call-luzurus": {
+        "tempo": 1.09
+      },
+      "hinrigh--lynch": {
+        "pauses": true
+      },
+      "bonolenov--lynch": {
+        "pauses": true
+      }
+    },
+    "luini": {
+      "call-marayam": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "batch": "luini-en",
+        "suffix": "#2"
+      },
+      "luini--phinks": {
+        "batch": "luini-en",
+        "suffix": "#2"
+      },
+      "luini--padaille": {
+        "batch": "luini-en"
+      }
+    },
+    "bill": {
+      "selection": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "furykov": {
+      "selection": {
+        "pauses": true
+      },
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-marayam": {
+        "batch": "furykov-en"
+      },
+      "call-zhanglei": {
+        "batch": "furykov-en",
+        "suffix": "#2"
+      },
+      "call-morena": {
+        "batch": "furykov-en"
+      },
+      "call-luzurus": {
+        "batch": "furykov-en"
+      },
+      "call-salesale": {
+        "batch": "furykov-en",
+        "suffix": "#2"
+      },
+      "furykov--kurapika": {
+        "pauses": true
+      },
+      "furykov--longhi": {
+        "batch": "furykov-en"
+      },
+      "benjamin--furykov": {
+        "tempo": 0.939
+      },
+      "camilla--furykov": {
+        "pauses": true
+      },
+      "furykov--tserriednich": {
+        "batch": "furykov-en",
+        "suffix": "#2"
+      }
+    },
+    "cluck": {
+      "cluck--gel": {
+        "pauses": true,
+        "tempo": 0.9006
+      },
+      "cluck--saiyu": {
+        "tempo": 1.09
+      }
+    },
+    "beyond": {
+      "call-zhanglei": {
+        "tempo": 1.09
+      },
+      "beyond--gel": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "longhi": {
+      "call-zhanglei": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-salesale": {
+        "pauses": true,
+        "measured": true
+      },
+      "furykov--longhi": {
+        "pauses": true,
+        "measured": true
+      }
+    },
+    "musse": {
+      "selection": {
+        "tempo": 0.8959
+      },
+      "call-tubeppa": {
+        "tempo": 0.885
+      },
+      "call-marayam": {
+        "tempo": 0.885
+      },
+      "call-zhanglei": {
+        "tempo": 0.885
+      },
+      "call-morena": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.9298
+      },
+      "call-salesale": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.8945
+      },
+      "camilla--musse": {
+        "tempo": 0.885
+      },
+      "benjamin--musse": {
+        "tempo": 0.9249
+      }
+    },
+    "padaille": {
+      "padaille--terebellum": {
+        "tempo": 1.09
+      }
+    },
+    "sayird": {
+      "selection": {
+        "pauses": true
+      },
+      "call-marayam": {
+        "pauses": true,
+        "tempo": 0.9432
+      },
+      "call-morena": {
+        "pauses": true
+      },
+      "call-salesale": {
+        "pauses": true,
+        "tempo": 0.9472
+      }
+    },
+    "terebellum": {
+      "selection": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.8941
+      },
+      "call-tubeppa": {
+        "tempo": 0.885
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.885
+      },
+      "call-morena": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.885
+      },
+      "call-luzurus": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-salesale": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.885
+      },
+      "padaille--terebellum": {
+        "pauses": true,
+        "measured": true
+      },
+      "terebellum--yokotani": {
+        "tempo": 0.885
+      }
+    },
+    "voconte": {
+      "selection": {
+        "tempo": 1.09
+      },
+      "call-tubeppa": {
+        "pauses": true
+      },
+      "call-zhanglei": {
+        "pauses": true
+      },
+      "luini--voconte": {
+        "tempo": 1.0848
+      }
+    },
+    "yokotani": {
+      "call-tubeppa": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.9109
+      },
+      "call-marayam": {
+        "pauses": true,
+        "measured": true
+      },
+      "call-zhanglei": {
+        "pauses": true,
+        "measured": true,
+        "tempo": 0.885
+      },
+      "hinrigh--yokotani": {
+        "pauses": true,
+        "measured": true
+      },
+      "padaille--yokotani": {
+        "tempo": 1.09
+      },
+      "terebellum--yokotani": {
+        "batch": "yokotani-en",
+        "measured": true,
+        "suffix": "#2"
+      }
+    }
+  },
+  "batches": {
+    "chrollo-fr": {
+      "fighter": "chrollo",
+      "locale": "fr",
+      "keys": [
+        "selection",
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "chrollo--kurapika",
+        "chrollo--hisoka",
+        "chrollo--feitan",
+        "chrollo--phinks",
+        "chrollo--franklin",
+        "chrollo--machi",
+        "bonolenov--chrollo",
+        "chrollo--shizuku",
+        "chrollo--illumi",
+        "chrollo--melody",
+        "chrollo--hinrigh"
+      ]
+    },
+    "tserriednich-fr": {
+      "fighter": "tserriednich",
+      "locale": "fr",
+      "keys": [
+        "selection",
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "hisoka--tserriednich",
+        "camilla--tserriednich",
+        "halkenburg--tserriednich",
+        "theta--tserriednich",
+        "furykov--tserriednich",
+        "kurapika--tserriednich"
+      ]
+    },
+    "saiyu-fr": {
+      "fighter": "saiyu",
+      "locale": "fr",
+      "keys": [
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "mizaistom--saiyu",
+        "beyond--saiyu",
+        "gel--saiyu",
+        "kurapika--saiyu"
+      ]
+    },
+    "biscuit-fr": {
+      "fighter": "biscuit",
+      "locale": "fr",
+      "keys": [
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "biscuit--hisoka",
+        "biscuit--hanzo"
+      ]
+    },
+    "phinks-fr": {
+      "fighter": "phinks",
+      "locale": "fr",
+      "keys": [
+        "selection",
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "bonolenov--phinks",
+        "kalluto--phinks"
+      ]
+    },
+    "bonolenov-fr": {
+      "fighter": "bonolenov",
+      "locale": "fr",
+      "keys": [
+        "selection",
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "bonolenov--hisoka",
+        "bonolenov--chrollo",
+        "bonolenov--feitan",
+        "bonolenov--phinks",
+        "bonolenov--franklin",
+        "bonolenov--machi",
+        "bonolenov--kalluto",
+        "bonolenov--illumi",
+        "bonolenov--lynch",
+        "bonolenov--zakuro"
+      ]
+    },
+    "mizaistom-fr": {
+      "fighter": "mizaistom",
+      "locale": "fr",
+      "keys": [
+        "selection",
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "kurapika--mizaistom",
+        "benjamin--mizaistom",
+        "melody--mizaistom",
+        "gel--mizaistom",
+        "cluck--mizaistom",
+        "mizaistom--saiyu",
+        "beyond--mizaistom",
+        "illumi--mizaistom",
+        "kalluto--mizaistom"
+      ]
+    },
+    "leorio-fr": {
+      "fighter": "leorio",
+      "locale": "fr",
+      "keys": [
+        "selection",
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "kurapika--leorio",
+        "leorio--melody",
+        "leorio--mizaistom",
+        "gel--leorio",
+        "halkenburg--leorio",
+        "leorio--saiyu",
+        "leorio--phinks"
+      ]
+    },
+    "halkenburg-fr": {
+      "fighter": "halkenburg",
+      "locale": "fr",
+      "keys": [
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "halkenburg--tserriednich",
+        "halkenburg--leorio"
+      ]
+    },
+    "luini-fr": {
+      "fighter": "luini",
+      "locale": "fr",
+      "keys": [
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "luini--phinks",
+        "feitan--luini",
+        "luini--padaille",
+        "luini--terebellum"
+      ]
+    },
+    "beyond-fr": {
+      "fighter": "beyond",
+      "locale": "fr",
+      "keys": [
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale"
+      ]
+    },
+    "tserriednich-steady": {
+      "fighter": "tserriednich",
+      "locale": "fr",
+      "keys": ["furykov--tserriednich"],
+      "overrides": {
+        "furykov--tserriednich": "Tes bottes dans la chambre mille quatre, étaient déjà un avertissement.",
+        "furykov--tserriednich#2": "Tes bottes, dans la chambre mille quatre, étaient déjà un avertissement."
+      }
+    },
+    "kurapika-light": {
+      "fighter": "kurapika",
+      "locale": "en",
+      "keys": [
+        "selection",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "chrollo--kurapika",
+        "bill--kurapika",
+        "furykov--kurapika",
+        "feitan--kurapika",
+        "cluck--kurapika",
+        "benjamin--kurapika",
+        "halkenburg--kurapika",
+        "kurapika--saiyu",
+        "biscuit--kurapika",
+        "kurapika--longhi"
+      ],
+      "overrides": {
+        "call-zhanglei": "Jang Lay, now!",
+        "call-zhanglei#2": "Jahng Lei, now!",
+        "call-morena#2": "Moh-reh-nah, now!",
+        "call-luzurus#2": "Loo zoo roos, now!",
+        "cluck--kurapika": "Pee-yon checks her phone. You prefer birds.",
+        "cluck--kurapika#2": "Peeyon checks her phone ; You prefer birds."
+      }
+    },
+    "kurapika-en": {
+      "fighter": "kurapika",
+      "locale": "en",
+      "keys": [
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "chrollo--kurapika",
+        "basho--kurapika",
+        "bill--kurapika",
+        "kurapika--longhi",
+        "hanzo--kurapika",
+        "kurapika--phinks",
+        "feitan--kurapika",
+        "biscuit--kurapika",
+        "kurapika--saiyu",
+        "benjamin--kurapika",
+        "halkenburg--kurapika",
+        "kurapika--tserriednich"
+      ]
+    },
+    "hisoka-en": {
+      "fighter": "hisoka",
+      "locale": "en",
+      "keys": [
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "hisoka--illumi",
+        "biscuit--hisoka",
+        "feitan--hisoka"
+      ]
+    },
+    "mizaistom-en": {
+      "fighter": "mizaistom",
+      "locale": "en",
+      "keys": [
+        "selection",
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "benjamin--mizaistom",
+        "melody--mizaistom",
+        "leorio--mizaistom",
+        "gel--mizaistom",
+        "cluck--mizaistom",
+        "mizaistom--saiyu",
+        "beyond--mizaistom",
+        "illumi--mizaistom",
+        "kalluto--mizaistom"
+      ]
+    },
+    "rihan-en": {
+      "fighter": "rihan",
+      "locale": "en",
+      "keys": [
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale"
+      ]
+    },
+    "luini-en": {
+      "fighter": "luini",
+      "locale": "en",
+      "keys": [
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "luini--phinks",
+        "luini--padaille",
+        "luini--terebellum"
+      ]
+    },
+    "furykov-en": {
+      "fighter": "furykov",
+      "locale": "en",
+      "keys": [
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "furykov--kurapika",
+        "furykov--longhi",
+        "furykov--tserriednich"
+      ]
+    },
+    "yokotani-en": {
+      "fighter": "yokotani",
+      "locale": "en",
+      "keys": [
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "terebellum--yokotani"
+      ]
+    },
+    "kurapika-english": {
+      "fighter": "kurapika",
+      "locale": "en",
+      "keys": [
+        "selection",
+        "call-tubeppa",
+        "call-marayam",
+        "call-zhanglei",
+        "call-morena",
+        "call-luzurus",
+        "call-salesale",
+        "chrollo--kurapika",
+        "kurapika--leorio",
+        "hisoka--kurapika",
+        "kurapika--melody",
+        "basho--kurapika",
+        "bill--kurapika",
+        "kurapika--sayird",
+        "furykov--kurapika",
+        "kurapika--longhi",
+        "kurapika--mizaistom",
+        "hanzo--kurapika",
+        "illumi--kurapika",
+        "kurapika--phinks",
+        "feitan--kurapika",
+        "biscuit--kurapika",
+        "kurapika--saiyu",
+        "gel--kurapika",
+        "cluck--kurapika",
+        "benjamin--kurapika",
+        "camilla--kurapika",
+        "halkenburg--kurapika",
+        "kurapika--tserriednich"
+      ]
+    }
+  }
+}

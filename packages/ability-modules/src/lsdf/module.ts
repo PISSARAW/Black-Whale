@@ -62,12 +62,13 @@ export const lsdf = defineAbility({
       label: 'Armer la zone',
       evidence: shown({
         kind: 'chapter',
-        chapter: 383,
-        label: 'ch. 383 — la zone protégée du repaire',
+        chapter: 399,
+        label: 'ch. 399 — la zone protégée du repaire',
       }),
       conditions: [
         requiresParameter('locationId', 'Un lieu est protégé'),
         declaredFlag('morenaPresent', true, 'Morena est présente au repaire'),
+        declaredFlag('inHideout', true, 'Le lieu est le repaire des Heil-Ly'),
       ],
       effects: [
         constraint({
@@ -90,11 +91,13 @@ export const lsdf = defineAbility({
       label: 'Faire apparaître un garde',
       evidence: shown({
         kind: 'chapter',
-        chapter: 383,
-        label: 'ch. 383 — le garde arrive au niveau du crime commis',
+        chapter: 399,
+        label: 'ch. 399 — le garde arrive au niveau du crime commis',
       }),
       conditions: [
         effectIsLive('effectId', 'La zone est armée'),
+        declaredFlag('morenaPresent', true, 'Morena est toujours présente'),
+        requiresParameter('intruderId', 'Un intrus a été identifié'),
         requiresParameter('crimeSeverity', 'La gravité du crime est établie'),
       ],
       effects: [
@@ -116,10 +119,14 @@ export const lsdf = defineAbility({
       label: 'Expulser l’intrus',
       evidence: shown({
         kind: 'chapter',
-        chapter: 383,
-        label: 'ch. 383 — l’intrus est expulsé, pas blessé',
+        chapter: 399,
+        label: 'ch. 399 — l’intrus est expulsé, pas blessé',
       }),
-      conditions: [effectIsLive('effectId', 'La zone est armée')],
+      conditions: [
+        effectIsLive('effectId', 'La zone est armée'),
+        declaredFlag('morenaPresent', true, 'Morena est toujours présente'),
+        requiresParameter('intruderId', 'Un intrus a été identifié'),
+      ],
       effects: [moveEntity({ certainty: 'CONFIRMED', precision: 'EXACT_ROOM' })],
     },
 
@@ -128,8 +135,8 @@ export const lsdf = defineAbility({
       refusal: 'Les gardes expulsent sans blesser',
       evidence: shown({
         kind: 'chapter',
-        chapter: 383,
-        label: 'ch. 383 — la règle énoncée avec la capacité',
+        chapter: 399,
+        label: 'ch. 399 — la règle énoncée avec la capacité',
       }),
     },
 
@@ -138,8 +145,8 @@ export const lsdf = defineAbility({
       refusal: 'La zone est conditionnée à la présence de Morena au repaire',
       evidence: shown({
         kind: 'chapter',
-        chapter: 383,
-        label: 'ch. 383 — la condition énoncée avec la capacité',
+        chapter: 399,
+        label: 'ch. 399 — la condition énoncée avec la capacité',
       }),
     },
 
@@ -147,8 +154,8 @@ export const lsdf = defineAbility({
       label: 'Désarmer la zone',
       evidence: shown({
         kind: 'chapter',
-        chapter: 383,
-        label: 'ch. 383 — la zone tombe quand Morena quitte le repaire',
+        chapter: 399,
+        label: 'ch. 399 — la zone tombe quand Morena quitte le repaire',
       }),
       conditions: [effectIsLive('effectId', 'La zone est armée')],
       effects: [

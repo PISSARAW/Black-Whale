@@ -77,7 +77,7 @@ describe('the Little Eye sequence (ch. 369)', () => {
       id: 'bind-sayird',
       kind: 'CONSTRAINT',
       state: 'ACTIVE',
-      attributes: {},
+      attributes: { victimId: 'sayird', storedAbilityId: 'little-eye' },
       abilityId: 'steal-chain',
       source: { id: 'kurapika', kind: 'CHARACTER' },
       targets: [{ id: 'sayird', kind: 'CHARACTER' }],
@@ -97,6 +97,7 @@ describe('the Little Eye sequence (ch. 369)', () => {
       context({
         targets: ['sayird'],
         targetRefs: [{ id: 'sayird', kind: 'CHARACTER' }],
+        worldState: base,
         actionId: 'drain-into-zetsu',
         parameters: { effectId: 'bind-sayird', targetAbilityId: 'little-eye' },
       }),
@@ -152,6 +153,15 @@ describe('the Little Eye sequence (ch. 369)', () => {
     const stored = Object.values(state.effects).find((effect) => effect.kind === 'ABILITY_GRANT')
     expect(stored?.attributes).toMatchObject({ storedAbilityId: 'little-eye', victimId: 'sayird' })
 
+    const activate = emperorTime.execute(
+      context({
+        worldState: state,
+        abilityId: 'emperor-time',
+        actionId: 'activate',
+        parameters: { scarletEyes: true },
+      }),
+    )
+    state = branches.append('chain-369', activate.events ?? []).state
     const loan = stealthDolphin.execute(
       context({
         abilityId: 'stealth-dolphin',
@@ -172,7 +182,8 @@ describe('the Little Eye sequence (ch. 369)', () => {
     const opened = Object.values(state.effects).find(
       (effect) => effect.kind === 'AURA_MODIFIER' && effect.attributes['nenNodesOpened'] === true,
     )
-    expect(opened).toBeDefined()
+    expect(opened).toBeUndefined()
+    expect(state.abilitiesByOwner.kurapika).not.toContain('little-eye')
 
     const consumed = stealthDolphin.execute(
       context({
@@ -194,6 +205,8 @@ describe('the Little Eye sequence (ch. 369)', () => {
     expect(consumed.allowed).toBe(true)
     state = branches.append('chain-369', consumed.events ?? []).state
     expect(state.abilitiesByOwner['oito']).toEqual([])
+    expect(state.abilitiesByOwner.sayird).toContain('little-eye')
+    expect(Object.values(state.effects).some((e) => e.attributes.nenNodesOpened)).toBe(true)
   })
 
   it('refuses the theft until the ability to steal is named', () => {

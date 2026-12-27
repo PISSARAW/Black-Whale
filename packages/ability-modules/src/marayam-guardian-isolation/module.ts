@@ -53,8 +53,8 @@ export const marayamGuardianIsolation = defineAbility({
       label: 'Isoler la pièce',
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — la chambre 1013 derrière sa barrière',
+        chapter: 375,
+        label: 'ch. 375 — la chambre 1013 derrière sa barrière',
       }),
       conditions: [requiresParameter('locationId', 'La pièce isolée est identifiée')],
       effects: [
@@ -105,8 +105,8 @@ export const marayamGuardianIsolation = defineAbility({
       // engine is able to hold.
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — l’extérieur n’atteint qu’une pièce vide',
+        chapter: 375,
+        label: 'ch. 375 — l’extérieur n’atteint qu’une pièce vide',
       }),
       conditions: [requiresParameter('locationId', 'La pièce isolée est identifiée')],
       effects: [
@@ -136,8 +136,8 @@ export const marayamGuardianIsolation = defineAbility({
       refusal: 'Depuis l’extérieur, les occupants réels ne sont plus perceptibles',
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — Vergei devant une pièce qu’il croit vide',
+        chapter: 375,
+        label: 'ch. 375 — Vergei devant une pièce qu’il croit vide',
       }),
     },
 

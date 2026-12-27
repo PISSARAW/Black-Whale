@@ -50,7 +50,7 @@ export const KAMEO_CATALOGUE: Readonly<Record<KameoId, KameoDefinition>> = {
     modelId: 'prince-tubeppa',
     role: 'soin',
     abilityId: 'tubeppa-guardian-synthesis',
-    chapterId: 'ch-386',
+    chapterId: 'ch-375',
   }),
   marayam: support({
     id: 'marayam',
@@ -58,7 +58,7 @@ export const KAMEO_CATALOGUE: Readonly<Record<KameoId, KameoDefinition>> = {
     modelId: 'prince-marayam',
     role: 'defense',
     abilityId: 'marayam-guardian-isolation',
-    chapterId: 'ch-390',
+    chapterId: 'ch-374',
   }),
   zhanglei: support({
     id: 'zhanglei',
@@ -66,7 +66,7 @@ export const KAMEO_CATALOGUE: Readonly<Record<KameoId, KameoDefinition>> = {
     modelId: 'prince-zhanglei',
     role: 'boost',
     abilityId: 'zhanglei-guardian-coins',
-    chapterId: 'ch-395',
+    chapterId: 'ch-374',
   }),
   morena: {
     ...support({
@@ -75,7 +75,7 @@ export const KAMEO_CATALOGUE: Readonly<Record<KameoId, KameoDefinition>> = {
       modelId: 'morena-prudo',
       role: 'attaque',
       abilityId: 'contagion',
-      chapterId: 'ch-375',
+      chapterId: 'ch-378',
     }),
     // Contagion passes through saliva: the kameo must reach the target.
     delivery: { kind: 'reach', range: 9 },
@@ -87,7 +87,7 @@ export const KAMEO_CATALOGUE: Readonly<Record<KameoId, KameoDefinition>> = {
       modelId: 'prince-luzurus',
       role: 'piege',
       abilityId: 'luzurus-guardian-desire-trap',
-      chapterId: 'ch-386',
+      chapterId: 'ch-375',
     }),
     delivery: { kind: 'trap', radius: 5, lifetimeFrames: 300 },
   },
@@ -98,7 +98,7 @@ export const KAMEO_CATALOGUE: Readonly<Record<KameoId, KameoDefinition>> = {
       modelId: 'prince-salesale',
       role: 'zone',
       abilityId: 'salesale-guardian-smoke',
-      chapterId: 'ch-386',
+      chapterId: 'ch-381',
     }),
     // The smoke spreads around the kameo rather than through a strike.
     delivery: { kind: 'reach', range: 16 },

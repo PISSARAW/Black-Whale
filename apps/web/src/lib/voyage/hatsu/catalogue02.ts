@@ -25,10 +25,13 @@ export const catalogue02 = {
   ),
   'parallel-future': e(
     { rudder: 0.47, thrust: 0.68 },
-    a('Passer en Zetsu et prévoir dix secondes~Enter Zetsu and forecast ten seconds', {
-      forecast: true,
-      signal: 1,
-    }),
+    a(
+      'Fermer les yeux en Zetsu et prévoir dix secondes~Close your eyes in Zetsu and forecast ten seconds',
+      {
+        forecast: true,
+        signal: 1,
+      },
+    ),
     [
       a('Corriger la barre à bâbord~Correct the helm to port', { rudder: -0.42 }),
       a('Garder l’angle prévu~Keep the forecast helm angle', { rudder: 0.47 }),
@@ -259,10 +262,13 @@ export const catalogue02 = {
   ),
   'love-dial-6700': e(
     { moored: 1, thrust: 0.58 },
-    a('Appeler depuis la proue~Call from the bow', { probe: 0.45, charge: 1 / 6 }),
+    a('Saisir les critères et appeler depuis la proue~Enter criteria and call from the bow', {
+      probe: 0.45,
+      charge: 1 / 4,
+    }),
     a(
-      'Appeler depuis le quai opposé~Call from the opposing berth',
-      { probe: 1, signal: 1, charge: 2 / 6 },
+      'Rappeler le même numéro depuis le quai opposé~Call the same number from the opposite berth',
+      { probe: 1, signal: 1, charge: 2 / 4 },
       1.2,
     ),
     [

@@ -1,3 +1,4 @@
+import { heldByAnother } from './ownership.js'
 import { cloneWorld, type WorldState, type EntityRef } from '@black-whale/canon-engine'
 import {
   NenEngine,
@@ -268,7 +269,8 @@ export class NenRuntime {
     const catalogAbility = this.catalog.find((ability) => ability.id === abilityId)
     if (catalogAbility?.ownerId === request.actorId || catalogAbility?.ownerId === actor.id) {
       const owned = worldState.abilitiesByOwner[actor.id] ?? []
-      if (!owned.includes(abilityId)) owned.push(abilityId)
+      if (!owned.includes(abilityId) && !heldByAnother(worldState, actor.id, abilityId))
+        owned.push(abilityId)
       worldState.abilitiesByOwner[actor.id] = owned
     }
 

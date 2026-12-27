@@ -2,6 +2,7 @@
   import { page } from '$app/stores'
   import { resultCard } from '$lib/seo/appCard'
   import SimulationShare from '$lib/components/simulations/SimulationShare.svelte'
+  import ScenarioFacts from '$lib/nen/ScenarioFacts.svelte'
   import ForkEvent from '$lib/components/simulations/ForkEvent.svelte'
   import type { PageData, ActionData } from './$types'
   import Seo from '$lib/components/Seo.svelte'
@@ -51,6 +52,8 @@
       <h2>{$t.simulations.forkTitle}</h2>
     </div>
     <form method="POST" action="?/create">
+      <input type="hidden" name="ability" value={data.selection.abilityId} />
+      <input type="hidden" name="action" value={data.selection.actionId ?? ''} />
       <label>
         {$t.simulations.canonicalEvent}
         <ForkEvent events={data.events} selected={data.selectedForkId} />
@@ -160,6 +163,13 @@
               {/each}
             </select>
           </label>
+          <ScenarioFacts
+            ability={data.selection.abilityId}
+            action={data.selection.actionId}
+            {entities}
+            effects={data.branch.snapshot.effects}
+            abilities={data.abilities}
+          />
           <button type="submit">{$t.simulations.planAction}</button>
         </form>
 
@@ -177,6 +187,14 @@
           <input type="hidden" name="actionId" value={data.selection.actionId ?? ''} />
           <input type="hidden" name="actorId" value={data.selection.actorId} />
           <input type="hidden" name="targetId" value={data.selection.targetId ?? ''} />
+          <ScenarioFacts
+            ability={data.selection.abilityId}
+            action={data.selection.actionId}
+            {entities}
+            effects={data.branch.snapshot.effects}
+            abilities={data.abilities}
+            hidden
+          />
           <button type="submit" disabled={data.plan?.status !== 'AVAILABLE'}
             >{selectedAction
               ? $t.simulations.runAction(selectedAction.label)

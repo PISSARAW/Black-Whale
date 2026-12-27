@@ -1,0 +1,63 @@
+01 Kf 37 12 2.26 shout lean | De -3 -5 3.8 stern | DKw 84 1 1.4 scowl lean K:insist:desk
+02 DKd 66 -4 1.06 stern K:shout:point | Kf 16 6 2.6 grimace sweat | Db 5 1 1.65 angry fists black | Dc 30 -9 3.25 scold point | DKd -53 3 6 furious point K:wince:ears | V -6 0 2.23
+03 UVd 5 1 .74 startled basket V:uneasy | Yc -33 0 2.49 talk | YZg 180 4 2.33 neutral | V -24 17 1.44 | V 4 -12 7
+04 V 0 -18 2.12 | Pb 5 -4 .83 call | Pf -4 0 1.03 smile | Ke -8 2 4.12 alert | V 4 40 2.92
+05 PKg 180 8 .67 neutral | V 0 0 2.16 black | Kf -75 1 2.91 serious | PKd 165 9 4.76 tense | Pc 43 2 .66 surprise turn | KPd -50 -9 .68 insist eyes P:curious | Pf 65 -1 3.85 worried black | V 8 -19 2.28
+06 Kf 0 0 2.3 serious black | PKd -66 -2 1.92 talk | Pc 21 38 1.92 smile brow | Pf 27 4 3.5 alarm sweat | Pb 140 8 .66 call sit | V -19 8 .74 | Pw 0 14 .7 pensive sit
+07 Kb 34 37 .82 shout run | V -31 45 1.51 | Ke -88 5 3.6 tense | V 11 8 1.52 | V 3 -12 6.4
+08 V -11 -8 1.95 | KPu 0 16 2.32 surprise lean P:surprise:lean | Sl 10 5 2.34 pain | V 22 41 1.54 | Sc -31 25 .64 weak indicate | V 2 -17 .41 | X 64 5 2.4 bottle | Sm 0 2 .78 delighted thanks
+09 V 6 27 .84 | Sc 12 2 2.06 smile black | PKd 0 3 2.88 curious K:surprise | SPKd 57 2 3.25 talk present K:curious P:serious | Sm -15 5 .77 plea indicate | KPd 78 6 2.08 call rise P:surprise | V 18 -15 2.1
+10 V -2 21 1.85 | Sc 38 4 1.75 neutral drink | KPd 44 2 2.5 thinking chin P:thinking:chin | X 0 71 3.2 pages | V 1 4 2.89
+11 V 3 10 2.02 | V 14 -14 1.08 | Kj 105 -4 2.32 neutral run | V 12 0 1.67 | Kb 0 -3 2.4 shout burst
+12 V 5 1 2.55 | Kf 63 0 1.61 uneasy black | Kc 3 -9 1.52 angry fists | V 8 -15 1.18 | Kf 32 7 1.77 delighted | DKu -47 1 1.63 surprise K:smile:lean | V 0 0 .99 black | De 31 1 .38 pensive | Df -25 6 1.19 thoughtful beard
+13 KDd -64 -7 .83 excited D:stern | V -7 -16 2.1 | Ke -69 1 2.29 pensive | De -8 0 3.81 stern black | V 13 25 2.07 | V -24 10 2.38 | V -25 60 1.32 | DKu -51 1 1.29 stern K:angry:point
+14 Kf 31 10 2.53 angry fists | Df 4 1 2.29 stern | Kf 58 2 2.33 soft black | Pb 170 0 1.9 neutral | Dc 0 -4 3.58 resigned black
+15 Kc 8 12 2.14 focused write | V 1 0 1.05 | KMu -72 0 2.14 thoughtful M:smile | FMd -62 -3 2.37 talk M:smile | Mf 8 0 .95 talk black | KMg -30 32 1.05 shout jump M:surprise
+16 V 0 0 3 black | Kc 8 8 1.02 focused write F:talk M:smile | Mf 27 -3 1.91 smile black | Ff 8 -1 2.25 skeptical black | FMd 0 0 2.16 worried black | FMKd -23 2 2.17 talk K:serious | FMd 180 4 1.48 talk M:smile | V -5 -8 1.31
+17 V 2 -4 2.26 | V -14 2 3.04 | Dh 5 0 3.72 stern three | Dc -27 1 2.49 scold point
+18 Ac 3 1 1.61 talk glasses | AKd -57 -1 1.85 surprise K:call:wave | DKAd -24 0 4.46 surprised A:surprise K:smile | DAu -21 5 1.72 pensive A:worried | Dh 4 2 2.21 neutral two | DAKd -70 2 3.12 stern A:surprise K:insist:point | DAd -5 0 3.73 stern A:whisper:lean
+19 Df 16 -3 2.63 stern black | KPu -15 2 3.11 surprise black P:neutral | V 27 45 2.4 | KDg 68 12 1.29 tense D:stern | V 0 0 4.1 ink | Dm -27 -14 1.23 angry fists | Kc -65 0 1.12 serious black
+20 Dc 7 2 1.75 talk vial black | Kf -73 -4 1.39 surprise black | V 9 1 2.55 | Kf 28 1 3.65 curious | X 0 0 2.21 vial
+21 Dc -67 1 .98 stern vial black | Km 13 28 .64 excited celebrate | V 3 2 3.84 | Dc 12 -5 .53 stern point | NBCg 0 2 1.24 serious
+22 NBCm 2 1 2.16 neutral | Ke 80 0 2.69 surprise | KPd 26 19 .96 excited indicate P:surprise | Pf 0 0 5.41 surprise black | NBCDu 2 0 4.69 surprise D:alarm:sweat | V -1 -12 1.27 | Kc 29 -10 .72 shout point
+23 KDm 4 0 .99 delighted celebrate D:resigned:bow | Pc 0 -2 1.62 startled self | KPd -68 -5 2.05 grin P:uneasy | Kc -18 -3 2.84 grin offer | KPu -62 1 .79 smile clasp P:surprise | V -5 23 .44 | Pc -24 2 1.71 hopeful offer | X 35 45 1.05 fallen
+24 Pm -28 6 .37 worried search | Pc 56 12 .49 surprise turn | Kc 9 -9 1.35 call reach | Kf 5 7 2.75 surprise black | Pf 41 5 3.5 smile sweat | Km 0 2 .5 smile | V 0 66 .67 | Pf 80 -13 1.12 focused drops | Kf -77 -11 1.32 focused drops
+25 V -2 0 .55 | Dc 4 -16 1.59 stern warn | Kf -15 4 2.39 grin | V 7 -4 1.14 ride charge
+26 V -1 24 2.77 | V -12 0 .98 ride | Kc 29 7 2.06 reading map | Pc 79 4 1.89 talk | KPu -30 0 4.23 excited P:surprise | V 3 16 1.72 | KPu 16 3 1.51 thoughtful P:sleep:rest
+27 Kc 57 9 .42 soft turn P:sleep:rest | Kf 85 1 .28 thoughtful | V 10 59 2.1 K:worried P:sleep:rest | Ke 77 0 3.28 serious | V 0 0 1.98 K:alarm P:panic | V -3 4 1.17 K:shut P:shut | Kf -76 -4 1.31 determined
+28 Ke 36 12 2.1 thoughtful | Ke 69 -1 2.83 determined | V 11 20 .98 | V 43 -5 1.14 charge K:shout:reins P:sleep
+29 PKg 0 0 1.06 smile K:serious | V 4 8 1.63 | V 0 3 3.42 | Kf 30 1 2.03 shout | V 26 -6 .92 charge | V 0 0 3 black
+30 V 0 0 1.84 | PKg -5 -8 .87 alarm K:delighted:step | Kc 0 3 2.09 shut breathe | V -5 1 2.19
+31 V 1 2 1.37 K:excited:spread | V 0 0 1.33 | KPd -74 0 2.71 curious P:smile:present | KPu 39 0 3.42 curious P:laugh:present | V 3 -3 .63 | V 0 6 .68 | PKd 23 12 .63 talk K:worried
+32 V -4 2 1.13 K:serious | Kc 8 3 1.39 serious | V 12 -5 1.79 | Kf -21 1 4.12 alarm turn | V 4 19 .73 P:pain | LTJu -7 -28 1.22 sneer L:smirk J:smug
+33 Kc 13 -4 1.56 shout spread | Kc -65 37 2.09 alarm lean | V 12 57 .8 | Wc -13 0 1.6 alarm protest | Tf 39 -19 1.64 yell ear | TWd -64 -2 1.69 sneer W:wince | TWu -64 1 2.55 scold W:pain | Kb -70 -3 .83 worried bow | Lc -4 -21 1.49 threaten offer black
+34 V -5 24 .89 | LKu -48 3 2.38 smirk K:worried | Ll -47 -3 2.63 sneer | PKu 7 -1 3.19 surprise call K:alert | Pc 28 4 3.65 plea present black | KPd -60 22 .58 alarm reach | X 40 7 .37 jar | Lf 2 -8 .37 pensive | LTJu -12 -7 .78 smug T:smirk J:smirk
+35 LTJu -11 -9 2.67 laugh T:laugh J:laugh | X 0 1 5.13 jar | LPd -70 -10 1.53 smug pour P:wince | Kf 28 8 2.37 furious | PKd 62 3 3.32 plea restrain K:angry
+36 KPu -47 1 .71 alarm P:plea:stop | LPd -66 4 1.66 smug P:worried:bow | Kl -60 21 3.45 grimace bow | V 4 -14 2.1 K:worried:bow P:serious:bow | JLTd -35 -3 2.49 grimace L:irritated:turn T:sneer
+37 V 6 0 .64 | V 4 47 2.13 | RQKd -31 2 3.28 smile Q:smile K:surprise | PGId -48 3 3.12 surprise G:soft I:grin | KPd 12 0 6 grin bow P:grin:bow black | V 13 43 .66 | HWu -38 -3 .5 uneasy W:pain | V 0 8 .46
+38 V 0 0 .76 | PKd -30 -5 1.63 smile K:delighted:point | V 0 1 1.62 P:talk K:excited | KPu 48 2 2.71 grin P:smile | V 0 0 .41 sky | V 0 -2 1.9 | PKd 0 0 2.57 startled black K:alert
+39 V 0 0 1.86 | V 0 0 3.72 T:smug L:smirk J:sneer | PKd -35 6 1.99 uneasy K:talk | Tc 3 3 2.15 scold stop | Tl 0 -5 4.52 smug black | KPu 22 4 1.63 smile P:uneasy | LKPd -15 -3 1.91 irritated K:talk:indicate
+40 Lf 11 -9 .85 furious | LKd -62 -7 1.64 sneer K:serious | Kc 2 0 2.46 serious | V 28 -3 3.87 L:angry:point | Pc 9 -4 .83 calm phone | Lf -77 0 .3 surprise | V -22 5 .91
+41 LPd 3 2 1.81 alarm P:talk | Pf 46 2 1.71 focused phone | Le 8 3 5.13 panic sweat | V 18 31 2.48 | V -43 34 .78 L:nervous:aside | Kc -76 3 .41 wary turn | Pj 0 33 1.65 neutral step | Le 28 3 2.4 hostile
+42 Pj 44 14 .53 startled trip | V 17 -16 1.17 P:pain K:alarm | V 2 7 3.63 K:alarm P:pain | Lm 11 31 .58 smug taunt | KPu -34 0 .69 worried P:grin:shut | LKPd -42 2 .46 smug K:serious P:uneasy
+43 PKLd 31 1 1.23 uneasy black K:stunned L:sneer | Ke 12 0 3.72 stunned | Lc -32 -3 2.03 sneer taunt black
+44 V 14 -14 1.32 K:furious:pivot L:alarm | LKd 46 3 1.38 pain hit K:furious:strike
+45 V 13 27 1.63 K:furious:strike L:pain:recoil | TLJd -3 -14 1.81 surprise L:pain:fold J:alarm | JTu -60 0 4 panic T:panic
+46 V -24 -20 1.64 K:furious:spin J:pain:recoil T:pain:recoil | V 9 -3 2.93 K:furious L:pain | Kf 0 0 1.91 rage shout
+47 Lm 8 22 .76 pain fold | V 4 -11 1.07 K:furious:kick L:pain:fold | Lc 41 43 4.15 pain bow | Kc 22 -32 1.61 angry threaten black
+48 KPd -22 2 .78 furious P:shout:restrain | V -7 25 1.19 | Ll 16 -9 3.91 fear | Ke 12 2 6 stunned black | Lc -39 7 1.13 fear plea | Kf -78 9 .32 tense black | V 11 11 .86
+49 Kc 34 8 .35 tense bow black | Lf -48 14 .31 tense sweat | Kf 31 5 1.15 furious | LKPd 3 1 4.2 alarm K:serious P:serious | KPu 5 -1 2.09 wary P:angry | Pf 78 1 2.24 stern | LKc -39 -16 .87 alarm K:angry:fists | Lf -80 -3 1.74 fear sweat
+50 V 0 0 2.31 | Kf 63 0 .93 surprise | PKd 12 1 .44 serious step K:surprise | Lf 1 14 1.1 alarm phone | Pc 2 -2 4.31 stern black | V 19 -6 1.47 | V -7 16 1.11 L:fear
+51 Lc 9 19 .63 worried phone | X 6 2 .36 phone | KPLd 0 -4 .84 soft bow P:serious L:uneasy | V -9 4 2.61 | KPu 31 -1 4.61 wary P:talk | Kc 76 1 .96 startled hit | Kc -17 0 .97 stunned turn
+52 V 0 0 2.01 | V 3 0 .8 W:pain H:worried | Kf 5 0 3.74 alarm black | Wf -10 -3 3.22 rage | V 27 51 2.72
+53 V -46 7 .58 W:shout H:plea | Hf 30 7 .48 shout shut | Kc -6 7 .44 stunned | KPm -37 36 .41 alarm P:worried:reach | V 4 -1 2.39 | V -5 24 1.99
+54 PKu -50 2 .69 concerned K:pensive | Pf -76 0 .23 calm | V 0 15 .84 | V -8 18 4.12 P:talk K:serious | PKu 13 3 3.86 calm K:focused | PKu 16 5 3.9 tense K:downcast | V 0 17 1.91
+55 Pf -60 2 2.55 serious | Kf 41 7 2.43 concerned | V 14 27 1.11 | X 0 0 2.27 mirror | Kf -28 0 2.37 shock | PKd -48 0 5.03 smile K:surprise | PKd -9 -4 2.19 grin K:alert | V 8 25 .81 P:search | Pc -26 6 .72 sly turn | Kf 19 -2 .39 surprise black | V 13 18 .94
+56 V 0 33 2.63 | PKg -46 7 1.63 grin K:delighted | Df -25 -6 1.95 stern talk
+57 Kf 3 2 2.69 surprise | V -20 25 2.09 | X -15 54 2.38 letter | Df -54 3 1.97 serious | Df -56 6 2.66 soft | Kf 38 6 3.07 touched | V 32 4 2.42
+58 V 0 0 .69 K:delighted | FMKd -14 -4 1.38 talk M:worried K:smile | KFPd -72 1 2.87 call P:call | V 5 7 4.42 | Kc -34 3 .89 delighted promise | Pf 3 0 2.44 surprised | V 14 -25 1.65
+59 KPd -23 -1 2.28 alert P:call | Kj -36 38 2.67 neutral | Pf 39 -5 1.17 call | Kf -6 1 3.59 stunned black | Kc -61 11 2.28 soft nod | Pf 32 2 2.06 smile | Pf 72 0 4.96 talk | Ph 4 0 1.75 solemn point black | Kf -78 2 2.12 serious black
+60 Pc -37 -5 1.43 smile | Kc 0 0 1.45 serious
+61 V 0 -23 3.09 | V 52 1 1.39 K:delighted:wave | Pc -22 -12 .98 delighted wave
+62 Pb 0 -1 2.7 smile wave | Kf -41 0 2.98 delighted turn | V 0 0 1.46 P:smile M:soft F:soft
+63 V 0 0 2.24 black | V 0 0 3 black | V 0 0 3 black | V 0 0 2.54 black

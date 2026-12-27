@@ -8,8 +8,9 @@ import {
   defineAbility,
   effect,
   effectIsLive,
+  effectAttribute,
   hypothesis,
-  inZetsu,
+  condition,
   isConscious,
   knowledgeGrant,
   listParam,
@@ -62,7 +63,15 @@ export const kurtonVehicleTransformation = defineAbility({
     transform: {
       label: 'Se transformer',
       evidence: asserted({ kind: 'other', label: 'la capacité change son corps en véhicule' }),
-      conditions: [requiresParameter('vehicle', 'La forme du véhicule est choisie')],
+      conditions: [
+        requiresParameter('vehicle', 'La forme du véhicule est choisie'),
+        condition('passengers', 'Voiture ou bateau, cinq passagers au maximum', (ctx) => {
+          const ids = listParam(ctx, 'passengerIds')
+          if (!['boat', 'car'].includes(param(ctx, 'vehicle') ?? '')) return 'UNMET'
+          if (ids.length > PASSENGER_CAPACITY || ids.includes(ctx.actorId)) return 'UNMET'
+          return new Set(ids).size === ids.length ? 'MET' : 'UNMET'
+        }),
+      ],
       effects: [
         effect({
           kind: 'CUSTOM',
@@ -94,10 +103,21 @@ export const kurtonVehicleTransformation = defineAbility({
       }),
       conditions: [
         effectIsLive('effectId', 'Kurton est transformé'),
+        condition('fuel', 'Les passagers fournissent leur aura', (ctx) => {
+          const ids = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']?.attributes.passengerIds
+          return Array.isArray(ids) && ids.length && (numberParam(ctx, 'distance') ?? 1) > 0
+            ? 'MET'
+            : 'UNMET'
+        }),
         requiresParameter('locationId', 'Une destination est choisie'),
       ],
       effects: [
         moveEntity({ entity: (ctx) => ctx.actor ?? { id: ctx.actorId, kind: 'CHARACTER' } }),
+        (ctx) => {
+          const ids = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']?.attributes.passengerIds
+          if (!Array.isArray(ids)) return []
+          return ids.flatMap((id) => moveEntity({ entity: { id, kind: 'CHARACTER' } })(ctx))
+        },
         attributeCounter({
           increments: (ctx) => ({ fuelSpent: numberParam(ctx, 'distance') ?? 1 }),
         }),
@@ -134,6 +154,11 @@ export const kurtonVehicleTransformation = defineAbility({
  * ship, so it shares the portal component and adds nothing to it beyond a
  * manifest of what is being moved.
  */
+const relayDestination = condition('relay-destination', 'Arrivée du relais ouvert', (ctx) =>
+  param(ctx, 'locationId') && effectAttribute(ctx, 'toLocationId') === param(ctx, 'locationId')
+    ? 'MET'
+    : 'UNMET',
+)
 export const transportPortals = defineAbility({
   id: 'transport-portals',
   name: 'Transport Portals',
@@ -176,15 +201,32 @@ export const transportPortals = defineAbility({
     'ship-a-person': {
       label: 'Expédier une personne',
       evidence: hypothesis('un relais employé pour autre chose que du fret'),
+      conditions: [
+        effectIsLive('effectId', 'Un relais est ouvert'),
+        relayDestination,
+        condition('passenger', 'Le passager est une personne', (ctx) =>
+          ctx.worldState?.entities[param(ctx, 'cargoId') ?? '']?.kind === 'CHARACTER'
+            ? 'MET'
+            : 'UNMET',
+        ),
+      ],
       effects: [
-        moveEntity({ entity: (ctx) => ({ id: param(ctx, 'cargoId') ?? 'cargo', kind: 'OBJECT' }) }),
+        moveEntity({ entity: (ctx) => ({ id: param(ctx, 'cargoId')!, kind: 'CHARACTER' }) }),
       ],
     },
 
     ship: {
       label: 'Expédier des marchandises',
       evidence: asserted({ kind: 'other', label: 'la cargaison passe de relais en relais' }),
-      conditions: [effectIsLive('effectId', 'Un relais est ouvert')],
+      conditions: [
+        effectIsLive('effectId', 'Un relais est ouvert'),
+        relayDestination,
+        condition('cargo', 'Seul le fret passe par le relais', (ctx) =>
+          ctx.worldState?.entities[param(ctx, 'cargoId') ?? '']?.kind === 'OBJECT'
+            ? 'MET'
+            : 'UNMET',
+        ),
+      ],
       effects: [
         moveEntity({
           entity: (ctx) => ({ id: param(ctx, 'cargoId') ?? 'cargo', kind: 'OBJECT' }),
@@ -239,9 +281,10 @@ export const thetaAuraProjectile = defineAbility({
       label: 'Rendre l’action après le tir',
       evidence: shown({
         kind: 'chapter',
-        chapter: 391,
-        label: 'ch. 391 — trois secondes d’immobilité parfaite, puis on reprend',
+        chapter: 385,
+        label: 'ch. 385 — trois secondes d’immobilité parfaite, puis on reprend',
       }),
+      conditions: [effectIsLive()],
       effects: [setEffectState({ state: 'ENDED', attributes: { restoredAfterSeconds: 3 } })],
     },
 
@@ -251,8 +294,8 @@ export const thetaAuraProjectile = defineAbility({
       // else does — the exact shape Predator's sole-observer condition wants.
       evidence: shown({
         kind: 'chapter',
-        chapter: 391,
-        label: 'ch. 391 — elle ne rapporte pas ce qu’elle a compris',
+        chapter: 385,
+        label: 'ch. 385 — elle ne rapporte pas ce qu’elle a compris',
       }),
       effects: [
         knowledgeGrant({
@@ -272,10 +315,19 @@ export const thetaAuraProjectile = defineAbility({
       label: 'Tester l’élève',
       evidence: shown({
         kind: 'chapter',
-        chapter: 391,
-        label: 'ch. 391 — le tir d’exercice sur le prince en Zetsu',
+        chapter: 385,
+        label: 'ch. 385 — le tir d’exercice sur le prince en Zetsu',
       }),
-      conditions: [requiresTarget('Un élève est testé'), inZetsu()],
+      conditions: [
+        requiresTarget('Un élève est testé'),
+        condition('student-zetsu', 'L’élève maintient le Zetsu', (ctx) => {
+          if (ctx.targets.length !== 1 || ctx.targets[0] === ctx.actorId) return 'UNMET'
+          const mode = ctx.worldState?.entities[ctx.targets[0] ?? '']?.metadata?.auraState
+          if (mode !== undefined) return mode === 'ZETSU' ? 'MET' : 'UNMET'
+          const declared = ctx.parameters?.targetInZetsu
+          return declared === undefined ? 'UNKNOWN' : declared === true ? 'MET' : 'UNMET'
+        }),
+      ],
       effects: [
         auraModifier({ mode: 'PROJECTILE', strength: 'weak', purpose: 'zetsu-exercise' }),
         constraint({ rules: ['L’exercice se déroule en Zetsu.'] }),

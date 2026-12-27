@@ -1,14 +1,18 @@
 import {
   attributeCounter,
-  belowCapacity,
+  condition,
+  effectAttribute,
+  declaredFlag,
+  listParam,
+  param,
+  bodyState,
+  bodyStateOf,
   buildManifest,
   canUseNen,
-  curse,
   defineAbility,
   effect,
   effectIsLive,
   isConscious,
-  masked,
   numberParam,
   person,
   requiresTarget,
@@ -26,13 +30,37 @@ const SECONDS_WITH_ALL_SNAKES = 11
 const CANDIDATE_POOL = 10
 
 /**
- * Silent Majority — an unidentified Heil-Ly member
+ * Silent Majority — unidentified caster
  *
  * The owner is genuinely unknown in canon, and the module says so rather than
  * inventing one: the ability sheet reads "utilisateur non identifié" until the
  * manga decides. What the engine can already do is narrow the suspects — cross
  * presences with attacks and the deduction falls out of the world state.
  */
+const puppet = effectIsLive('effectId', 'Le pantin est invoqué')
+const victim = [
+  puppet,
+  declaredFlag('inRange', true, 'La victime reste à portée'),
+  condition('victim', 'Une autre personne du groupe est visée', (ctx) => {
+    const ids = effectAttribute(ctx, 'candidateIds')
+    if (!Array.isArray(ids) || ctx.targets.length !== 1 || !ids.includes(ctx.targets[0]))
+      return 'UNMET'
+    if (effectAttribute(ctx, 'hostId') === ctx.targets[0] || effectAttribute(ctx, 'victimId'))
+      return 'UNMET'
+    return ctx.targets[0] === ctx.actorId ? 'UNMET' : 'MET'
+  }),
+]
+const drain = (count?: number) =>
+  attributeCounter({
+    attributes: (ctx) => {
+      const snakes = count ?? numberParam(ctx, 'snakes')!
+      return {
+        victimId: ctx.targets[0],
+        activeSnakes: snakes,
+        drainSecondsRemaining: SECONDS_PER_SNAKE / snakes,
+      }
+    },
+  })
 export const silentMajority = defineAbility({
   id: 'silent-majority',
   name: 'Silent Majority',
@@ -68,37 +96,59 @@ export const silentMajority = defineAbility({
   actions: {
     summon: {
       label: 'Invoquer le pantin',
+      gyo: 'Le lien de Nen est masqué. Le lanceur et la personne possédée voient le pantin.',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — le pantin que seul son utilisateur voit',
+        chapter: 370,
+        label: 'ch. 370 — le pantin visible de l’hôte et du lanceur',
       }),
-      gyo: 'le pantin lui-même — les serpents, eux, sont visibles de tous',
+      conditions: [
+        requiresTarget('Un hôte est possédé'),
+        condition('field', 'Dix personnes distinctes à portée', (ctx) => {
+          const ids = listParam(ctx, 'candidateIds')
+          if (
+            ctx.targets.length !== 1 ||
+            ctx.targets[0] === ctx.actorId ||
+            !ids.includes(ctx.targets[0]!)
+          )
+            return 'UNMET'
+          return ids.length === CANDIDATE_POOL &&
+            new Set(ids).size === CANDIDATE_POOL &&
+            ids.every((id) => ctx.worldState?.entities[id]?.kind === 'CHARACTER')
+            ? 'MET'
+            : 'UNMET'
+        }),
+      ],
       effects: [
         spawnNenEntity({
-          id: (ctx) => `silent-majority-puppet-${ctx.actorId}`,
+          id: (ctx) => `silent-majority-puppet-${ctx.actorId}-${ctx.eventId}`,
           kind: 'NEN_ENTITY',
           label: 'Pantin de Silent Majority',
-          metadata: { visibleTo: 'owner-only', snakes: SNAKE_COUNT },
-        }),
-        // Visible to its user alone — the snakes, however, are not masked.
-        masked(
-          effect({
-            kind: 'CUSTOM',
-            discriminator: 'puppet',
-            attributes: {
-              snakeCount: SNAKE_COUNT,
-              secondsPerSnake: SECONDS_PER_SNAKE,
-              secondsWithAllSnakes: SECONDS_WITH_ALL_SNAKES,
-              rules: [
-                'La victime est choisie parmi dix personnes à portée.',
-                'Quatre serpents, 44 s par serpent, 11 s à quatre.',
-                'Les serpents disparaissent hors de portée du Nen.',
-                'Une désactivation prématurée retourne la malédiction sur l’utilisateur.',
-              ],
-            },
+          metadata: (ctx) => ({
+            masked: true,
+            awareObserverIds: [ctx.actorId, ctx.targets[0]],
+            snakes: SNAKE_COUNT,
           }),
-        ),
+        }),
+        effect({
+          kind: 'CUSTOM',
+          discriminator: 'puppet',
+          attributes: (ctx) => ({
+            masked: true,
+            awareObserverIds: [ctx.actorId, ctx.targets[0]],
+            hostId: ctx.targets[0],
+            candidateIds: listParam(ctx, 'candidateIds'),
+            snakeCount: SNAKE_COUNT,
+            secondsPerSnake: SECONDS_PER_SNAKE,
+            secondsWithAllSnakes: SECONDS_WITH_ALL_SNAKES,
+            rules: [
+              'La victime est choisie parmi dix personnes à portée.',
+              'Quatre serpents, 44 s par serpent, 11 s à quatre.',
+              'Les serpents disparaissent hors de portée du Nen.',
+              'Une désactivation prématurée retourne la malédiction sur l’utilisateur.',
+            ],
+          }),
+        }),
       ],
     },
 
@@ -106,30 +156,17 @@ export const silentMajority = defineAbility({
       label: 'Lancer les serpents',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — les serpents lâchés sur la victime désignée',
+        chapter: 370,
+        label: 'ch. 370 — les serpents lâchés sur la victime désignée',
       }),
       conditions: [
-        requiresTarget('Une victime est désignée'),
-        belowCapacity(
-          'candidateIndex',
-          CANDIDATE_POOL,
-          `La victime fait partie des ${CANDIDATE_POOL} personnes à portée`,
-        ),
-        effectIsLive('effectId', 'Le pantin est invoqué'),
-      ],
-      effects: [
-        attributeCounter({
-          attributes: (ctx) => {
-            const snakes = numberParam(ctx, 'snakes') ?? 1
-            return {
-              activeSnakes: snakes,
-              drainSecondsRemaining:
-                snakes >= SNAKE_COUNT ? SECONDS_WITH_ALL_SNAKES : SECONDS_PER_SNAKE / snakes,
-            }
-          },
+        ...victim,
+        condition('count', 'De un à quatre serpents', (ctx) => {
+          const n = numberParam(ctx, 'snakes') ?? 0
+          return Number.isInteger(n) && n >= 1 && n <= SNAKE_COUNT ? 'MET' : 'UNMET'
         }),
       ],
+      effects: [drain()],
       cost: {
         label: 'Durée du drain',
         amount: SECONDS_PER_SNAKE,
@@ -141,17 +178,18 @@ export const silentMajority = defineAbility({
       label: 'Désactiver prématurément',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — la malédiction se retourne sur qui l’interrompt',
+        chapter: 370,
+        label: 'ch. 370 — la malédiction se retourne sur qui l’interrompt',
       }),
       conditions: [effectIsLive('effectId', 'Le pantin est invoqué')],
       effects: [
         setEffectState({ state: 'ENDED', attributes: { abortedEarly: true } }),
         // The curse comes home.
-        curse({
-          active: true,
-          trigger: 'premature-deactivation',
-          rules: ['La malédiction se retourne contre l’utilisateur.'],
+        effect({
+          kind: 'CURSE',
+          discriminator: 'rebound',
+          targets: (ctx) => [{ id: ctx.actorId, kind: 'CHARACTER' }],
+          attributes: { trigger: 'premature-deactivation' },
         }),
       ],
       hint: 'Retourne la malédiction contre l’utilisateur',
@@ -163,14 +201,33 @@ export const silentMajority = defineAbility({
       // spent faster.
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — onze secondes à quatre serpents',
+        chapter: 370,
+        label: 'ch. 370 — onze secondes à quatre serpents',
       }),
-      conditions: [effectIsLive('effectId', 'Le pantin est invoqué')],
-      effects: [
-        attributeCounter({
-          attributes: { activeSnakes: SNAKE_COUNT, drainSecondsRemaining: SECONDS_WITH_ALL_SNAKES },
+      conditions: victim,
+      effects: [drain(SNAKE_COUNT)],
+    },
+    'finish-drain': {
+      label: 'Achever le drainage',
+      evidence: shown({ kind: 'chapter', chapter: 370, label: 'ch. 370 — le drainage simultané' }),
+      conditions: [
+        puppet,
+        declaredFlag('inRange', true, 'La victime est restée à portée'),
+        condition('duration', 'Drainage complet sur le corps de la victime', (ctx) => {
+          const victimId = effectAttribute(ctx, 'victimId')
+          const body = ctx.worldState?.entities[param(ctx, 'bodyId') ?? '']
+          const seconds = effectAttribute(ctx, 'drainSecondsRemaining')
+          if (!victimId || body?.kind !== 'BODY' || body.originalCharacterId !== victimId)
+            return 'UNMET'
+          if (!['ALIVE', 'INJURED'].includes(bodyStateOf(ctx, body.id) ?? '')) return 'UNMET'
+          return typeof seconds === 'number' && (numberParam(ctx, 'secondsElapsed') ?? 0) >= seconds
+            ? 'MET'
+            : 'UNMET'
         }),
+      ],
+      effects: [
+        bodyState({ bodyId: (ctx) => param(ctx, 'bodyId'), state: 'DEAD' }),
+        setEffectState({ state: 'ENDED' }),
       ],
     },
 
@@ -184,8 +241,8 @@ export const silentMajority = defineAbility({
       refusal: 'Hors de portée, les serpents disparaissent',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — la règle énoncée avec la capacité',
+        chapter: 370,
+        label: 'ch. 370 — la règle énoncée avec la capacité',
       }),
     },
   },

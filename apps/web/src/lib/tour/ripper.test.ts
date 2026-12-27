@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { RIPPER_ANT_TURNS, ripperIsCharged, ripperReach, ripperShatters } from './ripper'
 
-describe('the one figure ch. 92 gives', () => {
+describe('the one figure ch. 226 gives', () => {
   it('carries fifteen, which is what the blow that killed an ant was wound to', () => {
     expect(RIPPER_ANT_TURNS).toBe(15)
   })

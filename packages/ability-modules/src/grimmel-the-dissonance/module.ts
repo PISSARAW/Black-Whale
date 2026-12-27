@@ -1,4 +1,6 @@
 import {
+  condition,
+  declaredFlag,
   attributeCounter,
   auraModifier,
   buildManifest,
@@ -36,6 +38,20 @@ const COHORT_ID = 'halkenburg-fin-bearers'
  *   - the displaced consciousness sleeps until its body sleeps or dies;
  *   - Halkenburg risks his own life at every shot.
  */
+const united = condition('united', 'Une cohorte marquée partage la volonté du tireur', (ctx) =>
+  Object.values(ctx.worldState?.effects ?? {}).some(
+    (e) =>
+      e.abilityId === ctx.abilityId &&
+      e.source.id === ctx.actorId &&
+      e.state === 'ACTIVE' &&
+      e.attributes.requiresSharedWill &&
+      Array.isArray(e.attributes.memberIds) &&
+      e.attributes.memberIds.length,
+  )
+    ? 'MET'
+    : 'UNMET',
+)
+
 export const grimmelTheDissonance = defineAbility({
   id: 'grimmel-the-dissonance',
   name: 'The Boy Who Shoots the Arrow: Grimmel the Dissonance',
@@ -72,9 +88,15 @@ export const grimmelTheDissonance = defineAbility({
       label: 'Rassembler les porteurs d’ailerons',
       evidence: shown({
         kind: 'chapter',
-        chapter: 400,
-        label: 'ch. 400 — les porteurs qui partagent sa volonté',
+        chapter: 382,
+        label: 'ch. 382 — les porteurs qui partagent sa volonté',
       }),
+      conditions: [
+        declaredFlag('sharedWill', true, 'Volonté commune'),
+        condition('marked-bearers', 'Des porteurs sont réunis', (ctx) =>
+          listParam(ctx, 'memberIds').some((id) => id !== ctx.actorId) ? 'MET' : 'UNMET',
+        ),
+      ],
       effects: [
         spawnNenEntity({
           id: COHORT_ID,
@@ -101,8 +123,8 @@ export const grimmelTheDissonance = defineAbility({
       label: 'Marquer un porteur',
       evidence: shown({
         kind: 'chapter',
-        chapter: 400,
-        label: 'ch. 400 — l’aileron marque celui qui adhère',
+        chapter: 382,
+        label: 'ch. 382 — l’aileron marque celui qui adhère',
       }),
       conditions: [
         requiresTarget('Un porteur est marqué'),
@@ -124,6 +146,10 @@ export const grimmelTheDissonance = defineAbility({
       }),
       conditions: [
         requiresTarget('Une cible est visée'),
+        united,
+        declaredFlag('sharedWill', true, 'La volonté commune est maintenue'),
+        requiresParameter('fromBodyId', 'Corps de la cible'),
+        requiresParameter('toBodyId', 'Corps du porteur'),
         requiresParameter('consciousnessId', 'La conscience de la cible est identifiée'),
         requiresParameter(
           'otherConsciousnessId',
@@ -170,7 +196,11 @@ export const grimmelTheDissonance = defineAbility({
         chapter: 411,
         label: 'ch. 411 — la flèche transperce ce qui la sépare de la cible',
       }),
-      conditions: [requiresTarget('Une cible est visée')],
+      conditions: [
+        united,
+        declaredFlag('sharedWill', true, 'Volonté commune'),
+        requiresTarget('Une cible est visée'),
+      ],
       effects: [auraModifier({ arrow: 'pierces-everything', trajectory: 'through-matter' })],
       cost: { label: 'Halkenburg risque sa vie à chaque tir', unit: 'vie' },
     },

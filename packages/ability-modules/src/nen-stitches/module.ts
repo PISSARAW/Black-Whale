@@ -1,4 +1,5 @@
 import {
+  effectIsLive,
   asserted,
   bodyState,
   buildManifest,
@@ -105,8 +106,8 @@ export const nenStitches = defineAbility({
       label: 'Recoudre',
       evidence: shown({
         kind: 'chapter',
-        chapter: 71,
-        label: 'ch. 71 — les bras d’Hisoka recousus',
+        chapter: 55,
+        label: 'ch. 55 — les bras d’Hisoka recousus',
       }),
       conditions: [requiresTarget('Un blessé est recousu')],
       effects: [bodyState({ state: 'ALIVE' })],
@@ -136,6 +137,7 @@ export const nenStitches = defineAbility({
     cut: {
       label: 'Couper le fil',
       evidence: asserted({ kind: 'other', label: 'ce que le fil tient, il le lâche' }),
+      conditions: [effectIsLive()],
       effects: [setEffectState({ state: 'ENDED' })],
     },
   },

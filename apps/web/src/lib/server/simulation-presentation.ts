@@ -16,6 +16,7 @@ import { parseNenActionRequest, type AbilityActionPlan } from '@black-whale/nen-
 type BranchSnapshot = WorldState
 
 export interface SimulationSelection {
+  parameters?: Record<string, unknown>
   abilityId: string
   actionId: string | null
   actorId: string
@@ -62,6 +63,7 @@ async function planFor(
         actorId: selection.actorId,
         interaction: selection.actionId,
         actionId: selection.actionId,
+        parameters: selection.parameters,
         targets: selection.targetId ? [selection.targetId] : [],
         eventId: snapshot.cursor.eventId,
       }),
@@ -107,11 +109,37 @@ export async function visibleSimulationActions(
   )
 }
 
+export function visibleScenarioFacts(
+  snapshot: BranchSnapshot,
+  visibility: SimulationVisibility | null,
+  parameters: Record<string, unknown>,
+) {
+  return Object.entries(parameters).every(([key, value]) => {
+    if (key === 'targetAbilityId')
+      return typeof value === 'string' && canUseSimulationAbility(visibility, value)
+    // Little Eye creates little-eye-<animalId>. The host name is local to the
+    // scenario, not a reference to an existing character or location.
+    if (key === 'animalId')
+      return typeof value === 'string' && /^[\p{L}\p{N}_-]{1,64}$/u.test(value)
+    if (!visibility) return true
+    if (/effectId$/i.test(key))
+      return typeof value === 'string' && Object.hasOwn(snapshot.effects, value)
+    if (!/Ids?$/.test(key)) return true
+    const refs = Array.isArray(value) ? value : [value]
+    return refs.every(
+      (id) =>
+        typeof id === 'string' &&
+        (canUseSimulationEntity(snapshot, visibility, id) || visibility.locationIds.has(id)),
+    )
+  })
+}
+
 export async function simulationPlan(
   snapshot: BranchSnapshot,
   selection: SimulationSelection,
   visibility: SimulationVisibility | null,
 ): Promise<AbilityActionPlan | null> {
+  if (!visibleScenarioFacts(snapshot, visibility, selection.parameters ?? {})) return null
   const plan = await planFor(snapshot, selection)
   if (!plan) return null
   return {

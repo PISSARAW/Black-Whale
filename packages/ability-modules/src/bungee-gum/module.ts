@@ -1,4 +1,6 @@
 import {
+  condition,
+  effectIsLive,
   buildManifest,
   canUseNen,
   defineAbility,
@@ -80,8 +82,8 @@ export const bungeeGum = defineAbility({
       label: 'Attacher',
       evidence: shown({
         kind: 'chapter',
-        chapter: 39,
-        label: 'ch. 39 — le filament attaché à distance',
+        chapter: 55,
+        label: 'ch. 55 — le filament attaché à distance',
       }),
       conditions: [requiresTarget('Un point d’ancrage est visé')],
       effects: [elasticConnection()],
@@ -91,8 +93,8 @@ export const bungeeGum = defineAbility({
       label: 'Poser un piège (In)',
       evidence: shown({
         kind: 'chapter',
-        chapter: 359,
-        label: 'ch. 359 — le piège posé et attendu',
+        chapter: 353,
+        label: 'ch. 353 — le piège posé et attendu',
       }),
       gyo: 'le filament tendu en travers du passage, et son point d’ancrage',
       conditions: [requiresTarget('Une surface est visée')],
@@ -105,11 +107,11 @@ export const bungeeGum = defineAbility({
       label: 'Détacher le filament',
       evidence: shown({
         kind: 'chapter',
-        chapter: 39,
-        label: 'ch. 39 — le filament séparé du corps rompt au-delà de dix mètres',
+        chapter: 55,
+        label: 'ch. 55 — le filament séparé du corps rompt au-delà de dix mètres',
       }),
       // Separated from his body, the filament breaks past ten metres.
-      conditions: [maxDistance(10)],
+      conditions: [maxDistance(10), effectIsLive('effectId', 'Un filament est attaché')],
       effects: [
         setEffectState({
           state: 'ACTIVE',
@@ -120,6 +122,11 @@ export const bungeeGum = defineAbility({
 
     'program-post-mortem': {
       label: 'Programmer post-mortem',
+      conditions: [
+        condition('organ', 'Massage du cœur ou des poumons', (ctx) =>
+          ['heart', 'lungs'].includes(param(ctx, 'organ') ?? 'heart') ? 'MET' : 'UNMET',
+        ),
+      ],
       evidence: shown({
         kind: 'chapter',
         chapter: 357,
@@ -154,8 +161,8 @@ export const bungeeGum = defineAbility({
       label: 'Renvoi',
       evidence: shown({
         kind: 'chapter',
-        chapter: 176,
-        label: 'ch. 176 — les cartes et les projectiles renvoyés',
+        chapter: 353,
+        label: 'ch. 353 — les cartes et les projectiles renvoyés',
       }),
       conditions: [requiresTarget('Un projectile ou attaque physique est visé')],
       effects: [elasticConnection()],
@@ -166,8 +173,8 @@ export const bungeeGum = defineAbility({
       label: 'Propulsion',
       evidence: shown({
         kind: 'chapter',
-        chapter: 39,
-        label: 'ch. 39 — Hisoka se tire vers son ancrage',
+        chapter: 55,
+        label: 'ch. 55 — Hisoka se tire vers son ancrage',
       }),
       conditions: [requiresTarget('Un point d’ancrage solide')],
       effects: [elasticConnection()],
@@ -210,6 +217,7 @@ export const bungeeGum = defineAbility({
     release: {
       label: 'Relâcher',
       evidence: asserted({ kind: 'other', label: 'ce qui est attaché se détache à volonté' }),
+      conditions: [effectIsLive('effectId', 'Le filament existe')],
       effects: [setEffectState({ state: 'ENDED' })],
     },
   },

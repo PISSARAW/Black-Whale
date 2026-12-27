@@ -91,10 +91,8 @@ export const hatsuStatusFr: HatsuStatusMessages = {
   },
 
   blast: {
-    fired: (a0: number, a1: string) =>
-      a0
-        ? `Le souffle de la paume a arraché ${a0} protection${a0 > 1 ? 's' : ''} à ${a1} d’un bout à l’autre de la page, sans le toucher`
-        : `${a1} n’avait aucune protection · le souffle est passé au travers sans rien faire`,
+    fired: (_count: number, label: string) =>
+      `Paume gauche dirigée vers ${label}. Résultat inconnu.`,
   },
 
   surveillance: {
@@ -129,10 +127,10 @@ export const hatsuStatusFr: HatsuStatusMessages = {
   },
 
   restoration: {
-    restored: (a0: number, a1: string) =>
-      a0
-        ? `${a1} reposé · ${a0} chose${a0 > 1 ? 's' : ''} qu’il ne pouvait plus faire ${a0 > 1 ? 'sont revenues' : 'est revenue'}, et la carte est à son état de repos`
-        : `${a1} n’était pas fatigué · le soin a tout de même ramené la carte à son état de repos`,
+    restored: (done: number, label: string) =>
+      done
+        ? `Soin de ${label} terminé. Repos simulé de huit heures.`
+        : `Cookie commence le massage de ${label}. Trente minutes simulées en trois secondes.`,
   },
 
   transformation: {
@@ -251,7 +249,7 @@ export const hatsuStatusFr: HatsuStatusMessages = {
     sameArea: () =>
       'Le cadran ne prendra pas un autre appel depuis cette zone · déplacez-vous d’abord',
     noCalls: () => 'Plus d’appels aujourd’hui · le combiné avait son quota et il est épuisé',
-    guideTitle: (a0: number) => `Love Dial 6700 · appel ${a0}/6`,
+    guideTitle: (a0: number) => `Love Dial 6700 · appel ${a0}/4`,
     reading: (a0: string, a1: string, a2: number) =>
       `${a0} composé · le partenaire idéal est ${a1} (${a2} %) · c’est tout ce que le combiné dira`,
   },
@@ -280,10 +278,8 @@ export const hatsuStatusFr: HatsuStatusMessages = {
 
   puppet: {
     needsControl: () => 'Black Voice a besoin d’un bouton ou d’un lien pour son antenne',
-    bothPlanted: () =>
-      'Les deux antennes sont posées · l’une répond au téléphone et l’autre est là pour être regardée',
-    planted: (a0: string) =>
-      `${a0} a une antenne plantée dedans · posez la seconde avant de donner le moindre ordre`,
+    bothPlanted: () => 'Les deux antennes sont utilisées. Sélectionnez une cible marquée.',
+    planted: (label: string) => `Antenne posée sur ${label}. Cliquez à nouveau pour commander.`,
     ordered: (a0: string, a1: string | null) =>
       `L’ordre est parti dans ${a0}${a1 ? `, et pas dans ${a1}` : ''}`,
   },
@@ -384,10 +380,8 @@ export const hatsuStatusFr: HatsuStatusMessages = {
       `Rotation ${a0} · ×${a0} dans le poing · frappez autre chose pour le lâcher`,
     tooFew: (a0: number, a1: string) =>
       `×${a0} dans ${a1} et il tient toujours debout · pas assez de tours, et le bras est vide à présent`,
-    landed: (a0: boolean, a1: number, a2: string, a3: number) =>
-      a0
-        ? `×${a1} dépassait de loin ce qu’il fallait pour ${a2} · ${a3} passant${a3 === 1 ? '' : 's'} y est passé avec lui`
-        : `×${a1} · ${a2} détruit, et rien d’autre`,
+    landed: (_a: boolean, power: number, label: string, _b: number) =>
+      `Impact sur ${label} après ${power} rotation(s).`,
   },
 
   predator: {
@@ -573,7 +567,7 @@ export const hatsuStatusFr: HatsuStatusMessages = {
     awakened: (a0: string) =>
       `${a0} a gardé la même pièce assez longtemps pour en être éveillé · ce qui dormait en lui est ouvert`,
     kept: (a0: string, a1: number) =>
-      `${a0} a gardé la pièce dix jours de plus · valeur ${a1}, et elle continue de grimper tant que personne ne la déplace`,
+      `${a0} garde la pièce · valeur observée après dix jours, ${a1}`,
     transferred: (a0: unknown, a1: string, a2: string) =>
       a0
         ? `La pièce a été donnée à ${a2} · son revers a changé, sa valeur est retombée à 1, et ${a1} n’en a rien gardé`

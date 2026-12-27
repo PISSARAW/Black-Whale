@@ -78,9 +78,11 @@ function continueCast(state: IslandNen, position: Point) {
 function stepCast(cast: NenCast | undefined, seconds: number) {
   if (!cast) return { recovery: 0 }
   const remaining = Math.max(0, cast.hatsu.duration - cast.elapsed)
+  const complete = remaining <= seconds + 1e-9
   return {
-    recovery: cast.hatsu.kind === 'rest' ? 13 * Math.min(seconds, remaining) : 0,
-    next: remaining > seconds ? { ...cast, elapsed: cast.elapsed + seconds } : undefined,
+    recovery:
+      cast.hatsu.kind === 'rest' && complete && remaining > 0 ? 13 * cast.hatsu.duration : 0,
+    next: complete ? undefined : { ...cast, elapsed: cast.elapsed + seconds },
   }
 }
 
@@ -89,7 +91,8 @@ export function advanceIslandNen(
   step: { seconds: number; position: Point; held: ReadonlySet<NenControl> },
 ) {
   const { seconds, position, held } = step
-  const { recovery, next } = stepCast(continueCast(state, position), seconds)
+  const current = held.has('zetsu') || state.exhausted ? undefined : continueCast(state, position)
+  const { recovery, next } = stepCast(current, seconds)
   const aura = Math.max(
     0,
     Math.min(100, state.aura + auraFlow(state.technique) * seconds + recovery),

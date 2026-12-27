@@ -1,3 +1,5 @@
+import { needsWitness, currentAcquisition } from './hatsuTargets'
+import { planHatsuCast } from '../nen/cast'
 import type { InfiltrationState, Witness } from './state'
 import { createTrace } from './traces'
 import { deployScout, moveScout, type ScoutMove } from './hatsuSpatial'
@@ -31,6 +33,7 @@ export function selectHatsu(state: InfiltrationState, id: InfiltrationHatsuId) {
     social: {
       ...state.social,
       borrowed: undefined,
+      acquisition: undefined,
       borrowSelection: undefined,
       filament: undefined,
     },
@@ -128,20 +131,8 @@ function castAbility(state: InfiltrationState, ability: InfiltrationHatsu): Infi
       ],
     }
   }
-  const activeSpaceId = state.hatsu.targetSpaceId ?? state.player.spaceId ?? state.extractionSpaceId
-  const nearest =
-    state.witnesses.find((witness) => witness.id === state.hatsu.targetWitnessId) ??
-    [...state.witnesses].sort(
-      (a, b) =>
-        Math.hypot(
-          a.position[0] - state.player.position[0],
-          a.position[1] - state.player.position[1],
-        ) -
-        Math.hypot(
-          b.position[0] - state.player.position[0],
-          b.position[1] - state.player.position[1],
-        ),
-    )[0]
+  const activeSpaceId = state.player.spaceId ?? state.extractionSpaceId
+  const nearest = targetedWitness(state)
   if (ability.id === 'secret-window')
     return {
       ...state,
@@ -156,7 +147,12 @@ function castAbility(state: InfiltrationState, ability: InfiltrationHatsu): Infi
       social: { ...state.social, surveillanceOrigin: state.player.position },
       hatsu: {
         ...hatsu,
-        effect: { kind: 'paper-network', spaceId: activeSpaceId, expiresAt: state.clock + 180 },
+        effect: {
+          kind: 'paper-network',
+          witnessId: nearest?.id,
+          spaceId: nearest?.spaceId ?? activeSpaceId,
+          expiresAt: state.clock + 180,
+        },
       },
       traces: [
         ...state.traces,
@@ -336,7 +332,7 @@ function isBorrowableHatsu(ability: InfiltrationHatsu): ability is BorrowableHat
 export function borrowableHatsu(state: InfiltrationState): BorrowableHatsu[] {
   const witness = targetedWitness(state)
   return witness?.usesEn && isNear(state, witness)
-    ? INFILTRATION_HATSU.filter(isBorrowableHatsu)
+    ? INFILTRATION_HATSU.filter(isBorrowableHatsu).filter((a) => a.id === 'secret-window')
     : []
 }
 
@@ -345,14 +341,27 @@ function acquireHatsu(state: InfiltrationState, equipped: InfiltrationHatsu): In
   const abilityId = state.social?.borrowSelection
   if (!witness || !abilityId || !borrowableHatsu(state).some((ability) => ability.id === abilityId))
     return state
+  const progress = currentAcquisition(state)
+  const stage = progress?.stage ?? 0
+  const started = progress?.started ?? state.clock
+  const book = equipped.id === 'skill-hunter'
+  if (stage < (book ? 3 : 2))
+    return {
+      ...state,
+      social: {
+        ...state.social,
+        acquisition: { stage: stage + 1, started, witnessId: witness.id, abilityId },
+      },
+    }
   return {
     ...state,
     social: {
       ...state.social,
+      acquisition: undefined,
       borrowed: {
         abilityId,
         witnessId: witness.id,
-        remainingUses: equipped.id === 'skill-hunter' ? 2 : 1,
+        remainingUses: book ? Number.MAX_SAFE_INTEGER : 1,
       },
     },
     hatsu: {
@@ -421,7 +430,6 @@ export function planHatsu(state: InfiltrationState): HatsuPlan {
   const equipped = INFILTRATION_HATSU.find((entry) => entry.id === state.hatsu.id)!
   const borrowed = equipped.role === 'theft' ? state.social?.borrowed : undefined
   const ability = INFILTRATION_HATSU.find((entry) => entry.id === borrowed?.abilityId) ?? equipped
-  const needsWitness = ['secret-window', 'bloody-mary', 'body-and-soul'].includes(ability.id)
   const target = targetedWitness(state)
   const conditions: HatsuPlan['conditions'] = [
     { id: 'ten', met: state.player.nen === 'ten' },
@@ -434,14 +442,17 @@ export function planHatsu(state: InfiltrationState): HatsuPlan {
       met:
         ability.id === 'dowsing-chain'
           ? state.player.spaceId === state.objectiveSpaceId
-          : !needsWitness || (!!target && isNear(state, target)),
+          : !needsWitness(ability.id) || (!!target && isNear(state, target)),
     },
   ]
   if (ability.role === 'theft')
     conditions.push({
       id: 'borrowable',
-      met: borrowableHatsu(state).some((entry) => entry.id === state.social?.borrowSelection),
+      met:
+        (equipped.id !== 'skill-hunter' || !!target?.social) &&
+        borrowableHatsu(state).some((entry) => entry.id === state.social?.borrowSelection),
     })
+  if (ability.role === 'scout') conditions.push({ id: 'target', met: !!state.player.spaceId })
   if (ability.id === 'bungee-gum')
     conditions.push({
       id: 'anchor',
@@ -453,7 +464,14 @@ export function planHatsu(state: InfiltrationState): HatsuPlan {
       : ability.role === 'forge'
         ? ['perception-mask']
         : ['perception-mask', 'aura-trace']
-  return { available: conditions.every((condition) => condition.met), conditions, projected }
+  const plan = planHatsuCast(ability.id, {
+    mode: state.player.nen,
+    conscious: state.outcome === 'playing',
+    cost: ability.cost,
+    aura: state.hatsu.aura,
+    conditions,
+  })
+  return { available: plan.allowed, conditions, projected }
 }
 
 export function activeDisguise(state: InfiltrationState): boolean {

@@ -1,0 +1,25 @@
+001|Nobunaga|Je connaissais cette colère.
+004|Sharl|Hé, regardez ce qu’on a trouvé !
+005|Franklin|Pourvu que ce soit un dessin animé. Même sans les mots, on comprendra.
+006B|Sharl|La dernière fois…
+006B|Sharl|On a trouvé vingt cassettes. Toutes pour apprendre une langue que personne ne parle ici.
+008|Kuroro|Machi nous a vus fouiller ici.
+009B|Uvô|Encore sur mon territoire ?
+009B|Uvô|Rendez-moi ça. Une mort chacun.
+011|Uvô|Si vous fuyez, je vous tue dix fois !
+012B|Sharl|Quel idiot !
+014|Uvô|Encore neuf !
+015|Uvô|Vous êtes tous fichus !
+017|Franklin|Bouge pas.
+018|Franklin|Kuroro, va voir ce qu’il y a sur la bande. Moi, je reste.
+022|Uvô|C’est mon coin, ici.
+023|Franklin|Ce qui a été jeté, c’est à celui qui le trouve.
+026|Uvô|Arrête-toi, Kuroro !
+027|Franklin|Continue !
+033|Phinks|Hé, Kuroro ! C’est quoi, ça ?
+034|Kuroro|Une cassette qu’on a déterrée.
+035A|Phinks|Prête-la-moi.
+035B|Kuroro|Tu me la rends quand ?
+037|Phinks|Dis rien à Uvô.
+037|Phinks|Dans cent ans !
+043|Kuroro|Leçon vingt.

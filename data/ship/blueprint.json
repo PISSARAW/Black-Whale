@@ -699,14 +699,14 @@
       "elevation": 96,
       "ceiling": 4,
       "provenance": "plan",
-      "source": "Ch. 400, pp. 194-199 \u2014 room 1010 is signed as the Justice Bureau interrogation room: a formal office lined with full-height bookcases, with a work desk, visitor chairs and a guarded corridor outside; the five-storey arrangement remains schematic.",
+      "source": "Ch. 400, pp. 194-199 \u2014 the Justice Bureau interrogation room: a formal office lined with full-height bookcases, with a work desk, visitor chairs and a guarded corridor outside; the five-storey arrangement remains schematic.",
       "hull": [
         [-22, -13.75],
         [22, -13.75],
         [22, 13.75],
         [-22, 13.75]
       ],
-      "sourceFr": "Chap. 400, p. 194-199 \u2014 la porte 1010 est d\u00e9sign\u00e9e comme salle d'interrogatoire du bureau judiciaire : un bureau formel bord\u00e9 de biblioth\u00e8ques toute hauteur, avec table de travail, si\u00e8ges visiteurs et couloir gard\u00e9 \u00e0 l'ext\u00e9rieur ; l'organisation sur cinq \u00e9tages reste sch\u00e9matique.",
+      "sourceFr": "Chap. 400, p. 194-199 \u2014 salle d'interrogatoire du Bureau judiciaire : un bureau formel bord\u00e9 de biblioth\u00e8ques toute hauteur, avec table de travail, si\u00e8ges visiteurs et couloir gard\u00e9 \u00e0 l'ext\u00e9rieur ; l'organisation sur cinq \u00e9tages reste sch\u00e9matique.",
       "parentTierId": null
     },
     {
@@ -6592,7 +6592,7 @@
       "nameFr": "Bureau du vice-ministre",
       "category": "administrative",
       "provenance": "panel",
-      "source": "Ch. 400, pp. 194-199 and 206 \u2014 the signed room 1010 judicial office/interrogation room, with a formal desk, visitor seating and full-height bookcases across the rear and side walls.",
+      "source": "Ch. 400, pp. 194-199 and 206 \u2014 the judicial office/interrogation room, with a formal desk, visitor seating and full-height bookcases across the rear and side walls.",
       "ceiling": 4,
       "envelope": null,
       "footprint": [
@@ -6601,7 +6601,7 @@
         [5.75, -3],
         [-6.75, -3]
       ],
-      "sourceFr": "Chap. 400, p. 194-199 et 206 \u2014 le bureau judiciaire / salle d'interrogatoire 1010, signal\u00e9 sur la porte, avec bureau formel, si\u00e8ges visiteurs et biblioth\u00e8ques toute hauteur sur les murs du fond et lat\u00e9raux."
+      "sourceFr": "Chap. 400, p. 194-199 et 206 \u2014 la salle d'interrogatoire du Bureau judiciaire, avec bureau formel, si\u00e8ges visiteurs et biblioth\u00e8ques toute hauteur sur les murs du fond et lat\u00e9raux."
     },
     {
       "id": "tier-2-ministry-of-justice-interrogation",
@@ -22285,8 +22285,8 @@
       "height": 0.75,
       "sides": null,
       "provenance": "panel",
-      "source": "Ch. 400, pp. 194-199 and 206 \u2014 the desk used for the judicial questioning inside signed room 1010.",
-      "sourceFr": "Chap. 400, p. 194-199 et 206 \u2014 le bureau utilis\u00e9 pour l'interrogatoire judiciaire dans la pi\u00e8ce 1010 signal\u00e9e."
+      "source": "Ch. 400, pp. 194-199 and 206 \u2014 the desk used for the judicial questioning in the interrogation room.",
+      "sourceFr": "Chap. 400, p. 194-199 et 206 \u2014 le bureau utilis\u00e9 pour l'interrogatoire judiciaire dans la salle d\u2019interrogatoire."
     },
     {
       "id": "tier-2-ministry-of-justice-bookcases",
@@ -22317,8 +22317,8 @@
       "height": 0.95,
       "sides": null,
       "provenance": "panel",
-      "source": "Ch. 400, pp. 194-199 and 206 \u2014 signed room 1010 contains a work desk facing visitor chairs and walls of full-height bookcases.",
-      "sourceFr": "Chap. 400, p. 194-199 et 206 \u2014 la pi\u00e8ce 1010 signal\u00e9e contient un bureau face aux chaises visiteurs et des murs de biblioth\u00e8ques toute hauteur."
+      "source": "Ch. 400, pp. 194-199 and 206 \u2014 the interrogation room contains a work desk facing visitor chairs and walls of full-height bookcases.",
+      "sourceFr": "Chap. 400, p. 194-199 et 206 \u2014 la salle d\u2019interrogatoire contient un bureau face aux chaises visiteurs et des murs de biblioth\u00e8ques toute hauteur."
     },
     {
       "id": "tier-2-ministry-of-justice-deputy-visitor-chair-02",
@@ -22333,8 +22333,8 @@
       "height": 0.95,
       "sides": null,
       "provenance": "panel",
-      "source": "Ch. 400, pp. 194-199 and 206 \u2014 signed room 1010 contains a work desk facing visitor chairs and walls of full-height bookcases.",
-      "sourceFr": "Chap. 400, p. 194-199 et 206 \u2014 la pi\u00e8ce 1010 signal\u00e9e contient un bureau face aux chaises visiteurs et des murs de biblioth\u00e8ques toute hauteur."
+      "source": "Ch. 400, pp. 194-199 and 206 \u2014 the interrogation room contains a work desk facing visitor chairs and walls of full-height bookcases.",
+      "sourceFr": "Chap. 400, p. 194-199 et 206 \u2014 la salle d\u2019interrogatoire contient un bureau face aux chaises visiteurs et des murs de biblioth\u00e8ques toute hauteur."
     },
     {
       "id": "tier-2-ministry-of-justice-deputy-side-bookcase",
@@ -22349,8 +22349,8 @@
       "height": 2.4,
       "sides": null,
       "provenance": "panel",
-      "source": "Ch. 400, pp. 194-199 and 206 \u2014 signed room 1010 contains a work desk facing visitor chairs and walls of full-height bookcases.",
-      "sourceFr": "Chap. 400, p. 194-199 et 206 \u2014 la pi\u00e8ce 1010 signal\u00e9e contient un bureau face aux chaises visiteurs et des murs de biblioth\u00e8ques toute hauteur."
+      "source": "Ch. 400, pp. 194-199 and 206 \u2014 the interrogation room contains a work desk facing visitor chairs and walls of full-height bookcases.",
+      "sourceFr": "Chap. 400, p. 194-199 et 206 \u2014 la salle d\u2019interrogatoire contient un bureau face aux chaises visiteurs et des murs de biblioth\u00e8ques toute hauteur."
     },
     {
       "id": "tier-2-ministry-of-justice-witness-bed",

@@ -180,7 +180,21 @@ export const filmMotion: Partial<Record<Pose357, Motion>> = {
   healFace,
   showHand,
   showFoot(rig, t) {
-    balanceBeforeStep(rig, e(t, 0.68, 0.85))
+    // The rubber foot finishes forming at 57% and the close-up ends at 66%.
+    const plant = e(t, 0.51, 0.61)
+    const ankle = rig.joints!.feet[HISOKA_LEFT]
+    balanceBeforeStep(rig, 0)
+    const anchor = ankle.getWorldPosition(new T.Vector3())
+    balanceBeforeStep(rig, plant)
+    const parent = rig.figure.parent!
+    const offset = parent
+      .worldToLocal(anchor)
+      .sub(parent.worldToLocal(ankle.getWorldPosition(new T.Vector3())))
+    rig.figure.position.x += offset.x
+    rig.figure.position.z += offset.z
+    const settle = Math.sin(Math.PI * e(t, 0.61, 0.79))
+    rig.torso.rotation.z = -0.047 * settle
+    rig.torso.rotation.x = 0.033 * settle
     rig.head.rotation.x = 0.21 * (1 - e(t, 0.65, 0.95))
   },
   machiLeave(rig, t) {

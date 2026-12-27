@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meteor City • Dōga 01 — 03</title>
+<style>
+*{box-sizing:border-box}body{font:15px system-ui;margin:0;background:#f2f1eb;color:#172e38}main{max-width:1180px;margin:auto;padding:20px}header,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #b8c6c7;padding:8px 0 15px}strong,code{font:600 13px ui-monospace,monospace;letter-spacing:1px}h1{font-size:clamp(20px,3vw,32px);letter-spacing:-.6px;margin:12px 0}button,select{background:white;border:1px solid #abb8b8;border-radius:5px;color:inherit;padding:9px;font:inherit;max-width:100%;cursor:pointer}button:hover,button.active,#go{background:#154f50;color:white}#plate{background:white;aspect-ratio:16/9;display:grid;place-items:center;position:relative;border:1px solid #cad4d2}img{width:100%;position:absolute}img[hidden]{display:none}#pending{padding:10%;text-align:center;line-height:1.75}#rail{display:flex;height:38px;gap:2px;margin:12px 0 6px}#rail button{flex:1;padding:0;border:0;border-radius:2px;min-width:0}#rail button.sel{outline:2px solid #142d3e;outline-offset:1px}.key{background:#14515a}.draw{background:#4cb1a3}.wait{background:#dd9852}.hold{background:#d1d9d6}i{display:inline-block;width:10px;height:10px;margin-right:5px}small{font-size:13px;color:#425962}#notes{line-height:1.55}input{width:100%;accent-color:#14766c}.wrap{display:grid;grid-template-columns: minmax(0,1fr) 292px;gap:25px}aside{padding:18px 0}aside button{display:block;width:100%;text-align:left;font-size:13px;margin:5px 0}#list{max-height:62vh;overflow:auto}#id{margin-left:auto}#go:disabled{opacity:.42;cursor:default}@media(max-width:850px){.wrap{display:block}#list{max-height:260px}}
+</style>
+<main><header><strong>METEOR CITY　 /　 DŌGA　 01 — 03</strong><small>Exposition partielle · 24 i/s · 2 103 images</small></header>
+<div class="wrap"><article><h1></h1><div id="plate"><img hidden alt="Dessin au trait"><div id="pending"></div></div>
+<div id="rail"></div><input id="time" type="range" aria-label="Image globale">
+<div class="line"><button id="go">Lecture</button><button id="prev">−1</button><button id="next">+1</button><select id="speed"><option value="1">× 1</option><option value=".5">× ½</option><option value=".25">× ¼</option></select><code id="id"></code></div>
+<p class="line"><small><i class="key"></i>Clé Nigen</small><small><i class="draw"></i>Intervalle dessiné</small><small><i class="hold"></i>Tenue</small><small><i class="wait"></i>À dessiner</small></p><p id="notes"></p><small id="range"></small></article>
+<aside><div class="line" id="seq"></div><p><label><input id="filter" style="width:auto" type="checkbox"> Cadrages disponibles uniquement</label></p><div id="list"></div></aside></div></main>
+<script>
+const {cuts,rows,frames}=/*DONNEES*/, $=s=>document.querySelector(s),cache=new Map()
+let cut,n,playing=false,token=0
+async function get(k){
+ if(!cache.has(k))cache.set(k,(async()=>{const blob=new Blob([Uint8Array.from(atob(frames[k]),c=>c.charCodeAt(0))]);const bytes=await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();const img=new Image();img.src=URL.createObjectURL(new Blob([bytes],{type:'image/svg+xml'}));await img.decode();return img.src})())
+ return cache.get(k)
+}
+function stop(){playing=false;$('#go').textContent='Lecture';token++}
+async function seek(i){
+ n=Math.max(cut.entree,Math.min(cut.sortie-1,i));let r=rows[n]
+ $('#time').value=n;$('#id').textContent=String(n).padStart(4,'0')+' · '+r.repere+' · '+r.etat
+ $('#rail .sel')?.classList.remove('sel');$('#rail').children[n-cut.entree].classList.add('sel')
+ if(!cut.pret){$('img').hidden=true;$('#pending').innerText='Feuille d’exposition uniquement\n'+cut.cles.find(k=>k.image===r.a).pose+'  →  '+(cut.cles.find(k=>k.image===r.b)?.pose||'coupe')+'\n'+r.a+' – '+r.b+' · '+(r.b-r.a)+' images';return}
+ $('#pending').textContent='';let src=await get(r.source);if(n===r.n){$('img').src=src;$('img').hidden=false}
+}
+function select(c){
+ stop();cut=c;$('h1').textContent=c.plan+'　'+c.titre;$('#notes').textContent=c.correction
+ $('#time').min=c.entree;$('#time').max=c.sortie-1;$('#go').disabled=!c.pret
+ $('#range').textContent='Images '+c.entree+' à '+(c.sortie-1)+'  /  '+c.cles.length+' clés  /  '+rows.slice(c.entree,c.sortie).filter(r=>r.etat==='dessiné'||r.etat==='à dessiner').length+' intervalles  /  '+(c.pret?'Dessin disponible':'Intervalles à produire')
+ $('#rail').replaceChildren();for(const r of rows.slice(c.entree,c.sortie)){let b=document.createElement('button');b.className=({'clé':'key','dessiné':'draw','tenue':'hold','à dessiner':'wait'})[r.etat];b.title=r.n+' · '+r.etat;b.onclick=()=>{stop();seek(r.n)};$('#rail').append(b)}
+ $('#list').replaceChildren();for(const x of cuts.filter(x=>x.sequence===c.sequence&&(!$('#filter').checked||x.pret))){let b=document.createElement('button');b.textContent=(x.pret?'● ':'○ ')+x.plan+'  '+x.titre;b.className=x===c?'active':'';b.onclick=()=>select(x);$('#list').append(b)}
+ for(const b of $('#seq').children)b.className=b.textContent==='S0'+c.sequence?'active':''
+ seek(c.entree)
+}
+for(let j of [1,2,3]){let b=document.createElement('button');b.textContent='S0'+j;b.onclick=()=>select(cuts.find(c=>c.sequence===j&&(!$('#filter').checked||c.pret)));$('#seq').append(b)}
+$('#filter').onchange=()=>select($('#filter').checked&&!cut.pret?cuts.find(c=>c.sequence===cut.sequence&&c.pret):cut)
+$('#time').oninput=e=>{stop();seek(+e.target.value)}
+$('#prev').onclick=()=>{stop();seek(n-1)};$('#next').onclick=()=>{stop();seek(n+1)}
+$('#go').onclick=async()=>{if(playing)return stop();const t=++token;playing=true;$('#go').textContent='Pause';await Promise.all(rows.slice(cut.entree,cut.sortie).map(r=>get(r.source)));if(t!==token)return
+let a=n===cut.sortie-1?cut.entree:n,start=performance.now();function run(now){if(t!==token)return;let i=a+Math.floor((now-start)*.024*+$('#speed').value);if(i>=cut.sortie){seek(cut.sortie-1);stop();return}if(i!==n)seek(i);requestAnimationFrame(run)}requestAnimationFrame(run)}
+select(cuts.find(c=>c.plan==='C036'))
+</script></html>

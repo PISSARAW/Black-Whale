@@ -1,4 +1,6 @@
 import {
+  effectAttribute,
+  condition,
   abilityGrant,
   asserted,
   abilityRevoke,
@@ -57,7 +59,7 @@ export const stealChain = defineAbility({
   targets: [person()],
 
   effects: [
-    sourcedFrom(abilityRevoke({ reason: 'steal-chain' }), ['chapter-369']),
+    sourcedFrom(abilityRevoke({ reason: 'steal-chain' }), ['chapter-361']),
     // The stolen ability is held by an effect, so the timeline can show where a
     // power sits between two owners.
     effect({
@@ -73,7 +75,7 @@ export const stealChain = defineAbility({
   ],
 
   /**
-   * One thumb, one stored ability: the grid here is mostly about what the
+   * One index finger, one stored ability: the grid here is mostly about what the
    * finger is already holding. Stealing a second power is not a missing feature
    * but the price the manga charges.
    */
@@ -82,16 +84,16 @@ export const stealChain = defineAbility({
       label: 'Voler la capacité',
       evidence: shown({
         kind: 'chapter',
-        chapter: 369,
+        chapter: 361,
         label:
-          "dans le quartier de Woble, la chaîne du pouce s'enroule sur Sayird, le garde compromis ; Little Eye quitte son porteur et passe au pouce de Kurapika. (montré, ch. 369)",
+          "dans le quartier de Woble, la chaîne de l’index s'enroule sur Sayird, le garde compromis ; Little Eye quitte son porteur et passe à l’index de Kurapika. (montré, ch. 361)",
       }),
       conditions: [
         requiresTarget('Une victime est enchaînée'),
         requiresParameter('targetAbilityId', 'La capacité à voler est identifiée'),
       ],
       effects: [
-        sourcedFrom(abilityRevoke({ reason: 'steal-chain' }), ['chapter-369']),
+        sourcedFrom(abilityRevoke({ reason: 'steal-chain' }), ['chapter-361']),
         effect({
           kind: 'ABILITY_GRANT',
           discriminator: 'stolen',
@@ -109,11 +111,20 @@ export const stealChain = defineAbility({
       label: 'Vider la victime',
       evidence: shown({
         kind: 'chapter',
-        chapter: 369,
+        chapter: 361,
         label:
-          "l'aura de Sayird se vide entièrement : sous Gyo, son enveloppe s'éteint, Zetsu forcé jusqu'à nouvel ordre. (montré, ch. 369)",
+          "l'aura de Sayird se vide entièrement : sous Gyo, son enveloppe s'éteint, Zetsu forcé jusqu'à nouvel ordre. (montré, ch. 361)",
       }),
-      conditions: [requiresTarget('Une victime est enchaînée')],
+      conditions: [
+        requiresTarget('Une victime est enchaînée'),
+        effectIsLive('effectId', 'L’index maintient la prise'),
+        condition('same-victim', 'La prise concerne cette victime et cette capacité', (ctx) =>
+          effectAttribute(ctx, 'victimId') === ctx.targets[0] &&
+          effectAttribute(ctx, 'storedAbilityId') === param(ctx, 'targetAbilityId')
+            ? 'MET'
+            : 'UNMET',
+        ),
+      ],
       effects: [setEffectState({ state: 'ACTIVE', attributes: { forcedZetsu: true } })],
     },
 
@@ -121,20 +132,35 @@ export const stealChain = defineAbility({
       label: 'Rendre la capacité',
       evidence: asserted({
         kind: 'other',
-        label: 'ce que le pouce tient, il peut le relâcher — c’est ce qui rend le prêt possible',
+        label: 'ce que l’index tient, il peut le relâcher — c’est ce qui rend le prêt possible',
       }),
-      conditions: [effectIsLive('effectId', 'Une capacité est détenue')],
-      effects: [setEffectState({ state: 'ENDED', attributes: { returned: true } })],
+      conditions: [
+        effectIsLive('effectId', 'Une capacité est détenue'),
+        condition('return-to-victim', 'La capacité retourne au porteur initial', (ctx) =>
+          effectAttribute(ctx, 'storedAbilityId') === param(ctx, 'targetAbilityId') &&
+          effectAttribute(ctx, 'victimId') === ctx.targets[0] &&
+          ctx.worldState?.abilitiesByOwner[ctx.actorId]?.includes(
+            param(ctx, 'targetAbilityId') ?? '',
+          )
+            ? 'MET'
+            : 'UNMET',
+        ),
+      ],
+      effects: [
+        abilityRevoke({ ownerId: (ctx) => ctx.actorId, reason: 'returned' }),
+        abilityGrant({ ownerId: (ctx) => ctx.targets[0] }),
+        setEffectState({ state: 'ENDED', attributes: { returned: true } }),
+      ],
     },
 
     'steal-second': {
-      label: 'Le pouce occupé (refus)',
+      label: 'L’index occupé (refus)',
       refusal:
         'tant que la capacité volée est détenue, le doigt reste pris : la roue grise « rendre » comme « voler une deuxième capacité », conditions affichées. (affirmé)',
     },
   },
 
-  cost: { label: 'Occupe le pouce tant que la capacité est détenue', amount: 1, unit: 'doigt' },
+  cost: { label: 'Occupe l’index tant que la capacité est détenue', amount: 1, unit: 'doigt' },
 
   ui: { componentKey: 'ChainInteraction' },
 

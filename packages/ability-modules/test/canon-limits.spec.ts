@@ -38,6 +38,16 @@ function scene() {
   }
   worldState.entities.wall = { id: 'wall', kind: 'OBJECT', label: 'Wall' }
   worldState.abilitiesByOwner.hisoka = ['bungee-gum']
+  worldState.effects.strand = {
+    id: 'strand',
+    kind: 'ELASTIC_BINDING',
+    abilityId: 'bungee-gum',
+    source: { kind: 'CHARACTER', id: 'hisoka' },
+    targets: [],
+    attributes: {},
+    startedAt: cursor,
+    state: 'ACTIVE',
+  }
   return worldState
 }
 
@@ -56,7 +66,7 @@ function context(actionId: string, parameters: Record<string, unknown> = {}): Ab
     actionId,
     cursor,
     worldState: scene(),
-    parameters,
+    parameters: { effectId: 'strand', ...parameters },
   } as AbilityContext
 }
 

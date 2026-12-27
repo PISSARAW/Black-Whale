@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { detail, footContacts } from './performance'
 import { wrapInAura } from '$film/tour/humanAuraSkin'
 import { makeFilmFigure } from './filmCast'
 import { lift, moveAt, poseMove, seedPose, smooth } from './motion'
@@ -51,6 +52,8 @@ export function makePerformer(cue: ActorCue, index: number) {
   const alternate = cue.swapFace ? undefined : double
   const masks =
     cue.swapFace && double ? attachFaceDouble(model.rig.head, double.rig.head) : undefined
+  const animateDetail = detail(model, cue.role)
+  const contacts = footContacts(root)
   const skin = filmAura(model, cue.role)
   const alternateSkin = alternate && cue.endRole ? filmAura(alternate, cue.endRole) : undefined
   root.add(model.root)
@@ -65,7 +68,19 @@ export function makePerformer(cue: ActorCue, index: number) {
     }),
   )
   root.add(shell)
-  return { root, model, alternate, shell, cue, skin, alternateSkin, masks }
+  return {
+    index,
+    animateDetail,
+    contacts,
+    root,
+    model,
+    alternate,
+    shell,
+    cue,
+    skin,
+    alternateSkin,
+    masks,
+  }
 }
 
 function attachFaceDouble(base: T.Group, donor: T.Group) {
@@ -133,7 +148,9 @@ export function placePerformer(
   shot: Shot,
 ) {
   const { cue, root, model, alternate, skin, alternateSkin, masks } = actor
-  const t = time.progress
+  const phase = actor.index * 2.39996
+  const delay = cue.role === 'puppet' ? 0.105 * Math.sin(phase) : 0
+  const t = time.progress - delay * 4 * time.progress * (1 - time.progress)
   const swapped = t >= (cue.switchAt ?? 0.52)
   const picked = swapped ? (alternate ?? model) : model
   model.root.visible = picked === model
@@ -156,7 +173,15 @@ export function placePerformer(
     transitionSeconds: 0,
     motion: (rig) => poseMove(Object.assign(rig, { joints: picked.joints }), move),
   })
+  const effort = Math.sin(move.t * Math.PI)
+  if (cue.role === 'puppet') {
+    picked.rig.figure.rotation.z += 0.13 * Math.cos(phase) * effort
+    picked.rig.head.rotation.y += 0.18 * Math.sin(phase) * effort
+    picked.rig.arms[actor.index % 2].rotation.z += 0.32 * effort * Math.cos(phase)
+  }
+  if (picked === model) actor.animateDetail(move.action, time.seconds + actor.index * 0.49, effort)
   wounds(picked, cue, t)
+  actor.contacts(picked, shot, move.action)
   const aura = swapped ? (cue.endAura ?? cue.aura) : cue.aura
   const activeSkin = picked === alternate ? alternateSkin : skin
   if (activeSkin) {

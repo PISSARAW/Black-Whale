@@ -1,4 +1,7 @@
 import {
+  positiveAmount,
+  declaredFlag,
+  condition,
   asserted,
   attributeCounter,
   auraModifier,
@@ -64,9 +67,10 @@ export const emperorTime = defineAbility({
       label: 'Activer Emperor Time',
       evidence: shown({
         kind: 'chapter',
-        chapter: 358,
-        label: 'ch. 358 — activation volontaire, 100 % dans toutes les catégories',
+        chapter: 84,
+        label: 'ch. 84 — activation volontaire, 100 % dans toutes les catégories',
       }),
+      conditions: [declaredFlag('scarletEyes', true, 'Les yeux sont écarlates')],
       effects: [
         auraModifier({
           allCategories: 1.0,
@@ -81,8 +85,8 @@ export const emperorTime = defineAbility({
       // Not a choice: emotion opens the eyes, and the counter starts anyway.
       evidence: shown({
         kind: 'chapter',
-        chapter: 366,
-        label: 'ch. 366 — les yeux virent à l’écarlate sous l’émotion',
+        chapter: 83,
+        label: 'ch. 83 — les yeux virent à l’écarlate sous l’émotion',
       }),
       effects: [auraModifier({ allCategories: 1.0, involuntary: true, lifespanSpentHours: 0 })],
       cost: { label: 'Espérance de vie, sans décision préalable', unit: 'heure par seconde' },
@@ -96,7 +100,10 @@ export const emperorTime = defineAbility({
         chapter: 364,
         label: 'ch. 364 — une heure de vie par seconde',
       }),
-      conditions: [effectIsLive('effectId', 'Emperor Time est actif')],
+      conditions: [
+        effectIsLive('effectId', 'Emperor Time est actif'),
+        positiveAmount('secondsElapsed', 'Durée écoulée en secondes'),
+      ],
       effects: [
         attributeCounter({
           increments: (ctx) => {
@@ -129,7 +136,20 @@ export const emperorTime = defineAbility({
         chapter: 369,
         label: 'ch. 369 — Emperor Time peut cesser après utilisation du pouvoir chargé',
       }),
-      conditions: [effectIsLive('effectId', 'Emperor Time est actif')],
+      conditions: [
+        effectIsLive('effectId', 'Emperor Time est actif'),
+        condition('no-loan', 'Aucun prêt en cours', (ctx) =>
+          Object.values(ctx.worldState?.effects ?? {}).some(
+            (e) =>
+              e.source.id === ctx.actorId &&
+              e.abilityId === 'stealth-dolphin' &&
+              e.attributes.loan &&
+              e.state !== 'ENDED',
+          )
+            ? 'UNMET'
+            : 'MET',
+        ),
+      ],
       effects: [setEffectState({ state: 'ENDED' })],
       hint: 'Requiert Emperor Time actif',
     },

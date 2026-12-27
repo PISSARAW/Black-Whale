@@ -41,6 +41,7 @@ import {
   separateRestingArms,
   strikePose,
 } from './v7Blocking'
+import { lightSewingHands } from './machiStitches'
 import { makeFilmLips } from './filmLips'
 import { attachArticulations } from './articulations'
 
@@ -270,6 +271,7 @@ const eyeKeys = ['face-eye-left', 'face-eye-right']
 export type Cast357 = ReturnType<typeof makeActor357>
 export function makeActor357(cue: Actor357) {
   const { built, injuries } = buildPerformance(cue.role)
+  if (cue.pose === 'sew') lightSewingHands(built.rig.arms)
   const eyeMeshes = eyeKeys
     .map((name) => built.rig.head.getObjectByName(name))
     .filter(Boolean) as T.Object3D[]

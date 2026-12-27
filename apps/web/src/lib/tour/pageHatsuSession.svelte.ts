@@ -1,3 +1,4 @@
+import { stepTreatment } from './cookieTreatment'
 import { untrack } from 'svelte'
 import { get } from 'svelte/store'
 import {
@@ -238,6 +239,16 @@ export class TourHatsuSession {
 
   /** One second of the walk's beat: the reserve moves, and an empty body lets go. */
   breathe = (pressure: AuraPressure = 'none') => {
+    const session = stepTreatment(this.options.read(), pressure, Date.now())
+    if (session) {
+      this.options.updateWorld(session.world)
+      this.options.updateReport(session.report)
+      this.options.show(session.report)
+      if (session.reserve !== null) {
+        this.reserve = session.reserve
+        return
+      }
+    }
     const before = this.reserve
     this.reserve = breathe(this.reserve, this.nen, { seconds: 1, pressure })
     if (this.reserve > 0 || before === 0) return

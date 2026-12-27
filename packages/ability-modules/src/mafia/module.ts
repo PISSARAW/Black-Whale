@@ -1,4 +1,8 @@
 import {
+  condition,
+  declaredFlag,
+  effectAttribute,
+  positiveAmount,
   asserted,
   bodyState,
   buildManifest,
@@ -63,10 +67,17 @@ export const biohazardHinrigh = defineAbility({
       label: 'Changer un objet en animal',
       evidence: shown({
         kind: 'chapter',
-        chapter: 383,
-        label: 'ch. 383 — l’objet devient vivant sans perdre sa fonction',
+        chapter: 390,
+        label: 'ch. 390 — l’objet devient vivant sans perdre sa fonction',
       }),
-      conditions: [requiresTarget('Un objet est touché')],
+      conditions: [
+        requiresTarget('Un objet est touché'),
+        condition('object', 'Un objet inanimé est touché', (ctx) => {
+          const target = ctx.worldState?.entities[ctx.targets[0] ?? '']
+          if (!target) return 'UNKNOWN'
+          return target.kind === 'OBJECT' && !target.metadata?.living ? 'MET' : 'UNMET'
+        }),
+      ],
       effects: [
         spawnNenEntity({
           id: (ctx) => `biohazard-${ctx.targets[0] ?? 'object'}`,
@@ -99,8 +110,8 @@ export const biohazardHinrigh = defineAbility({
       // door, so the object keeps doing its job while it moves.
       evidence: shown({
         kind: 'chapter',
-        chapter: 383,
-        label: 'ch. 383 — l’objet garde sa fonction d’origine',
+        chapter: 390,
+        label: 'ch. 390 — l’objet garde sa fonction d’origine',
       }),
       conditions: [effectIsLive('effectId', 'Un objet est animé')],
       effects: [
@@ -173,12 +184,13 @@ export const bodyAndSoul = defineAbility({
       label: 'Frapper après la question',
       evidence: shown({
         kind: 'chapter',
-        chapter: 380,
-        label: 'ch. 380 — la question, puis le coup, puis la vérité',
+        chapter: 390,
+        label: 'ch. 390 — la question, puis le coup, puis la vérité',
       }),
       conditions: [
         requiresTarget('Un interrogé est frappé'),
         requiresParameter('question', 'Une question a été posée'),
+        declaredFlag('punchLanded', true, 'Le poing touche la cible après la question'),
       ],
       effects: [
         bodyState({ state: 'INJURED' }),
@@ -205,8 +217,8 @@ export const bodyAndSoul = defineAbility({
       // the body's version live side by side, BELIEVED against KNOWN.
       evidence: shown({
         kind: 'chapter',
-        chapter: 380,
-        label: 'ch. 380 — le corps répond même quand la bouche ment',
+        chapter: 390,
+        label: 'ch. 390 — le corps répond même quand la bouche ment',
       }),
       conditions: [requiresParameter('question', 'Une question a été posée')],
       effects: [
@@ -223,8 +235,8 @@ export const bodyAndSoul = defineAbility({
       refusal: 'Sans question posée juste avant, le coup n’est qu’un coup',
       evidence: shown({
         kind: 'chapter',
-        chapter: 380,
-        label: 'ch. 380 — la question précède toujours la frappe',
+        chapter: 390,
+        label: 'ch. 390 — la question précède toujours la frappe',
       }),
     },
 
@@ -397,16 +409,35 @@ export const damageSweetHome = defineAbility({
         chapter: 399,
         label: 'ch. 399 — le coup part ailleurs que là où il a frappé',
       }),
-      conditions: [effectIsLive('effectId', 'Un report est en place')],
+      conditions: [
+        effectIsLive('effectId', 'Un report est en place'),
+        positiveAmount('amount', 'Dégâts reçus'),
+        declaredFlag('leftContact', true, 'Contact de la main gauche au moment du choc'),
+        condition(
+          'contact',
+          'La main droite touche la source sauf si le porteur est frappé',
+          (ctx) =>
+            effectAttribute(ctx, 'rightHandContactRequiredOnImpact') === false ||
+            ctx.parameters?.rightContact === true
+              ? 'MET'
+              : 'UNMET',
+        ),
+      ],
       effects: [
-        bodyState({ bodyId: (ctx) => param(ctx, 'sinkId'), state: 'INJURED' }),
+        bodyState({
+          bodyId: (ctx) => {
+            const sink = effectAttribute(ctx, 'damageSinkId') as string
+            return ctx.worldState?.entities[sink]?.kind === 'BODY' ? sink : undefined
+          },
+          state: 'INJURED',
+        }),
         effect({
           kind: 'CUSTOM',
           discriminator: 'transfer',
           attributes: (ctx) => ({
             amount: numberParam(ctx, 'amount'),
-            from: param(ctx, 'sourceId'),
-            to: param(ctx, 'sinkId'),
+            from: effectAttribute(ctx, 'damageSourceId'),
+            to: effectAttribute(ctx, 'damageSinkId'),
           }),
         }),
       ],

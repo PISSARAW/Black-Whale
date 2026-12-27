@@ -1,4 +1,6 @@
 import {
+  checklist,
+  declaredFlag,
   asserted,
   auraModifier,
   bodyState,
@@ -50,8 +52,8 @@ export const battleCantabilePrologue = defineAbility({
       refusal: 'La danse et la mélodie sont l’activation de tout le Battle Cantabile',
       evidence: shown({
         kind: 'chapter',
-        chapter: 355,
-        label: 'ch. 355 — la préparation précède chaque pièce',
+        chapter: 227,
+        label: 'ch. 227 — la préparation précède chaque pièce',
       }),
     },
 
@@ -61,8 +63,8 @@ export const battleCantabilePrologue = defineAbility({
       // use in its own right.
       evidence: shown({
         kind: 'chapter',
-        chapter: 355,
-        label: 'ch. 355 — l’armure tient tant que la pièce continue',
+        chapter: 227,
+        label: 'ch. 227 — l’armure tient tant que la pièce continue',
       }),
       effects: [auraModifier({ form: 'armour', sustained: true })],
       cost: { label: 'Souffle et mouvement continus', unit: 'souffle' },
@@ -73,17 +75,18 @@ export const battleCantabilePrologue = defineAbility({
       refusal: 'Sans danse ni mélodie, Bonolenov n’a ni armure ni lance',
       evidence: shown({
         kind: 'chapter',
-        chapter: 355,
-        label: 'ch. 355 — la musique porte la technique',
+        chapter: 227,
+        label: 'ch. 227 — la musique porte la technique',
       }),
     },
 
     perform: {
+      conditions: [checklist('music', 'Danse et mélodie', ['dance', 'melody'])],
       label: 'Danser et jouer',
       evidence: shown({
         kind: 'chapter',
-        chapter: 355,
-        label: 'ch. 355 — la danse et la mélodie, puis l’armure',
+        chapter: 227,
+        label: 'ch. 227 — la danse et la mélodie, puis l’armure',
       }),
       effects: [
         spawnNenEntity({
@@ -151,10 +154,14 @@ export const battleCantabileJupiter = defineAbility({
       label: 'Viser une seule cible',
       evidence: shown({
         kind: 'chapter',
-        chapter: 356,
-        label: 'ch. 356 — la sphère tombe sur qui elle vise',
+        chapter: 227,
+        label: 'ch. 227 — la sphère tombe sur qui elle vise',
       }),
-      conditions: [requiresTarget('Une cible est visée')],
+      conditions: [
+        checklist('music', 'Danse et mélodie', ['dance', 'melody']),
+        declaredFlag('audible', true, 'La cible entend la mélodie'),
+        requiresTarget('Une cible est visée'),
+      ],
       effects: [bodyState({ state: 'INJURED' })],
     },
 
@@ -164,7 +171,11 @@ export const battleCantabileJupiter = defineAbility({
         kind: 'other',
         label: 'la sphère écrase ce qu’elle recouvre, pas seulement une cible',
       }),
-      conditions: [requiresParameter('locationId', 'Une zone est visée')],
+      conditions: [
+        checklist('music', 'Danse et mélodie', ['dance', 'melody']),
+        declaredFlag('audible', true, 'La mélodie porte jusque dans la zone'),
+        requiresParameter('locationId', 'Une zone est visée'),
+      ],
       effects: [
         effect({
           kind: 'CUSTOM',
@@ -179,17 +190,18 @@ export const battleCantabileJupiter = defineAbility({
       refusal: 'La préparation est longue avant chaque usage : la sphère ne s’improvise pas',
       evidence: shown({
         kind: 'chapter',
-        chapter: 356,
-        label: 'ch. 356 — la danse et la mélodie précèdent la sphère',
+        chapter: 227,
+        label: 'ch. 227 — la danse et la mélodie précèdent la sphère',
       }),
     },
 
     perform: {
+      conditions: [checklist('music', 'Danse et mélodie', ['dance', 'melody'])],
       label: 'Matérialiser la sphère',
       evidence: shown({
         kind: 'chapter',
-        chapter: 356,
-        label: 'ch. 356 — la sphère tombe de tout son poids',
+        chapter: 227,
+        label: 'ch. 227 — la sphère tombe de tout son poids',
       }),
       effects: [
         spawnNenEntity({

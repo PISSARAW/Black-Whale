@@ -331,6 +331,8 @@ export const teleport = (): EffectBuilder => (ctx) => {
 // ──────────────────────────────────────────────
 
 export interface SpawnOptions {
+  /** Keep a stable identity across dismissals and later summons. */
+  reuseExisting?: boolean
   id: Resolvable<string>
   label: Resolvable<string>
   kind?: WorldEntityKind
@@ -341,22 +343,30 @@ export interface SpawnOptions {
 /** Registers the Nen beast, cohort, portal or construct an ability brings into being. */
 export const spawnNenEntity =
   (options: SpawnOptions): EffectBuilder =>
-  (ctx) => [
-    {
-      type: 'ENTITY_REGISTERED',
-      payload: {
-        entity: {
-          id: resolve(options.id, ctx),
-          kind: options.kind ?? 'NEN_ENTITY',
-          label: resolve(options.label, ctx),
-          ...(options.originalCharacterId
-            ? { originalCharacterId: options.originalCharacterId }
-            : {}),
-          ...(options.metadata ? { metadata: resolve(options.metadata, ctx) } : {}),
+  (ctx) => {
+    const id = resolve(options.id, ctx)
+    if (
+      options.reuseExisting &&
+      ctx.worldState?.entities[id]?.kind === (options.kind ?? 'NEN_ENTITY')
+    )
+      return []
+    return [
+      {
+        type: 'ENTITY_REGISTERED',
+        payload: {
+          entity: {
+            id,
+            kind: options.kind ?? 'NEN_ENTITY',
+            label: resolve(options.label, ctx),
+            ...(options.originalCharacterId
+              ? { originalCharacterId: options.originalCharacterId }
+              : {}),
+            ...(options.metadata ? { metadata: resolve(options.metadata, ctx) } : {}),
+          },
         },
       },
-    },
-  ]
+    ]
+  }
 
 // ──────────────────────────────────────────────
 // Bodies and consciousnesses

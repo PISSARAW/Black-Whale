@@ -1,3 +1,4 @@
+import { worldCastPlan } from './worldCast.js'
 import type { AbilityActivation, AbilityState } from '@black-whale/domain'
 import type {
   EffectInstance,
@@ -109,6 +110,7 @@ export interface AbilityInteraction {
   id: string
   label: string
   targetTypes: string[]
+  allowedTargets?: NenAllowedTarget[]
   conditions: string[]
 }
 
@@ -549,7 +551,7 @@ export class NenEngine implements INenEngine {
         projectedEffects: [],
       }
     }
-    return module.plan(context)
+    return worldCastPlan(module, context)
   }
 
   async validate(context: AbilityContext): Promise<ValidationResult> {
@@ -569,6 +571,11 @@ export class NenEngine implements INenEngine {
     const module = this.modules.get(context.abilityId)
     if (!module) {
       return { allowed: false, reason: `Ability module not found: ${context.abilityId}` }
+    }
+    const plan = worldCastPlan(module, context)
+    if (plan.status !== 'AVAILABLE') {
+      const unmet = plan.conditions.filter(({ status }) => status !== 'MET')
+      return { allowed: false, reason: unmet.map(({ label }) => label).join(' · ') || plan.status }
     }
     const validation = module.validateActivation(context)
     if (!validation.allowed) {

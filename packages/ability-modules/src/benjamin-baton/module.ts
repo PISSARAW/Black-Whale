@@ -1,4 +1,5 @@
 import {
+  condition,
   attributeCounter,
   buildManifest,
   canUseNen,
@@ -27,6 +28,25 @@ const COHORT_ID = 'benjamin-army'
  * and the roster, and any member's death hands their abilities over. That is
  * what makes Benjamin's sheet fill itself as his army is whittled down.
  */
+const qualified = condition(
+  'military-oath',
+  'Diplômé loyal de l’armée privée de Benjamin',
+  (ctx) => {
+    const members = ctx.actionId === 'enlist' ? ctx.targets : listParam(ctx, 'memberIds')
+    return members.every((id) => {
+      const meta = ctx.worldState?.entities[id]?.metadata
+      return (
+        (['musse', 'vincent', 'shikaku'].includes(id) && meta?.loyalToBenjamin !== false) ||
+        (meta?.loyalToBenjamin === true &&
+          meta.privateArmy === true &&
+          meta.academyGraduate === true)
+      )
+    })
+      ? 'MET'
+      : 'UNMET'
+  },
+)
+
 export const benjaminBaton = defineAbility({
   id: 'benjamin-baton',
   name: 'Benjamin Baton',
@@ -61,10 +81,11 @@ export const benjaminBaton = defineAbility({
   actions: {
     'muster-army': {
       label: 'Constituer l’armée',
+      conditions: [qualified],
       evidence: shown({
         kind: 'chapter',
-        chapter: 361,
-        label: 'ch. 361 — les quatre étoiles dans la paume, l’armée derrière',
+        chapter: 373,
+        label: 'ch. 373 — les quatre étoiles dans la paume, l’armée derrière',
       }),
       effects: [
         spawnNenEntity({ id: COHORT_ID, kind: 'COHORT', label: 'Armée de Benjamin' }),
@@ -91,10 +112,11 @@ export const benjaminBaton = defineAbility({
       label: 'Enrôler un soldat',
       evidence: shown({
         kind: 'chapter',
-        chapter: 361,
-        label: 'ch. 361 — les loyalistes diplômés de l’académie',
+        chapter: 373,
+        label: 'ch. 373 — les loyalistes diplômés de l’académie',
       }),
       conditions: [
+        qualified,
         requiresTarget('Un soldat est enrôlé'),
         effectIsLive('effectId', 'L’armée est constituée'),
       ],
@@ -108,8 +130,8 @@ export const benjaminBaton = defineAbility({
       refusal: 'L’héritage est automatique : il vient de la mort d’un homme, pas d’un geste',
       evidence: shown({
         kind: 'chapter',
-        chapter: 385,
-        label: 'ch. 385 — la mort de Vincent, et Air Blow change de main',
+        chapter: 373,
+        label: 'ch. 373 — la mort de Musse et la transmission de Secret Window',
       }),
     },
 
@@ -118,8 +140,8 @@ export const benjaminBaton = defineAbility({
       refusal: 'L’héritage ne prend que sur un loyaliste diplômé de l’académie militaire',
       evidence: shown({
         kind: 'chapter',
-        chapter: 361,
-        label: 'ch. 361 — la condition énoncée avec la capacité',
+        chapter: 373,
+        label: 'ch. 373 — la condition énoncée avec la capacité',
       }),
     },
   },

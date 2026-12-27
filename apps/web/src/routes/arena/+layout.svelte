@@ -1,7 +1,9 @@
 <script lang="ts">
   import { onMount, type Snippet } from 'svelte'
   import { page } from '$app/stores'
-  import { routePath } from '$lib/i18n'
+  import { canCarryInDuel } from '$lib/arena/sceneRequirements'
+  import { openHatsuGate, closeHatsuGate } from '$lib/nen/hatsuState'
+  import { locale, routePath } from '$lib/i18n'
   import PlayableEmpty from '$lib/components/fighting/PlayableEmpty.svelte'
   import { replayFromUrl } from '$lib/arena/replay/share'
   import ArenaMainMenu from './ArenaMainMenu.svelte'
@@ -18,6 +20,18 @@
         }),
       ),
   )
+
+  $effect(() => {
+    if ($routePath !== '/arena') return
+    openHatsuGate({
+      admits: canCarryInDuel,
+      reason:
+        $locale === 'fr'
+          ? 'Arena ne propose que les Hatsu dont les règles s’appliquent à un duel direct.'
+          : 'Arena only offers Hatsu whose rules apply to a direct duel.',
+    })
+    return closeHatsuGate
+  })
 
   onMount(() => {
     mounted = true

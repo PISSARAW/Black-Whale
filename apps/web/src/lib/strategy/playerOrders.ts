@@ -1,10 +1,11 @@
+import { confirmedHatsuTargets } from './hatsuTargets'
 import { resolveControlledEntity } from '@black-whale/simulation-engine'
 import type { ProposedWorldEvent, WorldState } from '@black-whale/canon-engine'
 import { hatsuById } from '$lib/nen/hatsuRegistry'
 import { messagesFor } from '$lib/i18n'
 import type { Locale } from '$lib/i18n/config'
 import type { UnitCondition } from './conflict'
-import { strategyHatsuResolution } from './hatsu'
+import { BATON_PAGES, strategyHatsuResolution } from './hatsu'
 import type { StrategyHatsuCue } from './hatsuPresentation'
 import type { StrategyFaction, StrategyIntel, StrategyLocation, StrategyMoveOrder } from './types'
 import { findStrategyRoute, type StrategyMovementGraph } from './movement'
@@ -121,33 +122,22 @@ export function resolvePlayerOrders(
       }
       const profile = hatsuById(order.abilityId)
       if (!profile) throw new StrategyInputError(strategyMsg(world.locale).errors.unknownHatsu)
-      const confirmedHostilesAtTarget = Object.values(world.intel).filter(
-        (sighting) =>
-          sighting.locationId === destination.id &&
-          sighting.certainty === 'CONFIRMED' &&
-          !world.allowedCharacters.has(sighting.entityId),
-      ).length
-      const spiderIds = new Set(
-        world.factions
-          .find((faction) => faction.id === 'phantom-troupe')
-          ?.members.map((member) => member.character.id) ?? [],
-      )
+      const fallen = world.playerFaction.members.find(({ character }) => {
+        if (!BATON_PAGES[character.id]) return false
+        const unit = resolveControlledEntity(world.state, character.id)
+        return unit && world.unitConditions[unit.id] === 'ELIMINATED'
+      })
       const adapted = strategyHatsuResolution(
         {
           abilityId: order.abilityId,
           sourceLocationId: world.state.presences[entity.id]?.locationId,
           targetLocationId: destination.id,
-          confirmedHostilesAtTarget,
+          ...confirmedHatsuTargets(world, destination.id),
+          inheritedAbility: fallen ? BATON_PAGES[fallen.character.id] : undefined,
           eliminatedAllies: world.playerFaction.members.filter((member) => {
             const ally = resolveControlledEntity(world.state, member.character.id)
             return ally && world.unitConditions[ally.id] === 'ELIMINATED'
           }).length,
-          targetHasSpider: Object.values(world.intel).some(
-            (sighting) =>
-              sighting.locationId === destination.id &&
-              sighting.certainty === 'CONFIRMED' &&
-              spiderIds.has(sighting.entityId),
-          ),
         },
         world.locale,
       )

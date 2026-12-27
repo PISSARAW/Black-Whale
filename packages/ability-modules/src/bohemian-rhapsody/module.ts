@@ -47,6 +47,7 @@ export const bohemianRhapsody = defineAbility({
       }),
       conditions: [
         declaredFlag('benjaminDead', true, 'Benjamin est mort'),
+        declaredFlag('bloodRelative', true, 'Parenté de sang confirmée'),
         requiresTarget('Un parent de sang est choisi comme hôte'),
       ],
       effects: [

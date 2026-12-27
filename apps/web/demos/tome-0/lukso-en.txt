@@ -1,0 +1,133 @@
+dawn @Lukso · Home of the Kurta
+marketTalk V Did you see them go by?
+door B The boys? At dawn.|They had a handful of leaves.
+bet K First one between those rocks wins!
+pick P I'll take the yellow one.
+tease K You always pick mine!
+listen P Listen. The water swirls by the bank.
+win K See? Mine made it through!
+question K Think it'll reach the sea?
+answer P If it gets past those next two rocks.
+turn P Did you hear that?
+P08.02 K Pairo... she's breathing.
+P08.04 S Please...|S'il vous plaît... ~ K Can you understand her?
+P08.05 S A little water, please.|Un peu d'eau, s'il vous plaît.
+P08.05-A P Water!
+P09.01 S My name's Sheila. ~ K Sheila? ~ S Yes. What about you?
+P09.03 K This is Pairo. ~ S And you? ~ K I'm Kurapika.
+P09.04 S I want you to have something.|It's my favorite book.
+P09.02-B @Meteor City · Years earlier
+P10.04-B S When I was little, we'd get together|and dub movies. ~ S We did all the voices ourselves.
+P10.04-C S So... who wants to be the hero?
+P10.04-D K Me! ~ P We could take turns.
+P10.03 K We've seen that symbol before. ~ P It's the one on the cover.
+P10.04-A S Then the hunter heard footsteps|behind him...
+P10.05 K One more page? ~ P Just one.
+P11.01 S My leg's better.|It's time I got back on the road.
+P11.02 S Keep the book. Soon you'll be able|to read it without me. ~ S Thanks for everything. Sheila.
+P11.05 K Give it back!
+P12.01 K It's the only book we have|from the outside world!
+P12.09 D Which chapter are you on? ~ K Why? Have you read it?
+P12.06 D I'd like to know how it ends.
+P05.01 @One year later
+P05.04 P Do you think we'll ever get to leave,|like Sheila did?
+P05.06 K When we get angry, our eyes turn scarlet.
+P06.02 K What if someone saw us?
+P06.03 P You know what the grown-ups say... ~ P Some people would hunt us down|just for our eyes.
+P06.05 P Kurapika?
+P06.07 P You could've waited for my answer...
+P01.03 K Elder... ~ K Let me take the test.|I want to leave the village.
+P02.01 K I'm ready. I swear.
+P14.02 D What if a collector recognizes your eyes?
+P13.01 K I'll keep my temper.
+P13.07 D And your parents?|Have you asked them?
+P15.03 K Mom, there has to be a doctor|who can help Pairo.
+P15.04 M And you're going to find one? ~ K Yes.
+P16.06 F You know we can't come with you. ~ K I know.
+P16.07-A M Then show us what you've learned.
+P17.01 @The day of the test
+P17.04 D Three tests. First, the language|they speak outside.
+P18.01 E You may begin, Kurapika.
+P18.02 K I'm done.
+P18.03 D Not a single mistake.
+P18.05 D Next, your knowledge of the world.
+P18.06 K You left out a possible answer. ~ D Did I?
+P18.07 E He's right. ~ D You've passed the first two tests.
+P19.03 D The hardest one is still ahead.|Self-control.
+P19.04 D You'll go to Nancha to buy supplies|for the village.
+P19.07 K How will you know if I lose my temper?
+P20.01 D With these drops.
+P20.03 D If your eyes turn scarlet,|they'll stay that way until you return.
+P21.04 D Come back with red eyes and you fail.
+P21.05 D Choose someone to go with you.
+P22.03 K I choose Pairo.
+P22.07 K You said I could choose.
+P23.01 D Very well.
+P23.02 P Me?
+P23.03 P Are you sure? ~ K I'm not going without you.
+P23.07 P Here. I'll do it.
+P24.03 K Need a hand?
+P24.05 P I'm fine. I've got it.
+P25.02 D You must be back tomorrow.|Both of you.
+P25.03 K We'll be on time!
+P26.03 K The river runs all the way to Nancha.
+P26.04 P We need time to get back, too.
+P26.05 K Then how about a race?
+P27.01 K Are you asleep, Pairo?
+P27.07 K I was the one who slipped.|You tried to catch me.
+P26.07 K Ever since then, your eyes and your legs|have been getting worse.
+P28.04 K I'll find you a doctor.
+P30.01 @Nancha · The following morning
+P30.02 K Look at the size of that market!
+P30.04-A P Shopping first.
+P31.07 P I can handle this on my own, Kurapika. ~ K Okay. I'll wait here.
+P33.02 K Pairo! Are you okay?
+P33.04 W I saw you shove him!
+P33.06 T You gonna pay for him?
+P34.02 K How much to get it cleaned?
+P34.04 P I've got my savings with me. ~ P That should be enough.
+P35.05 P Kurapika, look at me.|Remember the test.
+P37.03 A Wait... there are more under the counter.
+P37.06-A W Here, I found another one.
+P37.05 K Thanks. We'd never have found them all.
+P37.07 H I should've spoken up. I'm sorry.
+P38.02 K We got everything! They really helped us. ~ K Want to look around? ~ P I'd rather head home.
+P39.02 T You forgot to pay us.
+P39.03 K It's those guys again!
+P40.04 L Leave us your bags and we're even.
+P41.01 P I'm calling the police.
+P42.05 P I'm fine. Come on.
+P42.06 R You gonna drag that dead weight|around forever?
+P48.01 P Kurapika, stop!
+P48.05 L Someone paid us to make you angry! ~ K Who?
+P49.04 K An old man with a spike on his head?
+P49.02 L Yeah, your elder!
+P49.03 K And what you said about Pairo?
+P49.08 L That... was me.
+P50.03 P Call him back. Tell him what happened.
+P51.01 L We went too far.|Keep your money.
+P52.02 W Get away from those boys!
+P52.04 W Look at those red eyes! They’re demons!
+P53.04-A P Come on, Kurapika. Let's go home.
+P54.01 K She helped us at the store. ~ K She found the last coin.
+P54.04 K She saw me like that...|I ruined everything.
+P55.01 P Take a look at yourself.
+P55.05 K My eyes... They're back to normal!
+P55.06 P I switched his drops with mine.
+P55.08-A P I overheard the elder on the phone.
+P55.07 P If he could cheat, so could I.
+P56.03-A @Lukso
+P57.02 D You passed the test, Kurapika. ~ D You may leave the village.
+P57.04 D Here are Pairo's medical records.
+P57.04-A K You knew...
+P57.05 D Give them to the doctor you find.
+P58.01 @The day of departure
+P58.02 F Make sure you eat enough. ~ M And write to us.
+P58.03 K Pairo!
+P59.01 K As soon as I find a doctor,|I'll come back for you.
+P59.03-A P What about all the adventures in our book?
+P59.05 K We'll have them together.
+P59.07 P Just promise me one thing.
+P60.01 P When you come home and I ask|if you had fun...
+P59.06 P I want you to be able to say yes.
+P62.02 K I promise.

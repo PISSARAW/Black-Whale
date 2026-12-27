@@ -1,3 +1,4 @@
+import { planHatsuCast } from '../nen/cast'
 import type { HatsuProfile } from '$lib/nen/hatsuRegistry'
 import type { InvestigationHatsuRule } from './definition'
 import type { InvestigationHatsuUse } from './hatsu'
@@ -59,7 +60,17 @@ export function resolveInvestigationHatsu(
   const auraAffordable =
     context.remainingAura === undefined || context.remainingAura >= rule.auraCost
   const countered = rule.countermeasureEvidenceIds.some((id) => available.has(id))
-  const usable = rule.outcome !== 'forbidden' && affordable && auraAffordable && !countered
+  const { allowed: usable } = planHatsuCast(profile.id, {
+    mode: 'ten',
+    conscious: true,
+    aura: context.remainingAura ?? rule.auraCost,
+    cost: rule.auraCost,
+    conditions: [
+      { id: 'case', met: rule.outcome !== 'forbidden' },
+      { id: 'life', met: affordable },
+      { id: 'countermeasure', met: !countered },
+    ],
+  })
   const tone =
     !usable || rule.outcome === 'forbidden'
       ? 'forbidden'

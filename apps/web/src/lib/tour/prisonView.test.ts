@@ -1,3 +1,4 @@
+import { buildDoorDetails } from './doorView'
 import { describe, expect, it } from 'vitest'
 import * as THREE from 'three'
 import { theShip, floorOf, validateBlueprint } from './blueprint'
@@ -18,6 +19,25 @@ const build = (spaceId: string, structures = plan.structures) =>
   buildPrisonDetails({ THREE, plan: { ...plan, structures }, spaceId, reveal: false })!
 
 describe('Beyond’s prison, chapter 359', () => {
+  it('fits a swinging barred gate between the fixed runs and keeps sightlines clear', () => {
+    const group = buildDoorDetails({ THREE, plan, spaceId: plan.doorways[0].a, reveal: false })!
+    const [gate] = group.animatedDoors!
+    expect(gate.leaves).toHaveLength(1)
+    const bounds = () => new THREE.Box3().setFromObject(group)
+    expect(bounds().min.z).toBeCloseTo(-0.51)
+    expect(bounds().max.z).toBeCloseTo(0.51)
+    const ray = new THREE.Raycaster(
+      new THREE.Vector3(1, gate.floor + 1.5, 0.08),
+      new THREE.Vector3(-1, 0, 0),
+    )
+    expect(ray.intersectObject(group, true)).toHaveLength(0)
+    gate.restore(1, 1)
+    const leaf = new THREE.Box3().setFromObject(gate.leaves[0].hingeGroup)
+    expect(leaf.min.x).toBeGreaterThan(-0.6)
+    expect(leaf.max.x).toBeGreaterThan(0.4)
+    disposeBanquetDetails(group)
+  })
+
   it('keeps the reconstructed fixtures inside the rooms without introducing blueprint errors', () => {
     expect(validateBlueprint().filter((issue) => issue.includes('prison-beyond'))).toEqual([])
     for (const id of [BEYOND_CELL, BEYOND_WATCH]) {

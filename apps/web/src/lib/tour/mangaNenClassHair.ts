@@ -1,3 +1,4 @@
+import { householdHair } from './mangaHousehold'
 import type { MangaHairKit } from './mangaHair'
 import { mangaScalpGeometry } from './mangaScalp'
 
@@ -178,6 +179,7 @@ function seiko(kit: MangaHairKit) {
 }
 
 export const NEN_CLASS_HAIR: Partial<Record<string, (kit: MangaHairKit) => void>> = {
+  ...householdHair,
   loberry: (kit) => maidBob(kit, 'loberry'),
   yuri: (kit) => maidBob(kit, 'yuri'),
   illardia: (kit) => maidBob(kit, 'illardia'),

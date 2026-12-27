@@ -1,5 +1,5 @@
 import {
-  asserted,
+  hypothesis,
   buildManifest,
   canUseNen,
   controlLink,
@@ -52,7 +52,12 @@ export const birdManipulation = defineAbility({
         label: 'ch. 320 — la volée rassemblée autour de Cheadle',
       }),
       effects: [
-        spawnNenEntity({ id: 'cluck-flock', kind: 'COHORT', label: 'Volée de Cluck' }),
+        spawnNenEntity({
+          reuseExisting: true,
+          id: 'cluck-flock',
+          kind: 'COHORT',
+          label: 'Volée de Cluck',
+        }),
         controlLink({
           vector: 'flock',
           mode: 'control',
@@ -64,10 +69,11 @@ export const birdManipulation = defineAbility({
 
     'scout-with-the-flock': {
       label: 'Faire observer par la volée',
-      evidence: asserted({
-        kind: 'other',
-        label: 'des oiseaux menés en nuée voient ce qui se passe en dessous',
-      }),
+      evidence: hypothesis('Le chapitre 320 ne montre que la distribution des bulletins.'),
+      conditions: [
+        effectIsLive('effectId', 'La volée est rassemblée'),
+        requiresParameter('locationId', 'Une destination est choisie'),
+      ],
       effects: [
         knowledgeGrant({
           factId: (ctx) => `seen-by-flock:${param(ctx, 'locationId') ?? 'zone'}`,
@@ -92,6 +98,7 @@ export const birdManipulation = defineAbility({
       conditions: [
         effectIsLive('effectId', 'La volée est rassemblée'),
         requiresParameter('locationId', 'Une destination est choisie'),
+        requiresParameter('parcelId', 'Le pli est identifié'),
       ],
       effects: [
         moveEntity({ entity: () => ({ id: 'cluck-flock', kind: 'COHORT' }) }),

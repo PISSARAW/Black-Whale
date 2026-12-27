@@ -6,7 +6,7 @@ export const STRATEGY_ABILITY_REVEAL_CHAPTER: Readonly<Record<string, number>> =
   'dowsing-chain': 340,
   'benjamin-aura': 359,
   'benjamin-baton': 363,
-  'air-blow': 363,
+  'air-blow': 364,
   'secret-window': 363,
   'little-eye': 369,
   'cats-name': 373,

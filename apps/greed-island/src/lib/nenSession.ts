@@ -1,3 +1,4 @@
+import { canPayAura } from '../../../../packages/nen-engine/src/cast'
 import { canUseHatsu } from '../../../../packages/nen-engine/src/techniques'
 import type { Expedition } from './island'
 import {
@@ -57,7 +58,8 @@ export function makeNenSession(options: Options) {
       return message('Il faut sortir du Zetsu pour utiliser ton Hatsu.')
     const hatsu = characterHatsu(options.readCharacter())
     if (!hatsu) return
-    if (state.aura < hatsu.cost) return message('Ta réserve d’aura est trop basse.')
+    if (state.exhausted || !canPayAura({ aura: state.aura, cost: hatsu.cost }))
+      return message('Ta réserve d’aura est trop basse.')
     const result =
       options.prepareHatsu(hatsu) ??
       castHatsu(hatsu, options.readExpedition(), options.readHeading())

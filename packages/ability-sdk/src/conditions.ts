@@ -23,9 +23,20 @@ export const condition =
     return typeof outcome === 'string' ? { id, label, status: outcome } : { id, label, ...outcome }
   }
 
-export const canUseNen = (): ConditionFn =>
+export const canUseNen = (options?: { automaticTrigger: string }): ConditionFn =>
   condition('can-use-nen', 'Actor can use Nen', (ctx) => {
     if (!ctx.worldState) return 'UNKNOWN'
+    const sealed = Object.values(ctx.worldState.effects).some(
+      (e) =>
+        e.state === 'ACTIVE' &&
+        ((e.attributes.blocksOtherNen === true &&
+          e.source.id === ctx.actorId &&
+          e.abilityId !== ctx.abilityId) ||
+          ((e.attributes.suppressesNen === true || e.attributes.forcedZetsu === true) &&
+            e.targets.some((t) => t.id === ctx.actorId))),
+    )
+    // A prepared post-mortem effect fires without a new voluntary cast.
+    if (sealed && !(options && ctx.actionId === options.automaticTrigger)) return 'UNMET'
     const abilities = ctx.worldState.abilitiesByOwner[ctx.actorId]
     return abilities?.includes(ctx.abilityId) ? 'MET' : 'UNMET'
   })
@@ -50,7 +61,7 @@ export const isAlive = (): ConditionFn =>
 export const maxDistance = (meters: number): ConditionFn =>
   condition(`max-distance-${meters}`, `Targets are within ${meters} metres`, (ctx) =>
     typeof ctx.parameters?.distanceMeters === 'number'
-      ? ctx.parameters.distanceMeters <= meters
+      ? ctx.parameters.distanceMeters >= 0 && ctx.parameters.distanceMeters <= meters
         ? 'MET'
         : 'UNMET'
       : 'UNKNOWN',
@@ -103,9 +114,12 @@ export const targetIsAlive = (): ConditionFn =>
   })
 
 /** Luini, Indoor Fish: the anchor room must still be sealed. */
-export const locationIsSealed = (label = 'La pièce d’ancrage est close'): ConditionFn =>
+export const locationIsSealed = (
+  label = 'La pièce d’ancrage est close',
+  key = 'locationId',
+): ConditionFn =>
   condition('location-sealed', label, (ctx) => {
-    const locationId = param(ctx, 'locationId')
+    const locationId = param(ctx, key)
     if (!ctx.worldState || !locationId) return 'UNKNOWN'
     const sealed = ctx.worldState.entities[locationId]?.metadata?.['sealed']
     return typeof sealed === 'boolean' ? (sealed ? 'MET' : 'UNMET') : 'UNKNOWN'
@@ -130,7 +144,11 @@ export const locationAlreadyVisited = (
 export const belowCapacity = (key: string, capacity: number, label: string): ConditionFn =>
   condition(`capacity-${key}`, label, (ctx) => {
     const used = numberParam(ctx, key)
-    return used === undefined ? 'UNKNOWN' : used < capacity ? 'MET' : 'UNMET'
+    return used === undefined
+      ? 'UNKNOWN'
+      : Number.isInteger(used) && used >= 0 && used < capacity
+        ? 'MET'
+        : 'UNMET'
   })
 
 /** Parallel Future and Predator both require the user to be in Zetsu. */
@@ -150,12 +168,14 @@ export const inZetsu = (): ConditionFn =>
 export const effectIsLive = (
   parameterKey = 'effectId',
   label = 'L’effet visé est actif',
+  sourceAbility?: string,
 ): ConditionFn =>
   condition('effect-live', label, (ctx) => {
     const id = param(ctx, parameterKey)
     if (!ctx.worldState || !id) return 'UNKNOWN'
     const effect = ctx.worldState.effects[id]
-    if (!effect) return 'UNMET'
+    if (!effect || effect.abilityId !== (sourceAbility ?? ctx.abilityId)) return 'UNMET'
+    if (effect.source.id !== ctx.actorId) return 'UNMET'
     return effect.state === 'ENDED' ? 'UNMET' : 'MET'
   })
 
@@ -172,6 +192,7 @@ export interface AttributeThreshold {
    * than one effect say which; everyone else means the one under test.
    */
   parameterKey?: string
+  sourceAbility?: string
 }
 
 /**
@@ -183,11 +204,15 @@ export const effectAttributeAtLeast = ({
   threshold,
   label,
   parameterKey = 'effectId',
+  sourceAbility,
 }: AttributeThreshold): ConditionFn =>
   condition(`attribute-${key}-${threshold}`, label, (ctx) => {
     const id = param(ctx, parameterKey)
     if (!ctx.worldState || !id) return 'UNKNOWN'
-    const value = ctx.worldState.effects[id]?.attributes[key]
+    const effect = ctx.worldState.effects[id]
+    if (!effect || effect.state === 'ENDED' || effect.source.id !== ctx.actorId) return 'UNMET'
+    if (effect.abilityId !== (sourceAbility ?? ctx.abilityId)) return 'UNMET'
+    const value = effect.attributes[key]
     if (typeof value !== 'number') return 'UNKNOWN'
     return value >= threshold ? 'MET' : 'UNMET'
   })
@@ -221,11 +246,18 @@ export const soleObserverOf = (factPrefix: string, label: string): ConditionFn =
     return sharedWithSomeoneElse ? 'UNMET' : 'MET'
   })
 
+export const positiveAmount = (key: string, label: string): ConditionFn =>
+  condition('positive-' + key, label, (ctx) => {
+    const value = numberParam(ctx, key)
+    if (value === undefined) return ctx.parameters?.[key] === undefined ? 'UNKNOWN' : 'UNMET'
+    return value > 0 ? 'MET' : 'UNMET'
+  })
+
 /** Skill Hunter steals within the hour, Metamorphosen lasts a bounded time. */
 export const withinMinutes = (key: string, limit: number, label: string): ConditionFn =>
   condition(`within-${key}-${limit}`, label, (ctx) => {
     const elapsed = numberParam(ctx, key)
-    return elapsed === undefined ? 'UNKNOWN' : elapsed <= limit ? 'MET' : 'UNMET'
+    return elapsed === undefined ? 'UNKNOWN' : elapsed >= 0 && elapsed < limit ? 'MET' : 'UNMET'
   })
 
 /** Skill Hunter's four conditions, Rihan's solitary analysis: an explicit checklist. */

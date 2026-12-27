@@ -373,7 +373,10 @@ export function buildHumanFigure({
     legs,
     elbows,
     knees,
-    keepShoulderAnchors: isMorena(profile) || profile.likeness === 'borksen',
+    keepShoulderAnchors:
+      isMorena(profile) ||
+      profile.likeness === 'borksen' ||
+      ['prince-fugetsu', 'melody', 'kaiser'].includes(seen.human?.identity ?? ''),
   })
   applyHumanPosture({ figure, head, posture: profile.proportions?.posture })
   if (marionette && pose === 'idle') poseSilentMajority({ head, arms, legs }, 0)

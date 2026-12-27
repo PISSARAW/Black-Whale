@@ -1,4 +1,6 @@
 import {
+  condition,
+  bodyStateOf,
   asserted,
   auraModifier,
   buildManifest,
@@ -47,7 +49,19 @@ export const erigeron = defineAbility({
     mechanic: 'growth',
   },
 
-  conditions: [canUseNen(), isConscious()],
+  conditions: [
+    canUseNen(),
+    isConscious(),
+    condition('living', 'Croissance réservée au vivant', (ctx) => {
+      if (ctx.actionId === 'stop') return 'MET'
+      const id = ctx.targets[0]
+      if (!id || !ctx.worldState) return 'UNKNOWN'
+      const target = ctx.worldState.entities[id]
+      if (bodyStateOf(ctx, id) === 'DEAD') return 'UNMET'
+      if (target?.kind === 'CHARACTER' || target?.metadata?.living === true) return 'MET'
+      return target?.metadata?.living === false ? 'UNMET' : 'UNKNOWN'
+    }),
+  ],
 
   targets: [person()],
 
@@ -56,8 +70,8 @@ export const erigeron = defineAbility({
       label: 'Accélérer la croissance',
       evidence: shown({
         kind: 'chapter',
-        chapter: 380,
-        label: 'ch. 380 — la croissance accélérée à la paume',
+        chapter: 388,
+        label: 'ch. 388 — la croissance accélérée à la paume',
       }),
       conditions: [requiresTarget('Un être vivant est visé')],
       effects: [
@@ -76,8 +90,8 @@ export const erigeron = defineAbility({
       label: 'Amplifier une capacité',
       evidence: shown({
         kind: 'chapter',
-        chapter: 380,
-        label: 'ch. 380 — le soutien discret du camp Woble',
+        chapter: 388,
+        label: 'ch. 388 — le soutien discret du camp Woble',
       }),
       conditions: [
         requiresTarget('Un utilisateur est amplifié'),
@@ -98,8 +112,8 @@ export const erigeron = defineAbility({
       refusal: 'La capacité passe par la paume : sans contact, rien ne se transmet',
       evidence: shown({
         kind: 'chapter',
-        chapter: 380,
-        label: 'ch. 380 — le contact est montré à chaque usage',
+        chapter: 388,
+        label: 'ch. 388 — le contact est montré à chaque usage',
       }),
     },
 
@@ -108,8 +122,8 @@ export const erigeron = defineAbility({
       // Not a refusal: it works, badly. The cost line says how badly.
       evidence: shown({
         kind: 'chapter',
-        chapter: 380,
-        label: 'ch. 380 — le gain est marginal sur qui n’est pas entraîné',
+        chapter: 388,
+        label: 'ch. 388 — le gain est marginal sur qui n’est pas entraîné',
       }),
       conditions: [requiresTarget('Un non-entraîné est amplifié')],
       effects: [auraModifier({ mode: 'BOOST', effectiveness: 'marginal' })],

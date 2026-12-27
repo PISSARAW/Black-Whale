@@ -50,8 +50,8 @@ export const dowsingChain = defineAbility({
       label: 'Sonder une position',
       evidence: shown({
         kind: 'chapter',
-        chapter: 369,
-        label: 'ch. 369 — Kurapika situe ce qu’il cherche sans le voir',
+        chapter: 359,
+        label: 'ch. 359 — Kurapika situe ce qu’il cherche sans le voir',
       }),
       conditions: [requiresTarget('Une cible est sondée')],
       effects: [
@@ -71,8 +71,8 @@ export const dowsingChain = defineAbility({
       label: 'Sonder un objet',
       evidence: shown({
         kind: 'chapter',
-        chapter: 369,
-        label: 'ch. 369 — la chaîne cherche ce qui a été perdu de vue',
+        chapter: 359,
+        label: 'ch. 359 — la chaîne cherche ce qui a été perdu de vue',
       }),
       conditions: [requiresParameter('objectId', 'Un objet est sondé')],
       effects: [
@@ -88,8 +88,8 @@ export const dowsingChain = defineAbility({
       label: 'Détecter un mensonge',
       evidence: shown({
         kind: 'chapter',
-        chapter: 85,
-        label: 'ch. 85-86 — interrogatoire d’Uvogin ; ch. 380 — le pont 1',
+        chapter: 348,
+        label: 'ch. 348-86 — interrogatoire d’Uvogin ; ch. 380 — le pont 1',
       }),
       conditions: [requiresTarget('Un interrogé est visé')],
       effects: [
@@ -106,8 +106,8 @@ export const dowsingChain = defineAbility({
       // The ring finger is also a weapon: the same chain deflects and hits.
       evidence: shown({
         kind: 'chapter',
-        chapter: 76,
-        label: 'ch. 76 — la chaîne pare et frappe pendant le combat',
+        chapter: 68,
+        label: 'ch. 68 — la chaîne pare et frappe pendant le combat',
       }),
       conditions: [requiresTarget('Un adversaire est visé')],
       effects: [bodyState({ state: 'INJURED' })],

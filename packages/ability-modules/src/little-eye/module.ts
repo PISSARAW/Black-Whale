@@ -1,4 +1,6 @@
 import {
+  declaredFlag,
+  condition,
   asserted,
   buildManifest,
   canUseNen,
@@ -18,6 +20,23 @@ import {
 } from '@black-whale/ability-sdk'
 
 const scoutId = (animalId: string): string => `little-eye-${animalId}`
+
+const linkedHost = condition('host', 'Le petit animal porte cette sphère', (ctx) => {
+  const link = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+  const host = param(ctx, 'animalId')
+  return host && link?.targets[0]?.id === scoutId(host) ? 'MET' : 'UNMET'
+})
+const observedHere = condition('seen', 'Les sujets observés sont présents dans la pièce', (ctx) => {
+  const location = param(ctx, 'locationId')
+  const ids = listParam(ctx, 'observedEntityIds')
+  if (ctx.actionId === 'film' && !ids.length) return 'UNMET'
+  return ids.every((id) => {
+    const at = ctx.worldState?.presences[id]
+    return at?.certainty === 'CONFIRMED' && at.locationId === location
+  })
+    ? 'MET'
+    : 'UNMET'
+})
 
 /**
  * Little Eye — Sayird → Kurapika → Oito
@@ -57,15 +76,17 @@ export const littleEye = defineAbility({
       label: 'Poser la sphère sur un insecte volant (ou petit animal)',
       evidence: shown({
         kind: 'chapter',
-        chapter: 369,
-        label: 'ch. 369 — la sphère posée sur un hôte minuscule',
+        chapter: 364,
+        label: 'ch. 364 — la sphère posée sur un hôte minuscule',
       }),
       conditions: [
         isConscious(),
         requiresParameter('animalId', 'Un petit animal est choisi (hamster au maximum)'),
+        declaredFlag('smallHost', true, 'Animal vivant de la taille maximale d’un hamster'),
       ],
       effects: [
         spawnNenEntity({
+          reuseExisting: true,
           id: (ctx) => scoutId(param(ctx, 'animalId') ?? 'animal'),
           kind: 'NEN_ENTITY',
           label: 'Éclaireur Little Eye (Insecte volant)',
@@ -92,13 +113,15 @@ export const littleEye = defineAbility({
       label: 'Faire avancer l’éclaireur (Vol)',
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — la ronde des cafards, pièce par pièce',
+        chapter: 368,
+        label: 'ch. 368 — la ronde des cafards, pièce par pièce',
       }),
       // Deliberately no isConscious: the sphere keeps reporting even if its
       // holder passes out.
       conditions: [
         effectIsLive('effectId', 'La sphère est encore posée'),
+        linkedHost,
+        observedHere,
         requiresParameter('locationId', 'Une pièce est choisie'),
       ],
       effects: [
@@ -127,11 +150,19 @@ export const littleEye = defineAbility({
       label: 'Filmer les environs',
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — ce que voit l’hôte parvient à son porteur',
+        chapter: 368,
+        label: 'ch. 368 — ce que voit l’hôte parvient à son porteur',
       }),
       conditions: [
         effectIsLive('effectId', 'La sphère est encore posée'),
+        linkedHost,
+        observedHere,
+        condition('camera', 'L’éclaireur est dans la pièce filmée', (ctx) =>
+          ctx.worldState?.presences[scoutId(param(ctx, 'animalId') ?? '')]?.locationId ===
+          param(ctx, 'locationId')
+            ? 'MET'
+            : 'UNMET',
+        ),
         requiresParameter('locationId', 'Une pièce est choisie'),
       ],
       effects: [
@@ -152,11 +183,12 @@ export const littleEye = defineAbility({
       label: 'Contrôler à distance',
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — Oito dirige l’éclaireur à distance',
+        chapter: 368,
+        label: 'ch. 368 — Oito dirige l’éclaireur à distance',
       }),
       conditions: [
         effectIsLive('effectId', 'La sphère est encore posée'),
+        linkedHost,
         requiresParameter('locationId', 'Une direction ou pièce cible'),
         isConscious(),
       ],
@@ -176,8 +208,8 @@ export const littleEye = defineAbility({
       // only the attachment needs a conscious user, not the link.
       evidence: shown({
         kind: 'chapter',
-        chapter: 369,
-        label: 'ch. 369 — le lien survit à la perte de conscience du porteur',
+        chapter: 364,
+        label: 'ch. 364 — le lien survit à la perte de conscience du porteur',
       }),
       conditions: [effectIsLive('effectId', 'La sphère est encore posée')],
       effects: [setEffectState({ state: 'ACTIVE', attributes: { survivesUnconsciousUser: true } })],
@@ -194,8 +226,8 @@ export const littleEye = defineAbility({
       refusal: 'L’hôte est fragile : mangé ou écrasé, l’éclaireur est perdu avec lui',
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — les insectes disparaissent avec leurs hôtes',
+        chapter: 368,
+        label: 'ch. 368 — les insectes disparaissent avec leurs hôtes',
       }),
     },
 

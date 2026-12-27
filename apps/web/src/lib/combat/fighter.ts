@@ -66,6 +66,7 @@ export function advanceFighter(
   const moved = move(airborne, rival, context)
   return {
     ...moved,
+    ...advanceNenObligations(moved, context.dt),
     cooldown: Math.max(0, moved.cooldown - context.dt),
     guardWindow: Math.max(0, moved.guardWindow - context.dt),
     recoveryWindow: Math.max(0, moved.recoveryWindow - context.dt),
@@ -179,7 +180,21 @@ export function move(
   return { ...fighter, position: resolved }
 }
 
+function advanceNenObligations(fighter: FighterState, dt: number) {
+  const drain = Math.min(fighter.emperorSeconds ?? 0, dt)
+  return {
+    ...(fighter.forcedZetsu ? { forcedZetsu: Math.max(0, fighter.forcedZetsu - dt) } : {}),
+    ...(drain > 0
+      ? {
+          emperorSeconds: (fighter.emperorSeconds ?? 0) - drain,
+          lifespanSpentHours: (fighter.lifespanSpentHours ?? 0) + drain,
+        }
+      : {}),
+  }
+}
+
 export function setMode(fighter: FighterState, mode: FighterState['mode']): FighterState {
+  if (fighter.forcedZetsu) return fighter
   if (mode === 'zetsu') {
     return {
       ...fighter,
@@ -189,10 +204,17 @@ export function setMode(fighter: FighterState, mode: FighterState['mode']): Figh
       ken: false,
       en: null,
       shuObjectId: null,
+      hatsuSequence:
+        fighter.hatsuSequence?.id === 'ripper-cyclotron' ? null : fighter.hatsuSequence,
       ko: null,
     }
   }
-  return { ...fighter, mode }
+  return {
+    ...fighter,
+    mode,
+    hatsuPreparation:
+      fighter.hatsuPreparation?.id === 'parallel-future' ? null : fighter.hatsuPreparation,
+  }
 }
 
 export function setKen(fighter: FighterState, on: boolean): FighterState {

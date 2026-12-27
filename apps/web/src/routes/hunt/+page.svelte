@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { bindNenLoadout, equipNen } from '$lib/nen/loadout'
   import {
     clearCheckpoint,
     readCheckpoint,
@@ -27,12 +28,13 @@
   import { HUNT_DT, huntIsOver, type HuntWorld } from '$lib/hunt/loop'
   import { huntVerdict } from '$lib/hunt/presentation'
   import {
-    entraveCost,
+    canLayEntrave,
     huntReducer,
     initialHuntState,
     reachableEntrave,
     type HuntAction,
   } from '$lib/hunt/state'
+  import { canUseHuntAbility } from '$lib/hunt/useHatsu'
   import { HUNT_MANUAL_CONTROLS, HUNT_PAGE_KEYS } from '$lib/hunt/manualControls'
   import { duelRyuKey } from '$lib/hunt/duel/controllerRyu'
   import { STRIKE_THRESHOLD } from '$lib/hunt/duel/ryu'
@@ -342,19 +344,9 @@
     if (action.type === 'TAKE') playHuntCue('trap')
   }
 
-  let canLay = $derived(
-    game.hatsu.id === 'bungee-gum' &&
-      game.player.spaceId !== null &&
-      game.ledger.pool.available >= entraveCost(game) &&
-      game.player.nen === 'ten',
-  )
+  let canLay = $derived(canLayEntrave(game))
   let canTake = $derived(Boolean(reachableEntrave(game)))
-  const canUseHuntHatsu = $derived(
-    !game.duel &&
-      (game.hatsu.id === 'parallel-future'
-        ? game.player.nen === 'zetsu' && game.hatsu.window <= 0
-        : game.player.nen === 'ten' && game.player.atRest),
-  )
+  const canUseHuntHatsu = $derived(canUseHuntAbility(game))
 
   function onKeyDown(event: KeyboardEvent) {
     if (!briefed || finished) return
@@ -478,6 +470,15 @@
       player: { position, heading, spaceId, atRest: !moving, running: running && moving },
     })
   }
+
+  $effect(() => bindNenLoadout(
+    briefed ? [] : availableHatsuProfiles.map(({ id }) => id),
+    $locale === 'fr' ? 'Choisissez une technique autorisée par le contrat avant la traque.' : 'Choose a technique allowed by the contract before the hunt.',
+    (id) => {
+      selectedHatsu = id
+      game = freshGame()
+    },
+  ))
 
   onMount(() => {
     calm = prefersReducedMotion()
@@ -818,10 +819,7 @@
       contractLabel={contractMessages($locale).choose}
       {selectedVow}
       locale={$locale}
-      onSelect={(id) => {
-        selectedHatsu = id
-        game = freshGame()
-      }}
+      onSelect={equipNen}
       onSelectHunter={(id) => {
         selectedHunter = id
         game = freshGame()

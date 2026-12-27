@@ -78,6 +78,22 @@ export function walkable(point: Point, bridgeOpen: boolean) {
   return pastSeal()
 }
 
+/** Leorio’s emitted punch must be able to travel along the ground. */
+export function continuousSurface(origin: Point, target: Point, bridgeOpen: boolean) {
+  const steps = Math.max(1, Math.ceil(distance(origin, target) * 6))
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps
+    if (
+      !walkable(
+        { x: origin.x + (target.x - origin.x) * t, y: origin.y + (target.y - origin.y) * t },
+        bridgeOpen,
+      )
+    )
+      return false
+  }
+  return true
+}
+
 export function stepToward(from: Point, target: Point, seconds: number): Point {
   const length = distance(from, target)
   const step = walkingSpeed * seconds

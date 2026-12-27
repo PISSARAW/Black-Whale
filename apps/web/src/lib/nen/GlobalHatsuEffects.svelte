@@ -12,6 +12,8 @@
   import { mapState, type ZoomLevel } from '$lib/state/mapState.svelte'
   import {
     activeHatsu,
+    hatsuGate,
+    practiceOpen,
     activateHatsu,
     canActivateHatsu,
     consumeEmperorTimeHour,
@@ -41,6 +43,7 @@
     type StoredItem,
   } from './hatsuInteractions.js'
   import { loadProphecySheets } from './prophecySheets.js'
+  import { nenSurface, usesSiteEffects } from './surface'
   import { requiresCharacterTarget } from './siteHatsuTargets'
 
   const BONOLENOV_KINDS = new Set(['rhythm', 'impact', 'mimicry'])
@@ -158,17 +161,20 @@
   const inheritedCharacters = new Set<string>()
   $: tribunalCards = hatsuStatusFor($locale).tokens.tribunalCards
 
-  // The technique is read in the visitor's language; the id, kind and colour
-  // the branches below dispatch on are untouched by the overlay.
-  $: tourOwnsScarlet =
-    $activeHatsu?.kind === 'scarlet' && /(?:^|\/)tour\/?$/.test($page.url.pathname)
-  $: profile = $activeHatsu && !tourOwnsScarlet ? localizeHatsu($activeHatsu, $locale) : null
+  let surface: ReturnType<typeof nenSurface>
+  $: surface = nenSurface($page.url.pathname)
+  $: siteOwnsCast = !$practiceOpen && !$hatsuGate && $activeHatsu && usesSiteEffects(surface, $activeHatsu)
+  $: profile = $activeHatsu && siteOwnsCast ? localizeHatsu($activeHatsu, $locale) : null
   $: visualSignature = profile
     ? { ...visualSignatureFor(profile), manifestation: manifestationFor(profile, $locale) }
     : null
-  $: if (profile?.id !== previousId) {
+  $: if ((profile?.id ?? null) !== previousId) {
     const hadActiveHatsu = previousId !== null
-    const releasingHatsu = hadActiveHatsu && !profile
+    const releasingHatsu = hadActiveHatsu && !$activeHatsu
+    if (!profile && !releasingHatsu) {
+      siteSnapshot = null
+      capturedTechniques = []
+    }
     if (previousId !== 'pain-packer' || profile?.id !== 'rising-sun')
       cleanupTechniqueState(releasingHatsu)
     if (profile && !hadActiveHatsu) siteSnapshot = captureSiteState()
@@ -190,7 +196,7 @@
   // after the technique id changes: re-selecting Parallel Future while it is
   // already active makes it visible again without changing the id, and used to
   // leave the future overlay on forever.
-  $: if (profile?.kind === 'future' && $parallelFutureVisible && $tourFutureSeconds === null)
+  $: if ((profile?.kind === 'future' || (surface === 'world' && $activeHatsu?.kind === 'future')) && $parallelFutureVisible && $tourFutureSeconds === null)
     armFutureVision()
 
   function armFutureVision() {
@@ -680,7 +686,7 @@
   }
 
   function recordGuardianEvent(event: MouseEvent, eventElement: Element) {
-    if (profile?.kind !== 'guardian' || eventElement.closest('[data-hatsu-ui]')) return
+    if (profile?.kind !== 'guardian' || eventElement.closest('[data-hatsu-ui], [data-hatsu-pass]')) return
     const target = eventElement.closest<HTMLElement>(
       'a, button, article, section, li, [role="button"], h1, h2, h3, p',
     )
@@ -756,7 +762,7 @@
     // A door goes wherever the archive can be stood in — the map is only the
     // richest of those states. Refusing everything outside `.map-canvas` made
     // the technique look broken on every other page, silently.
-    if ((event.target as Element).closest('[data-hatsu-ui]')) return
+    if ((event.target as Element).closest('[data-hatsu-ui], [data-hatsu-pass]')) return
     event.preventDefault()
     event.stopPropagation()
     if (portalAnchors.length >= 2) portalAnchors = []
@@ -1082,8 +1088,7 @@
     if (!target) {
       // Character-bound techniques only have targets on the ship map. Saying so
       // beats swallowing the click with no explanation.
-      if (requiresCharacter)
-        status = `${profile.name} needs a Nen user · open the ship map and click a character marker`
+      if (requiresCharacter) status = profile.instruction
       return
     }
     // Navigation remains usable while a Hatsu is active. Ordinary page
@@ -1147,6 +1152,7 @@
 
   onMount(() => {
     const move = (event: PointerEvent) => {
+      if (!profile || (event.target as Element)?.closest?.('[data-hatsu-ui], [data-hatsu-pass]')) return
       cursor = { x: event.clientX, y: event.clientY }
       if (
         profile &&
@@ -1171,7 +1177,7 @@
         const nearby = document
           .elementFromPoint(event.clientX, event.clientY)
           ?.closest<HTMLElement>('a,button,article,section,[role="button"]')
-        if (nearby && !nearby.closest('[data-hatsu-ui]')) {
+        if (nearby && !nearby.closest('[data-hatsu-ui], [data-hatsu-pass]')) {
           const rect = nearby.getBoundingClientRect()
           const distance = Math.hypot(
             event.clientX - (rect.left + rect.width / 2),

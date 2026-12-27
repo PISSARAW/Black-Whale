@@ -7,7 +7,7 @@ const CYCLOTRON = 0xf2c34f
 /**
  * How many turns the ring is drawn against.
  *
- * Ch. 92's figure, and the same one `ripper.ts` reasons from: fifteen rotations
+ * Ch. 226's figure, and the same one `ripper.ts` reasons from: fifteen rotations
  * and what fifteen rotations did to a body that was not going to be moved by
  * being pushed. The ring is at its widest and its fastest there and stops
  * growing past it, because the archive stops counting there.

@@ -13,6 +13,15 @@ export default defineConfig(({ isSsrBuild }) => ({
   define: {
     'import.meta.env.THEORY_OUTPUT': JSON.stringify(process.env.BLACK_WHALE_WEB_OUTPUT ?? 'build'),
   },
+  server: {
+    fs: {
+      allow: [
+        './demos/sarasa/meteor-city',
+        './demos/succession-opening/foundingWardrobe.ts',
+        './demos/succession-opening/foundingWardrobeDetails.ts',
+      ],
+    },
+  },
   test: {
     // Keep complete combat matrices within the memory budget of development machines.
     maxWorkers: 3,

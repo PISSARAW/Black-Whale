@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { bindNenLoadout, equipNen } from '$lib/nen/loadout'
   import { onMount, untrack } from 'svelte'
   import {
     createNenTechniqueState,
@@ -324,7 +325,7 @@
     }
     if (briefing) {
       const ability = INFILTRATION_HATSU[slot]
-      if (ability) runModeCommand(event, () => send({ type: 'SELECT_HATSU', id: ability.id }))
+      if (ability) runModeCommand(event, () => equipNen(ability.id))
       if (code === 'Enter') runModeCommand(event, begin)
       return
     }
@@ -363,6 +364,12 @@
     persistProgress()
     if (finished) recordResult()
   }
+
+  $effect(() => bindNenLoadout(
+    briefing && game.clock === 0 ? INFILTRATION_HATSU.map(({ id }) => id) : [],
+    $locale === 'fr' ? 'Équipez une technique d’infiltration pendant le briefing.' : 'Equip an infiltration technique during the briefing.',
+    (id) => send({ type: 'SELECT_HATSU', id }),
+  ))
 
   onMount(() => {
     campaign = loadCampaign() ?? campaign

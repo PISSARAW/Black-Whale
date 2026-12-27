@@ -1,0 +1,52 @@
+001|Conserver la descente continue. Le contour des crêtes reste le repère à travers le voile.
+002|Garder le pneu au premier plan comme repère de profondeur jusqu’à son passage devant la fumée.
+003|Raccorder la pente de la piste à la sortie du voile. Garder libre le centre du couloir.
+004|Isoler le bord sombre du boîtier sur la ferraille claire pour suivre sa rotation jusqu’au raccord.
+005|Incliner la tête de Franklin vers la bande. Garder les yeux sur le boîtier pendant la réponse.
+006A|Abaisser le menton en fin de poussée. Resserrer les paupières pour tenir le regard sur la cassette.
+006B|Relever les yeux de Franklin vers Sharl. Ouvrir la bouche de Sharl sur les deux temps du récit.
+007|Incliner la tête de Sharl et resserrer les paupières sur « vingt ». Relâcher le regard à l’écoute.
+008|Déplacer les pupilles vers le haut avant le mouvement de tête. Refermer la bouche sur l’alerte.
+009A|Alléger les lignes du sol autour de la pierre. Conserver le dernier rebond et la tenue au sol.
+009B|Redresser la tête de Kuroro. Orienter les regards vers la crête tout en gardant la bande contre le corps.
+010|Détacher les jambes d’Uvô du tas de rebuts pour suivre le transfert de poids vers le pied haut.
+011|Séparer le contour de Machi des lignes du talus dès son entrée derrière Uvô.
+012A|Abaisser le regard d’Uvô vers le groupe. Garder les paupières serrées après la fermeture de bouche.
+012B|Relever les yeux de Sharl et incliner la tête sur la moquerie. Tenir le sourire à la fermeture.
+013A|Tenir deux images le regard plongeant d’Uvô. Garder Machi lisible au second plan.
+013B|Tracer la pierre à l’approche et au contact. Fermer les yeux de Sharl à l’image 969, avant le recul du buste.
+014|Plier le buste sur les jambes. Garder le poids bas jusqu’au dernier appui du décompte.
+015|Replier les jambes en montée, puis avancer les pieds avant le contact. Dégager les bras du torse.
+016|Relever le point de vue pour retrouver les deux pieds. Marquer le contact à 1032 puis la flexion à 1036.
+017|Maintenir la ligne des épaules en travers du passage. Diriger les yeux de Franklin vers Uvô pendant sa réplique.
+018|Distinguer le passage des doigts sous la tranche et la pression des pouces. Les deux mains portent la bande à 1109.
+019|Ouvrir la paume droite et détacher ses doigts du boîtier. La main gauche assure seule la sortie.
+020|Décaler les bras du buste pour dégager le pivot. Marquer sous la semelle le pied qui porte la rotation.
+021|Opposer les bras aux jambes. Limiter l’ombre de contact aux pieds proches du sol.
+022|Resserrer les paupières et opposer les regards de part et d’autre de Franklin.
+023|Maintenir le regard horizontal au-dessus du geste vers le sol. Détacher la paume du fond.
+024A|Écarter la caisse du champ et décaler Sharl. Garder le pied d’appui et le trajet du bras visibles ensemble.
+024B|Ramener les yeux de Kuroro en arrière. Garder la bouche fermée pendant le pas suspendu.
+025|Dégager les chaussures de Franklin et séparer le coude du flanc. Ancrer la riposte avant le recul d’Uvô.
+026|Décaler les avant-bras en hauteur et redessiner les deux poings à 1337. Rouvrir les yeux avant l’appel.
+027|Ouvrir la silhouette en relance. Renforcer le contact du pied chargé puis laisser la piste se dégager.
+028|Conserver la plongée. Réduire le contraste des rebuts pour suivre la traversée de Kuroro.
+029|Stabiliser les yeux au ralentissement. Garder le menton disponible pour la recherche du moteur.
+030|Réserver le trait le plus soutenu à la moto et aux deux passagers dès leur apparition dans la trouée.
+031|Relever les yeux avec le menton. Élargir les paupières à 1516 puis fixer la direction du bruit.
+032A|Isoler le contour du pneu du dessin de la piste. Préserver la zone de contact au freinage.
+032B|Séparer le guidon et les passagers du décor. Conserver la compression puis le retour à l’équilibre.
+033|Dégager le visage de Kuroro du premier plan. Orienter le regard vers Phinks et tenir la bouche fermée.
+034|Abaisser les pupilles au premier mot. Replacer la bouche à l’intérieur du profil pendant la réponse.
+035A|Orienter les yeux de Phinks vers Kuroro. Garder la demande lisible quand la main quitte le guidon.
+035B|Ramener le regard vers la main. Décaler la bouche du bord de la joue à l’amorce de la question.
+036|Séparer les pouces sur la tranche. Phinks serre à 1742, Kuroro ouvre la main à 1745. Incliner ensuite le boîtier vers le guidon.
+037|Plisser les yeux de Phinks pendant la confidence. Tenir le sourire sur la pause et rouvrir les yeux pour le départ.
+038|Distinguer les épaules de Kuroro de la silhouette de la moto au croisement.
+039|Alléger le fond de la trouée. Garder le contour de la moto lisible jusqu’à la fin du suivi.
+040|Maintenir le regard dans la direction du départ. Abaisser les pupilles et resserrer les paupières à 1929.
+041|Détacher le contour du col et de la main. Laisser apparaître le coin du boîtier en dernier.
+042|Faire pivoter la cassette autour du coin tenu pour présenter la tranche et masquer l’étiquette avant le souvenir.
+043|Reprendre la prise de Phinks au guidon. Fixer les centres des bobines et réserver l’ocre à la leçon 20.
+044A|Recaler la main de Kuroro sur les mêmes bobines. Le changement de prise et l’étiquette verte révèlent la seconde bande.
+044B|Retrouver le contour du buste et du poignet sur le fond clair. Conserver la descente de la main vers le raccord.

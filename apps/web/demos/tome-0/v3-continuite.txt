@@ -1,0 +1,258 @@
+dawn 03.05 12 @Lukso · Le pays des Kurta
+square 02.06 8
+marketTalk 03.01 7 Vous les avez vus passer ?
+door 03.01-A 6 Les garçons ? À l’aube.|Avec une poignée de feuilles.
+race 03.04 8
+woods 07.02 4
+bank 04.05 9
+bet 04.05 8 La première qui passe entre les pierres|a gagné.
+leaves 04.05 6
+pick 04.05 7 Je prends la jaune.
+tease 04.05 6 Tu choisis toujours la mienne !
+current 04.05 9
+listen 04.05 7 Écoute. Ça tourne, près du bord.
+eddy 04.05 6
+win 04.05 8 Tu vois ? Elle est passée !
+rest 04.05 9
+question 04.05 8 Tu crois qu’elle ira jusqu’à la mer ?
+answer 04.05 7 Si elle évite les deux prochaines pierres.
+crack 04.05 6
+turn 04.05 5 T’as entendu ?
+approach 04.05 7
+P08.01 08.01 9
+P08.02 08.02 5 Pairo… elle respire.
+P08.04 08.04 8 Tu comprends ce qu’elle dit ?
+P08.05 08.05 5
+P08.05-A 08.05-A 4 De l’eau !
+P10.02 10.02 5
+P09.01 09.01 12 Je m’appelle Sheila. ~ Shi… la ? ~ Oui. Et vous ?
+P09.03 09.03 8 Lui, c’est Pairo. ~ Et toi ? ~ Kurapika.
+P09.04 09.04 9 J’aimerais vous donner quelque chose.|C’est mon livre préféré.
+P09.02-A 09.02-A 6
+P09.02-B 09.02-B 12 @Meteor City · Des années plus tôt
+P10.04-B 10.04-B 11 Quand j’étais petite, on se retrouvait|pour doubler des films. ~ On jouait tous les rôles à nous seuls.
+P10.04-C 10.04-C 9 Alors… qui veut faire le héros ?
+P10.04-D 10.04-D 10 Moi ! ~ On pourrait essayer chacun notre tour.
+P10.01 10.01 11
+P10.03 10.03 8 Ce signe-là, on l’a déjà vu. ~ C’est le même que sur la couverture.
+P10.04 10.04 6
+P10.04-A 10.04-A 9 Et là, le chasseur entend des pas|derrière lui…
+P10.05 10.05 13 Encore une page. ~ Juste une.
+P09.07 09.07 9
+P11.01 11.01 10 « Ma jambe va mieux.|Il est temps de reprendre la route. »
+P11.02 11.02 13 « Gardez le livre. Vous saurez bientôt|le lire sans moi. » ~ « Merci pour tout. Sheila. »
+P11.04 11.04 4
+P11.05 11.05 5 Rendez-le-moi !
+P12.01 12.01 8 C’est le seul livre qu’on ait du dehors !
+P12.09 12.09 9 Tu en es où ? ~ Pourquoi ? Vous l’avez lu ?
+P12.06 12.06 7 J’aimerais bien connaître la fin.
+P13.02 13.02 8
+P05.01 05.01 10 @Un an plus tard
+P05.04 05.04 9 Tu crois qu’on pourra partir un jour,|comme Sheila ?
+P05.06 05.06 10 Quand on se met en colère,|nos yeux deviennent écarlates.
+P06.02 06.02 8 Et si quelqu’un nous voyait ?
+P06.03 06.07 9 Tu sais ce que disent les adultes… ~ Il y a des gens qui nous chercheraient|rien que pour nos yeux.
+P06.05 06.05 6 Kurapika ?
+P06.06 06.06 4
+P06.07 06.07 6 Tu pourrais attendre ma réponse…
+P02.06 02.06 7
+P01.03 01.03 14 Monsieur… ~ Laissez-moi passer l’épreuve.|Je veux sortir du village.
+P02.01 02.01 7 Je suis prêt. Je vous le jure.
+P02.02 02.02 4
+P14.02 14.02 9 Et si un collectionneur|reconnaissait tes yeux ?
+P13.01 13.01 8 Je saurai garder mon calme.
+P13.07 13.07 9 Et tes parents ?|Tu leur as demandé leur avis ?
+P02.05 02.05 5
+P14.04 14.04 8
+P15.03 15.03 10 Maman, il doit bien y avoir un médecin|qui puisse soigner Pairo.
+P15.04 15.04 9 Et c’est toi qui vas le trouver ? ~ Oui.
+P15.01 15.01 10
+P15.02 15.02 11
+P16.06 16.06 10 On ne peut pas t’accompagner, tu sais. ~ Je sais.
+P16.07-A 16.07-A 8 Alors, montre-nous ce que tu as appris.
+P16.08 16.08 9
+P17.01 17.01 10 @Le jour de l’examen
+P17.02 17.02 7
+P17.03 17.03 4
+P17.04 17.04 8 Trois épreuves. D’abord, la langue|qu’on parle à l’extérieur.
+P18.01 18.01 6 Tu peux commencer, Kurapika.
+P18.02 18.02 6 J’ai fini.
+P18.03 18.03 8 Aucune faute.
+P18.04 18.04 6
+P18.05 18.05 5 Ensuite, tes connaissances du monde.
+P18.06 18.06 10 Vous avez oublié une réponse possible. ~ Ah bon ?
+P18.07 18.07 9 Il a raison. ~ Les deux premières épreuves sont réussies.
+P19.03 19.03 10 Il reste la plus difficile.|La maîtrise de soi.
+P19.04 19.04 9 Tu iras à Nancha acheter|ce dont le village a besoin.
+P19.07 19.07 6 Et comment vous saurez|si j’ai perdu mon calme ?
+P20.01 20.01 9 Avec ces gouttes.
+P20.03 20.03 11 Si tes yeux deviennent écarlates,|ils le resteront jusqu’à ton retour.
+P20.04 20.04 5
+P21.04 21.04 7 Si tu rentres les yeux rouges, tu échoues.
+P21.03 21.03 6
+P21.05 21.05 8 Choisis quelqu’un pour t’accompagner.
+P22.01 22.01 6
+P22.03 22.03 5 Je choisis Pairo.
+P22.03-A 22.03-A 4
+P22.05 22.05 6
+P22.07 22.07 7 Vous avez dit que je pouvais choisir.
+P23.01 23.01 7 Très bien.
+P23.02 23.02 5 Moi ?
+P23.03 23.03 9 Tu es sûr de toi ? ~ Je ne partirai pas sans toi.
+P23.05 23.05 6
+P23.06 23.06 6
+P23.07 23.07 4 Donnez, je vais le faire.
+P23.08 23.08 2
+P24.01 24.01 5
+P24.03 24.03 4 Je t’aide ?
+P24.05-A 24.05-A 3
+P24.05 24.05 5 Ça va. Je l’ai.
+P24.08 24.08 4
+P24.09 24.09 4
+P25.01 25.01 10
+P25.02 25.02 8 Vous devez rentrer demain.|Tous les deux.
+P25.02-A 25.02-A 5
+P25.03 25.03 5 On sera à l’heure !
+P25.04 25.04 6
+P26.01 26.01 9
+P26.03 26.03 8 La rivière descend jusqu’à Nancha.
+P26.04-A 26.04-A 5
+P26.04 26.04 8 Il faudra aussi garder du temps|pour rentrer.
+P26.05 26.05 6 Alors on fait la course ?
+P26.02 26.02 8
+P26.06 26.06 9
+P26.07-A 26.07-A 9
+P27.01 27.01 6 Tu dors, Pairo ?
+P27.03 27.03 7
+P27.05 27.05 4
+P27.05-A 27.05-A 2
+P27.06 27.06 6
+P27.07 27.07 8 C’est moi qui ai glissé.|C’est toi qui as voulu me retenir.
+P26.07 26.07 10 Depuis ce jour, tes yeux et tes jambes|vont de plus en plus mal.
+P28.03 28.03 6
+P28.04 28.04 9 Je te trouverai un médecin.
+P30.01 30.01 11.1 @Nancha · Le lendemain matin
+P30.01-A 30.01-A 9.25
+P30.02 30.02 8.33 Tu as vu la taille de ce marché ?
+P30.04-A 30.04-A 7.4 D’abord, les courses.
+P31.01 31.01 7.4
+P31.02 31.02 6.48
+P31.06 31.06 9.25
+P31.07 31.07 8.33 Je peux me débrouiller tout seul, Kurapika. ~ D’accord. Je t’attends ici.
+P32.01 32.01 9.25
+P32.04 32.04 3.7
+P32.05 32.05 5.55
+P33.02 33.02 5.55 Pairo ! Ça va ?
+P33.03 33.03 8.33
+P33.04 33.04 7.4 Je vous ai vus le bousculer !
+P33.06 33.06 7.4 Tu veux payer à sa place ?
+P33.07 33.07 5.55
+P34.02 34.02 9.25 Combien pour le nettoyage ?
+P34.04 34.04 8.33 J’ai mes économies sur moi. ~ Ça devrait suffire.
+P34.06 34.06 5.55
+P34.07 34.07 3.7
+P35.02 35.02 2.5
+P35.03 35.03 4
+P35.04 35.04 4.62
+P35.05 35.05 7.4 Kurapika, regarde-moi.|Pense à l’épreuve.
+P36.04 37.01 8.33
+P37.01 37.01 7.4
+P37.02 37.02 7.4
+P37.03 37.03 5 Attendez… Il en reste sous le comptoir.
+P37.04 37.04 7.4 Tiens, j’en ai retrouvé une autre.
+P37.06-A 37.06-A 4.62
+P37.05 37.05 5 Merci. On n’aurait jamais tout retrouvé.
+P37.07 37.07 8.33 J’aurais dû insister. Excusez-moi.
+P37.07-A 37.07-A 6.48
+P38.01 38.01 9.25
+P38.02 38.02 13 On a tout ! Ils nous ont bien aidés. ~ On fait un tour ? ~ Je préfère rentrer.
+P38.03-A 38.03-A 9.25
+P39.01 39.01 9.25
+P39.02 39.01 8.33 Vous avez oublié de nous payer.
+P39.03 39.03 6.48 Encore eux…
+P40.04 40.04 8.33 Laissez-nous vos sacs et on est quittes.
+P40.05 40.05 4.62
+P41.01 41.01 7.4 Je vais appeler la police.
+P41.02 41.02 6.48
+P41.03 41.03 3
+P41.05 41.05 6.48
+P41.06 41.06 4
+P41.07 41.07 2.02
+P42.01 42.01 0.73
+P42.02 42.02 1.23
+P42.03 42.03 3.36
+P42.05 42.05 6.48 Je vais bien. Viens.
+P42.06 42.06 7 Tu vas traîner ce boulet toute ta vie ?
+P43.02 43.02 1.68
+P44.01 44.01 0.93
+P44.02 44.02 0.56
+P45.01 45.01 0.9
+P45.02 45.02 1.03
+P46.01 46.01 0.95
+P46.02 46.02 2.8
+P47.03 47.03 2.8
+P48.01 48.01 6.48 Kurapika, arrête !
+P48.02 48.02 7.4
+P48.05 48.05 9.25 On nous a payés pour vous mettre en colère ! ~ Qui ?
+P49.04 49.04 8.33 Un vieux avec une pointe sur la tête ?
+P49.02 49.02 4.62 Oui, votre doyen !
+P49.03 49.03 8.33 Et ce que tu as dit sur Pairo ?
+P49.08 49.08 7.4 Ça… c’était moi.
+P50.01 48.02 9.25
+P50.03 50.03 9.25 Rappelle-le. Dis-lui ce qui s’est passé.
+P51.01 51.01 10.18 On a dépassé les bornes.|Gardez votre argent.
+P51.02 51.02 4.62
+P51.04 51.04 7.4
+P51.06 51.06 1.7
+P51.07 51.07 3.7
+P52.01 52.01 7.4
+P52.02 52.02 8.33 Éloignez-vous de ces garçons !
+P52.04 52.04 6.48 Ces yeux rouges… Des démons !
+P53.01 53.01 4
+P53.03 53.03 7.4
+P53.04 53.04 4
+P53.04-A 53.04-A 8.33 Viens, Kurapika. On rentre.
+P53.05 53.05 9.25
+P53.06 53.06 10.18
+P54.07 54.07 9.25
+P54.01 54.01 9.25 Elle nous avait aidés, au magasin. ~ C’est elle qui a retrouvé la dernière pièce.
+P54.04 54.04 11.1 Elle m’a vu comme ça…|J’ai tout gâché.
+P55.01 55.01 7.4 Tu devrais te regarder.
+P55.05 55.05 7.4 Mes yeux… Ils sont redevenus normaux !
+P55.06 55.06 9.25 J’ai remplacé ses gouttes par les miennes.
+P55.08 55.08 6
+P55.08-A 55.08-A 7.4 J’avais entendu le doyen au téléphone.
+P55.07 55.07 10.18 S’il pouvait tricher, moi aussi.
+P55.11 55.11 10.18
+P56.03-A 56.03-A 11.1 @Lukso
+P57.02 57.02 11.1 Kurapika, tu as réussi. ~ Tu peux quitter le village.
+P57.01 57.01 5.55
+P57.03 57.03 6.48
+P57.04 57.04 10.18 Voici le dossier médical de Pairo.
+P57.04-A 57.04-A 8.33 Vous saviez…
+P57.05 57.05 10.18 Donne-le au médecin que tu trouveras.
+P57.07 57.07 11.1
+P58.01 58.04 10.18 @Le jour du départ
+P58.02 58.04 9.25 Mange à ta faim. ~ Et écris-nous.
+P58.02-A 58.02-A 7.4
+P58.04 58.04 9.25
+P58.03 58.04 7.4 Pairo !
+P59.01 59.01 9.25 Dès que j’aurai trouvé un médecin,|je reviendrai te chercher.
+P58.06 58.06 5
+P59.03-A 59.03-A 9.25 Et toutes les aventures de notre livre ?
+P59.05 59.05 6.48 On les vivra ensemble.
+P59.07 59.07 9.25 Promets-moi juste une chose.
+P60.02 60.02 6.48
+P60.01 60.01 11.1 Quand tu rentreras et que je te demanderai|si tu t’es bien amusé…
+P59.06 59.06 8.33 … je veux que tu puisses me dire oui.
+P62.02 62.02 7.4 Promis.
+P61.02 61.02 11.1
+P61.03 61.03 10
+P62.03 62.03 9
+P63.01 63.01 8
+returnBank 04.05 8
+empty 02.06 10
+P63.02 63.02 6.4
+P63.03 63.03 7.68
+P63.03-A 63.03-A 9
+P63.04 63.04 11.52

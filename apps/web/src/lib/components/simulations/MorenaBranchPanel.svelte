@@ -88,6 +88,17 @@
         <dd>{game.hand.length}</dd>
       </div>
     </dl>
+    {#if !state.witnessed && !game.proxied && state.gameEffectState !== 'ENDED' && (game.phase !== 'over' || (game.kissed && (game.verdict === 'infected' || game.verdict === 'forced')))}
+      <form method="POST" action="?/morena">
+        <input type="hidden" name="branchId" value={branchId} /><input
+          type="hidden"
+          name="actorId"
+          value={actorId}
+        /><input type="hidden" name="command" value="witness-murder" /><button type="submit"
+          >Witness the murder</button
+        >
+      </form>
+    {/if}
     {#if game.phase === 'asking'}
       <div class="actions">
         {#each QUESTION_CARDS.filter( (question) => game?.questions.includes(question) ) as question (question)}
@@ -180,18 +191,7 @@
               >Close the game effect</button
             >
           </form>{/if}
-        {#if !state.witnessed && game.kissed && (game.verdict === 'infected' || game.verdict === 'forced')}
-          <form method="POST" action="?/morena">
-            <input type="hidden" name="branchId" value={branchId} /><input
-              type="hidden"
-              name="actorId"
-              value={actorId}
-            /><input type="hidden" name="command" value="witness-murder" /><button type="submit"
-              >Witness the murder</button
-            >
-          </form>
-        {/if}
-        {#if state.witnessed && state.networkEffectId && !state.members.some((member) => member.memberId === state.candidateId)}
+        {#if state.witnessed && game.kissed && !game.proxied && (game.verdict === 'infected' || game.verdict === 'forced') && state.networkEffectId && !state.members.some((member) => member.memberId === state.candidateId)}
           <form method="POST" action="?/morena">
             <input type="hidden" name="branchId" value={branchId} /><input
               type="hidden"

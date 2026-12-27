@@ -1,4 +1,5 @@
 import {
+  condition,
   buildManifest,
   canUseNen,
   defineAbility,
@@ -65,7 +66,18 @@ export const luiniSpatialTeleportation = defineAbility({
       }),
       conditions: [
         requiresParameter('fromLocationId', 'Une pièce d’ancrage est choisie'),
-        locationIsSealed('La porte de la pièce d’ancrage est fermée'),
+        condition('unburned', 'Une pièce perdue ne peut plus servir', (ctx) =>
+          Object.values(ctx.worldState?.effects ?? {}).some(
+            (e) =>
+              e.abilityId === ctx.abilityId &&
+              e.source.id === ctx.actorId &&
+              e.attributes.burned &&
+              e.attributes.anchorLocationId === param(ctx, 'fromLocationId'),
+          )
+            ? 'UNMET'
+            : 'MET',
+        ),
+        locationIsSealed('La porte de la pièce d’ancrage est fermée', 'fromLocationId'),
       ],
       effects: [
         effect({
@@ -91,10 +103,22 @@ export const luiniSpatialTeleportation = defineAbility({
       }),
       conditions: [
         requiresParameter('locationId', 'Une destination est choisie'),
+        condition('anchored', 'La pièce a été ancrée et reste active', (ctx) =>
+          Object.values(ctx.worldState?.effects ?? {}).some(
+            (e) =>
+              e.abilityId === ctx.abilityId &&
+              e.source.id === ctx.actorId &&
+              e.state === 'ACTIVE' &&
+              !!e.attributes.anchorLocationId &&
+              e.attributes.anchorLocationId === param(ctx, 'fromLocationId'),
+          )
+            ? 'MET'
+            : 'UNMET',
+        ),
         // The timeline is the activation condition: Luini can only reach a room
         // his own presence history already contains.
         locationAlreadyVisited('La destination a déjà été visitée par Luini'),
-        locationIsSealed('La porte de la pièce d’ancrage est fermée'),
+        locationIsSealed('La porte de la pièce d’ancrage est fermée', 'fromLocationId'),
       ],
       effects: [
         portal({ attributes: { transitSpace: 'private' } }),

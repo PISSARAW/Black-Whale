@@ -22,6 +22,16 @@ function world(mutate: (state: WorldState) => void = () => {}): WorldState {
   for (const [id, label] of characters) {
     state.entities[id] = { id, kind: 'CHARACTER', label, metadata: { mentalState: 'ACTIVE' } }
   }
+  state.effects.cohort = {
+    id: 'cohort',
+    source: { id: 'prince-halkenburg', kind: 'CHARACTER' },
+    abilityId: 'grimmel-the-dissonance',
+    kind: 'CUSTOM',
+    state: 'ACTIVE',
+    targets: [],
+    attributes: { requiresSharedWill: true, memberIds: ['bearer'] },
+    startedAt: CURSOR,
+  }
   state.abilitiesByOwner['prince-halkenburg'] = ['grimmel-the-dissonance']
   state.abilitiesByOwner['morena-prudo'] = ['contagion']
   state.abilitiesByOwner['prince-camilla'] = ['cats-name']
@@ -50,6 +60,7 @@ describe('Grimmel the Dissonance', () => {
         targets: ['guard-1'],
         targetRefs: [{ id: 'guard-1', kind: 'CHARACTER' }],
         parameters: {
+          sharedWill: true,
           consciousnessId: 'mind-guard-1',
           fromBodyId: 'body-guard-1',
           otherConsciousnessId: 'mind-bearer',
@@ -91,7 +102,10 @@ describe('Grimmel the Dissonance', () => {
         actionId: 'shoot',
         targets: ['guard-1'],
         parameters: {
+          sharedWill: true,
           consciousnessId: 'mind-guard-1',
+          fromBodyId: 'body-guard-1',
+          toBodyId: 'body-bearer',
           otherConsciousnessId: 'mind-bearer',
         },
       }),
@@ -226,7 +240,7 @@ describe("Cat's Name", () => {
       }),
     )
     let branchState = branches.append('what-if-387', armed.events ?? []).state
-    const curseId = Object.keys(branchState.effects)[0]!
+    const curseId = Object.values(branchState.effects).find((e) => e.abilityId === 'cats-name')!.id
     expect(branchState.effects[curseId]?.state).toBe('DORMANT')
     expect(branchState.effects[curseId]?.attributes['masked']).toBe(true)
 

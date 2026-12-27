@@ -1,4 +1,6 @@
 import {
+  condition,
+  bodyStateOf,
   bodyState,
   buildManifest,
   canUseNen,
@@ -48,7 +50,7 @@ export const catsName = defineAbility({
     mechanic: 'post-mortem',
   },
 
-  conditions: [canUseNen()],
+  conditions: [canUseNen({ automaticTrigger: 'trigger' })],
 
   targets: [self()],
 
@@ -92,13 +94,26 @@ export const catsName = defineAbility({
       conditions: [
         effectIsLive('effectId', 'La contre-attaque est armée'),
         requiresParameter('killerId', 'Le meurtrier est identifié'),
+        condition('direct-kill', 'Le porteur est mort et son meurtrier est vivant', (ctx) => {
+          const body = ctx.worldState?.entities[param(ctx, 'bodyId') ?? '']
+          const killer = param(ctx, 'killerId')
+          if (!body || !killer) return 'UNKNOWN'
+          if (body.kind !== 'BODY' || body.originalCharacterId !== ctx.actorId) return 'UNMET'
+          if (bodyStateOf(ctx, body.id) !== 'DEAD' || killer === body.id) return 'UNMET'
+          const curse = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+          if (curse?.state !== 'DORMANT' || curse.attributes.trigger !== 'owner-killed')
+            return 'UNMET'
+          return ['ALIVE', 'INJURED'].includes(ctx.worldState?.bodyStates[killer] ?? '')
+            ? 'MET'
+            : 'UNMET'
+        }),
       ],
       effects: [
         setEffectState({ state: 'TRIGGERED' }),
         bodyState({ bodyId: (ctx) => param(ctx, 'killerId'), state: 'DEAD' }),
         // The resurrection, as a body-state transition like any other.
         bodyState({
-          bodyId: (ctx) => param(ctx, 'bodyId') ?? 'prince-camilla',
+          bodyId: (ctx) => param(ctx, 'bodyId'),
           state: 'ALIVE',
         }),
       ],
@@ -115,6 +130,7 @@ export const catsName = defineAbility({
         chapter: 416,
         label: 'ch. 416 — Benjamin évite de tuer Camilla directement',
       }),
+      conditions: [effectIsLive()],
       effects: [setEffectState({ state: 'DORMANT', attributes: { defused: true } })],
     },
 

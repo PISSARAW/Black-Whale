@@ -1,3 +1,7 @@
 import { readable } from 'svelte/store'
-// The isolated Vite fixture has no SvelteKit router. Only the footer's locale link consumes it.
-export const page = readable({ url: new URL('http://localhost/fr/fighting/characters') })
+
+// No server-side roster restrictions in this isolated SvelteKit page fixture.
+export const page = readable({
+  url: new URL('http://localhost/fr/fighting/characters'),
+  data: {},
+})

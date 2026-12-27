@@ -5,7 +5,11 @@ import {
   defineAbility,
   isConscious,
   param,
-  perceptionMask,
+  effect,
+  effectId,
+  effectIsLive,
+  condition,
+  type EffectBuilder,
   person,
   requiresTarget,
   setEffectState,
@@ -20,6 +24,19 @@ import {
  * That contrast is the point — the site can tell *who is where* apart from *who
  * seems to be where*.
  */
+const touch = condition('touch-other', 'Toucher une seule autre personne', (ctx) =>
+  ctx.targets.length === 1 && ctx.targets[0] !== ctx.actorId ? 'MET' : 'UNMET',
+)
+const revert: EffectBuilder = (ctx) => {
+  const mask = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+  const paired = mask?.attributes.pairedMask
+  const other = typeof paired === 'string' ? ctx.worldState?.effects[paired] : undefined
+  const events = setEffectState({ state: 'ENDED' })(ctx)
+  if (other && other.state !== 'ENDED' && other.attributes.pairedMask === mask?.id)
+    events.push(...setEffectState({ state: 'ENDED', effectId: other.id })(ctx))
+  return events
+}
+
 export const convertHands = defineAbility({
   id: 'convert-hands',
   name: 'Convert Hands',
@@ -47,20 +64,33 @@ export const convertHands = defineAbility({
       label: 'Échanger les apparences',
       evidence: shown({
         kind: 'chapter',
-        chapter: 372,
-        label: 'ch. 372 — l’échange au contact pendant le combat de sumo',
+        chapter: 352,
+        label: 'ch. 352 — l’échange au contact pendant le combat de sumo',
       }),
-      conditions: [requiresTarget('Une cible est touchée')],
+      conditions: [requiresTarget('Une cible est touchée'), touch],
       effects: [
         // Right hand: the target looks like Chrollo.
-        perceptionMask({
-          appearsAs: (ctx) => ctx.actorId,
-          attributes: { hand: 'right', tell: 'marques sur les paumes' },
+        effect({
+          kind: 'PERCEPTION_MASK',
+          discriminator: 'right',
+          attributes: (ctx) => ({
+            appearsAs: ctx.actorId,
+            hand: 'right',
+            pairedMask: effectId(ctx, 'left'),
+            tell: 'marques sur les paumes',
+          }),
         }),
         // Left hand: Chrollo looks like the target.
-        perceptionMask({
-          appearsAs: (ctx) => param(ctx, 'appearsAs') ?? ctx.targets[0],
-          attributes: { hand: 'left', tell: 'marques sur les paumes' },
+        effect({
+          kind: 'PERCEPTION_MASK',
+          discriminator: 'left',
+          targets: (ctx) => [{ id: ctx.actorId, kind: 'CHARACTER' }],
+          attributes: (ctx) => ({
+            appearsAs: ctx.targets[0],
+            hand: 'left',
+            pairedMask: effectId(ctx, 'right'),
+            tell: 'marques sur les paumes',
+          }),
         }),
       ],
     },
@@ -71,14 +101,21 @@ export const convertHands = defineAbility({
       // face long enough to walk away.
       evidence: shown({
         kind: 'chapter',
-        chapter: 372,
-        label: 'ch. 372 — Chrollo quitte la scène sous une autre apparence',
+        chapter: 352,
+        label: 'ch. 352 — Chrollo quitte la scène sous une autre apparence',
       }),
-      conditions: [requiresTarget('Une cible est touchée')],
+      conditions: [requiresTarget('Une cible est touchée'), touch],
       effects: [
-        perceptionMask({
-          appearsAs: (ctx) => param(ctx, 'appearsAs') ?? ctx.targets[0],
-          attributes: { hand: 'left', purpose: 'escape', tell: 'marques sur les paumes' },
+        effect({
+          kind: 'PERCEPTION_MASK',
+          discriminator: 'left',
+          targets: (ctx) => [{ id: ctx.actorId, kind: 'CHARACTER' }],
+          attributes: (ctx) => ({
+            appearsAs: ctx.targets[0],
+            hand: 'left',
+            purpose: 'escape',
+            tell: 'marques sur les paumes',
+          }),
         }),
       ],
     },
@@ -88,11 +125,19 @@ export const convertHands = defineAbility({
       // The counter-use the manga hands to the other side: the marks betray.
       evidence: shown({
         kind: 'chapter',
-        chapter: 372,
-        label: 'ch. 372 — les marques sur les paumes trahissent l’échange',
+        chapter: 352,
+        label: 'ch. 352 — les marques sur les paumes trahissent l’échange',
       }),
-      conditions: [requiresTarget('Une paume est examinée')],
-      effects: [setEffectState({ state: 'ENDED', attributes: { revealedBy: 'palm-marks' } })],
+      conditions: [
+        requiresTarget('Une paume est examinée'),
+        effectIsLive(),
+        condition('marked-hand', 'La paume appartient au porteur du masque', (ctx) =>
+          ctx.worldState?.effects[param(ctx, 'effectId') ?? '']?.targets[0]?.id === ctx.targets[0]
+            ? 'MET'
+            : 'UNMET',
+        ),
+      ],
+      effects: [setEffectState({ state: 'ACTIVE', attributes: { revealedBy: 'palm-marks' } })],
     },
 
     'swap-at-distance': {
@@ -107,7 +152,8 @@ export const convertHands = defineAbility({
         kind: 'other',
         label: 'ce que les deux mains ont échangé, elles le rendent',
       }),
-      effects: [setEffectState({ state: 'ENDED' })],
+      conditions: [effectIsLive()],
+      effects: [revert],
     },
   },
 

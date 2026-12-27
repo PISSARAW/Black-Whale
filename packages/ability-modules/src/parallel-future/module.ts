@@ -1,4 +1,11 @@
 import {
+  declaredFlag,
+  condition,
+  isConscious,
+  param,
+  positiveAmount,
+  moveEntity,
+  requiresParameter,
   attributeCounter,
   buildManifest,
   canUseNen,
@@ -15,18 +22,30 @@ import {
 /** Canon: the vision always covers the next ten seconds. */
 export const PARALLEL_FUTURE_WINDOW_SECONDS = 10
 
-/**
- * Laplace Devil — Tserriednich Hui Guo Rou
- *
- * Not an effect: a simulation branch. Activating forks ten seconds of predicted
- * events; holding slides that window; concluding merges the predicted branch
- * back for everyone *except* Tserriednich, who acts on what he saw.
- *
- * The module owns the rules and the bookkeeping; the fork and the selective
- * merge themselves belong to the simulation engine (`SimulationEngine.mergeBranch`
- * with `excludeSubjectIds`), because they operate on branches rather than on the
- * world state.
- */
+// Ch. 418–419. The radius is measured from activation, never from the
+// prince's latest position. Distances are supplied by the scenario in metres.
+export const LAPLACE_RADIUS_METRES = 36
+const noWindow = condition('single-window', 'Aucune autre vision en cours', (ctx) =>
+  Object.values(ctx.worldState?.effects ?? {}).some(
+    (e) => e.abilityId === ctx.abilityId && e.source.id === ctx.actorId && e.state === 'ACTIVE',
+  )
+    ? 'UNMET'
+    : 'MET',
+)
+const currentWindow = [
+  effectIsLive('effectId', 'La fenêtre est ouverte'),
+  condition('active-window', 'La vision se poursuit', (ctx) => {
+    const e = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+    return e?.state === 'ACTIVE' && e.attributes.windowSeconds === 10 ? 'MET' : 'UNMET'
+  }),
+]
+const insideField = condition('field', 'Dans le rayon de 36 m autour du point de départ', (ctx) => {
+  const d = numberParam(ctx, 'distanceMeters')
+  if (d === undefined) return 'UNKNOWN'
+  return d >= 0 && d <= LAPLACE_RADIUS_METRES ? 'MET' : 'UNMET'
+})
+const maintain = [...currentWindow, inZetsu(), insideField]
+
 export const parallelFuture = defineAbility({
   id: 'parallel-future',
   name: 'Laplace Devil',
@@ -52,7 +71,7 @@ export const parallelFuture = defineAbility({
     mechanic: 'forecast',
   },
 
-  conditions: [canUseNen()],
+  conditions: [canUseNen(), isConscious()],
 
   targets: [self()],
 
@@ -61,10 +80,10 @@ export const parallelFuture = defineAbility({
       label: 'Ouvrir la fenêtre de 10 secondes',
       evidence: shown({
         kind: 'chapter',
-        chapter: 393,
-        label: 'ch. 393 — Zetsu, yeux fermés, dix secondes d’avance',
+        chapter: 387,
+        label: 'ch. 387 — Zetsu, yeux fermés, dix secondes d’avance',
       }),
-      conditions: [inZetsu()],
+      conditions: [noWindow, inZetsu(), declaredFlag('eyesClosed', true, 'Les yeux sont fermés')],
       effects: [
         effect({
           kind: 'CUSTOM',
@@ -72,6 +91,8 @@ export const parallelFuture = defineAbility({
           attributes: {
             windowSeconds: PARALLEL_FUTURE_WINDOW_SECONDS,
             heldSeconds: 0,
+            radiusMeters: LAPLACE_RADIUS_METRES,
+            blocksOtherNen: true,
             rules: [
               'Zetsu, yeux fermés : vision des dix prochaines secondes.',
               'En maintenant le Zetsu, la vision reste en avance de dix secondes.',
@@ -92,10 +113,10 @@ export const parallelFuture = defineAbility({
       label: 'Maintenir la vision',
       evidence: shown({
         kind: 'chapter',
-        chapter: 393,
-        label: 'ch. 393 et 415 — la fenêtre glisse tant que le Zetsu tient',
+        chapter: 418,
+        label: 'ch. 387 et 418 — la fenêtre glisse tant que le Zetsu tient',
       }),
-      conditions: [inZetsu(), effectIsLive('effectId', 'La fenêtre est ouverte')],
+      conditions: [...maintain, positiveAmount('secondsElapsed', 'Temps écoulé positif')],
       effects: [
         attributeCounter({
           increments: (ctx) => ({ heldSeconds: numberParam(ctx, 'secondsElapsed') ?? 0 }),
@@ -109,10 +130,10 @@ export const parallelFuture = defineAbility({
       // The dodge that reads as impossible: he is not faster, he already knows.
       evidence: shown({
         kind: 'chapter',
-        chapter: 393,
-        label: 'ch. 393 et 416 — il agit autrement après avoir vu la prédiction',
+        chapter: 418,
+        label: 'ch. 387 et 418 — il agit autrement après avoir vu la prédiction',
       }),
-      conditions: [effectIsLive('effectId', 'La fenêtre est ouverte')],
+      conditions: maintain,
       effects: [
         setEffectState({
           state: 'ACTIVE',
@@ -121,13 +142,34 @@ export const parallelFuture = defineAbility({
       ],
     },
 
+    'move-free-object': {
+      label: 'Déplacer un objet libre sans blesser autrui',
+      evidence: shown({
+        kind: 'chapter',
+        chapter: 418,
+        label: 'ch. 418 — la bouteille encore libre',
+      }),
+      conditions: [
+        ...maintain,
+        requiresParameter('objectId', 'Un objet est désigné'),
+        declaredFlag('objectHeld', false, 'Personne ne tient cet objet'),
+        declaredFlag('harmsOthers', false, 'Le déplacement ne blesse personne'),
+        condition('free-object', 'Objet inerte libre et destination connue', (ctx) => {
+          const obj = ctx.worldState?.entities[param(ctx, 'objectId') ?? '']
+          const dest = ctx.worldState?.entities[param(ctx, 'locationId') ?? '']
+          if (obj?.kind !== 'OBJECT' || dest?.kind !== 'LOCATION') return 'UNMET'
+          return obj.metadata?.heldBy || obj.metadata?.holderId ? 'UNMET' : 'MET'
+        }),
+      ],
+      effects: [moveEntity({ entity: (ctx) => ({ id: param(ctx, 'objectId')!, kind: 'OBJECT' }) })],
+    },
     'use-nen-during-the-window': {
       label: 'Utiliser son aura pendant la vision',
       refusal: 'La vision demande le Zetsu : aucune aura tant que la fenêtre est ouverte',
       evidence: shown({
         kind: 'chapter',
-        chapter: 393,
-        label: 'ch. 393 — le prix de la vision est d’être sans défense',
+        chapter: 387,
+        label: 'ch. 387 — le prix de la vision est d’être sans défense',
       }),
     },
 
@@ -137,25 +179,25 @@ export const parallelFuture = defineAbility({
     },
 
     conclude: {
-      label: 'Conclure — le futur prédit devient réel',
+      label: 'Quitter le champ ou relâcher le Zetsu et dissiper l’illusion',
       evidence: shown({
         kind: 'chapter',
-        chapter: 393,
-        label: 'ch. 393 et 416-417 — les autres vivent la fausse exécution prédite',
+        chapter: 418,
+        label: 'ch. 387 et 418 — les autres vivent la fausse exécution prédite',
       }),
-      conditions: [effectIsLive('effectId', 'La fenêtre est ouverte')],
+      conditions: currentWindow,
       effects: [
         // The merge itself is a branch operation: the module records the
         // divergence so the caller knows whose events to drop when merging.
         setEffectState({
-          state: 'TRIGGERED',
-          attributes: {
+          state: 'ENDED',
+          attributes: (ctx) => ({
             mergeStrategy: 'selective',
-            divergingSubjectIds: ['prince-tserriednich'],
-          },
+            divergingSubjectIds: [ctx.actorId],
+          }),
         }),
       ],
-      hint: 'Les autres vivent les dix secondes prédites ; Tserriednich diverge',
+      hint: 'À la sortie, les témoins retrouvent leur perception normale.',
     },
   },
 

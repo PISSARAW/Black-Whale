@@ -101,84 +101,91 @@ describe('Benjamin Baton', () => {
   })
 })
 
-describe('Predator', () => {
-  it('refuses to devour when somebody else shares the analysis', () => {
-    const shared = world((state) => {
-      state.knowledgeByObserver['rihan'] = {
-        'ability-analysis:guardian': {
-          factId: 'ability-analysis:guardian',
-          state: 'KNOWN',
-          acquiredAt: CURSOR,
-        },
-      }
-      state.knowledgeByObserver['theta'] = {
-        'ability-analysis:guardian': {
-          factId: 'ability-analysis:guardian',
-          state: 'KNOWN',
-          acquiredAt: CURSOR,
-        },
-      }
-      state.effects['analysis'] = {
+describe('Predator — ch. 381', () => {
+  function exercise(overrides: Record<string, unknown> = {}) {
+    const state = world((w) => {
+      w.effects.analysis = {
         id: 'analysis',
         kind: 'CUSTOM',
         abilityId: 'rihan-predator',
         source: { id: 'rihan', kind: 'CHARACTER' },
-        targets: [],
+        targets: [{ id: 'musse', kind: 'CHARACTER' }],
         state: 'ACTIVE',
-        attributes: { progress: 100 },
+        attributes: { subjectId: 'musse', targetAbilityId: 'secret-window', progress: 100 },
         startedAt: CURSOR,
       }
+      w.effects.owl = {
+        id: 'owl',
+        kind: 'CONTROL_LINK',
+        abilityId: 'secret-window',
+        source: { id: 'musse', kind: 'CHARACTER' },
+        targets: [],
+        state: 'ACTIVE',
+        attributes: {},
+        startedAt: CURSOR,
+      }
+      w.abilitiesByOwner.musse = ['secret-window']
+      w.knowledgeByObserver.theta = {
+        'ability-analysis:other': {
+          factId: 'ability-analysis:other',
+          state: 'KNOWN',
+          acquiredAt: CURSOR,
+        },
+      }
     })
-
-    const plan = rihanPredator.plan(
-      context({
-        abilityId: 'rihan-predator',
-        actorId: 'rihan',
-        actor: { id: 'rihan', kind: 'CHARACTER' },
-        worldState: shared,
-        actionId: 'devour',
-        parameters: { effectId: 'analysis', targetAbilityId: 'guardian' },
-      }),
-    )
-    expect(plan.status).toBe('LOCKED')
-    expect(plan.conditions.find((c) => c.id === 'sole-observer-ability-analysis:')?.status).toBe(
-      'UNMET',
-    )
+    return context({
+      actorId: 'rihan',
+      actor: { id: 'rihan', kind: 'CHARACTER' },
+      abilityId: 'rihan-predator',
+      actionId: 'devour',
+      targets: ['musse'],
+      worldState: state,
+      parameters: {
+        effectId: 'analysis',
+        preyEffectId: 'owl',
+        targetAbilityId: 'secret-window',
+        ...overrides,
+      },
+    })
+  }
+  it('refuses outside information and substitutions of victim or technique', () => {
+    for (const input of [
+      exercise({ informed: true }),
+      exercise({ targetAbilityId: 'other' }),
+      exercise({ preyEffectId: 'analysis' }),
+      { ...exercise(), targets: ['theta'] },
+    ]) {
+      expect(rihanPredator.execute(input).allowed).toBe(false)
+    }
   })
-
-  it('allows it once Rihan alone holds what he found out', () => {
-    const alone = world((state) => {
-      state.knowledgeByObserver['rihan'] = {
-        'ability-analysis:guardian': {
-          factId: 'ability-analysis:guardian',
-          state: 'KNOWN',
-          acquiredAt: CURSOR,
-        },
-      }
-      state.effects['analysis'] = {
-        id: 'analysis',
-        kind: 'CUSTOM',
-        abilityId: 'rihan-predator',
-        source: { id: 'rihan', kind: 'CHARACTER' },
-        targets: [],
-        state: 'ACTIVE',
-        attributes: { progress: 100 },
-        startedAt: CURSOR,
-      }
+  it('consumes only the observed manifestation and seals the predator for 48 hours', () => {
+    const input = exercise()
+    const result = rihanPredator.execute(input)
+    expect(result.allowed).toBe(true)
+    const branches = new InMemoryBranchEngine()
+    branches.createBranch({
+      id: 'predation',
+      name: 'test',
+      rulePolicy: 'STRICT_CANON',
+      baseState: input.worldState!,
     })
-
-    const plan = rihanPredator.plan(
-      context({
-        abilityId: 'rihan-predator',
-        actorId: 'rihan',
-        actor: { id: 'rihan', kind: 'CHARACTER' },
-        worldState: alone,
-        actionId: 'devour',
-        parameters: { effectId: 'analysis', targetAbilityId: 'guardian' },
-      }),
-    )
-    expect(plan.status).toBe('AVAILABLE')
-    expect(plan.cost).toMatchObject({ amount: 48, unit: 'heures' })
+    const state = branches.append('predation', result.events ?? []).state
+    expect(state.effects.owl?.state).toBe('ENDED')
+    expect(state.abilitiesByOwner.musse).toContain('secret-window')
+    const seal = Object.values(state.effects).find((e) => e.attributes.sealHours === 48)!
+    expect(seal.targets.map((t) => t.id)).toEqual(['rihan'])
+    const analyse = { ...input, worldState: state, actionId: 'analyse' }
+    expect(rihanPredator.execute(analyse).allowed).toBe(false)
+    const release = (elapsedHours: number) =>
+      rihanPredator.execute({
+        ...analyse,
+        actionId: 'finish-seal',
+        targets: [],
+        parameters: { effectId: seal.id, elapsedHours },
+      })
+    expect(release(47).allowed).toBe(false)
+    const recovered = branches.append('predation', release(48).events ?? []).state
+    expect(rihanPredator.execute({ ...analyse, worldState: recovered }).allowed).toBe(true)
   })
 })
 
@@ -269,7 +276,7 @@ describe('Guardian coins', () => {
         source: { id: 'prince-zhanglei', kind: 'CHARACTER' },
         targets: [],
         state: 'ACTIVE',
-        attributes: { value: 12 },
+        attributes: { value: 10, serial: '7', holderId: 'musse' },
         startedAt: CURSOR,
       }
     })
@@ -286,13 +293,13 @@ describe('Guardian coins', () => {
     )
     expect(result.events?.[0]).toMatchObject({
       type: 'EFFECT_ATTRIBUTE_CHANGED',
-      payload: { attributes: { value: 0, holderId: 'hisoka' } },
+      payload: { attributes: { value: 1, holderId: 'hisoka' } },
     })
   })
 })
 
 describe('Love Dial 6700', () => {
-  it('answers with a probable tier, never a confirmed room', () => {
+  it('reports proximity without moving the target', () => {
     const result = loveDial6700.execute(
       context({
         abilityId: 'love-dial-6700',
@@ -301,13 +308,11 @@ describe('Love Dial 6700', () => {
         actionId: 'dial',
         targets: ['hisoka'],
         targetRefs: [{ id: 'hisoka', kind: 'CHARACTER' }],
-        parameters: { criteria: 'grand et musclé', callsToday: 1, locationId: 'tier-3' },
+        parameters: { criteria: 'grand et musclé', callsToday: 1, inRange: false },
       }),
     )
-    const moved = (result.events ?? []).find((event) => event.type === 'ENTITY_MOVED')
-    expect(moved).toMatchObject({
-      payload: { presence: { precision: 'TIER', certainty: 'PROBABLE', probability: 0.5 } },
-    })
+    expect(result.events?.some((e) => e.type === 'ENTITY_MOVED')).toBe(false)
+    expect(result.events?.some((e) => e.type === 'KNOWLEDGE_GRANTED')).toBe(true)
   })
 
   it('runs out of calls for the day', () => {
@@ -318,7 +323,7 @@ describe('Love Dial 6700', () => {
         actor: { id: 'chrollo-lucilfer', kind: 'CHARACTER' },
         actionId: 'dial',
         targets: ['hisoka'],
-        parameters: { criteria: 'grand et musclé', callsToday: 4 },
+        parameters: { criteria: 'grand et musclé', callsToday: 4, inRange: true },
       }),
     )
     expect(plan.status).toBe('LOCKED')
@@ -333,6 +338,16 @@ describe('Silent Majority', () => {
         actorId: 'silent-majority-user',
         actor: { id: 'silent-majority-user', kind: 'CHARACTER' },
         actionId: 'summon',
+        targets: ['musse'],
+        worldState: world((w) => {
+          for (let i = 0; i < 9; i++) {
+            const id = 'guest' + i
+            w.entities[id] = { id, kind: 'CHARACTER', label: id }
+          }
+        }),
+        parameters: {
+          candidateIds: ['musse', ...Array.from({ length: 9 }, (_, i) => 'guest' + i)],
+        },
       }),
     )
     expect(plan.status).toBe('AVAILABLE')

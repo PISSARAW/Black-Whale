@@ -14,8 +14,12 @@ describe('global site Hatsu targets', () => {
     expect(familiesOf(manifestOfKind('elastic'))).toEqual(new Set(['body', 'solid', 'room']))
   })
 
-  it('lets Secret Window observe page locations and events', () => {
+  it('lets Secret Window observe locations and events or follow a person', () => {
     expect(requiresCharacterTarget('surveillance')).toBe(false)
-    expect(manifestOfKind('surveillance')?.allowedTargets).toEqual(['LOCATION', 'EVENT'])
+    expect(manifestOfKind('surveillance')?.allowedTargets).toEqual([
+      'LOCATION',
+      'EVENT',
+      'CHARACTER',
+    ])
   })
 })

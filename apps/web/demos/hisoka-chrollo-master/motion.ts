@@ -4,7 +4,8 @@ import type { Action, ActorCue } from './types'
 
 export const smooth = (t: number) => MathUtils.smoothstep(t, 0, 1)
 const arc = (t: number) => Math.sin(Math.PI * MathUtils.clamp(t, 0, 1))
-const strike = (t: number) => smooth(t / 0.37) * (1 - smooth((t - 0.49) / 0.51))
+const strike = (t: number) =>
+  smooth((t - 0.19) / 0.2) * (1 - smooth((t - 0.43) / 0.57)) - 0.17 * arc(t / 0.3)
 
 interface Move {
   action: Action
@@ -87,7 +88,7 @@ const layers: Partial<Record<Action, Layer>> = {
     rig.head.rotation.y += 0.12 * arc(t)
   },
   fall(rig, t, p) {
-    const drop = smooth(t)
+    const drop = smooth(t * t * 1.35) - 0.05 * arc((t - 0.86) / 0.14)
     rig.figure.rotation.z = 1.44 * drop * (p < 0 ? -1 : 1)
     rig.arms[0].rotation.z = -0.55 * drop
     rig.arms[1].rotation.x = -0.35 * drop
@@ -151,9 +152,10 @@ const layers: Partial<Record<Action, Layer>> = {
     rig.figure.rotation.z = Math.sin(t * Math.PI * 2) * 0.13
   },
   stagger(rig, t, p) {
-    rig.figure.rotation.x = -0.31 * strike(t) * p
-    rig.figure.rotation.z = -0.25 * strike(t) * p
-    rig.arms[0].rotation.z -= 0.68 * strike(t)
+    const recoil = smooth(t / 0.18) * (1 - smooth((t - 0.2) / 0.8))
+    rig.figure.rotation.x = -0.31 * recoil * p
+    rig.figure.rotation.z = -0.25 * recoil * p
+    rig.arms[0].rotation.z -= 0.68 * recoil
   },
   show(rig, t) {
     const lift = 0.64 + 0.36 * smooth(t)
@@ -185,5 +187,7 @@ export function poseMove(rig: AnimatedHuman, move: Move) {
 }
 
 export function lift(move: Move) {
-  return move.action === 'jump' ? 0.8 * arc(move.t) : move.action === 'lie' ? 0.24 : 0
+  if (move.action !== 'jump') return move.action === 'lie' ? 0.24 : 0
+  const air = MathUtils.clamp((move.t - 0.13) / 0.74, 0, 1)
+  return 3.2 * air * (1 - air) - 0.055 * (arc(move.t / 0.13) + arc((move.t - 0.87) / 0.13))
 }

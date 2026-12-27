@@ -38,7 +38,7 @@
   import ArenaSkillHunterBook from '$lib/components/arena/ArenaSkillHunterBook.svelte'
   import ArenaWoundStatus from '$lib/components/arena/ArenaWoundStatus.svelte'
   import { advanceArena, type ArenaDifficulty, type OpponentDoctrine } from '$lib/arena/ai'
-  import { arenaHatsuEffect, worksInArena } from '$lib/arena/hatsu'
+  import { arenaHatsuEffect } from '$lib/arena/hatsu'
   import { needsPreparation } from '$lib/combat/hatsuRules'
   import { hatsuFeedback } from '$lib/arena/hatsu/feedback'
   import { arenaDefinition } from '$lib/arena/hatsu/contract'
@@ -104,7 +104,7 @@
   import { loadTourSimulation, saveTourSimulation } from '$lib/tour/simulation/persistence'
   import { localizeHatsu } from '$lib/i18n/hatsu'
   import TourMinimapPanel from '$lib/components/tour/TourMinimapPanel.svelte'
-  import { activeHatsu, closeHatsuGate, hatsuPanelOpen, openHatsuGate } from '$lib/nen/hatsuState'
+  import { activeHatsu, hatsuPanelOpen } from '$lib/nen/hatsuState'
   import { ModeNenState } from '$lib/nen/modeState.svelte'
   import type { Apparition } from '$lib/tour/apparitions'
   import type { Space, Structure, Vec2 } from '$lib/tour/types'
@@ -1040,13 +1040,6 @@
     }
     bestGrade = safeStorageGet(localStorage, 'black-whale:arena-best-grade')
     clashBindings = readBindings(localStorage)
-    openHatsuGate({
-      admits: worksInArena,
-      reason:
-        $locale === 'fr'
-          ? 'Arena ne propose que les Hatsu dont les règles s’appliquent à un duel direct.'
-          : 'Arena only offers Hatsu whose rules apply to a direct duel.',
-    })
     document.addEventListener('keydown', onKeyDown, true)
     document.addEventListener('keyup', onKeyUp, true)
     window.addEventListener('blur', onKeyUp)
@@ -1062,7 +1055,6 @@
     soundtrack.reset()
     cancelAnimationFrame(frame)
     window.clearTimeout(commandTimer)
-    closeHatsuGate()
   })
 </script>
 

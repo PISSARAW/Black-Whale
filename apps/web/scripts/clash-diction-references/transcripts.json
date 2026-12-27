@@ -1,0 +1,86 @@
+{
+  "chrollo-fr": {
+    "source": "chrollo/fr/chrollo--kalluto",
+    "text": "Tu écoutes bien. C’est une qualité que Pakunoda respectait."
+  },
+  "tserriednich-fr": {
+    "source": "tserriednich/fr/benjamin--tserriednich",
+    "text": "Fais prévenir Salkov. Je déteste les démonstrations sans public."
+  },
+  "saiyu-fr": {
+    "source": "saiyu/fr/cluck--saiyu",
+    "text": "J’écoute même quand j’ai l’air de ne pas écouter."
+  },
+  "biscuit-fr": {
+    "source": "biscuit/fr/biscuit--kurapika",
+    "text": "Il t’a aussi dit d’arrêter de juger les gens à leur taille ?"
+  },
+  "phinks-fr": {
+    "source": "phinks/fr/feitan--phinks",
+    "text": "Et moi j’attends encore de savoir qui a compté mes tours."
+  },
+  "bonolenov-fr": {
+    "source": "bonolenov/fr/bonolenov--shizuku",
+    "text": "On devait attendre au passage. Tu te souviens de l’étage ?"
+  },
+  "mizaistom-fr": {
+    "source": "mizaistom/fr/leorio--mizaistom",
+    "text": "Le poing que tu as envoyé à Djine n’était pas un entretien d’embauche."
+  },
+  "leorio-fr": {
+    "source": "leorio/fr/hisoka--leorio",
+    "text": "Je m’en suis sorti. Gonne aussi, malgré ton fichu jeu."
+  },
+  "halkenburg-fr": {
+    "source": "halkenburg/fr/halkenburg--kurapika",
+    "text": "J’aurais préféré que notre père nous laisse tous choisir."
+  },
+  "luini-fr": {
+    "source": "luini/fr/luini--yokotani",
+    "text": "Tu comptes aussi les intrusions quand personne n’ouvre la porte ?"
+  },
+  "beyond-fr": {
+    "source": "beyond/fr/beyond--mizaistom",
+    "text": "Mon père ne se serait jamais contenté de quartiers."
+  },
+  "tserriednich-steady": {
+    "source": "tserriednich/fr/selection",
+    "text": "J’espère que tu as quelque chose à m’apprendre."
+  },
+  "kurapika-light": {
+    "source": "kurapika/en/kurapika--melody",
+    "text": "In Yorknew you heard my heart before I spoke."
+  },
+  "kurapika-en": {
+    "source": "kurapika/en/camilla--kurapika",
+    "text": "Wah-bull can’t speak yet. Silence doesn’t mean consent."
+  },
+  "hisoka-en": {
+    "source": "hisoka/en/hisoka--tserriednich",
+    "text": "Shall we finish this game away from the slot machines?"
+  },
+  "mizaistom-en": {
+    "source": "mizaistom/en/kurapika--mizaistom",
+    "text": "Cheadle wanted your help. I knew where to find yours."
+  },
+  "rihan-en": {
+    "source": "rihan/en/furykov--rihan",
+    "text": "A clue given too soon only spoils the hunt."
+  },
+  "luini-en": {
+    "source": "luini/en/feitan--luini",
+    "text": "You really didn’t like my first visit."
+  },
+  "furykov-en": {
+    "source": "furykov/en/furykov--rihan",
+    "text": "Bal-sah-mil-ko wanted a written report. You wanted an empty room."
+  },
+  "yokotani-en": {
+    "source": "yokotani/en/terebellum--yokotani",
+    "text": "I’d rather show him the exit. It’s more by the book."
+  },
+  "kurapika-english": {
+    "source": "kurapika/en/chrollo--kurapika",
+    "text": "Pah-koo-noh-dah kept her word. Remember the exchange."
+  }
+}

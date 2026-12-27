@@ -101,6 +101,27 @@ function hullRimVisibility(hull: T.Group) {
   }
 }
 
+// C001 — keep the last six frames locked to the original match cut.
+const anime = new URLSearchParams(location.search).has('anime')
+const keys = [
+  [0, 0, 0.12],
+  [15, 0.025, 0.32],
+  [43, 0.23, 1.36],
+  [72, 0.64, 1.52],
+  [94, 0.876, 0.66],
+  [114, 114 / 119, 1],
+] as const
+
+function cameraTiming(progress: number) {
+  const frame = progress * 119
+  const i = keys.findIndex(([f]) => f > frame)
+  if (i <= 0) return progress
+  const [a, x, u] = keys[i - 1]
+  const [b, y, v] = keys[i]
+  const t = (frame - a) / (b - a)
+  return x + (y - x) * t * t * (3 - 2 * t) + ((b - a) / 119) * t * (1 - t) * (u * (1 - t) - v * t)
+}
+
 export function exterior() {
   const sea = escapeAtSeaStage(false)
   sea.boat.visible = false
@@ -166,6 +187,7 @@ export function exterior() {
       target: [24, 14, 0],
       lens: 28,
       track(progress) {
+        if (anime) progress = cameraTiming(progress)
         const travel = progress - 0.06 * Math.sin(Math.PI * progress)
         const pose = path(travel)
         const bank = T.MathUtils.smoothstep(progress, 0.64, 0.99)
@@ -188,7 +210,8 @@ export function exterior() {
       hull.rotation.y = Math.sin(time * 0.59) * 0.015
       hull.rotation.z = Math.sin(time * 1.42) * 0.02
       sea.water.clock.value = time
-      waterSpray(time, travel)
+      const exposure = anime ? Math.floor(Math.round(seconds * 24) / 2) / 12 + 2.8 : time
+      waterSpray(exposure, travel)
     },
   )
 }

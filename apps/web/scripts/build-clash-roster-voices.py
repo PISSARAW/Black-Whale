@@ -6,6 +6,8 @@ import tempfile
 import wave
 from pathlib import Path
 
+from clash_lines import KAMEO_NAMES
+
 import numpy as np
 import onnxruntime
 from piper import PiperVoice, SynthesisConfig
@@ -17,14 +19,6 @@ PAD = 960
 MAX_CALL_SECONDS = 1.56
 MAX_SELECTION_SECONDS = 2.7
 MODELS = {"fr": "fr_FR-mls-medium", "en": "en_US-libritts_r-medium"}
-KAMEO_NAMES = {
-    "tubeppa": ("Toubéppa", "Too-beppa"),
-    "marayam": ("Marayam", "Marayam"),
-    "zhanglei": ("Jang Léï", "Jang Lay"),
-    "morena": ("Moréna", "Morena"),
-    "luzurus": ("Louzourous", "Loozooroos"),
-    "salesale": ("Salé Salé", "Saleh Saleh"),
-}
 
 
 def ffmpeg(args, pcm=None):

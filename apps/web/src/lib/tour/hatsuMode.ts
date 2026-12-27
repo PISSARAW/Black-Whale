@@ -1,11 +1,16 @@
-import { canUseHatsu, type NenTechniqueState } from '@black-whale/nen-engine'
+import { needsZetsu, planCast, type NenTechniqueState } from '@black-whale/nen-engine'
 import type { HatsuInteractionKind } from '$lib/nen/hatsuRegistry'
+import { manifestOfKind } from '$lib/nen/targeting'
 
-/** Parallel Future is the sole Tour Hatsu whose activation requires Zetsu. */
-export const tourHatsuRequiresZetsu = (kind: HatsuInteractionKind | null) => kind === 'future'
+export function tourHatsuRequiresZetsu(kind: HatsuInteractionKind | null) {
+  const manifest = manifestOfKind(kind)
+  return manifest !== null && needsZetsu(manifest)
+}
 
-/** The Tour's Hatsu compatibility rule, shared by its session and every input surface. */
-export const canUseTourHatsu = (
-  state: NenTechniqueState,
-  kind: HatsuInteractionKind | null,
-): boolean => (tourHatsuRequiresZetsu(kind) ? state.mode === 'zetsu' : canUseHatsu(state))
+export function canUseTourHatsu(state: NenTechniqueState, kind: HatsuInteractionKind | null) {
+  return planCast(manifestOfKind(kind), {
+    mode: state.mode,
+    on: state.on,
+    conscious: true,
+  }).allowed
+}

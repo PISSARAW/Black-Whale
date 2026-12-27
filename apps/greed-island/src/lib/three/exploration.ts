@@ -423,7 +423,7 @@ export async function startExploration({
     pause,
     guard: duel.guard,
     strike(kind: 'light' | 'heavy') {
-      duel.queue(kind, { yaw })
+      if (duel.queue(kind, { yaw }) && readNen().cast?.hatsu.kind === 'rest') onHatsuInterrupted()
     },
     prepareHatsu(hatsu: Hatsu) {
       const expedition = readExpedition()

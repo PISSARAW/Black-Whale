@@ -1,0 +1,52 @@
+001|0 Crêtes dans le voile|48 Le sol se découvre|95 Axe du couloir
+002|96 Entrée du pneu|145 Passage au premier plan|182 Masse de fumée
+003|183 Traversée du voile|220 Ouverture de la piste|250 Fin de la descente
+004|251 Diagonale haute|281 Rotation du boîtier|297 Angle de raccord
+005|298 Présentation|324 Souffle sur la bande|353 Réponse de Franklin|401 Le bras redescend
+006A|402 Fin de poussée|436 Regard sur l’objet|455 Attente
+006B|456 Retour au groupe|466 Sharl prend la parole|490 Reprise du récit|514 Regard vers Franklin
+007|515 Entrée au rapproché|538 Accent sur le nombre|571 Fin du récit|610 Écoute
+008|611 Regard latéral|636 Machi est nommée|674 Tête tournée|715 Alerte
+009A|716 Sol calme|739 Roulement|757 Dernier rebond|765 Immobilité
+009B|766 Signal entendu|785 Sursaut|798 Bande protégée|839 Regard vers la crête
+010|840 Appel du pied|857 Transfert du poids|875 Appui haut
+011|876 Talon levé|886 Machi entre dans le cadre|892 Équilibre
+012A|893 Défi frontal|908 Menace|924 Silence|933 Attente
+012B|934 Regard levé|944 Moquerie|959 Fermeture de bouche
+013A|960 Retour sur Uvô
+013B|962 Avant le jet|968 Approche de la joue|969 Impact|975 Recul du buste|980 Déséquilibre
+014|981 Flexion|987 Décompte|997 Dernier appui
+015|998 Poussée|1007 Montée|1014 Suspension|1024 Jambes en avant|1029 Précontact
+016|1030 Descente|1032 Contact au sol|1036 Flexion
+017|1037 Barrage|1068 Réplique de Franklin|1095 Main en retrait
+018|1096 Approche|1105 Doigts sous le bord|1109 Double prise|1111 Transfert du poids
+019|1112 Paume ouverte|1116 Sortie de la bande|1119 Prise unique
+020|1120 Charge|1130 Rotation du buste|1137 Premier appui|1146 Départ
+021|1147 Extension|1154 Passage|1160 Foulée opposée|1170 Reprise|1181 Sortie
+022|1182 Regard derrière Franklin|1197 Revendication|1230 Attente
+023|1231 Paume ouverte|1252 Vers le sol|1281 Garde
+024A|1282 Entrée|1290 Armé|1297 Premier contact|1302 Recul
+024B|1303 Pas suspendu|1307 Regard en arrière|1312 Hésitation
+025|1313 Appui de Franklin|1317 Riposte|1319 Réaction d’Uvô|1329 Retour en garde
+026|1330 Changement d’axe|1337 Croisement|1343 Dégagement|1355 Appel d’Uvô|1368 Regard vers la route
+027|1369 Relance|1376 Impulsion|1384 Appui franc|1399 Éloignement
+028|1400 Entrée en plongée|1413 Traversée|1432 Écoute
+029|1433 Ralentissement|1438 Regard en avant|1464 Arrêt
+030|1465 Au loin|1485 Approche|1504 Silhouettes distinctes
+031|1505 Recherche du bruit|1516 Menton relevé|1524 Regard arrêté
+032A|1525 Roue en mouvement|1534 Frein|1541 Contact de la bande de roulement
+032B|1542 Ouverture de l’axe|1555 Approche de Kuroro|1570 Compression|1578 Arrêt du véhicule|1583 Stabilisation
+033|1584 Profil dégagé|1612 Écoute|1649 Réponse préparée
+034|1652 Regard vers le bas|1659 Premier mot|1673 Montée du bras
+035A|1674 Regard de Phinks|1698 Demande|1715 Main libérée
+035B|1716 Retour sur Kuroro|1720 Regard interrogateur|1726 Début de la question
+036|1727 Présentation|1734 Main de Phinks|1742 Pouce sur la tranche|1745 Lâcher de Kuroro|1754 Bascule vers le guidon|1760 Sortie
+037|1761 Confidence|1778 Regard complice|1799 Pause|1813 Chute de la plaisanterie|1820 Départ amorcé
+038|1821 Accélération|1831 Croisement|1856 Rotation des épaules
+039|1857 Suivi|1874 Moto dans la trouée|1891 Fin du suivi
+040|1892 Visage de face|1909 Attente|1929 Regard abaissé
+041|1930 Le col entre au centre|1962 Main sous le tissu|1980 Chemise tendue|1990 Coin du boîtier
+042|1991 Sortie de la poche|1998 Tranche face caméra|2010 Main remontée|2022 Avant le souvenir
+043|2023 Retour au guidon|2045 Tenue · lecture|2052 Tenue · fin du souvenir
+044A|2053 Retour à la chemise|2063 Tenue · étiquette verte|2083 Tenue · fin du raccord
+044B|2084 Retour au buste|2096 Descente du poignet|2102 Raccord vers les fleurs

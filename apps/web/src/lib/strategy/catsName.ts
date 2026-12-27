@@ -36,7 +36,7 @@ export function triggerCatsName(check: CatsNameCheck): Omit<StrategyHatsuCue, 's
     return null
   const locationId = state.presences[camilla.id]?.locationId
   const killer = conflict.causedBy[camilla.id]
-  if (!killer) return null
+  if (!killer || killer === camilla.id || conflict.conditions[killer] === 'ELIMINATED') return null
   conflict.conditions[camilla.id] = 'READY'
   conflict.conditions[killer] = 'ELIMINATED'
   conflict.reports.push(check.report)

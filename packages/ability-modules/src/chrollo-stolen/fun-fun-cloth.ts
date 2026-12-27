@@ -1,5 +1,7 @@
 import {
   buildManifest,
+  param,
+  condition,
   canUseNen,
   defineAbility,
   effect,
@@ -8,17 +10,27 @@ import {
   moveEntity,
   object,
   person,
-  requiresTarget,
   setEffectState,
   shown,
 } from '@black-whale/ability-sdk'
+
+const packageReady = [
+  effectIsLive('effectId', 'La cible est enveloppée'),
+  condition('destination', 'Une destination existe', (ctx) =>
+    ctx.worldState?.entities[param(ctx, 'locationId') ?? '']?.kind === 'LOCATION' ? 'MET' : 'UNMET',
+  ),
+  condition('contents', 'Le paquet contient cette cible', (ctx) => {
+    const wrapped = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+    return ctx.targets.length === 1 && wrapped?.targets[0]?.id === ctx.targets[0] ? 'MET' : 'UNMET'
+  }),
+]
 
 /**
  * Fun Fun Cloth — stolen from Owl
  *
  * Transport of an entity by another entity: whatever is wrapped leaves the
  * board — `containedIn` rather than a position — and comes back intact
- * elsewhere. Canonically used to carry corpses off the sumo arena.
+ * elsewhere. Owl wraps a car in chapter 77. Chrollo uses the stolen cloth in chapter 99.
  */
 export const funFunCloth = defineAbility({
   id: 'fun-fun-cloth',
@@ -47,10 +59,14 @@ export const funFunCloth = defineAbility({
       label: 'Envelopper',
       evidence: shown({
         kind: 'chapter',
-        chapter: 372,
-        label: 'ch. 372 — les corps emportés hors de l’arène',
+        chapter: 77,
+        label: 'ch. 77 — Owl réduit la voiture et son occupant',
       }),
-      conditions: [requiresTarget('Une cible est enveloppée')],
+      conditions: [
+        condition('one', 'Une cible enveloppée', (ctx) =>
+          ctx.targets.length === 1 ? 'MET' : 'UNMET',
+        ),
+      ],
       effects: [
         effect({
           kind: 'CONSTRAINT',
@@ -70,11 +86,12 @@ export const funFunCloth = defineAbility({
       // comes back somewhere else, intact.
       evidence: shown({
         kind: 'chapter',
-        chapter: 372,
-        label: 'ch. 372 — ce qui est enveloppé quitte la scène avec Chrollo',
+        chapter: 77,
+        label: 'ch. 77 — Owl emporte la voiture',
       }),
-      conditions: [effectIsLive('effectId', 'Une cible est enveloppée')],
+      conditions: packageReady,
       effects: [
+        moveEntity({ certainty: 'CONFIRMED' }),
         moveEntity({
           entity: (ctx) => ctx.actor ?? { id: ctx.actorId, kind: 'CHARACTER' },
           certainty: 'CONFIRMED',
@@ -89,8 +106,8 @@ export const funFunCloth = defineAbility({
 
     unwrap: {
       label: 'Déballer',
-      evidence: shown({ kind: 'chapter', chapter: 372, label: 'ch. 372 — la restitution intacte' }),
-      conditions: [effectIsLive('effectId', 'Une cible est enveloppée')],
+      evidence: shown({ kind: 'chapter', chapter: 77, label: 'ch. 77 — la restitution intacte' }),
+      conditions: packageReady,
       effects: [
         setEffectState({ state: 'ENDED' }),
         moveEntity({ certainty: 'CONFIRMED', precision: 'EXACT_ROOM' }),

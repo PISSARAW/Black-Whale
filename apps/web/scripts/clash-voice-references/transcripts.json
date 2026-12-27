@@ -1,0 +1,162 @@
+{
+  "kurapika": {
+    "source": "kurapika/fr/selection",
+    "text": "Je tiendrai ma promesse."
+  },
+  "hisoka": {
+    "source": "hisoka/fr/selection",
+    "text": "Voyons si tu sais me surprendre."
+  },
+  "chrollo": {
+    "source": "chrollo/en/selection",
+    "text": "I've already turned the page."
+  },
+  "benjamin": {
+    "source": "benjamin/fr/selection",
+    "text": "En position. J’ouvre la marche."
+  },
+  "tserriednich": {
+    "source": "tserriednich/en/selection",
+    "text": "I hope you have something to teach me."
+  },
+  "feitan": {
+    "source": "feitan/en/selection",
+    "text": "Less talk. More pain."
+  },
+  "saiyu": {
+    "source": "saiyu/en/selection",
+    "text": "Listen closely, while you still can."
+  },
+  "theta": {
+    "source": "theta/fr/selection",
+    "text": "On suit le plan. Reste derrière moi."
+  },
+  "biscuit": {
+    "source": "biscuit/en/selection",
+    "text": "Come on, let's start with a warm-up."
+  },
+  "phinks": {
+    "source": "phinks/fr/selection",
+    "text": "Attends que j’aie fini de m’échauffer."
+  },
+  "franklin": {
+    "source": "franklin/fr/selection",
+    "text": "Laisse-moi dégager le passage."
+  },
+  "machi": {
+    "source": "machi/fr/selection",
+    "text": "Si tu tiens à ta peau, tiens-toi tranquille."
+  },
+  "illumi": {
+    "source": "illumi/fr/illumi--shizuku",
+    "text": "Note le contrat. C’est plus important que le numéro."
+  },
+  "kalluto": {
+    "source": "kalluto/fr/selection",
+    "text": "Je ferai attention à ne rien froisser."
+  },
+  "bonolenov": {
+    "source": "bonolenov/en/selection",
+    "text": "Let the first step set the rhythm."
+  },
+  "shizuku": {
+    "source": "shizuku/fr/kalluto--shizuku",
+    "text": "Ton papier est plus facile à retrouver que Pike dans ses toiles."
+  },
+  "hinrigh": {
+    "source": "hinrigh/en/selection",
+    "text": "Let's keep this clean. I'll handle it."
+  },
+  "mizaistom": {
+    "source": "mizaistom/en/selection",
+    "text": "Every move will count. Stay calm."
+  },
+  "leorio": {
+    "source": "leorio/fr/selection",
+    "text": "Poussez-vous, je passe le premier !"
+  },
+  "hanzo": {
+    "source": "hanzo/fr/selection",
+    "text": "Tu vas devoir suivre des yeux."
+  },
+  "rihan": {
+    "source": "rihan/fr/selection",
+    "text": "Laisse-moi un instant pour t’observer."
+  },
+  "zakuro": {
+    "source": "zakuro/fr/selection",
+    "text": "Montre-moi la sortie. Je couvre nos arrières."
+  },
+  "melody": {
+    "source": "melody/en/selection",
+    "text": "Your heart is already speaking. I'm listening."
+  },
+  "basho": {
+    "source": "basho/fr/selection",
+    "text": "J’ai trouvé le premier vers."
+  },
+  "camilla": {
+    "source": "camilla/fr/selection",
+    "text": "Kamilla ne demande pas la permission."
+  },
+  "halkenburg": {
+    "source": "halkenburg/en/selection",
+    "text": "I'll take the same risk as you."
+  },
+  "gel": {
+    "source": "gel/fr/selection",
+    "text": "Voyons ce que révèle ton premier réflexe."
+  },
+  "lynch": {
+    "source": "lynch/fr/selection",
+    "text": "Une question. J’attends ta vraie réponse."
+  },
+  "luini": {
+    "source": "luini/fr/selection",
+    "text": "Devine de quel côté je vais ressortir."
+  },
+  "bill": {
+    "source": "bill/en/selection",
+    "text": "I'm staying at my post. You can count on me."
+  },
+  "furykov": {
+    "source": "furykov/fr/camilla--furykov",
+    "text": "Nos ordres venaient de Benjamin. Pas de Duazul."
+  },
+  "cluck": {
+    "source": "cluck/fr/selection",
+    "text": "Dépêchons. Je n’ai pas toute la journée."
+  },
+  "beyond": {
+    "source": "beyond/en/beyond--saiyu",
+    "text": "She would have hated my father’s silences."
+  },
+  "longhi": {
+    "source": "longhi/fr/selection",
+    "text": "Je propose un accord. Écoutez les termes."
+  },
+  "musse": {
+    "source": "musse/fr/selection",
+    "text": "Tu ne sauras même pas où je regarde."
+  },
+  "padaille": {
+    "source": "padaille/fr/selection",
+    "text": "J’ai tout ce qu’il faut à portée de main."
+  },
+  "sayird": {
+    "source": "sayird/en/selection",
+    "text": "The area's covered. I've got eyes on you."
+  },
+  "terebellum": {
+    "source": "terebellum/fr/selection",
+    "text": "Approche. On verra qui encaisse."
+  },
+  "voconte": {
+    "source": "voconte/fr/selection",
+    "text": "Il y a toujours une autre porte."
+  },
+  "yokotani": {
+    "source": "yokotani/fr/selection",
+    "text": "Veuillez prendre connaissance du règlement."
+  }
+}

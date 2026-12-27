@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { BUNGEE_STEP } from '$lib/components/home/bungeeSimulation'
 import type { BayEntity } from './bayEntities'
 import { createHatsuBay, type HatsuBay } from './baySimulation'
 import type { BayState, Exercise } from './catalogueTypes'
@@ -52,15 +53,27 @@ describe('Catalogue target permutations', () => {
     expect(missing.map(({ target, action }) => `${target} / ${action.label[1]}`)).toEqual([])
 
     for (const [rule, route] of routes) {
-      const game = createHatsuBay(exercise, () => 0)
-      for (const target of route) {
-        expect(game.cast(target), `${route.join(' → ')} / ${rule.action.label[1]}`).toBe(true)
-        settle(game)
+      const outcomes = rule.action.outcomes ?? [undefined]
+      for (const [index, outcome] of outcomes.entries()) {
+        let draw = 0
+        const game = createHatsuBay(exercise, () => draw)
+        for (const [step, target] of route.entries()) {
+          if (step === route.length - 1) draw = (index + 0.5) / outcomes.length
+          expect(game.cast(target), `${route.join(' → ')} / ${rule.action.label[1]}`).toBe(true)
+          settle(game)
+        }
+        expect(game.notice).toEqual(rule.action.retry ?? outcome?.notice ?? rule.action.label)
+        for (const [key, value] of Object.entries(outcome?.effect ?? rule.action.effect)) {
+          if (key === 'obstruction' && game.world.systems.ignition) {
+            expect(game.world.systems.obstruction).toBeCloseTo(
+              Math.max(0, Number(value) - game.world.systems.ignition * 0.2 * BUNGEE_STEP),
+              8,
+            )
+          } else if (Object.hasOwn(game.world.systems, key))
+            expect(game.world.systems[key as keyof BayState], rule.action.label[1]).toBe(value)
+        }
+        expect(Object.values(game.world.boat).every(Number.isFinite)).toBe(true)
       }
-      expect(game.notice).toEqual(
-        rule.action.outcomes?.[0]?.notice ?? rule.action.retry ?? rule.action.label,
-      )
-      expect(Object.values(game.world.boat).every(Number.isFinite)).toBe(true)
     }
   })
 })

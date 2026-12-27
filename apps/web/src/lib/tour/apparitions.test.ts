@@ -506,13 +506,13 @@ describe('the two that happen rather than stand', () => {
 })
 
 describe('Air Blow', () => {
-  it('blows off what the later waves hung on a room, not only the early ones', () => {
+  it('leaves all three existing manifestations intact', () => {
     let world = cast(EMPTY_WORLD, 'surveillance', elsewhere.id).world
     world = cast(world, 'guardian', elsewhere.id).world
     world = cast(world, 'tribunal', elsewhere.id).world
     const blown = cast(world, 'blast', elsewhere.id)
-    expect(blown.report).toMatchObject({ kind: 'stripped', count: 3 })
-    expect(apparitionsOn(ship, blown.world)).toEqual([])
+    expect(blown.report).toMatchObject({ kind: 'stripped', count: 0 })
+    expect(apparitionsOn(ship, blown.world)).toEqual(apparitionsOn(ship, world))
   })
 })
 

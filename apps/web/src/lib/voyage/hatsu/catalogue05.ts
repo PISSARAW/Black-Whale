@@ -165,20 +165,18 @@ export const catalogue05 = {
   ),
   'camilla-guardian-coercion': e(
     { suspended: 2.4, brake: 1, thrust: 0, crew: 0.35 },
-    ...[1, 2, 3].map((turn) =>
-      a(`Contact scénarisé ${turn}~Scripted contact ${turn}`, { charge: turn / 3 }, 0.5),
-    ),
+    a('Observer la Bête sans lui donner d’ordre~Observe the Beast without issuing an order', {
+      signal: 1,
+    }),
     [
       a(
-        'Faire rejoindre le treuil par le chemin libre~Send the operator along the clear route',
+        'Demander l’aide d’un volontaire au treuil~Ask a volunteer to operate the winch',
         { crew: 1, brake: 0.2 },
         1.6,
       ),
       r(
-        a('Commander à travers le passage bloqué~Give the order through the blocked passage', {
-          obstruction: 0.8,
-        }),
-        'L’ordre est reçu. Le chemin n’est pas praticable.~The order is received. The route is blocked.',
+        a('Tenter de contraindre l’opérateur~Attempt to compel the operator', {}),
+        'La condition de coercition reste inconnue.~The coercion trigger remains unknown.',
       ),
     ],
   ),
@@ -190,12 +188,12 @@ export const catalogue05 = {
     }),
     [
       a(
-        'Retrouver le même porteur à son canot~Find the same bearer on the lifeboat',
+        'Dix jours simulés avec le même porteur, la pièce vaut dix~After ten simulated days with the same bearer, the coin is worth ten',
         { crew: 1, charge: 0.6, moored: 0, rudder: -0.32 },
         2.1,
       ),
       a(
-        'Examiner la pièce transférée à la relève~Examine the coin passed to relief',
+        'Transférer la pièce à la relève, sa valeur revient à un~Transfer the coin to relief, resetting its value to one',
         { relief: 1, charge: 0.2, rudder: 0.36, moored: 0 },
         1.5,
       ),

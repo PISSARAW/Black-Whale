@@ -1,3 +1,4 @@
+import { hideoutClues } from './hideout'
 import { loadReadingKnowledgeGraph } from './reading-knowledge'
 import { loadReading, loadParallelTimeline } from './reading'
 import { parallelLanes } from '$lib/reading/storylines'
@@ -92,7 +93,11 @@ export async function warView(view: WarTab, filters: WindowFilters) {
     case 'positions':
       return { view, positions: await movements(filters) }
     case 'cases':
-      return { view, cases: warCases(chapter, locale) }
+      return {
+        view,
+        cases: warCases(chapter, locale),
+        hideout: await hideoutClues(chapter, locale),
+      }
     case 'council':
       return { view, princes: await council(chapter, locale) }
     case 'recap': {

@@ -1,3 +1,5 @@
+import { gateCasing, gateLeaves, prisonGatePlacement } from './prisonGate'
+import { BEYOND_CELL, BEYOND_WATCH } from './prisonView'
 import type * as Three from 'three'
 import { BanquetDetailBuilder } from './banquetDetailBuilder'
 import { createAnimatedDoor, type AnimatedDoor } from './doorAnimator'
@@ -53,9 +55,14 @@ export function buildDoorDetails(options: RoomDetailOptions): DoorGroupWithAnima
   const animatedDoors: AnimatedDoor[] = []
 
   for (const door of doors) {
-    const placement = computeDoorPlacement(plan, door)
-    style.casing({ into: casingBuilder, door, placement })
-    const leaves = style.leaves({ THREE, placement })
+    const opening = computeDoorPlacement(plan, door)
+    const grille =
+      (door.a === BEYOND_CELL && door.b === BEYOND_WATCH) ||
+      (door.a === BEYOND_WATCH && door.b === BEYOND_CELL)
+    const placement = grille ? prisonGatePlacement(plan, opening) : opening
+    const model = grille ? { casing: gateCasing, leaves: gateLeaves } : style
+    model.casing({ into: casingBuilder, door, placement })
+    const leaves = model.leaves({ THREE, placement })
     const apartmentNumber = princeApartmentDoorNumber(door)
     if (apartmentNumber !== null && leaves[0]) {
       dressPrinceApartmentDoorNumber({

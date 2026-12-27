@@ -1,4 +1,6 @@
 import {
+  effectIsLive,
+  condition,
   asserted,
   auraModifier,
   buildManifest,
@@ -59,8 +61,8 @@ export const melodyEnchantingMusic = defineAbility({
       label: 'Jouer de la flûte',
       evidence: shown({
         kind: 'chapter',
-        chapter: 45,
-        label: 'ch. 45 — la flûte apaise ceux qui l’entendent',
+        chapter: 77,
+        label: 'ch. 77 — la flûte apaise ceux qui l’entendent',
       }),
       conditions: [isConscious(), requiresParameter('locationId', 'Une pièce est choisie')],
       effects: [
@@ -76,9 +78,14 @@ export const melodyEnchantingMusic = defineAbility({
       label: 'Écouter (ouïe absolue)',
       evidence: shown({
         kind: 'chapter',
-        chapter: 45,
-        label: 'ch. 45 — elle entend les battements et les émotions',
+        chapter: 77,
+        label: 'ch. 77 — elle entend les battements et les émotions',
       }),
+      conditions: [
+        condition('audible', 'Une personne est audible', (ctx) =>
+          listParam(ctx, 'audibleSubjectIds').length ? 'MET' : 'UNMET',
+        ),
+      ],
       // Passive: no Nen required, and it works on whoever shares her room.
       effects: [
         (ctx) =>
@@ -104,8 +111,8 @@ export const melodyEnchantingMusic = defineAbility({
       // suspicion and never as a confession.
       evidence: shown({
         kind: 'chapter',
-        chapter: 45,
-        label: 'ch. 45 — le battement trahit le mensonge',
+        chapter: 77,
+        label: 'ch. 77 — le battement trahit le mensonge',
       }),
       effects: [
         knowledgeGrant({
@@ -139,6 +146,7 @@ export const melodyEnchantingMusic = defineAbility({
     stop: {
       label: 'Cesser de jouer',
       evidence: asserted({ kind: 'other', label: 'la pièce s’arrête quand elle cesse de jouer' }),
+      conditions: [effectIsLive()],
       effects: [setEffectState({ state: 'ENDED' })],
     },
   },

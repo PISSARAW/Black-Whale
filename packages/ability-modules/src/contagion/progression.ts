@@ -23,10 +23,12 @@ export const EMPTY_INFECTION_PROGRESS: InfectionProgress = {
   member: null,
 }
 
-/** Records the post-game witness without manufacturing the other two conditions. */
+/** Records the witness without manufacturing the other two conditions. */
 export function witnessMurder(game: MorenaGame, progress: InfectionProgress): InfectionProgress {
   const witnessedMurder =
-    !game.proxied && game.kissed && (game.verdict === 'infected' || game.verdict === 'forced')
+    !game.proxied &&
+    (game.phase !== 'over' ||
+      (game.kissed && (game.verdict === 'infected' || game.verdict === 'forced')))
   const next = { ...progress, witnessedMurder: progress.witnessedMurder || witnessedMurder }
   return { ...next, completedSteps: infectionStepsFrom(game, next) }
 }

@@ -113,10 +113,11 @@ describe('Individual Hatsu rules', () => {
       ),
     )
     const rival = { ...action('bungee-gum'), side: 'opponent' } as const
-    expect(step(stolen, rival)).toBe(stolen)
+    const restored = step(stolen, { type: 'MODE', side: 'opponent', mode: 'ten' })
+    expect(step(restored, rival)).toBe(restored)
     const obstructed = { ...stolen, terrain: blocked.terrain }
     expect(step(obstructed, dolphin)).toBe(obstructed)
-    const used = ready(step(stolen, dolphin))
+    const used = ready(step(restored, dolphin))
     expect(used.tethers[0].owner).toBe('player')
     expect(step(used, dolphin)).toBe(used)
     expect(step(used, rival).tethers).toHaveLength(2)
@@ -143,7 +144,8 @@ describe('Individual Hatsu rules', () => {
   })
   it('requires a new warning after four seconds', () => {
     const card = action('cross-game')
-    const warned = ready(step(base, card))
+    const warning = ready(step(base, card))
+    const warned = { ...warning, opponent: { ...warning.opponent, position: [1, 0] as const } }
     expect(step({ ...warned, clock: 4 }, card).opponent.bound).toBe(3)
     expect(step({ ...warned, clock: 4.01 }, card).opponent.bound).toBe(0)
   })

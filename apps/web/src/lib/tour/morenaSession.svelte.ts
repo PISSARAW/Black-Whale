@@ -251,7 +251,7 @@ export class MorenaSession {
   observeMurder() {
     const witnessed = witnessMurder(this.game, this.progress)
     this.progress = completeRecruitment(this.game, witnessed)
-    this.epilogue = this.progress.member ? 'completed' : 'left'
+    if (this.game.phase === 'over') this.epilogue = this.progress.member ? 'completed' : 'left'
     this.changed()
   }
 
@@ -374,7 +374,8 @@ export class MorenaSession {
       !this.progress.member &&
       (this.game.verdict === 'infected' || this.game.verdict === 'forced')
     ) {
-      this.epilogue = 'pending'
+      this.progress = completeRecruitment(this.game, this.progress)
+      this.epilogue = this.progress.member ? 'completed' : 'pending'
     }
   }
 }

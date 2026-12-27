@@ -6,43 +6,13 @@ import tempfile
 import wave
 from pathlib import Path
 
+from clash_lines import SPEECH
+
 import numpy as np
 from piper import PiperVoice, SynthesisConfig
 
 WEB = Path(__file__).resolve().parents[1]
 RATE = 24000
-SPEECH = {
-    "start": ("Combat !", "Fight!"),
-    "decisive": ("Manche décisive. Combat !", "Final round. Fight!"),
-    "knockout": ("K. O.", "K. O."),
-    "technical": ("K. O. technique.", "Technical knockout."),
-    "time": ("Temps écoulé.", "Time is up."),
-    "points": ("Victoire aux points.", "Win by decision."),
-    "expulsion": ("Victoire par expulsion.", "Win by expulsion."),
-    "draw": ("Égalité.", "Draw."),
-    "player": ("Joueur un remporte la manche.", "Player one wins the round."),
-    "opponent": ("Joueur deux remporte la manche.", "Player two wins the round."),
-    "player-match": ("Joueur un remporte le combat.", "Player one wins the match."),
-    "opponent-match": ("Joueur deux remporte le combat.", "Player two wins the match."),
-    "call-tubeppa": ("Toubéppa !", "Too-beppa!"),
-    "call-marayam": ("Marayam !", "Marayam!"),
-    "call-zhanglei": ("Jang Léï !", "Jang Lay!"),
-    "call-morena": ("Moréna !", "Morena!"),
-    "call-luzurus": ("Louzourous !", "Loozooroos!"),
-    "call-salesale": ("Salé Salé !", "Saleh Saleh!"),
-    "effort-0": ("Ha !", "Hah!"),
-    "effort-1": ("Hé !", "Hey!"),
-    "effort-2": ("Hah !", "Huh!"),
-    "pain-0": ("Ouf !", "Oof!"),
-    "pain-1": ("Ah !", "Ah!"),
-    "pain-2": ("Aïe !", "Agh!"),
-    "comment-parry": ("Belle parade.", "Clean parry."),
-    "comment-punish": ("Une ouverture bien saisie.", "They caught the opening."),
-    "comment-counter": ("Contre en plein mouvement.", "Caught them mid-attack."),
-    "comment-string": ("L’enchaînement se prolonge.", "The combo keeps going."),
-    "comment-burst": ("Le Burst casse la pression.", "Burst breaks the pressure."),
-    "comment-assist": ("Le soutien entre en scène.", "Support enters the fight."),
-}
 MODELS = ("fr_FR-siwis-medium", "en_US-ljspeech-medium")
 
 

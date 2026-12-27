@@ -1,4 +1,7 @@
+import type { AbilityContext } from '@black-whale/nen-engine'
 import {
+  condition,
+  type EffectBuilder,
   asserted,
   buildManifest,
   canUseNen,
@@ -22,6 +25,27 @@ import {
  * documents who was warned, when, and by which card, which is exactly what the
  * Zodiacs' judicial work needs to be readable.
  */
+function warnings(ctx: AbilityContext) {
+  return Object.values(ctx.worldState?.effects ?? {}).filter(
+    (e) =>
+      e.abilityId === ctx.abilityId &&
+      e.source.id === ctx.actorId &&
+      e.state === 'ACTIVE' &&
+      e.attributes.procedure === 'warning',
+  )
+}
+const ignored = [
+  declaredFlag('warned', true, 'L’avertissement a été ignoré'),
+  condition('same-warning', 'Chaque cible a été avertie personnellement', (ctx) => {
+    const ids = new Set(warnings(ctx).flatMap((e) => e.targets.map((t) => t.id)))
+    return ctx.targets.length > 0 && ctx.targets.every((id) => ids.has(id)) ? 'MET' : 'UNMET'
+  }),
+]
+const consumeWarnings: EffectBuilder = (ctx) =>
+  warnings(ctx)
+    .filter((e) => e.targets.some((t) => ctx.targets.includes(t.id)))
+    .flatMap((e) => setEffectState({ effectId: e.id, state: 'ENDED' })(ctx))
+
 export const crossGame = defineAbility({
   id: 'cross-game',
   name: 'Cross Game',
@@ -73,7 +97,11 @@ export const crossGame = defineAbility({
         chapter: 343,
         label: 'ch. 343 — l’avertissement précède toujours l’entrave',
       }),
-      conditions: [requiresTarget('Une personne est avertie')],
+      conditions: [
+        condition('single', 'Une seule personne avertie à la fois', (ctx) =>
+          ctx.targets.length === 1 ? 'MET' : 'UNMET',
+        ),
+      ],
       effects: [
         constraint({
           rules: ['Avertissement notifié avant toute contrainte.'],
@@ -95,12 +123,9 @@ export const crossGame = defineAbility({
         chapter: 343,
         label: 'ch. 343 — la cible ne bouge plus, elle parle encore',
       }),
-      conditions: [
-        requiresTarget('Une personne est contrainte'),
-        // Canon procedure: no restraint without a prior warning.
-        declaredFlag('warned', true, 'La cible a reçu un avertissement préalable'),
-      ],
+      conditions: [...ignored],
       effects: [
+        consumeWarnings,
         constraint({
           rules: [
             'La cible ne peut plus se déplacer.',
@@ -140,8 +165,9 @@ export const crossGame = defineAbility({
         kind: 'other',
         label: 'la contrainte est brève, réitérable et vise plusieurs cibles',
       }),
-      conditions: [requiresTarget('Des personnes sont contraintes')],
+      conditions: [...ignored],
       effects: [
+        consumeWarnings,
         constraint({
           rules: ['La contrainte vise plusieurs cibles à la fois.'],
           attributes: { card: 'yellow', scope: 'multi-target' },

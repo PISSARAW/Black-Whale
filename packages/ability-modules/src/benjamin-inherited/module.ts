@@ -1,4 +1,5 @@
 import {
+  condition,
   abilityGrant,
   asserted,
   auraModifier,
@@ -34,9 +35,8 @@ export const airBlow = defineAbility({
 
   site: {
     kind: 'blast',
-    instruction:
-      'Click an element from any distance to strip the guards another technique put on it; nothing is moved and nothing is touched.',
-    rule: 'The inherited emission attack strikes without direct contact; its complete conditions remain unknown.',
+    instruction: 'Aim the left palm at a target to reproduce the interrupted attempt.',
+    rule: 'Vincent was interrupted. The actual effect and range remain unknown.',
     cost: 'Unknown emitted aura',
     color: '#c6f1ff',
     action: 'Fire the palm blast',
@@ -75,10 +75,11 @@ export const airBlow = defineAbility({
     },
 
     fire: {
-      label: 'Émettre depuis la paume gauche',
-      evidence: asserted({
-        kind: 'other',
-        label: 'l’émission part de la paume gauche ; le canon n’en dit pas plus',
+      label: 'Tenter le geste de la paume gauche',
+      evidence: shown({
+        kind: 'chapter',
+        chapter: 364,
+        label: 'ch. 364 — tentative interrompue avant son aboutissement',
       }),
       conditions: [requiresTarget('Une cible est visée')],
       effects: [
@@ -145,6 +146,18 @@ export const culdcept = defineAbility({
       conditions: [
         requiresTarget('Un utilisateur est visé'),
         requiresParameter('targetAbilityId', 'La capacité visée est identifiée'),
+        condition(
+          'capturable',
+          'La cible possède la capacité et la flèche de Halkenburg traverse la carte',
+          (ctx) => {
+            const id = param(ctx, 'targetAbilityId')
+            if (!ctx.worldState || !id) return 'UNKNOWN'
+            return id !== 'grimmel-the-dissonance' &&
+              ctx.worldState.abilitiesByOwner[ctx.targets[0] ?? '']?.includes(id)
+              ? 'MET'
+              : 'UNMET'
+          },
+        ),
       ],
       effects: [
         effect({
@@ -165,7 +178,17 @@ export const culdcept = defineAbility({
         kind: 'other',
         label: 'la carte rend la capacité disponible à son porteur',
       }),
-      conditions: [requiresParameter('targetAbilityId', 'Une carte est choisie')],
+      conditions: [
+        requiresParameter('targetAbilityId', 'Une carte est choisie'),
+        effectIsLive('effectId', 'La carte a été capturée'),
+        condition('stored-card', 'La capacité correspond à la carte', (ctx) => {
+          const card = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+          return card?.attributes.form === 'card' &&
+            card.attributes.storedAbilityId === param(ctx, 'targetAbilityId')
+            ? 'MET'
+            : 'UNMET'
+        }),
+      ],
       effects: [abilityGrant()],
     },
 
@@ -191,7 +214,7 @@ export const culdcept = defineAbility({
       // timeline should show the attempt.
       effects: [
         effect({
-          kind: 'ABILITY_GRANT',
+          kind: 'CUSTOM',
           discriminator: 'failed-card',
           state: 'TRIGGERED',
           attributes: (ctx) => ({
@@ -261,8 +284,8 @@ export const benjaminAura = defineAbility({
       label: 'Encaisser un coup',
       evidence: shown({
         kind: 'chapter',
-        chapter: 385,
-        label: 'ch. 385 — le corps tient sous l’impact',
+        chapter: 373,
+        label: 'ch. 373 — le corps tient sous l’impact',
       }),
       conditions: [effectIsLive('effectId', 'Le renforcement est actif')],
       effects: [auraModifier({ mode: 'REINFORCEMENT', braced: true })],

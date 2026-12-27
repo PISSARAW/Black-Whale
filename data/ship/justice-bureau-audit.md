@@ -28,13 +28,13 @@ de l'institution judiciaire :
    chaise et meuble à tiroirs occupe le côté droit, tandis qu'une porte et un
    grand panneau encadré structurent le mur du fond. Le centre reste dégagé.
 
-3. **Bureau judiciaire / salle d'interrogatoire 1010 (`tier-2-ministry-of-justice-deputy-office`)** :
-   La pièce porte la plaque officielle extérieure « 1010 » sur le couloir
-   gardé. L'intérieur est agencé en bureau d'instruction magistral :
+3. **Bureau judiciaire / salle d'interrogatoire (`tier-2-ministry-of-justice-deputy-office`)** :
+   Le relevé du tome 38 (p. 194–199) distingue la 1010 du niveau 1 du bureau
+   du niveau 2 après la coupe. Le numéro du bureau est inconnu. L'intérieur est agencé en bureau d'instruction magistral :
    un grand bureau formel en acajou avec sous-main en cuir, lampe de banquier
    en laiton à abat-jour vert, plumier et dossiers de procédure scellés au ruban ;
    deux chaises visiteurs rembourrées en vis-à-vis pour les auditions (où
-   confèrent Kaiser, Melody, Fugetsu et le double de Kacho) ; et des
+   Kaiser, Melody et le double de Kacho discutent de Fugetsu) ; et des
    bibliothèques toute hauteur garnissant les murs du fond et latéraux du sol
    au plafond (3,8 m), divisées en travées serrées chargées de tomes de lois,
    jurisprudences et registres d'archives.
@@ -47,8 +47,8 @@ de l'institution judiciaire :
 
 Les éléments 3D sont construits avec le générateur fusionné `BanquetDetailBuilder` :
 
-- `dressOffice1010Architecture` : bibliothèques toute hauteur à travées multiples,
-  plaque de porte 1010, boiseries d'appui.
+- `dressJudicialOfficeArchitecture` : bibliothèques toute hauteur à travées multiples,
+  boiseries d'appui.
 - `dressVisitationArchitecture` : vitrage transparent en L avec montants fins,
   longue banque, deux tabourets visiteurs, chaise protégée, bureau latéral,
   meuble à tiroirs, porte et éclairage fluorescent.
@@ -68,7 +68,7 @@ de provenance du blueprint reprennent leur place.
 - Le composant `justice-bureau.svelte` s'appuie désormais sur `justiceBureauPlan.ts`
   pour garantir la correspondance métrique exacte avec le modèle du paquebot.
 - `roomAnchors.ts` positionne Melody et Kaiser précisément sur les chaises visiteurs
-  du bureau 1010 d'après le chapitre 400.
+  du bureau judiciaire d'après le chapitre 400.
 - Trois nouveaux cadrages manga (`MANGA_JUSTICE_BUREAU_VIEWS`) permettent de se
   placer dans l'angle exact des cases :
   - `justice-office-1010-interrogation` : vue sur le bureau de magistrat et les bibliothèques.

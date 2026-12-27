@@ -16,7 +16,7 @@ import { rush, startsAt, swept } from './synth'
  * time, and nothing else — so it is the one thing the walk owed a sound: a turn
  * of air, and the next one tighter and brighter than the last. What rises with
  * the count is the pitch of the swirl and the load under it, and nothing else:
- * ch. 92 gives fifteen rotations and what fifteen did to a body, not a curve,
+ * ch. 226 gives fifteen rotations and what fifteen did to a body, not a curve,
  * so the sound climbs towards the figure it has and asserts no shape between
  * one turn and the next.
  */
@@ -24,7 +24,7 @@ export function windTheArm(turns = 1) {
   const g = hatsuAudioGraph()
   if (!g) return
   const at = startsAt(g)
-  // Towards ch. 92's fifteen, and no further: the arm can be turned past the
+  // Towards ch. 226's fifteen, and no further: the arm can be turned past the
   // figure, and the sound stops climbing where the archive stops counting.
   const wound = Math.min(1, Math.max(1, turns) / 15)
 

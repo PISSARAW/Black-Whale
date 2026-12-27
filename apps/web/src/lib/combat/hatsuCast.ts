@@ -1,10 +1,11 @@
 import { analyzed, loan, targetIssue } from './hatsuRules'
 import { ARENA_CONTRACTS } from '../arena/hatsu/contracts.gen'
 import { rememberPlayerCast } from './observation'
+import { arenaCastPlan } from './nenPlan'
 import type { Vec2 } from '../tour/types'
 import { resolveNamedHatsu } from './hatsu'
 import { strike } from './exchange'
-import { distance, HATSU_COST, replace } from './fighter'
+import { distance, replace } from './fighter'
 import {
   otherSide,
   type ArenaHatsuEffect,
@@ -33,7 +34,7 @@ export function prepareHatsu(
   if (capturedAbility(state, side, hatsuId)) return state
   if (fighter.condition !== 'ready' || fighter.cooldown > 0) return state
   if (hatsuId === 'parallel-future') {
-    if (fighter.mode !== 'zetsu') return state
+    if (fighter.mode !== 'zetsu' || fighter.forcedZetsu) return state
     return replace(state, side, {
       ...fighter,
       hatsuPreparation: {
@@ -54,11 +55,12 @@ function observeAbility(state: CombatState, side: CombatSide) {
   const hatsuId = 'rihan-predator'
   if (targetIssue(state, { side, hatsuId })) return state
   const targetHatsuId = state.lastHatsuBySide[otherSide(side)]
-  if (!targetHatsuId) return state
+  if (!targetHatsuId || fighter.mode === 'zetsu' || fighter.forcedZetsu) return state
   const previous = fighter.hatsuPreparation
   const observations =
     previous?.id === hatsuId &&
     previous.targetHatsuId === targetHatsuId &&
+    previous.expiresAt >= state.clock &&
     (state.legacyHatsu || analyzed(state, side))
       ? previous.observations + 1
       : 1
@@ -88,19 +90,22 @@ function capturedAbility(
 
 export function castHatsu(
   state: CombatState,
-  { side, effect, zone, hatsuId, targetAt, anchorId, cost: requestedCost }: HatsuCast,
+  cast: HatsuCast,
+  source: 'move' | 'direct' = 'direct',
 ): CombatState {
+  const { side, zone, hatsuId, targetAt, anchorId } = cast
   const fighter = state[side]
   if (capturedAbility(state, side, hatsuId)) return state
-  if (targetIssue(state, { side, hatsuId, targetAt, anchorId })) return state
+  const issue = targetIssue(state, { side, hatsuId, targetAt, anchorId })
+  if (issue) return state
   if (!prepared(state, side, hatsuId)) return state
-  if (useStoredAbility(state, hatsuId))
-    return useLoan(state, { side, zone, hatsuId, effect, cost: requestedCost })
-  const sequenceCost = requestedCost ?? sequenceAuraCost(hatsuId)
-  if (!canCast(fighter, hatsuId, sequenceCost)) return state
+  if (useStoredAbility(state, hatsuId)) return useLoan(state, cast)
+  const { allowed, cost, effect } = arenaCastPlan(state, cast, source)
+  if (!allowed || fighter.cooldown > 0) return state
+  if (fighter.condition !== 'ready') return state
   const paid = {
     ...fighter,
-    aura: fighter.aura - sequenceCost,
+    aura: Math.max(0, fighter.aura - cost),
     intent: null,
     hatsuPreparation: null,
   }
@@ -200,24 +205,41 @@ function predatorReady(state: CombatState, side: CombatSide) {
     preparation?.id === hatsuId &&
     (state.legacyHatsu || analyzed(state, side)) &&
     preparation.observations >= 3 &&
+    preparation.targetHatsuId === state.lastHatsuBySide[otherSide(side)] &&
     preparation.expiresAt >= state.clock,
   )
 }
 
-function canCast(fighter: CombatState['player'], hatsuId: string | undefined, cost: number) {
-  return (
-    (fighter.condition === 'ready' || hatsuId === 'cats-name') &&
-    fighter.cooldown <= 0 &&
-    fighter.aura >= cost
-  )
-}
-
-function sequenceAuraCost(hatsuId?: string): number {
-  return sequenced(hatsuId) ? 6 : HATSU_COST
-}
-
 function sequenced(hatsuId?: string): boolean {
   return hatsuId === 'ripper-cyclotron' || hatsuId === 'battle-cantabile-jupiter'
+}
+
+// A regular strike releases the stored rotations. Three presses auto-release in the arena.
+export function releaseCyclotron(
+  state: CombatState,
+  action: { side: CombatSide; zone: BodyZone; targetAt?: Vec2 },
+) {
+  const fighter = state[action.side]
+  const sequence = fighter.hatsuSequence
+  if (sequence?.id !== 'ripper-cyclotron' || state.clock - sequence.lastAt > 1.2) return null
+  if (
+    fighter.cooldown > 0 ||
+    fighter.condition !== 'ready' ||
+    fighter.mode === 'zetsu' ||
+    fighter.forcedZetsu ||
+    fighter.ko
+  )
+    return state
+  const ready = replace(state, action.side, { ...fighter, hatsuSequence: null })
+  return strike({
+    state: ready,
+    side: action.side,
+    zone: action.zone,
+    targetAt: action.targetAt,
+    technique: 'hatsu',
+    range: 2.4,
+    power: 1 + sequence.count * 0.4,
+  })
 }
 
 function castSequence(

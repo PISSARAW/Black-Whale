@@ -41,7 +41,7 @@ export const firstLayouts = {
     [at('officer', {}, { needs: ['benjamin-dead'] }), 'crew'],
     at('cargo', { charge: 1 }),
   ],
-  'air-blow': [[at('lock', { nenLock: 1 }), 'winch'], at('crew', { nenLock: 0 })],
+  'air-blow': [['lock', 'winch'], at('crew', { signal: 1 })],
   'combo-master': [
     at('lock', { nenLock: 1 }, { grants: ['lock-observed'], exclusive: true }),
     at(

@@ -63,6 +63,19 @@ describe('playable Hatsu consequences', () => {
     expect(triggered.social?.restrained?.witnessId).toBe('guard')
   })
 
+  it('binds the four steps of Skill Hunter to one witness and one hour', () => {
+    const selected = infiltrationReducer(start(), { type: 'SELECT_HATSU', id: 'skill-hunter' })
+    const target = infiltrationReducer(enterWitnessRoom(selected, 'nenGuard'), {
+      type: 'TARGET_HATSU',
+      abilityId: 'secret-window',
+    })
+    const cast = (s: InfiltrationState) => infiltrationReducer(s, { type: 'CAST_HATSU' })
+    const answered = cast(cast(cast(target)))
+    expect(answered.social?.borrowed).toBeUndefined()
+    expect(cast({ ...answered, clock: 3600 }).social?.acquisition?.stage).toBe(1)
+    expect(cast(answered).social?.borrowed?.abilityId).toBe('secret-window')
+  })
+
   it('acquires a selected power before activating it, and exhausts the Dolphin loan', () => {
     const selected = infiltrationReducer(start(), { type: 'SELECT_HATSU', id: 'stealth-dolphin' })
     const atGuard = enterWitnessRoom(selected, 'nenGuard')
@@ -71,7 +84,10 @@ describe('playable Hatsu consequences', () => {
       type: 'TARGET_HATSU',
       abilityId: 'secret-window',
     })
-    const acquired = infiltrationReducer(targeting, { type: 'CAST_HATSU' })
+    const drained = infiltrationReducer(targeting, { type: 'CAST_HATSU' })
+    const active = infiltrationReducer(drained, { type: 'CAST_HATSU' })
+    expect(active.social?.borrowed).toBeUndefined()
+    const acquired = infiltrationReducer(active, { type: 'CAST_HATSU' })
     expect(acquired.hatsu.effect?.kind).toBe('loaned-ability')
     expect(acquired.authorConfirmed).toBe(false)
     expect(acquired.social?.borrowed).toMatchObject({

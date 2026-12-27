@@ -106,20 +106,32 @@ function eyesToHand({ actors, camera, target, t }: Frame) {
   camera.position.lerp(above, 1 - blend(t, 0.18, 0.72))
 }
 
-function needleFrame(root: T.Group, { target, t }: Frame) {
+function needleFrame(root: T.Group, { camera, target, t }: Frame) {
   const eye = root.parent?.getObjectByName('machi-needle-eye')
-  if (eye) target.copy(point(eye)).lerp(v(0.073, 1.26, -0.77), blend(t, 0.43, 0.98))
+  if (!eye) return
+  const tip = eye.parent!.localToWorld(v(0, 0.091, 0))
+  const grip = point(eye).lerp(tip, 0.38)
+  camera.position.sub(grip).multiplyScalar(1.23).add(grip)
+  camera.position.y += 0.075
+  target.copy(grip).lerp(v(0.073, 1.26, -0.77), 0.64 * blend(t, 0.43, 0.98))
 }
 
 function transferWeight({ actors, camera, target, t }: Frame) {
   const { joints, rig } = actors.find((actor) => actor.cue.role === 'hisoka')!.built
+  const foot = point(joints.feet[HISOKA_LEFT])
+  const hips = point(rig.pelvis)
+  const head = point(rig.head)
+  const reveal = blend(t, 0.08, 0.52)
+  const stand = blend(t, 0.65, 1)
+  // Follow the support leg, then rise with the pelvis as the palm releases the cot.
   target
-    .copy(point(joints.feet[HISOKA_LEFT]))
-    .lerp(point(joints.hands[HISOKA_RIGHT]), blend(t, 0.31, 0.8) * 0.89)
-  target.lerp(point(rig.torso), blend(t, 0.72, 0.97) * 0.48)
-  const reveal = blend(t, 0.28, 0.46) * (1 - blend(t, 0.77, 0.94))
-  camera.position.x -= 0.33 * reveal
-  camera.fov = 42 + 11 * reveal
+    .copy(foot)
+    .lerp(hips, 0.49 + 0.4 * reveal)
+    .lerp(head, 0.17 * stand)
+  camera.position.x -= 0.62 + 0.18 * reveal
+  camera.position.z += 1.03 + 0.54 * reveal
+  camera.position.y += 0.63 * (1 - reveal)
+  camera.fov = 46 + 10 * reveal - 6 * stand
   camera.updateProjectionMatrix()
 }
 

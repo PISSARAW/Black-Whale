@@ -1,5 +1,9 @@
 import {
+  declaredFlag,
+  positiveAmount,
+  condition,
   asserted,
+  hypothesis,
   beliefBroadcast,
   buildManifest,
   canUseNen,
@@ -39,7 +43,7 @@ export const battleCantabileMetamorphosen = defineAbility({
     kind: 'mimicry',
     instruction:
       'Spend time on a model to buy time in its form, then transform another element; the form drops by itself when that time runs out.',
-    rule: 'Battle music changes Bonolenov’s appearance into a chosen identity or object.',
+    rule: 'Bonolenov can imitate someone he has spoken to for at most the time spent together.',
     cost: 'Model plus target',
     color: '#a889c8',
     action: 'Choose a form to copy',
@@ -54,12 +58,29 @@ export const battleCantabileMetamorphosen = defineAbility({
       label: 'Prendre l’apparence',
       evidence: shown({
         kind: 'chapter',
-        chapter: 388,
-        label: 'ch. 388 — Bonolenov porte le visage d’un autre sur le Black Whale',
+        chapter: 405,
+        label: 'ch. 405 — Bonolenov porte le visage d’un autre sur le Black Whale',
       }),
       conditions: [
         durationCondition(),
+        declaredFlag('spokeToModel', true, 'Le porteur a parlé au modèle'),
+        positiveAmount('timeSpentWithModelSeconds', 'Temps passé avec le modèle'),
+        condition('model-duration', 'La durée ne dépasse pas le temps passé ensemble', (ctx) => {
+          if (ctx.parameters?.durationSeconds === undefined) return 'MET'
+          const duration = numberParam(ctx, 'durationSeconds') ?? -1
+          return duration > 0 && duration <= (numberParam(ctx, 'timeSpentWithModelSeconds') ?? 0)
+            ? 'MET'
+            : 'UNMET'
+        }),
         requiresParameter('appearsAs', 'Le modèle imité est identifié'),
+        condition('person', 'Le modèle est une autre personne', (ctx) => {
+          const model = param(ctx, 'appearsAs')
+          return model &&
+            model !== ctx.actorId &&
+            ctx.worldState?.entities[model]?.kind === 'CHARACTER'
+            ? 'MET'
+            : 'UNMET'
+        }),
       ],
       effects: [
         perceptionMask({
@@ -85,10 +106,7 @@ export const battleCantabileMetamorphosen = defineAbility({
 
     'transform-into-object': {
       label: 'Prendre la forme d’un objet',
-      evidence: asserted({
-        kind: 'other',
-        label: 'la capacité change son apparence en une identité ou un objet choisi',
-      }),
+      evidence: hypothesis('Imitation d’un objet non établie par le chapitre 405'),
       conditions: [
         durationCondition(),
         requiresParameter('appearsAs', 'La forme visée est choisie'),
@@ -106,8 +124,8 @@ export const battleCantabileMetamorphosen = defineAbility({
       refusal: 'La danse et la mélodie sont l’activation : sans elles, rien ne se produit',
       evidence: shown({
         kind: 'chapter',
-        chapter: 388,
-        label: 'ch. 388 — la préparation précède toujours la forme',
+        chapter: 405,
+        label: 'ch. 405 — la préparation précède toujours la forme',
       }),
     },
 

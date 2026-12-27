@@ -1,5 +1,6 @@
 import {
-  auraModifier,
+  condition,
+  param,
   buildManifest,
   canUseNen,
   controlLink,
@@ -25,6 +26,11 @@ const BEAST_ID = 'momoze-guardian-spider'
  * emits events visible to Nen perspectives, which is what makes Momoze's death
  * (ch. 390) a locked-room mystery the investigation mode can actually pose.
  */
+const drainAura = effect({
+  kind: 'AURA_MODIFIER',
+  targets: (ctx) => [{ id: ctx.actorId, kind: 'CHARACTER' }],
+  attributes: { drain: true, source: BEAST_ID },
+})
 export const momozeGuardianSolicitation = defineAbility({
   id: 'momoze-guardian-solicitation',
   name: 'Are You Free?',
@@ -50,8 +56,8 @@ export const momozeGuardianSolicitation = defineAbility({
       label: 'Solliciter',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — la bête répète son offre',
+        chapter: 361,
+        label: 'ch. 361 — la bête répète son offre',
       }),
       gyo: 'la bête gardienne et l’offre qu’elle répète, invisible aux non-utilisateurs',
       conditions: [requiresTarget('Une cible est sollicitée')],
@@ -84,34 +90,49 @@ export const momozeGuardianSolicitation = defineAbility({
       label: 'La cible accepte',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — l’accord donné, l’araignée entre dans l’oreille',
+        chapter: 361,
+        label: 'ch. 361 — l’accord donné, l’araignée entre dans l’oreille',
       }),
       conditions: [
         effectIsLive('effectId', 'Une sollicitation est en cours'),
+        condition('host', 'La personne sollicitée accepte sa propre offre', (ctx) => {
+          const offer = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+          return offer?.state === 'DORMANT' &&
+            ctx.targets.length === 1 &&
+            offer.targets[0]?.id === ctx.targets[0]
+            ? 'MET'
+            : 'UNMET'
+        }),
         declaredFlag('consented', true, 'La cible a donné son accord'),
       ],
       effects: [
         setEffectState({ state: 'TRIGGERED', attributes: { consented: true } }),
         controlLink({ vector: 'spider', mode: 'control' }),
-        // The drain is what eventually kills.
-        auraModifier({ drain: true, source: BEAST_ID }),
+        drainAura,
       ],
       cost: { label: 'Drain d’aura continu', unit: 'aura' },
     },
 
     drain: {
       label: 'Poursuivre le drain',
-      // The closed-room death of ch. 390: the guard sees nothing because the
-      // beast only emits in the Nen perspectives.
       evidence: shown({
         kind: 'chapter',
-        chapter: 390,
-        label: 'ch. 390 — la mort de Momoze, sans témoin capable de voir',
+        chapter: 361,
+        label: 'ch. 361 — coût en aura de la possession',
       }),
-      conditions: [effectIsLive('effectId', 'Une araignée est en place')],
-      effects: [auraModifier({ drain: true, source: BEAST_ID, fatal: true })],
-      cost: { label: 'La vie de la porteuse', unit: 'vie' },
+      conditions: [
+        effectIsLive(),
+        condition('spider', 'Le contrôle par l’araignée est actif', (ctx) => {
+          const link = ctx.worldState?.effects[param(ctx, 'effectId') ?? '']
+          return link?.kind === 'CONTROL_LINK' &&
+            link.state === 'ACTIVE' &&
+            link.attributes.vector === 'spider'
+            ? 'MET'
+            : 'UNMET'
+        }),
+      ],
+      effects: [drainAura],
+      cost: { label: 'Aura de la porteuse', unit: 'aura' },
     },
 
     'force-consent': {
@@ -119,8 +140,8 @@ export const momozeGuardianSolicitation = defineAbility({
       refusal: 'La bête sollicite : sans accord, l’araignée n’entre pas',
       evidence: shown({
         kind: 'chapter',
-        chapter: 386,
-        label: 'ch. 386 — l’offre est répétée, jamais imposée',
+        chapter: 361,
+        label: 'ch. 361 — l’offre est répétée, jamais imposée',
       }),
     },
 

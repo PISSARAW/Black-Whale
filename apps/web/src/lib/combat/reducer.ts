@@ -50,7 +50,7 @@ import { bufferFightingMove, prepareFightingMove, releaseBufferedMove } from './
 import { fightingHatsuAction } from './fightingHatsu'
 import { isBlinkyUtilityMove, resolveFightingBlinky } from './fightingBlinky'
 import { isSkillHunterMove, resolveFightingSkillHunter } from './fightingSkillHunter'
-import { castHatsu, prepareHatsu } from './hatsuCast'
+import { releaseCyclotron, castHatsu, prepareHatsu } from './hatsuCast'
 import { usesClashNen } from './clashNen'
 import { startJump } from './airMovement'
 import { initialCombatState, type CombatAction, type CombatState } from './types'
@@ -127,7 +127,7 @@ export function combatReducer(state: CombatState, action: CombatAction): CombatS
         : reactEnvironment(prepared, { type: 'STRIKE', side: action.side, zone: 'torso' })
     }
     if (hatsu.type === 'PREPARE_HATSU') return prepareHatsu(state, hatsu.side, hatsu.hatsuId)
-    const cast = castHatsu(state, hatsu)
+    const cast = castHatsu(state, hatsu, 'move')
     return cast === state ? state : reactEnvironment(cast, hatsu)
   }
   if (action.type === 'PREPARE_HATSU') return prepareHatsu(state, action.side, action.hatsuId)
@@ -136,13 +136,15 @@ export function combatReducer(state: CombatState, action: CombatAction): CombatS
     return cast === state ? state : reactEnvironment(cast, action)
   }
   if (action.type === 'STRIKE') {
-    const struck = strike({
-      state,
-      side: action.side,
-      zone: action.zone,
-      technique: 'strike',
-      targetAt: action.targetAt,
-    })
+    const struck =
+      releaseCyclotron(state, action) ??
+      strike({
+        state,
+        side: action.side,
+        zone: action.zone,
+        technique: 'strike',
+        targetAt: action.targetAt,
+      })
     return struck === state ? state : reactEnvironment(struck, action)
   }
   if (action.type === 'KO') return chargeKo(state, action.side, action.zone)

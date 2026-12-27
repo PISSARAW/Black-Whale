@@ -1,9 +1,9 @@
 import { get } from 'svelte/store'
-
 import { locale } from '$lib/i18n'
 import {
   activeHatsu,
   emperorTimeLifeHours,
+  EMPEROR_TIME_LIFE_LIMIT_HOURS,
   hatsuPanelOpen,
   spendEmperorTimeHours,
 } from '$lib/nen/hatsuState'
@@ -348,7 +348,7 @@ export class CaseSession {
       rules: this.definition.hatsuRules,
       context: {
         availableEvidenceIds: this.discoveredIds,
-        remainingLifeHours: get(emperorTimeLifeHours),
+        remainingLifeHours: EMPEROR_TIME_LIFE_LIMIT_HOURS - get(emperorTimeLifeHours),
         remainingAura: this.nenAuraRemaining,
       },
       locale: get(locale),

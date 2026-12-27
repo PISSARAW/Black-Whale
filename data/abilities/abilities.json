@@ -10,20 +10,20 @@
     "description": "Hisoka gives his aura the elasticity of rubber and the adhesive properties of gum. He can attach it by touch or at a distance, conceal it with In and make it contract. A strand detached from his body breaks when stretched beyond ten metres. Before dying, Hisoka instructs Bungee Gum to contract around his heart and lungs after death. Once revived, he uses it to replace missing parts of his body.",
     "canonStatus": "canon",
     "moduleKey": "bungee-gum",
-    "firstVisibleChapterId": "ch-39",
+    "firstVisibleChapterId": "ch-55",
     "modifiedAt": "2026-12-14",
     "sources": [
       {
-        "chapterId": "ch-39"
+        "chapterId": "ch-55"
       },
       {
-        "chapterId": "ch-176"
+        "chapterId": "ch-62"
+      },
+      {
+        "chapterId": "ch-353"
       },
       {
         "chapterId": "ch-357"
-      },
-      {
-        "chapterId": "ch-359"
       }
     ]
   },
@@ -37,11 +37,14 @@
     "description": "Hisoka applies his aura to a flat, smooth surface, such as paper, fabric or even a prosthesis made of Bungee Gum, in order to materialize the visual appearance of more than a thousand textures. The illusion is visible to non-Nen users and no longer leaves a detectable aura once active. However, it does not change the feel of the original surface, so contact can reveal the fake. Hisoka uses it to falsify texts, hide his injuries, and visually reconstruct his face and limbs.",
     "canonStatus": "canon",
     "moduleKey": "texture-surprise",
-    "firstVisibleChapterId": "ch-61",
+    "firstVisibleChapterId": "ch-55",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-61"
+        "chapterId": "ch-55"
+      },
+      {
+        "chapterId": "ch-106"
       },
       {
         "chapterId": "ch-357"
@@ -53,7 +56,7 @@
     "ownerId": "kurapika",
     "name": "Emperor Time",
     "category": "specialist",
-    "description": "When Kurapika's eyes turn scarlet, he gains 100% proficiency in all Nen categories at the cost of one hour of his lifespan per second. Chapter 369 sets the ceiling: continuous use is capped at three hours, and going past it costs a black-out three times as long as the time spent — nine hours after the roughly three-hour count of chapter 368. Whoever is sharing the borrowed ability at the time, Oito in this case, goes down with him. Kurapika suspects the strength of the stolen ability may itself move the allotted time.",
+    "description": "Scarlet eyes allow Kurapika to use each category at full efficiency within his acquired levels. Every second costs one hour of lifespan. He collapsed after about three hours, but Emperor Time continued while he was unconscious with a loan outstanding.",
     "canonStatus": "canon",
     "moduleKey": "emperor-time",
     "firstVisibleChapterId": "ch-83",
@@ -63,10 +66,10 @@
         "chapterId": "ch-83"
       },
       {
-        "chapterId": "ch-364"
+        "chapterId": "ch-84"
       },
       {
-        "chapterId": "ch-368"
+        "chapterId": "ch-364"
       },
       {
         "chapterId": "ch-369"
@@ -78,14 +81,20 @@
     "ownerId": "kurapika",
     "name": "Steal Chain",
     "category": "conjurer",
-    "description": "Kurapika's chain with conditions on targets. Violating them causes death.",
+    "description": "The syringe on Kurapika’s index finger drains aura and holds one stolen ability. Sustained drainage forces Zetsu. Stealth Dolphin can lend the captured ability during Emperor Time.",
     "canonStatus": "canon",
     "moduleKey": "steal-chain",
-    "firstVisibleChapterId": "ch-369",
+    "firstVisibleChapterId": "ch-361",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-369"
+        "chapterId": "ch-361"
+      },
+      {
+        "chapterId": "ch-364"
+      },
+      {
+        "chapterId": "ch-388"
       }
     ]
   },
@@ -94,7 +103,7 @@
     "ownerId": "kurapika",
     "name": "Chain Jail",
     "category": "conjurer",
-    "description": "Chains that can bind and immobilize a target. Strength varies based on conditions.",
+    "description": "Kurapika binds a Phantom Troupe member and forces Zetsu. He has staked his life on restricting this chain to the Troupe.",
     "canonStatus": "canon",
     "moduleKey": "chain-jail",
     "firstVisibleChapterId": "ch-84",
@@ -107,7 +116,7 @@
         "chapterId": "ch-85"
       },
       {
-        "chapterId": "ch-122"
+        "chapterId": "ch-114"
       }
     ]
   },
@@ -116,23 +125,23 @@
     "ownerId": "kurapika",
     "name": "Dowsing Chain",
     "category": "conjurer",
-    "description": "Chain that can locate a specific target with precision.",
+    "description": "Kurapika uses the chain to search on a map or detect signs of deception. Its indications are not infallible.",
     "canonStatus": "canon",
     "moduleKey": "dowsing-chain",
-    "firstVisibleChapterId": "ch-76",
+    "firstVisibleChapterId": "ch-68",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-76"
+        "chapterId": "ch-68"
       },
       {
-        "chapterId": "ch-85"
+        "chapterId": "ch-348"
       },
       {
-        "chapterId": "ch-369"
+        "chapterId": "ch-359"
       },
       {
-        "chapterId": "ch-380"
+        "chapterId": "ch-360"
       }
     ]
   },
@@ -151,7 +160,7 @@
         "chapterId": "ch-361"
       },
       {
-        "chapterId": "ch-385"
+        "chapterId": "ch-373"
       }
     ]
   },
@@ -165,11 +174,11 @@
     "canonStatus": "canon",
     "moduleKey": "erigeron",
     "userIds": ["danjin"],
-    "firstVisibleChapterId": "ch-380",
+    "firstVisibleChapterId": "ch-388",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-380"
+        "chapterId": "ch-388"
       }
     ]
   },
@@ -202,14 +211,23 @@
     "canonStatus": "canon",
     "moduleKey": "little-eye",
     "userIds": ["queen-oito"],
-    "firstVisibleChapterId": "ch-369",
+    "firstVisibleChapterId": "ch-361",
     "modifiedAt": "2026-12-14",
     "sources": [
       {
-        "chapterId": "ch-369"
+        "chapterId": "ch-361"
       },
       {
-        "chapterId": "ch-390"
+        "chapterId": "ch-364"
+      },
+      {
+        "chapterId": "ch-367"
+      },
+      {
+        "chapterId": "ch-368"
+      },
+      {
+        "chapterId": "ch-369"
       }
     ]
   },
@@ -273,6 +291,9 @@
         "chapterId": "ch-401"
       },
       {
+        "chapterId": "ch-413"
+      },
+      {
         "chapterId": "ch-415"
       }
     ]
@@ -296,14 +317,14 @@
     "description": "When a Nen user who swore loyalty to Benjamin dies, the First Prince inherits his ability. The deceased must have graduated from the Kakin Royal Military Academy and belonged to Benjamin's private army. The power manifests itself in the form of four stars in the right palm. An active ability continues under Benjamin's control after the death of its owner, even if he had lost control of it or if it had been stolen. The maximum number of inheritable abilities remains unknown and the power has similarities to Specialization.",
     "canonStatus": "canon",
     "moduleKey": "benjamin-baton",
-    "firstVisibleChapterId": "ch-361",
+    "firstVisibleChapterId": "ch-373",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-361"
+        "chapterId": "ch-373"
       },
       {
-        "chapterId": "ch-385"
+        "chapterId": "ch-417"
       }
     ]
   },
@@ -391,11 +412,11 @@
     "canonStatus": "canon",
     "moduleKey": "secret-window",
     "userIds": ["prince-benjamin"],
-    "firstVisibleChapterId": "ch-363",
+    "firstVisibleChapterId": "ch-373",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-363"
+        "chapterId": "ch-373"
       }
     ]
   },
@@ -467,11 +488,20 @@
     "description": "When Tserriednich closes his eyes and activates Zetsu, he instantly receives a vision of the next ten seconds. If he holds Zetsu, everyone in the ability's range continues to perceive that prediction while he alone can act differently. Chapter 418 confirms that he cannot alter another person and can only move unheld objects without using them to harm anyone. His Guardian Spirit Beast appears to sustain the illusion within a limited area by consuming stored aura; chapter 419 names the ability Laplace's Devil (Laplace's Demon in the Viz reading), measures its field at roughly 36 metres and establishes that people outside the field at activation are not deceived. Leaving the field or ending Zetsu resets the illusion.",
     "canonStatus": "canon",
     "moduleKey": "parallel-future",
-    "firstVisibleChapterId": "ch-393",
+    "firstVisibleChapterId": "ch-387",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-393"
+        "chapterId": "ch-387"
+      },
+      {
+        "chapterId": "ch-418"
+      },
+      {
+        "chapterId": "ch-419"
+      },
+      {
+        "chapterId": "ch-420"
       }
     ]
   },
@@ -496,14 +526,26 @@
     "description": "Halkenburg brings together the aura of the bearers of the pinion of his Guardian Beast who share the same will. This aura forms around the group an armor deemed invincible, while his own aura takes the form of an arc. The arrow passes through walls, abilities, and all defenses to the target, then swaps its soul with that of a randomly chosen marked bearer, including Halkenburg. The allied consciousness primarily takes control of the opposing body; the other remains asleep until the first sleeps or its body dies. If the allied wielder's body dies first, the target's soul returns to their body and takes priority. Halkenburg must probably agree to risk his life with each shot.",
     "canonStatus": "canon",
     "moduleKey": "grimmel-the-dissonance",
-    "firstVisibleChapterId": "ch-400",
+    "firstVisibleChapterId": "ch-382",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-400"
+        "chapterId": "ch-382"
+      },
+      {
+        "chapterId": "ch-386"
+      },
+      {
+        "chapterId": "ch-404"
       },
       {
         "chapterId": "ch-411"
+      },
+      {
+        "chapterId": "ch-413"
+      },
+      {
+        "chapterId": "ch-417"
       }
     ]
   },
@@ -554,14 +596,20 @@
     "description": "Fugetsu's Guardian Beast materializes a Start Door opening onto a dimensional tunnel, then a trapdoor allowing you to emerge in another location. The door disappears as soon as it is closed, but Fugetsu can turn back as long as it does not come out entirely. Once out, a Return Door appears and initially led to a destination chosen and then opened by Kacho. The power normally only worked once a night and exhausted Fugetsu. After Kacho's death, Fugetsu appears to be able to open the return route on her own and repeat the routes, but this development could be caused by an enemy trap that causes her to become exhausted.",
     "canonStatus": "canon",
     "moduleKey": "magical-worm",
-    "firstVisibleChapterId": "ch-379",
+    "firstVisibleChapterId": "ch-374",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-379"
+        "chapterId": "ch-374"
       },
       {
-        "chapterId": "ch-398"
+        "chapterId": "ch-376"
+      },
+      {
+        "chapterId": "ch-383"
+      },
+      {
+        "chapterId": "ch-400"
       }
     ]
   },
@@ -576,17 +624,17 @@
     "description": "Through her saliva, Morena can infect up to twenty-two people and track their location, condition, points, and level. A kill grants one level for an ordinary person, ten for a Nen user, and fifty for a prince. The quantity and flow of aura increases with each level; at level 20, the recruit manifests a unique ability, and at level 100 he in turn becomes Member Zero capable of creating his community. To infect a new target, Morena must play her negotiation game to a final answer Yes, kiss him and make him witness a murder committed by her or an ally. Before the three conditions, the target remains level zero. Cheating or abandoning the game can trigger a Manipulation limiting the answer to Yes or No. The effects persist until Morena or the target dies, or until the game is completed.",
     "canonStatus": "canon",
     "moduleKey": "contagion",
-    "firstVisibleChapterId": "ch-375",
+    "firstVisibleChapterId": "ch-378",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-375"
-      },
-      {
-        "chapterId": "ch-384"
+        "chapterId": "ch-378"
       },
       {
         "chapterId": "ch-407"
+      },
+      {
+        "chapterId": "ch-408"
       },
       {
         "chapterId": "ch-409"
@@ -622,6 +670,9 @@
     "sources": [
       {
         "chapterId": "ch-373"
+      },
+      {
+        "chapterId": "ch-416"
       }
     ]
   },
@@ -632,17 +683,23 @@
     "alternateNames": ["盗賊の極意", "Sukiru Hantā", "Bandit's Secret", "The Thief's Secret"],
     "category": "specialist",
     "abilityType": "ability-theft",
-    "description": "Chrollo materializes a book in which he steals and retains the Nen abilities of others. He must see the ability in action, interview its owner and get answers, have the victim touch the blanket's imprint, all in less than an hour. The victim then loses his power. To use it, Chrollo opens the book to the correct page and holds it in his right hand. An ability normally disappears upon the death of its creator, unless post-mortem Nen maintains it. Skill Hunter can be improved; Chrollo believes he must steal a national treasure such as a Kakin Regalia to obtain the upgrade needed for his next target.",
+    "description": "Chrollo materializes a book in which he steals and retains the Nen abilities of others. He must see the ability in action, interview its owner and get answers, have the victim touch the handprint on the book cover, all in less than an hour. The victim then loses his power. To use it, Chrollo opens the book to the correct page and holds it in his right hand. An ability normally disappears upon the death of its creator, unless post-mortem Nen maintains it. Skill Hunter can be improved; Chrollo believes he must steal a national treasure such as a Kakin Regalia to obtain the upgrade needed for his next target.",
     "canonStatus": "canon",
     "moduleKey": "skill-hunter",
-    "firstVisibleChapterId": "ch-106",
+    "firstVisibleChapterId": "ch-98",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-106"
+        "chapterId": "ch-98"
       },
       {
-        "chapterId": "ch-371"
+        "chapterId": "ch-351"
+      },
+      {
+        "chapterId": "ch-352"
+      },
+      {
+        "chapterId": "ch-357"
       }
     ]
   },
@@ -661,6 +718,9 @@
     "sources": [
       {
         "chapterId": "ch-351"
+      },
+      {
+        "chapterId": "ch-352"
       }
     ]
   },
@@ -679,11 +739,11 @@
     "description": "Stolen ability summoning skeletal fish that only survive in a completely enclosed room. They devour human flesh without causing pain or bleeding; the victim remains conscious even after a fatal injury, the effects of which only become apparent when the fish disappear.",
     "canonStatus": "canon",
     "moduleKey": "indoor-fish",
-    "firstVisibleChapterId": "ch-95",
+    "firstVisibleChapterId": "ch-97",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-95"
+        "chapterId": "ch-97"
       }
     ]
   },
@@ -707,6 +767,9 @@
     "sources": [
       {
         "chapterId": "ch-77"
+      },
+      {
+        "chapterId": "ch-99"
       }
     ]
   },
@@ -724,14 +787,14 @@
     },
     "secondaryCategories": ["emitter"],
     "abilityType": "stolen-ability",
-    "description": "Unnamed stolen ability to teleport a person against their will. Chrollo used it without moving and without seeing the target or its destination to keep Nobunaga away from Hisoka. Its exact type is unknown, but the Emission is probable.",
+    "description": "Unnamed stolen ability to teleport a person against their will. Chrollo moved Nobunaga away from Hisoka. The exact category, range and line-of-sight requirements remain unknown.",
     "canonStatus": "canon",
     "moduleKey": "chrollo-teleportation",
-    "firstVisibleChapterId": "ch-357",
+    "firstVisibleChapterId": "ch-106",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-357"
+        "chapterId": "ch-106"
       }
     ]
   },
@@ -763,6 +826,18 @@
     "sources": [
       {
         "chapterId": "ch-351"
+      },
+      {
+        "chapterId": "ch-352"
+      },
+      {
+        "chapterId": "ch-354"
+      },
+      {
+        "chapterId": "ch-355"
+      },
+      {
+        "chapterId": "ch-356"
       }
     ]
   },
@@ -782,6 +857,15 @@
     "sources": [
       {
         "chapterId": "ch-352"
+      },
+      {
+        "chapterId": "ch-353"
+      },
+      {
+        "chapterId": "ch-354"
+      },
+      {
+        "chapterId": "ch-356"
       }
     ]
   },
@@ -806,6 +890,9 @@
     "sources": [
       {
         "chapterId": "ch-352"
+      },
+      {
+        "chapterId": "ch-353"
       }
     ]
   },
@@ -825,11 +912,11 @@
     "description": "Materialized telephone allowing you to search for an “ideal partner” according to specific criteria. After entry, it provides a 6 to 20 digit number then guides the user to the target and indicates in particular whether it is nearby. Daily calls are limited and retrying may require a delay or change of zone. Chrollo uses it at Tier 3 to find a user with the ability he wants to steal.",
     "canonStatus": "canon",
     "moduleKey": "love-dial-6700",
-    "firstVisibleChapterId": "ch-366",
+    "firstVisibleChapterId": "ch-406",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-366"
+        "chapterId": "ch-406"
       }
     ]
   },
@@ -844,11 +931,17 @@
     "description": "Chrollo stole this ability from Neon Nostrade. It produces a personal fortune in verse from information including a name, birth date and blood type. The writer cannot predict their own future. The ability disappeared from Skill Hunter before the voyage. The disappearance alone does not confirm Neon’s fate.",
     "canonStatus": "canon",
     "moduleKey": "lovely-ghostwriter",
-    "firstVisibleChapterId": "ch-143",
+    "firstVisibleChapterId": "ch-96",
     "modifiedAt": "2026-12-14",
     "sources": [
       {
-        "chapterId": "ch-143"
+        "chapterId": "ch-96"
+      },
+      {
+        "chapterId": "ch-104"
+      },
+      {
+        "chapterId": "ch-105"
       }
     ]
   },
@@ -867,11 +960,17 @@
     "description": "Ancient ability borrowed from Kortopi: the right hand creates an exact copy of an object touched by the left. Living beings become inert copies, without reproducing their powers, and disappear after twenty-four hours. Chrollo could track every copy with En and created over two hundred against Hisoka. Power presumably disappeared after Kortopi's death.",
     "canonStatus": "canon",
     "moduleKey": "gallery-fake",
-    "firstVisibleChapterId": "ch-352",
+    "firstVisibleChapterId": "ch-111",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
+        "chapterId": "ch-111"
+      },
+      {
         "chapterId": "ch-352"
+      },
+      {
+        "chapterId": "ch-354"
       },
       {
         "chapterId": "ch-357"
@@ -889,11 +988,26 @@
     "description": "Old ability borrowed from Shalnark. An antenna planted in a target allows it to be controlled entirely by means of a special telephone and to transmit voice orders. Chrollo kept a second antenna as a threat and feint. The ability presumably disappeared after Shalnark's death.",
     "canonStatus": "canon",
     "moduleKey": "black-voice",
-    "firstVisibleChapterId": "ch-106",
+    "firstVisibleChapterId": "ch-98",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-106"
+        "chapterId": "ch-98"
+      },
+      {
+        "chapterId": "ch-226"
+      },
+      {
+        "chapterId": "ch-227"
+      },
+      {
+        "chapterId": "ch-351"
+      },
+      {
+        "chapterId": "ch-352"
+      },
+      {
+        "chapterId": "ch-357"
       }
     ]
   },
@@ -914,11 +1028,17 @@
     "description": "The user conjures up a masked puppet that only they and a possessed person can see, then chooses a victim from ten people within range. Four materialized snakes, covered with several mouths and visible to all, pierce the target and suck its blood. A snake takes forty-four seconds to empty a body; the four together only require eleven. Their eyes on the puppet's chest light up during the attack. The ability appears visually guided and uses Manipulation. If the puppet is unexpectedly deactivated without having killed anyone, the curse turns against its user. Snakes disappear as soon as Nen is deactivated.",
     "canonStatus": "canon",
     "moduleKey": "silent-majority",
-    "firstVisibleChapterId": "ch-386",
+    "firstVisibleChapterId": "ch-369",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-386"
+        "chapterId": "ch-369"
+      },
+      {
+        "chapterId": "ch-370"
+      },
+      {
+        "chapterId": "ch-371"
       }
     ]
   },
@@ -936,11 +1056,11 @@
     "description": "Bonolenov dances and plays a melody by passing air through the holes in his body. Prologue materializes around him a warrior's outfit as well as a long spear, which he wields at high speed to pierce his target.",
     "canonStatus": "canon",
     "moduleKey": "battle-cantabile-prologue",
-    "firstVisibleChapterId": "ch-355",
+    "firstVisibleChapterId": "ch-227",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-355"
+        "chapterId": "ch-227"
       }
     ]
   },
@@ -958,11 +1078,11 @@
     "description": "After performing the required dance and melody, Bonolenov materializes around himself a gigantic sphere having the appearance of Jupiter. It pursues the target at very high speed as long as it remains within hearing range of the music, then crushes it under its mass.",
     "canonStatus": "canon",
     "moduleKey": "battle-cantabile-jupiter",
-    "firstVisibleChapterId": "ch-356",
+    "firstVisibleChapterId": "ch-227",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-356"
+        "chapterId": "ch-227"
       }
     ]
   },
@@ -980,11 +1100,14 @@
     "description": "Bonolenov can take on the appearance of a person with whom he has spoken. He maintains this form for a period of up to the time spent with the model; staying near an unconscious target also seems to count. The transformation has no known size limit, although a large difference in size could reduce its duration. On the Black Whale, he successively imitates Hisoka, Zakuro, Lynch and Owl with enough precision to fool those close to him.",
     "canonStatus": "canon",
     "moduleKey": "battle-cantabile-metamorphosen",
-    "firstVisibleChapterId": "ch-388",
+    "firstVisibleChapterId": "ch-377",
     "modifiedAt": "2026-12-14",
     "sources": [
       {
-        "chapterId": "ch-388"
+        "chapterId": "ch-377"
+      },
+      {
+        "chapterId": "ch-405"
       }
     ]
   },
@@ -1005,7 +1128,10 @@
         "chapterId": "ch-76"
       },
       {
-        "chapterId": "ch-316"
+        "chapterId": "ch-77"
+      },
+      {
+        "chapterId": "ch-228"
       }
     ]
   },
@@ -1025,11 +1151,14 @@
     "description": "Franklin has severed his ten fingers at the level of the distal phalanges and fires aura bullets from their ends at a very high rate. Their speed and power make it possible to massacre several dozen people in a few seconds and to cross Nen constructions while maintaining lethal force. This mutilation was not technically necessary, but his belief that it would make the attack more effective constitutes a voluntary restriction which greatly increases the power of the projectiles.",
     "canonStatus": "canon",
     "moduleKey": "double-machine-gun",
-    "firstVisibleChapterId": "ch-73",
+    "firstVisibleChapterId": "ch-75",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-73"
+        "chapterId": "ch-75"
+      },
+      {
+        "chapterId": "ch-76"
       }
     ]
   },
@@ -1043,11 +1172,11 @@
     "description": "Phinks rotates his arm clockwise and with each rotation increases the amount of aura concentrated in his fist. The power builds up until the next blow: fifteen turns of his right arm were enough to pulverize the resistant body of a Chimera Ant in a single impact. However, he felt that around seven rounds would have been enough and admits to having difficulty calibrating his strikes precisely.",
     "canonStatus": "canon",
     "moduleKey": "ripper-cyclotron",
-    "firstVisibleChapterId": "ch-92",
+    "firstVisibleChapterId": "ch-226",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-92"
+        "chapterId": "ch-226"
       }
     ]
   },
@@ -1061,11 +1190,14 @@
     "description": "Feitan wraps himself in a conjured armour with a pointed helmet and a wide cape, which packs away the damage he has already taken instead of healing it. Nothing is returned until the wrapping is opened: the more he was hurt before putting it on, the more the released form has to spend. He activates it himself, and only when a fight has gone badly enough to be worth it.",
     "canonStatus": "canon",
     "moduleKey": "pain-packer",
-    "firstVisibleChapterId": "ch-258",
+    "firstVisibleChapterId": "ch-228",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-258"
+        "chapterId": "ch-228"
+      },
+      {
+        "chapterId": "ch-229"
       }
     ]
   },
@@ -1079,11 +1211,11 @@
     "description": "The armour opens and Feitan becomes a small sun: a sphere of light whose heat carbonises everything around him, proportionally to the damage Pain Packer had packed away. Zazan's evolved body was reduced to ash and the ground itself was scorched in a wide radius. The burst does not discriminate — his own companions had to take cover — and it ends the fight rather than continuing it.",
     "canonStatus": "canon",
     "moduleKey": "rising-sun",
-    "firstVisibleChapterId": "ch-258",
+    "firstVisibleChapterId": "ch-229",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-258"
+        "chapterId": "ch-229"
       }
     ]
   },
@@ -1098,11 +1230,11 @@
     "description": "Kalluto discreetly fixes confetti on a person then makes a paper doll in their image. It can then hear conversations held around the target and gather information remotely without being detected. Even the Brigade's Nen users didn't notice that they were being watched. This technique, or a related ability, also allowed him to locate the exorcist Abengane on Greed Island.",
     "canonStatus": "canon",
     "moduleKey": "surveillance-paper-dolls",
-    "firstVisibleChapterId": "ch-358",
+    "firstVisibleChapterId": "ch-225",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-358"
+        "chapterId": "ch-225"
       }
     ]
   },
@@ -1117,11 +1249,11 @@
     "description": "Kalluto drops confetti then lifts it up and throws it at multiple angles with the movements of his fan. As soon as a fragment embeds itself in the target, it gathers the others into a swirling, snake-like current, which converges on that point and pierces the same area. He can repeat the assault with several marks until the body is torn to pieces.",
     "canonStatus": "canon",
     "moduleKey": "dance-of-the-serpents-bite",
-    "firstVisibleChapterId": "ch-358",
+    "firstVisibleChapterId": "ch-226",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-358"
+        "chapterId": "ch-226"
       }
     ]
   },
@@ -1136,11 +1268,11 @@
     "description": "Machi transforms her aura into versatile wires that she can mask with In. They are used to control a target's movements like a puppet, track what they touch, set traps, capture, strangle or cut up an opponent. Short, they are extremely resistant and can lift a ton; their strength decreases with their length and when they no longer remain connected to her fingers. Machi also uses them as surgical sutures capable of closing a wound or quickly reattaching a severed limb by reconnecting the tissues with such precision that mobility returns immediately.",
     "canonStatus": "canon",
     "moduleKey": "nen-stitches",
-    "firstVisibleChapterId": "ch-71",
+    "firstVisibleChapterId": "ch-55",
     "modifiedAt": "2026-12-14",
     "sources": [
       {
-        "chapterId": "ch-71"
+        "chapterId": "ch-55"
       },
       {
         "chapterId": "ch-76"
@@ -1164,11 +1296,14 @@
     "description": "Theta uses her Hatsu to emit a weak projectile of aura towards Tserriednich while the prince practises Zetsu. The attack serves to test his ability to maintain complete closure of the aura nodes under pressure and does not appear designed to inflict significant damage. Theta's natural type remains unknown, but the effect likely uses Emission.",
     "canonStatus": "canon",
     "moduleKey": "theta-aura-projectile",
-    "firstVisibleChapterId": "ch-391",
+    "firstVisibleChapterId": "ch-385",
     "modifiedAt": "2026-12-14",
     "sources": [
       {
-        "chapterId": "ch-391"
+        "chapterId": "ch-385"
+      },
+      {
+        "chapterId": "ch-387"
       }
     ]
   },
@@ -1182,14 +1317,17 @@
     "description": "Illumi infuses needles with aura to reshape faces or completely control a target. Deeply inserted needles turn victims into disposable puppets that obey complex orders until their bodies are exhausted.",
     "canonStatus": "canon",
     "moduleKey": "illumi-needle-people",
-    "firstVisibleChapterId": "ch-43",
+    "firstVisibleChapterId": "ch-328",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-43"
+        "chapterId": "ch-328"
       },
       {
-        "chapterId": "ch-288"
+        "chapterId": "ch-329"
+      },
+      {
+        "chapterId": "ch-330"
       }
     ]
   },
@@ -1204,11 +1342,17 @@
     "description": "Melody projects aura through her flute. Her repertoire relieves fatigue, calms emotions and creates vivid sensory impressions; when she plays with all her heart, a broadcast performance can absorb an enormous audience's attention for up to three minutes.",
     "canonStatus": "canon",
     "moduleKey": "melody-enchanting-music",
-    "firstVisibleChapterId": "ch-45",
+    "firstVisibleChapterId": "ch-77",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-45"
+        "chapterId": "ch-77"
+      },
+      {
+        "chapterId": "ch-120"
+      },
+      {
+        "chapterId": "ch-383"
       }
     ]
   },
@@ -1223,11 +1367,14 @@
     "description": "Biscuit summons the masseuse Cookie and transmutes a special lotion. Cookie's treatments relieve fatigue and ailments; Piano Massage makes thirty minutes of sleep provide recovery comparable to eight hours.",
     "canonStatus": "canon",
     "moduleKey": "magical-esthetician-cookie",
-    "firstVisibleChapterId": "ch-149",
+    "firstVisibleChapterId": "ch-171",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-149"
+        "chapterId": "ch-171"
+      },
+      {
+        "chapterId": "ch-201"
       }
     ]
   },
@@ -1248,7 +1395,7 @@
         "chapterId": "ch-137"
       },
       {
-        "chapterId": "ch-154"
+        "chapterId": "ch-177"
       }
     ]
   },
@@ -1270,6 +1417,9 @@
         "chapterId": "ch-372"
       },
       {
+        "chapterId": "ch-374"
+      },
+      {
         "chapterId": "ch-375"
       }
     ]
@@ -1284,11 +1434,14 @@
     "description": "Rihan grows a counter-creature from his independent analysis of one target ability. Once summoned, the Predator is tailored to devour that ability, but performs poorly against simple attacks, multiple powers or information supplied by others; a success seals Rihan's Nen for 48 hours.",
     "canonStatus": "canon",
     "moduleKey": "rihan-predator",
-    "firstVisibleChapterId": "ch-396",
+    "firstVisibleChapterId": "ch-381",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-396"
+        "chapterId": "ch-381"
+      },
+      {
+        "chapterId": "ch-388"
       }
     ]
   },
@@ -1303,11 +1456,17 @@
     "description": "Hinrigh changes an object he touches into a living animal while retaining its original function. Handcuffs become pigeons, cameras become cats and weapons become snakes; the transformation ends when its aura supply is exhausted.",
     "canonStatus": "canon",
     "moduleKey": "biohazard-hinrigh",
-    "firstVisibleChapterId": "ch-383",
+    "firstVisibleChapterId": "ch-390",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-383"
+        "chapterId": "ch-390"
+      },
+      {
+        "chapterId": "ch-391"
+      },
+      {
+        "chapterId": "ch-398"
       }
     ]
   },
@@ -1326,6 +1485,12 @@
     "sources": [
       {
         "chapterId": "ch-378"
+      },
+      {
+        "chapterId": "ch-379"
+      },
+      {
+        "chapterId": "ch-393"
       }
     ]
   },
@@ -1368,6 +1533,9 @@
     "sources": [
       {
         "chapterId": "ch-325"
+      },
+      {
+        "chapterId": "ch-347"
       }
     ]
   },
@@ -1378,14 +1546,14 @@
     "alternateNames": ["Wisdom Rod"],
     "category": "conjurer",
     "abilityType": "extendable-conjured-staff",
-    "description": "Saiyu conjures a staff whose length he can change, using it both to restrain allies and to finish opponents disabled by his monkeys.",
+    "description": "Saiyu uses a staff of variable length to restrain Kanzai. Further combat applications remain uncertain.",
     "canonStatus": "canon",
     "moduleKey": "saiyu-priest-staff",
-    "firstVisibleChapterId": "ch-349",
+    "firstVisibleChapterId": "ch-321",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-349"
+        "chapterId": "ch-321"
       }
     ]
   },
@@ -1429,11 +1597,11 @@
     "description": "Gel seemingly transforms one arm into a snake whose head bears four heart-shaped markings and a ribbon. The technique stopped Kanzai during a Zodiac confrontation, but its category, conditions and full capabilities have not been revealed.",
     "canonStatus": "canon",
     "moduleKey": "snake-arm",
-    "firstVisibleChapterId": "ch-383",
+    "firstVisibleChapterId": "ch-319",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-383"
+        "chapterId": "ch-319"
       }
     ]
   },
@@ -1490,11 +1658,11 @@
     "description": "A curse shared by Camilla's Have-Nots. The user spends months or years thinking daily about a target while keeping a connected object and a dagger. To activate it, they burn the object, drink an infusion of its ashes and commit suicide with the dagger. The resulting post-mortem curse drains the target's aura and can kill them; proximity, eye contact, preparation time and resolve determine its speed and strength.",
     "canonStatus": "canon",
     "moduleKey": "yomotsu-hegui",
-    "firstVisibleChapterId": "ch-394",
+    "firstVisibleChapterId": "ch-389",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-394"
+        "chapterId": "ch-389"
       },
       {
         "chapterId": "ch-416"
@@ -1512,14 +1680,11 @@
     "description": "Kurapika's cross-tipped thumb chain enhances natural healing. Emperor Time lets it repair severe injuries, including a shattered arm, within seconds.",
     "canonStatus": "canon",
     "moduleKey": "holy-chain",
-    "firstVisibleChapterId": "ch-373",
+    "firstVisibleChapterId": "ch-84",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-373"
-      },
-      {
-        "chapterId": "ch-380"
+        "chapterId": "ch-84"
       }
     ]
   },
@@ -1541,7 +1706,10 @@
         "chapterId": "ch-84"
       },
       {
-        "chapterId": "ch-122"
+        "chapterId": "ch-117"
+      },
+      {
+        "chapterId": "ch-119"
       }
     ]
   },
@@ -1555,14 +1723,23 @@
     "description": "During Emperor Time, a dolphin Nen Beast analyzes the ability held by Steal Chain. Kurapika can use it once or loan it to another person, whose aura nodes are opened when the borrowed ability is consumed.",
     "canonStatus": "canon",
     "moduleKey": "stealth-dolphin",
-    "firstVisibleChapterId": "ch-369",
+    "firstVisibleChapterId": "ch-361",
     "modifiedAt": "2026-11-13",
     "sources": [
+      {
+        "chapterId": "ch-361"
+      },
+      {
+        "chapterId": "ch-364"
+      },
+      {
+        "chapterId": "ch-368"
+      },
       {
         "chapterId": "ch-369"
       },
       {
-        "chapterId": "ch-390"
+        "chapterId": "ch-388"
       }
     ]
   },
@@ -1594,11 +1771,17 @@
     "description": "When Lynch punches a target after asking a question, an aura voice from the target's body answers truthfully even if their conscious mouth lies or stays silent.",
     "canonStatus": "canon",
     "moduleKey": "body-and-soul",
-    "firstVisibleChapterId": "ch-380",
+    "firstVisibleChapterId": "ch-390",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-380"
+        "chapterId": "ch-390"
+      },
+      {
+        "chapterId": "ch-392"
+      },
+      {
+        "chapterId": "ch-405"
       }
     ]
   },
@@ -1633,11 +1816,11 @@
     "description": "While Morena is present in the Heil-Ly hideout, Yokotani identifies unlawful intruders and conjures invincible guards. Their level rises with the crime; they cannot injure defendants but can expel them.",
     "canonStatus": "canon",
     "moduleKey": "lsdf",
-    "firstVisibleChapterId": "ch-383",
+    "firstVisibleChapterId": "ch-399",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-383"
+        "chapterId": "ch-399"
       }
     ]
   },
@@ -1714,11 +1897,11 @@
     "description": "Camilla's Guardian Spirit Beast can completely control a target after unknown conditions are fulfilled. The exact trigger and behavior remain unrevealed.",
     "canonStatus": "canon",
     "moduleKey": "camilla-guardian-coercion",
-    "firstVisibleChapterId": "ch-386",
+    "firstVisibleChapterId": "ch-375",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-386"
+        "chapterId": "ch-375"
       }
     ]
   },
@@ -1732,11 +1915,17 @@
     "description": "Zhang Lei's Guardian Spirit Beast produces a coin each day. Its value and stored aura grow with time, reset on transfer and are expected to grant abilities under long-term conditions that remain partly hypothetical.",
     "canonStatus": "canon",
     "moduleKey": "zhanglei-guardian-coins",
-    "firstVisibleChapterId": "ch-395",
+    "firstVisibleChapterId": "ch-374",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-395"
+        "chapterId": "ch-374"
+      },
+      {
+        "chapterId": "ch-390"
+      },
+      {
+        "chapterId": "ch-404"
       }
     ]
   },
@@ -1753,11 +1942,17 @@
     "description": "Tserriednich's Guardian Spirit Beast cuts a person who lies to him, infects the wound after a second lie and warns that a third will transform the liar into something inhuman.",
     "canonStatus": "canon",
     "moduleKey": "tserriednich-guardian-lie-marks",
-    "firstVisibleChapterId": "ch-391",
+    "firstVisibleChapterId": "ch-362",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-391"
+        "chapterId": "ch-362"
+      },
+      {
+        "chapterId": "ch-385"
+      },
+      {
+        "chapterId": "ch-386"
       }
     ]
   },
@@ -1771,11 +1966,11 @@
     "description": "With a collaborative partner, Tubeppa's Guardian Spirit Beast synthesizes drugs and chemicals capable of producing many effects. Their exact range remains unknown.",
     "canonStatus": "canon",
     "moduleKey": "tubeppa-guardian-synthesis",
-    "firstVisibleChapterId": "ch-386",
+    "firstVisibleChapterId": "ch-375",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-386"
+        "chapterId": "ch-375"
       }
     ]
   },
@@ -1790,11 +1985,11 @@
     "description": "Eye-wogs attach to readers of Tyson's Book, collect their aura and return happiness proportional to how deeply they have absorbed its teachings. Breaking the doctrine's taboo brings punishment.",
     "canonStatus": "canon",
     "moduleKey": "tyson-guardian-eye-wogs",
-    "firstVisibleChapterId": "ch-386",
+    "firstVisibleChapterId": "ch-375",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-386"
+        "chapterId": "ch-375"
       }
     ]
   },
@@ -1809,11 +2004,11 @@
     "description": "Luzurus's Guardian Spirit Beast materializes a target's desire as bait. Satisfying that desire triggers a trap followed by pseudo-coercive Manipulation.",
     "canonStatus": "canon",
     "moduleKey": "luzurus-guardian-desire-trap",
-    "firstVisibleChapterId": "ch-386",
+    "firstVisibleChapterId": "ch-375",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-386"
+        "chapterId": "ch-375"
       }
     ]
   },
@@ -1827,11 +2022,11 @@
     "description": "Salé-salé's Guardian Spirit Beast emits smoke that gradually creates goodwill toward him. Converted people grow copies that spread the influence further, while holding one's breath prevents infection.",
     "canonStatus": "canon",
     "moduleKey": "salesale-guardian-smoke",
-    "firstVisibleChapterId": "ch-386",
+    "firstVisibleChapterId": "ch-381",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-386"
+        "chapterId": "ch-381"
       }
     ]
   },
@@ -1845,14 +2040,17 @@
     "description": "A small beast repeatedly asks whether a target is free. Refusal prolongs the solicitation; agreement inserts a spider into the target's ear and takes control while feeding on the victim's aura.",
     "canonStatus": "canon",
     "moduleKey": "momoze-guardian-solicitation",
-    "firstVisibleChapterId": "ch-386",
+    "firstVisibleChapterId": "ch-360",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-386"
+        "chapterId": "ch-360"
       },
       {
-        "chapterId": "ch-390"
+        "chapterId": "ch-361"
+      },
+      {
+        "chapterId": "ch-368"
       }
     ]
   },
@@ -1867,11 +2065,14 @@
     "description": "Marayam's Guardian Spirit Beast isolates room 1013 behind a spatial barrier. Occupants can leave, but outsiders and former occupants reach an empty duplicate and can no longer perceive those still inside.",
     "canonStatus": "canon",
     "moduleKey": "marayam-guardian-isolation",
-    "firstVisibleChapterId": "ch-390",
+    "firstVisibleChapterId": "ch-374",
     "modifiedAt": "2026-11-13",
     "sources": [
       {
-        "chapterId": "ch-390"
+        "chapterId": "ch-374"
+      },
+      {
+        "chapterId": "ch-375"
       },
       {
         "chapterId": "ch-415"

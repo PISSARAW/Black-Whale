@@ -81,11 +81,13 @@ export function catalogue(limit: number | null, fr: boolean): Atlas {
     patch(outerAtlas.destination, 'land')
     pin('he-120', [0.695, 0.49], { group: 'world', zoom: 4, chapter: 359 })
   }
-  if (cap >= 39)
+  function loadLand() {
     for (const a of [...mainlands, ...islands]) {
       if (a.place === 'he-066' && cap < 185) continue
       patch(a, mainlands.includes(a) ? 'land' : 'isle')
     }
+  }
+  if (cap >= 39) loadLand()
   if (cap >= 190) patch(mitene, 'isle')
   pin('he-001', convert([0.2, 0.69]), { group: 'continent', zoom: 2 * factor, chapter: 190 })
   pin('he-002', convert([0.82, 0.38]), { group: 'continent', zoom: 2 * factor, chapter: 190 })

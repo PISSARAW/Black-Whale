@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { recordControl } from './controls'
   import { onMount } from 'svelte'
   import { afterNavigate } from '$app/navigation'
   import { connectAnalytics, enableAnalytics, trackEvent, trackPage } from './client'
@@ -69,12 +70,16 @@
     lastTick = performance.now()
     const clock = window.setInterval(tick, 1000)
     window.addEventListener('pointerdown', input, { passive: true, capture: true })
+    window.addEventListener('click', recordControl, true)
+    window.addEventListener('change', recordControl, true)
     window.addEventListener('keydown', input, true)
     return () => {
       mounted = false
       clearInterval(clock)
       document.removeEventListener('visibilitychange', resetClock)
       window.removeEventListener('pointerdown', input, true)
+      window.removeEventListener('click', recordControl, true)
+      window.removeEventListener('change', recordControl, true)
       window.removeEventListener('keydown', input, true)
       script.remove()
       enableAnalytics(false)

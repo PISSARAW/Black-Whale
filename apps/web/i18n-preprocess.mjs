@@ -1,4 +1,5 @@
 import { parse } from 'svelte/compiler'
+import { controlTag } from './control-tags.mjs'
 import MagicString from 'magic-string'
 
 const visibleAttributes = new Set([
@@ -55,6 +56,11 @@ export function publicTextPreprocess() {
       }
       const visit = (node) => {
         if (ignoredNode(node)) return
+        if (node.type === 'RegularElement') {
+          const tag = controlTag(node, filename, content)
+          const start = node.start + 1 + node.name.length
+          if (tag) edits.push({ start, end: start, text: ' data-bw-control="' + tag + '"' })
+        }
         if (['Text', 'ExpressionTag'].includes(node.type)) return wrap(node)
         if (node.type === 'Attribute') return attribute(node)
         for (const [key, value] of Object.entries(node)) {

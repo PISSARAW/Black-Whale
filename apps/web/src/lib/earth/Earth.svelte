@@ -1,4 +1,7 @@
 <script lang="ts">
+  import Explorer from './journey/Explorer.svelte'
+  import type { Bundle } from './journey/bundle.server'
+  export let journey: Bundle
   import City from './urban/City.svelte'
   import type { Entry } from './urban/powers.server'
   import { onMount } from 'svelte'
@@ -126,6 +129,7 @@
       >
     </div>
   </div>
+  <Explorer {atlas} data={journey} {viewer} openCity={(e) => (opened = e)} />
   <div class="body">
     <div class="stage">
       {#if !viewer}

@@ -1,3 +1,4 @@
+import { overlay, type Overlay } from './journey/overlay'
 import { nature, type LayerMode } from './nature/client'
 import { camera, grid, radius } from './sphere'
 import { controls, normalize } from './input'
@@ -67,6 +68,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
     targets: { path: Path2D; pin: Pin }[] = []
   const visible = zones(atlas)
   let raf = 0
+  let layer: Overlay | undefined
   const world = nature(
     atlas,
     () => {
@@ -116,6 +118,7 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
       measure: (s) => ctx.measureText(s).width,
     })
     drawLabels(ctx, labels, chosen?.id)
+    if (layer) overlay(ctx, layer, { project, pose, atlas })
   }
   function update(p: Pose) {
     pose = p
@@ -161,6 +164,15 @@ export function attach(el: HTMLCanvasElement, atlas: Atlas, events: Events) {
   })
   resize()
   return {
+    show(value?: Overlay) {
+      layer = value
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(paint)
+    },
+    track([x, y]: XY, zoom: number) {
+      motion.stop()
+      update(normalize({ ...pose, x, y, zoom }))
+    },
     layers: (mode: LayerMode) => world.mode(mode),
     choose,
     home,

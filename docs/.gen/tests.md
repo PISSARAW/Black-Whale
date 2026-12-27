@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1670
+Fichiers : 1677
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -452,6 +452,15 @@ Fichiers : 1670
 ## `apps/web/src/lib/earth/earth.test.ts`
 
 - Hunter Earth > exposes an allowlist, not the editorial database
+
+## `apps/web/src/lib/earth/journey/journey.test.ts`
+
+- Expedition data > keeps diagrams local and includes all ten regions
+- Voyage > never offers an early departure
+
+## `apps/web/src/lib/earth/lab/lab.test.ts`
+
+- Local geography > keeps independent frames and inclusive tolerance
 
 ## `apps/web/src/lib/earth/nature/nature.test.ts`
 

@@ -2,7 +2,7 @@
 
 # Graphe des dépendances
 
-Nœuds : 35 · Arêtes uniques : 105
+Nœuds : 36 · Arêtes uniques : 111
 
 ## Arêtes
 
@@ -36,7 +36,12 @@ Nœuds : 35 · Arêtes uniques : 105
 | `lib:components` | `package:@black-whale/domain` | 11 |
 | `lib:components` | `package:@black-whale/nen-engine` | 5 |
 | `lib:components` | `package:@black-whale/world-model` | 1 |
+| `lib:earth` | `lib:i18n` | 3 |
+| `lib:earth` | `lib:server` | 9 |
+| `lib:earth` | `lib:walking` | 2 |
 | `lib:earth` | `package:@black-whale/canon-compiler` | 7 |
+| `lib:earth` | `package:@black-whale/domain` | 2 |
+| `lib:earth` | `package:@black-whale/world-model` | 1 |
 | `lib:fighting` | `lib:arena` | 2 |
 | `lib:fighting` | `lib:components` | 8 |
 | `lib:fighting` | `lib:tour` | 89 |
@@ -93,6 +98,7 @@ Nœuds : 35 · Arêtes uniques : 105
 | `lib:tour` | `lib:components` | 3 |
 | `lib:tour` | `lib:fighting` | 38 |
 | `lib:tour` | `lib:nen` | 2 |
+| `lib:tour` | `lib:walking` | 1 |
 | `lib:tour` | `package:@black-whale/ability-modules` | 13 |
 | `lib:tour` | `package:@black-whale/domain` | 4 |
 | `lib:tour` | `package:@black-whale/nen-engine` | 41 |

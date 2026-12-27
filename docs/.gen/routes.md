@@ -62,6 +62,7 @@
 | `discover` | `+server.ts` |
 | `discover/feed` | `+page.server.ts`, `+page.svelte`, `feed.css`, `feed.test.ts`, `feed.ts` |
 | `earth` | `+page.server.ts`, `+page.svelte` |
+| `earth/guide` | `+page.svelte` |
 | `es` | `spanish.test.ts` |
 | `es/black-whale/tour/[...page]` | `+server.ts` |
 | `es/llms.txt` | `+server.ts` |
@@ -91,7 +92,7 @@
 | `health` | `+server.ts` |
 | `hunt` | `+page.svelte` |
 | `hunt/editor` | `+page.svelte` |
-| `hunter` | `+page.svelte`, `License.svelte`, `license.test.ts`, `license.ts`, `merge.test.ts` |
+| `hunter` | `+page.server.ts`, `+page.svelte`, `License.svelte`, `license.test.ts`, `license.ts`, `merge.test.ts` |
 | `hunter/session` | `+server.ts`, `hunter.test.ts` |
 | `indexnow-key.txt` | `+server.ts` |
 | `infiltration` | `+page.svelte` |

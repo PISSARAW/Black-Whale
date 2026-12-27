@@ -1,0 +1,132 @@
+id	kind	relation	target	names	group	precision	note	reading	source
+he-001	continent	-	-	Continent yorubien / Yorbian	Monde connu	Zone	Sud-ouest du monde humain. York Shin sur sa façade ouest.	346	https://wonderhunter.xsrv.jp/01-04-12.html
+he-002	continent	-	-	Continent azien / Azian	Monde connu	Zone	Grande masse orientale. Kakin occupe une partie de son centre.	346	https://wonderhunter.xsrv.jp/01-04-12.html
+he-003	country	-	-	République de Minbo / Mimbo	Monde connu	Zone	Intérieur de la masse terrestre du nord-ouest.	346	https://wonderhunter.xsrv.jp/01-04-12.html
+he-004	country	-	-	Royaume de Kukan’yu	Monde connu	Zone	À l’ouest, au sud-ouest de la terre qui porte Minbo.	346	https://wonderhunter.xsrv.jp/01-04-12.html
+he-005	country	inside	he-001	États-Unis de Saherta	Monde connu	Zone	Partie occidentale du continent yorubien.	346	https://wonderhunter.xsrv.jp/01-04-12.html
+he-006	country	-	-	Union de Begerossé / Bezerose	Monde connu	Zone	Grande île au sud du centre, entre Yorubie et Azie.	346	https://wonderhunter.xsrv.jp/01-04-12.html
+he-007	country	inside	he-002	Fédération d’Ochima	Monde connu	Zone	Sud de l’Azie, au sud de Kakin.	346	https://wonderhunter.xsrv.jp/01-04-12.html
+he-008	country	inside	he-002	Empire de Kakin	Monde connu	Zone	Centre de l’Azie, ouverture maritime à l’ouest.	346	https://wonderhunter.xsrv.jp/01-04-12.html
+he-009	country	-	-	Japon / Jappon	Monde connu	Non situé	Pays insulaire de Hanzo. L’archipel ressemblant au Japon est un candidat graphique.	10–12	https://hxhdb.com/terms?category=%E5%A0%B4%E6%89%80
+he-010	country	-	-	Kotoritana	Monde connu	Non situé	République servant de comparaison pour la superficie de Greed Island.	Greed Island	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-011	country	-	-	Égypersia / エジプーシャ	Monde connu	Non situé	Pays cité à propos d’un objet funéraire.	York Shin	https://hxhdb.com/terms/egypersia
+he-012	country	-	-	Yul / ユル	Monde connu	Non situé	Pays mentionné pour un trésor national.	Mention à retrouver	https://hxhdb.com/terms/yul
+he-013	country	-	-	Lubo / ルボ	Monde connu	Non situé	Territoire évoqué pour sa guerre civile.	Mention à retrouver	https://hxhdb.com/terms/lubo
+he-014	island	-	-	Île de la Baleine / Whale Island	Baleine et examens	Non situé	Départ de Gon. Le trajet maritime vers Dôllé ne fixe ni cap ni coordonnées.	1–5	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-015	transport	inside	he-014	Port de l’île de la Baleine	Baleine et examens	Relatif	Embarcadère de Gon.	1	https://animapverse.com/en/hunter-x-hunter/locations
+he-016	building	inside	he-014	Maison de Mito	Baleine et examens	Relatif	Île de la Baleine, lieu de vie de Gon.	1, 64–66	https://animapverse.com/en/hunter-x-hunter/locations
+he-017	landmark	inside	he-014	Forêt de l’île	Baleine et examens	Relatif	Île de la Baleine, rencontre avec Kaito.	1	https://animapverse.com/en/hunter-x-hunter/locations
+he-018	landmark	inside	he-014	Étang du maître du marais	Baleine et examens	Relatif	Île de la Baleine, lieu de pêche de Gon.	1	https://animapverse.com/en/hunter-x-hunter/locations
+he-019	transport	-	-	Port de Dôllé / Dolle	Baleine et examens	Non situé	Débarquement avant Zaban. Côte non identifiée.	2–3	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-020	landmark	near	he-019	Colline au grand cèdre	Baleine et examens	Relatif	Repère visible depuis les environs de Dôllé.	2–4	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-021	settlement	-	-	Village de l’épreuve du choix	Baleine et examens	Relatif	Sur le chemin du cèdre, après Dôllé.	3	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-022	building	-	-	Maison des Kiriko	Baleine et examens	Relatif	Au voisinage du cèdre, avant le trajet aérien.	4	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-023	city	-	-	Zaban / Zaban City	Baleine et examens	Non situé	Ville du départ du 287e examen. Attribution à Kukan’yu à vérifier.	5–6	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-024	building	inside	he-023	Restaurant de Zaban	Baleine et examens	Relatif	Accès par ascenseur à la salle des candidats.	5–6	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-025	landmark	startsAt	he-023	Tunnel de la première épreuve	Baleine et examens	Relatif	Sous Zaban puis vers le marais.	6–7	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-026	region	-	-	Marais de Numelle / Milsy	Baleine et examens	Relatif	À la sortie du tunnel, avant Biska.	7–9	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-027	region	-	-	Parc forestier de Biska / Visca	Baleine et examens	Relatif	Arrivée de la première épreuve.	10–12	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-028	landmark	-	-	Mont Mafutatsu	Baleine et examens	Relatif	Ravin des œufs, déplacement en dirigeable depuis Biska.	10–12	https://hunter.noihjp.com/Place-name/
+he-029	building	-	-	Tour aux astuces / Trick Tower	Baleine et examens	Non situé	Troisième épreuve. Transfert aérien, point mondial inconnu.	13–21	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-030	island	-	-	Île de Zebiru / Zevil	Baleine et examens	Non situé	Quatrième épreuve, trajet par bateau depuis la tour.	22–30	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-031	building	-	-	Hôtel du comité d’examen	Baleine et examens	Repère	Carte de fin d’examen, à l’ouest du bloc nord-ouest. Emplacement approximatif.	31–39	https://xyz.stars.ne.jp/hunterguide/information-worldmap.html
+he-032	city	-	-	Beeskafmarro	Baleine et examens	Non situé	Localité de l’examen suivant, celui de Kirua.	148	https://hxhdb.com/terms/beeskafmarro
+he-033	building	inside	he-032	Dick Sakura	Baleine et examens	Relatif	Devant la gare de Beeskafmarro, entrée de l’examen.	148	https://hxhdb.com/terms/diksakura
+he-034	country	-	-	République de Padokia / Padokea	Zoldik et Tour céleste	Zone	Nord-ouest du monde humain, position du domaine connue. Frontières incertaines.	39–43	https://xyz.stars.ne.jp/hunterguide/information-worldmap.html
+he-035	district	inside	he-034	District de Dentora / Dentra	Zoldik et Tour céleste	Relatif	Subdivision de Padokia contenant le mont Kukuru.	39–43	https://xyz.stars.ne.jp/hunterguide/information-worldmap.html
+he-036	landmark	inside	he-035	Mont Kukuru / Kukuroo	Zoldik et Tour céleste	Repère	District de Dentora, volcan éteint de 3 722 m.	39–43	https://xyz.stars.ne.jp/hunterguide/information-worldmap.html
+he-037	landmark	inside	he-036	Domaine Zoldik / Zoldyck	Zoldik et Tour céleste	Relatif	Mont Kukuru et forêt alentour.	39–43	https://xyz.stars.ne.jp/hunterguide/information-worldmap.html
+he-038	landmark	inside	he-037	Porte des épreuves / Porte des Enfers	Zoldik et Tour céleste	Relatif	Entrée du domaine.	39–43	https://hxhdb.com/terms?category=%E5%A0%B4%E6%89%80
+he-039	building	inside	he-037	Poste des gardiens	Zoldik et Tour céleste	Relatif	Au niveau de l’entrée du domaine.	39–43	https://hxhdb.com/terms?category=%E5%A0%B4%E6%89%80
+he-040	building	inside	he-037	Résidence des domestiques	Zoldik et Tour céleste	Relatif	À l’intérieur du domaine, sur le trajet des visiteurs.	39–43	https://hxhdb.com/terms?category=%E5%A0%B4%E6%89%80
+he-041	building	inside	he-037	Demeure familiale	Zoldik et Tour céleste	Relatif	Sur le mont Kukuru.	39–43	https://animapverse.com/en/hunter-x-hunter/locations
+he-042	interior	inside	he-041	Salle de torture	Zoldik et Tour céleste	Relatif	Dans la propriété Zoldik.	39–43	https://animapverse.com/en/hunter-x-hunter/locations
+he-043	interior	inside	he-041	Chambre d’isolement d’Alluka	Zoldik et Tour céleste	Relatif	Résidence Zoldik.	321–324	https://hxhdb.com/terms?category=%E5%A0%B4%E6%89%80
+he-044	building	-	-	Tour céleste / Heavens Arena	Zoldik et Tour céleste	Repère	Partie orientale de la masse du nord-ouest. Ville et souveraineté non établies.	44–63, 351–357	https://xyz.stars.ne.jp/hunterguide/information-worldmap.html
+he-045	interior	inside	he-044	Arène du 200e étage	Zoldik et Tour céleste	Relatif	Dans la Tour céleste.	44–63	https://animapverse.com/en/hunter-x-hunter/locations
+he-046	interior	inside	he-044	Sommet de la tour, 251e étage	Zoldik et Tour céleste	Relatif	Site des Olympiades de combat.	44–63	https://xyz.stars.ne.jp/hunterguide/information-worldmap.html
+he-047	city	-	-	York Shin / Yorknew City	York Shin et origines	Repère	Façade ouest du continent yorubien.	64–71	https://xyz.stars.ne.jp/hunterguide/information-worldmap.html
+he-048	building	inside	he-047	Southernpiece	York Shin et origines	Relatif	Site des enchères publiques de York Shin.	York Shin	https://hunter.noihjp.com/Place-name/
+he-049	building	inside	he-047	Cemetery Building	York Shin et origines	Relatif	À côté du cimetière de York Shin, enchères clandestines.	64–119	https://animapverse.com/en/hunter-x-hunter/locations
+he-050	interior	inside	he-049	Coffre souterrain	York Shin et origines	Relatif	Sous le bâtiment des enchères clandestines.	York Shin	https://hxhdb.com/terms?category=%E5%A0%B4%E6%89%80
+he-051	landmark	inside	he-047	Marché libre de York Shin	York Shin et origines	Relatif	Rues commerçantes, recherches de Gon et Kirua.	64–119	https://animapverse.com/en/hunter-x-hunter/locations
+he-052	building	inside	he-047	Centre commercial Saloma	York Shin et origines	Relatif	Centre de York Shin.	York Shin	https://hxhdb.com/terms/saloma-mall
+he-053	landmark	inside	he-047	Avenue Continental	York Shin et origines	Relatif	York Shin, axe de déplacement de la Brigade.	110	https://hxhdb.com/terms/motoba-building
+he-054	building	inside	he-053	Immeuble Motoba	York Shin et origines	Relatif	Le long de l’avenue Continental.	110	https://hxhdb.com/terms/motoba-building
+he-055	building	inside	he-047	Hôtel Bayloke	York Shin et origines	Relatif	Hôtel de luxe de York Shin.	York Shin	https://hxhdb.com/terms/hotel-bayloke
+he-056	building	inside	he-047	Hôtel Beitacle	York Shin et origines	Relatif	York Shin, opération de Kurapika.	York Shin	https://hxhdb.com/terms/beitacle-hotel
+he-057	transport	-	-	Aéroport de Lingon / Ringow	York Shin et origines	Relatif	Desserte de York Shin, échange d’otages.	114–119	https://animapverse.com/en/hunter-x-hunter/locations
+he-058	region	eastOf	he-047	Désert de Gordeau	York Shin et origines	Relatif	À l’est de York Shin, duel Kurapika et Uvôguine.	York Shin	https://hxhdb.com/terms/gordeau-desert
+he-059	landmark	near	he-047	Repaire de la Brigade	York Shin et origines	Relatif	Ruines dans les environs de York Shin.	York Shin	https://hxhdb.com/terms?category=%E5%A0%B4%E6%89%80
+he-060	city	-	-	Meteor City / Ville de l’Étoile filante / Ryūseigai	York Shin et origines	Non situé	Aucun rattachement mondial fiable retenu.	102, 395–397	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-061	building	inside	he-060	Église de Meteor City	York Shin et origines	Relatif	Lieu des projections de la troupe dans son enfance.	395–397	https://hxhdb.com/terms?category=%E5%A0%B4%E6%89%80
+he-062	region	inside	he-060	Décharge de Meteor City	York Shin et origines	Relatif	Secteur de récupération des cassettes.	395–397	https://hxhdb.com/terms?category=%E5%A0%B4%E6%89%80
+he-063	region	-	-	Région de Lukso / Lukuso	York Shin et origines	Non situé	Région boisée des Kurta. Distance à Meteor City inconnue.	Souvenirs de Kurapika	https://hxhdb.com/terms/lukso
+he-064	settlement	inside	he-063	Village des Kurta	York Shin et origines	Relatif	Dans la forêt de Lukso, implantation isolée.	Souvenirs de Kurapika	https://hxhdb.com/terms/lukso
+he-065	city	reachableFrom	he-064	Ville de l’épreuve de Kurapika et Pairo / Nancha City	York Shin et origines	Relatif	Accessible depuis le village. Direction mondiale indéterminée.	Souvenirs de Kurapika	https://hxhdb.com/terms/lukso
+he-066	island	-	-	Greed Island	Greed Island	Repère	Île réelle dans les eaux au sud-est du continent yorubien, à l’ouest de Begerossé.	Greed Island	https://xyz.stars.ne.jp/hunterguide/information-worldmap.html
+he-067	landmark	inside	he-066	Point de départ	Greed Island	Relatif	Plaine d’arrivée des joueurs.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-068	city	inside	he-066	Antokiba	Greed Island	Relatif	Ville des concours, proche du départ.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-069	city	inside	he-066	Rubicuta	Greed Island	Relatif	Autre ville proche du départ.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-070	city	inside	he-066	Masadora	Greed Island	Relatif	Ville des cartes de sorts.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-071	region	inside	he-066	Badlands	Greed Island	Relatif	Reliefs arides du parcours d’entraînement vers Masadora.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-072	settlement	inside	he-066	Village des bandits des montagnes	Greed Island	Relatif	Village de la quête des malades.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-073	city	inside	he-066	Dorias	Greed Island	Relatif	Ville des casinos.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-074	city	inside	he-066	Aiai	Greed Island	Relatif	Ville des rencontres amoureuses.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-075	city	inside	he-066	Bunzen	Greed Island	Relatif	Localité près de la forêt où se retire Abengane.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-076	city	inside	he-066	Soufrabi	Greed Island	Relatif	Ville côtière des pirates.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-077	building	near	he-076	Phare des pirates	Greed Island	Relatif	Près de Soufrabi.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-078	transport	inside	he-066	Port de sortie du jeu	Greed Island	Relatif	Lieu d’obtention du billet de sortie.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-079	building	near	he-078	Tour d’Elena	Greed Island	Relatif	Près du port de sortie.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-080	city	inside	he-066	Limeiro / Līmeiro	Greed Island	Relatif	Capitale du jeu.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-081	building	inside	he-080	Château de Dwun et List	Greed Island	Relatif	Dans Limeiro.	120–185	https://manga-imperial.fr/blogs/blog-hunter-x-hunter/greed-island
+he-082	region	inside	he-008	Zone de recherche de Kaito	Fourmis-chimères	Relatif	Kakin, secteur de l’inventaire biologique.	186–188	https://hunter.noihjp.com/Place-name/
+he-083	region	-	-	Union de Mitene	Fourmis-chimères	Zone	Ensemble insulaire au sud du continent yorubien.	187–190	https://hunter.noihjp.com/Place-name/
+he-084	country	inside	he-083	NGL / Neo Green Life	Fourmis-chimères	Zone	Extrémité occidentale de l’île principale de Mitene.	187–190	https://hunter.noihjp.com/Place-name/
+he-085	country	inside	he-083	République de Rokario	Fourmis-chimères	Zone	À l’est de NGL, frontière commune.	187–190	https://hunter.noihjp.com/Place-name/
+he-086	country	inside	he-083	République de Hass / Hasu	Fourmis-chimères	Zone	Partie centrale de l’île, au nord sur le schéma régional.	187–190	https://hunter.noihjp.com/Place-name/
+he-087	country	inside	he-083	République du Gorutô Ouest / West Gorteau	Fourmis-chimères	Zone	À l’ouest du Gorutô Est.	187–190	https://hunter.noihjp.com/Place-name/
+he-088	country	inside	he-083	République du Gorutô Est / East Gorteau	Fourmis-chimères	Zone	Extrémité orientale de l’île.	187–190	https://hunter.noihjp.com/Place-name/
+he-089	landmark	border	he-084	Poste-frontière de NGL	Fourmis-chimères	Relatif	Passage terrestre depuis Rokario.	186–318	https://animapverse.com/en/hunter-x-hunter/locations
+he-090	landmark	inside	he-084	Plage de la reine	Fourmis-chimères	Relatif	Littoral de NGL, lieu d’échouage.	186–318	https://animapverse.com/en/hunter-x-hunter/locations
+he-091	landmark	inside	he-084	Fourmilière royale	Fourmis-chimères	Relatif	Dans la forêt de NGL.	186–318	https://animapverse.com/en/hunter-x-hunter/locations
+he-092	landmark	inside	he-084	Clairière de Kaito	Fourmis-chimères	Relatif	Forêt de NGL, rencontre avec Pitou.	186–318	https://animapverse.com/en/hunter-x-hunter/locations
+he-093	landmark	inside	he-084	Base clandestine de Gyro	Fourmis-chimères	Relatif	NGL, site de production de drogue.	Fourmis-chimères	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-094	settlement	inside	he-084	Village de Reina et Kurt	Fourmis-chimères	Relatif	NGL, près du cours d’eau où les enfants pêchent.	Fourmis-chimères	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-095	landmark	-	-	Nebaska	Fourmis-chimères	Non situé	Lieu mentionné dans un reportage sur Leol.	Fourmis-chimères	https://hxhdb.com/terms/nebaska
+he-096	building	-	-	Hôtel Mitsumaru / Tri-Orb	Fourmis-chimères	Non situé	En face d’une gare, lors de la fuite devant Palm. Ville à vérifier.	Fourmis-chimères	https://hxhdb.com/terms/tri-orb-hotel
+he-097	city	inside	he-088	Peijin / Peijing	Fourmis-chimères	Relatif	Capitale du Gorutô Est. Position urbaine exacte à contrôler.	186–318	https://animapverse.com/en/hunter-x-hunter/locations
+he-098	building	inside	he-088	Palais royal du Gorutô Est	Fourmis-chimères	Relatif	Secteur de Peijin, résidence de Diego puis de Meruem.	186–318	https://animapverse.com/en/hunter-x-hunter/locations
+he-099	landmark	near	he-098	Esplanade de la sélection	Fourmis-chimères	Relatif	Devant le palais.	186–318	https://animapverse.com/en/hunter-x-hunter/locations
+he-100	interior	inside	he-098	Escalier central	Fourmis-chimères	Relatif	Intérieur du palais, axe de l’assaut.	186–318	https://animapverse.com/en/hunter-x-hunter/locations
+he-101	interior	inside	he-098	Salle du gungi	Fourmis-chimères	Relatif	Dans le palais, parties de Komugi et Meruem.	186–318	https://animapverse.com/en/hunter-x-hunter/locations
+he-102	landmark	inside	he-088	Terrain d’essais militaires	Fourmis-chimères	Relatif	Zone déserte éloignée du palais, duel Netero et Meruem.	288–298	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-103	city	-	-	Swardani City / Swaldani	Élection	Non situé	Ville siège de l’Association. Pays non confirmé.	319–339	https://hxhdb.com/terms/suwaldani-city
+he-104	building	inside	he-103	Siège de l’Association des Hunters	Élection	Relatif	À Swardani, lieu de l’élection.	319–339	https://hxhdb.com/terms/suwaldani-city
+he-105	building	inside	he-103	Hôpital national	Élection	Relatif	À Swardani, hospitalisation de Gon.	319–339	https://hxhdb.com/terms/suwaldani-city
+he-106	city	-	-	Parasta	Élection	Non situé	Étape de Kirua et Alluka. Pays non vérifié.	Élection	https://hxhdb.com/terms/parasta
+he-107	transport	inside	he-106	Aéroport de Parasta	Élection	Relatif	Dessert la ville de Parasta.	Élection	https://hxhdb.com/terms/parasta
+he-108	landmark	-	-	Arbre-Monde / World Tree	Élection	Non situé	Arbre de 1 784 m escaladé par Gon. Site mondial non fixé.	337–338	https://hxhdb.com/terms?category=%E5%A0%B4%E6%89%80
+he-109	water	-	-	Lac Möbius / Moebius	Expédition et succession	Zone	Vaste étendue d’eau contenant l’ensemble du monde humain.	340–359	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-110	continent	-	-	Continent caché / Continent noir	Expédition et succession	Zone	Terres autour du lac Möbius, contours extérieurs inconnus.	340–359	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-111	building	-	-	Agence internationale des autorisations de voyage	Expédition et succession	Non situé	Service qui conserve les victimes des calamités. Ville non vérifiée.	341	https://xyz.stars.ne.jp/hunterguide/succession-disaster.html
+he-112	interior	inside	he-111	Sous-sol de l’Agence	Expédition et succession	Relatif	Zone de confinement au sein de l’Agence.	341	https://xyz.stars.ne.jp/hunterguide/succession-disaster.html
+he-113	building	-	-	Hôtel Hoihoi	Expédition et succession	Non situé	Propriété de la famille royale de Kakin. Adresse inconnue.	Succession	https://hxhdb.com/terms/hoihoi-hotel
+he-114	transport	inside	he-008	Port de départ du Black Whale	Expédition et succession	Relatif	Kakin selon Explore Black Whale. Ville et quai non établis.	358–359	https://exploreblackwhale.com/questions/departure
+he-115	vessel	-	-	Black Whale 1 / B.W.1	Expédition et succession	Mobile	Navire mobile, trajet de Kakin au Nouveau Continent.	359	https://exploreblackwhale.com/questions/departure
+he-116	interior	inside	he-115	Quartiers des princes	Expédition et succession	Relatif	Premier niveau du Black Whale.	358–360	https://www.hxhwiki.com/chapters/359
+he-117	interior	inside	he-115	Théâtre du deuxième niveau	Expédition et succession	Relatif	À bord du Black Whale, présentation du voyage.	359	https://www.hxhwiki.com/chapters/359
+he-118	region	-	-	Limite des eaux habituelles	Expédition et succession	Relatif	Étape maritime annoncée après environ trois semaines.	359	https://www.hxhwiki.com/chapters/359
+he-119	landmark	-	-	Îlot relais de Nov	Expédition et succession	Relatif	Base logistique envisagée sur le trajet de l’équipe spécialisée après le débarquement public.	359	https://mechaomoshiro.doorblog.jp/archives/1058726082.html
+he-120	continent	-	-	Nouveau Continent	Expédition et succession	Relatif	Destination publique des passagers, distincte du Continent caché.	342, 359	https://itukamitaniji3.hatenablog.com/entry/2026/07/19/105826
+he-121	landmark	-	-	Porte du Continent caché	Expédition et succession	Relatif	Accès soumis au Gardien et au Guide. Localisation précise inconnue.	340–344	https://plus.wikimonde.com/wiki/Liste_des_lieux_de_Hunter_%C3%97_Hunter
+he-122	region	inside	he-110	Chaîne côtière de Pap	Expédition et succession	Zone	Nord-est du lac Möbius, gisement de la pierre qui produit de l’énergie.	344	https://ameblo.jp/automatter/entry-12784060740.html
+he-123	region	inside	he-110	Forêt du nord	Expédition et succession	Zone	Plein nord du lac Möbius, repère avant la cité antique.	344	https://ameblo.jp/automatter/entry-12784060740.html
+he-124	landmark	northOf	he-109	Cité labyrinthique antique	Expédition et succession	Relatif	Environ 400 km au-delà du repère forestier au nord, gardée par Brion.	344	https://ameblo.jp/automatter/entry-12784060740.html
+he-125	region	inside	he-110	Marécages de Hellbell	Expédition et succession	Zone	Sud-est du lac, région du riz Nitro.	344	https://ameblo.jp/automatter/entry-12784060740.html
+he-126	region	inside	he-110	Site de l’expédition de Minbo	Expédition et succession	Non situé	Recherche de l’eau des trois origines, rencontre avec Ai. Cap non retenu.	344	https://wonderhunter.xsrv.jp/01-04-12.html
+he-127	region	inside	he-110	Site de récolte du Metallion	Expédition et succession	Non situé	Expédition de Kukan’yu. La contamination par Zobae survient après une déviation.	344	https://ameblo.jp/automatter/entry-12784060740.html
+he-128	building	-	-	Manoir Nostrade / Nostrade Mansion	Compléments	Non situé	Entretien de recrutement, rattachement à contrôler.	67	https://www.hxhwiki.com/chapters/67
+he-129	landmark	-	-	Dayroad Park	Compléments	Non situé	Lieu de rendez-vous évoqué.	102	https://www.hxhwiki.com/chapters/102
+he-130	landmark	-	-	Grotte de la reine	Compléments	Non situé	Abri côtier présumé, localisation à vérifier.	186	https://www.hxhwiki.com/chapters/186
+he-131	building	inside	he-064	Maison du doyen Kurta	Compléments	Relatif	Dans le village Kurta.	kurapika-1	https://daddyjim.com/hunter-x-hunter/manga-chapter/Kurapika-s-Memories-Part-One

@@ -2,7 +2,7 @@
 
 # Index des tests
 
-Fichiers : 1677
+Fichiers : 1701
 
 ## `apps/admin/src/hooks.server.test.ts`
 
@@ -455,7 +455,7 @@ Fichiers : 1677
 
 ## `apps/web/src/lib/earth/journey/journey.test.ts`
 
-- Expedition data > keeps diagrams local and includes all ten regions
+- Expedition data > keeps diagrams local and includes all seventeen regions
 - Voyage > never offers an early departure
 
 ## `apps/web/src/lib/earth/lab/lab.test.ts`
@@ -465,6 +465,10 @@ Fichiers : 1677
 ## `apps/web/src/lib/earth/nature/nature.test.ts`
 
 - Synthetic landscapes > rasterizes coastlines without political polygons or row wrap
+
+## `apps/web/src/lib/earth/navigation.test.ts`
+
+- Atlas instruments > uses the shorter arc across the longitude seam
 
 ## `apps/web/src/lib/earth/urban/urban.test.ts`
 

@@ -1,4 +1,4 @@
-import { facadeLight, facadeUniforms } from '../neighborhood/facade'
+import { facadeLight, facadeUniforms, officeDepth } from '../neighborhood/facade'
 import { kerbs } from '../street/fixtures'
 import { blocks, roof } from './blocks'
 import * as T from 'three'
@@ -65,6 +65,7 @@ export class District extends SetPiece {
  base*=1.+detail*(ledge*.18-.15*step(.96,f.y));
  base*=.78+.22*smoothstep(0.,19.,pos.y);
  ${facadeLight}
+ ${officeDepth}
  vec3 day=mix(base,pane*mix(1.,shade,detail),window);
  vec3 light=mix(vec3(.99,.78,.45),vec3(.58,.88,1.),step(.82,seed));
  vec3 dark=mix(base*.2,light*(.63+.32*seed),window*step(.61,seed));

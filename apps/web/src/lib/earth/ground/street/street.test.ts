@@ -55,3 +55,39 @@ it('keeps animated pedestrians and their shadows on the local floor and releases
   people.dispose()
   expect(scene.children).toHaveLength(0)
 })
+
+import { joinery } from './joinery'
+import { silhouette } from './silhouette'
+
+it('fits trim to upper windows while leaving vehicle windscreens and walls alone', () => {
+  const scene = new Scene()
+  const panes = new InstancedMesh(
+    new BoxGeometry(),
+    new MeshStandardMaterial({ color: 0x436a79 }),
+    3,
+  )
+  panes.setMatrixAt(0, new Matrix4().makeScale(2.73, 1.36, 0.1).setPosition(0, 2.27, -2.52))
+  panes.setMatrixAt(1, new Matrix4().makeScale(6, 4, 8).setPosition(0, 2, 9))
+  panes.setMatrixAt(2, new Matrix4().makeScale(0.13, 1.59, 1.38).setPosition(10, 4, 3))
+  scene.add(panes)
+  const release = joinery(scene, 133)
+  const trim = scene.getObjectByName('street-joinery') as InstancedMesh
+  expect(trim.count).toBeGreaterThan(6)
+  trim.computeBoundingBox()
+  expect(trim.boundingBox!.min.y).toBeGreaterThan(2.9)
+  expect(trim.boundingBox!.min.x).toBeGreaterThan(9)
+  release?.()
+  expect(scene.children).toEqual([panes])
+  panes.dispose()
+  panes.material.dispose()
+  panes.geometry.dispose()
+})
+it('builds a complete human silhouette with grounded soles and finite normals', () => {
+  const body = silhouette()
+  body.computeBoundingBox()
+  expect(body.boundingBox!.min.y).toBeCloseTo(0, 2)
+  expect(body.boundingBox!.max.y).toBeCloseTo(1.76, 2)
+  expect(body.getAttribute('normal').array.every(Number.isFinite)).toBe(true)
+  expect(body.getAttribute('region').count).toEqual(body.getAttribute('position').count)
+  body.dispose()
+})

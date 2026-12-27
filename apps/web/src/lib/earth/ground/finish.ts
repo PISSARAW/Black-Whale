@@ -10,7 +10,7 @@ import {
   type Object3D,
 } from 'three'
 import { streetBlocks } from './street/blocks'
-import { glazing, pavement, streetUniforms } from './street/surfaces'
+import { wallPatina, glazing, pavement, streetUniforms } from './street/surfaces'
 import { isCity } from './neighborhood/profiles'
 import type { Eye } from './render'
 
@@ -136,6 +136,7 @@ function finish(city: boolean, photos: boolean) {
       heShade+=((heTile-.5)*.084-.23*heGap)*(1.-smoothstep(.012,.09,hePixel));
     }
     ${photos ? photoFinish : ''}
+    ${city ? wallPatina : ''}
     ${city ? pavement : ''}
     diffuseColor.rgb*=mix(1.,heShade,heFade);
     diffuseColor.rgb+=vec3(.48,.66,.85)*heFade*heGrazing*(.024+.24*heWet);

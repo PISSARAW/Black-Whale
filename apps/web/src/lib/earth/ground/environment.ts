@@ -1,3 +1,4 @@
+import { joinery } from './street/joinery'
 import { atmosphere } from './atmosphere'
 import { canopy } from './street/canopy'
 import { isCity } from './neighborhood/profiles'
@@ -23,7 +24,9 @@ export function environment(scene: Scene, city: LocatedCity, model?: Original) {
     if (o.userData.streamsDetails) o.userData.earthSeed = city.s.seed
   })
   const surfaces = finishes(scene, city.s.seed)
-  const trees = isCity(city.s.seed) && !model?.indoor ? canopy(scene) : undefined
+  const street = isCity(city.s.seed) && !model?.indoor
+  const trim = street ? joinery(scene, city.s.seed) : undefined
+  const trees = street ? canopy(scene) : undefined
   const people = localLife(scene, city, model)
   const sky = atmosphere(scene)
   const particles = air(scene, city.s.seed)
@@ -45,6 +48,7 @@ export function environment(scene: Scene, city: LocatedCity, model?: Original) {
       if (!model || !city.anchor || !mappedExterior(model, city.anchor)) approach.paint(renderer, v)
     },
     dispose() {
+      trim?.()
       trees?.dispose()
       blocks?.dispose()
       backdrop.dispose()

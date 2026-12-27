@@ -53,3 +53,18 @@ export const pavement = `
     }
   }
 `
+
+// Streaks follow gravity even on curved, hand-modelled walls.
+export const wallPatina = `
+  if((heWall || heKind==0.) && !heGlass && abs(heN.y)<.43 && hePosition.y>0.){
+    float low=1.-smoothstep(.06,1.35,hePosition.y);
+    vec3 runoff=hePosition*vec3(4.5,.25,4.5);
+    float streak=heStone(runoff+heSeed);
+    float deposit=smoothstep(.44,.8,streak+.18*(heSurface-.5));
+    float ledge=heHeight(hePosition.xz+heN.xz*.79);
+    float shelter=smoothstep(hePosition.y+.18,hePosition.y+2.7,ledge);
+    heShade*=1.-heFade*(.26*low+.17*deposit+.21*shelter);
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.13,.104,.076),low*deposit*heFade*.36);
+    heBump+=heFade*.006*(streak-.5);
+  }
+`

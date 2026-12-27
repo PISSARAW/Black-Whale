@@ -101,13 +101,9 @@ export function cards(p: SetPiece, id: number) {
   p.block(0, 5, 7.52, 1.46)
   p.box([0, 0.64, 5], [14.5, 1.28, 2.26], wood)
   p.box([0, 1.27, 5], [14.62, 0.13, 2.45], gilt)
-  for (let i = -6; i <= 6; i++) {
-    const x = i * 1.1
-    p.box([x, 1.96, 4.6], [0.8, 1.15, 0.08], cream, [-0.22, 0, 0])
-    p.box([x, 2.01, 4.53], [0.6, 0.63, 0.07], i % 2 ? color : ink, [-0.22, 0, 0])
-    p.box([x, 2.03, 4.47], [0.26, 0.26, 0.07], gilt, [-0.22, 0, 0.75])
-  }
+  displayCards(p, color)
   for (const s of [-1, 1]) rack(p, s, color)
+  if (id === 159) coinTables(p)
   p.sign(
     [0, 4.11, 5],
     spell ? 'SPELL CARDS' : id === 157 ? 'ANTOKIBA  ·  TRADE' : 'MASADORA  ·  TRADE',
@@ -116,6 +112,29 @@ export function cards(p: SetPiece, id: number) {
     '#ffde89',
   )
   if (spell) for (const x of [-1, 0, 1]) p.add('round', [x, 3, 5], [0.26, 0.26, 0.26], 0x7be6ed)
+}
+function displayCards(p: SetPiece, color: number) {
+  for (let i = -6; i <= 6; i++) {
+    const x = i * 1.1
+    p.box([x, 1.96, 4.6], [0.8, 1.15, 0.08], cream, [-0.22, 0, 0])
+    p.box([x, 2.01, 4.53], [0.6, 0.63, 0.07], i % 2 ? color : ink, [-0.22, 0, 0])
+    p.box([x, 2.03, 4.47], [0.26, 0.26, 0.07], gilt, [-0.22, 0, 0.75])
+  }
+}
+function coinTables(p: SetPiece) {
+  for (const s of [-1, 1]) {
+    const x = s * 4
+    p.block(x, -1, 1.5, 1.5)
+    p.add('pole', [x, 0.83, -1], [1.2, 1.66, 1.2], wood)
+    p.add('pole', [x, 1.72, -1], [1.35, 0.15, 1.35], gilt)
+    for (let j = 0; j < 6; j++)
+      p.add(
+        'pole',
+        [x + Math.cos(j) * 0.68, 1.96, -1 + Math.sin(j) * 0.68],
+        [0.24, 0.37, 0.24],
+        gilt,
+      )
+  }
 }
 function rack(p: SetPiece, s: number, c: number) {
   p.block(8.7 * s, 0, 1, 11)

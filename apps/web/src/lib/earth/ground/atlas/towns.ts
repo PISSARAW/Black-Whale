@@ -25,9 +25,9 @@ const labels: Record<number, string> = {
 export function campus(p: SetPiece, id: number) {
   const wall = id === 167 ? 0xe4ebe5 : id === 169 ? 0xd4bf8e : 0x9b5140
   hills(p)
-  p.base(0x77965b)
+  if (id !== 165) p.base(0x77965b)
   p.limit = (x, z) => Math.abs(x) < 26 && z > -36 && z < 5.4
-  p.box([0, 0.01, -20], [7.5, 0.05, 63], 0xc1ac91)
+  p.box([0, 0.025, -20], [7.5, 0.05, 63], 0xc1ac91)
   for (const s of [-1, 1])
     for (let i = -5; i <= 0; i++) tree(p, [s * 9, 0, i * 6], id === 184 ? 13 : 8)
   p.box([0, 7, 17], [40, 14, 14], wall)
@@ -47,6 +47,7 @@ export function campus(p: SetPiece, id: number) {
   p.box([0, 7.83, 8], [17, 0.84, 5.1], cream)
   p.sign([0, 6.79, 5.47], labels[id]!, 7.6, '#233a42', '#fbe3af')
   top(p, id)
+  grounds(p, id)
 }
 function top(p: SetPiece, id: number) {
   if (id === 167) {
@@ -172,4 +173,88 @@ export function sunaka(p: SetPiece) {
   p.box([0, 3.3, 16], [12, 6.6, 3.1], 0xcfad7d)
   p.box([0, 2.52, 14.33], [4, 5.04, 0.29], wood)
   p.sign([0, 5.85, 14.27], 'SUNAKA', 5.7, '#683b28', '#ffe2ad')
+}
+
+// Interpret the unlocated institutions through their functions and collections.
+function grounds(p: SetPiece, id: number) {
+  if (id === 165) {
+    tiles(p, [24, 34], 0xc29d78)
+    for (const s of [-1, 1])
+      for (let i = 0; i < 5; i++) {
+        const x = s * 5.8,
+          z = -17 + i * 4
+        p.beam([x, 0, z], [x, 7, z], 0.07, iron)
+        p.box([x + s, 6, z], [2, 1.3, 0.1], jade)
+        p.box([x + s, 6, z - 0.09], [0.61, 0.61, 0.08], cream, [0, 0, Math.PI / 4])
+        p.block(x, z, 0.4, 0.4)
+      }
+  }
+  if (id === 167) medicalWing(p)
+  if (id === 168) libraryCourt(p)
+  if (id === 169) reflectingPools(p)
+  if (id === 184) estate(p)
+}
+function medicalWing(p: SetPiece) {
+  for (const s of [-1, 1]) {
+    const x = s * 15
+    p.box([x, 5, -4], [8, 10, 26], 0xe4ebe5)
+    p.block(x, -4, 4.4, 13.4)
+    for (let i = 0; i < 3; i++) {
+      p.box([x, 2 + i * 3, -4], [8.2, 1.7, 26.24], 0x367383)
+      for (let j = -4; j <= 4; j++)
+        p.box([s * 10.78, 2 + i * 3, -4 + j * 3], [0.16, 1.8, 0.14], cream)
+    }
+    p.box([s * 4, 2.4, 1], [0.2, 4.8, 0.2], iron)
+    p.block(s * 4, 1, 0.42, 0.42)
+  }
+  p.box([0, 5, 5], [9.2, 0.28, 9.3], jade)
+  p.box([0, 2.25, 8.9], [6, 4.5, 0.36], glass)
+}
+function libraryCourt(p: SetPiece) {
+  for (const s of [-1, 1])
+    for (const z of [-18, -11, -4, 3]) {
+      const x = 5.6 * s
+      p.block(x, z, 1.04, 2.12)
+      p.box([x, 0.52, z], [1.2, 0.22, 3.8], wood)
+      for (const a of [-1, 1]) p.box([x, 0.24, z + a * 1.35], [0.85, 0.5, 0.33], iron)
+      p.box([x + s * 0.52, 1, z], [0.14, 0.89, 3.8], wood)
+      p.box([x, 0.69, z], [0.61, 0.13, 0.89], claret)
+    }
+  for (const s of [-1, 1]) p.box([s * 4.8, 10.8, 9.27], [1.81, 5.9, 0.27], claret)
+}
+function reflectingPools(p: SetPiece) {
+  for (const s of [-1, 1]) {
+    const x = s * 6
+    p.box([x, 0.18, -8], [4.4, 0.36, 20], cream)
+    p.box([x, 0.38, -8], [3.9, 0.06, 19.5], 0x43989d)
+    p.block(x, -8, 2.46, 10.3)
+    for (const z of [-14, -8, -2]) {
+      p.add('pole', [x, 1.04, z], [0.29, 1.5, 0.29], cream)
+      p.add('pole', [x, 1.74, z], [1.1, 0.24, 1.1], gilt)
+      for (let j = 0; j < 8; j++) {
+        const a = (j * tau) / 8
+        p.beam(
+          [x + Math.sin(a), 1.72, z + Math.cos(a)],
+          [x + Math.sin(a) * 1.44, 0.39, z + Math.cos(a) * 1.44],
+          0.055,
+          0x92d6d8,
+        )
+      }
+    }
+  }
+}
+function estate(p: SetPiece) {
+  for (const s of [-1, 1]) {
+    p.box([s * 3.4, 2.6, -6], [0.86, 5.2, 0.86], 0x984d38)
+    p.block(s * 3.4, -6, 0.7, 0.7)
+    p.add('round', [s * 3.4, 5.48, -6], [0.54, 0.54, 0.54], cream)
+    p.block(s * 14, -6, 10.56, 0.48)
+    for (let i = 4; i <= 24; i++) p.box([s * i, 1.85, -6], [0.12, 3.7, 0.16], iron)
+    for (const y of [0.65, 3.22]) p.box([s * 14, y, -6], [20.7, 0.13, 0.19], iron)
+    for (const z of [1, 3]) {
+      p.box([s * 4.5, 0.86, z], [1.62, 1.74, 1.6], wood)
+      p.box([s * 4.5, 0.86, z - 0.82], [2.11, 0.16, 0.11], 0xb58a5b, [0, 0, 0.8])
+      p.block(s * 4.5, z, 1.1, 1.1)
+    }
+  }
 }

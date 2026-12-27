@@ -143,16 +143,26 @@ export function ruins(p: SetPiece, id: number) {
   p.base(id === 164 ? 0xbca373 : 0x69864e)
   hills(p)
   grove(p, (x, z) => Math.abs(x) < (id === 164 ? 23 : 9) && Math.abs(z) < 32)
-  arcade(p, false)
-  if (id === 164)
+  if (id === 164) {
+    p.block(0, 27, 18.3, 11.86)
+    for (const s of [-1, 1])
+      for (let k = 0; k < 4; k++) {
+        const x = s * (8 + k * 2),
+          z = 8 - k * 6
+        p.block(x, z, 1.8, 1.8)
+        p.box([x, 3, z], [2.6, 6, 2.6], 0x87674b)
+        p.add('cone', [x, 7.3, z], [2.2, 2.8, 2.2], 0xb48253)
+        p.box([x, 4, z - 1.36], [1.04, 1.04, 0.16], gilt, [0, 0, Math.PI / 4])
+      }
     for (let i = 0; i < 10; i++) {
       p.box([0, i * 1.26, 27], [36 - i * 2.55, 1.32, 23 - i * 1.6], i % 2 ? 0xa38560 : 0xc2a170)
-      p.block(0, 27, 18.3, 11.86)
     }
-  else
+  } else {
+    arcade(p, false)
     for (const s of [-1, 1])
       for (let i = 0; i < 11; i++)
-        p.add('leaf', [s * 4, 6.1 - i * 0.57, 3], [0.58, 0.69, 0.67], 0x3e7340)
+        p.add('leaf', [s * 4, 6.1 - i * 0.57, -10.14], [0.58, 0.69, 0.67], 0x3e7340)
+  }
 }
 function arcade(p: SetPiece, underground: boolean) {
   const rock = underground ? 0x717887 : 0xbbab89

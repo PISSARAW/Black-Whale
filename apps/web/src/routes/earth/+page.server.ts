@@ -1,10 +1,12 @@
+import { names } from '$lib/earth/bridge/index.server'
+import { headers, isAvailable } from '$lib/earth/bridge/links'
 import { bundle } from '$lib/earth/journey/bundle.server'
 import type { PageServerLoad } from './$types'
 import { parsePathname } from '$lib/i18n/config'
 import { catalogue } from '$lib/earth/catalogue.server'
 export const load: PageServerLoad = async ({ parent, url, setHeaders }) => {
   const { spoilerFilter } = await parent()
-  setHeaders({ 'cache-control': 'private, no-store' })
+  setHeaders(headers(Boolean(url.search)))
   const atlas = catalogue(spoilerFilter.limit, parsePathname(url.pathname).locale === 'fr')
   const cap = spoilerFilter.limit
   const lab =
@@ -13,5 +15,7 @@ export const load: PageServerLoad = async ({ parent, url, setHeaders }) => {
   const report = lab
     ? await (await import('$lib/earth/lab/audit.server')).audit(cap, atlas.fr)
     : null
-  return { report, cap, atlas, journey: bundle(atlas, spoilerFilter.limit) }
+  const journey = bundle(atlas, cap)
+  const available = isAvailable(url.searchParams, names(atlas, journey), journey)
+  return { report, cap, atlas, journey, available }
 }

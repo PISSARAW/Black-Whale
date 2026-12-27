@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Bookmark from '../bridge/Bookmark.svelte'
   import { pickPlace } from '../bridge/selection'
   import { onMount } from 'svelte'
   import Chronicle from '../history/Chronicle.svelte'
@@ -132,6 +133,7 @@
           <select aria-label={tr('Stop', 'Étape')} bind:value={node}>
             {#each area.nodes as n, i (n.id)}<option value={i}>{i + 1} · {n.label}</option>{/each}
           </select>
+          {#key point.id}<Bookmark id={point.id} fr={atlas.fr} />{/key}
           {#if city}<button on:click={() => openCity(city)}
               >{tr('City plan', 'Plan urbain')} ↗</button
             >{/if}
@@ -162,6 +164,7 @@
               ? tr('Lift fog', 'Lever le brouillard')
               : tr('Restore fog', 'Rétablir le brouillard')}</button
           >
+          {#key sector.id}<Bookmark id={'sector-' + sector.id} fr={atlas.fr} />{/key}
           {#if sector.scene === 'wild'}<button on:click={() => seed++}
               >{tr('Next ecosystem', 'Autre écosystème')}</button
             >{/if}

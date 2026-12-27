@@ -1,4 +1,5 @@
 <script lang="ts">
+  import References from '../bridge/References.svelte'
   import Bookmark from '../bridge/Bookmark.svelte'
   import { pickPlace } from '../bridge/selection'
   import { onMount } from 'svelte'
@@ -117,6 +118,7 @@
           >{tr('Geography lab', 'Laboratoire géographique')} ↗</a
         >{/if}
     </nav>
+    {#if data.records}<References records={data.records} fr={atlas.fr} />{/if}
     {#if tab === 'history' && data.history}
       <Chronicle rows={data.history} {atlas} {places} {viewer} city={openCity} />
     {:else if tab === 'places' && area && point}

@@ -151,7 +151,7 @@ export const load: PageServerLoad = localizedLoad(async (event: Parameters<PageS
     log.error('Failed to load the cast for the tour', describeError(error))
     const cast = empty(readSpoilerLimit(event.cookies) ?? null)
     const fallback = canBrowseVoyage(event.url) ? catalogueVoyage(event.url, cast) : undefined
-    return fallback ?? { cast, hour: NO_HOUR }
+    return { earthSource: fallback?.cast.eventId, ...(fallback ?? { cast, hour: NO_HOUR }) }
   }
 })
 

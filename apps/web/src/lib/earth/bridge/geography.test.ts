@@ -1,3 +1,4 @@
+import { registry } from './register.server'
 import { it, expect } from 'vitest'
 import { catalogue } from '../catalogue.server'
 import { bundle } from '../journey/bundle.server'
@@ -14,7 +15,7 @@ it('resolves every main search place on a world, regional or expedition map', ()
   for (const doc of docs) {
     const id = new URL(doc.href, 'https://example.org').searchParams.get('place')!
     const t = pickPlace(id, atlas, b)
-    expect(t.record || t.pin || t.region >= 0 || t.zone >= 0, id).toBeTruthy()
+    expect(t.reference || t.record || t.pin || t.region >= 0 || t.zone >= 0, id).toBeTruthy()
     expect(labels.get(id)).toBe(doc.titleFr)
   }
 })
@@ -32,4 +33,11 @@ it('evicts the oldest generated plan after three cities', () => {
   expect(plan('he-047')).toBe(first)
   for (const id of ['he-023', 'he-032', 'he-060']) plan(id)
   expect(plan('he-047')).not.toBe(first)
+})
+
+it('requires a reading decision for every new register row and checks all related links', () => {
+  const all = names(atlas, b)
+  expect(new Set(registry.map((r) => r.id)).size).toBe(registry.length)
+  for (const row of registry) expect(all.has(row.id), row.id).toBe(true)
+  for (const r of b.records ?? []) if (r.related) expect(all.has(r.related), r.id).toBe(true)
 })

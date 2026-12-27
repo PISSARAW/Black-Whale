@@ -33,4 +33,19 @@
       cap={data.cap}
     />{/if}{/key}
 
+{#if data.journey.history?.length}<p class="edition">
+    {data.atlas.fr ? 'Dernier repère visible' : 'Latest visible checkpoint'} · Ch. {data.journey.history.at(
+      -1,
+    )?.chapter} · {data.journey.history.length}
+    {data.atlas.fr ? 'repères' : 'checkpoints'}
+  </p>{/if}
 <Feedback fr={data.atlas.fr} />
+
+<style>
+  .edition {
+    max-width: 65rem;
+    margin: auto;
+    padding: 1rem;
+    color: var(--text-secondary, #b4c6ce);
+  }
+</style>

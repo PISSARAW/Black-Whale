@@ -6,5 +6,6 @@ export function pickPlace(id: string | null, a: Atlas, b: Bundle) {
   const region = b.places.findIndex((r) => r.nodes.some((n) => n.id === id))
   const node = b.places[region]?.nodes.findIndex((n) => n.id === id) ?? -1
   const zone = b.sectors.findIndex((z) => 'sector-' + z.id === id)
-  return { pin, record, region, node, zone }
+  const reference = b.records?.find((r) => r.id === id)
+  return { pin, record, region, node, zone, reference }
 }

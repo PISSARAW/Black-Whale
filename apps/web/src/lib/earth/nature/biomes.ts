@@ -1,0 +1,66 @@
+import { hash, mix, unit, type Field } from './field'
+import { shore, type Coast } from './coast'
+import type { Climate } from './climate'
+import type { Drainage } from './drainage'
+import { seabed, type RGB } from './water'
+
+export const colors = {
+  snow: [229, 233, 221],
+  rock: [151, 145, 124],
+  sand: [216, 190, 135],
+  cliff: [149, 141, 123],
+  desert: [198, 155, 91],
+  steppe: [161, 151, 87],
+  grass: [112, 143, 80],
+  savanna: [174, 159, 80],
+  forest: [48, 103, 71],
+  marsh: [66, 125, 108],
+  taiga: [62, 96, 81],
+  rainforest: [32, 90, 68],
+} as const
+export function biome(z: number, heat: number, wet: number): keyof typeof colors {
+  if (z > 0.73 || heat < 0.13) return 'snow'
+  if (z > 0.58) return 'rock'
+  if (z < 0.13 && wet > 0.76) return 'marsh'
+  if (heat < 0.31) return 'taiga'
+  return vegetation(heat, wet)
+}
+function vegetation(heat: number, wet: number): keyof typeof colors {
+  if (wet < 0.27) return 'desert'
+  if (wet < 0.41) return 'steppe'
+  if (wet < 0.55) return heat > 0.69 ? 'savanna' : 'grass'
+  if (heat > 0.69) return 'rainforest'
+  return 'forest'
+}
+type Surface = { f: Field; c: Coast; weather: Climate; rivers: Drainage }
+function landColor(s: Surface, i: number) {
+  const kind = s.c.kind[i]!
+  if (kind === shore.beach) return colors.sand
+  if (kind === shore.cliff) return colors.cliff
+  return colors[biome(s.f.elevation[i]!, s.weather.heat[i]!, s.weather.moisture[i]!)]
+}
+function light(f: Field, i: number) {
+  const z = f.elevation,
+    w = f.width
+  const dx = z[i + (i % w < w - 1 ? 1 : 0)]! - z[i - (i % w ? 1 : 0)]!
+  const dy = (z[i + w] ?? z[i]!) - (z[i - w] ?? z[i]!)
+  const slope = dx + dy * 0.82
+  return 0.56 + 0.85 * unit(0.53 + 2.7 * slope) + 0.16 * (hash(i % w, Math.floor(i / w)) - 0.5)
+}
+const channel: RGB = [68, 163, 168]
+export function texture(s: Surface) {
+  const { width, height, mask, elevation } = s.f
+  const rgba = new Uint8ClampedArray(mask.length * 4)
+  for (let i = 0; i < mask.length; i++) {
+    const color = mask[i]
+      ? landColor(s, i)
+      : seabed(-elevation[i]!, i % width, Math.floor(i / width))
+    const brightness = mask[i] ? light(s.f, i) : 1
+    const river = mask[i] ? unit((s.rivers.flow[i]! - 65) / 220) * 0.85 : 0
+    for (let k = 0; k < 3; k++) rgba[4 * i + k] = mix(color[k]! * brightness, channel[k]!, river)
+    // Alpha is an internal water flag, never sent directly to the display.
+    rgba[4 * i + 3] = mask[i] ? 0 : 255
+  }
+  return { width, height, rgba }
+}
+export type Texture = ReturnType<typeof texture>

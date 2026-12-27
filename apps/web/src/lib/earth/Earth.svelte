@@ -259,8 +259,19 @@
 </section>
 
 <style>
+  .earth :global(:focus-visible) {
+    outline: 2px solid var(--accent-gold, #e2c979);
+    outline-offset: 2px;
+  }
+  .earth :global(a) {
+    color: var(--accent-gold, #e2c979);
+    text-underline-offset: 0.2em;
+  }
+  .earth :global(button:hover:not(:disabled)) {
+    border-color: var(--accent-gold, #e2c979);
+  }
   .earth {
-    color: #f0eee6;
+    color: var(--text-primary, #f0eee6);
     max-width: 1520px;
     margin: auto;
     padding: clamp(12px, 3vw, 40px);
@@ -279,7 +290,7 @@
   }
   h1,
   h2 {
-    font-family: Georgia, serif;
+    font-family: var(--font-display, Georgia), serif;
     line-height: 1.15;
     font-weight: 400;
     margin: 4px 0;
@@ -295,7 +306,7 @@
     font: 11px/1.5 monospace;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #e2c979;
+    color: var(--accent-gold, #e2c979);
   }
   .body {
     display: grid;
@@ -305,7 +316,7 @@
   .stage,
   aside {
     background: #0b141a;
-    border: 1px solid #29383d;
+    border: 1px solid var(--line-subtle, #29383d);
     border-radius: 16px;
     overflow: hidden;
   }
@@ -366,8 +377,8 @@
     cursor: pointer;
     padding-right: 32px;
     background-image:
-      linear-gradient(45deg, transparent 50%, #e2c979 50%),
-      linear-gradient(135deg, #e2c979 50%, transparent 50%);
+      linear-gradient(45deg, transparent 50%, var(--accent-gold, #e2c979) 50%),
+      linear-gradient(135deg, var(--accent-gold, #e2c979) 50%, transparent 50%);
     background-position:
       right 17px center,
       right 12px center;
@@ -379,11 +390,11 @@
   }
   button:hover,
   button[aria-pressed='true'] {
-    color: #e2c979;
+    color: var(--accent-gold, #e2c979);
     border-color: #967e45;
   }
   :focus-visible {
-    outline: 2px solid #e2c979;
+    outline: 2px solid var(--accent-gold, #e2c979);
     outline-offset: -3px;
   }
   .tools button {

@@ -24,11 +24,15 @@ function antPlace(id: number) {
   return (id >= 82 && id <= 102) || id === 130
 }
 
+function yorkPlace(id: number) {
+  return (id >= 47 && id <= 59) || [128, 129].includes(id)
+}
+
 function district(id: number): Promise<SiteBuilder> | undefined {
+  if (id >= 1 && id <= 13) return import('./world/site').then((m) => m.worldSite)
   if (id >= 103 && id <= 108) return import('./election/site').then((m) => m.electionSite)
   if (antPlace(id)) return import('./ants/site').then((m) => m.antSite)
-  if ((id >= 47 && id <= 59) || [128, 129].includes(id))
-    return import('./york/site').then((m) => m.yorkSite)
+  if (yorkPlace(id)) return import('./york/site').then((m) => m.yorkSite)
   if (estatePlace(id)) return import('./zoldik/site').then((m) => m.estateSite)
   if (examPlace(id)) return import('./exam/site').then((m) => m.examSite)
   if ([14, 15, 16, 17, 18].includes(id)) return import('./whale/island').then((m) => m.whaleIsland)
